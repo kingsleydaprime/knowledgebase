@@ -117,7 +117,7 @@ How a request physically travels, built by hand in a small `wire/` folder. See t
 - [[backend/08-cross-cutting/04-security-headers-and-cors|Security Headers and CORS]]: browser rules that protect users, and how to allow other websites to call your API.
 - [[backend/08-cross-cutting/05-file-uploads|File Uploads]]: accepting files from users safely.
 
-Monitoring and background jobs are taught in [[architecture/02-building-blocks/index|Architecture: building blocks]] and [[devops/07-observability/index|DevOps: observability]]; caching has its own section, 09, above.
+Monitoring is taught in [[architecture/02-building-blocks/index|Architecture: building blocks]] and [[devops/07-observability/index|DevOps: observability]]; caching and background jobs have their own sections, 09 and 10, below.
 
 ### 09. Caching
 
@@ -130,6 +130,11 @@ Monitoring and background jobs are taught in [[architecture/02-building-blocks/i
 - [[backend/09-caching/07-distributed-caching-1/index|07 — Distributed Caching 1: Three Servers, Three Memories]]: Local caches on several servers, a shared Redis, and keeping both in step.
 - [[backend/09-caching/08-distributed-caching-2/index|08 — Distributed Caching 2: Keys Spread Over Several Cache Nodes]]: Choosing a node for each key so a lost or added node misses as little as possible.
 
+### 10. Messaging and Async
+
+- [[backend/10-messaging-and-async/01-queues-and-workers-1/index|01 — Queues and Workers 1: A Job Table and Workers That Share It]]: Moving slow work out of the request into jobs, and several workers sharing them without doing any twice.
+- [[backend/10-messaging-and-async/02-queues-and-workers-2/index|02 — Queues and Workers 2: Crashes, Retries and Shutting Down]]: Leases for crashed workers, retries that wait longer each time, and stopping cleanly.
+
 ### 15. Testing and Hardening
 
 - [[backend/15-testing-and-hardening/01-backend-best-practices/index|Backend Best Practices]]: habits that keep a backend healthy.
@@ -140,7 +145,6 @@ Monitoring and background jobs are taught in [[architecture/02-building-blocks/i
 
 The rest of the roadmap, in order. Each will get its own section here as it's written:
 
-- **10. Messaging and Async Processing**: background workers, RabbitMQ, Kafka, Azure Service Bus, dead-letter queues.
 - **11. System Design**: horizontal scaling, load balancing, service discovery, CQRS, event-driven architecture.
 - **12. Microservices**: service boundaries, sagas, the outbox, distributed transactions, API gateways.
 - **13. Cloud and Infrastructure**: Docker, Kubernetes, Terraform, CI/CD and a cloud provider, from the backend's side.

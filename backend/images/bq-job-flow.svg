@@ -1,0 +1,96 @@
+<svg role="img" width="892pt" height="261pt"
+ viewBox="0.00 0.00 892.00 261.00" xmlns="http://www.w3.org/2000/svg">
+<title>The order and its job are saved in one transaction; workers send the texts later</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 243)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-243 873.85,-243 873.85,18 -18,18"/>
+<g id="clust1" class="cluster">
+<path fill="white" stroke="black" stroke-dasharray="5,2" d="M216.1,-143C216.1,-143 604.15,-143 604.15,-143 610.15,-143 616.15,-149 616.15,-155 616.15,-155 616.15,-205 616.15,-205 616.15,-211 610.15,-217 604.15,-217 604.15,-217 216.1,-217 216.1,-217 210.1,-217 204.1,-211 204.1,-205 204.1,-205 204.1,-155 204.1,-155 204.1,-149 210.1,-143 216.1,-143"/>
+<text xml:space="preserve" text-anchor="middle" x="410.12" y="-201.6" font-family="Helvetica,sans-Serif" font-size="12.00">one transaction</text>
+</g>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M89.85,-187C89.85,-187 12,-187 12,-187 6,-187 0,-181 0,-175 0,-175 0,-163 0,-163 0,-157 6,-151 12,-151 12,-151 89.85,-151 89.85,-151 95.85,-151 101.85,-157 101.85,-163 101.85,-163 101.85,-175 101.85,-175 101.85,-181 95.85,-187 89.85,-187"/>
+<text xml:space="preserve" text-anchor="middle" x="50.92" y="-163.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST /orders</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M305.7,-187C305.7,-187 224.1,-187 224.1,-187 218.1,-187 212.1,-181 212.1,-175 212.1,-175 212.1,-163 212.1,-163 212.1,-157 218.1,-151 224.1,-151 224.1,-151 305.7,-151 305.7,-151 311.7,-151 317.7,-157 317.7,-163 317.7,-163 317.7,-175 317.7,-175 317.7,-181 311.7,-187 305.7,-187"/>
+<text xml:space="preserve" text-anchor="middle" x="264.9" y="-163.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">INSERT order</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M102.43,-169C132.41,-169 170.64,-169 202.38,-169"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="202.06,-171.8 210.06,-169 202.06,-166.2 202.06,-171.8"/>
+<text xml:space="preserve" text-anchor="middle" x="156.97" y="-181.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> &#160;answered</text>
+<text xml:space="preserve" text-anchor="middle" x="156.97" y="-169.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> &#160;after COMMIT</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M434.8,-187C434.8,-187 366.7,-187 366.7,-187 360.7,-187 354.7,-181 354.7,-175 354.7,-175 354.7,-163 354.7,-163 354.7,-157 360.7,-151 366.7,-151 366.7,-151 434.8,-151 434.8,-151 440.8,-151 446.8,-157 446.8,-163 446.8,-163 446.8,-175 446.8,-175 446.8,-181 440.8,-187 434.8,-187"/>
+<text xml:space="preserve" text-anchor="middle" x="400.75" y="-163.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">INSERT job</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M596.15,-187C596.15,-187 495.8,-187 495.8,-187 489.8,-187 483.8,-181 483.8,-175 483.8,-175 483.8,-163 483.8,-163 483.8,-157 489.8,-151 495.8,-151 495.8,-151 596.15,-151 596.15,-151 602.15,-151 608.15,-157 608.15,-163 608.15,-163 608.15,-175 608.15,-175 608.15,-181 602.15,-187 596.15,-187"/>
+<text xml:space="preserve" text-anchor="middle" x="545.97" y="-163.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UPDATE portions</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M604.4,-121.86C604.4,-124.42 578.21,-126.49 545.97,-126.49 513.74,-126.49 487.55,-124.42 487.55,-121.86 487.55,-121.86 487.55,-80.14 487.55,-80.14 487.55,-77.58 513.74,-75.51 545.97,-75.51 578.21,-75.51 604.4,-77.58 604.4,-80.14 604.4,-80.14 604.4,-121.86 604.4,-121.86"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M604.4,-121.86C604.4,-119.3 578.21,-117.22 545.97,-117.22 513.74,-117.22 487.55,-119.3 487.55,-121.86"/>
+<text xml:space="preserve" text-anchor="middle" x="545.97" y="-102.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">jobs table</text>
+<text xml:space="preserve" text-anchor="middle" x="545.97" y="-88.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">status = queued</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M440.89,-150.42C454.58,-143.92 470.29,-136.46 485.28,-129.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="486.13,-132.04 492.15,-126.08 483.73,-126.98 486.13,-132.04"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M705,-219C705,-219 657.15,-219 657.15,-219 651.15,-219 645.15,-213 645.15,-207 645.15,-207 645.15,-195 645.15,-195 645.15,-189 651.15,-183 657.15,-183 657.15,-183 705,-183 705,-183 711,-183 717,-189 717,-195 717,-195 717,-207 717,-207 717,-213 711,-219 705,-219"/>
+<text xml:space="preserve" text-anchor="middle" x="681.07" y="-195.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">worker 1</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M599.34,-125.45C605.22,-129 610.96,-132.87 616.15,-137 631.69,-149.37 631.13,-156.93 645.15,-171 646.95,-172.8 648.84,-174.63 650.77,-176.43"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="648.51,-178.15 656.32,-181.44 652.26,-174 648.51,-178.15"/>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M705,-158C705,-158 657.15,-158 657.15,-158 651.15,-158 645.15,-152 645.15,-146 645.15,-146 645.15,-134 645.15,-134 645.15,-128 651.15,-122 657.15,-122 657.15,-122 705,-122 705,-122 711,-122 717,-128 717,-134 717,-134 717,-146 717,-146 717,-152 711,-158 705,-158"/>
+<text xml:space="preserve" text-anchor="middle" x="681.07" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">worker 2</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M604.97,-117.99C615.37,-121.04 626.06,-124.17 635.99,-127.08"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="634.96,-129.7 643.42,-129.26 636.53,-124.32 634.96,-129.7"/>
+</g>
+<g id="node8" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M705,-97C705,-97 657.15,-97 657.15,-97 651.15,-97 645.15,-91 645.15,-85 645.15,-85 645.15,-73 645.15,-73 645.15,-67 651.15,-61 657.15,-61 657.15,-61 705,-61 705,-61 711,-61 717,-67 717,-73 717,-73 717,-85 717,-85 717,-91 711,-97 705,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="681.07" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">worker 3</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M604.97,-91.41C615.27,-89.71 625.84,-87.96 635.69,-86.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="635.94,-89.13 643.38,-85.07 635.03,-83.61 635.94,-89.13"/>
+</g>
+<g id="node9" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M705,-36C705,-36 657.15,-36 657.15,-36 651.15,-36 645.15,-30 645.15,-24 645.15,-24 645.15,-12 645.15,-12 645.15,-6 651.15,0 657.15,0 657.15,0 705,0 705,0 711,0 717,-6 717,-12 717,-12 717,-24 717,-24 717,-30 711,-36 705,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="681.07" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">worker 4</text>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="#1f2933" d="M587.63,-75.65C605.13,-64.73 625.47,-52.05 642.6,-41.37"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="643.63,-44.02 648.94,-37.41 640.67,-39.27 643.63,-44.02"/>
+</g>
+<g id="node10" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M843.85,-119.54C843.85,-119.54 766,-119.54 766,-119.54 760,-119.54 754,-113.54 754,-107.54 754,-107.54 754,-94.46 754,-94.46 754,-88.46 760,-82.46 766,-82.46 766,-82.46 843.85,-82.46 843.85,-82.46 849.85,-82.46 855.85,-88.46 855.85,-94.46 855.85,-94.46 855.85,-107.54 855.85,-107.54 855.85,-113.54 849.85,-119.54 843.85,-119.54"/>
+<text xml:space="preserve" text-anchor="middle" x="804.92" y="-102.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SMS provider</text>
+<text xml:space="preserve" text-anchor="middle" x="804.92" y="-88.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">20 ms a text</text>
+</g>
+<g id="edge9" class="edge">
+<path fill="none" stroke="#1f2933" d="M704.71,-182.43C724.04,-166.56 752.02,-143.6 773.34,-126.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="775.01,-128.36 779.41,-121.12 771.45,-124.03 775.01,-128.36"/>
+</g>
+<g id="edge10" class="edge">
+<path fill="none" stroke="#1f2933" d="M717.65,-128.61C726.16,-125.89 735.49,-122.91 744.75,-119.94"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="745.39,-122.68 752.15,-117.57 743.68,-117.34 745.39,-122.68"/>
+</g>
+<g id="edge11" class="edge">
+<path fill="none" stroke="#1f2933" d="M717.65,-85.42C726.08,-86.94 735.29,-88.61 744.47,-90.26"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="743.73,-92.98 752.1,-91.64 744.73,-87.47 743.73,-92.98"/>
+</g>
+<g id="edge12" class="edge">
+<path fill="none" stroke="#1f2933" d="M709.42,-36.63C726.73,-48.42 749.31,-63.8 768.05,-76.57"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="766.39,-78.82 774.57,-81.01 769.54,-74.19 766.39,-78.82"/>
+</g>
+</g>
+</svg>

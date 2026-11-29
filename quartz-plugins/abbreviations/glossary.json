@@ -937,5 +937,7 @@
   "AR": "augmented reality: computer graphics drawn on top of your view of the real world",
   "EDA": "exploratory data analysis",
   "BERT": "bidirectional encoder representations from transformers",
-  "PATH": "the list of folders your terminal searches for programs"
+  "PATH": "the list of folders your terminal searches for programs",
+  "LOCKED": "in SQL, part of SKIP LOCKED: with FOR UPDATE, pass over rows another transaction has locked instead of waiting for them",
+  "SKIP": "in SQL, part of SKIP LOCKED: with FOR UPDATE, pass over rows another transaction has locked instead of waiting for them"
 }

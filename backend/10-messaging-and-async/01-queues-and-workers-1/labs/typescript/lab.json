@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/10-messaging-and-async/01-queues-and-workers-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "queue.test.ts"]],
+  "embedded": ["jobs.sql", "sms.ts", "orders.ts", "queue.ts"]
+}

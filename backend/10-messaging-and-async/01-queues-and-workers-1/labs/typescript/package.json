@@ -1,0 +1,8 @@
+{
+  "name": "backend-10-01-queues-and-workers-1-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

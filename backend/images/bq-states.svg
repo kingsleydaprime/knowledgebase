@@ -1,0 +1,53 @@
+<svg role="img" width="799pt" height="152pt"
+ viewBox="0.00 0.00 799.00 152.00" xmlns="http://www.w3.org/2000/svg">
+<title>The life of a job</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 133.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-133.58 781.05,-133.58 781.05,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M95.1,-68.08C95.1,-68.08 12,-68.08 12,-68.08 6,-68.08 0,-62.08 0,-56.08 0,-56.08 0,-43 0,-43 0,-37 6,-31 12,-31 12,-31 95.1,-31 95.1,-31 101.1,-31 107.1,-37 107.1,-43 107.1,-43 107.1,-56.08 107.1,-56.08 107.1,-62.08 101.1,-68.08 95.1,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="53.55" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">queued</text>
+<text xml:space="preserve" text-anchor="middle" x="53.55" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(run_at ≤ now)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M494.7,-68.08C494.7,-68.08 361.35,-68.08 361.35,-68.08 355.35,-68.08 349.35,-62.08 349.35,-56.08 349.35,-56.08 349.35,-43 349.35,-43 349.35,-37 355.35,-31 361.35,-31 361.35,-31 494.7,-31 494.7,-31 500.7,-31 506.7,-37 506.7,-43 506.7,-43 506.7,-56.08 506.7,-56.08 506.7,-62.08 500.7,-68.08 494.7,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="428.02" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">running</text>
+<text xml:space="preserve" text-anchor="middle" x="428.02" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">locked_by, locked_until</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M107.52,-49.54C168,-49.54 267.85,-49.54 339.85,-49.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="339.42,-52.34 347.42,-49.54 339.42,-46.74 339.42,-52.34"/>
+<text xml:space="preserve" text-anchor="middle" x="228.22" y="-50.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> claim: attempts + 1</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M372.74,-30.41C359.38,-26.53 344.98,-23.03 331.35,-21.04 240.64,-7.82 215.08,-3.55 125.1,-21.04 117.74,-22.47 110.17,-24.67 102.85,-27.22"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="102.34,-24.43 95.82,-29.84 104.29,-29.68 102.34,-24.43"/>
+<text xml:space="preserve" text-anchor="middle" x="228.22" y="-33.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> handler threw, attempts &lt; 5</text>
+<text xml:space="preserve" text-anchor="middle" x="228.22" y="-21.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> run_at = now + 100 × 2^(attempts − 1) ms</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M403.55,-68.34C396.66,-80.88 404.81,-93.08 428.02,-93.08 445.43,-93.08 454.37,-86.21 454.85,-77.49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="457.58,-76.86 452.88,-69.8 452.15,-78.25 457.58,-76.86"/>
+<text xml:space="preserve" text-anchor="middle" x="428.02" y="-105.13" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> lease ran out:</text>
+<text xml:space="preserve" text-anchor="middle" x="428.02" y="-93.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> another worker claims it</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M714.38,-98.54C714.38,-98.54 684.38,-98.54 684.38,-98.54 678.38,-98.54 672.38,-92.54 672.38,-86.54 672.38,-86.54 672.38,-74.54 672.38,-74.54 672.38,-68.54 678.38,-62.54 684.38,-62.54 684.38,-62.54 714.38,-62.54 714.38,-62.54 720.38,-62.54 726.38,-68.54 726.38,-74.54 726.38,-74.54 726.38,-86.54 726.38,-86.54 726.38,-92.54 720.38,-98.54 714.38,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="699.38" y="-74.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">done</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M507.29,-58.55C558.77,-64.47 623.67,-71.94 663.05,-76.47"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="662.23,-79.2 670.5,-77.33 662.87,-73.64 662.23,-79.2"/>
+<text xml:space="preserve" text-anchor="middle" x="571.2" y="-71.31" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> handler returned</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M751.05,-37.08C751.05,-37.08 647.7,-37.08 647.7,-37.08 641.7,-37.08 635.7,-31.08 635.7,-25.08 635.7,-25.08 635.7,-12 635.7,-12 635.7,-6 641.7,0 647.7,0 647.7,0 751.05,0 751.05,0 757.05,0 763.05,-6 763.05,-12 763.05,-12 763.05,-25.08 763.05,-25.08 763.05,-31.08 757.05,-37.08 751.05,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="699.38" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">failed</text>
+<text xml:space="preserve" text-anchor="middle" x="699.38" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">stays for a person</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M507.29,-40.53C544.81,-36.21 589.45,-31.08 626.15,-26.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="626.17,-29.67 633.8,-25.97 625.53,-24.11 626.17,-29.67"/>
+<text xml:space="preserve" text-anchor="middle" x="571.2" y="-38.53" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> threw on attempt 5</text>
+</g>
+</g>
+</svg>
