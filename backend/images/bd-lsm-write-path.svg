@@ -1,0 +1,64 @@
+<svg role="img" width="262pt" height="499pt"
+ viewBox="0.00 0.00 262.00 499.00" xmlns="http://www.w3.org/2000/svg">
+<title>An LSM tree never changes data in place: writes go to a memtable, full memtables are written out as sorted runs, and compaction merges runs later</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 480.62)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-480.62 243.6,-480.62 243.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M180.22,-462.62C180.22,-462.62 45.38,-462.62 45.38,-462.62 39.38,-462.62 33.38,-456.62 33.38,-450.62 33.38,-450.62 33.38,-438.62 33.38,-438.62 33.38,-432.62 39.38,-426.62 45.38,-426.62 45.38,-426.62 180.22,-426.62 180.22,-426.62 186.22,-426.62 192.22,-432.62 192.22,-438.62 192.22,-438.62 192.22,-450.62 192.22,-450.62 192.22,-456.62 186.22,-462.62 180.22,-462.62"/>
+<text xml:space="preserve" text-anchor="middle" x="112.8" y="-439.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">put(order:00042, &#39;paid&#39;)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M170.47,-389.62C170.47,-389.62 55.12,-389.62 55.12,-389.62 49.12,-389.62 43.12,-383.62 43.12,-377.62 43.12,-377.62 43.12,-364.54 43.12,-364.54 43.12,-358.54 49.12,-352.54 55.12,-352.54 55.12,-352.54 170.47,-352.54 170.47,-352.54 176.47,-352.54 182.47,-358.54 182.47,-364.54 182.47,-364.54 182.47,-377.62 182.47,-377.62 182.47,-383.62 176.47,-389.62 170.47,-389.62"/>
+<text xml:space="preserve" text-anchor="middle" x="112.8" y="-372.23" font-family="Helvetica,Arial,sans-serif" font-size="13.00">log the write</text>
+<text xml:space="preserve" text-anchor="middle" x="112.8" y="-358.73" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(append to the end)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M112.8,-426.3C112.8,-418.28 112.8,-408.56 112.8,-399.58"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="115.6,-399.75 112.8,-391.75 110,-399.75 115.6,-399.75"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M173.1,-315.54C173.1,-315.54 52.5,-315.54 52.5,-315.54 46.5,-315.54 40.5,-309.54 40.5,-303.54 40.5,-303.54 40.5,-290.46 40.5,-290.46 40.5,-284.46 46.5,-278.46 52.5,-278.46 52.5,-278.46 173.1,-278.46 173.1,-278.46 179.1,-278.46 185.1,-284.46 185.1,-290.46 185.1,-290.46 185.1,-303.54 185.1,-303.54 185.1,-309.54 179.1,-315.54 173.1,-315.54"/>
+<text xml:space="preserve" text-anchor="middle" x="112.8" y="-298.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">memtable in memory</text>
+<text xml:space="preserve" text-anchor="middle" x="112.8" y="-284.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">holds 1,000 entries</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M112.8,-351.89C112.8,-343.95 112.8,-334.46 112.8,-325.68"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="115.6,-325.69 112.8,-317.69 110,-325.69 115.6,-325.69"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M174.22,-241.46C174.22,-241.46 51.38,-241.46 51.38,-241.46 45.38,-241.46 39.38,-235.46 39.38,-229.46 39.38,-229.46 39.38,-216.38 39.38,-216.38 39.38,-210.38 45.38,-204.38 51.38,-204.38 51.38,-204.38 174.22,-204.38 174.22,-204.38 180.22,-204.38 186.22,-210.38 186.22,-216.38 186.22,-216.38 186.22,-229.46 186.22,-229.46 186.22,-235.46 180.22,-241.46 174.22,-241.46"/>
+<text xml:space="preserve" text-anchor="middle" x="112.8" y="-224.07" font-family="Helvetica,Arial,sans-serif" font-size="13.00">full? write it out once,</text>
+<text xml:space="preserve" text-anchor="middle" x="112.8" y="-210.57" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sorted, as a new run</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M112.8,-277.81C112.8,-269.87 112.8,-260.38 112.8,-251.6"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="115.6,-251.61 112.8,-243.61 110,-251.61 115.6,-251.61"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M197.1,-161.06C197.1,-164.54 159.32,-167.38 112.8,-167.38 66.28,-167.38 28.5,-164.54 28.5,-161.06 28.5,-161.06 28.5,-104.15 28.5,-104.15 28.5,-100.66 66.28,-97.83 112.8,-97.83 159.32,-97.83 197.1,-100.66 197.1,-104.15 197.1,-104.15 197.1,-161.06 197.1,-161.06"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M197.1,-161.06C197.1,-157.57 159.32,-154.73 112.8,-154.73 66.28,-154.73 28.5,-157.57 28.5,-161.06"/>
+<text xml:space="preserve" text-anchor="middle" x="112.8" y="-140.5" font-family="Helvetica,Arial,sans-serif" font-size="13.00">runs on disk, newest first</text>
+<text xml:space="preserve" text-anchor="middle" x="112.8" y="-127" font-family="Helvetica,Arial,sans-serif" font-size="13.00">never changed again</text>
+<text xml:space="preserve" text-anchor="middle" x="112.8" y="-113.5" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(40 after 40,000 writes)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M112.8,-204.05C112.8,-196.26 112.8,-186.76 112.8,-177.28"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="115.6,-177.4 112.8,-169.4 110,-177.4 115.6,-177.4"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M213.6,-50.58C213.6,-50.58 12,-50.58 12,-50.58 6,-50.58 0,-44.58 0,-38.58 0,-38.58 0,-12 0,-12 0,-6 6,0 12,0 12,0 213.6,0 213.6,0 219.6,0 225.6,-6 225.6,-12 225.6,-12 225.6,-38.58 225.6,-38.58 225.6,-44.58 219.6,-50.58 213.6,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="112.8" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">compaction, in the background:</text>
+<text xml:space="preserve" text-anchor="middle" x="112.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">merge runs, keep the newest copy,</text>
+<text xml:space="preserve" text-anchor="middle" x="112.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">drop tombstones</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M109.24,-97.27C108.65,-87.96 108.36,-77.89 108.8,-68.58 108.93,-65.89 109.1,-63.1 109.3,-60.3"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="112.09,-60.57 109.96,-52.37 106.51,-60.11 112.09,-60.57"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M112.8,-50.98C112.8,-62 112.8,-75.33 112.8,-87.95"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="110,-87.9 112.8,-95.9 115.6,-87.9 110,-87.9"/>
+<text xml:space="preserve" text-anchor="middle" x="147.68" y="-69.38" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">one bigger run</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,8 @@
+{
+  "name": "backend-03-btrees-and-lsm-trees-1-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/05-database-internals/03-btrees-and-lsm-trees-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "keys.test.ts"]],
+  "embedded": ["keys.ts"]
+}

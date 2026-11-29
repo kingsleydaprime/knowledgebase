@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270" width="700" height="270" role="img">
+<title>Where new keys land: ever-growing keys always go to the last leaf; random keys land on any leaf</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="350.0" y="26.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">bigint or UUIDv7: every new key is bigger than the last</text>
+<rect x="40.0" y="72.0" width="68.0" height="30.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="74.0" y="92.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">leaf 1</text>
+<rect x="120.0" y="72.0" width="68.0" height="30.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="154.0" y="92.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">leaf 2</text>
+<rect x="200.0" y="72.0" width="68.0" height="30.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="234.0" y="92.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">leaf 3</text>
+<rect x="280.0" y="72.0" width="68.0" height="30.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="314.0" y="92.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">leaf 4</text>
+<rect x="360.0" y="72.0" width="68.0" height="30.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="394.0" y="92.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">leaf 5</text>
+<rect x="440.0" y="72.0" width="68.0" height="30.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="474.0" y="92.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">leaf 6</text>
+<rect x="520.0" y="72.0" width="68.0" height="30.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="554.0" y="92.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">leaf 7</text>
+<rect x="600.0" y="72.0" width="68.0" height="30.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="634.0" y="92.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">leaf 8</text>
+<path d="M634,40 L634,68" stroke="#059669" stroke-width="2" fill="none"/>
+<path d="M629,61 L634,68 L639,61" stroke="#059669" stroke-width="2" fill="none"/>
+<text x="350.0" y="124.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">every insert lands on the same last page, already in memory, until it fills</text>
+<text x="350.0" y="156.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">UUIDv4: every new key is random</text>
+<rect x="40.0" y="202.0" width="68.0" height="30.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="74.0" y="222.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">leaf 1</text>
+<rect x="120.0" y="202.0" width="68.0" height="30.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="154.0" y="222.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">leaf 2</text>
+<rect x="200.0" y="202.0" width="68.0" height="30.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="234.0" y="222.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">leaf 3</text>
+<rect x="280.0" y="202.0" width="68.0" height="30.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="314.0" y="222.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">leaf 4</text>
+<rect x="360.0" y="202.0" width="68.0" height="30.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="394.0" y="222.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">leaf 5</text>
+<rect x="440.0" y="202.0" width="68.0" height="30.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="474.0" y="222.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">leaf 6</text>
+<rect x="520.0" y="202.0" width="68.0" height="30.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="554.0" y="222.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">leaf 7</text>
+<rect x="600.0" y="202.0" width="68.0" height="30.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="634.0" y="222.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">leaf 8</text>
+<path d="M154,170 L154,198" stroke="#f59e0b" stroke-width="2" fill="none"/>
+<path d="M149,191 L154,198 L159,191" stroke="#f59e0b" stroke-width="2" fill="none"/>
+<path d="M234,170 L234,198" stroke="#f59e0b" stroke-width="2" fill="none"/>
+<path d="M229,191 L234,198 L239,191" stroke="#f59e0b" stroke-width="2" fill="none"/>
+<path d="M474,170 L474,198" stroke="#f59e0b" stroke-width="2" fill="none"/>
+<path d="M469,191 L474,198 L479,191" stroke="#f59e0b" stroke-width="2" fill="none"/>
+<path d="M554,170 L554,198" stroke="#f59e0b" stroke-width="2" fill="none"/>
+<path d="M549,191 L554,198 L559,191" stroke="#f59e0b" stroke-width="2" fill="none"/>
+<text x="350.0" y="254.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a different page almost every time: each one read, changed and written back</text>
+</svg>

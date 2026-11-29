@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 206" width="660" height="206" role="img">
+<title>Deleting in an LSM tree writes a tombstone: a newer entry that hides every older copy</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="110.0" y="36.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">memtable</text>
+<rect x="125.0" y="18.0" width="300.0" height="26.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="275.0" y="36.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">order:00042 → ✝ (tombstone)</text>
+<text x="110.0" y="72.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">run 10</text>
+<rect x="125.0" y="54.0" width="300.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="275.0" y="72.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">order:00042 → paid</text>
+<text x="110.0" y="108.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">run 20</text>
+<rect x="125.0" y="90.0" width="300.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="275.0" y="108.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">order:00042 → ready</text>
+<text x="110.0" y="144.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">run 30</text>
+<rect x="125.0" y="126.0" width="300.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="275.0" y="144.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">order:00042 → cooking</text>
+<text x="110.0" y="180.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">run 40</text>
+<rect x="125.0" y="162.0" width="300.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="275.0" y="180.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">order:00042 → pending</text>
+<text x="450.0" y="40.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">← read stops here: "deleted"</text>
+<text x="450.0" y="104.0" font-size="12" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">still on disk,</text>
+<text x="450.0" y="122.0" font-size="12" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">until compaction</text>
+<text x="450.0" y="140.0" font-size="12" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">removes them</text>
+</svg>

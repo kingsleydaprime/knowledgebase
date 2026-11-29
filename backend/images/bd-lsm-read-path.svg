@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 210" width="700" height="210" role="img">
+<title>Reading from 40 runs: check the memtable, then each run from newest to oldest, and stop at the first copy</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="350.0" y="22.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">get(key): memtable first, then runs newest to oldest</text>
+<rect x="30.0" y="44.0" width="60.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="60.0" y="67.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">memtable</text>
+<rect x="102.0" y="44.0" width="60.0" height="36.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="132.0" y="67.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">run 1</text>
+<rect x="174.0" y="44.0" width="60.0" height="36.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="204.0" y="67.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">run 2</text>
+<rect x="246.0" y="44.0" width="60.0" height="36.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="276.0" y="67.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">run 3</text>
+<rect x="318.0" y="44.0" width="60.0" height="36.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="348.0" y="67.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">…</text>
+<rect x="390.0" y="44.0" width="60.0" height="36.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="420.0" y="67.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">run 10</text>
+<rect x="462.0" y="44.0" width="60.0" height="36.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="492.0" y="67.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">run 11</text>
+<rect x="534.0" y="44.0" width="60.0" height="36.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="564.0" y="67.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">…</text>
+<rect x="606.0" y="44.0" width="60.0" height="36.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="636.0" y="67.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">run 40</text>
+<path d="M60,100 L420,100" stroke="#059669" stroke-width="2.5" fill="none"/>
+<text x="250.0" y="122.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">order:00001 → found in run 10: 10 runs checked</text>
+<path d="M60,148 L636,148" stroke="#f59e0b" stroke-width="2.5" fill="none"/>
+<text x="330.0" y="170.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a key that was never written → every one of the 40 runs checked</text>
+<text x="350.0" y="198.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">real LSM stores keep a small filter per run that says "definitely not here", to skip most runs</text>
+</svg>

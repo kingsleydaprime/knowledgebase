@@ -13,7 +13,7 @@ import sys
 from datetime import datetime, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from svgkit import INK, PIX, FONT, Svg, save_dot  # noqa: E402
+from svgkit import INK, PIX, FONT, TRUE as TRUE_RED, ACCENT as ACCENT_OK, Svg, save_dot  # noqa: E402
 from backend_networking import FILL, MUTED, ORANGE, K  # noqa: E402
 
 OUT = os.path.join('backend', 'images')
@@ -202,6 +202,166 @@ def wal_bytes():
          ['primary key only', 'primary key + 4 indexes'], [WAL_ONE, WAL_FIVE], ' bytes', highlight=1)
 
 
+# ---------------------------------------------------------------- B-Trees and LSM Trees 1
+
+# From the lab, 100,000 keys each (PostgreSQL 18.6). The uuidv4 numbers change a little every run, because the
+# keys are random: the lab asserts fullness between 60% and 70% and more than 300 pages dirtied.
+NUM_PAGES, V7_PAGES = 276, 388
+FULL_NUM, FULL_V7, FULL_V4 = 89.8, 89.8, 65        # average leaf fullness, %
+DIRTY_NUM, DIRTY_V7, DIRTY_V4 = 11, 13, 460        # pages changed by 1,000 more inserts
+assert 60 < FULL_V4 < 70 and DIRTY_V4 > 300 and DIRTY_NUM < 30 and DIRTY_V7 < 30
+assert round(DIRTY_V4 * 8192 / 1e6, 1) == 3.8      # the lesson's "about 3.8 MB to write back"
+
+
+def in_place_update():
+    body = '\n'.join([
+        'w [label="UPDATE orders SET status = \'paid\'\\nWHERE id = 42", fillcolor="#f3f4f6"];',
+        'wal [label="1. write a WAL record\\n(a few dozen bytes, at the end of the log)", fillcolor="#fef3c7"];',
+        'find [label="2. walk the B-tree to the page\\nthat holds order 42"];',
+        'page [label="3. change the row inside that 8 KB page\\nin memory: the page is now dirty"];',
+        f'disk [label="4. later, at a checkpoint,\\nwrite the whole 8 KB page back\\nto the same place on disk", {K("db")[1:-1]}];',
+        'w -> wal -> find -> page -> disk;',
+    ])
+    graph('in-place-update', 'A B-tree database changes data in place: log the change, find the page, change it in '
+          'memory, and write the whole page back to its own spot later', body, rankdir='TB')
+
+
+def leaf_strip(s, x, y, keys, cap, w=150, label=None, hi=None):
+    """Draw one leaf page as a box of `cap` slots with the given keys."""
+    slot = w / cap
+    s.rect(x, y, w, 34, '#ffffff', INK, 1.3)
+    for i, k in enumerate(keys):
+        fill = '#fde68a' if hi is not None and k == hi else '#dbeafe'
+        s.rect(x + i * slot + 1, y + 1, slot - 2, 32, fill)
+        s.text(x + i * slot + slot / 2, y + 22, str(k), 12)
+    if label:
+        s.text(x + w / 2, y + 52, label, 11.5, color=MUTED)
+
+
+def page_split():
+    cap = 5
+    full = [10, 20, 30, 40, 50]
+    new = 35
+    merged = sorted(full + [new])
+    left, right = merged[:len(merged) // 2], merged[len(merged) // 2:]
+    assert left == [10, 20, 30] and right == [35, 40, 50]
+    s = Svg(700, 200, 'A page split: a new key arrives at a full leaf, so the leaf becomes two leaves, each half full')
+    s.text(120, 26, 'a full leaf (room for 5)', 13, weight='bold')
+    leaf_strip(s, 45, 40, full, cap)
+    s.text(120, 112, f'insert {new}: it belongs in the middle', 12, color=MUTED)
+    s.path('M215,57 L300,57', ORANGE, 2.5)
+    s.path('M290,50 L300,57 L290,64', ORANGE, 2.5)
+    s.text(500, 26, 'two leaves, each about half full', 13, weight='bold')
+    leaf_strip(s, 330, 40, left, cap, label='leaf A: 3 of 5')
+    leaf_strip(s, 520, 40, right, cap, label='leaf B: 3 of 5', hi=new)
+    s.text(350, 150, 'the parent page gets a new pointer to leaf B; if the parent is full, it splits too', 12.5)
+    s.text(350, 176, 'keys that only ever grow always land in the last leaf, so they fill it and start a new one instead',
+           12, color=MUTED)
+    s.save('bd-page-split.svg', OUT)
+
+
+def key_order():
+    s = Svg(700, 270, 'Where new keys land: ever-growing keys always go to the last leaf; random keys land on any leaf')
+    leaves = 8
+    for row, (title, targets, colour, note) in enumerate([
+            ('bigint or UUIDv7: every new key is bigger than the last', [7], ACCENT_OK,
+             'every insert lands on the same last page, already in memory, until it fills'),
+            ('UUIDv4: every new key is random', [1, 2, 5, 6], ORANGE,
+             'a different page almost every time: each one read, changed and written back')]):
+        y = 26 + row * 130
+        s.text(350, y, title, 13, weight='bold')
+        for i in range(leaves):
+            fill = '#fde68a' if i in targets else '#f3f4f6'
+            s.rect(40 + i * 80, y + 46, 68, 30, fill, INK, 1.2)
+            s.text(74 + i * 80, y + 66, f'leaf {i + 1}', 11.5)
+        for t in targets:
+            x = 74 + t * 80
+            s.path(f'M{x},{y + 14} L{x},{y + 42}', colour, 2)
+            s.path(f'M{x - 5},{y + 35} L{x},{y + 42} L{x + 5},{y + 35}', colour, 2)
+        s.text(350, y + 98, note, 12, color=MUTED)
+    s.save('bd-key-order.svg', OUT)
+
+
+def key_costs():
+    bars('leaf-fullness', 'How full the leaves end up after 100,000 inserts (average, %)',
+         ['bigint id', 'UUIDv7', 'UUIDv4'], [FULL_NUM, FULL_V7, FULL_V4], '%', highlight=2, fmt='{}')
+    bars('pages-dirtied', 'Pages changed by 1,000 more inserts into each 100,000-row table',
+         ['bigint id', 'UUIDv7', 'UUIDv4'], [DIRTY_NUM, DIRTY_V7, DIRTY_V4], ' pages', highlight=2)
+
+
+# ---------------------------------------------------------------- B-Trees and LSM Trees 2
+
+LSM_WRITES, LSM_KEYS, MEM = 40_000, 10_000, 1_000
+RUNS = LSM_WRITES // MEM
+assert RUNS == 40
+ORDER_1_RUN = RUNS // 4            # 'paid' is the last of 4 stages: the newest 10 runs; order 1 is the oldest of them
+assert ORDER_1_RUN == 10
+
+
+def lsm_write_path():
+    body = '\n'.join([
+        'put [label="put(order:00042, \'paid\')", fillcolor="#f3f4f6"];',
+        'wal [label="log the write\\n(append to the end)", fillcolor="#fef3c7"];',
+        f'mem [label="memtable in memory\\nholds {MEM:,} entries", fillcolor="#dbeafe"];',
+        'flush [label="full? write it out once,\\nsorted, as a new run", fillcolor="#fef3c7"];',
+        f'runs [label="runs on disk, newest first\\nnever changed again\\n({RUNS} after {LSM_WRITES:,} writes)", {K("db")[1:-1]}];',
+        'comp [label="compaction, in the background:\\nmerge runs, keep the newest copy,\\ndrop tombstones", fillcolor="#d1fae5"];',
+        'put -> wal -> mem -> flush -> runs; runs -> comp; comp -> runs [label="one bigger run"];',
+    ])
+    graph('lsm-write-path', 'An LSM tree never changes data in place: writes go to a memtable, full memtables are '
+          'written out as sorted runs, and compaction merges runs later', body, rankdir='TB')
+
+
+def lsm_read_path():
+    s = Svg(700, 210, f'Reading from {RUNS} runs: check the memtable, then each run from newest to oldest, '
+            'and stop at the first copy')
+    s.text(350, 22, 'get(key): memtable first, then runs newest to oldest', 13, weight='bold')
+    boxes = ['mem', '1', '2', '3', '…', '10', '11', '…', '40']
+    for i, b in enumerate(boxes):
+        x = 30 + i * 72
+        fill = '#dbeafe' if b == 'mem' else '#f3f4f6'
+        if b == str(ORDER_1_RUN):
+            fill = '#d1fae5'
+        s.rect(x, 44, 60, 36, fill, INK, 1.2)
+        s.text(x + 30, 67, 'memtable' if b == 'mem' else ('run ' + b if b != '…' else '…'), 11)
+    s.path(f'M60,100 L{30 + 5 * 72 + 30},100', ACCENT_OK, 2.5)
+    s.text(250, 122, f'order:00001 → found in run {ORDER_1_RUN}: 10 runs checked', 12.5)
+    s.path(f'M60,148 L{30 + 8 * 72 + 30},148', ORANGE, 2.5)
+    s.text(330, 170, f'a key that was never written → every one of the {RUNS} runs checked', 12.5)
+    s.text(350, 198, 'real LSM stores keep a small filter per run that says "definitely not here", to skip most runs',
+           11.5, color=MUTED)
+    s.save('bd-lsm-read-path.svg', OUT)
+
+
+def tombstone():
+    def run_of(stage, n):  # newest-first run number holding the write of `stage` for order n
+        oldest_first = (stage * LSM_KEYS + n - 1) // MEM
+        return RUNS - oldest_first
+    assert [run_of(st, 42) for st in range(4)] == [40, 30, 20, 10]
+    assert run_of(3, 1) == ORDER_1_RUN
+    s = Svg(660, 206, 'Deleting in an LSM tree writes a tombstone: a newer entry that hides every older copy')
+    rows = [('memtable', 'order:00042 → ✝ (tombstone)', '#fee2e2')] + [
+        (f'run {run_of(st, 42)}', f'order:00042 → {STAGE}', '#f3f4f6')
+        for st, STAGE in reversed(list(enumerate(['pending', 'cooking', 'ready', 'paid'])))]
+    for i, (where, what, fill) in enumerate(rows):
+        y = 14 + i * 36
+        s.text(110, y + 22, where, 12.5, anchor='end', weight='bold')
+        s.rect(125, y + 4, 300, 26, fill, INK, 1)
+        s.text(275, y + 22, what, 12)
+    s.text(450, 40, '← read stops here: "deleted"', 12, anchor='start', color=TRUE_RED)
+    s.text(450, 104, 'still on disk,', 12, anchor='start', color=MUTED)
+    s.text(450, 122, 'until compaction', 12, anchor='start', color=MUTED)
+    s.text(450, 140, 'removes them', 12, anchor='start', color=MUTED)
+    s.save('bd-tombstone.svg', OUT)
+
+
+def compaction():
+    bars('compaction', 'Entries on disk for 10,000 orders: every write before compaction, one copy each after',
+         ['before (41 runs)', 'after (1 run)'], [LSM_WRITES + 1, LSM_KEYS - 1], ' entries', highlight=1)
+
+
 if __name__ == '__main__':
     pages_read(); btree_lookup(); btree_levels()
     kitchen_plans(); composite_order(); leftmost(); function_hides(); wal_bytes()
+    in_place_update(); page_split(); key_order(); key_costs()
+    lsm_write_path(); lsm_read_path(); tombstone(); compaction()

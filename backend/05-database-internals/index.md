@@ -13,20 +13,24 @@ From here on, Mama Put's orders live in PostgreSQL. Each lesson grows one folder
 1. [[backend/05-database-internals/01-indexes-1/index|01 — Indexes 1: Finding One Order Without Reading Them All]]: a full table scan of 1,149 pages against an index reading 7, inside a B-tree, and why it stays fast as the table grows.
 2. [[backend/05-database-internals/02-indexes-2/index|02 — Indexes 2: Choosing Indexes for the Queries You Actually Run]]: composite indexes in filter-then-sort order, skip scans, functions that hide an index, 2.7 times the writing with 4 extra indexes, and finding indexes nobody uses.
 
+### B-trees and LSM trees
+
+3. [[backend/05-database-internals/03-btrees-and-lsm-trees-1/index|03 — B-Trees and LSM Trees 1: How a B-Tree Takes Writes]]: changing pages in place, page splits, and random UUIDv4 ids against UUIDv7 and `bigint`: two-thirds-full leaves and about 460 pages changed by 1,000 inserts, against 13.
+4. [[backend/05-database-internals/04-btrees-and-lsm-trees-2/index|04 — B-Trees and LSM Trees 2: Writing Everything Down, Tidying Up Later]]: a small LSM tree built by hand: memtable, sorted runs, reads that check 40 files, tombstones, compaction, and choosing between the two designs.
+
 ### Still to write (planned 2026-11-29)
 
-3. B-Trees and LSM Trees: two ways to store data, and which one a write-heavy service wants.
-4. Query Plans 1: reading `EXPLAIN`, step by step.
-5. Query Plans 2: `EXPLAIN ANALYZE` on a slow endpoint, estimates against actual rows, and stale statistics.
-6. Transactions 1: all or nothing, one client from the pool per transaction, and where the boundary goes.
-7. Transactions 2: two requests, one row: the lost update, an atomic `UPDATE`, `SELECT … FOR UPDATE`, and a version column.
-8. Isolation Levels 1: what Read Committed and Repeatable Read each let through.
-9. Isolation Levels 2: write skew, Serializable, and retrying serialization failures.
-10. ORMs and N+1: counting the queries an ORM really sends.
-11. The Connection Pool: sizing it, waiting for it, and leaking it.
-12. Migrations on a Live Table: expand, migrate, contract; `CREATE INDEX CONCURRENTLY`; lock timeouts.
+5. Query Plans 1: reading `EXPLAIN`, step by step.
+6. Query Plans 2: `EXPLAIN ANALYZE` on a slow endpoint, estimates against actual rows, and stale statistics.
+7. Transactions 1: all or nothing, one client from the pool per transaction, and where the boundary goes.
+8. Transactions 2: two requests, one row: the lost update, an atomic `UPDATE`, `SELECT … FOR UPDATE`, and a version column.
+9. Isolation Levels 1: what Read Committed and Repeatable Read each let through.
+10. Isolation Levels 2: write skew, Serializable, and retrying serialization failures.
+11. ORMs and N+1: counting the queries an ORM really sends.
+12. The Connection Pool: sizing it, waiting for it, and leaking it.
+13. Migrations on a Live Table: expand, migrate, contract; `CREATE INDEX CONCURRENTLY`; lock timeouts.
 
-The old lesson stays until lessons 06, 10 and 12 replace its parts:
+The old lesson stays until lessons 07, 11 and 13 replace its parts:
 
 - [[backend/05-database-internals/01-databases-in-the-backend|Databases in the Backend]]: ORMs, migrations, transactions and indexing in one page, from the application's side.
 
