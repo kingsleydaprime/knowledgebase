@@ -1,0 +1,47 @@
+<svg role="img" width="222pt" height="234pt"
+ viewBox="0.00 0.00 222.00 234.00" xmlns="http://www.w3.org/2000/svg">
+<title>The jollof delivery tree built with the Gini Index: Day at the root; Weekday gives No; Weekend goes to Payday (Yes gives Yes, No gives No). Weather is never used.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 215.5)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-215.5 204,-215.5 204,18 -18,18"/>
+<g id="node1" class="node">
+<ellipse fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" cx="73" cy="-179.5" rx="28.21" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="73" y="-173.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Day?</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M42,-116.75C42,-116.75 12,-116.75 12,-116.75 6,-116.75 0,-110.75 0,-104.75 0,-104.75 0,-92.75 0,-92.75 0,-86.75 6,-80.75 12,-80.75 12,-80.75 42,-80.75 42,-80.75 48,-80.75 54,-86.75 54,-92.75 54,-92.75 54,-104.75 54,-104.75 54,-110.75 48,-116.75 42,-116.75"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-93.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">No</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M50.24,-168.27C41.12,-162.9 31.59,-155.35 26.5,-145.5 23.79,-140.25 22.7,-134.2 22.51,-128.24"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="25.98,-128.83 23,-118.67 18.99,-128.47 25.98,-128.83"/>
+<text xml:space="preserve" text-anchor="middle" x="57.25" y="-134.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;Weekday &#160;</text>
+</g>
+<g id="node3" class="node">
+<ellipse fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" cx="120" cy="-98.75" rx="40.83" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="120" y="-93.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Payday?</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M82.74,-162.18C88.89,-151.87 96.99,-138.3 104.07,-126.44"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="107.05,-128.27 109.17,-117.89 101.04,-124.68 107.05,-128.27"/>
+<text xml:space="preserve" text-anchor="middle" x="130.81" y="-134.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;Weekend &#160;</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M95,-36C95,-36 65,-36 65,-36 59,-36 53,-30 53,-24 53,-24 53,-12 53,-12 53,-6 59,0 65,0 65,0 95,0 95,0 101,0 107,-6 107,-12 107,-12 107,-24 107,-24 107,-30 101,-36 95,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="80" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Yes</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M108.85,-80.91C105.66,-75.81 102.3,-70.14 99.5,-64.75 96.51,-59 93.6,-52.7 90.98,-46.65"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="94.29,-45.5 87.2,-37.63 87.84,-48.21 94.29,-45.5"/>
+<text xml:space="preserve" text-anchor="middle" x="115.25" y="-53.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;Yes &#160;</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M174,-36C174,-36 144,-36 144,-36 138,-36 132,-30 132,-24 132,-24 132,-12 132,-12 132,-6 138,0 144,0 144,0 174,0 174,0 180,0 186,-6 186,-12 186,-12 186,-24 186,-24 186,-30 180,-36 174,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="159" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">No</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M128.46,-80.66C133.35,-70.79 139.62,-58.13 145.21,-46.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="148.31,-48.47 149.61,-37.96 142.04,-45.36 148.31,-48.47"/>
+<text xml:space="preserve" text-anchor="middle" x="155.71" y="-53.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;No &#160;</text>
+</g>
+</g>
+</svg>

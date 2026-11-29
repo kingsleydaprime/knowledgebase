@@ -74,6 +74,28 @@ def grow(rows, cols):
                          for v in sorted({r[col] for r in rows})})
 
 
+def draw_tree(tree, name, title):
+    lines, k = [], [0]
+
+    def node(t):
+        i = k[0]
+        k[0] += 1
+        if isinstance(t, str):
+            fill = '#d1fae5' if t == 'Yes' else '#fee2e2'
+            lines.append(f'n{i} [label="{t}", shape=box, style="rounded,filled", fillcolor="{fill}"];')
+        else:
+            lines.append(f'n{i} [label="{t[0]}?", shape=ellipse, style=filled, fillcolor="#dbeafe"];')
+            for v, sub in t[1].items():
+                j = node(sub)
+                lines.append(f'n{i} -> n{j} [label="  {v}  "];')
+        return i
+    node(tree)
+    src = (f'digraph {{ bgcolor="white"; pad=0.25; nodesep=0.35; ranksep=0.45;\n'
+           f'node [fontname="{FONT}", fontsize=13, color="{INK}", penwidth=1.3];\n'
+           f'edge [fontname="{FONT}", fontsize=12, color="{INK}"];\n' + '\n'.join(lines) + '\n}')
+    save_dot(src, name, title, 'machine-learning/images')
+
+
 def laptop_tree():
     tree = grow(LAPTOP, [0, 1, 2, 3])
     assert tree == ('Age', {'Middle': 'Yes', 'Senior': ('Credit Rating', {'Excellent': 'No', 'Fair': 'Yes'}),
@@ -186,10 +208,161 @@ def build_mock1(expected_numbers):
     print(f'{MOCK1}: {len(qs)} questions')
 
 
+# ======================================================================
+# MOCK EXAM 2 (new questions, SSG 535 format). Every number in
+# machine-learning/mock-exam-2.md is asserted here.
+# ======================================================================
+
+def mock2():
+    from fractions import Fraction as F
+    import statistics
+
+    # Q1: Gini, "Will the customer order jollof delivery?"
+    D = [('Sunny', 'Weekend', 'Yes', 'Yes'), ('Rainy', 'Weekend', 'Yes', 'Yes'), ('Sunny', 'Weekday', 'Yes', 'No'),
+         ('Rainy', 'Weekday', 'Yes', 'No'), ('Sunny', 'Weekend', 'No', 'No'), ('Rainy', 'Weekend', 'No', 'No'),
+         ('Sunny', 'Weekday', 'No', 'No'), ('Rainy', 'Weekday', 'Yes', 'No'), ('Sunny', 'Weekend', 'Yes', 'Yes'),
+         ('Rainy', 'Weekday', 'No', 'No')]
+
+    def gini(labels):
+        n = len(labels)
+        return 1 - sum(F(c, n) ** 2 for c in Counter(labels).values())
+
+    def gidx(rows, a):
+        n = len(rows)
+        return sum(F(sum(1 for r in rows if r[a] == v), n) * gini([r[-1] for r in rows if r[a] == v])
+                   for v in {r[a] for r in rows})
+
+    assert gini([r[-1] for r in D]) == F(21, 50)                           # 0.42
+    assert gini(['Yes'] + ['No'] * 4) == F(8, 25) and gini(['Yes'] * 2 + ['No'] * 3) == F(12, 25)
+    assert [gidx(D, a) for a in range(3)] == [F(2, 5), F(6, 25), F(3, 10)]   # Weather .40, Day .24, Payday .30
+    wk = [r for r in D if r[1] == 'Weekend']
+    assert [r[-1] for r in wk] == ['Yes', 'Yes', 'No', 'No', 'Yes'] and gini([r[-1] for r in wk]) == F(12, 25)
+    assert gidx(wk, 2) == 0 and gidx(wk, 0) == F(7, 15)                    # Payday 0, Weather 0.467
+    assert all(r[-1] == 'No' for r in D if r[1] == 'Weekday')
+
+    draw_tree(('Day', {'Weekday': 'No', 'Weekend': ('Payday', {'Yes': 'Yes', 'No': 'No'})}),
+              'paper-ml-m2-jollof-tree.svg',
+              'The jollof delivery tree built with the Gini Index: Day at the root; Weekday gives No; Weekend goes '
+              'to Payday (Yes gives Yes, No gives No). Weather is never used.')
+
+    # Q2: multinomial naive Bayes with add-one smoothing
+    train = [('Scam', 'win cash now'), ('Scam', 'claim cash prize now'), ('Scam', 'win prize'),
+             ('Normal', 'see you now'), ('Normal', 'send the cash'), ('Normal', 'see you at church'),
+             ('Normal', 'call me now')]
+    vocab = {w for _, m in train for w in m.split()}
+    cnt = {c: Counter() for c in ('Scam', 'Normal')}
+    for c, m in train:
+        cnt[c].update(m.split())
+    assert len(vocab) == 13 and {c: sum(v.values()) for c, v in cnt.items()} == {'Scam': 9, 'Normal': 13}
+    score = {}
+    for c in cnt:
+        s = F(sum(1 for k, _ in train if k == c), len(train))
+        for w in ('win', 'cash', 'now'):
+            s *= F(cnt[c][w] + 1, sum(cnt[c].values()) + 13)
+        score[c] = s
+    assert score == {'Scam': F(3, 7) * F(3, 22) ** 3, 'Normal': F(4, 7) * F(1, 26) * F(2, 26) * F(3, 26)}
+    assert abs(float(score['Scam']) - 0.0010867) < 1e-7 and abs(float(score['Normal']) - 0.00019507) < 1e-8
+    assert round(float(score['Scam'] / score['Normal']), 2) == 5.57
+    assert abs(float(score['Scam'] / sum(score.values())) - 0.848) < 5e-4
+
+    # Q3: KNN, query (30, 4)
+    pts = {'A': ((24, 3), 'No'), 'B': ((28, 6), 'Yes'), 'C': ((35, 5), 'Yes'), 'D': ((32, 1), 'No'),
+           'E': ((22, 5), 'No'), 'F': ((38, 2), 'Yes')}
+    eu = {k: round(math.dist(p, (30, 4)), 2) for k, (p, _) in pts.items()}
+    mh = {k: abs(p[0] - 30) + abs(p[1] - 4) for k, (p, _) in pts.items()}
+    assert eu == {'A': 6.08, 'B': 2.83, 'C': 5.1, 'D': 3.61, 'E': 8.06, 'F': 8.25}, eu
+    assert mh == {'A': 7, 'B': 4, 'C': 6, 'D': 5, 'E': 9, 'F': 10}, mh
+    assert sorted(eu, key=eu.get)[:3] == ['B', 'D', 'C'] == sorted(mh, key=mh.get)[:3]
+    # scaled: age / 10 makes the visits count; then the order changes
+    sc = {k: round(math.dist((p[0] / 10, p[1]), (3.0, 4)), 3) for k, (p, _) in pts.items()}
+    assert sc == {'A': 1.166, 'B': 2.01, 'C': 1.118, 'D': 3.007, 'E': 1.281, 'F': 2.154}, sc
+    assert sorted(sc, key=sc.get)[:3] == ['C', 'A', 'E']          # Yes, No, No: the vote flips to No
+
+    # Q4: three-class confusion matrix (plantain ripeness) and ROC points
+    M = [[18, 2, 0], [3, 20, 2], [0, 4, 11]]
+    assert sum(map(sum, M)) == 60 and sum(M[i][i] for i in range(3)) == 49
+    P = [F(M[i][i], sum(M[r][i] for r in range(3))) for i in range(3)]
+    R = [F(M[i][i], sum(M[i])) for i in range(3)]
+    f1 = [2 * p * r / (p + r) for p, r in zip(P, R)]
+    assert P == [F(6, 7), F(10, 13), F(11, 13)] and R == [F(9, 10), F(4, 5), F(11, 15)]
+    assert [round(float(x), 3) for x in f1] == [0.878, 0.784, 0.786]
+    assert round(float(sum(P) / 3), 3) == 0.824 and round(float(sum(R) / 3), 3) == 0.811
+    assert round(float(sum(f1) / 3), 3) == 0.816 and round(49 / 60, 3) == 0.817
+    scores = [(0.95, 1), (0.85, 1), (0.75, 0), (0.70, 1), (0.60, 1), (0.55, 0), (0.40, 1), (0.30, 0), (0.20, 0), (0.10, 0)]
+    def rates(th):
+        tp = sum(1 for s_, y in scores if s_ >= th and y)
+        fp = sum(1 for s_, y in scores if s_ >= th and not y)
+        return F(tp, 5), F(fp, 5)
+    assert rates(0.5) == (F(4, 5), F(2, 5)) and rates(0.8) == (F(2, 5), 0)
+    pos = [s_ for s_, y in scores if y]
+    neg = [s_ for s_, y in scores if not y]
+    assert F(sum(1 for a in pos for b in neg if a > b), 25) == F(21, 25)      # AUC 0.84
+
+    # Q5: K-means, k = 2, starting centroids P1 and P3
+    X = {'P1': (1, 1), 'P2': (2, 1), 'P3': (1, 3), 'P4': (5, 4), 'P5': (6, 5), 'P6': (7, 4)}
+    c, history = [(1, 1), (1, 3)], []
+    while True:
+        lab = {k: min((0, 1), key=lambda j: math.dist(p, c[j])) for k, p in X.items()}
+        new = [tuple(F(sum(X[k][d] for k in X if lab[k] == j), sum(1 for k in X if lab[k] == j)) for d in (0, 1))
+               for j in (0, 1)]
+        history.append((lab, new))
+        if new == c:
+            break
+        c = new
+    assert history[0][0] == {'P1': 0, 'P2': 0, 'P3': 1, 'P4': 1, 'P5': 1, 'P6': 1}
+    assert history[0][1] == [(F(3, 2), 1), (F(19, 4), 4)]
+    assert history[1][0] == {'P1': 0, 'P2': 0, 'P3': 0, 'P4': 1, 'P5': 1, 'P6': 1}
+    assert history[1][1] == [(F(4, 3), F(5, 3)), (6, F(13, 3))] and len(history) == 3
+    assert abs(sum(math.dist(X[k], c[lab[k]]) ** 2 for k in X) - 6) < 1e-9
+    d1 = {k: (round(math.dist(p, (1, 1)), 2), round(math.dist(p, (1, 3)), 2)) for k, p in X.items()}
+    assert d1 == {'P1': (0.0, 2.0), 'P2': (1.0, 2.24), 'P3': (2.0, 0.0), 'P4': (5.0, 4.12), 'P5': (6.4, 5.39),
+                  'P6': (6.71, 6.08)}, d1
+    assert round(math.dist((5, 4), (1.5, 1)), 2) == 4.61 and math.dist((5, 4), (4.75, 4)) == 0.25
+    sse = {j: sum((X[k][0] - c[j][0]) ** 2 + (X[k][1] - c[j][1]) ** 2 for k in X if lab[k] == j) for j in (0, 1)}
+    assert sse == {0: F(10, 3), 1: F(8, 3)}
+    # assignment step 1, P3's distances to (1.5, 1) and (4.75, 4)
+    assert round(math.dist((1, 3), (1.5, 1)), 2) == 2.06 and round(math.dist((1, 3), (4.75, 4)), 2) == 3.88
+    a = statistics.mean([math.dist((1, 3), (1, 1)), math.dist((1, 3), (2, 1))])
+    b = statistics.mean([math.dist((1, 3), X[k]) for k in ('P4', 'P5', 'P6')])
+    assert (round(a, 3), round(b, 3), round((b - a) / b, 2)) == (2.118, 5.197, 0.59), (a, b)
+    assert [round(math.dist((1, 3), X[k]), 3) for k in ('P4', 'P5', 'P6')] == [4.123, 5.385, 6.083]
+
+    from svgkit import Svg
+    sv = Svg(420, 330, 'K-means with k = 2 on P1(1,1), P2(2,1), P3(1,3), P4(5,4), P5(6,5), P6(7,4): cluster 1 '
+                       '(P1, P2, P3) in blue with its final centroid (1.33, 1.67) as a cross; cluster 2 (P4, P5, P6) '
+                       'in orange with centroid (6, 4.33). The hollow rings are the starting centroids P1 and P3.')
+    ox, oy, u = 45, 290, 45
+    X_ = lambda x: ox + u * x  # noqa: E731
+    Y_ = lambda y: oy - u * y  # noqa: E731
+    for g in range(9):
+        sv.line(X_(g), Y_(0), X_(g), Y_(6), '#e5e7eb', 1)
+        sv.text(X_(g), Y_(0) + 18, g, 11)
+    for g in range(7):
+        sv.line(X_(0), Y_(g), X_(8), Y_(g), '#e5e7eb', 1)
+        sv.text(X_(0) - 12, Y_(g) + 4, g, 11)
+    sv.line(X_(0), Y_(0), X_(8), Y_(0)); sv.line(X_(0), Y_(0), X_(0), Y_(6))  # noqa: E702
+    col = {0: '#2563eb', 1: '#ea580c'}
+    for k_, pnt in X.items():
+        sv.circle(X_(pnt[0]), Y_(pnt[1]), 7, col[lab[k_]])
+        sv.text(X_(pnt[0]) + 14, Y_(pnt[1]) - 9, k_, 12, anchor='start')
+    for pnt in ((1, 1), (1, 3)):
+        sv.circle(X_(pnt[0]), Y_(pnt[1]), 12, 'none', INK)
+    for j, cc in enumerate(c):
+        x0, y0 = X_(float(cc[0])), Y_(float(cc[1]))
+        sv.line(x0 - 8, y0 - 8, x0 + 8, y0 + 8, col[j], 3); sv.line(x0 - 8, y0 + 8, x0 + 8, y0 - 8, col[j], 3)  # noqa: E702
+    sv.save('paper-ml-m2-kmeans.svg', 'machine-learning/images')
+
+    # Q6: five-fold cross-validation
+    folds = [0.81, 0.78, 0.84, 0.80, 0.77]
+    assert round(statistics.mean(folds), 2) == 0.80 and round(statistics.pstdev(folds), 3) == 0.024
+    print('mock 2 ok')
+
+
 def main():
     laptop_tree()
     nums = list(q1()) + q2() + q3()
     build_mock1(nums)
+    mock2()
 
 
 if __name__ == '__main__':
