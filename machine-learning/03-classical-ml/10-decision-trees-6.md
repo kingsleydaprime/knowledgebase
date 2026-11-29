@@ -106,7 +106,7 @@ More powerful than random forests but more tuning-sensitive (learning rate, tree
 ## Why this family matters so much
 <!-- bite: e6ed63d0-c50b-4997-89c9-6e6d6feb97b6 -->
 
-For **structured/tabular data** — the most common real-world business case (spreadsheets, transactions, logs) — gradient-boosted trees frequently **outperform deep learning** while training in a fraction of the time, needing no GPU, no feature scaling, and giving feature importances for free. The reflex to reach for a neural network on tabular data is usually wrong ([[machine-learning/01-foundations-of-ml/01-types-of-learning-1|choosing the approach]]); start here.
+For **structured/tabular data** — the most common real-world business case (spreadsheets, transactions, logs) — gradient-boosted trees frequently **outperform deep learning** while training in a fraction of the time, needing no GPU, no feature scaling, and giving feature importances for free. The reflex to reach for a neural network on tabular data is usually wrong ([[machine-learning/01-foundations-of-ml/04-types-of-learning-1|choosing the approach]]); start here.
 
 ## Check your understanding
 <!-- bite: c4ec5e08-2b36-4f92-8a4f-8ca3531918d5 -->

@@ -9,7 +9,7 @@ A parametric classifier assumes a fixed shape for each class's data; a non-param
 ## Before you start
 <!-- bite: d451536e-2250-4b25-912a-b9153c028c7c -->
 
-Read [[machine-learning/03-classical-ml/22-pattern-recognition-2|Pattern Recognition 2]] first, especially the nearest-mean classifier and the disadvantages of statistical models. It helps to know the normal distribution from [[machine-learning/00-foundations/03-mathematics/index|Mathematics]].
+Read [[machine-learning/03-classical-ml/22-pattern-recognition-2|Pattern Recognition 2]] first, especially the nearest-mean classifier and the disadvantages of statistical models. It helps to know the normal distribution from [[machine-learning/00-prerequisites/01-mathematics/index|Mathematics]].
 
 After this lesson you will be able to:
 

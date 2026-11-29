@@ -11,7 +11,9 @@ The rest of the modeling landscape a ML engineer should recognize — generative
 7. [[machine-learning/08-other-architectures/07-rational-decision-making-2|07 — Rational Decision Making 2]] — **[Beginner]** — the six-step model: weighting criteria and ranking alternatives
 
 ## Related
-- [[machine-learning/05-deep-learning/index|Deep Learning]] — the fundamentals these build on
+
+[[machine-learning/05-deep-learning/index|Deep Learning]] — the fundamentals these build on
+
 - [[ai-engineering/03-the-model-landscape|The Model Landscape]] — the applied view of these model types
 
 ## About this section

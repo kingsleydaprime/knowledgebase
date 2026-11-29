@@ -23,7 +23,7 @@ An autoencoder is a network trained to **reconstruct its own input**, forced thr
 
 ![An autoencoder: input goes through the encoder to a small latent vector, then the decoder rebuilds it as a reconstruction; the loss is the difference between input and reconstruction.](../images/autoencoder.svg)
 
-Because the bottleneck can't hold everything, the network is forced to learn a compressed, meaningful representation — the *neural, non-linear* counterpart to [[machine-learning/03-classical-ml/19-dimensionality-reduction-pca|PCA]]. It's [[machine-learning/01-foundations-of-ml/01-types-of-learning-1|unsupervised]] (the label is the input itself, a form of self-supervision). Uses:
+Because the bottleneck can't hold everything, the network is forced to learn a compressed, meaningful representation — the *neural, non-linear* counterpart to [[machine-learning/03-classical-ml/19-dimensionality-reduction-pca|PCA]]. It's [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|unsupervised]] (the label is the input itself, a form of self-supervision). Uses:
 
 - **Dimensionality reduction** and feature learning.
 - **Anomaly detection** — train on normal data; anything that reconstructs *badly* is anomalous (fraud, defects).

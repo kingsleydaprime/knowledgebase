@@ -53,9 +53,11 @@ When you finish, try the past paper in the [[machine-learning/question-bank|ques
 
 ## Related
 
-- [[machine-learning/04-model-evaluation/index|Model Evaluation]] — how to judge these models
-- [[machine-learning/05-deep-learning/index|Deep Learning]] — when to reach past classical ML
-- [[machine-learning/00-foundations/03-mathematics/index|Mathematics]] — the maths underneath
+[[machine-learning/04-model-evaluation/index|Model Evaluation]] — how to judge these models
+
+[[machine-learning/05-deep-learning/index|Deep Learning]] — when to reach past classical ML
+
+[[machine-learning/00-prerequisites/01-mathematics/index|Mathematics]] — the maths underneath
 
 ## About this course
 

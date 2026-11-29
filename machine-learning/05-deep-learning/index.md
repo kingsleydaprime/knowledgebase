@@ -6,5 +6,7 @@ Neural networks: how they're built, how they learn, and how to actually train on
 2. [[machine-learning/05-deep-learning/02-training-loop-in-pytorch|02 — Training Loop in PyTorch]] — **[Intermediate]** — the same ideas as real code: the forward/loss/backward/step loop
 
 ## Related
-- [[machine-learning/00-foundations/03-mathematics/02-calculus/index|Calculus]] — the gradients/chain-rule backprop is built on
-- [[machine-learning/06-computer-vision/index|Computer Vision]] and [[machine-learning/07-sequence-models-and-nlp/index|Sequence Models & NLP]] — specialized architectures on top of these fundamentals
+
+[[machine-learning/00-prerequisites/01-mathematics/02-calculus/index|Calculus]] — the gradients/chain-rule backprop is built on
+
+[[machine-learning/06-computer-vision/index|Computer Vision]] and [[machine-learning/07-sequence-models-and-nlp/index|Sequence Models & NLP]] — specialized architectures on top of these fundamentals

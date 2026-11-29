@@ -63,7 +63,7 @@ Compare with lesson 13: $\omega_n = \sqrt{64} = 8$, $\zeta = 8/16 = 0.5$, and po
 ## Eigenvectors and modes
 <!-- bite: d530489e-86e6-4074-9c35-42fbd42276f8 -->
 
-**Eigenvectors are the mode shapes**: the direction in state space along which each mode acts. In a model of a building, an eigenvalue gives a vibration's frequency and damping; its eigenvector shows what the building looks like while doing it (top floor swaying one way, middle floors the other). → [[machine-learning/00-foundations/03-mathematics/01-linear-algebra/index|Linear Algebra]]
+**Eigenvectors are the mode shapes**: the direction in state space along which each mode acts. In a model of a building, an eigenvalue gives a vibration's frequency and damping; its eigenvector shows what the building looks like while doing it (top floor swaying one way, middle floors the other). → [[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/index|Linear Algebra]]
 
 Change coordinates so that $A$ becomes diagonal, with the eigenvalues on the diagonal, and the modes separate completely into $n$ independent first-order systems. This **modal form** is the clearest way to see what a system is doing.
 

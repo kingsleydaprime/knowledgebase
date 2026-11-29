@@ -8,6 +8,9 @@ Putting it together: designing a model rather than reusing one, deciding when to
 4. [[machine-learning/09-building-and-fine-tuning/04-explainable-ai|04 — Explainable AI]] — **[Advanced]** — SHAP, LIME, and why interpretability matters for trust and debugging
 
 ## Related
-- [[machine-learning/05-deep-learning/index|Deep Learning]] — the building blocks
-- [[machine-learning/10-mlops/index|MLOps]] — shipping what you've built
+
+[[machine-learning/05-deep-learning/index|Deep Learning]] — the building blocks
+
+[[machine-learning/10-mlops/index|MLOps]] — shipping what you've built
+
 - [[ai-engineering/06-rag-and-embeddings/index|RAG vs Fine-Tuning (AI-engineer)]] — the applied decision this informs

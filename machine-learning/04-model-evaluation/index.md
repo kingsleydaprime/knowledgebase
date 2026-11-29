@@ -14,8 +14,9 @@ When you finish, try the past paper in the [[machine-learning/question-bank|ques
 
 ## Related
 
-- [[machine-learning/02-working-with-data/03-train-val-test-splits|03 — Train/Val/Test Splits]] — the split honest evaluation rests on
-- [[machine-learning/03-classical-ml/index|Classical ML]] — the models being evaluated
+[[machine-learning/02-working-with-data/03-train-val-test-splits|03 — Train/Val/Test Splits]] — the split honest evaluation rests on
+
+[[machine-learning/03-classical-ml/index|Classical ML]] — the models being evaluated
 
 ## About this course
 

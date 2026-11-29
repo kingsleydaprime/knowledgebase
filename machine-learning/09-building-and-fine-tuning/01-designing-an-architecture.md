@@ -9,7 +9,7 @@ Designing an architecture means deciding the shape of the model before training 
 ## What designing an architecture means
 <!-- bite: 4b804e4b-6408-4ba6-8264-3543437a8fda -->
 
-Everything so far in this vault has been about using an existing architecture — a pretrained LLM, a standard CNN. Designing your own means deciding the shape of the function itself (see [[machine-learning/00-foundations/02-what-is-a-model|what-is-a-model]]): how many layers, what type, how they connect — before any training happens at all. This is a genuinely different skill from using existing models well, and a much rarer one to actually need.
+Everything so far in this vault has been about using an existing architecture — a pretrained LLM, a standard CNN. Designing your own means deciding the shape of the function itself (see [[machine-learning/01-foundations-of-ml/02-what-is-a-model|what-is-a-model]]): how many layers, what type, how they connect — before any training happens at all. This is a genuinely different skill from using existing models well, and a much rarer one to actually need.
 
 Next: start from the data's structure, then the basic levers.
 
@@ -115,6 +115,6 @@ Try each one before you open the answer.
 
 ## Related
 <!-- bite: af0be02e-8568-4cf2-8b81-7e1ea1655d6a -->
-- [[machine-learning/00-foundations/02-what-is-a-model|what-is-a-model]]
+- [[machine-learning/01-foundations-of-ml/02-what-is-a-model|what-is-a-model]]
 - [[02-training-from-scratch-vs-fine-tuning|training-from-scratch-vs-fine-tuning]]
 - [[02-matrices|matrices]]

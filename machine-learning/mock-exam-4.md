@@ -334,7 +334,7 @@ One mark each:
 5. **Reinforcement:** no right answers, only a reward signal for the robot's actions, learned by trial and error.
 6. **Unsupervised:** the topics aren't known in advance, so the model must discover the groups.
 
-**Revise:** [[machine-learning/01-foundations-of-ml/01-types-of-learning-1|Types of Learning 1]] to [[machine-learning/01-foundations-of-ml/04-types-of-learning-4|Types of Learning 4]].
+**Revise:** [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|Types of Learning 1]] to [[machine-learning/01-foundations-of-ml/07-types-of-learning-4|Types of Learning 4]].
 
 </details>
 

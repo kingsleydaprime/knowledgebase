@@ -1,0 +1,8 @@
+{
+  "lesson": "machine-learning/01-foundations-of-ml/09-the-ml-toolkit/index.md",
+  "run": [
+    ["python3", "make_data.py"],
+    ["uv", "run", "-q", "--no-project", "--with", "pandas", "--with", "matplotlib", "python", "explore.py"]
+  ],
+  "embedded": ["make_data.py", "explore.py"]
+}

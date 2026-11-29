@@ -6,5 +6,7 @@ Questions and strong answers for machine learning and data science interviews, f
 1. [[machine-learning/interview/01-ml-and-stats-fundamentals|ML & Stats Fundamentals]] — bias/variance, evaluation metrics, leakage, A/B testing
 
 ## Related
-- [[machine-learning/index|Machine Learning]] · [[data-science/index|Data Science]]
+
+[[machine-learning/index|Machine Learning]] · [[data-science/index|Data Science]]
+
 - [[ai-engineering/interview/index|AI Engineering interview prep]]

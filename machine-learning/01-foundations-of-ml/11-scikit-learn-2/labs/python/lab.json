@@ -1,0 +1,9 @@
+{
+  "lesson": "machine-learning/01-foundations-of-ml/11-scikit-learn-2/index.md",
+  "run": [
+    ["python3", "../../../06-the-ml-toolkit/labs/python/make_data.py"],
+    ["uv", "run", "-q", "--no-project", "--with", "pandas", "--with", "scikit-learn", "python", "compare_models.py"],
+    ["uv", "run", "-q", "--no-project", "--with", "pandas", "--with", "scikit-learn", "python", "scaled_knn.py"]
+  ],
+  "embedded": ["compare_models.py", "scaled_knn.py"]
+}

@@ -59,5 +59,5 @@ Same pattern as [[cybersecurity/02-ethical-hacking/12-practice-exercises|ethical
 - [[using-ai/index|Using AI]] — the prior course for non-programmers: using LLMs as a *user*. Note 1 below assumes you've either read it or absorbed it by osmosis
 - [[machine-learning/index|Machine Learning]] · [[data-science/index|Data Science]] — the two sibling subjects
 - [[ai-engineering/projects|Projects]] · [[ai-engineering/interview/index|Interview prep]]
-- [[machine-learning/00-foundations/index|Foundations]] — what a model is, and the (light) math this path needs
+- [[machine-learning/01-foundations-of-ml/02-what-is-a-model|What Is a Model]] and [[machine-learning/00-prerequisites/index|Machine Learning: Prerequisites]] — what a model is, and the (light) maths this path needs
 - [[ai-automation/index|ai-automation/]] — the no-code angle on applied AI

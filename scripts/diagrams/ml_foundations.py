@@ -5,7 +5,7 @@ workspace, the toolkit and scikit-learn) as small SVG files.
 
 Every worked example in those lessons is computed here first and asserted, so a
 picture can never disagree with the lesson's numbers: the six-day rain example
-(what LinearRegression.fit learns), the scaler example, the self-training rounds,
+(what LinearRegression.fit learns, and the three algorithms on the same days), the scaler example, the self-training rounds,
 the corridor values, the next-word pairs and the customer groups. Graphviz (`dot`)
 must be installed. Output: machine-learning/images/ml-*.svg.
 """
@@ -473,6 +473,99 @@ def rain_fit():
     return b, w
 
 
+# ---------- What Is a Model, and Models and Algorithms ----------
+
+def knn_predict(xs, ys, x, k):
+    """Average the answers of the k stored examples nearest to x (no ties allowed)."""
+    d = sorted((abs(xi - x), yi) for xi, yi in zip(xs, ys))
+    assert k == len(d) or d[k - 1][0] < d[k][0], 'tie at the K-th neighbour'
+    return sum(y for _, y in d[:k]) / k
+
+
+def model_box():
+    b, w = rain_fit()
+    s = Svg(640, 150, 'The model as a box: the input rained = 1 goes in, the rule plates = 71 - 15 x rained '
+            'with its learned numbers works on it, and the answer 56 plates comes out')
+    mk = arrows(s)
+    box(s, 20, 45, 140, 60, '#dbeafe', 'input', 'rained = 1')
+    arrow(s, mk, 164, 75, 214, 75)
+    box(s, 218, 30, 220, 90, '#ede9fe', 'model', f'plates = {b:.0f} - {-w:.0f} x rained')
+    s.text(328, 108, f'learned numbers: {b:.0f} and {w:.0f}', 10.5, SOFT)
+    arrow(s, mk, 442, 75, 492, 75, ACCENT)
+    box(s, 496, 45, 124, 60, '#d1fae5', 'answer', f'{b + w:.0f} plates')
+    s.save('ml-model-box.svg', OUT)
+
+
+def train_vs_infer():
+    b, w = rain_fit()
+    s = Svg(660, 290, 'Training, done once: the six past days go in and the model ends up holding 71 and -15. '
+            'Inference, every morning: rained = 1 goes into the same model and 56 plates comes out, no numbers changed')
+    mk = arrows(s)
+    s.text(20, 28, 'Training: once, or now and then (slow)', 13.5, anchor='start', weight='bold')
+    box(s, 20, 44, 190, 70, '#d1fae5', 'six past days', 'plates 70 74 57 72 55 68')
+    arrow(s, mk, 214, 79, 264, 79)
+    box(s, 268, 49, 150, 60, '#fef3c7', 'learn the numbers')
+    arrow(s, mk, 422, 79, 472, 79)
+    box(s, 476, 44, 164, 70, '#ede9fe', 'model', f'holds {b:.0f} and {w:.0f}')
+    s.line(20, 140, 640, 140, '#cbd2d9', 1.2)
+    s.text(20, 170, 'Inference: every morning (fast)', 13.5, anchor='start', weight='bold')
+    box(s, 20, 190, 190, 60, '#dbeafe', 'tomorrow', 'rained = 1')
+    arrow(s, mk, 214, 220, 264, 220, ACCENT)
+    box(s, 268, 190, 150, 60, '#ede9fe', 'the same model', f'still {b:.0f} and {w:.0f}')
+    arrow(s, mk, 422, 220, 472, 220, ACCENT)
+    box(s, 476, 190, 164, 60, '#d1fae5', 'answer', f'{b + w:.0f} plates')
+    s.save('ml-train-vs-infer.svg', OUT)
+
+
+def algorithm_to_model():
+    b, w = rain_fit()
+    dry = [y for x, y in zip(RAINED, PLATES) if x == 0]
+    wet = [y for x, y in zip(RAINED, PLATES) if x == 1]
+    assert sum(dry) / len(dry) == b and sum(wet) / len(wet) - b == w   # the four steps in the lesson
+    s = Svg(680, 250, 'Six past days go into the learning algorithm, least squares, which outputs the model '
+            'plates = 71 - 15 x rained; tomorrow, rained = 1 goes into the model, which answers 56 plates')
+    mk = arrows(s)
+    box(s, 20, 40, 150, 64, '#d1fae5', 'data', 'six past days')
+    arrow(s, mk, 174, 72, 222, 72)
+    box(s, 226, 36, 190, 72, '#fef3c7', 'learning algorithm', 'least squares (the recipe)')
+    arrow(s, mk, 420, 72, 468, 72)
+    box(s, 472, 36, 188, 72, '#ede9fe', 'model (the cake)', f'plates = {b:.0f} - {-w:.0f} x rained')
+    s.text(318, 128, 'runs once; not used again until retraining', 11, SOFT)
+    box(s, 226, 160, 190, 60, '#dbeafe', 'new input', 'tomorrow: rained = 1')
+    arrow(s, mk, 420, 186, 500, 112, ACCENT)
+    arrow(s, mk, 590, 110, 590, 168, ACCENT)
+    box(s, 520, 172, 140, 56, '#d1fae5', 'answer', f'{b + w:.0f} plates')
+    s.save('ml-algorithm-to-model.svg', OUT)
+
+
+def three_algorithms():
+    b, w = rain_fit()
+    mean = sum(PLATES) / len(PLATES)
+    assert sum(PLATES) == 396 and mean == 66
+    knn = knn_predict(RAINED, PLATES, 1, 2)
+    assert knn == 56
+    assert sum([40, 50, 42, 48]) / 4 == 45        # quiz: the suya average
+    rows = [('take the average of every day', 'always say 66', mean),
+            ('least squares', f'plates = {b:.0f} - {-w:.0f} x rained', b + w),
+            ('KNN, K = 2', 'the six stored days', knn)]
+    s = Svg(700, 300, 'The same six days into three learning algorithms: the average makes "always 66" (66 for a '
+            'rainy day); least squares makes 71 - 15 x rained (56); KNN with K = 2 keeps the six days (56)')
+    mk = arrows(s)
+    box(s, 14, 116, 120, 64, '#d1fae5', 'same data', 'six past days')
+    s.text(240, 26, 'algorithm', 12, SOFT, weight='bold')
+    s.text(452, 26, 'model it makes', 12, SOFT, weight='bold')
+    s.text(626, 26, 'rainy day', 12, SOFT, weight='bold')
+    for i, (alg, model, pred) in enumerate(rows):
+        y = 40 + i * 86
+        arrow(s, mk, 138, 148, 158, y + 32)
+        box(s, 162, y, 160, 64, '#fef3c7', alg if len(alg) < 20 else 'average', None if len(alg) < 20 else 'of every day')
+        arrow(s, mk, 326, y + 32, 350, y + 32)
+        box(s, 354, y, 196, 64, '#ede9fe', model, size=12)
+        arrow(s, mk, 554, y + 32, 578, y + 32, ACCENT)
+        box(s, 582, y, 100, 64, '#d1fae5', f'{pred:.0f} plates')
+    s.save('ml-three-algorithms.svg', OUT)
+
+
 def fit_predict_flow():
     s = Svg(640, 250, 'What fit and predict do: fit takes X (the inputs) and y (the answers) and works out the '
             'model\'s numbers, here 71 and -15; predict takes new inputs and uses those numbers to give answers')
@@ -641,6 +734,10 @@ def main():
     pipeline_picture()
     knn_scale_problem()
     sales_chart()
+    model_box()
+    train_vs_infer()
+    algorithm_to_model()
+    three_algorithms()
 
 
 if __name__ == '__main__':

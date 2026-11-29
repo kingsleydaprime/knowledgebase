@@ -80,7 +80,7 @@ The identical operation, in more dimensions and more fields:
 
 - **Images (2-D convolution)** — a small kernel slides over the image: blur, sharpen, edge-detect, emboss are all `h` choices → [[computer-graphics/index|graphics]]
 - **Convolutional neural networks** — a CNN's core layer convolves learned kernels over images. **The network *learns the impulse responses*** — early layers learn edge and texture detectors, later ones learn object parts. Understanding DSP convolution is understanding what a conv layer *does* → [[machine-learning/06-computer-vision/index|computer vision]]
-- **Probability** — the distribution of a sum of two independent random variables is the convolution of their distributions → [[machine-learning/00-foundations/03-mathematics/index|the maths]]
+- **Probability** — the distribution of a sum of two independent random variables is the convolution of their distributions → [[machine-learning/00-prerequisites/01-mathematics/index|the maths]]
 
 **That a CNN and an audio filter run the same operation is not a coincidence** — both are LTI-style local weighted blends, and it's why "convolution" is one of the highest-leverage concepts to actually understand.
 

@@ -207,7 +207,7 @@ Next, [[machine-learning/03-classical-ml/22-pattern-recognition-2|Pattern Recogn
 ## Related
 <!-- bite: 8497bbcb-11dc-4031-8505-077ffb28c9d4 -->
 
-- [[machine-learning/01-foundations-of-ml/01-types-of-learning-1|What Is ML, and Its Types]]: supervised and unsupervised learning.
+- [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|What Is ML, and Its Types]]: supervised and unsupervised learning.
 - [[artificial-intelligence/index|Artificial Intelligence]]: SSG 518, the course these lessons come from.
 
 ## About this lesson

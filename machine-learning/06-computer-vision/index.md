@@ -8,5 +8,7 @@ Deep learning specialized for images — the same [[machine-learning/05-deep-lea
 
 ## Related
 - [[digital-signal-processing/05-convolution-and-lti-systems|DSP: convolution]] — what a conv layer actually computes, from the signal-processing side
-- [[machine-learning/05-deep-learning/index|Deep Learning]] — the fundamentals CNNs specialize
+
+[[machine-learning/05-deep-learning/index|Deep Learning]] — the fundamentals CNNs specialize
+
 - [[ai-engineering/09-multimodal/index|Multimodal AI]] — the applied/AI-engineer view of vision models

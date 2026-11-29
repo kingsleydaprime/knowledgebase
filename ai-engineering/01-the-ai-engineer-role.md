@@ -12,7 +12,7 @@ An AI engineer is a software developer who builds app features on top of AI mode
 You can already:
 
 - Build and test an ordinary web feature, end to end.
-- Explain in a sentence what a trained model is → [[machine-learning/00-foundations/02-what-is-a-model|what a model is]].
+- Explain in a sentence what a trained model is → [[machine-learning/01-foundations-of-ml/02-what-is-a-model|what a model is]].
 
 After this lesson you will be able to:
 
@@ -149,7 +149,7 @@ You can say what an AI engineer does, take a feature through the four-step decis
 
 ## Related
 <!-- bite: 9251f12d-426c-40fa-9685-19ae83669019 -->
-- [[machine-learning/00-foundations/01-what-is-ai|What is AI]] — where AI, ML and deep learning sit
+- [[machine-learning/01-foundations-of-ml/01-what-is-ai|What is AI]] — where AI, ML and deep learning sit
 - [[machine-learning/index|ML engineer path]] — the "train the model" sibling
 - [[ai-engineering/03-the-model-landscape|The model landscape]] — the options step 2 and step 4 choose between
 - [[ai-engineering/index|AI engineer track map]]

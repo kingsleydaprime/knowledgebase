@@ -22,7 +22,7 @@ The building block: a neuron takes inputs, multiplies each by a weight, sums the
 output = activation( w₁x₁ + w₂x₂ + … + b )
 ```
 
-That weighted sum is a [[machine-learning/00-foundations/03-mathematics/01-linear-algebra/03-dot-product|dot product]] — the same operation everywhere in ML. A single perceptron is just a linear classifier (it can only draw a straight boundary); its famous limitation is that it can't learn XOR. The fix is stacking neurons into layers.
+That weighted sum is a [[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/03-dot-product|dot product]] — the same operation everywhere in ML. A single perceptron is just a linear classifier (it can only draw a straight boundary); its famous limitation is that it can't learn XOR. The fix is stacking neurons into layers.
 
 ## The multi-layer perceptron (MLP)
 <!-- bite: b5d9689d-f4c3-4e7f-8e92-7d9fea8583b3 -->
@@ -70,7 +70,7 @@ The three shapes side by side. ReLU is flat for negatives and a straight line fo
 ## Backpropagation — how it learns
 <!-- bite: 29092880-8ff3-41b9-aa4b-8c47981ddb18 -->
 
-The core algorithm of deep learning. After the forward pass computes the loss, **backpropagation** works _backward_ through the network computing the gradient of the loss with respect to every weight — how much each weight contributed to the error — by applying the [[machine-learning/00-foundations/03-mathematics/02-calculus/03-chain-rule|chain rule]] of calculus layer by layer. Then an **optimizer** (gradient descent and its variants — [[machine-learning/00-foundations/03-mathematics/04-optimization|optimization]]) nudges each weight in the direction that reduces the loss.
+The core algorithm of deep learning. After the forward pass computes the loss, **backpropagation** works _backward_ through the network computing the gradient of the loss with respect to every weight — how much each weight contributed to the error — by applying the [[machine-learning/00-prerequisites/01-mathematics/02-calculus/03-chain-rule|chain rule]] of calculus layer by layer. Then an **optimizer** (gradient descent and its variants — [[machine-learning/00-prerequisites/01-mathematics/04-optimization|optimization]]) nudges each weight in the direction that reduces the loss.
 
 ```text
 forward pass → compute loss → backpropagate (chain rule → gradients) → optimizer updates weights → repeat
@@ -81,7 +81,7 @@ That loop, run over many batches for many epochs, _is_ training. Everything fanc
 ## Key training concepts
 <!-- bite: 5f3949cf-76f3-485a-93c4-614875ec025a -->
 
-- **Epoch** — one full pass over the training data; **batch** — the subset processed before each weight update ([[machine-learning/00-foundations/03-mathematics/04-optimization|batches]]).
+- **Epoch** — one full pass over the training data; **batch** — the subset processed before each weight update ([[machine-learning/00-prerequisites/01-mathematics/04-optimization|batches]]).
 - **Learning rate** — how big each update step is; the single most important hyperparameter. Too high diverges, too low crawls.
 - **Vanishing/exploding gradients** — in deep networks, gradients can shrink to nothing or blow up as they propagate back; ReLU, careful initialization, batch normalization, and residual connections are the fixes that made very deep networks trainable.
 - **Regularization for nets** — dropout (randomly zeroing neurons during training) and weight decay (L2) fight [[machine-learning/04-model-evaluation/04-overfitting-and-regularization|overfitting]], the same battle as everywhere.
@@ -154,8 +154,8 @@ Try each one before you open the answer.
 <!-- bite: bd074feb-df4c-4e1f-b0b7-a2057f84d4db -->
 
 - [[machine-learning/05-deep-learning/02-training-loop-in-pytorch|Training Loop in PyTorch]] — this as runnable code
-- [[machine-learning/00-foundations/03-mathematics/02-calculus/03-chain-rule|Chain Rule]] — the calculus backprop is built on
-- [[machine-learning/00-foundations/03-mathematics/04-optimization|Optimization]] — the gradient descent that updates weights
+- [[machine-learning/00-prerequisites/01-mathematics/02-calculus/03-chain-rule|Chain Rule]] — the calculus backprop is built on
+- [[machine-learning/00-prerequisites/01-mathematics/04-optimization|Optimization]] — the gradient descent that updates weights
 
 ## About this lesson
 <!-- bite: fefb238d-c553-42b6-b689-9d9930d49ef6 -->

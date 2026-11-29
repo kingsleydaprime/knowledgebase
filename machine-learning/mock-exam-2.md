@@ -232,7 +232,7 @@ In the table above, age is measured in years (a spread of 16) and visits per mon
 
 **What it shows (2 marks).** KNN only sees distances, so the feature with the biggest numbers decides them. In years, age differences (up to 8) swamped visit differences (up to 3), and visits hardly counted. After rescaling both matter, and the answer changes. That's why features are scaled (for example standardised, or min–max scaled) before KNN, and the scaler is fitted on the training data only.
 
-**Revise:** [[machine-learning/03-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]], [[machine-learning/01-foundations-of-ml/08-scikit-learn-2/index|scikit-learn 2]] (the scaler).
+**Revise:** [[machine-learning/03-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]], [[machine-learning/01-foundations-of-ml/11-scikit-learn-2/index|scikit-learn 2]] (the scaler).
 
 </details>
 

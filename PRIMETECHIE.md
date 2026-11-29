@@ -31,14 +31,14 @@ The trait is domain-independent, so the path is too. Every rank below has gates 
 | ☁️ **Infra** | Linux, cloud, containers, CI/CD, observability — [[devops/index\|devops]] |
 | 🔐 **Security** | Offence and defence, because you can't do one well without the other — [[cybersecurity/index\|cybersecurity]] |
 | 🔌 **Hardware** | Electronics, embedded, boards that physically exist — [[hardware/index\|hardware]] |
-| 🧠 **ML & Data** | Training models and reasoning from data — [[machine-learning/index\|ml-engineer]], [[data-science/index\|data-scientist]], [[machine-learning/00-foundations/03-mathematics/index\|the maths]] |
+| 🧠 **ML & Data** | Training models and reasoning from data — [[machine-learning/index\|ml-engineer]], [[data-science/index\|data-scientist]], [[machine-learning/00-prerequisites/01-mathematics/index\|the maths]] |
 
 ### Why AI is split across two columns
 
 Because it's two different jobs, and [[machine-learning/index|the Machine Learning course]] already says so: *"the sharpest line is between **ML Engineer** (trains models, needs the math and the algorithm zoo) and **AI Engineer** (uses someone else's trained models)."*
 
 - **AI engineering is software engineering.** You call an API, handle retries and timeouts, validate a schema, write an eval suite, argue about cost. It's backend work with a probabilistic dependency, and it belongs in the Software column.
-- **ML engineering isn't.** Its bedrock is [[machine-learning/00-foundations/03-mathematics/index|linear algebra, calculus, probability and optimization]] — an entire foundation no other column needs. "Knowing the layer below" means the maths, not the kernel. Its failure modes are leakage, overfitting and drift, none of which are software bugs.
+- **ML engineering isn't.** Its bedrock is [[machine-learning/00-prerequisites/01-mathematics/index|linear algebra, calculus, probability and optimization]] — an entire foundation no other column needs. "Knowing the layer below" means the maths, not the kernel. Its failure modes are leakage, overfitting and drift, none of which are software bugs.
 - **Data science isn't even engineering.** It optimises for a defensible *answer*, not shipped software — statistics, experiment design, causal inference.
 
 **You are not expected to clear all five columns at a rank.** Clear your primary discipline and get to Rank I–II literacy in the others — that's what makes you the person who can follow a problem from a web request down to a voltage rail, or from a dashboard back to a leaked feature, instead of handing it off at the boundary. The columns exist so the boundaries are visible, not so you tick every box.
@@ -141,7 +141,7 @@ Depth becomes bedrock. You stop treating infrastructure as magic because you've 
 - [ ] 🔌 **Design, order, and bring up your own PCB** — schematic → layout → fab → first power-on without releasing the smoke → [[hardware/10-kicad-basics|KiCad]], IoT Bridge PCB
 - [ ] 🔐 **Exploit something end to end in your own lab** — recon → foothold → privilege escalation → written up as a report someone could act on → [[cybersecurity/02-ethical-hacking/12-practice-exercises|practice exercises]]
 - [ ] ☁️ **Run the thing you usually rent** — self-host the database, the queue, the object store, and survive the operational reality of it
-- [ ] 🧠 **Implement the algorithm you usually import** — gradient descent and backprop by hand on a small network, or a decision tree from scratch, then check it against the library version → [[machine-learning/00-foundations/03-mathematics/04-optimization|optimization]], [[machine-learning/05-deep-learning/02-training-loop-in-pytorch|the training loop]]
+- [ ] 🧠 **Implement the algorithm you usually import** — gradient descent and backprop by hand on a small network, or a decision tree from scratch, then check it against the library version → [[machine-learning/00-prerequisites/01-mathematics/04-optimization|optimization]], [[machine-learning/05-deep-learning/02-training-loop-in-pytorch|the training loop]]
 
 **Also at this rank, whatever your column:**
 - [ ] Write concurrent code and **prove** it correct — where "prove" means a stress test that actually fails on a bad version → [[languages/01-java/02-jvm-and-concurrency/index|concurrency]]

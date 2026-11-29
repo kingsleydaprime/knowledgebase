@@ -8,7 +8,7 @@ The data files the machine-learning lessons use, so you can download them and ru
 
 | File | What it is | Made by | First used in |
 |---|---|---|---|
-| `mama_put_sales.csv` | 731 days (2024–2025) of Mama Put's jollof sales: date, weekday, weekend, rained, temp_c, payday_week, plates_sold | `make_data.py` in [[machine-learning/01-foundations-of-ml/06-the-ml-toolkit/index\|The ML Toolkit]] (seed 42) | The ML Toolkit |
+| `mama_put_sales.csv` | 731 days (2024–2025) of Mama Put's jollof sales: date, weekday, weekend, rained, temp_c, payday_week, plates_sold | `make_data.py` in [[machine-learning/01-foundations-of-ml/09-the-ml-toolkit/index\|The ML Toolkit]] (seed 42) | The ML Toolkit |
 
 Download a file from `https://raw.githubusercontent.com/kingsleydaprime/knowledgebase/main/machine-learning/data/<file>`.
 

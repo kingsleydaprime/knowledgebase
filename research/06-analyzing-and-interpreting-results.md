@@ -373,7 +373,7 @@ Next: [[research/07-research-ethics-and-integrity|Research Ethics and Integrity]
 - [[research/04-research-questions-and-hypotheses|Research Questions and Hypotheses]]: the null and alternative hypotheses being tested.
 - [[research/07-research-ethics-and-integrity|Research Ethics and Integrity]]: where p-hacking crosses into misconduct.
 - [[data-science/03-inferential-statistics|Inferential Statistics]]: significance tests and confidence intervals in depth.
-- [[machine-learning/00-foundations/03-mathematics/03-probability-and-statistics/index|Probability and Statistics]]: the foundations underneath.
+- [[machine-learning/00-prerequisites/01-mathematics/03-probability-and-statistics/index|Probability and Statistics]]: the foundations underneath.
 
 ## About this lesson
 <!-- bite: c3e8e07b-e2e4-4c7d-9b53-722fec71cf6d -->

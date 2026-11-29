@@ -176,7 +176,7 @@ $$f(\mathbf{x}) = \frac{1}{N}\sum_{i=1}^N f_i(\mathbf{x}) \qquad\Longrightarrow\
 
 ## Related
 <!-- bite: b8fcddb0-9206-4de3-b507-9f2d2e4dd998 -->
-- [[machine-learning/00-foundations/03-mathematics/04-optimization|ML Optimisation]] — the same subject from the ML side
+- [[machine-learning/00-prerequisites/01-mathematics/04-optimization|ML Optimisation]] — the same subject from the ML side
 - [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding|Root Finding]] — minimisation is root-finding on the gradient
 - [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]] — solved inside every Newton step
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]

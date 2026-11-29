@@ -58,7 +58,7 @@ The best analysis is worthless if no one acts on it. A data scientist must trans
 ## The toolkit
 <!-- bite: 0cc49540-d415-4ef0-a304-dbdf29c1cf85 -->
 
-Python (pandas, [[machine-learning/01-foundations-of-ml/06-the-ml-toolkit/index|the ML stack]]) and increasingly notebooks are standard, but data science leans on **R** more than the other paths — it's built for statistics and has unmatched packages for inference, modeling, and visualization (ggplot2). SQL is essential (the data usually lives in a database), and analysts/DS often use **BI tools** (Tableau, Power BI) and even Excel for reporting ([[data-science/05-data-visualization|visualization]]).
+Python (pandas, [[machine-learning/01-foundations-of-ml/09-the-ml-toolkit/index|the ML stack]]) and increasingly notebooks are standard, but data science leans on **R** more than the other paths — it's built for statistics and has unmatched packages for inference, modeling, and visualization (ggplot2). SQL is essential (the data usually lives in a database), and analysts/DS often use **BI tools** (Tableau, Power BI) and even Excel for reporting ([[data-science/05-data-visualization|visualization]]).
 
 ## Related
 <!-- bite: 1042151c-3081-4ee6-87a2-d0e8ac9d7cf1 -->

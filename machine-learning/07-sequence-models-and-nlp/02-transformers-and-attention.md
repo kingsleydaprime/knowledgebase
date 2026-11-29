@@ -18,7 +18,7 @@ Next: attention, the core idea.
 
 The 2017 paper "Attention Is All You Need" replaced recurrence entirely with **self-attention**. Instead of carrying a hidden state step by step ([[machine-learning/07-sequence-models-and-nlp/01-rnns-lstms-grus|RNNs]]), a transformer looks at the **whole sequence at once** and, for each element, computes how much every *other* element should influence it.
 
-Mechanically, each token is projected into three vectors — a **query**, a **key**, and a **value**. Attention scores how well a token's query matches every other token's key (via [[machine-learning/00-foundations/03-mathematics/01-linear-algebra/03-dot-product|dot products]]), normalizes those scores into weights (softmax), and produces a weighted blend of the values:
+Mechanically, each token is projected into three vectors — a **query**, a **key**, and a **value**. Attention scores how well a token's query matches every other token's key (via [[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/03-dot-product|dot products]]), normalizes those scores into weights (softmax), and produces a weighted blend of the values:
 
 ```text
 attention(Q, K, V) = softmax( Q·Kᵀ / √d ) · V
@@ -53,7 +53,7 @@ Stack these pieces into a block, then stack many blocks:
 
 - **Parallelism** — the whole sequence is processed at once, not step by step, so training uses GPUs fully (the [[machine-learning/07-sequence-models-and-nlp/01-rnns-lstms-grus|RNN bottleneck]]).
 - **Long-range dependencies** — any two positions connect directly; no decay over distance.
-- **Scale** — they keep improving with more data and parameters, which (with [[machine-learning/01-foundations-of-ml/01-types-of-learning-1|self-supervised]] pretraining on internet-scale text) is exactly what produced LLMs.
+- **Scale** — they keep improving with more data and parameters, which (with [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|self-supervised]] pretraining on internet-scale text) is exactly what produced LLMs.
 
 The one cost: attention is **O(n²)** in sequence length (every token attends to every other), which is why context windows have limits and why efficient-attention variants (FlashAttention, sparse/linear attention) are active work.
 
@@ -128,7 +128,7 @@ Try each one before you open the answer.
 <!-- bite: cb0be1f0-fb23-4bde-8f73-5350c94ee044 -->
 - [[ai-engineering/02-how-llms-work/index|How LLMs Work]] — the applied view of what these enable
 - [[machine-learning/07-sequence-models-and-nlp/01-rnns-lstms-grus|RNNs/LSTMs]] — what transformers replaced
-- [[machine-learning/00-foundations/03-mathematics/01-linear-algebra/03-dot-product|Dot Product]] — the similarity operation attention is built on
+- [[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/03-dot-product|Dot Product]] — the similarity operation attention is built on
 - [[build-your-own-shit/24-your-own-llm|Your Own LLM]] — **this note as running code**: attention built up in four stages, then blocks, training and sampling
 
 ## About this lesson

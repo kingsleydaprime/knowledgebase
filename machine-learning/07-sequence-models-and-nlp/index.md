@@ -7,6 +7,8 @@ Architectures for ordered data — text, time series, audio — culminating in t
 3. [[machine-learning/07-sequence-models-and-nlp/03-nlp-and-embeddings|03 — NLP & Embeddings]] — **[Advanced]** — tokenization, stemming/lemmatization, and word/sentence embeddings
 
 ## Related
-- [[machine-learning/05-deep-learning/index|Deep Learning]] — the fundamentals these build on
+
+[[machine-learning/05-deep-learning/index|Deep Learning]] — the fundamentals these build on
+
 - [[ai-engineering/02-how-llms-work/index|How LLMs Work]] — the applied view of the transformers this section explains from the modeling side
 - [[ai-engineering/06-rag-and-embeddings/index|RAG & Embeddings]] — embeddings put to work in applications

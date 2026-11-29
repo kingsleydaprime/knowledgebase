@@ -16,7 +16,7 @@ Next: serving itself, then versioning, safe rollout and retraining.
 ## Serving — getting predictions out of a model
 <!-- bite: e5c52d7b-79f9-43cc-b427-95570cd27519 -->
 
-At minimum, serving wraps a trained model in something that accepts a request, runs **inference** (not training — see [[machine-learning/00-foundations/02-what-is-a-model|why these are separate]]), and returns a response:
+At minimum, serving wraps a trained model in something that accepts a request, runs **inference** (not training — see [[machine-learning/01-foundations-of-ml/02-what-is-a-model|why these are separate]]), and returns a response:
 
 ```python
 from fastapi import FastAPI

@@ -9,7 +9,7 @@ Multinomial naive Bayes is a word-counting classifier that sorts text into categ
 ## Before you start
 <!-- bite: 5212160d-60b4-436c-b105-7836dc505fe0 -->
 
-You should have read [[machine-learning/03-classical-ml/11-naive-bayes-1|Naive Bayes 1]], where you met the three kinds of naive Bayes and the "naive" assumption. It helps to know [[machine-learning/00-foundations/03-mathematics/03-probability-and-statistics/03-bayes-theorem|Bayes theorem]] too.
+You should have read [[machine-learning/03-classical-ml/11-naive-bayes-1|Naive Bayes 1]], where you met the three kinds of naive Bayes and the "naive" assumption. It helps to know [[machine-learning/00-prerequisites/01-mathematics/03-probability-and-statistics/03-bayes-theorem|Bayes theorem]] too.
 
 After this lesson you will be able to:
 

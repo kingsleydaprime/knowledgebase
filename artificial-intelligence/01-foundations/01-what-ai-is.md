@@ -97,7 +97,7 @@ You'll often hear "AI" and "machine learning" used as if they mean the same thin
 
 ![Three nested boxes: artificial intelligence contains machine learning, which contains deep learning. Search, game playing, planning, and logic and rules sit inside AI but outside machine learning.](../images/ai-ml-nesting.svg)
 
-A chess program that looks ahead at every possible move and picks the best one, with no learning at all, is AI. It's in the big box but outside the machine-learning box. That kind of program is exactly what this subject teaches you to build. [[machine-learning/00-foundations/01-what-is-ai|What is AI, actually]] tells the same story from the machine-learning side.
+A chess program that looks ahead at every possible move and picks the best one, with no learning at all, is AI. It's in the big box but outside the machine-learning box. That kind of program is exactly what this subject teaches you to build. [[machine-learning/01-foundations-of-ml/01-what-is-ai|What is AI, actually]] tells the same story from the machine-learning side.
 
 ## The areas of AI
 <!-- bite: d99cf8ce-4e5e-423d-a25d-95b17627b952 -->
@@ -203,7 +203,7 @@ Next, [[artificial-intelligence/01-foundations/02-ways-of-knowing|Ways of Knowin
 ## Related
 <!-- bite: 7a96003d-5b0e-4937-8f48-4562422fc082 -->
 
-- [[machine-learning/00-foundations/01-what-is-ai|What is AI, actually]]: the same nesting of AI, machine learning and deep learning, from the machine-learning side.
+- [[machine-learning/01-foundations-of-ml/01-what-is-ai|What is AI, actually]]: the same nesting of AI, machine learning and deep learning, from the machine-learning side.
 - [[machine-learning/index|Machine Learning]]: the sub-symbolic, learning side of AI.
 
 ## About this lesson

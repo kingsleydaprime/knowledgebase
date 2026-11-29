@@ -9,7 +9,7 @@ KNN predicts from the closest points in the training data.
 ## Before you start
 <!-- bite: 1adc21c7-1c23-40ef-a22b-e6b90d54a635 -->
 
-You should know what supervised learning, classification and features are ([[machine-learning/01-foundations-of-ml/01-types-of-learning-1|What ML Is]]).
+You should know what supervised learning, classification and features are ([[machine-learning/01-foundations-of-ml/04-types-of-learning-1|What ML Is]]).
 
 After this lesson you will be able to:
 

@@ -9,7 +9,7 @@ A linear model predicts from a weighted sum of the features.
 ## Before you start
 <!-- bite: 3c3bad11-c551-4a07-bc44-c502e4a1d0bd -->
 
-You should know what regression and classification are ([[machine-learning/01-foundations-of-ml/01-types-of-learning-1|What ML Is]]) and what MSE measures ([[machine-learning/04-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]] — or come back to it).
+You should know what regression and classification are ([[machine-learning/01-foundations-of-ml/04-types-of-learning-1|What ML Is]]) and what MSE measures ([[machine-learning/04-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]] — or come back to it).
 
 After this lesson you will be able to:
 

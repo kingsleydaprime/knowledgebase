@@ -33,11 +33,12 @@ Data science, machine learning and AI engineering used to be one subject called 
 
 ## Reading order
 
-**Start with [[machine-learning/00-foundations/index|00 — Foundations]]:** what AI and a model are, the maths, and Python's data tools.
+Section 00 is the maths and Python the rest stands on. Work through it first if they're rusty. If you're comfortable with them, start at section 01 and come back to 00 whenever a lesson sends you there.
 
 **Modeling half:**
 
-1. [[machine-learning/01-foundations-of-ml/index|01-foundations-of-ml/]] — **[Beginner]** — what ML is, the five types of learning, setting up your computer, and your first models with scikit-learn (the Mama Put project starts here)
+0. [[machine-learning/00-prerequisites/index|00 — Prerequisites]] — **[Beginner → Intermediate]** — linear algebra, calculus, probability and statistics, optimisation, and Python with NumPy, pandas and charts
+1. [[machine-learning/01-foundations-of-ml/index|01 — Foundations of ML]] — **[Beginner]** — what AI and a model are, how a model differs from an algorithm, the five types of learning, setting up your computer, and your first models with scikit-learn (the Mama Put project starts here)
 2. [[machine-learning/02-working-with-data/index|02-working-with-data/]] — **[Intermediate]** — cleaning, feature engineering & scaling, train/val/test splits (data is where most ML work actually happens)
 3. [[machine-learning/03-classical-ml/index|03-classical-ml/]] — **[Intermediate]** — the classic models, one topic at a time: KNN, distance measures, LVQ, decision trees (in six parts), naive Bayes (two parts, the second a spam filter built by hand), Bayesian networks, linear models, kernel machines, clustering, PCA and inductive logic programming
 4. [[machine-learning/04-model-evaluation/index|04-model-evaluation/]] — **[Intermediate]** — the confusion matrix and classification metrics, regression metrics, overfitting, cross-validation and tuning
@@ -65,8 +66,12 @@ Data science, machine learning and AI engineering used to be one subject called 
 The original flat `ml-engineering`/`computer-vision`/`building-your-own-models` content was re-homed into this reading order (nothing dropped), and the roadmap.sh gaps filled in this pass. It's mostly `[reference]` — solid conceptual coverage with real scikit-learn/PyTorch code, but the reps are *doing*: train the models, run the experiments, ship one. Where MLOps meets infrastructure, it cross-links [[devops/index|DevOps]] rather than re-explaining Docker/k8s/CI/CD/Terraform/Prometheus.
 
 ## Related
-- [[machine-learning/00-foundations/03-mathematics/index|Mathematics]] — the linear algebra/calculus/probability these models are built on
+
+[[machine-learning/00-prerequisites/01-mathematics/index|Mathematics]] — the linear algebra/calculus/probability these models are built on
+
 - [[devops/index|DevOps]] — the operational tooling the MLOps section builds on
 - [[data-science/index|Data Science]] · [[ai-engineering/index|AI Engineering]] — the two sibling subjects
-- [[machine-learning/projects|Projects]] · [[machine-learning/interview/index|Interview prep]]
-- [[machine-learning/question-bank|Question bank]] — practice for every section, with hidden solutions
+
+[[machine-learning/projects|Projects]] · [[machine-learning/interview/index|Interview prep]]
+
+[[machine-learning/question-bank|Question bank]] — practice for every section, with hidden solutions

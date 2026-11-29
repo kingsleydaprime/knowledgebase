@@ -9,7 +9,7 @@ Naive Bayes predicts a class using probability.
 ## Before you start
 <!-- bite: bd228c71-9f6e-4173-9efb-aad57e8b2d9c -->
 
-You should know what a probability is and have met Bayes theorem ([[machine-learning/03-classical-ml/13-bayesian-networks-1|Bayesian Networks 1]] derives it, or see the [[machine-learning/00-foundations/03-mathematics/03-probability-and-statistics/03-bayes-theorem|Bayes theorem]] maths lesson).
+You should know what a probability is and have met Bayes theorem ([[machine-learning/03-classical-ml/13-bayesian-networks-1|Bayesian Networks 1]] derives it, or see the [[machine-learning/00-prerequisites/01-mathematics/03-probability-and-statistics/03-bayes-theorem|Bayes theorem]] maths lesson).
 
 After this lesson you will be able to:
 
@@ -45,7 +45,7 @@ The naive Bayes models share many strengths and weaknesses of the linear models.
 ## The naive assumption, and when to use it
 <!-- bite: 33fab239-45f7-436a-84e7-8e7eda1e4676 -->
 
-Applies [[machine-learning/00-foundations/03-mathematics/03-probability-and-statistics/03-bayes-theorem|Bayes' theorem]] with a "naive" assumption: that all features are independent given the class. That assumption is almost always false, yet the model works surprisingly well anyway — especially for **text classification** (spam filtering, sentiment):
+Applies [[machine-learning/00-prerequisites/01-mathematics/03-probability-and-statistics/03-bayes-theorem|Bayes' theorem]] with a "naive" assumption: that all features are independent given the class. That assumption is almost always false, yet the model works surprisingly well anyway — especially for **text classification** (spam filtering, sentiment):
 
 ```python
 from sklearn.naive_bayes import MultinomialNB

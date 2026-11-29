@@ -16,7 +16,7 @@ Next: the core problem, that text isn't numbers.
 ## The core problem: text isn't numbers
 <!-- bite: 0e744de0-e73f-4261-93a2-e586e24b91af -->
 
-Models do math on numbers ([[machine-learning/00-foundations/03-mathematics/01-linear-algebra/index|vectors]]); language is symbols. NLP is largely the pipeline that bridges that gap: turn raw text into numeric input, and turn model output back into text.
+Models do math on numbers ([[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/index|vectors]]); language is symbols. NLP is largely the pipeline that bridges that gap: turn raw text into numeric input, and turn model output back into text.
 
 ## Text preprocessing
 <!-- bite: d8a5af43-01aa-4d7b-a7a8-5c8b447889ee -->
@@ -34,7 +34,7 @@ For classical NLP (e.g. [[machine-learning/03-classical-ml/11-naive-bayes-1|Naiv
 ## Embeddings — representing meaning
 <!-- bite: 6ceb18ee-f474-405f-8dc1-5deabbc25f63 -->
 
-An **embedding** maps a token (or sentence, or document) to a dense [[machine-learning/00-foundations/03-mathematics/01-linear-algebra/01-vectors|vector]] such that **similar meanings land near each other** in the vector space. Unlike bag-of-words, embeddings capture semantics: "king" and "queen" are close; the famous `king − man + woman ≈ queen` vector arithmetic showed these spaces encode real relationships.
+An **embedding** maps a token (or sentence, or document) to a dense [[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/01-vectors|vector]] such that **similar meanings land near each other** in the vector space. Unlike bag-of-words, embeddings capture semantics: "king" and "queen" are close; the famous `king − man + woman ≈ queen` vector arithmetic showed these spaces encode real relationships.
 
 - **Word embeddings** (Word2Vec, GloVe) — one fixed vector per word, learned from co-occurrence. Limitation: "bank" gets one vector regardless of river-vs-money context.
 - **Contextual embeddings** (from [[machine-learning/07-sequence-models-and-nlp/02-transformers-and-attention|transformers]] like BERT) — a word's vector depends on its sentence, so "bank" differs by context. This is what modern embedding models produce.
@@ -44,7 +44,7 @@ Embeddings are learned as a byproduct of training (the input layer of any langua
 ## Why embeddings matter downstream
 <!-- bite: 7c10702c-2b9e-4ebd-9b7b-892e1347ab1f -->
 
-Embeddings are the bridge from the modeling side to the applied side: they power **semantic search**, **clustering**, **classification**, and **recommendation** ([[machine-learning/08-other-architectures/02-recommendation-systems|recsys]]) by turning "is this similar in meaning?" into "are these vectors close?" ([[machine-learning/00-foundations/03-mathematics/01-linear-algebra/03-dot-product|cosine similarity]]). This is exactly the foundation the AI-engineer [[ai-engineering/06-rag-and-embeddings/index|RAG]] system is built on — same embeddings, put to work retrieving relevant context for an LLM.
+Embeddings are the bridge from the modeling side to the applied side: they power **semantic search**, **clustering**, **classification**, and **recommendation** ([[machine-learning/08-other-architectures/02-recommendation-systems|recsys]]) by turning "is this similar in meaning?" into "are these vectors close?" ([[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/03-dot-product|cosine similarity]]). This is exactly the foundation the AI-engineer [[ai-engineering/06-rag-and-embeddings/index|RAG]] system is built on — same embeddings, put to work retrieving relevant context for an LLM.
 
 ## Modern NLP
 <!-- bite: 71021d35-b704-4085-ac57-9503d3d94c42 -->

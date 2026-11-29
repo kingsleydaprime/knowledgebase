@@ -9,7 +9,7 @@ Splitting data means keeping some of it aside so you can test the model honestly
 ## What splitting data is
 <!-- bite: 5f5acddb-c308-4f95-8883-a7f7a080ff12 -->
 
-A model's whole point is to perform well on data it hasn't seen (see [[machine-learning/00-foundations/02-what-is-a-model|generalization]]) — so evaluating it on the same data it trained on tells you almost nothing useful. Splitting data into separate, non-overlapping sets is how you get an honest read on whether a model actually generalizes.
+A model's whole point is to perform well on data it hasn't seen (see [[machine-learning/01-foundations-of-ml/02-what-is-a-model|generalization]]) — so evaluating it on the same data it trained on tells you almost nothing useful. Splitting data into separate, non-overlapping sets is how you get an honest read on whether a model actually generalizes.
 
 Next: the three sets and what each one is for.
 

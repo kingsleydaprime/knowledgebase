@@ -17,7 +17,7 @@ The maths and Python the rest of the subject stands on: vectors, derivatives and
 
 ### A dot product and a matrix times a vector
 
-→ [[machine-learning/00-foundations/03-mathematics/01-linear-algebra/03-dot-product|The Dot Product]], [[machine-learning/00-foundations/03-mathematics/01-linear-algebra/04-matrix-multiplication|Matrix Multiplication]]
+→ [[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/03-dot-product|The Dot Product]], [[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/04-matrix-multiplication|Matrix Multiplication]]
 
 **A model's weights are $w = (2, -1, 3)$ and an input is $x = (1, 4, 2)$. Find $w \cdot x$. Then multiply the matrix $\begin{pmatrix}1&2\\3&4\end{pmatrix}$ by the vector $(5, 6)$. Why is the dot product everywhere in machine learning?**
 
@@ -33,7 +33,7 @@ It's everywhere because a weighted sum is a dot product: a linear model's predic
 
 ### Gradient descent by hand
 
-→ [[machine-learning/00-foundations/03-mathematics/04-optimization|Optimization]], [[machine-learning/00-foundations/03-mathematics/02-calculus/01-derivatives|Derivatives]]
+→ [[machine-learning/00-prerequisites/01-mathematics/04-optimization|Optimization]], [[machine-learning/00-prerequisites/01-mathematics/02-calculus/01-derivatives|Derivatives]]
 
 **Run gradient descent on the loss $L(w) = (w - 3)^2$, starting at $w = 0$, with the update $w \leftarrow w - \eta \, \frac{dL}{dw}$. Do three steps with learning rate $\eta = 0.25$, then four steps with $\eta = 1.0$. What does each run show?**
 
@@ -55,7 +55,7 @@ Each step goes halfway to the minimum at $w = 3$: steady progress, with the step
 
 ### Mean, variance and Bayes' theorem
 
-→ [[machine-learning/00-foundations/03-mathematics/03-probability-and-statistics/02-expectation-and-variance|Expectation and Variance]], [[machine-learning/00-foundations/03-mathematics/03-probability-and-statistics/03-bayes-theorem|Bayes' Theorem]]
+→ [[machine-learning/00-prerequisites/01-mathematics/03-probability-and-statistics/02-expectation-and-variance|Expectation and Variance]], [[machine-learning/00-prerequisites/01-mathematics/03-probability-and-statistics/03-bayes-theorem|Bayes' Theorem]]
 
 **(a) Find the mean, variance and standard deviation (dividing by $n$) of 4, 8, 6, 2, 10. (b) A disease affects 2% of people. A test detects it in 90% of people who have it, and wrongly flags 5% of people who don't. A person tests positive. What is the probability they have the disease?**
 
@@ -73,7 +73,7 @@ Only about 27%. The disease is rare, so the 5% false alarms among the 98% health
 
 ### NumPy shapes and a pandas group-by
 
-→ [[machine-learning/00-foundations/04-python-and-data-tools/02-numpy|NumPy]], [[machine-learning/00-foundations/04-python-and-data-tools/03-pandas|pandas]]
+→ [[machine-learning/00-prerequisites/02-python-and-data-tools/02-numpy|NumPy]], [[machine-learning/00-prerequisites/02-python-and-data-tools/03-pandas|pandas]]
 
 **(a) An array `a` has shape (3, 1) and an array `b` has shape (4,). What is the shape of `a + b`, and why? (b) A table of daily plate sales has the rows (Weekday, 62), (Weekend, 90), (Weekday, 58), (Weekend, 84), (Weekday, 65) in the columns `day_type` and `plates`. What does `df.groupby("day_type")["plates"].mean()` return?**
 
@@ -91,7 +91,7 @@ The kinds of learning, and the fit, predict and fair-test recipe.
 
 ### Fit a line, and beat the baseline
 
-→ [[machine-learning/01-foundations-of-ml/07-scikit-learn-1/index|scikit-learn 1]], [[machine-learning/01-foundations-of-ml/08-scikit-learn-2/index|scikit-learn 2]]
+→ [[machine-learning/01-foundations-of-ml/10-scikit-learn-1/index|scikit-learn 1]], [[machine-learning/01-foundations-of-ml/11-scikit-learn-2/index|scikit-learn 2]]
 
 **Four days of data: $x$ = 1, 2, 3, 4 and $y$ = 3, 5, 7, 10. Fit the least-squares line $y = a + bx$, using $b = \frac{\sum(x - \bar x)(y - \bar y)}{\sum(x - \bar x)^2}$ and $a = \bar y - b\bar x$. Predict $y$ at $x = 5$. Then compare the line's mean absolute error on the four days with that of a baseline that always predicts the mean of $y$.**
 
@@ -115,7 +115,7 @@ $b = \frac{11.5}{5} = 2.3$ and $a = 6.25 - 2.3 \times 2.5 = 0.5$, so $y = 0.5 + 
 
 ### A fair test
 
-→ [[machine-learning/01-foundations-of-ml/08-scikit-learn-2/index|scikit-learn 2]]
+→ [[machine-learning/01-foundations-of-ml/11-scikit-learn-2/index|scikit-learn 2]]
 
 **Why must a model be tested on data it didn't train on? A student standardises the whole dataset, then splits it into training and test sets. What is wrong, and how do pipelines prevent it?**
 

@@ -49,7 +49,7 @@ From the SSG 503 notes:
 
 <details><summary>Solution</summary>
 
-**Weak (narrow) AI** is built for one task, such as playing chess, filtering spam or planning a route, and has no general understanding beyond it. Every AI system that exists today is narrow. **Strong (general) AI** would have human-level intelligence across any task, and possibly a mind in the full sense. It doesn't exist. See [[machine-learning/00-foundations/01-what-is-ai|What is AI, actually]].
+**Weak (narrow) AI** is built for one task, such as playing chess, filtering spam or planning a route, and has no general understanding beyond it. Every AI system that exists today is narrow. **Strong (general) AI** would have human-level intelligence across any task, and possibly a mind in the full sense. It doesn't exist. See [[machine-learning/01-foundations-of-ml/01-what-is-ai|What is AI, actually]].
 
 </details>
 

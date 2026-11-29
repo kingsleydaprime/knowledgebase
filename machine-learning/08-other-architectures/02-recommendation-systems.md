@@ -26,7 +26,7 @@ The classic approach uses only the **interaction matrix** (who interacted with w
 - **User-based** — find users similar to you, recommend what they liked.
 - **Item-based** — find items similar to ones you liked (similarity measured by *who* liked them, not their content).
 
-The scalable version is **matrix factorization**: decompose the sparse user×item matrix into learned **embeddings** — a vector for each user and each item — such that a user's predicted rating for an item is the [[machine-learning/00-foundations/03-mathematics/01-linear-algebra/03-dot-product|dot product]] of their vectors. Users and items that "go together" end up with aligned vectors. This is the same [[machine-learning/07-sequence-models-and-nlp/03-nlp-and-embeddings|embedding]] idea as everywhere else: represent things as vectors so similarity is geometry.
+The scalable version is **matrix factorization**: decompose the sparse user×item matrix into learned **embeddings** — a vector for each user and each item — such that a user's predicted rating for an item is the [[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/03-dot-product|dot product]] of their vectors. Users and items that "go together" end up with aligned vectors. This is the same [[machine-learning/07-sequence-models-and-nlp/03-nlp-and-embeddings|embedding]] idea as everywhere else: represent things as vectors so similarity is geometry.
 
 ## Content-based filtering — "similar to what you liked"
 <!-- bite: 7ef1f7f6-053e-4ef2-8f5d-87ea15a764ec -->

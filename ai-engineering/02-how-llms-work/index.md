@@ -11,9 +11,9 @@ A large language model (LLM) is a program that writes text by guessing the next 
 
 You can already:
 
-- Say what a model is: a function with adjustable numbers, fitted to data → [[machine-learning/00-foundations/02-what-is-a-model|what is a model]].
+- Say what a model is: a function with adjustable numbers, fitted to data → [[machine-learning/01-foundations-of-ml/02-what-is-a-model|what is a model]].
 - Read TypeScript and run `node --test`.
-- Know roughly what a dot product is → [[machine-learning/00-foundations/03-mathematics/01-linear-algebra/03-dot-product|dot product]]. This is only needed for the attention section.
+- Know roughly what a dot product is → [[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/03-dot-product|dot product]]. This is only needed for the attention section.
 
 After this lesson you will be able to:
 
@@ -78,7 +78,7 @@ Modern windows are large, often hundreds of thousands of tokens, but they aren't
 ## 4. Transformers and attention
 <!-- bite: 53eef7f9-8d44-49f1-afca-b2f3ee4609f8 -->
 
-Almost every modern LLM is a **transformer** (2017, "Attention Is All You Need"). Its key step is **self-attention**: for each token, the model computes how much every *other* token should influence it, then blends their information in those proportions. That is how "it" in "the trophy didn't fit in the suitcase because it was too big" ends up linked to "trophy". Mechanically, each token is a vector; the model takes [[machine-learning/00-foundations/03-mathematics/01-linear-algebra/03-dot-product|dot products]] between them and runs the results through softmax to get the attention weights.
+Almost every modern LLM is a **transformer** (2017, "Attention Is All You Need"). Its key step is **self-attention**: for each token, the model computes how much every *other* token should influence it, then blends their information in those proportions. That is how "it" in "the trophy didn't fit in the suitcase because it was too big" ends up linked to "trophy". Mechanically, each token is a vector; the model takes [[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/03-dot-product|dot products]] between them and runs the results through softmax to get the attention weights.
 
 The output of all those layers, for the last position, is one score per token in the vocabulary. **That list of scores is the only thing the network produces.** Everything after it is decoding, which is the part you control.
 
@@ -412,7 +412,7 @@ You can explain, without notes, how a model goes from a prompt to one next token
 ## Related
 <!-- bite: 46115388-5ff1-4724-880d-0a312b5ff84b -->
 - [[ai-engineering/02-how-llms-work/in-other-languages|How LLMs work in other languages]] — the same decoder in Python, Go, Java, Rust, C, C++ and C#
-- [[machine-learning/00-foundations/02-what-is-a-model|What is a model]] — the general "adjustable function" this specialises
+- [[machine-learning/01-foundations-of-ml/02-what-is-a-model|What is a model]] — the general "adjustable function" this specialises
 - [[ai-engineering/05-prompt-engineering/index|Prompt engineering]] — shaping the input to this mechanism
 - [[ai-engineering/04-calling-models/index|Calling models]] — where you set these settings in practice
 - [[ai-engineering/16-local-and-open-models/index|Local and open models]] — the laptop this lab ran on
