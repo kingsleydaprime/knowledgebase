@@ -1,0 +1,5 @@
+{
+  "lesson": "backend/03-api-engineering/08-idempotency-and-retries-1/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["breaker.ts"]
+}

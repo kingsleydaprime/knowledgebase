@@ -459,6 +459,153 @@ def retry_storm():
     s.save('ba-retry-storm.svg', OUT)
 
 
+# ---------------------------------------------------------------- Rate Limiting 1
+
+def fixed_window(times, limit, w):
+    counts, allowed = {}, 0
+    for tm in times:
+        k = tm // w
+        if counts.get(k, 0) < limit:
+            counts[k] = counts.get(k, 0) + 1; allowed += 1
+    return allowed
+
+
+def sliding_log(times, limit, w):
+    log, allowed = [], 0
+    for tm in times:
+        log = [x for x in log if x > tm - w]
+        if len(log) < limit:
+            log.append(tm); allowed += 1
+    return allowed
+
+
+def sliding_counter(times, limit, w):
+    counts, allowed = {}, 0
+    for tm in times:
+        k = tm // w
+        into = (tm - k * w) / w
+        if counts.get(k - 1, 0) * (1 - into) + counts.get(k, 0) < limit:
+            counts[k] = counts.get(k, 0) + 1; allowed += 1
+    return allowed
+
+
+def three_windows():
+    w = 60_000
+    burst = [59_500 + i * 5 for i in range(100)] + [60_000 + i * 5 for i in range(100)]
+    got = [fixed_window(burst, 100, w), sliding_log(burst, 100, w), sliding_counter(burst, 100, w)]
+    assert got == [200, 100, 101]                               # the lab's first test
+    uneven = [i * 10 for i in range(80)] + [75_000] * 60
+    assert (sliding_counter(uneven, 100, w), sliding_log(uneven, 100, w)) == (120, 140)
+    s = Svg(660, 170, 'The same 200 requests around 12:01 with a limit of 100 a minute: fixed window lets 200 through, sliding log 100, sliding counter 101')
+    x0, wd = 170, 330
+    for i, (lab, v, c) in enumerate(zip(['fixed window', 'sliding log', 'sliding counter'], got, [TRUE, ACCENT, PIX])):
+        y = 20 + i * 40
+        s.text(x0 - 10, y + 19, lab, 13, anchor='end', weight='bold')
+        s.rect(x0, y + 4, wd * v / 200, 22, c)
+        s.text(x0 + wd * v / 200 + 8, y + 20, f'{v} let through', 12, anchor='start', color=MUTED)
+    s.text(330, 158, '100 requests in the half-second before 12:01, 100 in the half-second after', 11.5, color=MUTED)
+    s.save('ba-three-windows.svg', OUT)
+
+
+def sliding_weight():
+    prev, into = 80, 0.25
+    est = prev * (1 - into)
+    assert est == 60 and 100 - est == 40                       # lesson: 60 counted, room for 40
+    s = Svg(660, 220, 'Sliding counter: a quarter of the way into this minute, the sliding window still covers three quarters of last minute, so its 80 count as 60')
+    x0, W = 40, 580
+    X = lambda m: x0 + W * m / 2          # noqa: E731   m in minutes from the start of last minute
+    s.rect(X(0), 70, X(1) - X(0), 50, '#f3f4f6', INK, 1.2)
+    s.rect(X(1), 70, X(2) - X(1), 50, '#ffffff', INK, 1.2)
+    s.text((X(0) + X(1)) / 2, 100, 'last minute: 80 requests', 13, weight='bold')
+    s.text((X(1) + X(2)) / 2, 100, 'this minute: so far 0', 13, weight='bold')
+    s.rect(X(into), 60, X(1 + into) - X(into), 70, 'none', PIX, 3)
+    s.text((X(into) + X(1 + into)) / 2, 50, 'the sliding window: the last 60 seconds', 12.5, PIX, weight='bold')
+    s.line(X(1 + into), 132, X(1 + into), 150, PIX, 2)
+    s.text(X(1 + into), 166, 'now: 15 s into this minute', 12, PIX)
+    s.text(330, 196, 'estimate = 80 × (1 − 0.25) + 0 = 60, so 40 more are allowed: it assumes the 80 were spread evenly', 12, INK)
+    s.save('ba-sliding-weight.svg', OUT)
+
+
+def forwarded_for():
+    body = '\n'.join([
+        f'c [label="phone\\n41.58.0.7\\nsends X-Forwarded-For: 1.2.3.4", {K("client")[1:-1]}];',
+        f'lb [label="our load balancer\\n10.0.0.5\\nappends 41.58.0.7", {K("lb")[1:-1]}];',
+        'api [label="Mama Put API\\nsocket address: 10.0.0.5\\nX-Forwarded-For: 1.2.3.4, 41.58.0.7"];',
+        'ans [label="read from the right, skip our own proxies:\\n41.58.0.7 (the real client)\\n1.2.3.4 is ignored: the phone wrote it", fillcolor="#d1fae5"];',
+        'c -> lb -> api -> ans;',
+    ])
+    graph('forwarded-for', 'X-Forwarded-For through a load balancer: the client can write anything at the left, so take the rightmost address that is not one of your own proxies', body, rankdir='TB')
+
+
+def limit_layers():
+    body = '\n'.join([
+        'cdn [label="CDN / WAF\\nfloods and attacks, before they reach you", fillcolor="#e0e7ff"];',
+        'lb [label="load balancer / API gateway\\ncoarse limits per IP address", fillcolor="#e0e7ff"];',
+        'app [label="your application\\nper API key, per route: the business rules"];',
+        f'dep [label="the dependency\\na connection pool of 20 is a limit too", {K("db")[1:-1]}];',
+        'cdn -> lb -> app -> dep;',
+    ])
+    graph('limit-layers', 'Rate limits in layers: the CDN stops floods, the gateway does coarse per-IP limits, the application does per-key rules, and the database pool caps the rest', body, rankdir='TB')
+
+
+# ---------------------------------------------------------------- Idempotency and Retries 1
+
+def three_outcomes():
+    s = Svg(700, 330, 'Three ways a POST can go wrong: lost on the way there (nothing happened), done but the answer lost (it happened), or a 500 (you know it failed)')
+    mk = defs(s)
+    xa, xb = 150, 520
+    for x, name in ((xa, 'phone app'), (xb, 'Mama Put API')):
+        box(s, x - 70, 10, 140, 32, FILL['client'] if x == xa else FILL['svc'], name)
+        s.line(x, 42, x, 320, GREY, 1.2, dash='4,4')
+    rows = [
+        (80, 'lost on the way there', 'no order. The phone sees: timeout', False, None),
+        (170, 'order made, answer lost', 'order 7 exists. The phone sees: timeout', True, None),
+        (260, '500 comes back', 'no order (if the server rolled back). The phone sees: 500', True, '500'),
+    ]
+    for y, label, note, arrives, back in rows:
+        end = xb - 4 if arrives else (xa + xb) / 2
+        arrow(s, mk, xa, y, end, y + 10, PIX, 1.8)
+        s.text((xa + xb) / 2, y - 6, f'POST /orders: {label}', 12.5, weight='bold')
+        if not arrives:
+            s.text(end + 10, y + 16, '✗', 18, TRUE, 'start', 'bold')
+        elif back:
+            arrow(s, mk, xb, y + 22, xa + 4, y + 32, ACCENT, 1.8)
+        else:
+            s.line(xb, y + 22, (xa + xb) / 2 + 20, y + 30, TRUE, 1.8, dash='5,4')
+            s.text((xa + xb) / 2, y + 36, '✗', 18, TRUE, 'end', 'bold')
+        s.text((xa + xb) / 2, y + 58, note, 11.5, MUTED)
+    s.save('ba-three-outcomes.svg', OUT)
+
+
+def amplification():
+    tries, layers = 3, 3
+    counts = [tries ** (i + 1) for i in range(layers)]
+    assert counts == [3, 9, 27]
+    body = '\n'.join([
+        f'c [label="1 request from the phone", {K("client")[1:-1]}];',
+        f'g [label="gateway\\nretries 3 times"];',
+        f'a [label="orders service\\nretries 3 times"];',
+        f'k [label="kitchen service\\nretries 3 times"];',
+        f'db [label="database\\n27 queries", {K("db")[1:-1]}, fillcolor="#fee2e2"];',
+        f'c -> g [label="1"]; g -> a [label="{counts[0]}"]; a -> k [label="{counts[1]}"]; k -> db [label="{counts[2]}"];',
+    ])
+    graph('amplification', 'Retries at every layer multiply: 3 tries at the gateway, the orders service and the kitchen service turn one request into 27 database queries', body)
+
+
+def breaker_states():
+    body = '\n'.join([
+        'closed [label="CLOSED\\ncalls go through", fillcolor="#d1fae5"];',
+        'open [label="OPEN\\nevery call fails at once,\\nno network", fillcolor="#fee2e2"];',
+        'half [label="HALF-OPEN\\none test call goes through", fillcolor="#fef3c7"];',
+        'closed -> open [label="3 failures in a row"];',
+        'open -> half [label="10 s cooldown over"];',
+        'half -> closed [label="test call works"];',
+        'half -> open [label="test call fails"];',
+        'closed -> closed [label="success: count back to 0"];',
+    ])
+    graph('breaker-states', 'Circuit breaker states: closed until 3 failures in a row, then open (fail fast) for a cooldown, then half-open for one test call that closes or reopens it', body)
+
+
 if __name__ == '__main__':
     resource_map(); create_then_read(); method_promises()
     problem_anatomy(); which_status()
@@ -466,3 +613,5 @@ if __name__ == '__main__':
     offset_drift(); rows_read(); cursor_holds(); cursor_anatomy()
     boundary_burst(); bucket_timeline(); four_servers(); split_race()
     lost_response(); key_states(); jitter_windows(); retry_storm()
+    three_windows(); sliding_weight(); forwarded_for(); limit_layers()
+    three_outcomes(); amplification(); breaker_states()

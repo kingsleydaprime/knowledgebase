@@ -1,0 +1,5 @@
+{
+  "lesson": "backend/03-api-engineering/06-rate-limiting-1/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["windows.ts"]
+}

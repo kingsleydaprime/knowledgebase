@@ -1,0 +1,52 @@
+<svg role="img" width="788pt" height="87pt"
+ viewBox="0.00 0.00 788.00 87.00" xmlns="http://www.w3.org/2000/svg">
+<title>Retries at every layer multiply: 3 tries at the gateway, the orders service and the kitchen service turn one request into 27 database queries</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 68.98)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-68.98 770.25,-68.98 770.25,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M159.6,-43.49C159.6,-43.49 12,-43.49 12,-43.49 6,-43.49 0,-37.49 0,-31.49 0,-31.49 0,-19.49 0,-19.49 0,-13.49 6,-7.49 12,-7.49 12,-7.49 159.6,-7.49 159.6,-7.49 165.6,-7.49 171.6,-13.49 171.6,-19.49 171.6,-19.49 171.6,-31.49 171.6,-31.49 171.6,-37.49 165.6,-43.49 159.6,-43.49"/>
+<text xml:space="preserve" text-anchor="middle" x="85.8" y="-19.89" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 request from the phone</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M306.45,-44.03C306.45,-44.03 225.6,-44.03 225.6,-44.03 219.6,-44.03 213.6,-38.03 213.6,-32.03 213.6,-32.03 213.6,-18.95 213.6,-18.95 213.6,-12.95 219.6,-6.95 225.6,-6.95 225.6,-6.95 306.45,-6.95 306.45,-6.95 312.45,-6.95 318.45,-12.95 318.45,-18.95 318.45,-18.95 318.45,-32.03 318.45,-32.03 318.45,-38.03 312.45,-44.03 306.45,-44.03"/>
+<text xml:space="preserve" text-anchor="middle" x="266.02" y="-26.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">gateway</text>
+<text xml:space="preserve" text-anchor="middle" x="266.02" y="-13.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">retries 3 times</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M172,-25.49C182.82,-25.49 193.73,-25.49 204.07,-25.49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="203.87,-28.29 211.87,-25.49 203.87,-22.69 203.87,-28.29"/>
+<text xml:space="preserve" text-anchor="middle" x="192.6" y="-26.29" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">1</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M454.8,-44.03C454.8,-44.03 372.45,-44.03 372.45,-44.03 366.45,-44.03 360.45,-38.03 360.45,-32.03 360.45,-32.03 360.45,-18.95 360.45,-18.95 360.45,-12.95 366.45,-6.95 372.45,-6.95 372.45,-6.95 454.8,-6.95 454.8,-6.95 460.8,-6.95 466.8,-12.95 466.8,-18.95 466.8,-18.95 466.8,-32.03 466.8,-32.03 466.8,-38.03 460.8,-44.03 454.8,-44.03"/>
+<text xml:space="preserve" text-anchor="middle" x="413.62" y="-26.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders service</text>
+<text xml:space="preserve" text-anchor="middle" x="413.62" y="-13.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">retries 3 times</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M318.77,-25.49C329.14,-25.49 340.13,-25.49 350.8,-25.49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="350.55,-28.29 358.55,-25.49 350.55,-22.69 350.55,-28.29"/>
+<text xml:space="preserve" text-anchor="middle" x="339.45" y="-26.29" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">3</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M607.65,-44.03C607.65,-44.03 520.8,-44.03 520.8,-44.03 514.8,-44.03 508.8,-38.03 508.8,-32.03 508.8,-32.03 508.8,-18.95 508.8,-18.95 508.8,-12.95 514.8,-6.95 520.8,-6.95 520.8,-6.95 607.65,-6.95 607.65,-6.95 613.65,-6.95 619.65,-12.95 619.65,-18.95 619.65,-18.95 619.65,-32.03 619.65,-32.03 619.65,-38.03 613.65,-44.03 607.65,-44.03"/>
+<text xml:space="preserve" text-anchor="middle" x="564.23" y="-26.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchen service</text>
+<text xml:space="preserve" text-anchor="middle" x="564.23" y="-13.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">retries 3 times</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M467.43,-25.49C477.69,-25.49 488.55,-25.49 499.13,-25.49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="498.81,-28.29 506.81,-25.49 498.81,-22.69 498.81,-28.29"/>
+<text xml:space="preserve" text-anchor="middle" x="487.8" y="-26.29" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">9</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M752.25,-46.35C752.25,-48.91 733.29,-50.98 709.95,-50.98 686.61,-50.98 667.65,-48.91 667.65,-46.35 667.65,-46.35 667.65,-4.63 667.65,-4.63 667.65,-2.08 686.61,0 709.95,0 733.29,0 752.25,-2.08 752.25,-4.63 752.25,-4.63 752.25,-46.35 752.25,-46.35"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M752.25,-46.35C752.25,-43.79 733.29,-41.72 709.95,-41.72 686.61,-41.72 667.65,-43.79 667.65,-46.35"/>
+<text xml:space="preserve" text-anchor="middle" x="709.95" y="-26.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">database</text>
+<text xml:space="preserve" text-anchor="middle" x="709.95" y="-13.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">27 queries</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M619.97,-25.49C632.49,-25.49 645.74,-25.49 658.09,-25.49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="657.81,-28.29 665.81,-25.49 657.81,-22.69 657.81,-28.29"/>
+<text xml:space="preserve" text-anchor="middle" x="643.65" y="-26.29" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">27</text>
+</g>
+</g>
+</svg>

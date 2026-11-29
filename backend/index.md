@@ -61,9 +61,9 @@ How a request physically travels, built by hand in a small `wire/` folder. See t
 - [[backend/03-api-engineering/03-versioning/index|03 — Versioning: Changing an API Without Breaking Its Clients]]: serving old and new apps from the same data, then retiring the old version.
 - [[backend/03-api-engineering/04-pagination-1/index|04 — Pagination 1: Page Numbers, and How They Go Wrong]]: sending a long list a page at a time, and why page numbers repeat and skip items.
 - [[backend/03-api-engineering/05-pagination-2/index|05 — Pagination 2: Cursors That Hold Their Place]]: pages that stay correct while the list changes and stay fast at any depth.
-- [[backend/03-api-engineering/06-rate-limiting-1/index|06 — Rate Limiting 1]]: stopping one user from overwhelming your server.
+- [[backend/03-api-engineering/06-rate-limiting-1/index|06 — Rate Limiting 1: Counting Requests, and Who They're From]]: stopping one user from overwhelming your server.
 - [[backend/03-api-engineering/07-rate-limiting-2/index|07 — Rate Limiting 2: Building a Token Bucket That Holds Across Servers]]: building the limiter, and the two mistakes that only show up with several servers.
-- [[backend/03-api-engineering/08-idempotency-and-retries-1/index|08 — Idempotency and Retries 1]]: making sure a request sent twice (say, after a bad connection) doesn't charge someone twice.
+- [[backend/03-api-engineering/08-idempotency-and-retries-1/index|08 — Idempotency and Retries 1: When You Can't Tell If It Happened]]: making sure a request sent twice (say, after a bad connection) doesn't charge someone twice.
 - [[backend/03-api-engineering/09-idempotency-and-retries-2/index|09 — Idempotency and Retries 2: Keys on the Server, Jitter on the Client]]: building idempotency keys and a client that retries safely.
 
 ### 04. Structuring a Backend (the heart of the course)

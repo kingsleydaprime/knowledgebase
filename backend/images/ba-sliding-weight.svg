@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 220" width="660" height="220" role="img">
+<title>Sliding counter: a quarter of the way into this minute, the sliding window still covers three quarters of last minute, so its 80 count as 60</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="70.0" width="290.0" height="50.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="330.0" y="70.0" width="290.0" height="50.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="185.0" y="100.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">last minute: 80 requests</text>
+<text x="475.0" y="100.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">this minute: so far 0</text>
+<rect x="112.5" y="60.0" width="290.0" height="70.0" fill="none" stroke="#3b82f6" stroke-width="3" fill-opacity="1"/>
+<text x="257.5" y="50.0" font-size="12.5" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the sliding window: the last 60 seconds</text>
+<line x1="402.5" y1="132.0" x2="402.5" y2="150.0" stroke="#3b82f6" stroke-width="2"/>
+<text x="402.5" y="166.0" font-size="12" fill="#3b82f6" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">now: 15 s into this minute</text>
+<text x="330.0" y="196.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">estimate = 80 × (1 − 0.25) + 0 = 60, so 40 more are allowed: it assumes the 80 were spread evenly</text>
+</svg>

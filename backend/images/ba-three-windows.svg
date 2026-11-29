@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 170" width="660" height="170" role="img">
+<title>The same 200 requests around 12:01 with a limit of 100 a minute: fixed window lets 200 through, sliding log 100, sliding counter 101</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="160.0" y="39.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">fixed window</text>
+<rect x="170.0" y="24.0" width="330.0" height="22.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="508.0" y="40.0" font-size="12" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">200 let through</text>
+<text x="160.0" y="79.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">sliding log</text>
+<rect x="170.0" y="64.0" width="165.0" height="22.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="343.0" y="80.0" font-size="12" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">100 let through</text>
+<text x="160.0" y="119.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">sliding counter</text>
+<rect x="170.0" y="104.0" width="166.7" height="22.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="344.6" y="120.0" font-size="12" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">101 let through</text>
+<text x="330.0" y="158.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100 requests in the half-second before 12:01, 100 in the half-second after</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg role="img" width="301pt" height="306pt"
+ viewBox="0.00 0.00 301.00 306.00" xmlns="http://www.w3.org/2000/svg">
+<title>Rate limits in layers: the CDN stops floods, the gateway does coarse per-IP limits, the application does per-key rules, and the database pool caps the rest</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 288.23)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-288.23 282.6,-288.23 282.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M252.6,-270.23C252.6,-270.23 12,-270.23 12,-270.23 6,-270.23 0,-264.23 0,-258.23 0,-258.23 0,-245.15 0,-245.15 0,-239.15 6,-233.15 12,-233.15 12,-233.15 252.6,-233.15 252.6,-233.15 258.6,-233.15 264.6,-239.15 264.6,-245.15 264.6,-245.15 264.6,-258.23 264.6,-258.23 264.6,-264.23 258.6,-270.23 252.6,-270.23"/>
+<text xml:space="preserve" text-anchor="middle" x="132.3" y="-252.84" font-family="Helvetica,Arial,sans-serif" font-size="13.00">CDN / WAF</text>
+<text xml:space="preserve" text-anchor="middle" x="132.3" y="-239.34" font-family="Helvetica,Arial,sans-serif" font-size="13.00">floods and attacks, before they reach you</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M213.98,-197.15C213.98,-197.15 50.62,-197.15 50.62,-197.15 44.62,-197.15 38.63,-191.15 38.63,-185.15 38.63,-185.15 38.63,-172.07 38.63,-172.07 38.63,-166.07 44.63,-160.07 50.63,-160.07 50.63,-160.07 213.98,-160.07 213.98,-160.07 219.98,-160.07 225.98,-166.07 225.98,-172.07 225.98,-172.07 225.98,-185.15 225.98,-185.15 225.98,-191.15 219.98,-197.15 213.98,-197.15"/>
+<text xml:space="preserve" text-anchor="middle" x="132.3" y="-179.76" font-family="Helvetica,Arial,sans-serif" font-size="13.00">load balancer / API gateway</text>
+<text xml:space="preserve" text-anchor="middle" x="132.3" y="-166.26" font-family="Helvetica,Arial,sans-serif" font-size="13.00">coarse limits per IP address</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M132.3,-232.75C132.3,-224.98 132.3,-215.71 132.3,-207.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="135.1,-207.3 132.3,-199.3 129.5,-207.3 135.1,-207.3"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M252.6,-124.06C252.6,-124.06 12,-124.06 12,-124.06 6,-124.06 0,-118.06 0,-112.06 0,-112.06 0,-98.99 0,-98.99 0,-92.99 6,-86.99 12,-86.99 12,-86.99 252.6,-86.99 252.6,-86.99 258.6,-86.99 264.6,-92.99 264.6,-98.99 264.6,-98.99 264.6,-112.06 264.6,-112.06 264.6,-118.06 258.6,-124.06 252.6,-124.06"/>
+<text xml:space="preserve" text-anchor="middle" x="132.3" y="-106.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">your application</text>
+<text xml:space="preserve" text-anchor="middle" x="132.3" y="-93.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">per API key, per route: the business rules</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M132.3,-159.67C132.3,-151.9 132.3,-142.63 132.3,-134.02"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="135.1,-134.22 132.3,-126.22 129.5,-134.22 135.1,-134.22"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M249.98,-46.35C249.98,-48.91 197.23,-50.98 132.3,-50.98 67.37,-50.98 14.63,-48.91 14.63,-46.35 14.63,-46.35 14.63,-4.63 14.63,-4.63 14.63,-2.08 67.37,0 132.3,0 197.23,0 249.98,-2.08 249.98,-4.63 249.98,-4.63 249.98,-46.35 249.98,-46.35"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M249.98,-46.35C249.98,-43.79 197.23,-41.72 132.3,-41.72 67.37,-41.72 14.63,-43.79 14.63,-46.35"/>
+<text xml:space="preserve" text-anchor="middle" x="132.3" y="-26.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the dependency</text>
+<text xml:space="preserve" text-anchor="middle" x="132.3" y="-13.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a connection pool of 20 is a limit too</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M132.3,-86.43C132.3,-78.82 132.3,-69.71 132.3,-60.92"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="135.1,-61.1 132.3,-53.1 129.5,-61.1 135.1,-61.1"/>
+</g>
+</g>
+</svg>
