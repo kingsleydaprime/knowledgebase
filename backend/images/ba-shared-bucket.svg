@@ -1,0 +1,69 @@
+<svg role="img" width="675pt" height="255pt"
+ viewBox="0.00 0.00 675.00 255.00" xmlns="http://www.w3.org/2000/svg">
+<title>All four servers share one bucket in Redis: a limit of 10 lets 10 through, whichever server each request lands on</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 237)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-237 657.15,-237 657.15,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M175.35,-127.54C175.35,-127.54 12,-127.54 12,-127.54 6,-127.54 0,-121.54 0,-115.54 0,-115.54 0,-102.46 0,-102.46 0,-96.46 6,-90.46 12,-90.46 12,-90.46 175.35,-90.46 175.35,-90.46 181.35,-90.46 187.35,-96.46 187.35,-102.46 187.35,-102.46 187.35,-115.54 187.35,-115.54 187.35,-121.54 181.35,-127.54 175.35,-127.54"/>
+<text xml:space="preserve" text-anchor="middle" x="93.67" y="-110.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">load balancer</text>
+<text xml:space="preserve" text-anchor="middle" x="93.67" y="-96.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">40 requests from chops&#45;app</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M280.95,-219C280.95,-219 235.35,-219 235.35,-219 229.35,-219 223.35,-213 223.35,-207 223.35,-207 223.35,-195 223.35,-195 223.35,-189 229.35,-183 235.35,-183 235.35,-183 280.95,-183 280.95,-183 286.95,-183 292.95,-189 292.95,-195 292.95,-195 292.95,-207 292.95,-207 292.95,-213 286.95,-219 280.95,-219"/>
+<text xml:space="preserve" text-anchor="middle" x="258.15" y="-195.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">server 1</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M128.34,-128.06C153.86,-142.51 189.06,-162.44 216.21,-177.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="214.7,-180.18 223.04,-181.69 217.46,-175.31 214.7,-180.18"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M280.95,-158C280.95,-158 235.35,-158 235.35,-158 229.35,-158 223.35,-152 223.35,-146 223.35,-146 223.35,-134 223.35,-134 223.35,-128 229.35,-122 235.35,-122 235.35,-122 280.95,-122 280.95,-122 286.95,-122 292.95,-128 292.95,-134 292.95,-134 292.95,-146 292.95,-146 292.95,-152 286.95,-158 280.95,-158"/>
+<text xml:space="preserve" text-anchor="middle" x="258.15" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">server 2</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M187.77,-126.76C196.74,-128.47 205.52,-130.15 213.64,-131.7"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="212.98,-134.42 221.37,-133.17 214.03,-128.92 212.98,-134.42"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M280.95,-97C280.95,-97 235.35,-97 235.35,-97 229.35,-97 223.35,-91 223.35,-85 223.35,-85 223.35,-73 223.35,-73 223.35,-67 229.35,-61 235.35,-61 235.35,-61 280.95,-61 280.95,-61 286.95,-61 292.95,-67 292.95,-73 292.95,-73 292.95,-85 292.95,-85 292.95,-91 286.95,-97 280.95,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="258.15" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">server 3</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M187.77,-91.81C196.74,-90.15 205.52,-88.53 213.64,-87.03"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="214.01,-89.81 221.37,-85.61 212.99,-84.31 214.01,-89.81"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M280.95,-36C280.95,-36 235.35,-36 235.35,-36 229.35,-36 223.35,-30 223.35,-24 223.35,-24 223.35,-12 223.35,-12 223.35,-6 229.35,0 235.35,0 235.35,0 280.95,0 280.95,0 286.95,0 292.95,-6 292.95,-12 292.95,-12 292.95,-24 292.95,-24 292.95,-30 286.95,-36 280.95,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="258.15" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">server 4</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M128.74,-89.92C154.12,-75.71 188.9,-56.22 215.87,-41.12"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="217.04,-43.68 222.65,-37.32 214.3,-38.79 217.04,-43.68"/>
+</g>
+<g id="node6" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M499.8,-129.86C499.8,-132.42 461.51,-134.49 414.37,-134.49 367.24,-134.49 328.95,-132.42 328.95,-129.86 328.95,-129.86 328.95,-88.14 328.95,-88.14 328.95,-85.58 367.24,-83.51 414.37,-83.51 461.51,-83.51 499.8,-85.58 499.8,-88.14 499.8,-88.14 499.8,-129.86 499.8,-129.86"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M499.8,-129.86C499.8,-127.3 461.51,-125.22 414.37,-125.22 367.24,-125.22 328.95,-127.3 328.95,-129.86"/>
+<text xml:space="preserve" text-anchor="middle" x="414.37" y="-110.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Redis</text>
+<text xml:space="preserve" text-anchor="middle" x="414.37" y="-96.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one bucket for chops&#45;app</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M290.36,-182.38C310.84,-170.16 338.11,-153.89 361.78,-139.78"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="362.91,-142.36 368.35,-135.86 360.04,-137.55 362.91,-142.36"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M293.38,-133.12C301.3,-131.53 310.1,-129.76 319.24,-127.92"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="319.7,-130.68 326.99,-126.36 318.6,-125.19 319.7,-130.68"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M293.38,-85.66C301.3,-87.2 310.1,-88.91 319.24,-90.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="318.6,-93.42 326.99,-92.2 319.67,-87.92 318.6,-93.42"/>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="#1f2933" d="M290.73,-36.63C310.99,-48.59 337.78,-64.4 361.16,-78.19"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="359.65,-80.55 367.96,-82.2 362.5,-75.73 359.65,-80.55"/>
+</g>
+<g id="node7" class="node">
+<text xml:space="preserve" text-anchor="middle" x="587.48" y="-103.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00" fill="#059669">10 let through</text>
+</g>
+</g>
+</svg>

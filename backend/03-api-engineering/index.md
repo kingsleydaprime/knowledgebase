@@ -25,12 +25,12 @@ Each lesson grows one folder, `api/`, into a small Mama Put orders API, with onl
 ### Rate limiting
 
 6. [[backend/03-api-engineering/06-rate-limiting-1/index|06 — Rate Limiting 1]]: the four algorithms, what to key on, and why in-process limiting silently doesn't work. (Old style, to be brought to the standard.)
-7. **Rate Limiting 2** (not written yet).
+7. [[backend/03-api-engineering/07-rate-limiting-2/index|07 — Rate Limiting 2: Building a Token Bucket That Holds Across Servers]]: a token bucket with no timer, 429 with `Retry-After` and `RateLimit-*`, why per-server limits multiply, and the read-then-write race fixed with one atomic step.
 
 ### Idempotency and retries
 
 8. [[backend/03-api-engineering/08-idempotency-and-retries-1/index|08 — Idempotency and Retries 1]]: a timeout doesn't tell you whether it happened; idempotency keys, backoff with jitter, circuit breakers. (Old style, to be brought to the standard.)
-9. **Idempotency and Retries 2** (not written yet).
+9. [[backend/03-api-engineering/09-idempotency-and-retries-2/index|09 — Idempotency and Retries 2: Keys on the Server, Jitter on the Client]]: an idempotency-key store (replay, 409, 422, failed work), a retrying client with full jitter that honours `Retry-After`, and a lost answer that still makes one order.
 
 Authentication and authorization have their own section, [[backend/07-auth/index|07. Auth]].
 

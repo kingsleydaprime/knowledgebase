@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 286" width="640" height="286" role="img">
+<title>Full jitter: before each retry, wait a random time between 0 and the window, which doubles each attempt (100, 200, 400 ms ...) up to a cap of 2 seconds</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="110.0" y="41.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">retry 1</text>
+<rect x="120.0" y="28.0" width="22.0" height="18.0" fill="#dbeafe" stroke="#3b82f6" stroke-width="1" fill-opacity="1"/>
+<circle cx="131.0" cy="37.0" r="4" fill="#f59e0b" stroke="none"/>
+<text x="150.0" y="42.0" font-size="12" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0 to 100 ms</text>
+<text x="110.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">retry 2</text>
+<rect x="120.0" y="64.0" width="44.0" height="18.0" fill="#dbeafe" stroke="#3b82f6" stroke-width="1" fill-opacity="1"/>
+<circle cx="142.0" cy="73.0" r="4" fill="#f59e0b" stroke="none"/>
+<text x="172.0" y="78.0" font-size="12" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0 to 200 ms</text>
+<text x="110.0" y="113.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">retry 3</text>
+<rect x="120.0" y="100.0" width="88.0" height="18.0" fill="#dbeafe" stroke="#3b82f6" stroke-width="1" fill-opacity="1"/>
+<circle cx="164.0" cy="109.0" r="4" fill="#f59e0b" stroke="none"/>
+<text x="216.0" y="114.0" font-size="12" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0 to 400 ms</text>
+<text x="110.0" y="149.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">retry 4</text>
+<rect x="120.0" y="136.0" width="176.0" height="18.0" fill="#dbeafe" stroke="#3b82f6" stroke-width="1" fill-opacity="1"/>
+<circle cx="208.0" cy="145.0" r="4" fill="#f59e0b" stroke="none"/>
+<text x="304.0" y="150.0" font-size="12" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0 to 800 ms</text>
+<text x="110.0" y="185.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">retry 5</text>
+<rect x="120.0" y="172.0" width="352.0" height="18.0" fill="#dbeafe" stroke="#3b82f6" stroke-width="1" fill-opacity="1"/>
+<circle cx="296.0" cy="181.0" r="4" fill="#f59e0b" stroke="none"/>
+<text x="480.0" y="186.0" font-size="12" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0 to 1,600 ms</text>
+<text x="110.0" y="221.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">retry 6</text>
+<rect x="120.0" y="208.0" width="440.0" height="18.0" fill="#dbeafe" stroke="#3b82f6" stroke-width="1" fill-opacity="1"/>
+<circle cx="340.0" cy="217.0" r="4" fill="#f59e0b" stroke="none"/>
+<text x="568.0" y="222.0" font-size="12" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0 to 2,000 ms</text>
+<text x="320.0" y="272.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">orange dot: the wait when random() gives 0.5, as in the lab</text>
+</svg>

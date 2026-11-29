@@ -294,8 +294,175 @@ def cursor_anatomy():
     graph('cursor-anatomy', 'Making a cursor: take the last order\'s sort key (createdAt and id), encode it as base64url, and the client sends it back as ?after=', body, rankdir='TB')
 
 
+# ---------------------------------------------------------------- Rate Limiting 2
+
+def take(bucket, capacity, per_second, now):
+    """The lab's token bucket, line for line: returns (new bucket, allowed)."""
+    tokens, last = bucket if bucket else (capacity, now)
+    tokens = min(capacity, tokens + (now - last) * per_second)
+    allowed = tokens >= 1
+    return ((tokens - 1 if allowed else tokens), now), allowed
+
+
+def boundary_burst():
+    fixed = 100 + 100                                          # 100 at 11:59:59, the counter resets, 100 at 12:00:00
+    b, allowed = None, 0
+    for _ in range(100):
+        b, ok = take(b, 100, 100 / 60, 59.0); allowed += ok
+    for _ in range(100):
+        b, ok = take(b, 100, 100 / 60, 60.0); allowed += ok
+    assert (fixed, allowed) == (200, 101)                     # lesson: 200 vs 101
+    s = Svg(720, 150, 'A limit of 100 a minute, with 100 requests just before 12:00 and 100 just after: a fixed window lets all 200 through in one second, a token bucket lets 101')
+    x0, w = 160, 300
+    for i, (lab, v, c) in enumerate((('fixed window', fixed, TRUE), ('token bucket', allowed, ACCENT))):
+        y = 24 + i * 44
+        s.text(x0 - 10, y + 20, lab, 13, anchor='end', weight='bold')
+        s.rect(x0, y + 4, w * v / 200, 24, c)
+        s.text(x0 + w * v / 200 + 8, y + 21, f'{v} let through in one second', 12, anchor='start', color=MUTED)
+    s.text(360, 136, 'limit: 100 a minute (token bucket: capacity 100, refilling 100 every 60 s)', 11.5, color=MUTED)
+    s.save('ba-boundary-burst.svg', OUT)
+
+
+def bucket_timeline():
+    cap, rate = 10, 1
+    times = [1.0] * 10 + [1 + i * 0.5 for i in range(1, 17)]   # a burst of 10 at 1 s, then a request every half second
+    b, events, level = None, [], []
+    for tm in times:
+        b, ok = take(b, cap, rate, tm)
+        events.append((tm, ok)); level.append((tm, b[0]))
+    allowed_after = [tm for tm, ok in events[10:] if ok]
+    assert sum(ok for _, ok in events[:10]) == 10
+    assert allowed_after == [2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0]   # lesson: one a second after the burst
+    s = Svg(680, 300, 'Token bucket, capacity 10, refilling 1 a second: a burst of 10 empties it, then a request every half second gets every other one through')
+    mk = defs(s)
+    x0, y0, W, H = 60, 230, 580, 180
+    X = lambda tm: x0 + W * tm / 9.5   # noqa: E731
+    Y = lambda v: y0 - H * v / cap     # noqa: E731
+    arrow(s, mk, x0, y0, x0 + W + 10, y0, INK, 1.3)
+    arrow(s, mk, x0, y0, x0, y0 - H - 14, INK, 1.3)
+    for v in (0, 5, 10):
+        s.text(x0 - 8, Y(v) + 4, str(v), 11, anchor='end')
+    for tm in range(10):
+        s.text(X(tm), y0 + 16, f'{tm} s', 11)
+    s.text(x0 + 8, y0 - H - 4, 'tokens in the bucket', 11.5, color=MUTED, anchor='start')
+    pts, prev = [f'{X(0):.1f},{Y(cap):.1f}'], (0.0, cap)
+    for tm, after in level:
+        before = min(cap, prev[1] + (tm - prev[0]) * rate)
+        pts += [f'{X(tm):.1f},{Y(before):.1f}', f'{X(tm):.1f},{Y(after):.1f}']
+        prev = (tm, after)
+    s.add(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{PIX}" stroke-width="2"/>')
+    for tm, ok in events[10:]:
+        s.circle(X(tm), y0 + 34, 5, ACCENT if ok else TRUE)
+    s.text(X(1) + 4, y0 + 52, 'green: allowed  ·  red: 429', 11.5, anchor='start', color=MUTED)
+    s.text(X(1.15), Y(9), 'burst of 10 at 1 s empties it', 11.5, anchor='start', color=INK)
+    s.save('ba-bucket-timeline.svg', OUT)
+
+
+def four_servers():
+    body = '\n'.join([
+        f'lb [label="load balancer\\n40 requests from chops-app", {K("lb")[1:-1]}];',
+        *[f's{i} [label="server {i + 1}\\nits own bucket: 10 allowed"];' for i in range(4)],
+        *[f'lb -> s{i};' for i in range(4)],
+        'note [label="40 let through: four times the limit", shape=plaintext, style="", fontcolor="#dc2626"];',
+        's3 -> note [style=invis];',
+    ])
+    graph('four-servers', 'Four servers each keeping their own count: a limit of 10 lets 40 through, one bucket on each server', body)
+    body = '\n'.join([
+        f'lb [label="load balancer\\n40 requests from chops-app", {K("lb")[1:-1]}];',
+        *[f's{i} [label="server {i + 1}"];' for i in range(4)],
+        f'r [label="Redis\\none bucket for chops-app", {K("cache")[1:-1]}];',
+        *[f'lb -> s{i}; s{i} -> r;' for i in range(4)],
+        'note [label="10 let through", shape=plaintext, style="", fontcolor="#059669"];',
+        'r -> note [style=invis];',
+    ])
+    graph('shared-bucket', 'All four servers share one bucket in Redis: a limit of 10 lets 10 through, whichever server each request lands on', body)
+
+
+def split_race():
+    sequence('split-race', 'Read then write: both servers read 5 tokens before either writes, both allow their request, and the bucket loses a token it should have spent',
+             ['server A', 'Redis', 'server B'], [
+                 ('server A', 'Redis', 'GET bucket', PIX, 'reads 5 tokens'),
+                 ('server B', 'Redis', 'GET bucket', PIX, 'also reads 5 tokens'),
+                 ('server A', 'Redis', 'SET 4, allow', ORANGE),
+                 ('server B', 'Redis', 'SET 4, allow', ORANGE, 'two spent, but the bucket says one'),
+             ])
+
+
+# ---------------------------------------------------------------- Idempotency and Retries 2
+
+def lost_response():
+    sequence('lost-response', 'A lost answer: the order is made, the 201 never arrives, the app retries with the same Idempotency-Key and gets the same order back',
+             ['phone app', 'Mama Put API'], [
+                 ('phone app', 'Mama Put API', 'POST /orders', PIX, 'Idempotency-Key: k9'),
+                 ('Mama Put API', 'phone app', '201, order 1 (lost on the way)', TRUE, 'order 1 is made and the answer saved under k9'),
+                 ('phone app', 'Mama Put API', 'POST /orders again', PIX, 'same body, same Idempotency-Key: k9'),
+                 ('Mama Put API', 'phone app', '201, order 1 (replayed)', ACCENT, 'nothing made twice'),
+             ])
+
+
+def key_states():
+    body = '\n'.join([
+        'req [label="POST with Idempotency-Key", fillcolor="#f3f4f6"];',
+        'q [label="Seen this key\\n(for this client)?", fillcolor="#f3f4f6"];',
+        'run [label="mark running,\\ndo the work"];',
+        'ok [label="save the answer\\nunder the key", fillcolor="#d1fae5"];',
+        'fail [label="work failed:\\nforget the key", fillcolor="#fef3c7"];',
+        'diff [label="422 key-reused", fillcolor="#fee2e2"];',
+        'busy [label="409 in-progress", fillcolor="#fee2e2"];',
+        'replay [label="send the saved answer\\nagain", fillcolor="#d1fae5"];',
+        'req -> q; q -> run [label="no"]; run -> ok [label="success"]; run -> fail [label="error"];',
+        'q -> diff [label="yes, different body"]; q -> busy [label="yes, still running"]; q -> replay [label="yes, done"];',
+    ])
+    graph('key-states', 'What the server does with an Idempotency-Key: new keys run the work; a running key gets 409, a finished one replays its answer, and a different body gets 422', body, rankdir='TB')
+
+
+def jitter_windows():
+    base, cap = 100, 2000
+    windows = [min(cap, base * 2 ** a) for a in range(6)]
+    assert windows == [100, 200, 400, 800, 1600, 2000]
+    assert [int(0.5 * w) for w in windows] == [50, 100, 200, 400, 800, 1000]   # the lab's backoff with random = 0.5
+    s = Svg(640, 70 + 36 * len(windows), 'Full jitter: before each retry, wait a random time between 0 and the window, which doubles each attempt (100, 200, 400 ms ...) up to a cap of 2 seconds')
+    x0, w = 120, 440
+    for i, win in enumerate(windows):
+        y = 24 + i * 36
+        s.text(x0 - 10, y + 17, f'retry {i + 1}', 12.5, anchor='end')
+        s.rect(x0, y + 4, w * win / cap, 18, '#dbeafe', PIX, 1)
+        s.circle(x0 + w * win / cap / 2, y + 13, 4, ORANGE)
+        s.text(x0 + w * win / cap + 8, y + 18, f'0 to {win:,} ms', 12, anchor='start', color=MUTED)
+    s.text(320, 70 + 36 * len(windows) - 14, 'orange dot: the wait when random() gives 0.5, as in the lab', 11.5, color=MUTED)
+    s.save('ba-jitter-windows.svg', OUT)
+
+
+def retry_storm():
+    import random
+    rnd = random.Random(9)
+    clients = 1000
+    lockstep = [0] * 10
+    lockstep[9] = clients                                       # every client waited exactly 1 s
+    spread = [0] * 10
+    for _ in range(clients):
+        spread[min(9, int(rnd.random() * 1000) // 100)] += 1
+    assert sum(spread) == clients and max(spread) < 130
+    s = Svg(660, 250, 'Retries from 1,000 clients in the second after an outage ends: with a fixed 1 s wait all 1,000 arrive at once; with full jitter about 100 arrive in each tenth of a second')
+    x0, y0, W, H = 70, 200, 560, 150
+    for i in range(10):
+        bx = x0 + i * W / 10
+        hl = H * lockstep[i] / clients
+        hs = H * spread[i] / clients
+        s.rect(bx + 4, y0 - hl, W / 20 - 6, hl, TRUE)
+        s.rect(bx + W / 20, y0 - hs, W / 20 - 6, hs, ACCENT)
+        s.text(bx + W / 20, y0 + 16, f'{i * 100}', 10.5)
+    s.line(x0, y0, x0 + W, y0, INK, 1.2)
+    s.text(x0 + W / 2, y0 + 34, 'milliseconds after the outage ends (each bar: 100 ms)', 11.5, color=MUTED)
+    s.text(x0 + W - 60, y0 - H - 6, 'fixed wait: 1,000 at once', 12, TRUE, 'end', 'bold')
+    s.text(x0 + 10, y0 - 40, f'full jitter: at most {max(spread)} per 100 ms', 12, ACCENT, 'start', 'bold')
+    s.save('ba-retry-storm.svg', OUT)
+
+
 if __name__ == '__main__':
     resource_map(); create_then_read(); method_promises()
     problem_anatomy(); which_status()
     two_views(); retirement_timeline()
     offset_drift(); rows_read(); cursor_holds(); cursor_anatomy()
+    boundary_burst(); bucket_timeline(); four_servers(); split_race()
+    lost_response(); key_states(); jitter_windows(); retry_storm()

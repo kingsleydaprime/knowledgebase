@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" width="720" height="150" role="img">
+<title>A limit of 100 a minute, with 100 requests just before 12:00 and 100 just after: a fixed window lets all 200 through in one second, a token bucket lets 101</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="150.0" y="44.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">fixed window</text>
+<rect x="160.0" y="28.0" width="300.0" height="24.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="468.0" y="45.0" font-size="12" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">200 let through in one second</text>
+<text x="150.0" y="88.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">token bucket</text>
+<rect x="160.0" y="72.0" width="151.5" height="24.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="319.5" y="89.0" font-size="12" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">101 let through in one second</text>
+<text x="360.0" y="136.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">limit: 100 a minute (token bucket: capacity 100, refilling 100 every 60 s)</text>
+</svg>

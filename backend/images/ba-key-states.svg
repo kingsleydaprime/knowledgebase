@@ -1,0 +1,78 @@
+<svg role="img" width="674pt" height="315pt"
+ viewBox="0.00 0.00 674.00 315.00" xmlns="http://www.w3.org/2000/svg">
+<title>What the server does with an Idempotency-Key: new keys run the work; a running key gets 409, a finished one replays its answer, and a different body gets 422</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 296.74)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-296.74 655.85,-296.74 655.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M409.23,-278.74C409.23,-278.74 244.38,-278.74 244.38,-278.74 238.38,-278.74 232.38,-272.74 232.38,-266.74 232.38,-266.74 232.38,-254.74 232.38,-254.74 232.38,-248.74 238.38,-242.74 244.38,-242.74 244.38,-242.74 409.23,-242.74 409.23,-242.74 415.23,-242.74 421.23,-248.74 421.23,-254.74 421.23,-254.74 421.23,-266.74 421.23,-266.74 421.23,-272.74 415.23,-278.74 409.23,-278.74"/>
+<text xml:space="preserve" text-anchor="middle" x="326.8" y="-255.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST with Idempotency&#45;Key</text>
+</g>
+<g id="node2" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M371.73,-205.74C371.73,-205.74 281.88,-205.74 281.88,-205.74 275.88,-205.74 269.88,-199.74 269.88,-193.74 269.88,-193.74 269.88,-180.66 269.88,-180.66 269.88,-174.66 275.88,-168.66 281.88,-168.66 281.88,-168.66 371.73,-168.66 371.73,-168.66 377.73,-168.66 383.73,-174.66 383.73,-180.66 383.73,-180.66 383.73,-193.74 383.73,-193.74 383.73,-199.74 377.73,-205.74 371.73,-205.74"/>
+<text xml:space="preserve" text-anchor="middle" x="326.8" y="-188.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Seen this key</text>
+<text xml:space="preserve" text-anchor="middle" x="326.8" y="-174.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(for this client)?</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M326.8,-242.42C326.8,-234.4 326.8,-224.68 326.8,-215.7"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="329.6,-215.87 326.8,-207.87 324,-215.87 329.6,-215.87"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M165.1,-121.41C165.1,-121.41 86.5,-121.41 86.5,-121.41 80.5,-121.41 74.5,-115.41 74.5,-109.41 74.5,-109.41 74.5,-96.33 74.5,-96.33 74.5,-90.33 80.5,-84.33 86.5,-84.33 86.5,-84.33 165.1,-84.33 165.1,-84.33 171.1,-84.33 177.1,-90.33 177.1,-96.33 177.1,-96.33 177.1,-109.41 177.1,-109.41 177.1,-115.41 171.1,-121.41 165.1,-121.41"/>
+<text xml:space="preserve" text-anchor="middle" x="125.8" y="-104.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mark running,</text>
+<text xml:space="preserve" text-anchor="middle" x="125.8" y="-90.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">do the work</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M282.69,-168.13C252.03,-155.57 211.02,-138.78 178.62,-125.51"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="180.02,-123.05 171.55,-122.61 177.9,-128.23 180.02,-123.05"/>
+<text xml:space="preserve" text-anchor="middle" x="244.33" y="-140.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M301.98,-120.87C301.98,-120.87 213.62,-120.87 213.62,-120.87 207.62,-120.87 201.62,-114.87 201.62,-108.87 201.62,-108.87 201.62,-96.87 201.62,-96.87 201.62,-90.87 207.62,-84.87 213.62,-84.87 213.62,-84.87 301.98,-84.87 301.98,-84.87 307.98,-84.87 313.98,-90.87 313.98,-96.87 313.98,-96.87 313.98,-108.87 313.98,-108.87 313.98,-114.87 307.98,-120.87 301.98,-120.87"/>
+<text xml:space="preserve" text-anchor="middle" x="257.8" y="-97.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">422 key&#45;reused</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M296.78,-168.18C290.01,-163.13 283.28,-157.2 278.05,-150.66 273.15,-144.54 269.22,-137.05 266.17,-129.87"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="268.81,-128.94 263.32,-122.49 263.59,-130.96 268.81,-128.94"/>
+<text xml:space="preserve" text-anchor="middle" x="321.93" y="-140.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes, different body</text>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M442.48,-120.87C442.48,-120.87 351.12,-120.87 351.12,-120.87 345.12,-120.87 339.12,-114.87 339.12,-108.87 339.12,-108.87 339.12,-96.87 339.12,-96.87 339.12,-90.87 345.12,-84.87 351.12,-84.87 351.12,-84.87 442.48,-84.87 442.48,-84.87 448.48,-84.87 454.48,-90.87 454.48,-96.87 454.48,-96.87 454.48,-108.87 454.48,-108.87 454.48,-114.87 448.48,-120.87 442.48,-120.87"/>
+<text xml:space="preserve" text-anchor="middle" x="396.8" y="-97.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">409 in&#45;progress</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M350.08,-168.16C356.19,-162.86 362.55,-156.83 367.8,-150.66 373.32,-144.18 378.52,-136.54 382.94,-129.33"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="385.33,-130.78 386.98,-122.47 380.51,-127.94 385.33,-130.78"/>
+<text xml:space="preserve" text-anchor="middle" x="414.29" y="-140.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes, still running</text>
+</g>
+<g id="node8" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M625.85,-121.41C625.85,-121.41 491.75,-121.41 491.75,-121.41 485.75,-121.41 479.75,-115.41 479.75,-109.41 479.75,-109.41 479.75,-96.33 479.75,-96.33 479.75,-90.33 485.75,-84.33 491.75,-84.33 491.75,-84.33 625.85,-84.33 625.85,-84.33 631.85,-84.33 637.85,-90.33 637.85,-96.33 637.85,-96.33 637.85,-109.41 637.85,-109.41 637.85,-115.41 631.85,-121.41 625.85,-121.41"/>
+<text xml:space="preserve" text-anchor="middle" x="558.8" y="-104.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">send the saved answer</text>
+<text xml:space="preserve" text-anchor="middle" x="558.8" y="-90.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">again</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M384.33,-173.04C407.72,-167.09 434.84,-159.42 458.8,-150.66 477.98,-143.65 498.53,-134.37 515.97,-125.92"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="516.95,-128.56 522.9,-122.52 514.49,-123.53 516.95,-128.56"/>
+<text xml:space="preserve" text-anchor="middle" x="507.34" y="-140.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes, done</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M105.6,-37.08C105.6,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 105.6,0 105.6,0 111.6,0 117.6,-6 117.6,-12 117.6,-12 117.6,-25.08 117.6,-25.08 117.6,-31.08 111.6,-37.08 105.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="58.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">save the answer</text>
+<text xml:space="preserve" text-anchor="middle" x="58.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">under the key</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M111.26,-84.01C101.93,-72.54 89.68,-57.48 79.36,-44.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="81.72,-43.27 74.5,-38.83 77.37,-46.8 81.72,-43.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.44" y="-55.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">success</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M231.35,-37.08C231.35,-37.08 154.25,-37.08 154.25,-37.08 148.25,-37.08 142.25,-31.08 142.25,-25.08 142.25,-25.08 142.25,-12 142.25,-12 142.25,-6 148.25,0 154.25,0 154.25,0 231.35,0 231.35,0 237.35,0 243.35,-6 243.35,-12 243.35,-12 243.35,-25.08 243.35,-25.08 243.35,-31.08 237.35,-37.08 231.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="192.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">work failed:</text>
+<text xml:space="preserve" text-anchor="middle" x="192.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">forget the key</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M140.34,-84.01C149.67,-72.54 161.92,-57.48 172.24,-44.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="174.23,-46.8 177.1,-38.83 169.88,-43.27 174.23,-46.8"/>
+<text xml:space="preserve" text-anchor="middle" x="174.94" y="-55.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">error</text>
+</g>
+</g>
+</svg>
