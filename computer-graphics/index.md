@@ -35,18 +35,21 @@ Read 01 to 09 in order: 03 to 08 are one topic, line drawing, in six parts. 10 (
 6. [[computer-graphics/06-line-drawing-and-antialiasing-4|06 — Line Drawing and Antialiasing 4: Bresenham for Steep Slopes and Every Direction]]: the exam derivation, and one program for every line.
 7. [[computer-graphics/07-line-drawing-and-antialiasing-5|07 — Line Drawing and Antialiasing 5: The Midpoint View and Drawing Shapes]]: the same algorithm seen another way, then polygons and dashed lines.
 8. [[computer-graphics/08-line-drawing-and-antialiasing-6|08 — Line Drawing and Antialiasing 6: Antialiasing]]: making the staircase edges of lines look smooth.
+- [[computer-graphics/checkpoint-1|Checkpoint 1: Screens and Lines]]: a 1-hour test on everything in lessons 01 to 08.
 9. [[computer-graphics/09-circles-and-polygon-filling|09 — Circles and Polygon Filling]]: drawing circles and ellipses, and colouring in the inside of a shape.
 10. [[computer-graphics/10-clipping|10 — Clipping]]: cutting off the parts of a drawing that fall outside the window you're looking through.
 11. [[computer-graphics/11-vectors-1|11 — Vectors 1: Points, Vectors and the Journey from A to B]]: what a vector is, and why the vector from A to B is B − A.
 12. [[computer-graphics/12-vectors-2|12 — Vectors 2: The Line Between Two Points]]: one number, t, that reaches every point between A and B; used for lines, animation, colours and rays.
 13. [[computer-graphics/13-vectors-3|13 — Vectors 3: The Dot and Cross Products]]: how much two vectors point the same way, why lighting needs it, and how to find which way a triangle faces.
 14. [[computer-graphics/14-2d-and-3d-transformations|14 — 2D and 3D Transformations]]: moving, turning and resizing shapes with matrices.
+- [[computer-graphics/checkpoint-2|Checkpoint 2: Circles, Clipping, Vectors and Transformations]]: a 1-hour test on everything in lessons 01 to 14.
 15. [[computer-graphics/15-curves-1|15 — Curves 1: Bézier Curves from Straight Lines]]: how three points and the line formula, used three times, make a smooth curve.
 16. [[computer-graphics/16-curves-2|16 — Curves 2: The Bézier Formula and Pascal's Triangle]]: turning those steps into one formula, and where its numbers come from.
 17. [[computer-graphics/17-curves-3|17 — Curves 3: The Cubic Bézier: Velocity and End Conditions]]: the 4-point curve, how fast it moves, and control points from velocities.
 18. [[computer-graphics/18-curves-4|18 — Curves 4: de Casteljau, Splitting and Drawing with Lines]]: how a computer actually draws a curve on the screen.
 19. [[computer-graphics/19-curves-5|19 — Curves 5: B-splines and Other Curve Families]]: long curves with local control, and curves that pass through every point.
 20. [[computer-graphics/20-visible-surface-detection|20 — Visible Surface Detection]]: working out which objects are in front, so hidden ones aren't drawn.
+- [[computer-graphics/checkpoint-3|Checkpoint 3: Curves and Visible Surfaces]]: a 1-hour test on all of Part 1, lessons 01 to 20.
 
 ### Part 2: How modern 3D pictures are made
 
@@ -79,6 +82,9 @@ Read 01 to 09 in order: 03 to 08 are one topic, line drawing, in six parts. 10 (
 
 - [[computer-graphics/mock-exam-1|SSG 511 Mock Exam 1: The 2025/26 Paper]]: the real exam as a 2-hour timed paper, with worked answers.
 - [[computer-graphics/mock-exam-2|SSG 511 Mock Exam 2]]: a second 2-hour paper in the same format, with new questions.
+- [[computer-graphics/mock-exam-3|SSG 511 Mock Exam 3]]: a third 2-hour paper in the same format, with new questions, including lighting from Part 2.
+- [[computer-graphics/question-bank|Computer Graphics Question Bank]]: the SSG 511 assignment and supplementary questions solved, plus new ones for each topic. No timer, no points.
+- **Checkpoint exams**: 1-hour papers after lessons 08, 14 and 20, each covering everything so far. Each sits in the lesson list above at the end of its lessons: [[computer-graphics/checkpoint-1|Checkpoint 1]], [[computer-graphics/checkpoint-2|Checkpoint 2]] and [[computer-graphics/checkpoint-3|Checkpoint 3]].
 
 ## Key ideas to remember
 

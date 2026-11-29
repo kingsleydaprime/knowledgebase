@@ -2,6 +2,8 @@
 
 > **[Intermediate]** · Every exam and assignment question from SSG 511 (Computer Graphics, Systems Engineering, first semester 2025/2026) in one place, **left unsolved on purpose.** Each one points to the note that teaches the method. Where a figure or matrix was missing from the source text, that is flagged — the question can't be answered without it.
 
+**Worked answers** are in two places: the exam paper is [[computer-graphics/mock-exam-1|SSG 511 Mock Exam 1]], and the assignment and supplementary questions are solved in the [[computer-graphics/question-bank|Computer Graphics Question Bank]].
+
 **How to use this:** attempt closed-book, then check with the runnable code in the linked note (the Bresenham, Liang–Barsky and de Casteljau scripts are independent checks on hand work). **Answers are deliberately not here** — the value is in the attempt.
 
 ---
@@ -51,14 +53,14 @@ Develop a program to implement Bresenham's line drawing algorithm. Ensure it use
 
 | Question | Topic | Note | In the lecture-note PDF? |
 |---|---|---|---|
-| 1(a) | Why line algorithms matter; Bresenham vs DDA | 13 | Partly (pp. 2–3) |
-| 1(b) | Bresenham derivation, $m > 1$; table | 13 | **No** |
-| 1(c) | Cubic Bézier: position, velocity, control points, $t = \tfrac12$, first half | 17 | Yes (pp. 104–107) |
-| 2 | Transform a square with three matrices | 16 | Yes (ch. 3, pp. 10–16) |
-| 3 | Inkjet breakup in COMSOL | 20 | **No** — needs the lecturer's material |
-| 4 | Transform a cone in 3D | 16 | Yes (§5.5, p. 27) |
-| 5 | Cohen–Sutherland: description and five lines | 15 | **No** |
-| 6 | Bresenham program, three use cases | 13 | **No** |
+| 1(a) | Why line algorithms matter; Bresenham vs DDA | 03–05 | Partly (pp. 2–3) |
+| 1(b) | Bresenham derivation, $m > 1$; table | 06 | **No** |
+| 1(c) | Cubic Bézier: position, velocity, control points, $t = \tfrac12$, first half | 17–18 | Yes (pp. 104–107) |
+| 2 | Transform a square with three matrices | 14 | Yes (ch. 3, pp. 10–16) |
+| 3 | Inkjet breakup in COMSOL | 33 | **No** — needs the lecturer's material |
+| 4 | Transform a cone in 3D | 14 | Yes (§5.5, p. 27) |
+| 5 | Cohen–Sutherland: description and five lines | 10 | **No** |
+| 6 | Bresenham program, three use cases | 06 | **No** |
 
 **Strategy:** Q1 is compulsory, and Q2, Q4, Q5 and Q6 are all covered — **Q3 is the one to leave until last or skip.** **Study order:** Bresenham first (Q1b is 15 marks and Q6 reuses it), then Bézier (Q1c), transformations (Q2, Q4), Cohen–Sutherland (Q5).
 

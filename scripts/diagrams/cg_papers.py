@@ -549,6 +549,22 @@ def mock3():
              'The window from (10,10) to (50,40) and three lines: L1 from (0,20) to (30,50) keeps (10,30) to (20,40); '
              'L2 is inside and kept whole; L3 lies right of the window and is rejected',
              (0, 62), (0, 52), sc=7)
+
+    # Q1(a): frame buffer for 1280 x 1024 at 24 bits per pixel, refreshed at 60 Hz
+    assert 1280 * 1024 * 24 // 8 == 3_932_160 and F(3_932_160, 2 ** 20) == F(15, 4)   # 3.75 MiB
+    assert 1280 * 1024 * 60 == 78_643_200 and close(1000 / 60, 16.667)
+
+    # Q6: DDA and Bresenham agree forwards, differ backwards
+    for a in ((0, 0, 7, 3), (2, 1, 5, 9)):
+        assert dda_points(*a)[0] == bresenham_trace(*a)[0], a
+    assert dda_points(0, 0, 7, 3)[0] == [(0, 0), (1, 0), (2, 1), (3, 1), (4, 2), (5, 2), (6, 3), (7, 3)]
+    assert dda_points(2, 1, 5, 9)[0] == [(2, 1), (2, 2), (3, 3), (3, 4), (4, 5), (4, 6), (4, 7), (5, 8), (5, 9)]
+    d, b = dda_points(4, 2, 0, 0)[0], bresenham_trace(4, 2, 0, 0)[0]
+    assert d == [(4, 2), (3, 2), (2, 1), (1, 1), (0, 0)], d
+    assert b == [(4, 2), (3, 1), (2, 1), (1, 0), (0, 0)], b
+    assert bresenham_trace(4, 2, 0, 0)[1] == [0, -4, 0, -4]
+    assert sorted(dda_points(0, 0, 4, 2)[0]) == sorted(d)          # DDA backwards = DDA forwards
+    assert sorted(bresenham_trace(0, 0, 4, 2)[0]) == sorted(d) != sorted(b)
     print('mock 3 ok')
 
 
@@ -587,6 +603,11 @@ def checkpoints():
     assert [(x, y) for x, y, _ in midpoint_circle_trace(6)] == [(0, 6), (1, 6), (2, 6), (3, 5), (4, 4)]
     assert [p for *_, p in midpoint_circle_trace(6)] == [-5, -2, 3, 0, 1]
     assert 3 - 2 * 9 == -15
+    mir = {(a + 10, b + 10) for a, b in ((2, 6), (6, 2), (-2, 6), (-6, 2), (2, -6), (6, -2), (-2, -6), (-6, -2))}
+    assert mir == {(12, 16), (16, 12), (8, 16), (4, 12), (12, 4), (16, 8), (8, 4), (4, 8)}
+    assert 2 + (3 - 1) * F(8 - 2, 4 - 1) == 6                   # same edge, scan line y = 3
+    assert 1920 * 1080 * 32 // 8 == 8_294_400
+    assert close(2 + 10 * F(5, 6), 10.333) and 3 + 6 * F(8, 10) == F(39, 5)   # C-S: top hit, then right edge
     assert (2 + F(1, 3) * 0, F(8 - 2, 4 - 1)) and (2 + (2 - 1) * F(6, 3)) == 4     # scan-line: x = 2 + (y-1)*2
     win = (10, 10, 40, 30)
     assert [code(p, win) for p in ((5, 35), (45, 20), (20, 5), (25, 20))] == ['1001', '0010', '0100', '0000']
@@ -623,6 +644,18 @@ def checkpoints():
     assert seg_distance((1, 7), (0, 0), (8, 6)) == (0.5, (4.0, 3.0), 5.0)
     assert lerp((0, 0), (8, 4), F(1, 4)) == (2, 1) and lerp((0, 0), (8, 4), F(3, 4)) == (6, 3)
     assert dot((0, 0, -1), (0, 0.6, 0.8)) == -0.8          # facing the eye: kept
+    # extra checkpoint-3 numbers
+    pts, ps, _ = bresenham_trace(0, 0, 6, 4)
+    assert pts == [(0, 0), (1, 1), (2, 1), (3, 2), (4, 3), (5, 3), (6, 4)] and ps == [2, -2, 6, 2, -2, 6], (pts, ps)
+    assert dot((3, -1, 2), (1, 4, 0)) == -1
+    assert close(math.sqrt(14) * math.sqrt(17), 15.43) and round(math.degrees(math.acos(-1 / math.sqrt(14 * 17)))) == 94
+    assert lerp((0, 0), (8, 4), F(3, 4)) == (6, 3)              # Chaikin Q = 3/4 P0 + 1/4 P1 is lerp at 1/4
+    depth, colour = 0, 'background'                             # SSG 511: cleared to 0, larger z is nearer
+    for c, z in (('red', 0.3), ('green', 0.7), ('blue', 0.5)):
+        if z > depth:
+            depth, colour = z, c
+    assert (colour, depth) == ('green', 0.7)
+    assert [math.comb(3, i) for i in range(4)] == [1, 3, 3, 1]
     assert dot((0, 0, -1), (0, 0.6, -0.8)) == 0.8          # facing away: culled
     curve_pic(P, 'paper-cp3-casteljau.svg',
               'de Casteljau at t = 1/2 on P0(0,0), P1(2,6), P2(8,6), P3(10,0): the control polygon dashed, the curve '
@@ -651,9 +684,12 @@ def bank():
     assert bresenham_trace(10, 10, 50, 50)[0] == [(10 + i, 10 + i) for i in range(41)]
     assert bresenham_trace(50, 10, 10, 50)[0] == [(50 - i, 10 + i) for i in range(41)]
     assert bresenham_trace(50, 10, 10, 50)[1][:3] == [40, 40, 40]
+    assert (30, 30) in bresenham_trace(10, 10, 50, 50)[0] and (30, 30) in bresenham_trace(50, 10, 10, 50)[0]
+    assert set(bresenham_trace(50, 10, 10, 50)[1]) == {40}
 
     # A-8: hexagon centre (100,100), r = 50
     verts = [(100 + 50 * math.cos(math.radians(60 * i)), 100 + 50 * math.sin(math.radians(60 * i))) for i in range(6)]
+    assert close(verts[1], (125, 143.30)) and close(verts[4], (75, 56.70))
     assert [(half_up(x), half_up(y)) for x, y in verts] == [(150, 100), (125, 143), (75, 143), (50, 100), (75, 57), (125, 57)]
 
     # A-9: dashed rectangle, on = 4, off = 3, pattern carried round the corners
@@ -690,9 +726,12 @@ def bank():
     assert cubic(P, F(1, 2)) == (F(15, 4), 1, F(17, 8))
     assert split(P, F(1, 2))[0] == [(1, 0, 1), (2, 0, 1), (3, F(1, 2), F(3, 2)), (F(15, 4), 1, F(17, 8))]
 
+    L = casteljau(P, F(1, 2))
+    assert L[1] == [(2, 0, 1), (4, 1, 2), (5, 2, F(7, 2))] and L[2] == [(3, F(1, 2), F(3, 2)), (F(9, 2), F(3, 2), F(11, 4))]
     # B-9: P0(0,0), P1(2,0), P2(0,2), P3(4,4)
     L = casteljau([(0, 0), (2, 0), (0, 2), (4, 4)], F(1, 2))
     assert L[1] == [(1, 0), (1, 1), (2, 3)] and L[2] == [(1, F(1, 2)), (F(3, 2), 2)] and L[3] == [(F(5, 4), F(5, 4))]
+    assert F(4 - 2, 4 - 0) == F(1, 2)                          # end slope along P2P3
 
     # B-10: P0=(0,0), v0=(6,0); P3=(0,4), v1=(-12,0)
     P = end_conditions((0, 0), (6, 0), (0, 4), (-12, 0))
