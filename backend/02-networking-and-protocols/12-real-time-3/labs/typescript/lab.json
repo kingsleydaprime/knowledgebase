@@ -1,0 +1,13 @@
+{
+  "lesson": "backend/02-networking-and-protocols/12-real-time-3/index.md",
+  "run": [
+    [
+      "node",
+      "--test"
+    ]
+  ],
+  "embedded": [
+    "ws-frames.ts",
+    "echo-server.ts"
+  ]
+}

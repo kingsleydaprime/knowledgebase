@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 210" width="660" height="210" role="img">
+<title>The same dish as JSON is 24 bytes; as protobuf it is 9 bytes: 08 96 01 12 04 53 75 79 61</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="30.0" font-size="13.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">JSON, 24 bytes:  {"id":150,"name":"Suya"}</text>
+<text x="20.0" y="70.0" font-size="13.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Protobuf, 9 bytes:</text>
+<rect x="20.0" y="84.0" width="62.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="51.0" y="106" font-size="14" fill="#1f2933" text-anchor="middle" font-family="ui-monospace, monospace">08</text>
+<text x="51.0" y="138.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">field 1, varint</text>
+<rect x="90.0" y="84.0" width="84.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="132.0" y="106" font-size="14" fill="#1f2933" text-anchor="middle" font-family="ui-monospace, monospace">96 01</text>
+<text x="132.0" y="138.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">150</text>
+<rect x="182.0" y="84.0" width="62.0" height="34.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="213.0" y="106" font-size="14" fill="#1f2933" text-anchor="middle" font-family="ui-monospace, monospace">12</text>
+<text x="213.0" y="138.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">field 2, bytes</text>
+<rect x="252.0" y="84.0" width="62.0" height="34.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="283.0" y="106" font-size="14" fill="#1f2933" text-anchor="middle" font-family="ui-monospace, monospace">04</text>
+<text x="283.0" y="138.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">length 4</text>
+<rect x="322.0" y="84.0" width="128.0" height="34.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="386.0" y="106" font-size="14" fill="#1f2933" text-anchor="middle" font-family="ui-monospace, monospace">53 75 79 61</text>
+<text x="386.0" y="138.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">"Suya"</text>
+<text x="330.0" y="182.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Field names live in the shared .proto file, not in every message. That is where the bytes go.</text>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "lesson": "backend/02-networking-and-protocols/01-tcp-ip-1/index.md",
+  "run": [
+    [
+      "node",
+      "--test"
+    ]
+  ],
+  "embedded": [
+    "order-server.ts"
+  ]
+}

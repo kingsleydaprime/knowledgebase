@@ -1,0 +1,12 @@
+{
+  "lesson": "backend/02-networking-and-protocols/06-tls-2/index.md",
+  "run": [
+    [
+      "node",
+      "--test"
+    ]
+  ],
+  "embedded": [
+    "https-server.ts"
+  ]
+}

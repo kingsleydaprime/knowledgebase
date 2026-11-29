@@ -539,7 +539,7 @@ You're ready for the next note when you can, without looking:
 
 - [[databases/sql-reference|SQL reference]]: every part of SQL, for looking things up.
 - [[databases/database-design-reference|Database design reference]]: deciding what tables and columns to make.
-- [[backend/04-data-and-persistence/index|Backend: data and persistence]]: using a database from an app's code.
+- [[backend/05-database-internals/index|Backend: data and persistence]]: using a database from an app's code.
 
 ## About this lesson
 <!-- bite: fcbe9edc-b591-4d42-a652-01a3c0fdeaab -->

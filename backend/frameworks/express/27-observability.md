@@ -523,7 +523,7 @@ Now look at how all of this runs: four terminals, Postgres, two Redis servers, J
 - [[backend/frameworks/express/28-production-config-and-docker|Next: Production Config and Docker]]
 - [[backend/frameworks/express/07-errors|Errors and Structured Responses]] — where the request id started
 - [[backend/frameworks/express/10-versioning|Versioning]] — the v1 traffic number that decides its sunset
-- [[backend/06-cross-cutting/index|Cross-cutting Concerns]] — logging, metrics and tracing in any framework
+- [[backend/08-cross-cutting/index|Cross-cutting Concerns]] — logging, metrics and tracing in any framework
 
 ## About this lesson
 <!-- bite: 332b2ba9-8abc-478a-bd82-3d9909d16611 -->

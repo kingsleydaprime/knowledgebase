@@ -50,7 +50,7 @@ The vectors:
 <!-- bite: e7b7e041-a440-44a5-bc27-0c090cabaa2c -->
 
 **Rate limiting** — cap requests per client per time window:
-- **Token bucket** is the standard algorithm — a bucket refills at a steady rate, each request spends a token, empty bucket = rejected. Allows bursts while bounding the average → [[backend/06-cross-cutting/index|rate limiting]], and you can [[build-your-own-shit/index|build one]]
+- **Token bucket** is the standard algorithm — a bucket refills at a steady rate, each request spends a token, empty bucket = rejected. Allows bursts while bounding the average → [[backend/08-cross-cutting/index|rate limiting]], and you can [[build-your-own-shit/index|build one]]
 - **Per what?** Per API key, per user, per IP — and usually several at once (a per-IP limit stops one attacker; a per-user limit stops a botnet targeting one account)
 - **Return `429 Too Many Requests`** with a `Retry-After` header, so legitimate clients back off politely
 - **Tiered limits** — different caps per plan, stricter on expensive endpoints (login, search, export) than cheap ones
@@ -209,7 +209,7 @@ Next: [[cybersecurity/14-api-security/06-the-api-security-lifecycle|the API secu
 <!-- bite: 1ddfe864-16dc-4a30-a261-e69c74ed5b69 -->
 - [[cybersecurity/14-api-security/04-input-validation-and-injection|input validation]] — bounding per-request work
 - [[cybersecurity/14-api-security/06-the-api-security-lifecycle|the API security lifecycle]] — gateways and WAFs
-- [[backend/06-cross-cutting/index|cross-cutting concerns]] — rate limiting while building
+- [[backend/08-cross-cutting/index|cross-cutting concerns]] — rate limiting while building
 - [[cybersecurity/07-security-operations/index|security operations]] — anomaly detection
 
 ## About this lesson

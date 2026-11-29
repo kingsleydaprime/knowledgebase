@@ -191,7 +191,7 @@ Seen in the wild: `createEvent` invalidated `"Events"`, the main list provided `
 <!-- bite: 3232dc70-7553-45f1-8acf-9182759a872f -->
 - [[frontend/03-state-and-data/01-state-management|state management]] — the client half
 - [[frontend/06-rendering/02-hydration-and-the-server-boundary|the server boundary]]
-- [[backend/06-cross-cutting/05-idempotency-and-retries|idempotency and retries]] — the other end of the same problem
+- [[backend/03-api-engineering/05-idempotency-and-retries|idempotency and retries]] — the other end of the same problem
 - [[frontend/interview/03-state-data-and-architecture|the interview round]]
 - nextvibe — RTK Query & API slices — all of the above hit in one codebase
 

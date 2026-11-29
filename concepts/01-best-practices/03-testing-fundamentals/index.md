@@ -12,7 +12,7 @@ id: c859286b-0e35-4b52-bd25-91e49d330855
 You can already:
 
 - Write functions in JavaScript or TypeScript and run a file with Node.
-- Pass a dependency into a function instead of creating it inside → [[backend/03-structuring-a-backend/03-dependency-injection-and-wiring/index|dependency injection]] (the other core lesson this week).
+- Pass a dependency into a function instead of creating it inside → [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|dependency injection]] (the other core lesson this week).
 
 After this lesson you will be able to:
 
@@ -390,7 +390,7 @@ Then run `node --test --test-randomize` a few times. It still passes every time,
 
 **Done when:** CI runs on every push and is green; a pull request that breaks the rule turns it red; `node --test --test-randomize` (or your runner's equivalent) passes five times in a row; and you can explain without notes why you chose a stub, fake or spy for each collaborator.
 
-For backend-specific depth — real databases in disposable containers, test data, auth and time — read [[backend/07-practices/02-testing-a-backend|testing a backend]], this week's optional lesson.
+For backend-specific depth — real databases in disposable containers, test data, auth and time — read [[backend/15-testing-and-hardening/02-testing-a-backend|testing a backend]], this week's optional lesson.
 
 ## Before moving on
 <!-- bite: 05794665-ce4f-4172-b73b-120a74b79877 -->
@@ -404,8 +404,8 @@ You can pick the right level for a test, use each kind of test double for its jo
 ## Related
 <!-- bite: 4171e13d-051c-4516-90f1-d83fa0baaffb -->
 - [[concepts/01-best-practices/03-testing-fundamentals/in-other-languages|Testing Fundamentals in Other Languages]] — runners, doubles, clocks and integration tools in seven languages
-- [[backend/07-practices/02-testing-a-backend|Testing a backend]] — Testcontainers, test data, time, auth
-- [[backend/03-structuring-a-backend/03-dependency-injection-and-wiring/index|Dependency injection]] — what makes code testable with doubles
+- [[backend/15-testing-and-hardening/02-testing-a-backend|Testing a backend]] — Testcontainers, test data, time, auth
+- [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|Dependency injection]] — what makes code testable with doubles
 - [[concepts/01-best-practices/01-clean-code/index|Clean code]] — pinning behaviour with tests before refactoring
 - [[concepts/01-best-practices/04-pr-structure|PR structure]] · [[concepts/01-best-practices/05-documentation-practices|documentation practices]]
 

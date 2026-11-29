@@ -706,7 +706,7 @@ Look at the docs page, though, and something stands out. The only lock on anythi
 <!-- bite: 987260f0-49e4-41e0-a017-36bb9b5c2bc3 -->
 
 - [[backend/frameworks/net-http/12-authentication|Next: Authentication]]
-- [[backend/02-api-design/01-apis-and-rest|APIs and REST]] — what the spec describes
+- [[backend/03-api-engineering/01-apis-and-rest|APIs and REST]] — what the spec describes
 - [[backend/frameworks/express/11-api-docs|The same lesson in Express]] — code-first, from zod schemas
 
 ## About this lesson

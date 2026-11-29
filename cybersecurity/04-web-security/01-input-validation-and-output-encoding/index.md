@@ -11,7 +11,7 @@ id: ba7b49d5-fb8e-4cef-953e-f2466e9dd1b5
 
 You can already:
 
-- Validate a request body at the boundary and return every problem at once → [[backend/07-practices/01-backend-best-practices/index|backend best practices]].
+- Validate a request body at the boundary and return every problem at once → [[backend/15-testing-and-hardening/01-backend-best-practices/index|backend best practices]].
 - Write a SQL query and build an HTML string or a React component.
 
 After this lesson you will be able to:
@@ -422,7 +422,7 @@ You can show injection and XSS working, fix them structurally, encode for the ri
 - [[cybersecurity/02-ethical-hacking/07-exploitation-concepts|Exploitation concepts]] — the attacker's view of the same bugs
 - [[cybersecurity/04-web-security/04-security-headers-and-same-origin-policy/index|Security headers and same-origin policy]]
 - [[cybersecurity/04-web-security/02-secure-authentication|Secure authentication]]
-- [[backend/07-practices/01-backend-best-practices/index|Backend best practices]] — validation at the boundary
+- [[backend/15-testing-and-hardening/01-backend-best-practices/index|Backend best practices]] — validation at the boundary
 
 ## About this lesson
 <!-- bite: 2f62e2ef-f1f8-46cf-aff9-d70f297edeea -->

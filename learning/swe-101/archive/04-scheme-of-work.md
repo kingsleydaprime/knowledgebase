@@ -319,8 +319,8 @@ By Sunday: what must be true before the week closes
 **Topics**
 - **2.1** Modularity — what a module is, and what makes a bad one → [[concepts/01-best-practices/01-clean-code/index|clean code]]
 - **2.2** Coupling and cohesion → [[concepts/01-best-practices/06-coupling-and-cohesion/index|coupling and cohesion]]
-- **2.3** Abstraction and interfaces → [[backend/03-structuring-a-backend/04-hexagonal-and-clean-architecture/index|hexagonal & clean architecture]]
-- **2.4** Separation of concerns → [[backend/03-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|by layer vs by feature]]
+- **2.3** Abstraction and interfaces → [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index|hexagonal & clean architecture]]
+- **2.4** Separation of concerns → [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|by layer vs by feature]]
 - **2.5** DRY, KISS, YAGNI — **and where each one is wrong** → [[concepts/01-best-practices/01-clean-code/index|clean code]]
 - **2.6** SOLID, one letter at a time — **and when it's over-engineering** → [[concepts/01-best-practices/07-solid-principles/index|SOLID principles]]
 - **2.7** Composition over inheritance → [[concepts/02-design-patterns/02-structural-patterns/index|structural patterns]]
@@ -339,7 +339,7 @@ By Sunday: what must be true before the week closes
 - **3.1** Creational — factory, builder, **and why singleton is usually a mistake** → [[concepts/02-design-patterns/01-creational-patterns/index|creational]]
 - **3.2** Structural — adapter, decorator, facade, proxy → [[concepts/02-design-patterns/02-structural-patterns/index|structural]]
 - **3.3** Behavioural — strategy, observer, command, state → [[concepts/02-design-patterns/03-behavioral-patterns/index|behavioural]]
-- **3.4** Dependency injection and wiring → [[backend/03-structuring-a-backend/03-dependency-injection-and-wiring/index|DI & wiring]]
+- **3.4** Dependency injection and wiring → [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|DI & wiring]]
 
 **DSA:** D3 → [[dsa/04-patterns/03-sliding-window|Sliding window]]
 
@@ -349,13 +349,13 @@ By Sunday: what must be true before the week closes
 
 # Week 4 — Structuring a codebase
 
-**Read:** [[backend/03-structuring-a-backend/index|structuring a backend]], all five chapters
+**Read:** [[backend/04-structuring-a-backend/index|structuring a backend]], all five chapters
 
 **Topics**
-- **4.1** Layers: controllers, services, repositories → [[backend/03-structuring-a-backend/01-layers-controllers-services-repositories/index|layers]]
-- **4.2** Organising by layer vs by feature → [[backend/03-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|by layer vs feature]]
-- **4.3** Hexagonal and clean architecture → [[backend/03-structuring-a-backend/04-hexagonal-and-clean-architecture/index|hexagonal]]
-- **4.4** Modular monolith → services, and when to split → [[backend/03-structuring-a-backend/05-modular-monolith-to-services/index|modular monolith]]
+- **4.1** Layers: controllers, services, repositories → [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|layers]]
+- **4.2** Organising by layer vs by feature → [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|by layer vs feature]]
+- **4.3** Hexagonal and clean architecture → [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index|hexagonal]]
+- **4.4** Modular monolith → services, and when to split → [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index|modular monolith]]
 
 **DSA:** D4 → [[dsa/04-patterns/04-fast-slow-pointers|Fast & slow pointers]]
 
@@ -520,7 +520,7 @@ By Sunday: what must be true before the week closes
 - **14.2** HTTP and its evolution — 1.1, 2, 3 → [[networking/11-http-evolution/index|11]]
 - **14.3** TLS and transport security → [[networking/12-tls-and-transport-security/index|12]]
 - **14.4** QUIC → [[networking/13-quic-and-modern-transport|13]]
-- **14.5** Cookies, sessions, headers → [[backend/05-auth/01-authentication-flows|auth flows]]
+- **14.5** Cookies, sessions, headers → [[backend/07-auth/01-authentication-flows|auth flows]]
 
 **DSA:** D14 → [[dsa/04-patterns/14-backtracking|Backtracking]]
 
@@ -546,14 +546,14 @@ By Sunday: what must be true before the week closes
 
 # Week 16 — Identity: authentication and authorisation
 
-**Read:** [[backend/05-auth/index|auth]] 01–03 · [[cybersecurity/04-web-security/02-secure-authentication|secure authentication]]
+**Read:** [[backend/07-auth/index|auth]] 01–03 · [[cybersecurity/04-web-security/02-secure-authentication|secure authentication]]
 
 **Topics**
-- **16.1** Authentication vs authorisation → [[backend/05-auth/01-authentication-flows|flows]] · [[backend/05-auth/02-authorization|authz]]
+- **16.1** Authentication vs authorisation → [[backend/07-auth/01-authentication-flows|flows]] · [[backend/07-auth/02-authorization|authz]]
 - **16.2** Password hashing — bcrypt/argon2, **and why not SHA-256** → [[cybersecurity/05-cryptography/03-hashing-and-integrity|hashing]]
-- **16.3** Sessions vs JWT, **and when JWT is the wrong choice** → [[backend/05-auth/01-authentication-flows|flows]]
-- **16.4** OAuth 2.0 / OIDC → [[backend/05-auth/03-oauth-provider-integrations|OAuth]]
-- **16.5** Least privilege → [[backend/05-auth/02-authorization|authz]]
+- **16.3** Sessions vs JWT, **and when JWT is the wrong choice** → [[backend/07-auth/01-authentication-flows|flows]]
+- **16.4** OAuth 2.0 / OIDC → [[backend/07-auth/03-oauth-provider-integrations|OAuth]]
+- **16.5** Least privilege → [[backend/07-auth/02-authorization|authz]]
 
 **DSA:** D15b → [[dsa/04-patterns/15-dynamic-programming|Dynamic programming]], part 2
 
@@ -583,7 +583,7 @@ By Sunday: what must be true before the week closes
 
 # Week 18 — Backend: the request path
 
-**Read:** [[backend/01-foundations/index|backend foundations]] 01–04 · [[backend/02-api-design/01-apis-and-rest|APIs & REST]]
+**Read:** [[backend/01-foundations/index|backend foundations]] 01–04 · [[backend/03-api-engineering/01-apis-and-rest|APIs & REST]]
 
 **Depth: reconstruct.** Write from memory first, then diff against your own code. The diff is the lesson.
 
@@ -592,7 +592,7 @@ By Sunday: what must be true before the week closes
 - **18.2** HTTP servers; rate limiting at the edge → [[backend/01-foundations/02-http-servers|02]]
 - **18.3** The request lifecycle end to end → [[backend/01-foundations/03-the-request-lifecycle/index|03]]
 - **18.4** Runtime and concurrency models — **the Node event loop** → [[backend/01-foundations/04-runtime-and-concurrency-models/index|04]]
-- **18.5** REST design and resource modelling → [[backend/02-api-design/01-apis-and-rest|APIs & REST]]
+- **18.5** REST design and resource modelling → [[backend/03-api-engineering/01-apis-and-rest|APIs & REST]]
 - **18.6** ⚠️ API versioning — *no dedicated chapter; thin coverage only*
 
 **DSA:** mixed review, 5 problems
@@ -603,13 +603,13 @@ By Sunday: what must be true before the week closes
 
 # Week 19 — Backend: cross-cutting concerns
 
-**Read:** [[backend/07-practices/01-backend-best-practices/index|best practices]] · [[backend/07-practices/02-testing-a-backend|testing a backend]] · [[backend/04-data-and-persistence/01-databases-in-the-backend|persistence]]
+**Read:** [[backend/15-testing-and-hardening/01-backend-best-practices/index|best practices]] · [[backend/15-testing-and-hardening/02-testing-a-backend|testing a backend]] · [[backend/05-database-internals/01-databases-in-the-backend|persistence]]
 
 **Topics**
-- **19.1** Validation, error handling, error contracts → [[backend/07-practices/01-backend-best-practices/index|practices]]
-- **19.2** Rate limiting → [[backend/07-practices/01-backend-best-practices/index|practices]]
-- **19.3** Structured logging and configuration → [[backend/07-practices/01-backend-best-practices/index|practices]]
-- **19.4** Databases in the backend; pooling, migrations → [[backend/04-data-and-persistence/01-databases-in-the-backend|persistence]]
+- **19.1** Validation, error handling, error contracts → [[backend/15-testing-and-hardening/01-backend-best-practices/index|practices]]
+- **19.2** Rate limiting → [[backend/15-testing-and-hardening/01-backend-best-practices/index|practices]]
+- **19.3** Structured logging and configuration → [[backend/15-testing-and-hardening/01-backend-best-practices/index|practices]]
+- **19.4** Databases in the backend; pooling, migrations → [[backend/05-database-internals/01-databases-in-the-backend|persistence]]
 - **19.5** Background jobs and queues → [[architecture/02-building-blocks/04-messaging-and-async/index|messaging & async]]
 - **19.6** Idempotency → [[concepts/interview/01-apis-auth-and-practices|APIs, auth & practices]]
 - **19.7** Caching layers → [[architecture/02-building-blocks/02-caching/index|caching]]
@@ -618,7 +618,7 @@ By Sunday: what must be true before the week closes
 
 **By Sunday:** write your flagship's API documentation from memory, then check it and note every gap.
 
-> ⚠️ **`backend/06-cross-cutting/` is a README with no chapters.** Several topics here are covered from `07-practices` and `architecture/` instead. That's the thinnest corner of the vault this course leans on.
+> ⚠️ **`backend/08-cross-cutting/` is a README with no chapters.** Several topics here are covered from `07-practices` and `architecture/` instead. That's the thinnest corner of the vault this course leans on.
 
 ---
 
@@ -689,14 +689,14 @@ By Sunday: what must be true before the week closes
 
 # Week 24 — Testing and quality
 
-**Read:** [[concepts/01-best-practices/03-testing-fundamentals/index|testing fundamentals]] · [[backend/07-practices/02-testing-a-backend|testing a backend]] · [[concepts/01-best-practices/04-pr-structure|PR structure]] · [[devops/07-observability/01-observability-fundamentals/index|observability]]
+**Read:** [[concepts/01-best-practices/03-testing-fundamentals/index|testing fundamentals]] · [[backend/15-testing-and-hardening/02-testing-a-backend|testing a backend]] · [[concepts/01-best-practices/04-pr-structure|PR structure]] · [[devops/07-observability/01-observability-fundamentals/index|observability]]
 
 **Depth: gap-fill.** Read, write only what surprised you.
 
 **Topics**
 - **24.1** The pyramid: unit, integration, e2e → [[concepts/01-best-practices/03-testing-fundamentals/index|fundamentals]]
 - **24.2** Test doubles: stub, mock, fake, spy → [[concepts/01-best-practices/03-testing-fundamentals/index|fundamentals]]
-- **24.3** **What not to test**; flaky tests → [[backend/07-practices/02-testing-a-backend|testing a backend]]
+- **24.3** **What not to test**; flaky tests → [[backend/15-testing-and-hardening/02-testing-a-backend|testing a backend]]
 - **24.4** Code review, giving and receiving → [[concepts/01-best-practices/04-pr-structure|PR structure]]
 - **24.5** Observability: logs, metrics, traces → [[devops/07-observability/01-observability-fundamentals/index|observability]] · [[devops/07-observability/02-the-observability-stack|the stack]]
 

@@ -1,0 +1,12 @@
+{
+  "lesson": "backend/02-networking-and-protocols/04-http-internals-2/index.md",
+  "run": [
+    [
+      "node",
+      "--test"
+    ]
+  ],
+  "embedded": [
+    "chunked.ts"
+  ]
+}

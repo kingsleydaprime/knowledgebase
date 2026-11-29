@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 280" width="620" height="280" role="img">
+<title>A chunked body: size c (12) then 12 bytes, size 8 then 8 bytes, then size 0 to finish</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="16.0" width="220.0" height="32.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="30" y="37" font-size="13" fill="#1f2933" font-family="ui-monospace, monospace">c\r\n</text>
+<text x="256.0" y="37.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">size of the next chunk in hexadecimal: c = 12</text>
+<rect x="20.0" y="56.0" width="220.0" height="32.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="30" y="77" font-size="13" fill="#1f2933" font-family="ui-monospace, monospace">Jollof·rice·\r\n</text>
+<text x="256.0" y="77.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the 12 bytes</text>
+<rect x="20.0" y="96.0" width="220.0" height="32.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="30" y="117" font-size="13" fill="#1f2933" font-family="ui-monospace, monospace">8\r\n</text>
+<text x="256.0" y="117.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">next chunk: 8 bytes</text>
+<rect x="20.0" y="136.0" width="220.0" height="32.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="30" y="157" font-size="13" fill="#1f2933" font-family="ui-monospace, monospace">is·ready\r\n</text>
+<text x="256.0" y="157.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the 8 bytes</text>
+<rect x="20.0" y="176.0" width="220.0" height="32.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="30" y="197" font-size="13" fill="#1f2933" font-family="ui-monospace, monospace">0\r\n</text>
+<text x="256.0" y="197.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">a zero-size chunk: the body is finished</text>
+<rect x="20.0" y="216.0" width="220.0" height="32.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="30" y="237" font-size="13" fill="#1f2933" font-family="ui-monospace, monospace">(empty)\r\n</text>
+<text x="256.0" y="237.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">final blank line</text>
+</svg>

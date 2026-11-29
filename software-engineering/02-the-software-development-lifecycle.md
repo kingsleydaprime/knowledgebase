@@ -121,7 +121,7 @@ Attempt each before reading the answer under it: *what's the earliest phase that
 2. **Adding a "gift message" to orders needs changes in eleven files across four folders.**
 <details><summary>Answer</summary>
 
-**Design.** The structure spreads one concept across the codebase — see [[backend/03-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|organising by layer vs by feature]].
+**Design.** The structure spreads one concept across the codebase — see [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|organising by layer vs by feature]].
 
 </details>
 

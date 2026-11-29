@@ -873,7 +873,7 @@ All three doors are made for programs written by people who know what they're as
 - [[backend/frameworks/express/22-grpc|The same lesson in Express]] — `@grpc/grpc-js` with proto-loader at runtime, and `int64` as strings
 - [[backend/frameworks/net-http/10-versioning|Versioning]] — the same rules, which protobuf makes precise
 - [[backend/frameworks/net-http/03-middleware|Middleware]] — what interceptors are, in HTTP
-- [[backend/02-api-design/index|API Design]] — REST, GraphQL and gRPC side by side
+- [[backend/03-api-engineering/index|API Design]] — REST, GraphQL and gRPC side by side
 
 ## About this lesson
 <!-- bite: 42bbb59f-482c-4c31-96cf-faac39a6b61c -->

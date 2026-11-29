@@ -1,0 +1,12 @@
+{
+  "lesson": "backend/02-networking-and-protocols/08-rest-graphql-and-grpc-1/index.md",
+  "run": [
+    [
+      "node",
+      "--test"
+    ]
+  ],
+  "embedded": [
+    "protobuf.ts"
+  ]
+}

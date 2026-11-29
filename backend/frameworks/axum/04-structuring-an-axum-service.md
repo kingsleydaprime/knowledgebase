@@ -12,7 +12,7 @@ id: 3a6f8bd4-1f7b-4813-89d1-97b6e6be1c2c
 You should have:
 
 1. Finished [[backend/frameworks/axum/03-middleware|lesson 3]], so Mama Put API has the six menu routes, a logger, a panic catcher and the staff key, all in `main.rs`.
-2. Read, or at least skimmed, [[backend/03-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers: Controllers, Services and Repositories]]. This lesson puts that idea into Rust.
+2. Read, or at least skimmed, [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers: Controllers, Services and Repositories]]. This lesson puts that idea into Rust.
 
 After this lesson you will be able to:
 
@@ -92,7 +92,7 @@ Each part is there for a reason.
 
 **`main.rs` and `lib.rs` side by side** make two crates in one package. `lib.rs` is the library: all of Mama Put lives in it. `main.rs` is the program: a few lines that read settings and start the library's app. Step 1 explains why that split is worth it.
 
-**`menu/` and `orders/`** are the features. Everything about the menu lives together: its types, its store, its rules and its routes. This is **organising by feature**. The opposite, folders called `handlers/`, `services/` and `models/` each holding a bit of every feature, means one change to the menu touches four folders. [[backend/03-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|Organising by Layer vs by Feature]] compares the two.
+**`menu/` and `orders/`** are the features. Everything about the menu lives together: its types, its store, its rules and its routes. This is **organising by feature**. The opposite, folders called `handlers/`, `services/` and `models/` each holding a bit of every feature, means one change to the menu touches four folders. [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|Organising by Layer vs by Feature]] compares the two.
 
 **Inside each feature, four files, one job each.** The model is the data's shape. The store keeps it. The service holds the rules. The handlers speak HTTP.
 
@@ -1084,7 +1084,7 @@ There's one thing `app()` still does by hand: it builds every store and service 
 
 - [[backend/frameworks/axum/05-state-and-dependency-injection|Next: State and Dependency Injection]]
 - [[backend/frameworks/net-http/04-structuring-a-go-service|The same lesson in net/http]] — `cmd/` and `internal/`, and import cycles that don't compile
-- [[backend/03-structuring-a-backend/index|Structuring a Backend]] — layers, and organising by feature
+- [[backend/04-structuring-a-backend/index|Structuring a Backend]] — layers, and organising by feature
 - [[languages/03-rust/index|The Rust course]] — modules, traits and error handling in the language itself
 
 ## About this lesson

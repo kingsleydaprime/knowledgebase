@@ -988,5 +988,5 @@ You can say how your language enforces a module boundary and refuses cycles, and
 ## Related
 
 - [[architecture/03-architectural-patterns/01-monolith-microservices-serverless/index|Monolith, microservices, serverless]]: the main lesson
-- [[backend/03-structuring-a-backend/02-organising-by-layer-vs-by-feature/in-compiled-languages|Organising by feature in compiled languages]]: module boundaries in the same languages
+- [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/in-compiled-languages|Organising by feature in compiled languages]]: module boundaries in the same languages
 - [[architecture/03-architectural-patterns/05-transactional-outbox/in-other-languages|Transactional outbox in other languages]]: this week's other companion

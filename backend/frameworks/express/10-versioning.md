@@ -445,7 +445,7 @@ But how does the phone app team *know* what v2 looks like? Right now they read o
 <!-- bite: 65ecc454-4c98-4aff-9517-2bc638b76e3b -->
 
 - [[backend/frameworks/express/11-api-docs|Next: API Docs with OpenAPI]]
-- [[backend/02-api-design/01-apis-and-rest|APIs and REST]] — designing an API that needs fewer versions
+- [[backend/03-api-engineering/01-apis-and-rest|APIs and REST]] — designing an API that needs fewer versions
 - [[backend/frameworks/nestjs/index|NestJS]] — has URI, header and media-type versioning built in, for comparison
 
 ## About this lesson

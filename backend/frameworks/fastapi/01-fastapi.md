@@ -39,7 +39,7 @@ From that, with no further code: the body is parsed and validated, a 422 with pe
 | **Errors → status** | `HTTPException`, `@app.exception_handler` |
 | **Service / repository** | **your own** — the framework has no opinion |
 
-That last row matters: FastAPI gives you a router, validation and DI, and **nothing about how to structure an application**. Layering is yours to impose → [[backend/03-structuring-a-backend/index|structuring a backend]].
+That last row matters: FastAPI gives you a router, validation and DI, and **nothing about how to structure an application**. Layering is yours to impose → [[backend/04-structuring-a-backend/index|structuring a backend]].
 
 ## `Depends()`
 <!-- bite: 6547cdf5-4779-40c7-bdc6-bb23cdac0a98 -->
@@ -143,8 +143,8 @@ gunicorn app.main:app -k uvicorn.workers.UvicornWorker -w 4   # prod
 - [[backend/frameworks/django/01-django|Django]] — the opposite trade
 - [[backend/frameworks/index|Choosing a Python framework]] — the comparison
 - [[languages/06-python/12-concurrency-and-the-gil|concurrency and the GIL]] — why the blocking rule exists
-- [[backend/02-api-design/01-apis-and-rest|APIs and REST]] — what you're building
-- [[backend/03-structuring-a-backend/index|structuring a backend]] — the layering FastAPI won't give you
+- [[backend/03-api-engineering/01-apis-and-rest|APIs and REST]] — what you're building
+- [[backend/04-structuring-a-backend/index|structuring a backend]] — the layering FastAPI won't give you
 
 ## About this lesson
 <!-- bite: 6d86b809-1b6d-40ca-bd75-b8d2912b0980 -->

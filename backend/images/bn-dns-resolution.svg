@@ -1,0 +1,55 @@
+<svg role="img" width="822pt" height="196pt"
+ viewBox="0.00 0.00 822.00 196.00" xmlns="http://www.w3.org/2000/svg">
+<title>Resolving api.mamaput.ng: the laptop asks its resolver, which asks the root, then .ng, then the mamaput.ng name server</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 177.54)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-177.54 803.55,-177.54 803.55,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M95.1,-99.08C95.1,-99.08 12,-99.08 12,-99.08 6,-99.08 0,-93.08 0,-87.08 0,-87.08 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 95.1,-62 95.1,-62 101.1,-62 107.1,-68 107.1,-74 107.1,-74 107.1,-87.08 107.1,-87.08 107.1,-93.08 101.1,-99.08 95.1,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="53.55" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Your laptop</text>
+<text xml:space="preserve" text-anchor="middle" x="53.55" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(stub resolver)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M430.2,-99.08C430.2,-99.08 294.6,-99.08 294.6,-99.08 288.6,-99.08 282.6,-93.08 282.6,-87.08 282.6,-87.08 282.6,-74 282.6,-74 282.6,-68 288.6,-62 294.6,-62 294.6,-62 430.2,-62 430.2,-62 436.2,-62 442.2,-68 442.2,-74 442.2,-74 442.2,-87.08 442.2,-87.08 442.2,-93.08 436.2,-99.08 430.2,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="362.4" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Recursive resolver</text>
+<text xml:space="preserve" text-anchor="middle" x="362.4" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(ISP, 1.1.1.1 or 8.8.8.8)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M107.65,-80.54C153.04,-80.54 219.29,-80.54 272.71,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="272.68,-83.34 280.68,-80.54 272.68,-77.74 272.68,-83.34"/>
+<text xml:space="preserve" text-anchor="middle" x="194.85" y="-81.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> 1. api.mamaput.ng?</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M282.05,-65.24C276.16,-64.46 270.3,-63.79 264.6,-63.29 202.84,-57.83 186.65,-55.87 125.1,-63.29 122.31,-63.63 119.47,-64.03 116.62,-64.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="116.32,-61.71 108.95,-65.89 117.32,-67.22 116.32,-61.71"/>
+<text xml:space="preserve" text-anchor="middle" x="194.85" y="-64.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> 5. answer (cached for 300 s)</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M735.3,-159.54C735.3,-159.54 663.45,-159.54 663.45,-159.54 657.45,-159.54 651.45,-153.54 651.45,-147.54 651.45,-147.54 651.45,-135.54 651.45,-135.54 651.45,-129.54 657.45,-123.54 663.45,-123.54 663.45,-123.54 735.3,-123.54 735.3,-123.54 741.3,-123.54 747.3,-129.54 747.3,-135.54 747.3,-135.54 747.3,-147.54 747.3,-147.54 747.3,-153.54 741.3,-159.54 735.3,-159.54"/>
+<text xml:space="preserve" text-anchor="middle" x="699.38" y="-135.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Root servers</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M442.78,-95C504.05,-106.15 587.31,-121.31 641.91,-131.26"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="641.23,-133.98 649.61,-132.66 642.24,-128.47 641.23,-133.98"/>
+<text xml:space="preserve" text-anchor="middle" x="527.7" y="-122.61" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> 2. ask .ng</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M731.17,-98.54C731.17,-98.54 667.58,-98.54 667.58,-98.54 661.58,-98.54 655.58,-92.54 655.58,-86.54 655.58,-86.54 655.58,-74.54 655.58,-74.54 655.58,-68.54 661.58,-62.54 667.58,-62.54 667.58,-62.54 731.17,-62.54 731.17,-62.54 737.17,-62.54 743.17,-68.54 743.17,-74.54 743.17,-74.54 743.17,-86.54 743.17,-86.54 743.17,-92.54 737.17,-98.54 731.17,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="699.38" y="-74.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">.ng servers</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M442.78,-80.54C505.57,-80.54 591.44,-80.54 645.92,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="645.86,-83.34 653.86,-80.54 645.86,-77.74 645.86,-83.34"/>
+<text xml:space="preserve" text-anchor="middle" x="527.7" y="-81.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> 3. ask mamaput.ng&#39;s server</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M773.55,-37.08C773.55,-37.08 625.2,-37.08 625.2,-37.08 619.2,-37.08 613.2,-31.08 613.2,-25.08 613.2,-25.08 613.2,-12 613.2,-12 613.2,-6 619.2,0 625.2,0 625.2,0 773.55,0 773.55,0 779.55,0 785.55,-6 785.55,-12 785.55,-12 785.55,-25.08 785.55,-25.08 785.55,-31.08 779.55,-37.08 773.55,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="699.38" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mamaput.ng name server</text>
+<text xml:space="preserve" text-anchor="middle" x="699.38" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(authoritative)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M442.78,-65.85C490.96,-56.93 552.73,-45.5 603.47,-36.11"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="603.97,-38.86 611.33,-34.65 602.95,-33.35 603.97,-38.86"/>
+<text xml:space="preserve" text-anchor="middle" x="527.7" y="-63.02" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> 4. A 203.0.113.10, TTL 300</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" width="680" height="250" role="img">
+<title>A server restart: 1000 screens reconnecting at exactly 1 s hit it all at once; with jitter about 100 arrive per 100 ms</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="180.0" y="24.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">no jitter</text>
+<rect x="40.0" y="190.0" width="24.0" height="0.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="68.0" y="190.0" width="24.0" height="0.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="96.0" y="190.0" width="24.0" height="0.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="124.0" y="190.0" width="24.0" height="0.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="152.0" y="190.0" width="24.0" height="0.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="180.0" y="190.0" width="24.0" height="0.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="208.0" y="190.0" width="24.0" height="0.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="236.0" y="190.0" width="24.0" height="0.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="264.0" y="190.0" width="24.0" height="0.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="292.0" y="40.0" width="24.0" height="150.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="40.0" y1="190.0" x2="320.0" y2="190.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="40.0" y="208.0" font-size="11" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0 s</text>
+<text x="320.0" y="208.0" font-size="11" fill="#4b5563" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1 s</text>
+<text x="510.0" y="24.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">full jitter</text>
+<rect x="370.0" y="173.8" width="24.0" height="16.2" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="398.0" y="173.8" width="24.0" height="16.2" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="426.0" y="172.0" width="24.0" height="18.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="454.0" y="174.4" width="24.0" height="15.6" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="482.0" y="175.4" width="24.0" height="14.6" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="510.0" y="175.6" width="24.0" height="14.4" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="538.0" y="177.6" width="24.0" height="12.4" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="566.0" y="177.8" width="24.0" height="12.2" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="594.0" y="175.6" width="24.0" height="14.4" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="622.0" y="173.9" width="24.0" height="16.1" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="370.0" y1="190.0" x2="650.0" y2="190.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="370.0" y="208.0" font-size="11" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0 s</text>
+<text x="650.0" y="208.0" font-size="11" fill="#4b5563" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1 s</text>
+<text x="205.0" y="60.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1000 at once</text>
+<text x="505.0" y="120.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">81-120 per 100 ms</text>
+<text x="340.0" y="236.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Same 1000 reconnects; jitter spreads them so the restarted server survives them.</text>
+</svg>

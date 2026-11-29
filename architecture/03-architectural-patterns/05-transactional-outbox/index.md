@@ -12,7 +12,7 @@ The transactional outbox is a way of saving a change to the database and the mes
 You can already:
 
 - Explain what a database transaction guarantees → [[databases/08-transactions-and-acid/index|transactions and ACID]].
-- Publish and consume events, and explain why a broker's at-least-once delivery requires idempotent consumers → [[backend/03-structuring-a-backend/05-modular-monolith-to-services/index|modular monolith to services]].
+- Publish and consume events, and explain why a broker's at-least-once delivery requires idempotent consumers → [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index|modular monolith to services]].
 
 After this lesson you will be able to:
 
@@ -479,7 +479,7 @@ You can name both dual-write failures, implement an outbox and relay, and explai
 ## Related
 <!-- bite: d21e221c-0be0-4829-98fc-3919f1bc686d -->
 - [[architecture/03-architectural-patterns/03-data-and-integration-patterns|Data and integration patterns]] — saga, CQRS, event sourcing
-- [[backend/03-structuring-a-backend/05-modular-monolith-to-services/index|Modular monolith to services]] — at-least-once delivery and idempotent consumers
+- [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index|Modular monolith to services]] — at-least-once delivery and idempotent consumers
 - [[concepts/02-design-patterns/03-behavioral-patterns/index|Behavioural patterns]] — the observer pattern this replaces at system scale
 - [[databases/08-transactions-and-acid/index|Transactions and ACID]] — the guarantee the pattern is built on
 

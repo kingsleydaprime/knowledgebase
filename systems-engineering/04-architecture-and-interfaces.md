@@ -65,7 +65,7 @@ An **ICD** specifies precisely what crosses a boundary, and it is the field's mo
 
 **Why an ICD is powerful:** once it's agreed, two teams can work independently for months and their outputs will fit. **The interface is the contract, and it is owned by neither side** — which is the point, because an interface owned by one side quietly changes to suit that side.
 
-**The software equivalent is an API contract** — an OpenAPI spec, a protobuf definition, a published schema → [[backend/02-api-design/index|API design]]. Same purpose, same failure when it drifts, and the same rule: **the interface is harder to change than either implementation**, so spend more thought on it.
+**The software equivalent is an API contract** — an OpenAPI spec, a protobuf definition, a published schema → [[backend/03-api-engineering/index|API design]]. Same purpose, same failure when it drifts, and the same rule: **the interface is harder to change than either implementation**, so spend more thought on it.
 
 ## N² diagrams
 <!-- bite: 9c2542de-810b-4e84-b7c4-c5d8037dac9b -->
@@ -102,7 +102,7 @@ The deliberate use — **the inverse Conway manoeuvre** — is to organise teams
 <!-- bite: 0ac9868e-02a9-4a9c-9d75-46ba8c73ed9d -->
 - [[systems-engineering/05-trade-studies|trade studies]] — choosing between architectures
 - [[architecture/02-building-blocks/index|building blocks]] — the software vocabulary
-- [[backend/02-api-design/index|API design]] — the ICD, for software
+- [[backend/03-api-engineering/index|API design]] — the ICD, for software
 - [[concepts/01-best-practices/07-solid-principles/index|SOLID]] — coupling and cohesion at code scale
 
 ## About this lesson

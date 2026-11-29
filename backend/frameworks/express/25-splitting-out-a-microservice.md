@@ -624,7 +624,7 @@ That gRPC call is the new weak spot. Notifications calls `GetContact` and `GetDi
 - [[backend/frameworks/express/26-calling-services-safely|Next: Calling Other Services Safely]]
 - [[backend/frameworks/express/22-grpc|gRPC]] — the calls notifications makes back to the API
 - [[backend/frameworks/express/18-background-jobs|Background Jobs and Queues]] — at-least-once delivery, the first time
-- [[backend/03-structuring-a-backend/index|Structuring a Backend]] — monoliths, modules and where to draw boundaries
+- [[backend/04-structuring-a-backend/index|Structuring a Backend]] — monoliths, modules and where to draw boundaries
 
 ## About this lesson
 <!-- bite: 5c0a7e6a-2a88-4122-8d97-aa50c092a24d -->

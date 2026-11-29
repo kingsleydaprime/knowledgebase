@@ -16,11 +16,11 @@ By area: backend 135 · dsa 67 · frontend 37 · machine-learning 36 · mathemat
 
 | Priority | Lesson | Written in | Companion |
 |---|---|---|---|
-| SWE 101 core | [[backend/03-structuring-a-backend/01-layers-controllers-services-repositories/index\|backend/03-structuring-a-backend/01-layers-controllers-services-repositories/index]] | TS/JS | [[backend/03-structuring-a-backend/01-layers-controllers-services-repositories/in-other-languages\|✅]] |
-| SWE 101 core | [[backend/03-structuring-a-backend/03-dependency-injection-and-wiring/index\|backend/03-structuring-a-backend/03-dependency-injection-and-wiring/index]] | TS/JS | [[backend/03-structuring-a-backend/03-dependency-injection-and-wiring/in-other-languages\|✅]] |
-| SWE 101 core | [[backend/03-structuring-a-backend/04-hexagonal-and-clean-architecture/index\|backend/03-structuring-a-backend/04-hexagonal-and-clean-architecture/index]] | TS/JS | [[backend/03-structuring-a-backend/04-hexagonal-and-clean-architecture/in-other-languages\|✅]] |
-| SWE 101 core | [[backend/03-structuring-a-backend/05-modular-monolith-to-services/index\|backend/03-structuring-a-backend/05-modular-monolith-to-services/index]] | TS/JS | [[backend/03-structuring-a-backend/05-modular-monolith-to-services/in-other-languages\|✅]] |
-| SWE 101 core | [[backend/07-practices/01-backend-best-practices/index\|backend/07-practices/01-backend-best-practices/index]] | TS/JS | [[backend/07-practices/01-backend-best-practices/in-other-languages\|✅]] |
+| SWE 101 core | [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index\|backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index]] | TS/JS | [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/in-other-languages\|✅]] |
+| SWE 101 core | [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index\|backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index]] | TS/JS | [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/in-other-languages\|✅]] |
+| SWE 101 core | [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index\|backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index]] | TS/JS | [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/in-other-languages\|✅]] |
+| SWE 101 core | [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index\|backend/04-structuring-a-backend/05-modular-monolith-to-services/index]] | TS/JS | [[backend/04-structuring-a-backend/05-modular-monolith-to-services/in-other-languages\|✅]] |
+| SWE 101 core | [[backend/15-testing-and-hardening/01-backend-best-practices/index\|backend/15-testing-and-hardening/01-backend-best-practices/index]] | TS/JS | [[backend/15-testing-and-hardening/01-backend-best-practices/in-other-languages\|✅]] |
 | SWE 101 core | [[concepts/01-best-practices/03-testing-fundamentals/index\|concepts/01-best-practices/03-testing-fundamentals/index]] | TS/JS | [[concepts/01-best-practices/03-testing-fundamentals/in-other-languages\|✅]] |
 | SWE 101 core | [[concepts/01-best-practices/06-coupling-and-cohesion/index\|concepts/01-best-practices/06-coupling-and-cohesion/index]] | TS/JS | [[concepts/01-best-practices/06-coupling-and-cohesion/in-other-languages\|✅]] |
 | SWE 101 core | [[concepts/01-best-practices/07-solid-principles/index\|concepts/01-best-practices/07-solid-principles/index]] | TS/JS | [[concepts/01-best-practices/07-solid-principles/in-other-languages\|✅]] |
@@ -47,7 +47,7 @@ By area: backend 135 · dsa 67 · frontend 37 · machine-learning 36 · mathemat
 | SWE 103 core | [[architecture/03-architectural-patterns/01-monolith-microservices-serverless/index\|architecture/03-architectural-patterns/01-monolith-microservices-serverless/index]] | TS/JS | [[architecture/03-architectural-patterns/01-monolith-microservices-serverless/in-other-languages\|✅]] |
 | SWE 103 core | [[backend/01-foundations/03-the-request-lifecycle/index\|backend/01-foundations/03-the-request-lifecycle/index]] | TS/JS | — |
 | SWE 103 core | [[backend/01-foundations/04-runtime-and-concurrency-models/index\|backend/01-foundations/04-runtime-and-concurrency-models/index]] | TS/JS | — |
-| SWE 103 core | [[backend/05-auth/03-oauth-provider-integrations\|backend/05-auth/03-oauth-provider-integrations]] | TS/JS | — |
+| SWE 103 core | [[backend/07-auth/03-oauth-provider-integrations\|backend/07-auth/03-oauth-provider-integrations]] | TS/JS | — |
 | SWE 103 core | [[databases/04-b-trees-and-indexes/index\|databases/04-b-trees-and-indexes/index]] | Python | [[databases/04-b-trees-and-indexes/in-other-languages\|✅]] |
 | SWE 103 core | [[databases/07-join-algorithms-and-the-optimiser/index\|databases/07-join-algorithms-and-the-optimiser/index]] | Python | [[databases/07-join-algorithms-and-the-optimiser/in-other-languages\|✅]] |
 | SWE 103 core | [[databases/08-transactions-and-acid/index\|databases/08-transactions-and-acid/index]] | Python | [[databases/08-transactions-and-acid/in-other-languages\|✅]] |
@@ -62,7 +62,7 @@ By area: backend 135 · dsa 67 · frontend 37 · machine-learning 36 · mathemat
 | SWE 102 optional | [[ai-engineering/09-multimodal/index\|ai-engineering/09-multimodal/index]] | TS/JS | [[ai-engineering/09-multimodal/in-other-languages\|✅]] |
 | SWE 102 optional | [[ai-engineering/16-local-and-open-models/index\|ai-engineering/16-local-and-open-models/index]] | Python | — |
 | SWE 102 optional | [[architecture/03-architectural-patterns/02-resilience-patterns/index\|architecture/03-architectural-patterns/02-resilience-patterns/index]] | TS/JS | [[architecture/03-architectural-patterns/02-resilience-patterns/in-other-languages\|✅]] |
-| SWE 103 optional | [[backend/05-auth/02-authorization\|backend/05-auth/02-authorization]] | TS/JS | — |
+| SWE 103 optional | [[backend/07-auth/02-authorization\|backend/07-auth/02-authorization]] | TS/JS | — |
 | SWE 103 optional | [[cybersecurity/05-cryptography/03-hashing-and-integrity\|cybersecurity/05-cryptography/03-hashing-and-integrity]] | Python | — |
 | SWE 103 optional | [[cybersecurity/05-cryptography/05-digital-signatures-and-pki\|cybersecurity/05-cryptography/05-digital-signatures-and-pki]] | Python | — |
 | SWE 103 optional | [[databases/12-operating-a-database\|databases/12-operating-a-database]] | Python | — |
@@ -77,11 +77,11 @@ By area: backend 135 · dsa 67 · frontend 37 · machine-learning 36 · mathemat
 | other | [[artificial-intelligence/03-heuristic-search/05-a-star-search-2\|artificial-intelligence/03-heuristic-search/05-a-star-search-2]] | Python | — |
 | other | [[artificial-intelligence/04-adversarial-search/03-minimax-2\|artificial-intelligence/04-adversarial-search/03-minimax-2]] | Python | — |
 | other | [[backend/01-foundations/02-http-servers\|backend/01-foundations/02-http-servers]] | TS/JS | — |
-| other | [[backend/02-api-design/01-apis-and-rest\|backend/02-api-design/01-apis-and-rest]] | TS/JS | — |
-| other | [[backend/04-data-and-persistence/01-databases-in-the-backend\|backend/04-data-and-persistence/01-databases-in-the-backend]] | TS/JS | — |
-| other | [[backend/06-cross-cutting/01-validation-and-dtos\|backend/06-cross-cutting/01-validation-and-dtos]] | TS/JS | — |
-| other | [[backend/06-cross-cutting/02-configuration-and-secrets\|backend/06-cross-cutting/02-configuration-and-secrets]] | TS/JS | — |
-| other | [[backend/07-practices/03-load-and-performance-testing\|backend/07-practices/03-load-and-performance-testing]] | TS/JS | — |
+| other | [[backend/03-api-engineering/01-apis-and-rest\|backend/03-api-engineering/01-apis-and-rest]] | TS/JS | — |
+| other | [[backend/05-database-internals/01-databases-in-the-backend\|backend/05-database-internals/01-databases-in-the-backend]] | TS/JS | — |
+| other | [[backend/08-cross-cutting/01-validation-and-dtos\|backend/08-cross-cutting/01-validation-and-dtos]] | TS/JS | — |
+| other | [[backend/08-cross-cutting/02-configuration-and-secrets\|backend/08-cross-cutting/02-configuration-and-secrets]] | TS/JS | — |
+| other | [[backend/15-testing-and-hardening/03-load-and-performance-testing\|backend/15-testing-and-hardening/03-load-and-performance-testing]] | TS/JS | — |
 | other | [[backend/frameworks/actix-web/01-actix-web\|backend/frameworks/actix-web/01-actix-web]] | Rust | — |
 | other | [[backend/frameworks/aspnet-core/01-aspnet-core-and-the-pipeline\|backend/frameworks/aspnet-core/01-aspnet-core-and-the-pipeline]] | C# | — |
 | other | [[backend/frameworks/aspnet-core/02-minimal-apis-and-mvc\|backend/frameworks/aspnet-core/02-minimal-apis-and-mvc]] | C# | — |

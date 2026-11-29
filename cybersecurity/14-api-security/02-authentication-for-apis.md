@@ -12,7 +12,7 @@ id: 4fac4f06-abef-48ae-acb2-d87d825db47a
 You should have:
 
 - Why there's no browser and the client is untrusted → [[cybersecurity/14-api-security/01-what-makes-api-security-different|what makes API security different]].
-- The general auth principles this specialises → [[cybersecurity/04-web-security/02-secure-authentication|secure authentication]], [[backend/05-auth/index|backend auth]].
+- The general auth principles this specialises → [[cybersecurity/04-web-security/02-secure-authentication|secure authentication]], [[backend/07-auth/index|backend auth]].
 - A feel for a signature making a token trustworthy → [[cybersecurity/05-cryptography/05-digital-signatures-and-pki|signatures and PKI]].
 
 After this lesson you will be able to:
@@ -54,7 +54,7 @@ The appeal is **stateless auth** — the server trusts the signature and reads t
 ## Mechanisms: OAuth, mTLS and sessions
 <!-- bite: 65d48b5d-8a91-441a-8374-5495f0cc5141 -->
 
-**OAuth 2.0 / OIDC** — the framework for *delegated* access ("let this app act for this user") and third-party login → [[backend/05-auth/03-oauth-provider-integrations|OAuth integrations]]. **OAuth is authorization delegation; OIDC adds an identity layer on top.** Access tokens (short-lived, sent on each request) + refresh tokens (long-lived, exchanged for new access tokens). **The standard for user-facing APIs**, and mandatory PKCE for public clients (mobile, SPA) → [[mobile/12-security-on-device|PKCE]].
+**OAuth 2.0 / OIDC** — the framework for *delegated* access ("let this app act for this user") and third-party login → [[backend/07-auth/03-oauth-provider-integrations|OAuth integrations]]. **OAuth is authorization delegation; OIDC adds an identity layer on top.** Access tokens (short-lived, sent on each request) + refresh tokens (long-lived, exchanged for new access tokens). **The standard for user-facing APIs**, and mandatory PKCE for public clients (mobile, SPA) → [[mobile/12-security-on-device|PKCE]].
 
 **mTLS (mutual TLS)** — both sides present certificates. Strong, common in **service-to-service** and high-security B2B (open banking, internal microservices). Heavier to operate.
 
@@ -205,7 +205,7 @@ Next: [[cybersecurity/14-api-security/03-authorization-and-bola|authorization an
 ## Related
 <!-- bite: 70656025-8021-417e-8acb-843e34502e91 -->
 - [[cybersecurity/14-api-security/03-authorization-and-bola|authorization and BOLA]] — the harder half
-- [[backend/05-auth/index|backend/auth]] — building these flows
+- [[backend/07-auth/index|backend/auth]] — building these flows
 - [[cybersecurity/05-cryptography/05-digital-signatures-and-pki|signatures and PKI]] — what makes a JWT trustworthy
 - [[cybersecurity/04-web-security/02-secure-authentication|secure authentication]] — the general principles
 

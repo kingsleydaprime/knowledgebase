@@ -78,11 +78,11 @@ response
 
 **3. Routing.** Match method and path to a handler, and pull out path parameters. Frameworks differ in mechanism (decorators, a router object, files in folders), not in effect. One detail most get right and hand-written routers get wrong: a path that exists under a different method is `405 Method Not Allowed` with an `Allow` header, not `404`.
 
-**4. Authentication, then authorisation.** Two different questions, in that order. Authentication establishes identity. Authorisation decides permission, and it has two levels: the route ("may customers place orders?") and the record ("is order `o2` yours?"). The route level can't answer the record question, which is why section 5 puts it in the query. → [[backend/05-auth/index|auth]]
+**4. Authentication, then authorisation.** Two different questions, in that order. Authentication establishes identity. Authorisation decides permission, and it has two levels: the route ("may customers place orders?") and the record ("is order `o2` yours?"). The route level can't answer the record question, which is why section 5 puts it in the query. → [[backend/07-auth/index|auth]]
 
 **5. Validation.** Turn the untrusted body into a typed value, or reject it. Do it once, at the boundary: past this line, code trusts its inputs.
 
-**6. The handler.** Controller, then service, then repository. This is the only stage about *your product*; the other eight are plumbing. → [[backend/03-structuring-a-backend/01-layers-controllers-services-repositories/index|layers]]
+**6. The handler.** Controller, then service, then repository. This is the only stage about *your product*; the other eight are plumbing. → [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|layers]]
 
 **7. Serialisation.** Domain object to response body, through an explicit list of fields. This is where data leaks happen.
 
@@ -928,8 +928,8 @@ You can name the nine stages in order, predict the trace of an onion with and wi
 
 - [[backend/01-foundations/02-http-servers|HTTP Servers]]: the layer underneath
 - [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime and concurrency models]]: how stage 6 actually runs, and what blocks it
-- [[backend/03-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers]]: what stage 6 looks like inside
-- [[backend/05-auth/index|Auth]]: stage 4 in depth
+- [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers]]: what stage 6 looks like inside
+- [[backend/07-auth/index|Auth]]: stage 4 in depth
 - [[cybersecurity/04-web-security/index|Web security]]: the attacks each stage defends against
 
 ## About this lesson

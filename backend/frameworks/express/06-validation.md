@@ -423,7 +423,7 @@ But look at the error answers in our app. `ValidationError` gives `{ error, issu
 <!-- bite: 2d8b649d-1a82-4ad5-8957-ff4c1196c04a -->
 
 - [[backend/frameworks/express/07-errors|Next: Errors and Structured Responses]]
-- [[backend/06-cross-cutting/01-validation-and-dtos|Validation and DTOs]] — the idea in any framework
+- [[backend/08-cross-cutting/01-validation-and-dtos|Validation and DTOs]] — the idea in any framework
 - [[backend/frameworks/express/05-wiring-dependencies|Previous: Wiring Dependencies]]
 
 ## About this lesson

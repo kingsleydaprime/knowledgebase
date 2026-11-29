@@ -90,8 +90,8 @@ Twelve projects in projects/, about 1,150 notes in this vault, and real intervie
 ### Week 1 — Pick the flagship, and structure it
 
 - **DSA — graphs I, DFS:** 080 number of islands · 082 max area of island · 081 clone graph · 084 surrounded regions · 090 number of connected components. Refresh first, only if needed: [[dsa/04-patterns/11-dfs-pattern|DFS pattern]].
-- **Learn (core):** [[backend/03-structuring-a-backend/01-layers-controllers-services-repositories/index|layers]] · [[backend/03-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|layer vs feature]]
-- **Learn (optional):** [[backend/03-structuring-a-backend/02-organising-by-layer-vs-by-feature/in-compiled-languages|layer vs feature in compiled languages]] · [[software-engineering/01-what-software-engineering-is|what software engineering is]] · [[software-engineering/02-the-software-development-lifecycle|the SDLC]]
+- **Learn (core):** [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|layers]] · [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|layer vs feature]]
+- **Learn (optional):** [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/in-compiled-languages|layer vs feature in compiled languages]] · [[software-engineering/01-what-software-engineering-is|what software engineering is]] · [[software-engineering/02-the-software-development-lifecycle|the SDLC]]
 - **Build:** **pick the flagship** — harden nextvibe or my-applicant rather than starting fresh. Then the audit, and decide its folder structure.
 - **Apply:** Friday hour. Link the Quartz site and the flagship from the CV.
 - **By Sunday:** the flagship is named, its structure is drawn on the board, and the audit is done.
@@ -99,8 +99,8 @@ Twelve projects in projects/, about 1,150 notes in this vault, and real intervie
 ### Week 2 — Wire it, and test it
 
 - **DSA — graphs II, BFS:** 085 rotting oranges · 086 walls and gates · 083 Pacific Atlantic water flow · 091 graph valid tree · 092 word ladder. Refresh: [[dsa/04-patterns/12-bfs-pattern|BFS pattern]].
-- **Learn (core):** [[backend/03-structuring-a-backend/03-dependency-injection-and-wiring/index|dependency injection and wiring]] · [[concepts/01-best-practices/03-testing-fundamentals/index|testing fundamentals]]
-- **Learn (optional):** [[backend/07-practices/02-testing-a-backend|testing a backend]] · [[backend/03-structuring-a-backend/03-dependency-injection-and-wiring/in-other-languages|DI in other languages]]
+- **Learn (core):** [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|dependency injection and wiring]] · [[concepts/01-best-practices/03-testing-fundamentals/index|testing fundamentals]]
+- **Learn (optional):** [[backend/15-testing-and-hardening/02-testing-a-backend|testing a backend]] · [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/in-other-languages|DI in other languages]]
 - **Build:** a composition root, a boundary lint rule, and the first real tests running in CI.
 - **Apply:** Friday hour.
 - **By Sunday:** CI is green on the flagship, and a pull request that breaks a test turns it red.
@@ -126,7 +126,7 @@ Twelve projects in projects/, about 1,150 notes in this vault, and real intervie
 ### Week 5 — Boundaries that last
 
 - **DSA — backtracking:** 071 subsets · 072 combination sum · 073 permutations · 076 word search · 079 N-queens. Refresh: [[dsa/04-patterns/14-backtracking|backtracking]].
-- **Learn (core):** [[backend/03-structuring-a-backend/04-hexagonal-and-clean-architecture/index|hexagonal architecture]] · [[backend/03-structuring-a-backend/05-modular-monolith-to-services/index|modular monolith to services]]
+- **Learn (core):** [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index|hexagonal architecture]] · [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index|modular monolith to services]]
 - **Learn (optional):** [[architecture/03-architectural-patterns/05-transactional-outbox/index|transactional outbox]]
 - **Build:** put the one external API most likely to change — payments, email, or the model provider — behind a port, with a fake adapter in tests.
 - **Apply:** Friday hour.
@@ -135,7 +135,7 @@ Twelve projects in projects/, about 1,150 notes in this vault, and real intervie
 ### Week 6 — Hardening
 
 - **DSA — two pointers and sliding window:** 012 3sum · 013 container with most water · 016 longest substring without repeating characters · 017 longest repeating character replacement · 019 minimum window substring.
-- **Learn (core):** [[backend/07-practices/01-backend-best-practices/index|backend best practices]] (validation, error contracts, rate limits, idempotency) · [[devops/07-observability/01-observability-fundamentals/index|observability fundamentals]]
+- **Learn (core):** [[backend/15-testing-and-hardening/01-backend-best-practices/index|backend best practices]] (validation, error contracts, rate limits, idempotency) · [[devops/07-observability/01-observability-fundamentals/index|observability fundamentals]]
 - **Learn (optional):** [[devops/07-observability/02-the-observability-stack|the observability stack]]
 - **Build:** consistent error responses, rate limits on the expensive routes, and structured logs.
 - **Apply:** Friday hour.
@@ -145,7 +145,7 @@ Twelve projects in projects/, about 1,150 notes in this vault, and real intervie
 
 - **DSA — binary search and heaps:** 030 Koko eating bananas · 032 search in rotated sorted array · 066 K closest points · 067 Kth largest element · 070 find median from data stream.
 - **Learn (core):** [[cybersecurity/04-web-security/01-input-validation-and-output-encoding/index|input validation and output encoding]] · [[cybersecurity/04-web-security/04-security-headers-and-same-origin-policy/index|security headers and same-origin policy]]
-- **Learn (optional):** [[devops/06-secret-management/01-secret-management|secret management]] · [[backend/05-auth/01-authentication-flows|authentication flows]]
+- **Learn (optional):** [[devops/06-secret-management/01-secret-management|secret management]] · [[backend/07-auth/01-authentication-flows|authentication flows]]
 - **Build:** threat-model the flagship and fix the top risk.
 - **Apply:** Friday hour.
 - **By Sunday:** the threat model is written — top five risks, and what was done about each.

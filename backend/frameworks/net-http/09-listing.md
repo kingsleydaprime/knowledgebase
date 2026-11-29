@@ -12,7 +12,7 @@ id: 5fee3439-949c-430c-8a44-be844541105c
 You should have:
 
 1. Finished [[backend/frameworks/net-http/08-data-with-postgres|lesson 8]], so the menu and orders live in Postgres and every store method takes a context.
-2. Read [[backend/02-api-design/01-apis-and-rest|APIs and REST]], if the idea of query parameters as "how you want it" is new.
+2. Read [[backend/03-api-engineering/01-apis-and-rest|APIs and REST]], if the idea of query parameters as "how you want it" is new.
 
 After this lesson you will be able to:
 
@@ -806,7 +806,7 @@ Now Mama has a new problem, and it's a happy one. Paystack works in **kobo**, no
 <!-- bite: e5cc5585-3015-4e92-847d-ad53f052996a -->
 
 - [[backend/frameworks/net-http/10-versioning|Next: Versioning]]
-- [[backend/02-api-design/01-apis-and-rest|APIs and REST]] — query parameters as "how you want it"
+- [[backend/03-api-engineering/01-apis-and-rest|APIs and REST]] — query parameters as "how you want it"
 - [[databases/index|Databases]] — indexes and `EXPLAIN`, in depth
 - [[backend/frameworks/express/09-listing|The same lesson in Express]] — the same design with zod
 

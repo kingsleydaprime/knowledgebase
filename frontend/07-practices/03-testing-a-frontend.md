@@ -4,7 +4,7 @@ id: 85f441a3-3df6-4440-822d-373b324681bf
 
 # Testing a Frontend
 
-**The pyramid and TDD are in [[concepts/01-best-practices/03-testing-fundamentals/index|testing fundamentals]]; the server side is in [[backend/07-practices/02-testing-a-backend|testing a backend]].** This is what's different about the browser.
+**The pyramid and TDD are in [[concepts/01-best-practices/03-testing-fundamentals/index|testing fundamentals]]; the server side is in [[backend/15-testing-and-hardening/02-testing-a-backend|testing a backend]].** This is what's different about the browser.
 
 ## What makes frontend testing distinctive
 <!-- bite: 0f66dcf7-a786-40e7-8dbe-198db8d2b245 -->
@@ -146,7 +146,7 @@ server.use(http.get("/api/users/:id", () => new HttpResponse(null, { status: 500
 <!-- bite: 2de1fb10-b60c-4c91-8842-0da60b65f9e2 -->
 - [[frontend/07-practices/04-end-to-end-with-playwright|end-to-end with Playwright]]
 - [[concepts/01-best-practices/03-testing-fundamentals/index|testing fundamentals]] — the pyramid, TDD
-- [[backend/07-practices/02-testing-a-backend|testing a backend]] — the other half
+- [[backend/15-testing-and-hardening/02-testing-a-backend|testing a backend]] — the other half
 - [[frontend/05-cross-cutting/01-accessibility|accessibility]] — why role queries pay twice
 
 ## About this lesson

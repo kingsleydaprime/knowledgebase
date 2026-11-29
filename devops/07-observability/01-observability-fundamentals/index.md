@@ -11,7 +11,7 @@ id: b1db3e87-7a45-4d4d-b1e0-d14d11dcf442
 
 You can already:
 
-- Write structured JSON logs with a request ID → [[backend/07-practices/01-backend-best-practices/index|backend best practices]] (the other core lesson this week).
+- Write structured JSON logs with a request ID → [[backend/15-testing-and-hardening/01-backend-best-practices/index|backend best practices]] (the other core lesson this week).
 - Read a percentage and do arithmetic with it. Nothing more mathematical than that.
 
 After this lesson you will be able to:
@@ -274,7 +274,7 @@ You can name the three pillars and what connects them, compute and explain perce
 - [[devops/07-observability/01-observability-fundamentals/in-other-languages|Observability in Other Languages]] — histograms, estimated percentiles and each ecosystem's metrics library
 - [[languages/01-java/03-tooling/05-logging-and-observability|Logging & observability (Java)]] — the application side, grounded in a real pipeline
 - [[devops/07-observability/02-the-observability-stack|The observability stack]] — the tools that implement these pillars
-- [[backend/07-practices/01-backend-best-practices/index|Backend best practices]] — the structured logs this lesson reads
+- [[backend/15-testing-and-hardening/01-backend-best-practices/index|Backend best practices]] — the structured logs this lesson reads
 - [[architecture/01-system-design-fundamentals/03-availability-and-reliability|Availability and reliability]] — what "three nines" costs
 
 ## About this lesson

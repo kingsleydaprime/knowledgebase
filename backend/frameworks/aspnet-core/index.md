@@ -8,7 +8,7 @@
 
 Minimal APIs and MVC are two styles *within* ASP.NET Core, not competing frameworks, so they share this one subject.
 
-> **The one idea:** ASP.NET Core is **batteries-included but unopinionated about structure.** DI, configuration, logging, health checks, rate limiting and OpenAPI are in the box; **layering, boundaries and where your business logic lives are entirely yours** → [[backend/03-structuring-a-backend/index|structuring a backend]].
+> **The one idea:** ASP.NET Core is **batteries-included but unopinionated about structure.** DI, configuration, logging, health checks, rate limiting and OpenAPI are in the box; **layering, boundaries and where your business logic lives are entirely yours** → [[backend/04-structuring-a-backend/index|structuring a backend]].
 
 ## Lessons so far
 

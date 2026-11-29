@@ -824,7 +824,7 @@ The phone team has a new question, though: "what exactly does v2 send and accept
 
 - [[backend/frameworks/axum/11-api-docs|Next: API Docs]]
 - [[backend/frameworks/net-http/10-versioning|The same lesson in net/http]] — a `Version` value passed to handlers, and a mux inside a mux
-- [[backend/02-api-design/index|API Design]] — resources, and what makes a change breaking
+- [[backend/03-api-engineering/index|API Design]] — resources, and what makes a change breaking
 - [[languages/03-rust/09-traits|Traits]] — associated types, constants and default methods
 
 ## About this lesson

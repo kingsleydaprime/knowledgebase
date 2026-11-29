@@ -13,7 +13,7 @@ You can already:
 
 - Explain what a synchronous chain does to availability and latency, and when to use a message instead → [[architecture/02-building-blocks/05-communication/index|communication]] and [[architecture/02-building-blocks/04-messaging-and-async/index|messaging and async]].
 - Explain why a system is only as fast as its bottleneck → [[architecture/01-system-design-fundamentals/02-scalability-and-performance/index|scalability and performance]].
-- Organise code into modules by feature → [[backend/03-structuring-a-backend/05-modular-monolith-to-services/index|modular monolith to services]] (helpful, not required).
+- Organise code into modules by feature → [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index|modular monolith to services]] (helpful, not required).
 - Run a TypeScript test file with Node 26 (`node --test`).
 
 After this lesson you will be able to:
@@ -640,7 +640,7 @@ You can explain what microservices solve and cost, say when you wouldn't use the
 
 - [[architecture/03-architectural-patterns/04-microservices-patterns|Microservices patterns]]: the machinery microservices require
 - [[architecture/03-architectural-patterns/03-data-and-integration-patterns|Data and integration patterns]]: strangler fig and saga
-- [[backend/03-structuring-a-backend/05-modular-monolith-to-services/index|Modular monolith to services]]: the same question at the code level
+- [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index|Modular monolith to services]]: the same question at the code level
 - [[devops/10-orchestration/index|Orchestration (DevOps)]]: what microservices run on
 - [[devops/08-cloud/02-serverless|Serverless (DevOps)]]: the platforms
 

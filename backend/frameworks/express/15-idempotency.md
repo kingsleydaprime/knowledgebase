@@ -431,7 +431,7 @@ We've built a lot now: fifteen lessons of rules, checks and edge cases. And ever
 <!-- bite: 4e9f3295-a6a6-4ad0-b66f-a222f0c26da6 -->
 
 - [[backend/frameworks/express/16-testing|Next: Testing]]
-- [[backend/06-cross-cutting/05-idempotency-and-retries|Idempotency and Retries]] — the idea in any framework
+- [[backend/03-api-engineering/05-idempotency-and-retries|Idempotency and Retries]] — the idea in any framework
 - [[backend/frameworks/express/08-data-with-postgres|Data with PostgreSQL]] — the transaction this builds on
 
 ## About this lesson

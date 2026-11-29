@@ -40,7 +40,7 @@ setInterval(() => {
 }, 10_000).unref();
 ```
 
-**Revise:** [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime and concurrency models]], [[backend/07-practices/03-load-and-performance-testing|Load and performance testing]].
+**Revise:** [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime and concurrency models]], [[backend/15-testing-and-hardening/03-load-and-performance-testing|Load and performance testing]].
 
 </details>
 
@@ -122,7 +122,7 @@ const userLoader = new DataLoader(async (ids) => {
 
 `DataLoader` batches every load asked for in one tick of the event loop into a single query, and caches results per request.
 
-**Revise:** [[backend/04-data-and-persistence/01-databases-in-the-backend|Databases in the backend]].
+**Revise:** [[backend/05-database-internals/01-databases-in-the-backend|Databases in the backend]].
 
 </details>
 
@@ -145,7 +145,7 @@ A request to another service timed out. Is it safe to retry it?
 
 **Detail worth adding:** Store the key and do the work in **one transaction**, with a unique constraint on the key, so the database lets only one of them in. If you check "have I seen this key?" and then insert it as two separate steps, both retries pass the check and you've just moved the race.
 
-**Revise:** [[backend/06-cross-cutting/05-idempotency-and-retries|Idempotency and retries]], [[architecture/04-distributed-systems/10-distributed-transactions|Distributed transactions]].
+**Revise:** [[backend/03-api-engineering/05-idempotency-and-retries|Idempotency and retries]], [[architecture/04-distributed-systems/10-distributed-transactions|Distributed transactions]].
 
 </details>
 
@@ -174,7 +174,7 @@ How do you stop retries from turning a short blip in a dependency into a long ou
 const delay = Math.random() * Math.min(cap, base * 2 ** attempt);
 ```
 
-**Revise:** [[backend/06-cross-cutting/05-idempotency-and-retries|Idempotency and retries]], [[architecture/03-architectural-patterns/02-resilience-patterns/index|Resilience patterns]].
+**Revise:** [[backend/03-api-engineering/05-idempotency-and-retries|Idempotency and retries]], [[architecture/03-architectural-patterns/02-resilience-patterns/index|Resilience patterns]].
 
 </details>
 

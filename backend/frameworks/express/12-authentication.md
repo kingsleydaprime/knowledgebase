@@ -668,8 +668,8 @@ But knowing *who* someone is doesn't say what they *may do*. Right now, Ada is l
 <!-- bite: 858dcc99-ddab-4d0a-80bd-13ae384f30e2 -->
 
 - [[backend/frameworks/express/13-authorization|Next: Authorization]]
-- [[backend/05-auth/01-authentication-flows|Authentication Flows]] — the idea in any framework
-- [[backend/05-auth/03-oauth-provider-integrations|OAuth Provider Integrations]] — "Log in with Google", built on the same pieces
+- [[backend/07-auth/01-authentication-flows|Authentication Flows]] — the idea in any framework
+- [[backend/07-auth/03-oauth-provider-integrations|OAuth Provider Integrations]] — "Log in with Google", built on the same pieces
 - [[cybersecurity/index|Cybersecurity]] — why these attacks work
 
 ## About this lesson

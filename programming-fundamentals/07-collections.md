@@ -132,7 +132,7 @@ users = [
 ]
 ```
 
-**That second shape is what JSON is**, and therefore what nearly every API response and config file is. Being comfortable reaching into nested lists-of-dictionaries is a genuinely high-return skill → [[backend/02-api-design/index|API design]].
+**That second shape is what JSON is**, and therefore what nearly every API response and config file is. Being comfortable reaching into nested lists-of-dictionaries is a genuinely high-return skill → [[backend/03-api-engineering/index|API design]].
 
 ## What's underneath, and where this goes
 <!-- bite: e7f85af6-39a5-413d-8878-12658840b1cf -->

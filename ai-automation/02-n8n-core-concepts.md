@@ -76,7 +76,7 @@ Referencing data from earlier nodes:
 
 Stored encrypted, referenced by name, **never inline in a node's parameters.**
 
-n8n handles the OAuth dance for supported services, which is a large part of the value — implementing OAuth2 refresh correctly against six providers is a genuine project → [[backend/05-auth/index|auth]].
+n8n handles the OAuth dance for supported services, which is a large part of the value — implementing OAuth2 refresh correctly against six providers is a genuine project → [[backend/07-auth/index|auth]].
 
 **Two things that matter operationally:**
 - Credentials are encrypted with a key from `N8N_ENCRYPTION_KEY`. **Lose that key and every stored credential is unrecoverable** — back it up separately from the database → [[devops/06-secret-management/index|secret management]]

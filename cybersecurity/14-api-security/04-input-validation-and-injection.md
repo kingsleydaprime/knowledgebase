@@ -40,7 +40,7 @@ Most of this is the same injection story as [[cybersecurity/04-web-security/01-i
 
 APIs receive structured data (JSON, usually), and the first defence is refusing anything that doesn't match the expected shape:
 
-- **Validate against a schema** — types, required fields, ranges, formats, enums. JSON Schema, OpenAPI validation, or your framework's DTO validation (Pydantic, Zod, Bean Validation) → [[backend/02-api-design/index|API design]]
+- **Validate against a schema** — types, required fields, ranges, formats, enums. JSON Schema, OpenAPI validation, or your framework's DTO validation (Pydantic, Zod, Bean Validation) → [[backend/03-api-engineering/index|API design]]
 - **Allowlist, don't blocklist** — define what's *valid* and reject everything else, rather than trying to enumerate what's *bad*
 - **Check `Content-Type`** and parse accordingly — mismatches are a classic bypass
 - **Bound everything** — string lengths, array sizes, number ranges, nesting depth. An unbounded array or deeply-nested JSON is a denial-of-service → [[cybersecurity/14-api-security/05-rate-limiting-and-abuse|resource consumption]]
@@ -213,7 +213,7 @@ Next: [[cybersecurity/14-api-security/05-rate-limiting-and-abuse|rate limiting a
 - [[cybersecurity/04-web-security/01-input-validation-and-output-encoding/index|input validation and output encoding]] — the general treatment
 - [[cybersecurity/09-cloud-security/index|cloud security]] — the SSRF-to-metadata attack path
 - [[cybersecurity/14-api-security/03-authorization-and-bola|authorization]] — the other "trust the input" family
-- [[backend/02-api-design/index|API design]] — schema validation while building
+- [[backend/03-api-engineering/index|API design]] — schema validation while building
 
 ## About this lesson
 <!-- bite: 00b3902d-afcf-4fa1-8786-69316e76e905 -->

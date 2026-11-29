@@ -220,7 +220,7 @@ cmake -B build-tsan -DCMAKE_CXX_FLAGS="-fsanitize=thread -g"     # separate — 
 - [[backend/frameworks/boost-beast/02-async-models-and-asio|Async Models and asio]] — why sync database drivers stall the loop
 - [[backend/frameworks/drogon/04-when-to-choose-cpp|When to Choose C++]] — the decision
 - [[languages/05-cpp/15-build-tooling-and-ecosystem|C++: Build Tooling]] — CMake, sanitizers, clang-tidy
-- [[backend/04-data-and-persistence/index|Data and Persistence]] · [[devops/07-observability/index|Observability]]
+- [[backend/05-database-internals/index|Data and Persistence]] · [[devops/07-observability/index|Observability]]
 - [[backend/frameworks/drogon/index|Drogon]]
 
 ## About this lesson

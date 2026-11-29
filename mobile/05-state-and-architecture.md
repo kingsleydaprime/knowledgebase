@@ -142,7 +142,7 @@ Mobile testing has an awkward cost curve — UI tests are slow and flaky. So:
 - [[mobile/03-the-app-lifecycle|the app lifecycle]] — the constraint this answers
 - [[mobile/07-data-and-offline-first|offline-first]] — the repository pattern in full
 - [[frontend/02-structuring-a-frontend/index|structuring a frontend]] — the same layering
-- [[backend/03-structuring-a-backend/index|structuring a backend]] — and again
+- [[backend/04-structuring-a-backend/index|structuring a backend]] — and again
 
 ## About this lesson
 <!-- bite: b361b08d-a250-4d07-ae9b-323ea987879d -->

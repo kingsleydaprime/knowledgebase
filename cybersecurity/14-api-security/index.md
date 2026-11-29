@@ -6,7 +6,7 @@
 
 ## Why this exists — and what it doesn't re-teach
 
-The vault covered [[cybersecurity/04-web-security/index|web security]] and [[backend/05-auth/index|backend auth]], but API-specific security was a gap — despite APIs being where most modern attacks land. **This folder covers what's *specific to APIs* and cross-links the rest:** it doesn't re-teach injection or OAuth from scratch, it shows how they change when the client is a machine and the browser is gone. It's the attacking-and-defending counterpart to [[backend/02-api-design/index|API design]].
+The vault covered [[cybersecurity/04-web-security/index|web security]] and [[backend/07-auth/index|backend auth]], but API-specific security was a gap — despite APIs being where most modern attacks land. **This folder covers what's *specific to APIs* and cross-links the rest:** it doesn't re-teach injection or OAuth from scratch, it shows how they change when the client is a machine and the browser is gone. It's the attacking-and-defending counterpart to [[backend/03-api-engineering/index|API design]].
 
 ## Reading order
 
@@ -33,6 +33,6 @@ Built around the **OWASP API Security Top 10 (2023)**. Read 01 for the map, then
 
 ## Related
 - [[cybersecurity/index|cybersecurity curriculum map]] · [[cybersecurity/04-web-security/index|web security]] — the parent discipline
-- [[backend/02-api-design/index|API design]] · [[backend/05-auth/index|backend/auth]] — the building side
+- [[backend/03-api-engineering/index|API design]] · [[backend/07-auth/index|backend/auth]] — the building side
 - [[cybersecurity/02-ethical-hacking/index|ethical hacking]] — API testing as modern web pentesting
 - [[cybersecurity/09-cloud-security/index|cloud security]] — the SSRF-to-metadata path

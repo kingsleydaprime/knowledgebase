@@ -12,7 +12,7 @@ id: cf2584ff-1436-470f-8fad-51ebbb38dad0
 You should have:
 
 1. Finished [[backend/frameworks/axum/11-api-docs|lesson 11]], so v2 is documented and the docs test passes.
-2. Read [[backend/05-auth/index|Authentication and Authorization]] if you want the ideas first: hashing, sessions and tokens. Not required.
+2. Read [[backend/07-auth/index|Authentication and Authorization]] if you want the ideas first: hashing, sessions and tokens. Not required.
 
 After this lesson you will be able to:
 
@@ -784,7 +784,7 @@ But knowing *who* someone is doesn't say what they *may do*. Ada is logged in, s
 
 - [[backend/frameworks/axum/13-authorization|Next: Authorization]]
 - [[backend/frameworks/net-http/12-authentication|The same lesson in net/http]] — argon2 by hand, golang-jwt, and a user in the context
-- [[backend/05-auth/index|Authentication and Authorization]] — the ideas, across languages
+- [[backend/07-auth/index|Authentication and Authorization]] — the ideas, across languages
 - [[backend/frameworks/axum/38-async-pitfalls-in-production|Async Pitfalls]] — why slow work goes on `spawn_blocking`
 
 ## About this lesson

@@ -84,7 +84,7 @@ FastAPI for a new JSON API, especially I/O-heavy or ML-serving. Django for a ful
 3. Copy the twenty-nine-stop lesson plan and rename each stop in the framework's own terms.
 4. Build the same food-ordering system through the lessons, one running example from lesson 1 to deployment.
 
-**Don't restate the course.** If you find yourself explaining what a repository is, that belongs in [[backend/03-structuring-a-backend/index|03-structuring-a-backend]]. A framework lesson shows how *this* framework does it, what it names it, and where it bites.
+**Don't restate the course.** If you find yourself explaining what a repository is, that belongs in [[backend/04-structuring-a-backend/index|03-structuring-a-backend]]. A framework lesson shows how *this* framework does it, what it names it, and where it bites.
 
 ## Across all of them
 

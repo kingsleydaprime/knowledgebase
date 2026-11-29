@@ -76,7 +76,7 @@ If you're doing performance work on an existing codebase, checking whether these
 ## 3. The parts of HTTP/1.1 worth knowing precisely
 <!-- bite: c76cdb13-048d-477f-b21a-31f29f59a71b -->
 
-**Statelessness, and how it's worked around.** The server keeps no memory between requests. Cookies, tokens and sessions exist to reintroduce state on top, which is what makes horizontal scaling easy (any server can handle any request) and is the basis of the [[backend/05-auth/01-authentication-flows|authentication flows]].
+**Statelessness, and how it's worked around.** The server keeps no memory between requests. Cookies, tokens and sessions exist to reintroduce state on top, which is what makes horizontal scaling easy (any server can handle any request) and is the basis of the [[backend/07-auth/01-authentication-flows|authentication flows]].
 
 **Persistent connections.** `Connection: keep-alive` is the default in HTTP/1.1, and its single biggest performance feature, because it amortises the [[networking/06-tcp-connection-lifecycle|TCP handshake]] and the [[networking/12-tls-and-transport-security/index|TLS handshake]], and lets [[networking/08-congestion-control|congestion control]] get past slow start.
 
@@ -431,7 +431,7 @@ You can explain what each HTTP version changed in terms of round trips and block
 - [[networking/13-quic-and-modern-transport|QUIC and HTTP/3]]: where this story ends
 - [[networking/12-tls-and-transport-security/index|TLS]]: HTTP/2 requires it in browsers; ALPN negotiates the version
 - [[networking/15-network-performance|Network performance]]: measuring which of these actually matters
-- [[backend/02-api-design/01-apis-and-rest|APIs]]: HTTP semantics as an API design surface
+- [[backend/03-api-engineering/01-apis-and-rest|APIs]]: HTTP semantics as an API design surface
 - [[cybersecurity/04-web-security/index|Web security]]: smuggling, caching attacks, header handling
 
 ## About this lesson

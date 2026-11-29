@@ -209,5 +209,5 @@ scanning. That belongs in a background job, not the upload request. See
 - [[devops/minio-guide|MinIO guide]] — self-hosting an S3-compatible store
 - [[devops/08-cloud/aws-cloud-reference|AWS cloud reference]] — S3 specifics within AWS
 - [[devops/08-cloud/01-cloud-fundamentals|Cloud fundamentals]]
-- [[backend/05-auth/03-oauth-provider-integrations|OAuth provider integrations]] — platforms that ingest media by URL
+- [[backend/07-auth/03-oauth-provider-integrations|OAuth provider integrations]] — platforms that ingest media by URL
 - [[architecture/system-design-reference|System design reference]]

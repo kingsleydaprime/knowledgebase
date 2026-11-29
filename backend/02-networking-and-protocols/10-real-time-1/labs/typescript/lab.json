@@ -1,0 +1,12 @@
+{
+  "lesson": "backend/02-networking-and-protocols/10-real-time-1/index.md",
+  "run": [
+    [
+      "node",
+      "--test"
+    ]
+  ],
+  "embedded": [
+    "sse.ts"
+  ]
+}

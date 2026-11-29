@@ -12,7 +12,7 @@ id: 9f14fd0a-7b0e-4a16-9ba0-1105949ad0f6
 You should have:
 
 - The web-security principles this builds on, minus the browser → [[cybersecurity/04-web-security/index|web security]].
-- A feel for what an API is — a phone app asking its server for data → [[backend/02-api-design/index|API design]].
+- A feel for what an API is — a phone app asking its server for data → [[backend/03-api-engineering/index|API design]].
 
 After this lesson you will be able to:
 
@@ -94,7 +94,7 @@ The field's standard reference (2023 edition), and the backbone of this folder. 
 API security stitches together three areas you've already met:
 
 - **[[cybersecurity/04-web-security/index|web security]]** — the parent discipline; injection, TLS, and auth principles apply, minus the browser
-- **[[backend/05-auth/index|backend/auth]]** and **[[backend/02-api-design/index|API design]]** — the *building* side; this folder is the *attacking-and-defending* side of the same APIs
+- **[[backend/07-auth/index|backend/auth]]** and **[[backend/03-api-engineering/index|API design]]** — the *building* side; this folder is the *attacking-and-defending* side of the same APIs
 - **[[cybersecurity/02-ethical-hacking/index|ethical hacking]]** — API testing is a major part of modern web pentesting
 
 This folder doesn't re-teach injection or OAuth from scratch — it covers **what's specific to APIs**, and links to the general treatment for the rest.
@@ -207,7 +207,7 @@ Next: [[cybersecurity/14-api-security/02-authentication-for-apis|authentication 
 - [[cybersecurity/14-api-security/02-authentication-for-apis|authentication for APIs]] — proving identity without a browser
 - [[cybersecurity/14-api-security/03-authorization-and-bola|authorization and BOLA]] — the #1 problem
 - [[cybersecurity/04-web-security/index|web security]] — the parent discipline
-- [[backend/02-api-design/index|API design]] — the building side
+- [[backend/03-api-engineering/index|API design]] — the building side
 
 ## About this lesson
 <!-- bite: 44260870-d190-4da3-a3f9-59f505ea4aa2 -->

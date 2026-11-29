@@ -554,7 +554,7 @@ But everything so far has trusted the network. Any website can make a visitor's 
 
 - [[backend/frameworks/axum/14-security|Next: Security]]
 - [[backend/frameworks/net-http/13-authorization|The same lesson in net/http]] — a policy map, middleware for routes, and checks in the service
-- [[backend/05-auth/index|Authentication and Authorization]] — roles, ownership and the 401/403/404 question
+- [[backend/07-auth/index|Authentication and Authorization]] — roles, ownership and the 401/403/404 question
 - [[backend/frameworks/axum/10-versioning|Versioning]] — the version traits this lesson extends
 
 ## About this lesson

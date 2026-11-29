@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 220" width="660" height="220" role="img">
+<title>Moving servers: with a TTL of 3600 s some users reach the old server for up to 60 minutes, with 300 s only up to 5</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="110.0" y="58.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">TTL 3600 s</text>
+<rect x="120.0" y="40.0" width="300.0" height="26.0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" fill-opacity="1"/>
+<text x="428.0" y="58.0" font-size="12" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">old server for up to 60 min</text>
+<text x="110.0" y="128.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">TTL 300 s</text>
+<rect x="120.0" y="110.0" width="25.0" height="26.0" fill="#d1fae5" stroke="#059669" stroke-width="1.2" fill-opacity="1"/>
+<text x="153.0" y="128.0" font-size="12" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">old server for up to 5 min</text>
+<line x1="120.0" y1="30.0" x2="120.0" y2="160.0" stroke="#f59e0b" stroke-width="2"/>
+<text x="120.0" y="180.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">record changed</text>
+<text x="120.0" y="205.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0 min</text>
+<text x="195.0" y="205.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">15 min</text>
+<text x="270.0" y="205.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30 min</text>
+<text x="345.0" y="205.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">45 min</text>
+<text x="420.0" y="205.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">60 min</text>
+</svg>

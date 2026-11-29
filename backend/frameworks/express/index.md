@@ -74,7 +74,7 @@ Every lesson ends with **your project so far** (the folder tree and what each fi
 
 - **Middleware is the whole model.** `(req, res, next)`, order matters, and the error handler takes four arguments (`err, req, res, next`) or it silently isn't one.
 - **Use Express 5.** It passes errors from async handlers to your error handler. Express 4 didn't, so an async handler that rejected just hung the request.
-- **It gives you no structure.** Impose [[backend/03-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|feature folders]] and [[backend/03-structuring-a-backend/03-dependency-injection-and-wiring/index|a composition root]] yourself, early.
+- **It gives you no structure.** Impose [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|feature folders]] and [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|a composition root]] yourself, early.
 - **It runs on Node**, so every [[backend/frameworks/node/index|runtime]] rule still applies.
 
 ## Related

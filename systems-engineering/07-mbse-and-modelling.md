@@ -71,7 +71,7 @@ Software has arrived at MBSE's central idea repeatedly without calling it that. 
 | MBSE idea | Software equivalent |
 |---|---|
 | Model as source of truth | **Infrastructure as code** → [[devops/09-infrastructure-as-code/01-provisioning-and-terraform\|Terraform]] |
-| Generated documentation | OpenAPI → generated client + docs → [[backend/02-api-design/index\|API design]] |
+| Generated documentation | OpenAPI → generated client + docs → [[backend/03-api-engineering/index\|API design]] |
 | Consistency checked mechanically | **Type checking** → [[languages/06-python/08-typing-and-type-hints\|typing]] |
 | Parametric constraints | Property-based testing; SLO burn calculations |
 | Simulation before commitment | `terraform plan`, staging, canaries |

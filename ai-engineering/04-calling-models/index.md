@@ -13,7 +13,7 @@ You can already:
 
 - Explain tokens, the context window and temperature → [[ai-engineering/02-how-llms-work/index|how LLMs work]].
 - Call an HTTP API with `fetch` and read JSON.
-- Say what a port and an adapter are → [[backend/03-structuring-a-backend/04-hexagonal-and-clean-architecture/index|hexagonal and clean architecture]]. This helps with §6 but isn't required.
+- Say what a port and an adapter are → [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index|hexagonal and clean architecture]]. This helps with §6 but isn't required.
 
 After this lesson you will be able to:
 
@@ -557,7 +557,7 @@ You can write a chat request and read its response without looking anything up, 
 - [[ai-engineering/05-prompt-engineering/index|Prompt engineering]] — what goes in the messages
 - [[ai-engineering/07-tools-and-mcp/index|Tools and MCP]] — tool calling in depth
 - [[ai-engineering/13-reliability-and-plumbing/index|Reliability and plumbing]] — retries, backoff and fallbacks
-- [[backend/03-structuring-a-backend/04-hexagonal-and-clean-architecture/index|Hexagonal and clean architecture]] — ports and adapters in general
+- [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index|Hexagonal and clean architecture]] — ports and adapters in general
 
 ## About this lesson
 <!-- bite: 3ff2e328-d765-4ff4-8638-d7618d2ecd13 -->

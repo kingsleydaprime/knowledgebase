@@ -50,7 +50,7 @@ When Mama buys a bigger freezer, only the storekeeper's job changes. The waiter 
 4. **Repository**: This is the storekeeper. It saves and fetches data. Today that's an array; in lesson 8 it's PostgreSQL. Nothing above it should care which.
 5. **Feature folder**: This is one folder per part of the business (`menu/`, `orders/`), holding that feature's route file, service and repository together.
 
-[[backend/03-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers: Controllers, Services, Repositories]] explains these ideas for any framework. Here we do them the Express way.
+[[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers: Controllers, Services, Repositories]] explains these ideas for any framework. Here we do them the Express way.
 
 ## The shape we're aiming for
 <!-- bite: f7860a9d-441e-4ec2-9143-ae5794b457f8 -->
@@ -77,7 +77,7 @@ mama-put-api/
         └── error-handler.ts
 ```
 
-Why folders by **feature** and not by layer (one `routes/` folder, one `services/` folder)? Because when Mama asks "change how orders work", everything you need is in `orders/`. With layer folders you'd open three folders to change one feature. [[backend/03-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|Organising by Layer vs by Feature]] has the full argument.
+Why folders by **feature** and not by layer (one `routes/` folder, one `services/` folder)? Because when Mama asks "change how orders work", everything you need is in `orders/`. With layer folders you'd open three folders to change one feature. [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|Organising by Layer vs by Feature]] has the full argument.
 
 Let's build it from the bottom up, starting with the storekeeper.
 
@@ -434,8 +434,8 @@ But look at this line in `orders.service.ts`: `import { menuService } from "../m
 <!-- bite: cb863691-9df8-422f-a7cd-c46d5c4206d7 -->
 
 - [[backend/frameworks/express/05-wiring-dependencies|Next: Wiring Dependencies]]
-- [[backend/03-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers: Controllers, Services, Repositories]]
-- [[backend/03-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|Organising by Layer vs by Feature]]
+- [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers: Controllers, Services, Repositories]]
+- [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|Organising by Layer vs by Feature]]
 
 ## About this lesson
 <!-- bite: 703bd3a1-e3d8-4668-95fa-a421d5ea235f -->

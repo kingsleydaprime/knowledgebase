@@ -81,8 +81,8 @@ No new patterns. **Every week: five problems drawn at random from NeetCode 150 p
 
 ### Week 9 — Identity
 
-- **Learn (core):** [[backend/05-auth/01-authentication-flows|sessions vs JWT]] · [[backend/05-auth/03-oauth-provider-integrations|OAuth and OIDC]]
-- **Learn (optional):** [[backend/05-auth/02-authorization|authorisation]] · [[cybersecurity/05-cryptography/03-hashing-and-integrity|password hashing]] · [[cybersecurity/05-cryptography/05-digital-signatures-and-pki|signatures and PKI]]
+- **Learn (core):** [[backend/07-auth/01-authentication-flows|sessions vs JWT]] · [[backend/07-auth/03-oauth-provider-integrations|OAuth and OIDC]]
+- **Learn (optional):** [[backend/07-auth/02-authorization|authorisation]] · [[cybersecurity/05-cryptography/03-hashing-and-integrity|password hashing]] · [[cybersecurity/05-cryptography/05-digital-signatures-and-pki|signatures and PKI]]
 - **By Sunday:** draw the flagship's full auth flow from memory, including refresh and logout.
 
 ### Week 10 — Distributed systems, the essentials

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300" role="img">
+<title>An HTTP request on the wire: request line, headers, a blank line, then a 25-byte body</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="20.0" width="330.0" height="32.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="30" y="41" font-size="13" fill="#1f2933" font-family="ui-monospace, monospace">POST /orders HTTP/1.1\r\n</text>
+<text x="366.0" y="41.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">request line: method, path, version</text>
+<rect x="20.0" y="60.0" width="330.0" height="32.0" fill="#e0e7ff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="30" y="81" font-size="13" fill="#1f2933" font-family="ui-monospace, monospace">Host: mamaput.ng\r\n</text>
+<text x="366.0" y="81.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">headers: one "Name: value" per line</text>
+<rect x="20.0" y="100.0" width="330.0" height="32.0" fill="#e0e7ff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="30" y="121" font-size="13" fill="#1f2933" font-family="ui-monospace, monospace">Content-Type: application/json\r\n</text>
+<rect x="20.0" y="140.0" width="330.0" height="32.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="30" y="161" font-size="13" fill="#1f2933" font-family="ui-monospace, monospace">Content-Length: 25\r\n</text>
+<text x="366.0" y="161.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">how many body bytes to read</text>
+<rect x="20.0" y="180.0" width="330.0" height="32.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="30" y="201" font-size="13" fill="#1f2933" font-family="ui-monospace, monospace">(empty)\r\n</text>
+<text x="366.0" y="201.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">a blank line: headers are over</text>
+<rect x="20.0" y="220.0" width="330.0" height="32.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="30" y="241" font-size="13" fill="#1f2933" font-family="ui-monospace, monospace">{"dish":"jollof","qty":2}</text>
+<text x="366.0" y="241.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">body: exactly 25 bytes</text>
+<text x="330.0" y="286.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Every line ends in \r\n (2 bytes). The body has no line ending: its length says where it stops.</text>
+</svg>

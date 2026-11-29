@@ -92,7 +92,7 @@ This subject builds **one production backend** from the first lesson to the last
 
 ## Related
 - [[backend/frameworks/index|frameworks/]] — the same concepts across every stack
-- [[backend/03-structuring-a-backend/index|Structuring a Backend]] — the layering Spring's annotations name
+- [[backend/04-structuring-a-backend/index|Structuring a Backend]] — the layering Spring's annotations name
 - [[languages/01-java/index|Java course]] — the language underneath
 - [[languages/01-java/interview/03-spring-persistence-and-systems|Spring interview prep]]
 - direct-debit-sandbox — the project this material came from

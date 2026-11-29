@@ -50,7 +50,7 @@ Now Mama buys the ingredients and **hands** them to the cook when he arrives. Th
 4. **Composition root**: This is the one place, usually at startup, where every real piece is built and connected. In our app it's a function in `server.ts`.
 5. **Fake**: This is a simple stand-in for a real dependency, used in tests. A fake menu service might just return one hard-coded dish.
 
-[[backend/03-structuring-a-backend/03-dependency-injection-and-wiring/index|Dependency Injection and Wiring]] explains the idea in any language. Here's the Express way.
+[[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|Dependency Injection and Wiring]] explains the idea in any language. Here's the Express way.
 
 ## Step 1: describe what each piece needs
 <!-- bite: 308f1d2e-82b7-473c-b733-61dc4ad0f935 -->
@@ -375,7 +375,7 @@ Now remember the hole from [[backend/frameworks/express/02-routing|lesson 2]]? W
 <!-- bite: a8740070-8df2-4755-b4f2-1c5a8583057d -->
 
 - [[backend/frameworks/express/06-validation|Next: Validation]]
-- [[backend/03-structuring-a-backend/03-dependency-injection-and-wiring/index|Dependency Injection and Wiring]] — the idea in every language
+- [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|Dependency Injection and Wiring]] — the idea in every language
 - [[backend/frameworks/nestjs/index|NestJS]] — what a DI container does for you, and what it costs
 
 ## About this lesson

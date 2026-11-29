@@ -307,7 +307,7 @@ You can name the behavioural patterns in real code, model a lifecycle as a trans
 
 **Recap.** **Observer**: announce; whoever's listening reacts. **Strategy**: swap algorithms behind one interface. **Command**: an action as an object — queue, log, undo. **State**: what's allowed depends on the current stage; write the transitions in one place. **Iterator**: walk a collection without seeing inside it.
 
-**Next.** [[backend/03-structuring-a-backend/03-dependency-injection-and-wiring/index|Dependency injection and wiring]] — where all these objects get created and connected.
+**Next.** [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|Dependency injection and wiring]] — where all these objects get created and connected.
 
 ## Related
 <!-- bite: 26402842-a5c4-43bf-92f4-6145a710653e -->

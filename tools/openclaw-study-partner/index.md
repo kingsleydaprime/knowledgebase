@@ -63,7 +63,7 @@ On first run OpenClaw may add a few files of its own to the workspace (such as `
 
 Prompts that work well:
 
-- `quiz me on backend/03-structuring-a-backend/01-layers-controllers-services-repositories`
+- `quiz me on backend/04-structuring-a-backend/01-layers-controllers-services-repositories`
 - `check my explanation of the token bucket: <your explanation>`
 - `what's in week 2 of SWE 101?`
 - `tooling mode — summarise the outbox lesson` (when you genuinely want an answer)

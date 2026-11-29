@@ -397,7 +397,7 @@ Every request is now logged, a panic is a 500 instead of a dropped connection, a
 
 - [[backend/frameworks/axum/04-structuring-an-axum-service|Next: Structuring an Axum Service]]
 - [[backend/frameworks/net-http/03-middleware|The same lesson in net/http]] — `func(Handler) Handler`, and a status recorder to see the status
-- [[backend/03-structuring-a-backend/index|Structuring a Backend]] — where middleware fits in a backend's layers
+- [[backend/04-structuring-a-backend/index|Structuring a Backend]] — where middleware fits in a backend's layers
 - [[languages/03-rust/09-traits|Traits]] — what `Service`, `Layer` and `IntoResponse` are
 
 ## About this lesson

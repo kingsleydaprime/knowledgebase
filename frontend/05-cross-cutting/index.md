@@ -1,5 +1,5 @@
 # 06 — Cross-Cutting Concerns
-The things every screen needs and no screen owns. **The counterpart to [[backend/06-cross-cutting/index|backend/06]].**
+The things every screen needs and no screen owns. **The counterpart to [[backend/08-cross-cutting/index|backend/06]].**
 
 1. [[frontend/05-cross-cutting/01-accessibility|Accessibility]] — **[Intermediate]** — **semantic HTML does most of the work**, keyboard and focus management, the ARIA rules, forms, and how to actually test it
 

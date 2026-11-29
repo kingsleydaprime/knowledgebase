@@ -12,7 +12,7 @@ id: 71ec1ca8-f44a-4ca6-84e1-3ce49c4e192c
 You should have:
 
 1. Finished [[backend/frameworks/net-http/03-middleware|lesson 3]], so Mama Put API has the menu routes, order routes and three middleware, all in package `main`.
-2. Read, or at least skimmed, [[backend/03-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers: Controllers, Services and Repositories]]. This lesson puts that idea into Go.
+2. Read, or at least skimmed, [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers: Controllers, Services and Repositories]]. This lesson puts that idea into Go.
 
 After this lesson you will be able to:
 
@@ -80,7 +80,7 @@ Each folder in it is there for a reason.
 
 **`internal/`** is special to the Go compiler. A package inside a folder called `internal` can only be imported by code in the folder that contains `internal`, here the whole `mama-put` module. Someone else's project can't import `mamaput/internal/menu`, even if they wanted to. That means you can change anything in there without breaking anyone outside. Almost all of an app's code belongs in `internal/`.
 
-**`internal/menu/` and `internal/orders/`** are the features. Everything about the menu lives together: its types, its store, its rules and its routes. This is **organising by feature**, and it's the Go habit. The opposite, folders called `handlers/`, `services/` and `models/` each holding a bit of every feature, means one change to the menu touches four folders. [[backend/03-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|Organising by Layer vs by Feature]] compares the two.
+**`internal/menu/` and `internal/orders/`** are the features. Everything about the menu lives together: its types, its store, its rules and its routes. This is **organising by feature**, and it's the Go habit. The opposite, folders called `handlers/`, `services/` and `models/` each holding a bit of every feature, means one change to the menu touches four folders. [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|Organising by Layer vs by Feature]] compares the two.
 
 **`internal/httpx/`** holds the HTTP helpers every feature uses. It's called `httpx` and not `http` so it doesn't clash with `net/http` when both are imported.
 
@@ -739,8 +739,8 @@ But try writing a test for the shop-hours rule from the practice. You can't, not
 <!-- bite: 026ee3f0-933e-4994-9112-2e1df66e331a -->
 
 - [[backend/frameworks/net-http/05-wiring-dependencies|Next: Wiring Dependencies]]
-- [[backend/03-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers: Controllers, Services and Repositories]] — the idea this lesson builds
-- [[backend/03-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|Organising by Layer vs by Feature]] — why the folders are features
+- [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers: Controllers, Services and Repositories]] — the idea this lesson builds
+- [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|Organising by Layer vs by Feature]] — why the folders are features
 - [[languages/02-go/12-modules-and-project-layout|Modules and Project Layout]] — modules, `internal/` and `cmd/` in the Go course
 - [[backend/frameworks/express/04-structuring-an-express-app|The same lesson in Express]]
 

@@ -1026,7 +1026,7 @@ But look at what we built by hand along the way: a table of work to do, a loop t
 - [[backend/frameworks/express/15-idempotency|Idempotency]] — the same "safe to repeat" idea, for requests coming from our own customers
 - [[backend/frameworks/express/14-security|Security]] — why the secret key must never reach the browser, and treating URLs as hostile input
 - [[devops/02-networking-and-web/03-local-https-tunnels|Local HTTPS Tunnels]] — letting Paystack reach your laptop during development
-- [[backend/02-api-design/index|API Design]] — webhooks among the other ways systems talk
+- [[backend/03-api-engineering/index|API Design]] — webhooks among the other ways systems talk
 
 ## About this lesson
 <!-- bite: 79a9b590-b2b2-48dd-bac9-e66fca9a36f2 -->

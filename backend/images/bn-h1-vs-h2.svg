@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" width="660" height="250" role="img">
+<title>Three requests at 100 ms each: HTTP/1.1 on one connection takes 300 ms, HTTP/2 sends them together in 100 ms</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="140.0" y="48.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">HTTP/1.1</text>
+<rect x="150.0" y="30.0" width="157.0" height="26.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="230.0" y="47.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">menu</text>
+<rect x="310.0" y="30.0" width="157.0" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="390.0" y="47.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">prices</text>
+<rect x="470.0" y="30.0" width="157.0" height="26.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="550.0" y="47.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">photo</text>
+<text x="140.0" y="108.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">HTTP/2</text>
+<rect x="150.0" y="90.0" width="157.0" height="26.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="230.0" y="107.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">menu</text>
+<text x="140.0" y="136.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif"></text>
+<rect x="150.0" y="118.0" width="157.0" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="230.0" y="135.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">prices</text>
+<text x="140.0" y="164.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif"></text>
+<rect x="150.0" y="146.0" width="157.0" height="26.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="230.0" y="163.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">photo</text>
+<line x1="150.0" y1="190.0" x2="150.0" y2="198.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="150.0" y="214.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0 ms</text>
+<line x1="310.0" y1="190.0" x2="310.0" y2="198.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="310.0" y="214.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100 ms</text>
+<line x1="470.0" y1="190.0" x2="470.0" y2="198.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="470.0" y="214.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">200 ms</text>
+<line x1="630.0" y1="190.0" x2="630.0" y2="198.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="630.0" y="214.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">300 ms</text>
+<line x1="150.0" y1="194.0" x2="630.0" y2="194.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="330.0" y="240.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">HTTP/1.1 waits for each answer before the next ask; HTTP/2 interleaves all three on one connection.</text>
+</svg>

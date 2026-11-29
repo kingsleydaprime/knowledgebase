@@ -257,7 +257,7 @@ test("builder: build() rejects an incomplete or contradictory email", () => {
 
 **The answer to the prediction: no.** B gets `"rate-limited"` three times, and the test file *asserts* that, to make the leak visible. The singleton's counts survived from A because there's only one instance for the whole process. In a real suite, that shows up as tests that pass alone and fail together, or that fail only when run in a certain order. The factory version gives each test a fresh limiter, so A and B are independent. It also shows the dependency in `sendOtp`'s signature, where a reader can see it.
 
-**When "exactly one" is genuinely right**, such as one database pool per process, create it **once in the composition root** and pass it in. You get one instance without the global access. That's [[backend/03-structuring-a-backend/03-dependency-injection-and-wiring/index|dependency injection]], the next lesson.
+**When "exactly one" is genuinely right**, such as one database pool per process, create it **once in the composition root** and pass it in. You get one instance without the global access. That's [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|dependency injection]], the next lesson.
 
 ## Common pitfalls
 <!-- bite: f120be37-55b6-4c08-b4cf-86b2acf6bdad -->
@@ -310,7 +310,7 @@ You can choose an implementation with a factory, justify a builder over an optio
 <!-- bite: 1ae986f5-b54e-402a-9050-7cadfe92099d -->
 - [[concepts/02-design-patterns/02-structural-patterns/index|structural patterns]]
 - [[concepts/02-design-patterns/03-behavioral-patterns/index|behavioural patterns]]
-- [[backend/03-structuring-a-backend/03-dependency-injection-and-wiring/index|dependency injection]] — the usual replacement for a singleton
+- [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|dependency injection]] — the usual replacement for a singleton
 
 ## About this lesson
 <!-- bite: 93564e94-de0d-4304-b4a5-4bd7f2bf1fb9 -->

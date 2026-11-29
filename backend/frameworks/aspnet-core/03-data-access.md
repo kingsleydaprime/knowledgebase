@@ -123,7 +123,7 @@ await tx.CommitAsync(ct);
 <!-- bite: 320795d5-9ebc-4f04-a170-ac3568d1c354 -->
 - [[backend/frameworks/aspnet-core/04-testing-and-production|testing and production]]
 - [[databases/index|the databases course]] — what EF generates, and why it matters
-- [[backend/04-data-and-persistence/index|data and persistence]] — ORMs in general
+- [[backend/05-database-internals/index|data and persistence]] — ORMs in general
 
 ## About this lesson
 <!-- bite: 347c987f-7af4-4c7c-b577-c5111ff7d026 -->

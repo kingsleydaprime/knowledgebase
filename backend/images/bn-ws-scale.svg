@@ -1,0 +1,64 @@
+<svg role="img" width="820pt" height="159pt"
+ viewBox="0.00 0.00 820.00 159.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two servers share news through Redis pub/sub: the order is paid on server A, the kitchen screen is connected to server B</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 141.03)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-141.03 802.25,-141.03 802.25,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M94.72,-99.08C94.72,-99.08 16.12,-99.08 16.12,-99.08 10.12,-99.08 4.12,-93.08 4.12,-87.08 4.12,-87.08 4.12,-74 4.12,-74 4.12,-68 10.12,-62 16.12,-62 16.12,-62 94.72,-62 94.72,-62 100.72,-62 106.72,-68 106.72,-74 106.72,-74 106.72,-87.08 106.72,-87.08 106.72,-93.08 100.72,-99.08 94.72,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="55.42" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada&#39;s phone</text>
+<text xml:space="preserve" text-anchor="middle" x="55.42" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pays order 42</text>
+</g>
+<g id="node3" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M242.2,-67.54C242.2,-67.54 159.85,-67.54 159.85,-67.54 153.85,-67.54 147.85,-61.54 147.85,-55.54 147.85,-55.54 147.85,-43.54 147.85,-43.54 147.85,-37.54 153.85,-31.54 159.85,-31.54 159.85,-31.54 242.2,-31.54 242.2,-31.54 248.2,-31.54 254.2,-37.54 254.2,-43.54 254.2,-43.54 254.2,-55.54 254.2,-55.54 254.2,-61.54 248.2,-67.54 242.2,-67.54"/>
+<text xml:space="preserve" text-anchor="middle" x="201.02" y="-43.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Load balancer</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M107.05,-69.61C117.17,-67.43 127.9,-65.11 138.35,-62.86"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="138.72,-65.64 145.95,-61.21 137.53,-60.17 138.72,-65.64"/>
+</g>
+<g id="node2" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M98.85,-37.08C98.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 98.85,0 98.85,0 104.85,0 110.85,-6 110.85,-12 110.85,-12 110.85,-25.08 110.85,-25.08 110.85,-31.08 104.85,-37.08 98.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="55.42" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Kitchen screen</text>
+<text xml:space="preserve" text-anchor="middle" x="55.42" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(WebSocket)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M120.14,-32.3C126.11,-33.58 132.16,-34.89 138.12,-36.18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="121.01,-29.62 112.6,-30.67 119.83,-35.09 121.01,-29.62"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="137.48,-38.9 145.89,-37.85 138.67,-33.43 137.48,-38.9"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M352.55,-110.54C352.55,-110.54 303.2,-110.54 303.2,-110.54 297.2,-110.54 291.2,-104.54 291.2,-98.54 291.2,-98.54 291.2,-86.54 291.2,-86.54 291.2,-80.54 297.2,-74.54 303.2,-74.54 303.2,-74.54 352.55,-74.54 352.55,-74.54 358.55,-74.54 364.55,-80.54 364.55,-86.54 364.55,-86.54 364.55,-98.54 364.55,-98.54 364.55,-104.54 358.55,-110.54 352.55,-110.54"/>
+<text xml:space="preserve" text-anchor="middle" x="327.88" y="-86.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Server A</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M254.61,-67.65C263.61,-70.75 272.89,-73.95 281.68,-76.97"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="280.72,-79.61 289.2,-79.56 282.55,-74.31 280.72,-79.61"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M772.25,-73.54C772.25,-73.54 722.9,-73.54 722.9,-73.54 716.9,-73.54 710.9,-67.54 710.9,-61.54 710.9,-61.54 710.9,-49.54 710.9,-49.54 710.9,-43.54 716.9,-37.54 722.9,-37.54 722.9,-37.54 772.25,-37.54 772.25,-37.54 778.25,-37.54 784.25,-43.54 784.25,-49.54 784.25,-49.54 784.25,-61.54 784.25,-61.54 784.25,-67.54 778.25,-73.54 772.25,-73.54"/>
+<text xml:space="preserve" text-anchor="middle" x="747.58" y="-49.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Server B</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M264.08,-50.22C374.81,-51.44 603.95,-53.97 701.27,-55.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="264.28,-47.43 256.25,-50.14 264.22,-53.03 264.28,-47.43"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="701,-57.84 709.03,-55.13 701.06,-52.24 701,-57.84"/>
+<text xml:space="preserve" text-anchor="middle" x="441.05" y="-53.62" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> kitchen&#39;s connection</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M628.4,-118.4C628.4,-120.96 603.56,-123.03 572.98,-123.03 542.39,-123.03 517.55,-120.96 517.55,-118.4 517.55,-118.4 517.55,-76.68 517.55,-76.68 517.55,-74.12 542.39,-72.05 572.98,-72.05 603.56,-72.05 628.4,-74.12 628.4,-76.68 628.4,-76.68 628.4,-118.4 628.4,-118.4"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M628.4,-118.4C628.4,-115.84 603.56,-113.76 572.98,-113.76 542.39,-113.76 517.55,-115.84 517.55,-118.4"/>
+<text xml:space="preserve" text-anchor="middle" x="572.98" y="-98.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Redis</text>
+<text xml:space="preserve" text-anchor="middle" x="572.98" y="-85.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">channel orders</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#f59e0b" stroke-width="2" d="M365.01,-93.28C402.15,-94.05 460.82,-95.25 506.22,-96.19"/>
+<polygon fill="#f59e0b" stroke="#f59e0b" stroke-width="2" points="506.08,-98.99 514.14,-96.35 506.2,-93.39 506.08,-98.99"/>
+<text xml:space="preserve" text-anchor="middle" x="441.05" y="-96.72" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#b45309"> PUBLISH order 42 paid</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#f59e0b" stroke-width="2" d="M628.59,-84.25C651.4,-78.7 677.64,-72.31 699.58,-66.98"/>
+<polygon fill="#f59e0b" stroke="#f59e0b" stroke-width="2" points="700.23,-69.7 707.35,-65.09 698.91,-64.26 700.23,-69.7"/>
+<text xml:space="preserve" text-anchor="middle" x="669.65" y="-79.85" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#b45309"> message</text>
+</g>
+</g>
+</svg>

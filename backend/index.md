@@ -13,6 +13,7 @@ This course teaches the ideas that are true whichever language or framework you 
 ## What you'll be able to do
 
 By the end you will be able to:
+- explain how a request travels: TCP, HTTP, TLS and DNS, and how real-time connections like WebSockets work;
 - explain what happens from the moment a request reaches a server until the response goes back;
 - design an **API**, the set of requests your backend accepts and what it answers;
 - organise backend code so it stays easy to change as it grows;
@@ -23,56 +24,89 @@ By the end you will be able to:
 
 ## Where to start
 
-Read the sections in order. Section 03 is the heart of the course.
+Read the sections in order. Section 04 is the heart of the course.
 
 **Before you start:** you should be able to write basic code ([[programming-fundamentals/index|Programming Fundamentals]]). Knowing a little about [[networking/index|how the internet works]] and [[databases/00-your-first-sql|basic SQL]] helps.
 
 ### 01. Foundations
 
-1. [[backend/01-foundations/01-what-a-backend-is|What a Backend Actually Is]]: the backend's four jobs, and the one rule behind all of them: never trust the user's device.
-2. [[backend/01-foundations/02-http-servers|HTTP Servers]]: how a request physically reaches your server, and how the server answers.
-3. [[backend/01-foundations/03-the-request-lifecycle/index|The Request Lifecycle]]: every step a request goes through inside your server, and how to work out which step a bug is in.
-4. [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime and Concurrency Models]]: the three ways servers handle many users at once. It explains why frameworks behave differently, so read it before choosing one.
+- [[backend/01-foundations/01-what-a-backend-is|What a Backend Actually Is]]: the backend's four jobs, and the one rule behind all of them: never trust the user's device.
+- [[backend/01-foundations/02-http-servers|HTTP Servers]]: how a request physically reaches your server, and how the server answers.
+- [[backend/01-foundations/03-the-request-lifecycle/index|The Request Lifecycle]]: every step a request goes through inside your server, and how to work out which step a bug is in.
+- [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime and Concurrency Models]]: the three ways servers handle many users at once. It explains why frameworks behave differently, so read it before choosing one.
 
-### 02. API Design
+### 02. Networking and Protocols
 
-5. [[backend/02-api-design/01-apis-and-rest|APIs and REST]]: designing the requests your backend accepts and the answers it gives. Once other apps depend on it, it's hard to change.
+How a request physically travels, built by hand in a small `wire/` folder. See the [[backend/02-networking-and-protocols/index|section index]].
 
-### 03. Structuring a Backend (the heart of the course)
+- [[backend/02-networking-and-protocols/01-tcp-ip-1/index|01 — TCP/IP 1: Addresses, Ports and the Handshake]]: what IP, TCP and ports do, the three-way handshake, and a server that answers orders over raw TCP.
+- [[backend/02-networking-and-protocols/02-tcp-ip-2/index|02 — TCP/IP 2: Byte Streams, Timeouts and Connection Limits]]: why one chunk isn't one message, framing with a line buffer, idle timeouts, TIME_WAIT and keep-alive.
+- [[backend/02-networking-and-protocols/03-http-internals-1/index|03 — HTTP Internals 1: The Message on the Wire]]: the request line, headers, blank line and body, and an HTTP server written on raw TCP.
+- [[backend/02-networking-and-protocols/04-http-internals-2/index|04 — HTTP Internals 2: Keep-Alive, Chunked Bodies, HTTP/2 and HTTP/3]]: reusing connections, chunked bodies in hexadecimal, and what HTTP/2 and HTTP/3 change.
+- [[backend/02-networking-and-protocols/05-tls-1/index|05 — TLS 1: What HTTPS Promises, and the Handshake]]: what TLS does and doesn't protect, the one-round-trip handshake, and the chain of trust.
+- [[backend/02-networking-and-protocols/06-tls-2/index|06 — TLS 2: Certificates in Your Own Backend]]: serving HTTPS, why clients refuse self-signed certificates, termination at the load balancer, HSTS and mutual TLS.
+- [[backend/02-networking-and-protocols/07-dns/index|07 — DNS for Backend Engineers]]: following a lookup, record types, and moving servers safely with TTLs.
+- [[backend/02-networking-and-protocols/08-rest-graphql-and-grpc-1/index|08 — REST, GraphQL and gRPC 1: One Menu, Three Shapes]]: the same request three ways, and protobuf encoded by hand.
+- [[backend/02-networking-and-protocols/09-rest-graphql-and-grpc-2/index|09 — REST, GraphQL and gRPC 2: What Each One Costs, and Choosing]]: the N+1 problem and a batch loader, caching, changing an API, and choosing.
+- [[backend/02-networking-and-protocols/10-real-time-1/index|10 — Real-time 1: Polling, Long Polling, Server-Sent Events and WebSockets]]: what polling costs, the four ways side by side, and server-sent events by hand.
+- [[backend/02-networking-and-protocols/11-real-time-2/index|11 — Real-time 2: The WebSocket Handshake by Hand]]: the upgrade request, computing the accept value, and checking `Origin`.
+- [[backend/02-networking-and-protocols/12-real-time-3/index|12 — Real-time 3: Reading and Writing WebSocket Frames]]: opcodes, lengths and masking byte by byte, and an echo server a real client talks to.
+- [[backend/02-networking-and-protocols/13-real-time-4/index|13 — Real-time 4: Keeping Connections Alive]]: auth on connect, heartbeats, backoff with jitter, and catching up on missed events.
+- [[backend/02-networking-and-protocols/14-real-time-5/index|14 — Real-time 5: Scaling WebSockets Across Servers]]: pub/sub between servers, how many connections a server holds, slow clients, and load testing.
 
-6. [[backend/03-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers: Controllers, Services, Repositories]]: splitting code into three jobs: receiving requests, applying business rules, and talking to the database.
-7. [[backend/03-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|By Layer vs by Feature]]: two ways of arranging folders, and which keeps changes easier.
-8. [[backend/03-structuring-a-backend/03-dependency-injection-and-wiring/index|Dependency Injection and Wiring]]: handing each piece of code the tools it needs instead of letting it create them, which makes testing much easier.
-9. [[backend/03-structuring-a-backend/04-hexagonal-and-clean-architecture/index|Hexagonal and Clean Architecture]]: keeping your business rules separate from databases and frameworks, and what that costs.
-10. [[backend/03-structuring-a-backend/05-modular-monolith-to-services/index|Modular Monolith to Services]]: when, and whether, to split one app into several.
+### 03. API Engineering
 
-### 04. Data and Persistence
+- [[backend/03-api-engineering/01-apis-and-rest|01 — APIs and REST]]: designing the requests your backend accepts and the answers it gives. Once other apps depend on it, it's hard to change.
+- Versioning and pagination: coming next.
+- [[backend/03-api-engineering/04-rate-limiting|04 — Rate Limiting]]: stopping one user from overwhelming your server.
+- [[backend/03-api-engineering/05-idempotency-and-retries|05 — Idempotency and Retries]]: making sure a request sent twice (say, after a bad connection) doesn't charge someone twice.
 
-11. [[backend/04-data-and-persistence/01-databases-in-the-backend|Databases in the Backend]]: using a database from your code: keeping changes all-or-nothing, handling two users editing at once, connection limits, and the most common performance mistake.
+### 04. Structuring a Backend (the heart of the course)
 
-### 05. Auth
+- [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers: Controllers, Services, Repositories]]: splitting code into three jobs: receiving requests, applying business rules, and talking to the database.
+- [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|By Layer vs by Feature]]: two ways of arranging folders, and which keeps changes easier.
+- [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|Dependency Injection and Wiring]]: handing each piece of code the tools it needs instead of letting it create them, which makes testing much easier.
+- [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index|Hexagonal and Clean Architecture]]: keeping your business rules separate from databases and frameworks, and what that costs.
+- [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index|Modular Monolith to Services]]: when, and whether, to split one app into several.
 
-12. [[backend/05-auth/01-authentication-flows|Authentication Flows]]: checking who someone is: passwords, sessions and tokens.
-13. [[backend/05-auth/02-authorization|Authorization]]: checking what someone is allowed to do.
-14. [[backend/05-auth/03-oauth-provider-integrations|OAuth Provider Integrations]]: "Sign in with Google" and similar.
+### 05. Database Internals
 
-### 06. Things Every Feature Needs
+- [[backend/05-database-internals/01-databases-in-the-backend|Databases in the Backend]]: using a database from your code: keeping changes all-or-nothing, handling two users editing at once, connection limits, and the most common performance mistake.
 
-15. [[backend/06-cross-cutting/01-validation-and-dtos|Validation and DTOs]]: checking incoming data before using it.
-16. [[backend/06-cross-cutting/02-configuration-and-secrets|Configuration and Secrets]]: settings and passwords that shouldn't be written into the code.
-17. [[backend/06-cross-cutting/03-error-handling|Error Handling]]: failing clearly and safely, without leaking internal details.
-18. [[backend/06-cross-cutting/04-rate-limiting|Rate Limiting]]: stopping one user from overwhelming your server.
-19. [[backend/06-cross-cutting/05-idempotency-and-retries|Idempotency and Retries]]: making sure a request sent twice (say, after a bad connection) doesn't charge someone twice.
-20. [[backend/06-cross-cutting/06-security-headers-and-cors|Security Headers and CORS]]: browser rules that protect users, and how to allow other websites to call your API.
-21. [[backend/06-cross-cutting/07-file-uploads|File Uploads]]: accepting files from users safely.
+### 07. Auth
+
+- [[backend/07-auth/01-authentication-flows|Authentication Flows]]: checking who someone is: passwords, sessions and tokens.
+- [[backend/07-auth/02-authorization|Authorization]]: checking what someone is allowed to do.
+- [[backend/07-auth/03-oauth-provider-integrations|OAuth Provider Integrations]]: "Sign in with Google" and similar.
+
+### 08. Things Every Feature Needs
+
+- [[backend/08-cross-cutting/01-validation-and-dtos|Validation and DTOs]]: checking incoming data before using it.
+- [[backend/08-cross-cutting/02-configuration-and-secrets|Configuration and Secrets]]: settings and passwords that shouldn't be written into the code.
+- [[backend/08-cross-cutting/03-error-handling|Error Handling]]: failing clearly and safely, without leaking internal details.
+- [[backend/08-cross-cutting/04-security-headers-and-cors|Security Headers and CORS]]: browser rules that protect users, and how to allow other websites to call your API.
+- [[backend/08-cross-cutting/05-file-uploads|File Uploads]]: accepting files from users safely.
 
 Caching, monitoring and background jobs are taught in [[architecture/02-building-blocks/index|Architecture: building blocks]] and [[devops/07-observability/index|DevOps: observability]].
 
-### 07. Practices
+### 15. Testing and Hardening
 
-22. [[backend/07-practices/01-backend-best-practices/index|Backend Best Practices]]: habits that keep a backend healthy.
-23. [[backend/07-practices/02-testing-a-backend|Testing a Backend]]: checking your backend works, automatically.
-24. [[backend/07-practices/03-load-and-performance-testing|Load and Performance Testing]]: finding out how your backend copes with many users before real users find out.
+- [[backend/15-testing-and-hardening/01-backend-best-practices/index|Backend Best Practices]]: habits that keep a backend healthy.
+- [[backend/15-testing-and-hardening/02-testing-a-backend|Testing a Backend]]: checking your backend works, automatically.
+- [[backend/15-testing-and-hardening/03-load-and-performance-testing|Load and Performance Testing]]: finding out how your backend copes with many users before real users find out.
+
+### Coming next
+
+The rest of the roadmap, in order. Each will get its own section here as it's written:
+
+- **06. Data Modelling**: normalisation, denormalisation, partitioning, sharding, read replicas.
+- **09. Caching**: Redis, cache-aside, write-through, invalidation, distributed caching.
+- **10. Messaging and Async Processing**: background workers, RabbitMQ, Kafka, Azure Service Bus, dead-letter queues.
+- **11. System Design**: horizontal scaling, load balancing, service discovery, CQRS, event-driven architecture.
+- **12. Microservices**: service boundaries, sagas, the outbox, distributed transactions, API gateways.
+- **13. Cloud and Infrastructure**: Docker, Kubernetes, Terraform, CI/CD and a cloud provider, from the backend's side.
+- **14. Production Engineering**: observability, distributed tracing, chaos testing, SLOs and SLIs, profiling.
+- **16. Build Real Systems**: a URL shortener, payment processing, a notification platform, a distributed job scheduler and a real-time messaging system.
 
 ## Frameworks: the whole course, in one framework
 
@@ -96,9 +130,9 @@ Every framework is its own subject, and each one teaches this whole course its o
 ## Key ideas to remember
 
 1. **Never trust the client.** Anything from the user's device can be faked, so check everything that matters on the server. → [[backend/01-foundations/01-what-a-backend-is|What a Backend Is]]
-2. **Keep receiving requests, business rules and database code apart.** When they're mixed, every change touches everything. → [[backend/03-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers]]
+2. **Keep receiving requests, business rules and database code apart.** When they're mixed, every change touches everything. → [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers]]
 3. **Frameworks differ mainly in how they handle many users at once.** Understand the three models and every framework becomes easier. → [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime and Concurrency Models]]
-4. **Assume every request might arrive twice,** and make sure that's harmless. → [[backend/06-cross-cutting/05-idempotency-and-retries|Idempotency and Retries]]
+4. **Assume every request might arrive twice,** and make sure that's harmless. → [[backend/03-api-engineering/05-idempotency-and-retries|Idempotency and Retries]]
 
 ## Related
 
@@ -112,5 +146,5 @@ Every framework is its own subject, and each one teaches this whole course its o
 
 ## About this course
 
-- **How it's organised:** sections 01–07 are true in any language. How one framework does something goes in `frameworks/<language>/`. Ideas that apply beyond backends go in [[concepts/index|Concepts]], and notes from real projects go in Projects.
+- **How it's organised:** the sections follow the backend roadmap (networking, API engineering, database internals, data modelling, caching, messaging, system design, microservices, cloud, production engineering, testing, real systems), and every one is true in any language. How one framework does something goes in `frameworks/<language>/`. Ideas that apply beyond backends go in [[concepts/index|Concepts]], and notes from real projects go in Projects.
 - **History:** restructured in August 2026. Before that, the ideas lived in a separate `concepts/01-backend/` folder and this one held only framework notes.

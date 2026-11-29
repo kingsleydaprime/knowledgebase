@@ -479,7 +479,7 @@ Look at the `security` lines you just wrote, though: `X-Staff-Key`. One shared s
 <!-- bite: efe75c32-000e-4ed0-ac2b-af4a7000377d -->
 
 - [[backend/frameworks/express/12-authentication|Next: Authentication]]
-- [[backend/02-api-design/01-apis-and-rest|APIs and REST]] — what makes an API easy to document in the first place
+- [[backend/03-api-engineering/01-apis-and-rest|APIs and REST]] — what makes an API easy to document in the first place
 - [[backend/frameworks/fastapi/index|FastAPI]] — generates OpenAPI from type hints automatically, for comparison
 
 ## About this lesson

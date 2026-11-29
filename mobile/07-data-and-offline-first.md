@@ -74,7 +74,7 @@ CREATE TABLE outbox (
 Then:
 - **Process in order** — a "create" must precede its "update"
 - **Retry with exponential backoff and jitter**
-- **Make it idempotent** — send a client-generated ID so a retry after a timeout doesn't create two records → [[backend/06-cross-cutting/index|idempotency]]
+- **Make it idempotent** — send a client-generated ID so a retry after a timeout doesn't create two records → [[backend/08-cross-cutting/index|idempotency]]
 - **Give up eventually** and surface it. An item retrying forever is invisible data loss
 - **Handle a dead item** — if a mutation can never succeed (deleted server-side), it must be removable
 

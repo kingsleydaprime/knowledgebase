@@ -387,7 +387,7 @@ But there's one attack that isn't an attack at all. Ada's phone goes into a tunn
 <!-- bite: c16c2234-77d3-4c2f-92f4-f3e894110a21 -->
 
 - [[backend/frameworks/express/15-idempotency|Next: Idempotency]]
-- [[backend/06-cross-cutting/06-security-headers-and-cors|Security Headers and CORS]] · [[backend/06-cross-cutting/04-rate-limiting|Rate Limiting]] · [[backend/06-cross-cutting/07-file-uploads|File Uploads]] — the ideas in any framework
+- [[backend/08-cross-cutting/04-security-headers-and-cors|Security Headers and CORS]] · [[backend/03-api-engineering/04-rate-limiting|Rate Limiting]] · [[backend/08-cross-cutting/05-file-uploads|File Uploads]] — the ideas in any framework
 - [[cybersecurity/index|Cybersecurity]] — the attacks in more depth
 
 ## About this lesson

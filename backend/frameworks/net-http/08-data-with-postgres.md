@@ -950,7 +950,7 @@ But think about six months from now. Thousands of orders. The kitchen screen ask
 <!-- bite: e58f0fdd-1b2c-4ac6-98d9-38e9b4bfa94e -->
 
 - [[backend/frameworks/net-http/09-listing|Next: Pagination, Filtering, Searching, Sorting and Field Selection]]
-- [[backend/04-data-and-persistence/01-databases-in-the-backend|Databases in the Backend]] — the idea in any framework
+- [[backend/05-database-internals/01-databases-in-the-backend|Databases in the Backend]] — the idea in any framework
 - [[databases/index|Databases]] — how Postgres works inside: indexes, transactions and locks
 - [[languages/02-go/08-context|Context]] — cancellation and deadlines in the Go course
 - [[backend/frameworks/express/08-data-with-postgres|The same lesson in Express]]

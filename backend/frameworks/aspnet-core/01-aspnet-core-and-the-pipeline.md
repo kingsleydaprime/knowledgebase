@@ -111,7 +111,7 @@ builder.Services.Configure<StripeOptions>(builder.Configuration.GetSection("Stri
 <!-- bite: 6db2b534-f20a-4a07-87a5-60b049913c42 -->
 - [[backend/frameworks/aspnet-core/02-minimal-apis-and-mvc|minimal APIs and MVC]] — the two endpoint styles
 - [[languages/07-csharp/index|the C# course]] — the language
-- [[backend/03-structuring-a-backend/index|structuring a backend]] — the layering this doesn't give you
+- [[backend/04-structuring-a-backend/index|structuring a backend]] — the layering this doesn't give you
 
 ## About this lesson
 <!-- bite: 4950435f-d4da-437a-af59-c6804ace41c2 -->

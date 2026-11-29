@@ -13,7 +13,7 @@
 ## What to know
 - **`async def` with a blocking call inside freezes every concurrent request.** Use plain `def` and let the thread pool handle it.
 - **Pydantic parses rather than validates.** This is where type hints stop being advice and start being enforced.
-- **It gives you no service layer.** The layering is yours → [[backend/03-structuring-a-backend/index|structuring a backend]].
+- **It gives you no service layer.** The layering is yours → [[backend/04-structuring-a-backend/index|structuring a backend]].
 
 **Read this first:** [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime & Concurrency Models]], then [[languages/06-python/12-concurrency-and-the-gil|the GIL note]]. The split between WSGI (blocking) and ASGI (async) decides how a Python framework scales, how you deploy it, and which libraries you can use.
 

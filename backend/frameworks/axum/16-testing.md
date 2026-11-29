@@ -12,7 +12,7 @@ id: 704e4f63-2487-4132-95b2-bb5c55407469
 You should have:
 
 1. Finished [[backend/frameworks/axum/15-idempotency|lesson 15]], so `cargo test` runs 25 tests and passes.
-2. Read [[backend/07-practices/index|Practices]] if you want the general ideas about kinds of tests first. Not required.
+2. Read [[backend/15-testing-and-hardening/index|Practices]] if you want the general ideas about kinds of tests first. Not required.
 
 After this lesson you will be able to:
 
@@ -496,7 +496,7 @@ Next is Part 4, what real products need, starting with the money. Next lesson: p
 
 - [[backend/frameworks/axum/17-payments-and-webhooks|Next: Payments and Webhooks]]
 - [[backend/frameworks/net-http/16-testing|The same lesson in net/http]] — `httptest`, a fake store, and integration tests on a real database
-- [[backend/07-practices/index|Practices]] — testing, and other habits of working software
+- [[backend/15-testing-and-hardening/index|Practices]] — testing, and other habits of working software
 - [[backend/frameworks/axum/05-state-and-dependency-injection|State and Dependency Injection]] — why the clock could be stopped at all
 
 ## About this lesson

@@ -3,6 +3,7 @@ pdfs/
 *.pdf
 test.py
 blog-ideas.md
+backendsomething.md
 blog-drafts/
 .obsidian/
 .asnotes/

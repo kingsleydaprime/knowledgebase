@@ -150,7 +150,7 @@ except* ValueError as eg: ...
 - [[languages/06-python/07-decorators-and-context-managers|context managers]] — `finally`, packaged
 - [[programming-fundamentals/10-errors-and-debugging|errors and debugging]] — the language-agnostic version
 - [[languages/02-go/05-errors|errors in Go]] — the errors-as-values contrast
-- [[backend/06-cross-cutting/index|cross-cutting concerns]] — error handling at an API boundary
+- [[backend/08-cross-cutting/index|cross-cutting concerns]] — error handling at an API boundary
 
 ## About this lesson
 <!-- bite: c0cc0f6c-60d3-40aa-ab1a-394cc0f6cf83 -->

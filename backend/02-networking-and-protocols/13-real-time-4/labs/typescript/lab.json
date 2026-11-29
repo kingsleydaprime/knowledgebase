@@ -1,0 +1,13 @@
+{
+  "lesson": "backend/02-networking-and-protocols/13-real-time-4/index.md",
+  "run": [
+    [
+      "node",
+      "--test"
+    ]
+  ],
+  "embedded": [
+    "reconnect.ts",
+    "order-feed.ts"
+  ]
+}

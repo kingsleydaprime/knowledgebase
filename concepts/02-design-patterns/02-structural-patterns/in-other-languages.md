@@ -631,7 +631,7 @@ You can build the wrapper stack idiomatically in your language and say which str
 
 **Recap.** Python has `@decorator` and `functools.cache`; Go uses middleware functions; Java and C# have runtime proxies behind their frameworks' annotations; Rust's generic wrappers and C++'s templates cost nothing at runtime; Rust's orphan rule makes adapters compulsory; C builds it all from function pointers.
 
-**Next.** Back to the course: [[backend/03-structuring-a-backend/04-hexagonal-and-clean-architecture/index|hexagonal architecture]] (week 5).
+**Next.** Back to the course: [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index|hexagonal architecture]] (week 5).
 
 ## Related
 - [[concepts/02-design-patterns/02-structural-patterns/index|Structural patterns]] — the main lesson

@@ -1,0 +1,13 @@
+{
+  "lesson": "backend/15-testing-and-hardening/01-backend-best-practices/in-other-languages.md",
+  "run": [
+    [
+      "python3",
+      "-m",
+      "unittest"
+    ]
+  ],
+  "embedded": [
+    "practices.py"
+  ]
+}

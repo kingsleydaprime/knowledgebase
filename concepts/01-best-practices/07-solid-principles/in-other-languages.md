@@ -440,5 +440,5 @@ You know which SOLID principles your language enforces, which it removes, and wh
 
 ## Related
 - [[concepts/01-best-practices/07-solid-principles/index|SOLID principles]] — the main lesson
-- [[backend/03-structuring-a-backend/01-layers-controllers-services-repositories/in-other-languages|Layers in other languages]] — exhaustive matching for errors
-- [[backend/03-structuring-a-backend/03-dependency-injection-and-wiring/in-other-languages|Dependency injection in other languages]] — the D in SOLID, per language
+- [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/in-other-languages|Layers in other languages]] — exhaustive matching for errors
+- [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/in-other-languages|Dependency injection in other languages]] — the D in SOLID, per language

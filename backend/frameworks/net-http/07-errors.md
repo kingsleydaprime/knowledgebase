@@ -698,7 +698,7 @@ But stop the server and start it again. Mama's moi moi is gone. Every order is g
 <!-- bite: bb42693a-9ef8-4787-84fa-d7fcca71d0e4 -->
 
 - [[backend/frameworks/net-http/08-data-with-postgres|Next: Data with PostgreSQL]]
-- [[backend/06-cross-cutting/03-error-handling|Error Handling]] — the idea across languages
+- [[backend/08-cross-cutting/03-error-handling|Error Handling]] — the idea across languages
 - [[languages/02-go/05-errors|Errors]] — wrapping, `errors.Is` and `errors.As` in the Go course
 - [[languages/02-go/08-context|Context]] — what else a context carries
 - [[backend/frameworks/express/07-errors|The same lesson in Express]] — a thrown `AppError` and an error-handling middleware

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 230" width="620" height="230" role="img">
+<title>Requests per day from ONE screen polling every 1, 2, 5 or 10 seconds</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="140.0" y="49.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">every 1 s</text>
+<rect x="150.0" y="34.0" width="360.0" height="22.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="518.0" y="50.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">86,400 a day</text>
+<text x="140.0" y="89.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">every 2 s</text>
+<rect x="150.0" y="74.0" width="180.0" height="22.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="338.0" y="90.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">43,200 a day</text>
+<text x="140.0" y="129.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">every 5 s</text>
+<rect x="150.0" y="114.0" width="72.0" height="22.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="230.0" y="130.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">17,280 a day</text>
+<text x="140.0" y="169.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">every 10 s</text>
+<rect x="150.0" y="154.0" width="36.0" height="22.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="194.0" y="170.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">8,640 a day</text>
+<text x="310.0" y="216.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Requests per day from ONE screen polling every 1, 2, 5 or 10 seconds</text>
+</svg>

@@ -12,7 +12,7 @@ id: b7930326-92d6-4913-86d8-f10220dc0f3a
 You should have:
 
 1. Finished [[backend/frameworks/axum/08-data-with-postgres|lesson 8]], so the menu and orders are in PostgreSQL and `cargo test` passes.
-2. Read [[backend/02-api-design/index|API design]] for the idea of resources and query parameters, if you want it first. Not required.
+2. Read [[backend/03-api-engineering/index|API design]] for the idea of resources and query parameters, if you want it first. Not required.
 
 After this lesson you will be able to:
 

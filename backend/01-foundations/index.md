@@ -10,5 +10,5 @@ What a backend is, how a request physically arrives and is handled, and the conc
 ⭐ Note 4 is the highest-leverage note in the course. It's what turns [[backend/frameworks/index|frameworks/]] from twenty things to memorise into three ideas and twenty vocabularies.
 
 ## Related
-- [[backend/index|Backend course]] · [[backend/03-structuring-a-backend/index|03 — Structuring a Backend]]
+- [[backend/index|Backend course]] · [[backend/04-structuring-a-backend/index|03 — Structuring a Backend]]
 - [[networking/index|Networking]] — TCP, HTTP, and TLS underneath this

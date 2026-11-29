@@ -158,7 +158,7 @@ class OrderService {
 }
 ```
 
-The payoff isn't mainly testability (though it's the reason you can test `OrderService` without a database). It's that your business rules stop being welded to a vendor. This is the principle behind [[backend/03-structuring-a-backend/03-dependency-injection-and-wiring/index|dependency injection]] and the whole point of [[backend/03-structuring-a-backend/04-hexagonal-and-clean-architecture/index|hexagonal architecture]] — the arrows point inward, toward the domain.
+The payoff isn't mainly testability (though it's the reason you can test `OrderService` without a database). It's that your business rules stop being welded to a vendor. This is the principle behind [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|dependency injection]] and the whole point of [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index|hexagonal architecture]] — the arrows point inward, toward the domain.
 
 ## 7. Worked example — adding USSD without touching what works
 <!-- bite: 1a8e8fc8-56ea-4f1c-a8cc-f3d261caed93 -->
@@ -315,7 +315,7 @@ You can state each principle in plain words, show its smell in code, and argue w
 - [[concepts/01-best-practices/07-solid-principles/in-other-languages|SOLID in Other Languages]] — what languages without inheritance, and with exhaustive matching, do to SOLID
 - [[concepts/01-best-practices/01-clean-code/index|clean code]] — naming, function scope, DRY and its limits
 - [[concepts/02-design-patterns/index|design patterns]] — several of these principles *are* patterns
-- [[backend/03-structuring-a-backend/index|structuring a backend]] — where DIP and SRP show up architecturally
+- [[backend/04-structuring-a-backend/index|structuring a backend]] — where DIP and SRP show up architecturally
 - [[concepts/01-best-practices/03-testing-fundamentals/index|testing fundamentals]] — most SOLID violations are discovered as "this is hard to test"
 
 ## About this lesson

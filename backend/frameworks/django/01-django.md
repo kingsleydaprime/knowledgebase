@@ -26,7 +26,7 @@ myproject/
     └── migrations/
 ```
 
-**Note the split is by *layer* within each app**, and the app is the vertical slice. That's closer to a modular monolith than it looks → [[backend/03-structuring-a-backend/index|structuring a backend]].
+**Note the split is by *layer* within each app**, and the app is the vertical slice. That's closer to a modular monolith than it looks → [[backend/04-structuring-a-backend/index|structuring a backend]].
 
 | Course concept | Django |
 |---|---|
@@ -137,7 +137,7 @@ Django added ASGI support (3.0+) and async views (3.1+), and it's genuinely part
 ## What it does badly, honestly
 <!-- bite: 9387a215-a7be-44de-9949-1cdc10ceb51d -->
 
-**Fat models.** The convention puts business logic on the model class, which is also the persistence layer. It's productive at small scale and becomes a 2,000-line `models.py` coupling domain rules to the database. The remedy — a service layer — is fighting the grain, and Django won't help you → [[backend/03-structuring-a-backend/index|layering]].
+**Fat models.** The convention puts business logic on the model class, which is also the persistence layer. It's productive at small scale and becomes a 2,000-line `models.py` coupling domain rules to the database. The remedy — a service layer — is fighting the grain, and Django won't help you → [[backend/04-structuring-a-backend/index|layering]].
 
 **Settings are a Python module of globals**, imported everywhere. Environment-specific configuration is a solved-by-convention problem with several competing conventions.
 
@@ -150,7 +150,7 @@ Django added ASGI support (3.0+) and async views (3.1+), and it's genuinely part
 - [[backend/frameworks/fastapi/01-fastapi|FastAPI]] — the opposite trade
 - [[backend/frameworks/index|Choosing a Python framework]] — how to choose
 - [[databases/index|databases]] — what the ORM is generating
-- [[backend/04-data-and-persistence/index|data and persistence]] — ORMs in general
+- [[backend/05-database-internals/index|data and persistence]] — ORMs in general
 - [[backend/frameworks/spring-boot/index|Spring Boot]] — the other batteries-included framework
 
 ## About this lesson

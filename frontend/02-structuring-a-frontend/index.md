@@ -1,5 +1,5 @@
 # 03 — Structuring a Frontend
-Where the boundaries go. **The counterpart to [[backend/03-structuring-a-backend/index|backend/03]].**
+Where the boundaries go. **The counterpart to [[backend/04-structuring-a-backend/index|backend/03]].**
 
 1. [[frontend/02-structuring-a-frontend/01-components-and-composition|Components and Composition]] — **[Intermediate]** — presentational vs container, **the prop-drilling trap and why a global store is the wrong first answer**, feature folders, and when to extract
 

@@ -556,7 +556,7 @@ Every request is handled, but none is *recorded*: nothing says what came in, how
 - [[backend/frameworks/axum/03-middleware|Next: Middleware]]
 - [[backend/frameworks/net-http/02-routing|The same lesson in net/http]] — a mutex you must remember, and the race detector to prove it
 - [[languages/03-rust/12-smart-pointers-and-interior-mutability|Smart Pointers and Interior Mutability]] — `Arc`, `Mutex` and why they fit together
-- [[backend/02-api-design/index|API Design]] — resources, methods and status codes
+- [[backend/03-api-engineering/index|API Design]] — resources, methods and status codes
 
 ## About this lesson
 <!-- bite: bcd44c5c-1571-4e95-9974-f707a0fe1250 -->

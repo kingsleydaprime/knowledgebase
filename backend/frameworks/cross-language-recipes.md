@@ -6,7 +6,7 @@
 
 **Use it two ways:** to build the same real backend in a language you don't know yet, or to check that the thing you do reflexively in Node has an equivalent elsewhere — because it always does, and it's rarely called the same thing.
 
-**Concepts first.** Each section links to the [[backend/06-cross-cutting/index|cross-cutting note]] that explains *why*; this is the *how*.
+**Concepts first.** Each section links to the [[backend/08-cross-cutting/index|cross-cutting note]] that explains *why*; this is the *how*.
 
 ---
 
@@ -57,7 +57,7 @@ app.Use(async (ctx, next) => { var sw = Stopwatch.StartNew(); await next(ctx); l
 
 ---
 
-## 2. Rate limiting → [[backend/06-cross-cutting/04-rate-limiting|the concepts]]
+## 2. Rate limiting → [[backend/03-api-engineering/04-rate-limiting|the concepts]]
 
 **Reminder: in-process is per-instance.** Four replicas means 4× your limit. Use shared state unless you have exactly one instance.
 
@@ -87,7 +87,7 @@ if !limiter.Allow() { http.Error(w, "rate limited", http.StatusTooManyRequests);
 
 ---
 
-## 3. Auth: verifying a JWT → [[backend/05-auth/index|the concepts]]
+## 3. Auth: verifying a JWT → [[backend/07-auth/index|the concepts]]
 
 **The five checks that matter, in every language:** signature, `exp`, `iss`, `aud`, and **algorithm pinning**.
 
@@ -124,7 +124,7 @@ token, err := jwt.Parse(raw, func(t *jwt.Token) (any, error) {
 
 ---
 
-## 4. Security headers and CORS → [[backend/06-cross-cutting/06-security-headers-and-cors|the concepts]]
+## 4. Security headers and CORS → [[backend/08-cross-cutting/04-security-headers-and-cors|the concepts]]
 
 | Stack | Headers | CORS |
 |---|---|---|
@@ -196,7 +196,7 @@ logger.info({ orderId: id, customerId: cust }, "order created");  // pino
 
 **`OrderId` stays queryable.** An interpolated string is only greppable — and it formats even when the level is disabled, which costs you on a hot path.
 
-**Propagate a trace ID through everything**, and return it in error bodies → [[backend/06-cross-cutting/03-error-handling|note 03]]. OpenTelemetry has an SDK for all six.
+**Propagate a trace ID through everything**, and return it in error bodies → [[backend/08-cross-cutting/03-error-handling|note 03]]. OpenTelemetry has an SDK for all six.
 
 ---
 
@@ -222,8 +222,8 @@ logger.info({ orderId: id, customerId: cust }, "order created");  // pino
 **Expect a weekend for the first, a day for the second, and an evening thereafter** — because after two you're translating vocabulary, not learning concepts. **That convergence is the actual lesson of this page.**
 
 ## Related
-- [[backend/06-cross-cutting/index|cross-cutting concerns]] — the *why* for every section here
+- [[backend/08-cross-cutting/index|cross-cutting concerns]] — the *why* for every section here
 - [[backend/frameworks/index|frameworks/]] — the concept translation table
-- [[backend/05-auth/index|auth]] · [[cybersecurity/04-web-security/index|web security]]
+- [[backend/07-auth/index|auth]] · [[cybersecurity/04-web-security/index|web security]]
 
 *Source: [reference] — written Aug 2026 from each framework's own documentation.*

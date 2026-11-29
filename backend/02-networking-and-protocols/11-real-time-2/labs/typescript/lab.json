@@ -1,0 +1,12 @@
+{
+  "lesson": "backend/02-networking-and-protocols/11-real-time-2/index.md",
+  "run": [
+    [
+      "node",
+      "--test"
+    ]
+  ],
+  "embedded": [
+    "ws-handshake.ts"
+  ]
+}

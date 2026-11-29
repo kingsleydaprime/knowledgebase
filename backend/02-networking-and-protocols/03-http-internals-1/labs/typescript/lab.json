@@ -1,0 +1,12 @@
+{
+  "lesson": "backend/02-networking-and-protocols/03-http-internals-1/index.md",
+  "run": [
+    [
+      "node",
+      "--test"
+    ]
+  ],
+  "embedded": [
+    "tiny-http.ts"
+  ]
+}

@@ -706,7 +706,7 @@ The service checks a few rules by hand (`if new.name.is_empty()`, `if new.price_
 
 - [[backend/frameworks/axum/06-validation|Next: Input Validation]]
 - [[backend/frameworks/net-http/05-wiring-dependencies|The same lesson in net/http]] — interfaces declared by the user, a `run` function, and a fake menu
-- [[backend/03-structuring-a-backend/03-dependency-injection-and-wiring/index|Dependency Injection and Wiring]] — the idea, across languages
+- [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|Dependency Injection and Wiring]] — the idea, across languages
 - [[languages/03-rust/09-traits|Traits]] — traits, trait objects and generics in the language itself
 - [[languages/03-rust/13-concurrency|Concurrency]] — `Send`, `Sync`, `Arc` and locks
 

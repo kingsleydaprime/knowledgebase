@@ -72,7 +72,7 @@ Three approaches, best first:
 
 **1. Use the provider's idempotency key.** Stripe and others accept an `Idempotency-Key` header — the same key returns the original result rather than charging twice. **If the API offers this, use it.**
 
-**2. Make the operation naturally idempotent.** "Set status to `paid`" is safe repeated; "add £10 to the balance" is not. **Prefer upserts and absolute values over increments** → [[backend/02-api-design/index|API design]].
+**2. Make the operation naturally idempotent.** "Set status to `paid`" is safe repeated; "add £10 to the balance" is not. **Prefer upserts and absolute values over increments** → [[backend/03-api-engineering/index|API design]].
 
 **3. Deduplicate yourself.** Store the event id you've processed and skip repeats. n8n's "Remove Duplicates" node does this within a run; across runs you need a database or the static-data store.
 
@@ -94,7 +94,7 @@ The classes worth handling separately:
 <!-- bite: 4a76461a-812a-4293-aa64-76fb94402b4c -->
 - [[ai-automation/05-error-handling-and-retries|error handling and retries]] — the workflow-level machinery
 - [[ai-automation/02-n8n-core-concepts|n8n core concepts]]
-- [[backend/02-api-design/index|API design]] — the other side of every integration
+- [[backend/03-api-engineering/index|API design]] — the other side of every integration
 - [[networking/index|networking]] — what a timeout actually means
 
 ## About this lesson

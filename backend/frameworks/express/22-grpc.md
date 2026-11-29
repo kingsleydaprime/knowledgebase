@@ -523,7 +523,7 @@ There's one more kind of client knocking, and it's very new. Customers are start
 - [[backend/frameworks/express/23-mcp-server|Next: Building an MCP Server]]
 - [[backend/frameworks/express/26-calling-services-safely|Calling Other Services Safely]] — deadlines, retries, circuit breakers and authentication for these calls
 - [[backend/frameworks/express/10-versioning|Versioning]] — the same "add, don't change" rules
-- [[backend/02-api-design/index|API Design]] — REST, GraphQL and gRPC side by side
+- [[backend/03-api-engineering/index|API Design]] — REST, GraphQL and gRPC side by side
 
 ## About this lesson
 <!-- bite: 1b057a9f-7aef-45aa-8587-0c891522bb8d -->

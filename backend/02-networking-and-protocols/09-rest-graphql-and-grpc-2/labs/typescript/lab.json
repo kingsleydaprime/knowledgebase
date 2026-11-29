@@ -1,0 +1,13 @@
+{
+  "lesson": "backend/02-networking-and-protocols/09-rest-graphql-and-grpc-2/index.md",
+  "run": [
+    [
+      "node",
+      "--test"
+    ]
+  ],
+  "embedded": [
+    "batch-loader.ts",
+    "menu.ts"
+  ]
+}

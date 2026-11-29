@@ -68,7 +68,7 @@ orders.MapGet("/{id:int}", GetOrder);
 orders.MapPost("/", CreateOrder);
 ```
 
-**Put handlers in separate static classes and register them per feature**, or you get a 900-line `Program.cs` — which is the real failure mode → [[backend/03-structuring-a-backend/index|structuring a backend]].
+**Put handlers in separate static classes and register them per feature**, or you get a 900-line `Program.cs` — which is the real failure mode → [[backend/04-structuring-a-backend/index|structuring a backend]].
 
 ## Validation
 <!-- bite: 81cd16d3-f06c-4d08-bbd7-d95725b77781 -->
@@ -99,7 +99,7 @@ builder.Services.AddProblemDetails();
 app.UseExceptionHandler();
 ```
 
-**`ProblemDetails` (RFC 9457) is the standardised error body**, and ASP.NET Core produces it by default. Use it rather than inventing a shape → [[backend/02-api-design/index|API design]].
+**`ProblemDetails` (RFC 9457) is the standardised error body**, and ASP.NET Core produces it by default. Use it rather than inventing a shape → [[backend/03-api-engineering/index|API design]].
 
 **Map domain exceptions to status codes in one place** — an `IExceptionHandler` or an exception-handling middleware — rather than try/catch in every endpoint. **Never let a raw stack trace reach a client in production** → [[devops/12-sre-and-platform-engineering/04-devsecops|DevSecOps]].
 
@@ -128,7 +128,7 @@ app.UseExceptionHandler();
 
 - [[backend/frameworks/aspnet-core/01-aspnet-core-and-the-pipeline|the pipeline]]
 - [[backend/frameworks/aspnet-core/03-data-access|data access]]
-- [[backend/02-api-design/index|API design]] — what you're building
+- [[backend/03-api-engineering/index|API design]] — what you're building
 
 _Source: [reference] — from the ASP.NET Core documentation, Aug 2026._
 
