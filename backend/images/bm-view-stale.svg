@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="720" height="190" role="img">
+<title>A materialized view is a copy made at refresh time: an order placed after it isn't there until the next refresh</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b82f6"/></marker><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<line x1="40.0" y1="80.0" x2="680.0" y2="80.0" stroke="#1f2933" stroke-width="2"/>
+<circle cx="100.0" cy="80.0" r="7" fill="#059669" stroke="none"/>
+<text x="100.0" y="62.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">refresh</text>
+<text x="100.0" y="110.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">view: 14 Dec has 65 orders</text>
+<circle cx="330.0" cy="80.0" r="7" fill="#dc2626" stroke="none"/>
+<text x="330.0" y="62.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">new order on 14 Dec</text>
+<text x="330.0" y="110.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">orders: 66, view: still 65</text>
+<circle cx="580.0" cy="80.0" r="7" fill="#059669" stroke="none"/>
+<text x="580.0" y="62.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">refresh again</text>
+<text x="580.0" y="110.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">view: 66</text>
+<rect x="330.0" y="130.0" width="250.0" height="14.0" fill="#fecaca" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="455.0" y="166.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">stale: the report is behind the orders</text>
+</svg>

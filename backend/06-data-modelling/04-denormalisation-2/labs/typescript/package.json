@@ -1,0 +1,8 @@
+{
+  "name": "backend-06-04-denormalisation-2-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img">
+<title>Failover with asynchronous replication: the replica is promoted without the order it never received, and the old primary keeps taking writes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="30.0" y="75.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">old primary</text>
+<text x="30.0" y="175.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">replica</text>
+<line x1="140.0" y1="70.0" x2="690.0" y2="70.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="140.0" y1="170.0" x2="690.0" y2="170.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="250.0" y1="76.0" x2="250.0" y2="164.0" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4,4"/>
+<text x="258.0" y="120.0" font-size="11.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">cut off</text>
+<circle cx="330.0" cy="70.0" r="7" fill="#f59e0b" stroke="none"/>
+<text x="330.0" y="54.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Ada's order: confirmed</text>
+<circle cx="400.0" cy="170.0" r="7" fill="#dc2626" stroke="none"/>
+<text x="400.0" y="196.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">promoted: Ada's order isn't here</text>
+<circle cx="610.0" cy="70.0" r="7" fill="#dc2626" stroke="none"/>
+<text x="610.0" y="54.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">still takes writes</text>
+<circle cx="610.0" cy="170.0" r="7" fill="#dc2626" stroke="none"/>
+<text x="610.0" y="196.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">takes writes too</text>
+<text x="360.0" y="232.0" font-size="12.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">two primaries, two histories: someone has to stop the old one (fencing)</text>
+</svg>

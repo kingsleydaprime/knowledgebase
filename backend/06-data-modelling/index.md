@@ -11,16 +11,25 @@ Each lesson grows `store/model/` beside the database from section 05, and its la
 1. [[backend/06-data-modelling/01-normalisation-1/index|01 — Normalisation 1: One Fact, One Place]]: a wide orders table broken three ways (an address with two answers, a dish that can't go on the menu, 1,751 customers deleted with their old orders), then split into three tables that are 29% smaller and need a join.
 2. [[backend/06-data-modelling/02-normalisation-2/index|02 — Normalisation 2: Splitting Tables by What Depends on What]]: functional dependencies tested with one query, the first three normal forms, and why the price paid isn't a copy of the menu price (₦186,000 of December's takings).
 
-### Still to write (planned 2026-11-29)
+### Denormalisation
 
-3. Denormalisation 1: copying a fact back on purpose: a stored order total and a customer's order count, measured against the join, kept right by a trigger, and a query that finds drift.
-4. Denormalisation 2: a materialized view for the daily sales report, `REFRESH … CONCURRENTLY`, and how stale a read model may be.
-5. Partitioning 1: one orders table split by month, and partition pruning in `EXPLAIN`.
-6. Partitioning 2: dropping a month instead of deleting it, queries without the partition key, and keys that must include it.
-7. Read Replicas 1: a second PostgreSQL that copies the first, replication lag, and reading your own write too soon.
-8. Read Replicas 2: routing reads in code, waiting for the replica to catch up, and what failover changes.
-9. Sharding 1: customers split across several databases by a hash of their key, and the queries that now need every shard.
-10. Sharding 2: adding a shard: how many keys move with `hash % n`, against fixed buckets, and ids and uniqueness across shards.
+3. [[backend/06-data-modelling/03-denormalisation-1/index|03 — Denormalisation 1: Copying a Fact on Purpose]]: a customers page reading 420 pages counted against 22 from stored copies, drift found by one query, a trigger that keeps the copies right, about 1.8 times the WAL, and the hot row.
+4. [[backend/06-data-modelling/04-denormalisation-2/index|04 — Denormalisation 2: A Report Worked Out Once, Read Many Times]]: a materialized view reading 4 pages instead of 834, staleness until a refresh, a refresh that locks readers out, and `REFRESH … CONCURRENTLY`.
+
+### Partitioning
+
+5. [[backend/06-data-modelling/05-partitioning-1/index|05 — Partitioning 1: One Table a Month]]: orders split into 12 monthly partitions, March's refunds reading 84 pages instead of 960, the queries that can't be pruned, and an order with no partition.
+6. [[backend/06-data-modelling/06-partitioning-2/index|06 — Partitioning 2: Dropping a Month, and the Rules That Come With It]]: dropping January writing about 12 KB of WAL against 502 KB for `DELETE`, keys that must include the partition key, lookups by id, and the default-partition trap.
+
+### Read replicas
+
+7. [[backend/06-data-modelling/07-read-replicas-1/index|07 — Read Replicas 1: A Second Database That Copies the First]]: a real streaming replica, lag measured in bytes of WAL, a customer who can't see the order they just placed, and a replica refusing writes.
+8. [[backend/06-data-modelling/08-read-replicas-2/index|08 — Read Replicas 2: Routing Reads, and When the Primary Dies]]: a router that sends a user to the primary only until the replica has their write, then failover: a confirmed order lost, and two primaries.
+
+### Sharding
+
+9. [[backend/06-data-modelling/09-sharding-1/index|09 — Sharding 1: Customers Split Across Four Databases]]: 500 customers on each of 4 shards by a hash of the phone, one-shard queries against fan-out, the newest orders overall, and a hot key putting 42% of orders on one shard.
+10. [[backend/06-data-modelling/10-sharding-2/index|10 — Sharding 2: Adding a Shard Without Moving Everyone]]: `hash % 5` moving 1,602 of 2,000 customers against 378 with 64 buckets, moving buckets for real, and ids that don't clash across shards.
 
 ## Go deeper elsewhere
 

@@ -1,0 +1,60 @@
+<svg role="img" width="841pt" height="145pt"
+ viewBox="0.00 0.00 841.00 145.00" xmlns="http://www.w3.org/2000/svg">
+<title>A partitioned table: one table to query, 12 real tables underneath, one a month, and each row stored in its month</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 127.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-127.08 822.85,-127.08 822.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M506.23,-109.08C506.23,-109.08 337.62,-109.08 337.62,-109.08 331.62,-109.08 325.62,-103.08 325.62,-97.08 325.62,-97.08 325.62,-84 325.62,-84 325.62,-78 331.62,-72 337.62,-72 337.62,-72 506.23,-72 506.23,-72 512.23,-72 518.23,-78 518.23,-84 518.23,-84 518.23,-97.08 518.23,-97.08 518.23,-103.08 512.23,-109.08 506.23,-109.08"/>
+<text xml:space="preserve" text-anchor="middle" x="421.93" y="-91.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders</text>
+<text xml:space="preserve" text-anchor="middle" x="421.93" y="-78.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(the table your code queries)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M107.85,-36C107.85,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 107.85,0 107.85,0 113.85,0 119.85,-6 119.85,-12 119.85,-12 119.85,-24 119.85,-24 119.85,-30 113.85,-36 107.85,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="59.93" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders_2026_01</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M325.05,-72.73C268.83,-62.69 196.73,-49.33 132.93,-36 131.78,-35.76 130.62,-35.52 129.46,-35.27"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="130.32,-32.59 121.91,-33.63 129.13,-38.06 130.32,-32.59"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M252.85,-36C252.85,-36 157,-36 157,-36 151,-36 145,-30 145,-24 145,-24 145,-12 145,-12 145,-6 151,0 157,0 157,0 252.85,0 252.85,0 258.85,0 264.85,-6 264.85,-12 264.85,-12 264.85,-24 264.85,-24 264.85,-30 258.85,-36 252.85,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="204.93" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders_2026_02</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M366.04,-71.37C336.1,-61.64 299.1,-49.61 268.11,-39.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="269.03,-36.9 260.56,-37.08 267.3,-42.22 269.03,-36.9"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M397.85,-36C397.85,-36 302,-36 302,-36 296,-36 290,-30 290,-24 290,-24 290,-12 290,-12 290,-6 296,0 302,0 302,0 397.85,0 397.85,0 403.85,0 409.85,-6 409.85,-12 409.85,-12 409.85,-24 409.85,-24 409.85,-30 403.85,-36 397.85,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="349.93" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders_2026_03</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M403.38,-71.37C394.53,-62.7 383.82,-52.21 374.32,-42.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="376.41,-41.03 368.74,-37.43 372.5,-45.03 376.41,-41.03"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M542.85,-36C542.85,-36 447,-36 447,-36 441,-36 435,-30 435,-24 435,-24 435,-12 435,-12 435,-6 441,0 447,0 447,0 542.85,0 542.85,0 548.85,0 554.85,-6 554.85,-12 554.85,-12 554.85,-24 554.85,-24 554.85,-30 548.85,-36 542.85,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="494.93" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders_2026_04</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M440.72,-71.37C449.63,-62.77 460.39,-52.37 469.97,-43.11"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="471.8,-45.24 475.61,-37.67 467.91,-41.21 471.8,-45.24"/>
+</g>
+<g id="node6" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M647.6,-36C647.6,-36 592.25,-36 592.25,-36 586.25,-36 580.25,-30 580.25,-24 580.25,-24 580.25,-12 580.25,-12 580.25,-6 586.25,0 592.25,0 592.25,0 647.6,0 647.6,0 653.6,0 659.6,-6 659.6,-12 659.6,-12 659.6,-24 659.6,-24 659.6,-30 653.6,-36 647.6,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="619.92" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">… 6 more</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M472.91,-71.37C503.16,-60.6 541.29,-47.02 571.14,-36.38"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="571.7,-39.15 578.29,-33.83 569.82,-33.88 571.7,-39.15"/>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M792.85,-36C792.85,-36 697,-36 697,-36 691,-36 685,-30 685,-24 685,-24 685,-12 685,-12 685,-6 691,0 697,0 697,0 792.85,0 792.85,0 798.85,0 804.85,-6 804.85,-12 804.85,-12 804.85,-24 804.85,-24 804.85,-30 798.85,-36 792.85,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="744.92" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders_2026_12</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M508.49,-71.4C556.66,-61.2 617.67,-48.13 671.92,-36 673.07,-35.74 674.22,-35.49 675.38,-35.23"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="675.74,-38.02 682.92,-33.52 674.5,-32.55 675.74,-38.02"/>
+</g>
+</g>
+</svg>

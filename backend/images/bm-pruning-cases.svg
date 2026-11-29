@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" role="img">
+<title>Which partitions a query reads depends on whether the planner can see created_at compared with values</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="32.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">four queries, measured</text>
+<rect x="20.0" y="40.0" width="520.0" height="26.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="26.0" y="57.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">the WHERE clause</text>
+<rect x="20.0" y="66.0" width="520.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="26.0" y="83.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">created_at &gt;= '2026-03-01' AND &lt; '2026-04-01'</text>
+<rect x="20.0" y="92.0" width="520.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="26.0" y="109.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">created_at &gt;= $1 AND created_at &lt; $2</text>
+<rect x="20.0" y="118.0" width="520.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="26.0" y="135.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">phone = '08000000042'</text>
+<rect x="20.0" y="144.0" width="520.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="26.0" y="161.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">date_trunc('month', created_at …) = '2026-03-01'</text>
+<rect x="540.0" y="40.0" width="160.0" height="26.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="546.0" y="57.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">partitions read</text>
+<rect x="540.0" y="66.0" width="160.0" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="546.0" y="83.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1 (March)</text>
+<rect x="540.0" y="92.0" width="160.0" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="546.0" y="109.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1 (March)</text>
+<rect x="540.0" y="118.0" width="160.0" height="26.0" fill="#fecaca" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="546.0" y="135.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">all 12</text>
+<rect x="540.0" y="144.0" width="160.0" height="26.0" fill="#fecaca" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="546.0" y="161.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">all 12</text>
+<text x="360.0" y="210.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">wrap created_at in a function and pruning can't see it, just as an index can't (Indexes 2)</text>
+</svg>

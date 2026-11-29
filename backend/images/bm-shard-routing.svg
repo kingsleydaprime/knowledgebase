@@ -1,0 +1,56 @@
+<svg role="img" width="507pt" height="259pt"
+ viewBox="0.00 0.00 507.00 259.00" xmlns="http://www.w3.org/2000/svg">
+<title>Sharding by phone: a hash of the phone number picks one of 4 databases, so all of a customer's rows live together</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 241.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-241.08 488.8,-241.08 488.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M133.35,-129.54C133.35,-129.54 12,-129.54 12,-129.54 6,-129.54 0,-123.54 0,-117.54 0,-117.54 0,-105.54 0,-105.54 0,-99.54 6,-93.54 12,-93.54 12,-93.54 133.35,-93.54 133.35,-93.54 139.35,-93.54 145.35,-99.54 145.35,-105.54 145.35,-105.54 145.35,-117.54 145.35,-117.54 145.35,-123.54 139.35,-129.54 133.35,-129.54"/>
+<text xml:space="preserve" text-anchor="middle" x="72.68" y="-105.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">phone 08000000042</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M297.7,-129.54C297.7,-129.54 194.35,-129.54 194.35,-129.54 188.35,-129.54 182.35,-123.54 182.35,-117.54 182.35,-117.54 182.35,-105.54 182.35,-105.54 182.35,-99.54 188.35,-93.54 194.35,-93.54 194.35,-93.54 297.7,-93.54 297.7,-93.54 303.7,-93.54 309.7,-99.54 309.7,-105.54 309.7,-105.54 309.7,-117.54 309.7,-117.54 309.7,-123.54 303.7,-129.54 297.7,-129.54"/>
+<text xml:space="preserve" text-anchor="middle" x="246.03" y="-105.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">crc32(phone) % 4</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M145.85,-111.54C154.65,-111.54 163.64,-111.54 172.44,-111.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="172.39,-114.34 180.39,-111.54 172.39,-108.74 172.39,-114.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M458.8,-223.08C458.8,-223.08 373.45,-223.08 373.45,-223.08 367.45,-223.08 361.45,-217.08 361.45,-211.08 361.45,-211.08 361.45,-198 361.45,-198 361.45,-192 367.45,-186 373.45,-186 373.45,-186 458.8,-186 458.8,-186 464.8,-186 470.8,-192 470.8,-198 470.8,-198 470.8,-211.08 470.8,-211.08 470.8,-217.08 464.8,-223.08 458.8,-223.08"/>
+<text xml:space="preserve" text-anchor="middle" x="416.12" y="-205.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">shard 0</text>
+<text xml:space="preserve" text-anchor="middle" x="416.12" y="-192.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">500 customers</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#f59e0b" stroke-width="2.2" d="M280.64,-130.14C306.61,-144.5 342.77,-164.51 371.06,-180.16"/>
+<polygon fill="#f59e0b" stroke="#f59e0b" stroke-width="2.2" points="369.43,-182.46 377.79,-183.89 372.15,-177.56 369.43,-182.46"/>
+<text xml:space="preserve" text-anchor="middle" x="335.58" y="-164.41" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">= 0</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M458.8,-161.08C458.8,-161.08 373.45,-161.08 373.45,-161.08 367.45,-161.08 361.45,-155.08 361.45,-149.08 361.45,-149.08 361.45,-136 361.45,-136 361.45,-130 367.45,-124 373.45,-124 373.45,-124 458.8,-124 458.8,-124 464.8,-124 470.8,-130 470.8,-136 470.8,-136 470.8,-149.08 470.8,-149.08 470.8,-155.08 464.8,-161.08 458.8,-161.08"/>
+<text xml:space="preserve" text-anchor="middle" x="416.12" y="-143.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">shard 1</text>
+<text xml:space="preserve" text-anchor="middle" x="416.12" y="-130.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">500 customers</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#9ca3af" stroke-dasharray="5,2" d="M310.1,-123.17C323.72,-125.68 338.13,-128.34 351.77,-130.86"/>
+<polygon fill="#9ca3af" stroke="#9ca3af" points="351.2,-133.6 359.58,-132.3 352.22,-128.09 351.2,-133.6"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M458.8,-99.08C458.8,-99.08 373.45,-99.08 373.45,-99.08 367.45,-99.08 361.45,-93.08 361.45,-87.08 361.45,-87.08 361.45,-74 361.45,-74 361.45,-68 367.45,-62 373.45,-62 373.45,-62 458.8,-62 458.8,-62 464.8,-62 470.8,-68 470.8,-74 470.8,-74 470.8,-87.08 470.8,-87.08 470.8,-93.08 464.8,-99.08 458.8,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="416.12" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">shard 2</text>
+<text xml:space="preserve" text-anchor="middle" x="416.12" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">500 customers</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#9ca3af" stroke-dasharray="5,2" d="M310.1,-99.91C323.72,-97.4 338.13,-94.74 351.77,-92.22"/>
+<polygon fill="#9ca3af" stroke="#9ca3af" points="352.22,-94.99 359.58,-90.78 351.2,-89.48 352.22,-94.99"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M458.8,-37.08C458.8,-37.08 373.45,-37.08 373.45,-37.08 367.45,-37.08 361.45,-31.08 361.45,-25.08 361.45,-25.08 361.45,-12 361.45,-12 361.45,-6 367.45,0 373.45,0 373.45,0 458.8,0 458.8,0 464.8,0 470.8,-6 470.8,-12 470.8,-12 470.8,-25.08 470.8,-25.08 470.8,-31.08 464.8,-37.08 458.8,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="416.12" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">shard 3</text>
+<text xml:space="preserve" text-anchor="middle" x="416.12" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">500 customers</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#9ca3af" stroke-dasharray="5,2" d="M280.64,-92.94C307.06,-78.33 344.04,-57.87 372.53,-42.1"/>
+<polygon fill="#9ca3af" stroke="#9ca3af" points="373.74,-44.64 379.38,-38.32 371.02,-39.74 373.74,-44.64"/>
+</g>
+</g>
+</svg>

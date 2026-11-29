@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 150" width="660" height="150" role="img">
+<title>Customers that move when a fifth shard is added, of 2,000</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="220.0" y="49.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">hash % 4 → hash % 5</text>
+<rect x="230.0" y="34.0" width="300.0" height="22.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="538.0" y="50.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1,602 customers</text>
+<text x="220.0" y="89.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">64 buckets, 12 reassigned</text>
+<rect x="230.0" y="74.0" width="70.8" height="22.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="308.8" y="90.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">378 customers</text>
+<text x="330.0" y="136.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Customers that move when a fifth shard is added, of 2,000</text>
+</svg>

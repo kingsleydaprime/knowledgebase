@@ -1,0 +1,46 @@
+<svg role="img" width="433pt" height="167pt"
+ viewBox="0.00 0.00 433.00 167.00" xmlns="http://www.w3.org/2000/svg">
+<title>Drift: one code path keeps the copy, another forgets, and Ada's count says 25 when she has 24 orders</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 148.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-148.58 415.2,-148.58 415.2,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M167.1,-130.58C167.1,-130.58 12,-130.58 12,-130.58 6,-130.58 0,-124.58 0,-118.58 0,-118.58 0,-92 0,-92 0,-86 6,-80 12,-80 12,-80 167.1,-80 167.1,-80 173.1,-80 179.1,-86 179.1,-92 179.1,-92 179.1,-118.58 179.1,-118.58 179.1,-124.58 173.1,-130.58 167.1,-130.58"/>
+<text xml:space="preserve" text-anchor="middle" x="89.55" y="-113.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST /orders</text>
+<text xml:space="preserve" text-anchor="middle" x="89.55" y="-99.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">inserts the order</text>
+<text xml:space="preserve" text-anchor="middle" x="89.55" y="-86.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">and adds 1 to order_count</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M357.07,-119.83C357.07,-119.83 282.97,-119.83 282.97,-119.83 276.97,-119.83 270.97,-113.83 270.97,-107.83 270.97,-107.83 270.97,-94.75 270.97,-94.75 270.97,-88.75 276.97,-82.75 282.97,-82.75 282.97,-82.75 357.07,-82.75 357.07,-82.75 363.07,-82.75 369.07,-88.75 369.07,-94.75 369.07,-94.75 369.07,-107.83 369.07,-107.83 369.07,-113.83 363.07,-119.83 357.07,-119.83"/>
+<text xml:space="preserve" text-anchor="middle" x="320.02" y="-102.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders</text>
+<text xml:space="preserve" text-anchor="middle" x="320.02" y="-88.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada: 24 rows</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M179.54,-103.73C206.98,-103.25 236.47,-102.74 261.23,-102.3"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="261.01,-105.11 268.96,-102.17 260.92,-99.51 261.01,-105.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M385.2,-50.83C385.2,-50.83 254.85,-50.83 254.85,-50.83 248.85,-50.83 242.85,-44.83 242.85,-38.83 242.85,-38.83 242.85,-25.75 242.85,-25.75 242.85,-19.75 248.85,-13.75 254.85,-13.75 254.85,-13.75 385.2,-13.75 385.2,-13.75 391.2,-13.75 397.2,-19.75 397.2,-25.75 397.2,-25.75 397.2,-38.83 397.2,-38.83 397.2,-44.83 391.2,-50.83 385.2,-50.83"/>
+<text xml:space="preserve" text-anchor="middle" x="320.02" y="-33.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">customers</text>
+<text xml:space="preserve" text-anchor="middle" x="320.02" y="-19.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada: order_count = 25</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M171.42,-79.45C197.15,-71.23 225.35,-62.22 250.14,-54.3"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="250.9,-57 257.67,-51.89 249.2,-51.66 250.9,-57"/>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M165.6,-50.58C165.6,-50.58 13.5,-50.58 13.5,-50.58 7.5,-50.58 1.5,-44.58 1.5,-38.58 1.5,-38.58 1.5,-12 1.5,-12 1.5,-6 7.5,0 13.5,0 13.5,0 165.6,0 165.6,0 171.6,0 177.6,-6 177.6,-12 177.6,-12 177.6,-38.58 177.6,-38.58 177.6,-44.58 171.6,-50.58 165.6,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="89.55" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the refunds screen</text>
+<text xml:space="preserve" text-anchor="middle" x="89.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(written before the copies)</text>
+<text xml:space="preserve" text-anchor="middle" x="89.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">deletes order 2042 only</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M168.22,-51.13C198.8,-61.3 233.3,-72.77 261.57,-82.18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="260.6,-84.81 269.08,-84.68 262.37,-79.49 260.6,-84.81"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#dc2626" stroke-dasharray="5,2" d="M178,-16.33C193.61,-15.76 209.71,-15.82 224.85,-17.04 227.52,-17.25 230.23,-17.5 232.96,-17.78"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="232.55,-20.55 240.81,-18.66 233.17,-14.99 232.55,-20.55"/>
+<text xml:space="preserve" text-anchor="middle" x="210.97" y="-17.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">forgot</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/06-data-modelling/04-denormalisation-2/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "report.test.ts"]],
+  "embedded": ["report.ts", "daily.sql"]
+}

@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/06-data-modelling/07-read-replicas-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-replica.sh", "node", "--test", "replica.test.ts"]],
+  "embedded": ["replica.ts"]
+}

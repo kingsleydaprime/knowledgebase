@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/06-data-modelling/09-sharding-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "shards.test.ts"]],
+  "embedded": ["shards.ts", "shard.sql"]
+}

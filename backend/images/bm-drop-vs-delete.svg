@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 150" width="660" height="150" role="img">
+<title>WAL written to throw away January's 8,927 orders</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="250.0" y="49.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">DELETE … WHERE created_at &lt; Feb</text>
+<rect x="260.0" y="34.0" width="270.0" height="22.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="538.0" y="50.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">502,088 bytes</text>
+<text x="250.0" y="89.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">DETACH and DROP the partition</text>
+<rect x="260.0" y="74.0" width="6.6" height="22.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="274.6" y="90.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">12,344 bytes</text>
+<text x="330.0" y="136.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">WAL written to throw away January's 8,927 orders</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg role="img" width="781pt" height="135pt"
+ viewBox="0.00 0.00 781.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>The default partition trap: once a row for January 2027 is in the default partition, January 2027's partition can't be created</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 762.55,-117.08 762.55,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M149.1,-99.08C149.1,-99.08 12,-99.08 12,-99.08 6,-99.08 0,-93.08 0,-87.08 0,-87.08 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 149.1,-62 149.1,-62 155.1,-62 161.1,-68 161.1,-74 161.1,-74 161.1,-87.08 161.1,-87.08 161.1,-93.08 155.1,-99.08 149.1,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="80.55" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">an order on 5 Jan 2027</text>
+<text xml:space="preserve" text-anchor="middle" x="80.55" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(no 2027 partition yet)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M349.45,-99.08C349.45,-99.08 266.35,-99.08 266.35,-99.08 260.35,-99.08 254.35,-93.08 254.35,-87.08 254.35,-87.08 254.35,-74 254.35,-74 254.35,-68 260.35,-62 266.35,-62 266.35,-62 349.45,-62 349.45,-62 355.45,-62 361.45,-68 361.45,-74 361.45,-74 361.45,-87.08 361.45,-87.08 361.45,-93.08 355.45,-99.08 349.45,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="307.9" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders_default</text>
+<text xml:space="preserve" text-anchor="middle" x="307.9" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">holds it</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M161.63,-80.54C188.9,-80.54 218.95,-80.54 244.61,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="244.34,-83.34 252.34,-80.54 244.34,-77.74 244.34,-83.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M732.55,-58.08C732.55,-58.08 548.2,-58.08 548.2,-58.08 542.2,-58.08 536.2,-52.08 536.2,-46.08 536.2,-46.08 536.2,-33 536.2,-33 536.2,-27 542.2,-21 548.2,-21 548.2,-21 732.55,-21 732.55,-21 738.55,-21 744.55,-27 744.55,-33 744.55,-33 744.55,-46.08 744.55,-46.08 744.55,-52.08 738.55,-58.08 732.55,-58.08"/>
+<text xml:space="preserve" text-anchor="middle" x="640.38" y="-40.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ERROR 23514: default partition</text>
+<text xml:space="preserve" text-anchor="middle" x="640.38" y="-27.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">would be violated by some row</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#9ca3af" stroke-dasharray="5,2" d="M362,-73.95C406.24,-68.46 470.8,-60.45 526.5,-53.54"/>
+<polygon fill="#9ca3af" stroke="#9ca3af" points="526.62,-56.35 534.22,-52.59 525.93,-50.79 526.62,-56.35"/>
+<text xml:space="preserve" text-anchor="middle" x="476.95" y="-75.76" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#6b7280">that row belongs</text>
+<text xml:space="preserve" text-anchor="middle" x="476.95" y="-64.51" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#6b7280">in the new month</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M405.7,-37.08C405.7,-37.08 210.1,-37.08 210.1,-37.08 204.1,-37.08 198.1,-31.08 198.1,-25.08 198.1,-25.08 198.1,-12 198.1,-12 198.1,-6 204.1,0 210.1,0 210.1,0 405.7,0 405.7,0 411.7,0 417.7,-6 417.7,-12 417.7,-12 417.7,-25.08 417.7,-25.08 417.7,-31.08 411.7,-37.08 405.7,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="307.9" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">CREATE TABLE orders_2027_01</text>
+<text xml:space="preserve" text-anchor="middle" x="307.9" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PARTITION OF orders …</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M418.03,-25.47C452.8,-27.68 491.34,-30.13 526.38,-32.36"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="526.02,-35.14 534.18,-32.86 526.37,-29.55 526.02,-35.14"/>
+</g>
+</g>
+</svg>

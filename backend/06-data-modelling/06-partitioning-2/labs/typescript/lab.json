@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/06-data-modelling/06-partitioning-2/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "months.test.ts"]],
+  "embedded": ["months.ts", "partitioned.sql"]
+}

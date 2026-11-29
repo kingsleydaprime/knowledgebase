@@ -1,0 +1,8 @@
+{
+  "name": "backend-06-07-read-replicas-1-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

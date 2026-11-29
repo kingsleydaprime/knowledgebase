@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" role="img">
+<title>Ids across shards: an identity column counts 1, 2, 3 … on every shard, so the same id means four different orders</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="40.0" width="150.0" height="26.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="36.0" y="57.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">shard 0: id</text>
+<rect x="30.0" y="66.0" width="150.0" height="26.0" fill="#fecaca" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="36.0" y="83.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="30.0" y="92.0" width="150.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="36.0" y="109.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="30.0" y="118.0" width="150.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="36.0" y="135.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">…</text>
+<rect x="30.0" y="144.0" width="150.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="36.0" y="161.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<rect x="202.0" y="40.0" width="150.0" height="26.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="208.0" y="57.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">shard 1: id</text>
+<rect x="202.0" y="66.0" width="150.0" height="26.0" fill="#fecaca" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="208.0" y="83.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="202.0" y="92.0" width="150.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="208.0" y="109.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="202.0" y="118.0" width="150.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="208.0" y="135.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">…</text>
+<rect x="202.0" y="144.0" width="150.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="208.0" y="161.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<rect x="374.0" y="40.0" width="150.0" height="26.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="380.0" y="57.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">shard 2: id</text>
+<rect x="374.0" y="66.0" width="150.0" height="26.0" fill="#fecaca" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="380.0" y="83.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="374.0" y="92.0" width="150.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="380.0" y="109.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="374.0" y="118.0" width="150.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="380.0" y="135.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">…</text>
+<rect x="374.0" y="144.0" width="150.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="380.0" y="161.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<rect x="546.0" y="40.0" width="150.0" height="26.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="552.0" y="57.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">shard 3: id</text>
+<rect x="546.0" y="66.0" width="150.0" height="26.0" fill="#fecaca" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="552.0" y="83.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="546.0" y="92.0" width="150.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="552.0" y="109.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="546.0" y="118.0" width="150.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="552.0" y="135.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">…</text>
+<rect x="546.0" y="144.0" width="150.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="552.0" y="161.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<text x="360.0" y="212.0" font-size="12.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">400 orders, 100 different ids; with uuidv7(), 20,000 orders have 20,000 different ids</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 150" width="660" height="150" role="img">
+<title>WAL written by 1,000 inserts (one run; about 1.8 times with the trigger)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="220.0" y="49.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">no copies</text>
+<rect x="230.0" y="34.0" width="164.4" height="22.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="402.4" y="50.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">293,856 bytes</text>
+<text x="220.0" y="89.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">with the trigger</text>
+<rect x="230.0" y="74.0" width="300.0" height="22.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="538.0" y="90.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">536,264 bytes</text>
+<text x="330.0" y="136.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">WAL written by 1,000 inserts (one run; about 1.8 times with the trigger)</text>
+</svg>

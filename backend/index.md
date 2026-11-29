@@ -94,6 +94,14 @@ How a request physically travels, built by hand in a small `wire/` folder. See t
 
 - [[backend/06-data-modelling/01-normalisation-1/index|01 — Normalisation 1: One Fact, One Place]]: Three ways a wide table goes wrong, and splitting it so each fact is stored once.
 - [[backend/06-data-modelling/02-normalisation-2/index|02 — Normalisation 2: Splitting Tables by What Depends on What]]: Testing what decides what, the first three normal forms, and the price paid against the menu price.
+- [[backend/06-data-modelling/03-denormalisation-1/index|03 — Denormalisation 1: Copying a Fact on Purpose]]: Storing a count to save a busy page, finding drift, and keeping the copy right with a trigger.
+- [[backend/06-data-modelling/04-denormalisation-2/index|04 — Denormalisation 2: A Report Worked Out Once, Read Many Times]]: Materialized views, how stale they get, and refreshing without locking readers out.
+- [[backend/06-data-modelling/05-partitioning-1/index|05 — Partitioning 1: One Table a Month]]: Splitting orders by month so a query about March reads only March.
+- [[backend/06-data-modelling/06-partitioning-2/index|06 — Partitioning 2: Dropping a Month, and the Rules That Come With It]]: Removing old data by dropping a partition, and the rules about keys and missing months.
+- [[backend/06-data-modelling/07-read-replicas-1/index|07 — Read Replicas 1: A Second Database That Copies the First]]: A streaming replica, replication lag, and not seeing the order you just placed.
+- [[backend/06-data-modelling/08-read-replicas-2/index|08 — Read Replicas 2: Routing Reads, and When the Primary Dies]]: Sending each read to the right server, and what failover loses.
+- [[backend/06-data-modelling/09-sharding-1/index|09 — Sharding 1: Customers Split Across Four Databases]]: Spreading customers over several databases by a hash, and the queries that must ask them all.
+- [[backend/06-data-modelling/10-sharding-2/index|10 — Sharding 2: Adding a Shard Without Moving Everyone]]: Buckets so a new shard moves only the customers it has to, and ids that never clash.
 
 ### 07. Auth
 

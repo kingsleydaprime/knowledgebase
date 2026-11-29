@@ -367,7 +367,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: c9f5929d-c9eb-4828-a959-16ce122b6c14 -->
 
-The normalised design stores each fact once, and the database can check it with foreign keys and `breaks`. But every page now pays for joins: the kitchen screen joins orders to items to dishes, and Mama Put's "orders this customer has placed" badge counts rows every time someone opens their profile. In Denormalisation 1, next in this section, we measure that cost. Then we copy one fact back on purpose, and make the database keep the copy right.
+The normalised design stores each fact once, and the database can check it with foreign keys and `breaks`. But every page now pays for joins: the kitchen screen joins orders to items to dishes, and Mama Put's "orders this customer has placed" badge counts rows every time someone opens their profile. In [[backend/06-data-modelling/03-denormalisation-1/index|Denormalisation 1]] we measure that cost. Then we copy one fact back on purpose, and make the database keep the copy right.
 
 ## Related
 <!-- bite: dbcad787-9724-4159-a3a7-114a2a5d3023 -->

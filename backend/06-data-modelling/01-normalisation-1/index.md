@@ -39,7 +39,7 @@ Ada moves house. She tells the boy at the counter, and he crosses out the addres
 
 So Mama Put starts a second, small notebook: one page per customer, with the address written once. The orders notebook just says "Ada, 2 plates of jollof". When Ada moves, there's one address to change.
 
-**Where the picture stops working.** In the notebook, flipping to Ada's page to find her address is quick. A database has to look the address up for every order it shows, a **join**. That cost is real, and it's what Denormalisation 1, later in this section, is about.
+**Where the picture stops working.** In the notebook, flipping to Ada's page to find her address is quick. A database has to look the address up for every order it shows, a **join**. That cost is real, and it's what [[backend/06-data-modelling/03-denormalisation-1/index|Denormalisation 1]] is about.
 
 ## Terms used in normalisation
 <!-- bite: 1901b2bf-4fa0-4408-966a-9de8885af81e -->

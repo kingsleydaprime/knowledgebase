@@ -1,0 +1,44 @@
+<svg role="img" width="911pt" height="149pt"
+ viewBox="0.00 0.00 911.00 149.00" xmlns="http://www.w3.org/2000/svg">
+<title>A trigger keeps the copy right: every insert or delete on orders updates the customer's row in the same transaction</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 130.83)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-130.83 892.65,-130.83 892.65,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M132.6,-71.08C132.6,-71.08 12,-71.08 12,-71.08 6,-71.08 0,-65.08 0,-59.08 0,-59.08 0,-46 0,-46 0,-40 6,-34 12,-34 12,-34 132.6,-34 132.6,-34 138.6,-34 144.6,-40 144.6,-46 144.6,-46 144.6,-59.08 144.6,-59.08 144.6,-65.08 138.6,-71.08 132.6,-71.08"/>
+<text xml:space="preserve" text-anchor="middle" x="72.3" y="-53.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">any code that inserts</text>
+<text xml:space="preserve" text-anchor="middle" x="72.3" y="-40.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">or deletes an order</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M325.95,-71.08C325.95,-71.08 192.6,-71.08 192.6,-71.08 186.6,-71.08 180.6,-65.08 180.6,-59.08 180.6,-59.08 180.6,-46 180.6,-46 180.6,-40 186.6,-34 192.6,-34 192.6,-34 325.95,-34 325.95,-34 331.95,-34 337.95,-40 337.95,-46 337.95,-46 337.95,-59.08 337.95,-59.08 337.95,-65.08 331.95,-71.08 325.95,-71.08"/>
+<text xml:space="preserve" text-anchor="middle" x="259.27" y="-53.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders</text>
+<text xml:space="preserve" text-anchor="middle" x="259.27" y="-40.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">row inserted or deleted</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M145.08,-52.54C153.51,-52.54 162.18,-52.54 170.79,-52.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="170.58,-55.34 178.58,-52.54 170.58,-49.74 170.58,-55.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M555.3,-71.08C555.3,-71.08 385.95,-71.08 385.95,-71.08 379.95,-71.08 373.95,-65.08 373.95,-59.08 373.95,-59.08 373.95,-46 373.95,-46 373.95,-40 379.95,-34 385.95,-34 385.95,-34 555.3,-34 555.3,-34 561.3,-34 567.3,-40 567.3,-46 567.3,-46 567.3,-59.08 567.3,-59.08 567.3,-65.08 561.3,-71.08 555.3,-71.08"/>
+<text xml:space="preserve" text-anchor="middle" x="470.62" y="-53.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">trigger keep_customer_totals</text>
+<text xml:space="preserve" text-anchor="middle" x="470.62" y="-40.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">runs for that row</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M338.53,-52.54C346.89,-52.54 355.48,-52.54 364.09,-52.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="363.91,-55.34 371.91,-52.54 363.91,-49.74 363.91,-55.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M792.15,-112.83C792.15,-112.83 685.8,-112.83 685.8,-112.83 679.8,-112.83 673.8,-106.83 673.8,-100.83 673.8,-100.83 673.8,-74.25 673.8,-74.25 673.8,-68.25 679.8,-62.25 685.8,-62.25 685.8,-62.25 792.15,-62.25 792.15,-62.25 798.15,-62.25 804.15,-68.25 804.15,-74.25 804.15,-74.25 804.15,-100.83 804.15,-100.83 804.15,-106.83 798.15,-112.83 792.15,-112.83"/>
+<text xml:space="preserve" text-anchor="middle" x="738.97" y="-95.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">customers</text>
+<text xml:space="preserve" text-anchor="middle" x="738.97" y="-81.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order_count ± 1</text>
+<text xml:space="preserve" text-anchor="middle" x="738.97" y="-68.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">spent_kobo ± total</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M567.78,-65.18C599.52,-69.35 634.3,-73.92 664.1,-77.83"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="663.38,-80.56 671.68,-78.83 664.11,-75.01 663.38,-80.56"/>
+</g>
+<g id="node5" class="node">
+<text xml:space="preserve" text-anchor="middle" x="738.97" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">both changes are in the same transaction:</text>
+<text xml:space="preserve" text-anchor="middle" x="738.97" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">both happen or neither does</text>
+</g>
+</g>
+</svg>

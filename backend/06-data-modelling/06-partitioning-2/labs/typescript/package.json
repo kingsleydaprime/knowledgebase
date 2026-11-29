@@ -1,0 +1,8 @@
+{
+  "name": "backend-06-06-partitioning-2-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}
