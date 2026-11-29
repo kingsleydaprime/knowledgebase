@@ -51,6 +51,12 @@ Data science, machine learning and AI engineering used to be one subject called 
 
 10. [[machine-learning/10-mlops/index|10-mlops/]] — **[Advanced]** — the ML lifecycle in production: experiment tracking, data pipelines, serving, drift monitoring, edge AI — cross-linking the [[devops/index|DevOps domain]] for the shared infrastructure
 
+## Test yourself
+
+- [[machine-learning/mock-exam-1|Mock Exam 1: SSG 535, 2025/2026]]: the real exam, solved. Six questions, answer any four, 2 hours.
+- [[machine-learning/ssg-535-question-bank|SSG 535 question bank]]: every practice and past exam question from the class, with worked solutions.
+- Checkpoints after sections 00, 02 and 05, and Mocks 2 to 4, are being written.
+
 ## Where the content comes from
 
 The original flat `ml-engineering`/`computer-vision`/`building-your-own-models` content was re-homed into this reading order (nothing dropped), and the roadmap.sh gaps filled in this pass. It's mostly `[reference]` — solid conceptual coverage with real scikit-learn/PyTorch code, but the reps are *doing*: train the models, run the experiments, ship one. Where MLOps meets infrastructure, it cross-links [[devops/index|DevOps]] rather than re-explaining Docker/k8s/CI/CD/Terraform/Prometheus.

@@ -1,0 +1,74 @@
+<svg role="img" width="401pt" height="234pt"
+ viewBox="0.00 0.00 401.00 234.00" xmlns="http://www.w3.org/2000/svg">
+<title>The Buy Laptop decision tree: Age at the root; Youth goes to Student (No gives No, Yes gives Yes); Middle gives Yes; Senior goes to Credit Rating (Excellent gives No, Fair gives Yes)</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 215.5)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-215.5 383,-215.5 383,18 -18,18"/>
+<g id="node1" class="node">
+<ellipse fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" cx="141" cy="-179.5" rx="28.21" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="141" y="-173.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Age?</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M42,-116.75C42,-116.75 12,-116.75 12,-116.75 6,-116.75 0,-110.75 0,-104.75 0,-104.75 0,-92.75 0,-92.75 0,-86.75 6,-80.75 12,-80.75 12,-80.75 42,-80.75 42,-80.75 48,-80.75 54,-86.75 54,-92.75 54,-92.75 54,-104.75 54,-104.75 54,-110.75 48,-116.75 42,-116.75"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-93.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Yes</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M120.43,-166.61C110.22,-160.53 97.79,-152.88 87,-145.5 77.27,-138.84 66.97,-131.21 57.69,-124.12"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="60.07,-121.53 50.02,-118.18 55.79,-127.07 60.07,-121.53"/>
+<text xml:space="preserve" text-anchor="middle" x="111" y="-134.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;Middle &#160;</text>
+</g>
+<g id="node3" class="node">
+<ellipse fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" cx="141" cy="-98.75" rx="62.34" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="141" y="-93.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Credit Rating?</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M141,-161.02C141,-151.44 141,-139.32 141,-128.39"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="144.5,-128.69 141,-118.69 137.5,-128.69 144.5,-128.69"/>
+<text xml:space="preserve" text-anchor="middle" x="164.62" y="-134.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;Senior &#160;</text>
+</g>
+<g id="node6" class="node">
+<ellipse fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" cx="272" cy="-98.75" rx="43.17" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="272" y="-93.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Student?</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M161.18,-166.37C181.75,-154.01 214,-134.62 238.42,-119.94"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="239.95,-123.1 246.72,-114.95 236.34,-117.1 239.95,-123.1"/>
+<text xml:space="preserve" text-anchor="middle" x="235.34" y="-134.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;Youth &#160;</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M77,-36C77,-36 47,-36 47,-36 41,-36 35,-30 35,-24 35,-24 35,-12 35,-12 35,-6 41,0 47,0 47,0 77,0 77,0 83,0 89,-6 89,-12 89,-12 89,-24 89,-24 89,-30 83,-36 77,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="62" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">No</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M104.45,-83.6C95.37,-78.72 86.31,-72.48 79.5,-64.75 75.15,-59.8 71.82,-53.66 69.31,-47.49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="72.63,-46.4 66.09,-38.07 66.01,-48.66 72.63,-46.4"/>
+<text xml:space="preserve" text-anchor="middle" x="110.25" y="-53.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;Excellent &#160;</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M169,-36C169,-36 139,-36 139,-36 133,-36 127,-30 127,-24 127,-24 127,-12 127,-12 127,-6 133,0 139,0 139,0 169,0 169,0 175,0 181,-6 181,-12 181,-12 181,-24 181,-24 181,-30 175,-36 169,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="154" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Yes</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M143.89,-80.27C145.47,-70.69 147.47,-58.57 149.27,-47.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="152.7,-48.36 150.88,-37.92 145.79,-47.22 152.7,-48.36"/>
+<text xml:space="preserve" text-anchor="middle" x="164.4" y="-53.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;Fair &#160;</text>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M274,-36C274,-36 244,-36 244,-36 238,-36 232,-30 232,-24 232,-24 232,-12 232,-12 232,-6 238,0 244,0 244,0 274,0 274,0 280,0 286,-6 286,-12 286,-12 286,-24 286,-24 286,-30 280,-36 274,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="259" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">No</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M269.11,-80.27C267.53,-70.69 265.53,-58.57 263.73,-47.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="267.21,-47.22 262.12,-37.92 260.3,-48.36 267.21,-47.22"/>
+<text xml:space="preserve" text-anchor="middle" x="280.15" y="-53.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;No &#160;</text>
+</g>
+<g id="node8" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M353,-36C353,-36 323,-36 323,-36 317,-36 311,-30 311,-24 311,-24 311,-12 311,-12 311,-6 317,0 323,0 323,0 353,0 353,0 359,0 365,-6 365,-12 365,-12 365,-24 365,-24 365,-30 359,-36 353,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="338" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Yes</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M285.99,-81.33C290.48,-76.05 295.46,-70.16 300,-64.75 305.39,-58.33 311.17,-51.39 316.57,-44.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="318.95,-47.51 322.64,-37.58 313.56,-43.04 318.95,-47.51"/>
+<text xml:space="preserve" text-anchor="middle" x="326.23" y="-53.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;Yes &#160;</text>
+</g>
+</g>
+</svg>

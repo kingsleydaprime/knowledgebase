@@ -12,6 +12,41 @@ Everything decided but not finished, so nothing gets forgotten between chats. Ti
 - [x] **Computer graphics: vectors and curves from the "add source" conversation** (2026-11-26). Every concept in his study conversation on vectors and Bézier curves is now in the subject: new Vectors 1–3 (notes 11–13), and the one curves note split into Curves 1–5 (15–19), with the conversation's step-by-step Bézier explanation as Curves 1–2 and the other curve families (NURBS, Catmull–Rom, Hermite, Lagrange) in Curves 5. 29 new pictures from `scripts/diagrams/cg_vectors_curves.py`, each asserting its numbers. Notes after 10 renumbered (transformations 14, visible surfaces 20, Part 2 now 21–29, exam notes 32–34) and links updated vault-wide. The source PDF `add source.pdf` is still at the vault root: move it into `sources/` or delete it.
 - [ ] **Split the other long computer-graphics lessons** the same way, when he picks it: 10 Clipping (~460 lines), 09 Circles and Polygon Filling (~435), 14 Transformations (~400).
 
+**Projects per subject: one or several** (survey 2026-11-29, his request; rule in COURSE-STANDARD §8; he confirms before each subject is converted). Lesson counts in brackets.
+
+*One project drives the subject* (the subject is one coherent thing you build or do):
+- Each backend framework (Axum 41, net/http 29, Express 29, and the stubs): **1**, the Mama Put API, kept on purpose so frameworks compare.
+- Each frontend framework (Three.js, GSAP, Framer Motion, Sanity, React): **1** each (e.g. Three.js: a 3D product viewer).
+- Each language (Python, Rust, Go, C, C++, C#, Java, Swift, Kotlin, Dart): **1** each, a real tool written in it (a CLI, a small server).
+- Cybersecurity (83): **1**, the engagement against a target you own (Juice Shop → VPS); a defensive lab is optional.
+- Research (9): **1** study, written up as a paper.
+- Compilers (12), programming-language theory (8), theory of computation (9): **1** each (a compiler; an interpreter; an automata simulator).
+- OS (12), computer architecture (13), how computers work (34): **1** each (a tiny kernel; a CPU in a simulator; trace one program from keypress to pixels). Shares ground with build-your-own.
+- Databases (14), git (17), networking (16), data engineering (10), mobile (14), desktop, game development (8), GPU and parallel computing (8), systems engineering (8), software engineering (4), using AI (8), astronomy (10, an observing log), information theory (8, a compressor): **1** each.
+- Engineering design and prototyping (36, SSG 532): **1** prototype taken from idea to test.
+
+*Several projects make sense* (the subject spans different kinds of work):
+- **Machine learning (80): 4** — tabular forecast (Mama Put, built), photo classifier, text classifier, game agent.
+- **Artificial intelligence (48): 3** — a route planner (search), a game player (minimax), a scheduler (constraint satisfaction), with logic as an optional fourth.
+- **DevOps (80): 3** — ship one app (containers, CI/CD), run it on infrastructure as code, then observe and operate it (monitoring, on-call, incidents).
+- **DSA (68): 3** — your own collections library, a route finder (graphs), and an autocomplete or search tool (tries, heaps, hashing).
+- **Web3 (54): 3** — token and wallet, a smart-contract app, an indexer or explorer.
+- **Mathematics (74): 3–4** small tools, one per area (a plotter, a statistics report, a numerical solver), alongside the worked problems that carry most of it.
+- **Control theory (58): 3** — cruise control, DC motor speed with PID, an inverted pendulum; simulated first.
+- **Systems simulation (38): 3** — a bank queue, an inventory system, a road junction.
+- **Architecture (30): 3** system designs of growing size (a URL shortener, an ordering platform, a chat system).
+- **Computer graphics (33, SSG 511): 2** — a 2D raster library from scratch (lines, circles, fill, clipping), then a 3D renderer.
+- **Mechatronics (25): 2** — model and simulate one system (motor or mass–spring), then a robot arm's kinematics and control.
+- **Robotics (14): 2** — a mobile robot in simulation, a robot arm.
+- **AI engineering (19): 2–3** — a RAG assistant, an agent with tools, an eval harness around both.
+- **Engineering economics (38): 2** — appraise a small business plan, a replace-or-keep decision.
+- **Planning and scheduling (35): 2** — schedule a building project (CPM/PERT), schedule a factory floor.
+- **Operations research (14): 2** — a product-mix linear program, a transport or assignment problem.
+- **Data analysis (9), data science (7): 2** each — one analysis report, one model-backed study.
+- **Digital signal processing (10), hardware (10), continuum mechanics (14): 1–2** each (an audio filter; circuit builds; a stress simulation).
+- **Frontend core: 2** (a content site, an app); **backend core** and **concepts** have none of their own: they point at the framework and language projects.
+- **Build your own: 24**, one per guide (see its own thread).
+
 **Machine learning to the hands-on standard** (started 2026-11-29, his request: "the ML course isn't up to the standard I want")
 
 - [x] **Section 01 rebuilt (8 lessons), with the Mama Put ML project begun.** Types of Learning 1–4 (his SSG 535 wording kept; unsupervised, semi-supervised, self-supervised and reinforcement each now as deep as supervised, with worked examples), Setting Up Your Workspace (new: Python, venv, pip, VS Code/Jupyter on all three systems, every term defined), The ML Toolkit (makes and explores the dataset), scikit-learn 1–2 (fit/predict worked by hand, fair test, baseline, scaler by hand, pipelines). 19 pictures from `scripts/diagrams/ml_foundations.py`, each asserting its numbers. Labs beside lessons 05–08; the dataset is downloadable from `machine-learning/data/`.
@@ -22,7 +57,7 @@ Everything decided but not finished, so nothing gets forgotten between chats. Ti
   - *Proposed third project, text* (07): e.g. an SMS scam detector for Nigerian English and Pidgin messages, using `SelfTrainingClassifier` from Types of Learning 3.
   - *Proposed fourth project, an agent* (08): e.g. an Ayo (Oware) player trained with Q-learning; plus a recommender.
   Each new dataset goes in `machine-learning/data/` with its generator or source.
-- [ ] **ML theory side (parked at his request, 2026-11-29):** check every section's exam topics against `ssg-535-question-bank.md` (he can provide more SSG 535 papers), then build checkpoints and mocks in the SSG 535 format.
+- [ ] **ML papers** (started 2026-11-29). Done: `mock-exam-1.md`, the real 2025/26 SSG 535 paper (6 questions, any 4, 2 hours, 15 marks each since only Q1 shows marks), **built from the bank by `scripts/diagrams/ml_papers.py`**, which asserts every number and draws the Q1 tree (edit the bank, rerun the script). To do: Checkpoint 1 after section 00 (maths and Python, ~19 lessons), Checkpoint 2 after 02 (~30), Checkpoint 3 after 05 (~61) (sections ending nearest 25/50/75% of ~82 lessons); Mocks 2–4 in the same format, new questions on decision trees, metrics, confusion matrices, KNN/kernels, clustering/ILP, overfitting, plus naive Bayes, Bayesian networks, PCA and pattern recognition which the real paper skipped; a `question-bank.md` beyond SSG 535 (decide whether it replaces or links `ssg-535-question-bank.md`). He may supply more SSG 535 papers.
 - [ ] **Deepen the section 08 reinforcement learning lesson** (Q-learning worked by hand on the same street, the update equation with a picture).
 - [ ] **ML testing layers:** question bank (build on `ssg-535-question-bank.md`), checkpoints at ~25/50/75%, 3–5 mocks in the SSG 535 exam format (Mock 1 = latest real paper). Do after the sections they cover are converted, or now for the classic-ML part, which is already exam material.
 - [ ] **Move `~/.cache/mama-put-build` (155 GB, mostly Rust build output) into `workspace/`?** Ask first; probably clean the Rust `target/` folders instead of moving them.
