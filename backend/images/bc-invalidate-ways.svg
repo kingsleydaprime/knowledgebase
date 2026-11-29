@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="720" height="200" role="img">
+<title>Three ways to clear the 10 area pages when jollof's price changes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="32.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">among 100,000 other keys, measured</text>
+<rect x="20.0" y="40.0" width="250.0" height="26.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="26.0" y="57.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">way</text>
+<rect x="20.0" y="66.0" width="250.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="26.0" y="83.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">tags: SMEMBERS, DEL keys, DEL tag</text>
+<rect x="20.0" y="92.0" width="250.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="26.0" y="109.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">versions: INCR menu:version</text>
+<rect x="20.0" y="118.0" width="250.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="26.0" y="135.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">SCAN MATCH 'page:*'</text>
+<rect x="270.0" y="40.0" width="170.0" height="26.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="276.0" y="57.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">round trips</text>
+<rect x="270.0" y="66.0" width="170.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="276.0" y="83.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">3 commands</text>
+<rect x="270.0" y="92.0" width="170.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="276.0" y="109.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1 command</text>
+<rect x="270.0" y="118.0" width="170.0" height="26.0" fill="#fecaca" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="276.0" y="135.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">about 970 commands</text>
+<rect x="440.0" y="40.0" width="260.0" height="26.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="446.0" y="57.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">what it costs</text>
+<rect x="440.0" y="66.0" width="260.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="446.0" y="83.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">exactly the 10 pages</text>
+<rect x="440.0" y="92.0" width="260.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="446.0" y="109.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">10 old keys left until their TTL</text>
+<rect x="440.0" y="118.0" width="260.0" height="26.0" fill="#fecaca" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="446.0" y="135.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">walks all 100,010 keys</text>
+</svg>

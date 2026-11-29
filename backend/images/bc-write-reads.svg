@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 150" width="680" height="150" role="img">
+<title>Read queries in a day of 100 price changes and 1,000 reads</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="240.0" y="49.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">delete on write</text>
+<rect x="250.0" y="34.0" width="290.0" height="22.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="548.0" y="50.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">100 queries</text>
+<text x="240.0" y="89.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">write-through</text>
+<rect x="250.0" y="74.0" width="2.0" height="22.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="258.0" y="90.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0 queries</text>
+<text x="340.0" y="136.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Read queries in a day of 100 price changes and 1,000 reads</text>
+</svg>

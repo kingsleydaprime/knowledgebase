@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/09-caching/04-write-through-and-write-behind/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-stores.sh", "node", "--test", "writes.test.ts"]],
+  "embedded": ["writes.ts"]
+}

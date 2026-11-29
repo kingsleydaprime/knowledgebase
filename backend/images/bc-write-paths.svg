@@ -1,0 +1,51 @@
+<svg role="img" width="536pt" height="239pt"
+ viewBox="0.00 0.00 536.00 239.00" xmlns="http://www.w3.org/2000/svg">
+<title>Three ways to handle a write when there is a cache</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 220.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-220.58 517.8,-220.58 517.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M48.6,-119.29C48.6,-119.29 12,-119.29 12,-119.29 6,-119.29 0,-113.29 0,-107.29 0,-107.29 0,-95.29 0,-95.29 0,-89.29 6,-83.29 12,-83.29 12,-83.29 48.6,-83.29 48.6,-83.29 54.6,-83.29 60.6,-89.29 60.6,-95.29 60.6,-95.29 60.6,-107.29 60.6,-107.29 60.6,-113.29 54.6,-119.29 48.6,-119.29"/>
+<text xml:space="preserve" text-anchor="middle" x="30.3" y="-95.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a write</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M245.33,-202.58C245.33,-202.58 123.23,-202.58 123.23,-202.58 117.23,-202.58 111.23,-196.58 111.23,-190.58 111.23,-190.58 111.23,-164 111.23,-164 111.23,-158 117.23,-152 123.23,-152 123.23,-152 245.33,-152 245.33,-152 251.33,-152 257.33,-158 257.33,-164 257.33,-164 257.33,-190.58 257.33,-190.58 257.33,-196.58 251.33,-202.58 245.33,-202.58"/>
+<text xml:space="preserve" text-anchor="middle" x="184.28" y="-185.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cache&#45;aside</text>
+<text xml:space="preserve" text-anchor="middle" x="184.28" y="-171.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">update the database,</text>
+<text xml:space="preserve" text-anchor="middle" x="184.28" y="-158.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">delete the copy</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M61.14,-119.61C72.13,-126.11 84.79,-133.29 96.6,-139.29 102.01,-142.04 107.67,-144.79 113.39,-147.48"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="111.97,-149.91 120.41,-150.73 114.33,-144.83 111.97,-149.91"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M245.33,-126.58C245.33,-126.58 123.23,-126.58 123.23,-126.58 117.23,-126.58 111.23,-120.58 111.23,-114.58 111.23,-114.58 111.23,-88 111.23,-88 111.23,-82 117.23,-76 123.23,-76 123.23,-76 245.33,-76 245.33,-76 251.33,-76 257.33,-82 257.33,-88 257.33,-88 257.33,-114.58 257.33,-114.58 257.33,-120.58 251.33,-126.58 245.33,-126.58"/>
+<text xml:space="preserve" text-anchor="middle" x="184.28" y="-109.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">write&#45;through</text>
+<text xml:space="preserve" text-anchor="middle" x="184.28" y="-95.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">update the database,</text>
+<text xml:space="preserve" text-anchor="middle" x="184.28" y="-82.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">write the new copy</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M60.96,-101.29C72.73,-101.29 86.88,-101.29 101.33,-101.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="101.33,-104.09 109.33,-101.29 101.33,-98.49 101.33,-104.09"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M259.95,-50.58C259.95,-50.58 108.6,-50.58 108.6,-50.58 102.6,-50.58 96.6,-44.58 96.6,-38.58 96.6,-38.58 96.6,-12 96.6,-12 96.6,-6 102.6,0 108.6,0 108.6,0 259.95,0 259.95,0 265.95,0 271.95,-6 271.95,-12 271.95,-12 271.95,-38.58 271.95,-38.58 271.95,-44.58 265.95,-50.58 259.95,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="184.28" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">write&#45;behind</text>
+<text xml:space="preserve" text-anchor="middle" x="184.28" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">write only to Redis,</text>
+<text xml:space="preserve" text-anchor="middle" x="184.28" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">flush to the database later</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M61.14,-82.97C72.13,-76.47 84.79,-69.29 96.6,-63.29 102.01,-60.54 107.67,-57.79 113.39,-55.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="114.33,-57.75 120.41,-51.85 111.97,-52.67 114.33,-57.75"/>
+</g>
+<g id="node5" class="node">
+<text xml:space="preserve" text-anchor="middle" x="403.88" y="-171.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">next read: a miss</text>
+</g>
+<g id="node6" class="node">
+<text xml:space="preserve" text-anchor="middle" x="403.88" y="-95.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">next read: a hit</text>
+</g>
+<g id="node7" class="node">
+<text xml:space="preserve" text-anchor="middle" x="403.88" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the database is behind;</text>
+<text xml:space="preserve" text-anchor="middle" x="403.88" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Redis holds the truth for now</text>
+</g>
+</g>
+</svg>

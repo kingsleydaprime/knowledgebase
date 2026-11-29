@@ -10,9 +10,9 @@
 
 <!-- COVERAGE:START -->
 
-**40 of 552 single-language lessons have a companion.**
+**40 of 560 single-language lessons have a companion.**
 
-By area: backend 177 · dsa 67 · machine-learning 39 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · game-development 2 · programming-language-theory 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1 · research 1
+By area: backend 185 · dsa 67 · machine-learning 39 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · game-development 2 · programming-language-theory 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1 · research 1
 
 | Priority | Lesson | Written in | Companion |
 |---|---|---|---|
@@ -123,6 +123,14 @@ By area: backend 177 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | other | [[backend/06-data-modelling/10-sharding-2/index\|backend/06-data-modelling/10-sharding-2/index]] | TS/JS | — |
 | other | [[backend/08-cross-cutting/01-validation-and-dtos\|backend/08-cross-cutting/01-validation-and-dtos]] | TS/JS | — |
 | other | [[backend/08-cross-cutting/02-configuration-and-secrets\|backend/08-cross-cutting/02-configuration-and-secrets]] | TS/JS | — |
+| other | [[backend/09-caching/01-redis-1/index\|backend/09-caching/01-redis-1/index]] | TS/JS | — |
+| other | [[backend/09-caching/02-cache-aside-1/index\|backend/09-caching/02-cache-aside-1/index]] | TS/JS | — |
+| other | [[backend/09-caching/03-cache-aside-2/index\|backend/09-caching/03-cache-aside-2/index]] | TS/JS | — |
+| other | [[backend/09-caching/04-write-through-and-write-behind/index\|backend/09-caching/04-write-through-and-write-behind/index]] | TS/JS | — |
+| other | [[backend/09-caching/05-invalidation-1/index\|backend/09-caching/05-invalidation-1/index]] | TS/JS | — |
+| other | [[backend/09-caching/06-invalidation-2/index\|backend/09-caching/06-invalidation-2/index]] | TS/JS | — |
+| other | [[backend/09-caching/07-distributed-caching-1/index\|backend/09-caching/07-distributed-caching-1/index]] | TS/JS | — |
+| other | [[backend/09-caching/08-distributed-caching-2/index\|backend/09-caching/08-distributed-caching-2/index]] | TS/JS | — |
 | other | [[backend/15-testing-and-hardening/03-load-and-performance-testing\|backend/15-testing-and-hardening/03-load-and-performance-testing]] | TS/JS | — |
 | other | [[backend/frameworks/actix-web/01-actix-web\|backend/frameworks/actix-web/01-actix-web]] | Rust | — |
 | other | [[backend/frameworks/aspnet-core/01-aspnet-core-and-the-pipeline\|backend/frameworks/aspnet-core/01-aspnet-core-and-the-pipeline]] | C# | — |

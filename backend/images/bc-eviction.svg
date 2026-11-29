@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 210" width="700" height="210" role="img">
+<title>Writing 20,000 small keys into 2 MB: noeviction refuses writes once full; allkeys-lru throws out the least recently used keys instead</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="190.0" y="62.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">noeviction</text>
+<rect x="200.0" y="40.0" width="125.4" height="32.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="325.4" y="40.0" width="314.6" height="32.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="206.0" y="61.0" font-size="12" fill="#ffffff" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">kept: about 5,700</text>
+<text x="634.0" y="90.0" font-size="11.5" fill="#4b5563" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">refused: OOM error: about 14,300</text>
+<text x="190.0" y="132.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">allkeys-lru</text>
+<rect x="200.0" y="110.0" width="160.6" height="32.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="360.6" y="110.0" width="279.4" height="32.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="206.0" y="131.0" font-size="12" fill="#ffffff" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">kept: about 7,300</text>
+<text x="634.0" y="160.0" font-size="11.5" fill="#4b5563" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">written, then evicted: about 12,700</text>
+<text x="350.0" y="195.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a cache wants allkeys-lru: losing an old copy is a miss, not an error</text>
+</svg>

@@ -117,7 +117,18 @@ How a request physically travels, built by hand in a small `wire/` folder. See t
 - [[backend/08-cross-cutting/04-security-headers-and-cors|Security Headers and CORS]]: browser rules that protect users, and how to allow other websites to call your API.
 - [[backend/08-cross-cutting/05-file-uploads|File Uploads]]: accepting files from users safely.
 
-Caching, monitoring and background jobs are taught in [[architecture/02-building-blocks/index|Architecture: building blocks]] and [[devops/07-observability/index|DevOps: observability]].
+Monitoring and background jobs are taught in [[architecture/02-building-blocks/index|Architecture: building blocks]] and [[devops/07-observability/index|DevOps: observability]]; caching has its own section, 09, above.
+
+### 09. Caching
+
+- [[backend/09-caching/01-redis-1/index|01 — Redis 1: A Store Kept in Memory]]: Keys, counters and hashes in Redis, expiry, and what happens when memory is full.
+- [[backend/09-caching/02-cache-aside-1/index|02 — Cache-Aside 1: Look in the Cache, Then the Database]]: Putting Redis in front of a slow query, and what the copy costs in staleness.
+- [[backend/09-caching/03-cache-aside-2/index|03 — Cache-Aside 2: Stampedes, Missing Keys and Expiring Together]]: Three ways plain cache-aside fails, and a fix for each.
+- [[backend/09-caching/04-write-through-and-write-behind/index|04 — Write-Through and Write-Behind: What a Write Does to the Cache]]: Deleting or updating the copy on write, and batching writes in Redis.
+- [[backend/09-caching/05-invalidation-1/index|05 — Invalidation 1: The Race That Leaves a Stale Copy]]: How deleting on write can still leave the old value, and three fixes.
+- [[backend/09-caching/06-invalidation-2/index|06 — Invalidation 2: One Change, Many Cached Pages]]: Clearing every key a change affects, with tags, versions or a search.
+- [[backend/09-caching/07-distributed-caching-1/index|07 — Distributed Caching 1: Three Servers, Three Memories]]: Local caches on several servers, a shared Redis, and keeping both in step.
+- [[backend/09-caching/08-distributed-caching-2/index|08 — Distributed Caching 2: Keys Spread Over Several Cache Nodes]]: Choosing a node for each key so a lost or added node misses as little as possible.
 
 ### 15. Testing and Hardening
 
@@ -129,8 +140,6 @@ Caching, monitoring and background jobs are taught in [[architecture/02-building
 
 The rest of the roadmap, in order. Each will get its own section here as it's written:
 
-- **06. Data Modelling**: normalisation, denormalisation, partitioning, sharding, read replicas.
-- **09. Caching**: Redis, cache-aside, write-through, invalidation, distributed caching.
 - **10. Messaging and Async Processing**: background workers, RabbitMQ, Kafka, Azure Service Bus, dead-letter queues.
 - **11. System Design**: horizontal scaling, load balancing, service discovery, CQRS, event-driven architecture.
 - **12. Microservices**: service boundaries, sagas, the outbox, distributed transactions, API gateways.

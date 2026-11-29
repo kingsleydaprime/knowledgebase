@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 220" width="700" height="220" role="img">
+<title>A hot key: 3,000 reads of one key all hit one node; three copies of it spread the reads</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="220.0" y="70.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">one key, "menu"</text>
+<rect x="230.0" y="44.0" width="90.0" height="36.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="275.0" y="96.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cache-1: 3,000</text>
+<rect x="350.0" y="80.0" width="90.0" height="2.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="395.0" y="96.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cache-2: 0</text>
+<rect x="470.0" y="80.0" width="90.0" height="2.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="515.0" y="96.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cache-3: 0</text>
+<text x="220.0" y="150.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">three copies, menu#0 to #2</text>
+<rect x="230.0" y="148.0" width="90.0" height="12.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="275.0" y="176.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cache-1: 1,000</text>
+<rect x="350.0" y="148.0" width="90.0" height="12.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="395.0" y="176.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cache-2: 1,000</text>
+<rect x="470.0" y="148.0" width="90.0" height="12.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="515.0" y="176.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cache-3: 1,000</text>
+<text x="350.0" y="205.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">each copy has to be updated or invalidated too: 3 keys for 1 fact</text>
+</svg>

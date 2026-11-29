@@ -1,0 +1,44 @@
+<svg role="img" width="270pt" height="255pt"
+ viewBox="0.00 0.00 270.00 255.00" xmlns="http://www.w3.org/2000/svg">
+<title>A tag: every cached page that shows jollof is listed in one set, so invalidating jollof deletes exactly those</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 237)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-237 252.45,-237 252.45,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M101.1,-127.54C101.1,-127.54 12,-127.54 12,-127.54 6,-127.54 0,-121.54 0,-115.54 0,-115.54 0,-102.46 0,-102.46 0,-96.46 6,-90.46 12,-90.46 12,-90.46 101.1,-90.46 101.1,-90.46 107.1,-90.46 113.1,-96.46 113.1,-102.46 113.1,-102.46 113.1,-115.54 113.1,-115.54 113.1,-121.54 107.1,-127.54 101.1,-127.54"/>
+<text xml:space="preserve" text-anchor="middle" x="56.55" y="-110.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">tag:dish:jollof</text>
+<text xml:space="preserve" text-anchor="middle" x="56.55" y="-96.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a set of 10 keys</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M222.07,-219C222.07,-219 161.47,-219 161.47,-219 155.47,-219 149.47,-213 149.47,-207 149.47,-207 149.47,-195 149.47,-195 149.47,-189 155.47,-183 161.47,-183 161.47,-183 222.07,-183 222.07,-183 228.07,-183 234.07,-189 234.07,-195 234.07,-195 234.07,-207 234.07,-207 234.07,-213 228.07,-219 222.07,-219"/>
+<text xml:space="preserve" text-anchor="middle" x="191.77" y="-195.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">page:Yaba</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M85.15,-128.06C105.88,-142.37 134.39,-162.06 156.56,-177.37"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="154.7,-179.49 162.87,-181.73 157.88,-174.88 154.7,-179.49"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M220.57,-158C220.57,-158 162.97,-158 162.97,-158 156.97,-158 150.97,-152 150.97,-146 150.97,-146 150.97,-134 150.97,-134 150.97,-128 156.97,-122 162.97,-122 162.97,-122 220.57,-122 220.57,-122 226.57,-122 232.57,-128 232.57,-134 232.57,-134 232.57,-146 232.57,-146 232.57,-152 226.57,-158 220.57,-158"/>
+<text xml:space="preserve" text-anchor="middle" x="191.77" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">page:Ikeja</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M113.66,-122.06C122.85,-124.19 132.3,-126.39 141.31,-128.49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="140.6,-131.2 149.03,-130.29 141.87,-125.75 140.6,-131.2"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M222.45,-97C222.45,-97 161.1,-97 161.1,-97 155.1,-97 149.1,-91 149.1,-85 149.1,-85 149.1,-73 149.1,-73 149.1,-67 155.1,-61 161.1,-61 161.1,-61 222.45,-61 222.45,-61 228.45,-61 234.45,-67 234.45,-73 234.45,-73 234.45,-85 234.45,-85 234.45,-91 228.45,-97 222.45,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="191.77" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">page:Lekki</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M113.66,-96.36C122.14,-94.46 130.84,-92.5 139.21,-90.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="139.83,-93.34 147.02,-88.85 138.6,-87.88 139.83,-93.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M219.45,-36C219.45,-36 164.1,-36 164.1,-36 158.1,-36 152.1,-30 152.1,-24 152.1,-24 152.1,-12 152.1,-12 152.1,-6 158.1,0 164.1,0 164.1,0 219.45,0 219.45,0 225.45,0 231.45,-6 231.45,-12 231.45,-12 231.45,-24 231.45,-24 231.45,-30 225.45,-36 219.45,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="191.77" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">… 7 more</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M85.48,-89.92C106,-75.91 134.02,-56.77 156,-41.76"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="157.52,-44.11 162.54,-37.28 154.36,-39.48 157.52,-44.11"/>
+</g>
+</g>
+</svg>

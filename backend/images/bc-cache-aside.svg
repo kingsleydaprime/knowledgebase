@@ -1,0 +1,48 @@
+<svg role="img" width="629pt" height="135pt"
+ viewBox="0.00 0.00 629.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>Cache-aside: look in the cache; on a miss, load from the database and leave a copy with an expiry</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 116.54)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-116.54 611.15,-116.54 611.15,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M76.35,-67.54C76.35,-67.54 12,-67.54 12,-67.54 6,-67.54 0,-61.54 0,-55.54 0,-55.54 0,-43.54 0,-43.54 0,-37.54 6,-31.54 12,-31.54 12,-31.54 76.35,-31.54 76.35,-31.54 82.35,-31.54 88.35,-37.54 88.35,-43.54 88.35,-43.54 88.35,-55.54 88.35,-55.54 88.35,-61.54 82.35,-67.54 76.35,-67.54"/>
+<text xml:space="preserve" text-anchor="middle" x="44.17" y="-43.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /menu</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M212.95,-68.08C212.95,-68.08 137.35,-68.08 137.35,-68.08 131.35,-68.08 125.35,-62.08 125.35,-56.08 125.35,-56.08 125.35,-43 125.35,-43 125.35,-37 131.35,-31 137.35,-31 137.35,-31 212.95,-31 212.95,-31 218.95,-31 224.95,-37 224.95,-43 224.95,-43 224.95,-56.08 224.95,-56.08 224.95,-62.08 218.95,-68.08 212.95,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="175.15" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. GET menu</text>
+<text xml:space="preserve" text-anchor="middle" x="175.15" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">from Redis</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M88.84,-49.54C97.41,-49.54 106.53,-49.54 115.5,-49.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="115.24,-52.34 123.24,-49.54 115.24,-46.74 115.24,-52.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M376.3,-98.54C376.3,-98.54 311.95,-98.54 311.95,-98.54 305.95,-98.54 299.95,-92.54 299.95,-86.54 299.95,-86.54 299.95,-74.54 299.95,-74.54 299.95,-68.54 305.95,-62.54 311.95,-62.54 311.95,-62.54 376.3,-62.54 376.3,-62.54 382.3,-62.54 388.3,-68.54 388.3,-74.54 388.3,-74.54 388.3,-86.54 388.3,-86.54 388.3,-92.54 382.3,-98.54 376.3,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="344.12" y="-74.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">hit: return it</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M225.34,-58.67C245.7,-62.45 269.35,-66.84 290.09,-70.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="289.53,-73.44 297.9,-72.14 290.55,-67.93 289.53,-73.44"/>
+<text xml:space="preserve" text-anchor="middle" x="256.45" y="-67.7" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">found</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M388.3,-37.08C388.3,-37.08 299.95,-37.08 299.95,-37.08 293.95,-37.08 287.95,-31.08 287.95,-25.08 287.95,-25.08 287.95,-12 287.95,-12 287.95,-6 293.95,0 299.95,0 299.95,0 388.3,0 388.3,0 394.3,0 400.3,-6 400.3,-12 400.3,-12 400.3,-25.08 400.3,-25.08 400.3,-31.08 394.3,-37.08 388.3,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="344.12" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. miss: run the</text>
+<text xml:space="preserve" text-anchor="middle" x="344.12" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu query</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M225.34,-40.41C241.97,-37.32 260.8,-33.82 278.45,-30.55"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="278.7,-33.35 286.06,-29.13 277.68,-27.84 278.7,-33.35"/>
+<text xml:space="preserve" text-anchor="middle" x="256.45" y="-37.62" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">null</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M581.15,-37.08C581.15,-37.08 449.3,-37.08 449.3,-37.08 443.3,-37.08 437.3,-31.08 437.3,-25.08 437.3,-25.08 437.3,-12 437.3,-12 437.3,-6 443.3,0 449.3,0 449.3,0 581.15,0 581.15,0 587.15,0 593.15,-6 593.15,-12 593.15,-12 593.15,-25.08 593.15,-25.08 593.15,-31.08 587.15,-37.08 581.15,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="515.23" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. SET menu … EX 60</text>
+<text xml:space="preserve" text-anchor="middle" x="515.23" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">then return it</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M400.49,-18.54C409.24,-18.54 418.45,-18.54 427.7,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="427.43,-21.34 435.43,-18.54 427.43,-15.74 427.43,-21.34"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 270" width="700" height="270" role="img">
+<title>When 1,000 keys cached together expire: all in the same second, or spread over about 13 with 10% jitter</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="108.0" y="96.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">EX 60</text>
+<line x1="120.0" y1="102.0" x2="570.0" y2="102.0" stroke="#6b7280" stroke-width="1"/>
+<rect x="345.0" y="42.0" width="24.1" height="60.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="578.0" y="96.0" font-size="11.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1,000 a second</text>
+<text x="108.0" y="196.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">EX 54 to 66</text>
+<line x1="120.0" y1="202.0" x2="570.0" y2="202.0" stroke="#6b7280" stroke-width="1"/>
+<rect x="176.2" y="197.4" width="24.1" height="4.6" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="204.4" y="197.4" width="24.1" height="4.6" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="232.5" y="197.4" width="24.1" height="4.6" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="260.6" y="197.4" width="24.1" height="4.6" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="288.8" y="197.4" width="24.1" height="4.6" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="316.9" y="197.4" width="24.1" height="4.6" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="345.0" y="197.4" width="24.1" height="4.6" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="373.1" y="197.4" width="24.1" height="4.6" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="401.2" y="197.4" width="24.1" height="4.6" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="429.4" y="197.4" width="24.1" height="4.6" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="457.5" y="197.4" width="24.1" height="4.6" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="485.6" y="197.4" width="24.1" height="4.6" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="513.8" y="197.4" width="24.1" height="4.6" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="578.0" y="196.0" font-size="11.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">about 77 a second</text>
+<text x="345.0" y="225.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">seconds until expiry, 52 to 68</text>
+<text x="350.0" y="255.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the same total load, but no single second where every key misses at once</text>
+</svg>

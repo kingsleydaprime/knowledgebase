@@ -1,0 +1,9 @@
+{
+  "name": "backend-09-08-distributed-caching-2-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1",
+    "redis": "6.3.1"
+  }
+}

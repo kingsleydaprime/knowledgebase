@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 180" width="700" height="180" role="img">
+<title>Write-behind's risk: views counted in Redis but not yet flushed are lost if Redis loses its memory</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="50.0" width="395.5" height="36.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="455.5" y="50.0" width="184.5" height="36.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="257.7" y="73.0" font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1,500 views: flushed, safe</text>
+<text x="547.7" y="73.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">700 jollof views: lost</text>
+<text x="350.0" y="120.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">jollof ends at 300 in the database, not 1,000</text>
+<text x="350.0" y="150.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">fine for view counts; never for orders or money</text>
+</svg>

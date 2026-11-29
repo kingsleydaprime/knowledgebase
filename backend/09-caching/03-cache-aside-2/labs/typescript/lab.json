@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/09-caching/03-cache-aside-2/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-stores.sh", "node", "--test", "guarded.test.ts"]],
+  "embedded": ["guarded.ts"]
+}

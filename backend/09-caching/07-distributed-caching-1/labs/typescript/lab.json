@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/09-caching/07-distributed-caching-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-stores.sh", "node", "--test", "servers.test.ts"]],
+  "embedded": ["servers.ts"]
+}
