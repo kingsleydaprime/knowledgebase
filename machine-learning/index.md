@@ -13,7 +13,7 @@ Contrast the siblings: the [[data-science/index|Data Scientist]] uses models to 
 
 ## What you'll build
 
-The subject builds **one** project, a step at a time: **Mama Put ML**, the models behind the same roadside food seller whose backend the [[backend/frameworks/net-http/index|framework subjects]] build. Every morning Mama Put has to decide how many plates of jollof to cook. Too few and customers go home hungry; too many and food is wasted.
+This subject is both theory and practice. The theory (worked calculations, diagrams, exam questions for SSG 535) stays in every lesson, and you also build real projects, a step at a time. The first is **Mama Put ML**: the models behind the same roadside food seller whose backend the [[backend/frameworks/net-http/index|framework subjects]] build. Later sections add projects of their own (photos, text and a game-playing agent are planned). Every morning Mama Put has to decide how many plates of jollof to cook. Too few and customers go home hungry; too many and food is wasted.
 
 It starts in section 01 with two years of her daily sales and a first model that predicts tomorrow's plates. By the end it's a model running as a service her ordering app can ask every morning, with tracking, monitoring and retraining (section 10). On the way, each section adds what it teaches: cleaner data and better features, classic models compared fairly, a neural network, and models for her customers' reviews and her menu photos.
 
