@@ -1,0 +1,8 @@
+{
+  "name": "backend-05-query-plans-1-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

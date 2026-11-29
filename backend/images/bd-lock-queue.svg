@@ -1,0 +1,52 @@
+<svg role="img" width="581pt" height="329pt"
+ viewBox="0.00 0.00 581.00 329.00" xmlns="http://www.w3.org/2000/svg">
+<title>The lock queue: an ALTER waiting behind a long report blocks every query that arrives after it; a lock timeout makes it give up instead</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 311.32)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-311.32 563.48,-311.32 563.48,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M448.73,-293.32C448.73,-293.32 265.88,-293.32 265.88,-293.32 259.88,-293.32 253.88,-287.32 253.88,-281.32 253.88,-281.32 253.88,-268.24 253.88,-268.24 253.88,-262.24 259.88,-256.24 265.88,-256.24 265.88,-256.24 448.73,-256.24 448.73,-256.24 454.73,-256.24 460.73,-262.24 460.73,-268.24 460.73,-268.24 460.73,-281.32 460.73,-281.32 460.73,-287.32 454.73,-293.32 448.73,-293.32"/>
+<text xml:space="preserve" text-anchor="middle" x="357.3" y="-275.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. a report: BEGIN; SELECT …</text>
+<text xml:space="preserve" text-anchor="middle" x="357.3" y="-262.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">holds a share lock, still running</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fde68a" stroke="#1f2933" stroke-width="1.3" d="M481.35,-208.99C481.35,-208.99 233.25,-208.99 233.25,-208.99 227.25,-208.99 221.25,-202.99 221.25,-196.99 221.25,-196.99 221.25,-183.91 221.25,-183.91 221.25,-177.91 227.25,-171.91 233.25,-171.91 233.25,-171.91 481.35,-171.91 481.35,-171.91 487.35,-171.91 493.35,-177.91 493.35,-183.91 493.35,-183.91 493.35,-196.99 493.35,-196.99 493.35,-202.99 487.35,-208.99 481.35,-208.99"/>
+<text xml:space="preserve" text-anchor="middle" x="357.3" y="-191.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. ALTER TABLE orders ADD COLUMN …</text>
+<text xml:space="preserve" text-anchor="middle" x="357.3" y="-178.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">needs the table to itself: waits</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M357.3,-255.92C357.3,-245.09 357.3,-231.07 357.3,-218.86"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="360.1,-219.08 357.3,-211.08 354.5,-219.08 360.1,-219.08"/>
+<text xml:space="preserve" text-anchor="middle" x="372.3" y="-227.79" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">blocks</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M276.6,-117.91C276.6,-117.91 12,-117.91 12,-117.91 6,-117.91 0,-111.91 0,-105.91 0,-105.91 0,-92.83 0,-92.83 0,-86.83 6,-80.83 12,-80.83 12,-80.83 276.6,-80.83 276.6,-80.83 282.6,-80.83 288.6,-86.83 288.6,-92.83 288.6,-92.83 288.6,-105.91 288.6,-105.91 288.6,-111.91 282.6,-117.91 276.6,-117.91"/>
+<text xml:space="preserve" text-anchor="middle" x="144.3" y="-100.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. SELECT dish FROM orders WHERE id = 7</text>
+<text xml:space="preserve" text-anchor="middle" x="144.3" y="-87.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a 1 ms read: waits behind the ALTER</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M313.94,-171.32C279.82,-157.05 232.17,-137.12 196.05,-122.01"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="197.46,-119.57 189,-119.06 195.3,-124.73 197.46,-119.57"/>
+<text xml:space="preserve" text-anchor="middle" x="284.88" y="-143.46" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">blocks</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M533.48,-124.66C533.48,-124.66 325.12,-124.66 325.12,-124.66 319.12,-124.66 313.12,-118.66 313.12,-112.66 313.12,-112.66 313.12,-86.08 313.12,-86.08 313.12,-80.08 319.12,-74.08 325.12,-74.08 325.12,-74.08 533.48,-74.08 533.48,-74.08 539.48,-74.08 545.48,-80.08 545.48,-86.08 545.48,-86.08 545.48,-112.66 545.48,-112.66 545.48,-118.66 539.48,-124.66 533.48,-124.66"/>
+<text xml:space="preserve" text-anchor="middle" x="429.3" y="-107.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SET lock_timeout = &#39;2s&#39;:</text>
+<text xml:space="preserve" text-anchor="middle" x="429.3" y="-93.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the ALTER gives up, 3 and 4 go on,</text>
+<text xml:space="preserve" text-anchor="middle" x="429.3" y="-80.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">try the migration again later</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M371.87,-171.42C380.95,-160.18 392.9,-145.41 403.54,-132.24"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="405.49,-134.28 408.34,-126.3 401.14,-130.76 405.49,-134.28"/>
+<text xml:space="preserve" text-anchor="middle" x="403.05" y="-143.46" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">with</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M235.73,-37.08C235.73,-37.08 52.88,-37.08 52.88,-37.08 46.88,-37.08 40.88,-31.08 40.88,-25.08 40.88,-25.08 40.88,-12 40.88,-12 40.88,-6 46.88,0 52.88,0 52.88,0 235.73,0 235.73,0 241.73,0 247.73,-6 247.73,-12 247.73,-12 247.73,-25.08 247.73,-25.08 247.73,-31.08 241.73,-37.08 235.73,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="144.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4. every later request on orders</text>
+<text xml:space="preserve" text-anchor="middle" x="144.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">waits too: the site stops</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M144.3,-80.48C144.3,-70.57 144.3,-58.05 144.3,-46.93"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="147.1,-47.14 144.3,-39.14 141.5,-47.14 147.1,-47.14"/>
+</g>
+</g>
+</svg>

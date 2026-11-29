@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/05-database-internals/11-orms-and-n-plus-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "repo.test.ts"]],
+  "embedded": ["repo.ts"]
+}

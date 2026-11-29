@@ -1,0 +1,23 @@
+{
+  "lesson": "backend/05-database-internals/06-query-plans-2/index.md",
+  "setup": [
+    [
+      "npm",
+      "ci",
+      "--silent"
+    ]
+  ],
+  "run": [
+    [
+      "sh",
+      "../shared/with-postgres.sh",
+      "node",
+      "--test",
+      "analyze.test.ts"
+    ]
+  ],
+  "embedded": [
+    "analyze.ts",
+    "payments.sql"
+  ]
+}

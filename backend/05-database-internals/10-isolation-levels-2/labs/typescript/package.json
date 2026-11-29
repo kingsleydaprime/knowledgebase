@@ -1,0 +1,8 @@
+{
+  "name": "backend-10-isolation-levels-2-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

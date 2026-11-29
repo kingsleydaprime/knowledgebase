@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/05-database-internals/12-the-connection-pool/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "load.test.ts"]],
+  "embedded": ["load.ts"]
+}

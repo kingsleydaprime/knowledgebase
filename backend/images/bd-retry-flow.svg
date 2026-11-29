@@ -1,0 +1,52 @@
+<svg role="img" width="431pt" height="230pt"
+ viewBox="0.00 0.00 431.00 230.00" xmlns="http://www.w3.org/2000/svg">
+<title>Serializable needs a retry loop: on 40001, wait a short random time and run the whole transaction again from the start</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 212.41)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-212.41 413.35,-212.41 413.35,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M240.35,-194.41C240.35,-194.41 131,-194.41 131,-194.41 125,-194.41 119,-188.41 119,-182.41 119,-182.41 119,-170.41 119,-170.41 119,-164.41 125,-158.41 131,-158.41 131,-158.41 240.35,-158.41 240.35,-158.41 246.35,-158.41 252.35,-164.41 252.35,-170.41 252.35,-170.41 252.35,-182.41 252.35,-182.41 252.35,-188.41 246.35,-194.41 240.35,-194.41"/>
+<text xml:space="preserve" text-anchor="middle" x="185.68" y="-170.81" font-family="Helvetica,Arial,sans-serif" font-size="13.00">run the transaction</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M61.35,-120.87C61.35,-120.87 12,-120.87 12,-120.87 6,-120.87 0,-114.87 0,-108.87 0,-108.87 0,-96.87 0,-96.87 0,-90.87 6,-84.87 12,-84.87 12,-84.87 61.35,-84.87 61.35,-84.87 67.35,-84.87 73.35,-90.87 73.35,-96.87 73.35,-96.87 73.35,-108.87 73.35,-108.87 73.35,-114.87 67.35,-120.87 61.35,-120.87"/>
+<text xml:space="preserve" text-anchor="middle" x="36.67" y="-97.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">COMMIT</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M149.23,-157.91C128.84,-148.12 103.26,-135.84 81.64,-125.46"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="83.05,-123.03 74.63,-122.09 80.63,-128.08 83.05,-123.03"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M260.6,-121.41C260.6,-121.41 110.75,-121.41 110.75,-121.41 104.75,-121.41 98.75,-115.41 98.75,-109.41 98.75,-109.41 98.75,-96.33 98.75,-96.33 98.75,-90.33 104.75,-84.33 110.75,-84.33 110.75,-84.33 260.6,-84.33 260.6,-84.33 266.6,-84.33 272.6,-90.33 272.6,-96.33 272.6,-96.33 272.6,-109.41 272.6,-109.41 272.6,-115.41 266.6,-121.41 260.6,-121.41"/>
+<text xml:space="preserve" text-anchor="middle" x="185.68" y="-104.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">error 40001</text>
+<text xml:space="preserve" text-anchor="middle" x="185.68" y="-90.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">could not serialize access</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M185.68,-158.09C185.68,-150.07 185.68,-140.35 185.68,-131.37"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="188.48,-131.54 185.68,-123.54 182.88,-131.54 188.48,-131.54"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M383.35,-37.08C383.35,-37.08 262,-37.08 262,-37.08 256,-37.08 250,-31.08 250,-25.08 250,-25.08 250,-12 250,-12 250,-6 256,0 262,0 262,0 383.35,0 383.35,0 389.35,0 395.35,-6 395.35,-12 395.35,-12 395.35,-25.08 395.35,-25.08 395.35,-31.08 389.35,-37.08 383.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="322.68" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">wait a little, randomly</text>
+<text xml:space="preserve" text-anchor="middle" x="322.68" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(longer each time)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M203.64,-83.9C213.71,-74.49 226.85,-63.26 239.93,-55.08 247.78,-50.17 256.43,-45.63 265.09,-41.55"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="266.22,-44.11 272.35,-38.25 263.9,-39.01 266.22,-44.11"/>
+<text xml:space="preserve" text-anchor="middle" x="271.8" y="-55.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">from the start</text>
+</g>
+<g id="node5" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M212.73,-37.08C212.73,-37.08 90.62,-37.08 90.62,-37.08 84.62,-37.08 78.63,-31.08 78.63,-25.08 78.63,-25.08 78.63,-12 78.63,-12 78.63,-6 84.63,0 90.63,0 90.63,0 212.73,0 212.73,0 218.73,0 224.73,-6 224.73,-12 224.73,-12 224.73,-25.08 224.73,-25.08 224.73,-31.08 218.73,-37.08 212.73,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="151.68" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">other error, or 5 tries:</text>
+<text xml:space="preserve" text-anchor="middle" x="151.68" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">report it</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M178.3,-84.01C173.74,-72.97 167.81,-58.6 162.7,-46.23"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="165.37,-45.38 159.73,-39.05 160.2,-47.52 165.37,-45.38"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M319.98,-37.35C315.84,-59.38 306.03,-96.96 284.68,-121.41 272.94,-134.85 257.02,-145.56 241.38,-153.78"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="240.49,-151.09 234.6,-157.18 243,-156.1 240.49,-151.09"/>
+<text xml:space="preserve" text-anchor="middle" x="338.16" y="-98.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">from the start</text>
+</g>
+</g>
+</svg>

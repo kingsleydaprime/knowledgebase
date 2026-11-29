@@ -603,13 +603,13 @@ By Sunday: what must be true before the week closes
 
 # Week 19 — Backend: cross-cutting concerns
 
-**Read:** [[backend/15-testing-and-hardening/01-backend-best-practices/index|best practices]] · [[backend/15-testing-and-hardening/02-testing-a-backend|testing a backend]] · [[backend/05-database-internals/01-databases-in-the-backend|persistence]]
+**Read:** [[backend/15-testing-and-hardening/01-backend-best-practices/index|best practices]] · [[backend/15-testing-and-hardening/02-testing-a-backend|testing a backend]] · [[backend/05-database-internals/12-the-connection-pool/index|the connection pool]] · [[backend/05-database-internals/13-migrations-on-a-live-table/index|migrations]]
 
 **Topics**
 - **19.1** Validation, error handling, error contracts → [[backend/15-testing-and-hardening/01-backend-best-practices/index|practices]]
 - **19.2** Rate limiting → [[backend/15-testing-and-hardening/01-backend-best-practices/index|practices]]
 - **19.3** Structured logging and configuration → [[backend/15-testing-and-hardening/01-backend-best-practices/index|practices]]
-- **19.4** Databases in the backend; pooling, migrations → [[backend/05-database-internals/01-databases-in-the-backend|persistence]]
+- **19.4** Databases in the backend; pooling, migrations → [[backend/05-database-internals/12-the-connection-pool/index|the connection pool]] · [[backend/05-database-internals/13-migrations-on-a-live-table/index|migrations]]
 - **19.5** Background jobs and queues → [[architecture/02-building-blocks/04-messaging-and-async/index|messaging & async]]
 - **19.6** Idempotency → [[concepts/interview/01-apis-auth-and-practices|APIs, auth & practices]]
 - **19.7** Caching layers → [[architecture/02-building-blocks/02-caching/index|caching]]

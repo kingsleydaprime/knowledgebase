@@ -122,7 +122,7 @@ const userLoader = new DataLoader(async (ids) => {
 
 `DataLoader` batches every load asked for in one tick of the event loop into a single query, and caches results per request.
 
-**Revise:** [[backend/05-database-internals/01-databases-in-the-backend|Databases in the backend]].
+**Revise:** [[backend/05-database-internals/11-orms-and-n-plus-1/index|ORMs and N+1]].
 
 </details>
 

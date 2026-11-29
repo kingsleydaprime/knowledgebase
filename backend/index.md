@@ -76,7 +76,19 @@ How a request physically travels, built by hand in a small `wire/` folder. See t
 
 ### 05. Database Internals
 
-- [[backend/05-database-internals/01-databases-in-the-backend|Databases in the Backend]]: using a database from your code: keeping changes all-or-nothing, handling two users editing at once, connection limits, and the most common performance mistake.
+- [[backend/05-database-internals/01-indexes-1/index|01 — Indexes 1: Finding One Order Without Reading Them All]]: How an index lets the database read 7 pages instead of all 1,149, and the B-tree inside it.
+- [[backend/05-database-internals/02-indexes-2/index|02 — Indexes 2: Choosing Indexes for the Queries You Actually Run]]: Indexes that match a query's filter and sort, when an index can't be used, and what each index costs writes.
+- [[backend/05-database-internals/03-btrees-and-lsm-trees-1/index|03 — B-Trees and LSM Trees 1: How a B-Tree Takes Writes]]: Changing pages in place, page splits, and why random ids make writes and indexes worse.
+- [[backend/05-database-internals/04-btrees-and-lsm-trees-2/index|04 — B-Trees and LSM Trees 2: Writing Everything Down, Tidying Up Later]]: A small LSM tree built by hand, and choosing between the two designs.
+- [[backend/05-database-internals/05-query-plans-1/index|05 — Query Plans 1: Reading EXPLAIN, Step by Step]]: The database's recipe for a query, read from the bottom up, and where its costs come from.
+- [[backend/05-database-internals/06-query-plans-2/index|06 — Query Plans 2: EXPLAIN ANALYZE and a Plan That Went Wrong]]: Guesses against what really happened, and a plan ruined by out-of-date statistics.
+- [[backend/05-database-internals/07-transactions-1/index|07 — Transactions 1: All or Nothing]]: Keeping an order's writes together, and the connection-pool mistake that quietly breaks transactions.
+- [[backend/05-database-internals/08-transactions-2/index|08 — Transactions 2: Two Requests, One Row]]: Two customers buying the last plate, and three ways to stop both getting it.
+- [[backend/05-database-internals/09-isolation-levels-1/index|09 — Isolation Levels 1: What Each Transaction Is Allowed to See]]: Read Committed against Repeatable Read on an end-of-day report.
+- [[backend/05-database-internals/10-isolation-levels-2/index|10 — Isolation Levels 2: Write Skew, Serializable and Retrying]]: Two cooks going home at once, Serializable refusing one, and the retry loop it needs.
+- [[backend/05-database-internals/11-orms-and-n-plus-1/index|11 — ORMs and N+1: Counting the Queries You Really Send]]: One page sending 501 queries, and cutting it to 2 or 1.
+- [[backend/05-database-internals/12-the-connection-pool/index|12 — The Connection Pool: Sizing It, Waiting for It, Leaking It]]: Requests waiting for a connection, a leak that empties the pool, and choosing its size.
+- [[backend/05-database-internals/13-migrations-on-a-live-table/index|13 — Migrations on a Live Table: Changing the Schema While Orders Keep Coming]]: The lock queue, lock timeouts, building indexes concurrently, and expand, migrate, contract.
 
 ### 07. Auth
 

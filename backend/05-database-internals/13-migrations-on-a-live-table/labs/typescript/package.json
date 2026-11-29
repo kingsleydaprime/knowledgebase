@@ -1,0 +1,8 @@
+{
+  "name": "backend-13-migrations-on-a-live-table-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

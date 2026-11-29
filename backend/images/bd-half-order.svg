@@ -1,0 +1,84 @@
+<svg role="img" width="450pt" height="423pt"
+ viewBox="0.00 0.00 450.00 423.00" xmlns="http://www.w3.org/2000/svg">
+<title>Placing an order whose payment fails: without a transaction the first two writes stay; in one transaction all three are undone</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 404.65)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-404.65 432,-404.65 432,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#9ca3af" points="8,-81.08 8,-378.65 212,-378.65 212,-81.08 8,-81.08"/>
+<text xml:space="preserve" text-anchor="middle" x="110" y="-361.35" font-family="Helvetica,sans-Serif" font-size="14.00">no transaction</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#9ca3af" points="220,-8 220,-378.11 406,-378.11 406,-8 220,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="313" y="-360.81" font-family="Helvetica,sans-Serif" font-size="14.00">one transaction</text>
+</g>
+<g id="node1" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M192.43,-345.4C192.43,-345.4 27.57,-345.4 27.57,-345.4 21.57,-345.4 15.58,-339.4 15.58,-333.4 15.58,-333.4 15.58,-320.32 15.58,-320.32 15.58,-314.32 21.58,-308.32 27.58,-308.32 27.58,-308.32 192.43,-308.32 192.43,-308.32 198.43,-308.32 204.43,-314.32 204.43,-320.32 204.43,-320.32 204.43,-333.4 204.43,-333.4 204.43,-339.4 198.43,-345.4 192.43,-345.4"/>
+<text xml:space="preserve" text-anchor="middle" x="110" y="-328.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UPDATE stock: jollof 10 → 8</text>
+<text xml:space="preserve" text-anchor="middle" x="110" y="-314.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">saved</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M156.43,-272.32C156.43,-272.32 63.58,-272.32 63.58,-272.32 57.58,-272.32 51.58,-266.32 51.58,-260.32 51.58,-260.32 51.58,-247.24 51.58,-247.24 51.58,-241.24 57.58,-235.24 63.58,-235.24 63.58,-235.24 156.43,-235.24 156.43,-235.24 162.43,-235.24 168.43,-241.24 168.43,-247.24 168.43,-247.24 168.43,-260.32 168.43,-260.32 168.43,-266.32 162.43,-272.32 156.43,-272.32"/>
+<text xml:space="preserve" text-anchor="middle" x="110" y="-254.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">INSERT order 1</text>
+<text xml:space="preserve" text-anchor="middle" x="110" y="-241.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">saved</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M110,-307.92C110,-300.15 110,-290.88 110,-282.28"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="112.8,-282.47 110,-274.47 107.2,-282.47 112.8,-282.47"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fde68a" stroke="#1f2933" stroke-width="1.3" d="M189.43,-199.24C189.43,-199.24 30.57,-199.24 30.57,-199.24 24.57,-199.24 18.58,-193.24 18.58,-187.24 18.58,-187.24 18.58,-174.16 18.58,-174.16 18.58,-168.16 24.58,-162.16 30.58,-162.16 30.58,-162.16 189.43,-162.16 189.43,-162.16 195.43,-162.16 201.43,-168.16 201.43,-174.16 201.43,-174.16 201.43,-187.24 201.43,-187.24 201.43,-193.24 195.43,-199.24 189.43,-199.24"/>
+<text xml:space="preserve" text-anchor="middle" x="110" y="-181.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">INSERT payment of 0 kobo</text>
+<text xml:space="preserve" text-anchor="middle" x="110" y="-168.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">fails the check</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M110,-234.84C110,-227.07 110,-217.8 110,-209.2"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="112.8,-209.39 110,-201.39 107.2,-209.39 112.8,-209.39"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M184.93,-126.16C184.93,-126.16 35.07,-126.16 35.07,-126.16 29.07,-126.16 23.08,-120.16 23.08,-114.16 23.08,-114.16 23.08,-101.08 23.08,-101.08 23.08,-95.08 29.08,-89.08 35.08,-89.08 35.08,-89.08 184.93,-89.08 184.93,-89.08 190.93,-89.08 196.93,-95.08 196.93,-101.08 196.93,-101.08 196.93,-114.16 196.93,-114.16 196.93,-120.16 190.93,-126.16 184.93,-126.16"/>
+<text xml:space="preserve" text-anchor="middle" x="110" y="-108.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">left behind: 2 plates gone,</text>
+<text xml:space="preserve" text-anchor="middle" x="110" y="-95.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">an order nobody paid for</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M110,-161.76C110,-153.99 110,-144.72 110,-136.12"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="112.8,-136.31 110,-128.31 107.2,-136.31 112.8,-136.31"/>
+</g>
+<g id="node5" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M332.43,-344.86C332.43,-344.86 293.57,-344.86 293.57,-344.86 287.57,-344.86 281.57,-338.86 281.57,-332.86 281.57,-332.86 281.57,-320.86 281.57,-320.86 281.57,-314.86 287.57,-308.86 293.57,-308.86 293.57,-308.86 332.43,-308.86 332.43,-308.86 338.43,-308.86 344.43,-314.86 344.43,-320.86 344.43,-320.86 344.43,-332.86 344.43,-332.86 344.43,-338.86 338.43,-344.86 332.43,-344.86"/>
+<text xml:space="preserve" text-anchor="middle" x="313" y="-321.26" font-family="Helvetica,Arial,sans-serif" font-size="13.00">BEGIN</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M354.93,-271.78C354.93,-271.78 271.07,-271.78 271.07,-271.78 265.07,-271.78 259.07,-265.78 259.07,-259.78 259.07,-259.78 259.07,-247.78 259.07,-247.78 259.07,-241.78 265.07,-235.78 271.07,-235.78 271.07,-235.78 354.93,-235.78 354.93,-235.78 360.93,-235.78 366.93,-241.78 366.93,-247.78 366.93,-247.78 366.93,-259.78 366.93,-259.78 366.93,-265.78 360.93,-271.78 354.93,-271.78"/>
+<text xml:space="preserve" text-anchor="middle" x="313" y="-248.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UPDATE stock</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M313,-308.29C313,-300.2 313,-290.42 313,-281.45"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="315.8,-281.66 313,-273.66 310.2,-281.66 315.8,-281.66"/>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M353.8,-198.7C353.8,-198.7 272.2,-198.7 272.2,-198.7 266.2,-198.7 260.2,-192.7 260.2,-186.7 260.2,-186.7 260.2,-174.7 260.2,-174.7 260.2,-168.7 266.2,-162.7 272.2,-162.7 272.2,-162.7 353.8,-162.7 353.8,-162.7 359.8,-162.7 365.8,-168.7 365.8,-174.7 365.8,-174.7 365.8,-186.7 365.8,-186.7 365.8,-192.7 359.8,-198.7 353.8,-198.7"/>
+<text xml:space="preserve" text-anchor="middle" x="313" y="-175.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">INSERT order</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M313,-235.21C313,-227.12 313,-217.34 313,-208.37"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="315.8,-208.58 313,-200.58 310.2,-208.58 315.8,-208.58"/>
+</g>
+<g id="node8" class="node">
+<path fill="#fde68a" stroke="#1f2933" stroke-width="1.3" d="M377.05,-125.62C377.05,-125.62 248.95,-125.62 248.95,-125.62 242.95,-125.62 236.95,-119.62 236.95,-113.62 236.95,-113.62 236.95,-101.62 236.95,-101.62 236.95,-95.62 242.95,-89.62 248.95,-89.62 248.95,-89.62 377.05,-89.62 377.05,-89.62 383.05,-89.62 389.05,-95.62 389.05,-101.62 389.05,-101.62 389.05,-113.62 389.05,-113.62 389.05,-119.62 383.05,-125.62 377.05,-125.62"/>
+<text xml:space="preserve" text-anchor="middle" x="313" y="-102.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">INSERT payment fails</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M313,-162.13C313,-154.04 313,-144.26 313,-135.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="315.8,-135.5 313,-127.5 310.2,-135.5 315.8,-135.5"/>
+</g>
+<g id="node9" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M386.43,-53.08C386.43,-53.08 239.57,-53.08 239.57,-53.08 233.57,-53.08 227.57,-47.08 227.57,-41.08 227.57,-41.08 227.57,-28 227.57,-28 227.57,-22 233.57,-16 239.57,-16 239.57,-16 386.43,-16 386.43,-16 392.43,-16 398.43,-22 398.43,-28 398.43,-28 398.43,-41.08 398.43,-41.08 398.43,-47.08 392.43,-53.08 386.43,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="313" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ROLLBACK: jollof still 10,</text>
+<text xml:space="preserve" text-anchor="middle" x="313" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no order, no payment</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M313,-89.05C313,-81.16 313,-71.68 313,-62.89"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="315.8,-62.92 313,-54.92 310.2,-62.92 315.8,-62.92"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/05-database-internals/05-query-plans-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "plan.test.ts"]],
+  "embedded": ["plan.ts", "menu.sql"]
+}

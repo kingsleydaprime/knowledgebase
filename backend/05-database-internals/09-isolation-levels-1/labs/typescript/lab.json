@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/05-database-internals/09-isolation-levels-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "report.test.ts"]],
+  "embedded": ["report.ts"]
+}

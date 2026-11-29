@@ -1,0 +1,53 @@
+<svg role="img" width="1224pt" height="87pt"
+ viewBox="0.00 0.00 1224.00 87.00" xmlns="http://www.w3.org/2000/svg">
+<title>Expand, migrate, contract: change a column in steps so the running code and the schema always agree</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 68.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-68.58 1206,-68.58 1206,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M235.35,-50.58C235.35,-50.58 12,-50.58 12,-50.58 6,-50.58 0,-44.58 0,-38.58 0,-38.58 0,-12 0,-12 0,-6 6,0 12,0 12,0 235.35,0 235.35,0 241.35,0 247.35,-6 247.35,-12 247.35,-12 247.35,-38.58 247.35,-38.58 247.35,-44.58 241.35,-50.58 235.35,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="123.67" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. expand</text>
+<text xml:space="preserve" text-anchor="middle" x="123.67" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ADD COLUMN phone_e164 (nullable)</text>
+<text xml:space="preserve" text-anchor="middle" x="123.67" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">old code ignores it</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M435.45,-50.58C435.45,-50.58 295.35,-50.58 295.35,-50.58 289.35,-50.58 283.35,-44.58 283.35,-38.58 283.35,-38.58 283.35,-12 283.35,-12 283.35,-6 289.35,0 295.35,0 295.35,0 435.45,0 435.45,0 441.45,0 447.45,-6 447.45,-12 447.45,-12 447.45,-38.58 447.45,-38.58 447.45,-44.58 441.45,-50.58 435.45,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="365.4" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. write both</text>
+<text xml:space="preserve" text-anchor="middle" x="365.4" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">deploy code that writes</text>
+<text xml:space="preserve" text-anchor="middle" x="365.4" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">phone and phone_e164</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M247.7,-25.29C256.38,-25.29 265.05,-25.29 273.51,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="273.45,-28.09 281.45,-25.29 273.45,-22.49 273.45,-28.09"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M675.3,-50.58C675.3,-50.58 495.45,-50.58 495.45,-50.58 489.45,-50.58 483.45,-44.58 483.45,-38.58 483.45,-38.58 483.45,-12 483.45,-12 483.45,-6 489.45,0 495.45,0 495.45,0 675.3,0 675.3,0 681.3,0 687.3,-6 687.3,-12 687.3,-12 687.3,-38.58 687.3,-38.58 687.3,-44.58 681.3,-50.58 675.3,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="585.38" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. backfill</text>
+<text xml:space="preserve" text-anchor="middle" x="585.38" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">fill old rows in batches of 1,000</text>
+<text xml:space="preserve" text-anchor="middle" x="585.38" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(101 short transactions)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M447.88,-25.29C456.31,-25.29 464.98,-25.29 473.67,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="473.58,-28.09 481.58,-25.29 473.58,-22.49 473.58,-28.09"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M950.4,-50.58C950.4,-50.58 735.3,-50.58 735.3,-50.58 729.3,-50.58 723.3,-44.58 723.3,-38.58 723.3,-38.58 723.3,-12 723.3,-12 723.3,-6 729.3,0 735.3,0 735.3,0 950.4,0 950.4,0 956.4,0 962.4,-6 962.4,-12 962.4,-12 962.4,-38.58 962.4,-38.58 962.4,-44.58 956.4,-50.58 950.4,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="842.85" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4. read the new one</text>
+<text xml:space="preserve" text-anchor="middle" x="842.85" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">deploy code that reads phone_e164;</text>
+<text xml:space="preserve" text-anchor="middle" x="842.85" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SET NOT NULL</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M687.71,-25.29C696.2,-25.29 704.86,-25.29 713.52,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="713.39,-28.09 721.39,-25.29 713.39,-22.49 713.39,-28.09"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1176,-50.58C1176,-50.58 1010.4,-50.58 1010.4,-50.58 1004.4,-50.58 998.4,-44.58 998.4,-38.58 998.4,-38.58 998.4,-12 998.4,-12 998.4,-6 1004.4,0 1010.4,0 1010.4,0 1176,0 1176,0 1182,0 1188,-6 1188,-12 1188,-12 1188,-38.58 1188,-38.58 1188,-44.58 1182,-50.58 1176,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="1093.2" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5. contract</text>
+<text xml:space="preserve" text-anchor="middle" x="1093.2" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">stop writing phone,</text>
+<text xml:space="preserve" text-anchor="middle" x="1093.2" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">then DROP COLUMN phone</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M962.93,-25.29C971.44,-25.29 979.97,-25.29 988.38,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="988.29,-28.09 996.29,-25.29 988.29,-22.49 988.29,-28.09"/>
+</g>
+</g>
+</svg>

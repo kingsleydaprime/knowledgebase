@@ -10,9 +10,9 @@
 
 <!-- COVERAGE:START -->
 
-**40 of 504 single-language lessons have a companion.**
+**40 of 542 single-language lessons have a companion.**
 
-By area: backend 135 · dsa 67 · frontend 37 · machine-learning 36 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · computer-graphics 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · game-development 2 · programming-language-theory 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1 · research 1
+By area: backend 167 · dsa 67 · machine-learning 39 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · game-development 2 · programming-language-theory 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1 · research 1
 
 | Priority | Lesson | Written in | Companion |
 |---|---|---|---|
@@ -77,8 +77,40 @@ By area: backend 135 · dsa 67 · frontend 37 · machine-learning 36 · mathemat
 | other | [[artificial-intelligence/03-heuristic-search/05-a-star-search-2\|artificial-intelligence/03-heuristic-search/05-a-star-search-2]] | Python | — |
 | other | [[artificial-intelligence/04-adversarial-search/03-minimax-2\|artificial-intelligence/04-adversarial-search/03-minimax-2]] | Python | — |
 | other | [[backend/01-foundations/02-http-servers\|backend/01-foundations/02-http-servers]] | TS/JS | — |
+| other | [[backend/02-networking-and-protocols/01-tcp-ip-1/index\|backend/02-networking-and-protocols/01-tcp-ip-1/index]] | TS/JS | — |
+| other | [[backend/02-networking-and-protocols/02-tcp-ip-2/index\|backend/02-networking-and-protocols/02-tcp-ip-2/index]] | TS/JS | — |
+| other | [[backend/02-networking-and-protocols/03-http-internals-1/index\|backend/02-networking-and-protocols/03-http-internals-1/index]] | TS/JS | — |
+| other | [[backend/02-networking-and-protocols/04-http-internals-2/index\|backend/02-networking-and-protocols/04-http-internals-2/index]] | TS/JS | — |
+| other | [[backend/02-networking-and-protocols/06-tls-2/index\|backend/02-networking-and-protocols/06-tls-2/index]] | TS/JS | — |
+| other | [[backend/02-networking-and-protocols/08-rest-graphql-and-grpc-1/index\|backend/02-networking-and-protocols/08-rest-graphql-and-grpc-1/index]] | TS/JS | — |
+| other | [[backend/02-networking-and-protocols/09-rest-graphql-and-grpc-2/index\|backend/02-networking-and-protocols/09-rest-graphql-and-grpc-2/index]] | TS/JS | — |
+| other | [[backend/02-networking-and-protocols/10-real-time-1/index\|backend/02-networking-and-protocols/10-real-time-1/index]] | TS/JS | — |
+| other | [[backend/02-networking-and-protocols/11-real-time-2/index\|backend/02-networking-and-protocols/11-real-time-2/index]] | TS/JS | — |
+| other | [[backend/02-networking-and-protocols/12-real-time-3/index\|backend/02-networking-and-protocols/12-real-time-3/index]] | TS/JS | — |
+| other | [[backend/02-networking-and-protocols/13-real-time-4/index\|backend/02-networking-and-protocols/13-real-time-4/index]] | TS/JS | — |
+| other | [[backend/02-networking-and-protocols/14-real-time-5/index\|backend/02-networking-and-protocols/14-real-time-5/index]] | TS/JS | — |
 | other | [[backend/03-api-engineering/01-rest-resources-1/index\|backend/03-api-engineering/01-rest-resources-1/index]] | TS/JS | — |
-| other | [[backend/05-database-internals/01-databases-in-the-backend\|backend/05-database-internals/01-databases-in-the-backend]] | TS/JS | — |
+| other | [[backend/03-api-engineering/02-rest-resources-2/index\|backend/03-api-engineering/02-rest-resources-2/index]] | TS/JS | — |
+| other | [[backend/03-api-engineering/03-versioning/index\|backend/03-api-engineering/03-versioning/index]] | TS/JS | — |
+| other | [[backend/03-api-engineering/04-pagination-1/index\|backend/03-api-engineering/04-pagination-1/index]] | TS/JS | — |
+| other | [[backend/03-api-engineering/05-pagination-2/index\|backend/03-api-engineering/05-pagination-2/index]] | TS/JS | — |
+| other | [[backend/03-api-engineering/06-rate-limiting-1/index\|backend/03-api-engineering/06-rate-limiting-1/index]] | TS/JS | — |
+| other | [[backend/03-api-engineering/07-rate-limiting-2/index\|backend/03-api-engineering/07-rate-limiting-2/index]] | TS/JS | — |
+| other | [[backend/03-api-engineering/08-idempotency-and-retries-1/index\|backend/03-api-engineering/08-idempotency-and-retries-1/index]] | TS/JS | — |
+| other | [[backend/03-api-engineering/09-idempotency-and-retries-2/index\|backend/03-api-engineering/09-idempotency-and-retries-2/index]] | TS/JS | — |
+| other | [[backend/05-database-internals/01-indexes-1/index\|backend/05-database-internals/01-indexes-1/index]] | TS/JS | — |
+| other | [[backend/05-database-internals/02-indexes-2/index\|backend/05-database-internals/02-indexes-2/index]] | TS/JS | — |
+| other | [[backend/05-database-internals/03-btrees-and-lsm-trees-1/index\|backend/05-database-internals/03-btrees-and-lsm-trees-1/index]] | TS/JS | — |
+| other | [[backend/05-database-internals/04-btrees-and-lsm-trees-2/index\|backend/05-database-internals/04-btrees-and-lsm-trees-2/index]] | TS/JS | — |
+| other | [[backend/05-database-internals/05-query-plans-1/index\|backend/05-database-internals/05-query-plans-1/index]] | TS/JS | — |
+| other | [[backend/05-database-internals/06-query-plans-2/index\|backend/05-database-internals/06-query-plans-2/index]] | TS/JS | — |
+| other | [[backend/05-database-internals/07-transactions-1/index\|backend/05-database-internals/07-transactions-1/index]] | TS/JS | — |
+| other | [[backend/05-database-internals/08-transactions-2/index\|backend/05-database-internals/08-transactions-2/index]] | TS/JS | — |
+| other | [[backend/05-database-internals/09-isolation-levels-1/index\|backend/05-database-internals/09-isolation-levels-1/index]] | TS/JS | — |
+| other | [[backend/05-database-internals/10-isolation-levels-2/index\|backend/05-database-internals/10-isolation-levels-2/index]] | TS/JS | — |
+| other | [[backend/05-database-internals/11-orms-and-n-plus-1/index\|backend/05-database-internals/11-orms-and-n-plus-1/index]] | TS/JS | — |
+| other | [[backend/05-database-internals/12-the-connection-pool/index\|backend/05-database-internals/12-the-connection-pool/index]] | TS/JS | — |
+| other | [[backend/05-database-internals/13-migrations-on-a-live-table/index\|backend/05-database-internals/13-migrations-on-a-live-table/index]] | TS/JS | — |
 | other | [[backend/08-cross-cutting/01-validation-and-dtos\|backend/08-cross-cutting/01-validation-and-dtos]] | TS/JS | — |
 | other | [[backend/08-cross-cutting/02-configuration-and-secrets\|backend/08-cross-cutting/02-configuration-and-secrets]] | TS/JS | — |
 | other | [[backend/15-testing-and-hardening/03-load-and-performance-testing\|backend/15-testing-and-hardening/03-load-and-performance-testing]] | TS/JS | — |
@@ -233,6 +265,9 @@ By area: backend 135 · dsa 67 · frontend 37 · machine-learning 36 · mathemat
 | other | [[computer-graphics/09-circles-and-polygon-filling\|computer-graphics/09-circles-and-polygon-filling]] | Python | — |
 | other | [[computer-graphics/10-clipping\|computer-graphics/10-clipping]] | Python | — |
 | other | [[computer-graphics/18-curves-4\|computer-graphics/18-curves-4]] | Python | — |
+| other | [[computer-graphics/mock-exam-1\|computer-graphics/mock-exam-1]] | Python | — |
+| other | [[computer-graphics/mock-exam-2\|computer-graphics/mock-exam-2]] | Python | — |
+| other | [[computer-graphics/mock-exam-3\|computer-graphics/mock-exam-3]] | Python | — |
 | other | [[concepts/01-best-practices/08-data-migrations\|concepts/01-best-practices/08-data-migrations]] | TS/JS | — |
 | other | [[control-theory/18-pid-control-2\|control-theory/18-pid-control-2]] | Python | — |
 | other | [[cybersecurity/01-fundamentals/04-security-principles\|cybersecurity/01-fundamentals/04-security-principles]] | Python | — |
@@ -407,17 +442,14 @@ By area: backend 135 · dsa 67 · frontend 37 · machine-learning 36 · mathemat
 | other | [[how-computers-work/08-capstone/06-build-the-language\|how-computers-work/08-capstone/06-build-the-language]] | Python | — |
 | other | [[how-computers-work/08-capstone/07-final-integration\|how-computers-work/08-capstone/07-final-integration]] | Python | — |
 | other | [[information-theory/04-cross-entropy-and-kl-divergence\|information-theory/04-cross-entropy-and-kl-divergence]] | Python | — |
-| other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/01-vectors\|machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/01-vectors]] | Python | — |
-| other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/02-matrices\|machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/02-matrices]] | Python | — |
-| other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product\|machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product]] | Python | — |
-| other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/04-matrix-multiplication\|machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/04-matrix-multiplication]] | Python | — |
-| other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/02-gradients\|machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/02-gradients]] | Python | — |
-| other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization\|machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization]] | Python | — |
+| other | [[machine-learning/01-foundations-of-ml/08-setting-up-your-workspace/index\|machine-learning/01-foundations-of-ml/08-setting-up-your-workspace/index]] | Python | — |
+| other | [[machine-learning/01-foundations-of-ml/09-the-ml-toolkit/index\|machine-learning/01-foundations-of-ml/09-the-ml-toolkit/index]] | Python | — |
+| other | [[machine-learning/01-foundations-of-ml/10-scikit-learn-1/index\|machine-learning/01-foundations-of-ml/10-scikit-learn-1/index]] | Python | — |
+| other | [[machine-learning/01-foundations-of-ml/11-scikit-learn-2/index\|machine-learning/01-foundations-of-ml/11-scikit-learn-2/index]] | Python | — |
 | other | [[machine-learning/02-python-and-data-tools/01-python-for-data\|machine-learning/02-python-and-data-tools/01-python-for-data]] | Python | — |
 | other | [[machine-learning/02-python-and-data-tools/02-numpy\|machine-learning/02-python-and-data-tools/02-numpy]] | Python | — |
 | other | [[machine-learning/02-python-and-data-tools/03-pandas\|machine-learning/02-python-and-data-tools/03-pandas]] | Python | — |
 | other | [[machine-learning/02-python-and-data-tools/04-visualization-basics\|machine-learning/02-python-and-data-tools/04-visualization-basics]] | Python | — |
-| other | [[machine-learning/01-foundations-of-ml/09-the-ml-toolkit/index\|machine-learning/01-foundations-of-ml/09-the-ml-toolkit/index]] | Python | — |
 | other | [[machine-learning/03-working-with-data/01-missing-data-and-cleaning\|machine-learning/03-working-with-data/01-missing-data-and-cleaning]] | Python | — |
 | other | [[machine-learning/03-working-with-data/02-feature-engineering-and-scaling\|machine-learning/03-working-with-data/02-feature-engineering-and-scaling]] | Python | — |
 | other | [[machine-learning/03-working-with-data/03-train-val-test-splits\|machine-learning/03-working-with-data/03-train-val-test-splits]] | Python | — |
@@ -434,6 +466,12 @@ By area: backend 135 · dsa 67 · frontend 37 · machine-learning 36 · mathemat
 | other | [[machine-learning/06-model-evaluation/03-evaluation-metrics-3\|machine-learning/06-model-evaluation/03-evaluation-metrics-3]] | Python | — |
 | other | [[machine-learning/06-model-evaluation/04-overfitting-and-regularization\|machine-learning/06-model-evaluation/04-overfitting-and-regularization]] | Python | — |
 | other | [[machine-learning/06-model-evaluation/05-validation-and-tuning\|machine-learning/06-model-evaluation/05-validation-and-tuning]] | Python | — |
+| other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/01-vectors\|machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/01-vectors]] | Python | — |
+| other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/02-matrices\|machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/02-matrices]] | Python | — |
+| other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product\|machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product]] | Python | — |
+| other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/04-matrix-multiplication\|machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/04-matrix-multiplication]] | Python | — |
+| other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/02-gradients\|machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/02-gradients]] | Python | — |
+| other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization\|machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization]] | Python | — |
 | other | [[machine-learning/08-deep-learning/02-training-loop-in-pytorch\|machine-learning/08-deep-learning/02-training-loop-in-pytorch]] | Python | — |
 | other | [[machine-learning/09-computer-vision/01-cnns\|machine-learning/09-computer-vision/01-cnns]] | Python | — |
 | other | [[machine-learning/09-computer-vision/02-image-data-and-augmentation\|machine-learning/09-computer-vision/02-image-data-and-augmentation]] | Python | — |

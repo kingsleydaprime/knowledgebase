@@ -1,0 +1,35 @@
+<svg role="img" width="196pt" height="282pt"
+ viewBox="0.00 0.00 196.00 282.00" xmlns="http://www.w3.org/2000/svg">
+<title>A plan is a tree read from the bottom up: the scan feeds the sort, the sort feeds the limit</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 264.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-264.24 177.6,-264.24 177.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M143.85,-246.24C143.85,-246.24 15.75,-246.24 15.75,-246.24 9.75,-246.24 3.75,-240.24 3.75,-234.24 3.75,-234.24 3.75,-207.66 3.75,-207.66 3.75,-201.66 9.75,-195.66 15.75,-195.66 15.75,-195.66 143.85,-195.66 143.85,-195.66 149.85,-195.66 155.85,-201.66 155.85,-207.66 155.85,-207.66 155.85,-234.24 155.85,-234.24 155.85,-240.24 149.85,-246.24 143.85,-246.24"/>
+<text xml:space="preserve" text-anchor="middle" x="79.8" y="-228.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Limit</text>
+<text xml:space="preserve" text-anchor="middle" x="79.8" y="-215.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cost 2404.82, rows 20</text>
+<text xml:space="preserve" text-anchor="middle" x="79.8" y="-201.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">keeps the first 20</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M147.6,-148.41C147.6,-148.41 12,-148.41 12,-148.41 6,-148.41 0,-142.41 0,-136.41 0,-136.41 0,-109.83 0,-109.83 0,-103.83 6,-97.83 12,-97.83 12,-97.83 147.6,-97.83 147.6,-97.83 153.6,-97.83 159.6,-103.83 159.6,-109.83 159.6,-109.83 159.6,-136.41 159.6,-136.41 159.6,-142.41 153.6,-148.41 147.6,-148.41"/>
+<text xml:space="preserve" text-anchor="middle" x="79.8" y="-131.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Sort</text>
+<text xml:space="preserve" text-anchor="middle" x="79.8" y="-117.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cost 2405.32, rows 217</text>
+<text xml:space="preserve" text-anchor="middle" x="79.8" y="-104.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">newest first</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M79.8,-148.8C79.8,-160 79.8,-173.44 79.8,-185.6"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="77,-185.51 79.8,-193.51 82.6,-185.51 77,-185.51"/>
+<text xml:space="preserve" text-anchor="middle" x="87.3" y="-167.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> &#160;2.</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M147.23,-50.58C147.23,-50.58 12.38,-50.58 12.38,-50.58 6.38,-50.58 0.38,-44.58 0.38,-38.58 0.38,-38.58 0.38,-12 0.38,-12 0.38,-6 6.38,0 12.38,0 12.38,0 147.23,0 147.23,0 153.23,0 159.23,-6 159.23,-12 159.23,-12 159.23,-38.58 159.23,-38.58 159.23,-44.58 153.23,-50.58 147.23,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="79.8" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Seq Scan on orders</text>
+<text xml:space="preserve" text-anchor="middle" x="79.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cost 2399, rows 217</text>
+<text xml:space="preserve" text-anchor="middle" x="79.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">keeps status = pending</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M79.8,-50.97C79.8,-62.17 79.8,-75.61 79.8,-87.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="77,-87.68 79.8,-95.68 82.6,-87.68 77,-87.68"/>
+<text xml:space="preserve" text-anchor="middle" x="119.18" y="-69.38" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> &#160;1. rows flow up</text>
+</g>
+</g>
+</svg>

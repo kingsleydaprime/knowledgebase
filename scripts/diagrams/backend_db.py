@@ -14,7 +14,7 @@ from datetime import datetime, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import INK, PIX, FONT, TRUE as TRUE_RED, ACCENT as ACCENT_OK, Svg, save_dot  # noqa: E402
-from backend_networking import FILL, MUTED, ORANGE, K  # noqa: E402
+from backend_networking import FILL, GREY, MUTED, ORANGE, K, arrow, box, defs  # noqa: E402
 
 OUT = os.path.join('backend', 'images')
 
@@ -360,8 +360,300 @@ def compaction():
          ['before (41 runs)', 'after (1 run)'], [LSM_WRITES + 1, LSM_KEYS - 1], ' entries', highlight=1)
 
 
+def sequence(name, title, actors, messages, width=680, note=None):
+    """A message-sequence picture. messages: (from, to, label, colour[, sublabel])."""
+    gap = 62
+    h = 90 + gap * len(messages) + (40 if note else 10)
+    s = Svg(width, h, title)
+    mk = defs(s)
+    xs = [90 + i * (width - 180) / (len(actors) - 1) for i in range(len(actors))]
+    for x, a in zip(xs, actors):
+        box(s, x - 75, 14, 150, 34, FILL['db'] if a == actors[-1] else FILL['svc'], a)
+        s.line(x, 48, x, h - (44 if note else 14), GREY, 1.2, dash='4,4')
+    y = 82
+    for m in messages:
+        a, b, label, color = m[:4]
+        sub = m[4] if len(m) > 4 else None
+        x1, x2 = xs[actors.index(a)], xs[actors.index(b)]
+        arrow(s, mk, x1, y, x2 + (-4 if x2 > x1 else 4), y + 12, color, 1.8)
+        mid = (x1 + x2) / 2
+        s.text(mid, y - 4, label, 12, color=INK, weight='bold')
+        if sub:
+            s.text(mid, y + 28, sub, 11, color=MUTED)
+        y += gap
+    if note:
+        s.text(width / 2, h - 16, note, 12, color=MUTED)
+    s.save(f'bd-{name}.svg', OUT)
+
+
+# ---------------------------------------------------------------- Query Plans 1
+
+SEQ_COST = TABLE_PAGES * 1.0 + ORDERS * 0.01 + ORDERS * 0.0025
+assert SEQ_COST == 2399
+REPORT_SLOW, REPORT_FAST = 2685, 21.6     # total cost of the daily report without and with the created_at index
+assert REPORT_FAST / REPORT_SLOW < 0.01
+
+
+def seq_cost():
+    bars('seq-cost', 'Where the 2,399 of a sequential scan\'s cost comes from',
+         ['1,149 pages × 1', '100,000 rows × 0.01', '100,000 checks × 0.0025', 'total'],
+         [TABLE_PAGES, int(ORDERS * 0.01), int(ORDERS * 0.0025), int(SEQ_COST)], '', highlight=3)
+
+
+def plan_tree():
+    body = '\n'.join([
+        'l [label="Limit\\ncost 2404.82, rows 20\\nkeeps the first 20", fillcolor="#d1fae5"];',
+        's [label="Sort\\ncost 2405.32, rows 217\\nnewest first"];',
+        'q [label="Seq Scan on orders\\ncost 2399, rows 217\\nkeeps status = pending", fillcolor="#fee2e2"];',
+        'q -> s [label="  1. rows flow up"]; s -> l [label="  2."];',
+    ])
+    graph('plan-tree', 'A plan is a tree read from the bottom up: the scan feeds the sort, the sort feeds the limit',
+          body, rankdir='BT')
+
+
+def report_plans():
+    body = '\n'.join([
+        'subgraph cluster_a { label="no index on created_at: cost 2,685"; fontname="Helvetica"; color="#9ca3af";',
+        '  a3 [label="Seq Scan on orders\\nall 100,000, keeps 1 December", fillcolor="#fee2e2"];',
+        '  a2 [label="Nested Loop\\neach menu dish × those orders"];',
+        '  a1 [label="Aggregate\\nplates and kobo per dish"];',
+        '  m1 [label="Index Scan on menu", fillcolor="#f3f4f6"];',
+        '  a3 -> a2; m1 -> a2; a2 -> a1; }',
+        'subgraph cluster_b { label="with an index on created_at: cost 21.6"; fontname="Helvetica"; color="#9ca3af";',
+        '  b3 [label="Index Scan on orders_created_idx\\njust 1 December\'s 288", fillcolor="#d1fae5"];',
+        '  m2 [label="Seq Scan on menu\\n→ Hash", fillcolor="#f3f4f6"];',
+        '  b2 [label="Hash Join"]; b1 [label="Aggregate"];',
+        '  b3 -> b2; m2 -> b2; b2 -> b1; }',
+    ])
+    graph('report-plans', 'The daily report planned two ways: without an index the planner scans every order; with one '
+          'it reads only the day and costs about 1% as much', body, rankdir='BT')
+
+
+# ---------------------------------------------------------------- Query Plans 2
+
+REFUNDED = len(range(3, 99_801, 3))
+assert REFUNDED == 33_266
+PAGES_STALE, PAGES_FRESH = 100_227, 969
+
+
+def stale_plan():
+    body = '\n'.join([
+        'subgraph cluster_a { label="statistics from before the refunds"; fontname="Helvetica"; color="#9ca3af";',
+        f'  a2 [label="Index Scan on orders_status_idx\\nguessed 1 row, got {REFUNDED:,}", fillcolor="#fee2e2"];',
+        f'  a3 [label="Index Scan on payments_pkey\\nrun once per refund: {REFUNDED:,} loops", fillcolor="#fee2e2"];',
+        '  a1 [label="Nested Loop\\n(fine for 1 row)"];',
+        '  a2 -> a1; a3 -> a1; }',
+        'subgraph cluster_b { label="after ANALYZE"; fontname="Helvetica"; color="#9ca3af";',
+        f'  b2 [label="Index Scan on orders_status_idx\\nguessed about 33,000, got {REFUNDED:,}", fillcolor="#d1fae5"];',
+        '  b3 [label="Seq Scan on payments\\nread once", fillcolor="#d1fae5"];',
+        '  b1 [label="Hash Join"];',
+        '  b2 -> b1; b3 -> b1; }',
+    ])
+    graph('stale-plan', 'One wrong guess at the bottom of the plan: expecting 1 refund, the planner picks a nested loop '
+          'that runs 33,266 times; with fresh statistics it picks a hash join', body, rankdir='BT')
+
+
+def stale_pages():
+    bars('stale-pages', 'Pages read by the refunds report, before and after ANALYZE',
+         ['stale statistics', 'after ANALYZE'], [PAGES_STALE, PAGES_FRESH], ' pages', highlight=0)
+
+
+# ---------------------------------------------------------------- Transactions 1
+
+def half_order():
+    body = '\n'.join([
+        'subgraph cluster_a { label="no transaction"; fontname="Helvetica"; color="#9ca3af";',
+        '  a1 [label="UPDATE stock: jollof 10 → 8\\nsaved", fillcolor="#fee2e2"];',
+        '  a2 [label="INSERT order 1\\nsaved", fillcolor="#fee2e2"];',
+        '  a3 [label="INSERT payment of 0 kobo\\nfails the check", fillcolor="#fde68a"];',
+        '  a4 [label="left behind: 2 plates gone,\\nan order nobody paid for", fillcolor="#fee2e2"];',
+        '  a1 -> a2 -> a3 -> a4; }',
+        'subgraph cluster_b { label="one transaction"; fontname="Helvetica"; color="#9ca3af";',
+        '  b0 [label="BEGIN", fillcolor="#f3f4f6"];',
+        '  b1 [label="UPDATE stock"]; b2 [label="INSERT order"];',
+        '  b3 [label="INSERT payment fails", fillcolor="#fde68a"];',
+        '  b4 [label="ROLLBACK: jollof still 10,\\nno order, no payment", fillcolor="#d1fae5"];',
+        '  b0 -> b1 -> b2 -> b3 -> b4; }',
+    ])
+    graph('half-order', 'Placing an order whose payment fails: without a transaction the first two writes stay; in one '
+          'transaction all three are undone', body, rankdir='TB')
+
+
+def pool_begin():
+    sequence('pool-begin', 'pool.query sends each statement on whichever connection is free, so BEGIN and the INSERT '
+             'can land on different connections',
+             ['your code', 'pool', 'connection A', 'connection B'],
+             [('your code', 'pool', 'pool.query("BEGIN")', INK),
+              ('pool', 'connection A', 'BEGIN', INK, 'A is now inside a transaction'),
+              ('your code', 'pool', 'pool.query("INSERT ...")', INK, 'another request has A, so…'),
+              ('pool', 'connection B', 'INSERT', TRUE_RED, 'B is not in a transaction: saved at once'),
+              ('your code', 'pool', 'pool.query("ROLLBACK")', INK),
+              ('pool', 'connection A', 'ROLLBACK', ORANGE, 'undoes nothing: the INSERT was on B')],
+             note='pool.connect() gives you one client to keep for the whole transaction')
+
+
+# ---------------------------------------------------------------- Transactions 2
+
+def lost_update():
+    sequence('lost-update', 'Two requests read 1 plate left, both decide to sell, both write 0: two plates sold from one',
+             ['request A', 'request B', 'database'],
+             [('request A', 'database', 'SELECT portions → 1', INK),
+              ('request B', 'database', 'SELECT portions → 1', INK, 'A hasn\'t written yet'),
+              ('request A', 'database', 'UPDATE portions = 0, COMMIT', ACCENT_OK, 'A sells the plate'),
+              ('request B', 'database', 'UPDATE portions = 0, COMMIT', TRUE_RED, 'B sells it again')],
+             note='the pot says 0, and two customers have paid for the last plate')
+
+
+def three_fixes():
+    body = '\n'.join([
+        'q [label="two requests want the last plate", fillcolor="#f3f4f6"];',
+        'a [label="atomic UPDATE … WHERE portions >= 1\\nB waits for A\'s row lock, re-checks,\\nupdates 0 rows: sold out", fillcolor="#d1fae5"];',
+        'b [label="SELECT … FOR UPDATE\\nB waits at the read until A commits,\\nthen reads 0: sold out", fillcolor="#d1fae5"];',
+        'c [label="version column\\nno waiting: B\'s UPDATE … WHERE version = 1\\nmatches nothing, so B reads again", fillcolor="#d1fae5"];',
+        'q -> a; q -> b; q -> c;',
+    ])
+    graph('three-fixes', 'Three ways to stop the lost update: one atomic statement, a row lock taken at the read, or a '
+          'version check at the write', body, rankdir='TB')
+
+
+# ---------------------------------------------------------------- Isolation Levels 1
+
+PAID, PAY_KOBO, PARTY = 40, 250_000, 5_000_000
+assert PAID * PAY_KOBO == 10_000_000
+assert round(PAID * PAY_KOBO / (PAID + 1)) == 243_902
+
+
+def read_committed():
+    sequence('read-committed', 'Read Committed: the report\'s sum and count each see what was committed when they ran, '
+             'so a payment in between makes the average wrong',
+             ['report', 'till', 'database'],
+             [('report', 'database', 'SELECT sum(kobo) → 10,000,000', INK, '40 payments'),
+              ('till', 'database', 'INSERT ₦50,000 payment, COMMIT', ORANGE),
+              ('report', 'database', 'SELECT count(*) → 41', TRUE_RED, 'now sees the new one')],
+             note='average 10,000,000 ÷ 41 = 243,902: true at neither moment (Repeatable Read sees 40 both times)')
+
+
+def levels_ladder():
+    body = '\n'.join([
+        'rc [label="Read Committed (PostgreSQL\'s default)\\neach statement sees a fresh snapshot\\n'
+        'lets through: a second read seeing new data, lost updates, write skew", fillcolor="#fef3c7"];',
+        'rr [label="Repeatable Read\\none snapshot for the whole transaction\\n'
+        'lets through: write skew; refuses an update to a row changed since (40001)", fillcolor="#dbeafe"];',
+        'se [label="Serializable\\nas if transactions ran one at a time\\nlets through nothing; refuses some with 40001",'
+        ' fillcolor="#d1fae5"];',
+        'rc -> rr -> se [label="  stronger, more refusals to retry"];',
+    ])
+    graph('levels-ladder', 'PostgreSQL\'s three isolation levels and what each still lets through; none ever shows '
+          'uncommitted changes', body, rankdir='TB')
+
+
+# ---------------------------------------------------------------- Isolation Levels 2
+
+def write_skew():
+    sequence('write-skew', 'Write skew: Ada and Bayo each check that someone else is on shift, each sees the other, '
+             'and both go home',
+             ['Ada', 'Bayo', 'database'],
+             [('Ada', 'database', 'others on shift? → 1 (Bayo)', INK),
+              ('Bayo', 'database', 'others on shift? → 1 (Ada)', INK),
+              ('Ada', 'database', 'UPDATE Ada off, COMMIT', ACCENT_OK, 'different rows: no conflict'),
+              ('Bayo', 'database', 'UPDATE Bayo off, COMMIT', TRUE_RED, 'nobody is cooking')],
+             note='Serializable notices that the reads and writes cross, and refuses one with 40001')
+
+
+def retry_flow():
+    body = '\n'.join([
+        'run [label="run the transaction"];',
+        'ok [label="COMMIT", fillcolor="#d1fae5"];',
+        'err [label="error 40001\\ncould not serialize access", fillcolor="#fee2e2"];',
+        'wait [label="wait a little, randomly\\n(longer each time)", fillcolor="#fef3c7"];',
+        'give [label="other error, or 5 tries:\\nreport it", fillcolor="#f3f4f6"];',
+        'run -> ok; run -> err; err -> wait -> run [label="from the start"]; err -> give [style=dashed];',
+    ])
+    graph('retry-flow', 'Serializable needs a retry loop: on 40001, wait a short random time and run the whole '
+          'transaction again from the start', body, rankdir='TB')
+
+
+# ---------------------------------------------------------------- ORMs and N+1
+
+def n_plus_one_queries():
+    bars('n-plus-one', 'Queries to send one page of 500 orders with their customers\' names',
+         ['lazy loading', 'batched (ANY)', 'JOIN'], [501, 2, 1], ' queries', highlight=0)
+
+
+def n_plus_one_time():
+    lazy_ms, join_ms = 860, 8   # the lab: 771–961 ms and 3–8 ms over 3 runs, with 1 ms added per query
+    assert 771 <= lazy_ms <= 961 and 3 <= join_ms <= 8
+    bars('n-plus-one-time', 'Time for the page of 500 when every query costs a 1 ms round trip (about)',
+         ['lazy loading', 'JOIN'], [lazy_ms, join_ms], ' ms', highlight=0)
+
+
+# ---------------------------------------------------------------- The Connection Pool
+
+def pool_waves():
+    s = Svg(680, 300, '20 requests of 100 ms through a pool of 5 connections go in 4 waves; the last 5 wait 300 ms')
+    x0, scale = 110, 1.2
+    for c in range(5):
+        y = 40 + c * 44
+        s.text(x0 - 12, y + 20, f'connection {c + 1}', 12, anchor='end')
+        for w in range(4):
+            fill = ['#d1fae5', '#fef3c7', '#fde68a', '#fecaca'][w]
+            s.rect(x0 + w * 100 * scale, y, 100 * scale - 4, 30, fill, INK, 1)
+            s.text(x0 + w * 100 * scale + 58, y + 20, f'request {w * 5 + c + 1}', 11)
+    for t in range(0, 401, 100):
+        s.text(x0 + t * scale, 270, f'{t} ms', 11, color=MUTED)
+    s.text(340, 292, 'requests 16 to 20 waited 300 ms for a connection before their 100 ms of work', 12, color=MUTED)
+    s.save('bd-pool-waves.svg', OUT)
+
+
+def connections():
+    servers, per, limit = 3, 10, 100
+    assert servers * per == 30
+    body = '\n'.join(
+        [f's{i} [label="app server {i + 1}\\npool max {per}"];' for i in range(servers)] +
+        [f'db [label="PostgreSQL\\n{servers * per} of max_connections {limit}", {K("db")[1:-1]}];'] +
+        [f's{i} -> db [label="{per}"];' for i in range(servers)] +
+        ['note [label="10 servers × pool 10 = 100:\\nthe 101st connection is refused", fillcolor="#fee2e2"];',
+         'db -> note [style=dashed];'])
+    graph('connections', 'Every app server opens its own pool, and the database counts every connection: 3 servers with '
+          'pools of 10 use 30 of its 100', body)
+
+
+# ---------------------------------------------------------------- Migrations on a Live Table
+
+def lock_queue():
+    body = '\n'.join([
+        'r [label="1. a report: BEGIN; SELECT …\\nholds a share lock, still running", fillcolor="#dbeafe"];',
+        'a [label="2. ALTER TABLE orders ADD COLUMN …\\nneeds the table to itself: waits", fillcolor="#fde68a"];',
+        'w [label="3. SELECT dish FROM orders WHERE id = 7\\na 1 ms read: waits behind the ALTER", fillcolor="#fee2e2"];',
+        'w2 [label="4. every later request on orders\\nwaits too: the site stops", fillcolor="#fee2e2"];',
+        'r -> a [label="blocks"]; a -> w [label="blocks"]; w -> w2 [style=dashed];',
+        'fix [label="SET lock_timeout = \'2s\':\\nthe ALTER gives up, 3 and 4 go on,\\ntry the migration again later",'
+        ' fillcolor="#d1fae5"];',
+        'a -> fix [style=dashed, label="with"];',
+    ])
+    graph('lock-queue', 'The lock queue: an ALTER waiting behind a long report blocks every query that arrives after '
+          'it; a lock timeout makes it give up instead', body, rankdir='TB')
+
+
+def expand_contract():
+    body = '\n'.join([
+        'e [label="1. expand\\nADD COLUMN phone_e164 (nullable)\\nold code ignores it", fillcolor="#dbeafe"];',
+        'd [label="2. write both\\ndeploy code that writes\\nphone and phone_e164", fillcolor="#dbeafe"];',
+        'b [label="3. backfill\\nfill old rows in batches of 1,000\\n(101 short transactions)", fillcolor="#fef3c7"];',
+        'r [label="4. read the new one\\ndeploy code that reads phone_e164;\\nSET NOT NULL", fillcolor="#fef3c7"];',
+        'c [label="5. contract\\nstop writing phone,\\nthen DROP COLUMN phone", fillcolor="#d1fae5"];',
+        'e -> d -> b -> r -> c;',
+    ])
+    graph('expand-contract', 'Expand, migrate, contract: change a column in steps so the running code and the schema '
+          'always agree', body)
+
+
 if __name__ == '__main__':
     pages_read(); btree_lookup(); btree_levels()
     kitchen_plans(); composite_order(); leftmost(); function_hides(); wal_bytes()
     in_place_update(); page_split(); key_order(); key_costs()
     lsm_write_path(); lsm_read_path(); tombstone(); compaction()
+    seq_cost(); plan_tree(); report_plans(); stale_plan(); stale_pages()
+    half_order(); pool_begin(); lost_update(); three_fixes(); read_committed(); levels_ladder()
+    write_skew(); retry_flow(); n_plus_one_queries(); n_plus_one_time(); pool_waves(); connections()
+    lock_queue(); expand_contract()

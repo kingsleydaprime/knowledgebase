@@ -1,7 +1,5 @@
 # 05. Database Internals
 
-Where state actually lives, and the correctness problems that appear the moment two requests touch the same row.
-
 **This section is about what the database does with your queries: how it finds rows, how it keeps two requests from corrupting each other, and how the code around it (the ORM, the pool, migrations) helps or hurts.**
 
 ## Lessons
@@ -18,34 +16,33 @@ From here on, Mama Put's orders live in PostgreSQL. Each lesson grows one folder
 3. [[backend/05-database-internals/03-btrees-and-lsm-trees-1/index|03 — B-Trees and LSM Trees 1: How a B-Tree Takes Writes]]: changing pages in place, page splits, and random UUIDv4 ids against UUIDv7 and `bigint`: two-thirds-full leaves and about 460 pages changed by 1,000 inserts, against 13.
 4. [[backend/05-database-internals/04-btrees-and-lsm-trees-2/index|04 — B-Trees and LSM Trees 2: Writing Everything Down, Tidying Up Later]]: a small LSM tree built by hand: memtable, sorted runs, reads that check 40 files, tombstones, compaction, and choosing between the two designs.
 
-### Still to write (planned 2026-11-29)
+### Query plans
 
-5. Query Plans 1: reading `EXPLAIN`, step by step.
-6. Query Plans 2: `EXPLAIN ANALYZE` on a slow endpoint, estimates against actual rows, and stale statistics.
-7. Transactions 1: all or nothing, one client from the pool per transaction, and where the boundary goes.
-8. Transactions 2: two requests, one row: the lost update, an atomic `UPDATE`, `SELECT … FOR UPDATE`, and a version column.
-9. Isolation Levels 1: what Read Committed and Repeatable Read each let through.
-10. Isolation Levels 2: write skew, Serializable, and retrying serialization failures.
-11. ORMs and N+1: counting the queries an ORM really sends.
-12. The Connection Pool: sizing it, waiting for it, and leaking it.
-13. Migrations on a Live Table: expand, migrate, contract; `CREATE INDEX CONCURRENTLY`; lock timeouts.
+5. [[backend/05-database-internals/05-query-plans-1/index|05 — Query Plans 1: Reading EXPLAIN, Step by Step]]: the database's recipe for a query, read from the bottom up, and where its costs come from.
+6. [[backend/05-database-internals/06-query-plans-2/index|06 — Query Plans 2: EXPLAIN ANALYZE and a Plan That Went Wrong]]: guesses against what really happened, and a plan ruined by out-of-date statistics.
 
-The old lesson stays until lessons 07, 11 and 13 replace its parts:
+### Transactions
 
-- [[backend/05-database-internals/01-databases-in-the-backend|Databases in the Backend]]: ORMs, migrations, transactions and indexing in one page, from the application's side.
+7. [[backend/05-database-internals/07-transactions-1/index|07 — Transactions 1: All or Nothing]]: keeping an order's writes together, and the connection-pool mistake that quietly breaks transactions.
+8. [[backend/05-database-internals/08-transactions-2/index|08 — Transactions 2: Two Requests, One Row]]: two customers buying the last plate, and three ways to stop both getting it.
+
+### Isolation levels
+
+9. [[backend/05-database-internals/09-isolation-levels-1/index|09 — Isolation Levels 1: What Each Transaction Is Allowed to See]]: Read Committed against Repeatable Read on an end-of-day report.
+10. [[backend/05-database-internals/10-isolation-levels-2/index|10 — Isolation Levels 2: Write Skew, Serializable and Retrying]]: two cooks going home at once, Serializable refusing one, and the retry loop it needs.
+
+### The code around the database
+
+11. [[backend/05-database-internals/11-orms-and-n-plus-1/index|11 — ORMs and N+1: Counting the Queries You Really Send]]: one page sending 501 queries, and cutting it to 2 or 1.
+12. [[backend/05-database-internals/12-the-connection-pool/index|12 — The Connection Pool: Sizing It, Waiting for It, Leaking It]]: requests waiting for a connection, a leak that empties the pool, and choosing its size.
+13. [[backend/05-database-internals/13-migrations-on-a-live-table/index|13 — Migrations on a Live Table: Changing the Schema While Orders Keep Coming]]: the lock queue, lock timeouts, building indexes concurrently, and expand, migrate, contract.
 
 ## Go deeper elsewhere
-This section is deliberately thin because the depth already exists:
-- [[databases/database-design-reference|Database design]] · [[databases/sql-reference|SQL]] · [[databases/nosql-reference|NoSQL]] · [[databases/mysql-reference|MySQL]] — the reference layer
-- [[databases/interview/01-sql-modelling-and-internals|Databases interview]] — **the sharpest material**: index internals, isolation levels and write skew, `EXPLAIN`, connection pool sizing, and safely migrating a 500M-row table
-- [[architecture/04-distributed-systems/10-distributed-transactions|Distributed transactions]] — isolation and MVCC in depth
 
-## The backend-specific parts
-- **Transaction boundaries belong in the service layer**, not the repository — the service knows what must succeed together. → [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|layers]]
-- **Concurrent writes are a correctness problem**: optimistic locking (`@Version`), pessimistic (`SELECT … FOR UPDATE`), or an atomic conditional `UPDATE … WHERE qty > 0`. Know which your isolation level requires.
-- **The connection pool is usually your real concurrency limit** — and smaller is often faster. Time spent waiting for a connection is invisible unless you instrument it.
-- **N+1 queries** are the most common performance regression, and they exhaust the pool, which makes them a *service-wide* incident. → [[backend/interview/01-production-debugging|production debugging]]
-- **Migrations must be backwards-compatible** with the currently-running code — expand, migrate, contract.
+The [[databases/index|Databases]] subject has the depth behind each lesson here; every lesson links the part it builds on. Also:
+
+- [[databases/interview/01-sql-modelling-and-internals|Databases interview]]: index internals, isolation levels and write skew, `EXPLAIN`, pool sizing, and migrating a 500-million-row table, as interview answers.
+- [[architecture/04-distributed-systems/10-distributed-transactions|Distributed transactions]]: when one transaction spans more than one database.
 
 ## Related
 - [[backend/index|Backend course]]

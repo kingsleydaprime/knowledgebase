@@ -1,0 +1,41 @@
+<svg role="img" width="880pt" height="159pt"
+ viewBox="0.00 0.00 880.00 159.00" xmlns="http://www.w3.org/2000/svg">
+<title>Three ways to stop the lost update: one atomic statement, a row lock taken at the read, or a version check at the write</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 140.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-140.58 861.6,-140.58 861.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M496.85,-122.58C496.85,-122.58 312.5,-122.58 312.5,-122.58 306.5,-122.58 300.5,-116.58 300.5,-110.58 300.5,-110.58 300.5,-98.58 300.5,-98.58 300.5,-92.58 306.5,-86.58 312.5,-86.58 312.5,-86.58 496.85,-86.58 496.85,-86.58 502.85,-86.58 508.85,-92.58 508.85,-98.58 508.85,-98.58 508.85,-110.58 508.85,-110.58 508.85,-116.58 502.85,-122.58 496.85,-122.58"/>
+<text xml:space="preserve" text-anchor="middle" x="404.68" y="-98.98" font-family="Helvetica,Arial,sans-serif" font-size="13.00">two requests want the last plate</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M253.35,-50.58C253.35,-50.58 12,-50.58 12,-50.58 6,-50.58 0,-44.58 0,-38.58 0,-38.58 0,-12 0,-12 0,-6 6,0 12,0 12,0 253.35,0 253.35,0 259.35,0 265.35,-6 265.35,-12 265.35,-12 265.35,-38.58 265.35,-38.58 265.35,-44.58 259.35,-50.58 253.35,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="132.68" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">atomic UPDATE … WHERE portions &gt;= 1</text>
+<text xml:space="preserve" text-anchor="middle" x="132.68" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">B waits for A&#39;s row lock, re&#45;checks,</text>
+<text xml:space="preserve" text-anchor="middle" x="132.68" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">updates 0 rows: sold out</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M342.61,-85.94C309.08,-76.42 266.94,-64.44 229.22,-53.72"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="230.16,-51.08 221.7,-51.59 228.63,-56.47 230.16,-51.08"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M506.98,-50.58C506.98,-50.58 302.38,-50.58 302.38,-50.58 296.38,-50.58 290.38,-44.58 290.38,-38.58 290.38,-38.58 290.38,-12 290.38,-12 290.38,-6 296.38,0 302.38,0 302.38,0 506.98,0 506.98,0 512.98,0 518.98,-6 518.98,-12 518.98,-12 518.98,-38.58 518.98,-38.58 518.98,-44.58 512.98,-50.58 506.98,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="404.68" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SELECT … FOR UPDATE</text>
+<text xml:space="preserve" text-anchor="middle" x="404.68" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">B waits at the read until A commits,</text>
+<text xml:space="preserve" text-anchor="middle" x="404.68" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">then reads 0: sold out</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M404.68,-86.04C404.68,-78.45 404.68,-69.3 404.68,-60.46"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="407.48,-60.6 404.68,-52.6 401.88,-60.6 407.48,-60.6"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M831.6,-50.58C831.6,-50.58 555.75,-50.58 555.75,-50.58 549.75,-50.58 543.75,-44.58 543.75,-38.58 543.75,-38.58 543.75,-12 543.75,-12 543.75,-6 549.75,0 555.75,0 555.75,0 831.6,0 831.6,0 837.6,0 843.6,-6 843.6,-12 843.6,-12 843.6,-38.58 843.6,-38.58 843.6,-44.58 837.6,-50.58 831.6,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="693.67" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">version column</text>
+<text xml:space="preserve" text-anchor="middle" x="693.67" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no waiting: B&#39;s UPDATE … WHERE version = 1</text>
+<text xml:space="preserve" text-anchor="middle" x="693.67" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">matches nothing, so B reads again</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M470.62,-85.94C506.39,-76.38 551.4,-64.34 591.6,-53.59"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="592.17,-56.34 599.17,-51.56 590.72,-50.93 592.17,-56.34"/>
+</g>
+</g>
+</svg>
