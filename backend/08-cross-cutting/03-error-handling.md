@@ -48,7 +48,7 @@ handler throws  →  central handler  →  map to status + body  →  log with c
 | Conflict — version mismatch, duplicate | **409** |
 | Payload too large | 413 |
 | Unprocessable — syntactically fine, semantically wrong | 422 |
-| Rate limited | **429** → [[backend/03-api-engineering/04-rate-limiting\|note 04]] |
+| Rate limited | **429** → [[backend/03-api-engineering/06-rate-limiting-1/index\|note 04]] |
 | Unhandled | **500** |
 | Dependency failed | **502 / 503 / 504** |
 
@@ -97,7 +97,7 @@ Logs:    the exception, the stack trace, the inputs, the user, the trace ID
 
 **Don't let a dependency's error shape leak through.** Translate it. A client should never see a Stripe error object from your API.
 
-**And bound the failure.** A slow dependency exhausts your connection pool and takes the whole service down — which is why timeouts and circuit breakers belong here → [[backend/03-api-engineering/05-idempotency-and-retries|note 05]] · [[architecture/04-distributed-systems/index|distributed systems]].
+**And bound the failure.** A slow dependency exhausts your connection pool and takes the whole service down — which is why timeouts and circuit breakers belong here → [[backend/03-api-engineering/08-idempotency-and-retries-1/index|note 05]] · [[architecture/04-distributed-systems/index|distributed systems]].
 
 ## Stable error codes
 <!-- bite: b3bc53c5-26d8-40bb-87bc-c874ecb4a668 -->
@@ -113,7 +113,7 @@ Clients branch on `code`. **`detail` is for humans and may be reworded or locali
 ## Related
 <!-- bite: f85c7882-033a-42b5-b00a-3bd227eef1b0 -->
 - [[backend/08-cross-cutting/01-validation-and-dtos|validation]] — where 400s come from
-- [[backend/03-api-engineering/04-rate-limiting|rate limiting]] — where 429s come from
+- [[backend/03-api-engineering/06-rate-limiting-1/index|rate limiting]] — where 429s come from
 - [[backend/03-api-engineering/index|API design]] · [[devops/07-observability/index|observability]]
 
 ## About this lesson

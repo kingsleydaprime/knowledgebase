@@ -201,7 +201,7 @@ Small scripts, one class of damage each. The template that keeps them safe:
 ## Related
 <!-- bite: 6f546a61-4555-42a8-bb8d-f8951fe6ab9e -->
 - munakalati — the worked example
-- [[backend/03-api-engineering/05-idempotency-and-retries|idempotency and retries]] · [[architecture/03-architectural-patterns/02-resilience-patterns/index|resilience patterns]]
+- [[backend/03-api-engineering/08-idempotency-and-retries-1/index|idempotency and retries]] · [[architecture/03-architectural-patterns/02-resilience-patterns/index|resilience patterns]]
 - [[architecture/03-architectural-patterns/03-data-and-integration-patterns|data and integration patterns]]
 - [[frontend/03-state-and-data/03-content-modeling-and-headless-cms|content modelling]] — designing the target
 - [[devops/01-linux/12-bash-scripting|bash scripting]] — the flag conventions

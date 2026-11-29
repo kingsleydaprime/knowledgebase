@@ -57,7 +57,7 @@ app.Use(async (ctx, next) => { var sw = Stopwatch.StartNew(); await next(ctx); l
 
 ---
 
-## 2. Rate limiting → [[backend/03-api-engineering/04-rate-limiting|the concepts]]
+## 2. Rate limiting → [[backend/03-api-engineering/06-rate-limiting-1/index|the concepts]]
 
 **Reminder: in-process is per-instance.** Four replicas means 4× your limit. Use shared state unless you have exactly one instance.
 

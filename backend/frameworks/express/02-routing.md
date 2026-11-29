@@ -54,7 +54,7 @@ The usual way to design these routes is around the resource, not the action. One
 | PATCH | `/menu/:id` | change some fields of a dish | 200 OK |
 | DELETE | `/menu/:id` | remove a dish | 204 No Content |
 
-Notice there's no `/addDish` or `/deleteDish`. The method already says "add" or "delete", so the path only needs to say *what*. This is the style called REST, and [[backend/03-api-engineering/01-apis-and-rest|APIs and REST]] explains it properly. Here we just use it.
+Notice there's no `/addDish` or `/deleteDish`. The method already says "add" or "delete", so the path only needs to say *what*. This is the style called REST, and [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] explains it properly. Here we just use it.
 
 ## A place to keep the dishes
 <!-- bite: a1613334-f416-4ecc-9c49-08feef57b9b3 -->
@@ -346,7 +346,7 @@ But look at what we keep repeating. Every route that takes an ID does the same "
 <!-- bite: 1e3a176d-5ce0-4dc1-a705-b49f7cf719ba -->
 
 - [[backend/frameworks/express/03-middleware|Next: Middleware]]
-- [[backend/03-api-engineering/01-apis-and-rest|APIs and REST]] — the design ideas behind these routes
+- [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] — the design ideas behind these routes
 - [[backend/frameworks/express/01-what-express-is-and-a-first-app|Previous: What Express Is, and Your First App]]
 
 ## About this lesson

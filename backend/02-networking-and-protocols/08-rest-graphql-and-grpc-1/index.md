@@ -250,7 +250,7 @@ You've seen the three shapes. But "smaller" and "one request" aren't free. In [[
 ## Related
 <!-- bite: 79f4805a-cbc4-4df5-b7f0-9826848ce45c -->
 
-- [[backend/03-api-engineering/01-apis-and-rest|APIs and REST]]: designing REST resources and status codes well.
+- [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]]: designing REST resources and status codes well.
 - [[backend/frameworks/express/21-graphql|Express: GraphQL]] and [[backend/frameworks/express/22-grpc|Express: gRPC]]: building both for the Mama Put API.
 
 ## About this lesson

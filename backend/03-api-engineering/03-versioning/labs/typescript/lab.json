@@ -1,0 +1,5 @@
+{
+  "lesson": "backend/03-api-engineering/03-versioning/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["versions.ts"]
+}

@@ -12,7 +12,7 @@ id: 77e8a7c0-2a9d-4580-9621-06b5c0af71b9
 You should have:
 
 1. Finished [[backend/frameworks/axum/14-security|lesson 14]], so v2 needs logins, is rate-limited, and `cargo test` passes.
-2. Read [[backend/03-api-engineering/05-idempotency-and-retries|Idempotency and Retries]] if you want the idea first. Not required.
+2. Read [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and Retries]] if you want the idea first. Not required.
 
 After this lesson you will be able to:
 
@@ -506,7 +506,7 @@ There are 25 tests now, but they grew one lesson at a time: some test services, 
 
 - [[backend/frameworks/axum/16-testing|Next: Testing]]
 - [[backend/frameworks/net-http/15-idempotency|The same lesson in net/http]] — a response recorder, and the same two layers
-- [[backend/03-api-engineering/05-idempotency-and-retries|Idempotency and Retries]] — the idea, and how clients should retry
+- [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and Retries]] — the idea, and how clients should retry
 - [[backend/frameworks/axum/08-data-with-postgres|Data with PostgreSQL]] — the guarded update and rollback on `Drop` this lesson leans on
 
 ## About this lesson

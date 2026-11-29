@@ -80,6 +80,6 @@ Indexes aren't free — they speed up reads on the indexed column(s) but slow do
 
 ## Related
 <!-- bite: 50b6afbd-61f4-4f3a-84f1-2e9d883d0fb8 -->
-- [[backend/03-api-engineering/01-apis-and-rest|APIs]]
+- [[backend/03-api-engineering/01-rest-resources-1/index|APIs]]
 - [[backend/15-testing-and-hardening/01-backend-best-practices/index|backend best practices]]
 - [[01-linear-and-binary-search|searching]] — why indexing provides the speedup it does

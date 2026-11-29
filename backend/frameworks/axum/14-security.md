@@ -12,7 +12,7 @@ id: 2db551d6-4ef3-4579-927b-3495d56456b9
 You should have:
 
 1. Finished [[backend/frameworks/axum/13-authorization|lesson 13]], so roles and ownership are enforced and `cargo test` passes.
-2. Read [[backend/08-cross-cutting/04-security-headers-and-cors|Security Headers and CORS]] and [[backend/03-api-engineering/04-rate-limiting|Rate Limiting]] if you want the ideas first. Not required.
+2. Read [[backend/08-cross-cutting/04-security-headers-and-cors|Security Headers and CORS]] and [[backend/03-api-engineering/06-rate-limiting-1/index|Rate Limiting]] if you want the ideas first. Not required.
 
 After this lesson you will be able to:
 
@@ -613,7 +613,7 @@ One problem left, and it isn't an attacker. A customer on a bus taps "order". Th
 - [[backend/frameworks/axum/15-idempotency|Next: Idempotency]]
 - [[backend/frameworks/net-http/14-security|The same lesson in net/http]] — headers by hand, x/time/rate, and uploads
 - [[backend/08-cross-cutting/04-security-headers-and-cors|Security Headers and CORS]] — the ideas, across languages
-- [[backend/03-api-engineering/04-rate-limiting|Rate Limiting]] — token buckets, windows, and shared limits
+- [[backend/03-api-engineering/06-rate-limiting-1/index|Rate Limiting]] — token buckets, windows, and shared limits
 - [[backend/08-cross-cutting/05-file-uploads|File Uploads]] — the upload rules in depth
 
 ## About this lesson

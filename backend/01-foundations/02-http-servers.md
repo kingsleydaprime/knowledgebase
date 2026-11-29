@@ -67,5 +67,5 @@ Node.js handles many concurrent requests on a single thread via an event loop â€
 ## Related
 <!-- bite: 9fc80518-fdc6-4ac9-8e49-4895b862d0a0 -->
 - [[backend/07-auth/01-authentication-flows|authentication flows]]
-- [[backend/03-api-engineering/01-apis-and-rest|APIs]]
+- [[backend/03-api-engineering/01-rest-resources-1/index|APIs]]
 - [[backend/15-testing-and-hardening/01-backend-best-practices/index|backend best practices]]

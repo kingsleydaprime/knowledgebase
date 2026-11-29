@@ -37,7 +37,7 @@ The client sees a failure. **The charge went through.** If it retries, the custo
 
 **Prefer absolute values to increments.** "Set status to `paid`" is safe repeated; "add £10" is not.
 
-**Make `PUT` and `DELETE` genuinely idempotent**, per the HTTP spec. Plenty of APIs don't, and clients that trust the spec then break → [[backend/03-api-engineering/01-apis-and-rest|APIs and REST]].
+**Make `PUT` and `DELETE` genuinely idempotent**, per the HTTP spec. Plenty of APIs don't, and clients that trust the spec then break → [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]].
 
 ## Idempotency keys
 <!-- bite: c4d395a0-1cac-4c90-b5d4-f22aef6b45a8 -->
@@ -134,7 +134,7 @@ Message delivery gives you **at-most-once** or **at-least-once**. Not both. "Exa
 
 ## Related
 <!-- bite: 95a13f68-deda-4769-aa39-85452e57f643 -->
-- [[backend/03-api-engineering/04-rate-limiting|rate limiting]] — the server side of the same pressure
+- [[backend/03-api-engineering/06-rate-limiting-1/index|rate limiting]] — the server side of the same pressure
 - [[backend/08-cross-cutting/03-error-handling|error handling]] — which failures are retryable
 - [[architecture/04-distributed-systems/index|distributed systems]]
 - [[ai-automation/05-error-handling-and-retries|the same problem in workflow automation]]

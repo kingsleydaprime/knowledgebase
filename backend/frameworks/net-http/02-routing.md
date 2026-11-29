@@ -12,7 +12,7 @@ id: 268fba07-dc55-4870-b304-f08b71bb6f29
 You should have:
 
 1. Finished [[backend/frameworks/net-http/01-what-net-http-is-and-a-first-server|lesson 1]], so Mama Put API starts and answers `GET /menu`.
-2. A rough idea of what REST means. [[backend/03-api-engineering/01-apis-and-rest|APIs and REST]] explains it from the start.
+2. A rough idea of what REST means. [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] explains it from the start.
 
 After this lesson you will be able to:
 
@@ -519,7 +519,7 @@ But look at what's missing. Anyone can `DELETE /menu/1`, not just the kitchen. N
 <!-- bite: 7a46c9f0-97e5-4c2a-9a2e-e7520a672e7e -->
 
 - [[backend/frameworks/net-http/03-middleware|Next: Middleware]]
-- [[backend/03-api-engineering/01-apis-and-rest|APIs and REST]] — the design behind these routes
+- [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] — the design behind these routes
 - [[languages/02-go/07-concurrency-patterns|Concurrency Patterns]] — mutexes, and when a channel fits better
 - [[backend/frameworks/express/02-routing|The same lesson in Express]] — where route order decides instead
 

@@ -512,7 +512,7 @@ Now Mama has a new problem, and it's a happy one. Paystack works in **kobo**, no
 <!-- bite: 42c417b5-1cfe-4ab3-9b90-9f514eb45eb4 -->
 
 - [[backend/frameworks/express/10-versioning|Next: Versioning]]
-- [[backend/03-api-engineering/01-apis-and-rest|APIs and REST]] — designing resources and their query parameters
+- [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] — designing resources and their query parameters
 - [[databases/index|Databases]] — indexes, and why keyset pagination is fast
 
 ## About this lesson

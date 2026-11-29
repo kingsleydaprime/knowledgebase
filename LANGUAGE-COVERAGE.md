@@ -77,7 +77,7 @@ By area: backend 135 · dsa 67 · frontend 37 · machine-learning 36 · mathemat
 | other | [[artificial-intelligence/03-heuristic-search/05-a-star-search-2\|artificial-intelligence/03-heuristic-search/05-a-star-search-2]] | Python | — |
 | other | [[artificial-intelligence/04-adversarial-search/03-minimax-2\|artificial-intelligence/04-adversarial-search/03-minimax-2]] | Python | — |
 | other | [[backend/01-foundations/02-http-servers\|backend/01-foundations/02-http-servers]] | TS/JS | — |
-| other | [[backend/03-api-engineering/01-apis-and-rest\|backend/03-api-engineering/01-apis-and-rest]] | TS/JS | — |
+| other | [[backend/03-api-engineering/01-rest-resources-1/index\|backend/03-api-engineering/01-rest-resources-1/index]] | TS/JS | — |
 | other | [[backend/05-database-internals/01-databases-in-the-backend\|backend/05-database-internals/01-databases-in-the-backend]] | TS/JS | — |
 | other | [[backend/08-cross-cutting/01-validation-and-dtos\|backend/08-cross-cutting/01-validation-and-dtos]] | TS/JS | — |
 | other | [[backend/08-cross-cutting/02-configuration-and-secrets\|backend/08-cross-cutting/02-configuration-and-secrets]] | TS/JS | — |

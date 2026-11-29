@@ -20,7 +20,7 @@ By the end you will be able to:
 
 ## Where to start
 
-**Before you start:** knowing what an [[backend/03-api-engineering/01-apis-and-rest|API]] is helps. For note 06 you'll need some [[devops/03-docker/index|Docker]].
+**Before you start:** knowing what an [[backend/03-api-engineering/01-rest-resources-1/index|API]] is helps. For note 06 you'll need some [[devops/03-docker/index|Docker]].
 
 Read in order.
 

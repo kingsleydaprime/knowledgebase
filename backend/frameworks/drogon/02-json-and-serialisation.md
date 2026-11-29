@@ -205,7 +205,7 @@ This is the concrete reason a CRUD-shaped service is more work in C++ than in Go
 - [[backend/frameworks/drogon/01-drogon|Drogon and the Landscape]] — where responses get built
 - [[languages/05-cpp/12-constexpr-and-compile-time|C++: constexpr]] — type traits, and the reflection that isn't there yet
 - [[languages/05-cpp/11-exceptions-and-error-handling|C++: Exceptions]] — `std::expected`
-- [[backend/03-api-engineering/01-apis-and-rest|APIs and REST]] — what you're serialising
+- [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] — what you're serialising
 - [[backend/frameworks/drogon/index|Drogon]]
 
 ## About this lesson

@@ -431,7 +431,7 @@ You can explain what each HTTP version changed in terms of round trips and block
 - [[networking/13-quic-and-modern-transport|QUIC and HTTP/3]]: where this story ends
 - [[networking/12-tls-and-transport-security/index|TLS]]: HTTP/2 requires it in browsers; ALPN negotiates the version
 - [[networking/15-network-performance|Network performance]]: measuring which of these actually matters
-- [[backend/03-api-engineering/01-apis-and-rest|APIs]]: HTTP semantics as an API design surface
+- [[backend/03-api-engineering/01-rest-resources-1/index|APIs]]: HTTP semantics as an API design surface
 - [[cybersecurity/04-web-security/index|Web security]]: smuggling, caching attacks, header handling
 
 ## About this lesson

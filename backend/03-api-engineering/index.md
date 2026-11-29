@@ -6,11 +6,31 @@ The contract between your backend and everything that calls it. Design decisions
 
 ## Lessons
 
-1. [[backend/03-api-engineering/01-apis-and-rest|01 — APIs and REST]]: resources, methods, status codes, and which parts of REST actually pay off.
-2. **Versioning** (not written yet): URL vs header versioning, and retiring an old version without stranding clients.
-3. **Pagination** (not written yet): cursor over offset, because offset breaks when rows are inserted and gets slower with depth.
-4. [[backend/03-api-engineering/04-rate-limiting|04 — Rate Limiting]]: the four algorithms, what to key on, and why in-process limiting silently doesn't work.
-5. [[backend/03-api-engineering/05-idempotency-and-retries|05 — Idempotency and Retries]]: a timeout doesn't tell you whether it happened; idempotency keys, backoff with jitter, circuit breakers.
+Each lesson grows one folder, `api/`, into a small Mama Put orders API, with only Node's built-in modules.
+
+### REST resources
+
+1. [[backend/03-api-engineering/01-rest-resources-1/index|01 — REST Resources 1: Nouns, Methods and Status Codes]]: from a feature to resources and URLs, safe and idempotent methods, 201 with `Location` and 405 with `Allow`.
+2. [[backend/03-api-engineering/02-rest-resources-2/index|02 — REST Resources 2: Errors a Client Can Act On]]: one error shape (`application/problem+json`), 400 vs 422 vs 404 vs 409, every bad field at once, and a 500 that keeps its secrets.
+
+### Versioning
+
+3. [[backend/03-api-engineering/03-versioning/index|03 — Versioning: Changing an API Without Breaking Its Clients]]: breaking vs safe changes, where the version goes, one order shown two ways, and retiring v1 with `Deprecation` and `Sunset`.
+
+### Pagination
+
+4. **Pagination 1** (not written yet): page numbers and offsets, and how they skip and repeat orders when new ones arrive.
+5. **Pagination 2** (not written yet): cursors, why they stay fast at any depth, and links to the next page.
+
+### Rate limiting
+
+6. [[backend/03-api-engineering/06-rate-limiting-1/index|06 — Rate Limiting 1]]: the four algorithms, what to key on, and why in-process limiting silently doesn't work. (Old style, to be brought to the standard.)
+7. **Rate Limiting 2** (not written yet).
+
+### Idempotency and retries
+
+8. [[backend/03-api-engineering/08-idempotency-and-retries-1/index|08 — Idempotency and Retries 1]]: a timeout doesn't tell you whether it happened; idempotency keys, backoff with jitter, circuit breakers. (Old style, to be brought to the standard.)
+9. **Idempotency and Retries 2** (not written yet).
 
 Authentication and authorization have their own section, [[backend/07-auth/index|07. Auth]].
 
@@ -18,7 +38,6 @@ Authentication and authorization have their own section, [[backend/07-auth/index
 
 These are planned in the backend roadmap thread in `BUILD-PLAN.md`, and the lessons above will be brought to the course standard:
 
-- **Errors and status codes**: a consistent error envelope (RFC 9457 `application/problem+json`), 400 vs 422, 401 vs 403. Taught for now in [[backend/08-cross-cutting/03-error-handling|Error Handling]].
 - **Contracts and documentation**: OpenAPI generated from code rather than maintained beside it.
 
 Meanwhile, the material exists in interview form: [[concepts/interview/01-apis-auth-and-practices|APIs, Auth and Practices]] covers REST semantics, idempotency, and safe and idempotent methods with worked answers. GraphQL, gRPC and webhooks are compared in [[backend/02-networking-and-protocols/08-rest-graphql-and-grpc-1/index|REST, GraphQL and gRPC 1]] and [[backend/02-networking-and-protocols/09-rest-graphql-and-grpc-2/index|2]].

@@ -11,8 +11,8 @@ Built August 2026 — **this section was a map pointing elsewhere until then**, 
 1. [[backend/08-cross-cutting/01-validation-and-dtos|Validation and DTOs]] — **[Intermediate]** — **parse, don't validate**, why the boundary is the only place, and what a DTO actually protects you from
 2. [[backend/08-cross-cutting/02-configuration-and-secrets|Configuration and Secrets]] — **[Intermediate]** — layering, **validating config at startup**, why secrets differ from config, and feature flags that never die
 3. [[backend/08-cross-cutting/03-error-handling|Error Handling]] — **[Intermediate]** — one handler at the edge, `ProblemDetails`, the status-code map, **and the line between what the client sees and what you log**
-- (in API Engineering) [[backend/03-api-engineering/04-rate-limiting|Rate Limiting]] — **[Intermediate]** — the four algorithms, what to key on, **and why in-process limiting silently doesn't work**
-- (in API Engineering) [[backend/03-api-engineering/05-idempotency-and-retries|Idempotency and Retries]] — **[Intermediate]** — **a timeout doesn't tell you whether it happened**, idempotency keys, backoff with jitter, circuit breakers
+- (in API Engineering) [[backend/03-api-engineering/06-rate-limiting-1/index|Rate Limiting]] — **[Intermediate]** — the four algorithms, what to key on, **and why in-process limiting silently doesn't work**
+- (in API Engineering) [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and Retries]] — **[Intermediate]** — **a timeout doesn't tell you whether it happened**, idempotency keys, backoff with jitter, circuit breakers
 4. [[backend/08-cross-cutting/04-security-headers-and-cors|Security Headers and CORS]] — **[Intermediate]** — the nearly-free headers, CSP properly, **and what CORS actually protects** (not your server)
 5. [[backend/08-cross-cutting/05-file-uploads|File Uploads]] — **[Intermediate]** — presigned URLs, magic-byte validation, decompression bombs, and the checklist
 
@@ -24,11 +24,11 @@ Built August 2026 — **this section was a map pointing elsewhere until then**, 
 4. **A leaked secret is not fixed by deleting the commit.** Rotate first → [[backend/08-cross-cutting/02-configuration-and-secrets|02]]
 5. **401 means "I don\'t know who you are"; 403 means "I know, and no."** And 403 on a resource that exists confirms it exists → [[backend/08-cross-cutting/03-error-handling|03]]
 6. **Log the exception object, not `ex.Message`** → [[backend/08-cross-cutting/03-error-handling|03]]
-7. **In-process rate limiting multiplies your limit by your instance count** → [[backend/03-api-engineering/04-rate-limiting|API Engineering 04]]
-8. **Behind a proxy you rate-limit your own load balancer** unless forwarded headers are configured → [[backend/03-api-engineering/04-rate-limiting|API Engineering 04]]
-9. **Three outcomes, not two: succeeded, failed, and unknown** → [[backend/03-api-engineering/05-idempotency-and-retries|API Engineering 05]]
-10. **Retry at one layer.** Three layers × 3 retries is 27 requests to a struggling database → [[backend/03-api-engineering/05-idempotency-and-retries|API Engineering 05]]
-11. **Jitter, or an outage recovery becomes a retry storm** → [[backend/03-api-engineering/05-idempotency-and-retries|API Engineering 05]]
+7. **In-process rate limiting multiplies your limit by your instance count** → [[backend/03-api-engineering/06-rate-limiting-1/index|API Engineering 04]]
+8. **Behind a proxy you rate-limit your own load balancer** unless forwarded headers are configured → [[backend/03-api-engineering/06-rate-limiting-1/index|API Engineering 04]]
+9. **Three outcomes, not two: succeeded, failed, and unknown** → [[backend/03-api-engineering/08-idempotency-and-retries-1/index|API Engineering 05]]
+10. **Retry at one layer.** Three layers × 3 retries is 27 requests to a struggling database → [[backend/03-api-engineering/08-idempotency-and-retries-1/index|API Engineering 05]]
+11. **Jitter, or an outage recovery becomes a retry storm** → [[backend/03-api-engineering/08-idempotency-and-retries-1/index|API Engineering 05]]
 12. **CORS protects your users\' other tabs, not your server.** A CORS error means the request probably ran → [[backend/08-cross-cutting/04-security-headers-and-cors|04]]
 13. **Extension and `Content-Type` are client-supplied text.** Check magic bytes → [[backend/08-cross-cutting/05-file-uploads|05]]
 

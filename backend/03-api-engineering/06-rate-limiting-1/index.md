@@ -114,11 +114,11 @@ Retry-After: 42
 
 **Rate limiting authentication too loosely** — brute-forcing passwords is exactly what this prevents. **Limit by account *and* by IP**, or an attacker rotates IPs against one account → [[cybersecurity/04-web-security/02-secure-authentication|secure authentication]].
 
-**Retries without jitter**, which turns a limit into a synchronised stampede → [[backend/03-api-engineering/05-idempotency-and-retries|note 05]].
+**Retries without jitter**, which turns a limit into a synchronised stampede → [[backend/03-api-engineering/08-idempotency-and-retries-1/index|note 05]].
 
 ## Related
 <!-- bite: 7a6f9d99-8222-4d38-85f0-0034a54fa983 -->
-- [[backend/03-api-engineering/05-idempotency-and-retries|idempotency and retries]] — the client side
+- [[backend/03-api-engineering/08-idempotency-and-retries-1/index|idempotency and retries]] — the client side
 - [[backend/frameworks/cross-language-recipes|cross-language recipes]] — implementations
 - [[architecture/interview/01-system-design-round|system design]] — the distributed problem
 - [[architecture/02-building-blocks/index|building blocks]]

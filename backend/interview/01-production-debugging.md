@@ -145,7 +145,7 @@ A request to another service timed out. Is it safe to retry it?
 
 **Detail worth adding:** Store the key and do the work in **one transaction**, with a unique constraint on the key, so the database lets only one of them in. If you check "have I seen this key?" and then insert it as two separate steps, both retries pass the check and you've just moved the race.
 
-**Revise:** [[backend/03-api-engineering/05-idempotency-and-retries|Idempotency and retries]], [[architecture/04-distributed-systems/10-distributed-transactions|Distributed transactions]].
+**Revise:** [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and retries]], [[architecture/04-distributed-systems/10-distributed-transactions|Distributed transactions]].
 
 </details>
 
@@ -174,7 +174,7 @@ How do you stop retries from turning a short blip in a dependency into a long ou
 const delay = Math.random() * Math.min(cap, base * 2 ** attempt);
 ```
 
-**Revise:** [[backend/03-api-engineering/05-idempotency-and-retries|Idempotency and retries]], [[architecture/03-architectural-patterns/02-resilience-patterns/index|Resilience patterns]].
+**Revise:** [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and retries]], [[architecture/03-architectural-patterns/02-resilience-patterns/index|Resilience patterns]].
 
 </details>
 

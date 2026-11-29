@@ -189,7 +189,7 @@ Approaches:
 ## Related
 <!-- bite: 4c3bb3e1-9b6d-403f-871a-a26361b84742 -->
 - [[backend/15-testing-and-hardening/02-testing-a-backend|Testing a Backend]] — unit, integration, and E2E mechanics
-- [[backend/03-api-engineering/04-rate-limiting|Rate Limiting]] — token bucket and sliding window algorithms
+- [[backend/03-api-engineering/06-rate-limiting-1/index|Rate Limiting]] — token bucket and sliding window algorithms
 - [[architecture/index|System Architecture]] — scaling, caching, and database read replicas
 
 ## Seen in the wild

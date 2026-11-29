@@ -7,4 +7,4 @@ The hardest part of frontend work.
 3. [[frontend/03-state-and-data/03-content-modeling-and-headless-cms|Content Modelling and the Headless CMS]] — **[Intermediate]** — the third design discipline: **what should a non-technical person be able to change, and how badly can they break the page doing it?** Ordering, singletons, **why `required()` is a form check and not a constraint**, presentation coupling, and the fallback pattern's silent failure
 
 ## Related
-- [[frontend/index|the course]] · [[backend/03-api-engineering/05-idempotency-and-retries|the other end of the same problem]]
+- [[frontend/index|the course]] · [[backend/03-api-engineering/08-idempotency-and-retries-1/index|the other end of the same problem]]

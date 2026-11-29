@@ -302,7 +302,7 @@ Everything so far assumed **one** server. The moment you run two, a new problem 
 ## Related
 <!-- bite: eb2741b6-453f-44e7-9852-f51bfa677d56 -->
 
-- [[backend/03-api-engineering/05-idempotency-and-retries|Idempotency and Retries]]: backoff and jitter for ordinary requests.
+- [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and Retries]]: backoff and jitter for ordinary requests.
 - [[backend/07-auth/01-authentication-flows|Authentication Flows]]: sessions and tokens.
 - [[architecture/index|Architecture]]: thundering herds and retry storms in whole systems.
 

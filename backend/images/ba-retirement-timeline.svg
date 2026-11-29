@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="720" height="190" role="img">
+<title>Retiring v1: v2 goes live, v1 is marked deprecated on 1 December 2026, and its sunset is 30 June 2027</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b82f6"/></marker><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<line x1="60.0" y1="100.0" x2="680.0" y2="100.0" stroke="#1f2933" stroke-width="1.6" marker-end="url(#m0)"/>
+<rect x="115.7" y="60.0" width="506.8" height="22.0" fill="#fef3c7" stroke="#f59e0b" stroke-width="1" fill-opacity="1"/>
+<text x="172.3" y="76.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">v1 as before</text>
+<text x="425.7" y="76.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">v1 still answers, with Deprecation and Sunset headers</text>
+<rect x="115.7" y="118.0" width="558.3" height="22.0" fill="#d1fae5" stroke="#059669" stroke-width="1" fill-opacity="1"/>
+<text x="397.8" y="134.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">v2 answers</text>
+<line x1="115.7" y1="44.0" x2="115.7" y2="108.0" stroke="#059669" stroke-width="2"/>
+<text x="115.7" y="36.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">v2 live, 1 Oct</text>
+<line x1="228.9" y1="44.0" x2="228.9" y2="108.0" stroke="#f59e0b" stroke-width="2"/>
+<text x="228.9" y="36.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">deprecated, 1 Dec</text>
+<line x1="622.5" y1="44.0" x2="622.5" y2="108.0" stroke="#dc2626" stroke-width="2"/>
+<text x="622.5" y="36.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">sunset, 30 Jun 2027</text>
+<text x="360.0" y="172.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">211 days between deprecation and sunset: time to find every v1 caller and help them move</text>
+</svg>

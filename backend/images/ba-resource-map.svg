@@ -1,0 +1,71 @@
+<svg role="img" width="363pt" height="383pt"
+ viewBox="0.00 0.00 363.00 383.00" xmlns="http://www.w3.org/2000/svg">
+<title>The orders resource: the collection and one item, the methods each answers, and 405 with an Allow header for the rest</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 365.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-365.08 345.45,-365.08 345.45,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M97.35,-254.08C97.35,-254.08 12,-254.08 12,-254.08 6,-254.08 0,-248.08 0,-242.08 0,-242.08 0,-229 0,-229 0,-223 6,-217 12,-217 12,-217 97.35,-217 97.35,-217 103.35,-217 109.35,-223 109.35,-229 109.35,-229 109.35,-242.08 109.35,-242.08 109.35,-248.08 103.35,-254.08 97.35,-254.08"/>
+<text xml:space="preserve" text-anchor="middle" x="54.68" y="-236.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">/orders</text>
+<text xml:space="preserve" text-anchor="middle" x="54.68" y="-223.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(the collection)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M83.48,-130.08C83.48,-130.08 25.88,-130.08 25.88,-130.08 19.88,-130.08 13.88,-124.08 13.88,-118.08 13.88,-118.08 13.88,-105 13.88,-105 13.88,-99 19.88,-93 25.88,-93 25.88,-93 83.48,-93 83.48,-93 89.48,-93 95.48,-99 95.48,-105 95.48,-105 95.48,-118.08 95.48,-118.08 95.48,-124.08 89.48,-130.08 83.48,-130.08"/>
+<text xml:space="preserve" text-anchor="middle" x="54.68" y="-112.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">/orders/7</text>
+<text xml:space="preserve" text-anchor="middle" x="54.68" y="-99.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(one item)</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M294.83,-347.08C294.83,-347.08 177.98,-347.08 177.98,-347.08 171.98,-347.08 165.98,-341.08 165.98,-335.08 165.98,-335.08 165.98,-322 165.98,-322 165.98,-316 171.98,-310 177.98,-310 177.98,-310 294.83,-310 294.83,-310 300.83,-310 306.83,-316 306.83,-322 306.83,-322 306.83,-335.08 306.83,-335.08 306.83,-341.08 300.83,-347.08 294.83,-347.08"/>
+<text xml:space="preserve" text-anchor="middle" x="236.4" y="-329.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET: list every order</text>
+<text xml:space="preserve" text-anchor="middle" x="236.4" y="-316.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M79.29,-254.54C96.75,-267.91 121.53,-285.5 145.35,-297.54 151.23,-300.52 157.47,-303.32 163.8,-305.92"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="162.6,-308.46 171.07,-308.8 164.67,-303.25 162.6,-308.46"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M309.08,-285.08C309.08,-285.08 163.73,-285.08 163.73,-285.08 157.73,-285.08 151.73,-279.08 151.73,-273.08 151.73,-273.08 151.73,-260 151.73,-260 151.73,-254 157.73,-248 163.73,-248 163.73,-248 309.08,-248 309.08,-248 315.08,-248 321.08,-254 321.08,-260 321.08,-260 321.08,-273.08 321.08,-273.08 321.08,-279.08 315.08,-285.08 309.08,-285.08"/>
+<text xml:space="preserve" text-anchor="middle" x="236.4" y="-267.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST: make a new order</text>
+<text xml:space="preserve" text-anchor="middle" x="236.4" y="-254.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">201 + Location: /orders/8</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M109.6,-244.84C119.86,-246.61 130.86,-248.51 141.94,-250.42"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="141.4,-253.17 149.76,-251.77 142.35,-247.65 141.4,-253.17"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M306.45,-223.08C306.45,-223.08 166.35,-223.08 166.35,-223.08 160.35,-223.08 154.35,-217.08 154.35,-211.08 154.35,-211.08 154.35,-198 154.35,-198 154.35,-192 160.35,-186 166.35,-186 166.35,-186 306.45,-186 306.45,-186 312.45,-186 318.45,-192 318.45,-198 318.45,-198 318.45,-211.08 318.45,-211.08 318.45,-217.08 312.45,-223.08 306.45,-223.08"/>
+<text xml:space="preserve" text-anchor="middle" x="236.4" y="-205.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PUT, PATCH, DELETE</text>
+<text xml:space="preserve" text-anchor="middle" x="236.4" y="-192.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">405 + Allow: GET, POST</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M109.6,-226.24C120.72,-224.32 132.72,-222.25 144.75,-220.18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="145.03,-222.97 152.44,-218.85 144.08,-217.45 145.03,-222.97"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M315.45,-161.08C315.45,-161.08 157.35,-161.08 157.35,-161.08 151.35,-161.08 145.35,-155.08 145.35,-149.08 145.35,-149.08 145.35,-136 145.35,-136 145.35,-130 151.35,-124 157.35,-124 157.35,-124 315.45,-124 315.45,-124 321.45,-124 327.45,-130 327.45,-136 327.45,-136 327.45,-149.08 327.45,-149.08 327.45,-155.08 321.45,-161.08 315.45,-161.08"/>
+<text xml:space="preserve" text-anchor="middle" x="236.4" y="-143.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET: read order 7</text>
+<text xml:space="preserve" text-anchor="middle" x="236.4" y="-130.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200, or 404 if there is none</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M96.01,-118.5C107.98,-120.56 121.66,-122.92 135.65,-125.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="135.04,-128.07 143.4,-126.67 135.99,-122.55 135.04,-128.07"/>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M309.83,-99.08C309.83,-99.08 162.98,-99.08 162.98,-99.08 156.98,-99.08 150.98,-93.08 150.98,-87.08 150.98,-87.08 150.98,-74 150.98,-74 150.98,-68 156.98,-62 162.98,-62 162.98,-62 309.83,-62 309.83,-62 315.83,-62 321.83,-68 321.83,-74 321.83,-74 321.83,-87.08 321.83,-87.08 321.83,-93.08 315.83,-99.08 309.83,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="236.4" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PATCH: change its status</text>
+<text xml:space="preserve" text-anchor="middle" x="236.4" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M96.01,-104.58C109.51,-102.26 125.17,-99.55 141.02,-96.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="141.46,-99.58 148.87,-95.47 140.51,-94.07 141.46,-99.58"/>
+</g>
+<g id="node8" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M309.83,-37.08C309.83,-37.08 162.98,-37.08 162.98,-37.08 156.98,-37.08 150.98,-31.08 150.98,-25.08 150.98,-25.08 150.98,-12 150.98,-12 150.98,-6 156.98,0 162.98,0 162.98,0 309.83,0 309.83,0 315.83,0 321.83,-6 321.83,-12 321.83,-12 321.83,-25.08 321.83,-25.08 321.83,-31.08 315.83,-37.08 309.83,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="236.4" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST, PUT, DELETE</text>
+<text xml:space="preserve" text-anchor="middle" x="236.4" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">405 + Allow: GET, PATCH</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M79.29,-92.54C96.75,-79.17 121.53,-61.58 145.35,-49.54 151.23,-46.56 157.47,-43.76 163.8,-41.16"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="164.67,-43.83 171.07,-38.28 162.6,-38.62 164.67,-43.83"/>
+</g>
+</g>
+</svg>

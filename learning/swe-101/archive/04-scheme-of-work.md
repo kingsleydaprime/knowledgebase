@@ -583,7 +583,7 @@ By Sunday: what must be true before the week closes
 
 # Week 18 — Backend: the request path
 
-**Read:** [[backend/01-foundations/index|backend foundations]] 01–04 · [[backend/03-api-engineering/01-apis-and-rest|APIs & REST]]
+**Read:** [[backend/01-foundations/index|backend foundations]] 01–04 · [[backend/03-api-engineering/01-rest-resources-1/index|APIs & REST]]
 
 **Depth: reconstruct.** Write from memory first, then diff against your own code. The diff is the lesson.
 
@@ -592,7 +592,7 @@ By Sunday: what must be true before the week closes
 - **18.2** HTTP servers; rate limiting at the edge → [[backend/01-foundations/02-http-servers|02]]
 - **18.3** The request lifecycle end to end → [[backend/01-foundations/03-the-request-lifecycle/index|03]]
 - **18.4** Runtime and concurrency models — **the Node event loop** → [[backend/01-foundations/04-runtime-and-concurrency-models/index|04]]
-- **18.5** REST design and resource modelling → [[backend/03-api-engineering/01-apis-and-rest|APIs & REST]]
+- **18.5** REST design and resource modelling → [[backend/03-api-engineering/01-rest-resources-1/index|APIs & REST]]
 - **18.6** ⚠️ API versioning — *no dedicated chapter; thin coverage only*
 
 **DSA:** mixed review, 5 problems

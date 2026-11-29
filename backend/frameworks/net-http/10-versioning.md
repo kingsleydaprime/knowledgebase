@@ -12,7 +12,7 @@ id: 825eb9f3-831c-41ed-9e7b-7931204c4aab
 You should have:
 
 1. Finished [[backend/frameworks/net-http/09-listing|lesson 9]], so `GET /menu` filters, sorts, pages and selects fields.
-2. Read [[backend/03-api-engineering/01-apis-and-rest|APIs and REST]] if "breaking change" is a new phrase.
+2. Read [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] if "breaking change" is a new phrase.
 
 After this lesson you will be able to:
 
@@ -676,7 +676,7 @@ But how does the phone team **know** what v2 looks like? Right now they'd read o
 <!-- bite: abd88bf3-b42a-462a-847c-efa3c5df5c28 -->
 
 - [[backend/frameworks/net-http/11-api-docs|Next: API Docs with OpenAPI]]
-- [[backend/03-api-engineering/01-apis-and-rest|APIs and REST]] — resources and their shapes
+- [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] — resources and their shapes
 - [[backend/frameworks/express/10-versioning|The same lesson in Express]] — presenters as objects of functions
 
 ## About this lesson

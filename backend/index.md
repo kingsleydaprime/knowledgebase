@@ -56,10 +56,12 @@ How a request physically travels, built by hand in a small `wire/` folder. See t
 
 ### 03. API Engineering
 
-- [[backend/03-api-engineering/01-apis-and-rest|01 — APIs and REST]]: designing the requests your backend accepts and the answers it gives. Once other apps depend on it, it's hard to change.
-- Versioning and pagination: coming next.
-- [[backend/03-api-engineering/04-rate-limiting|04 — Rate Limiting]]: stopping one user from overwhelming your server.
-- [[backend/03-api-engineering/05-idempotency-and-retries|05 — Idempotency and Retries]]: making sure a request sent twice (say, after a bad connection) doesn't charge someone twice.
+- [[backend/03-api-engineering/01-rest-resources-1/index|01 — REST Resources 1: Nouns, Methods and Status Codes]]: designing the requests your backend accepts and the answers it gives. Once other apps depend on it, it's hard to change.
+- [[backend/03-api-engineering/02-rest-resources-2/index|02 — REST Resources 2: Errors a Client Can Act On]]: one error shape for the whole API, and the right status for each failure.
+- [[backend/03-api-engineering/03-versioning/index|03 — Versioning: Changing an API Without Breaking Its Clients]]: serving old and new apps from the same data, then retiring the old version.
+- Pagination 1–2: coming next.
+- [[backend/03-api-engineering/06-rate-limiting-1/index|06 — Rate Limiting 1]]: stopping one user from overwhelming your server.
+- [[backend/03-api-engineering/08-idempotency-and-retries-1/index|08 — Idempotency and Retries 1]]: making sure a request sent twice (say, after a bad connection) doesn't charge someone twice.
 
 ### 04. Structuring a Backend (the heart of the course)
 
@@ -132,7 +134,7 @@ Every framework is its own subject, and each one teaches this whole course its o
 1. **Never trust the client.** Anything from the user's device can be faked, so check everything that matters on the server. → [[backend/01-foundations/01-what-a-backend-is|What a Backend Is]]
 2. **Keep receiving requests, business rules and database code apart.** When they're mixed, every change touches everything. → [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers]]
 3. **Frameworks differ mainly in how they handle many users at once.** Understand the three models and every framework becomes easier. → [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime and Concurrency Models]]
-4. **Assume every request might arrive twice,** and make sure that's harmless. → [[backend/03-api-engineering/05-idempotency-and-retries|Idempotency and Retries]]
+4. **Assume every request might arrive twice,** and make sure that's harmless. → [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and Retries]]
 
 ## Related
 

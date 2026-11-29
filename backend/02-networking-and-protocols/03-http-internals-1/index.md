@@ -277,7 +277,7 @@ Our server hangs up after every answer, so every request pays for a new handshak
 
 - [[networking/11-http-evolution/index|Networking: HTTP and Its Evolution]]: the full history and every version.
 - [[backend/01-foundations/02-http-servers|HTTP Servers]]: routing and middleware, the layer above what you built here.
-- [[backend/03-api-engineering/01-apis-and-rest|APIs and REST]]: choosing methods, paths and status codes well.
+- [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]]: choosing methods, paths and status codes well.
 
 ## About this lesson
 <!-- bite: c79b4f55-418f-4efa-b699-0969096af7b5 -->

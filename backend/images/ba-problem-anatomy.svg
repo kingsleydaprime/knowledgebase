@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 346" width="1040" height="346" role="img">
+<title>A problem+json error response, line by line: status, content type, type, title, status and the field errors</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="14.0" y="14.0" width="620.0" height="302.0" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="26" y="38" font-family="monospace" font-size="12.5" fill="#1f2933" xml:space="preserve">HTTP/1.1 422 Unprocessable Content</text>
+<line x1="640.0" y1="34.0" x2="656.0" y2="34.0" stroke="#6b7280" stroke-width="1"/>
+<text x="662.0" y="38.0" font-size="11.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the status: the request was understood, but the order is wrong</text>
+<text x="26" y="64" font-family="monospace" font-size="12.5" fill="#1f2933" xml:space="preserve">Content-Type: application/problem+json</text>
+<line x1="640.0" y1="60.0" x2="656.0" y2="60.0" stroke="#6b7280" stroke-width="1"/>
+<text x="662.0" y="64.0" font-size="11.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">tells the client "this is an error in the standard shape"</text>
+<text x="26" y="90" font-family="monospace" font-size="12.5" fill="#1f2933" xml:space="preserve"></text>
+<text x="26" y="116" font-family="monospace" font-size="12.5" fill="#1f2933" xml:space="preserve">{</text>
+<text x="26" y="142" font-family="monospace" font-size="12.5" fill="#1f2933" xml:space="preserve">  "type": "https://mamaput.example/problems/invalid-order",</text>
+<line x1="640.0" y1="138.0" x2="656.0" y2="138.0" stroke="#6b7280" stroke-width="1"/>
+<text x="662.0" y="142.0" font-size="11.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">which problem: a fixed URL your client code can switch on</text>
+<text x="26" y="168" font-family="monospace" font-size="12.5" fill="#1f2933" xml:space="preserve">  "title": "The order is not valid",</text>
+<line x1="640.0" y1="164.0" x2="656.0" y2="164.0" stroke="#6b7280" stroke-width="1"/>
+<text x="662.0" y="168.0" font-size="11.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">a short summary for people, the same every time</text>
+<text x="26" y="194" font-family="monospace" font-size="12.5" fill="#1f2933" xml:space="preserve">  "status": 422,</text>
+<line x1="640.0" y1="190.0" x2="656.0" y2="190.0" stroke="#6b7280" stroke-width="1"/>
+<text x="662.0" y="194.0" font-size="11.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the status again, for logs that lose the headers</text>
+<text x="26" y="220" font-family="monospace" font-size="12.5" fill="#1f2933" xml:space="preserve">  "errors": [</text>
+<line x1="640.0" y1="216.0" x2="656.0" y2="216.0" stroke="#6b7280" stroke-width="1"/>
+<text x="662.0" y="220.0" font-size="11.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">an extension: every bad field, so the form marks them all</text>
+<text x="26" y="246" font-family="monospace" font-size="12.5" fill="#1f2933" xml:space="preserve">    { "field": "plates", "message": "must be a whole number from 1 to 20" }</text>
+<text x="26" y="272" font-family="monospace" font-size="12.5" fill="#1f2933" xml:space="preserve">  ]</text>
+<text x="26" y="298" font-family="monospace" font-size="12.5" fill="#1f2933" xml:space="preserve">}</text>
+</svg>

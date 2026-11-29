@@ -143,7 +143,7 @@ gunicorn app.main:app -k uvicorn.workers.UvicornWorker -w 4   # prod
 - [[backend/frameworks/django/01-django|Django]] — the opposite trade
 - [[backend/frameworks/index|Choosing a Python framework]] — the comparison
 - [[languages/06-python/12-concurrency-and-the-gil|concurrency and the GIL]] — why the blocking rule exists
-- [[backend/03-api-engineering/01-apis-and-rest|APIs and REST]] — what you're building
+- [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] — what you're building
 - [[backend/04-structuring-a-backend/index|structuring a backend]] — the layering FastAPI won't give you
 
 ## About this lesson

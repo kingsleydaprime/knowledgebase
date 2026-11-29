@@ -1,0 +1,5 @@
+{
+  "lesson": "backend/03-api-engineering/01-rest-resources-1/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["orders.ts"]
+}

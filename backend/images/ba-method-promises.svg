@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="560" height="280" role="img">
+<title>Which HTTP methods are safe (change nothing) and idempotent (sending twice has the same effect as once)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="200.0" y="34.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">safe</text>
+<text x="340.0" y="34.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">idempotent</text>
+<rect x="40.0" y="50.0" width="480.0" height="34.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="90.0" y="72.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">GET</text>
+<text x="200.0" y="73.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">yes</text>
+<text x="340.0" y="73.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">yes</text>
+<rect x="40.0" y="92.0" width="480.0" height="34.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="90.0" y="114.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">PUT</text>
+<text x="200.0" y="115.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">no</text>
+<text x="340.0" y="115.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">yes</text>
+<rect x="40.0" y="134.0" width="480.0" height="34.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="90.0" y="156.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">DELETE</text>
+<text x="200.0" y="157.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">no</text>
+<text x="340.0" y="157.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">yes</text>
+<rect x="40.0" y="176.0" width="480.0" height="34.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="90.0" y="198.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">PATCH</text>
+<text x="200.0" y="199.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">no</text>
+<text x="340.0" y="199.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">no</text>
+<rect x="40.0" y="218.0" width="480.0" height="34.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="90.0" y="240.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">POST</text>
+<text x="200.0" y="241.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">no</text>
+<text x="340.0" y="241.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">no</text>
+<text x="280.0" y="274.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">PATCH can be made idempotent ("set status to paid"), but HTTP does not promise it</text>
+</svg>

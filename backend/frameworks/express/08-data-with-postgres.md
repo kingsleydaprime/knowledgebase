@@ -706,7 +706,7 @@ But think about what happens in six months. Thousands of orders. The kitchen scr
 - [[backend/frameworks/express/09-listing|Next: Pagination, Filtering, Searching, Sorting and Field Selection]]
 - [[backend/05-database-internals/01-databases-in-the-backend|Databases in the Backend]] — the idea in any framework
 - [[databases/index|Databases]] — how Postgres works inside: indexes, transactions and locks
-- [[backend/03-api-engineering/05-idempotency-and-retries|Idempotency and Retries]] — the other half of "don't do it twice", which we build in lesson 15
+- [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and Retries]] — the other half of "don't do it twice", which we build in lesson 15
 
 ## About this lesson
 <!-- bite: 894ba8e7-aca8-488c-b568-17d395a23fbd -->
