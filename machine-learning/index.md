@@ -56,6 +56,7 @@ Data science, machine learning and AI engineering used to be one subject called 
 - [[machine-learning/mock-exam-1|Mock Exam 1: SSG 535, 2025/2026]]: the real exam, solved. Six questions, answer any four, 2 hours.
 - [[machine-learning/mock-exam-2|Mock Exam 2]]: a second paper in the same format, with new questions: the Gini Index, naive Bayes, KNN with scaling, three-class metrics and ROC, K-means, and cross-validation.
 - [[machine-learning/mock-exam-3|Mock Exam 3]]: a third paper in the same format, on the topics the first two left out: Bayesian networks, pattern recognition, parametric and non-parametric classifiers, kernels and SVMs, LVQ and PCA, ILP and logistic regression.
+- [[machine-learning/mock-exam-4|Mock Exam 4]]: the last paper, mixing the whole course, with section 08 too: information gain and ensembles, regression metrics and log loss, a SOM step, rational decision making, the kinds of learning, RL and recommenders.
 - [[machine-learning/ssg-535-question-bank|SSG 535 question bank]]: every practice and past exam question from the class, with worked solutions.
 - Checkpoints after sections 00, 02 and 05, and Mocks 2 to 4, are being written.
 

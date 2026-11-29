@@ -1,0 +1,47 @@
+<svg role="img" width="227pt" height="234pt"
+ viewBox="0.00 0.00 227.00 234.00" xmlns="http://www.w3.org/2000/svg">
+<title>The Saturday class tree built with information gain: Exam soon at the root; Yes gives Yes; No goes to Distance (Near gives Yes, Far gives No). Weather is never used.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 215.5)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-215.5 209,-215.5 209,18 -18,18"/>
+<g id="node1" class="node">
+<ellipse fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" cx="115" cy="-179.5" rx="55.79" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="115" y="-173.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Exam soon?</text>
+</g>
+<g id="node2" class="node">
+<ellipse fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" cx="66" cy="-98.75" rx="46.44" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="66" y="-93.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Distance?</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M104.37,-161.41C98.01,-151.2 89.8,-137.99 82.6,-126.43"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="85.67,-124.73 77.41,-118.09 79.72,-128.43 85.67,-124.73"/>
+<text xml:space="preserve" text-anchor="middle" x="107.31" y="-134.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;No &#160;</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M179,-116.75C179,-116.75 149,-116.75 149,-116.75 143,-116.75 137,-110.75 137,-104.75 137,-104.75 137,-92.75 137,-92.75 137,-86.75 143,-80.75 149,-80.75 149,-80.75 179,-80.75 179,-80.75 185,-80.75 191,-86.75 191,-92.75 191,-92.75 191,-104.75 191,-104.75 191,-110.75 185,-116.75 179,-116.75"/>
+<text xml:space="preserve" text-anchor="middle" x="164" y="-93.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Yes</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M125.63,-161.41C131.9,-151.34 139.98,-138.36 147.1,-126.91"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="149.94,-128.97 152.25,-118.63 143.99,-125.28 149.94,-128.97"/>
+<text xml:space="preserve" text-anchor="middle" x="158.18" y="-134.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;Yes &#160;</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M42,-36C42,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 42,0 42,0 48,0 54,-6 54,-12 54,-12 54,-24 54,-24 54,-30 48,-36 42,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">No</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M54.95,-80.92C51.8,-75.82 48.49,-70.14 45.75,-64.75 42.84,-59.01 40.02,-52.71 37.5,-46.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="40.85,-45.62 33.87,-37.64 34.35,-48.23 40.85,-45.62"/>
+<text xml:space="preserve" text-anchor="middle" x="60.38" y="-53.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;Far &#160;</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M121,-36C121,-36 91,-36 91,-36 85,-36 79,-30 79,-24 79,-24 79,-12 79,-12 79,-6 85,0 91,0 91,0 121,0 121,0 127,0 133,-6 133,-12 133,-12 133,-24 133,-24 133,-30 127,-36 121,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="106" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Yes</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M74.68,-80.66C79.69,-70.79 86.12,-58.13 91.85,-46.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="94.97,-48.45 96.38,-37.95 88.73,-45.28 94.97,-48.45"/>
+<text xml:space="preserve" text-anchor="middle" x="107.52" y="-53.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;Near &#160;</text>
+</g>
+</g>
+</svg>

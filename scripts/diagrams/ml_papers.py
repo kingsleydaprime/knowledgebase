@@ -462,12 +462,81 @@ def mock3():
     print('mock 3 ok')
 
 
+# ======================================================================
+# MOCK EXAM 4. Every number in machine-learning/mock-exam-4.md is asserted here.
+# ======================================================================
+
+def mock4():
+    def near(a, b, eps=5e-4):
+        return abs(a - b) <= eps
+
+    # Q1: ID3 on "Will the student attend the Saturday class?"  (Distance, Exam soon, Weather)
+    D = [('Near', 'Yes', 'Sunny', 'Yes'), ('Near', 'No', 'Sunny', 'Yes'), ('Far', 'Yes', 'Sunny', 'Yes'),
+         ('Far', 'No', 'Rainy', 'No'), ('Near', 'Yes', 'Rainy', 'Yes'), ('Far', 'No', 'Sunny', 'No'),
+         ('Far', 'Yes', 'Rainy', 'Yes'), ('Far', 'No', 'Rainy', 'No'), ('Far', 'Yes', 'Sunny', 'Yes'),
+         ('Near', 'Yes', 'Sunny', 'Yes')]
+    assert near(entropy([r[-1] for r in D]), 0.8813)
+    assert [round(gain(D, c), 4) for c in range(3)] == [0.2813, 0.5568, 0.0913]
+    assert near(entropy(['Yes'] * 5 + ['No']), 0.6500) and near(entropy(['Yes'] + ['No'] * 3), 0.8113)
+    sub = [r for r in D if r[1] == 'No']
+    assert [r[-1] for r in sub] == ['Yes', 'No', 'No', 'No'] and all(r[-1] == 'Yes' for r in D if r[1] == 'Yes')
+    assert [round(gain(sub, c), 4) for c in (0, 2)] == [0.8113, 0.3113]
+    names, NAMES[:] = NAMES[:], ['Distance', 'Exam soon', 'Weather', 'x']
+    tree = grow(D, [0, 1, 2])
+    NAMES[:] = names
+    assert tree == ('Exam soon', {'No': ('Distance', {'Far': 'No', 'Near': 'Yes'}), 'Yes': 'Yes'}), tree
+    draw_tree(tree, 'paper-ml-m4-saturday-tree.svg',
+              'The Saturday class tree built with information gain: Exam soon at the root; Yes gives Yes; No goes '
+              'to Distance (Near gives Yes, Far gives No). Weather is never used.')
+
+    # Q2: regression metrics
+    A, P = [50, 40, 60, 80, 70, 100], [45, 44, 63, 72, 70, 106]
+    e = [a - p for a, p in zip(A, P)]
+    assert e == [5, -4, -3, 8, 0, -6]
+    mean_a = sum(A) / 6
+    sst, sse = sum((a - mean_a) ** 2 for a in A), sum(x * x for x in e)
+    assert (round(sum(map(abs, e)) / 6, 2), sse / 6, math.sqrt(sse / 6)) == (4.33, 25, 5)
+    assert (round(mean_a, 2), round(sst, 2), sse, round(1 - sse / sst, 3)) == (66.67, 2333.33, 150, 0.936)
+    assert [abs(x) / a * 100 for x, a in zip(e, A)] == [10, 10, 5, 10, 0, 6]
+    assert round(sum(abs(x) / a for x, a in zip(e, A)) / 6 * 100, 2) == 6.83
+
+    # Q3: log loss (natural log) for two models on y = 1, 0, 1, 1
+    y = [1, 0, 1, 1]
+    def ll(pr):
+        t = [-math.log(p if yy else 1 - p) for p, yy in zip(pr, y)]
+        return [round(v, 3) for v in t], sum(t) / 4
+    tx, lx = ll([0.9, 0.2, 0.7, 0.6])
+    ty, ly = ll([0.6, 0.4, 0.95, 0.1])
+    assert tx == [0.105, 0.223, 0.357, 0.511] and round(lx, 3) == 0.299
+    assert ty == [0.511, 0.511, 0.051, 2.303] and round(ly, 3) == 0.844
+
+    # Q4: one SOM step, chain (2,6) - (4,4) - (6,2), x = (5,5), winner rate 0.4, neighbours 0.2
+    nodes, xx = [(2, 6), (4, 4), (6, 2)], (5, 5)
+    assert [(xx[0] - a) ** 2 + (xx[1] - b) ** 2 for a, b in nodes] == [10, 2, 10]
+    move = lambda w, r: tuple(round(a + r * (b - a), 6) for a, b in zip(w, xx))  # noqa: E731
+    assert (move(nodes[1], 0.4), move(nodes[0], 0.2), move(nodes[2], 0.2)) == ((4.4, 4.4), (2.6, 5.8), (5.8, 2.6))
+
+    # Q5: weighted criteria (rank 1 best, lowest total wins) and marginal analysis
+    comp = {('B', 'P'): -1, ('B', 'Pe'): -1, ('P', 'B'): 1, ('P', 'Pe'): -1, ('Pe', 'B'): 1, ('Pe', 'P'): 1}
+    totals = {c: sum(v for (r, col), v in comp.items() if col == c) for c in ('B', 'P', 'Pe')}
+    assert totals == {'B': 2, 'P': 0, 'Pe': -2}
+    w = (0.5, 0.3, 0.2)
+    ranks = {'A': (1, 3, 2), 'B': (3, 1, 1), 'C': (2, 2, 3)}
+    tot = {k: round(sum(a * b for a, b in zip(r, w)), 2) for k, r in ranks.items()}
+    assert tot == {'A': 1.8, 'B': 2.0, 'C': 2.2} and min(tot, key=tot.get) == 'A'
+    mb = [30, 22, 15, 9]
+    assert [b - 12 for b in mb] == [18, 10, 3, -3] and sum(1 for b in mb if b > 12) == 3
+    assert sum(b - 12 for b in mb[:3]) == 31
+    print('mock 4 ok')
+
+
 def main():
     laptop_tree()
     nums = list(q1()) + q2() + q3()
     build_mock1(nums)
     mock2()
     mock3()
+    mock4()
 
 
 if __name__ == '__main__':
