@@ -312,7 +312,7 @@ Try each one before you open the answer.
 ## Practice — independent task
 <!-- bite: a25aa3f3-c5e3-4b18-9477-2655d1119d8d -->
 
-Past question 1(b) in the [[machine-learning/ssg-535-question-bank|SSG 535 question bank]] gives a 10-day Buy Laptop table. Build its tree on paper with ID3, the same way as in this lesson and the last one. **Done when** you have the gain of all four attributes at the root, a test on every impure branch, and a tree that classifies all 10 days correctly. Then open the solution.
+Past question 1(b) in the [[machine-learning/question-bank|question bank]] gives a 10-day Buy Laptop table. Build its tree on paper with ID3, the same way as in this lesson and the last one. **Done when** you have the gain of all four attributes at the root, a test on every impure branch, and a tree that classifies all 10 days correctly. Then open the solution.
 
 ## Before moving on
 <!-- bite: f40ae0b3-5563-4565-82f5-a974b17ab174 -->

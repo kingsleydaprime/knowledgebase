@@ -49,7 +49,7 @@ Start at lesson 1 and go in order. Big topics are split into numbered parts (Dec
 23. [[machine-learning/03-classical-ml/23-parametric-and-non-parametric-classifiers-1|23 — Parametric and Non-Parametric Classifiers 1: Assuming a Shape or Not]] — fitting a bell curve versus letting the data decide, and when the bell curve gets it wrong
 24. [[machine-learning/03-classical-ml/24-parametric-and-non-parametric-classifiers-2|24 — Parametric and Non-Parametric Classifiers 2: Training, Testing and Comparing]] — the measures for comparing classifiers, and why a training-set score can't be trusted
 
-When you finish, try the past paper in the [[machine-learning/ssg-535-question-bank|SSG 535 question bank]].
+When you finish, try the past paper in the [[machine-learning/question-bank|question bank]].
 
 ## Related
 

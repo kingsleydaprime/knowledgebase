@@ -172,7 +172,7 @@ Try each one before you open the answer.
 ## Practice — independent task
 <!-- bite: 57c3dc48-e6a3-4540-8103-27f36d3c85f6 -->
 
-Past question 6(b) in the [[machine-learning/ssg-535-question-bank|SSG 535 question bank]] asks for a full decision tree workflow for predicting student performance: preprocessing, model choice, evaluation. Write your answer as three short lists. **Done when** your answer mentions the train/test split, a pruning setting and at least two metrics. Then compare with the solution.
+Past question 6(b) in the [[machine-learning/question-bank|question bank]] asks for a full decision tree workflow for predicting student performance: preprocessing, model choice, evaluation. Write your answer as three short lists. **Done when** your answer mentions the train/test split, a pruning setting and at least two metrics. Then compare with the solution.
 
 ## Before moving on
 <!-- bite: 1c395886-dbb2-4b1b-9542-f383344edac3 -->

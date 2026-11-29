@@ -198,7 +198,7 @@ Work each one out on paper first, then type your answer.
 ## Practice — independent task
 <!-- bite: 065252b7-261a-4cc6-845c-d84067a2bc75 -->
 
-Past question 5(a) in the [[machine-learning/ssg-535-question-bank|SSG 535 question bank]] is a telecom customer segmentation problem. Design the clustering approach: preprocessing, algorithm choice and how to check cluster quality. **Done when** your answer scales the features, justifies K-Means or hierarchical clustering, and uses the elbow method and the silhouette score.
+Past question 5(a) in the [[machine-learning/question-bank|question bank]] is a telecom customer segmentation problem. Design the clustering approach: preprocessing, algorithm choice and how to check cluster quality. **Done when** your answer scales the features, justifies K-Means or hierarchical clustering, and uses the elbow method and the silhouette score.
 
 ## Before moving on
 <!-- bite: fe48f8c6-bf24-47fc-af80-4b8a5ff36300 -->

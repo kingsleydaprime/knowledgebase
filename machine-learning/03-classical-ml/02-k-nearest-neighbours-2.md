@@ -182,4 +182,4 @@ KNN regression averages the K nearest outputs and is scored with R². KNN is one
 ## About this lesson
 <!-- bite: 67e826f3-6b3e-4e75-af93-de3d68056478 -->
 
-**Level:** Beginner. **Covers:** K-neighbours regression, the R² score, strengths and parameters of KNN, and instance-based learning. Part 2 of 2 on KNN; past question 4(a) in the [[machine-learning/ssg-535-question-bank|SSG 535 question bank]] is on this lesson. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; only headings, links and the checks were added.
+**Level:** Beginner. **Covers:** K-neighbours regression, the R² score, strengths and parameters of KNN, and instance-based learning. Part 2 of 2 on KNN; past question 4(a) in the [[machine-learning/question-bank|question bank]] is on this lesson. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; only headings, links and the checks were added.

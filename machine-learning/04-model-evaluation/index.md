@@ -10,7 +10,7 @@ Start at lesson 1. The three metrics lessons build on each other.
 4. [[machine-learning/04-model-evaluation/04-overfitting-and-regularization|04 — Overfitting and Regularization]] — when a model memorises instead of learning, and how to stop it
 5. [[machine-learning/04-model-evaluation/05-validation-and-tuning|05 — Validation and Tuning]] — cross-validation, and finding a model's best settings fairly
 
-When you finish, try the past paper in the [[machine-learning/ssg-535-question-bank|SSG 535 question bank]].
+When you finish, try the past paper in the [[machine-learning/question-bank|question bank]].
 
 ## Related
 

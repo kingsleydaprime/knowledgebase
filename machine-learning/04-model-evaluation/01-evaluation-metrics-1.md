@@ -270,7 +270,7 @@ Work each one out on paper first, then type your answer.
 ## Practice — independent task
 <!-- bite: 066d48f1-d938-466f-b868-b30d5473de6f -->
 
-Past question 3 in the [[machine-learning/ssg-535-question-bank|SSG 535 question bank]] gives 100 patients and asks for the confusion matrix and all the metrics. **Done when** your rows and columns add up to the totals in the question and you have said which error is most dangerous. Then check the solution.
+Past question 3 in the [[machine-learning/question-bank|question bank]] gives 100 patients and asks for the confusion matrix and all the metrics. **Done when** your rows and columns add up to the totals in the question and you have said which error is most dangerous. Then check the solution.
 
 ## Before moving on
 <!-- bite: 97002fd2-8f98-4fda-9623-5dfe4759cdec -->

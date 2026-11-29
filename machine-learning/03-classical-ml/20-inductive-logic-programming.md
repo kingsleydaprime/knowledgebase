@@ -129,7 +129,7 @@ Try each one before you open the answer.
 ## Practice — independent task
 <!-- bite: 2092df96-852f-4d47-9806-6c497bfb0ca5 -->
 
-Past question 5(b) in the [[machine-learning/ssg-535-question-bank|SSG 535 question bank]] gives facts about mary, paul, john and anna and asks for a rule for `sibling(X, Y)`. **Done when** your rule covers sibling(john, anna) and sibling(anna, john) but not sibling(john, john). Then check the solution.
+Past question 5(b) in the [[machine-learning/question-bank|question bank]] gives facts about mary, paul, john and anna and asks for a rule for `sibling(X, Y)`. **Done when** your rule covers sibling(john, anna) and sibling(anna, john) but not sibling(john, john). Then check the solution.
 
 ## Before moving on
 <!-- bite: 35ec6a83-8443-4633-8c7a-441fb07198f9 -->

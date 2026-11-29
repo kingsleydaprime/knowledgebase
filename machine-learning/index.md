@@ -57,8 +57,8 @@ Data science, machine learning and AI engineering used to be one subject called 
 - [[machine-learning/mock-exam-2|Mock Exam 2]]: a second paper in the same format, with new questions: the Gini Index, naive Bayes, KNN with scaling, three-class metrics and ROC, K-means, and cross-validation.
 - [[machine-learning/mock-exam-3|Mock Exam 3]]: a third paper in the same format, on the topics the first two left out: Bayesian networks, pattern recognition, parametric and non-parametric classifiers, kernels and SVMs, LVQ and PCA, ILP and logistic regression.
 - [[machine-learning/mock-exam-4|Mock Exam 4]]: the last paper, mixing the whole course, with section 08 too: information gain and ensembles, regression metrics and log loss, a SOM step, rational decision making, the kinds of learning, RL and recommenders.
-- [[machine-learning/ssg-535-question-bank|SSG 535 question bank]]: every practice and past exam question from the class, with worked solutions.
-- Checkpoints after sections 00, 02 and 05, and Mocks 2 to 4, are being written.
+- [[machine-learning/question-bank|Machine Learning Question Bank]]: extra practice for every section, including every SSG 535 practice and exam question, with worked solutions. No timer, no points.
+- Checkpoints after sections 00, 02 and 05 come as those sections are rebuilt.
 
 ## Where the content comes from
 
@@ -69,4 +69,4 @@ The original flat `ml-engineering`/`computer-vision`/`building-your-own-models` 
 - [[devops/index|DevOps]] — the operational tooling the MLOps section builds on
 - [[data-science/index|Data Science]] · [[ai-engineering/index|AI Engineering]] — the two sibling subjects
 - [[machine-learning/projects|Projects]] · [[machine-learning/interview/index|Interview prep]]
-- [[machine-learning/ssg-535-question-bank|SSG 535 question bank]] — every practice and past exam question from the class, with hidden solutions
+- [[machine-learning/question-bank|Question bank]] — practice for every section, with hidden solutions

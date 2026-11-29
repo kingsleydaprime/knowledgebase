@@ -3,7 +3,7 @@
     python3 scripts/diagrams/ml_papers.py      # run from the vault root
 
 Mock Exam 1 is the real 2025/2026 SSG 535 paper. Its worked solutions already live in
-machine-learning/ssg-535-question-bank.md; this script recomputes every number in them
+machine-learning/question-bank.md; this script recomputes every number in them
 (entropy and gains for Question 1, the error metrics for Question 2, the confusion-matrix
 metrics for Question 3), asserts that the bank shows those numbers, and then writes
 machine-learning/mock-exam-1.md from the bank, so the paper and the bank can never
@@ -18,7 +18,7 @@ from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import INK, FONT, save_dot  # noqa: E402
 
-BANK = 'machine-learning/ssg-535-question-bank.md'
+BANK = 'machine-learning/question-bank.md'
 MOCK1 = 'machine-learning/mock-exam-1.md'
 MOCK1_ID = 'da7567a1-7336-4352-88c5-7eff51d95aaa'   # never change: attempts are stored against it
 
@@ -170,11 +170,15 @@ INTRO = {
 
 def build_mock1(expected_numbers):
     text = open(BANK).read()
-    past = text[text.index('## Past questions'):]
+    heads = list(re.finditer(r'^### Question (\d): (.+?) \(SSG 535, 2025/26\)$', text, re.M))
+    qs = []
+    for m in heads:
+        nxt = re.compile(r'^##', re.M).search(text, m.end())
+        qs.append((int(m.group(1)), m.group(2).strip(), text[m.end():nxt.start() if nxt else len(text)]))
+    qs.sort()
+    past = ''.join(body for _, _, body in qs)
     for num in expected_numbers:
         assert num in past, f'{num} is not in the bank solutions'
-    blocks = re.split(r'^### Question (\d): (.+)$', past, flags=re.M)[1:]
-    qs = [(int(blocks[i]), blocks[i + 1].strip(), blocks[i + 2]) for i in range(0, len(blocks), 3)]
     assert [q[0] for q in qs] == [1, 2, 3, 4, 5, 6]
     out = ['---', f'id: {MOCK1_ID}', 'kind: exam', 'minutes: 120', 'choose: 4', '---', '',
            '# Machine Learning Mock Exam 1: SSG 535, 2025/2026', '',
@@ -198,7 +202,7 @@ def build_mock1(expected_numbers):
                 '<details><summary>Solution</summary>', '', solution, '', f'**Revise:** {links}.', '', '</details>', '']
     out += ['## About this paper', '',
             'This is the real 2025/2026 first-semester SSG 535 paper. The questions and worked solutions come from '
-            '[[machine-learning/ssg-535-question-bank|the SSG 535 question bank]], where some question wording and '
+            '[[machine-learning/question-bank|the question bank]], where some question wording and '
             'the Question 1 table were rebuilt from the worked solutions; check them against the original paper if '
             'you have it. The paper shows marks only for Question 1 (2 + 13), so every question is taken as 15 marks. '
             'Every number in the solutions is recomputed and asserted by `scripts/diagrams/ml_papers.py`, which also '
@@ -530,6 +534,92 @@ def mock4():
     print('mock 4 ok')
 
 
+# ======================================================================
+# QUESTION BANK: the new questions in machine-learning/question-bank.md
+# (the SSG 535 ones are checked by q1(), q2(), q3() above).
+# ======================================================================
+
+def bank():
+    import statistics
+
+    def near(a, b, eps=5e-4):
+        return abs(a - b) <= eps
+
+    # 00: dot product, matrix times vector
+    assert 2 * 1 + (-1) * 4 + 3 * 2 == 4
+    assert (1 * 5 + 2 * 6, 3 * 5 + 4 * 6) == (17, 39)
+    # 00: gradient descent on L = (w - 3)^2 from w = 0
+    def gd(lr, n):
+        w, out = 0.0, []
+        for _ in range(n):
+            w -= lr * 2 * (w - 3)
+            out.append(round(w, 4))
+        return out
+    assert gd(0.25, 3) == [1.5, 2.25, 2.625] and gd(1.0, 4) == [6, 0, 6, 0]
+    # 00: mean, variance, standard deviation; Bayes
+    xs = [4, 8, 6, 2, 10]
+    assert statistics.mean(xs) == 6 and statistics.pvariance(xs) == 8 and near(statistics.pstdev(xs), 2.828)
+    pd_, sens, fpr = 0.02, 0.9, 0.05
+    assert near(sens * pd_, 0.018, 1e-12) and near(fpr * (1 - pd_), 0.049, 1e-12)
+    assert near(sens * pd_ / (sens * pd_ + fpr * (1 - pd_)), 0.2687)
+    # 00: pandas groupby mean
+    rows = [('Weekday', 62), ('Weekend', 90), ('Weekday', 58), ('Weekend', 84), ('Weekday', 65)]
+    assert {k: statistics.mean(v for d, v in rows if d == k) for k in ('Weekday', 'Weekend')} == {'Weekday': 61.666666666666664, 'Weekend': 87}
+
+    # 01: least squares line and a baseline
+    x, y = [1, 2, 3, 4], [3, 5, 7, 10]
+    mx, my = statistics.mean(x), statistics.mean(y)
+    sxy = sum((a - mx) * (b - my) for a, b in zip(x, y))
+    sxx = sum((a - mx) ** 2 for a in x)
+    slope = sxy / sxx
+    assert (mx, my, sxy, sxx, slope, my - slope * mx) == (2.5, 6.25, 11.5, 5, 2.3, 0.5)
+    pred = [round(0.5 + 2.3 * a, 2) for a in x]
+    assert pred == [2.8, 5.1, 7.4, 9.7] and round(0.5 + 2.3 * 5, 2) == 12
+    assert near(statistics.mean(abs(b - my) for b in y), 2.25, 1e-12)
+    assert near(statistics.mean(abs(b - p_) for b, p_ in zip(y, pred)), 0.25, 1e-9)
+
+    # 02: imputation, scaling, splits
+    ages = [22, 25, 27, 30, 90]
+    assert statistics.mean(ages) == 38.8 and statistics.median(ages) == 27
+    v = [10, 20, 30, 40, 50]
+    assert statistics.mean(v) == 30 and statistics.pvariance(v) == 200 and near((50 - 30) / math.sqrt(200), 1.414)
+    assert (20 - 10) / (50 - 10) == 0.25
+    assert (2000 * 70 // 100, 2000 * 15 // 100, 2000 * 15 // 100) == (1400, 300, 300)
+
+    # 03: KNN regression, Bayes on one word, information gain of one split, a linear prediction
+    assert statistics.mean([120, 150, 135]) == 135
+    assert near(0.4 * 0.5 / (0.4 * 0.5 + 0.6 * 0.05), 0.8696)
+    assert near(entropy(['Y'] * 8 + ['N'] * 4), 0.9183) and near(entropy(['Y'] * 2 + ['N'] * 4), 0.9183)
+    assert near(entropy(['Y'] * 8 + ['N'] * 4) - 0.5 * entropy(['Y'] * 2 + ['N'] * 4), 0.4591)
+    assert 10 + 3 * 4 - 2 * 5 == 12
+
+    # 04: metrics from counts, the imbalanced trap, k-fold sizes
+    TP, FP, FN, TN = 40, 10, 20, 130
+    P_, R_ = TP / (TP + FP), TP / (TP + FN)
+    assert (P_, round(R_, 3), round(2 * P_ * R_ / (P_ + R_), 3), (TP + TN) / 200) == (0.8, 0.667, 0.727, 0.85)
+    assert 990 / 1000 == 0.99
+    assert (1000 // 5, 1000 - 1000 // 5) == (200, 800)
+
+    # 05: one neuron, parameter count
+    z = 0.5 * 2 + 1 * (-1) + (-0.5) * 3 + 1
+    assert z == -0.5 and max(0, z) == 0 and near(1 / (1 + math.exp(0.5)), 0.3775)
+    assert (4 * 8 + 8, 8 * 3 + 3, 4 * 8 + 8 + 8 * 3 + 3) == (40, 27, 67)
+
+    # 06: parameters of a conv layer
+    assert 3 * 3 * 3 * 16 + 16 == 448
+    # 07: cosine similarity, softmax of attention scores
+    a, b = (1, 2, 2), (2, 1, 2)
+    assert sum(p * q for p, q in zip(a, b)) == 8 and near(8 / 9, 0.8889)
+    e = [math.exp(t) for t in (2, 1, 0)]
+    assert [round(t / sum(e), 3) for t in e] == [0.665, 0.245, 0.09]
+    assert (round(e[0], 3), round(e[1], 3), round(sum(e), 3)) == (7.389, 2.718, 11.107)
+    # 08: one Q-learning update
+    assert near(0.5 + 0.1 * (1 + 0.9 * 0.8 - 0.5), 0.622, 1e-9)
+    # 09: a new head on a frozen backbone
+    assert 512 * 5 + 5 == 2565
+    print('bank ok')
+
+
 def main():
     laptop_tree()
     nums = list(q1()) + q2() + q3()
@@ -537,6 +627,7 @@ def main():
     mock2()
     mock3()
     mock4()
+    bank()
 
 
 if __name__ == '__main__':

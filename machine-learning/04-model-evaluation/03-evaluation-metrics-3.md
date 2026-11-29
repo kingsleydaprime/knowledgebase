@@ -186,7 +186,7 @@ Work each one out on paper first, then type your answer.
 ## Practice — independent task
 <!-- bite: bd7d2d80-eb4d-46e5-8019-80cbeed06f20 -->
 
-Practice question 1 and past question 2 in the [[machine-learning/ssg-535-question-bank|SSG 535 question bank]] each give a table of actual and predicted values. Calculate every metric the question asks for, then write two sentences on what they mean. **Done when** your table has the total of the squared errors and the total of (y − ȳ)², because R² needs both.
+Practice question 1 and past question 2 in the [[machine-learning/question-bank|question bank]] each give a table of actual and predicted values. Calculate every metric the question asks for, then write two sentences on what they mean. **Done when** your table has the total of the squared errors and the total of (y − ȳ)², because R² needs both.
 
 ## Before moving on
 <!-- bite: 37ef4aac-65fe-4600-85e5-0242d61e4f75 -->

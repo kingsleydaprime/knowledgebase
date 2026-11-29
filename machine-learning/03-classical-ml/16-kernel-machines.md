@@ -185,7 +185,7 @@ Try each one before you open the answer.
 ## Practice — independent task
 <!-- bite: aab09a01-40bc-4192-9d2d-b018d55d0184 -->
 
-Past question 4(b) in the [[machine-learning/ssg-535-question-bank|SSG 535 question bank]] asks you to compare a linear classifier with a kernel SVM on complex non-linear data, covering computational complexity, overfitting, interpretability and scalability. **Done when** you have one advantage and one limitation for each of those four headings and a conclusion. Then check the solution.
+Past question 4(b) in the [[machine-learning/question-bank|question bank]] asks you to compare a linear classifier with a kernel SVM on complex non-linear data, covering computational complexity, overfitting, interpretability and scalability. **Done when** you have one advantage and one limitation for each of those four headings and a conclusion. Then check the solution.
 
 ## Before moving on
 <!-- bite: 2040fb04-ca94-434f-b10f-98771aaddc9a -->

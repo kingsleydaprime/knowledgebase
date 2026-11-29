@@ -177,7 +177,7 @@ Work each one out on paper first, then type your answer.
 ## Practice — independent task
 <!-- bite: 610429f5-f361-4352-8635-492aa457c17b -->
 
-Practice question 2 in the [[machine-learning/ssg-535-question-bank|SSG 535 question bank]] sets a recall rate of at least 60% and an FPR of 20% or less on 10,000 instances. Work out the precision, recall and F1-score at those limits. **Done when** you have stated your assumption about how many positives there are.
+Practice question 2 in the [[machine-learning/question-bank|question bank]] sets a recall rate of at least 60% and an FPR of 20% or less on 10,000 instances. Work out the precision, recall and F1-score at those limits. **Done when** you have stated your assumption about how many positives there are.
 
 ## Before moving on
 <!-- bite: 242dad15-5897-4099-b1f0-d12dcda7f378 -->

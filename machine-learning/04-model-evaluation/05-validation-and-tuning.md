@@ -226,7 +226,7 @@ Work each one out on paper first, then type your answer.
 
 Cross-validation splits the data repeatedly so every sample is tested once, which gives a steadier score and shows its spread, at K times the cost.
 
-**Next:** [[machine-learning/ssg-535-question-bank|SSG 535 question bank]]. That is the end of the SSG 535 material. Attempt the past paper closed-book.
+**Next:** [[machine-learning/question-bank|question bank]]. That is the end of the SSG 535 material. Attempt the past paper closed-book.
 
 ## Related
 <!-- bite: 71661771-2ac7-4e56-a09b-5b3460aad805 -->
