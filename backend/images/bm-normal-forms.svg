@@ -1,0 +1,35 @@
+<svg role="img" width="714pt" height="100pt"
+ viewBox="0.00 0.00 714.00 100.00" xmlns="http://www.w3.org/2000/svg">
+<title>The first three normal forms, each one a rule on top of the last</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 82.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-82.08 695.55,-82.08 695.55,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M152.85,-57.33C152.85,-57.33 12,-57.33 12,-57.33 6,-57.33 0,-51.33 0,-45.33 0,-45.33 0,-18.75 0,-18.75 0,-12.75 6,-6.75 12,-6.75 12,-6.75 152.85,-6.75 152.85,-6.75 158.85,-6.75 164.85,-12.75 164.85,-18.75 164.85,-18.75 164.85,-45.33 164.85,-45.33 164.85,-51.33 158.85,-57.33 152.85,-57.33"/>
+<text xml:space="preserve" text-anchor="middle" x="82.42" y="-39.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1st normal form</text>
+<text xml:space="preserve" text-anchor="middle" x="82.42" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one value in each cell:</text>
+<text xml:space="preserve" text-anchor="middle" x="82.42" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no lists, no &quot;x2, suya x1&quot;</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M441.45,-64.08C441.45,-64.08 212.85,-64.08 212.85,-64.08 206.85,-64.08 200.85,-58.08 200.85,-52.08 200.85,-52.08 200.85,-12 200.85,-12 200.85,-6 206.85,0 212.85,0 212.85,0 441.45,0 441.45,0 447.45,0 453.45,-6 453.45,-12 453.45,-12 453.45,-52.08 453.45,-52.08 453.45,-58.08 447.45,-64.08 441.45,-64.08"/>
+<text xml:space="preserve" text-anchor="middle" x="327.15" y="-46.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2nd normal form</text>
+<text xml:space="preserve" text-anchor="middle" x="327.15" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">every column needs the WHOLE key:</text>
+<text xml:space="preserve" text-anchor="middle" x="327.15" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">nothing that depends on the dish alone</text>
+<text xml:space="preserve" text-anchor="middle" x="327.15" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sits in order_items</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M165.26,-32.04C173.55,-32.04 182.11,-32.04 190.77,-32.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="190.69,-34.84 198.69,-32.04 190.69,-29.24 190.69,-34.84"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M665.55,-64.08C665.55,-64.08 501.45,-64.08 501.45,-64.08 495.45,-64.08 489.45,-58.08 489.45,-52.08 489.45,-52.08 489.45,-12 489.45,-12 489.45,-6 495.45,0 501.45,0 501.45,0 665.55,0 665.55,0 671.55,0 677.55,-6 677.55,-12 677.55,-12 677.55,-52.08 677.55,-52.08 677.55,-58.08 671.55,-64.08 665.55,-64.08"/>
+<text xml:space="preserve" text-anchor="middle" x="583.5" y="-46.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3rd normal form</text>
+<text xml:space="preserve" text-anchor="middle" x="583.5" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">nothing depends on another</text>
+<text xml:space="preserve" text-anchor="middle" x="583.5" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">non&#45;key column: the fee</text>
+<text xml:space="preserve" text-anchor="middle" x="583.5" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">lives with the area</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M453.83,-32.04C462.57,-32.04 471.31,-32.04 479.89,-32.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="479.63,-34.84 487.63,-32.04 479.63,-29.24 479.63,-34.84"/>
+</g>
+</g>
+</svg>

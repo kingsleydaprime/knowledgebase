@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 150" width="660" height="150" role="img">
+<title>Orders with fried rice, counted two ways from 1,000 orders</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="220.0" y="49.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">items LIKE '%rice%'</text>
+<rect x="230.0" y="34.0" width="300.0" height="22.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="538.0" y="50.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">500 orders</text>
+<text x="220.0" y="89.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">the real answer</text>
+<rect x="230.0" y="74.0" width="150.0" height="22.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="388.0" y="90.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">250 orders</text>
+<text x="330.0" y="136.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Orders with fried rice, counted two ways from 1,000 orders</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg role="img" width="379pt" height="166pt"
+ viewBox="0.00 0.00 379.00 166.00" xmlns="http://www.w3.org/2000/svg">
+<title>What decides what: the order decides its area, and the area decides the fee, so the fee belongs with the area</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 148)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-148 361.45,-148 361.45,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M61.35,-69C61.35,-69 12,-69 12,-69 6,-69 0,-63 0,-57 0,-57 0,-45 0,-45 0,-39 6,-33 12,-33 12,-33 61.35,-33 61.35,-33 67.35,-33 73.35,-39 73.35,-45 73.35,-45 73.35,-57 73.35,-57 73.35,-63 67.35,-69 61.35,-69"/>
+<text xml:space="preserve" text-anchor="middle" x="36.68" y="-45.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders.id</text>
+</g>
+<g id="node2" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M169.9,-130C169.9,-130 134.8,-130 134.8,-130 128.8,-130 122.8,-124 122.8,-118 122.8,-118 122.8,-106 122.8,-106 122.8,-100 128.8,-94 134.8,-94 134.8,-94 169.9,-94 169.9,-94 175.9,-94 181.9,-100 181.9,-106 181.9,-106 181.9,-118 181.9,-118 181.9,-124 175.9,-130 169.9,-130"/>
+<text xml:space="preserve" text-anchor="middle" x="152.35" y="-106.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">phone</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M72.4,-69.63C85.59,-76.71 100.67,-84.8 114.09,-92"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="112.49,-94.32 120.86,-95.64 115.14,-89.39 112.49,-94.32"/>
+</g>
+<g id="node3" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M167.35,-69C167.35,-69 137.35,-69 137.35,-69 131.35,-69 125.35,-63 125.35,-57 125.35,-57 125.35,-45 125.35,-45 125.35,-39 131.35,-33 137.35,-33 137.35,-33 167.35,-33 167.35,-33 173.35,-33 179.35,-39 179.35,-45 179.35,-45 179.35,-57 179.35,-57 179.35,-63 173.35,-69 167.35,-69"/>
+<text xml:space="preserve" text-anchor="middle" x="152.35" y="-45.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">area</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M73.96,-51C87.24,-51 102.25,-51 115.49,-51"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="115.26,-53.8 123.26,-51 115.26,-48.2 115.26,-53.8"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M331.45,-36C331.45,-36 279.1,-36 279.1,-36 273.1,-36 267.1,-30 267.1,-24 267.1,-24 267.1,-12 267.1,-12 267.1,-6 273.1,0 279.1,0 279.1,0 331.45,0 331.45,0 337.45,0 343.45,-6 343.45,-12 343.45,-12 343.45,-24 343.45,-24 343.45,-30 337.45,-36 331.45,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="305.27" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">fee_kobo</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#9ca3af" stroke-dasharray="5,2" d="M62.83,-32.42C76.21,-23.69 93.38,-14.23 110.35,-9.75 159.37,3.19 217.74,-1.93 257.55,-8.35"/>
+<polygon fill="#9ca3af" stroke="#9ca3af" points="256.91,-11.08 265.26,-9.66 257.84,-5.56 256.91,-11.08"/>
+<text xml:space="preserve" text-anchor="middle" x="152.35" y="-10.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#6b7280">only through area</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#dc2626" stroke-width="2" d="M179.98,-45.18C201.01,-40.58 230.91,-34.04 256.11,-28.53"/>
+<polygon fill="#dc2626" stroke="#dc2626" stroke-width="2" points="256.41,-31.33 263.63,-26.89 255.21,-25.86 256.41,-31.33"/>
+<text xml:space="preserve" text-anchor="middle" x="230.72" y="-38.26" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">decides</text>
+</g>
+</g>
+</svg>

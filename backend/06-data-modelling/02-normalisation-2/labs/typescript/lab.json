@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/06-data-modelling/02-normalisation-2/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "depends.test.ts"]],
+  "embedded": ["depends.ts", "flat.sql", "fees.sql", "shop.sql"]
+}

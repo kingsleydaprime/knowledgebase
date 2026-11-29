@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/06-data-modelling/01-normalisation-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "facts.test.ts"]],
+  "embedded": ["facts.ts", "wide.sql", "split.sql"]
+}

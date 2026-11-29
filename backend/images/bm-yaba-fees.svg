@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 210" width="700" height="210" role="img">
+<title>After a careless update, the 250 Yaba orders disagree about the Yaba fee</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="350.0" y="30.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the 250 orders delivered to Yaba</text>
+<rect x="60.0" y="50.0" width="522.0" height="40.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="582.0" y="50.0" width="58.0" height="40.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="321.0" y="76.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">225 orders say ₦1,000</text>
+<text x="636.0" y="112.0" font-size="12.5" fill="#dc2626" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">25 say ₦1,300</text>
+<text x="350.0" y="150.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">breaks(db, "orders", "area", "fee_kobo") → [{ key: "Yaba", seen: [100000, 130000] }]</text>
+<text x="350.0" y="180.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">with an areas table, the same change is one row and there is nothing to disagree with</text>
+</svg>

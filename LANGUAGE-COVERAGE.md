@@ -10,9 +10,9 @@
 
 <!-- COVERAGE:START -->
 
-**40 of 542 single-language lessons have a companion.**
+**40 of 544 single-language lessons have a companion.**
 
-By area: backend 167 · dsa 67 · machine-learning 39 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · game-development 2 · programming-language-theory 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1 · research 1
+By area: backend 169 · dsa 67 · machine-learning 39 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · game-development 2 · programming-language-theory 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1 · research 1
 
 | Priority | Lesson | Written in | Companion |
 |---|---|---|---|
@@ -111,6 +111,8 @@ By area: backend 167 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | other | [[backend/05-database-internals/11-orms-and-n-plus-1/index\|backend/05-database-internals/11-orms-and-n-plus-1/index]] | TS/JS | — |
 | other | [[backend/05-database-internals/12-the-connection-pool/index\|backend/05-database-internals/12-the-connection-pool/index]] | TS/JS | — |
 | other | [[backend/05-database-internals/13-migrations-on-a-live-table/index\|backend/05-database-internals/13-migrations-on-a-live-table/index]] | TS/JS | — |
+| other | [[backend/06-data-modelling/01-normalisation-1/index\|backend/06-data-modelling/01-normalisation-1/index]] | TS/JS | — |
+| other | [[backend/06-data-modelling/02-normalisation-2/index\|backend/06-data-modelling/02-normalisation-2/index]] | TS/JS | — |
 | other | [[backend/08-cross-cutting/01-validation-and-dtos\|backend/08-cross-cutting/01-validation-and-dtos]] | TS/JS | — |
 | other | [[backend/08-cross-cutting/02-configuration-and-secrets\|backend/08-cross-cutting/02-configuration-and-secrets]] | TS/JS | — |
 | other | [[backend/15-testing-and-hardening/03-load-and-performance-testing\|backend/15-testing-and-hardening/03-load-and-performance-testing]] | TS/JS | — |

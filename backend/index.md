@@ -90,6 +90,11 @@ How a request physically travels, built by hand in a small `wire/` folder. See t
 - [[backend/05-database-internals/12-the-connection-pool/index|12 — The Connection Pool: Sizing It, Waiting for It, Leaking It]]: Requests waiting for a connection, a leak that empties the pool, and choosing its size.
 - [[backend/05-database-internals/13-migrations-on-a-live-table/index|13 — Migrations on a Live Table: Changing the Schema While Orders Keep Coming]]: The lock queue, lock timeouts, building indexes concurrently, and expand, migrate, contract.
 
+### 06. Data Modelling
+
+- [[backend/06-data-modelling/01-normalisation-1/index|01 — Normalisation 1: One Fact, One Place]]: Three ways a wide table goes wrong, and splitting it so each fact is stored once.
+- [[backend/06-data-modelling/02-normalisation-2/index|02 — Normalisation 2: Splitting Tables by What Depends on What]]: Testing what decides what, the first three normal forms, and the price paid against the menu price.
+
 ### 07. Auth
 
 - [[backend/07-auth/01-authentication-flows|Authentication Flows]]: checking who someone is: passwords, sessions and tokens.

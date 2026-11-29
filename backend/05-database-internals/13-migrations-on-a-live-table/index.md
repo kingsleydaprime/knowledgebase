@@ -250,7 +250,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 684a1f39-aa7e-4cbb-9210-4aec1d3ecaca -->
 
-That's the section: how the database finds rows (indexes, B-trees and LSM trees), how it decides to (plans and statistics), how it keeps requests from corrupting each other (transactions and isolation), and how the code around it can help or hurt (ORMs, pools, migrations). Next, section 06, Data Modelling, is about the shape of the data itself: normalising, denormalising, and splitting a table that has outgrown one machine.
+That's the section: how the database finds rows (indexes, B-trees and LSM trees), how it decides to (plans and statistics), how it keeps requests from corrupting each other (transactions and isolation), and how the code around it can help or hurt (ORMs, pools, migrations). Next, section 06, Data Modelling, starting with [[backend/06-data-modelling/01-normalisation-1/index|Normalisation 1]], is about the shape of the data itself: normalising, denormalising, and splitting a table that has outgrown one machine.
 
 ## Related
 <!-- bite: 9ebcc7ba-0244-4aaa-a0c0-7863b4a1df6c -->
