@@ -123,7 +123,7 @@ for name, model in models.items():
 ## Step 1: why one loop works for every model
 <!-- bite: 06e3d72b-31ac-44e6-8fe9-8272be88ae4d -->
 
-Look at the loop. The three models learn in completely different ways: one averages, one draws a straight-line rule, one builds a tree of yes/no questions ([[machine-learning/03-classical-ml/05-decision-trees-1|Decision Trees 1]]). But the loop body is **the same two lines for all three**. That's what "learn one, know them all" means. `max_depth=3` is a setting you choose when you make the model (lesson [[machine-learning/04-model-evaluation/05-validation-and-tuning|Validation and Tuning]] explains how to choose it well).
+Look at the loop. The three models learn in completely different ways: one averages, one draws a straight-line rule, one builds a tree of yes/no questions ([[machine-learning/05-classical-ml/05-decision-trees-1|Decision Trees 1]]). But the loop body is **the same two lines for all three**. That's what "learn one, know them all" means. `max_depth=3` is a setting you choose when you make the model (lesson [[machine-learning/06-model-evaluation/05-validation-and-tuning|Validation and Tuning]] explains how to choose it well).
 
 ## Step 1: run it and read the scores
 <!-- bite: 64da9735-c39a-4d61-bd65-5aed3d81c79a -->
@@ -149,7 +149,7 @@ Read it like Mama Put would:
 2. **Both real models** miss by about 8. That's about 6 plates a day saved, nearly 2,000 plates over a year.
 3. **They tie.** The hidden rule is just numbers added together, which is exactly the shape a linear model draws, and a tree with three yes/no questions can copy it too. On messier data they'd differ.
 
-Why still 8 plates off and not 0? Partly the daily luck (`random.gauss(0, 6)` in `make_data.py`), which no model can predict. And partly the slow growth: the models learned from 2024 and 2025 is busier. Section 02 deals with that.
+Why still 8 plates off and not 0? Partly the daily luck (`random.gauss(0, 6)` in `make_data.py`), which no model can predict. And partly the slow growth: the models learned from 2024 and 2025 is busier. Section 03 deals with that.
 
 **Done when:** your three scores match these.
 
@@ -166,7 +166,7 @@ The most common one is `StandardScaler`. To see why we need it, look at what goe
 ## Why scaling matters: a problem with distance
 <!-- bite: 7d485d08-37eb-429b-b13b-b87e901c5895 -->
 
-Lesson 03-01 teaches **k-nearest neighbours** (KNN): to predict a new day, find the past days most **like** it, and average what they sold. "Like" means close, measured as a distance between rows.
+Lesson 05-01 teaches **k-nearest neighbours** (KNN): to predict a new day, find the past days most **like** it, and average what they sold. "Like" means close, measured as a distance between rows.
 
 Now add temperature as a feature. A new day: rained, 31°C. Two past days:
 
@@ -207,7 +207,7 @@ After scaling, every feature has mean 0 and spread 1, whether it started in degr
 
 Here's the mistake to avoid. The scaler must learn its mean and spread from the **training** data only, then use those same numbers on the test data.
 
-Why? The test set is the future. If the scaler learned from it, information about the future would leak into the preparation, and your test score would look better than it really is. This is called **data leakage**, and it's one of the most common mistakes in ML. [[machine-learning/02-working-with-data/03-train-val-test-splits|Train, validation and test splits]] comes back to it.
+Why? The test set is the future. If the scaler learned from it, information about the future would leak into the preparation, and your test score would look better than it really is. This is called **data leakage**, and it's one of the most common mistakes in ML. [[machine-learning/03-working-with-data/03-train-val-test-splits|Train, validation and test splits]] comes back to it.
 
 So the pattern is:
 
@@ -303,7 +303,7 @@ Now the sentence from the start of this lesson makes sense. scikit-learn has one
 2. **Transformers** have `fit(X)` and `transform(X)`.
 3. **Pipelines** join them, and behave like a model.
 
-Everything bigger in scikit-learn is built on that contract. **Cross-validation** (testing on several different splits, not just one) calls `fit` and `predict` for you many times. **Grid search** (trying many settings, like `max_depth=2, 3, 4…`, to find the best) does the same. They work with any model or pipeline, because they only ever call `fit` and `predict`. You'll use both in [[machine-learning/04-model-evaluation/05-validation-and-tuning|Validation and Tuning]].
+Everything bigger in scikit-learn is built on that contract. **Cross-validation** (testing on several different splits, not just one) calls `fit` and `predict` for you many times. **Grid search** (trying many settings, like `max_depth=2, 3, 4…`, to find the best) does the same. They work with any model or pipeline, because they only ever call `fit` and `predict`. You'll use both in [[machine-learning/06-model-evaluation/05-validation-and-tuning|Validation and Tuning]].
 
 ## Practice: add a fourth model
 <!-- bite: 096e1060-96cf-4aaf-b4ff-792c275b4201 -->
@@ -418,14 +418,14 @@ Try each one before you open the answer.
 
 Test a model on data it has never seen (for time data, train on the past and test on the future), score it with the mean absolute error, and always compare it with a baseline. Swapping models is one line because they all share `fit` and `predict`. Transformers have `fit` and `transform`; a scaler puts features on the same footing, and must be fitted on training data only. A pipeline joins them, so it can't be done in the wrong order.
 
-**Next:** [[machine-learning/02-working-with-data/index|Working with Data]]. Mama Put's data has been perfectly clean so far. Real data has missing days, typos and features hiding inside dates, and that's where section 02 begins.
+**Next:** [[machine-learning/03-working-with-data/index|Working with Data]]. Mama Put's data has been perfectly clean so far. Real data has missing days, typos and features hiding inside dates, and that's where section 03 begins.
 
 ## Related
 <!-- bite: 498b07a6-94b7-4c85-be4d-82cf94955820 -->
 
-- [[machine-learning/04-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]]: MAE and the other ways to score a regression
-- [[machine-learning/02-working-with-data/02-feature-engineering-and-scaling|Feature Engineering and Scaling]]: scaling methods, and when each fits
-- [[machine-learning/03-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]]: how KNN predicts
+- [[machine-learning/06-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]]: MAE and the other ways to score a regression
+- [[machine-learning/03-working-with-data/02-feature-engineering-and-scaling|Feature Engineering and Scaling]]: scaling methods, and when each fits
+- [[machine-learning/05-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]]: how KNN predicts
 
 ## About this lesson
 <!-- bite: fc5b55ec-e07c-45a6-971b-8e9b2d6341d9 -->

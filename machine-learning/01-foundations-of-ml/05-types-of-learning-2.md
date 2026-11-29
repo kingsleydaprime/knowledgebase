@@ -87,7 +87,7 @@ The orange cross in each group is its **centre**: the average of its points. For
 - orders per week: $(5 + 6 + 5 + 6) \div 4 = 5.5$
 - plates per order: $(1 + 1 + 2 + 1) \div 4 = 1.25$
 
-The k-means algorithm in [[machine-learning/03-classical-ml/17-clustering-1|Clustering 1]] finds these centres by itself, by guessing centres and moving them to the average of their points again and again. Now Mama Put can do something useful with it: a "family pack" deal for one group, a quick lunch queue for the other.
+The k-means algorithm in [[machine-learning/05-classical-ml/17-clustering-1|Clustering 1]] finds these centres by itself, by guessing centres and moving them to the average of their points again and again. Now Mama Put can do something useful with it: a "family pack" deal for one group, a quick lunch queue for the other.
 
 ## Job 2: squeezing many columns into a few (dimensionality reduction)
 <!-- bite: 13cacde5-7ff7-432b-969a-6d49219c2a30 -->
@@ -98,7 +98,7 @@ Sometimes a dataset has far too many features to look at. The breast cancer data
 
 A **dimension** here just means one feature, one column. Reducing dimensions means fewer columns.
 
-For Mama Put: if she tracked 15 things about each day (rain, temperature, humidity, wind, cloud…), many of them are really "is the weather bad?" said in different ways. Squeezing them down gives the model fewer, cleaner inputs. The main method is PCA (principal component analysis), taught in [[machine-learning/03-classical-ml/19-dimensionality-reduction-pca|Dimensionality Reduction with PCA]].
+For Mama Put: if she tracked 15 things about each day (rain, temperature, humidity, wind, cloud…), many of them are really "is the weather bad?" said in different ways. Squeezing them down gives the model fewer, cleaner inputs. The main method is PCA (principal component analysis), taught in [[machine-learning/05-classical-ml/19-dimensionality-reduction-pca|Dimensionality Reduction with PCA]].
 
 ## Job 3: spotting the unusual (anomaly detection)
 <!-- bite: f49057a9-92ee-484d-a3c6-c6b44ae7c762 -->
@@ -125,7 +125,7 @@ If clustering says Mama Put has three customer groups instead of two, who is rig
 
 1. **Does it make sense to a person?** "Office workers" and "families" are groups she recognises. A group that mixes everything is useless.
 2. **Is it useful?** Does a family pack actually sell?
-3. **Numbers that measure tightness**, like how close each point is to its centre (the elbow method in [[machine-learning/03-classical-ml/18-clustering-2|Clustering 2]]).
+3. **Numbers that measure tightness**, like how close each point is to its centre (the elbow method in [[machine-learning/05-classical-ml/18-clustering-2|Clustering 2]]).
 
 So unsupervised learning is often a **first look** at data: it tells you what's there, and then you decide what to predict. That's the hand-off to part 3. Unsupervised learning uses no answers and supervised uses all of them. What if you have a few?
 
@@ -210,8 +210,8 @@ Unsupervised learning gets inputs only, no answers. Its three main jobs are clus
 ## Related
 <!-- bite: 253ba70a-176f-4798-ae87-764b8bba4363 -->
 
-- [[machine-learning/03-classical-ml/17-clustering-1|Clustering 1]]: k-means, worked step by step
-- [[machine-learning/03-classical-ml/19-dimensionality-reduction-pca|Dimensionality Reduction with PCA]]: squeezing columns, done properly
+- [[machine-learning/05-classical-ml/17-clustering-1|Clustering 1]]: k-means, worked step by step
+- [[machine-learning/05-classical-ml/19-dimensionality-reduction-pca|Dimensionality Reduction with PCA]]: squeezing columns, done properly
 - [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|Types of Learning 1]]: supervised learning, for comparison
 
 ## About this lesson

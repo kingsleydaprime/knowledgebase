@@ -240,7 +240,7 @@ Try each one before you open the answer.
 - [[computer-graphics/23-rasterisation|Rasterisation]] — what happens after this
 - [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]] — the basic matrices, by hand
 - [[computer-graphics/10-clipping|Clipping]] — the clipping algorithms
-- [[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/index|Linear Algebra]] — the prerequisite
+- [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear Algebra]] — the prerequisite
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

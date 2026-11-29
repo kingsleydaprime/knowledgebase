@@ -26,7 +26,7 @@ Two marks each.
 2. **Structural (syntactic) models** describe a pattern as simple parts and the relationships between them, like a grammar: a character as strokes joined in a certain way. **Advantage:** they capture structure and relationships, and the description can be read and explained. **Disadvantage:** the rules are hard to write and they cope badly with noisy data.
 3. **Neural-network models** learn their own features from raw data by adjusting many weights. **Advantage:** high accuracy on complex, noisy data such as images and speech. **Disadvantage:** they need a lot of labelled data and computing power, and it's hard to explain why they made a decision.
 
-**Revise:** [[machine-learning/03-classical-ml/22-pattern-recognition-2|Pattern Recognition 2]].
+**Revise:** [[machine-learning/05-classical-ml/22-pattern-recognition-2|Pattern Recognition 2]].
 
 </details>
 
@@ -56,7 +56,7 @@ With the aid of a block diagram, design a pattern-recognition system that takes 
 
 **Training, or enrolment (2 marks):** at the start of the semester each student scans the same finger several times; the system extracts the minutiae and stores a template, labelled with the matric number. Testing then checks the false-accept and false-reject rates on scans not used for enrolment, and the threshold is tuned to balance them.
 
-**Revise:** [[machine-learning/03-classical-ml/21-pattern-recognition-1|Pattern Recognition 1]], [[machine-learning/03-classical-ml/22-pattern-recognition-2|Pattern Recognition 2]].
+**Revise:** [[machine-learning/05-classical-ml/21-pattern-recognition-1|Pattern Recognition 1]], [[machine-learning/05-classical-ml/22-pattern-recognition-2|Pattern Recognition 2]].
 
 </details>
 
@@ -129,7 +129,7 @@ The two classifiers disagree. Explain why, and say which answer you trust. (4 ma
 1. **Why they disagree (2 marks):** class P isn't one bell: it's two clumps, 2–3 and 11–12, with nothing in between. A single Gaussian can't represent that, so it draws one wide hump (variance 18.96) right across the empty middle, and gives P a fair density at 9, where P has no data at all. Q is one tight clump around 7.2, so its narrow Gaussian falls off fast by 9.
 2. **Which to trust (2 marks):** the Parzen window's **Q**. It looks only at the points actually near 9, and the two nearest points (the 8s, 1 away) are both Q, while P's nearest is 11, 2 away. The parametric classifier failed because its assumption about the shape of class P was wrong, which is exactly the disadvantage of parametric methods.
 
-**Revise:** [[machine-learning/03-classical-ml/23-parametric-and-non-parametric-classifiers-1|Parametric and Non-Parametric Classifiers 1]].
+**Revise:** [[machine-learning/05-classical-ml/23-parametric-and-non-parametric-classifiers-1|Parametric and Non-Parametric Classifiers 1]].
 
 </details>
 

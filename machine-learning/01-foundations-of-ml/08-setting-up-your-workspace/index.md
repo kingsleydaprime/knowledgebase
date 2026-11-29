@@ -60,7 +60,7 @@ The rest of the terms are about running code, and about speed.
 8. **Jupyter notebook**: This is a file ending in `.ipynb` where code is split into small boxes called **cells**, and each cell's result shows right under it.
 9. **Kernel**: This is the Python program running behind a notebook. It remembers everything earlier cells created.
 10. **GPU**: The letters stand for graphics processing unit. It is the chip that draws your screen, and it's also very fast at the maths deep learning needs.
-11. **CUDA**: This is NVIDIA's software that lets programs use an NVIDIA GPU for maths. You only need it for deep learning, from section 05.
+11. **CUDA**: This is NVIDIA's software that lets programs use an NVIDIA GPU for maths. You only need it for deep learning, from section 08.
 
 ## Seeing how the pieces fit
 <!-- bite: 804fbc03-9ee5-4f8f-88e2-1743c7eca054 -->
@@ -202,7 +202,7 @@ Each of the six packages has one job. Lesson 09 shows each one working, so this 
 5. **jupyterlab**: the notebook app.
 6. **ipykernel**: lets notebooks run with this `.venv`'s Python.
 
-PyTorch, for deep learning, is big (about 1 GB), so we leave it until section 05, when you need it.
+PyTorch, for deep learning, is big (about 1 GB), so we leave it until section 08, when you need it.
 
 ## Step 6: check everything works
 <!-- bite: 9848c8d3-ea76-46dc-b894-b50191359d70 -->
@@ -312,7 +312,7 @@ mama-put-ml/
 ## About GPUs: you don't need one yet
 <!-- bite: 0c91ea8c-564a-4f87-8386-297c8d7c1fa8 -->
 
-You'll read online that ML needs a powerful GPU. For this subject, **it doesn't, until deep learning in section 05**, and even then small models train fine on an ordinary laptop's CPU, just slower.
+You'll read online that ML needs a powerful GPU. For this subject, **it doesn't, until deep learning in section 08**, and even then small models train fine on an ordinary laptop's CPU, just slower.
 
 When you do want a GPU:
 
@@ -396,16 +396,16 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 1b59f5de-10c6-4d9b-8b61-b5b066dab282 -->
 
-Python is installed once; each project gets its own `.venv`, which you activate in every new terminal (look for `(.venv)`). pip installs packages from PyPI, listed in `requirements.txt`. Explore in notebooks, keep finished work in `.py` scripts, and restart and run all before trusting a notebook. You don't need a GPU until section 05.
+Python is installed once; each project gets its own `.venv`, which you activate in every new terminal (look for `(.venv)`). pip installs packages from PyPI, listed in `requirements.txt`. Explore in notebooks, keep finished work in `.py` scripts, and restart and run all before trusting a notebook. You don't need a GPU until section 08.
 
 **Next:** [[machine-learning/01-foundations-of-ml/09-the-ml-toolkit|The ML Toolkit]]. The workspace is ready but empty. Next, you make Mama Put's two years of sales data and look at it with the libraries you just installed.
 
 ## Related
 <!-- bite: 09ac8c35-8369-40c0-8ebe-b38247cbb55e -->
 
-- [[machine-learning/00-prerequisites/02-python-and-data-tools/01-python-for-data|Python for Data]]: the Python you'll be typing
+- [[machine-learning/02-python-and-data-tools/01-python-for-data|Python for Data]]: the Python you'll be typing
 - [[devops/index|DevOps]]: environments and dependencies, from the operations side
-- [[machine-learning/10-mlops/index|MLOps]]: where this workspace grows into a reproducible pipeline
+- [[machine-learning/13-mlops/index|MLOps]]: where this workspace grows into a reproducible pipeline
 
 ## About this lesson
 <!-- bite: d257b5f5-e2aa-49c1-b68d-a14e4d3d15cd -->

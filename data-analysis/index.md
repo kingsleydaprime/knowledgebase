@@ -56,7 +56,7 @@ Read in order. Note 01 sets the frame, note 02 is the main skill, and notes 04 a
 - [[data-engineering/index|Data Engineering]]: the layer that collects and stores the data.
 - [[data-science/index|Data Scientist]]: careful statistics, experiments, and telling cause from coincidence.
 - [[data-science/05-data-visualization|Data Visualisation]]: choosing charts that don't mislead.
-- [[machine-learning/00-prerequisites/02-python-and-data-tools/index|Python data tools]]: the analyst's second tool after SQL.
+- [[machine-learning/02-python-and-data-tools/index|Python data tools]]: the analyst's second tool after SQL.
 
 ---
 

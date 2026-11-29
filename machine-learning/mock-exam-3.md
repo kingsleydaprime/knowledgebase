@@ -48,7 +48,7 @@ What is a Bayesian network, and what is a conditional probability table (CPT)? D
 
 **What to check in your drawing:** five nodes; arrows R → L, O → L, L → C and L → M, and no others; no cycles.
 
-**Revise:** [[machine-learning/03-classical-ml/13-bayesian-networks-1|Bayesian Networks 1]].
+**Revise:** [[machine-learning/05-classical-ml/13-bayesian-networks-1|Bayesian Networks 1]].
 
 </details>
 
@@ -86,7 +86,7 @@ $$P(R \mid L) = \frac{P(L, R)}{P(L)} = \frac{0.216}{0.398} \approx 0.543$$
 
 Knowing he was late raises the chance it rained from 0.3 to about 0.54: evidence flows backwards along the arrow.
 
-**Revise:** [[machine-learning/03-classical-ml/14-bayesian-networks-2|Bayesian Networks 2]] (the burglary examples, and summing out variables).
+**Revise:** [[machine-learning/05-classical-ml/14-bayesian-networks-2|Bayesian Networks 2]] (the burglary examples, and summing out variables).
 
 </details>
 
@@ -109,7 +109,7 @@ One mark per step, in this order:
 
 The order matters: you can't choose features before you have data, and evaluating on the training data would hide overfitting.
 
-**Revise:** [[machine-learning/03-classical-ml/21-pattern-recognition-1|Pattern Recognition 1]].
+**Revise:** [[machine-learning/05-classical-ml/21-pattern-recognition-1|Pattern Recognition 1]].
 
 </details>
 
@@ -126,7 +126,7 @@ Tomatoes are scored from 1 to 10 for colour and firmness. Fresh: (7, 8), (8, 9),
 
 **Parametric? (1 mark)** Yes. After training the whole model is a fixed number of values, two means, however many tomatoes it was trained on. That fixed set of parameters is what makes it parametric.
 
-**Revise:** [[machine-learning/03-classical-ml/22-pattern-recognition-2|Pattern Recognition 2]] (a worked statistical model).
+**Revise:** [[machine-learning/05-classical-ml/22-pattern-recognition-2|Pattern Recognition 2]] (a worked statistical model).
 
 </details>
 
@@ -143,7 +143,7 @@ A classifier is tested on 100 cases: 50 true positives, 10 false negatives, 8 fa
 4. **Kappa (1 mark).** $\kappa = \frac{p_o - p_e}{1 - p_e} = \frac{0.82 - 0.516}{0.484} \approx 0.63$.
 5. **Why lower (1 mark).** A classifier that guessed at random, with the same share of "positive" answers, would already agree with the truth 51.6% of the time. Kappa only counts the agreement beyond that luck, so it's an honest measure, especially when one class is more common.
 
-**Revise:** [[machine-learning/03-classical-ml/24-parametric-and-non-parametric-classifiers-2|Parametric and Non-Parametric Classifiers 2]] (Cohen's kappa).
+**Revise:** [[machine-learning/05-classical-ml/24-parametric-and-non-parametric-classifiers-2|Parametric and Non-Parametric Classifiers 2]] (Cohen's kappa).
 
 </details>
 
@@ -162,7 +162,7 @@ What is the difference between a parametric and a non-parametric classifier? Giv
 - **Non-parametric (1 mark):** it assumes no fixed form, and its model grows with the data. Examples: KNN, the Parzen window, decision trees.
 - **Advantages (2 marks).** Parametric: fast and needs little data, if its assumption is right. Non-parametric: flexible, so it follows any shape of data, but it needs more data and more memory.
 
-**Revise:** [[machine-learning/03-classical-ml/23-parametric-and-non-parametric-classifiers-1|Parametric and Non-Parametric Classifiers 1]].
+**Revise:** [[machine-learning/05-classical-ml/23-parametric-and-non-parametric-classifiers-1|Parametric and Non-Parametric Classifiers 1]].
 
 </details>
 
@@ -184,7 +184,7 @@ Using the two classes above (A: 1, 3, 3, 11, 12; B: 6, 7, 7, 8, 7), fit a Gaussi
 
 A's density is higher, so the Gaussian classifier says **A**. B's bell curve is so narrow that 8.8, only 1.8 from its mean, is already far out in its tail.
 
-**Revise:** [[machine-learning/03-classical-ml/23-parametric-and-non-parametric-classifiers-1|Parametric and Non-Parametric Classifiers 1]].
+**Revise:** [[machine-learning/05-classical-ml/23-parametric-and-non-parametric-classifiers-1|Parametric and Non-Parametric Classifiers 1]].
 
 </details>
 
@@ -201,7 +201,7 @@ For the same two classes (A: 1, 3, 3, 11, 12; B: 6, 7, 7, 8, 7) and the new valu
 
 **Why they differ (2 marks).** The Gaussian classifier assumed each class is one bell curve. Class A isn't: it is two separate bunches (around 2 and around 11), so its fitted Gaussian is centred on 6, where A has no points, and is very wide. That wrong assumption gives A a high density at 8.8. The non-parametric methods look only at the actual points near 8.8, which are all B. When the parametric assumption is wrong, the parametric classifier is confidently wrong.
 
-**Revise:** [[machine-learning/03-classical-ml/23-parametric-and-non-parametric-classifiers-1|Parametric and Non-Parametric Classifiers 1]].
+**Revise:** [[machine-learning/05-classical-ml/23-parametric-and-non-parametric-classifiers-1|Parametric and Non-Parametric Classifiers 1]].
 
 </details>
 
@@ -224,7 +224,7 @@ With the aid of a diagram, explain the margin and the support vectors of a suppo
 
 **What to check in your drawing:** two classes of points; a boundary line between them; two dashed margin lines, parallel to it and equally far on each side; the support vectors on the margin lines marked.
 
-**Revise:** [[machine-learning/03-classical-ml/16-kernel-machines|Kernel Machines]].
+**Revise:** [[machine-learning/05-classical-ml/16-kernel-machines|Kernel Machines]].
 
 </details>
 
@@ -245,7 +245,7 @@ They agree. The kernel needed one dot product in 2D and a square; the long way n
 
 **The boundary (2 marks).** $(2, 3)$: $2 + 3 - 6 = -1 < 0$, so **not Yes**. $(5, 4)$: $5 + 4 - 6 = 3 > 0$, so **Yes**. $(3, 3)$: $3 + 3 - 6 = 0$, so it lies exactly on the boundary and the SVM can't decide.
 
-**Revise:** [[machine-learning/03-classical-ml/16-kernel-machines|Kernel Machines]].
+**Revise:** [[machine-learning/05-classical-ml/16-kernel-machines|Kernel Machines]].
 
 </details>
 
@@ -263,7 +263,7 @@ For each problem, say whether you'd try an SVM, KNN or naive Bayes first, and wh
 
 One mark each.
 
-**Revise:** [[machine-learning/03-classical-ml/16-kernel-machines|Kernel Machines]] (choosing between SVM, KNN and naive Bayes).
+**Revise:** [[machine-learning/05-classical-ml/16-kernel-machines|Kernel Machines]] (choosing between SVM, KNN and naive Bayes).
 
 </details>
 
@@ -280,7 +280,7 @@ Explain how learning vector quantisation (LVQ) trains its prototypes and makes a
 - **Prediction (1 mark).** Give a new point the class of its nearest prototype.
 - **Versus KNN (1 mark).** KNN keeps every training point and compares with all of them at prediction time; LVQ keeps only a few learned prototypes, so it uses far less memory and predicts faster.
 
-**Revise:** [[machine-learning/03-classical-ml/04-learning-vector-quantization|Learning Vector Quantization]].
+**Revise:** [[machine-learning/05-classical-ml/04-learning-vector-quantization|Learning Vector Quantization]].
 
 </details>
 
@@ -303,7 +303,7 @@ An LVQ model has two prototypes: $w_1 = (2, 2)$ for class Ripe and $w_2 = (6, 5)
 
 Final prototypes: $w_1 = (2.2, 1.8)$ and $w_2 = (6.4, 5.2)$. The Unripe prototype was pushed away from a Ripe point that had wandered too near it.
 
-**Revise:** [[machine-learning/03-classical-ml/04-learning-vector-quantization|Learning Vector Quantization]] (the update rule).
+**Revise:** [[machine-learning/05-classical-ml/04-learning-vector-quantization|Learning Vector Quantization]] (the update rule).
 
 </details>
 
@@ -326,7 +326,7 @@ Explain what principal component analysis (PCA) does and give two reasons to use
 
 **How many (1 mark).** The first two together keep $70\% + 25\% = 95\%$, so **2 components**: the data drops from 4 features to 2 and loses only 5% of its variation.
 
-**Revise:** [[machine-learning/03-classical-ml/19-dimensionality-reduction-pca|Dimensionality Reduction: PCA]].
+**Revise:** [[machine-learning/05-classical-ml/19-dimensionality-reduction-pca|Dimensionality Reduction: PCA]].
 
 </details>
 
@@ -363,7 +363,7 @@ grandparent(X, Z) :- parent(X, Y), parent(Y, Z).
 
 **The too-general rule (1 mark).** `grandparent(X, Z) :- parent(X, Y).` says anyone with a child is a grandparent of everybody. It covers `grandparent(ada, bola)`, because `parent(ada, bola)` is true, and that is a negative example, so it must be rejected and the rule made more specific.
 
-**Revise:** [[machine-learning/03-classical-ml/20-inductive-logic-programming|Inductive Logic Programming]].
+**Revise:** [[machine-learning/05-classical-ml/20-inductive-logic-programming|Inductive Logic Programming]].
 
 </details>
 
@@ -380,7 +380,7 @@ A logistic regression model predicts whether a student passes from $x_1$, hours 
 
 **The boundary (2 marks).** $\sigma(z) = 0.5$ exactly when $z = 0$, so the boundary is the straight line $0.8x_1 + 0.5x_2 = 4$; for example, it passes through $(5, 0)$. Students on one side are predicted to pass, on the other to fail. Because the boundary is a straight line (a flat plane with more features), logistic regression is a linear classifier, even though the sigmoid itself is a curve.
 
-**Revise:** [[machine-learning/03-classical-ml/15-linear-models-and-regression|Linear Models and Regression]].
+**Revise:** [[machine-learning/05-classical-ml/15-linear-models-and-regression|Linear Models and Regression]].
 
 </details>
 

@@ -93,13 +93,13 @@ $$I(X;Y) = H(X) + H(Y) - H(X,Y) = \sum_{x,y}p(x,y)\log_2\frac{p(x,y)}{p(x)p(y)}$
 
 *The known weakness:* it's marginal. Two features individually uninformative can be jointly predictive (XOR is the standard example), and pairwise MI ranking will discard both. **mRMR** (max-relevance, min-redundancy) partially addresses this.
 
-**Decision trees.** **Information gain *is* mutual information** — at each split, choose the feature maximising $I(\text{feature};\text{label})$, i.e. the one that most reduces label entropy. ID3, C4.5, and the `entropy` criterion in scikit-learn. → [[machine-learning/03-classical-ml/index|Classical ML]]
+**Decision trees.** **Information gain *is* mutual information** — at each split, choose the feature maximising $I(\text{feature};\text{label})$, i.e. the one that most reduces label entropy. ID3, C4.5, and the `entropy` criterion in scikit-learn. → [[machine-learning/05-classical-ml/index|Classical ML]]
 
 *(Gini impurity is the common alternative and behaves similarly — it's a second-order approximation to entropy, and cheaper because there's no logarithm.)*
 
 **Channel capacity.** $C = \max_{p(x)}I(X;Y)$ — capacity is the mutual information between input and output, maximised over input distributions. → [[information-theory/05-channel-capacity-and-noise|Channel Capacity]]
 
-**Representation learning.** The **information bottleneck** frames learning as compressing $X$ while preserving information about $Y$: minimise $I(X;Z) - \beta I(Z;Y)$. InfoNCE and contrastive methods maximise a lower bound on mutual information between views. → [[machine-learning/08-other-architectures/01-autoencoders-and-gans|Autoencoders]]
+**Representation learning.** The **information bottleneck** frames learning as compressing $X$ while preserving information about $Y$: minimise $I(X;Z) - \beta I(Z;Y)$. InfoNCE and contrastive methods maximise a lower bound on mutual information between views. → [[machine-learning/11-other-architectures/01-autoencoders-and-gans|Autoencoders]]
 
 **Image registration.** Mutual information between two images is the standard alignment metric in medical imaging — **it works across modalities** (aligning an MRI to a CT) where pixel intensities aren't comparable at all but are statistically dependent.
 

@@ -121,7 +121,7 @@ The weather study's construct threat is a good example. Your 7 am gauge reading 
 
 Once data starts coming in, it's tempting to adjust: "50% made app B look bad; maybe 40% is a fairer line". Don't. Changing your rules after seeing the data lets you tune the result to what you hoped, often without meaning to. Your thresholds and metrics are in `plan.md`, dated; stick to them, and if you try another rule later, report it as exploratory.
 
-In machine learning the same idea is the **test set**: data you check only once, at the end, and never use to make choices. Letting it influence any choice is called **data leakage**. See [[machine-learning/02-working-with-data/03-train-val-test-splits|train, validation and test splits]].
+In machine learning the same idea is the **test set**: data you check only once, at the end, and never use to make choices. Letting it influence any choice is called **data leakage**. See [[machine-learning/03-working-with-data/03-train-val-test-splits|train, validation and test splits]].
 
 ## How much data is enough?
 <!-- bite: 4244049c-b77f-4754-a21f-b470d8d78f35 -->
@@ -336,7 +336,7 @@ Next: [[research/06-analyzing-and-interpreting-results|Analysing and Interpretin
 - [[research/06-analyzing-and-interpreting-results|Analysing and Interpreting Results]]: turning the measurements into honest conclusions.
 - [[research/07-research-ethics-and-integrity|Research Ethics and Integrity]]: where moving the rules turns into misconduct.
 - [[data-science/06-experimentation-and-ab-testing|Experimentation and A/B Testing]]: controlled experiments in practice.
-- [[machine-learning/04-model-evaluation/05-validation-and-tuning|Validation and Tuning]] and [[machine-learning/02-working-with-data/03-train-val-test-splits|Train, Validation and Test Splits]]: the machine-learning version of fixing your rules first.
+- [[machine-learning/06-model-evaluation/05-validation-and-tuning|Validation and Tuning]] and [[machine-learning/03-working-with-data/03-train-val-test-splits|Train, Validation and Test Splits]]: the machine-learning version of fixing your rules first.
 
 ## About this lesson
 <!-- bite: 73f4010c-207c-40d5-837e-a0b456154ecd -->

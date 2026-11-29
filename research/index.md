@@ -42,7 +42,7 @@ Reading this subject won't make you a researcher; doing research will. The path 
 
 - [[data-science/06-experimentation-and-ab-testing|Experimentation and A/B Testing]]: experimental design and statistics, the empirical backbone.
 - [[data-science/03-inferential-statistics|Inferential Statistics]]: significance, confidence and the statistics behind honest results.
-- [[machine-learning/10-mlops/01-mlops-fundamentals|MLOps]]: reproducibility and experiment tracking for machine-learning research.
+- [[machine-learning/13-mlops/01-mlops-fundamentals|MLOps]]: reproducibility and experiment tracking for machine-learning research.
 
 ## About this course
 

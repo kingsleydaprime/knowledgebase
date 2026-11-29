@@ -104,7 +104,7 @@ We worked the values out because we could see the whole street. The real agent c
 3. After each move, it nudges its guess for the square it left towards "the reward I just got, plus my guess for where I landed".
 4. After many deliveries the guesses settle on 8, 9 and 10.
 
-Step 3 is the heart of the most famous method, called **Q-learning**. You'll write it properly in [[machine-learning/08-other-architectures/03-reinforcement-learning|Reinforcement Learning]] in section 08. For now, the idea is enough: **good outcomes leak backwards to the moves that led to them**, one delivery at a time.
+Step 3 is the heart of the most famous method, called **Q-learning**. You'll write it properly in [[machine-learning/11-other-architectures/03-reinforcement-learning|Reinforcement Learning]] in section 11. For now, the idea is enough: **good outcomes leak backwards to the moves that led to them**, one delivery at a time.
 
 ## Exploration versus exploitation
 <!-- bite: e129456f-9af4-49d0-b46c-fd153d746878 -->
@@ -137,7 +137,7 @@ Its big catch is that it needs **an enormous number of tries**. That's fine in a
 
 This gives a useful rule. **If you have the answers, use supervised learning.** Mama Put has two years of "what I sold on each day", so predicting tomorrow's plates is a supervised problem, and it would be silly to make her cook the wrong amount for months to learn by trial and error.
 
-Reinforcement learning is for when **there is no table of right answers, only a way to try and a score**: which route to take, which move to play, how to balance a robot. That's why the Mama Put project in this subject is mostly supervised, and section 08 is where reinforcement learning comes back for real.
+Reinforcement learning is for when **there is no table of right answers, only a way to try and a score**: which route to take, which move to play, how to balance a robot. That's why the Mama Put project in this subject is mostly supervised, and section 11 is where reinforcement learning comes back for real.
 
 That's all five types. Now it's time to stop reading about learning and get a computer ready to do some.
 
@@ -219,7 +219,7 @@ Reinforcement learning has no answers, only rewards. An agent acts in an environ
 ## Related
 <!-- bite: 747f45a2-1d3a-423a-9eb4-1a0a3c5d4f06 -->
 
-- [[machine-learning/08-other-architectures/03-reinforcement-learning|Reinforcement Learning]]: Q-learning, policy gradients and RLHF in depth
+- [[machine-learning/11-other-architectures/03-reinforcement-learning|Reinforcement Learning]]: Q-learning, policy gradients and RLHF in depth
 - [[artificial-intelligence/index|Artificial Intelligence]]: agents and search, where the same agent idea comes from
 - [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|Types of Learning 1]]: supervised learning, for comparison
 

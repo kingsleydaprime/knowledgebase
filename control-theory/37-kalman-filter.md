@@ -9,7 +9,7 @@ The Kalman filter is an observer that chooses its correction gain optimally, by 
 ## Before you start
 <!-- bite: e0476544-7f4e-490c-8ee5-edcfcc100a2d -->
 
-You should have read [[control-theory/36-observers|36 — Observers]], and know what a variance is ([[machine-learning/00-prerequisites/01-mathematics/03-probability-and-statistics/index|probability and statistics]]).
+You should have read [[control-theory/36-observers|36 — Observers]], and know what a variance is ([[machine-learning/04-probability-and-statistics/index|probability and statistics]]).
 
 After this lesson you will be able to:
 

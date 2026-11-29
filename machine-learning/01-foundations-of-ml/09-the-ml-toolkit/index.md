@@ -9,7 +9,7 @@ The ML toolkit is the set of tools ML engineers use every day.
 ## Before you start
 <!-- bite: 052ffd83-48d7-46b1-861a-f6c1e78863df -->
 
-You need the workspace from [[machine-learning/01-foundations-of-ml/08-setting-up-your-workspace/index|Setting Up Your Workspace]]: the `mama-put-ml` folder, its `.venv` activated, and `check_setup.py` printing "All good." A little Python helps; [[machine-learning/00-prerequisites/02-python-and-data-tools/01-python-for-data|Python for Data]] covers what you need.
+You need the workspace from [[machine-learning/01-foundations-of-ml/08-setting-up-your-workspace/index|Setting Up Your Workspace]]: the `mama-put-ml` folder, its `.venv` activated, and `check_setup.py` printing "All good." A little Python helps; [[machine-learning/02-python-and-data-tools/01-python-for-data|Python for Data]] covers what you need.
 
 After this lesson you will be able to:
 
@@ -61,12 +61,12 @@ Here are the libraries in one table, to come back to. Each one is used on real d
 
 | Library | What it's for |
 |---|---|
-| **NumPy** | arrays: long lists of numbers you can do maths on all at once ([[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/index\|linear algebra]] in code). Nearly everything else is built on it |
-| **pandas** | tables: the `DataFrame`, a spreadsheet you control with code, for loading, cleaning and changing data ([[machine-learning/02-working-with-data/index\|working with data]]) |
+| **NumPy** | arrays: long lists of numbers you can do maths on all at once ([[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index\|linear algebra]] in code). Nearly everything else is built on it |
+| **pandas** | tables: the `DataFrame`, a spreadsheet you control with code, for loading, cleaning and changing data ([[machine-learning/03-working-with-data/index\|working with data]]) |
 | **Matplotlib** | charts: drawing your data so you can see what's going on. **Seaborn** is an add-on that makes common charts in fewer lines |
-| **scikit-learn** | classic ML: one way of working for [[machine-learning/03-classical-ml/index\|regression, trees, clustering, PCA]] and many more, plus tools to prepare data and score models. The workhorse for everything that isn't deep learning |
-| **PyTorch** | deep learning: neural networks, on the CPU or GPU ([[machine-learning/05-deep-learning/02-training-loop-in-pytorch\|training loop]]) |
-| **TensorFlow / Keras** | deep learning too: Google's framework, with Keras as its easier front end. Still common in phone apps and older systems ([[machine-learning/10-mlops/03-monitoring-and-edge\|edge]]) |
+| **scikit-learn** | classic ML: one way of working for [[machine-learning/05-classical-ml/index\|regression, trees, clustering, PCA]] and many more, plus tools to prepare data and score models. The workhorse for everything that isn't deep learning |
+| **PyTorch** | deep learning: neural networks, on the CPU or GPU ([[machine-learning/08-deep-learning/02-training-loop-in-pytorch\|training loop]]) |
+| **TensorFlow / Keras** | deep learning too: Google's framework, with Keras as its easier front end. Still common in phone apps and older systems ([[machine-learning/13-mlops/03-monitoring-and-edge\|edge]]) |
 
 ## Step 1: make Mama Put's data
 <!-- bite: 858a33c4-eb80-45af-a2e2-fa27dcfc4928 -->
@@ -232,7 +232,7 @@ print((plates * 1500).sum(), "naira")
 
 It prints `82380000 naira`: if every plate costs ₦1,500, that's what Mama Put took in over two years.
 
-Look at `plates * 1500`. `plates` holds 731 numbers, and one `*` multiplied **every one of them** by 1,500. No loop. That's called **vectorised** maths, and it's why NumPy is fast: the loop happens in C, underneath. In plain Python you'd write a `for` loop over 731 days. On big arrays the NumPy way is many times faster; you'll time the difference yourself in the NumPy lesson. [[machine-learning/00-prerequisites/02-python-and-data-tools/02-numpy|NumPy]] goes deeper.
+Look at `plates * 1500`. `plates` holds 731 numbers, and one `*` multiplied **every one of them** by 1,500. No loop. That's called **vectorised** maths, and it's why NumPy is fast: the loop happens in C, underneath. In plain Python you'd write a `for` loop over 731 days. On big arrays the NumPy way is many times faster; you'll time the difference yourself in the NumPy lesson. [[machine-learning/02-python-and-data-tools/02-numpy|NumPy]] goes deeper.
 
 ## Step 5: see it with Matplotlib
 <!-- bite: 9a762387-1409-4481-a597-5d8659572d6b -->
@@ -344,12 +344,12 @@ So it's the same shape of problem as Mama Put's, just with different columns: sa
 ## PyTorch vs TensorFlow, the short version
 <!-- bite: 0f3b7c20-ea13-4ecc-8d09-3f5ecc90be6f -->
 
-Both do deep learning, and these days they can do mostly the same things. **PyTorch** is what most researchers use, and more and more companies too; its code reads like ordinary Python. **TensorFlow** is still strong for putting models inside phone apps (with a tool called TFLite). For learning, PyTorch is the practical pick, and this subject uses it from section 05. Easier wrappers on top of each (PyTorch Lightning, Keras) save typing once you understand the [[machine-learning/05-deep-learning/02-training-loop-in-pytorch|plain training loop]] underneath.
+Both do deep learning, and these days they can do mostly the same things. **PyTorch** is what most researchers use, and more and more companies too; its code reads like ordinary Python. **TensorFlow** is still strong for putting models inside phone apps (with a tool called TFLite). For learning, PyTorch is the practical pick, and this subject uses it from section 08. Easier wrappers on top of each (PyTorch Lightning, Keras) save typing once you understand the [[machine-learning/08-deep-learning/02-training-loop-in-pytorch|plain training loop]] underneath.
 
 ## The environment, in one paragraph
 <!-- bite: 46e6d963-7a50-423c-a901-e3ef8c4e6680 -->
 
-You set this up in lesson 08, so here's the recap. Real ML work starts in **Jupyter notebooks** for exploring (run a cell, see the result, see the chart) and moves into plain `.py` scripts once something works, as you just did in step 6. Each project has its own **virtual environment**, with packages installed by **pip** from `requirements.txt`. Deep learning on a GPU needs **CUDA**, at the version PyTorch expects. The [[machine-learning/10-mlops/index|MLOps]] section takes this from a notebook all the way to a pipeline that runs by itself.
+You set this up in lesson 08, so here's the recap. Real ML work starts in **Jupyter notebooks** for exploring (run a cell, see the result, see the chart) and moves into plain `.py` scripts once something works, as you just did in step 6. Each project has its own **virtual environment**, with packages installed by **pip** from `requirements.txt`. Deep learning on a GPU needs **CUDA**, at the version PyTorch expects. The [[machine-learning/13-mlops/index|MLOps]] section takes this from a notebook all the way to a pipeline that runs by itself.
 
 ## Your project so far
 <!-- bite: 1bb17b67-7a26-4b20-bf51-8a61f7ac5c3c -->
@@ -458,9 +458,9 @@ NumPy does fast maths on arrays, pandas holds tables, Matplotlib draws charts, s
 ## Related
 <!-- bite: 750e2a01-0a1d-49f3-ab6b-eb72a4f4c99e -->
 - [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|Types of Learning 1]]: what these tools are for
-- [[machine-learning/02-working-with-data/index|Working with Data]]: pandas and NumPy on messier data
-- [[machine-learning/00-prerequisites/02-python-and-data-tools/03-pandas|pandas]]: more of what DataFrames can do
-- [[machine-learning/00-prerequisites/01-mathematics/index|Mathematics]]: what NumPy computes
+- [[machine-learning/03-working-with-data/index|Working with Data]]: pandas and NumPy on messier data
+- [[machine-learning/02-python-and-data-tools/03-pandas|pandas]]: more of what DataFrames can do
+- [[machine-learning/07-linear-algebra-calculus-and-optimisation/index|Linear Algebra, Calculus and Optimisation]]: what NumPy computes
 
 ## About this lesson
 <!-- bite: 7bb9845f-2877-4b8a-bebe-cc398a061ec7 -->

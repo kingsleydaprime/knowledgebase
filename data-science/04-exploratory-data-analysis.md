@@ -29,7 +29,7 @@ How many rows/columns? What's the type of each column (numeric, categorical, dat
 
 ### 2. Assess data quality
 
-- **Missing data** — how much, and *where*? Is it random, or systematically missing (which biases everything)? ([[machine-learning/02-working-with-data/01-missing-data-and-cleaning|handling missing data]].)
+- **Missing data** — how much, and *where*? Is it random, or systematically missing (which biases everything)? ([[machine-learning/03-working-with-data/01-missing-data-and-cleaning|handling missing data]].)
 - **Duplicates** — real, or an artifact of a bad join?
 - **Errors / impossible values** — negative ages, future dates, placeholder codes (`-999`, `"N/A"` as a string).
 - **Consistency** — mismatched units, categories spelled differently (`"USA"` vs `"U.S."`).
@@ -69,7 +69,7 @@ pandas for the manipulation, [[data-science/05-data-visualization|matplotlib/sea
 <!-- bite: fcd265c3-e91e-4c18-8e0c-cadcf95dae90 -->
 - [[data-science/02-descriptive-statistics|Descriptive Statistics]] — the summaries EDA computes
 - [[data-science/05-data-visualization|Data Visualization]] — EDA's other half
-- [[machine-learning/02-working-with-data/index|Working with Data]] — the cleaning EDA reveals the need for
+- [[machine-learning/03-working-with-data/index|Working with Data]] — the cleaning EDA reveals the need for
 
 ## About this lesson
 <!-- bite: fbdb0604-daed-4e76-9b02-4630e6bf5f11 -->

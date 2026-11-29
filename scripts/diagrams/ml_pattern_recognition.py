@@ -1,4 +1,4 @@
-"""Draw the pattern-recognition and parametric/non-parametric diagrams (machine-learning/03-classical-ml lessons 21-24).
+"""Draw the pattern-recognition and parametric/non-parametric diagrams (machine-learning/05-classical-ml lessons 21-24).
 
     python3 scripts/diagrams/ml_pattern_recognition.py      # run from the vault root
 

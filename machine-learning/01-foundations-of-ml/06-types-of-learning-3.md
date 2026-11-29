@@ -110,7 +110,7 @@ Three habits keep it safe:
 2. **Check a few by hand.** Mama Put reads 10 of the pseudo-labelled reviews. If several are wrong, the method isn't working for her data.
 3. **Keep a test set of real labels** that the model never trains on, and compare the semi-supervised model with one trained on the 20 labels alone. If it isn't better, don't use it.
 
-scikit-learn has this method built in, called `SelfTrainingClassifier`. You'll use it on Mama Put's reviews in section 07, once you've seen how text becomes numbers.
+scikit-learn has this method built in, called `SelfTrainingClassifier`. You'll use it on Mama Put's reviews in section 10, once you've seen how text becomes numbers.
 
 That's semi-supervised: a few answers go far. Now, what if there are **no** answers at all, and you still want to learn something that works like supervised learning?
 
@@ -165,7 +165,7 @@ So the usual recipe has two stages:
 1. **Pretraining (self-supervised).** Learn from a mountain of unlabelled data. This is expensive and is done once, by big labs.
 2. **Fine-tuning (supervised).** Take that pretrained model and teach it your task with a **small** labelled set, like Mama Put's 20 labelled reviews.
 
-Notice how this ties back to semi-supervised learning: both are ways of getting a good model with only a few labels. Self-supervised pretraining is just the most powerful way found so far. You'll do the fine-tuning step yourself in [[machine-learning/09-building-and-fine-tuning/03-fine-tuning|Fine-Tuning]].
+Notice how this ties back to semi-supervised learning: both are ways of getting a good model with only a few labels. Self-supervised pretraining is just the most powerful way found so far. You'll do the fine-tuning step yourself in [[machine-learning/12-building-and-fine-tuning/03-fine-tuning|Fine-Tuning]].
 
 ## Telling the four types apart so far
 <!-- bite: f9b8f0e0-3e79-4319-9611-4dc86de413b9 -->
@@ -250,7 +250,7 @@ Semi-supervised learning starts from a few labels and labels the rest step by st
 <!-- bite: c4fa29b2-d782-48a5-b119-cf2970da23d9 -->
 
 - [[ai-engineering/02-how-llms-work/index|How LLMs Work]]: next-word pretraining at full size
-- [[machine-learning/09-building-and-fine-tuning/03-fine-tuning|Fine-Tuning]]: the second stage of the recipe
+- [[machine-learning/12-building-and-fine-tuning/03-fine-tuning|Fine-Tuning]]: the second stage of the recipe
 - [[machine-learning/01-foundations-of-ml/05-types-of-learning-2|Types of Learning 2]]: unsupervised learning, for comparison
 
 ## About this lesson

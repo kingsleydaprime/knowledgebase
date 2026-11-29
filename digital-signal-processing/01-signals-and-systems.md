@@ -23,7 +23,7 @@ A signal is a function mapping an independent variable (usually time) to a value
 
 **The whole discipline lives at the boundary** between these two — the real world is continuous, computers are discrete, and [[digital-signal-processing/02-sampling-and-aliasing|sampling]] is the bridge.
 
-Signals can be 1-D (audio, `x[n]`), 2-D (an image, `x[m,n]`), or higher (video). **The maths is the same in every dimension**, which is why the ideas here transfer straight to image processing and to [[machine-learning/06-computer-vision/index|convolutional networks]].
+Signals can be 1-D (audio, `x[n]`), 2-D (an image, `x[m,n]`), or higher (video). **The maths is the same in every dimension**, which is why the ideas here transfer straight to image processing and to [[machine-learning/09-computer-vision/index|convolutional networks]].
 
 ## The building-block signals
 <!-- bite: b8b7445e-eba4-44c1-afd9-851eba560592 -->

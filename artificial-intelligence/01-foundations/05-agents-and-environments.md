@@ -199,7 +199,7 @@ Next, [[artificial-intelligence/01-foundations/06-problem-solving-in-ai|Problem 
 ## Related
 <!-- bite: 977cec46-6938-4e62-b78c-33e7a3269aa0 -->
 
-- [[machine-learning/08-other-architectures/03-reinforcement-learning|Reinforcement Learning]]: agents that learn what to do from rewards, instead of searching a known map.
+- [[machine-learning/11-other-architectures/03-reinforcement-learning|Reinforcement Learning]]: agents that learn what to do from rewards, instead of searching a known map.
 - [[control-theory/index|Control Theory]]: the feedback loop behind the agent–environment loop.
 
 ## About this lesson

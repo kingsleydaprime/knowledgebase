@@ -7,7 +7,7 @@ choose: 4
 
 # Machine Learning Mock Exam 2
 
-A full practice paper in the format of the real SSG 535 exam, with new questions. Take it after Mock 1, when you've finished the classic models and model evaluation (sections 03 and 04), closed book, on paper, with a calculator, in one go.
+A full practice paper in the format of the real SSG 535 exam, with new questions. Take it after Mock 1, when you've finished the classic models and model evaluation (sections 05 and 06), closed book, on paper, with a calculator, in one go.
 
 **Instructions:** there are **6 questions**. Answer **any 4**. Each question carries 15 marks, so the paper is out of **60 marks**. Time allowed: **2 hours**; a mock exam can't be paused. Show your working: most of the marks are for the steps, not the final number. The worked answers and marking scheme open after you hand in; mark yourself against them honestly.
 
@@ -39,7 +39,7 @@ What does the Gini impurity of a node measure? Give its formula, its value for a
 2. **Formula and pure node (1 mark).** $G = 1 - \sum_i p_i^2$, where $p_i$ is the fraction of examples in class $i$. A pure node (one class) has $G = 0$.
 3. **Choosing a split (1 mark).** The Gini Index of an attribute is the weighted average of the Gini impurity of its branches, weighted by the fraction of examples in each. Choose the attribute with the **smallest** Gini Index. Information gain works the other way round: choose the **largest** drop in entropy. Gini is what CART uses, and needs no logarithms.
 
-**Revise:** [[machine-learning/03-classical-ml/08-decision-trees-4|Decision Trees 4: Gini Impurity and the Weekend Decision]].
+**Revise:** [[machine-learning/05-classical-ml/08-decision-trees-4|Decision Trees 4: Gini Impurity and the Weekend Decision]].
 
 </details>
 
@@ -85,7 +85,7 @@ As rules: **if it is a weekday, No; if it is a weekend in a payday week, Yes; if
 
 **What to check in your drawing:** Day type at the root; Weekday ends in a No leaf; Weekend leads to a Payday node with a Yes leaf (Payday = Yes) and a No leaf (Payday = No); every branch is labelled with its value.
 
-**Revise:** [[machine-learning/03-classical-ml/08-decision-trees-4|Decision Trees 4: Gini Impurity and the Weekend Decision]].
+**Revise:** [[machine-learning/05-classical-ml/08-decision-trees-4|Decision Trees 4: Gini Impurity and the Weekend Decision]].
 
 </details>
 
@@ -114,7 +114,7 @@ What is the "naive" assumption in naive Bayes, and why does it make the classifi
 2. **Why it's fast (1 mark).** Because of the assumption, $P(\text{all words} \mid \text{class})$ is just the product of each word's own $P(\text{word} \mid \text{class})$, so training is only counting, done in one pass through the data.
 3. **The three kinds (1 mark):** Gaussian (continuous features assumed normally distributed), multinomial (counts, such as word counts in text) and Bernoulli (yes/no features, such as whether a word appears).
 
-**Revise:** [[machine-learning/03-classical-ml/11-naive-bayes-1|Naive Bayes 1]].
+**Revise:** [[machine-learning/05-classical-ml/11-naive-bayes-1|Naive Bayes 1]].
 
 </details>
 
@@ -149,7 +149,7 @@ $$\text{Normal: } \tfrac47 \times \tfrac{1}{26} \times \tfrac{2}{26} \times \tfr
 
 **Step 5: decision (1 mark).** Scam's score is about 5.6 times bigger, so the message is classified **Scam**. Dividing each score by their sum gives $P(\text{Scam} \mid \text{message}) \approx 0.85$.
 
-**Revise:** [[machine-learning/03-classical-ml/12-naive-bayes-2|Naive Bayes 2]].
+**Revise:** [[machine-learning/05-classical-ml/12-naive-bayes-2|Naive Bayes 2]].
 
 </details>
 
@@ -164,7 +164,7 @@ In the seven training messages above, "win" never appears in a Normal message. W
 - The Normal score is a product, so one zero makes the whole score 0: any message with "win" in it could never be classified Normal, whatever its other words say (1 mark).
 - That is a problem because a real message such as "you win, see you at church now" would be thrown into Scam on one word seen in training only in scams. Add-one smoothing makes an unseen word unlikely, not impossible (1 mark).
 
-**Revise:** [[machine-learning/03-classical-ml/12-naive-bayes-2|Naive Bayes 2]] (add-one smoothing).
+**Revise:** [[machine-learning/05-classical-ml/12-naive-bayes-2|Naive Bayes 2]] (add-one smoothing).
 
 </details>
 
@@ -206,7 +206,7 @@ Compute the Euclidean and the Manhattan distance from the new customer (30, 4) t
 - $k = 1$: the nearest is B, so **Yes**.
 - $k = 3$: B (Yes), D (No), C (Yes): two votes to one, so **Yes**.
 
-**Revise:** [[machine-learning/03-classical-ml/03-distance-measures|Distance Measures]], [[machine-learning/03-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]].
+**Revise:** [[machine-learning/05-classical-ml/03-distance-measures|Distance Measures]], [[machine-learning/05-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]].
 
 </details>
 
@@ -232,7 +232,7 @@ In the table above, age is measured in years (a spread of 16) and visits per mon
 
 **What it shows (2 marks).** KNN only sees distances, so the feature with the biggest numbers decides them. In years, age differences (up to 8) swamped visit differences (up to 3), and visits hardly counted. After rescaling both matter, and the answer changes. That's why features are scaled (for example standardised, or min–max scaled) before KNN, and the scaler is fitted on the training data only.
 
-**Revise:** [[machine-learning/03-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]], [[machine-learning/01-foundations-of-ml/11-scikit-learn-2/index|scikit-learn 2]] (the scaler).
+**Revise:** [[machine-learning/05-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]], [[machine-learning/01-foundations-of-ml/11-scikit-learn-2/index|scikit-learn 2]] (the scaler).
 
 </details>
 
@@ -247,7 +247,7 @@ Why is KNN called a lazy learner? Why is $k$ usually chosen to be odd for two cl
 - **Odd $k$ (1 mark):** with two classes an odd $k$ can't give a tied vote.
 - **Too small or too large (1 mark):** a very small $k$ (like 1) follows every noisy point and overfits; a very large $k$ smooths too much and drifts towards the majority class, underfitting. Choose $k$ by cross-validation.
 
-**Revise:** [[machine-learning/03-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]].
+**Revise:** [[machine-learning/05-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]].
 
 </details>
 
@@ -284,7 +284,7 @@ with $F1 = \frac{2PR}{P + R}$; for example Unripe: $\frac{2 \times 0.857 \times 
 
 **Interpretation (1 mark).** Overripe has the lowest recall: 4 of the 15 overripe plantains were called Ripe, the biggest single error in the matrix. Ripe has the lowest precision, because it collects mistakes from both neighbours. The model mostly confuses neighbouring stages, never Unripe with Overripe, so more training examples near the Ripe/Overripe boundary would help most.
 
-**Revise:** [[machine-learning/04-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]] (confusion matrices with more than two classes).
+**Revise:** [[machine-learning/06-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]] (confusion matrices with more than two classes).
 
 </details>
 
@@ -311,7 +311,7 @@ Raising the threshold made the model stricter: fewer false alarms, but fewer pos
 
 **AUC (2 marks).** AUC is the area under the ROC curve, from 0 to 1. An AUC of 0.84 means that if you pick one positive and one negative case at random, the model gives the positive the higher score 84% of the time. 0.5 is guessing, 1 is perfect. It's useful because it judges the model's ranking over every threshold at once, so you can compare models before choosing a threshold.
 
-**Revise:** [[machine-learning/04-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]].
+**Revise:** [[machine-learning/06-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]].
 
 </details>
 
@@ -351,7 +351,7 @@ Six customers are described by two features: $P_1(1,1)$, $P_2(2,1)$, $P_3(1,3)$,
 
 **What to check in your drawing:** the six points plotted and labelled; $P_1$, $P_2$, $P_3$ grouped together and $P_4$, $P_5$, $P_6$ together; each centroid marked inside its group, at $(1.33, 1.67)$ and $(6, 4.33)$.
 
-**Revise:** [[machine-learning/03-classical-ml/17-clustering-1|Clustering 1]].
+**Revise:** [[machine-learning/05-classical-ml/17-clustering-1|Clustering 1]].
 
 </details>
 
@@ -367,7 +367,7 @@ Six points are clustered into $\{P_1(1,1), P_2(2,1), P_3(1,3)\}$ and $\{P_4(5,4)
 3. **$s$ (1 mark).** $s = \frac{b - a}{\max(a, b)} = \frac{5.197 - 2.118}{5.197} \approx 0.59$.
 4. **Meaning (1 mark).** $s$ runs from −1 to 1. 0.59 is clearly positive: $P_3$ is much nearer its own cluster than the other, so it is well placed, though less snugly than $P_1$ or $P_2$ (it sits a little apart, above them).
 
-**Revise:** [[machine-learning/03-classical-ml/18-clustering-2|Clustering 2]] (the silhouette score).
+**Revise:** [[machine-learning/05-classical-ml/18-clustering-2|Clustering 2]] (the silhouette score).
 
 </details>
 
@@ -382,7 +382,7 @@ K-means is run on a dataset for $k = 1$ to 6, giving these SSE values: 410, 180,
 - **Why (1 mark).** After the elbow, extra clusters split real groups instead of finding new ones, so they barely reduce the error.
 - **Not the smallest SSE (1 mark).** SSE always falls as $k$ grows, down to 0 when every point is its own cluster, so the smallest SSE would always be the largest $k$, which is useless.
 
-**Revise:** [[machine-learning/03-classical-ml/18-clustering-2|Clustering 2]] (the elbow method).
+**Revise:** [[machine-learning/05-classical-ml/18-clustering-2|Clustering 2]] (the elbow method).
 
 </details>
 
@@ -407,7 +407,7 @@ Which model underfits, which overfits, and which would you choose? Explain using
 3. **Choose degree 3 (1 mark):** the lowest validation error (12), with training error close to it.
 4. **The trade-off (2 marks).** Making a model more flexible lowers bias (it can fit more shapes) but raises variance (it changes a lot with the training sample). The best model sits where the total error on unseen data is smallest, which is why you choose by validation error, never training error.
 
-**Revise:** [[machine-learning/04-model-evaluation/04-overfitting-and-regularization|Overfitting and Regularization]].
+**Revise:** [[machine-learning/06-model-evaluation/04-overfitting-and-regularization|Overfitting and Regularization]].
 
 </details>
 
@@ -422,7 +422,7 @@ A model is checked with 5-fold cross-validation and scores accuracies of 0.81, 0
 - **Mean (1 mark).** $\frac{0.81 + 0.78 + 0.84 + 0.80 + 0.77}{5} = 0.80$.
 - **Standard deviation (1 mark).** The differences from 0.80 are 0.01, −0.02, 0.04, 0, −0.03; their squares add to 0.0030, so the variance is $0.0030 / 5 = 0.0006$ and the standard deviation $\approx 0.024$. It's small, so the model performs about the same on every part of the data: report it as $0.80 \pm 0.02$.
 
-**Revise:** [[machine-learning/04-model-evaluation/05-validation-and-tuning|Validation and Tuning]].
+**Revise:** [[machine-learning/06-model-evaluation/05-validation-and-tuning|Validation and Tuning]].
 
 </details>
 
@@ -443,7 +443,7 @@ One mark each, any five:
 6. **Early stopping:** watch the validation error during training and stop when it starts to rise.
 7. **Cross-validation** to choose settings, so they're judged on held-out data, not the training data.
 
-**Revise:** [[machine-learning/04-model-evaluation/04-overfitting-and-regularization|Overfitting and Regularization]].
+**Revise:** [[machine-learning/06-model-evaluation/04-overfitting-and-regularization|Overfitting and Regularization]].
 
 </details>
 

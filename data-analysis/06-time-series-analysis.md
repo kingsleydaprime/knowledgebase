@@ -62,7 +62,7 @@ When you need to project forward (demand planning, capacity, budgets), forecasti
 - **Moving average / exponential smoothing** — weight recent observations more; Holt-Winters handles trend *and* seasonality. The workhorse for stable business series
 - **ARIMA** — the classical statistical model (autoregressive + moving average on a differenced series). Powerful, requires the series to be **stationary** (below), more involved to tune
 - **Prophet** (Meta) — designed for business time series with strong seasonality and holidays; robust, forgiving, popular with analysts because it "just works" on messy real data
-- **ML approaches** — gradient boosting or neural nets (LSTMs) for complex, multi-variate cases → [[machine-learning/07-sequence-models-and-nlp/index|sequence models]]. Usually overkill for a single business metric
+- **ML approaches** — gradient boosting or neural nets (LSTMs) for complex, multi-variate cases → [[machine-learning/10-sequence-models-and-nlp/index|sequence models]]. Usually overkill for a single business metric
 
 **The honest guidance: start with the naive baseline and simple smoothing.** Most business forecasting needs are met by seasonal-naive or exponential smoothing, and reaching for ARIMA or an LSTM on a series that a moving average handles is the analyst version of over-engineering → [[data-engineering/06-distributed-processing|the "you probably don't need it" instinct]].
 

@@ -13,8 +13,8 @@
 ## What you need first
 
 - **Backpropagation, written by hand at least once** — do [[build-your-own-shit/10-your-own-neural-network|guide 10]] first. This guide uses a framework's autodiff, and that is only safe if you have already written your own
-- **The training loop in PyTorch** → [[machine-learning/05-deep-learning/02-training-loop-in-pytorch|training loop]]
-- **What a transformer is, and what attention computes** → [[machine-learning/07-sequence-models-and-nlp/02-transformers-and-attention|transformers and attention]]
+- **The training loop in PyTorch** → [[machine-learning/08-deep-learning/02-training-loop-in-pytorch|training loop]]
+- **What a transformer is, and what attention computes** → [[machine-learning/10-sequence-models-and-nlp/02-transformers-and-attention|transformers and attention]]
 - **How LLMs work at the level of the application** → [[ai-engineering/02-how-llms-work/index|how LLMs work]]
 - **Matrix multiplication, and being able to track shapes** → [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|matrices]]
 - **Cross-entropy, which is the loss function and is not a coincidence** → [[information-theory/04-cross-entropy-and-kl-divergence|cross-entropy and KL divergence]]
@@ -75,7 +75,7 @@ Naive generation re-runs the whole prefix for every new token, so producing $n$ 
 *Works when:* generating 500 tokens is several times faster and the output is **identical** to the uncached version. That equality is the test.
 
 **10. Optional: fine-tune it.**
-Take your pretrained model and train it further on instruction-formatted pairs. **The base model completes text; the fine-tuned one answers.** Watching that change happen to a model you trained explains the difference between a base and an instruct model better than any diagram → [[machine-learning/09-building-and-fine-tuning/02-training-from-scratch-vs-fine-tuning|training from scratch vs fine-tuning]].
+Take your pretrained model and train it further on instruction-formatted pairs. **The base model completes text; the fine-tuned one answers.** Watching that change happen to a model you trained explains the difference between a base and an instruct model better than any diagram → [[machine-learning/12-building-and-fine-tuning/02-training-from-scratch-vs-fine-tuning|training from scratch vs fine-tuning]].
 
 **11. Optional: measure a scaling law.**
 Train four models of increasing size on the same data and plot final loss against parameter count on log axes. **You will get a straight line.** Producing that line yourself is a different kind of knowing than reading that it exists.
@@ -115,7 +115,7 @@ Train four models of increasing size on the same data and plot final loss agains
 ## Related
 
 - [[build-your-own-shit/10-your-own-neural-network|Your Own Neural Network]] — the prerequisite, and where the backpropagation lives
-- [[machine-learning/07-sequence-models-and-nlp/02-transformers-and-attention|Transformers and attention]] — the reference note for this guide
+- [[machine-learning/10-sequence-models-and-nlp/02-transformers-and-attention|Transformers and attention]] — the reference note for this guide
 - [[ai-engineering/06-rag-and-embeddings/index|RAG and embeddings]] — the natural next project, and the one `ai-engineering/projects` names first
 - [[information-theory/04-cross-entropy-and-kl-divergence|Cross-entropy]] — why the loss function is the one it is
 - [[build-your-own-shit/index|Build Your Own Shit index]]

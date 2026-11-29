@@ -71,7 +71,7 @@ Now the expectation is over $q$. Wherever $q$ is near zero, that region contribu
 
 **Reverse KL** — variational inference (the VAE's ELBO), and **RLHF's KL penalty**, where you want the policy to stay near the reference model without being forced to cover its whole distribution.
 
-> **Mode collapse in generative models is partly this.** A reverse-KL objective is *content* to model one mode well. Understanding which direction you're minimising tells you what failure to expect. → [[machine-learning/08-other-architectures/01-autoencoders-and-gans|Autoencoders and GANs]]
+> **Mode collapse in generative models is partly this.** A reverse-KL objective is *content* to model one mode well. Understanding which direction you're minimising tells you what failure to expect. → [[machine-learning/11-other-architectures/01-autoencoders-and-gans|Autoencoders and GANs]]
 
 **Jensen–Shannon divergence** symmetrises it — $\frac{1}{2}D_{KL}(p\|m) + \frac{1}{2}D_{KL}(q\|m)$ with $m$ the average. **Bounded, symmetric, and its square root is a true metric.** The original GAN objective minimises JS divergence, and **its vanishing gradients when distributions don't overlap is why Wasserstein GANs were proposed.**
 
@@ -164,14 +164,14 @@ $$D_{KL}(\mathcal{N}(\mu,\sigma^2)\|\mathcal{N}(0,1)) = \tfrac{1}{2}\left(\mu^2 
 
 **Estimating KL from samples is high-variance.** For the reverse direction, use the low-variance estimator $\mathbb{E}_q[(r - 1) - \log r]$ with $r = p/q$, rather than the naive $\mathbb{E}[\log r]$ — **this is what modern RLHF implementations use** and it materially reduces gradient noise.
 
-**Cross-entropy is not calibration.** A model can have low cross-entropy and still be overconfident. **Check reliability diagrams and expected calibration error separately.** → [[machine-learning/04-model-evaluation/index|Model Evaluation]]
+**Cross-entropy is not calibration.** A model can have low cross-entropy and still be overconfident. **Check reliability diagrams and expected calibration error separately.** → [[machine-learning/06-model-evaluation/index|Model Evaluation]]
 
 ---
 
 ## Related
 <!-- bite: 4c3b9079-7934-4013-bd8e-8ea71e407462 -->
 - [[information-theory/03-source-coding-and-compression|Source Coding]] — the compression half of the equivalence
-- [[machine-learning/05-deep-learning/index|Deep Learning]] — where this loss is used
+- [[machine-learning/08-deep-learning/index|Deep Learning]] — where this loss is used
 - [[ai-engineering/02-how-llms-work/index|How LLMs Work]] — perplexity and next-token prediction
 - [[information-theory/index|Information theory map]]
 

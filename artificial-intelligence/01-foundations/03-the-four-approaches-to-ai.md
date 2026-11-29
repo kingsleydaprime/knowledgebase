@@ -212,7 +212,7 @@ Next, [[artificial-intelligence/01-foundations/04-foundations-and-history-of-ai|
 <!-- bite: 48fd05a0-01bc-4589-8651-5700d6b4ab49 -->
 
 - [[artificial-intelligence/01-foundations/05-agents-and-environments|Agents and Environments]]: the rational agent, in detail.
-- [[machine-learning/08-other-architectures/06-rational-decision-making-1|Rational Decision Making 1]]: the same idea of "the best choice given the information", applied to decisions with costs and benefits.
+- [[machine-learning/11-other-architectures/06-rational-decision-making-1|Rational Decision Making 1]]: the same idea of "the best choice given the information", applied to decisions with costs and benefits.
 
 ## About this lesson
 <!-- bite: cd5c780e-9eae-4e8a-b154-11a465241968 -->

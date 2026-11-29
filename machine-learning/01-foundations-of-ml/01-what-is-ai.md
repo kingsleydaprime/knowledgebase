@@ -36,7 +36,7 @@ When someone says "we should use AI for this," the actual decision space is much
 ## How a model "learns" at the highest level
 <!-- bite: 30a28128-8150-4356-9d5a-5566cedb858f -->
 
-Regardless of whether it's classic ML or deep learning: you give the system a large number of (input, correct output) examples, it makes a guess, you measure how wrong the guess was (the **loss**), and you nudge the model's internal numbers (**parameters**) in the direction that would have made the guess less wrong. Repeat this millions of times and the parameters converge toward something that generalizes to inputs it's never seen. This is covered mechanically in [[machine-learning/01-foundations-of-ml/02-what-is-a-model|what-is-a-model]] and [[04-optimization|optimization]] — this note is just the map of where that fits in the bigger picture.
+Regardless of whether it's classic ML or deep learning: you give the system a large number of (input, correct output) examples, it makes a guess, you measure how wrong the guess was (the **loss**), and you nudge the model's internal numbers (**parameters**) in the direction that would have made the guess less wrong. Repeat this millions of times and the parameters converge toward something that generalizes to inputs it's never seen. This is covered mechanically in [[machine-learning/01-foundations-of-ml/02-what-is-a-model|what-is-a-model]] and [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|optimization]] — this note is just the map of where that fits in the bigger picture.
 
 ## Gotchas
 <!-- bite: 15c5208f-9fe6-4da9-aa81-4f4511d60560 -->

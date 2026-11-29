@@ -221,7 +221,7 @@ Next, [[artificial-intelligence/01-foundations/03-the-four-approaches-to-ai|The 
 ## Related
 <!-- bite: 3c11c914-7c69-49af-8aa2-6d945299a8ee -->
 
-- [[machine-learning/03-classical-ml/21-pattern-recognition-1|Pattern Recognition 1]]: data and information in pattern recognition.
+- [[machine-learning/05-classical-ml/21-pattern-recognition-1|Pattern Recognition 1]]: data and information in pattern recognition.
 
 ## About this lesson
 <!-- bite: 7bbeba52-37e2-46f8-bccb-ba9fd8cb99ca -->

@@ -390,7 +390,7 @@ You can check an upload's real type, estimate and cut an image's token cost, sen
 - [[ai-engineering/04-calling-models/index|Calling models]] — the same call, with more content types
 - [[ai-engineering/03-the-model-landscape|The model landscape]] — generation and speech models as kinds of model
 - [[ai-engineering/17-voice-and-realtime|Voice and realtime]] — speech in and out
-- [[machine-learning/06-computer-vision/index|Computer vision (ML engineer)]] — training vision models yourself
+- [[machine-learning/09-computer-vision/index|Computer vision (ML engineer)]] — training vision models yourself
 
 ## About this lesson
 <!-- bite: b3d2ca46-f8fb-4431-aca5-fafe8fbe4d1e -->

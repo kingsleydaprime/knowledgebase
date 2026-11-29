@@ -216,7 +216,7 @@ You can now say what a model is (a rule with learned numbers), use one by hand, 
 ## Related
 <!-- bite: d3fd6674-fe3b-4bd4-b382-eaa90b3ff12f -->
 
-- [[machine-learning/00-prerequisites/01-mathematics/04-optimization|Optimisation]]: how training adjusts the numbers, step by step, in bigger models.
+- [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|Optimisation]]: how training adjusts the numbers, step by step, in bigger models.
 - [[ai-engineering/02-how-llms-work/index|How LLMs Work]]: a model with billions of parameters, and the same training/inference split.
 
 ## About this lesson

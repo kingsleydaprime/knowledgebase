@@ -969,7 +969,7 @@ You can sort a failure into retryable or not, write a retry loop with jitter and
 - [[ai-engineering/14-cost-caching-and-latency/index|Cost, caching and latency]] — the same gateway layer, aimed at spend and speed
 - [[architecture/03-architectural-patterns/02-resilience-patterns/index|Resilience patterns]] — retries, breakers and bulkheads for any dependency
 - [[ai-engineering/10-safety-and-production/index|Safety and production]] — reliability is one part of production-ready
-- [[machine-learning/10-mlops/04-serving-and-monitoring|MLOps: serving and monitoring]] — the classical-serving sibling
+- [[machine-learning/13-mlops/04-serving-and-monitoring|MLOps: serving and monitoring]] — the classical-serving sibling
 
 ## About this lesson
 <!-- bite: 4c813fe2-c370-4851-bd2d-f77015826c5b -->

@@ -13,7 +13,7 @@ You can already:
 
 - Send a prompt and get an answer through a port → [[ai-engineering/04-calling-models/index|calling models]].
 - Score a feature on a golden set → [[ai-engineering/12-evals/index|evals]].
-- Explain what a vector is, and a dot product → [[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/03-dot-product|dot product]] (the cosine section reminds you).
+- Explain what a vector is, and a dot product → [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product|dot product]] (the cosine section reminds you).
 
 After this lesson you will be able to:
 
@@ -589,7 +589,7 @@ You can explain embeddings and cosine similarity, chunk documents well, combine 
 - [[ai-engineering/12-evals/index|Evals]] — scoring retrieval and generation separately
 - [[ai-engineering/08-agents/index|Agents]] — agentic RAG
 - [[ai-engineering/15-fine-tuning-applied|Fine-tuning applied]] — the other side of the decision
-- [[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/03-dot-product|Dot product]] — the arithmetic under cosine similarity
+- [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product|Dot product]] — the arithmetic under cosine similarity
 
 ## About this lesson
 <!-- bite: b05740f3-143e-4c71-9891-91154bb986fd -->

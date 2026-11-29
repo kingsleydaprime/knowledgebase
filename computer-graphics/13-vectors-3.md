@@ -377,7 +377,7 @@ You can work out a dot product, read its sign, find an angle, light a surface wi
 - [[computer-graphics/12-vectors-2|Vectors 2]] — the line between two points
 - [[computer-graphics/24-shading-and-lighting|Shading and Lighting]] — Lambert, Phong and Blinn–Phong in full
 - [[computer-graphics/20-visible-surface-detection|Visible Surface Detection]] — back-face culling
-- [[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/index|Linear algebra]]
+- [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear algebra]]
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

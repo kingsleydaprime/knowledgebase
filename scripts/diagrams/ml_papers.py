@@ -183,7 +183,7 @@ def build_mock1(expected_numbers):
     out = ['---', f'id: {MOCK1_ID}', 'kind: exam', 'minutes: 120', 'choose: 4', '---', '',
            '# Machine Learning Mock Exam 1: SSG 535, 2025/2026', '',
            'The real SSG 535 (Introduction to Machine Learning) first-semester exam for 2025/2026, solved. '
-           'Take it when you have finished the classic models and model evaluation (sections 03 and 04), '
+           'Take it when you have finished the classic models and model evaluation (sections 05 and 06), '
            'or as a final rehearsal before the exam.', '',
            '**Instructions:** there are **6 questions**. Answer **any 4**. Each question carries 15 marks, so the paper '
            'is out of **60 marks**. Time allowed: **2 hours**; a mock exam can\'t be paused. Have paper, a pen and a '

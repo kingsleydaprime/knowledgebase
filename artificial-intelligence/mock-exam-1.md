@@ -42,7 +42,7 @@ Evaluate the pattern recognition system and the steps to achieve the pattern rec
 - Arrows joining them in that order, from a start to termination.
 - Each box labelled, with a few words on what happens there.
 
-**Revise:** [[machine-learning/03-classical-ml/21-pattern-recognition-1|Pattern Recognition 1]], [[machine-learning/03-classical-ml/22-pattern-recognition-2|Pattern Recognition 2]].
+**Revise:** [[machine-learning/05-classical-ml/21-pattern-recognition-1|Pattern Recognition 1]], [[machine-learning/05-classical-ml/22-pattern-recognition-2|Pattern Recognition 2]].
 
 </details>
 
@@ -74,7 +74,7 @@ Follow the steps and phases, filling each with the plant problem. One mark or so
 - Preprocessing, feature extraction, classification and testing appear as separate boxes, in that order, joined by arrows.
 - The boxes say what happens in *this* system (leaves, lesions, disease classes), not just the generic step names.
 
-**Revise:** [[machine-learning/03-classical-ml/22-pattern-recognition-2|Pattern Recognition 2]].
+**Revise:** [[machine-learning/05-classical-ml/22-pattern-recognition-2|Pattern Recognition 2]].
 
 </details>
 
@@ -105,7 +105,7 @@ Compare and contrast how parametric and non-parametric classifiers handle the un
 
 For full marks, add a short example: with class A at 1, 2, 2, 9, 10 and class B at 5, 5, 6, 6, 7, a Gaussian classifier labels 7.5 as A, while a Parzen window and KNN correctly say B.
 
-**Revise:** [[machine-learning/03-classical-ml/23-parametric-and-non-parametric-classifiers-1|Parametric and Non-Parametric Classifiers 1]].
+**Revise:** [[machine-learning/05-classical-ml/23-parametric-and-non-parametric-classifiers-1|Parametric and Non-Parametric Classifiers 1]].
 
 </details>
 
@@ -120,7 +120,7 @@ First give what the table shows, because that's what "was found" asks for. Every
 
 Then evaluate it, for the "evaluate" marks. "Use Training Set" tests each classifier on the same data it was trained on, so it measures how well the model memorised its examples, not how well it predicts new cases. 10-fold cross-validation tests every case with a model that never saw it, so it is the honest estimate. The gap is the overfitting. The clearest case is the multilayer perceptron: kappa 0.9144 on the training set, 0.0450 under cross-validation. So the training-set method *looks* better, but cross-validation is the more trustworthy method for judging classifiers.
 
-**Revise:** [[machine-learning/03-classical-ml/24-parametric-and-non-parametric-classifiers-2|Parametric and Non-Parametric Classifiers 2]].
+**Revise:** [[machine-learning/05-classical-ml/24-parametric-and-non-parametric-classifiers-2|Parametric and Non-Parametric Classifiers 2]].
 
 </details>
 
@@ -141,7 +141,7 @@ Read each metric, then each classifier:
 6. **Logistic regression:** close to the Bayesian pair. Under cross-validation its kappa matches them (0.1165) and its ROC area is a little lower (0.622).
 7. **Overall:** the parametric pair (naive Bayes, Bayesian net) and logistic regression generalise best; no classifier does well; and a training-set score must never be trusted on its own.
 
-**Revise:** [[machine-learning/03-classical-ml/24-parametric-and-non-parametric-classifiers-2|Parametric and Non-Parametric Classifiers 2]].
+**Revise:** [[machine-learning/05-classical-ml/24-parametric-and-non-parametric-classifiers-2|Parametric and Non-Parametric Classifiers 2]].
 
 </details>
 

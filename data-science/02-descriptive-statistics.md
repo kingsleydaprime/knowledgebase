@@ -23,7 +23,7 @@ The single most important instinct: **the mean is not robust to outliers.** One 
 A "typical value" means little without knowing the spread around it. Two datasets can share a mean while one is tightly clustered and the other wildly variable.
 
 - **Range** — max − min. Simple, but entirely determined by the two most extreme points.
-- **Variance** — the average squared distance from the mean ([[machine-learning/00-prerequisites/01-mathematics/03-probability-and-statistics/02-expectation-and-variance|expectation & variance]]). Squaring makes units awkward.
+- **Variance** — the average squared distance from the mean ([[machine-learning/04-probability-and-statistics/02-expectation-and-variance|expectation & variance]]). Squaring makes units awkward.
 - **Standard deviation** — the square root of variance, back in the original units — the everyday measure of spread ("scores are 72 ± 8").
 - **IQR (interquartile range)** — the range of the middle 50% (Q3 − Q1). Robust to outliers, and the basis of the box plot and a common outlier rule (points beyond 1.5×IQR from the quartiles).
 
@@ -66,11 +66,11 @@ Compute the summary numbers *and* plot the data. **Anscombe's quartet** — four
 
 ## Related
 <!-- bite: 13db432f-e80f-4c18-82cf-a4c6dc1afa13 -->
-- [[machine-learning/00-prerequisites/01-mathematics/03-probability-and-statistics/02-expectation-and-variance|Expectation & Variance]] — the probability basis of variance
+- [[machine-learning/04-probability-and-statistics/02-expectation-and-variance|Expectation & Variance]] — the probability basis of variance
 - [[data-science/03-inferential-statistics|Inferential Statistics]] — generalizing beyond the sample
 - [[data-science/04-exploratory-data-analysis|Exploratory Data Analysis]] — descriptive stats as a process
 
 ## About this lesson
 <!-- bite: 8bf7d202-b2de-4079-8502-002462aba107 -->
 
-**Level:** reference. **Covers:** from the roadmap.sh `data-analyst`/`ai-data-scientist` roadmaps. Summarizing a dataset honestly — the first thing you do with any data, and the foundation [[data-science/03-inferential-statistics|inference]] builds on. Complements the probability basis in [[machine-learning/00-prerequisites/01-mathematics/03-probability-and-statistics/index|foundations]].
+**Level:** reference. **Covers:** from the roadmap.sh `data-analyst`/`ai-data-scientist` roadmaps. Summarizing a dataset honestly — the first thing you do with any data, and the foundation [[data-science/03-inferential-statistics|inference]] builds on. Complements the probability basis in [[machine-learning/04-probability-and-statistics/index|foundations]].

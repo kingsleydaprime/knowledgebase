@@ -343,7 +343,7 @@ You can tell a point from a vector, find the vector from A to B as head minus ta
 
 - [[computer-graphics/12-vectors-2|Vectors 2]] — the line between two points
 - [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]] — moving vectors with matrices, and $w$ in full
-- [[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/index|Linear algebra]] — vectors in general
+- [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear algebra]] — vectors in general
 - [[computer-graphics/34-ssg-511-formula-sheet|Formula sheet]]
 - [[computer-graphics/index|Computer graphics map]]
 

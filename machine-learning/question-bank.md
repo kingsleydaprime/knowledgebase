@@ -11,80 +11,6 @@ Extra practice questions for the Machine Learning subject, grouped by section, e
 
 **Where the questions come from:** the SSG 535 (Introduction to Machine Learning) 2025/26 exam and its two practice questions, labelled with their source; plus new questions written from the lessons, with no label. The six exam questions are here in the section they belong to, and together they make up Mock Exam 1.
 
-## 00. Foundations
-
-The maths and Python the rest of the subject stands on: vectors, derivatives and gradient descent, probability, NumPy and pandas.
-
-### A dot product and a matrix times a vector
-
-→ [[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/03-dot-product|The Dot Product]], [[machine-learning/00-prerequisites/01-mathematics/01-linear-algebra/04-matrix-multiplication|Matrix Multiplication]]
-
-**A model's weights are $w = (2, -1, 3)$ and an input is $x = (1, 4, 2)$. Find $w \cdot x$. Then multiply the matrix $\begin{pmatrix}1&2\\3&4\end{pmatrix}$ by the vector $(5, 6)$. Why is the dot product everywhere in machine learning?**
-
-<details><summary>Solution</summary>
-
-$w \cdot x = 2 \times 1 + (-1) \times 4 + 3 \times 2 = 2 - 4 + 6 = 4$.
-
-Each row of the matrix is dotted with the vector: $(1 \times 5 + 2 \times 6,\ 3 \times 5 + 4 \times 6) = (17, 39)$.
-
-It's everywhere because a weighted sum is a dot product: a linear model's prediction, one neuron's input, attention scores between words, and the similarity of two embeddings are all dot products. A layer of neurons is a matrix times a vector: one dot product per row.
-
-</details>
-
-### Gradient descent by hand
-
-→ [[machine-learning/00-prerequisites/01-mathematics/04-optimization|Optimization]], [[machine-learning/00-prerequisites/01-mathematics/02-calculus/01-derivatives|Derivatives]]
-
-**Run gradient descent on the loss $L(w) = (w - 3)^2$, starting at $w = 0$, with the update $w \leftarrow w - \eta \, \frac{dL}{dw}$. Do three steps with learning rate $\eta = 0.25$, then four steps with $\eta = 1.0$. What does each run show?**
-
-<details><summary>Solution</summary>
-
-The derivative is $\frac{dL}{dw} = 2(w - 3)$.
-
-**$\eta = 0.25$:**
-
-1. $w = 0$: gradient $-6$, so $w = 0 - 0.25 \times (-6) = 1.5$.
-2. $w = 1.5$: gradient $-3$, so $w = 2.25$.
-3. $w = 2.25$: gradient $-1.5$, so $w = 2.625$.
-
-Each step goes halfway to the minimum at $w = 3$: steady progress, with the steps shrinking as the slope flattens.
-
-**$\eta = 1.0$:** $w = 0 \to 6 \to 0 \to 6 \to 0$. Each step jumps right over the minimum to the same height on the other side, so it bounces for ever and never arrives. A learning rate that is too big overshoots; a bit bigger still and it would diverge.
-
-</details>
-
-### Mean, variance and Bayes' theorem
-
-→ [[machine-learning/00-prerequisites/01-mathematics/03-probability-and-statistics/02-expectation-and-variance|Expectation and Variance]], [[machine-learning/00-prerequisites/01-mathematics/03-probability-and-statistics/03-bayes-theorem|Bayes' Theorem]]
-
-**(a) Find the mean, variance and standard deviation (dividing by $n$) of 4, 8, 6, 2, 10. (b) A disease affects 2% of people. A test detects it in 90% of people who have it, and wrongly flags 5% of people who don't. A person tests positive. What is the probability they have the disease?**
-
-<details><summary>Solution</summary>
-
-**(a)** Mean $= \frac{30}{5} = 6$. Squared distances from 6: 4, 4, 0, 16, 16, adding to 40. Variance $= \frac{40}{5} = 8$; standard deviation $= \sqrt8 \approx 2.83$.
-
-**(b)** Bayes' theorem:
-
-$$P(D \mid +) = \frac{P(+ \mid D)\,P(D)}{P(+ \mid D)\,P(D) + P(+ \mid \neg D)\,P(\neg D)} = \frac{0.9 \times 0.02}{0.9 \times 0.02 + 0.05 \times 0.98} = \frac{0.018}{0.067} \approx 0.269$$
-
-Only about 27%. The disease is rare, so the 5% false alarms among the 98% healthy people outnumber the true positives. This "base rate" effect is the reason precision matters for rare classes.
-
-</details>
-
-### NumPy shapes and a pandas group-by
-
-→ [[machine-learning/00-prerequisites/02-python-and-data-tools/02-numpy|NumPy]], [[machine-learning/00-prerequisites/02-python-and-data-tools/03-pandas|pandas]]
-
-**(a) An array `a` has shape (3, 1) and an array `b` has shape (4,). What is the shape of `a + b`, and why? (b) A table of daily plate sales has the rows (Weekday, 62), (Weekend, 90), (Weekday, 58), (Weekend, 84), (Weekday, 65) in the columns `day_type` and `plates`. What does `df.groupby("day_type")["plates"].mean()` return?**
-
-<details><summary>Solution</summary>
-
-**(a)** Shape **(3, 4)**. Broadcasting lines the shapes up from the right: (3, 1) and (4,) become (3, 1) and (1, 4), and every size-1 dimension is stretched to match the other, giving (3, 4). Each of the 3 values in `a` is added to each of the 4 in `b`.
-
-**(b)** One mean per group: Weekday $\frac{62 + 58 + 65}{3} \approx 61.67$, Weekend $\frac{90 + 84}{2} = 87$. Group-by splits the rows by the column's value, applies the function to each group, and combines the answers into one result.
-
-</details>
-
 ## 01. Foundations of Machine Learning
 
 The kinds of learning, and the fit, predict and fair-test recipe.
@@ -127,13 +53,31 @@ Standardising first lets the test set leak into training: the mean and standard 
 
 </details>
 
-## 02. Working with Data
+## 02. Python and Data Tools
+
+NumPy arrays and pandas tables.
+
+### NumPy shapes and a pandas group-by
+
+→ [[machine-learning/02-python-and-data-tools/02-numpy|NumPy]], [[machine-learning/02-python-and-data-tools/03-pandas|pandas]]
+
+**(a) An array `a` has shape (3, 1) and an array `b` has shape (4,). What is the shape of `a + b`, and why? (b) A table of daily plate sales has the rows (Weekday, 62), (Weekend, 90), (Weekday, 58), (Weekend, 84), (Weekday, 65) in the columns `day_type` and `plates`. What does `df.groupby("day_type")["plates"].mean()` return?**
+
+<details><summary>Solution</summary>
+
+**(a)** Shape **(3, 4)**. Broadcasting lines the shapes up from the right: (3, 1) and (4,) become (3, 1) and (1, 4), and every size-1 dimension is stretched to match the other, giving (3, 4). Each of the 3 values in `a` is added to each of the 4 in `b`.
+
+**(b)** One mean per group: Weekday $\frac{62 + 58 + 65}{3} \approx 61.67$, Weekend $\frac{90 + 84}{2} = 87$. Group-by splits the rows by the column's value, applies the function to each group, and combines the answers into one result.
+
+</details>
+
+## 03. Working with Data
 
 Cleaning, missing values, scaling and splitting the data.
 
 ### Filling in a missing age
 
-→ [[machine-learning/02-working-with-data/01-missing-data-and-cleaning|Missing Data and Cleaning]]
+→ [[machine-learning/03-working-with-data/01-missing-data-and-cleaning|Missing Data and Cleaning]]
 
 **A column of customer ages is 22, 25, 27, (missing), 30, 90. Fill the missing value with the mean of the known values, and then with the median. Which is better here, and why?**
 
@@ -147,7 +91,7 @@ The **median** is better. The single 90 pulls the mean up to 38.8, older than fo
 
 ### Standardisation and min–max scaling
 
-→ [[machine-learning/02-working-with-data/02-feature-engineering-and-scaling|Feature Engineering and Scaling]]
+→ [[machine-learning/03-working-with-data/02-feature-engineering-and-scaling|Feature Engineering and Scaling]]
 
 **A feature has the values 10, 20, 30, 40, 50. Standardise 50, using $z = \frac{x - \mu}{\sigma}$ with $\sigma$ dividing by $n$. Then min–max scale 20 into $[0, 1]$. Which models need scaling, and which don't?**
 
@@ -163,7 +107,7 @@ Min–max: $\frac{x - \min}{\max - \min} = \frac{20 - 10}{50 - 10} = 0.25$.
 
 ### Splitting 2,000 rows
 
-→ [[machine-learning/02-working-with-data/03-train-val-test-splits|Train, Validation and Test Splits]]
+→ [[machine-learning/03-working-with-data/03-train-val-test-splits|Train, Validation and Test Splits]]
 
 **A dataset has 2,000 rows. How many rows go to training, validation and test with a 70/15/15 split, and what is each set for? If the rows are daily sales in date order, how should the split be made?**
 
@@ -179,13 +123,35 @@ For time-ordered data, split **by time**: train on the earliest 70% of days, val
 
 </details>
 
-## 03. Classical Machine Learning
+## 04. Probability and Statistics
+
+Averages, spread and Bayes' theorem.
+
+### Mean, variance and Bayes' theorem
+
+→ [[machine-learning/04-probability-and-statistics/02-expectation-and-variance|Expectation and Variance]], [[machine-learning/04-probability-and-statistics/03-bayes-theorem|Bayes' Theorem]]
+
+**(a) Find the mean, variance and standard deviation (dividing by $n$) of 4, 8, 6, 2, 10. (b) A disease affects 2% of people. A test detects it in 90% of people who have it, and wrongly flags 5% of people who don't. A person tests positive. What is the probability they have the disease?**
+
+<details><summary>Solution</summary>
+
+**(a)** Mean $= \frac{30}{5} = 6$. Squared distances from 6: 4, 4, 0, 16, 16, adding to 40. Variance $= \frac{40}{5} = 8$; standard deviation $= \sqrt8 \approx 2.83$.
+
+**(b)** Bayes' theorem:
+
+$$P(D \mid +) = \frac{P(+ \mid D)\,P(D)}{P(+ \mid D)\,P(D) + P(+ \mid \neg D)\,P(\neg D)} = \frac{0.9 \times 0.02}{0.9 \times 0.02 + 0.05 \times 0.98} = \frac{0.018}{0.067} \approx 0.269$$
+
+Only about 27%. The disease is rare, so the 5% false alarms among the 98% healthy people outnumber the true positives. This "base rate" effect is the reason precision matters for rare classes.
+
+</details>
+
+## 05. Classical Machine Learning
 
 KNN, decision trees, naive Bayes, linear models, kernel machines, clustering and ILP.
 
 ### Question 1: Decision tree (SSG 535, 2025/26)
 
-→ [[machine-learning/03-classical-ml/05-decision-trees-1|Decision Trees 1]], [[machine-learning/03-classical-ml/06-decision-trees-2|Decision Trees 2]], [[machine-learning/03-classical-ml/07-decision-trees-3|Decision Trees 3]], [[machine-learning/03-classical-ml/10-decision-trees-6|Decision Trees 6]]
+→ [[machine-learning/05-classical-ml/05-decision-trees-1|Decision Trees 1]], [[machine-learning/05-classical-ml/06-decision-trees-2|Decision Trees 2]], [[machine-learning/05-classical-ml/07-decision-trees-3|Decision Trees 3]], [[machine-learning/05-classical-ml/10-decision-trees-6|Decision Trees 6]]
 
 **a)** Evaluate decision trees. *(2 marks)*
 
@@ -210,7 +176,7 @@ KNN, decision trees, naive Bayes, linear models, kernel machines, clustering and
 
 **a) Evaluate decision trees (2 marks).**
 
-A decision tree is a supervised learning method that makes a decision by asking a chain of if/else questions about the data. It has a root node, branches, internal nodes and leaf nodes. Each internal node tests one attribute, each branch is one answer to that test, and each leaf gives the final result. It can be used for classification and regression. Its strengths are that it is easy to understand and to draw, and it needs little data preparation. Its weaknesses are that it overfits easily if it grows too deep (pruning helps) and a small change in the data can change the whole tree. (See [[machine-learning/03-classical-ml/05-decision-trees-1|Decision Trees 1]] and [[machine-learning/03-classical-ml/10-decision-trees-6|Decision Trees 6]].)
+A decision tree is a supervised learning method that makes a decision by asking a chain of if/else questions about the data. It has a root node, branches, internal nodes and leaf nodes. Each internal node tests one attribute, each branch is one answer to that test, and each leaf gives the final result. It can be used for classification and regression. Its strengths are that it is easy to understand and to draw, and it needs little data preparation. Its weaknesses are that it overfits easily if it grows too deep (pruning helps) and a small change in the data can change the whole tree. (See [[machine-learning/05-classical-ml/05-decision-trees-1|Decision Trees 1]] and [[machine-learning/05-classical-ml/10-decision-trees-6|Decision Trees 6]].)
 
 **b) Find the best attribute for the root node and build the tree (13 marks).**
 
@@ -323,7 +289,7 @@ All 10 days are classified correctly by this tree, because every leaf is pure.
 
 ### Question 4: Instance-based learning and kernel machines (SSG 535, 2025/26)
 
-→ [[machine-learning/03-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]] and [[machine-learning/03-classical-ml/16-kernel-machines|Kernel Machines]]
+→ [[machine-learning/05-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]] and [[machine-learning/05-classical-ml/16-kernel-machines|Kernel Machines]]
 
 **a)** A company wants to use instance-based learning to predict customer purchase behaviour. Explain how it differs from model-based learning, give its advantages, and discuss its limitations on a large customer dataset in terms of memory usage, computation time and prediction accuracy.
 
@@ -331,7 +297,7 @@ All 10 days are classified correctly by this tree, because every leaf is pure.
 
 <details><summary>Solution</summary>
 
-**a) Instance-based learning for predicting customer purchase behaviour.** (See [[machine-learning/03-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]] and [[machine-learning/03-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]].)
+**a) Instance-based learning for predicting customer purchase behaviour.** (See [[machine-learning/05-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]] and [[machine-learning/05-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]].)
 
 **How it differs from model-based learning.**
 
@@ -352,7 +318,7 @@ All 10 days are classified correctly by this tree, because every leaf is pure.
 
 **Ways to reduce the problems:** scale the features, remove useless features, choose k with cross-validation, and use faster search structures or a smaller sample of representative customers.
 
-**b) Linear classifier or kernel-based model (SVM) for complex non-linear data.** (See [[machine-learning/03-classical-ml/16-kernel-machines|Kernel Machines]].)
+**b) Linear classifier or kernel-based model (SVM) for complex non-linear data.** (See [[machine-learning/05-classical-ml/16-kernel-machines|Kernel Machines]].)
 
 A linear classifier separates the classes with a straight line (or flat plane). A kernel machine such as an SVM uses a kernel function to work as if the data were moved into a higher-dimensional space where a clean separation exists, without actually calculating the new coordinates (the kernel trick). Common kernels are linear, polynomial and RBF.
 
@@ -375,7 +341,7 @@ A linear classifier separates the classes with a straight line (or flat plane). 
 
 ### Question 5: Clustering and ILP (SSG 535, 2025/26)
 
-→ [[machine-learning/03-classical-ml/17-clustering-1|Clustering 1]], [[machine-learning/03-classical-ml/18-clustering-2|Clustering 2]] and [[machine-learning/03-classical-ml/20-inductive-logic-programming|Inductive Logic Programming]]
+→ [[machine-learning/05-classical-ml/17-clustering-1|Clustering 1]], [[machine-learning/05-classical-ml/18-clustering-2|Clustering 2]] and [[machine-learning/05-classical-ml/20-inductive-logic-programming|Inductive Logic Programming]]
 
 **a)** A telecommunications company wants to segment its customers. The features are monthly call duration, data usage, number of SMS messages and monthly billing amount.
 
@@ -387,7 +353,7 @@ A linear classifier separates the classes with a straight line (or flat plane). 
 
 <details><summary>Solution</summary>
 
-**a) Customer segmentation for a telecommunications company.** The features are monthly call duration, data usage, number of SMS messages and monthly billing amount. (See [[machine-learning/03-classical-ml/17-clustering-1|Clustering 1]] and [[machine-learning/03-classical-ml/18-clustering-2|Clustering 2]].)
+**a) Customer segmentation for a telecommunications company.** The features are monthly call duration, data usage, number of SMS messages and monthly billing amount. (See [[machine-learning/05-classical-ml/17-clustering-1|Clustering 1]] and [[machine-learning/05-classical-ml/18-clustering-2|Clustering 2]].)
 
 **i) How clustering helps the company.**
 
@@ -411,7 +377,7 @@ With these groups the company can design different marketing for each: a big dat
 2. **Algorithm selection:** use K-Means as the main method. Choose k using the elbow method (plot the total within-cluster distance for different k and pick the point where it stops dropping quickly), and optionally confirm with a dendrogram from hierarchical clustering on a sample.
 3. **Evaluation of cluster quality:** use the silhouette score, which measures how close each customer is to its own cluster compared with the nearest other cluster (closer to 1 is better). Also check that clusters are stable when run again with different starting centroids or a different sample. Finally, check that the groups make business sense: look at the average values of each group and see if each one can be described and used by the marketing team.
 
-**b) ILP: finding a rule for sibling(X, Y).** (See [[machine-learning/03-classical-ml/20-inductive-logic-programming|Inductive Logic Programming]].)
+**b) ILP: finding a rule for sibling(X, Y).** (See [[machine-learning/05-classical-ml/20-inductive-logic-programming|Inductive Logic Programming]].)
 
 **What we know.** The background knowledge says that mary is the mother of john and anna, and paul is the father of john and anna. The two rules say that a mother or a father is a parent. So from the background, parent(mary, john), parent(mary, anna), parent(paul, john) and parent(paul, anna) are all true.
 
@@ -431,7 +397,7 @@ In words: X is a sibling of Y if some person Z is a parent of both of them, and 
 
 ### KNN regression and Bayes on one word
 
-→ [[machine-learning/03-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]], [[machine-learning/03-classical-ml/11-naive-bayes-1|Naive Bayes 1]]
+→ [[machine-learning/05-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]], [[machine-learning/05-classical-ml/11-naive-bayes-1|Naive Bayes 1]]
 
 **(a) A KNN regressor with $k = 3$ finds a new house's three nearest neighbours, which sold for ₦120m, ₦150m and ₦135m. What does it predict? (b) 40% of emails are spam. The word "free" appears in 50% of spam emails and 5% of other emails. An email contains "free". What is the probability it is spam?**
 
@@ -449,7 +415,7 @@ Seeing "free" raises the chance of spam from 40% to about 87%. Naive Bayes does 
 
 ### Information gain of one split
 
-→ [[machine-learning/03-classical-ml/06-decision-trees-2|Decision Trees 2]]
+→ [[machine-learning/05-classical-ml/06-decision-trees-2|Decision Trees 2]]
 
 **A node has 8 Yes and 4 No examples. A split sends 6 Yes and 0 No to the left and 2 Yes and 4 No to the right. Find the entropy of the node, of each child, and the information gain of the split.**
 
@@ -467,7 +433,7 @@ The split halves the uncertainty: half the examples end up in a pure leaf.
 
 ### A linear model's prediction
 
-→ [[machine-learning/03-classical-ml/15-linear-models-and-regression|Linear Models and Regression]]
+→ [[machine-learning/05-classical-ml/15-linear-models-and-regression|Linear Models and Regression]]
 
 **A linear regression model learned $\hat y = 10 + 3x_1 - 2x_2$. Predict $\hat y$ for $x_1 = 4$, $x_2 = 5$, and say what the weight $-2$ means.**
 
@@ -479,13 +445,13 @@ The weight $-2$ means that each extra unit of $x_2$ lowers the prediction by 2, 
 
 </details>
 
-## 04. Model Evaluation
+## 06. Model Evaluation
 
 Classification and regression metrics, overfitting and cross-validation.
 
 ### Regression metrics: MAPE, R² and RMSE (SSG 535 practice question 1)
 
-→ [[machine-learning/04-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]]
+→ [[machine-learning/06-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]]
 
 **Given the table below, calculate the Mean Absolute Percentage Error (MAPE), R-squared (R²) score and RMSE.**
 
@@ -564,7 +530,7 @@ $$
 
 ### Choosing a model by its metrics (SSG 535 practice question 2)
 
-→ [[machine-learning/04-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]] and [[machine-learning/04-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]]
+→ [[machine-learning/06-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]] and [[machine-learning/06-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]]
 
 **A data scientist is evaluating different binary classification models. A false positive result is 10 times more expensive (from a business perspective) than a false negative result. The models should be evaluated based on the following criteria:**
 
@@ -620,7 +586,7 @@ $$
 
 ### Question 2: Sales forecast error metrics (SSG 535, 2025/26)
 
-→ [[machine-learning/04-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]]
+→ [[machine-learning/06-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]]
 
 A company recorded its actual monthly sales, and a model forecast them:
 
@@ -717,7 +683,7 @@ $$
 
 ### Question 3: Confusion matrix for 100 patients (SSG 535, 2025/26)
 
-→ [[machine-learning/04-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]]
+→ [[machine-learning/06-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]]
 
 The test set has 100 patients. In reality, 30 have the condition and 70 are healthy. The model predicts that 40 have the condition and 60 are healthy. Build the confusion matrix, calculate accuracy, precision, recall, F1-score and specificity, interpret them and make recommendations.
 
@@ -798,7 +764,7 @@ $$
 
 ### Question 6: Overfitting and a decision tree workflow (SSG 535, 2025/26)
 
-→ [[machine-learning/04-model-evaluation/04-overfitting-and-regularization|Overfitting]] and [[machine-learning/03-classical-ml/10-decision-trees-6|Decision Trees 6]]
+→ [[machine-learning/06-model-evaluation/04-overfitting-and-regularization|Overfitting]] and [[machine-learning/05-classical-ml/10-decision-trees-6|Decision Trees 6]]
 
 **a)** Model A has 98% training accuracy and 60% test accuracy. Model B has 85% training accuracy and 82% test accuracy. Compare them and say which is better.
 
@@ -806,7 +772,7 @@ $$
 
 <details><summary>Solution</summary>
 
-**a) Comparing Model A and Model B.** (See [[machine-learning/04-model-evaluation/04-overfitting-and-regularization|Overfitting]].)
+**a) Comparing Model A and Model B.** (See [[machine-learning/06-model-evaluation/04-overfitting-and-regularization|Overfitting]].)
 
 | Model | Training Accuracy | Test Accuracy | Gap |
 | --- | --- | --- | --- |
@@ -820,7 +786,7 @@ $$
 
 To fix Model A we could use a simpler model, get more training data, remove unneeded features, use cross-validation, or add regularization (or pruning, if it is a decision tree).
 
-**b) Workflow for predicting student academic performance with a decision tree.** (See [[machine-learning/03-classical-ml/05-decision-trees-1|Decision Trees 1]] and [[machine-learning/03-classical-ml/10-decision-trees-6|Decision Trees 6]].)
+**b) Workflow for predicting student academic performance with a decision tree.** (See [[machine-learning/05-classical-ml/05-decision-trees-1|Decision Trees 1]] and [[machine-learning/05-classical-ml/10-decision-trees-6|Decision Trees 6]].)
 
 **i) Data preprocessing**
 
@@ -845,7 +811,7 @@ To fix Model A we could use a simpler model, get more training data, remove unne
 
 ### Metrics from counts
 
-→ [[machine-learning/04-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]]
+→ [[machine-learning/06-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]]
 
 **A loan-default model is tested on 200 customers: 40 true positives, 10 false positives, 20 false negatives and 130 true negatives. Find the accuracy, precision, recall and F1-score. Which number should the bank worry about, and why?**
 
@@ -862,7 +828,7 @@ To fix Model A we could use a simpler model, get more training data, remove unne
 
 ### When accuracy lies
 
-→ [[machine-learning/04-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]]
+→ [[machine-learning/06-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]]
 
 **In a test set of 1,000 patients, 10 are sick. A model predicts "healthy" for everyone. What are its accuracy and its recall for the sick class? What should be reported instead of accuracy?**
 
@@ -876,7 +842,7 @@ On imbalanced data, report precision, recall and F1 for the rare class (or the c
 
 ### Five folds of 1,000 rows
 
-→ [[machine-learning/04-model-evaluation/05-validation-and-tuning|Validation and Tuning]]
+→ [[machine-learning/06-model-evaluation/05-validation-and-tuning|Validation and Tuning]]
 
 **A dataset of 1,000 rows is used for 5-fold cross-validation. How many rows are in each test fold and each training set, how many models are trained, and what is reported at the end?**
 
@@ -886,13 +852,55 @@ Each fold has $1000 \div 5 = 200$ rows. Each round trains on the other 4 folds (
 
 </details>
 
-## 05. Deep Learning
+## 07. Linear Algebra, Calculus and Optimisation
+
+Dot products, matrices and gradient descent.
+
+### A dot product and a matrix times a vector
+
+→ [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product|The Dot Product]], [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/04-matrix-multiplication|Matrix Multiplication]]
+
+**A model's weights are $w = (2, -1, 3)$ and an input is $x = (1, 4, 2)$. Find $w \cdot x$. Then multiply the matrix $\begin{pmatrix}1&2\\3&4\end{pmatrix}$ by the vector $(5, 6)$. Why is the dot product everywhere in machine learning?**
+
+<details><summary>Solution</summary>
+
+$w \cdot x = 2 \times 1 + (-1) \times 4 + 3 \times 2 = 2 - 4 + 6 = 4$.
+
+Each row of the matrix is dotted with the vector: $(1 \times 5 + 2 \times 6,\ 3 \times 5 + 4 \times 6) = (17, 39)$.
+
+It's everywhere because a weighted sum is a dot product: a linear model's prediction, one neuron's input, attention scores between words, and the similarity of two embeddings are all dot products. A layer of neurons is a matrix times a vector: one dot product per row.
+
+</details>
+
+### Gradient descent by hand
+
+→ [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|Optimization]], [[machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/01-derivatives|Derivatives]]
+
+**Run gradient descent on the loss $L(w) = (w - 3)^2$, starting at $w = 0$, with the update $w \leftarrow w - \eta \, \frac{dL}{dw}$. Do three steps with learning rate $\eta = 0.25$, then four steps with $\eta = 1.0$. What does each run show?**
+
+<details><summary>Solution</summary>
+
+The derivative is $\frac{dL}{dw} = 2(w - 3)$.
+
+**$\eta = 0.25$:**
+
+1. $w = 0$: gradient $-6$, so $w = 0 - 0.25 \times (-6) = 1.5$.
+2. $w = 1.5$: gradient $-3$, so $w = 2.25$.
+3. $w = 2.25$: gradient $-1.5$, so $w = 2.625$.
+
+Each step goes halfway to the minimum at $w = 3$: steady progress, with the steps shrinking as the slope flattens.
+
+**$\eta = 1.0$:** $w = 0 \to 6 \to 0 \to 6 \to 0$. Each step jumps right over the minimum to the same height on the other side, so it bounces for ever and never arrives. A learning rate that is too big overshoots; a bit bigger still and it would diverge.
+
+</details>
+
+## 08. Deep Learning
 
 Neurons, layers and the training loop.
 
 ### One neuron and a small network
 
-→ [[machine-learning/05-deep-learning/01-neural-network-fundamentals|Neural Network Fundamentals]]
+→ [[machine-learning/08-deep-learning/01-neural-network-fundamentals|Neural Network Fundamentals]]
 
 **(a) A neuron has weights $(0.5, 1, -0.5)$ and bias 1. Its input is $(2, -1, 3)$. Find its weighted sum $z$, and its output with a ReLU activation and with a sigmoid, $\sigma(z) = \frac{1}{1 + e^{-z}}$. (b) A fully connected network has 4 inputs, one hidden layer of 8 neurons and 3 outputs. How many weights and biases does it have?**
 
@@ -906,7 +914,7 @@ Neurons, layers and the training loop.
 
 ### Training a network
 
-→ [[machine-learning/05-deep-learning/02-training-loop-in-pytorch|The Training Loop in PyTorch]]
+→ [[machine-learning/08-deep-learning/02-training-loop-in-pytorch|The Training Loop in PyTorch]]
 
 **List the steps of one training iteration of a neural network, and say what an epoch is.**
 
@@ -922,13 +930,13 @@ An **epoch** is one full pass through the whole training set. Training runs for 
 
 </details>
 
-## 06. Computer Vision
+## 09. Computer Vision
 
 Convolutional networks and transfer learning.
 
 ### The size of a convolutional layer
 
-→ [[machine-learning/06-computer-vision/01-cnns|CNNs]], [[machine-learning/06-computer-vision/03-transfer-learning|Transfer Learning]]
+→ [[machine-learning/09-computer-vision/01-cnns|CNNs]], [[machine-learning/09-computer-vision/03-transfer-learning|Transfer Learning]]
 
 **A convolutional layer applies 16 filters of size $3 \times 3$ to a colour image (3 channels). Each filter has one weight per position per channel, plus one bias. How many parameters does the layer have? Why does a convolutional layer need so many fewer weights than a fully connected one, and why does transfer learning help when you have only a few hundred photos?**
 
@@ -942,13 +950,13 @@ A fully connected layer would connect every pixel to every neuron: for a $224 \t
 
 </details>
 
-## 07. Sequence Models and NLP
+## 10. Sequence Models and NLP
 
 Embeddings and attention.
 
 ### Cosine similarity and attention weights
 
-→ [[machine-learning/07-sequence-models-and-nlp/03-nlp-and-embeddings|NLP and Embeddings]], [[machine-learning/07-sequence-models-and-nlp/02-transformers-and-attention|Transformers and Attention]]
+→ [[machine-learning/10-sequence-models-and-nlp/03-nlp-and-embeddings|NLP and Embeddings]], [[machine-learning/10-sequence-models-and-nlp/02-transformers-and-attention|Transformers and Attention]]
 
 **(a) Two word embeddings are $(1, 2, 2)$ and $(2, 1, 2)$. Find their cosine similarity, $\frac{a \cdot b}{|a||b|}$. (b) A word's attention scores against three words are 2, 1 and 0. Turn them into attention weights with softmax, $\frac{e^{s_i}}{\sum_j e^{s_j}}$.**
 
@@ -960,13 +968,13 @@ Embeddings and attention.
 
 </details>
 
-## 08. Other Architectures
+## 11. Other Architectures
 
 Reinforcement learning, self-organising systems and decision making.
 
 ### One Q-learning update
 
-→ [[machine-learning/08-other-architectures/03-reinforcement-learning|Reinforcement Learning]]
+→ [[machine-learning/11-other-architectures/03-reinforcement-learning|Reinforcement Learning]]
 
 **An agent's current estimate is $Q(s, a) = 0.5$. It takes action $a$, gets reward $r = 1$, and lands in a state whose best Q-value is 0.8. With learning rate $\alpha = 0.1$ and discount $\gamma = 0.9$, apply the update $Q(s, a) \leftarrow Q(s, a) + \alpha\left[r + \gamma \max Q(s', \cdot) - Q(s, a)\right]$. What does $\gamma$ control?**
 
@@ -978,13 +986,13 @@ $\gamma$ (between 0 and 1) says how much future reward counts compared with rewa
 
 </details>
 
-## 09. Building and Fine-Tuning
+## 12. Building and Fine-Tuning
 
 Fine-tuning pretrained models and explaining predictions.
 
 ### Freezing a pretrained model
 
-→ [[machine-learning/09-building-and-fine-tuning/02-training-from-scratch-vs-fine-tuning|Training from Scratch vs Fine-Tuning]], [[machine-learning/09-building-and-fine-tuning/03-fine-tuning|Fine-Tuning]]
+→ [[machine-learning/12-building-and-fine-tuning/02-training-from-scratch-vs-fine-tuning|Training from Scratch vs Fine-Tuning]], [[machine-learning/12-building-and-fine-tuning/03-fine-tuning|Fine-Tuning]]
 
 **A pretrained image model has 11 million parameters and ends in 512 features. You freeze all of it and add a new output layer for 5 classes. How many parameters will training change? When would you train from scratch instead, and when would you unfreeze more layers?**
 
@@ -999,7 +1007,7 @@ The new layer has $512 \times 5 = 2560$ weights plus 5 biases: **2,565** trainab
 
 ### Explaining a prediction
 
-→ [[machine-learning/09-building-and-fine-tuning/04-explainable-ai|Explainable AI]]
+→ [[machine-learning/12-building-and-fine-tuning/04-explainable-ai|Explainable AI]]
 
 **A bank's model refuses a loan, and the customer asks why. Explain the difference between a global and a local explanation, and how a method like SHAP answers the customer.**
 
@@ -1011,13 +1019,13 @@ The new layer has $512 \times 5 = 2560$ weights plus 5 biases: **2,565** trainab
 
 </details>
 
-## 10. MLOps
+## 13. MLOps
 
 Running a model in production and watching it.
 
 ### What to watch after deployment
 
-→ [[machine-learning/10-mlops/01-mlops-fundamentals|MLOps Fundamentals]], [[machine-learning/10-mlops/04-serving-and-monitoring|Serving and Monitoring]]
+→ [[machine-learning/13-mlops/01-mlops-fundamentals|MLOps Fundamentals]], [[machine-learning/13-mlops/04-serving-and-monitoring|Serving and Monitoring]]
 
 **A sales-forecast model was accurate when it was deployed, but six months later its errors have doubled. Distinguish data drift from concept drift, say what you would monitor to catch each, and what you would do about it.**
 

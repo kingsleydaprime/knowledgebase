@@ -82,7 +82,7 @@ Each test has **assumptions** (normality, equal variances, independence) — vio
 <!-- bite: fab6b20b-d741-4fb6-97ed-f3a2ecef289b -->
 - [[data-science/02-descriptive-statistics|Descriptive Statistics]] — what you summarize before inferring
 - [[data-science/06-experimentation-and-ab-testing|Experimentation & A/B Testing]] — hypothesis testing applied to real decisions
-- [[machine-learning/00-prerequisites/01-mathematics/03-probability-and-statistics/01-distributions|Distributions]] — the normal distribution the CLT invokes
+- [[machine-learning/04-probability-and-statistics/01-distributions|Distributions]] — the normal distribution the CLT invokes
 
 ## About this lesson
 <!-- bite: 86bc9f95-07ea-4715-8c30-663a0b9efbea -->

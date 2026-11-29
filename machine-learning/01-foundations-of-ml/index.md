@@ -26,4 +26,4 @@
 
 ## Related
 
-The data used in the lessons can be downloaded from [[machine-learning/data/README|Machine learning datasets]]. The maths and Python these lessons lean on are in [[machine-learning/00-prerequisites/index|00 — Prerequisites]].
+The data used in the lessons can be downloaded from [[machine-learning/data/README|Machine learning datasets]]. Next comes [[machine-learning/02-python-and-data-tools/index|02 — Python and Data Tools]], going deeper into the tools these lessons used.
