@@ -58,43 +58,116 @@ Remember the 4K line from part 2? Here it is again. Blue is Bresenham, sitting o
 
 One small change before the maths. In part 1 the end points were $(x_1, y_1)$ and $(x_2, y_2)$. Bresenham numbers its steps $k = 0, 1, 2, \ldots$, and then $x_1$ would mean two things: the end point, and $x$ after step 1. So from here, **the start point is $(x_0, y_0)$** and $x_k, y_k$ is the pixel plotted at step $k$. Nothing else changes: $dx = \Delta x$ and $dy = \Delta y$.
 
-## Bresenham for 0 < m < 1: the two distances
+## Deriving Bresenham for 0 < m < 1: the six steps
+<!-- bite: ed806e91-cd10-45c2-aaa2-8962343af0e7 -->
+
+At every column we ask "lower pixel or upper pixel?". The honest way to answer is to measure how far each one is from the true line, but those distances are fractions. The derivation turns that comparison into a whole number, $p_k$, that we can keep up to date by adding whole numbers.
+
+It always goes in the same six steps. Learn them as a list, because an exam gives marks for each one:
+
+1. **Set up**: where the true line is at the next column, and the two candidate pixels.
+2. **The two distances** from the line to each candidate.
+3. **Their difference**, expanded.
+4. **Clear the fraction**: multiply by $dx$, and call the result $p_k$.
+5. **The update**: how $p$ changes from one step to the next.
+6. **The start value** $p_0$.
+
+Let $dx$ and $dy$ be the changes along the line, with $0 < dy < dx$ (a gentle slope), and write the line as $y = mx + b$ with $m = dy/dx$.
+
+## Step 1 and Step 2: the candidates and the two distances
 <!-- bite: 1bfaf5da-bce9-4267-95ce-ccc99029c331 -->
 
-Let $dx$ and $dy$ be the changes along the line, with $0 < dy < dx$ (a gentle slope). Suppose pixel $(x_k, y_k)$ has just been plotted. **At column $x_k + 1$ the true line has height $y = m(x_k + 1) + b$**, and the two candidates are the lower pixel $(x_k + 1, y_k)$ and the upper pixel $(x_k + 1, y_k + 1)$.
+**Step 1.** Pixel $(x_k, y_k)$ has just been plotted. The line is gentle, so $x$ goes up by 1 every step: the next column is $x_k + 1$. Put that into $y = mx + b$: **at column $x_k + 1$ the true line is at height $y = m(x_k + 1) + b$**. The two candidates are the lower pixel $(x_k + 1, y_k)$ and the upper pixel $(x_k + 1, y_k + 1)$.
+
+**Step 2.** The distance down to the lower pixel is the line's height minus $y_k$; the distance up to the upper pixel is $y_k + 1$ minus the line's height:
 
 ![The pixel at column x_k is plotted; at column x_k + 1 the true red line sits at height y between the lower candidate y_k and the upper candidate y_k + 1; d_lower is the gap from y down to y_k and d_upper the gap from y up to y_k + 1.](images/bresenham-two-distances.svg)
 
 $$d_{lower} = y - y_k = m(x_k+1) + b - y_k \qquad d_{upper} = (y_k + 1) - y = y_k + 1 - m(x_k+1) - b$$
 
-## Bresenham for 0 < m < 1: the decision parameter
+## Step 3: the difference
+<!-- bite: 0a425702-9bce-4d1d-99d7-c9c3b79c2c78 -->
+
+**The lower pixel is closer when $d_{lower}$ is smaller than $d_{upper}$, that is when $d_{lower} - d_{upper} < 0$.** So work out the difference. Put the two distances in, in brackets; the minus sign in front of the second bracket flips every sign inside it; then collect like terms:
+
+$$\begin{aligned}
+d_{lower} - d_{upper} &= \big[m(x_k+1) + b - y_k\big] - \big[y_k + 1 - m(x_k+1) - b\big] \\
+&= m(x_k+1) + b - y_k - y_k - 1 + m(x_k+1) + b \\
+&= 2m(x_k+1) - 2y_k + 2b - 1
+\end{aligned}$$
+
+In the picture for Steps 1 and 2: negative means the red dot is nearer the bottom square, so plot the lower pixel.
+
+## Step 4: clear the fraction to get the decision parameter
 <!-- bite: 8a00848a-b236-430f-acfb-7c1220873120 -->
 
-**Choose the lower pixel when it is closer, that is when $d_{lower} - d_{upper} < 0$:**
+The difference still contains $m = dy/dx$, a fraction. **Multiply the whole difference by $dx$.** That is safe because $dx$ is positive, so the sign, which is all we use, doesn't change. The $dx$ cancels the bottom of $m$:
 
-$$d_{lower} - d_{upper} = 2m(x_k + 1) - 2y_k + 2b - 1$$
+$$\begin{aligned}
+p_k = dx\,(d_{lower} - d_{upper}) &= dx\left[2\frac{dy}{dx}(x_k+1) - 2y_k + 2b - 1\right] \\
+&= 2dy\,(x_k + 1) - 2dx\,y_k + dx(2b - 1) \\
+&= 2dy\,x_k - 2dx\,y_k + c, \qquad c = 2dy + dx(2b - 1)
+\end{aligned}$$
 
-This still contains the fraction $m$. **Multiply by $dx$** — positive, so the sign is unchanged — and substitute $m = dy/dx$. That product *is* the decision parameter:
+$c$ is made of $dx$, $dy$ and $b$ only, so it is **the same number at every step**. The rule:
 
-$$p_k = dx(d_{lower} - d_{upper}) = 2dy\,x_k - 2dx\,y_k + c, \qquad c = 2dy + dx(2b - 1)$$
+- **If $p_k < 0$, plot the lower pixel $(x_k + 1, y_k)$**: $y$ stays.
+- **If $p_k \ge 0$, plot the upper pixel $(x_k + 1, y_k + 1)$**: $y$ goes up by 1.
 
-- **If $p_k < 0$, plot $(x_k + 1, y_k)$.**
-- **If $p_k \ge 0$, plot $(x_k + 1, y_k + 1)$.**
-
-## Bresenham for 0 < m < 1: the update and the start value
+## Step 5: the update
 <!-- bite: 1c8fb45b-fd7e-42ad-94d5-aea79dd8c120 -->
 
-**The update.** Subtract $p_k$ from $p_{k+1}$; the constant $c$ cancels:
+We don't want to work out $p_k$ from scratch each time, because $c$ holds the fraction $b$. **Write $p$ for the next step and take $p_k$ away: $c$ is in both, so it cancels.**
 
-$$p_{k+1} - p_k = 2dy(x_{k+1} - x_k) - 2dx(y_{k+1} - y_k) = 2dy - 2dx(y_{k+1} - y_k)$$
+$$\begin{aligned}
+p_{k+1} &= 2dy\,x_{k+1} - 2dx\,y_{k+1} + c \\
+p_k &= 2dy\,x_k - 2dx\,y_k + c \\
+p_{k+1} - p_k &= 2dy\,(x_{k+1} - x_k) - 2dx\,(y_{k+1} - y_k) \\
+&= 2dy - 2dx\,(y_{k+1} - y_k) \qquad \text{because } x_{k+1} = x_k + 1
+\end{aligned}$$
 
-Since $x$ always moves by 1, the update depends only on whether $y$ moved:
+## Step 5: the two updates
+<!-- bite: 5ac86a46-678b-473a-bc08-fe84f8fea6fe -->
+
+$y_{k+1} - y_k$ is 0 if $y$ stayed and 1 if it went up, so there are only two updates:
+
+![Gentle line: x always goes up 1; if y stays p grows by 2dy, if y goes up p grows by 2dy − 2dx](images/bresenham-update-gentle.svg)
 
 $$p_{k+1} = \begin{cases} p_k + 2dy & p_k < 0 \;\;(y \text{ stays}) \\ p_k + 2dy - 2dx & p_k \ge 0 \;\;(y \text{ goes up by } 1)\end{cases}$$
 
-**The start value.** Put $(x_0, y_0)$ into $p_k$ with $b = y_0 - m x_0$ (the line passes through the start point). Everything cancels except:
+## Step 6: the start value
+<!-- bite: 722f078d-d6e1-4d9e-8cd0-119b721e37d3 -->
 
-$$p_0 = 2dy - dx$$
+$c$ still holds $b$, and $b$ is usually a fraction. But we only ever need $c$ once, for $p_0$. **Put the start point $(x_0, y_0)$ into $p_k$:**
+
+$$p_0 = 2dy\,x_0 - 2dx\,y_0 + 2dy + 2dx\,b - dx$$
+
+**The start point is on the line**, so $y_0 = m x_0 + b$, which gives $b = y_0 - \frac{dy}{dx}x_0$. Multiply by $2dx$: $2dx\,b = 2dx\,y_0 - 2dy\,x_0$. Put that in place of $2dx\,b$, in the next bite.
+
+## Step 6: b cancels
+<!-- bite: c38856ba-9453-4737-b37d-97da17e60927 -->
+
+Replace $2dx\,b$ in $p_0$ with $2dx\,y_0 - 2dy\,x_0$:
+
+![The start point (x_0, y_0) is on the line y = mx + b, so b = y_0 − m x_0; for (1, 1) to (8, 5) that is 3/7](images/bresenham-start-point.svg)
+
+$$\begin{aligned}
+p_0 &= 2dy\,x_0 - 2dx\,y_0 + 2dy + (2dx\,y_0 - 2dy\,x_0) - dx \\
+&= 2dy - dx
+\end{aligned}$$
+
+The $x_0$ and $y_0$ terms cancel in pairs. **No $b$, no fraction: $p_0 = 2dy - dx$.**
+
+## Check it with numbers
+<!-- bite: 672479e0-ad66-4ef7-9774-7c1b36e734b8 -->
+
+Take $(1, 1)$ to $(8, 5)$: $dx = 7$, $dy = 4$, $m = 4/7$. The picture in Step 6 gives $b = 1 - 4/7 = 3/7$, so
+
+$$c = 2dy + dx(2b - 1) = 8 + 7\left(\tfrac{6}{7} - 1\right) = 8 + 6 - 7 = 7$$
+
+The long formula at the start pixel $(1, 1)$: $p_0 = 2(4)(1) - 2(7)(1) + 7 = 1$. The short one: $p_0 = 2(4) - 7 = 1$. Same answer. At the next pixel, $(2, 2)$: $2(4)(2) - 2(7)(2) + 7 = -5$, which is what the update gives below: $1 + 2dy - 2dx = 1 + 8 - 14 = -5$.
+
+**Done when** you can write all six steps from memory, starting from a blank page, and get $p_0 = 2dy - dx$ at the end.
 
 ## Bresenham worked: the table for (1, 1) to (8, 5)
 <!-- bite: 0c9d766c-f4c6-4f45-9936-6327b72b8145 -->
@@ -233,6 +306,8 @@ You can derive $p_k$, its update and $p_0$ for a gentle slope, and trace a table
 ## About this lesson
 <!-- bite: b18c21e0-bd9d-4324-8fb8-a77f2952ea38 -->
 
-**Level:** Intermediate. **Covers:** Why Bresenham beats DDA; the two distances, decision parameter, update and start value for $0 < m < 1$, derived in full; two worked tables, each drawn on the grid.
+**Level:** Intermediate. **Covers:** Why Bresenham beats DDA; the two distances, decision parameter, update and start value for $0 < m < 1$, derived in full in six steps, every line of algebra written out and checked with numbers; two worked tables, each drawn on the grid.
 
 Part 3 of 6 on line drawing and antialiasing, in Part 1 of the course. **Line drawing is the most-examined topic in SSG 511.**
+
+**Checked:** every line of the derivation (the difference, $p_k$ with its constant $c$, the update and $p_0$) is checked with exact fractions against the true distances on 400 random gentle lines and the lesson's two, by `scripts/diagrams/cg_bresenham_derivation.py`, which also draws the update and start-point pictures.
