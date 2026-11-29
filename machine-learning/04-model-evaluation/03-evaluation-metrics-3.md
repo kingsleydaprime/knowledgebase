@@ -9,7 +9,7 @@ Regression metrics measure how far predicted numbers are from the actual numbers
 ## Before you start
 <!-- bite: 6541a25f-9dc9-41ab-b639-4e04a767f787 -->
 
-You should know what regression is ([[machine-learning/01-foundations-of-ml/01-what-is-ml-and-types|What ML Is]]). You need averages, squares and square roots.
+You should know what regression is ([[machine-learning/01-foundations-of-ml/01-types-of-learning-1|What ML Is]]). You need averages, squares and square roots.
 
 After this lesson you will be able to:
 

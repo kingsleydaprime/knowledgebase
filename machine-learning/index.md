@@ -11,6 +11,16 @@ This subject teaches you to **build, train and ship models as production softwar
 
 Contrast the siblings: the [[data-science/index|Data Scientist]] uses models to *find answers* (and may touch neither production nor operations); the [[ai-engineering/index|AI Engineer]] builds on *pre-trained* models without training their own. The ML Engineer owns the model **and** ships it.
 
+## What you'll build
+
+The subject builds **one** project, a step at a time: **Mama Put ML**, the models behind the same roadside food seller whose backend the [[backend/frameworks/net-http/index|framework subjects]] build. Every morning Mama Put has to decide how many plates of jollof to cook. Too few and customers go home hungry; too many and food is wasted.
+
+It starts in section 01 with two years of her daily sales and a first model that predicts tomorrow's plates. By the end it's a model running as a service her ordering app can ask every morning, with tracking, monitoring and retraining (section 10). On the way, each section adds what it teaches: cleaner data and better features, classic models compared fairly, a neural network, and models for her customers' reviews and her menu photos.
+
+Every project lesson opens with **where we stopped**, walks through numbered **steps** you carry out on your own computer, and ends with **your project so far** and a **"Done when"** check. You write the code yourself; only the data comes ready-made, and you can [[machine-learning/data/README|download it]].
+
+Section 01 is built this way now. The later sections are being converted to the same shape, section by section.
+
 ## Three subjects, three jobs
 
 Data science, machine learning and AI engineering used to be one subject called "AI & ML". They are three jobs that share some basics, so each is its own subject now.
@@ -27,7 +37,7 @@ Data science, machine learning and AI engineering used to be one subject called 
 
 **Modeling half:**
 
-1. [[machine-learning/01-foundations-of-ml/index|01-foundations-of-ml/]] — **[Beginner]** — what ML is, the types of learning (supervised/unsupervised/RL), and the Python/scikit-learn/PyTorch toolkit
+1. [[machine-learning/01-foundations-of-ml/index|01-foundations-of-ml/]] — **[Beginner]** — what ML is, the five types of learning, setting up your computer, and your first models with scikit-learn (the Mama Put project starts here)
 2. [[machine-learning/02-working-with-data/index|02-working-with-data/]] — **[Intermediate]** — cleaning, feature engineering & scaling, train/val/test splits (data is where most ML work actually happens)
 3. [[machine-learning/03-classical-ml/index|03-classical-ml/]] — **[Intermediate]** — the classic models, one topic at a time: KNN, distance measures, LVQ, decision trees (in six parts), naive Bayes (two parts, the second a spam filter built by hand), Bayesian networks, linear models, kernel machines, clustering, PCA and inductive logic programming
 4. [[machine-learning/04-model-evaluation/index|04-model-evaluation/]] — **[Intermediate]** — the confusion matrix and classification metrics, regression metrics, overfitting, cross-validation and tuning

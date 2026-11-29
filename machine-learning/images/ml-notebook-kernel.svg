@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img">
+<title>A Jupyter notebook: a page of cells, each cell holds code and shows its result just under it; the kernel behind the page remembers every variable, so cell 2 can use the df made in cell 1</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="20.0" width="400.0" height="260.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="220.0" y="42.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">explore.ipynb</text>
+<text x="36.0" y="80.0" font-size="12" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">[1]</text>
+<rect x="70.0" y="60.0" width="335.0" height="30.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="78.0" y="80.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">df = pd.read_csv("../data/mama_put_sales.csv")</text>
+<text x="36.0" y="152.0" font-size="12" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">[2]</text>
+<rect x="70.0" y="132.0" width="335.0" height="30.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="78.0" y="152.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">df.shape</text>
+<text x="78.0" y="182.0" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(731, 7)</text>
+<text x="36.0" y="224.0" font-size="12" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">[3]</text>
+<rect x="70.0" y="204.0" width="335.0" height="30.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="78.0" y="224.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">print(df["plates_sold"].mean().round(1))</text>
+<text x="78.0" y="254.0" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">75.1</text>
+<rect x="450.0" y="90.0" width="130.0" height="120.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="515.0" y="115.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">kernel</text>
+<text x="515.0" y="140.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">remembers:</text>
+<text x="515.0" y="160.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">df</text>
+<text x="515.0" y="178.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">pd</text>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<line x1="420.0" y1="150.0" x2="446.0" y2="150.0" stroke="#1f2933" stroke-width="1.8" marker-end="url(#m0)"/>
+<text x="515.0" y="230.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the Python running</text>
+<text x="515.0" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">behind the page</text>
+</svg>

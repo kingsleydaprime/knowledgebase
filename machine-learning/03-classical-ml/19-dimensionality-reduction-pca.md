@@ -9,7 +9,7 @@ PCA shrinks data with many columns down to a few that keep most of the informati
 ## Before you start
 <!-- bite: 23900c06-725c-49c8-a2e9-5885e053ddf0 -->
 
-You should know what features are ([[machine-learning/01-foundations-of-ml/01-what-is-ml-and-types|What ML Is]]). The maths behind PCA uses [[machine-learning/00-foundations/03-mathematics/01-linear-algebra/index|linear algebra]], but you can use it without that.
+You should know what features are ([[machine-learning/01-foundations-of-ml/01-types-of-learning-1|What ML Is]]). The maths behind PCA uses [[machine-learning/00-foundations/03-mathematics/01-linear-algebra/index|linear algebra]], but you can use it without that.
 
 After this lesson you will be able to:
 

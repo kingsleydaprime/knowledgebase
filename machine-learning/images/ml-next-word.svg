@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img">
+<title>One sentence with no labels, Mama Put sells the best jollof in Yaba, becomes seven training examples: each start of the sentence is an input, and the word after it is its answer</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="300.0" y="26.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">One sentence, 7 free training examples</text>
+<rect x="20.0" y="46.0" width="400.0" height="26.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="30.0" y="64.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Mama</text>
+<text x="440.0" y="64.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">→</text>
+<rect x="460.0" y="46.0" width="110.0" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="515.0" y="64.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Put</text>
+<rect x="20.0" y="80.0" width="400.0" height="26.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="30.0" y="98.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Mama Put</text>
+<text x="440.0" y="98.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">→</text>
+<rect x="460.0" y="80.0" width="110.0" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="515.0" y="98.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">sells</text>
+<rect x="20.0" y="114.0" width="400.0" height="26.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="30.0" y="132.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Mama Put sells</text>
+<text x="440.0" y="132.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">→</text>
+<rect x="460.0" y="114.0" width="110.0" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="515.0" y="132.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the</text>
+<rect x="20.0" y="148.0" width="400.0" height="26.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="30.0" y="166.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Mama Put sells the</text>
+<text x="440.0" y="166.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">→</text>
+<rect x="460.0" y="148.0" width="110.0" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="515.0" y="166.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">best</text>
+<rect x="20.0" y="182.0" width="400.0" height="26.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="30.0" y="200.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Mama Put sells the best</text>
+<text x="440.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">→</text>
+<rect x="460.0" y="182.0" width="110.0" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="515.0" y="200.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">jollof</text>
+<rect x="20.0" y="216.0" width="400.0" height="26.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="30.0" y="234.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Mama Put sells the best jollof</text>
+<text x="440.0" y="234.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">→</text>
+<rect x="460.0" y="216.0" width="110.0" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="515.0" y="234.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">in</text>
+<rect x="20.0" y="250.0" width="400.0" height="26.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="30.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Mama Put sells the best jollof in</text>
+<text x="440.0" y="268.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">→</text>
+<rect x="460.0" y="250.0" width="110.0" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="515.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Yaba</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg role="img" width="790pt" height="161pt"
+ viewBox="0.00 0.00 790.00 161.00" xmlns="http://www.w3.org/2000/svg">
+<title>Which type of learning you have depends on what your data comes with: every example has its answer (supervised), no answers (unsupervised), a few answers and many without (semi-supervised), answers hidden inside the data itself (self-supervised), or only a reward after each try (reinforcement)</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 142.5)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-142.5 771.62,-142.5 771.62,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M444.62,-124.5C444.62,-124.5 331.12,-124.5 331.12,-124.5 325.12,-124.5 319.12,-118.5 319.12,-112.5 319.12,-112.5 319.12,-100.5 319.12,-100.5 319.12,-94.5 325.12,-88.5 331.12,-88.5 331.12,-88.5 444.62,-88.5 444.62,-88.5 450.62,-88.5 456.62,-94.5 456.62,-100.5 456.62,-100.5 456.62,-112.5 456.62,-112.5 456.62,-118.5 450.62,-124.5 444.62,-124.5"/>
+<text xml:space="preserve" text-anchor="middle" x="387.88" y="-107.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">What does your data</text>
+<text xml:space="preserve" text-anchor="middle" x="387.88" y="-94.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">come with?</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M139.75,-36C139.75,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 139.75,0 139.75,0 145.75,0 151.75,-6 151.75,-12 151.75,-12 151.75,-24 151.75,-24 151.75,-30 145.75,-36 139.75,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="75.88" y="-19.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Supervised</text>
+<text xml:space="preserve" text-anchor="middle" x="75.88" y="-5.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">learn from the answers</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M318.79,-96.75C285.03,-91.58 244.03,-83.96 208.12,-73.5 179.02,-65.02 147.61,-52.24 122.7,-41.18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="124.38,-38.1 113.83,-37.19 121.51,-44.48 124.38,-38.1"/>
+<text xml:space="preserve" text-anchor="middle" x="244.5" y="-63.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> every example</text>
+<text xml:space="preserve" text-anchor="middle" x="244.5" y="-51.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> has its answer</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M281.12,-36C281.12,-36 188.62,-36 188.62,-36 182.62,-36 176.62,-30 176.62,-24 176.62,-24 176.62,-12 176.62,-12 176.62,-6 182.62,0 188.62,0 188.62,0 281.12,0 281.12,0 287.12,0 293.12,-6 293.12,-12 293.12,-12 293.12,-24 293.12,-24 293.12,-30 287.12,-36 281.12,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="234.88" y="-19.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Unsupervised</text>
+<text xml:space="preserve" text-anchor="middle" x="234.88" y="-5.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">find the structure</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M351.53,-87.91C342.5,-83.36 332.9,-78.37 324.12,-73.5 306.64,-63.8 287.68,-52.35 271.75,-42.47"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="273.88,-39.67 263.55,-37.34 270.18,-45.61 273.88,-39.67"/>
+<text xml:space="preserve" text-anchor="middle" x="353" y="-63.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> no answers</text>
+<text xml:space="preserve" text-anchor="middle" x="353" y="-51.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> at all</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M445.38,-36C445.38,-36 330.38,-36 330.38,-36 324.38,-36 318.38,-30 318.38,-24 318.38,-24 318.38,-12 318.38,-12 318.38,-6 324.38,0 330.38,0 330.38,0 445.38,0 445.38,0 451.38,0 457.38,-6 457.38,-12 457.38,-12 457.38,-24 457.38,-24 457.38,-30 451.38,-36 445.38,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="387.88" y="-19.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Semi&#45;supervised</text>
+<text xml:space="preserve" text-anchor="middle" x="387.88" y="-5.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a few answers go far</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M387.88,-88C387.88,-76.51 387.88,-61.2 387.88,-47.93"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="391.38,-47.99 387.88,-37.99 384.38,-47.99 391.38,-47.99"/>
+<text xml:space="preserve" text-anchor="middle" x="425.38" y="-63.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> a few answers,</text>
+<text xml:space="preserve" text-anchor="middle" x="425.38" y="-51.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> many without</text>
+</g>
+<g id="node5" class="node">
+<path fill="#ede9fe" stroke="#1f2933" stroke-width="1.3" d="M597.38,-36C597.38,-36 494.38,-36 494.38,-36 488.38,-36 482.38,-30 482.38,-24 482.38,-24 482.38,-12 482.38,-12 482.38,-6 488.38,0 494.38,0 494.38,0 597.38,0 597.38,0 603.38,0 609.38,-6 609.38,-12 609.38,-12 609.38,-24 609.38,-24 609.38,-30 603.38,-36 597.38,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="545.88" y="-19.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Self&#45;supervised</text>
+<text xml:space="preserve" text-anchor="middle" x="545.88" y="-5.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">hide part, predict it</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M437.99,-87.88C448.41,-83.61 459.17,-78.75 468.88,-73.5 484.91,-64.82 501.56,-53.39 515.25,-43.23"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="517.14,-46.19 523.01,-37.37 512.92,-40.61 517.14,-46.19"/>
+<text xml:space="preserve" text-anchor="middle" x="540.23" y="-63.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> the answer is</text>
+<text xml:space="preserve" text-anchor="middle" x="540.23" y="-51.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> inside the data</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M741.62,-36C741.62,-36 646.12,-36 646.12,-36 640.12,-36 634.12,-30 634.12,-24 634.12,-24 634.12,-12 634.12,-12 634.12,-6 640.12,0 646.12,0 646.12,0 741.62,0 741.62,0 747.62,0 753.62,-6 753.62,-12 753.62,-12 753.62,-24 753.62,-24 753.62,-30 747.62,-36 741.62,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="693.88" y="-19.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Reinforcement</text>
+<text xml:space="preserve" text-anchor="middle" x="693.88" y="-5.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">learn from reward</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M457.17,-99.14C494.96,-94.43 542.19,-86.51 582.88,-73.5 607.54,-65.61 633.6,-53.06 654.27,-41.99"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="655.83,-45.12 662.93,-37.26 652.47,-38.98 655.83,-45.12"/>
+<text xml:space="preserve" text-anchor="middle" x="668.9" y="-63.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> only a score</text>
+<text xml:space="preserve" text-anchor="middle" x="668.9" y="-51.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> after each try</text>
+</g>
+</g>
+</svg>

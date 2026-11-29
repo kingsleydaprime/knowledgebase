@@ -53,7 +53,7 @@ Stack these pieces into a block, then stack many blocks:
 
 - **Parallelism** — the whole sequence is processed at once, not step by step, so training uses GPUs fully (the [[machine-learning/07-sequence-models-and-nlp/01-rnns-lstms-grus|RNN bottleneck]]).
 - **Long-range dependencies** — any two positions connect directly; no decay over distance.
-- **Scale** — they keep improving with more data and parameters, which (with [[machine-learning/01-foundations-of-ml/01-what-is-ml-and-types|self-supervised]] pretraining on internet-scale text) is exactly what produced LLMs.
+- **Scale** — they keep improving with more data and parameters, which (with [[machine-learning/01-foundations-of-ml/01-types-of-learning-1|self-supervised]] pretraining on internet-scale text) is exactly what produced LLMs.
 
 The one cost: attention is **O(n²)** in sequence length (every token attends to every other), which is why context windows have limits and why efficient-attention variants (FlashAttention, sparse/linear attention) are active work.
 

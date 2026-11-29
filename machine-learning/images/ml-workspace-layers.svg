@@ -1,0 +1,60 @@
+<svg role="img" width="394pt" height="294pt"
+ viewBox="0.00 0.00 394.00 294.00" xmlns="http://www.w3.org/2000/svg">
+<title>How the workspace fits together: your computer has Python; inside your project folder a virtual environment (.venv) holds the project's own packages, which pip downloads from PyPI; Jupyter and your .py scripts both run with that environment's Python</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 275.5)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-275.5 376.12,-275.5 376.12,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M162.25,-257.5C162.25,-257.5 12,-257.5 12,-257.5 6,-257.5 0,-251.5 0,-245.5 0,-245.5 0,-233.5 0,-233.5 0,-227.5 6,-221.5 12,-221.5 12,-221.5 162.25,-221.5 162.25,-221.5 168.25,-221.5 174.25,-227.5 174.25,-233.5 174.25,-233.5 174.25,-245.5 174.25,-245.5 174.25,-251.5 168.25,-257.5 162.25,-257.5"/>
+<text xml:space="preserve" text-anchor="middle" x="87.12" y="-240.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Your computer</text>
+<text xml:space="preserve" text-anchor="middle" x="87.12" y="-227.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Python 3.12 installed once</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M136.75,-180.25C136.75,-180.25 37.5,-180.25 37.5,-180.25 31.5,-180.25 25.5,-174.25 25.5,-168.25 25.5,-168.25 25.5,-156.25 25.5,-156.25 25.5,-150.25 31.5,-144.25 37.5,-144.25 37.5,-144.25 136.75,-144.25 136.75,-144.25 142.75,-144.25 148.75,-150.25 148.75,-156.25 148.75,-156.25 148.75,-168.25 148.75,-168.25 148.75,-174.25 142.75,-180.25 136.75,-180.25"/>
+<text xml:space="preserve" text-anchor="middle" x="87.12" y="-163.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mama&#45;put&#45;ml/</text>
+<text xml:space="preserve" text-anchor="middle" x="87.12" y="-149.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">your project folder</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M87.12,-221.05C87.12,-212.47 87.12,-201.9 87.12,-192.15"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="90.63,-192.38 87.13,-182.38 83.63,-192.38 90.63,-192.38"/>
+<text xml:space="preserve" text-anchor="middle" x="125.75" y="-196.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> make the folder</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M282.38,-103C282.38,-103 69.88,-103 69.88,-103 63.88,-103 57.88,-97 57.88,-91 57.88,-91 57.88,-79 57.88,-79 57.88,-73 63.88,-67 69.88,-67 69.88,-67 282.38,-67 282.38,-67 288.38,-67 294.38,-73 294.38,-79 294.38,-79 294.38,-91 294.38,-91 294.38,-97 288.38,-103 282.38,-103"/>
+<text xml:space="preserve" text-anchor="middle" x="176.12" y="-86.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">.venv/</text>
+<text xml:space="preserve" text-anchor="middle" x="176.12" y="-72.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">this project&#39;s own Python + packages</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M103.2,-143.68C111,-135.51 120.72,-125.89 130.12,-118 133.29,-115.34 136.68,-112.69 140.12,-110.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="141.98,-113.08 148.02,-104.37 137.87,-107.41 141.98,-113.08"/>
+<text xml:space="preserve" text-anchor="middle" x="182.62" y="-118.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> python &#45;m venv .venv</text>
+</g>
+<g id="node5" class="node">
+<path fill="#ede9fe" stroke="#1f2933" stroke-width="1.3" d="M151.5,-36C151.5,-36 44.75,-36 44.75,-36 38.75,-36 32.75,-30 32.75,-24 32.75,-24 32.75,-12 32.75,-12 32.75,-6 38.75,0 44.75,0 44.75,0 151.5,0 151.5,0 157.5,0 163.5,-6 163.5,-12 163.5,-12 163.5,-24 163.5,-24 163.5,-30 157.5,-36 151.5,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="98.12" y="-19.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Jupyter notebook</text>
+<text xml:space="preserve" text-anchor="middle" x="98.12" y="-5.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">try things, see plots</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M155.22,-66.58C146.83,-59.59 137,-51.39 127.88,-43.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="130.17,-41.15 120.25,-37.44 125.69,-46.53 130.17,-41.15"/>
+</g>
+<g id="node6" class="node">
+<path fill="#ede9fe" stroke="#1f2933" stroke-width="1.3" d="M307.88,-36C307.88,-36 200.38,-36 200.38,-36 194.38,-36 188.38,-30 188.38,-24 188.38,-24 188.38,-12 188.38,-12 188.38,-6 194.38,0 200.38,0 200.38,0 307.88,0 307.88,0 313.88,0 319.88,-6 319.88,-12 319.88,-12 319.88,-24 319.88,-24 319.88,-30 313.88,-36 307.88,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="254.12" y="-19.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">.py script</text>
+<text xml:space="preserve" text-anchor="middle" x="254.12" y="-5.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the finished version</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M197.03,-66.58C205.42,-59.59 215.25,-51.39 224.37,-43.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="226.56,-46.53 232,-37.44 222.08,-41.15 226.56,-46.53"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M346.12,-180.25C346.12,-180.25 186.12,-180.25 186.12,-180.25 180.12,-180.25 174.12,-174.25 174.12,-168.25 174.12,-168.25 174.12,-156.25 174.12,-156.25 174.12,-150.25 180.12,-144.25 186.12,-144.25 186.12,-144.25 346.12,-144.25 346.12,-144.25 352.12,-144.25 358.12,-150.25 358.12,-156.25 358.12,-156.25 358.12,-168.25 358.12,-168.25 358.12,-174.25 352.12,-180.25 346.12,-180.25"/>
+<text xml:space="preserve" text-anchor="middle" x="266.12" y="-163.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PyPI</text>
+<text xml:space="preserve" text-anchor="middle" x="266.12" y="-149.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the online shop of packages</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M257.1,-143.74C252.07,-135.2 245.2,-125.25 237.12,-118 233.82,-115.03 230.18,-112.25 226.38,-109.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="228.33,-106.75 217.99,-104.44 224.63,-112.69 228.33,-106.75"/>
+<text xml:space="preserve" text-anchor="middle" x="276.38" y="-118.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> pip install ...</text>
+</g>
+</g>
+</svg>

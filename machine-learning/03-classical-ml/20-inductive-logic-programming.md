@@ -9,7 +9,7 @@ ILP learns rules from examples, instead of numbers.
 ## Before you start
 <!-- bite: af45a0c4-aff7-4311-acf3-84cfbe4886b3 -->
 
-You should know what supervised learning is ([[machine-learning/01-foundations-of-ml/01-what-is-ml-and-types|What ML Is]]). A rule like `parent(X, Y) :- mother(X, Y).` reads "X is a parent of Y if X is the mother of Y".
+You should know what supervised learning is ([[machine-learning/01-foundations-of-ml/01-types-of-learning-1|What ML Is]]). A rule like `parent(X, Y) :- mother(X, Y).` reads "X is a parent of Y if X is the mother of Y".
 
 After this lesson you will be able to:
 

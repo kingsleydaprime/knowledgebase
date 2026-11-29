@@ -1,0 +1,7 @@
+{
+  "lesson": "machine-learning/01-foundations-of-ml/05-setting-up-your-workspace/index.md",
+  "run": [
+    ["uv", "run", "-q", "--no-project", "--with", "numpy", "--with", "pandas", "--with", "matplotlib", "--with", "scikit-learn", "python", "check_setup.py"]
+  ],
+  "embedded": ["check_setup.py", "requirements.txt"]
+}

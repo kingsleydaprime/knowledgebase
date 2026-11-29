@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" width="600" height="250" role="img">
+<title>A street of four squares: the rider starts on square 0 and the customer is on square 3; each move costs 1 and arriving earns 10, so the values learned for squares 0, 1 and 2 are 8, 9 and 10, and the best move from every square is right</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="40.0" y="70.0" width="115.0" height="80.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="97.0" y="62.0" font-size="12" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">square 0</text>
+<text x="97.0" y="100.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">rider starts</text>
+<text x="97.0" y="132.0" font-size="14" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">value 8</text>
+<line x1="132.0" y1="175.0" x2="200.0" y2="175.0" stroke="#059669" stroke-width="2.4" marker-end="url(#m1)"/>
+<text x="166.0" y="195.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">-1</text>
+<rect x="175.0" y="70.0" width="115.0" height="80.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="232.0" y="62.0" font-size="12" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">square 1</text>
+<text x="232.0" y="132.0" font-size="14" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">value 9</text>
+<line x1="267.0" y1="175.0" x2="335.0" y2="175.0" stroke="#059669" stroke-width="2.4" marker-end="url(#m1)"/>
+<text x="301.0" y="195.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">-1</text>
+<rect x="310.0" y="70.0" width="115.0" height="80.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="367.0" y="62.0" font-size="12" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">square 2</text>
+<text x="367.0" y="132.0" font-size="14" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">value 10</text>
+<line x1="402.0" y1="175.0" x2="470.0" y2="175.0" stroke="#059669" stroke-width="2.4" marker-end="url(#m1)"/>
+<text x="436.0" y="195.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+10</text>
+<rect x="445.0" y="70.0" width="115.0" height="80.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="502.0" y="62.0" font-size="12" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">square 3</text>
+<text x="502.0" y="100.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">customer</text>
+<text x="502.0" y="120.0" font-size="11" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">+10 on arrival</text>
+<text x="300.0" y="228.0" font-size="12" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">value = the total reward you can still collect from that square if you play well</text>
+</svg>

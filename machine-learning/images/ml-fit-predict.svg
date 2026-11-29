@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="640" height="250" role="img">
+<title>What fit and predict do: fit takes X (the inputs) and y (the answers) and works out the model's numbers, here 71 and -15; predict takes new inputs and uses those numbers to give answers</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>
+<rect x="20" y="30" width="140" height="50" rx="10" fill="#dbeafe" stroke="#1f2933" stroke-width="1.3"/>
+<text x="90.0" y="52.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">X: rained</text>
+<text x="90.0" y="69.0" font-size="10.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0, 0, 1, 0, 1, 0</text>
+<rect x="20" y="100" width="140" height="50" rx="10" fill="#d1fae5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="90.0" y="122.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">y: plates</text>
+<text x="90.0" y="139.0" font-size="10.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">70, 74, 57, 72, 55, 68</text>
+<line x1="164.0" y1="55.0" x2="228.0" y2="82.0" stroke="#1f2933" stroke-width="1.8" marker-end="url(#m0)"/>
+<line x1="164.0" y1="125.0" x2="228.0" y2="98.0" stroke="#1f2933" stroke-width="1.8" marker-end="url(#m0)"/>
+<rect x="232" y="64" width="140" height="52" rx="10" fill="#fef3c7" stroke="#1f2933" stroke-width="1.3"/>
+<text x="302.0" y="87.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">model.fit(X, y)</text>
+<text x="302.0" y="104.0" font-size="10.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">learn the numbers</text>
+<line x1="376.0" y1="90.0" x2="420.0" y2="90.0" stroke="#1f2933" stroke-width="1.8" marker-end="url(#m0)"/>
+<rect x="424" y="52" width="200" height="76" rx="10" fill="#ede9fe" stroke="#1f2933" stroke-width="1.3"/>
+<text x="524.0" y="87.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">learned: 71 and -15</text>
+<text x="524.0" y="104.0" font-size="10.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">plates = 71 - 15 x rained</text>
+<rect x="232" y="170" width="140" height="50" rx="10" fill="#dbeafe" stroke="#1f2933" stroke-width="1.3"/>
+<text x="302.0" y="192.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">new X: rained = 1</text>
+<text x="302.0" y="209.0" font-size="10.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">tomorrow</text>
+<line x1="376.0" y1="195.0" x2="420.0" y2="195.0" stroke="#059669" stroke-width="1.8" marker-end="url(#m1)"/>
+<rect x="424" y="170" width="200" height="50" rx="10" fill="#d1fae5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="524.0" y="192.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">model.predict(...)</text>
+<text x="524.0" y="209.0" font-size="10.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">answer: 56 plates</text>
+<line x1="524.0" y1="132.0" x2="524.0" y2="166.0" stroke="#059669" stroke-width="1.8" marker-end="url(#m1)"/>
+</svg>

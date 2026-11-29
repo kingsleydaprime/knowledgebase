@@ -16,7 +16,7 @@ Next: learning from reward in more detail, then the main approaches.
 ## The paradigm: learning from reward
 <!-- bite: d6e3a0b2-9e83-48bb-8d53-68258ebc7e21 -->
 
-Unlike [[machine-learning/01-foundations-of-ml/01-what-is-ml-and-types|supervised learning]], there's **no dataset of correct answers**. An **agent** interacts with an **environment**: it observes a **state**, takes an **action**, receives a **reward** and a new state, and repeats. Its goal is to learn a **policy** (a mapping from states to actions) that maximizes *cumulative* reward over time.
+Unlike [[machine-learning/01-foundations-of-ml/01-types-of-learning-1|supervised learning]], there's **no dataset of correct answers**. An **agent** interacts with an **environment**: it observes a **state**, takes an **action**, receives a **reward** and a new state, and repeats. Its goal is to learn a **policy** (a mapping from states to actions) that maximizes *cumulative* reward over time.
 
 ![The reinforcement learning loop: the agent sends an action to the environment, and the environment sends back a new state and a reward.](../images/rl-loop.svg)
 
@@ -107,7 +107,7 @@ Try each one before you open the answer.
 
 ## Related
 <!-- bite: 948d0f92-c99a-42ab-8a40-19263508de5e -->
-- [[machine-learning/01-foundations-of-ml/01-what-is-ml-and-types|Types of Learning]] — where RL sits among the paradigms
+- [[machine-learning/01-foundations-of-ml/01-types-of-learning-1|Types of Learning]] — where RL sits among the paradigms
 - [[ai-engineering/02-how-llms-work/index|How LLMs Work]] — RLHF's role in instruction-tuning
 - [[machine-learning/00-foundations/03-mathematics/04-optimization|Optimization]] — policy gradients are gradient ascent on reward
 - [[machine-learning/08-other-architectures/04-self-organising-systems-1|Self-Organising Systems 1]] — next in this section: order that emerges from many simple parts, with no boss

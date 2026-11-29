@@ -9,7 +9,7 @@ Clustering groups similar data points together, without labels.
 ## Before you start
 <!-- bite: 67fee50c-8277-4232-98c6-13de63f37f6d -->
 
-You should know what unsupervised learning is ([[machine-learning/01-foundations-of-ml/01-what-is-ml-and-types|What ML Is]]) and how distance is measured ([[machine-learning/03-classical-ml/03-distance-measures|Distance Measures]]).
+You should know what unsupervised learning is ([[machine-learning/01-foundations-of-ml/01-types-of-learning-1|What ML Is]]) and how distance is measured ([[machine-learning/03-classical-ml/03-distance-measures|Distance Measures]]).
 
 After this lesson you will be able to:
 

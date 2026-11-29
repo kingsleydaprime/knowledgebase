@@ -35,7 +35,7 @@ Data science, machine learning and AI engineering used to be one subject called 
 - [[machine-learning/00-foundations/03-mathematics/03-probability-and-statistics/index|Probability & Statistics (foundations)]] — the probability basis these build on
 - [[machine-learning/02-working-with-data/index|Working with Data (ML-engineer)]] — cleaning/wrangling, shared with this path
 - [[machine-learning/03-classical-ml/index|Classical ML (ML-engineer)]] — the models a data scientist uses, here for *insight* over deployment
-- [[machine-learning/01-foundations-of-ml/02-the-ml-toolkit|The ML Toolkit]] — Python/pandas/scikit-learn (a data scientist also often uses **R** for statistics)
+- [[machine-learning/01-foundations-of-ml/06-the-ml-toolkit/index|The ML Toolkit]] — Python/pandas/scikit-learn (a data scientist also often uses **R** for statistics)
 
 ## Related
 - [[machine-learning/index|Machine Learning]] · [[ai-engineering/index|AI Engineering]] — the two sibling subjects

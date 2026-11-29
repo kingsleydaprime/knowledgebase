@@ -135,7 +135,7 @@ Try each one before you open the answer.
 ## Related
 <!-- bite: 7b976390-b0d9-4523-95b7-34be5a4aecc3 -->
 - [[machine-learning/00-foundations/04-python-and-data-tools/02-numpy|NumPy]] — where "push work into the library" becomes concrete
-- [[machine-learning/01-foundations-of-ml/02-the-ml-toolkit|The ML Toolkit]] — the full stack and why each piece exists
+- [[machine-learning/01-foundations-of-ml/06-the-ml-toolkit/index|The ML Toolkit]] — the full stack and why each piece exists
 
 ## About this lesson
 <!-- bite: 346ca65e-9602-44e4-acc6-af49bfbdfadb -->

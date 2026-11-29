@@ -9,7 +9,7 @@ A decision tree makes a decision by asking questions about the features, one aft
 ## Before you start
 <!-- bite: f448c51b-02eb-4bf7-a2f4-198f48d40e39 -->
 
-You should know what classification is ([[machine-learning/01-foundations-of-ml/01-what-is-ml-and-types|What ML Is]]). You need logarithms in base 2: log₂(0.5) = −1, and your calculator does the rest.
+You should know what classification is ([[machine-learning/01-foundations-of-ml/01-types-of-learning-1|What ML Is]]). You need logarithms in base 2: log₂(0.5) = −1, and your calculator does the rest.
 
 After this lesson you will be able to:
 

@@ -417,7 +417,7 @@ By area: backend 135 · dsa 67 · frontend 37 · machine-learning 36 · mathemat
 | other | [[machine-learning/00-foundations/04-python-and-data-tools/02-numpy\|machine-learning/00-foundations/04-python-and-data-tools/02-numpy]] | Python | — |
 | other | [[machine-learning/00-foundations/04-python-and-data-tools/03-pandas\|machine-learning/00-foundations/04-python-and-data-tools/03-pandas]] | Python | — |
 | other | [[machine-learning/00-foundations/04-python-and-data-tools/04-visualization-basics\|machine-learning/00-foundations/04-python-and-data-tools/04-visualization-basics]] | Python | — |
-| other | [[machine-learning/01-foundations-of-ml/02-the-ml-toolkit\|machine-learning/01-foundations-of-ml/02-the-ml-toolkit]] | Python | — |
+| other | [[machine-learning/01-foundations-of-ml/06-the-ml-toolkit/index\|machine-learning/01-foundations-of-ml/06-the-ml-toolkit/index]] | Python | — |
 | other | [[machine-learning/02-working-with-data/01-missing-data-and-cleaning\|machine-learning/02-working-with-data/01-missing-data-and-cleaning]] | Python | — |
 | other | [[machine-learning/02-working-with-data/02-feature-engineering-and-scaling\|machine-learning/02-working-with-data/02-feature-engineering-and-scaling]] | Python | — |
 | other | [[machine-learning/02-working-with-data/03-train-val-test-splits\|machine-learning/02-working-with-data/03-train-val-test-splits]] | Python | — |

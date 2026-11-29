@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 370" width="560" height="370" role="img">
+<title>Self-training on reviews scored by number of happy words: round 1 learns a dividing line at 2.5 from four labelled reviews and labels the unlabelled ones it is sure of (0, 1, 4, 5, 5); round 2 relearns the line at 2.55 and labels 2 as a complaint and 3 as praise</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="30.0" y="38.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Round 1: learn from the 4 labelled reviews</text>
+<line x1="46.0" y1="100.0" x2="502.0" y2="100.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="96.0" x2="70.0" y2="104.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="70.0" y="120.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="150.0" y1="96.0" x2="150.0" y2="104.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="150.0" y="120.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="230.0" y1="96.0" x2="230.0" y2="104.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="230.0" y="120.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="310.0" y1="96.0" x2="310.0" y2="104.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="310.0" y="120.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="390.0" y1="96.0" x2="390.0" y2="104.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="390.0" y="120.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="470.0" y1="96.0" x2="470.0" y2="104.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="470.0" y="120.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="270.0" y1="78.0" x2="270.0" y2="110.0" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="5 3"/>
+<text x="274.0" y="76.0" font-size="11" fill="#b45309" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">line at 2.5</text>
+<rect x="64.0" y="84.0" width="12.0" height="12.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="144.0" y="84.0" width="12.0" height="12.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="384.0" y="84.0" width="12.0" height="12.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="464.0" y="84.0" width="12.0" height="12.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<circle cx="70.0" cy="75.0" r="6" fill="#ffffff" stroke="#9ca3af"/>
+<circle cx="150.0" cy="75.0" r="6" fill="#ffffff" stroke="#9ca3af"/>
+<circle cx="230.0" cy="90.0" r="6" fill="#ffffff" stroke="#9ca3af"/>
+<circle cx="310.0" cy="90.0" r="6" fill="#ffffff" stroke="#9ca3af"/>
+<circle cx="390.0" cy="75.0" r="6" fill="#ffffff" stroke="#9ca3af"/>
+<circle cx="470.0" cy="75.0" r="6" fill="#ffffff" stroke="#9ca3af"/>
+<circle cx="470.0" cy="60.0" r="6" fill="#ffffff" stroke="#9ca3af"/>
+<text x="30.0" y="208.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Round 2: add the sure guesses, learn again</text>
+<line x1="46.0" y1="270.0" x2="502.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="266.0" x2="70.0" y2="274.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="70.0" y="290.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="150.0" y1="266.0" x2="150.0" y2="274.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="150.0" y="290.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="230.0" y1="266.0" x2="230.0" y2="274.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="230.0" y="290.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="310.0" y1="266.0" x2="310.0" y2="274.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="310.0" y="290.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="390.0" y1="266.0" x2="390.0" y2="274.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="390.0" y="290.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="470.0" y1="266.0" x2="470.0" y2="274.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="470.0" y="290.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="274.0" y1="248.0" x2="274.0" y2="280.0" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="5 3"/>
+<text x="278.0" y="246.0" font-size="11" fill="#b45309" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">line at 2.55</text>
+<rect x="64.0" y="254.0" width="12.0" height="12.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="144.0" y="254.0" width="12.0" height="12.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="384.0" y="254.0" width="12.0" height="12.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="464.0" y="254.0" width="12.0" height="12.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<circle cx="70.0" cy="245.0" r="6" fill="#dc2626" stroke="#dc2626"/>
+<circle cx="150.0" cy="245.0" r="6" fill="#dc2626" stroke="#dc2626"/>
+<circle cx="390.0" cy="245.0" r="6" fill="#059669" stroke="#059669"/>
+<circle cx="470.0" cy="245.0" r="6" fill="#059669" stroke="#059669"/>
+<circle cx="470.0" cy="230.0" r="6" fill="#059669" stroke="#059669"/>
+<circle cx="230.0" cy="260.0" r="6" fill="#ffffff" stroke="#9ca3af"/>
+<circle cx="310.0" cy="260.0" r="6" fill="#ffffff" stroke="#9ca3af"/>
+<rect x="40.0" y="326.0" width="10.0" height="10.0" fill="#1f2933" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="56.0" y="335.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">labelled by a person</text>
+<circle cx="220.0" cy="331.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="232.0" y="335.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">pseudo-label (model guess)</text>
+<circle cx="420.0" cy="331.0" r="5" fill="#ffffff" stroke="#9ca3af"/>
+<text x="432.0" y="335.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">still unlabelled</text>
+<text x="280.0" y="360.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">red = complaint, green = praise; x axis = happy words in the review</text>
+</svg>
