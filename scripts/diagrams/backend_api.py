@@ -196,7 +196,106 @@ def retirement_timeline():
     s.save('ba-retirement-timeline.svg', OUT)
 
 
+# ---------------------------------------------------------------- Pagination
+
+def order_row(s, x, y, ids, window=None, colors=None, size=40, label=None):
+    """A row of order boxes, newest first, with an optional page window (start, length)."""
+    colors = colors or {}
+    if label:
+        s.text(x - 12, y + size / 2 + 5, label, 12, anchor='end', weight='bold')
+    for i, oid in enumerate(ids):
+        bx = x + i * (size + 6)
+        fill, stroke = colors.get(oid, ('#ffffff', INK))
+        s.rect(bx, y, size, size, fill, stroke, 1.3)
+        s.text(bx + size / 2, y + size / 2 + 5, str(oid), 13, weight='bold')
+    if window:
+        a, n = window
+        s.rect(x + a * (size + 6) - 4, y - 5, n * (size + 6) + 2, size + 10, 'none', PIX, 2.5)
+
+
+def offset_page(rows, offset, limit):
+    return rows[offset:offset + limit]
+
+
+def offset_drift():
+    start = list(range(10, 0, -1))
+    after_new = [11] + start
+    after_paid = [o for o in start if o != 9]
+    assert offset_page(start, 0, 3) == [10, 9, 8]
+    assert offset_page(after_new, 3, 3) == [8, 7, 6]          # lesson: 8 shown twice
+    assert offset_page(after_paid, 3, 3) == [6, 5, 4]         # lesson: 7 never shown
+    s = Svg(760, 370, 'Offset pages drift: a new order 11 pushes 8 onto page 2 as well; order 9 being paid pulls 7 back onto page 1, so it is never shown')
+    x0 = 190
+    s.text(380, 22, 'page size 3, newest first; the blue frame is what the screen fetches', 12, color=MUTED)
+    order_row(s, x0, 40, start, (0, 3), label='page 1, offset 0')
+    s.text(x0, 104, '... then order 11 arrives, and the screen asks for page 2:', 11.5, anchor='start', color=MUTED)
+    order_row(s, x0, 114, after_new, (3, 3), {11: ('#d1fae5', ACCENT), 8: ('#fef3c7', ORANGE)}, label='page 2, offset 3')
+    s.text(x0 + 11 * 46 + 4, 139, '8 again', 12, ORANGE, 'start', 'bold')
+    s.line(20, 180, 740, 180, '#e5e7eb', 1)
+    order_row(s, x0, 200, start, (0, 3), label='page 1, offset 0')
+    s.text(x0, 264, '... then order 9 is paid, and the screen asks for page 2:', 11.5, anchor='start', color=MUTED)
+    order_row(s, x0, 274, after_paid, (3, 3), {7: ('#fee2e2', TRUE)}, label='page 2, offset 3')
+    s.text(x0 + 9 * 46 + 4, 299, '7 never shown', 12, TRUE, 'start', 'bold')
+    s.save('ba-offset-drift.svg', OUT)
+
+
+def rows_read():
+    size, pages = 20, [1, 100, 1000]
+    offset = [p * size for p in pages]                        # it walks past (p - 1) * size rows, then reads size
+    cursor = [size for _ in pages]
+    assert offset == [20, 2000, 20000] and cursor == [20, 20, 20]
+    labels, values = [], []
+    for p, o, c in zip(pages, offset, cursor):
+        labels += [f'page {p:,}, offset', f'page {p:,}, cursor']
+        values += [o, c]
+    h = 70 + 34 * len(values)
+    s = Svg(680, h, 'Rows the database reads for one page of 20: offset reads every row it skips (20, 2,000, 20,000); a cursor reads 20 at any depth')
+    vmax = max(values)
+    x0, w = 170, 400
+    for i, (lab, v) in enumerate(zip(labels, values)):
+        y = 24 + i * 34
+        s.text(x0 - 10, y + 17, lab, 12.5, anchor='end')
+        s.rect(x0, y + 3, max(3, w * v / vmax), 20, ORANGE if 'offset' in lab else ACCENT)
+        s.text(x0 + max(3, w * v / vmax) + 8, y + 18, f'{v:,} rows', 12, anchor='start', color=MUTED)
+    s.text(340, h - 14, 'Same table of 100,000 orders, page size 20, an index on (created_at, id)', 12, color=MUTED)
+    s.save('ba-rows-read.svg', OUT)
+
+
+def cursor_holds():
+    start = list(range(10, 0, -1))
+    now = [11] + [o for o in start if o not in (9, 8)]
+    page2 = [o for o in now if o < 8][:3]                      # everything after the cursor (480, 8)
+    assert page2 == [7, 6, 5]
+    s = Svg(760, 220, 'A cursor remembers the last order seen, not a position: after 11 arrives and 9 and 8 are paid, page 2 still starts at 7')
+    mk = defs(s)
+    x0 = 190
+    order_row(s, x0, 30, start, (0, 3), label='page 1')
+    s.text(x0 + 3 * 46 + 6, 92, 'cursor = after (480, 8)', 12, PIX, 'start', 'bold')
+    arrow(s, mk, x0 + 3 * 46 - 3, 96, x0 + 3 * 46 - 3, 78, PIX, 1.8)
+    order_row(s, x0, 120, now, None, {11: ('#d1fae5', ACCENT)}, label='later, page 2')
+    i = now.index(7)
+    s.rect(x0 + i * 46 - 4, 115, 3 * 46 + 2, 50, 'none', PIX, 2.5)
+    s.text(x0 + (i + 1.5) * 46, 196, '7, 6, 5: nothing twice, nothing missed', 12, ACCENT, 'middle', 'bold')
+    s.save('ba-cursor-holds.svg', OUT)
+
+
+def cursor_anatomy():
+    import base64
+    raw = json.dumps({'createdAt': 480, 'id': 8}, separators=(',', ':'))
+    enc = base64.urlsafe_b64encode(raw.encode()).decode().rstrip('=')
+    assert enc == 'eyJjcmVhdGVkQXQiOjQ4MCwiaWQiOjh9'               # the lab checks the same string
+    body = '\n'.join([
+        f'o [label="last order on the page\\n{{ id: 8, createdAt: 480, dish: jollof }}", {K("db")[1:-1]}];',
+        f'k [label="its sort key only\\n{raw.replace(chr(34), chr(92) + chr(34))}", fillcolor="#f3f4f6"];',
+        f'c [label="base64url\\n{enc}", fillcolor="#fef3c7"];',
+        'u [label="GET /v2/orders?limit=3&after=eyJj...", fillcolor="#d1fae5"];',
+        'o -> k [label="keep (createdAt, id)"]; k -> c [label="encode"]; c -> u [label="client sends it back"];',
+    ])
+    graph('cursor-anatomy', 'Making a cursor: take the last order\'s sort key (createdAt and id), encode it as base64url, and the client sends it back as ?after=', body, rankdir='TB')
+
+
 if __name__ == '__main__':
     resource_map(); create_then_read(); method_promises()
     problem_anatomy(); which_status()
     two_views(); retirement_timeline()
+    offset_drift(); rows_read(); cursor_holds(); cursor_anatomy()

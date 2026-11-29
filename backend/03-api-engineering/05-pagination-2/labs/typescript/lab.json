@@ -1,0 +1,5 @@
+{
+  "lesson": "backend/03-api-engineering/05-pagination-2/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["cursor.ts"]
+}

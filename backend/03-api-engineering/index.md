@@ -19,8 +19,8 @@ Each lesson grows one folder, `api/`, into a small Mama Put orders API, with onl
 
 ### Pagination
 
-4. **Pagination 1** (not written yet): page numbers and offsets, and how they skip and repeat orders when new ones arrive.
-5. **Pagination 2** (not written yet): cursors, why they stay fast at any depth, and links to the next page.
+4. [[backend/03-api-engineering/04-pagination-1/index|04 — Pagination 1: Page Numbers, and How They Go Wrong]]: a fixed sort with a tie-breaker, `OFFSET` and `LIMIT`, how offset pages repeat and skip orders, and why deep pages get slow.
+5. [[backend/03-api-engineering/05-pagination-2/index|05 — Pagination 2: Cursors That Hold Their Place]]: the "after this key" query and its index, opaque cursors, the `Link` header, and choosing between page numbers and cursors.
 
 ### Rate limiting
 

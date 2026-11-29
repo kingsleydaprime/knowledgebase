@@ -1,0 +1,42 @@
+<svg role="img" width="301pt" height="339pt"
+ viewBox="0.00 0.00 301.00 339.00" xmlns="http://www.w3.org/2000/svg">
+<title>Making a cursor: take the last order's sort key (createdAt and id), encode it as base64url, and the client sends it back as ?after=</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 320.89)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-320.89 282.6,-320.89 282.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M244.73,-298.26C244.73,-300.82 194.33,-302.89 132.3,-302.89 70.27,-302.89 19.88,-300.82 19.88,-298.26 19.88,-298.26 19.88,-256.54 19.88,-256.54 19.88,-253.99 70.27,-251.91 132.3,-251.91 194.33,-251.91 244.73,-253.99 244.73,-256.54 244.73,-256.54 244.73,-298.26 244.73,-298.26"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M244.73,-298.26C244.73,-295.7 194.33,-293.62 132.3,-293.62 70.27,-293.62 19.88,-295.7 19.88,-298.26"/>
+<text xml:space="preserve" text-anchor="middle" x="132.3" y="-278.55" font-family="Helvetica,Arial,sans-serif" font-size="13.00">last order on the page</text>
+<text xml:space="preserve" text-anchor="middle" x="132.3" y="-265.05" font-family="Helvetica,Arial,sans-serif" font-size="13.00">{ id: 8, createdAt: 480, dish: jollof }</text>
+</g>
+<g id="node2" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M198.6,-204.66C198.6,-204.66 66,-204.66 66,-204.66 60,-204.66 54,-198.66 54,-192.66 54,-192.66 54,-179.58 54,-179.58 54,-173.58 60,-167.58 66,-167.58 66,-167.58 198.6,-167.58 198.6,-167.58 204.6,-167.58 210.6,-173.58 210.6,-179.58 210.6,-179.58 210.6,-192.66 210.6,-192.66 210.6,-198.66 204.6,-204.66 198.6,-204.66"/>
+<text xml:space="preserve" text-anchor="middle" x="132.3" y="-187.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">its sort key only</text>
+<text xml:space="preserve" text-anchor="middle" x="132.3" y="-173.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">{&quot;createdAt&quot;:480,&quot;id&quot;:8}</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M132.3,-251.53C132.3,-240 132.3,-226.27 132.3,-214.45"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="135.1,-214.58 132.3,-206.58 129.5,-214.58 135.1,-214.58"/>
+<text xml:space="preserve" text-anchor="middle" x="179.55" y="-223.46" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">keep (createdAt, id)</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M252.6,-120.33C252.6,-120.33 12,-120.33 12,-120.33 6,-120.33 0,-114.33 0,-108.33 0,-108.33 0,-95.25 0,-95.25 0,-89.25 6,-83.25 12,-83.25 12,-83.25 252.6,-83.25 252.6,-83.25 258.6,-83.25 264.6,-89.25 264.6,-95.25 264.6,-95.25 264.6,-108.33 264.6,-108.33 264.6,-114.33 258.6,-120.33 252.6,-120.33"/>
+<text xml:space="preserve" text-anchor="middle" x="132.3" y="-102.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">base64url</text>
+<text xml:space="preserve" text-anchor="middle" x="132.3" y="-89.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">eyJjcmVhdGVkQXQiOjQ4MCwiaWQiOjh9</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M132.3,-167.26C132.3,-156.43 132.3,-142.41 132.3,-130.2"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="135.1,-130.42 132.3,-122.42 129.5,-130.42 135.1,-130.42"/>
+<text xml:space="preserve" text-anchor="middle" x="149.93" y="-139.13" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">encode</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M237.6,-36C237.6,-36 27,-36 27,-36 21,-36 15,-30 15,-24 15,-24 15,-12 15,-12 15,-6 21,0 27,0 27,0 237.6,0 237.6,0 243.6,0 249.6,-6 249.6,-12 249.6,-12 249.6,-24 249.6,-24 249.6,-30 243.6,-36 237.6,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="132.3" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /v2/orders?limit=3&amp;after=eyJj...</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M132.3,-82.64C132.3,-71.79 132.3,-57.82 132.3,-45.73"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="135.1,-46.05 132.3,-38.05 129.5,-46.05 135.1,-46.05"/>
+<text xml:space="preserve" text-anchor="middle" x="177.3" y="-54.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">client sends it back</text>
+</g>
+</g>
+</svg>
