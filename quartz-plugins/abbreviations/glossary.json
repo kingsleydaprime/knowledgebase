@@ -236,6 +236,7 @@
   "LQR": "linear–quadratic regulator, an optimal controller for linear systems with a quadratic cost",
   "LRU": "least recently used",
   "LSP": "Liskov substitution principle, the L in SOLID",
+  "LSM": "log-structured merge (tree), a storage layout that batches writes in memory and merges sorted files on disk",
   "LTI": "linear time-invariant",
   "LTS": "long-term support, a release kept patched for years rather than months",
   "LVDT": "linear variable differential transformer, a sensor for measuring linear position",

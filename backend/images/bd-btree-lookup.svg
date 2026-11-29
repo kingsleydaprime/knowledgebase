@@ -1,0 +1,48 @@
+<svg role="img" width="1068pt" height="175pt"
+ viewBox="0.00 0.00 1068.00 175.00" xmlns="http://www.w3.org/2000/svg">
+<title>Looking up phone 08000000042: the root page says which leaf, the leaf lists 5 row addresses, and the database reads only those 5 table pages: 7 pages in all</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 157.33)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-157.33 1049.55,-157.33 1049.55,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M246.6,-71.58C246.6,-71.58 12,-71.58 12,-71.58 6,-71.58 0,-65.58 0,-59.58 0,-59.58 0,-19.5 0,-19.5 0,-13.5 6,-7.5 12,-7.5 12,-7.5 246.6,-7.5 246.6,-7.5 252.6,-7.5 258.6,-13.5 258.6,-19.5 258.6,-19.5 258.6,-59.58 258.6,-59.58 258.6,-65.58 252.6,-71.58 246.6,-71.58"/>
+<text xml:space="preserve" text-anchor="middle" x="129.3" y="-54.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">root page: 164 pointers</text>
+<text xml:space="preserve" text-anchor="middle" x="129.3" y="-40.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">08000000000 to 08000000121 → leaf 1</text>
+<text xml:space="preserve" text-anchor="middle" x="129.3" y="-27.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">08000000122 to 08000000243 → leaf 2</text>
+<text xml:space="preserve" text-anchor="middle" x="129.3" y="-13.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">…</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M673.95,-139.33C673.95,-139.33 372.6,-139.33 372.6,-139.33 366.6,-139.33 360.6,-133.33 360.6,-127.33 360.6,-127.33 360.6,-73.75 360.6,-73.75 360.6,-67.75 366.6,-61.75 372.6,-61.75 372.6,-61.75 673.95,-61.75 673.95,-61.75 679.95,-61.75 685.95,-67.75 685.95,-73.75 685.95,-73.75 685.95,-127.33 685.95,-127.33 685.95,-133.33 679.95,-139.33 673.95,-139.33"/>
+<text xml:space="preserve" text-anchor="middle" x="523.27" y="-121.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">leaf 1: phones in order</text>
+<text xml:space="preserve" text-anchor="middle" x="523.27" y="-108.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">08000000041 → 5 row addresses</text>
+<text xml:space="preserve" text-anchor="middle" x="523.27" y="-94.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">08000000042 → table pages 0, 230, 459, 689, 919</text>
+<text xml:space="preserve" text-anchor="middle" x="523.27" y="-81.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">08000000043 → 5 row addresses</text>
+<text xml:space="preserve" text-anchor="middle" x="523.27" y="-67.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">…</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#f59e0b" stroke-width="2.2" d="M259.19,-59.6C287.91,-64.07 318.81,-68.88 348.98,-73.57"/>
+<polygon fill="#f59e0b" stroke="#f59e0b" stroke-width="2.2" points="348.44,-76.32 356.77,-74.78 349.3,-70.79 348.44,-76.32"/>
+<text xml:space="preserve" text-anchor="middle" x="309.6" y="-72.67" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">1. which leaf?</text>
+</g>
+<g id="node3" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M567.07,-37.08C567.07,-37.08 479.47,-37.08 479.47,-37.08 473.47,-37.08 467.47,-31.08 467.47,-25.08 467.47,-25.08 467.47,-12 467.47,-12 467.47,-6 473.47,0 479.47,0 479.47,0 567.07,0 567.07,0 573.07,0 579.07,-6 579.07,-12 579.07,-12 579.07,-25.08 579.07,-25.08 579.07,-31.08 573.07,-37.08 567.07,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="523.27" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00" fill="#6b7280">leaves 2 to 164</text>
+<text xml:space="preserve" text-anchor="middle" x="523.27" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00" fill="#6b7280">(not read)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#9ca3af" stroke-dasharray="5,2" d="M259.19,-32.63C325.6,-29.08 403.7,-24.89 457.46,-22.01"/>
+<polygon fill="#9ca3af" stroke="#9ca3af" points="457.52,-24.81 465.36,-21.59 457.23,-19.22 457.52,-24.81"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1031.55,-128.99C1031.55,-132.48 982.67,-135.31 922.5,-135.31 862.33,-135.31 813.45,-132.48 813.45,-128.99 813.45,-128.99 813.45,-72.09 813.45,-72.09 813.45,-68.6 862.33,-65.77 922.5,-65.77 982.67,-65.77 1031.55,-68.6 1031.55,-72.09 1031.55,-72.09 1031.55,-128.99 1031.55,-128.99"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M1031.55,-128.99C1031.55,-125.5 982.67,-122.67 922.5,-122.67 862.33,-122.67 813.45,-125.5 813.45,-128.99"/>
+<text xml:space="preserve" text-anchor="middle" x="922.5" y="-108.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">table: 1,149 pages</text>
+<text xml:space="preserve" text-anchor="middle" x="922.5" y="-94.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">only pages 0, 230, 459, 689, 919</text>
+<text xml:space="preserve" text-anchor="middle" x="922.5" y="-81.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">are read</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#f59e0b" stroke-width="2.2" d="M686.41,-100.54C725.01,-100.54 765.5,-100.54 801.79,-100.54"/>
+<polygon fill="#f59e0b" stroke="#f59e0b" stroke-width="2.2" points="801.59,-103.34 809.59,-100.54 801.59,-97.74 801.59,-103.34"/>
+<text xml:space="preserve" text-anchor="middle" x="749.7" y="-101.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">2. 5 row addresses</text>
+</g>
+</g>
+</svg>

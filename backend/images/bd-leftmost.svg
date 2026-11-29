@@ -1,0 +1,32 @@
+<svg role="img" width="588pt" height="163pt"
+ viewBox="0.00 0.00 588.00 163.00" xmlns="http://www.w3.org/2000/svg">
+<title>Querying only the second column of a composite index: cheap when the first column has 2 values (skip scan), useless when it has 20,000</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 144.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-144.58 570.45,-144.58 570.45,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M214.35,-81.83C214.35,-81.83 12,-81.83 12,-81.83 6,-81.83 0,-75.83 0,-69.83 0,-69.83 0,-56.75 0,-56.75 0,-50.75 6,-44.75 12,-44.75 12,-44.75 214.35,-44.75 214.35,-44.75 220.35,-44.75 226.35,-50.75 226.35,-56.75 226.35,-56.75 226.35,-69.83 226.35,-69.83 226.35,-75.83 220.35,-81.83 214.35,-81.83"/>
+<text xml:space="preserve" text-anchor="middle" x="113.18" y="-64.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">WHERE created_at in 1 December</text>
+<text xml:space="preserve" text-anchor="middle" x="113.18" y="-50.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(no status, no phone)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M540.45,-126.58C540.45,-126.58 274.35,-126.58 274.35,-126.58 268.35,-126.58 262.35,-120.58 262.35,-114.58 262.35,-114.58 262.35,-88 262.35,-88 262.35,-82 268.35,-76 274.35,-76 274.35,-76 540.45,-76 540.45,-76 546.45,-76 552.45,-82 552.45,-88 552.45,-88 552.45,-114.58 552.45,-114.58 552.45,-120.58 546.45,-126.58 540.45,-126.58"/>
+<text xml:space="preserve" text-anchor="middle" x="407.4" y="-109.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">index (status, created_at)</text>
+<text xml:space="preserve" text-anchor="middle" x="407.4" y="-95.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2 statuses → 2 short jumps</text>
+<text xml:space="preserve" text-anchor="middle" x="407.4" y="-82.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Postgres 18 skip scan: Index Scan, 21 pages</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M226.74,-77.93C235.33,-79.04 244.09,-80.18 252.88,-81.33"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="252.25,-84.07 260.55,-82.32 252.97,-78.52 252.25,-84.07"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M512.33,-50.58C512.33,-50.58 302.48,-50.58 302.48,-50.58 296.48,-50.58 290.48,-44.58 290.48,-38.58 290.48,-38.58 290.48,-12 290.48,-12 290.48,-6 296.48,0 302.48,0 302.48,0 512.33,0 512.33,0 518.33,0 524.33,-6 524.33,-12 524.33,-12 524.33,-38.58 524.33,-38.58 524.33,-44.58 518.33,-50.58 512.33,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="407.4" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">index (phone, created_at)</text>
+<text xml:space="preserve" text-anchor="middle" x="407.4" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">20,000 phones → 20,000 jumps</text>
+<text xml:space="preserve" text-anchor="middle" x="407.4" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">not worth it: Seq Scan, 1,149 pages</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M226.74,-48.65C244.4,-46.36 262.75,-43.97 280.69,-41.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="280.95,-44.43 288.52,-40.62 280.23,-38.87 280.95,-44.43"/>
+</g>
+</g>
+</svg>

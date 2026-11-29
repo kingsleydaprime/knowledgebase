@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/05-database-internals/01-indexes-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "indexes.test.ts"]],
+  "embedded": ["explain.ts"]
+}

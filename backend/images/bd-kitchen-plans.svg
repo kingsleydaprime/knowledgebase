@@ -1,0 +1,81 @@
+<svg role="img" width="686pt" height="290pt"
+ viewBox="0.00 0.00 686.00 290.00" xmlns="http://www.w3.org/2000/svg">
+<title>The kitchen query three ways: no index reads all 100,000 orders and sorts; an index on status finds 200 and still sorts; an index on status then time reads just the newest 20</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 271.99)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-271.99 668,-271.99 668,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#9ca3af" points="8,-8 8,-245.99 180,-245.99 180,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="94" y="-228.69" font-family="Helvetica,sans-Serif" font-size="14.00">no index: 1,149 pages</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#9ca3af" points="188,-8 188,-239.24 354,-239.24 354,-8 188,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="271" y="-221.94" font-family="Helvetica,sans-Serif" font-size="14.00">index on status</text>
+</g>
+<g id="clust3" class="cluster">
+<polygon fill="white" stroke="#9ca3af" points="363,-81.08 363,-245.99 642,-245.99 642,-81.08 363,-81.08"/>
+<text xml:space="preserve" text-anchor="middle" x="502.5" y="-228.69" font-family="Helvetica,sans-Serif" font-size="14.00">index on (status, created_at): 4 pages</text>
+</g>
+<g id="node1" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M148.43,-212.74C148.43,-212.74 37.57,-212.74 37.57,-212.74 31.57,-212.74 25.58,-206.74 25.58,-200.74 25.58,-200.74 25.58,-174.16 25.58,-174.16 25.58,-168.16 31.58,-162.16 37.58,-162.16 37.58,-162.16 148.43,-162.16 148.43,-162.16 154.43,-162.16 160.43,-168.16 160.43,-174.16 160.43,-174.16 160.43,-200.74 160.43,-200.74 160.43,-206.74 154.43,-212.74 148.43,-212.74"/>
+<text xml:space="preserve" text-anchor="middle" x="93" y="-195.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Seq Scan</text>
+<text xml:space="preserve" text-anchor="middle" x="93" y="-181.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">reads all 100,000</text>
+<text xml:space="preserve" text-anchor="middle" x="93" y="-168.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">keeps 200 pending</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M125.93,-126.16C125.93,-126.16 60.08,-126.16 60.08,-126.16 54.08,-126.16 48.08,-120.16 48.08,-114.16 48.08,-114.16 48.08,-101.08 48.08,-101.08 48.08,-95.08 54.08,-89.08 60.08,-89.08 60.08,-89.08 125.93,-89.08 125.93,-89.08 131.93,-89.08 137.93,-95.08 137.93,-101.08 137.93,-101.08 137.93,-114.16 137.93,-114.16 137.93,-120.16 131.93,-126.16 125.93,-126.16"/>
+<text xml:space="preserve" text-anchor="middle" x="93" y="-108.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Sort</text>
+<text xml:space="preserve" text-anchor="middle" x="93" y="-95.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200 by time</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M93,-161.82C93,-153.63 93,-144.45 93,-136.06"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="95.8,-136.18 93,-128.18 90.2,-136.18 95.8,-136.18"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M108,-53.08C108,-53.08 78,-53.08 78,-53.08 72,-53.08 66,-47.08 66,-41.08 66,-41.08 66,-28 66,-28 66,-22 72,-16 78,-16 78,-16 108,-16 108,-16 114,-16 120,-22 120,-28 120,-28 120,-41.08 120,-41.08 120,-47.08 114,-53.08 108,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="93" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Limit</text>
+<text xml:space="preserve" text-anchor="middle" x="93" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">20</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M93,-88.68C93,-80.91 93,-71.64 93,-63.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="95.8,-63.23 93,-55.23 90.2,-63.23 95.8,-63.23"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M334.3,-205.99C334.3,-205.99 207.7,-205.99 207.7,-205.99 201.7,-205.99 195.7,-199.99 195.7,-193.99 195.7,-193.99 195.7,-180.91 195.7,-180.91 195.7,-174.91 201.7,-168.91 207.7,-168.91 207.7,-168.91 334.3,-168.91 334.3,-168.91 340.3,-168.91 346.3,-174.91 346.3,-180.91 346.3,-180.91 346.3,-193.99 346.3,-193.99 346.3,-199.99 340.3,-205.99 334.3,-205.99"/>
+<text xml:space="preserve" text-anchor="middle" x="271" y="-188.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Index Scan</text>
+<text xml:space="preserve" text-anchor="middle" x="271" y="-175.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">finds the 200 pending</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M303.93,-126.16C303.93,-126.16 238.07,-126.16 238.07,-126.16 232.07,-126.16 226.07,-120.16 226.07,-114.16 226.07,-114.16 226.07,-101.08 226.07,-101.08 226.07,-95.08 232.07,-89.08 238.07,-89.08 238.07,-89.08 303.93,-89.08 303.93,-89.08 309.93,-89.08 315.93,-95.08 315.93,-101.08 315.93,-101.08 315.93,-114.16 315.93,-114.16 315.93,-120.16 309.93,-126.16 303.93,-126.16"/>
+<text xml:space="preserve" text-anchor="middle" x="271" y="-108.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Sort</text>
+<text xml:space="preserve" text-anchor="middle" x="271" y="-95.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200 by time</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M271,-168.4C271,-158.77 271,-146.73 271,-135.98"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="273.8,-136.09 271,-128.09 268.2,-136.09 273.8,-136.09"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M286,-53.08C286,-53.08 256,-53.08 256,-53.08 250,-53.08 244,-47.08 244,-41.08 244,-41.08 244,-28 244,-28 244,-22 250,-16 256,-16 256,-16 286,-16 286,-16 292,-16 298,-22 298,-28 298,-28 298,-41.08 298,-41.08 298,-47.08 292,-53.08 286,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="271" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Limit</text>
+<text xml:space="preserve" text-anchor="middle" x="271" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">20</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M271,-88.68C271,-80.91 271,-71.64 271,-63.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="273.8,-63.23 271,-55.23 268.2,-63.23 273.8,-63.23"/>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M510.3,-212.74C510.3,-212.74 383.7,-212.74 383.7,-212.74 377.7,-212.74 371.7,-206.74 371.7,-200.74 371.7,-200.74 371.7,-174.16 371.7,-174.16 371.7,-168.16 377.7,-162.16 383.7,-162.16 383.7,-162.16 510.3,-162.16 510.3,-162.16 516.3,-162.16 522.3,-168.16 522.3,-174.16 522.3,-174.16 522.3,-200.74 522.3,-200.74 522.3,-206.74 516.3,-212.74 510.3,-212.74"/>
+<text xml:space="preserve" text-anchor="middle" x="447" y="-195.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Index Scan Backward</text>
+<text xml:space="preserve" text-anchor="middle" x="447" y="-181.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">reads the newest 20</text>
+<text xml:space="preserve" text-anchor="middle" x="447" y="-168.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">already in order</text>
+</g>
+<g id="node8" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M462,-126.16C462,-126.16 432,-126.16 432,-126.16 426,-126.16 420,-120.16 420,-114.16 420,-114.16 420,-101.08 420,-101.08 420,-95.08 426,-89.08 432,-89.08 432,-89.08 462,-89.08 462,-89.08 468,-89.08 474,-95.08 474,-101.08 474,-101.08 474,-114.16 474,-114.16 474,-120.16 468,-126.16 462,-126.16"/>
+<text xml:space="preserve" text-anchor="middle" x="447" y="-108.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Limit</text>
+<text xml:space="preserve" text-anchor="middle" x="447" y="-95.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">20</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M447,-161.82C447,-153.63 447,-144.45 447,-136.06"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="449.8,-136.18 447,-128.18 444.2,-136.18 449.8,-136.18"/>
+</g>
+</g>
+</svg>

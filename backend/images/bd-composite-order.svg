@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250" width="700" height="250" role="img">
+<title>An index on (status, created_at) is sorted by status first, then by time inside each status</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="350.0" y="22.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">orders_kitchen_idx, in its sorted order</text>
+<rect x="20.0" y="50.0" width="54.2" height="62.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="47.1" y="76.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">paid</text>
+<text x="47.1" y="96.0" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1 Jan 00:05</text>
+<rect x="78.2" y="50.0" width="54.2" height="62.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="105.3" y="76.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">paid</text>
+<text x="105.3" y="96.0" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1 Jan 00:10</text>
+<rect x="136.4" y="50.0" width="54.2" height="62.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="163.5" y="76.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">…</text>
+<text x="163.5" y="96.0" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<rect x="194.5" y="50.0" width="54.2" height="62.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="221.6" y="76.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">paid</text>
+<text x="221.6" y="96.0" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">13 Dec 12:40</text>
+<rect x="252.7" y="50.0" width="54.2" height="62.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="279.8" y="76.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">pending</text>
+<text x="279.8" y="96.0" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">13 Dec 12:45</text>
+<rect x="310.9" y="50.0" width="54.2" height="62.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="338.0" y="76.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">…</text>
+<text x="338.0" y="96.0" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<rect x="369.1" y="50.0" width="54.2" height="62.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="396.2" y="76.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">pending</text>
+<text x="396.2" y="96.0" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">14 Dec 05:00</text>
+<rect x="427.3" y="50.0" width="54.2" height="62.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="454.4" y="76.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">pending</text>
+<text x="454.4" y="96.0" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">14 Dec 05:05</text>
+<rect x="485.5" y="50.0" width="54.2" height="62.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="512.5" y="76.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">pending</text>
+<text x="512.5" y="96.0" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">14 Dec 05:10</text>
+<rect x="543.6" y="50.0" width="54.2" height="62.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="570.7" y="76.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">pending</text>
+<text x="570.7" y="96.0" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">14 Dec 05:15</text>
+<rect x="601.8" y="50.0" width="54.2" height="62.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="628.9" y="76.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">pending</text>
+<text x="628.9" y="96.0" font-size="9.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">14 Dec 05:20</text>
+<text x="136.4" y="136.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">99,800 paid orders, oldest first</text>
+<text x="456.4" y="136.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">200 pending, oldest first</text>
+<path d="M652,160 L377.09090909090907,160" stroke="#f59e0b" stroke-width="2.5" fill="none"/>
+<path d="M387.09090909090907,152 L375.09090909090907,160 L387.09090909090907,168" stroke="#f59e0b" stroke-width="2.5" fill="none"/>
+<text x="514.5" y="186.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">kitchen query: jump to the end of "pending",</text>
+<text x="514.5" y="204.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">read backwards, stop after 20</text>
+<text x="350.0" y="236.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a query on created_at alone has to look inside every status block, not one place</text>
+</svg>
