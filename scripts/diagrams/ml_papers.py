@@ -358,11 +358,116 @@ def mock2():
     print('mock 2 ok')
 
 
+# ======================================================================
+# MOCK EXAM 3. Every number in machine-learning/mock-exam-3.md is asserted here.
+# ======================================================================
+
+def mock3():
+    from itertools import product
+
+    def near(a, b, eps=5e-4):
+        return abs(a - b) <= eps
+
+    # Q1: Bayesian network. Rain R, Outage O -> Late L -> Complains C, Misses breakfast M
+    pR, pO = 0.3, 0.4
+    pL = {(1, 1): 0.9, (1, 0): 0.6, (0, 1): 0.5, (0, 0): 0.1}
+    pC, pM = {1: 0.8, 0: 0.1}, {1: 0.7, 0: 0.2}
+    pr = lambda r: pR if r else 1 - pR  # noqa: E731
+    po = lambda o: pO if o else 1 - pO  # noqa: E731
+    assert near(pC[1] * pM[1] * pL[(1, 0)] * pR * (1 - pO), 0.06048, 1e-9)
+    assert 1 + 1 + len(pL) + len(pC) + len(pM) == 10 and 2 ** 5 - 1 == 31
+    assert near(1.8 ** 2 + 2.2 ** 2, 8.08, 1e-9)
+    terms = {k: pL[k] * pr(k[0]) * po(k[1]) for k in product((1, 0), repeat=2)}
+    assert [round(terms[k], 3) for k in ((1, 1), (1, 0), (0, 1), (0, 0))] == [0.108, 0.108, 0.14, 0.042]
+    PL = sum(terms.values())
+    assert near(PL, 0.398, 1e-9) and near(pC[1] * PL + pC[0] * (1 - PL), 0.3786, 1e-9)
+    assert near(0.8 * 0.398, 0.3184, 1e-9) and near(0.1 * 0.602, 0.0602, 1e-9)
+    assert near((terms[(1, 1)] + terms[(1, 0)]) / PL, 0.5427)                # P(R | L)
+
+    src = (f'digraph {{ bgcolor="white"; pad=0.25; nodesep=0.5; ranksep=0.5;\n'
+           f'node [fontname="{FONT}", fontsize=13, color="{INK}", penwidth=1.3, shape=ellipse, style=filled, '
+           f'fillcolor="#dbeafe"];\nedge [color="{INK}"];\n'
+           'R [label="Rain (R)\\nP(R) = 0.3"]; O [label="Outage (O)\\nP(O) = 0.4"]; L [label="Late (L)"];\n'
+           'C [label="Boss complains (C)"]; M [label="Misses breakfast (M)"];\n'
+           'R -> L; O -> L; L -> C; L -> M;\n}')
+    save_dot(src, 'paper-ml-m3-late-network.svg',
+             'The Bayesian network for Question 1: Rain and Outage both point to Late; Late points to Boss '
+             'complains and to Misses breakfast. Rain and Outage have no parents.', 'machine-learning/images')
+
+    # Q2: nearest mean and Cohen's kappa
+    fresh, spoilt = [(7, 8), (8, 9), (9, 7)], [(3, 2), (2, 4), (4, 3)]
+    mean = lambda pts: tuple(sum(c) / len(pts) for c in zip(*pts))  # noqa: E731
+    assert mean(fresh) == (8, 8) and mean(spoilt) == (3, 3)
+    assert round(math.dist((5, 7), (8, 8)), 2) == 3.16 and round(math.dist((5, 7), (3, 3)), 2) == 4.47
+    TP, FN, FP, TN = 50, 10, 8, 32
+    p_o = (TP + TN) / 100
+    p_e = ((TP + FN) * (TP + FP) + (FP + TN) * (FN + TN)) / 100 ** 2
+    assert (p_o, round(p_e, 3), round((p_o - p_e) / (1 - p_e), 2)) == (0.82, 0.516, 0.63)
+    assert (TP + FN, TP + FP, FP + TN, FN + TN) == (60, 58, 40, 42)
+
+    # Q3: Gaussian versus Parzen window at x = 8.8
+    A, B, x = [1, 3, 3, 11, 12], [6, 7, 7, 8, 7], 8.8
+    def gauss(c):
+        m = sum(c) / len(c)
+        v = sum((t - m) ** 2 for t in c) / len(c)
+        return m, v, math.exp(-(x - m) ** 2 / (2 * v)) / math.sqrt(2 * math.pi * v)
+    mA, vA, gA = gauss(A)
+    mB, vB, gB = gauss(B)
+    assert (mA, round(vA, 2), mB, round(vB, 2)) == (6, 20.8, 7, 0.4)
+    assert sum((t - 6) ** 2 for t in A) == 104 and round(sum((t - 7) ** 2 for t in B), 6) == 2
+    assert (round(gA, 3), round(gB, 3)) == (0.072, 0.011) and gA > gB
+    assert (round(math.exp(-2.8 ** 2 / 41.6), 3), round(math.exp(-1.8 ** 2 / 0.8), 4)) == (0.828, 0.0174)
+    assert [sum(1 for t in c if x - 1 <= t <= x + 1) / (5 * 2) for c in (A, B)] == [0, 0.1]
+    nn = sorted([(round(abs(t - x), 1), 'A') for t in A] + [(round(abs(t - x), 1), 'B') for t in B])[:3]
+    assert nn == [(0.8, 'B'), (1.8, 'B'), (1.8, 'B')], nn
+    assert round(abs(11 - x), 1) == 2.2
+
+    # Q4: polynomial kernel K(x, y) = (x . y)^2 with phi(v) = (v1^2, sqrt2 v1 v2, v2^2)
+    xv, yv = (1, 2), (3, 1)
+    phi = lambda v: (v[0] ** 2, math.sqrt(2) * v[0] * v[1], v[1] ** 2)  # noqa: E731
+    assert (xv[0] * yv[0] + xv[1] * yv[1]) ** 2 == 25
+    assert near(sum(a * b for a, b in zip(phi(xv), phi(yv))), 25, 1e-9)
+    assert [round(c, 3) for c in phi(xv)] == [1, 2.828, 4] and [round(c, 3) for c in phi(yv)] == [9, 4.243, 1]
+    assert near(math.sqrt(2) * 2 * math.sqrt(2) * 3, 12, 1e-9)
+    # linear SVM boundary x1 + x2 - 6 = 0
+    assert [1 * a + 1 * b - 6 for a, b in ((2, 3), (5, 4), (3, 3))] == [-1, 3, 0]
+
+    # Q5: LVQ, alpha = 0.2, then PCA variance
+    w1, w2, al = (2, 2), (6, 5), 0.2
+    assert round(math.dist((3, 1), w1), 2) == 1.41 and math.dist((3, 1), w2) == 5
+    w1 = tuple(round(a + al * (b - a), 6) for a, b in zip(w1, (3, 1)))
+    assert w1 == (2.2, 1.8)
+    assert round(math.dist((4, 4), w1), 2) == 2.84 and round(math.dist((4, 4), w2), 2) == 2.24
+    w2 = tuple(round(a - al * (b - a), 6) for a, b in zip(w2, (4, 4)))
+    assert w2 == (6.4, 5.2)
+    ev = [4.2, 1.5, 0.2, 0.1]
+    share = [round(100 * e / sum(ev), 2) for e in ev]
+    assert round(sum(ev), 6) == 6 and share == [70, 25, 3.33, 1.67] and share[0] + share[1] == 95
+
+    # Q6: ILP grandparent rule, then logistic regression
+    parent = {('ada', 'bola'), ('bola', 'chidi'), ('bola', 'dayo'), ('emeka', 'ada')}
+    people = {p_ for pair in parent for p_ in pair}
+    gp = {(a, c) for a, b in parent for b2, c in parent if b == b2}
+    assert gp == {('ada', 'chidi'), ('ada', 'dayo'), ('emeka', 'bola')}
+    pos, neg = {('ada', 'chidi'), ('ada', 'dayo')}, {('bola', 'chidi'), ('ada', 'bola')}
+    assert pos <= gp and not (neg & gp)
+    too_general = {(a, z) for a, _ in parent for z in people}
+    assert ('ada', 'bola') in too_general                                   # covers a negative
+    sig = lambda z: 1 / (1 + math.exp(-z))  # noqa: E731
+    z1, z2 = 0.8 * 3 + 0.5 * 2 - 4, 0.8 * 4 + 0.5 * 3 - 4
+    assert (round(z1, 6), round(z2, 6)) == (-0.6, 0.7)
+    assert (round(sig(z1), 3), round(sig(z2), 3)) == (0.354, 0.668)
+    assert (round(math.exp(0.6), 4), round(math.exp(-0.7), 4)) == (1.8221, 0.4966)
+    assert 0.8 * 5 + 0.5 * 0 == 4                                           # (5, 0) lies on the boundary
+    print('mock 3 ok')
+
+
 def main():
     laptop_tree()
     nums = list(q1()) + q2() + q3()
     build_mock1(nums)
     mock2()
+    mock3()
 
 
 if __name__ == '__main__':
