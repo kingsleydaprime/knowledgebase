@@ -92,6 +92,8 @@
   "DKIM": "DomainKeys Identified Mail, a signature proving an email came from the domain",
   "DLQ": "dead-letter queue",
   "DLS": "damped least squares, a numerical inverse-kinematics method that stays stable near singularities; also depth-limited search (AI), depth-first search that stops at a fixed depth",
+  "DLT": "dead-letter topic: a Kafka topic holding copies of messages a consumer gave up on, with headers saying why",
+  "DLX": "dead-letter exchange: the RabbitMQ exchange a queue sends rejected or expired messages to",
   "DMA": "direct memory access",
   "DMARC": "Domain-based Message Authentication, Reporting and Conformance",
   "DNS": "domain name system",

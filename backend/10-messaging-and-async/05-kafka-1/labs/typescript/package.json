@@ -1,0 +1,8 @@
+{
+  "name": "backend-10-05-kafka-1-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "kafkajs": "2.2.4"
+  }
+}

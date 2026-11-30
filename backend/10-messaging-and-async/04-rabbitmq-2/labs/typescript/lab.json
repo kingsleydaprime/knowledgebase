@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/10-messaging-and-async/04-rabbitmq-2/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-rabbitmq.sh", "node", "--test", "reliable.test.ts"]],
+  "embedded": ["reliable.ts"]
+}

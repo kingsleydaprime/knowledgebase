@@ -1,0 +1,8 @@
+{
+  "name": "backend-10-07-azure-service-bus-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@azure/service-bus": "7.10.0"
+  }
+}

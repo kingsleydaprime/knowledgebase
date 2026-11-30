@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/10-messaging-and-async/09-dead-letter-queues-2/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-kafka.sh", "node", "--test", "--test-concurrency=1", "dlt.test.ts"]],
+  "embedded": ["dlt.ts"]
+}

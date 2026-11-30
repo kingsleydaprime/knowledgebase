@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="720" height="170" role="img">
+<title>One partition: reading moves a group's bookmark, it never removes anything</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="64.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="88.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="112.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="136.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="160.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="184.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="208.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="232.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="256.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="280.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="304.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="328.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="352.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="376.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="400.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="424.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="448.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="472.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="496.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="520.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="544.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="568.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<rect x="592.0" y="70.0" width="22.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="44.0" y="64.0" font-size="11" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">offset 0</text>
+<text x="612.0" y="64.0" font-size="11" fill="#4b5563" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">119</text>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b82f6"/></marker><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<line x1="616.0" y1="130.0" x2="616.0" y2="98.0" stroke="#059669" stroke-width="1.8" marker-end="url(#m4)"/>
+<text x="616.0" y="146.0" font-size="12" fill="#059669" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">kitchen group at 120</text>
+<line x1="256.0" y1="130.0" x2="256.0" y2="98.0" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#m3)"/>
+<text x="256.0" y="146.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">reports group at 45</text>
+<line x1="620.0" y1="82.0" x2="676.0" y2="82.0" stroke="#6b7280" stroke-width="1.6" marker-end="url(#m5)" stroke-dasharray="4,3"/>
+<text x="650.0" y="74.0" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">new events</text>
+</svg>

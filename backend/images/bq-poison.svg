@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" width="720" height="240" role="img">
+<title>Tries of one poison message, three ways</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="233.0" y="52.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">classic + requeue</text>
+<rect x="245.0" y="34.0" width="440.0" height="26.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="465.0" y="78.0" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">hundreds a second, for ever: the queue behind it stops</text>
+<text x="233.0" y="112.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">quorum, RabbitMQ 4 default</text>
+<rect x="245.0" y="94.0" width="231.0" height="26.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="484.0" y="112.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">21 tries, then silently deleted</text>
+<text x="233.0" y="172.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">limit 3 + dead-letter exchange</text>
+<rect x="245.0" y="154.0" width="44.0" height="26.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="297.0" y="172.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">4 tries, then kept in sms.dead</text>
+<text x="360.0" y="225.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">bar length is the number of tries; the first one never stops</text>
+</svg>

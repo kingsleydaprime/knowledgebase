@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/10-messaging-and-async/08-dead-letter-queues-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-rabbitmq.sh", "node", "--test", "deadletter.test.ts"]],
+  "embedded": ["deadletter.ts"]
+}

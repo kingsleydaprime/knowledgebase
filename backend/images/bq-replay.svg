@@ -1,0 +1,45 @@
+<svg role="img" width="715pt" height="124pt"
+ viewBox="0.00 0.00 715.00 124.00" xmlns="http://www.w3.org/2000/svg">
+<title>Replay: reset the group's offsets and read every event again</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 106.16)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-106.16 697.4,-106.16 697.4,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M134.85,-46.35C134.85,-48.91 104.63,-50.98 67.42,-50.98 30.22,-50.98 0,-48.91 0,-46.35 0,-46.35 0,-4.63 0,-4.63 0,-2.08 30.22,0 67.42,0 104.63,0 134.85,-2.08 134.85,-4.63 134.85,-4.63 134.85,-46.35 134.85,-46.35"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M134.85,-46.35C134.85,-43.79 104.63,-41.72 67.42,-41.72 30.22,-41.72 0,-43.79 0,-46.35"/>
+<text xml:space="preserve" text-anchor="middle" x="67.42" y="-26.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders topic</text>
+<text xml:space="preserve" text-anchor="middle" x="67.42" y="-13.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">300 events, all kept</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M299.95,-88.16C299.95,-88.16 183.85,-88.16 183.85,-88.16 177.85,-88.16 171.85,-82.16 171.85,-76.16 171.85,-76.16 171.85,-60.83 171.85,-60.83 171.85,-54.83 177.85,-48.83 183.85,-48.83 183.85,-48.83 299.95,-48.83 299.95,-48.83 305.95,-48.83 311.95,-54.83 311.95,-60.83 311.95,-60.83 311.95,-76.16 311.95,-76.16 311.95,-82.16 305.95,-88.16 299.95,-88.16"/>
+<text xml:space="preserve" text-anchor="middle" x="241.9" y="-70.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">takings group</text>
+<text xml:space="preserve" text-anchor="middle" x="241.9" y="-57.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">first read: ₦748,500</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M135.11,-42.12C144,-44.33 153.17,-46.62 162.24,-48.88"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="161.35,-51.54 169.79,-50.76 162.7,-46.11 161.35,-51.54"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M667.4,-45.16C667.4,-45.16 540.8,-45.16 540.8,-45.16 534.8,-45.16 528.8,-39.16 528.8,-33.16 528.8,-33.16 528.8,-17.83 528.8,-17.83 528.8,-11.83 534.8,-5.83 540.8,-5.83 540.8,-5.83 667.4,-5.83 667.4,-5.83 673.4,-5.83 679.4,-11.83 679.4,-17.83 679.4,-17.83 679.4,-33.16 679.4,-33.16 679.4,-39.16 673.4,-45.16 667.4,-45.16"/>
+<text xml:space="preserve" text-anchor="middle" x="604.1" y="-27.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">takings group</text>
+<text xml:space="preserve" text-anchor="middle" x="604.1" y="-14.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">read again: ₦748,500</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M135.33,-25.49C232.57,-25.49 412.88,-25.49 518.99,-25.49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="518.88,-28.29 526.88,-25.49 518.88,-22.69 518.88,-28.29"/>
+<text xml:space="preserve" text-anchor="middle" x="355.07" y="-26.29" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> same 300</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M479.8,-86.03C479.8,-86.03 410.2,-86.03 410.2,-86.03 404.2,-86.03 398.2,-80.03 398.2,-74.03 398.2,-74.03 398.2,-60.95 398.2,-60.95 398.2,-54.95 404.2,-48.95 410.2,-48.95 410.2,-48.95 479.8,-48.95 479.8,-48.95 485.8,-48.95 491.8,-54.95 491.8,-60.95 491.8,-60.95 491.8,-74.03 491.8,-74.03 491.8,-80.03 485.8,-86.03 479.8,-86.03"/>
+<text xml:space="preserve" text-anchor="middle" x="445" y="-68.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">reset offsets</text>
+<text xml:space="preserve" text-anchor="middle" x="445" y="-55.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">to the start</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M312.39,-68.15C337.13,-68.02 364.66,-67.89 388.12,-67.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="388.07,-70.57 396.05,-67.73 388.04,-64.97 388.07,-70.57"/>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M492.29,-55.12C500.86,-52.83 510.05,-50.37 519.35,-47.88"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="519.8,-50.66 526.8,-45.89 518.35,-45.25 519.8,-50.66"/>
+</g>
+</g>
+</svg>

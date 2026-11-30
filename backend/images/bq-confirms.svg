@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="720" height="210" role="img">
+<title>Publishing 100 messages to a queue that holds 10</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="158.0" y="58.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">plain channel</text>
+<rect x="170.0" y="40.0" width="42.0" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="191.0" y="58.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<text x="191.0" y="35.0" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">kept</text>
+<rect x="212.0" y="40.0" width="378.0" height="26.0" fill="#fecaca" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="401.0" y="58.0" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">90 lost, and publish said true</text>
+<text x="158.0" y="128.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">confirm channel</text>
+<rect x="170.0" y="110.0" width="42.0" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="191.0" y="128.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<text x="191.0" y="105.0" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">acks</text>
+<rect x="212.0" y="110.0" width="378.0" height="26.0" fill="#fef3c7" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="401.0" y="128.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">90 nacks: you know which</text>
+<text x="360.0" y="190.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the first nack is message 11: the queue was full</text>
+</svg>

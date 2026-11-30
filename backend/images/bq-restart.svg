@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 190" width="680" height="190" role="img">
+<title>100 messages, then the broker restarts: how many are still there</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="240.0" y="49.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">classic, not persistent</text>
+<rect x="250.0" y="34.0" width="2.0" height="22.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="258.0" y="50.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="240.0" y="89.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">classic, persistent</text>
+<rect x="250.0" y="74.0" width="290.0" height="22.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="548.0" y="90.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<text x="240.0" y="129.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">quorum queue</text>
+<rect x="250.0" y="114.0" width="290.0" height="22.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="548.0" y="130.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<text x="340.0" y="176.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100 messages, then the broker restarts: how many are still there</text>
+</svg>

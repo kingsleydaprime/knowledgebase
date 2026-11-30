@@ -1,0 +1,47 @@
+<svg role="img" width="717pt" height="135pt"
+ viewBox="0.00 0.00 717.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>Peek-lock: a message is locked while one receiver works on it</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 116.54)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-116.54 698.55,-116.54 698.55,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M59.1,-64.27C59.1,-66.07 45.86,-67.54 29.55,-67.54 13.24,-67.54 0,-66.07 0,-64.27 0,-64.27 0,-34.81 0,-34.81 0,-33.01 13.24,-31.54 29.55,-31.54 45.86,-31.54 59.1,-33.01 59.1,-34.81 59.1,-34.81 59.1,-64.27 59.1,-64.27"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M59.1,-64.27C59.1,-62.46 45.86,-60.99 29.55,-60.99 13.24,-60.99 0,-62.46 0,-64.27"/>
+<text xml:space="preserve" text-anchor="middle" x="29.55" y="-43.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">queue</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M313.2,-68.08C313.2,-68.08 227.1,-68.08 227.1,-68.08 221.1,-68.08 215.1,-62.08 215.1,-56.08 215.1,-56.08 215.1,-43 215.1,-43 215.1,-37 221.1,-31 227.1,-31 227.1,-31 313.2,-31 313.2,-31 319.2,-31 325.2,-37 325.2,-43 325.2,-43 325.2,-56.08 325.2,-56.08 325.2,-62.08 319.2,-68.08 313.2,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="270.15" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">locked</text>
+<text xml:space="preserve" text-anchor="middle" x="270.15" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">to one receiver</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M59.33,-49.54C95.35,-49.54 158.08,-49.54 205.6,-49.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="205.37,-52.34 213.37,-49.54 205.37,-46.74 205.37,-52.34"/>
+<text xml:space="preserve" text-anchor="middle" x="137.1" y="-50.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> receive</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M228.42,-30.36C218.4,-26.51 207.54,-23.03 197.1,-21.04 144.71,-11.05 128.43,-6.57 77.1,-21.04 71.84,-22.52 66.59,-24.78 61.61,-27.39"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="60.38,-24.87 54.84,-31.29 63.17,-29.73 60.38,-24.87"/>
+<text xml:space="preserve" text-anchor="middle" x="137.1" y="-33.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> abandon or lock expires:</text>
+<text xml:space="preserve" text-anchor="middle" x="137.1" y="-21.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> delivery count + 1</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M607.05,-98.54C607.05,-98.54 565.95,-98.54 565.95,-98.54 559.95,-98.54 553.95,-92.54 553.95,-86.54 553.95,-86.54 553.95,-74.54 553.95,-74.54 553.95,-68.54 559.95,-62.54 565.95,-62.54 565.95,-62.54 607.05,-62.54 607.05,-62.54 613.05,-62.54 619.05,-68.54 619.05,-74.54 619.05,-74.54 619.05,-86.54 619.05,-86.54 619.05,-92.54 613.05,-98.54 607.05,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="586.5" y="-74.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">deleted</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M325.55,-54.9C387.67,-61.03 487.95,-70.92 544.07,-76.45"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="543.61,-79.22 551.84,-77.22 544.16,-73.65 543.61,-79.22"/>
+<text xml:space="preserve" text-anchor="middle" x="408.82" y="-69.53" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> complete</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M668.55,-37.08C668.55,-37.08 504.45,-37.08 504.45,-37.08 498.45,-37.08 492.45,-31.08 492.45,-25.08 492.45,-25.08 492.45,-12 492.45,-12 492.45,-6 498.45,0 504.45,0 504.45,0 668.55,0 668.55,0 674.55,0 680.55,-6 680.55,-12 680.55,-12 680.55,-25.08 680.55,-25.08 680.55,-31.08 674.55,-37.08 668.55,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="586.5" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">dead&#45;letter sub&#45;queue</text>
+<text xml:space="preserve" text-anchor="middle" x="586.5" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">MaxDeliveryCountExceeded</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M325.79,-41.44C331.66,-40.67 337.55,-39.93 343.2,-39.29 388.83,-34.09 439.42,-29.57 482.53,-26.08"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="482.63,-28.88 490.38,-25.45 482.18,-23.3 482.63,-28.88"/>
+<text xml:space="preserve" text-anchor="middle" x="408.82" y="-40.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> past MaxDeliveryCount (3)</text>
+</g>
+</g>
+</svg>

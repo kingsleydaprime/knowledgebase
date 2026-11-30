@@ -134,6 +134,13 @@ Monitoring is taught in [[architecture/02-building-blocks/index|Architecture: bu
 
 - [[backend/10-messaging-and-async/01-queues-and-workers-1/index|01 — Queues and Workers 1: A Job Table and Workers That Share It]]: Moving slow work out of the request into jobs, and several workers sharing them without doing any twice.
 - [[backend/10-messaging-and-async/02-queues-and-workers-2/index|02 — Queues and Workers 2: Crashes, Retries and Shutting Down]]: Leases for crashed workers, retries that wait longer each time, and stopping cleanly.
+- [[backend/10-messaging-and-async/03-rabbitmq-1/index|03 — RabbitMQ 1: Exchanges, Queues and Acknowledgements]]: How a broker routes messages to queues, and why the ack comes after the work.
+- [[backend/10-messaging-and-async/04-rabbitmq-2/index|04 — RabbitMQ 2: Surviving a Restart, Confirms and Topics]]: Keeping messages through a restart, knowing a publish arrived, and routing by topic.
+- [[backend/10-messaging-and-async/05-kafka-1/index|05 — Kafka 1: A Log Split Into Partitions]]: A topic as a log in partitions, and keys that keep one customer's events in order.
+- [[backend/10-messaging-and-async/06-kafka-2/index|06 — Kafka 2: Consumer Groups, Commits and Replay]]: Sharing partitions in a group, what committing before or after costs, and replaying old events.
+- [[backend/10-messaging-and-async/07-azure-service-bus/index|07 — Azure Service Bus: A Managed Broker With Sessions and Schedules]]: Azure's managed broker: locks, sessions, filtered subscriptions and duplicate detection.
+- [[backend/10-messaging-and-async/08-dead-letter-queues-1/index|08 — Dead-Letter Queues 1: Poison Messages in RabbitMQ]]: Stopping one bad message from blocking a queue, and keeping it with its reason.
+- [[backend/10-messaging-and-async/09-dead-letter-queues-2/index|09 — Dead-Letter Queues 2: Dead-Letter Topics, Inspecting and Redriving]]: Dead letters in Kafka, finding the cause, and sending them back after the fix.
 
 ### 15. Testing and Hardening
 

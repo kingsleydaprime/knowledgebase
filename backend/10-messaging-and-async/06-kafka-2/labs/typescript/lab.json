@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/10-messaging-and-async/06-kafka-2/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-kafka.sh", "node", "--test", "groups.test.ts"]],
+  "embedded": ["groups.ts"]
+}

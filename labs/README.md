@@ -42,6 +42,20 @@ A lab **fails** if any of its commands exits non-zero, **or** if a file it lists
 3. In the lesson, next to the "Run it" step, add: **Lab:** these files are in `labs/<language>/` beside this lesson. From the vault root, `python3 labs/run.py <lesson>/<language>` runs them and checks this page still shows the same code.
 4. Run `python3 labs/run.py <name>`.
 
+## Labs not run yet
+
+Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by default: the learner does the thing|course standard §8, item 5]]). Each lab below was written but hasn't been run, and its lesson has a "**Not run yet**" line under "About this lesson". To clear one: run it, fix whatever the run shows to be wrong in the lab, the lesson and its pictures, put the real outputs in, then delete the lesson's "Not run yet" line and its row here.
+
+| Lesson | Command, from the vault root | Needs |
+|---|---|---|
+| [[backend/10-messaging-and-async/03-rabbitmq-1/index\|RabbitMQ 1]] | `python3 labs/run.py rabbitmq-1/typescript` | RabbitMQ 4 in podman (`rabbitmq:4-alpine`, pulled) |
+| [[backend/10-messaging-and-async/04-rabbitmq-2/index\|RabbitMQ 2]] | `python3 labs/run.py rabbitmq-2/typescript` | RabbitMQ 4 in podman (pulled); restarts the container |
+| [[backend/10-messaging-and-async/05-kafka-1/index\|Kafka 1]] | `python3 labs/run.py kafka-1/typescript` | Kafka in podman (`apache/kafka-native:4.1.1`, pulled) |
+| [[backend/10-messaging-and-async/06-kafka-2/index\|Kafka 2]] | `python3 labs/run.py kafka-2/typescript` | Kafka in podman (pulled); about 30 s for the dead-member step |
+| [[backend/10-messaging-and-async/07-azure-service-bus/index\|Azure Service Bus]] | `python3 labs/run.py azure-service-bus/typescript` | the Service Bus emulator and SQL Server (about 2 GB of RAM, not pulled: ask first) |
+| [[backend/10-messaging-and-async/08-dead-letter-queues-1/index\|Dead-Letter Queues 1]] | `python3 labs/run.py dead-letter-queues-1/typescript` | RabbitMQ 4 in podman (pulled) |
+| [[backend/10-messaging-and-async/09-dead-letter-queues-2/index\|Dead-Letter Queues 2]] | `python3 labs/run.py dead-letter-queues-2/typescript` | Kafka in podman (pulled) |
+
 ## Live runs still to do
 
 Some labs have a `live.ts` that calls a local model through Ollama. The runner never calls them; their measured output goes into the lesson by hand. These lessons still say "not measured yet" — run each one when the laptop is otherwise idle (check `uptime` and `free -h` first; a busy browser and swap turned a 12-second call into 230 seconds), write your prediction down, then put the real output in the lesson.

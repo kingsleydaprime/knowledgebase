@@ -1,0 +1,8 @@
+{
+  "name": "backend-10-03-rabbitmq-1-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "amqplib": "2.4.3"
+  }
+}

@@ -1,0 +1,70 @@
+<svg role="img" width="744pt" height="154pt"
+ viewBox="0.00 0.00 744.00 154.00" xmlns="http://www.w3.org/2000/svg">
+<title>Publishers send to an exchange; bindings copy messages into queues; consumers ack</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 136)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-136 726.4,-136 726.4,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M98.85,-76.54C98.85,-76.54 12,-76.54 12,-76.54 6,-76.54 0,-70.54 0,-64.54 0,-64.54 0,-51.46 0,-51.46 0,-45.46 6,-39.46 12,-39.46 12,-39.46 98.85,-39.46 98.85,-39.46 104.85,-39.46 110.85,-45.46 110.85,-51.46 110.85,-51.46 110.85,-64.54 110.85,-64.54 110.85,-70.54 104.85,-76.54 98.85,-76.54"/>
+<text xml:space="preserve" text-anchor="middle" x="55.42" y="-59.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">publisher</text>
+<text xml:space="preserve" text-anchor="middle" x="55.42" y="-45.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(POST /orders)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M303.23,-66.24C303.23,-66.24 288.59,-80.04 288.59,-80.04 284.23,-84.16 273.86,-88.28 267.86,-88.28 267.86,-88.28 227.69,-88.28 227.69,-88.28 221.69,-88.28 211.32,-84.16 206.96,-80.04 206.96,-80.04 192.33,-66.24 192.33,-66.24 187.96,-62.12 187.96,-53.88 192.33,-49.76 192.33,-49.76 206.96,-35.96 206.96,-35.96 211.32,-31.84 221.69,-27.72 227.69,-27.72 227.69,-27.72 267.86,-27.72 267.86,-27.72 273.86,-27.72 284.23,-31.84 288.59,-35.96 288.59,-35.96 303.23,-49.76 303.23,-49.76 307.59,-53.88 307.59,-62.12 303.23,-66.24"/>
+<text xml:space="preserve" text-anchor="middle" x="247.78" y="-59.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">exchange</text>
+<text xml:space="preserve" text-anchor="middle" x="247.78" y="-45.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M111.48,-58C130.81,-58 152.84,-58 173.43,-58"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="173.26,-60.8 181.26,-58 173.26,-55.2 173.26,-60.8"/>
+<text xml:space="preserve" text-anchor="middle" x="147.23" y="-58.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> publish</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M481.68,-108.73C481.68,-110.53 462.21,-112 438.25,-112 414.29,-112 394.83,-110.53 394.83,-108.73 394.83,-108.73 394.83,-79.27 394.83,-79.27 394.83,-77.47 414.29,-76 438.25,-76 462.21,-76 481.68,-77.47 481.68,-79.27 481.68,-79.27 481.68,-108.73 481.68,-108.73"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M481.68,-108.73C481.68,-106.92 462.21,-105.45 438.25,-105.45 414.29,-105.45 394.83,-106.92 394.83,-108.73"/>
+<text xml:space="preserve" text-anchor="middle" x="438.25" y="-88.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">queue sms</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M302.03,-68.17C328.01,-73.13 359.16,-79.08 385.01,-84.02"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="384.4,-86.76 392.78,-85.51 385.45,-81.25 384.4,-86.76"/>
+<text xml:space="preserve" text-anchor="middle" x="348.7" y="-81.08" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> binding</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M491.05,-42.73C491.05,-44.53 467.39,-46 438.25,-46 409.12,-46 385.45,-44.53 385.45,-42.73 385.45,-42.73 385.45,-13.27 385.45,-13.27 385.45,-11.47 409.12,-10 438.25,-10 467.39,-10 491.05,-11.47 491.05,-13.27 491.05,-13.27 491.05,-42.73 491.05,-42.73"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M491.05,-42.73C491.05,-40.92 467.39,-39.45 438.25,-39.45 409.12,-39.45 385.45,-40.92 385.45,-42.73"/>
+<text xml:space="preserve" text-anchor="middle" x="438.25" y="-22.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">queue kitchen</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M301.08,-46.97C310.66,-45.11 320.59,-43.28 329.95,-41.75 344.76,-39.32 360.78,-37.07 375.82,-35.12"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="375.94,-37.93 383.53,-34.14 375.24,-32.37 375.94,-37.93"/>
+<text xml:space="preserve" text-anchor="middle" x="348.7" y="-42.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> binding</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M689.28,-118C689.28,-118 600.93,-118 600.93,-118 594.93,-118 588.93,-112 588.93,-106 588.93,-106 588.93,-94 588.93,-94 588.93,-88 594.93,-82 600.93,-82 600.93,-82 689.28,-82 689.28,-82 695.28,-82 701.28,-88 701.28,-94 701.28,-94 701.28,-106 701.28,-106 701.28,-112 695.28,-118 689.28,-118"/>
+<text xml:space="preserve" text-anchor="middle" x="645.1" y="-94.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SMS consumer</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M482.2,-95.26C510.28,-96.08 547.49,-97.17 579.16,-98.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="578.77,-100.89 586.85,-98.32 578.94,-95.29 578.77,-100.89"/>
+<text xml:space="preserve" text-anchor="middle" x="536.43" y="-98.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> push</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M696.4,-36C696.4,-36 593.8,-36 593.8,-36 587.8,-36 581.8,-30 581.8,-24 581.8,-24 581.8,-12 581.8,-12 581.8,-6 587.8,0 593.8,0 593.8,0 696.4,0 696.4,0 702.4,0 708.4,-6 708.4,-12 708.4,-12 708.4,-24 708.4,-24 708.4,-30 702.4,-36 696.4,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="645.1" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchen consumer</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M491.48,-25.45C515.97,-24.25 545.55,-22.81 572.13,-21.51"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="572.02,-24.32 579.88,-21.14 571.75,-18.73 572.02,-24.32"/>
+<text xml:space="preserve" text-anchor="middle" x="536.43" y="-25.28" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> push</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M588.31,-83.26C580.16,-81.39 571.81,-79.79 563.8,-78.75 539.67,-75.61 533.25,-76.14 509.05,-78.75 503.31,-79.37 497.34,-80.27 491.42,-81.33"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="491.02,-78.55 483.69,-82.81 492.08,-84.05 491.02,-78.55"/>
+<text xml:space="preserve" text-anchor="middle" x="536.43" y="-79.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> ack: delete</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M581.36,-5.12C558.52,-2.2 532.54,-0.94 509.05,-4.75 504.09,-5.56 499,-6.66 493.94,-7.96"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="493.32,-5.23 486.37,-10.07 494.82,-10.62 493.32,-5.23"/>
+<text xml:space="preserve" text-anchor="middle" x="536.43" y="-5.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> ack: delete</text>
+</g>
+</g>
+</svg>

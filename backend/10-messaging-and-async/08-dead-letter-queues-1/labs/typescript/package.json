@@ -1,0 +1,8 @@
+{
+  "name": "backend-10-08-dead-letter-queues-1-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "amqplib": "2.4.3"
+  }
+}
