@@ -30,58 +30,60 @@ Read the sections in order. Section 01 sets up the words every later lesson uses
 1. [[artificial-intelligence/01-foundations/01-what-ai-is|01 — What Artificial Intelligence Is]]: the definition, the two words in the name, symbolic versus learned AI, and the areas of the field.
 2. [[artificial-intelligence/01-foundations/02-ways-of-knowing|02 — Ways of Knowing: Recall, Calculation and Reasoning]]: the three ways people know things, which one needs intelligence, and data, information and knowledge.
 3. [[artificial-intelligence/01-foundations/03-the-four-approaches-to-ai|03 — The Four Approaches to AI]]: thinking or acting, like a human or rationally; the Turing test; and why we build rational agents.
-4. [[artificial-intelligence/01-foundations/04-foundations-and-history-of-ai|04 — Foundations and History of AI]]: the six fields AI borrows from, its history from 1956, its booms and crashes, and its pros and cons.
-5. [[artificial-intelligence/01-foundations/05-agents-and-environments|05 — Agents and Environments]]: sensors, actuators and the agent loop; describing a task; the kinds of world an agent can live in.
-6. [[artificial-intelligence/01-foundations/06-problem-solving-in-ai|06 — Problem Solving in AI]]: the five steps, and the five parts every problem needs, on a Lagos-to-Abuja road map.
-7. [[artificial-intelligence/01-foundations/07-types-of-problems-and-techniques|07 — Types of Problems and Techniques]]: problems you can ignore, undo or never undo, and the families of technique that solve them.
-8. [[artificial-intelligence/01-foundations/08-combinatorial-explosion|08 — Combinatorial Explosion]]: why the possibilities multiply out of reach, with the game of ayo as the example.
+4. [[artificial-intelligence/01-foundations/04-foundations-of-ai|04 — Foundations of AI]]: the six fields AI borrows from, the thinkers before computers, and AI's pros and cons.
+5. [[artificial-intelligence/01-foundations/05-history-of-ai-1|05 — History of AI 1: From Turing to the First AI Winter]]: Turing's machine and his question "can machines think?", Dartmouth naming the field in 1956, the first search programs, and the crash of the 1970s.
+6. [[artificial-intelligence/01-foundations/06-history-of-ai-2|06 — History of AI 2: From Expert Systems to Deep Learning]]: expert systems and the second winter, neural nets returning, Deep Blue winning by search, deep learning, and why each new kind of AI replaced the last.
+7. [[artificial-intelligence/01-foundations/07-agents-and-environments|07 — Agents and Environments]]: sensors, actuators and the agent loop; describing a task; the kinds of world an agent can live in.
+8. [[artificial-intelligence/01-foundations/08-problem-solving-in-ai|08 — Problem Solving in AI]]: the five steps, and the five parts every problem needs, on a Lagos-to-Abuja road map.
+9. [[artificial-intelligence/01-foundations/09-types-of-problems-and-techniques|09 — Types of Problems and Techniques]]: problems you can ignore, undo or never undo, and the families of technique that solve them.
+10. [[artificial-intelligence/01-foundations/10-combinatorial-explosion|10 — Combinatorial Explosion]]: why the possibilities multiply out of reach, with the game of ayo as the example.
 - [[artificial-intelligence/checkpoint-1|Checkpoint 1: Foundations]]: a 1-hour test on everything in section 01.
 
 ### 02. Uninformed search
 
-9. [[artificial-intelligence/02-uninformed-search/01-what-search-is|01 — What Search Is]]: search trees, the frontier, and searching forward from the data or backward from the goal.
-10. [[artificial-intelligence/02-uninformed-search/02-measuring-a-search-method|02 — Measuring a Search Method]]: the four questions for judging any search, and why the tree grows so fast.
-11. [[artificial-intelligence/02-uninformed-search/03-breadth-first-search|03 — Breadth-First Search]]: level by level with a queue; finds the fewest steps but uses a lot of memory.
-12. [[artificial-intelligence/02-uninformed-search/04-depth-first-search|04 — Depth-First Search]]: one path as deep as it goes, then back up; tiny memory, no guarantees.
-13. [[artificial-intelligence/02-uninformed-search/05-depth-limited-search|05 — Depth-Limited Search]]: depth-first with a maximum depth, and its two ways of failing.
-14. [[artificial-intelligence/02-uninformed-search/06-iterative-deepening-search|06 — Iterative Deepening Search]]: deeper and deeper limits; the best of breadth-first and depth-first.
-15. [[artificial-intelligence/02-uninformed-search/07-uniform-cost-search-1|07 — Uniform-Cost Search 1: The Cheapest Path First]]: always extend the cheapest path, traced on the graph from the class notes.
-16. [[artificial-intelligence/02-uninformed-search/08-uniform-cost-search-2|08 — Uniform-Cost Search 2: The Road Trip and When to Stop]]: the 790 km route, and why the goal test waits.
-17. [[artificial-intelligence/02-uninformed-search/09-bidirectional-search|09 — Bidirectional Search]]: search from both ends and meet in the middle.
-18. [[artificial-intelligence/02-uninformed-search/10-comparing-uninformed-search|10 — Comparing Uninformed Search Methods]]: all six side by side, and how to choose.
-19. [[artificial-intelligence/02-uninformed-search/11-river-crossing-puzzles|11 — River-Crossing Puzzles: Formulating and Solving with Search]]: the goat, yam and lion, and the missionaries and cannibals, solved with breadth-first search.
-20. [[artificial-intelligence/02-uninformed-search/12-water-jugs-and-tower-of-hanoi|12 — Puzzles as Search: Water Jugs and the Tower of Hanoi]]: measuring water with unmarked jugs, and moving a tower of discs; when there is no answer, and why Hanoi takes 2ⁿ − 1 moves.
+11. [[artificial-intelligence/02-uninformed-search/01-what-search-is|01 — What Search Is]]: search trees, the frontier, and searching forward from the data or backward from the goal.
+12. [[artificial-intelligence/02-uninformed-search/02-measuring-a-search-method|02 — Measuring a Search Method]]: the four questions for judging any search, and why the tree grows so fast.
+13. [[artificial-intelligence/02-uninformed-search/03-breadth-first-search|03 — Breadth-First Search]]: level by level with a queue; finds the fewest steps but uses a lot of memory.
+14. [[artificial-intelligence/02-uninformed-search/04-depth-first-search|04 — Depth-First Search]]: one path as deep as it goes, then back up; tiny memory, no guarantees.
+15. [[artificial-intelligence/02-uninformed-search/05-depth-limited-search|05 — Depth-Limited Search]]: depth-first with a maximum depth, and its two ways of failing.
+16. [[artificial-intelligence/02-uninformed-search/06-iterative-deepening-search|06 — Iterative Deepening Search]]: deeper and deeper limits; the best of breadth-first and depth-first.
+17. [[artificial-intelligence/02-uninformed-search/07-uniform-cost-search-1|07 — Uniform-Cost Search 1: The Cheapest Path First]]: always extend the cheapest path, traced on the graph from the class notes.
+18. [[artificial-intelligence/02-uninformed-search/08-uniform-cost-search-2|08 — Uniform-Cost Search 2: The Road Trip and When to Stop]]: the 790 km route, and why the goal test waits.
+19. [[artificial-intelligence/02-uninformed-search/09-bidirectional-search|09 — Bidirectional Search]]: search from both ends and meet in the middle.
+20. [[artificial-intelligence/02-uninformed-search/10-comparing-uninformed-search|10 — Comparing Uninformed Search Methods]]: all six side by side, and how to choose.
+21. [[artificial-intelligence/02-uninformed-search/11-river-crossing-puzzles|11 — River-Crossing Puzzles: Formulating and Solving with Search]]: the goat, yam and lion, and the missionaries and cannibals, solved with breadth-first search.
+22. [[artificial-intelligence/02-uninformed-search/12-water-jugs-and-tower-of-hanoi|12 — Puzzles as Search: Water Jugs and the Tower of Hanoi]]: measuring water with unmarked jugs, and moving a tower of discs; when there is no answer, and why Hanoi takes 2ⁿ − 1 moves.
 - [[artificial-intelligence/checkpoint-2|Checkpoint 2: Uninformed Search]]: a 1-hour test on everything in sections 01 and 02.
 
 ### 03. Heuristic search
 
-21. [[artificial-intelligence/03-heuristic-search/01-heuristics-and-heuristic-search|01 — Heuristics and Heuristic Search]]: what a heuristic is, straight-line distance, and trading guarantees for speed.
-22. [[artificial-intelligence/03-heuristic-search/02-generate-and-test|02 — Generate and Test]]: guess, check, guess again, and why a smart generator matters.
-23. [[artificial-intelligence/03-heuristic-search/03-greedy-best-first-search|03 — Greedy Best-First Search]]: always head for whatever looks closest; fast but not optimal.
-24. [[artificial-intelligence/03-heuristic-search/04-a-star-search-1|04 — A\* Search 1: Cost So Far Plus Estimate to Go]]: the method that adds both, traced on the course slides' graph.
-25. [[artificial-intelligence/03-heuristic-search/05-a-star-search-2|05 — A\* Search 2: The Road Trip and When A\* Is Optimal]]: the 790 km route, and the rule that makes A\* trustworthy.
-26. [[artificial-intelligence/03-heuristic-search/06-heuristics-for-the-8-puzzle|06 — Heuristics for the 8-Puzzle]]: inventing good estimates for a puzzle, and how much a better one saves.
-27. [[artificial-intelligence/03-heuristic-search/07-hill-climbing-1|07 — Hill Climbing 1: Climbing to the Nearest Peak]]: always step uphill, and the three places it gets stuck.
-28. [[artificial-intelligence/03-heuristic-search/08-hill-climbing-2|08 — Hill Climbing 2: Shoulders and the Three Types]]: the other regions of the landscape, and simple, steepest-ascent and stochastic hill climbing.
-29. [[artificial-intelligence/03-heuristic-search/09-beam-search|09 — Beam Search]]: keep only the few most promising states at each level.
-30. [[artificial-intelligence/03-heuristic-search/10-simulated-annealing|10 — Simulated Annealing]]: sometimes step downhill on purpose, less and less as things cool.
-31. [[artificial-intelligence/03-heuristic-search/11-genetic-algorithms|11 — Genetic Algorithms]]: evolve a population of solutions, and how to choose among this section's methods.
+23. [[artificial-intelligence/03-heuristic-search/01-heuristics-and-heuristic-search|01 — Heuristics and Heuristic Search]]: what a heuristic is, straight-line distance, and trading guarantees for speed.
+24. [[artificial-intelligence/03-heuristic-search/02-generate-and-test|02 — Generate and Test]]: guess, check, guess again, and why a smart generator matters.
+25. [[artificial-intelligence/03-heuristic-search/03-greedy-best-first-search|03 — Greedy Best-First Search]]: always head for whatever looks closest; fast but not optimal.
+26. [[artificial-intelligence/03-heuristic-search/04-a-star-search-1|04 — A\* Search 1: Cost So Far Plus Estimate to Go]]: the method that adds both, traced on the course slides' graph.
+27. [[artificial-intelligence/03-heuristic-search/05-a-star-search-2|05 — A\* Search 2: The Road Trip and When A\* Is Optimal]]: the 790 km route, and the rule that makes A\* trustworthy.
+28. [[artificial-intelligence/03-heuristic-search/06-heuristics-for-the-8-puzzle|06 — Heuristics for the 8-Puzzle]]: inventing good estimates for a puzzle, and how much a better one saves.
+29. [[artificial-intelligence/03-heuristic-search/07-hill-climbing-1|07 — Hill Climbing 1: Climbing to the Nearest Peak]]: always step uphill, and the three places it gets stuck.
+30. [[artificial-intelligence/03-heuristic-search/08-hill-climbing-2|08 — Hill Climbing 2: Shoulders and the Three Types]]: the other regions of the landscape, and simple, steepest-ascent and stochastic hill climbing.
+31. [[artificial-intelligence/03-heuristic-search/09-beam-search|09 — Beam Search]]: keep only the few most promising states at each level.
+32. [[artificial-intelligence/03-heuristic-search/10-simulated-annealing|10 — Simulated Annealing]]: sometimes step downhill on purpose, less and less as things cool.
+33. [[artificial-intelligence/03-heuristic-search/11-genetic-algorithms|11 — Genetic Algorithms]]: evolve a population of solutions, and how to choose among this section's methods.
 - [[artificial-intelligence/checkpoint-3|Checkpoint 3: Heuristic Search]]: a 1-hour test on everything in sections 01 to 03.
 
 ### 04. Adversarial search
 
-32. [[artificial-intelligence/04-adversarial-search/01-games-as-search|01 — Games as Search]]: what changes when someone is playing against you, and how big game trees get.
-33. [[artificial-intelligence/04-adversarial-search/02-minimax-1|02 — Minimax 1: Choosing the Best Move]]: pick the move whose worst case is best, worked on the class-notes tree.
-34. [[artificial-intelligence/04-adversarial-search/03-minimax-2|03 — Minimax 2: Cost, Cut-offs and Evaluation Functions]]: solving tic-tac-toe, and estimating positions when the tree is too big.
-35. [[artificial-intelligence/04-adversarial-search/04-alpha-beta-pruning-1|04 — Alpha-Beta Pruning 1: Skipping What Can't Matter]]: alpha, beta and the pruning rule, traced step by step.
-36. [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-2|05 — Alpha-Beta Pruning 2: Move Ordering and How Much It Saves]]: why the order of moves decides the saving, and searching twice as deep.
-37. [[artificial-intelligence/04-adversarial-search/06-nim|06 — Nim: Solving a Whole Game with Minimax]]: a small game solved to the end, and who wins with perfect play.
+34. [[artificial-intelligence/04-adversarial-search/01-games-as-search|01 — Games as Search]]: what changes when someone is playing against you, and how big game trees get.
+35. [[artificial-intelligence/04-adversarial-search/02-minimax-1|02 — Minimax 1: Choosing the Best Move]]: pick the move whose worst case is best, worked on the class-notes tree.
+36. [[artificial-intelligence/04-adversarial-search/03-nim|03 — Nim: Solving a Whole Game with Minimax]]: a small game solved to the end, and who wins with perfect play.
+37. [[artificial-intelligence/04-adversarial-search/04-minimax-2|04 — Minimax 2: Cost, Cut-offs and Evaluation Functions]]: solving tic-tac-toe, and estimating positions when the tree is too big.
+38. [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-1|05 — Alpha-Beta Pruning 1: Skipping What Can't Matter]]: alpha, beta and the pruning rule, traced step by step.
+39. [[artificial-intelligence/04-adversarial-search/06-alpha-beta-pruning-2|06 — Alpha-Beta Pruning 2: Move Ordering and How Much It Saves]]: why the order of moves decides the saving, and searching twice as deep.
 
 ### 05. Constraint satisfaction
 
-38. [[artificial-intelligence/05-constraint-satisfaction/01-constraint-satisfaction-problems|01 — Constraint Satisfaction Problems]]: variables, domains and constraints; backtracking, and crossing values off ahead of time.
-39. [[artificial-intelligence/05-constraint-satisfaction/02-cryptarithmetic-1|02 — Cryptarithmetic 1: The Rules and a Worked Sum]]: sums in letters, solved column by column.
-40. [[artificial-intelligence/05-constraint-satisfaction/03-cryptarithmetic-2|03 — Cryptarithmetic 2: The Exam Puzzles and the Search Tree]]: the two puzzles the past papers set, and how to draw the search tree.
+40. [[artificial-intelligence/05-constraint-satisfaction/01-constraint-satisfaction-problems|01 — Constraint Satisfaction Problems]]: variables, domains and constraints; backtracking, and crossing values off ahead of time.
+41. [[artificial-intelligence/05-constraint-satisfaction/02-cryptarithmetic-1|02 — Cryptarithmetic 1: The Rules and a Worked Sum]]: sums in letters, solved column by column.
+42. [[artificial-intelligence/05-constraint-satisfaction/03-cryptarithmetic-2|03 — Cryptarithmetic 2: The Exam Puzzles and the Search Tree]]: the two puzzles the past papers set, and how to draw the search tree.
 
 ### Coming later
 
@@ -107,7 +109,7 @@ The University of Lagos SSG 518 course (Artificial Intelligence II) is spread ac
 3. **Week 3, information theory**: the [[information-theory/index|Information Theory]] subject, especially [[information-theory/02-entropy-joint-conditional-and-mutual|Entropy, Joint, Conditional and Mutual Information]].
 4. **Week 4, rational decision making**: [[machine-learning/11-other-architectures/06-rational-decision-making-1|Rational Decision Making 1]] and [[machine-learning/11-other-architectures/07-rational-decision-making-2|Rational Decision Making 2]].
 5. **Weeks 5–6, pattern recognition**: [[machine-learning/06-classical-ml/21-pattern-recognition-1|Pattern Recognition 1]] and [[machine-learning/06-classical-ml/22-pattern-recognition-2|Pattern Recognition 2]]. **Weeks 8–9, parametric and non-parametric classifiers**: [[machine-learning/06-classical-ml/23-parametric-and-non-parametric-classifiers-1|Parametric and Non-Parametric Classifiers 1]] and [[machine-learning/06-classical-ml/24-parametric-and-non-parametric-classifiers-2|Parametric and Non-Parametric Classifiers 2]]. All four are in the Machine Learning subject, after its other classifier lessons.
-6. **Week 10, problem solving**: [[artificial-intelligence/01-foundations/06-problem-solving-in-ai|Problem Solving in AI]] and [[artificial-intelligence/01-foundations/07-types-of-problems-and-techniques|Types of Problems and Techniques]]. They come first here, because search depends on them.
+6. **Week 10, problem solving**: [[artificial-intelligence/01-foundations/08-problem-solving-in-ai|Problem Solving in AI]] and [[artificial-intelligence/01-foundations/09-types-of-problems-and-techniques|Types of Problems and Techniques]]. They come first here, because search depends on them.
 7. **Weeks 11–13, minimax, alpha-beta and heuristic approaches to state space search**: [[artificial-intelligence/03-heuristic-search/index|Heuristic Search]] for the heuristic approaches, and [[artificial-intelligence/04-adversarial-search/index|Adversarial Search]] for minimax and alpha-beta.
 
 ## Related
@@ -130,10 +132,10 @@ The University of Lagos SSG 518 course (Artificial Intelligence II) is spread ac
 **Judgement calls worth knowing:**
 
 1. The class notes' "translation model" is taught as the standard **transition model**.
-2. The class notes list game playing as a recoverable problem; lesson 01-07 classifies chess as irrecoverable, the standard view, and explains why.
+2. The class notes list game playing as a recoverable problem; lesson 01-09 classifies chess as irrecoverable, the standard view, and explains why.
 3. The A\* example graph is read from the edge labels on the *Introduction to Search* slide; taking B–C as the cost-1 edge reproduces every number in the slide's comparison table.
 4. The class notes' minimax step 4 names the minimising player at the root; lesson 04-02 corrects this to the maximising player, as in the notes' own example.
 5. The straight-line distances to Abuja are rounded and chosen to be admissible and consistent on the lesson map; the script checks both.
-6. Two dates from the Module 1 slides are corrected in lesson 01-04: *Perceptrons* is from 1969, and the 1966 US funding cut followed the ALPAC report.
+6. Two dates from the Module 1 slides are corrected in lesson 01-05 (History of AI 1): *Perceptrons* is from 1969, and the 1966 US funding cut followed the ALPAC report.
 
 **Status:** sections 01–04 (31 lessons) written 2026-11-25, covering all of SSG 518's AI topics; the 2025/26 SSG 518 paper as Mock Exam 1 and the AI question bank, starting with the SSG 503 questions from six older papers, added 2026-11-26 and checked by `scripts/diagrams/ai_question_bank.py`. The wider classical-AI sections, using the SSG 503 notes, come later.

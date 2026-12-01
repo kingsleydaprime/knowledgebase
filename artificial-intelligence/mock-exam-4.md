@@ -287,7 +287,7 @@ You have a 5-litre jug and a 3-litre jug, a tap, and no markings. You can fill a
 
 The last pour only fits 1 litre, because the 3-litre jug already holds 2, so 4 are left.
 
-**Revise:** [[artificial-intelligence/02-uninformed-search/12-water-jugs-and-tower-of-hanoi|Water Jugs and the Tower of Hanoi]], [[artificial-intelligence/01-foundations/06-problem-solving-in-ai|Problem Solving in AI]].
+**Revise:** [[artificial-intelligence/02-uninformed-search/12-water-jugs-and-tower-of-hanoi|Water Jugs and the Tower of Hanoi]], [[artificial-intelligence/01-foundations/08-problem-solving-in-ai|Problem Solving in AI]].
 
 </details>
 
@@ -449,7 +449,7 @@ Describe MAX's winning strategy, and explain why minimax can solve Nim completel
 
 **Why chess can't (2 marks):** chess has a branching factor around 35 and games of about 80 moves each, roughly $35^{80}$ positions, far beyond any computer. So programs search to a fixed depth, estimate the positions there with an evaluation function, and back those estimates up; the result is a good move, not a proven one, and it suffers from the horizon effect.
 
-**Revise:** [[artificial-intelligence/04-adversarial-search/06-nim|Nim]], [[artificial-intelligence/04-adversarial-search/03-minimax-2|Minimax 2]].
+**Revise:** [[artificial-intelligence/04-adversarial-search/03-nim|Nim]], [[artificial-intelligence/04-adversarial-search/04-minimax-2|Minimax 2]].
 
 </details>
 

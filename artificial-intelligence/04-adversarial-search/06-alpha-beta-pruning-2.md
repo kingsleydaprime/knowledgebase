@@ -9,7 +9,7 @@ How much alpha-beta prunes depends on the order in which moves are examined: wit
 ## Before you start
 <!-- bite: e92e4daf-2ce1-4816-b8b8-a8a223ad8966 -->
 
-Read [[artificial-intelligence/04-adversarial-search/04-alpha-beta-pruning-1|Alpha-Beta Pruning 1]] first. You need alpha, beta and the pruning rule.
+Read [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-1|Alpha-Beta Pruning 1]] first. You need alpha, beta and the pruning rule.
 
 After this lesson you will be able to:
 
@@ -96,7 +96,7 @@ Twice the depth is a huge difference in playing strength. With random ordering, 
 ## Alpha-beta as a recursive function
 <!-- bite: e70541f9-cb52-4dad-ba08-05c5da48fb36 -->
 
-Here's alpha-beta as pseudocode. Compare it with minimax in [[artificial-intelligence/04-adversarial-search/03-minimax-2|Minimax 2]]: it's the same recursion, plus the two bounds and the prune.
+Here's alpha-beta as pseudocode. Compare it with minimax in [[artificial-intelligence/04-adversarial-search/04-minimax-2|Minimax 2]]: it's the same recursion, plus the two bounds and the prune.
 
 ```
 function alphabeta(state, alpha, beta, player):
@@ -212,7 +212,7 @@ You're done when you can trace alpha-beta on a tree with three moves per node, s
 
 Recap: on the 3-by-3 tree, alpha-beta examines 7 of 9 leaves in the natural order and 5 of 9 with the third node's best reply first, returning 3 both times. Move ordering never changes the answer but decides the saving. With perfect ordering alpha-beta costs about $O(b^{m/2})$, letting it search twice as deep as minimax. Minimax, alpha-beta and heuristic evaluation together are how real game programs play.
 
-Next, [[artificial-intelligence/04-adversarial-search/06-nim|Nim]] solves a whole game from start to finish with minimax, a question straight from the past papers.
+That's the end of section 04. The [[artificial-intelligence/index|Artificial Intelligence]] subject continues with constraint satisfaction, starting with [[artificial-intelligence/05-constraint-satisfaction/01-constraint-satisfaction-problems|Constraint Satisfaction Problems]].
 
 ## Related
 <!-- bite: 251b40ec-9ab5-4fed-bcf3-edd94db8298e -->
@@ -222,6 +222,6 @@ Next, [[artificial-intelligence/04-adversarial-search/06-nim|Nim]] solves a whol
 ## About this lesson
 <!-- bite: faba7bc1-c54e-431b-be2d-794709f43a7a -->
 
-**Level:** intermediate. Lesson 5 of section 04 (adversarial search), part 2 of 2 on alpha-beta pruning. It covers a trace on a tree with three moves per node, move ordering, best-case complexity, pseudocode, and how minimax, alpha-beta and heuristics work together.
+**Level:** intermediate. Lesson 6 of section 04 (adversarial search), part 2 of 2 on alpha-beta pruning. It covers a trace on a tree with three moves per node, move ordering, best-case complexity, pseudocode, and how minimax, alpha-beta and heuristics work together.
 
 **Source:** University of Lagos SSG 518 class notes, *The Minimax and Alpha-Beta Algorithms and Heuristic Approaches to State Space Search Problem* (10/03/26). The 3-by-3 tree is the standard textbook example (Russell and Norvig). Every value, pruned leaf and leaf count, in both orders, is computed and asserted by `scripts/diagrams/ai_games.py`.

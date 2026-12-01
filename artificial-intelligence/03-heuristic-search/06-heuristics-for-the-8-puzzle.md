@@ -9,7 +9,7 @@ The 8-puzzle has two classic admissible heuristics, and the one closer to the tr
 ## Before you start
 <!-- bite: 1cf58b3f-89bf-4762-8522-6bb8e10e61bd -->
 
-Read [[artificial-intelligence/03-heuristic-search/05-a-star-search-2|A\* Search 2]] first. You need admissibility. The 8-puzzle was introduced in [[artificial-intelligence/01-foundations/06-problem-solving-in-ai|Problem Solving in AI]].
+Read [[artificial-intelligence/03-heuristic-search/05-a-star-search-2|A\* Search 2]] first. You need admissibility. The 8-puzzle was introduced in [[artificial-intelligence/01-foundations/08-problem-solving-in-ai|Problem Solving in AI]].
 
 After this lesson you will be able to:
 
@@ -195,7 +195,7 @@ Next, [[artificial-intelligence/03-heuristic-search/07-hill-climbing-1|Hill Clim
 ## Related
 <!-- bite: 38f4f53b-d948-4a3e-b497-9e04589b7ae4 -->
 
-- [[artificial-intelligence/01-foundations/06-problem-solving-in-ai|Problem Solving in AI]]: the 8-puzzle's formulation.
+- [[artificial-intelligence/01-foundations/08-problem-solving-in-ai|Problem Solving in AI]]: the 8-puzzle's formulation.
 
 ## About this lesson
 <!-- bite: 8d9f79e4-494d-4fe3-8ea8-edfebe2b839f -->

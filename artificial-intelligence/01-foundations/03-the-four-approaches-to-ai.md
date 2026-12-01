@@ -206,12 +206,12 @@ You're done when you can draw the grid from memory, put each of the course's def
 
 Recap: two questions, thinking or acting and human or rational, give four approaches. Acting like humans is the Turing test. Thinking like humans is cognitive modelling. Thinking rationally is logic, the laws of thought. Acting rationally is the rational agent: do what's expected to achieve the goal best, given what you know. This subject builds rational agents.
 
-Next, [[artificial-intelligence/01-foundations/04-foundations-and-history-of-ai|Foundations and History of AI]] shows where all these ideas came from: the older fields AI borrows from, and the booms and crashes it has been through.
+Next, [[artificial-intelligence/01-foundations/04-foundations-of-ai|Foundations of AI]] shows where all these ideas came from: the six older fields AI borrows from, and the thinkers who dreamed of thinking machines before there were computers.
 
 ## Related
 <!-- bite: 48fd05a0-01bc-4589-8651-5700d6b4ab49 -->
 
-- [[artificial-intelligence/01-foundations/05-agents-and-environments|Agents and Environments]]: the rational agent, in detail.
+- [[artificial-intelligence/01-foundations/07-agents-and-environments|Agents and Environments]]: the rational agent, in detail.
 - [[machine-learning/11-other-architectures/06-rational-decision-making-1|Rational Decision Making 1]]: the same idea of "the best choice given the information", applied to decisions with costs and benefits.
 
 ## About this lesson

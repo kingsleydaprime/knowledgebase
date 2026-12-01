@@ -261,7 +261,7 @@ Three discs of different sizes sit on peg A, largest at the bottom. You may move
 6. Medium disc B → C.
 7. Small disc A → C.
 
-**Revise:** [[artificial-intelligence/02-uninformed-search/12-water-jugs-and-tower-of-hanoi|Water Jugs and the Tower of Hanoi]], [[artificial-intelligence/01-foundations/06-problem-solving-in-ai|Problem Solving in AI]], [[artificial-intelligence/02-uninformed-search/11-river-crossing-puzzles|River-Crossing Puzzles]].
+**Revise:** [[artificial-intelligence/02-uninformed-search/12-water-jugs-and-tower-of-hanoi|Water Jugs and the Tower of Hanoi]], [[artificial-intelligence/01-foundations/08-problem-solving-in-ai|Problem Solving in AI]], [[artificial-intelligence/02-uninformed-search/11-river-crossing-puzzles|River-Crossing Puzzles]].
 
 </details>
 
@@ -348,7 +348,7 @@ Explain how alpha-beta pruning decides that a branch can be skipped, and evaluat
 2. **The rule (2 marks):** at any node, once $\alpha \ge \beta$, the remaining children can't affect the result: the player above already has a better option elsewhere and will never let play reach this node. So they're pruned. The answer is always exactly the minimax value.
 3. **Move ordering (2 marks):** if the best moves are examined first, the bounds tighten early and prune the most: with perfect ordering, alpha-beta looks at about $O(b^{m/2})$ nodes instead of $O(b^m)$, which lets a program search twice as deep in the same time. With the worst ordering it prunes nothing and costs the same as minimax. Real programs order moves with cheap heuristics (captures first, the best move from a shallower search first).
 
-**Revise:** [[artificial-intelligence/04-adversarial-search/04-alpha-beta-pruning-1|Alpha-Beta Pruning 1]], [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-2|Alpha-Beta Pruning 2]].
+**Revise:** [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-1|Alpha-Beta Pruning 1]], [[artificial-intelligence/04-adversarial-search/06-alpha-beta-pruning-2|Alpha-Beta Pruning 2]].
 
 </details>
 
@@ -391,7 +391,7 @@ Start with $\alpha = -\infty$, $\beta = +\infty$ at the root.
 - Each prune has its $\alpha \ge \beta$ comparison written beside it.
 - The chosen move (the right branch) is stated.
 
-**Revise:** [[artificial-intelligence/04-adversarial-search/04-alpha-beta-pruning-1|Alpha-Beta Pruning 1]].
+**Revise:** [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-1|Alpha-Beta Pruning 1]].
 
 </details>
 

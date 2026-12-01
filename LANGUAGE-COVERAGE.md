@@ -79,7 +79,7 @@ By area: backend 260 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | other | [[artificial-intelligence/02-uninformed-search/06-iterative-deepening-search\|artificial-intelligence/02-uninformed-search/06-iterative-deepening-search]] | Python | — |
 | other | [[artificial-intelligence/02-uninformed-search/08-uniform-cost-search-2\|artificial-intelligence/02-uninformed-search/08-uniform-cost-search-2]] | Python | — |
 | other | [[artificial-intelligence/03-heuristic-search/05-a-star-search-2\|artificial-intelligence/03-heuristic-search/05-a-star-search-2]] | Python | — |
-| other | [[artificial-intelligence/04-adversarial-search/03-minimax-2\|artificial-intelligence/04-adversarial-search/03-minimax-2]] | Python | — |
+| other | [[artificial-intelligence/04-adversarial-search/04-minimax-2\|artificial-intelligence/04-adversarial-search/04-minimax-2]] | Python | — |
 | other | [[backend/01-foundations/01-what-a-backend-is/index\|backend/01-foundations/01-what-a-backend-is/index]] | TS/JS | — |
 | other | [[backend/01-foundations/02-http-servers/index\|backend/01-foundations/02-http-servers/index]] | TS/JS | — |
 | other | [[backend/01-foundations/04-the-request-lifecycle-2/index\|backend/01-foundations/04-the-request-lifecycle-2/index]] | TS/JS | — |

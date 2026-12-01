@@ -167,7 +167,7 @@ Half a mark each; use one running example, a road trip from Lagos to Abuja.
 9. **Time complexity**: how the number of nodes generated grows with the problem, written with $b$ and $d$, such as $O(b^d)$.
 10. **Space complexity**: how the largest number of nodes stored at once grows, such as $O(b^d)$ for breadth-first search or $O(bm)$ for depth-first search.
 
-**Revise:** [[artificial-intelligence/01-foundations/06-problem-solving-in-ai|Problem Solving in AI]], [[artificial-intelligence/02-uninformed-search/02-measuring-a-search-method|Measuring a Search Method]].
+**Revise:** [[artificial-intelligence/01-foundations/08-problem-solving-in-ai|Problem Solving in AI]], [[artificial-intelligence/02-uninformed-search/02-measuring-a-search-method|Measuring a Search Method]].
 
 </details>
 
@@ -358,7 +358,7 @@ Evaluate the minimax and alpha-beta pruning algorithms, stating their usage and 
 
 **Alpha-beta pruning** returns exactly the minimax value while skipping branches that can't change it, using $\alpha$ (the best MAX can guarantee so far) and $\beta$ (the best MIN can guarantee so far), pruning when $\alpha \ge \beta$. **Usage:** every serious game program. **Limitation:** the saving depends on move ordering: $O(b^{m/2})$ with perfect ordering, nothing with the worst; and it still needs an evaluation function and a depth cut-off for big games.
 
-**Revise:** [[artificial-intelligence/04-adversarial-search/02-minimax-1|Minimax 1]], [[artificial-intelligence/04-adversarial-search/04-alpha-beta-pruning-1|Alpha-Beta Pruning 1]].
+**Revise:** [[artificial-intelligence/04-adversarial-search/02-minimax-1|Minimax 1]], [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-1|Alpha-Beta Pruning 1]].
 
 </details>
 
@@ -395,7 +395,7 @@ Search left to right with $\alpha = -\infty$, $\beta = +\infty$ at the root.
 - Each prune is justified by an $\alpha \ge \beta$ comparison written next to it.
 - The chosen move (the right branch) is stated.
 
-**Revise:** [[artificial-intelligence/04-adversarial-search/04-alpha-beta-pruning-1|Alpha-Beta Pruning 1]], [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-2|Alpha-Beta Pruning 2]].
+**Revise:** [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-1|Alpha-Beta Pruning 1]], [[artificial-intelligence/04-adversarial-search/06-alpha-beta-pruning-2|Alpha-Beta Pruning 2]].
 
 </details>
 

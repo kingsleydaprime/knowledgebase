@@ -9,7 +9,7 @@ A constraint satisfaction problem gives every variable a value so that every rul
 ## Before you start
 <!-- bite: a367eba9-1fff-4f5e-aacd-6d1ba66e5bd5 -->
 
-Read [[artificial-intelligence/01-foundations/07-types-of-problems-and-techniques|Types of Problems and Techniques]] (where CSP was first named) and [[artificial-intelligence/02-uninformed-search/04-depth-first-search|Depth-First Search]] (backtracking is a depth-first search).
+Read [[artificial-intelligence/01-foundations/09-types-of-problems-and-techniques|Types of Problems and Techniques]] (where CSP was first named) and [[artificial-intelligence/02-uninformed-search/04-depth-first-search|Depth-First Search]] (backtracking is a depth-first search).
 
 After this lesson you will be able to:
 

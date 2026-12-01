@@ -194,7 +194,7 @@ You're done when you can draw the agent–environment loop, write a PEAS descrip
 
 Recap: an agent perceives through sensors and acts through actuators, computing an action from its percept sequence, $f: P^* \rightarrow A$. A rational agent maximises its performance measure given what it knows. PEAS describes the task. Environments vary on six dimensions, from easy (fully observable, deterministic, episodic, static, discrete, single-agent) to hard. A goal-based agent looks ahead through action sequences, which is search.
 
-Next, [[artificial-intelligence/01-foundations/06-problem-solving-in-ai|Problem Solving in AI]] shows how a goal-based agent turns a real-world task into a problem it can search: the steps it follows, and the five parts every problem needs.
+Next, [[artificial-intelligence/01-foundations/08-problem-solving-in-ai|Problem Solving in AI]] shows how a goal-based agent turns a real-world task into a problem it can search: the steps it follows, and the five parts every problem needs.
 
 ## Related
 <!-- bite: 977cec46-6938-4e62-b78c-33e7a3269aa0 -->
@@ -205,6 +205,6 @@ Next, [[artificial-intelligence/01-foundations/06-problem-solving-in-ai|Problem 
 ## About this lesson
 <!-- bite: 38f92f83-ccf6-45bd-a66c-fa909d35ecb4 -->
 
-**Level:** introductory. Lesson 5 of section 01 (foundations). It covers agents, the agent function, rationality, PEAS, the six environment properties, and simple reflex versus goal-based agents.
+**Level:** introductory. Lesson 7 of section 01 (foundations). It covers agents, the agent function, rationality, PEAS, the six environment properties, and simple reflex versus goal-based agents.
 
 **Source:** University of Lagos SSG 518 Module 1 slides (*Rational agents*: "an agent is an entity that perceives and acts", $f: P^* \rightarrow A$, and the caveat about computational limits). PEAS, the environment properties and the agent types follow Russell and Norvig's *Artificial Intelligence: A Modern Approach*, chapter 2, which the course grid comes from.

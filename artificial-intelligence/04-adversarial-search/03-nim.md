@@ -174,7 +174,7 @@ You're done when you can list the legal moves from any position, build the 7-tok
 
 Recap: in this Nim, a move splits a stack into two unequal non-empty stacks, and whoever can't move loses. From 7 tokens there are 14 positions and 3 terminal ones. Backing up the values gives the root 1: MAX wins with perfect play, by always heading for 4-2-1 or 3-3-1.
 
-That's the end of section 04. The [[artificial-intelligence/index|Artificial Intelligence]] subject continues with constraint satisfaction, starting with [[artificial-intelligence/05-constraint-satisfaction/01-constraint-satisfaction-problems|Constraint Satisfaction Problems]].
+Nim was small enough to draw every game right to the end. Next, [[artificial-intelligence/04-adversarial-search/04-minimax-2|Minimax 2]] asks what minimax costs, and what to do in games like chess where you can't reach the leaves at all.
 
 ## Related
 <!-- bite: 22388df5-0c2d-4842-a5e4-f32cc368fb8b -->
@@ -184,6 +184,6 @@ That's the end of section 04. The [[artificial-intelligence/index|Artificial Int
 ## About this lesson
 <!-- bite: b7a5e84b-4b0e-406f-8420-89011deddb7f -->
 
-**Level:** introductory. Lesson 6 of section 04 (adversarial search). It covers the rules of Nim, its full game tree from 7 tokens, assigning utilities, backing them up, and the winner with perfect play.
+**Level:** introductory. Lesson 3 of section 04 (adversarial search). It covers the rules of Nim, its full game tree from 7 tokens, assigning utilities, backing them up, and the winner with perfect play.
 
 **Source:** University of Lagos SSG 503 2019/20 exam, question 5(b) and 5(c). Every position, utility and the winner table are computed by minimax and asserted by `scripts/diagrams/ai_gaps.py` and `scripts/diagrams/ai_question_bank.py`.

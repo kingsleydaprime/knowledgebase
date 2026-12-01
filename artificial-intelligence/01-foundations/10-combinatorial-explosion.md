@@ -9,7 +9,7 @@ Combinatorial explosion is the way the number of possibilities in a problem grow
 ## Before you start
 <!-- bite: 40a55d35-7da4-434d-a2a3-bf223f21996a -->
 
-Read [[artificial-intelligence/01-foundations/07-types-of-problems-and-techniques|Types of Problems and Techniques]] first. You'll need multiplication and powers ($3^4$ means $3 \times 3 \times 3 \times 3$).
+Read [[artificial-intelligence/01-foundations/09-types-of-problems-and-techniques|Types of Problems and Techniques]] first. You'll need multiplication and powers ($3^4$ means $3 \times 3 \times 3 \times 3$).
 
 After this lesson you will be able to:
 
@@ -117,7 +117,7 @@ Search doesn't always work because of combinatorial explosion: the space is too 
 
 1. **Use heuristics** to explore the most promising states first (section 03).
 2. **Prune** branches that can't lead anywhere useful (alpha-beta, section 04).
-3. **Formulate the problem well**, with abstraction, so the state space is as small as possible (lesson 06).
+3. **Formulate the problem well**, with abstraction, so the state space is as small as possible (lesson 08).
 4. **Accept a good answer instead of the best one**, with local search.
 
 Some problems, called **NP-complete**, seem to have no fast exact method at all. The travelling salesman problem is one. For them, heuristics aren't a shortcut; they're the only practical way to get an answer.
@@ -213,6 +213,6 @@ That's the end of section 01. Section 02 starts the search methods themselves, w
 ## About this lesson
 <!-- bite: 8bba1f6d-6eb5-45db-87c4-9725f1672bc5 -->
 
-**Level:** introductory, with powers. Lesson 8 of section 01 (foundations). It covers the three problems of AI, combinatorial explosion and $z^n$, growth rates, Mancala's worst-case complexity and its heuristic, and why search needs heuristics.
+**Level:** introductory, with powers. Lesson 10 of section 01 (foundations). It covers the three problems of AI, combinatorial explosion and $z^n$, growth rates, Mancala's worst-case complexity and its heuristic, and why search needs heuristics.
 
 **Source:** University of Lagos SSG 503 class notes, first note (problems of AI, combinatorial explosion, the $z^n$ diagram and the $O(\,)$ notation), and the SSG 503 past papers (2012/13, 2014/15, 2016/17: Mancala, combinatorial explosion and the tyranny question). Every number is computed and asserted by `scripts/diagrams/ai_gaps.py`.

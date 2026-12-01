@@ -88,7 +88,7 @@ Here's what each box in that chain means:
 3. **Cognition** is the totality of sensing, interpreting and using data, knowledge and information. It's intelligent behaviour. Here you know by recall, calculation or reasoning.
 4. **Decision and action**: you decide, and act on the environment, which changes what you sense next.
 
-That's the agent loop you'll meet properly in [[artificial-intelligence/01-foundations/05-agents-and-environments|Agents and Environments]], seen from the human side.
+That's the agent loop you'll meet properly in [[artificial-intelligence/01-foundations/07-agents-and-environments|Agents and Environments]], seen from the human side.
 
 ## Data, information and knowledge
 <!-- bite: a6da32e3-58ea-4d85-802d-add1a295dd2a -->

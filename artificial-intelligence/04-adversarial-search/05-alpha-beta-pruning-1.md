@@ -163,7 +163,7 @@ You're done when you can define alpha and beta, state the pruning rule, trace al
 
 Recap: alpha is the best MAX can guarantee so far; beta is the best MIN can guarantee so far. MAX nodes raise alpha, MIN nodes lower beta, and the bounds are passed down to children. When $\alpha \ge \beta$, the rest of the branch is pruned. On the notes' tree, alpha-beta prunes the 18 and the whole 50/30 branch, examines 5 of 8 leaves, and returns 10, the same as minimax.
 
-Next, [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-2|Alpha-Beta Pruning 2]] traces a wider tree, shows that the order of the moves decides how much gets pruned, and works out how much faster alpha-beta can be.
+Next, [[artificial-intelligence/04-adversarial-search/06-alpha-beta-pruning-2|Alpha-Beta Pruning 2]] traces a wider tree, shows that the order of the moves decides how much gets pruned, and works out how much faster alpha-beta can be.
 
 ## Related
 <!-- bite: 4b530873-3077-40cf-ba62-7c09034412cd -->
@@ -173,6 +173,6 @@ Next, [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-2|Al
 ## About this lesson
 <!-- bite: 238e8288-de23-4a16-b459-0d6b8df6aa58 -->
 
-**Level:** intermediate. Lesson 4 of section 04 (adversarial search), part 1 of 2 on alpha-beta pruning. It covers alpha, beta and the pruning rule, and a full step-by-step trace on the class-notes tree with the reason for each prune.
+**Level:** intermediate. Lesson 5 of section 04 (adversarial search), part 1 of 2 on alpha-beta pruning. It covers alpha, beta and the pruning rule, and a full step-by-step trace on the class-notes tree with the reason for each prune.
 
 **Source:** University of Lagos SSG 518 class notes, *Alpha-Beta Pruning Optimization* (10/03/26: the definition, alpha, beta, and "if $\alpha \ge \beta$, prune the remaining branches"). The trace, the pruned branches and the leaf count are computed and asserted by `scripts/diagrams/ai_games.py`.

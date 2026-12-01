@@ -9,7 +9,7 @@ River-crossing puzzles are small problems you solve by writing them as a state s
 ## Before you start
 <!-- bite: 6ddd6285-c76e-4250-aba5-8d505bea48ee -->
 
-Read [[artificial-intelligence/01-foundations/06-problem-solving-in-ai|Problem Solving in AI]] for the five parts of a problem, and [[artificial-intelligence/02-uninformed-search/03-breadth-first-search|Breadth-First Search]] for the method.
+Read [[artificial-intelligence/01-foundations/08-problem-solving-in-ai|Problem Solving in AI]] for the five parts of a problem, and [[artificial-intelligence/02-uninformed-search/03-breadth-first-search|Breadth-First Search]] for the method.
 
 After this lesson you will be able to:
 

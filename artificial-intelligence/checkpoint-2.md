@@ -44,7 +44,7 @@ In a PEAS description of a supermarket self-checkout machine, which letter does 
 
 **Sensors.** The scanner takes information in from the environment (the barcode). The screen, speaker and receipt printer are actuators, because they act on the environment.
 
-**Revise:** [[artificial-intelligence/01-foundations/05-agents-and-environments|Agents and Environments]].
+**Revise:** [[artificial-intelligence/01-foundations/07-agents-and-environments|Agents and Environments]].
 
 </details>
 
@@ -61,7 +61,7 @@ You plan a delivery route on a map app before you leave, trying one road, decidi
 
 **Recoverable.** While planning, every choice can be undone: you back up and try another road. That's why planning problems are solved with backtracking. Once you're actually driving, a wrong turn costs real time, but the planning itself is recoverable.
 
-**Revise:** [[artificial-intelligence/01-foundations/07-types-of-problems-and-techniques|Types of Problems and Techniques]].
+**Revise:** [[artificial-intelligence/01-foundations/09-types-of-problems-and-techniques|Types of Problems and Techniques]].
 
 </details>
 
@@ -74,7 +74,7 @@ A robot arm has 3 joints, and each joint can be set to one of 6 angles. How many
 
 $z^n = 6^3 = 216$.
 
-**Revise:** [[artificial-intelligence/01-foundations/08-combinatorial-explosion|Combinatorial Explosion]].
+**Revise:** [[artificial-intelligence/01-foundations/10-combinatorial-explosion|Combinatorial Explosion]].
 
 </details>
 

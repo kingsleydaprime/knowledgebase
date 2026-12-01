@@ -165,7 +165,7 @@ You're done when you can list the four steps, back up values through any small t
 
 Recap: minimax picks the move whose worst case is best, assuming a perfect opponent. Give the leaves their utilities, then back values up: max at MAX nodes, min at MIN nodes. At the root, MAX takes the move to the highest child. On the notes' tree the root is 10, and MAX goes left, even though the biggest leaf, 50, is on the right.
 
-Next, [[artificial-intelligence/04-adversarial-search/03-minimax-2|Minimax 2]] asks what minimax costs, and what to do in games like chess where you can't reach the leaves at all.
+Next, [[artificial-intelligence/04-adversarial-search/03-nim|Nim]] uses minimax to solve a whole small game from start to finish, a question straight from the past papers.
 
 ## Related
 <!-- bite: e80dcd13-3387-4ec1-baae-6b458c810a62 -->

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" width="700" height="340" role="img">
+<title>Six older fields feed into AI: philosophy, mathematics, psychology, computer engineering, control theory and linguistics, each with an arrow into a central box labelled artificial intelligence</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="255.0" y="138.0" width="190.0" height="64.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="350.0" y="166.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Artificial</text>
+<text x="350.0" y="186.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">intelligence</text>
+<rect x="20.0" y="30.0" width="210.0" height="58.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="125.0" y="54.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Philosophy</text>
+<text x="125.0" y="74.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">can a machine think?</text>
+<line x1="230.0" y1="59.0" x2="255.0" y2="152.0" stroke="#6b7280" stroke-width="1.3"/>
+<rect x="470.0" y="30.0" width="210.0" height="58.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="575.0" y="54.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Mathematics</text>
+<text x="575.0" y="74.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">logic, computation, probability</text>
+<line x1="470.0" y1="59.0" x2="445.0" y2="152.0" stroke="#6b7280" stroke-width="1.3"/>
+<rect x="20.0" y="140.0" width="210.0" height="58.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="125.0" y="164.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Psychology</text>
+<text x="125.0" y="184.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">how people think</text>
+<line x1="230.0" y1="169.0" x2="255.0" y2="170.0" stroke="#6b7280" stroke-width="1.3"/>
+<rect x="470.0" y="140.0" width="210.0" height="58.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="575.0" y="164.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Computer engineering</text>
+<text x="575.0" y="184.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the machine to run it on</text>
+<line x1="470.0" y1="169.0" x2="445.0" y2="170.0" stroke="#6b7280" stroke-width="1.3"/>
+<rect x="20.0" y="250.0" width="210.0" height="58.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="125.0" y="274.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Control theory</text>
+<text x="125.0" y="294.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">feedback: act, check, adjust</text>
+<line x1="230.0" y1="279.0" x2="255.0" y2="188.0" stroke="#6b7280" stroke-width="1.3"/>
+<rect x="470.0" y="250.0" width="210.0" height="58.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="575.0" y="274.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Linguistics</text>
+<text x="575.0" y="294.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">how language is built</text>
+<line x1="470.0" y1="279.0" x2="445.0" y2="188.0" stroke="#6b7280" stroke-width="1.3"/>
+</svg>

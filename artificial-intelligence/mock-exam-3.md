@@ -154,7 +154,7 @@ Four queens must be placed on a 4 × 4 chessboard so that no two attack each oth
 4. **Goal test and path cost (1 mark):** 4 queens on the board, none attacking. Path cost doesn't matter (every solution has exactly 4 actions); only the final board counts.
 5. **Depth (1 mark):** every solution is at depth 4, the number of queens, and no shallower state can be a goal. So a depth-first search with backtracking is natural: it goes straight to depth 4 and backs up when a column has no safe row. (One solution: rows 2, 4, 1, 3 for columns 1 to 4.)
 
-**Revise:** [[artificial-intelligence/01-foundations/06-problem-solving-in-ai|Problem Solving in AI]], [[artificial-intelligence/05-constraint-satisfaction/01-constraint-satisfaction-problems|Constraint Satisfaction Problems]].
+**Revise:** [[artificial-intelligence/01-foundations/08-problem-solving-in-ai|Problem Solving in AI]], [[artificial-intelligence/05-constraint-satisfaction/01-constraint-satisfaction-problems|Constraint Satisfaction Problems]].
 
 </details>
 
@@ -404,7 +404,7 @@ Real games are far too big to search to the end. Explain how a game program uses
 2. **The evaluation function (2 marks).** Instead of the true game result, each cut-off position gets an estimated score of how good it is for MAX, and minimax backs these up as usual. It must be fast and correlate with winning. For draughts: (my pieces − your pieces) + 2 × (my kings − your kings), plus a little for controlling the centre. For ayo: (seeds in my store − seeds in yours), plus a penalty for runs of empty pits the opponent can capture from.
 3. **The horizon effect (2 marks).** Something bad that will happen just beyond the cut-off depth is invisible to the search. A program about to lose a piece may make delaying moves that push the loss past its horizon, so the position *looks* fine at the cut-off, even though the loss is still coming. A common fix is to search further in "unquiet" positions, such as when captures are pending, before evaluating.
 
-**Revise:** [[artificial-intelligence/04-adversarial-search/02-minimax-1|Minimax 1]], [[artificial-intelligence/04-adversarial-search/03-minimax-2|Minimax 2]], [[artificial-intelligence/04-adversarial-search/04-alpha-beta-pruning-1|Alpha-Beta Pruning 1]].
+**Revise:** [[artificial-intelligence/04-adversarial-search/02-minimax-1|Minimax 1]], [[artificial-intelligence/04-adversarial-search/04-minimax-2|Minimax 2]], [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-1|Alpha-Beta Pruning 1]].
 
 </details>
 

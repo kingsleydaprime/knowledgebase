@@ -226,7 +226,7 @@ You're done when you can write minimax recursively, state its properties, design
 
 Recap: minimax is a depth-first search of the game tree: complete and optimal, with $O(b^m)$ time and $O(bm)$ space. Tic-tac-toe is small enough to solve fully (it's a draw). For bigger games, depth-limited minimax stops at a fixed depth and uses an evaluation function, such as open lines in tic-tac-toe or material in chess. Stopping at a fixed depth causes the horizon effect.
 
-Next, [[artificial-intelligence/04-adversarial-search/04-alpha-beta-pruning-1|Alpha-Beta Pruning 1]] makes minimax faster by skipping branches that can't change the answer, with the same result.
+Next, [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-1|Alpha-Beta Pruning 1]] makes minimax faster by skipping branches that can't change the answer, with the same result.
 
 ## Related
 <!-- bite: 16ca93b2-8bd9-4b98-9812-03ba59d5b76e -->
@@ -236,6 +236,6 @@ Next, [[artificial-intelligence/04-adversarial-search/04-alpha-beta-pruning-1|Al
 ## About this lesson
 <!-- bite: b4680acf-9b78-41e9-9b4b-e37ceecaeedf -->
 
-**Level:** intermediate. Lesson 3 of section 04 (adversarial search), part 2 of 2 on minimax. It covers recursive minimax with a runnable tic-tac-toe solver, its properties, depth-limited minimax, evaluation functions, the horizon effect and quiescence search.
+**Level:** intermediate. Lesson 4 of section 04 (adversarial search), part 2 of 2 on minimax. It covers recursive minimax with a runnable tic-tac-toe solver, its properties, depth-limited minimax, evaluation functions, the horizon effect and quiescence search.
 
 **Source:** University of Lagos SSG 518 class notes (*Steps involved in the min-max algorithm*, 10/03/26) and the SSG 518 *Introduction to Search* slides (*Where Search Is Used*: minimax with alpha-beta pruning and Monte Carlo tree search for game playing). The evaluation values and tree values are computed and asserted by `scripts/diagrams/ai_games.py`; the Python example was run and its output is copied exactly.

@@ -201,6 +201,81 @@ def history_timeline():
     s.save('ai-history-timeline.svg', OUT)
 
 
+def foundations_fields():
+    s = Svg(700, 340, 'Six older fields feed into AI: philosophy, mathematics, psychology, computer engineering, '
+                      'control theory and linguistics, each with an arrow into a central box labelled artificial intelligence')
+    fields = [
+        ('Philosophy', 'can a machine think?'),
+        ('Mathematics', 'logic, computation, probability'),
+        ('Psychology', 'how people think'),
+        ('Computer engineering', 'the machine to run it on'),
+        ('Control theory', 'feedback: act, check, adjust'),
+        ('Linguistics', 'how language is built'),
+    ]
+    assert len(fields) == 6
+    cx, cy = 350, 170
+    s.rect(cx - 95, cy - 32, 190, 64, '#fde68a', stroke=INK, width=1.5)
+    s.text(cx, cy - 4, 'Artificial', size=15, weight='bold')
+    s.text(cx, cy + 16, 'intelligence', size=15, weight='bold')
+    for i, (head, sub) in enumerate(fields):
+        col, row = i % 2, i // 2
+        x = 20 if col == 0 else 470
+        y = 30 + row * 110
+        s.rect(x, y, 210, 58, '#dbeafe', stroke=INK, width=1.2)
+        s.text(x + 105, y + 24, head, size=14, weight='bold')
+        s.text(x + 105, y + 44, sub, size=12)
+        sx = x + 210 if col == 0 else x
+        ex = cx - 95 if col == 0 else cx + 95
+        s.line(sx, y + 29, ex, cy + (row - 1) * 18, color='#6b7280', width=1.3)
+    s.save('ai-foundations-fields.svg', OUT)
+
+
+def timeline(name, title, start, end, events, winters):
+    """A horizontal timeline. events: (year, line1, line2); winters: (from, to, label) shaded bands."""
+    years = [e[0] for e in events]
+    assert years == sorted(years), 'events must be in date order'
+    assert all(start <= y <= end for y in years), 'every event must sit on the line'
+    s = Svg(780, 250, title)
+    x_of = lambda yr: 50 + (yr - start) / (end - start) * 680  # noqa: E731
+    for a, b, label in winters:
+        assert start <= a < b <= end
+        s.rect(x_of(a), 104, x_of(b) - x_of(a), 46, '#e0f2fe', stroke='#7dd3fc', width=1)
+        s.text((x_of(a) + x_of(b)) / 2, 144, label, size=11, color='#0369a1')
+    s.line(40, 120, 740, 120, width=2.5)
+    for i, (yr, a, b) in enumerate(events):
+        x = x_of(yr)
+        up = i % 2 == 0
+        s.circle(x, 120, 6, ACCENT)
+        s.line(x, 120, x, 80 if up else 160, color='#9ca3af', width=1)
+        s.text(x, 56 if up else 184, str(yr), size=12, weight='bold')
+        s.text(x, 72 if up else 200, a, size=12)
+        s.text(x, 86 if up else 214, b, size=12)
+    s.save(name, OUT)
+
+
+def history_part1():
+    timeline('ai-history-1.svg',
+             'AI from Turing to the first winter: the Turing machine 1936, the first artificial neuron 1943, Turing\'s paper 1950, '
+             'Dartmouth 1956, the perceptron 1958, the ALPAC report 1966, Perceptrons 1969 and the Lighthill report 1973, '
+             'followed by the first AI winter from 1974 to 1980',
+             1934, 1982,
+             [(1936, 'Turing', 'machine'), (1943, 'first artificial', 'neuron'), (1950, 'Turing\'s paper:', '"Can machines think?"'),
+              (1956, 'Dartmouth:', 'AI is named'), (1958, 'perceptron', ''), (1966, 'ALPAC report:', 'translation cut'),
+              (1969, 'Perceptrons', 'book'), (1973, 'Lighthill', 'report')],
+             [(1974, 1980, 'first winter')])
+
+
+def history_part2():
+    timeline('ai-history-2.svg',
+             'AI from expert systems to today: the expert-systems boom 1980, backpropagation 1986, the second AI winter from 1987 to 1993, '
+             'Deep Blue beating Kasparov 1997, deep learning winning ImageNet 2012, AlphaGo 2016, the transformer 2017 and ChatGPT 2022',
+             1978, 2024,
+             [(1980, 'expert systems', 'boom'), (1986, 'backpropagation', 'trains deep nets'), (1997, 'Deep Blue', 'beats Kasparov'),
+              (2012, 'deep learning', 'wins ImageNet'), (2016, 'AlphaGo', 'beats Lee Sedol'), (2017, 'transformer', ''),
+              (2022, 'ChatGPT', '')],
+             [(1987, 1993, 'second winter')])
+
+
 def ai_ml_nesting():
     s = Svg(560, 330, 'Three nested boxes: Artificial intelligence contains machine learning, which contains deep learning; '
                       'search and game playing sit inside AI but outside machine learning')
@@ -225,6 +300,9 @@ if __name__ == '__main__':
     agent_loop()
     problem_solving_steps()
     history_timeline()
+    foundations_fields()
+    history_part1()
+    history_part2()
     route_map('ai-route-map.svg',
               'The running example map: Lagos, Ibadan, Benin, Ilorin, Akure, Lokoja and Abuja joined by nine roads with distances in km; '
               'Lagos is the start and Abuja the goal')

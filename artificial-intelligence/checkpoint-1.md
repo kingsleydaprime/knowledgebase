@@ -6,7 +6,7 @@ minutes: 60
 
 # AI Checkpoint 1: Foundations
 
-A 1-hour test on everything in section 01, Foundations: what AI is, the ways of knowing, the four approaches, the history, agents, problem solving, the types of problem, and combinatorial explosion. Take it when you've finished lesson 08, before you start search.
+A 1-hour test on everything in section 01, Foundations: what AI is, the ways of knowing, the four approaches, the history, agents, problem solving, the types of problem, and combinatorial explosion. Take it when you've finished lesson 10, before you start search.
 
 **Instructions:** answer **all 20 questions**. The paper is out of 65 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -111,7 +111,7 @@ Most histories date the birth of AI to the summer workshop at ___ in the year __
 
 **Dartmouth, 1956, McCarthy.** Marvin Minsky, Herbert Simon, Allen Newell and Arthur Samuel were also there. The other key date is 1950, Turing's paper proposing the Turing test.
 
-**Revise:** [[artificial-intelligence/01-foundations/04-foundations-and-history-of-ai|Foundations and History of AI]].
+**Revise:** [[artificial-intelligence/01-foundations/05-history-of-ai-1|History of AI 1]].
 
 </details>
 
@@ -129,7 +129,7 @@ In 1973 a report told the UK government that AI had not delivered what it promis
 
 **The Lighthill report.** The ALPAC report (1966) ended US funding for machine translation, and *Perceptrons* (Minsky and Papert, 1969) is a book that slowed neural-network research. All three are AI winters, and the course's lesson from them is the same: don't claim too much for your discipline.
 
-**Revise:** [[artificial-intelligence/01-foundations/04-foundations-and-history-of-ai|Foundations and History of AI]].
+**Revise:** [[artificial-intelligence/01-foundations/05-history-of-ai-1|History of AI 1]].
 
 </details>
 
@@ -147,7 +147,7 @@ A security light switches on whenever its sensor detects movement, and switches 
 
 **A simple reflex agent.** It acts on the current percept with a condition–action rule: "if movement, then light on". A goal-based agent would look ahead through sequences of actions to reach a goal, which the light never does.
 
-**Revise:** [[artificial-intelligence/01-foundations/05-agents-and-environments|Agents and Environments]].
+**Revise:** [[artificial-intelligence/01-foundations/07-agents-and-environments|Agents and Environments]].
 
 </details>
 
@@ -165,7 +165,7 @@ A route-planning agent is described two ways. (A) "Given everything the user has
 
 **(A) is the agent function and (B) is the agent program.** The agent function is the mathematical mapping from percept sequences to actions, $f: P^* \rightarrow A$. The agent program is the code, running on a real machine, that computes it. The function can be easy to state and still expensive to compute.
 
-**Revise:** [[artificial-intelligence/01-foundations/05-agents-and-environments|Agents and Environments]].
+**Revise:** [[artificial-intelligence/01-foundations/07-agents-and-environments|Agents and Environments]].
 
 </details>
 
@@ -185,7 +185,7 @@ Observable: ___. Deterministic or stochastic: ___. Episodic or sequential: ___. 
 
 It's also static (the board waits while you think, unless there's a clock) and discrete (a countable number of positions and moves).
 
-**Revise:** [[artificial-intelligence/01-foundations/05-agents-and-environments|Agents and Environments]].
+**Revise:** [[artificial-intelligence/01-foundations/07-agents-and-environments|Agents and Environments]].
 
 </details>
 
@@ -205,7 +205,7 @@ One mark for each letter, one for the conflict. A good answer:
 
 **Conflict (1 mark):** speed against safety (flying fast in strong wind risks a crash), or speed against battery (flying faster drains the battery, so it may not make the return trip).
 
-**Revise:** [[artificial-intelligence/01-foundations/05-agents-and-environments|Agents and Environments]].
+**Revise:** [[artificial-intelligence/01-foundations/07-agents-and-environments|Agents and Environments]].
 
 </details>
 
@@ -240,7 +240,7 @@ Formulate this as a problem: give the initial state, actions, transition model, 
 
 Another 6-action solution also works: fill the 4-litre, pour into the 3-litre (1, 3), empty the 3-litre (1, 0), pour (0, 1), fill the 4-litre (4, 1), pour into the 3-litre (2, 3). Any correct sequence earns the mark; a longer one is still a solution, just not the cheapest.
 
-**Revise:** [[artificial-intelligence/02-uninformed-search/12-water-jugs-and-tower-of-hanoi|Water Jugs and the Tower of Hanoi]], [[artificial-intelligence/01-foundations/06-problem-solving-in-ai|Problem Solving in AI]].
+**Revise:** [[artificial-intelligence/02-uninformed-search/12-water-jugs-and-tower-of-hanoi|Water Jugs and the Tower of Hanoi]], [[artificial-intelligence/01-foundations/08-problem-solving-in-ai|Problem Solving in AI]].
 
 </details>
 
@@ -297,7 +297,7 @@ The optimal route uses 4 roads, but some routes reach Port Harcourt in 3. A frie
 
 The cheapest 3-road route, Enugu → Okigwe → Owerri → Port Harcourt, is 230 km. The 4-road route through Aba is 225 km, 5 km shorter, because the Owerri–Aba and Aba–Port Harcourt roads (30 + 60 = 90 km) together are shorter than the single Owerri–Port Harcourt road (95 km). Path cost adds up distances, not roads, so the fewest steps and the lowest cost are different questions, and a search method built for one can give the wrong answer to the other.
 
-**Revise:** [[artificial-intelligence/01-foundations/06-problem-solving-in-ai|Problem Solving in AI]].
+**Revise:** [[artificial-intelligence/01-foundations/08-problem-solving-in-ai|Problem Solving in AI]].
 
 </details>
 
@@ -314,7 +314,7 @@ Proving a theorem, where a lemma that turns out to be useless can just be left i
 2. **Recoverable**: a wrong number can be rubbed out, so it needs backtracking.
 3. **Irrecoverable**: a cut can't be undone, so it needs careful planning before acting.
 
-**Revise:** [[artificial-intelligence/01-foundations/07-types-of-problems-and-techniques|Types of Problems and Techniques]].
+**Revise:** [[artificial-intelligence/01-foundations/09-types-of-problems-and-techniques|Types of Problems and Techniques]].
 
 </details>
 
@@ -332,7 +332,7 @@ A league must schedule 40 football matches across 4 pitches and 3 weekends, so t
 
 **Constraint satisfaction.** The solution is an assignment of a pitch and a time to each match that satisfies a set of constraints, exactly like an exam timetable. It's solved by backtracking, and by constraint propagation to cut the options before trying them.
 
-**Revise:** [[artificial-intelligence/01-foundations/07-types-of-problems-and-techniques|Types of Problems and Techniques]].
+**Revise:** [[artificial-intelligence/01-foundations/09-types-of-problems-and-techniques|Types of Problems and Techniques]].
 
 </details>
 
@@ -345,7 +345,7 @@ A control panel has 5 switches, and each switch can be set to one of 4 positions
 
 Each switch multiplies the count by 4: $z^n = 4^5 = 1{,}024$. The number of switches sits in the exponent, so each extra switch multiplies the work by 4 instead of adding to it. That's combinatorial explosion.
 
-**Revise:** [[artificial-intelligence/01-foundations/08-combinatorial-explosion|Combinatorial Explosion]].
+**Revise:** [[artificial-intelligence/01-foundations/10-combinatorial-explosion|Combinatorial Explosion]].
 
 </details>
 
@@ -384,7 +384,7 @@ A rule of thumb rules out 1 of the 4 moves on every turn, so the program only ex
 
 $3^8 = 6{,}561$ positions instead of 65,536, so $65{,}536 \div 6{,}561 = 9.99$, about **10 times fewer**. Cutting one move per turn compounds over all 8 levels, because every pruned move removes a whole subtree.
 
-**Revise:** [[artificial-intelligence/01-foundations/08-combinatorial-explosion|Combinatorial Explosion]].
+**Revise:** [[artificial-intelligence/01-foundations/10-combinatorial-explosion|Combinatorial Explosion]].
 
 </details>
 
@@ -412,7 +412,7 @@ What is the largest $n$ program X can now handle? (2 marks)
 
 It can now do $1{,}024 \times 1{,}000^2$ steps, so $n^2 = 1{,}024 \times 1{,}000^2$ and $n = 32 \times 1{,}000 = 32{,}000$: 32 times bigger. Compare with (a): that's the tyranny of combinatorial explosion. Faster hardware helps a polynomial method a lot and an exponential method hardly at all.
 
-**Revise:** [[artificial-intelligence/01-foundations/08-combinatorial-explosion|Combinatorial Explosion]].
+**Revise:** [[artificial-intelligence/01-foundations/10-combinatorial-explosion|Combinatorial Explosion]].
 
 </details>
 
@@ -428,7 +428,7 @@ A draughts program has 10 seconds per move. In a typical position only 3 or 4 mo
 3. **The hard positions are the important ones (1 mark).** Positions with many options are usually the sharp, critical ones, so running out of time there costs the game.
 4. **So (1 mark):** the worst case is the guarantee and the average is only a hope. The designer sets the search depth, or a time cut-off, so that even the widest position finishes in time.
 
-**Revise:** [[artificial-intelligence/01-foundations/08-combinatorial-explosion|Combinatorial Explosion]].
+**Revise:** [[artificial-intelligence/01-foundations/10-combinatorial-explosion|Combinatorial Explosion]].
 
 </details>
 
@@ -446,7 +446,7 @@ One mark each:
 3. **Formulate the problem well**: abstraction throws away details that don't matter, so the state space is as small as possible.
 4. **Accept a good answer instead of the best one**: local search methods, such as hill climbing, find a good solution fast when the perfect one would take too long.
 
-**Revise:** [[artificial-intelligence/01-foundations/08-combinatorial-explosion|Combinatorial Explosion]].
+**Revise:** [[artificial-intelligence/01-foundations/10-combinatorial-explosion|Combinatorial Explosion]].
 
 </details>
 

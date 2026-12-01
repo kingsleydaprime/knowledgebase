@@ -43,7 +43,7 @@ The **state** is a pair $(a, b)$: the litres in the 7-litre jug and the litres i
 2. **Goal test**: $a = 6$, exactly 6 litres in the 7-litre jug. (The 4-litre jug can hold anything.)
 3. **Path cost**: 1 per action, so the best solution is the one with the fewest actions.
 
-The state ignores everything that doesn't matter: the tap, the colour of the jugs, how fast you pour. That's abstraction, as in [[artificial-intelligence/01-foundations/06-problem-solving-in-ai|Problem Solving in AI]].
+The state ignores everything that doesn't matter: the tap, the colour of the jugs, how fast you pour. That's abstraction, as in [[artificial-intelligence/01-foundations/08-problem-solving-in-ai|Problem Solving in AI]].
 
 ## The water jugs: the six actions
 <!-- bite: a87f2791-4a31-4a77-be29-4476d8969357 -->
@@ -149,7 +149,7 @@ That gives 1, 3, 7, 15, 31, …, which is $M(n) = 2^n - 1$. Three discs: 7 moves
 
 Breadth-first search solves both puzzles without being told any trick. But look at the sizes. The Tower of Hanoi has $3^n$ states: 59,049 for 10 discs, and about 3.5 billion for 20. Breadth-first search would have to store a huge frontier of them.
 
-The three-stage idea above needs no search at all: it writes down the 1,048,575 moves for 20 discs one after another, using almost no memory. That's the lesson from [[artificial-intelligence/01-foundations/08-combinatorial-explosion|Combinatorial Explosion]] again: **knowledge about the problem beats blind search**. In an exam, formulate the problem and show the search for small cases; mention the rule ($2^n - 1$, or the gcd test for jugs) as the shortcut.
+The three-stage idea above needs no search at all: it writes down the 1,048,575 moves for 20 discs one after another, using almost no memory. That's the lesson from [[artificial-intelligence/01-foundations/10-combinatorial-explosion|Combinatorial Explosion]] again: **knowledge about the problem beats blind search**. In an exam, formulate the problem and show the search for small cases; mention the rule ($2^n - 1$, or the gcd test for jugs) as the shortcut.
 
 ## Terms used in this lesson
 <!-- bite: 292108ba-b93c-45c0-9859-25253d87b474 -->
@@ -244,7 +244,7 @@ That's the end of section 02. Section 03 adds a sense of direction to search, st
 <!-- bite: 65b32556-78f4-4007-83b7-fe55587f2517 -->
 
 - [[artificial-intelligence/02-uninformed-search/11-river-crossing-puzzles|River-Crossing Puzzles]]: the same method on the goat, yam and lion, and on missionaries and cannibals.
-- [[artificial-intelligence/01-foundations/08-combinatorial-explosion|Combinatorial Explosion]]: why $3^n$ states soon become too many to search.
+- [[artificial-intelligence/01-foundations/10-combinatorial-explosion|Combinatorial Explosion]]: why $3^n$ states soon become too many to search.
 
 ## About this lesson
 <!-- bite: 89ffd410-09b3-4964-a980-ea5fd1b77cec -->
