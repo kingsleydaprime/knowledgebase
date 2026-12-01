@@ -9,7 +9,7 @@ A transformation moves, resizes, turns, slants or flips a shape, written as a ma
 ## Before you start
 <!-- bite: 6f698ca3-b8d0-498c-8417-faa14923f3a3 -->
 
-You can add and scale vectors and you know a point has $w = 1$ and a direction $w = 0$ ([[computer-graphics/11-vectors-1|Vectors 1]]), you can multiply a matrix by a vector and two matrices together, and you know $\cos 60° = 0.5$, $\sin 60° = \sqrt3/2 \approx 0.866$.
+You can add and scale vectors and you know a point has $w = 1$ and a direction $w = 0$ ([[computer-graphics/11-vectors-in-graphics-1|Vectors in Graphics 1]]), you can multiply a matrix by a vector and two matrices together, and you know $\cos 60° = 0.5$, $\sin 60° = \sqrt3/2 \approx 0.866$.
 
 **After this note you will be able to:**
 1. Write the 3 × 3 homogeneous matrix for any basic 2D transform, and say why the extra coordinate is needed.

@@ -351,7 +351,7 @@ With row vectors the matrix is transposed, so the translation sits in the bottom
 
 ### A triangle's normal and its lighting
 
-→ [[computer-graphics/13-vectors-3|Vectors 3: The Dot and Cross Products]]
+→ [[mathematics/04-linear-algebra/02-vectors/03-vectors-3|Vectors 3 (maths): The Dot and Cross Products]], [[computer-graphics/13-vectors-in-graphics-3|Vectors in Graphics 3: Lighting, Normals and the Camera]]
 
 **A light shines along the direction $(0, 3, 4)$ from a surface whose unit normal is $N = (0, 0, 1)$. How brightly does Lambert's law light the surface, as a fraction of full?**
 

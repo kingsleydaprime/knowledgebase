@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+<title>Cauchy-Schwarz as a shadow. Left: a = (2, 4) and b = (3, 1); the shadow of a on b has length 3.16, shorter than a, which is 4.47; a dot b = 10 is less than |a| |b| = 14.14. Right: b = (1, 2) is parallel to a, so the shadow is all of a, and a dot b = 10 equals |a| |b| = 10</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="270.0" x2="40.0" y2="78.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="88.0" y1="270.0" x2="88.0" y2="78.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="136.0" y1="270.0" x2="136.0" y2="78.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="184.0" y1="270.0" x2="184.0" y2="78.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="232.0" y1="270.0" x2="232.0" y2="78.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="280.0" y1="270.0" x2="280.0" y2="78.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="40.0" y1="270.0" x2="280.0" y2="270.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="40.0" y1="222.0" x2="280.0" y2="222.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="40.0" y1="174.0" x2="280.0" y2="174.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="40.0" y1="126.0" x2="280.0" y2="126.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="40.0" y1="78.0" x2="280.0" y2="78.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="40.0" y1="270.0" x2="276.8" y2="191.1" stroke="#9aa5b1" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="136.0" y1="78.0" x2="184.0" y2="222.0" stroke="#9aa5b1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="40.0" y1="270.0" x2="184.0" y2="222.0" stroke="#059669" stroke-width="6"/>
+<defs><marker id="m3b82f6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b82f6"/></marker></defs>
+<line x1="40.0" y1="270.0" x2="136.0" y2="78.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#m3b82f6)"/>
+<defs><marker id="mf59e0b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker></defs>
+<line x1="40.0" y1="270.0" x2="184.0" y2="222.0" stroke="#f59e0b" stroke-width="2.6" marker-end="url(#mf59e0b)"/>
+<text x="144.0" y="78.0" font-size="12" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">a = (2, 4)</text>
+<text x="192.0" y="238.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">b = (3, 1)</text>
+<text x="160.0" y="26.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">b = (3, 1): not parallel</text>
+<text x="160.0" y="296.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">shadow 3.16  vs  |a| = 4.47</text>
+<text x="160.0" y="318.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">|a·b| = 10  &lt;  |a||b| = 14.14</text>
+<line x1="360.0" y1="270.0" x2="360.0" y2="78.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="408.0" y1="270.0" x2="408.0" y2="78.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="456.0" y1="270.0" x2="456.0" y2="78.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="504.0" y1="270.0" x2="504.0" y2="78.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="552.0" y1="270.0" x2="552.0" y2="78.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="600.0" y1="270.0" x2="600.0" y2="78.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="360.0" y1="270.0" x2="600.0" y2="270.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="360.0" y1="222.0" x2="600.0" y2="222.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="360.0" y1="174.0" x2="600.0" y2="174.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="360.0" y1="126.0" x2="600.0" y2="126.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="360.0" y1="78.0" x2="600.0" y2="78.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="360.0" y1="270.0" x2="471.6" y2="46.8" stroke="#9aa5b1" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="456.0" y1="78.0" x2="456.0" y2="78.0" stroke="#9aa5b1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="360.0" y1="270.0" x2="456.0" y2="78.0" stroke="#059669" stroke-width="6"/>
+<line x1="360.0" y1="270.0" x2="456.0" y2="78.0" stroke="#3b82f6" stroke-width="2.6" marker-end="url(#m3b82f6)"/>
+<line x1="360.0" y1="270.0" x2="408.0" y2="174.0" stroke="#f59e0b" stroke-width="2.6" marker-end="url(#mf59e0b)"/>
+<text x="464.0" y="78.0" font-size="12" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">a = (2, 4)</text>
+<text x="416.0" y="190.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">b = (1, 2)</text>
+<text x="480.0" y="26.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">b = (1, 2): parallel to a</text>
+<text x="480.0" y="296.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">shadow 4.47  vs  |a| = 4.47</text>
+<text x="480.0" y="318.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">|a·b| = 10  =  |a||b| = 10</text>
+</svg>

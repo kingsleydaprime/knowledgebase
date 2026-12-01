@@ -14,7 +14,7 @@
 
 - **What rendering is, and the two families of approach** → [[computer-graphics/22-how-rendering-works|how rendering works]]
 - **Ray tracing and path tracing specifically** → [[computer-graphics/28-ray-tracing-and-path-tracing|ray tracing and path tracing]]
-- **Vectors, dot and cross products** — the dot product is in almost every line of this project → [[mathematics/04-linear-algebra/02-vectors/01-vectors|vectors]]
+- **Vectors, dot and cross products** — the dot product is in almost every line of this project → [[mathematics/04-linear-algebra/02-vectors/03-vectors-3|Vectors 3]]
 - **Lines in 3D, and solving a quadratic** → [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes|lines and planes]]
 - **Expectation and sampling**, because a path tracer is a Monte Carlo integrator → [[mathematics/05-probability-statistics/03-probability/01-probability|probability]]
 - Helpful: [[computer-graphics/25-shading-and-lighting|shading and lighting]] for the physical model

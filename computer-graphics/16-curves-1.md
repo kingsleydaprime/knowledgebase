@@ -9,7 +9,7 @@ A Bézier curve is a smooth curve defined by a few control points, traced out by
 ## Before you start
 <!-- bite: 9607999c-6cce-454e-be29-d67fe64a98de -->
 
-You can use the line formula $P(t) = A + t(B - A) = (1 - t)A + tB$ and say what $t$ means ([[computer-graphics/12-vectors-2|Vectors 2]]).
+You can use the line formula $P(t) = A + t(B - A) = (1 - t)A + tB$ and say what $t$ means ([[mathematics/04-linear-algebra/02-vectors/02-vectors-2|maths Vectors 2]]).
 
 **After this lesson you will be able to:**
 1. Say what a Bézier curve is, and what its control points do.
@@ -346,7 +346,7 @@ You can build a point on a 3-point Bézier from three line steps, say why Q and 
 ## Related
 <!-- bite: dfa51bab-743f-4d6d-abca-8de1025b13cb -->
 
-- [[computer-graphics/12-vectors-2|Vectors 2]] — the line formula this is built from
+- [[mathematics/04-linear-algebra/02-vectors/02-vectors-2|maths Vectors 2]] — the line formula this is built from
 - [[computer-graphics/17-curves-2|Curves 2]] — the formula and Pascal's triangle
 - [[computer-graphics/index|Computer graphics map]]
 

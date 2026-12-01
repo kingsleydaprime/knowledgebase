@@ -38,9 +38,9 @@ Read 01 to 09 in order: 03 to 08 are one topic, line drawing, in six parts. 10 (
 - [[computer-graphics/checkpoint-1|Checkpoint 1: Screens and Lines]]: a 1-hour test on everything in lessons 01 to 08.
 9. [[computer-graphics/09-circles-and-polygon-filling|09 — Circles and Polygon Filling]]: drawing circles and ellipses, and colouring in the inside of a shape.
 10. [[computer-graphics/10-clipping|10 — Clipping]]: cutting off the parts of a drawing that fall outside the window you're looking through.
-11. [[computer-graphics/11-vectors-1|11 — Vectors 1: Points, Vectors and the Journey from A to B]]: what a vector is, and why the vector from A to B is B − A.
-12. [[computer-graphics/12-vectors-2|12 — Vectors 2: The Line Between Two Points]]: one number, t, that reaches every point between A and B; used for lines, animation, colours and rays.
-13. [[computer-graphics/13-vectors-3|13 — Vectors 3: The Dot and Cross Products]]: how much two vectors point the same way, why lighting needs it, and how to find which way a triangle faces.
+11. [[computer-graphics/11-vectors-in-graphics-1|11 — Vectors in Graphics 1: Points, Directions and w]]: what vectors hold in a picture, and the fourth number $w$ that keeps points and directions apart. Vectors themselves are maths: [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|maths Vectors 1]]–[[mathematics/04-linear-algebra/02-vectors/03-vectors-3|3]] come first.
+12. [[computer-graphics/12-vectors-in-graphics-2|12 — Vectors in Graphics 2: Lerp, Rays and Triangles]]: the line formula at work: drawing part of a stroke, blending colours, aiming rays and filling triangles.
+13. [[computer-graphics/13-vectors-in-graphics-3|13 — Vectors in Graphics 3: Lighting, Normals and the Camera]]: the dot product lights surfaces and culls hidden triangles; the cross product finds which way triangles and the camera face.
 14. [[computer-graphics/14-2d-and-3d-transformations|14 — 2D and 3D Transformations]]: moving, turning and resizing shapes with matrices.
 - [[computer-graphics/checkpoint-2|Checkpoint 2: Circles, Clipping, Vectors and Transformations]]: a 1-hour test on everything in lessons 01 to 14.
 15. [[computer-graphics/15-chaikins-algorithm|15 — Chaikin's Algorithm: Corner Cutting]]: turning a jagged polygon into a smooth curve by repeatedly cutting off every corner at the quarter and three-quarter marks.
@@ -96,7 +96,7 @@ Once you've read the notes, these are the points worth keeping. Each links to wh
 3. **A tiny error that is never corrected keeps growing.** DDA rounds its step to a few digits: on an 8-pixel line nobody can see it, but across a 4K screen the line ends 5 pixels off. → [[computer-graphics/04-line-drawing-and-antialiasing-2|04]]
 4. **In clipping, a "maybe" isn't a "yes".** When a line's codes don't rule it out, you still have to cut it and check again. → [[computer-graphics/10-clipping|10]]
 5. **Moving a shape can't be done by multiplying with a 2 × 2 grid.** That's why graphics adds an extra coordinate, so moving, turning and resizing all become one multiplication. → [[computer-graphics/14-2d-and-3d-transformations|11]]
-6. **Subtract to find the journey, add to apply it.** B − A is how far and which way; A + t(B − A) is where you are after a fraction t of the trip. Lines, animation, colour blends and rays are all this one formula. → [[computer-graphics/12-vectors-2|12]]
+6. **Subtract to find the journey, add to apply it.** B − A is how far and which way; A + t(B − A) is where you are after a fraction t of the trip. Lines, animation, colour blends and rays are all this one formula. → [[mathematics/04-linear-algebra/02-vectors/02-vectors-2|maths Vectors 2]], [[computer-graphics/12-vectors-in-graphics-2|12]]
 7. **A Bézier curve is the line formula used on lines of lines.** Find a point on each control-polygon line, then a point between those, all at the same t. It bends because the helper points move in different directions. → [[computer-graphics/16-curves-1|15]]
 8. **A smooth curve can be split in half at any point** using a simple averaging trick, which is how computers draw curves. → [[computer-graphics/19-curves-4|18]]
 9. **There are two ways to draw a 3D scene.** Fill in triangles one at a time (fast; used by games), or follow rays of light (slow but realistic; used by films). → [[computer-graphics/22-how-rendering-works|14]]

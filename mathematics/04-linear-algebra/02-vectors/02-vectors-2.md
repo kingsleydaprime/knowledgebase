@@ -1,5 +1,5 @@
 ---
-id: 35b54ee3-7d93-47db-b75a-633756ad42ab
+id: 2b3ab492-f12a-43ca-befe-815c91f7e5c4
 ---
 
 # Vectors 2: The Line Between Two Points
@@ -9,20 +9,21 @@ The line between two points is every place you can reach by starting at one poin
 ## Before you start
 <!-- bite: f789e966-7a8d-48e9-bb90-bf2fa1727feb -->
 
-You can find the vector from A to B as $B - A$, and you know start + journey = destination ([[computer-graphics/11-vectors-1|Vectors 1]]). You can scale a vector by a number.
+You can find the vector from A to B as $B - A$, and you know start + journey = destination ([[mathematics/04-linear-algebra/02-vectors/01-vectors-1|Vectors 1]]). You can scale a vector by a number.
 
 **After this lesson you will be able to:**
 1. Explain each piece of $P(t) = A + t(B - A)$, and what $t$ is.
 2. Find any point a fraction of the way from A to B, in three steps.
-3. Say what happens for $t$ between 0 and 1, above 1 and below 0, and use part of the range to draw part of a line.
-4. Rewrite the formula as a blend, $(1 - t)A + tB$, and use it on colours and rays.
+3. Say what happens for $t$ between 0 and 1, above 1 and below 0.
+4. Rewrite the formula as a blend, $(1 - t)A + tB$, and name affine and barycentric combinations.
+5. Write a line from a start point and a direction, $O + tD$, and solve for where it crosses another line.
 
 ## What the line between two points is
 <!-- bite: 144b251a-5c0d-447a-85b8-cbcb1706c8da -->
 
-In part 1 we found the journey from $A = (1, 2)$ to $B = (4, 6)$: $B - A = (3, 4)$. But following the whole journey only ever lands you on B. Graphics needs every point *between* A and B: to draw the line, to slide an object smoothly from A to B, to blend one colour into another.
+In part 1 we found the journey from $A = (1, 2)$ to $B = (4, 6)$: $B - A = (3, 4)$. But following the whole journey only ever lands you on B. Very often you need every point *between* A and B: to draw the line, to slide something smoothly from A to B, to blend one value into another.
 
-This lesson adds one number, $t$, that does it. The formula it gives, $P(t) = A + t(B - A)$, is probably the most used formula in all of graphics.
+This lesson adds one number, $t$, that does it. The formula it gives, $P(t) = A + t(B - A)$, is one of the most used formulas in all of applied maths.
 
 ## The kid version
 <!-- bite: db93e468-a7af-4096-b1e1-2e9f6f02e05d -->
@@ -74,7 +75,7 @@ Notice each coordinate is its own mini-formula: $x = 1 + 3t$ and $y = 2 + 4t$. T
 
 Every value of $t$ picks one point. The red part is $t$ from 0 to 1. The grey dashes show $t$ outside that range, which we'll come back to.
 
-![The line through A (1, 2) and B (4, 6), with points marked at t = 0 (A), t = 0.25 (1.75, 3), t = 0.5 (2.5, 4), t = 1 (B), t = 1.5 (5.5, 8) past B, and t = minus 0.5 (minus 0.5, 0) behind A.](images/vec-line-t.svg)
+![The line through A (1, 2) and B (4, 6), with points marked at t = 0 (A), t = 0.25 (1.75, 3), t = 0.5 (2.5, 4), t = 1 (B), t = 1.5 (5.5, 8) past B, and t = minus 0.5 (minus 0.5, 0) behind A.](../../images/vec-line-t.svg)
 
 Since the journey direction $(B - A)$ never changes, only how much of it you take, all the points stay on one straight line.
 
@@ -104,7 +105,7 @@ An everyday version: someone says "the shop is 3 blocks east and 4 blocks north"
 
 The point $(3, 4)$ isn't on the line from A to B at all:
 
-![The vector B minus A = (3, 4) drawn from A reaches B, while the point (3, 4) itself sits off the line from A to B.](images/vec-journey-not-point.svg)
+![The vector B minus A = (3, 4) drawn from A reaches B, while the point (3, 4) itself sits off the line from A to B.](../../images/vec-journey-not-point.svg)
 
 $B - A$ answers "how far, and which way?". $P(t)$ answers "where am I standing?". To turn a journey into a location you apply it to a starting point, start + journey. That's the "$A\,+$" in the formula.
 
@@ -115,7 +116,7 @@ Then why not just $A + (B - A)$? Try it: $(1, 2) + (3, 4) = (4, 6)$, which is ju
 
 $t$ lets you do *part* of the trip. Your idea, $A + (B - A)$, is actually the special case $t = 1$; it's already inside the formula. Adding $t$ turns it from "one fixed point" into "any point along the way".
 
-If you only wanted B, you'd just write B. The reason for the formula is to describe the whole line between A and B, so you can ask for the midpoint or the quarter point, or move an object smoothly from A to B. You can't do that without a dial for how far you go, and $t$ is that dial.
+If you only wanted B, you'd just write B. The reason for the formula is to describe the whole line between A and B, so you can ask for the midpoint or the quarter point, or move something smoothly from A to B. You can't do that without a dial for how far you go, and $t$ is that dial.
 
 ## In your own words
 <!-- bite: d83d4764-c06b-41a1-9f42-f4c6a78c682b -->
@@ -144,7 +145,7 @@ Let's find the point one-third of the way from $A = (2, 1)$ to $B = (8, 7)$. Thr
 
 Sanity check: the whole trip moves 6 right and 6 up, so one-third is 2 right and 2 up. It's closer to A than B, as expected.
 
-![One-third of the way from A (2, 1) to B (8, 7): the full trip is (6, 6), one-third of it is the green arrow (2, 2), and adding it to A lands on P = (4, 3).](images/vec-one-third.svg)
+![One-third of the way from A (2, 1) to B (8, 7): the full trip is (6, 6), one-third of it is the green arrow (2, 2), and adding it to A lands on P = (4, 3).](../../images/vec-one-third.svg)
 
 ## What t does outside 0 to 1
 <!-- bite: 68de5ffd-fd08-4af1-82e0-f7b90cbbf22e -->
@@ -156,22 +157,16 @@ The formula doesn't stop at B. Look back at the grey dashes in the picture of $t
 - $t < 0$: behind A, going backwards. $t = -0.5$ is $(-0.5, 0)$.
 - All real $t$: the entire, endless line through A and B.
 
-So when you want just the segment from A to B, you keep $t$ between 0 and 1. Clipping ([[computer-graphics/10-clipping|note 10]]) does exactly this: Liang–Barsky works out the range of $t$ that stays inside the window.
+So when you want just the segment from A to B, you keep $t$ between 0 and 1.
 
 ## Using only part of the range
 <!-- bite: a47d7bd1-6291-4569-8a00-2211aaac66f7 -->
 
-Running $t$ over only part of 0 to 1 draws only part of the line. You're still on the same path; you just stop early, or start late.
+Running $t$ over only part of 0 to 1 gives only part of the segment. You're still on the same path; you just stop early, or start late.
 
-![The same line from A to B drawn three times: t from 0 to 1 is the whole segment; t from 0 to 0.5 stops at the midpoint (2.5, 4), like a stroke half drawn; t from 0.2 to 0.8 trims both ends, from (1.6, 2.8) to (3.4, 5.2).](images/vec-t-ranges.svg)
+![The same line from A to B drawn three times: t from 0 to 1 is the whole segment; t from 0 to 0.5 stops at the midpoint (2.5, 4), like a stroke half drawn; t from 0.2 to 0.8 trims both ends, from (1.6, 2.8) to (3.4, 5.2).](../../images/vec-t-ranges.svg)
 
-## Where part of the range is used
-<!-- bite: 349b10ab-36a8-4156-a190-11857cd1abb1 -->
-
-1. **Drawing or animating a stroke.** To make a line "draw itself", you increase the end value of $t$ from 0 to 1 over time. At the halfway moment, only $t = 0$ to 0.5 is drawn. SVG line-drawing animations work this way.
-2. **Splitting.** A line or curve can be cut at $t = 0.5$ into two pieces, one for 0 to 0.5 and one for 0.5 to 1. Software does this to break curves into smaller ones ([[computer-graphics/19-curves-4|Curves 4]]).
-3. **Trimming.** Cutting off the start or end of a path, for example 0.2 to 0.8, to leave gaps near the end points.
-4. **Partial animation.** Moving an object only part of the way along a path.
+This is how you split a line into pieces (0 to 0.5 and 0.5 to 1) or trim its ends (0.2 to 0.8). Computer graphics uses it to make a line draw itself on screen, and to cut curves into smaller pieces.
 
 ## The same formula as a blend
 <!-- bite: 6da22bd6-4994-4c0b-a3de-2ca67f88a16f -->
@@ -182,23 +177,12 @@ $$P(t) = A + tB - tA = (1 - t)A + tB$$
 
 This reads as a **blend** of the two points. At $t = 0.3$ you get 70% A and 30% B. Check it on our line: $0.7 \times (1, 2) + 0.3 \times (4, 6) = (0.7 + 1.2,\ 1.4 + 1.8) = (1.9, 3.2)$, and the first form gives $(1 + 0.9,\ 2 + 1.2)$, the same point. (The picture of $t$ on the line shows it: $t = 0.3$ sits just past the quarter mark.)
 
-Both forms are identical. The first says "start plus journey", the second says "mix of the two points". This blend is called **linear interpolation**, or **lerp** for short.
+Both forms are identical. The first says "start plus journey", the second says "mix of the two points". This blend is called **linear interpolation**, or **lerp** for short. It works on anything you can add and scale: positions, temperatures, prices, and colours, which [[computer-graphics/12-vectors-in-graphics-2|Vectors in Graphics 2]] blends.
 
-## Lerp on colours
-<!-- bite: 0987b199-5ad4-4430-a849-7bb7fd749bc5 -->
-
-Lerp is used everywhere in graphics: for positions, colours, and more. A colour is a vector of three numbers, so the same formula blends colours. From red $(255, 0, 0)$ to blue $(0, 0, 255)$ at $t = 0.3$:
-
-$$0.7 \times (255, 0, 0) + 0.3 \times (0, 0, 255) = (178.5,\ 0,\ 76.5)$$
-
-![A strip blending red at t = 0 into blue at t = 1, with t = 0.3 marked at the colour (178.5, 0, 76.5), 70 percent red and 30 percent blue.](images/vec-lerp-colours.svg)
-
-Every gradient you've seen on a button is this formula, worked out once per pixel.
-
-## 2. Vectors and affine combinations
+## Affine combinations
 <!-- bite: d34df689-e280-4dce-915d-8a6a01ab1d81 -->
 
-There's a name for blends like this, which the curves lessons use. In the blend $(1 - t)A + tB$, the two weights, $(1 - t)$ and $t$, always add up to 1:
+There's a name for blends like this. In the blend $(1 - t)A + tB$, the two weights, $(1 - t)$ and $t$, always add up to 1:
 
 $$P = (1-t)P_1 + tP_2,\qquad (1 - t) + t = 1$$
 
@@ -213,39 +197,34 @@ The same idea works with three points. Inside a triangle $P_1P_2P_3$, start at $
 
 $$P = P_1 + \alpha_2(P_2 - P_1) + \alpha_3(P_3 - P_1) = (1 - \alpha_2 - \alpha_3)P_1 + \alpha_2P_2 + \alpha_3P_3$$
 
-Call $P_1$'s weight $\alpha_1 = 1 - \alpha_2 - \alpha_3$. Then $\alpha_1 + \alpha_2 + \alpha_3 = 1$ always. **This is a barycentric combination.** Graphics uses it to blend a triangle's corner colours, texture positions and normals across the inside of the triangle → [[computer-graphics/24-rasterisation|note 23]].
+Call $P_1$'s weight $\alpha_1 = 1 - \alpha_2 - \alpha_3$. Then $\alpha_1 + \alpha_2 + \alpha_3 = 1$ always. **This is a barycentric combination**, and the three weights are the point's **barycentric coordinates**.
 
 ## Seeing the three weights
 <!-- bite: 928bb8cc-ae4a-437c-bccf-950445668b13 -->
 
 Each weight is the area of the small triangle opposite that corner, divided by the whole triangle's area. They always add up to 1.
 
-![Barycentric coordinates: a point P inside triangle with corners A, B and C splits it into three smaller triangles, and each weight is the area of the triangle opposite a corner divided by the whole area.](images/barycentric-weights.svg)
+![Barycentric coordinates: a point P inside triangle with corners A, B and C splits it into three smaller triangles, and each weight is the area of the triangle opposite a corner divided by the whole area.](../../images/barycentric-weights.svg)
 
-## Rays: the same formula, aimed
+When all three weights are between 0 and 1, the point is inside the triangle. If one goes negative, the point is outside, beyond the edge opposite that corner.
+
+## A start and a direction
 <!-- bite: 882a8b18-9260-485c-b014-3bde0762d770 -->
 
-A ray in ray tracing is the same line formula, with a start point $O$ (the origin) and a direction $D$:
+You don't always have two points. Sometimes you have one start point $O$ and a direction $D$. The line is the same formula with $D$ in place of $B - A$:
 
 $$P(t) = O + tD$$
 
-To find where the ray hits something, you **solve for $t$**. A ray from $O = (0, 1)$ going $D = (1, 0.5)$ hits the wall $x = 4$ when $0 + t \times 1 = 4$, so $t = 4$, at the point $(0, 1) + 4 \times (1, 0.5) = (4, 3)$.
+To find where this line crosses something, you **solve for $t$**. A line from $O = (0, 1)$ going $D = (1, 0.5)$ crosses the line $x = 4$ when its $x$ part, $0 + t \times 1$, equals 4. So $t = 4$, at the point $(0, 1) + 4 \times (1, 0.5) = (4, 3)$.
 
-## Seeing the ray hit the wall
+## Seeing where it crosses
 <!-- bite: 30857b15-3d63-4934-af6b-a20014e93d4e -->
 
-The orange arrow is $D$, one step of the ray. Four of those steps reach the wall:
+The orange arrow is $D$, one step along the line. Four of those steps reach $x = 4$:
 
-![A ray from O (0, 1) in direction D = (1, 0.5) travels until it hits the wall x = 4 at t = 4, at the point (4, 3).](images/vec-ray-wall.svg)
+![A line from O (0, 1) in direction D = (1, 0.5) travels until it meets the line x = 4 at t = 4, at the point (4, 3).](../../images/vec-ray-wall.svg)
 
-A ray only goes forward, so only $t > 0$ counts. Every intersection test in [[computer-graphics/28-ray-tracing-and-path-tracing|ray tracing]] is "find the smallest positive $t$".
-
-## The big picture
-<!-- bite: e6d4ccc1-5b21-4d3a-8575-eb9f88f52cb9 -->
-
-You've now seen one formula do four jobs: draw a segment, move an object, blend a colour, aim a ray. Even DDA from [[computer-graphics/03-line-drawing-and-antialiasing-1|lesson 03]] is this formula in disguise: stepping $t$ up by $1/\text{steps}$ each time, and rounding $P(t)$ to a pixel.
-
-**In short:** pick a start, pick a direction and distance, and $t$ controls how far along that direction you go.
+If only $t > 0$ is allowed, the line starts at $O$ and goes one way only. That half-line is called a **ray**, and [[computer-graphics/28-ray-tracing-and-path-tracing|ray tracing]] is built on finding the smallest positive $t$ where a ray meets something.
 
 ## Common pitfalls
 <!-- bite: ec0e4de4-c8d7-4cff-a959-db13deb43a00 -->
@@ -301,29 +280,29 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   A + (B − A) simplifies to B, so it only ever gives one point. t lets you take part of the trip, so each value of t picks out a different point between A and B. That's what lets you draw the whole line, find the midpoint, or move an object smoothly from A to B.
+   A + (B − A) simplifies to B, so it only ever gives one point. t lets you take part of the trip, so each value of t picks out a different point between A and B. That's what lets you describe the whole line, find the midpoint, or move something smoothly from A to B.
 
    </details>
 
-5. <!-- q: mcq id="d3f14785" -->
-   An SVG path animation is halfway through drawing itself. Which range of t is drawn?
-
-   - [ ] 0.5 to 1
-   - [x] 0 to 0.5
-   - [ ] 0.25 to 0.75
-
-   <details><summary>Answer</summary>
-
-   0 to 0.5. The end value of t grows from 0 to 1 over the animation, so halfway through, the first half is drawn.
-
-   </details>
-
-6. <!-- q: gap id="e70cfeb7" answers="0.8;0.2" -->
+5. <!-- q: gap id="e70cfeb7" answers="0.8;0.2" -->
    Fill in the gaps. Written as a blend, P(0.2) = ___ × A + ___ × B.
 
    <details><summary>Answer</summary>
 
    0.8 and 0.2. (1 − t)A + tB with t = 0.2. Near the start, A has most of the weight.
+
+   </details>
+
+6. <!-- q: mcq id="f04a4090" -->
+   A point has barycentric weights 0.5, 0.7 and −0.2 in a triangle. Where is it?
+
+   - [ ] Inside the triangle
+   - [ ] On a corner
+   - [x] Outside the triangle
+
+   <details><summary>Answer</summary>
+
+   Outside. The weights add up to 1, but one is negative, so the point is beyond the edge opposite that corner.
 
    </details>
 
@@ -350,21 +329,21 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
-3. <!-- q: gap id="dbeee735" answers="200;100;100" -->
-   Fill in the gaps. Lerping from the colour (100, 200, 0) to (250, 50, 150) at t = 2/3 gives (___, ___, ___).
-
-   <details><summary>Answer</summary>
-
-   (200, 100, 100). The trip is (150, −150, 150), and two-thirds of it is (100, −100, 100). Add it to the start: (100 + 100, 200 − 100, 0 + 100).
-
-   </details>
-
-4. <!-- q: exact id="765b1d49" answer="3" -->
-   A ray starts at O = (1, 0) with direction D = (2, 1). For what t does it reach the line y = 3?
+3. <!-- q: exact id="765b1d49" answer="3" -->
+   A line starts at O = (1, 0) with direction D = (2, 1). For what t does it reach the line y = 3?
 
    <details><summary>Answer</summary>
 
    3. y = 0 + t × 1 = 3 gives t = 3, at the point (1, 0) + 3(2, 1) = (7, 3).
+
+   </details>
+
+4. <!-- q: exact id="4f43129b" answer="35" -->
+   A tank's temperature is 20 °C at the start of a heating run and 80 °C at the end. Lerping between them, what is it at t = 0.25?
+
+   <details><summary>Answer</summary>
+
+   35 °C. (1 − 0.25) × 20 + 0.25 × 80 = 15 + 20 = 35. Lerp works on any quantity you can add and scale.
 
    </details>
 
@@ -381,24 +360,24 @@ Work each one out on paper first, then type your answer.
 <!-- bite: 2c2ac9c9-f349-442d-a51f-2140ef75789f -->
 
 1. **Write `lerp(a, b, t)` in Python** for tuples of any length, and use it to print 11 points from $(1, 2)$ to $(4, 6)$ for $t = 0, 0.1, \dots, 1$. **Done when** the 6th point is $(2.5, 4.0)$ and the last is $(4.0, 6.0)$.
-2. **Make a gradient.** Use the same function to print 5 colours from black $(0, 0, 0)$ to orange $(255, 165, 0)$. **Done when** the middle one is $(127.5, 82.5, 0)$.
+2. **Solve for $t$.** Write `cross_x(o, d, x)` that returns the $t$ where $O + tD$ reaches the vertical line at $x$, or `None` when $D$ has no $x$ part. **Done when** `cross_x((0, 1), (1, 0.5), 4)` gives `4.0` and `cross_x((0, 1), (0, 1), 4)` gives `None`.
 
 ## Before moving on
 <!-- bite: 5a14a7a5-7e84-490f-b120-757aa27eccb5 -->
 
-You can read $P(t) = A + t(B - A)$ as "start plus a fraction of the trip", find any point by the three steps, say what $t$ outside 0 to 1 does, and switch to the blend form $(1 - t)A + tB$ for colours. **Next:** [[computer-graphics/13-vectors-3|Vectors 3: The Dot and Cross Products]]. So far we've only added and scaled vectors. Lighting asks a new question: how much do two vectors point the same way? That needs a way to multiply them.
+You can read $P(t) = A + t(B - A)$ as "start plus a fraction of the trip", find any point by the three steps, say what $t$ outside 0 to 1 does, switch to the blend form $(1 - t)A + tB$, and solve $O + tD$ for where a line crosses another. **Next:** [[mathematics/04-linear-algebra/02-vectors/03-vectors-3|Vectors 3: The Dot and Cross Products]]. So far we've only added and scaled vectors. The next question is: how much do two vectors point the same way? That needs a way to multiply them.
 
 ## Related
 <!-- bite: 720b050a-d54d-4d6e-9339-0b598eb14d53 -->
 
-- [[computer-graphics/11-vectors-1|Vectors 1]] — points, vectors and $B - A$
-- [[computer-graphics/16-curves-1|Curves 1]] — the same formula, used three times, makes a curve
-- [[computer-graphics/10-clipping|Clipping]] — Liang–Barsky works with the range of $t$
-- [[computer-graphics/index|Computer graphics map]]
+- [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|Vectors 1]]: points, vectors and $B - A$
+- [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes|Lines and planes in space]]: the same line formula in 3D, and planes
+- [[computer-graphics/12-vectors-in-graphics-2|Vectors in Graphics 2]]: lerp on colours, rays and triangles
+- [[mathematics/04-linear-algebra/index|Linear algebra map]]
 
 ## About this lesson
 <!-- bite: da5026b9-fff3-4094-9fb7-d2118b0f3dbf -->
 
-**Level:** Beginner. **Covers:** the parametric line $P(t) = A + t(B - A)$; what $t$ is and where it comes from; why $B - A$ alone is not a point and why $t$ is needed; finding a fraction of the way; $t$ outside 0 to 1; partial ranges (stroke drawing, splitting, trimming); the blend form and lerp; colours; affine and barycentric combinations; rays $O + tD$.
+**Level:** Beginner. **Covers:** the parametric line $P(t) = A + t(B - A)$; what $t$ is and where it comes from; why $B - A$ alone is not a point and why $t$ is needed; finding a fraction of the way; $t$ outside 0 to 1; partial ranges; the blend form and lerp; affine and barycentric combinations; a line from a start and a direction, $O + tD$, and solving for $t$.
 
-Part 2 of 3 on vectors, in Part 1 of the course. Built from the author's study conversation on vectors (his two summaries are quoted in "In your own words"), plus the affine and barycentric sections that used to open the curves note.
+Part 2 of 4 on vectors. Built from the author's study conversation on vectors (his two summaries are quoted in "In your own words"). It was part of computer graphics until 2026-12-01, when vectors moved to maths and graphics kept only its own uses.

@@ -417,7 +417,7 @@ You are done with this lesson when you can:
 <!-- bite: 69b245ec-8303-4426-b0e3-2d904767fecb -->
 
 - [[03-coordinate-geometry/01-coordinate-geometry|Coordinate Geometry]] — the two-dimensional version, and where the dot product first appeared
-- [[04-linear-algebra/02-vectors/01-vectors|Vectors]] — the same objects, developed as algebra
+- [[04-linear-algebra/02-vectors/01-vectors-1|Vectors 1]]–[[04-linear-algebra/02-vectors/04-vectors-4|4]] — the same objects, from the journey from A to B to any number of dimensions
 - [[04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|Systems of Linear Equations]] — intersecting several planes at once
 
 ## About this lesson

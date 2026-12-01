@@ -10,9 +10,9 @@
 
 <!-- COVERAGE:START -->
 
-**40 of 615 single-language lessons have a companion.**
+**40 of 621 single-language lessons have a companion.**
 
-By area: backend 240 · dsa 67 · machine-learning 39 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · game-development 2 · programming-language-theory 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1 · research 1
+By area: backend 246 · dsa 67 · machine-learning 39 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · game-development 2 · programming-language-theory 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1 · research 1
 
 | Priority | Lesson | Written in | Companion |
 |---|---|---|---|
@@ -45,8 +45,7 @@ By area: backend 240 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | SWE 103 core | [[architecture/02-building-blocks/04-messaging-and-async/index\|architecture/02-building-blocks/04-messaging-and-async/index]] | TS/JS | [[architecture/02-building-blocks/04-messaging-and-async/in-other-languages\|✅]] |
 | SWE 103 core | [[architecture/02-building-blocks/05-communication/index\|architecture/02-building-blocks/05-communication/index]] | TS/JS | [[architecture/02-building-blocks/05-communication/in-other-languages\|✅]] |
 | SWE 103 core | [[architecture/03-architectural-patterns/01-monolith-microservices-serverless/index\|architecture/03-architectural-patterns/01-monolith-microservices-serverless/index]] | TS/JS | [[architecture/03-architectural-patterns/01-monolith-microservices-serverless/in-other-languages\|✅]] |
-| SWE 103 core | [[backend/01-foundations/03-the-request-lifecycle/index\|backend/01-foundations/03-the-request-lifecycle/index]] | TS/JS | — |
-| SWE 103 core | [[backend/01-foundations/04-runtime-and-concurrency-models/index\|backend/01-foundations/04-runtime-and-concurrency-models/index]] | TS/JS | — |
+| SWE 103 core | [[backend/07-auth/03-authentication-3/index\|backend/07-auth/03-authentication-3/index]] | TS/JS | — |
 | SWE 103 core | [[backend/07-auth/07-oauth-1/index\|backend/07-auth/07-oauth-1/index]] | TS/JS | — |
 | SWE 103 core | [[databases/04-b-trees-and-indexes/index\|databases/04-b-trees-and-indexes/index]] | Python | [[databases/04-b-trees-and-indexes/in-other-languages\|✅]] |
 | SWE 103 core | [[databases/07-join-algorithms-and-the-optimiser/index\|databases/07-join-algorithms-and-the-optimiser/index]] | Python | [[databases/07-join-algorithms-and-the-optimiser/in-other-languages\|✅]] |
@@ -56,6 +55,7 @@ By area: backend 240 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | SWE 103 core | [[networking/11-http-evolution/index\|networking/11-http-evolution/index]] | TS/JS | [[networking/11-http-evolution/in-other-languages\|✅]] |
 | SWE 103 core | [[networking/12-tls-and-transport-security/index\|networking/12-tls-and-transport-security/index]] | TS/JS | [[networking/12-tls-and-transport-security/in-other-languages\|✅]] |
 | SWE 101 optional | [[architecture/03-architectural-patterns/05-transactional-outbox/index\|architecture/03-architectural-patterns/05-transactional-outbox/index]] | TS/JS | [[architecture/03-architectural-patterns/05-transactional-outbox/in-other-languages\|✅]] |
+| SWE 101 optional | [[backend/07-auth/01-authentication-1/index\|backend/07-auth/01-authentication-1/index]] | TS/JS | — |
 | SWE 101 optional | [[backend/15-testing-and-hardening/02-testing-a-backend/index\|backend/15-testing-and-hardening/02-testing-a-backend/index]] | TS/JS | — |
 | SWE 101 optional | [[concepts/01-best-practices/01-clean-code/index\|concepts/01-best-practices/01-clean-code/index]] | TS/JS | — |
 | SWE 101 optional | [[concepts/02-design-patterns/01-creational-patterns/index\|concepts/02-design-patterns/01-creational-patterns/index]] | TS/JS | — |
@@ -77,7 +77,8 @@ By area: backend 240 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | other | [[artificial-intelligence/02-uninformed-search/08-uniform-cost-search-2\|artificial-intelligence/02-uninformed-search/08-uniform-cost-search-2]] | Python | — |
 | other | [[artificial-intelligence/03-heuristic-search/05-a-star-search-2\|artificial-intelligence/03-heuristic-search/05-a-star-search-2]] | Python | — |
 | other | [[artificial-intelligence/04-adversarial-search/03-minimax-2\|artificial-intelligence/04-adversarial-search/03-minimax-2]] | Python | — |
-| other | [[backend/01-foundations/02-http-servers\|backend/01-foundations/02-http-servers]] | TS/JS | — |
+| other | [[backend/01-foundations/03-the-request-lifecycle-1/index\|backend/01-foundations/03-the-request-lifecycle-1/index]] | TS/JS | — |
+| other | [[backend/01-foundations/06-runtime-and-concurrency-models-1/index\|backend/01-foundations/06-runtime-and-concurrency-models-1/index]] | TS/JS | — |
 | other | [[backend/02-networking-and-protocols/01-tcp-ip-1/index\|backend/02-networking-and-protocols/01-tcp-ip-1/index]] | TS/JS | — |
 | other | [[backend/02-networking-and-protocols/02-tcp-ip-2/index\|backend/02-networking-and-protocols/02-tcp-ip-2/index]] | TS/JS | — |
 | other | [[backend/02-networking-and-protocols/03-http-internals-1/index\|backend/02-networking-and-protocols/03-http-internals-1/index]] | TS/JS | — |
@@ -122,6 +123,11 @@ By area: backend 240 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | other | [[backend/06-data-modelling/08-read-replicas-2/index\|backend/06-data-modelling/08-read-replicas-2/index]] | TS/JS | — |
 | other | [[backend/06-data-modelling/09-sharding-1/index\|backend/06-data-modelling/09-sharding-1/index]] | TS/JS | — |
 | other | [[backend/06-data-modelling/10-sharding-2/index\|backend/06-data-modelling/10-sharding-2/index]] | TS/JS | — |
+| other | [[backend/07-auth/02-authentication-2/index\|backend/07-auth/02-authentication-2/index]] | TS/JS | — |
+| other | [[backend/07-auth/04-authentication-4/index\|backend/07-auth/04-authentication-4/index]] | TS/JS | — |
+| other | [[backend/07-auth/06-authorization-2/index\|backend/07-auth/06-authorization-2/index]] | TS/JS | — |
+| other | [[backend/07-auth/08-oauth-2/index\|backend/07-auth/08-oauth-2/index]] | TS/JS | — |
+| other | [[backend/07-auth/09-oauth-3/index\|backend/07-auth/09-oauth-3/index]] | TS/JS | — |
 | other | [[backend/08-cross-cutting/01-validation-and-dtos-1/index\|backend/08-cross-cutting/01-validation-and-dtos-1/index]] | TS/JS | — |
 | other | [[backend/08-cross-cutting/02-validation-and-dtos-2/index\|backend/08-cross-cutting/02-validation-and-dtos-2/index]] | TS/JS | — |
 | other | [[backend/08-cross-cutting/03-configuration-and-secrets/index\|backend/08-cross-cutting/03-configuration-and-secrets/index]] | TS/JS | — |
@@ -574,7 +580,7 @@ By area: backend 240 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | other | [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes\|mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes]] | Python | — |
 | other | [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces\|mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces]] | Python | — |
 | other | [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants\|mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants]] | Python | — |
-| other | [[mathematics/04-linear-algebra/02-vectors/01-vectors\|mathematics/04-linear-algebra/02-vectors/01-vectors]] | Python | — |
+| other | [[mathematics/04-linear-algebra/02-vectors/04-vectors-4\|mathematics/04-linear-algebra/02-vectors/04-vectors-4]] | Python | — |
 | other | [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination\|mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination]] | Python | — |
 | other | [[mathematics/04-linear-algebra/04-vector-spaces/01-vector-spaces\|mathematics/04-linear-algebra/04-vector-spaces/01-vector-spaces]] | Python | — |
 | other | [[mathematics/04-linear-algebra/05-linear-transformations/01-linear-transformations\|mathematics/04-linear-algebra/05-linear-transformations/01-linear-transformations]] | Python | — |

@@ -9,7 +9,7 @@ Visible surface detection works out which surfaces the viewer can actually see.
 ## Before you start
 <!-- bite: becefebf-75dd-48fd-b7c4-9421e88fc3e7 -->
 
-You can take a dot product ([[computer-graphics/13-vectors-3|Vectors 3]]), and you know a plane can be written $Ax + By + Cz + D = 0$ with normal $(A, B, C)$.
+You can take a dot product ([[mathematics/04-linear-algebra/02-vectors/03-vectors-3|maths Vectors 3]]), and you know a plane can be written $Ax + By + Cz + D = 0$ with normal $(A, B, C)$.
 
 **After this note you will be able to:**
 1. Classify a visibility method as object-space or image-space.

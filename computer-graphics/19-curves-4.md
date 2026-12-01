@@ -9,7 +9,7 @@ de Casteljau's algorithm finds a Bézier point by repeated line steps, and the s
 ## Before you start
 <!-- bite: 5e87a314-f986-4d38-9d66-0904a266c15e -->
 
-You can build a Bézier point in layers ([[computer-graphics/17-curves-2|Curves 2]]), evaluate a cubic and its end velocities ([[computer-graphics/18-curves-3|Curves 3]]), and use the dot product ([[computer-graphics/13-vectors-3|Vectors 3]]).
+You can build a Bézier point in layers ([[computer-graphics/17-curves-2|Curves 2]]), evaluate a cubic and its end velocities ([[computer-graphics/18-curves-3|Curves 3]]), and use the dot product ([[mathematics/04-linear-algebra/02-vectors/03-vectors-3|maths Vectors 3]]).
 
 **After this note you will be able to:**
 1. Run de Casteljau by hand and read off the control points of each half.

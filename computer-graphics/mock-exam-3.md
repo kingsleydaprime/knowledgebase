@@ -244,7 +244,7 @@ Describe the three terms of the Blinn–Phong lighting model and the halfway vec
 3. $N \cdot H \approx 0.949$, and $0.949^8 \approx 0.656$, so specular $= 0.3 \times 0.656 \approx 0.197$. (1 mark)
 4. $I \approx 0.56 + 0.197 = 0.757$. (1 mark)
 
-**Revise:** [[computer-graphics/25-shading-and-lighting|Shading and Lighting]], [[computer-graphics/13-vectors-3|Vectors 3: The Dot and Cross Products]].
+**Revise:** [[computer-graphics/25-shading-and-lighting|Shading and Lighting]], [[computer-graphics/13-vectors-in-graphics-3|Vectors in Graphics 3: Lighting, Normals and the Camera]].
 
 </details>
 

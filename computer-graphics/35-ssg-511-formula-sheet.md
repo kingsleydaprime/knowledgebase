@@ -70,7 +70,7 @@ $N_i\cdot D < 0$ entering (keep the largest as $t_E$); $N_i \cdot D > 0$ leaving
 
 **3D:** 6-bit codes; in clip space, inside means $-w \le x, y, z \le w$.
 
-## Vectors → [[computer-graphics/11-vectors-1|notes 11]]–[[computer-graphics/13-vectors-3|13]]
+## Vectors → [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|maths Vectors 1]]–[[mathematics/04-linear-algebra/02-vectors/03-vectors-3|3]], [[computer-graphics/11-vectors-in-graphics-1|notes 11]]–[[computer-graphics/13-vectors-in-graphics-3|13]]
 
 **From A to B, length, unit vector, angle**
 

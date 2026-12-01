@@ -10,7 +10,7 @@ A vector space is any collection of things you can add together and scale up or 
 <!-- bite: 5342c682-2b9b-4772-9e00-ff895cbbe015 -->
 
 - You can run Gaussian elimination and read off a rank — [[03-systems-of-linear-equations/01-gaussian-elimination|systems of linear equations]].
-- You are comfortable with vector arithmetic in $n$ dimensions — [[02-vectors/01-vectors|vectors]].
+- You are comfortable with vector arithmetic in $n$ dimensions — [[02-vectors/04-vectors-4|Vectors 4]].
 - Helpful: [[03-proof-techniques|proof techniques]], since this lesson is about checking axioms.
 
 **What you will be able to do after this lesson:**

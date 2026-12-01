@@ -250,7 +250,7 @@ $\vec{AB} = ($ ___ , ___ $)$, and its length is ___.
 
 $\vec{AB} = B - A = (7 - 2,\ 3 - (-1)) = (5, 4)$. Length: $\sqrt{5^2 + 4^2} = \sqrt{41} \approx 6.403$.
 
-**Revise:** [[computer-graphics/11-vectors-1|Vectors 1: Points, Vectors and the Journey from A to B]].
+**Revise:** [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|Vectors 1 (maths): Points, Vectors and the Journey from A to B]].
 
 </details>
 
@@ -263,7 +263,7 @@ A ball moves in a straight line from $(4, 8)$ to $(12, 0)$. Using $P(t) = A + t(
 
 $B - A = (8, -8)$. $P(\tfrac14) = (4, 8) + \tfrac14(8, -8) = (4 + 2,\ 8 - 2) = (6, 6)$.
 
-**Revise:** [[computer-graphics/12-vectors-2|Vectors 2: The Line Between Two Points]].
+**Revise:** [[mathematics/04-linear-algebra/02-vectors/02-vectors-2|Vectors 2 (maths): The Line Between Two Points]].
 
 </details>
 
@@ -276,7 +276,7 @@ Find the angle, in degrees, between the vectors $a = (1, 2, 2)$ and $b = (2, 0, 
 
 $a \cdot b = 2 + 0 + 2 = 4$. $|a| = \sqrt{1 + 4 + 4} = 3$ and $|b| = \sqrt{4 + 0 + 1} = \sqrt5$. So $\cos\theta = \frac{4}{3\sqrt5} \approx 0.596$, and $\theta \approx 53.4°$.
 
-**Revise:** [[computer-graphics/13-vectors-3|Vectors 3: The Dot and Cross Products]].
+**Revise:** [[mathematics/04-linear-algebra/02-vectors/03-vectors-3|Vectors 3 (maths): The Dot and Cross Products]].
 
 </details>
 
@@ -289,7 +289,7 @@ A floor's normal is $N = (0, 1, 0)$, straight up. The light is in the direction 
 
 $L = \frac{(1, 1, 0)}{\sqrt2} \approx (0.707, 0.707, 0)$. $N \cdot L \approx 0.707$: the light comes in at 45°, so the floor gets about 71% of full brightness. Forgetting to normalise would give 1, which is wrong.
 
-**Revise:** [[computer-graphics/13-vectors-3|Vectors 3]] (Lambert lighting).
+**Revise:** [[computer-graphics/13-vectors-in-graphics-3|Vectors in Graphics 3]] (Lambert lighting).
 
 </details>
 
@@ -306,7 +306,7 @@ $$\vec{AB} \times \vec{AC} = (2 \cdot 3 - 0 \cdot 0,\ 0 \cdot (-1) - (-1) \cdot 
 
 Check: $(6,3,2) \cdot (-1,2,0) = 0$ and $(6,3,2) \cdot (-1,0,3) = 0$, so it is at right angles to both sides.
 
-**Revise:** [[computer-graphics/13-vectors-3|Vectors 3: The Dot and Cross Products]].
+**Revise:** [[mathematics/04-linear-algebra/02-vectors/03-vectors-3|Vectors 3 (maths): The Dot and Cross Products]].
 
 </details>
 

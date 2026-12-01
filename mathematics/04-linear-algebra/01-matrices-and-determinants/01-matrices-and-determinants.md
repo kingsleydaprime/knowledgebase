@@ -467,7 +467,7 @@ You are done with this lesson when you can:
 
 **Recap for later lookup:** $(AB)_{ij}$ is row $i$ of $A$ dotted with column $j$ of $B$; $(m\times n)(n\times p) = (m\times p)$; multiplication is associative but **not** commutative; $\det\begin{pmatrix}a&b\\c&d\end{pmatrix} = ad-bc$ and equals the area scale factor; $\det(AB) = \det A\det B$; $A^{-1} = \frac{1}{\det A}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$; $\det A = 0$ means singular, no inverse, never exactly one solution; $(AB)^{-1} = B^{-1}A^{-1}$.
 
-**Next:** [[02-vectors/01-vectors|Vectors]] — the objects matrices act *on*, developed algebraically and in any number of dimensions.
+**Next:** [[02-vectors/01-vectors-1|Vectors 1]] — the objects matrices act *on*, from the journey from A to B up to any number of dimensions in Vectors 4.
 
 ## Related
 <!-- bite: dfba3691-b79e-44f6-972c-bdcd22ba9211 -->

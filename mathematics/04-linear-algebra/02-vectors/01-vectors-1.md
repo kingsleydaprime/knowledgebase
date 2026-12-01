@@ -1,5 +1,5 @@
 ---
-id: 2624171f-c76c-4e6a-ae26-47942b23dede
+id: 4afcaeaf-20a5-4cd6-aace-de5f0201b37a
 ---
 
 # Vectors 1: Points, Vectors and the Journey from A to B
@@ -9,31 +9,30 @@ A vector is a quantity with a size and a direction, like "walk 3 steps right and
 ## Before you start
 <!-- bite: 2bd52e96-e21b-4511-a991-bcf8be143b1e -->
 
-You can plot a point like $(1, 2)$ on graph paper, you know Pythagoras ($c^2 = a^2 + b^2$), and you have met the line from $(x_1, y_1)$ to $(x_2, y_2)$ in [[computer-graphics/03-line-drawing-and-antialiasing-1|Line Drawing 1]].
+You can plot a point like $(1, 2)$ on graph paper, and you know Pythagoras ($c^2 = a^2 + b^2$). [[mathematics/03-geometry-trigonometry/03-coordinate-geometry/01-coordinate-geometry|Coordinate geometry]] covers both if you need a refresher.
 
 **After this lesson you will be able to:**
 1. Say the difference between a point and a vector, in one sentence each.
 2. Find the vector from one point to another, and explain why it is "end minus start".
 3. Find a vector's length and its unit vector, and the angle it makes with the x-axis.
-4. Add vectors, scale them, and say why graphics stores a fourth number $w$.
+4. Add vectors and scale them.
 
 ## What vectors are
 <!-- bite: 75238731-2053-48df-bc31-d4decaaffb3b -->
 
-A vector is a quantity with two parts: how far (its **magnitude**) and which way (its **direction**). In computer graphics, vectors are everywhere. They hold the corners of every shape, the direction a light shines, the direction a surface faces, how far a character moves between two frames, and even colours.
+A vector is a quantity with two parts: how far (its **magnitude**) and which way (its **direction**). A push of 5 newtons isn't the whole story until you say which way it pushes. A car's speed isn't its velocity until you say where it's heading. Vectors carry both.
 
-This topic is big, so it comes in three parts, listed next.
+They turn up everywhere: forces and velocities in physics, the corners of every shape in computer graphics, the rows of a table of data in machine learning. This topic is big, so it comes in four parts, listed next.
 
-## The three parts of vectors
+## The four parts of vectors
 <!-- bite: e7339adb-fd28-47ec-9c33-ad7b53d10298 -->
 
 Each part is one sitting, and each one needs the part before it:
 
 1. **Points, vectors and the journey from A to B** (this part): what a vector is, and the vector from one point to another.
 2. **The line between two points**: using that vector and a number $t$ to reach every point between A and B.
-3. **The dot and cross products**: two ways to multiply vectors, and why lighting needs them.
-
-After these three, [[computer-graphics/14-2d-and-3d-transformations|transformations]] move vectors with matrices, and the [[computer-graphics/16-curves-1|curves]] lessons build smooth curves out of part 2.
+3. **The dot and cross products**: two ways to multiply vectors, and what each answer means.
+4. **Vectors with any number of parts**: the same rules in 50 or 50,000 dimensions, projection, and comparing documents.
 
 ## The kid version
 <!-- bite: d1508c38-f684-4223-b351-5c699402a1ac -->
@@ -61,11 +60,11 @@ Think of a vector as a set of instructions for getting from one place to another
 ## Points and vectors
 <!-- bite: 9b3ccca9-ef31-4651-a56c-1a35b5196a8e -->
 
-Remember the line from lesson 03, from $(x_1, y_1)$ to $(x_2, y_2)$? Its two end points are **points**: they are places on the screen. The move from one to the other is a **vector**.
+Take two points on graph paper, $(1, 2)$ and $(4, 6)$. Each one is a **point**: a place. The move from one to the other is a **vector**.
 
 The picture shows the same vector, $(3, 4)$, "3 right, 4 up", drawn from three different starting points. From $(1, 2)$ it lands on $(4, 6)$. From $(6, 0)$ it lands on $(9, 4)$. Same journey every time, different destination every time.
 
-![The same vector (3, 4) drawn three times: from (1, 2) it lands on (4, 6), from (6, 0) it lands on (9, 4), and from the origin (0, 0) it lands on (3, 4).](images/vec-point-vs-vector.svg)
+![The same vector (3, 4) drawn three times: from (1, 2) it lands on (4, 6), from (6, 0) it lands on (9, 4), and from the origin (0, 0) it lands on (3, 4).](../../images/vec-point-vs-vector.svg)
 
 That's why a vector has two parts, how far and which way, and no "where".
 
@@ -76,7 +75,7 @@ Look at the green arrow in that picture. It starts at the origin $(0, 0)$, and i
 
 That's the one special case where they look the same, and it's why it can feel like points and vectors are the same thing. They are not. As soon as you start anywhere else, the vector $(3, 4)$ and the point you land on are different numbers.
 
-So now we know what a vector is. The question graphics asks all the time is: I'm at one point and I want to get to another. What's the vector?
+So now we know what a vector is. The question that comes up all the time is: I'm at one point and I want to get to another. What's the vector?
 
 ## The vector from A to B
 <!-- bite: 0d0c3aa6-465e-4137-a351-7befa814a5f2 -->
@@ -97,7 +96,7 @@ $$\vec{AB} = B - A = (x_2 - x_1,\ y_2 - y_1) = (4 - 1,\ 6 - 2) = (3, 4)$$
 
 The red arrow is $\vec{AB}$. The orange dashes are the 3 across, and the green dashes the 4 up. Together they make a right-angled triangle, and the arrow is its long side.
 
-![The vector from A (1, 2) to B (4, 6): 3 across in orange and 4 up in green make a right triangle, the red arrow is its long side of length 5, and it makes about 53.1 degrees with the x-axis.](images/vec-a-to-b.svg)
+![The vector from A (1, 2) to B (4, 6): 3 across in orange and 4 up in green make a right triangle, the red arrow is its long side of length 5, and it makes about 53.1 degrees with the x-axis.](../../images/vec-a-to-b.svg)
 
 A memory trick for the order: **head minus tail**. The arrowhead is the destination, the tail is where you start, and you always write head minus tail.
 
@@ -108,7 +107,7 @@ $\vec{AB}$ means "start at A, end at B". $\vec{BA}$ means "start at B, end at A"
 
 $$\vec{BA} = A - B = (1 - 4,\ 2 - 6) = (-3, -4) = -\vec{AB}$$
 
-![Two panels. Left: A to B = B minus A = (3, 4), an arrow from A up to B. Right: B to A = A minus B = (minus 3, minus 4), an arrow from B down to A. Both have length 5.](images/vec-ab-vs-ba.svg)
+![Two panels. Left: A to B = B minus A = (3, 4), an arrow from A up to B. Right: B to A = A minus B = (minus 3, minus 4), an arrow from B down to A. Both have length 5.](../../images/vec-ab-vs-ba.svg)
 
 Mix up the order and every sign comes out wrong, so always write it as end minus start.
 
@@ -121,7 +120,7 @@ $$\text{start} + \text{journey} = \text{destination}, \qquad B = A + \vec{AB} = 
 
 Rearranged, journey = destination − start, which is $\vec{AB} = B - A$ again. Same idea, just flipped.
 
-Remember this one: **subtract to find the journey, add to apply the journey.** Everything else (distance, direction, angles, lines) comes from those two moves. In graphics, adding a vector to a point is how you move a point along a direction.
+Remember this one: **subtract to find the journey, add to apply the journey.** Everything else (distance, direction, angles, lines) comes from those two moves. Adding a vector to a point is how you move a point along a direction.
 
 ## Length: how far
 <!-- bite: 2ab74a48-d67a-4629-b08a-1cb25dedd1d5 -->
@@ -137,13 +136,13 @@ In general, for a vector $(x, y)$ the length is $\sqrt{x^2 + y^2}$. In 3D, with 
 ## Direction: the unit vector
 <!-- bite: ab825cfc-f4c5-41bf-ab84-c0a6843b2a28 -->
 
-Sometimes you care which way something points but not how far: which way a surface faces, or which way the light comes from. Then you divide the vector by its own length. What's left has length exactly 1, and it keeps only the direction:
+Sometimes you care which way something points but not how far: which way a surface faces, or which way the wind blows. Then you divide the vector by its own length. What's left has length exactly 1, and it keeps only the direction:
 
 $$\hat{v} = \frac{\vec{AB}}{|\vec{AB}|} = \frac{(3, 4)}{5} = (0.6,\ 0.8)$$
 
-![The vector (3, 4) of length 5 drawn from the origin, and the unit vector (0.6, 0.8) along it, which ends on the circle of radius 1.](images/vec-unit-vector.svg)
+![The vector (3, 4) of length 5 drawn from the origin, and the unit vector (0.6, 0.8) along it, which ends on the circle of radius 1.](../../images/vec-unit-vector.svg)
 
-Check: $\sqrt{0.6^2 + 0.8^2} = \sqrt{0.36 + 0.64} = 1$. ✓ This is called **normalising**, and lighting can't work without it, as part 3 shows.
+Check: $\sqrt{0.6^2 + 0.8^2} = \sqrt{0.36 + 0.64} = 1$. ✓ This is called **normalising**. Part 3 shows why the angle formula needs it.
 
 ## The angle with the x-axis
 <!-- bite: 96a19a09-c4a2-4dc7-a04c-4af00bedd18b -->
@@ -162,46 +161,28 @@ Two more moves you'll use everywhere:
 1. **Adding** two vectors means following one and then the other, tip to tail. You add the matching parts: $(3, 1) + (1, 2) = (4, 3)$.
 2. **Scaling** a vector means multiplying every part by one number. $2 \times (1, 2) = (2, 4)$ goes twice as far the same way. $-1 \times (1, 2) = (-1, -2)$ turns it round.
 
-![Left: u = (3, 1) followed tip to tail by v = (1, 2) reaches u + v = (4, 3). Right: v = (1, 2), 2v = (2, 4) twice as long, and minus v = (minus 1, minus 2) pointing the other way.](images/vec-add-and-scale.svg)
+![Left: u = (3, 1) followed tip to tail by v = (1, 2) reaches u + v = (4, 3). Right: v = (1, 2), 2v = (2, 4) twice as long, and minus v = (minus 1, minus 2) pointing the other way.](../../images/vec-add-and-scale.svg)
 
 So "move 2× further along a direction" is just scaling, and a trip with a turn in it is two vectors added. Keep scaling in mind: part 2 is built on it.
 
-## What vectors hold in graphics
-<!-- bite: bd2db549-a78d-464e-87fc-19d35da395e0 -->
+## What vectors hold
+<!-- bite: d18b077e-167f-4fb2-acea-089d464192e9 -->
 
-Now you can see why graphics stores almost everything as vectors:
+Now you can see why so much is stored as vectors:
 
-1. **Points and positions**: the $(x, y, z)$ corners (vertices) of every shape.
-2. **Directions**: the way a surface faces (its **normal**), the way the light shines, the way the camera looks.
-3. **Movements**: how far an object moves between two frames, and its speed (velocity).
-4. **Colours**: red, green and blue as three numbers, (R, G, B), with a fourth for transparency in RGBA. Treating a colour as a vector means you can blend colours with the same maths.
+1. **Positions**: the corners of a shape, a robot arm's hand, a ship on a map.
+2. **Directions**: the way a surface faces, the way the wind blows, the way a camera looks.
+3. **Movements**: how far something moves, and its velocity.
+4. **Lists of measurements**: a colour as (red, green, blue), a house as (rooms, size, age). The same maths works on them, even though they aren't arrows in space. Part 4 is about exactly this.
 
-A position and a direction are both three numbers, but they behave differently when you move a shape. The next section shows how the computer keeps them apart.
-
-## Points and directions in the computer: w
-<!-- bite: 3d04530e-78b7-45f8-837f-b5b397d218aa -->
-
-Move a whole scene 5 to the right. Every corner should move. But the direction a light shines should not change at all: "straight up" is still straight up.
-
-So graphics adds a fourth number, $w$. **A point gets $w = 1$; a direction gets $w = 0$.** When a [[computer-graphics/14-2d-and-3d-transformations|transformation]] matrix moves things, the move is multiplied by $w$: a point picks it up once, a direction picks it up zero times.
-
-![Translating by (5, 0): the point (1, 2) with w = 1 moves to (6, 2), while the direction (0, 1) with w = 0, drawn as an arrow, still points straight up after the move.](images/vec-point-vs-direction-w.svg)
-
-This is exactly the point-versus-vector idea from the start of the lesson, stored as one number. These four-number vectors $(x, y, z, w)$ are called **homogeneous coordinates**, and lesson 14 does the matrix side.
-
-## "Vector graphics" means something else
-<!-- bite: f608338e-8c96-4e52-acb8-d816a7c96e4a -->
-
-Careful: you'll also hear "vector graphics", and that is a different meaning. A **vector graphics** image (an SVG file, a PDF drawing, a font) stores shapes as maths: lines, curves and fills. A **raster** image (a photo, a PNG) stores a grid of pixels.
-
-Vector graphics can be scaled to any size without going blocky, because the computer redraws the shapes at the new size. The curves inside them are Bézier curves, which you'll build in the curves lessons. Both meanings come from the same root: describing things with directions and coordinates instead of pixels.
+Each subject that uses vectors adds its own twist. Computer graphics, for example, keeps points and directions apart with a fourth number: see [[computer-graphics/11-vectors-in-graphics-1|Vectors in Graphics 1]].
 
 ## Common pitfalls
 <!-- bite: 120e5b26-66b5-46a1-85b9-328bce81cb21 -->
 
 1. **Start minus end.** $A - B$ gives the vector from B to A, pointing the wrong way. Always head minus tail.
 2. **Treating the vector as a place.** $B - A = (3, 4)$ is a journey, not a point on the line from A to B. Part 2 shows this one in a picture.
-3. **Forgetting to normalise.** A direction used for lighting must have length 1, or the maths comes out too bright or too dark.
+3. **Forgetting to normalise.** When only the direction matters, divide by the length first, or the length sneaks into every answer.
 4. **Using $\tan^{-1}(y/x)$ for a vector pointing left.** It gives the opposite direction. Use `atan2`.
 
 ## Check your understanding
@@ -258,17 +239,16 @@ Try each one before you open the answer.
 
    </details>
 
-6. <!-- q: mcq id="7e59ce1a" -->
-   A scene is moved 10 units to the right. Which of these changes?
+6. <!-- q: mcq id="d2b29137" -->
+   A boat's velocity is (0, 4) km/h and the current pushes it (3, 0) km/h. Which vector is the boat's real velocity over the ground?
 
-   - [x] A vertex stored as (2, 3, 0, 1)
-   - [ ] A light direction stored as (0, −1, 0, 0)
-   - [ ] Both
-   - [ ] Neither
+   - [ ] (3, −4)
+   - [x] (3, 4)
+   - [ ] (0, 12)
 
    <details><summary>Answer</summary>
 
-   Only the vertex. It has w = 1, so it picks up the move. The light direction has w = 0, so it ignores the move and still points straight down.
+   (3, 4). Two pushes at once add tip to tail: (0, 4) + (3, 0) = (3, 4), which is 5 km/h over the ground.
 
    </details>
 
@@ -318,7 +298,7 @@ Work each one out on paper first, then type your answer.
 
    <details><summary>Answer</summary>
 
-   ![The vector from A (1, 2) to B (4, 6) for comparison: 3 across, 4 up, length 5, an arrow from tail A to head B.](images/vec-a-to-b.svg)
+   ![The vector from A (1, 2) to B (4, 6) for comparison: 3 across, 4 up, length 5, an arrow from tail A to head B.](../../images/vec-a-to-b.svg)
 
    What to check:
    - The arrow starts at A (the tail) and its head is at B.
@@ -336,20 +316,19 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: a6a99396-0ca1-4c99-b43c-d5d0db7974e1 -->
 
-You can tell a point from a vector, find the vector from A to B as head minus tail, add it back with start + journey = destination, and get its length, unit vector and angle. **Next:** [[computer-graphics/12-vectors-2|Vectors 2: The Line Between Two Points]]. $A + (B - A)$ only ever lands you on B. Part 2 adds one number, $t$, so you can stop anywhere along the way, which is how every line, animation and curve in graphics is drawn.
+You can tell a point from a vector, find the vector from A to B as head minus tail, add it back with start + journey = destination, and get its length, unit vector and angle. **Next:** [[mathematics/04-linear-algebra/02-vectors/02-vectors-2|Vectors 2: The Line Between Two Points]]. $A + (B - A)$ only ever lands you on B. Part 2 adds one number, $t$, so you can stop anywhere along the way.
 
 ## Related
 <!-- bite: 2418cf8c-f084-46b1-9917-ffdd28ba536c -->
 
-- [[computer-graphics/12-vectors-2|Vectors 2]] — the line between two points
-- [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]] — moving vectors with matrices, and $w$ in full
-- [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear algebra]] — vectors in general
-- [[computer-graphics/35-ssg-511-formula-sheet|Formula sheet]]
-- [[computer-graphics/index|Computer graphics map]]
+- [[mathematics/04-linear-algebra/02-vectors/02-vectors-2|Vectors 2]]: the line between two points
+- [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|Matrices and determinants]]: what moves vectors around
+- [[computer-graphics/11-vectors-in-graphics-1|Vectors in Graphics 1]]: points, directions and $w$
+- [[mathematics/04-linear-algebra/index|Linear algebra map]]
 
 ## About this lesson
 <!-- bite: 7afd7d21-b7b4-4225-92cd-7d0f7e75f76f -->
 
-**Level:** Beginner. **Covers:** points versus vectors; the vector from A to B (head minus tail); why order matters; start + journey = destination; length, unit vector and angle; adding and scaling vectors; what vectors hold in graphics; $w = 1$ for points and $w = 0$ for directions; and the other meaning of "vector graphics".
+**Level:** Beginner. **Covers:** points versus vectors; the vector from A to B (head minus tail); why order matters; start + journey = destination; length, unit vector and angle; adding and scaling vectors; what vectors hold.
 
-Part 1 of 3 on vectors, in Part 1 of the course, after [[computer-graphics/10-clipping|note 10]]. Vectors were added in November 2026 from a study conversation the author had while revising vectors for graphics, so every idea he asked about there is here; the running example $A = (1, 2)$, $B = (4, 6)$ is the one from that conversation.
+Part 1 of 4 on vectors, in the linear algebra section, after [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|matrices and determinants]]. It was written in November 2026 as part of computer graphics, from a study conversation the author had while revising vectors, and moved here on 2026-12-01, when vectors became a maths topic that graphics links to. The running example $A = (1, 2)$, $B = (4, 6)$ comes from that conversation.

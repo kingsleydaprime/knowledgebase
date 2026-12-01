@@ -443,7 +443,7 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 32140a39-43d7-4d08-a31f-c01e463dbc58 -->
 
-**Next:** [[computer-graphics/11-vectors-1|Vectors 1: Points, Vectors and the Journey from A to B]]. Liang–Barsky above already used a line written with a $t$ in it. The vectors lessons explain where that comes from, and the transformations and curves after them are built on it.
+**Next:** [[computer-graphics/11-vectors-in-graphics-1|Vectors in Graphics 1: Points, Directions and w]]. Liang–Barsky above already used a line written with a $t$ in it. That line comes from vectors, which are taught in maths: read [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|maths Vectors 1]]–[[mathematics/04-linear-algebra/02-vectors/03-vectors-3|3]] first if they are new to you. The graphics vectors lessons, transformations and curves after them are built on it.
 
 ## Related
 <!-- bite: cd3aec6e-0662-45fb-a063-50da27917b51 -->

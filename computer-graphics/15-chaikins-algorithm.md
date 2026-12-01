@@ -9,7 +9,7 @@ Chaikin's algorithm turns a sharp, jagged polygon into a smooth curve by repeate
 ## Before you start
 <!-- bite: 380dda1b-93a6-4dca-b464-aac7475846fc -->
 
-You can use the line formula $P(t) = A + t(B - A) = (1 - t)A + tB$ to find a point a fraction $t$ of the way from $A$ to $B$ ([[computer-graphics/12-vectors-2|Vectors 2]]).
+You can use the line formula $P(t) = A + t(B - A) = (1 - t)A + tB$ to find a point a fraction $t$ of the way from $A$ to $B$ ([[mathematics/04-linear-algebra/02-vectors/02-vectors-2|maths Vectors 2]]).
 
 **After this lesson you will be able to:**
 1. Explain how repeated corner cutting turns a polygon into a smooth curve using only the line formula.
@@ -40,7 +40,7 @@ Imagine you have a square wooden block with sharp corners. Take sandpaper and sh
 
 $$Q_i = \tfrac{3}{4}P_i + \tfrac{1}{4}P_{i+1},\qquad R_i = \tfrac{1}{4}P_i + \tfrac{3}{4}P_{i+1}$$
 
-Notice both are just the line formula $(1 - t)P_i + tP_{i+1}$ from [[computer-graphics/12-vectors-2|Vectors 2]], evaluated at $t = \frac{1}{4}$ and $t = \frac{3}{4}$.
+Notice both are just the line formula $(1 - t)P_i + tP_{i+1}$ from [[mathematics/04-linear-algebra/02-vectors/02-vectors-2|maths Vectors 2]], evaluated at $t = \frac{1}{4}$ and $t = \frac{3}{4}$.
 
 Replace the old vertices with the new sequence $Q_0, R_0, Q_1, R_1, \dots$ and repeat. **Each round cuts the corners off, doubles the number of edges on a closed polygon, and converges to a smooth curve.**
 
@@ -179,7 +179,7 @@ You can cut corners by hand with Chaikin's algorithm, explain how `lerp` drives 
 ## Related
 <!-- bite: bbad17ad-0e66-47b1-8703-09cfdf7c104d -->
 
-- [[computer-graphics/12-vectors-2|Vectors 2]] — the line formula (`lerp`) that Chaikin uses on every edge
+- [[mathematics/04-linear-algebra/02-vectors/02-vectors-2|maths Vectors 2]] — the line formula (`lerp`) that Chaikin uses on every edge
 - [[computer-graphics/16-curves-1|Curves 1]] — Bézier curves from straight lines
 - [[computer-graphics/20-curves-5|Curves 5]] — B-splines (the curve family Chaikin converges to)
 - [[computer-graphics/29-geometry-and-meshes|Geometry and Meshes]] — 3D subdivision surfaces built on the same corner-cutting idea

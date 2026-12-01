@@ -88,7 +88,7 @@ The same answer as the step-by-step method. **Use the step-by-step way when you 
 ## The weights always add up to 1
 <!-- bite: d7d4c461-9c5e-4e38-89e0-48a6feb91422 -->
 
-Look at the weights at $t = 0.5$: $0.25 + 0.5 + 0.25 = 1$. That's true at every $t$, so the curve point is always a **blend** of the control points, an affine combination from [[computer-graphics/12-vectors-2|Vectors 2]].
+Look at the weights at $t = 0.5$: $0.25 + 0.5 + 0.25 = 1$. That's true at every $t$, so the curve point is always a **blend** of the control points, an affine combination from [[mathematics/04-linear-algebra/02-vectors/02-vectors-2|maths Vectors 2]].
 
 ![The three quadratic weights plotted against t from 0 to 1: (1 minus t) squared on P0 falls from 1 to 0, 2(1 minus t)t on P1 rises to 0.5 at t = 0.5 and falls back, and t squared on P2 rises from 0 to 1. At t = 0.5 they are a quarter, a half and a quarter, adding to 1.](images/curve-weights.svg)
 
@@ -215,7 +215,7 @@ In practice, graphics software clamps $t$ to $[0, 1]$ for Béziers. Going beyond
 ## Using part of the range
 <!-- bite: 1097deb8-adc9-47c4-b729-8616d63bc262 -->
 
-Running $t$ over only part of 0 to 1 draws only part of the curve, the same as for a line ([[computer-graphics/12-vectors-2|Vectors 2]]):
+Running $t$ over only part of 0 to 1 draws only part of the curve, the same as for a line ([[mathematics/04-linear-algebra/02-vectors/02-vectors-2|maths Vectors 2]]):
 
 1. **Drawing a curve as it animates:** the end value of $t$ grows from 0 to 1, so halfway through, $t = 0$ to 0.5 is drawn.
 2. **Splitting:** a Bézier can be cut at $t = 0.5$ into two smaller Béziers, one for 0 to 0.5 and one for 0.5 to 1. Software does this to break curves up for drawing, or to insert a new point ([[computer-graphics/19-curves-4|Curves 4]]).

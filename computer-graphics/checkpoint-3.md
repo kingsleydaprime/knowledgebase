@@ -77,7 +77,7 @@ For $a = (3, -1, 2)$ and $b = (1, 4, 0)$, what is $a \cdot b$, and what does it 
 
 $a \cdot b = 3 - 4 + 0 = -1$. A negative dot product means the angle is more than 90°. It's small compared with $|a||b| = \sqrt{14}\sqrt{17} \approx 15.4$, so the angle is only a little over 90° (about 94°), nowhere near opposite.
 
-**Revise:** [[computer-graphics/13-vectors-3|Vectors 3: The Dot and Cross Products]].
+**Revise:** [[mathematics/04-linear-algebra/02-vectors/03-vectors-3|Vectors 3 (maths): The Dot and Cross Products]].
 
 </details>
 
