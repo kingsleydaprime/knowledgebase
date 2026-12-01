@@ -794,6 +794,69 @@ def lvq_update_picture():
     s.save('lvq-update.svg', OUT)
 
 
+# The running example in the LVQ lesson: three labelled prototypes and one training point.
+LVQ_PROTOS = [('w1', (2, 2), 'A'), ('w2', (7, 6), 'B'), ('w3', (1, 7), 'B')]
+LVQ_X, LVQ_X_CLASS = (4, 3), 'A'
+
+
+def lvq_distances_picture():
+    d = {n: math.dist(LVQ_X, w) for n, w, _ in LVQ_PROTOS}
+    assert {n: round(v * v) for n, v in d.items()} == {'w1': 5, 'w2': 18, 'w3': 25}
+    assert (round(d['w1'], 2), round(d['w2'], 2), d['w3']) == (2.24, 4.24, 5.0)
+    assert min(d, key=d.get) == 'w1'
+    s = Svg(440, 372, 'Finding the winner in LVQ: the training point x = (4, 3), class A, and its distance to every prototype: '
+                      '2.24 to w1 (2, 2) class A, 4.24 to w2 (7, 6) class B, and 5 to w3 (1, 7) class B; w1 is the '
+                      'nearest, so it is the winner')
+    p = Plot(s, 50, 20, 360, 280, (0, 8), (0, 8))
+    p.axes('feature 1', 'feature 2', xticks=range(9), yticks=range(9))
+    for n, w, c in LVQ_PROTOS:
+        win = n == 'w1'
+        s.line(p.X(LVQ_X[0]), p.Y(LVQ_X[1]), p.X(w[0]), p.Y(w[1]), ACCENT if win else '#9ca3af', 2.4 if win else 1.4,
+               None if win else '5 4')
+        mx, my = (LVQ_X[0] + w[0]) / 2, (LVQ_X[1] + w[1]) / 2
+        s.text(p.X(mx) + (-8 if win else 8), p.Y(my) - (10 if win else 6), f'{d[n]:.2f}'.rstrip('0').rstrip('.'), 12, ACCENT if win else INK, 'end' if win else 'start', 'bold')
+    for n, w, c in LVQ_PROTOS:
+        col = ORANGE if c == 'A' else PIX
+        s.add(f'<rect x="{p.X(w[0]) - 7:.1f}" y="{p.Y(w[1]) - 7:.1f}" width="14" height="14" fill="{col}"/>')
+        s.text(p.X(w[0]) + (12 if n != 'w2' else -12), p.Y(w[1]) + (24 if n == 'w1' else -10), f'{n} {w} class {c}',
+               11, col, 'start' if n != 'w2' else 'end', 'bold')
+    p.dot(*LVQ_X, ORANGE, 7)
+    s.add(f'<circle cx="{p.X(LVQ_X[0]):.1f}" cy="{p.Y(LVQ_X[1]):.1f}" r="7" fill="none" stroke="{INK}" stroke-width="1.6"/>')
+    s.text(p.X(LVQ_X[0]) + 10, p.Y(LVQ_X[1]) + 18, 'x (4, 3) class A', 11, INK, 'start', 'bold')
+    s.text(220, 366, 'Squares are prototypes, the circle is the training point. Shortest line: w1 wins.', 11)
+    s.save('lvq-distances.svg', OUT)
+
+
+def lvq_predict_picture():
+    a = 0.1
+    w1 = tuple(round(w + a * (x - w), 6) for w, x in zip(LVQ_PROTOS[0][1], LVQ_X))
+    assert w1 == (2.2, 2.1)
+    protos = [('w1', w1, 'A'), ('w2', (7, 6), 'B'), ('w3', (1, 7), 'B')]
+    q = (6, 5)
+    d2 = {n: round((q[0] - w[0]) ** 2 + (q[1] - w[1]) ** 2, 6) for n, w, _ in protos}
+    assert d2 == {'w1': 22.85, 'w2': 2, 'w3': 29}
+    s = Svg(440, 372, 'Predicting with LVQ: after training, the prototypes are w1 (2.2, 2.1) class A, w2 (7, 6) class B and '
+                      'w3 (1, 7) class B; the new point (6, 5) is nearest to w2, at distance 1.41, so it is given class B')
+    p = Plot(s, 50, 20, 360, 280, (0, 8), (0, 8))
+    p.axes('feature 1', 'feature 2', xticks=range(9), yticks=range(9))
+    for n, w, c in protos:
+        win = n == 'w2'
+        s.line(p.X(q[0]), p.Y(q[1]), p.X(w[0]), p.Y(w[1]), ACCENT if win else '#9ca3af', 2.4 if win else 1.4,
+               None if win else '5 4')
+        mx, my = (q[0] + w[0]) / 2, (q[1] + w[1]) / 2
+        s.text(p.X(mx) + 6, p.Y(my) + 16, f'{math.sqrt(d2[n]):.2f}', 12, ACCENT if win else INK, 'start', 'bold')
+    for n, w, c in protos:
+        col = ORANGE if c == 'A' else PIX
+        s.add(f'<rect x="{p.X(w[0]) - 7:.1f}" y="{p.Y(w[1]) - 7:.1f}" width="14" height="14" fill="{col}"/>')
+        s.text(p.X(w[0]) + (12 if n != 'w2' else -12), p.Y(w[1]) + (24 if n == 'w1' else -10), f'{n} {w} class {c}', 11, col,
+               'start' if n != 'w2' else 'end', 'bold')
+    p.dot(*q, '#ffffff', 7)
+    s.add(f'<circle cx="{p.X(q[0]):.1f}" cy="{p.Y(q[1]):.1f}" r="7" fill="none" stroke="{INK}" stroke-width="1.8"/>')
+    s.text(p.X(q[0]) - 10, p.Y(q[1]) + 20, 'new point (6, 5) → class B', 11, INK, 'end', 'bold')
+    s.text(220, 366, 'The new point takes the class of its nearest prototype, w2.', 11)
+    s.save('lvq-predict.svg', OUT)
+
+
 def kernel_lift():
     a = [-1.2, -0.6, 0, 0.5, 1.1]
     b = [-3, -2.4, -2, 2.1, 2.6, 3.1]
@@ -1195,6 +1258,8 @@ if __name__ == '__main__':
     tree_parts()
     knn_regression()
     lvq_update_picture()
+    lvq_distances_picture()
+    lvq_predict_picture()
     kernel_lift()
     svm_margin()
     confusion_matrix_picture()

@@ -21,6 +21,8 @@ You can use `setpixel(x, y, colour)` on a grid ([[computer-graphics/02-graphics-
 
 Line drawing is the job of choosing which pixels on the screen's grid to light up so that together they look like a straight line. Antialiasing is softening the jagged, staircase edges that this leaves, which is why lines and text on your phone look smooth instead of blocky.
 
+Turning any shape into pixels is called **rasterisation**, and a line is the simplest shape to rasterise. So everything in these six parts, and the circles and filled polygons in [[computer-graphics/09-circles-and-polygon-filling|note 09]], is rasterisation. [[computer-graphics/24-rasterisation|Note 24]] does the same job for the triangles that 3D games are made of.
+
 The topic is big, so it comes in six parts, listed next.
 
 ## The six parts of line drawing
@@ -45,7 +47,7 @@ You want to draw a slanted line on squared paper, but you may only colour whole 
 ## Terms used in line drawing
 <!-- bite: 2ced3f9e-4f69-4601-8c76-39b5357bb62a -->
 
-1. **Scan conversion**: This is the turning of a geometric line into the set of pixels that approximates it.
+1. **Scan conversion**: This is also known as **rasterisation**. This is the turning of a geometric shape, such as a line, into the set of pixels that approximates it.
 2. **Slope**: This is also known as the **gradient**, written $m$. This is how much $y$ changes for each unit change in $x$: $m = \Delta y / \Delta x$.
 3. **Gentle slope**: This is also known as a **shallow line**. This is a line with $\Delta x > \Delta y$, so $m < 1$. It changes more across than up.
 4. **Steep slope**: This is a line with $\Delta y > \Delta x$, so $m > 1$. It changes more up than across.
@@ -319,7 +321,7 @@ Try each one before you open the answer.
 
 1. **$A(20,10)$ to $B(30,18)$ by DDA by hand**, then compare with your program. **Done when** both give 11 pixels, ending at $(30, 18)$.
 
-All of these are collected, with the rest of the paper, in the [[computer-graphics/32-ssg-511-question-bank|question bank]].
+All of these are collected, with the rest of the paper, in the [[computer-graphics/33-ssg-511-question-bank|question bank]].
 
 ## Before moving on
 <!-- bite: a8e0f0e0-f2c7-467c-95cb-71aac51dd315 -->
@@ -330,7 +332,7 @@ You can find $\Delta x$, $\Delta y$ and the slope type, pick the steps, and buil
 <!-- bite: 3118e4a3-e284-4d88-8b64-774cef488570 -->
 
 - [[computer-graphics/04-line-drawing-and-antialiasing-2|Line Drawing and Antialiasing 2]] — where DDA goes wrong
-- [[computer-graphics/34-ssg-511-formula-sheet|Formula sheet]]
+- [[computer-graphics/35-ssg-511-formula-sheet|Formula sheet]]
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson
