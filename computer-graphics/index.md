@@ -19,11 +19,11 @@ By the end you will be able to:
 
 ## Where to start
 
-The course has two parts. **Start with Part 1** if this subject is new to you. It begins with the screen itself and builds up one small step at a time. Part 2 is about how modern 3D rendering works, and it assumes you have Part 1.
+The course has two parts. **Part 1 is classical computer graphics**: the methods for drawing lines, circles, filled shapes and curves on a screen, worked out by hand, one small step at a time from the screen itself. **Part 2 is modern computer graphics**: how today's games and films make 3D pictures on a graphics card. Modern graphics doesn't replace the classical methods; it is built on them, so **start with Part 1** if this subject is new to you.
 
 If you're revising for the SSG 511 exam, Part 1 plus the three exam notes at the end cover the whole exam.
 
-### Part 1: Drawing on the screen (start here)
+### Part 1: Classical computer graphics (start here)
 
 Read Part 1 in order. Each lesson uses only what came before it, and ends by saying why the next one is needed:
 
@@ -62,7 +62,7 @@ Read Part 1 in order. Each lesson uses only what came before it, and ends by say
 24. [[computer-graphics/24-visible-surface-detection|24 — Visible Surface Detection]]: working out which objects are in front, so hidden ones aren't drawn.
 - [[computer-graphics/checkpoint-3|Checkpoint 3: Curves and Visible Surfaces]]: a 1-hour test on all of Part 1, lessons 01 to 24.
 
-### Part 2: How modern 3D pictures are made
+### Part 2: Modern computer graphics
 
 Read Part 2 in order too. 25 gives the map: the two ways to draw a 3D scene. 26 is what the scene is made of, carrying on from the curves in Part 1. 27 to 31 are the steps a graphics card goes through, one per lesson: place the corners, fill the triangles, light them, texture them, then run it all on the card. 32 is the other way to draw, following light, and 33 makes everything move.
 
