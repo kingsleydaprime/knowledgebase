@@ -93,9 +93,9 @@ The first column is $1,\ 3,\ (6-K)/3,\ K$. All positive needs $K > 0$ and $6 - K
 
 $$0 < K < 6$$
 
-At $K = 6$ the $s^1$ row is all zero: the poles sit on the imaginary axis and the loop oscillates steadily. That gain is the **ultimate gain** $K_u$ from Ziegler–Nichols (lesson 18). The row above gives the **auxiliary equation** $3s^2 + K = 0$, so $3s^2 + 6 = 0$ and $s = \pm j\sqrt{2}$. The loop oscillates at $\omega = 1.414$ rad/s, a period $T_u = 2\pi/1.414 = 4.44$ s.
+At $K = 6$ the $s^1$ row is all zero: the poles sit on the imaginary axis and the loop oscillates steadily. That gain is called the **ultimate gain** $K_u$. Remember it: Ziegler–Nichols tuning in lesson 20 starts from exactly this number. The row above gives the **auxiliary equation** $3s^2 + K = 0$, so $3s^2 + 6 = 0$ and $s = \pm j\sqrt{2}$. The loop oscillates at $\omega = 1.414$ rad/s, a period $T_u = 2\pi/1.414 = 4.44$ s.
 
-So Routh gives the Ziegler–Nichols test numbers on paper, without having to drive a real plant into oscillation.
+So Routh gives these numbers on paper, without having to drive a real plant into oscillation. In lesson 20 you'll see that this is exactly what a PID tuning recipe needs.
 
 ## Stability isn't yes or no
 <!-- bite: 29f90074-cf10-4207-a329-12dfe9963f45 -->
@@ -172,12 +172,12 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 52b585bc-cda7-4550-bed5-9e9466f0c46d -->
 
-You can test stability with Routh and find the stable gain range and the ultimate gain. **Next:** [[control-theory/20-stability-2|20 — Stability 2: Routh's Special Cases and Stability Design]], which handles the two ways the Routh table can break, and uses it to design.
+You can test stability with Routh and find the stable gain range and the ultimate gain. **Next:** [[control-theory/16-stability-2|16 — Stability 2: Routh's Special Cases and Stability Design]], which handles the two ways the Routh table can break, and uses it to design.
 
 ## Related
 <!-- bite: fee6d490-963c-4a98-9f3a-1e30d6cabe08 -->
 
-- [[control-theory/18-pid-control-2|18 — PID Control 2: Tuning and Implementation]]: the ultimate gain in Ziegler–Nichols.
+- [[control-theory/20-pid-control-2|20 — PID Control 2: Tuning and Implementation]]: the ultimate gain in Ziegler–Nichols.
 - [[control-theory/52-lyapunov-stability-1|52 — Lyapunov Stability 1: What Stable Means]]: what stability means for nonlinear systems.
 - [[control-theory/index|Control theory map]]
 
@@ -186,6 +186,6 @@ You can test stability with Routh and find the stable gain range and the ultimat
 
 **Level:** Intermediate. **Covers:** BIBO stability, the three pole cases, the Routh–Hurwitz test, the stable gain range and ultimate gain, and why stability needs a margin.
 
-**Where it sits:** lesson 19 of 58, part 1 of 2 on stability.
+**Where it sits:** lesson 15 of 58, part 1 of 2 on stability.
 
 **Source:** `[reference]`, assembled from standard control texts. The numbers are checked in `scripts/diagrams/control_theory.py`.

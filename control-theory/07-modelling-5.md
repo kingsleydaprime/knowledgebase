@@ -9,7 +9,7 @@ Linearisation makes a curved plant straight near one operating point, identifica
 ## Before you start
 <!-- bite: 1fc7c658-7460-4f05-9ce0-abea541ebbd5 -->
 
-You should have read [[control-theory/10-block-diagrams-3|10 — Block Diagrams 3: Multiple Inputs and Disturbances]] or at least [[control-theory/03-modelling-1|03 — Modelling 1: From Physics to Transfer Functions]], and be able to differentiate a function.
+You should have read [[control-theory/06-modelling-4|06 — Modelling 4: Rotational Systems, Gears and the DC Motor]] or at least [[control-theory/03-modelling-1|03 — Modelling 1: From Physics to Transfer Functions]], and be able to differentiate a function.
 
 After this lesson you will be able to:
 

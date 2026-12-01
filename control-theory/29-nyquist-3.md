@@ -103,7 +103,7 @@ What to actually check, in order:
 ## The checks on our loop
 <!-- bite: 5044f833-355a-428f-b78d-84af6a6a59a7 -->
 
-Our loop $L = 1/(s(s+1)(s+2))$ has $M_s = 1.57$, PM = 53.4° and GM = 6. Its delay margin is $0.932 \text{ rad}/0.446 \text{ rad/s} = 2.09$ s: a sensor that suddenly lags by two seconds would make it oscillate. Doubling the gain to 2 keeps it stable (lesson 19's limit is 6).
+Our loop $L = 1/(s(s+1)(s+2))$ has $M_s = 1.57$, PM = 53.4° and GM = 6. Its delay margin is $0.932 \text{ rad}/0.446 \text{ rad/s} = 2.09$ s: a sensor that suddenly lags by two seconds would make it oscillate. Doubling the gain to 2 keeps it stable (lesson 15's limit is 6).
 
 Remember this one: **a controller tuned perfectly for the nominal plant and marginal everywhere else is a bad design.** Detune on purpose. The best real-world controller is usually noticeably slower than the fastest stable one, and that gap is the price of it still working next year.
 

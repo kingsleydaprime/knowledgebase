@@ -9,7 +9,7 @@ A Bode plot read backwards gives a system's type and error constants, and the ga
 ## Before you start
 <!-- bite: 7f9c97fa-d47c-4a2a-b7ea-b54373e0bc82 -->
 
-You should have read [[control-theory/25-frequency-response-2|25 — Frequency Response 2: Loop Shaping, Bandwidth and Margins]], and know the error constants ([[control-theory/15-steady-state-error-1|15 — Steady-State Error 1: Test Inputs and Error Constants]]).
+You should have read [[control-theory/25-frequency-response-2|25 — Frequency Response 2: Loop Shaping, Bandwidth and Margins]], and know the error constants ([[control-theory/17-steady-state-error-1|17 — Steady-State Error 1: Test Inputs and Error Constants]]).
 
 After this lesson you will be able to:
 

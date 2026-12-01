@@ -76,7 +76,7 @@ $$\mathbf{u}_{min} \le \mathbf{u}_k \le \mathbf{u}_{max}, \qquad \mathbf{x}_{min
 ## Constraints are the whole point
 <!-- bite: 9daabf90-98cd-44e7-b4a5-5b846683c28b -->
 
-No other method handles hard limits on states and inputs properly. LQR pretends the actuator is unlimited, then you saturate and hope; lesson 18's car overshot to 27.8 m/s for exactly that reason. MPC knows the engine stops at 3000 N and plans around it from the start.
+No other method handles hard limits on states and inputs properly. LQR pretends the actuator is unlimited, then you saturate and hope; lesson 20's car overshot to 27.8 m/s for exactly that reason. MPC knows the engine stops at 3000 N and plans around it from the start.
 
 What MPC buys:
 
@@ -104,7 +104,7 @@ The unifying idea: **LQR is MPC with an infinite horizon and no constraints. MPC
 2. **Check the control signal.** Every time.
 3. **Check the margins**, especially with an observer in the loop.
 4. **Reach for MPC when constraints bind.** If the design keeps saturating, or you have state limits you must respect, that's the signal, not "MPC is more advanced".
-5. **Don't skip the model.** Both methods are model-based and fail quietly when the model is wrong. A well-tuned PID on a plant you understand beats an LQR on a plant you don't (lesson 18).
+5. **Don't skip the model.** Both methods are model-based and fail quietly when the model is wrong. A well-tuned PID on a plant you understand beats an LQR on a plant you don't (lesson 20).
 
 ## Common pitfalls
 <!-- bite: ce87e77e-a097-4fd5-8253-3d1991ca6a25 -->

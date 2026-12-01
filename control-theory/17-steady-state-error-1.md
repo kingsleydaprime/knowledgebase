@@ -9,7 +9,7 @@ Steady-state error is the gap left between the reference and the output once the
 ## Before you start
 <!-- bite: bfa7513f-f81f-4ea6-9551-5e4615ece7c7 -->
 
-You should have read [[control-theory/14-time-response-2|14 — Time Response 2: Dominant Poles, Delay and Step Tests]], and know the final value theorem: $\lim_{t\to\infty}f(t) = \lim_{s\to0}sF(s)$ for a stable system.
+You should have read [[control-theory/14-time-response-2|14 — Time Response 2: Dominant Poles, Delay and Step Tests]], and know the final value theorem: $\lim_{t\to\infty}f(t) = \lim_{s\to0}sF(s)$ for a stable system. You should be able to check that a loop is stable ([[control-theory/15-stability-1|15 — Stability 1: What Stability Means and Routh–Hurwitz]]), because the final value theorem only works on a stable loop.
 
 After this lesson you will be able to:
 
@@ -72,7 +72,7 @@ How the error depends on type, for each kind of input:
 
 Here $K_v = \lim_{s\to0} sL(s)$ and $K_a = \lim_{s\to0} s^2L(s)$.
 
-In words: **each integrator in the loop removes the steady-state error for one more kind of input.** That is precisely why the **I** in PID kills the car's offset: it adds an integrator, making the loop type 1. → [[control-theory/17-pid-control-1|17 — PID Control 1: The Three Terms]]
+In words: **each integrator in the loop removes the steady-state error for one more kind of input.** That is precisely why the **I** in PID kills the car's offset: it adds an integrator, making the loop type 1. → [[control-theory/19-pid-control-1|19 — PID Control 1: The Three Terms]]
 
 And it doesn't matter where the integrator comes from. A motor's *position* loop is naturally type 1, because speed integrates into position, so a plain gain gives zero position error. A motor's *speed* loop, like our car, is type 0 and needs the I term.
 
@@ -111,7 +111,7 @@ Turn it round: choose the gain to meet a required error. For $G(s) = \dfrac{K(s 
 
 $$K_v = \lim_{s\to0}sG(s) = \frac{5K}{6 \times 7 \times 8} = \frac{5K}{336}, \qquad e_{ss} = \frac{1}{K_v} = 0.1 \;\Rightarrow\; K_v = 10 \;\Rightarrow\; K = 672$$
 
-Then check that $K = 672$ keeps the closed loop stable (Routh, lesson 19), since a high gain bought for accuracy may cost stability.
+Then check that $K = 672$ keeps the closed loop stable (Routh, lesson 15), since a high gain bought for accuracy may cost stability.
 
 ## Common pitfalls
 <!-- bite: 59ebc332-8334-4e3b-aae8-d80a063c320d -->
@@ -174,12 +174,12 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 595e4f3d-e671-4228-9551-ca7a883d6586 -->
 
-You can compute any of the three error constants and design a gain for an accuracy spec. **Next:** [[control-theory/16-steady-state-error-2|16 — Steady-State Error 2: Non-Unity Feedback and Disturbances]].
+You can compute any of the three error constants and design a gain for an accuracy spec. **Next:** [[control-theory/18-steady-state-error-2|18 — Steady-State Error 2: Non-Unity Feedback and Disturbances]].
 
 ## Related
 <!-- bite: e746495b-e29c-4143-ae41-26d95b8c1e1b -->
 
-- [[control-theory/17-pid-control-1|17 — PID Control 1: The Three Terms]]: the I term that adds an integrator.
+- [[control-theory/19-pid-control-1|19 — PID Control 1: The Three Terms]]: the I term that adds an integrator.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
@@ -187,6 +187,6 @@ You can compute any of the three error constants and design a gain for an accura
 
 **Level:** Intermediate. **Covers:** test inputs, natural and forced response, the final value theorem for error, $K_p$, $K_v$ and $K_a$, system type, a worked three-input example, and gain design for an error spec.
 
-**Where it sits:** lesson 15 of 58, part 1 of 2 on steady-state error.
+**Where it sits:** lesson 17 of 58, part 1 of 2 on steady-state error.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapters 7 (introduction) and 8 (sections 1 to 3, example 1); gain design after N. S. Nise. Numbers checked in `scripts/diagrams/control_theory.py`.

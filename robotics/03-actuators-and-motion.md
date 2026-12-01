@@ -156,7 +156,7 @@ Tying it together — the chain from "move there" to actual movement:
                               [CURRENT LOOP] → PWM → motor
 ```
 
-**Three nested loops, each faster than the one outside it** — typically 100 Hz / 1 kHz / 10–20 kHz. That's [[control-theory/17-pid-control-1|cascade control]], and it's how essentially every robot joint is driven. The inner loops absorb disturbances and linearise the actuator before the outer loop ever sees them. → [[robotics/09-robot-control|Robot Control]]
+**Three nested loops, each faster than the one outside it** — typically 100 Hz / 1 kHz / 10–20 kHz. That's [[control-theory/19-pid-control-1|cascade control]], and it's how essentially every robot joint is driven. The inner loops absorb disturbances and linearise the actuator before the outer loop ever sees them. → [[robotics/09-robot-control|Robot Control]]
 
 **The physical limits your planner must respect:**
 

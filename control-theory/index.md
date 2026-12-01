@@ -51,22 +51,22 @@ If you're studying for a university control course, parts 2 to 7 follow the usua
 11. [[control-theory/11-signal-flow-graphs-1|11 — Signal Flow Graphs 1: Nodes, Branches and Loops]]: drawing a system as nodes and arrows, and listing its paths and loops.
 12. [[control-theory/12-signal-flow-graphs-2|12 — Signal Flow Graphs 2: Mason's Gain Formula]]: Mason's formula: the transfer function in one step from a signal flow graph.
 
-### Part 4: Time response and steady-state error
+### Part 4: Time response and stability
 
 13. [[control-theory/13-time-response-1|13 — Time Response 1: First- and Second-Order Systems]]: how first- and second-order systems respond to a step, and the numbers you design against.
 14. [[control-theory/14-time-response-2|14 — Time Response 2: Dominant Poles, Delay and Step Tests]]: when high-order plants act like second-order ones, why delay is so harmful, and models from step tests.
-15. [[control-theory/15-steady-state-error-1|15 — Steady-State Error 1: Test Inputs and Error Constants]]: the error left once a response settles, and how the number of integrators decides it.
-16. [[control-theory/16-steady-state-error-2|16 — Steady-State Error 2: Non-Unity Feedback and Disturbances]]: error with a sensor in the feedback path, and error caused by disturbances.
+15. [[control-theory/15-stability-1|15 — Stability 1: What Stability Means and Routh–Hurwitz]]: what makes a loop stable, and testing it without solving for the poles.
+16. [[control-theory/16-stability-2|16 — Stability 2: Routh's Special Cases and Stability Design]]: the two ways the Routh table breaks, and finding the range of a gain that keeps a loop stable.
 
-### Part 5: PID control
+### Part 5: Steady-state error and PID control
 
-17. [[control-theory/17-pid-control-1|17 — PID Control 1: The Three Terms]]: what P, I and D each do, the windup bug, and why D is filtered.
-18. [[control-theory/18-pid-control-2|18 — PID Control 2: Tuning and Implementation]]: choosing the three gains, and a working PID program with every practical fix.
+17. [[control-theory/17-steady-state-error-1|17 — Steady-State Error 1: Test Inputs and Error Constants]]: the error left once a response settles, and how the number of integrators decides it.
+18. [[control-theory/18-steady-state-error-2|18 — Steady-State Error 2: Non-Unity Feedback and Disturbances]]: error with a sensor in the feedback path, and error caused by disturbances.
+19. [[control-theory/19-pid-control-1|19 — PID Control 1: The Three Terms]]: what P, I and D each do, the windup bug, and why D is filtered.
+20. [[control-theory/20-pid-control-2|20 — PID Control 2: Tuning and Implementation]]: choosing the three gains, and a working PID program with every practical fix.
 
-### Part 6: Stability and the root locus
+### Part 6: The root locus
 
-19. [[control-theory/19-stability-1|19 — Stability 1: What Stability Means and Routh–Hurwitz]]: what makes a loop stable, and testing it without solving for the poles.
-20. [[control-theory/20-stability-2|20 — Stability 2: Routh's Special Cases and Stability Design]]: the two ways the Routh table breaks, and finding the range of a gain that keeps a loop stable.
 21. [[control-theory/21-root-locus-1|21 — Root Locus 1: Sketching the Locus]]: drawing where the closed-loop poles go as the gain rises.
 22. [[control-theory/22-root-locus-2|22 — Root Locus 2: Test Points, Departure Angles and Positive Feedback]]: testing points, departure angles, finding the gain, and the positive-feedback locus.
 23. [[control-theory/23-root-locus-design|23 — Design by Root Locus: Lead and Lag Compensators]]: reshaping the locus with lead and lag compensators to meet a specification.
@@ -124,15 +124,15 @@ If you're studying for a university control course, parts 2 to 7 follow the usua
 ## Practice
 
 - [[control-theory/projects|Projects]]: hands-on tasks with a clear "done when".
-- **The best first experiment:** a motor that follows a knob. Close the loop yourself, turn up the gain, and watch it start to swing. Lessons 17 and 18 become concrete in an afternoon.
+- **The best first experiment:** a motor that follows a knob. Close the loop yourself, turn up the gain, and watch it start to swing. Lessons 19 and 20 become concrete in an afternoon.
 - [[control-theory/optimal-control-problem-bank|Optimal control problem bank]]: worked problems with answers to check against.
 
 ## Key ideas to remember
 
 1. **Feedback is measure, compare, correct.** It handles disturbances and imperfect models, and it can also cause swinging. → [[control-theory/01-what-control-theory-is-1|01]]
-2. **Each integrator in the loop removes the steady-state error for one more kind of input.** That's why the I in PID matters. → [[control-theory/15-steady-state-error-1|15]]
-3. **Every real PID needs anti-windup, a filtered D, and D taken from the measurement.** → [[control-theory/17-pid-control-1|17]]
-4. **Delay is the enemy.** It costs phase margin and gives nothing back. → [[control-theory/14-time-response-2|14]]
+2. **Delay is the enemy.** It costs phase margin and gives nothing back. → [[control-theory/14-time-response-2|14]]
+3. **Each integrator in the loop removes the steady-state error for one more kind of input.** That's why the I in PID matters. → [[control-theory/17-steady-state-error-1|17]]
+4. **Every real PID needs anti-windup, a filtered D, and D taken from the measurement.** → [[control-theory/19-pid-control-1|19]]
 5. **Cancelling an unstable part of a system hides it rather than fixing it.** → [[control-theory/34-controllability-and-observability|34]]
 6. **For nonlinear systems, stability belongs to a region, not the whole system.** → [[control-theory/46-nonlinear-systems|46]]
 7. **A good model beats a clever controller.** Most control failures are really modelling failures. → [[control-theory/58-where-control-is-going|58]]

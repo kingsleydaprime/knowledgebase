@@ -89,7 +89,7 @@ On that detour $L \approx \dfrac{1}{2\epsilon e^{j\phi}}$: a huge magnitude, wit
 
 ![The Nyquist plot of 1 over s(s+1)(s+2): the positive-frequency branch comes down from minus j infinity along the asymptote x = minus 0.75, crosses the negative real axis at minus 1/6, and curls into the origin; its mirror image is dashed; a large clockwise arc, drawn schematically, joins the two branches through the right half plane. The point minus 1 is outside the closed curve.](images/ct-nyq-sketch-type1.svg)
 
-With the large arc swinging through the right half plane, the curve doesn't enclose $-1$: $N = 0$, $P = 0$, so the loop is stable, and stays so until the gain reaches 6 (when $-1/6$ becomes $-1$). Lesson 19's Routh result, from a sketch.
+With the large arc swinging through the right half plane, the curve doesn't enclose $-1$: $N = 0$, $P = 0$, so the loop is stable, and stays so until the gain reaches 6 (when $-1/6$ becomes $-1$). Lesson 15's Routh result, from a sketch.
 
 ## Common pitfalls
 <!-- bite: 77b0080b-453e-49a0-88bc-d50bccf04c84 -->

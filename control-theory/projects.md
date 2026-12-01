@@ -8,7 +8,7 @@ Difficulty: 🟢 starter (hours–days) · 🟡 intermediate (a week or two) · 
 
 ## Projects
 
-- 🟢 ⭐ **Tune a PID on a simulated plant** — a first-order-plus-dead-time model, then tune by Ziegler–Nichols and by hand. Plot step responses for each gain change. **Done when:** you can produce overshoot, sluggishness and instability _on demand_ and explain which term caused each. Exercises: [[control-theory/17-pid-control-1|PID]].
+- 🟢 ⭐ **Tune a PID on a simulated plant** — a first-order-plus-dead-time model, then tune by Ziegler–Nichols and by hand. Plot step responses for each gain change. **Done when:** you can produce overshoot, sluggishness and instability _on demand_ and explain which term caused each. Exercises: [[control-theory/19-pid-control-1|PID]].
 
 - 🟢 **Draw the plots yourself** — root locus, Bode and Nyquist for the same system, in code. **Done when:** you can predict from the Bode plot what the step response will look like, then confirm it. Exercises: [[control-theory/24-frequency-response-1|Bode]].
 

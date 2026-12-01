@@ -9,7 +9,7 @@ A nonlinear system is one where doubling the input doesn't simply double the out
 ## Before you start
 <!-- bite: 37d9f3f6-26a4-4400-96ef-e0f59cfe330e -->
 
-You should have read [[control-theory/08-block-diagrams-1|08 — Block Diagrams 1: Connections and the Feedback Rule]] (linearisation) and [[control-theory/30-state-space-1|30 — State Space 1: States and the State Equation]] (writing a system as first-order equations).
+You should have read [[control-theory/07-modelling-5|07 — Modelling 5: Linearisation and System Identification]] (linearisation) and [[control-theory/30-state-space-1|30 — State Space 1: States and the State Equation]] (writing a system as first-order equations).
 
 After this lesson you will be able to:
 
@@ -43,7 +43,7 @@ Push a child on a swing gently and they swing back and forth, a little further f
 
 Some nonlinearities are sharp corners that no Taylor series can smooth away:
 
-1. **Saturation**: every actuator has a limit. Lesson 17's windup came from this.
+1. **Saturation**: every actuator has a limit. Lesson 19's windup came from this.
 2. **Dead zone**: a valve that doesn't move for the first 5% of its command.
 3. **Backlash**: play in a gearbox; the output doesn't move until the slack is taken up, and it depends on which way you were going.
 4. **Coulomb friction**: a constant force opposing motion that flips sign at zero speed. It's why a position loop can hunt around its setpoint for ever.
@@ -159,7 +159,7 @@ You can find equilibria, name hard nonlinearities and say why stability is local
 ## Related
 <!-- bite: 2432212e-4328-45a2-bb27-b61ff0bcfe9f -->
 
-- [[control-theory/08-block-diagrams-1|08 — Block Diagrams 1: Connections and the Feedback Rule]]: linearisation and its limits.
+- [[control-theory/07-modelling-5|07 — Modelling 5: Linearisation and System Identification]]: linearisation and its limits.
 - [[robotics/index|Robotics]]: where most nonlinear control gets applied.
 - [[control-theory/index|Control theory map]]
 

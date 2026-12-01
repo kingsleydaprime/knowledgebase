@@ -113,7 +113,7 @@ $$\frac{1}{J}\left(B + \frac{K_tK_b}{R_a}\right) = 0.25 + 2 = 2.25, \qquad \frac
 
 $$\frac{\theta_m}{E_a} = \frac{1}{s(s + 2.25)}, \qquad \frac{\theta_L}{E_a} = \frac{1}{4} \cdot \frac{1}{s(s + 2.25)} = \frac{0.25}{s(s + 2.25)}$$
 
-A pole at the origin (angle is the integral of speed: type 1, lesson 15) and one at $-2.25$. That's the standard position-control plant you'll meet in almost every later example.
+A pole at the origin (angle is the integral of speed: type 1, lesson 17) and one at $-2.25$. That's the standard position-control plant you'll meet in almost every later example.
 
 ## The geared motor as a block diagram
 <!-- bite: bf250300-2991-42c8-a60f-e666924547e9 -->

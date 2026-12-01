@@ -9,7 +9,7 @@ The root locus is a picture of where a loop's closed-loop poles move as you turn
 ## Before you start
 <!-- bite: cfb43218-2a85-4691-9de8-37e7b996acba -->
 
-You should have read [[control-theory/19-stability-1|19 — Stability 1: What Stability Means and Routh–Hurwitz]], and be able to read speed and damping off a pole's position ([[control-theory/13-time-response-1|13 — Time Response 1: First- and Second-Order Systems]]).
+You should have read [[control-theory/15-stability-1|15 — Stability 1: What Stability Means and Routh–Hurwitz]], and be able to read speed and damping off a pole's position ([[control-theory/13-time-response-1|13 — Time Response 1: First- and Second-Order Systems]]).
 
 After this lesson you will be able to:
 
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the root locus is
 <!-- bite: 1237faa4-0817-426d-a97e-654ac98ed29b -->
 
-Lesson 19 found that the loop $L(s) = K/(s(s+1)(s+2))$ is stable for $0 < K < 6$. But it said nothing about *how* the response changes on the way: is $K = 1$ sluggish? Is $K = 4$ wobbly? The root locus answers that with one picture: the path of every closed-loop pole as $K$ goes from 0 to infinity.
+Lesson 15 found that the loop $L(s) = K/(s(s+1)(s+2))$ is stable for $0 < K < 6$. But it said nothing about *how* the response changes on the way: is $K = 1$ sluggish? Is $K = 4$ wobbly? The root locus answers that with one picture: the path of every closed-loop pole as $K$ goes from 0 to infinity.
 
 The closed-loop poles are the roots of $1 + KG(s)H(s) = 0$, which is the same as $KG(s)H(s) = -1$. A complex number equals $-1$ when its size is 1 and its angle is 180°, so that one equation splits in two:
 
@@ -93,7 +93,7 @@ That gives $s = -0.423$ and $s = -1.577$. Only $-0.423$ is on a locus segment, s
 ## Drawing the locus: crossing the imaginary axis
 <!-- bite: 977a8852-4331-449b-ae69-835aee5270e8 -->
 
-**Step 5.** Where do the branches cross into the right half plane? Lesson 19's Routh test found it: at $K = 6$, at $s = \pm j1.414$. Those two points pin down where the loop goes unstable.
+**Step 5.** Where do the branches cross into the right half plane? Lesson 15's Routh test found it: at $K = 6$, at $s = \pm j1.414$. Those two points pin down where the loop goes unstable.
 
 ![Step 5: the imaginary-axis crossings at plus and minus 1.414j, marked as orange dots, which the branches reach at K = 6.](images/ct-rl-step-5.svg)
 

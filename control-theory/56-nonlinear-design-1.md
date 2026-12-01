@@ -61,11 +61,11 @@ So the loop settles into an oscillation of amplitude 0.21 at 1.41 rad/s, a perio
 ## Relay auto-tuning
 <!-- bite: 179bf88a-ebe8-4168-9538-af635593380d -->
 
-Look at what just happened. The relay made the loop oscillate at exactly the frequency where $L$'s phase is −180°, and the amplitude told us $|L|$ there: $|L| = 1/N(A) = \pi A/(4M)$. Those are the two numbers Ziegler–Nichols needs (lesson 18): the ultimate gain is $K_u = 1/|L| = 4M/(\pi A)$, and the period is $T_u$.
+Look at what just happened. The relay made the loop oscillate at exactly the frequency where $L$'s phase is −180°, and the amplitude told us $|L|$ there: $|L| = 1/N(A) = \pi A/(4M)$. Those are the two numbers Ziegler–Nichols needs (lesson 20): the ultimate gain is $K_u = 1/|L| = 4M/(\pi A)$, and the period is $T_u$.
 
 So instead of turning a P controller up until the loop nearly goes unstable, **swap the controller for a relay for a minute, measure the oscillation, and compute the gains.** That's **relay auto-tuning** (Åström and Hägglund), and it's the "autotune" button on most industrial PID controllers. It's safe because the relay keeps the oscillation small and controlled.
 
-Here: $K_u = 4/(\pi \times 0.212) = 6$ and $T_u = 4.44$ s, matching lesson 19's Routh result exactly.
+Here: $K_u = 4/(\pi \times 0.212) = 6$ and $T_u = 4.44$ s, matching lesson 15's Routh result exactly.
 
 ## Other describing functions
 <!-- bite: 98ba5a64-5a74-430d-b598-37a1257dc795 -->
@@ -168,7 +168,7 @@ You can predict a limit cycle with a describing function and explain gain schedu
 ## Related
 <!-- bite: c7cfdf6c-9eec-42a9-95e4-e4ba6570c793 -->
 
-- [[control-theory/18-pid-control-2|18 — PID Control 2: Tuning and Implementation]]: Ziegler–Nichols, which relay auto-tuning feeds.
+- [[control-theory/20-pid-control-2|20 — PID Control 2: Tuning and Implementation]]: Ziegler–Nichols, which relay auto-tuning feeds.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson

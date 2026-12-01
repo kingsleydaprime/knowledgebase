@@ -72,14 +72,14 @@ So $Y = \dfrac{2KR + 2(s+3)D}{s(s+3) + 2K(s+1)}$.
 ## How much the disturbance moves the output
 <!-- bite: 5f3d029c-2570-4043-a3dd-a3a0acbddc95 -->
 
-Take $K = 10$ and unit steps on both inputs. The steady-state values are the transfer functions at $s = 0$ (lesson 15):
+Take $K = 10$ and unit steps on both inputs. The steady-state values are the transfer functions at $s = 0$ (lesson 17):
 
 1. From the reference: $\dfrac{2K}{2K} = 1$. The output follows the reference exactly.
 2. From the disturbance: $\dfrac{2 \times 3}{2K} = \dfrac{3}{K} = 0.3$.
 
 Predict before reading on: what gain $K$ would cut the disturbance's effect to 0.1?
 
-$3/K = 0.1$, so $K = 30$. Raising the controller gain rejects the disturbance better, but lesson 19's Routh test is what tells you whether $K = 30$ is still stable.
+$3/K = 0.1$, so $K = 30$. Raising the controller gain rejects the disturbance better, but lesson 15's Routh test is what tells you whether $K = 30$ is still stable.
 
 ## Many inputs, many outputs
 <!-- bite: 1abc2942-0a00-4805-8ddd-419629d5f079 -->

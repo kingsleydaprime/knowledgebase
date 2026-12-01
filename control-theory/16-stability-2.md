@@ -9,7 +9,7 @@ Routh's table can break in two ways, each with a fix, and with a parameter left 
 ## Before you start
 <!-- bite: 71fa73a0-e8f0-4cec-9076-3235f279f472 -->
 
-You should have read [[control-theory/19-stability-1|19 — Stability 1: What Stability Means and Routh–Hurwitz]], and be able to build a Routh array.
+You should have read [[control-theory/15-stability-1|15 — Stability 1: What Stability Means and Routh–Hurwitz]], and be able to build a Routh array.
 
 After this lesson you will be able to:
 
@@ -73,12 +73,12 @@ $s^5 + 7s^4 + 6s^3 + 42s^2 + 8s + 56 = 0$. The $s^4$ row is $7, 42, 56$, which d
 3. Continue: $s^2$ row $3, 8$; $s^1$ row $1/3$; $s^0$ row $8$. **No sign changes**: no right-half-plane poles.
 4. But $P(s) = (s^2 + 2)(s^2 + 4)$, so there are poles at $\pm j\sqrt2$ and $\pm 2j$, on the imaginary axis.
 
-So the system is **marginally stable**, with oscillations at 1.414 and 2 rad/s. The fifth root is $-7$. That's exactly what happened at $K = 6$ in lesson 19.
+So the system is **marginally stable**, with oscillations at 1.414 and 2 rad/s. The fifth root is $-7$. That's exactly what happened at $K = 6$ in lesson 15.
 
 ## Stability design with a parameter
 <!-- bite: 89c0aca7-4624-452a-b14f-59a81a3b4584 -->
 
-Leave the design parameter as a letter, build the array, and require every first-column entry to be positive. Lesson 19 did it for a gain $K$. The same works for any parameter.
+Leave the design parameter as a letter, build the array, and require every first-column entry to be positive. Lesson 15 did it for a gain $K$. The same works for any parameter.
 
 Back to Block Diagrams 2's nested-loop example, whose characteristic equation was $s^3 + (17 + T)s^2 + (17T + 9)s + 153 = 0$. For which $T$ is it stable? For a cubic, all coefficients must be positive and $a_2a_1 > a_0$:
 
@@ -147,12 +147,12 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: cdf35ad9-ef42-4b68-a2b5-1c2dc1ec8982 -->
 
-You can handle both special cases and design a parameter for stability. **Next:** [[control-theory/21-root-locus-1|21 — Root Locus 1: Sketching the Locus]], which shows the poles moving as the gain changes.
+You can handle both special cases and design a parameter for stability. **Next:** [[control-theory/17-steady-state-error-1|17 — Steady-State Error 1: Test Inputs and Error Constants]]. A stable loop settles, but where? It answers the question we've carried since lesson 01: why did the cruise control settle at 18.18 m/s instead of 20?
 
 ## Related
 <!-- bite: 3cffb58b-ad7c-4261-afdf-598c4fc6c188 -->
 
-- [[control-theory/18-pid-control-2|18 — PID Control 2: Tuning and Implementation]]: the ultimate gain and period.
+- [[control-theory/20-pid-control-2|20 — PID Control 2: Tuning and Implementation]]: the ultimate gain and period.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
@@ -160,6 +160,6 @@ You can handle both special cases and design a parameter for stability. **Next:*
 
 **Level:** Intermediate. **Covers:** the epsilon method, the auxiliary polynomial, imaginary-axis poles, and stability design with a gain or parameter.
 
-**Where it sits:** lesson 20 of 58, part 2 of 2 on Routh's test, before the root locus.
+**Where it sits:** lesson 16 of 58, part 2 of 2 on Routh's test, before the root locus.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 9 (sections 3 to 6); special-case polynomials after N. S. Nise. Roots checked in `scripts/diagrams/control_theory.py`.

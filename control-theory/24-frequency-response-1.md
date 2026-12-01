@@ -101,7 +101,7 @@ At high frequency the slope ends at $-20(n - m)$ dB per decade, where $n - m$ is
 ## Sketching our loop
 <!-- bite: 343d6fc5-de33-4fd3-852f-a40fcda55335 -->
 
-Take lesson 19's loop at $K = 1$: $L(s) = 1/(s(s+1)(s+2))$. Write it in corner form: $L = 0.5/(s(1 + s)(1 + s/2))$. Predict the slopes before looking.
+Take lesson 15's loop at $K = 1$: $L(s) = 1/(s(s+1)(s+2))$. Write it in corner form: $L = 0.5/(s(1 + s)(1 + s/2))$. Predict the slopes before looking.
 
 1. Low frequency: gain 0.5 and one integrator, so −20 dB per decade, passing through $-6$ dB at $\omega = 1$.
 2. Corner at 1: slope becomes −40.
@@ -115,7 +115,7 @@ Here is the plot those slopes describe.
 
 ![The Bode plot of 1 over s times s plus 1 times s plus 2: the magnitude falls at 20 decibels per decade, then 40 after 1 radian per second, then 60 after 2; the phase starts near minus 90 degrees and falls towards minus 270, crossing minus 180 at 1.414 radians per second.](images/ct-bode-loop.svg)
 
-The phase crosses −180° at $\omega = 1.414$ rad/s, the same frequency Routh found in lesson 19. That's no coincidence, and lesson 25 explains why.
+The phase crosses −180° at $\omega = 1.414$ rad/s, the same frequency Routh found in lesson 15. That's no coincidence, and lesson 25 explains why.
 
 ## Second-order resonance
 <!-- bite: 8b72069d-b8e9-48e9-bc7c-4b91fa16781e -->

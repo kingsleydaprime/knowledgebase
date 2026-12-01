@@ -66,7 +66,7 @@ Shannon's theorem says $f_s > 2f_{max}$, but that's the floor for *rebuilding* a
 
 $$f_s \approx 20 \text{ to } 40 \times f_b \qquad \text{(}f_b\text{ is the closed-loop bandwidth)}$$
 
-or, the same thing, **10 to 20 samples per rise time**. Our PID car (lesson 18) rises from 10% to 90% in about 7 s and runs at 10 Hz: about 70 samples per rise time, comfortably fast.
+or, the same thing, **10 to 20 samples per rise time**. Our PID car (lesson 20) rises from 10% to 90% in about 7 s and runs at 10 Hz: about 70 samples per rise time, comfortably fast.
 
 | Application | Typical rate |
 | --- | --- |

@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What this lesson covers
 <!-- bite: f7152c4e-70de-445d-a8ee-88276d1f74ae -->
 
-Lesson 24 drew Bode plots. Now we use them. The big idea: you don't design the closed loop directly. You shape the **open-loop** gain $L(j\omega)$, because it's what you can see and what the controller directly changes. Then you read off two numbers that say how far the loop is from going unstable, and lesson 19's "stability needs a margin" finally gets measured.
+Lesson 24 drew Bode plots. Now we use them. The big idea: you don't design the closed loop directly. You shape the **open-loop** gain $L(j\omega)$, because it's what you can see and what the controller directly changes. Then you read off two numbers that say how far the loop is from going unstable, and lesson 15's "stability needs a margin" finally gets measured.
 
 ## The kid version
 <!-- bite: ee9ffd60-e5f5-4de6-8454-08e62f7abdd4 -->
@@ -100,7 +100,7 @@ Back to $L = K/(s(s+1)(s+2))$ with $K = 1$, whose Bode plot you saw in lesson 24
 
 ![The Bode plot of 1 over s times s plus 1 times s plus 2 with its margins marked: at crossover, 0.446 radians per second, the phase is minus 126.6 degrees, so the phase margin is 53.4 degrees; at 1.414 radians per second, where the phase is minus 180 degrees, the magnitude is minus 15.6 decibels, which is the gain margin.](images/ct-margins.svg)
 
-1. **Gain margin.** The phase is −180° at 1.414 rad/s, where $|L| = 1/6$, or −15.6 dB. So GM = 6, matching lesson 19: the loop goes unstable at $K = 6$.
+1. **Gain margin.** The phase is −180° at 1.414 rad/s, where $|L| = 1/6$, or −15.6 dB. So GM = 6, matching lesson 15: the loop goes unstable at $K = 6$.
 2. **Phase margin.** $|L| = 1$ at $\omega_c = 0.446$ rad/s, where the phase is $-90° - \tan^{-1}0.446 - \tan^{-1}0.223 = -126.6°$. So PM = 53.4°.
 
 ## From phase margin to damping

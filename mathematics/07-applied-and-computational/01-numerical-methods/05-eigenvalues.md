@@ -159,7 +159,7 @@ $$A = U\Sigma V^T$$
 
 **Scale first.** Balancing (LAPACK does this automatically in `dgeev`) improves accuracy substantially for badly-scaled nonsymmetric matrices.
 
-**For stability analysis you often don't need eigenvalues at all** — you need to know whether any lie in the right half plane, and [[control-theory/19-stability-1|Routh–Hurwitz]] answers that without computing them.
+**For stability analysis you often don't need eigenvalues at all** — you need to know whether any lie in the right half plane, and [[control-theory/15-stability-1|Routh–Hurwitz]] answers that without computing them.
 
 **Beware the matrix exponential.** $e^{At}$ via eigendecomposition fails for defective matrices. **Use `scipy.linalg.expm`** (scaling and squaring with Padé) — the classic paper is titled *"Nineteen Dubious Ways to Compute the Exponential of a Matrix"*, which tells you how delicate it is. → [[control-theory/30-state-space-1|State Space]]
 

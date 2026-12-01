@@ -127,7 +127,7 @@ From that list, one rule follows, and the whole field rests on it. A system is s
 
 $$\boxed{\text{Stable} \iff \text{every pole has a negative real part}}$$
 
-That is, every pole sits in the **left half** of the s-plane. → [[control-theory/19-stability-1|19 — Stability 1: What Stability Means and Routh–Hurwitz]]
+That is, every pole sits in the **left half** of the s-plane. → [[control-theory/15-stability-1|15 — Stability 1: What Stability Means and Routh–Hurwitz]]
 
 Distance from the imaginary axis sets the speed. A pole at $-10$ decays ten times faster than one at $-1$. Our car's pole at $-0.05$ is very close to the axis, which is why the car takes about 80 seconds to settle. The poles nearest the axis are the slowest, so they dominate the response, and lesson 14 uses that.
 

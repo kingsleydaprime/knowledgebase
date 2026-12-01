@@ -65,13 +65,13 @@ Multiply, add, shift the history along. That's the whole controller.
 ## The car's PI controller as code
 <!-- bite: f55e89ac-3117-431e-b773-5a502ac8ddc9 -->
 
-Lesson 18's car used $C(s) = K_p + K_i/s$ with $K_p = 500$, $K_i = 100$, at $T = 0.1$ s. Apply Tustin to the integral part: $K_i/s \to K_i\tfrac{T}{2}\cdot\tfrac{z+1}{z-1}$. Multiply out and read off the delays:
+Lesson 20's car used $C(s) = K_p + K_i/s$ with $K_p = 500$, $K_i = 100$, at $T = 0.1$ s. Apply Tustin to the integral part: $K_i/s \to K_i\tfrac{T}{2}\cdot\tfrac{z+1}{z-1}$. Multiply out and read off the delays:
 
 $$u[k] = u[k-1] + \Big(K_p + \tfrac{K_iT}{2}\Big)e[k] + \Big(-K_p + \tfrac{K_iT}{2}\Big)e[k-1]$$
 
 $$u[k] = u[k-1] + 505\,e[k] - 495\,e[k-1]$$
 
-This is the **velocity form** from lesson 18: it computes the *change* in output, so there is no separate integral state to wind up, and clamping $u[k]$ itself gives anti-windup for free.
+This is the **velocity form** from lesson 20: it computes the *change* in output, so there is no separate integral state to wind up, and clamping $u[k]$ itself gives anti-windup for free.
 
 ## Fixed point
 <!-- bite: 174d5996-a930-49db-84f6-9d32407964f0 -->
@@ -107,7 +107,7 @@ The failures, roughly in the order you'll meet them:
 1. **Sampling too slowly.** Fine in simulation, oscillating on hardware. Check the hold's $\omega_cT/2$ (lesson 44).
 2. **No anti-aliasing filter.** A mysterious slow oscillation with no source. Look for a real vibration near a multiple of $f_s$.
 3. **Timing jitter.** A loop without a real-time schedule, a `delay()` call, an interrupt that sometimes runs long. Symptom: behaviour that changes when unrelated code changes.
-4. **Integral windup.** As common as ever in digital form. → [[control-theory/17-pid-control-1|17 — PID Control 1: The Three Terms]]
+4. **Integral windup.** As common as ever in digital form. → [[control-theory/19-pid-control-1|19 — PID Control 1: The Three Terms]]
 5. **Derivative of a quantised signal.** A row of spikes. Filter it, or estimate speed with an observer instead of differencing. → [[control-theory/36-observers|36 — Observers]]
 6. **Unhandled saturation.** The controller must know the real limits: PWM at 100%, current limits, heat derating.
 7. **Numerical drift** in a long-running sum. Use a wider accumulator.
@@ -196,7 +196,7 @@ You can discretise safely, write the difference equation, and debug a real loop.
 ## Related
 <!-- bite: 9de0779b-1d0f-44dd-8459-929f706abadf -->
 
-- [[control-theory/18-pid-control-2|18 — PID Control 2: Tuning and Implementation]]: the car program this controller runs in.
+- [[control-theory/20-pid-control-2|20 — PID Control 2: Tuning and Implementation]]: the car program this controller runs in.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson

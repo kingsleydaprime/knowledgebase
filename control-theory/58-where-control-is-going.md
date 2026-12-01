@@ -141,7 +141,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Any of several: feedback linearisation leaves every model error in the response (lesson 57); MPC is only as good as its predictions (lesson 43); a well-tuned PID on a plant you understand beats an LQR on a plant you don't (lesson 18). In each case the controller faithfully acts on the model, so a wrong model gives a wrong controller, however sophisticated.
+   Any of several: feedback linearisation leaves every model error in the response (lesson 57); MPC is only as good as its predictions (lesson 43); a well-tuned PID on a plant you understand beats an LQR on a plant you don't (lesson 20). In each case the controller faithfully acts on the model, so a wrong model gives a wrong controller, however sophisticated.
 
    </details>
 

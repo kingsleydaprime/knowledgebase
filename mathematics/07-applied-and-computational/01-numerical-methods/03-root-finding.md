@@ -16,7 +16,7 @@ $$\text{Find } x \text{ such that } f(x) = 0$$
 **Where it shows up in this vault:**
 
 - **[[robotics/06-inverse-kinematics|Inverse kinematics]]** — find joint angles where the pose error is zero
-- **[[control-theory/19-stability-1|Root locus]]** — roots of the characteristic equation
+- **[[control-theory/15-stability-1|Root locus]]** — roots of the characteristic equation
 - **Implicit ODE solvers** — each step solves a nonlinear equation → [[mathematics/07-applied-and-computational/01-numerical-methods/08-ordinary-differential-equations|ODEs]]
 - **[[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|Optimisation]]** — minimising $f$ means finding a root of $f'$
 - Internal rate of return, equilibrium points, break-even analysis

@@ -183,7 +183,7 @@ You can design lead and lag compensators on the root locus. **Next:** [[control-
 ## Related
 <!-- bite: 29a038c4-11ce-47a5-9a82-eb63b9db6eb1 -->
 
-- [[control-theory/17-pid-control-1|17 — PID Control 1: The Three Terms]]: lead as filtered PD, lag as approximate PI.
+- [[control-theory/19-pid-control-1|19 — PID Control 1: The Three Terms]]: lead as filtered PD, lag as approximate PI.
 - [[control-theory/04-modelling-2|04 — Modelling 2: Transfer Functions of Electrical Circuits]]: op-amp compensators.
 - [[control-theory/index|Control theory map]]
 

@@ -89,7 +89,7 @@ Op-amps are how analogue controllers are built. Put a resistor $R_2$ in series w
 
 $$\frac{V_o}{V_i} = -\frac{R_2 + 1/(Cs)}{R_1} = -\left(\frac{R_2}{R_1} + \frac{1}{R_1Cs}\right)$$
 
-A **PI controller** (lesson 17), with $K_p = R_2/R_1$ and $K_i = 1/(R_1C)$, and a sign flip a second inverter removes.
+A **PI controller** (lesson 19), with $K_p = R_2/R_1$ and $K_i = 1/(R_1C)$, and a sign flip a second inverter removes.
 
 ## Loading: why stages don't just multiply
 <!-- bite: 87395b41-25f8-41c1-a2f0-5ddd6800af85 -->

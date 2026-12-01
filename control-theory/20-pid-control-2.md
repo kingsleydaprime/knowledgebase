@@ -9,7 +9,7 @@ Tuning is choosing the three gains, and implementation is turning the PID law in
 ## Before you start
 <!-- bite: 58f2c56d-58a1-4acd-a53a-4390b117ea31 -->
 
-You should have read [[control-theory/17-pid-control-1|17 — PID Control 1: The Three Terms]], and be able to read dead time, time constant and gain off a step test ([[control-theory/14-time-response-2|14 — Time Response 2: Dominant Poles, Delay and Step Tests]]). You need Python 3 for the worked example; no libraries.
+You should have read [[control-theory/19-pid-control-1|19 — PID Control 1: The Three Terms]], and be able to read dead time, time constant and gain off a step test ([[control-theory/14-time-response-2|14 — Time Response 2: Dominant Poles, Delay and Step Tests]]). You need Python 3 for the worked example; no libraries.
 
 After this lesson you will be able to:
 
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What this lesson covers
 <!-- bite: 1237d04b-046d-4596-b528-88bacb86c089 -->
 
-Lesson 17 said what each term does. Now the two practical questions: what numbers to put in, and how to write the code. Both matter equally. A well-tuned PID with no anti-windup still overshoots wildly, and perfect code with bad gains still oscillates. We'll finish by running the car's controller as a real program.
+Lesson 19 said what each term does. Now the two practical questions: what numbers to put in, and how to write the code. Both matter equally. A well-tuned PID with no anti-windup still overshoots wildly, and perfect code with bad gains still oscillates. We'll finish by running the car's controller as a real program.
 
 ## The kid version
 <!-- bite: 6aca066c-3b3e-4ab7-bdb7-a4e02ca469ef -->
@@ -288,7 +288,7 @@ Try each one before you open the answer.
 
 Using the program above, with anti-windup on:
 
-1. Set `ki=0` and find, by trial, the smallest `kp` that gets within 0.5 m/s of 20 at $t = 40$ s. (Predict first from lesson 15: you need $1/(1 + K_p/50) \times 20 < 0.5$.)
+1. Set `ki=0` and find, by trial, the smallest `kp` that gets within 0.5 m/s of 20 at $t = 40$ s. (Predict first from lesson 17: you need $1/(1 + K_p/50) \times 20 < 0.5$.)
 2. Restore `ki=100` and try `kd=200` with `beta=1`, then `beta=0`. Watch the peak.
 3. Change the engine limit to 1500 N. Does anti-windup still matter more or less?
 
@@ -297,7 +297,7 @@ Using the program above, with anti-windup on:
 ## Before moving on
 <!-- bite: 31b306d6-63ea-4c6a-a29c-a4b61db0c3d1 -->
 
-You can tune a PID by hand and by recipe, and you've run one with every practical fix. **Next:** [[control-theory/19-stability-1|19 — Stability 1: What Stability Means and Routh–Hurwitz]], which explains *why* raising the gain makes a loop unstable, and how to check before it happens.
+You can tune a PID by hand and by recipe, and you've run one with every practical fix. **Next:** [[control-theory/21-root-locus-1|21 — Root Locus 1: Sketching the Locus]]. Tuning showed that raising $K_p$ makes the loop oscillate and then go unstable. Root locus draws why: it shows the closed-loop poles moving as the gain changes.
 
 ## Related
 <!-- bite: cb765446-7529-4fb3-8c9b-fd94b2a23b71 -->
@@ -311,6 +311,6 @@ You can tune a PID by hand and by recipe, and you've run one with every practica
 
 **Level:** Intermediate. **Covers:** the knob table, hand tuning, Ziegler–Nichols, lambda tuning, setpoint weighting, a complete discrete PID program, the real-code details, cascade control and PID's limits.
 
-**Where it sits:** lesson 18 of 58, part 2 of 2 on PID control.
+**Where it sits:** lesson 20 of 58, part 2 of 2 on PID control.
 
-**Source:** `[reference]`, assembled from standard control texts. The program was run as shown; its output and lesson 17's figures come from the same controller in `scripts/diagrams/control_theory.py`.
+**Source:** `[reference]`, assembled from standard control texts. The program was run as shown; its output and lesson 19's figures come from the same controller in `scripts/diagrams/control_theory.py`.

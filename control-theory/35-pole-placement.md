@@ -112,7 +112,7 @@ Stack it onto the system:
 
 $$\begin{bmatrix}\dot{\mathbf{x}} \\ \dot{x}_I\end{bmatrix} = \begin{bmatrix}A & 0 \\ -C & 0\end{bmatrix}\begin{bmatrix}\mathbf{x} \\ x_I\end{bmatrix} + \begin{bmatrix}B \\ 0\end{bmatrix}\mathbf{u} + \begin{bmatrix}0 \\ 1\end{bmatrix}r$$
 
-then place all $n + 1$ poles of this bigger system. The result has zero steady-state error and shrugs off constant disturbances and gain errors. And it needs anti-windup, for exactly the reason PID does (lesson 17).
+then place all $n + 1$ poles of this bigger system. The result has zero steady-state error and shrugs off constant disturbances and gain errors. And it needs anti-windup, for exactly the reason PID does (lesson 19).
 
 ## The catch: you need every state
 <!-- bite: 247c390d-1b3b-44b5-a1d9-ba89c34e7ef9 -->

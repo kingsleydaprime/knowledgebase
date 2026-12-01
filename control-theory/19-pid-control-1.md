@@ -9,7 +9,7 @@ A PID controller decides its push from three things about the error: how big it 
 ## Before you start
 <!-- bite: a9e5f682-ece4-46e3-86c1-b28a6adda023 -->
 
-You should have read [[control-theory/14-time-response-2|14 — Time Response 2: Dominant Poles, Delay and Step Tests]], especially steady-state error and system type.
+You should have read [[control-theory/18-steady-state-error-2|18 — Steady-State Error 2: Non-Unity Feedback and Disturbances]], especially steady-state error and system type ([[control-theory/17-steady-state-error-1|17 — Steady-State Error 1: Test Inputs and Error Constants]]).
 
 After this lesson you will be able to:
 
@@ -45,16 +45,16 @@ You're filling a bucket to a line with a hose. **P**: the further below the line
 
 $u = K_p e$: the bigger the error, the harder the push. Raising $K_p$ raises the loop gain, so the response is faster and the offset smaller. It has two failures.
 
-**It leaves an offset.** This is our cruise control. If the error were zero, P would push zero, but the car needs 1000 N to hold 20 m/s against drag. So the error settles wherever $K_p e$ gives the force needed: 1.82 m/s with $K_p = 500$. Raising $K_p$ shrinks it but never removes it (lesson 15).
+**It leaves an offset.** This is our cruise control. If the error were zero, P would push zero, but the car needs 1000 N to hold 20 m/s against drag. So the error settles wherever $K_p e$ gives the force needed: 1.82 m/s with $K_p = 500$. Raising $K_p$ shrinks it but never removes it (lesson 17).
 
-**It goes unstable at high gain.** On most real plants, keep raising $K_p$ and the loop starts to oscillate, then diverge. The gain where steady oscillation starts is the **ultimate gain** $K_u$, the basis of Ziegler–Nichols tuning (lesson 18).
+**It goes unstable at high gain.** On most real plants, keep raising $K_p$ and the loop starts to oscillate, then diverge. The gain where steady oscillation starts is the **ultimate gain** $K_u$, the basis of Ziegler–Nichols tuning (lesson 20).
 
 Process engineers often quote the **proportional band**, $PB = 100/K_p$ percent instead. It is the same knob, turned upside down.
 
 ## Integral
 <!-- bite: 64e95800-e082-4d24-a458-3abed63b7f22 -->
 
-$u = K_i \int e\,dt$: **it accumulates.** As long as any error is left, the integral keeps growing, so the push keeps rising until the error is gone. That's what kills the car's offset: the $1/s$ adds an integrator, making the loop type 1 (lesson 15).
+$u = K_i \int e\,dt$: **it accumulates.** As long as any error is left, the integral keeps growing, so the push keeps rising until the error is gone. That's what kills the car's offset: the $1/s$ adds an integrator, making the loop type 1 (lesson 17).
 
 ![The cruise control from rest to 20 metres per second: proportional control alone settles at 18.18, while adding integral action brings the speed to exactly 20.](images/ct-car-p-vs-pi.svg)
 
@@ -185,7 +185,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: aa83a372-1a25-4790-9596-6c454c49a4c3 -->
 
-You can say what each term does, explain windup and its fixes, and say when to drop D. **Next:** [[control-theory/18-pid-control-2|18 — PID Control 2: Tuning and Implementation]], which picks the three gains and turns the law into code that works on a real controller.
+You can say what each term does, explain windup and its fixes, and say when to drop D. **Next:** [[control-theory/20-pid-control-2|20 — PID Control 2: Tuning and Implementation]], which picks the three gains and turns the law into code that works on a real controller.
 
 ## Related
 <!-- bite: df9931ca-7d33-45e4-b2c1-aa44ed60437a -->
@@ -199,6 +199,6 @@ You can say what each term does, explain windup and its fixes, and say when to d
 
 **Level:** Intermediate. **Covers:** the PID law, what P, I and D each do, integral windup and its fixes, the filtered derivative, and derivative on measurement, worked on the cruise control.
 
-**Where it sits:** lesson 17 of 58, part 1 of 2 on PID control.
+**Where it sits:** lesson 19 of 58, part 1 of 2 on PID control.
 
-**Source:** `[reference]`, assembled from standard control texts. Diagrams and numbers from `scripts/diagrams/control_theory.py`, which simulates the same controller as lesson 18's program.
+**Source:** `[reference]`, assembled from standard control texts. Diagrams and numbers from `scripts/diagrams/control_theory.py`, which simulates the same controller as lesson 20's program.

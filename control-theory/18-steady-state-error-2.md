@@ -9,7 +9,7 @@ Non-unity feedback and disturbances change the steady-state error, and both are 
 ## Before you start
 <!-- bite: b5d70650-79bf-4dbd-a15a-2c8f810c3684 -->
 
-You should have read [[control-theory/15-steady-state-error-1|15 — Steady-State Error 1: Test Inputs and Error Constants]] and [[control-theory/10-block-diagrams-3|10 — Block Diagrams 3: Multiple Inputs and Disturbances]] (disturbance inputs).
+You should have read [[control-theory/17-steady-state-error-1|17 — Steady-State Error 1: Test Inputs and Error Constants]] and [[control-theory/10-block-diagrams-3|10 — Block Diagrams 3: Multiple Inputs and Disturbances]] (disturbance inputs).
 
 After this lesson you will be able to:
 
@@ -140,7 +140,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: b134ebd3-9a14-4641-8096-b615b3527f0f -->
 
-You can find the steady-state error of any linear loop, from any input. **Next:** [[control-theory/17-pid-control-1|17 — PID Control 1: The Three Terms]], which finally gives the car its integrator.
+You can find the steady-state error of any linear loop, from any input. **Next:** [[control-theory/19-pid-control-1|19 — PID Control 1: The Three Terms]], which finally gives the car its integrator.
 
 ## Related
 <!-- bite: b298409c-cf5c-4700-9e24-ace5c70112ac -->
@@ -153,6 +153,6 @@ You can find the steady-state error of any linear loop, from any input. **Next:*
 
 **Level:** Intermediate. **Covers:** error in non-unity feedback, the equivalent unity-feedback system, a negative error, disturbance-induced error, and where integrators must sit.
 
-**Where it sits:** lesson 16 of 58, part 2 of 2 on steady-state error.
+**Where it sits:** lesson 18 of 58, part 2 of 2 on steady-state error.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 8 (section 4 and the disturbance objective); worked examples after N. S. Nise. Numbers checked in `scripts/diagrams/control_theory.py`.

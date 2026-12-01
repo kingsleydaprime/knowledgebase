@@ -68,7 +68,7 @@ Take $L = K/(s(s+1)(s+2))$ once more, at $K = 1$. The plant has no right-half-pl
 
 ![The Nyquist plot of 1 over s times s plus 1 times s plus 2 for positive frequencies, with the unit circle and the point minus 1 marked. The curve comes up from far below, crosses the unit circle at an angle of 53 degrees from the negative real axis, and crosses the negative real axis at minus 0.167, a sixth of the way to minus 1. The closest approach to minus 1 is 0.64, marked with a circle.](images/ct-nyquist.svg)
 
-The curve crosses the negative real axis at $-1/6$. Multiply $K$ by 6 and that crossing lands on −1; multiply by more and the curve wraps around it, $N = 2$, so $Z = 2$: two unstable closed-loop poles. Exactly lesson 19's result, from a third direction.
+The curve crosses the negative real axis at $-1/6$. Multiply $K$ by 6 and that crossing lands on −1; multiply by more and the curve wraps around it, $N = 2$, so $Z = 2$: two unstable closed-loop poles. Exactly lesson 15's result, from a third direction.
 
 ## Reading margins off the plot
 <!-- bite: d9ead66d-998d-4622-ba11-e7196ac0e6f9 -->
@@ -169,7 +169,7 @@ You can apply $N = Z - P$, read three margins off a Nyquist plot, and use $M_s$.
 ## Related
 <!-- bite: 091de540-930e-4fc4-929a-20b0b468f9ca -->
 
-- [[control-theory/19-stability-1|19 — Stability 1: What Stability Means and Routh–Hurwitz]]: the same loop, by Routh.
+- [[control-theory/15-stability-1|15 — Stability 1: What Stability Means and Routh–Hurwitz]]: the same loop, by Routh.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson

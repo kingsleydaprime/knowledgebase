@@ -90,7 +90,7 @@ From that picture, read off three numbers:
 3. **Gain $K$**: final change divided by step size. Here 2.
 4. For an oscillating response, overshoot gives $\zeta$ (lesson 13's table) and the wobble period gives $\omega_d$.
 
-That gives $G(s) = 2e^{-3s}/(10s + 1)$, enough to design a controller. This is what Ziegler–Nichols tuning does (lesson 18).
+That gives $G(s) = 2e^{-3s}/(10s + 1)$, enough to design a controller. This is what Ziegler–Nichols tuning does (lesson 20).
 
 **The ratio $\theta/\tau$ is the most useful number** from the test: below about 0.2 the loop is easy; above about 1 it's genuinely hard, and no PID tuning will make it fast. Here it is 0.3.
 
@@ -155,7 +155,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: aafad689-04a2-4e02-86ea-1fe9206c37e9 -->
 
-You can check the dominant-pole rule, cost a delay and fit a model to a step test. **Next:** [[control-theory/15-steady-state-error-1|15 — Steady-State Error 1: Test Inputs and Error Constants]], which answers the question we've carried since lesson 01: why did the cruise control settle at 18.18 m/s instead of 20?
+You can check the dominant-pole rule, cost a delay and fit a model to a step test. **Next:** [[control-theory/15-stability-1|15 — Stability 1: What Stability Means and Routh–Hurwitz]]. Every response so far has settled down. Raise the gain far enough and it won't: the next lesson says exactly when a loop goes unstable, and how to check before it happens.
 
 ## Related
 <!-- bite: c0956efa-ed97-4488-b589-3365178a3f40 -->

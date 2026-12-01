@@ -31,7 +31,7 @@ Essentially every robot joint is driven by three nested loops:
          └──── encoder ─────────  MOTOR
 ```
 
-**Each loop is faster than the one outside it** — 5–10× is the standard guidance, and the reason is that the inner loop must settle before the outer loop notices it moved. → [[control-theory/17-pid-control-1|Cascade control]]
+**Each loop is faster than the one outside it** — 5–10× is the standard guidance, and the reason is that the inner loop must settle before the outer loop notices it moved. → [[control-theory/19-pid-control-1|Cascade control]]
 
 **Why this arrangement rather than one big loop:**
 
@@ -171,7 +171,7 @@ Roughly in the order you'll meet it:
 
 **Derivative on a quantised encoder.** Differencing a staircase gives spikes. Filter it, or estimate velocity with an observer. → [[control-theory/36-observers|Observers]]
 
-**Integral windup** on a saturated joint — and joints saturate constantly, whenever they hit something or lift a heavy payload. → [[control-theory/17-pid-control-1|Anti-windup]]
+**Integral windup** on a saturated joint — and joints saturate constantly, whenever they hit something or lift a heavy payload. → [[control-theory/19-pid-control-1|Anti-windup]]
 
 **Angle wrapping.** Error between 179° and −179° is 2°, not 358°. Without wrapping, the joint takes the long way round at full speed. **This one is dramatic when it happens.** → [[robotics/04-rigid-body-transforms|Transforms]]
 

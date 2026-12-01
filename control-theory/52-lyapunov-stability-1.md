@@ -184,7 +184,7 @@ You can state the definitions precisely and apply them to linear systems. **Next
 ## Related
 <!-- bite: 095fc662-42d6-4696-b125-8fd11f02f5ae -->
 
-- [[control-theory/19-stability-1|19 — Stability 1: What Stability Means and Routh–Hurwitz]]: BIBO stability for transfer functions.
+- [[control-theory/15-stability-1|15 — Stability 1: What Stability Means and Routh–Hurwitz]]: BIBO stability for transfer functions.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
