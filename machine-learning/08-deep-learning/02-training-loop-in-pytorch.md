@@ -139,8 +139,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 771bcac6-de5b-466a-b538-7d1aa634f070 -->
+
+A plain network treats every input on its own, so on a photo it ignores which pixels sit next to each other. **Next:** [[machine-learning/09-computer-vision/01-cnns|Convolutional Neural Networks]], networks built for images.
+
 ## Related
 <!-- bite: 0511624b-6482-4fe0-86b3-a06a6834f1c7 -->
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|optimization]]
-- [[machine-learning/06-model-evaluation/01-evaluation-metrics-1|evaluation-metrics]]
-- [[machine-learning/06-model-evaluation/04-overfitting-and-regularization|overfitting-and-regularization]]
+- [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|evaluation-metrics]]
+- [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|overfitting-and-regularization]]

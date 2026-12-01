@@ -145,13 +145,420 @@ Only about 27%. The disease is rare, so the 5% false alarms among the 98% health
 
 </details>
 
-## 05. Classical Machine Learning
+## 05. Model Evaluation
+
+Classification and regression metrics, overfitting and cross-validation.
+
+### Regression metrics: MAPE, R² and RMSE (SSG 535 practice question 1)
+
+→ [[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]]
+
+**Given the table below, calculate the Mean Absolute Percentage Error (MAPE), R-squared (R²) score and RMSE.**
+
+> **Note:** MAPE is a popular percentage-based metric used to measure forecasting accuracy by calculating the average absolute percentage difference between predicted and actual values.
+>
+> The formula is below, where N = number of observations, A\_i is the actual value and P\_i is the predicted value.
+
+$$
+\text{MAPE} = \frac{1}{N} \sum_{i=1}^{N} \left| \frac{A_i - P_i}{A_i} \right| \times 100\%
+$$
+
+| Index | Actual Value (y) | Predicted Value (ŷ) |
+| --- | --- | --- |
+| 0 | 88 | 77.95 |
+| 1 | 78 | 75.54 |
+| 2 | 64 | 65.96 |
+| 3 | 92 | 87.35 |
+| 4 | 57 | 57.40 |
+| 5 | 70 | 69.20 |
+| 6 | 88 | 88.11 |
+| 7 | 68 | 65.86 |
+| 8 | 72 | 69.34 |
+| 9 | 60 | 59.41 |
+
+<details><summary>Solution</summary>
+
+$$
+MAPE = \frac{1}{N} \sum_{i=1}^{N} \left| \frac{y_i - \hat{y}_i}{y_i} \right| \times 100\%
+$$
+
+$$
+RMSE = \sqrt{\frac{\sum_{i=1}^{N} (y_i - \hat{y}_i)^2}{N}}
+$$
+
+$$
+R^2 = 1 - \frac{\sum_{i=1}^{N} (y_i - \hat{y}_i)^2}{\sum_{i=1}^{N} (y_i - \bar{y})^2}
+$$
+
+First, the mean of the actual values:
+
+$$
+\bar{y} = \frac{\sum y}{N} = \frac{737}{10} = 73.7
+$$
+
+Now N = 10. We work out each row:
+
+| Index | y | ŷ | \|y − ŷ\| | (y − ŷ)² | \|y − ŷ\| / y | y − ȳ | (y − ȳ)² |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 88 | 77.95 | 10.05 | 101.0025 | 0.1142 | 14.3 | 204.49 |
+| 1 | 78 | 75.54 | 2.46 | 6.0516 | 0.0315 | 4.3 | 18.49 |
+| 2 | 64 | 65.96 | 1.96 | 3.8416 | 0.0306 | −9.7 | 94.09 |
+| 3 | 92 | 87.35 | 4.65 | 21.6225 | 0.0505 | 18.3 | 334.89 |
+| 4 | 57 | 57.40 | 0.40 | 0.1600 | 0.0070 | −16.7 | 278.89 |
+| 5 | 70 | 69.20 | 0.80 | 0.6400 | 0.0114 | −3.7 | 13.69 |
+| 6 | 88 | 88.11 | 0.11 | 0.0121 | 0.0013 | 14.3 | 204.49 |
+| 7 | 68 | 65.86 | 2.14 | 4.5796 | 0.0315 | −5.7 | 32.49 |
+| 8 | 72 | 69.34 | 2.66 | 7.0756 | 0.0369 | −1.7 | 2.89 |
+| 9 | 60 | 59.41 | 0.59 | 0.3481 | 0.0098 | −13.7 | 187.69 |
+| **Total** | **737** |  |  | **145.3336** | **0.3247** |  | **1372.1** |
+
+Then:
+
+$$
+\text{MAPE} = \frac{0.3247}{10} \times 100\% = 3.247\%
+$$
+
+$$
+R^2 = 1 - \frac{145.3336}{1372.1} = 0.8941
+$$
+
+$$
+\text{RMSE} = \sqrt{\frac{145.3336}{10}} = 3.8123
+$$
+
+</details>
+
+### Choosing a model by its metrics (SSG 535 practice question 2)
+
+→ [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]] and [[machine-learning/05-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]]
+
+**A data scientist is evaluating different binary classification models. A false positive result is 10 times more expensive (from a business perspective) than a false negative result. The models should be evaluated based on the following criteria:**
+
+1. Must have a recall rate of at least 60%
+2. Must have a false positive rate (FPR) of 20% or less
+3. Must minimize business costs
+
+After creating each binary classification model, the data scientist generates the corresponding confusion matrix. Assuming we have 10,000 total instances in our dataset, calculate the precision, recall, and F1-score.
+
+<details><summary>Solution</summary>
+
+Since the specific counts are not given, let us assume a balanced dataset (5,000 positives, 5,000 negatives) and use the minimum requirements to see what the scores would look like.
+
+**Recall rate (True Positive Rate) ≥ 60%**
+
+Total Positives (P) = 5,000 and Recall must be at least 60%:
+
+$$
+\text{TP} = 5{,}000 \times 0.60 = 3{,}000
+$$
+
+$$
+\text{FN} = 5{,}000 - 3{,}000 = 2{,}000
+$$
+
+**Calculate FP and TN (using FPR ≤ 20%)**
+
+Total Negatives (N) = 5,000 and FPR must be 20% or less:
+
+$$
+\text{FP} = 5{,}000 \times 0.20 = 1{,}000
+$$
+
+$$
+\text{TN} = 5{,}000 - 1{,}000 = 4{,}000
+$$
+
+**Then the scores:**
+
+$$
+\text{Precision} = \frac{TP}{TP + FP} = \frac{3{,}000}{3{,}000 + 1{,}000} = 0.75
+$$
+
+$$
+\text{Recall} = 0.60
+$$
+
+$$
+\text{F1-Score} = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}} = 2 \times \frac{0.75 \times 0.60}{0.75 + 0.60} = 0.667
+$$
+
+</details>
+
+### Question 2: Sales forecast error metrics (SSG 535, 2025/26)
+
+→ [[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]]
+
+A company recorded its actual monthly sales, and a model forecast them:
+
+| Month | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Actual | 120 | 135 | 150 | 160 | 170 | 165 | 180 | 175 | 190 | 200 |
+| Forecast | 115 | 140 | 148 | 155 | 172 | 160 | 178 | 180 | 185 | 205 |
+
+Calculate **a)** the Mean Squared Error (MSE), **b)** the Root Mean Squared Error (RMSE), **c)** the Mean Absolute Error (MAE) and **d)** the R² score. Then interpret the results and give recommendations.
+
+<details><summary>Solution</summary>
+
+**Step 1: Work out the error for each month.** Error = Actual − Forecast.
+
+| Month | Actual | Forecast | Error | Absolute Error | Squared Error |
+| --- | --- | --- | --- | --- | --- |
+| Jan | 120 | 115 | 5 | 5 | 25 |
+| Feb | 135 | 140 | −5 | 5 | 25 |
+| Mar | 150 | 148 | 2 | 2 | 4 |
+| Apr | 160 | 155 | 5 | 5 | 25 |
+| May | 170 | 172 | −2 | 2 | 4 |
+| Jun | 165 | 160 | 5 | 5 | 25 |
+| Jul | 180 | 178 | 2 | 2 | 4 |
+| Aug | 175 | 180 | −5 | 5 | 25 |
+| Sep | 190 | 185 | 5 | 5 | 25 |
+| Oct | 200 | 205 | −5 | 5 | 25 |
+| **Total** |  |  | **7** | **41** | **187** |
+
+There are n = 10 months.
+
+**a) Mean Squared Error (MSE)**
+
+$$
+\text{MSE} = \frac{\text{sum of squared errors}}{n} = \frac{187}{10} = 18.7
+$$
+
+**b) Root Mean Squared Error (RMSE)**
+
+$$
+\text{RMSE} = \sqrt{18.7} = 4.32
+$$
+
+**c) Mean Absolute Error (MAE)**
+
+$$
+\text{MAE} = \frac{\text{sum of absolute errors}}{n} = \frac{41}{10} = 4.1
+$$
+
+**d) R-Square (R²) Score**
+
+R² compares our model's errors with the errors we would make if we just guessed the average every time.
+
+Mean of actual sales:
+
+$$
+\bar{y} = \frac{1645}{10} = 164.5
+$$
+
+Total variation:
+
+$$
+SS_{tot} = \sum (\text{Actual} - 164.5)^2
+$$
+
+$$
+SS_{tot} = 1980.25 + 870.25 + 210.25 + 20.25 + 30.25 + 0.25 + 240.25 + 110.25 + 650.25 + 1260.25 = 5372.5
+$$
+
+Unexplained variation (the sum of squared errors):
+
+$$
+SS_{res} = \sum (\text{Actual} - \text{Forecast})^2 = 187
+$$
+
+$$
+R^2 = 1 - \frac{SS_{res}}{SS_{tot}} = 1 - \frac{187}{5372.5} = 1 - 0.0348 = 0.965
+$$
+
+**Interpretation**
+
+- On average the forecast is off by about 4.1 units (MAE). Monthly sales are between 120 and 200 units, so that is only about 2.5% of the average sales of 164.5. This is a small error.
+- RMSE (4.32) is only a little higher than MAE (4.1). RMSE punishes big errors more than MAE does, so the two being close tells us there are no big, sudden misses. The errors are all small and about the same size (never more than 5).
+- R² of 0.965 means the model explains about 96.5% of how sales go up and down from month to month. That is very good.
+- The errors do not lean strongly one way. Six months were under-forecast (actual higher than forecast) and four were over-forecast, with the total error only 7 (an average of 0.7 per month).
+
+**Recommendations**
+
+- The model is reliable enough to use for planning. Keep using it.
+- Keep checking the errors every month. If MAE starts growing or one error suddenly becomes large, retrain the model with newer data.
+- Add a small safety stock, around 5 units, since the forecast can miss by about that much in either direction.
+- To improve it further, look at the months with the biggest misses (Jan, Feb, Apr, Jun, Aug, Sep and Oct, all off by 5) and check whether something like promotions or holidays explains them.
+
+</details>
+
+### Question 3: Confusion matrix for 100 patients (SSG 535, 2025/26)
+
+→ [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]]
+
+The test set has 100 patients. In reality, 30 have the condition and 70 are healthy. The model predicts that 40 have the condition and 60 are healthy. Build the confusion matrix, calculate accuracy, precision, recall, F1-score and specificity, interpret them and make recommendations.
+
+<details><summary>Solution</summary>
+
+**A note before we start.** The question gives only the totals (how many are actually sick and how many were predicted sick). It does not say how many of the 40 predicted-sick patients were really sick. That number is the True Positives (TP), and we need it to fill the matrix. So I have **assumed TP = 25**. If your lecturer gave a different number in class, use that one. The method is exactly the same, only the numbers change. The general rules below show how everything follows from TP.
+
+Predicted sick but actually healthy:
+
+$$
+\text{FP} = 40 - \text{TP}
+$$
+
+Actually sick but predicted healthy:
+
+$$
+\text{FN} = 30 - \text{TP}
+$$
+
+Actually healthy and predicted healthy:
+
+$$
+\text{TN} = 70 - \text{FP}
+$$
+
+With TP = 25:
+
+$$
+\text{FP} = 40 - 25 = 15 \qquad \text{FN} = 30 - 25 = 5 \qquad \text{TN} = 70 - 15 = 55
+$$
+
+**Confusion matrix**
+
+|  | Predicted: Has condition | Predicted: Healthy | Total |
+| --- | --- | --- | --- |
+| **Actual: Has condition** | TP = 25 | FN = 5 | 30 |
+| **Actual: Healthy** | FP = 15 | TN = 55 | 70 |
+| **Total** | 40 | 60 | 100 |
+
+Check: the rows add to 30 and 70, and the columns add to 40 and 60, which matches the question.
+
+**Metrics**
+
+$$
+\text{Accuracy} = \frac{\text{TP} + \text{TN}}{\text{total}} = \frac{25 + 55}{100} = 0.80 = 80\%
+$$
+
+$$
+\text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}} = \frac{25}{40} = 0.625 = 62.5\%
+$$
+
+$$
+\text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}} = \frac{25}{30} = 0.833 = 83.3\%
+$$
+
+$$
+\text{F1-score} = 2 \times \frac{0.625 \times 0.833}{0.625 + 0.833} = 0.714
+$$
+
+$$
+\text{Specificity} = \frac{\text{TN}}{\text{TN} + \text{FP}} = \frac{55}{70} = 0.786 = 78.6\%
+$$
+
+**Interpretation**
+
+- The model is right 80% of the time overall, but accuracy alone can hide problems because 70% of the patients are healthy anyway.
+- Recall is 83.3%. The model finds 25 of the 30 sick patients, so it misses 5 sick people. In medicine this is the most dangerous error, because a sick person is told they are fine.
+- Precision is 62.5%. Out of every 8 patients the model flags, about 3 are actually healthy. These are false alarms.
+- Specificity is 78.6%. The model correctly clears about 79% of the healthy patients, and wrongly flags the other 21%.
+
+**Recommendations**
+
+- For a medical test, missing a sick patient costs more than a false alarm, so the priority is to push recall higher (fewer false negatives), even if precision drops a little.
+- Treat a positive result as a reason for a second, more accurate test, not as a final diagnosis. This handles the false alarms.
+- Improve the model with more data or better features, and check the metrics again on new patients.
+
+</details>
+
+### Question 6: Overfitting and a decision tree workflow (SSG 535, 2025/26)
+
+→ [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting]] and [[machine-learning/06-classical-ml/10-decision-trees-6|Decision Trees 6]]
+
+**a)** Model A has 98% training accuracy and 60% test accuracy. Model B has 85% training accuracy and 82% test accuracy. Compare them and say which is better.
+
+**b)** Describe a workflow for predicting student academic performance with a decision tree: i) data preprocessing, ii) model selection, iii) evaluation method.
+
+<details><summary>Solution</summary>
+
+**a) Comparing Model A and Model B.** (See [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting]].)
+
+| Model | Training Accuracy | Test Accuracy | Gap |
+| --- | --- | --- | --- |
+| Model A | 98% | 60% | 38% |
+| Model B | 85% | 82% | 3% |
+
+- **Model A** is almost perfect on the data it learned from (98%) but poor on new data (60%). This big gap means it has memorized the training data, including its noise, instead of learning the real pattern. This is **overfitting**. It is too complex, and it will not do well on new students.
+- **Model B** scores a little lower on training data (85%) but almost the same on test data (82%). The small gap means it learned the real pattern and carries it over to data it has never seen. It **generalizes** well.
+
+**Which is better:** **Model B**. What we care about is how the model performs on new students, which is what the test accuracy measures. Model B's 82% beats Model A's 60%, even though Model A looks better on the training data.
+
+To fix Model A we could use a simpler model, get more training data, remove unneeded features, use cross-validation, or add regularization (or pruning, if it is a decision tree).
+
+**b) Workflow for predicting student academic performance with a decision tree.** (See [[machine-learning/06-classical-ml/05-decision-trees-1|Decision Trees 1]] and [[machine-learning/06-classical-ml/10-decision-trees-6|Decision Trees 6]].)
+
+**i) Data preprocessing**
+
+- Collect the data: each student is a row, with features like study hours, attendance rate and previous GPA, and the label (pass or fail).
+- Clean it: remove duplicates, fix wrong values (for example attendance above 100%), and handle missing values by filling them in (for example with the average) or removing the rows.
+- Encode any text categories as numbers if needed. Decision trees do not need feature scaling, so no scaling is required.
+- Split the data into a training set and a test set (for example 80% and 20%), so we can check the model on students it has not seen.
+
+**ii) Model selection**
+
+- Use a decision tree classifier, since the output is a class (pass or fail). It is easy to explain: each path from the root to a leaf is a clear rule, such as "if attendance is high and study hours are above a value, then pass".
+- It chooses the best attribute at each step using information gain (entropy) or Gini impurity, as in our earlier examples.
+- To stop overfitting, limit the tree with pre-pruning (a maximum depth or a minimum number of samples in a node) or prune it after it is built (post-pruning). Choose these settings using cross-validation.
+
+**iii) Evaluation method**
+
+- Train on the training set and test on the test set. Use k-fold cross-validation to get a more reliable score.
+- Build a confusion matrix and calculate accuracy, precision, recall and F1-score. Recall for the "fail" class is especially useful, because we want to catch students who are at risk.
+- Compare training and test accuracy. If training is much higher than test, the tree is overfitting (as with Model A) and needs more pruning.
+
+</details>
+
+### Metrics from counts
+
+→ [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]]
+
+**A loan-default model is tested on 200 customers: 40 true positives, 10 false positives, 20 false negatives and 130 true negatives. Find the accuracy, precision, recall and F1-score. Which number should the bank worry about, and why?**
+
+<details><summary>Solution</summary>
+
+- Accuracy $= \frac{40 + 130}{200} = 0.85$.
+- Precision $= \frac{40}{40 + 10} = 0.80$: of customers flagged as defaulters, 80% really were.
+- Recall $= \frac{40}{40 + 20} \approx 0.667$: the model caught two thirds of the real defaulters.
+- F1 $= \frac{2 \times 0.8 \times 0.667}{0.8 + 0.667} \approx 0.727$.
+
+**Recall** is the worry: 20 of 60 defaulters (a third) got loans the model said were safe, and each one costs the bank the loan. Lowering the decision threshold would catch more of them, at the cost of more false alarms (lower precision).
+
+</details>
+
+### When accuracy lies
+
+→ [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]]
+
+**In a test set of 1,000 patients, 10 are sick. A model predicts "healthy" for everyone. What are its accuracy and its recall for the sick class? What should be reported instead of accuracy?**
+
+<details><summary>Solution</summary>
+
+Accuracy $= \frac{990}{1000} = 99\%$, yet the model is useless: recall for the sick class is $\frac{0}{10} = 0$. It never finds a single sick patient.
+
+On imbalanced data, report precision, recall and F1 for the rare class (or the confusion matrix itself), and perhaps the ROC AUC or Cohen's kappa. Always compare with the "predict the majority class" baseline, which here already scores 99%.
+
+</details>
+
+### Five folds of 1,000 rows
+
+→ [[machine-learning/05-model-evaluation/05-validation-and-tuning|Validation and Tuning]]
+
+**A dataset of 1,000 rows is used for 5-fold cross-validation. How many rows are in each test fold and each training set, how many models are trained, and what is reported at the end?**
+
+<details><summary>Solution</summary>
+
+Each fold has $1000 \div 5 = 200$ rows. Each round trains on the other 4 folds (800 rows) and tests on the one left out (200). That's 5 rounds, so **5 models** are trained, and every row is tested exactly once. Report the mean of the 5 test scores, with their standard deviation to show how stable the model is. Then retrain one final model on all 1,000 rows.
+
+</details>
+
+## 06. Classical Machine Learning
 
 KNN, decision trees, naive Bayes, linear models, kernel machines, clustering and ILP.
 
 ### Question 1: Decision tree (SSG 535, 2025/26)
 
-→ [[machine-learning/05-classical-ml/05-decision-trees-1|Decision Trees 1]], [[machine-learning/05-classical-ml/06-decision-trees-2|Decision Trees 2]], [[machine-learning/05-classical-ml/07-decision-trees-3|Decision Trees 3]], [[machine-learning/05-classical-ml/10-decision-trees-6|Decision Trees 6]]
+→ [[machine-learning/06-classical-ml/05-decision-trees-1|Decision Trees 1]], [[machine-learning/06-classical-ml/06-decision-trees-2|Decision Trees 2]], [[machine-learning/06-classical-ml/07-decision-trees-3|Decision Trees 3]], [[machine-learning/06-classical-ml/10-decision-trees-6|Decision Trees 6]]
 
 **a)** Evaluate decision trees. *(2 marks)*
 
@@ -176,7 +583,7 @@ KNN, decision trees, naive Bayes, linear models, kernel machines, clustering and
 
 **a) Evaluate decision trees (2 marks).**
 
-A decision tree is a supervised learning method that makes a decision by asking a chain of if/else questions about the data. It has a root node, branches, internal nodes and leaf nodes. Each internal node tests one attribute, each branch is one answer to that test, and each leaf gives the final result. It can be used for classification and regression. Its strengths are that it is easy to understand and to draw, and it needs little data preparation. Its weaknesses are that it overfits easily if it grows too deep (pruning helps) and a small change in the data can change the whole tree. (See [[machine-learning/05-classical-ml/05-decision-trees-1|Decision Trees 1]] and [[machine-learning/05-classical-ml/10-decision-trees-6|Decision Trees 6]].)
+A decision tree is a supervised learning method that makes a decision by asking a chain of if/else questions about the data. It has a root node, branches, internal nodes and leaf nodes. Each internal node tests one attribute, each branch is one answer to that test, and each leaf gives the final result. It can be used for classification and regression. Its strengths are that it is easy to understand and to draw, and it needs little data preparation. Its weaknesses are that it overfits easily if it grows too deep (pruning helps) and a small change in the data can change the whole tree. (See [[machine-learning/06-classical-ml/05-decision-trees-1|Decision Trees 1]] and [[machine-learning/06-classical-ml/10-decision-trees-6|Decision Trees 6]].)
 
 **b) Find the best attribute for the root node and build the tree (13 marks).**
 
@@ -289,7 +696,7 @@ All 10 days are classified correctly by this tree, because every leaf is pure.
 
 ### Question 4: Instance-based learning and kernel machines (SSG 535, 2025/26)
 
-→ [[machine-learning/05-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]] and [[machine-learning/05-classical-ml/16-kernel-machines|Kernel Machines]]
+→ [[machine-learning/06-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]] and [[machine-learning/06-classical-ml/16-kernel-machines|Kernel Machines]]
 
 **a)** A company wants to use instance-based learning to predict customer purchase behaviour. Explain how it differs from model-based learning, give its advantages, and discuss its limitations on a large customer dataset in terms of memory usage, computation time and prediction accuracy.
 
@@ -297,7 +704,7 @@ All 10 days are classified correctly by this tree, because every leaf is pure.
 
 <details><summary>Solution</summary>
 
-**a) Instance-based learning for predicting customer purchase behaviour.** (See [[machine-learning/05-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]] and [[machine-learning/05-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]].)
+**a) Instance-based learning for predicting customer purchase behaviour.** (See [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]] and [[machine-learning/06-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]].)
 
 **How it differs from model-based learning.**
 
@@ -318,7 +725,7 @@ All 10 days are classified correctly by this tree, because every leaf is pure.
 
 **Ways to reduce the problems:** scale the features, remove useless features, choose k with cross-validation, and use faster search structures or a smaller sample of representative customers.
 
-**b) Linear classifier or kernel-based model (SVM) for complex non-linear data.** (See [[machine-learning/05-classical-ml/16-kernel-machines|Kernel Machines]].)
+**b) Linear classifier or kernel-based model (SVM) for complex non-linear data.** (See [[machine-learning/06-classical-ml/16-kernel-machines|Kernel Machines]].)
 
 A linear classifier separates the classes with a straight line (or flat plane). A kernel machine such as an SVM uses a kernel function to work as if the data were moved into a higher-dimensional space where a clean separation exists, without actually calculating the new coordinates (the kernel trick). Common kernels are linear, polynomial and RBF.
 
@@ -341,7 +748,7 @@ A linear classifier separates the classes with a straight line (or flat plane). 
 
 ### Question 5: Clustering and ILP (SSG 535, 2025/26)
 
-→ [[machine-learning/05-classical-ml/17-clustering-1|Clustering 1]], [[machine-learning/05-classical-ml/18-clustering-2|Clustering 2]] and [[machine-learning/05-classical-ml/20-inductive-logic-programming|Inductive Logic Programming]]
+→ [[machine-learning/06-classical-ml/17-clustering-1|Clustering 1]], [[machine-learning/06-classical-ml/18-clustering-2|Clustering 2]] and [[machine-learning/06-classical-ml/20-inductive-logic-programming|Inductive Logic Programming]]
 
 **a)** A telecommunications company wants to segment its customers. The features are monthly call duration, data usage, number of SMS messages and monthly billing amount.
 
@@ -353,7 +760,7 @@ A linear classifier separates the classes with a straight line (or flat plane). 
 
 <details><summary>Solution</summary>
 
-**a) Customer segmentation for a telecommunications company.** The features are monthly call duration, data usage, number of SMS messages and monthly billing amount. (See [[machine-learning/05-classical-ml/17-clustering-1|Clustering 1]] and [[machine-learning/05-classical-ml/18-clustering-2|Clustering 2]].)
+**a) Customer segmentation for a telecommunications company.** The features are monthly call duration, data usage, number of SMS messages and monthly billing amount. (See [[machine-learning/06-classical-ml/17-clustering-1|Clustering 1]] and [[machine-learning/06-classical-ml/18-clustering-2|Clustering 2]].)
 
 **i) How clustering helps the company.**
 
@@ -377,7 +784,7 @@ With these groups the company can design different marketing for each: a big dat
 2. **Algorithm selection:** use K-Means as the main method. Choose k using the elbow method (plot the total within-cluster distance for different k and pick the point where it stops dropping quickly), and optionally confirm with a dendrogram from hierarchical clustering on a sample.
 3. **Evaluation of cluster quality:** use the silhouette score, which measures how close each customer is to its own cluster compared with the nearest other cluster (closer to 1 is better). Also check that clusters are stable when run again with different starting centroids or a different sample. Finally, check that the groups make business sense: look at the average values of each group and see if each one can be described and used by the marketing team.
 
-**b) ILP: finding a rule for sibling(X, Y).** (See [[machine-learning/05-classical-ml/20-inductive-logic-programming|Inductive Logic Programming]].)
+**b) ILP: finding a rule for sibling(X, Y).** (See [[machine-learning/06-classical-ml/20-inductive-logic-programming|Inductive Logic Programming]].)
 
 **What we know.** The background knowledge says that mary is the mother of john and anna, and paul is the father of john and anna. The two rules say that a mother or a father is a parent. So from the background, parent(mary, john), parent(mary, anna), parent(paul, john) and parent(paul, anna) are all true.
 
@@ -397,7 +804,7 @@ In words: X is a sibling of Y if some person Z is a parent of both of them, and 
 
 ### KNN regression and Bayes on one word
 
-→ [[machine-learning/05-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]], [[machine-learning/05-classical-ml/11-naive-bayes-1|Naive Bayes 1]]
+→ [[machine-learning/06-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]], [[machine-learning/06-classical-ml/11-naive-bayes-1|Naive Bayes 1]]
 
 **(a) A KNN regressor with $k = 3$ finds a new house's three nearest neighbours, which sold for ₦120m, ₦150m and ₦135m. What does it predict? (b) 40% of emails are spam. The word "free" appears in 50% of spam emails and 5% of other emails. An email contains "free". What is the probability it is spam?**
 
@@ -415,7 +822,7 @@ Seeing "free" raises the chance of spam from 40% to about 87%. Naive Bayes does 
 
 ### Information gain of one split
 
-→ [[machine-learning/05-classical-ml/06-decision-trees-2|Decision Trees 2]]
+→ [[machine-learning/06-classical-ml/06-decision-trees-2|Decision Trees 2]]
 
 **A node has 8 Yes and 4 No examples. A split sends 6 Yes and 0 No to the left and 2 Yes and 4 No to the right. Find the entropy of the node, of each child, and the information gain of the split.**
 
@@ -433,7 +840,7 @@ The split halves the uncertainty: half the examples end up in a pure leaf.
 
 ### A linear model's prediction
 
-→ [[machine-learning/05-classical-ml/15-linear-models-and-regression|Linear Models and Regression]]
+→ [[machine-learning/06-classical-ml/15-linear-models-and-regression|Linear Models and Regression]]
 
 **A linear regression model learned $\hat y = 10 + 3x_1 - 2x_2$. Predict $\hat y$ for $x_1 = 4$, $x_2 = 5$, and say what the weight $-2$ means.**
 
@@ -442,413 +849,6 @@ The split halves the uncertainty: half the examples end up in a pure leaf.
 $\hat y = 10 + 3 \times 4 - 2 \times 5 = 12$.
 
 The weight $-2$ means that each extra unit of $x_2$ lowers the prediction by 2, with $x_1$ held the same. The 10 is the starting value (the intercept), the prediction when both features are 0. This is why linear models are easy to explain: each weight is one feature's effect.
-
-</details>
-
-## 06. Model Evaluation
-
-Classification and regression metrics, overfitting and cross-validation.
-
-### Regression metrics: MAPE, R² and RMSE (SSG 535 practice question 1)
-
-→ [[machine-learning/06-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]]
-
-**Given the table below, calculate the Mean Absolute Percentage Error (MAPE), R-squared (R²) score and RMSE.**
-
-> **Note:** MAPE is a popular percentage-based metric used to measure forecasting accuracy by calculating the average absolute percentage difference between predicted and actual values.
->
-> The formula is below, where N = number of observations, A\_i is the actual value and P\_i is the predicted value.
-
-$$
-\text{MAPE} = \frac{1}{N} \sum_{i=1}^{N} \left| \frac{A_i - P_i}{A_i} \right| \times 100\%
-$$
-
-| Index | Actual Value (y) | Predicted Value (ŷ) |
-| --- | --- | --- |
-| 0 | 88 | 77.95 |
-| 1 | 78 | 75.54 |
-| 2 | 64 | 65.96 |
-| 3 | 92 | 87.35 |
-| 4 | 57 | 57.40 |
-| 5 | 70 | 69.20 |
-| 6 | 88 | 88.11 |
-| 7 | 68 | 65.86 |
-| 8 | 72 | 69.34 |
-| 9 | 60 | 59.41 |
-
-<details><summary>Solution</summary>
-
-$$
-MAPE = \frac{1}{N} \sum_{i=1}^{N} \left| \frac{y_i - \hat{y}_i}{y_i} \right| \times 100\%
-$$
-
-$$
-RMSE = \sqrt{\frac{\sum_{i=1}^{N} (y_i - \hat{y}_i)^2}{N}}
-$$
-
-$$
-R^2 = 1 - \frac{\sum_{i=1}^{N} (y_i - \hat{y}_i)^2}{\sum_{i=1}^{N} (y_i - \bar{y})^2}
-$$
-
-First, the mean of the actual values:
-
-$$
-\bar{y} = \frac{\sum y}{N} = \frac{737}{10} = 73.7
-$$
-
-Now N = 10. We work out each row:
-
-| Index | y | ŷ | \|y − ŷ\| | (y − ŷ)² | \|y − ŷ\| / y | y − ȳ | (y − ȳ)² |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 88 | 77.95 | 10.05 | 101.0025 | 0.1142 | 14.3 | 204.49 |
-| 1 | 78 | 75.54 | 2.46 | 6.0516 | 0.0315 | 4.3 | 18.49 |
-| 2 | 64 | 65.96 | 1.96 | 3.8416 | 0.0306 | −9.7 | 94.09 |
-| 3 | 92 | 87.35 | 4.65 | 21.6225 | 0.0505 | 18.3 | 334.89 |
-| 4 | 57 | 57.40 | 0.40 | 0.1600 | 0.0070 | −16.7 | 278.89 |
-| 5 | 70 | 69.20 | 0.80 | 0.6400 | 0.0114 | −3.7 | 13.69 |
-| 6 | 88 | 88.11 | 0.11 | 0.0121 | 0.0013 | 14.3 | 204.49 |
-| 7 | 68 | 65.86 | 2.14 | 4.5796 | 0.0315 | −5.7 | 32.49 |
-| 8 | 72 | 69.34 | 2.66 | 7.0756 | 0.0369 | −1.7 | 2.89 |
-| 9 | 60 | 59.41 | 0.59 | 0.3481 | 0.0098 | −13.7 | 187.69 |
-| **Total** | **737** |  |  | **145.3336** | **0.3247** |  | **1372.1** |
-
-Then:
-
-$$
-\text{MAPE} = \frac{0.3247}{10} \times 100\% = 3.247\%
-$$
-
-$$
-R^2 = 1 - \frac{145.3336}{1372.1} = 0.8941
-$$
-
-$$
-\text{RMSE} = \sqrt{\frac{145.3336}{10}} = 3.8123
-$$
-
-</details>
-
-### Choosing a model by its metrics (SSG 535 practice question 2)
-
-→ [[machine-learning/06-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]] and [[machine-learning/06-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]]
-
-**A data scientist is evaluating different binary classification models. A false positive result is 10 times more expensive (from a business perspective) than a false negative result. The models should be evaluated based on the following criteria:**
-
-1. Must have a recall rate of at least 60%
-2. Must have a false positive rate (FPR) of 20% or less
-3. Must minimize business costs
-
-After creating each binary classification model, the data scientist generates the corresponding confusion matrix. Assuming we have 10,000 total instances in our dataset, calculate the precision, recall, and F1-score.
-
-<details><summary>Solution</summary>
-
-Since the specific counts are not given, let us assume a balanced dataset (5,000 positives, 5,000 negatives) and use the minimum requirements to see what the scores would look like.
-
-**Recall rate (True Positive Rate) ≥ 60%**
-
-Total Positives (P) = 5,000 and Recall must be at least 60%:
-
-$$
-\text{TP} = 5{,}000 \times 0.60 = 3{,}000
-$$
-
-$$
-\text{FN} = 5{,}000 - 3{,}000 = 2{,}000
-$$
-
-**Calculate FP and TN (using FPR ≤ 20%)**
-
-Total Negatives (N) = 5,000 and FPR must be 20% or less:
-
-$$
-\text{FP} = 5{,}000 \times 0.20 = 1{,}000
-$$
-
-$$
-\text{TN} = 5{,}000 - 1{,}000 = 4{,}000
-$$
-
-**Then the scores:**
-
-$$
-\text{Precision} = \frac{TP}{TP + FP} = \frac{3{,}000}{3{,}000 + 1{,}000} = 0.75
-$$
-
-$$
-\text{Recall} = 0.60
-$$
-
-$$
-\text{F1-Score} = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}} = 2 \times \frac{0.75 \times 0.60}{0.75 + 0.60} = 0.667
-$$
-
-</details>
-
-### Question 2: Sales forecast error metrics (SSG 535, 2025/26)
-
-→ [[machine-learning/06-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]]
-
-A company recorded its actual monthly sales, and a model forecast them:
-
-| Month | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Actual | 120 | 135 | 150 | 160 | 170 | 165 | 180 | 175 | 190 | 200 |
-| Forecast | 115 | 140 | 148 | 155 | 172 | 160 | 178 | 180 | 185 | 205 |
-
-Calculate **a)** the Mean Squared Error (MSE), **b)** the Root Mean Squared Error (RMSE), **c)** the Mean Absolute Error (MAE) and **d)** the R² score. Then interpret the results and give recommendations.
-
-<details><summary>Solution</summary>
-
-**Step 1: Work out the error for each month.** Error = Actual − Forecast.
-
-| Month | Actual | Forecast | Error | Absolute Error | Squared Error |
-| --- | --- | --- | --- | --- | --- |
-| Jan | 120 | 115 | 5 | 5 | 25 |
-| Feb | 135 | 140 | −5 | 5 | 25 |
-| Mar | 150 | 148 | 2 | 2 | 4 |
-| Apr | 160 | 155 | 5 | 5 | 25 |
-| May | 170 | 172 | −2 | 2 | 4 |
-| Jun | 165 | 160 | 5 | 5 | 25 |
-| Jul | 180 | 178 | 2 | 2 | 4 |
-| Aug | 175 | 180 | −5 | 5 | 25 |
-| Sep | 190 | 185 | 5 | 5 | 25 |
-| Oct | 200 | 205 | −5 | 5 | 25 |
-| **Total** |  |  | **7** | **41** | **187** |
-
-There are n = 10 months.
-
-**a) Mean Squared Error (MSE)**
-
-$$
-\text{MSE} = \frac{\text{sum of squared errors}}{n} = \frac{187}{10} = 18.7
-$$
-
-**b) Root Mean Squared Error (RMSE)**
-
-$$
-\text{RMSE} = \sqrt{18.7} = 4.32
-$$
-
-**c) Mean Absolute Error (MAE)**
-
-$$
-\text{MAE} = \frac{\text{sum of absolute errors}}{n} = \frac{41}{10} = 4.1
-$$
-
-**d) R-Square (R²) Score**
-
-R² compares our model's errors with the errors we would make if we just guessed the average every time.
-
-Mean of actual sales:
-
-$$
-\bar{y} = \frac{1645}{10} = 164.5
-$$
-
-Total variation:
-
-$$
-SS_{tot} = \sum (\text{Actual} - 164.5)^2
-$$
-
-$$
-SS_{tot} = 1980.25 + 870.25 + 210.25 + 20.25 + 30.25 + 0.25 + 240.25 + 110.25 + 650.25 + 1260.25 = 5372.5
-$$
-
-Unexplained variation (the sum of squared errors):
-
-$$
-SS_{res} = \sum (\text{Actual} - \text{Forecast})^2 = 187
-$$
-
-$$
-R^2 = 1 - \frac{SS_{res}}{SS_{tot}} = 1 - \frac{187}{5372.5} = 1 - 0.0348 = 0.965
-$$
-
-**Interpretation**
-
-- On average the forecast is off by about 4.1 units (MAE). Monthly sales are between 120 and 200 units, so that is only about 2.5% of the average sales of 164.5. This is a small error.
-- RMSE (4.32) is only a little higher than MAE (4.1). RMSE punishes big errors more than MAE does, so the two being close tells us there are no big, sudden misses. The errors are all small and about the same size (never more than 5).
-- R² of 0.965 means the model explains about 96.5% of how sales go up and down from month to month. That is very good.
-- The errors do not lean strongly one way. Six months were under-forecast (actual higher than forecast) and four were over-forecast, with the total error only 7 (an average of 0.7 per month).
-
-**Recommendations**
-
-- The model is reliable enough to use for planning. Keep using it.
-- Keep checking the errors every month. If MAE starts growing or one error suddenly becomes large, retrain the model with newer data.
-- Add a small safety stock, around 5 units, since the forecast can miss by about that much in either direction.
-- To improve it further, look at the months with the biggest misses (Jan, Feb, Apr, Jun, Aug, Sep and Oct, all off by 5) and check whether something like promotions or holidays explains them.
-
-</details>
-
-### Question 3: Confusion matrix for 100 patients (SSG 535, 2025/26)
-
-→ [[machine-learning/06-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]]
-
-The test set has 100 patients. In reality, 30 have the condition and 70 are healthy. The model predicts that 40 have the condition and 60 are healthy. Build the confusion matrix, calculate accuracy, precision, recall, F1-score and specificity, interpret them and make recommendations.
-
-<details><summary>Solution</summary>
-
-**A note before we start.** The question gives only the totals (how many are actually sick and how many were predicted sick). It does not say how many of the 40 predicted-sick patients were really sick. That number is the True Positives (TP), and we need it to fill the matrix. So I have **assumed TP = 25**. If your lecturer gave a different number in class, use that one. The method is exactly the same, only the numbers change. The general rules below show how everything follows from TP.
-
-Predicted sick but actually healthy:
-
-$$
-\text{FP} = 40 - \text{TP}
-$$
-
-Actually sick but predicted healthy:
-
-$$
-\text{FN} = 30 - \text{TP}
-$$
-
-Actually healthy and predicted healthy:
-
-$$
-\text{TN} = 70 - \text{FP}
-$$
-
-With TP = 25:
-
-$$
-\text{FP} = 40 - 25 = 15 \qquad \text{FN} = 30 - 25 = 5 \qquad \text{TN} = 70 - 15 = 55
-$$
-
-**Confusion matrix**
-
-|  | Predicted: Has condition | Predicted: Healthy | Total |
-| --- | --- | --- | --- |
-| **Actual: Has condition** | TP = 25 | FN = 5 | 30 |
-| **Actual: Healthy** | FP = 15 | TN = 55 | 70 |
-| **Total** | 40 | 60 | 100 |
-
-Check: the rows add to 30 and 70, and the columns add to 40 and 60, which matches the question.
-
-**Metrics**
-
-$$
-\text{Accuracy} = \frac{\text{TP} + \text{TN}}{\text{total}} = \frac{25 + 55}{100} = 0.80 = 80\%
-$$
-
-$$
-\text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}} = \frac{25}{40} = 0.625 = 62.5\%
-$$
-
-$$
-\text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}} = \frac{25}{30} = 0.833 = 83.3\%
-$$
-
-$$
-\text{F1-score} = 2 \times \frac{0.625 \times 0.833}{0.625 + 0.833} = 0.714
-$$
-
-$$
-\text{Specificity} = \frac{\text{TN}}{\text{TN} + \text{FP}} = \frac{55}{70} = 0.786 = 78.6\%
-$$
-
-**Interpretation**
-
-- The model is right 80% of the time overall, but accuracy alone can hide problems because 70% of the patients are healthy anyway.
-- Recall is 83.3%. The model finds 25 of the 30 sick patients, so it misses 5 sick people. In medicine this is the most dangerous error, because a sick person is told they are fine.
-- Precision is 62.5%. Out of every 8 patients the model flags, about 3 are actually healthy. These are false alarms.
-- Specificity is 78.6%. The model correctly clears about 79% of the healthy patients, and wrongly flags the other 21%.
-
-**Recommendations**
-
-- For a medical test, missing a sick patient costs more than a false alarm, so the priority is to push recall higher (fewer false negatives), even if precision drops a little.
-- Treat a positive result as a reason for a second, more accurate test, not as a final diagnosis. This handles the false alarms.
-- Improve the model with more data or better features, and check the metrics again on new patients.
-
-</details>
-
-### Question 6: Overfitting and a decision tree workflow (SSG 535, 2025/26)
-
-→ [[machine-learning/06-model-evaluation/04-overfitting-and-regularization|Overfitting]] and [[machine-learning/05-classical-ml/10-decision-trees-6|Decision Trees 6]]
-
-**a)** Model A has 98% training accuracy and 60% test accuracy. Model B has 85% training accuracy and 82% test accuracy. Compare them and say which is better.
-
-**b)** Describe a workflow for predicting student academic performance with a decision tree: i) data preprocessing, ii) model selection, iii) evaluation method.
-
-<details><summary>Solution</summary>
-
-**a) Comparing Model A and Model B.** (See [[machine-learning/06-model-evaluation/04-overfitting-and-regularization|Overfitting]].)
-
-| Model | Training Accuracy | Test Accuracy | Gap |
-| --- | --- | --- | --- |
-| Model A | 98% | 60% | 38% |
-| Model B | 85% | 82% | 3% |
-
-- **Model A** is almost perfect on the data it learned from (98%) but poor on new data (60%). This big gap means it has memorized the training data, including its noise, instead of learning the real pattern. This is **overfitting**. It is too complex, and it will not do well on new students.
-- **Model B** scores a little lower on training data (85%) but almost the same on test data (82%). The small gap means it learned the real pattern and carries it over to data it has never seen. It **generalizes** well.
-
-**Which is better:** **Model B**. What we care about is how the model performs on new students, which is what the test accuracy measures. Model B's 82% beats Model A's 60%, even though Model A looks better on the training data.
-
-To fix Model A we could use a simpler model, get more training data, remove unneeded features, use cross-validation, or add regularization (or pruning, if it is a decision tree).
-
-**b) Workflow for predicting student academic performance with a decision tree.** (See [[machine-learning/05-classical-ml/05-decision-trees-1|Decision Trees 1]] and [[machine-learning/05-classical-ml/10-decision-trees-6|Decision Trees 6]].)
-
-**i) Data preprocessing**
-
-- Collect the data: each student is a row, with features like study hours, attendance rate and previous GPA, and the label (pass or fail).
-- Clean it: remove duplicates, fix wrong values (for example attendance above 100%), and handle missing values by filling them in (for example with the average) or removing the rows.
-- Encode any text categories as numbers if needed. Decision trees do not need feature scaling, so no scaling is required.
-- Split the data into a training set and a test set (for example 80% and 20%), so we can check the model on students it has not seen.
-
-**ii) Model selection**
-
-- Use a decision tree classifier, since the output is a class (pass or fail). It is easy to explain: each path from the root to a leaf is a clear rule, such as "if attendance is high and study hours are above a value, then pass".
-- It chooses the best attribute at each step using information gain (entropy) or Gini impurity, as in our earlier examples.
-- To stop overfitting, limit the tree with pre-pruning (a maximum depth or a minimum number of samples in a node) or prune it after it is built (post-pruning). Choose these settings using cross-validation.
-
-**iii) Evaluation method**
-
-- Train on the training set and test on the test set. Use k-fold cross-validation to get a more reliable score.
-- Build a confusion matrix and calculate accuracy, precision, recall and F1-score. Recall for the "fail" class is especially useful, because we want to catch students who are at risk.
-- Compare training and test accuracy. If training is much higher than test, the tree is overfitting (as with Model A) and needs more pruning.
-
-</details>
-
-### Metrics from counts
-
-→ [[machine-learning/06-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]]
-
-**A loan-default model is tested on 200 customers: 40 true positives, 10 false positives, 20 false negatives and 130 true negatives. Find the accuracy, precision, recall and F1-score. Which number should the bank worry about, and why?**
-
-<details><summary>Solution</summary>
-
-- Accuracy $= \frac{40 + 130}{200} = 0.85$.
-- Precision $= \frac{40}{40 + 10} = 0.80$: of customers flagged as defaulters, 80% really were.
-- Recall $= \frac{40}{40 + 20} \approx 0.667$: the model caught two thirds of the real defaulters.
-- F1 $= \frac{2 \times 0.8 \times 0.667}{0.8 + 0.667} \approx 0.727$.
-
-**Recall** is the worry: 20 of 60 defaulters (a third) got loans the model said were safe, and each one costs the bank the loan. Lowering the decision threshold would catch more of them, at the cost of more false alarms (lower precision).
-
-</details>
-
-### When accuracy lies
-
-→ [[machine-learning/06-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]]
-
-**In a test set of 1,000 patients, 10 are sick. A model predicts "healthy" for everyone. What are its accuracy and its recall for the sick class? What should be reported instead of accuracy?**
-
-<details><summary>Solution</summary>
-
-Accuracy $= \frac{990}{1000} = 99\%$, yet the model is useless: recall for the sick class is $\frac{0}{10} = 0$. It never finds a single sick patient.
-
-On imbalanced data, report precision, recall and F1 for the rare class (or the confusion matrix itself), and perhaps the ROC AUC or Cohen's kappa. Always compare with the "predict the majority class" baseline, which here already scores 99%.
-
-</details>
-
-### Five folds of 1,000 rows
-
-→ [[machine-learning/06-model-evaluation/05-validation-and-tuning|Validation and Tuning]]
-
-**A dataset of 1,000 rows is used for 5-fold cross-validation. How many rows are in each test fold and each training set, how many models are trained, and what is reported at the end?**
-
-<details><summary>Solution</summary>
-
-Each fold has $1000 \div 5 = 200$ rows. Each round trains on the other 4 folds (800 rows) and tests on the one left out (200). That's 5 rounds, so **5 models** are trained, and every row is tested exactly once. Report the mean of the 5 test scores, with their standard deviation to show how stable the model is. Then retrain one final model on all 1,000 rows.
 
 </details>
 
@@ -956,7 +956,7 @@ Embeddings and attention.
 
 ### Cosine similarity and attention weights
 
-→ [[machine-learning/10-sequence-models-and-nlp/03-nlp-and-embeddings|NLP and Embeddings]], [[machine-learning/10-sequence-models-and-nlp/02-transformers-and-attention|Transformers and Attention]]
+→ [[machine-learning/10-sequence-models-and-nlp/01-nlp-and-embeddings|NLP and Embeddings]], [[machine-learning/10-sequence-models-and-nlp/03-transformers-and-attention|Transformers and Attention]]
 
 **(a) Two word embeddings are $(1, 2, 2)$ and $(2, 1, 2)$. Find their cosine similarity, $\frac{a \cdot b}{|a||b|}$. (b) A word's attention scores against three words are 2, 1 and 0. Turn them into attention weights with softmax, $\frac{e^{s_i}}{\sum_j e^{s_j}}$.**
 
@@ -1025,7 +1025,7 @@ Running a model in production and watching it.
 
 ### What to watch after deployment
 
-→ [[machine-learning/13-mlops/01-mlops-fundamentals|MLOps Fundamentals]], [[machine-learning/13-mlops/04-serving-and-monitoring|Serving and Monitoring]]
+→ [[machine-learning/13-mlops/01-mlops-fundamentals|MLOps Fundamentals]], [[machine-learning/13-mlops/03-serving-and-monitoring|Serving and Monitoring]]
 
 **A sales-forecast model was accurate when it was deployed, but six months later its errors have doubled. Distinguish data drift from concept drift, say what you would monitor to catch each, and what you would do about it.**
 

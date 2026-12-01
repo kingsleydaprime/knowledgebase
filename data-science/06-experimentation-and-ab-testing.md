@@ -46,7 +46,7 @@ These are exactly the mistakes a rigorous data scientist prevents:
 <!-- bite: 1dde5520-bc59-4d41-96bb-998715a566c8 -->
 - [[data-science/03-inferential-statistics|Inferential Statistics]] — the hypothesis testing and power analysis behind every experiment
 - [[data-science/07-causal-inference-and-econometrics|Causal Inference & Econometrics]] — establishing causation when you can't randomize
-- [[machine-learning/13-mlops/04-serving-and-monitoring|Serving & Operations (ML-engineer)]] — A/B testing models on live traffic
+- [[machine-learning/13-mlops/03-serving-and-monitoring|Serving & Operations (ML-engineer)]] — A/B testing models on live traffic
 
 ## About this lesson
 <!-- bite: 49af3b4a-ee4b-472d-80dd-521e3232c8b0 -->

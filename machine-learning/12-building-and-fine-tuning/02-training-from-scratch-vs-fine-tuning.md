@@ -106,6 +106,11 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 331811f6-6d92-48b4-ad60-0ccdf662c726 -->
+
+Most of the time, the answer is to fine-tune. **Next:** [[machine-learning/12-building-and-fine-tuning/03-fine-tuning|Fine-Tuning]], how to actually do it.
+
 ## Related
 <!-- bite: 6c86b4ab-fb22-41c3-a4de-2aabac0119e6 -->
 - [[01-designing-an-architecture|designing-an-architecture]]

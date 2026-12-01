@@ -147,6 +147,11 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 762ffd2c-1eb0-43c9-94ab-8adb80bc3334 -->
+
+You can now push numbers forward through a layer. To train it, you need to know which way to change each weight to make the error smaller. **Next:** [[machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/01-derivatives|Derivatives]], the slope that tells you which way is downhill.
+
 ## Related
 <!-- bite: f6e231df-2179-4a36-9b14-22b9b969eea4 -->
 - [[03-dot-product|dot-product]]

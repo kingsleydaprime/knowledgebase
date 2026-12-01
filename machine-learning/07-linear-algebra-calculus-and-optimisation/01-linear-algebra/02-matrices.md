@@ -153,6 +153,11 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 9098daa4-c9ef-4b30-b418-e2dddca76977 -->
+
+To use a matrix you multiply with it, and every matrix multiplication is built from one small step. **Next:** [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product|Dot Product]].
+
 ## Related
 <!-- bite: 59d2ae56-cca9-4502-9579-b7f69944f8db -->
 - [[01-vectors|vectors]]

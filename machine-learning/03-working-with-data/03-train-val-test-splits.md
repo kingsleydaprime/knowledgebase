@@ -67,7 +67,7 @@ With a small dataset, a single validation split wastes data and can give a noisy
 ## Fit the scaler on the training set only
 <!-- bite: e51b50b6-67ea-4288-8089-e47f85dae3ef -->
 
-We keep part of the data (for example 20%) aside as a test set, and train only on the rest. This lets us check how the model does on data it has never seen, which is how we catch overfitting (see [[machine-learning/06-model-evaluation/04-overfitting-and-regularization|overfitting]] and [[machine-learning/06-model-evaluation/05-validation-and-tuning|cross-validation]]). One important rule: work out the scaling numbers (the mean, the minimum and so on) from the training set only, then apply them to the test set. If the test data helps decide the scaling, the model gets a hidden peek at the test set.
+We keep part of the data (for example 20%) aside as a test set, and train only on the rest. This lets us check how the model does on data it has never seen, which is how we catch overfitting (see [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|overfitting]] and [[machine-learning/05-model-evaluation/05-validation-and-tuning|cross-validation]]). One important rule: work out the scaling numbers (the mean, the minimum and so on) from the training set only, then apply them to the test set. If the test data helps decide the scaling, the model gets a hidden peek at the test set.
 
 ```python
 from sklearn.model_selection import train_test_split
@@ -143,8 +143,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 67cbc6f3-d18d-4c48-93e9-aeb147902370 -->
+
+A test score depends on chance: which rows landed in the test set, and how spread out the data is. Before measuring models, you need the language of chance and spread that every score is written in. **Next:** [[machine-learning/04-probability-and-statistics/01-distributions|Probability Distributions]].
+
 ## Related
 <!-- bite: 56c9b983-21f0-4e80-a45f-929f979c8d7b -->
 - [[01-missing-data-and-cleaning|missing-data-and-cleaning]]
 - [[02-feature-engineering-and-scaling|feature-engineering-and-scaling]]
-- [[machine-learning/06-model-evaluation/04-overfitting-and-regularization|overfitting-and-regularization]]
+- [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|overfitting-and-regularization]]

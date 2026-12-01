@@ -30,8 +30,8 @@ Because data and the model change too, four things work differently from ordinar
 
 - **Data is a versioned artifact.** The same code trained on different data produces a different model. You must version *data*, not just code ([[machine-learning/13-mlops/02-experiment-tracking-and-pipelines|DVC, feature stores]]). Git doesn't handle multi-GB datasets.
 - **The model is a versioned artifact** — a trained binary that must be tracked, registered, and rollback-able, tied to the exact data + code that produced it ([[machine-learning/13-mlops/02-experiment-tracking-and-pipelines|model registry]]).
-- **"Correct" isn't binary and it decays.** Software is right or has a bug; a model is *accurate enough* until the world shifts and it silently degrades ([[machine-learning/13-mlops/03-monitoring-and-edge|drift]]). It needs **retraining**, not just patching.
-- **Testing is different.** You can't unit-test "is this prediction correct." You test data quality, validate model performance against thresholds, and check for training-serving skew ([[machine-learning/13-mlops/04-serving-and-monitoring|serving]]).
+- **"Correct" isn't binary and it decays.** Software is right or has a bug; a model is *accurate enough* until the world shifts and it silently degrades ([[machine-learning/13-mlops/04-monitoring-and-edge|drift]]). It needs **retraining**, not just patching.
+- **Testing is different.** You can't unit-test "is this prediction correct." You test data quality, validate model performance against thresholds, and check for training-serving skew ([[machine-learning/13-mlops/03-serving-and-monitoring|serving]]).
 
 ## The ML lifecycle
 <!-- bite: 317cb37c-5298-4e81-a8f8-1616924ff553 -->
@@ -122,10 +122,15 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 64063465-d6ae-44ac-8099-25f1a2bd7aa0 -->
+
+MLOps starts with knowing exactly which data, code and settings made each model. **Next:** [[machine-learning/13-mlops/02-experiment-tracking-and-pipelines|Experiment Tracking & Pipelines]].
+
 ## Related
 <!-- bite: 9d82528e-f213-49c1-93a7-c827d20cb2d3 -->
 - [[machine-learning/13-mlops/02-experiment-tracking-and-pipelines|Experiment Tracking & Pipelines]] — versioning data/models/experiments
-- [[machine-learning/13-mlops/03-monitoring-and-edge|Monitoring & Edge]] — drift and edge deployment
+- [[machine-learning/13-mlops/04-monitoring-and-edge|Monitoring & Edge]] — drift and edge deployment
 - [[devops/index|DevOps]] — the shared foundation MLOps extends
 
 ## About this lesson

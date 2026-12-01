@@ -153,6 +153,11 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 0f086034-9992-46d0-b68f-289307eabeab -->
+
+You now have the probability and statistics that a model's scores are built on. **Next:** [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]], the first way to measure how good a classifier really is: counting its right and wrong answers in a confusion matrix.
+
 ## Related
 <!-- bite: 8480eb11-7084-450f-aad0-db50c85122b4 -->
 - [[01-distributions|distributions]]

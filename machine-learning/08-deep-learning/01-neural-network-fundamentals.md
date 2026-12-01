@@ -84,12 +84,12 @@ That loop, run over many batches for many epochs, _is_ training. Everything fanc
 - **Epoch** — one full pass over the training data; **batch** — the subset processed before each weight update ([[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|batches]]).
 - **Learning rate** — how big each update step is; the single most important hyperparameter. Too high diverges, too low crawls.
 - **Vanishing/exploding gradients** — in deep networks, gradients can shrink to nothing or blow up as they propagate back; ReLU, careful initialization, batch normalization, and residual connections are the fixes that made very deep networks trainable.
-- **Regularization for nets** — dropout (randomly zeroing neurons during training) and weight decay (L2) fight [[machine-learning/06-model-evaluation/04-overfitting-and-regularization|overfitting]], the same battle as everywhere.
+- **Regularization for nets** — dropout (randomly zeroing neurons during training) and weight decay (L2) fight [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|overfitting]], the same battle as everywhere.
 
 ## When to reach for deep learning
 <!-- bite: 1a5b3478-43bc-4a8a-be21-382a975c9b08 -->
 
-Neural nets earn their cost on **unstructured data** — images ([[machine-learning/09-computer-vision/index|CNNs]]), text/sequences ([[machine-learning/10-sequence-models-and-nlp/index|transformers]]), audio — and huge datasets. On structured/tabular data, [[machine-learning/05-classical-ml/10-decision-trees-6|gradient boosting]] usually wins for less cost. Match the tool to the data shape.
+Neural nets earn their cost on **unstructured data** — images ([[machine-learning/09-computer-vision/index|CNNs]]), text/sequences ([[machine-learning/10-sequence-models-and-nlp/index|transformers]]), audio — and huge datasets. On structured/tabular data, [[machine-learning/06-classical-ml/10-decision-trees-6|gradient boosting]] usually wins for less cost. Match the tool to the data shape.
 
 ## Check your understanding
 <!-- bite: 82b4da7c-bf64-4774-9aca-4a62c6c58fcd -->
@@ -149,6 +149,11 @@ Try each one before you open the answer.
    A chain of linear operations collapses into a single linear operation, so the extra layers add nothing. The non-linear activations are what let the network learn non-linear patterns.
 
    </details>
+
+## Before moving on
+<!-- bite: 9defbc89-cbbe-48a0-aab3-3336bc6b9627 -->
+
+You know how a network learns on paper. **Next:** [[machine-learning/08-deep-learning/02-training-loop-in-pytorch|The Training Loop in PyTorch]], the same steps as real code.
 
 ## Related
 <!-- bite: bd074feb-df4c-4e1f-b0b7-a2057f84d4db -->

@@ -129,6 +129,11 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: a5ddf7a3-21e1-470c-be31-f06f877fceb8 -->
+
+Clean data still isn't always in a shape a model can learn from easily. **Next:** [[machine-learning/03-working-with-data/02-feature-engineering-and-scaling|Feature Engineering & Scaling]], reshaping columns so the patterns are easier to find.
+
 ## Related
 <!-- bite: e0d8b5c2-c66f-4c9b-b884-7532156967d9 -->
 - [[02-feature-engineering-and-scaling|feature-engineering-and-scaling]]

@@ -312,9 +312,9 @@ Machine learning extracts knowledge from data. You tell the types apart by what 
 ## Related
 <!-- bite: 4064b29b-b67b-468f-8fc7-a8a24836cc0f -->
 
-- [[machine-learning/05-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]]: the first supervised algorithm
+- [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]]: the first supervised algorithm
 - [[machine-learning/03-working-with-data/03-train-val-test-splits|Train, validation and test splits]]: step 2, done properly
-- [[machine-learning/06-model-evaluation/04-overfitting-and-regularization|Overfitting]]: what goes wrong when a model remembers instead of learning
+- [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting]]: what goes wrong when a model remembers instead of learning
 
 ## About this lesson
 <!-- bite: d8db04ef-4326-41c6-bba8-ce1d676ec9e4 -->

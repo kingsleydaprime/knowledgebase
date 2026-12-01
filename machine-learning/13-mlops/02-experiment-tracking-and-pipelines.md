@@ -45,7 +45,7 @@ Tying **code + data + model + config** versions together is the core of MLOps re
 ## Feature stores
 <!-- bite: 773a399b-08ae-482d-ac1f-bcb75021177f -->
 
-A recurring, expensive ML bug is **training-serving skew** — a feature computed one way in the training pipeline and slightly differently at serving time ([[machine-learning/13-mlops/04-serving-and-monitoring|serving]]). A **feature store** (Feast, Tecton) solves it by computing features *once* and serving the identical values to both training (batch) and serving (low-latency online), while also letting teams share and reuse features. Worth knowing as the standard answer to skew and feature reuse at scale, though overkill for small projects.
+A recurring, expensive ML bug is **training-serving skew** — a feature computed one way in the training pipeline and slightly differently at serving time ([[machine-learning/13-mlops/03-serving-and-monitoring|serving]]). A **feature store** (Feast, Tecton) solves it by computing features *once* and serving the identical values to both training (batch) and serving (low-latency online), while also letting teams share and reuse features. Worth knowing as the standard answer to skew and feature reuse at scale, though overkill for small projects.
 
 ## Data pipelines
 <!-- bite: cb70ec5a-9464-4392-93e1-28ea7cb9dab1 -->
@@ -123,10 +123,15 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 412f1fd7-1332-4620-997d-7d4aceb7c3f0 -->
+
+You can now produce the same model reliably, every time. **Next:** [[machine-learning/13-mlops/03-serving-and-monitoring|Serving & Operations]], putting it behind an API that answers real requests.
+
 ## Related
 <!-- bite: 9ea873df-ae19-491b-8dad-cabcab950128 -->
 - [[machine-learning/13-mlops/01-mlops-fundamentals|MLOps Fundamentals]] — why data/models need versioning
-- [[machine-learning/13-mlops/04-serving-and-monitoring|Serving & Operations]] — where training-serving skew bites
+- [[machine-learning/13-mlops/03-serving-and-monitoring|Serving & Operations]] — where training-serving skew bites
 - [[languages/01-java/06-applied-systems/03-batch-processing-and-performance|Data Pipelines (Java)]] — the same data-engineering concerns
 
 ## About this lesson

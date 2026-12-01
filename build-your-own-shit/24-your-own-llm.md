@@ -20,7 +20,7 @@ id: c347e78b-b2a1-47f6-8caf-eee7103157ce
 
 - **Backpropagation, written by hand at least once** — do [[build-your-own-shit/10-your-own-neural-network|guide 10]] first. This guide uses a framework's autodiff, and that is only safe if you have already written your own
 - **The training loop in PyTorch** → [[machine-learning/08-deep-learning/02-training-loop-in-pytorch|training loop]]
-- **What a transformer is, and what attention computes** → [[machine-learning/10-sequence-models-and-nlp/02-transformers-and-attention|transformers and attention]]
+- **What a transformer is, and what attention computes** → [[machine-learning/10-sequence-models-and-nlp/03-transformers-and-attention|transformers and attention]]
 - **How LLMs work at the level of the application** → [[ai-engineering/02-how-llms-work/index|how LLMs work]]
 - **Matrix multiplication, and being able to track shapes** → [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|matrices]]
 - **Cross-entropy, which is the loss function and is not a coincidence** → [[information-theory/04-cross-entropy-and-kl-divergence|cross-entropy and KL divergence]]
@@ -126,7 +126,7 @@ Train four models of increasing size on the same data and plot final loss agains
 <!-- bite: a561a233-dfaa-4949-86e6-4f0b70ae706d -->
 
 - [[build-your-own-shit/10-your-own-neural-network|Your Own Neural Network]] — the prerequisite, and where the backpropagation lives
-- [[machine-learning/10-sequence-models-and-nlp/02-transformers-and-attention|Transformers and attention]] — the reference note for this guide
+- [[machine-learning/10-sequence-models-and-nlp/03-transformers-and-attention|Transformers and attention]] — the reference note for this guide
 - [[ai-engineering/06-rag-and-embeddings/index|RAG and embeddings]] — the natural next project, and the one `ai-engineering/projects` names first
 - [[information-theory/04-cross-entropy-and-kl-divergence|Cross-entropy]] — why the loss function is the one it is
 - [[build-your-own-shit/index|Build Your Own Shit index]]

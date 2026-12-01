@@ -8,6 +8,6 @@ Most of an ML engineer's time goes here, not on the model. "Garbage in, garbage 
 
 ## Related
 
-[[machine-learning/05-classical-ml/index|Classical ML]] — the algorithms this data feeds
+[[machine-learning/06-classical-ml/index|Classical ML]] — the algorithms this data feeds
 
-[[machine-learning/06-model-evaluation/index|Model Evaluation]] — why the test split must stay untouched
+[[machine-learning/05-model-evaluation/index|Model Evaluation]] — why the test split must stay untouched

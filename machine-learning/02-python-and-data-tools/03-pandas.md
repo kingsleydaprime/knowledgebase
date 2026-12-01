@@ -186,6 +186,11 @@ Try each one before you open the answer.
 - Load a real dataset (a Kaggle CSV, your own export), and answer 10 questions about it using only `groupby`/`value_counts`/boolean selection — no loops.
 - Do a full clean-up pass: check `.isna()`, fix dtypes, handle duplicates, standardize a messy categorical column. (This is the core of the [[project-ideas|EDA project]].)
 
+## Before moving on
+<!-- bite: 19c95212-5e7f-4dfa-8c1f-55d666d1c3f9 -->
+
+A table of numbers hides patterns that a picture shows straight away. **Next:** [[machine-learning/02-python-and-data-tools/04-visualization-basics|Visualization Basics]], turning a table into charts.
+
 ## Related
 <!-- bite: ee1942cb-a49f-446b-97ab-2ba91ddc8020 -->
 - [[machine-learning/02-python-and-data-tools/02-numpy|NumPy]] — the array engine underneath

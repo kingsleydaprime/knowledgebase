@@ -33,7 +33,7 @@ Data science, machine learning and AI engineering used to be one subject called 
 
 ## Reading order
 
-Start at section 01 and go in order. Each maths section sits just before the first section that needs it: probability and statistics before the classic models (naive Bayes is built on Bayes' theorem), and linear algebra and calculus before deep learning (a neural network is matrix multiplications, trained with the chain rule).
+Start at section 01 and go in order. Each section uses only what came before it, and each lesson ends by saying why you need the next one. Each maths section sits just before the first section that needs it: probability and statistics before model evaluation and the classic models (R² is built on variance, naive Bayes on Bayes' theorem), and linear algebra and calculus before deep learning (a neural network is matrix multiplications, trained with the chain rule). Model evaluation comes before the classic models, because they lean on it: pruning a decision tree needs over-fitting, linear regression is scored with MSE, and comparing classifiers needs the confusion matrix.
 
 **Modeling half:**
 
@@ -41,12 +41,12 @@ Start at section 01 and go in order. Each maths section sits just before the fir
 2. [[machine-learning/02-python-and-data-tools/index|02 — Python and Data Tools]] — **[Beginner → Intermediate]** — NumPy arrays, pandas tables and charts, typed out and run
 3. [[machine-learning/03-working-with-data/index|03 — Working with Data]] — **[Intermediate]** — cleaning, feature engineering and scaling, train/validation/test splits (data is where most ML work actually happens)
 4. [[machine-learning/04-probability-and-statistics/index|04 — Probability and Statistics]] — **[Beginner → Intermediate]** — distributions, mean and variance, and Bayes' theorem, the maths the classic models need
-5. [[machine-learning/05-classical-ml/index|05 — Classical ML]] — **[Intermediate]** — the classic models, one topic at a time: KNN, distance measures, LVQ, decision trees (in six parts), naive Bayes (two parts, the second a spam filter built by hand), Bayesian networks, linear models, kernel machines, clustering, PCA, inductive logic programming and pattern recognition
-6. [[machine-learning/06-model-evaluation/index|06 — Model Evaluation]] — **[Intermediate]** — the confusion matrix and classification metrics, regression metrics, overfitting, cross-validation and tuning
+5. [[machine-learning/05-model-evaluation/index|05 — Model Evaluation]] — **[Intermediate]** — the confusion matrix and classification metrics, regression metrics, overfitting, cross-validation and tuning
+6. [[machine-learning/06-classical-ml/index|06 — Classical ML]] — **[Intermediate]** — the classic models, one topic at a time: KNN, distance measures, LVQ, decision trees (in six parts), naive Bayes (two parts, the second a spam filter built by hand), Bayesian networks, linear models, kernel machines, clustering, PCA, inductive logic programming and pattern recognition
 7. [[machine-learning/07-linear-algebra-calculus-and-optimisation/index|07 — Linear Algebra, Calculus and Optimisation]] — **[Beginner → Intermediate]** — vectors and matrices, derivatives and the chain rule, and gradient descent, the maths deep learning needs
 8. [[machine-learning/08-deep-learning/index|08 — Deep Learning]] — **[Intermediate → Advanced]** — neural network fundamentals (perceptron/MLP, backprop, activations, losses) and a real PyTorch training loop
 9. [[machine-learning/09-computer-vision/index|09 — Computer Vision]] — **[Intermediate]** — CNNs, image data and augmentation, transfer learning
-10. [[machine-learning/10-sequence-models-and-nlp/index|10 — Sequence Models & NLP]] — **[Advanced]** — RNN/LSTM/GRU, transformers and attention, NLP and embeddings
+10. [[machine-learning/10-sequence-models-and-nlp/index|10 — Sequence Models & NLP]] — **[Advanced]** — NLP and embeddings (text as numbers), RNN/LSTM/GRU, transformers and attention
 11. [[machine-learning/11-other-architectures/index|11 — Other Architectures]] — **[Advanced]** — autoencoders and GANs, recommendation systems, reinforcement learning, self-organising systems (SSG 518), and rational decision making (SSG 518)
 12. [[machine-learning/12-building-and-fine-tuning/index|12 — Building & Fine-Tuning]] — **[Advanced]** — designing an architecture, training from scratch vs fine-tuning, and explainability (SHAP/LIME)
 

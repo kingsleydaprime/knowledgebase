@@ -149,7 +149,7 @@ $$f(\mathbf{x}) = \frac{1}{N}\sum_{i=1}^N f_i(\mathbf{x}) \qquad\Longrightarrow\
 
 **Genetic / evolutionary algorithms** — population-based. Popular, and **frequently outperformed by well-implemented local methods with restarts.**
 
-**Bayesian optimisation** — build a probabilistic surrogate (usually a Gaussian process) and sample where the expected improvement is highest. **The right tool when each evaluation is expensive** — hyperparameter tuning, physical experiments, simulation-based design. → [[machine-learning/06-model-evaluation/index|Model Evaluation]]
+**Bayesian optimisation** — build a probabilistic surrogate (usually a Gaussian process) and sample where the expected improvement is highest. **The right tool when each evaluation is expensive** — hyperparameter tuning, physical experiments, simulation-based design. → [[machine-learning/05-model-evaluation/index|Model Evaluation]]
 
 **Branch and bound** — for problems with structure that permits pruning. The only family that **proves** global optimality.
 

@@ -132,6 +132,11 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 093f73f3-f2e7-4d2f-99d2-46f1ea8719a3 -->
+
+You've seen the Python habits every data script uses. Plain Python is slow with long lists of numbers. **Next:** [[machine-learning/02-python-and-data-tools/02-numpy|NumPy]], the library that does maths on a whole grid of numbers at once.
+
 ## Related
 <!-- bite: 7b976390-b0d9-4523-95b7-34be5a4aecc3 -->
 - [[machine-learning/02-python-and-data-tools/02-numpy|NumPy]] — where "push work into the library" becomes concrete

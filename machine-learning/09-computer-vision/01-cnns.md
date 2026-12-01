@@ -133,6 +133,11 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 279c0653-91a2-4828-9c7b-174381ff75c7 -->
+
+A CNN needs its images loaded, resized, and lots of them. **Next:** [[machine-learning/09-computer-vision/02-image-data-and-augmentation|Image Data & Augmentation]], preparing images and making more from the ones you have.
+
 ## Related
 <!-- bite: 3d3e5c8b-e00a-482b-a6af-50faff6f8f30 -->
 - [[02-image-data-and-augmentation|image-data-and-augmentation]]

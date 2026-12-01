@@ -120,7 +120,7 @@ KNN, K-Means, LVQ and SVM do, because they use distances. Decision trees and Nai
 
 - **Fit scalers/encoders on training data only**, then apply the already-fitted transformation to validation/test data (same leakage concern as in [[01-missing-data-and-cleaning|missing-data-and-cleaning]]) — computing a scaler's mean/std on the full dataset including test data leaks test-set information into training.
 - One-hot encoding a category with very many distinct values (postal codes, user IDs) produces an impractically wide feature set — for high-cardinality categories, alternatives like target encoding or learned embeddings are usually more appropriate than plain one-hot.
-- Creating too many engineered features relative to the number of training examples increases overfitting risk (see [[machine-learning/06-model-evaluation/04-overfitting-and-regularization|overfitting-and-regularization]]) — more features isn't automatically better.
+- Creating too many engineered features relative to the number of training examples increases overfitting risk (see [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|overfitting-and-regularization]]) — more features isn't automatically better.
 
 ## Check your understanding
 <!-- bite: ed766264-1cf9-4d79-8c16-7aa2620f20bc -->
@@ -223,8 +223,13 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Before moving on
+<!-- bite: b8c35d95-4b17-4088-9fbe-e7e5c38f1314 -->
+
+Once the features are ready, you need a fair way to test the model you train on them. **Next:** [[machine-learning/03-working-with-data/03-train-val-test-splits|Train / Validation / Test Splits]], keeping some data aside for an honest test.
+
 ## Related
 <!-- bite: 581e30ed-eba3-4b48-b863-f60bce460d73 -->
 - [[01-missing-data-and-cleaning|missing-data-and-cleaning]]
 - [[03-train-val-test-splits|train-val-test-splits]]
-- [[machine-learning/06-model-evaluation/04-overfitting-and-regularization|overfitting-and-regularization]]
+- [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|overfitting-and-regularization]]

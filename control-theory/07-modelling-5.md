@@ -71,7 +71,7 @@ Often you can't derive a model: the plant is too complicated or its numbers are 
 
 1. **Excite the frequencies you care about.** A slow ramp tells you nothing about fast behaviour.
 2. **Stay in the linear region.** Push too hard and you hit the actuator's limit, and fit a model of the limit.
-3. **Check on different data** from the data you fitted, the same discipline as [[machine-learning/06-model-evaluation/index|any model fitting]].
+3. **Check on different data** from the data you fitted, the same discipline as [[machine-learning/05-model-evaluation/index|any model fitting]].
 4. **The model only holds over the range you tested.** Beyond it, you're guessing.
 
 ## Standard forms

@@ -9,7 +9,7 @@ The ML toolkit is the set of tools ML engineers use every day.
 ## Before you start
 <!-- bite: 052ffd83-48d7-46b1-861a-f6c1e78863df -->
 
-You need the workspace from [[machine-learning/01-foundations-of-ml/08-setting-up-your-workspace/index|Setting Up Your Workspace]]: the `mama-put-ml` folder, its `.venv` activated, and `check_setup.py` printing "All good." A little Python helps; [[machine-learning/02-python-and-data-tools/01-python-for-data|Python for Data]] covers what you need.
+You need the workspace from [[machine-learning/01-foundations-of-ml/08-setting-up-your-workspace/index|Setting Up Your Workspace]]: the `mama-put-ml` folder, its `.venv` activated, and `check_setup.py` printing "All good." You don't need to know Python yet: every line of code is given in full, and [[machine-learning/02-python-and-data-tools/01-python-for-data|section 02]] explains these tools properly once you've seen them work. If you've never programmed at all, [[programming-fundamentals/05-variables-and-types|Variables and Types]] and the two lessons after it are a short warm-up.
 
 After this lesson you will be able to:
 
@@ -64,9 +64,9 @@ Here are the libraries in one table, to come back to. Each one is used on real d
 | **NumPy** | arrays: long lists of numbers you can do maths on all at once ([[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index\|linear algebra]] in code). Nearly everything else is built on it |
 | **pandas** | tables: the `DataFrame`, a spreadsheet you control with code, for loading, cleaning and changing data ([[machine-learning/03-working-with-data/index\|working with data]]) |
 | **Matplotlib** | charts: drawing your data so you can see what's going on. **Seaborn** is an add-on that makes common charts in fewer lines |
-| **scikit-learn** | classic ML: one way of working for [[machine-learning/05-classical-ml/index\|regression, trees, clustering, PCA]] and many more, plus tools to prepare data and score models. The workhorse for everything that isn't deep learning |
+| **scikit-learn** | classic ML: one way of working for [[machine-learning/06-classical-ml/index\|regression, trees, clustering, PCA]] and many more, plus tools to prepare data and score models. The workhorse for everything that isn't deep learning |
 | **PyTorch** | deep learning: neural networks, on the CPU or GPU ([[machine-learning/08-deep-learning/02-training-loop-in-pytorch\|training loop]]) |
-| **TensorFlow / Keras** | deep learning too: Google's framework, with Keras as its easier front end. Still common in phone apps and older systems ([[machine-learning/13-mlops/03-monitoring-and-edge\|edge]]) |
+| **TensorFlow / Keras** | deep learning too: Google's framework, with Keras as its easier front end. Still common in phone apps and older systems ([[machine-learning/13-mlops/04-monitoring-and-edge\|edge]]) |
 
 ## Step 1: make Mama Put's data
 <!-- bite: 858a33c4-eb80-45af-a2e2-fa27dcfc4928 -->

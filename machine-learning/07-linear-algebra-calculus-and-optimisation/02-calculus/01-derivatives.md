@@ -133,6 +133,11 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Before moving on
+<!-- bite: cebb0b93-408d-4faf-912c-091e186050cf -->
+
+A derivative handles one input, but a model has thousands of weights. **Next:** [[machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/02-gradients|Gradients]], the derivative for every weight at once.
+
 ## Related
 <!-- bite: a0987138-8e0d-4d60-950a-4d74529051be -->
 - [[02-gradients|gradients]]

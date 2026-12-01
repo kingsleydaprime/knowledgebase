@@ -124,6 +124,11 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: ae3a9042-5290-48ee-93ed-31476fef372d -->
+
+An image is a grid. Text, speech and sales over time are sequences, where order matters, and before a model can read text at all, the words have to become numbers. **Next:** [[machine-learning/10-sequence-models-and-nlp/01-nlp-and-embeddings|NLP & Embeddings]].
+
 ## Related
 <!-- bite: dc7297b1-787f-4d63-b514-e7fe5d3393d3 -->
 - [[01-cnns|cnns]]

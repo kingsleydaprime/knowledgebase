@@ -147,6 +147,11 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 117a02f3-ec4d-4fd1-818c-c6709d461278 -->
+
+You can now find the gradient of the error for every weight. **Next:** [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|Optimization for AI/ML]], using it to step the weights downhill again and again: gradient descent.
+
 ## Related
 <!-- bite: e9cb5934-9f64-4fab-b54e-5313b1869f06 -->
 - [[02-gradients|gradients]]

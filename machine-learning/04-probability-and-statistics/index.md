@@ -1,6 +1,6 @@
 # 04 — Probability and Statistics
 
-**This section is the probability and statistics machine learning uses: distributions, averages and spread, and Bayes' theorem.** It comes just before [[machine-learning/05-classical-ml/index|Classical ML]] because naive Bayes, Bayesian networks and the statistical classifiers there are built on it.
+**This section is the probability and statistics machine learning uses: distributions, averages and spread, and Bayes' theorem.** It comes just before [[machine-learning/06-classical-ml/index|Classical ML]] because naive Bayes, Bayesian networks and the statistical classifiers there are built on it.
 
 Probability and statistics give machine learning the vocabulary for **uncertainty** — which matters because almost nothing a model outputs is a certainty. An LLM doesn't pick "the" next word, it picks from a probability distribution over possible next words; a classifier doesn't say "this is a cat," it says "97% cat."
 

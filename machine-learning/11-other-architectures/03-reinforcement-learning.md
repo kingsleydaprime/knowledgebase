@@ -105,6 +105,11 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: cbbc859d-6734-40e7-9a64-70f0d3fd7de0 -->
+
+In reinforcement learning one agent learns on its own. **Next:** [[machine-learning/11-other-architectures/04-self-organising-systems-1|Self-Organising Systems 1]], where order appears from many simple parts reacting to their neighbours, with no one in charge.
+
 ## Related
 <!-- bite: 948d0f92-c99a-42ab-8a40-19263508de5e -->
 - [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|Types of Learning]] — where RL sits among the paradigms

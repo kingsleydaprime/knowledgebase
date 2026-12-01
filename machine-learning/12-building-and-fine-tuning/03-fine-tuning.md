@@ -50,7 +50,7 @@ Don't reach for fine-tuning when: the actual problem is that the model lacks spe
 ## Gotchas
 <!-- bite: 070a97c1-ec8c-4b9e-b814-475d995132eb -->
 
-- **Catastrophic forgetting** — fine-tuning too aggressively (too high a learning rate, too many epochs on a narrow dataset) can degrade the model's original general capabilities while it specializes, the same underlying failure mode as [[machine-learning/06-model-evaluation/04-overfitting-and-regularization|overfitting]], just showing up as lost general ability rather than lost test-set accuracy.
+- **Catastrophic forgetting** — fine-tuning too aggressively (too high a learning rate, too many epochs on a narrow dataset) can degrade the model's original general capabilities while it specializes, the same underlying failure mode as [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|overfitting]], just showing up as lost general ability rather than lost test-set accuracy.
 - A small, unrepresentative fine-tuning dataset can teach a model bad habits just as easily as good ones — data quality matters more than data quantity here, unlike large-scale pretraining where quantity is often the bigger lever.
 
 ## Check your understanding
@@ -114,6 +114,11 @@ Try each one before you open the answer.
    A pretrained model already knows a lot of general structure, like grammar and world knowledge, or edges and textures. Fine-tuning only adjusts that structure toward a narrower task, instead of learning everything from zero.
 
    </details>
+
+## Before moving on
+<!-- bite: 6f228c72-2a2e-4871-8d56-ce0a33edfef6 -->
+
+A fine-tuned model can be accurate and still hard to trust if no one can say why it decides what it does. **Next:** [[machine-learning/12-building-and-fine-tuning/04-explainable-ai|Explainable AI]].
 
 ## Related
 <!-- bite: d857c71c-74bd-4d8a-bd12-9b1e8302e482 -->

@@ -145,6 +145,11 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Before moving on
+<!-- bite: f78743df-5a2b-46ba-b08b-45a3defaf312 -->
+
+One dot product scores one example against one set of weights. **Next:** [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/04-matrix-multiplication|Matrix Multiplication]], many dot products at once, which is exactly what a network layer does.
+
 ## Related
 <!-- bite: bc3aba98-86b6-44a0-a9f7-c35f26757cf7 -->
 - [[01-vectors|vectors]]

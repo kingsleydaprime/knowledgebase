@@ -81,7 +81,7 @@ The baseline. You can take an idea to a running thing without help.
 **🧠 ML & Data**
 - [ ] Train a model on a real dataset and **beat a trivial baseline** — and be able to say what the baseline was and why beating it is the only claim that means anything
 - [ ] Split your data properly and explain what a test set is *for* → [[machine-learning/03-working-with-data/03-train-val-test-splits|train/val/test]]
-- [ ] Pick an evaluation metric on purpose, and say why accuracy was the wrong one → [[machine-learning/06-model-evaluation/01-evaluation-metrics-1|metrics]]
+- [ ] Pick an evaluation metric on purpose, and say why accuracy was the wrong one → [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|metrics]]
 
 **Capstone:** any 🟢 in [[project-ideas|project-ideas]], deployed and written up.
 
@@ -119,7 +119,7 @@ This is also the rank where the four columns stop being separate skills. The met
 
 **🧠 ML & Data**
 - [ ] Diagnose a model that scored well in your notebook and badly in reality — and identify **which** it was: leakage, distribution shift, or a broken split → [[machine-learning/03-working-with-data/03-train-val-test-splits|splits & leakage]]
-- [ ] Read a learning curve and say whether you're looking at bias or variance → [[machine-learning/06-model-evaluation/04-overfitting-and-regularization|overfitting]]
+- [ ] Read a learning curve and say whether you're looking at bias or variance → [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|overfitting]]
 - [ ] Find the bug that was in the **data**, not the model. It usually is
 
 **Universal:** write a postmortem with a real root cause and no blame (`blog-drafts/four-bugs-that-shipped.md` is one).
@@ -172,7 +172,7 @@ Where most senior engineers stop, and where the genuinely hard problems start.
 **The same shape in the other columns, if that's where you live:**
 - 🔐 Run an incident end to end — detect, contain, eradicate, recover, postmortem → [[cybersecurity/07-security-operations/04-incident-response|incident response]]
 - 🔌 Build a fleet of devices that stay coherent with a server they **can't always reach** — buffering, reconnection, conflict on resync → [[hardware/08-iot-architecture|IoT architecture]]
-- 🧠 Operate a model **other people depend on** — monitor it for drift, detect that it has silently degraded, and retrain it without breaking the consumers. A model in production is a dependency that rots on its own, which nothing else in this document does → [[machine-learning/13-mlops/03-monitoring-and-edge|monitoring & drift]]
+- 🧠 Operate a model **other people depend on** — monitor it for drift, detect that it has silently degraded, and retrain it without breaking the consumers. A model in production is a dependency that rots on its own, which nothing else in this document does → [[machine-learning/13-mlops/04-monitoring-and-edge|monitoring & drift]]
 
 **Capstone:** the Raft KV store, tested against partitions and crashes. Write up what surprised you — that write-up is worth more than the code.
 
@@ -198,7 +198,7 @@ Depth in **one** domain deep enough that you're the escalation point. Pick a lan
 
 **🧠 ML engineering** *(the other half — you train the model)*
 - [ ] Take a model from a notebook to a served endpoint with a **reproducible** training pipeline — same data and seed, same model → [[machine-learning/13-mlops/index|MLOps]]
-- [ ] Detect drift in production and retrain on a schedule you can justify → [[machine-learning/13-mlops/03-monitoring-and-edge|monitoring]]
+- [ ] Detect drift in production and retrain on a schedule you can justify → [[machine-learning/13-mlops/04-monitoring-and-edge|monitoring]]
 - [ ] Defend a metric choice to someone who wanted accuracy, using the confusion matrix and the actual cost of each error type
 - [ ] Know when **not** to train — when a heuristic, a bought API, or [[ai-engineering/06-rag-and-embeddings/index|retrieval]] beats a model you'd have to maintain forever
 

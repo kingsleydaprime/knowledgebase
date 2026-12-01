@@ -102,6 +102,11 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 4be9165e-4505-4aca-b7ff-078ca6c8c858 -->
+
+You now know that machine learning means learning from examples, and that what it learns is called a model. **Next:** [[machine-learning/01-foundations-of-ml/02-what-is-a-model|What Is a Model]] opens one up, so you can see the numbers inside it.
+
 ## Related
 <!-- bite: 0b7335a4-e942-4f75-b338-6ce572cf4eb9 -->
 - [[machine-learning/01-foundations-of-ml/02-what-is-a-model|what-is-a-model]]

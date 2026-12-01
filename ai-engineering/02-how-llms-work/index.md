@@ -416,7 +416,7 @@ You can explain, without notes, how a model goes from a prompt to one next token
 - [[ai-engineering/05-prompt-engineering/index|Prompt engineering]] — shaping the input to this mechanism
 - [[ai-engineering/04-calling-models/index|Calling models]] — where you set these settings in practice
 - [[ai-engineering/16-local-and-open-models/index|Local and open models]] — the laptop this lab ran on
-- [[machine-learning/10-sequence-models-and-nlp/02-transformers-and-attention|Transformers and attention]] — the network inside, in depth
+- [[machine-learning/10-sequence-models-and-nlp/03-transformers-and-attention|Transformers and attention]] — the network inside, in depth
 
 ## About this lesson
 <!-- bite: 78c9161a-aa4c-40d5-8e78-1c3a3e626633 -->

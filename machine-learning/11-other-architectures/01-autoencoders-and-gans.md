@@ -23,7 +23,7 @@ An autoencoder is a network trained to **reconstruct its own input**, forced thr
 
 ![An autoencoder: input goes through the encoder to a small latent vector, then the decoder rebuilds it as a reconstruction; the loss is the difference between input and reconstruction.](../images/autoencoder.svg)
 
-Because the bottleneck can't hold everything, the network is forced to learn a compressed, meaningful representation — the *neural, non-linear* counterpart to [[machine-learning/05-classical-ml/19-dimensionality-reduction-pca|PCA]]. It's [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|unsupervised]] (the label is the input itself, a form of self-supervision). Uses:
+Because the bottleneck can't hold everything, the network is forced to learn a compressed, meaningful representation — the *neural, non-linear* counterpart to [[machine-learning/06-classical-ml/19-dimensionality-reduction-pca|PCA]]. It's [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|unsupervised]] (the label is the input itself, a form of self-supervision). Uses:
 
 - **Dimensionality reduction** and feature learning.
 - **Anomaly detection** — train on normal data; anything that reconstructs *badly* is anomalous (fraud, defects).
@@ -107,9 +107,14 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 74a8ea40-438b-4edd-9291-e8a0f626066b -->
+
+An autoencoder squeezes data into a few numbers, the same idea as an embedding. **Next:** [[machine-learning/11-other-architectures/02-recommendation-systems|Recommendation Systems]], which use embeddings of people and items to guess what someone wants next.
+
 ## Related
 <!-- bite: 1378fcc1-66e9-474a-8830-cf63a29bc178 -->
-- [[machine-learning/05-classical-ml/17-clustering-1|Clustering & PCA]] — the linear version of dimensionality reduction
+- [[machine-learning/06-classical-ml/17-clustering-1|Clustering & PCA]] — the linear version of dimensionality reduction
 - [[ai-engineering/09-multimodal/index|Multimodal AI]] — diffusion models, the current generative frontier
 - [[machine-learning/08-deep-learning/01-neural-network-fundamentals|Neural Network Fundamentals]] — the building blocks
 

@@ -98,6 +98,11 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: bc9f35fa-22b0-4a6d-8b56-8207f783d1a5 -->
+
+A distribution lists every outcome and its chance. Often you only want two numbers from it: where the middle is, and how spread out it is. **Next:** [[machine-learning/04-probability-and-statistics/02-expectation-and-variance|Expectation and Variance]].
+
 ## Related
 <!-- bite: 0f71475f-79a7-4c4e-b6b9-01fd282e9ef8 -->
 - [[02-expectation-and-variance|expectation-and-variance]]

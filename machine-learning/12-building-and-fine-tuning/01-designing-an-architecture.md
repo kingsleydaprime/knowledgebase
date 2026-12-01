@@ -47,7 +47,7 @@ Test a new architecture idea on a small version of the real problem first — fe
 ## Gotchas
 <!-- bite: 5f36ed60-ca52-438f-a6c3-85cf60323990 -->
 
-- A model too small to represent the underlying pattern at all will underfit no matter how it's trained (see [[machine-learning/06-model-evaluation/04-overfitting-and-regularization|overfitting-and-regularization]]) — increasing depth/width is diagnostic here, not just a performance knob.
+- A model too small to represent the underlying pattern at all will underfit no matter how it's trained (see [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|overfitting-and-regularization]]) — increasing depth/width is diagnostic here, not just a performance knob.
 - Designing an elaborate, novel architecture before confirming a much simpler, standard one genuinely fails on your problem is a common overengineering trap — always establish a simple baseline first.
 
 ## Check your understanding
@@ -112,6 +112,11 @@ Try each one before you open the answer.
    There is no formula for the right depth and width, and most successful architectures are well-understood building blocks arranged for a data shape. Starting from a tested one and adjusting it is cheaper and safer. Always confirm a simple baseline fails before building something elaborate.
 
    </details>
+
+## Before moving on
+<!-- bite: a16524e5-499c-47f6-81e2-0b8c2c22c558 -->
+
+Once the shape of the model is chosen, the next decision is where its weights start. **Next:** [[machine-learning/12-building-and-fine-tuning/02-training-from-scratch-vs-fine-tuning|Training From Scratch vs. Fine-Tuning]].
 
 ## Related
 <!-- bite: af0be02e-8568-4cf2-8b81-7e1ea1655d6a -->

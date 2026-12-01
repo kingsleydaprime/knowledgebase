@@ -97,7 +97,7 @@ $$\min_\beta \|A\beta - y\|^2$$
 
 **Why squared errors specifically:** it has a closed-form solution, it's the maximum-likelihood estimator under Gaussian noise, and it's differentiable. **The cost is sensitivity to outliers** — a single bad point can dominate, because the penalty is quadratic.
 
-**Robust alternatives** when outliers are real: $L_1$ (least absolute deviations), Huber loss (quadratic near zero, linear in the tails), or RANSAC. → [[machine-learning/05-classical-ml/index|Classical ML]]
+**Robust alternatives** when outliers are real: $L_1$ (least absolute deviations), Huber loss (quadratic near zero, linear in the tails), or RANSAC. → [[machine-learning/06-classical-ml/index|Classical ML]]
 
 **Regularisation** when the fit is ill-conditioned or over-fitting:
 
@@ -144,7 +144,7 @@ $$\min_\beta \|A\beta - y\|^2 + \lambda\|\beta\|^2 \qquad\text{(ridge / Tikhonov
 
 **Use the library.** `scipy.interpolate` (`CubicSpline`, `PchipInterpolator`, `interp1d`, `RBFInterpolator`), `numpy.polynomial.chebyshev` — and note `numpy.polyfit` warns about conditioning for a reason.
 
-**Count your parameters.** Fitting 10 parameters to 12 points is not a fit, it's memorisation. → [[machine-learning/06-model-evaluation/index|Model Evaluation]]
+**Count your parameters.** Fitting 10 parameters to 12 points is not a fit, it's memorisation. → [[machine-learning/05-model-evaluation/index|Model Evaluation]]
 
 ---
 
@@ -152,7 +152,7 @@ $$\min_\beta \|A\beta - y\|^2 + \lambda\|\beta\|^2 \qquad\text{(ridge / Tikhonov
 <!-- bite: f39ddd29-2de4-4564-a378-a881afe11a77 -->
 - [[mathematics/07-applied-and-computational/01-numerical-methods/07-numerical-integration/index|Numerical Integration]] — built on interpolation
 - [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]] — least squares solved properly
-- [[machine-learning/05-classical-ml/index|Classical ML]] — regression as statistical fitting
+- [[machine-learning/06-classical-ml/index|Classical ML]] — regression as statistical fitting
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson

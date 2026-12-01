@@ -138,6 +138,11 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 2b6bda7b-a4e5-4093-9121-f2bd35d09650 -->
+
+A network is layers chained one after another, so an early weight affects the error only through the layers after it. **Next:** [[machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/03-chain-rule|Chain Rule (and Backpropagation)]].
+
 ## Related
 <!-- bite: f25e6b36-af38-4e7a-94d7-be671bb75e0c -->
 - [[01-derivatives|derivatives]]

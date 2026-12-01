@@ -134,6 +134,11 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 277d54d6-ae52-4442-adf0-c248aa67a8c1 -->
+
+So far each event stood alone. Often you learn one thing first, like "it rained", and want to update the chance of another. **Next:** [[machine-learning/04-probability-and-statistics/03-bayes-theorem|Conditional Probability & Bayes' Theorem]].
+
 ## Related
 <!-- bite: 9aaddb7a-dbe1-4ce4-a4cd-259533be7a01 -->
 - [[01-distributions|distributions]]

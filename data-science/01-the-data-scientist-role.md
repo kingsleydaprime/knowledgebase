@@ -31,7 +31,7 @@ A useful frame for what kind of question you're answering — each level is hard
 
 1. **Descriptive** — _what happened?_ Summaries, dashboards, [[data-science/02-descriptive-statistics|descriptive stats]]. ("Sales fell 12% last quarter.")
 2. **Diagnostic** — _why did it happen?_ Drilling in, correlation, segmentation, [[data-science/04-exploratory-data-analysis|EDA]]. ("Because churn rose in one region.")
-3. **Predictive** — _what will happen?_ Models forecasting the future ([[machine-learning/05-classical-ml/index|classical ML]]). ("These accounts are likely to churn.")
+3. **Predictive** — _what will happen?_ Models forecasting the future ([[machine-learning/06-classical-ml/index|classical ML]]). ("These accounts are likely to churn.")
 4. **Prescriptive** — _what should we do?_ Recommending actions, optimization, [[data-science/06-experimentation-and-ab-testing|experiments]] to test them. ("Offer this segment a discount — we A/B tested it.")
 
 Most business value is unlocked by moving up this ladder — and the higher rungs need the statistical and causal rigor this track is about.

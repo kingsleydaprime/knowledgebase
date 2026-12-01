@@ -171,6 +171,11 @@ Try each one before you open the answer.
 - Reimplement a small numeric loop you'd write in Java (e.g. normalize a list, compute a moving average) as one vectorized expression.
 - Implement `k-means` or `linear regression` using *only* NumPy (no scikit-learn) — the fastest way to make [[machine-learning/07-linear-algebra-calculus-and-optimisation/index|the math]] and vectorization click. (These are in [[project-ideas|PROJECTS]].)
 
+## Before moving on
+<!-- bite: 24918100-4d6c-43b0-ab0c-9b5949ebeb54 -->
+
+NumPy holds numbers, but real data comes as tables with named columns, dates and text. **Next:** [[machine-learning/02-python-and-data-tools/03-pandas|pandas]], the library for working with tables.
+
 ## Related
 <!-- bite: ae558ba4-724f-45eb-b885-6ff0875e0aca -->
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear Algebra]] — what arrays represent

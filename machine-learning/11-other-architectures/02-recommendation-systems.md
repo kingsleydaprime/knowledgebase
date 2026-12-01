@@ -26,7 +26,7 @@ The classic approach uses only the **interaction matrix** (who interacted with w
 - **User-based** — find users similar to you, recommend what they liked.
 - **Item-based** — find items similar to ones you liked (similarity measured by *who* liked them, not their content).
 
-The scalable version is **matrix factorization**: decompose the sparse user×item matrix into learned **embeddings** — a vector for each user and each item — such that a user's predicted rating for an item is the [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product|dot product]] of their vectors. Users and items that "go together" end up with aligned vectors. This is the same [[machine-learning/10-sequence-models-and-nlp/03-nlp-and-embeddings|embedding]] idea as everywhere else: represent things as vectors so similarity is geometry.
+The scalable version is **matrix factorization**: decompose the sparse user×item matrix into learned **embeddings** — a vector for each user and each item — such that a user's predicted rating for an item is the [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product|dot product]] of their vectors. Users and items that "go together" end up with aligned vectors. This is the same [[machine-learning/10-sequence-models-and-nlp/01-nlp-and-embeddings|embedding]] idea as everywhere else: represent things as vectors so similarity is geometry.
 
 ## Content-based filtering — "similar to what you liked"
 <!-- bite: 7ef1f7f6-053e-4ef2-8f5d-87ea15a764ec -->
@@ -46,7 +46,7 @@ Production recommenders (YouTube, Netflix, TikTok) use **deep learning**: neural
 ## The feedback-loop caveat
 <!-- bite: 77b5405f-7961-4817-b4fd-45a17e9f0ad5 -->
 
-A subtle, important issue: recommenders **shape the behavior they then learn from**. Recommending an item makes it more likely to be clicked, which reinforces recommending it — creating filter bubbles and popularity bias, and making offline [[machine-learning/06-model-evaluation/index|evaluation]] deceptive (you only observe outcomes for items you *chose* to show). This is a real [[machine-learning/13-mlops/index|MLOps]]/monitoring concern, and a reason [[machine-learning/13-mlops/04-serving-and-monitoring|A/B testing on live traffic]] matters more here than offline metrics.
+A subtle, important issue: recommenders **shape the behavior they then learn from**. Recommending an item makes it more likely to be clicked, which reinforces recommending it — creating filter bubbles and popularity bias, and making offline [[machine-learning/05-model-evaluation/index|evaluation]] deceptive (you only observe outcomes for items you *chose* to show). This is a real [[machine-learning/13-mlops/index|MLOps]]/monitoring concern, and a reason [[machine-learning/13-mlops/03-serving-and-monitoring|A/B testing on live traffic]] matters more here than offline metrics.
 
 ## Check your understanding
 <!-- bite: 56b07fef-4eef-44e5-8655-10e24e43cfa6 -->
@@ -110,11 +110,16 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 44ea42f0-b24a-459f-b027-9c216cbd67d5 -->
+
+A recommender learns from what people clicked in the past. **Next:** [[machine-learning/11-other-architectures/03-reinforcement-learning|Reinforcement Learning]], learning by trying actions and collecting rewards.
+
 ## Related
 <!-- bite: bfc2e49b-efed-4c77-86dc-92aff435fbea -->
-- [[machine-learning/10-sequence-models-and-nlp/03-nlp-and-embeddings|NLP & Embeddings]] — the embedding idea recommenders rely on
+- [[machine-learning/10-sequence-models-and-nlp/01-nlp-and-embeddings|NLP & Embeddings]] — the embedding idea recommenders rely on
 - [[ai-engineering/06-rag-and-embeddings/index|RAG & Embeddings]] — the same similarity-search machinery, applied
-- [[machine-learning/13-mlops/04-serving-and-monitoring|Serving & Operations]] — A/B testing and feedback loops
+- [[machine-learning/13-mlops/03-serving-and-monitoring|Serving & Operations]] — A/B testing and feedback loops
 
 ## About this lesson
 <!-- bite: 469b37ef-c617-452e-8b8f-aa89c92fe2f5 -->

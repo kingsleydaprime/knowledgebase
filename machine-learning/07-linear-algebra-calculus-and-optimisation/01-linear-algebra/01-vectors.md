@@ -156,6 +156,11 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 3ceab4ae-458f-4f75-9562-ed54a60717d0 -->
+
+One vector holds one example. A whole dataset, or one layer of a network, is many vectors stacked together. **Next:** [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/02-matrices|Matrices]].
+
 ## Related
 <!-- bite: 62dbafa4-c999-4032-b382-9a573bf47eed -->
 - [[03-dot-product|dot-product]]

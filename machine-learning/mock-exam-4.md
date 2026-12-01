@@ -39,7 +39,7 @@ Why do decision trees overfit, and what is pruning? Distinguish pre-pruning from
 - **Pruning (1 mark).** Cutting the tree back, removing branches that add little, so it generalises better to new data.
 - **Pre- and post-pruning (1 mark).** Pre-pruning stops growth early, with rules such as a maximum depth or a minimum number of examples per leaf. Post-pruning grows the full tree first, then removes the branches that don't improve the score on validation data.
 
-**Revise:** [[machine-learning/05-classical-ml/10-decision-trees-6|Decision Trees 6]].
+**Revise:** [[machine-learning/06-classical-ml/10-decision-trees-6|Decision Trees 6]].
 
 </details>
 
@@ -85,7 +85,7 @@ As rules: **if an exam is soon, the student attends; if not, they attend only if
 
 **What to check in your drawing:** Exam soon at the root; its Yes branch ends in an Attends = Yes leaf; its No branch leads to a Distance node with Near → Yes and Far → No; every branch is labelled.
 
-**Revise:** [[machine-learning/05-classical-ml/06-decision-trees-2|Decision Trees 2]], [[machine-learning/05-classical-ml/09-decision-trees-5|Decision Trees 5]].
+**Revise:** [[machine-learning/06-classical-ml/06-decision-trees-2|Decision Trees 2]], [[machine-learning/06-classical-ml/09-decision-trees-5|Decision Trees 5]].
 
 </details>
 
@@ -119,7 +119,7 @@ $$R^2 = 1 - \frac{\sum(A_i - P_i)^2}{\sum(A_i - \bar A)^2} = 1 - \frac{150}{2333
 
 **MAPE (2 marks).** Percentage errors $\left|\frac{A_i - P_i}{A_i}\right| \times 100$: 10%, 10%, 5%, 10%, 0%, 6%. Mean: $\frac{41}{6} \approx 6.83\%$.
 
-**Revise:** [[machine-learning/06-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]].
+**Revise:** [[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]].
 
 </details>
 
@@ -135,7 +135,7 @@ A canteen forecast model has MAE 4.33 plates, RMSE 5 plates, R² 0.936 and MAPE 
 3. **R² (1 mark):** the model explains about 94% of the day-to-day variation in sales, much better than always predicting the average.
 4. **MAPE (1 mark):** the forecast is off by about 7% of the day's sales on average. The manager can cook to the forecast and add a buffer of about 7–10%.
 
-**Revise:** [[machine-learning/06-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]].
+**Revise:** [[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]].
 
 </details>
 
@@ -167,7 +167,7 @@ The probability given to the true class is $p$ when the class is 1, and $1 - p$ 
 
 **Case 4 (1 mark).** Model Y was confident and wrong, giving the true class only 0.1. That one case costs 2.303, more than all of X's losses together. Log loss punishes confident mistakes very heavily, which is why it's used when the probabilities themselves matter, not just the predicted class.
 
-**Revise:** [[machine-learning/06-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]] (log loss).
+**Revise:** [[machine-learning/05-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]] (log loss).
 
 </details>
 
@@ -182,7 +182,7 @@ On the same data, a single deep decision tree scores 100% training accuracy and 
 2. **A random forest (2 marks).** Build many decision trees, each on a bootstrap sample of the data (rows drawn at random with replacement), and at each split let the tree consider only a random subset of the features. Predict by majority vote (or by averaging, for regression). The two kinds of randomness make the trees different, so their mistakes don't all agree.
 3. **Bagging vs boosting (3 marks).** Bagging (as in random forests) trains the models independently, in parallel, on different samples, and averages them; it mainly reduces variance. Boosting (as in gradient boosting) trains models one after another, each one fixing the errors of those before it, and adds them up; it mainly reduces bias, and is usually the strongest choice on tabular data, but it's easier to overfit and needs careful tuning.
 
-**Revise:** [[machine-learning/05-classical-ml/10-decision-trees-6|Decision Trees 6]] (random forests, gradient boosting, bagging vs boosting).
+**Revise:** [[machine-learning/06-classical-ml/10-decision-trees-6|Decision Trees 6]] (random forests, gradient boosting, bagging vs boosting).
 
 </details>
 

@@ -336,7 +336,7 @@ Next: [[research/06-analyzing-and-interpreting-results|Analysing and Interpretin
 - [[research/06-analyzing-and-interpreting-results|Analysing and Interpreting Results]]: turning the measurements into honest conclusions.
 - [[research/07-research-ethics-and-integrity|Research Ethics and Integrity]]: where moving the rules turns into misconduct.
 - [[data-science/06-experimentation-and-ab-testing|Experimentation and A/B Testing]]: controlled experiments in practice.
-- [[machine-learning/06-model-evaluation/05-validation-and-tuning|Validation and Tuning]] and [[machine-learning/03-working-with-data/03-train-val-test-splits|Train, Validation and Test Splits]]: the machine-learning version of fixing your rules first.
+- [[machine-learning/05-model-evaluation/05-validation-and-tuning|Validation and Tuning]] and [[machine-learning/03-working-with-data/03-train-val-test-splits|Train, Validation and Test Splits]]: the machine-learning version of fixing your rules first.
 
 ## About this lesson
 <!-- bite: 73f4010c-207c-40d5-837e-a0b456154ecd -->

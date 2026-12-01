@@ -136,6 +136,11 @@ Try each one before you open the answer.
 
 - Take the dataset you cleaned in the [[machine-learning/02-python-and-data-tools/03-pandas|pandas]] note and produce: a distribution plot, a grouped box plot, a correlation heatmap, and one scatter with a `hue`. Then rewrite one of them to be *honest and clear* per the [[data-science/05-data-visualization|principles]] (zero-based axis, direct labels, takeaway title).
 
+## Before moving on
+<!-- bite: 2782914c-d399-489b-8901-3d1827916c3d -->
+
+Mama Put's data has been perfectly clean so far. Real data has missing days, typos and odd values, and charts are often how you first spot them. **Next:** [[machine-learning/03-working-with-data/01-missing-data-and-cleaning|Missing Data & Cleaning]], fixing that mess before a model learns from it.
+
 ## Related
 <!-- bite: 6b2492b5-2286-4cea-8820-ee23e8855e16 -->
 - [[data-science/05-data-visualization|Data Visualization]] — the principles: which chart, and honesty

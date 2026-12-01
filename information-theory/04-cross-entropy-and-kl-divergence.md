@@ -164,7 +164,7 @@ $$D_{KL}(\mathcal{N}(\mu,\sigma^2)\|\mathcal{N}(0,1)) = \tfrac{1}{2}\left(\mu^2 
 
 **Estimating KL from samples is high-variance.** For the reverse direction, use the low-variance estimator $\mathbb{E}_q[(r - 1) - \log r]$ with $r = p/q$, rather than the naive $\mathbb{E}[\log r]$ — **this is what modern RLHF implementations use** and it materially reduces gradient noise.
 
-**Cross-entropy is not calibration.** A model can have low cross-entropy and still be overconfident. **Check reliability diagrams and expected calibration error separately.** → [[machine-learning/06-model-evaluation/index|Model Evaluation]]
+**Cross-entropy is not calibration.** A model can have low cross-entropy and still be overconfident. **Check reliability diagrams and expected calibration error separately.** → [[machine-learning/05-model-evaluation/index|Model Evaluation]]
 
 ---
 
