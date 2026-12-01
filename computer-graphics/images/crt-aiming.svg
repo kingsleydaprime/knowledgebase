@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 290" width="460" height="290" role="img">
+<title>The CRT screen seen from the front. The horizontal deflection plates move the beam left or right, the vertical deflection plates move it up or down, and together they land the spot at any point on the screen</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker></defs>
+<rect x="60" y="30" width="300" height="210" rx="18" fill="#f8fafc" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="202.0" y1="135.0" x2="218.0" y2="135.0" stroke="#9aa5b1" stroke-width="1"/>
+<line x1="210.0" y1="127.0" x2="210.0" y2="143.0" stroke="#9aa5b1" stroke-width="1"/>
+<text x="204.0" y="157.0" font-size="10" fill="#9aa5b1" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">beam with no deflection</text>
+<line x1="210.0" y1="135.0" x2="305.0" y2="135.0" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="305.0" y1="135.0" x2="305.0" y2="83.0" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr)"/>
+<circle cx="305.0" cy="75.0" r="9" fill="#bbf7d0" stroke="none"/>
+<circle cx="305.0" cy="75.0" r="4" fill="#059669" stroke="none"/>
+<text x="258.0" y="153.0" font-size="11" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">left–right</text>
+<text x="313.0" y="109.0" font-size="11" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">up–down</text>
+<text x="305.0" y="61.0" font-size="10" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">spot glows here</text>
+<text x="400.0" y="92.0" font-size="11" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">horizontal</text>
+<text x="400.0" y="106.0" font-size="11" fill="#3b82f6" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">plates</text>
+<text x="400.0" y="122.0" font-size="10" fill="#3b82f6" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">move it</text>
+<text x="400.0" y="136.0" font-size="10" fill="#3b82f6" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">left–right</text>
+<text x="400.0" y="170.0" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">vertical</text>
+<text x="400.0" y="184.0" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">plates</text>
+<text x="400.0" y="200.0" font-size="10" fill="#f59e0b" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">move it</text>
+<text x="400.0" y="214.0" font-size="10" fill="#f59e0b" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">up–down</text>
+<text x="210.0" y="266.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Change the voltage on both pairs of plates and the spot can land anywhere.</text>
+<text x="210.0" y="282.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">This is how the beam is “aimed at specific positions”.</text>
+</svg>

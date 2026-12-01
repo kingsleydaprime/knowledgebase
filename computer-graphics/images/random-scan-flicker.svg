@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320" role="img">
+<title>Random scan refresh rate against the number of lines, if each line takes 20 microseconds: 500 lines refresh 100 times a second, 1000 lines 50 times, 2000 lines only 25 times; below about 50 Hz the picture flickers</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker></defs>
+<rect x="112.0" y="207.5" width="440.0" height="52.5" fill="#fee2e2" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="546.0" y="253.5" font-size="12" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">flickers</text>
+<line x1="112.0" y1="207.5" x2="552.0" y2="207.5" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="120.0" y="247.5" font-size="10" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">about 50 Hz: below this the eye sees flicker</text>
+<line x1="112.0" y1="260.0" x2="562.0" y2="260.0" stroke="#1f2933" stroke-width="1.2" marker-end="url(#arr)"/>
+<line x1="112.0" y1="260.0" x2="112.0" y2="38.0" stroke="#1f2933" stroke-width="1.2" marker-end="url(#arr)"/>
+<line x1="112.0" y1="260.0" x2="112.0" y2="265.0" stroke="#1f2933" stroke-width="1"/>
+<text x="112.0" y="278.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="185.3" y1="260.0" x2="185.3" y2="265.0" stroke="#1f2933" stroke-width="1"/>
+<text x="185.3" y="278.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">500</text>
+<line x1="258.7" y1="260.0" x2="258.7" y2="265.0" stroke="#1f2933" stroke-width="1"/>
+<text x="258.7" y="278.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1000</text>
+<line x1="332.0" y1="260.0" x2="332.0" y2="265.0" stroke="#1f2933" stroke-width="1"/>
+<text x="332.0" y="278.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1500</text>
+<line x1="405.3" y1="260.0" x2="405.3" y2="265.0" stroke="#1f2933" stroke-width="1"/>
+<text x="405.3" y="278.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2000</text>
+<line x1="478.7" y1="260.0" x2="478.7" y2="265.0" stroke="#1f2933" stroke-width="1"/>
+<text x="478.7" y="278.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2500</text>
+<line x1="552.0" y1="260.0" x2="552.0" y2="265.0" stroke="#1f2933" stroke-width="1"/>
+<text x="552.0" y="278.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3000</text>
+<line x1="107.0" y1="260.0" x2="112.0" y2="260.0" stroke="#1f2933" stroke-width="1"/>
+<text x="104.0" y="264.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="107.0" y1="207.5" x2="112.0" y2="207.5" stroke="#1f2933" stroke-width="1"/>
+<text x="104.0" y="211.5" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">50</text>
+<line x1="107.0" y1="155.0" x2="112.0" y2="155.0" stroke="#1f2933" stroke-width="1"/>
+<text x="104.0" y="159.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="107.0" y1="102.5" x2="112.0" y2="102.5" stroke="#1f2933" stroke-width="1"/>
+<text x="104.0" y="106.5" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">150</text>
+<line x1="107.0" y1="50.0" x2="112.0" y2="50.0" stroke="#1f2933" stroke-width="1"/>
+<text x="104.0" y="54.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">200</text>
+<text x="332.0" y="296.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">number of lines in the picture</text>
+<text x="52.0" y="155.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">refreshes</text>
+<text x="52.0" y="169.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">per second</text>
+<text x="52.0" y="183.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(Hz)</text>
+<polyline points="148.7 50.0 152.3 69.1 156.0 85.0 159.7 98.5 163.3 110.0 167.0 120.0 170.7 128.8 174.3 136.5 178.0 143.3 181.7 149.5 185.3 155.0 189.0 160.0 192.7 164.5 196.3 168.7 200.0 172.5 203.7 176.0 207.3 179.2 211.0 182.2 214.7 185.0 218.3 187.6 222.0 190.0 225.7 192.3 229.3 194.4 233.0 196.4 236.7 198.2 240.3 200.0 244.0 201.7 247.7 203.2 251.3 204.7 255.0 206.2 258.7 207.5 262.3 208.8 266.0 210.0 269.7 211.2 273.3 212.3 277.0 213.3 280.7 214.3 284.3 215.3 288.0 216.2 291.7 217.1 295.3 218.0 299.0 218.8 302.7 219.6 306.3 220.4 310.0 221.1 313.7 221.8 317.3 222.5 321.0 223.2 324.7 223.8 328.3 224.4 332.0 225.0 335.7 225.6 339.3 226.1 343.0 226.7 346.7 227.2 350.3 227.7 354.0 228.2 357.7 228.7 361.3 229.1 365.0 229.6 368.7 230.0 372.3 230.4 376.0 230.8 379.7 231.2 383.3 231.6 387.0 232.0 390.7 232.4 394.3 232.7 398.0 233.1 401.7 233.4 405.3 233.8 409.0 234.1 412.7 234.4 416.3 234.7 420.0 235.0 423.7 235.3 427.3 235.6 431.0 235.9 434.7 236.1 438.3 236.4 442.0 236.7 445.7 236.9 449.3 237.2 453.0 237.4 456.7 237.7 460.3 237.9 464.0 238.1 467.7 238.4 471.3 238.6 475.0 238.8 478.7 239.0 482.3 239.2 486.0 239.4 489.7 239.6 493.3 239.8 497.0 240.0 500.7 240.2 504.3 240.4 508.0 240.6 511.7 240.7 515.3 240.9 519.0 241.1 522.7 241.2 526.3 241.4 530.0 241.6 533.7 241.7 537.3 241.9 541.0 242.1 544.7 242.2 548.3 242.4 552.0 242.5" fill="none" stroke="#3b82f6" stroke-width="2.4"/>
+<circle cx="185.3" cy="155.0" r="4.5" fill="#3b82f6" stroke="none"/>
+<text x="195.3" y="145.0" font-size="10" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">500 lines → 100 Hz</text>
+<circle cx="258.7" cy="207.5" r="4.5" fill="#3b82f6" stroke="none"/>
+<text x="268.7" y="197.5" font-size="10" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1000 lines → 50 Hz</text>
+<circle cx="405.3" cy="233.8" r="4.5" fill="#3b82f6" stroke="none"/>
+<text x="405.3" y="221.8" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2000 lines → 25 Hz</text>
+<text x="300.0" y="22.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Random scan: more lines, longer cycle, fewer refreshes</text>
+<text x="300.0" y="38.0" font-size="10" fill="#9aa5b1" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Example figure: each line takes 20 µs to draw, so refreshes per second = 1 ÷ (lines × 20 µs)</text>
+</svg>

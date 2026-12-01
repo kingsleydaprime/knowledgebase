@@ -67,6 +67,14 @@ You give the computer a command. It does the task. Then you see the result. Then
 
 Example: type a command in a terminal, wait, then read the output.
 
+
+## Seeing command based computing
+<!-- bite: cdc34db3-ff2c-4d71-addc-7849c26ff39e -->
+
+Picture it as two timelines, one for you and one for the computer. Look at how they take turns: while you type, the computer waits; while it works, you wait. The black arrow is your command going in, the green arrow is the result coming back, and you only get that result at the end of each turn.
+
+![Command based computing as two timelines: you type a command while the computer waits, then the computer does the task while you wait, then you read the result; only one side is busy at a time.](images/computing-command-based.svg)
+
 ## Interactive computing (the way graphics works)
 <!-- bite: 6aed0e6d-e361-45ed-922e-f93b97b250bc -->
 
@@ -76,12 +84,28 @@ Here both sides are active at the same time. You are continuously working, and t
 
 Example: you drag a shape across the screen and watch it follow your hand as you move.
 
+
+## Seeing interactive computing
+<!-- bite: 4b5e8ab3-560e-40f0-9d8e-88d57ec9d7e7 -->
+
+Same two timelines, but now neither one ever stops. You keep dragging, and the computer keeps redrawing. Look at the arrows: your actions go in (black) and the updated picture comes back (green) over and over, with no waiting in between.
+
+![Interactive computing as two timelines: you drag and draw without stopping while the computer redraws the picture without stopping; many small arrows go both ways all the time.](images/computing-interactive.svg)
+
 ## Why graphics belongs to the interactive side
 <!-- bite: 6ce8e6f3-247d-4cd2-bc81-c1f3f0122528 -->
 
 Remember that visual problem solving is not one step. It is a loop: look, try an idea, see the result, adjust, look again. Imagine the architect typing “move wall 2 meters left”, waiting, then reading the new drawing. Every try costs a full turn, so she cannot think as fast as she sees. But if she drags the wall and the model updates “as she drags”, the tool keeps up with her thinking.
 
 So command-based computing can produce pictures, but it cannot support the loop. Interactive computing can. That is why computer graphics belongs to the interactive side.
+
+
+## Seeing the architect's loop
+<!-- bite: 5893b09e-010d-4b3e-a607-f2b4ffd30e29 -->
+
+On the left is the loop the architect goes round: look, try an idea, see the result, adjust. On the right is the same stretch of time spent two ways. With commands, she gets three tries, and most of each try is spent waiting. Dragging the wall, every green tick is a fresh picture, so she goes round the loop again and again without stopping.
+
+![Visual problem solving is a loop of look, try an idea, see the result, adjust. In the same stretch of time, command based computing gives the architect three tries, each costing a full turn of type, wait, read; interactive computing gives her a new picture continuously as she drags the wall.](images/computing-architect-loop.svg)
 
 ## Augmentation
 <!-- bite: 36fa5817-ae9c-4865-aea0-b104da21c101 -->

@@ -25,6 +25,21 @@ The video monitor is the primary output device of a graphics system. The classic
 3. Where the beam hits, the phosphor glows, giving a small spot of light.
 4. The glow fades very quickly, so the picture must be redrawn again and again. That is refreshing.
 
+
+## Seeing inside a CRT
+<!-- bite: eb12105e-d0a4-40e4-85f4-a9cfc48b3bf9 -->
+
+This is the tube cut open from the side. The numbers match the four steps above. ① On the left, the electron gun: the heater warms the cathode until it gives off electrons, the control grid sets how many get through (how bright the spot is), and the accelerating anode speeds them up. ② The focusing system squeezes them into a thin beam, and the two pairs of deflection plates bend it. ③ Where the beam lands on the phosphor coating, a spot glows.
+
+![Side view of a cathode ray tube. On the left in the narrow neck, the electron gun: heater, cathode, control grid and accelerating anode. Then the focusing system, the vertical deflection plates and the horizontal deflection plates. The beam bends and hits the phosphor-coated screen on the right, where a spot glows.](images/crt-cross-section.svg)
+
+## Seeing how the beam is aimed
+<!-- bite: b7495966-3c6d-41d6-8638-a4000cfe7346 -->
+
+Now look at the screen from the front. The horizontal deflection plates push the beam left or right (blue arrow), and the vertical deflection plates push it up or down (orange arrow). Set both, and the spot lands exactly where you want it. Raster scan and random scan are two different plans for where to send it next.
+
+![The CRT screen seen from the front. The horizontal deflection plates move the beam left or right, the vertical deflection plates move it up or down, and together they land the spot at any point on the screen.](images/crt-aiming.svg)
+
 ## Ways of drawing a picture: raster scan
 <!-- bite: 71cffd38-3008-40fa-9fdd-023256c47bf6 -->
 
@@ -34,6 +49,28 @@ There are two ways of drawing pictures on a screen.
     - The picture is stored in the frame buffer (also called the refresh buffer): an intensity value for every screen point
     - Each screen point is a pixel
     - After each row the beam returns to the start of the next row (horizontal retrace). After the last row it returns to the top (vertical retrace). The beam is off during a retrace.
+
+## Seeing the raster beam's path
+<!-- bite: 15251ae5-6371-4bbb-a2e7-6b86004203e8 -->
+
+Follow the beam on a screen with 8 scan lines. It starts at the top left, sweeps line 1 with the beam on (blue), then switches off and jumps back to the start of line 2 (grey dashed: horizontal retrace). After line 8 it switches off and goes all the way back to the top left (orange: vertical retrace). That one full pass is one frame.
+
+![Raster scan beam path on a screen of 8 scan lines: the beam sweeps each line left to right with the beam on, returns to the start of the next line with the beam off (horizontal retrace), and after the last line returns from the bottom right to the top left with the beam off (vertical retrace).](images/raster-scan-beam-path.svg)
+
+## Seeing the frame buffer drive the screen
+<!-- bite: 53c69bca-4b8e-4ec9-9a1d-536272766763 -->
+
+Where does the beam learn which spots to light? From the frame buffer. On the left, memory holds a 1 or 0 for every pixel, and together they make a triangle. The video controller reads that memory one row at a time, in the same order the beam scans. Look at the orange row: row 4 in memory is 0001111000, so on screen the beam paints row 4 with three pixels off, four on and three off.
+
+![Raster scan from memory to screen. The frame buffer holds a 1 or 0 for each of 10 by 8 pixels, making a triangle. The video controller reads row 4 left to right, and the beam paints that row of the screen, on for each 1 and off for each 0.](images/raster-scan-frame-buffer.svg)
+
+## Seeing one scan line as the beam's on and off
+<!-- bite: 3f3f5973-5c2e-4b31-8e83-b913e336224c -->
+
+Zoom in on that one row. The beam moves across at a steady speed and never stops. What changes is its intensity: off for the three 0s, on for the four 1s, off for the last three 0s, and still off during the retrace to the next row. This is what "its intensity is switched on and off to make a pattern of lit spots" means.
+
+![Row 4 of the frame buffer, 0001111000, and below it the beam intensity over time as it sweeps that row: off for the first three pixels, on for four, off for three, then off during the horizontal retrace.](images/raster-scan-one-line.svg)
+
 ## Way 2: random scan (vector scan)
 <!-- bite: 81c362cb-e92d-49c1-984f-b9ea60bc9633 -->
 
@@ -41,6 +78,14 @@ There are two ways of drawing pictures on a screen.
     - The picture is stored as a list of line-drawing commands in the display file (refresh display file).
     - The system cycles through the list and draws each line in turn.
     - It can redraw 30 to 60 times a second
+
+
+## Seeing the display file
+<!-- bite: c630142e-3d0f-4402-9784-2f1a396c59c6 -->
+
+Here the picture is a house with a window. Look at the display file on the left: it is not pixels, it is a list of commands. MOVE sends the beam somewhere with the beam off; LINE draws a line from where the beam is to a new point with the beam on. The display processor reads one command at a time, and on the screen each line carries the number of the command that drew it. Command 12 jumps back to command 1, so the whole house is drawn again and again: that is how random scan refreshes.
+
+![Random scan: the display file lists commands to draw a house with a window: MOVE with the beam off, then LINE commands with the beam on, then JUMP back to the first command. The display processor reads them one at a time and the beam traces each line in that order.](images/random-scan-display-file.svg)
 
 ## Raster scan vs random scan
 <!-- bite: a79fa673-c4fc-45b6-be2a-a58e3f524c69 -->
@@ -82,6 +127,21 @@ Things we should know…
 
 **Random scan:** every cycle redraws every line. **More lines means a longer cycle, so the refresh rate drops and the picture flickers** — which is why random scan cannot handle complex pictures.
 
+
+## Seeing why a CRT must refresh
+<!-- bite: 02e39a1c-4e5f-4c44-97c2-b304f56a704e -->
+
+This graph follows one phosphor spot for 100 ms. Each time the beam passes, the spot flares bright, then fades. At the top it is redrawn 60 times a second, every 16.7 ms, so it is relit before the eye notices the fade. At the bottom it is redrawn only 20 times a second, every 50 ms, and the long dark gaps show up as flicker.
+
+![How bright one phosphor spot is over 100 milliseconds. Redrawn 60 times a second it is lit again every 16.7 ms and the eye sees a steady picture; redrawn 20 times a second there are 50 ms gaps where it has faded to dark, and the eye sees flicker.](images/crt-glow-refresh.svg)
+
+## Seeing why many lines make random scan flicker
+<!-- bite: 1cffc8d9-8f72-4584-ad92-ced6ef3e72d4 -->
+
+Say each line takes 20 µs to draw (an example figure). A refresh cycle draws every line, so the refreshes per second are $1 \div (\text{lines} \times 20\ \mu\text{s})$. With 500 lines that is 100 Hz, with 1,000 lines 50 Hz, and with 2,000 lines only 25 Hz: down in the red band, where the picture flickers. Double the lines and you halve the refresh rate.
+
+![Random scan refresh rate against the number of lines, if each line takes 20 microseconds: 500 lines refresh 100 times a second, 1000 lines 50 times, 2000 lines only 25 times; below about 50 Hz the picture flickers.](images/random-scan-flicker.svg)
+
 ## Interlaced scan, and modern screens
 <!-- bite: 58d06246-80fd-4a22-9751-5333521854f3 -->
 
@@ -94,6 +154,14 @@ Things we should know…
 | Refresh rate | 30 Hz | 60 Hz | 120 Hz | 144 Hz | 240 Hz |
 |---|---|---|---|---|---|
 | Time between refreshes | 33.3 ms | 16.7 ms | 8.3 ms | 6.9 ms | 4.2 ms |
+
+
+## Seeing interlaced scan
+<!-- bite: 021c393a-d8d4-46c2-baf7-6143cf27bd7e -->
+
+On a 10-line screen, pass 1 draws only the odd lines (blue) and pass 2 only the even lines (orange). Look at the grey retraces: each pass jumps down two lines at a time. Put the two passes together and you get one full frame.
+
+![Interlaced scan on a 10-line screen: pass 1 draws the odd lines 1, 3, 5, 7, 9; pass 2 draws the even lines 2, 4, 6, 8, 10; the two passes together make one full frame.](images/raster-interlaced.svg)
 
 ## Refresh rate is not frame rate
 <!-- bite: b55eca69-578e-4c71-a5b4-dc9781f062a1 -->

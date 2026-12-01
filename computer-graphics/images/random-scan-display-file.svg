@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" width="720" height="370" role="img">
+<title>Random scan: the display file lists commands to draw a house with a window: MOVE with the beam off, then LINE commands with the beam on, then JUMP back to the first command. The display processor reads them one at a time and the beam traces each line in that order</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker></defs>
+<text x="124.0" y="32.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Display file (memory)</text>
+<text x="124.0" y="48.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a list of drawing commands</text>
+<rect x="24.0" y="54.0" width="200.0" height="250.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="34.0" y="72.0" font-size="12" fill="#9aa5b1" font-weight="normal" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"> 1  MOVE 1,1</text>
+<text x="152.0" y="72.0" font-size="10" fill="#9aa5b1" font-weight="normal" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">beam off</text>
+<text x="34.0" y="92.0" font-size="12" fill="#1f2933" font-weight="normal" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"> 2  LINE 5,1</text>
+<text x="34.0" y="112.0" font-size="12" fill="#1f2933" font-weight="normal" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"> 3  LINE 5,4</text>
+<text x="34.0" y="132.0" font-size="12" fill="#1f2933" font-weight="normal" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"> 4  LINE 3,6</text>
+<text x="34.0" y="152.0" font-size="12" fill="#1f2933" font-weight="normal" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"> 5  LINE 1,4</text>
+<text x="34.0" y="172.0" font-size="12" fill="#1f2933" font-weight="normal" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"> 6  LINE 1,1</text>
+<text x="34.0" y="192.0" font-size="12" fill="#9aa5b1" font-weight="normal" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"> 7  MOVE 2.5,2</text>
+<text x="152.0" y="192.0" font-size="10" fill="#9aa5b1" font-weight="normal" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">beam off</text>
+<text x="34.0" y="212.0" font-size="12" fill="#1f2933" font-weight="normal" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"> 8  LINE 3.5,2</text>
+<text x="34.0" y="232.0" font-size="12" fill="#1f2933" font-weight="normal" font-family="ui-monospace, SFMono-Regular, Menlo, monospace"> 9  LINE 3.5,3</text>
+<text x="34.0" y="252.0" font-size="12" fill="#1f2933" font-weight="normal" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">10  LINE 2.5,3</text>
+<text x="34.0" y="272.0" font-size="12" fill="#1f2933" font-weight="normal" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">11  LINE 2.5,2</text>
+<text x="34.0" y="292.0" font-size="12" fill="#f59e0b" font-weight="bold" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">12  JUMP 1</text>
+<text x="136.0" y="292.0" font-size="10" fill="#f59e0b" font-weight="normal" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">start again</text>
+<rect x="262.0" y="160.0" width="130.0" height="56.0" rx="5" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2"/>
+<text x="327.0" y="186.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Display processor</text>
+<text x="327.0" y="201.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">one command at a time</text>
+<line x1="226.0" y1="188.0" x2="260.0" y2="188.0" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="394.0" y1="188.0" x2="446.0" y2="188.0" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="450.0" y="40.0" width="260.0" height="285.0" fill="#f8fafc" stroke="#1f2933" stroke-width="1.3" fill-opacity="1"/>
+<text x="580.0" y="32.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Screen: the beam follows the list</text>
+<line x1="496.0" y1="298.0" x2="664.0" y2="298.0" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr)"/>
+<circle cx="580.0" cy="311.0" r="7" fill="#ffffff" stroke="#dc2626"/>
+<text x="580.0" y="314.5" font-size="9" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<line x1="664.0" y1="298.0" x2="664.0" y2="172.0" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr)"/>
+<circle cx="675.6" cy="240.8" r="7" fill="#ffffff" stroke="#dc2626"/>
+<text x="675.6" y="244.3" font-size="9" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<line x1="664.0" y1="172.0" x2="580.0" y2="88.0" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr)"/>
+<circle cx="629.2" cy="119.2" r="7" fill="#ffffff" stroke="#dc2626"/>
+<text x="629.2" y="122.7" font-size="9" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<line x1="580.0" y1="88.0" x2="496.0" y2="172.0" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr)"/>
+<circle cx="530.8" cy="119.2" r="7" fill="#ffffff" stroke="#dc2626"/>
+<text x="530.8" y="122.7" font-size="9" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5</text>
+<line x1="496.0" y1="172.0" x2="496.0" y2="298.0" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr)"/>
+<circle cx="484.4" cy="240.8" r="7" fill="#ffffff" stroke="#dc2626"/>
+<text x="484.4" y="244.3" font-size="9" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">6</text>
+<line x1="496.0" y1="298.0" x2="559.0" y2="256.0" stroke="#9aa5b1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="513.5" cy="283.0" r="7" fill="#ffffff" stroke="#9aa5b1"/>
+<text x="513.5" y="286.5" font-size="9" fill="#9aa5b1" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">7</text>
+<line x1="559.0" y1="256.0" x2="601.0" y2="256.0" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr)"/>
+<circle cx="580.0" cy="269.0" r="7" fill="#ffffff" stroke="#dc2626"/>
+<text x="580.0" y="272.5" font-size="9" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">8</text>
+<line x1="601.0" y1="256.0" x2="601.0" y2="214.0" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr)"/>
+<circle cx="614.0" cy="235.0" r="7" fill="#ffffff" stroke="#dc2626"/>
+<text x="614.0" y="238.5" font-size="9" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">9</text>
+<line x1="601.0" y1="214.0" x2="559.0" y2="214.0" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr)"/>
+<circle cx="580.0" cy="201.0" r="7" fill="#ffffff" stroke="#dc2626"/>
+<text x="580.0" y="204.5" font-size="9" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">10</text>
+<line x1="559.0" y1="214.0" x2="559.0" y2="256.0" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr)"/>
+<circle cx="546.0" cy="235.0" r="7" fill="#ffffff" stroke="#dc2626"/>
+<text x="546.0" y="238.5" font-size="9" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">11</text>
+<circle cx="496.0" cy="298.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="492.0" y="316.0" font-size="9" fill="#9aa5b1" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1: MOVE here first</text>
+<text x="360.0" y="346.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Red: beam on, drawing a line. Grey dashed: MOVE, beam off. Number = the command that drew it.</text>
+<text x="360.0" y="362.0" font-size="10" fill="#f59e0b" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">After command 12 the processor jumps back to 1 and draws it all again. That is the refresh.</text>
+</svg>

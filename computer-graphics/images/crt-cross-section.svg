@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" width="700" height="340" role="img">
+<title>Side view of a cathode ray tube. On the left in the narrow neck, the electron gun: heater, cathode, control grid and accelerating anode. Then the focusing system, the vertical deflection plates and the horizontal deflection plates. The beam bends and hits the phosphor-coated screen on the right, where a spot glows</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker></defs>
+<path d="M 40 140 L 330 140 L 590 45 M 40 200 L 330 200 L 590 295 M 40 140 L 40 200" stroke="#1f2933" stroke-width="1.6" fill="none"/>
+<path d="M 590 45 Q 622 170 590 295" stroke="#1f2933" stroke-width="1.6" fill="none"/>
+<path d="M 585 50 Q 616 170 585 290" stroke="#059669" stroke-width="5" fill="none"/>
+<path d="M 50 170 l 3 -8 l 3 16 l 3 -16 l 3 16 l 3 -8" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
+<rect x="70.0" y="158.0" width="8.0" height="24.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="94.0" y="144.0" width="8.0" height="18.0" fill="#9ca3af" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="94.0" y="178.0" width="8.0" height="18.0" fill="#9ca3af" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="120.0" y="144.0" width="10.0" height="18.0" fill="#9ca3af" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="120.0" y="178.0" width="10.0" height="18.0" fill="#9ca3af" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="152.0" y="144.0" width="26.0" height="18.0" fill="#a5b4fc" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="152.0" y="178.0" width="26.0" height="18.0" fill="#a5b4fc" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="205.0" y="148.0" width="40.0" height="5.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="205.0" y="187.0" width="40.0" height="5.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="265.0" y="156.0" width="40.0" height="28.0" fill="#fde68a" stroke="#f59e0b" stroke-width="1" fill-opacity="0.6"/>
+<path d="M 78 170 L 222 170 Q 300 166 596.0 105.2" stroke="#dc2626" stroke-width="2" fill="none"/>
+<circle cx="596.0" cy="105.2" r="9" fill="#bbf7d0" stroke="none"/>
+<circle cx="596.0" cy="105.2" r="4" fill="#059669" stroke="none"/>
+<text x="74.0" y="118.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cathode</text>
+<line x1="74.0" y1="122.0" x2="74.0" y2="157.0" stroke="#9aa5b1" stroke-width="1"/>
+<text x="125.0" y="96.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">accelerating anode</text>
+<line x1="125.0" y1="100.0" x2="125.0" y2="143.0" stroke="#9aa5b1" stroke-width="1"/>
+<text x="225.0" y="118.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">vertical deflection plates</text>
+<line x1="225.0" y1="122.0" x2="225.0" y2="147.0" stroke="#9aa5b1" stroke-width="1"/>
+<text x="58.0" y="230.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">heater</text>
+<line x1="58.0" y1="218.0" x2="58.0" y2="179.0" stroke="#9aa5b1" stroke-width="1"/>
+<text x="98.0" y="250.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">control grid</text>
+<line x1="98.0" y1="238.0" x2="98.0" y2="197.0" stroke="#9aa5b1" stroke-width="1"/>
+<text x="165.0" y="230.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">focusing system</text>
+<line x1="165.0" y1="218.0" x2="165.0" y2="197.0" stroke="#9aa5b1" stroke-width="1"/>
+<text x="285.0" y="250.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">horizontal deflection plates</text>
+<line x1="285.0" y1="238.0" x2="285.0" y2="185.0" stroke="#9aa5b1" stroke-width="1"/>
+<text x="285.0" y="264.0" font-size="9" fill="#9aa5b1" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(one in front of the beam, one behind)</text>
+<path d="M 48 72 L 48 64 L 134 64 L 134 72" stroke="#1f2933" stroke-width="1.2" fill="none"/>
+<text x="91.0" y="56.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">① electron gun</text>
+<path d="M 150 72 L 150 64 L 306 64 L 306 72" stroke="#1f2933" stroke-width="1.2" fill="none"/>
+<text x="228.0" y="56.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">② focused, then aimed</text>
+<text x="430.0" y="160.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">beam of electrons</text>
+<text x="430.0" y="172.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(the cathode ray)</text>
+<text x="650.0" y="30.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">③ the phosphor glows where the beam hits</text>
+<line x1="596.0" y1="36.0" x2="596.0" y2="94.2" stroke="#9aa5b1" stroke-width="1"/>
+<text x="690.0" y="318.0" font-size="11" fill="#059669" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">phosphor-coated screen</text>
+<line x1="640.0" y1="306.0" x2="604.0" y2="262.0" stroke="#9aa5b1" stroke-width="1"/>
+<text x="300.0" y="318.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">④ the glow fades in a moment, so the beam must</text>
+<text x="300.0" y="333.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">come back and redraw it again and again (refreshing)</text>
+</svg>
