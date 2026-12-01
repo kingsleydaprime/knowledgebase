@@ -341,13 +341,13 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 6e79a72b-9c4d-4c6d-8e5a-51cf288e0b0a -->
 
-You can build a point on a 3-point Bézier from three line steps, say why Q and R are temporary end points, freeze $t$ to see that C is one point on $QR$, and explain the bend with the three walkers or the rounded corner. **Next:** [[computer-graphics/17-curves-2|Curves 2: The Bézier Formula and Pascal's Triangle]]. Three steps per point is fine by hand, but where did that one-line formula with the 2 in it come from? Part 2 derives it, and finds Pascal's triangle hiding inside.
+You can build a point on a 3-point Bézier from three line steps, say why Q and R are temporary end points, freeze $t$ to see that C is one point on $QR$, and explain the bend with the three walkers or the rounded corner. **Next:** [[computer-graphics/20-curves-2|Curves 2: The Bézier Formula and Pascal's Triangle]]. Three steps per point is fine by hand, but where did that one-line formula with the 2 in it come from? Part 2 derives it, and finds Pascal's triangle hiding inside.
 
 ## Related
 <!-- bite: dfa51bab-743f-4d6d-abca-8de1025b13cb -->
 
 - [[mathematics/04-linear-algebra/02-vectors/02-vectors-2|maths Vectors 2]] — the line formula this is built from
-- [[computer-graphics/17-curves-2|Curves 2]] — the formula and Pascal's triangle
+- [[computer-graphics/20-curves-2|Curves 2]] — the formula and Pascal's triangle
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson
@@ -355,4 +355,4 @@ You can build a point on a 3-point Bézier from three line steps, say why Q and 
 
 **Level:** Beginner. **Covers:** what a Bézier curve is; from a line to a curve; the three line steps ("lerp of lerps") with numbers; fixed and temporary end points; freezing $t$; why $C(t)$ lies on $QR$; why the curve bends (three walkers, the rounded corner); and what $C(t)$ means.
 
-Part 1 of 5 on curves, in Part 1 of the course, after [[computer-graphics/14-2d-and-3d-transformations|note 14]]. Added in November 2026 from the author's study conversation on Bézier curves: the running example $P_0 = (0, 0)$, $P_1 = (2, 4)$, $P_2 = (4, 0)$, the frozen-$t$ table, the walkers and the rounded corner are all from it. The kid version and terms came from the earlier single curves note, which this part and the next four replaced.
+Part 1 of 5 on curves, in Part 1 of the course, after [[computer-graphics/18-chaikins-algorithm|note 18]]. Added in November 2026 from the author's study conversation on Bézier curves: the running example $P_0 = (0, 0)$, $P_1 = (2, 4)$, $P_2 = (4, 0)$, the frozen-$t$ table, the walkers and the rounded corner are all from it. The kid version and terms came from the earlier single curves note, which this part and the next four replaced.

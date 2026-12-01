@@ -1,8 +1,13 @@
+---
+id: c347e78b-b2a1-47f6-8caf-eee7103157ce
+---
+
 # Build Your Own LLM
 
 > **[Advanced]** · Tokeniser → attention → a transformer → training → sampling. **A few hundred lines, and the thing writes text. The sequel to guide 10.**
 
 ## What you're building
+<!-- bite: 6600ec98-fda1-4a53-8ba3-6c1e5da72f83 -->
 
 **A small transformer language model, trained from scratch**, that generates text one token at a time. Roughly 10 million parameters, trained in under an hour on one GPU, or overnight on a CPU. The architecture is the same one behind every model you have used — only the scale differs, and **scale is the least interesting difference.**
 
@@ -11,6 +16,7 @@
 [[build-your-own-shit/10-your-own-neural-network|Guide 10]] stopped at a multilayer perceptron with hand-written backpropagation, which is where `machine-learning/`'s ~98 notes needed a build guide most. **This is where that guide was always heading.**
 
 ## What you need first
+<!-- bite: c51823bb-fcd8-4d92-a148-88b106889cd6 -->
 
 - **Backpropagation, written by hand at least once** — do [[build-your-own-shit/10-your-own-neural-network|guide 10]] first. This guide uses a framework's autodiff, and that is only safe if you have already written your own
 - **The training loop in PyTorch** → [[machine-learning/08-deep-learning/02-training-loop-in-pytorch|training loop]]
@@ -24,6 +30,7 @@
 **Andrej Karpathy's *Let's build GPT* and `nanoGPT` are the references.** Two hours of video and about 300 lines of code, both free.
 
 ## The build order
+<!-- bite: f9c7d528-3e9d-49f7-b319-cd6229a37a06 -->
 
 **1. A tokeniser, and start at the character level.**
 Map each distinct character to an integer. Shakespeare gives you a vocabulary of 65. It is trivially simple, it lets you skip straight to the model, and it works.
@@ -81,6 +88,7 @@ Take your pretrained model and train it further on instruction-formatted pairs. 
 Train four models of increasing size on the same data and plot final loss against parameter count on log axes. **You will get a straight line.** Producing that line yourself is a different kind of knowing than reading that it exists.
 
 ## The parts that will bite you
+<!-- bite: cf418240-b453-40bf-a4e3-c1e9f182c386 -->
 
 **A loss that is suspiciously good means the mask leaks.** If the model can see even one future token, it will learn to copy it, and your loss will plummet while your samples stay terrible. **Test the mask directly:** change a token late in the sequence and confirm that the predictions at earlier positions do not move at all.
 
@@ -95,6 +103,7 @@ Train four models of increasing size on the same data and plot final loss agains
 **The model knows nothing.** It has grammar and cadence and no facts, because it never saw enough text to have any. **This is the most useful thing the project teaches**, and it should change how you think about what a much larger model is doing when it sounds confident.
 
 ## How to know it works
+<!-- bite: 355a91f2-e081-44b3-847a-4342cb552261 -->
 
 1. **Initial loss equals $\ln(\text{vocab size})$**
 2. **It overfits a single batch to near-zero loss**
@@ -105,6 +114,7 @@ Train four models of increasing size on the same data and plot final loss agains
 7. **Samples have structure without meaning** — the signature of a model this size
 
 ## Where to stop
+<!-- bite: e4a093c2-0ffb-401e-8d30-3a75fe74e711 -->
 
 **Stop after sampling and the ablations.** You have then built the architecture and, more importantly, measured what each piece contributes.
 
@@ -113,6 +123,7 @@ Train four models of increasing size on the same data and plot final loss agains
 **You will have learned** what attention actually computes, why context length is quadratic and therefore expensive, why tokenisation causes the failures it causes, what temperature is a temperature *of*, and where the boundary sits between what the architecture gives you and what the data gives you. **Every article about LLMs becomes readable**, including the ones being vague on purpose — and [[ai-engineering/index|the AI engineer track]] stops being a set of APIs and becomes a set of consequences.
 
 ## Related
+<!-- bite: a561a233-dfaa-4949-86e6-4f0b70ae706d -->
 
 - [[build-your-own-shit/10-your-own-neural-network|Your Own Neural Network]] — the prerequisite, and where the backpropagation lives
 - [[machine-learning/10-sequence-models-and-nlp/02-transformers-and-attention|Transformers and attention]] — the reference note for this guide

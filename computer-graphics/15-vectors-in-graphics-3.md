@@ -50,7 +50,7 @@ This is why the side of a ball away from the lamp goes dark, and why the sun at 
 
 The lighting formula only works when $N$ and $L$ have length 1. Suppose someone forgets, and $N = (0, 2)$ instead of $(0, 1)$. With the light overhead, $N \cdot L = 2$: **twice as bright as possible**, which shows up on screen as a blown-out white patch.
 
-That's why normalising is essential for lighting. A normal that has been scaled by a transformation must be normalised again before it's used ([[computer-graphics/23-the-transform-pipeline|note 23]] has the full story).
+That's why normalising is essential for lighting. A normal that has been scaled by a transformation must be normalised again before it's used ([[computer-graphics/26-the-transform-pipeline|note 26]] has the full story).
 
 ## Reflection: where the shine goes
 <!-- bite: e70f80ef-0cef-44b7-bfda-2e6489d79569 -->
@@ -72,7 +72,7 @@ $(N \cdot L)N$ is $L$'s shadow on the normal. Doubling it and taking $L$ away sw
 
 ![Reflecting L = (minus 0.6, 0.8) about N = (0, 1). N dot L = 0.8, so 2(N dot L)N = (0, 1.6), and R = 2(N dot L)N minus L = (0.6, 0.8), the mirror image of L.](images/vec-reflection.svg)
 
-**Phong specular lighting** compares $R$ with the direction to the viewer, again with a dot product: the closer they line up, the brighter the shiny highlight. [[computer-graphics/25-shading-and-lighting|Shading and lighting]] builds on this.
+**Phong specular lighting** compares $R$ with the direction to the viewer, again with a dot product: the closer they line up, the brighter the shiny highlight. [[computer-graphics/28-shading-and-lighting|Shading and lighting]] builds on this.
 
 ## Back-face culling
 <!-- bite: 180ed1b6-a539-4c23-9c71-8381bba4f9cf -->
@@ -81,7 +81,7 @@ A triangle whose normal points away from the camera can't be seen: it's on the b
 
 $$N \cdot V < 0 \ \Rightarrow\ \text{facing away, skip it}$$
 
-Worked: a triangle with normal $(0, 0, 1)$, and the camera in the direction $V = (0, 0, -1)$. $N \cdot V = -1$, negative, so the triangle is skipped. On a closed model about half the triangles face away, so one multiply-and-add each throws away half the work → [[computer-graphics/21-visible-surface-detection|note 21]].
+Worked: a triangle with normal $(0, 0, 1)$, and the camera in the direction $V = (0, 0, -1)$. $N \cdot V = -1$, negative, so the triangle is skipped. On a closed model about half the triangles face away, so one multiply-and-add each throws away half the work → [[computer-graphics/24-visible-surface-detection|note 24]].
 
 ## Which side is the front
 <!-- bite: 57866c21-e4b1-4d8f-97d5-cbc176ae8b0d -->
@@ -101,7 +101,7 @@ For a camera looking down $f = (0, 0, -1)$ with up $= (0, 1, 0)$:
 
 $$f \times \text{up} = (0 \cdot 0 - (-1) \cdot 1,\ \ (-1) \cdot 0 - 0 \cdot 0,\ \ 0 \cdot 1 - 0 \cdot 0) = (1, 0, 0)$$
 
-which is straight right, as it should be. A second cross product, right $\times f$, makes the true up exactly perpendicular. The [[computer-graphics/23-the-transform-pipeline|view matrix]] is built from these three.
+which is straight right, as it should be. A second cross product, right $\times f$, makes the true up exactly perpendicular. The [[computer-graphics/26-the-transform-pipeline|view matrix]] is built from these three.
 
 ## Where vectors show up: the whole picture
 <!-- bite: ac552e84-5ff4-4ea7-9781-eb0255dcfbb8 -->
@@ -109,7 +109,7 @@ which is straight right, as it should be. A second cross product, right $\times 
 Across the three parts, here is every place you've seen vectors working in graphics:
 
 1. **Positions and movements**: $B - A$ to find the journey, $A + \vec{v}$ to apply it.
-2. **Transformations**: points as $(x, y, z, 1)$ and directions as $(x, y, z, 0)$, multiplied by $4 \times 4$ matrices → [[computer-graphics/14-2d-and-3d-transformations|note 14]].
+2. **Transformations**: points as $(x, y, z, 1)$ and directions as $(x, y, z, 0)$, multiplied by $4 \times 4$ matrices → [[computer-graphics/17-2d-and-3d-transformations-2|note 17]].
 3. **Lines, animation and colour**: $P(t) = A + t(B - A)$, and lerp.
 4. **Ray tracing**: $P(t) = O + tD$, solved for the smallest positive $t$.
 5. **Inside triangles**: barycentric weights blend colours, texture positions and normals.
@@ -231,14 +231,14 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 949321fa-1f07-4783-837b-6118917b7f3a -->
 
-You can light a surface with $\max(0, N \cdot L)$, reflect with $R = 2(N \cdot L)N - L$, cull triangles that face away, say why corner order sets the front, and build a camera's axes with cross products. **Next:** [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]]. You've been moving one point at a time by adding vectors. A real shape has thousands of points, and it needs to move, turn and resize all at once. Matrices do that, using the $w$ from part 1.
+You can light a surface with $\max(0, N \cdot L)$, reflect with $R = 2(N \cdot L)N - L$, cull triangles that face away, say why corner order sets the front, and build a camera's axes with cross products. **Next:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]]. You've been moving one point at a time by adding vectors. A real shape has thousands of points, and it needs to move, turn and resize all at once. Matrices do that, using the $w$ from part 1.
 
 ## Related
 <!-- bite: ee2f46b0-5041-453b-a6d1-046b7ea27848 -->
 
 - [[mathematics/04-linear-algebra/02-vectors/03-vectors-3|Vectors 3 (maths)]]: the dot and cross products
-- [[computer-graphics/25-shading-and-lighting|Shading and Lighting]]: Lambert, Phong and Blinn–Phong in full
-- [[computer-graphics/21-visible-surface-detection|Visible Surface Detection]]: back-face culling
+- [[computer-graphics/28-shading-and-lighting|Shading and Lighting]]: Lambert, Phong and Blinn–Phong in full
+- [[computer-graphics/24-visible-surface-detection|Visible Surface Detection]]: back-face culling
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

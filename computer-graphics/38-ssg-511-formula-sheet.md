@@ -1,6 +1,6 @@
 # SSG 511 Formula Sheet
 
-> **Lookup reference** for Part 1 (notes 01–20). Every key formula on one page, for revision and for checking hand work. **Matrices use column vectors** ($p' = Mp$); for row vectors ($P' = PT$, as in the SSG 511 assignment) transpose each one. The explanation of each formula lives in the linked note — this page is for after you have understood it.
+> **Lookup reference** for Part 1 (notes 01–24). Every key formula on one page, for revision and for checking hand work. **Matrices use column vectors** ($p' = Mp$); for row vectors ($P' = PT$, as in the SSG 511 assignment) transpose each one. The explanation of each formula lives in the linked note — this page is for after you have understood it.
 
 ## Display → [[computer-graphics/02-graphics-systems-and-display-hardware|note 02]]
 
@@ -26,7 +26,7 @@ $$p_0 = 2dx - dy,\qquad p_{k+1} = \begin{cases} p_k + 2dx & p_k < 0\;\;(x \text{
 
 **Midpoint line:** $d_0 = 2dy - dx$; $d \mathrel{+}= 2dy$ (lower) or $2(dy - dx)$ (upper).
 
-## Circles → [[computer-graphics/09-circles-and-polygon-filling|note 09]]
+## Circles and filling → [[computer-graphics/09-circle-drawing|notes 09]]–[[computer-graphics/10-polygon-filling|10]]
 
 $$x^2 + y^2 = r^2,\qquad f(x, y) = x^2 + y^2 - r^2$$
 
@@ -42,7 +42,7 @@ $$d_0 = 3 - 2r,\qquad d_{k+1} = \begin{cases} d_k + 4x_k + 6 & d_k < 0\\ d_k + 4
 
 **Scan-line fill:** next crossing $x_{k+1} = x_k + \dfrac{dx}{dy}$ (the edge's inverse slope).
 
-## Clipping → [[computer-graphics/10-clipping|note 10]]
+## Clipping → [[computer-graphics/11-clipping-1|notes 11]]–[[computer-graphics/12-clipping-2|12]]
 
 **Region code (TBRL):** T if $y > y_{max}$, B if $y < y_{min}$, R if $x > x_{max}$, L if $x < x_{min}$. OR = 0000 → accept; AND ≠ 0000 → reject.
 
@@ -70,7 +70,7 @@ $N_i\cdot D < 0$ entering (keep the largest as $t_E$); $N_i \cdot D > 0$ leaving
 
 **3D:** 6-bit codes; in clip space, inside means $-w \le x, y, z \le w$.
 
-## Vectors → [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|maths Vectors 1]]–[[mathematics/04-linear-algebra/02-vectors/03-vectors-3|3]], [[computer-graphics/11-vectors-in-graphics-1|notes 11]]–[[computer-graphics/13-vectors-in-graphics-3|13]]
+## Vectors → [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|maths Vectors 1]]–[[mathematics/04-linear-algebra/02-vectors/03-vectors-3|3]], [[computer-graphics/13-vectors-in-graphics-1|notes 13]]–[[computer-graphics/15-vectors-in-graphics-3|15]]
 
 **From A to B, length, unit vector, angle**
 
@@ -86,7 +86,7 @@ $$a \cdot b = a_xb_x + a_yb_y + a_zb_z = |a|\,|b|\cos\theta,\qquad a \times b = 
 
 **Lighting:** $\text{diffuse} = \max(0, N \cdot L)$ with $N$, $L$ unit vectors; reflection $R = 2(N \cdot L)N - L$. **Homogeneous:** points $(x, y, z, 1)$, directions $(x, y, z, 0)$.
 
-## 2D transformations → [[computer-graphics/14-2d-and-3d-transformations|note 14]]
+## 2D transformations → [[computer-graphics/16-2d-and-3d-transformations-1|note 16]]
 
 $$T(t_x, t_y) = \begin{pmatrix} 1 & 0 & t_x \\ 0 & 1 & t_y \\ 0 & 0 & 1\end{pmatrix},\qquad S(s_x, s_y) = \begin{pmatrix} s_x & 0 & 0 \\ 0 & s_y & 0 \\ 0 & 0 & 1\end{pmatrix},\qquad R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1\end{pmatrix}$$
 
@@ -100,7 +100,7 @@ $$R(\theta)^T = \begin{pmatrix} \cos\theta & \sin\theta & 0 \\ -\sin\theta & \co
 
 $\cos 30° = 0.866$, $\sin 30° = 0.5$, $\cos 60° = 0.5$, $\sin 60° = 0.866$.
 
-## 3D transformations → note 14
+## 3D transformations → [[computer-graphics/17-2d-and-3d-transformations-2|note 17]]
 
 $$T = \begin{pmatrix} 1&0&0&t_x \\ 0&1&0&t_y \\ 0&0&1&t_z \\ 0&0&0&1\end{pmatrix},\qquad S = \begin{pmatrix} s_x&0&0&0 \\ 0&s_y&0&0 \\ 0&0&s_z&0 \\ 0&0&0&1\end{pmatrix}$$
 
@@ -112,7 +112,7 @@ with $c = \cos\theta$, $s = \sin\theta$.
 
 **Blocks:** top-left 3 × 3 linear; right column translation; bottom row perspective; corner $d$ uniform scale.
 
-## Bézier curves → [[computer-graphics/16-curves-1|notes 15]]–[[computer-graphics/19-curves-4|18]]
+## Bézier curves → [[computer-graphics/19-curves-1|notes 19]]–[[computer-graphics/22-curves-4|22]]
 
 **Affine and barycentric combinations**
 
@@ -150,11 +150,11 @@ Split at $t = s$: the left edge $P_0^0, P_0^1, P_0^2, P_0^3$ is the first part; 
 
 $$Q_0 = P_0,\quad Q_1 = \frac{P_0 + P_1}{2},\quad Q_2 = \frac{P_0 + 2P_1 + P_2}{4},\quad Q_3 = \frac{P_0 + 3P_1 + 3P_2 + P_3}{8}$$
 
-**Chaikin corner cutting** (each edge $P_iP_{i+1}$) → [[computer-graphics/15-chaikins-algorithm|note 15]]
+**Chaikin corner cutting** (each edge $P_iP_{i+1}$) → [[computer-graphics/18-chaikins-algorithm|note 18]]
 
 $$Q_i = \tfrac34P_i + \tfrac14P_{i+1},\qquad R_i = \tfrac14P_i + \tfrac34P_{i+1}$$
 
-## B-splines (Cox–de Boor) → [[computer-graphics/20-curves-5|note 19]]
+## B-splines (Cox–de Boor) → [[computer-graphics/23-curves-5|note 23]]
 
 $$N_{i,1}(t) = \begin{cases} 1 & t_i \le t < t_{i+1}\\ 0 & \text{otherwise}\end{cases}$$
 
@@ -164,7 +164,7 @@ $$C(t) = \sum_{i=0}^n P_i\,N_{i,k}(t),\qquad t_{k-1} \le t \le t_{n+1},\qquad t_
 
 Order $k$, degree $k - 1$, continuity $C^{k-2}$ with distinct knots.
 
-## Geometry helpers → [[computer-graphics/19-curves-4|note 18]]
+## Geometry helpers → [[computer-graphics/22-curves-4|note 22]]
 
 **Point to segment $AB$**
 
@@ -178,7 +178,7 @@ $$\delta = \frac{|P_1 - 2P_2 + P_3|}{4}$$
 
 $$(x_k, y_k) = \left(x_c + r\cos\frac{360°\,k}{n},\; y_c + r\sin\frac{360°\,k}{n}\right),\qquad k = 0, \dots, n-1$$
 
-## Visible surfaces → [[computer-graphics/21-visible-surface-detection|note 20]]
+## Visible surfaces → [[computer-graphics/24-visible-surface-detection|note 24]]
 
 $$z = \frac{-Ax - By - D}{C},\qquad z(x+1, y) = z - \frac AC,\qquad z(x, y-1) = z + \frac BC$$
 
@@ -187,5 +187,5 @@ $$z = \frac{-Ax - By - D}{C},\qquad z(x+1, y) = z - \frac AC,\qquad z(x, y-1) = 
 **Depth-buffer memory:** $W \times H \times$ bytes per depth (1080p at 4 bytes ≈ 8.3 MB).
 
 ## Related
-- [[computer-graphics/33-ssg-511-question-bank|Question bank]]
+- [[computer-graphics/36-ssg-511-question-bank|Question bank]]
 - [[computer-graphics/index|Computer graphics map]]

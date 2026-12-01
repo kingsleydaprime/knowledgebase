@@ -1,8 +1,13 @@
+---
+id: f4ada64b-68eb-4c4e-ac59-353a809ed3a9
+---
+
 # Build Your Own Compressor
 
 > **[Intermediate]** · Huffman coding → LZ77 → DEFLATE → a real `.gz` file. **A weekend, and `gunzip` decompresses your output.**
 
 ## What you're building
+<!-- bite: 8e63220c-0a6b-475b-8791-a136b81053fc -->
 
 **A compressor that produces genuine gzip files.** Not a gzip-like format, not a toy container — a byte stream that the `gunzip` already installed on your machine reads without complaint, and that round-trips to the original file exactly.
 
@@ -11,6 +16,7 @@
 **This is the smallest project in the folder with the strongest ending.** The whole thing is a weekend, and `information-theory/` currently has nowhere for its nine notes to go.
 
 ## What you need first
+<!-- bite: bb07ad24-7f7f-4053-bee0-a7326a669469 -->
 
 - **Entropy, and what it is a limit on** — this guide is the applied half of that note → [[information-theory/02-entropy-joint-conditional-and-mutual|entropy]]
 - **Source coding, prefix codes and the Kraft inequality** → [[information-theory/03-source-coding-and-compression|source coding and compression]]
@@ -21,6 +27,7 @@
 **Any language works.** C and Rust are the natural fit for the bit twiddling. Python is perfectly good for the whole thing and lets you check yourself against `zlib` in the same process, which is genuinely useful.
 
 ## The build order
+<!-- bite: ff1d3749-345d-42c2-a17b-3ad04cf6c6e6 -->
 
 **1. Measure the entropy first, before writing any compressor.**
 Count symbol frequencies in your test file and compute $H = -\sum p_i \log_2 p_i$ bits per symbol. Multiply by the file length.
@@ -86,6 +93,7 @@ Now the fiddly part, and the only real ratio win left. You transmit your own cod
 Compress the same file three ways — Huffman alone, LZ77 alone, both — and tabulate. **The result is the lesson of the whole guide**, and it is not the one most people expect.
 
 ## The parts that will bite you
+<!-- bite: c00170d7-d7cc-4747-bb06-1a8ad5f18a0c -->
 
 **DEFLATE's bit order is mixed, deliberately.** Values other than Huffman codes are packed **least-significant bit first**; Huffman codes are packed **most-significant bit first**. This is stated in one sentence of RFC 1951 and it is where nearly everyone loses their first evening. Your bit writer needs both modes.
 
@@ -100,6 +108,7 @@ Compress the same file three ways — Huffman alone, LZ77 alone, both — and ta
 **Lazy matching is worth the twenty lines.** Before committing to a match at position `i`, check whether position `i+1` has a longer one; if it does, emit a literal and take the better match. It is a small change with a surprisingly large effect.
 
 ## How to know it works
+<!-- bite: bc011b1b-7412-4b59-8c9c-e24dbcfda577 -->
 
 1. **`gunzip` round-trips it**, byte-identical, for text, source code, a binary and an already-compressed file
 2. **`python3 -c "import zlib, sys; sys.stdout.buffer.write(zlib.decompress(sys.stdin.buffer.read(), 31))"`** as a second independent decoder — two implementations agreeing is much stronger evidence than one
@@ -108,6 +117,7 @@ Compress the same file three ways — Huffman alone, LZ77 alone, both — and ta
 5. **Pathological inputs:** an empty file, one byte, a file of a single repeated byte, and 10 MB from `/dev/urandom`
 
 ## Where to stop
+<!-- bite: 993fc200-ad97-436e-8914-20ae0d6e91d4 -->
 
 **Stop once dynamic blocks work and you have the comparison table.**
 
@@ -116,6 +126,7 @@ Compress the same file three ways — Huffman alone, LZ77 alone, both — and ta
 **You will have learned** why compression has a floor and what sets it, that beating that floor means changing your *model* rather than your *code*, and why a format from 1996 is still what your browser negotiates on every request. **The entropy note stops being a formula and becomes a number you have watched a program fail to beat** — and [[information-theory/index|information theory]] afterwards reads as engineering rather than mathematics.
 
 ## Related
+<!-- bite: d5043539-91d9-4599-bcc5-3ea219075d0c -->
 
 - [[information-theory/03-source-coding-and-compression|Source coding and compression]] — the reference note for this guide
 - [[information-theory/02-entropy-joint-conditional-and-mutual|Entropy]] — the limit you will measure against

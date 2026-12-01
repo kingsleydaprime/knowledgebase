@@ -88,9 +88,9 @@ In an **open curve** (a polyline with $n + 1$ points and $n$ edges, where $P_0$ 
 
 In 1974, George Chaikin introduced corner cutting as a fast way to generate curves using only simple arithmetic (no polynomials, no calculus). It sits naturally before Bézier curves for three reasons:
 
-1. **Same building block, simpler idea:** Both Chaikin and Bézier curves are built from repeated linear interpolation (`lerp`). Chaikin applies `lerp` at fixed ratios ($\frac{1}{4}$ and $\frac{3}{4}$) across the whole polygon at once; Bézier curves ([[computer-graphics/16-curves-1|Curves 1]]) apply `lerp` at a variable $t \in [0, 1]$ to trace one point at a time.
+1. **Same building block, simpler idea:** Both Chaikin and Bézier curves are built from repeated linear interpolation (`lerp`). Chaikin applies `lerp` at fixed ratios ($\frac{1}{4}$ and $\frac{3}{4}$) across the whole polygon at once; Bézier curves ([[computer-graphics/19-curves-1|Curves 1]]) apply `lerp` at a variable $t \in [0, 1]$ to trace one point at a time.
 2. **Introduces the control polygon:** It shows how a rough cage of straight lines can guide a smooth curve that stays inside the polygon's boundary without passing through the original corners.
-3. **Foundation of subdivision and B-splines:** Mathematicians later proved that Chaikin's curve converges to a **quadratic uniform B-spline** ([[computer-graphics/20-curves-5|Curves 5]]), and the same corner-cutting idea scales up to 3D **subdivision surfaces** ([[computer-graphics/29-geometry-and-meshes|Geometry and Meshes]]).
+3. **Foundation of subdivision and B-splines:** Mathematicians later proved that Chaikin's curve converges to a **quadratic uniform B-spline** ([[computer-graphics/23-curves-5|Curves 5]]), and the same corner-cutting idea scales up to 3D **subdivision surfaces** ([[computer-graphics/32-geometry-and-meshes|Geometry and Meshes]]).
 
 ## Common pitfalls
 <!-- bite: 20a3212d-0e75-4b35-9a6a-672407ede70b -->
@@ -169,20 +169,20 @@ Work each one out on paper first, then type your answer.
 <!-- bite: 1159af80-6e84-4dfe-aaa4-7e41189a4383 -->
 
 1. **Supplementary, Chaikin** — run two rounds by hand on the triangle $(0, 0)$, $(8, 0)$, $(4, 8)$, then write a Python function `chaikin(points, rounds)` for closed polygons. **Done when** your program prints the same 6 points after one round as your hand working, and 12 after two.
-2. **The lecturer's version** — check the $\frac{1}{4}$ / $\frac{3}{4}$ rule against your SSG 511 slides ([[computer-graphics/33-ssg-511-question-bank|question bank]]).
+2. **The lecturer's version** — check the $\frac{1}{4}$ / $\frac{3}{4}$ rule against your SSG 511 slides ([[computer-graphics/36-ssg-511-question-bank|question bank]]).
 
 ## Before moving on
 <!-- bite: 893aa978-1db9-40cf-a4ba-a8c23c1bfbdd -->
 
-You can cut corners by hand with Chaikin's algorithm, explain how `lerp` drives it, and distinguish open vs. closed polygons. **Next:** [[computer-graphics/16-curves-1|Curves 1: Bézier Curves from Straight Lines]]. Instead of cutting every edge at fixed $\frac{1}{4}$ and $\frac{3}{4}$ ratios, Bézier curves slide $t$ continuously from $0$ to $1$ to trace a smooth curve directly.
+You can cut corners by hand with Chaikin's algorithm, explain how `lerp` drives it, and distinguish open vs. closed polygons. **Next:** [[computer-graphics/19-curves-1|Curves 1: Bézier Curves from Straight Lines]]. Instead of cutting every edge at fixed $\frac{1}{4}$ and $\frac{3}{4}$ ratios, Bézier curves slide $t$ continuously from $0$ to $1$ to trace a smooth curve directly.
 
 ## Related
 <!-- bite: bbad17ad-0e66-47b1-8703-09cfdf7c104d -->
 
 - [[mathematics/04-linear-algebra/02-vectors/02-vectors-2|maths Vectors 2]] — the line formula (`lerp`) that Chaikin uses on every edge
-- [[computer-graphics/16-curves-1|Curves 1]] — Bézier curves from straight lines
-- [[computer-graphics/20-curves-5|Curves 5]] — B-splines (the curve family Chaikin converges to)
-- [[computer-graphics/29-geometry-and-meshes|Geometry and Meshes]] — 3D subdivision surfaces built on the same corner-cutting idea
+- [[computer-graphics/19-curves-1|Curves 1]] — Bézier curves from straight lines
+- [[computer-graphics/23-curves-5|Curves 5]] — B-splines (the curve family Chaikin converges to)
+- [[computer-graphics/32-geometry-and-meshes|Geometry and Meshes]] — 3D subdivision surfaces built on the same corner-cutting idea
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

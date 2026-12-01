@@ -63,7 +63,7 @@ Godot, Unity and Unreal are each becoming a subject of their own that builds the
 
 These courses go deeper into what games use:
 
-- [[computer-graphics/index|Computer Graphics]]: drawing 3D worlds, including [[computer-graphics/23-the-transform-pipeline|transforms]].
+- [[computer-graphics/index|Computer Graphics]]: drawing 3D worlds, including [[computer-graphics/26-the-transform-pipeline|transforms]].
 - [[gpu-and-parallel-computing/index|GPU and Parallel Computing]]: shaders and graphics cards.
 - [[computer-architecture/index|Computer Architecture]]: why data layout makes games fast.
 - [[networking/index|Networking]]: the internet underneath multiplayer.

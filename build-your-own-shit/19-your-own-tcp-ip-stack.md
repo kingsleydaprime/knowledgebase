@@ -1,14 +1,20 @@
+---
+id: 431582f4-78fa-4ec9-8190-a9f563889e1e
+---
+
 # Build Your Own TCP/IP Stack
 
 > **[Advanced]** · A userspace network stack that real tools talk to. **`ping` answers, `curl` fetches a page, and the server from guide 01 runs on top of your own TCP.**
 
 ## What you're building
+<!-- bite: 1dda96e7-9296-4c32-b40c-58279f1eabf4 -->
 
 **A working TCP/IP stack in userspace**, attached to a virtual network interface, speaking enough Ethernet, ARP, IPv4, ICMP, UDP and TCP that unmodified programs on your machine cannot tell the difference. By the end, `curl http://10.0.0.4:8080/` returns a page that travelled through code you wrote, at every layer below the application.
 
 **And what you're deliberately not:** IPv6, fragmentation and reassembly, selective acknowledgement, path MTU discovery, or performance. **This is the guide that closes the hole under every other network project in this folder.** [[build-your-own-shit/01-http-server|Guide 01]] starts at `accept()` and treats everything below the socket as given. This one builds what it was standing on.
 
 ## What you need first
+<!-- bite: 9b70fc5d-1418-4d3a-864d-6191b9d6ea62 -->
 
 - **The layer model, and what each layer actually adds** → [[networking/01-what-a-network-is|what a network is]]
 - **Ethernet frames and MAC addresses** → [[networking/02-the-link-layer|the link layer]]
@@ -22,6 +28,7 @@
 **You need `CAP_NET_ADMIN`** to create the interface, so this runs under `sudo` or with the capability granted to the binary.
 
 ## The build order
+<!-- bite: 33cb6bbe-f1c2-4203-8494-ba93781179c8 -->
 
 **1. Get a virtual network interface.**
 Open `/dev/net/tun` and `ioctl(TUNSETIFF)` it into existence. **TAP gives you Ethernet frames, TUN gives you bare IP packets.** Start with **TAP** — the extra layer is where ARP lives, and ARP is worth building.
@@ -96,6 +103,7 @@ Wrap the stack in `listen`/`accept`/`read`/`write`/`close` with the signatures y
 *Works when:* **`curl http://10.0.0.4:8080/` prints your page.** Every byte of that transaction below the request line went through code you wrote.
 
 ## Per-language toolkit
+<!-- bite: cf37f37a-896e-4670-bcae-b735b6293c40 -->
 
 | | What the standard library gives you | What you write |
 |---|---|---|
@@ -107,6 +115,7 @@ Wrap the stack in `listen`/`accept`/`read`/`write`/`close` with the signatures y
 **Do not use a raw socket instead of TUN/TAP.** The kernel's stack will see the same packets and answer them first — you will get RSTs from a stack that is not yours, and spend an evening finding out why.
 
 ## The parts that will bite you
+<!-- bite: 26b19576-cd29-411b-947e-d3435fb64c5b -->
 
 **Byte order, everywhere.** Network order is big-endian and your machine almost certainly is not. Every multi-byte field needs `ntohs`/`ntohl` on the way in and `htons`/`htonl` on the way out. **The symptom is a port number of 20480 instead of 80** — that is `htons(80)` read the wrong way round.
 
@@ -121,6 +130,7 @@ Wrap the stack in `listen`/`accept`/`read`/`write`/`close` with the signatures y
 **Zero-window deadlock.** You advertise a window of zero, the sender stops, your buffer drains, and your window update is lost. Without a persist timer, the connection is dead forever. This is a real specified problem with a real specified fix.
 
 ## How to know it works
+<!-- bite: e2a696b0-e564-43ce-a78c-b46f21c32499 -->
 
 1. **`ping` gets replies** — layers 2, 3 and ICMP are correct
 2. **`tcpdump -i tap0 -X` is your debugger**, and Wireshark's *Analyse → Expert Information* tells you exactly which field is malformed. **Use it from step 2, not from step 8**
@@ -130,6 +140,7 @@ Wrap the stack in `listen`/`accept`/`read`/`write`/`close` with the signatures y
 6. **The congestion window plotted over time shows the sawtooth**
 
 ## Where to stop
+<!-- bite: 4766ba6b-a730-4fa0-b9e3-1738c7442667 -->
 
 **Stop when `curl` works under packet loss.** You have then implemented the parts that carry the ideas.
 
@@ -138,6 +149,7 @@ Wrap the stack in `listen`/`accept`/`read`/`write`/`close` with the signatures y
 **You will have learned:** why a connection has states rather than just being open, what an acknowledgement actually acknowledges, why the 40 ms delay exists, what "reliable" costs, and why the socket API looks the way it does. **Afterwards [[networking/index|the whole networking course]] reads as documentation for something you have built**, and [[networking/13-quic-and-modern-transport|QUIC's]] design decisions read as a list of the things that annoyed you.
 
 ## Related
+<!-- bite: 23ee5c26-4a8c-46a5-89f0-129208d188fb -->
 
 - [[networking/index|networking/]] — the reference course for every layer here
 - [[build-your-own-shit/01-http-server|Your Own HTTP Server]] — the layer above, and the final test of this one

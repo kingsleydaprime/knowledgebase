@@ -1,8 +1,13 @@
+---
+id: 1df22c92-35d9-4f43-a391-5b8a9386f024
+---
+
 # Build Your Own Debugger
 
 > **[Advanced]** · `ptrace`, `INT3`, ELF and DWARF. **Set a breakpoint by source line, inspect a variable by name, and print a backtrace — from a program you wrote.**
 
 ## What you're building
+<!-- bite: ce61ef33-9d7d-4126-b7d6-6e8f37694dfc -->
 
 **A source-level debugger for Linux x86-64.** Launch or attach to a process, set breakpoints by function or by `file:line`, step through source, read and write registers and memory, print a backtrace, and inspect local variables by name.
 
@@ -11,6 +16,7 @@
 **This guide sits on top of more of the vault than any other.** Processes and signals from `os/`, the ELF format from `compilers/09`, assembly from `computer-architecture/`, and process memory layout from `cybersecurity/11` — this is the project where all four stop being separate subjects.
 
 ## What you need first
+<!-- bite: 0f5c8aee-01c9-4143-8b84-8e1fc48c2e79 -->
 
 - **Processes, `fork` and `exec`** → [[os/02-processes-and-threads|processes and threads]]
 - **Signals**, because the entire mechanism is a `SIGTRAP` conversation → [[os/10-signals-and-ipc|signals and IPC]]
@@ -23,6 +29,7 @@
 **C or C++ is the natural choice**, with `libelfin` or `libdwarf` for the format parsing. **Rust** has `nix` for ptrace and `gimli` for DWARF, which is an excellent combination. **Python** with `python-ptrace` and `pyelftools` is the fastest way to get to the interesting parts, and this is one of the projects where that is the right call.
 
 ## The build order
+<!-- bite: 22b0926d-a259-4150-96d8-c7a3cc277fd5 -->
 
 **1. Launch a process under your control.**
 `fork`, then in the child call `ptrace(PTRACE_TRACEME, 0, 0, 0)` followed by `execv`. The `exec` raises a `SIGTRAP` that stops the child before its first instruction, and your `waitpid` in the parent catches it.
@@ -79,6 +86,7 @@ Compile the target with `-fno-omit-frame-pointer` first and you can simply walk 
 x86 has four hardware debug registers, `DR0`–`DR3`, that trap on *access* to an address rather than on execution. Four is the hardware limit, which is why every debugger's fifth watchpoint is suddenly catastrophically slow.
 
 ## The parts that will bite you
+<!-- bite: dedb2cab-243b-46c8-8d30-80285e48802e -->
 
 **Optimisation destroys the mapping.** At `-O2` your variable is in a register, or in three registers, or gone. DWARF describes this faithfully and the answer is genuinely "optimised out". **Debug at `-O0` and understand that the gap between source and execution is real**, not a tooling failure.
 
@@ -93,6 +101,7 @@ x86 has four hardware debug registers, `DR0`–`DR3`, that trap on *access* to a
 **The stale-breakpoint bug.** Forget to re-insert `0xCC` after stepping over it and the breakpoint silently fires exactly once. The symptom appears several commands later.
 
 ## How to know it works
+<!-- bite: 07203372-0e5f-432f-b74e-a664274b3b08 -->
 
 1. **`gdb` is the reference implementation and it is already installed.** Run both on the same binary at the same breakpoint and compare registers, source line and backtrace. **Nothing else in this folder gives you an oracle this good**
 2. **`objdump -d` and `readelf --debug-dump=decodedline`** verify your parsing against the canonical tools, section by section
@@ -102,6 +111,7 @@ x86 has four hardware debug registers, `DR0`–`DR3`, that trap on *access* to a
 6. **Attach to an already-running process**, not just one you launched
 
 ## Where to stop
+<!-- bite: be1a56e0-afb6-4616-b246-378ba4ab3b5f -->
 
 **Stop once you can print a local variable by name and a correct backtrace.**
 
@@ -110,6 +120,7 @@ x86 has four hardware debug registers, `DR0`–`DR3`, that trap on *access* to a
 **You will have learned** what a debugger actually is — a process using one system call and a one-byte instruction — and along the way you will have *used* ELF and DWARF rather than read about them. **`-g` stops being a flag you copy and becomes a thing you can open.** It also makes [[cybersecurity/11-binary-exploitation/index|binary exploitation]] read very differently: the tooling those techniques defeat is tooling you have now written.
 
 ## Related
+<!-- bite: 9c220eb6-a0ff-43df-b834-7c834c12b4c5 -->
 
 - [[compilers/09-linking-and-loading|Linking and loading]] — the ELF reference for this guide
 - [[os/10-signals-and-ipc|Signals and IPC]] — the mechanism the whole thing rides on

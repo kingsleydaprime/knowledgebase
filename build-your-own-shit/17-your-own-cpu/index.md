@@ -55,6 +55,13 @@ Write the emulator first. It is one evening, it makes the ISA concrete, and — 
 
 Then build the circuit to see it, then Verilog to describe it properly, then breadboard it if you want to touch it.
 
+**The tracks in that order:**
+
+1. [[build-your-own-shit/17-your-own-cpu/03-python-emulator|03 — Python emulator]]
+2. [[build-your-own-shit/17-your-own-cpu/01-digital-simulator|01 — Digital simulator]]
+3. [[build-your-own-shit/17-your-own-cpu/02-verilog|02 — Verilog]]
+4. [[build-your-own-shit/17-your-own-cpu/04-breadboard|04 — Breadboard]]
+
 ---
 
 ## The PRIME-1 specification

@@ -6,7 +6,7 @@ minutes: 60
 
 # SSG 511 Checkpoint 2: Circles, Clipping, Vectors and Transformations
 
-A 1-hour test on lessons 01 to 14, leaning on the newest ones: circles and polygon filling, clipping, vectors, and 2D transformations. Take it when you've finished lesson 14, before curves.
+A 1-hour test on lessons 01 to 17, leaning on the newest ones: circles and polygon filling, clipping, vectors, and 2D transformations. Take it when you've finished lesson 17, before curves.
 
 **Instructions:** answer **all 20 questions**. The paper is out of 58 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen, a calculator and graph paper ready. The short questions, the pixel grid and the point plot are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -54,7 +54,7 @@ What is the starting decision parameter $p_0$? (1 mark)
 
 $p_0 = 1 - r = 1 - 6 = -5$.
 
-**Revise:** [[computer-graphics/09-circles-and-polygon-filling|Circles and Polygon Filling]].
+**Revise:** [[computer-graphics/09-circle-drawing|Circle Drawing]].
 
 </details>
 
@@ -75,7 +75,7 @@ Draw the first octant of the circle of radius 6 about the origin with the midpoi
 
 Stop at $(4, 4)$, where $x = y$. The octant is $(0,6), (1,6), (2,6), (3,5), (4,4)$.
 
-**Revise:** [[computer-graphics/09-circles-and-polygon-filling|Circles and Polygon Filling]].
+**Revise:** [[computer-graphics/09-circle-drawing|Circle Drawing]].
 
 </details>
 
@@ -90,7 +90,7 @@ A circle is centred at $(10, 10)$. The algorithm has just computed the octant po
 
 **Why (1 mark).** The symmetry (swap $x$ and $y$, change signs) only holds for a circle centred at the origin. So you mirror first, about the origin, and then move every point to the real centre.
 
-**Revise:** [[computer-graphics/09-circles-and-polygon-filling|Circles and Polygon Filling]] (eight-way symmetry).
+**Revise:** [[computer-graphics/09-circle-drawing|Circle Drawing]] (eight-way symmetry).
 
 </details>
 
@@ -103,7 +103,7 @@ Bresenham's circle algorithm is used for a circle of radius 9. What is its start
 
 $d_0 = 3 - 2r = 3 - 18 = -15$.
 
-**Revise:** [[computer-graphics/09-circles-and-polygon-filling|Circles and Polygon Filling]] (Bresenham's circle algorithm).
+**Revise:** [[computer-graphics/09-circle-drawing|Circle Drawing]] (Bresenham's circle algorithm).
 
 </details>
 
@@ -118,7 +118,7 @@ The inverse slope is ___. The edge crosses $y = 2$ at $x =$ ___ and $y = 3$ at $
 
 $dx/dy = (8 - 2)/(4 - 1) = 2$. Starting from $x = 2$ at $y = 1$, each scan line up adds 2: $x = 4$ at $y = 2$ and $x = 6$ at $y = 3$. Adding the inverse slope, instead of solving for the crossing again, is the coherence that makes scan-line filling fast.
 
-**Revise:** [[computer-graphics/09-circles-and-polygon-filling|Circles and Polygon Filling]] (scan-line details).
+**Revise:** [[computer-graphics/10-polygon-filling|Polygon Filling]] (scan-line details).
 
 </details>
 
@@ -136,7 +136,7 @@ A scan line crosses a polygon's edges at $x = 3$, $x = 7$, $x = 11$ and $x = 15$
 
 **3 to 7 and 11 to 15.** Sort the crossings and pair them, 1st with 2nd and 3rd with 4th. You're inside between crossings 1 and 2, outside between 2 and 3, and inside again between 3 and 4.
 
-**Revise:** [[computer-graphics/09-circles-and-polygon-filling|Circles and Polygon Filling]] (scan-line algorithm).
+**Revise:** [[computer-graphics/10-polygon-filling|Polygon Filling]] (scan-line algorithm).
 
 </details>
 
@@ -154,7 +154,7 @@ A shape's outline is drawn in pixels, and two of its sides touch only at one cor
 
 **The 8-connected fill.** It spreads to the four diagonal neighbours as well as the four side neighbours, so it slips through a gap where two pixels meet only at a corner. A 4-connected fill only spreads up, down, left and right, so a diagonal touch stops it.
 
-**Revise:** [[computer-graphics/09-circles-and-polygon-filling|Circles and Polygon Filling]] (4-connected versus 8-connected).
+**Revise:** [[computer-graphics/10-polygon-filling|Polygon Filling]] (4-connected versus 8-connected).
 
 </details>
 
@@ -172,7 +172,7 @@ $(5, 35)$: ___ . $(45, 20)$: ___ . $(20, 5)$: ___ . $(25, 20)$: ___ .
 - $(20, 5)$: below ($5 < 10$) only: **0100**.
 - $(25, 20)$: inside: **0000**.
 
-**Revise:** [[computer-graphics/10-clipping|Clipping]].
+**Revise:** [[computer-graphics/11-clipping-1|Clipping 1]].
 
 </details>
 
@@ -190,7 +190,7 @@ A line's end points have Cohen–Sutherland codes 0101 and 0110. What happens to
 
 **It is rejected straight away.** $0101 \text{ AND } 0110 = 0100$, which isn't zero: both ends are below the window (the Bottom bit), so the line can't cross it.
 
-**Revise:** [[computer-graphics/10-clipping|Clipping]].
+**Revise:** [[computer-graphics/11-clipping-1|Clipping 1]].
 
 </details>
 
@@ -211,7 +211,7 @@ Use Cohen–Sutherland to clip the line from $(2,3)$ to $(12,9)$ against the win
 
 **Result (1 mark).** Both codes are 0000: the visible part runs from **$(4, 4.2)$ to $(10, 7.8)$**. Cut 2 is why a "maybe" isn't a "yes": one cut can leave a point that's still outside.
 
-**Revise:** [[computer-graphics/10-clipping|Clipping]].
+**Revise:** [[computer-graphics/11-clipping-1|Clipping 1]].
 
 </details>
 
@@ -235,7 +235,7 @@ $dx = 10$, $dy = 5$.
 
 $t_E = \max(0, 0.2, -0.2) = 0.2$ and $t_L = \min(1, 0.8, 0.8) = 0.8$. At $t = 0.2$: $(1 + 2,\ 2 + 1) = (3, 3)$. At $t = 0.8$: $(1 + 8,\ 2 + 4) = (9, 6)$, the top-right corner.
 
-**Revise:** [[computer-graphics/10-clipping|Clipping]] (Liang–Barsky).
+**Revise:** [[computer-graphics/12-clipping-2|Clipping 2]] (Liang–Barsky).
 
 </details>
 
@@ -289,7 +289,7 @@ A floor's normal is $N = (0, 1, 0)$, straight up. The light is in the direction 
 
 $L = \frac{(1, 1, 0)}{\sqrt2} \approx (0.707, 0.707, 0)$. $N \cdot L \approx 0.707$: the light comes in at 45°, so the floor gets about 71% of full brightness. Forgetting to normalise would give 1, which is wrong.
 
-**Revise:** [[computer-graphics/13-vectors-in-graphics-3|Vectors in Graphics 3]] (Lambert lighting).
+**Revise:** [[computer-graphics/15-vectors-in-graphics-3|Vectors in Graphics 3]] (Lambert lighting).
 
 </details>
 
@@ -323,7 +323,7 @@ Translate $(1,1)$ to the origin, scale, translate back: each point goes to $(1,1
 - $Q' = (1,1) + 2(3, 0) = (7, 1)$.
 - $R' = (1,1) + 2(0, 2) = (1, 5)$.
 
-**Revise:** [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]].
+**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
 
 </details>
 
@@ -338,7 +338,7 @@ Where does $(5, 7)$ go? Write it as $(x, y)$. (2 marks)
 
 $[5\ 7\ 1]$ times the matrix is $(5 + 3,\ 7 - 2,\ 1)$, so $(8, 5)$. With row vectors a translation sits in the bottom row; this one moves every point 3 right and 2 down.
 
-**Revise:** [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]].
+**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
 
 </details>
 
@@ -358,10 +358,10 @@ $$M = \begin{pmatrix}0&1&0\\-1&0&0\\3&-1&1\end{pmatrix}$$
 
 **The point (1 mark).** $[4\ 1\ 1]M = (0 - 1 + 3,\ 4 + 0 - 1) = (2, 3)$. By hand: $(4,1)$ is 2 to the right of the pivot; a quarter turn anticlockwise puts it 2 above, at $(2, 3)$. The pivot $[2\ 1\ 1]M = (-1 + 3,\ 2 - 1) = (2, 1)$ stays put, so the order is right.
 
-**Revise:** [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]] (rotation about a pivot).
+**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]] (rotation about a pivot).
 
 </details>
 
 ## About this checkpoint
 
-New questions on lessons 01 to 14, two from the line-drawing lessons and the rest from circles, filling, clipping, vectors and transformations, with fresh numbers rather than the lessons' own. Every number is computed and checked by `scripts/diagrams/cg_papers.py` (its `checkpoints()` function).
+New questions on lessons 01 to 17, two from the line-drawing lessons and the rest from circles, filling, clipping, vectors and transformations, with fresh numbers rather than the lessons' own. Every number is computed and checked by `scripts/diagrams/cg_papers.py` (its `checkpoints()` function).

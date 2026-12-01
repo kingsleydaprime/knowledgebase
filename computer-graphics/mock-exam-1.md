@@ -99,7 +99,7 @@ A particle is animated in $\mathbb{R}^3$ so that it starts at $(0,0,0)$ at $t = 
 
 Putting them in: $x(t) = 6t - 2t^3$, $y(t) = 0$, $z(t) = 3t^2 - t^3$, and the velocity is $(6 - 6t^2,\ 0,\ 6t - 3t^2)$. Check: at $t = 0$ it is $(6,0,0)$, at $t = 1$ it is $(0,0,3)$.
 
-**Revise:** [[computer-graphics/18-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]].
+**Revise:** [[computer-graphics/21-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]].
 
 </details>
 
@@ -116,7 +116,7 @@ At $t = \tfrac12$ the cubic weights are $\tfrac18, \tfrac38, \tfrac38, \tfrac18$
 
 $$B\!\left(\tfrac12\right) = \frac{P_0 + 3P_1 + 3P_2 + P_3}{8} = \frac{(0 + 6 + 12 + 4,\ 0,\ 0 + 0 + 3 + 2)}{8} = (2.75,\ 0,\ 0.625).$$
 
-**Revise:** [[computer-graphics/18-curves-3|Curves 3]].
+**Revise:** [[computer-graphics/21-curves-3|Curves 3]].
 
 </details>
 
@@ -142,7 +142,7 @@ $$Q_0 = (0,0,0),\quad Q_1 = (1,0,0),\quad Q_2 = (2,0,0.25),\quad Q_3 = (2.75,0,0
 
 These are $P_0$, $\tfrac12(P_0 + P_1)$, $\tfrac14(P_0 + 2P_1 + P_2)$ and $B(\tfrac12)$. Check: $B_1(1) = B(\tfrac12)$, and $B_1$'s start velocity $3(Q_1 - Q_0) = (3,0,0)$ is half of $B'(0)$, as it should be when time runs at half speed.
 
-**Revise:** [[computer-graphics/19-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]].
+**Revise:** [[computer-graphics/22-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]].
 
 </details>
 
@@ -169,7 +169,7 @@ $A'(0.366, -1.366)$, $B'(-1.366, -0.366)$, $C'(-0.366, 1.366)$, $D'(1.366, 0.366
 - The four corners are at the values above, and the image is still a square of side 2 centred on the origin.
 - The two dividing lines are drawn, still through the centre.
 
-**Revise:** [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]].
+**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
 
 </details>
 
@@ -190,7 +190,7 @@ $A'(-2,-3)$, $B'(0,3)$, $C'(2,3)$, $D'(0,-3)$. The dividing lines go to the segm
 - Corners at $(-2,-3)$, $(0,3)$, $(2,3)$, $(0,-3)$, labelled.
 - The vertical dividing line is now slanted, from $(-1,-3)$ to $(1,3)$; the horizontal one is unchanged.
 
-**Revise:** [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]].
+**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
 
 </details>
 
@@ -212,7 +212,7 @@ If you read the matrices as column vectors instead, (c) is a **translation by 0.
 - The convention is stated, and the division by $w$ is shown.
 - The left edge is 4 units long at $x = -2$, the right edge 1.33 units long at $x = 0.667$.
 
-**Revise:** [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]] (recognising a matrix by its pattern).
+**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]] (recognising a matrix by its pattern).
 
 </details>
 
@@ -240,7 +240,7 @@ About 1 mark a step; a full answer covers most of these.
 
 The jet breaks up because of the Rayleigh–Plateau instability: surface tension amplifies the periodic disturbance until the jet pinches off into droplets.
 
-**Revise:** [[computer-graphics/34-comsol-ink-jet-breakup|COMSOL: Modelling Ink Jet Breakup]].
+**Revise:** [[computer-graphics/37-comsol-ink-jet-breakup|COMSOL: Modelling Ink Jet Breakup]].
 
 </details>
 
@@ -265,7 +265,7 @@ $$M = \begin{pmatrix}1&0&0&1\\0&1&0&4\\0&0&1&-3\\0&0&0&1\end{pmatrix}\begin{pmat
 
 **Check:** $M(0,1,0,1)^T = (-1, 2, -3, 1)^T$, the apex, and $M(0,0,0,1)^T = (1,4,-3,1)^T$, the base centre. A rim point such as $(0.5,0,0)$ goes to a point 1 unit from the base centre. With row vectors the same steps are written left to right, $S\,R_z(135°)^T\,T$, each matrix transposed.
 
-**Revise:** [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]] (the "move this object so its features end up there" method).
+**Revise:** [[computer-graphics/17-2d-and-3d-transformations-2|2D and 3D Transformations 2]] (the "move this object so its features end up there" method).
 
 </details>
 
@@ -283,7 +283,7 @@ Give a detailed description of how Cohen–Sutherland can be used to clip a stra
 3. **Trivial reject (1 mark).** If the AND of the two codes is not 0000, both ends are on the same outside side: discard it.
 4. **Otherwise clip (2 marks).** Take an end point that is outside, pick one of its set bits, and move that point to where the line crosses that edge: for the top edge $y = y_{max}$, $x = x_1 + (y_{max} - y_1)/m$; for the right edge $x = x_{max}$, $y = y_1 + m(x_{max} - x_1)$; similarly for bottom and left. Recompute its code and repeat from step 2 until the line is accepted or rejected.
 
-**Revise:** [[computer-graphics/10-clipping|Clipping]].
+**Revise:** [[computer-graphics/11-clipping-1|Clipping 1]].
 
 </details>
 
@@ -310,7 +310,7 @@ $x_{min} = -3$, $x_{max} = 2$, $y_{min} = 1$, $y_{max} = 6$. Codes are TBRL. Abo
 
 ![The window from (-3,1) to (2,6) with the five lines dashed; the kept parts in green: P3P4 from (-3, 3.67) to (-1.6, 6), all of P5P6, and P7P8 from (0.6, 6) to (2, 3.67); P1P2 and P9P10 are rejected](images/paper-m1-q5-clipping.svg)
 
-**Revise:** [[computer-graphics/10-clipping|Clipping]].
+**Revise:** [[computer-graphics/11-clipping-1|Clipping 1]].
 
 </details>
 
@@ -369,4 +369,4 @@ for px in bresenham(x0, y0, x1, y1):
 
 ## About this paper
 
-This is the real SSG 511 first-semester exam for 2025/2026, in its original order, wording and marks. Question 3 was not in the lecture notes: its answer comes from a published COMSOL inkjet paper, written up in [[computer-graphics/34-comsol-ink-jet-breakup|note 33]]. The square in Question 2 was a figure in the paper; its vertices and dividing lines are written into the question here. Every number in the worked answers, and every answer picture, is computed and checked by `scripts/diagrams/cg_papers.py`.
+This is the real SSG 511 first-semester exam for 2025/2026, in its original order, wording and marks. Question 3 was not in the lecture notes: its answer comes from a published COMSOL inkjet paper, written up in [[computer-graphics/37-comsol-ink-jet-breakup|note 37]]. The square in Question 2 was a figure in the paper; its vertices and dividing lines are written into the question here. Every number in the worked answers, and every answer picture, is computed and checked by `scripts/diagrams/cg_papers.py`.

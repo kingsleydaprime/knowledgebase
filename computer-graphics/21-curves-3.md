@@ -9,7 +9,7 @@ The cubic Bézier is the 4-point curve, and when $t$ is time its derivative is t
 ## Before you start
 <!-- bite: 43d15198-7137-40fd-a004-2f2255904a44 -->
 
-You can write the cubic Bézier formula from Pascal's triangle ([[computer-graphics/17-curves-2|Curves 2]]), and you can differentiate a polynomial like $t^3$.
+You can write the cubic Bézier formula from Pascal's triangle ([[computer-graphics/20-curves-2|Curves 2]]), and you can differentiate a polynomial like $t^3$.
 
 **After this lesson you will be able to:**
 1. Choose between implicit, explicit and parametric forms and say why curves use parametric.
@@ -83,7 +83,7 @@ $$B\!\left(\tfrac12\right) = \frac{P_0 + 3P_1 + 3P_2 + P_3}{8}$$
 ## 5. Worked examples
 <!-- bite: 5d798327-192a-45cd-8237-5cca60f14158 -->
 
-Two worked examples follow. The first turns velocities into control points; the second, slopes. The third worked example, de Casteljau at $t = \tfrac12$, is in [[computer-graphics/19-curves-4|Curves 4]].
+Two worked examples follow. The first turns velocities into control points; the second, slopes. The third worked example, de Casteljau at $t = \tfrac12$, is in [[computer-graphics/22-curves-4|Curves 4]].
 
 ## Worked (a): control points from end conditions
 <!-- bite: d02139e5-4b42-45e8-b69e-6c147105eb53 -->
@@ -117,7 +117,7 @@ Through $(0, 5)$ with slope 2 and $(6, 1)$ with slope 3. With $a = b = 1$: $P_1 
 <!-- bite: 7ebcbea0-a152-42dd-bdb0-a4b5d5291074 -->
 
 1. **Convexity of the basis:** the weights are never negative and sum to 1.
-2. **Convex-hull property:** the curve lies inside the convex hull of its control points. (This is what makes cheap curve clipping possible → [[computer-graphics/10-clipping|note 10]].)
+2. **Convex-hull property:** the curve lies inside the convex hull of its control points. (This is what makes cheap curve clipping possible → [[computer-graphics/12-clipping-2|note 12]].)
 3. **Affine invariance:** transforming the curve equals transforming its control points and redrawing — **which is why you move a Bézier curve by moving four points.**
 4. **Linear precision:** control points on a line give that line.
 5. **Variation diminishing:** no straight line crosses the curve more often than it crosses the control polygon.
@@ -226,9 +226,9 @@ Work each one out on paper first, then type your answer.
 ## Practice: independent tasks
 <!-- bite: 5180350e-0912-4ddb-b608-937dad64262b -->
 
-From SSG 511 — full wording in the [[computer-graphics/33-ssg-511-question-bank|question bank]]:
+From SSG 511 — full wording in the [[computer-graphics/36-ssg-511-question-bank|question bank]]:
 
-1. **Exam Q1(c), first parts** — particle from $(0,0,0)$ to $(4,0,2)$, velocities $(6,0,0)$ and $(0,0,3)$: the equations, $P_1$, $P_2$ and $B(\tfrac12)$. (The first half's control points need [[computer-graphics/19-curves-4|Curves 4]].)
+1. **Exam Q1(c), first parts** — particle from $(0,0,0)$ to $(4,0,2)$, velocities $(6,0,0)$ and $(0,0,3)$: the equations, $P_1$, $P_2$ and $B(\tfrac12)$. (The first half's control points need [[computer-graphics/22-curves-4|Curves 4]].)
 2. **B-8** — the derivative of a Bézier curve, then the particle from $(1,0,1)$ to $(5,2,4)$.
 3. **Supplementary 6** — the curve through $(0,5)$ with slope 2 and $(6,1)$ with slope 3. **State your $a$ and $b$.**
 
@@ -237,15 +237,15 @@ From SSG 511 — full wording in the [[computer-graphics/33-ssg-511-question-ban
 ## Before moving on
 <!-- bite: 12ebb02b-8b66-4e0d-b5a8-f4878aa80641 -->
 
-You can say why curves are parametric, evaluate a cubic and its velocity, turn end velocities into $P_1$ and $P_2$, and handle slopes by stating a choice. **Next:** [[computer-graphics/19-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]]. A screen can only draw pixels and straight lines, so how does a computer actually draw one of these? Part 4 splits the curve in half, again and again, until each piece is straight enough.
+You can say why curves are parametric, evaluate a cubic and its velocity, turn end velocities into $P_1$ and $P_2$, and handle slopes by stating a choice. **Next:** [[computer-graphics/22-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]]. A screen can only draw pixels and straight lines, so how does a computer actually draw one of these? Part 4 splits the curve in half, again and again, until each piece is straight enough.
 
 ## Related
 <!-- bite: 51d4594a-abc2-47b0-84c7-a442eb7e5daf -->
 
-- [[computer-graphics/17-curves-2|Curves 2]] — the formula and Pascal's triangle
-- [[computer-graphics/19-curves-4|Curves 4]] — de Casteljau and splitting
-- [[computer-graphics/30-animation-and-simulation|Animation]] — curves as motion paths
-- [[computer-graphics/35-ssg-511-formula-sheet|Formula sheet]]
+- [[computer-graphics/20-curves-2|Curves 2]] — the formula and Pascal's triangle
+- [[computer-graphics/22-curves-4|Curves 4]] — de Casteljau and splitting
+- [[computer-graphics/33-animation-and-simulation|Animation]] — curves as motion paths
+- [[computer-graphics/38-ssg-511-formula-sheet|Formula sheet]]
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

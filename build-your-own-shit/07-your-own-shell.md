@@ -1,8 +1,13 @@
+---
+id: 9412c8c3-c938-4029-9316-b50e9eadfed8
+---
+
 # Build Your Own Shell
 
 **[Intermediate]** — The best small project on this list. A few hundred lines gets you a working shell, and it teaches the process model better than any amount of reading.
 
 ## What you're building
+<!-- bite: 86058728-c78b-4d64-bdc4-a2bc01854572 -->
 
 An interactive shell: read a line, parse it, run the command, repeat. By the end it will handle redirection, pipelines, background jobs, and the builtins that can't be external programs.
 
@@ -11,6 +16,7 @@ An interactive shell: read a line, parse it, run the command, repeat. By the end
 **Why this one:** it's the smallest build here that produces something you can genuinely use, and it makes `fork`/`exec`, file descriptors, pipes and signals concrete in a way nothing else does. If you've ever wondered why `cd` can't be an external program, you'll know by milestone 6.
 
 ## What you need first
+<!-- bite: 486529af-3671-410e-bda4-49a7bb82d56a -->
 
 | You should know | Where |
 |---|---|
@@ -24,6 +30,7 @@ You **don't** need: parsing theory beyond splitting on whitespace, networking, o
 **This is a Unix project.** The `fork`/`exec` model doesn't exist on Windows — use WSL or a Linux VM.
 
 ## The build order
+<!-- bite: f35b8f65-f147-4ede-979a-7df08dfb0e4e -->
 
 ### 1. The read-eval loop
 
@@ -191,6 +198,7 @@ Job control is genuinely the hardest part of a shell and the least essential. **
 **`&&`, `||`, `;`** — command sequencing based on exit status.
 
 ## Per-language toolkit
+<!-- bite: cb0ba71b-5ff6-4b43-b811-b4c150b2f910 -->
 
 | Milestone | C | C++ | Rust | Go | Python | JS/Node |
 |---|---|---|---|---|---|---|
@@ -213,6 +221,7 @@ Rust's `Command`, Go's `exec.Command`, and Python's `subprocess` all wrap `fork`
 - **Python** with `os.fork`/`os.execvp`/`os.dup2` — the raw calls are all exposed, so you can do it properly with far less ceremony than C. **The best compromise** if C feels like too much
 
 ## The parts that will bite you
+<!-- bite: b1b9ea64-fbd9-4261-a6d6-8712a917c75e -->
 
 **Not closing pipe ends in the parent.** Your pipeline hangs with no error, no output, and no clue. This is the number-one shell bug.
 
@@ -231,6 +240,7 @@ Rust's `Command`, Go's `exec.Command`, and Python's `subprocess` all wrap `fork`
 **Argument arrays must be NULL-terminated** in C. Forgetting is a segfault inside `execvp`.
 
 ## How to know it works
+<!-- bite: f8734a21-6c8c-47ff-8494-0c82a29ca980 -->
 
 ```bash
 $ echo hello                 # basic exec
@@ -261,6 +271,7 @@ A file-descriptor count that grows with each command means you're leaking pipe e
 **Run it as your actual shell for an hour.** Nothing surfaces missing features faster.
 
 ## Where to stop
+<!-- bite: 81b8f04d-9655-4763-ae55-59ae792afb39 -->
 
 **Stop after pipelines (milestone 7), or after background jobs if you want the satisfaction.** You'll have learned:
 
@@ -280,6 +291,7 @@ This pairs naturally with [[build-your-own-shit/01-http-server|the HTTP server]]
 ---
 
 ## Related
+<!-- bite: 0c3ebd99-4a5d-4d76-9446-cf35c96d9d15 -->
 - [[os/02-processes-and-threads|Processes and Threads]] — `fork`/`exec`, the core prerequisite
 - [[os/10-signals-and-ipc|Signals and IPC]] — pipes, `dup2`, signal handling
 - [[devops/01-linux/12-bash-scripting|Bash Scripting]] — the thing you're reimplementing

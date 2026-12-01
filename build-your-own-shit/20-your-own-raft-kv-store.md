@@ -1,8 +1,13 @@
+---
+id: 55bf978a-4fc0-4c74-8e55-449f2f1d47d4
+---
+
 # Build Your Own Raft Key-Value Store
 
 > **[Advanced]** · Leader election, log replication, and a replicated store on top. **Kill the leader mid-write and the data is still there, still consistent, on every surviving node.**
 
 ## What you're building
+<!-- bite: 921b2a22-cf36-4d80-ac7b-61c40c07387b -->
 
 **A consensus algorithm, and a key-value store that uses it.** Three to five processes, each holding a full copy of the data. Clients `put` and `get`; any node can be killed at any moment, the network can be partitioned arbitrarily, and every surviving node still agrees on exactly what happened and in what order.
 
@@ -11,6 +16,7 @@
 This is the guide [[project-ideas|project-ideas.md]] has named as *"the best distributed-systems project there is"* since the file was written. **It is also the only project here where your intuition is actively wrong** and the code is the thing that corrects it.
 
 ## What you need first
+<!-- bite: 31ba6461-220c-4a93-9239-7bc88443df76 -->
 
 - **Why distributed systems are hard** — specifically, that you cannot tell a crashed node from a slow one → [[architecture/04-distributed-systems/01-what-makes-distributed-systems-hard|what makes them hard]]
 - **The impossibility results**, so you know what you are not allowed to achieve → [[architecture/04-distributed-systems/02-theoretical-limits|theoretical limits]]
@@ -22,6 +28,7 @@ This is the guide [[project-ideas|project-ideas.md]] has named as *"the best dis
 **Go is the canonical language** — MIT's 6.824 labs are in Go, the reference implementations are in Go, and goroutines plus channels map onto this problem unusually well. **Rust** works and its type system genuinely helps with the state transitions. **Java** is fine. **Python** is fine if you are honest about the concurrency.
 
 ## The build order
+<!-- bite: 22a9d58c-fc83-4a0c-9dcf-081bc3593581 -->
 
 **1. Nodes that can call each other.**
 Three processes, a config file of peer addresses, and RPC in both directions. **Raft needs exactly two remote calls** — `RequestVote` and `AppendEntries` — plus `InstallSnapshot` later. Everything else is local state.
@@ -73,6 +80,7 @@ This is the milestone that separates a Raft that works from a Raft you can trust
 Adding and removing nodes at runtime (add one at a time and it stays simple). Serving reads from the leader without a round trip, via a lease. Both are real and both are refinements.
 
 ## The parts that will bite you
+<!-- bite: afa4ed54-bb8d-4a9a-a3fc-d8f11b582187 -->
 
 **You skipped a rule in Figure 2.** Almost every Raft bug is this. The rules look redundant — several say "if you see a higher term, become a follower and update your term" in slightly different contexts. **They are not redundant.** When a test fails, re-read Figure 2 line by line against your code before you debug anything else.
 
@@ -87,6 +95,7 @@ Adding and removing nodes at runtime (add one at a time and it stays simple). Se
 **Heisenbugs.** Timing-dependent failures that appear once in fifty runs. Run your tests in a loop, with a `-race` detector where you have one, and keep the seed of any run that fails.
 
 ## How to know it works
+<!-- bite: 19cd38f8-0f9a-4fda-af8e-059ec987d904 -->
 
 1. **The 6.824 (now 6.5840) test suite** is the gold standard and is publicly available. If you write in Go, you can run the real thing against your implementation
 2. **Chaos tests**, run hundreds of times with different seeds — kill, partition, heal, restart
@@ -95,6 +104,7 @@ Adding and removing nodes at runtime (add one at a time and it stays simple). Se
 5. **Availability**: the cluster keeps serving with one node down out of three, and correctly refuses to serve with two down
 
 ## Where to stop
+<!-- bite: 27bfdb7d-d146-43ca-9cfe-ccf130782db2 -->
 
 **Stop when the chaos tests pass consistently and a linearizability checker agrees.**
 
@@ -103,6 +113,7 @@ Adding and removing nodes at runtime (add one at a time and it stays simple). Se
 **You will have learned** the thing that only building it teaches: that **a distributed system is not a program that runs in several places, it is a program where every line might be the last one this node executes.** Terms, majorities and the commit rule stop being mechanisms you memorised and become the only possible answers to questions you have now personally been asked. [[architecture/04-distributed-systems/04-consistency-models|Consistency models]] read completely differently afterwards, and so does every outage postmortem you will ever read.
 
 ## Related
+<!-- bite: 40c1f735-1db0-4755-958f-cc420867c02c -->
 
 - [[architecture/04-distributed-systems/08-raft-in-depth|Raft in depth]] — the reference note for this guide
 - [[architecture/04-distributed-systems/12-the-log-and-state-machines|The log and state machines]] — the idea underneath

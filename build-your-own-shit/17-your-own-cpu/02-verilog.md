@@ -1,3 +1,7 @@
+---
+id: 1ff5cd26-0610-4ed8-83eb-58dc4468624b
+---
+
 # Track 2 — Verilog (Describe the Hardware)
 
 **[Advanced]** — Two or three evenings. Produces **synthesisable HDL** that simulates on your laptop and runs on an FPGA if you have one. The track that teaches how hardware is actually built professionally.
@@ -10,6 +14,7 @@
 > **Treat it as a careful draft to verify, not a known-good answer.** Section 6 gives you the exact commands. If it fails, that is a genuine bug in this page and worth telling me about.
 
 ## Why this track
+<!-- bite: 4dd0b362-05bd-4cf2-8981-086faed42a8c -->
 
 Tracks 1 and 3 build a CPU you can see and a CPU you can run. **Neither is how chips are actually made.**
 
@@ -18,6 +23,7 @@ Real hardware is *described* in a hardware description language and then synthes
 **The mental shift is the lesson.** Verilog looks like a programming language and is not one. `always @(posedge clk)` does not "run"; it *describes a flip-flop*. Every line becomes hardware that exists permanently and operates in parallel. Getting that distinction into your hands is worth the two evenings.
 
 ## The one idea you must internalise first
+<!-- bite: e5e1b868-c421-4b59-ad6b-e2a9074e56fd -->
 
 ```verilog
 assign y = a + b;                  // a WIRE, driven continuously by an ADDER
@@ -35,6 +41,7 @@ always @(posedge clk)              // a FLIP-FLOP
 2. **Never assign the same signal from two `always` blocks.** In software that is a race; in hardware it is two drivers fighting over one wire, which is [[how-computers-work/01-electricity/03-circuit-laws|module 3]]'s short circuit.
 
 ## Milestones
+<!-- bite: 09273845-4466-4448-aca2-9a40de7964df -->
 
 Build in the master guide's order, but with a **testbench at every step** — that is the real Verilog workflow.
 
@@ -80,6 +87,7 @@ Wire it exactly as track 1's block diagram. Because Verilog is text, this is mos
 Load the reference program into `imem`, clock until `halted`, check `R1 == 55`.
 
 ## The implementation
+<!-- bite: b3c36c83-5890-4fdd-af14-c5d0472f42d5 -->
 
 Save as `prime1.v`:
 
@@ -289,6 +297,7 @@ endmodule
 ```
 
 ## 6. Running it — the commands to verify this page
+<!-- bite: da09a4ad-6687-4aa3-9228-861ea6a2688e -->
 
 **Install the toolchain** (all free and open source):
 
@@ -340,6 +349,7 @@ The most likely culprits, in order:
 **Tell me if it fails.** This page's code is unverified, and a failure is a bug in the page rather than in your setup.
 
 ## The parts that will bite you
+<!-- bite: ac70f391-923e-4f2b-80dc-9408e7311228 -->
 
 - **Inferred latches.** Assign defaults first, always.
 - **`reg` does not mean register.** It means "assigned inside a procedural block". A `reg` assigned in `always @(*)` is combinational logic. This naming is a historical wart; SystemVerilog's `logic` fixes it.
@@ -348,6 +358,7 @@ The most likely culprits, in order:
 - **`$signed` is not sticky.** It applies to the expression it wraps, not the whole statement.
 
 ## Where to stop
+<!-- bite: bc899752-f39e-49b2-8a69-013cb4410dd3 -->
 
 **Stop when the testbench prints PASS at 43 cycles**, and you have looked at the waveform once.
 
@@ -356,6 +367,7 @@ The most likely culprits, in order:
 **Not worth it here:** pipelining, caches, or a bus interface. Those turn a weekend project into a term project.
 
 ## Related
+<!-- bite: 7a896d5a-da1b-4389-aaaf-68e2a8d55966 -->
 
 - [[build-your-own-shit/17-your-own-cpu/index|PRIME-1 index and ISA spec]]
 - [[build-your-own-shit/17-your-own-cpu/01-digital-simulator|Track 1]] — the verified `datapath.py` this mirrors

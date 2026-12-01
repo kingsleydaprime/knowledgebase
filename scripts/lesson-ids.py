@@ -45,7 +45,7 @@ import json, pathlib, re, sys, uuid
 
 REGISTRY = pathlib.Path("lesson-ids.json")
 NOT_SUBJECTS = {"learning", "projects", "sources", "tools", "journals", "kanban",
-                "notes", "templates", "labs", "blog-drafts", "build-your-own-shit",
+                "notes", "templates", "labs", "blog-drafts",
                 "quartz", "quartz-plugins"}
 NUMBERED = re.compile(r"^\d{2}-")
 NOT_LESSON = re.compile(r"(question-bank|-qb|solutions|formula-sheet)", re.I)

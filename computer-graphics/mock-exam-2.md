@@ -98,7 +98,7 @@ A particle moves in $\mathbb{R}^2$ along a cubic Bézier curve $B(t)$, $0 \le t 
 
 ![The particle path: control points P0(1,2), P1(4,3), P2(9,4), P3(10,2) with the control polygon dashed; the curve leaves P0 towards P1 and arrives at P3 from P2, passing B(1/2) = (6.25, 3.125)](images/paper-m2-q1c-particle.svg)
 
-**Revise:** [[computer-graphics/18-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]].
+**Revise:** [[computer-graphics/21-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]].
 
 </details>
 
@@ -113,7 +113,7 @@ $B(\tfrac12) = ($ ___ , ___ $)$
 
 $$B\!\left(\tfrac12\right) = \frac{P_0 + 3P_1 + 3P_2 + P_3}{8} = \frac{(1 + 12 + 27 + 10,\ 2 + 9 + 12 + 2)}{8} = \frac{(50, 25)}{8} = (6.25,\ 3.125).$$
 
-**Revise:** [[computer-graphics/18-curves-3|Curves 3]].
+**Revise:** [[computer-graphics/21-curves-3|Curves 3]].
 
 </details>
 
@@ -139,7 +139,7 @@ $$R_0 = (6.25,\ 3.125),\quad R_1 = (8,\ 3.25),\quad R_2 = (9.5,\ 3),\quad R_3 = 
 
 Check: $R_0$ is $B(\tfrac12)$ and $R_3$ is $P_3$, so the piece starts where the first half ended and ends where the whole curve does.
 
-**Revise:** [[computer-graphics/19-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]].
+**Revise:** [[computer-graphics/22-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]].
 
 </details>
 
@@ -163,7 +163,7 @@ $[x\ y\ 1]$ times this gives $(y, x)$: a **reflection in the line $y = x$**. $P'
 - The image corners are $(1,1)$, $(1,4)$, $(3,1)$, labelled $P'$, $Q'$, $R'$.
 - The transformation is named as a reflection in $y = x$, and the original triangle is shown for comparison.
 
-**Revise:** [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]].
+**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
 
 </details>
 
@@ -181,7 +181,7 @@ $[x\ y\ 1]$ times this gives $(x + 0.5y,\ y)$: a **shear in $x$**, by half of $y
 - The base is still horizontal at $y = 1$, now from $x = 1.5$ to 4.5.
 - The top corner is at $(2.5, 3)$, and the transformation is named as an $x$-shear.
 
-**Revise:** [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]].
+**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
 
 </details>
 
@@ -199,7 +199,7 @@ $[x\ y\ 1]$ times this gives $(4 - x,\ y)$: a **reflection in the vertical line 
 - The image corners are $(3,1)$, $(0,1)$, $(3,3)$: the triangle now points left.
 - The mirror line $x = 2$ is named or drawn.
 
-**Revise:** [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]] (recognising a matrix by its pattern).
+**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]] (recognising a matrix by its pattern).
 
 </details>
 
@@ -224,7 +224,7 @@ Describe the chain of transformations that carries a vertex from the model's own
 - $A = (4, -2, 1, 2)$: $x = 4 > w = 2$, so **$A$ is outside** (it would be at $x_{ndc} = 2$, off the right of the screen). It is clipped.
 - $B = (1, -0.5, 1.5, 2)$: every coordinate lies between $-2$ and 2, so **$B$ is inside**. NDC: $(1/2,\ -0.5/2,\ 1.5/2) = (0.5,\ -0.25,\ 0.75)$. Pixel: $x_{px} = \frac{1.5}{2} \times 1920 = 1440$, $y_{px} = \frac{1.25}{2} \times 1080 = 675$, so **pixel (1440, 675)**, right of centre and a little below the middle.
 
-**Revise:** [[computer-graphics/23-the-transform-pipeline|The Transform Pipeline]], [[computer-graphics/22-how-rendering-works|How Rendering Works]].
+**Revise:** [[computer-graphics/26-the-transform-pipeline|The Transform Pipeline]], [[computer-graphics/25-how-rendering-works|How Rendering Works]].
 
 </details>
 
@@ -249,7 +249,7 @@ $$M = \begin{pmatrix}1&0&0&3\\0&1&0&1\\0&0&1&2\\0&0&0&1\end{pmatrix}\begin{pmatr
 
 **Check:** $M(0,0,0,1)^T = (3,1,2,1)^T$ and $M(0,2,0,1)^T = (7,1,2,1)^T$; a rim point $(1,0,0)$ goes to $(3, 0.5, 2)$, 0.5 from the base centre. Scale first, while the cylinder is still on the origin, or the scaling would also move it.
 
-**Revise:** [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]].
+**Revise:** [[computer-graphics/17-2d-and-3d-transformations-2|2D and 3D Transformations 2]].
 
 </details>
 
@@ -269,7 +269,7 @@ Describe the Liang–Barsky line-clipping algorithm, and say why it is usually f
 
 **Why faster:** it computes the two end values of $t$ directly, with no repeated intersect-and-recode loop, and only works out actual intersection points once, at the end.
 
-**Revise:** [[computer-graphics/10-clipping|Clipping]].
+**Revise:** [[computer-graphics/12-clipping-2|Clipping 2]].
 
 </details>
 
@@ -293,7 +293,7 @@ $t_E = \max(0, \tfrac1{12}, \tfrac16) = \tfrac16$ and $t_L = \min(1, \tfrac34, \
 
 ![Liang-Barsky on the line from (-1,7) to (11,1) against the window x 0 to 8, y 2 to 6: it enters at t = 1/6, the point (1, 6) on the top edge, and leaves at t = 3/4, the point (8, 2.5) on the right edge](images/paper-m2-q5-liang-barsky.svg)
 
-**Revise:** [[computer-graphics/10-clipping|Clipping]].
+**Revise:** [[computer-graphics/12-clipping-2|Clipping 2]].
 
 </details>
 
@@ -338,7 +338,7 @@ for px in circle(xc, yc, r):
 2. **$r = 5$ about $(20,15)$:** the same shape moved by $(20,15)$, for example $(20,20)$ and $(23,19)$: this checks the centre is added after the symmetry, not before.
 3. **$r = 1$:** the loop runs once and stops, giving only $(0,1)$ and its mirrors, the four pixels $(1,0)$, $(0,1)$, $(-1,0)$, $(0,-1)$: this checks the edge case of a tiny circle.
 
-**Revise:** [[computer-graphics/09-circles-and-polygon-filling|Circles and Polygon Filling]].
+**Revise:** [[computer-graphics/09-circle-drawing|Circle Drawing]].
 
 </details>
 

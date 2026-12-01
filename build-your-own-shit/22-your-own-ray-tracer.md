@@ -1,8 +1,13 @@
+---
+id: 63336b98-ac76-410a-b23a-b5a88840dfe4
+---
+
 # Build Your Own Ray Tracer
 
 > **[Intermediate]** · Spheres → materials → a camera → meshes → a BVH. **A weekend for the first image, and global illumination shows up without you writing it.**
 
 ## What you're building
+<!-- bite: d217f3af-b7d7-4b8b-ab63-2676f29301bc -->
 
 **A path tracer** — a program that produces a photorealistic image by simulating light itself: firing rays through pixels into a scene, bouncing them off surfaces, and averaging what comes back. Soft shadows, reflections, refraction through glass and colour bleeding between surfaces all emerge from one recursive function.
 
@@ -11,19 +16,21 @@
 **This is the guide with the shortest distance to a result you want to look at.** `computer-graphics/` has eleven written notes and, until now, nothing to build.
 
 ## What you need first
+<!-- bite: 0460edc5-b394-469c-b049-1f1d7cd32a0f -->
 
-- **What rendering is, and the two families of approach** → [[computer-graphics/22-how-rendering-works|how rendering works]]
-- **Ray tracing and path tracing specifically** → [[computer-graphics/28-ray-tracing-and-path-tracing|ray tracing and path tracing]]
+- **What rendering is, and the two families of approach** → [[computer-graphics/25-how-rendering-works|how rendering works]]
+- **Ray tracing and path tracing specifically** → [[computer-graphics/31-ray-tracing-and-path-tracing|ray tracing and path tracing]]
 - **Vectors, dot and cross products** — the dot product is in almost every line of this project → [[mathematics/04-linear-algebra/02-vectors/03-vectors-3|Vectors 3]]
 - **Lines in 3D, and solving a quadratic** → [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes|lines and planes]]
 - **Expectation and sampling**, because a path tracer is a Monte Carlo integrator → [[mathematics/05-probability-statistics/03-probability/01-probability|probability]]
-- Helpful: [[computer-graphics/25-shading-and-lighting|shading and lighting]] for the physical model
+- Helpful: [[computer-graphics/28-shading-and-lighting|shading and lighting]] for the physical model
 
 **C++ and Rust are the usual choices** and the speed matters more here than in most guides — a scene is millions of rays. **Go is comfortable.** **Python is educational but painfully slow** unless you vectorise with NumPy, which changes the shape of the code considerably.
 
 **Peter Shirley's *Ray Tracing in One Weekend* is the reference** — free online, and the title is honest.
 
 ## The build order
+<!-- bite: 2fb17f0a-a14f-4f06-a165-2eb128c6da30 -->
 
 **1. Write an image file.**
 PPM is a three-line ASCII header followed by RGB triples, so you need no library at all:
@@ -80,6 +87,7 @@ Without acceleration, every ray tests every triangle — and a 100,000-triangle 
 Rendering is embarrassingly parallel — one thread per row of pixels, with **its own random number generator**. Then image textures, Perlin noise, and motion blur, which is just randomising the ray's time.
 
 ## The parts that will bite you
+<!-- bite: 52c9f257-177e-42d0-969b-df238e1bfaba -->
 
 **Shadow acne.** Rays bounce off a surface and immediately re-hit the same surface at $t = 10^{-9}$, producing black speckles everywhere. Ignore hits below $t_{\min} = 0.001$. **Every renderer has this constant** and now you know why.
 
@@ -94,6 +102,7 @@ Rendering is embarrassingly parallel — one thread per row of pixels, with **it
 **Noise is the price of the architecture.** Halving the noise takes **four times** the samples — it falls as $1/\sqrt{N}$. This is not a bug to fix; it is the Monte Carlo convergence rate, and every technique in production rendering is an attempt to cheat it.
 
 ## How to know it works
+<!-- bite: 93a54978-a80f-40cc-bd7b-d2200a11325a -->
 
 1. **The furnace test.** Put a purely white diffuse object inside a uniformly white emissive environment. **A correct renderer makes the object invisible** — it reflects exactly as much as it receives. If it appears darker, you are losing energy; brighter, you are creating it. This is the sharpest correctness test in rendering and it takes ten minutes to set up
 2. **A Cornell box** — the standard scene, and reference images are everywhere. Colour bleeding onto the white walls from the red and green ones is the thing to look for
@@ -102,16 +111,18 @@ Rendering is embarrassingly parallel — one thread per row of pixels, with **it
 5. **Compare against the reference book's images** at each chapter's end
 
 ## Where to stop
+<!-- bite: 3cc3fe80-7b77-409e-a234-3ba410df814a -->
 
 **Stop after the BVH and a scene you are happy to look at.**
 
 **Not worth it here:** spectral rendering, subsurface scattering, bidirectional path tracing, Metropolis light transport, or a GPU port. Each is a real technique and each is a separate project — and the GPU port in particular teaches you about GPUs, not about light → [[gpu-and-parallel-computing/index|GPU and parallel computing]].
 
-**You will have learned** why offline rendering and real-time rendering are different disciplines rather than different budgets, why noise is the fundamental currency, and what a rendering equation is an equation *about*. **The [[computer-graphics/24-rasterisation|rasterisation]] note will read completely differently afterwards** — as the other answer to the same question, arrived at from the opposite direction.
+**You will have learned** why offline rendering and real-time rendering are different disciplines rather than different budgets, why noise is the fundamental currency, and what a rendering equation is an equation *about*. **The [[computer-graphics/27-rasterisation|rasterisation]] note will read completely differently afterwards** — as the other answer to the same question, arrived at from the opposite direction.
 
 ## Related
+<!-- bite: 481312a7-421f-4d11-a588-1045bf9a12db -->
 
-- [[computer-graphics/28-ray-tracing-and-path-tracing|Ray tracing and path tracing]] — the reference note for this guide
+- [[computer-graphics/31-ray-tracing-and-path-tracing|Ray tracing and path tracing]] — the reference note for this guide
 - [[computer-graphics/index|computer-graphics/]] — the full course
 - [[build-your-own-shit/12-your-own-physics-engine|Your Own Physics Engine]] — the other half of a renderer's world, and the same vector maths
 - [[game-development/03-graphics-for-games|Graphics for games]] — where the real-time constraint changes every answer

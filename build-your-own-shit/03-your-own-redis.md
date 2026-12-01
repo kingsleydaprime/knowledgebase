@@ -1,8 +1,13 @@
+---
+id: f5258277-9093-45c1-8071-20d4f61d0e60
+---
+
 # Build Your Own Redis
 
 **[Intermediate]** — A natural follow-on from the HTTP server: the same socket handling, a much simpler protocol, and the focus moves to data structures, expiry and durability.
 
 ## What you're building
+<!-- bite: 8403cb44-1158-465c-8e52-bf11a98ae78b -->
 
 A server speaking the Redis protocol, holding data in memory, supporting the core commands, with expiry and persistence. By the end **the real `redis-cli` will connect to it and work** — that's the test that makes this satisfying.
 
@@ -11,6 +16,7 @@ A server speaking the Redis protocol, holding data in memory, supporting the cor
 **Why this one:** it's the clearest possible demonstration that a famous piece of infrastructure is a hash map behind a socket. And unlike the HTTP server, the interesting problems are *after* the protocol — expiry, eviction, and the durability/performance tradeoff.
 
 ## What you need first
+<!-- bite: ff7bea07-e4f8-4c19-8385-7ab636dd1086 -->
 
 | You should know | Where |
 |---|---|
@@ -23,6 +29,7 @@ A server speaking the Redis protocol, holding data in memory, supporting the cor
 **Do the HTTP server first.** It teaches the socket layer with easier debugging (text you can read in a browser), and this guide assumes it.
 
 ## The build order
+<!-- bite: 77c5f929-aecd-46b3-ba89-4b44093af1e7 -->
 
 ### 1. RESP — the protocol
 
@@ -177,6 +184,7 @@ The replica connects to the primary, requests a snapshot, then receives a live c
 **Watch for:** replication is **asynchronous** — the primary doesn't wait for replicas, so a failover can lose the last writes. That's not a bug, it's the CAP tradeoff made concrete. → [[architecture/04-distributed-systems/05-replication|Replication]]
 
 ## Per-language toolkit
+<!-- bite: f2e5da55-4541-4af5-96e4-729ee7658cb5 -->
 
 | Milestone | C | C++ | Rust | Go | Python | JS/Node |
 |---|---|---|---|---|---|---|
@@ -198,6 +206,7 @@ The replica connects to the primary, requests a snapshot, then receives a live c
 **Python** — fastest to working; `dict` is your store and `asyncio` your loop. Excellent for understanding the protocol and expiry without fighting anything.
 
 ## The parts that will bite you
+<!-- bite: 985a744c-4acc-496e-9b0e-b5249c26def9 -->
 
 **Keys and values are binary, not text.** Use byte types throughout.
 
@@ -216,6 +225,7 @@ The replica connects to the primary, requests a snapshot, then receives a live c
 **Integer replies vs bulk strings.** `DEL` returns `:1`; `GET` returns `$3\r\nfoo\r\n`. Sending the wrong reply type confuses clients in ways that look like data corruption.
 
 ## How to know it works
+<!-- bite: 0ec180d6-2c57-4f67-816e-66ae5b24cc93 -->
 
 **The real client is the test:**
 
@@ -243,6 +253,7 @@ Compare behaviour against real Redis for edge cases — `GET` on a missing key, 
 **Fuzz the RESP parser.** It's untrusted input, and malformed length prefixes are the obvious attack.
 
 ## Where to stop
+<!-- bite: 5739d46b-738c-48b6-88cf-0ddc3a5a4061 -->
 
 **Stop after persistence (milestone 7).** You'll have learned:
 
@@ -260,6 +271,7 @@ Compare behaviour against real Redis for edge cases — `GET` on a missing key, 
 ---
 
 ## Related
+<!-- bite: 77f6bb59-d0d1-4f29-9e27-87132b131f49 -->
 - [[build-your-own-shit/01-http-server|Build Your Own HTTP Server]] — do this first
 - [[os/07-filesystems-and-storage|Filesystems and Storage]] — the `fsync` milestone
 - [[os/08-io-models|I/O Models]] — the event loop

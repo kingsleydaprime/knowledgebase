@@ -1,8 +1,13 @@
+---
+id: 24651eaa-e626-46cd-ad03-a05737dc5160
+---
+
 # Track 3 — The Python Emulator (Build This First)
 
 **[Intermediate]** — One evening. Produces the **reference implementation** every other track is tested against, and makes the ISA concrete before you commit a single wire.
 
 ## Why this track goes first
+<!-- bite: 223e6b3e-8af3-402a-b781-5691eec868f8 -->
 
 You could start by wiring gates. You would then spend two days debugging a circuit without knowing whether the *specification* was even coherent.
 
@@ -11,6 +16,7 @@ You could start by wiring gates. You would then spend two days debugging a circu
 **This is the same reason the reference program exists.** Build the oracle, then build the thing.
 
 ## What you're building
+<!-- bite: 1320ded6-9ad5-473a-adb9-6be1408823a1 -->
 
 - A **two-pass assembler**: text in, 16-bit machine words out
 - An **emulator**: fetch, decode, execute, memory, writeback
@@ -18,6 +24,7 @@ You could start by wiring gates. You would then spend two days debugging a circu
 - Enough tests that you trust it as the authority
 
 ## Milestones
+<!-- bite: 1b4661dc-19a9-49bb-a97f-469930d66ea2 -->
 
 Each one runs.
 
@@ -102,6 +109,7 @@ Two passes:
 **R1 = 55.**
 
 ## The complete implementation
+<!-- bite: 06d8044a-4eb9-4015-a762-c721a7636023 -->
 
 Save as `prime1.py` and run `python3 prime1.py`. Standard library only.
 
@@ -388,6 +396,7 @@ prime1: passed
 ```
 
 ## Reading the trace
+<!-- bite: 66fe192d-4afc-495c-af41-c5fd9f4ad346 -->
 
 The execution trace is the most useful thing this track produces. Follow the loop:
 
@@ -403,6 +412,7 @@ The execution trace is the most useful thing this track produces. Follow the loo
 Note also the `C` flag set by `SUB`: it indicates *no borrow* (i.e. $R2 \geq R3$), which is the unsigned "greater or equal" test from [[how-computers-work/05-combinational/03-multipliers-and-comparators|module 22]].
 
 ## The parts that will bite you
+<!-- bite: 746e912a-c947-4f03-bce6-4ee2d1a0ebb4 -->
 
 - **`JMP` to self as the halt idiom.** PRIME-1 has no `HLT` opcode — the spec spends all 16 codes elsewhere. `JMP halt` where `halt` is its own address spins forever; the emulator detects it and stops. **On real hardware it genuinely spins**, which is what a halt loop is.
 - **Flags on non-arithmetic instructions.** Decide whether `AND` sets C and V, and *write it in the spec*. The emulator here clears them. Any track that disagrees will fail differential testing.
@@ -410,6 +420,7 @@ Note also the `C` flag set by `SUB`: it indicates *no borrow* (i.e. $R2 \geq R3$
 - **Branch range.** A 6-bit signed offset reaches $-32$ to $+31$. The assembler asserts this; without the assert you get silent wraparound.
 
 ## Extending it into a debugger
+<!-- bite: 54388a49-a402-43d2-8312-b542db0ecabe -->
 
 Once it runs, ~30 more lines make it genuinely useful:
 
@@ -421,6 +432,7 @@ Once it runs, ~30 more lines make it genuinely useful:
 **The disassembler is the highest-value addition**, because it lets you print memory as instructions and check what your assembler actually produced.
 
 ## How to know it works
+<!-- bite: d6fdfa1e-72d7-4134-8694-292b5a4e5c3c -->
 
 1. **Per-opcode tests** — 16 of them, each asserting result and flags.
 2. **The reference program** — R1 = 55 after 43 cycles.
@@ -430,12 +442,14 @@ Once it runs, ~30 more lines make it genuinely useful:
 **Then keep it.** This file is the oracle for tracks 1, 2 and 4. When your Verilog produces 54 instead of 55, you run both cycle by cycle and diff the register dumps until they diverge — and that cycle is your bug.
 
 ## Where to stop
+<!-- bite: 3cd8d306-9827-4fd0-8bd6-829e02cb698a -->
 
 **Stop when the reference program gives 55 and your tests pass.** Resist adding instructions until another track needs them.
 
 The natural next step is not more features — it is **building the same machine in a different medium** and discovering which parts of your spec were ambiguous.
 
 ## Related
+<!-- bite: 0b36223b-949d-48ff-ab4d-7e694cec47b3 -->
 
 - [[build-your-own-shit/17-your-own-cpu/index|PRIME-1 index and ISA spec]]
 - [[build-your-own-shit/17-your-own-cpu/01-digital-simulator|Track 1 — Digital simulator]] — build it as a circuit

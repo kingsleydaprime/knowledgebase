@@ -82,7 +82,7 @@ Stop at $(8, 8)$ because $x = y$.
 - $y$ drops exactly three times, at $x = 4$, 6 and 7, the steps where $p \ge 0$.
 - The last pixel sits on the line $y = x$.
 
-**Revise:** [[computer-graphics/09-circles-and-polygon-filling|Circles and Polygon Filling]].
+**Revise:** [[computer-graphics/09-circle-drawing|Circle Drawing]].
 
 </details>
 
@@ -102,7 +102,7 @@ A cubic Bézier curve has control points $P_0 = (0,0)$, $P_1 = (1,4)$, $P_2 = (5
 
 **The end velocities (1 mark).** $B'(0) = (3, 12)$ and $3(P_1 - P_0) = 3(1, 4) = (3, 12)$. $B'(1) = (3, -12)$ and $3(P_3 - P_2) = 3(1, -4) = (3, -12)$. Both match.
 
-**Revise:** [[computer-graphics/18-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]].
+**Revise:** [[computer-graphics/21-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]].
 
 </details>
 
@@ -126,7 +126,7 @@ Each new point is $\tfrac34$ of the first neighbour plus $\tfrac14$ of the secon
 
 So $B(\tfrac14) = (1.21875,\ 2.25)$. Check with (c)(i): $x(\tfrac14) = \tfrac34 + \tfrac9{16} - \tfrac6{64} = 1.21875$ and $y(\tfrac14) = 3 - \tfrac34 = 2.25$.
 
-**Revise:** [[computer-graphics/19-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]].
+**Revise:** [[computer-graphics/22-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]].
 
 </details>
 
@@ -151,7 +151,7 @@ For the cubic Bézier curve with control points $P_0 = (0,0)$, $P_1 = (1,4)$, $P
 - It leaves $P_0$ heading towards $P_1$ and arrives at $P_3$ coming from $P_2$.
 - Its top is at $(3, 3)$, below the control polygon's top edge at $y = 4$, and the curve is symmetric about $x = 3$.
 
-**Revise:** [[computer-graphics/18-curves-3|Curves 3]].
+**Revise:** [[computer-graphics/21-curves-3|Curves 3]].
 
 </details>
 
@@ -178,7 +178,7 @@ $$T(-2,-2) = \begin{pmatrix}1&0&0\\0&1&0\\-2&-2&1\end{pmatrix},\ R(90°) = \begi
 
 $$M = \begin{pmatrix}0&1&0\\-2&0&0\\8&0&1\end{pmatrix}$$
 
-**Revise:** [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]] (rotation about a pivot).
+**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]] (rotation about a pivot).
 
 </details>
 
@@ -202,7 +202,7 @@ $[x\ y\ 1]M = (8 - 2y,\ x)$.
 - The image corners are $(4,2)$, $(4,4)$ and $(2,2)$, labelled $A'$, $B'$, $C'$.
 - The side $AB$ (along $x$) has turned to point up, and the side $AC$ (1 unit up) now runs 2 units left, because of the doubling.
 
-**Revise:** [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]].
+**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
 
 </details>
 
@@ -216,7 +216,7 @@ When you rotate a shape about a point $P$ that isn't the origin, why do you tran
 - **Why (1 mark).** The rotation matrix always turns about the origin. Moving $P$ to the origin first, then moving it back, makes the turn happen about $P$ instead.
 - **The check (1 mark).** The pivot must not move under the rotation. Here $A = (2,2)$ is the pivot, so after the rotation it is still $(2,2)$; the scaling then sends it to $(4,2)$, which is what $M$ gives. If the pivot moves during the rotation, the order is wrong.
 
-**Revise:** [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]] (the pivot check).
+**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]] (the pivot check).
 
 </details>
 
@@ -244,7 +244,7 @@ Describe the three terms of the Blinn–Phong lighting model and the halfway vec
 3. $N \cdot H \approx 0.949$, and $0.949^8 \approx 0.656$, so specular $= 0.3 \times 0.656 \approx 0.197$. (1 mark)
 4. $I \approx 0.56 + 0.197 = 0.757$. (1 mark)
 
-**Revise:** [[computer-graphics/25-shading-and-lighting|Shading and Lighting]], [[computer-graphics/13-vectors-in-graphics-3|Vectors in Graphics 3: Lighting, Normals and the Camera]].
+**Revise:** [[computer-graphics/28-shading-and-lighting|Shading and Lighting]], [[computer-graphics/15-vectors-in-graphics-3|Vectors in Graphics 3: Lighting, Normals and the Camera]].
 
 </details>
 
@@ -271,7 +271,7 @@ $$M = \begin{pmatrix}0&-1&0&3\\1&0&0&1\\0&0&1&0\\0&0&0&1\end{pmatrix}$$
 
 **A slanted axis (2 marks).** First translate a point of the axis to the origin, then rotate the axis onto a coordinate axis (for example onto $z$, with one rotation about $x$ and one about $y$), rotate by the angle, then undo the alignment rotations and the translation in reverse order.
 
-**Revise:** [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]] (rotation about an arbitrary axis).
+**Revise:** [[computer-graphics/17-2d-and-3d-transformations-2|2D and 3D Transformations 2]] (rotation about an arbitrary axis).
 
 </details>
 
@@ -289,7 +289,7 @@ Describe the Cohen–Sutherland line-clipping algorithm: the region codes, the t
 3. **Trivial reject (1 mark).** The bitwise AND of the two codes isn't 0000: both ends are beyond the same edge, so the line can't cross the window. Throw it away.
 4. **Otherwise (2 marks).** Pick an end point that is outside, take an edge its code says it is beyond, and replace that end with the line's intersection with the edge. Recompute its code and test again. Repeat until the line is accepted or rejected. A "maybe" isn't a "yes": a line that passes neither test may still miss the window completely.
 
-**Revise:** [[computer-graphics/10-clipping|Clipping]].
+**Revise:** [[computer-graphics/11-clipping-1|Clipping 1]].
 
 </details>
 
@@ -312,7 +312,7 @@ $L_2$ is kept whole, from $(20, 15)$ to $(45, 35)$; $L_3$ isn't drawn.
 
 ![The window from (10,10) to (50,40) and three lines: L1 from (0,20) to (30,50) keeps (10,30) to (20,40); L2 is inside and kept whole; L3 lies right of the window and is rejected](images/paper-m3-q5-clipping.svg)
 
-**Revise:** [[computer-graphics/10-clipping|Clipping]].
+**Revise:** [[computer-graphics/11-clipping-1|Clipping 1]].
 
 </details>
 

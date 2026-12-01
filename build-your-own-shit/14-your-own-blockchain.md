@@ -1,8 +1,13 @@
+---
+id: b686da5f-f016-42d0-ae3f-dcc57c0acaa4
+---
+
 # Build Your Own Blockchain
 
 > **[Intermediate]** · A proof-of-work chain with transactions, wallets and P2P gossip. **A long weekend, ~800 lines, and the moment two of your nodes disagree and then converge is the whole lesson.**
 
 ## What you're building
+<!-- bite: 95962966-0576-47f1-8ef2-f31cc2b9a2c8 -->
 
 **A working cryptocurrency**: blocks chained by hash, proof-of-work mining, a UTXO transaction model, ECDSA-signed transfers, peer-to-peer gossip between multiple nodes, and longest-chain fork resolution.
 
@@ -11,6 +16,7 @@
 **And what you're deliberately not:** competing with Bitcoin, being efficient, handling adversarial peers, or implementing a script language. **The goal is that "consensus" stops being a word and becomes a rule you watched execute.**
 
 ## What you need first
+<!-- bite: ed83e351-1d13-4575-be21-437f9e69c877 -->
 
 - **Hashing and digital signatures** → [[cybersecurity/05-cryptography/03-hashing-and-integrity|hashing]] · [[cybersecurity/05-cryptography/05-digital-signatures-and-pki|signatures]]
 - **The concepts** → [[web3/01-foundations/index|web3/01-foundations]] — notes 02, 04 and 05 in particular
@@ -20,6 +26,7 @@
 **Python or Go are the natural choices.** Python for speed of writing (`hashlib` and `ecdsa` do the crypto); Go if you want the concurrency to be pleasant, since mining and networking must run simultaneously. **Avoid Rust for this one unless you already know it** — you'll fight the borrow checker over shared mutable chain state and learn less about blockchains.
 
 ## The build order
+<!-- bite: c5607feb-ba18-45e7-8bec-95332c746309 -->
 
 **1. A block, and a chain of them.**
 A block is `{index, timestamp, prev_hash, data, nonce}` and its hash is `sha256` of those fields serialised deterministically.
@@ -106,6 +113,7 @@ Replace the block's flat transaction list with a Merkle root, then implement a p
 *Works when:* you can verify membership in a 1000-transaction block with ~10 hashes. **This is what makes light clients possible** → [[web3/01-foundations/03-cryptographic-primitives|Merkle trees]].
 
 ## The parts that will bite you
+<!-- bite: bc087d46-2dfb-4e0f-8dac-d8af4fa5a852 -->
 
 **Non-deterministic serialisation.** The single biggest time sink. If two nodes serialise a block differently — dict ordering, float formatting, whitespace — they compute different hashes for identical data and reject each other's blocks for no visible reason. **Serialise canonically from the start.**
 
@@ -120,6 +128,7 @@ Replace the block's flat transaction list with a Merkle root, then implement a p
 **Timestamps.** Nodes disagree about time. Bound acceptable drift or a peer can manipulate difficulty.
 
 ## How to know it works
+<!-- bite: 69d0f9a4-bb21-4fe3-9fca-8ff9e5f9e5a4 -->
 
 1. **Tamper detection** — modify an old block, validation fails at the next one
 2. **A double-spend is rejected** — the same UTXO in two transactions
@@ -129,6 +138,7 @@ Replace the block's flat transaction list with a Merkle root, then implement a p
 6. **Three nodes, sustained** — run 3 miners for 10 minutes and confirm all three chains are identical at the end
 
 ## Where to stop
+<!-- bite: 7298dfdc-c8ca-4dc1-9a71-4f95ccbb01d5 -->
 
 **Stop after fork resolution and difficulty adjustment work.** Merkle trees if you want the light-client insight.
 
@@ -139,6 +149,7 @@ Replace the block's flat transaction list with a Merkle root, then implement a p
 **And it recontextualises [[git/01-how-git-works|Git]]** — you'll have built the same content-addressed hash chain, and the only thing Git is missing is the consensus rule.
 
 ## Related
+<!-- bite: 670e9687-10e1-4c02-8994-da2106c5551d -->
 - [[web3/01-foundations/index|web3/01-foundations]] — the theory, in full
 - [[web3/05-beyond-ethereum/05-bitcoin-and-utxo|Bitcoin and UTXO]] — what you're building a toy of
 - [[git/01-how-git-works|how Git works]] — the same hash chain, without consensus

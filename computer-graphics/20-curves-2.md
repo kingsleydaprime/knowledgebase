@@ -9,7 +9,7 @@ The Bézier formula gives a curve point in one line, as a weighted mix of the co
 ## Before you start
 <!-- bite: ecabf7d3-59da-44f4-8d60-ce256a50e17c -->
 
-You can find a point on a 3-point Bézier curve with three line steps ([[computer-graphics/16-curves-1|Curves 1]]), and you can multiply out brackets like $(a + b)^2$.
+You can find a point on a 3-point Bézier curve with three line steps ([[computer-graphics/19-curves-1|Curves 1]]), and you can multiply out brackets like $(a + b)^2$.
 
 **After this lesson you will be able to:**
 1. Derive the quadratic Bézier formula from the three line steps, and say why the middle term has a 2.
@@ -218,7 +218,7 @@ In practice, graphics software clamps $t$ to $[0, 1]$ for Béziers. Going beyond
 Running $t$ over only part of 0 to 1 draws only part of the curve, the same as for a line ([[mathematics/04-linear-algebra/02-vectors/02-vectors-2|maths Vectors 2]]):
 
 1. **Drawing a curve as it animates:** the end value of $t$ grows from 0 to 1, so halfway through, $t = 0$ to 0.5 is drawn.
-2. **Splitting:** a Bézier can be cut at $t = 0.5$ into two smaller Béziers, one for 0 to 0.5 and one for 0.5 to 1. Software does this to break curves up for drawing, or to insert a new point ([[computer-graphics/19-curves-4|Curves 4]]).
+2. **Splitting:** a Bézier can be cut at $t = 0.5$ into two smaller Béziers, one for 0 to 0.5 and one for 0.5 to 1. Software does this to break curves up for drawing, or to insert a new point ([[computer-graphics/22-curves-4|Curves 4]]).
 3. **Trimming:** keeping, say, 0.2 to 0.8 leaves gaps near the end points.
 4. **Partial animation:** moving an object only part of the way along a path.
 
@@ -370,13 +370,13 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 231105eb-5043-4d20-a8a6-22b1ef6410d1 -->
 
-You can derive the quadratic formula from the three line steps, explain the 2, read any Bézier's weights from Pascal's triangle, build a cubic in layers, and say what $t$ outside 0 to 1 does. **Next:** [[computer-graphics/18-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]]. If $t$ is time, the curve is a path something moves along, and the exam asks how fast it moves at the ends. Part 3 differentiates the cubic and turns velocities into control points.
+You can derive the quadratic formula from the three line steps, explain the 2, read any Bézier's weights from Pascal's triangle, build a cubic in layers, and say what $t$ outside 0 to 1 does. **Next:** [[computer-graphics/21-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]]. If $t$ is time, the curve is a path something moves along, and the exam asks how fast it moves at the ends. Part 3 differentiates the cubic and turns velocities into control points.
 
 ## Related
 <!-- bite: 20170fe1-b781-4106-a0a4-3105ae27bf70 -->
 
-- [[computer-graphics/16-curves-1|Curves 1]] — the three line steps
-- [[computer-graphics/18-curves-3|Curves 3]] — the cubic, its velocity and end conditions
+- [[computer-graphics/19-curves-1|Curves 1]] — the three line steps
+- [[computer-graphics/21-curves-3|Curves 3]] — the cubic, its velocity and end conditions
 - [[mathematics/07-applied-and-computational/01-numerical-methods/06-interpolation-and-approximation|Interpolation and splines]]
 - [[computer-graphics/index|Computer graphics map]]
 

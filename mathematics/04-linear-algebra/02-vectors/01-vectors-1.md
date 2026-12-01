@@ -175,7 +175,7 @@ Now you can see why so much is stored as vectors:
 3. **Movements**: how far something moves, and its velocity.
 4. **Lists of measurements**: a colour as (red, green, blue), a house as (rooms, size, age). The same maths works on them, even though they aren't arrows in space. Part 4 is about exactly this.
 
-Each subject that uses vectors adds its own twist. Computer graphics, for example, keeps points and directions apart with a fourth number: see [[computer-graphics/11-vectors-in-graphics-1|Vectors in Graphics 1]].
+Each subject that uses vectors adds its own twist. Computer graphics, for example, keeps points and directions apart with a fourth number: see [[computer-graphics/13-vectors-in-graphics-1|Vectors in Graphics 1]].
 
 ## Common pitfalls
 <!-- bite: 120e5b26-66b5-46a1-85b9-328bce81cb21 -->
@@ -323,7 +323,7 @@ You can tell a point from a vector, find the vector from A to B as head minus ta
 
 - [[mathematics/04-linear-algebra/02-vectors/02-vectors-2|Vectors 2]]: the line between two points
 - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|Matrices and determinants]]: what moves vectors around
-- [[computer-graphics/11-vectors-in-graphics-1|Vectors in Graphics 1]]: points, directions and $w$
+- [[computer-graphics/13-vectors-in-graphics-1|Vectors in Graphics 1]]: points, directions and $w$
 - [[mathematics/04-linear-algebra/index|Linear algebra map]]
 
 ## About this lesson

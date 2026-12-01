@@ -1,8 +1,13 @@
+---
+id: ff83737a-cab8-4e68-a3e1-6b156eb4c543
+---
+
 # Build Your Own Token and Wallet
 
 > **[Intermediate]** · An ERC-20, an NFT and an HD wallet, from scratch, deployed to a public testnet. **One evening for the contracts, one for the wallet — and at the end there is a token on a real chain that anyone in the world can hold.**
 
 ## What you're building
+<!-- bite: 33cc2d48-241c-4cc9-b238-24928b2531cc -->
 
 **Three things, deployed and usable:**
 
@@ -15,6 +20,7 @@
 **This is the most applied of the three web3 guides and the best one to start with.** It produces something you can show someone.
 
 ## What you need first
+<!-- bite: 2cfad9a4-5e72-4d2c-86f0-fe59447829ce -->
 
 - **Solidity basics** → [[web3/03-smart-contracts-with-solidity/02-solidity-fundamentals|Solidity fundamentals]]
 - **What a token actually is** → [[web3/01-foundations/07-tokens-coins-and-nfts|tokens, coins and NFTs]]
@@ -26,6 +32,7 @@
 **Testnet ETH is free** — Sepolia or Base Sepolia, from a faucet. **This costs nothing.**
 
 ## Part 1 — the token
+<!-- bite: a130f7eb-9cdd-4746-806f-523049cce077 -->
 
 **1. The mapping, and transfer.**
 Write the whole thing yourself:
@@ -98,6 +105,7 @@ Read `OpenZeppelin/contracts/token/ERC20/ERC20.sol` and diff it against yours me
 **Then use OpenZeppelin from now on.** Having written it yourself is exactly what earns you the right to stop.
 
 ## Part 2 — the wallet
+<!-- bite: 627cc8e9-35d9-415f-a345-7f00af7de7ec -->
 
 **6. Seed phrase to master key (BIP-39).**
 
@@ -142,6 +150,7 @@ requests.post(RPC, json={"jsonrpc":"2.0","method":"eth_sendRawTransaction",
 **Include the `chainId`.** Without EIP-155's chain ID in the signed payload, the transaction is replayable on any other chain.
 
 ## Part 3 — the NFT
+<!-- bite: 3e1184d2-15a3-4b8b-8cb3-a68f9fde218b -->
 
 **11. ERC-721 with on-chain SVG.**
 
@@ -166,6 +175,7 @@ function tokenURI(uint256 id) public pure returns (string memory) {
 `_safeMint` calls `onERC721Received` on the recipient — **handing control to the minter mid-transaction.** Add a per-wallet limit, then write a test contract that re-enters to bypass it. **Watch it work.** Then apply Checks-Effects-Interactions and watch it stop → [[web3/04-smart-contract-security/02-reentrancy|reentrancy]].
 
 ## The parts that will bite you
+<!-- bite: 25fa884d-767c-44b3-a668-b91126ecacbd -->
 
 **Decimals.** `1 token` is `1e18`, and every UI number needs converting at exactly one boundary. Convert twice and you're off by 10¹⁸ → [[web3/04-smart-contract-security/04-arithmetic-and-rounding|arithmetic]].
 
@@ -180,6 +190,7 @@ function tokenURI(uint256 id) public pure returns (string memory) {
 **Missing zero-address checks.** Transfers to `address(0)` burn tokens permanently. OpenZeppelin reverts; your version probably won't.
 
 ## How to know it works
+<!-- bite: 152946bd-949e-44d9-92bf-4294ee25a03d -->
 
 1. **The token appears in MetaMask** and transfers between two accounts you control
 2. **The invariant holds** under Foundry's fuzzer
@@ -190,6 +201,7 @@ function tokenURI(uint256 id) public pure returns (string memory) {
 7. **The contract is verified on the explorer** and someone else can interact with it
 
 ## Where to stop
+<!-- bite: 6c7f3541-e994-4149-9e6a-c42eb8d781af -->
 
 **Stop after the NFT renders and the hand-signed transaction confirms.**
 
@@ -202,6 +214,7 @@ function tokenURI(uint256 id) public pure returns (string memory) {
 **And you'll read token contracts differently.** A `mint` function, a blacklist or an upgrade key will jump out of a contract, because you know exactly what the honest version looks like → [[web3/08-the-honest-assessment/02-scams-rugs-and-the-fraud-surface|reading a token before touching it]].
 
 ## Related
+<!-- bite: a45cdeb8-9c55-49e8-b9ea-34167400d5a6 -->
 - [[web3/03-smart-contracts-with-solidity/07-token-standards|token standards]] — what you just implemented, properly
 - [[web3/01-foundations/07-tokens-coins-and-nfts|tokens, coins and NFTs]] — the theory
 - [[web3/frameworks/solidity/index|the Solidity toolchain]] — Foundry, in detail

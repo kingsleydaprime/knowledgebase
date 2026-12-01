@@ -1,8 +1,13 @@
+---
+id: b265691a-e993-4368-a0f8-0c5f36eb3a34
+---
+
 # Build Your Own Database
 
 **[Advanced]** — The one that makes you stop fearing databases. Pages, a B-tree, a SQL subset, and a write-ahead log — after which "how does Postgres do it" has an answer rather than a shrug.
 
 ## What you're building
+<!-- bite: 3de68dd7-b636-4310-8a9f-b516db60d980 -->
 
 A single-file, embedded, SQLite-shaped database: a pager over a file, a B-tree index, a subset of SQL, and crash-safe transactions via a WAL.
 
@@ -13,6 +18,7 @@ By the end, **killing the process mid-write and reopening leaves your data intac
 **Why this one:** it's the build where the abstraction gap is widest. Everyone uses a database; almost nobody knows that "durable" means a specific `fsync` at a specific moment.
 
 ## What you need first
+<!-- bite: 530c60e6-c4ad-4f2e-bc2d-df8a779ebe1f -->
 
 | You should know | Where |
 |---|---|
@@ -25,6 +31,7 @@ By the end, **killing the process mid-write and reopening leaves your data intac
 **Do [[build-your-own-shit/04-your-own-language|the language guide]] first if you can** — the SQL parser is the same recursive-descent machinery, and you'll move much faster having done it once.
 
 ## The build order
+<!-- bite: b740bb57-9a09-42ef-a233-1dcfb455ca5b -->
 
 ### 1. The pager
 
@@ -174,6 +181,7 @@ This milestone is where the [[os/07-filesystems-and-storage|filesystems note]] s
 **A query planner** — estimate costs and choose between scan strategies. A genuinely deep topic.
 
 ## The other design: LSM trees
+<!-- bite: 2fd061e1-5c6e-4e20-be40-a183f2962120 -->
 
 Worth knowing that B-trees aren't the only answer.
 
@@ -190,6 +198,7 @@ An LSM is arguably **easier to build**: writes go to an in-memory sorted map plu
 **If the B-tree's split/merge code is defeating you, an LSM is a legitimate and equally instructive alternative** — and it's what most new storage engines choose. → [[architecture/02-building-blocks/03-databases-at-scale|databases at scale]]
 
 ## Per-language toolkit
+<!-- bite: ddd3b4ef-6a2d-4137-b41f-cdd4c120b8f2 -->
 
 | Milestone | C | C++ | Rust | Go | Python | JS/Node |
 |---|---|---|---|---|---|---|
@@ -213,6 +222,7 @@ An LSM is arguably **easier to build**: writes go to an in-memory sorted map plu
 **Python** — fastest to a working prototype; use `struct` and `os.pread`/`os.pwrite`. Slow, and the concepts land identically.
 
 ## The parts that will bite you
+<!-- bite: 5ba6b7c9-a308-4857-81f2-055d3e6eae63 -->
 
 **`write()` is not `fsync()`.** The single most important thing in this guide.
 
@@ -231,6 +241,7 @@ An LSM is arguably **easier to build**: writes go to an in-memory sorted map plu
 **Endianness**, if the file should be portable.
 
 ## How to know it works
+<!-- bite: d4a647f3-91bc-4bc4-aa27-e8bd57287a97 -->
 
 **Crash testing is the real test:**
 
@@ -255,6 +266,7 @@ diff expected.txt actual.txt
 **Property-based testing** fits this unusually well: insert N random keys, assert that a scan returns exactly those keys in sorted order.
 
 ## Where to stop
+<!-- bite: 9e565c9c-07a9-4c7e-a595-379f213e0c77 -->
 
 **Stop after the WAL.** You'll have learned:
 
@@ -272,6 +284,7 @@ diff expected.txt actual.txt
 ---
 
 ## Related
+<!-- bite: 8566fe2d-83d1-4576-b031-b9eab026bf41 -->
 - [[databases/index|Databases]] — the internals course: pages, B-trees, LSM, WAL, MVCC. **Read notes 03–05 and 10 before milestone 3**
 - [[os/07-filesystems-and-storage|Filesystems and Storage]] — `fsync`, the page cache, journaling
 - [[dsa/02-data-structures/06-trees/01-trees|Trees]] — the B-tree's ancestry

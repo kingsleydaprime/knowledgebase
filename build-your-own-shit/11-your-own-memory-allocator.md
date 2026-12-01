@@ -1,14 +1,20 @@
+---
+id: 830bda39-16fe-44ee-a52a-6377edb693ae
+---
+
 # Build Your Own Memory Allocator
 
 > **[Intermediate]** · Implement `malloc` and `free`. **A weekend, ~300 lines, and one of the best effort-to-insight ratios here.**
 
 ## What you're building
+<!-- bite: d071c32f-6967-417c-b266-9739270edfd5 -->
 
 **A drop-in replacement for `malloc`, `free`, `calloc` and `realloc`** that real programs link against and run on.
 
 **And what you're deliberately not:** competing with glibc, being thread-safe from day one, or being fast. **The goal is that "the heap" stops being a word and becomes a data structure you've walked.**
 
 ## What you need first
+<!-- bite: 35f686fd-63fe-43b1-a7f2-9f6695d8d137 -->
 
 - **C, and pointers you're comfortable with** → [[languages/04-c/index|C]]
 - **What the stack and heap actually are** → [[os/05-memory-allocation|memory allocation]]
@@ -18,6 +24,7 @@
 **C is the natural language** — you need raw pointers and pointer arithmetic. Rust with `unsafe` works and fights you productively.
 
 ## The build order
+<!-- bite: b44a827a-c26d-48d0-ad4d-5b32f61e379a -->
 
 **1. Get memory from the kernel.**
 `sbrk(n)` moves the program break and returns the old value; `mmap` is the modern way. Just take a big chunk and hand out pieces.
@@ -71,6 +78,7 @@ LD_PRELOAD=./myalloc.so ls
 Segregate free lists by size to avoid walking a long list for a small request. That's the step toward how real allocators work.
 
 ## The parts that will bite you
+<!-- bite: cc865949-46b4-4226-8ae8-6b9308c2dc9f -->
 
 **Off-by-one on header size.** Every allocation must reserve `sizeof(header)` extra. Get it wrong and you overwrite metadata — producing corruption that surfaces *much* later, somewhere unrelated.
 
@@ -83,6 +91,7 @@ Segregate free lists by size to avoid walking a long list for a small request. T
 **Fragmentation is the whole problem.** Without coalescing you'll have plenty of free memory and no block large enough — and watching that happen is the lesson.
 
 ## How to know it works
+<!-- bite: be5a5f84-f5ae-4be7-b5dd-23beb9adc793 -->
 
 1. **Alloc/free/alloc reuses the address**
 2. **Coalescing test:** three adjacent frees allow one large allocation
@@ -92,6 +101,7 @@ Segregate free lists by size to avoid walking a long list for a small request. T
 6. **Measure fragmentation** — total requested vs total taken from the kernel
 
 ## Where to stop
+<!-- bite: 6305040b-2ea8-4d70-965c-a8245c5ea0ca -->
 
 **Stop after `LD_PRELOAD` works and you've measured fragmentation.** Thread safety, per-thread arenas, and the security hardening real allocators do are each large projects that teach much less per hour.
 
@@ -100,6 +110,7 @@ Segregate free lists by size to avoid walking a long list for a small request. T
 **And it makes [[languages/03-rust/index|Rust's]] ownership model land differently**: you'll have written the bugs it exists to prevent.
 
 ## Related
+<!-- bite: ea8cc9ea-b24b-4d54-8750-cfe51128d48e -->
 - [[os/05-memory-allocation|memory allocation]] — the theory
 - [[languages/04-c/index|C]] — the language, and undefined behaviour
 - [[build-your-own-shit/05-your-own-os|your own OS]] — where you'd write the layer below this

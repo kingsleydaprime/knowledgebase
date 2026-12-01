@@ -23,8 +23,8 @@ By the end you will be able to:
 
 **Before you start:** programming, and ideally some [[backend/index|backend]] and [[cybersecurity/05-cryptography/index|cryptography]].
 
-1. **Start with [[web3/01-foundations/index|Foundations]]:** how blockchains reach agreement, the cryptography they use, blocks, and what a token really is (a row in a table).
-2. **Then read [[web3/08-the-honest-assessment/01-what-blockchains-are-actually-good-for|What Blockchains Are Actually Good For]]** before going further. Its four-question test rules out most blockchain ideas in seconds, and keeps the rest of the course in proportion.
+1. [[web3/01-foundations/index|Foundations]], **start here:** how blockchains reach agreement, the cryptography they use, blocks, and what a token really is (a row in a table).
+2. [[web3/08-the-honest-assessment/01-what-blockchains-are-actually-good-for|What Blockchains Are Actually Good For]], **read this next,** before going further. Its four-question test rules out most blockchain ideas in seconds, and keeps the rest of the course in proportion.
 3. **Then the rest, in order:**
    - [[web3/02-ethereum-and-the-evm/index|Ethereum and the EVM]]: how Ethereum runs programs, fees, and how a contract's data is stored.
    - [[web3/03-smart-contracts-with-solidity/index|Smart Contracts with Solidity]]: writing contracts: the language, tokens, upgrading contracts, saving fees, and testing.

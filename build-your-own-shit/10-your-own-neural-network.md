@@ -1,8 +1,13 @@
+---
+id: 5fe3ab1f-d4b8-48cc-a2e9-333b7944087b
+---
+
 # Build Your Own Neural Network
 
 > **[Intermediate]** · Backpropagation from scratch, no framework. **The vault's largest domain had no build guide — this is it.**
 
 ## What you're building
+<!-- bite: 35d7003c-a1e4-4ff3-8427-6a17e0402043 -->
 
 **A working neural network in raw arrays, trained by gradient descent you wrote**, classifying MNIST digits to >95% accuracy.
 
@@ -11,6 +16,7 @@
 **Why this one matters here:** [[machine-learning/index|machine-learning/]] is ~98 notes — the largest domain in this vault — and every one of them assumes autodiff works. **This is the guide that converts that reading into having built it.**
 
 ## What you need first
+<!-- bite: eb44f2f3-b8eb-4da4-a980-4e7ec042e76d -->
 
 - **Arrays and loops** → [[programming-fundamentals/index|programming fundamentals]]
 - **The chain rule.** Genuinely all the calculus required
@@ -21,6 +27,7 @@
 **Python + NumPy is the natural choice** (NumPy for the matrix multiply, nothing else). Any language with arrays works — the pure-Python version is instructive and slow.
 
 ## The build order
+<!-- bite: 0d328e66-04a7-430b-b56e-3a8bf0607fa1 -->
 
 **1. Forward pass, one neuron.**
 Inputs, weights, bias, weighted sum, activation. Hand-compute the output for a 2-input neuron and check your code matches.
@@ -59,6 +66,7 @@ Rewrite so gradients are computed by a `Value`/`Tensor` class recording operatio
 *Works when:* you can add a new operation and get its gradient without touching the training loop. **This is the step where PyTorch stops being mysterious.**
 
 ## Gradient checking — the technique that saves the project
+<!-- bite: 832dc97b-f3f1-451b-af82-6239b9fe0025 -->
 
 **Your analytic gradient will be wrong, and the symptom is a network that trains badly rather than an error.** So verify it numerically:
 
@@ -71,6 +79,7 @@ Compare against your backprop gradient; relative error should be < 10⁻⁷.
 **Check a few parameters, not all of them** — it's O(n) forward passes per parameter.
 
 ## The parts that will bite you
+<!-- bite: 2fadc33d-8ee5-432f-9602-e5b636b77139 -->
 
 **Shape errors, constantly.** Print `.shape` at every step. Decide early whether a batch is rows or columns and never waver.
 
@@ -87,6 +96,7 @@ Compare against your backprop gradient; relative error should be < 10⁻⁷.
 **Sigmoid saturation.** Large inputs give gradients near zero and learning stalls — the vanishing gradient problem, and the reason ReLU won.
 
 ## How to know it works
+<!-- bite: d3022dcf-0d0f-402a-856a-b954216e4be1 -->
 
 1. **Untrained loss ≈ ln(number of classes)**
 2. **Gradient check passes**
@@ -96,6 +106,7 @@ Compare against your backprop gradient; relative error should be < 10⁻⁷.
 6. **Compare against PyTorch** — same architecture, same data. You should land within a couple of percent
 
 ## Where to stop
+<!-- bite: 5cd5e3a2-e63e-4b2c-8db7-3d9ece58c8c0 -->
 
 **Stop at MNIST.** The next steps — convolutions, GPUs, batch norm, transformers — teach far less per hour, because the *core* insight is already yours.
 
@@ -104,6 +115,7 @@ Compare against your backprop gradient; relative error should be < 10⁻⁷.
 **The natural follow-on** is Karpathy's *Zero to Hero* series (micrograd → makemore → GPT), which starts roughly where step 9 ends.
 
 ## Related
+<!-- bite: 08e135f0-6abe-4106-840f-45953d1e0b12 -->
 - [[machine-learning/index|AI & ML]] — the 98 notes this makes concrete
 - [[information-theory/04-cross-entropy-and-kl-divergence|cross-entropy]] — why that loss
 - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-optimisation|numerical optimisation]] — gradient descent properly

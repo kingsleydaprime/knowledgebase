@@ -355,9 +355,9 @@ By area: backend 260 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | other | [[computer-graphics/03-line-drawing-and-antialiasing-1\|computer-graphics/03-line-drawing-and-antialiasing-1]] | Python | — |
 | other | [[computer-graphics/06-line-drawing-and-antialiasing-4\|computer-graphics/06-line-drawing-and-antialiasing-4]] | Python | — |
 | other | [[computer-graphics/07-line-drawing-and-antialiasing-5\|computer-graphics/07-line-drawing-and-antialiasing-5]] | Python | — |
-| other | [[computer-graphics/09-circles-and-polygon-filling\|computer-graphics/09-circles-and-polygon-filling]] | Python | — |
-| other | [[computer-graphics/10-clipping\|computer-graphics/10-clipping]] | Python | — |
-| other | [[computer-graphics/19-curves-4\|computer-graphics/19-curves-4]] | Python | — |
+| other | [[computer-graphics/09-circle-drawing\|computer-graphics/09-circle-drawing]] | Python | — |
+| other | [[computer-graphics/12-clipping-2\|computer-graphics/12-clipping-2]] | Python | — |
+| other | [[computer-graphics/22-curves-4\|computer-graphics/22-curves-4]] | Python | — |
 | other | [[computer-graphics/mock-exam-1\|computer-graphics/mock-exam-1]] | Python | — |
 | other | [[computer-graphics/mock-exam-2\|computer-graphics/mock-exam-2]] | Python | — |
 | other | [[computer-graphics/mock-exam-3\|computer-graphics/mock-exam-3]] | Python | — |

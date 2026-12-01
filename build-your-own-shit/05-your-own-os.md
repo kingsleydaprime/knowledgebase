@@ -1,8 +1,13 @@
+---
+id: 837fd4fb-749d-4e24-9be4-9d1e3ef87b74
+---
+
 # Build Your Own OS
 
 **[Advanced]** — The longest and hardest thing on this list. Weeks, not a weekend. Also the only one where you write code that runs with nothing underneath it.
 
 ## What you're building
+<!-- bite: d208a55f-db22-4a02-9b55-9070903194d3 -->
 
 A 64-bit kernel that boots on real hardware (or QEMU), prints to the screen, handles interrupts, manages physical and virtual memory, runs multiple processes with preemptive scheduling, and exposes a handful of syscalls.
 
@@ -15,6 +20,7 @@ By the end **it boots from a USB stick on a real machine.** That's the hook, and
 > **Be honest about scope.** This is where people start and stop. **Get to milestone 3 (interrupts) and you've already learned more than most working engineers know about the boot path.** Everything past milestone 6 is a months-long commitment.
 
 ## What you need first
+<!-- bite: 90f68385-529d-4740-98ab-08962ba16f0b -->
 
 | You should know | Where |
 |---|---|
@@ -28,6 +34,7 @@ By the end **it boots from a USB stick on a real machine.** That's the hook, and
 **You'll also need the [OSDev Wiki](https://wiki.osdev.org)**, which is the canonical reference and effectively the specification for this project. [Philipp Oppermann's *Writing an OS in Rust*](https://os.phil-opp.com) is the best modern tutorial in any language.
 
 ## Setup before milestone 1
+<!-- bite: f87e2dd4-ef00-4662-9b8c-03c4fd4a5665 -->
 
 **A cross-compiler.** Your system compiler targets your OS — it assumes libc, a dynamic loader, and a stack that exists. You need a **freestanding** toolchain:
 
@@ -48,6 +55,7 @@ qemu-system-x86_64 -cdrom myos.iso -serial stdio -d int,cpu_reset -no-reboot
 `-no-reboot` and `-d int` are the difference between "it reboots instantly and you learn nothing" and "you see the exception that killed it".
 
 ## The build order
+<!-- bite: 3ccce851-7115-4cb1-9915-699a34da7700 -->
 
 ### 1. Boot and print something
 
@@ -164,6 +172,7 @@ A real driver (FAT32 is the friendliest) plus a VFS layer is a whole project aft
 **Test:** load and execute a program from the initrd.
 
 ## Per-language toolkit
+<!-- bite: 75ba6f23-8386-4fc0-8b24-35a88c8abc1d -->
 
 Fewer options here than anywhere else — you need no runtime, no GC, and direct hardware access.
 
@@ -197,6 +206,7 @@ gdb kernel.elf -ex 'target remote :1234'
 You can breakpoint, single-step, and inspect registers in your own kernel. Without it you're debugging by printing.
 
 ## The parts that will bite you
+<!-- bite: 1e8ee6d7-049a-481d-9c3b-94554b245d57 -->
 
 **The triple fault.** A fault while handling a fault while handling a fault → instant reboot, no message. `-d int -no-reboot` in QEMU is the only way to see the cause.
 
@@ -217,6 +227,7 @@ You can breakpoint, single-step, and inspect registers in your own kernel. Witho
 **Debugging without tools.** There is no `printf` until you write one, no debugger until you set up GDB, no sanitizers at all. Set up serial output and QEMU+GDB before milestone 2, not after you're stuck.
 
 ## How to know it works
+<!-- bite: ce9383eb-a3de-4629-b60a-9370d1aedb39 -->
 
 ```bash
 qemu-system-x86_64 -cdrom myos.iso -serial stdio -d int,cpu_reset -no-reboot -m 512M
@@ -235,6 +246,7 @@ Boot an old laptop from it. **QEMU is forgiving in ways real hardware isn't** �
 **A boot-and-check script** that runs QEMU with a timeout, captures serial output, and greps for expected strings gives you regression testing — genuinely worth building once you're past milestone 3.
 
 ## Where to stop
+<!-- bite: dfe0d716-34ef-470e-b5de-711f5412cd92 -->
 
 **Stop at milestone 3 (interrupts) for the concepts. Stop at milestone 5 (paging) for real depth. Stop at 9 (processes) and you've built an operating system.**
 
@@ -253,6 +265,7 @@ This is the natural endpoint of [[build-your-own-shit/07-your-own-shell|the shel
 ---
 
 ## Related
+<!-- bite: 9db9da0c-a884-4b85-a367-3992abb420ca -->
 - [[os/index|Operating Systems]] — the whole domain, written to unblock this
 - [[os/04-virtual-memory|Virtual Memory]] — the hardest milestone
 - [[os/09-syscalls-interrupts-and-the-abi|Syscalls, Interrupts and the ABI]] — milestones 2, 3 and 8

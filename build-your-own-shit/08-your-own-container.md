@@ -1,8 +1,13 @@
+---
+id: 091283f8-334a-4f32-8567-f4e8fec7baf3
+---
+
 # Build Your Own Container
 
 **[Intermediate]** — The best effort-to-insight ratio on this list. Roughly 200 lines, one evening, and Docker stops being magical permanently.
 
 ## What you're building
+<!-- bite: 0ede0016-e130-4292-9985-7bd26b3cf054 -->
 
 A program that runs a process in isolation: its own PID space, filesystem, network, and hostname, with CPU and memory limits. `./mycontainer run alpine /bin/sh` gives you a shell that believes it's alone on the machine.
 
@@ -13,6 +18,7 @@ By the end **you'll run a real Alpine root filesystem in it** — the same tarba
 **Why this one:** it's the shortest path to deleting a piece of mystique. [[os/11-isolation-and-containers|There is no such thing as a container]] — there are namespaces, cgroups, and a pivot_root, and after this you'll have assembled them yourself.
 
 ## What you need first
+<!-- bite: ad9a889f-9c90-4c6c-be6c-1f1843e6049d -->
 
 | You should know | Where |
 |---|---|
@@ -26,6 +32,7 @@ By the end **you'll run a real Alpine root filesystem in it** — the same tarba
 **You'll need root** (or a user namespace, which is milestone 7).
 
 ## The build order
+<!-- bite: 1764b6ab-07ea-4afd-bf3c-56b4a6eb3d4e -->
 
 ### 0. Prove it works before writing code
 
@@ -197,6 +204,7 @@ seccomp_load(ctx);                            // filter the syscall surface
 **Watch for:** `PR_SET_NO_NEW_PRIVS` must be set first or seccomp refuses to load. Dropping `CAP_SYS_ADMIN` is the single highest-value capability restriction — it covers so much that having it is close to being root.
 
 ## Per-language toolkit
+<!-- bite: a5415d60-1e65-4b9a-98cd-6d04666fc733 -->
 
 | Milestone | C | Rust | Go | Python |
 |---|---|---|---|---|
@@ -221,6 +229,7 @@ The one catch: **Go's runtime is multithreaded, and namespace operations are per
 **Recommendation: Go for the shortest path, C to see the syscalls plainly.**
 
 ## The parts that will bite you
+<!-- bite: 10306111-2fc4-4624-afbc-24c0628f4262 -->
 
 **Forgetting `MS_REC | MS_PRIVATE` on `/`.** Your mounts leak to the host and you'll wonder why unmounting inside broke your desktop.
 
@@ -239,6 +248,7 @@ The one catch: **Go's runtime is multithreaded, and namespace operations are per
 **`setgroups` before `gid_map`.** A required security step that fails confusingly.
 
 ## How to know it works
+<!-- bite: f5ca55f0-ee6f-46fa-bf8e-f0fc90a8c1ee -->
 
 ```bash
 sudo ./mycontainer run ./rootfs /bin/sh
@@ -268,6 +278,7 @@ ls -l /proc/<pid>/ns/                    # your container's namespace IDs vs the
 **Escape testing** is the real security check. Try `mount`, try accessing a host path, try `nsenter`. If you skipped `pivot_root` for `chroot`, a known escape gets out.
 
 ## Where to stop
+<!-- bite: d150abd9-b5d9-4570-86b0-7153443d1273 -->
 
 **Stop after cgroups (milestone 6), or after user namespaces (7) for the satisfying version.** You'll have learned:
 
@@ -287,6 +298,7 @@ ls -l /proc/<pid>/ns/                    # your container's namespace IDs vs the
 ---
 
 ## Related
+<!-- bite: 298863a6-e014-43dd-ba78-a008d018c740 -->
 - [[os/11-isolation-and-containers|Isolation and Containers]] — the specification for this project
 - [[devops/03-docker/index|Docker]] — the same thing from above
 - [[build-your-own-shit/07-your-own-shell|Your Own Shell]] — the `fork`/`exec` skeleton

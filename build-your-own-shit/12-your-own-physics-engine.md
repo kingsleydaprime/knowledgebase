@@ -1,8 +1,13 @@
+---
+id: ef166b83-6cc5-48ef-9da3-30b04087647b
+---
+
 # Build Your Own Physics Engine
 
 > **[Intermediate → Advanced]** · 2D rigid bodies, collision detection and a constraint solver. **The one where being visibly wrong is the test.**
 
 ## What you're building
+<!-- bite: 7b65d3b7-b29f-4c2d-875d-a89cbbf78ec5 -->
 
 **A 2D rigid-body physics engine** — boxes and circles that fall, collide, bounce, stack and come to rest — with a renderer simple enough to watch it work.
 
@@ -11,6 +16,7 @@
 **Why this one:** it's the rare project where **the bug reports itself.** A wrong integrator makes a pendulum gain energy; a wrong solver makes a stack jitter; a wrong restitution makes a ball climb. **You can see all of it.**
 
 ## What you need first
+<!-- bite: 19b8786a-d8b9-48c1-8bb8-c8d8b827e330 -->
 
 - **Vectors** — add, scale, dot, cross (in 2D, a scalar) → [[game-development/01-what-game-development-actually-is|the maths you need]]
 - **Newton's laws**, and $F = ma$
@@ -21,6 +27,7 @@
 **Any language with a simple drawing surface.** Python + pygame, JS + canvas, C++ + SDL, Rust + macroquad. **Rendering must be trivial or it becomes the project.**
 
 ## The build order
+<!-- bite: bca730b8-e8be-4d93-b54b-9dadf66ede6a -->
 
 **1. A fixed-timestep loop with a circle falling.**
 Position, velocity, gravity. Integrate at a **fixed** `dt` and render.
@@ -67,6 +74,7 @@ Bodies below a velocity threshold for N frames stop being simulated until touche
 *Works when:* a settled stack costs nearly no CPU.
 
 ## The parts that will bite you
+<!-- bite: dab8380f-f370-4db8-8895-4e3d9b0b7b6f -->
 
 **Explicit Euler.** Covered above, and worth the detour.
 
@@ -83,6 +91,7 @@ Bodies below a velocity threshold for N frames stop being simulated until touche
 **Floating-point drift** in long-running stacks — small errors accumulate → [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|floating point]].
 
 ## How to know it works
+<!-- bite: e1b5faea-e5ea-4eef-8f30-cdafedc46fbf -->
 
 1. **A pendulum conserves energy** for a minute
 2. **A ball with restitution 1 returns to its drop height** — not higher
@@ -93,6 +102,7 @@ Bodies below a velocity threshold for N frames stop being simulated until touche
 7. **Determinism** — same seed, same result, every run
 
 ## Where to stop
+<!-- bite: 54f6f305-5477-498d-b8ee-76c060911bd8 -->
 
 **Stop at a stable stack with friction and a broad phase.** 3D, continuous collision detection, joints and soft bodies are each substantial projects with sharply diminishing returns on understanding.
 
@@ -101,6 +111,7 @@ Bodies below a velocity threshold for N frames stop being simulated until touche
 **Reference implementation:** Box2D's source is readable and well-commented, and Erin Catto's GDC talks are the canonical explanation of the sequential-impulse solver.
 
 ## Related
+<!-- bite: 7a3c60f9-37f7-4afc-ba1a-8804d060435f -->
 - [[game-development/04-game-physics|game physics]] — the theory this implements
 - [[game-development/engines/from-scratch|from scratch]] — where this fits in an engine
 - [[mathematics/07-applied-and-computational/01-numerical-methods/08-ordinary-differential-equations|ODEs]] — integrators properly

@@ -1,8 +1,13 @@
+---
+id: 565cdd8a-af77-4ff5-9c46-9cd45c3b9913
+---
+
 # Your Own Regex Engine
 
 **[Intermediate]** — Compile a pattern into an automaton and run it. **A few hundred lines, one evening, and it makes an entire chapter of theory concrete.**
 
 ## What you're building
+<!-- bite: 65b2b023-fc88-4fe2-b87e-822015771d7b -->
 
 **A regular expression engine** that compiles a pattern into an NFA, optionally determinises it, and matches input in **guaranteed linear time** — no backtracking, no catastrophic blowup.
 
@@ -13,6 +18,7 @@
 > **This is the one build guide where the theory tells you the answer in advance.** Kleene's theorem says regex ≡ NFA ≡ DFA, and the constructions are known and small. **You're not inventing an algorithm; you're implementing three that fit on a page each** — and watching them turn out to actually work is the point.
 
 ## What you need first
+<!-- bite: 0bc7213c-ad49-4b13-a95e-a1731b14432b -->
 
 **Required:**
 - **Recursive descent parsing** — the pattern is a small grammar → [[compilers/03-parsing|Parsing]]
@@ -26,6 +32,7 @@
 **Honest note:** you can build this without reading either, and you'll re-derive worse versions of both constructions. **Read those two notes first; they're an hour.**
 
 ## The build order
+<!-- bite: 041a49fb-d793-4a87-a394-c4287cf3d35d -->
 
 ### Milestone 1 — Match a literal string
 
@@ -134,6 +141,7 @@ for each char c in input:
 **Where to stop if you're done:** this milestone is genuinely fiddly, and **milestones 1–6 already contain the whole lesson.** Skipping 7 is a legitimate choice.
 
 ## Per-language toolkit
+<!-- bite: eff23557-a538-4917-af28-eb4ecf36adff -->
 
 | Language | Notes |
 |---|---|
@@ -147,6 +155,7 @@ for each char c in input:
 **No libraries needed for any of it.** That's part of the appeal — it's pure algorithm.
 
 ## The parts that will bite you
+<!-- bite: d9ad2736-2a6f-43e3-82a1-80bf6433d8ae -->
 
 **ε-closure loops.** `(a*)*` creates ε-cycles. **Your closure computation must track visited states** or it recurses forever. This will happen on roughly your third test.
 
@@ -161,6 +170,7 @@ for each char c in input:
 **State explosion in the DFA.** Expected — bound the cache rather than trying to prevent it.
 
 ## How to know it works
+<!-- bite: 6b674a23-53e5-4bdf-aef5-eb2f42376da0 -->
 
 **Differential testing against a real engine** is the strongest signal available here, and it's easy:
 
@@ -186,6 +196,7 @@ for _ in range(100000):
 **Also test:** the empty pattern, patterns matching empty strings, nested stars, long alternations, and Unicode if you're feeling brave (it's a genuine complication — character classes over code points, not bytes).
 
 ## Where to stop
+<!-- bite: 74d08bed-5382-4c7a-9dd5-2fae6cf5659d -->
 
 **Stop after milestone 6.** You'll have a linear-time engine that demonstrably beats production backtracking engines on adversarial input, and you'll have implemented three classical constructions that are now permanently concrete.
 
@@ -203,6 +214,7 @@ for _ in range(100000):
 ---
 
 ## Related
+<!-- bite: 6a72ed2e-c42f-4cea-ba26-6de84fb62ef2 -->
 - [[theory-of-computation/02-finite-automata|Finite Automata]] — the constructions, explained
 - [[theory-of-computation/03-regular-languages|Regular Languages]] — why the limits are where they are
 - [[compilers/02-lexical-analysis|Lexical Analysis]] — the same machinery, industrially

@@ -1,8 +1,13 @@
+---
+id: e80a15ae-712d-41a6-8455-a080e33fb37a
+---
+
 # Build Your Own HTTP Server
 
 **[Intermediate]** — The most tractable build on this list, and the one that teaches you the most per hour. A weekend gets you something that serves a real browser.
 
 ## What you're building
+<!-- bite: 0c6c0bb7-7c80-46fa-a59a-607f1fb02582 -->
 
 An HTTP/1.1 server that accepts TCP connections, parses requests, routes them, and writes responses. By the end it will serve a static site to a real browser, handle keep-alive, and survive concurrent clients.
 
@@ -11,6 +16,7 @@ An HTTP/1.1 server that accepts TCP connections, parses requests, routes them, a
 **Why this one first:** HTTP/1.1 is text-based and readable, you can test with `curl` and `telnet`, feedback is immediate, and every milestone produces something that visibly works.
 
 ## What you need first
+<!-- bite: 333b2c3b-b95b-4f8b-8693-17d9e5fcf267 -->
 
 | You should know | Where |
 |---|---|
@@ -25,6 +31,7 @@ You **don't** need: parsing theory (the grammar is trivial), TLS knowledge, or a
 **If you're doing this in C**, read [[backend/frameworks/c-sockets/02-parsing-http-safely|Parsing HTTP Safely]] before milestone 2 — every byte you parse is attacker-controlled and the language gives you no bounds checking.
 
 ## The build order
+<!-- bite: aabc04cb-f505-4513-a84c-3eae5cddceec -->
 
 Each milestone runs and is testable on its own. **Do not skip ahead** — the ordering is chosen so you always have something working.
 
@@ -167,6 +174,7 @@ Transfer-Encoding: chunked
 **Watch for:** chunk sizes are **hexadecimal**. The terminating `0` chunk needs its own trailing `\r\n`. Reject any request with both `Content-Length` and `Transfer-Encoding` — the classic smuggling vector.
 
 ## Per-language toolkit
+<!-- bite: e70ea165-c9e7-4595-b43f-fb11b1aaec54 -->
 
 What each language gives you per milestone, and what a library would add.
 
@@ -192,6 +200,7 @@ What each language gives you per milestone, and what a library would add.
 **JS/Node** — the event loop is already there, so milestone 8 is free — which also means you skip learning it. Use `net`, never `http`.
 
 ## The parts that will bite you
+<!-- bite: 24105c51-b36d-4c89-9e40-45ec2ae829f2 -->
 
 **`\r\n` vs `\n`.** The spec says CRLF. Be lenient reading, strict writing. Mixing them causes failures that look like nothing at all.
 
@@ -210,6 +219,7 @@ What each language gives you per milestone, and what a library would add.
 **Header injection.** If a user-controlled value ends up in a response header, a `\r\n` in it lets them inject arbitrary headers. Strip CR and LF from every header value you write.
 
 ## How to know it works
+<!-- bite: 9e363f15-52ca-4e5a-b964-15fc0d703df8 -->
 
 ```bash
 curl -v localhost:8080/                       # the basics
@@ -233,6 +243,7 @@ clang -fsanitize=fuzzer,address,undefined fuzz.c parser.c -o fuzzer && ./fuzzer 
 **Unit-test the parser separately from the socket layer.** Feed it byte strings, including ones split at awkward boundaries (`"GET /"` then `" HTTP/1.1\r\n"`) — that split case is where framing bugs hide.
 
 ## Where to stop
+<!-- bite: 9b8f3bd3-88e5-46ed-8cc5-3e31a8dfd781 -->
 
 **Stop at milestone 8 or 9.** You'll have learned:
 
@@ -251,6 +262,7 @@ The natural follow-on from here is **your own Redis** (guide 03, planned) — sa
 ---
 
 ## Related
+<!-- bite: e6d95a8c-8c16-438c-8532-edadbb6b2b1d -->
 - [[networking/09-sockets-and-the-network-api|Sockets and the Network API]] — the syscalls
 - [[os/08-io-models|I/O Models]] — blocking, epoll, io_uring
 - [[backend/frameworks/c-sockets/01-the-accept-loop-and-event-loops|C: The Accept Loop]] — milestone 8 in depth

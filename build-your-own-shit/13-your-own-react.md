@@ -1,8 +1,13 @@
+---
+id: 4f6b733c-b4bb-40d9-af13-6f6ff704daf5
+---
+
 # Build Your Own React
 
 > **[Intermediate]** · ~500 lines, and **the hook rules stop being rules and become consequences.**
 
 ## What you're building
+<!-- bite: 73ffee3c-714b-412c-81c4-1117b57a7b8e -->
 
 **A working React clone** — JSX, a virtual DOM, reconciliation with keys, function components, and `useState`/`useEffect` — that renders and updates a real app in the browser.
 
@@ -11,6 +16,7 @@
 **Why it belongs here:** it's the frontend equivalent of [[build-your-own-shit/04-your-own-language|your own language]] — a tool you use every day whose internals feel like magic until you've built the smallest version of one.
 
 ## What you need first
+<!-- bite: ab1452a3-9c28-483d-a3ff-f6f36c7a3e23 -->
 
 - **JavaScript, comfortably** — closures especially → [[frontend/interview/02-javascript-and-typescript|JS & TS]]
 - **The DOM** — `createElement`, `appendChild`, `removeChild` → [[frontend/01-foundations/02-the-browser-and-the-dom|the browser and the DOM]]
@@ -19,6 +25,7 @@
 **JavaScript, in the browser.** No build tooling beyond something that transpiles JSX — or skip JSX entirely and call `createElement` directly for the first few steps.
 
 ## The build order
+<!-- bite: 4293bb69-60dc-4052-a336-5c8543145981 -->
 
 **1. `createElement` — JSX is just function calls.**
 ```jsx
@@ -101,6 +108,7 @@ Rebuild the same app with **fine-grained reactivity** — a `signal()` that trac
 *Works when:* updating one value re-runs one computation rather than a component function. **~100 lines, and it makes the [[frontend/frameworks/index|React vs Solid/Svelte comparison]] something you've felt** rather than read.
 
 ## The parts that will bite you
+<!-- bite: 45732464-f812-4ec5-a055-0cd2517fe17d -->
 
 **Text nodes.** Strings and numbers aren't objects. Normalise them into `TEXT_ELEMENT` fibers in step 1 or every later step needs a special case.
 
@@ -115,6 +123,7 @@ Rebuild the same app with **fine-grained reactivity** — a `signal()` that trac
 **Infinite re-render loops** when `setState` is called during render. Yours will do it; React errors on it deliberately.
 
 ## How to know it works
+<!-- bite: 2e6973b2-678a-4932-ad98-611420c4c831 -->
 
 1. **Static tree renders**
 2. **A large tree doesn't freeze the page** (step 3)
@@ -125,6 +134,7 @@ Rebuild the same app with **fine-grained reactivity** — a `signal()` that trac
 7. **A small real app** — a to-do list with add, toggle and delete
 
 ## Where to stop
+<!-- bite: dadd9c30-d0eb-4b52-b81b-a84f9b3fb64c -->
 
 **Stop after `useEffect` and the to-do list.** Synthetic events, Suspense, concurrent scheduling and Server Components are each large and teach much less per hour once the core is yours.
 
@@ -133,6 +143,7 @@ Rebuild the same app with **fine-grained reactivity** — a `signal()` that trac
 **The reference implementation:** Rodrigo Pombo's [Build Your Own React](https://pomb.us/build-your-own-react/) — a genuinely excellent walkthrough of exactly this, and the best companion to this guide.
 
 ## Related
+<!-- bite: 15201797-6abf-47e0-9bc4-ed4a3bed00a0 -->
 - [[frontend/frameworks/react/01-the-react-model|the React model]] — what you're reimplementing
 - [[frontend/frameworks/index|frameworks/]] — the reactivity-model comparison step 10 illuminates
 - [[build-your-own-shit/04-your-own-language|your own language]] — the same premise, other end of the stack

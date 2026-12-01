@@ -2,25 +2,24 @@
 id: c88db868-0547-4adb-9460-2373252641e6
 ---
 
-# 2D and 3D Transformations
+# 2D and 3D Transformations 1: Matrices in 2D
 
 A transformation moves, resizes, turns, slants or flips a shape, written as a matrix.
 
 ## Before you start
 <!-- bite: 6f698ca3-b8d0-498c-8417-faa14923f3a3 -->
 
-You can add and scale vectors and you know a point has $w = 1$ and a direction $w = 0$ ([[computer-graphics/11-vectors-in-graphics-1|Vectors in Graphics 1]]), you can multiply a matrix by a vector and two matrices together, and you know $\cos 60° = 0.5$, $\sin 60° = \sqrt3/2 \approx 0.866$.
+You can add and scale vectors and you know a point has $w = 1$ and a direction $w = 0$ ([[computer-graphics/13-vectors-in-graphics-1|Vectors in Graphics 1]]), you can multiply a matrix by a vector and two matrices together, and you know $\cos 60° = 0.5$, $\sin 60° = \sqrt3/2 \approx 0.866$.
 
 **After this note you will be able to:**
 1. Write the 3 × 3 homogeneous matrix for any basic 2D transform, and say why the extra coordinate is needed.
 2. Identify a given matrix by its pattern.
 3. Compose transforms about an arbitrary pivot, in either vector convention, and check the result.
-4. Plan a 3D transform from features (apex, base centre, size) and write it as a product.
 
 ## What a transformation is
 <!-- bite: c06be02c-93cc-4df9-9810-c37c08f862c2 -->
 
-A transformation is a way of moving, resizing, turning, slanting or flipping a shape, and in graphics each one is written as a matrix, a small table of numbers. Every time you pinch to zoom a photo or a game character turns around, the computer is applying transformations.
+A transformation is a way of moving, resizing, turning, slanting or flipping a shape, and in graphics each one is written as a matrix, a small table of numbers. Every time you pinch to zoom a photo or a game character turns around, the computer is applying transformations. This lesson does it in 2D; [[computer-graphics/17-2d-and-3d-transformations-2|Transformations 2]] adds the third dimension.
 
 Next: the kid version, then the words you need.
 
@@ -38,6 +37,7 @@ Picture a shape cut out of paper on a table. You can slide it (translate), stret
 2. **Homogeneous coordinates**: This is writing a 2D point $(x, y)$ as $(x, y, 1)$, or a 3D point as $(x, y, z, 1)$, so that translation becomes a matrix multiplication too.
 3. **Pivot**: This is also known as the **fixed point**. This is the point a rotation or scaling happens about; it does not move.
 4. **Composition**: This is combining several transformations into one matrix by multiplying their matrices.
+
 ## More terms used in transformations
 <!-- bite: 71ff60f2-c5fd-45b7-8bc8-cbfb8387bb3a -->
 
@@ -165,71 +165,13 @@ With row vectors this is **a 30° anticlockwise rotation about the origin**: $x'
 
 **Part (ii) of the same question**, $T = \begin{pmatrix}1&0&0\\1&2&0\\0&0&1\end{pmatrix}$: the rule is $x' = x + y$, $y' = 2y$ — a shear combined with a scaling in $y$. Do the four points the same way, then draw.
 
-## 5. 3D transformations (4 × 4)
-<!-- bite: 2a05423a-0636-44d0-8582-785cd6a084b2 -->
-
-**Translation** has $t_x, t_y, t_z$ in the right-hand column. **Scaling** has the diagonal $(s_x, s_y, s_z, 1)$. **Rotations** about the axes (right-handed, anticlockwise looking toward the origin), with $c = \cos\theta$, $s = \sin\theta$:
-
-$$R_x = \begin{pmatrix} 1&0&0&0 \\ 0&c&-s&0 \\ 0&s&c&0 \\ 0&0&0&1 \end{pmatrix}\quad R_y = \begin{pmatrix} c&0&s&0 \\ 0&1&0&0 \\ -s&0&c&0 \\ 0&0&0&1 \end{pmatrix}\quad R_z = \begin{pmatrix} c&-s&0&0 \\ s&c&0&0 \\ 0&0&1&0 \\ 0&0&0&1 \end{pmatrix}$$
-
-**A rotation about one axis leaves that axis's row and column as the identity** and puts cos and sin in the other two. (Note $R_y$'s signs are swapped relative to the others — because going $z \to x$ is the positive direction about $y$.)
-
-## Homogeneous coordinates in 3D
-<!-- bite: 68b6db4c-a775-4ac2-9e9a-e38af83b4f1e -->
-
-**Conversion:** $(x, y, z)$ becomes $(x, y, z, 1)$. Any $(wx, wy, wz, w)$ with $w \ne 0$ is the same point. **To go back, divide by the last coordinate**: $(X, Y, Z, W) \to (X/W,\; Y/W,\; Z/W)$, which needs $W \ne 0$. **A point with $W = 0$ is a point at infinity — a direction.**
-
-**The four blocks of a general 4 × 4 matrix** (the usual layout):
-
-$$\begin{pmatrix} a_{11} & a_{12} & a_{13} & b_1 \\ a_{21} & a_{22} & a_{23} & b_2 \\ a_{31} & a_{32} & a_{33} & b_3 \\ c_1 & c_2 & c_3 & d \end{pmatrix}$$
-
-| Block | Coefficients | What it does |
-|---|---|---|
-| Top-left 3 × 3 | $a_{11}$ … $a_{33}$ | **Linear transforms**: rotation, scaling, shear, reflection |
-| Right-hand column | $b_1$ … $b_3$ | **Translation** |
-| Bottom row | $c_1$ … $c_3$ | **Perspective (projection)** |
-| Bottom-right | $d$ | **Overall uniform scaling** via $W$; 1 for an ordinary matrix |
-
-**A projection shows up as a bottom row that is not $(0, 0, 0, 1)$** — exactly the $-1$ in [[computer-graphics/23-the-transform-pipeline|note 22]]'s perspective matrix.
-
-## Worked: rotation about an arbitrary axis
-<!-- bite: 1b568cae-073b-4bba-a44c-7d142e64ffac -->
-
-Rotate $(3,1,2)$ by 90° anticlockwise about **the line through $(2,1,0)$ parallel to the $z$-axis**, then scale by 2 about the origin.
-
-1. Translate by $(-2,-1,0)$: $(1, 0, 2)$.
-2. Rotate about $z$ ($(x, y) \to (-y, x)$): $(0, 1, 2)$.
-3. Translate back by $(2,1,0)$: $(2, 2, 2)$.
-4. Scale by 2: **$(4, 4, 4)$**.
-
-As a product with row vectors: $T(-2,-1,0)\,R_z(90°)\,T(2,1,0)\,S(2,2,2)$. **The pattern — move the axis to the origin, rotate, move back — works for any axis.** For an axis not parallel to a coordinate axis, first rotate the axis onto a coordinate axis, rotate about it, then undo that alignment.
-
-## 6. The "make these features end up there" method
-<!-- bite: fe7e113e-ab73-4946-9375-61108de85e77 -->
-
-For questions like the cone in SSG 511 Q4:
-
-1. **Describe the object by a few key features.** For a cone: the apex, the centre of the base, the height, and the base radius.
-2. **Work out where the same features must end up.**
-## The method, step 3: compare old and new
-<!-- bite: 6ceedd02-bbff-468c-996e-19172d827b96 -->
-
-3. **Compare old and new:**
-   - **A change of size is a scaling.** If it differs along different directions (say along the cone's axis and across it), do it in the object's own axes first, while the object still sits at the origin.
-   - **A change in the direction of an axis is a rotation.** The rotation axis is the cross product of the old and new directions, and the angle comes from $\cos\theta = \frac{\mathbf a\cdot\mathbf b}{|\mathbf a||\mathbf b|}$. Or use a sequence of rotations about $x$, $y$ and $z$.
-   - **A change of position is a translation, done last.**
-4. **Write each matrix, then multiply them in order.** With column vectors $M = T\,R\,S$, so the scaling is applied first.
-
-> **Sanity-check the plan on the features before writing any matrix.** Apply your sequence to the apex and the base centre in your head — both must land on their targets, and the distance between them must be the new height.
-
 ## Common pitfalls
 <!-- bite: 1c132d6e-1153-4e5b-ae2b-6d15a8348184 -->
 
 1. **Mixing conventions** — a row-vector question answered with column-vector matrices gives the transpose, which for rotation means the wrong direction.
 2. **Rotating about the origin when the question says about a point.** Translate–rotate–translate back.
-3. **Translating first** in a feature-matching problem, then scaling — the scale then moves the object.
-4. **Relabelling corners.**
-5. **Forgetting that $R_y$'s sine signs are swapped.**
+3. **Relabelling corners.**
+4. **Skipping the pivot check.** The pivot must end up exactly where the last translation puts it.
 
 ## Check your understanding
 <!-- bite: 21aa6e1a-cad4-44b3-a700-bd659a02196d -->
@@ -249,16 +191,7 @@ Try each one before you open the answer.
 
    </details>
 
-2. <!-- q: gap id="b03de4c3" answers="2|2.0;2|2.0;2|2.0" -->
-   Fill in the gaps. Rotate (3, 1, 2) by 90° about the line through (2, 1, 0) parallel to the z-axis. The point lands at (___, ___, ___).
-
-   <details><summary>Answer</summary>
-
-   (2, 2, 2). Translate by (−2, −1, 0) to get (1, 0, 2), rotate about z to get (0, 1, 2), then translate back.
-
-   </details>
-
-3. <!-- q: mcq id="84082ac1" -->
+2. <!-- q: mcq id="84082ac1" -->
    To rotate a shape about the point (px, py), which column-vector product is right?
 
    - [x] T(px, py) · R(θ) · T(−px, −py)
@@ -271,29 +204,7 @@ Try each one before you open the answer.
 
    </details>
 
-4. <!-- q: mcq id="8f2f31c4" -->
-   A 4 × 4 matrix has bottom row (0, 0, 1, 0). What kind of transform is it?
-
-   - [ ] A translation
-   - [ ] A rotation about z
-   - [x] A projection (perspective)
-
-   <details><summary>Answer</summary>
-
-   A projection: W becomes z, so dividing by W divides by depth — perspective.
-
-   </details>
-
-5. <!-- q: open id="c909510e" -->
-   Why must the translation come last in "scale, rotate, then place"?
-
-   <details><summary>Answer</summary>
-
-   Scaling and rotation are about the origin; once the object is moved away, they would also move (and swing) it.
-
-   </details>
-
-6. <!-- q: open id="cdc38a9a" -->
+3. <!-- q: open id="cdc38a9a" -->
    What does the matrix [[1, 0, 0.5], [0, 1, 0], [0, 0, 1]] do to a point in the column-vector convention? And in the row-vector convention?
 
    <details><summary>Answer</summary>
@@ -369,30 +280,28 @@ Work each one out on paper first, then type your answer.
 ## Practice — independent tasks
 <!-- bite: 13d731c6-802d-4c94-8efa-087d4137fc11 -->
 
-From SSG 511 (see the [[computer-graphics/33-ssg-511-question-bank|question bank]] for the full wording):
+From SSG 511 (see the [[computer-graphics/36-ssg-511-question-bank|question bank]] for the full wording):
 
 1. **Exam Q2** — draw the subdivided square's image under the 60° rotation, the matrix $\begin{pmatrix}1&0&0\\1&3&0\\0&0&1\end{pmatrix}$, and $\begin{pmatrix}1&0&0.5\\0&1&0\\0&0&1\end{pmatrix}$. Transform the midpoints too.
-2. **Exam Q4** — the cone: apex $(0,1,0)$, base of diameter 1 centred at the origin, to apex $(-1,2,-3)$, base centred at $(1,4,-3)$, diameter 2. Name the transforms, their order, and the product.
-3. **Assignment B-3** — translate, rotate, rotate-about-a-point, and **recover an affine matrix from three point pairs** (six unknowns, six equations).
-4. **Supplementary 2** — translate triangle $A(0,0)$, $B(5,0)$, $C(5,5)$ by $(2,3)$.
+2. **Assignment B-3** — translate, rotate, rotate-about-a-point, and **recover an affine matrix from three point pairs** (six unknowns, six equations).
+3. **Supplementary 2** — translate triangle $A(0,0)$, $B(5,0)$, $C(5,5)$ by $(2,3)$.
 
-**Done when** each answer passes the pivot check (or the feature check for Q4).
+**Done when** each answer passes the pivot check.
 
 ## Before moving on
 <!-- bite: f178c63e-97f4-4b36-857e-4504fb83721a -->
 
-**Next:** [[computer-graphics/16-curves-1|Curves 1: Bézier Curves from Straight Lines]]. Every shape so far has had straight edges. Curves build smooth shapes from the same vectors and the line formula from Vectors 2.
+You can write any basic 2D transform as a 3 × 3 matrix, read a matrix by its pattern, and compose transforms about a pivot in either convention. **Next:** [[computer-graphics/17-2d-and-3d-transformations-2|2D and 3D Transformations 2: Matrices in 3D]]. The same ideas with one more coordinate: 4 × 4 matrices, three rotation axes, and planning a move from an object's features.
 
 ## Related
 <!-- bite: 8ba7aa39-7696-4ef6-959e-c7b74efd4959 -->
-- [[computer-graphics/23-the-transform-pipeline|The Transform Pipeline]] — model/view/projection, the normal matrix
-- [[robotics/04-rigid-body-transforms|Rigid Body Transforms]] — rotations and quaternions in depth
+- [[computer-graphics/17-2d-and-3d-transformations-2|2D and 3D Transformations 2]] — the 3D version
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear Algebra]]
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson
 <!-- bite: e94895f4-4b20-4b21-bbc9-560b4926ae76 -->
 
-**Level:** Intermediate. **Covers:** Translation, scaling, rotation, shear and reflection as homogeneous matrices; reading a matrix by its pattern; composing transforms (and why order matters); row- versus column-vector conventions; and the "move this object so its features end up there" method for 3D questions.
+**Level:** Intermediate. **Covers:** Translation, scaling, rotation, shear and reflection as 3 × 3 homogeneous matrices; reading a matrix by its pattern; composing transforms (and why order matters); and row- versus column-vector conventions.
 
-Part 1 of the course. [[computer-graphics/23-the-transform-pipeline|Note 22]] uses these matrices in the camera pipeline; [[robotics/04-rigid-body-transforms|Rigid Body Transforms]] goes deeper on rotations. **This note is the by-hand, exam version.**
+Part 1 of the course. **This note is the by-hand, exam version** for 2D; [[computer-graphics/17-2d-and-3d-transformations-2|Transformations 2]] does 3D.

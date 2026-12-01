@@ -11,7 +11,7 @@ Rasterisation is turning shapes, almost always triangles, into pixels.
 
 Rasterisation is turning shapes, almost always triangles, into the coloured pixels you see on the screen. Nearly every 3D game and app draws its pictures this way, many times every second.
 
-You have done this already. DDA and Bresenham ([[computer-graphics/03-line-drawing-and-antialiasing-1|notes 03–08]]) rasterise lines, and the midpoint circle and scan-line fill ([[computer-graphics/09-circles-and-polygon-filling|note 09]]) rasterise circles and polygons. Each one answers the same question: which pixels does this shape cover? A GPU asks that question for triangles, millions of times a frame. What is new in this lesson is how it answers fast: edge functions, barycentric weights and the depth test.
+You have done this already. DDA and Bresenham ([[computer-graphics/03-line-drawing-and-antialiasing-1|notes 03–08]]) rasterise lines, and the midpoint circle and scan-line fill ([[computer-graphics/09-circle-drawing|notes 09]]–[[computer-graphics/10-polygon-filling|10]]) rasterise circles and polygons. Each one answers the same question: which pixels does this shape cover? A GPU asks that question for triangles, millions of times a frame. What is new in this lesson is how it answers fast: edge functions, barycentric weights and the depth test.
 
 Next: why triangles.
 
@@ -43,7 +43,7 @@ $$E(\mathbf{p}) = (\mathbf{b}_x - \mathbf{a}_x)(\mathbf{p}_y - \mathbf{a}_y) - (
 
 > **A point is inside the triangle iff all three edge functions have the same sign.** Three cross products, three sign checks. **That's the entire coverage test.**
 >
-> **And it's incremental:** $E$ is linear, so stepping one pixel right adds a constant. **The inner loop is three additions and three sign tests** — which is why this maps so beautifully to hardware, and why Pineda's 1988 formulation replaced scanline algorithms ([[computer-graphics/09-circles-and-polygon-filling|note 09]] works the scan-line polygon fill by hand, and [[computer-graphics/03-line-drawing-and-antialiasing-1|notes 03–08]] the line algorithms that came before).
+> **And it's incremental:** $E$ is linear, so stepping one pixel right adds a constant. **The inner loop is three additions and three sign tests** — which is why this maps so beautifully to hardware, and why Pineda's 1988 formulation replaced scanline algorithms ([[computer-graphics/10-polygon-filling|note 10]] works the scan-line polygon fill by hand, and [[computer-graphics/03-line-drawing-and-antialiasing-1|notes 03–08]] the line algorithms that came before).
 
 ## How real hardware finds covered pixels
 <!-- bite: 02af848c-7d24-4834-a679-cc1bea7242e0 -->
@@ -101,7 +101,7 @@ for each fragment:
 
 **Per-pixel, order-independent, trivially parallel.** Catmull, 1974.
 
-**Depth across a triangle is linear in screen space**, so it is stepped incrementally: from the plane $Ax + By + Cz + D = 0$, one pixel right changes $z$ by $-A/C$. **Depth conventions differ** — this pseudocode keeps the *smaller* $z$; many textbooks clear to 0 and keep the *larger*. Both are fine if consistent. The full family of visibility methods (back-face detection, painter's, BSP trees, Warnock, the scan-line method) is in [[computer-graphics/21-visible-surface-detection|note 20]].
+**Depth across a triangle is linear in screen space**, so it is stepped incrementally: from the plane $Ax + By + Cz + D = 0$, one pixel right changes $z$ by $-A/C$. **Depth conventions differ** — this pseudocode keeps the *smaller* $z$; many textbooks clear to 0 and keep the *larger*. Both are fine if consistent. The full family of visibility methods (back-face detection, painter's, BSP trees, Warnock, the scan-line method) is in [[computer-graphics/24-visible-surface-detection|note 24]].
 
 ## Why the z-buffer won
 <!-- bite: 3de17100-b738-4d06-ba16-1fbd5c5b2f26 -->
@@ -146,7 +146,7 @@ $$C = \alpha_{\text{src}}C_{\text{src}} + (1-\alpha_{\text{src}})C_{\text{dst}}$
 ## Antialiasing
 <!-- bite: a89e34ed-8a67-4b54-bd31-404edc29a4b5 -->
 
-**A pixel is an area, not a point** — so a hard in/out coverage test aliases. → [[computer-graphics/22-how-rendering-works|Rendering as sampling]]
+**A pixel is an area, not a point** — so a hard in/out coverage test aliases. → [[computer-graphics/25-how-rendering-works|Rendering as sampling]]
 
 The classical, per-line methods — area sampling (Wu's lines), supersampling and pixel phasing — are in [[computer-graphics/08-line-drawing-and-antialiasing-6|note 08]]. The modern ones:
 
@@ -186,7 +186,7 @@ The classical, per-line methods — area sampling (Wu's lines), supersampling an
 ## Practical notes
 <!-- bite: 8fa2cda3-13f8-4073-a3ee-379200a32126 -->
 
-**Cull before rasterising.** Frustum and backface culling are nearly free. → [[computer-graphics/23-the-transform-pipeline|Culling]]
+**Cull before rasterising.** Frustum and backface culling are nearly free. → [[computer-graphics/26-the-transform-pipeline|Culling]]
 
 **Minimise overdraw.** Draw roughly front-to-back for opaque geometry so early-Z rejects more; back-to-front for transparent.
 
@@ -270,10 +270,10 @@ Try each one before you open the answer.
 
 ## Related
 <!-- bite: ec2e0843-63f7-43f2-bc13-92283344bc04 -->
-- [[computer-graphics/25-shading-and-lighting|Shading and Lighting]] — computing the colour
-- [[computer-graphics/27-the-gpu-graphics-pipeline|The GPU Graphics Pipeline]] — how this runs in hardware
-- [[computer-graphics/23-the-transform-pipeline|The Transform Pipeline]] — what feeds this
-- [[computer-graphics/21-visible-surface-detection|Visible Surface Detection]] — the classical visibility methods
+- [[computer-graphics/28-shading-and-lighting|Shading and Lighting]] — computing the colour
+- [[computer-graphics/30-the-gpu-graphics-pipeline|The GPU Graphics Pipeline]] — how this runs in hardware
+- [[computer-graphics/26-the-transform-pipeline|The Transform Pipeline]] — what feeds this
+- [[computer-graphics/24-visible-surface-detection|Visible Surface Detection]] — the classical visibility methods
 - [[computer-graphics/03-line-drawing-and-antialiasing-1|Line Drawing]] — DDA and Bresenham, in six parts
 - [[computer-graphics/index|Computer graphics map]]
 

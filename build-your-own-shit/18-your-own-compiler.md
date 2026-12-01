@@ -1,8 +1,13 @@
+---
+id: c4d39192-b28c-44ab-862f-a9190aad9969
+---
+
 # Your Own Compiler
 
 **[Advanced]** — Source code → AST → **IR** → optimisation → **register allocation** → real x86-64 that runs on your machine. The three middle stages are the ones nothing else in this vault teaches.
 
 ## What you're building
+<!-- bite: 9dde6522-d011-4fe7-b661-9c4126106fdb -->
 
 A compiler for a small statically-scoped language with functions, producing a native executable.
 
@@ -46,6 +51,7 @@ program output:
 **Guide 04 stops before code generation. Pebble skips the middle entirely.** The interesting problems — liveness, spilling, instruction selection, calling conventions — only appear when you have both a real IR and a real target. That is the gap this fills.
 
 ## What you need first
+<!-- bite: 7026f602-b36f-4209-99df-e629a851f4d0 -->
 
 **Required:**
 
@@ -61,6 +67,7 @@ program output:
 **Honest note:** this guide targets **x86-64 on Linux** because that is what most readers can run natively. ARM64 has a far cleaner encoding and everything here transfers; the differences are register names, the argument registers, and the calling convention's details.
 
 ## The key decision: emit assembly text, not bytes
+<!-- bite: 58ed70b8-6b1d-475f-821a-0149ed6c35c1 -->
 
 **Your compiler emits `.s` files and lets `as` assemble them.** That is not a shortcut — it is what `gcc` and `clang` actually do.
 
@@ -71,6 +78,7 @@ program output:
 **If you want binary emission anyway,** do it after everything works, and expect it to take as long as the rest combined.
 
 ## The build order
+<!-- bite: 1b375608-00ec-45ed-a098-19dda301c6f5 -->
 
 **Each milestone runs.** That is the folder's rule and it matters more here than anywhere else, because a compiler has a lot of stages that are individually untestable.
 
@@ -237,6 +245,7 @@ Write the `.s` file, invoke `gcc` to assemble and link, run it. Now you have a c
 **E. Retarget it.** Emit ARM64, or PRIME-1 assembly from [[build-your-own-shit/17-your-own-cpu/index|guide 17]]. **A second target is the real test of whether your IR was well designed** — if the back end was properly separated, the front end and optimiser should need no changes at all.
 
 ## Per-language toolkit
+<!-- bite: a73459d0-0645-4155-8cf3-f9d74c2055fa -->
 
 | | What the stdlib gives you | What you'd reach for |
 | :--- | :--- | :--- |
@@ -249,6 +258,7 @@ Write the `.s` file, invoke `gcc` to assemble and link, run it. Now you have a c
 **Whatever you use, the AST and IR want sum types.** Python tuples work; tagged unions work better.
 
 ## The parts that will bite you
+<!-- bite: f7ed5b13-cf3c-4e16-b5c9-e4bbc3decdd6 -->
 
 - **Constant propagation across basic blocks.** The bug above. Clear known values at every label.
 - **Backward dead-code elimination in loops.** The other half of the same bug.
@@ -259,6 +269,7 @@ Write the `.s` file, invoke `gcc` to assemble and link, run it. Now you have a c
 - **Emitting a function with no `ret`.** If control falls off the end, execution continues into the next function. Always emit an epilogue.
 
 ## How to know it works
+<!-- bite: 422a1a12-0118-47ab-9562-bd18880559d7 -->
 
 1. **Per stage.** Print the AST. Print the IR. Print the allocation. Print the assembly. Each is inspectable, and a bug is almost always visible at exactly one stage.
 2. **A test corpus.** Twenty small programs with known outputs — arithmetic, loops, nested calls, recursion, deep expressions. Run them on every change.
@@ -268,6 +279,7 @@ Write the `.s` file, invoke `gcc` to assemble and link, run it. Now you have a c
 6. **Force spilling.** Write a function with more live values than you have registers, using values derived from a *parameter* so they cannot be folded away. If nothing spills, your test is not testing what you think.
 
 ## Where to stop
+<!-- bite: 21420d03-933e-4b03-b89e-e97f599fbc2c -->
 
 **Stop when your demo program compiles, links and prints the right numbers**, and your test corpus passes with and without optimisation. That is a real compiler.
 
@@ -276,6 +288,7 @@ Write the `.s` file, invoke `gcc` to assemble and link, run it. Now you have a c
 **Not worth it here:** your own binary encoder, your own linker, or a self-hosting compiler. All three are legitimate projects and all three are much larger than everything above.
 
 ## Related
+<!-- bite: a41d221d-43c6-466e-8e87-ab230b990728 -->
 
 - [[build-your-own-shit/04-your-own-language|Your Own Language]] — the interpreter this is the sequel to
 - [[build-your-own-shit/17-your-own-cpu/index|Your Own CPU]] — retarget this compiler at PRIME-1 and close the loop

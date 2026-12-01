@@ -1,8 +1,13 @@
+---
+id: a3ec7db0-4b05-4d10-a075-b94b83149f3d
+---
+
 # Build Your Own Smart Contract VM
 
 > **[Intermediate → Advanced]** · A stack machine with gas metering, persistent storage and contract calls — a miniature EVM. **A weekend, ~600 lines, and `DELEGATECALL` stops being frightening because you implemented it.**
 
 ## What you're building
+<!-- bite: 672e6f55-ac5c-40fb-be40-128580596f93 -->
 
 **A deterministic, metered virtual machine** that executes bytecode: a stack, memory, per-contract persistent storage, a gas counter that halts runaway programs, contract deployment, and contract-to-contract calls including `DELEGATECALL`.
 
@@ -11,6 +16,7 @@
 **This is the deepest of the three web3 guides**, and it's the one that makes [[web3/03-smart-contracts-with-solidity/index|Solidity]] stop feeling arbitrary.
 
 ## What you need first
+<!-- bite: ac158266-ac1e-4f13-895c-003480ac5306 -->
 
 - **How a stack machine works** → [[compilers/10-bytecode-and-virtual-machines|bytecode VMs]] — **read this first, it's the direct prerequisite**
 - **The EVM's shape** → [[web3/02-ethereum-and-the-evm/02-the-evm|the EVM]]
@@ -21,6 +27,7 @@
 **You do not need [[build-your-own-shit/14-your-own-blockchain|guide 14]] first** — this VM runs standalone against an in-memory world state. Combining them afterwards is a satisfying extra step.
 
 ## The build order
+<!-- bite: 501bdedc-8514-4802-9556-dacccc44338c -->
 
 **1. A stack machine that adds two numbers.**
 Bytecode is a byte array. Loop: fetch opcode, dispatch, advance.
@@ -134,6 +141,7 @@ _Works when:_ A delegatecalls B, B's code writes to slot 0, and **A's slot 0 cha
 A text assembler (`PUSH1 5 / PUSH1 3 / ADD`) makes writing test programs far less painful, and it's ~50 lines.
 
 ## The parts that will bite you
+<!-- bite: 32e405e4-48f7-4e42-ae9b-1be06c5217ee -->
 
 **Stack underflow.** Every opcode must check depth before popping. `ADD` on a one-item stack should revert, not crash your interpreter with an `IndexError`. **Wrap the dispatch loop and convert host exceptions into VM reverts** — otherwise a malicious program crashes the node, which is a real class of bug in real VMs.
 
@@ -148,6 +156,7 @@ A text assembler (`PUSH1 5 / PUSH1 3 / ADD`) makes writing test programs far les
 **Gas for the callee.** Real EVM forwards at most 63/64ths of remaining gas (EIP-150) so the caller always has enough left to handle the failure. Implementing this is optional; **knowing why it exists is not.**
 
 ## How to know it works
+<!-- bite: 714a893c-9f8d-47b7-9656-6606ce1d6548 -->
 
 1. **An infinite loop halts** with `OutOfGas`
 2. **Arithmetic wraps** at 2²⁵⁶
@@ -158,6 +167,7 @@ A text assembler (`PUSH1 5 / PUSH1 3 / ADD`) makes writing test programs far les
 7. **Fuzz it** — random bytes as bytecode should always terminate, never crash the host. **This catches the underflow and PC bugs immediately**
 
 ## Where to stop
+<!-- bite: 50fa487f-430d-403e-85b4-8b45ebb853a8 -->
 
 **Stop after `DELEGATECALL` and the proxy demo.** That's the insight; everything past it is opcode coverage.
 
@@ -168,6 +178,7 @@ A text assembler (`PUSH1 5 / PUSH1 3 / ADD`) makes writing test programs far les
 **Solidity will stop feeling arbitrary.** Nearly every rule in [[web3/03-smart-contracts-with-solidity/index|section 03]] is a consequence of something you implemented here.
 
 ## Related
+<!-- bite: af4e9b70-58d2-4187-9103-25d0f5bc69a8 -->
 
 - [[compilers/10-bytecode-and-virtual-machines|bytecode VMs]] — the direct prerequisite
 - [[web3/02-ethereum-and-the-evm/02-the-evm|the EVM]] — what you're building a toy of

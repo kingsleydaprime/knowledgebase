@@ -2,9 +2,9 @@
 id: b638438e-35cc-4fa8-b880-be87378ae2df
 ---
 
-# Circles and Polygon Filling
+# Circle Drawing
 
-Circles and filled shapes both have to be drawn on the pixel grid with whole numbers.
+A circle has to be drawn on the pixel grid with whole numbers, just like a line.
 
 ## Before you start
 <!-- bite: 40f55116-6732-497e-ade9-a693e2726f24 -->
@@ -14,13 +14,13 @@ You can trace a Bresenham line table ([[computer-graphics/05-line-drawing-and-an
 **After this note you will be able to:**
 1. Use eight-way symmetry to draw a full circle from one octant.
 2. Trace the midpoint circle algorithm by hand and derive its update rules.
-3. Fill a polygon with the scan-line algorithm, handling vertices correctly.
-4. Choose between flood fill and boundary fill, and between 4- and 8-connected.
+3. Trace Bresenham's circle algorithm and say how it differs from the midpoint one.
+4. Say why an ellipse needs two regions and only has four-way symmetry.
 
-## What circle drawing and polygon filling are
+## What circle drawing is
 <!-- bite: cb3f1606-77aa-47e1-8c83-06b1c017270d -->
 
-This lesson covers two jobs: drawing a circle on the pixel grid using only whole numbers, and filling the inside of a shape with colour. Every round button in an app and every coloured shape in a drawing program needs both.
+Circle drawing is choosing which pixels to light so that they look like a circle, using only whole numbers. Every round button in an app and every wheel in a game needs it. The next lesson, [[computer-graphics/10-polygon-filling|Polygon Filling]], colours in the inside of shapes.
 
 Next: the kid version, then the words you need.
 
@@ -29,9 +29,7 @@ Next: the kid version, then the words you need.
 
 A circle looks the same if you flip it left-right, up-down, or across a diagonal. So you only need to draw one-eighth of it carefully — a slice like a pizza wedge — and then copy it eight ways. For each step along that slice you ask the same "which square is closer?" question as with lines.
 
-Filling is colouring in. Either you go row by row like a printer, colouring between the points where the row crosses the outline (scan-line), or you drop a tin of paint inside and let it spread until it hits the edge (seed fill).
-
-**Where the analogy stops working.** Paint that spreads diagonally can squeeze through a gap where two outline pixels only touch at a corner. Real paint wouldn't; an 8-connected fill does.
+**Where the analogy stops working.** A pizza wedge is cut from the middle. The circle's eighth is only its crust: the pixels on the edge, never the inside.
 
 ## Terms used in circles
 <!-- bite: a965ad43-07e9-4c3d-85f6-687e477fce2a -->
@@ -39,15 +37,6 @@ Filling is colouring in. Either you go row by row like a printer, colouring betw
 1. **Octant**: This is one eighth of the circle, a 45° slice. The algorithms compute the octant from $(0, r)$ to the point where $x = y$.
 2. **Eight-way symmetry**: This is the fact that each point $(x, y)$ on a circle centred at the origin gives seven more by swapping and negating coordinates.
 3. **Circle function**: This is $f(x, y) = x^2 + y^2 - r^2$. It is negative inside the circle, zero on it, and positive outside.
-## Terms used in filling
-<!-- bite: 09f5fba2-1ed0-43e8-ad24-4fc5e1a5e38c -->
-
-4. **Scan line**: This is one horizontal row of pixels, at a fixed $y$.
-5. **Edge table**: This is a list of a polygon's edges, each stored with its top $y$, its $x$ at the bottom, and its inverse slope $dx/dy$.
-6. **Active edge table**: This is the subset of edges that cross the current scan line.
-7. **Seed**: This is the one pixel inside the region from which a flood or boundary fill starts.
-8. **4-connected**: This describes moving to the four neighbours up, down, left and right.
-9. **8-connected**: This describes moving to those four plus the four diagonal neighbours.
 
 ## 1. Why not just use the equation?
 <!-- bite: 17d4c522-7ac1-4545-a0fc-87bc9c8d59f1 -->
@@ -186,113 +175,12 @@ For $r = 10$ it gives the same octant as the midpoint algorithm — and it does 
 
 **The midpoint idea also works for ellipses**, but an ellipse has only **four-way symmetry**. Compute one quadrant, **split into two regions at the point where the curve's slope passes −1**: in region 1 (slope shallower than −1) step $x$; in region 2 step $y$ — the same "step the long axis" rule as lines.
 
-## 6. Polygon filling
-<!-- bite: cf784cbf-df4d-47dd-9800-9e2780ef5699 -->
-
-**Filling a polygon means colouring every pixel inside it.** Two families:
-
-- **Scan-line fill** works from the edges, one horizontal line at a time.
-- **Seed fill** (flood fill and boundary fill) starts from one inside pixel and spreads outwards.
-
-## Scan-line algorithm
-<!-- bite: c523f024-1ba8-4a2e-8677-68209c3c2ea9 -->
-
-For each scan line $y$ from the polygon's lowest to highest point:
-
-1. Find where the scan line crosses the polygon's edges.
-2. Sort the crossings by $x$.
-3. **Pair them up — 1st with 2nd, 3rd with 4th — and fill between each pair.** This is the **odd–even rule**: inside between crossings 1 and 2, outside between 2 and 3, inside between 3 and 4.
-
-## Scan-line algorithm: details that matter
-<!-- bite: b4f28f6b-1a50-4e4e-8d3c-d017ab6edcab -->
-
-1. **Horizontal edges are ignored.** The edges next to them cover those pixels.
-2. **Shared vertices.** A vertex shared by two edges would be counted twice. If the two edges lie on *opposite* sides of the scan line (the outline passes through), count it once. If both lie on the *same* side (a peak or valley), count it twice or not at all. **The common trick: include an edge's lower end, exclude its upper end** — this handles both cases automatically.
-3. **Coherence for speed.** Keep an **edge table** with each edge's top $y$, its $x$ at the bottom, and its inverse slope $dx/dy$. On the next scan line, an edge's crossing moves by exactly its inverse slope, **so you add it instead of recomputing.** The edges crossing the current line form the **active edge table**.
-
-## Scan-line worked: a triangle
-<!-- bite: 83a7b8e9-052a-4fa4-a4aa-0486479c191d -->
-
-**Worked — triangle $(2,2)$, $(10,2)$, $(6,8)$, scan line $y = 3$:**
-- Left edge: $dx/dy = (6 - 2)/(8 - 2) = 0.667$, so it crosses at $x = 2 + 0.667 = 2.67$.
-- Right edge: $dx/dy = (6 - 10)/(8 - 2) = -0.667$, so $x = 10 - 0.667 = 9.33$.
-- **Fill pixels $x = 3$ to $9$.** (The bottom edge $y = 2$ is horizontal, so it is ignored.)
-
-As a picture:
-
-![Triangle (2,2), (10,2), (6,8) with scan line y = 3 crossing its edges at x = 2.67 and x = 9.33; pixels 3 to 9 on that row are filled.](images/scanline-triangle.svg)
-
-## Flood fill
-<!-- bite: da2c0f45-8f6e-49ef-86b0-a789f27f037b -->
-
-**Replace every connected pixel of the old (interior) colour with the new colour, starting from a seed.** It stops wherever the colour is not the old colour. **Use it when the region has no single-colour boundary** — recolouring an area of an image.
-
-```text
-flood_fill(x, y, old, new):      # needs old != new, or it never ends
-    if getpixel(x, y) != old: return
-    setpixel(x, y, new)
-    flood_fill(x + 1, y, old, new)
-    flood_fill(x - 1, y, old, new)
-    flood_fill(x, y + 1, old, new)
-    flood_fill(x, y - 1, old, new)
-```
-
-## Boundary fill
-<!-- bite: 29b77fbd-6352-4496-84ee-3b99bb8a7ce0 -->
-
-**Start from a seed inside and fill until you reach the boundary colour.** The boundary must be a single colour.
-
-```text
-boundary_fill(x, y, fill, boundary):
-    c = getpixel(x, y)
-    if c != boundary and c != fill:
-        setpixel(x, y, fill)
-        boundary_fill(x + 1, y, fill, boundary)
-        boundary_fill(x - 1, y, fill, boundary)
-        boundary_fill(x, y + 1, fill, boundary)
-        boundary_fill(x, y - 1, fill, boundary)
-```
-
-| | Flood fill | Boundary fill |
-|---|---|---|
-| Stops when | Colour is no longer the old interior colour | Colour is the boundary colour |
-| Needs | A region of one interior colour | An outline of one boundary colour |
-| Typical use | Recolouring part of an image | Filling a drawn shape |
-
-## 4-connected versus 8-connected
-<!-- bite: af51ec93-1028-42b2-91af-631094e1263f -->
-
-**This is which neighbours the fill spreads to** — what "4-connected polygons, 8-connected polygons" in class notes means.
-
-**The key difference is leaking.** A boundary drawn as a diagonal line has pixels that touch only at corners:
-
-```text
- . . . # .        A 4-connected fill cannot step diagonally,
- . . # . .        so it stays on its side of this line.
- . # . . .        An 8-connected fill steps through the
- # . . . .        corner gaps and leaks out.
-```
-
-- **A 4-connected fill is safe with an 8-connected boundary.**
-- **An 8-connected fill needs a 4-connected boundary** (no diagonal gaps). It is useful for thin shapes a 4-connected fill would miss.
-
-> **The recursive versions overflow the stack on large regions** — a 1000 × 1000 region is a million nested calls. In practice use an explicit stack or queue, or fill whole horizontal runs at once (a **span fill**).
-
-## Seeing 4- and 8-connected
-<!-- bite: cbfc05d7-52f0-4f56-8a30-0a9637fb8072 -->
-
-Left and middle: the neighbours each kind of fill spreads to from the dark pixel. Right: a boundary drawn as a diagonal line touches only at corners, so an 8-connected fill slips through the gaps (red).
-
-![Three panels: the four up-down-left-right neighbours of a pixel, the eight neighbours including diagonals, and a diagonal boundary where an 8-connected fill leaks through the corner gaps.](images/fill-4-vs-8-connected.svg)
-
 ## Common pitfalls
 <!-- bite: cbf74ffc-90f8-4935-9f47-3fdd9d2775a5 -->
 
 1. **Stopping the octant at the wrong place.** Stop when $x \ge y$; going further duplicates the next octant.
 2. **Using $p_0 = 5/4 - r$ with integers.** Use $1 - r$.
-3. **Counting every shared vertex twice** in scan-line fill — peaks then break the odd–even pairing.
-4. **Flood fill with old == new** never terminates.
-5. **Recursive fill on a big region** — stack overflow.
+3. **Mixing the two start values.** The midpoint algorithm starts at $p_0 = 1 - r$; Bresenham's starts at $d_0 = 3 - 2r$. Their updates differ too.
 
 ## Check your understanding
 <!-- bite: 43261169-5806-40b0-906a-3892993bd3d6 -->
@@ -330,37 +218,6 @@ Try each one before you open the answer.
 
    </details>
 
-4. <!-- q: gap id="c134ce8f" answers="1;7" -->
-   Fill in the gaps. Triangle (0, 0), (9, 0), (3, 6), scan line y = 2. Work out where the line crosses the two slanted edges, then fill between them: pixels x = ___ to x = ___.
-
-   <details><summary>Answer</summary>
-
-   1 to 7. The left edge has dx/dy = 3/6 = 0.5, so x = 0 + 2 × 0.5 = 1. The right edge has dx/dy = −6/6 = −1, so x = 9 − 2 = 7. The bottom edge y = 0 is horizontal and ignored.
-
-   </details>
-
-5. <!-- q: mcq id="9c5a65a5" -->
-   You fill inside a circle drawn with an 8-connected outline using an 8-connected flood fill. What might happen?
-
-   - [ ] Nothing, it fills perfectly
-   - [x] It leaks through the corner gaps of the diagonal parts and fills the outside
-   - [ ] It fills only the outline
-
-   <details><summary>Answer</summary>
-
-   It can leak through the corner gaps of the diagonal parts of the outline and fill the outside. A 4-connected fill is safe with an 8-connected boundary.
-
-   </details>
-
-6. <!-- q: open id="b6ce134d" -->
-   A scan line passes exactly through a vertex where the outline goes up then down (a peak). How should that crossing be counted, and what goes wrong if you count it once?
-
-   <details><summary>Answer</summary>
-
-   Twice (or zero times). Counting once leaves an odd number of crossings, so the pairing shifts and the span outside the shape gets filled.
-
-   </details>
-
 ## Check your understanding: worked problems
 <!-- bite: 2a751c8d-7662-4670-935a-9d9295901e2a -->
 
@@ -384,16 +241,7 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
-3. <!-- q: gap id="f6d17fd9" answers="2;6" -->
-   Fill in the gaps. Triangle (0, 0), (8, 0), (4, 8), scan line y = 4. The scan-line fill colours pixels x = ___ to x = ___.
-
-   <details><summary>Answer</summary>
-
-   2 to 6. The left edge has dx/dy = 0.5, so it crosses at x = 0 + 4 × 0.5 = 2. The right edge has dx/dy = −0.5, so x = 8 − 2 = 6.
-
-   </details>
-
-4. <!-- q: grid id="e022fe50" cols="7" rows="7" answer="0,5 1,5 2,5 3,4" given="0,5" axes="true" -->
+3. <!-- q: grid id="e022fe50" cols="7" rows="7" answer="0,5 1,5 2,5 3,4" given="0,5" axes="true" -->
    Midpoint circle, r = 5, centre at the origin. Light the octant the algorithm computes, from (0, 5) to the 45° point.
 
    <details><summary>Answer</summary>
@@ -402,7 +250,7 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
-5. <!-- q: grid id="570bd300" cols="7" rows="7" answer="0,2 0,3 0,4 1,1 1,5 2,0 2,6 3,0 3,6 4,0 4,6 5,1 5,5 6,2 6,3 6,4" given="3,6 4,6 5,5" axes="true" -->
+4. <!-- q: grid id="570bd300" cols="7" rows="7" answer="0,2 0,3 0,4 1,1 1,5 2,0 2,6 3,0 3,6 4,0 4,6 5,1 5,5 6,2 6,3 6,4" given="3,6 4,6 5,5" axes="true" -->
    A circle of radius 3 is centred on pixel (3, 3). Its computed octant is lit: (3,6) (4,6) (5,5). Use eight-way symmetry to light the rest of the circle.
 
    <details><summary>Answer</summary>
@@ -414,22 +262,21 @@ Work each one out on paper first, then type your answer.
 ## Practice — independent task
 <!-- bite: 1d617cf2-adce-4aff-a84a-295ac5166cac -->
 
-Write `scanline_fill(vertices)` returning the set of filled pixels, using an edge table and the lower-end-included rule. **Done when** the triangle $(2,2)$, $(10,2)$, $(6,8)$ fills $x = 3$ to $9$ on $y = 3$, and a concave "W" shape fills correctly through its valleys.
+Write `bresenham_circle_octant(r)` from the rules in section 4, next to `midpoint_circle_octant` above. **Done when** the two return the same octant for $r = 5, 10, 13, 17$ and $40$, and `eight_way` turns the $r = 10$ octant into 56 pixels.
 
 ## Before moving on
 <!-- bite: c79c215c-e51f-4ac3-921e-e328507d890d -->
 
-**Next:** [[computer-graphics/10-clipping|Clipping]] — throwing away what is outside the window before you spend time drawing it.
+You can draw a whole circle from one octant, trace the midpoint and Bresenham circle algorithms, and say why an ellipse needs two regions. **Next:** [[computer-graphics/10-polygon-filling|Polygon Filling]]. A circle so far is only its outline; next you colour in the inside of shapes.
 
 ## Related
 <!-- bite: 55074018-c13e-4a52-9a75-776b0c6d48ff -->
 - [[computer-graphics/07-line-drawing-and-antialiasing-5|Line Drawing 5: the midpoint view]]
-- [[computer-graphics/24-rasterisation|Rasterisation]] — the modern triangle-coverage approach (edge functions) that replaced scan-line fill in hardware
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson
 <!-- bite: 8d913885-f60c-4db7-a21c-ba9f06c0f775 -->
 
-**Level:** Intermediate. **Covers:** Drawing circles with integers only (eight-way symmetry, the midpoint and Bresenham circle algorithms, ellipses), then colouring the inside of shapes: scan-line fill with edge tables, flood fill, boundary fill, and 4- versus 8-connectivity.
+**Level:** Intermediate. **Covers:** Drawing circles with integers only: eight-way symmetry, the midpoint and Bresenham circle algorithms, and ellipses.
 
-Part 1 of the course. Builds on the midpoint idea from [[computer-graphics/07-line-drawing-and-antialiasing-5|note 07]].
+Part 1 of the course. Builds on the midpoint idea from [[computer-graphics/07-line-drawing-and-antialiasing-5|note 07]]. Polygon filling, which used to share this lesson, is now [[computer-graphics/10-polygon-filling|the next one]].

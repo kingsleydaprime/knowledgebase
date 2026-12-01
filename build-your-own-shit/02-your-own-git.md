@@ -1,8 +1,13 @@
+---
+id: 30c5bdd9-657d-46a5-98bc-227b9478b196
+---
+
 # Build Your Own Git
 
 **[Intermediate]** — The build that most changes how you use a tool you already use daily. Git's data model is small enough to implement in a weekend and explains every command you've ever been confused by.
 
 ## What you're building
+<!-- bite: a841f2f4-99ab-4ed2-a71a-eb0940b22016 -->
 
 A content-addressable object store plus the commands that operate on it: `init`, `hash-object`, `cat-file`, `write-tree`, `commit`, `log`, `branch`, `checkout`, `diff`. By the end, **real Git will be able to read your repository** — that's the test that makes this satisfying.
 
@@ -11,6 +16,7 @@ A content-addressable object store plus the commands that operate on it: `init`,
 **Why this one:** you already know Git's *interface*. Implementing it converts that into knowing its *model*, and the model is genuinely elegant — four object types and a pointer.
 
 ## What you need first
+<!-- bite: a087ae28-73fa-49cb-a109-49be04643213 -->
 
 | You should know | Where |
 |---|---|
@@ -24,6 +30,7 @@ A content-addressable object store plus the commands that operate on it: `init`,
 You **don't** need: network programming, compression theory (zlib is a library call), or cryptography beyond calling a hash function.
 
 ## The build order
+<!-- bite: 6694861b-09eb-490b-8e7c-4da4fb18016b -->
 
 ### 1. `init` — create the directory structure
 
@@ -156,6 +163,7 @@ For line-level output you need a diff algorithm — **Myers' algorithm** is the 
 **Watch for:** the merge base is a graph problem — LCA on a DAG, not a tree, so a node can have several. → [[dsa/02-data-structures/09-graphs/index|Graphs]]
 
 ## Per-language toolkit
+<!-- bite: 881b6cb5-261d-43ec-8b50-75a7d2037a38 -->
 
 | Milestone | C | C++ | Rust | Go | Python | JS/Node |
 |---|---|---|---|---|---|---|
@@ -180,6 +188,7 @@ For line-level output you need a diff algorithm — **Myers' algorithm** is the 
 > **Whatever you choose, verify against real Git at every milestone.** `git cat-file -p <hash>` on objects you created is the tightest feedback loop in this project.
 
 ## The parts that will bite you
+<!-- bite: f33d009b-d21f-4ab8-b528-b53c94c05ebe -->
 
 **The 20-byte raw SHA in tree entries.** Everything else is 40-hex. This one is binary. It's the most common bug.
 
@@ -198,6 +207,7 @@ For line-level output you need a diff algorithm — **Myers' algorithm** is the 
 **Empty directories don't exist in Git.** Trees contain files; a directory with no files has nothing to record. This surprises people and it's why `.gitkeep` is a convention.
 
 ## How to know it works
+<!-- bite: 295e677c-cab2-4a64-b7ad-c5dd3306b2eb -->
 
 **The interoperability test is the whole point:**
 
@@ -226,6 +236,7 @@ git hash-object a.txt         #
 **Unit-test the object codec** separately: serialise → deserialise → compare. And test with awkward content — empty files, files with NUL bytes, filenames with spaces and unicode.
 
 ## Where to stop
+<!-- bite: d53afcb9-dbf3-4936-9483-3c9d85b8aa05 -->
 
 **Stop after `checkout`, or after `merge` if you want the full satisfaction.** You'll have learned:
 
@@ -245,6 +256,7 @@ Compare with what you learned in [[git/index|the git course]] — the difference
 ---
 
 ## Related
+<!-- bite: 071701ad-99eb-4075-bb9b-e4d313d99a0f -->
 - [[git/01-how-git-works|How Git Actually Works]] — the specification for this project
 - [[git/03-the-three-trees|The Three Trees]] — what the index milestone implements
 - [[git/16-power-tools|Git: Power Tools]] — what you're choosing not to build

@@ -1,8 +1,13 @@
+---
+id: 2b0f0430-7f27-4c39-9aac-4ba07f0f9f72
+---
+
 # Track 1 — The Digital Simulator (See the Datapath)
 
 **[Advanced]** — A weekend. Produces a **clickable circuit** where you single-step the clock and watch buses light up. The track that makes "datapath" stop being a word and start being a thing.
 
 ## Why this track
+<!-- bite: 4972bb82-afdc-4306-9024-4e740966f465 -->
 
 Track 3's emulator tells you what PRIME-1 *does*. It tells you nothing about what a processor *is*.
 
@@ -11,6 +16,7 @@ Track 3's emulator tells you what PRIME-1 *does*. It tells you nothing about wha
 **The thing you will actually learn is the control unit** — the table that turns an opcode into the twelve signals steering everything else. In the emulator that logic hides inside `if op == ...`. In a circuit there *is* no `if`; there is a ROM, and its contents are the CPU's entire personality.
 
 ## The tool
+<!-- bite: a404f312-2269-4b54-9f5e-6e077b7acb6d -->
 
 **[Digital](https://github.com/hneemann/Digital)** — free, offline, Java, actively maintained. Built for exactly this: it has a register file, RAM, ROM and ALU components, a clock you can single-step, and it shows values on every wire as you go.
 
@@ -19,6 +25,7 @@ Track 3's emulator tells you what PRIME-1 *does*. It tells you nothing about wha
 **Why not draw it on paper?** Because a circuit that has never run is almost certainly wrong, and you will not find out which part.
 
 ## What you're building
+<!-- bite: 29f8cef8-5235-4e99-94e5-1409d143e2ed -->
 
 ```text
                    ┌─────────────────────────────────────────┐
@@ -63,6 +70,7 @@ Track 3's emulator tells you what PRIME-1 *does*. It tells you nothing about wha
 Six blocks and four multiplexers. **That is a processor.**
 
 ## The control unit — the part that matters
+<!-- bite: 75aebc34-f72e-4ce8-ae25-17c0bdc70c65 -->
 
 Everything above except the control unit is a component you already understand from [[how-computers-work/index|How Computers Work]]. The control unit is new, and it is the whole intellectual content of this track.
 
@@ -117,6 +125,7 @@ Here is the complete table. **Type this into a ROM component and your CPU knows 
 > **This is the single best argument for building a CPU rather than reading about one.** The spec looked complete. It wasn't.
 
 ## Milestones
+<!-- bite: d2ecc0f1-54c1-4f1e-bcad-dc7aee7eb99e -->
 
 Follow the master guide's build order. Each one runs in the simulator.
 
@@ -173,6 +182,7 @@ Add the jump MUX and the `Link` path writing `PC+1` into R7.
 Load the assembled reference program into the instruction ROM and run. **R1 = 55.**
 
 ## The reference model
+<!-- bite: 59fd85d5-9a3a-423e-8e22-b6930671f7a6 -->
 
 Before wiring anything, run this. It is the same datapath **structured exactly like the circuit** — every decision made by a control signal, with no `if` on the opcode anywhere in the execution path.
 
@@ -426,6 +436,7 @@ datapath: passed
 The differential test at the end is the technique the master guide insists on: the datapath and the track-3 emulator must agree on **every register and the cycle count**. When your circuit disagrees, run both and find the first cycle where they diverge.
 
 ## The parts that will bite you
+<!-- bite: eed1186e-e205-48d8-bd9e-b2f51de6e46b -->
 
 - **Combinational loops.** If you accidentally wire an output back to an input with no register in the path, the simulator will oscillate or refuse to settle. Every loop must pass through the PC register or the register file. This is [[how-computers-work/06-memory/01-latches-and-flip-flops|module 24]]'s feedback, and here it is a bug rather than a feature.
 - **Forgetting `RegBSrc`.** Stores will write the wrong value and you will chase it for an hour.
@@ -435,6 +446,7 @@ The differential test at the end is the technique the master guide insists on: t
 - **Clock speed.** Run it single-stepped first. Only switch to a free-running clock once the reference program works.
 
 ## How to know it works
+<!-- bite: 82cb439c-03c8-4476-b5ef-4f537230df66 -->
 
 1. **Per-milestone**, as above — each one is separately testable.
 2. **The reference program gives 55.**
@@ -442,6 +454,7 @@ The differential test at the end is the technique the master guide insists on: t
 4. **The control ROM matches the table** — re-read it entry by entry. A single wrong bit produces bafflingly specific misbehaviour.
 
 ## Where to stop
+<!-- bite: 514035f6-c5b7-4464-9153-47e9c701b80d -->
 
 **Stop when the reference program produces 55 and you have single-stepped through the loop at least once**, watching the branch fire.
 
@@ -450,6 +463,7 @@ The differential test at the end is the technique the master guide insists on: t
 **Not worth adding here:** pipelining. It changes every timing assumption in the design and is better attempted as a second CPU.
 
 ## Related
+<!-- bite: 53951779-42bc-442e-8060-281a6646032d -->
 
 - [[build-your-own-shit/17-your-own-cpu/index|PRIME-1 index and ISA spec]]
 - [[build-your-own-shit/17-your-own-cpu/03-python-emulator|Track 3 — Python emulator]] — build this first; it is your oracle

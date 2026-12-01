@@ -1,8 +1,13 @@
+---
+id: 473cec33-1539-45ee-a436-c23148519797
+---
+
 # Track 4 — The Breadboard (Touch the Machine)
 
 **[Advanced]** — Weeks, not evenings. £150–250 of parts. Produces a **physical computer** you can put a scope on. The slowest track by a wide margin, and the one nobody who finishes it ever forgets.
 
 ## An honest warning before you buy anything
+<!-- bite: f4aa4dbd-f329-42df-acc2-1dd47148237a -->
 
 **Do not build 16-bit PRIME-1 on a breadboard.** A 16-bit bus is 16 wires, and every register, every MUX and every memory connection multiplies that. You would be hand-wiring well over a thousand connections, and a single loose one produces a fault that looks like a logic bug.
 
@@ -23,6 +28,7 @@
 **So why do it?** Because after tracks 1–3, PRIME-1 is a diagram and a program. Here it is a board that draws current and gets warm, where you can put a scope probe on the carry line and *watch the ripple* from [[how-computers-work/05-combinational/02-adders|module 21]] as a real propagation delay. Some things only become real when they are physical.
 
 ## Prerequisites beyond the other tracks
+<!-- bite: 257405a1-a4c5-4b41-a940-8dabab543460 -->
 
 **Do tracks 3 and 1 first.** Debugging hardware without a known-good reference implementation is miserable. You need to be able to say "on cycle 12 the emulator has R2 = 9, so what does my board have?"
 
@@ -37,6 +43,7 @@
 **An oscilloscope is optional.** A logic analyser is more useful for digital work and a tenth of the price.
 
 ## The build, scaled down
+<!-- bite: a6b01649-0cc9-440b-b9c5-96d58e4a51fc -->
 
 ### PRIME-1/8 changes from the spec
 
@@ -87,6 +94,7 @@
 8. **Run the reference program.**
 
 ## The control ROM image
+<!-- bite: 3f074e4d-7b2e-40f0-94fa-d36ee8a5d1f9 -->
 
 Burn this to the AT28C16. **It is generated from the same control table tracks 1 and 2 use**, so your board cannot silently disagree with your simulator.
 
@@ -216,6 +224,7 @@ control_rom: passed
 **Note the bit layout is grouped deliberately.** Signals that drive the same part of the board share an EEPROM output byte, so one chip's outputs run to one region rather than criss-crossing the whole build. **Plan this before you wire, not after.**
 
 ## The parts that will bite you
+<!-- bite: 86588cf4-78b1-4336-940e-4f6a14700d44 -->
 
 These are hardware problems, and none of them look like logic bugs — which is what makes them expensive.
 
@@ -228,6 +237,7 @@ These are hardware problems, and none of them look like logic bugs — which is 
 - **Switch bounce.** Your manual step button will produce several edges per press unless debounced. A 74HC14 Schmitt trigger with an RC, or a proper debounce circuit, is mandatory — otherwise the PC jumps 3 or 4 at a time and you will blame your logic.
 
 ## How to know it works
+<!-- bite: d109d671-14c5-4cb0-8bbb-3829efc394d1 -->
 
 1. **Continuity-test every bus line before powering on.** Ten minutes with a multimeter saves hours.
 2. **Test each subsystem standing alone** before connecting it to anything.
@@ -236,6 +246,7 @@ These are hardware problems, and none of them look like logic bugs — which is 
 5. **Diff against the emulator.** Step your board one cycle at a time and compare register LEDs with `prime1.py`'s trace. The cycle where they diverge is your bug.
 
 ## Where to stop
+<!-- bite: 527542a4-0d2e-4539-9188-762f88fd9bbc -->
 
 **Stop at milestone 6** if you are running out of enthusiasm. A board that fetches instructions and shows control signals lighting up already delivers most of the insight, and it is a genuine achievement.
 
@@ -244,12 +255,14 @@ These are hardware problems, and none of them look like logic bugs — which is 
 **Do not** try to widen it to 16 bits, add pipelining, or attach real peripherals. Build the small one, understand it, and do the ambitious version on an FPGA in [[build-your-own-shit/17-your-own-cpu/02-verilog|track 2]] where wires are free.
 
 ## If you'd rather follow a proven design
+<!-- bite: ea73f502-09b1-4d88-b764-d1ca014f46bf -->
 
 **[Ben Eater's 8-bit breadboard computer](https://eater.net/8bit)** is the canonical version of this project — an excellent video series with a parts list, PCB options, and every mistake already made for you. Its architecture differs from PRIME-1/8 (it is bus-oriented with a microcoded control unit) but the concepts map directly.
 
 **There is no shame in following it rather than my scaled spec.** A working machine you understand beats a half-built one of your own design. Build his, then modify the control EEPROM to add an instruction — that single change proves you understand the control unit, which is the real lesson.
 
 ## Related
+<!-- bite: 55e6fad5-522f-415c-b011-b6d94a93663f -->
 
 - [[build-your-own-shit/17-your-own-cpu/index|PRIME-1 index and ISA spec]]
 - [[build-your-own-shit/17-your-own-cpu/01-digital-simulator|Track 1]] — the control table this ROM is generated from

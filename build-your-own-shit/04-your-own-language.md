@@ -1,8 +1,13 @@
+---
+id: 1b549fc8-4cf2-47d8-a7b6-e32b275e2af6
+---
+
 # Build Your Own Language
 
 **[Intermediate → Advanced]** — The deepest single lesson on this list. A weekend gets you a working interpreter; everything after that is optimisation or rigour.
 
 ## What you're building
+<!-- bite: 67137e03-6bed-4dcf-96dd-1a157580dc56 -->
 
 A small dynamically-typed language with variables, arithmetic, control flow, functions, and closures — first as a tree-walking interpreter, then optionally recompiled to a bytecode VM.
 
@@ -13,6 +18,7 @@ By the end **you will run a non-trivial program written in your own language.** 
 **Why this one:** every other program you write runs on top of something like this. Building one converts "I use a language" into "I know what a language _is_" — and the tree-walker milestone arrives fast enough to stay motivating.
 
 ## What you need first
+<!-- bite: 91fe0cfd-a062-48c1-99a4-e15b5c764cd9 -->
 
 | You should know                                 | Where                                                                          |
 | ----------------------------------------------- | ------------------------------------------------------------------------------ |
@@ -26,6 +32,7 @@ By the end **you will run a non-trivial program written in your own language.** 
 **[Crafting Interpreters](https://craftinginterpreters.com) is the companion to this guide.** It builds exactly this — a tree-walker in Java, then a bytecode VM in C — and it's free. This guide is the language-agnostic map; that book is the detailed walkthrough.
 
 ## The build order
+<!-- bite: 8f371632-44d4-46c2-866b-abb5f402c98b -->
 
 ### 1. Lexer
 
@@ -151,6 +158,7 @@ Arrays and maps · string methods · a small builtin library (`len`, `print`, `c
 **Classes are the natural extension** if you took the VM path — _Crafting Interpreters_ covers them, and method dispatch plus inheritance is where inline caching starts to matter.
 
 ## Per-language toolkit
+<!-- bite: d6331157-b783-4c34-84d7-98922f529317 -->
 
 | Milestone       | C                        | C++             | Rust                       | Go                       | Python             | JS/Node            |
 | --------------- | ------------------------ | --------------- | -------------------------- | ------------------------ | ------------------ | ------------------ |
@@ -175,6 +183,7 @@ Arrays and maps · string methods · a small builtin library (`len`, `print`, `c
 > **Recommendation: build the tree-walker in whatever you're fastest in, then rebuild the VM in C or Rust.** That's the book's structure and it works — you learn the semantics first without fighting a language, then the implementation properly.
 
 ## The parts that will bite you
+<!-- bite: 759435a2-fbbb-4f9c-872b-f1c80f34acd3 -->
 
 **No spans.** Add them from token one, or every error says "error somewhere".
 
@@ -193,6 +202,7 @@ Arrays and maps · string methods · a small builtin library (`len`, `print`, `c
 **`nil` semantics.** Is `nil == false`? Is accessing a field on `nil` an error? Decide, write it down, and be consistent.
 
 ## How to know it works
+<!-- bite: 54953b5f-4c82-4c87-8ffc-1163e1c1a48a -->
 
 **A test suite of programs with expected output** is the right structure — a directory of `.lang` files each with the output as a comment, and a runner that diffs.
 
@@ -219,6 +229,7 @@ a JSON parser      — written IN your language: the real test
 **Fuzz the parser.** It should never panic, only produce errors.
 
 ## Where to stop
+<!-- bite: d600fea9-5fe9-4777-b631-b4aef7fe4165 -->
 
 **Stop after closures if you want the concept. Stop after the bytecode VM if you want the craft.**
 
@@ -237,6 +248,7 @@ You'll have learned:
 ---
 
 ## Related
+<!-- bite: ed29788a-ba3f-4690-92e8-3d192e44dc65 -->
 
 - [[compilers/index|Compilers]] — the whole domain, written to unblock this
 - [[compilers/03-parsing|Parsing]] · [[compilers/10-bytecode-and-virtual-machines|Bytecode VMs]] · [[compilers/11-garbage-collection|GC]]
