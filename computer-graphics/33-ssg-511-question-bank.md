@@ -16,7 +16,7 @@
 
 **(b)** With illustration, derive an expression to execute Bresenham's algorithm with slope greater than one. Given two end points $A(1,1)$ and $B(3,11)$, construct a table and produce the plot to rasterise A and B. *(15 marks)* → [[computer-graphics/06-line-drawing-and-antialiasing-4|note 06]]
 
-**(c)** A particle is animated in $\mathbb R^3$ so that it starts at $(0,0,0)$ at $t = 0$ and arrives at $(4,0,2)$ at $t = 1$. The initial velocity is $(6,0,0)$ and the final velocity is $(0,0,3)$. The motion is modelled with a degree-three Bézier curve $B(t)$. → [[computer-graphics/17-curves-3|notes 17]]–[[computer-graphics/18-curves-4|18]]
+**(c)** A particle is animated in $\mathbb R^3$ so that it starts at $(0,0,0)$ at $t = 0$ and arrives at $(4,0,2)$ at $t = 1$. The initial velocity is $(6,0,0)$ and the final velocity is $(0,0,3)$. The motion is modelled with a degree-three Bézier curve $B(t)$. → [[computer-graphics/18-curves-3|notes 17]]–[[computer-graphics/19-curves-4|18]]
 - (i) Derive the equations for computing the position and velocity of the particle AND give the control points $P_1$ and $P_2$. *(6 marks)*
 - (ii) Find the position of the particle at $t = \tfrac12$. *(3 marks)*
 - (iii) The "first half" of the curve is $B_1(t) = B(t/2)$. Express $B_1(t)$ as a degree-three Bézier curve by giving its four control points. *(6 marks)*
@@ -31,7 +31,7 @@ Refer to Fig. 1 — a square with vertices $B(-1,1)$, $C(1,1)$, $A(-1,-1)$, $D(1
 
 ### Question 3 *(10 marks)*
 
-The inkjet technology is widely used in industry for marking and coding, and reposes on the emission of charged droplets at high velocity and high frequency. Give a detailed step-by-step account of the numerical modelling of the ink jet breakup process in COMSOL Multiphysics. → [[computer-graphics/33-comsol-ink-jet-breakup|note 33]] *(not in the lecture notes; taken from a published COMSOL paper)*
+The inkjet technology is widely used in industry for marking and coding, and reposes on the emission of charged droplets at high velocity and high frequency. Give a detailed step-by-step account of the numerical modelling of the ink jet breakup process in COMSOL Multiphysics. → [[computer-graphics/34-comsol-ink-jet-breakup|note 33]] *(not in the lecture notes; taken from a published COMSOL paper)*
 
 ### Question 4 *(10 marks)*
 
@@ -112,17 +112,17 @@ All in the line drawing notes, [[computer-graphics/03-line-drawing-and-antialias
 4. Describe how to clip a Bézier curve against a screen rectangle.
 5. Apply Cohen–Sutherland to $P_1(40,15)$–$P_2(75,45)$ and $P_3(70,20)$–$P_4(100,10)$ against the window $A(50,10)$, $B(80,10)$, $C(80,40)$, $D(50,40)$.
 
-**B-8.** The derivative of a Bézier curve: $B(t) = \sum_{i=0}^n P_iB_{n,i}(t)$, $B_{n,i}(t) = \frac{n!}{i!(n-i)!}t^i(1-t)^{n-i}$, $\frac{d}{dt}B_{n,i}(t) = n(B_{n-1,i-1}(t) - B_{n-1,i}(t))$, so $B'(t) = \sum_{i=0}^{n-1}B_{n-1,i}(t)\,n(P_{i+1} - P_i)$ — a degree-$(n-1)$ Bézier with control points $Q_i = n(P_{i+1} - P_i)$. *(Signs and ranges in the pasted original were garbled; this is the standard form — check against the slides.)* A particle starts at $(1,0,1)$ at $t = 0$ and arrives at $(5,2,4)$ at $t = 1$, with initial velocity $(6,0,0)$ and final velocity $(0,0,3)$, on a cubic Bézier. → [[computer-graphics/17-curves-3|note 17]]
+**B-8.** The derivative of a Bézier curve: $B(t) = \sum_{i=0}^n P_iB_{n,i}(t)$, $B_{n,i}(t) = \frac{n!}{i!(n-i)!}t^i(1-t)^{n-i}$, $\frac{d}{dt}B_{n,i}(t) = n(B_{n-1,i-1}(t) - B_{n-1,i}(t))$, so $B'(t) = \sum_{i=0}^{n-1}B_{n-1,i}(t)\,n(P_{i+1} - P_i)$ — a degree-$(n-1)$ Bézier with control points $Q_i = n(P_{i+1} - P_i)$. *(Signs and ranges in the pasted original were garbled; this is the standard form — check against the slides.)* A particle starts at $(1,0,1)$ at $t = 0$ and arrives at $(5,2,4)$ at $t = 1$, with initial velocity $(6,0,0)$ and final velocity $(0,0,3)$, on a cubic Bézier. → [[computer-graphics/18-curves-3|note 17]]
 - (a) Give $P_0, P_1, P_2, P_3$.
 - (b) Find the position at $t = \tfrac12$ (the source read "t = 12").
 - (c) Express the first half $B_1(t) = B(t/2)$ as a cubic Bézier by its four control points.
 
-**B-9.** A cubic Bézier with $P_0 = (0,0)$, $P_1 = (2,0)$, $P_2 = (0,2)$, $P_3 = (4,4)$ (the source labelled the last two $P_3$, $P_4$). → [[computer-graphics/18-curves-4|note 18]]
+**B-9.** A cubic Bézier with $P_0 = (0,0)$, $P_1 = (2,0)$, $P_2 = (0,2)$, $P_3 = (4,4)$ (the source labelled the last two $P_3$, $P_4$). → [[computer-graphics/19-curves-4|note 18]]
 - (a) Sketch and label the control points and the control polygon.
 - (b) Use de Casteljau to compute $B(\tfrac12)$.
 - (c) Sketch the curve approximately, to scale, showing the initial and final points and slopes.
 
-**B-10.** A particle in $\mathbb R^2$ on a cubic Bézier: at $t = 0$ it is at $(0,0)$ with velocity $(6,0)$; at $t = 1$ at $(0,4)$ with velocity $(-12,0)$. → [[computer-graphics/17-curves-3|notes 17]]–[[computer-graphics/18-curves-4|18]]
+**B-10.** A particle in $\mathbb R^2$ on a cubic Bézier: at $t = 0$ it is at $(0,0)$ with velocity $(6,0)$; at $t = 1$ at $(0,4)$ with velocity $(-12,0)$. → [[computer-graphics/18-curves-3|notes 17]]–[[computer-graphics/19-curves-4|18]]
 - a. The control points $P_0$…$P_3$.
 - b. Draw them and the control polygon.
 - c. Calculate $B(\tfrac12)$, showing the work on the same graph.
@@ -138,18 +138,18 @@ All in the line drawing notes, [[computer-graphics/03-line-drawing-and-antialias
 1. Define antialiasing. → note 08
 2. Translate triangle $A(0,0)$, $B(5,0)$, $C(5,5)$ by 2 units in $x$ and 3 in $y$. → note 14
 3. What is the computational complexity of basic DDA? Of Bresenham? What makes Bresenham more efficient? → note 05 (complexity)
-4. **(a)** Describe in detail an algorithm that returns the minimum distance from a point to a line segment in 2D. Include all assumptions and calculations. → [[computer-graphics/18-curves-4|note 18]]
-5. **(b)** A quadratic Bézier $P(t) = (1-t)^2P_1 + 2t(1-t)P_2 + t^2P_3$, $0 \le t \le 1$. Describe an algorithm that draws it with straight lines only, to within tolerance $\sigma$. You may use (a) and assume a line-drawing routine. → [[computer-graphics/18-curves-4|note 18]]
-6. **(c)** Find a Bézier curve through $(0,5)$ with slope 2 and through $(6,1)$ with slope 3. Sketch it. → [[computer-graphics/17-curves-3|note 17]], worked (c)
+4. **(a)** Describe in detail an algorithm that returns the minimum distance from a point to a line segment in 2D. Include all assumptions and calculations. → [[computer-graphics/19-curves-4|note 18]]
+5. **(b)** A quadratic Bézier $P(t) = (1-t)^2P_1 + 2t(1-t)P_2 + t^2P_3$, $0 \le t \le 1$. Describe an algorithm that draws it with straight lines only, to within tolerance $\sigma$. You may use (a) and assume a line-drawing routine. → [[computer-graphics/19-curves-4|note 18]]
+6. **(c)** Find a Bézier curve through $(0,5)$ with slope 2 and through $(6,1)$ with slope 3. Sketch it. → [[computer-graphics/18-curves-3|note 17]], worked (c)
 
 ## Still to confirm with the lecturer
 
 - Rows 2–5 of the "five areas of improvement in GUI operations" list ([[computer-graphics/01-introduction-to-computer-graphics|note 01]]) — written from slide titles only.
 - Whether there are COMSOL slides for Q3.
-- The lecturer's version of Chaikin's algorithm ([[computer-graphics/19-curves-5|note 19]], §7).
+- The lecturer's version of Chaikin's algorithm ([[computer-graphics/15-chaikins-algorithm|note 15]]).
 - The figures and matrices flagged ⚠️ above.
 
 ## Related
-- [[computer-graphics/34-ssg-511-formula-sheet|Formula sheet]] — everything you need to memorise, on one page
-- [[computer-graphics/30-practice-exercises|Part 2 practice exercises]] — the modern-pipeline exercises
+- [[computer-graphics/35-ssg-511-formula-sheet|Formula sheet]] — everything you need to memorise, on one page
+- [[computer-graphics/31-practice-exercises|Part 2 practice exercises]] — the modern-pipeline exercises
 - [[computer-graphics/index|Computer graphics map]]

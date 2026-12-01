@@ -98,7 +98,7 @@ A particle moves in $\mathbb{R}^2$ along a cubic Bézier curve $B(t)$, $0 \le t 
 
 ![The particle path: control points P0(1,2), P1(4,3), P2(9,4), P3(10,2) with the control polygon dashed; the curve leaves P0 towards P1 and arrives at P3 from P2, passing B(1/2) = (6.25, 3.125)](images/paper-m2-q1c-particle.svg)
 
-**Revise:** [[computer-graphics/17-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]].
+**Revise:** [[computer-graphics/18-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]].
 
 </details>
 
@@ -113,7 +113,7 @@ $B(\tfrac12) = ($ ___ , ___ $)$
 
 $$B\!\left(\tfrac12\right) = \frac{P_0 + 3P_1 + 3P_2 + P_3}{8} = \frac{(1 + 12 + 27 + 10,\ 2 + 9 + 12 + 2)}{8} = \frac{(50, 25)}{8} = (6.25,\ 3.125).$$
 
-**Revise:** [[computer-graphics/17-curves-3|Curves 3]].
+**Revise:** [[computer-graphics/18-curves-3|Curves 3]].
 
 </details>
 
@@ -139,7 +139,7 @@ $$R_0 = (6.25,\ 3.125),\quad R_1 = (8,\ 3.25),\quad R_2 = (9.5,\ 3),\quad R_3 = 
 
 Check: $R_0$ is $B(\tfrac12)$ and $R_3$ is $P_3$, so the piece starts where the first half ended and ends where the whole curve does.
 
-**Revise:** [[computer-graphics/18-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]].
+**Revise:** [[computer-graphics/19-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]].
 
 </details>
 
@@ -224,7 +224,7 @@ Describe the chain of transformations that carries a vertex from the model's own
 - $A = (4, -2, 1, 2)$: $x = 4 > w = 2$, so **$A$ is outside** (it would be at $x_{ndc} = 2$, off the right of the screen). It is clipped.
 - $B = (1, -0.5, 1.5, 2)$: every coordinate lies between $-2$ and 2, so **$B$ is inside**. NDC: $(1/2,\ -0.5/2,\ 1.5/2) = (0.5,\ -0.25,\ 0.75)$. Pixel: $x_{px} = \frac{1.5}{2} \times 1920 = 1440$, $y_{px} = \frac{1.25}{2} \times 1080 = 675$, so **pixel (1440, 675)**, right of centre and a little below the middle.
 
-**Revise:** [[computer-graphics/22-the-transform-pipeline|The Transform Pipeline]], [[computer-graphics/21-how-rendering-works|How Rendering Works]].
+**Revise:** [[computer-graphics/23-the-transform-pipeline|The Transform Pipeline]], [[computer-graphics/22-how-rendering-works|How Rendering Works]].
 
 </details>
 

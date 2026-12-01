@@ -125,7 +125,7 @@ This is why the side of a ball away from the lamp goes dark, and why the sun at 
 
 The lighting formula only works when $N$ and $L$ have length 1. Suppose someone forgets, and $N = (0, 2)$ instead of $(0, 1)$. With the light overhead, $N \cdot L = 2$: **twice as bright as possible**, which shows up on screen as a blown-out white patch.
 
-That's why part 1 said normalising is essential for lighting. A normal that has been scaled by a transformation must be normalised again before it's used ([[computer-graphics/22-the-transform-pipeline|note 22]] has the full story).
+That's why part 1 said normalising is essential for lighting. A normal that has been scaled by a transformation must be normalised again before it's used ([[computer-graphics/23-the-transform-pipeline|note 22]] has the full story).
 
 ## Reflection: where the shine goes
 <!-- bite: e70f80ef-0cef-44b7-bfda-2e6489d79569 -->
@@ -147,13 +147,13 @@ $(N \cdot L)N$ is $L$'s shadow on the normal. Doubling it and taking $L$ away sw
 
 ![Reflecting L = (minus 0.6, 0.8) about N = (0, 1). N dot L = 0.8, so 2(N dot L)N = (0, 1.6), and R = 2(N dot L)N minus L = (0.6, 0.8), the mirror image of L.](images/vec-reflection.svg)
 
-**Phong specular lighting** compares $R$ with the direction to the viewer, again with a dot product: the closer they line up, the brighter the shiny highlight. [[computer-graphics/24-shading-and-lighting|Shading and lighting]] builds on this.
+**Phong specular lighting** compares $R$ with the direction to the viewer, again with a dot product: the closer they line up, the brighter the shiny highlight. [[computer-graphics/25-shading-and-lighting|Shading and lighting]] builds on this.
 
 ## Two more jobs for the dot product
 <!-- bite: 80e7dd70-bee5-4d55-bc1f-3f7ef634ce3c -->
 
-1. **Back-face culling.** A triangle whose normal points away from the camera can't be seen. If the dot product of the normal with the direction to the camera is negative, skip the triangle. That's half the triangles of a closed model gone for one multiply-and-add each → [[computer-graphics/20-visible-surface-detection|note 20]].
-2. **Projections.** The shadow length $a \cdot b / |b|$ is how far along $b$ the vector $a$ reaches. The distance from a point to a line segment in [[computer-graphics/18-curves-4|Curves 4]] is built on exactly this.
+1. **Back-face culling.** A triangle whose normal points away from the camera can't be seen. If the dot product of the normal with the direction to the camera is negative, skip the triangle. That's half the triangles of a closed model gone for one multiply-and-add each → [[computer-graphics/21-visible-surface-detection|note 20]].
+2. **Projections.** The shadow length $a \cdot b / |b|$ is how far along $b$ the vector $a$ reaches. The distance from a point to a line segment in [[computer-graphics/19-curves-4|Curves 4]] is built on exactly this.
 
 So the dot product handles "how aligned are these two?". The next question is "which way does this triangle face?", and that needs the other product.
 
@@ -197,7 +197,7 @@ For a camera looking down $f = (0, 0, -1)$ with up $= (0, 1, 0)$:
 
 $$f \times \text{up} = (0 \cdot 0 - (-1) \cdot 1,\ \ (-1) \cdot 0 - 0 \cdot 0,\ \ 0 \cdot 1 - 0 \cdot 0) = (1, 0, 0)$$
 
-which is straight right, as it should be. A second cross product, right $\times f$, makes the true up exactly perpendicular. The [[computer-graphics/22-the-transform-pipeline|view matrix]] is built from these three.
+which is straight right, as it should be. A second cross product, right $\times f$, makes the true up exactly perpendicular. The [[computer-graphics/23-the-transform-pipeline|view matrix]] is built from these three.
 
 ## Where vectors show up: the whole picture
 <!-- bite: ac552e84-5ff4-4ea7-9781-eb0255dcfbb8 -->
@@ -375,8 +375,8 @@ You can work out a dot product, read its sign, find an angle, light a surface wi
 <!-- bite: ccd8950f-82ea-4a0a-adc7-fcd357b2f8f2 -->
 
 - [[computer-graphics/12-vectors-2|Vectors 2]] — the line between two points
-- [[computer-graphics/24-shading-and-lighting|Shading and Lighting]] — Lambert, Phong and Blinn–Phong in full
-- [[computer-graphics/20-visible-surface-detection|Visible Surface Detection]] — back-face culling
+- [[computer-graphics/25-shading-and-lighting|Shading and Lighting]] — Lambert, Phong and Blinn–Phong in full
+- [[computer-graphics/21-visible-surface-detection|Visible Surface Detection]] — back-face culling
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear algebra]]
 - [[computer-graphics/index|Computer graphics map]]
 

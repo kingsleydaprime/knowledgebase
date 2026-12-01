@@ -9,11 +9,11 @@ A B-spline is a chain of curve pieces joined smoothly, so you can have many cont
 ## Before you start
 <!-- bite: 4679eb30-d914-4b7a-a33a-5a09159c9639 -->
 
-You can write a Bézier curve as a weighted sum of its control points ([[computer-graphics/16-curves-2|Curves 2]]), and you know that moving any one of its control points changes the whole curve.
+You can write a Bézier curve as a weighted sum of its control points ([[computer-graphics/17-curves-2|Curves 2]]), and you know that moving any one of its control points changes the whole curve.
 
 **After this lesson you will be able to:**
 1. Explain local versus global control, and what the B-spline knot vector does.
-2. Run one round of Chaikin's corner cutting by hand.
+2. Connect Chaikin's corner cutting ([[computer-graphics/15-chaikins-algorithm|note 15]]) to quadratic B-splines.
 3. Name the other common curve families, and sort them into curves that are pulled toward their points and curves that pass through them.
 
 ## What this lesson is about
@@ -75,24 +75,10 @@ The same seven control points drive both curves. Move P5 up and the whole Bézie
 | Control | **Global** — one point moves the whole curve | **Local** — one point moves part of it |
 | Extra ingredient | None | A knot vector |
 | Relationship | | A Bézier is a B-spline with order = number of control points |
-## 7. Chaikin's corner-cutting algorithm
+## Chaikin's corner cutting and B-splines
 <!-- bite: 604e6453-ce43-41b4-a133-6f92a0da6233 -->
 
-> Class notes only have the heading "curve drawing algorithm: George Chaikin's algorithm"; this is the standard method — **check it against the lecturer's version.**
-
-**Start with a polygon $P_0, \dots, P_n$. For each edge $P_iP_{i+1}$, make two new points a quarter and three-quarters of the way along:**
-
-$$Q_i = \tfrac34P_i + \tfrac14P_{i+1},\qquad R_i = \tfrac14P_i + \tfrac34P_{i+1}$$
-
-Replace the polygon with $Q_0, R_0, Q_1, R_1, \dots$ and repeat. **Each round cuts the corners off, and the polygon converges to a smooth quadratic B-spline.**
-
-**Worked — the closed square $(0,0), (4,0), (4,4), (0,4)$:** after one round the 4 points become 8: $(1,0), (3,0), (4,1), (4,3), (3,4), (1,4), (0,3), (0,1)$. After the next round there are 16.
-## Seeing Chaikin rounds
-<!-- bite: b226e5a4-4b81-4f56-aa38-3fd63e56d9b0 -->
-
-Starting from the square, each round cuts every corner off. After three rounds the 32 points already look like a smooth rounded shape.
-
-![Chaikin corner cutting on a square: round 0 has 4 points, round 1 an octagon of 8, round 2 has 16 and round 3 has 32, getting rounder each time.](images/chaikin-rounds.svg)
+In [[computer-graphics/15-chaikins-algorithm|Lesson 15: Chaikin's Algorithm]], you saw how cutting corners at $\frac{1}{4}$ and $\frac{3}{4}$ turns a jagged polygon into a smooth curve. **In the limit, Chaikin's corner-cutting curve is mathematically identical to a quadratic uniform B-spline ($k = 3$).** That's why it has local control and stays inside the convex hull.
 ## NURBS: weights on the control points
 <!-- bite: 7f33948c-8232-4446-88e2-8da367b19ea4 -->
 
@@ -105,7 +91,7 @@ The weights buy one thing ordinary Béziers and B-splines can't do: **exact circ
 
 ![A quarter circle of radius 1. The plain quadratic Bézier (orange) bulges outward up to 0.061; the NURBS with the corner control point (1, 1) weighted root 2 over 2 (red dashes) lies exactly on the true circle.](images/curve-nurbs-quarter-circle.svg)
 
-That's why NURBS are the standard in **CAD** and 3D modelling tools, where a hole has to be exactly round → [[computer-graphics/28-geometry-and-meshes|note 28]].
+That's why NURBS are the standard in **CAD** and 3D modelling tools, where a hole has to be exactly round → [[computer-graphics/29-geometry-and-meshes|note 28]].
 
 ## Curves that pass through their points
 <!-- bite: 014983e6-da2e-4091-926d-51687b1dcbb6 -->
@@ -113,7 +99,7 @@ That's why NURBS are the standard in **CAD** and 3D modelling tools, where a hol
 Béziers and B-splines are **pulled toward** their control points. Sometimes you want the opposite: a curve that goes **through** every point you give it, like a camera path through the spots you clicked. Three families do that:
 
 1. **Catmull–Rom splines** pass through every point you give them. Each piece between two points uses the points on either side to set its direction. Handy for animation and camera paths.
-2. **Hermite curves** are defined by two end points plus the direction (tangent) at each end, instead of control points. A cubic Bézier is a Hermite curve in disguise: $P_1$ and $P_2$ are the end tangents divided by 3, exactly the end conditions of [[computer-graphics/17-curves-3|Curves 3]].
+2. **Hermite curves** are defined by two end points plus the direction (tangent) at each end, instead of control points. A cubic Bézier is a Hermite curve in disguise: $P_1$ and $P_2$ are the end tangents divided by 3, exactly the end conditions of [[computer-graphics/18-curves-3|Curves 3]].
 3. **Polynomial interpolation (Lagrange)** forces one single curve through all the points. It works for a few points, but with many it can wiggle wildly between them.
 
 ## Seeing the curve families
@@ -145,7 +131,6 @@ A one-sentence version for an exam: **Bézier curves and B-splines approximate t
 1. **Expecting a B-spline to pass through its control points.** Like a Bézier, it is pulled toward them.
 2. **Forgetting the knot vector** when asked what a B-spline needs that a Bézier doesn't.
 3. **Using one high-degree polynomial through many points.** It wiggles. Chain pieces instead.
-4. **Mixing up the two Chaikin points.** $Q_i$ is a quarter of the way from $P_i$; $R_i$ is three-quarters.
 
 ## Check your understanding
 <!-- bite: 8f22eefc-ae6f-4ac2-aaf5-4fbcfeae1076 -->
@@ -213,25 +198,7 @@ Try each one before you open the answer.
 
 Work each one out on paper first, then type your answer.
 
-1. <!-- q: gap id="5d7e2a90" answers="1;0;3;0" -->
-   Fill in the gaps. One round of Chaikin on the edge from (0, 0) to (4, 0) gives Q = (___, ___) and R = (___, ___).
-
-   <details><summary>Answer</summary>
-
-   Q = ¾(0, 0) + ¼(4, 0) = (1, 0). R = ¼(0, 0) + ¾(4, 0) = (3, 0).
-
-   </details>
-
-2. <!-- q: exact id="a6f04c18" answer="24" -->
-   A closed polygon has 6 corners. How many points does it have after two rounds of Chaikin's algorithm?
-
-   <details><summary>Answer</summary>
-
-   24. Each round turns every edge into two points, doubling the count: 6 → 12 → 24.
-
-   </details>
-
-3. <!-- q: exact id="c2e9b7d5" answer="4" -->
+1. <!-- q: exact id="c2e9b7d5" answer="4" -->
    A cubic B-spline (order k = 4) has 7 control points. Over how many knot intervals is each basis function non-zero?
 
    <details><summary>Answer</summary>
@@ -240,43 +207,24 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
-4. <!-- q: sketch id="e7b3f6a2" -->
-   Draw the closed square (0, 0), (4, 0), (4, 4), (0, 4) and one round of Chaikin's corner cutting on it. Label the new points.
-
-   <details><summary>Answer</summary>
-
-   ![Chaikin corner cutting on a square: round 0 has 4 points, round 1 an octagon of 8, round 2 has 16 and round 3 has 32, getting rounder each time.](images/chaikin-rounds.svg)
-
-   What to check:
-   - The 8 new points are (1, 0), (3, 0), (4, 1), (4, 3), (3, 4), (1, 4), (0, 3), (0, 1).
-   - Each is a quarter or three-quarters of the way along an edge.
-   - Joined in order they make an octagon: every corner of the square has been cut off.
-
-   </details>
-
-## Practice — independent task
-<!-- bite: 1159af80-6e84-4dfe-aaa4-7e41189a4383 -->
-
-1. **Supplementary, Chaikin** — run two rounds by hand on the triangle $(0, 0)$, $(8, 0)$, $(4, 8)$, then write a Python function `chaikin(points, rounds)` for closed polygons. **Done when** your program prints the same 6 points after one round as your hand working, and 12 after two.
-2. **The lecturer's version** — check §7 against the SSG 511 slides ([[computer-graphics/32-ssg-511-question-bank|question bank]]).
-
 ## Before moving on
 <!-- bite: 5fe43261-f02d-4477-b290-87d71d9715e7 -->
 
-You can explain local control and the knot vector, cut corners with Chaikin, and sort curve families into "pulled toward" and "passes through". **Next:** [[computer-graphics/20-visible-surface-detection|Visible Surface Detection]]. You can now draw lines, curves and filled shapes, and move them. With many shapes in a 3D scene, some hide others, so the last Part 1 question is which ones to draw.
+You can explain local control and the knot vector, connect Chaikin's algorithm to quadratic B-splines, and sort curve families into "pulled toward" and "passes through". **Next:** [[computer-graphics/21-visible-surface-detection|Visible Surface Detection]]. You can now draw lines, curves and filled shapes, and move them. With many shapes in a 3D scene, some hide others, so the last Part 1 question is which ones to draw.
 
 ## Related
 <!-- bite: 0929ed5d-3add-478b-98d8-669b3f75e96e -->
 
-- [[computer-graphics/15-curves-1|Curves 1]] — Bézier curves from straight lines
-- [[computer-graphics/28-geometry-and-meshes|Geometry and Meshes]] — NURBS, subdivision surfaces, the CAD divide
-- [[computer-graphics/29-animation-and-simulation|Animation]] — curves as motion paths
+- [[computer-graphics/15-chaikins-algorithm|Chaikin's Algorithm]] — corner cutting (the geometric origin of quadratic B-splines)
+- [[computer-graphics/16-curves-1|Curves 1]] — Bézier curves from straight lines
+- [[computer-graphics/29-geometry-and-meshes|Geometry and Meshes]] — NURBS, subdivision surfaces, the CAD divide
+- [[computer-graphics/30-animation-and-simulation|Animation]] — curves as motion paths
 - [[mathematics/07-applied-and-computational/01-numerical-methods/06-interpolation-and-approximation|Interpolation and splines]]
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson
 <!-- bite: 8453df20-acf4-48b9-9b1f-f5f2c9de4b36 -->
 
-**Level:** Intermediate. **Covers:** why long curves need more than Bézier; B-splines, the knot vector and the Cox–de Boor recursion; local control; Chaikin's corner cutting; NURBS and exact circles; Catmull–Rom, Hermite and Lagrange curves; and approximating versus interpolating curves.
+**Level:** Intermediate. **Covers:** why long curves need more than Bézier; B-splines, the knot vector and the Cox–de Boor recursion; local control; NURBS and exact circles; Catmull–Rom, Hermite and Lagrange curves; and approximating versus interpolating curves.
 
-Part 5 of 5 on curves, in Part 1 of the course. The B-spline and Chaikin sections come from the earlier single curves note; the other curve families were added in November 2026 from the author's study conversation, where he asked what else there is beside Bézier.
+Part 5 of 5 on curves, in Part 1 of the course. The B-spline section comes from the earlier single curves note (Chaikin's corner cutting was moved to [[computer-graphics/15-chaikins-algorithm|note 15]] before Bézier curves); the other curve families were added in November 2026 from the author's study conversation, where he asked what else there is beside Bézier.

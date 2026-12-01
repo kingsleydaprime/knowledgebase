@@ -102,7 +102,7 @@ A cubic Bézier curve has control points $P_0 = (0,0)$, $P_1 = (1,4)$, $P_2 = (5
 
 **The end velocities (1 mark).** $B'(0) = (3, 12)$ and $3(P_1 - P_0) = 3(1, 4) = (3, 12)$. $B'(1) = (3, -12)$ and $3(P_3 - P_2) = 3(1, -4) = (3, -12)$. Both match.
 
-**Revise:** [[computer-graphics/17-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]].
+**Revise:** [[computer-graphics/18-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]].
 
 </details>
 
@@ -126,7 +126,7 @@ Each new point is $\tfrac34$ of the first neighbour plus $\tfrac14$ of the secon
 
 So $B(\tfrac14) = (1.21875,\ 2.25)$. Check with (c)(i): $x(\tfrac14) = \tfrac34 + \tfrac9{16} - \tfrac6{64} = 1.21875$ and $y(\tfrac14) = 3 - \tfrac34 = 2.25$.
 
-**Revise:** [[computer-graphics/18-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]].
+**Revise:** [[computer-graphics/19-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]].
 
 </details>
 
@@ -151,7 +151,7 @@ For the cubic Bézier curve with control points $P_0 = (0,0)$, $P_1 = (1,4)$, $P
 - It leaves $P_0$ heading towards $P_1$ and arrives at $P_3$ coming from $P_2$.
 - Its top is at $(3, 3)$, below the control polygon's top edge at $y = 4$, and the curve is symmetric about $x = 3$.
 
-**Revise:** [[computer-graphics/17-curves-3|Curves 3]].
+**Revise:** [[computer-graphics/18-curves-3|Curves 3]].
 
 </details>
 
@@ -244,7 +244,7 @@ Describe the three terms of the Blinn–Phong lighting model and the halfway vec
 3. $N \cdot H \approx 0.949$, and $0.949^8 \approx 0.656$, so specular $= 0.3 \times 0.656 \approx 0.197$. (1 mark)
 4. $I \approx 0.56 + 0.197 = 0.757$. (1 mark)
 
-**Revise:** [[computer-graphics/24-shading-and-lighting|Shading and Lighting]], [[computer-graphics/13-vectors-3|Vectors 3: The Dot and Cross Products]].
+**Revise:** [[computer-graphics/25-shading-and-lighting|Shading and Lighting]], [[computer-graphics/13-vectors-3|Vectors 3: The Dot and Cross Products]].
 
 </details>
 

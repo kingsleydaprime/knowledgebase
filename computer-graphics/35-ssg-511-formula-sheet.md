@@ -112,7 +112,7 @@ with $c = \cos\theta$, $s = \sin\theta$.
 
 **Blocks:** top-left 3 × 3 linear; right column translation; bottom row perspective; corner $d$ uniform scale.
 
-## Bézier curves → [[computer-graphics/15-curves-1|notes 15]]–[[computer-graphics/18-curves-4|18]]
+## Bézier curves → [[computer-graphics/16-curves-1|notes 15]]–[[computer-graphics/19-curves-4|18]]
 
 **Affine and barycentric combinations**
 
@@ -150,11 +150,11 @@ Split at $t = s$: the left edge $P_0^0, P_0^1, P_0^2, P_0^3$ is the first part; 
 
 $$Q_0 = P_0,\quad Q_1 = \frac{P_0 + P_1}{2},\quad Q_2 = \frac{P_0 + 2P_1 + P_2}{4},\quad Q_3 = \frac{P_0 + 3P_1 + 3P_2 + P_3}{8}$$
 
-**Chaikin corner cutting** (each edge $P_iP_{i+1}$) → [[computer-graphics/19-curves-5|note 19]]
+**Chaikin corner cutting** (each edge $P_iP_{i+1}$) → [[computer-graphics/15-chaikins-algorithm|note 15]]
 
 $$Q_i = \tfrac34P_i + \tfrac14P_{i+1},\qquad R_i = \tfrac14P_i + \tfrac34P_{i+1}$$
 
-## B-splines (Cox–de Boor) → [[computer-graphics/19-curves-5|note 19]]
+## B-splines (Cox–de Boor) → [[computer-graphics/20-curves-5|note 19]]
 
 $$N_{i,1}(t) = \begin{cases} 1 & t_i \le t < t_{i+1}\\ 0 & \text{otherwise}\end{cases}$$
 
@@ -164,7 +164,7 @@ $$C(t) = \sum_{i=0}^n P_i\,N_{i,k}(t),\qquad t_{k-1} \le t \le t_{n+1},\qquad t_
 
 Order $k$, degree $k - 1$, continuity $C^{k-2}$ with distinct knots.
 
-## Geometry helpers → [[computer-graphics/18-curves-4|note 18]]
+## Geometry helpers → [[computer-graphics/19-curves-4|note 18]]
 
 **Point to segment $AB$**
 
@@ -178,7 +178,7 @@ $$\delta = \frac{|P_1 - 2P_2 + P_3|}{4}$$
 
 $$(x_k, y_k) = \left(x_c + r\cos\frac{360°\,k}{n},\; y_c + r\sin\frac{360°\,k}{n}\right),\qquad k = 0, \dots, n-1$$
 
-## Visible surfaces → [[computer-graphics/20-visible-surface-detection|note 20]]
+## Visible surfaces → [[computer-graphics/21-visible-surface-detection|note 20]]
 
 $$z = \frac{-Ax - By - D}{C},\qquad z(x+1, y) = z - \frac AC,\qquad z(x, y-1) = z + \frac BC$$
 
@@ -187,5 +187,5 @@ $$z = \frac{-Ax - By - D}{C},\qquad z(x+1, y) = z - \frac AC,\qquad z(x, y-1) = 
 **Depth-buffer memory:** $W \times H \times$ bytes per depth (1080p at 4 bytes ≈ 8.3 MB).
 
 ## Related
-- [[computer-graphics/32-ssg-511-question-bank|Question bank]]
+- [[computer-graphics/33-ssg-511-question-bank|Question bank]]
 - [[computer-graphics/index|Computer graphics map]]

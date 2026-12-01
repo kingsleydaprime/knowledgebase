@@ -341,13 +341,13 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 6e79a72b-9c4d-4c6d-8e5a-51cf288e0b0a -->
 
-You can build a point on a 3-point Bézier from three line steps, say why Q and R are temporary end points, freeze $t$ to see that C is one point on $QR$, and explain the bend with the three walkers or the rounded corner. **Next:** [[computer-graphics/16-curves-2|Curves 2: The Bézier Formula and Pascal's Triangle]]. Three steps per point is fine by hand, but where did that one-line formula with the 2 in it come from? Part 2 derives it, and finds Pascal's triangle hiding inside.
+You can build a point on a 3-point Bézier from three line steps, say why Q and R are temporary end points, freeze $t$ to see that C is one point on $QR$, and explain the bend with the three walkers or the rounded corner. **Next:** [[computer-graphics/17-curves-2|Curves 2: The Bézier Formula and Pascal's Triangle]]. Three steps per point is fine by hand, but where did that one-line formula with the 2 in it come from? Part 2 derives it, and finds Pascal's triangle hiding inside.
 
 ## Related
 <!-- bite: dfa51bab-743f-4d6d-abca-8de1025b13cb -->
 
 - [[computer-graphics/12-vectors-2|Vectors 2]] — the line formula this is built from
-- [[computer-graphics/16-curves-2|Curves 2]] — the formula and Pascal's triangle
+- [[computer-graphics/17-curves-2|Curves 2]] — the formula and Pascal's triangle
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

@@ -237,7 +237,7 @@ Try each one before you open the answer.
 ## Related
 <!-- bite: 44849c26-bcfb-4f44-9833-342d747b462c -->
 - [[robotics/04-rigid-body-transforms|Rigid Body Transforms]] — the same maths, more depth on rotations
-- [[computer-graphics/23-rasterisation|Rasterisation]] — what happens after this
+- [[computer-graphics/24-rasterisation|Rasterisation]] — what happens after this
 - [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]] — the basic matrices, by hand
 - [[computer-graphics/10-clipping|Clipping]] — the clipping algorithms
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear Algebra]] — the prerequisite

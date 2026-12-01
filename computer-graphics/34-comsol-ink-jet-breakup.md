@@ -152,8 +152,8 @@ Try each one before you open the answer.
 ## Related
 <!-- bite: 094748b3-f4d2-45a4-801d-991c4b42863d -->
 - [[continuum-mechanics/13-computational-methods-and-fem|Computational methods and FEM]] — what COMSOL is solving underneath
-- [[computer-graphics/29-animation-and-simulation|Animation and Simulation]] — fluids in graphics, where visual plausibility replaces accuracy
-- [[computer-graphics/32-ssg-511-question-bank|Question bank]]
+- [[computer-graphics/30-animation-and-simulation|Animation and Simulation]] — fluids in graphics, where visual plausibility replaces accuracy
+- [[computer-graphics/33-ssg-511-question-bank|Question bank]]
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

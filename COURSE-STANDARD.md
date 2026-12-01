@@ -126,7 +126,12 @@ How to build a subject this way:
 2. **Teaching data with a known answer.** For a first project, generated data whose hidden rule the lesson states ("+25 plates at weekends, −15 when it rains") lets the learner check that a model found the truth. Move to real, messy data later in the subject.
 3. **Every program shown in full is a lab.** The lesson becomes a folder (`NN-name/index.md`) with the files in `labs/<language>/` and a `lab.json`, so `python3 labs/run.py --drift-only` catches a lesson that no longer shows the code that runs. Python labs run with `uv run --no-project --with <packages>`. Lab names are the lesson folder without its number (`python3 labs/run.py the-ml-toolkit`).
 4. **The author's working copy lives in `workspace/<project>/`**, a gitignored folder at the vault root, never in `/tmp` (it's RAM on the author's laptop) or a session scratchpad. Installed environments stay there and are reused by the next session, so nothing is downloaded twice.
-5. **Every printed number is checked.** Outputs shown in a lesson come from running the code. When the code can't be run yet (no network, a slow build), compute the result another exact way (least squares solved in plain Python matches `LinearRegression`), say so in "About this lesson", and list the run as still to do in BUILD-PLAN. Numbers in worked examples and pictures are asserted by the subject's diagram script, as everywhere else.
+5. **Write first, run later** (decided 2026-11-29: running labs while writing took too long). Write the lesson and its lab in full, with the outputs the code should print, but don't stop to run it. Then:
+   - put this line first under "About this lesson": `- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".`
+   - add the lab to the "Labs not run yet" table in `labs/README.md`, with its command and anything it needs (a broker image, a GPU, a local model);
+   - say "should" in that lesson's "What you should see" answers where a number could come out differently.
+
+   **When it's run**, correct whatever the run shows to be wrong (code, numbers, claims, pictures and their diagram script), turn "should print" into what it printed, then **delete the "Not run yet" line and the table row**. Only a lesson without that line counts as checked. The drift check (`python3 labs/run.py --drift-only`) needs no running, so do it every time. Numbers in worked examples and pictures are asserted by the subject's diagram script, as everywhere else.
 
 Every subject index says what the learner will have made by the end, under "By the end you'll be able to".
 

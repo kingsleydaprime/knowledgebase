@@ -90,7 +90,7 @@ A quadratic Bézier curve has control points $P_0 = (0,0)$, $P_1 = (4,6)$ and $P
 
 Halfway along each leg: $(2, 3)$ and $(6, 3)$. Halfway between those: $(4, 3)$. Or by the formula, $B(\tfrac12) = \tfrac14P_0 + \tfrac12P_1 + \tfrac14P_2 = (0 + 2 + 2,\ 0 + 3 + 0) = (4, 3)$. The curve only gets half as high as $P_1$.
 
-**Revise:** [[computer-graphics/15-curves-1|Curves 1: Bézier Curves from Straight Lines]].
+**Revise:** [[computer-graphics/16-curves-1|Curves 1: Bézier Curves from Straight Lines]].
 
 </details>
 
@@ -105,7 +105,7 @@ Explain, without a formula, how a quadratic Bézier curve is built from three po
 2. **A third (1 mark).** Join those two points with a line, and walk the same fraction $t$ along it. That point is on the curve. Doing it for every $t$ from 0 to 1 traces the whole curve.
 3. **Why it misses $P_1$ (1 mark).** $P_1$ only pulls the curve towards it: at every $t$ between 0 and 1 the curve point is a blend of all three points, so it never reaches $P_1$ itself. Only the end points are on the curve.
 
-**Revise:** [[computer-graphics/15-curves-1|Curves 1: Bézier Curves from Straight Lines]].
+**Revise:** [[computer-graphics/16-curves-1|Curves 1: Bézier Curves from Straight Lines]].
 
 </details>
 
@@ -127,7 +127,7 @@ With $t = \tfrac13$ and $1 - t = \tfrac23$:
 
 They add up to $\tfrac{27}{27} = 1$, as the weights must. At $t = \tfrac13$ the curve is pulled most by $P_1$.
 
-**Revise:** [[computer-graphics/16-curves-2|Curves 2: The Bézier Formula and Pascal's Triangle]].
+**Revise:** [[computer-graphics/17-curves-2|Curves 2: The Bézier Formula and Pascal's Triangle]].
 
 </details>
 
@@ -145,7 +145,7 @@ Which row of Pascal's triangle gives the numbers in front of the cubic Bézier w
 
 **1 3 3 1**, the row for $n = 3$: the weights are $1(1-t)^3$, $3t(1-t)^2$, $3t^2(1-t)$ and $1t^3$. The quadratic uses 1 2 1, and a degree-4 curve would use 1 4 6 4 1.
 
-**Revise:** [[computer-graphics/16-curves-2|Curves 2: The Bézier Formula and Pascal's Triangle]].
+**Revise:** [[computer-graphics/17-curves-2|Curves 2: The Bézier Formula and Pascal's Triangle]].
 
 </details>
 
@@ -163,7 +163,7 @@ The end velocities are $B'(0) = 3(P_1 - P_0)$ and $B'(1) = 3(P_3 - P_2)$. So:
 - $P_1 = P_0 + \tfrac13(9, 0) = (1 + 3,\ 1) = (4, 1)$.
 - $P_2 = P_3 - \tfrac13(0, -6) = (7,\ 4 + 2) = (7, 6)$.
 
-**Revise:** [[computer-graphics/17-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]].
+**Revise:** [[computer-graphics/18-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]].
 
 </details>
 
@@ -176,7 +176,7 @@ A cubic Bézier curve has control points $(0,0)$, $(2,4)$, $(6,4)$ and $(8,0)$. 
 
 $B(\tfrac12) = \frac{P_0 + 3P_1 + 3P_2 + P_3}{8} = \frac{(0 + 6 + 18 + 8,\ 0 + 12 + 12 + 0)}{8} = \frac{(32, 24)}{8} = (4, 3)$.
 
-**Revise:** [[computer-graphics/17-curves-3|Curves 3]].
+**Revise:** [[computer-graphics/18-curves-3|Curves 3]].
 
 </details>
 
@@ -210,7 +210,7 @@ So $B(\tfrac12) = (5, 4.5)$.
 - Its top is at $(5, 4.5)$, below the control polygon's top edge at $y = 6$.
 - It leaves $P_0$ heading towards $P_1$ and arrives at $P_3$ from $P_2$.
 
-**Revise:** [[computer-graphics/18-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]].
+**Revise:** [[computer-graphics/19-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]].
 
 </details>
 
@@ -225,7 +225,7 @@ $t =$ ___, the closest point is ___ (write it as $(x,y)$), and the distance is _
 
 $\vec{AB} = (8, 6)$ and $\vec{AP} = (1, 7)$. $t = \frac{\vec{AP} \cdot \vec{AB}}{|\vec{AB}|^2} = \frac{8 + 42}{100} = 0.5$, already between 0 and 1, so no clamping is needed. The closest point is $A + 0.5\vec{AB} = (4, 3)$, and the distance is $|P - (4,3)| = |(-3, 4)| = 5$.
 
-**Revise:** [[computer-graphics/18-curves-4|Curves 4]] (distance to a segment).
+**Revise:** [[computer-graphics/19-curves-4|Curves 4]] (distance to a segment).
 
 </details>
 
@@ -243,7 +243,7 @@ A designer is shaping a 40-point road outline and wants to bend one corner witho
 
 **A B-spline.** It has **local control**: each control point only changes the few pieces of the curve near it, and its degree doesn't grow with the number of points. A single Bézier curve with 40 points would be degree 39, and moving any point would change the whole curve (global control).
 
-**Revise:** [[computer-graphics/19-curves-5|Curves 5: B-splines and Other Curve Families]].
+**Revise:** [[computer-graphics/20-curves-5|Curves 5: B-splines and Other Curve Families]].
 
 </details>
 
@@ -258,7 +258,7 @@ Its degree is ___, and it has continuity $C^n$ with $n =$ ___.
 
 The degree is $k - 1 = 3$ (a cubic B-spline). With distinct knots the continuity is $C^{k-2} = C^2$: smooth up to the second derivative, which is why cubic B-splines are the default in modelling tools.
 
-**Revise:** [[computer-graphics/19-curves-5|Curves 5: B-splines and Other Curve Families]].
+**Revise:** [[computer-graphics/20-curves-5|Curves 5: B-splines and Other Curve Families]].
 
 </details>
 
@@ -273,7 +273,7 @@ $Q =$ ___ and $R =$ ___.
 
 $Q = \tfrac34P_0 + \tfrac14P_1 = (2, 1)$ and $R = \tfrac14P_0 + \tfrac34P_1 = (6, 3)$. Doing this to every edge cuts every corner off, and repeated rounds converge to a smooth quadratic B-spline.
 
-**Revise:** [[computer-graphics/19-curves-5|Curves 5]] (Chaikin's algorithm).
+**Revise:** [[computer-graphics/15-chaikins-algorithm|Chaikin's Algorithm]] (corner cutting).
 
 </details>
 
@@ -291,7 +291,7 @@ Which of these curves passes through every one of its control points? (2 marks)
 
 **Catmull–Rom.** It is an interpolating curve, like Hermite and Lagrange curves: it goes through each point, which makes it handy for camera paths through given positions. Bézier curves, B-splines and NURBS are approximating curves: they are pulled towards their points but generally don't touch the inner ones.
 
-**Revise:** [[computer-graphics/19-curves-5|Curves 5: B-splines and Other Curve Families]].
+**Revise:** [[computer-graphics/20-curves-5|Curves 5: B-splines and Other Curve Families]].
 
 </details>
 
@@ -308,7 +308,7 @@ A depth buffer uses the SSG 511 convention: it is cleared to 0, and a larger $z$
 
 The pixel ends **green**: the nearest surface wins, whatever order they're drawn in.
 
-**Revise:** [[computer-graphics/20-visible-surface-detection|Visible Surface Detection]] (the depth buffer).
+**Revise:** [[computer-graphics/21-visible-surface-detection|Visible Surface Detection]] (the depth buffer).
 
 </details>
 
@@ -326,7 +326,7 @@ The viewer looks down the $-z$ axis, so the viewing direction is $V = (0, 0, -1)
 
 $V \cdot N_1 = -0.8 < 0$: face 1 faces the viewer, so it's kept. $V \cdot N_2 = 0.8 > 0$: face 2 faces away, so it's culled. A quick rule for this view: back faces have $N_z < 0$.
 
-**Revise:** [[computer-graphics/20-visible-surface-detection|Visible Surface Detection]] (back-face detection).
+**Revise:** [[computer-graphics/21-visible-surface-detection|Visible Surface Detection]] (back-face detection).
 
 </details>
 
@@ -345,7 +345,7 @@ Why is back-face culling not enough on its own to draw a scene correctly? Give t
 
 **Naming (1 mark):** it's an image-space method; back-face culling is an object-space pre-pass.
 
-**Revise:** [[computer-graphics/20-visible-surface-detection|Visible Surface Detection]].
+**Revise:** [[computer-graphics/21-visible-surface-detection|Visible Surface Detection]].
 
 </details>
 
@@ -363,7 +363,7 @@ Which of these is an image-space visible-surface method? (2 marks)
 
 **The depth buffer.** Image-space methods decide visibility pixel by pixel. Back-face detection, the painter's algorithm and BSP trees are object-space methods: they compare whole objects or faces with each other.
 
-**Revise:** [[computer-graphics/20-visible-surface-detection|Visible Surface Detection]] (two families).
+**Revise:** [[computer-graphics/21-visible-surface-detection|Visible Surface Detection]] (two families).
 
 </details>
 

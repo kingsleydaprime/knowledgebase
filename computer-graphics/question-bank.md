@@ -9,7 +9,7 @@ Extra practice questions for the Computer Graphics subject, grouped by topic, ea
 
 **How to use this:** when you finish a topic, try its questions closed-book, on paper, with a calculator and graph paper. Open the solution only after you have an answer, then compare step by step. For timed practice on the real SSG 511 paper, sit [[computer-graphics/mock-exam-1|SSG 511 Mock Exam 1]]; its six questions aren't repeated here.
 
-**Where the questions come from:** the SSG 511 (2025/26) assignment, Parts A and B, and the supplementary questions, labelled with their number; plus new questions written from the lessons, with no label. Four assignment questions are left out because the figures or matrices they need weren't in the source: B-2, B-4(iii), B-5 and B-6(a). [[computer-graphics/32-ssg-511-question-bank|Note 32]] keeps every SSG 511 question, unsolved, for a first attempt.
+**Where the questions come from:** the SSG 511 (2025/26) assignment, Parts A and B, and the supplementary questions, labelled with their number; plus new questions written from the lessons, with no label. Four assignment questions are left out because the figures or matrices they need weren't in the source: B-2, B-4(iii), B-5 and B-6(a). [[computer-graphics/33-ssg-511-question-bank|Note 32]] keeps every SSG 511 question, unsolved, for a first attempt.
 
 ## 01. Screens and display hardware
 
@@ -367,7 +367,7 @@ Bézier curves, velocity and end conditions, de Casteljau, B-splines and other c
 
 ### A particle in 3D (SSG 511 Assignment B-8)
 
-→ [[computer-graphics/17-curves-3|Curves 3]], [[computer-graphics/18-curves-4|Curves 4]]
+→ [[computer-graphics/18-curves-3|Curves 3]], [[computer-graphics/19-curves-4|Curves 4]]
 
 **A particle moves on a cubic Bézier curve. It starts at $(1,0,1)$ at $t = 0$ with velocity $(6,0,0)$, and arrives at $(5,2,4)$ at $t = 1$ with velocity $(0,0,3)$. (a) Give $P_0$ to $P_3$. (b) Find the position at $t = \tfrac12$. (c) Express the first half, $B_1(t) = B(t/2)$, as a cubic Bézier by its four control points.**
 
@@ -392,7 +392,7 @@ The first half is the left edge, top to bottom: $(1,0,1)$, $(2,0,1)$, $(3,0.5,1.
 
 ### de Casteljau by hand (SSG 511 Assignment B-9)
 
-→ [[computer-graphics/18-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]]
+→ [[computer-graphics/19-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]]
 
 **A cubic Bézier has $P_0 = (0,0)$, $P_1 = (2,0)$, $P_2 = (0,2)$, $P_3 = (4,4)$. (a) Sketch the control points and polygon. (b) Use de Casteljau to compute $B(\tfrac12)$. (c) Sketch the curve, showing its start and end slopes.**
 
@@ -415,7 +415,7 @@ $B(\tfrac12) = (1.25, 1.25)$.
 
 ### A particle that turns back (SSG 511 Assignment B-10)
 
-→ [[computer-graphics/17-curves-3|Curves 3]], [[computer-graphics/18-curves-4|Curves 4]]
+→ [[computer-graphics/18-curves-3|Curves 3]], [[computer-graphics/19-curves-4|Curves 4]]
 
 **A particle in the plane moves on a cubic Bézier. At $t = 0$ it is at $(0,0)$ with velocity $(6,0)$; at $t = 1$ it is at $(0,4)$ with velocity $(-12,0)$. (a) Find the control points. (b) Draw them and the control polygon. (c) Calculate $B(\tfrac12)$, showing the work on the graph. (d) Sketch the curve with its start and end slopes. (e) The second half, $\tfrac12 \le t \le 1$, is also a cubic Bézier: give its control points.**
 
@@ -446,7 +446,7 @@ The curve leaves $(0,0)$ heading right (slope 0), swings out to $x = 2.25$, and 
 
 ### A curve through two points with given slopes (SSG 511 Supplementary 6)
 
-→ [[computer-graphics/17-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]]
+→ [[computer-graphics/18-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]]
 
 **Find a Bézier curve that passes through $(0,5)$ with slope 2 and through $(6,1)$ with slope 3. Sketch it.**
 
@@ -465,7 +465,7 @@ Check the slopes: $B'(0) = 3(1, 2)$, slope $2/1 = 2$ ✓; $B'(1) = 3(1, 3)$, slo
 
 ### Distance from a point to a segment, and drawing a curve with lines (SSG 511 Supplementary 4 and 5)
 
-→ [[computer-graphics/18-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]]
+→ [[computer-graphics/19-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]]
 
 **(a) Describe an algorithm that returns the minimum distance from a point to a line segment in 2D, with its assumptions and calculations. (b) Describe an algorithm that draws a quadratic Bézier $P(t) = (1-t)^2P_1 + 2t(1-t)P_2 + t^2P_3$ using only straight lines, to within a tolerance $\sigma$.**
 
@@ -495,7 +495,7 @@ The depth buffer, back-face culling and the other methods.
 
 ### A depth buffer in the OpenGL convention
 
-→ [[computer-graphics/20-visible-surface-detection|Visible Surface Detection]]
+→ [[computer-graphics/21-visible-surface-detection|Visible Surface Detection]]
 
 **A depth buffer is cleared to 1.0, and a smaller depth is nearer (the OpenGL convention). Three fragments land on one pixel in this order: red at depth 0.7, green at 0.4, blue at 0.55. Trace the buffer and give the final colour.**
 
@@ -515,7 +515,7 @@ The transform pipeline, rasterisation, shading, textures, the GPU and ray tracin
 
 ### A point outside the view volume
 
-→ [[computer-graphics/22-the-transform-pipeline|The Transform Pipeline]]
+→ [[computer-graphics/23-the-transform-pipeline|The Transform Pipeline]]
 
 **After projection a vertex has clip coordinates $(4, -2, 1, 2)$. Find its normalised device coordinates. Is it visible?**
 
@@ -527,7 +527,7 @@ Divide by $w = 2$: NDC $= (2, -1, 0.5)$. Visible points have every NDC coordinat
 
 ### Mipmap levels
 
-→ [[computer-graphics/25-textures-and-sampling|Textures and Sampling]]
+→ [[computer-graphics/26-textures-and-sampling|Textures and Sampling]]
 
 **How many levels does a full mipmap chain have for a $1024 \times 1024$ texture, and why do mipmaps reduce shimmering?**
 

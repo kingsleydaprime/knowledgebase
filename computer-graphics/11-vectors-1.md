@@ -33,7 +33,7 @@ Each part is one sitting, and each one needs the part before it:
 2. **The line between two points**: using that vector and a number $t$ to reach every point between A and B.
 3. **The dot and cross products**: two ways to multiply vectors, and why lighting needs them.
 
-After these three, [[computer-graphics/14-2d-and-3d-transformations|transformations]] move vectors with matrices, and the [[computer-graphics/15-curves-1|curves]] lessons build smooth curves out of part 2.
+After these three, [[computer-graphics/14-2d-and-3d-transformations|transformations]] move vectors with matrices, and the [[computer-graphics/16-curves-1|curves]] lessons build smooth curves out of part 2.
 
 ## The kid version
 <!-- bite: d1508c38-f684-4223-b351-5c699402a1ac -->
@@ -344,7 +344,7 @@ You can tell a point from a vector, find the vector from A to B as head minus ta
 - [[computer-graphics/12-vectors-2|Vectors 2]] — the line between two points
 - [[computer-graphics/14-2d-and-3d-transformations|2D and 3D Transformations]] — moving vectors with matrices, and $w$ in full
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear algebra]] — vectors in general
-- [[computer-graphics/34-ssg-511-formula-sheet|Formula sheet]]
+- [[computer-graphics/35-ssg-511-formula-sheet|Formula sheet]]
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

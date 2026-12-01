@@ -169,7 +169,7 @@ Running $t$ over only part of 0 to 1 draws only part of the line. You're still o
 <!-- bite: 349b10ab-36a8-4156-a190-11857cd1abb1 -->
 
 1. **Drawing or animating a stroke.** To make a line "draw itself", you increase the end value of $t$ from 0 to 1 over time. At the halfway moment, only $t = 0$ to 0.5 is drawn. SVG line-drawing animations work this way.
-2. **Splitting.** A line or curve can be cut at $t = 0.5$ into two pieces, one for 0 to 0.5 and one for 0.5 to 1. Software does this to break curves into smaller ones ([[computer-graphics/18-curves-4|Curves 4]]).
+2. **Splitting.** A line or curve can be cut at $t = 0.5$ into two pieces, one for 0 to 0.5 and one for 0.5 to 1. Software does this to break curves into smaller ones ([[computer-graphics/19-curves-4|Curves 4]]).
 3. **Trimming.** Cutting off the start or end of a path, for example 0.2 to 0.8, to leave gaps near the end points.
 4. **Partial animation.** Moving an object only part of the way along a path.
 
@@ -213,7 +213,7 @@ The same idea works with three points. Inside a triangle $P_1P_2P_3$, start at $
 
 $$P = P_1 + \alpha_2(P_2 - P_1) + \alpha_3(P_3 - P_1) = (1 - \alpha_2 - \alpha_3)P_1 + \alpha_2P_2 + \alpha_3P_3$$
 
-Call $P_1$'s weight $\alpha_1 = 1 - \alpha_2 - \alpha_3$. Then $\alpha_1 + \alpha_2 + \alpha_3 = 1$ always. **This is a barycentric combination.** Graphics uses it to blend a triangle's corner colours, texture positions and normals across the inside of the triangle → [[computer-graphics/23-rasterisation|note 23]].
+Call $P_1$'s weight $\alpha_1 = 1 - \alpha_2 - \alpha_3$. Then $\alpha_1 + \alpha_2 + \alpha_3 = 1$ always. **This is a barycentric combination.** Graphics uses it to blend a triangle's corner colours, texture positions and normals across the inside of the triangle → [[computer-graphics/24-rasterisation|note 23]].
 
 ## Seeing the three weights
 <!-- bite: 928bb8cc-ae4a-437c-bccf-950445668b13 -->
@@ -238,7 +238,7 @@ The orange arrow is $D$, one step of the ray. Four of those steps reach the wall
 
 ![A ray from O (0, 1) in direction D = (1, 0.5) travels until it hits the wall x = 4 at t = 4, at the point (4, 3).](images/vec-ray-wall.svg)
 
-A ray only goes forward, so only $t > 0$ counts. Every intersection test in [[computer-graphics/27-ray-tracing-and-path-tracing|ray tracing]] is "find the smallest positive $t$".
+A ray only goes forward, so only $t > 0$ counts. Every intersection test in [[computer-graphics/28-ray-tracing-and-path-tracing|ray tracing]] is "find the smallest positive $t$".
 
 ## The big picture
 <!-- bite: e6d4ccc1-5b21-4d3a-8575-eb9f88f52cb9 -->
@@ -392,7 +392,7 @@ You can read $P(t) = A + t(B - A)$ as "start plus a fraction of the trip", find 
 <!-- bite: 720b050a-d54d-4d6e-9339-0b598eb14d53 -->
 
 - [[computer-graphics/11-vectors-1|Vectors 1]] — points, vectors and $B - A$
-- [[computer-graphics/15-curves-1|Curves 1]] — the same formula, used three times, makes a curve
+- [[computer-graphics/16-curves-1|Curves 1]] — the same formula, used three times, makes a curve
 - [[computer-graphics/10-clipping|Clipping]] — Liang–Barsky works with the range of $t$
 - [[computer-graphics/index|Computer graphics map]]
 

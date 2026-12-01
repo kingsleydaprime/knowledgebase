@@ -25,7 +25,7 @@ If you're revising for the SSG 511 exam, Part 1 plus the three exam notes at the
 
 ### Part 1: Drawing on the screen (start here)
 
-Read 01 to 09 in order: 03 to 08 are one topic, line drawing, in six parts. 10 (clipping) can come next or later. Then read 11 to 19 in order: vectors in three parts, transformations, and curves in five parts each build on the one before. 20 comes last.
+Read 01 to 09 in order: 03 to 08 are one topic, line drawing, in six parts. 10 (clipping) can come next or later. Then read 11 to 20 in order: vectors in three parts, transformations, Chaikin's corner cutting, and curves in five parts each build on the one before. 21 comes last.
 
 1. [[computer-graphics/01-introduction-to-computer-graphics|01 — Introduction to Computer Graphics]]: what computer graphics is, why it is about interaction, and visual problem solving.
 2. [[computer-graphics/02-graphics-systems-and-display-hardware|02 — Graphics Systems and Display Hardware]]: how a screen draws a picture line by line, and how much memory a picture needs.
@@ -43,39 +43,40 @@ Read 01 to 09 in order: 03 to 08 are one topic, line drawing, in six parts. 10 (
 13. [[computer-graphics/13-vectors-3|13 — Vectors 3: The Dot and Cross Products]]: how much two vectors point the same way, why lighting needs it, and how to find which way a triangle faces.
 14. [[computer-graphics/14-2d-and-3d-transformations|14 — 2D and 3D Transformations]]: moving, turning and resizing shapes with matrices.
 - [[computer-graphics/checkpoint-2|Checkpoint 2: Circles, Clipping, Vectors and Transformations]]: a 1-hour test on everything in lessons 01 to 14.
-15. [[computer-graphics/15-curves-1|15 — Curves 1: Bézier Curves from Straight Lines]]: how three points and the line formula, used three times, make a smooth curve.
-16. [[computer-graphics/16-curves-2|16 — Curves 2: The Bézier Formula and Pascal's Triangle]]: turning those steps into one formula, and where its numbers come from.
-17. [[computer-graphics/17-curves-3|17 — Curves 3: The Cubic Bézier: Velocity and End Conditions]]: the 4-point curve, how fast it moves, and control points from velocities.
-18. [[computer-graphics/18-curves-4|18 — Curves 4: de Casteljau, Splitting and Drawing with Lines]]: how a computer actually draws a curve on the screen.
-19. [[computer-graphics/19-curves-5|19 — Curves 5: B-splines and Other Curve Families]]: long curves with local control, and curves that pass through every point.
-20. [[computer-graphics/20-visible-surface-detection|20 — Visible Surface Detection]]: working out which objects are in front, so hidden ones aren't drawn.
-- [[computer-graphics/checkpoint-3|Checkpoint 3: Curves and Visible Surfaces]]: a 1-hour test on all of Part 1, lessons 01 to 20.
+15. [[computer-graphics/15-chaikins-algorithm|15 — Chaikin's Algorithm: Corner Cutting]]: turning a jagged polygon into a smooth curve by repeatedly cutting off every corner at the quarter and three-quarter marks.
+16. [[computer-graphics/16-curves-1|16 — Curves 1: Bézier Curves from Straight Lines]]: how three points and the line formula, used three times, make a smooth curve.
+17. [[computer-graphics/17-curves-2|17 — Curves 2: The Bézier Formula and Pascal's Triangle]]: turning those steps into one formula, and where its numbers come from.
+18. [[computer-graphics/18-curves-3|18 — Curves 3: The Cubic Bézier: Velocity and End Conditions]]: the 4-point curve, how fast it moves, and control points from velocities.
+19. [[computer-graphics/19-curves-4|19 — Curves 4: de Casteljau, Splitting and Drawing with Lines]]: how a computer actually draws a curve on the screen.
+20. [[computer-graphics/20-curves-5|20 — Curves 5: B-splines and Other Curve Families]]: long curves with local control, and curves that pass through every point.
+21. [[computer-graphics/21-visible-surface-detection|21 — Visible Surface Detection]]: working out which objects are in front, so hidden ones aren't drawn.
+- [[computer-graphics/checkpoint-3|Checkpoint 3: Curves and Visible Surfaces]]: a 1-hour test on all of Part 1, lessons 01 to 21.
 
 ### Part 2: How modern 3D pictures are made
 
-22 to 26 build on each other, so read them in order. 27 stands on its own. 28 and 29 are about shapes and movement.
+23 to 27 build on each other, so read them in order. 28 stands on its own. 29 and 30 are about shapes and movement.
 
-21. [[computer-graphics/21-how-rendering-works|21 — How Rendering Works]]: the two ways to turn a 3D scene into a flat picture, and the one equation both are trying to solve.
-22. [[computer-graphics/22-the-transform-pipeline|22 — The Transform Pipeline]]: the steps that carry a 3D object from where it sits in the world to a spot on your screen.
-23. [[computer-graphics/23-rasterisation|23 — Rasterisation]]: how a graphics card fills in triangles pixel by pixel, and keeps track of what's in front.
-24. [[computer-graphics/24-shading-and-lighting|24 — Shading and Lighting]]: how light and materials decide each pixel's colour, so metal looks like metal and wood like wood.
-25. [[computer-graphics/25-textures-and-sampling|25 — Textures and Sampling]]: wrapping images around 3D shapes, and keeping them sharp but not shimmering.
-26. [[computer-graphics/26-the-gpu-graphics-pipeline|26 — The GPU Graphics Pipeline]]: how a graphics card is programmed, and which tools to learn it with.
-27. [[computer-graphics/27-ray-tracing-and-path-tracing|27 — Ray Tracing and Path Tracing]]: following rays of light around a scene, the way films get realistic lighting.
-28. [[computer-graphics/28-geometry-and-meshes|28 — Geometry and Meshes]]: how 3D shapes are stored as many small triangles, and other ways to describe them.
-29. [[computer-graphics/29-animation-and-simulation|29 — Animation and Simulation]]: making things move: turning smoothly, bending characters, and simple physics.
+22. [[computer-graphics/22-how-rendering-works|22 — How Rendering Works]]: the two ways to turn a 3D scene into a flat picture, and the one equation both are trying to solve.
+23. [[computer-graphics/23-the-transform-pipeline|23 — The Transform Pipeline]]: the steps that carry a 3D object from where it sits in the world to a spot on your screen.
+24. [[computer-graphics/24-rasterisation|24 — Rasterisation]]: how a graphics card fills in triangles pixel by pixel, and keeps track of what's in front.
+25. [[computer-graphics/25-shading-and-lighting|25 — Shading and Lighting]]: how light and materials decide each pixel's colour, so metal looks like metal and wood like wood.
+26. [[computer-graphics/26-textures-and-sampling|26 — Textures and Sampling]]: wrapping images around 3D shapes, and keeping them sharp but not shimmering.
+27. [[computer-graphics/27-the-gpu-graphics-pipeline|27 — The GPU Graphics Pipeline]]: how a graphics card is programmed, and which tools to learn it with.
+28. [[computer-graphics/28-ray-tracing-and-path-tracing|28 — Ray Tracing and Path Tracing]]: following rays of light around a scene, the way films get realistic lighting.
+29. [[computer-graphics/29-geometry-and-meshes|29 — Geometry and Meshes]]: how 3D shapes are stored as many small triangles, and other ways to describe them.
+30. [[computer-graphics/30-animation-and-simulation|30 — Animation and Simulation]]: making things move: turning smoothly, bending characters, and simple physics.
 
 ### Exam support (SSG 511)
 
-25. [[computer-graphics/32-ssg-511-question-bank|32 — SSG 511 Question Bank]]: the exam paper and every assignment question, without answers, each pointing to the note that teaches it.
-26. [[computer-graphics/33-comsol-ink-jet-breakup|33 — COMSOL: Modelling Ink Jet Breakup]]: the model answer to exam question 3. It's about fluids, not graphics, so skip it unless you need it.
-27. [[computer-graphics/34-ssg-511-formula-sheet|34 — SSG 511 Formula Sheet]]: every Part 1 formula on one page.
+33. [[computer-graphics/33-ssg-511-question-bank|33 — SSG 511 Question Bank]]: the exam paper and every assignment question, without answers, each pointing to the note that teaches it.
+34. [[computer-graphics/34-comsol-ink-jet-breakup|34 — COMSOL: Modelling Ink Jet Breakup]]: the model answer to exam question 3. It's about fluids, not graphics, so skip it unless you need it.
+35. [[computer-graphics/35-ssg-511-formula-sheet|35 — SSG 511 Formula Sheet]]: every Part 1 formula on one page.
 
 ## Practice
 
-- [[computer-graphics/30-practice-exercises|30 — Practice Exercises]]: twelve exercises, from colouring a shape by hand to writing a small program that draws a picture.
-- [[computer-graphics/31-practice-exercises-solutions|31 — Solutions]]: worked answers. Try first.
-- [[computer-graphics/32-ssg-511-question-bank|32 — SSG 511 Question Bank]]: Part 1's practice. Notes 03, 06, 10 and 18 have small programs to check your answers.
+- [[computer-graphics/31-practice-exercises|31 — Practice Exercises]]: twelve exercises, from colouring a shape by hand to writing a small program that draws a picture.
+- [[computer-graphics/32-practice-exercises-solutions|32 — Solutions]]: worked answers. Try first.
+- [[computer-graphics/33-ssg-511-question-bank|33 — SSG 511 Question Bank]]: Part 1's practice. Notes 03, 06, 10 and 19 have small programs to check your answers.
 - [[build-your-own-shit/22-your-own-ray-tracer|Build your own ray tracer]]: a step-by-step project. You write a program that draws a 3D scene with realistic light, from scratch.
 
 ## Test yourself
@@ -84,7 +85,7 @@ Read 01 to 09 in order: 03 to 08 are one topic, line drawing, in six parts. 10 (
 - [[computer-graphics/mock-exam-2|SSG 511 Mock Exam 2]]: a second 2-hour paper in the same format, with new questions.
 - [[computer-graphics/mock-exam-3|SSG 511 Mock Exam 3]]: a third 2-hour paper in the same format, with new questions, including lighting from Part 2.
 - [[computer-graphics/question-bank|Computer Graphics Question Bank]]: the SSG 511 assignment and supplementary questions solved, plus new ones for each topic. No timer, no points.
-- **Checkpoint exams**: 1-hour papers after lessons 08, 14 and 20, each covering everything so far. Each sits in the lesson list above at the end of its lessons: [[computer-graphics/checkpoint-1|Checkpoint 1]], [[computer-graphics/checkpoint-2|Checkpoint 2]] and [[computer-graphics/checkpoint-3|Checkpoint 3]].
+- **Checkpoint exams**: 1-hour papers after lessons 08, 14 and 21, each covering everything so far. Each sits in the lesson list above at the end of its lessons: [[computer-graphics/checkpoint-1|Checkpoint 1]], [[computer-graphics/checkpoint-2|Checkpoint 2]] and [[computer-graphics/checkpoint-3|Checkpoint 3]].
 
 ## Key ideas to remember
 
@@ -96,13 +97,13 @@ Once you've read the notes, these are the points worth keeping. Each links to wh
 4. **In clipping, a "maybe" isn't a "yes".** When a line's codes don't rule it out, you still have to cut it and check again. → [[computer-graphics/10-clipping|10]]
 5. **Moving a shape can't be done by multiplying with a 2 × 2 grid.** That's why graphics adds an extra coordinate, so moving, turning and resizing all become one multiplication. → [[computer-graphics/14-2d-and-3d-transformations|11]]
 6. **Subtract to find the journey, add to apply it.** B − A is how far and which way; A + t(B − A) is where you are after a fraction t of the trip. Lines, animation, colour blends and rays are all this one formula. → [[computer-graphics/12-vectors-2|12]]
-7. **A Bézier curve is the line formula used on lines of lines.** Find a point on each control-polygon line, then a point between those, all at the same t. It bends because the helper points move in different directions. → [[computer-graphics/15-curves-1|15]]
-8. **A smooth curve can be split in half at any point** using a simple averaging trick, which is how computers draw curves. → [[computer-graphics/18-curves-4|18]]
-9. **There are two ways to draw a 3D scene.** Fill in triangles one at a time (fast; used by games), or follow rays of light (slow but realistic; used by films). → [[computer-graphics/21-how-rendering-works|14]]
-10. **The depth buffer won because it needs no sorting.** Each pixel remembers how far away its colour came from, and a nearer object simply replaces it. → [[computer-graphics/23-rasterisation|16]]
-11. **Do lighting maths before converting colours for the screen,** or the picture comes out too dark with washed-out highlights. → [[computer-graphics/24-shading-and-lighting|17]]
-12. **To find out what's slowing a game down, lower the resolution.** If it doesn't get faster, the graphics card isn't the problem. → [[computer-graphics/26-the-gpu-graphics-pipeline|19]]
-13. **Move physics forward in fixed steps,** not "however long the last frame took", or the simulation behaves differently on fast and slow machines. → [[computer-graphics/29-animation-and-simulation|22]]
+7. **A Bézier curve is the line formula used on lines of lines.** Find a point on each control-polygon line, then a point between those, all at the same t. It bends because the helper points move in different directions. → [[computer-graphics/16-curves-1|15]]
+8. **A smooth curve can be split in half at any point** using a simple averaging trick, which is how computers draw curves. → [[computer-graphics/19-curves-4|18]]
+9. **There are two ways to draw a 3D scene.** Fill in triangles one at a time (fast; used by games), or follow rays of light (slow but realistic; used by films). → [[computer-graphics/22-how-rendering-works|14]]
+10. **The depth buffer won because it needs no sorting.** Each pixel remembers how far away its colour came from, and a nearer object simply replaces it. → [[computer-graphics/24-rasterisation|16]]
+11. **Do lighting maths before converting colours for the screen,** or the picture comes out too dark with washed-out highlights. → [[computer-graphics/25-shading-and-lighting|17]]
+12. **To find out what's slowing a game down, lower the resolution.** If it doesn't get faster, the graphics card isn't the problem. → [[computer-graphics/27-the-gpu-graphics-pipeline|19]]
+13. **Move physics forward in fixed steps,** not "however long the last frame took", or the simulation behaves differently on fast and slow machines. → [[computer-graphics/30-animation-and-simulation|22]]
 
 ## Where to go next
 
@@ -121,6 +122,6 @@ Once you've read the notes, these are the points worth keeping. Each links to wh
 
 ## About this course
 
-- **Size:** 34 notes, about 53,000 words, including practice, solutions, a question bank and a formula sheet.
-- **History:** Part 2 (modern 3D, notes 21–29, with practice notes 30–31) was written in August 2026. Part 1 (drawing on the screen, notes 01–20) and the exam notes (32–34) were added in November 2026 from the SSG 511 course notes, and the notes were renumbered so the beginner part comes first. Later in November 2026 the one line drawing note was split into six parts (03–08), with more pictures, and the notes after it moved up by five. Then, still in November 2026, vectors were added in three parts (11–13) from a study conversation on vectors and Bézier curves, and the one curves note was split into five parts (15–19), with the conversation's step-by-step Bézier explanation as Curves 1 and 2; the notes after it moved up by seven.
+- **Size:** 35 notes, about 54,000 words, including practice, solutions, a question bank and a formula sheet.
+- **History:** Part 2 (modern 3D, notes 22–30, with practice notes 31–32) was written in August 2026. Part 1 (drawing on the screen, notes 01–21) and the exam notes (33–35) were added in November 2026 from the SSG 511 course notes, and the notes were renumbered so the beginner part comes first. Later in November 2026 the one line drawing note was split into six parts (03–08), with more pictures, and the notes after it moved up by five. Then, still in November 2026, vectors were added in three parts (11–13) from a study conversation on vectors and Bézier curves, and the one curves note was split into five parts (16–20), with the conversation's step-by-step Bézier explanation as Curves 1 and 2; the notes after it moved up by seven. Finally, Chaikin's corner-cutting algorithm was promoted to its own lesson (note 15) right before Bézier curves to match the lecture sequence, moving notes 15–34 up by one.
 - **Not covered yet:** colour science in depth, smoke and fog, light passing through skin, generating content procedurally, VR and AR, video compression, and drawing text and fonts.

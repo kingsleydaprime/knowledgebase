@@ -9,7 +9,7 @@ de Casteljau's algorithm finds a Bézier point by repeated line steps, and the s
 ## Before you start
 <!-- bite: 5e87a314-f986-4d38-9d66-0904a266c15e -->
 
-You can build a Bézier point in layers ([[computer-graphics/16-curves-2|Curves 2]]), evaluate a cubic and its end velocities ([[computer-graphics/17-curves-3|Curves 3]]), and use the dot product ([[computer-graphics/13-vectors-3|Vectors 3]]).
+You can build a Bézier point in layers ([[computer-graphics/17-curves-2|Curves 2]]), evaluate a cubic and its end velocities ([[computer-graphics/18-curves-3|Curves 3]]), and use the dot product ([[computer-graphics/13-vectors-3|Vectors 3]]).
 
 **After this note you will be able to:**
 1. Run de Casteljau by hand and read off the control points of each half.
@@ -19,7 +19,7 @@ You can build a Bézier point in layers ([[computer-graphics/16-curves-2|Curves 
 ## What de Casteljau's algorithm is
 <!-- bite: e8441ca7-bed6-4040-9b14-5951ce163c4f -->
 
-de Casteljau's algorithm is the "lerp of lerps" from [[computer-graphics/15-curves-1|Curves 1]], done properly for any number of control points. It's how computers work out Bézier points, because it needs nothing but the line formula.
+de Casteljau's algorithm is the "lerp of lerps" from [[computer-graphics/16-curves-1|Curves 1]], done properly for any number of control points. It's how computers work out Bézier points, because it needs nothing but the line formula.
 
 It also does something the formula can't: as a side effect, it **splits** the curve into two smaller Bézier curves. That's the key to drawing curves on a screen, which can only draw pixels and straight lines. Split the curve until each piece is nearly straight, then draw each piece as a line.
 
@@ -260,9 +260,9 @@ Work each one out on paper first, then type your answer.
 ## Practice — independent tasks
 <!-- bite: 208958e3-ec15-47ee-a2e3-6169d88ea0d2 -->
 
-From SSG 511 — full wording in the [[computer-graphics/32-ssg-511-question-bank|question bank]]:
+From SSG 511 — full wording in the [[computer-graphics/33-ssg-511-question-bank|question bank]]:
 
-1. **Exam Q1(c), last part** — the first half's control points for the particle from $(0,0,0)$ to $(4,0,2)$ (the first parts are in [[computer-graphics/17-curves-3|Curves 3]]).
+1. **Exam Q1(c), last part** — the first half's control points for the particle from $(0,0,0)$ to $(4,0,2)$ (the first parts are in [[computer-graphics/18-curves-3|Curves 3]]).
 2. **B-9** — $P_0(0,0)$, $P_1(2,0)$, $P_2(0,2)$, $P_3(4,4)$: sketch, de Casteljau $B(\tfrac12)$, sketch the curve with end slopes.
 3. **B-10** — the 2D particle with velocities $(6,0)$ and $(-12,0)$, including the second half's control points.
 4. **Supplementary 4–5** — point-to-segment distance, and flattening.
@@ -272,14 +272,14 @@ From SSG 511 — full wording in the [[computer-graphics/32-ssg-511-question-ban
 ## Before moving on
 <!-- bite: 870db173-9d38-44cb-95a9-53fecaf028cd -->
 
-You can run de Casteljau, read off both halves, measure a point's distance to a segment with the clamp, and flatten a quadratic to a tolerance. **Next:** [[computer-graphics/19-curves-5|Curves 5: B-splines and Other Curve Families]]. Every Bézier so far had one big problem: move any control point and the whole curve moves. Part 5 fixes that for long curves, and meets the curves that pass through every point.
+You can run de Casteljau, read off both halves, measure a point's distance to a segment with the clamp, and flatten a quadratic to a tolerance. **Next:** [[computer-graphics/20-curves-5|Curves 5: B-splines and Other Curve Families]]. Every Bézier so far had one big problem: move any control point and the whole curve moves. Part 5 fixes that for long curves, and meets the curves that pass through every point.
 
 ## Related
 <!-- bite: 3fb80f5f-bf51-4233-9def-28e2d9e1f10f -->
-- [[computer-graphics/17-curves-3|Curves 3]] — the cubic and its end conditions
-- [[computer-graphics/19-curves-5|Curves 5]] — B-splines and other curve families
+- [[computer-graphics/18-curves-3|Curves 3]] — the cubic and its end conditions
+- [[computer-graphics/20-curves-5|Curves 5]] — B-splines and other curve families
 - [[computer-graphics/10-clipping|Clipping]] — curve clipping with the convex hull and de Casteljau splits
-- [[computer-graphics/28-geometry-and-meshes|Geometry and Meshes]] — NURBS, subdivision surfaces, the CAD divide
+- [[computer-graphics/29-geometry-and-meshes|Geometry and Meshes]] — NURBS, subdivision surfaces, the CAD divide
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson
@@ -287,4 +287,4 @@ You can run de Casteljau, read off both halves, measure a point's distance to a 
 
 **Level:** Intermediate → Advanced. **Covers:** de Casteljau's algorithm and splitting a Bézier; the de Casteljau worked example and its runnable check; the distance from a point to a segment; and drawing a quadratic Bézier with straight lines to a tolerance.
 
-Part 4 of 5 on curves, in Part 1 of the course. [[computer-graphics/28-geometry-and-meshes|Note 28]] gives the big picture (NURBS, subdivision surfaces, CAD versus real-time). **This part and part 3 are the hand-calculation version that SSG 511 Q1(c) is worth 15 marks on.** This was the single curves note until November 2026; it keeps that note's id, and the other parts were split out of it.
+Part 4 of 5 on curves, in Part 1 of the course. [[computer-graphics/29-geometry-and-meshes|Note 28]] gives the big picture (NURBS, subdivision surfaces, CAD versus real-time). **This part and part 3 are the hand-calculation version that SSG 511 Q1(c) is worth 15 marks on.** This was the single curves note until November 2026; it keeps that note's id, and the other parts were split out of it.

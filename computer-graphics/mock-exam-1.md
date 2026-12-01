@@ -99,7 +99,7 @@ A particle is animated in $\mathbb{R}^3$ so that it starts at $(0,0,0)$ at $t = 
 
 Putting them in: $x(t) = 6t - 2t^3$, $y(t) = 0$, $z(t) = 3t^2 - t^3$, and the velocity is $(6 - 6t^2,\ 0,\ 6t - 3t^2)$. Check: at $t = 0$ it is $(6,0,0)$, at $t = 1$ it is $(0,0,3)$.
 
-**Revise:** [[computer-graphics/17-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]].
+**Revise:** [[computer-graphics/18-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]].
 
 </details>
 
@@ -116,7 +116,7 @@ At $t = \tfrac12$ the cubic weights are $\tfrac18, \tfrac38, \tfrac38, \tfrac18$
 
 $$B\!\left(\tfrac12\right) = \frac{P_0 + 3P_1 + 3P_2 + P_3}{8} = \frac{(0 + 6 + 12 + 4,\ 0,\ 0 + 0 + 3 + 2)}{8} = (2.75,\ 0,\ 0.625).$$
 
-**Revise:** [[computer-graphics/17-curves-3|Curves 3]].
+**Revise:** [[computer-graphics/18-curves-3|Curves 3]].
 
 </details>
 
@@ -142,7 +142,7 @@ $$Q_0 = (0,0,0),\quad Q_1 = (1,0,0),\quad Q_2 = (2,0,0.25),\quad Q_3 = (2.75,0,0
 
 These are $P_0$, $\tfrac12(P_0 + P_1)$, $\tfrac14(P_0 + 2P_1 + P_2)$ and $B(\tfrac12)$. Check: $B_1(1) = B(\tfrac12)$, and $B_1$'s start velocity $3(Q_1 - Q_0) = (3,0,0)$ is half of $B'(0)$, as it should be when time runs at half speed.
 
-**Revise:** [[computer-graphics/18-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]].
+**Revise:** [[computer-graphics/19-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]].
 
 </details>
 
@@ -240,7 +240,7 @@ About 1 mark a step; a full answer covers most of these.
 
 The jet breaks up because of the Rayleigh–Plateau instability: surface tension amplifies the periodic disturbance until the jet pinches off into droplets.
 
-**Revise:** [[computer-graphics/33-comsol-ink-jet-breakup|COMSOL: Modelling Ink Jet Breakup]].
+**Revise:** [[computer-graphics/34-comsol-ink-jet-breakup|COMSOL: Modelling Ink Jet Breakup]].
 
 </details>
 
@@ -369,4 +369,4 @@ for px in bresenham(x0, y0, x1, y1):
 
 ## About this paper
 
-This is the real SSG 511 first-semester exam for 2025/2026, in its original order, wording and marks. Question 3 was not in the lecture notes: its answer comes from a published COMSOL inkjet paper, written up in [[computer-graphics/33-comsol-ink-jet-breakup|note 33]]. The square in Question 2 was a figure in the paper; its vertices and dividing lines are written into the question here. Every number in the worked answers, and every answer picture, is computed and checked by `scripts/diagrams/cg_papers.py`.
+This is the real SSG 511 first-semester exam for 2025/2026, in its original order, wording and marks. Question 3 was not in the lecture notes: its answer comes from a published COMSOL inkjet paper, written up in [[computer-graphics/34-comsol-ink-jet-breakup|note 33]]. The square in Question 2 was a figure in the paper; its vertices and dividing lines are written into the question here. Every number in the worked answers, and every answer picture, is computed and checked by `scripts/diagrams/cg_papers.py`.
