@@ -40,11 +40,11 @@ A position and a direction are both three numbers, but they behave differently w
 
 Move a whole scene 5 to the right. Every corner should move. But the direction a light shines should not change at all: "straight up" is still straight up.
 
-So graphics adds a fourth number, $w$. **A point gets $w = 1$; a direction gets $w = 0$.** When a [[computer-graphics/16-2d-and-3d-transformations-1|transformation]] matrix moves things, the move is multiplied by $w$: a point picks it up once, a direction picks it up zero times.
+So graphics adds a fourth number, $w$. **A point gets $w = 1$; a direction gets $w = 0$.** When a [[computer-graphics/14-2d-and-3d-transformations-1|transformation]] matrix moves things, the move is multiplied by $w$: a point picks it up once, a direction picks it up zero times.
 
 ![Translating by (5, 0): the point (1, 2) with w = 1 moves to (6, 2), while the direction (0, 1) with w = 0, drawn as an arrow, still points straight up after the move.](images/vec-point-vs-direction-w.svg)
 
-This is exactly the point-versus-vector idea from [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|Vectors 1]], stored as one number. These four-number vectors $(x, y, z, w)$ are called **homogeneous coordinates**, and lesson 16 does the matrix side.
+This is exactly the point-versus-vector idea from [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|Vectors 1]], stored as one number. These four-number vectors $(x, y, z, w)$ are called **homogeneous coordinates**, and lesson 14 does the matrix side.
 
 ## Worked: what moves and what doesn't
 <!-- bite: 0cf55222-1031-4682-b1c6-51647ab79089 -->
@@ -128,13 +128,13 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: eddd6626-6188-4042-b165-ae5707733af9 -->
 
-You can list what vectors hold in graphics, store a point with $w = 1$ and a direction with $w = 0$, say why, and tell vector graphics from the vectors inside every picture. **Next:** [[computer-graphics/14-vectors-in-graphics-2|Vectors in Graphics 2: Lerp, Rays and Triangles]], which takes the line formula from maths Vectors 2 and uses it to blend colours, aim rays and fill triangles.
+You can list what vectors hold in graphics, store a point with $w = 1$ and a direction with $w = 0$, say why, and tell vector graphics from the vectors inside every picture. **Next:** [[computer-graphics/12-vectors-in-graphics-2|Vectors in Graphics 2: Lerp, Rays and Triangles]], which takes the line formula from maths Vectors 2 and uses it to blend colours, aim rays and fill triangles.
 
 ## Related
 <!-- bite: 8f522393-4cb7-4726-9e51-64f9300fb9c1 -->
 
 - [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|Vectors 1 (maths)]]: points, vectors and $B - A$
-- [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]]: moving vectors with matrices, and $w$ in full
+- [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]]: moving vectors with matrices, and $w$ in full
 - [[computer-graphics/38-ssg-511-formula-sheet|Formula sheet]]
 - [[computer-graphics/index|Computer graphics map]]
 
@@ -143,4 +143,4 @@ You can list what vectors hold in graphics, store a point with $w = 1$ and a dir
 
 **Level:** Beginner. **Covers:** what vectors hold in graphics; $w = 1$ for points and $w = 0$ for directions (homogeneous coordinates); the other meaning of "vector graphics".
 
-Part 1 of 3 on vectors in graphics, in Part 1 of the course, after [[computer-graphics/12-clipping-2|note 12]]. Until 2026-12-01 this was "Vectors 1" and taught vectors from scratch; the plain vector maths now lives in [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|maths Vectors 1]], and this lesson keeps only what graphics adds.
+Part 1 of 3 on vectors in graphics, in Part 1 of the course, after [[computer-graphics/10-polygon-filling|note 10]]. Until 2026-12-01 this was "Vectors 1" and taught vectors from scratch; the plain vector maths now lives in [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|maths Vectors 1]], and this lesson keeps only what graphics adds.

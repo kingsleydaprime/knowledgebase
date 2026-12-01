@@ -117,7 +117,7 @@ Through $(0, 5)$ with slope 2 and $(6, 1)$ with slope 3. With $a = b = 1$: $P_1 
 <!-- bite: 7ebcbea0-a152-42dd-bdb0-a4b5d5291074 -->
 
 1. **Convexity of the basis:** the weights are never negative and sum to 1.
-2. **Convex-hull property:** the curve lies inside the convex hull of its control points. (This is what makes cheap curve clipping possible → [[computer-graphics/12-clipping-2|note 12]].)
+2. **Convex-hull property:** the curve lies inside the convex hull of its control points. (This is what makes cheap curve clipping possible → [[computer-graphics/16-clipping-2|note 16]].)
 3. **Affine invariance:** transforming the curve equals transforming its control points and redrawing — **which is why you move a Bézier curve by moving four points.**
 4. **Linear precision:** control points on a line give that line.
 5. **Variation diminishing:** no straight line crosses the curve more often than it crosses the control polygon.

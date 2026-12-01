@@ -25,7 +25,14 @@ If you're revising for the SSG 511 exam, Part 1 plus the three exam notes at the
 
 ### Part 1: Drawing on the screen (start here)
 
-Read 01 to 09 in order: 03 to 08 are one topic, line drawing, in six parts. 10 (clipping) can come next or later. Then read 11 to 20 in order: vectors in three parts, transformations, Chaikin's corner cutting, and curves in five parts each build on the one before. 21 comes last.
+Read Part 1 in order. Each lesson uses only what came before it, and ends by saying why the next one is needed:
+
+- **The screen** (01–02): what a picture is made of.
+- **Drawing shapes pixel by pixel** (03–10): lines in six parts, then circles, which reuse the line's midpoint test, then filling shapes in.
+- **Vectors and matrices** (11–14): storing a shape's corners as vectors, then moving, turning and resizing whole shapes at once.
+- **Clipping** (15–16): cutting away what a move pushed outside the window. Clipping 2 ends in 3D, which leads to 3D transformations (17).
+- **Curves** (18–23): from cutting corners off a polygon to Bézier curves and B-splines, all built on the line formula.
+- **Visible surfaces** (24): with many shapes in 3D, which ones are hidden.
 
 1. [[computer-graphics/01-introduction-to-computer-graphics|01 — Introduction to Computer Graphics]]: what computer graphics is, why it is about interaction, and visual problem solving.
 2. [[computer-graphics/02-graphics-systems-and-display-hardware|02 — Graphics Systems and Display Hardware]]: how a screen draws a picture line by line, and how much memory a picture needs.
@@ -38,12 +45,12 @@ Read 01 to 09 in order: 03 to 08 are one topic, line drawing, in six parts. 10 (
 - [[computer-graphics/checkpoint-1|Checkpoint 1: Screens and Lines]]: a 1-hour test on everything in lessons 01 to 08.
 9. [[computer-graphics/09-circle-drawing|09 — Circle Drawing]]: drawing circles and ellipses on the pixel grid with whole numbers.
 10. [[computer-graphics/10-polygon-filling|10 — Polygon Filling]]: colouring in the inside of a shape, row by row or by letting paint spread.
-11. [[computer-graphics/11-clipping-1|11 — Clipping 1: Region Codes and Cohen–Sutherland]]: cutting off the parts of a drawing that fall outside the window you're looking through.
-12. [[computer-graphics/12-clipping-2|12 — Clipping 2: Cyrus–Beck and Liang–Barsky]]: finding the visible part of a line in one pass, as a range of $t$, and clipping in 3D and curves.
-13. [[computer-graphics/13-vectors-in-graphics-1|13 — Vectors in Graphics 1: Points, Directions and w]]: what vectors hold in a picture, and the fourth number $w$ that keeps points and directions apart. Vectors themselves are maths: [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|maths Vectors 1]]–[[mathematics/04-linear-algebra/02-vectors/03-vectors-3|3]] come first.
-14. [[computer-graphics/14-vectors-in-graphics-2|14 — Vectors in Graphics 2: Lerp, Rays and Triangles]]: the line formula at work: drawing part of a stroke, blending colours, aiming rays and filling triangles.
-15. [[computer-graphics/15-vectors-in-graphics-3|15 — Vectors in Graphics 3: Lighting, Normals and the Camera]]: the dot product lights surfaces and culls hidden triangles; the cross product finds which way triangles and the camera face.
-16. [[computer-graphics/16-2d-and-3d-transformations-1|16 — 2D and 3D Transformations 1: Matrices in 2D]]: moving, turning and resizing flat shapes with matrices.
+11. [[computer-graphics/11-vectors-in-graphics-1|11 — Vectors in Graphics 1: Points, Directions and w]]: what vectors hold in a picture, and the fourth number $w$ that keeps points and directions apart. Vectors themselves are maths: [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|maths Vectors 1]]–[[mathematics/04-linear-algebra/02-vectors/03-vectors-3|3]] come first.
+12. [[computer-graphics/12-vectors-in-graphics-2|12 — Vectors in Graphics 2: Lerp, Rays and Triangles]]: the line formula at work: drawing part of a stroke, blending colours, aiming rays and filling triangles.
+13. [[computer-graphics/13-vectors-in-graphics-3|13 — Vectors in Graphics 3: Lighting, Normals and the Camera]]: the dot product lights surfaces and culls hidden triangles; the cross product finds which way triangles and the camera face.
+14. [[computer-graphics/14-2d-and-3d-transformations-1|14 — 2D and 3D Transformations 1: Matrices in 2D]]: moving, turning and resizing flat shapes with matrices.
+15. [[computer-graphics/15-clipping-1|15 — Clipping 1: Region Codes and Cohen–Sutherland]]: cutting off the parts of a drawing that fall outside the window you're looking through.
+16. [[computer-graphics/16-clipping-2|16 — Clipping 2: Cyrus–Beck and Liang–Barsky]]: finding the visible part of a line in one pass, as a range of $t$, and clipping in 3D and curves.
 17. [[computer-graphics/17-2d-and-3d-transformations-2|17 — 2D and 3D Transformations 2: Matrices in 3D]]: the same in 3D, with three rotation axes and the feature-matching method.
 - [[computer-graphics/checkpoint-2|Checkpoint 2: Circles, Clipping, Vectors and Transformations]]: a 1-hour test on everything in lessons 01 to 17.
 18. [[computer-graphics/18-chaikins-algorithm|18 — Chaikin's Algorithm: Corner Cutting]]: turning a jagged polygon into a smooth curve by repeatedly cutting off every corner at the quarter and three-quarter marks.
@@ -57,16 +64,16 @@ Read 01 to 09 in order: 03 to 08 are one topic, line drawing, in six parts. 10 (
 
 ### Part 2: How modern 3D pictures are made
 
-23 to 27 build on each other, so read them in order. 28 stands on its own. 29 and 30 are about shapes and movement.
+Read Part 2 in order too. 25 gives the map: the two ways to draw a 3D scene. 26 is what the scene is made of, carrying on from the curves in Part 1. 27 to 31 are the steps a graphics card goes through, one per lesson: place the corners, fill the triangles, light them, texture them, then run it all on the card. 32 is the other way to draw, following light, and 33 makes everything move.
 
 25. [[computer-graphics/25-how-rendering-works|25 — How Rendering Works]]: the two ways to turn a 3D scene into a flat picture, and the one equation both are trying to solve.
-26. [[computer-graphics/26-the-transform-pipeline|26 — The Transform Pipeline]]: the steps that carry a 3D object from where it sits in the world to a spot on your screen.
-27. [[computer-graphics/27-rasterisation|27 — Rasterisation]]: how a graphics card fills in triangles pixel by pixel, and keeps track of what's in front.
-28. [[computer-graphics/28-shading-and-lighting|28 — Shading and Lighting]]: how light and materials decide each pixel's colour, so metal looks like metal and wood like wood.
-29. [[computer-graphics/29-textures-and-sampling|29 — Textures and Sampling]]: wrapping images around 3D shapes, and keeping them sharp but not shimmering.
-30. [[computer-graphics/30-the-gpu-graphics-pipeline|30 — The GPU Graphics Pipeline]]: how a graphics card is programmed, and which tools to learn it with.
-31. [[computer-graphics/31-ray-tracing-and-path-tracing|31 — Ray Tracing and Path Tracing]]: following rays of light around a scene, the way films get realistic lighting.
-32. [[computer-graphics/32-geometry-and-meshes|32 — Geometry and Meshes]]: how 3D shapes are stored as many small triangles, and other ways to describe them.
+26. [[computer-graphics/26-geometry-and-meshes|26 — Geometry and Meshes]]: how 3D shapes are stored as many small triangles, and other ways to describe them.
+27. [[computer-graphics/27-the-transform-pipeline|27 — The Transform Pipeline]]: the steps that carry a 3D object from where it sits in the world to a spot on your screen.
+28. [[computer-graphics/28-rasterisation|28 — Rasterisation]]: how a graphics card fills in triangles pixel by pixel, and keeps track of what's in front.
+29. [[computer-graphics/29-shading-and-lighting|29 — Shading and Lighting]]: how light and materials decide each pixel's colour, so metal looks like metal and wood like wood.
+30. [[computer-graphics/30-textures-and-sampling|30 — Textures and Sampling]]: wrapping images around 3D shapes, and keeping them sharp but not shimmering.
+31. [[computer-graphics/31-the-gpu-graphics-pipeline|31 — The GPU Graphics Pipeline]]: how a graphics card is programmed, and which tools to learn it with.
+32. [[computer-graphics/32-ray-tracing-and-path-tracing|32 — Ray Tracing and Path Tracing]]: following rays of light around a scene, the way films get realistic lighting.
 33. [[computer-graphics/33-animation-and-simulation|33 — Animation and Simulation]]: making things move: turning smoothly, bending characters, and simple physics.
 
 ### Exam support (SSG 511)
@@ -79,7 +86,7 @@ Read 01 to 09 in order: 03 to 08 are one topic, line drawing, in six parts. 10 (
 
 - [[computer-graphics/34-practice-exercises|34 — Practice Exercises]]: twelve exercises, from colouring a shape by hand to writing a small program that draws a picture.
 - [[computer-graphics/35-practice-exercises-solutions|35 — Solutions]]: worked answers. Try first.
-- [[computer-graphics/36-ssg-511-question-bank|36 — SSG 511 Question Bank]]: Part 1's practice. Notes 03, 06, 12 and 22 have small programs to check your answers.
+- [[computer-graphics/36-ssg-511-question-bank|36 — SSG 511 Question Bank]]: Part 1's practice. Notes 03, 06, 16 and 22 have small programs to check your answers.
 - [[build-your-own-shit/22-your-own-ray-tracer|Build your own ray tracer]]: a step-by-step project. You write a program that draws a 3D scene with realistic light, from scratch.
 
 ## Test yourself
@@ -97,15 +104,15 @@ Once you've read the notes, these are the points worth keeping. Each links to wh
 1. **Drawing a line is a choice between two pixels at every step:** which one is closer to the true line? A computer answers that using only whole numbers, which is fast. → [[computer-graphics/05-line-drawing-and-antialiasing-3|05]]
 2. **Always step along the longer direction of a line,** or it comes out with gaps. → [[computer-graphics/03-line-drawing-and-antialiasing-1|03]]
 3. **A tiny error that is never corrected keeps growing.** DDA rounds its step to a few digits: on an 8-pixel line nobody can see it, but across a 4K screen the line ends 5 pixels off. → [[computer-graphics/04-line-drawing-and-antialiasing-2|04]]
-4. **In clipping, a "maybe" isn't a "yes".** When a line's codes don't rule it out, you still have to cut it and check again. → [[computer-graphics/11-clipping-1|11]]
-5. **Moving a shape can't be done by multiplying with a 2 × 2 grid.** That's why graphics adds an extra coordinate, so moving, turning and resizing all become one multiplication. → [[computer-graphics/16-2d-and-3d-transformations-1|16]]
-6. **Subtract to find the journey, add to apply it.** B − A is how far and which way; A + t(B − A) is where you are after a fraction t of the trip. Lines, animation, colour blends and rays are all this one formula. → [[mathematics/04-linear-algebra/02-vectors/02-vectors-2|maths Vectors 2]], [[computer-graphics/14-vectors-in-graphics-2|14]]
+4. **Subtract to find the journey, add to apply it.** B − A is how far and which way; A + t(B − A) is where you are after a fraction t of the trip. Lines, animation, colour blends and rays are all this one formula. → [[mathematics/04-linear-algebra/02-vectors/02-vectors-2|maths Vectors 2]], [[computer-graphics/12-vectors-in-graphics-2|12]]
+5. **Moving a shape can't be done by multiplying with a 2 × 2 grid.** That's why graphics adds an extra coordinate, so moving, turning and resizing all become one multiplication. → [[computer-graphics/14-2d-and-3d-transformations-1|14]]
+6. **In clipping, a "maybe" isn't a "yes".** When a line's codes don't rule it out, you still have to cut it and check again. → [[computer-graphics/15-clipping-1|15]]
 7. **A Bézier curve is the line formula used on lines of lines.** Find a point on each control-polygon line, then a point between those, all at the same t. It bends because the helper points move in different directions. → [[computer-graphics/19-curves-1|19]]
 8. **A smooth curve can be split in half at any point** using a simple averaging trick, which is how computers draw curves. → [[computer-graphics/22-curves-4|22]]
 9. **There are two ways to draw a 3D scene.** Fill in triangles one at a time (fast; used by games), or follow rays of light (slow but realistic; used by films). → [[computer-graphics/25-how-rendering-works|25]]
-10. **The depth buffer won because it needs no sorting.** Each pixel remembers how far away its colour came from, and a nearer object simply replaces it. → [[computer-graphics/27-rasterisation|27]]
-11. **Do lighting maths before converting colours for the screen,** or the picture comes out too dark with washed-out highlights. → [[computer-graphics/28-shading-and-lighting|28]]
-12. **To find out what's slowing a game down, lower the resolution.** If it doesn't get faster, the graphics card isn't the problem. → [[computer-graphics/30-the-gpu-graphics-pipeline|30]]
+10. **The depth buffer won because it needs no sorting.** Each pixel remembers how far away its colour came from, and a nearer object simply replaces it. → [[computer-graphics/28-rasterisation|28]]
+11. **Do lighting maths before converting colours for the screen,** or the picture comes out too dark with washed-out highlights. → [[computer-graphics/29-shading-and-lighting|29]]
+12. **To find out what's slowing a game down, lower the resolution.** If it doesn't get faster, the graphics card isn't the problem. → [[computer-graphics/31-the-gpu-graphics-pipeline|31]]
 13. **Move physics forward in fixed steps,** not "however long the last frame took", or the simulation behaves differently on fast and slow machines. → [[computer-graphics/33-animation-and-simulation|33]]
 
 ## Where to go next
@@ -126,5 +133,5 @@ Once you've read the notes, these are the points worth keeping. Each links to wh
 ## About this course
 
 - **Size:** 35 notes, about 54,000 words, including practice, solutions, a question bank and a formula sheet.
-- **History:** Part 2 (modern 3D, notes 22–30, with practice notes 31–32) was written in August 2026. Part 1 (drawing on the screen, notes 01–21) and the exam notes (33–35) were added in November 2026 from the SSG 511 course notes, and the notes were renumbered so the beginner part comes first. Later in November 2026 the one line drawing note was split into six parts (03–08), with more pictures, and the notes after it moved up by five. Then, still in November 2026, vectors were added in three parts (11–13) from a study conversation on vectors and Bézier curves, and the one curves note was split into five parts (16–20), with the conversation's step-by-step Bézier explanation as Curves 1 and 2; the notes after it moved up by seven. Finally, Chaikin's corner-cutting algorithm was promoted to its own lesson (note 15) right before Bézier curves to match the lecture sequence, moving notes 15–34 up by one.
+- **History:** Part 2 (modern 3D, notes 22–30, with practice notes 31–32) was written in August 2026. Part 1 (drawing on the screen, notes 01–21) and the exam notes (33–35) were added in November 2026 from the SSG 511 course notes, and the notes were renumbered so the beginner part comes first. Later in November 2026 the one line drawing note was split into six parts (03–08), with more pictures, and the notes after it moved up by five. Then, still in November 2026, vectors were added in three parts (11–13) from a study conversation on vectors and Bézier curves, and the one curves note was split into five parts (16–20), with the conversation's step-by-step Bézier explanation as Curves 1 and 2; the notes after it moved up by seven. Finally, Chaikin's corner-cutting algorithm was promoted to its own lesson (note 15) right before Bézier curves to match the lecture sequence, moving notes 15–34 up by one. On 2026-12-01 the lessons were put in strict building order, so that no lesson uses an idea before it is taught: vectors and 2D transformations (now 11–14) come before clipping (now 15–16), because Clipping 2 uses the dot product and the line formula; meshes (now 26) open Part 2 right after the rendering overview; and every Part 2 lesson now ends with a hand-off to the next. The lesson text was not changed.
 - **Not covered yet:** colour science in depth, smoke and fog, light passing through skin, generating content procedurally, VR and AR, video compression, and drawing text and fonts.

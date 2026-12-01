@@ -18,7 +18,7 @@ From the [[game-development/index|game development course]].
 - **Is the enemy in front of me?** `dot(forward, toTarget) > 0`
 - **Field-of-view check** — `dot(forward, normalize(toTarget)) > cos(fovRadians/2)`. **Cheaper and more robust than computing the angle**, because no `acos`
 - **Backface culling** — `dot(normal, viewDir) < 0`
-- **Diffuse lighting** — `max(0, dot(normal, lightDir))` → [[computer-graphics/28-shading-and-lighting|shading]]
+- **Diffuse lighting** — `max(0, dot(normal, lightDir))` → [[computer-graphics/29-shading-and-lighting|shading]]
 - **Projection** of one vector onto another
 
 **The cross product**, for contrast: gives a perpendicular; used for surface normals, "is the target to my left or right" (sign of the y component in 2D), and torque.

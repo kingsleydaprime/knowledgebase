@@ -282,7 +282,7 @@ You can work out a dot product, read its sign, find an angle and a shadow length
 
 - [[mathematics/04-linear-algebra/02-vectors/02-vectors-2|Vectors 2]]: the line between two points
 - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes|Lines and planes in space]]: planes from a normal and a point
-- [[computer-graphics/15-vectors-in-graphics-3|Vectors in Graphics 3]]: lighting, reflection and the camera, built from these two products
+- [[computer-graphics/13-vectors-in-graphics-3|Vectors in Graphics 3]]: lighting, reflection and the camera, built from these two products
 - [[mathematics/04-linear-algebra/index|Linear algebra map]]
 
 ## About this lesson

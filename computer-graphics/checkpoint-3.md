@@ -59,7 +59,7 @@ What does it do? (2 marks)
 
 **A reflection in the $y$-axis.** $[x\ y\ 1]$ goes to $(-x, y)$: left and right swap, heights stay. A 180° rotation would send it to $(-x, -y)$, and a reflection in $y = x$ to $(y, x)$.
 
-**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
+**Revise:** [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
 
 </details>
 

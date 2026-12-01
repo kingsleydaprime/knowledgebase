@@ -28,7 +28,7 @@ $$\mathbf{v}_{clip} = P \cdot V \cdot M \cdot \mathbf{v}_{model}$$
 
 **Order matters because matrix multiplication doesn't commute.** Swapping model and view renders as if the camera were the object. Swapping projection and view produces geometry that warps as you rotate.
 
-**The perspective divide is the step people forget is separate.** The projection matrix only *arranges* for the divide by putting $z$ into $w$; the divide is done by the hardware afterwards. That's also why $w$ must be carried through interpolation → exercise 4 → [[computer-graphics/26-the-transform-pipeline|note 26]].
+**The perspective divide is the step people forget is separate.** The projection matrix only *arranges* for the divide by putting $z$ into $w$; the divide is done by the hardware afterwards. That's also why $w$ must be carried through interpolation → exercise 4 → [[computer-graphics/27-the-transform-pipeline|note 27]].
 
 ### 3. Rasterise a triangle
 
@@ -105,7 +105,7 @@ Shirley's book is the best learning resource in graphics: ~200 lines gets sphere
 
 **Samples control noise.** Path tracing is Monte Carlo integration, so error falls as $O(1/\sqrt{N})$ — **not $1/N$.**
 
-**The consequence is brutal and worth internalising: halving the noise costs 4× the samples.** 100 → 400 spp for one halving. This is why offline renders take hours, and why real-time ray tracing is *entirely* a denoising problem — you render at 1–2 spp and reconstruct → [[computer-graphics/31-ray-tracing-and-path-tracing|note 31]].
+**The consequence is brutal and worth internalising: halving the noise costs 4× the samples.** 100 → 400 spp for one halving. This is why offline renders take hours, and why real-time ray tracing is *entirely* a denoising problem — you render at 1–2 spp and reconstruct → [[computer-graphics/32-ray-tracing-and-path-tracing|note 32]].
 
 ### 11. BVH
 
@@ -122,7 +122,7 @@ On 500 spheres expect **roughly 20–50×**; the gap widens with scene size, whi
 
 **A cube must not have smoothed normals.** Averaging across a 90° edge gives corner normals pointing diagonally, so the flat faces are shaded as if curved and the cube looks like a rounded blob.
 
-**This is what "smoothing groups" / "hard edges" exist for**: an edge that should stay sharp needs *duplicated vertices* with different normals, because a vertex can carry only one normal. **That's why exported meshes often have more vertices than the model appears to have** — a cube needs 24, not 8 → [[computer-graphics/32-geometry-and-meshes|note 32]].
+**This is what "smoothing groups" / "hard edges" exist for**: an edge that should stay sharp needs *duplicated vertices* with different normals, because a vertex can carry only one normal. **That's why exported meshes often have more vertices than the model appears to have** — a cube needs 24, not 8 → [[computer-graphics/26-geometry-and-meshes|note 26]].
 
 ## Related
 - [[computer-graphics/34-practice-exercises|the exercises]]

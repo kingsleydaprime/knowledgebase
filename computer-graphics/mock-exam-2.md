@@ -163,7 +163,7 @@ $[x\ y\ 1]$ times this gives $(y, x)$: a **reflection in the line $y = x$**. $P'
 - The image corners are $(1,1)$, $(1,4)$, $(3,1)$, labelled $P'$, $Q'$, $R'$.
 - The transformation is named as a reflection in $y = x$, and the original triangle is shown for comparison.
 
-**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
+**Revise:** [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
 
 </details>
 
@@ -181,7 +181,7 @@ $[x\ y\ 1]$ times this gives $(x + 0.5y,\ y)$: a **shear in $x$**, by half of $y
 - The base is still horizontal at $y = 1$, now from $x = 1.5$ to 4.5.
 - The top corner is at $(2.5, 3)$, and the transformation is named as an $x$-shear.
 
-**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
+**Revise:** [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
 
 </details>
 
@@ -199,7 +199,7 @@ $[x\ y\ 1]$ times this gives $(4 - x,\ y)$: a **reflection in the vertical line 
 - The image corners are $(3,1)$, $(0,1)$, $(3,3)$: the triangle now points left.
 - The mirror line $x = 2$ is named or drawn.
 
-**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]] (recognising a matrix by its pattern).
+**Revise:** [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]] (recognising a matrix by its pattern).
 
 </details>
 
@@ -224,7 +224,7 @@ Describe the chain of transformations that carries a vertex from the model's own
 - $A = (4, -2, 1, 2)$: $x = 4 > w = 2$, so **$A$ is outside** (it would be at $x_{ndc} = 2$, off the right of the screen). It is clipped.
 - $B = (1, -0.5, 1.5, 2)$: every coordinate lies between $-2$ and 2, so **$B$ is inside**. NDC: $(1/2,\ -0.5/2,\ 1.5/2) = (0.5,\ -0.25,\ 0.75)$. Pixel: $x_{px} = \frac{1.5}{2} \times 1920 = 1440$, $y_{px} = \frac{1.25}{2} \times 1080 = 675$, so **pixel (1440, 675)**, right of centre and a little below the middle.
 
-**Revise:** [[computer-graphics/26-the-transform-pipeline|The Transform Pipeline]], [[computer-graphics/25-how-rendering-works|How Rendering Works]].
+**Revise:** [[computer-graphics/27-the-transform-pipeline|The Transform Pipeline]], [[computer-graphics/25-how-rendering-works|How Rendering Works]].
 
 </details>
 
@@ -269,7 +269,7 @@ Describe the Liang–Barsky line-clipping algorithm, and say why it is usually f
 
 **Why faster:** it computes the two end values of $t$ directly, with no repeated intersect-and-recode loop, and only works out actual intersection points once, at the end.
 
-**Revise:** [[computer-graphics/12-clipping-2|Clipping 2]].
+**Revise:** [[computer-graphics/16-clipping-2|Clipping 2]].
 
 </details>
 
@@ -293,7 +293,7 @@ $t_E = \max(0, \tfrac1{12}, \tfrac16) = \tfrac16$ and $t_L = \min(1, \tfrac34, \
 
 ![Liang-Barsky on the line from (-1,7) to (11,1) against the window x 0 to 8, y 2 to 6: it enters at t = 1/6, the point (1, 6) on the top edge, and leaves at t = 3/4, the point (8, 2.5) on the right edge](images/paper-m2-q5-liang-barsky.svg)
 
-**Revise:** [[computer-graphics/12-clipping-2|Clipping 2]].
+**Revise:** [[computer-graphics/16-clipping-2|Clipping 2]].
 
 </details>
 

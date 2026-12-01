@@ -169,7 +169,7 @@ $A'(0.366, -1.366)$, $B'(-1.366, -0.366)$, $C'(-0.366, 1.366)$, $D'(1.366, 0.366
 - The four corners are at the values above, and the image is still a square of side 2 centred on the origin.
 - The two dividing lines are drawn, still through the centre.
 
-**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
+**Revise:** [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
 
 </details>
 
@@ -190,7 +190,7 @@ $A'(-2,-3)$, $B'(0,3)$, $C'(2,3)$, $D'(0,-3)$. The dividing lines go to the segm
 - Corners at $(-2,-3)$, $(0,3)$, $(2,3)$, $(0,-3)$, labelled.
 - The vertical dividing line is now slanted, from $(-1,-3)$ to $(1,3)$; the horizontal one is unchanged.
 
-**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
+**Revise:** [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
 
 </details>
 
@@ -212,7 +212,7 @@ If you read the matrices as column vectors instead, (c) is a **translation by 0.
 - The convention is stated, and the division by $w$ is shown.
 - The left edge is 4 units long at $x = -2$, the right edge 1.33 units long at $x = 0.667$.
 
-**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]] (recognising a matrix by its pattern).
+**Revise:** [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]] (recognising a matrix by its pattern).
 
 </details>
 
@@ -283,7 +283,7 @@ Give a detailed description of how Cohen–Sutherland can be used to clip a stra
 3. **Trivial reject (1 mark).** If the AND of the two codes is not 0000, both ends are on the same outside side: discard it.
 4. **Otherwise clip (2 marks).** Take an end point that is outside, pick one of its set bits, and move that point to where the line crosses that edge: for the top edge $y = y_{max}$, $x = x_1 + (y_{max} - y_1)/m$; for the right edge $x = x_{max}$, $y = y_1 + m(x_{max} - x_1)$; similarly for bottom and left. Recompute its code and repeat from step 2 until the line is accepted or rejected.
 
-**Revise:** [[computer-graphics/11-clipping-1|Clipping 1]].
+**Revise:** [[computer-graphics/15-clipping-1|Clipping 1]].
 
 </details>
 
@@ -310,7 +310,7 @@ $x_{min} = -3$, $x_{max} = 2$, $y_{min} = 1$, $y_{max} = 6$. Codes are TBRL. Abo
 
 ![The window from (-3,1) to (2,6) with the five lines dashed; the kept parts in green: P3P4 from (-3, 3.67) to (-1.6, 6), all of P5P6, and P7P8 from (0.6, 6) to (2, 3.67); P1P2 and P9P10 are rejected](images/paper-m1-q5-clipping.svg)
 
-**Revise:** [[computer-graphics/11-clipping-1|Clipping 1]].
+**Revise:** [[computer-graphics/15-clipping-1|Clipping 1]].
 
 </details>
 

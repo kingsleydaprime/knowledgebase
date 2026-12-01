@@ -9,7 +9,7 @@ A transformation moves, resizes, turns, slants or flips a shape, written as a ma
 ## Before you start
 <!-- bite: 6f698ca3-b8d0-498c-8417-faa14923f3a3 -->
 
-You can add and scale vectors and you know a point has $w = 1$ and a direction $w = 0$ ([[computer-graphics/13-vectors-in-graphics-1|Vectors in Graphics 1]]), you can multiply a matrix by a vector and two matrices together, and you know $\cos 60° = 0.5$, $\sin 60° = \sqrt3/2 \approx 0.866$.
+You can add and scale vectors and you know a point has $w = 1$ and a direction $w = 0$ ([[computer-graphics/11-vectors-in-graphics-1|Vectors in Graphics 1]]), you can multiply a matrix by a vector and two matrices together, and you know $\cos 60° = 0.5$, $\sin 60° = \sqrt3/2 \approx 0.866$.
 
 **After this note you will be able to:**
 1. Write the 3 × 3 homogeneous matrix for any basic 2D transform, and say why the extra coordinate is needed.
@@ -291,7 +291,7 @@ From SSG 511 (see the [[computer-graphics/36-ssg-511-question-bank|question bank
 ## Before moving on
 <!-- bite: f178c63e-97f4-4b36-857e-4504fb83721a -->
 
-You can write any basic 2D transform as a 3 × 3 matrix, read a matrix by its pattern, and compose transforms about a pivot in either convention. **Next:** [[computer-graphics/17-2d-and-3d-transformations-2|2D and 3D Transformations 2: Matrices in 3D]]. The same ideas with one more coordinate: 4 × 4 matrices, three rotation axes, and planning a move from an object's features.
+You can write any basic 2D transform as a 3 × 3 matrix, read a matrix by its pattern, and compose transforms about a pivot in either convention. **Next:** [[computer-graphics/15-clipping-1|Clipping 1: Region Codes and Cohen–Sutherland]]. Once you move, turn or zoom a shape, parts of it can end up outside the window you're looking through. Clipping cuts those parts away before any time is spent drawing them.
 
 ## Related
 <!-- bite: 8ba7aa39-7696-4ef6-959e-c7b74efd4959 -->
@@ -304,4 +304,4 @@ You can write any basic 2D transform as a 3 × 3 matrix, read a matrix by its pa
 
 **Level:** Intermediate. **Covers:** Translation, scaling, rotation, shear and reflection as 3 × 3 homogeneous matrices; reading a matrix by its pattern; composing transforms (and why order matters); and row- versus column-vector conventions.
 
-Part 1 of the course. **This note is the by-hand, exam version** for 2D; [[computer-graphics/17-2d-and-3d-transformations-2|Transformations 2]] does 3D.
+Part 1 of the course, after the three vectors-in-graphics lessons and before clipping. **This note is the by-hand, exam version** for 2D; [[computer-graphics/17-2d-and-3d-transformations-2|Transformations 2]] does 3D.

@@ -9,7 +9,7 @@ id: bd70e1e2-e039-4df7-9339-41dd98c22d6b
 ## Before you start
 <!-- bite: e36af743-1cf8-4926-8d2c-d8ae41aa0a29 -->
 
-You can write and compose 2D transforms as 3 × 3 homogeneous matrices and rotate about a pivot ([[computer-graphics/16-2d-and-3d-transformations-1|Transformations 1]]), and you know $\cos 90° = 0$, $\sin 90° = 1$.
+You can write and compose 2D transforms as 3 × 3 homogeneous matrices and rotate about a pivot ([[computer-graphics/14-2d-and-3d-transformations-1|Transformations 1]]), and you know $\cos 90° = 0$, $\sin 90° = 1$.
 
 **After this note you will be able to:**
 1. Write the 4 × 4 matrices for 3D translation, scaling, and rotation about $x$, $y$ and $z$.
@@ -64,7 +64,7 @@ $$\begin{pmatrix} a_{11} & a_{12} & a_{13} & b_1 \\ a_{21} & a_{22} & a_{23} & b
 | Bottom row | $c_1$ … $c_3$ | **Perspective (projection)** |
 | Bottom-right | $d$ | **Overall uniform scaling** via $W$; 1 for an ordinary matrix |
 
-**A projection shows up as a bottom row that is not $(0, 0, 0, 1)$** — exactly the $-1$ in [[computer-graphics/26-the-transform-pipeline|note 26]]'s perspective matrix.
+**A projection shows up as a bottom row that is not $(0, 0, 0, 1)$** — exactly the $-1$ in [[computer-graphics/27-the-transform-pipeline|note 27]]'s perspective matrix.
 
 ## Worked: rotation about an arbitrary axis
 <!-- bite: 1b568cae-073b-4bba-a44c-7d142e64ffac -->
@@ -187,7 +187,7 @@ You can write 4 × 4 matrices for 3D moves, read the blocks of a 4 × 4 matrix, 
 
 ## Related
 <!-- bite: 48dd116e-a57f-47ba-9a7b-9e8edef88f27 -->
-- [[computer-graphics/26-the-transform-pipeline|The Transform Pipeline]] — model/view/projection, the normal matrix
+- [[computer-graphics/27-the-transform-pipeline|The Transform Pipeline]] — model/view/projection, the normal matrix
 - [[robotics/04-rigid-body-transforms|Rigid Body Transforms]] — rotations and quaternions in depth
 - [[computer-graphics/index|Computer graphics map]]
 
@@ -196,4 +196,4 @@ You can write 4 × 4 matrices for 3D moves, read the blocks of a 4 × 4 matrix, 
 
 **Level:** Intermediate. **Covers:** 3D translation, scaling and rotation as 4 × 4 homogeneous matrices; what each block of a 4 × 4 matrix does; rotation about an arbitrary axis; and the "move this object so its features end up there" method for 3D questions.
 
-Part 1 of the course. [[computer-graphics/26-the-transform-pipeline|Note 26]] uses these matrices in the camera pipeline; [[robotics/04-rigid-body-transforms|Rigid Body Transforms]] goes deeper on rotations. **This note is the by-hand, exam version.**
+Part 1 of the course. [[computer-graphics/27-the-transform-pipeline|Note 27]] uses these matrices in the camera pipeline; [[robotics/04-rigid-body-transforms|Rigid Body Transforms]] goes deeper on rotations. **This note is the by-hand, exam version.**

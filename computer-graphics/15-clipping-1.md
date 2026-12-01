@@ -20,7 +20,7 @@ You can find where two lines cross and use a slope $m$.
 ## What clipping is
 <!-- bite: 7a469752-13bd-4725-91dd-2586389de84d -->
 
-Clipping is cutting away every part of a picture that falls outside the area being shown, before it gets drawn. When you zoom into a map on your phone, the roads that run off the edge of the screen are clipped so the computer does not waste time drawing them. This lesson does it with region codes; [[computer-graphics/12-clipping-2|Clipping 2]] does it with a parameter $t$.
+Clipping is cutting away every part of a picture that falls outside the area being shown, before it gets drawn. When you zoom into a map on your phone, the roads that run off the edge of the screen are clipped so the computer does not waste time drawing them. This lesson does it with region codes; [[computer-graphics/16-clipping-2|Clipping 2]] does it with a parameter $t$.
 
 Next: the kid version, then the words you need.
 
@@ -56,7 +56,7 @@ Other kinds of clipping exist too: line, polygon, curve and text clipping.
 2. **Non-visible** — the whole line is outside. Rejected. *Sufficient* condition: both end points are beyond the same side ($x_1, x_2 > x_{max}$; or both $< x_{min}$; or both $> y_{max}$; or both $< y_{min}$).
 3. **Partially visible** (the clipping case) — neither of the above. This is where an algorithm is needed.
 
-The algorithms covered: **Cohen–Sutherland** and **midpoint subdivision** here, **Cyrus–Beck** and **Liang–Barsky** in [[computer-graphics/12-clipping-2|Clipping 2]].
+The algorithms covered: **Cohen–Sutherland** and **midpoint subdivision** here, **Cyrus–Beck** and **Liang–Barsky** in [[computer-graphics/16-clipping-2|Clipping 2]].
 
 ## 3. Cohen–Sutherland
 <!-- bite: dfd1f1be-49e4-41ca-a2d5-ac75917a847f -->
@@ -243,11 +243,11 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 32140a39-43d7-4d08-a31f-c01e463dbc58 -->
 
-You can code a point's region, accept or reject a line from its two codes, and clip the rest by hand. **Next:** [[computer-graphics/12-clipping-2|Clipping 2: Cyrus–Beck and Liang–Barsky]]. Cohen–Sutherland may cut a line several times; the parametric methods find both ends in one go.
+You can code a point's region, accept or reject a line from its two codes, and clip the rest by hand. **Next:** [[computer-graphics/16-clipping-2|Clipping 2: Cyrus–Beck and Liang–Barsky]]. Cohen–Sutherland may cut a line several times; the parametric methods find both ends in one go.
 
 ## Related
 <!-- bite: cd3aec6e-0662-45fb-a063-50da27917b51 -->
-- [[computer-graphics/12-clipping-2|Clipping 2]] — the parametric methods, 3D clipping and curves
+- [[computer-graphics/16-clipping-2|Clipping 2]] — the parametric methods, 3D clipping and curves
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson
@@ -255,4 +255,4 @@ You can code a point's region, accept or reject a line from its two codes, and c
 
 **Level:** Intermediate. **Covers:** Removing everything outside the viewing window before it is drawn: point clipping, the three classes of line, Cohen–Sutherland and midpoint subdivision.
 
-Part 1 of the course. [[computer-graphics/12-clipping-2|Clipping 2]] carries on with Cyrus–Beck, Liang–Barsky, the 3D frustum and Bézier curves.
+Part 1 of the course, after [[computer-graphics/14-2d-and-3d-transformations-1|2D transformations]]. [[computer-graphics/16-clipping-2|Clipping 2]] carries on with Cyrus–Beck, Liang–Barsky, the 3D frustum and Bézier curves.

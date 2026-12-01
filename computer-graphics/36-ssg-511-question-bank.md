@@ -23,11 +23,11 @@
 
 ### Question 2 *(10 marks)*
 
-Refer to Fig. 1 — a square with vertices $B(-1,1)$, $C(1,1)$, $A(-1,-1)$, $D(1,-1)$, divided into four smaller squares by a horizontal and a vertical line through the middle ($D$ is the bottom-right corner). Draw its image after being transformed by each matrix: → [[computer-graphics/16-2d-and-3d-transformations-1|note 16]]
+Refer to Fig. 1 — a square with vertices $B(-1,1)$, $C(1,1)$, $A(-1,-1)$, $D(1,-1)$, divided into four smaller squares by a horizontal and a vertical line through the middle ($D$ is the bottom-right corner). Draw its image after being transformed by each matrix: → [[computer-graphics/14-2d-and-3d-transformations-1|note 14]]
 
 (a) $\begin{pmatrix}\cos60 & \sin60 & 0\\ -\sin60 & \cos60 & 0\\ 0&0&1\end{pmatrix}$ (b) $\begin{pmatrix}1&0&0\\1&3&0\\0&0&1\end{pmatrix}$ (c) $\begin{pmatrix}1&0&0.5\\0&1&0\\0&0&1\end{pmatrix}$
 
-> **Hint:** decide the vector convention first. Matrix (a)'s layout is the row-vector form of an anticlockwise rotation — and that choice changes what (c) means. See note 16's "Check your understanding" Q3.
+> **Hint:** decide the vector convention first. Matrix (a)'s layout is the row-vector form of an anticlockwise rotation — and that choice changes what (c) means. See note 14's "Check your understanding" Q3.
 
 ### Question 3 *(10 marks)*
 
@@ -39,7 +39,7 @@ Consider a cone of height one unit, with apex at $(0,1,0)$ and a base of diamete
 
 ### Question 5
 
-**(a)** Give a detailed description of how Cohen–Sutherland can be used to clip a straight-line segment against a rectangle. *(6 marks)* → [[computer-graphics/11-clipping-1|note 11]] §3
+**(a)** Give a detailed description of how Cohen–Sutherland can be used to clip a straight-line segment against a rectangle. *(6 marks)* → [[computer-graphics/15-clipping-1|note 15]] §3
 
 **(b)** Consider the window region A–D of a clipped line with coordinates $A(-3,1)$ and $C(2,6)$. Determine whether the lines $P_1(-6,1)$–$P_2(-4,5)$, $P_3(-4,2)$–$P_4(-1,7)$, $P_5(-2,3)$–$P_6(1,2)$, $P_7(0,7)$–$P_8(3,2)$ and $P_9(4,5)$–$P_{10}(5,2)$ can be clipped or not, and perform the clipping on each as appropriate. *(4 marks)*
 
@@ -82,11 +82,11 @@ All in the line drawing notes, [[computer-graphics/03-line-drawing-and-antialias
 
 ## Assignment Part B — transformations, clipping and curves
 
-**B-1.** Draw the figure's image under each of (i), (ii), (iii) individually, not cumulatively. The square is $A(-1,1)$, $B(1,1)$, $C(1,-1)$, $D(-1,-1)$; (i) is a 30° rotation, (ii) is $\begin{pmatrix}1&0&0\\1&2&0\\0&0&1\end{pmatrix}$. ⚠️ *(iii)'s matrix was not in the source text.* → note 16 (part (i) is worked there)
+**B-1.** Draw the figure's image under each of (i), (ii), (iii) individually, not cumulatively. The square is $A(-1,1)$, $B(1,1)$, $C(1,-1)$, $D(-1,-1)$; (i) is a 30° rotation, (ii) is $\begin{pmatrix}1&0&0\\1&2&0\\0&0&1\end{pmatrix}$. ⚠️ *(iii)'s matrix was not in the source text.* → note 14 (part (i) is worked there)
 
-**B-2.** Fig. 1 shows a complicated 2D transformation applied to a unit square. Describe it in terms of simpler transformations, give a homogeneous matrix for each, and use them to find the image $A'$ of point $A$. ⚠️ *Figure not in the source text.* → note 16
+**B-2.** Fig. 1 shows a complicated 2D transformation applied to a unit square. Describe it in terms of simpler transformations, give a homogeneous matrix for each, and use them to find the image $A'$ of point $A$. ⚠️ *Figure not in the source text.* → note 14
 
-**B-3.** A triangle with vertices $(0,0)$, $(1,0)$, $(0,1)$ as homogeneous column vectors $a = [0,0,1]^T$, $b = [1,0,1]^T$, $c = [0,1,1]^T$, in an orthonormal basis (first unit vector right, second up). → note 16
+**B-3.** A triangle with vertices $(0,0)$, $(1,0)$, $(0,1)$ as homogeneous column vectors $a = [0,0,1]^T$, $b = [1,0,1]^T$, $c = [0,1,1]^T$, in an orthonormal basis (first unit vector right, second up). → note 14
 - a. A matrix that translates the triangle 5 units to the left.
 - b. A matrix that rotates it 90° anticlockwise.
 - c. A matrix that translates it 5 units left **and** rotates it 90° anticlockwise about its own origin (point $a$ in its original coordinates).
@@ -97,7 +97,7 @@ All in the line drawing notes, [[computer-graphics/03-line-drawing-and-antialias
 - (ii) What types of transformation does each of the four blocks ($a_{11}$…$a_{33}$, $b_1$…$b_3$, $c_1$…$c_3$, $d$) provide?
 - (iii) What transformation does each matrix in Fig. 4 produce? ⚠️ *Matrices not in the source text.*
 
-**B-5.** Square $ABCD$ and rectangle A′B′C′D′. ⚠️ *Figure not in the source text.* → [[computer-graphics/16-2d-and-3d-transformations-1|note 16]]
+**B-5.** Square $ABCD$ and rectangle A′B′C′D′. ⚠️ *Figure not in the source text.* → [[computer-graphics/14-2d-and-3d-transformations-1|note 14]]
 1. A matrix, or product of matrices, that transforms $ABCD$ into A′B′C′D′.
 2. What happens if the same transformation is applied to A′B′C′D′?
 
@@ -105,7 +105,7 @@ All in the line drawing notes, [[computer-graphics/03-line-drawing-and-antialias
 - (a) For each given matrix, identify the basic transformation(s) (translation, scaling, rotation, projection), naming any rotation axis and the order. ⚠️ *Matrices not in the source text.*
 - (b) The cone — same as exam Q4. No need to multiply the matrices out.
 
-**B-7.** Clipping. ⚠️ *The three example lines were in a figure not in the source text.* → [[computer-graphics/11-clipping-1|notes 11]]–[[computer-graphics/12-clipping-2|12]]
+**B-7.** Clipping. ⚠️ *The three example lines were in a figure not in the source text.* → [[computer-graphics/15-clipping-1|notes 15]]–[[computer-graphics/16-clipping-2|16]]
 1. Describe an algorithm for clipping a line against a rectangle, and show it works on the three examples.
 2. Describe Cohen–Sutherland in detail.
 3. Extend the algorithm from (1) to clip a line against a 3D viewing frustum.
@@ -136,7 +136,7 @@ All in the line drawing notes, [[computer-graphics/03-line-drawing-and-antialias
 ## Supplementary questions
 
 1. Define antialiasing. → note 08
-2. Translate triangle $A(0,0)$, $B(5,0)$, $C(5,5)$ by 2 units in $x$ and 3 in $y$. → note 16
+2. Translate triangle $A(0,0)$, $B(5,0)$, $C(5,5)$ by 2 units in $x$ and 3 in $y$. → note 14
 3. What is the computational complexity of basic DDA? Of Bresenham? What makes Bresenham more efficient? → note 05 (complexity)
 4. **(a)** Describe in detail an algorithm that returns the minimum distance from a point to a line segment in 2D. Include all assumptions and calculations. → [[computer-graphics/22-curves-4|note 22]]
 5. **(b)** A quadratic Bézier $P(t) = (1-t)^2P_1 + 2t(1-t)P_2 + t^2P_3$, $0 \le t \le 1$. Describe an algorithm that draws it with straight lines only, to within tolerance $\sigma$. You may use (a) and assume a line-drawing routine. → [[computer-graphics/22-curves-4|note 22]]

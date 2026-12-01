@@ -258,10 +258,15 @@ Try each one before you open the answer.
 
 ---
 
+## Before moving on
+<!-- bite: 1367dc94-cbfd-436e-bab2-a914b6db864a -->
+
+Shading needs the material's colour at every point, and real surfaces change colour across their area. **Next:** [[computer-graphics/30-textures-and-sampling|Textures and Sampling]], reading that colour from an image wrapped onto the shape.
+
 ## Related
 <!-- bite: e16cd4d4-1255-443a-8017-cb13213373ae -->
-- [[computer-graphics/29-textures-and-sampling|Textures and Sampling]] — where the material parameters come from
-- [[computer-graphics/31-ray-tracing-and-path-tracing|Ray Tracing]] — solving the light transport properly
+- [[computer-graphics/30-textures-and-sampling|Textures and Sampling]] — where the material parameters come from
+- [[computer-graphics/32-ray-tracing-and-path-tracing|Ray Tracing]] — solving the light transport properly
 - [[computer-graphics/25-how-rendering-works|How Rendering Works]] — the rendering equation
 - [[computer-graphics/index|Computer graphics map]]
 

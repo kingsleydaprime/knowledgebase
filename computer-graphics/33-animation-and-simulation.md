@@ -241,11 +241,16 @@ Try each one before you open the answer.
 
 ---
 
+## Before moving on
+<!-- bite: c9d6a982-4a67-4f88-aee6-c82b7b639493 -->
+
+That ends Part 2. **Next:** the [[computer-graphics/34-practice-exercises|practice exercises]] to test it, then [[build-your-own-shit/22-your-own-ray-tracer|build your own ray tracer]] to put Part 2 together in one program.
+
 ## Related
 <!-- bite: 2a072d74-df88-4f06-852d-bef1f552c8cc -->
 - [[robotics/08-dynamics|Robot Dynamics]] — the same equations, more rigour
 - [[mathematics/07-applied-and-computational/01-numerical-methods/08-ordinary-differential-equations|ODEs]] — integrators and why symplectic matters
-- [[computer-graphics/32-geometry-and-meshes|Geometry and Meshes]] — what gets deformed
+- [[computer-graphics/26-geometry-and-meshes|Geometry and Meshes]] — what gets deformed
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

@@ -186,7 +186,7 @@ The classical, per-line methods — area sampling (Wu's lines), supersampling an
 ## Practical notes
 <!-- bite: 8fa2cda3-13f8-4073-a3ee-379200a32126 -->
 
-**Cull before rasterising.** Frustum and backface culling are nearly free. → [[computer-graphics/26-the-transform-pipeline|Culling]]
+**Cull before rasterising.** Frustum and backface culling are nearly free. → [[computer-graphics/27-the-transform-pipeline|Culling]]
 
 **Minimise overdraw.** Draw roughly front-to-back for opaque geometry so early-Z rejects more; back-to-front for transparent.
 
@@ -268,11 +268,16 @@ Try each one before you open the answer.
 
 ---
 
+## Before moving on
+<!-- bite: 8edf8911-2dbb-4668-901f-c4da9fae3365 -->
+
+Rasterisation tells you which pixels a triangle covers, but not what colour they should be. **Next:** [[computer-graphics/29-shading-and-lighting|Shading and Lighting]], working out that colour from the lights, the material and where the viewer stands.
+
 ## Related
 <!-- bite: ec2e0843-63f7-43f2-bc13-92283344bc04 -->
-- [[computer-graphics/28-shading-and-lighting|Shading and Lighting]] — computing the colour
-- [[computer-graphics/30-the-gpu-graphics-pipeline|The GPU Graphics Pipeline]] — how this runs in hardware
-- [[computer-graphics/26-the-transform-pipeline|The Transform Pipeline]] — what feeds this
+- [[computer-graphics/29-shading-and-lighting|Shading and Lighting]] — computing the colour
+- [[computer-graphics/31-the-gpu-graphics-pipeline|The GPU Graphics Pipeline]] — how this runs in hardware
+- [[computer-graphics/27-the-transform-pipeline|The Transform Pipeline]] — what feeds this
 - [[computer-graphics/24-visible-surface-detection|Visible Surface Detection]] — the classical visibility methods
 - [[computer-graphics/03-line-drawing-and-antialiasing-1|Line Drawing]] — DDA and Bresenham, in six parts
 - [[computer-graphics/index|Computer graphics map]]

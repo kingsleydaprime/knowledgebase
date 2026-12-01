@@ -8,8 +8,8 @@ Difficulty: 🟢 starter (hours–days) · 🟡 intermediate (a week or two) · 
 
 - 🟢 ⭐ **[Ray Tracing in One Weekend](https://raytracing.github.io)** — genuinely a weekend, no API, no build system, and you finish with a real rendered image. **The single best entry point in graphics.**
 - 🟢 **Break coalescing deliberately** — write a CUDA kernel, transpose the index calculation, measure. **A 10–30× slowdown from one swapped index** makes [[gpu-and-parallel-computing/05-memory-and-data-movement|note 05]] permanent.
-- 🟡 **Write a software rasteriser** — edge functions, z-buffer, perspective-correct interpolation. No GPU. **Then deliberately skip the perspective correction and watch textures warp like a PlayStation 1** → [[computer-graphics/27-rasterisation|27]].
-- 🟡 **Reduce your render resolution.** If the frame rate doesn't change, you're CPU-bound. **A ten-second test that saves days** → [[computer-graphics/30-the-gpu-graphics-pipeline|30]].
+- 🟡 **Write a software rasteriser** — edge functions, z-buffer, perspective-correct interpolation. No GPU. **Then deliberately skip the perspective correction and watch textures warp like a PlayStation 1** → [[computer-graphics/28-rasterisation|28]].
+- 🟡 **Reduce your render resolution.** If the frame rate doesn't change, you're CPU-bound. **A ten-second test that saves days** → [[computer-graphics/31-the-gpu-graphics-pipeline|31]].
 - 🟡 ⭐ **Matrix multiply on a GPU three ways** — naive, tiled with shared memory, then cuBLAS. Measure each. **Seeing how far short hand-written code falls is the lesson** → [[gpu-and-parallel-computing/04-parallel-patterns|04]].
 - 🔴 **Profile a real training loop** with `torch.profiler` and find the data-loading gaps. **They're almost always there**, and the GPU is idle while you optimise kernels → [[gpu-and-parallel-computing/06-performance-and-the-roofline|06]].
 

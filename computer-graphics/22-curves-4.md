@@ -278,8 +278,8 @@ You can run de Casteljau, read off both halves, measure a point's distance to a 
 <!-- bite: 3fb80f5f-bf51-4233-9def-28e2d9e1f10f -->
 - [[computer-graphics/21-curves-3|Curves 3]] — the cubic and its end conditions
 - [[computer-graphics/23-curves-5|Curves 5]] — B-splines and other curve families
-- [[computer-graphics/12-clipping-2|Clipping 2]] — curve clipping with the convex hull and de Casteljau splits
-- [[computer-graphics/32-geometry-and-meshes|Geometry and Meshes]] — NURBS, subdivision surfaces, the CAD divide
+- [[computer-graphics/16-clipping-2|Clipping 2]] — curve clipping with the convex hull and de Casteljau splits
+- [[computer-graphics/26-geometry-and-meshes|Geometry and Meshes]] — NURBS, subdivision surfaces, the CAD divide
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson
@@ -287,4 +287,4 @@ You can run de Casteljau, read off both halves, measure a point's distance to a 
 
 **Level:** Intermediate → Advanced. **Covers:** de Casteljau's algorithm and splitting a Bézier; the de Casteljau worked example and its runnable check; the distance from a point to a segment; and drawing a quadratic Bézier with straight lines to a tolerance.
 
-Part 4 of 5 on curves, in Part 1 of the course. [[computer-graphics/32-geometry-and-meshes|Note 32]] gives the big picture (NURBS, subdivision surfaces, CAD versus real-time). **This part and part 3 are the hand-calculation version that SSG 511 Q1(c) is worth 15 marks on.** This was the single curves note until November 2026; it keeps that note's id, and the other parts were split out of it.
+Part 4 of 5 on curves, in Part 1 of the course. [[computer-graphics/26-geometry-and-meshes|Note 26]] gives the big picture (NURBS, subdivision surfaces, CAD versus real-time). **This part and part 3 are the hand-calculation version that SSG 511 Q1(c) is worth 15 marks on.** This was the single curves note until November 2026; it keeps that note's id, and the other parts were split out of it.

@@ -226,12 +226,12 @@ Write `scanline_fill(vertices)` returning the set of filled pixels, using an edg
 ## Before moving on
 <!-- bite: abc80d17-48b0-4dbb-823e-47558696b0cb -->
 
-You can fill a polygon row by row with the scan-line algorithm, pick between flood and boundary fill, and say when an 8-connected fill leaks. **Next:** [[computer-graphics/11-clipping-1|Clipping 1]] — throwing away what is outside the window before you spend time drawing it.
+You can fill a polygon row by row with the scan-line algorithm, pick between flood and boundary fill, and say when an 8-connected fill leaks. **Next:** [[computer-graphics/11-vectors-in-graphics-1|Vectors in Graphics 1: Points, Directions and w]]. So far every shape has been pixels worked out one at a time. To move, cut and bend whole shapes, graphics stores their corners as vectors. Read [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|maths Vectors 1]]–[[mathematics/04-linear-algebra/02-vectors/03-vectors-3|3]] first if vectors are new to you.
 
 ## Related
 <!-- bite: 6122bc58-9981-451b-9c8a-0f5b29558fdc -->
 - [[computer-graphics/09-circle-drawing|Circle Drawing]] — the lesson before, which this one used to share
-- [[computer-graphics/27-rasterisation|Rasterisation]] — the modern triangle-coverage approach (edge functions) that replaced scan-line fill in hardware
+- [[computer-graphics/28-rasterisation|Rasterisation]] — the modern triangle-coverage approach (edge functions) that replaced scan-line fill in hardware
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

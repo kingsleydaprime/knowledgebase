@@ -39,7 +39,7 @@ A square from two triangles. The four corners are stored once in the vertex buff
 
 **The subtlety: a vertex is a bundle of attributes, not just a position.** A cube corner has three different normals (one per face) and usually different UVs, **so it must be duplicated** — you can't share it. **This is why a "8-vertex cube" is actually 24 vertices in a renderer**, and it surprises people.
 
-**Winding order** determines facing. Counter-clockwise is front-facing by convention in OpenGL. **A mirrored transform flips winding**, which is why negatively-scaled objects render inside-out. → [[computer-graphics/26-the-transform-pipeline|Coordinate systems]]
+**Winding order** determines facing. Counter-clockwise is front-facing by convention in OpenGL. **A mirrored transform flips winding**, which is why negatively-scaled objects render inside-out. → [[computer-graphics/27-the-transform-pipeline|Coordinate systems]]
 
 ### Connectivity structures
 
@@ -169,7 +169,7 @@ repeat:
 
 **Smoothing** — Laplacian smoothing moves each vertex toward its neighbours' centroid. **Simple, and it shrinks the mesh**; Taubin smoothing alternates positive and negative steps to preserve volume.
 
-**Parameterisation (UV unwrapping)** — minimise distortion, cut into charts, pack. **Genuinely hard**, and Gauss's *Theorema Egregium* says perfect flattening is impossible for curved surfaces. → [[computer-graphics/29-textures-and-sampling|UV mapping]]
+**Parameterisation (UV unwrapping)** — minimise distortion, cut into charts, pack. **Genuinely hard**, and Gauss's *Theorema Egregium* says perfect flattening is impossible for curved surfaces. → [[computer-graphics/30-textures-and-sampling|UV mapping]]
 
 ## Mesh processing: remeshing and more
 <!-- bite: 7ae98c13-d3a0-49c1-9a55-8173084794b0 -->
@@ -193,7 +193,7 @@ repeat:
 
 **Use a library.** `meshoptimizer` (optimisation and simplification), CGAL (robust computational geometry), libigl (research-friendly), Open3D (point clouds), Assimp (loading).
 
-**Watch triangle count *and* draw calls.** A million triangles in one draw is usually fine; a thousand draws of a thousand triangles usually isn't. → [[computer-graphics/30-the-gpu-graphics-pipeline|Batching]]
+**Watch triangle count *and* draw calls.** A million triangles in one draw is usually fine; a thousand draws of a thousand triangles usually isn't. → [[computer-graphics/31-the-gpu-graphics-pipeline|Batching]]
 
 ## Check your understanding
 <!-- bite: 9daa1e41-d042-4738-9cef-5ccc6a63215b -->
@@ -255,6 +255,11 @@ Try each one before you open the answer.
    </details>
 
 ---
+
+## Before moving on
+<!-- bite: 854e04da-247d-40ab-8a1e-9580a91fad88 -->
+
+A mesh stores its corners in the object's own coordinates, not where they sit on the screen. **Next:** [[computer-graphics/27-the-transform-pipeline|The Transform Pipeline]], the chain of matrices that carries every corner from there to its spot on the screen.
 
 ## Related
 <!-- bite: 20a44886-99c2-463d-9ad5-48d011ed4eee -->

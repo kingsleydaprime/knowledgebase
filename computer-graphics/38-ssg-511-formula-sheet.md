@@ -42,7 +42,7 @@ $$d_0 = 3 - 2r,\qquad d_{k+1} = \begin{cases} d_k + 4x_k + 6 & d_k < 0\\ d_k + 4
 
 **Scan-line fill:** next crossing $x_{k+1} = x_k + \dfrac{dx}{dy}$ (the edge's inverse slope).
 
-## Clipping → [[computer-graphics/11-clipping-1|notes 11]]–[[computer-graphics/12-clipping-2|12]]
+## Clipping → [[computer-graphics/15-clipping-1|notes 15]]–[[computer-graphics/16-clipping-2|16]]
 
 **Region code (TBRL):** T if $y > y_{max}$, B if $y < y_{min}$, R if $x > x_{max}$, L if $x < x_{min}$. OR = 0000 → accept; AND ≠ 0000 → reject.
 
@@ -70,7 +70,7 @@ $N_i\cdot D < 0$ entering (keep the largest as $t_E$); $N_i \cdot D > 0$ leaving
 
 **3D:** 6-bit codes; in clip space, inside means $-w \le x, y, z \le w$.
 
-## Vectors → [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|maths Vectors 1]]–[[mathematics/04-linear-algebra/02-vectors/03-vectors-3|3]], [[computer-graphics/13-vectors-in-graphics-1|notes 13]]–[[computer-graphics/15-vectors-in-graphics-3|15]]
+## Vectors → [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|maths Vectors 1]]–[[mathematics/04-linear-algebra/02-vectors/03-vectors-3|3]], [[computer-graphics/11-vectors-in-graphics-1|notes 11]]–[[computer-graphics/13-vectors-in-graphics-3|13]]
 
 **From A to B, length, unit vector, angle**
 
@@ -86,7 +86,7 @@ $$a \cdot b = a_xb_x + a_yb_y + a_zb_z = |a|\,|b|\cos\theta,\qquad a \times b = 
 
 **Lighting:** $\text{diffuse} = \max(0, N \cdot L)$ with $N$, $L$ unit vectors; reflection $R = 2(N \cdot L)N - L$. **Homogeneous:** points $(x, y, z, 1)$, directions $(x, y, z, 0)$.
 
-## 2D transformations → [[computer-graphics/16-2d-and-3d-transformations-1|note 16]]
+## 2D transformations → [[computer-graphics/14-2d-and-3d-transformations-1|note 14]]
 
 $$T(t_x, t_y) = \begin{pmatrix} 1 & 0 & t_x \\ 0 & 1 & t_y \\ 0 & 0 & 1\end{pmatrix},\qquad S(s_x, s_y) = \begin{pmatrix} s_x & 0 & 0 \\ 0 & s_y & 0 \\ 0 & 0 & 1\end{pmatrix},\qquad R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1\end{pmatrix}$$
 

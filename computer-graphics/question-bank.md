@@ -242,7 +242,7 @@ Region codes, Cohen–Sutherland and Liang–Barsky.
 
 ### Clipping algorithms (SSG 511 Assignment B-7, parts 1 to 4)
 
-→ [[computer-graphics/11-clipping-1|Clipping 1]] and [[computer-graphics/12-clipping-2|Clipping 2]]
+→ [[computer-graphics/15-clipping-1|Clipping 1]] and [[computer-graphics/16-clipping-2|Clipping 2]]
 
 **(1) Describe an algorithm for clipping a line against a rectangle. (2) Describe Cohen–Sutherland in detail. (3) Extend the algorithm to clip a line against a 3D viewing frustum. (4) Describe how to clip a Bézier curve against a screen rectangle.**
 
@@ -258,7 +258,7 @@ Region codes, Cohen–Sutherland and Liang–Barsky.
 
 ### Two lines against a window (SSG 511 Assignment B-7, part 5)
 
-→ [[computer-graphics/11-clipping-1|Clipping 1]]
+→ [[computer-graphics/15-clipping-1|Clipping 1]]
 
 **Apply Cohen–Sutherland to $P_1(40,15)$–$P_2(75,45)$ and $P_3(70,20)$–$P_4(100,10)$, against the window with corners $A(50,10)$, $B(80,10)$, $C(80,40)$ and $D(50,40)$.**
 
@@ -284,7 +284,7 @@ Vectors, the dot and cross products, and 2D and 3D transformation matrices.
 
 ### A square under two matrices (SSG 511 Assignment B-1)
 
-→ [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]]
+→ [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]]
 
 **The square $A(-1,1)$, $B(1,1)$, $C(1,-1)$, $D(-1,-1)$ is transformed, separately, by (i) a 30° anticlockwise rotation and (ii) the matrix $\begin{pmatrix}1&0&0\\1&2&0\\0&0&1\end{pmatrix}$. Points are row vectors $[x\ y\ 1]$. Find each image.**
 
@@ -302,7 +302,7 @@ $A' = (0, 2)$, $B' = (2, 2)$, $C' = (0, -2)$, $D' = (-2, -2)$: a parallelogram t
 
 ### A triangle under column-vector matrices (SSG 511 Assignment B-3)
 
-→ [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]]
+→ [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]]
 
 **A triangle has vertices $a = [0,0,1]^T$, $b = [1,0,1]^T$, $c = [0,1,1]^T$ as homogeneous column vectors. Find matrices that (a) translate it 5 units left, (b) rotate it 90° anticlockwise, (c) rotate it 90° anticlockwise about $a$ and then translate it 5 units left. (d) An affine $T$ maps it to $a' = [4,2,1]^T$, $b' = [2,4,1]^T$, $c' = [4,4,1]^T$. Find $T$.**
 
@@ -351,7 +351,7 @@ With row vectors the matrix is transposed, so the translation sits in the bottom
 
 ### A triangle's normal and its lighting
 
-→ [[mathematics/04-linear-algebra/02-vectors/03-vectors-3|Vectors 3 (maths): The Dot and Cross Products]], [[computer-graphics/15-vectors-in-graphics-3|Vectors in Graphics 3: Lighting, Normals and the Camera]]
+→ [[mathematics/04-linear-algebra/02-vectors/03-vectors-3|Vectors 3 (maths): The Dot and Cross Products]], [[computer-graphics/13-vectors-in-graphics-3|Vectors in Graphics 3: Lighting, Normals and the Camera]]
 
 **A light shines along the direction $(0, 3, 4)$ from a surface whose unit normal is $N = (0, 0, 1)$. How brightly does Lambert's law light the surface, as a fraction of full?**
 
@@ -515,7 +515,7 @@ The transform pipeline, rasterisation, shading, textures, the GPU and ray tracin
 
 ### A point outside the view volume
 
-→ [[computer-graphics/26-the-transform-pipeline|The Transform Pipeline]]
+→ [[computer-graphics/27-the-transform-pipeline|The Transform Pipeline]]
 
 **After projection a vertex has clip coordinates $(4, -2, 1, 2)$. Find its normalised device coordinates. Is it visible?**
 
@@ -527,7 +527,7 @@ Divide by $w = 2$: NDC $= (2, -1, 0.5)$. Visible points have every NDC coordinat
 
 ### Mipmap levels
 
-→ [[computer-graphics/29-textures-and-sampling|Textures and Sampling]]
+→ [[computer-graphics/30-textures-and-sampling|Textures and Sampling]]
 
 **How many levels does a full mipmap chain have for a $1024 \times 1024$ texture, and why do mipmaps reduce shimmering?**
 

@@ -90,7 +90,7 @@ In 1974, George Chaikin introduced corner cutting as a fast way to generate curv
 
 1. **Same building block, simpler idea:** Both Chaikin and Bézier curves are built from repeated linear interpolation (`lerp`). Chaikin applies `lerp` at fixed ratios ($\frac{1}{4}$ and $\frac{3}{4}$) across the whole polygon at once; Bézier curves ([[computer-graphics/19-curves-1|Curves 1]]) apply `lerp` at a variable $t \in [0, 1]$ to trace one point at a time.
 2. **Introduces the control polygon:** It shows how a rough cage of straight lines can guide a smooth curve that stays inside the polygon's boundary without passing through the original corners.
-3. **Foundation of subdivision and B-splines:** Mathematicians later proved that Chaikin's curve converges to a **quadratic uniform B-spline** ([[computer-graphics/23-curves-5|Curves 5]]), and the same corner-cutting idea scales up to 3D **subdivision surfaces** ([[computer-graphics/32-geometry-and-meshes|Geometry and Meshes]]).
+3. **Foundation of subdivision and B-splines:** Mathematicians later proved that Chaikin's curve converges to a **quadratic uniform B-spline** ([[computer-graphics/23-curves-5|Curves 5]]), and the same corner-cutting idea scales up to 3D **subdivision surfaces** ([[computer-graphics/26-geometry-and-meshes|Geometry and Meshes]]).
 
 ## Common pitfalls
 <!-- bite: 20a3212d-0e75-4b35-9a6a-672407ede70b -->
@@ -182,7 +182,7 @@ You can cut corners by hand with Chaikin's algorithm, explain how `lerp` drives 
 - [[mathematics/04-linear-algebra/02-vectors/02-vectors-2|maths Vectors 2]] — the line formula (`lerp`) that Chaikin uses on every edge
 - [[computer-graphics/19-curves-1|Curves 1]] — Bézier curves from straight lines
 - [[computer-graphics/23-curves-5|Curves 5]] — B-splines (the curve family Chaikin converges to)
-- [[computer-graphics/32-geometry-and-meshes|Geometry and Meshes]] — 3D subdivision surfaces built on the same corner-cutting idea
+- [[computer-graphics/26-geometry-and-meshes|Geometry and Meshes]] — 3D subdivision surfaces built on the same corner-cutting idea
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

@@ -172,7 +172,7 @@ $(5, 35)$: ___ . $(45, 20)$: ___ . $(20, 5)$: ___ . $(25, 20)$: ___ .
 - $(20, 5)$: below ($5 < 10$) only: **0100**.
 - $(25, 20)$: inside: **0000**.
 
-**Revise:** [[computer-graphics/11-clipping-1|Clipping 1]].
+**Revise:** [[computer-graphics/15-clipping-1|Clipping 1]].
 
 </details>
 
@@ -190,7 +190,7 @@ A line's end points have Cohen–Sutherland codes 0101 and 0110. What happens to
 
 **It is rejected straight away.** $0101 \text{ AND } 0110 = 0100$, which isn't zero: both ends are below the window (the Bottom bit), so the line can't cross it.
 
-**Revise:** [[computer-graphics/11-clipping-1|Clipping 1]].
+**Revise:** [[computer-graphics/15-clipping-1|Clipping 1]].
 
 </details>
 
@@ -211,7 +211,7 @@ Use Cohen–Sutherland to clip the line from $(2,3)$ to $(12,9)$ against the win
 
 **Result (1 mark).** Both codes are 0000: the visible part runs from **$(4, 4.2)$ to $(10, 7.8)$**. Cut 2 is why a "maybe" isn't a "yes": one cut can leave a point that's still outside.
 
-**Revise:** [[computer-graphics/11-clipping-1|Clipping 1]].
+**Revise:** [[computer-graphics/15-clipping-1|Clipping 1]].
 
 </details>
 
@@ -235,7 +235,7 @@ $dx = 10$, $dy = 5$.
 
 $t_E = \max(0, 0.2, -0.2) = 0.2$ and $t_L = \min(1, 0.8, 0.8) = 0.8$. At $t = 0.2$: $(1 + 2,\ 2 + 1) = (3, 3)$. At $t = 0.8$: $(1 + 8,\ 2 + 4) = (9, 6)$, the top-right corner.
 
-**Revise:** [[computer-graphics/12-clipping-2|Clipping 2]] (Liang–Barsky).
+**Revise:** [[computer-graphics/16-clipping-2|Clipping 2]] (Liang–Barsky).
 
 </details>
 
@@ -289,7 +289,7 @@ A floor's normal is $N = (0, 1, 0)$, straight up. The light is in the direction 
 
 $L = \frac{(1, 1, 0)}{\sqrt2} \approx (0.707, 0.707, 0)$. $N \cdot L \approx 0.707$: the light comes in at 45°, so the floor gets about 71% of full brightness. Forgetting to normalise would give 1, which is wrong.
 
-**Revise:** [[computer-graphics/15-vectors-in-graphics-3|Vectors in Graphics 3]] (Lambert lighting).
+**Revise:** [[computer-graphics/13-vectors-in-graphics-3|Vectors in Graphics 3]] (Lambert lighting).
 
 </details>
 
@@ -323,7 +323,7 @@ Translate $(1,1)$ to the origin, scale, translate back: each point goes to $(1,1
 - $Q' = (1,1) + 2(3, 0) = (7, 1)$.
 - $R' = (1,1) + 2(0, 2) = (1, 5)$.
 
-**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
+**Revise:** [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
 
 </details>
 
@@ -338,7 +338,7 @@ Where does $(5, 7)$ go? Write it as $(x, y)$. (2 marks)
 
 $[5\ 7\ 1]$ times the matrix is $(5 + 3,\ 7 - 2,\ 1)$, so $(8, 5)$. With row vectors a translation sits in the bottom row; this one moves every point 3 right and 2 down.
 
-**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
+**Revise:** [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
 
 </details>
 
@@ -358,7 +358,7 @@ $$M = \begin{pmatrix}0&1&0\\-1&0&0\\3&-1&1\end{pmatrix}$$
 
 **The point (1 mark).** $[4\ 1\ 1]M = (0 - 1 + 3,\ 4 + 0 - 1) = (2, 3)$. By hand: $(4,1)$ is 2 to the right of the pivot; a quarter turn anticlockwise puts it 2 above, at $(2, 3)$. The pivot $[2\ 1\ 1]M = (-1 + 3,\ 2 - 1) = (2, 1)$ stays put, so the order is right.
 
-**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]] (rotation about a pivot).
+**Revise:** [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]] (rotation about a pivot).
 
 </details>
 

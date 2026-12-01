@@ -21,7 +21,7 @@ You can use `setpixel(x, y, colour)` on a grid ([[computer-graphics/02-graphics-
 
 Line drawing is the job of choosing which pixels on the screen's grid to light up so that together they look like a straight line. Antialiasing is softening the jagged, staircase edges that this leaves, which is why lines and text on your phone look smooth instead of blocky.
 
-Turning any shape into pixels is called **rasterisation**, and a line is the simplest shape to rasterise. So everything in these six parts, and the circles and filled polygons in [[computer-graphics/09-circle-drawing|notes 09]]–[[computer-graphics/10-polygon-filling|10]], is rasterisation. [[computer-graphics/27-rasterisation|Note 27]] does the same job for the triangles that 3D games are made of.
+Turning any shape into pixels is called **rasterisation**, and a line is the simplest shape to rasterise. So everything in these six parts, and the circles and filled polygons in [[computer-graphics/09-circle-drawing|notes 09]]–[[computer-graphics/10-polygon-filling|10]], is rasterisation. [[computer-graphics/28-rasterisation|Note 28]] does the same job for the triangles that 3D games are made of.
 
 The topic is big, so it comes in six parts, listed next.
 

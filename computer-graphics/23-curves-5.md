@@ -91,7 +91,7 @@ The weights buy one thing ordinary Béziers and B-splines can't do: **exact circ
 
 ![A quarter circle of radius 1. The plain quadratic Bézier (orange) bulges outward up to 0.061; the NURBS with the corner control point (1, 1) weighted root 2 over 2 (red dashes) lies exactly on the true circle.](images/curve-nurbs-quarter-circle.svg)
 
-That's why NURBS are the standard in **CAD** and 3D modelling tools, where a hole has to be exactly round → [[computer-graphics/32-geometry-and-meshes|note 32]].
+That's why NURBS are the standard in **CAD** and 3D modelling tools, where a hole has to be exactly round → [[computer-graphics/26-geometry-and-meshes|note 26]].
 
 ## Curves that pass through their points
 <!-- bite: 014983e6-da2e-4091-926d-51687b1dcbb6 -->
@@ -217,7 +217,7 @@ You can explain local control and the knot vector, connect Chaikin's algorithm t
 
 - [[computer-graphics/18-chaikins-algorithm|Chaikin's Algorithm]] — corner cutting (the geometric origin of quadratic B-splines)
 - [[computer-graphics/19-curves-1|Curves 1]] — Bézier curves from straight lines
-- [[computer-graphics/32-geometry-and-meshes|Geometry and Meshes]] — NURBS, subdivision surfaces, the CAD divide
+- [[computer-graphics/26-geometry-and-meshes|Geometry and Meshes]] — NURBS, subdivision surfaces, the CAD divide
 - [[computer-graphics/33-animation-and-simulation|Animation]] — curves as motion paths
 - [[mathematics/07-applied-and-computational/01-numerical-methods/06-interpolation-and-approximation|Interpolation and splines]]
 - [[computer-graphics/index|Computer graphics map]]

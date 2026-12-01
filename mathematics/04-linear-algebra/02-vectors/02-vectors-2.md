@@ -177,7 +177,7 @@ $$P(t) = A + tB - tA = (1 - t)A + tB$$
 
 This reads as a **blend** of the two points. At $t = 0.3$ you get 70% A and 30% B. Check it on our line: $0.7 \times (1, 2) + 0.3 \times (4, 6) = (0.7 + 1.2,\ 1.4 + 1.8) = (1.9, 3.2)$, and the first form gives $(1 + 0.9,\ 2 + 1.2)$, the same point. (The picture of $t$ on the line shows it: $t = 0.3$ sits just past the quarter mark.)
 
-Both forms are identical. The first says "start plus journey", the second says "mix of the two points". This blend is called **linear interpolation**, or **lerp** for short. It works on anything you can add and scale: positions, temperatures, prices, and colours, which [[computer-graphics/14-vectors-in-graphics-2|Vectors in Graphics 2]] blends.
+Both forms are identical. The first says "start plus journey", the second says "mix of the two points". This blend is called **linear interpolation**, or **lerp** for short. It works on anything you can add and scale: positions, temperatures, prices, and colours, which [[computer-graphics/12-vectors-in-graphics-2|Vectors in Graphics 2]] blends.
 
 ## Affine combinations
 <!-- bite: d34df689-e280-4dce-915d-8a6a01ab1d81 -->
@@ -224,7 +224,7 @@ The orange arrow is $D$, one step along the line. Four of those steps reach $x =
 
 ![A line from O (0, 1) in direction D = (1, 0.5) travels until it meets the line x = 4 at t = 4, at the point (4, 3).](../../images/vec-ray-wall.svg)
 
-If only $t > 0$ is allowed, the line starts at $O$ and goes one way only. That half-line is called a **ray**, and [[computer-graphics/31-ray-tracing-and-path-tracing|ray tracing]] is built on finding the smallest positive $t$ where a ray meets something.
+If only $t > 0$ is allowed, the line starts at $O$ and goes one way only. That half-line is called a **ray**, and [[computer-graphics/32-ray-tracing-and-path-tracing|ray tracing]] is built on finding the smallest positive $t$ where a ray meets something.
 
 ## Common pitfalls
 <!-- bite: ec0e4de4-c8d7-4cff-a959-db13deb43a00 -->
@@ -372,7 +372,7 @@ You can read $P(t) = A + t(B - A)$ as "start plus a fraction of the trip", find 
 
 - [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|Vectors 1]]: points, vectors and $B - A$
 - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes|Lines and planes in space]]: the same line formula in 3D, and planes
-- [[computer-graphics/14-vectors-in-graphics-2|Vectors in Graphics 2]]: lerp on colours, rays and triangles
+- [[computer-graphics/12-vectors-in-graphics-2|Vectors in Graphics 2]]: lerp on colours, rays and triangles
 - [[mathematics/04-linear-algebra/index|Linear algebra map]]
 
 ## About this lesson

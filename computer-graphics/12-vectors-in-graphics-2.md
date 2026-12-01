@@ -30,7 +30,7 @@ Running $t$ over only part of 0 to 1 draws only part of the line:
 1. **Drawing or animating a stroke.** To make a line "draw itself", you increase the end value of $t$ from 0 to 1 over time. At the halfway moment, only $t = 0$ to 0.5 is drawn. SVG line-drawing animations work this way.
 2. **Splitting.** A line or curve can be cut at $t = 0.5$ into two pieces, one for 0 to 0.5 and one for 0.5 to 1. Software does this to break curves into smaller ones ([[computer-graphics/22-curves-4|Curves 4]]).
 3. **Trimming.** Cutting off the start or end of a path, for example 0.2 to 0.8, to leave gaps near the end points.
-4. **Clipping.** [[computer-graphics/12-clipping-2|Liang–Barsky clipping]] works out the range of $t$ that stays inside the window, and draws only that range.
+4. **Clipping.** [[computer-graphics/16-clipping-2|Liang–Barsky clipping]] (you meet it in lesson 16) works out the range of $t$ that stays inside the window, and draws only that range.
 
 ## Lerp on colours
 <!-- bite: 0987b199-5ad4-4430-a849-7bb7fd749bc5 -->
@@ -55,7 +55,7 @@ To find where the ray hits something, you **solve for $t$**. A ray from $O = (0,
 ## Which hit the camera sees
 <!-- bite: 6a43648f-b5f0-46f4-986f-1f281e389e28 -->
 
-A ray only goes forward, so only $t > 0$ counts: a hit at negative $t$ is behind the camera. And when a ray crosses several things, the nearest one hides the others. So every intersection test in [[computer-graphics/31-ray-tracing-and-path-tracing|ray tracing]] comes down to one rule: **keep the smallest positive $t$**.
+A ray only goes forward, so only $t > 0$ counts: a hit at negative $t$ is behind the camera. And when a ray crosses several things, the nearest one hides the others. So every intersection test in [[computer-graphics/32-ray-tracing-and-path-tracing|ray tracing]] comes down to one rule: **keep the smallest positive $t$**.
 
 For example, a ray meets a sphere at $t = -2$ and $t = 3$, and a wall at $t = 5$. The hit at $-2$ is behind the camera; of the rest, $t = 3$ is nearest. The camera sees the sphere.
 
@@ -68,7 +68,7 @@ $$\text{colour} = \alpha_1 C_1 + \alpha_2 C_2 + \alpha_3 C_3$$
 
 ![Barycentric coordinates: a point P inside triangle with corners A, B and C splits it into three smaller triangles, and each weight is the area of the triangle opposite a corner divided by the whole area.](images/barycentric-weights.svg)
 
-Worked: corners red $(255, 0, 0)$, green $(0, 255, 0)$ and blue $(0, 0, 255)$, and a pixel with weights $0.5, 0.3, 0.2$. Its colour is $(0.5 \times 255,\ 0.3 \times 255,\ 0.2 \times 255) = (127.5, 76.5, 51)$. Texture positions and normals are blended the same way → [[computer-graphics/27-rasterisation|Rasterisation]].
+Worked: corners red $(255, 0, 0)$, green $(0, 255, 0)$ and blue $(0, 0, 255)$, and a pixel with weights $0.5, 0.3, 0.2$. Its colour is $(0.5 \times 255,\ 0.3 \times 255,\ 0.2 \times 255) = (127.5, 76.5, 51)$. Texture positions and normals are blended the same way → [[computer-graphics/28-rasterisation|Rasterisation]].
 
 ## The big picture
 <!-- bite: e6d4ccc1-5b21-4d3a-8575-eb9f88f52cb9 -->
@@ -165,15 +165,15 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 539dfc4f-8b96-4748-905c-ad9bc747358a -->
 
-You can say where graphics uses part of the range of $t$, lerp a colour, solve a ray for $t$ and keep the nearest positive hit, and blend a triangle's corner colours with barycentric weights. **Next:** [[computer-graphics/15-vectors-in-graphics-3|Vectors in Graphics 3: Lighting, Normals and the Camera]], which uses the dot and cross products from maths Vectors 3 to light a surface and point a camera.
+You can say where graphics uses part of the range of $t$, lerp a colour, solve a ray for $t$ and keep the nearest positive hit, and blend a triangle's corner colours with barycentric weights. **Next:** [[computer-graphics/13-vectors-in-graphics-3|Vectors in Graphics 3: Lighting, Normals and the Camera]], which uses the dot and cross products from maths Vectors 3 to light a surface and point a camera.
 
 ## Related
 <!-- bite: a63513ec-2da4-461d-88ef-d22112892acf -->
 
 - [[mathematics/04-linear-algebra/02-vectors/02-vectors-2|Vectors 2 (maths)]]: the line between two points
 - [[computer-graphics/19-curves-1|Curves 1]]: the same formula, used three times, makes a curve
-- [[computer-graphics/12-clipping-2|Clipping 2]]: Liang–Barsky works with the range of $t$
-- [[computer-graphics/27-rasterisation|Rasterisation]]: barycentric blending, pixel by pixel
+- [[computer-graphics/16-clipping-2|Clipping 2]]: Liang–Barsky works with the range of $t$
+- [[computer-graphics/28-rasterisation|Rasterisation]]: barycentric blending, pixel by pixel
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

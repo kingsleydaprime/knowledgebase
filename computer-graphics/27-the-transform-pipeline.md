@@ -57,7 +57,7 @@ with field of view $f$, aspect ratio $a$, near plane $n$, far plane $f$.
 
 $$-w \leq x,y,z \leq w$$
 
-**Clipping happens here**, before the divide (the algorithms — Cohen–Sutherland extended to six planes, Cyrus–Beck — are in [[computer-graphics/11-clipping-1|notes 11]]–[[computer-graphics/12-clipping-2|12]]), because the divide breaks for $w \leq 0$ — points behind the camera. **A triangle straddling the near plane must be clipped or the maths produces garbage.**
+**Clipping happens here**, before the divide (the algorithms — Cohen–Sutherland extended to six planes, Cyrus–Beck — are in [[computer-graphics/15-clipping-1|notes 15]]–[[computer-graphics/16-clipping-2|16]]), because the divide breaks for $w \leq 0$ — points behind the camera. **A triangle straddling the near plane must be clipped or the maths produces garbage.**
 
 **After dividing by $w$ you're in normalised device coordinates**, and then a viewport transform maps to pixels.
 
@@ -234,12 +234,17 @@ Try each one before you open the answer.
 
 ---
 
+## Before moving on
+<!-- bite: 240e8cd7-e20e-47d3-8048-a0548186c247 -->
+
+At the end of the chain, every triangle's corners have screen positions. **Next:** [[computer-graphics/28-rasterisation|Rasterisation]], filling in the pixels between those corners and keeping only the nearest surface at each one.
+
 ## Related
 <!-- bite: 44849c26-bcfb-4f44-9833-342d747b462c -->
 - [[robotics/04-rigid-body-transforms|Rigid Body Transforms]] — the same maths, more depth on rotations
-- [[computer-graphics/27-rasterisation|Rasterisation]] — what happens after this
-- [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]] and [[computer-graphics/17-2d-and-3d-transformations-2|2]] — the basic matrices, by hand
-- [[computer-graphics/11-clipping-1|Clipping 1]] and [[computer-graphics/12-clipping-2|Clipping 2]] — the clipping algorithms
+- [[computer-graphics/28-rasterisation|Rasterisation]] — what happens after this
+- [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]] and [[computer-graphics/17-2d-and-3d-transformations-2|2]] — the basic matrices, by hand
+- [[computer-graphics/15-clipping-1|Clipping 1]] and [[computer-graphics/16-clipping-2|Clipping 2]] — the clipping algorithms
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear Algebra]] — the prerequisite
 - [[computer-graphics/index|Computer graphics map]]
 
@@ -248,4 +253,4 @@ Try each one before you open the answer.
 
 **Level:** Intermediate. **Covers:** Model to world to camera to screen. The matrix chain every vertex goes through.
 
-**[[robotics/04-rigid-body-transforms|Rigid Body Transforms]] covers rotations, quaternions and homogeneous matrices** — the same mathematics, in a different field's vocabulary. **This note is the graphics-specific part**: the projection matrices and the clip-space conventions. **For the basic 2D and 3D matrices worked by hand** — shear, reflection, recognising a matrix by its pattern, rotating about a pivot, row- versus column-vector conventions — see [[computer-graphics/16-2d-and-3d-transformations-1|note 16]].
+**[[robotics/04-rigid-body-transforms|Rigid Body Transforms]] covers rotations, quaternions and homogeneous matrices** — the same mathematics, in a different field's vocabulary. **This note is the graphics-specific part**: the projection matrices and the clip-space conventions. **For the basic 2D and 3D matrices worked by hand** — shear, reflection, recognising a matrix by its pattern, rotating about a pivot, row- versus column-vector conventions — see [[computer-graphics/14-2d-and-3d-transformations-1|note 14]].

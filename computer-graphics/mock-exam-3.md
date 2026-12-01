@@ -178,7 +178,7 @@ $$T(-2,-2) = \begin{pmatrix}1&0&0\\0&1&0\\-2&-2&1\end{pmatrix},\ R(90°) = \begi
 
 $$M = \begin{pmatrix}0&1&0\\-2&0&0\\8&0&1\end{pmatrix}$$
 
-**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]] (rotation about a pivot).
+**Revise:** [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]] (rotation about a pivot).
 
 </details>
 
@@ -202,7 +202,7 @@ $[x\ y\ 1]M = (8 - 2y,\ x)$.
 - The image corners are $(4,2)$, $(4,4)$ and $(2,2)$, labelled $A'$, $B'$, $C'$.
 - The side $AB$ (along $x$) has turned to point up, and the side $AC$ (1 unit up) now runs 2 units left, because of the doubling.
 
-**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
+**Revise:** [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
 
 </details>
 
@@ -216,7 +216,7 @@ When you rotate a shape about a point $P$ that isn't the origin, why do you tran
 - **Why (1 mark).** The rotation matrix always turns about the origin. Moving $P$ to the origin first, then moving it back, makes the turn happen about $P$ instead.
 - **The check (1 mark).** The pivot must not move under the rotation. Here $A = (2,2)$ is the pivot, so after the rotation it is still $(2,2)$; the scaling then sends it to $(4,2)$, which is what $M$ gives. If the pivot moves during the rotation, the order is wrong.
 
-**Revise:** [[computer-graphics/16-2d-and-3d-transformations-1|2D and 3D Transformations 1]] (the pivot check).
+**Revise:** [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]] (the pivot check).
 
 </details>
 
@@ -244,7 +244,7 @@ Describe the three terms of the Blinn–Phong lighting model and the halfway vec
 3. $N \cdot H \approx 0.949$, and $0.949^8 \approx 0.656$, so specular $= 0.3 \times 0.656 \approx 0.197$. (1 mark)
 4. $I \approx 0.56 + 0.197 = 0.757$. (1 mark)
 
-**Revise:** [[computer-graphics/28-shading-and-lighting|Shading and Lighting]], [[computer-graphics/15-vectors-in-graphics-3|Vectors in Graphics 3: Lighting, Normals and the Camera]].
+**Revise:** [[computer-graphics/29-shading-and-lighting|Shading and Lighting]], [[computer-graphics/13-vectors-in-graphics-3|Vectors in Graphics 3: Lighting, Normals and the Camera]].
 
 </details>
 
@@ -289,7 +289,7 @@ Describe the Cohen–Sutherland line-clipping algorithm: the region codes, the t
 3. **Trivial reject (1 mark).** The bitwise AND of the two codes isn't 0000: both ends are beyond the same edge, so the line can't cross the window. Throw it away.
 4. **Otherwise (2 marks).** Pick an end point that is outside, take an edge its code says it is beyond, and replace that end with the line's intersection with the edge. Recompute its code and test again. Repeat until the line is accepted or rejected. A "maybe" isn't a "yes": a line that passes neither test may still miss the window completely.
 
-**Revise:** [[computer-graphics/11-clipping-1|Clipping 1]].
+**Revise:** [[computer-graphics/15-clipping-1|Clipping 1]].
 
 </details>
 
@@ -312,7 +312,7 @@ $L_2$ is kept whole, from $(20, 15)$ to $(45, 35)$; $L_3$ isn't drawn.
 
 ![The window from (10,10) to (50,40) and three lines: L1 from (0,20) to (30,50) keeps (10,30) to (20,40); L2 is inside and kept whole; L3 lies right of the window and is rejected](images/paper-m3-q5-clipping.svg)
 
-**Revise:** [[computer-graphics/11-clipping-1|Clipping 1]].
+**Revise:** [[computer-graphics/15-clipping-1|Clipping 1]].
 
 </details>
 
