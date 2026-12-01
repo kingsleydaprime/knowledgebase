@@ -520,6 +520,8 @@ This is a rule for the whole vault. A topic usually makes one lesson, but when a
 
 A course index should specify the starting knowledge, dependency-aware reading order, practical stopping points, and a cumulative project or assessment. Distinguish core lessons from optional depth. Numbered filenames alone do not establish prerequisites.
 
+**Strict building order (his rule, 2026-12-01).** Put a subject's lessons in the order where no lesson uses an idea that hasn't been taught yet: basics first ("I don't learn how to do a curve without learning a circle"). Each lesson's `Before you start` names only earlier lessons (or another subject's lesson, linked), and each `Before moving on` ends with **Next:** and the reason the next lesson is needed, so one idea hands off to the next. When the text is fine and only the order is wrong, reorder and renumber rather than rewrite; fix links vault-wide and keep checkpoints covering what comes before them. Computer graphics was the first subject done this way.
+
 ### A course index opens with what the subject is
 
 Someone opening a course for the first time has to know what the subject *is* before anything else. Write the index for that reader, not for someone who already knows the field.
