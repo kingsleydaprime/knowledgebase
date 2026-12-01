@@ -1,0 +1,49 @@
+<svg role="img" width="682pt" height="142pt"
+ viewBox="0.00 0.00 682.00 142.00" xmlns="http://www.w3.org/2000/svg">
+<title>One turn of Node's event loop</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 123.81)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-123.81 663.9,-123.81 663.9,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M120.6,-50.27C120.6,-50.27 12,-50.27 12,-50.27 6,-50.27 0,-44.27 0,-38.27 0,-38.27 0,-26.27 0,-26.27 0,-20.27 6,-14.27 12,-14.27 12,-14.27 120.6,-14.27 120.6,-14.27 126.6,-14.27 132.6,-20.27 132.6,-26.27 132.6,-26.27 132.6,-38.27 132.6,-38.27 132.6,-44.27 126.6,-50.27 120.6,-50.27"/>
+<text xml:space="preserve" text-anchor="middle" x="66.3" y="-26.67" font-family="Helvetica,Arial,sans-serif" font-size="13.00">timers that are due</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M271.2,-105.81C271.2,-105.81 177.6,-105.81 177.6,-105.81 171.6,-105.81 165.6,-99.81 165.6,-93.81 165.6,-93.81 165.6,-80.73 165.6,-80.73 165.6,-74.73 171.6,-68.73 177.6,-68.73 177.6,-68.73 271.2,-68.73 271.2,-68.73 277.2,-68.73 283.2,-74.73 283.2,-80.73 283.2,-80.73 283.2,-93.81 283.2,-93.81 283.2,-99.81 277.2,-105.81 271.2,-105.81"/>
+<text xml:space="preserve" text-anchor="middle" x="224.4" y="-88.42" font-family="Helvetica,Arial,sans-serif" font-size="13.00">I/O callbacks for</text>
+<text xml:space="preserve" text-anchor="middle" x="224.4" y="-74.92" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ready sockets</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M120.15,-50.89C133.06,-55.44 147.01,-60.35 160.35,-65.05"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="159.11,-67.58 167.58,-67.6 160.97,-62.3 159.11,-67.58"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M633.9,-60.56C633.9,-60.56 460.8,-60.56 460.8,-60.56 454.8,-60.56 448.8,-54.56 448.8,-48.56 448.8,-48.56 448.8,-21.98 448.8,-21.98 448.8,-15.98 454.8,-9.98 460.8,-9.98 460.8,-9.98 633.9,-9.98 633.9,-9.98 639.9,-9.98 645.9,-15.98 645.9,-21.98 645.9,-21.98 645.9,-48.56 645.9,-48.56 645.9,-54.56 639.9,-60.56 633.9,-60.56"/>
+<text xml:space="preserve" text-anchor="middle" x="547.35" y="-43.17" font-family="Helvetica,Arial,sans-serif" font-size="13.00">after EVERY callback:</text>
+<text xml:space="preserve" text-anchor="middle" x="547.35" y="-29.67" font-family="Helvetica,Arial,sans-serif" font-size="13.00">run all microtasks</text>
+<text xml:space="preserve" text-anchor="middle" x="547.35" y="-16.17" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(promise continuations, await)</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M132.96,-19.31C203.12,-7.26 317.53,7.24 415.8,-4.27 426.44,-5.52 437.48,-7.32 448.42,-9.43"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M403.8,-53.81C403.8,-53.81 328.2,-53.81 328.2,-53.81 322.2,-53.81 316.2,-47.81 316.2,-41.81 316.2,-41.81 316.2,-28.73 316.2,-28.73 316.2,-22.73 322.2,-16.73 328.2,-16.73 328.2,-16.73 403.8,-16.73 403.8,-16.73 409.8,-16.73 415.8,-22.73 415.8,-28.73 415.8,-28.73 415.8,-41.81 415.8,-41.81 415.8,-47.81 409.8,-53.81 403.8,-53.81"/>
+<text xml:space="preserve" text-anchor="middle" x="366" y="-36.42" font-family="Helvetica,Arial,sans-serif" font-size="13.00">setImmediate</text>
+<text xml:space="preserve" text-anchor="middle" x="366" y="-22.92" font-family="Helvetica,Arial,sans-serif" font-size="13.00">callbacks</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M276.59,-68.2C286.46,-64.53 296.87,-60.65 306.94,-56.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="307.74,-59.59 314.26,-54.17 305.79,-54.34 307.74,-59.59"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M283.57,-82.73C321.41,-79.31 371.73,-73.9 415.8,-66.27 426.36,-64.44 437.34,-62.27 448.25,-59.93"/>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M315.64,-34.77C268.41,-34.3 196.54,-33.57 142.24,-33.02"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="142.54,-30.23 134.51,-32.95 142.48,-35.83 142.54,-30.23"/>
+<text xml:space="preserve" text-anchor="middle" x="224.4" y="-35.24" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">round again</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M416.01,-35.27C426.17,-35.27 437.22,-35.27 448.44,-35.27"/>
+</g>
+</g>
+</svg>

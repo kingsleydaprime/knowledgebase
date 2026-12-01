@@ -4,7 +4,7 @@
 
 **Drogon is the most complete web framework for C++: routing, an ORM, WebSockets and coroutines in one package.** People write C++ backends for services that must be very fast, like trading systems and game servers, and Drogon is the usual choice for a real application. This subject also holds the lessons that are true of any C++ backend, such as JSON and when to choose C++ at all.
 
-**Concurrency model: usually an async event loop, sometimes a thread pool.** C++ has no runtime, so the framework brings one — nearly always [asio](https://think-async.com/Asio/) underneath, which is the de facto standard async I/O library and the basis of the long-proposed `std::net`. → [[backend/01-foundations/04-runtime-and-concurrency-models/index|runtime models]]
+**Concurrency model: usually an async event loop, sometimes a thread pool.** C++ has no runtime, so the framework brings one — nearly always [asio](https://think-async.com/Asio/) underneath, which is the de facto standard async I/O library and the basis of the long-proposed `std::net`. → [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|runtime models]]
 
 **~9,000 words across 4 notes.** `[reference]`. Assumes [[languages/05-cpp/index|the C++ course]].
 

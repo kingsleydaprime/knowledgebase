@@ -1,0 +1,98 @@
+<svg role="img" width="708pt" height="276pt"
+ viewBox="0.00 0.00 708.00 276.00" xmlns="http://www.w3.org/2000/svg">
+<title>Four places the line between frontend and backend can sit</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 258.33)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-258.33 690,-258.33 690,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="black" points="8,-77 8,-231.79 120,-231.79 120,-77 8,-77"/>
+<text xml:space="preserve" text-anchor="middle" x="64" y="-214.49" font-family="Helvetica,Arial,sans-serif" font-size="14.00">server&#45;rendered</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="black" points="128,-77 128,-231.79 278,-231.79 278,-77 128,-77"/>
+<text xml:space="preserve" text-anchor="middle" x="203" y="-214.49" font-family="Helvetica,Arial,sans-serif" font-size="14.00">API + single&#45;page app</text>
+</g>
+<g id="clust3" class="cluster">
+<polygon fill="white" stroke="black" points="286,-8 286,-231.79 490,-231.79 490,-8 286,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="388" y="-214.49" font-family="Helvetica,Arial,sans-serif" font-size="14.00">backend for frontend</text>
+</g>
+<g id="clust4" class="cluster">
+<polygon fill="white" stroke="black" points="498,-77 498,-232.33 664,-232.33 664,-77 498,-77"/>
+<text xml:space="preserve" text-anchor="middle" x="581" y="-215.03" font-family="Helvetica,Arial,sans-serif" font-size="14.00">serverless</text>
+</g>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M85.05,-121C85.05,-121 40.95,-121 40.95,-121 34.95,-121 28.95,-115 28.95,-109 28.95,-109 28.95,-97 28.95,-97 28.95,-91 34.95,-85 40.95,-85 40.95,-85 85.05,-85 85.05,-85 91.05,-85 97.05,-91 97.05,-97 97.05,-97 97.05,-109 97.05,-109 97.05,-115 91.05,-121 85.05,-121"/>
+<text xml:space="preserve" text-anchor="middle" x="63" y="-97.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">browser</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M80.17,-200.79C80.17,-200.79 45.83,-200.79 45.83,-200.79 39.83,-200.79 33.83,-194.79 33.83,-188.79 33.83,-188.79 33.83,-176.79 33.83,-176.79 33.83,-170.79 39.83,-164.79 45.83,-164.79 45.83,-164.79 80.17,-164.79 80.17,-164.79 86.17,-164.79 92.17,-170.79 92.17,-176.79 92.17,-176.79 92.17,-188.79 92.17,-188.79 92.17,-194.79 86.17,-200.79 80.17,-200.79"/>
+<text xml:space="preserve" text-anchor="middle" x="63" y="-177.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">server</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M63,-164.53C63,-154.62 63,-141.98 63,-130.81"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="65.8,-131 63,-123 60.2,-131 65.8,-131"/>
+<text xml:space="preserve" text-anchor="middle" x="77.62" y="-137.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">HTML</text>
+</g>
+<g id="node3" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M237.18,-121C237.18,-121 166.82,-121 166.82,-121 160.82,-121 154.82,-115 154.82,-109 154.82,-109 154.82,-97 154.82,-97 154.82,-91 160.82,-85 166.82,-85 166.82,-85 237.18,-85 237.18,-85 243.18,-85 249.18,-91 249.18,-97 249.18,-97 249.18,-109 249.18,-109 249.18,-115 243.18,-121 237.18,-121"/>
+<text xml:space="preserve" text-anchor="middle" x="202" y="-97.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">browser app</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M217,-200.79C217,-200.79 187,-200.79 187,-200.79 181,-200.79 175,-194.79 175,-188.79 175,-188.79 175,-176.79 175,-176.79 175,-170.79 181,-164.79 187,-164.79 187,-164.79 217,-164.79 217,-164.79 223,-164.79 229,-170.79 229,-176.79 229,-176.79 229,-188.79 229,-188.79 229,-194.79 223,-200.79 217,-200.79"/>
+<text xml:space="preserve" text-anchor="middle" x="202" y="-177.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">API</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M202,-164.53C202,-154.62 202,-141.98 202,-130.81"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="204.8,-131 202,-123 199.2,-131 204.8,-131"/>
+<text xml:space="preserve" text-anchor="middle" x="216.62" y="-137.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">JSON</text>
+</g>
+<g id="node5" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M368.68,-52C368.68,-52 307.32,-52 307.32,-52 301.32,-52 295.32,-46 295.32,-40 295.32,-40 295.32,-28 295.32,-28 295.32,-22 301.32,-16 307.32,-16 307.32,-16 368.68,-16 368.68,-16 374.68,-16 380.68,-22 380.68,-28 380.68,-28 380.68,-40 380.68,-40 380.68,-46 374.68,-52 368.68,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="338" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">phone app</text>
+</g>
+<g id="node6" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M468.93,-52C468.93,-52 421.07,-52 421.07,-52 415.07,-52 409.07,-46 409.07,-40 409.07,-40 409.07,-28 409.07,-28 409.07,-22 415.07,-16 421.07,-16 421.07,-16 468.93,-16 468.93,-16 474.93,-16 480.93,-22 480.93,-28 480.93,-28 480.93,-40 480.93,-40 480.93,-46 474.93,-52 468.93,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="445" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">web app</text>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M370.18,-121C370.18,-121 305.82,-121 305.82,-121 299.82,-121 293.82,-115 293.82,-109 293.82,-109 293.82,-97 293.82,-97 293.82,-91 299.82,-85 305.82,-85 305.82,-85 370.18,-85 370.18,-85 376.18,-85 382.18,-91 382.18,-97 382.18,-97 382.18,-109 382.18,-109 382.18,-115 376.18,-121 370.18,-121"/>
+<text xml:space="preserve" text-anchor="middle" x="338" y="-97.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">phone BFF</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M338,-84.4C338,-77.42 338,-69.24 338,-61.57"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="340.8,-61.77 338,-53.77 335.2,-61.77 340.8,-61.77"/>
+</g>
+<g id="node8" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M470.43,-121C470.43,-121 419.57,-121 419.57,-121 413.57,-121 407.57,-115 407.57,-109 407.57,-109 407.57,-97 407.57,-97 407.57,-91 413.57,-85 419.57,-85 419.57,-85 470.43,-85 470.43,-85 476.43,-85 482.43,-91 482.43,-97 482.43,-97 482.43,-109 482.43,-109 482.43,-115 476.43,-121 470.43,-121"/>
+<text xml:space="preserve" text-anchor="middle" x="445" y="-97.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">web BFF</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M445,-84.4C445,-77.42 445,-69.24 445,-61.57"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="447.8,-61.77 445,-53.77 442.2,-61.77 447.8,-61.77"/>
+</g>
+<g id="node9" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M433.05,-200.79C433.05,-200.79 340.95,-200.79 340.95,-200.79 334.95,-200.79 328.95,-194.79 328.95,-188.79 328.95,-188.79 328.95,-176.79 328.95,-176.79 328.95,-170.79 334.95,-164.79 340.95,-164.79 340.95,-164.79 433.05,-164.79 433.05,-164.79 439.05,-164.79 445.05,-170.79 445.05,-176.79 445.05,-176.79 445.05,-188.79 445.05,-188.79 445.05,-194.79 439.05,-200.79 433.05,-200.79"/>
+<text xml:space="preserve" text-anchor="middle" x="387" y="-177.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">shared services</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M376.13,-164.53C369.64,-154.22 361.28,-140.96 354.04,-129.47"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="356.45,-128.04 349.82,-122.77 351.72,-131.03 356.45,-128.04"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M399.87,-164.53C407.7,-154.02 417.83,-140.44 426.51,-128.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="428.52,-130.79 431.06,-122.7 424.03,-127.44 428.52,-130.79"/>
+</g>
+<g id="node10" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M596,-121C596,-121 566,-121 566,-121 560,-121 554,-115 554,-109 554,-109 554,-97 554,-97 554,-91 560,-85 566,-85 566,-85 596,-85 596,-85 602,-85 608,-91 608,-97 608,-97 608,-109 608,-109 608,-115 602,-121 596,-121"/>
+<text xml:space="preserve" text-anchor="middle" x="581" y="-97.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">app</text>
+</g>
+<g id="node11" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M643.55,-201.33C643.55,-201.33 518.45,-201.33 518.45,-201.33 512.45,-201.33 506.45,-195.33 506.45,-189.33 506.45,-189.33 506.45,-176.25 506.45,-176.25 506.45,-170.25 512.45,-164.25 518.45,-164.25 518.45,-164.25 643.55,-164.25 643.55,-164.25 649.55,-164.25 655.55,-170.25 655.55,-176.25 655.55,-176.25 655.55,-189.33 655.55,-189.33 655.55,-195.33 649.55,-201.33 643.55,-201.33"/>
+<text xml:space="preserve" text-anchor="middle" x="581" y="-183.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">function × as many</text>
+<text xml:space="preserve" text-anchor="middle" x="581" y="-170.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">as there are requests</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M581,-163.75C581,-153.99 581,-141.74 581,-130.88"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="583.8,-130.92 581,-122.92 578.2,-130.92 583.8,-130.92"/>
+</g>
+</g>
+</svg>

@@ -423,7 +423,7 @@ Now look at `main.go`. It's getting long: types, a store, routes, helpers and `m
 <!-- bite: ed6b0ef3-8c29-459b-886f-0ae39129877d -->
 
 - [[backend/frameworks/net-http/04-structuring-a-go-service|Next: Structuring a Go Service]]
-- [[backend/01-foundations/03-the-request-lifecycle/index|The Request Lifecycle]] — where middleware sits in the journey of a request
+- [[backend/01-foundations/03-the-request-lifecycle-1/index|The Request Lifecycle]] — where middleware sits in the journey of a request
 - [[concepts/02-design-patterns/02-structural-patterns/index|Structural Patterns]] — middleware is the decorator pattern
 - [[backend/frameworks/express/03-middleware|The same lesson in Express]] — `(req, res, next)` instead of wrapping
 

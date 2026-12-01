@@ -1,0 +1,7 @@
+{
+  "lesson": "backend/01-foundations/01-what-a-backend-is/index.md",
+  "run": [
+    ["node", "--test"]
+  ],
+  "embedded": ["checkout.ts"]
+}

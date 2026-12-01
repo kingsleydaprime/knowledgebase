@@ -35,7 +35,7 @@ Every difficulty in this domain follows from that sentence.
 
 **Two consequences that beginners consistently underestimate:**
 
-**The client is untrusted, by definition.** Validation in the browser is a *usability* feature — instant feedback — and never a security control. Anyone can open dev tools, edit the request, or skip your UI entirely with `curl`. **Every check that matters must exist on the server** → [[backend/01-foundations/01-what-a-backend-is|never trust the client]].
+**The client is untrusted, by definition.** Validation in the browser is a *usability* feature — instant feedback — and never a security control. Anyone can open dev tools, edit the request, or skip your UI entirely with `curl`. **Every check that matters must exist on the server** → [[backend/01-foundations/01-what-a-backend-is/index|never trust the client]].
 
 **Nothing is in your secrets.** An API key in frontend code is public, whatever your bundler did to it. `NEXT_PUBLIC_` and `VITE_` prefixes are warnings, not protections → [[backend/08-cross-cutting/03-configuration-and-secrets/index|config and secrets]].
 
@@ -87,7 +87,7 @@ JavaScript execution, layout, paint and user input all share **one main thread**
 <!-- bite: 0edcb81b-e227-495d-b2d2-11ea2b469b05 -->
 - [[frontend/06-rendering/index|rendering]] — how state becomes pixels
 - [[frontend/index|the frontend course]]
-- [[backend/01-foundations/01-what-a-backend-is|what a backend is]] — the other half
+- [[backend/01-foundations/01-what-a-backend-is/index|what a backend is]] — the other half
 - [[programming-fundamentals/index|programming fundamentals]] — if this is your first code
 
 ## About this lesson

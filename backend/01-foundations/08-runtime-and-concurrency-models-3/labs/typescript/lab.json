@@ -1,0 +1,7 @@
+{
+  "lesson": "backend/01-foundations/08-runtime-and-concurrency-models-3/index.md",
+  "run": [
+    ["node", "--test"]
+  ],
+  "embedded": ["queues.ts"]
+}

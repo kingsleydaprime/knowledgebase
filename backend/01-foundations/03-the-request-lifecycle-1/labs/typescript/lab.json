@@ -1,0 +1,7 @@
+{
+  "lesson": "backend/01-foundations/03-the-request-lifecycle-1/index.md",
+  "run": [
+    ["node", "--test"]
+  ],
+  "embedded": ["onion.ts"]
+}

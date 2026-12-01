@@ -30,10 +30,15 @@ Read the sections in order. Section 04 is the heart of the course.
 
 ### 01. Foundations
 
-- [[backend/01-foundations/01-what-a-backend-is|What a Backend Actually Is]]: the backend's four jobs, and the one rule behind all of them: never trust the user's device.
-- [[backend/01-foundations/02-http-servers|HTTP Servers]]: how a request physically reaches your server, and how the server answers.
-- [[backend/01-foundations/03-the-request-lifecycle/index|The Request Lifecycle]]: every step a request goes through inside your server, and how to work out which step a bug is in.
-- [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime and Concurrency Models]]: the three ways servers handle many users at once. It explains why frameworks behave differently, so read it before choosing one.
+- [[backend/01-foundations/01-what-a-backend-is/index|01 — What a Backend Is]]: The backend's four jobs, and the one rule behind them: never trust the client.
+- [[backend/01-foundations/02-http-servers/index|02 — HTTP Servers]]: A server, a router and middleware written by hand.
+- [[backend/01-foundations/03-the-request-lifecycle-1/index|03 — The Request Lifecycle 1: Nine Stages and the Onion]]: Every stage a request passes, and middleware that runs on the way in and out.
+- [[backend/01-foundations/04-the-request-lifecycle-2/index|04 — The Request Lifecycle 2: An Honest Boundary]]: Parsing input, ownership in the query, response shapes and one error table.
+- [[backend/01-foundations/05-the-request-lifecycle-3/index|05 — The Request Lifecycle 3: Order Matters]]: What breaks when the stages are in the wrong order, and finding a bug's stage.
+- [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|06 — Runtime and Concurrency Models 1: Three Ways to Serve Many]]: Threads, the event loop and green threads, and Little's law. Read it before choosing a framework.
+- [[backend/01-foundations/07-runtime-and-concurrency-models-2/index|07 — Runtime and Concurrency Models 2: The Event Loop, Measured]]: One slow request stalling all the others, and how to spot it.
+- [[backend/01-foundations/08-runtime-and-concurrency-models-3/index|08 — Runtime and Concurrency Models 3: Node's Hidden Queues]]: libuv's thread pool and microtasks.
+- [[backend/01-foundations/09-runtime-and-concurrency-models-4/index|09 — Runtime and Concurrency Models 4: The Limits Really in Charge]]: Fan-out limits, the connection pool, and how the model shapes frameworks.
 
 ### 02. Networking and Protocols
 
@@ -237,9 +242,9 @@ Every framework is its own subject, and each one teaches this whole course its o
 
 ## Key ideas to remember
 
-1. **Never trust the client.** Anything from the user's device can be faked, so check everything that matters on the server. → [[backend/01-foundations/01-what-a-backend-is|What a Backend Is]]
+1. **Never trust the client.** Anything from the user's device can be faked, so check everything that matters on the server. → [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]]
 2. **Keep receiving requests, business rules and database code apart.** When they're mixed, every change touches everything. → [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers]]
-3. **Frameworks differ mainly in how they handle many users at once.** Understand the three models and every framework becomes easier. → [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime and Concurrency Models]]
+3. **Frameworks differ mainly in how they handle many users at once.** Understand the three models and every framework becomes easier. → [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|Runtime and Concurrency Models]]
 4. **Assume every request might arrive twice,** and make sure that's harmless. → [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and Retries]]
 
 ## Related

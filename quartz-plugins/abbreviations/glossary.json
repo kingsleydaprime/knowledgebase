@@ -943,5 +943,7 @@
   "BERT": "bidirectional encoder representations from transformers",
   "PATH": "the list of folders your terminal searches for programs",
   "LOCKED": "in SQL, part of SKIP LOCKED: with FOR UPDATE, pass over rows another transaction has locked instead of waiting for them",
-  "SKIP": "in SQL, part of SKIP LOCKED: with FOR UPDATE, pass over rows another transaction has locked instead of waiting for them"
+  "SKIP": "in SQL, part of SKIP LOCKED: with FOR UPDATE, pass over rows another transaction has locked instead of waiting for them",
+  "BFF": "backend for frontend: a thin server for one kind of client, shaping data for it in front of shared services",
+  "HTMX": "a small JavaScript library that lets HTML elements make requests and swap in the HTML the server sends back"
 }

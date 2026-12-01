@@ -1,0 +1,39 @@
+<svg role="img" width="778pt" height="195pt"
+ viewBox="0.00 0.00 778.00 195.00" xmlns="http://www.w3.org/2000/svg">
+<title>Read a framework's API, and you can tell its model</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 177)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-177 760,-177 760,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="black" points="8,-8 8,-151 270,-151 270,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="139" y="-133.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">every handler returns a promise or future</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="black" points="278,-8 278,-151 482,-151 482,-8 278,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="380" y="-133.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">handlers block, and that&#39;s fine</text>
+</g>
+<g id="clust3" class="cluster">
+<polygon fill="white" stroke="black" points="490,-76 490,-151 734,-151 734,-76 490,-76"/>
+<text xml:space="preserve" text-anchor="middle" x="612" y="-133.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">a second, reactive version added later</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M214.68,-120C214.68,-120 63.32,-120 63.32,-120 57.32,-120 51.33,-114 51.33,-108 51.33,-108 51.33,-96 51.33,-96 51.33,-90 57.33,-84 63.33,-84 63.33,-84 214.68,-84 214.68,-84 220.68,-84 226.68,-90 226.68,-96 226.68,-96 226.68,-108 226.68,-108 226.68,-114 220.68,-120 214.68,-120"/>
+<text xml:space="preserve" text-anchor="middle" x="139" y="-96.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Express · NestJS · Fastify</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M212.8,-52C212.8,-52 65.2,-52 65.2,-52 59.2,-52 53.2,-46 53.2,-40 53.2,-40 53.2,-28 53.2,-28 53.2,-22 59.2,-16 65.2,-16 65.2,-16 212.8,-16 212.8,-16 218.8,-16 224.8,-22 224.8,-28 224.8,-28 224.8,-40 224.8,-40 224.8,-46 218.8,-52 212.8,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="139" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">FastAPI async def · axum</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M461.68,-120C461.68,-120 298.32,-120 298.32,-120 292.32,-120 286.32,-114 286.32,-108 286.32,-108 286.32,-96 286.32,-96 286.32,-90 292.32,-84 298.32,-84 298.32,-84 461.68,-84 461.68,-84 467.68,-84 473.68,-90 473.68,-96 473.68,-96 473.68,-108 473.68,-108 473.68,-114 467.68,-120 461.68,-120"/>
+<text xml:space="preserve" text-anchor="middle" x="380" y="-96.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Spring MVC · Django · Rails</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M411.8,-52C411.8,-52 348.2,-52 348.2,-52 342.2,-52 336.2,-46 336.2,-40 336.2,-40 336.2,-28 336.2,-28 336.2,-22 342.2,-16 348.2,-16 348.2,-16 411.8,-16 411.8,-16 417.8,-16 423.8,-22 423.8,-28 423.8,-28 423.8,-40 423.8,-40 423.8,-46 417.8,-52 411.8,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="380" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Go net/http</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M658.05,-120C658.05,-120 565.95,-120 565.95,-120 559.95,-120 553.95,-114 553.95,-108 553.95,-108 553.95,-96 553.95,-96 553.95,-90 559.95,-84 565.95,-84 565.95,-84 658.05,-84 658.05,-84 664.05,-84 670.05,-90 670.05,-96 670.05,-96 670.05,-108 670.05,-108 670.05,-114 664.05,-120 658.05,-120"/>
+<text xml:space="preserve" text-anchor="middle" x="612" y="-96.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Spring WebFlux</text>
+</g>
+</g>
+</svg>

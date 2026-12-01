@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="720" height="200" role="img">
+<title>A timer asked for every 10 ms, and when it really fired</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="90.0" x2="660.0" y2="90.0" stroke="#1f2933" stroke-width="1"/>
+<line x1="40.0" y1="84.0" x2="40.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="60.0" y1="84.0" x2="60.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="80.0" y1="84.0" x2="80.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="100.0" y1="84.0" x2="100.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="120.0" y1="84.0" x2="120.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="140.0" y1="84.0" x2="140.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="160.0" y1="84.0" x2="160.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="180.0" y1="84.0" x2="180.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="200.0" y1="84.0" x2="200.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="220.0" y1="84.0" x2="220.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="240.0" y1="84.0" x2="240.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="260.0" y1="84.0" x2="260.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="280.0" y1="84.0" x2="280.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="300.0" y1="84.0" x2="300.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="320.0" y1="84.0" x2="320.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="340.0" y1="84.0" x2="340.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="360.0" y1="84.0" x2="360.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="380.0" y1="84.0" x2="380.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="400.0" y1="84.0" x2="400.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="420.0" y1="84.0" x2="420.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="440.0" y1="84.0" x2="440.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="460.0" y1="84.0" x2="460.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="480.0" y1="84.0" x2="480.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="500.0" y1="84.0" x2="500.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="520.0" y1="84.0" x2="520.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="540.0" y1="84.0" x2="540.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="560.0" y1="84.0" x2="560.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="580.0" y1="84.0" x2="580.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="600.0" y1="84.0" x2="600.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="620.0" y1="84.0" x2="620.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="640.0" y1="84.0" x2="640.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="660.0" y1="84.0" x2="660.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<rect x="120.0" y="110.0" width="500.0" height="22.0" fill="#f59e0b" stroke="#1f2933" stroke-width="0.5" fill-opacity="0.8"/>
+<text x="370.0" y="125.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">busyWait(250): the loop runs nothing else</text>
+<circle cx="40.0" cy="70.0" r="4" fill="#059669" stroke="none"/>
+<circle cx="60.0" cy="70.0" r="4" fill="#059669" stroke="none"/>
+<circle cx="80.0" cy="70.0" r="4" fill="#059669" stroke="none"/>
+<circle cx="100.0" cy="70.0" r="4" fill="#059669" stroke="none"/>
+<circle cx="120.0" cy="70.0" r="4" fill="#059669" stroke="none"/>
+<circle cx="640.0" cy="70.0" r="4" fill="#059669" stroke="none"/>
+<circle cx="660.0" cy="70.0" r="4" fill="#059669" stroke="none"/>
+<circle cx="620.0" cy="70.0" r="5" fill="#dc2626" stroke="none"/>
+<text x="620.0" y="56.0" font-size="11.5" fill="#dc2626" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">due at 50 ms, fired at 290 ms: 240 ms late</text>
+<text x="40.0" y="40.0" font-size="11" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">ticks due</text>
+<text x="360.0" y="170.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">event-loop delay is how late the timer fires: about how long the loop was blocked</text>
+</svg>

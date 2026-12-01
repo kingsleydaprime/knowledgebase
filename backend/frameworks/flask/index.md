@@ -15,7 +15,7 @@
 - **`request` is a context-local proxy, not a global.** That is why it raises "working outside of request context" in a background thread.
 - **Its strongest remaining case is server-rendered HTML and small services.** For a new JSON API, [[backend/frameworks/fastapi/index|FastAPI]] usually wins.
 
-**Read this first:** [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime & Concurrency Models]], then [[languages/06-python/12-concurrency-and-the-gil|the GIL note]]. The split between WSGI (blocking) and ASGI (async) decides how a Python framework scales, how you deploy it, and which libraries you can use.
+**Read this first:** [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|Runtime & Concurrency Models]], then [[languages/06-python/12-concurrency-and-the-gil|the GIL note]]. The split between WSGI (blocking) and ASGI (async) decides how a Python framework scales, how you deploy it, and which libraries you can use.
 
 ## Lesson plan
 

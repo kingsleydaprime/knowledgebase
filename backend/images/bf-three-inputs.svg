@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="720" height="210" role="img">
+<title>Three places a handler reads input from</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="40.0" width="76.0" height="36.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="78.0" y="63.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">GET</text>
+<text x="78.0" y="96.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">method</text>
+<rect x="120.0" y="40.0" width="100.0" height="36.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="170.0" y="63.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">/orders/</text>
+<text x="170.0" y="96.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">fixed path</text>
+<rect x="224.0" y="40.0" width="76.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="262.0" y="63.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<text x="262.0" y="96.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">path parameter: id</text>
+<rect x="304.0" y="40.0" width="152.0" height="36.0" fill="#fef3c7" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="380.0" y="63.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">?status=paid</text>
+<text x="380.0" y="96.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">query string</text>
+<rect x="40.0" y="120.0" width="640.0" height="40.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="60.0" y="145.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">body: {"dish": "jollof", "plates": 3}   (sent with POST, not with GET)</text>
+<text x="360.0" y="190.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">req.params.id = "7" · req.query.get("status") = "paid" · req.body.plates = 3</text>
+</svg>

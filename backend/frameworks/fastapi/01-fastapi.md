@@ -93,7 +93,7 @@ If you must block inside `async`:
 await asyncio.to_thread(blocking_call, arg)
 ```
 
-→ [[languages/06-python/12-concurrency-and-the-gil|concurrency and the GIL]] and [[backend/01-foundations/04-runtime-and-concurrency-models/index|runtime models]].
+→ [[languages/06-python/12-concurrency-and-the-gil|concurrency and the GIL]] and [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|runtime models]].
 
 ## Pydantic
 <!-- bite: 59c325a4-2dd6-4e93-92cd-92855bfcbd36 -->

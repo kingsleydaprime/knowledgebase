@@ -38,7 +38,7 @@ const results = await Promise.allSettled(
 );
 ```
 
-**Revise:** [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime and concurrency models]].
+**Revise:** [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|Runtime and concurrency models]].
 
 </details>
 
@@ -62,7 +62,7 @@ Explain Node's event loop. Why does it matter for latency?
 
 **Detail worth adding:** File system work, `dns.lookup` and some crypto (including `pbkdf2`) run on libuv's thread pool, which has only **4** threads by default (`UV_THREADPOOL_SIZE` changes it). Network I/O doesn't use that pool. So heavy hashing can queue on 4 threads while the event loop itself sits idle.
 
-**Revise:** [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime and concurrency models]], [[networking/09-sockets-and-the-network-api|Sockets and the network API]].
+**Revise:** [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|Runtime and concurrency models]], [[networking/09-sockets-and-the-network-api|Sockets and the network API]].
 
 </details>
 

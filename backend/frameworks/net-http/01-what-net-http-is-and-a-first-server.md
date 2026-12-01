@@ -12,7 +12,7 @@ id: ad8352f8-41e8-4c57-ba33-72df1d4d30fc
 You should be able to:
 
 1. Install Go and run a small program with `go run main.go`. If you can't yet, do [[languages/02-go/01-why-go-and-the-toolchain|Why Go, and the Toolchain]] first.
-2. Explain what a request and a response are, in a sentence. If you can't yet, read [[backend/01-foundations/01-what-a-backend-is|What a Backend Is]] first.
+2. Explain what a request and a response are, in a sentence. If you can't yet, read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]] first.
 
 After this lesson you will be able to:
 
@@ -375,7 +375,7 @@ Right now our menu is written straight into the code, and there's only one way t
 <!-- bite: 66793129-4407-4b0e-89cc-272bb14e41be -->
 
 - [[backend/frameworks/net-http/02-routing|Next: Routing]]
-- [[backend/01-foundations/02-http-servers|HTTP Servers]] — what's underneath every framework
+- [[backend/01-foundations/02-http-servers/index|HTTP Servers]] — what's underneath every framework
 - [[languages/02-go/06-goroutines-and-channels|Goroutines and Channels]] — the workers that serve each request
 - [[backend/frameworks/express/01-what-express-is-and-a-first-app|The same lesson in Express]] — compare how much Go gives you built in
 

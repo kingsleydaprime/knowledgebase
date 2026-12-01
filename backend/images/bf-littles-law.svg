@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 232" width="720" height="232" role="img">
+<title>Threads busy at 150 requests a second, by Little's law</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="220.0" y="48.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">normal: 100 ms</text>
+<rect x="230.0" y="34.0" width="19.7" height="24.0" fill="#3b82f6" stroke="#1f2933" stroke-width="0.5" fill-opacity="0.85"/>
+<text x="255.7" y="51.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">15 threads</text>
+<text x="220.0" y="92.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">database slow: 2 s</text>
+<rect x="230.0" y="78.0" width="393.8" height="24.0" fill="#dc2626" stroke="#1f2933" stroke-width="0.5" fill-opacity="0.85"/>
+<text x="615.8" y="95.0" font-size="11.5" fill="#ffffff" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">300 threads</text>
+<text x="220.0" y="136.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">with a 500 ms timeout</text>
+<rect x="230.0" y="122.0" width="98.4" height="24.0" fill="#3b82f6" stroke="#1f2933" stroke-width="0.5" fill-opacity="0.85"/>
+<text x="334.4" y="139.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">75 threads</text>
+<line x1="492.5" y1="22.0" x2="492.5" y2="172.0" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,4"/>
+<text x="492.5" y="188.0" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">pool of 200</text>
+<text x="360.0" y="212.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">each request in progress holds a thread: busy threads = arrival rate × time each</text>
+</svg>

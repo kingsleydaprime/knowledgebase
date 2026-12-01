@@ -40,7 +40,7 @@ setInterval(() => {
 }, 10_000).unref();
 ```
 
-**Revise:** [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime and concurrency models]], [[backend/15-testing-and-hardening/03-load-and-performance-testing/index|Load and performance testing]].
+**Revise:** [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|Runtime and concurrency models]], [[backend/15-testing-and-hardening/03-load-and-performance-testing/index|Load and performance testing]].
 
 </details>
 

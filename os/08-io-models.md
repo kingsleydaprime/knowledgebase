@@ -265,7 +265,7 @@ Try each one before you open the answer.
 - [[os/07-filesystems-and-storage|Filesystems and Storage]] — the page cache and `fsync`
 - [[networking/09-sockets-and-the-network-api|Sockets and the Network API]] — the same material, network-side
 - [[backend/frameworks/c-sockets/01-the-accept-loop-and-event-loops|Building an Event Loop]] — writing one
-- [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime & Concurrency Models]] — how frameworks expose this
+- [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|Runtime & Concurrency Models]] — how frameworks expose this
 - [[os/index|OS course map]]
 
 ## About this lesson

@@ -31,7 +31,7 @@ The lessons that are true of a whole language, not one framework, live with the 
 
 ## Read this first
 
-Before any framework: [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime & Concurrency Models]].
+Before any framework: [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|Runtime & Concurrency Models]].
 
 Frameworks look like twenty different things to learn. They're mostly **three concurrency models wearing different vocabularies**, and the model determines far more than the syntax does — how you scale it, how you tune it, what breaks under load, and why the API is shaped the way it is.
 
@@ -93,5 +93,5 @@ FastAPI for a new JSON API, especially I/O-heavy or ML-serving. Django for a ful
 **The concept table above translates vocabulary; that page translates code.**
 
 ## Related
-- [[backend/index|Backend course]] · [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime & Concurrency Models]]
+- [[backend/index|Backend course]] · [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|Runtime & Concurrency Models]]
 - [[backend/interview/index|Backend interview prep]] — built from a real Node interview

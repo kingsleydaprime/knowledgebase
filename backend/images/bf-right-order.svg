@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 130" width="720" height="130" role="img">
+<title>The right order for Mama Put's middleware</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b82f6"/></marker><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<rect x="14.0" y="30.0" width="92.0" height="40.0" rx="7" fill="#dbeafe" stroke="#1f2933" stroke-width="1.3"/>
+<text x="60.0" y="54.5" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">requestId</text>
+<rect x="114.0" y="30.0" width="92.0" height="40.0" rx="7" fill="#dbeafe" stroke="#1f2933" stroke-width="1.3"/>
+<text x="160.0" y="54.5" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">metrics</text>
+<line x1="106.0" y1="50.0" x2="113.0" y2="50.0" stroke="#1f2933" stroke-width="1.6" marker-end="url(#m0)"/>
+<rect x="214.0" y="30.0" width="92.0" height="40.0" rx="7" fill="#dbeafe" stroke="#1f2933" stroke-width="1.3"/>
+<text x="260.0" y="54.5" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">errors</text>
+<line x1="206.0" y1="50.0" x2="213.0" y2="50.0" stroke="#1f2933" stroke-width="1.6" marker-end="url(#m0)"/>
+<rect x="314.0" y="30.0" width="92.0" height="40.0" rx="7" fill="#dbeafe" stroke="#1f2933" stroke-width="1.3"/>
+<text x="360.0" y="54.5" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">cors</text>
+<line x1="306.0" y1="50.0" x2="313.0" y2="50.0" stroke="#1f2933" stroke-width="1.6" marker-end="url(#m0)"/>
+<rect x="414.0" y="30.0" width="92.0" height="40.0" rx="7" fill="#dbeafe" stroke="#1f2933" stroke-width="1.3"/>
+<text x="460.0" y="54.5" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">rateLimit</text>
+<line x1="406.0" y1="50.0" x2="413.0" y2="50.0" stroke="#1f2933" stroke-width="1.6" marker-end="url(#m0)"/>
+<rect x="514.0" y="30.0" width="92.0" height="40.0" rx="7" fill="#dbeafe" stroke="#1f2933" stroke-width="1.3"/>
+<text x="560.0" y="54.5" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">authenticate</text>
+<line x1="506.0" y1="50.0" x2="513.0" y2="50.0" stroke="#1f2933" stroke-width="1.6" marker-end="url(#m0)"/>
+<rect x="614.0" y="30.0" width="92.0" height="40.0" rx="7" fill="#d1fae5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="660.0" y="54.5" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">router</text>
+<line x1="606.0" y1="50.0" x2="613.0" y2="50.0" stroke="#1f2933" stroke-width="1.6" marker-end="url(#m0)"/>
+<text x="360.0" y="98.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">id before anything can fail · metrics see the final status · cheap limit before costly auth</text>
+<text x="360.0" y="116.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">CORS answers preflights before auth asks for a token</text>
+</svg>

@@ -1,0 +1,7 @@
+{
+  "lesson": "backend/01-foundations/04-the-request-lifecycle-2/index.md",
+  "run": [
+    ["node", "--test"]
+  ],
+  "embedded": ["boundary.ts"]
+}

@@ -16,7 +16,7 @@
 - **Django's fat-model convention ties business logic to the database.** Productive when small, painful when large.
 - **If you need a CRUD admin, the decision is already made.** Nothing in any ecosystem comes close.
 
-**Read this first:** [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime & Concurrency Models]], then [[languages/06-python/12-concurrency-and-the-gil|the GIL note]]. The split between WSGI (blocking) and ASGI (async) decides how a Python framework scales, how you deploy it, and which libraries you can use.
+**Read this first:** [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|Runtime & Concurrency Models]], then [[languages/06-python/12-concurrency-and-the-gil|the GIL note]]. The split between WSGI (blocking) and ASGI (async) decides how a Python framework scales, how you deploy it, and which libraries you can use.
 
 ## Lesson plan
 

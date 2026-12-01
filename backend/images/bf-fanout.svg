@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 188" width="720" height="188" role="img">
+<title>1,000 calls to one downstream service, 20 ms each</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="220.0" y="48.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Promise.all</text>
+<rect x="230.0" y="34.0" width="381.8" height="24.0" fill="#dc2626" stroke="#1f2933" stroke-width="0.5" fill-opacity="0.85"/>
+<text x="603.8" y="51.0" font-size="11.5" fill="#ffffff" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">1,000 in flight at once</text>
+<text x="220.0" y="92.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">mapLimit(…, 10)</text>
+<rect x="230.0" y="78.0" width="3.8" height="24.0" fill="#059669" stroke="#1f2933" stroke-width="0.5" fill-opacity="0.85"/>
+<text x="239.8" y="95.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">10 in flight; 100 take 200 ms</text>
+<text x="360.0" y="168.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a limit is slower on purpose: it is the difference between a batch job and a flood</text>
+</svg>

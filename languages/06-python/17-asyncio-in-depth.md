@@ -195,7 +195,7 @@ logging.basicConfig(level=logging.DEBUG)
 - [[languages/06-python/12-concurrency-and-the-gil|concurrency and the GIL]] — the prerequisite
 - [[backend/frameworks/fastapi/01-fastapi|FastAPI]] — asyncio in production
 - [[os/08-io-models|I/O models]] — epoll, and what the loop sits on
-- [[backend/01-foundations/04-runtime-and-concurrency-models/index|runtime models]] — the cross-language comparison
+- [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|runtime models]] — the cross-language comparison
 
 ## About this lesson
 <!-- bite: ba197921-8cb9-4da1-af8b-80cc05440832 -->

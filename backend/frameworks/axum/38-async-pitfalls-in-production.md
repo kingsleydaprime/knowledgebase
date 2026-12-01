@@ -350,7 +350,7 @@ The code is ready for production's long hours: nothing blocks the threads, nothi
 - [[backend/frameworks/axum/39-config-secrets-and-health|Next: Config, Secrets and Health]]
 - [[backend/frameworks/axum/05-state-and-dependency-injection|State and Dependency Injection]] — the locking decisions
 - [[languages/03-rust/14-async-and-tokio|Rust: Async and Tokio]] — the model underneath
-- [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime and Concurrency Models]]
+- [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|Runtime and Concurrency Models]]
 
 ## About this lesson
 <!-- bite: a6ec31b6-3927-4047-9371-39aa0238ee50 -->

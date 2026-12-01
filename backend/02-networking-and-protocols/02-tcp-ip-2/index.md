@@ -270,7 +270,7 @@ You now have a server that reads a byte stream properly. HTTP is exactly this pr
 
 - [[networking/07-tcp-reliability-and-flow-control|Networking: TCP Reliability and Flow Control]]: how TCP resends and paces bytes.
 - [[networking/06-tcp-connection-lifecycle|Networking: TCP Connection Lifecycle]]: TIME_WAIT and closing in depth.
-- [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime and Concurrency Models]]: how one Node process holds thousands of these connections.
+- [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|Runtime and Concurrency Models]]: how one Node process holds thousands of these connections.
 
 ## About this lesson
 <!-- bite: e520e586-103d-42ab-aa95-f4a5d641497c -->

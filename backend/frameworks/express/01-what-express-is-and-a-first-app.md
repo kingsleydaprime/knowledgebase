@@ -12,7 +12,7 @@ id: f16430dc-8803-4126-8b8a-a3b7ba1689ab
 You should be able to:
 
 1. Write and run a small JavaScript or TypeScript file with Node.js (`node hello.ts`).
-2. Explain what a request and a response are, in a sentence. If you can't yet, read [[backend/01-foundations/01-what-a-backend-is|What a Backend Is]] first.
+2. Explain what a request and a response are, in a sentence. If you can't yet, read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]] first.
 
 After this lesson you will be able to:
 
@@ -323,7 +323,7 @@ Right now our menu is written straight into the route, and there's only one way 
 ## Related
 <!-- bite: a59e3d6b-5b41-48dc-b148-a26c21a947d6 -->
 - [[backend/frameworks/express/02-routing|Next: Routing]]
-- [[backend/01-foundations/02-http-servers|HTTP Servers]] — what's underneath every framework
+- [[backend/01-foundations/02-http-servers/index|HTTP Servers]] — what's underneath every framework
 - [[backend/frameworks/node/index|Node.js]] — the runtime Express sits on
 
 ## About this lesson

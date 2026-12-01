@@ -1,0 +1,49 @@
+<svg role="img" width="1000pt" height="135pt"
+ viewBox="0.00 0.00 1000.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>Parse, don't validate: one typed value out, or every problem at once</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 981.65,-117.08 981.65,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M237.6,-57.08C237.6,-57.08 12,-57.08 12,-57.08 6,-57.08 0,-51.08 0,-45.08 0,-45.08 0,-32 0,-32 0,-26 6,-20 12,-20 12,-20 237.6,-20 237.6,-20 243.6,-20 249.6,-26 249.6,-32 249.6,-32 249.6,-45.08 249.6,-45.08 249.6,-51.08 243.6,-57.08 237.6,-57.08"/>
+<text xml:space="preserve" text-anchor="middle" x="124.8" y="-39.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">untrusted JSON</text>
+<text xml:space="preserve" text-anchor="middle" x="124.8" y="-26.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">{dish: &quot;jollof&quot;, plates: &quot;2&quot;, status: &quot;paid&quot;}</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M399.45,-56.54C399.45,-56.54 294.6,-56.54 294.6,-56.54 288.6,-56.54 282.6,-50.54 282.6,-44.54 282.6,-44.54 282.6,-32.54 282.6,-32.54 282.6,-26.54 288.6,-20.54 294.6,-20.54 294.6,-20.54 399.45,-20.54 399.45,-20.54 405.45,-20.54 411.45,-26.54 411.45,-32.54 411.45,-32.54 411.45,-44.54 411.45,-44.54 411.45,-50.54 405.45,-56.54 399.45,-56.54"/>
+<text xml:space="preserve" text-anchor="middle" x="347.02" y="-32.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">parseCreateOrder</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M250.07,-38.54C257.82,-38.54 265.48,-38.54 272.88,-38.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="272.6,-41.34 280.6,-38.54 272.6,-35.74 272.6,-41.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M698.67,-99.08C698.67,-99.08 542.07,-99.08 542.07,-99.08 536.07,-99.08 530.07,-93.08 530.07,-87.08 530.07,-87.08 530.07,-74 530.07,-74 530.07,-68 536.07,-62 542.07,-62 542.07,-62 698.67,-62 698.67,-62 704.67,-62 710.67,-68 710.67,-74 710.67,-74 710.67,-87.08 710.67,-87.08 710.67,-93.08 704.67,-99.08 698.67,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="620.37" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">CreateOrder</text>
+<text xml:space="preserve" text-anchor="middle" x="620.37" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">{dish: string, plates: Plates}</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M411.99,-48.44C444.34,-53.45 484.33,-59.64 520.54,-65.24"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="519.83,-67.96 528.16,-66.42 520.68,-62.43 519.83,-67.96"/>
+<text xml:space="preserve" text-anchor="middle" x="464.2" y="-62.85" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">all good</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M711.8,-37.08C711.8,-37.08 528.95,-37.08 528.95,-37.08 522.95,-37.08 516.95,-31.08 516.95,-25.08 516.95,-25.08 516.95,-12 516.95,-12 516.95,-6 522.95,0 528.95,0 528.95,0 711.8,0 711.8,0 717.8,0 723.8,-6 723.8,-12 723.8,-12 723.8,-25.08 723.8,-25.08 723.8,-31.08 717.8,-37.08 711.8,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="620.37" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">422: unknown field: status;</text>
+<text xml:space="preserve" text-anchor="middle" x="620.37" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">plates must be a whole number</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M411.69,-28.98C417.01,-28.34 422.32,-27.77 427.45,-27.29 453.3,-24.88 481.16,-23.12 507.44,-21.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="507.29,-24.66 515.15,-21.49 507.02,-19.06 507.29,-24.66"/>
+<text xml:space="preserve" text-anchor="middle" x="464.2" y="-28.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">anything wrong</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M951.65,-99.08C951.65,-99.08 768.8,-99.08 768.8,-99.08 762.8,-99.08 756.8,-93.08 756.8,-87.08 756.8,-87.08 756.8,-74 756.8,-74 756.8,-68 762.8,-62 768.8,-62 768.8,-62 951.65,-62 951.65,-62 957.65,-62 963.65,-68 963.65,-74 963.65,-74 963.65,-87.08 963.65,-87.08 963.65,-93.08 957.65,-99.08 951.65,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="860.22" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">placeOrder(input: CreateOrder)</text>
+<text xml:space="preserve" text-anchor="middle" x="860.22" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">trusts its input</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M711.3,-80.54C723.04,-80.54 735.18,-80.54 747.23,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="746.9,-83.34 754.9,-80.54 746.9,-77.74 746.9,-83.34"/>
+</g>
+</g>
+</svg>

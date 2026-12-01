@@ -1,0 +1,7 @@
+{
+  "lesson": "backend/01-foundations/07-runtime-and-concurrency-models-2/index.md",
+  "run": [
+    ["node", "--test"]
+  ],
+  "embedded": ["loop.ts"]
+}

@@ -48,6 +48,15 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 
 | Lesson | Command, from the vault root | Needs |
 |---|---|---|
+| [[backend/01-foundations/01-what-a-backend-is/index\|What a Backend Is]] | `python3 labs/run.py what-a-backend-is/typescript` | nothing |
+| [[backend/01-foundations/02-http-servers/index\|HTTP Servers]] | `python3 labs/run.py http-servers/typescript` | nothing |
+| [[backend/01-foundations/03-the-request-lifecycle-1/index\|The Request Lifecycle 1]] | `python3 labs/run.py the-request-lifecycle-1/typescript` | nothing |
+| [[backend/01-foundations/04-the-request-lifecycle-2/index\|The Request Lifecycle 2]] | `python3 labs/run.py the-request-lifecycle-2/typescript` | nothing |
+| [[backend/01-foundations/05-the-request-lifecycle-3/index\|The Request Lifecycle 3]] | `python3 labs/run.py the-request-lifecycle-3/typescript` | nothing |
+| [[backend/01-foundations/06-runtime-and-concurrency-models-1/index\|Runtime and Concurrency Models 1]] | `python3 labs/run.py runtime-and-concurrency-models-1/typescript` | nothing |
+| [[backend/01-foundations/07-runtime-and-concurrency-models-2/index\|Runtime and Concurrency Models 2]] | `python3 labs/run.py runtime-and-concurrency-models-2/typescript` | nothing; timing tests with wide margins, starts a child process |
+| [[backend/01-foundations/08-runtime-and-concurrency-models-3/index\|Runtime and Concurrency Models 3]] | `python3 labs/run.py runtime-and-concurrency-models-3/typescript` | nothing; timing tests, starts child processes |
+| [[backend/01-foundations/09-runtime-and-concurrency-models-4/index\|Runtime and Concurrency Models 4]] | `python3 labs/run.py runtime-and-concurrency-models-4/typescript` | nothing; timing tests with wide margins |
 | [[backend/08-cross-cutting/01-validation-and-dtos-1/index\|Validation and DTOs 1]] | `python3 labs/run.py validation-and-dtos-1/typescript` | nothing |
 | [[backend/08-cross-cutting/02-validation-and-dtos-2/index\|Validation and DTOs 2]] | `python3 labs/run.py validation-and-dtos-2/typescript` | nothing |
 | [[backend/08-cross-cutting/03-configuration-and-secrets/index\|Configuration and Secrets]] | `python3 labs/run.py configuration-and-secrets/typescript` | nothing |
@@ -167,8 +176,6 @@ Each lesson that has labs is a folder: `index.md` is the lesson, `in-other-langu
 | `dns-in-depth` | [[networking/10-dns-in-depth/index\|DNS in depth]] · [[networking/10-dns-in-depth/in-other-languages\|in other languages]] | typescript, python, go, java, rust, csharp |
 | `http-evolution` | [[networking/11-http-evolution/index\|HTTP and its evolution]] · [[networking/11-http-evolution/in-other-languages\|in other languages]] | typescript, python, go, java, rust, csharp |
 | `tls-and-transport-security` | [[networking/12-tls-and-transport-security/index\|TLS and transport security]] · [[networking/12-tls-and-transport-security/in-other-languages\|in other languages]] | typescript, python, go, java, rust, csharp (each needs `openssl` 3.4+ on `PATH`; the shared certificates come from the lesson's `labs/shared/make-certs.sh`) |
-| `the-request-lifecycle` | [[backend/01-foundations/03-the-request-lifecycle/index\|the request lifecycle]] | typescript |
-| `runtime-and-concurrency-models` | [[backend/01-foundations/04-runtime-and-concurrency-models/index\|runtime and concurrency models]] | typescript (timing tests with wide margins; starts child processes) |
 | `local-and-open-models` | [[ai-engineering/16-local-and-open-models/index\|local and open models]] | python |
 | `transactional-outbox` | [[architecture/03-architectural-patterns/05-transactional-outbox/index\|transactional outbox]] · [[architecture/03-architectural-patterns/05-transactional-outbox/in-other-languages\|in other languages]] | javascript, python, go, java, rust, csharp (each on a real SQLite database) |
 | `layers-controllers-services-repositories` | [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index\|layers controllers services repositories]] · [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/in-other-languages\|in other languages]] | typescript, python, go, java, rust, c, cpp, csharp |

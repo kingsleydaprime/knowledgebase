@@ -1,0 +1,7 @@
+{
+  "lesson": "backend/01-foundations/02-http-servers/index.md",
+  "run": [
+    ["node", "--test"]
+  ],
+  "embedded": ["http.ts"]
+}

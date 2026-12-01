@@ -9,7 +9,7 @@ id: ada290ee-daac-4c93-8a14-5dac77b253af
 ## Before you start
 <!-- bite: 62f4cdbb-cb8f-4146-9867-7ba2a4096435 -->
 
-You should know what a backend is and what a request is ([[backend/01-foundations/01-what-a-backend-is|What a Backend Is]]). You need Node.js 23.6 or later and a terminal. `nc` (netcat) helps too: it's already on macOS and most Linux systems, and on Windows you can use WSL.
+You should know what a backend is and what a request is ([[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]]). You need Node.js 23.6 or later and a terminal. `nc` (netcat) helps too: it's already on macOS and most Linux systems, and on Windows you can use WSL.
 
 After this lesson you will be able to:
 

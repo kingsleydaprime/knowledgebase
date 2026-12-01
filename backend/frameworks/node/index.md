@@ -4,7 +4,7 @@
 
 **Node.js is the program that runs JavaScript outside the browser, and it can be a web server on its own, with no framework.** It comes with a built-in `http` module, so you can take a request and send a response with nothing else installed. Express and NestJS are both built on top of it, so what you learn here is true in both of them.
 
-**Concurrency model: [[backend/01-foundations/04-runtime-and-concurrency-models/index|event loop]].** One thread runs your JavaScript. Waiting on the network or disk is handed to libuv, and the results come back as callbacks. Almost everything particular to backend JavaScript follows from that one fact: async APIs everywhere, "never block the event loop", `cluster` for more cores, and `worker_threads` for heavy CPU work.
+**Concurrency model: [[backend/01-foundations/07-runtime-and-concurrency-models-2/index|event loop]].** One thread runs your JavaScript. Waiting on the network or disk is handed to libuv, and the results come back as callbacks. Almost everything particular to backend JavaScript follows from that one fact: async APIs everywhere, "never block the event loop", `cluster` for more cores, and `worker_threads` for heavy CPU work.
 
 ## Lessons so far
 

@@ -1,0 +1,54 @@
+<svg role="img" width="662pt" height="194pt"
+ viewBox="0.00 0.00 662.00 194.00" xmlns="http://www.w3.org/2000/svg">
+<title>The Mama Put app and its backend</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 176)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-176 643.55,-176 643.55,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M110.85,-97.54C110.85,-97.54 12,-97.54 12,-97.54 6,-97.54 0,-91.54 0,-85.54 0,-85.54 0,-72.46 0,-72.46 0,-66.46 6,-60.46 12,-60.46 12,-60.46 110.85,-60.46 110.85,-60.46 116.85,-60.46 122.85,-66.46 122.85,-72.46 122.85,-72.46 122.85,-85.54 122.85,-85.54 122.85,-91.54 116.85,-97.54 110.85,-97.54"/>
+<text xml:space="preserve" text-anchor="middle" x="61.42" y="-80.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Mama Put app</text>
+<text xml:space="preserve" text-anchor="middle" x="61.42" y="-66.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(the dining room)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M456.95,-117.79C456.95,-117.79 208.1,-117.79 208.1,-117.79 202.1,-117.79 196.1,-111.79 196.1,-105.79 196.1,-105.79 196.1,-52.21 196.1,-52.21 196.1,-46.21 202.1,-40.21 208.1,-40.21 208.1,-40.21 456.95,-40.21 456.95,-40.21 462.95,-40.21 468.95,-46.21 468.95,-52.21 468.95,-52.21 468.95,-105.79 468.95,-105.79 468.95,-111.79 462.95,-117.79 456.95,-117.79"/>
+<text xml:space="preserve" text-anchor="middle" x="332.52" y="-100.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">backend (the kitchen)</text>
+<text xml:space="preserve" text-anchor="middle" x="332.52" y="-86.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. remember: orders, menu, payments</text>
+<text xml:space="preserve" text-anchor="middle" x="332.52" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. enforce rules: no plates &lt; 1</text>
+<text xml:space="preserve" text-anchor="middle" x="332.52" y="-59.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. decide who may: Ada&#39;s orders are Ada&#39;s</text>
+<text xml:space="preserve" text-anchor="middle" x="332.52" y="-46.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4. talk to others: pay, email, SMS</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M123.49,-79C142.35,-79 163.99,-79 186.02,-79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="185.97,-81.8 193.97,-79 185.97,-76.2 185.97,-81.8"/>
+<text xml:space="preserve" text-anchor="middle" x="159.47" y="-79.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">requests</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M195.66,-60.01C176.57,-59.33 157.21,-59.7 138.85,-61.75 136.6,-62 134.32,-62.29 132.03,-62.62"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="132.08,-59.77 124.62,-63.79 132.96,-65.3 132.08,-59.77"/>
+<text xml:space="preserve" text-anchor="middle" x="159.47" y="-62.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">answers</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M589.92,-158C589.92,-158 537.58,-158 537.58,-158 531.58,-158 525.58,-152 525.58,-146 525.58,-146 525.58,-134 525.58,-134 525.58,-128 531.58,-122 537.58,-122 537.58,-122 589.92,-122 589.92,-122 595.92,-122 601.92,-128 601.92,-134 601.92,-134 601.92,-146 601.92,-146 601.92,-152 595.92,-158 589.92,-158"/>
+<text xml:space="preserve" text-anchor="middle" x="563.75" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">database</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M469.52,-115.19C486.28,-119.65 502.41,-123.94 516.41,-127.67"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="515.37,-130.29 523.82,-129.64 516.81,-124.88 515.37,-130.29"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M613.55,-97C613.55,-97 513.95,-97 513.95,-97 507.95,-97 501.95,-91 501.95,-85 501.95,-85 501.95,-73 501.95,-73 501.95,-67 507.95,-61 513.95,-61 513.95,-61 613.55,-61 613.55,-61 619.55,-61 625.55,-67 625.55,-73 625.55,-73 625.55,-85 625.55,-85 625.55,-91 619.55,-97 613.55,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="563.75" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payment provider</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M469.52,-79C477.31,-79 484.97,-79 492.34,-79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="492,-81.8 500,-79 492,-76.2 492,-81.8"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M598.17,-36C598.17,-36 529.33,-36 529.33,-36 523.33,-36 517.33,-30 517.33,-24 517.33,-24 517.33,-12 517.33,-12 517.33,-6 523.33,0 529.33,0 529.33,0 598.17,0 598.17,0 604.17,0 610.17,-6 610.17,-12 610.17,-12 610.17,-24 610.17,-24 610.17,-30 604.17,-36 598.17,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="563.75" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">email / SMS</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M469.52,-42.81C483.04,-39.21 496.15,-35.72 508.05,-32.56"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="508.44,-35.35 515.45,-30.59 507,-29.94 508.44,-35.35"/>
+</g>
+</g>
+</svg>

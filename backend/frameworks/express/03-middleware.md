@@ -292,7 +292,7 @@ But our `server.ts` is getting crowded. Types, the dishes array, the logger, `lo
 <!-- bite: 5221a85b-3bef-48df-a14b-bbfff0e3d9c1 -->
 
 - [[backend/frameworks/express/04-structuring-an-express-app|Next: Structuring an Express App]]
-- [[backend/01-foundations/03-the-request-lifecycle/index|The Request Lifecycle]] — the same pipeline, in every framework
+- [[backend/01-foundations/03-the-request-lifecycle-1/index|The Request Lifecycle]] — the same pipeline, in every framework
 - [[backend/frameworks/node/02-error-handling|Error Handling in Node.js]] — what happens below Express when things fail
 
 ## About this lesson

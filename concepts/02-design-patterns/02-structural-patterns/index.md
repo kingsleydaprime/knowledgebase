@@ -102,7 +102,7 @@ order = new MilkDecorator(order);   // stack another decorator the same way for 
 console.log(order.description(), order.cost());   // "Coffee + Milk" 2.5
 ```
 
-This is the same underlying idea as Python's `@decorator` syntax or a middleware chain (see [[backend/01-foundations/02-http-servers|HTTP servers]]) — wrapping a thing with additional behavior, transparently, without the wrapped thing needing to know it's been wrapped.
+This is the same underlying idea as Python's `@decorator` syntax or a middleware chain (see [[backend/01-foundations/02-http-servers/index|HTTP servers]]) — wrapping a thing with additional behavior, transparently, without the wrapped thing needing to know it's been wrapped.
 
 ## 5. Proxy — controlling access to an object
 <!-- bite: e1a0f323-352c-461d-a564-3ecc7706e9a5 -->

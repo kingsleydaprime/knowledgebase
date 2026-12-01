@@ -121,7 +121,7 @@ For now: assume the GIL, treat free-threading as something to track rather than 
 <!-- bite: ca47b401-eab1-4d60-9937-a3654193d109 -->
 - [[os/02-processes-and-threads|processes and threads]] — what's underneath
 - [[os/06-concurrency-primitives|concurrency primitives]] — locks, and why they're hard
-- [[backend/01-foundations/04-runtime-and-concurrency-models/index|runtime and concurrency models]] — the cross-language comparison
+- [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|runtime and concurrency models]] — the cross-language comparison
 - [[languages/02-go/06-goroutines-and-channels|goroutines]] — the model Python doesn't have
 
 ## About this lesson

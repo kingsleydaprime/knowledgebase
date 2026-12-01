@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 182" width="720" height="182" role="img">
+<title>A 0 ms timer, then a million steps that each await</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="185.0" y="30.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">await null every step</text>
+<rect x="30.0" y="44.0" width="310.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="40.0" y="61.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">each step resumes as a microtask</text>
+<rect x="30.0" y="78.0" width="310.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="40.0" y="95.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the queue never empties</text>
+<rect x="30.0" y="112.0" width="310.0" height="26.0" fill="#fee2e2" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="40.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">timer fires after 1,000,000 steps</text>
+<text x="535.0" y="30.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">setImmediate every 1,000</text>
+<rect x="380.0" y="44.0" width="310.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="390.0" y="61.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the loop goes round its phases</text>
+<rect x="380.0" y="78.0" width="310.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="390.0" y="95.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the timer gets its turn</text>
+<rect x="380.0" y="112.0" width="310.0" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="390.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">timer fires within the first 100,000</text>
+</svg>

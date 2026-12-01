@@ -13,7 +13,7 @@ You should be able to:
 
 1. Install Rust and run a small program with `cargo run`. If you can't yet, do [[languages/03-rust/01-why-rust-and-the-toolchain|Why Rust, and the Toolchain]] first.
 2. Read `async fn` and `.await`, and say what an async runtime is for. If you can't yet, read [[languages/03-rust/14-async-and-tokio|Async and Tokio]] first. You don't need all of it; the first half is enough for now.
-3. Explain what a request and a response are, in a sentence. If you can't yet, read [[backend/01-foundations/01-what-a-backend-is|What a Backend Is]] first.
+3. Explain what a request and a response are, in a sentence. If you can't yet, read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]] first.
 
 After this lesson you will be able to:
 
@@ -362,7 +362,7 @@ The menu is written by hand as a string, which isn't a menu at all. Next lesson:
 - [[backend/frameworks/axum/02-routing-and-extractors|Next: Routing and Extractors]]
 - [[backend/frameworks/net-http/01-what-net-http-is-and-a-first-server|The same lesson in net/http]] — Go's built-in server, and its own "never ship this" line
 - [[languages/03-rust/14-async-and-tokio|Async and Tokio]] — what `async`, `.await` and the runtime really are
-- [[backend/01-foundations/04-runtime-and-concurrency-models/index|Runtime and Concurrency Models]] — how Tokio's model compares with goroutines and Node's event loop
+- [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|Runtime and Concurrency Models]] — how Tokio's model compares with goroutines and Node's event loop
 
 ## About this lesson
 <!-- bite: f7caacef-d2e0-40a5-9c8b-bfc16417c2bb -->
