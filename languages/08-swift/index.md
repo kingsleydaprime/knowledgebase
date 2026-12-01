@@ -12,7 +12,7 @@
 
 ## Why this exists
 
-The vault had [[game-development/engines/unity|C# for Unity]] and no Swift — so it covered Apple's ecosystem nowhere, despite iOS being half of [[mobile/index|mobile]]. This closes that.
+The vault had [[game-development/engines/unity/index|C# for Unity]] and no Swift — so it covered Apple's ecosystem nowhere, despite iOS being half of [[mobile/index|mobile]]. This closes that.
 
 **The honest scope note:** Swift is a genuinely well-designed language locked to one vendor's platforms. **Learn it to ship on Apple platforms** — as a general-purpose skill it doesn't compete with Go or Python outside that world.
 

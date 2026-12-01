@@ -38,9 +38,8 @@ Read 01 and 02 first. **New to making games?** Read 08 (Getting Started) straigh
 
 The course teaches the ideas; these pages show how each engine names and does them. Start with the [[game-development/engines/index|engines overview]].
 
-- [[game-development/engines/godot|Godot]]: free and open source, small enough to understand. The recommendation for learning.
-- [[game-development/engines/unity|Unity]]: uses C#, and has the most job openings.
-- [[game-development/engines/unreal|Unreal]]: uses C++ and visual scripting, with top-quality graphics included.
+Godot, Unity and Unreal are each becoming a subject of their own that builds the same small platformer (lessons coming soon): [[game-development/engines/godot/index|Godot]] is free and open source, small enough to understand, and the recommendation for learning; [[game-development/engines/unity/index|Unity]] uses C# and has the most job openings; [[game-development/engines/unreal/index|Unreal]] uses C++ and visual scripting, with top-quality graphics included.
+
 - [[game-development/engines/from-scratch|From scratch]]: building your own engine, layer by layer, and an honest look at whether that's really what you want to do.
 
 ## Practice

@@ -1,6 +1,30 @@
 # Godot
 
+## What Godot is
+
+**Godot is a free, open-source game engine you program in GDScript, a language close to Python. This subject's lessons are coming soon.**
+
 > **[Beginner → Intermediate]** · MIT-licensed, small enough to understand, and the engine this vault recommends starting in.
+
+## This subject is coming soon
+
+**More is coming.** This subject will teach the whole [[game-development/index|game development course]] the Godot way, in GDScript. The lessons aren't written yet; what's below is the plan, and the overview after it is what you can read today.
+
+**The project:** one game, built step by step from the first lesson to the last: **a small 2D platformer** with a player who runs and jumps, enemies, sound, menus and saving, shipped on itch.io at the end. Every engine subject builds the same game, so you can compare how each engine does the same job.
+
+### Lesson plan
+
+1. **01 — Installing Godot and your first scene**: the editor, a project, and something on screen.
+2. **02 — The game loop and input**: `_process` and `_physics_process`, reading the keyboard and a controller.
+3. **03 — Movement and feel**: running and jumping, then the small tricks (coyote time, jump buffering) that make a platformer feel good.
+4. **04 — Collisions and the level**: solid ground, walls, platforms and a level built from tiles.
+5. **05 — Enemies**: an enemy that patrols, notices you and chases you.
+6. **06 — Animation**: idle, run and jump animations that follow what the player does.
+7. **07 — Sound**: music and sound effects, and mixing them so nothing drowns the rest.
+8. **08 — Menus and the HUD**: a title screen, a pause menu, health and score on screen.
+9. **09 — Saving**: saving progress and loading it back.
+10. **10 — Shipping it**: building the game for desktop and the web and putting it on itch.io.
+
 
 ## Why it's the recommendation
 
@@ -70,7 +94,7 @@ func take_damage(amount: int) -> void:
 **Fewer jobs.** Growing, and still far behind Unity → [[game-development/01-what-game-development-actually-is|the industry, honestly]].
 
 ## Related
-- [[game-development/engines/index|engines/]] · [[game-development/engines/unity|Unity]]
+- [[game-development/engines/index|engines/]] · [[game-development/engines/unity/index|Unity]]
 - [[game-development/08-getting-started|getting started]] — the project ladder
 - [[languages/06-python/index|Python]] — the closest neighbour to GDScript
 

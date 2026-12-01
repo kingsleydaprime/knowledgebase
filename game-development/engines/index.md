@@ -1,16 +1,22 @@
+---
+subject_group: true
+---
+
 # game-development/engines/ — Ways of Building a Game
 
 **Same convention as [[backend/frameworks/index|backend/frameworks/]]:** the concepts live in the numbered course; this is *"how **this** engine does what the course already explained."* Read [[game-development/02-engines-and-the-game-loop|note 02]] first and these become short.
 
 **Not numbered** — there's no reading order. Pick the one you're using.
 
+**Godot, Unity and Unreal are becoming subjects of their own.** Each will teach the whole game development course the way that engine does it and build the same small 2D platformer, so the engines compare the way [[backend/frameworks/index|the backend frameworks]] do. More is coming: for now each one has its lesson plan and an overview.
+
 ## The map
 
 | Engine | Language | Rendering | Licence | Best at |
 |---|---|---|---|---|
-| **[[game-development/engines/godot\|Godot]]** | **GDScript**, C# | Forward+/Mobile/Compat | **MIT — genuinely free** | 2D, small teams, **learning** |
-| **[[game-development/engines/unity\|Unity]]** | **C#** | URP / HDRP / Built-in | Per-seat / revenue tiers | Indie, mobile, VR, **the job market** |
-| **[[game-development/engines/unreal\|Unreal]]** | **C++** + Blueprints | Deferred, Lumen/Nanite | 5% royalty over a threshold | **AAA visuals**, large teams |
+| **[[game-development/engines/godot/index\|Godot]]** | **GDScript**, C# | Forward+/Mobile/Compat | **MIT — genuinely free** | 2D, small teams, **learning** |
+| **[[game-development/engines/unity/index\|Unity]]** | **C#** | URP / HDRP / Built-in | Per-seat / revenue tiers | Indie, mobile, VR, **the job market** |
+| **[[game-development/engines/unreal/index\|Unreal]]** | **C++** + Blueprints | Deferred, Lumen/Nanite | 5% royalty over a threshold | **AAA visuals**, large teams |
 | **[[game-development/engines/from-scratch\|From scratch]]** | C, C++, Rust, Zig | Yours | — | **Learning how engines work** |
 
 ## The one axis that decides it

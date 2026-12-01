@@ -79,7 +79,7 @@ downloader.Progress += (sender, e) => Console.WriteLine($"{e.Percent}%");
 - **Multicast**: a delegate holds an invocation list. **If one handler throws, later handlers never run**
 - **Events are a memory-leak source.** A subscription is a **strong reference from publisher to subscriber**. A long-lived publisher keeps short-lived subscribers alive forever. **Always unsubscribe** — this is the single most common managed memory leak in .NET and Unity → [[frontend/interview/02-javascript-and-typescript|the same leak in JS]]
 
-**The Unity note:** `OnEnable`/`OnDisable` exist largely for this — subscribe in one, unsubscribe in the other, or your pooled objects leak → [[game-development/engines/unity|Unity]].
+**The Unity note:** `OnEnable`/`OnDisable` exist largely for this — subscribe in one, unsubscribe in the other, or your pooled objects leak → [[game-development/engines/unity/index|Unity]].
 
 ## The observer pattern, three ways
 <!-- bite: 73a0fefb-ca6c-4a7e-b9a7-046b640bdca8 -->

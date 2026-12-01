@@ -4,7 +4,7 @@
 
 **C# is Microsoft's programming language, used for business apps, websites and Unity games.** It runs on .NET, which works on Windows, Mac and Linux.
 
-The language, and the .NET platform around it. **Not the frameworks** — ASP.NET Core belongs in [[backend/frameworks/index|backend/frameworks/]] and Unity in [[game-development/engines/unity|game-development/engines/]], per [[languages/index|the rule]].
+The language, and the .NET platform around it. **Not the frameworks** — ASP.NET Core belongs in [[backend/frameworks/index|backend/frameworks/]] and Unity in [[game-development/engines/unity/index|game-development/engines/]], per [[languages/index|the rule]].
 
 **~9,600 words across 13 notes.** Built August 2026. `[reference]`.
 
@@ -59,7 +59,7 @@ The language, and the .NET platform around it. **Not the frameworks** — ASP.NE
 
 |                                                                           |                                            |
 | ------------------------------------------------------------------------- | ------------------------------------------ |
-| [[game-development/engines/unity\|Unity]]                                 | **The reason many readers arrive here**    |
+| [[game-development/engines/unity/index\|Unity]]                                 | **The reason many readers arrive here**    |
 | [[languages/01-java/index\|Java]]                                         | The closest neighbour — compare constantly |
 | [[backend/index\|backend course]]                                         | The concepts ASP.NET Core implements       |
 | [[languages/06-python/index\|Python]] · [[languages/03-rust/index\|Rust]] | The async and pattern-matching comparisons |

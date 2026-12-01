@@ -72,7 +72,7 @@ dotnet format                   # format
 - Unity's GC has historically been non-generational Boehm, which makes allocation avoidance matter *more* than in .NET → [[languages/07-csharp/08-memory-gc-and-spans|note 08]]
 - Unity compiles to IL then optionally to C++ via **IL2CPP** for AOT platforms (iOS, consoles, WebGL)
 
-**None of this makes the language knowledge wrong** — it makes a subset unavailable. Learn the language properly; adjust at the boundary → [[game-development/engines/unity|Unity]].
+**None of this makes the language knowledge wrong** — it makes a subset unavailable. Learn the language properly; adjust at the boundary → [[game-development/engines/unity/index|Unity]].
 
 ## The version cadence
 <!-- bite: b6e9e561-1158-49ab-a5b1-3b24c88f76dd -->
@@ -108,7 +108,7 @@ record User(string Name, int Age);
 - [[languages/07-csharp/02-the-type-system|the type system]] — value vs reference, and nullability
 - [[languages/07-csharp/index|the course]]
 - [[languages/01-java/index|Java]] — the closest neighbour
-- [[game-development/engines/unity|Unity]] — the reason many people arrive here
+- [[game-development/engines/unity/index|Unity]] — the reason many people arrive here
 
 ## About this lesson
 <!-- bite: 81598bd2-23b5-4173-af09-f8050cb94488 -->

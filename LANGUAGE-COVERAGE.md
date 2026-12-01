@@ -490,8 +490,8 @@ By area: backend 253 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | other | [[frontend/frameworks/threejs/06-camera-controls-and-raycasting\|frontend/frameworks/threejs/06-camera-controls-and-raycasting]] | TS/JS | — |
 | other | [[frontend/frameworks/threejs/07-react-three-fiber\|frontend/frameworks/threejs/07-react-three-fiber]] | TS/JS | — |
 | other | [[frontend/frameworks/threejs/08-performance-and-gotchas\|frontend/frameworks/threejs/08-performance-and-gotchas]] | TS/JS | — |
-| other | [[game-development/engines/unity\|game-development/engines/unity]] | C# | — |
-| other | [[game-development/engines/unreal\|game-development/engines/unreal]] | C++ | — |
+| other | [[game-development/engines/unity/index\|game-development/engines/unity/index]] | C# | — |
+| other | [[game-development/engines/unreal/index\|game-development/engines/unreal/index]] | C++ | — |
 | other | [[hardware/03-embedded-systems\|hardware/03-embedded-systems]] | C | — |
 | other | [[how computers work\|how computers work]] | C | — |
 | other | [[how-computers-work/01-electricity/01-charge-current-and-voltage\|how-computers-work/01-electricity/01-charge-current-and-voltage]] | Python | — |

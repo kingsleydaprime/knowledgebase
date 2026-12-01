@@ -1,6 +1,32 @@
 # Unreal Engine
 
+## What Unreal Engine is
+
+**Unreal Engine is a game engine you program in C++ and Blueprints (code drawn as boxes and wires), known for the best-looking 3D. This subject's lessons are coming soon.**
+
 > **[Advanced]** · C++ and Blueprints, AAA-grade rendering out of the box, and an engine with strong opinions you should not fight.
+
+## This subject is coming soon
+
+**More is coming.** This subject will teach the whole [[game-development/index|game development course]] the Unreal Engine way, in C++ and Blueprints. The lessons aren't written yet; what's below is the plan, and the overview after it is what you can read today.
+
+**The project:** one game, built step by step from the first lesson to the last: **a small 2D platformer** with a player who runs and jumps, enemies, sound, menus and saving, shipped on itch.io at the end. Every engine subject builds the same game, so you can compare how each engine does the same job.
+
+Unreal is strongest in 3D, so this subject adds one project of its own after the platformer: **a small 3D scene** you can walk around, lit and dressed, to see what the engine is known for.
+
+### Lesson plan
+
+1. **01 — Installing Unreal Engine and your first scene**: the editor, a project, and something on screen.
+2. **02 — The game loop and input**: `Tick` and the fixed physics step, reading the keyboard and a controller.
+3. **03 — Movement and feel**: running and jumping, then the small tricks (coyote time, jump buffering) that make a platformer feel good.
+4. **04 — Collisions and the level**: solid ground, walls, platforms and a level built from tiles.
+5. **05 — Enemies**: an enemy that patrols, notices you and chases you.
+6. **06 — Animation**: idle, run and jump animations that follow what the player does.
+7. **07 — Sound**: music and sound effects, and mixing them so nothing drowns the rest.
+8. **08 — Menus and the HUD**: a title screen, a pause menu, health and score on screen.
+9. **09 — Saving**: saving progress and loading it back.
+10. **10 — Shipping it**: building the game for desktop and the web and putting it on itch.io.
+
 
 ## The model
 
@@ -73,7 +99,7 @@ If the goal is photorealism, you would spend years reproducing that.
 **The royalty:** 5% of gross revenue above a threshold (currently $1M per title), after which it's a real cost — and worth modelling in the trade study rather than discovering later → [[systems-engineering/05-trade-studies|trade studies]].
 
 ## Related
-- [[game-development/engines/index|engines/]] · [[game-development/engines/unity|Unity]]
+- [[game-development/engines/index|engines/]] · [[game-development/engines/unity/index|Unity]]
 - [[languages/05-cpp/index|C++]] — the language it deviates from
 - [[game-development/03-graphics-for-games|graphics for games]] — what Lumen and Nanite are solving
 

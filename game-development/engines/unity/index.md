@@ -1,6 +1,30 @@
 # Unity
 
+## What Unity is
+
+**Unity is a game engine you program in C#, used for most indie, mobile and VR games. This subject's lessons are coming soon.**
+
 > **[Intermediate]** · C#, the largest job market, the biggest asset ecosystem — and a fragmentation problem you should understand before committing.
+
+## This subject is coming soon
+
+**More is coming.** This subject will teach the whole [[game-development/index|game development course]] the Unity way, in C#. The lessons aren't written yet; what's below is the plan, and the overview after it is what you can read today.
+
+**The project:** one game, built step by step from the first lesson to the last: **a small 2D platformer** with a player who runs and jumps, enemies, sound, menus and saving, shipped on itch.io at the end. Every engine subject builds the same game, so you can compare how each engine does the same job.
+
+### Lesson plan
+
+1. **01 — Installing Unity and your first scene**: the editor, a project, and something on screen.
+2. **02 — The game loop and input**: `Update` and `FixedUpdate`, reading the keyboard and a controller.
+3. **03 — Movement and feel**: running and jumping, then the small tricks (coyote time, jump buffering) that make a platformer feel good.
+4. **04 — Collisions and the level**: solid ground, walls, platforms and a level built from tiles.
+5. **05 — Enemies**: an enemy that patrols, notices you and chases you.
+6. **06 — Animation**: idle, run and jump animations that follow what the player does.
+7. **07 — Sound**: music and sound effects, and mixing them so nothing drowns the rest.
+8. **08 — Menus and the HUD**: a title screen, a pause menu, health and score on screen.
+9. **09 — Saving**: saving progress and loading it back.
+10. **10 — Shipping it**: building the game for desktop and the web and putting it on itch.io.
+
 
 ## The model
 
@@ -82,7 +106,7 @@ Unity is free below a revenue threshold, then per-seat subscriptions.
 **The job market is the deepest of the three by a wide margin**, especially in mobile, VR/AR and mid-size studios. C# is a genuinely pleasant, well-designed language with excellent tooling → [[languages/07-csharp/index|C#]]. And the asset ecosystem means a prototype that would take a month takes a week.
 
 ## Related
-- [[game-development/engines/index|engines/]] · [[game-development/engines/godot|Godot]] · [[game-development/engines/unreal|Unreal]]
+- [[game-development/engines/index|engines/]] · [[game-development/engines/godot/index|Godot]] · [[game-development/engines/unreal/index|Unreal]]
 - [[languages/07-csharp/index|C#]] — the language
 - [[game-development/interview/index|game dev interview prep]]
 

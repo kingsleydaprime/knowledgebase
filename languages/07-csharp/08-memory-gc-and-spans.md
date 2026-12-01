@@ -26,7 +26,7 @@ Memory management in C# is mostly done by the garbage collector (GC), a part of 
 
 A Gen 0 collection is fast (sub-millisecond typically), but **it pauses your threads.** Within a **16 ms frame budget** → [[game-development/01-what-game-development-actually-is|note 01]], a pause at the wrong moment is a visible stutter. Allocate every frame and you're inviting one regularly.
 
-**Unity makes this worse.** Its historical GC is **non-generational and non-compacting** (Boehm), so collections scan the whole heap and cost grows with heap size. Unity's incremental GC helps; the underlying advice stands: **do not allocate in `Update`** → [[game-development/engines/unity|Unity]].
+**Unity makes this worse.** Its historical GC is **non-generational and non-compacting** (Boehm), so collections scan the whole heap and cost grows with heap size. Unity's incremental GC helps; the underlying advice stands: **do not allocate in `Update`** → [[game-development/engines/unity/index|Unity]].
 
 **The allocations people don't notice:**
 
@@ -104,7 +104,7 @@ dotnet-trace collect --process-id <pid>        # traces for analysis
 <!-- bite: 8be581ad-79c2-4d2a-8058-c27cf291615a -->
 - [[languages/07-csharp/02-the-type-system|the type system]] — boxing
 - [[languages/07-csharp/13-performance-and-the-runtime|performance and the runtime]]
-- [[os/05-memory-allocation|memory allocation]] · [[game-development/engines/unity|Unity]]
+- [[os/05-memory-allocation|memory allocation]] · [[game-development/engines/unity/index|Unity]]
 
 ## About this lesson
 <!-- bite: f87c6245-76ba-40d9-8ec8-604b122427a9 -->

@@ -98,7 +98,7 @@ dotnet-dump collect -p <pid>              # heap analysis
 | **Java** | Slower | Very good | GC pauses | Higher |
 | **Python** | Fast | **Poor** | GIL | Moderate |
 
-**The honest summary: C# gives you most of the performance of a native language with most of the productivity of a managed one**, and the price is a GC you must respect in latency-sensitive code — which is exactly why game code avoids allocation in `Update` → [[game-development/engines/unity|Unity]].
+**The honest summary: C# gives you most of the performance of a native language with most of the productivity of a managed one**, and the price is a GC you must respect in latency-sensitive code — which is exactly why game code avoids allocation in `Update` → [[game-development/engines/unity/index|Unity]].
 
 ## Related
 <!-- bite: ae23a78e-b1aa-4c50-8b61-f2e325ef08c7 -->
