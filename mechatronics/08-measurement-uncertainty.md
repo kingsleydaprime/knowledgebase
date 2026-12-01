@@ -264,7 +264,7 @@ You are done when you can state the propagation rule in words, apply the power r
 
 Recap: $\delta R = \sqrt{\sum (\partial R/\partial x_i \cdot \delta x_i)^2}$; for $R = k x^a y^b z^c$, $\delta R/R = \sqrt{(a\,\delta x/x)^2 + (b\,\delta y/y)^2 + (c\,\delta z/z)^2}$; powers multiply a measurement's share, so squared quantities dominate.
 
-This closes section B. Next, section C starts modelling the machines themselves: [[mechatronics/08-mechanical-system-elements|Mechanical System Elements]] introduces the mass, spring and damper that every mechanical model is built from.
+This closes section B. Next, section C starts modelling the machines themselves: [[mechatronics/09-mechanical-system-elements|Mechanical System Elements]] introduces the mass, spring and damper that every mechanical model is built from.
 
 ## Related
 <!-- bite: b0cf99ba-50cf-4e83-89e1-25662ab49414 -->
@@ -275,6 +275,6 @@ This closes section B. Next, section C starts modelling the machines themselves:
 ## About this lesson
 <!-- bite: e94cd797-0785-4f5f-a167-9b3c7ca9fc1b -->
 
-**Level:** intermediate; uses powers, roots and partial derivatives. It covers the error-propagation rule, the power-rule shortcut, component errors, and partial derivatives for a formula with a sum. Worked examples are the exam's robot-speed and discharge-coefficient problems, and the RLC impedance with an assumed 50 Hz. It is lesson 15, the last of section B (it is numbered 15 because it was added after the modelling lessons, but it belongs with the sensors). All numbers are checked in `scripts/diagrams/mechatronics.py`.
+**Level:** intermediate; uses powers, roots and partial derivatives. It covers the error-propagation rule, the power-rule shortcut, component errors, and partial derivatives for a formula with a sum. Worked examples are the exam's robot-speed and discharge-coefficient problems, and the RLC impedance with an assumed 50 Hz. It is lesson 8, the last of section B. It was written after the modelling lessons, but it belongs with the sensors, and since 2026-12-01 its number says so. All numbers are checked in `scripts/diagrams/mechatronics.py`.
 
 **Source:** University of Lagos SSG 415 exam question banks (2025/26 and 2020/21 Question 3 on rotational-speed uncertainty; 2023/24 Question 3 on RLC impedance; 2024/25 Question 3 on the discharge coefficient) and the SSG 415 tutorial practice questions (Question 6).

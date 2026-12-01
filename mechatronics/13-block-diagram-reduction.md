@@ -11,7 +11,7 @@ A thermostat, a car's cruise control and a robot joint controller are each drawn
 ## Before you start
 <!-- bite: afea4751-d1f8-4b41-8c8f-a0c2cf1b43c7 -->
 
-You should know what a transfer function is and how to eliminate a variable between two equations ([[mechatronics/10-transfer-functions|Transfer Functions]]).
+You should know what a transfer function is and how to eliminate a variable between two equations ([[mechatronics/11-transfer-functions|Transfer Functions]]).
 
 After this lesson you will be able to:
 
@@ -261,17 +261,17 @@ You are done when you can reduce series, parallel and feedback blocks on sight, 
 
 Recap: series multiply; parallel add; negative feedback gives G/(1 + G·H); for anything harder, name each junction's output, write one equation per junction, and eliminate.
 
-That closes section C. Next, section D: [[mechatronics/12-electrical-systems-and-analogies|Electrical Systems and the Two Analogies]] shows that every mechanical system you have modelled has an electrical twin.
+That closes section C. Next, section D: [[mechatronics/14-electrical-systems-and-analogies|Electrical Systems and the Two Analogies]] shows that every mechanical system you have modelled has an electrical twin.
 
 ## Related
 <!-- bite: fd0c0b59-bb91-476f-8e83-12e717ef7bce -->
 
 - [[control-theory/08-block-diagrams-1|Control Theory: Block Diagrams 1]]: block-diagram algebra in more depth.
-- [[mechatronics/10-transfer-functions|Transfer Functions]]: what goes inside each block.
+- [[mechatronics/11-transfer-functions|Transfer Functions]]: what goes inside each block.
 
 ## About this lesson
 <!-- bite: 3ff7ecbe-a3d8-47a6-84d9-86cd18d33c48 -->
 
-**Level:** algebra with transfer functions. It covers blocks, summing junctions and pick-off points; the series, parallel and feedback rules; the signal method; and the reduction of Quiz 1 figures 1–4. It is lesson 16, the last of section C (numbered 16 because it was added after section D, but it belongs with the transfer-function lessons). Every reduction here is checked by solving the signal equations numerically in `scripts/diagrams/mechatronics_models.py`.
+**Level:** algebra with transfer functions. It covers blocks, summing junctions and pick-off points; the series, parallel and feedback rules; the signal method; and the reduction of Quiz 1 figures 1–4. It is lesson 13, the last of section C (numbered 16 because it was added after section D, but it belongs with the transfer-function lessons). Every reduction here is checked by solving the signal equations numerically in `scripts/diagrams/mechatronics_models.py`.
 
 **Source:** SSG 415 Class Quiz 1 (14/01/2020), figures 1–5. The figures were drawn from the quiz's written descriptions; check the signs against your original figure, especially in figures 4 and 5, whose descriptions are the least clear.

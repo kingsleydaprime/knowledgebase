@@ -26,7 +26,7 @@ By the end you will be able to:
 
 **Before you start:** some calculus (differentiation and integration), basic trigonometry, and a little linear algebra (vectors and matrices). The modelling sections use the Laplace transform; it is introduced where it is first needed, so you do not need it in advance. The robotics section leans on matrices and trig more heavily.
 
-Read in order within a section. The first two sections (fundamentals and sensors) need almost no maths. The modelling and analogy sections are the mathematical core of SSG 415 and build strictly on each other. The robotics section is a separate course and can be read on its own once you are comfortable with matrices.
+Read in order within a section. The first two sections (fundamentals and sensors) need almost no maths. The modelling and analogy sections are the mathematical core of SSG 415 and build strictly on each other. The robotics section is a separate course and comes last because it builds on the rest: performance evaluation (21) reuses the error rule from lesson 8, and compliant motion (25) reuses the mass–spring–damper from lesson 10. Each lesson ends by saying why you need the next one.
 
 ### A. Mechatronics fundamentals
 
@@ -40,24 +40,24 @@ Read in order within a section. The first two sections (fundamentals and sensors
 5. [[mechatronics/05-sensors-and-transducers|05 — Sensors and Transducers]]: what a sensor and a transducer are, the measurement loop they sit in, and the chain from a measurand to an application.
 6. [[mechatronics/06-sensor-performance-characteristics|06 — Sensor Performance Characteristics]]: sensitivity, resolution, accuracy, precision, repeatability, linearity and the rest — the numbers that tell you whether a sensor is good enough.
 7. [[mechatronics/07-choosing-and-classifying-sensors|07 — Choosing and Classifying Sensors]]: the four ways sensors are classified, the criteria you select on, and why the datasheet is the document that decides it.
-8. [[mechatronics/15-measurement-uncertainty|15 — Measurement Uncertainty and Error Propagation]]: working out the uncertainty in a result from the uncertainties of the things you measured to get it.
+8. [[mechatronics/08-measurement-uncertainty|08 — Measurement Uncertainty and Error Propagation]]: working out the uncertainty in a result from the uncertainties of the things you measured to get it.
 
 ### C. Modelling mechanical systems
 
-9. [[mechatronics/08-mechanical-system-elements|08 — Mechanical System Elements]]: the mass, spring and damper (and their rotational cousins), the three ideal elements every mechanical model is built from.
-10. [[mechatronics/09-translational-systems|09 — Translational Systems: Free-Body Diagrams and Networks]]: drawing the free-body diagram and mechanical network of a mass–spring–damper system and writing its differential equation.
-11. [[mechatronics/10-transfer-functions|10 — Transfer Functions]]: the Laplace transform, the impulse response, the transfer function, and the step-by-step procedure for deriving one from a system's equations.
-12. [[mechatronics/11-rotational-systems|11 — Rotational Systems]]: the same ideas for discs, shafts and torques, through to the transfer function of the three-inertia class example.
-13. [[mechatronics/16-block-diagram-reduction|16 — Block Diagram Reduction]]: reducing a block diagram of summing junctions and feedback loops to a single transfer function.
+9. [[mechatronics/09-mechanical-system-elements|09 — Mechanical System Elements]]: the mass, spring and damper (and their rotational cousins), the three ideal elements every mechanical model is built from.
+10. [[mechatronics/10-translational-systems|10 — Translational Systems: Free-Body Diagrams and Networks]]: drawing the free-body diagram and mechanical network of a mass–spring–damper system and writing its differential equation.
+11. [[mechatronics/11-transfer-functions|11 — Transfer Functions]]: the Laplace transform, the impulse response, the transfer function, and the step-by-step procedure for deriving one from a system's equations.
+12. [[mechatronics/12-rotational-systems|12 — Rotational Systems]]: the same ideas for discs, shafts and torques, through to the transfer function of the three-inertia class example.
+13. [[mechatronics/13-block-diagram-reduction|13 — Block Diagram Reduction]]: reducing a block diagram of summing junctions and feedback loops to a single transfer function.
 
 ### D. Electrical analogies
 
-14. [[mechatronics/12-electrical-systems-and-analogies|12 — Electrical Systems and the Two Analogies]]: modelling RLC circuits, and the force–voltage and force–current analogies that map a mechanical system onto a circuit.
-15. [[mechatronics/13-two-mass-coupled-systems|13 — Two-Mass Coupled Systems and Analogies]]: the two-train-car system worked end to end — equations, both analogies, networks and transfer function.
+14. [[mechatronics/14-electrical-systems-and-analogies|14 — Electrical Systems and the Two Analogies]]: modelling RLC circuits, and the force–voltage and force–current analogies that map a mechanical system onto a circuit.
+15. [[mechatronics/15-two-mass-coupled-systems|15 — Two-Mass Coupled Systems and Analogies]]: the two-train-car system worked end to end — equations, both analogies, networks and transfer function.
 
 ### E. Digital logic
 
-16. [[mechatronics/14-karnaugh-maps|14 — Karnaugh Maps and Boolean Minimisation]]: writing a controller's logic as a Boolean function and minimising it with a Karnaugh map, don't-cares and all.
+16. [[mechatronics/16-karnaugh-maps|16 — Karnaugh Maps and Boolean Minimisation]]: writing a controller's logic as a Boolean function and minimising it with a Karnaugh map, don't-cares and all.
 
 ### F. Robotic systems
 
@@ -65,11 +65,11 @@ Read in order within a section. The first two sections (fundamentals and sensors
 18. [[mechatronics/18-forward-and-inverse-kinematics|18 — Forward and Inverse Kinematics]]: working out where the hand is from the joint angles, and the much harder reverse.
 19. [[mechatronics/19-numerical-inverse-kinematics|19 — Numerical Methods for Inverse Kinematics]]: the four methods that solve inverse kinematics when there is no formula — Newton–Raphson, Jacobian transpose, pseudoinverse, and damped least squares.
 20. [[mechatronics/20-redundancy-and-singularities|20 — Redundancy and Singularities]]: having more joints than you need, and the configurations where an arm loses the ability to move.
-21. [[mechatronics/25-manipulator-performance-evaluation|25 — Manipulator Performance Evaluation]]: scoring an arm with numbers — how much space it reaches, how well its joints are used, and how its joint errors show up at the hand.
-22. [[mechatronics/21-parallel-manipulators|21 — Parallel Manipulators]]: analysing a platform held by several legs, and its two kinds of singularity.
-23. [[mechatronics/22-robot-dynamics|22 — Robot Dynamics: Newton–Euler and Lagrangian]]: the forces and torques behind the motion, by two methods.
-24. [[mechatronics/23-multi-fingered-grasping|23 — Multi-Fingered Grasping]]: holding an object with several fingers, and checking the grasp will not slip.
-25. [[mechatronics/24-compliant-motion-and-obstacle-avoidance|24 — Compliant Motion and Obstacle Avoidance]]: moving while touching the world, and planning a path around an obstacle with a potential field.
+21. [[mechatronics/21-manipulator-performance-evaluation|21 — Manipulator Performance Evaluation]]: scoring an arm with numbers — how much space it reaches, how well its joints are used, and how its joint errors show up at the hand.
+22. [[mechatronics/22-parallel-manipulators|22 — Parallel Manipulators]]: analysing a platform held by several legs, and its two kinds of singularity.
+23. [[mechatronics/23-robot-dynamics|23 — Robot Dynamics: Newton–Euler and Lagrangian]]: the forces and torques behind the motion, by two methods.
+24. [[mechatronics/24-multi-fingered-grasping|24 — Multi-Fingered Grasping]]: holding an object with several fingers, and checking the grasp will not slip.
+25. [[mechatronics/25-compliant-motion-and-obstacle-avoidance|25 — Compliant Motion and Obstacle Avoidance]]: moving while touching the world, and planning a path around an obstacle with a potential field.
 
 ## Related
 
@@ -87,9 +87,9 @@ Read in order within a section. The first two sections (fundamentals and sensors
 
 **Judgement calls worth knowing:**
 
-1. The RLC-impedance uncertainty question gives no frequency; lesson 15 assumes 50 Hz mains and says so.
-2. The robotic-arm Karnaugh-map function (2024/25, 2025/26) minimises to F = 1 once the don't-cares are used; lesson 14 explains what that means and when it is unsafe.
-3. Quiz 1's block diagrams were drawn from written descriptions of the figures; figure 5's description was too unclear to draw reliably, so lesson 16 teaches the method that solves it rather than a possibly wrong answer.
+1. The RLC-impedance uncertainty question gives no frequency; lesson 8 assumes 50 Hz mains and says so.
+2. The robotic-arm Karnaugh-map function (2024/25, 2025/26) minimises to F = 1 once the don't-cares are used; lesson 16 explains what that means and when it is unsafe.
+3. Quiz 1's block diagrams were drawn from written descriptions of the figures; figure 5's description was too unclear to draw reliably, so lesson 13 teaches the method that solves it rather than a possibly wrong answer.
 4. A few worked values differ from the notes in the last digit (for example Newton–Raphson's first steps in tutorials Q1 and Q7, and the parallel-manipulator joint speeds); the lessons give the exactly computed values and say where the notes rounded.
-5. The parallel-manipulator model (one rigid link per leg, platform at the centroid of the tips) and the T_4 and T_5 indices are the course's simplified teaching measures; lessons 21, 23 and 25 label them as such and say what a full treatment adds.
-6. The T_4 tutorial (manipulator performance) became lesson 25, added after the others; read it after lesson 20.
+5. The parallel-manipulator model (one rigid link per leg, platform at the centroid of the tips) and the T_4 and T_5 indices are the course's simplified teaching measures; lessons 21, 22 and 24 label them as such and say what a full treatment adds.
+6. The T_4 tutorial (manipulator performance) became lesson 21, written after the others but placed right after lesson 20, which it builds on.

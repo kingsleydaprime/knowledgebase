@@ -11,7 +11,7 @@ Two railway wagons joined by a buffer-and-coupling, a car body on a wheel on a t
 ## Before you start
 <!-- bite: 85363c36-48cb-48ab-97d3-4759de138e70 -->
 
-You need everything from section C and lesson 12: the node rule ([[mechatronics/09-translational-systems|Translational Systems]]), elimination to a transfer function ([[mechatronics/10-transfer-functions|Transfer Functions]]) and the two analogies ([[mechatronics/12-electrical-systems-and-analogies|Electrical Systems and the Two Analogies]]).
+You need everything from section C and lesson 14: the node rule ([[mechatronics/10-translational-systems|Translational Systems]]), elimination to a transfer function ([[mechatronics/11-transfer-functions|Transfer Functions]]) and the two analogies ([[mechatronics/14-electrical-systems-and-analogies|Electrical Systems and the Two Analogies]]).
 
 After this lesson you will be able to:
 
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What makes it "coupled"
 <!-- bite: 9eabc039-4557-472a-a86e-da8527699115 -->
 
-In lesson 9 the masses were coupled too, but here the coupling is the whole question. This system is set every year — 30 marks in 2024/25, 20 in 2025/26 — and the parts are always the same: equations, both analogies, the networks, the transfer function and what it means. So this lesson is one long worked example, done the way the exam wants it.
+In lesson 10 the masses were coupled too, but here the coupling is the whole question. This system is set every year — 30 marks in 2024/25, 20 in 2025/26 — and the parts are always the same: equations, both analogies, the networks, the transfer function and what it means. So this lesson is one long worked example, done the way the exam wants it.
 
 ## The two-train-car system
 <!-- bite: 05a9271d-f921-4e8a-859b-37bf3ccc7dd0 -->
@@ -278,17 +278,17 @@ You are done when you can do the whole question unaided: network, both pairs of 
 
 Recap: two nodes; the coupler acts on relative motion and appears in both equations with opposite signs; force–current copies the network, force–voltage puts the coupler in the shared branch; Y₁/F = A₂/(A₁A₂ − B²) is fourth order with two modes.
 
-That closes section D. Next, section E switches from analogue to digital: [[mechatronics/14-karnaugh-maps|Karnaugh Maps and Boolean Minimisation]] simplifies the logic a mechatronic controller runs.
+That closes section D. Next, section E switches from analogue to digital: [[mechatronics/16-karnaugh-maps|Karnaugh Maps and Boolean Minimisation]] simplifies the logic a mechatronic controller runs.
 
 ## Related
 <!-- bite: 65212fea-31e0-4ddc-ab09-a32c6703f8ec -->
 
-- [[mechatronics/09-translational-systems|Translational Systems]]: the node rule used here.
-- [[mechatronics/12-electrical-systems-and-analogies|Electrical Systems and the Two Analogies]]: the analogy tables.
+- [[mechatronics/10-translational-systems|Translational Systems]]: the node rule used here.
+- [[mechatronics/14-electrical-systems-and-analogies|Electrical Systems and the Two Analogies]]: the analogy tables.
 
 ## About this lesson
 <!-- bite: a846f7cb-d14e-4428-af6b-dee386a72a81 -->
 
-**Level:** calculus, Laplace transforms and circuit laws. It covers the two-train-car system end to end: network, equations, how the coupling works, both analogies with their equations and circuits, a structural comparison, and the transfer function with its order and meaning for control. It is lesson 13, the last of section D. Every equation and transfer function here is checked numerically in `scripts/diagrams/mechatronics_models.py`, including that both circuits reproduce the cars' velocities.
+**Level:** calculus, Laplace transforms and circuit laws. It covers the two-train-car system end to end: network, equations, how the coupling works, both analogies with their equations and circuits, a structural comparison, and the transfer function with its order and meaning for control. It is lesson 15, the last of section D. Every equation and transfer function here is checked numerically in `scripts/diagrams/mechatronics_models.py`, including that both circuits reproduce the cars' velocities.
 
 **Source:** SSG 415 exam question banks (2024/25 Question 2 and 2025/26 Question 2, the two-train-car system), SSG 415 Quiz 2 Question 6, and the "Mathematical Models of Physical Systems" whiteboard notes (Example 3, two-mass coupled system).

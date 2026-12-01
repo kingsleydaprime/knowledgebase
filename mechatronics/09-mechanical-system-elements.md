@@ -211,17 +211,17 @@ You are done when you can draw and name all six elements, write each one's equat
 
 Recap: mass F = M d²x/dt² (kinetic energy); spring F = K(x₁ − x₂) (potential energy); damper F = f(v₁ − v₂) (dissipates); and the rotational twins T = J d²θ/dt², T = K(θ₁ − θ₂), T = f(ω₁ − ω₂). D = d/dt.
 
-Next, [[mechatronics/09-translational-systems|Translational Systems]] connects these elements into a machine: you will draw a free-body diagram and a mechanical network and write the system's differential equation.
+Next, [[mechatronics/10-translational-systems|Translational Systems]] connects these elements into a machine: you will draw a free-body diagram and a mechanical network and write the system's differential equation.
 
 ## Related
 <!-- bite: c5bd0f7f-1c56-4134-a4ee-55cab2bb5cb4 -->
 
 - [[control-theory/03-modelling-1|Control Theory: Modelling 1]]: the same element laws from the control side.
-- [[mechatronics/11-rotational-systems|Rotational Systems]]: the rotational elements put to work.
+- [[mechatronics/12-rotational-systems|Rotational Systems]]: the rotational elements put to work.
 
 ## About this lesson
 <!-- bite: 99e97a13-5747-4d5e-abd5-eb461eddbfca -->
 
-**Level:** first-year calculus. It covers the three translational and three rotational elements, their equations and units, the three kinds of friction, and the D operator. It is lesson 8, the first of section C (modelling mechanical systems).
+**Level:** first-year calculus. It covers the three translational and three rotational elements, their equations and units, the three kinds of friction, and the D operator. It is lesson 9, the first of section C (modelling mechanical systems).
 
 **Source:** University of Lagos SSG 415 "Mathematical Models of Physical Systems" whiteboard notes (key elements in mechanical systems) and the SSG 415 lecture notes of 27/11/2023 (operator notation).

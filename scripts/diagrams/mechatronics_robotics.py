@@ -411,7 +411,7 @@ def grasp_checks():
     N = W / (2 * 0.4)
     assert close(N, 6.13125, 1e-4)
     out['N'] = N
-    # lesson 23 quiz numbers
+    # lesson 24 quiz numbers
     assert close(15 * 0.04, 0.6)
     assert close(10 * math.hypot(0.3, 0.4) + 20 * math.hypot(0.0, 0.2), 9.0)
     assert close(1.0 * G / (2 * 0.5), 9.81)
@@ -439,7 +439,7 @@ def field_checks():
     # tutorial 6 Q2: 3-link arm l = (1, 1.5, 1) cannot reach (3, 2)
     assert 1.0 + 1.5 + 1.0 < math.hypot(3, 2)
     out.update(d1=d1, U1=U1, U1s=U1s, d3=d3, U3=U3, reach=math.hypot(3, 2))
-    # lesson 24 quiz numbers
+    # lesson 25 quiz numbers
     assert close(math.hypot(6, 8), 10) and close(urep(1.0, 10, 2.0), 1.25) and urep(2.5, 10, 2.0) == 0
     assert close(math.hypot(3, 2), 3.60555, 1e-5) and close(math.degrees(math.atan2(2, 3)), 33.69, 1e-3)
     return out
@@ -539,7 +539,7 @@ def performance_checks():
     d5 = math.sqrt(1.5 ** 2 + 2.0 ** 2 + 3.0 ** 2)
     assert close(sum(l5), 6.0) and close(d5, 3.90512, 1e-5)
     out['q5'] = dict(R=sum(l5), d=d5, sphere=4 / 3 * math.pi * 6 ** 3, hemi=2 / 3 * math.pi * 6 ** 3)
-    # lesson 25 quiz numbers
+    # lesson 21 quiz numbers
     assert close(120 / 0.4, 300) and close(math.hypot(0.5 * 0.02, 0.3 * 0.02), 0.0116619, 1e-5)
     assert close(0.5 * math.pi * 2 ** 2, 6.28319, 1e-5)
     return out
@@ -978,7 +978,7 @@ def parallel_singularity_figure():
     s.save('robot-parallel-singularities.svg', OUT)
 
 
-# --------------------------------------------------------------------------- picture pass: lessons 18, 19, 20, 22
+# --------------------------------------------------------------------------- picture pass: lessons 18, 19, 20, 23
 def arc_between(s, P, c, a0, a1, r_px, color, label, lab_r=None):
     """Arc at world point c from angle a0 to a1 (radians, anticlockwise if a1 > a0), labelled at its middle."""
     cx, cy = P(*c)

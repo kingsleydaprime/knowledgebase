@@ -302,18 +302,18 @@ You are done when you can describe both methods, derive the one-link equation fr
 
 Recap: τ = M(q)q̈ + C(q, q̇)q̇ + g(q); Newton–Euler is recursive (forward velocities, backward forces); Lagrange uses L = K − P and d/dt(∂L/∂q̇) − ∂L/∂q = τ; one-link arm: A = [0, 1; −3g/2a, 0], B = [0; 3/(ma²)].
 
-Next, [[mechatronics/23-multi-fingered-grasping|Multi-Fingered Grasping]] looks at the other end of the arm: the hand, and how several fingers hold an object without it slipping.
+Next, [[mechatronics/24-multi-fingered-grasping|Multi-Fingered Grasping]] looks at the other end of the arm: the hand, and how several fingers hold an object without it slipping.
 
 ## Related
 <!-- bite: ed528611-771e-4c3e-bd12-6c1bb3015563 -->
 
 - [[robotics/08-dynamics|Robotics: Dynamics]]: robot dynamics in 3-D.
-- [[mechatronics/11-rotational-systems|Rotational Systems]]: the same inertia–spring–damper physics on a shaft.
+- [[mechatronics/12-rotational-systems|Rotational Systems]]: the same inertia–spring–damper physics on a shaft.
 - [[control-theory/index|Control Theory]]: what to do with a state-space model.
 
 ## About this lesson
 <!-- bite: d4693fe0-b24e-4097-84bd-0893a0391e40 -->
 
-**Level:** calculus, energy and small matrices. It covers the general form of robot dynamics, the Newton–Euler and Lagrangian methods, the one-link arm derived from energy, linearised and put in state-space form, the accuracy of linearisation, the two-link Lagrangian equations, τ = JᵀF, the appendix code and the practical challenges. It is lesson 22, in section F. The equations of motion, the linearisation and the torques are all checked in `scripts/diagrams/mechatronics_robotics.py`.
+**Level:** calculus, energy and small matrices. It covers the general form of robot dynamics, the Newton–Euler and Lagrangian methods, the one-link arm derived from energy, linearised and put in state-space form, the accuracy of linearisation, the two-link Lagrangian equations, τ = JᵀF, the appendix code and the practical challenges. It is lesson 23, in section F. The equations of motion, the linearisation and the torques are all checked in `scripts/diagrams/mechatronics_robotics.py`.
 
 **Source:** University of Lagos SSG 515 Week 3 lecture, "Robotic Manipulators II" (slides 14–18 on dynamic modelling, slides 19–25 on challenges and references, and the MATLAB appendix), and the SSG 415 exam question banks (2020/21 and 2023/24 Question 4, 2025/26 Question 5, and practice Question 7: the one-link robot arm). The lecture's references are Spong, Hutchinson and Vidyasagar, *Robot Modeling and Control* (2006); Craig, *Introduction to Robotics: Mechanics and Control* (2004); Murray, Li and Sastry, *A Mathematical Introduction to Robotic Manipulation* (1994); and Siciliano and Khatib, *Springer Handbook of Robotics* (2016).

@@ -215,7 +215,7 @@ You are done when you can classify any sensor four ways, list the six selection 
 
 Recap: classify by signal (analogue/digital), power (active/passive), mode (deflection/null) and subject; select on variable and application, precision and sensitivity, dynamic range, primary transducer, control complexity, and cost/size/maintenance; the datasheet is where you check every one.
 
-Next, [[mechatronics/15-measurement-uncertainty|Measurement Uncertainty and Error Propagation]] asks what happens when you calculate a result from several imperfect sensor readings: how big is the uncertainty in the answer?
+Next, [[mechatronics/08-measurement-uncertainty|Measurement Uncertainty and Error Propagation]] asks what happens when you calculate a result from several imperfect sensor readings: how big is the uncertainty in the answer?
 
 ## Related
 <!-- bite: 488b2d4f-9bd5-44c6-8511-3d375a81a1fa -->

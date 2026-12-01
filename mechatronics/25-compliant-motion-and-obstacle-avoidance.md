@@ -127,7 +127,7 @@ When a robot touches something, a pure position controller is dangerous: if the 
 
 $$F = K\,(x_d - x) + B\,(\dot{x}_d - \dot{x})$$
 
-Remember the mass–spring–damper of lesson 9? This is the same element laws, now programmed into the controller. Small K makes the hand soft (good for contact); large K makes it stiff (good for accuracy in free space). **Hybrid position/force control** goes further: control force in the direction you touch (pressing on the table) and position in the directions you move (sliding across it).
+Remember the mass–spring–damper of lesson 10? This is the same element laws, now programmed into the controller. Small K makes the hand soft (good for contact); large K makes it stiff (good for accuracy in free space). **Hybrid position/force control** goes further: control force in the direction you touch (pressing on the table) and position in the directions you move (sliding across it).
 
 ## Terms used in constrained motion
 <!-- bite: ab5108fe-3e6e-49d9-a94c-5b6a89808f87 -->
@@ -232,11 +232,11 @@ That is the end of the course. Go back to the [[mechatronics/index|Mechatronics]
 <!-- bite: 94b592d0-c396-4e60-b871-4e8cc863231e -->
 
 - [[robotics/10-motion-planning|Robotics: Motion Planning]]: road maps and sampling-based planners beyond potential fields.
-- [[mechatronics/09-translational-systems|Translational Systems]]: the spring–damper behind compliance.
+- [[mechatronics/10-translational-systems|Translational Systems]]: the spring–damper behind compliance.
 
 ## About this lesson
 <!-- bite: 2033b1d5-596f-47e8-b93e-7fb61e7ac8ef -->
 
-**Level:** coordinate geometry and gradients. It covers straight-line distance, attractive and repulsive potentials, the potential at a point, local minima, a robot inside an obstacle zone, reachability under joint limits, constrained optimisation, and compliant (impedance) control, worked through the T_6 tutorial questions. The tutorial's r is taken as distance to the obstacle's centre; the path picture measures it from the surface so the barrier is solid, and says so. It is lesson 24, the last of section F. Every number and both simulated paths are checked in `scripts/diagrams/mechatronics_robotics.py`.
+**Level:** coordinate geometry and gradients. It covers straight-line distance, attractive and repulsive potentials, the potential at a point, local minima, a robot inside an obstacle zone, reachability under joint limits, constrained optimisation, and compliant (impedance) control, worked through the T_6 tutorial questions. The tutorial's r is taken as distance to the obstacle's centre; the path picture measures it from the surface so the barrier is solid, and says so. It is lesson 25, the last of section F. Every number and both simulated paths are checked in `scripts/diagrams/mechatronics_robotics.py`.
 
 **Source:** T_6, "Robot-Compliant and Constrained Motion & Obstacle Avoidance" tutorial questions by Dr John Ogbemhe (University of Lagos SSG 515/519), Questions 1–3.

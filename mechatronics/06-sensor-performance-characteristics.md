@@ -215,7 +215,7 @@ Next, [[mechatronics/07-choosing-and-classifying-sensors|Choosing and Classifyin
 ## Related
 <!-- bite: 8ccfdf64-ad3e-49ce-9170-c03656426193 -->
 
-- [[mechatronics/15-measurement-uncertainty|Measurement Uncertainty and Error Propagation]]: what happens to errors when you calculate with several measurements.
+- [[mechatronics/08-measurement-uncertainty|Measurement Uncertainty and Error Propagation]]: what happens to errors when you calculate with several measurements.
 
 ## About this lesson
 <!-- bite: 26f92a42-c3a5-4dbd-b39f-087c76ac0ec7 -->

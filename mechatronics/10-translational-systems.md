@@ -11,7 +11,7 @@ A car on its suspension, a train of coupled wagons and a lift on its cable are a
 ## Before you start
 <!-- bite: 794305c8-6f28-4474-a5c3-1f59df5529b3 -->
 
-You should know the mass, spring and damper equations ([[mechatronics/08-mechanical-system-elements|Mechanical System Elements]]).
+You should know the mass, spring and damper equations ([[mechatronics/09-mechanical-system-elements|Mechanical System Elements]]).
 
 After this lesson you will be able to:
 
@@ -258,17 +258,17 @@ You are done when you can draw the free-body diagram and network for a hanging o
 
 Recap: list the forces on each mass (free-body diagram) or draw the network (node per displacement, masses to the reference); at each node, the sum of element forces equals the applied force, using differences for elements between nodes.
 
-Next, [[mechatronics/10-transfer-functions|Transfer Functions]] turns these differential equations into simple fractions in s, which is what the exam's "find X(s)/F(s)" questions are asking for.
+Next, [[mechatronics/11-transfer-functions|Transfer Functions]] turns these differential equations into simple fractions in s, which is what the exam's "find X(s)/F(s)" questions are asking for.
 
 ## Related
 <!-- bite: 44f4f4aa-fa0b-41b4-830f-8ca47bf9def7 -->
 
-- [[mechatronics/13-two-mass-coupled-systems|Two-Mass Coupled Systems and Analogies]]: the two-train-car system, done end to end.
+- [[mechatronics/15-two-mass-coupled-systems|Two-Mass Coupled Systems and Analogies]]: the two-train-car system, done end to end.
 - [[control-theory/04-modelling-2|Control Theory: Modelling 2]]: more modelling practice from the control side.
 
 ## About this lesson
 <!-- bite: 7ec81a3d-004b-4c16-b33b-bae5b37f746f -->
 
-**Level:** first-year calculus and Newton's laws. It covers free-body diagrams, the equation of motion of a mass–spring–damper, mechanical networks, the node rule, and a three-mass system. It is lesson 9, in section C.
+**Level:** first-year calculus and Newton's laws. It covers free-body diagrams, the equation of motion of a mass–spring–damper, mechanical networks, the node rule, and a three-mass system. It is lesson 10, in section C.
 
 **Source:** University of Lagos SSG 415 "Mathematical Models of Physical Systems" whiteboard notes (translational mass–spring–damper, Example 3 two-mass system), SSG 415 Quiz 2 (Questions 1–5 and 7), and the 2025/26 exam Question 6 (three-mass system).

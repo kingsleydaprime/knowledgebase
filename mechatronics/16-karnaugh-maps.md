@@ -320,6 +320,6 @@ That closes section E and the SSG 415 core. Section F is the robotics follow-on 
 ## About this lesson
 <!-- bite: 1b41f560-d070-4f99-849d-6a04ba7f0c1e -->
 
-**Level:** basic Boolean algebra. It covers minterms, the canonical sum of products, don't-care conditions, the four-variable Karnaugh map, the grouping rules, alternative minimal expressions, and the gate-count, delay and system-level effects of minimisation. It is lesson 14, section E. Every minimal expression here is found and checked by a Quine–McCluskey solver in `scripts/diagrams/mechatronics_logic.py`.
+**Level:** basic Boolean algebra. It covers minterms, the canonical sum of products, don't-care conditions, the four-variable Karnaugh map, the grouping rules, alternative minimal expressions, and the gate-count, delay and system-level effects of minimisation. It is lesson 16, section E. Every minimal expression here is found and checked by a Quine–McCluskey solver in `scripts/diagrams/mechatronics_logic.py`.
 
 **Source:** SSG 415 exam question banks (2020/21 and 2023/24 Question 5; 2024/25 and 2025/26 Question 4, the robotic-arm function) and the SSG 415 practice questions (Questions 3 and 5).

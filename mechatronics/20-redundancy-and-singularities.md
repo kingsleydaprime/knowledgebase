@@ -291,7 +291,7 @@ You are done when you can compute $d_r$, list the benefits and types of redundan
 
 Recap: $d_r = n - m$; singular when $\det(J)$ or $\det(JJ^T) = 0$, causing lost DOF and infinite joint speeds; $w = \sqrt{\det(JJ^T)}$; $\dot{q} = J^+ \dot{x}_d + (I - J^+ J) z$ uses the spare joints without moving the hand.
 
-Next, [[mechatronics/25-manipulator-performance-evaluation|Manipulator Performance Evaluation]] uses manipulability and the Jacobian to score a whole arm: its workspace, its joints, and how its errors reach the hand. After that, [[mechatronics/21-parallel-manipulators|Parallel Manipulators]] turns to the other build from lesson 17.
+Next, [[mechatronics/21-manipulator-performance-evaluation|Manipulator Performance Evaluation]] uses manipulability and the Jacobian to score a whole arm: its workspace, its joints, and how its errors reach the hand. After that, [[mechatronics/22-parallel-manipulators|Parallel Manipulators]] turns to the other build from lesson 17.
 
 ## Related
 <!-- bite: 2f654045-1e2a-4cd2-aeaa-a21855632f02 -->

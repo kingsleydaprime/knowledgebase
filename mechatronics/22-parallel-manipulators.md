@@ -292,7 +292,7 @@ You are done when you can write each leg's FK and IK, build the 2 × 3 Jacobian,
 
 Recap: legs are independent (no cumulative angles); FK per leg $x_i = B_i + l_i(\cos q_i, \sin q_i)$, platform ≈ centroid; IK $q_i = \operatorname{atan2}(y_d - B_{iy},\ x_d - B_{ix})$; $J$ columns $(-l_i \sin q_i,\ l_i \cos q_i)$; $\dot{q} = J^T (JJ^T)^{-1} \dot{x}$; Type 1 legs parallel, Type 2 lines concurrent.
 
-Next, [[mechatronics/22-robot-dynamics|Robot Dynamics]] adds the forces: how much torque the joints need, by the Newton–Euler and Lagrangian methods.
+Next, [[mechatronics/23-robot-dynamics|Robot Dynamics]] adds the forces: how much torque the joints need, by the Newton–Euler and Lagrangian methods.
 
 ## Related
 <!-- bite: c792244b-87c6-4d5f-841a-7d9d014732f6 -->
@@ -302,6 +302,6 @@ Next, [[mechatronics/22-robot-dynamics|Robot Dynamics]] adds the forces: how muc
 ## About this lesson
 <!-- bite: c534ef0c-36c0-4f97-bb62-63a6f2035d79 -->
 
-**Level:** trigonometry and small matrices. It covers the three-legged planar parallel model and what it simplifies, per-leg forward and inverse kinematics, the parallel Jacobian, minimum-norm joint velocities, Exam Q4 and Tutorials Q1–Q3 worked in full, and the two singularity types. It is lesson 21, in section F. Every number is checked in `scripts/diagrams/mechatronics_robotics.py`.
+**Level:** trigonometry and small matrices. It covers the three-legged planar parallel model and what it simplifies, per-leg forward and inverse kinematics, the parallel Jacobian, minimum-norm joint velocities, Exam Q4 and Tutorials Q1–Q3 worked in full, and the two singularity types. It is lesson 22, in section F. Every number is checked in `scripts/diagrams/mechatronics_robotics.py`.
 
 **Source:** University of Lagos SSG 515/519 Topic 3, "Kinematics and Dynamics of Parallel Manipulators" (Parts 1–7: structure, core formulae, two singularity types, Exam Q4 and Tutorials Q1–Q3 with solutions), and T_3, the parallel-manipulator tutorial questions by Dr John Ogbemhe.

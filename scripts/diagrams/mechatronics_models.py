@@ -1108,7 +1108,7 @@ def train_checks():
         Y2 = M2 * s_ + f2 + K2 / s_ + Ys
         e1, e2 = solve([[Y1, -Ys], [-Ys, Y2]], [1, 0])
         assert agree(e1, s_ * y1) and agree(e2, s_ * y2)
-    # lesson 10's X2/F for two hanging masses
+    # lesson 11's X2/F for two hanging masses
     Ma, Mb, fa, Ka, Kb = 1.0, 2.0, 0.6, 4.0, 3.0
     for s_ in TEST_S:
         A = Ma * s_ * s_ + fa * s_ + Ka + Kb
@@ -1128,7 +1128,7 @@ def train_checks():
 # --------------------------------------------------------------------------- 12: seeing the analogies
 RED = '#dc2626'
 PURPLE = '#7c3aed'
-# The two analogy tables of lesson 12, as data: mechanical element -> (force-voltage, force-current).
+# The two analogy tables of lesson 14, as data: mechanical element -> (force-voltage, force-current).
 ANALOGY = {
     'F': ('e = F', 'i = F'),
     'M': ('L = M', 'C = M'),

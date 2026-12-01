@@ -11,7 +11,7 @@ When you choose a ladder you check how high it reaches and how steady it is. Cho
 ## Before you start
 <!-- bite: 96bdfc80-6e20-423f-b5e4-e13a4c68aa0f -->
 
-You should know forward kinematics ([[mechatronics/18-forward-and-inverse-kinematics|Forward and Inverse Kinematics]]), the Jacobian and manipulability ([[mechatronics/20-redundancy-and-singularities|Redundancy and Singularities]]), and the root-sum-square error rule ([[mechatronics/15-measurement-uncertainty|Measurement Uncertainty and Error Propagation]]).
+You should know forward kinematics ([[mechatronics/18-forward-and-inverse-kinematics|Forward and Inverse Kinematics]]), the Jacobian and manipulability ([[mechatronics/20-redundancy-and-singularities|Redundancy and Singularities]]), and the root-sum-square error rule ([[mechatronics/08-measurement-uncertainty|Measurement Uncertainty and Error Propagation]]).
 
 After this lesson you will be able to:
 
@@ -111,7 +111,7 @@ With the tutorial's convention, the columns of J are (−lᵢ sin qᵢ, lᵢ cos
 
 A **task-based performance index** scores the arm at the poses the task actually uses, rather than over its whole workspace. The manipulability at the task pose is a natural one: here **w = 2.12**.
 
-**Error propagation:** small joint errors δq move the hand by δx ≈ J δq — the Jacobian is the sensitivity, exactly as partial derivatives were in lesson 15. If every joint may be off by 0.01 rad, independently, the root-sum-square of each row gives
+**Error propagation:** small joint errors δq move the hand by δx ≈ J δq — the Jacobian is the sensitivity, exactly as partial derivatives were in lesson 8. If every joint may be off by 0.01 rad, independently, the root-sum-square of each row gives
 
 $$\delta x = 0.0169\ \text{m}, \qquad \delta y = 0.0125\ \text{m}, \qquad \lVert\delta\mathbf{x}\rVert = 0.021\ \text{m}$$
 
@@ -226,17 +226,17 @@ You are done when you can bound and estimate a workspace, compute and rank joint
 
 Recap: workspace bound ½πR_max² (planar, half-plane links); one pose is one point; JPI = range/length; w = √det(JJᵀ); δx ≈ Jδq, combined by root-sum-square; use the indices to choose link lengths, joint limits, encoders and task poses.
 
-Next, [[mechatronics/21-parallel-manipulators|Parallel Manipulators]] — then dynamics, grasping, and finally motion around obstacles.
+Next, [[mechatronics/22-parallel-manipulators|Parallel Manipulators]] — then dynamics, grasping, and finally motion around obstacles.
 
 ## Related
 <!-- bite: 5b3abaac-a024-48a9-bef0-33fbd9214cc8 -->
 
-- [[mechatronics/15-measurement-uncertainty|Measurement Uncertainty and Error Propagation]]: the root-sum-square rule used here.
+- [[mechatronics/08-measurement-uncertainty|Measurement Uncertainty and Error Propagation]]: the root-sum-square rule used here.
 - [[mechatronics/20-redundancy-and-singularities|Redundancy and Singularities]]: manipulability.
 
 ## About this lesson
 <!-- bite: 35e36db3-7523-440b-87fc-33e5e6939e6b -->
 
-**Level:** trigonometry, small matrices and error propagation. It covers workspace bounds and numerical estimation, the joint performance index, manipulability at a pose, task-based indices and error propagation, and design improvement, worked through the T_4 tutorial questions. The tutorial leaves some quantities open (the task pose in Q4, and "workspace volume" for a single pose in Q1(b)); this lesson states its choices. It is lesson 25 — numbered last because it was added after the rest, but read it after lesson 20. Every number is checked in `scripts/diagrams/mechatronics_robotics.py`, which also computes the workspace area.
+**Level:** trigonometry, small matrices and error propagation. It covers workspace bounds and numerical estimation, the joint performance index, manipulability at a pose, task-based indices and error propagation, and design improvement, worked through the T_4 tutorial questions. The tutorial leaves some quantities open (the task pose in Q4, and "workspace volume" for a single pose in Q1(b)); this lesson states its choices. It is lesson 21, right after lesson 20, whose Jacobian and manipulability it uses. It was written after the rest and numbered 25 until 2026-12-01. Every number is checked in `scripts/diagrams/mechatronics_robotics.py`, which also computes the workspace area.
 
 **Source:** T_4, "Manipulator Performance Evaluation and Optimization" tutorial questions by Dr John Ogbemhe (University of Lagos SSG 515/519), Questions 1–5.

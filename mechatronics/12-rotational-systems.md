@@ -11,7 +11,7 @@ A motor driving a fan through a long shaft, a car's drivetrain, a robot joint tu
 ## Before you start
 <!-- bite: ffe03cd4-af1e-4bda-903b-07887d293135 -->
 
-You should know the rotational elements ([[mechatronics/08-mechanical-system-elements|Mechanical System Elements]]), the node rule for networks ([[mechatronics/09-translational-systems|Translational Systems]]) and how to derive a transfer function ([[mechatronics/10-transfer-functions|Transfer Functions]]).
+You should know the rotational elements ([[mechatronics/09-mechanical-system-elements|Mechanical System Elements]]), the node rule for networks ([[mechatronics/10-translational-systems|Translational Systems]]) and how to derive a transfer function ([[mechatronics/11-transfer-functions|Transfer Functions]]).
 
 After this lesson you will be able to:
 
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What changes, and what does not
 <!-- bite: 91851fb1-4672-482b-9a4b-b6a7f46cd3bc -->
 
-Remember the pattern from lesson 8? Inertia uses the second derivative, the damper the first, the spring the angle itself. Nothing about the method changes for rotation. You swap the words:
+Remember the pattern from lesson 9? Inertia uses the second derivative, the damper the first, the spring the angle itself. Nothing about the method changes for rotation. You swap the words:
 
 1. force F → torque T;
 2. displacement x → angle θ;
@@ -307,17 +307,17 @@ You are done when you can write the torque equations and network of a rotational
 
 Recap: torque, angle and inertia replace force, displacement and mass; one node per angle; J–K–f gives θ₁/T = (fs + K)/[s(Jfs² + JKs + Kf)]; the three-inertia answer has an s² factor because nothing holds the assembly to ground.
 
-Next, [[mechatronics/16-block-diagram-reduction|Block Diagram Reduction]] shows how a control system built from many transfer functions collapses to one — the skill tested in Quiz 1.
+Next, [[mechatronics/13-block-diagram-reduction|Block Diagram Reduction]] shows how a control system built from many transfer functions collapses to one — the skill tested in Quiz 1.
 
 ## Related
 <!-- bite: 9e95b575-b7ab-4e03-afd6-98fa1b02b548 -->
 
-- [[mechatronics/12-electrical-systems-and-analogies|Electrical Systems and the Two Analogies]]: the exam's "analogous electrical circuits" for these rotational systems.
+- [[mechatronics/14-electrical-systems-and-analogies|Electrical Systems and the Two Analogies]]: the exam's "analogous electrical circuits" for these rotational systems.
 - [[robotics/08-dynamics|Robotics: Dynamics]]: torques in a robot arm.
 
 ## About this lesson
 <!-- bite: 37249b27-28a3-4f8a-90a0-1b9c62a072f8 -->
 
-**Level:** calculus and Laplace transforms. It covers the rotational elements in action, the disc–shaft–damper, the exam's J–K–f system (equations, network and transfer function), two inertias on a shaft, and the three-inertia class example worked in full. It is lesson 11, in section C. Every transfer function here is checked numerically in `scripts/diagrams/mechatronics_models.py`.
+**Level:** calculus and Laplace transforms. It covers the rotational elements in action, the disc–shaft–damper, the exam's J–K–f system (equations, network and transfer function), two inertias on a shaft, and the three-inertia class example worked in full. It is lesson 12, in section C. Every transfer function here is checked numerically in `scripts/diagrams/mechatronics_models.py`.
 
 **Source:** University of Lagos SSG 415 "Mathematical Models of Physical Systems" whiteboard notes (rotational disc–shaft–damper, Example 2), Mechatronics Class Example 1 (three-inertia system and its solution), SSG 415 Quiz 2 (Questions 8–10), practice Questions 2 and 4, and the exam question banks (2020/21 and 2023/24 Question 2).

@@ -217,7 +217,7 @@ You are done when you can find the squeeze force from friction, explain equilibr
 
 Recap: friction holds if 2μN ≥ W; a still object needs zero net force and torque; force closure resists any disturbance using friction, form closure by geometry alone; tutorials: τᵢ = rᵢFᵢ, ΣFᵢ, Q = Σ|Pᵢ|Fᵢ against thresholds.
 
-Next, [[mechatronics/24-compliant-motion-and-obstacle-avoidance|Compliant Motion and Obstacle Avoidance]] — the last lesson — moves the robot through the world: around obstacles, within joint limits, and gently against surfaces.
+Next, [[mechatronics/25-compliant-motion-and-obstacle-avoidance|Compliant Motion and Obstacle Avoidance]] — the last lesson — moves the robot through the world: around obstacles, within joint limits, and gently against surfaces.
 
 ## Related
 <!-- bite: bb964255-e0b1-47bd-aa9a-97582cc2907b -->
@@ -228,6 +228,6 @@ Next, [[mechatronics/24-compliant-motion-and-obstacle-avoidance|Compliant Motion
 ## About this lesson
 <!-- bite: 8f1beb59-d286-4b1d-a632-a69fe692b2c2 -->
 
-**Level:** forces, torques and vectors. It covers contact and friction, equilibrium, force and form closure, the grasp matrix, the T_5 tutorial measures (finger torque, total grasp force, grasp quality) worked for Q1–Q5, and dexterity. The tutorial sheet gives questions without the theory or every formula, so the theory here is the standard treatment, and the tutorial's indices are labelled as the course's simplified measures. It is lesson 23, in section F. Every number is checked in `scripts/diagrams/mechatronics_robotics.py`.
+**Level:** forces, torques and vectors. It covers contact and friction, equilibrium, force and form closure, the grasp matrix, the T_5 tutorial measures (finger torque, total grasp force, grasp quality) worked for Q1–Q5, and dexterity. The tutorial sheet gives questions without the theory or every formula, so the theory here is the standard treatment, and the tutorial's indices are labelled as the course's simplified measures. It is lesson 24, in section F. Every number is checked in `scripts/diagrams/mechatronics_robotics.py`.
 
 **Source:** T_5, "Multi-Fingered Hand Grasping and Manipulation" tutorial questions by Dr John Ogbemhe (University of Lagos SSG 515/519), Questions 1–5.

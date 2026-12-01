@@ -201,7 +201,7 @@ Next, [[mechatronics/18-forward-and-inverse-kinematics|Forward and Inverse Kinem
 <!-- bite: 8dcbbe87-3427-4314-8bd8-54d5d9c565b5 -->
 
 - [[robotics/01-what-robotics-actually-is|What Robotics Actually Is]]: the wider picture of robots.
-- [[mechatronics/21-parallel-manipulators|Parallel Manipulators]]: the parallel build analysed.
+- [[mechatronics/22-parallel-manipulators|Parallel Manipulators]]: the parallel build analysed.
 
 ## About this lesson
 <!-- bite: 5cd7bef1-8257-40aa-8290-1902809c20e5 -->
