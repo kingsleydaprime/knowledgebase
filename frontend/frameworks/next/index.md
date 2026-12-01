@@ -29,7 +29,7 @@ app/
 
 **Rendering is per route, not per app.** Static, dynamic, or revalidating — and mixing them deliberately is the whole point → [[frontend/06-rendering/01-rendering-strategies|rendering strategies]].
 
-**Server Actions** let a form call a server function directly, with no API route. Convenient, and **they are public HTTP endpoints** — authorise inside them exactly as you would a route handler → [[backend/08-cross-cutting/01-validation-and-dtos|validation]].
+**Server Actions** let a form call a server function directly, with no API route. Convenient, and **they are public HTTP endpoints** — authorise inside them exactly as you would a route handler → [[backend/08-cross-cutting/01-validation-and-dtos-1/index|validation]].
 
 **Caching is the hard part.** Next has had several caching layers with defaults that changed across versions, and "why is my data stale" is the most common complaint. **Read your version's caching docs specifically** — this is the area where an out-of-date tutorial will hurt you most.
 

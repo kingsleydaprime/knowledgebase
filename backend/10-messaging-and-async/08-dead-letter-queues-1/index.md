@@ -260,7 +260,7 @@ The dead letters are now kept, with their reason. Two jobs remain: finding out w
 
 - [[backend/10-messaging-and-async/02-queues-and-workers-2/index|Queues and Workers 2]]: a `failed` status after 5 attempts, the same idea in a table.
 - [[backend/10-messaging-and-async/07-azure-service-bus/index|Azure Service Bus]]: a dead-letter sub-queue on every queue.
-- [[backend/08-cross-cutting/03-error-handling|Error Handling]]: telling kinds of failure apart.
+- [[backend/08-cross-cutting/04-error-handling/index|Error Handling]]: telling kinds of failure apart.
 
 ## About this lesson
 <!-- bite: 8f0e5aa4-63b6-43cf-8cae-97b798916148 -->

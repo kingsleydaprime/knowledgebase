@@ -478,7 +478,7 @@ But all our data still lives in arrays that vanish on every restart. Mama added 
 <!-- bite: c678341d-96e4-458d-8075-2361866070e8 -->
 
 - [[backend/frameworks/express/08-data-with-postgres|Next: Data with PostgreSQL]]
-- [[backend/08-cross-cutting/03-error-handling|Error Handling]] — the idea in any framework
+- [[backend/08-cross-cutting/04-error-handling/index|Error Handling]] — the idea in any framework
 - [[backend/frameworks/node/02-error-handling|Error Handling in Node.js]] — the errors Express never sees (process-level)
 
 ## About this lesson

@@ -12,7 +12,7 @@ id: 6aa271be-5a4a-46f1-958e-a94b2ca0023d
 You should have:
 
 1. Finished [[backend/frameworks/axum/06-validation|lesson 6]], so every body goes through `ValidatedJson` and `cargo test` passes.
-2. Read [[backend/08-cross-cutting/03-error-handling|Error Handling]] if you want the idea first. It's not required.
+2. Read [[backend/08-cross-cutting/04-error-handling/index|Error Handling]] if you want the idea first. It's not required.
 
 After this lesson you will be able to:
 
@@ -773,7 +773,7 @@ Everything is still in memory, though, and gone when the server stops. Next less
 
 - [[backend/frameworks/axum/08-data-with-postgres|Next: Data with PostgreSQL]]
 - [[backend/frameworks/net-http/07-errors|The same lesson in net/http]] — wrapped errors, `errors.As`, and handlers that return errors
-- [[backend/08-cross-cutting/03-error-handling|Error Handling]] — the idea, across languages
+- [[backend/08-cross-cutting/04-error-handling/index|Error Handling]] — the idea, across languages
 - [[backend/frameworks/axum/03-middleware|Middleware]] — why the order of layers decides what each sees
 
 ## About this lesson

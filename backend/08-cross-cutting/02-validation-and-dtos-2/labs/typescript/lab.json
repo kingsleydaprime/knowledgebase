@@ -1,0 +1,5 @@
+{
+  "lesson": "backend/08-cross-cutting/02-validation-and-dtos-2/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["dto.ts"]
+}

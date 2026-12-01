@@ -12,7 +12,7 @@ id: ac1c7535-3e50-4ca4-9562-fd1cba10fbf9
 You should have:
 
 1. Finished [[backend/frameworks/axum/05-state-and-dependency-injection|lesson 5]], so Mama Put has stores behind traits, one `AppState`, and `cargo test` passes.
-2. Read [[backend/08-cross-cutting/01-validation-and-dtos|Validation and DTOs]] if you want the idea before the Rust version. It's not required.
+2. Read [[backend/08-cross-cutting/01-validation-and-dtos-1/index|Validation and DTOs]] if you want the idea before the Rust version. It's not required.
 
 After this lesson you will be able to:
 
@@ -531,7 +531,7 @@ But look at the refusals. A bad field is `{"error", "fields"}`; a missing dish i
 
 - [[backend/frameworks/axum/07-errors|Next: Errors and Structured Responses]]
 - [[backend/frameworks/net-http/06-validation|The same lesson in net/http]] — a strict decoder by hand, and validator's struct tags
-- [[backend/08-cross-cutting/01-validation-and-dtos|Validation and DTOs]] — the idea, and where each check belongs
+- [[backend/08-cross-cutting/01-validation-and-dtos-1/index|Validation and DTOs]] — the idea, and where each check belongs
 - [[backend/frameworks/axum/02-routing-and-extractors|Routing and Extractors]] — the extractors this lesson builds on
 
 ## About this lesson

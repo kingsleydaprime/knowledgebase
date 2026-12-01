@@ -279,7 +279,7 @@ That completes the section, and the testing of everything the course has built. 
 <!-- bite: d174c126-a783-4795-9ddc-140f057a1feb -->
 
 - [[backend/12-microservices/03-the-outbox-1/index|The Outbox 1]]: why emails go through a table.
-- [[backend/08-cross-cutting/03-error-handling|Error Handling]]: failing clearly and safely.
+- [[backend/08-cross-cutting/04-error-handling/index|Error Handling]]: failing clearly and safely.
 - [[backend/13-cloud-and-infrastructure/08-a-cloud-provider/index|A Cloud Provider]]: managed backups, and what they don't do for you.
 
 ## About this lesson

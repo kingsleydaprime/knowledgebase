@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="720" height="210" role="img">
+<title>Which scripts run under each policy</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="300.0" y="36.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">page's own script</text>
+<text x="440.0" y="36.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">injected inline</text>
+<text x="580.0" y="36.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">from evil.example</text>
+<text x="200.0" y="76.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">no policy</text>
+<rect x="240.0" y="56.0" width="120.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="300.0" y="76.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">runs</text>
+<rect x="380.0" y="56.0" width="120.0" height="30.0" fill="#fee2e2" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="440.0" y="76.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">runs</text>
+<rect x="520.0" y="56.0" width="120.0" height="30.0" fill="#fee2e2" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="580.0" y="76.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">runs</text>
+<text x="200.0" y="120.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">'unsafe-inline'</text>
+<rect x="240.0" y="100.0" width="120.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="300.0" y="120.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">runs</text>
+<rect x="380.0" y="100.0" width="120.0" height="30.0" fill="#fee2e2" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="440.0" y="120.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">runs</text>
+<rect x="520.0" y="100.0" width="120.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="580.0" y="120.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">blocked</text>
+<text x="200.0" y="164.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">nonce</text>
+<rect x="240.0" y="144.0" width="120.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="300.0" y="164.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">runs</text>
+<rect x="380.0" y="144.0" width="120.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="440.0" y="164.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">blocked</text>
+<rect x="520.0" y="144.0" width="120.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="580.0" y="164.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">blocked</text>
+<text x="360.0" y="200.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">red: an attacker's script that runs</text>
+</svg>

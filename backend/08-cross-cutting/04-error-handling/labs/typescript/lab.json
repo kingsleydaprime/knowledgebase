@@ -1,0 +1,5 @@
+{
+  "lesson": "backend/08-cross-cutting/04-error-handling/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["errors.ts"]
+}

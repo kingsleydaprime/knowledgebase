@@ -112,7 +112,7 @@ Build the image once and start it twice, with `GREETING=staging` and `GREETING=p
 
 <details><summary>What you should see</summary>
 
-The same image answers "staging" in one container and "production" in the other, running as a non-root user. In production the variables carry the database address and secrets, put there by the platform from a secret store, as in [[backend/08-cross-cutting/02-configuration-and-secrets|Configuration and Secrets]]. The image that passed testing is the image that ships, byte for byte.
+The same image answers "staging" in one container and "production" in the other, running as a non-root user. In production the variables carry the database address and secrets, put there by the platform from a secret store, as in [[backend/08-cross-cutting/03-configuration-and-secrets/index|Configuration and Secrets]]. The image that passed testing is the image that ships, byte for byte.
 
 </details>
 

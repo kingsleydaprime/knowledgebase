@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="720" height="190" role="img">
+<title>The first bytes of three files</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="190.0" y="50.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">a real PNG</text>
+<rect x="210.0" y="30.0" width="46.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="233.0" y="50.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">89</text>
+<rect x="262.0" y="30.0" width="46.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="285.0" y="50.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">50</text>
+<rect x="314.0" y="30.0" width="46.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="337.0" y="50.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4E</text>
+<rect x="366.0" y="30.0" width="46.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="389.0" y="50.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">47</text>
+<rect x="418.0" y="30.0" width="46.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="441.0" y="50.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0D</text>
+<rect x="470.0" y="30.0" width="46.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="493.0" y="50.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0A</text>
+<rect x="522.0" y="30.0" width="46.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="545.0" y="50.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1A</text>
+<rect x="574.0" y="30.0" width="46.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="597.0" y="50.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0A</text>
+<text x="190.0" y="96.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">a real JPEG</text>
+<rect x="210.0" y="76.0" width="46.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="233.0" y="96.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">FF</text>
+<rect x="262.0" y="76.0" width="46.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="285.0" y="96.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">D8</text>
+<rect x="314.0" y="76.0" width="46.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="337.0" y="96.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">FF</text>
+<rect x="366.0" y="76.0" width="46.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="389.0" y="96.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">E0</text>
+<text x="190.0" y="142.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">"photo.jpg" (PHP)</text>
+<rect x="210.0" y="122.0" width="46.0" height="30.0" fill="#fee2e2" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="233.0" y="142.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3C</text>
+<rect x="262.0" y="122.0" width="46.0" height="30.0" fill="#fee2e2" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="285.0" y="142.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3F</text>
+<rect x="314.0" y="122.0" width="46.0" height="30.0" fill="#fee2e2" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="337.0" y="142.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">70</text>
+<rect x="366.0" y="122.0" width="46.0" height="30.0" fill="#fee2e2" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="389.0" y="142.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">68</text>
+<rect x="418.0" y="122.0" width="46.0" height="30.0" fill="#fee2e2" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="441.0" y="142.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">70</text>
+<text x="360.0" y="180.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3C 3F 70 68 70 is the text "&lt;?php": no image signature, so it is refused</text>
+</svg>

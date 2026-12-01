@@ -1,0 +1,49 @@
+<svg role="img" width="728pt" height="135pt"
+ viewBox="0.00 0.00 728.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>Parse once, at the boundary</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 710.15,-117.08 710.15,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M87.6,-68.08C87.6,-68.08 12,-68.08 12,-68.08 6,-68.08 0,-62.08 0,-56.08 0,-56.08 0,-43 0,-43 0,-37 6,-31 12,-31 12,-31 87.6,-31 87.6,-31 93.6,-31 99.6,-37 99.6,-43 99.6,-43 99.6,-56.08 99.6,-56.08 99.6,-62.08 93.6,-68.08 87.6,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="49.8" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">request body</text>
+<text xml:space="preserve" text-anchor="middle" x="49.8" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(unknown)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M281.95,-67.54C281.95,-67.54 148.6,-67.54 148.6,-67.54 142.6,-67.54 136.6,-61.54 136.6,-55.54 136.6,-55.54 136.6,-43.54 136.6,-43.54 136.6,-37.54 142.6,-31.54 148.6,-31.54 148.6,-31.54 281.95,-31.54 281.95,-31.54 287.95,-31.54 293.95,-37.54 293.95,-43.54 293.95,-43.54 293.95,-55.54 293.95,-55.54 293.95,-61.54 287.95,-67.54 281.95,-67.54"/>
+<text xml:space="preserve" text-anchor="middle" x="215.27" y="-43.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">parseOrder(body, now)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M99.85,-49.54C108.45,-49.54 117.64,-49.54 126.92,-49.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="126.7,-52.34 134.7,-49.54 126.7,-46.74 126.7,-52.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M506.05,-99.08C506.05,-99.08 392.2,-99.08 392.2,-99.08 386.2,-99.08 380.2,-93.08 380.2,-87.08 380.2,-87.08 380.2,-74 380.2,-74 380.2,-68 386.2,-62 392.2,-62 392.2,-62 506.05,-62 506.05,-62 512.05,-62 518.05,-68 518.05,-74 518.05,-74 518.05,-87.08 518.05,-87.08 518.05,-93.08 512.05,-99.08 506.05,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="449.12" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">422: every bad field</text>
+<text xml:space="preserve" text-anchor="middle" x="449.12" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">at once</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M294.45,-59.99C318.93,-63.27 345.93,-66.88 370.38,-70.14"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="369.81,-72.89 378.11,-71.18 370.55,-67.34 369.81,-72.89"/>
+<text xml:space="preserve" text-anchor="middle" x="337.07" y="-69.53" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">errors</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M505.67,-37.08C505.67,-37.08 392.57,-37.08 392.57,-37.08 386.57,-37.08 380.57,-31.08 380.57,-25.08 380.57,-25.08 380.57,-12 380.57,-12 380.57,-6 386.57,0 392.57,0 392.57,0 505.67,0 505.67,0 511.67,0 517.67,-6 517.67,-12 517.67,-12 517.67,-25.08 517.67,-25.08 517.67,-31.08 511.67,-37.08 505.67,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="449.12" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">service</text>
+<text xml:space="preserve" text-anchor="middle" x="449.12" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(takes a NewOrder)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M294.45,-39.09C319.04,-35.8 346.18,-32.17 370.73,-28.89"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="370.94,-31.69 378.49,-27.85 370.19,-26.14 370.94,-31.69"/>
+<text xml:space="preserve" text-anchor="middle" x="337.07" y="-36.7" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">NewOrder</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M680.15,-37.08C680.15,-37.08 567.05,-37.08 567.05,-37.08 561.05,-37.08 555.05,-31.08 555.05,-25.08 555.05,-25.08 555.05,-12 555.05,-12 555.05,-6 561.05,0 567.05,0 567.05,0 680.15,0 680.15,0 686.15,0 692.15,-6 692.15,-12 692.15,-12 692.15,-25.08 692.15,-25.08 692.15,-31.08 686.15,-37.08 680.15,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="623.6" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">database code</text>
+<text xml:space="preserve" text-anchor="middle" x="623.6" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(takes a NewOrder)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M518.29,-18.54C527.17,-18.54 536.31,-18.54 545.32,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="545.13,-21.34 553.13,-18.54 545.13,-15.74 545.13,-21.34"/>
+</g>
+</g>
+</svg>

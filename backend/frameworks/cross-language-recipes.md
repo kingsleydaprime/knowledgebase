@@ -124,7 +124,7 @@ token, err := jwt.Parse(raw, func(t *jwt.Token) (any, error) {
 
 ---
 
-## 4. Security headers and CORS → [[backend/08-cross-cutting/04-security-headers-and-cors|the concepts]]
+## 4. Security headers and CORS → [[backend/08-cross-cutting/05-security-headers-and-cors-1/index|the concepts]]
 
 | Stack | Headers | CORS |
 |---|---|---|
@@ -196,7 +196,7 @@ logger.info({ orderId: id, customerId: cust }, "order created");  // pino
 
 **`OrderId` stays queryable.** An interpolated string is only greppable — and it formats even when the level is disabled, which costs you on a hot path.
 
-**Propagate a trace ID through everything**, and return it in error bodies → [[backend/08-cross-cutting/03-error-handling|note 03]]. OpenTelemetry has an SDK for all six.
+**Propagate a trace ID through everything**, and return it in error bodies → [[backend/08-cross-cutting/04-error-handling/index|note 03]]. OpenTelemetry has an SDK for all six.
 
 ---
 

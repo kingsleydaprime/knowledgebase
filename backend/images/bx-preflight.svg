@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img">
+<title>A preflight, then the real request</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="150.0" y="30.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">browser, page on app.mamaput.example</text>
+<line x1="150.0" y1="42.0" x2="150.0" y2="280.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="570.0" y="30.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">api.mamaput.example</text>
+<line x1="570.0" y1="42.0" x2="570.0" y2="280.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="150.0" y1="70.0" x2="570.0" y2="70.0" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M562,65 L570,70 L562,75" stroke="#1f2933" stroke-width="1.6" fill="none"/>
+<text x="360.0" y="62.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">OPTIONS /orders/7  Origin, Access-Control-Request-Method: PATCH</text>
+<line x1="570.0" y1="125.0" x2="150.0" y2="125.0" stroke="#059669" stroke-width="1.6"/>
+<path d="M158,120 L150,125 L158,130" stroke="#059669" stroke-width="1.6" fill="none"/>
+<text x="360.0" y="117.0" font-size="11" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">204  Allow-Origin: app.mamaput.example, Allow-Methods, Max-Age: 86400</text>
+<line x1="150.0" y1="180.0" x2="570.0" y2="180.0" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M562,175 L570,180 L562,185" stroke="#1f2933" stroke-width="1.6" fill="none"/>
+<text x="360.0" y="172.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">PATCH /orders/7  Cookie: session=…</text>
+<line x1="570.0" y1="235.0" x2="150.0" y2="235.0" stroke="#059669" stroke-width="1.6"/>
+<path d="M158,230 L150,235 L158,240" stroke="#059669" stroke-width="1.6" fill="none"/>
+<text x="360.0" y="227.0" font-size="11" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">200  Allow-Origin: app.mamaput.example, Allow-Credentials: true</text>
+<text x="360.0" y="292.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the page may read the answer; for the next day the browser can skip the preflight</text>
+</svg>

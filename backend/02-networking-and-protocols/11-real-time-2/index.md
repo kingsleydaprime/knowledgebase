@@ -273,7 +273,7 @@ The connection is open, but nobody can say anything yet. WebSocket messages trav
 ## Related
 <!-- bite: a5f079d6-ce24-4d13-b628-e7dff40480e0 -->
 
-- [[backend/08-cross-cutting/04-security-headers-and-cors|Security Headers and CORS]]: why CORS protects `fetch` but not WebSockets.
+- [[backend/08-cross-cutting/06-security-headers-and-cors-2/index|Security Headers and CORS 2]]: why CORS protects `fetch` but not WebSockets.
 - [[networking/11-http-evolution/index|Networking: HTTP and Its Evolution]]: the Upgrade mechanism in HTTP/1.1.
 
 ## About this lesson

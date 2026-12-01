@@ -487,8 +487,8 @@ Which means we can finally build the scary things with confidence. And the scari
 <!-- bite: 07fca867-5dc1-49a2-b59f-49e97dd6c800 -->
 
 - [[backend/frameworks/express/17-payments-and-webhooks|Next: Payments and Webhooks]]
-- [[backend/15-testing-and-hardening/02-testing-a-backend|Testing a Backend]] — the idea in any framework
-- [[backend/15-testing-and-hardening/03-load-and-performance-testing|Load and Performance Testing]] — the tests that ask "how many customers before it falls over?"
+- [[backend/15-testing-and-hardening/02-testing-a-backend/index|Testing a Backend]] — the idea in any framework
+- [[backend/15-testing-and-hardening/03-load-and-performance-testing/index|Load and Performance Testing]] — the tests that ask "how many customers before it falls over?"
 
 ## About this lesson
 <!-- bite: dc2b53e1-2801-4efc-b924-1ec6d4ffd170 -->

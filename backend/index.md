@@ -111,11 +111,14 @@ How a request physically travels, built by hand in a small `wire/` folder. See t
 
 ### 08. Things Every Feature Needs
 
-- [[backend/08-cross-cutting/01-validation-and-dtos|Validation and DTOs]]: checking incoming data before using it.
-- [[backend/08-cross-cutting/02-configuration-and-secrets|Configuration and Secrets]]: settings and passwords that shouldn't be written into the code.
-- [[backend/08-cross-cutting/03-error-handling|Error Handling]]: failing clearly and safely, without leaking internal details.
-- [[backend/08-cross-cutting/04-security-headers-and-cors|Security Headers and CORS]]: browser rules that protect users, and how to allow other websites to call your API.
-- [[backend/08-cross-cutting/05-file-uploads|File Uploads]]: accepting files from users safely.
+- [[backend/08-cross-cutting/01-validation-and-dtos-1/index|01 — Validation and DTOs 1: Parse, Don't Validate]]: Turning a request body into a typed value, every error at once.
+- [[backend/08-cross-cutting/02-validation-and-dtos-2/index|02 — Validation and DTOs 2: DTOs, Mass Assignment and Leaks]]: Separate shapes for what comes in, what's stored and what goes out.
+- [[backend/08-cross-cutting/03-configuration-and-secrets/index|03 — Configuration and Secrets: Settings Read Once, Keys Never Shown]]: Settings checked at startup, secrets kept out of code and logs.
+- [[backend/08-cross-cutting/04-error-handling/index|04 — Error Handling: One Way Out for Every Failure]]: One handler, stable codes, deadlines on dependencies, trace ids.
+- [[backend/08-cross-cutting/05-security-headers-and-cors-1/index|05 — Security Headers and CORS 1: Headers and a Content Security Policy]]: The headers that switch off browser attacks.
+- [[backend/08-cross-cutting/06-security-headers-and-cors-2/index|06 — Security Headers and CORS 2: CORS and CSRF]]: What CORS protects, and stopping forged requests.
+- [[backend/08-cross-cutting/07-file-uploads-1/index|07 — File Uploads 1: What the File Really Is]]: Checking a file by its bytes and its real size.
+- [[backend/08-cross-cutting/08-file-uploads-2/index|08 — File Uploads 2: Signed URLs, Checking After, Serving Safely]]: Uploads straight to storage, and serving files safely.
 
 Monitoring is taught in [[architecture/02-building-blocks/index|Architecture: building blocks]] and [[devops/07-observability/index|DevOps: observability]]; caching and background jobs have their own sections, 09 and 10, below.
 

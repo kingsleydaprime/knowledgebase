@@ -10,9 +10,9 @@
 
 <!-- COVERAGE:START -->
 
-**40 of 562 single-language lessons have a companion.**
+**40 of 615 single-language lessons have a companion.**
 
-By area: backend 187 · dsa 67 · machine-learning 39 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · game-development 2 · programming-language-theory 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1 · research 1
+By area: backend 240 · dsa 67 · machine-learning 39 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · game-development 2 · programming-language-theory 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1 · research 1
 
 | Priority | Lesson | Written in | Companion |
 |---|---|---|---|
@@ -56,6 +56,7 @@ By area: backend 187 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | SWE 103 core | [[networking/11-http-evolution/index\|networking/11-http-evolution/index]] | TS/JS | [[networking/11-http-evolution/in-other-languages\|✅]] |
 | SWE 103 core | [[networking/12-tls-and-transport-security/index\|networking/12-tls-and-transport-security/index]] | TS/JS | [[networking/12-tls-and-transport-security/in-other-languages\|✅]] |
 | SWE 101 optional | [[architecture/03-architectural-patterns/05-transactional-outbox/index\|architecture/03-architectural-patterns/05-transactional-outbox/index]] | TS/JS | [[architecture/03-architectural-patterns/05-transactional-outbox/in-other-languages\|✅]] |
+| SWE 101 optional | [[backend/15-testing-and-hardening/02-testing-a-backend/index\|backend/15-testing-and-hardening/02-testing-a-backend/index]] | TS/JS | — |
 | SWE 101 optional | [[concepts/01-best-practices/01-clean-code/index\|concepts/01-best-practices/01-clean-code/index]] | TS/JS | — |
 | SWE 101 optional | [[concepts/02-design-patterns/01-creational-patterns/index\|concepts/02-design-patterns/01-creational-patterns/index]] | TS/JS | — |
 | SWE 102 optional | [[ai-engineering/06-rag-and-embeddings/index\|ai-engineering/06-rag-and-embeddings/index]] | TS/JS | [[ai-engineering/06-rag-and-embeddings/in-other-languages\|✅]] |
@@ -121,8 +122,14 @@ By area: backend 187 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | other | [[backend/06-data-modelling/08-read-replicas-2/index\|backend/06-data-modelling/08-read-replicas-2/index]] | TS/JS | — |
 | other | [[backend/06-data-modelling/09-sharding-1/index\|backend/06-data-modelling/09-sharding-1/index]] | TS/JS | — |
 | other | [[backend/06-data-modelling/10-sharding-2/index\|backend/06-data-modelling/10-sharding-2/index]] | TS/JS | — |
-| other | [[backend/08-cross-cutting/01-validation-and-dtos\|backend/08-cross-cutting/01-validation-and-dtos]] | TS/JS | — |
-| other | [[backend/08-cross-cutting/02-configuration-and-secrets\|backend/08-cross-cutting/02-configuration-and-secrets]] | TS/JS | — |
+| other | [[backend/08-cross-cutting/01-validation-and-dtos-1/index\|backend/08-cross-cutting/01-validation-and-dtos-1/index]] | TS/JS | — |
+| other | [[backend/08-cross-cutting/02-validation-and-dtos-2/index\|backend/08-cross-cutting/02-validation-and-dtos-2/index]] | TS/JS | — |
+| other | [[backend/08-cross-cutting/03-configuration-and-secrets/index\|backend/08-cross-cutting/03-configuration-and-secrets/index]] | TS/JS | — |
+| other | [[backend/08-cross-cutting/04-error-handling/index\|backend/08-cross-cutting/04-error-handling/index]] | TS/JS | — |
+| other | [[backend/08-cross-cutting/05-security-headers-and-cors-1/index\|backend/08-cross-cutting/05-security-headers-and-cors-1/index]] | TS/JS | — |
+| other | [[backend/08-cross-cutting/06-security-headers-and-cors-2/index\|backend/08-cross-cutting/06-security-headers-and-cors-2/index]] | TS/JS | — |
+| other | [[backend/08-cross-cutting/07-file-uploads-1/index\|backend/08-cross-cutting/07-file-uploads-1/index]] | TS/JS | — |
+| other | [[backend/08-cross-cutting/08-file-uploads-2/index\|backend/08-cross-cutting/08-file-uploads-2/index]] | TS/JS | — |
 | other | [[backend/09-caching/01-redis-1/index\|backend/09-caching/01-redis-1/index]] | TS/JS | — |
 | other | [[backend/09-caching/02-cache-aside-1/index\|backend/09-caching/02-cache-aside-1/index]] | TS/JS | — |
 | other | [[backend/09-caching/03-cache-aside-2/index\|backend/09-caching/03-cache-aside-2/index]] | TS/JS | — |
@@ -133,7 +140,53 @@ By area: backend 187 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | other | [[backend/09-caching/08-distributed-caching-2/index\|backend/09-caching/08-distributed-caching-2/index]] | TS/JS | — |
 | other | [[backend/10-messaging-and-async/01-queues-and-workers-1/index\|backend/10-messaging-and-async/01-queues-and-workers-1/index]] | TS/JS | — |
 | other | [[backend/10-messaging-and-async/02-queues-and-workers-2/index\|backend/10-messaging-and-async/02-queues-and-workers-2/index]] | TS/JS | — |
-| other | [[backend/15-testing-and-hardening/03-load-and-performance-testing\|backend/15-testing-and-hardening/03-load-and-performance-testing]] | TS/JS | — |
+| other | [[backend/10-messaging-and-async/03-rabbitmq-1/index\|backend/10-messaging-and-async/03-rabbitmq-1/index]] | TS/JS | — |
+| other | [[backend/10-messaging-and-async/04-rabbitmq-2/index\|backend/10-messaging-and-async/04-rabbitmq-2/index]] | TS/JS | — |
+| other | [[backend/10-messaging-and-async/05-kafka-1/index\|backend/10-messaging-and-async/05-kafka-1/index]] | TS/JS | — |
+| other | [[backend/10-messaging-and-async/06-kafka-2/index\|backend/10-messaging-and-async/06-kafka-2/index]] | TS/JS | — |
+| other | [[backend/10-messaging-and-async/07-azure-service-bus/index\|backend/10-messaging-and-async/07-azure-service-bus/index]] | TS/JS | — |
+| other | [[backend/10-messaging-and-async/08-dead-letter-queues-1/index\|backend/10-messaging-and-async/08-dead-letter-queues-1/index]] | TS/JS | — |
+| other | [[backend/10-messaging-and-async/09-dead-letter-queues-2/index\|backend/10-messaging-and-async/09-dead-letter-queues-2/index]] | TS/JS | — |
+| other | [[backend/11-system-design/01-horizontal-scaling-1/index\|backend/11-system-design/01-horizontal-scaling-1/index]] | TS/JS | — |
+| other | [[backend/11-system-design/02-horizontal-scaling-2/index\|backend/11-system-design/02-horizontal-scaling-2/index]] | TS/JS | — |
+| other | [[backend/11-system-design/03-load-balancing-1/index\|backend/11-system-design/03-load-balancing-1/index]] | TS/JS | — |
+| other | [[backend/11-system-design/04-load-balancing-2/index\|backend/11-system-design/04-load-balancing-2/index]] | TS/JS | — |
+| other | [[backend/11-system-design/05-service-discovery/index\|backend/11-system-design/05-service-discovery/index]] | TS/JS | — |
+| other | [[backend/11-system-design/06-cqrs-1/index\|backend/11-system-design/06-cqrs-1/index]] | TS/JS | — |
+| other | [[backend/11-system-design/07-cqrs-2/index\|backend/11-system-design/07-cqrs-2/index]] | TS/JS | — |
+| other | [[backend/11-system-design/08-event-driven-architecture-1/index\|backend/11-system-design/08-event-driven-architecture-1/index]] | TS/JS | — |
+| other | [[backend/11-system-design/09-event-driven-architecture-2/index\|backend/11-system-design/09-event-driven-architecture-2/index]] | TS/JS | — |
+| other | [[backend/12-microservices/01-service-boundaries-1/index\|backend/12-microservices/01-service-boundaries-1/index]] | TS/JS | — |
+| other | [[backend/12-microservices/02-service-boundaries-2/index\|backend/12-microservices/02-service-boundaries-2/index]] | TS/JS | — |
+| other | [[backend/12-microservices/03-the-outbox-1/index\|backend/12-microservices/03-the-outbox-1/index]] | TS/JS | — |
+| other | [[backend/12-microservices/04-the-outbox-2/index\|backend/12-microservices/04-the-outbox-2/index]] | TS/JS | — |
+| other | [[backend/12-microservices/05-distributed-transactions/index\|backend/12-microservices/05-distributed-transactions/index]] | TS/JS | — |
+| other | [[backend/12-microservices/06-sagas-1/index\|backend/12-microservices/06-sagas-1/index]] | TS/JS | — |
+| other | [[backend/12-microservices/07-sagas-2/index\|backend/12-microservices/07-sagas-2/index]] | TS/JS | — |
+| other | [[backend/12-microservices/08-api-gateways/index\|backend/12-microservices/08-api-gateways/index]] | TS/JS | — |
+| other | [[backend/13-cloud-and-infrastructure/02-containers-2/index\|backend/13-cloud-and-infrastructure/02-containers-2/index]] | TS/JS | — |
+| other | [[backend/13-cloud-and-infrastructure/04-kubernetes-2/index\|backend/13-cloud-and-infrastructure/04-kubernetes-2/index]] | TS/JS | — |
+| other | [[backend/13-cloud-and-infrastructure/07-ci-cd-2/index\|backend/13-cloud-and-infrastructure/07-ci-cd-2/index]] | TS/JS | — |
+| other | [[backend/14-production-engineering/01-observability-1/index\|backend/14-production-engineering/01-observability-1/index]] | TS/JS | — |
+| other | [[backend/14-production-engineering/02-observability-2/index\|backend/14-production-engineering/02-observability-2/index]] | TS/JS | — |
+| other | [[backend/14-production-engineering/03-distributed-tracing/index\|backend/14-production-engineering/03-distributed-tracing/index]] | TS/JS | — |
+| other | [[backend/14-production-engineering/04-slos-and-slis/index\|backend/14-production-engineering/04-slos-and-slis/index]] | TS/JS | — |
+| other | [[backend/14-production-engineering/05-chaos-testing/index\|backend/14-production-engineering/05-chaos-testing/index]] | TS/JS | — |
+| other | [[backend/14-production-engineering/06-profiling/index\|backend/14-production-engineering/06-profiling/index]] | TS/JS | — |
+| other | [[backend/15-testing-and-hardening/03-load-and-performance-testing/index\|backend/15-testing-and-hardening/03-load-and-performance-testing/index]] | TS/JS | — |
+| other | [[backend/15-testing-and-hardening/04-testing-a-backend-2/index\|backend/15-testing-and-hardening/04-testing-a-backend-2/index]] | TS/JS | — |
+| other | [[backend/15-testing-and-hardening/05-load-testing-2/index\|backend/15-testing-and-hardening/05-load-testing-2/index]] | TS/JS | — |
+| other | [[backend/15-testing-and-hardening/06-load-testing-3/index\|backend/15-testing-and-hardening/06-load-testing-3/index]] | TS/JS | — |
+| other | [[backend/15-testing-and-hardening/07-breaking-it-accounts-1/index\|backend/15-testing-and-hardening/07-breaking-it-accounts-1/index]] | TS/JS | — |
+| other | [[backend/15-testing-and-hardening/08-breaking-it-accounts-2/index\|backend/15-testing-and-hardening/08-breaking-it-accounts-2/index]] | TS/JS | — |
+| other | [[backend/15-testing-and-hardening/09-breaking-it-input/index\|backend/15-testing-and-hardening/09-breaking-it-input/index]] | TS/JS | — |
+| other | [[backend/15-testing-and-hardening/10-breaking-it-money-and-flaky-networks/index\|backend/15-testing-and-hardening/10-breaking-it-money-and-flaky-networks/index]] | TS/JS | — |
+| other | [[backend/15-testing-and-hardening/11-breaking-it-operations/index\|backend/15-testing-and-hardening/11-breaking-it-operations/index]] | TS/JS | — |
+| other | [[backend/16-build-real-systems/01-a-url-shortener/index\|backend/16-build-real-systems/01-a-url-shortener/index]] | TS/JS | — |
+| other | [[backend/16-build-real-systems/02-payment-processing/index\|backend/16-build-real-systems/02-payment-processing/index]] | TS/JS | — |
+| other | [[backend/16-build-real-systems/03-a-notification-platform/index\|backend/16-build-real-systems/03-a-notification-platform/index]] | TS/JS | — |
+| other | [[backend/16-build-real-systems/04-a-distributed-job-scheduler/index\|backend/16-build-real-systems/04-a-distributed-job-scheduler/index]] | TS/JS | — |
+| other | [[backend/16-build-real-systems/05-a-real-time-messaging-system/index\|backend/16-build-real-systems/05-a-real-time-messaging-system/index]] | TS/JS | — |
 | other | [[backend/frameworks/actix-web/01-actix-web\|backend/frameworks/actix-web/01-actix-web]] | Rust | — |
 | other | [[backend/frameworks/aspnet-core/01-aspnet-core-and-the-pipeline\|backend/frameworks/aspnet-core/01-aspnet-core-and-the-pipeline]] | C# | — |
 | other | [[backend/frameworks/aspnet-core/02-minimal-apis-and-mvc\|backend/frameworks/aspnet-core/02-minimal-apis-and-mvc]] | C# | — |
@@ -284,7 +337,7 @@ By area: backend 187 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | other | [[computer-graphics/07-line-drawing-and-antialiasing-5\|computer-graphics/07-line-drawing-and-antialiasing-5]] | Python | — |
 | other | [[computer-graphics/09-circles-and-polygon-filling\|computer-graphics/09-circles-and-polygon-filling]] | Python | — |
 | other | [[computer-graphics/10-clipping\|computer-graphics/10-clipping]] | Python | — |
-| other | [[computer-graphics/18-curves-4\|computer-graphics/18-curves-4]] | Python | — |
+| other | [[computer-graphics/19-curves-4\|computer-graphics/19-curves-4]] | Python | — |
 | other | [[computer-graphics/mock-exam-1\|computer-graphics/mock-exam-1]] | Python | — |
 | other | [[computer-graphics/mock-exam-2\|computer-graphics/mock-exam-2]] | Python | — |
 | other | [[computer-graphics/mock-exam-3\|computer-graphics/mock-exam-3]] | Python | — |

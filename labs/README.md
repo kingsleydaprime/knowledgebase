@@ -48,6 +48,14 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 
 | Lesson | Command, from the vault root | Needs |
 |---|---|---|
+| [[backend/08-cross-cutting/01-validation-and-dtos-1/index\|Validation and DTOs 1]] | `python3 labs/run.py validation-and-dtos-1/typescript` | nothing |
+| [[backend/08-cross-cutting/02-validation-and-dtos-2/index\|Validation and DTOs 2]] | `python3 labs/run.py validation-and-dtos-2/typescript` | nothing |
+| [[backend/08-cross-cutting/03-configuration-and-secrets/index\|Configuration and Secrets]] | `python3 labs/run.py configuration-and-secrets/typescript` | nothing |
+| [[backend/08-cross-cutting/04-error-handling/index\|Error Handling]] | `python3 labs/run.py error-handling/typescript` | nothing |
+| [[backend/08-cross-cutting/05-security-headers-and-cors-1/index\|Security Headers and CORS 1]] | `python3 labs/run.py security-headers-and-cors-1/typescript` | nothing |
+| [[backend/08-cross-cutting/06-security-headers-and-cors-2/index\|Security Headers and CORS 2]] | `python3 labs/run.py security-headers-and-cors-2/typescript` | nothing |
+| [[backend/08-cross-cutting/07-file-uploads-1/index\|File Uploads 1]] | `python3 labs/run.py file-uploads-1/typescript` | nothing |
+| [[backend/08-cross-cutting/08-file-uploads-2/index\|File Uploads 2]] | `python3 labs/run.py file-uploads-2/typescript` | nothing |
 | [[backend/10-messaging-and-async/03-rabbitmq-1/index\|RabbitMQ 1]] | `python3 labs/run.py rabbitmq-1/typescript` | RabbitMQ 4 in podman (`rabbitmq:4-alpine`, pulled) |
 | [[backend/10-messaging-and-async/04-rabbitmq-2/index\|RabbitMQ 2]] | `python3 labs/run.py rabbitmq-2/typescript` | RabbitMQ 4 in podman (pulled); restarts the container |
 | [[backend/10-messaging-and-async/05-kafka-1/index\|Kafka 1]] | `python3 labs/run.py kafka-1/typescript` | Kafka in podman (`apache/kafka-native:4.1.1`, pulled) |

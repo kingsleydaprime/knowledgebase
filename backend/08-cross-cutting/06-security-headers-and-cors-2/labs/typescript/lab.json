@@ -1,0 +1,5 @@
+{
+  "lesson": "backend/08-cross-cutting/06-security-headers-and-cors-2/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["cors.ts", "csrf.ts"]
+}

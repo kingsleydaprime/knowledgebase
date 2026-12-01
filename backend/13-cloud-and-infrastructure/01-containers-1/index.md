@@ -250,7 +250,7 @@ The image is small and clean. Running it well is the next part: settings from th
 <!-- bite: 6cc33850-6ffc-4848-9e77-4e20b0352693 -->
 
 - [[devops/03-docker/04-multi-stage-builds|Multi-Stage Builds]]: more on stages in the DevOps subject.
-- [[backend/08-cross-cutting/02-configuration-and-secrets|Configuration and Secrets]]: keeping secrets out of code, and now out of images.
+- [[backend/08-cross-cutting/03-configuration-and-secrets/index|Configuration and Secrets]]: keeping secrets out of code, and now out of images.
 - [[backend/13-cloud-and-infrastructure/02-containers-2/index|Containers 2]]: running the image.
 
 ## About this lesson

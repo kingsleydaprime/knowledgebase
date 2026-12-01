@@ -201,7 +201,7 @@ Now create an order, cancel it with `PATCH`, then try to pay it. You should get 
 
 The 500 says only "Something went wrong on our side". Everything useful (the stack trace, the SQL, the value that broke it) is in your log, keyed by method and URL. Never put those in the response: a stack trace tells an attacker your file layout and library versions, and an error message can contain a password from a connection string.
 
-A later improvement: give each request an id, put it in the log line and in the problem as `instance`, so a customer can quote "request a1b2" and you find their exact error. [[backend/08-cross-cutting/03-error-handling|Error Handling]] goes further: stable error codes, errors from other services, and why expected failures aren't exceptions.
+A later improvement: give each request an id, put it in the log line and in the problem as `instance`, so a customer can quote "request a1b2" and you find their exact error. [[backend/08-cross-cutting/04-error-handling/index|Error Handling]] goes further: stable error codes, errors from other services, and why expected failures aren't exceptions.
 
 ## Check your understanding
 <!-- bite: 941b9820-ac8c-4f21-9c0c-f0d4999efb3c -->
@@ -271,7 +271,7 @@ Every response now has a fixed shape. That's a promise to every client, and prom
 ## Related
 <!-- bite: d487b460-3457-4b88-88e2-60b9ce8ad739 -->
 
-- [[backend/08-cross-cutting/03-error-handling|Error Handling]]: error codes, dependency errors and logging in depth.
+- [[backend/08-cross-cutting/04-error-handling/index|Error Handling]]: error codes, dependency errors and logging in depth.
 - [[backend/07-auth/index|Auth]]: where 401 and 403 come from.
 - [[cybersecurity/14-api-security/index|API security]]: what leaked error details give an attacker.
 

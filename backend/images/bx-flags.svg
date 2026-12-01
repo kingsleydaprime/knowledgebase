@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="720" height="190" role="img">
+<title>Combinations of on/off feature flags</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="190.0" y="49.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1 flag</text>
+<rect x="200.0" y="34.0" width="2.0" height="22.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="210.0" y="50.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<text x="190.0" y="89.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">5 flags</text>
+<rect x="200.0" y="74.0" width="11.6" height="22.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="219.6" y="90.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">32</text>
+<text x="190.0" y="129.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10 flags</text>
+<rect x="200.0" y="114.0" width="370.0" height="22.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="578.0" y="130.0" font-size="12.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1,024</text>
+<text x="360.0" y="176.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Combinations of on/off feature flags</text>
+</svg>

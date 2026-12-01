@@ -1,0 +1,5 @@
+{
+  "lesson": "backend/08-cross-cutting/08-file-uploads-2/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["signed.ts"]
+}

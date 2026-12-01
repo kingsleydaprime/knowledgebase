@@ -257,7 +257,7 @@ Logs tell you what happened to one request. They're a poor way to ask "how many 
 <!-- bite: 8f1bed27-3075-4cbf-9df7-9b06efe37005 -->
 
 - [[devops/07-observability/index|Observability]]: the stack that stores and searches logs.
-- [[backend/08-cross-cutting/03-error-handling|Error Handling]]: what to log when something fails.
+- [[backend/08-cross-cutting/04-error-handling/index|Error Handling]]: what to log when something fails.
 - [[backend/12-microservices/08-api-gateways/index|API Gateways]]: where a request's id is first given.
 
 ## About this lesson

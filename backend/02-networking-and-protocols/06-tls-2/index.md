@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What serving HTTPS involves
 <!-- bite: b520e316-f74d-45a0-91d2-677069d9f797 -->
 
-A server doing TLS needs two files. The **certificate** is public: it's sent to every client. The **private key** is secret: it proves the certificate is yours. Lose control of the key and anyone can pretend to be you, so it's treated like a password (see [[backend/08-cross-cutting/02-configuration-and-secrets|Configuration and Secrets]]).
+A server doing TLS needs two files. The **certificate** is public: it's sent to every client. The **private key** is secret: it proves the certificate is yours. Lose control of the key and anyone can pretend to be you, so it's treated like a password (see [[backend/08-cross-cutting/03-configuration-and-secrets/index|Configuration and Secrets]]).
 
 On your laptop you make your own certificate. In production a CA like Let's Encrypt issues one for free, and it expires every 90 days, so renewing it must be automatic.
 
@@ -231,7 +231,7 @@ You've now got a server that's reachable, framed properly and encrypted. But Ada
 
 - [[networking/12-tls-and-transport-security/index|Networking: TLS and Transport Security]]: the protocol in depth.
 - [[devops/02-networking-and-web/03-local-https-tunnels|DevOps: Local HTTPS and Tunnels]]: mkcert and tunnels for testing on a phone.
-- [[backend/08-cross-cutting/04-security-headers-and-cors|Security Headers and CORS]]: HSTS alongside the other security headers.
+- [[backend/08-cross-cutting/05-security-headers-and-cors-1/index|Security Headers and CORS]]: HSTS alongside the other security headers.
 
 ## About this lesson
 <!-- bite: e3d4a4ee-b2e6-46bc-bf64-26cfb3e826ad -->

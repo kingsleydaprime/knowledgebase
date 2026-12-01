@@ -59,7 +59,7 @@ Each thing this course ran by hand, and the AWS service that replaces it:
 4. **Redis** (section 09): **ElastiCache** for Redis or Valkey.
 5. **Queues and events** (section 10): **SQS** for job queues, with dead-letter queues built in; **SNS** or **EventBridge** for events to many subscribers; **Amazon MQ** if you want RabbitMQ itself, or **MSK** for Kafka.
 6. **Uploaded photos**: **S3**, object storage, as in [[devops/08-cloud/03-object-storage-and-direct-uploads|Object Storage and Direct Uploads]].
-7. **Secrets** ([[backend/08-cross-cutting/02-configuration-and-secrets|Configuration and Secrets]]): **Secrets Manager**, read by the containers at start.
+7. **Secrets** ([[backend/08-cross-cutting/03-configuration-and-secrets/index|Configuration and Secrets]]): **Secrets Manager**, read by the containers at start.
 8. **Logs and metrics** (section 14): **CloudWatch**.
 9. **Images** (section 13): **ECR**, a private container registry the pipeline pushes to.
 

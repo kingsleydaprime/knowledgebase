@@ -307,7 +307,7 @@ The breaker protects the orders service from the kitchen. The phone app still ne
 <!-- bite: 11448fda-0e3c-43bb-bbb4-3d8b568eba9e -->
 
 - [[backend/03-api-engineering/09-idempotency-and-retries-2/index|Idempotency and Retries 2]]: building the keys and the retrying client.
-- [[backend/08-cross-cutting/03-error-handling|Error handling]]: which failures to report, and how.
+- [[backend/08-cross-cutting/04-error-handling/index|Error handling]]: which failures to report, and how.
 - [[architecture/04-distributed-systems/index|Distributed systems]]: unknown outcomes in general.
 - [[ai-automation/05-error-handling-and-retries|Error handling and retries in automation]]: the same problem in workflow tools.
 

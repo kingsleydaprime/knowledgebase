@@ -186,7 +186,7 @@ A WebSocket server needs a different load test from an API:
 3. **Fan-out**: with 10,000 connected, publish one event a second and measure how long until the last screen gets it.
 4. **Slow clients**: make some test clients read slowly and check memory stays flat.
 
-Tools such as k6 (which has WebSocket support) and Artillery do all four. Writing these tests is part of [[backend/15-testing-and-hardening/03-load-and-performance-testing|Load and Performance Testing]].
+Tools such as k6 (which has WebSocket support) and Artillery do all four. Writing these tests is part of [[backend/15-testing-and-hardening/03-load-and-performance-testing/index|Load and Performance Testing]].
 
 ## Check your understanding
 <!-- bite: 6e3767f1-4836-4165-b31b-2f55c819a94b -->
@@ -258,7 +258,7 @@ That's the end of Networking and Protocols. You've carried Ada's order from byte
 
 - [[backend/frameworks/express/20-real-time|Express: Real-time Updates]]: the Mama Put kitchen screen with Redis pub/sub.
 - [[architecture/index|Architecture]]: fan-out and pub/sub in whole system designs.
-- [[backend/15-testing-and-hardening/03-load-and-performance-testing|Load and Performance Testing]]: testing all of this under load.
+- [[backend/15-testing-and-hardening/03-load-and-performance-testing/index|Load and Performance Testing]]: testing all of this under load.
 
 ## About this lesson
 <!-- bite: 9418b099-0378-4b00-90a6-30bd772ffa5f -->

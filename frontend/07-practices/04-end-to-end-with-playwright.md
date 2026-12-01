@@ -108,9 +108,9 @@ await page.context().storageState({ path: "auth.json" });
 - **Unique data per test.** `user-${Date.now()}@test.com`, not a hardcoded email — two parallel tests creating the same record collide
 - **Don't depend on test order.** Each test sets up what it needs
 - **Seed via the API, not the UI.** Creating a prerequisite order through fifteen clicks is slow and tests things this test isn't about
-- **Clean up**, or reset the database between runs → [[backend/15-testing-and-hardening/02-testing-a-backend|test data isolation]]
+- **Clean up**, or reset the database between runs → [[backend/15-testing-and-hardening/02-testing-a-backend/index|test data isolation]]
 
-**The shared-backend problem is the same one as [[backend/15-testing-and-hardening/02-testing-a-backend|backend testing]]**, and it's the reason "it passes alone but fails in the suite" happens.
+**The shared-backend problem is the same one as [[backend/15-testing-and-hardening/02-testing-a-backend/index|backend testing]]**, and it's the reason "it passes alone but fails in the suite" happens.
 
 ## Debugging — the tools that make this bearable
 <!-- bite: 09726b28-dac9-4444-916b-af8921110bba -->
@@ -152,7 +152,7 @@ npx playwright show-trace trace.zip
 ## Related
 <!-- bite: fcd62816-e4a8-44e9-9f0c-6286d374a004 -->
 - [[frontend/07-practices/03-testing-a-frontend|testing a frontend]] — the component layer
-- [[backend/15-testing-and-hardening/02-testing-a-backend|testing a backend]] — the shared-database problem
+- [[backend/15-testing-and-hardening/02-testing-a-backend/index|testing a backend]] — the shared-database problem
 - [[concepts/01-best-practices/03-testing-fundamentals/index|testing fundamentals]] — the pyramid
 - [[devops/05-ci-cd/index|CI/CD]] — where these run
 

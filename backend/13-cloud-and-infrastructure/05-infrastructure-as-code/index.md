@@ -261,7 +261,7 @@ Terraform makes the infrastructure, and something has to run it, the tests and t
 
 - [[devops/09-infrastructure-as-code/01-provisioning-and-terraform|Provisioning and Terraform]]: Terraform in depth.
 - [[backend/13-cloud-and-infrastructure/08-a-cloud-provider/index|A Cloud Provider]]: what the `aws` provider would make for Mama Put.
-- [[backend/08-cross-cutting/02-configuration-and-secrets|Configuration and Secrets]]: keeping secrets out of files, now including state.
+- [[backend/08-cross-cutting/03-configuration-and-secrets/index|Configuration and Secrets]]: keeping secrets out of files, now including state.
 
 ## About this lesson
 <!-- bite: 01415435-7d4f-4c7b-a17c-13e4bae90c63 -->

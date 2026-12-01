@@ -12,7 +12,7 @@ id: 2b795344-e5ab-4de3-8003-d10da39c5995
 You should have:
 
 1. Finished [[backend/frameworks/net-http/05-wiring-dependencies|lesson 5]], so Mama Put API has services behind small interfaces and `go test ./...` passes.
-2. Read [[backend/08-cross-cutting/01-validation-and-dtos|Validation and DTOs]] if you want the idea before the Go version. It's not required.
+2. Read [[backend/08-cross-cutting/01-validation-and-dtos-1/index|Validation and DTOs]] if you want the idea before the Go version. It's not required.
 
 After this lesson you will be able to:
 
@@ -508,7 +508,7 @@ But look at the answers Mama Put API sends now. A bad body gives `{"error": "...
 <!-- bite: 45b0a2ff-116d-4e7d-b5e8-fc8e2347bf58 -->
 
 - [[backend/frameworks/net-http/07-errors|Next: Errors and Structured Responses]]
-- [[backend/08-cross-cutting/01-validation-and-dtos|Validation and DTOs]] — the idea behind this lesson
+- [[backend/08-cross-cutting/01-validation-and-dtos-1/index|Validation and DTOs]] — the idea behind this lesson
 - [[languages/02-go/09-generics|Generics]] — type parameters in the Go course
 - [[backend/frameworks/express/06-validation|The same lesson in Express]] — zod instead of struct tags
 

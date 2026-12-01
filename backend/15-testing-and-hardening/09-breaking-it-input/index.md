@@ -16,7 +16,7 @@ Each bad input should end one of two ways: a clear **4xx** telling the sender wh
 ## Before you start
 <!-- bite: 9524dda5-9f82-4781-85fe-3cc2db0c450b -->
 
-You should have finished [[backend/15-testing-and-hardening/08-breaking-it-accounts-2/index|Breaking It: Accounts 2]], and know validation from [[backend/08-cross-cutting/01-validation-and-dtos|Validation and DTOs]] and uploads from [[backend/08-cross-cutting/05-file-uploads|File Uploads]].
+You should have finished [[backend/15-testing-and-hardening/08-breaking-it-accounts-2/index|Breaking It: Accounts 2]], and know validation from [[backend/08-cross-cutting/01-validation-and-dtos-1/index|Validation and DTOs]] and uploads from [[backend/08-cross-cutting/07-file-uploads-1/index|File Uploads]].
 
 After this lesson you will be able to:
 
@@ -256,8 +256,8 @@ Inputs are checked. The most expensive strange behaviour involves money: a pay b
 ## Related
 <!-- bite: d91b3d97-41d6-43a7-8adb-76e7f437eb79 -->
 
-- [[backend/08-cross-cutting/01-validation-and-dtos|Validation and DTOs]]: validating at the boundary.
-- [[backend/08-cross-cutting/05-file-uploads|File Uploads]]: storing uploads safely.
+- [[backend/08-cross-cutting/01-validation-and-dtos-1/index|Validation and DTOs]]: validating at the boundary.
+- [[backend/08-cross-cutting/07-file-uploads-1/index|File Uploads]]: storing uploads safely.
 - [[cybersecurity/04-web-security/01-input-validation-and-output-encoding/index|Input Validation and Output Encoding]]: the attacker's side.
 
 ## About this lesson

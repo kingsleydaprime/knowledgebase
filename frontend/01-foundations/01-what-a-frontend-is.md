@@ -37,7 +37,7 @@ Every difficulty in this domain follows from that sentence.
 
 **The client is untrusted, by definition.** Validation in the browser is a *usability* feature — instant feedback — and never a security control. Anyone can open dev tools, edit the request, or skip your UI entirely with `curl`. **Every check that matters must exist on the server** → [[backend/01-foundations/01-what-a-backend-is|never trust the client]].
 
-**Nothing is in your secrets.** An API key in frontend code is public, whatever your bundler did to it. `NEXT_PUBLIC_` and `VITE_` prefixes are warnings, not protections → [[backend/08-cross-cutting/02-configuration-and-secrets|config and secrets]].
+**Nothing is in your secrets.** An API key in frontend code is public, whatever your bundler did to it. `NEXT_PUBLIC_` and `VITE_` prefixes are warnings, not protections → [[backend/08-cross-cutting/03-configuration-and-secrets/index|config and secrets]].
 
 ## One thread does everything
 <!-- bite: c3bf2ca2-9fa8-4c03-924b-232d3a7a46b8 -->

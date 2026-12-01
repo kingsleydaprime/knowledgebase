@@ -300,7 +300,7 @@ Your server now speaks real WebSocket. But real screens live on real networks: W
 <!-- bite: 822b3f3f-9993-41f4-af20-4101d1dd91b6 -->
 
 - [[backend/02-networking-and-protocols/02-tcp-ip-2/index|TCP/IP 2]]: the framing problem this solves.
-- [[backend/15-testing-and-hardening/03-load-and-performance-testing|Load and Performance Testing]]: load testing WebSocket servers.
+- [[backend/15-testing-and-hardening/03-load-and-performance-testing/index|Load and Performance Testing]]: load testing WebSocket servers.
 
 ## About this lesson
 <!-- bite: 0eced8de-2cf8-4765-8fd2-7f6961f93602 -->
