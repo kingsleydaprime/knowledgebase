@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/11-system-design/04-load-balancing-2/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["node", "--test", "--test-concurrency=1", "health.test.ts"]],
+  "embedded": ["backend.ts", "balancer.ts"]
+}

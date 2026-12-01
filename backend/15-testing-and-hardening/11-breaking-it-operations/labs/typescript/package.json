@@ -1,0 +1,8 @@
+{
+  "name": "backend-15-11-breaking-it-operations-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

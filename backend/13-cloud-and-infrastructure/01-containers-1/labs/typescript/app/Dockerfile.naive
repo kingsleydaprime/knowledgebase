@@ -1,0 +1,6 @@
+# The first Dockerfile most people write. It works, and it's about 1.1 GB.
+FROM docker.io/library/node:24
+WORKDIR /app
+COPY . .
+RUN npm install
+CMD ["npm", "start"]

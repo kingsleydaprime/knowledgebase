@@ -1,0 +1,67 @@
+<svg role="img" width="360pt" height="348pt"
+ viewBox="0.00 0.00 360.00 348.00" xmlns="http://www.w3.org/2000/svg">
+<title>A one-line code change: which layers are rebuilt</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 330.49)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-330.49 342,-330.49 342,18 -18,18"/>
+<g id="clust1" class="cluster">
+<path fill="white" stroke="black" stroke-dasharray="5,2" d="M20,-81.08C20,-81.08 130,-81.08 130,-81.08 136,-81.08 142,-87.08 142,-93.08 142,-93.08 142,-292.49 142,-292.49 142,-298.49 136,-304.49 130,-304.49 130,-304.49 20,-304.49 20,-304.49 14,-304.49 8,-298.49 8,-292.49 8,-292.49 8,-93.08 8,-93.08 8,-87.08 14,-81.08 20,-81.08"/>
+<text xml:space="preserve" text-anchor="middle" x="75" y="-287.19" font-family="Helvetica,sans-Serif" font-size="14.00">naive</text>
+</g>
+<g id="clust2" class="cluster">
+<path fill="white" stroke="black" stroke-dasharray="5,2" d="M162,-8C162,-8 304,-8 304,-8 310,-8 316,-14 316,-20 316,-20 316,-292.49 316,-292.49 316,-298.49 310,-304.49 304,-304.49 304,-304.49 162,-304.49 162,-304.49 156,-304.49 150,-298.49 150,-292.49 150,-292.49 150,-20 150,-20 150,-14 156,-8 162,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="233" y="-287.19" font-family="Helvetica,sans-Serif" font-size="14.00">multi&#45;stage</text>
+</g>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M118.43,-271.24C118.43,-271.24 31.57,-271.24 31.57,-271.24 25.57,-271.24 19.57,-265.24 19.57,-259.24 19.57,-259.24 19.57,-247.24 19.57,-247.24 19.57,-241.24 25.57,-235.24 31.57,-235.24 31.57,-235.24 118.43,-235.24 118.43,-235.24 124.43,-235.24 130.43,-241.24 130.43,-247.24 130.43,-247.24 130.43,-259.24 130.43,-259.24 130.43,-265.24 124.43,-271.24 118.43,-271.24"/>
+<text xml:space="preserve" text-anchor="middle" x="75" y="-247.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">FROM node:24</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M104.17,-199.24C104.17,-199.24 45.83,-199.24 45.83,-199.24 39.83,-199.24 33.83,-193.24 33.83,-187.24 33.83,-187.24 33.83,-174.16 33.83,-174.16 33.83,-168.16 39.83,-162.16 45.83,-162.16 45.83,-162.16 104.17,-162.16 104.17,-162.16 110.17,-162.16 116.17,-168.16 116.17,-174.16 116.17,-174.16 116.17,-187.24 116.17,-187.24 116.17,-193.24 110.17,-199.24 104.17,-199.24"/>
+<text xml:space="preserve" text-anchor="middle" x="75" y="-181.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">COPY . .</text>
+<text xml:space="preserve" text-anchor="middle" x="75" y="-168.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(changed)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M75,-234.8C75,-226.98 75,-217.56 75,-208.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="77.8,-208.94 75,-200.94 72.2,-208.94 77.8,-208.94"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M121.8,-126.16C121.8,-126.16 28.2,-126.16 28.2,-126.16 22.2,-126.16 16.2,-120.16 16.2,-114.16 16.2,-114.16 16.2,-101.08 16.2,-101.08 16.2,-95.08 22.2,-89.08 28.2,-89.08 28.2,-89.08 121.8,-89.08 121.8,-89.08 127.8,-89.08 133.8,-95.08 133.8,-101.08 133.8,-101.08 133.8,-114.16 133.8,-114.16 133.8,-120.16 127.8,-126.16 121.8,-126.16"/>
+<text xml:space="preserve" text-anchor="middle" x="75" y="-108.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">RUN npm install</text>
+<text xml:space="preserve" text-anchor="middle" x="75" y="-95.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(rebuilt)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M75,-161.76C75,-153.99 75,-144.72 75,-136.12"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="77.8,-136.31 75,-128.31 72.2,-136.31 77.8,-136.31"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M296.3,-271.24C296.3,-271.24 169.7,-271.24 169.7,-271.24 163.7,-271.24 157.7,-265.24 157.7,-259.24 157.7,-259.24 157.7,-247.24 157.7,-247.24 157.7,-241.24 163.7,-235.24 169.7,-235.24 169.7,-235.24 296.3,-235.24 296.3,-235.24 302.3,-235.24 308.3,-241.24 308.3,-247.24 308.3,-247.24 308.3,-259.24 308.3,-259.24 308.3,-265.24 302.3,-271.24 296.3,-271.24"/>
+<text xml:space="preserve" text-anchor="middle" x="233" y="-247.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">FROM node:24&#45;alpine</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M291.05,-198.7C291.05,-198.7 174.95,-198.7 174.95,-198.7 168.95,-198.7 162.95,-192.7 162.95,-186.7 162.95,-186.7 162.95,-174.7 162.95,-174.7 162.95,-168.7 168.95,-162.7 174.95,-162.7 174.95,-162.7 291.05,-162.7 291.05,-162.7 297.05,-162.7 303.05,-168.7 303.05,-174.7 303.05,-174.7 303.05,-186.7 303.05,-186.7 303.05,-192.7 297.05,-198.7 291.05,-198.7"/>
+<text xml:space="preserve" text-anchor="middle" x="233" y="-175.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">COPY package files</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M233,-234.8C233,-226.77 233,-217.07 233,-208.17"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="235.8,-208.45 233,-200.45 230.2,-208.45 235.8,-208.45"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M267.43,-126.16C267.43,-126.16 198.57,-126.16 198.57,-126.16 192.57,-126.16 186.57,-120.16 186.57,-114.16 186.57,-114.16 186.57,-101.08 186.57,-101.08 186.57,-95.08 192.57,-89.08 198.57,-89.08 198.57,-89.08 267.43,-89.08 267.43,-89.08 273.43,-89.08 279.43,-95.08 279.43,-101.08 279.43,-101.08 279.43,-114.16 279.43,-114.16 279.43,-120.16 273.43,-126.16 267.43,-126.16"/>
+<text xml:space="preserve" text-anchor="middle" x="233" y="-108.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">RUN npm ci</text>
+<text xml:space="preserve" text-anchor="middle" x="233" y="-95.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(cached)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M233,-162.13C233,-154.24 233,-144.76 233,-135.97"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="235.8,-136 233,-128 230.2,-136 235.8,-136"/>
+</g>
+<g id="node7" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M276.8,-53.08C276.8,-53.08 189.2,-53.08 189.2,-53.08 183.2,-53.08 177.2,-47.08 177.2,-41.08 177.2,-41.08 177.2,-28 177.2,-28 177.2,-22 183.2,-16 189.2,-16 189.2,-16 276.8,-16 276.8,-16 282.8,-16 288.8,-22 288.8,-28 288.8,-28 288.8,-41.08 288.8,-41.08 288.8,-47.08 282.8,-53.08 276.8,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="233" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">COPY server.ts</text>
+<text xml:space="preserve" text-anchor="middle" x="233" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(rebuilt)</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M233,-88.68C233,-80.91 233,-71.64 233,-63.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="235.8,-63.23 233,-55.23 230.2,-63.23 235.8,-63.23"/>
+</g>
+</g>
+</svg>

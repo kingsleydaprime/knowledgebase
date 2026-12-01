@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/11-system-design/09-event-driven-architecture-2/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "--test-concurrency=1", "consumers.test.ts"]],
+  "embedded": ["consumers.sql", "consumers.ts"]
+}

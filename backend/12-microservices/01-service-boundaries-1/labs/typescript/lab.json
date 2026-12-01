@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/12-microservices/01-service-boundaries-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "--test-concurrency=1", "split.test.ts"]],
+  "embedded": ["split.sql", "split.ts"]
+}

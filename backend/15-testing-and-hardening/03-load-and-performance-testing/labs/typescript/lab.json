@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/15-testing-and-hardening/03-load-and-performance-testing/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["node", "--test", "--test-concurrency=1", "load.test.ts"]],
+  "embedded": ["load.ts"]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "backend-11-05-service-discovery-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "redis": "6.3.1"
+  }
+}

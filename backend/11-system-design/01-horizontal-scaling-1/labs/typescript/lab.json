@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/11-system-design/01-horizontal-scaling-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["node", "--test", "--test-concurrency=1", "scale.test.ts"]],
+  "embedded": ["serve.ts", "fleet.ts"]
+}

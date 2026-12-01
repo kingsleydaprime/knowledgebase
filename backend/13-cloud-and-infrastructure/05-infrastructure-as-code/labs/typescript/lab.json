@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/13-cloud-and-infrastructure/05-infrastructure-as-code/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["node", "--test", "--test-concurrency=1", "terraform.test.ts"]],
+  "embedded": ["infra/main.tf"]
+}

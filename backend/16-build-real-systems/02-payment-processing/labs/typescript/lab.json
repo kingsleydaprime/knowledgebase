@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/16-build-real-systems/02-payment-processing/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "--test-concurrency=1", "payments.test.ts"]],
+  "embedded": ["payments.sql", "payments.ts"]
+}

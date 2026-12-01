@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/12-microservices/05-distributed-transactions/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "--test-concurrency=1", "tpc.test.ts"]],
+  "embedded": ["tpc.sql", "tpc.ts"]
+}

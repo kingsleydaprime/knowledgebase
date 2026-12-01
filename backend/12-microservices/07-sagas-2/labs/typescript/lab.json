@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/12-microservices/07-sagas-2/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "--test-concurrency=1", "saga.test.ts"]],
+  "embedded": ["saga.sql", "saga.ts"]
+}

@@ -1,0 +1,43 @@
+<svg role="img" width="412pt" height="181pt"
+ viewBox="0.00 0.00 412.00 181.00" xmlns="http://www.w3.org/2000/svg">
+<title>The coordinator dies between the phases: both halves wait, holding their locks</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 163.27)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-163.27 394.2,-163.27 394.2,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M142.35,-127.31C142.35,-127.31 27.75,-127.31 27.75,-127.31 21.75,-127.31 15.75,-121.31 15.75,-115.31 15.75,-115.31 15.75,-102.23 15.75,-102.23 15.75,-96.23 21.75,-90.23 27.75,-90.23 27.75,-90.23 142.35,-90.23 142.35,-90.23 148.35,-90.23 154.35,-96.23 154.35,-102.23 154.35,-102.23 154.35,-115.31 154.35,-115.31 154.35,-121.31 148.35,-127.31 142.35,-127.31"/>
+<text xml:space="preserve" text-anchor="middle" x="85.05" y="-109.92" font-family="Helvetica,Arial,sans-serif" font-size="13.00">coordinator</text>
+<text xml:space="preserve" text-anchor="middle" x="85.05" y="-96.42" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(died after phase 1)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M376.2,-140.63C376.2,-143.19 346.99,-145.27 311.02,-145.27 275.06,-145.27 245.85,-143.19 245.85,-140.63 245.85,-140.63 245.85,-98.92 245.85,-98.92 245.85,-96.36 275.06,-94.28 311.02,-94.28 346.99,-94.28 376.2,-96.36 376.2,-98.92 376.2,-98.92 376.2,-140.63 376.2,-140.63"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M376.2,-140.63C376.2,-138.07 346.99,-136 311.02,-136 275.06,-136 245.85,-138.07 245.85,-140.63"/>
+<text xml:space="preserve" text-anchor="middle" x="311.02" y="-120.92" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order&#45;3&#45;orders</text>
+<text xml:space="preserve" text-anchor="middle" x="311.02" y="-107.42" font-family="Helvetica,Arial,sans-serif" font-size="13.00">prepared, in doubt</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M154.77,-112.15C180.43,-113.41 209.66,-114.84 235.79,-116.13"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="235.62,-118.92 243.75,-116.52 235.9,-113.33 235.62,-118.92"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M376.2,-63.23C376.2,-66.71 346.99,-69.55 311.02,-69.55 275.06,-69.55 245.85,-66.71 245.85,-63.23 245.85,-63.23 245.85,-6.32 245.85,-6.32 245.85,-2.83 275.06,0 311.02,0 346.99,0 376.2,-2.83 376.2,-6.32 376.2,-6.32 376.2,-63.23 376.2,-63.23"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M376.2,-63.23C376.2,-59.74 346.99,-56.9 311.02,-56.9 275.06,-56.9 245.85,-59.74 245.85,-63.23"/>
+<text xml:space="preserve" text-anchor="middle" x="311.02" y="-42.67" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order&#45;3&#45;payments</text>
+<text xml:space="preserve" text-anchor="middle" x="311.02" y="-29.17" font-family="Helvetica,Arial,sans-serif" font-size="13.00">prepared, in doubt</text>
+<text xml:space="preserve" text-anchor="middle" x="311.02" y="-15.67" font-family="Helvetica,Arial,sans-serif" font-size="13.00">wallet row locked</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M144.02,-89.62C172.33,-80.27 206.7,-68.91 236.81,-58.96"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="237.43,-61.71 244.15,-56.54 235.68,-56.39 237.43,-61.71"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M158.1,-53.31C158.1,-53.31 12,-53.31 12,-53.31 6,-53.31 0,-47.31 0,-41.31 0,-41.31 0,-28.23 0,-28.23 0,-22.23 6,-16.23 12,-16.23 12,-16.23 158.1,-16.23 158.1,-16.23 164.1,-16.23 170.1,-22.23 170.1,-28.23 170.1,-28.23 170.1,-41.31 170.1,-41.31 170.1,-47.31 164.1,-53.31 158.1,-53.31"/>
+<text xml:space="preserve" text-anchor="middle" x="85.05" y="-35.92" font-family="Helvetica,Arial,sans-serif" font-size="13.00">top&#45;up to the same wallet</text>
+<text xml:space="preserve" text-anchor="middle" x="85.05" y="-22.42" font-family="Helvetica,Arial,sans-serif" font-size="13.00">waits … lock timeout</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M170.73,-34.77C192.21,-34.77 215.12,-34.77 236.03,-34.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="235.97,-37.57 243.97,-34.77 235.97,-31.97 235.97,-37.57"/>
+<text xml:space="preserve" text-anchor="middle" x="207.97" y="-35.57" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> blocked</text>
+</g>
+</g>
+</svg>

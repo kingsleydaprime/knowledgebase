@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/11-system-design/03-load-balancing-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["node", "--test", "--test-concurrency=1", "lb.test.ts"]],
+  "embedded": ["kitchen.ts", "balancer.ts"]
+}

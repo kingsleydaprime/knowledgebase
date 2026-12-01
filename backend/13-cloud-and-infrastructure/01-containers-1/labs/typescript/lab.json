@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/13-cloud-and-infrastructure/01-containers-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["node", "--test", "--test-concurrency=1", "images.test.ts"]],
+  "embedded": ["app/Dockerfile.naive", "app/Dockerfile", "app/.dockerignore"]
+}

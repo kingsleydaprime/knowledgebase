@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" role="img">
+<title>100 orders at once: text lines against lines with a request id</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="170.0" y="30.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">plain text</text>
+<text x="40.0" y="56.0" font-size="11.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">12:41:00 INFO order received</text>
+<text x="40.0" y="80.0" font-size="11.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">12:41:01 INFO price looked up</text>
+<text x="40.0" y="104.0" font-size="11.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">12:41:02 INFO order received</text>
+<text x="40.0" y="128.0" font-size="11.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">12:41:03 INFO payment taken</text>
+<text x="40.0" y="152.0" font-size="11.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">12:41:04 INFO order saved</text>
+<text x="40.0" y="176.0" font-size="11.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">12:41:05 INFO payment taken</text>
+<text x="530.0" y="30.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">filtered by request_id = 7f3a</text>
+<rect x="380.0" y="42.0" width="310.0" height="22.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="390.0" y="57.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">"request_id":"7f3a" order received</text>
+<rect x="380.0" y="70.0" width="310.0" height="22.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="390.0" y="85.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">"request_id":"7f3a" price looked up</text>
+<rect x="380.0" y="98.0" width="310.0" height="22.0" fill="#fef3c7" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="390.0" y="113.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">"request_id":"7f3a" payment taken (300 ms)</text>
+<rect x="380.0" y="126.0" width="310.0" height="22.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="390.0" y="141.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">"request_id":"7f3a" order saved</text>
+<rect x="380.0" y="154.0" width="310.0" height="22.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="390.0" y="169.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">"request_id":"7f3a" request finished, 312 ms</text>
+<text x="360.0" y="235.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">which "payment taken" was slow? the id answers it</text>
+</svg>

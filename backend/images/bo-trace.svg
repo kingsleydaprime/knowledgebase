@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 270" width="740" height="270" role="img">
+<title>One order's trace as a waterfall (ms)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="250.0" y="45.0" font-size="11.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">gateway: POST /orders</text>
+<rect x="260.0" y="30.0" width="395.3" height="20.0" fill="#e0e7ff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="659.3" y="45.0" font-size="10.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">425 ms</text>
+<text x="250.0" y="75.0" font-size="11.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">  gateway: check login</text>
+<rect x="260.9" y="60.0" width="2.8" height="20.0" fill="#e0e7ff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="267.7" y="75.0" font-size="10.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">3 ms</text>
+<text x="250.0" y="105.0" font-size="11.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">  orders: POST /orders</text>
+<rect x="265.6" y="90.0" width="386.0" height="20.0" fill="#dbeafe" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="655.6" y="105.0" font-size="10.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">415 ms</text>
+<text x="250.0" y="135.0" font-size="11.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">    orders: INSERT orders</text>
+<rect x="266.5" y="120.0" width="14.0" height="20.0" fill="#dbeafe" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="284.5" y="135.0" font-size="10.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">15 ms</text>
+<text x="250.0" y="165.0" font-size="11.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">    orders: call payments</text>
+<rect x="281.4" y="150.0" width="369.3" height="20.0" fill="#dbeafe" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="654.7" y="165.0" font-size="10.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">397 ms</text>
+<text x="250.0" y="195.0" font-size="11.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">      payments: POST /charges</text>
+<rect x="282.3" y="180.0" width="372.1" height="20.0" fill="#fef3c7" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="658.4" y="195.0" font-size="10.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">400 ms</text>
+<text x="250.0" y="225.0" font-size="11.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">        payments: card provider charge</text>
+<rect x="283.3" y="210.0" width="370.2" height="20.0" fill="#fef3c7" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="657.5" y="225.0" font-size="10.5" fill="#4b5563" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">398 ms</text>
+</svg>

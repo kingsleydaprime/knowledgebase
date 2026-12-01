@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/14-production-engineering/04-slos-and-slis/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["node", "--test", "--test-concurrency=1", "slo.test.ts"]],
+  "embedded": ["slo.ts"]
+}

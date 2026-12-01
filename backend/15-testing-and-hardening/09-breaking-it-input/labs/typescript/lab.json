@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/15-testing-and-hardening/09-breaking-it-input/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["node", "--test", "--test-concurrency=1", "input.test.ts"]],
+  "embedded": ["input.ts"]
+}

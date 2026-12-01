@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/15-testing-and-hardening/06-load-testing-3/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["node", "--test", "--test-concurrency=1", "soak.test.ts"]],
+  "embedded": ["pool.ts"]
+}

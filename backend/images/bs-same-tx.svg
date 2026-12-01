@@ -1,0 +1,48 @@
+<svg role="img" width="764pt" height="126pt"
+ viewBox="0.00 0.00 764.00 126.00" xmlns="http://www.w3.org/2000/svg">
+<title>CQRS 1: the read model is written in the same transaction as the order</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 108)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-108 746.25,-108 746.25,18 -18,18"/>
+<g id="clust1" class="cluster">
+<path fill="white" stroke="black" stroke-dasharray="5,2" d="M127.6,-8C127.6,-8 590.9,-8 590.9,-8 596.9,-8 602.9,-14 602.9,-20 602.9,-20 602.9,-70 602.9,-70 602.9,-76 596.9,-82 590.9,-82 590.9,-82 127.6,-82 127.6,-82 121.6,-82 115.6,-76 115.6,-70 115.6,-70 115.6,-20 115.6,-20 115.6,-14 121.6,-8 127.6,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="359.25" y="-66.6" font-family="Helvetica,sans-Serif" font-size="12.00">one transaction: all or nothing</text>
+</g>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M75.6,-52C75.6,-52 12,-52 12,-52 6,-52 0,-46 0,-40 0,-40 0,-28 0,-28 0,-22 6,-16 12,-16 12,-16 75.6,-16 75.6,-16 81.6,-16 87.6,-22 87.6,-28 87.6,-28 87.6,-40 87.6,-40 87.6,-46 81.6,-52 75.6,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="43.8" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">placeOrder</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M223.95,-52C223.95,-52 135.6,-52 135.6,-52 129.6,-52 123.6,-46 123.6,-40 123.6,-40 123.6,-28 123.6,-28 123.6,-22 129.6,-16 135.6,-16 135.6,-16 223.95,-16 223.95,-16 229.95,-16 235.95,-22 235.95,-28 235.95,-28 235.95,-40 235.95,-40 235.95,-46 229.95,-52 223.95,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="179.77" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">INSERT orders</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M87.93,-34C96.13,-34 104.88,-34 113.59,-34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="113.48,-36.8 121.48,-34 113.48,-31.2 113.48,-36.8"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M404.55,-52C404.55,-52 283.95,-52 283.95,-52 277.95,-52 271.95,-46 271.95,-40 271.95,-40 271.95,-28 271.95,-28 271.95,-22 277.95,-16 283.95,-16 283.95,-16 404.55,-16 404.55,-16 410.55,-16 416.55,-22 416.55,-28 416.55,-28 416.55,-40 416.55,-40 416.55,-46 410.55,-52 404.55,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="344.25" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">INSERT order_items</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M236.24,-34C244.54,-34 253.24,-34 261.95,-34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="261.86,-36.8 269.86,-34 261.86,-31.2 261.86,-36.8"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M582.9,-52C582.9,-52 464.55,-52 464.55,-52 458.55,-52 452.55,-46 452.55,-40 452.55,-40 452.55,-28 452.55,-28 452.55,-22 458.55,-16 464.55,-16 464.55,-16 582.9,-16 582.9,-16 588.9,-16 594.9,-22 594.9,-28 594.9,-28 594.9,-40 594.9,-40 594.9,-46 588.9,-52 582.9,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="523.73" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UPSERT dish_sales</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M417.18,-34C425.56,-34 434.14,-34 442.62,-34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="442.62,-36.8 450.62,-34 442.62,-31.2 442.62,-36.8"/>
+</g>
+<g id="node5" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M716.25,-52.54C716.25,-52.54 642.9,-52.54 642.9,-52.54 636.9,-52.54 630.9,-46.54 630.9,-40.54 630.9,-40.54 630.9,-27.46 630.9,-27.46 630.9,-21.46 636.9,-15.46 642.9,-15.46 642.9,-15.46 716.25,-15.46 716.25,-15.46 722.25,-15.46 728.25,-21.46 728.25,-27.46 728.25,-27.46 728.25,-40.54 728.25,-40.54 728.25,-46.54 722.25,-52.54 716.25,-52.54"/>
+<text xml:space="preserve" text-anchor="middle" x="679.58" y="-35.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sales screen</text>
+<text xml:space="preserve" text-anchor="middle" x="679.58" y="-21.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">reads 6 rows</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M595.35,-34C603.96,-34 612.67,-34 621.06,-34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="620.85,-36.8 628.85,-34 620.85,-31.2 620.85,-36.8"/>
+</g>
+</g>
+</svg>

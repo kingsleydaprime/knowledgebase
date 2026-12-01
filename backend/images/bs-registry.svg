@@ -1,0 +1,50 @@
+<svg role="img" width="637pt" height="194pt"
+ viewBox="0.00 0.00 637.00 194.00" xmlns="http://www.w3.org/2000/svg">
+<title>The registry: addresses with expiry times; heartbeats every 1,000 ms push them on</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 176)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-176 619.05,-176 619.05,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M102.6,-158C102.6,-158 12,-158 12,-158 6,-158 0,-152 0,-146 0,-146 0,-134 0,-134 0,-128 6,-122 12,-122 12,-122 102.6,-122 102.6,-122 108.6,-122 114.6,-128 114.6,-134 114.6,-134 114.6,-146 114.6,-146 114.6,-152 108.6,-158 102.6,-158"/>
+<text xml:space="preserve" text-anchor="middle" x="57.3" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu 10.0.0.11</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M376.2,-115.05C376.2,-119.46 336.57,-123.06 287.77,-123.06 238.98,-123.06 199.35,-119.46 199.35,-115.05 199.35,-115.05 199.35,-42.95 199.35,-42.95 199.35,-38.54 238.98,-34.95 287.77,-34.95 336.57,-34.95 376.2,-38.54 376.2,-42.95 376.2,-42.95 376.2,-115.05 376.2,-115.05"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M376.2,-115.05C376.2,-110.63 336.57,-107.03 287.77,-107.03 238.98,-107.03 199.35,-110.63 199.35,-115.05"/>
+<text xml:space="preserve" text-anchor="middle" x="287.77" y="-93.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Redis sorted set svc:menu</text>
+<text xml:space="preserve" text-anchor="middle" x="287.77" y="-80.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">10.0.0.11 → 12:00:03.0</text>
+<text xml:space="preserve" text-anchor="middle" x="287.77" y="-66.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">10.0.0.12 → 12:00:02.4</text>
+<text xml:space="preserve" text-anchor="middle" x="287.77" y="-53.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">10.0.0.13 → 12:00:04.1</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M115.07,-124.84C137.77,-118.78 164.56,-111.63 190.14,-104.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="190.67,-107.56 197.67,-102.79 189.22,-102.15 190.67,-107.56"/>
+<text xml:space="preserve" text-anchor="middle" x="156.97" y="-119.33" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> heartbeat</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M102.6,-97C102.6,-97 12,-97 12,-97 6,-97 0,-91 0,-85 0,-85 0,-73 0,-73 0,-67 6,-61 12,-61 12,-61 102.6,-61 102.6,-61 108.6,-61 114.6,-67 114.6,-73 114.6,-73 114.6,-85 114.6,-85 114.6,-91 108.6,-97 102.6,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="57.3" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu 10.0.0.12</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M115.07,-79C137.67,-79 164.33,-79 189.81,-79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="189.62,-81.8 197.62,-79 189.62,-76.2 189.62,-81.8"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M102.6,-36C102.6,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 102.6,0 102.6,0 108.6,0 114.6,-6 114.6,-12 114.6,-12 114.6,-24 114.6,-24 114.6,-30 108.6,-36 102.6,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="57.3" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu 10.0.0.13</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M115.07,-33.16C137.77,-39.22 164.56,-46.37 190.14,-53.2"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="189.22,-55.85 197.67,-55.21 190.67,-50.44 189.22,-55.85"/>
+</g>
+<g id="node5" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M589.05,-97.54C589.05,-97.54 458.7,-97.54 458.7,-97.54 452.7,-97.54 446.7,-91.54 446.7,-85.54 446.7,-85.54 446.7,-72.46 446.7,-72.46 446.7,-66.46 452.7,-60.46 458.7,-60.46 458.7,-60.46 589.05,-60.46 589.05,-60.46 595.05,-60.46 601.05,-66.46 601.05,-72.46 601.05,-72.46 601.05,-85.54 601.05,-85.54 601.05,-91.54 595.05,-97.54 589.05,-97.54"/>
+<text xml:space="preserve" text-anchor="middle" x="523.88" y="-80.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">load balancer</text>
+<text xml:space="preserve" text-anchor="middle" x="523.88" y="-66.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">re&#45;reads every 500 ms</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M376.61,-79C396.23,-79 417.03,-79 436.59,-79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="436.57,-81.8 444.57,-79 436.57,-76.2 436.57,-81.8"/>
+<text xml:space="preserve" text-anchor="middle" x="411.45" y="-79.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> live list</text>
+</g>
+</g>
+</svg>

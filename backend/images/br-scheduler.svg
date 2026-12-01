@@ -1,0 +1,64 @@
+<svg role="img" width="452pt" height="395pt"
+ viewBox="0.00 0.00 452.00 395.00" xmlns="http://www.w3.org/2000/svg">
+<title>Three copies tick; the row lock gives each due slot to one of them</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 376.86)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-376.86 434.14,-376.86 434.14,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M76.35,-358.86C76.35,-358.86 12,-358.86 12,-358.86 6,-358.86 0,-352.86 0,-346.86 0,-346.86 0,-334.86 0,-334.86 0,-328.86 6,-322.86 12,-322.86 12,-322.86 76.35,-322.86 76.35,-322.86 82.35,-322.86 88.35,-328.86 88.35,-334.86 88.35,-334.86 88.35,-346.86 88.35,-346.86 88.35,-352.86 82.35,-358.86 76.35,-358.86"/>
+<text xml:space="preserve" text-anchor="middle" x="44.17" y="-335.26" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copy a: tick</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M321.35,-258.04C321.35,-261.53 276,-264.36 220.18,-264.36 164.35,-264.36 119,-261.53 119,-258.04 119,-258.04 119,-201.14 119,-201.14 119,-197.65 164.35,-194.81 220.18,-194.81 276,-194.81 321.35,-197.65 321.35,-201.14 321.35,-201.14 321.35,-258.04 321.35,-258.04"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M321.35,-258.04C321.35,-254.55 276,-251.72 220.18,-251.72 164.35,-251.72 119,-254.55 119,-258.04"/>
+<text xml:space="preserve" text-anchor="middle" x="220.18" y="-237.49" font-family="Helvetica,Arial,sans-serif" font-size="13.00">schedules</text>
+<text xml:space="preserve" text-anchor="middle" x="220.18" y="-223.99" font-family="Helvetica,Arial,sans-serif" font-size="13.00">release&#45;promos: every 300 s</text>
+<text xml:space="preserve" text-anchor="middle" x="220.18" y="-210.49" font-family="Helvetica,Arial,sans-serif" font-size="13.00">next_due 10:05, lease_until —</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M47.3,-322.32C50.43,-309.63 56.44,-292.93 67.67,-282.36 79.79,-270.96 94.5,-262.07 109.96,-255.13"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="110.94,-257.75 117.22,-252.06 108.76,-252.59 110.94,-257.75"/>
+<text xml:space="preserve" text-anchor="middle" x="140.43" y="-294.41" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">FOR UPDATE SKIP LOCKED</text>
+<text xml:space="preserve" text-anchor="middle" x="140.43" y="-283.16" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">gets the row</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M252.35,-358.86C252.35,-358.86 188,-358.86 188,-358.86 182,-358.86 176,-352.86 176,-346.86 176,-346.86 176,-334.86 176,-334.86 176,-328.86 182,-322.86 188,-322.86 188,-322.86 252.35,-322.86 252.35,-322.86 258.35,-322.86 264.35,-328.86 264.35,-334.86 264.35,-334.86 264.35,-346.86 264.35,-346.86 264.35,-352.86 258.35,-358.86 252.35,-358.86"/>
+<text xml:space="preserve" text-anchor="middle" x="220.18" y="-335.26" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copy b: tick</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#6b7280" stroke-dasharray="5,2" d="M219.58,-322.42C219.41,-316.81 219.26,-310.58 219.18,-304.86 219.03,-294.99 219.07,-284.39 219.18,-274.36"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="221.98,-274.53 219.29,-266.49 216.38,-274.45 221.98,-274.53"/>
+<text xml:space="preserve" text-anchor="middle" x="264.18" y="-288.79" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">row locked: skips it</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M371.98,-358.86C371.98,-358.86 308.38,-358.86 308.38,-358.86 302.38,-358.86 296.38,-352.86 296.38,-346.86 296.38,-346.86 296.38,-334.86 296.38,-334.86 296.38,-328.86 302.38,-322.86 308.38,-322.86 308.38,-322.86 371.98,-322.86 371.98,-322.86 377.98,-322.86 383.98,-328.86 383.98,-334.86 383.98,-334.86 383.98,-346.86 383.98,-346.86 383.98,-352.86 377.98,-358.86 371.98,-358.86"/>
+<text xml:space="preserve" text-anchor="middle" x="340.18" y="-335.26" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copy c: tick</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#6b7280" stroke-dasharray="5,2" d="M334.45,-322.39C329.73,-310.07 322.04,-293.79 311.18,-282.36 306.88,-277.85 302.11,-273.62 297.06,-269.67"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="298.81,-267.48 290.71,-264.99 295.49,-271.99 298.81,-267.48"/>
+<text xml:space="preserve" text-anchor="middle" x="371.14" y="-288.79" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">row locked: skips it</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M299.23,-120.43C299.23,-122.99 263.79,-125.06 220.18,-125.06 176.56,-125.06 141.12,-122.99 141.12,-120.43 141.12,-120.43 141.12,-78.71 141.12,-78.71 141.12,-76.16 176.56,-74.08 220.18,-74.08 263.79,-74.08 299.23,-76.16 299.23,-78.71 299.23,-78.71 299.23,-120.43 299.23,-120.43"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M299.23,-120.43C299.23,-117.87 263.79,-115.79 220.18,-115.79 176.56,-115.79 141.12,-117.87 141.12,-120.43"/>
+<text xml:space="preserve" text-anchor="middle" x="220.18" y="-100.72" font-family="Helvetica,Arial,sans-serif" font-size="13.00">runs</text>
+<text xml:space="preserve" text-anchor="middle" x="220.18" y="-87.22" font-family="Helvetica,Arial,sans-serif" font-size="13.00">unique (schedule, due)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M220.18,-194.28C220.18,-175.95 220.18,-153.44 220.18,-135.08"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="222.98,-135.14 220.18,-127.14 217.38,-135.14 222.98,-135.14"/>
+<text xml:space="preserve" text-anchor="middle" x="275.3" y="-166.37" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">a inserts the 10:05 run,</text>
+<text xml:space="preserve" text-anchor="middle" x="275.3" y="-155.12" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">next_due → 10:10,</text>
+<text xml:space="preserve" text-anchor="middle" x="275.3" y="-143.87" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">lease until 10:07</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M285.73,-37.08C285.73,-37.08 154.62,-37.08 154.62,-37.08 148.62,-37.08 142.62,-31.08 142.62,-25.08 142.62,-25.08 142.62,-12 142.62,-12 142.62,-6 148.62,0 154.62,0 154.62,0 285.73,0 285.73,0 291.73,0 297.73,-6 297.73,-12 297.73,-12 297.73,-25.08 297.73,-25.08 297.73,-31.08 291.73,-37.08 285.73,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="220.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">finish: clears the lease</text>
+<text xml:space="preserve" text-anchor="middle" x="220.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">if it&#39;s still this run&#39;s</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M220.18,-73.57C220.18,-65.02 220.18,-55.43 220.18,-46.72"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="222.98,-46.89 220.18,-38.89 217.38,-46.89 222.98,-46.89"/>
+</g>
+</g>
+</svg>

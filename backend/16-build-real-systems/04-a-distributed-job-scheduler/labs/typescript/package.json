@@ -1,0 +1,8 @@
+{
+  "name": "backend-16-04-a-distributed-job-scheduler-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

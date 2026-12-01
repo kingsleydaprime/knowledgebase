@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/16-build-real-systems/05-a-real-time-messaging-system/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "--test-concurrency=1", "chat.test.ts"]],
+  "embedded": ["chat.sql", "chat.ts"]
+}

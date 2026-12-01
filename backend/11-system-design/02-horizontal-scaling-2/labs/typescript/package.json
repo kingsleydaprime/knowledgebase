@@ -1,0 +1,8 @@
+{
+  "name": "backend-11-02-horizontal-scaling-2-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "redis": "6.3.1"
+  }
+}

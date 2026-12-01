@@ -1,0 +1,71 @@
+<svg role="img" width="559pt" height="297pt"
+ viewBox="0.00 0.00 559.00 297.00" xmlns="http://www.w3.org/2000/svg">
+<title>The order saga: an orchestrator against choreography</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 278.83)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-278.83 541,-278.83 541,18 -18,18"/>
+<g id="clust1" class="cluster">
+<path fill="white" stroke="black" stroke-dasharray="5,2" d="M20,-91.25C20,-91.25 264,-91.25 264,-91.25 270,-91.25 276,-97.25 276,-103.25 276,-103.25 276,-240.83 276,-240.83 276,-246.83 270,-252.83 264,-252.83 264,-252.83 20,-252.83 20,-252.83 14,-252.83 8,-246.83 8,-240.83 8,-240.83 8,-103.25 8,-103.25 8,-97.25 14,-91.25 20,-91.25"/>
+<text xml:space="preserve" text-anchor="middle" x="142" y="-235.53" font-family="Helvetica,sans-Serif" font-size="14.00">orchestration</text>
+</g>
+<g id="clust2" class="cluster">
+<path fill="white" stroke="black" stroke-dasharray="5,2" d="M297,-8C297,-8 503,-8 503,-8 509,-8 515,-14 515,-20 515,-20 515,-240.29 515,-240.29 515,-246.29 509,-252.29 503,-252.29 503,-252.29 297,-252.29 297,-252.29 291,-252.29 285,-246.29 285,-240.29 285,-240.29 285,-20 285,-20 285,-14 291,-8 297,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="400" y="-234.99" font-family="Helvetica,sans-Serif" font-size="14.00">choreography</text>
+</g>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M174.43,-219.58C174.43,-219.58 105.58,-219.58 105.58,-219.58 99.58,-219.58 93.58,-213.58 93.58,-207.58 93.58,-207.58 93.58,-194.5 93.58,-194.5 93.58,-188.5 99.58,-182.5 105.58,-182.5 105.58,-182.5 174.43,-182.5 174.43,-182.5 180.43,-182.5 186.43,-188.5 186.43,-194.5 186.43,-194.5 186.43,-207.58 186.43,-207.58 186.43,-213.58 180.43,-219.58 174.43,-219.58"/>
+<text xml:space="preserve" text-anchor="middle" x="140" y="-202.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orchestrator</text>
+<text xml:space="preserve" text-anchor="middle" x="140" y="-188.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">+ saga log</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M63.92,-135.25C63.92,-135.25 28.08,-135.25 28.08,-135.25 22.08,-135.25 16.08,-129.25 16.08,-123.25 16.08,-123.25 16.08,-111.25 16.08,-111.25 16.08,-105.25 22.08,-99.25 28.08,-99.25 28.08,-99.25 63.92,-99.25 63.92,-99.25 69.92,-99.25 75.92,-105.25 75.92,-111.25 75.92,-111.25 75.92,-123.25 75.92,-123.25 75.92,-129.25 69.92,-135.25 63.92,-135.25"/>
+<text xml:space="preserve" text-anchor="middle" x="46" y="-111.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M119.14,-181.89C105.57,-170.08 87.73,-154.56 73.07,-141.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="75.17,-139.92 67.3,-136.78 71.5,-144.15 75.17,-139.92"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M167.3,-135.25C167.3,-135.25 112.7,-135.25 112.7,-135.25 106.7,-135.25 100.7,-129.25 100.7,-123.25 100.7,-123.25 100.7,-111.25 100.7,-111.25 100.7,-105.25 106.7,-99.25 112.7,-99.25 112.7,-99.25 167.3,-99.25 167.3,-99.25 173.3,-99.25 179.3,-105.25 179.3,-111.25 179.3,-111.25 179.3,-123.25 179.3,-123.25 179.3,-129.25 173.3,-135.25 167.3,-135.25"/>
+<text xml:space="preserve" text-anchor="middle" x="140" y="-111.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payments</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M140,-181.89C140,-171.04 140,-157.07 140,-144.98"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="142.8,-145.3 140,-137.3 137.2,-145.3 142.8,-145.3"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M256.18,-135.25C256.18,-135.25 215.82,-135.25 215.82,-135.25 209.82,-135.25 203.82,-129.25 203.82,-123.25 203.82,-123.25 203.82,-111.25 203.82,-111.25 203.82,-105.25 209.82,-99.25 215.82,-99.25 215.82,-99.25 256.18,-99.25 256.18,-99.25 262.18,-99.25 268.18,-105.25 268.18,-111.25 268.18,-111.25 268.18,-123.25 268.18,-123.25 268.18,-129.25 262.18,-135.25 256.18,-135.25"/>
+<text xml:space="preserve" text-anchor="middle" x="236" y="-111.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchen</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M161.31,-181.89C175.17,-170.08 193.38,-154.56 208.36,-141.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="209.99,-144.09 214.26,-136.77 206.36,-139.83 209.99,-144.09"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M400.93,-219.04C400.93,-219.04 365.07,-219.04 365.07,-219.04 359.07,-219.04 353.07,-213.04 353.07,-207.04 353.07,-207.04 353.07,-195.04 353.07,-195.04 353.07,-189.04 359.07,-183.04 365.07,-183.04 365.07,-183.04 400.93,-183.04 400.93,-183.04 406.93,-183.04 412.93,-189.04 412.93,-195.04 412.93,-195.04 412.93,-207.04 412.93,-207.04 412.93,-213.04 406.93,-219.04 400.93,-219.04"/>
+<text xml:space="preserve" text-anchor="middle" x="383" y="-195.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M359.3,-135.25C359.3,-135.25 304.7,-135.25 304.7,-135.25 298.7,-135.25 292.7,-129.25 292.7,-123.25 292.7,-123.25 292.7,-111.25 292.7,-111.25 292.7,-105.25 298.7,-99.25 304.7,-99.25 304.7,-99.25 359.3,-99.25 359.3,-99.25 365.3,-99.25 371.3,-105.25 371.3,-111.25 371.3,-111.25 371.3,-123.25 371.3,-123.25 371.3,-129.25 365.3,-135.25 359.3,-135.25"/>
+<text xml:space="preserve" text-anchor="middle" x="332" y="-111.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payments</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M361.36,-182.41C355.91,-177.12 350.48,-170.98 346.5,-164.5 342.8,-158.49 339.97,-151.45 337.84,-144.7"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="340.61,-144.21 335.75,-137.27 335.22,-145.73 340.61,-144.21"/>
+<text xml:space="preserve" text-anchor="middle" x="380.25" y="-154.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> order created</text>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M400.18,-52C400.18,-52 359.82,-52 359.82,-52 353.82,-52 347.82,-46 347.82,-40 347.82,-40 347.82,-28 347.82,-28 347.82,-22 353.82,-16 359.82,-16 359.82,-16 400.18,-16 400.18,-16 406.18,-16 412.18,-22 412.18,-28 412.18,-28 412.18,-40 412.18,-40 412.18,-46 406.18,-52 400.18,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="380" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchen</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M332.53,-98.63C333.45,-89.58 335.61,-78.67 340.5,-70 342.69,-66.11 345.48,-62.44 348.56,-59.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="350.4,-61.15 354.11,-53.53 346.46,-57.18 350.4,-61.15"/>
+<text xml:space="preserve" text-anchor="middle" x="377.25" y="-70.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> payment taken</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M403.43,-52.4C408.52,-57.46 413.22,-63.42 416,-70 432.35,-108.69 431.35,-125.41 416,-164.5 414.47,-168.4 412.29,-172.12 409.77,-175.59"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="407.75,-173.64 404.79,-181.59 412.06,-177.22 407.75,-173.64"/>
+<text xml:space="preserve" text-anchor="middle" x="471.01" y="-112.42" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> portions reserved</text>
+</g>
+</g>
+</svg>

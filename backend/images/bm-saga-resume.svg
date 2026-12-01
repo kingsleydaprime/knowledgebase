@@ -1,0 +1,39 @@
+<svg role="img" width="838pt" height="73pt"
+ viewBox="0.00 0.00 838.00 73.00" xmlns="http://www.w3.org/2000/svg">
+<title>A crash after the payment commits: recovery runs the step again, and it does nothing</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 819.9,-55.08 819.9,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M136.35,-37.08C136.35,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 136.35,0 136.35,0 142.35,0 148.35,-6 148.35,-12 148.35,-12 148.35,-25.08 148.35,-25.08 148.35,-31.08 142.35,-37.08 136.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="74.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">take payment</text>
+<text xml:space="preserve" text-anchor="middle" x="74.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">commits (row + debit)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M370.2,-37.08C370.2,-37.08 196.35,-37.08 196.35,-37.08 190.35,-37.08 184.35,-31.08 184.35,-25.08 184.35,-25.08 184.35,-12 184.35,-12 184.35,-6 190.35,0 196.35,0 196.35,0 370.2,0 370.2,0 376.2,0 382.2,-6 382.2,-12 382.2,-12 382.2,-25.08 382.2,-25.08 382.2,-31.08 376.2,-37.08 370.2,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="283.28" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">crash before saving</text>
+<text xml:space="preserve" text-anchor="middle" x="283.28" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">saga log: next = take payment</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M148.77,-18.54C157.14,-18.54 165.79,-18.54 174.49,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="174.41,-21.34 182.41,-18.54 174.41,-15.74 174.41,-21.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M599.55,-37.08C599.55,-37.08 430.2,-37.08 430.2,-37.08 424.2,-37.08 418.2,-31.08 418.2,-25.08 418.2,-25.08 418.2,-12 418.2,-12 418.2,-6 424.2,0 430.2,0 430.2,0 599.55,0 599.55,0 605.55,0 611.55,-6 611.55,-12 611.55,-12 611.55,-25.08 611.55,-25.08 611.55,-31.08 605.55,-37.08 599.55,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="514.88" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">recovery: take payment again</text>
+<text xml:space="preserve" text-anchor="middle" x="514.88" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payment row exists → skip</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M382.65,-18.54C391.23,-18.54 399.93,-18.54 408.57,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="408.38,-21.34 416.38,-18.54 408.38,-15.74 408.38,-21.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M789.9,-37.08C789.9,-37.08 659.55,-37.08 659.55,-37.08 653.55,-37.08 647.55,-31.08 647.55,-25.08 647.55,-25.08 647.55,-12 647.55,-12 647.55,-6 653.55,0 659.55,0 659.55,0 789.9,0 789.9,0 795.9,0 801.9,-6 801.9,-12 801.9,-12 801.9,-25.08 801.9,-25.08 801.9,-31.08 795.9,-37.08 789.9,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="724.73" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">reserve portions,</text>
+<text xml:space="preserve" text-anchor="middle" x="724.73" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">confirm: charged once</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M612.19,-18.54C620.68,-18.54 629.24,-18.54 637.63,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="637.52,-21.34 645.52,-18.54 637.52,-15.74 637.52,-21.34"/>
+</g>
+</g>
+</svg>

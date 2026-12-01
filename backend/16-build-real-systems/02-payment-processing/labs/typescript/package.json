@@ -1,0 +1,8 @@
+{
+  "name": "backend-16-02-payment-processing-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

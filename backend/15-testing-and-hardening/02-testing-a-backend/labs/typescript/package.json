@@ -1,0 +1,8 @@
+{
+  "name": "backend-15-02-testing-a-backend-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

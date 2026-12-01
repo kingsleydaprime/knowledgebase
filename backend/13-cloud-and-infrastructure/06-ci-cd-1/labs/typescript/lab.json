@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/13-cloud-and-infrastructure/06-ci-cd-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "--test-concurrency=1", "pipeline.test.ts"]],
+  "embedded": ["project/.github/workflows/ci.yml", "project/ci.sh"]
+}

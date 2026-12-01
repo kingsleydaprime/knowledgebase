@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/11-system-design/02-horizontal-scaling-2/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-stores.sh", "node", "--test", "--test-concurrency=1", "state.test.ts"]],
+  "embedded": ["cart.ts", "fleet.ts"]
+}

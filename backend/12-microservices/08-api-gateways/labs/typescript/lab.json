@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/12-microservices/08-api-gateways/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["node", "--test", "--test-concurrency=1", "gateway.test.ts"]],
+  "embedded": ["gateway.ts"]
+}

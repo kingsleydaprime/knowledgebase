@@ -1,0 +1,8 @@
+# One stable name and address, http://mama-put, for whichever pods have the label app: mama-put right now.
+apiVersion: v1
+kind: Service
+metadata:
+  name: mama-put
+spec:
+  selector: { app: mama-put }
+  ports: [{ port: 80, targetPort: 3000 }]

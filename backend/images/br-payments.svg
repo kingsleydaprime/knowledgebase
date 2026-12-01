@@ -1,0 +1,62 @@
+<svg role="img" width="1084pt" height="185pt"
+ viewBox="0.00 0.00 1084.00 185.00" xmlns="http://www.w3.org/2000/svg">
+<title>Payments: signed webhooks, applied once, forward only, posted to a balanced ledger</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 167.06)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-167.06 1066.05,-167.06 1066.05,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M140.85,-123C140.85,-123 41.25,-123 41.25,-123 35.25,-123 29.25,-117 29.25,-111 29.25,-111 29.25,-99 29.25,-99 29.25,-93 35.25,-87 41.25,-87 41.25,-87 140.85,-87 140.85,-87 146.85,-87 152.85,-93 152.85,-99 152.85,-99 152.85,-111 152.85,-111 152.85,-117 146.85,-123 140.85,-123"/>
+<text xml:space="preserve" text-anchor="middle" x="91.05" y="-99.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payment provider</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M529.95,-137.04C529.95,-137.04 356.1,-137.04 356.1,-137.04 350.1,-137.04 344.1,-131.04 344.1,-125.04 344.1,-125.04 344.1,-84.96 344.1,-84.96 344.1,-78.96 350.1,-72.96 356.1,-72.96 356.1,-72.96 529.95,-72.96 529.95,-72.96 535.95,-72.96 541.95,-78.96 541.95,-84.96 541.95,-84.96 541.95,-125.04 541.95,-125.04 541.95,-131.04 535.95,-137.04 529.95,-137.04"/>
+<text xml:space="preserve" text-anchor="middle" x="443.02" y="-119.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">webhook handler</text>
+<text xml:space="preserve" text-anchor="middle" x="443.02" y="-106.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. verify signature</text>
+<text xml:space="preserve" text-anchor="middle" x="443.02" y="-92.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. skip event ids already seen</text>
+<text xml:space="preserve" text-anchor="middle" x="443.02" y="-79.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. move status forward only</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M153.41,-105C203.28,-105 274.84,-105 334.23,-105"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="334.14,-107.8 342.14,-105 334.14,-102.2 334.14,-107.8"/>
+<text xml:space="preserve" text-anchor="middle" x="263.1" y="-117.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">signed event</text>
+<text xml:space="preserve" text-anchor="middle" x="263.1" y="-105.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">(maybe twice, maybe late)</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1048.05,-141.05C1048.05,-145.46 967.91,-149.06 869.25,-149.06 770.59,-149.06 690.45,-145.46 690.45,-141.05 690.45,-141.05 690.45,-68.95 690.45,-68.95 690.45,-64.54 770.59,-60.95 869.25,-60.95 967.91,-60.95 1048.05,-64.54 1048.05,-68.95 1048.05,-68.95 1048.05,-141.05 1048.05,-141.05"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M1048.05,-141.05C1048.05,-136.63 967.91,-133.04 869.25,-133.04 770.59,-133.04 690.45,-136.63 690.45,-141.05"/>
+<text xml:space="preserve" text-anchor="middle" x="869.25" y="-119.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PostgreSQL, one transaction</text>
+<text xml:space="preserve" text-anchor="middle" x="869.25" y="-106.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payments: created → authorized → captured → refunded</text>
+<text xml:space="preserve" text-anchor="middle" x="869.25" y="-92.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">provider_events: ids applied</text>
+<text xml:space="preserve" text-anchor="middle" x="869.25" y="-79.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ledger: entries adding to 0</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M542.42,-105C583.61,-105 632.92,-105 680.57,-105"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="680.56,-107.8 688.56,-105 680.56,-102.2 680.56,-107.8"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M495.45,-42C495.45,-42 390.6,-42 390.6,-42 384.6,-42 378.6,-36 378.6,-30 378.6,-30 378.6,-18 378.6,-18 378.6,-12 384.6,-6 390.6,-6 390.6,-6 495.45,-6 495.45,-6 501.45,-6 507.45,-12 507.45,-18 507.45,-18 507.45,-30 507.45,-30 507.45,-36 501.45,-42 495.45,-42"/>
+<text xml:space="preserve" text-anchor="middle" x="443.02" y="-18.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">daily reconcile job</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M508,-36.21C554.1,-45.02 618.87,-57.38 680.79,-69.21"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="680.03,-71.91 688.42,-70.66 681.08,-66.41 680.03,-71.91"/>
+<text xml:space="preserve" text-anchor="middle" x="616.2" y="-67.73" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">compare each payment</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M941.17,-36C941.17,-36 797.33,-36 797.33,-36 791.33,-36 785.33,-30 785.33,-24 785.33,-24 785.33,-12 785.33,-12 785.33,-6 791.33,0 797.33,0 797.33,0 941.17,0 941.17,0 947.17,0 953.17,-6 953.17,-12 953.17,-12 953.17,-24 953.17,-24 953.17,-30 947.17,-36 941.17,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="869.25" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">list for a person to check</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M508,-23.1C579.09,-22.09 694.54,-20.46 775.54,-19.31"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="775.28,-22.12 783.23,-19.2 775.2,-16.52 775.28,-22.12"/>
+<text xml:space="preserve" text-anchor="middle" x="616.2" y="-23.03" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">missing or different</text>
+</g>
+<g id="node5" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M170.1,-42C170.1,-42 12,-42 12,-42 6,-42 0,-36 0,-30 0,-30 0,-18 0,-18 0,-12 6,-6 12,-6 12,-6 170.1,-6 170.1,-6 176.1,-6 182.1,-12 182.1,-18 182.1,-18 182.1,-30 182.1,-30 182.1,-36 176.1,-42 170.1,-42"/>
+<text xml:space="preserve" text-anchor="middle" x="91.05" y="-18.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">provider&#39;s settlement report</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M182.63,-24C240.55,-24 314.68,-24 368.86,-24"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="368.54,-26.8 376.54,-24 368.54,-21.2 368.54,-26.8"/>
+</g>
+</g>
+</svg>

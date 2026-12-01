@@ -1,0 +1,45 @@
+<svg role="img" width="749pt" height="75pt"
+ viewBox="0.00 0.00 749.00 75.00" xmlns="http://www.w3.org/2000/svg">
+<title>Sold out after payment: compensations run newest first</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 57.33)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-57.33 730.5,-57.33 730.5,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M81.6,-37.66C81.6,-37.66 12,-37.66 12,-37.66 6,-37.66 0,-31.66 0,-25.66 0,-25.66 0,-13.66 0,-13.66 0,-7.66 6,-1.66 12,-1.66 12,-1.66 81.6,-1.66 81.6,-1.66 87.6,-1.66 93.6,-7.66 93.6,-13.66 93.6,-13.66 93.6,-25.67 93.6,-25.67 93.6,-31.66 87.6,-37.66 81.6,-37.66"/>
+<text xml:space="preserve" text-anchor="middle" x="46.8" y="-14.06" font-family="Helvetica,Arial,sans-serif" font-size="13.00">create order</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M217.95,-39.33C217.95,-39.33 141.6,-39.33 141.6,-39.33 135.6,-39.33 129.6,-33.33 129.6,-27.33 129.6,-27.33 129.6,-12 129.6,-12 129.6,-6 135.6,0 141.6,0 141.6,0 217.95,0 217.95,0 223.95,0 229.95,-6 229.95,-12 229.95,-12 229.95,-27.33 229.95,-27.33 229.95,-33.33 223.95,-39.33 217.95,-39.33"/>
+<text xml:space="preserve" text-anchor="middle" x="179.77" y="-21.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">take payment</text>
+<text xml:space="preserve" text-anchor="middle" x="179.77" y="-8.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">₦20</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M93.98,-19.66C102.31,-19.66 111.09,-19.66 119.73,-19.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="119.5,-22.47 127.5,-19.67 119.5,-16.87 119.5,-22.47"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M371.55,-38.2C371.55,-38.2 277.95,-38.2 277.95,-38.2 271.95,-38.2 265.95,-32.2 265.95,-26.2 265.95,-26.2 265.95,-13.12 265.95,-13.12 265.95,-7.13 271.95,-1.12 277.95,-1.12 277.95,-1.12 371.55,-1.12 371.55,-1.12 377.55,-1.12 383.55,-7.13 383.55,-13.13 383.55,-13.13 383.55,-26.2 383.55,-26.2 383.55,-32.2 377.55,-38.2 371.55,-38.2"/>
+<text xml:space="preserve" text-anchor="middle" x="324.75" y="-20.81" font-family="Helvetica,Arial,sans-serif" font-size="13.00">reserve portions</text>
+<text xml:space="preserve" text-anchor="middle" x="324.75" y="-7.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">failed: sold out</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M230.38,-19.66C238.67,-19.66 247.4,-19.66 256.05,-19.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="255.87,-22.47 263.87,-19.67 255.87,-16.87 255.87,-22.47"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M531.9,-37.66C531.9,-37.66 431.55,-37.66 431.55,-37.66 425.55,-37.66 419.55,-31.66 419.55,-25.66 419.55,-25.66 419.55,-13.66 419.55,-13.66 419.55,-7.66 425.55,-1.66 431.55,-1.66 431.55,-1.66 531.9,-1.66 531.9,-1.66 537.9,-1.66 543.9,-7.66 543.9,-13.66 543.9,-13.66 543.9,-25.67 543.9,-25.67 543.9,-31.66 537.9,-37.66 531.9,-37.66"/>
+<text xml:space="preserve" text-anchor="middle" x="481.73" y="-15.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">undo: refund ₦20</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M383.9,-19.66C392.35,-19.66 401.13,-19.66 409.8,-19.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="409.63,-22.47 417.63,-19.67 409.63,-16.87 409.63,-22.47"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M700.5,-37.66C700.5,-37.66 591.9,-37.66 591.9,-37.66 585.9,-37.66 579.9,-31.66 579.9,-25.66 579.9,-25.66 579.9,-13.66 579.9,-13.66 579.9,-7.66 585.9,-1.66 591.9,-1.66 591.9,-1.66 700.5,-1.66 700.5,-1.66 706.5,-1.66 712.5,-7.66 712.5,-13.66 712.5,-13.66 712.5,-25.67 712.5,-25.67 712.5,-31.66 706.5,-37.66 700.5,-37.66"/>
+<text xml:space="preserve" text-anchor="middle" x="646.2" y="-14.06" font-family="Helvetica,Arial,sans-serif" font-size="13.00">undo: cancel order</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M544.15,-19.66C552.6,-19.66 561.35,-19.66 570.01,-19.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="569.84,-22.47 577.84,-19.67 569.84,-16.87 569.84,-22.47"/>
+</g>
+</g>
+</svg>

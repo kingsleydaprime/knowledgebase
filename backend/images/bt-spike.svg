@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" role="img">
+<title>A spike of 150/s for 2 s (from second 3 to 5): p99 by second</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M97.3,199.2 L151.8,199.2 L206.4,199.2 L260.9,120.0 L315.5,40.0 L370.0,72.0 L424.5,104.0 L479.1,136.0 L533.6,168.0 L588.2,198.8 L642.7,199.2" stroke="#dc2626" stroke-width="2.2" fill="none"/>
+<text x="432.5" y="96.0" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">queueing</text>
+<path d="M97.3,199.2 L151.8,199.2 L206.4,199.2 L260.9,184.0 L315.5,184.0 L370.0,199.2 L424.5,199.2 L479.1,199.2 L533.6,199.2 L588.2,199.2 L642.7,199.2" stroke="#059669" stroke-width="2.2" fill="none"/>
+<text x="432.5" y="191.2" font-size="11.5" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">shedding at 20 in flight</text>
+<rect x="233.6" y="40.0" width="109.1" height="160.0" fill="#fef3c7" stroke="none" stroke-width="1" fill-opacity="0.5"/>
+<line x1="70.0" y1="200.0" x2="670.0" y2="200.0" stroke="#1f2933" stroke-width="1"/>
+<text x="70.0" y="216.0" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0s</text>
+<text x="124.5" y="216.0" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1s</text>
+<text x="179.1" y="216.0" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2s</text>
+<text x="233.6" y="216.0" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3s</text>
+<text x="288.2" y="216.0" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4s</text>
+<text x="342.7" y="216.0" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5s</text>
+<text x="397.3" y="216.0" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6s</text>
+<text x="451.8" y="216.0" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7s</text>
+<text x="506.4" y="216.0" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8s</text>
+<text x="560.9" y="216.0" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">9s</text>
+<text x="615.5" y="216.0" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10s</text>
+<text x="670.0" y="216.0" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">11s</text>
+</svg>

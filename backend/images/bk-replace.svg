@@ -1,0 +1,19 @@
+<svg role="img" width="204pt" height="163pt"
+ viewBox="0.00 0.00 204.00 163.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two kinds of change in a plan</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 144.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-144.58 185.85,-144.58 185.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M144.97,-50.58C144.97,-50.58 22.88,-50.58 22.88,-50.58 16.88,-50.58 10.88,-44.58 10.88,-38.58 10.88,-38.58 10.88,-12 10.88,-12 10.88,-6 16.88,0 22.88,0 22.88,0 144.97,0 144.97,0 150.97,0 156.97,-6 156.97,-12 156.97,-12 156.97,-38.58 156.97,-38.58 156.97,-44.58 150.97,-50.58 144.97,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="83.92" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">~ update in place</text>
+<text xml:space="preserve" text-anchor="middle" x="83.92" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">e.g. a tag or a setting</text>
+<text xml:space="preserve" text-anchor="middle" x="83.92" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the resource stays</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M155.85,-126.58C155.85,-126.58 12,-126.58 12,-126.58 6,-126.58 0,-120.58 0,-114.58 0,-114.58 0,-88 0,-88 0,-82 6,-76 12,-76 12,-76 155.85,-76 155.85,-76 161.85,-76 167.85,-82 167.85,-88 167.85,-88 167.85,-114.58 167.85,-114.58 167.85,-120.58 161.85,-126.58 155.85,-126.58"/>
+<text xml:space="preserve" text-anchor="middle" x="83.92" y="-109.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">&#45;/+ must be replaced</text>
+<text xml:space="preserve" text-anchor="middle" x="83.92" y="-95.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">e.g. a new image version</text>
+<text xml:space="preserve" text-anchor="middle" x="83.92" y="-82.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">destroy, then create</text>
+</g>
+</g>
+</svg>

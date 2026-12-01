@@ -55,6 +55,51 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[backend/10-messaging-and-async/07-azure-service-bus/index\|Azure Service Bus]] | `python3 labs/run.py azure-service-bus/typescript` | the Service Bus emulator and SQL Server (about 2 GB of RAM, not pulled: ask first) |
 | [[backend/10-messaging-and-async/08-dead-letter-queues-1/index\|Dead-Letter Queues 1]] | `python3 labs/run.py dead-letter-queues-1/typescript` | RabbitMQ 4 in podman (pulled) |
 | [[backend/10-messaging-and-async/09-dead-letter-queues-2/index\|Dead-Letter Queues 2]] | `python3 labs/run.py dead-letter-queues-2/typescript` | Kafka in podman (pulled) |
+| [[backend/11-system-design/01-horizontal-scaling-1/index\|Horizontal Scaling 1]] | `python3 labs/run.py horizontal-scaling-1/typescript` | nothing; at least 4 cores |
+| [[backend/11-system-design/02-horizontal-scaling-2/index\|Horizontal Scaling 2]] | `python3 labs/run.py horizontal-scaling-2/typescript` | a local PostgreSQL and redis-server (as section 09) |
+| [[backend/11-system-design/03-load-balancing-1/index\|Load Balancing 1]] | `python3 labs/run.py load-balancing-1/typescript` | nothing |
+| [[backend/11-system-design/04-load-balancing-2/index\|Load Balancing 2]] | `python3 labs/run.py load-balancing-2/typescript` | nothing |
+| [[backend/11-system-design/05-service-discovery/index\|Service Discovery]] | `python3 labs/run.py service-discovery/typescript` | a local PostgreSQL and redis-server (as section 09) |
+| [[backend/11-system-design/06-cqrs-1/index\|CQRS 1]] | `python3 labs/run.py cqrs-1/typescript` | a local PostgreSQL |
+| [[backend/11-system-design/07-cqrs-2/index\|CQRS 2]] | `python3 labs/run.py cqrs-2/typescript` | a local PostgreSQL |
+| [[backend/11-system-design/08-event-driven-architecture-1/index\|Event-Driven Architecture 1]] | `python3 labs/run.py event-driven-architecture-1/typescript` | a local PostgreSQL |
+| [[backend/11-system-design/09-event-driven-architecture-2/index\|Event-Driven Architecture 2]] | `python3 labs/run.py event-driven-architecture-2/typescript` | a local PostgreSQL |
+| [[backend/12-microservices/01-service-boundaries-1/index\|Service Boundaries 1]] | `python3 labs/run.py service-boundaries-1/typescript` | a local PostgreSQL |
+| [[backend/12-microservices/02-service-boundaries-2/index\|Service Boundaries 2]] | `python3 labs/run.py service-boundaries-2/typescript` | nothing |
+| [[backend/12-microservices/03-the-outbox-1/index\|The Outbox 1]] | `python3 labs/run.py the-outbox-1/typescript` | a local PostgreSQL |
+| [[backend/12-microservices/04-the-outbox-2/index\|The Outbox 2]] | `python3 labs/run.py the-outbox-2/typescript` | a local PostgreSQL |
+| [[backend/12-microservices/05-distributed-transactions/index\|Distributed Transactions]] | `python3 labs/run.py distributed-transactions/typescript` | a local PostgreSQL (the lab turns on prepared transactions) |
+| [[backend/12-microservices/06-sagas-1/index\|Sagas 1]] | `python3 labs/run.py sagas-1/typescript` | a local PostgreSQL |
+| [[backend/12-microservices/07-sagas-2/index\|Sagas 2]] | `python3 labs/run.py sagas-2/typescript` | a local PostgreSQL |
+| [[backend/12-microservices/08-api-gateways/index\|API Gateways]] | `python3 labs/run.py api-gateways/typescript` | nothing |
+| [[backend/13-cloud-and-infrastructure/01-containers-1/index\|Containers 1]] | `python3 labs/run.py containers-1/typescript` | podman; pulls node:24 (about 1.1 GB) and node:24-alpine: ask first |
+| [[backend/13-cloud-and-infrastructure/02-containers-2/index\|Containers 2]] | `python3 labs/run.py containers-2/typescript` | podman; node:24-alpine |
+| [[backend/13-cloud-and-infrastructure/03-kubernetes-1/index\|Kubernetes 1]] | `python3 labs/run.py kubernetes-1/typescript` | kind and kubectl (not installed); kindest/node image, about 1 GB; about 1.5 GB of free memory |
+| [[backend/13-cloud-and-infrastructure/04-kubernetes-2/index\|Kubernetes 2]] | `python3 labs/run.py kubernetes-2/typescript` | kind and kubectl (not installed); as above |
+| [[backend/13-cloud-and-infrastructure/05-infrastructure-as-code/index\|Infrastructure as Code]] | `python3 labs/run.py infrastructure-as-code/typescript` | Terraform (not installed); podman socket (`systemctl --user start podman.socket`) |
+| [[backend/13-cloud-and-infrastructure/06-ci-cd-1/index\|CI/CD 1]] | `python3 labs/run.py ci-cd-1/typescript` | a local PostgreSQL |
+| [[backend/13-cloud-and-infrastructure/07-ci-cd-2/index\|CI/CD 2]] | `python3 labs/run.py ci-cd-2/typescript` | a local PostgreSQL |
+| [[backend/14-production-engineering/01-observability-1/index\|Observability 1]] | `python3 labs/run.py observability-1/typescript` | nothing |
+| [[backend/14-production-engineering/02-observability-2/index\|Observability 2]] | `python3 labs/run.py observability-2/typescript` | nothing |
+| [[backend/14-production-engineering/03-distributed-tracing/index\|Distributed Tracing]] | `python3 labs/run.py distributed-tracing/typescript` | nothing |
+| [[backend/14-production-engineering/04-slos-and-slis/index\|SLOs and SLIs]] | `python3 labs/run.py slos-and-slis/typescript` | nothing |
+| [[backend/14-production-engineering/05-chaos-testing/index\|Chaos Testing]] | `python3 labs/run.py chaos-testing/typescript` | nothing |
+| [[backend/14-production-engineering/06-profiling/index\|Profiling]] | `python3 labs/run.py profiling/typescript` | nothing |
+| [[backend/15-testing-and-hardening/02-testing-a-backend/index\|Testing a Backend 1]] | `python3 labs/run.py testing-a-backend/typescript` | a local PostgreSQL |
+| [[backend/15-testing-and-hardening/03-load-and-performance-testing/index\|Load Testing 1]] | `python3 labs/run.py load-and-performance-testing/typescript` | nothing; about 40 seconds |
+| [[backend/15-testing-and-hardening/04-testing-a-backend-2/index\|Testing a Backend 2]] | `python3 labs/run.py testing-a-backend-2/typescript` | nothing |
+| [[backend/15-testing-and-hardening/05-load-testing-2/index\|Load Testing 2]] | `python3 labs/run.py load-testing-2/typescript` | nothing; about a minute |
+| [[backend/15-testing-and-hardening/06-load-testing-3/index\|Load Testing 3]] | `python3 labs/run.py load-testing-3/typescript` | the `ws` package; about two minutes |
+| [[backend/15-testing-and-hardening/07-breaking-it-accounts-1/index\|Breaking It]] | `python3 labs/run.py breaking-it-accounts-1/typescript` | a local PostgreSQL |
+| [[backend/15-testing-and-hardening/08-breaking-it-accounts-2/index\|Breaking It]] | `python3 labs/run.py breaking-it-accounts-2/typescript` | a local PostgreSQL |
+| [[backend/15-testing-and-hardening/09-breaking-it-input/index\|Breaking It]] | `python3 labs/run.py breaking-it-input/typescript` | nothing |
+| [[backend/15-testing-and-hardening/10-breaking-it-money-and-flaky-networks/index\|Breaking It]] | `python3 labs/run.py breaking-it-money-and-flaky-networks/typescript` | a local PostgreSQL |
+| [[backend/15-testing-and-hardening/11-breaking-it-operations/index\|Breaking It]] | `python3 labs/run.py breaking-it-operations/typescript` | a local PostgreSQL and its client tools |
+| [[backend/16-build-real-systems/01-a-url-shortener/index\|A URL Shortener]] | `python3 labs/run.py a-url-shortener/typescript` | a local PostgreSQL |
+| [[backend/16-build-real-systems/02-payment-processing/index\|Payment Processing]] | `python3 labs/run.py payment-processing/typescript` | a local PostgreSQL |
+| [[backend/16-build-real-systems/03-a-notification-platform/index\|A Notification Platform]] | `python3 labs/run.py a-notification-platform/typescript` | nothing |
+| [[backend/16-build-real-systems/04-a-distributed-job-scheduler/index\|A Distributed Job Scheduler]] | `python3 labs/run.py a-distributed-job-scheduler/typescript` | a local PostgreSQL |
+| [[backend/16-build-real-systems/05-a-real-time-messaging-system/index\|A Real-Time Messaging System]] | `python3 labs/run.py a-real-time-messaging-system/typescript` | a local PostgreSQL |
 
 ## Live runs still to do
 

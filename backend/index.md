@@ -142,21 +142,70 @@ Monitoring is taught in [[architecture/02-building-blocks/index|Architecture: bu
 - [[backend/10-messaging-and-async/08-dead-letter-queues-1/index|08 — Dead-Letter Queues 1: Poison Messages in RabbitMQ]]: Stopping one bad message from blocking a queue, and keeping it with its reason.
 - [[backend/10-messaging-and-async/09-dead-letter-queues-2/index|09 — Dead-Letter Queues 2: Dead-Letter Topics, Inspecting and Redriving]]: Dead letters in Kafka, finding the cause, and sending them back after the fix.
 
+### 11. System Design
+
+- [[backend/11-system-design/01-horizontal-scaling-1/index|01 — Horizontal Scaling 1: One Process's Limit, Then Three]]: Running several copies of a server and what they buy.
+- [[backend/11-system-design/02-horizontal-scaling-2/index|02 — Horizontal Scaling 2: State That Stops You Scaling]]: Keeping no state in the server, so any copy can answer.
+- [[backend/11-system-design/03-load-balancing-1/index|03 — Load Balancing 1: Round Robin and Least Connections]]: A load balancer, and choosing a backend so one slow copy doesn't slow everyone.
+- [[backend/11-system-design/04-load-balancing-2/index|04 — Load Balancing 2: Health Checks and Draining]]: Noticing dead backends, and stopping one without failing requests.
+- [[backend/11-system-design/05-service-discovery/index|05 — Service Discovery: Servers That Come and Go]]: Instances listing themselves, and the balancer following the list.
+- [[backend/11-system-design/06-cqrs-1/index|06 — CQRS 1: A Table Shaped for One Screen]]: A read table kept in step with the writes in the same transaction.
+- [[backend/11-system-design/07-cqrs-2/index|07 — CQRS 2: Read Models Built Later From Events]]: Read models updated from events afterwards, and the lag that brings.
+- [[backend/11-system-design/08-event-driven-architecture-1/index|08 — Event-Driven Architecture 1: Announcing Instead of Calling]]: Services reacting to events instead of being called.
+- [[backend/11-system-design/09-event-driven-architecture-2/index|09 — Event-Driven Architecture 2: Duplicates, Order and Changing Events]]: Duplicate, late and old-shaped events, and the defence for each.
+
+### 12. Microservices
+
+- [[backend/12-microservices/01-service-boundaries-1/index|01 — Service Boundaries 1: Each Service Owns Its Data]]: Each service owning its data, and asking another service against keeping a copy.
+- [[backend/12-microservices/02-service-boundaries-2/index|02 — Service Boundaries 2: What Every Call Costs]]: What each call between services costs, and when not to split.
+- [[backend/12-microservices/03-the-outbox-1/index|03 — The Outbox 1: Saving and Publishing as One Step]]: Saving a change and its event as one step.
+- [[backend/12-microservices/04-the-outbox-2/index|04 — The Outbox 2: A Relay You Can Run in Production]]: Running the relay as several copies, in order, quickly, without the outbox growing.
+- [[backend/12-microservices/05-distributed-transactions/index|05 — Distributed Transactions: Two-Phase Commit and Why It's Avoided]]: Two-phase commit across two databases, and why it's avoided.
+- [[backend/12-microservices/06-sagas-1/index|06 — Sagas 1: Steps and Compensations]]: A change across services as steps, each with a compensation.
+- [[backend/12-microservices/07-sagas-2/index|07 — Sagas 2: Surviving a Crash Halfway]]: Saving a saga's progress, resuming it, and steps safe to run twice.
+- [[backend/12-microservices/08-api-gateways/index|08 — API Gateways: One Front Door]]: One front door for login, rate limits, routing and whole-screen calls.
+
+### 13. Cloud and Infrastructure
+
+- [[backend/13-cloud-and-infrastructure/01-containers-1/index|01 — Containers 1: An Image for Mama Put]]: Packing the API into a small, clean image.
+- [[backend/13-cloud-and-infrastructure/02-containers-2/index|02 — Containers 2: Running It Like Production]]: Settings from the environment, a non-root user, and a clean stop.
+- [[backend/13-cloud-and-infrastructure/03-kubernetes-1/index|03 — Kubernetes 1: Pods, Deployments and Services]]: Pods, Deployments and Services.
+- [[backend/13-cloud-and-infrastructure/04-kubernetes-2/index|04 — Kubernetes 2: Probes, Rolling Updates and Limits]]: Probes, rolling updates that drop nothing, and resource limits.
+- [[backend/13-cloud-and-infrastructure/05-infrastructure-as-code/index|05 — Infrastructure as Code: Servers Described in Files]]: Infrastructure described in files, planned before it changes.
+- [[backend/13-cloud-and-infrastructure/06-ci-cd-1/index|06 — CI/CD 1: A Pipeline That Checks Every Change]]: A pipeline that checks every change and builds the image.
+- [[backend/13-cloud-and-infrastructure/07-ci-cd-2/index|07 — CI/CD 2: Changing the Database Without Downtime]]: Changing the schema while two releases run at once.
+- [[backend/13-cloud-and-infrastructure/08-a-cloud-provider/index|08 — A Cloud Provider: Mama Put on AWS]]: Mama Put on AWS's managed services, and what they cost.
+
+### 14. Production Engineering
+
+- [[backend/14-production-engineering/01-observability-1/index|01 — Observability 1: Logs You Can Search]]: Structured logs with a request id on every line.
+- [[backend/14-production-engineering/02-observability-2/index|02 — Observability 2: Metrics and Percentiles]]: Counters, histograms, and why percentiles beat the mean.
+- [[backend/14-production-engineering/03-distributed-tracing/index|03 — Distributed Tracing: One Request Across Every Service]]: Following one request through every service.
+- [[backend/14-production-engineering/04-slos-and-slis/index|04 — SLOs and SLIs: How Reliable Is Reliable Enough]]: Objectives, error budgets and burn-rate alerts.
+- [[backend/14-production-engineering/05-chaos-testing/index|05 — Chaos Testing: Breaking Things on Purpose]]: Breaking a dependency on purpose to test timeouts, retries and breakers.
+- [[backend/14-production-engineering/06-profiling/index|06 — Profiling: Where the Time and Memory Go]]: CPU profiles, event loop delay and memory leaks.
+
 ### 15. Testing and Hardening
 
-- [[backend/15-testing-and-hardening/01-backend-best-practices/index|Backend Best Practices]]: habits that keep a backend healthy.
-- [[backend/15-testing-and-hardening/02-testing-a-backend|Testing a Backend]]: checking your backend works, automatically.
-- [[backend/15-testing-and-hardening/03-load-and-performance-testing|Load and Performance Testing]]: finding out how your backend copes with many users before real users find out.
+- [[backend/15-testing-and-hardening/01-backend-best-practices/index|01 — Backend Best Practices — Errors, Validation, Logging, Rate Limits, Idempotency]]: Errors, validation, logging, rate limits and idempotency in one endpoint.
+- [[backend/15-testing-and-hardening/02-testing-a-backend/index|02 — Testing a Backend 1: The Real Database, Not a Fake]]: Testing against the real database, and keeping tests apart.
+- [[backend/15-testing-and-hardening/03-load-and-performance-testing/index|03 — Load Testing 1: Smoke, Average Load and How to Measure]]: Smoke and average-load tests, percentiles, and open against closed load.
+- [[backend/15-testing-and-hardening/04-testing-a-backend-2/index|04 — Testing a Backend 2: Time, Auth and Flaky Tests]]: Time, auth and flaky tests.
+- [[backend/15-testing-and-hardening/05-load-testing-2/index|05 — Load Testing 2: Stress, Spikes and the Breakpoint]]: Stress, spike and breakpoint tests, and shedding load.
+- [[backend/15-testing-and-hardening/06-load-testing-3/index|06 — Load Testing 3: Soaks, Token Pools and WebSockets]]: Soaks, token pools and WebSockets.
+- [[backend/15-testing-and-hardening/07-breaking-it-accounts-1/index|07 — Breaking It: Accounts 1, Signups, Guesses and Reset Links]]: Duplicate signups, password guessing and reset links.
+- [[backend/15-testing-and-hardening/08-breaking-it-accounts-2/index|08 — Breaking It: Accounts 2, Sessions That Should End]]: Sessions that must end: logout, password change, deletion.
+- [[backend/15-testing-and-hardening/09-breaking-it-input/index|09 — Breaking It: Input, Forms, Files and Links]]: Forms, files, links and empty lists.
+- [[backend/15-testing-and-hardening/10-breaking-it-money-and-flaky-networks/index|10 — Breaking It: Money and Flaky Networks]]: Double taps, refreshes, dropped and slow connections around payments.
+- [[backend/15-testing-and-hardening/11-breaking-it-operations/index|11 — Breaking It: Operations, Emails, Errors, Private Data and Backups]]: Emails, error pages, private fields and backups.
 
-### Coming next
+### 16. Build Real Systems
 
-The rest of the roadmap, in order. Each will get its own section here as it's written:
-
-- **11. System Design**: horizontal scaling, load balancing, service discovery, CQRS, event-driven architecture.
-- **12. Microservices**: service boundaries, sagas, the outbox, distributed transactions, API gateways.
-- **13. Cloud and Infrastructure**: Docker, Kubernetes, Terraform, CI/CD and a cloud provider, from the backend's side.
-- **14. Production Engineering**: observability, distributed tracing, chaos testing, SLOs and SLIs, profiling.
-- **16. Build Real Systems**: a URL shortener, payment processing, a notification platform, a distributed job scheduler and a real-time messaging system.
+- [[backend/16-build-real-systems/01-a-url-shortener/index|01 — A URL Shortener: Short Links for the Menu]]: Codes that can't collide, cached redirects, batched click counts.
+- [[backend/16-build-real-systems/02-payment-processing/index|02 — Payment Processing: A Ledger That Always Balances]]: A payment state machine, webhooks applied once, a ledger that balances, reconciling.
+- [[backend/16-build-real-systems/03-a-notification-platform/index|03 — A Notification Platform: The Right Message, Once, at the Right Time]]: Preferences, quiet hours, deduplication, caps and provider failover.
+- [[backend/16-build-real-systems/04-a-distributed-job-scheduler/index|04 — A Distributed Job Scheduler: Once per Slot, However Many Copies]]: One run per slot across copies, catching up after an outage, leases against overlap.
+- [[backend/16-build-real-systems/05-a-real-time-messaging-system/index|05 — A Real-Time Messaging System: Live Order Chat Across Servers]]: Chat across two servers, one order for every phone, resends stored once, catching up.
 
 ## Frameworks: the whole course, in one framework
 

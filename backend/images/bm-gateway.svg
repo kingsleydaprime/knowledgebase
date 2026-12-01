@@ -1,0 +1,65 @@
+<svg role="img" width="525pt" height="312pt"
+ viewBox="0.00 0.00 525.00 312.00" xmlns="http://www.w3.org/2000/svg">
+<title>One front door: login, rate limit and routing at the edge</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 294)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-294 507.2,-294 507.2,18 -18,18"/>
+<g id="clust1" class="cluster">
+<path fill="white" stroke="black" stroke-dasharray="5,2" d="M375.7,-8C375.7,-8 477.2,-8 477.2,-8 483.2,-8 489.2,-14 489.2,-20 489.2,-20 489.2,-256 489.2,-256 489.2,-262 483.2,-268 477.2,-268 477.2,-268 375.7,-268 375.7,-268 369.7,-268 363.7,-262 363.7,-256 363.7,-256 363.7,-20 363.7,-20 363.7,-14 369.7,-8 375.7,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="426.45" y="-250.7" font-family="Helvetica,sans-Serif" font-size="14.00">private network</text>
+</g>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M77.1,-138.54C77.1,-138.54 12,-138.54 12,-138.54 6,-138.54 0,-132.54 0,-126.54 0,-126.54 0,-113.46 0,-113.46 0,-107.46 6,-101.46 12,-101.46 12,-101.46 77.1,-101.46 77.1,-101.46 83.1,-101.46 89.1,-107.46 89.1,-113.46 89.1,-113.46 89.1,-126.54 89.1,-126.54 89.1,-132.54 83.1,-138.54 77.1,-138.54"/>
+<text xml:space="preserve" text-anchor="middle" x="44.55" y="-121.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">phone app,</text>
+<text xml:space="preserve" text-anchor="middle" x="44.55" y="-107.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">website</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M256.2,-152.04C256.2,-152.04 166.35,-152.04 166.35,-152.04 160.35,-152.04 154.35,-146.04 154.35,-140.04 154.35,-140.04 154.35,-99.96 154.35,-99.96 154.35,-93.96 160.35,-87.96 166.35,-87.96 166.35,-87.96 256.2,-87.96 256.2,-87.96 262.2,-87.96 268.2,-93.96 268.2,-99.96 268.2,-99.96 268.2,-140.04 268.2,-140.04 268.2,-146.04 262.2,-152.04 256.2,-152.04"/>
+<text xml:space="preserve" text-anchor="middle" x="211.28" y="-134.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">API gateway</text>
+<text xml:space="preserve" text-anchor="middle" x="211.28" y="-121.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. check login</text>
+<text xml:space="preserve" text-anchor="middle" x="211.28" y="-107.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. rate limit</text>
+<text xml:space="preserve" text-anchor="middle" x="211.28" y="-94.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. route by path</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M89.69,-120C106.49,-120 126.02,-120 144.4,-120"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="144.37,-122.8 152.37,-120 144.37,-117.2 144.37,-122.8"/>
+<text xml:space="preserve" text-anchor="middle" x="121.72" y="-120.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> token</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M443.88,-235C443.88,-235 408.02,-235 408.02,-235 402.02,-235 396.02,-229 396.02,-223 396.02,-223 396.02,-211 396.02,-211 396.02,-205 402.02,-199 408.02,-199 408.02,-199 443.88,-199 443.88,-199 449.88,-199 455.88,-205 455.88,-211 455.88,-211 455.88,-223 455.88,-223 455.88,-229 449.88,-235 443.88,-235"/>
+<text xml:space="preserve" text-anchor="middle" x="425.95" y="-211.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M268.81,-152.28C274.64,-155.32 280.5,-158.28 286.2,-161 319.52,-176.89 358.61,-192.4 386.79,-203.05"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="385.64,-205.61 394.12,-205.8 387.61,-200.37 385.64,-205.61"/>
+<text xml:space="preserve" text-anchor="middle" x="319.95" y="-189.54" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> /orders</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M441.25,-174C441.25,-174 410.65,-174 410.65,-174 404.65,-174 398.65,-168 398.65,-162 398.65,-162 398.65,-150 398.65,-150 398.65,-144 404.65,-138 410.65,-138 410.65,-138 441.25,-138 441.25,-138 447.25,-138 453.25,-144 453.25,-150 453.25,-150 453.25,-162 453.25,-162 453.25,-168 447.25,-174 441.25,-174"/>
+<text xml:space="preserve" text-anchor="middle" x="425.95" y="-150.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M268.71,-129.55C306.79,-136 355.91,-144.31 388.82,-149.88"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="388.22,-152.62 396.57,-151.2 389.15,-147.1 388.22,-152.62"/>
+<text xml:space="preserve" text-anchor="middle" x="319.95" y="-144.13" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> /menu</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M453.25,-113C453.25,-113 398.65,-113 398.65,-113 392.65,-113 386.65,-107 386.65,-101 386.65,-101 386.65,-89 386.65,-89 386.65,-83 392.65,-77 398.65,-77 398.65,-77 453.25,-77 453.25,-77 459.25,-77 465.25,-83 465.25,-89 465.25,-89 465.25,-101 465.25,-101 465.25,-107 459.25,-113 453.25,-113"/>
+<text xml:space="preserve" text-anchor="middle" x="425.95" y="-89.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payments</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M268.74,-111.1C274.63,-110.26 280.53,-109.46 286.2,-108.75 316.28,-104.97 350.13,-101.6 376.87,-99.14"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="376.79,-101.96 384.51,-98.45 376.29,-96.38 376.79,-101.96"/>
+<text xml:space="preserve" text-anchor="middle" x="319.95" y="-109.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> /payments</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M455.5,-52C455.5,-52 396.4,-52 396.4,-52 390.4,-52 384.4,-46 384.4,-40 384.4,-40 384.4,-28 384.4,-28 384.4,-22 390.4,-16 396.4,-16 396.4,-16 455.5,-16 455.5,-16 461.5,-16 467.5,-22 467.5,-28 467.5,-28 467.5,-40 467.5,-40 467.5,-46 461.5,-52 455.5,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="425.95" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">customers</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M259.69,-87.43C268.29,-82.33 277.34,-77.45 286.2,-73.5 314.44,-60.91 347.71,-51.28 374.59,-44.68"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="375.21,-47.41 382.34,-42.82 373.91,-41.96 375.21,-47.41"/>
+<text xml:space="preserve" text-anchor="middle" x="319.95" y="-85.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> /customers</text>
+<text xml:space="preserve" text-anchor="middle" x="319.95" y="-74.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> x&#45;customer&#45;id</text>
+</g>
+</g>
+</svg>

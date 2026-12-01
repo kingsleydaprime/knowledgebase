@@ -1,0 +1,8 @@
+{
+  "name": "backend-12-05-distributed-transactions-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

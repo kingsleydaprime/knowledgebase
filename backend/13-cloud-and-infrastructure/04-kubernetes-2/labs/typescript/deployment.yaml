@@ -1,0 +1,39 @@
+# Lesson 03's Deployment, made safe to update and to leave running.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mama-put
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0           # never go below 3 ready pods during an update
+      maxSurge: 1                 # start one new pod at a time, before stopping an old one
+  selector:
+    matchLabels: { app: mama-put }
+  template:
+    metadata:
+      labels: { app: mama-put }
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: api
+          image: localhost/mama-put:lab
+          imagePullPolicy: Never
+          ports: [{ containerPort: 3000 }]
+          env:
+            - { name: GREETING, value: "v1" }
+            - { name: HANDLE_SIGTERM, value: "1" }
+            - { name: DRAIN_MS, value: "5000" }   # keep answering while the pod is taken out of the Service
+          readinessProbe:                         # failing: take the pod out of the Service, leave it running
+            httpGet: { path: /health/ready, port: 3000 }
+            periodSeconds: 2
+            failureThreshold: 1
+          livenessProbe:                          # failing: restart the container
+            httpGet: { path: /health/live, port: 3000 }
+            periodSeconds: 3
+            failureThreshold: 2
+          resources:
+            requests: { cpu: 100m, memory: 64Mi } # what the scheduler reserves on a node
+            limits: { memory: 128Mi }             # past this, the container is killed (OOMKilled)

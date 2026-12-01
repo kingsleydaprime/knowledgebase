@@ -1,0 +1,9 @@
+# The same image, started through a shell script, as many images are ("run migrations, then start").
+# The shell becomes PID 1 and doesn't pass SIGTERM on to Node.
+FROM docker.io/library/node:24-alpine
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+COPY server.ts ./
+USER node
+CMD ["sh", "-c", "echo starting Mama Put; node server.ts"]

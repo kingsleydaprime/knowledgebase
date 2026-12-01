@@ -1,0 +1,51 @@
+<svg role="img" width="418pt" height="253pt"
+ viewBox="0.00 0.00 418.00 253.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two-phase commit: everyone prepares, then everyone commits</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 234.88)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-234.88 400.2,-234.88 400.2,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M76.35,-134.89C76.35,-134.89 12,-134.89 12,-134.89 6,-134.89 0,-128.89 0,-122.89 0,-122.89 0,-110.89 0,-110.89 0,-104.89 6,-98.89 12,-98.89 12,-98.89 76.35,-98.89 76.35,-98.89 82.35,-98.89 88.35,-104.89 88.35,-110.89 88.35,-110.89 88.35,-122.89 88.35,-122.89 88.35,-128.89 82.35,-134.89 76.35,-134.89"/>
+<text xml:space="preserve" text-anchor="middle" x="44.18" y="-111.29" font-family="Helvetica,Arial,sans-serif" font-size="13.00">coordinator</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M372.83,-193.62C372.83,-195.43 346.3,-196.89 313.65,-196.89 281,-196.89 254.48,-195.43 254.48,-193.62 254.48,-193.62 254.48,-164.17 254.48,-164.17 254.48,-162.36 281,-160.89 313.65,-160.89 346.3,-160.89 372.83,-162.36 372.83,-164.17 372.83,-164.17 372.83,-193.62 372.83,-193.62"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M372.83,-193.62C372.83,-191.81 346.3,-190.35 313.65,-190.35 281,-190.35 254.48,-191.81 254.48,-193.62"/>
+<text xml:space="preserve" text-anchor="middle" x="313.65" y="-173.29" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders database</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M54.35,-135.51C64.36,-153.47 82.22,-179.53 106.35,-190.89 150.35,-211.61 205.6,-207.02 247.84,-198.12"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="248.24,-200.9 255.44,-196.43 247.03,-195.43 248.24,-200.9"/>
+<text xml:space="preserve" text-anchor="middle" x="166.73" y="-206.43" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> 1. PREPARE</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#059669" d="M74.4,-135.39C84.23,-140.85 95.46,-146.32 106.35,-149.89 151.14,-164.6 203.8,-171.84 244.71,-175.42"/>
+<polygon fill="#059669" stroke="#059669" points="244.33,-178.2 252.54,-176.06 244.79,-172.62 244.33,-178.2"/>
+<text xml:space="preserve" text-anchor="middle" x="166.73" y="-173.98" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> 2. COMMIT PREPARED</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M382.2,-70.62C382.2,-72.43 351.47,-73.89 313.65,-73.89 275.83,-73.89 245.1,-72.43 245.1,-70.62 245.1,-70.62 245.1,-41.17 245.1,-41.17 245.1,-39.36 275.83,-37.89 313.65,-37.89 351.47,-37.89 382.2,-39.36 382.2,-41.17 382.2,-41.17 382.2,-70.62 382.2,-70.62"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M382.2,-70.62C382.2,-68.81 351.47,-67.35 313.65,-67.35 275.83,-67.35 245.1,-68.81 245.1,-70.62"/>
+<text xml:space="preserve" text-anchor="middle" x="313.65" y="-50.29" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payments database</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M88.71,-100.91C94.6,-99 100.59,-97.19 106.35,-95.64 148.58,-84.3 196.5,-74.87 235.52,-68.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="235.83,-70.83 243.24,-66.7 234.88,-65.31 235.83,-70.83"/>
+<text xml:space="preserve" text-anchor="middle" x="166.73" y="-96.44" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> 1. PREPARE</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#059669" d="M56.96,-98.53C67.76,-83.56 85.25,-63.49 106.35,-54.64 146.56,-37.78 195.18,-37.24 235.12,-41.31"/>
+<polygon fill="#059669" stroke="#059669" points="234.78,-44.09 243.04,-42.2 235.41,-38.52 234.78,-44.09"/>
+<text xml:space="preserve" text-anchor="middle" x="166.73" y="-55.44" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> 2. COMMIT PREPARED</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M281.63,-160.28C265.84,-151.67 246.03,-142.16 227.1,-136.64 184.64,-124.28 134.57,-119.52 97.71,-117.75"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="98.26,-114.97 90.15,-117.43 98.02,-120.57 98.26,-114.97"/>
+<text xml:space="preserve" text-anchor="middle" x="166.73" y="-137.44" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> promised</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M282.26,-37.35C240.11,-14.25 162.73,18.49 106.35,-13.64 78.1,-29.74 61.56,-64.58 52.95,-89.33"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="50.32,-88.35 50.5,-96.83 55.65,-90.09 50.32,-88.35"/>
+<text xml:space="preserve" text-anchor="middle" x="166.73" y="-14.44" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> promised</text>
+</g>
+</g>
+</svg>

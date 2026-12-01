@@ -1,0 +1,69 @@
+<svg role="img" width="1039pt" height="124pt"
+ viewBox="0.00 0.00 1039.00 124.00" xmlns="http://www.w3.org/2000/svg">
+<title>Live order chat across two servers, with PostgreSQL as the record and the bus</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 106.11)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-106.11 1021.5,-106.11 1021.5,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M83.1,-62.05C83.1,-62.05 12,-62.05 12,-62.05 6,-62.05 0,-56.05 0,-50.05 0,-50.05 0,-38.05 0,-38.05 0,-32.05 6,-26.05 12,-26.05 12,-26.05 83.1,-26.05 83.1,-26.05 89.1,-26.05 95.1,-32.05 95.1,-38.05 95.1,-38.05 95.1,-50.05 95.1,-50.05 95.1,-56.05 89.1,-62.05 83.1,-62.05"/>
+<text xml:space="preserve" text-anchor="middle" x="47.55" y="-38.45" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada&#39;s phone</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M298.95,-62.59C298.95,-62.59 227.1,-62.59 227.1,-62.59 221.1,-62.59 215.1,-56.59 215.1,-50.59 215.1,-50.59 215.1,-37.51 215.1,-37.51 215.1,-31.51 221.1,-25.51 227.1,-25.51 227.1,-25.51 298.95,-25.51 298.95,-25.51 304.95,-25.51 310.95,-31.51 310.95,-37.51 310.95,-37.51 310.95,-50.59 310.95,-50.59 310.95,-56.59 304.95,-62.59 298.95,-62.59"/>
+<text xml:space="preserve" text-anchor="middle" x="263.02" y="-45.2" font-family="Helvetica,Arial,sans-serif" font-size="13.00">server 1</text>
+<text xml:space="preserve" text-anchor="middle" x="263.02" y="-31.7" font-family="Helvetica,Arial,sans-serif" font-size="13.00">LISTEN chat</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M95.66,-44.05C127.99,-44.05 171.05,-44.05 205.27,-44.05"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="205.15,-46.86 213.15,-44.06 205.15,-41.26 205.15,-46.86"/>
+<text xml:space="preserve" text-anchor="middle" x="155.1" y="-44.85" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">send, client id a&#45;4</text>
+</g>
+<g id="node2" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M991.5,-62.59C991.5,-62.59 906.9,-62.59 906.9,-62.59 900.9,-62.59 894.9,-56.59 894.9,-50.59 894.9,-50.59 894.9,-37.51 894.9,-37.51 894.9,-31.51 900.9,-25.51 906.9,-25.51 906.9,-25.51 991.5,-25.51 991.5,-25.51 997.5,-25.51 1003.5,-31.51 1003.5,-37.51 1003.5,-37.51 1003.5,-50.59 1003.5,-50.59 1003.5,-56.59 997.5,-62.59 991.5,-62.59"/>
+<text xml:space="preserve" text-anchor="middle" x="949.2" y="-45.2" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Tunde&#39;s phone</text>
+<text xml:space="preserve" text-anchor="middle" x="949.2" y="-31.7" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(last seen: 3)</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M762.9,-62.59C762.9,-62.59 691.05,-62.59 691.05,-62.59 685.05,-62.59 679.05,-56.59 679.05,-50.59 679.05,-50.59 679.05,-37.51 679.05,-37.51 679.05,-31.51 685.05,-25.51 691.05,-25.51 691.05,-25.51 762.9,-25.51 762.9,-25.51 768.9,-25.51 774.9,-31.51 774.9,-37.51 774.9,-37.51 774.9,-50.59 774.9,-50.59 774.9,-56.59 768.9,-62.59 762.9,-62.59"/>
+<text xml:space="preserve" text-anchor="middle" x="726.97" y="-45.2" font-family="Helvetica,Arial,sans-serif" font-size="13.00">server 2</text>
+<text xml:space="preserve" text-anchor="middle" x="726.97" y="-31.7" font-family="Helvetica,Arial,sans-serif" font-size="13.00">LISTEN chat</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="1,5" d="M907.91,-24.88C897.99,-21.02 887.24,-17.55 876.9,-15.55 840.24,-8.5 829.44,-7.89 792.9,-15.55 786.36,-16.93 779.67,-19 773.19,-21.42"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="772.31,-18.75 765.92,-24.32 774.39,-23.95 772.31,-18.75"/>
+<text xml:space="preserve" text-anchor="middle" x="834.9" y="-27.6" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">reconnect: after 3</text>
+<text xml:space="preserve" text-anchor="middle" x="834.9" y="-16.35" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">→ history</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M214.8,-29.99C208.88,-28.68 202.88,-27.56 197.1,-26.8 160.08,-21.97 150.12,-21.94 113.1,-26.8 110.31,-27.17 107.48,-27.62 104.63,-28.14"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="104.27,-25.35 96.99,-29.69 105.38,-30.84 104.27,-25.35"/>
+<text xml:space="preserve" text-anchor="middle" x="155.1" y="-27.6" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">seq 4</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M593.55,-80.1C593.55,-84.52 549.38,-88.11 495,-88.11 440.62,-88.11 396.45,-84.52 396.45,-80.1 396.45,-80.1 396.45,-8.01 396.45,-8.01 396.45,-3.59 440.62,0 495,0 549.38,0 593.55,-3.59 593.55,-8.01 593.55,-8.01 593.55,-80.1 593.55,-80.1"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M593.55,-80.1C593.55,-75.68 549.38,-72.09 495,-72.09 440.62,-72.09 396.45,-75.68 396.45,-80.1"/>
+<text xml:space="preserve" text-anchor="middle" x="495" y="-58.7" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PostgreSQL, one transaction:</text>
+<text xml:space="preserve" text-anchor="middle" x="495" y="-45.2" font-family="Helvetica,Arial,sans-serif" font-size="13.00">lock chat 512, seq = last + 1</text>
+<text xml:space="preserve" text-anchor="middle" x="495" y="-31.7" font-family="Helvetica,Arial,sans-serif" font-size="13.00">INSERT message</text>
+<text xml:space="preserve" text-anchor="middle" x="495" y="-18.2" font-family="Helvetica,Arial,sans-serif" font-size="13.00">NOTIFY chat</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M311.4,-44.05C333.27,-44.05 360.22,-44.05 386.62,-44.05"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="386.42,-46.86 394.42,-44.06 386.42,-41.26 386.42,-46.86"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M775.49,-44.05C807.64,-44.05 850.46,-44.05 885.41,-44.05"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="885.07,-46.86 893.07,-44.06 885.07,-41.26 885.07,-46.86"/>
+<text xml:space="preserve" text-anchor="middle" x="834.9" y="-44.85" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">seq 4</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M396.17,-28.31C374.05,-26.61 350.67,-26.29 328.95,-28.8 326.16,-29.13 323.32,-29.53 320.47,-29.98"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="320.19,-27.19 312.81,-31.35 321.17,-32.7 320.19,-27.19"/>
+<text xml:space="preserve" text-anchor="middle" x="353.7" y="-29.6" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">on commit</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M594.2,-44.05C619.73,-44.05 646.39,-44.05 668.99,-44.05"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="668.91,-46.86 676.91,-44.06 668.91,-41.26 668.91,-46.86"/>
+<text xml:space="preserve" text-anchor="middle" x="636.3" y="-44.85" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">on commit</text>
+</g>
+</g>
+</svg>

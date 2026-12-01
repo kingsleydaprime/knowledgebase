@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/12-microservices/03-the-outbox-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "--test-concurrency=1", "outbox.test.ts"]],
+  "embedded": ["outbox.sql", "outbox.ts"]
+}

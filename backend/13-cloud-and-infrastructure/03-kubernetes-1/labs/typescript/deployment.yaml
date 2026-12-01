@@ -1,0 +1,20 @@
+# Keep 3 copies of Mama Put's API running. Kubernetes compares this with what's running and fixes any difference.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mama-put
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: mama-put }
+  template:                       # every pod is made from this
+    metadata:
+      labels: { app: mama-put }
+    spec:
+      containers:
+        - name: api
+          image: localhost/mama-put:lab
+          imagePullPolicy: Never  # loaded into the cluster by the lab; never fetched from a registry
+          ports: [{ containerPort: 3000 }]
+          env:
+            - { name: GREETING, value: "from kubernetes" }

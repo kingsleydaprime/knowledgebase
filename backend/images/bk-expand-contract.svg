@@ -1,0 +1,66 @@
+<svg role="img" width="1034pt" height="73pt"
+ viewBox="0.00 0.00 1034.00 73.00" xmlns="http://www.w3.org/2000/svg">
+<title>Expand and contract: migrations (yellow) and releases (green), each safe beside the last</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1015.95,-55.08 1015.95,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M135.6,-37.08C135.6,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 135.6,0 135.6,0 141.6,0 147.6,-6 147.6,-12 147.6,-12 147.6,-25.08 147.6,-25.08 147.6,-31.08 141.6,-37.08 135.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="73.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">expand</text>
+<text xml:space="preserve" text-anchor="middle" x="73.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">add customer_phone</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M292.45,-37.08C292.45,-37.08 181.6,-37.08 181.6,-37.08 175.6,-37.08 169.6,-31.08 169.6,-25.08 169.6,-25.08 169.6,-12 169.6,-12 169.6,-6 175.6,0 181.6,0 181.6,0 292.45,0 292.45,0 298.45,0 304.45,-6 304.45,-12 304.45,-12 304.45,-25.08 304.45,-25.08 304.45,-31.08 298.45,-37.08 292.45,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="237.02" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">v1 → v2</text>
+<text xml:space="preserve" text-anchor="middle" x="237.02" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">write both, read old</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M147.86,-18.54C151.9,-18.54 155.95,-18.54 159.99,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="159.86,-21.34 167.86,-18.54 159.86,-15.74 159.86,-21.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M416.3,-37.08C416.3,-37.08 338.45,-37.08 338.45,-37.08 332.45,-37.08 326.45,-31.08 326.45,-25.08 326.45,-25.08 326.45,-12 326.45,-12 326.45,-6 332.45,0 338.45,0 338.45,0 416.3,0 416.3,0 422.3,0 428.3,-6 428.3,-12 428.3,-12 428.3,-25.08 428.3,-25.08 428.3,-31.08 422.3,-37.08 416.3,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="377.38" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">backfill</text>
+<text xml:space="preserve" text-anchor="middle" x="377.38" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copy old rows</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M304.77,-18.54C308.81,-18.54 312.86,-18.54 316.87,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="316.61,-21.34 324.61,-18.54 316.61,-15.74 316.61,-21.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M579.15,-37.08C579.15,-37.08 462.3,-37.08 462.3,-37.08 456.3,-37.08 450.3,-31.08 450.3,-25.08 450.3,-25.08 450.3,-12 450.3,-12 450.3,-6 456.3,0 462.3,0 462.3,0 579.15,0 579.15,0 585.15,0 591.15,-6 591.15,-12 591.15,-12 591.15,-25.08 591.15,-25.08 591.15,-31.08 585.15,-37.08 579.15,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="520.73" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">v2 → v3</text>
+<text xml:space="preserve" text-anchor="middle" x="520.73" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">write both, read new</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M428.61,-18.54C432.54,-18.54 436.56,-18.54 440.61,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="440.61,-21.34 448.61,-18.54 440.61,-15.74 440.61,-21.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M746.5,-37.08C746.5,-37.08 625.15,-37.08 625.15,-37.08 619.15,-37.08 613.15,-31.08 613.15,-25.08 613.15,-25.08 613.15,-12 613.15,-12 613.15,-6 619.15,0 625.15,0 625.15,0 746.5,0 746.5,0 752.5,0 758.5,-6 758.5,-12 758.5,-12 758.5,-25.08 758.5,-25.08 758.5,-31.08 752.5,-37.08 746.5,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="685.83" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">relax</text>
+<text xml:space="preserve" text-anchor="middle" x="685.83" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">phone may be empty</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M591.37,-18.54C595.31,-18.54 599.29,-18.54 603.28,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="603.04,-21.34 611.04,-18.54 603.04,-15.74 603.04,-21.34"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M874.1,-37.08C874.1,-37.08 792.5,-37.08 792.5,-37.08 786.5,-37.08 780.5,-31.08 780.5,-25.08 780.5,-25.08 780.5,-12 780.5,-12 780.5,-6 786.5,0 792.5,0 792.5,0 874.1,0 874.1,0 880.1,0 886.1,-6 886.1,-12 886.1,-12 886.1,-25.08 886.1,-25.08 886.1,-31.08 880.1,-37.08 874.1,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="833.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">v3 → v4</text>
+<text xml:space="preserve" text-anchor="middle" x="833.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">write new only</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M759.14,-18.54C762.96,-18.54 766.78,-18.54 770.56,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="770.35,-21.34 778.35,-18.54 770.35,-15.74 770.35,-21.34"/>
+</g>
+<g id="node7" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M985.95,-37.08C985.95,-37.08 920.1,-37.08 920.1,-37.08 914.1,-37.08 908.1,-31.08 908.1,-25.08 908.1,-25.08 908.1,-12 908.1,-12 908.1,-6 914.1,0 920.1,0 920.1,0 985.95,0 985.95,0 991.95,0 997.95,-6 997.95,-12 997.95,-12 997.95,-25.08 997.95,-25.08 997.95,-31.08 991.95,-37.08 985.95,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="953.03" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">contract</text>
+<text xml:space="preserve" text-anchor="middle" x="953.03" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">drop phone</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M886.62,-18.54C890.45,-18.54 894.32,-18.54 898.15,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="898.08,-21.34 906.08,-18.54 898.08,-15.74 898.08,-21.34"/>
+</g>
+</g>
+</svg>

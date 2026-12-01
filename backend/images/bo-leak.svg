@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" role="img">
+<title>Live heap over 200 searches, after garbage collection</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M70.0,169.5 L100.0,163.8 L130.0,158.0 L160.0,152.2 L190.0,146.4 L220.0,140.6 L250.0,134.8 L280.0,129.0 L310.0,123.2 L340.0,117.4 L370.0,111.6 L400.0,105.8 L430.0,100.0 L460.0,94.2 L490.0,88.4 L520.0,82.6 L550.0,76.8 L580.0,71.0 L610.0,65.2 L640.0,59.4 L670.0,53.6" stroke="#dc2626" stroke-width="2" fill="none"/>
+<text x="666.0" y="45.6" font-size="11.5" fill="#dc2626" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">keeping every result</text>
+<path d="M70.0,169.5 L100.0,169.5 L130.0,169.5 L160.0,169.5 L190.0,169.5 L220.0,169.5 L250.0,169.5 L280.0,169.5 L310.0,169.5 L340.0,169.5 L370.0,169.5 L400.0,169.5 L430.0,169.5 L460.0,169.5 L490.0,169.5 L520.0,169.5 L550.0,169.5 L580.0,169.5 L610.0,169.5 L640.0,169.5 L670.0,169.5" stroke="#059669" stroke-width="2" fill="none"/>
+<text x="666.0" y="161.5" font-size="11.5" fill="#059669" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">not keeping them</text>
+<line x1="70.0" y1="190.0" x2="670.0" y2="190.0" stroke="#1f2933" stroke-width="1"/>
+<text x="370.0" y="208.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">requests</text>
+<text x="36.0" y="115.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">MB</text>
+</svg>

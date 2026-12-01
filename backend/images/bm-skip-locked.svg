@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190" width="720" height="190" role="img">
+<title>Two relays with SKIP LOCKED: each row once, but batches finish in any order</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="110.0" y="57.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">relay A</text>
+<rect x="120.0" y="40.0" width="330.0" height="26.0" fill="#dbeafe" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="130.0" y="57.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">ids 21–25: order 12 placed …</text>
+<text x="110.0" y="107.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">relay B</text>
+<rect x="120.0" y="90.0" width="230.0" height="26.0" fill="#fef3c7" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="130.0" y="107.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">ids 26–30: order 12 paid …</text>
+<line x1="350.0" y1="30.0" x2="350.0" y2="130.0" stroke="#059669" stroke-width="1.4" stroke-dasharray="4,3"/>
+<text x="350.0" y="145.0" font-size="11" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">B publishes "paid" here</text>
+<line x1="450.0" y1="30.0" x2="450.0" y2="130.0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4,3"/>
+<text x="450.0" y="165.0" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">A publishes "placed" after it</text>
+</svg>

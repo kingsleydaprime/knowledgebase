@@ -1,0 +1,62 @@
+<svg role="img" width="772pt" height="131pt"
+ viewBox="0.00 0.00 772.00 131.00" xmlns="http://www.w3.org/2000/svg">
+<title>Mama Put's pipeline</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 113)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-113 754,-113 754,18 -18,18"/>
+<g id="clust1" class="cluster">
+<path fill="white" stroke="black" stroke-dasharray="5,2" d="M131.35,-8C131.35,-8 450.05,-8 450.05,-8 456.05,-8 462.05,-14 462.05,-20 462.05,-20 462.05,-75 462.05,-75 462.05,-81 456.05,-87 450.05,-87 450.05,-87 131.35,-87 131.35,-87 125.35,-87 119.35,-81 119.35,-75 119.35,-75 119.35,-20 119.35,-20 119.35,-14 125.35,-8 131.35,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="290.7" y="-69.7" font-family="Helvetica,sans-Serif" font-size="14.00">job: test (every change)</text>
+</g>
+<g id="clust2" class="cluster">
+<path fill="white" stroke="black" stroke-dasharray="5,2" d="M494.05,-8C494.05,-8 716,-8 716,-8 722,-8 728,-14 728,-20 728,-20 728,-75 728,-75 728,-81 722,-87 716,-87 716,-87 494.05,-87 494.05,-87 488.05,-87 482.05,-81 482.05,-75 482.05,-75 482.05,-20 482.05,-20 482.05,-14 488.05,-8 494.05,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="605.02" y="-69.7" font-family="Helvetica,sans-Serif" font-size="14.00">job: image (main only, after test)</text>
+</g>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M79.35,-53.54C79.35,-53.54 12,-53.54 12,-53.54 6,-53.54 0,-47.54 0,-41.54 0,-41.54 0,-28.46 0,-28.46 0,-22.46 6,-16.46 12,-16.46 12,-16.46 79.35,-16.46 79.35,-16.46 85.35,-16.46 91.35,-22.46 91.35,-28.46 91.35,-28.46 91.35,-41.54 91.35,-41.54 91.35,-47.54 85.35,-53.54 79.35,-53.54"/>
+<text xml:space="preserve" text-anchor="middle" x="45.67" y="-36.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pull request</text>
+<text xml:space="preserve" text-anchor="middle" x="45.67" y="-22.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">or push</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M175.95,-53C175.95,-53 139.35,-53 139.35,-53 133.35,-53 127.35,-47 127.35,-41 127.35,-41 127.35,-29 127.35,-29 127.35,-23 133.35,-17 139.35,-17 139.35,-17 175.95,-17 175.95,-17 181.95,-17 187.95,-23 187.95,-29 187.95,-29 187.95,-41 187.95,-41 187.95,-47 181.95,-53 175.95,-53"/>
+<text xml:space="preserve" text-anchor="middle" x="157.65" y="-29.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">npm ci</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M91.72,-35C100.25,-35 109.11,-35 117.44,-35"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="117.41,-37.8 125.41,-35 117.41,-32.2 117.41,-37.8"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M265.95,-53C265.95,-53 235.95,-53 235.95,-53 229.95,-53 223.95,-47 223.95,-41 223.95,-41 223.95,-29 223.95,-29 223.95,-23 229.95,-17 235.95,-17 235.95,-17 265.95,-17 265.95,-17 271.95,-17 277.95,-23 277.95,-29 277.95,-29 277.95,-41 277.95,-41 277.95,-47 271.95,-53 265.95,-53"/>
+<text xml:space="preserve" text-anchor="middle" x="250.95" y="-29.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">lint</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M188.55,-35C196.71,-35 205.63,-35 214.09,-35"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="213.86,-37.8 221.86,-35 213.86,-32.2 213.86,-37.8"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M442.05,-53.54C442.05,-53.54 325.95,-53.54 325.95,-53.54 319.95,-53.54 313.95,-47.54 313.95,-41.54 313.95,-41.54 313.95,-28.46 313.95,-28.46 313.95,-22.46 319.95,-16.46 325.95,-16.46 325.95,-16.46 442.05,-16.46 442.05,-16.46 448.05,-16.46 454.05,-22.46 454.05,-28.46 454.05,-28.46 454.05,-41.54 454.05,-41.54 454.05,-47.54 448.05,-53.54 442.05,-53.54"/>
+<text xml:space="preserve" text-anchor="middle" x="384" y="-36.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">tests against</text>
+<text xml:space="preserve" text-anchor="middle" x="384" y="-22.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PostgreSQL service</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M278.47,-35C286.15,-35 294.96,-35 304.14,-35"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="303.89,-37.8 311.89,-35 303.89,-32.2 303.89,-37.8"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M571.65,-53C571.65,-53 502.05,-53 502.05,-53 496.05,-53 490.05,-47 490.05,-41 490.05,-41 490.05,-29 490.05,-29 490.05,-23 496.05,-17 502.05,-17 502.05,-17 571.65,-17 571.65,-17 577.65,-17 583.65,-23 583.65,-29 583.65,-29 583.65,-41 583.65,-41 583.65,-47 577.65,-53 571.65,-53"/>
+<text xml:space="preserve" text-anchor="middle" x="536.85" y="-29.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">docker build</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M454.68,-35C463.32,-35 472.06,-35 480.44,-35"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="480.22,-37.8 488.22,-35 480.22,-32.2 480.22,-37.8"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M708,-53.54C708,-53.54 631.65,-53.54 631.65,-53.54 625.65,-53.54 619.65,-47.54 619.65,-41.54 619.65,-41.54 619.65,-28.46 619.65,-28.46 619.65,-22.46 625.65,-16.46 631.65,-16.46 631.65,-16.46 708,-16.46 708,-16.46 714,-16.46 720,-22.46 720,-28.46 720,-28.46 720,-41.54 720,-41.54 720,-47.54 714,-53.54 708,-53.54"/>
+<text xml:space="preserve" text-anchor="middle" x="669.83" y="-36.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">push</text>
+<text xml:space="preserve" text-anchor="middle" x="669.83" y="-22.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">api:&lt;commit&gt;</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M584.03,-35C592.36,-35 601.14,-35 609.78,-35"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="609.55,-37.8 617.55,-35 609.55,-32.2 609.55,-37.8"/>
+</g>
+</g>
+</svg>

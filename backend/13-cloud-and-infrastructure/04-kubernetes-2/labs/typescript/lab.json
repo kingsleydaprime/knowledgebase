@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/13-cloud-and-infrastructure/04-kubernetes-2/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-kind.sh", "node", "--test", "--test-concurrency=1", "k8s.test.ts"]],
+  "embedded": ["app/server.ts", "deployment.yaml"]
+}

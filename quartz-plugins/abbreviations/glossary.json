@@ -234,6 +234,7 @@
   "BCNF": "Boyce-Codd normal form, a stricter version of third normal form: every column that decides another must be a key",
   "DDL": "data definition language, the SQL statements that create or change tables and other objects, such as CREATE and ALTER",
   "LSN": "log sequence number, a position in PostgreSQL's write-ahead log",
+  "NGN": "the currency code for the Nigerian naira (₦)",
   "PL": "procedural language, as in PL/pgSQL, PostgreSQL's own language for functions and triggers",
   "REFRESH": "the SQL command that works out a materialized view again and replaces its stored rows",
   "INCR": "the Redis command that adds 1 to a number stored under a key, in one atomic step",

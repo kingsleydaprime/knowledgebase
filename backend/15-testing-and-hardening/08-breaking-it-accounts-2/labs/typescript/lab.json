@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/15-testing-and-hardening/08-breaking-it-accounts-2/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "--test-concurrency=1", "sessions.test.ts"]],
+  "embedded": ["sessions.sql", "sessions.ts"]
+}

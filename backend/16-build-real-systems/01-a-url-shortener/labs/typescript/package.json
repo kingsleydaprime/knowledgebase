@@ -1,0 +1,8 @@
+{
+  "name": "backend-16-01-a-url-shortener-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

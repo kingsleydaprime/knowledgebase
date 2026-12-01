@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/15-testing-and-hardening/10-breaking-it-money-and-flaky-networks/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "--test-concurrency=1", "pay.test.ts"]],
+  "embedded": ["pay.sql", "pay.ts"]
+}

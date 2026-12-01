@@ -1,0 +1,48 @@
+<svg role="img" width="480pt" height="197pt"
+ viewBox="0.00 0.00 480.00 197.00" xmlns="http://www.w3.org/2000/svg">
+<title>A cart in each copy's memory: each copy knows only the adds that reached it</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 179.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-179.08 462.3,-179.08 462.3,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M122.85,-99.08C122.85,-99.08 12,-99.08 12,-99.08 6,-99.08 0,-93.08 0,-87.08 0,-87.08 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 122.85,-62 122.85,-62 128.85,-62 134.85,-68 134.85,-74 134.85,-74 134.85,-87.08 134.85,-87.08 134.85,-93.08 128.85,-99.08 122.85,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="67.43" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada adds 6 dishes,</text>
+<text xml:space="preserve" text-anchor="middle" x="67.43" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one request each</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M260.7,-161.08C260.7,-161.08 182.85,-161.08 182.85,-161.08 176.85,-161.08 170.85,-155.08 170.85,-149.08 170.85,-149.08 170.85,-136 170.85,-136 170.85,-130 176.85,-124 182.85,-124 182.85,-124 260.7,-124 260.7,-124 266.7,-124 272.7,-130 272.7,-136 272.7,-136 272.7,-149.08 272.7,-149.08 272.7,-155.08 266.7,-161.08 260.7,-161.08"/>
+<text xml:space="preserve" text-anchor="middle" x="221.78" y="-143.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copy A</text>
+<text xml:space="preserve" text-anchor="middle" x="221.78" y="-130.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">jollof, moi moi</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M115.38,-99.65C131.16,-106.07 148.92,-113.3 165.29,-119.96"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="163.85,-122.4 172.31,-122.82 165.96,-117.21 163.85,-122.4"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M255.45,-99.08C255.45,-99.08 188.1,-99.08 188.1,-99.08 182.1,-99.08 176.1,-93.08 176.1,-87.08 176.1,-87.08 176.1,-74 176.1,-74 176.1,-68 182.1,-62 188.1,-62 188.1,-62 255.45,-62 255.45,-62 261.45,-62 267.45,-68 267.45,-74 267.45,-74 267.45,-87.08 267.45,-87.08 267.45,-93.08 261.45,-99.08 255.45,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="221.78" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copy B</text>
+<text xml:space="preserve" text-anchor="middle" x="221.78" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">egusi, dodo</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M135.25,-80.54C145.55,-80.54 156.08,-80.54 166.07,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="165.95,-83.34 173.95,-80.54 165.95,-77.74 165.95,-83.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M251.7,-37.08C251.7,-37.08 191.85,-37.08 191.85,-37.08 185.85,-37.08 179.85,-31.08 179.85,-25.08 179.85,-25.08 179.85,-12 179.85,-12 179.85,-6 185.85,0 191.85,0 191.85,0 251.7,0 251.7,0 257.7,0 263.7,-6 263.7,-12 263.7,-12 263.7,-25.08 263.7,-25.08 263.7,-31.08 257.7,-37.08 251.7,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="221.78" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copy C</text>
+<text xml:space="preserve" text-anchor="middle" x="221.78" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">suya, zobo</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M115.38,-61.43C132.96,-54.28 152.99,-46.13 170.83,-38.86"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="171.64,-41.56 177.99,-35.95 169.53,-36.37 171.64,-41.56"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M432.3,-99.08C432.3,-99.08 320.7,-99.08 320.7,-99.08 314.7,-99.08 308.7,-93.08 308.7,-87.08 308.7,-87.08 308.7,-74 308.7,-74 308.7,-68 314.7,-62 320.7,-62 320.7,-62 432.3,-62 432.3,-62 438.3,-62 444.3,-68 444.3,-74 444.3,-74 444.3,-87.08 444.3,-87.08 444.3,-93.08 438.3,-99.08 432.3,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="376.5" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada reads her cart:</text>
+<text xml:space="preserve" text-anchor="middle" x="376.5" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sees 2 of 6</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M267.77,-80.54C277.57,-80.54 288.21,-80.54 298.85,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="298.67,-83.34 306.67,-80.54 298.67,-77.74 298.67,-83.34"/>
+</g>
+</g>
+</svg>

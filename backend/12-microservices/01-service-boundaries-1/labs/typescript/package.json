@@ -1,0 +1,8 @@
+{
+  "name": "backend-12-01-service-boundaries-1-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

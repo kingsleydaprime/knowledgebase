@@ -1,0 +1,20 @@
+# Lesson 03's Deployment, unchanged: no probes, no clean stop, default rolling update.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mama-put
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: mama-put }
+  template:                       # every pod is made from this
+    metadata:
+      labels: { app: mama-put }
+    spec:
+      containers:
+        - name: api
+          image: localhost/mama-put:lab
+          imagePullPolicy: Never  # loaded into the cluster by the lab; never fetched from a registry
+          ports: [{ containerPort: 3000 }]
+          env:
+            - { name: GREETING, value: "from kubernetes" }

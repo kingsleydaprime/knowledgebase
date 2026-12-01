@@ -1,0 +1,8 @@
+{
+  "name": "backend-15-07-breaking-it-accounts-1-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

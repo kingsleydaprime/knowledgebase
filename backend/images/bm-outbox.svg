@@ -1,0 +1,47 @@
+<svg role="img" width="679pt" height="129pt"
+ viewBox="0.00 0.00 679.00 129.00" xmlns="http://www.w3.org/2000/svg">
+<title>The outbox: order and event in one transaction; the relay publishes afterwards</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 111)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-111 661.11,-111 661.11,18 -18,18"/>
+<g id="clust1" class="cluster">
+<path fill="white" stroke="black" stroke-dasharray="5,2" d="M20,-8C20,-8 293.2,-8 293.2,-8 299.2,-8 305.2,-14 305.2,-20 305.2,-20 305.2,-73 305.2,-73 305.2,-79 299.2,-85 293.2,-85 293.2,-85 20,-85 20,-85 14,-85 8,-79 8,-73 8,-73 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="156.6" y="-67.7" font-family="Helvetica,sans-Serif" font-size="14.00">one transaction</text>
+</g>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M109.6,-52C109.6,-52 28,-52 28,-52 22,-52 16,-46 16,-40 16,-40 16,-28 16,-28 16,-22 22,-16 28,-16 28,-16 109.6,-16 109.6,-16 115.6,-16 121.6,-22 121.6,-28 121.6,-28 121.6,-40 121.6,-40 121.6,-46 115.6,-52 109.6,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="68.8" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">INSERT order</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M285.2,-52C285.2,-52 170.6,-52 170.6,-52 164.6,-52 158.6,-46 158.6,-40 158.6,-40 158.6,-28 158.6,-28 158.6,-22 164.6,-16 170.6,-16 170.6,-16 285.2,-16 285.2,-16 291.2,-16 297.2,-22 297.2,-28 297.2,-28 297.2,-40 297.2,-40 297.2,-46 291.2,-52 285.2,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="227.9" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">INSERT outbox row</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M122.11,-34C130.66,-34 139.67,-34 148.68,-34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="148.53,-36.8 156.53,-34 148.53,-31.2 148.53,-36.8"/>
+</g>
+<g id="node3" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M468.05,-52.54C468.05,-52.54 406.7,-52.54 406.7,-52.54 400.7,-52.54 394.7,-46.54 394.7,-40.54 394.7,-40.54 394.7,-27.46 394.7,-27.46 394.7,-21.46 400.7,-15.46 406.7,-15.46 406.7,-15.46 468.05,-15.46 468.05,-15.46 474.05,-15.46 480.05,-21.46 480.05,-27.46 480.05,-27.46 480.05,-40.54 480.05,-40.54 480.05,-46.54 474.05,-52.54 468.05,-52.54"/>
+<text xml:space="preserve" text-anchor="middle" x="437.37" y="-35.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">relay</text>
+<text xml:space="preserve" text-anchor="middle" x="437.37" y="-21.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">every pass</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M297.7,-34C326.06,-34 358.37,-34 384.67,-34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="384.55,-36.8 392.55,-34 384.55,-31.2 384.55,-36.8"/>
+<text xml:space="preserve" text-anchor="middle" x="345.95" y="-34.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> unsent rows</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M394.32,-20.25C388.45,-18.81 382.47,-17.57 376.7,-16.75 354.11,-13.55 329.51,-14.61 306.98,-17.38"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="306.85,-14.57 299.29,-18.41 307.6,-20.12 306.85,-14.57"/>
+<text xml:space="preserve" text-anchor="middle" x="345.95" y="-17.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> mark sent</text>
+</g>
+<g id="node4" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M635.59,-40C635.59,-40 628.06,-46 628.06,-46 624.3,-49 615.72,-52 610.91,-52 610.91,-52 585,-52 585,-52 580.19,-52 571.62,-49 567.85,-46 567.85,-46 560.33,-40 560.33,-40 556.56,-37 556.56,-31 560.33,-28 560.33,-28 567.85,-22 567.85,-22 571.62,-19 580.19,-16 585,-16 585,-16 610.91,-16 610.91,-16 615.72,-16 624.3,-19 628.06,-22 628.06,-22 635.59,-28 635.59,-28 639.35,-31 639.35,-37 635.59,-40"/>
+<text xml:space="preserve" text-anchor="middle" x="597.96" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">broker</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M480.46,-34C499.47,-34 522.17,-34 542.46,-34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="542.38,-36.8 550.38,-34 542.38,-31.2 542.38,-36.8"/>
+<text xml:space="preserve" text-anchor="middle" x="516.42" y="-34.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> publish</text>
+</g>
+</g>
+</svg>

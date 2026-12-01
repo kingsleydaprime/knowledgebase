@@ -1,0 +1,64 @@
+<svg role="img" width="598pt" height="197pt"
+ viewBox="0.00 0.00 598.00 197.00" xmlns="http://www.w3.org/2000/svg">
+<title>A Deployment keeps 3 pods; a Service finds them by label</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 179.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-179.08 579.75,-179.08 579.75,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M347.92,-136.08C347.92,-136.08 217.57,-136.08 217.57,-136.08 211.57,-136.08 205.57,-130.08 205.57,-124.08 205.57,-124.08 205.57,-111 205.57,-111 205.57,-105 211.57,-99 217.57,-99 217.57,-99 347.92,-99 347.92,-99 353.92,-99 359.92,-105 359.92,-111 359.92,-111 359.92,-124.08 359.92,-124.08 359.92,-130.08 353.92,-136.08 347.92,-136.08"/>
+<text xml:space="preserve" text-anchor="middle" x="282.75" y="-118.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Deployment mama&#45;put</text>
+<text xml:space="preserve" text-anchor="middle" x="282.75" y="-105.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">replicas: 3</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M549.75,-161.08C549.75,-161.08 462.9,-161.08 462.9,-161.08 456.9,-161.08 450.9,-155.08 450.9,-149.08 450.9,-149.08 450.9,-136 450.9,-136 450.9,-130 456.9,-124 462.9,-124 462.9,-124 549.75,-124 549.75,-124 555.75,-124 561.75,-130 561.75,-136 561.75,-136 561.75,-149.08 561.75,-149.08 561.75,-155.08 555.75,-161.08 549.75,-161.08"/>
+<text xml:space="preserve" text-anchor="middle" x="506.32" y="-143.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pod</text>
+<text xml:space="preserve" text-anchor="middle" x="506.32" y="-130.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">app: mama&#45;put</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M360.31,-126.18C386.72,-129.16 416,-132.46 441.29,-135.32"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="440.65,-138.06 448.92,-136.18 441.28,-132.5 440.65,-138.06"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M549.75,-99.08C549.75,-99.08 462.9,-99.08 462.9,-99.08 456.9,-99.08 450.9,-93.08 450.9,-87.08 450.9,-87.08 450.9,-74 450.9,-74 450.9,-68 456.9,-62 462.9,-62 462.9,-62 549.75,-62 549.75,-62 555.75,-62 561.75,-68 561.75,-74 561.75,-74 561.75,-87.08 561.75,-87.08 561.75,-93.08 555.75,-99.08 549.75,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="506.32" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pod</text>
+<text xml:space="preserve" text-anchor="middle" x="506.32" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">app: mama&#45;put</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M360.31,-104.75C386.72,-100.35 416,-95.46 441.29,-91.23"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="441.5,-94.04 448.93,-89.96 440.57,-88.51 441.5,-94.04"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M549.75,-37.08C549.75,-37.08 462.9,-37.08 462.9,-37.08 456.9,-37.08 450.9,-31.08 450.9,-25.08 450.9,-25.08 450.9,-12 450.9,-12 450.9,-6 456.9,0 462.9,0 462.9,0 549.75,0 549.75,0 555.75,0 561.75,-6 561.75,-12 561.75,-12 561.75,-25.08 561.75,-25.08 561.75,-31.08 555.75,-37.08 549.75,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="506.32" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pod</text>
+<text xml:space="preserve" text-anchor="middle" x="506.32" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">app: mama&#45;put</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M360.36,-107.07C378.99,-102.5 398.31,-95.94 414.9,-86.54 434.86,-75.23 432.75,-63.58 450.9,-49.54 453.95,-47.18 457.19,-44.88 460.53,-42.67"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="461.86,-45.14 467.13,-38.49 458.87,-40.41 461.86,-45.14"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M403.99,-48.54C403.99,-48.54 359.73,-68.82 359.73,-68.82 354.28,-71.32 342.82,-73.82 336.82,-73.82 336.82,-73.82 228.67,-73.82 228.67,-73.82 222.67,-73.82 211.22,-71.32 205.77,-68.82 205.77,-68.82 161.51,-48.54 161.51,-48.54 156.05,-46.04 156.05,-41.04 161.51,-38.54 161.51,-38.54 205.77,-18.26 205.77,-18.26 211.22,-15.76 222.67,-13.26 228.67,-13.26 228.67,-13.26 336.82,-13.26 336.82,-13.26 342.82,-13.26 354.28,-15.76 359.73,-18.26 359.73,-18.26 403.99,-38.54 403.99,-38.54 409.45,-41.04 409.45,-46.04 403.99,-48.54"/>
+<text xml:space="preserve" text-anchor="middle" x="282.75" y="-44.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Service mama&#45;put</text>
+<text xml:space="preserve" text-anchor="middle" x="282.75" y="-31.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">selector app: mama&#45;put</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M366.02,-66.45C382.56,-72.18 399.56,-78.9 414.9,-86.54 432.34,-95.22 434.42,-101.15 450.9,-111.54 454.67,-113.92 458.63,-116.32 462.61,-118.7"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="461.17,-121.09 469.48,-122.72 464,-116.26 461.17,-121.09"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M380.94,-59.77C401.33,-63.17 422.34,-66.68 441.16,-69.83"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="440.66,-72.58 449.01,-71.14 441.58,-67.06 440.66,-72.58"/>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M389.99,-31.55C407.45,-29.58 425.05,-27.6 441.07,-25.79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="441.17,-28.6 448.8,-24.92 440.54,-23.03 441.17,-28.6"/>
+</g>
+<g id="node6" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M102.6,-61.54C102.6,-61.54 12,-61.54 12,-61.54 6,-61.54 0,-55.54 0,-49.54 0,-49.54 0,-37.54 0,-37.54 0,-31.54 6,-25.54 12,-25.54 12,-25.54 102.6,-25.54 102.6,-25.54 108.6,-25.54 114.6,-31.54 114.6,-37.54 114.6,-37.54 114.6,-49.54 114.6,-49.54 114.6,-55.54 108.6,-61.54 102.6,-61.54"/>
+<text xml:space="preserve" text-anchor="middle" x="57.3" y="-37.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">http://mama&#45;put</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M114.97,-43.54C122.86,-43.54 131.22,-43.54 139.85,-43.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="139.79,-46.34 147.79,-43.54 139.79,-40.74 139.79,-46.34"/>
+</g>
+</g>
+</svg>

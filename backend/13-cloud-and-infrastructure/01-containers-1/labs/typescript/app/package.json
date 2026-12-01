@@ -1,0 +1,8 @@
+{
+  "name": "mama-put-api",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node server.ts", "check": "tsc --noEmit" },
+  "dependencies": { "pg": "8.23.1" },
+  "devDependencies": { "typescript": "5.9.3", "@types/node": "24.10.1", "@types/pg": "8.15.6" }
+}

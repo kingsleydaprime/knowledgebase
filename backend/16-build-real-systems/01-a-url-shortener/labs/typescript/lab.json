@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/16-build-real-systems/01-a-url-shortener/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "--test-concurrency=1", "shortener.test.ts"]],
+  "embedded": ["shortener.ts"]
+}

@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/11-system-design/07-cqrs-2/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "--test-concurrency=1", "projector.test.ts"]],
+  "embedded": ["events.sql", "projector.ts"]
+}

@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/12-microservices/04-the-outbox-2/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "--test-concurrency=1", "relay.test.ts"]],
+  "embedded": ["relay.sql", "relay.ts"]
+}

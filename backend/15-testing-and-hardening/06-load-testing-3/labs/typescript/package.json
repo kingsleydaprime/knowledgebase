@@ -1,0 +1,8 @@
+{
+  "name": "backend-15-06-load-testing-3-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "ws": "8.18.3"
+  }
+}

@@ -1,0 +1,62 @@
+<svg role="img" width="593pt" height="194pt"
+ viewBox="0.00 0.00 593.00 194.00" xmlns="http://www.w3.org/2000/svg">
+<title>A cart in Redis: every copy reads and writes the same list</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 176)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-176 575.4,-176 575.4,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M119.85,-97C119.85,-97 12,-97 12,-97 6,-97 0,-91 0,-85 0,-85 0,-73 0,-73 0,-67 6,-61 12,-61 12,-61 119.85,-61 119.85,-61 125.85,-61 131.85,-67 131.85,-73 131.85,-73 131.85,-85 131.85,-85 131.85,-91 125.85,-97 119.85,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="65.92" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada adds 6 dishes</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M218.32,-158C218.32,-158 180.22,-158 180.22,-158 174.22,-158 168.22,-152 168.22,-146 168.22,-146 168.22,-134 168.22,-134 168.22,-128 174.22,-122 180.22,-122 180.22,-122 218.32,-122 218.32,-122 224.32,-122 230.32,-128 230.32,-134 230.32,-134 230.32,-146 230.32,-146 230.32,-152 224.32,-158 218.32,-158"/>
+<text xml:space="preserve" text-anchor="middle" x="199.27" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copy A</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M107.05,-97.63C123.75,-105.39 143.07,-114.36 159.61,-122.05"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="158.18,-124.47 166.61,-125.3 160.54,-119.39 158.18,-124.47"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M218.32,-97C218.32,-97 180.22,-97 180.22,-97 174.22,-97 168.22,-91 168.22,-85 168.22,-85 168.22,-73 168.22,-73 168.22,-67 174.22,-61 180.22,-61 180.22,-61 218.32,-61 218.32,-61 224.32,-61 230.32,-67 230.32,-73 230.32,-73 230.32,-85 230.32,-85 230.32,-91 224.32,-97 218.32,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="199.27" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copy B</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M132.22,-79C141.1,-79 149.99,-79 158.25,-79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="158.09,-81.8 166.09,-79 158.09,-76.2 158.09,-81.8"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M218.7,-36C218.7,-36 179.85,-36 179.85,-36 173.85,-36 167.85,-30 167.85,-24 167.85,-24 167.85,-12 167.85,-12 167.85,-6 173.85,0 179.85,0 179.85,0 218.7,0 218.7,0 224.7,0 230.7,-6 230.7,-12 230.7,-12 230.7,-24 230.7,-24 230.7,-30 224.7,-36 218.7,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="199.27" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copy C</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M107.05,-60.37C123.62,-52.67 142.77,-43.78 159.23,-36.13"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="160.12,-38.81 166.19,-32.9 157.76,-33.73 160.12,-38.81"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M406.8,-107.45C406.8,-110.94 375.4,-113.77 336.75,-113.77 298.1,-113.77 266.7,-110.94 266.7,-107.45 266.7,-107.45 266.7,-50.55 266.7,-50.55 266.7,-47.06 298.1,-44.23 336.75,-44.23 375.4,-44.23 406.8,-47.06 406.8,-50.55 406.8,-50.55 406.8,-107.45 406.8,-107.45"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M406.8,-107.45C406.8,-103.96 375.4,-101.13 336.75,-101.13 298.1,-101.13 266.7,-103.96 266.7,-107.45"/>
+<text xml:space="preserve" text-anchor="middle" x="336.75" y="-86.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Redis cart:ada</text>
+<text xml:space="preserve" text-anchor="middle" x="336.75" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">jollof, egusi, suya,</text>
+<text xml:space="preserve" text-anchor="middle" x="336.75" y="-59.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">moi moi, dodo, zobo</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M230.68,-126.31C238.88,-122.62 248.15,-118.44 257.7,-114.14"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="258.62,-116.8 264.77,-110.96 256.32,-111.69 258.62,-116.8"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M230.68,-79C238.64,-79 247.59,-79 256.83,-79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="256.63,-81.8 264.63,-79 256.63,-76.2 256.63,-81.8"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M231.02,-31.84C239.09,-35.48 248.16,-39.56 257.52,-43.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="256.34,-46.31 264.78,-47.05 258.64,-41.21 256.34,-46.31"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M545.4,-97C545.4,-97 454.8,-97 454.8,-97 448.8,-97 442.8,-91 442.8,-85 442.8,-85 442.8,-73 442.8,-73 442.8,-67 448.8,-61 454.8,-61 454.8,-61 545.4,-61 545.4,-61 551.4,-61 557.4,-67 557.4,-73 557.4,-73 557.4,-85 557.4,-85 557.4,-91 551.4,-97 545.4,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="500.1" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">any copy: 6 of 6</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M407.11,-79C415.68,-79 424.41,-79 432.93,-79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="432.91,-81.8 440.91,-79 432.91,-76.2 432.91,-81.8"/>
+</g>
+</g>
+</svg>

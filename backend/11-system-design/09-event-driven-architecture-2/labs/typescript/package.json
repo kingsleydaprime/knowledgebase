@@ -1,0 +1,8 @@
+{
+  "name": "backend-11-09-event-driven-architecture-2-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}
