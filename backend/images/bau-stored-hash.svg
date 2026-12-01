@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" width="720" height="150" role="img">
+<title>One stored password hash, four parts joined by $</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="40.0" width="107.0" height="34.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="83.5" y="62.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">scrypt</text>
+<text x="83.5" y="94.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">scheme</text>
+<rect x="141.0" y="40.0" width="107.0" height="34.0" fill="#fef3c7" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="194.5" y="62.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">16384</text>
+<text x="194.5" y="94.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cost N</text>
+<rect x="251.9" y="40.0" width="142.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="322.9" y="62.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0001020304050607…</text>
+<text x="322.9" y="94.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">salt: 16 random bytes</text>
+<rect x="398.0" y="40.0" width="288.0" height="34.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="542.0" y="62.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1999312991f6284822fbfd97948c876ae6aa5…</text>
+<text x="542.0" y="94.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">hash: 32 bytes</text>
+<text x="360.0" y="132.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">only the last part depends on the password; the first three say how to check it again</text>
+</svg>

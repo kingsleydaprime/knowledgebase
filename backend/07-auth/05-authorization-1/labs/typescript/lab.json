@@ -1,0 +1,7 @@
+{
+  "lesson": "backend/07-auth/05-authorization-1/index.md",
+  "run": [
+    ["node", "--test"]
+  ],
+  "embedded": ["authz.ts"]
+}

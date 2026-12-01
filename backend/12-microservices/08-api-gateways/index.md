@@ -18,7 +18,7 @@ A gateway can also **aggregate**: answer `GET /app/my-order/512` by making the f
 ## Before you start
 <!-- bite: bdf44355-6a9f-4a4f-8771-fb18591f70b3 -->
 
-You should have finished [[backend/12-microservices/07-sagas-2/index|Sagas 2]] and [[backend/12-microservices/02-service-boundaries-2/index|Service Boundaries 2]], and know tokens from [[backend/07-auth/01-authentication-flows|Authentication Flows]].
+You should have finished [[backend/12-microservices/07-sagas-2/index|Sagas 2]] and [[backend/12-microservices/02-service-boundaries-2/index|Service Boundaries 2]], and know tokens from [[backend/07-auth/01-authentication-1/index|Authentication Flows]].
 
 After this lesson you will be able to:
 

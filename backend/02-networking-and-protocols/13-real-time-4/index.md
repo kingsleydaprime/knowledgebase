@@ -9,7 +9,7 @@ id: 518b5d05-fd1b-4038-94ba-a0851f6b1ff0
 ## Before you start
 <!-- bite: 3e2313b4-7a2e-43ae-9ddb-c5db21f4dee2 -->
 
-You should have finished [[backend/02-networking-and-protocols/12-real-time-3/index|Real-time 3]]: you can read frames, including ping, pong and close. It helps to know how logins work ([[backend/07-auth/01-authentication-flows|Authentication Flows]]).
+You should have finished [[backend/02-networking-and-protocols/12-real-time-3/index|Real-time 3]]: you can read frames, including ping, pong and close. It helps to know how logins work ([[backend/07-auth/01-authentication-1/index|Authentication Flows]]).
 
 After this lesson you will be able to:
 
@@ -303,7 +303,7 @@ Everything so far assumed **one** server. The moment you run two, a new problem 
 <!-- bite: eb2741b6-453f-44e7-9852-f51bfa677d56 -->
 
 - [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and Retries]]: backoff and jitter for ordinary requests.
-- [[backend/07-auth/01-authentication-flows|Authentication Flows]]: sessions and tokens.
+- [[backend/07-auth/01-authentication-1/index|Authentication Flows]]: sessions and tokens.
 - [[architecture/index|Architecture]]: thundering herds and retry storms in whole systems.
 
 ## About this lesson

@@ -1,0 +1,51 @@
+<svg role="img" width="866pt" height="149pt"
+ viewBox="0.00 0.00 866.00 149.00" xmlns="http://www.w3.org/2000/svg">
+<title>Facebook: the token you keep isn't the one you get</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 130.83)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-130.83 847.65,-130.83 847.65,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M119.1,-57.54C119.1,-57.54 12,-57.54 12,-57.54 6,-57.54 0,-51.54 0,-45.54 0,-45.54 0,-33.54 0,-33.54 0,-27.54 6,-21.54 12,-21.54 12,-21.54 119.1,-21.54 119.1,-21.54 125.1,-21.54 131.1,-27.54 131.1,-33.54 131.1,-33.54 131.1,-45.54 131.1,-45.54 131.1,-51.54 125.1,-57.54 119.1,-57.54"/>
+<text xml:space="preserve" text-anchor="middle" x="65.55" y="-33.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">authorization code</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M324.95,-58.08C324.95,-58.08 199.85,-58.08 199.85,-58.08 193.85,-58.08 187.85,-52.08 187.85,-46.08 187.85,-46.08 187.85,-33 187.85,-33 187.85,-27 193.85,-21 199.85,-21 199.85,-21 324.95,-21 324.95,-21 330.95,-21 336.95,-27 336.95,-33 336.95,-33 336.95,-46.08 336.95,-46.08 336.95,-52.08 330.95,-58.08 324.95,-58.08"/>
+<text xml:space="preserve" text-anchor="middle" x="262.4" y="-40.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">short&#45;lived user token</text>
+<text xml:space="preserve" text-anchor="middle" x="262.4" y="-27.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">about 1 hour</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M131.7,-39.54C146.45,-39.54 162.32,-39.54 177.71,-39.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="177.71,-42.34 185.71,-39.54 177.71,-36.74 177.71,-42.34"/>
+<text xml:space="preserve" text-anchor="middle" x="159.47" y="-40.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">swap</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M617.8,-112.83C617.8,-112.83 483.7,-112.83 483.7,-112.83 477.7,-112.83 471.7,-106.83 471.7,-100.83 471.7,-100.83 471.7,-74.25 471.7,-74.25 471.7,-68.25 477.7,-62.25 483.7,-62.25 483.7,-62.25 617.8,-62.25 617.8,-62.25 623.8,-62.25 629.8,-68.25 629.8,-74.25 629.8,-74.25 629.8,-100.83 629.8,-100.83 629.8,-106.83 623.8,-112.83 617.8,-112.83"/>
+<text xml:space="preserve" text-anchor="middle" x="550.75" y="-95.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">long&#45;lived user token</text>
+<text xml:space="preserve" text-anchor="middle" x="550.75" y="-81.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">about 60 days</text>
+<text xml:space="preserve" text-anchor="middle" x="550.75" y="-68.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(kept as refresh_token)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M337.51,-51.96C375.56,-58.34 422.17,-66.15 462.01,-72.83"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="461.34,-75.56 469.69,-74.12 462.27,-70.04 461.34,-75.56"/>
+<text xml:space="preserve" text-anchor="middle" x="399.82" y="-70.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">fb_exchange_token</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M626.8,-37.08C626.8,-37.08 474.7,-37.08 474.7,-37.08 468.7,-37.08 462.7,-31.08 462.7,-25.08 462.7,-25.08 462.7,-12 462.7,-12 462.7,-6 468.7,0 474.7,0 474.7,0 626.8,0 626.8,0 632.8,0 638.8,-6 638.8,-12 638.8,-12 638.8,-25.08 638.8,-25.08 638.8,-31.08 632.8,-37.08 626.8,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="550.75" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Page token from the</text>
+<text xml:space="preserve" text-anchor="middle" x="550.75" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">short token: dies in 1 hour</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#dc2626" stroke-dasharray="5,2" d="M337.51,-34.1C372.65,-31.53 415.08,-28.42 452.74,-25.65"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="452.92,-28.45 460.7,-25.07 452.52,-22.86 452.92,-28.45"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M817.65,-106.08C817.65,-106.08 746.55,-106.08 746.55,-106.08 740.55,-106.08 734.55,-100.08 734.55,-94.08 734.55,-94.08 734.55,-81 734.55,-81 734.55,-75 740.55,-69 746.55,-69 746.55,-69 817.65,-69 817.65,-69 823.65,-69 829.65,-75 829.65,-81 829.65,-81 829.65,-94.08 829.65,-94.08 829.65,-100.08 823.65,-106.08 817.65,-106.08"/>
+<text xml:space="preserve" text-anchor="middle" x="782.1" y="-88.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Page token</text>
+<text xml:space="preserve" text-anchor="middle" x="782.1" y="-75.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">used to post</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M630.36,-87.54C661.35,-87.54 696.25,-87.54 724.66,-87.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="724.52,-90.34 732.52,-87.54 724.52,-84.74 724.52,-90.34"/>
+<text xml:space="preserve" text-anchor="middle" x="686.67" y="-88.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">/me/accounts</text>
+</g>
+</g>
+</svg>

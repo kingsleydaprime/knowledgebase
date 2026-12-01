@@ -1,0 +1,75 @@
+<svg role="img" width="624pt" height="200pt"
+ viewBox="0.00 0.00 624.00 200.00" xmlns="http://www.w3.org/2000/svg">
+<title>Which refusal to send</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 182)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-182 606.15,-182 606.15,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M54.6,-56C54.6,-56 12,-56 12,-56 6,-56 0,-50 0,-44 0,-44 0,-32 0,-32 0,-26 6,-20 12,-20 12,-20 54.6,-20 54.6,-20 60.6,-20 66.6,-26 66.6,-32 66.6,-32 66.6,-44 66.6,-44 66.6,-50 60.6,-56 54.6,-56"/>
+<text xml:space="preserve" text-anchor="middle" x="33.3" y="-32.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">request</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M165.45,-56C165.45,-56 111.6,-56 111.6,-56 105.6,-56 99.6,-50 99.6,-44 99.6,-44 99.6,-32 99.6,-32 99.6,-26 105.6,-20 111.6,-20 111.6,-20 165.45,-20 165.45,-20 171.45,-20 177.45,-26 177.45,-32 177.45,-32 177.45,-44 177.45,-44 177.45,-50 171.45,-56 165.45,-56"/>
+<text xml:space="preserve" text-anchor="middle" x="138.52" y="-32.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">who is it?</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M67.24,-38C74.38,-38 82.07,-38 89.64,-38"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="89.62,-40.8 97.62,-38 89.62,-35.2 89.62,-40.8"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M332.3,-98.54C332.3,-98.54 256.7,-98.54 256.7,-98.54 250.7,-98.54 244.7,-92.54 244.7,-86.54 244.7,-86.54 244.7,-73.46 244.7,-73.46 244.7,-67.46 250.7,-61.46 256.7,-61.46 256.7,-61.46 332.3,-61.46 332.3,-61.46 338.3,-61.46 344.3,-67.46 344.3,-73.46 344.3,-73.46 344.3,-86.54 344.3,-86.54 344.3,-92.54 338.3,-98.54 332.3,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="294.5" y="-81.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">may they see</text>
+<text xml:space="preserve" text-anchor="middle" x="294.5" y="-67.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">this record?</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M177.98,-48.49C195.28,-53.21 216.08,-58.88 235.24,-64.11"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="234.28,-66.75 242.73,-66.15 235.75,-61.35 234.28,-66.75"/>
+<text xml:space="preserve" text-anchor="middle" x="211.07" y="-62.31" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">known</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M309.5,-36C309.5,-36 279.5,-36 279.5,-36 273.5,-36 267.5,-30 267.5,-24 267.5,-24 267.5,-12 267.5,-12 267.5,-6 273.5,0 279.5,0 279.5,0 309.5,0 309.5,0 315.5,0 321.5,-6 321.5,-12 321.5,-12 321.5,-24 321.5,-24 321.5,-30 315.5,-36 309.5,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="294.5" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">401</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M178.01,-29.39C183.19,-28.41 188.44,-27.49 193.45,-26.75 214.7,-23.62 238.67,-21.47 257.81,-20.09"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="257.77,-22.9 265.56,-19.56 257.39,-17.31 257.77,-22.9"/>
+<text xml:space="preserve" text-anchor="middle" x="211.07" y="-27.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">nobody</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M473.65,-134.54C473.65,-134.54 404.8,-134.54 404.8,-134.54 398.8,-134.54 392.8,-128.54 392.8,-122.54 392.8,-122.54 392.8,-109.46 392.8,-109.46 392.8,-103.46 398.8,-97.46 404.8,-97.46 404.8,-97.46 473.65,-97.46 473.65,-97.46 479.65,-97.46 485.65,-103.46 485.65,-109.46 485.65,-109.46 485.65,-122.54 485.65,-122.54 485.65,-128.54 479.65,-134.54 473.65,-134.54"/>
+<text xml:space="preserve" text-anchor="middle" x="439.22" y="-117.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">may they do</text>
+<text xml:space="preserve" text-anchor="middle" x="439.22" y="-103.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">this action?</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M344.62,-92.39C357.08,-95.53 370.54,-98.93 383.27,-102.14"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="382.47,-104.82 390.91,-104.07 383.84,-99.39 382.47,-104.82"/>
+<text xml:space="preserve" text-anchor="middle" x="368.55" y="-100.96" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M454.22,-72C454.22,-72 424.22,-72 424.22,-72 418.22,-72 412.22,-66 412.22,-60 412.22,-60 412.22,-48 412.22,-48 412.22,-42 418.22,-36 424.22,-36 424.22,-36 454.22,-36 454.22,-36 460.22,-36 466.22,-42 466.22,-48 466.22,-48 466.22,-60 466.22,-60 466.22,-66 460.22,-72 454.22,-72"/>
+<text xml:space="preserve" text-anchor="middle" x="439.22" y="-48.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">404</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M344.86,-66.05C350.05,-64.83 355.27,-63.7 360.3,-62.75 373.97,-60.18 389.15,-58.26 402.45,-56.89"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="402.55,-59.7 410.24,-56.14 402.01,-54.12 402.55,-59.7"/>
+<text xml:space="preserve" text-anchor="middle" x="368.55" y="-63.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M576.15,-164C576.15,-164 546.15,-164 546.15,-164 540.15,-164 534.15,-158 534.15,-152 534.15,-152 534.15,-140 534.15,-140 534.15,-134 540.15,-128 546.15,-128 546.15,-128 576.15,-128 576.15,-128 582.15,-128 588.15,-134 588.15,-140 588.15,-140 588.15,-152 588.15,-152 588.15,-158 582.15,-164 576.15,-164"/>
+<text xml:space="preserve" text-anchor="middle" x="561.15" y="-140.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">403</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M486.25,-127.51C498.86,-130.67 512.35,-134.04 524.3,-137.03"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="523.6,-139.74 532.04,-138.97 524.96,-134.31 523.6,-139.74"/>
+<text xml:space="preserve" text-anchor="middle" x="509.9" y="-136.24" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+</g>
+<g id="node8" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M576.15,-103C576.15,-103 546.15,-103 546.15,-103 540.15,-103 534.15,-97 534.15,-91 534.15,-91 534.15,-79 534.15,-79 534.15,-73 540.15,-67 546.15,-67 546.15,-67 576.15,-67 576.15,-67 582.15,-67 588.15,-73 588.15,-79 588.15,-79 588.15,-91 588.15,-91 588.15,-97 582.15,-103 576.15,-103"/>
+<text xml:space="preserve" text-anchor="middle" x="561.15" y="-79.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M486.25,-104.1C498.86,-100.84 512.35,-97.36 524.3,-94.27"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="525,-96.98 532.04,-92.27 523.6,-91.56 525,-96.98"/>
+<text xml:space="preserve" text-anchor="middle" x="509.9" y="-100.37" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+</g>
+</svg>

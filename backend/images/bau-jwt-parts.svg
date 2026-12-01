@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" width="720" height="150" role="img">
+<title>A signed token: header.payload.signature</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="40.0" width="156.1" height="34.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="108.0" y="62.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">eyJhbGciOiJIUzI1Ni…</text>
+<text x="108.0" y="94.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">header: {"alg":"HS256","typ":"JWT"}</text>
+<rect x="190.1" y="40.0" width="369.6" height="34.0" fill="#fef3c7" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="374.9" y="62.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">eyJzdWIiOiI3Iiwicm9sZSI6ImN1c3RvbWVyIiwiaWF0Ijox…</text>
+<text x="374.9" y="94.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">payload: sub, role, iat, exp</text>
+<rect x="563.7" y="40.0" width="122.3" height="34.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="624.8" y="62.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Hmz3…</text>
+<text x="624.8" y="94.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">signature: HMAC with the key</text>
+<text x="360.0" y="132.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the first two parts are base64url, which anyone can read; only the signature needs the key</text>
+</svg>

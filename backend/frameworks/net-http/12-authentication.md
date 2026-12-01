@@ -1251,8 +1251,8 @@ But knowing *who* someone is doesn't say what they *may do*. Right now, Ada is l
 <!-- bite: b04a61a4-0ee6-40ca-a2b0-772d71078946 -->
 
 - [[backend/frameworks/net-http/13-authorization|Next: Authorization]]
-- [[backend/07-auth/01-authentication-flows|Authentication Flows]] — the idea in any framework
-- [[backend/07-auth/03-oauth-provider-integrations|OAuth Provider Integrations]] — "Log in with Google", built on the same pieces
+- [[backend/07-auth/01-authentication-1/index|Authentication Flows]] — the idea in any framework
+- [[backend/07-auth/07-oauth-1/index|OAuth Provider Integrations]] — "Log in with Google", built on the same pieces
 - [[backend/frameworks/express/12-authentication|The same lesson in Express]] — argon2 and jose, and `req.user` by declaration merging
 - [[cybersecurity/index|Cybersecurity]] — why these attacks work
 

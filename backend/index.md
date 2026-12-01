@@ -105,9 +105,15 @@ How a request physically travels, built by hand in a small `wire/` folder. See t
 
 ### 07. Auth
 
-- [[backend/07-auth/01-authentication-flows|Authentication Flows]]: checking who someone is: passwords, sessions and tokens.
-- [[backend/07-auth/02-authorization|Authorization]]: checking what someone is allowed to do.
-- [[backend/07-auth/03-oauth-provider-integrations|OAuth Provider Integrations]]: "Sign in with Google" and similar.
+- [[backend/07-auth/01-authentication-1/index|01 — Authentication 1: Storing Passwords]]: Salted, slow hashes, and a login that gives nothing away.
+- [[backend/07-auth/02-authentication-2/index|02 — Authentication 2: Sessions and Cookies]]: Random ids stored as hashes, timeouts, and the cookie's flags.
+- [[backend/07-auth/03-authentication-3/index|03 — Authentication 3: Signed Tokens]]: Building a JWT, pinning its algorithm, and refresh tokens that rotate.
+- [[backend/07-auth/04-authentication-4/index|04 — Authentication 4: API Keys for Machine Callers]]: Keys shown once, scopes, rotation and revocation.
+- [[backend/07-auth/05-authorization-1/index|05 — Authorization 1: Roles and Ownership]]: Roles, the ownership check, and 401, 403 or 404.
+- [[backend/07-auth/06-authorization-2/index|06 — Authorization 2: Policies in One Place]]: Rules on time and amount, one guard, deny by default, a permission table.
+- [[backend/07-auth/07-oauth-1/index|07 — OAuth 1: Signing In With a Provider]]: The authorization code flow with state, PKCE and ID token checks.
+- [[backend/07-auth/08-oauth-2/index|08 — OAuth 2: Real Providers]]: Where X, TikTok and Facebook differ, and what to ask before coding.
+- [[backend/07-auth/09-oauth-3/index|09 — OAuth 3: Account Linking]]: One account for several sign-ins, without a takeover.
 
 ### 08. Things Every Feature Needs
 

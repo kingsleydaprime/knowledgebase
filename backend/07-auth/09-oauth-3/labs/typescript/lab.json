@@ -1,0 +1,7 @@
+{
+  "lesson": "backend/07-auth/09-oauth-3/index.md",
+  "run": [
+    ["node", "--test"]
+  ],
+  "embedded": ["linking.ts"]
+}

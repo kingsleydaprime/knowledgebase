@@ -13,7 +13,7 @@ You should have:
 
 - Cracked a hash offline with a wordlist → [[cybersecurity/02-ethical-hacking/10-pdf-and-document-security|PDF and document security]]. This lesson is the defender's side of that attack.
 - Python 3, and `hashcat` installed (`sudo dnf install hashcat`), with `rockyou.txt` from that lesson.
-- Met sessions and tokens → [[backend/07-auth/01-authentication-flows|authentication flows]].
+- Met sessions and tokens → [[backend/07-auth/01-authentication-1/index|authentication flows]].
 
 After this lesson you will be able to:
 
@@ -146,7 +146,7 @@ Logging in once creates a **session**: a token, usually in a cookie, that says "
 
 Some apps use a different kind of token, with rules of its own.
 
-**JWTs** carry the user's details inside a signed token instead of a server-side session. Two rules matter most: always verify the signature, with an algorithm *you* choose rather than the one the token claims, and never accept `"alg": "none"`. And since a JWT can't easily be cancelled before it expires, keep its lifetime short. [[backend/07-auth/01-authentication-flows|Authentication flows]] compares the two approaches.
+**JWTs** carry the user's details inside a signed token instead of a server-side session. Two rules matter most: always verify the signature, with an algorithm *you* choose rather than the one the token claims, and never accept `"alg": "none"`. And since a JWT can't easily be cancelled before it expires, keep its lifetime short. [[backend/07-auth/01-authentication-1/index|Authentication flows]] compares the two approaches.
 
 ## Worked example — seed a database of dummy accounts
 <!-- bite: 33e16a64-3375-495e-9cc8-0127920c6aba -->
@@ -328,7 +328,7 @@ Next: [[cybersecurity/04-web-security/03-https-and-tls|HTTPS and TLS]]. Everythi
 <!-- bite: 226c684f-c2f0-4b05-8e04-b06f2a3ec572 -->
 
 - [[cybersecurity/02-ethical-hacking/10-pdf-and-document-security|PDF and document security]] — the same offline cracking, from the attacker's side.
-- [[backend/07-auth/01-authentication-flows|Authentication flows]] — sessions, JWTs, OAuth and SSO, compared.
+- [[backend/07-auth/01-authentication-1/index|Authentication flows]] — sessions, JWTs, OAuth and SSO, compared.
 - [[cybersecurity/05-cryptography/03-hashing-and-integrity|Hashing and integrity]] — fast hashes, what they're for, and why passwords need a different kind.
 
 ## About this lesson

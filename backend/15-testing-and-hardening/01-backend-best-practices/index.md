@@ -472,7 +472,7 @@ You can make errors predictable, validate at the boundary, write logs someone ca
 - [[backend/15-testing-and-hardening/01-backend-best-practices/in-other-languages|Backend Best Practices in Other Languages]] — each ecosystem's tools, rate limiting and redacted logging
 - [[backend/frameworks/node/02-error-handling|Node error handling]] · [[backend/frameworks/node/01-env-validation|environment validation]]
 - [[cybersecurity/04-web-security/01-input-validation-and-output-encoding/index|Input validation and output encoding]] — the security half of validation
-- [[backend/07-auth/01-authentication-flows|Authentication flows]] — where rate limiting matters most
+- [[backend/07-auth/01-authentication-1/index|Authentication flows]] — where rate limiting matters most
 - [[cybersecurity/05-cryptography/06-cryptographic-attacks-and-best-practices|Cryptographic attacks and best practices]] — handling secrets
 
 ## About this lesson

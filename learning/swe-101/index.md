@@ -100,7 +100,7 @@ Twelve projects in projects/, about 1,150 notes in this vault, and real intervie
 
 - **DSA — graphs II, BFS:** 085 rotting oranges · 086 walls and gates · 083 Pacific Atlantic water flow · 091 graph valid tree · 092 word ladder. Refresh: [[dsa/04-patterns/12-bfs-pattern|BFS pattern]].
 - **Learn (core):** [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|dependency injection and wiring]] · [[concepts/01-best-practices/03-testing-fundamentals/index|testing fundamentals]]
-- **Learn (optional):** [[backend/15-testing-and-hardening/02-testing-a-backend|testing a backend]] · [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/in-other-languages|DI in other languages]]
+- **Learn (optional):** [[backend/15-testing-and-hardening/02-testing-a-backend/index|testing a backend]] · [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/in-other-languages|DI in other languages]]
 - **Build:** a composition root, a boundary lint rule, and the first real tests running in CI.
 - **Apply:** Friday hour.
 - **By Sunday:** CI is green on the flagship, and a pull request that breaks a test turns it red.
@@ -145,7 +145,7 @@ Twelve projects in projects/, about 1,150 notes in this vault, and real intervie
 
 - **DSA — binary search and heaps:** 030 Koko eating bananas · 032 search in rotated sorted array · 066 K closest points · 067 Kth largest element · 070 find median from data stream.
 - **Learn (core):** [[cybersecurity/04-web-security/01-input-validation-and-output-encoding/index|input validation and output encoding]] · [[cybersecurity/04-web-security/04-security-headers-and-same-origin-policy/index|security headers and same-origin policy]]
-- **Learn (optional):** [[devops/06-secret-management/01-secret-management|secret management]] · [[backend/07-auth/01-authentication-flows|authentication flows]]
+- **Learn (optional):** [[devops/06-secret-management/01-secret-management|secret management]] · [[backend/07-auth/01-authentication-1/index|authentication flows]]
 - **Build:** threat-model the flagship and fix the top risk.
 - **Apply:** Friday hour.
 - **By Sunday:** the threat model is written — top five risks, and what was done about each.

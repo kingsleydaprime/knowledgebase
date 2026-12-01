@@ -375,7 +375,7 @@ But all of that assumes requests come from our own app, politely, one at a time.
 <!-- bite: 1c842e75-3982-448f-bbfe-3b036d796819 -->
 
 - [[backend/frameworks/express/14-security|Next: Security]]
-- [[backend/07-auth/02-authorization|Authorization]] — the idea in any framework
+- [[backend/07-auth/05-authorization-1/index|Authorization]] — the idea in any framework
 - [[cybersecurity/index|Cybersecurity]] — the OWASP lists and the attacks behind them
 
 ## About this lesson

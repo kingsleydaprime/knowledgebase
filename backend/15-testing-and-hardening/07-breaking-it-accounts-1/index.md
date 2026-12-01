@@ -16,7 +16,7 @@ The lessons from here to the end of the section take one feature at a time and d
 ## Before you start
 <!-- bite: 4b4fc81c-9f84-4cb1-b3a4-f511a7a68588 -->
 
-You should have finished [[backend/15-testing-and-hardening/06-load-testing-3/index|Load Testing 3]], and know passwords and sessions from [[backend/07-auth/01-authentication-flows|Authentication Flows]].
+You should have finished [[backend/15-testing-and-hardening/06-load-testing-3/index|Load Testing 3]], and know passwords and sessions from [[backend/07-auth/01-authentication-1/index|Authentication Flows]].
 
 After this lesson you will be able to:
 
@@ -305,7 +305,7 @@ Once logged in, a customer has a session. [[backend/15-testing-and-hardening/08-
 ## Related
 <!-- bite: f636712b-9339-4bcd-a9aa-0cf556b6db55 -->
 
-- [[backend/07-auth/01-authentication-flows|Authentication Flows]]: passwords, sessions and tokens.
+- [[backend/07-auth/01-authentication-1/index|Authentication Flows]]: passwords, sessions and tokens.
 - [[backend/15-testing-and-hardening/04-testing-a-backend-2/index|Testing a Backend 2]]: injecting the clock.
 - [[backend/11-system-design/02-horizontal-scaling-2/index|Horizontal Scaling 2]]: rate limits shared between copies.
 

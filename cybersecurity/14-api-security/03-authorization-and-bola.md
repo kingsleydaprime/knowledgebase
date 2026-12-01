@@ -13,7 +13,7 @@ You should have:
 
 - Why authorization dominates the OWASP API Top 10 → [[cybersecurity/14-api-security/01-what-makes-api-security-different|what makes API security different]].
 - Authentication, since authZ builds on a proven identity → [[cybersecurity/14-api-security/02-authentication-for-apis|authentication for APIs]].
-- The general authorization patterns → [[backend/07-auth/02-authorization|authorization]].
+- The general authorization patterns → [[backend/07-auth/05-authorization-1/index|authorization]].
 
 After this lesson you will be able to:
 
@@ -122,7 +122,7 @@ Every one of these is the same mistake in a different place: **trusting input th
 
 ![The four API authorization failures as one root cause in four places: BOLA trusts the object ID in the request, BFLA trusts that the client won't call a privileged endpoint, mass assignment trusts the fields in the request body, and excessive data exposure trusts the client to hide fields — all four are the server trusting client-controlled input instead of enforcing what the caller may do and see.](../images/api-authz-family.svg)
 
-**The server owns authorization. Every object, every function, every field, every request.** Design it as explicit allowlists — which objects this user may access, which fields they may set, which they may see — rather than blocklists you'll forget to update → [[backend/07-auth/02-authorization|authorization patterns]].
+**The server owns authorization. Every object, every function, every field, every request.** Design it as explicit allowlists — which objects this user may access, which fields they may set, which they may see — rather than blocklists you'll forget to update → [[backend/07-auth/05-authorization-1/index|authorization patterns]].
 
 ## Testing for it
 <!-- bite: f7ac42b9-8c60-45ce-a549-0c0237da3714 -->
@@ -244,7 +244,7 @@ Next: [[cybersecurity/14-api-security/04-input-validation-and-injection|input va
 <!-- bite: 6e783adc-b0b8-4b21-af6a-eee4313ef05e -->
 - [[cybersecurity/14-api-security/01-what-makes-api-security-different|what makes API security different]] — why authZ dominates
 - [[cybersecurity/14-api-security/04-input-validation-and-injection|input validation and injection]] — the other trust-the-input failures
-- [[backend/07-auth/02-authorization|authorization]] — building it right
+- [[backend/07-auth/05-authorization-1/index|authorization]] — building it right
 - [[cybersecurity/02-ethical-hacking/07-exploitation-concepts|exploitation concepts]] — broken access control, generally
 
 ## About this lesson

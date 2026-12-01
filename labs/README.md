@@ -56,6 +56,15 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[backend/08-cross-cutting/06-security-headers-and-cors-2/index\|Security Headers and CORS 2]] | `python3 labs/run.py security-headers-and-cors-2/typescript` | nothing |
 | [[backend/08-cross-cutting/07-file-uploads-1/index\|File Uploads 1]] | `python3 labs/run.py file-uploads-1/typescript` | nothing |
 | [[backend/08-cross-cutting/08-file-uploads-2/index\|File Uploads 2]] | `python3 labs/run.py file-uploads-2/typescript` | nothing |
+| [[backend/07-auth/01-authentication-1/index\|Authentication 1]] | `python3 labs/run.py authentication-1/typescript` | nothing |
+| [[backend/07-auth/02-authentication-2/index\|Authentication 2]] | `python3 labs/run.py authentication-2/typescript` | nothing |
+| [[backend/07-auth/03-authentication-3/index\|Authentication 3]] | `python3 labs/run.py authentication-3/typescript` | nothing |
+| [[backend/07-auth/04-authentication-4/index\|Authentication 4]] | `python3 labs/run.py authentication-4/typescript` | nothing |
+| [[backend/07-auth/05-authorization-1/index\|Authorization 1]] | `python3 labs/run.py authorization-1/typescript` | nothing |
+| [[backend/07-auth/06-authorization-2/index\|Authorization 2]] | `python3 labs/run.py authorization-2/typescript` | nothing |
+| [[backend/07-auth/07-oauth-1/index\|OAuth 1]] | `python3 labs/run.py oauth-1/typescript` | nothing |
+| [[backend/07-auth/08-oauth-2/index\|OAuth 2]] | `python3 labs/run.py oauth-2/typescript` | nothing |
+| [[backend/07-auth/09-oauth-3/index\|OAuth 3]] | `python3 labs/run.py oauth-3/typescript` | nothing |
 | [[backend/10-messaging-and-async/03-rabbitmq-1/index\|RabbitMQ 1]] | `python3 labs/run.py rabbitmq-1/typescript` | RabbitMQ 4 in podman (`rabbitmq:4-alpine`, pulled) |
 | [[backend/10-messaging-and-async/04-rabbitmq-2/index\|RabbitMQ 2]] | `python3 labs/run.py rabbitmq-2/typescript` | RabbitMQ 4 in podman (pulled); restarts the container |
 | [[backend/10-messaging-and-async/05-kafka-1/index\|Kafka 1]] | `python3 labs/run.py kafka-1/typescript` | Kafka in podman (`apache/kafka-native:4.1.1`, pulled) |

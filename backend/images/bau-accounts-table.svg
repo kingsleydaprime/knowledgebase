@@ -1,0 +1,39 @@
+<svg role="img" width="742pt" height="135pt"
+ viewBox="0.00 0.00 742.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>Users and their linked sign-ins</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 723.55,-117.08 723.55,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M222.6,-68.08C222.6,-68.08 12,-68.08 12,-68.08 6,-68.08 0,-62.08 0,-56.08 0,-56.08 0,-43 0,-43 0,-37 6,-31 12,-31 12,-31 222.6,-31 222.6,-31 228.6,-31 234.6,-37 234.6,-43 234.6,-43 234.6,-56.08 234.6,-56.08 234.6,-62.08 228.6,-68.08 222.6,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="117.3" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">users</text>
+<text xml:space="preserve" text-anchor="middle" x="117.3" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">id 1 · ada@mail.ng · password hash</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M398.07,-99.08C398.07,-99.08 280.47,-99.08 280.47,-99.08 274.47,-99.08 268.47,-93.08 268.47,-87.08 268.47,-87.08 268.47,-74 268.47,-74 268.47,-68 274.47,-62 280.47,-62 280.47,-62 398.07,-62 398.07,-62 404.07,-62 410.07,-68 410.07,-74 410.07,-74 410.07,-87.08 410.07,-87.08 410.07,-93.08 404.07,-99.08 398.07,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="339.27" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">accounts</text>
+<text xml:space="preserve" text-anchor="middle" x="339.27" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">user 1 · google · g&#45;1</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M235.05,-65.99C243.02,-67.12 250.94,-68.23 258.65,-69.32"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="258.11,-72.07 266.43,-70.41 258.9,-66.53 258.11,-72.07"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M399.95,-37.08C399.95,-37.08 278.6,-37.08 278.6,-37.08 272.6,-37.08 266.6,-31.08 266.6,-25.08 266.6,-25.08 266.6,-12 266.6,-12 266.6,-6 272.6,0 278.6,0 278.6,0 399.95,0 399.95,0 405.95,0 411.95,-6 411.95,-12 411.95,-12 411.95,-25.08 411.95,-25.08 411.95,-31.08 405.95,-37.08 399.95,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="339.27" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">accounts</text>
+<text xml:space="preserve" text-anchor="middle" x="339.27" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">user 1 · github · gh&#45;9</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M235.05,-33.09C242.5,-32.04 249.9,-30.99 257.13,-29.98"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="257.15,-32.8 264.68,-28.91 256.37,-27.26 257.15,-32.8"/>
+</g>
+<g id="node4" class="node">
+<polygon fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" points="699.55,-36.54 443.95,-36.54 443.95,-0.54 705.55,-0.54 705.55,-30.54 699.55,-36.54"/>
+<polyline fill="none" stroke="#1f2933" stroke-width="1.3" points="699.55,-36.54 699.55,-30.54"/>
+<polyline fill="none" stroke="#1f2933" stroke-width="1.3" points="705.55,-30.54 699.55,-30.54"/>
+<text xml:space="preserve" text-anchor="middle" x="574.75" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UNIQUE (provider, provider_account_id)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="1,5" d="M412.55,-18.54C422.46,-18.54 432.87,-18.54 443.44,-18.54"/>
+</g>
+</g>
+</svg>

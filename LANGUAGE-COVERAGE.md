@@ -47,7 +47,7 @@ By area: backend 240 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | SWE 103 core | [[architecture/03-architectural-patterns/01-monolith-microservices-serverless/index\|architecture/03-architectural-patterns/01-monolith-microservices-serverless/index]] | TS/JS | [[architecture/03-architectural-patterns/01-monolith-microservices-serverless/in-other-languages\|✅]] |
 | SWE 103 core | [[backend/01-foundations/03-the-request-lifecycle/index\|backend/01-foundations/03-the-request-lifecycle/index]] | TS/JS | — |
 | SWE 103 core | [[backend/01-foundations/04-runtime-and-concurrency-models/index\|backend/01-foundations/04-runtime-and-concurrency-models/index]] | TS/JS | — |
-| SWE 103 core | [[backend/07-auth/03-oauth-provider-integrations\|backend/07-auth/03-oauth-provider-integrations]] | TS/JS | — |
+| SWE 103 core | [[backend/07-auth/07-oauth-1/index\|backend/07-auth/07-oauth-1/index]] | TS/JS | — |
 | SWE 103 core | [[databases/04-b-trees-and-indexes/index\|databases/04-b-trees-and-indexes/index]] | Python | [[databases/04-b-trees-and-indexes/in-other-languages\|✅]] |
 | SWE 103 core | [[databases/07-join-algorithms-and-the-optimiser/index\|databases/07-join-algorithms-and-the-optimiser/index]] | Python | [[databases/07-join-algorithms-and-the-optimiser/in-other-languages\|✅]] |
 | SWE 103 core | [[databases/08-transactions-and-acid/index\|databases/08-transactions-and-acid/index]] | Python | [[databases/08-transactions-and-acid/in-other-languages\|✅]] |
@@ -63,7 +63,7 @@ By area: backend 240 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | SWE 102 optional | [[ai-engineering/09-multimodal/index\|ai-engineering/09-multimodal/index]] | TS/JS | [[ai-engineering/09-multimodal/in-other-languages\|✅]] |
 | SWE 102 optional | [[ai-engineering/16-local-and-open-models/index\|ai-engineering/16-local-and-open-models/index]] | Python | — |
 | SWE 102 optional | [[architecture/03-architectural-patterns/02-resilience-patterns/index\|architecture/03-architectural-patterns/02-resilience-patterns/index]] | TS/JS | [[architecture/03-architectural-patterns/02-resilience-patterns/in-other-languages\|✅]] |
-| SWE 103 optional | [[backend/07-auth/02-authorization\|backend/07-auth/02-authorization]] | TS/JS | — |
+| SWE 103 optional | [[backend/07-auth/05-authorization-1/index\|backend/07-auth/05-authorization-1/index]] | TS/JS | — |
 | SWE 103 optional | [[cybersecurity/05-cryptography/03-hashing-and-integrity\|cybersecurity/05-cryptography/03-hashing-and-integrity]] | Python | — |
 | SWE 103 optional | [[cybersecurity/05-cryptography/05-digital-signatures-and-pki\|cybersecurity/05-cryptography/05-digital-signatures-and-pki]] | Python | — |
 | SWE 103 optional | [[databases/12-operating-a-database\|databases/12-operating-a-database]] | Python | — |

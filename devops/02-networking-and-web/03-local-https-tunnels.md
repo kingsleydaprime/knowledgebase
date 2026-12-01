@@ -189,5 +189,5 @@ tunnelled.
 <!-- bite: 24527b1c-4b40-491d-a62e-7129d3a30bad -->
 - [[devops/02-networking-and-web/01-networking-and-protocols|Networking & protocols]] — DNS, HTTPS, TLS
 - [[devops/02-networking-and-web/02-web-servers-and-proxies|Web servers & proxies]] — reverse proxying generally
-- [[backend/07-auth/03-oauth-provider-integrations|OAuth provider integrations]] — why https callbacks force this
+- [[backend/07-auth/07-oauth-1/index|OAuth provider integrations]] — why https callbacks force this
 - [[devops/01-linux/07-systemd-and-services|systemd services]] — running the tunnel persistently

@@ -18,7 +18,7 @@ id: 4db586a5-4b99-4dc3-ab83-1d8f66560b1e
 ## Before you start
 <!-- bite: aba3da7b-ba14-46b9-b25c-b98fd2b314d8 -->
 
-You should have finished [[backend/15-testing-and-hardening/03-load-and-performance-testing/index|Load Testing 1]], and know authorisation from [[backend/07-auth/02-authorization|Authorization]].
+You should have finished [[backend/15-testing-and-hardening/03-load-and-performance-testing/index|Load Testing 1]], and know authorisation from [[backend/07-auth/05-authorization-1/index|Authorization]].
 
 After this lesson you will be able to:
 
@@ -260,7 +260,7 @@ Single requests are now tested at any time and as any caller. [[backend/15-testi
 <!-- bite: bb380b0b-a2be-4e04-a87a-9b98fa3cc856 -->
 
 - [[backend/15-testing-and-hardening/02-testing-a-backend/index|Testing a Backend 1]]: the real database and isolated test data.
-- [[backend/07-auth/02-authorization|Authorization]]: what the third case checks.
+- [[backend/07-auth/05-authorization-1/index|Authorization]]: what the third case checks.
 - [[cybersecurity/04-web-security/01-input-validation-and-output-encoding/index|Input Validation and Output Encoding]]: more ways an API trusts too much.
 
 ## About this lesson

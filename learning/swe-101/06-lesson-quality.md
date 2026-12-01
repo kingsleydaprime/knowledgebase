@@ -21,7 +21,7 @@
 | SWE 101 | 1 | optional | ✅ meets | — | [[software-engineering/02-the-software-development-lifecycle\|02-the-software-development-lifecycle]] |
 | SWE 101 | 2 | core | ✅ meets | — | [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index\|index]] |
 | SWE 101 | 2 | core | ✅ meets | — | [[concepts/01-best-practices/03-testing-fundamentals/index\|index]] |
-| SWE 101 | 2 | optional | 🟡 partial | start, terms, checks, practice | [[backend/15-testing-and-hardening/02-testing-a-backend\|02-testing-a-backend]] |
+| SWE 101 | 2 | optional | 🟡 partial | start, terms, checks, practice | [[backend/15-testing-and-hardening/02-testing-a-backend/index\|02-testing-a-backend]] |
 | SWE 101 | 2 | optional | ✅ meets | — | [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/in-other-languages\|in-other-languages]] |
 | SWE 101 | 3 | core | ✅ meets | — | [[concepts/01-best-practices/06-coupling-and-cohesion/index\|index]] |
 | SWE 101 | 3 | core | ✅ meets | — | [[concepts/01-best-practices/07-solid-principles/index\|index]] |
@@ -38,7 +38,7 @@
 | SWE 101 | 7 | core | ✅ meets | — | [[cybersecurity/04-web-security/01-input-validation-and-output-encoding/index\|index]] |
 | SWE 101 | 7 | core | ✅ meets | — | [[cybersecurity/04-web-security/04-security-headers-and-same-origin-policy/index\|index]] |
 | SWE 101 | 7 | optional | ⬜ not started | kid, start, terms, checks, practice | [[devops/06-secret-management/01-secret-management\|01-secret-management]] |
-| SWE 101 | 7 | optional | ⬜ not started | kid, start, terms, checks, practice | [[backend/07-auth/01-authentication-flows\|01-authentication-flows]] |
+| SWE 101 | 7 | optional | ⬜ not started | kid, start, terms, checks, practice | [[backend/07-auth/01-authentication-1/index\|01-authentication-1]] |
 | SWE 102 | 1 | core | ✅ meets | — | [[ai-engineering/02-how-llms-work/index\|index]] |
 | SWE 102 | 1 | core | ✅ meets | — | [[ai-engineering/04-calling-models/index\|index]] |
 | SWE 102 | 1 | optional | ✅ meets | — | [[ai-engineering/01-the-ai-engineer-role\|01-the-ai-engineer-role]] |
@@ -86,8 +86,8 @@
 | SWE 103 | 8 | core | ✅ meets | — | [[backend/01-foundations/04-runtime-and-concurrency-models/index\|index]] |
 | SWE 103 | 8 | optional | ⬜ not started | kid, start, terms, checks, practice | [[networking/16-debugging-networks\|16-debugging-networks]] |
 | SWE 103 | 8 | optional | ⬜ not started | kid, start, terms, checks, practice | [[os/06-concurrency-primitives\|06-concurrency-primitives]] |
-| SWE 103 | 9 | core | ⬜ not started | kid, start, terms, checks, practice | [[backend/07-auth/03-oauth-provider-integrations\|03-oauth-provider-integrations]] |
-| SWE 103 | 9 | optional | ⬜ not started | kid, start, terms, checks, practice | [[backend/07-auth/02-authorization\|02-authorization]] |
+| SWE 103 | 9 | core | ⬜ not started | kid, start, terms, checks, practice | [[backend/07-auth/07-oauth-1/index\|07-oauth-1]] |
+| SWE 103 | 9 | optional | ⬜ not started | kid, start, terms, checks, practice | [[backend/07-auth/05-authorization-1/index\|05-authorization-1]] |
 | SWE 103 | 9 | optional | ⬜ not started | kid, start, terms, checks, practice | [[cybersecurity/05-cryptography/03-hashing-and-integrity\|03-hashing-and-integrity]] |
 | SWE 103 | 9 | optional | ⬜ not started | kid, start, terms, checks, practice | [[cybersecurity/05-cryptography/05-digital-signatures-and-pki\|05-digital-signatures-and-pki]] |
 | SWE 103 | 10 | core | 🟡 partial | start, terms, checks, practice | [[architecture/04-distributed-systems/01-what-makes-distributed-systems-hard\|01-what-makes-distributed-systems-hard]] |

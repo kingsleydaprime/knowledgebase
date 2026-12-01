@@ -76,7 +76,7 @@ If you're doing performance work on an existing codebase, checking whether these
 ## 3. The parts of HTTP/1.1 worth knowing precisely
 <!-- bite: c76cdb13-048d-477f-b21a-31f29f59a71b -->
 
-**Statelessness, and how it's worked around.** The server keeps no memory between requests. Cookies, tokens and sessions exist to reintroduce state on top, which is what makes horizontal scaling easy (any server can handle any request) and is the basis of the [[backend/07-auth/01-authentication-flows|authentication flows]].
+**Statelessness, and how it's worked around.** The server keeps no memory between requests. Cookies, tokens and sessions exist to reintroduce state on top, which is what makes horizontal scaling easy (any server can handle any request) and is the basis of the [[backend/07-auth/01-authentication-1/index|authentication flows]].
 
 **Persistent connections.** `Connection: keep-alive` is the default in HTTP/1.1, and its single biggest performance feature, because it amortises the [[networking/06-tcp-connection-lifecycle|TCP handshake]] and the [[networking/12-tls-and-transport-security/index|TLS handshake]], and lets [[networking/08-congestion-control|congestion control]] get past slow start.
 

@@ -520,7 +520,7 @@ By Sunday: what must be true before the week closes
 - **14.2** HTTP and its evolution — 1.1, 2, 3 → [[networking/11-http-evolution/index|11]]
 - **14.3** TLS and transport security → [[networking/12-tls-and-transport-security/index|12]]
 - **14.4** QUIC → [[networking/13-quic-and-modern-transport|13]]
-- **14.5** Cookies, sessions, headers → [[backend/07-auth/01-authentication-flows|auth flows]]
+- **14.5** Cookies, sessions, headers → [[backend/07-auth/01-authentication-1/index|auth flows]]
 
 **DSA:** D14 → [[dsa/04-patterns/14-backtracking|Backtracking]]
 
@@ -549,11 +549,11 @@ By Sunday: what must be true before the week closes
 **Read:** [[backend/07-auth/index|auth]] 01–03 · [[cybersecurity/04-web-security/02-secure-authentication|secure authentication]]
 
 **Topics**
-- **16.1** Authentication vs authorisation → [[backend/07-auth/01-authentication-flows|flows]] · [[backend/07-auth/02-authorization|authz]]
+- **16.1** Authentication vs authorisation → [[backend/07-auth/01-authentication-1/index|flows]] · [[backend/07-auth/05-authorization-1/index|authz]]
 - **16.2** Password hashing — bcrypt/argon2, **and why not SHA-256** → [[cybersecurity/05-cryptography/03-hashing-and-integrity|hashing]]
-- **16.3** Sessions vs JWT, **and when JWT is the wrong choice** → [[backend/07-auth/01-authentication-flows|flows]]
-- **16.4** OAuth 2.0 / OIDC → [[backend/07-auth/03-oauth-provider-integrations|OAuth]]
-- **16.5** Least privilege → [[backend/07-auth/02-authorization|authz]]
+- **16.3** Sessions vs JWT, **and when JWT is the wrong choice** → [[backend/07-auth/01-authentication-1/index|flows]]
+- **16.4** OAuth 2.0 / OIDC → [[backend/07-auth/07-oauth-1/index|OAuth]]
+- **16.5** Least privilege → [[backend/07-auth/05-authorization-1/index|authz]]
 
 **DSA:** D15b → [[dsa/04-patterns/15-dynamic-programming|Dynamic programming]], part 2
 
@@ -603,7 +603,7 @@ By Sunday: what must be true before the week closes
 
 # Week 19 — Backend: cross-cutting concerns
 
-**Read:** [[backend/15-testing-and-hardening/01-backend-best-practices/index|best practices]] · [[backend/15-testing-and-hardening/02-testing-a-backend|testing a backend]] · [[backend/05-database-internals/12-the-connection-pool/index|the connection pool]] · [[backend/05-database-internals/13-migrations-on-a-live-table/index|migrations]]
+**Read:** [[backend/15-testing-and-hardening/01-backend-best-practices/index|best practices]] · [[backend/15-testing-and-hardening/02-testing-a-backend/index|testing a backend]] · [[backend/05-database-internals/12-the-connection-pool/index|the connection pool]] · [[backend/05-database-internals/13-migrations-on-a-live-table/index|migrations]]
 
 **Topics**
 - **19.1** Validation, error handling, error contracts → [[backend/15-testing-and-hardening/01-backend-best-practices/index|practices]]
@@ -689,14 +689,14 @@ By Sunday: what must be true before the week closes
 
 # Week 24 — Testing and quality
 
-**Read:** [[concepts/01-best-practices/03-testing-fundamentals/index|testing fundamentals]] · [[backend/15-testing-and-hardening/02-testing-a-backend|testing a backend]] · [[concepts/01-best-practices/04-pr-structure|PR structure]] · [[devops/07-observability/01-observability-fundamentals/index|observability]]
+**Read:** [[concepts/01-best-practices/03-testing-fundamentals/index|testing fundamentals]] · [[backend/15-testing-and-hardening/02-testing-a-backend/index|testing a backend]] · [[concepts/01-best-practices/04-pr-structure|PR structure]] · [[devops/07-observability/01-observability-fundamentals/index|observability]]
 
 **Depth: gap-fill.** Read, write only what surprised you.
 
 **Topics**
 - **24.1** The pyramid: unit, integration, e2e → [[concepts/01-best-practices/03-testing-fundamentals/index|fundamentals]]
 - **24.2** Test doubles: stub, mock, fake, spy → [[concepts/01-best-practices/03-testing-fundamentals/index|fundamentals]]
-- **24.3** **What not to test**; flaky tests → [[backend/15-testing-and-hardening/02-testing-a-backend|testing a backend]]
+- **24.3** **What not to test**; flaky tests → [[backend/15-testing-and-hardening/02-testing-a-backend/index|testing a backend]]
 - **24.4** Code review, giving and receiving → [[concepts/01-best-practices/04-pr-structure|PR structure]]
 - **24.5** Observability: logs, metrics, traces → [[devops/07-observability/01-observability-fundamentals/index|observability]] · [[devops/07-observability/02-the-observability-stack|the stack]]
 

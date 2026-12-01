@@ -1,0 +1,68 @@
+<svg role="img" width="464pt" height="304pt"
+ viewBox="0.00 0.00 464.00 304.00" xmlns="http://www.w3.org/2000/svg">
+<title>Finding the user for a provider sign-in</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 285.82)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-285.82 446.48,-285.82 446.48,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M360.85,-267.82C360.85,-267.82 239.5,-267.82 239.5,-267.82 233.5,-267.82 227.5,-261.82 227.5,-255.82 227.5,-255.82 227.5,-242.74 227.5,-242.74 227.5,-236.74 233.5,-230.74 239.5,-230.74 239.5,-230.74 360.85,-230.74 360.85,-230.74 366.85,-230.74 372.85,-236.74 372.85,-242.74 372.85,-242.74 372.85,-255.82 372.85,-255.82 372.85,-261.82 366.85,-267.82 360.85,-267.82"/>
+<text xml:space="preserve" text-anchor="middle" x="300.18" y="-250.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">provider sign&#45;in</text>
+<text xml:space="preserve" text-anchor="middle" x="300.18" y="-236.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(provider, sub, email)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M357.48,-197.74C357.48,-197.74 242.88,-197.74 242.88,-197.74 236.88,-197.74 230.88,-191.74 230.88,-185.74 230.88,-185.74 230.88,-172.66 230.88,-172.66 230.88,-166.66 236.88,-160.66 242.88,-160.66 242.88,-160.66 357.48,-160.66 357.48,-160.66 363.48,-160.66 369.48,-166.66 369.48,-172.66 369.48,-172.66 369.48,-185.74 369.48,-185.74 369.48,-191.74 363.48,-197.74 357.48,-197.74"/>
+<text xml:space="preserve" text-anchor="middle" x="300.18" y="-180.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. account with</text>
+<text xml:space="preserve" text-anchor="middle" x="300.18" y="-166.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">this provider + sub?</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M300.18,-230.39C300.18,-223.41 300.18,-215.25 300.18,-207.56"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="302.98,-207.72 300.18,-199.72 297.38,-207.72 302.98,-207.72"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M301.6,-117.41C301.6,-117.41 148.75,-117.41 148.75,-117.41 142.75,-117.41 136.75,-111.41 136.75,-105.41 136.75,-105.41 136.75,-92.33 136.75,-92.33 136.75,-86.33 142.75,-80.33 148.75,-80.33 148.75,-80.33 301.6,-80.33 301.6,-80.33 307.6,-80.33 313.6,-86.33 313.6,-92.33 313.6,-92.33 313.6,-105.41 313.6,-105.41 313.6,-111.41 307.6,-117.41 301.6,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="225.18" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. email verified (=== true)</text>
+<text xml:space="preserve" text-anchor="middle" x="225.18" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">and a user has it?</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M282.78,-160.03C272.75,-149.55 259.99,-136.23 249.03,-124.78"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="251.08,-122.87 243.52,-119.03 247.03,-126.75 251.08,-122.87"/>
+<text xml:space="preserve" text-anchor="middle" x="273.17" y="-134.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M399.85,-116.87C399.85,-116.87 350.5,-116.87 350.5,-116.87 344.5,-116.87 338.5,-110.87 338.5,-104.87 338.5,-104.87 338.5,-92.87 338.5,-92.87 338.5,-86.87 344.5,-80.87 350.5,-80.87 350.5,-80.87 399.85,-80.87 399.85,-80.87 405.85,-80.87 411.85,-86.87 411.85,-92.87 411.85,-92.87 411.85,-104.87 411.85,-104.87 411.85,-110.87 405.85,-116.87 399.85,-116.87"/>
+<text xml:space="preserve" text-anchor="middle" x="375.18" y="-93.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">that user</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M317.57,-160.03C327.84,-149.3 340.97,-135.59 352.1,-123.96"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="353.83,-126.21 357.34,-118.49 349.79,-122.34 353.83,-126.21"/>
+<text xml:space="preserve" text-anchor="middle" x="350.42" y="-134.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M100.35,-36.54C100.35,-36.54 12,-36.54 12,-36.54 6,-36.54 0,-30.54 0,-24.54 0,-24.54 0,-12.54 0,-12.54 0,-6.54 6,-0.54 12,-0.54 12,-0.54 100.35,-0.54 100.35,-0.54 106.35,-0.54 112.35,-6.54 112.35,-12.54 112.35,-12.54 112.35,-24.54 112.35,-24.54 112.35,-30.54 106.35,-36.54 100.35,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="56.18" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">link to that user</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M185.98,-79.7C161.1,-68.17 128.78,-53.19 102.61,-41.06"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="103.81,-38.53 95.37,-37.71 101.45,-43.61 103.81,-38.53"/>
+<text xml:space="preserve" text-anchor="middle" x="159.04" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M301.23,-37.08C301.23,-37.08 149.12,-37.08 149.12,-37.08 143.12,-37.08 137.12,-31.08 137.12,-25.08 137.12,-25.08 137.12,-12 137.12,-12 137.12,-6 143.12,0 149.12,0 149.12,0 301.23,0 301.23,0 307.23,0 313.23,-6 313.23,-12 313.23,-12 313.23,-25.08 313.23,-25.08 313.23,-31.08 307.23,-37.08 301.23,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="225.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">email taken but unverified:</text>
+<text xml:space="preserve" text-anchor="middle" x="225.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sign in, then connect</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M225.18,-79.7C225.18,-70.01 225.18,-57.89 225.18,-47.07"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="227.98,-47.12 225.18,-39.12 222.38,-47.12 227.98,-47.12"/>
+<text xml:space="preserve" text-anchor="middle" x="264.55" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">taken, unverified</text>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M416.48,-36.54C416.48,-36.54 349.88,-36.54 349.88,-36.54 343.88,-36.54 337.88,-30.54 337.88,-24.54 337.88,-24.54 337.88,-12.54 337.88,-12.54 337.88,-6.54 343.88,-0.54 349.88,-0.54 349.88,-0.54 416.48,-0.54 416.48,-0.54 422.48,-0.54 428.48,-6.54 428.48,-12.54 428.48,-12.54 428.48,-24.54 428.48,-24.54 428.48,-30.54 422.48,-36.54 416.48,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="383.18" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. new user</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M275.25,-79.79C286.89,-75.13 299.1,-69.86 310.18,-64.33 323.25,-57.8 337.05,-49.68 349.09,-42.15"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="350.58,-44.53 355.83,-37.88 347.58,-39.8 350.58,-44.53"/>
+<text xml:space="preserve" text-anchor="middle" x="362.72" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">nobody has it</text>
+</g>
+</g>
+</svg>

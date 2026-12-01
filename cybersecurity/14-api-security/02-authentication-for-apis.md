@@ -54,7 +54,7 @@ The appeal is **stateless auth** — the server trusts the signature and reads t
 ## Mechanisms: OAuth, mTLS and sessions
 <!-- bite: 65d48b5d-8a91-441a-8374-5495f0cc5141 -->
 
-**OAuth 2.0 / OIDC** — the framework for *delegated* access ("let this app act for this user") and third-party login → [[backend/07-auth/03-oauth-provider-integrations|OAuth integrations]]. **OAuth is authorization delegation; OIDC adds an identity layer on top.** Access tokens (short-lived, sent on each request) + refresh tokens (long-lived, exchanged for new access tokens). **The standard for user-facing APIs**, and mandatory PKCE for public clients (mobile, SPA) → [[mobile/12-security-on-device|PKCE]].
+**OAuth 2.0 / OIDC** — the framework for *delegated* access ("let this app act for this user") and third-party login → [[backend/07-auth/07-oauth-1/index|OAuth integrations]]. **OAuth is authorization delegation; OIDC adds an identity layer on top.** Access tokens (short-lived, sent on each request) + refresh tokens (long-lived, exchanged for new access tokens). **The standard for user-facing APIs**, and mandatory PKCE for public clients (mobile, SPA) → [[mobile/12-security-on-device|PKCE]].
 
 **mTLS (mutual TLS)** — both sides present certificates. Strong, common in **service-to-service** and high-security B2B (open banking, internal microservices). Heavier to operate.
 

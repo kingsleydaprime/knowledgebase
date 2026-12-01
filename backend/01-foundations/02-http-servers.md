@@ -50,7 +50,7 @@ function authMiddleware(req, res, next) {
 }
 ```
 
-This is the mechanism behind cross-cutting concerns that shouldn't be duplicated in every handler: authentication (see [[backend/07-auth/01-authentication-flows|authentication flows]]), logging, CORS handling (see [[cybersecurity/04-web-security/04-security-headers-and-same-origin-policy/index|security-headers-and-same-origin-policy]]), body parsing, rate limiting. Middleware order matters — auth middleware needs to run before a handler that assumes `req.user` already exists, and get that order wrong and you get confusing bugs where a value "isn't there yet."
+This is the mechanism behind cross-cutting concerns that shouldn't be duplicated in every handler: authentication (see [[backend/07-auth/01-authentication-1/index|authentication flows]]), logging, CORS handling (see [[cybersecurity/04-web-security/04-security-headers-and-same-origin-policy/index|security-headers-and-same-origin-policy]]), body parsing, rate limiting. Middleware order matters — auth middleware needs to run before a handler that assumes `req.user` already exists, and get that order wrong and you get confusing bugs where a value "isn't there yet."
 
 ## Synchronous handling vs the event loop (Node specifically)
 <!-- bite: 95b65f67-4ac3-41c1-889b-6612622e6811 -->
@@ -66,6 +66,6 @@ Node.js handles many concurrent requests on a single thread via an event loop �
 
 ## Related
 <!-- bite: 9fc80518-fdc6-4ac9-8e49-4895b862d0a0 -->
-- [[backend/07-auth/01-authentication-flows|authentication flows]]
+- [[backend/07-auth/01-authentication-1/index|authentication flows]]
 - [[backend/03-api-engineering/01-rest-resources-1/index|APIs]]
 - [[backend/15-testing-and-hardening/01-backend-best-practices/index|backend best practices]]

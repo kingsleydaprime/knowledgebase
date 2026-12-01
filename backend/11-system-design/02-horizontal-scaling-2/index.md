@@ -320,7 +320,7 @@ Both halves of the fix rely on something sharing out the requests. So far that's
 
 - [[backend/11-system-design/01-horizontal-scaling-1/index|Horizontal Scaling 1]]: copies on one port.
 - [[backend/09-caching/01-redis-1/index|Redis 1]]: lists, `INCR` and expiry.
-- [[backend/07-auth/01-authentication-flows|Authentication Flows]]: sessions and tokens.
+- [[backend/07-auth/01-authentication-1/index|Authentication Flows]]: sessions and tokens.
 
 ## About this lesson
 <!-- bite: 694f9e2f-c8f7-4aae-9e4a-c729c40ed9a4 -->

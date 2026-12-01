@@ -297,7 +297,7 @@ Accounts are covered. [[backend/15-testing-and-hardening/09-breaking-it-input/in
 ## Related
 <!-- bite: 8ea20c80-9ce2-4365-b727-f2e874b868dd -->
 
-- [[backend/07-auth/01-authentication-flows|Authentication Flows]]: sessions and tokens.
+- [[backend/07-auth/01-authentication-1/index|Authentication Flows]]: sessions and tokens.
 - [[backend/08-cross-cutting/05-security-headers-and-cors-1/index|Security Headers and CORS]]: more headers that protect users.
 - [[backend/12-microservices/08-api-gateways/index|API Gateways]]: where tokens are checked once.
 

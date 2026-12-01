@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 316" width="720" height="316" role="img">
+<title>Who may do what to Ada's order (kitchen 1, placed 3 minutes ago, ₦35,000)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="250.0" y="34.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">read</text>
+<text x="370.0" y="34.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">cancel</text>
+<text x="490.0" y="34.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">markReady</text>
+<text x="610.0" y="34.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">refund</text>
+<text x="170.0" y="65.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">ada</text>
+<rect x="195.0" y="46.0" width="110.0" height="28.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="250.0" y="65.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">yes</text>
+<rect x="315.0" y="46.0" width="110.0" height="28.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="370.0" y="65.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">yes</text>
+<rect x="435.0" y="46.0" width="110.0" height="28.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="490.0" y="65.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-</text>
+<rect x="555.0" y="46.0" width="110.0" height="28.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="610.0" y="65.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-</text>
+<text x="170.0" y="101.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">bola</text>
+<rect x="195.0" y="82.0" width="110.0" height="28.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="250.0" y="101.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-</text>
+<rect x="315.0" y="82.0" width="110.0" height="28.0" fill="#fee2e2" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="370.0" y="101.0" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">scattered: yes</text>
+<rect x="435.0" y="82.0" width="110.0" height="28.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="490.0" y="101.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-</text>
+<rect x="555.0" y="82.0" width="110.0" height="28.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="610.0" y="101.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-</text>
+<text x="170.0" y="137.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">kitchen1</text>
+<rect x="195.0" y="118.0" width="110.0" height="28.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="250.0" y="137.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">yes</text>
+<rect x="315.0" y="118.0" width="110.0" height="28.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="370.0" y="137.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-</text>
+<rect x="435.0" y="118.0" width="110.0" height="28.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="490.0" y="137.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-</text>
+<rect x="555.0" y="118.0" width="110.0" height="28.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="610.0" y="137.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-</text>
+<text x="170.0" y="173.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">kitchen2</text>
+<rect x="195.0" y="154.0" width="110.0" height="28.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="250.0" y="173.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-</text>
+<rect x="315.0" y="154.0" width="110.0" height="28.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="370.0" y="173.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-</text>
+<rect x="435.0" y="154.0" width="110.0" height="28.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="490.0" y="173.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-</text>
+<rect x="555.0" y="154.0" width="110.0" height="28.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="610.0" y="173.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-</text>
+<text x="170.0" y="209.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">support</text>
+<rect x="195.0" y="190.0" width="110.0" height="28.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="250.0" y="209.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">yes</text>
+<rect x="315.0" y="190.0" width="110.0" height="28.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="370.0" y="209.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-</text>
+<rect x="435.0" y="190.0" width="110.0" height="28.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="490.0" y="209.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-</text>
+<rect x="555.0" y="190.0" width="110.0" height="28.0" fill="#fee2e2" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="610.0" y="209.0" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">scattered: yes</text>
+<text x="170.0" y="245.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">admin</text>
+<rect x="195.0" y="226.0" width="110.0" height="28.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="250.0" y="245.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">yes</text>
+<rect x="315.0" y="226.0" width="110.0" height="28.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="370.0" y="245.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-</text>
+<rect x="435.0" y="226.0" width="110.0" height="28.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="490.0" y="245.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-</text>
+<rect x="555.0" y="226.0" width="110.0" height="28.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="610.0" y="245.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">yes</text>
+<text x="360.0" y="300.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">red: allowed by the scattered checks, refused by the policy</text>
+</svg>
