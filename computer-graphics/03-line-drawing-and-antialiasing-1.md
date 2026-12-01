@@ -219,6 +219,81 @@ The red dots are the exact $y$ values from the table, and the blue pixels are th
 
 ![DDA from (0,1) to (5,5): red dots mark the exact y values 1, 1.8, 2.6, 3.4, 4.2 and 5, and the blue pixels are those values rounded.](images/dda-0-1-to-5-5.svg)
 
+## DDA: a third example, a steep line (2, 1) to (5, 8)
+<!-- bite: e18639dc-20ed-4489-863b-d8d3f582fce2 -->
+
+Now a steep one, where the roles swap.
+
+1. $\Delta x = 5 - 2 = 3$ and $\Delta y = 8 - 1 = 7$. $\Delta y$ is bigger, so the slope is steep.
+2. $\text{steps} = \max(3, 7) = 7$.
+3. $x_{inc} = 3/7 \approx 0.43$ and $y_{inc} = 7/7 = 1$. This time it is $y$ that goes up by exactly 1.
+4. Keep adding, and round $x$ (the $y$ values are already whole):
+
+| i | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| exact x | 2 | 2.43 | 2.86 | 3.29 | 3.71 | 4.14 | 4.57 | 5 |
+| y | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| pixel x | 2 | 2 | 3 | 3 | 4 | 4 | 5 | 5 |
+
+Eight pixels, one per **row** this time: $(2,1)$, $(2,2)$, $(3,3)$, $(3,4)$, $(4,5)$, $(4,6)$, $(5,7)$, $(5,8)$.
+
+## Seeing the steep example
+<!-- bite: 25e17cde-4167-4692-a183-54397cb31178 -->
+
+Every row from 1 to 8 gets exactly one pixel, and $x$ only creeps right by 0.43 each step. Match each row of the table on the right to a red dot and its blue pixel.
+
+![DDA from (2,1) to (5,8): steps 7, x increment 3/7, y increment 1. The exact x values 2, 2.43, 2.86, 3.29, 3.71, 4.14, 4.57, 5 round to 2, 2, 3, 3, 4, 4, 5, 5, one pixel per row.](images/dda-2-1-to-5-8.svg)
+
+## DDA: a fourth example, a falling line (1, 5) to (6, 2)
+<!-- bite: e88d3d15-6175-41db-b136-b7e4d46eed77 -->
+
+Lines don't only go up. This one goes down as $x$ goes right.
+
+1. $\Delta x = 6 - 1 = 5$ and $\Delta y = 2 - 5 = -3$. The minus sign just means "down". For the slope type and the steps, compare sizes: $|{-3}| = 3$ is smaller than 5, so the slope is gentle.
+2. $\text{steps} = \max(|5|, |{-3}|) = 5$.
+3. $x_{inc} = 5/5 = 1$ and $y_{inc} = -3/5 = -0.6$. **Keep the minus sign**: $y$ goes down by 0.6 each step.
+4. The table:
+
+| i | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| x | 1 | 2 | 3 | 4 | 5 | 6 |
+| exact y | 5 | 4.4 | 3.8 | 3.2 | 2.6 | 2 |
+| pixel y | 5 | 4 | 4 | 3 | 3 | 2 |
+
+The pixels are $(1,5)$, $(2,4)$, $(3,4)$, $(4,3)$, $(5,3)$, $(6,2)$, ending exactly on $(6, 2)$.
+
+## Seeing the falling line
+<!-- bite: 7a0c295e-e7b0-4c3a-a378-06cd6e1e31a7 -->
+
+Same method, same table, only the $y$ values count down. If you had dropped the minus sign, the line would climb to $(6, 8)$ instead.
+
+![DDA from (1,5) to (6,2): steps 5, x increment 1, y increment minus 0.6. The exact y values 5, 4.4, 3.8, 3.2, 2.6, 2 round to 5, 4, 4, 3, 3, 2.](images/dda-1-5-to-6-2.svg)
+
+## DDA: a fifth example, right to left (8, 6) to (2, 2)
+<!-- bite: 08855629-9db0-4b9a-8a5b-dbcd97b8f1c0 -->
+
+Exam questions sometimes give the end points "backwards", with the first point on the right. DDA doesn't mind: it just walks the other way.
+
+1. $\Delta x = 2 - 8 = -6$ and $\Delta y = 2 - 6 = -4$. Sizes 6 and 4, so gentle.
+2. $\text{steps} = \max(6, 4) = 6$.
+3. $x_{inc} = -6/6 = -1$ and $y_{inc} = -4/6 \approx -0.67$. Both go down.
+4. The table, starting at $(8, 6)$:
+
+| i | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| x | 8 | 7 | 6 | 5 | 4 | 3 | 2 |
+| exact y | 6 | 5.33 | 4.67 | 4 | 3.33 | 2.67 | 2 |
+| pixel y | 6 | 5 | 5 | 4 | 3 | 3 | 2 |
+
+The pixels are $(8,6)$, $(7,5)$, $(6,5)$, $(5,4)$, $(4,3)$, $(3,3)$, $(2,2)$.
+
+## Seeing the right-to-left line
+<!-- bite: f841a5f5-78f1-417c-911c-bc5ae0653463 -->
+
+The steps now run from the top right down to the bottom left. Read the table from the top and follow the red dots from the "start" pixel.
+
+![DDA from (8,6) to (2,2): steps 6, x increment minus 1, y increment minus 0.67. The exact y values 6, 5.33, 4.67, 4, 3.33, 2.67, 2 round to 6, 5, 5, 4, 3, 3, 2.](images/dda-8-6-to-2-2.svg)
+
 ## DDA program
 <!-- bite: 7dffcb64-8de3-4304-a02d-83bea9cac532 -->
 
@@ -257,6 +332,7 @@ DDA works. So why does every textbook move on to Bresenham? Because DDA has two 
 2. **Mixing up which increment is 1.** For a gentle slope $x_{inc} = 1$ and $y_{inc} = m$; for a steep slope $y_{inc} = 1$ and $x_{inc} = 1/m$.
 3. **Using Python's `round`.** It rounds 2.5 down to 2. Use `math.floor(v + 0.5)`.
 4. **Forgetting the first pixel.** Plot $(x_1, y_1)$ before the loop, so the line has steps $+ 1$ pixels.
+5. **Dropping the minus sign.** For a falling or right-to-left line, $\Delta x$ or $\Delta y$ is negative, and so is its increment. Use the sizes only to pick `steps`.
 
 ## Check your understanding
 <!-- bite: 00963a29-6cc9-437d-a264-98c84aeb51aa -->
@@ -315,6 +391,51 @@ Try each one before you open the answer.
    (0,0) (1,1) (2,1) (3,2) (4,3) (5,3) (6,4). $\text{steps} = 6$, $x_{\text{inc}} = 1$, $y_{\text{inc}} = 4/6 \approx 0.67$, so the exact y values are 0, 0.67, 1.33, 2, 2.67, 3.33, 4, which round to 0, 1, 1, 2, 3, 3, 4.
 
    </details>
+
+6. <!-- q: exact id="a5631998" answer="12" -->
+   DDA draws the line from (3, 2) to (7, 13). How many pixels does it light, counting the first one?
+
+   <details><summary>Answer</summary>
+
+   12. $\Delta x = 4$ and $\Delta y = 11$, so $\text{steps} = \max(4, 11) = 11$, and the line has $\text{steps} + 1 = 12$ pixels, one per row from 2 to 13.
+
+   </details>
+
+7. <!-- q: gap id="c698d504" answers="7;0.428571|3/7|0.43;1" sigfigs="2" -->
+   Fill in the gaps. DDA from (1, 2) to (4, 9): steps $=$ ___, $x_{inc} =$ ___ and $y_{inc} =$ ___.
+
+   <details><summary>Answer</summary>
+
+   7, $3/7 \approx 0.43$ and 1. $\Delta x = 3$ and $\Delta y = 7$, so the line is steep and $y$ gets the step of 1. The pixels are (1,2) (1,3) (2,4) (2,5) (3,6) (3,7) (4,8) (4,9).
+
+   </details>
+
+8. <!-- q: grid id="c83d3641" cols="5" rows="8" answer="0,0 1,1 1,2 2,3 2,4 3,5 3,6" given="0,0" line="0,0 3,6" axes="true" -->
+   Light every pixel DDA chooses for the steep line from (0, 0) to (3, 6). Round halves up. The start pixel is given.
+
+   <details><summary>Answer</summary>
+
+   (0,0) (1,1) (1,2) (2,3) (2,4) (3,5) (3,6). $\text{steps} = 6$, $x_{inc} = 3/6 = 0.5$, $y_{inc} = 1$. The exact x values are 0, 0.5, 1, 1.5, 2, 2.5, 3, which round (halves up) to 0, 1, 1, 2, 2, 3, 3.
+
+   </details>
+
+9. <!-- q: gap id="6935b4ae" answers="-1;-0.666667|-2/3|-0.67" sigfigs="2" -->
+   Fill in the gaps. DDA draws from (9, 7) to (3, 3), right to left. $x_{inc} =$ ___ and $y_{inc} =$ ___.
+
+   <details><summary>Answer</summary>
+
+   $-1$ and $-4/6 \approx -0.67$. $\Delta x = -6$, $\Delta y = -4$, $\text{steps} = 6$. The y values go 7, 6.33, 5.67, 5, 4.33, 3.67, 3, so the pixels are (9,7) (8,6) (7,6) (6,5) (5,4) (4,4) (3,3).
+
+   </details>
+
+10. <!-- q: exact id="c1c853f6" answer="1" -->
+    DDA draws (0, 0) to (6, 3). At $x = 1$ the exact $y$ is 0.5. Rounding halves up, as `math.floor(y + 0.5)` does, which row does DDA light at $x = 1$?
+
+    <details><summary>Answer</summary>
+
+    Row 1, because $\lfloor 0.5 + 0.5 \rfloor = 1$. Python's `round(0.5)` gives 0, which is why the lesson uses `math.floor(y + 0.5)`. The full line is (0,0) (1,1) (2,1) (3,2) (4,2) (5,3) (6,3).
+
+    </details>
 
 ## Practice: independent tasks
 <!-- bite: bfe44dd7-8e60-4ed7-bfa1-dc15dc369db7 -->
