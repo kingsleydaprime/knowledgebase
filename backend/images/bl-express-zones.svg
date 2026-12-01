@@ -1,0 +1,52 @@
+<svg role="img" width="656pt" height="255pt"
+ viewBox="0.00 0.00 656.00 255.00" xmlns="http://www.w3.org/2000/svg">
+<title>The ESLint zones: which imports pass and which fail</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 237)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-237 637.7,-237 637.7,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M158.85,-97C158.85,-97 24,-97 24,-97 18,-97 12,-91 12,-85 12,-85 12,-73 12,-73 12,-67 18,-61 24,-61 24,-61 158.85,-61 158.85,-61 164.85,-61 170.85,-67 170.85,-73 170.85,-73 170.85,-85 170.85,-85 170.85,-91 164.85,-97 158.85,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="91.42" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">features/orders/good.ts</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M576.2,-67C576.2,-67 445.1,-67 445.1,-67 439.1,-67 433.1,-61 433.1,-55 433.1,-55 433.1,-43 433.1,-43 433.1,-37 439.1,-31 445.1,-31 445.1,-31 576.2,-31 576.2,-31 582.2,-31 588.2,-37 588.2,-43 588.2,-43 588.2,-55 588.2,-55 588.2,-61 582.2,-67 576.2,-67"/>
+<text xml:space="preserve" text-anchor="middle" x="510.65" y="-43.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">features/users/index.ts</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#059669" d="M171.39,-73.32C243.32,-68.15 349.33,-60.53 423.44,-55.2"/>
+<polygon fill="#059669" stroke="#059669" points="423.48,-58 431.26,-54.64 423.08,-52.42 423.48,-58"/>
+<text xml:space="preserve" text-anchor="middle" x="292.23" y="-71.75" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#059669">passes</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M155.1,-219C155.1,-219 27.75,-219 27.75,-219 21.75,-219 15.75,-213 15.75,-207 15.75,-207 15.75,-195 15.75,-195 15.75,-189 21.75,-183 27.75,-183 27.75,-183 155.1,-183 155.1,-183 161.1,-183 167.1,-189 167.1,-195 167.1,-195 167.1,-207 167.1,-207 167.1,-213 161.1,-219 155.1,-219"/>
+<text xml:space="preserve" text-anchor="middle" x="91.42" y="-195.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">features/orders/bad.ts</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M607.7,-188C607.7,-188 413.6,-188 413.6,-188 407.6,-188 401.6,-182 401.6,-176 401.6,-176 401.6,-164 401.6,-164 401.6,-158 407.6,-152 413.6,-152 413.6,-152 607.7,-152 607.7,-152 613.7,-152 619.7,-158 619.7,-164 619.7,-164 619.7,-176 619.7,-176 619.7,-182 613.7,-188 607.7,-188"/>
+<text xml:space="preserve" text-anchor="middle" x="510.65" y="-164.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">features/users/users.repository.ts</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#dc2626" d="M167.5,-195.42C229.93,-190.78 319.9,-184.1 391.91,-178.75"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="391.77,-181.57 399.54,-178.18 391.35,-175.98 391.77,-181.57"/>
+<text xml:space="preserve" text-anchor="middle" x="292.23" y="-193.49" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">fails: ../users/users.repository</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M170.85,-158C170.85,-158 12,-158 12,-158 6,-158 0,-152 0,-146 0,-146 0,-134 0,-134 0,-128 6,-122 12,-122 12,-122 170.85,-122 170.85,-122 176.85,-122 182.85,-128 182.85,-134 182.85,-134 182.85,-146 182.85,-146 182.85,-152 176.85,-158 170.85,-158"/>
+<text xml:space="preserve" text-anchor="middle" x="91.42" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">features/orders/bad&#45;alias.ts</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#dc2626" d="M183.26,-145.19C241.19,-148.65 317.84,-153.51 385.6,-158.75 387.66,-158.91 389.74,-159.07 391.83,-159.24"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="391.37,-162.01 399.57,-159.86 391.82,-156.43 391.37,-162.01"/>
+<text xml:space="preserve" text-anchor="middle" x="292.23" y="-159.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">fails: @/features/users/users.repository</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M153.6,-36C153.6,-36 29.25,-36 29.25,-36 23.25,-36 17.25,-30 17.25,-24 17.25,-24 17.25,-12 17.25,-12 17.25,-6 23.25,0 29.25,0 29.25,0 153.6,0 153.6,0 159.6,0 165.6,-6 165.6,-12 165.6,-12 165.6,-24 165.6,-24 165.6,-30 159.6,-36 153.6,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="91.42" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">shared/bad&#45;shared.ts</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#dc2626" d="M166.07,-18.99C225.45,-20.31 311.05,-23.37 385.6,-30.5 397.9,-31.68 410.84,-33.24 423.53,-34.96"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="422.9,-37.7 431.21,-36.03 423.68,-32.15 422.9,-37.7"/>
+<text xml:space="preserve" text-anchor="middle" x="292.23" y="-42.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">fails: shared/ must not</text>
+<text xml:space="preserve" text-anchor="middle" x="292.23" y="-31.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">depend on a feature</text>
+</g>
+</g>
+</svg>

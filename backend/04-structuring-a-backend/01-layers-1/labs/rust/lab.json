@@ -1,0 +1,18 @@
+{
+  "lesson": "backend/04-structuring-a-backend/01-layers-1/in-other-languages.md",
+  "run": [
+    [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    [
+      "cargo",
+      "test",
+      "--quiet"
+    ]
+  ],
+  "embedded": [
+    "src/lib.rs"
+  ]
+}

@@ -319,8 +319,8 @@ By Sunday: what must be true before the week closes
 **Topics**
 - **2.1** Modularity — what a module is, and what makes a bad one → [[concepts/01-best-practices/01-clean-code/index|clean code]]
 - **2.2** Coupling and cohesion → [[concepts/01-best-practices/06-coupling-and-cohesion/index|coupling and cohesion]]
-- **2.3** Abstraction and interfaces → [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index|hexagonal & clean architecture]]
-- **2.4** Separation of concerns → [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|by layer vs by feature]]
+- **2.3** Abstraction and interfaces → [[backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/index|hexagonal & clean architecture]]
+- **2.4** Separation of concerns → [[backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index|by layer vs by feature]]
 - **2.5** DRY, KISS, YAGNI — **and where each one is wrong** → [[concepts/01-best-practices/01-clean-code/index|clean code]]
 - **2.6** SOLID, one letter at a time — **and when it's over-engineering** → [[concepts/01-best-practices/07-solid-principles/index|SOLID principles]]
 - **2.7** Composition over inheritance → [[concepts/02-design-patterns/02-structural-patterns/index|structural patterns]]
@@ -339,7 +339,7 @@ By Sunday: what must be true before the week closes
 - **3.1** Creational — factory, builder, **and why singleton is usually a mistake** → [[concepts/02-design-patterns/01-creational-patterns/index|creational]]
 - **3.2** Structural — adapter, decorator, facade, proxy → [[concepts/02-design-patterns/02-structural-patterns/index|structural]]
 - **3.3** Behavioural — strategy, observer, command, state → [[concepts/02-design-patterns/03-behavioral-patterns/index|behavioural]]
-- **3.4** Dependency injection and wiring → [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|DI & wiring]]
+- **3.4** Dependency injection and wiring → [[backend/04-structuring-a-backend/07-dependency-injection-1/index|DI & wiring]]
 
 **DSA:** D3 → [[dsa/04-patterns/03-sliding-window|Sliding window]]
 
@@ -352,10 +352,10 @@ By Sunday: what must be true before the week closes
 **Read:** [[backend/04-structuring-a-backend/index|structuring a backend]], all five chapters
 
 **Topics**
-- **4.1** Layers: controllers, services, repositories → [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|layers]]
-- **4.2** Organising by layer vs by feature → [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|by layer vs feature]]
-- **4.3** Hexagonal and clean architecture → [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index|hexagonal]]
-- **4.4** Modular monolith → services, and when to split → [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index|modular monolith]]
+- **4.1** Layers: controllers, services, repositories → [[backend/04-structuring-a-backend/01-layers-1/index|layers]]
+- **4.2** Organising by layer vs by feature → [[backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index|by layer vs feature]]
+- **4.3** Hexagonal and clean architecture → [[backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/index|hexagonal]]
+- **4.4** Modular monolith → services, and when to split → [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/index|modular monolith]]
 
 **DSA:** D4 → [[dsa/04-patterns/04-fast-slow-pointers|Fast & slow pointers]]
 

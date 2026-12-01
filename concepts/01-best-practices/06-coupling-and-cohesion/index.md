@@ -93,7 +93,7 @@ function greeting(name) { return `Hello, ${name}`; }        // depends on one st
 Two modern additions worth naming:
 
 - **Temporal coupling** — calls that must happen in a certain order (`init()` before `start()`) with nothing in the code enforcing it. Fix by making the wrong order impossible: `start()` takes what `init()` returns.
-- **Deployment coupling** — two services that must be released together. That's a distributed monolith → [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index|modular monolith to services]].
+- **Deployment coupling** — two services that must be released together. That's a distributed monolith → [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/index|modular monolith to services]].
 
 ## 3. The kinds of cohesion, worst first
 <!-- bite: 5cdcd7fd-0b1c-4092-ae07-951fd6be26f1 -->
@@ -113,7 +113,7 @@ Two modern additions worth naming:
 
 They are two views of the same question: **when something changes, how much else has to change with it?** High cohesion puts the things that change together in one place. Low coupling stops that change spreading beyond it. A module can't have high cohesion and still need half the codebase to change with it — if it does, the boundary is in the wrong place.
 
-This is the idea underneath most of week 2: "one reason to change" in [[concepts/01-best-practices/07-solid-principles/index|SOLID]], the layers in [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|controllers, services, repositories]], and feature folders in [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|layer vs feature]].
+This is the idea underneath most of week 2: "one reason to change" in [[concepts/01-best-practices/07-solid-principles/index|SOLID]], the layers in [[backend/04-structuring-a-backend/01-layers-1/index|controllers, services, repositories]], and feature folders in [[backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index|layer vs feature]].
 
 ## 5. Measuring coupling — fan-in, fan-out, instability
 <!-- bite: 51c5a175-e8ba-4ca1-9640-42472cacc604 -->
@@ -297,7 +297,7 @@ test("the orders <-> payments cycle is found; packages and aliases are handled",
 
 **Pointing it at your own code.** Give it the folder *whose children are your modules*. For a feature-folder React app that's `src/features`, not `src`, otherwise every feature counts as one module called `features`.
 
-**What it can't see.** Dependencies that aren't imports — a shared database table, an event name two modules agree on, an HTTP call between services. Those are real coupling, invisible to any import graph. That's why "no shared tables" is a separate rule in [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index|the modular monolith]].
+**What it can't see.** Dependencies that aren't imports — a shared database table, an event name two modules agree on, an HTTP call between services. Those are real coupling, invisible to any import graph. That's why "no shared tables" is a separate rule in [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/index|the modular monolith]].
 
 ## Common pitfalls
 <!-- bite: 2a1a4e83-9517-4270-884d-19a36aebdf9b -->
@@ -354,7 +354,7 @@ You can name the kinds of coupling and cohesion in real code, compute fan-in, fa
 - [[concepts/01-best-practices/06-coupling-and-cohesion/in-other-languages|Coupling and Cohesion in Other Languages]] — which dependency cycles each language's toolchain refuses
 - [[concepts/01-best-practices/01-clean-code/index|Clean code]] — modules, and the one-sentence test
 - [[concepts/01-best-practices/07-solid-principles/index|SOLID]] — the same ideas as five principles
-- [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|Layer vs feature]] — enforcing which imports are allowed
+- [[backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index|Layer vs feature]] — enforcing which imports are allowed
 
 ## About this lesson
 <!-- bite: 23b0749a-f777-444f-8d6d-1464764fcf1e -->

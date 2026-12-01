@@ -1,0 +1,23 @@
+{
+  "lesson": "backend/04-structuring-a-backend/04-organising-by-layer-vs-by-feature-2/index.md",
+  "setup": [
+    [
+      "npm",
+      "ci",
+      "--silent"
+    ]
+  ],
+  "run": [
+    [
+      "node",
+      "--test"
+    ]
+  ],
+  "embedded": [
+    "express/eslint.config.js",
+    "react/eslint.config.js",
+    "react/src/features/cart/index.ts",
+    "react/src/features/products/components/ProductList.tsx",
+    "react/src/app/routes/ProductsRoute.tsx"
+  ]
+}

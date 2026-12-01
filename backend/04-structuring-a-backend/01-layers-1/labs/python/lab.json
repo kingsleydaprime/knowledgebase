@@ -1,0 +1,14 @@
+{
+  "lesson": "backend/04-structuring-a-backend/01-layers-1/in-other-languages.md",
+  "run": [
+    [
+      "python3",
+      "-m",
+      "unittest"
+    ]
+  ],
+  "embedded": [
+    "orders.py",
+    "test_orders.py"
+  ]
+}

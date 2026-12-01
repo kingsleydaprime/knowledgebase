@@ -14,23 +14,23 @@
 
 | Course | Week | Lane | Status | Missing | Lesson |
 |---|---|---|---|---|---|
-| SWE 101 | 1 | core | ✅ meets | — | [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index\|index]] |
-| SWE 101 | 1 | core | ✅ meets | — | [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index\|index]] |
-| SWE 101 | 1 | optional | ✅ meets | — | [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/in-compiled-languages\|in-compiled-languages]] |
+| SWE 101 | 1 | core | ✅ meets | — | [[backend/04-structuring-a-backend/01-layers-1/index\|index]] |
+| SWE 101 | 1 | core | ✅ meets | — | [[backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index\|index]] |
+| SWE 101 | 1 | optional | ✅ meets | — | [[backend/04-structuring-a-backend/06-organising-by-layer-vs-by-feature-4/in-compiled-languages\|in-compiled-languages]] |
 | SWE 101 | 1 | optional | ✅ meets | — | [[software-engineering/01-what-software-engineering-is\|01-what-software-engineering-is]] |
 | SWE 101 | 1 | optional | ✅ meets | — | [[software-engineering/02-the-software-development-lifecycle\|02-the-software-development-lifecycle]] |
-| SWE 101 | 2 | core | ✅ meets | — | [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index\|index]] |
+| SWE 101 | 2 | core | ✅ meets | — | [[backend/04-structuring-a-backend/07-dependency-injection-1/index\|index]] |
 | SWE 101 | 2 | core | ✅ meets | — | [[concepts/01-best-practices/03-testing-fundamentals/index\|index]] |
 | SWE 101 | 2 | optional | 🟡 partial | start, terms, checks, practice | [[backend/15-testing-and-hardening/02-testing-a-backend/index\|02-testing-a-backend]] |
-| SWE 101 | 2 | optional | ✅ meets | — | [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/in-other-languages\|in-other-languages]] |
+| SWE 101 | 2 | optional | ✅ meets | — | [[backend/04-structuring-a-backend/07-dependency-injection-1/in-other-languages\|in-other-languages]] |
 | SWE 101 | 3 | core | ✅ meets | — | [[concepts/01-best-practices/06-coupling-and-cohesion/index\|index]] |
 | SWE 101 | 3 | core | ✅ meets | — | [[concepts/01-best-practices/07-solid-principles/index\|index]] |
 | SWE 101 | 3 | optional | ✅ meets | — | [[concepts/01-best-practices/01-clean-code/index\|index]] |
 | SWE 101 | 4 | core | ✅ meets | — | [[concepts/02-design-patterns/03-behavioral-patterns/index\|index]] |
 | SWE 101 | 4 | core | ✅ meets | — | [[concepts/02-design-patterns/02-structural-patterns/index\|index]] |
 | SWE 101 | 4 | optional | ✅ meets | — | [[concepts/02-design-patterns/01-creational-patterns/index\|index]] |
-| SWE 101 | 5 | core | ✅ meets | — | [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index\|index]] |
-| SWE 101 | 5 | core | ✅ meets | — | [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index\|index]] |
+| SWE 101 | 5 | core | ✅ meets | — | [[backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/index\|index]] |
+| SWE 101 | 5 | core | ✅ meets | — | [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/index\|index]] |
 | SWE 101 | 5 | optional | ✅ meets | — | [[architecture/03-architectural-patterns/05-transactional-outbox/index\|index]] |
 | SWE 101 | 6 | core | ✅ meets | — | [[backend/15-testing-and-hardening/01-backend-best-practices/index\|index]] |
 | SWE 101 | 6 | core | ✅ meets | — | [[devops/07-observability/01-observability-fundamentals/index\|index]] |

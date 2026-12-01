@@ -1,0 +1,15 @@
+{
+  "lesson": "backend/04-structuring-a-backend/06-organising-by-layer-vs-by-feature-4/in-compiled-languages.md",
+  "run": [
+    [
+      "sh",
+      "check.sh"
+    ]
+  ],
+  "embedded": [
+    "CMakeLists.txt",
+    "orders/include/orders/orders.hpp",
+    "orders/src/orders.cpp",
+    "check.sh"
+  ]
+}

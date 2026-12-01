@@ -11,8 +11,8 @@ Each lab lives beside its lesson — <lesson folder>/labs/<language>/ — with a
 
 Usage, from the vault root:
     python3 labs/run.py                                    run every lab in the vault
-    python3 labs/run.py dependency-injection-and-wiring    run every language of one lesson
-    python3 labs/run.py solid-principles/rust layers-controllers-services-repositories/go   single labs
+    python3 labs/run.py dependency-injection-1    run every language of one lesson
+    python3 labs/run.py solid-principles/rust layers-1/go   single labs
     python3 labs/run.py --drift-only    only check lessons against lab files (fast, offline)
     python3 labs/run.py --sync LESSON/LANG   after editing a lab file, copy it into the lesson's code block
                                         (the block whose first two lines match the file's)

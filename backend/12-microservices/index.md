@@ -6,7 +6,7 @@
 
 Each lesson grows `services/`, beside `scale/` from section 11. Mama Put is split into a menu service, an orders service and a payments service, each with its own PostgreSQL database in one throwaway cluster, so every lost event, half-finished order and stuck lock in a lesson is measured. The lessons are written first and run later: each says so at the end until its lab has been run.
 
-Before you start, read [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index|Modular Monolith to Services]]: it draws the lines inside one codebase, and this section moves them onto the network.
+Before you start, read [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/index|Modular Monolith to Services]]: it draws the lines inside one codebase, and this section moves them onto the network.
 
 ### Service boundaries
 

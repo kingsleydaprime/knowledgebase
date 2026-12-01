@@ -1,0 +1,38 @@
+<svg role="img" width="693pt" height="118pt"
+ viewBox="0.00 0.00 693.00 118.00" xmlns="http://www.w3.org/2000/svg">
+<title>The slot pattern: products never imports cart; the route connects them</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 100.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-100.08 674.8,-100.08 674.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M185.85,-37.08C185.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 185.85,0 185.85,0 191.85,0 197.85,-6 197.85,-12 197.85,-12 197.85,-25.08 197.85,-25.08 197.85,-31.08 191.85,-37.08 185.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="98.92" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">app/routes/ProductsRoute.tsx</text>
+<text xml:space="preserve" text-anchor="middle" x="98.92" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">knows both features</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M444.95,-82.08C444.95,-82.08 278.6,-82.08 278.6,-82.08 272.6,-82.08 266.6,-76.08 266.6,-70.08 266.6,-70.08 266.6,-57 266.6,-57 266.6,-51 272.6,-45 278.6,-45 278.6,-45 444.95,-45 444.95,-45 450.95,-45 456.95,-51 456.95,-57 456.95,-57 456.95,-70.08 456.95,-70.08 456.95,-76.08 450.95,-82.08 444.95,-82.08"/>
+<text xml:space="preserve" text-anchor="middle" x="361.77" y="-64.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">features/products</text>
+<text xml:space="preserve" text-anchor="middle" x="361.77" y="-51.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ProductList({ renderAction })</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M198.17,-35.49C217.37,-38.8 237.56,-42.28 256.94,-45.63"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="256.22,-48.34 264.58,-46.95 257.17,-42.83 256.22,-48.34"/>
+<text xml:space="preserve" text-anchor="middle" x="232.22" y="-44.53" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">renders</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M644.8,-37.08C644.8,-37.08 545.95,-37.08 545.95,-37.08 539.95,-37.08 533.95,-31.08 533.95,-25.08 533.95,-25.08 533.95,-12 533.95,-12 533.95,-6 539.95,0 545.95,0 545.95,0 644.8,0 644.8,0 650.8,0 656.8,-6 656.8,-12 656.8,-12 656.8,-25.08 656.8,-25.08 656.8,-31.08 650.8,-37.08 644.8,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="595.38" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">features/cart</text>
+<text xml:space="preserve" text-anchor="middle" x="595.38" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">AddToCartButton</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M198.16,-12.7C220.64,-11.59 244.44,-10.6 266.6,-10.04 351.17,-7.88 372.39,-7.43 456.95,-10.04 478.8,-10.72 502.58,-11.99 524.12,-13.36"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="523.85,-16.14 532.02,-13.87 524.21,-10.56 523.85,-16.14"/>
+<text xml:space="preserve" text-anchor="middle" x="361.77" y="-22.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">passes it in</text>
+<text xml:space="preserve" text-anchor="middle" x="361.77" y="-10.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">as renderAction</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#dc2626" stroke-dasharray="5,2" d="M457.31,-45.17C479.75,-40.81 503.3,-36.24 524.42,-32.13"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="524.83,-34.91 532.14,-30.63 523.76,-29.41 524.83,-34.91"/>
+<text xml:space="preserve" text-anchor="middle" x="495.45" y="-41.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">no import</text>
+</g>
+</g>
+</svg>

@@ -2118,4 +2118,4 @@ You can name your language's SDK and standard port, explain who handles split ch
 ## Related
 - [[ai-engineering/04-calling-models/index|Calling models]] — the main lesson
 - [[ai-engineering/02-how-llms-work/in-other-languages|How LLMs work in other languages]] — tokenizers and local inference by language
-- [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/in-other-languages|Hexagonal architecture in other languages]] — ports and adapters in general
+- [[backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/in-other-languages|Hexagonal architecture in other languages]] — ports and adapters in general

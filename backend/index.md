@@ -73,11 +73,20 @@ How a request physically travels, built by hand in a small `wire/` folder. See t
 
 ### 04. Structuring a Backend (the heart of the course)
 
-- [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers: Controllers, Services, Repositories]]: splitting code into three jobs: receiving requests, applying business rules, and talking to the database.
-- [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|By Layer vs by Feature]]: two ways of arranging folders, and which keeps changes easier.
-- [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|Dependency Injection and Wiring]]: handing each piece of code the tools it needs instead of letting it create them, which makes testing much easier.
-- [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index|Hexagonal and Clean Architecture]]: keeping your business rules separate from databases and frameworks, and what that costs.
-- [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index|Modular Monolith to Services]]: when, and whether, to split one app into several.
+The shape of a backend's code, from one request's layers to one program or many. See the [[backend/04-structuring-a-backend/index|section index]].
+
+- [[backend/04-structuring-a-backend/01-layers-1/index|01 — Layers 1: Controllers, Services and Repositories]]: Three jobs, what each may know, and a service that speaks the business's words, not HTTP's.
+- [[backend/04-structuring-a-backend/02-layers-2/index|02 — Layers 2: The Controller, a Second Way In, and Where Layers Go Wrong]]: One error, two answers, and the anaemic service, the swappable-database myth and the leaky ORM.
+- [[backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index|03 — Organising by Layer vs by Feature 1: One Change, Counted]]: Five folders against one, the composition root, and keeping `shared/` honest.
+- [[backend/04-structuring-a-backend/04-organising-by-layer-vs-by-feature-2/index|04 — Organising by Layer vs by Feature 2: Express and React]]: Feature folders, the slot pattern, and ESLint as the guard.
+- [[backend/04-structuring-a-backend/05-organising-by-layer-vs-by-feature-3/index|05 — Organising by Layer vs by Feature 3: NestJS and Django]]: Frameworks that come with feature folders, and the gap each leaves.
+- [[backend/04-structuring-a-backend/06-organising-by-layer-vs-by-feature-4/index|06 — Organising by Layer vs by Feature 4: Flask, the Compiled Languages, and Eleven Stacks]]: Blueprints, the compiler as guard, and the common mistakes.
+- [[backend/04-structuring-a-backend/07-dependency-injection-1/index|07 — Dependency Injection 1: Be Handed Your Tools]]: Constructor injection, one composition root, and tests with fakes.
+- [[backend/04-structuring-a-backend/08-dependency-injection-2/index|08 — Dependency Injection 2: The Scope Bug and Other Ways It Goes Wrong]]: Per-request data on a shared object, two fixes, and cycles.
+- [[backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/index|09 — Hexagonal and Clean Architecture 1: Turning the Arrow Round]]: Ports owned by the domain, and business rules as pure functions.
+- [[backend/04-structuring-a-backend/10-hexagonal-and-clean-architecture-2/index|10 — Hexagonal and Clean Architecture 2: A Checkout With Ports, and What It Costs]]: Ports and adapters built, the dependency rule checked, and when it isn't worth it.
+- [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/index|11 — Modular Monolith to Services 1: Find the Walls First]]: What microservices cost, the modular monolith's rules, and the strangler fig.
+- [[backend/04-structuring-a-backend/12-modular-monolith-to-services-2/index|12 — Modular Monolith to Services 2: What the Network Changes]]: Slow calls multiplying, and a broker that delivers every event twice.
 
 ### 05. Database Internals
 
@@ -243,7 +252,7 @@ Every framework is its own subject, and each one teaches this whole course its o
 ## Key ideas to remember
 
 1. **Never trust the client.** Anything from the user's device can be faked, so check everything that matters on the server. → [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]]
-2. **Keep receiving requests, business rules and database code apart.** When they're mixed, every change touches everything. → [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers]]
+2. **Keep receiving requests, business rules and database code apart.** When they're mixed, every change touches everything. → [[backend/04-structuring-a-backend/01-layers-1/index|Layers]]
 3. **Frameworks differ mainly in how they handle many users at once.** Understand the three models and every framework becomes easier. → [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|Runtime and Concurrency Models]]
 4. **Assume every request might arrive twice,** and make sure that's harmless. → [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and Retries]]
 

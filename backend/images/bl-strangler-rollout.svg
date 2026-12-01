@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img">
+<title>Customers sent to the new payments service at each setting</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="190.0" y="48.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">setting 0%</text>
+<rect x="200.0" y="34.0" width="3.0" height="24.0" fill="#6b7280" stroke="#1f2933" stroke-width="0.5" fill-opacity="0.85"/>
+<text x="206.0" y="51.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0 of 1,000</text>
+<text x="190.0" y="92.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">setting 10%</text>
+<rect x="200.0" y="78.0" width="41.6" height="24.0" fill="#059669" stroke="#1f2933" stroke-width="0.5" fill-opacity="0.85"/>
+<text x="247.6" y="95.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">99 of 1,000</text>
+<text x="190.0" y="136.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">setting 25%</text>
+<rect x="200.0" y="122.0" width="108.4" height="24.0" fill="#059669" stroke="#1f2933" stroke-width="0.5" fill-opacity="0.85"/>
+<text x="314.4" y="139.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">258 of 1,000</text>
+<text x="190.0" y="180.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">setting 50%</text>
+<rect x="200.0" y="166.0" width="213.4" height="24.0" fill="#059669" stroke="#1f2933" stroke-width="0.5" fill-opacity="0.85"/>
+<text x="419.4" y="183.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">508 of 1,000</text>
+<text x="190.0" y="224.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">setting 100%</text>
+<rect x="200.0" y="210.0" width="420.0" height="24.0" fill="#059669" stroke="#1f2933" stroke-width="0.5" fill-opacity="0.85"/>
+<text x="626.0" y="227.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1000 of 1,000</text>
+<text x="360.0" y="300.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">each customer has a fixed bucket 0–99, so raising the setting only ever adds customers</text>
+</svg>

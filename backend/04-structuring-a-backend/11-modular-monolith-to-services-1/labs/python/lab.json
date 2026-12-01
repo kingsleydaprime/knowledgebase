@@ -1,0 +1,13 @@
+{
+  "lesson": "backend/04-structuring-a-backend/11-modular-monolith-to-services-1/in-other-languages.md",
+  "run": [
+    [
+      "python3",
+      "-m",
+      "unittest"
+    ]
+  ],
+  "embedded": [
+    "shop.py"
+  ]
+}

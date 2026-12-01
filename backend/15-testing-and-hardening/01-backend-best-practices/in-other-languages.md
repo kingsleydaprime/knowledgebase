@@ -1,6 +1,6 @@
 # Backend Best Practices in Other Languages
 
-> **[Intermediate]** · A companion to [[backend/15-testing-and-hardening/01-backend-best-practices/index|backend best practices]], which builds an error contract, validation, redacted logs, a token bucket and idempotency keys in Node. Error mapping is covered in [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/in-other-languages|layers in other languages]] and idempotent consumers in [[backend/04-structuring-a-backend/05-modular-monolith-to-services/in-other-languages|the modular monolith companion]]. This one covers what's left: **each ecosystem's tools**, and two pieces worth seeing in code — **rate limiting** and **structured, redacted logging**.
+> **[Intermediate]** · A companion to [[backend/15-testing-and-hardening/01-backend-best-practices/index|backend best practices]], which builds an error contract, validation, redacted logs, a token bucket and idempotency keys in Node. Error mapping is covered in [[backend/04-structuring-a-backend/01-layers-1/in-other-languages|layers in other languages]] and idempotent consumers in [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/in-other-languages|the modular monolith companion]]. This one covers what's left: **each ecosystem's tools**, and two pieces worth seeing in code — **rate limiting** and **structured, redacted logging**.
 
 ## Before you start
 
@@ -33,7 +33,7 @@ Every school needs a register, a lost-property box and a rule about how many peo
 | C# — ASP.NET Core | `IExceptionHandler` + `ProblemDetails` | DataAnnotations, FluentValidation | **`ILogger`** with scopes, Serilog | **`AddRateLimiter`** — built in |
 | C, C++ | return codes / exceptions at the handler | by hand | spdlog (C++) | by hand |
 
-**Request IDs follow the language's "context" mechanism:** a `ContextVar` in Python, a value in `context.Context` (read by an `slog` handler) in Go, the **MDC** (a per-thread map that Logback adds to every line) in Java, a `tracing` span in Rust, a logging **scope** in .NET, `AsyncLocalStorage` in Node. That's the same mechanism as the scope-bug fix in [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/in-other-languages|DI in other languages]].
+**Request IDs follow the language's "context" mechanism:** a `ContextVar` in Python, a value in `context.Context` (read by an `slog` handler) in Go, the **MDC** (a per-thread map that Logback adds to every line) in Java, a `tracing` span in Rust, a logging **scope** in .NET, `AsyncLocalStorage` in Node. That's the same mechanism as the scope-bug fix in [[backend/04-structuring-a-backend/07-dependency-injection-1/in-other-languages|DI in other languages]].
 
 ## 2. Rate limiting: the clock decides how testable it is
 
@@ -536,5 +536,5 @@ You know your ecosystem's tools for errors, validation, logging and rate limitin
 
 ## Related
 - [[backend/15-testing-and-hardening/01-backend-best-practices/index|Backend best practices]] — the main lesson
-- [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/in-other-languages|Layers in other languages]] — error mapping per language
-- [[backend/04-structuring-a-backend/05-modular-monolith-to-services/in-other-languages|The modular monolith in other languages]] — idempotent consumers per language
+- [[backend/04-structuring-a-backend/01-layers-1/in-other-languages|Layers in other languages]] — error mapping per language
+- [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/in-other-languages|The modular monolith in other languages]] — idempotent consumers per language

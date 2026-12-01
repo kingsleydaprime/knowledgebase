@@ -8,7 +8,7 @@ From the vault root:
 
 ```bash
 python3 labs/run.py                    # every lab
-python3 labs/run.py layers-controllers-services-repositories/typescript solid-principles/javascript   # just these
+python3 labs/run.py layers-1/typescript solid-principles/javascript   # just these
 python3 labs/run.py --drift-only       # only check lessons still match the lab files (fast, offline)
 ```
 
@@ -74,6 +74,13 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[backend/07-auth/07-oauth-1/index\|OAuth 1]] | `python3 labs/run.py oauth-1/typescript` | nothing |
 | [[backend/07-auth/08-oauth-2/index\|OAuth 2]] | `python3 labs/run.py oauth-2/typescript` | nothing |
 | [[backend/07-auth/09-oauth-3/index\|OAuth 3]] | `python3 labs/run.py oauth-3/typescript` | nothing |
+| [[backend/04-structuring-a-backend/01-layers-1/index\|Layers 1]] | `python3 labs/run.py layers-1/typescript` | nothing |
+| [[backend/04-structuring-a-backend/02-layers-2/index\|Layers 2]] | `python3 labs/run.py layers-2/typescript` | nothing |
+| [[backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index\|Organising by Layer vs by Feature 1]] | `python3 labs/run.py organising-by-layer-vs-by-feature-1/typescript` | nothing |
+| [[backend/04-structuring-a-backend/07-dependency-injection-1/index\|Dependency Injection 1]] | `python3 labs/run.py dependency-injection-1/typescript` | nothing; the last test expects a refused connection |
+| [[backend/04-structuring-a-backend/08-dependency-injection-2/index\|Dependency Injection 2]] | `python3 labs/run.py dependency-injection-2/typescript` | nothing |
+| [[backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/index\|Hexagonal and Clean Architecture 1]] | `python3 labs/run.py hexagonal-and-clean-architecture-1/typescript` | nothing |
+| [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/index\|Modular Monolith to Services 1]] | `python3 labs/run.py modular-monolith-to-services-1/typescript` | nothing |
 | [[backend/10-messaging-and-async/03-rabbitmq-1/index\|RabbitMQ 1]] | `python3 labs/run.py rabbitmq-1/typescript` | RabbitMQ 4 in podman (`rabbitmq:4-alpine`, pulled) |
 | [[backend/10-messaging-and-async/04-rabbitmq-2/index\|RabbitMQ 2]] | `python3 labs/run.py rabbitmq-2/typescript` | RabbitMQ 4 in podman (pulled); restarts the container |
 | [[backend/10-messaging-and-async/05-kafka-1/index\|Kafka 1]] | `python3 labs/run.py kafka-1/typescript` | Kafka in podman (`apache/kafka-native:4.1.1`, pulled) |
@@ -145,7 +152,7 @@ Some labs have a `live.ts` that calls a local model through Ollama. The runner n
 
 ## The labs
 
-Each lesson that has labs is a folder: `index.md` is the lesson, `in-other-languages.md` its companion, and `labs/<language>/` the code. The runner names a lab by the lesson folder (without its number) and the language — `python3 labs/run.py dependency-injection-and-wiring/go`.
+Each lesson that has labs is a folder: `index.md` is the lesson, `in-other-languages.md` its companion, and `labs/<language>/` the code. The runner names a lab by the lesson folder (without its number) and the language — `python3 labs/run.py dependency-injection-1/go`.
 
 | Runner name | Lesson | Labs |
 |---|---|---|
@@ -178,11 +185,15 @@ Each lesson that has labs is a folder: `index.md` is the lesson, `in-other-langu
 | `tls-and-transport-security` | [[networking/12-tls-and-transport-security/index\|TLS and transport security]] · [[networking/12-tls-and-transport-security/in-other-languages\|in other languages]] | typescript, python, go, java, rust, csharp (each needs `openssl` 3.4+ on `PATH`; the shared certificates come from the lesson's `labs/shared/make-certs.sh`) |
 | `local-and-open-models` | [[ai-engineering/16-local-and-open-models/index\|local and open models]] | python |
 | `transactional-outbox` | [[architecture/03-architectural-patterns/05-transactional-outbox/index\|transactional outbox]] · [[architecture/03-architectural-patterns/05-transactional-outbox/in-other-languages\|in other languages]] | javascript, python, go, java, rust, csharp (each on a real SQLite database) |
-| `layers-controllers-services-repositories` | [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index\|layers controllers services repositories]] · [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/in-other-languages\|in other languages]] | typescript, python, go, java, rust, c, cpp, csharp |
-| `organising-by-layer-vs-by-feature` | [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index\|organising by layer vs by feature]] · [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/in-compiled-languages\|in compiled languages]] | go, java, rust, c, cpp, csharp, eslint, flask, django-by-feature, django-by-layer |
-| `dependency-injection-and-wiring` | [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index\|dependency injection and wiring]] · [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/in-other-languages\|in other languages]] | typescript, python, go, java, rust, c, cpp, csharp |
-| `hexagonal-and-clean-architecture` | [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index\|hexagonal and clean architecture]] · [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/in-other-languages\|in other languages]] | typescript, python, go, java, rust, c, cpp, csharp |
-| `modular-monolith-to-services` | [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index\|modular monolith to services]] · [[backend/04-structuring-a-backend/05-modular-monolith-to-services/in-other-languages\|in other languages]] | typescript, python, go, java, rust, c, cpp, csharp |
+| `layers-1` | [[backend/04-structuring-a-backend/01-layers-1/in-other-languages\|layers in other languages]] | python, go, java, rust, c, cpp, csharp |
+| `organising-by-layer-vs-by-feature-2` | [[backend/04-structuring-a-backend/04-organising-by-layer-vs-by-feature-2/index\|organising by layer vs by feature 2]] | eslint |
+| `organising-by-layer-vs-by-feature-3` | [[backend/04-structuring-a-backend/05-organising-by-layer-vs-by-feature-3/index\|organising by layer vs by feature 3]] | django-by-feature, django-by-layer |
+| `organising-by-layer-vs-by-feature-4` | [[backend/04-structuring-a-backend/06-organising-by-layer-vs-by-feature-4/index\|organising by layer vs by feature 4]] · [[backend/04-structuring-a-backend/06-organising-by-layer-vs-by-feature-4/in-compiled-languages\|in compiled languages]] | flask, go, java, rust, c, cpp, csharp |
+| `dependency-injection-1` | [[backend/04-structuring-a-backend/07-dependency-injection-1/in-other-languages\|dependency injection in other languages]] | python, go, java, rust, c, cpp, csharp |
+| `hexagonal-and-clean-architecture-1` | [[backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/in-other-languages\|hexagonal architecture in other languages]] | python, go, java, rust, c, cpp, csharp |
+| `hexagonal-and-clean-architecture-2` | [[backend/04-structuring-a-backend/10-hexagonal-and-clean-architecture-2/index\|hexagonal and clean architecture 2]] | typescript |
+| `modular-monolith-to-services-1` | [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/in-other-languages\|the modular monolith in other languages]] | python, go, java, rust, c, cpp, csharp |
+| `modular-monolith-to-services-2` | [[backend/04-structuring-a-backend/12-modular-monolith-to-services-2/index\|modular monolith to services 2]] | typescript |
 | `backend-best-practices` | [[backend/15-testing-and-hardening/01-backend-best-practices/index\|backend best practices]] · [[backend/15-testing-and-hardening/01-backend-best-practices/in-other-languages\|in other languages]] | javascript, python, go, java, rust, c, cpp, csharp |
 | `creational-patterns` | [[concepts/02-design-patterns/01-creational-patterns/index\|creational patterns]] | typescript |
 | `structural-patterns` | [[concepts/02-design-patterns/02-structural-patterns/index\|structural patterns]] · [[concepts/02-design-patterns/02-structural-patterns/in-other-languages\|in other languages]] | typescript, python, go, java, rust, c, cpp, csharp |

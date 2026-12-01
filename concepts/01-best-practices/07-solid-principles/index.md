@@ -158,7 +158,7 @@ class OrderService {
 }
 ```
 
-The payoff isn't mainly testability (though it's the reason you can test `OrderService` without a database). It's that your business rules stop being welded to a vendor. This is the principle behind [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|dependency injection]] and the whole point of [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index|hexagonal architecture]] — the arrows point inward, toward the domain.
+The payoff isn't mainly testability (though it's the reason you can test `OrderService` without a database). It's that your business rules stop being welded to a vendor. This is the principle behind [[backend/04-structuring-a-backend/07-dependency-injection-1/index|dependency injection]] and the whole point of [[backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/index|hexagonal architecture]] — the arrows point inward, toward the domain.
 
 ## 7. Worked example — adding USSD without touching what works
 <!-- bite: 1a8e8fc8-56ea-4f1c-a8cc-f3d261caed93 -->

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 170" width="840" height="170" role="img">
+<title>Where per-request data may live</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="20.0" width="280.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="39.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">where the current user is kept</text>
+<rect x="300.0" y="20.0" width="190.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="308.0" y="39.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">two requests at once</text>
+<rect x="490.0" y="20.0" width="330.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="498.0" y="39.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">use it for</text>
+<rect x="20.0" y="50.0" width="280.0" height="28.0" fill="#fee2e2" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="69.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">a field on a shared service</text>
+<rect x="300.0" y="50.0" width="190.0" height="28.0" fill="#fee2e2" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="308.0" y="69.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">both write bola: wrong</text>
+<rect x="490.0" y="50.0" width="330.0" height="28.0" fill="#fee2e2" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="498.0" y="69.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">never</text>
+<rect x="20.0" y="80.0" width="280.0" height="28.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="99.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">a method argument: record(user, action)</text>
+<rect x="300.0" y="80.0" width="190.0" height="28.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="308.0" y="99.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">ada and bola: right</text>
+<rect x="490.0" y="80.0" width="330.0" height="28.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="498.0" y="99.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">almost everything; it shows in the signature</text>
+<rect x="20.0" y="110.0" width="280.0" height="28.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">AsyncLocalStorage: requestContext.run</text>
+<rect x="300.0" y="110.0" width="190.0" height="28.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="308.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">ada and bola: right</text>
+<rect x="490.0" y="110.0" width="330.0" height="28.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="498.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">ambient data every layer needs: trace id, tenant</text>
+</svg>

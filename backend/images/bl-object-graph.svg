@@ -1,0 +1,61 @@
+<svg role="img" width="822pt" height="197pt"
+ viewBox="0.00 0.00 822.00 197.00" xmlns="http://www.w3.org/2000/svg">
+<title>The composition root builds the graph once; a test swaps one piece</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 179.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-179.08 803.9,-179.08 803.9,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M130.35,-129.08C130.35,-129.08 12,-129.08 12,-129.08 6,-129.08 0,-123.08 0,-117.08 0,-117.08 0,-104 0,-104 0,-98 6,-92 12,-92 12,-92 130.35,-92 130.35,-92 136.35,-92 142.35,-98 142.35,-104 142.35,-104 142.35,-117.08 142.35,-117.08 142.35,-123.08 136.35,-129.08 130.35,-129.08"/>
+<text xml:space="preserve" text-anchor="middle" x="71.17" y="-111.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">config</text>
+<text xml:space="preserve" text-anchor="middle" x="71.17" y="-98.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">smsUrl, starting pots</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M352.2,-129.08C352.2,-129.08 187.35,-129.08 187.35,-129.08 181.35,-129.08 175.35,-123.08 175.35,-117.08 175.35,-117.08 175.35,-104 175.35,-104 175.35,-98 181.35,-92 187.35,-92 187.35,-92 352.2,-92 352.2,-92 358.2,-92 364.2,-98 364.2,-104 364.2,-104 364.2,-117.08 364.2,-117.08 364.2,-123.08 358.2,-129.08 352.2,-129.08"/>
+<text xml:space="preserve" text-anchor="middle" x="269.77" y="-111.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">compose(config)</text>
+<text xml:space="preserve" text-anchor="middle" x="269.77" y="-98.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the only place that calls new</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M142.87,-110.54C150.23,-110.54 157.81,-110.54 165.43,-110.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="165.22,-113.34 173.22,-110.54 165.22,-107.74 165.22,-113.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M491.55,-161.08C491.55,-161.08 421.2,-161.08 421.2,-161.08 415.2,-161.08 409.2,-155.08 409.2,-149.08 409.2,-149.08 409.2,-136 409.2,-136 409.2,-130 415.2,-124 421.2,-124 421.2,-124 491.55,-124 491.55,-124 497.55,-124 503.55,-130 503.55,-136 503.55,-136 503.55,-149.08 503.55,-149.08 503.55,-155.08 497.55,-161.08 491.55,-161.08"/>
+<text xml:space="preserve" text-anchor="middle" x="456.37" y="-143.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">MemoryPots</text>
+<text xml:space="preserve" text-anchor="middle" x="456.37" y="-130.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one, shared</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M364.7,-126.82C376.67,-128.9 388.6,-130.96 399.69,-132.89"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="398.94,-135.6 407.3,-134.21 399.89,-130.08 398.94,-135.6"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M503.55,-99.08C503.55,-99.08 409.2,-99.08 409.2,-99.08 403.2,-99.08 397.2,-93.08 397.2,-87.08 397.2,-87.08 397.2,-74 397.2,-74 397.2,-68 403.2,-62 409.2,-62 409.2,-62 503.55,-62 503.55,-62 509.55,-62 515.55,-68 515.55,-74 515.55,-74 515.55,-87.08 515.55,-87.08 515.55,-93.08 509.55,-99.08 503.55,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="456.37" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">HttpSms</text>
+<text xml:space="preserve" text-anchor="middle" x="456.37" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the real provider</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M364.7,-95.28C372.34,-94.03 379.96,-92.8 387.36,-91.59"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="387.66,-94.38 395.11,-90.33 386.76,-88.85 387.66,-94.38"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M773.9,-98.54C773.9,-98.54 626.3,-98.54 626.3,-98.54 620.3,-98.54 614.3,-92.54 614.3,-86.54 614.3,-86.54 614.3,-74.54 614.3,-74.54 614.3,-68.54 620.3,-62.54 626.3,-62.54 626.3,-62.54 773.9,-62.54 773.9,-62.54 779.9,-62.54 785.9,-68.54 785.9,-74.54 785.9,-74.54 785.9,-86.54 785.9,-86.54 785.9,-92.54 779.9,-98.54 773.9,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="700.1" y="-74.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">OrdersService(pots, sms)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M503.98,-130.59C536.12,-122.34 579.68,-111.17 617.5,-101.47"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="617.95,-104.24 625.01,-99.54 616.56,-98.82 617.95,-104.24"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M516.2,-80.54C542.79,-80.54 574.89,-80.54 604.72,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="604.38,-83.34 612.38,-80.54 604.38,-77.74 604.38,-83.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" stroke-dasharray="5,2" d="M483.3,-37.08C483.3,-37.08 429.45,-37.08 429.45,-37.08 423.45,-37.08 417.45,-31.08 417.45,-25.08 417.45,-25.08 417.45,-12 417.45,-12 417.45,-6 423.45,0 429.45,0 429.45,0 483.3,0 483.3,0 489.3,0 495.3,-6 495.3,-12 495.3,-12 495.3,-25.08 495.3,-25.08 495.3,-31.08 489.3,-37.08 483.3,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="456.37" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">fake sms</text>
+<text xml:space="preserve" text-anchor="middle" x="456.37" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(in a test)</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M495.94,-28.43C528.54,-36.79 576.33,-49.05 617.37,-59.58"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="616.65,-62.28 625.1,-61.56 618.04,-56.86 616.65,-62.28"/>
+<text xml:space="preserve" text-anchor="middle" x="564.92" y="-54.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">overrides.sms</text>
+</g>
+</g>
+</svg>

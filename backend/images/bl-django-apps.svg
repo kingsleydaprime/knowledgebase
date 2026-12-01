@@ -1,0 +1,47 @@
+<svg role="img" width="803pt" height="189pt"
+ viewBox="0.00 0.00 803.00 189.00" xmlns="http://www.w3.org/2000/svg">
+<title>A Django project is made of apps, and each app is a feature folder</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 171)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-171 784.8,-171 784.8,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="black" points="571.2,-56 571.2,-145 758.8,-145 758.8,-56 571.2,-56"/>
+<text xml:space="preserve" text-anchor="middle" x="665" y="-127.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">apps/users &#160;(label: users)</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="black" points="228.85,-8 228.85,-97 416.45,-97 416.45,-8 228.85,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="322.65" y="-79.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">apps/orders &#160;(label: orders)</text>
+</g>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M191.85,-104.29C191.85,-104.29 12,-104.29 12,-104.29 6,-104.29 0,-98.29 0,-92.29 0,-92.29 0,-65.71 0,-65.71 0,-59.71 6,-53.71 12,-53.71 12,-53.71 191.85,-53.71 191.85,-53.71 197.85,-53.71 203.85,-59.71 203.85,-65.71 203.85,-65.71 203.85,-92.29 203.85,-92.29 203.85,-98.29 197.85,-104.29 191.85,-104.29"/>
+<text xml:space="preserve" text-anchor="middle" x="101.92" y="-86.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">config/</text>
+<text xml:space="preserve" text-anchor="middle" x="101.92" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">settings.py: INSTALLED_APPS</text>
+<text xml:space="preserve" text-anchor="middle" x="101.92" y="-59.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">urls.py: include() per app</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M738.8,-114.29C738.8,-114.29 591.2,-114.29 591.2,-114.29 585.2,-114.29 579.2,-108.29 579.2,-102.29 579.2,-102.29 579.2,-75.71 579.2,-75.71 579.2,-69.71 585.2,-63.71 591.2,-63.71 591.2,-63.71 738.8,-63.71 738.8,-63.71 744.8,-63.71 750.8,-69.71 750.8,-75.71 750.8,-75.71 750.8,-102.29 750.8,-102.29 750.8,-108.29 744.8,-114.29 738.8,-114.29"/>
+<text xml:space="preserve" text-anchor="middle" x="665" y="-96.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">models · views · urls</text>
+<text xml:space="preserve" text-anchor="middle" x="665" y="-83.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">services.py · admin</text>
+<text xml:space="preserve" text-anchor="middle" x="665" y="-69.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">migrations/0001_initial.py</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M204.44,-98.29C212.68,-99.38 220.89,-100.31 228.85,-101 376.89,-113.84 414.86,-109.8 563.2,-101 565.27,-100.88 567.37,-100.74 569.48,-100.59"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="569.56,-103.39 577.31,-99.98 569.12,-97.81 569.56,-103.39"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M396.45,-66.29C396.45,-66.29 248.85,-66.29 248.85,-66.29 242.85,-66.29 236.85,-60.29 236.85,-54.29 236.85,-54.29 236.85,-27.71 236.85,-27.71 236.85,-21.71 242.85,-15.71 248.85,-15.71 248.85,-15.71 396.45,-15.71 396.45,-15.71 402.45,-15.71 408.45,-21.71 408.45,-27.71 408.45,-27.71 408.45,-54.29 408.45,-54.29 408.45,-60.29 402.45,-66.29 396.45,-66.29"/>
+<text xml:space="preserve" text-anchor="middle" x="322.65" y="-48.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">models · views · urls</text>
+<text xml:space="preserve" text-anchor="middle" x="322.65" y="-35.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">services.py · admin</text>
+<text xml:space="preserve" text-anchor="middle" x="322.65" y="-21.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">migrations/0001_initial.py</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M204.28,-61.39C211.99,-60.05 219.76,-58.7 227.42,-57.37"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="227.47,-60.2 234.87,-56.08 226.51,-54.69 227.47,-60.2"/>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M409.1,-53.05C457.94,-59.94 519.29,-68.59 569.56,-75.68"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="569,-78.43 577.32,-76.77 569.79,-72.89 569,-78.43"/>
+<text xml:space="preserve" text-anchor="middle" x="493.82" y="-85.52" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">through services.py;</text>
+<text xml:space="preserve" text-anchor="middle" x="493.82" y="-74.27" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">ForeignKey(users.Customer)</text>
+</g>
+</g>
+</svg>

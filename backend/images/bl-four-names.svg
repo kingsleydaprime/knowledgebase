@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 200" width="820" height="200" role="img">
+<title>One idea, four names: the dependency rule</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="20.0" width="240.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="39.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">name</text>
+<rect x="260.0" y="20.0" width="200.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="268.0" y="39.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">who, when</text>
+<rect x="460.0" y="20.0" width="340.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="468.0" y="39.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">what it adds</text>
+<rect x="20.0" y="50.0" width="240.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="69.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Hexagonal / Ports and Adapters</text>
+<rect x="260.0" y="50.0" width="200.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="268.0" y="69.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Alistair Cockburn, 2005</text>
+<rect x="460.0" y="50.0" width="340.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="468.0" y="69.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the original; six sides mean nothing</text>
+<rect x="20.0" y="80.0" width="240.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="99.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Onion Architecture</text>
+<rect x="260.0" y="80.0" width="200.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="268.0" y="99.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Jeffrey Palermo, 2008</text>
+<rect x="460.0" y="80.0" width="340.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="468.0" y="99.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the same rule, drawn as rings</text>
+<rect x="20.0" y="110.0" width="240.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Clean Architecture</text>
+<rect x="260.0" y="110.0" width="200.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="268.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Robert C. Martin, 2012</text>
+<rect x="460.0" y="110.0" width="340.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="468.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">named rings and "dependencies point only inward"</text>
+<rect x="20.0" y="140.0" width="240.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="159.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">DDD layered architecture</text>
+<rect x="260.0" y="140.0" width="200.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="268.0" y="159.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Eric Evans, 2003</text>
+<rect x="460.0" y="140.0" width="340.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="468.0" y="159.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">words for the inside: aggregates, value objects, events</text>
+</svg>

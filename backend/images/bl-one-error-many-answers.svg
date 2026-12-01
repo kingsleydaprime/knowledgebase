@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 200" width="730" height="200" role="img">
+<title>One service result, and what each way in turns it into</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="20.0" width="170.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="39.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">order</text>
+<rect x="190.0" y="20.0" width="190.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="198.0" y="39.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">the service says</text>
+<rect x="380.0" y="20.0" width="160.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="388.0" y="39.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">controller answers</text>
+<rect x="540.0" y="20.0" width="170.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="548.0" y="39.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">queue handler does</text>
+<rect x="20.0" y="50.0" width="170.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="69.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">[]</text>
+<rect x="190.0" y="50.0" width="190.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="198.0" y="69.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">EmptyOrderError</text>
+<rect x="380.0" y="50.0" width="160.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="388.0" y="69.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">400</text>
+<rect x="540.0" y="50.0" width="170.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="548.0" y="69.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">dead-letter</text>
+<rect x="20.0" y="80.0" width="170.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="99.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">5 jollof, pot 1</text>
+<rect x="190.0" y="80.0" width="190.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="198.0" y="99.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">SoldOutError</text>
+<rect x="380.0" y="80.0" width="160.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="388.0" y="99.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">409</text>
+<rect x="540.0" y="80.0" width="170.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="548.0" y="99.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">retry</text>
+<rect x="20.0" y="110.0" width="170.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1 jollof, pot 1</text>
+<rect x="190.0" y="110.0" width="190.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="198.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">ok</text>
+<rect x="380.0" y="110.0" width="160.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="388.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">201</text>
+<rect x="540.0" y="110.0" width="170.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="548.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">ack</text>
+<rect x="20.0" y="140.0" width="170.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="159.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">11 jollof, pot 20</text>
+<rect x="190.0" y="140.0" width="190.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="198.0" y="159.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">TooManyPlatesError</text>
+<rect x="380.0" y="140.0" width="160.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="388.0" y="159.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">422</text>
+<rect x="540.0" y="140.0" width="170.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="548.0" y="159.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">dead-letter</text>
+</svg>

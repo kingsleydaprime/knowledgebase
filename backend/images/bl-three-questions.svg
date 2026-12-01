@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" width="800" height="170" role="img">
+<title>The three questions every framework answers about feature folders</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="20.0" width="230.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="39.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">question</text>
+<rect x="250.0" y="20.0" width="260.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="258.0" y="39.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">what it means</text>
+<rect x="510.0" y="20.0" width="270.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="518.0" y="39.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">example (Express)</text>
+<rect x="20.0" y="50.0" width="230.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="69.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1. where do the files live?</text>
+<rect x="250.0" y="50.0" width="260.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="258.0" y="69.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the folder tree</text>
+<rect x="510.0" y="50.0" width="270.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="518.0" y="69.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">src/features/orders/…</text>
+<rect x="20.0" y="80.0" width="230.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="99.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">2. where is a feature plugged in?</text>
+<rect x="250.0" y="80.0" width="260.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="258.0" y="99.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the composition root: one line each</text>
+<rect x="510.0" y="80.0" width="270.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="518.0" y="99.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">app.use("/api/orders", ordersRouter())</text>
+<rect x="20.0" y="110.0" width="230.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">3. what stops a reach inside?</text>
+<rect x="250.0" y="110.0" width="260.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="258.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">a lint rule, the framework or the compiler</text>
+<rect x="510.0" y="110.0" width="270.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="518.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">ESLint no-restricted-paths</text>
+</svg>

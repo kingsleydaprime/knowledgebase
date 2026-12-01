@@ -11,7 +11,7 @@ Backend best practices are the habits that turn a backend that works on your lap
 
 You can already:
 
-- Build an HTTP endpoint and split it into controller, service and repository → [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|layers]].
+- Build an HTTP endpoint and split it into controller, service and repository → [[backend/04-structuring-a-backend/01-layers-1/index|layers]].
 - Test code with stubs, spies and fake clocks → [[concepts/01-best-practices/03-testing-fundamentals/index|testing fundamentals]].
 
 After this lesson you will be able to:
@@ -138,7 +138,7 @@ The standard mechanism, used by Stripe and most payment APIs:
 3. If the key comes again **with the same request**, the server returns the stored response without doing the work again.
 4. If the key comes again **with a different request**, that's a client bug — reject it with `422` rather than guess which one was meant.
 
-The same idea, without a header, is why consumers of queues and webhooks deduplicate on an event ID → [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index|modular monolith]] · [[architecture/03-architectural-patterns/05-transactional-outbox/index|transactional outbox]].
+The same idea, without a header, is why consumers of queues and webhooks deduplicate on an event ID → [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/index|modular monolith]] · [[architecture/03-architectural-patterns/05-transactional-outbox/index|transactional outbox]].
 
 ## Worked example — one payments endpoint, all five practices
 <!-- bite: a960f0b4-5101-4719-b9e4-98b78fea0ed9 -->

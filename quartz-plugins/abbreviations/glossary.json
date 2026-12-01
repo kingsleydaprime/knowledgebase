@@ -752,6 +752,7 @@
   "DMZ": "demilitarized zone, a network segment for internet-facing servers, kept apart from the internal network",
   "NGFW": "next-generation firewall, a firewall that also understands applications and often includes intrusion prevention",
   "UFW": "Uncomplicated Firewall, a simple front end for the Linux firewall on Ubuntu and Debian",
+  "IoC": "inversion of control, a container that builds objects and hands them to whatever needs them",
   "IoT": "Internet of Things, everyday devices on a network, like smart bulbs and cameras",
   "SOC": "security operations centre, the team that watches alerts and responds to attacks",
   "RDP": "Remote Desktop Protocol, Microsoft's protocol for controlling a Windows machine over the network",

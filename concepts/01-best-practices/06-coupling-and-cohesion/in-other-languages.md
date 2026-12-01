@@ -33,7 +33,7 @@ Two friends who each refuse to start their homework until the other finishes the
 | C, C++ | values held by both sides — "incomplete type" | pointers, with forward declarations | include-what-you-use, Graphviz from CMake |
 | C# | **projects** — `MSB4006` | namespaces inside a project | NDepend, ArchUnitNET |
 
-**The pattern:** wherever a language has a unit of *separate compilation* — Go packages, Rust crates, .NET projects — it refuses cycles between them, because it needs an order to build them in. Inside that unit, it usually doesn't care. So **putting each feature in its own package, crate or project gets cycle detection for free**, which is one more reason for the [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/in-compiled-languages|by-feature layout in compiled languages]].
+**The pattern:** wherever a language has a unit of *separate compilation* — Go packages, Rust crates, .NET projects — it refuses cycles between them, because it needs an order to build them in. Inside that unit, it usually doesn't care. So **putting each feature in its own package, crate or project gets cycle detection for free**, which is one more reason for the [[backend/04-structuring-a-backend/06-organising-by-layer-vs-by-feature-4/in-compiled-languages|by-feature layout in compiled languages]].
 
 ## Terms used in this lesson
 
@@ -89,7 +89,7 @@ if __name__ == "__main__":
     unittest.main()
 ```
 
-**Lab:** [`concepts/01-best-practices/06-coupling-and-cohesion/labs/python/`](https://github.com/kingsleydaprime/knowledgebase/tree/main/concepts/01-best-practices/06-coupling-and-cohesion/labs/python) — checked with Python 3.14. The error's wording varies between versions; it always starts `ImportError: cannot import name 'mark_paid' from`. To *prevent* cycles rather than discover them, add an import-linter `independence` or `layers` contract, as in [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|layer vs feature]].
+**Lab:** [`concepts/01-best-practices/06-coupling-and-cohesion/labs/python/`](https://github.com/kingsleydaprime/knowledgebase/tree/main/concepts/01-best-practices/06-coupling-and-cohesion/labs/python) — checked with Python 3.14. The error's wording varies between versions; it always starts `ImportError: cannot import name 'mark_paid' from`. To *prevent* cycles rather than discover them, add an import-linter `independence` or `layers` contract, as in [[backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index|layer vs feature]].
 
 ## 3. Go
 
@@ -245,7 +245,7 @@ echo "ok: a forward declaration and a pointer break the cycle"
 
 ## 7. C++
 
-The same mechanics as C, with classes: `'Order' does not name a type`. The fix is the same — a forward declaration and a pointer or reference — and the [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/in-compiled-languages|pimpl]] pattern takes it further, keeping a class's private members out of its header entirely. Between libraries, CMake's `target_link_libraries` builds an explicit graph; CMake can export it for Graphviz with `cmake --graphviz=deps.dot`.
+The same mechanics as C, with classes: `'Order' does not name a type`. The fix is the same — a forward declaration and a pointer or reference — and the [[backend/04-structuring-a-backend/06-organising-by-layer-vs-by-feature-4/in-compiled-languages|pimpl]] pattern takes it further, keeping a class's private members out of its header entirely. Between libraries, CMake's `target_link_libraries` builds an explicit graph; CMake can export it for Graphviz with `cmake --graphviz=deps.dot`.
 
 ```sh
 #!/bin/sh
@@ -340,4 +340,4 @@ You know which cycles your language refuses, how to break one, and which tool sh
 
 ## Related
 - [[concepts/01-best-practices/06-coupling-and-cohesion/index|Coupling and cohesion]] — the main lesson
-- [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/in-compiled-languages|Organising by feature in compiled languages]] — the boundaries these tools check
+- [[backend/04-structuring-a-backend/06-organising-by-layer-vs-by-feature-4/in-compiled-languages|Organising by feature in compiled languages]] — the boundaries these tools check

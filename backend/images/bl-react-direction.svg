@@ -1,0 +1,50 @@
+<svg role="img" width="326pt" height="233pt"
+ viewBox="0.00 0.00 326.00 233.00" xmlns="http://www.w3.org/2000/svg">
+<title>Imports flow one way: features may import shared, app may import features, features never import each other</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 214.66)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-214.66 308.48,-214.66 308.48,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M191.6,-37.08C191.6,-37.08 111.5,-37.08 111.5,-37.08 105.5,-37.08 99.5,-31.08 99.5,-25.08 99.5,-25.08 99.5,-12 99.5,-12 99.5,-6 105.5,0 111.5,0 111.5,0 191.6,0 191.6,0 197.6,0 203.6,-6 203.6,-12 203.6,-12 203.6,-25.08 203.6,-25.08 203.6,-31.08 197.6,-37.08 191.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="151.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">shared/</text>
+<text xml:space="preserve" text-anchor="middle" x="151.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ui · lib · hooks</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M113.1,-116.33C113.1,-116.33 12,-116.33 12,-116.33 6,-116.33 0,-110.33 0,-104.33 0,-104.33 0,-92.33 0,-92.33 0,-86.33 6,-80.33 12,-80.33 12,-80.33 113.1,-80.33 113.1,-80.33 119.1,-80.33 125.1,-86.33 125.1,-92.33 125.1,-92.33 125.1,-104.33 125.1,-104.33 125.1,-110.33 119.1,-116.33 113.1,-116.33"/>
+<text xml:space="preserve" text-anchor="middle" x="62.55" y="-92.73" font-family="Helvetica,Arial,sans-serif" font-size="13.00">features/products</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M82.3,-80.07C94.6,-69.32 110.6,-55.34 124.11,-43.52"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="125.61,-45.94 129.79,-38.56 121.92,-41.72 125.61,-45.94"/>
+<text xml:space="preserve" text-anchor="middle" x="139" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">may import</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M278.48,-116.33C278.48,-116.33 206.62,-116.33 206.62,-116.33 200.62,-116.33 194.62,-110.33 194.62,-104.33 194.62,-104.33 194.62,-92.33 194.62,-92.33 194.62,-86.33 200.62,-80.33 206.62,-80.33 206.62,-80.33 278.48,-80.33 278.48,-80.33 284.48,-80.33 290.48,-86.33 290.48,-92.33 290.48,-92.33 290.48,-104.33 290.48,-104.33 290.48,-110.33 284.48,-116.33 278.48,-116.33"/>
+<text xml:space="preserve" text-anchor="middle" x="242.55" y="-92.73" font-family="Helvetica,Arial,sans-serif" font-size="13.00">features/cart</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#dc2626" stroke-dasharray="5,2" d="M125.51,-98.33C144.76,-98.33 165.83,-98.33 184.73,-98.33"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="184.59,-101.13 192.59,-98.33 184.59,-95.53 184.59,-101.13"/>
+<text xml:space="preserve" text-anchor="middle" x="159.86" y="-102.13" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">forbidden</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M222.35,-80.07C209.78,-69.32 193.43,-55.34 179.6,-43.52"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="181.69,-41.62 173.79,-38.55 178.05,-45.88 181.69,-41.62"/>
+<text xml:space="preserve" text-anchor="middle" x="229.12" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">may import</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M225.35,-196.66C225.35,-196.66 77.75,-196.66 77.75,-196.66 71.75,-196.66 65.75,-190.66 65.75,-184.66 65.75,-184.66 65.75,-171.58 65.75,-171.58 65.75,-165.58 71.75,-159.58 77.75,-159.58 77.75,-159.58 225.35,-159.58 225.35,-159.58 231.35,-159.58 237.35,-165.58 237.35,-171.58 237.35,-171.58 237.35,-184.66 237.35,-184.66 237.35,-190.66 231.35,-196.66 225.35,-196.66"/>
+<text xml:space="preserve" text-anchor="middle" x="151.55" y="-179.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">app/</text>
+<text xml:space="preserve" text-anchor="middle" x="151.55" y="-165.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">router · providers · routes</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M130.91,-159.08C118.6,-148.32 102.84,-134.55 89.56,-122.94"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="91.47,-120.89 83.61,-117.74 87.79,-125.11 91.47,-120.89"/>
+<text xml:space="preserve" text-anchor="middle" x="139" y="-133.13" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">may import</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M172.66,-159.08C185.35,-148.22 201.65,-134.29 215.31,-122.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="216.77,-125.05 221.03,-117.72 213.13,-120.79 216.77,-125.05"/>
+<text xml:space="preserve" text-anchor="middle" x="229.12" y="-133.13" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">may import</text>
+</g>
+</g>
+</svg>

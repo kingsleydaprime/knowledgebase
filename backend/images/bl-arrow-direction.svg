@@ -1,0 +1,69 @@
+<svg role="img" width="579pt" height="287pt"
+ viewBox="0.00 0.00 579.00 287.00" xmlns="http://www.w3.org/2000/svg">
+<title>Plain layers point outward to the database; hexagonal turns the last arrow round</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 268.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-268.58 561,-268.58 561,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="black" points="8,-8 8,-242.58 202,-242.58 202,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-225.28" font-family="Helvetica,Arial,sans-serif" font-size="14.00">plain layers</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="black" points="210,-87.25 210,-242.58 535,-242.58 535,-87.25 210,-87.25"/>
+<text xml:space="preserve" text-anchor="middle" x="372.5" y="-225.28" font-family="Helvetica,Arial,sans-serif" font-size="14.00">hexagonal</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M146.18,-211.58C146.18,-211.58 63.83,-211.58 63.83,-211.58 57.83,-211.58 51.83,-205.58 51.83,-199.58 51.83,-199.58 51.83,-187.58 51.83,-187.58 51.83,-181.58 57.83,-175.58 63.83,-175.58 63.83,-175.58 146.18,-175.58 146.18,-175.58 152.18,-175.58 158.18,-181.58 158.18,-187.58 158.18,-187.58 158.18,-199.58 158.18,-199.58 158.18,-205.58 152.18,-211.58 146.18,-211.58"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-187.98" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders service</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M182.18,-131.79C182.18,-131.79 27.82,-131.79 27.82,-131.79 21.82,-131.79 15.83,-125.79 15.83,-119.79 15.83,-119.79 15.83,-107.79 15.83,-107.79 15.83,-101.79 21.83,-95.79 27.83,-95.79 27.83,-95.79 182.18,-95.79 182.18,-95.79 188.18,-95.79 194.18,-101.79 194.18,-107.79 194.18,-107.79 194.18,-119.79 194.18,-119.79 194.18,-125.79 188.18,-131.79 182.18,-131.79"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-108.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PostgresOrdersRepository</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M105,-175.32C105,-165.41 105,-152.77 105,-141.6"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="107.8,-141.79 105,-133.79 102.2,-141.79 107.8,-141.79"/>
+<text xml:space="preserve" text-anchor="middle" x="122.62" y="-149.13" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">imports</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M129.68,-52C129.68,-52 80.33,-52 80.33,-52 74.33,-52 68.33,-46 68.33,-40 68.33,-40 68.33,-28 68.33,-28 68.33,-22 74.33,-16 80.33,-16 80.33,-16 129.68,-16 129.68,-16 135.68,-16 141.68,-22 141.68,-28 141.68,-28 141.68,-40 141.68,-40 141.68,-46 135.68,-52 129.68,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pg driver</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M105,-95.53C105,-85.62 105,-72.98 105,-61.81"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="107.8,-62 105,-54 102.2,-62 107.8,-62"/>
+<text xml:space="preserve" text-anchor="middle" x="122.62" y="-68.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">imports</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M312.18,-211.58C312.18,-211.58 229.82,-211.58 229.82,-211.58 223.82,-211.58 217.82,-205.58 217.82,-199.58 217.82,-199.58 217.82,-187.58 217.82,-187.58 217.82,-181.58 223.82,-175.58 229.82,-175.58 229.82,-175.58 312.18,-175.58 312.18,-175.58 318.18,-175.58 324.18,-181.58 324.18,-187.58 324.18,-187.58 324.18,-199.58 324.18,-199.58 324.18,-205.58 318.18,-211.58 312.18,-211.58"/>
+<text xml:space="preserve" text-anchor="middle" x="271" y="-187.98" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders service</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M371.05,-132.33C371.05,-132.33 248.95,-132.33 248.95,-132.33 242.95,-132.33 236.95,-126.33 236.95,-120.33 236.95,-120.33 236.95,-107.25 236.95,-107.25 236.95,-101.25 242.95,-95.25 248.95,-95.25 248.95,-95.25 371.05,-95.25 371.05,-95.25 377.05,-95.25 383.05,-101.25 383.05,-107.25 383.05,-107.25 383.05,-120.33 383.05,-120.33 383.05,-126.33 377.05,-132.33 371.05,-132.33"/>
+<text xml:space="preserve" text-anchor="middle" x="310" y="-114.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">OrderRepository port</text>
+<text xml:space="preserve" text-anchor="middle" x="310" y="-101.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(lives in the domain)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M266.95,-175.03C265.87,-166.59 265.9,-156.54 269.75,-148.33 271.23,-145.18 273.16,-142.22 275.38,-139.47"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="277.31,-141.51 280.78,-133.77 273.24,-137.65 277.31,-141.51"/>
+<text xml:space="preserve" text-anchor="middle" x="287.38" y="-149.13" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">imports</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M515.17,-211.58C515.17,-211.58 360.82,-211.58 360.82,-211.58 354.82,-211.58 348.82,-205.58 348.82,-199.58 348.82,-199.58 348.82,-187.58 348.82,-187.58 348.82,-181.58 354.82,-175.58 360.82,-175.58 360.82,-175.58 515.17,-175.58 515.17,-175.58 521.17,-175.58 527.17,-181.58 527.17,-187.58 527.17,-187.58 527.17,-199.58 527.17,-199.58 527.17,-205.58 521.17,-211.58 515.17,-211.58"/>
+<text xml:space="preserve" text-anchor="middle" x="438" y="-187.98" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PostgresOrdersRepository</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#059669" d="M375.58,-174.99C365.56,-170.78 355.65,-165.68 347,-159.58 339.61,-154.37 332.87,-147.32 327.21,-140.36"/>
+<polygon fill="#059669" stroke="#059669" points="329.54,-138.79 322.45,-134.13 325.09,-142.19 329.54,-138.79"/>
+<text xml:space="preserve" text-anchor="middle" x="395" y="-149.13" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#059669">imports, implements</text>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M486.68,-131.79C486.68,-131.79 437.32,-131.79 437.32,-131.79 431.32,-131.79 425.32,-125.79 425.32,-119.79 425.32,-119.79 425.32,-107.79 425.32,-107.79 425.32,-101.79 431.32,-95.79 437.32,-95.79 437.32,-95.79 486.68,-95.79 486.68,-95.79 492.68,-95.79 498.68,-101.79 498.68,-107.79 498.68,-107.79 498.68,-119.79 498.68,-119.79 498.68,-125.79 492.68,-131.79 486.68,-131.79"/>
+<text xml:space="preserve" text-anchor="middle" x="462" y="-108.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pg driver</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M443.33,-175.32C446.41,-165.31 450.36,-152.52 453.83,-141.27"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="456.48,-142.19 456.16,-133.72 451.13,-140.54 456.48,-142.19"/>
+<text xml:space="preserve" text-anchor="middle" x="469.06" y="-149.13" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">imports</text>
+</g>
+</g>
+</svg>

@@ -342,7 +342,7 @@ You can explain composition over inheritance, identify the four structural patte
 - [[concepts/02-design-patterns/02-structural-patterns/in-other-languages|Structural Patterns in Other Languages]] — decorators, proxies and adapters as each language does them
 - [[concepts/02-design-patterns/01-creational-patterns/index|creational patterns]]
 - [[concepts/02-design-patterns/03-behavioral-patterns/index|behavioural patterns]]
-- [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index|hexagonal architecture]] — adapters at the scale of a whole system
+- [[backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/index|hexagonal architecture]] — adapters at the scale of a whole system
 
 ## About this lesson
 <!-- bite: c5dddeed-1b1c-4e8c-9a39-60e75e31d8ea -->

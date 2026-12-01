@@ -1,0 +1,23 @@
+{
+  "lesson": "backend/04-structuring-a-backend/07-dependency-injection-1/in-other-languages.md",
+  "run": [
+    [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    [
+      "cargo",
+      "test",
+      "--quiet"
+    ],
+    [
+      "sh",
+      "check-compile.sh"
+    ]
+  ],
+  "embedded": [
+    "src/lib.rs",
+    "check-compile.sh"
+  ]
+}

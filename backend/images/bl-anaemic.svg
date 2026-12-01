@@ -1,0 +1,52 @@
+<svg role="img" width="391pt" height="266pt"
+ viewBox="0.00 0.00 391.00 266.00" xmlns="http://www.w3.org/2000/svg">
+<title>A service that only forwards: three files doing one file's work</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 248.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-248.24 373,-248.24 373,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="black" points="8,-8 8,-222.24 182,-222.24 182,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="95" y="-204.94" font-family="Helvetica,Arial,sans-serif" font-size="14.00">ceremony</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="black" points="190,-77.08 190,-222.24 347,-222.24 347,-77.08 190,-77.08"/>
+<text xml:space="preserve" text-anchor="middle" x="268.5" y="-204.94" font-family="Helvetica,Arial,sans-serif" font-size="14.00">until a real rule appears</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M129.43,-191.24C129.43,-191.24 60.58,-191.24 60.58,-191.24 54.58,-191.24 48.58,-185.24 48.58,-179.24 48.58,-179.24 48.58,-166.16 48.58,-166.16 48.58,-160.16 54.58,-154.16 60.58,-154.16 60.58,-154.16 129.43,-154.16 129.43,-154.16 135.43,-154.16 141.43,-160.16 141.43,-166.16 141.43,-166.16 141.43,-179.24 141.43,-179.24 141.43,-185.24 135.43,-191.24 129.43,-191.24"/>
+<text xml:space="preserve" text-anchor="middle" x="95" y="-173.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">controller</text>
+<text xml:space="preserve" text-anchor="middle" x="95" y="-160.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">getOrder(id)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M161.68,-122.16C161.68,-122.16 28.32,-122.16 28.32,-122.16 22.32,-122.16 16.33,-116.16 16.33,-110.16 16.33,-110.16 16.33,-97.08 16.33,-97.08 16.33,-91.08 22.33,-85.08 28.33,-85.08 28.33,-85.08 161.68,-85.08 161.68,-85.08 167.68,-85.08 173.68,-91.08 173.68,-97.08 173.68,-97.08 173.68,-110.16 173.68,-110.16 173.68,-116.16 167.68,-122.16 161.68,-122.16"/>
+<text xml:space="preserve" text-anchor="middle" x="95" y="-104.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">service</text>
+<text xml:space="preserve" text-anchor="middle" x="95" y="-91.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">return repo.findById(id)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M95,-153.72C95,-146.96 95,-139.1 95,-131.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="97.8,-132.16 95,-124.16 92.2,-132.16 97.8,-132.16"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M127.55,-53.08C127.55,-53.08 62.45,-53.08 62.45,-53.08 56.45,-53.08 50.45,-47.08 50.45,-41.08 50.45,-41.08 50.45,-28 50.45,-28 50.45,-22 56.45,-16 62.45,-16 62.45,-16 127.55,-16 127.55,-16 133.55,-16 139.55,-22 139.55,-28 139.55,-28 139.55,-41.08 139.55,-41.08 139.55,-47.08 133.55,-53.08 127.55,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="95" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">repository</text>
+<text xml:space="preserve" text-anchor="middle" x="95" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">findById(id)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M95,-84.64C95,-77.88 95,-70.02 95,-62.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="97.8,-63.08 95,-55.08 92.2,-63.08 97.8,-63.08"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M302.43,-191.24C302.43,-191.24 233.57,-191.24 233.57,-191.24 227.57,-191.24 221.57,-185.24 221.57,-179.24 221.57,-179.24 221.57,-166.16 221.57,-166.16 221.57,-160.16 227.57,-154.16 233.57,-154.16 233.57,-154.16 302.43,-154.16 302.43,-154.16 308.43,-154.16 314.43,-160.16 314.43,-166.16 314.43,-166.16 314.43,-179.24 314.43,-179.24 314.43,-185.24 308.43,-191.24 302.43,-191.24"/>
+<text xml:space="preserve" text-anchor="middle" x="268" y="-173.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">controller</text>
+<text xml:space="preserve" text-anchor="middle" x="268" y="-160.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">getOrder(id)</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M300.55,-122.16C300.55,-122.16 235.45,-122.16 235.45,-122.16 229.45,-122.16 223.45,-116.16 223.45,-110.16 223.45,-110.16 223.45,-97.08 223.45,-97.08 223.45,-91.08 229.45,-85.08 235.45,-85.08 235.45,-85.08 300.55,-85.08 300.55,-85.08 306.55,-85.08 312.55,-91.08 312.55,-97.08 312.55,-97.08 312.55,-110.16 312.55,-110.16 312.55,-116.16 306.55,-122.16 300.55,-122.16"/>
+<text xml:space="preserve" text-anchor="middle" x="268" y="-104.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">repository</text>
+<text xml:space="preserve" text-anchor="middle" x="268" y="-91.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">findById(id)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M268,-153.72C268,-146.96 268,-139.1 268,-131.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="270.8,-132.16 268,-124.16 265.2,-132.16 270.8,-132.16"/>
+</g>
+</g>
+</svg>

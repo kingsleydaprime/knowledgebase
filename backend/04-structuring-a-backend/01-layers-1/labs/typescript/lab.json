@@ -1,0 +1,7 @@
+{
+  "lesson": "backend/04-structuring-a-backend/01-layers-1/index.md",
+  "run": [
+    ["node", "--test"]
+  ],
+  "embedded": ["orders.ts"]
+}

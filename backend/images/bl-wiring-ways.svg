@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 170" width="820" height="170" role="img">
+<title>Three ways a framework does the wiring</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="20.0" width="220.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="39.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">approach</text>
+<rect x="240.0" y="20.0" width="300.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="248.0" y="39.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">examples</text>
+<rect x="540.0" y="20.0" width="260.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="548.0" y="39.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">when the wiring happens</text>
+<rect x="20.0" y="50.0" width="220.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="69.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">by hand, a composition root</text>
+<rect x="240.0" y="50.0" width="300.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="248.0" y="69.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">plain Node, Go, Rust: everything built in main</text>
+<rect x="540.0" y="50.0" width="260.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="548.0" y="69.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">at startup, every line visible</text>
+<rect x="20.0" y="80.0" width="220.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="99.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">a container, by reflection</text>
+<rect x="240.0" y="80.0" width="300.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="248.0" y="99.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Spring, NestJS, tsyringe</text>
+<rect x="540.0" y="80.0" width="260.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="548.0" y="99.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">at runtime, from types and decorators</text>
+<rect x="20.0" y="110.0" width="220.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">compile-time DI</text>
+<rect x="240.0" y="110.0" width="300.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="248.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Dagger, Wire (Go), Koin</text>
+<rect x="540.0" y="110.0" width="260.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="548.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">at build time: a missing piece fails to compile</text>
+</svg>

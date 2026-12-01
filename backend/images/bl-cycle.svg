@@ -1,0 +1,73 @@
+<svg role="img" width="780pt" height="218pt"
+ viewBox="0.00 0.00 780.00 218.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two services that need each other, and the two real fixes</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 199.5)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-199.5 762,-199.5 762,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="black" points="8,-8 8,-173.5 252,-173.5 252,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="130" y="-156.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">a cycle: constructor injection refuses it</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="black" points="260,-8 260,-173.5 533,-173.5 533,-8 260,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="396.5" y="-156.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">fix 1: pull the shared part out</text>
+</g>
+<g id="clust3" class="cluster">
+<polygon fill="white" stroke="black" points="541,-8 541,-173.5 736,-173.5 736,-8 541,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="638.5" y="-156.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">fix 2: one side sends an event</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M171.55,-142.5C171.55,-142.5 88.45,-142.5 88.45,-142.5 82.45,-142.5 76.45,-136.5 76.45,-130.5 76.45,-130.5 76.45,-118.5 76.45,-118.5 76.45,-112.5 82.45,-106.5 88.45,-106.5 88.45,-106.5 171.55,-106.5 171.55,-106.5 177.55,-106.5 183.55,-112.5 183.55,-118.5 183.55,-118.5 183.55,-130.5 183.55,-130.5 183.55,-136.5 177.55,-142.5 171.55,-142.5"/>
+<text xml:space="preserve" text-anchor="middle" x="130" y="-118.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">OrdersService</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M180.18,-52C180.18,-52 79.83,-52 79.83,-52 73.83,-52 67.83,-46 67.83,-40 67.83,-40 67.83,-28 67.83,-28 67.83,-22 73.83,-16 79.83,-16 79.83,-16 180.18,-16 180.18,-16 186.18,-16 192.18,-22 192.18,-28 192.18,-28 192.18,-40 192.18,-40 192.18,-46 186.18,-52 180.18,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="130" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PaymentsService</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M122.36,-106.02C120.48,-93.41 120.13,-76.16 121.3,-61.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="124.08,-62.22 122.19,-53.95 118.51,-61.59 124.08,-62.22"/>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#dc2626" d="M137.64,-52.45C139.52,-65.05 139.87,-82.29 138.7,-96.64"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="135.93,-96.25 137.81,-104.51 141.49,-96.87 135.93,-96.25"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M363.55,-142.5C363.55,-142.5 280.45,-142.5 280.45,-142.5 274.45,-142.5 268.45,-136.5 268.45,-130.5 268.45,-130.5 268.45,-118.5 268.45,-118.5 268.45,-112.5 274.45,-106.5 280.45,-106.5 280.45,-106.5 363.55,-106.5 363.55,-106.5 369.55,-106.5 375.55,-112.5 375.55,-118.5 375.55,-118.5 375.55,-130.5 375.55,-130.5 375.55,-136.5 369.55,-142.5 363.55,-142.5"/>
+<text xml:space="preserve" text-anchor="middle" x="322" y="-118.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">OrdersService</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M424.93,-52C424.93,-52 359.07,-52 359.07,-52 353.07,-52 347.07,-46 347.07,-40 347.07,-40 347.07,-28 347.07,-28 347.07,-22 353.07,-16 359.07,-16 359.07,-16 424.93,-16 424.93,-16 430.93,-16 436.93,-22 436.93,-28 436.93,-28 436.93,-40 436.93,-40 436.93,-46 430.93,-52 424.93,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="392" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">OrderTotals</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M335.83,-106.02C346.28,-92.8 360.76,-74.49 372.41,-59.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="374.49,-61.65 377.26,-53.64 370.1,-58.17 374.49,-61.65"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M513.17,-142.5C513.17,-142.5 412.82,-142.5 412.82,-142.5 406.82,-142.5 400.82,-136.5 400.82,-130.5 400.82,-130.5 400.82,-118.5 400.82,-118.5 400.82,-112.5 406.82,-106.5 412.82,-106.5 412.82,-106.5 513.17,-106.5 513.17,-106.5 519.17,-106.5 525.17,-112.5 525.17,-118.5 525.17,-118.5 525.17,-130.5 525.17,-130.5 525.17,-136.5 519.17,-142.5 513.17,-142.5"/>
+<text xml:space="preserve" text-anchor="middle" x="463" y="-118.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PaymentsService</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M448.97,-106.02C438.37,-92.8 423.68,-74.49 411.87,-59.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="414.14,-58.12 406.95,-53.63 409.77,-61.62 414.14,-58.12"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M660.55,-142.5C660.55,-142.5 577.45,-142.5 577.45,-142.5 571.45,-142.5 565.45,-136.5 565.45,-130.5 565.45,-130.5 565.45,-118.5 565.45,-118.5 565.45,-112.5 571.45,-106.5 577.45,-106.5 577.45,-106.5 660.55,-106.5 660.55,-106.5 666.55,-106.5 672.55,-112.5 672.55,-118.5 672.55,-118.5 672.55,-130.5 672.55,-130.5 672.55,-136.5 666.55,-142.5 660.55,-142.5"/>
+<text xml:space="preserve" text-anchor="middle" x="619" y="-118.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">OrdersService</text>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M676.17,-52C676.17,-52 575.83,-52 575.83,-52 569.83,-52 563.83,-46 563.83,-40 563.83,-40 563.83,-28 563.83,-28 563.83,-22 569.83,-16 575.83,-16 575.83,-16 676.17,-16 676.17,-16 682.17,-16 688.17,-22 688.17,-28 688.17,-28 688.17,-40 688.17,-40 688.17,-46 682.17,-52 676.17,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="626" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PaymentsService</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M611.5,-105.89C607.82,-94.93 604.8,-80.56 608,-68 608.59,-65.68 609.39,-63.34 610.31,-61.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="612.82,-62.27 613.73,-53.85 607.77,-59.87 612.82,-62.27"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#059669" stroke-dasharray="5,2" d="M624.62,-52.45C623.62,-65.05 622.26,-82.29 621.12,-96.64"/>
+<polygon fill="#059669" stroke="#059669" points="618.34,-96.31 620.5,-104.51 623.92,-96.75 618.34,-96.31"/>
+<text xml:space="preserve" text-anchor="middle" x="666.46" y="-80.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#059669">PaymentReceived</text>
+<text xml:space="preserve" text-anchor="middle" x="666.46" y="-68.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#059669">event</text>
+</g>
+</g>
+</svg>

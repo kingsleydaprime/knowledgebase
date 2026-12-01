@@ -1,0 +1,7 @@
+{
+  "lesson": "backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/index.md",
+  "run": [
+    ["node", "--test"]
+  ],
+  "embedded": ["pricing.ts"]
+}

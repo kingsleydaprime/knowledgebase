@@ -523,7 +523,7 @@ Now look at what the handlers accept. `POST /menu` with `{"name": "Moi moi", "pr
 <!-- bite: 7be75a9a-a6de-4b9a-9971-6fa1d00ca96b -->
 
 - [[backend/frameworks/net-http/06-validation|Next: Input Validation]]
-- [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|Dependency Injection and Wiring]] — the idea, across languages
+- [[backend/04-structuring-a-backend/07-dependency-injection-1/index|Dependency Injection and Wiring]] — the idea, across languages
 - [[languages/02-go/04-methods-and-interfaces|Methods and Interfaces]] — interfaces in the Go course
 - [[languages/02-go/11-testing-and-benchmarking|Testing and Benchmarking]] — `go test` in depth
 - [[backend/frameworks/express/05-wiring-dependencies|The same lesson in Express]]

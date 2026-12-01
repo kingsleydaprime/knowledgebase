@@ -1,0 +1,14 @@
+{
+  "lesson": "backend/04-structuring-a-backend/07-dependency-injection-1/in-other-languages.md",
+  "run": [
+    [
+      "python3",
+      "-m",
+      "unittest"
+    ]
+  ],
+  "embedded": [
+    "audit.py",
+    "test_audit.py"
+  ]
+}

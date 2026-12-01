@@ -1,0 +1,48 @@
+<svg role="img" width="458pt" height="220pt"
+ viewBox="0.00 0.00 458.00 220.00" xmlns="http://www.w3.org/2000/svg">
+<title>shared/ imports "just one helper" from orders: now every feature depends on orders</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 202.25)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-202.25 440.35,-202.25 440.35,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M94.35,-184.25C94.35,-184.25 12,-184.25 12,-184.25 6,-184.25 0,-178.25 0,-172.25 0,-172.25 0,-160.25 0,-160.25 0,-154.25 6,-148.25 12,-148.25 12,-148.25 94.35,-148.25 94.35,-148.25 100.35,-148.25 106.35,-154.25 106.35,-160.25 106.35,-160.25 106.35,-172.25 106.35,-172.25 106.35,-178.25 100.35,-184.25 94.35,-184.25"/>
+<text xml:space="preserve" text-anchor="middle" x="53.18" y="-160.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">features/menu</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M220.48,-115.25C220.48,-115.25 177.88,-115.25 177.88,-115.25 171.88,-115.25 165.88,-109.25 165.88,-103.25 165.88,-103.25 165.88,-91.25 165.88,-91.25 165.88,-85.25 171.88,-79.25 177.88,-79.25 177.88,-79.25 220.48,-79.25 220.48,-79.25 226.48,-79.25 232.48,-85.25 232.48,-91.25 232.48,-91.25 232.48,-103.25 232.48,-103.25 232.48,-109.25 226.48,-115.25 220.48,-115.25"/>
+<text xml:space="preserve" text-anchor="middle" x="199.18" y="-91.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">shared/</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M91.53,-147.65C111.64,-138.42 136.32,-127.1 156.96,-117.62"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="158.06,-120.2 164.17,-114.32 155.73,-115.11 158.06,-120.2"/>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M254.6,-184.25C254.6,-184.25 143.75,-184.25 143.75,-184.25 137.75,-184.25 131.75,-178.25 131.75,-172.25 131.75,-172.25 131.75,-160.25 131.75,-160.25 131.75,-154.25 137.75,-148.25 143.75,-148.25 143.75,-148.25 254.6,-148.25 254.6,-148.25 260.6,-148.25 266.6,-154.25 266.6,-160.25 266.6,-160.25 266.6,-172.25 266.6,-172.25 266.6,-178.25 260.6,-184.25 254.6,-184.25"/>
+<text xml:space="preserve" text-anchor="middle" x="199.18" y="-160.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">features/customers</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M199.18,-147.65C199.18,-140.67 199.18,-132.49 199.18,-124.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="201.98,-125.02 199.18,-117.02 196.38,-125.02 201.98,-125.02"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M410.35,-184.25C410.35,-184.25 304,-184.25 304,-184.25 298,-184.25 292,-178.25 292,-172.25 292,-172.25 292,-160.25 292,-160.25 292,-154.25 298,-148.25 304,-148.25 304,-148.25 410.35,-148.25 410.35,-148.25 416.35,-148.25 422.35,-154.25 422.35,-160.25 422.35,-160.25 422.35,-172.25 422.35,-172.25 422.35,-178.25 416.35,-184.25 410.35,-184.25"/>
+<text xml:space="preserve" text-anchor="middle" x="357.18" y="-160.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">features/payments</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M315.66,-147.65C292.8,-137.95 264.48,-125.94 241.49,-116.2"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="242.82,-113.72 234.36,-113.17 240.63,-118.87 242.82,-113.72"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M242.98,-36C242.98,-36 155.38,-36 155.38,-36 149.38,-36 143.38,-30 143.38,-24 143.38,-24 143.38,-12 143.38,-12 143.38,-6 149.38,0 155.38,0 155.38,0 242.98,0 242.98,0 248.98,0 254.98,-6 254.98,-12 254.98,-12 254.98,-24 254.98,-24 254.98,-30 248.98,-36 242.98,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="199.18" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">features/orders</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#dc2626" stroke-width="2" d="M165.43,-82.54C152.01,-74.88 141.17,-64.38 147.93,-52 149.57,-48.98 151.63,-46.2 153.96,-43.64"/>
+<polygon fill="#dc2626" stroke="#dc2626" stroke-width="2" points="155.4,-46.11 159.42,-38.65 151.63,-41.97 155.4,-46.11"/>
+<text xml:space="preserve" text-anchor="middle" x="185.05" y="-52.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">formatReceipt()</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M220.19,-36.54C226.89,-44.3 231.74,-53.8 228.18,-63.25 227.13,-66.03 225.72,-68.73 224.1,-71.31"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="222.08,-69.33 219.59,-77.43 226.59,-72.65 222.08,-69.33"/>
+</g>
+</g>
+</svg>

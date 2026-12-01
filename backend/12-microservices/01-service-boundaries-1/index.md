@@ -18,7 +18,7 @@ So whenever orders needs menu data, it chooses between two ways. **Ask**: call t
 ## Before you start
 <!-- bite: 45ea4d69-59ae-477b-9605-3e63885e7517 -->
 
-You should have finished [[backend/11-system-design/index|section 11, System Design]], especially [[backend/11-system-design/09-event-driven-architecture-2/index|Event-Driven Architecture 2]], and read [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index|Modular Monolith to Services]].
+You should have finished [[backend/11-system-design/index|section 11, System Design]], especially [[backend/11-system-design/09-event-driven-architecture-2/index|Event-Driven Architecture 2]], and read [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/index|Modular Monolith to Services]].
 
 After this lesson you will be able to:
 
@@ -280,7 +280,7 @@ Each call between services costs time and can fail, and the price lookup was one
 ## Related
 <!-- bite: 623b89d4-2810-4992-963d-09c7b12ea1b4 -->
 
-- [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index|Modular Monolith to Services]]: drawing the lines inside one codebase first.
+- [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/index|Modular Monolith to Services]]: drawing the lines inside one codebase first.
 - [[backend/11-system-design/09-event-driven-architecture-2/index|Event-Driven Architecture 2]]: keeping a copy right when events come late or twice.
 - [[architecture/03-architectural-patterns/01-monolith-microservices-serverless/index|Monolith, Microservices, Serverless]]: when splitting is worth it.
 

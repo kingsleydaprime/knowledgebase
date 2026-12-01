@@ -203,7 +203,7 @@ Degrading helps: if only orders is required, the page is as available as orders.
 
 These measurements are the case against splitting too early. A boundary is worth its cost when the two sides change for different reasons, at different speeds, by different teams, or need to scale or fail separately: payments, with its own rules and auditors, is a good candidate. A boundary that every request crosses several times, in both directions, usually means one service has been cut in half.
 
-For most teams the better first step is a **modular monolith**: one deployable program with the same lines drawn inside it, as in [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index|Modular Monolith to Services]]. Modules call each other as functions, share one database with separate tables per module, and can be moved out later, one at a time, once a reason appears.
+For most teams the better first step is a **modular monolith**: one deployable program with the same lines drawn inside it, as in [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/index|Modular Monolith to Services]]. Modules call each other as functions, share one database with separate tables per module, and can be moved out later, one at a time, once a reason appears.
 
 **Lab:** these files are in `labs/typescript/` beside this lesson. From the vault root, `python3 labs/run.py service-boundaries-2/typescript` runs the checks and checks this page still shows the same code. It needs no services.
 
@@ -296,7 +296,7 @@ Once services are split, a change often has to reach more than one: an order sav
 <!-- bite: 4ff45aa0-eb3f-4c72-95ed-9403adaf51c1 -->
 
 - [[backend/12-microservices/01-service-boundaries-1/index|Service Boundaries 1]]: asking against copying.
-- [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index|Modular Monolith to Services]]: the lines inside one program.
+- [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/index|Modular Monolith to Services]]: the lines inside one program.
 - [[backend/12-microservices/08-api-gateways/index|API Gateways]]: putting one screen's calls together in one place.
 
 ## About this lesson

@@ -71,7 +71,7 @@ Here they are, in the order a request meets them:
 
 The last four stages do the work and shape what leaves.
 
-6. **The handler.** The only stage about *your product*. The other eight are plumbing. → [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|layers]]
+6. **The handler.** The only stage about *your product*. The other eight are plumbing. → [[backend/04-structuring-a-backend/01-layers-1/index|layers]]
 7. **Serialisation.** Turn the result into a response, through an explicit list of the fields that may leave.
 8. **Error mapping.** Turn whatever went wrong into a status code, in one place.
 9. **Response middleware.** Headers, the access log, metrics.
@@ -292,7 +292,7 @@ The onion says *how* stages run. But three of Mama Put's four bad weeks (the pas
 
 - [[backend/01-foundations/02-http-servers/index|HTTP Servers]]: the layer underneath.
 - [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|Runtime and Concurrency Models 1]]: how stage 6 actually runs, and what blocks it.
-- [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers]]: what stage 6 looks like inside.
+- [[backend/04-structuring-a-backend/01-layers-1/index|Layers]]: what stage 6 looks like inside.
 
 ## About this lesson
 <!-- bite: 95b1723a-c4f4-433f-8604-1d61700129e6 -->

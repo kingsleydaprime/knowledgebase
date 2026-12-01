@@ -1,0 +1,63 @@
+<svg role="img" width="1002pt" height="135pt"
+ viewBox="0.00 0.00 1002.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>Where the three layers grow in a real backend</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 116.54)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-116.54 984.1,-116.54 984.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M123.6,-67.54C123.6,-67.54 12,-67.54 12,-67.54 6,-67.54 0,-61.54 0,-55.54 0,-55.54 0,-42.46 0,-42.46 0,-36.46 6,-30.46 12,-30.46 12,-30.46 123.6,-30.46 123.6,-30.46 129.6,-30.46 135.6,-36.46 135.6,-42.46 135.6,-42.46 135.6,-55.54 135.6,-55.54 135.6,-61.54 129.6,-67.54 123.6,-67.54"/>
+<text xml:space="preserve" text-anchor="middle" x="67.8" y="-50.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">middleware</text>
+<text xml:space="preserve" text-anchor="middle" x="67.8" y="-36.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">logging, auth, limits</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M359.45,-67.54C359.45,-67.54 179.6,-67.54 179.6,-67.54 173.6,-67.54 167.6,-61.54 167.6,-55.54 167.6,-55.54 167.6,-42.46 167.6,-42.46 167.6,-36.46 173.6,-30.46 179.6,-30.46 179.6,-30.46 359.45,-30.46 359.45,-30.46 365.45,-30.46 371.45,-36.46 371.45,-42.46 371.45,-42.46 371.45,-55.54 371.45,-55.54 371.45,-61.54 365.45,-67.54 359.45,-67.54"/>
+<text xml:space="preserve" text-anchor="middle" x="269.52" y="-50.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">request DTO</text>
+<text xml:space="preserve" text-anchor="middle" x="269.52" y="-36.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the shape that crosses the API</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M136.14,-49C143.15,-49 150.39,-49 157.72,-49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="157.52,-51.8 165.52,-49 157.52,-46.2 157.52,-51.8"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M468.55,-67C468.55,-67 415.45,-67 415.45,-67 409.45,-67 403.45,-61 403.45,-55 403.45,-55 403.45,-43 403.45,-43 403.45,-37 409.45,-31 415.45,-31 415.45,-31 468.55,-31 468.55,-31 474.55,-31 480.55,-37 480.55,-43 480.55,-43 480.55,-55 480.55,-55 480.55,-61 474.55,-67 468.55,-67"/>
+<text xml:space="preserve" text-anchor="middle" x="442" y="-43.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">controller</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M371.66,-49C379.25,-49 386.67,-49 393.66,-49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="393.39,-51.8 401.39,-49 393.39,-46.2 393.39,-51.8"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M653.4,-67.54C653.4,-67.54 524.55,-67.54 524.55,-67.54 518.55,-67.54 512.55,-61.54 512.55,-55.54 512.55,-55.54 512.55,-42.46 512.55,-42.46 512.55,-36.46 518.55,-30.46 524.55,-30.46 524.55,-30.46 653.4,-30.46 653.4,-30.46 659.4,-30.46 665.4,-36.46 665.4,-42.46 665.4,-42.46 665.4,-55.54 665.4,-55.54 665.4,-61.54 659.4,-67.54 653.4,-67.54"/>
+<text xml:space="preserve" text-anchor="middle" x="588.98" y="-50.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mapper</text>
+<text xml:space="preserve" text-anchor="middle" x="588.98" y="-36.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">DTO ↔ domain ↔ row</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M481.09,-49C487.82,-49 495.05,-49 502.48,-49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="502.45,-51.8 510.45,-49 502.45,-46.2 502.45,-51.8"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M749.75,-67C749.75,-67 709.4,-67 709.4,-67 703.4,-67 697.4,-61 697.4,-55 697.4,-55 697.4,-43 697.4,-43 697.4,-37 703.4,-31 709.4,-31 709.4,-31 749.75,-31 749.75,-31 755.75,-31 761.75,-37 761.75,-43 761.75,-43 761.75,-55 761.75,-55 761.75,-61 755.75,-67 749.75,-67"/>
+<text xml:space="preserve" text-anchor="middle" x="729.58" y="-43.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">service</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M665.76,-49C673.32,-49 680.78,-49 687.77,-49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="687.46,-51.8 695.46,-49 687.46,-46.2 687.46,-51.8"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M954.1,-98.54C954.1,-98.54 805.75,-98.54 805.75,-98.54 799.75,-98.54 793.75,-92.54 793.75,-86.54 793.75,-86.54 793.75,-73.46 793.75,-73.46 793.75,-67.46 799.75,-61.46 805.75,-61.46 805.75,-61.46 954.1,-61.46 954.1,-61.46 960.1,-61.46 966.1,-67.46 966.1,-73.46 966.1,-73.46 966.1,-86.54 966.1,-86.54 966.1,-92.54 960.1,-98.54 954.1,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="879.93" y="-81.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">domain model</text>
+<text xml:space="preserve" text-anchor="middle" x="879.93" y="-67.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Order keeps its own rules</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M762.4,-55.65C769.07,-57.04 776.43,-58.58 784.1,-60.19"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="783.36,-62.89 791.76,-61.79 784.5,-57.41 783.36,-62.89"/>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M908.35,-36C908.35,-36 851.5,-36 851.5,-36 845.5,-36 839.5,-30 839.5,-24 839.5,-24 839.5,-12 839.5,-12 839.5,-6 845.5,0 851.5,0 851.5,0 908.35,0 908.35,0 914.35,0 920.35,-6 920.35,-12 920.35,-12 920.35,-24 920.35,-24 920.35,-30 914.35,-36 908.35,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="879.93" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">repository</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M762.4,-42.35C781.99,-38.26 807.51,-32.92 829.67,-28.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="830.2,-31.04 837.46,-26.67 829.05,-25.56 830.2,-31.04"/>
+</g>
+</g>
+</svg>

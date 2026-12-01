@@ -1,41 +1,57 @@
 # 04. Structuring a Backend
 
-**The section that makes this a course rather than a framework tutorial.** Every backend, in every language, faces the same structural questions — and the answers are the same whether you're writing NestJS, Spring, FastAPI, or Axum. Frameworks disagree about syntax and agree almost entirely about shape.
+**This section is about the shape of a backend's code: which job each file does, which folder it lives in, how the pieces get connected, which way the imports point, and when one part should become a separate program.**
 
-Read in order; each note assumes the previous.
+Every backend, in every language, faces the same questions about shape, and frameworks disagree about the syntax far more than about the answers. So this is the section that makes the subject a course rather than a framework tutorial. It starts inside one request (controller, service, repository), grows to the folders, then the wiring, then the direction of every import, and ends at the scale of a whole system: one program or many.
 
-1. [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers — Controllers, Services, Repositories]] — **[Beginner→Intermediate]** — the three jobs every backend separates, the rule that tells you when you've broken it, and the honest caveats (anaemic pass-through services, the "swappable database" myth)
-   - [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/in-other-languages|…in other languages]] — **[Beginner→Intermediate]** — each framework's names for the layers, and exceptions vs error values vs `Result` vs return codes for domain errors
-2. [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/index|Organising by Layer vs by Feature]] — **[Beginner→Intermediate]** — the folder argument that isn't bikeshedding: change locality, deletability, and how `shared/` rots
-   - [[backend/04-structuring-a-backend/02-organising-by-layer-vs-by-feature/in-compiled-languages|…in Go, Java, Rust, C, C++ and C#]] — **[Intermediate]** — the companion: where the compiler or build system enforces the boundary itself, and why by-layer switches it off
-3. [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index|Dependency Injection & Wiring]] — **[Intermediate]** — being handed your tools instead of making them; constructor injection, when interfaces earn their keep, and the scope bugs
-   - [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/in-other-languages|…in other languages]] — **[Intermediate]** — Spring and .NET containers, Go and Rust by hand, C's function-pointer structs, and which languages catch the scope bug
-4. [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index|Hexagonal & Clean Architecture]] — **[Intermediate→Advanced]** — inverting the dependency so business rules depend on nothing; four names for one idea, and an honest account of what it costs
-   - [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/in-other-languages|…in other languages]] — **[Intermediate→Advanced]** — ports per language, and making the build enforce the dependency rule
-5. [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index|Modular Monolith → Services]] — **[Intermediate→Advanced]** — where boundaries actually belong, why to discover them in the cheap medium first, and what changes the moment a call crosses a network
+## Lessons
 
-   - [[backend/04-structuring-a-backend/05-modular-monolith-to-services/in-other-languages|…in other languages]] — **[Intermediate→Advanced]** — each ecosystem's event plumbing, and the idempotent consumer in seven languages
+Each lesson adds a file to `api/` with only Node's built-in modules, and a TypeScript lab that checks it; the lessons on folders run real ESLint, Django and Flask projects as well. The lessons are written first and run later: each new lab says so at the end until it has been run. They were rewritten to the course standard on 2026-12-01 from the five August 2026 notes, which kept their ids in lessons 01, 03, 07, 09 and 11. The labs those notes had already run (ESLint, Django, Flask, the scope bug, the checkout, the event bus) moved with their code and still match it word for word.
 
-## The through-line
+### Layers
 
-All five notes are one question at different scales:
+1. [[backend/04-structuring-a-backend/01-layers-1/index|01 — Layers 1: Controllers, Services and Repositories]]: what each layer may and may not know, a service that throws `SoldOutError` instead of a 409, and Ada's 1 jollof and 5 egusi refused without touching the pot.
+2. [[backend/04-structuring-a-backend/02-layers-2/index|02 — Layers 2: The Controller, a Second Way In, and Where Layers Go Wrong]]: one error becoming a 409 for the app and "retry" for the WhatsApp bot, a 10-plate rule written once, and the anaemic service, the swappable-database myth and the leaky ORM.
 
-> **What depends on what, and can you change one thing without changing everything else?**
+### Organising by layer or by feature
 
-- Note 1: within a request — the controller depends on the service, not the reverse.
-- Note 2: within a codebase — a feature's files depend on each other, not on every other feature.
-- Note 3: within a class — declare what you need instead of constructing it.
-- Note 4: within an application — the domain depends on nothing.
-- Note 5: within a system — a module's boundary is a function call or a network call.
+3. [[backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index|03 — Organising by Layer vs by Feature 1: One Change, Counted]]: a discount change opening 5 folders by layer and 1 by feature, the composition root, a boundary checker by hand, and how `shared/` rots.
+4. [[backend/04-structuring-a-backend/04-organising-by-layer-vs-by-feature-2/index|04 — Organising by Layer vs by Feature 2: Express and React]]: feature folders, one `app.use` per feature, the slot pattern, and ESLint making a forbidden import fail.
+5. [[backend/04-structuring-a-backend/05-organising-by-layer-vs-by-feature-3/index|05 — Organising by Layer vs by Feature 3: NestJS and Django]]: modules that hide what they don't export, Django apps, and why a by-layer Django project is expensive to split.
+6. [[backend/04-structuring-a-backend/06-organising-by-layer-vs-by-feature-4/index|06 — Organising by Layer vs by Feature 4: Flask, the Compiled Languages, and Eleven Stacks]]: blueprints and `extensions.py`, why by layer switches off the compiler's boundary, and the seven common mistakes.
 
-Get the direction of dependency right and most structural questions answer themselves.
+### Dependency injection
 
-## The pragmatic summary
+7. [[backend/04-structuring-a-backend/07-dependency-injection-1/index|07 — Dependency Injection 1: Be Handed Your Tools]]: a service handed its pots and its SMS sender, one composition root, and tests with fakes and no network.
+8. [[backend/04-structuring-a-backend/08-dependency-injection-2/index|08 — Dependency Injection 2: The Scope Bug and Other Ways It Goes Wrong]]: Ada's audit entry written as Bola's, two fixes, cycles, the service locator and over-abstraction.
 
-If you read nothing else: **default to layered + by-feature + constructor injection.** Add hexagonal only where the business rules are genuinely complex. Stay a modular monolith until you have a named reason to split — and enforce your module boundaries with a linter, because boundaries maintained by discipline don't survive a deadline.
+### Hexagonal and clean architecture
+
+9. [[backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/index|09 — Hexagonal and Clean Architecture 1: Turning the Arrow Round]]: ports in the domain, adapters pointing in, and Mama Put's pricing rules as pure functions, where a ₦500 discount brings back a ₦500 delivery fee.
+10. [[backend/04-structuring-a-backend/10-hexagonal-and-clean-architecture-2/index|10 — Hexagonal and Clean Architecture 2: A Checkout With Ports, and What It Costs]]: two ports, two in-memory adapters, a one-line check of the dependency rule, 7 files against 3, and the cheap middle ground.
+
+### One program or many
+
+11. [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/index|11 — Modular Monolith to Services 1: Find the Walls First]]: what microservices buy and cost, the four rules of a modular monolith, named reasons to extract, and moving payments out 10%, 25%, 50% at a time.
+12. [[backend/04-structuring-a-backend/12-modular-monolith-to-services-2/index|12 — Modular Monolith to Services 2: What the Network Changes]]: 10 calls making 9.6% of requests slow, and a broker that credits a ₦5,000 payment twice until the consumer is idempotent.
+
+## In other languages
+
+Four lessons have a companion page with the same ideas, and a lab, in Python, Go, Java, Rust, C, C++ and C#: [[backend/04-structuring-a-backend/01-layers-1/in-other-languages|layers]], [[backend/04-structuring-a-backend/06-organising-by-layer-vs-by-feature-4/in-compiled-languages|feature folders in compiled languages]], [[backend/04-structuring-a-backend/07-dependency-injection-1/in-other-languages|dependency injection]], [[backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/in-other-languages|hexagonal architecture]] and [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/in-other-languages|the modular monolith]].
+
+## By the end you'll be able to
+
+Put each rule, query and status code in the right layer; lay a backend out by feature in your framework and make a forbidden import fail the build; wire an app by hand in one composition root and test it with fakes; find and fix the scope bug; turn a dependency round with a port, and say when that's worth its cost; and argue, with reasons, whether a module should stay in the monolith or become a service. Your `api/` folder will have `orders.ts`, `http.ts`, `queue.ts`, `layout.ts`, `wiring.ts`, `scope.ts`, `domain/pricing.ts`, a small hexagonal checkout, `strangler.ts` and an event bus, each with its tests.
+
+## The three rules
+
+1. **Every arrow points inward, toward the business rules.** A service that knows about HTTP, or a domain that imports the database, has its arrow backwards.
+2. **Organise around the shape of the work.** Work arrives one feature at a time, so the folders should too.
+3. **Enforce boundaries with a tool, not with discipline.** Get them right in one program, where mistakes are cheap, before you put a network across them.
 
 ## Related
-- [[backend/index|Backend course]] · [[backend/01-foundations/index|01 — Foundations]]
-- [[backend/frameworks/index|frameworks/]] — how Nest, Spring, FastAPI and others implement all of this
-- [[architecture/index|Architecture]] — the same questions at system scale
-- [[concepts/02-design-patterns/index|Design Patterns]] — repository, adapter, facade
+
+- [[backend/index|Backend subject]] · [[backend/01-foundations/index|01. Foundations]]: the request lifecycle these layers live inside.
+- [[backend/frameworks/index|The framework subjects]]: how Express, NestJS, Django, Spring and others do all of this.
+- [[architecture/index|Architecture]]: the same questions at the scale of a whole system.
+- [[concepts/02-design-patterns/index|Design Patterns]]: repository, adapter, facade.

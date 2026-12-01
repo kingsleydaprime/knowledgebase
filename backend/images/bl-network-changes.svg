@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 230" width="790" height="230" role="img">
+<title>What changes the moment a function call becomes a network call</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="20.0" width="280.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="39.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">in one program</text>
+<rect x="300.0" y="20.0" width="470.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="308.0" y="39.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">across a network</text>
+<rect x="20.0" y="50.0" width="280.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="69.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the call returns or throws</text>
+<rect x="300.0" y="50.0" width="470.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="308.0" y="69.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">it can fail, hang or be slow: timeouts, retries, circuit breakers</text>
+<rect x="20.0" y="80.0" width="280.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="99.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">one database transaction</text>
+<rect x="300.0" y="80.0" width="470.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="308.0" y="99.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">no transaction: a saga with undo steps</text>
+<rect x="20.0" y="110.0" width="280.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">each event handled once</text>
+<rect x="300.0" y="110.0" width="470.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="308.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">at least once: consumers must be idempotent</text>
+<rect x="20.0" y="140.0" width="280.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="159.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">change a signature, fix every caller</text>
+<rect x="300.0" y="140.0" width="470.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="308.0" y="159.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">every change needs a backward-compatible rollout</text>
+<rect x="20.0" y="170.0" width="280.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="28.0" y="189.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">one stack trace</text>
+<rect x="300.0" y="170.0" width="470.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="308.0" y="189.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">distributed tracing, set up before you need it</text>
+</svg>

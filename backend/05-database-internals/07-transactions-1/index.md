@@ -157,7 +157,7 @@ On your laptop, one request at a time, the pool usually hands the same connectio
 ## Where the transaction goes
 <!-- bite: 30dc7867-c603-4e61-86f4-9248ede226e3 -->
 
-1. **Around one unit of business work**, in the service layer, not in each repository function. "Place an order" knows that stock, order and payment belong together; `insertPayment` doesn't. [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers]] shows where that layer sits.
+1. **Around one unit of business work**, in the service layer, not in each repository function. "Place an order" knows that stock, order and payment belong together; `insertPayment` doesn't. [[backend/04-structuring-a-backend/01-layers-1/index|Layers]] shows where that layer sits.
 2. **As short as possible.** While a transaction is open, the rows it changed are locked, and other requests that want them wait. [[backend/05-database-internals/08-transactions-2/index|Transactions 2]] measures that wait.
 3. **Never around a call to another service.** Don't call the payment provider, send an email or upload a file between `BEGIN` and `COMMIT`. If the provider takes 30 seconds, your rows are locked for 30 seconds; and if you roll back, the email has still gone. Do the outside call before or after, and use the [[architecture/04-distributed-systems/10-distributed-transactions|outbox pattern]] for "save this and tell someone" when both must happen.
 
@@ -250,7 +250,7 @@ A transaction makes three writes one. It doesn't stop two transactions from gett
 <!-- bite: 53ec73a3-b66d-4f18-bb4c-d2a76fb0ffbb -->
 
 - [[databases/08-transactions-and-acid/index|Transactions and ACID]]: what each of the four promises means, in depth.
-- [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index|Layers]]: why the service layer owns the transaction.
+- [[backend/04-structuring-a-backend/01-layers-1/index|Layers]]: why the service layer owns the transaction.
 - [[architecture/04-distributed-systems/10-distributed-transactions|Distributed transactions]]: when the work spans more than one database.
 
 ## About this lesson

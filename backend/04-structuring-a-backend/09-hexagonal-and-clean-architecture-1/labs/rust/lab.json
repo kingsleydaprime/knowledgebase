@@ -1,0 +1,23 @@
+{
+  "lesson": "backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/in-other-languages.md",
+  "run": [
+    [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    [
+      "cargo",
+      "test",
+      "--quiet"
+    ],
+    [
+      "sh",
+      "check-direction.sh"
+    ]
+  ],
+  "embedded": [
+    "adapters/Cargo.toml",
+    "domain/src/lib.rs"
+  ]
+}

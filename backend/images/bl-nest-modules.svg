@@ -1,0 +1,44 @@
+<svg role="img" width="687pt" height="159pt"
+ viewBox="0.00 0.00 687.00 159.00" xmlns="http://www.w3.org/2000/svg">
+<title>NestJS: a module exports what others may inject; the rest stays private</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 140.66)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-140.66 669.35,-140.66 669.35,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="black" points="351.57,-37.66 351.57,-114.66 643.35,-114.66 643.35,-37.66 351.57,-37.66"/>
+<text xml:space="preserve" text-anchor="middle" x="497.46" y="-97.36" font-family="Helvetica,Arial,sans-serif" font-size="14.00">UsersModule</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="black" points="0,-32.66 0,-107.66 251.5,-107.66 251.5,-32.66 0,-32.66"/>
+<text xml:space="preserve" text-anchor="middle" x="125.75" y="-90.36" font-family="Helvetica,Arial,sans-serif" font-size="14.00">OrdersModule, imports: [UsersModule]</text>
+</g>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M449.43,-83.2C449.43,-83.2 371.57,-83.2 371.57,-83.2 365.57,-83.2 359.57,-77.2 359.57,-71.2 359.57,-71.2 359.57,-58.12 359.57,-58.12 359.57,-52.12 365.57,-46.12 371.57,-46.12 371.57,-46.12 449.43,-46.12 449.43,-46.12 455.43,-46.12 461.43,-52.12 461.43,-58.12 461.43,-58.12 461.43,-71.2 461.43,-71.2 461.43,-77.2 455.43,-83.2 449.43,-83.2"/>
+<text xml:space="preserve" text-anchor="middle" x="410.5" y="-65.81" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UsersService</text>
+<text xml:space="preserve" text-anchor="middle" x="410.5" y="-52.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(exported)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M623.35,-83.2C623.35,-83.2 526.75,-83.2 526.75,-83.2 520.75,-83.2 514.75,-77.2 514.75,-71.2 514.75,-71.2 514.75,-58.12 514.75,-58.12 514.75,-52.12 520.75,-46.12 526.75,-46.12 526.75,-46.12 623.35,-46.12 623.35,-46.12 629.35,-46.12 635.35,-52.12 635.35,-58.12 635.35,-58.12 635.35,-71.2 635.35,-71.2 635.35,-77.2 629.35,-83.2 623.35,-83.2"/>
+<text xml:space="preserve" text-anchor="middle" x="575.05" y="-65.81" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UsersRepository</text>
+<text xml:space="preserve" text-anchor="middle" x="575.05" y="-52.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(private)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M462.04,-64.66C475.57,-64.66 490.44,-64.66 504.79,-64.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="504.62,-67.46 512.62,-64.66 504.62,-61.86 504.62,-67.46"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M166.8,-76.66C166.8,-76.66 83.7,-76.66 83.7,-76.66 77.7,-76.66 71.7,-70.66 71.7,-64.66 71.7,-64.66 71.7,-52.66 71.7,-52.66 71.7,-46.66 77.7,-40.66 83.7,-40.66 83.7,-40.66 166.8,-40.66 166.8,-40.66 172.8,-40.66 178.8,-46.66 178.8,-52.66 178.8,-52.66 178.8,-64.66 178.8,-64.66 178.8,-70.66 172.8,-76.66 166.8,-76.66"/>
+<text xml:space="preserve" text-anchor="middle" x="125.25" y="-53.06" font-family="Helvetica,Arial,sans-serif" font-size="13.00">OrdersService</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#059669" d="M179.19,-59.78C227.63,-60.81 299.23,-62.33 349.71,-63.39"/>
+<polygon fill="#059669" stroke="#059669" points="349.62,-66.19 357.68,-63.56 349.74,-60.59 349.62,-66.19"/>
+<text xml:space="preserve" text-anchor="middle" x="291.38" y="-63.52" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#059669">injects: works</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#dc2626" stroke-dasharray="5,2" d="M175.34,-40.1C244.66,-16.59 374.72,17.62 481.75,-11.16 503.31,-16.96 525.03,-29.16 541.98,-40.44"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="539.98,-42.47 548.17,-44.68 543.15,-37.85 539.98,-42.47"/>
+<text xml:space="preserve" text-anchor="middle" x="410.5" y="-23.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">injects: Nest can&#39;t resolve</text>
+<text xml:space="preserve" text-anchor="middle" x="410.5" y="-11.96" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">dependencies; app won&#39;t start</text>
+</g>
+</g>
+</svg>

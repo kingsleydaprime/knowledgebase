@@ -1,0 +1,37 @@
+<svg role="img" width="798pt" height="107pt"
+ viewBox="0.00 0.00 798.00 107.00" xmlns="http://www.w3.org/2000/svg">
+<title>payments and orders share only the event's shape; the bus can change underneath</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 89.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-89.08 779.8,-89.08 779.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M179.1,-37.08C179.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 179.1,0 179.1,0 185.1,0 191.1,-6 191.1,-12 191.1,-12 191.1,-25.08 191.1,-25.08 191.1,-31.08 185.1,-37.08 179.1,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="95.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payments/api.ts</text>
+<text xml:space="preserve" text-anchor="middle" x="95.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">recordSuccess(o1, 500,000)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M579.2,-71.08C579.2,-71.08 268.85,-71.08 268.85,-71.08 262.85,-71.08 256.85,-65.08 256.85,-59.08 256.85,-59.08 256.85,-46 256.85,-46 256.85,-40 262.85,-34 268.85,-34 268.85,-34 579.2,-34 579.2,-34 585.2,-34 591.2,-40 591.2,-46 591.2,-46 591.2,-59.08 591.2,-59.08 591.2,-65.08 585.2,-71.08 579.2,-71.08"/>
+<text xml:space="preserve" text-anchor="middle" x="424.02" y="-53.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">shared/bus.ts</text>
+<text xml:space="preserve" text-anchor="middle" x="424.02" y="-40.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PaymentSucceeded { eventId, orderId, amountKobo }</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M191.42,-28.42C208.97,-30.25 227.81,-32.21 246.89,-34.2"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="246.52,-36.97 254.77,-35.02 247.1,-31.4 246.52,-36.97"/>
+<text xml:space="preserve" text-anchor="middle" x="223.97" y="-34.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">publish</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M749.8,-37.08C749.8,-37.08 666.7,-37.08 666.7,-37.08 660.7,-37.08 654.7,-31.08 654.7,-25.08 654.7,-25.08 654.7,-12 654.7,-12 654.7,-6 660.7,0 666.7,0 666.7,0 749.8,0 749.8,0 755.8,0 761.8,-6 761.8,-12 761.8,-12 761.8,-25.08 761.8,-25.08 761.8,-31.08 755.8,-37.08 749.8,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="708.25" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders/api.ts</text>
+<text xml:space="preserve" text-anchor="middle" x="708.25" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">paidSoFar(o1)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M584.28,-33.35C605.68,-30.78 626.52,-28.27 644.77,-26.07"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="644.96,-28.86 652.57,-25.13 644.29,-23.3 644.96,-28.86"/>
+<text xml:space="preserve" text-anchor="middle" x="622.95" y="-31.31" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">deliver</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#dc2626" stroke-dasharray="5,2" d="M654.14,-13.97C634.39,-12.48 611.79,-11.02 591.2,-10.29 442.69,-5.02 405.4,-6.47 256.85,-10.29 238.74,-10.76 219.49,-11.52 200.84,-12.39"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="200.82,-9.59 192.97,-12.77 201.09,-15.18 200.82,-9.59"/>
+<text xml:space="preserve" text-anchor="middle" x="424.02" y="-11.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">never imports</text>
+</g>
+</g>
+</svg>

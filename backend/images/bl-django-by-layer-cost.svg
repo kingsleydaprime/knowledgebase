@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 216" width="720" height="216" role="img">
+<title>Django by layer, one app called core, and what it costs later</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="185.0" y="30.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">one app, packages per layer</text>
+<rect x="30.0" y="44.0" width="310.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="40.0" y="61.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">every table named core_*</text>
+<rect x="30.0" y="78.0" width="310.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="40.0" y="95.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">one migration history for everything</text>
+<rect x="30.0" y="112.0" width="310.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="40.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">models/__init__.py must import every model</text>
+<rect x="30.0" y="146.0" width="310.0" height="26.0" fill="#fee2e2" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="40.0" y="163.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">splitting later: move models between apps</text>
+<text x="535.0" y="30.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">one app per feature</text>
+<rect x="380.0" y="44.0" width="310.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="390.0" y="61.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">tables orders_order, users_customer</text>
+<rect x="380.0" y="78.0" width="310.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="390.0" y="95.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">each app owns its migrations</text>
+<rect x="380.0" y="112.0" width="310.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="390.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">models found because the app is installed</text>
+<rect x="380.0" y="146.0" width="310.0" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="390.0" y="163.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">deleting an app is possible</text>
+</svg>

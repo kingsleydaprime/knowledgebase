@@ -1,0 +1,20 @@
+{
+  "lesson": "backend/04-structuring-a-backend/05-organising-by-layer-vs-by-feature-3/index.md",
+  "run": [
+    [
+      "uv",
+      "run",
+      "-q",
+      "--no-project",
+      "--with",
+      "django>=6.1,<6.2",
+      "python",
+      "manage.py",
+      "test"
+    ]
+  ],
+  "embedded": [
+    "core/models/__init__.py",
+    "core/urls.py"
+  ]
+}

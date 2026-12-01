@@ -10,16 +10,17 @@
 
 <!-- COVERAGE:START -->
 
-**40 of 628 single-language lessons have a companion.**
+**41 of 633 single-language lessons have a companion.**
 
-By area: backend 253 · dsa 67 · machine-learning 39 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · game-development 2 · programming-language-theory 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1 · research 1
+By area: backend 260 · dsa 67 · machine-learning 39 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · programming-language-theory 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1 · research 1
 
 | Priority | Lesson | Written in | Companion |
 |---|---|---|---|
-| SWE 101 core | [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index\|backend/04-structuring-a-backend/01-layers-controllers-services-repositories/index]] | TS/JS | [[backend/04-structuring-a-backend/01-layers-controllers-services-repositories/in-other-languages\|✅]] |
-| SWE 101 core | [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index\|backend/04-structuring-a-backend/03-dependency-injection-and-wiring/index]] | TS/JS | [[backend/04-structuring-a-backend/03-dependency-injection-and-wiring/in-other-languages\|✅]] |
-| SWE 101 core | [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index\|backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/index]] | TS/JS | [[backend/04-structuring-a-backend/04-hexagonal-and-clean-architecture/in-other-languages\|✅]] |
-| SWE 101 core | [[backend/04-structuring-a-backend/05-modular-monolith-to-services/index\|backend/04-structuring-a-backend/05-modular-monolith-to-services/index]] | TS/JS | [[backend/04-structuring-a-backend/05-modular-monolith-to-services/in-other-languages\|✅]] |
+| SWE 101 core | [[backend/04-structuring-a-backend/01-layers-1/index\|backend/04-structuring-a-backend/01-layers-1/index]] | TS/JS | [[backend/04-structuring-a-backend/01-layers-1/in-other-languages\|✅]] |
+| SWE 101 core | [[backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index\|backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index]] | TS/JS | [[backend/04-structuring-a-backend/06-organising-by-layer-vs-by-feature-4/in-compiled-languages\|✅]] |
+| SWE 101 core | [[backend/04-structuring-a-backend/07-dependency-injection-1/index\|backend/04-structuring-a-backend/07-dependency-injection-1/index]] | TS/JS | [[backend/04-structuring-a-backend/07-dependency-injection-1/in-other-languages\|✅]] |
+| SWE 101 core | [[backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/index\|backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/index]] | TS/JS | [[backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/in-other-languages\|✅]] |
+| SWE 101 core | [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/index\|backend/04-structuring-a-backend/11-modular-monolith-to-services-1/index]] | TS/JS | [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/in-other-languages\|✅]] |
 | SWE 101 core | [[backend/15-testing-and-hardening/01-backend-best-practices/index\|backend/15-testing-and-hardening/01-backend-best-practices/index]] | TS/JS | [[backend/15-testing-and-hardening/01-backend-best-practices/in-other-languages\|✅]] |
 | SWE 101 core | [[concepts/01-best-practices/03-testing-fundamentals/index\|concepts/01-best-practices/03-testing-fundamentals/index]] | TS/JS | [[concepts/01-best-practices/03-testing-fundamentals/in-other-languages\|✅]] |
 | SWE 101 core | [[concepts/01-best-practices/06-coupling-and-cohesion/index\|concepts/01-best-practices/06-coupling-and-cohesion/index]] | TS/JS | [[concepts/01-best-practices/06-coupling-and-cohesion/in-other-languages\|✅]] |
@@ -107,6 +108,12 @@ By area: backend 253 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | other | [[backend/03-api-engineering/07-rate-limiting-2/index\|backend/03-api-engineering/07-rate-limiting-2/index]] | TS/JS | — |
 | other | [[backend/03-api-engineering/08-idempotency-and-retries-1/index\|backend/03-api-engineering/08-idempotency-and-retries-1/index]] | TS/JS | — |
 | other | [[backend/03-api-engineering/09-idempotency-and-retries-2/index\|backend/03-api-engineering/09-idempotency-and-retries-2/index]] | TS/JS | — |
+| other | [[backend/04-structuring-a-backend/02-layers-2/index\|backend/04-structuring-a-backend/02-layers-2/index]] | TS/JS | — |
+| other | [[backend/04-structuring-a-backend/04-organising-by-layer-vs-by-feature-2/index\|backend/04-structuring-a-backend/04-organising-by-layer-vs-by-feature-2/index]] | TS/JS | — |
+| other | [[backend/04-structuring-a-backend/06-organising-by-layer-vs-by-feature-4/index\|backend/04-structuring-a-backend/06-organising-by-layer-vs-by-feature-4/index]] | Python | — |
+| other | [[backend/04-structuring-a-backend/08-dependency-injection-2/index\|backend/04-structuring-a-backend/08-dependency-injection-2/index]] | TS/JS | — |
+| other | [[backend/04-structuring-a-backend/10-hexagonal-and-clean-architecture-2/index\|backend/04-structuring-a-backend/10-hexagonal-and-clean-architecture-2/index]] | TS/JS | — |
+| other | [[backend/04-structuring-a-backend/12-modular-monolith-to-services-2/index\|backend/04-structuring-a-backend/12-modular-monolith-to-services-2/index]] | TS/JS | — |
 | other | [[backend/05-database-internals/01-indexes-1/index\|backend/05-database-internals/01-indexes-1/index]] | TS/JS | — |
 | other | [[backend/05-database-internals/02-indexes-2/index\|backend/05-database-internals/02-indexes-2/index]] | TS/JS | — |
 | other | [[backend/05-database-internals/03-btrees-and-lsm-trees-1/index\|backend/05-database-internals/03-btrees-and-lsm-trees-1/index]] | TS/JS | — |
@@ -490,8 +497,6 @@ By area: backend 253 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | other | [[frontend/frameworks/threejs/06-camera-controls-and-raycasting\|frontend/frameworks/threejs/06-camera-controls-and-raycasting]] | TS/JS | — |
 | other | [[frontend/frameworks/threejs/07-react-three-fiber\|frontend/frameworks/threejs/07-react-three-fiber]] | TS/JS | — |
 | other | [[frontend/frameworks/threejs/08-performance-and-gotchas\|frontend/frameworks/threejs/08-performance-and-gotchas]] | TS/JS | — |
-| other | [[game-development/engines/unity/index\|game-development/engines/unity/index]] | C# | — |
-| other | [[game-development/engines/unreal/index\|game-development/engines/unreal/index]] | C++ | — |
 | other | [[hardware/03-embedded-systems\|hardware/03-embedded-systems]] | C | — |
 | other | [[how computers work\|how computers work]] | C | — |
 | other | [[how-computers-work/01-electricity/01-charge-current-and-voltage\|how-computers-work/01-electricity/01-charge-current-and-voltage]] | Python | — |

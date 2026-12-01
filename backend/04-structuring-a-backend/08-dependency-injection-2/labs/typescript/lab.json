@@ -1,0 +1,13 @@
+{
+  "lesson": "backend/04-structuring-a-backend/08-dependency-injection-2/index.md",
+  "run": [
+    [
+      "node",
+      "--test"
+    ]
+  ],
+  "embedded": [
+    "scope.ts",
+    "scope.test.ts"
+  ]
+}

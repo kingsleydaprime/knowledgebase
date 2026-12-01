@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 216" width="720" height="216" role="img">
+<title>Why by layer switches the compiler's boundary off (Go shown; Java, Rust and C# alike)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="185.0" y="30.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">by layer: a package per layer</text>
+<rect x="30.0" y="44.0" width="310.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="40.0" y="61.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">controllers/ imports services/</text>
+<rect x="30.0" y="78.0" width="310.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="40.0" y="95.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">services/ imports repositories/</text>
+<rect x="30.0" y="112.0" width="310.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="40.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">so every repository function is exported</text>
+<rect x="30.0" y="146.0" width="310.0" height="26.0" fill="#fee2e2" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="40.0" y="163.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">any package can call any repository</text>
+<text x="535.0" y="30.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">by feature: a package per feature</text>
+<rect x="380.0" y="44.0" width="310.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="390.0" y="61.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">orders/ holds handler, service, store</text>
+<rect x="380.0" y="78.0" width="310.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="390.0" y="95.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">store lives in orders/internal/</text>
+<rect x="380.0" y="112.0" width="310.0" height="26.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="390.0" y="129.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">only orders/ may import it</text>
+<rect x="380.0" y="146.0" width="310.0" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="390.0" y="163.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the compiler refuses anyone else</text>
+</svg>

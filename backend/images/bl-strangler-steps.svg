@@ -1,0 +1,60 @@
+<svg role="img" width="579pt" height="413pt"
+ viewBox="0.00 0.00 579.00 413.00" xmlns="http://www.w3.org/2000/svg">
+<title>The strangler fig: six steps, and the first three are reversible</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 395.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-395.08 560.6,-395.08 560.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M405.1,-377.08C405.1,-377.08 205.75,-377.08 205.75,-377.08 199.75,-377.08 193.75,-371.08 193.75,-365.08 193.75,-365.08 193.75,-353.08 193.75,-353.08 193.75,-347.08 199.75,-341.08 205.75,-341.08 205.75,-341.08 405.1,-341.08 405.1,-341.08 411.1,-341.08 417.1,-347.08 417.1,-353.08 417.1,-353.08 417.1,-365.08 417.1,-365.08 417.1,-371.08 411.1,-377.08 405.1,-377.08"/>
+<text xml:space="preserve" text-anchor="middle" x="305.43" y="-353.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. make payments a clean module</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M391.6,-309.08C391.6,-309.08 219.25,-309.08 219.25,-309.08 213.25,-309.08 207.25,-303.08 207.25,-297.08 207.25,-297.08 207.25,-285.08 207.25,-285.08 207.25,-279.08 213.25,-273.08 219.25,-273.08 219.25,-273.08 391.6,-273.08 391.6,-273.08 397.6,-273.08 403.6,-279.08 403.6,-285.08 403.6,-285.08 403.6,-297.08 403.6,-297.08 403.6,-303.08 397.6,-309.08 391.6,-309.08"/>
+<text xml:space="preserve" text-anchor="middle" x="305.43" y="-285.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. put one facade in front of it</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M305.43,-340.74C305.43,-333.97 305.43,-326.06 305.43,-318.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="308.23,-319.05 305.43,-311.05 302.63,-319.05 308.23,-319.05"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M405.1,-241.08C405.1,-241.08 205.75,-241.08 205.75,-241.08 199.75,-241.08 193.75,-235.08 193.75,-229.08 193.75,-229.08 193.75,-217.08 193.75,-217.08 193.75,-211.08 199.75,-205.08 205.75,-205.08 205.75,-205.08 405.1,-205.08 405.1,-205.08 411.1,-205.08 417.1,-211.08 417.1,-217.08 417.1,-217.08 417.1,-229.08 417.1,-229.08 417.1,-235.08 411.1,-241.08 405.1,-241.08"/>
+<text xml:space="preserve" text-anchor="middle" x="305.43" y="-217.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. give it its own tables: no joins in</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M305.43,-272.74C305.43,-265.97 305.43,-258.06 305.43,-250.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="308.23,-251.05 305.43,-243.05 302.63,-251.05 308.23,-251.05"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M314.85,-172.54C314.85,-172.54 12,-172.54 12,-172.54 6,-172.54 0,-166.54 0,-160.54 0,-160.54 0,-148.54 0,-148.54 0,-142.54 6,-136.54 12,-136.54 12,-136.54 314.85,-136.54 314.85,-136.54 320.85,-136.54 326.85,-142.54 326.85,-148.54 326.85,-148.54 326.85,-160.54 326.85,-160.54 326.85,-166.54 320.85,-172.54 314.85,-172.54"/>
+<text xml:space="preserve" text-anchor="middle" x="163.43" y="-148.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4. move it out, same interface, now over the network</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M268.12,-204.6C250.16,-196.18 228.46,-186.01 209.48,-177.12"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="210.78,-174.64 202.35,-173.78 208.4,-179.71 210.78,-174.64"/>
+</g>
+<g id="node7" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M530.6,-173.08C530.6,-173.08 364.25,-173.08 364.25,-173.08 358.25,-173.08 352.25,-167.08 352.25,-161.08 352.25,-161.08 352.25,-148 352.25,-148 352.25,-142 358.25,-136 364.25,-136 364.25,-136 530.6,-136 530.6,-136 536.6,-136 542.6,-142 542.6,-148 542.6,-148 542.6,-161.08 542.6,-161.08 542.6,-167.08 536.6,-173.08 530.6,-173.08"/>
+<text xml:space="preserve" text-anchor="middle" x="447.43" y="-155.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a fine place to stop:</text>
+<text xml:space="preserve" text-anchor="middle" x="447.43" y="-142.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a well&#45;kept modular monolith</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M342.73,-204.6C360.33,-196.35 381.53,-186.42 400.24,-177.65"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="401.21,-180.29 407.26,-174.36 398.83,-175.22 401.21,-180.29"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M279.98,-104C279.98,-104 46.88,-104 46.88,-104 40.88,-104 34.88,-98 34.88,-92 34.88,-92 34.88,-80 34.88,-80 34.88,-74 40.88,-68 46.88,-68 46.88,-68 279.98,-68 279.98,-68 285.98,-68 291.98,-74 291.98,-80 291.98,-80 291.98,-92 291.98,-92 291.98,-98 285.98,-104 279.98,-104"/>
+<text xml:space="preserve" text-anchor="middle" x="163.43" y="-80.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5. switch customers over a few at a time</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M163.43,-136.06C163.43,-129.31 163.43,-121.44 163.43,-114"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="166.23,-114.11 163.43,-106.11 160.63,-114.11 166.23,-114.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M266.85,-36C266.85,-36 60,-36 60,-36 54,-36 48,-30 48,-24 48,-24 48,-12 48,-12 48,-6 54,0 60,0 60,0 266.85,0 266.85,0 272.85,0 278.85,-6 278.85,-12 278.85,-12 278.85,-24 278.85,-24 278.85,-30 272.85,-36 266.85,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="163.43" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">6. delete the old path once it&#39;s quiet</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M163.43,-67.66C163.43,-60.89 163.43,-52.98 163.43,-45.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="166.23,-45.97 163.43,-37.97 160.63,-45.97 166.23,-45.97"/>
+</g>
+</g>
+</svg>
