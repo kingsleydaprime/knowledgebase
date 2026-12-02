@@ -27,7 +27,7 @@ That's **combinatorial explosion**: each new variable *multiplies* the number of
 
 It's the single biggest reason AI is hard, and it's why the rest of this subject spends so much time on clever search.
 
-## The kid version
+## Think of it like this
 <!-- bite: c65e948d-57ed-440c-aed1-0ecade9dc82b -->
 
 You're choosing an outfit: 3 shirts, 3 trousers, 3 pairs of shoes. That's $3 \times 3 \times 3 = 27$ outfits. Easy to try them all. Now add 3 caps, 3 watches and 3 bags: 729 outfits. Add a few more things, and you'd spend your whole life trying outfits on. So you don't try them all: you use rules of thumb, like "blue goes with brown", and only try the few that make sense.

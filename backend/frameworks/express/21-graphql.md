@@ -48,7 +48,7 @@ Six or seven round trips on a 3G connection in a market, each one waiting for th
 
 The phone team asks: can we ask for all of it, in one go?
 
-## The kid version
+## Think of it like this
 <!-- bite: 1f803762-197e-4eea-b757-4567f4405212 -->
 
 At a REST restaurant, the menu has set plates. Plate 1: rice, stew, chicken. Plate 2: beans, plantain. If you want rice *and* plantain, you order two plates and leave half of each.

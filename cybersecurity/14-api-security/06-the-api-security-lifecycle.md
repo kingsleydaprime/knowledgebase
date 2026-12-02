@@ -21,14 +21,14 @@ After this lesson you will be able to:
 2. Name the common misconfigurations (API8) and the unsafe-consumption risks (API10).
 3. Place the cross-cutting controls (gateway, WAF, secrets, logging) and build testing in — and say why BOLA needs manual testing.
 
-**Study route.** Read the kid version and the inventory problem, then misconfiguration, consumption, the tooling, and testing. This lesson closes the section, so the practice task is a whole-API review.
+**Study route.** Read *Think of it like this* and the inventory problem, then misconfiguration, consumption, the tooling, and testing. This lesson closes the section, so the practice task is a whole-API review.
 
 ## What the API security lifecycle is
 <!-- bite: 3d172110-d45a-4520-b4cf-27ca069867f4 -->
 
 The previous lessons were about *individual* vulnerabilities. This one is the *program* around them — the operational, unglamorous half that decides whether the rest holds. Four ideas: you can't secure APIs you don't know exist (shadow and zombie endpoints), defaults are insecure until hardened, the third-party APIs you *call* are an attack surface too, and none of it survives without testing built into CI. These are the remaining OWASP API risks (API8, API9, API10) plus the gateway, secrets, logging and testing that tie everything together.
 
-## The kid version
+## Think of it like this
 <!-- bite: 183d9861-db6c-4188-a077-6f66270c81a5 -->
 
 The previous notes were about *individual* vulnerabilities. This one is about the *program* around them: **you can't secure APIs you don't know exist, defaults are usually insecure, the third-party APIs you call can hurt you too, and none of it stays fixed without testing.** These are the remaining OWASP API risks (API8, API9, API10) plus the tooling that ties everything together.

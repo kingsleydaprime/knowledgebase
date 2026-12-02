@@ -34,7 +34,7 @@ Each part is one sitting, and each one needs the part before it:
 3. **The dot and cross products**: two ways to multiply vectors, and what each answer means.
 4. **Vectors with any number of parts**: the same rules in 50 or 50,000 dimensions, projection, and comparing documents.
 
-## The kid version
+## Think of it like this
 <!-- bite: d1508c38-f684-4223-b351-5c699402a1ac -->
 
 Think of a vector as a set of instructions for getting from one place to another: "go 3 steps right and 4 steps up." It doesn't care where you start. It only describes the journey. A point is different: it is a place, like "the house is at $(1, 2)$." **Same instructions, different starting points, different destinations.**

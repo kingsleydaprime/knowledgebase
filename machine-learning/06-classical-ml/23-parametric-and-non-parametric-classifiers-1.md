@@ -30,7 +30,7 @@ There are two ways to get that curve:
 
 The paper your course uses puts it simply: a parametric classifier is based on the statistical probability distribution of each class; non-parametric classifiers are used when the density function is unknown, and they estimate it.
 
-## The kid version
+## Think of it like this
 <!-- bite: ec498567-62a1-4f5a-bddb-99b86f0abaa5 -->
 
 You want to describe where children in your class live. One way: "most of them live around the school, spread out roughly evenly in all directions", which needs only two facts, the centre and how spread out. Another way: mark every child's house on a map. The first is quick and tidy, but if half the class actually lives in one estate to the north and half in another to the south, "around the school" is badly wrong: almost nobody lives right at the school. The map with every house is bigger, but it can't be wrong about the shape.

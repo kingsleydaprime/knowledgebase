@@ -21,7 +21,7 @@ After this lesson you will be able to:
 3. Explain why insiders and automated attacks matter more than the headlines suggest.
 4. Pick the realistic attackers for a given organisation, and say what that means for its defences.
 
-**Study route.** Kid version and §1–4, then the worked example: who would really attack Mama Put?
+**Study route.** *Think of it like this* and §1–4, then the worked example: who would really attack Mama Put?
 
 ## What attacker types are
 <!-- bite: 40fa3c84-c2b7-4174-adee-83b0da53af62 -->
@@ -30,7 +30,7 @@ Lesson 01 called a threat "someone or something that could cause harm". This les
 
 Knowing which of them is realistic for you is what keeps security sensible. A food app doesn't need defences built for spies, and a bank can't get away with defences built for bored teenagers. By the end you'll have Mama Put's realistic attackers listed, ready for the threat model in lesson 05.
 
-## The kid version
+## Think of it like this
 <!-- bite: 0e3c5c20-98c6-4347-b8f1-19fe3f15551b -->
 
 Think about who might take sweets from a shop. A small child might grab one when nobody's looking. A gang might rob the till every week as a business. An unhappy shop worker might help themselves, because they already have the keys. And very rarely, a master thief might plan for months to steal one priceless item from a museum.

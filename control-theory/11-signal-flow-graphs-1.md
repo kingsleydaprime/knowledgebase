@@ -25,7 +25,7 @@ Block diagram reduction works, but on a complicated system it means redrawing th
 
 A signal flow graph is a picture of a set of linear equations. The equation $y = ax$ is drawn as two dots, $x$ and $y$, with an arrow from $x$ to $y$ labelled $a$.
 
-## The kid version
+## Think of it like this
 <!-- bite: 119d1fa1-ddcc-447a-84fd-ffe983dd5b8c -->
 
 A map of one-way streets between towns, where each street multiplies whatever travels along it by its number. The value arriving at a town is the sum of everything arriving on its streets. A forward path is a road trip from the start town to the finish without visiting any town twice; a loop is a round trip back home.

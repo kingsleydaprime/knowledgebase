@@ -21,7 +21,7 @@ You can trace Bresenham for any slope and direction ([[computer-graphics/06-line
 
 Parts 3 and 4 chose between two pixels by comparing two distances. There is a second way to ask the same question, and it is worth learning because the next lesson, circles, is built on it. Then we put the line function to work: once you can draw one line, you can draw any shape made of lines, solid or dashed.
 
-## The kid version
+## Think of it like this
 <!-- bite: 34d7ae70-37c4-4085-a589-e33b87cf288d -->
 
 Two pixels are fighting to be part of the line. Instead of measuring how far each one is from the line, put a pin exactly halfway between them. If the line passes below the pin, the bottom pixel wins; if above, the top one wins. Same answer as measuring, less work.

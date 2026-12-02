@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Lesson 53's theorem was **local**: it held near the origin, wherever $V$ worked as a Lyapunov function. Often we want more: does *every* starting state end at the equilibrium? The set of starting states that do is the **basin of attraction** (or region of attraction), and an equilibrium is **globally asymptotically stable** when its basin is the whole state space.
 
-## The kid version
+## Think of it like this
 <!-- bite: 8d3fc306-b2e6-4d6c-9daa-fd6f5b6699a9 -->
 
 Lesson 53 said a ball in a bowl rolls to the bottom. But a bowl has a rim: start beyond it and the ball rolls off. To be sure the ball reaches the bottom from *anywhere*, the bowl must keep rising for ever in every direction, with no rim to spill over.

@@ -28,7 +28,7 @@ At 12:40, Ada pays. Her order is in the database, paid, ready to cook. And it si
 
 The obvious fix, "refresh every 2 seconds by itself", is called polling. It works, but count it: one tablet, 30 requests a minute, 43,000 a day, nearly all answering "nothing new". Five branches, a customer-facing "where's my order" screen on every phone... it adds up to most of your traffic, all saying nothing.
 
-## The kid version
+## Think of it like this
 <!-- bite: d4226027-c5b7-4752-8439-7546a8566d37 -->
 
 Bayo is waiting for his food. He can walk up to the counter every minute and ask "is it ready?". Mama says "no" fifty times and gets annoyed.

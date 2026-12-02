@@ -29,7 +29,7 @@ A one-sentence version for an exam: search is a method that can be used by compu
 
 "Systematic" is the key word. The computer doesn't guess. It works through the states in a fixed order, keeping track of where it has been, until it reaches a goal. The order it uses is what makes one search method different from another, and the next nine lessons are about those orders.
 
-## The kid version
+## Think of it like this
 <!-- bite: a4d3b381-af1f-4dc5-860e-178c1f6473d1 -->
 
 You've lost your keys somewhere in the house. You could run around checking random places, but you'd check the kitchen three times and never look under the bed. So you search properly: start at the front door, check every room on the ground floor, then go upstairs and check every room there, ticking each one off as you go. Search in AI is exactly this: a careful, ordered way of checking places until you find what you want, remembering where you've already looked.

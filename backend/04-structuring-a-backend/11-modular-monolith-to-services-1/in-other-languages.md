@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Write an idempotent consumer idiomatically, using your language's "add to a set and tell me if it was new" operation.
 3. Say which tool keeps modules apart in your language.
 
-## The kid version
+## Think of it like this
 
 A school with houses — red, blue, green — runs as one school but each house keeps its own register. When the office announces "sports day moved to Friday", every house hears it and updates its own plans; nobody walks into another house's room to change their register. Some schools announce over a speaker (**an in-process bus**), some by letters that might arrive twice (**a broker**). Either way, a house that's already moved sports day doesn't move it again.
 

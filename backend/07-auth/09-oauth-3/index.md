@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `api/oauth.ts` returns who the provider says logged in. Mama Put still has to turn that into one of its own customers. Today we add `api/linking.ts`.
 
-## The kid version
+## Think of it like this
 <!-- bite: e54ce86c-3e73-40b7-976a-419bf2167f46 -->
 
 Mama Put's club has a members' book by name. Ada joined with a secret word. Today she turns up with a letter from the Naija ID office saying "this is Ada, ada@mail.ng".

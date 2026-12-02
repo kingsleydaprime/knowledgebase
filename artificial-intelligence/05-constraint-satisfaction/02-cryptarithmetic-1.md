@@ -32,7 +32,7 @@ Here's a famous one:
 
 Each letter stands for one digit, different letters stand for different digits, and the sum has to work. Your SSG 503 notes say cryptarithmetic is used to test people's analytical skill. In AI it's a classic constraint satisfaction problem, and the SSG 503 exams ask one almost every year.
 
-## The kid version
+## Think of it like this
 <!-- bite: df27393f-05d6-4e25-8ed9-584bccd4f7c7 -->
 
 Imagine a secret code where every letter hides a digit, and someone has written a sum in code. You can't see the numbers, but you know the sum adds up. So you play detective: "the answer has one more digit than the numbers being added, so the first letter must be a carried 1". Each clue rules things out, until only one answer is left.

@@ -9,7 +9,7 @@ START, END = "<!-- AUDIT:START -->", "<!-- AUDIT:END -->"
 
 # A marker is present when the lesson has the section the standard asks for.
 CHECKS = [
-    ("kid", r"(?im)^#+ .*kid version"),
+    ("kid", r"(?im)^#+ .*(kid version|think of it like this)"),
     ("start", r"(?im)^## Before you start"),
     ("terms", r"(?im)^## Terms used"),
     ("checks", r"(?i)<details>"),

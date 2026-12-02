@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `api/` parses requests and shapes responses. But each file reads `process.env` wherever it likes. Today we add `api/config.ts`: one place that reads the environment, once.
 
-## The kid version
+## Think of it like this
 <!-- bite: b21f9c35-ca61-47cb-8bc4-9c6c7ec678b0 -->
 
 Before Mama Put opens, the manager checks the list: gas on, rice delivered, card machine charged, float in the till. If anything is missing, she doesn't open, because finding out at 1 p.m. with a queue of customers that there's no gas is far worse than opening late.

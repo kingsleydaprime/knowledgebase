@@ -29,7 +29,7 @@ Ada orders jollof on the bus. The request reaches Mama Put; the plates are taken
 
 Nothing in our code is wrong. Each request did exactly what it should. The problem is that two requests were really one *intention*, and the server can't tell.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7c4bedcb-048d-4de6-aba9-06340fc1ea60 -->
 
 Ada sends her little brother to Mama's with an order slip. He comes back without the food: "I don't know if she got it, it was busy." So Ada writes a new slip and sends him again. Now Mama has two slips, and cooks twice.

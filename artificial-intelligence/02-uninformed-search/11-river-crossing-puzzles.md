@@ -25,7 +25,7 @@ A river-crossing puzzle has some people or things on one bank, a boat or bridge 
 
 The 2025/26 SSG 518 exam asked one with a goat, a yam and a lion; the 2019/20 SSG 503 exam asked missionaries and cannibals. They look like brain-teasers, but they're really exam questions about **problem formulation**. Once you write down the states and actions correctly, breadth-first search does the rest, and gives you the shortest answer too.
 
-## The kid version
+## Think of it like this
 <!-- bite: 578e9dab-af8e-4306-85fc-a9ce4a2c9d86 -->
 
 Think of carrying your little brother, your dog and your birthday cake across a busy road, one at a time. You can't leave your dog alone with the cake, and you can't leave your brother alone with the dog. So you plan: take the dog across first, come back, take the cake, bring the dog back... Each "situation" (who is where) is a state, each trip is an action, and you're searching for a safe sequence of trips.

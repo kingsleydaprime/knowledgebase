@@ -29,7 +29,7 @@ In the last lesson we said a serial arm is "easier to model". This lesson shows 
 
 A robot needs both. FK to know where it is, IK to know how to get where it is told to go. The running example is a **two-link planar arm** — an arm that moves in a flat plane, like a desk lamp.
 
-## The kid version
+## Think of it like this
 <!-- bite: 055cef8e-275e-4938-9e9c-0d4326712713 -->
 
 Imagine a desk lamp with two hinges. If someone tells you how far each hinge is bent, you can easily say where the bulb ends up: just follow the arm along. That is forward. But if someone points at a spot and says "put the bulb there", you have to think: maybe bend the elbow up, maybe down, and if the spot is too far away, you simply can't. That is inverse.

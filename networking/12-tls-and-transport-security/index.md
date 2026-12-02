@@ -25,7 +25,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–6 are the protocol; section 7 is the maths, and can be read on its own. Stop at the predictions in sections 4 and 7 and try them before reading on. Section 8 is the lab.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 6300feed-cf68-4dd3-a5ac-1193aa15827a -->
 
 You want to send a secret to a shop you've never visited, through a postal system where anyone can read and rewrite your letters. There are three problems, in strict order of importance:

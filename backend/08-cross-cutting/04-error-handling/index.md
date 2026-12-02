@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `api/` has REST Resources 2's `safe` wrapper, which turns a crash into a plain 500. Today `api/errors.ts` replaces it with a handler that knows the app's own errors, puts deadlines on dependencies, and connects each response to its log line.
 
-## The kid version
+## Think of it like this
 <!-- bite: 76c2b12c-f6ff-473a-bf4d-1f9e3ab2a388 -->
 
 When something goes wrong at Mama Put, every waiter used to explain it their own way. One said "no", one shouted the chef's exact words, and one showed the customer the broken gas pipe.

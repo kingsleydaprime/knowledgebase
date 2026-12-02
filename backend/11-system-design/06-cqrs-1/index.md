@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 The first five lessons spread copies of one server. Today we change what's inside it. We add `sales.sql`, the order tables plus a `dish_sales` read model, and `sales.ts` with the screen's query both ways, `placeOrder` with and without the read model, and a backfill. The lab fills PostgreSQL with 100,000 orders placed today.
 
-## The kid version
+## Think of it like this
 <!-- bite: 8c851423-0aed-4041-b753-812a0ac6aa28 -->
 
 Every order is written in the order book, one line per plate. At closing, Mama Put wants to know how many plates of jollof she sold today. She goes through the whole book, line by line. In the evening, when the kitchen screen asks every minute, someone is always going through the book.

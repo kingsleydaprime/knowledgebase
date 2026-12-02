@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `api/orders.ts` creates, reads and patches orders. But `{dish: jollof` stops the whole server, and an order for −3 plates of nothing is stored without complaint. Today we add `api/problem.ts`, a small error toolkit, and use it in `orders.ts`.
 
-## The kid version
+## Think of it like this
 <!-- bite: 8eff2580-bf2f-43b9-8348-dc67e57e1538 -->
 
 You hand the cashier a form with the plates box empty. A bad cashier says "No." and looks away. A good one says "You've left the plates box empty, and that dish name isn't on our menu", pointing at both boxes, so you fix them in one go.

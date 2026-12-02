@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `cache/` has `keys.ts`. Today it gets `menu.ts`: the menu query, and the same query behind a cache. Its lab gives PostgreSQL a small `dishes` table and adds `pg_sleep(0.05)` to the query, standing in for the joins and stock checks the real one does.
 
-## The kid version
+## Think of it like this
 <!-- bite: c673f631-9bcb-4059-b351-1755d6fa000e -->
 
 Customers keep asking the boy at the counter "what's on today?". Each time he walks to the kitchen and asks Mama Put, who stops cooking to answer.

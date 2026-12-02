@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `jobs/` uses RabbitMQ through `rabbit.ts` and `reliable.ts`. Today we add `deadletter.ts`: a queue set up with dead letters, a consumer that sorts its failures, and a way to read why a message died. The lab publishes one bad text in front of nine good ones, every time.
 
-## The kid version
+## Think of it like this
 <!-- bite: 1117b6c8-7c16-4a58-a169-8a0c7228da0a -->
 
 A letter addressed to "not a phone" reaches the texting cousin. He can't send it, so he puts it back on top of the pile. He picks up the top letter: it's the same one. He puts it back. The other nine letters sit underneath all afternoon.

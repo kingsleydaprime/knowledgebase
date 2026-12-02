@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Break a cycle in your language: with an event, an interface on the stable side, or a forward declaration.
 3. Name the tool that shows your project's dependency graph.
 
-## The kid version
+## Think of it like this
 
 Two friends who each refuse to start their homework until the other finishes theirs will never finish. That's a dependency cycle. Some schools have a rule that stops it before it starts — "you can't wait on someone who's waiting on you" (a **toolchain that refuses cycles**). Others let it happen and you find out at the deadline (**a runtime error**, or no error at all and just a tangled project).
 

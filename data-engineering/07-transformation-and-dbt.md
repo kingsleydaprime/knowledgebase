@@ -6,7 +6,7 @@ id: 6ad187f8-40f5-4790-b6b7-9f0a6686d7dd
 
 Transformation is turning messy raw data into clean, trustworthy tables that answer real business questions, like a table of revenue per month. dbt is a tool that lets people write these steps as SQL files that are tested, saved in version control and run in the right order.
 
-## The kid version first
+## Think of it like this
 <!-- bite: f73ad092-c75f-43a1-b53f-eb38f2d28122 -->
 
 Raw data in the warehouse is a mess: a `stripe_charges` table with cryptic columns, an `orders` table with test rows and duplicates, dates in three formats, and no notion of "revenue" anywhere. **Transformation is the work of turning that raw pile into clean, well-named, business-meaningful tables** an analyst can trust — `daily_revenue_by_region` with the test data removed and the currencies normalised.

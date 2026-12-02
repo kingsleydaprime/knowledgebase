@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `scale/fleet.ts` starts copies of `serve.ts` on one port. Today it grows to start any server script, and we add `cart.ts`: a server with a cart and an order rate limit (10 a phone per window), which can keep both in memory or in Redis.
 
-## The kid version
+## Think of it like this
 <!-- bite: 41a0c2b5-0297-4efa-b03e-9fc93d2b980d -->
 
 Three cooks share the counter now. Ada tells the first cook "jollof, please", then comes back and tells the second cook "and egusi". The second cook never heard about the jollof. When Ada asks what she's ordered, the answer depends on which cook she asks.

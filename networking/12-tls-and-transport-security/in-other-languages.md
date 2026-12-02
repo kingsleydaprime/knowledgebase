@@ -16,7 +16,7 @@ After this lesson you will be able to:
 2. Make a TLS client trust a private CA without turning verification off.
 3. Recognise each language's error for a wrong name, an untrusted CA and an expired certificate.
 
-## The kid version
+## Think of it like this
 
 Five children learn the same secret handshake. One was given the whole kit at birth: the lock, the key-cutter and the sealing wax. Two got most of it and had to make one small tool themselves. One got the door but none of the tools behind it, so it borrows them from a neighbour. And one got nothing and fetches every piece from a shop. When they meet, the handshake is the same, because the handshake is a set of rules, not a kit.
 

@@ -32,7 +32,7 @@ Communication here means how the services inside a system talk to each other.
 
 Every time you open an app, one request from your phone may set off many requests between servers behind the scenes. This lesson compares the main ways of making those calls and when to wait for an answer or not.
 
-## The kid version
+## Think of it like this
 <!-- bite: cb2d3b0a-bd86-4410-81de-16fc0175cd93 -->
 
 You can get things from a shop three ways. You can walk the aisles yourself, picking up a whole box of cereal when you only wanted to know its price, and going back for each item you forgot: that's REST. You can hand the shopkeeper a list saying exactly what you want, and they fetch it all in one trip, though now they do the running around: that's GraphQL. Or, if you're a shopkeeper ordering from your regular supplier, you both use a printed order form with numbered boxes, so you write "3: 12" instead of "number of boxes of cereal: twelve": that's gRPC.

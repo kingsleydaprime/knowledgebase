@@ -24,7 +24,7 @@ After this lesson you will be able to:
 2. Check that the domain imports nothing from the adapters.
 3. Decide whether a service deserves this structure, or plain layers.
 
-## The kid version first
+## Think of it like this
 <!-- bite: fbd95f5e-c8e5-44f3-af8a-a48f909c161d -->
 
 Mama Put's kitchen has a hatch in the wall marked "payments". The kitchen doesn't care who's behind it: today it's a Paystack terminal, in training it's a cashier with a notebook who says yes to everything under ₦10,000. The kitchen hands an amount through the hatch and gets back "paid" or "declined".

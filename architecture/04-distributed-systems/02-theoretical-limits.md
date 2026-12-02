@@ -13,7 +13,7 @@ Theoretical limits are things proven impossible for computers that work over a n
 
 Knowing them saves you from trying to build something that cannot exist. This lesson covers the main ones and what real systems do instead.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 1f066b17-8a0c-4941-8f99-6147c7d1c5f3 -->
 
 Some things aren't just *hard* — they're **impossible**, and no amount of cleverness fixes them. Knowing which is which saves you from trying forever. Three examples you'll meet below:

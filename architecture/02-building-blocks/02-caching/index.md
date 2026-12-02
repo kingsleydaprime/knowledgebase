@@ -31,7 +31,7 @@ Caching is keeping a copy of slow-to-get data somewhere fast.
 
 Your phone already does this when an app shows yesterday's feed straight away while the new posts load. This lesson shows where caches go in a system and the problems they cause when the copy goes out of date.
 
-## The kid version
+## Think of it like this
 <!-- bite: 5847267b-fd48-46f1-bc3b-0ccd2cb79dda -->
 
 Doing homework in a library, you keep the books you're using on your desk instead of walking down to the basement for each fact. The desk is small, so when it's full you send back the book you haven't opened for longest. Most of what you need is in the same few books, so a small desk saves most of the walking. The catch: if the library gets a new edition of a book, the copy on your desk is now out of date, and nobody tells you.

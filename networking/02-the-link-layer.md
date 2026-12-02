@@ -6,7 +6,7 @@ id: a0d25ad6-4394-49e3-8b6f-4cd10059624e
 
 The link layer is the part of networking that moves data from one machine to the very next machine it is directly connected to, over a cable or Wi-Fi. When your phone sends something to your home router, this is the layer doing it. It knows nothing about the wider internet, only the next hop.
 
-## The kid version first
+## Think of it like this
 <!-- bite: a983b03a-9eb0-4523-a87c-013df0103761 -->
 
 Imagine a big office building. To send a memo to someone in another building, you write their full postal address on it — but you don't carry it there yourself. You hand it to the mailroom **on your floor**. The mailroom only knows about desks on this floor and the loading dock downstairs.

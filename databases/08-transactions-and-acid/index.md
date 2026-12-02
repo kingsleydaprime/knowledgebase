@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–4 build the vocabulary. Stop at the predictions in sections 5 and 7 and try them before reading on. Section 10 is the lab. Then read [[databases/09-mvcc-and-concurrency-control/index|MVCC]] for *how* PostgreSQL does all this.
 
-## The kid version
+## Think of it like this
 <!-- bite: 292d67ff-45dc-4d94-aa63-93f83b06515f -->
 
 Two brothers share a money jar with £10 in it. Each wants to buy an £8 game. Each looks in the jar, sees £10, thinks "plenty", and goes off to the shop. Now they owe £6 they don't have. Each check was right when it was made; the problem is that both checked before either took the money. A grown-up could fix it by letting only one person near the jar at a time, or by making each brother check again just before taking the money. Databases offer both, and a range in between.

@@ -13,7 +13,7 @@ Time and ordering is working out which event came first when clocks can't be tru
 
 Every computer's clock drifts a little, so two messages sent close together can't be ordered by their timestamps alone. This lesson shows how systems use cause and effect to put events in order.
 
-## The kid version first
+## Think of it like this
 <!-- bite: bea296a8-d653-4e94-927f-f5ed7a87597e -->
 
 You and a friend are in **different rooms**, and you both shout **"I got here first!"** How do you settle it? You *can't* use your watches — they disagree by a little, so your watch might say 3:00:01 while the "later" event shows 3:00:00 on the other watch. Clocks are liars here.

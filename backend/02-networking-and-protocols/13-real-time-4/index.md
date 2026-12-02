@@ -31,7 +31,7 @@ Remember Bayo stepping outside and missing the shout, back in Real-time 1? This 
 
 `wire/echo-server.ts` answers text, ping and close frames. Anyone can connect, a dead connection stays open forever, and if a screen drops for 10 seconds, every order paid in those 10 seconds is simply lost to it.
 
-## The kid version
+## Think of it like this
 <!-- bite: b02e4bed-7d1f-4496-a91f-cb3024d43f52 -->
 
 The class monitor gives out news by walkie-talkie. Before anyone gets news, they say their name and the monitor checks it's on the class list (auth). Every half minute the monitor says "still there?" and expects "yes" back; if a walkie-talkie doesn't answer twice, it's switched off (heartbeat). The news is numbered, so when Bayo comes back he says "the last one I heard was number 41" and gets 42 and 43 again (resume). And when the battery dies and everyone tries to reconnect, they don't all press the button at the same second (jitter).

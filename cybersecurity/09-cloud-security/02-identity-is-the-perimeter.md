@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Explain why short-lived role credentials beat long-lived static keys.
 4. Describe IAM privilege escalation and why over-permissioning is the most dangerous misconfiguration.
 
-**Study route.** Kid version and §1–4, then the worked example: tightening an over-broad IAM policy.
+**Study route.** *Think of it like this* and §1–4, then the worked example: tightening an over-broad IAM policy.
 
 ## What "identity is the perimeter" means
 <!-- bite: afa730ea-ea4a-49af-9fea-5251fa68a3ac -->
@@ -31,7 +31,7 @@ Lesson 1 ended with the perimeter dissolving: every resource has a public endpoi
 
 That control is **IAM (Identity and Access Management)**, and because everything in the cloud is an API call, IAM is evaluated on *every single operation*. That makes it the highest-leverage thing to get right — and the most dangerous to get wrong. The core discipline is **least privilege**: grant the minimum, so a compromised identity can do the minimum. By the end you'll have taken a dangerous "make it work" policy and rewritten it the way a cloud security review would.
 
-## The kid version
+## Think of it like this
 <!-- bite: bac09a08-25c9-4b76-aa3a-11a5dc9146f2 -->
 
 Old-style security was a guard at the front door of an office: once you were past them, you could walk into any room. The cloud has no front door and no building — just thousands of rooms scattered across the internet, each with its own lock. So there's no "inside". The only thing that matters is: for *this* door, does *this* person have a key that works *right now*?

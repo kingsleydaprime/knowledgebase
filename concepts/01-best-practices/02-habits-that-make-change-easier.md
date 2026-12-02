@@ -6,7 +6,7 @@ id: 5312519b-08be-40e9-9834-f686de529234
 
 These are everyday coding habits that make code easier to understand, easier to change and harder to break. Past a point, getting better as a developer is less about learning another language and more about habits like these. This lesson is the practical, at-the-keyboard side of clean code and SOLID.
 
-## The kid version first
+## Think of it like this
 <!-- bite: cc907852-2609-4b74-bf5d-e5e8984dfdef -->
 
 Getting better as a developer isn't mostly about learning another language. Past a point, the biggest gains come from making your code **easier to understand, easier to change, and harder to break** — and experienced engineers rarely do this by writing *cleverer* code. They usually write *simpler* code. These are seven habits with one idea underneath them all: **make the next change easier**, because software gets hard not when you write the first version, but when the next fifty edits become harder than they should be.

@@ -28,7 +28,7 @@ In part 1, DDA drew the line from $(1, 1)$ to $(8, 5)$ and every pixel came out 
 
 Both come from the same place, the fraction in $y_{inc}$, and that is what Bresenham (part 3) gets rid of.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7a380eaa-f7e4-4ac8-8bba-d40b21ae1303 -->
 
 You walk 3,836 steps along a road, and each step should be 57.14 cm long. But your ruler only marks whole centimetres, so you measure every step as 57 cm. One step short by 0.14 cm doesn't matter. But you never correct it, so after 3,836 steps you are more than 5 metres short of where you should be.

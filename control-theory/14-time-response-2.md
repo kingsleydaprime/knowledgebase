@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 Lesson 13's formulas are for perfect first- and second-order systems. Real plants have more poles than that, so the first question is when the formulas still work. The second is the enemy hiding in every real loop: delay. And the third is practical: how to get a model from a measured response when you can't derive one.
 
-## The kid version
+## Think of it like this
 <!-- bite: 6bbaf73e-2e7e-47cc-8852-079bb47ec343 -->
 
 You're in a shower with a slow tap. You turn it hotter and nothing happens, so you turn it more. Then both turns arrive at once and you're scalded, so you turn it cold, and the same thing happens the other way. The tap isn't the problem; the delay between turning and feeling is.

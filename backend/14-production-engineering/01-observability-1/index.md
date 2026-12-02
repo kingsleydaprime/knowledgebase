@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 Mama Put runs on Kubernetes, and its pods print whatever `console.log` was given. Today we start `ops/` with `log.ts`: a structured logger, and a wrapper that gives every request an id and a "request finished" line. The lab sends 100 orders at once, one of them slow.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7dcf2d17-5bbe-4fd1-a135-9812e792acb0 -->
 
 Mama Put's cooks shout what they're doing, and a boy writes it all down: "rice on", "chicken in", "plate out", "rice on". At the end of the day a customer complains her order took an hour. The boy's book is full of "plate out", and none of them say whose.

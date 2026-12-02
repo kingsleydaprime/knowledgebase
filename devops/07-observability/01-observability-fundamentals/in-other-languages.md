@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Choose bucket boundaries so the estimate is accurate where it matters — around your SLO.
 3. Name your ecosystem's metrics library and its OpenTelemetry SDK.
 
-## The kid version
+## Think of it like this
 
 Instead of writing down every runner's exact finishing time, a race marshal just counts how many finished in under 10 minutes, under 20, under 30. Later, asked "how fast was the middle runner?", the marshal can say "somewhere between 10 and 20 minutes — probably about 14". That's a **histogram**: counts per band, and a sensible guess inside the band.
 

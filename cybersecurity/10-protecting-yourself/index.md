@@ -66,4 +66,4 @@ Most technical people end up as family IT support. Two things that work better t
 
 ## About this section
 
-**How it's built:** eight no-code lessons for the non-technical reader, each brought to the [[COURSE-STANDARD|course standard]] with a plain definition, a kid version, numbered terms, a tagged quiz, and a *personal* practice task (set up a manager, turn on 2FA, test a restore) in place of a code lab. Four flows (credential stuffing, SIM swap, sync-is-not-backup, privacy-to-breach) are drawn as `ps-*.svg` diagrams. Written in the shape of [[using-ai/index|using-ai]]: honest about which advice is oversold.
+**How it's built:** eight no-code lessons for the non-technical reader, each brought to the [[COURSE-STANDARD|course standard]] with a plain definition, an everyday picture, numbered terms, a tagged quiz, and a *personal* practice task (set up a manager, turn on 2FA, test a restore) in place of a code lab. Four flows (credential stuffing, SIM swap, sync-is-not-backup, privacy-to-breach) are drawn as `ps-*.svg` diagrams. Written in the shape of [[using-ai/index|using-ai]]: honest about which advice is oversold.

@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Build a WireGuard tunnel from your laptop to your VPS, and move SSH behind it so the public port 22 is closed.
 4. Say what a VPN does *not* protect, including what a commercial VPN provider can see.
 
-**Study route.** Kid version and §1–4, then the worked example (two machines: your laptop and your VPS). Allow about 30 minutes for the build.
+**Study route.** *Think of it like this* and §1–4, then the worked example (two machines: your laptop and your VPS). Allow about 30 minutes for the build.
 
 ## What encryption in transit is
 <!-- bite: d7111538-dcb3-43d1-b04e-672ec4b53af7 -->
@@ -31,7 +31,7 @@ Remember the firewall from lesson 01? It lets SSH in only from your home IP. Tha
 
 This lesson gives a better one. You'll build an encrypted **tunnel** from your laptop to your VPS, and let SSH in only through that tunnel. From anywhere you are, you connect the tunnel first. Everyone else finds port 22 shut. Along the way you'll see what encryption in transit protects, and, just as important, what it doesn't.
 
-## The kid version
+## Think of it like this
 <!-- bite: 633db723-37c0-4b5f-acb5-b9651ae07e65 -->
 
 Imagine sending letters through a busy post office where anyone who handles the envelope can open it and read it. Encryption in transit is writing your letter in a code only you and your friend know. The post office still carries it, still sees whose address is on it, but anyone who opens it sees gibberish.

@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/` has the shop and four ways to sell a plate. Today's data is simpler: a `payments` table with today's 40 payments of ₦2,500 (250,000 kobo each), and `store/report.ts`, the end-of-day report, which takes the isolation level as an argument.
 
-## The kid version
+## Think of it like this
 <!-- bite: 982e230e-07c1-4cdf-9b6c-6d9031d49f04 -->
 
 You're counting the money in Mama's cash box: first you add up the notes, then you count how many customers paid. While you're counting, Mama drops in another customer's money and their receipt. Your total is from before; your count is from after. Your "average per customer" is nonsense.

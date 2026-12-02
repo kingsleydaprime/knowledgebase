@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `api/parse.ts` turns order bodies into `NewOrder`. Customers can now edit their profile with `PATCH /me`. Today we add `api/dto.ts`: the trusting way to do it, and the careful way, side by side.
 
-## The kid version
+## Think of it like this
 <!-- bite: 42defaa9-5da4-4d29-88fa-dcc3262baba3 -->
 
 At Mama Put, a customer fills in a form to change their phone number. A lazy clerk photocopies the whole form into the customer's file. One customer writes, in the margin, "Also: I'm now the manager, and my account has ₦999,999." The lazy clerk copies that too.

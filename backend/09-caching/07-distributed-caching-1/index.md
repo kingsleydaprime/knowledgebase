@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `cache/` has used one Redis from one process. The lab now makes three `ApiServer` objects in one test process, each with its own memory, standing in for three servers, and sends requests to them in turn as a load balancer would.
 
-## The kid version
+## Think of it like this
 <!-- bite: 33859819-5c65-4d7b-947c-89eb849ad0e1 -->
 
 Mama Put's stall gets so busy she opens three counters, each with its own boy, and each boy keeps his own slip with jollof's price. She changes the price and tells the boy at counter A, who updates his slip. Customers at counters B and C still pay the old price.

@@ -25,7 +25,7 @@ For maps, the heuristic was easy: straight-line distance. But most problems aren
 
 Your slides give two answers for the 8-puzzle: the number of misplaced tiles, or the sum of Manhattan distances. This lesson computes both, shows why both are safe to use with A\*, and measures how much better the second one is. Along the way you'll learn a general trick for inventing heuristics for any problem.
 
-## The kid version
+## Think of it like this
 <!-- bite: 3e1fc239-451f-4dff-a9c4-3408211fdd83 -->
 
 You're tidying a bookshelf where every book has a numbered place. One way to guess how much work is left: count the books in the wrong place. A better guess: for each wrong book, count how many shelf-spaces it is from where it belongs, and add those up. A book one space away is a small job; a book on the far end is a big one. The second guess tells you more, so you waste less time.

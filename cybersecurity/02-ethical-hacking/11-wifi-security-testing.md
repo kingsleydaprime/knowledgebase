@@ -22,14 +22,14 @@ After this lesson you will be able to:
 3. Say why only weak passphrases fall, and why WPS can bypass a strong one.
 4. Harden your own Wi-Fi against exactly this attack.
 
-**Study route.** Kid version, §1–5, the worked example (capture and crack your own handshake), then the practice task — your router only.
+**Study route.** *Think of it like this*, §1–5, the worked example (capture and crack your own handshake), then the practice task — your router only.
 
 ## What Wi-Fi security testing is
 <!-- bite: d474484c-0b32-4f9c-ac8b-1500ecdcc181 -->
 
 You capture the login exchange off the air, then try to crack the passphrase offline. It's the same offline-cracking pattern as [[cybersecurity/02-ethical-hacking/10-pdf-and-document-security|PDF cracking]], applied to wireless — and because the network is yours, it needs no authorization paperwork at all.
 
-## The kid version
+## Think of it like this
 <!-- bite: 53d9858d-470d-40e4-8dd2-df9f4c6bf8ee -->
 
 When your phone joins your home Wi-Fi, it and the router do a quick secret handshake — four quick messages that prove to each other they both know the Wi-Fi password, *without ever saying the password out loud*. Anyone nearby with the right radio can overhear those four messages. Overhearing them doesn't tell them the password — but it gives them a sealed box that only the real password can open, which they can then take home and try keys on forever.

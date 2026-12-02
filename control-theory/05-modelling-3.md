@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Lesson 13 met the suspension as one mass on a spring and damper. Real machines have several masses joined by springs and dampers: a car body and its wheels, a train of carriages, a building's floors. This lesson gives the method that handles all of them: write Newton's law at every point that can move, transform, and solve, the same way mesh analysis handled loops.
 
-## The kid version
+## Think of it like this
 <!-- bite: 13e06b46-2a2a-4fe4-9a0f-5d6d3baa749e -->
 
 Picture two trolleys joined by a spring, the first also tied to a wall by another spring. Push the first: it moves, stretches the spring between them, and that spring tugs the second. Each trolley only "feels" the springs and dampers touching it. Write down what each one feels, and you've described the whole train.

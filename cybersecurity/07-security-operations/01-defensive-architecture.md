@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Audit your own machine's attack surface and hardening level, and measure a before-and-after.
 4. Place the blue, red and purple teams, and say why architecture comes before detection.
 
-**Study route.** Kid version and §1–4, then the worked example: auditing and hardening your own box with `ss` and `lynis`.
+**Study route.** *Think of it like this* and §1–4, then the worked example: auditing and hardening your own box with `ss` and `lynis`.
 
 ## What defensive architecture is
 <!-- bite: f73363df-6f1b-44b8-a23c-87aa7fb63534 -->
@@ -31,7 +31,7 @@ Everything earlier in this course was one control at a time: a firewall here, HT
 
 The core idea has a name: **defence in depth**. Instead of trusting any single wall, you stack several, so an attacker has to beat all of them and you only need one to hold. The modern refinement of it is **zero trust**: stop trusting anything just because it's "inside". Then **hardening** is the hands-on work of making each layer thinner to attack. Those three, plus the teams who run them, are this lesson.
 
-## The kid version
+## Think of it like this
 <!-- bite: 49ac762b-63d8-4e73-8534-519bd73bf87d -->
 
 Think of a bank. The money isn't protected by one thing. There's a locked front door, a guard watching, cameras, a counter the public can't cross, and a vault at the very back with its own thick door and time lock. A robber has to beat *all* of them. The guard only has to notice *one* thing wrong.

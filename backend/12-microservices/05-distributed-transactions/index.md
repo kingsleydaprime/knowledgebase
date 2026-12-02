@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 The outbox delivered an order's event reliably, but couldn't make the order and its payment one change. Today we add `tpc.sql`, an `orders` database and a `payments` database with wallets, and `tpc.ts`, a coordinator that places and pays an order with two-phase commit. This lab's PostgreSQL has `max_prepared_transactions` turned on; it's 0, off, by default.
 
-## The kid version
+## Think of it like this
 <!-- bite: a0cac915-7b9d-4f91-934c-c34b0fddc0e3 -->
 
 A customer orders and pays from her wallet. The order counter and the cashier must both do their part, or neither.

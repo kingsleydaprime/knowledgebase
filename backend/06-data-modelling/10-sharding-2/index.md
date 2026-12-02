@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/model/` has `shards.ts`, routing by `crc32(phone) % 4` over four databases. Today it gains `buckets.ts`, a fifth database, and a new `shard.sql` in which every row records its bucket.
 
-## The kid version
+## Think of it like this
 <!-- bite: 6d1cf0c9-b753-471f-80d4-29cc34dd090e -->
 
 Mama Put has four order books, and puts each customer in a book by working out "their number, divided by 4, what's left over". She buys a fifth book. Now it's "divided by 5", and nearly every customer's leftover changes. She'd have to recopy four-fifths of every book.

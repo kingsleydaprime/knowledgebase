@@ -17,7 +17,7 @@ After this lesson you will be able to:
 2. Take a decision described in words and name its decision variables, objective and constraints.
 3. Place a problem on the map (deterministic or uncertain, optimise or evaluate) and so know which later note handles it.
 
-## The kid version
+## Think of it like this
 <!-- bite: f70cf4ac-2d10-40f6-a978-590840d230b4 -->
 
 You have ₦2,000 to spend at a school fair. Sweets cost ₦200 and make you a bit happy; a ride costs ₦500 and makes you very happy; you can only stay two hours, and each ride takes half an hour of queueing. You could just guess, but you could also write the rules down — money left, time left, how happy each thing makes you — and work out the best mix. **Operations research is writing those rules down properly and letting maths find the best choice.**

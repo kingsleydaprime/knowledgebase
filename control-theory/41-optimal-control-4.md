@@ -27,7 +27,7 @@ $$\dot{x} = f(x, u, t), \qquad J = \phi(x(T), T) + \int_0^T L(x, u, t)\,dt$$
 
 The idea is identical: attach a multiplier $\lambda(t)$ to the dynamics at every instant, and set every variation of the cost to zero. What changes is only the form: sums become integrals, and the backward costate *step* becomes a backward costate *differential equation*.
 
-## The kid version
+## Think of it like this
 <!-- bite: f95aa0b5-8fd4-4b85-a005-0d874d42d7dc -->
 
 Lesson 38's driver checked prices at every junction. Now the road has no junctions: you can adjust the pedal at every instant. The price tags still exist, but they slide smoothly along the road, and they still have to be worked out backwards from where you're going.

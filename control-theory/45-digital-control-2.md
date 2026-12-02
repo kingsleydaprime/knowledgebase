@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 You designed $C(s)$ in continuous time. The processor needs $C(z)$, and then a line of code. There are several ways to swap $s$ for something in $z$, and they're not equally safe. After that comes the code itself, and the list of things that go wrong on real hardware, in roughly the order you'll meet them.
 
-## The kid version
+## Think of it like this
 <!-- bite: 2fbc2607-8878-49ee-850c-96706c499a54 -->
 
 Translating a recipe from cups to grams: there's more than one way to convert, and a sloppy conversion can ruin the cake. Most conversions are close enough for a cupcake but not for a wedding cake. Discretising is the same: a crude method works at a high sample rate and wrecks things at a low one.

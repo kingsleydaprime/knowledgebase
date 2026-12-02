@@ -13,7 +13,7 @@ Raft is a way to keep one list identical across a group of computers.
 
 It is used inside many real databases and tools to agree on data. This lesson goes through how the leader is chosen and how the copies stay in step.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 7a488a83-2a1f-477f-b749-c877ec1bdf33 -->
 
 A group keeps a shared **to-do list** that must stay identical for everyone, even as kids come and go. Raft's plan:

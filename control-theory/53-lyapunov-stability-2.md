@@ -27,7 +27,7 @@ Take a scalar function $V(x)$ that's zero at the origin and positive everywhere 
 
 It's called the **direct** method to contrast it with Lyapunov's **indirect** method, which looks at the linearisation instead (lesson 55).
 
-## The kid version
+## Think of it like this
 <!-- bite: 3f0bd99a-dd63-43e6-84d9-cb062a601b5c -->
 
 A ball rolls inside a bowl with a little friction. You don't need to calculate its path to know where it ends up: its height can only go down, the bottom is the lowest point, so it ends at the bottom. Lyapunov's method is exactly that argument, with "height" replaced by any function shaped like a bowl.

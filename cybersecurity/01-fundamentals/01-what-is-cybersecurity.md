@@ -18,7 +18,7 @@ After this lesson you will be able to:
 3. Name the main areas of the field, and find each one in this course.
 4. Rank a list of risks by likelihood × impact, and explain why "fully secure" isn't a thing.
 
-**Study route.** Kid version and §1–4, then the worked example on Mama Put. No computer needed beyond reading.
+**Study route.** *Think of it like this* and §1–4, then the worked example on Mama Put. No computer needed beyond reading.
 
 ## What cybersecurity is
 <!-- bite: a24e9747-6d73-4b04-93cc-23b2a2da66b0 -->
@@ -27,7 +27,7 @@ All through this course we'll keep coming back to one small business: **Mama Put
 
 Mama Put isn't a bank or a government, but she still has plenty to lose: customers' phone numbers and addresses, the money flowing through payments, and the app itself, which is now how she earns a living. Cybersecurity is the work of keeping all of that safe. This lesson gives you the words to talk about it, a map of the field, and the one sum, likelihood × impact, that decides what to fix first.
 
-## The kid version
+## Think of it like this
 <!-- bite: e0217cb7-efd4-4e92-aeaa-ffe704c6c1ea -->
 
 Think about how you keep your house safe. You know what's valuable inside (your phone, your savings). You know who might want it (thieves). You know the weak spots (the back window that doesn't close properly). And you decide what to fix first: the broken window that faces the street, before the tiny window on the third floor.

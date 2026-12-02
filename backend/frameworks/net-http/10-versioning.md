@@ -30,7 +30,7 @@ Paystack works in **kobo**, and the new phone app wants prices as `{ "amount": 1
 
 There's a second, hidden problem. The database stores whole naira. Paystack will tell us about payments in kobo, and one day Mama will sell a ₦750.50 snack. Prices should be stored in kobo too. That's a storage change, and it should be invisible to every client.
 
-## The kid version
+## Think of it like this
 <!-- bite: e3a37daa-f960-4f63-af6d-db277db1a4d4 -->
 
 Mama prints a new menu board with prices in a new style. But her regular customers have the old paper menu folded in their pockets, and they order from it by number. If the numbers on the new board are different, they'll order the wrong food.

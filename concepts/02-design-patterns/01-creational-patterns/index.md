@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 **Study route.** §1–5 are the patterns. Make the prediction in the worked example before running it; that test pair is the point of the lesson.
 
-## The kid version
+## Think of it like this
 <!-- bite: cdd29c1d-d075-4fe1-8895-7935692d91be -->
 
 A bakery doesn't let every customer walk into the kitchen and bake their own bread. You ask at the counter — "one loaf, sliced" — and the bakery decides which oven, which recipe, how to slice it. **Creational patterns are the counter**: one place that knows how things get made, so nobody else has to.

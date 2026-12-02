@@ -21,7 +21,7 @@ After this lesson you will be able to:
 3. Rank what's actually worth protecting, starting with your email.
 4. Name the six highest-value things to do — and the popular advice that isn't worth your time.
 
-**Study route.** Kid version and the three questions, then the practice task: writing your own threat model and checking your exposure.
+**Study route.** *Think of it like this* and the three questions, then the practice task: writing your own threat model and checking your exposure.
 
 ## What a threat model is
 <!-- bite: 6f50fca3-952a-426b-b6b7-eed16dd52368 -->
@@ -30,7 +30,7 @@ Security advice usually arrives as an enormous list, all of it urgent, none of i
 
 It's three questions — what do I have that's worth taking, who would plausibly take it, and what would it cost me? Answer those and the enormous list shrinks to about six things. This lesson walks through them for the ordinary person (who is almost never personally targeted), flags the people who genuinely are, and ends with the ranked six. The rest of the section is those six, one at a time.
 
-## The kid version
+## Think of it like this
 <!-- bite: 232bdac7-4266-45fa-8d59-01f10adf84b9 -->
 
 Imagine everyone in your town is told to fortify their house against burglars. Most people don't need a vault and armed guards — there's no master thief after *them* specifically. What actually happens is someone walks down the street at night trying every door handle, and walks into the houses left unlocked. So the useful move isn't becoming a fortress; it's locking your door, so the handle-rattler moves to the next house.

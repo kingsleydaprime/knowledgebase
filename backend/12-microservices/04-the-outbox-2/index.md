@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `outbox.ts` has a relay that publishes, then marks sent. Today we add `relay.sql`, the outbox plus a trigger that sends a notification on every insert, and `relay.ts`, with a relay pass that can lock rows, a leader relay, a listening relay and a cleanup.
 
-## The kid version
+## Think of it like this
 <!-- bite: 047abb64-60a2-417f-9845-2bd5f397c388 -->
 
 Mama Put now has two runners going through the order book's margin notes, in case one is off sick. On the first day both shout every note, and the kitchen hears everything twice. So each runner puts her thumb on the notes she's taking, and the other skips notes with a thumb on them.

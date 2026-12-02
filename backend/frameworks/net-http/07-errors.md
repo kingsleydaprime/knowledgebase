@@ -36,7 +36,7 @@ if err != nil {
 
 When a customer rings to say "the app said something went wrong", you have nothing to search your logs for.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7f4ada1f-e900-41d5-824d-1721e2f21443 -->
 
 When something goes wrong at Mama's stand, she doesn't explain it a new way each time. She has three or four set answers: "that one has finished", "we're closed, come back at 7", "you can't order fifty plates". Her son knows them by heart, so whoever asks gets the same clear answer.

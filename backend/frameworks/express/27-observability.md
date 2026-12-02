@@ -30,7 +30,7 @@ Where do you start? The webhook could have failed its signature check. `settle` 
 
 You'd want to type "show me everything that happened to Bayo's payment" and see it, in order, across every service. That's what this lesson builds.
 
-## The kid version
+## Think of it like this
 <!-- bite: f1febbe2-bcb7-4b8b-820c-92d557cb294c -->
 
 Mama keeps three things.

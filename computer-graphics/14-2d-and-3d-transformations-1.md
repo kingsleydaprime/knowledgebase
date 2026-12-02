@@ -21,9 +21,9 @@ You can add and scale vectors and you know a point has $w = 1$ and a direction $
 
 A transformation is a way of moving, resizing, turning, slanting or flipping a shape, and in graphics each one is written as a matrix, a small table of numbers. Every time you pinch to zoom a photo or a game character turns around, the computer is applying transformations. This lesson does it in 2D; [[computer-graphics/17-2d-and-3d-transformations-2|Transformations 2]] adds the third dimension.
 
-Next: the kid version, then the words you need.
+Next: an everyday picture, then the words you need.
 
-## The kid version
+## Think of it like this
 <!-- bite: 2437ad4f-2163-4100-a4ad-e6fb542c3f24 -->
 
 Picture a shape cut out of paper on a table. You can slide it (translate), stretch it (scale), spin it (rotate), or push its top sideways like a deck of cards (shear). Each move can be written as a little grid of numbers, and doing two moves one after another is the same as multiplying their grids. **The order matters**: spin-then-slide puts the shape somewhere different from slide-then-spin.

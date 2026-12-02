@@ -29,7 +29,7 @@ $$\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}, \qquad \mathbf{y} = C\mathbf{x} 
 
 Bold letters are vectors, capital letters are matrices. The next sections say what each one is.
 
-## The kid version
+## Think of it like this
 <!-- bite: 4bd55800-1ef1-4e47-a49f-65c55b1ee759 -->
 
 A doctor checking a patient doesn't need their whole life story. A handful of numbers, temperature, pulse, blood pressure, breathing rate, tell the doctor where the patient is *right now* and roughly where they're heading. That handful is the patient's state. State space describes a machine the same way: a short list of numbers, and rules for how each number changes.

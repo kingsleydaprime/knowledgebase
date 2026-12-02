@@ -21,7 +21,7 @@ You can build a DDA table ([[computer-graphics/03-line-drawing-and-antialiasing-
 
 Part 2 ended with DDA's problem: the fraction $0.57\ldots$ that gets cut off, rounded and piled up. Bresenham makes exactly the same pixel choices, but with no fraction anywhere. In this part we derive it for gentle slopes, where $\Delta x > \Delta y$, and run it on the same line DDA drew, $(1, 1)$ to $(8, 5)$. Part 4 does steep slopes.
 
-## The kid version
+## Think of it like this
 <!-- bite: 4560c9e4-4d48-4719-ba9d-985a60e3ad03 -->
 
 You want to draw a diagonal line on squared paper, but you are only allowed to colour whole squares. Walk along the long direction one square at a time. At each step, ask one question: "is the true line closer to the square I'm level with, or to the one just above?" Colour the closer one. **Bresenham's trick is that you can answer that question by keeping a running score and only ever adding whole numbers to it.**

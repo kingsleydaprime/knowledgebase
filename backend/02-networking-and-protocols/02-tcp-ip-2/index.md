@@ -30,7 +30,7 @@ This lesson breaks the server from TCP/IP 1 on purpose, then fixes it. The same 
 
 `wire/order-server.ts` answers one order per `data` event. It works when you type into `nc` slowly, because each line you type goes out in its own packet. A real client is faster. A phone app might send two orders in one write, and a slow mobile network might deliver one order in two pieces.
 
-## The kid version
+## Think of it like this
 <!-- bite: a6258c30-ebae-4fec-9bd2-420cf459268c -->
 
 You send your friend two voice notes: "Bring rice." and "Bring stew." His phone joins them into one long recording: "Bring rice. Bring stew." Or the network cuts the first one: "Bring ri..." and then "...ce."

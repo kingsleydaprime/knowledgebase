@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/model/` now holds well-shaped tables: customers, orders, and each fact in one place. Today Mama Put's customers page becomes the problem. It's the most-opened screen in the admin, and it counts every customer's orders on every visit.
 
-## The kid version
+## Think of it like this
 <!-- bite: b7eb89c5-6aa0-4bfa-8dca-3c96342a4723 -->
 
 Mama Put keeps a tally on each regular customer's card: a stroke for every order. When someone asks "how often does Ada come?", she reads the card instead of going through a year of receipts.

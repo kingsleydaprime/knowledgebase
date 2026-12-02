@@ -23,7 +23,7 @@ After this lesson you will be able to:
 3. Write response shapes that list the fields allowed to leave.
 4. Map errors to status codes in one table, and keep a 500's detail out of the response.
 
-## The kid version
+## Think of it like this
 <!-- bite: 4d59660a-a981-4ca2-96e6-764024465356 -->
 
 At the post office counter, the clerk doesn't just glance at your parcel form and pass it on. She copies the details onto the official label, in the official boxes, and anything that doesn't fit a box isn't copied. After that, everyone in the building works from the label, never from your scribbled form.

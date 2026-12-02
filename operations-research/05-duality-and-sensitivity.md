@@ -20,7 +20,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–3 (the dual), then stop and write the dual of the paint problem from note 02. Then sections 4–6 (sensitivity).
 
-## The kid version
+## Think of it like this
 <!-- bite: f879e865-ea24-4137-948a-1ac3fc3885b8 -->
 
 You own a lemonade stand with 10 lemons and 5 cups of sugar, and you've worked out the best way to use them. A neighbour knocks: "I'll buy all your lemons and sugar. What price would make you happy to sell instead of making lemonade?" You'd want at least as much as the lemonade would earn you. The neighbour wants to pay as little as possible. **The lowest fair price for your ingredients turns out to be exactly what your best lemonade plan earns.** Working out that price is a second problem — the "twin" — and it tells you what each lemon is really worth to you.

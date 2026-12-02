@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Trace the cloud kill chain and say why fixing the early steps collapses it.
 4. Audit your own environment for the highest-value doors.
 
-**Study route.** Kid version and §1–4, then the worked example: tracing the Capital One chain and an open-door audit.
+**Study route.** *Think of it like this* and §1–4, then the worked example: tracing the Capital One chain and an open-door audit.
 
 ## What the cloud attack surface is
 <!-- bite: d72fbfc9-9667-4ca3-b14d-2f9675bfc2af -->
@@ -31,7 +31,7 @@ Lessons 1 and 2 said cloud breaches are customer misconfigurations and that iden
 
 Attackers rarely break the cloud itself — the provider's infrastructure is too well-defended. Instead they walk through a public bucket, a leaked key, an over-broad role, or a server tricked into handing over its own credentials. The dangerous part is how these *compose*: two "medium" problems (an SSRF and a role with bucket access) became the 100-million-record Capital One breach. By the end you'll be able to trace that chain and audit for its links.
 
-## The kid version
+## Think of it like this
 <!-- bite: 20656c31-dba5-4d49-9703-2f85b4d79277 -->
 
 Picture a very secure bank building. Robbers don't drill through the vault wall — that's hopeless. Instead they look for the small human mistakes: a side door propped open, a spare key under the mat, a cleaner's pass that happens to open the vault too, or a clerk who can be tricked into fetching something from the safe and handing it over. The building is strong; the *mistakes around it* are the way in.

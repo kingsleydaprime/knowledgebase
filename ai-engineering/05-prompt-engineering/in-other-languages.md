@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Load the same prompt files from any language, and explain why that's useful.
 3. Write the scoring loop in your language and get the same score as every other language from the same fake model.
 
-## The kid version
+## Think of it like this
 
 Imagine a fill-in-the-blanks worksheet that a whole class shares. Everyone gets the same sheet, whatever language they write in. But each person's pen has its own habits. One pen, if you forget a blank, just leaves it empty without telling you. Another writes "no value" in it. And some pens were made for writing web pages, so whenever you write "&" they write "&amp;" instead, which is not what you meant at all. Before using any of these pens for a worksheet a model will read, you set them to complain about empty blanks and to write exactly what you wrote.
 

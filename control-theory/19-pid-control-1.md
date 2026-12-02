@@ -33,7 +33,7 @@ $$u(t) = K_p e(t) + K_i \int_0^t e(\tau)\,d\tau + K_d \frac{de(t)}{dt}$$
 
 A useful way to hold it: **P is the present, I is the past, D is the future.** In the Laplace domain the controller is $C(s) = K_p + K_i/s + K_d s$.
 
-## The kid version
+## Think of it like this
 <!-- bite: 46fefe18-3578-4229-8d4a-1bd7edb109d7 -->
 
 You're filling a bucket to a line with a hose. **P**: the further below the line, the more you open the tap. **I**: if it's been below the line for ages, you open it a bit more each second, because clearly something's slowing you down. **D**: if the water is rising fast, you start closing the tap early so you don't overflow.

@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Write the decoding step in your language, and make it reproducible with a seed.
 3. Explain why the same seed gives the same tokens in every language, and what each language has to do about 32-bit overflow to get there.
 
-## The kid version
+## Think of it like this
 
 Imagine seven friends in seven countries, each with the same rule book for a dice game and the same list of dice rolls written down in advance. They speak different languages, but if they all follow the rules exactly, they all end up with the same result. That's this page: one recipe for picking the next word, written in seven programming languages, and given the same "dice rolls" (the seed). Every one picks Paris, Paris, a, Paris…
 

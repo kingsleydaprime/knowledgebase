@@ -25,7 +25,7 @@ After this lesson you will be able to:
 3. State the four rules of a modular monolith, and which one decides whether a module can ever be pulled out.
 4. Name a real reason to extract a service, and move customers over a few at a time.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 2822cdbc-bc49-42eb-a560-bc14a1e338ad -->
 
 You're arranging a big house.

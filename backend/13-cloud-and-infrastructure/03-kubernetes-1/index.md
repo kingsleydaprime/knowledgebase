@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `app/` is an image that reads its settings from the environment and stops cleanly. Today `server.ts` also reports its host name and has health endpoints (used next lesson), and we add `deployment.yaml` and `service.yaml`. The lab's `with-kind.sh` creates a throwaway cluster, builds the image and loads it in.
 
-## The kid version
+## Think of it like this
 <!-- bite: 8f309840-9597-4076-840a-2bde0e4d87fa -->
 
 Mama Put hires a manager and gives her one sheet of paper: "three cooks making jollof, at the counter called Mama Put". The manager's whole job is to look at the kitchen, look at the paper, and fix any difference.

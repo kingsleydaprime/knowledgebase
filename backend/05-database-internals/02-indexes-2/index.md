@@ -37,7 +37,7 @@ After this lesson you will be able to:
 
 `store/` has the orders table with an index on `phone`, and `explain.ts`, which prints the first step of a plan and the pages read. Today the plans have several steps (a sort, a limit), so we first make `explain.ts` print all of them.
 
-## The kid version
+## Think of it like this
 <!-- bite: 185fe5b5-c719-4637-b6db-dda2d2b2d064 -->
 
 Back to the receipts notebook. The kitchen wants "the 20 newest unpaid receipts". A notebook sorted by paid-or-unpaid helps a bit: you find the unpaid pages quickly, but they're in no order inside, so you still copy all of them out and sort them by time.

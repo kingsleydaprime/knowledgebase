@@ -21,14 +21,14 @@ After this lesson you will be able to:
 2. Explain why "the hash is as good as the password" makes a stolen hash a full compromise, not a puzzle.
 3. Pick the right `hashcat` mode for a Kerberoast, an AS-REP and a raw NTLM hash.
 
-**Study route.** Read the kid version, then the four techniques in order — they go from "needs one account" to "needs admin on a box." The practice task Kerberoasts your lab.
+**Study route.** Read *Think of it like this*, then the four techniques in order — they go from "needs one account" to "needs admin on a box." The practice task Kerberoasts your lab.
 
 ## What a credential attack is
 <!-- bite: 58b50a5d-bbc3-4a14-bf0a-9f103b5c8417 -->
 
 In Windows networks you rarely need to *know* someone's password. You need their password *hash* or a *ticket*, both of which work just as well as the password itself: NTLM authenticates with the hash directly, and Kerberos tickets are accepted on sight. So credential attacks are about harvesting these password-equivalents — stealing them from a machine's memory, capturing them off the wire, or forcing the system to hand you something crackable. This lesson is the four main ways to do it, roughly in order of how little you need to start.
 
-## The kid version
+## Think of it like this
 <!-- bite: 9baf1b95-ebf4-4b5d-af4e-c4efedc1fbcd -->
 
 In Windows networks you often don't need to *know* someone's password — you need their password *hash*, or a *ticket*, both of which work just as well as the password itself. So credential attacks are about harvesting these password-equivalents: stealing them from memory, capturing them off the wire, or forcing the system to hand you something crackable.

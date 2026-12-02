@@ -24,7 +24,7 @@ AI didn't come from nowhere. Before anyone built a computer, philosophers were a
 
 This lesson is about those roots: the six fields AI stands on, and the people who dreamed of thinking machines before there was any machine to try it on. The next two lessons tell the story of what happened once computers arrived.
 
-## The kid version
+## Think of it like this
 <!-- bite: 3132d6f4-d962-4bc4-9b66-59ec78c72c8a -->
 
 Think of AI as a new house built with bricks from six older houses. Philosophy gave the question "can thinking be done by a machine?" Maths gave the tools to write thinking down exactly. Psychology showed how people actually think. Computer engineering built the machine to run it on. Control theory showed how a machine can correct itself. Linguistics showed how language is put together.

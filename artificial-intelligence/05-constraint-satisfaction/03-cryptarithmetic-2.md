@@ -27,7 +27,7 @@ Cryptarithmetic 1 solved `SEND + MORE = MONEY`. The past papers ask for two more
 
 The second style is the one that surprises people. The examiner wants to see the *search*, not just the answer. The trick is knowing what to branch on.
 
-## The kid version
+## Think of it like this
 <!-- bite: bba674b8-7c87-424b-a219-53176e134715 -->
 
 Think of a "choose your own adventure" book. At each page you pick one of two paths. Some paths end quickly ("you fall in the river, the end"). One path goes all the way to the treasure. Drawing the search tree is drawing that book's map: every choice point, every dead end, and the one path that works.

@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Write a retry loop that reruns the *whole* transaction, only for errors where that's the right response.
 3. Pass values as query parameters in your driver, with the right placeholder.
 
-## The kid version
+## Think of it like this
 
 A school has three different "try again" slips. One means "someone changed this while you were working: start the task again". One means "you and another pupil were each waiting for the other: one of you start again". One means "you waited too long for a turn". Teachers in five schools all use the same three slips, but each school files them differently: by number, by colour, by name. You have to know where your school keeps the number.
 

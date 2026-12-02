@@ -6,7 +6,7 @@ id: e7ed0d8b-6075-4c5e-9f08-6354c28598dc
 
 Data modelling for analytics is deciding how to lay out the tables in a data warehouse so that the questions people ask most are quick and easy to answer. It is often the opposite of how an app stores its data, because here simple questions matter more than avoiding repeated information.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 8e30dbb8-7e3b-4661-ad69-d299e26ec9a0 -->
 
 You *could* store analytical data the way an app database does — dozens of tightly-linked tables, no redundancy, every fact in exactly one place. **For analytics, that's the wrong shape.** Analysts would need ten-table joins to answer "revenue by product category by month," and the queries would be slow and unwriteable.

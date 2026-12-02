@@ -27,7 +27,7 @@ Go back to the notes' tree. Minimax looked at all eight leaves. But some of thos
 
 The answer doesn't change. Alpha-beta returns the same root value and the same best move as minimax, just with less work.
 
-## The kid version
+## Think of it like this
 <!-- bite: 85140b22-de13-4a69-a644-64dc34b16076 -->
 
 You're choosing between two market stalls for tomatoes, and you want the stall whose *worst* basket is best (you'll be handed whichever basket the seller picks). At the first stall you check every basket: the worst is 10 tomatoes. At the second stall, the very first basket you check has only 5. You stop right there. The second stall's worst basket is 5 or fewer, which is already worse than the first stall's 10. You don't need to see its other baskets.

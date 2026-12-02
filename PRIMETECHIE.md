@@ -235,7 +235,7 @@ The rank almost nobody plans for. It's not management — it's the point where *
 - [ ] Make a decision under genuine uncertainty, write down the reasoning, and **be publicly wrong about one** → `DECISIONS.md`
 - [ ] Mentor someone from Rank I to Rank II
 - [ ] Say no to a technically interesting project for a correct business reason
-- [ ] Teach the hard thing simply — if you can't do the "kid version first" of it, you don't understand it → the convention every [[networking/index|networking]] and [[architecture/04-distributed-systems/index|dist-sys]] note follows
+- [ ] Teach the hard thing simply — if you can't do the "everyday picture first" of it, you don't understand it → the convention every [[networking/index|networking]] and [[architecture/04-distributed-systems/index|dist-sys]] note follows
 - [ ] **Explain your discipline to someone in another one** — the software gate is explaining a race condition to a hardware engineer; the hardware gate is explaining why the board needs another revision to a product manager
 
 **You've arrived when:** your best week involved very little code and you're at peace with that.

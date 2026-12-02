@@ -21,14 +21,14 @@ After this lesson you will be able to:
 2. Explain why a rate limit alone can't stop business-flow abuse, and what does.
 3. Choose where to enforce each control — gateway, app, shared store, WAF.
 
-**Study route.** Read the kid version and API4, then API6 carefully — the "valid requests, bad pattern" idea is the one that trips people up. The practice task reviews your own limits.
+**Study route.** Read *Think of it like this* and API4, then API6 carefully — the "valid requests, bad pattern" idea is the one that trips people up. The practice task reviews your own limits.
 
 ## What rate limiting and abuse are
 <!-- bite: 497cd4da-5138-4310-9847-7d8060f7b6a1 -->
 
 A human uses your app a few times a minute; a script uses it thousands of times a second, all day, from a thousand IPs. So an API faces attacks a web page rarely does — brute-forcing logins, scraping the whole database, exhausting resources, and abusing legitimate features at machine scale. Rate limiting is the throttle, and it handles raw volume well. But some abuse needs *more* than a throttle, because it uses the API precisely as intended — just far more, and for the wrong reason. This lesson covers both: resource consumption (API4), which a throttle does catch, and sensitive-business-flow abuse (API6), which it doesn't.
 
-## The kid version
+## Think of it like this
 <!-- bite: 3b3b0a4f-4ec9-4fda-8c3e-d473e1215dec -->
 
 A human uses your app a few times a minute. **A script uses it a few thousand times a second** — and can keep going all day, from a thousand IPs. So an API faces attacks a web page rarely does: brute-forcing logins, scraping the whole database, exhausting your resources, and abusing legitimate features at machine scale.

@@ -24,7 +24,7 @@ After this lesson you will be able to:
 2. Write middleware as an onion with `await next()`, and predict the order things run in.
 3. Predict what runs, and what's skipped, when the handler throws.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 0e803ead-3925-4d69-997d-65304cfb9a22 -->
 
 A letter arrives at a big office. Before it reaches the person who answers it, it passes a row of desks: security (are you allowed in?), the mailroom (which department?), a clerk (is the form filled in properly?), and then **the person who actually answers**. On the way out, the reply passes a desk that puts it in an envelope and stamps it.

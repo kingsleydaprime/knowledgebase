@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 **Study route.** §1–6 cover the five principles. Run the worked example, then stop at *Check your understanding*. The pitfalls section is not optional reading.
 
-## The kid version
+## Think of it like this
 <!-- bite: f08a29b3-1f65-46ef-9cae-0755470e4e1c -->
 
 Think of a games console. You can plug in any controller that fits the socket — the official one, a cheap one, a steering wheel — and the console doesn't need to be rebuilt. The console only cares about the *socket*, not the brand of controller. And a steering wheel that plugs in but crashes the console when you press "jump" isn't really a controller, even if it fits.

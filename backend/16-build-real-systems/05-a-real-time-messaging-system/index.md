@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 The scheduler runs Mama Put's timed jobs. Today `chat.sql` holds chats and their messages, and `chat.ts` has `store` and `history` for the database, `phone` for what a phone does with what it receives, and `server` for an app server that holds phones' connections.
 
-## The kid version
+## Think of it like this
 <!-- bite: bbfcb8b4-77e0-4dcb-a9fa-f31a73401fd9 -->
 
 Mama Put's restaurant has two halls with a waiter in each. Ada, in Hall A, sends a note to Tunde, in Hall B. If the Hall A waiter only reads notes aloud in Hall A, Tunde never hears it.

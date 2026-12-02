@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 **Study route.** Read §1–6, then do the prediction in §7 before reading on. Run the lab, then do this week's Build (the practice task).
 
-## The kid version
+## Think of it like this
 <!-- bite: aef6fd48-4144-46c9-b2d0-f253ea250ab6 -->
 
 You phone a pizza shop and the line is busy. You don't redial every second; you wait a little, then a bit longer, then longer still. If everyone in town waited exactly ten seconds, they'd all ring at the same moment again, so each person waits a slightly random time. If the shop says "we don't deliver to your street", you stop calling, because calling again won't change the answer. If nobody has answered all evening, you stop trying for a while and make a sandwich instead. And you don't wait on hold forever: after a few minutes you hang up.

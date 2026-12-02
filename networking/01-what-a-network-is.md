@@ -6,7 +6,7 @@ id: e9c00e96-ebdb-4bfc-b3c4-b25ac2203213
 
 A network is a set of computers joined together so they can send messages to each other. Every WhatsApp message, video call and web page you open travels across one, usually the internet. This first lesson introduces the two ideas the whole course is built on.
 
-## The kid version first
+## Think of it like this
 <!-- bite: e265ab4e-065b-4e23-93bf-6503dd72e6c4 -->
 
 You want to send a long letter to a friend in another city. Two ways to do it:

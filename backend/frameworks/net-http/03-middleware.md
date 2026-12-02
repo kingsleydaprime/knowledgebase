@@ -27,7 +27,7 @@ After this lesson you will be able to:
 
 The menu works, but anyone can delete a dish, nothing is logged, and a bug that panics in one handler just cuts the customer off. Each of these needs code that runs on many routes. Writing it inside every handler would mean copying it twenty times and forgetting it once.
 
-## The kid version
+## Think of it like this
 <!-- bite: 9388f459-6bd0-4853-8779-51de3efe7ec2 -->
 
 Before a customer reaches Mama's pots, they pass her son at the gate. He writes down who came and when. If the customer is heading behind the counter, he checks they're family. And if something spills and someone shouts, he's the one who calms everyone down and says "sorry, come back".

@@ -19,7 +19,7 @@ After this lesson you will be able to:
 
 **Study route.** Read straight through; it's short. Stop at *Check your understanding*, answer from memory, then do the practice task. The task is the finish line, not the reading.
 
-## The kid version
+## Think of it like this
 <!-- bite: c3250632-5ae6-4128-ab06-587f413f9fb6 -->
 
 Building a sandcastle is programming: you make it, it looks right, you're done. Building a real house is engineering. Other people will live in it for fifty years, a plumber who has never met you will have to fix the pipes, and if the roof leaks in winter someone has to know why. **The bricks are the same. What's different is that the house has to keep working for other people, long after you've stopped looking at it.**

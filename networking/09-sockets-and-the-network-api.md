@@ -6,7 +6,7 @@ id: 02f5f7ab-b539-4a39-9275-447cda8b45d3
 
 A socket is what a program uses to send and receive data over a network, a bit like a phone it can dial out on or answer. The network API is the short list of steps for using one. Every app that talks to the internet, from a browser to WhatsApp, uses sockets underneath.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 86a643af-1c0c-4d93-b0c0-48694fd2d0fb -->
 
 A socket is a **phone**. The API is the sequence of things you do with a phone:

@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `api/headers.ts` adds the security headers. Today `api/cors.ts` answers the browser's CORS questions for Mama Put's web app, and `api/csrf.ts` protects the session cookie.
 
-## The kid version
+## Think of it like this
 <!-- bite: 6b027d55-5d19-4da3-870c-1b6b95de13fa -->
 
 Ada keeps her Mama Put wallet card in her bag. Any shop she walks into can hand her a note to take to Mama Put: "please send me Ada's balance". She delivers it, and Mama Put answers, but the answer goes into a sealed envelope that only Mama Put's own staff may open. CORS is the list on the envelope of who may open it.

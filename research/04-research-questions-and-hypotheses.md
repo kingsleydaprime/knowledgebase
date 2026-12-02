@@ -32,7 +32,7 @@ A **research question** is sharp when every word in it points at something you c
 
 You have a question that passes FINER and the "so what?" test, and a one-page literature review that ends in a gap. For the weather study, that's: *how accurate are three free weather apps for next-day rain and temperature in Lagos, over four weeks?* Now you'll make it precise enough to test.
 
-## The kid version
+## Think of it like this
 <!-- bite: 53002fdc-dc7f-4151-9d59-ba88696dec4f -->
 
 "Are dogs smart?" is a **wish**, not a question you can answer. You can't tell when you're done, and you don't know what to count. Now grind it down: *"Can my dog learn to sit in fewer tries than my cat?"*

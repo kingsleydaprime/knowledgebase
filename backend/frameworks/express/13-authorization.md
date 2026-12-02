@@ -28,7 +28,7 @@ Lesson 12 ended with two holes:
 
 The first hole has a famous name. When an API checks that you're logged in, but not that the *thing* you asked for is yours, attackers just change the id in the URL and walk through everyone's data. It's called **broken object level authorization**, and it's the number one risk on OWASP's list of API security risks. Real companies have leaked millions of records this way, by counting `/orders/1`, `/orders/2`, `/orders/3`.
 
-## The kid version
+## Think of it like this
 <!-- bite: e003b0c3-f721-4541-a54b-f793dfa585b4 -->
 
 At Mama Put, everyone who comes in has a wristband now (lesson 12). But wristbands have colours:

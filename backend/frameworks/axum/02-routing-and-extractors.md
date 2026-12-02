@@ -45,7 +45,7 @@ cargo add axum --features macros
 
 Lesson 1's `/menu` returns a string we typed by hand. A real menu changes: the kitchen adds a dish, changes a price, marks egusi as finished. And customers want to see one dish, or only the dishes still available.
 
-## The kid version
+## Think of it like this
 <!-- bite: 912148d2-3fd4-45d5-b2a3-6382da585e7b -->
 
 Mama Put's stall has a board on the wall: "Menu — ask here. Specials — ask here. One dish by its number — ask here." That board is the router.

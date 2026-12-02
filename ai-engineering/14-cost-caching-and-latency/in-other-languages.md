@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Produce the same JSON bytes for the same data every time, so a prompt cache can hit.
 3. Say which definition of p95 your language's statistics functions use, and what it does to a dashboard.
 
-## The kid version
+## Think of it like this
 
 Six shopkeepers add up the same thousand tiny sales. Five of them get exactly $2.5138. The sixth uses a calculator that rounds every sale a tiny bit, and gets $2.513799999999958: too small a difference to notice on one receipt, but it means the books never quite match. Then all six copy out the same shopping list. Each one writes it a little differently: one puts spaces after the commas, one sorts the items, one writes "<" as a code. Every list says the same thing, but a machine that only recognises lists it has seen *letter for letter* treats each one as new.
 

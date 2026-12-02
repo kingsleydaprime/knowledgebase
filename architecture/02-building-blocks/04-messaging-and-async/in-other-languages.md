@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Test that a producer is blocked by a full queue, without a sleep that makes the test flaky.
 3. Say why two producers in different languages can send the same Kafka key to different partitions, and how to stop it.
 
-## The kid version
+## Think of it like this
 
 Five schools each have a tray for homework with room for three books. In one, a child who finds the tray full is told "no" and keeps the book. In another, the child waits by the tray until a teacher takes a book out. In a third, the oldest book in the tray is pushed out onto the floor to make room. The trays look the same, but what happens when they're full is the whole difference.
 

@@ -25,7 +25,7 @@ After this lesson you will be able to:
 3. Read the side-by-side table and name each stack's composition root and its guard.
 4. Avoid the seven mistakes that break a by-feature layout.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 19b59dc2-8149-4fa6-8dc7-d2f068d3aabf -->
 
 Flask hands you an empty plot and a box of fences, called blueprints. Put one fence round each feature and you have feature folders; leave them in the box and you don't.

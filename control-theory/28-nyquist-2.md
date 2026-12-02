@@ -25,7 +25,7 @@ Lesson Nyquist 1 used computer-drawn plots. In an exam, and often in design, you
 
 Two words first. A **polar plot** is the curve of $G(j\omega)H(j\omega)$ for $\omega$ from 0 to $\infty$. The **Nyquist plot** is the full curve for $\omega$ from $-\infty$ to $\infty$: the polar plot plus its mirror image in the real axis, plus any closing arcs.
 
-## The kid version
+## Think of it like this
 <!-- bite: 68b7e601-6630-4396-b895-096b0b761f91 -->
 
 You don't need to plot every house to sketch a road on a map. Mark where it starts, where it ends, and where it crosses the main streets, and you can draw it freehand well enough to see whether it goes round the town hall (the point −1).

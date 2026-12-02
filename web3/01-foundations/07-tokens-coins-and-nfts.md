@@ -6,7 +6,7 @@ id: 4f492773-0039-4aa4-8ce5-dca276360fe8
 
 A coin is the money built into a blockchain itself, a token is a balance list kept inside one program on that blockchain, and an NFT is the same kind of list where each entry is one unique numbered item. You may have heard of Bitcoin, USDT or NFT art pictures. This lesson shows what each one really is underneath.
 
-## The kid version first
+## Think of it like this
 <!-- bite: c07741d0-cc9a-4d87-8379-8fb5ed09f100 -->
 
 A **coin** is built into the chain itself. ETH isn't recorded anywhere except in the protocol's own account balances — it's the chain's native unit, like the chips being part of the casino.

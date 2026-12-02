@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 **Study route.** Read §1–4, stop at the prediction in §2, then read §5–6. Run the lab. This week's Build depends on a decision you make in the practice task, so read that before writing any code.
 
-## The kid version
+## Think of it like this
 <!-- bite: 10e291f5-a29a-4c09-89db-3e08ec53acd9 -->
 
 A librarian can't leave the front desk. When you ask a question they can't answer from memory, they fill in a request slip: "fetch the book on shelf B, page 12". A runner reads the slip, decides whether it's a sensible request, fetches the page and brings it back, and the librarian reads it and answers you. Some slips need the manager's signature first, such as "give this person their money back". And because every library in town uses the same slip format, a runner from any library can work with any librarian.

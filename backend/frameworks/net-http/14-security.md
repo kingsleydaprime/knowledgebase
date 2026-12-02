@@ -33,7 +33,7 @@ Lesson 13 ended with three attacks we haven't stopped:
 
 Some we already handle, from earlier lessons: request bodies are capped at 1 MB (lesson 6), and the server has timeouts, so a client that dribbles in one byte a minute is cut off (lesson 1). This lesson adds the rest, and tightens those.
 
-## The kid version
+## Think of it like this
 <!-- bite: 2903d779-aaff-4a8f-bdf4-d7ca5e68ded7 -->
 
 Mama Put's stand is now on a busy road, not in a quiet street. So she does what any sensible seller on a busy road does:

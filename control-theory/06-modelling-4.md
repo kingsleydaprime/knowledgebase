@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 The classic control plant is a motor turning a load through gears: an antenna, a robot joint, a printer head. The textbook's opening picture is an antenna azimuth position control system. Everything in this lesson builds up to that plant's transfer function: rotational elements, then gears, then the motor itself.
 
-## The kid version
+## Think of it like this
 <!-- bite: def4a847-4461-4d45-b7b6-901586d715b5 -->
 
 A spinning playground roundabout is hard to start and hard to stop: that's inertia. Fix it to the ground with a twisted rubber band and it springs back: a torsional spring. Drag your foot on the ground and it slows: a damper. A bicycle's gears let your legs turn slowly with big force while the wheel spins fast with small force.

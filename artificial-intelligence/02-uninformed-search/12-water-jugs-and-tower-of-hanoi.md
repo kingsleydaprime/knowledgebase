@@ -27,7 +27,7 @@ The **Tower of Hanoi** has three pegs and a stack of discs of different sizes on
 
 Neither puzzle has a person who can get eaten, but they're the same kind of exam question as the river crossings: **write the problem as a state space, then search it**. The checkpoint and mock exams in this subject ask both.
 
-## The kid version
+## Think of it like this
 <!-- bite: d1a8c15a-7f41-41c5-8a4d-346f36de2fe7 -->
 
 You're making zobo, and the recipe says 6 cups of water. But all you have is a big bottle that holds exactly 7 cups and a small one that holds exactly 4, with no lines on either. You can't guess "a bit less than full". So you fill, pour and empty, and each time you can say exactly how much is in each bottle. After a few tries, 6 cups are sitting in the big bottle.

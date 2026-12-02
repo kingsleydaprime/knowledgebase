@@ -13,7 +13,7 @@ Failure detection is telling a dead computer from a slow one, and membership is 
 
 Over a network, a slow computer and a dead one can look exactly the same. This lesson shows the tricks real systems use to tell them apart.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 6a25962f-e53f-4dc3-bd58-ba5a5d4f66f5 -->
 
 You're playing a game on a big playground and need to know: **has Sam left, or is Sam just being slow to answer?** You can't see the whole playground, so you rely on Sam periodically shouting **"here!"** (a heartbeat). If you stop hearing it… did Sam leave? Or is Sam just far away and quiet for a moment? **You genuinely can't be sure** — and if you *wrongly* declare Sam gone, you might give away Sam's turn while Sam's still playing (bad!).

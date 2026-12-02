@@ -13,7 +13,7 @@ A log is a list you only add to at the end, and many computers can follow the sa
 
 It is like giving five friends the same numbered recipe so they all cook the same meal. Much of distributed systems comes back to this one idea.
 
-## The kid version first
+## Think of it like this
 <!-- bite: fbc818c0-4fbb-4799-9906-1736d5e2d7a8 -->
 
 Imagine a **recipe written as a numbered list of steps** that you only ever *add to the end* of — never erase, never insert in the middle. Now give the exact same numbered recipe to five friends in five kitchens. If every friend **starts from the same empty bowl and follows the same steps in the same order**, they all bake the **identical cake** — even though they never talked to each other while baking. No need to compare cakes; sameness is *guaranteed* by "same start + same steps + same order."

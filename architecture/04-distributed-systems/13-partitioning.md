@@ -13,7 +13,7 @@ Partitioning is splitting data across several machines because one can't hold it
 
 The hard part is deciding which piece of data goes on which machine. This lesson compares the main ways of splitting data and what goes wrong with each.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 15524cd0-cdc3-4f71-a370-0243717f9bbc -->
 
 You have **way too many toys for one toy box** — so you get several boxes and split the toys across them. Simple idea, but the *hard* question is **which toy goes in which box**, and you have two instincts:

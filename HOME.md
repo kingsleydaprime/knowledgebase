@@ -101,7 +101,7 @@ Written to explain *why* the practical courses are shaped as they are.
 
 Every course folder has an `index.md` entry point and notes numbered in reading order. Notes are tagged **[Beginner]** / **[Intermediate]** / **[Advanced]**, marking how much prior context a note assumes _within its folder_ — not absolute difficulty.
 
-**Older notes** follow one shape: the kid version first — plain-language intuition before any depth · the actual content — tables, worked examples, real failure modes · key insight · related links out.
+**Older notes** follow one shape: an everyday picture first — plain-language intuition before any depth · the actual content — tables, worked examples, real failure modes · key insight · related links out.
 
 **Newer courses are held to [[COURSE-STANDARD|the course standard]]**, which asks for more: stated prerequisites, observable outcomes, a terminology table before any jargon, the mechanism built one step at a time, a **runnable lab whose expected output was generated from an actual run**, practice with answers hidden behind a fold, and a demonstrable finish line. `dsa/02-data-structures`, `dsa/04-patterns`, `how-computers-work`, `mathematics` and `compilers` are the ones converted so far.
 

@@ -25,7 +25,7 @@ In section 02 a state was a black box: the search could only ask "is this the go
 
 That's a **constraint satisfaction problem**. Your class notes give two techniques: **backtracking** (systematically exploring possible solutions) and **constraint propagation** (narrowing down the possibilities by applying the constraints). This lesson covers both.
 
-## The kid version
+## Think of it like this
 <!-- bite: 0e38bad5-0cff-4e57-ba16-7367a2161abc -->
 
 You're seating guests at a wedding. Each guest needs a table (that's their value), there are only so many tables (the choices), and there are rules: the two aunties who quarrelled can't share a table, the couple must sit together. You seat people one at a time, and the moment a rule breaks, you move the last person instead of carrying on with a seating plan that's already wrong.

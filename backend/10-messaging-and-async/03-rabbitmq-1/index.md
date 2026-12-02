@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `jobs/` has the job table, `queue.ts` and `worker.ts`. Today it gets `rabbit.ts`, which does the same work through RabbitMQ: publishing a text, consuming texts, and copying an order to two queues. The lab starts a throwaway RabbitMQ 4 in a container (`labs/shared/with-rabbitmq.sh`).
 
-## The kid version
+## Think of it like this
 <!-- bite: 0514b73f-761d-413f-ba8b-68b9531f35d3 -->
 
 Instead of a notebook on a nail, Mama Put now uses a post office. The boy drops a letter in the right box and walks away. The post office hands letters to the cousins, one at a time, and each cousin says "done" when the text has gone.

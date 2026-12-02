@@ -6,7 +6,7 @@ id: 1803e1f1-6902-40cf-8863-57530324dde9
 
 Orchestration is the system that runs all the steps of a data platform in the right order and on the right schedule, and tries again when a step fails. It works like a school timetable, making sure each class happens at the right time and that no class starts before the one it depends on.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 50552e5a-1d1a-4632-86f3-5ebec67198e2 -->
 
 A data platform has dozens of steps: extract from Stripe, load to the warehouse, run dbt transformations, refresh the ML features, send the report. Some steps depend on others — you can't transform data you haven't loaded. Some run hourly, some nightly. Some fail and need retrying. Some need to be re-run for last week because a bug corrupted the numbers.

@@ -6,7 +6,7 @@ id: 30f046db-6c33-4dba-86f1-2d2e3a20db67
 
 Mobile development is building apps that run on phones and tablets, like the apps on your own phone. A phone app runs on a battery, in someone's hand, on a network that keeps dropping, and the phone can close it at any moment. Everything that makes mobile different from building websites comes from those facts.
 
-## The kid version first
+## Think of it like this
 <!-- bite: d4608292-442d-4e70-a889-2a4f064cda77 -->
 
 A web page runs on a machine that's plugged in, has a keyboard, and is on a network. **A mobile app runs on a battery, in someone's hand, on a network that keeps vanishing, and can be killed mid-sentence by the operating system without asking.**

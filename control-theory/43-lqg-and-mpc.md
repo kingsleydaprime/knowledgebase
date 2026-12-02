@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 LQR needs the full state, and lesson 36 showed how to estimate it. Put the best controller and the best estimator together and you'd expect the best of both. You get something subtler, and the story of finding that out launched a whole field. Then we meet the modern workhorse, model predictive control, which does what LQR can't: respect the actuator's limits on purpose.
 
-## The kid version
+## Think of it like this
 <!-- bite: 5a058d00-a517-429f-bb57-780e8896a203 -->
 
 Planning a long walk by phone map: you plan the next kilometre, take *one* step, look up, and plan again from where you actually are. You never follow the old plan blindly, and you always plan around the river you know you can't cross. That's MPC: plan ahead a little, act a little, re-plan.

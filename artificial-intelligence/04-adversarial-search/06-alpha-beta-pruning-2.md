@@ -25,7 +25,7 @@ In part 1, alpha-beta pruned 3 of the 8 leaves in your notes' tree. Was that luc
 
 This lesson shows that with one tree, examined in two different orders, and then works out how big the saving can get. It also finishes the subject's SSG 518 material.
 
-## The kid version
+## Think of it like this
 <!-- bite: a039acb4-2ddf-4d6e-8d24-9af9fa1d775c -->
 
 You're picking one of several bags of oranges, and your friend will hand you the *worst* orange from whichever bag you pick. So you want the bag whose worst orange is biggest. Say the first bag's worst orange is size 3: that's your bar. At every other bag, the moment you spot an orange smaller than 3, you stop checking that bag, because its worst is already below your bar. If the small oranges happen to sit on top of each bag, you stop almost at once. If they're hidden at the bottom, you dig through nearly everything.

@@ -22,9 +22,9 @@ You can trace a Bresenham line table ([[computer-graphics/05-line-drawing-and-an
 
 Circle drawing is choosing which pixels to light so that they look like a circle, using only whole numbers. Every round button in an app and every wheel in a game needs it. The next lesson, [[computer-graphics/10-polygon-filling|Polygon Filling]], colours in the inside of shapes.
 
-Next: the kid version, then the words you need.
+Next: an everyday picture, then the words you need.
 
-## The kid version
+## Think of it like this
 <!-- bite: 45490b6f-2a46-46c6-9e12-d8ee4eb741c2 -->
 
 A circle looks the same if you flip it left-right, up-down, or across a diagonal. So you only need to draw one-eighth of it carefully — a slice like a pizza wedge — and then copy it eight ways. For each step along that slice you ask the same "which square is closer?" question as with lines.

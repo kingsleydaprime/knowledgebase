@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Explain why people are the biggest vulnerability and name the cultural defences.
 4. Compute a security metric (like a phishing click rate) and say what it tells leadership.
 
-**Study route.** Kid version and §1–4, then the worked example: writing a policy set and computing a metric for Mama Put.
+**Study route.** *Think of it like this* and §1–4, then the worked example: writing a policy set and computing a metric for Mama Put.
 
 ## What governance is
 <!-- bite: e01c3b3f-63cd-422c-8190-3032edc3672d -->
@@ -31,7 +31,7 @@ Risk management (lesson 1) decides *what* security to do. Governance is how it a
 
 This lesson is the "G" in GRC. It covers the documented **policy hierarchy** (from high-level intent down to exact steps), the **roles** that own the program (up to the CISO), and the **human layer** — because the single most-exploited weakness in every organisation isn't a server, it's a person, and no technical control fixes judgement. By the end you'll have written a small policy set and computed the metric that tells leadership whether it's working.
 
-## The kid version
+## Think of it like this
 <!-- bite: b759947b-c5c4-4a2d-9163-63379ac01042 -->
 
 Imagine a school. Buying the best locks, cameras and fire extinguishers doesn't make it safe on its own. Someone has to be *in charge* of safety, there have to be *written rules* ("fire doors stay shut", "visitors sign in"), the teachers and pupils have to be *taught* the rules, and someone has to *check* now and then that the doors really are shut. A school with great equipment and none of that is still unsafe.

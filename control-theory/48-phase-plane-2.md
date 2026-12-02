@@ -27,7 +27,7 @@ For $\dot{x} = Ax$ with $A$ a 2×2 matrix, the solution from $x_0$ is $x(t) = Me
 
 $$\begin{bmatrix}\lambda_1 & 0 \\ 0 & \lambda_2\end{bmatrix} \text{ (real, distinct)}, \quad \begin{bmatrix}\lambda & k \\ 0 & \lambda\end{bmatrix} \text{ (real, repeated)}, \quad \begin{bmatrix}\alpha & -\beta \\ \beta & \alpha\end{bmatrix} \text{ (complex } \alpha \pm j\beta)$$
 
-## The kid version
+## Think of it like this
 <!-- bite: ec418f24-3c87-409c-bee6-62c1ccbf1ef1 -->
 
 Think of the origin as a plughole and the trajectories as water. Water can drain straight in (a **node**), swirl round as it drains (a **focus**), circle for ever without draining (a **centre**), or come in from two sides and shoot off along the other two, like water hitting a ridge (a **saddle**). Turn every arrow round and draining becomes gushing: an unstable node or focus.

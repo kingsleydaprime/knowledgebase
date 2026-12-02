@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Wait until PostgreSQL reports a session as waiting for a lock, instead of sleeping and hoping.
 3. Find a session's backend process ID from your driver, to look it up in `pg_stat_activity`.
 
-## The kid version
+## Think of it like this
 
 Two children each hold one end of a skipping rope and want the other end. Neither lets go, so neither gets anywhere, until a teacher notices and makes one of them let go. To *show* this happening, you need both children pulling at once. One child can't stand there pulling while also walking to the other end. Every language has its own way to have one "child" stand and wait while the other walks over.
 

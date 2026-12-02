@@ -24,7 +24,7 @@ After this lesson you will be able to:
 2. Work out how often a request that fans out to many services is slow.
 3. Show why a message broker forces **idempotent** consumers, and write one.
 
-## The kid version first
+## Think of it like this
 <!-- bite: ef14baa6-2b63-47e5-80bb-b74959323d20 -->
 
 Inside the buka, Mama Put shouts "Ada has paid!" to the cook, and the cook hears it once.

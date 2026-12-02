@@ -6,7 +6,7 @@ id: 553ce055-2052-4dc5-b76f-bdda175b554a
 
 A zero-knowledge proof is a way to prove something is true without showing the details behind it. For example, you could prove you are over 18 without showing your birthday. Blockchains mostly use it to prove a large amount of work was done correctly with a small proof that is quick to check.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 1f34938e-92f6-4def-8ef9-68d655a5d56b -->
 
 You want to prove you know the password without saying the password. Or prove you're over 18 without showing your birthday. Or — the one that actually matters here — **prove you ran a million computations correctly, using a proof so small the checker can verify it in milliseconds without redoing any of the work.**

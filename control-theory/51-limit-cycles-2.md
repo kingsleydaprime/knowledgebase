@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Lesson 50's examples were built to separate neatly in polar coordinates. Real systems rarely do. Is there an oscillation hiding in a circuit model, or isn't there? You'd like an answer without simulating every starting point. These three results give it. All three are **two-dimensional only**: in three or more states, trajectories can wander in bounded regions for ever without settling or repeating (chaos).
 
-## The kid version
+## Think of it like this
 <!-- bite: ac9eafb7-7378-4165-ac77-9a548f920910 -->
 
 To prove there's no racetrack in a field, show the ground slopes downhill everywhere in the same direction: you can't drive a loop that always goes downhill. To prove there *is* a racetrack, build a fence that cars can't drive out of and make sure there's nowhere to park inside: then they must end up driving round and round.

@@ -21,13 +21,13 @@ After this lesson you will be able to:
 ## What minimum-energy control is
 <!-- bite: c2a9c7e3-bda5-4d8c-bbf9-c3b84dd73a28 -->
 
-Lesson 38's recipe works for any plant, but a nonlinear one left us with a quartic. For a **linear** plant with an effort cost, the recipe solves in closed form, and the answer is worth knowing because it shows the costate doing exactly the "price tag" job the kid version promised.
+Lesson 38's recipe works for any plant, but a nonlinear one left us with a quartic. For a **linear** plant with an effort cost, the recipe solves in closed form, and the answer is worth knowing because it shows the costate doing exactly the "price tag" job the everyday picture promised.
 
 The problem, in words: **get from where you are to exactly where you want to be in $N$ steps, using as little total effort as possible.**
 
 $$x_{k+1} = Ax_k + Bu_k, \qquad J = \tfrac12\sum_{k=0}^{N-1}u_k^TRu_k, \qquad x_N = r_N \text{ fixed}$$
 
-## The kid version
+## Think of it like this
 <!-- bite: 0aad5784-01e6-4ec7-8d48-11bfbdc96b98 -->
 
 You need to push a heavy cart to a mark 5 metres away in 5 seconds, and your arms tire with the *square* of how hard you push. One huge shove at the start is exhausting. Many gentle pushes spread out are much easier, and the cheapest plan of all is the one that spreads the effort exactly right.
@@ -57,7 +57,7 @@ Part b: minimise $J = \tfrac12\sum_{k=0}^{4}u_k^2$ with $x_5 = 0$. The Hamiltoni
 1. **Costate**: $\lambda_k = \partial H/\partial x_k = 2\lambda_{k+1}$. So the price doubles going backwards: $\lambda_{k+1} = 2^{4-k}\lambda_5$.
 2. **Stationarity**: $0 = u_k + \lambda_{k+1}$, so $u_k = -\lambda_{k+1} = -2^{4-k}\lambda_5$.
 
-So the inputs are already known up to one number, $\lambda_5$. Each one is half the one before: the plan pushes hardest first, exactly as the kid version predicted.
+So the inputs are already known up to one number, $\lambda_5$. Each one is half the one before: the plan pushes hardest first, exactly as the everyday picture predicted.
 
 ## Finding the last unknown
 <!-- bite: 6d44d805-7d6d-4455-aef6-99206559921e -->

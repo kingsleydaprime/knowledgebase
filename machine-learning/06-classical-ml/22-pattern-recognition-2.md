@@ -25,7 +25,7 @@ Lesson 21 gave you the steps for *building* a pattern-recognition system. Your n
 
 This lesson covers both, and works one simple statistical model by hand, so the word "model" stops being abstract.
 
-## The kid version
+## Think of it like this
 <!-- bite: 769fc459-e1ec-48f5-b861-8480132251f8 -->
 
 Think about three ways to teach a child to recognise a house in a drawing. One: show them hundreds of drawings and let them get a feel for "how house-like" a picture is on average (statistical). Two: give them a rule, "a house is a triangle sitting on top of a square, with a small rectangle for the door" (structural). Three: show them thousands of pictures and let their brain work it out without ever saying a rule (neural). All three work. Each is better for different kinds of picture.

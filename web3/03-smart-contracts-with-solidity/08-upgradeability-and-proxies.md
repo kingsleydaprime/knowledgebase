@@ -6,7 +6,7 @@ id: ccedfd04-734f-4bfb-9801-357ac69b6f44
 
 A proxy is a way to make a smart contract upgradeable, by splitting it into a fixed front contract that holds the money and data and a swappable contract that holds the logic. Deployed code can never change, so this is how projects ship fixes, like an app update on your phone. It also means whoever can swap the logic can take everything, so this lesson covers both sides.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 337f2827-691c-4b79-9ea5-d7541bc8cd45 -->
 
 Deployed code can't change. So instead of one contract, you deploy **two**: a permanent front door with all the money and data in it, and a swappable back room with the logic. The front door forwards every call to the back room, but **the back room runs using the front door's data.**

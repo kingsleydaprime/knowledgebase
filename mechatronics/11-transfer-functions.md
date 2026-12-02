@@ -38,7 +38,7 @@ Think of the transfer function as a box. The input goes in on the left, the outp
 
 ![A transfer function as a box: the input r(t), written R(s) after the Laplace transform, goes in on the left; the box G(s) turns it into the output c(t), written C(s), on the right; so C(s) = G(s) R(s), and G(s) = C(s)/R(s)](images/model-tf-block.svg)
 
-## The kid version
+## Think of it like this
 <!-- bite: e660a688-2ecb-4222-bfd5-030a4454506b -->
 
 Think of a machine that bakes bread. You do not describe it by listing every loaf it has ever made. You describe the *recipe* — what it does to whatever flour you put in. Put in more flour, get more bread, in a predictable way. A transfer function is the recipe of a system: tell me the input, and the recipe tells me the output.

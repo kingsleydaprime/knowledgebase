@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Write a runbook for a specific incident, with the actual commands for each phase.
 4. Name the human and legal obligations that run alongside the technical response.
 
-**Study route.** Kid version and §1–3, then the worked example: writing a runbook for a compromised SSH account.
+**Study route.** *Think of it like this* and §1–3, then the worked example: writing a runbook for a compromised SSH account.
 
 ## What incident response is
 <!-- bite: 66f71120-21e4-466e-95d6-52f40755abe4 -->
@@ -31,7 +31,7 @@ Lessons 2 and 3 were about *finding* an attacker. This lesson is what you do the
 
 Under pressure, ad-hoc reactions make things worse: you tip off the attacker, destroy the evidence you'll need, or take down more than necessary. **Incident response (IR)** is the disciplined process — decided *before* anything happens — that lets a team act fast *and* correctly. It has a standard lifecycle (six phases), it's made concrete in **runbooks** (step-by-step procedures per incident type), and it carries obligations beyond the technical work (who to tell, what the law requires, how to preserve evidence). By the end you'll have written a runbook for a real scenario.
 
-## The kid version
+## Think of it like this
 <!-- bite: 6219a332-e5d9-4751-b990-893d5b3c4613 -->
 
 Think of a fire drill. Nobody works out the exits *while the building is burning* — the smoke's too thick and everyone's scared. You decide it all in advance: where to go, who checks the toilets, where to meet outside, who counts heads. On the day, people just follow the plan, and it works *because* nobody's inventing it in the moment.

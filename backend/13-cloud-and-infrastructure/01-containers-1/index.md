@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 Mama Put is several services that so far run only as Node processes on a laptop. Today we add an `app/` folder holding the API (`server.ts`, its `package.json` and lockfile, a `tsconfig.json`), two Dockerfiles and a `.dockerignore`. The lab builds both images with podman.
 
-## The kid version
+## Think of it like this
 <!-- bite: 85698272-c22c-4e43-99d9-858b41e4642f -->
 
 Mama Put is opening a second kitchen across town. She could send the new cook a note saying "you'll need a pot, some oil, the rice we use". Half of it would be wrong.

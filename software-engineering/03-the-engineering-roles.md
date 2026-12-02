@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 **Study route.** Read straight through. Stop at *Check your understanding*; the practice task uses real job ads, so have two or three open when you get there.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7ba3ed3c-f5d9-4ec4-8f42-093672accbf1 -->
 
 A restaurant has a chef, a waiter, a dishwasher, a manager and someone who checks the fridges are cold enough. They all serve the same meal. What makes them different isn't the food — **it's what each one is scared of.** The waiter fears a customer waiting too long. The chef fears a dish coming out wrong. The fridge checker fears food poisoning that nobody notices until next week. Software teams are the same: everyone ships the same product, and you tell the jobs apart by what keeps each person up at night.

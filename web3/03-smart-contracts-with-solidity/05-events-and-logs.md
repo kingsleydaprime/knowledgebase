@@ -6,7 +6,7 @@ id: 6b77f169-478a-44a8-8c89-11d6e3fb63a0
 
 Events are messages a smart contract announces while it runs, which get recorded on the chain cheaply for apps outside to read. Your crypto wallet uses them to show you a list of past transfers. The contract itself can never read its own events back, so this lesson shows when to announce something and when to store it.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 92e4c9a2-7dee-4be9-b9b5-030f52c888e7 -->
 
 Storage is the filing cabinet: expensive, and your contract can read it. **Events are shouting out the window**: cheap, permanently recorded, and **your contract can never hear its own shout.**

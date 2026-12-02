@@ -25,7 +25,7 @@ After this lesson you will be able to:
 3. Name the usual things that block the loop, and the fixes.
 4. Measure event-loop delay, and use it to find a blocked loop in production.
 
-## The kid version
+## Think of it like this
 <!-- bite: 641d2838-78fa-477f-9ebb-de674256df74 -->
 
 Back to the one waiter from lesson 1. He's brilliant: he takes an order, hands it to the kitchen, and is off to the next table before the cook has picked up a pan. Twenty tables, no problem.

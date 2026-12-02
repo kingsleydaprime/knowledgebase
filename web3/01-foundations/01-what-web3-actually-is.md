@@ -6,7 +6,7 @@ id: 7d7c99e6-14a3-4632-a823-32eaaa748e16
 
 Web3 is the idea of building apps on a shared list of records that thousands of computers keep together, with no single company in charge of it. Today, when you have money in your bank app or a username on Instagram, one company keeps the list that says it is yours. Web3 asks what changes when nobody holds that list alone.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 4c59189b-0375-4dc1-8b66-5ca7ceaa85d0 -->
 
 Normally, when you own something digital — money in a bank, a username, an item in a game — **one company keeps the list that says you own it.** They can edit that list. You trust them not to.

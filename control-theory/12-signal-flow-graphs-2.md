@@ -29,7 +29,7 @@ $$T = \frac{1}{\Delta}\sum_{k=1}^{N}P_k\Delta_k$$
 2. $\Delta$ is the graph's **determinant**, built from its loops.
 3. $\Delta_k$ is the **cofactor** of path $k$: $\Delta$ with every loop that touches path $k$ removed.
 
-## The kid version
+## Think of it like this
 <!-- bite: c9c6e188-7bef-4d40-bb1b-3742e78dc979 -->
 
 Imagine counting all the ways water can get from a tap to a bucket through a network of pipes, some of which feed water back round in circles. Each straight route counts once; the circles boost or weaken the flow. Mason's formula is a bookkeeping rule: add up the routes, then correct for all the circles, including circles that happen far from a route and so only affect it partly.

@@ -31,7 +31,7 @@ The system: car M₂ is joined to a fixed wall by a spring K₂ and damper f₂;
 
 ![Two-train-car system on frictionless wheels: a fixed wall on the left is joined by spring K2 and damper f2 in parallel to car M2 (displacement y2, velocity v2); M2 is joined by spring K1 and damper f1 in parallel to car M1 (displacement y1, velocity v1); a force F pulls M1 to the right](images/model-train-system.svg)
 
-## The kid version
+## Think of it like this
 <!-- bite: 64557526-d3ba-46e0-9a4b-414c3e657ea7 -->
 
 Two friends on roller skates hold the two ends of a stretchy rope, and one of them is also tied to a wall. Pull the free skater, and the rope stretches; a moment later the other skater gets dragged along too, and then the wall rope pulls them back, and the rope tugs the first skater back in turn. Neither can move without the other feeling it. That back-and-forth is coupling.

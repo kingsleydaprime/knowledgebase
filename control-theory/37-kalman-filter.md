@@ -30,7 +30,7 @@ $$\mathbf{x}_{k+1} = A\mathbf{x}_k + B\mathbf{u}_k + \mathbf{w}_k, \qquad \mathb
 
 Both are assumed zero on average, unrelated from one step to the next, and Gaussian. Under those assumptions, **the Kalman filter is the best possible estimator**: no other gives a smaller error variance. That's a theorem, not a tuning claim. It guided Apollo to the moon, and versions of it run in every phone and drone.
 
-## The kid version
+## Think of it like this
 <!-- bite: 07272bf9-e631-470b-a78b-b1de29527cc4 -->
 
 Two friends guess a jar's sweet count. One is careful and usually close; the other guesses wildly. You wouldn't just average them; you'd lean towards the careful one. The Kalman filter does exactly this at every step, between two "friends": its model's prediction and the sensor's reading, leaning towards whichever has been more reliable.

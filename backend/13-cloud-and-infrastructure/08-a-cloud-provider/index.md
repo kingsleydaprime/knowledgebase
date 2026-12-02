@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 Mama Put builds, tests and deploys itself, onto infrastructure described in Terraform, so far pointing at podman on a laptop. Today the same descriptions point at AWS, on paper.
 
-## The kid version
+## Think of it like this
 <!-- bite: c848ea8b-a53c-4c6b-8262-062fca8dd0d7 -->
 
 Mama Put has been building her own kitchens: laying the gas pipes, fixing the fridges, mending the roof. Now she rents space in a food court. The landlord keeps the gas on, the fridges cold and the roof dry. She brings her recipes and her cooks.

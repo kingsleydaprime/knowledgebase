@@ -25,7 +25,7 @@ Your notes define it: minimax is a decision rule used in artificial intelligence
 
 In plain words: for each move you could make, ask "what's the worst my opponent can do to me after this?". Then pick the move whose worst case is the best. You're not hoping the opponent blunders; you're planning for them to play perfectly.
 
-## The kid version
+## Think of it like this
 <!-- bite: 5b1284bb-e4b2-45d6-93df-6cf448625754 -->
 
 You and your sister are sharing out sweets. You get to pick one of two bags, and then she gets to take out the biggest sweet from whichever bag you picked. Bag A has sweets of sizes 10 and 9; bag B has 18 and 4. If you're greedy, you'd want bag B for the 18. But she'll take the 18, leaving you the 4! With bag A, she takes the 10 and leaves you the 9. So you pick bag A: its worst case (9) beats bag B's worst case (4). That's minimax: pick the option whose worst outcome is best.

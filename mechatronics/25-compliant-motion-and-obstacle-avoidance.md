@@ -26,7 +26,7 @@ Everything so far assumed empty space: the target was a point, and the arm went 
 
 The running example is **T_6 Q1**: a mobile robot going from (1.0, 2.0) to (5.0, 6.0), with a circular obstacle of radius 1.0 m at (3.0, 4.0), and a top speed of 1.0 m/s.
 
-## The kid version
+## Think of it like this
 <!-- bite: b8cf652d-ab8b-4170-810a-59731149d90d -->
 
 Imagine the target is a magnet pulling a marble across a table, and the obstacle is a magnet of the same pole, pushing the marble away. Let go, and the marble rolls towards the target and curves round the obstacle on its own. Nobody plans the curve; it just follows the pushes and pulls. That is a potential field.

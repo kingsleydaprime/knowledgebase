@@ -27,7 +27,7 @@ Your notes call it a depth-limited search that "evolves". It runs DLS with a lim
 
 Your notes also give the reason it matters, in red ink: it **combines the best parts of BFS and DFS.** It finds the shallowest goal like BFS, and uses tiny memory like DFS.
 
-## The kid version
+## Think of it like this
 <!-- bite: fd251b56-794b-48c1-9773-317df935b5c6 -->
 
 You're looking for a lost goat in the bush around your village. First you check just the compound. Not there. Then you walk out to 1 km and look around everywhere within that distance, coming back home each time you finish a path. Not there. Then you go out to 2 km and check everywhere within that. You re-walk the first kilometre each time, which feels wasteful, but you're guaranteed to find the goat at the closest distance it could be, and you never have to remember more than the path you're on.

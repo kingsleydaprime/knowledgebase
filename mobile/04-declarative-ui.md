@@ -6,7 +6,7 @@ id: 564897b5-c7ec-414d-ab72-c1861edb0eb9
 
 Declarative UI is a way of building app screens where you describe what the screen should look like for the current data, and the framework updates the screen for you when the data changes. The older way meant finding each button and label and changing it by hand, which made it easy to miss one. Most modern phone apps are now built the declarative way.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 7fb93fc1-4224-4935-90d0-49563aecfe76 -->
 
 **Old way (imperative):** you build the screen, keep a reference to every label and button, and when data changes you find each one and update it by hand. Miss one and the screen lies.

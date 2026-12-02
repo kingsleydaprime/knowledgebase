@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Lesson State Space 2 wrote the solution with the matrix exponential, $x(t) = e^{At}x(0) + \int_0^te^{A(t-\tau)}Bu(\tau)\,d\tau$, and warned against computing $e^{At}$ from its series. For hand calculation on small systems there's a cleaner route, the one the course notes use: Laplace.
 
-## The kid version
+## Think of it like this
 <!-- bite: 82b1dc98-5aaf-439e-b2dc-c3eb0d64a9e5 -->
 
 Solving a set of linked equations in time is like untangling several knotted ropes while they're moving. The Laplace transform freezes them: in the $s$ world the knots become ordinary algebra you can untie with a matrix inverse. Then you transform back to watch the ropes move again.

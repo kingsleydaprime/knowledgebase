@@ -30,7 +30,7 @@ $$\omega = \sqrt{\frac{F}{m\,r}}$$
 
 Each of F, m and r has an uncertainty. How sure can we be of ω?
 
-## The kid version
+## Think of it like this
 <!-- bite: 7b43ea7d-8494-4882-8d84-c0a27f251f5a -->
 
 You are baking, and the recipe has three cups — flour, sugar, milk — each measured a bit roughly. If the flour cup is a bit wrong, the cake is a bit wrong. If all three are a bit wrong, the cake is more wrong — but usually not as wrong as if every mistake went the same way, because some mistakes cancel others out. And a mistake in the ingredient you use *lots* of matters more than one in a pinch of salt.

@@ -16,7 +16,7 @@ You can use the line formula $P(t) = A + t(B - A) = (1 - t)A + tB$ to find a poi
 2. Run one or more rounds of Chaikin's algorithm by hand on a polygon.
 3. Explain why Chaikin's algorithm sits before Bézier curves, and what happens differently for open curves versus closed polygons.
 
-## The kid version
+## Think of it like this
 <!-- bite: 10d91517-de2b-42c6-a07c-8babedc7d2fd -->
 
 Imagine you have a square wooden block with sharp corners. Take sandpaper and shave off each corner evenly. Now the block is an octagon—still has corners, just softer. Sand those eight corners down again, and you get sixteen gentler corners. Keep going and the sharp wooden block looks completely round.

@@ -30,7 +30,7 @@ This is the last of the section, and the one to read *before* anything happens �
 
 And the first rule underneath all of it: **don't freeze from embarrassment.** Being scammed says nothing about your intelligence — the operations are professional, designed by people who do this full time. Silence is what turns a recoverable incident into an unrecoverable one. This lesson is the sequence for an account takeover, for money, for SIM swap, for a compromised device, for ransomware, and for sextortion — plus how to help someone else.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7006044a-3cd5-46ad-adda-ee27718577ba -->
 
 Imagine a fire in the kitchen. There's a right order: get people out, then call for help, then tackle the fire if it's safe — not rummage for the extinguisher while the room fills with smoke. Panic makes people do things out of order and lose the minutes that matter. So you learn the order *before* there's a fire, when you're calm, and on the day you just follow it.

@@ -21,7 +21,7 @@ After this lesson you will be able to:
 3. Answer the "all my eggs in one basket" objection honestly.
 4. Fix your five most important accounts today without a miserable weekend.
 
-**Study route.** Kid version and §1–3, then the practice task: set up a manager and fix your five key accounts.
+**Study route.** *Think of it like this* and §1–3, then the practice task: set up a manager and fix your five key accounts.
 
 ## What a password manager is
 <!-- bite: cbc965a4-8a7d-4539-ba2e-0d4bf336146e -->
@@ -30,7 +30,7 @@ This is thing number one on the list, and the single highest-value hour in the s
 
 The reason it matters isn't that it makes passwords *stronger*. It's that it makes them *different* — and difference is what defeats the attack that actually reaches you. This lesson shows why reuse is the whole problem, which manager to pick, how to make the one password you must remember, and how to get there without changing 200 passwords in a weekend.
 
-## The kid version
+## Think of it like this
 <!-- bite: 4042bfc3-7938-4f2d-8859-1e79e9ff115c -->
 
 Imagine you have one key that opens your house, your car, your office and your safe. Convenient — until you drop it once, and now whoever finds it has everything. That's a reused password. The fix is obvious: a different key for each lock. But nobody can carry a hundred keys, so you get a single locked keyring that holds them all, and you only have to remember how to open the keyring.

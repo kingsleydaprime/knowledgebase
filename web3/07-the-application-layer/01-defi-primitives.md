@@ -6,7 +6,7 @@ id: 8c58a772-4417-42bf-a2f1-fb48d14c7b9c
 
 DeFi, short for decentralised finance, is banking services like trading, lending and borrowing rebuilt as public programs that anyone can use without an account or approval. Each service is a building block, and the blocks can be stacked on top of each other. This lesson covers the main blocks and how they connect.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 1d802733-10ac-45bf-8485-2a53a13d8244 -->
 
 DeFi rebuilds banking as public programs. **No accounts, no applications, no approval** — just contracts anyone can call.

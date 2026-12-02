@@ -25,7 +25,7 @@ In part 1 we found the journey from $A = (1, 2)$ to $B = (4, 6)$: $B - A = (3, 4
 
 This lesson adds one number, $t$, that does it. The formula it gives, $P(t) = A + t(B - A)$, is one of the most used formulas in all of applied maths.
 
-## The kid version
+## Think of it like this
 <!-- bite: db93e468-a7af-4096-b1e1-2e9f6f02e05d -->
 
 You're walking from your house to the shop. Someone asks "where are you now?" You could say "I've done a quarter of the trip" or "I'm halfway". That fraction is $t$. If you know where you started, which way the shop is, and what fraction you've walked, anyone can tell exactly where you're standing. **That's the whole formula: start, plus a fraction of the trip.**

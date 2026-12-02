@@ -6,7 +6,7 @@ id: 4cda8f0e-811d-438b-830a-cf4451d8bf4e
 
 Spectral analysis is the careful work of finding out which frequencies are in a real signal, when you only have a short piece of it to look at. A short piece can blur or hide frequencies, so this lesson covers the fixes. Apps that name a song from a few seconds of audio, like Shazam, rely on this kind of analysis.
 
-## The kid version first
+## Think of it like this
 <!-- bite: b695356d-d013-495f-8da3-0c770a9b74d9 -->
 
 In theory the [[digital-signal-processing/04-the-fft|FFT]] hands you a signal's exact frequency content. In practice you only ever have a *finite chunk* of a signal, and that chunk lies to you in two specific ways: it smears sharp frequencies (**leakage**), and it forces a trade between knowing *what* frequencies are present and *when* (**the resolution trade**).

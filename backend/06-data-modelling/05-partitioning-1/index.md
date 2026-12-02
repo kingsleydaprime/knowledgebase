@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/model/` has well-shaped tables and copies for the busy pages. All of it still sits on one orders table that grows every day. Today we rebuild `orders` as a partitioned table, with the same 100,000 orders as section 05, and compare it with the ordinary table, row for row.
 
-## The kid version
+## Think of it like this
 <!-- bite: f8169775-1f0a-4d85-83cd-247fd46ee796 -->
 
 Mama Put kept all her receipts in one big box. To find March's refunds, she tipped out the whole box: January to December.

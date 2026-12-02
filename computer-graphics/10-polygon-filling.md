@@ -21,9 +21,9 @@ You have drawn lines ([[computer-graphics/05-line-drawing-and-antialiasing-3|not
 
 Polygon filling is colouring in the inside of a shape once its outline is drawn. Every coloured shape in a drawing program, and every "paint bucket" click, is a fill. There are two ways to do it, and this lesson works through both.
 
-Next: the kid version, then the words you need.
+Next: an everyday picture, then the words you need.
 
-## The kid version
+## Think of it like this
 <!-- bite: cc0ba4a1-2448-4b8c-8212-b7dd5d46b8ed -->
 
 Filling is colouring in. Either you go row by row like a printer, colouring between the points where the row crosses the outline (scan-line), or you drop a tin of paint inside and let it spread until it hits the edge (seed fill).

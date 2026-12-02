@@ -41,7 +41,7 @@ cargo add jiff
 2. **There's no way to test the rules on their own.** `app()` builds the real stores, with Mama's three sample dishes, every time.
 3. **Mama closes at 9pm.** A rule about the time can only be tested at that time, unless the time is something you can hand in.
 
-## The kid version
+## Think of it like this
 <!-- bite: ec0865aa-40b9-4e03-b9a0-94068ffa436d -->
 
 Mama doesn't grow her own rice. She doesn't care which farm it's from, either. She needs "a bag of rice, good quality", and whoever brings that is fine. If the usual supplier is out, her son buys from the next market, and she cooks exactly the same way.

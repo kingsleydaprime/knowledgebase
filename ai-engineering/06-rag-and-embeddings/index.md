@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 **Study route.** Read §1–5, stop at the prediction in §4, then §6–7 and the lab. The practice task is exercises 7 and 8 from the practice set, building on the lab.
 
-## The kid version
+## Think of it like this
 <!-- bite: cc2ff89a-cd4b-45af-a32e-75f210fa444f -->
 
 Imagine asking a librarian about your school's own rules. They've never read your school's rulebook, so instead of answering from memory they first go to the shelf, find the two pages that look most relevant, and read them out to you with the page numbers. They find the pages two ways: by looking for your exact words in the index, and by thinking about what you mean ("can't get in" probably means the lost-password page). If neither finds anything, a good librarian says "the rulebook doesn't cover that".

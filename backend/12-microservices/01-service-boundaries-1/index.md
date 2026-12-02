@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 Section 11 left Mama Put as copies of one server and one database. Today we start `services/` with `split.sql`, which creates the menu database and the orders database separately, and `split.ts`, with a menu service, two ways of placing an order, and the handler that keeps the orders service's copy of prices.
 
-## The kid version
+## Think of it like this
 <!-- bite: c39095ec-ff1f-48dd-af9a-bd2d9568854a -->
 
 Mama Put has split the business. The menu stall decides what's cooked and what it costs; the order counter takes orders. The order counter can't walk into the menu stall's office and read its price book any more.

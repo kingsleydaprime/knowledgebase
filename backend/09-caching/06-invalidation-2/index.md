@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `cache/` invalidates one key per fact. Today it gets `pages.ts`, with the 10 area menu pages and three ways to clear them.
 
-## The kid version
+## Think of it like this
 <!-- bite: 94cdf4d4-55f6-45ab-aec7-bce7069bd58a -->
 
 Mama Put has a slip on the counter for each delivery area: "Yaba menu", "Ikeja menu" and so on. Every slip lists jollof. Jollof's price changes.

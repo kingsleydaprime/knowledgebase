@@ -6,7 +6,7 @@ id: d7de7b65-6799-4b1b-840f-44d1774dacf1
 
 A rollup is a separate fast system that does the work for many transactions and then posts its results and its records back to the main blockchain. Instead of every computer redoing your maths, one computer does it and everyone else just checks. This is how many crypto apps today offer cheap fees while still leaning on Ethereum for safety.
 
-## The kid version first
+## Think of it like this
 <!-- bite: fb04e3df-20fd-4ad9-9f55-ce0c90e8712d -->
 
 Instead of every computer in the world doing your maths, **one fast computer does it and then proves it did it right.** Everyone else checks the proof, which is much cheaper than redoing the work.

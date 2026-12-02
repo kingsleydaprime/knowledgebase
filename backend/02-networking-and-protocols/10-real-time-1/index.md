@@ -30,7 +30,7 @@ This lesson starts five on real-time. Here we compare the four ways and build th
 
 The kitchen tablet calls `GET /orders?status=paid` when the cook taps refresh. Ada pays at 12:40, and her order sits unseen until someone wipes their hands and taps. Maybe 30 seconds, maybe 3 minutes.
 
-## The kid version
+## Think of it like this
 <!-- bite: 82a84b66-339c-495e-b6b7-f2f358758bab -->
 
 Bayo is waiting for his food. He can walk to the counter every minute and ask "is it ready?" (polling). He can ask once and stand there until it's ready (long polling). He can sit down and Mama shouts his name when it's ready (server-sent events). Or he and Mama can each have a walkie-talkie, so either can talk any time: "it's ready", "please add pepper" (WebSocket).

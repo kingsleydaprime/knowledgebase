@@ -29,7 +29,7 @@ scikit-learn (you import it as `sklearn`) is a free Python library with almost e
 
 Its big gift is that **every model is used the same way**. Learn how to use one, and you can use them all. That's what this lesson and the next are about.
 
-## The kid version
+## Think of it like this
 <!-- bite: d65b3bab-2c0c-49a5-bc5a-c98025262cf1 -->
 
 Mama Put takes on an apprentice, Chidi. On his first day she doesn't explain any rules. She hands him her notebook: "Here's every day for two years, and what I sold. Study it." That's **fit**: learning from past examples with their answers.

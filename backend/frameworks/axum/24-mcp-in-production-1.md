@@ -64,7 +64,7 @@ For that, three things must be true:
 
 The five parts take these in turn. This one starts with the first: making sure the assistant really is acting for Bayo.
 
-## The kid version
+## Think of it like this
 <!-- bite: 64f4a67c-012a-46f6-99b3-bd5cae1dfd3f -->
 
 Bayo sends his younger brother to Mama Put with a note: "This is my brother. He can order for me. Bayo." Mama checks the note really is Bayo's handwriting. She lets the boy order *for Bayo*, but not see other customers' orders, and not walk into the kitchen.

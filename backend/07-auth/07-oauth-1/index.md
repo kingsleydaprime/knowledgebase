@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 Customers log in with a password and get a session. Today we add `api/oauth.ts`: a fake provider, and Mama Put's side of signing in with it.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7c0ef0f9-8238-424c-9f8e-71564f6136c4 -->
 
 Ada wants to join the Mama Put club without making up another secret word. She says, "Ask the Naija ID office, they know me."

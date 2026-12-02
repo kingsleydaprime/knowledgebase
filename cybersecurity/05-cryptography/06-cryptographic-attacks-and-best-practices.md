@@ -21,7 +21,7 @@ After this lesson you will be able to:
 3. Recover a password-reset token that was made with the wrong random generator, and fix it.
 4. Manage keys properly: generate, store, rotate and, when one leaks, respond.
 
-**Study route.** Kid version and §1–5, then the worked example, then the checklist. The checklist is the part to keep.
+**Study route.** *Think of it like this* and §1–5, then the worked example, then the checklist. The checklist is the part to keep.
 
 ## What cryptographic attacks are
 <!-- bite: 694eceaa-9cdb-4c7e-97ea-b35a97c45220 -->
@@ -30,7 +30,7 @@ Every lesson in this section ended with a version of "use it this way, not that 
 
 You'll see each side door, then go through one yourself: a reset token made with Python's ordinary `random` module, recovered in a few hundred guesses. It closes the section with the list every review of crypto code should start from.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7b501885-6c69-4253-9745-039b84724a5a -->
 
 Picture a bank vault with a door so thick no drill can get through. Robbers don't drill. They read the combination off a sticky note on the manager's desk. They notice the manager always picks his birthday. They listen to the clicks of the dial. They wait for the cleaner who props the door open.

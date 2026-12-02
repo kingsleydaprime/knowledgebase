@@ -21,7 +21,7 @@ After this lesson you will be able to:
 3. Explain why CORS is not access control.
 4. Set CSP, the other security headers, and the three cookie flags, and say which attack each one stops.
 
-**Study route.** The kid version and §1–6, then the worked example. The practice task completes SWE 101's week 7 milestone, the threat model.
+**Study route.** *Think of it like this* and §1–6, then the worked example. The practice task completes SWE 101's week 7 milestone, the threat model.
 
 ## What the same-origin policy and security headers are
 <!-- bite: 809e2cda-61db-4657-99db-082df8f3bddc -->
@@ -30,7 +30,7 @@ The same-origin policy is why a random site you visit can't read your bank's pag
 
 Lesson 01 made your code safe with the data it receives. This lesson turns on the protections that live in the user's browser, and shows the one mistake (a careless CORS setting) that quietly turns them all off.
 
-## The kid version
+## Think of it like this
 <!-- bite: 9d5b1fd9-f864-480c-b1f9-0b8fab615ec9 -->
 
 In a block of flats, every flat has its own lock. Your neighbour can't walk in and read your letters, even though you share a building — that's the **same-origin policy**: each website is a flat, and the browser is the building that keeps them apart.

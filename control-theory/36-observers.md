@@ -25,7 +25,7 @@ Lesson 35 ended with a catch: state feedback $\mathbf{u} = -K\mathbf{x}$ needs e
 
 The idea: **build a copy of the model in software, run it alongside the real system, and keep nudging it back towards reality using the measurements.** The copy's states are your estimate $\hat{\mathbf{x}}$ (read "x-hat"), and you feed the estimate to the controller.
 
-## The kid version
+## Think of it like this
 <!-- bite: d58e2f33-f788-45ba-8431-d800ce3032dc -->
 
 You're following a friend's car through a city, but you keep losing sight of it behind buses. Between glimpses, you guess where it is from its speed and the road. Each time you glimpse it, you correct your guess, a lot if you were way off, a little if you were close. You always have a best guess, even when you can't see it.

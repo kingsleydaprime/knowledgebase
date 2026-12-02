@@ -31,7 +31,7 @@ $$\dot{x}_1 = x_2, \qquad \dot{x}_2 = -10\sin x_1$$
 
 where 10 is $g/L$ for a pendulum about a metre long.
 
-## The kid version
+## Think of it like this
 <!-- bite: bd787aa8-b1ad-4644-a8fc-8024888019df -->
 
 Push a child on a swing gently and they swing back and forth, a little further for a little more push. Push really hard and they go over the top, all the way round: a completely different kind of motion, not just "more swinging". That's nonlinearity: big pushes don't just give bigger answers, they give different ones.

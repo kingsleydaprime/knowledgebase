@@ -27,7 +27,7 @@ After this lesson you will be able to:
 
 Mama Put API has two routes. `GET /menu` sends a slice of dishes written straight into the code. Nobody can add a dish, change a price or ask for one dish. Today the menu becomes a proper **resource** that the kitchen can manage.
 
-## The kid version
+## Think of it like this
 <!-- bite: e2d3fc44-f1d6-4cde-bdf5-64c16c02d0c4 -->
 
 Mama's stand has different windows. At one window you look at the menu. At another, you hand over an order. Behind the counter, only Mama changes what's in the pots.

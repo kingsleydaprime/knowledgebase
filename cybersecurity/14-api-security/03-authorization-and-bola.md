@@ -21,14 +21,14 @@ After this lesson you will be able to:
 2. Recognise the four failures — BOLA, BFLA, mass assignment, excessive data exposure — as one mistake in four places.
 3. Apply the reliable fixes: scope every query to the user, allowlist every settable and returned field.
 
-**Study route.** Read the kid version and why-authZ-is-the-problem, then each named failure, then the unifying principle — that's the one idea to keep. The practice task is a two-account BOLA test.
+**Study route.** Read *Think of it like this* and why-authZ-is-the-problem, then each named failure, then the unifying principle — that's the one idea to keep. The practice task is a two-account BOLA test.
 
 ## What authorization is, and why it's the API problem
 <!-- bite: 9ac66380-dadf-45e7-8944-382346c976e3 -->
 
 Authentication proves you're a logged-in user; authorization is the *separate* check that you're allowed to access *this specific* thing. It's the defining weakness of API security because it's application-specific: "is this token valid?" is generic and frameworks handle it, but "may *this user* touch *this order*?" is per-object, per-endpoint business logic you must write on every route, forever. It doesn't show up in the developer's own testing — they test as themselves, and they *are* allowed — so it only appears when someone tries an ID that isn't theirs. Three of the OWASP API Top 10 (API1, API3, API5) are this one failure, wearing different hats.
 
-## The kid version
+## Think of it like this
 <!-- bite: 2f1aed21-feba-47b0-9475-d129073c6bc8 -->
 
 Authentication proved you're a logged-in user. **Authorization is the separate check that you're allowed to access *this specific thing*.** The classic API bug is skipping it: the app checks you're logged in, then hands you whatever object ID you asked for — so you change `/api/orders/123` to `/api/orders/124` and read a stranger's order.

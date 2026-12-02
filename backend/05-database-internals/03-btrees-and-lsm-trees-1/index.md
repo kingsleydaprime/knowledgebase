@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/` has 100,000 orders with a `bigint` id. Mama Put wants to start making order ids on phones, before the order reaches the server, so the app can retry safely (the idempotency idea from [[backend/03-api-engineering/09-idempotency-and-retries-2/index|section 03]]). A phone can't ask the database for the next number, so the ids would be UUIDs. Today we measure what that choice costs, before making it.
 
-## The kid version
+## Think of it like this
 <!-- bite: 10e6f7b5-0406-48a9-bac5-716916c94d2f -->
 
 Mama Put's receipt notebook from Indexes 1 is sorted by receipt number. New receipts get the next number, so they always go on the last page. You write at the back, page after page, and never touch the old pages.

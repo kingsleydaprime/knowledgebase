@@ -22,9 +22,9 @@ After this lesson you will be able to:
 3. Read Ollama's timing output, and explain what decides speed on a laptop — including why thinking and partial GPU offload can slow it down.
 4. Budget a context window for an agent framework, and scope a local agent's permissions.
 
-**Study route.** The kid version and §1–3 are the background. §4–6 are the hands-on part, built on measurements. Run the worked example; the practice task is measuring your own machine.
+**Study route.** *Think of it like this* and §1–3 are the background. §4–6 are the hands-on part, built on measurements. Run the worked example; the practice task is measuring your own machine.
 
-## The kid version
+## Think of it like this
 <!-- bite: 566fd786-c286-4ccb-99a3-4fbca48361d8 -->
 
 A hosted model is like ordering food: someone else's kitchen, fast, and you pay per plate. A local model is cooking at home: free per meal, and private — but your kitchen is small. A big recipe won't fit on your counter, and a slow oven makes everything take longer. Running a model locally is mostly about **choosing a recipe your kitchen can actually handle**.

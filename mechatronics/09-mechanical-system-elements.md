@@ -26,7 +26,7 @@ Remember the design process from lesson 3? Its third stage was "first-principle 
 
 A **mass** resists being accelerated. A **spring** resists being stretched. A **damper** resists being moved quickly. Every real part is modelled as some mix of these three. A real spring has a little mass and a little damping too, but we split those off into separate ideal elements, so each element does exactly one job.
 
-## The kid version
+## Think of it like this
 <!-- bite: 03906148-11af-4f10-bc2f-90a753419288 -->
 
 Push a shopping trolley, a door on a spring hinge, and a spoon through honey. The trolley is hard to get going and hard to stop — that is **mass**. The spring door pushes back harder the further you open it, and swings back when you let go — that is a **spring**. The spoon is easy to move slowly but fights you if you move it fast, and it never pushes back on its own — that is a **damper**. Everything mechanical is some mixture of trolley, spring door and honey.

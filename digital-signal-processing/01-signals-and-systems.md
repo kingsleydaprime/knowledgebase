@@ -6,7 +6,7 @@ id: be36b7cd-264e-4266-8df4-7bbae6be0986
 
 A signal is a measurement that changes over time, like the sound reaching a microphone or your heart rate, and a system is anything that takes a signal in and gives a changed signal out. Digital signal processing is doing that changing with numbers on a computer. The noise cancelling in your earphones and the voice clean-up on a WhatsApp call are both systems working on signals.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 7131e580-e6e9-456c-b601-7442ff8d379b -->
 
 A **signal** is just a measurement that changes over time: the air pressure hitting a microphone, the voltage on a wire, the brightness along a row of pixels, your heart rate. **A system** is anything that takes a signal in and puts a (changed) signal out — a volume knob, an equaliser, a noise filter, an echo.

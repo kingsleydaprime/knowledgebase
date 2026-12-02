@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Write the main lesson's trial-reminder tests — stub, spy, fixed clock — idiomatically in your language.
 3. Run your tests in random order, to catch tests that depend on each other.
 
-## The kid version
+## Think of it like this
 
 Every school has exams, but they're run differently. Some schools have an exam hall and printed papers ready (**a built-in test runner and clock**); others make you bring your own desk and pen (**a third-party library for everything**). The questions on the paper — *does it still work?* — are the same in all of them.
 

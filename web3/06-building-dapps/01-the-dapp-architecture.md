@@ -6,7 +6,7 @@ id: 09745d3a-1010-4a4d-a6f1-aa5ae66f2f18
 
 A dapp, short for decentralised app, is a normal web app where one part saves data to a public blockchain through the user's wallet instead of to the app's own database. The website, images and search are built the same way as any other web app. This lesson shows how the pieces fit together and how small the blockchain part usually is.
 
-## The kid version first
+## Think of it like this
 <!-- bite: f8b6809f-0c66-498e-9871-ae993caeb198 -->
 
 A dapp is a **normal web app** with one unusual part: instead of your server writing to your database, **the user's wallet writes to a shared public database that nobody owns.**

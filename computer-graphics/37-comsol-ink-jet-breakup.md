@@ -11,9 +11,9 @@ This lesson builds a COMSOL model that predicts how an ink jet breaks into dropl
 
 COMSOL Multiphysics is software that simulates physics, such as how a fluid flows. This lesson builds the COMSOL model of a continuous ink jet breaking up into droplets, the way an inkjet printer's stream does, step by step as you would write it in the exam.
 
-Next: the kid version, then the words you need.
+Next: an everyday picture, then the words you need.
 
-## The kid version
+## Think of it like this
 <!-- bite: 5882963c-ca3d-49d4-ada9-b4c0f24ac4f1 -->
 
 Turn a tap on gently and the thin stream of water breaks into drops a little way down. Surface tension — the "skin" on the water — prefers drops to a long cylinder, so any small wobble grows until the stream pinches off. An inkjet printer does this on purpose, very fast, and shakes the nozzle at a steady rhythm so every drop comes off the same size at the same place. **The computer model predicts where and how the stream breaks**, so engineers can design the nozzle without building dozens of them.

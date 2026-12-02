@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `rules.ts` in Testing a Backend 2 had reset links in memory. Today `accounts.sql` gives customers and reset links real tables, and `accounts.ts` has signup (the first version and the fix), login with a lockout, and reset links, each taking the time as an argument.
 
-## The kid version
+## Think of it like this
 <!-- bite: 67fb9090-7ef7-4a40-947e-784d9a8fd01c -->
 
 Two of Ada's friends, trying to help, both fill in a loyalty card for her at the same moment at two different counters. Each counter checks the book, sees no card for Ada, and writes one. Now Ada has two cards, and her points are split.

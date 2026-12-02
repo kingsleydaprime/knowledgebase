@@ -25,7 +25,7 @@ Hill climbing and simulated annealing improve one state. Local beam search kept 
 
 Your slides put it in one line: genetic algorithms evolve a population of candidate solutions using selection, crossover and mutation, guided by a fitness score. Your class notes list them under **metaheuristics**: approximate methods for solving complex problems. And lesson 03 of section 01 mentioned their history: evolutionary computing goes back to Friedberg's work in 1958.
 
-## The kid version
+## Think of it like this
 <!-- bite: 75b96195-df1a-4a95-97a7-76fd15a5864d -->
 
 A farmer wants maize that grows tall. She plants many seeds, sees which plants grow tallest, and saves seeds only from those. She cross-pollinates two tall plants, hoping the children get the best of both. Now and then a seed comes out slightly different by chance, and once in a while that difference is an improvement. Year after year, the field gets taller. A genetic algorithm does the same with solutions instead of maize.

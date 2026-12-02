@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Represent a domain error idiomatically in your language — an exception, an error value, a `Result`, a return code or `std::expected`.
 3. Map those errors to status codes in one place, the way your framework expects.
 
-## The kid version
+## Think of it like this
 
 Every restaurant has a waiter, a chef and a pantry, whatever language the staff speak. What differs is how the chef says "we're out of steak". In one kitchen the chef shouts it and the waiter catches it (**exceptions**). In another the chef hands back a slip that says either "here's your dish" or "out of steak" (**a result value**), and the waiter has to read it. In the oldest kitchens there's just a number on the slip — 0 for fine, 2 for "out of stock" (**return codes**).
 

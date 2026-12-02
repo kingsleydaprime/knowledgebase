@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Make concurrent misses for one key share a single load, with your language's tool for "one caller does the work, the rest wait for its answer".
 3. Test a race deterministically, by holding one side at a gate until the other side has done its part.
 
-## The kid version
+## Think of it like this
 
 A class shares one dictionary on the teacher's desk. When a word is asked for, the first child to go to the library to look it up shouts "I'm getting it!", and everyone else who wants the same word waits for them instead of all running to the library. Each class organises the waiting differently. In one, children write their names on a list. In another, the first child is given a ticket that the others watch. In a third, the dictionary itself has a "being fetched" page that makes everyone wait.
 

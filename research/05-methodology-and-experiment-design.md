@@ -31,7 +31,7 @@ A good question can still die here. If the way you collect data is unfair or slo
 
 Your `plan.md` says what to measure: for the weather study, each app's rain hit rate and average temperature error, over four weeks, with the hypothesis that each app beats "tomorrow will be like today". Now you'll decide exactly *how* to measure it, try it for three days, and start collecting for real.
 
-## The kid version
+## Think of it like this
 <!-- bite: 1108c4be-f3a7-4332-8c9c-f7d42ea7f746 -->
 
 You made a new paper plane and think it flies farther than your old one. Here's how *not* to test it: throw the new one hard, indoors, and the old one gently, outside, into the wind. If the new one wins, you've learned nothing: was it the design, or the throw, or the wind?

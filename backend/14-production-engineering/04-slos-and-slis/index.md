@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 Metrics count requests by status and time them. Today `slo.ts` turns those counts into an SLI, a budget, burn rates and alerts. The lab builds 30 days of traffic, one entry per minute: 1,000 requests a minute, one bad request every 5 minutes as background, a 20-minute outage on day 10, a day of 0.9% failures on day 20, and a one-minute blip of 30% failures on day 25.
 
-## The kid version
+## Think of it like this
 <!-- bite: 24a35db1-b103-4db9-bc58-1c4e55837801 -->
 
 Mama Put promises: "no more than 1 plate in 1,000 comes out wrong this month." She serves about 43 million plates a month, so 43,200 wrong plates are allowed. That's her allowance.

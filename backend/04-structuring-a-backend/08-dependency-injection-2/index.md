@@ -24,7 +24,7 @@ After this lesson you will be able to:
 2. Fix it by passing the data as an argument, or with `AsyncLocalStorage`, and say when to use which.
 3. Spot a dependency cycle, a container used as a service locator, and an over-abstracted database.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 734ce033-7c7c-451d-9e41-da3bd9907f01 -->
 
 At Mama Put's buka there's one whiteboard by the pass. A waiter writes "Table: Ada" on it, then goes to fetch a drink. While they're away, a second waiter wipes it and writes "Table: Bola". The first waiter comes back, reads the board, and carries Ada's food to Bola.

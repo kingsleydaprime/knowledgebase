@@ -30,7 +30,7 @@ Lunchtime at Mama Put. Every phone that opens the app asks for the menu, and eve
 
 And lesson 14 left a known weakness: the login limit lives in each copy of the app's memory. Run three copies (lesson 38 will), and a guessing program gets three times the tries. Restart one, and its counts are gone.
 
-## The kid version
+## Think of it like this
 <!-- bite: fda8a4f2-ec5f-4303-b652-8c8532889754 -->
 
 Mama's regulars all ask the same question: "what do you have today?" She could walk to the kitchen and look in every pot each time. Instead, she writes the day's list on a board by the door. People read the board; Mama only walks to the kitchen when the board might be wrong.

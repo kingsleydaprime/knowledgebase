@@ -22,9 +22,9 @@ You can find where two lines cross and use a slope $m$.
 
 Clipping is cutting away every part of a picture that falls outside the area being shown, before it gets drawn. When you zoom into a map on your phone, the roads that run off the edge of the screen are clipped so the computer does not waste time drawing them. This lesson does it with region codes; [[computer-graphics/16-clipping-2|Clipping 2]] does it with a parameter $t$.
 
-Next: the kid version, then the words you need.
+Next: an everyday picture, then the words you need.
 
-## The kid version
+## Think of it like this
 <!-- bite: f8dd9604-dabf-4b4b-83ee-e5b1219e77e6 -->
 
 You're looking at a big drawing through a small window cut in a piece of card. Only what shows through the hole matters, so before you bother tracing anything, you throw away the parts outside the hole. Some lines are completely inside (keep them), some are completely off to one side (bin them without a thought), and only the ones that poke through the edge of the hole need scissors.

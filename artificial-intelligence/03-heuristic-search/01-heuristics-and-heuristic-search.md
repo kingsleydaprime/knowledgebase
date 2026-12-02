@@ -29,7 +29,7 @@ That estimate is a **heuristic**. Your class notes put it simply:
 
 A one-sentence version for an exam: a heuristic is a function that estimates how close a state is to the goal state.
 
-## The kid version
+## Think of it like this
 <!-- bite: 50a70833-b6f1-461d-a1a8-b955efee0e76 -->
 
 You're playing "hot and cold" to find a hidden sweet. Your friend can't tell you exactly where it is, but they shout "warmer!" or "colder!" as you move. You don't check every corner of the room; you keep walking toward "warmer". A heuristic is the "warmer, colder" voice for a search: it doesn't know the answer, but it gives a good hint about which way to go.

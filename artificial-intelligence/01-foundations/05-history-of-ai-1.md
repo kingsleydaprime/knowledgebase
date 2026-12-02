@@ -25,7 +25,7 @@ This lesson is a story in one direction: from an idea on paper, to a new field w
 
 Watch for one thing as you read. Almost every early AI program was trying out possibilities one after another until it found an answer. That's **search**, and it's why this subject spends sections 02 to 05 on search methods.
 
-## The kid version
+## Think of it like this
 <!-- bite: ded7bf9c-5ee2-4510-8266-6a30da230bb2 -->
 
 Imagine a boy who builds a go-kart and says, "Next summer it will fly." Everyone is excited and gives him money for parts. The go-kart really is good, but it doesn't fly, so next year nobody gives him anything. That's the first thirty years of AI: real progress, promises far bigger than the progress, and then the money stopped.

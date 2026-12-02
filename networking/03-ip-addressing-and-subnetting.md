@@ -6,7 +6,7 @@ id: c26f9673-6047-48fb-a668-9b99ea5ad8ee
 
 An IP address is the number that tells the internet where a device is, a bit like a postal address for your phone or laptop. Subnetting is splitting a range of those addresses into smaller groups. It is how your home Wi-Fi, a school or a company keeps its own devices together.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 41f1fe16-a143-45bc-a702-d25accd79f80 -->
 
 MAC addresses are like **fingerprints** — unique, but useless for finding someone. If I hand you a fingerprint and say "deliver this letter," you'd have to check every person on Earth.

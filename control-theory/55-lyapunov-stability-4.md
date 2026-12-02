@@ -31,7 +31,7 @@ $$PA + A^TP = -Q$$
 
 for some positive definite $Q$ (often $Q = I$), then $V$ is positive definite, radially unbounded, and $\dot{V} = -x^TQx$ is negative definite. The system is globally asymptotically stable. This is the **continuous Lyapunov equation**, and it's linear in the entries of $P$.
 
-## The kid version
+## Think of it like this
 <!-- bite: 66d7527c-b01e-4341-86af-aa10ee585001 -->
 
 Lessons 53 and 54 were like searching for a bowl that fits a ball's motion by trial and error. For linear systems there's a machine that *makes* the bowl for you: you feed in the system and the rate you want the energy to drain, and it returns the bowl's exact shape, or tells you no bowl exists.

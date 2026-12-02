@@ -30,7 +30,7 @@ Everything from here on in this section attacks the lab you build now — so the
 
 Everything below is a machine **you own**: a container on your laptop, a server you rent. Nothing here ever points at a target you don't control — that isolation is what makes the rest of this section practice instead of a crime ([[cybersecurity/02-ethical-hacking/01-rules-of-engagement-and-legal|rules of engagement]]).
 
-## The kid version
+## Think of it like this
 <!-- bite: b7cb70e7-a05c-4453-92ec-b2bc62359f0f -->
 
 A boxer doesn't learn by fighting strangers in the street. They have a gym: a heavy bag that doesn't hit back (to learn the moves), and a sparring partner who does (to make it real) — both inside four walls, where nothing they do spills outside.

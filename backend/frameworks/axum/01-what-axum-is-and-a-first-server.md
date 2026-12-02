@@ -56,7 +56,7 @@ By the last lesson it will:
 
 It's the same app the [[backend/frameworks/net-http/index|net/http]] and [[backend/frameworks/express/index|Express]] subjects build, so you can put any lesson next to its twin and see what Rust changes. Today we just get the pot on the fire: a server that starts and answers its first request.
 
-## The kid version
+## Think of it like this
 <!-- bite: 69463f39-0ec5-4be2-b07b-375285d444b5 -->
 
 Think of Mama Put's stand. A customer walks up and says "one plate of jollof". Mama listens, picks the right pot, dishes the food and hands it over.

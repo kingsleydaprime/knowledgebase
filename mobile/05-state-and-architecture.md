@@ -6,7 +6,7 @@ id: c6927b60-f291-41ff-89ea-403630f604a2
 
 State is the data an app is holding right now, and architecture is how the app's code is split into parts with separate jobs. A well-built app keeps the screen, the app's logic and the data apart. This lesson shows how that split keeps an app easy to change and test.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 96590b09-bd3c-4895-bdb1-4638f62058c4 -->
 
 Three jobs, kept apart:

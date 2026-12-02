@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `accounts.ts` checks passwords and issues reset links. Today `sessions.sql` adds a `sessions` table that cascades from customers, and `sessions.ts` is an accounts API that can keep sessions either way, with `/login`, `/account`, `/logout`, `/password` and `DELETE /account`.
 
-## The kid version
+## Think of it like this
 <!-- bite: 06eb67c2-5d96-462d-9a95-b221814f1278 -->
 
 Ada has a wristband that lets her into the members' room. When she leaves, the doorman should cut it off. With the first kind of wristband, the doorman can't: it's a printed band that says "Ada, valid until Sunday", and anyone wearing a copy gets in until Sunday. With the second kind, the doorman keeps a list, and crossing Ada off the list stops every copy at once.

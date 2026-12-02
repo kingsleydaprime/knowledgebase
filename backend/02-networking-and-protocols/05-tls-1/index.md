@@ -27,7 +27,7 @@ So far Ada's order and her login token have crossed the network as plain text. E
 
 This lesson is the idea and the handshake. [[backend/02-networking-and-protocols/06-tls-2/index|TLS 2]] puts a certificate on your own server.
 
-## The kid version
+## Think of it like this
 <!-- bite: 3dcecf95-4a12-4bf7-a2e7-e1e2adec2b52 -->
 
 You want to pass a note to a friend across the class, but it goes through five other kids' hands. So you put it in a little box with a padlock. Your friend has the only key. The kids in between can carry the box but can't read the note, and if one forces the box open, your friend will see the broken lock.

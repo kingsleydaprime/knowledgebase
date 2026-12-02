@@ -6,7 +6,7 @@ id: 7e401d3b-ff6a-4e4e-9cc8-9ab98a199b2c
 
 SQL is the language people use to ask questions of the data stored in a database. When a bank app shows your spending for the month, some SQL query added up your transactions behind the scenes. For a data analyst, SQL is the main everyday tool.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 445c4d97-76d1-4ea2-a6af-5ad78c0db56d -->
 
 Most people learn SQL for *transactions* — insert a row, fetch a user, update an order. **Analytical SQL is a different dialect of the same language**, built for questions like "rank customers by spend," "what's the running total by month," "how does this week compare to last." The workhorses are **window functions** and **CTEs** — and once they click, a huge fraction of the analyst job is one well-written query.

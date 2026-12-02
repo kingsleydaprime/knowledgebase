@@ -27,7 +27,7 @@ $$e_{ss} = \lim_{s\to 0} \frac{s\,R(s)}{1 + L(s)}$$
 
 The answer depends on the loop's **type**: the number of integrators ($1/s$ factors) in $L(s)$. For a step of size 1, $R(s) = 1/s$, and the formula becomes $e_{ss} = 1/(1 + L(0))$. With no integrator, $L(0)$ is a finite number called the **position constant** $K_p$, and some error is always left.
 
-## The kid version
+## Think of it like this
 <!-- bite: cabc3eaf-f586-40f5-97e4-c52159be61db -->
 
 Ask a friend to walk beside you. If you stand still, they can stop exactly next to you. If you walk steadily, a lazy friend lags a little behind, always the same distance. If you keep speeding up, they fall further and further behind. How far behind they end up depends on what you do (the input) and how quick they are to catch up (the system).

@@ -23,7 +23,7 @@ After this lesson you will be able to:
 3. Describe continuous posture management (CSPM/CIEM/CNAPP) and cloud detection.
 4. Explain how cloud incident response differs from on-prem.
 
-**Study route.** Kid version and §1–4, then the worked example: scanning Terraform with Checkov and fixing what it finds.
+**Study route.** *Think of it like this* and §1–4, then the worked example: scanning Terraform with Checkov and fixing what it finds.
 
 ## What cloud-native defence is
 <!-- bite: c476bb0c-df39-480f-8820-31281f5fb765 -->
@@ -32,7 +32,7 @@ The previous four lessons were the *problems* — the dissolved perimeter, over-
 
 The answer is automation on three fronts. **Shift left** — catch misconfigurations in the code and pipeline *before* they deploy. **Scan continuously** — check the running environment for drift. **Detect and respond** — catch what still gets through. You cannot do cloud security by hand at cloud scale; the whole discipline is pushing checks as early and as automated as possible. By the end you'll have caught a misconfiguration in code the way a pipeline does — before it ever becomes a public bucket.
 
-## The kid version
+## Think of it like this
 <!-- bite: acf42627-e7bb-4026-8a1e-538e7f5b273c -->
 
 Imagine a huge building site where thousands of workers each add bits every day. You can't have one inspector walk the whole site every evening — it's too big and changes too fast. So you inspect in three smarter ways. First, you check every *blueprint* before anyone builds from it, catching mistakes on paper (cheap). Second, you have cameras that watch the finished building and alert the moment something changes unexpectedly (a door left open). Third, you have guards who respond when an alarm actually goes off.

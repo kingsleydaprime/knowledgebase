@@ -34,7 +34,7 @@ And look at the promises earlier lessons left for this one:
 4. Lesson 22: `.proto` changes checked for breaking changes.
 5. Lesson 25: both services' tests on every change, the payoff of the monorepo.
 
-## The kid version
+## Think of it like this
 <!-- bite: 454d4fbb-1cea-4cb9-ac05-077fd576641c -->
 
 Before any new dish goes on Mama's menu, her sister tastes it. Every time, even if Mama has made it a hundred times. If it's too salty, it doesn't go on the menu, however sure Mama was.

@@ -20,14 +20,14 @@ After this lesson you will be able to:
 2. Explain why machine clients change the threat model (untrusted client, raw data, machine-scale abuse).
 3. State why authorization — not injection — is the defining API weakness, and read the OWASP API Top 10 as a map.
 
-**Study route.** Read the kid version and why-APIs-are-distinct, then the authorization point and the OWASP map carefully — they frame the whole section.
+**Study route.** Read *Think of it like this* and why-APIs-are-distinct, then the authorization point and the OWASP map carefully — they frame the whole section.
 
 ## What makes API security different
 <!-- bite: f16d1140-a4a6-4da0-9024-49b905080fbc -->
 
 Classic web security protects pages rendered for a human in a browser. API security protects raw data served to *other programs* — phone apps, single-page frontends, other companies' backends, scripts. Two things change everything. First, there's no browser, so all the safety machinery it quietly provided (same-origin policy, CORS, cookie flags, CSP) is simply gone, and the API must enforce everything itself on every request. Second, the client is a machine on the attacker's hardware, hitting you thousands of times a second — so abuse, scraping and forged requests are the normal case. And the defining weakness that falls out of this isn't injection; it's authorization, as the rest of the section shows.
 
-## The kid version
+## Think of it like this
 <!-- bite: 288666f6-c764-4a7a-8497-76b8db6bbd23 -->
 
 A traditional web app renders pages for a *human* using a *browser*. An API serves raw data to *other programs* — phone apps, single-page frontends, other companies' backends, scripts. **The client is a machine, not a person, and it isn't a browser** — so all the security machinery the browser quietly provided is simply gone, and the whole attack surface is exposed directly.

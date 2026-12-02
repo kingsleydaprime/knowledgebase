@@ -27,7 +27,7 @@ After this lesson you will be able to:
 
 Everything is in package `main`, in two files. `main.go` holds types, the store, the routes, the rules (like "a dish must be available to order") and the start-up code. It works. But try to answer "where is the rule about order quantities?" and you're scrolling. And there's no line between HTTP code and Mama's rules: the check that a dish is available sits inside a handler, so the background jobs in lesson 18, which have no HTTP request, can't use it.
 
-## The kid version
+## Think of it like this
 <!-- bite: 0954199d-396c-42b5-951e-dd98100c0efa -->
 
 When Mama started, she did everything at one table: took the money, cooked, served, washed plates. When the queue grew, she gave each job its own place. The money box by the front. The pots at the back. The plates in a basin to the side.

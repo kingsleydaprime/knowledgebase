@@ -20,7 +20,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–3 (modelling) are the most useful part; stop and do check question 1. Then branch and bound (section 4) with a pencil, and the rest.
 
-## The kid version
+## Think of it like this
 <!-- bite: 00457176-82d2-4e02-b6cb-9c49919f032d -->
 
 You're packing a school bag. Each book is either in or out — you can't take half a maths book. Some rules link choices: "if you take the football boots, you need the boot bag too." **Integer programming is optimisation where some answers have to be whole numbers or yes/no, and that lets you write rules like these.** The catch is that "in or out" for 50 books means more combinations than there are grains of sand on Earth, so the clever part is ruling out huge groups of them without checking each one.

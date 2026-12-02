@@ -39,7 +39,7 @@ Why it's worth learning:
 
 Its one big limit: **it only works for two states.** Three or more get geometrically messy.
 
-## The kid version
+## Think of it like this
 <!-- bite: eda58b75-25eb-4136-9f95-cd24f5bb2ccc -->
 
 Imagine a marble rolling on a tilted, bumpy tray, seen from above. Wherever you drop it, it rolls along a path decided by the tray's slopes. Draw the paths from dozens of drop points and you see the whole tray's personality at once: the dips where marbles settle, the ridges they roll away from, the rings they circle for ever.

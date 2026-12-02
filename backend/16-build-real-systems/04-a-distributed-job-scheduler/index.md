@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 The notification platform has a `release` function that something must call every few minutes. Today `scheduler.sql` and `scheduler.ts` are that something: a table of schedules, a table of runs, and a `tick` that every copy calls every few seconds.
 
-## The kid version
+## Think of it like this
 <!-- bite: 6ef79f33-e8be-4f55-9d24-597f21ff7314 -->
 
 Mama Put has three cooks on the morning shift, and the pot of beans must be stirred every 5 minutes. If each cook keeps their own watch, the beans get stirred three times every 5 minutes, and sometimes by two spoons at once.

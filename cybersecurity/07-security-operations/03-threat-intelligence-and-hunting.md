@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Map an attack you performed to ATT&CK tactics and technique IDs.
 4. Run a hypothesis-driven hunt and turn a finding into a new detection.
 
-**Study route.** Kid version and §1–3, then the worked example: mapping your own labs to ATT&CK and running one hunt.
+**Study route.** *Think of it like this* and §1–3, then the worked example: mapping your own labs to ATT&CK and running one hunt.
 
 ## What threat intelligence and hunting are
 <!-- bite: 254cd596-0748-4811-a6c0-176a811970bd -->
@@ -31,7 +31,7 @@ Detection (lesson 2) catches what you already wrote a rule for. But the best att
 
 **Threat intelligence** is organised knowledge about adversaries — who targets your industry, what infrastructure they use, what indicators to watch for — so you defend against *known* behaviour proactively instead of reacting blindly. **Threat hunting** is the active side: assuming a breach has already happened and going to look for it, guided by that intelligence. Tying them together is a set of **frameworks** that give the whole field a shared language for attacker behaviour — and by the end you'll have spoken that language about your own earlier labs.
 
-## The kid version
+## Think of it like this
 <!-- bite: 5656e1c1-af03-4d5f-84c1-6bb3afb447d8 -->
 
 Two ways to keep a house safe. The first: learn how burglars in your area actually work — which window they favour, what time they come, what they look for. That's intelligence. The second: instead of waiting for the alarm, you walk the house at night checking: is that window unlatched, are there muddy prints by the back door, is anything moved? That's hunting — you assume someone *might* already be in and go look, using what you learned about how they operate.

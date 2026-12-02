@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 **Study route.** §1 for everyone, then only your languages. The worked examples are the labs; run one, and make its prediction first.
 
-## The kid version
+## Think of it like this
 <!-- bite: a721067a-f0ee-4e01-bce6-ffd170555884 -->
 
 In the main lesson, the "keep out of other features' boxes" rule was a sign on the box — a lint rule that complains if you reach in. In these languages, the box has a **lock built into it**. Put a feature's private parts inside, and the compiler simply can't open it from outside.

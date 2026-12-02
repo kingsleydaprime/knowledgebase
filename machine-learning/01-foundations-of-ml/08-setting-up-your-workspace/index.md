@@ -31,7 +31,7 @@ A workspace is everything you need set up before the real work starts. For ML, t
 
 This lesson sets up all four, one step at a time. It's the least exciting lesson in the subject, but get it right once and you'll never think about it again. Get it wrong and you'll be fighting "module not found" errors forever. So let's go slowly.
 
-## The kid version
+## Think of it like this
 <!-- bite: 1a10274d-2b16-4507-8d43-40945d7f7ff0 -->
 
 Before Mama Put cooks, she sets up her kitchen: the stove (Python), her own shelf (the project folder), and **her own set of pots** that nobody else uses (the virtual environment). If she shared pots with the soup seller next door, one day she'd find egusi in her jollof pot.

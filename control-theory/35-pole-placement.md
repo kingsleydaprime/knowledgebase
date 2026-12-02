@@ -33,7 +33,7 @@ $$\dot{\mathbf{x}} = (A - BK)\mathbf{x}$$
 
 So the closed-loop poles are the eigenvalues of $A - BK$. And the remarkable result: **if $(A, B)$ is controllable, you can put the eigenvalues of $A - BK$ anywhere you want.** Not "improve the response": place every pole exactly. Controllability is precisely the condition for it.
 
-## The kid version
+## Think of it like this
 <!-- bite: 2a2755d1-59ad-40af-ad8d-83343af8b9e3 -->
 
 A sound engineer has a mixing desk with one slider per instrument. With enough sliders, they can make the band sound exactly how they want. State feedback gives you one slider per state, and with them you can set the system's natural behaviour to anything.

@@ -58,7 +58,7 @@ Mama Put API has REST for everyone and GraphQL for the phone app. Part 6 is comi
 
 Services talking to services want a strict contract, small messages and built-in deadlines. That's gRPC. It was made at Google for exactly this, and much of the world's gRPC code is Go.
 
-## The kid version
+## Think of it like this
 <!-- bite: 618b9b9b-7a18-4b9a-8afe-12c24e865566 -->
 
 Two kitchens share one building. The cook in kitchen A sometimes needs a dish's price from kitchen B.

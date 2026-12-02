@@ -31,7 +31,7 @@ Uniform-cost search is the first method that cares about cost. Your notes put it
 
 The total cost so far for a node $n$ is written $g(n)$: the sum of the step costs on the path from the start to $n$. UCS always expands the node with the smallest $g(n)$.
 
-## The kid version
+## Think of it like this
 <!-- bite: d15f0c96-73aa-47dc-b6fe-00bd84266fdb -->
 
 You're sending a parcel and you want the cheapest courier route. You write down every route you know with its price so far: "to Ibadan, ₦1,300; to Benin, ₦3,300". You always extend the *cheapest* one on your list next, because a cheap route might stay cheap. You never bother extending an expensive route while a cheaper one is still waiting. When the cheapest thing on your list is a route that already reaches the destination, you're done: nothing else on the list can beat it.

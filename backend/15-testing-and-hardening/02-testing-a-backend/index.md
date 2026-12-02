@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 Sections 11 to 14 tested each idea in its own lab. Today we test Mama Put's own code the way its team would. `orders.ts` holds an `OrderRepo` with a PostgreSQL version and a fake, and the rule `spentAfter`, which a loyalty message uses.
 
-## The kid version
+## Think of it like this
 <!-- bite: 5f62e570-ba11-444f-ab93-9fad569591d3 -->
 
 A new cook practises jollof on a toy stove that's always the same heat. Every practice pot comes out perfect. On her first day at the real stove, which runs hot on the left, she burns the rice. The toy stove agreed with her about everything she already knew, and nothing she didn't.

@@ -31,7 +31,7 @@ Lesson 14 ended with Ada in a tunnel:
 
 From our side, both requests looked perfectly valid. Nothing in lessons 1 to 14 can tell "Ada wants two plates" from "Ada's phone asked twice". And it doesn't only happen to apps in tunnels: proxies retry, load balancers retry, people double-tap.
 
-## The kid version
+## Think of it like this
 <!-- bite: 18d8e575-ad19-4fd4-9e6d-8ca12a2f3293 -->
 
 Ada sends her little brother to Mama Put with a paper: "1 jollof, for Ada". On the way back, he drops the food. He runs back and hands Mama the same paper again.

@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Name the defaults in your language's JSON serialiser that change what's sent: spaces, key order, escaping.
 3. Encode a protobuf string field correctly, using UTF-8 bytes rather than the language's string length.
 
-## The kid version
+## Think of it like this
 
 A class is collecting lunch orders to phone through to the kitchen in one call. In one class, the teacher waits until everyone at the current table has spoken, then phones. In another, the teacher phones after a set ten seconds, whoever has spoken by then. In a third, the teacher phones once the whole row has answered. All three save the kitchen from forty separate calls; they just decide differently when "everyone" has finished.
 

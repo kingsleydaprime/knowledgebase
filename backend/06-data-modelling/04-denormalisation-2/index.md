@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/model/` has customers with copied counts kept right by a trigger. That worked because each order changes one small number. The daily report is different: it's a summary of the whole table, and keeping it right on every insert would mean a trigger that rewrites part of the report each time. A copy refreshed every few minutes is simpler.
 
-## The kid version
+## Think of it like this
 <!-- bite: 86293cbf-29cb-4768-a5b4-767b498c1bcd -->
 
 At the end of each day, Mama Put writes the day's total on a board by the counter: "Monday: 287 plates". When someone asks how last month went, she reads the board instead of adding up a month of receipts.

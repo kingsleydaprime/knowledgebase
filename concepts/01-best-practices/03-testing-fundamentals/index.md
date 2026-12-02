@@ -21,9 +21,9 @@ After this lesson you will be able to:
 3. Find and remove the two commonest causes of flaky tests: the real clock, and tests that depend on each other's order.
 4. Run your tests automatically on every push.
 
-**Study route.** The kid version and §1–5 are the ideas; §6 is the one that bites in production. Run the worked example, making the prediction first. The practice task is this week's flagship milestone.
+**Study route.** *Think of it like this* and §1–5 are the ideas; §6 is the one that bites in production. Run the worked example, making the prediction first. The practice task is this week's flagship milestone.
 
-## The kid version
+## Think of it like this
 <!-- bite: 927b1044-284c-4b83-b105-a0af1b5ef560 -->
 
 You've built a bike. You can check it three ways. **On the workbench**, one part at a time: does the wheel spin, does the brake lever move? Quick, and if something's wrong you know exactly which part. **Parts together**: when you pull the lever, does the brake actually grip the wheel? Every part can be fine on its own and still not work together. **Ride it round the block**: the real thing, the way a person uses it — the surest check, but slow, and if it fails you don't know why.

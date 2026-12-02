@@ -25,7 +25,7 @@ After this lesson you will be able to:
 
 Mama Put is three programs, observed from outside. Every one of them is async: thousands of requests, events and calls share a few threads, each one pausing at `.await` while it waits. That's what lets one small server answer many people at once. It's also where the strangest production bugs live, because the rules for sharing a few threads are easy to break without the compiler noticing.
 
-## The kid version
+## Think of it like this
 <!-- bite: 24d9178e-f63a-425f-b706-71570f7049f9 -->
 
 Mama Put has four cooks and forty orders. Each cook starts an order, and whenever it's waiting (the rice boiling, the stew simmering), puts it down and picks up another. Four cooks keep forty orders moving.

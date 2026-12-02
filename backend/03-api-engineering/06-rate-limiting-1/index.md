@@ -31,7 +31,7 @@ After this lesson you will be able to:
 
 `api/` serves orders with errors, versions and cursor pages. Nothing stops one client from calling it as fast as it can. Today we add `api/windows.ts`: three ways of counting, run side by side, and the function that decides who a request is from.
 
-## The kid version
+## Think of it like this
 <!-- bite: 2be57249-e6d9-44b7-adf7-70519632b15d -->
 
 Mama Put lets each customer order 10 plates an hour. The cashier could count "plates since the clock struck the hour": then someone orders 10 at 12:59 and 10 more at 1:00, and gets 20 in two minutes. Or the cashier could count "plates in the last 60 minutes", which is fair, but means writing down the time of every plate.

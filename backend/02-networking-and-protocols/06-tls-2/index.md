@@ -30,7 +30,7 @@ On your laptop you make your own certificate. In production a CA like Let's Encr
 
 `wire/tiny-http.ts` and `wire/chunked.ts` speak plain HTTP on port 8080. TLS 1 showed what HTTPS adds. Now we serve it ourselves.
 
-## The kid version
+## Think of it like this
 <!-- bite: 326bc7ad-1db9-4ab3-8dcd-6ba78cb8a6b2 -->
 
 To prove the box is yours, you need a label signed by the teacher. On your own at home, nobody can sign one for you, so you sign it yourself: "This box is mine. Signed, me." Your little brother, who trusts you, accepts it. A stranger won't.

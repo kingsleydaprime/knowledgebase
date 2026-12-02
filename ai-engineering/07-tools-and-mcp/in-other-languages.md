@@ -16,7 +16,7 @@ After this lesson you will be able to:
 2. Build an MCP server with your language's official SDK, and say which protocol revisions that SDK speaks.
 3. Check any MCP server, in any language, against the official client.
 
-## The kid version
+## Think of it like this
 
 Six shops build the same vending machine from the same drawing. They each use their own screws and their own wiring, but every machine has to accept the same coins and give the same snacks. So before any machine leaves a shop, the same inspector visits with the same bag of test coins, including some fakes. One machine, it turns out, forgot to print its price list on the front, which the drawing said was required. The inspector found it in seconds.
 

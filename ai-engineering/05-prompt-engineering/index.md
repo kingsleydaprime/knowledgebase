@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 **Study route.** Read §1–6. Before running `live.ts`, write down how many of the 12 reviews you expect each prompt to get right, and which ones you expect both to miss.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7c5e1842-6369-4d9b-a258-10b223c176ee -->
 
 If you ask a friend to "draw an animal", you might get anything. If you say "draw a cat, sitting, in pencil, small enough to fit on this sticky note", you get much closer to what you wanted. And if you show them two drawings you liked first, they copy the style without you having to explain it. That's all prompting is: telling the model clearly what you want, and showing it examples. Then, to know which way of asking works best, you don't guess. You ask both ways lots of times and count which one gets it right more often.

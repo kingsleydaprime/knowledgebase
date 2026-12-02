@@ -28,7 +28,7 @@ When most people say "do research", they mean: read what others have found and w
 
 So research has two jobs: **create new knowledge, and make it checkable.** Everything else in this subject serves those two jobs. This lesson covers what counts as new knowledge, the kinds of research, what makes research good, and the cycle every project goes through.
 
-## The kid version
+## Think of it like this
 <!-- bite: c82ae68d-ea64-4ed5-b0f5-54347d5dbbdd -->
 
 Your teacher says "do research on volcanoes". You read some books and write down what they say in your own words. That's a report: everything in it was already known.

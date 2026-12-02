@@ -4,7 +4,7 @@ The theory of systems that span multiple machines — *why* they're fundamentall
 
 **Source:** roadmap.sh has no distributed-systems roadmap, so this is from the canon — Kleppmann's *Designing Data-Intensive Applications*, MIT 6.824, and the primary papers (Lamport, FLP, CAP/Gilbert-Lynch, Raft, Spanner). `[reference]` — deep theory to study *and build*; you won't fully grasp it without implementing (esp. [[architecture/04-distributed-systems/08-raft-in-depth|Raft]]).
 
-**A deep curriculum, grouped into five parts.** Every note opens with a plain-language *"kid version first"* intuition before going to full depth, and ends with a **Key insight**. Read A→C, then build a Raft KV-store, then D→E.
+**A deep curriculum, grouped into five parts.** Every note opens with a plain-language *"everyday picture first"* intuition before going to full depth, and ends with a **Key insight**. Read A→C, then build a Raft KV-store, then D→E.
 
 ## Part A — Foundations (the models & limits)
 1. [[architecture/04-distributed-systems/01-what-makes-distributed-systems-hard|01 — What Makes It Hard]] — **[Advanced]** — partial failure, the failure/timing/clock models, process pauses, why perfect failure detection is impossible, safety vs liveness, the 8 fallacies

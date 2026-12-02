@@ -31,7 +31,7 @@ So researchers read in **passes**. A quick look first to decide if a paper is wo
 
 Your journal has a chosen study and a draft contribution: for the default study, "Before this study, nobody knew which free weather app forecasts Lagos best; now we know ___." You can't be sure that's new until you know what's already been published. This lesson is how you find out.
 
-## The kid version
+## Think of it like this
 <!-- bite: 266992a4-664e-4b4a-9e8b-d5d28fb73178 -->
 
 Imagine you have to explore a huge forest to find the few trees with the best fruit. Walking every path would take years. So first you fly over it in a plane and spot the patches that look promising. Then you walk through those patches. Only at the few best trees do you climb up and look at every branch.

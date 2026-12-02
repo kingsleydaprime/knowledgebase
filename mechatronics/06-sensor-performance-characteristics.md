@@ -26,7 +26,7 @@ In the last lesson the sensor turned the measurand into a signal. But *how faith
 
 The notes list them as the sensor **quality and performance characteristics**: sensitivity, resolution, accuracy, precision, backlash, repeatability and linearity. We will take them one at a time, with a **temperature sensor** as the running example.
 
-## The kid version
+## Think of it like this
 <!-- bite: cac91c64-39be-4a18-b969-1d754e0ffc07 -->
 
 Imagine judging a darts player. Do their darts land near the bullseye? That is **accuracy**. Do their darts land close to each other, wherever that is? That is **precision**. A player can throw a tight little group in the wrong corner — precise but not accurate. Can they notice that a dartboard moved one millimetre? That is **resolution**. Sensors get judged the same way, only with numbers.

@@ -28,7 +28,7 @@ Each new row of the Routh array is built by dividing by the first entry of the r
 
 Both have standard fixes, from the course notes' chapter 9, and the second one turns out to tell you something useful.
 
-## The kid version
+## Think of it like this
 <!-- bite: 023fd2c2-49cb-4132-994d-129b9b4b8d1d -->
 
 You're building a tower of blocks where each layer is cut to fit the one below. If one block comes out with zero width, you can't cut the next layer from it. Trick one: pretend it's a hair's width instead of zero, and carry on. Trick two: if a whole layer vanishes, rebuild it from the shape of the layer just above, which is secretly telling you about a wobble in the tower.

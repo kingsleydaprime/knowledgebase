@@ -27,7 +27,7 @@ The node just generated is the deepest one, so DFS always goes one level deeper 
 
 Your notes say it best: basically, you pick one path and follow it as far as you can. When you hit a dead end, you go back to the crossroads and try the other path.
 
-## The kid version
+## Think of it like this
 <!-- bite: fa199110-0a0b-4cd7-b5d7-6e08680a78ac -->
 
 You're in a maze. At every junction you take the first turning on your left and keep walking. When you hit a wall, you walk back to the last junction and take the next turning there. You never stand at the entrance making a list of every corridor; you just remember the way back. That's depth-first search.

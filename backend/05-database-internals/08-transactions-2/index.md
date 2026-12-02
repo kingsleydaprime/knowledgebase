@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/tx.ts` places orders inside a transaction. Today `store/sell.ts` gets four ways to sell one plate, and the tests play two requests against each other on two connections, `a` and `b`, stepping them in a fixed order so the race happens every run instead of once a month.
 
-## The kid version
+## Think of it like this
 <!-- bite: 29c3279c-745c-4916-b558-ab4b2cd1e44d -->
 
 You and your cousin both see one puff-puff left on the plate. You each think, "I'll have it," and you each tell Mama, "Take it off the list, I've had the last one." Mama writes "0 left" twice. But only one of you can eat it.

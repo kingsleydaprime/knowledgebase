@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/` can print the steps of a plan. Mama Put now wants an end-of-day report: for each dish, how many plates and how much money. That needs the menu's prices, so today `store/` gets a `menu` table, and a `plan.ts` that prints a plan as a tree with its numbers.
 
-## The kid version
+## Think of it like this
 <!-- bite: 57554d9d-a6aa-4451-88bd-6090fc4b701a -->
 
 You ask your big sister to bring you the five newest unpaid receipts. She thinks first: "I could go through the whole box, pick out the unpaid ones, sort them by time and take five. That's a lot of work. Or I could use the notebook that lists unpaid receipts by time and just read off the last five." She guesses how long each way takes and does the quicker one.

@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `eda.ts` had subscribers that handled each event once, in order. Today we add `consumers.sql` (loyalty points, a `processed` table, and the tracking page's `order_status`) and `consumers.ts`, with a naive and a safe version of each subscriber and an upcaster.
 
-## The kid version
+## Think of it like this
 <!-- bite: 557054a8-360a-46dc-9482-b5ed7bf81178 -->
 
 The loyalty woman stamps a card for every order on the board. One day the board's order slip is copied twice by mistake, and the customer gets two stamps. So she writes each slip's number in her notebook, and before stamping, she checks it isn't there already.

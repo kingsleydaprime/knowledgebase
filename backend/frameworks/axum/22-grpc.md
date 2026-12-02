@@ -51,7 +51,7 @@ They could call `GET /v2/menu/1` like any client. But:
 
 Services talking to services want a strict contract, small messages and built-in deadlines. That's gRPC.
 
-## The kid version
+## Think of it like this
 <!-- bite: fd3f9c50-62d3-4187-9c46-98c2c037fc20 -->
 
 Two kitchens share one building. The cook in kitchen A sometimes needs a dish's price from kitchen B.

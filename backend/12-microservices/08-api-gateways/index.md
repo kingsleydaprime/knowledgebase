@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `page.ts` built the "my order" page from four services, called directly. Today `gateway.ts` puts a gateway in front of the same stand-in services from `fakes.ts`, with routes, token checks, a rate limit of 10 a second per customer, and an aggregated `/app/my-order/:id`.
 
-## The kid version
+## Think of it like this
 <!-- bite: ec83c4af-9ea0-4d5e-bef5-9ff50f3ab19f -->
 
 Mama Put's compound now has four stalls, and customers used to wander from one to the next, and each stall asked to see their loyalty card. Now there's one gate. The gatekeeper checks your card once, writes your name on a slip, and sends you to the right stall. Stalls only serve people with a gatekeeper's slip.

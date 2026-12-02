@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/` has Mama Put's PostgreSQL, shaped and split in section 06. This section adds a second folder beside it, `cache/`, with a Redis connection and the caching code the API will use. The labs start a throwaway PostgreSQL and a throwaway Redis for every run.
 
-## The kid version
+## Think of it like this
 <!-- bite: fcda6511-949b-4ebb-95a9-d2ecf0f7744d -->
 
 PostgreSQL is Mama Put's big ledger in the back office: everything written down properly, but you have to walk there and look things up. Redis is the chalkboard by the counter. It's quick to read and quick to change, but it only holds what fits, and it gets wiped now and then.

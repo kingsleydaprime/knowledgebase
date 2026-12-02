@@ -24,7 +24,7 @@ After this lesson you will be able to:
 2. Add a second entry point that calls the same service and answers in its own way.
 3. Spot the anaemic pass-through, the leaky ORM and the "swappable database" promise.
 
-## The kid version first
+## Think of it like this
 <!-- bite: df2ab3ef-c1b8-44bc-8410-c74ceb35985f -->
 
 The cook shouts "No more egusi!" into the dining room.

@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 **Study route.** Read §1–4, stop at the prediction in §3, then §5–6 and the lab.
 
-## The kid version
+## Think of it like this
 <!-- bite: 6dc78d20-6245-45c3-acd4-7573c06ac6c5 -->
 
 Until recently, you could only talk to these models by writing notes. Now you can also hand them a photo, a drawing or a recording, and some can draw a picture or speak back. Showing a model a photo is like showing a friend a picture of a broken bike and asking "what's wrong?": quicker than describing it. But big photos take longer to look at and cost more, so you crop them to the part that matters. And a friend can misread a blurry number, so you check the arithmetic.

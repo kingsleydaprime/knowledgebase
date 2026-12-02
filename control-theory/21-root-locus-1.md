@@ -29,7 +29,7 @@ $$\text{Magnitude: } |KGH| = 1 \qquad\qquad \text{Angle: } \angle GH = 180° \pm
 
 The angle condition alone decides the *shape* of the locus, because it doesn't involve $K$. The magnitude condition then says which gain puts a pole at a given point on it. That split is what makes drawing it by hand possible.
 
-## The kid version
+## Think of it like this
 <!-- bite: 3e85af48-495f-4220-b912-96b960a2a759 -->
 
 Imagine three toy cars parked on a map, each one a pole. Turning up the gain is like slowly pressing a single pedal that drives all three at once along set roads. Some roads run off to safety on the left; some bend towards the cliff edge on the right. The root locus is the road map, and the gain tells you how far along each road the cars are.

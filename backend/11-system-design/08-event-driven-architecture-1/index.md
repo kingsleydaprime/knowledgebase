@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 CQRS 2's projector was one subscriber to `order_events`, in the same database. Today we add `eda.sql`, with `orders`, `events` and `deliveries`, and `eda.ts`, with both versions of placing an order and a `deliver` function that's one subscriber's loop. The kitchen takes 30 ms, SMS 50 ms and loyalty 40 ms.
 
-## The kid version
+## Think of it like this
 <!-- bite: b26ce5ef-b655-4830-8f87-7e21ba19e7fb -->
 
 The waiter takes an order, then runs to the kitchen, then to the boy who sends texts, then to the woman who stamps loyalty cards, and only then tells the customer "your order's in". If the loyalty woman has gone to the market, the waiter says "sorry, we can't take your order", even though the kitchen has already started cooking it.

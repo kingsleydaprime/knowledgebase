@@ -6,7 +6,7 @@ id: 910b6bb0-64e9-4f91-af35-812bb1fde40f
 
 A blockchain network is a crowd of ordinary computers, called nodes, that pass messages to each other with no central server. When you send a payment from a crypto wallet, the wallet tells one computer, which tells its neighbours, a bit like news spreading through a WhatsApp group. This lesson follows a payment from your wallet until it ends up in the shared record.
 
-## The kid version first
+## Think of it like this
 <!-- bite: a361beaf-0b9b-466f-8853-fc4ce4efd762 -->
 
 There's no server. When you send a transaction, your wallet hands it to **one computer it happens to know**, which tells its neighbours, which tell theirs — like gossip through a crowd. Within a couple of seconds most of the network has heard it. Someone building the next block picks it up and includes it.

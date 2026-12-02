@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Harden a container's runtime: non-root, dropped capabilities, read-only filesystem — and verify it.
 4. Name the key Kubernetes controls (RBAC, secrets, network policies, admission control).
 
-**Study route.** Kid version and §1–4, then the worked example: hardening and scanning a container with Docker and Trivy.
+**Study route.** *Think of it like this* and §1–4, then the worked example: hardening and scanning a container with Docker and Trivy.
 
 ## What container and Kubernetes security is
 <!-- bite: 98c7ccb7-7924-4b0a-af52-d5373017a889 -->
@@ -31,7 +31,7 @@ Most cloud apps now run in **containers** — lightweight packages of an app plu
 
 This lesson is those layers: the **image** (what's inside the box), the **container at runtime** (how it actually runs), and the **cluster** (Kubernetes around it). The defaults work against you at every one — a container runs as root unless told otherwise, one compromised pod can often reach every other, and Kubernetes' own secrets are barely protected. Security is therefore opt-in, layer by layer, all following one instinct: minimise privilege and blast radius. By the end you'll have hardened and scanned a container by hand.
 
-## The kid version
+## Think of it like this
 <!-- bite: 4d9b2ef0-a929-40ba-b204-f3092cb4d655 -->
 
 Think of shipping something fragile. A container is like a sealed box with the item and its padding inside — it travels the same everywhere, which is why containers are so popular. But imagine every box arrived with the lid unlocked, the packing slip listing the sender's home keys, and — if one box in the truck is tampered with — a secret passage to every other box. That's the state of container *defaults*: convenient, and wide open.

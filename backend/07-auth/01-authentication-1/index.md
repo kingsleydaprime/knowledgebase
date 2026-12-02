@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `api/` parses requests, shapes responses and handles errors in one place. Nobody logs in yet. Today we add `api/passwords.ts`: the fast way to store a password and the careful way, side by side.
 
-## The kid version
+## Think of it like this
 <!-- bite: a7b185d2-70b8-4fe1-a9cc-4bd5f4aae79e -->
 
 Ada has a secret word for the Mama Put members' club. The doorman can't write the word down, because if his notebook is stolen, the thief knows every word.

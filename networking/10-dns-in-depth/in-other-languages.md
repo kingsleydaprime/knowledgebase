@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Run a UDP server on 127.0.0.1 in your language and answer a datagram.
 3. Say whether your language's standard resolver can query a server you choose, and what library to use if not.
 
-## The kid version
+## Think of it like this
 
 Five people write the same letter in five handwritings. The post office only cares that the address is in the right boxes, in the right order. One writer puts the house number before the street, as their country does, and the letter goes astray. Computers have the same problem with numbers: some store the "big end" of a number first, some the "little end", and DNS insists on the big end first.
 

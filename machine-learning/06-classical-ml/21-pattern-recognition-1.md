@@ -27,7 +27,7 @@ You do it all day. You recognise a friend's face across a busy market, a song fr
 
 Your notes add that it involves finding similarities, trends and regularities, whether recognising a familiar face or training an algorithm to sort emails. Pattern recognition in computing is getting a machine to do the same.
 
-## The kid version
+## Think of it like this
 <!-- bite: 318b2674-1a82-41cb-bd9c-d5bd405d9516 -->
 
 Imagine sorting a big pile of fruit at the market. You don't measure anything; you just look. Round and orange: orange. Long and yellow: banana. Small, green and hard: unripe mango. You've seen so many fruits that you know the pattern of each. Pattern recognition is teaching a computer to look at something it's never seen before and say "that's a mango", the way you do.

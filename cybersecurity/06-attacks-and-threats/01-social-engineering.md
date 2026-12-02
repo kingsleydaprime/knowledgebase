@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Read an email's authentication results (SPF, DKIM, DMARC), and say why a lookalike domain passes all three.
 4. Check your own domain's email protection, and set up the process checks that stop the costliest scams.
 
-**Study route.** Kid version and §1–4, then the worked example: two scams aimed at Mama Put, taken apart line by line.
+**Study route.** *Think of it like this* and §1–4, then the worked example: two scams aimed at Mama Put, taken apart line by line.
 
 ## What social engineering is
 <!-- bite: 58955245-094b-49ac-94ec-6edba0184e3a -->
@@ -31,7 +31,7 @@ Every section of this course so far has defended technology: firewalls, encrypti
 
 Most real breaches start this way, with one person fooled. "Your BVN needs updating" texts, fake bank calls, and "urgent, pay this supplier today" emails from a boss who never sent them are all social engineering. This lesson opens the section on how attacks actually happen, because this is how most of them start.
 
-## The kid version
+## Think of it like this
 <!-- bite: e41f9e75-0451-41d3-a9bd-d6f941456fd6 -->
 
 Imagine a stranger at your gate who says, "Your mum sent me to collect her purse, she needs it quickly, she's waiting in the car!" He sounds rushed and confident, he knows your mum's name, and you want to help. The gate is strong, but you just opened it yourself.

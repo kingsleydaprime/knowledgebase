@@ -24,7 +24,7 @@ After this lesson you will be able to:
 2. Explain why the connection pool caps your concurrency, and measure the wait for a connection.
 3. Tell from a framework's API which concurrency model it sits on, and what that means for how you scale and tune it.
 
-## The kid version
+## Think of it like this
 <!-- bite: 8851638f-d395-4adc-b3d1-3976cfea157e -->
 
 Mama Put's kitchen has 10 gas burners. However many waiters, however many orders, only 10 pots cook at once. The eleventh order waits for a burner, and nobody writes down how long it waited, so when a customer asks why their jollof took 40 minutes, the cook says "it only took 15 to cook".

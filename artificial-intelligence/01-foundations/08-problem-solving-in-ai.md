@@ -26,7 +26,7 @@ Problem solving in AI is the process of getting from a messy real-world task to 
 
 This lesson does it for the example we'll carry through the whole subject: driving from Lagos to Abuja.
 
-## The kid version
+## Think of it like this
 <!-- bite: 84b40194-84e2-43cc-829d-39184aa1d485 -->
 
 Say you want to get from your house to your friend's house across town. First you notice the problem: "I need to get there." Then you describe it: "I'm at home. I can walk down any street. I'm done when I'm at their gate. Shorter is better." Then you plan a way, walk it while watching for blocked streets, and next time you remember the shortcut. Problem solving in AI is exactly those steps, written so a computer can follow them.

@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 **Study route.** Read §1–4, stop at the prediction in §3, then §5–6. Run the lab. Then the practice task, which is this week's Build.
 
-## The kid version
+## Think of it like this
 <!-- bite: 4136164b-47d3-46e2-83b7-1c32c7ad3553 -->
 
 A school office opens the post. Some letters say "please give the bearer the key to the safe". The office can't tell for sure which letters are real, because a fake looks just like a real one. So the office doesn't try to be clever about spotting fakes. Instead: the key to the safe isn't kept in the office at all. Letters are opened in a room with no phone, so nothing in a letter can make anyone ring out. Anything that matters needs the head teacher's signature. And names and addresses are blacked out before the post is passed around the staff room.

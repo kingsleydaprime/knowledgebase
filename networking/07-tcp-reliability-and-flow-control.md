@@ -9,7 +9,7 @@ id: ccda0a7d-d37b-4cca-8302-8b642b333694
 
 Both limit how much you can send. They have nothing else to do with each other, and confusing them makes TCP performance impossible to reason about.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 184975d1-d4db-433b-b5c7-5e47d22762ee -->
 
 You're reading a long book aloud to a friend over those unreliable postcards. To make sure they get every word in the right order:

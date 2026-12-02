@@ -27,7 +27,7 @@ Almost every controller today, from a washing machine to a drone, is a program. 
 
 Sampling does three things to the loop. The next three sections take them one at a time.
 
-## The kid version
+## Think of it like this
 <!-- bite: cd796e58-7b97-4623-badb-b03eaf66e6a6 -->
 
 Imagine driving with your eyes shut, opening them for a blink once a second, then holding the steering wheel still until the next blink. At slow speeds you'd manage. At high speed, a second's blindness is long enough to drift off the road. Sampling is that blinking, and the sample rate is how often you blink.

@@ -21,14 +21,14 @@ After this lesson you will be able to:
 3. Explain why the concept matters more than the tool's exact flags.
 4. Point to where to practise each tool legally beyond your own lab.
 
-**Study route.** Kid version, the tools by stage (§1–6), then the worked example (Burp on Juice Shop), then the practice task.
+**Study route.** *Think of it like this*, the tools by stage (§1–6), then the worked example (Burp on Juice Shop), then the practice task.
 
 ## What the toolkit is
 <!-- bite: 69b39812-620f-4d9a-8fed-d613059bece6 -->
 
 Every tool here just automates a task you already understand from the earlier lessons; knowing the landscape is what lets you follow a writeup, a report, or a conversation between practitioners.
 
-## The kid version
+## Think of it like this
 <!-- bite: 93c75a73-5f2e-4b02-accd-839c5f9fa6a5 -->
 
 A mechanic's toolbox has a tool per job: a wrench for bolts, a multimeter for electrics, a jack for lifting. You don't admire the tools — you reach for the one the job needs. A beginner mechanic who's memorised every tool's part number but doesn't know *which job needs which* can't fix a car. One who understands the jobs can pick up an unfamiliar tool and work out how to use it in minutes.

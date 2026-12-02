@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `cache/` has `CachedMenu`, which reads through Redis and survives Redis being down. Today it gets `guarded.ts`: the same pattern with three guards added. The lab also loads 10,000 orders, so there's something to look up and something that's missing.
 
-## The kid version
+## Think of it like this
 <!-- bite: 13277d21-112f-4d74-9ffa-490bc4a79a8f -->
 
 The slip with today's menu falls off the counter at lunchtime. Twenty customers ask at once, and the boy, not seeing a slip, sends all twenty questions to the kitchen. Mama Put gets twenty interruptions in one minute.

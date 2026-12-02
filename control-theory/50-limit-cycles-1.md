@@ -29,7 +29,7 @@ $$x(t + T) = x(t) \quad \text{for all } t \ge 0, \text{ for some } T > 0$$
 
 We've met closed orbits already: the frictionless pendulum (lesson 47) and the linear centre (lesson 48) are full of them. This lesson shows why those are fragile, and what a limit cycle does differently.
 
-## The kid version
+## Think of it like this
 <!-- bite: 67e7648c-f949-4b85-82da-862f3a40f48f -->
 
 A playground swing pushed once swings at whatever size you started it, and slowly dies. A grandfather clock is different: its mechanism gives the pendulum a tiny kick each swing, so whether you start it gently or roughly, it soon settles to the same swing size and keeps it for years. That fixed, self-correcting swing is a limit cycle.

@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 Payments post to a ledger and fire events. Today `notify.ts` is the notification platform's core: `notify` for each event, `release` for promos held overnight, and lists of deliveries, failures and deferrals.
 
-## The kid version
+## Think of it like this
 <!-- bite: a6742b5b-0b56-4fc5-b0ba-8d4dc6d0c0d5 -->
 
 Mama Put used to have every cook shout news to customers themselves. Customers heard "your order's ready" three times from three cooks, and the woman who shouts about specials shouted at midnight.

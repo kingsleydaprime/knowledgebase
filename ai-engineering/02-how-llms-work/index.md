@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 **Study route.** Read §1–6. Run the lab, then predict what `live.ts` will print for your own prompt before you run it. The pitfalls and checks come last.
 
-## The kid version
+## Think of it like this
 <!-- bite: 1ccc31bd-bf1c-4d26-b810-071103050b01 -->
 
 Imagine a game where you finish other people's sentences. Someone says "The capital of France is…" and you say "Paris", because you've heard that a thousand times. Someone says "My favourite colour is…" and you have to guess, so you might say blue, or red. Then you add your word to the sentence and finish the *new* sentence, one word at a time, until you decide to stop. An LLM plays exactly this game. It has read so much that its guesses are very good. **But it's still guessing what sounds right, not checking what's true.** If you ask it about something it never heard, it doesn't say "I don't know". It says whatever sounds most like an answer.

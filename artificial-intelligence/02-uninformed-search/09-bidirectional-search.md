@@ -25,7 +25,7 @@ Your notes describe it like this: instead of searching from the start all the wa
 
 It joins the two directions from lesson 1. The forward half is data-driven search, from the start. The backward half is goal-driven search, from the goal. Run them together, and each only has to cover half the distance.
 
-## The kid version
+## Think of it like this
 <!-- bite: 91583f2d-5bbc-4af9-866d-fa22ac7686f0 -->
 
 You and your friend are digging a tunnel through a hill. You could dig all the way from one side alone. Or you dig from your side while your friend digs from theirs, and you meet in the middle. Each of you only digs half, so the tunnel is done in about half the time. Bidirectional search is digging from both ends.

@@ -21,7 +21,7 @@ After this lesson you will be able to:
 3. Encrypt with AES-GCM in Python, and show it catches tampering.
 4. State the two rules that keep GCM safe: never reuse a nonce, and never invent your own key.
 
-**Study route.** Kid version and §1–4, then run the worked example, which shows the ECB leak and GCM's tamper check side by side.
+**Study route.** *Think of it like this* and §1–4, then run the worked example, which shows the ECB leak and GCM's tamper check side by side.
 
 ## What symmetric encryption is
 <!-- bite: 03b9456e-2553-48ae-aff0-b72475ff31ad -->
@@ -30,7 +30,7 @@ Lesson 01 split cryptography into two families. This is the fast one, and it doe
 
 It's fast and it's strong, but only when it's used right. The same cipher used the wrong way leaks the shape of your data, or lets an attacker change it unseen. This lesson shows both mistakes on your own machine, then the right way.
 
-## The kid version
+## Think of it like this
 <!-- bite: beced746-f636-4c79-a965-1fad4854315b -->
 
 Imagine a lockbox with a special lock: the same key locks it and opens it. You lock a message inside, and you give a copy of the key to your friend. Anyone who grabs the box in between sees a locked box. Your friend opens it with their copy.

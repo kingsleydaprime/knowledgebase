@@ -28,7 +28,7 @@ But the modern meaning is wider than those two words. Mechatronics is a **multi-
 
 Two phrases in that definition are doing the real work, so let us slow down on them. "Multi-disciplinary" just means it pulls from several fields of engineering at once. "Synergistic integration" is the important one, and the next section is all about it.
 
-## The kid version
+## Think of it like this
 <!-- bite: 5a6ae136-13b7-4c54-958f-417ee5d601af -->
 
 Imagine three friends building a go-kart. One is great with the frame, wheels and steering — the mechanical parts. One is great with batteries, motors and wiring — the electrics. One is great with a little computer that can read a button and switch the motor — the software. If each works alone and bolts their bit on at the end, you get a clumsy kart. But if they sit together from day one — "if the motor is this heavy, the frame needs this shape; if the computer reads the speed, it can ease the motor on a bend" — they build something none of them could manage alone. **Mechatronics is the three friends working together from the start.**

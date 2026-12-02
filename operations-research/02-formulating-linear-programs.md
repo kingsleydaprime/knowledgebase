@@ -20,7 +20,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–3, then stop and try the first two check questions. Then patterns (section 4), the worked example, and the practice task.
 
-## The kid version
+## Think of it like this
 <!-- bite: b7769135-5bfc-4d29-a8d5-501dccea6925 -->
 
 A recipe says "two eggs for every cake." Making three cakes means six eggs, and making cakes and biscuits means adding up the eggs each one needs. Nothing gets cheaper in bulk, nothing gets weird when you mix. **A linear program is a decision where every cost and every limit works like that recipe: double the amount, double the effect, and totals are just sums.**

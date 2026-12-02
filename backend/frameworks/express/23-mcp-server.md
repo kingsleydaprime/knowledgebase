@@ -34,7 +34,7 @@ MCP is the missing standard. The assistant asks any MCP server "what can you do?
 
 This lesson makes the read-only part: searching the menu and reading dishes. Doing things *as* Bayo (his orders, placing an order) needs him to log in, and needs a lot of care about an AI spending his money. That's the whole of [[backend/frameworks/express/24-mcp-in-production|lesson 24]].
 
-## The kid version
+## Think of it like this
 <!-- bite: efe87ce2-1a95-4e1b-942e-2d8af7674608 -->
 
 Bayo sends his younger brother to buy lunch. The boy can read, but he's never been to Mama Put.

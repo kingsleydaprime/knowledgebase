@@ -29,7 +29,7 @@ $$x_{k+1} = f^k(x_k, u_k), \qquad J = \phi(x_N) + \sum_{k=0}^{N-1} L^k(x_k, u_k)
 
 $J$ is the **performance index**. $L^k$ is the cost charged at every step, and $\phi$ is an extra cost on where you end up. This lesson and the next three work through the problem sheets from the author's optimal-control course (Lewis's *Optimal Control*, sections 2.1, 2.2 and 3.2).
 
-## The kid version
+## Think of it like this
 <!-- bite: 01abe48c-5a6c-481b-adf9-4de704f6c3df -->
 
 You're driving home with a fixed amount of fuel money, and every litre has a price. Spend too little early and you're late; spend too much and you're broke. The trick of optimal control is to attach a **price tag** to the car's position at every moment: how much it's worth to be a bit further along *here*. Once you know the prices, every step's decision is easy: spend until the extra fuel costs more than the progress is worth.

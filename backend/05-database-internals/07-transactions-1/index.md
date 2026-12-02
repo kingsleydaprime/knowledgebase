@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/` has looked at reads so far: indexes, plans, statistics. From today it writes. A fresh, small schema, `shop.sql`, holds what's left in the pots, the orders and the payments, and `store/tx.ts` places orders.
 
-## The kid version
+## Think of it like this
 <!-- bite: c86bdade-d823-48d0-addf-7d62f8b292e1 -->
 
 You're sending your little brother to the market with a list: rice, oil, pepper. The rule is "bring all three or bring nothing, because I can't cook with half of them". If the pepper seller has run out, he brings the rice and oil back to their sellers and gets the money back.

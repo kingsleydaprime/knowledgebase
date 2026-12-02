@@ -27,7 +27,7 @@ Games aren't like that. In draughts, chess or tic-tac-toe, you make a move, and 
 
 Search with an opponent is called **adversarial search** (an *adversary* is an opponent). It's the agents-and-environments idea from section 01, with a **multi-agent** environment where the other agent is working against you.
 
-## The kid version
+## Think of it like this
 <!-- bite: 2d63c339-5862-4a30-afdd-f6611cbdd238 -->
 
 Planning a road trip is like walking through a maze alone. Playing a game is like walking through a maze where, every time you choose a turning, your little brother gets to choose the next one, and he wants you to get lost. You can't just find a path; you have to find a path that works *whatever he picks*. So you think: "if I go left, the worst he can do is send me here, and from there I can still get out." That's adversarial search.

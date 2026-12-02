@@ -29,7 +29,7 @@ $$m\dot{v} = u - bv \qquad\text{or}\qquad m\dot{v} + bv = u$$
 
 The dot means "rate of change with time", so $\dot{v}$ is the acceleration. With $m = 1000$ kg and $b = 50$ N per m/s, this one line describes everything the car's speed can do. It is a **differential equation**: it links a quantity to its own rate of change.
 
-## The kid version
+## Think of it like this
 <!-- bite: 86cdc388-0e7b-4823-b8c4-56ae2bf9fd79 -->
 
 Think of a transfer function as a machine's ID card. You hand the machine something (a push), it hands you something back (a speed), and the card says exactly how one turns into the other: how much, how fast, and whether it wobbles on the way.

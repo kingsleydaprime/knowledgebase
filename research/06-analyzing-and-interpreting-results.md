@@ -32,7 +32,7 @@ So analysis has two jobs. First, decide whether each difference is **real or luc
 
 Your study ran for four weeks, following the method in `plan.md`. `data.csv` has a row for every app on every day, and `plan.md` says, dated, what you predicted: each app is right about rain more often than "tomorrow will be like today". Now you'll find out whether it was.
 
-## The kid version
+## Think of it like this
 <!-- bite: df205aa7-be27-4b0f-8ce8-0b402cf10232 -->
 
 You and your friend each flip a coin 10 times. You get 6 heads, your friend gets 4. Are you better at flipping heads? No: that's luck. Flip again and it might reverse.

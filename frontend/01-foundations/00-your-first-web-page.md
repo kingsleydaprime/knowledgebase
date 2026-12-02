@@ -23,7 +23,7 @@ You don't need to install anything else or know any programming. [[programming-f
 
 **How to study it:** build the page yourself, one step at a time, and reload the browser after each change to see what it did.
 
-## The kid version
+## Think of it like this
 <!-- bite: a42027d0-ced5-47c0-b274-14aaf4fdbca7 -->
 
 Think of a web page as a house. **HTML is the walls, doors and rooms:** what's there and where. **CSS is the paint, furniture and decoration:** how it looks. **JavaScript is the electricity:** press a switch and something happens. You build in that order: first the structure, then the look, then the behaviour.

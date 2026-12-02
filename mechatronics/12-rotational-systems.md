@@ -31,7 +31,7 @@ Remember the pattern from lesson 9? Inertia uses the second derivative, the damp
 
 The free-body diagram becomes a list of torques, the network has a node for each different angle, and the node rule still writes the equations. So this lesson is mostly practice — on the exact systems the exam keeps setting.
 
-## The kid version
+## Think of it like this
 <!-- bite: a2152426-8f55-482b-904b-7760c21454ef -->
 
 Twist the top of a bottle with a long, rubbery straw stuck in it. The bottle is heavy to get spinning (inertia). The straw twists before the bottom turns (a torsional spring). If the bottom of the straw sits in honey, the honey fights fast turning (a damper). Turning things are made of the same three behaviours as sliding things — just going round instead of along.

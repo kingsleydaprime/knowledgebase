@@ -6,7 +6,7 @@ id: 73b1dfd1-c1d0-4bfa-89b0-f89361b2b36d
 
 Contract storage is the place where an Ethereum program keeps its data, set out as a huge row of numbered boxes. The compiler decides which box each piece of data goes in by counting them in the order you wrote them. So moving one line of code around can make a live program read the wrong data, and this lesson shows how to avoid that.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 77d63fa8-586c-4f72-8f8e-4a468dd2a026 -->
 
 A contract's storage is **not** a set of named variables. It's a giant array of numbered boxes — 2²⁵⁶ of them, all initially zero. The compiler decides which box each variable lives in, **by counting declarations in order.**

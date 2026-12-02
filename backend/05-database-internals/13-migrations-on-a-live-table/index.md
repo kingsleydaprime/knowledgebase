@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/` has looked at every part of the database a backend touches. The last piece is changing its shape while it's in use. Today we go back to the 100,000 orders from `seed.sql`, and `store/migrate.ts` gets two tools: `safely`, which runs a schema change with a lock timeout, and `backfill`, which fills a new column in batches.
 
-## The kid version
+## Think of it like this
 <!-- bite: 70d031fc-7eef-4512-a9cc-f124cc377bbc -->
 
 The family is eating at one long table, and you want to add a leaf to make it longer. You can't do it while plates are on it, so you wait until everyone puts their spoons down. While you stand there waiting, holding the table leaf, nobody is allowed to start eating again, because you're about to lift the table. If your uncle is taking a very slow second helping, the whole family sits hungry behind you.

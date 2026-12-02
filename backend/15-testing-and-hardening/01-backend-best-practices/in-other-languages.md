@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Implement or configure a token bucket in your language, with a testable clock.
 3. Write redacted, request-scoped JSON logs with your language's standard tools.
 
-## The kid version
+## Think of it like this
 
 Every school needs a register, a lost-property box and a rule about how many people can be in the tuck shop at once. Some schools are given the cupboard and forms by the education board (**built into the framework**); others buy them from a shop (**a library**); a few make their own (**written by hand**). The rules are the same in all of them.
 

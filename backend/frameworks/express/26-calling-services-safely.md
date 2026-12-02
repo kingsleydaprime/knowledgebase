@@ -33,7 +33,7 @@ Nothing was broken. One database was slow for a minute. But the way notification
 
 And separately, there's the hole lesson 25 left open: anything on the internal network can call `GetContact` and read any customer's email and phone number.
 
-## The kid version
+## Think of it like this
 <!-- bite: a9cdba02-81f0-4881-ae7f-7cb734ed35c4 -->
 
 Mama sends her boy to the market for tomatoes. She says: "Be back in 30 minutes, whatever happens."

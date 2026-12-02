@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Generate an **SBOM** for a real project and scan its dependencies for known vulnerabilities.
 4. Answer "are we affected by this CVE?" in seconds, and name the governance controls that bound the risk.
 
-**Study route.** Kid version and §1–3, then the worked example: SBOM and dependency scan on one of your projects.
+**Study route.** *Think of it like this* and §1–3, then the worked example: SBOM and dependency scan on one of your projects.
 
 ## What supply-chain risk is
 <!-- bite: 0f5c21bc-87ce-4b1b-a4cf-88b3495c1ee1 -->
@@ -31,7 +31,7 @@ Your organisation's security is no longer just *yours*. A modern app is mostly o
 
 This is **supply-chain risk**, and it's become one of the hardest problems in security precisely because it's about controlling risk you *don't* directly control. This lesson covers why it took over, its two flavours (poisoned code and breached vendors), and — because you can't technically secure what you don't own — the governance controls that bound it. The most important of those is simply *knowing what you depend on*, which is what you'll build hands-on: a software bill of materials, scanned for known holes.
 
-## The kid version
+## Think of it like this
 <!-- bite: 76ac7837-d46c-4b55-a85b-c076f0256c06 -->
 
 Imagine you run a restaurant with a spotless kitchen. You wash your hands, you store everything correctly — your part is perfect. But you buy your meat from one supplier, your vegetables from another, and your sauces pre-made from a third. If the meat supplier's warehouse has a problem, your customers get sick — and it's *your* restaurant's name in the news, even though your kitchen was clean. You trusted suppliers you couldn't see inside.

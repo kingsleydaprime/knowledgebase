@@ -13,7 +13,7 @@ A coordination service is a small, very reliable system other programs ask to se
 
 Instead of every team building its own voting system, they use one that already gets it right. This lesson shows what these services offer and how to use them safely.
 
-## The kid version first
+## Think of it like this
 <!-- bite: fc9346d9-695e-4c1f-8b0a-4019f523c8d6 -->
 
 Running a fair vote is hard to get right ([[architecture/04-distributed-systems/08-raft-in-depth|Raft]] proves it). So instead of *every* group of kids inventing their own voting rules, the school provides **one trusted hall monitor** who already knows how to run fair votes and remember decisions. Any group can just walk up and ask:
@@ -29,7 +29,7 @@ That hall monitor is **ZooKeeper** or **etcd**. The clever part is *how* it know
 Both are small, consensus-backed ([[architecture/04-distributed-systems/07-consensus-and-paxos|ZAB / Raft]]) key-value stores whose *whole job* is coordination, not bulk data. [[devops/10-orchestration/01-kubernetes|Kubernetes]] stores **all** its cluster state in etcd; Kafka, HBase, and many others use ZooKeeper. The primitives that make them useful:
 
 - **The data model** — a tiny filesystem-like tree of **znodes** (ZooKeeper) or a flat key-space (etcd). You store small values (config, who's-the-leader, membership lists) — kilobytes, not gigabytes.
-- **Ephemeral nodes** — a znode **tied to the client's session** that **automatically disappears when that client disconnects** (its heartbeats stop). *Kid version: the moment Sam leaves, his name-tag vanishes on its own.* This is the magic ingredient — it turns "is this client alive?" into "does its ephemeral node still exist?", giving you [[architecture/04-distributed-systems/14-failure-detection-and-membership|failure detection]], locks, and leader election almost for free.
+- **Ephemeral nodes** — a znode **tied to the client's session** that **automatically disappears when that client disconnects** (its heartbeats stop). *Everyday picture: the moment Sam leaves, his name-tag vanishes on its own.* This is the magic ingredient — it turns "is this client alive?" into "does its ephemeral node still exist?", giving you [[architecture/04-distributed-systems/14-failure-detection-and-membership|failure detection]], locks, and leader election almost for free.
 - **Sequential nodes** — the service appends a monotonically increasing number to a node's name, so clients get a fair, ordered queue (used for locks and elections).
 - **Watches** — a client registers to be **notified** when a znode changes/disappears, instead of polling. Event-driven coordination.
 
@@ -67,7 +67,7 @@ The obvious use: *"only one worker should process this job."* Ask the service fo
 
 The lock service did its job, so the fix has to come from somewhere else.
 
-The lock service did nothing wrong — [[architecture/04-distributed-systems/01-what-makes-distributed-systems-hard|a paused process can't know time passed]]. The fix is **fencing tokens**: every time the lock is granted, the service also returns a **monotonically increasing number** (a fence). Worker A got token `33`; Worker B got token `34`. The **storage system itself checks the token** and **rejects any write with a token lower than the highest it has seen.** So when zombie A wakes and writes with token `33`, storage says "I've already accepted `34` — rejected." *Kid version: each turn comes with a numbered ticket, and the ball-keeper refuses any ticket older than the newest one it's seen.*
+The lock service did nothing wrong — [[architecture/04-distributed-systems/01-what-makes-distributed-systems-hard|a paused process can't know time passed]]. The fix is **fencing tokens**: every time the lock is granted, the service also returns a **monotonically increasing number** (a fence). Worker A got token `33`; Worker B got token `34`. The **storage system itself checks the token** and **rejects any write with a token lower than the highest it has seen.** So when zombie A wakes and writes with token `33`, storage says "I've already accepted `34` — rejected." *Everyday picture: each turn comes with a numbered ticket, and the ball-keeper refuses any ticket older than the newest one it's seen.*
 
 The deep lesson: **a lock alone can't provide mutual exclusion in an asynchronous system** — you need the *protected resource* to participate via fencing. Any "distributed lock" tutorial that omits fencing is teaching a data-corruption bug.
 

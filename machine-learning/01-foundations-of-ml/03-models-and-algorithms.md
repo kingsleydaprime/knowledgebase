@@ -4,7 +4,7 @@ id: 33e6ae76-785e-4eaf-bb21-0ef95d1ae756
 
 # Models and Algorithms
 
-An algorithm is the method that does the learning; a model is what the learning produces.
+Next to "model", another word you'll hear everywhere is "algorithm". But what is an algorithm, and how is it different from a model?
 
 ## Before you start
 <!-- bite: 51195b9e-a9c1-4225-ae69-012bea001bf9 -->
@@ -25,7 +25,7 @@ In the last lesson we got a model, $71 - 15 \times \text{rained}$, but we skippe
 
 Machine learning books and courses use "model" and "algorithm" all the time, and often for the same thing: "the KNN algorithm", "a KNN model". It can make you go like ehn? which one is it? This lesson separates them, using Mama Put's six days the whole way through.
 
-## The kid version
+## Think of it like this
 <!-- bite: d7f6340f-c97a-449a-a8f7-0399b53984c0 -->
 
 A recipe and a cake. The recipe is a list of steps: mix, pour, bake for 30 minutes. The cake is what you get at the end. Same recipe with different ingredients gives a different cake. Different recipes with the same ingredients give different cakes too.
@@ -67,7 +67,7 @@ Notice that once the model exists, the algorithm steps aside. Every morning Mama
 ## Same days, three algorithms
 <!-- bite: 24ec63b9-49e7-468f-afc8-74f4483cb1fc -->
 
-Now let's feed the same six days to two other algorithms, and see what each one makes.
+But is least squares the only recipe? No. Go back to the cake: same ingredients, different recipe, different cake. So let's feed the same six days to two other algorithms and see what each one makes.
 
 1. **"Take the average of every day."** The algorithm is one step: $(70 + 74 + 57 + 72 + 55 + 68) \div 6 = 396 \div 6 = 66$. The model it makes is "always say 66". It ignores rain completely.
 2. **Least squares**, as above. The model is $71 - 15 \times \text{rained}$.
@@ -80,33 +80,31 @@ Here are the three side by side, each answering for a rainy day.
 
 ![The same six days go into three learning algorithms. Taking the average makes the model always say 66, which predicts 66 plates for a rainy day. Least squares makes the model plates = 71 minus 15 times rained, which predicts 56. K-nearest neighbours with K = 2 makes a model that is just the six stored days, and averages the two most similar, predicting 56.](../images/ml-three-algorithms.svg)
 
-Same ingredients, three cakes. And the third one is the case the kid version warned about: KNN's model isn't a few numbers at all. It's the stored days themselves, plus the choice $K = 2$. That's why KNN is called a **lazy learner**: it puts off the work until you ask a question. You'll meet it properly in [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]].
+Same ingredients, three cakes. And the third one is the case the everyday picture warned about: KNN's model isn't a few numbers at all. It's the stored days themselves, plus the choice $K = 2$. That's why KNN is called a **lazy learner**: it puts off the work until you ask a question. You'll meet it properly in [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]].
 
 ## Why one name means both
 <!-- bite: cc058ce9-baf9-457a-b750-5d91d9ef1092 -->
 
-So why do people say "the KNN algorithm" one minute and "a KNN model" the next? Because in machine learning, **each model type comes with its own learning algorithm**, and the pair share one name. "Linear regression" names the straight-line model *and*, loosely, the way it's fitted. "Decision tree" names the tree *and* the method that grows it.
+So if the algorithm and the model are different things, why do people say "the KNN algorithm" one minute and "a KNN model" the next? Because in machine learning, **each model type comes with its own learning algorithm**, and the pair share one name. "Linear regression" names the straight-line model *and*, loosely, the way it's fitted. "Decision tree" names the tree *and* the method that grows it.
 
 ## The names side by side
 <!-- bite: aca1244e-a1fe-44fa-ad4e-0b56a30b7142 -->
 
-Here they are side by side, for looking up later:
+Here are the ones you've met so far, side by side:
 
 | Name you'll hear | The algorithm: how it learns | The model: what it learns |
 |---|---|---|
-| Linear regression | least squares (or gradient descent) | a starting number, and one number per input |
-| Decision tree | ID3 or CART: pick the best question, split, repeat | a tree of yes/no questions with an answer at each end |
+| Linear regression | least squares, or gradient descent | a starting number, and one number per input |
+| Decision tree | pick the best yes/no question, split the days, repeat | a tree of yes/no questions with an answer at each end |
 | K-nearest neighbours | store the examples | the stored examples, plus $K$ |
-| Naive Bayes | count how often each value goes with each answer | a table of probabilities |
-| K-means clustering | place $K$ centres, move each to the middle of its group, repeat | $K$ centre points |
-| Neural network | gradient descent with backpropagation | many layers of weights |
+| Neural network | gradient descent | many layers of numbers |
 
-Look at the first and last rows: **gradient descent** shows up in both. One learning algorithm can train many model types. That's the other reason the two words don't line up one-to-one.
+**Gradient descent** is a recipe you'll meet properly later. In plain words: guess the numbers, see how wrong the answers are, nudge the numbers a little to be less wrong, and repeat. Look at the first and last rows: it shows up in both. One learning algorithm can train many model types. That's the other reason the two words don't line up one-to-one.
 
 ## How to tell which one is meant
 <!-- bite: f6c3bee5-e946-4503-9c96-3d98ccaa5a67 -->
 
-When you read a sentence, ask what it's talking about:
+So when you read "algorithm" or "model" in a book, how do you know which one is really meant? Ask what the sentence is talking about:
 
 1. **About the learning:** the steps, how long training takes, how many rounds, how it handles big data. That's the **algorithm**. "The tree algorithm picks the question with the highest information gain."
 2. **About the thing that answers:** its numbers, its predictions, its accuracy on new days, saving it to a file, putting it in an app. That's the **model**. "The model predicts 56 plates." "We saved the model and served it."
@@ -116,7 +114,7 @@ When you read a sentence, ask what it's talking about:
 
 You'll see the same split in code. In [[machine-learning/01-foundations-of-ml/10-scikit-learn-1/index|scikit-learn 1]], `LinearRegression()` makes an empty model of the straight-line type, `.fit(X, y)` runs the learning algorithm on your data, and afterwards the object *is* the trained model, holding 71 and $-15$. When you save it to a file, you save the model, not the algorithm.
 
-One more split hides here. Mama Put's 71 and $-15$ were **learned**: they're parameters. KNN's $K = 2$ was **chosen** by you: it's a hyperparameter. The algorithm finds the parameters; you set the hyperparameters, and later lessons show how to choose them well.
+There's one more word you'll hear thrown around: **hyperparameter**. But what is that? Look at KNN's $K = 2$. Nobody learned that 2. You chose it before training. Mama Put's 71 and $-15$ were **learned**: they're parameters. KNN's $K = 2$ was **chosen**: it's a hyperparameter. The algorithm finds the parameters; you set the hyperparameters, and later lessons show how to choose them well.
 
 A one-sentence version for an exam: a learning algorithm is the procedure that takes training data and produces a model; the model is the resulting function, with its learned parameters, that makes predictions on new data.
 
@@ -165,16 +163,16 @@ Try each one before you open the answer.
    </details>
 
 4. <!-- q: mcq id="8107f490" -->
-   In K-nearest neighbours with $K = 5$, which of these is a hyperparameter? Choose all that apply.
+   A shop uses K-nearest neighbours with $K = 5$ to predict how many loaves of bread it will sell. It has stored 300 past days. Which of these is a hyperparameter?
 
    - [x] $K = 5$
-   - [ ] The stored examples
-   - [ ] The predicted answer for a new input
-   - [x] How distance between two examples is measured
+   - [ ] The 300 stored days
+   - [ ] The predicted number of loaves for tomorrow
+   - [ ] The number of loaves sold on one of the stored days
 
    <details><summary>Answer</summary>
 
-   $K$ and the distance measure. You choose both before training; nothing learns them. The stored examples are what the model holds, and the prediction is its output.
+   $K = 5$. You chose it before training; nothing learned it. The stored days are what the model holds, the prediction is its output, and one day's sales is just part of the data.
 
    </details>
 
@@ -195,7 +193,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Each model type comes with its own learning algorithm, and the pair share a name. "The decision tree algorithm" is the method that grows the tree (such as ID3 or CART: choose the best question, split the examples, repeat). "A decision tree model" is the finished tree of questions with an answer at each end, which is used to predict.
+   Each model type comes with its own learning algorithm, and the pair share a name. "The decision tree algorithm" is the method that grows the tree: choose the best yes/no question, split the examples, repeat. "A decision tree model" is the finished tree of questions with an answer at each end, which is used to predict.
 
    </details>
 

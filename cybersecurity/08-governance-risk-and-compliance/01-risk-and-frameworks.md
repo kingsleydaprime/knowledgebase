@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Build a **risk register** for a real app, score and rank the risks, and justify each treatment.
 4. Name the main frameworks (NIST CSF, ISO 27001, CIS) and compliance regimes, and place compliance as a floor, not a ceiling.
 
-**Study route.** Kid version and §1–4, then the worked example: building and ranking a risk register for Mama Put.
+**Study route.** *Think of it like this* and §1–4, then the worked example: building and ranking a risk register for Mama Put.
 
 ## What risk and frameworks are
 <!-- bite: fbe7a72d-bffe-453b-ad27-229629430fc7 -->
@@ -31,7 +31,7 @@ Everything technical in this course — a firewall, a hashed password, a detecti
 
 This lesson is the management layer: how to measure a risk (likelihood × impact), the four-step process for handling one, and the **frameworks** — ready-made, vetted checklists like NIST CSF and ISO 27001 — so you don't invent "what good security looks like" from scratch. Then **compliance**: the obligations the law and your customers impose on top. By the end you'll have built a real risk register for Mama Put and used it to decide what to fix first.
 
-## The kid version
+## Think of it like this
 <!-- bite: e2132de3-91c6-4749-94dc-a6a2f44ea3b2 -->
 
 Imagine you've got ₦5,000 and a house with a few weak spots: the front-door lock is a bit loose, a back window doesn't latch, and the roof might leak in a bad storm. You can't fix everything. So you think: how *likely* is each problem, and how *bad* if it happens? The back window is easy for a thief *and* a break-in would be a disaster — fix that first. The roof leak is unlikely and only a nuisance — leave it, or just keep a bucket handy.

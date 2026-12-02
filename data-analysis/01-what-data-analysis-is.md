@@ -6,7 +6,7 @@ id: bcfde595-6223-46ab-996d-b61a5b71cc35
 
 Data analysis is the work of answering questions with data so that someone can make a better decision. When a shop owner checks which items sold best last month before ordering new stock, that is data analysis. Every company with an app, from a bank to a food delivery service, has people doing this job.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 4e731dd5-a726-454c-b631-a4c1b5b7e322 -->
 
 A company collects mountains of data — every order, click, signup, support ticket. On its own it's just numbers. **Data analysis is the work of answering questions with that data so someone can make a better decision:** *"Why did sales drop last month?" "Which customers are about to churn?" "Is the new feature working?"*

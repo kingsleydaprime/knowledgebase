@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/report.ts` ran the daily report at two levels. Today's table is the cooks on shift, and `store/shift.ts` has `goHome`, which checks the rule and changes one row, and `withRetry`, which runs a transaction again when Serializable refuses it.
 
-## The kid version
+## Think of it like this
 <!-- bite: 78032411-5911-4c77-8307-48eefac559db -->
 
 Two older sisters are minding the baby. The rule is "one of us stays in the room". Each peeks in, sees the other sister there, and slips out to play. Each was right when she looked. Both are gone now.

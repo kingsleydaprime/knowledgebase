@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Lessons 46 to 55 *analysed* nonlinear systems. Now we design for them, starting with the two tools engineers reach for most. The first predicts when a loop with a hard nonlinearity, like saturation or a relay, will oscillate on its own. The second is by far the most common way real nonlinear plants are controlled.
 
-## The kid version
+## Think of it like this
 <!-- bite: 5d77277b-fe7b-43ce-92d3-15a84ffbb541 -->
 
 A shop's thermostat clicks the heater fully on or fully off, nothing in between. The room temperature ends up swinging gently up and down around the setpoint for ever. A describing function predicts how big that swing is and how fast it goes, by pretending the on-off switch is an amplifier whose gain depends on how big the swing is.

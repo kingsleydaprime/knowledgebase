@@ -19,7 +19,7 @@ After this lesson you will be able to:
 2. Spot which principle a design mistake breaks.
 3. Use the principles as questions to review any design, including your own.
 
-**Study route.** Kid version and §1–5, then the worked example: a review of five Mama Put design decisions.
+**Study route.** *Think of it like this* and §1–5, then the worked example: a review of five Mama Put design decisions.
 
 ## What security principles are
 <!-- bite: 77950d13-8628-423a-a58b-c4b8d359eafd -->
@@ -28,7 +28,7 @@ The rest of this course is mostly *techniques*: how to hash a password, block an
 
 Learn the principles and you can reason your way to a good answer for a situation no checklist covers. That's the difference between someone who memorised a list of rules and someone who understands security. You'll meet every one of these again, in every section of the course.
 
-## The kid version
+## Think of it like this
 <!-- bite: febb8f6e-b8b3-42a6-b502-1df358364ac3 -->
 
 Think about how a sensible family protects their home. They don't rely on one lock: there's a gate, a door lock and a dog (more than one layer). The babysitter gets a key to the front door, not to the safe (only the keys you need). If the electric gate breaks, it stays shut instead of swinging open (break safely). They don't leave spare keys under every flowerpot (fewer ways in). And they don't count on burglars "not knowing" where the safe is.

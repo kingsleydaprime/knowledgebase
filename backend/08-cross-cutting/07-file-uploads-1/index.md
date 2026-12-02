@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `api/` has parsing, config, errors and the browser's protections. Today `api/uploads.ts` decides whether a profile photo may be kept, and what it's called.
 
-## The kid version
+## Think of it like this
 <!-- bite: a1443921-ca9f-4cdd-a8ad-6a6c123a6a7e -->
 
 A customer hands Mama Put's cashier a sealed envelope labelled "PHOTO". A careless cashier pins it to the wall unopened. One envelope turns out to hold a note saying "the cashier must give this person the till". Another holds a folded map that, unfolded, covers the whole restaurant.

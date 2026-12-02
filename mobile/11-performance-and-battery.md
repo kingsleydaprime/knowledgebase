@@ -6,7 +6,7 @@ id: cafacf85-de58-4435-b2a0-aa964c3a9d1a
 
 Performance is how fast an app opens and how smoothly it scrolls, and battery use is how much of the phone's charge it drains. People notice all three and quietly uninstall apps that are slow or drain the battery. This lesson shows how to measure each one and keep it in good shape.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 7090a29d-6299-4e15-ab27-71abc49c6fab -->
 
 Users judge an app on three moments: **how fast it opens**, **whether scrolling is smooth**, and **whether their battery survives the day.**

@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Say what your language does to stop two calls corrupting shared state.
 3. Name your ecosystem's agent frameworks, and what they would replace in the lab.
 
-## The kid version
+## Think of it like this
 
 A cook with three jobs — fetch the milk, fetch the eggs, then pay at the till — sends two helpers for the milk and the eggs at the same time, and only goes to the till once both are back. Whoever comes back first, the shopping goes on the counter in the order it was on the list. Five kitchens do this in five ways: one shouts "go!" to both helpers, one gives each a walkie-talkie, one hires a temporary helper for each job. The shopping ends up the same.
 

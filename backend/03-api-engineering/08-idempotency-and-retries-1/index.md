@@ -33,7 +33,7 @@ After this lesson you will be able to:
 
 `api/` limits each client, and Rate Limiting 2's 429 tells them to come back later. Now Mama Put's orders service calls the kitchen service for every order, and the kitchen service sometimes falls over. Today we add `api/breaker.ts`, so the orders service stops waiting on a kitchen that isn't answering.
 
-## The kid version
+## Think of it like this
 <!-- bite: d0e2de85-ca75-434b-9303-91abc5fdb427 -->
 
 You send your little brother to buy suya and he doesn't come back for an hour. Did he buy it and get lost on the way home, or never reach the shop? If you send your sister to buy suya too, you might end up with two lots.

@@ -27,7 +27,7 @@ It's called **greedy** because it grabs whatever looks best *right now*, without
 
 $$f(n) = h(n)$$
 
-## The kid version
+## Think of it like this
 <!-- bite: 1f61c8cb-8ea2-45e7-855e-f90e3265a78c -->
 
 You're walking home across a field and you can see your house. Greedy search is walking straight toward the house at every step, always choosing the step that brings you closest. Usually it works brilliantly. But if there's a river between you and the house, you'll walk right up to the riverbank, because that's "closest", and only then discover you have to go a long way round.

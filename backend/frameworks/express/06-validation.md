@@ -33,7 +33,7 @@ Predict what's on the menu afterwards, then run `curl http://localhost:3000/menu
 
 There's a dish with no name, a price of `"free"`, and depending on how the repository copies fields, maybe a strange `id` too. Our code believed every word. Now imagine that dish reaching a database, a receipt, a Paystack payment for "free" naira. Wiring made the inside of the app clean. Validation guards the door.
 
-## The kid version
+## Think of it like this
 <!-- bite: 237a906a-ee5a-48b4-8d99-1185a40555f3 -->
 
 Mama Put has a rule at the counter: before an order goes to the kitchen, the helper reads it back. "One plate of jollof, two meat, no pepper. Is that right?" If the customer says "one plate of... something nice", the helper doesn't send that to the kitchen. She says "please, which food?" and waits for a proper order.

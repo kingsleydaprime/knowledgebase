@@ -48,7 +48,7 @@ In production it must be at least 32 truly random bytes: `openssl rand -base64 3
 
 There are no customers, only requests. The kitchen shares one staff key between everyone. And anyone can order anything, and read any order by guessing its number. A phone app can't show "my orders", because the API has no idea whose they are.
 
-## The kid version
+## Think of it like this
 <!-- bite: 1717e63e-18de-4cfd-af9b-e1d1e2a66dcc -->
 
 At a party, you show your ticket at the gate once. The bouncer checks it properly, against the guest list, and puts a wristband on you. From then on, every bar just glances at the wristband. Nobody phones the gate.

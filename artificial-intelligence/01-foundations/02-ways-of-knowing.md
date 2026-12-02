@@ -25,7 +25,7 @@ Ask a friend three questions. "What's your mother's maiden name?" She just remem
 
 Those are the three ways of knowing from your SSG 503 notes: **recall**, **calculation** and **reasoning**. They come up in almost every SSG 503 exam, because they explain what AI is actually trying to copy.
 
-## The kid version
+## Think of it like this
 <!-- bite: 43752673-8e00-47f0-bc4f-eafc9861e978 -->
 
 Imagine three helpers in a kitchen. The first has a huge recipe book and can find any recipe you name. The second can follow any recipe perfectly, measuring and timing exactly. The third, when you say "we have yam, eggs and pepper, and no recipe", can invent a dish. The first two are very useful, but a machine can do their jobs. The third is the one that's intelligent.

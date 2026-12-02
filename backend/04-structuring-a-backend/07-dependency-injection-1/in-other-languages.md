@@ -20,7 +20,7 @@ After this lesson you will be able to:
 2. Say which languages have a standard DI container, and which deliberately don't.
 3. Say what each language does about the scope bug — nothing, a runtime detector, a startup check, or a compile error.
 
-## The kid version
+## Think of it like this
 <!-- bite: 1c6dd590-9793-45c1-8fbd-1e19e5eef8ea -->
 
 Every kitchen hands the chef an oven instead of making them build one. But kitchens differ. In some, a manager hands out all the equipment at the start of the shift (a **DI container**). In others, the head chef sets every station up by hand (a **composition root in `main`**). And some kitchens have a rule written on the wall that stops two cooks grabbing the same pan at once (a **compiler that refuses unsafe sharing**).

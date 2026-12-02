@@ -30,7 +30,7 @@ Lesson 8 ended with a picture of Mama Put six months from now: thousands of orde
 
 Remember the rule from [[backend/frameworks/express/02-routing|lesson 2]]: a path parameter says *which thing*, a query parameter says *how you want it*. All four wishes are "how", so all four are query parameters on the same two routes, `GET /menu` and `GET /orders`.
 
-## The kid version
+## Think of it like this
 <!-- bite: 8c7db051-9086-42fb-a836-ca1df4964089 -->
 
 Mama's notebook now has hundreds of pages of orders. When the kitchen asks "what's next?", she doesn't read them the whole book.

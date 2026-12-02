@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Avoid the in-memory SQLite trap in a connection pool.
 3. Name the outbox library or change-data-capture tool people use in your language instead of a hand-written relay.
 
-## The kid version
+## Think of it like this
 
 Five shops each write a sale in a book and ring a bell for the warehouse, and the rule is "both or neither". In one shop, the page is torn out automatically if the shopkeeper walks away mid-sale. In another, it's torn out only if the shopkeeper remembers to tear it. The outbox makes the bell part of the page, so the two can't disagree. What's left is making sure a half-written page never stays.
 

@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 **Study route.** §1–2 are the core idea; §3–6 are the four patterns. Run the worked example, and make the prediction before you run it.
 
-## The kid version
+## Think of it like this
 <!-- bite: 8c7b976c-5862-4cfc-93ea-facf0e2a7086 -->
 
 Lego beats a toy that's moulded in one piece. With a moulded fire engine, if you want one with a longer ladder you need a whole new toy. With Lego, you take the fire engine and **clip on** a longer ladder, then clip on a siren. **Building by clipping pieces together is composition; making a new moulded toy for every variation is inheritance.** The four patterns in this lesson are four ways of clipping things together.

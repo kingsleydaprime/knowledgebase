@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 **Study route.** Read §1–4, then stop and attempt the worked example's classification yourself before reading the answers under it.
 
-## The kid version
+## Think of it like this
 <!-- bite: 199e49ee-df05-4870-b9ac-f13f107f586d -->
 
 Making a birthday cake has steps. Find out what cake they want. Plan it — what goes in, what order. Bake it. Taste it. Bring it to the party. Then, if they want another next year, remember what went wrong. **Skip "find out what they want" and you bake a perfect chocolate cake for someone who's allergic to chocolate.** Every step you skip shows up later as a problem that *looks* like it belongs to a different step.

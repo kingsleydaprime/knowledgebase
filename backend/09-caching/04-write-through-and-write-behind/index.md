@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `cache/` reads through Redis with cache-aside, guarded against stampedes. Today it gets `writes.ts`, with two pieces of Mama Put: dish prices, which change now and then and must be right, and dish page views, which change constantly and don't have to be exact.
 
-## The kid version
+## Think of it like this
 <!-- bite: b3717f7c-03a6-43c2-8c29-136871bf1950 -->
 
 Mama Put changes the price of jollof. The boy at the counter has the old price on a slip.

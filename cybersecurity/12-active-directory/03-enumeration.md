@@ -21,14 +21,14 @@ After this lesson you will be able to:
 2. Explain what BloodHound does and why it turned "path to Domain Admin" into a menu item.
 3. Name the right tool for each starting position: Windows foothold, Linux with credentials, or nothing but network access.
 
-**Study route.** Read the kid version and what-you're-looking-for, then study BloodHound and the tools. The practice task runs a real collection against your lab.
+**Study route.** Read *Think of it like this* and what-you're-looking-for, then study BloodHound and the tools. The practice task runs a real collection against your lab.
 
 ## What enumeration is
 <!-- bite: dc9b0467-8815-4357-9dfa-10ef4aea780f -->
 
 Enumeration is the information-gathering stage that comes right after your first foothold: with one low-privilege account you collect every user, group, computer, session, permission and trust in the domain, then read the chain of "this person controls that group, which controls that account, which is admin on that server." That chain is an attack path, and in AD the map almost always contains one that reaches Domain Admin. The skill is reading the map — and one tool, BloodHound, now reads it for you.
 
-## The kid version
+## Think of it like this
 <!-- bite: a5f54e5a-30e3-48b0-a4fc-43cccfe6b440 -->
 
 You've landed on one machine as one low-privilege user. Before attacking anything, you need a map: who the users are, which are admins, which computers exist, who can log into what, and — crucially — **the chain of "this person can control that group which controls that account which is admin on that server."**

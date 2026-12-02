@@ -6,7 +6,7 @@ id: 15822f34-b707-4c62-b2e0-80f5093ddc56
 
 Data engineering is the work of moving a company's data from the places it is created into one place where it can be studied, and tidying it on the way. A business has data spread across its app, its payments and its spreadsheets, and someone has to bring it together before anybody can ask "how much did we sell last month?"
 
-## The kid version first
+## Think of it like this
 <!-- bite: fa5f2bb7-63ee-404c-b1d6-01fa0ef66e2d -->
 
 A company's data starts scattered — in the app's database, in payment records, in logs, in spreadsheets, in third-party tools. **None of it is in a shape you can ask questions of.** *"How much did we make per region last quarter, split by new vs returning customers?"* touches five systems, and none of them can answer it alone.

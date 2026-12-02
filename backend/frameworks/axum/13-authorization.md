@@ -32,7 +32,7 @@ Three holes:
 2. **The kitchen shares one key.** The cook who started yesterday has the same power as Mama, and when one person leaves, the key has to change for everyone.
 3. **There's no "my orders".** `GET /v2/orders` is the kitchen's list or nothing.
 
-## The kid version
+## Think of it like this
 <!-- bite: f5e42671-22ce-42ce-aae8-97d71b60b764 -->
 
 Mama's stall has three kinds of people. Customers order and collect their own food. Staff cook, and can change the menu board. Mama, the owner, can also decide who's staff.

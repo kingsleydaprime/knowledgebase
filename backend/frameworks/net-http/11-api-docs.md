@@ -29,7 +29,7 @@ The phone team is building the new app on v2. Today, the only way to learn what 
 
 And whatever we give them must stay **true**. A document that says `price` is required, when the code was changed last week to make it optional, is worse than no document: it's a confident lie.
 
-## The kid version
+## Think of it like this
 <!-- bite: 00b802e4-783d-41d0-89aa-88a91a988a41 -->
 
 Mama's new menu board lists every dish, its price, and what comes with it. The new helper reads the board and knows exactly what to serve. Customers read it and know exactly what to order.

@@ -25,7 +25,7 @@ The root locus lesson gave six rules. The course notes use nine steps; the extra
 
 The nine steps, for reference: (1) poles, (2) zeros, (3) number of asymptotes $|n - m|$, (4) their angles, (5) their centroid, (6) real-axis segments, (7) departure and arrival angles, (8) breakaway and break-in points, (9) imaginary-axis crossings.
 
-## The kid version
+## Think of it like this
 <!-- bite: 710f39e4-a517-47d4-9848-6f3d156b8aee -->
 
 Imagine standing at a spot in a field with several flagpoles (poles) and markers (zeros). Point your arm at each one and note its compass direction. The spot is "on the locus" only if the directions to the markers minus the directions to the flagpoles add up to exactly 180°. And how far you are from each one says how much gain it takes to put a pole on that spot.

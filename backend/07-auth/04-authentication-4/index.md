@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 People log in with passwords and get sessions or tokens. Today we add `api/apikeys.ts`, so partner programs can call the API too.
 
-## The kid version
+## Think of it like this
 <!-- bite: a3542c54-e881-4b92-b32f-3289f9125714 -->
 
 Buka Express sends a delivery van to Mama Put's back door every morning. The van doesn't have a member's wristband; it has a key to the back door, cut just for Buka Express.

@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 Inputs are checked. Today `pay.sql` adds orders and a `payments` table keyed by idempotency key, and `pay.ts` has a stand-in card provider that takes 200 ms a charge and a payment endpoint with two switches: `idempotent` and `stopOnDisconnect`.
 
-## The kid version
+## Think of it like this
 <!-- bite: b0192847-fe57-4a0a-bee5-9090c8d623fb -->
 
 A customer hands the cashier ₦30, and while the cashier counts, she gets nervous and hands over another ₦30. Without a rule, the cashier takes both. With the rule, every order has a ticket number; the cashier writes "ticket 2: being paid" before taking any money, and when the same ticket comes again, says "already being paid, one moment" and hands back the receipt from the first payment.

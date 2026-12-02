@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Remember the cruise control from lesson 01? Closing the loop made the car shrug off a hill and a wrong drag figure. That makes feedback sound like magic. This lesson is the honest other half: what feedback costs, what to add when feedback alone is too slow, and how engineers write down what "good control" means, so you can tell a good loop from a bad one with numbers.
 
-## The kid version
+## Think of it like this
 <!-- bite: c2da3898-c964-4f4e-a7f6-fef1d8404d18 -->
 
 You're steering a bicycle while looking only at the road right under your front wheel. You'll stay up, but you'll wobble, and you'll only react to a bend once you're already in it. If you also look ahead and start turning before the bend, most of the steering is done in advance and your eyes on the wheel only fix the small misses.

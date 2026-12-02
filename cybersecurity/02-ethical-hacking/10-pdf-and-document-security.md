@@ -21,14 +21,14 @@ After this lesson you will be able to:
 3. Use a mask attack when you remember part of your own password.
 4. Say why the same pattern works on ZIP, Office and disk-encryption files.
 
-**Study route.** Kid version and §1–5, then the worked example — **lock a PDF, then crack it** — then the practice task. Everything here is a file you created.
+**Study route.** *Think of it like this* and §1–5, then the worked example — **lock a PDF, then crack it** — then the practice task. Everything here is a file you created.
 
 ## What document cracking is
 <!-- bite: d439b443-67f9-41cf-bd7d-51b0202a0c1f -->
 
 You take a password-protected document you own, pull the password check out of it as a hash, and throw guesses at that hash until one matches — entirely offline, with the file sitting still. It's the same pattern behind cracking a Wi-Fi handshake or a leaked database, in its simplest, most hands-on form.
 
-## The kid version
+## Think of it like this
 <!-- bite: 37c9c19a-dbb8-4217-83f4-3bbe93e23c25 -->
 
 Imagine a padlock whose key is a word. You can't see the word, but you *can* take the padlock to a bench and try words on it as fast as your hands move — "password", "letmein", "january2020" — one after another, thousands a second, until one clicks. You never had to be near the door the lock came from; you just needed the lock on your bench.

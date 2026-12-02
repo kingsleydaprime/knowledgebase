@@ -33,7 +33,7 @@ After this lesson you will be able to:
 
 `jobs/queue.ts` claims a job by setting it to `running`. Nothing ever sets it back. Today we add `jobs-2.sql`, which gives the table what it needs to recover, and `worker.ts`, a `Worker` class that replaces lesson 01's `work` loop.
 
-## The kid version
+## Think of it like this
 <!-- bite: 82bb6d05-bd65-45bd-9d5c-6f38bf77214e -->
 
 Mama Put's cousins sometimes wander off halfway through sending a text. A line in the notebook with a cousin's name next to it then stays untouched all afternoon.

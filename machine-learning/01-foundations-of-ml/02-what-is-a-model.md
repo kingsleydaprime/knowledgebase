@@ -27,7 +27,7 @@ That sentence in her head is a model. It takes something she knows (did it rain?
 
 A machine learning model is the same thing, made by a computer: **a rule that turns an input into an answer, whose numbers were learned from examples.** This lesson takes it apart one piece at a time: the numbers, how they're learned, how the rule is used, and how we know it's any good.
 
-## The kid version
+## Think of it like this
 <!-- bite: d039f20a-9315-4349-b94e-cd3d5f48c5c5 -->
 
 You want to guess how long your walk to school takes. You time it for a week: about 20 minutes, and 5 more when it rains. Now you have a rule: "20 minutes, plus 5 if it rains." Tomorrow it's raining, so you leave 25 minutes early. You didn't time tomorrow's walk. You used your rule.

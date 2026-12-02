@@ -24,7 +24,7 @@ After this lesson you will be able to:
 3. Choose the one or two components worth a deep dive, and justify the choice from the requirements.
 4. State a tradeoff in the form "I chose X, which costs Y, and that's acceptable here because Z".
 
-**Study route:** read the kid version and sections 1–2, then stop at the prediction in section 3 and try it before reading on. Section 4 is the lab.
+**Study route:** Read *Think of it like this* and sections 1–2, then stop at the prediction in section 3 and try it before reading on. Section 4 is the lab.
 
 ## What system design is
 <!-- bite: d3c7f00e-4b55-42de-9f8d-850cfb0eaf45 -->
@@ -33,7 +33,7 @@ System design is the plan for a big app, made before anyone builds it.
 
 Apps like WhatsApp or a bank app have to keep working for millions of people at once, and that takes a plan. This lesson gives you a simple step-by-step method for working out that plan, the same one used in job interviews.
 
-## The kid version
+## Think of it like this
 <!-- bite: 199cfe22-284b-4487-a0b5-85a91e63082d -->
 
 You're planning a birthday party. Before buying anything, you ask how many children are coming, whether anyone has allergies, and whether it's indoors or out. Then you do rough sums: 20 children eating two slices each is 40 slices, about five pizzas. Then you sketch the room: food here, games there, parents by the door. Then you spend most of your effort on the hardest part, such as a cake for the child who can't eat nuts. Last, you ask what could go wrong: if it rains, the garage is ready.

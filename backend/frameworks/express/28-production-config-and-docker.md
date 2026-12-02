@@ -34,7 +34,7 @@ And when you stop it, Ctrl+C kills each program in the middle of whatever it was
 
 That's a laptop setup. A server needs: one way to start everything, settings checked before the first request, the platform knowing which containers are healthy, and stops that lose nothing.
 
-## The kid version
+## Think of it like this
 <!-- bite: 0c78e0b6-c9d8-49ca-bafd-cf592ab9add3 -->
 
 Before Mama opens in the morning, she checks: gas? rice? oil? change for customers? If the gas is out, she doesn't open and *then* discover it when the first customer orders. She checks first, and if something's missing she says exactly what.

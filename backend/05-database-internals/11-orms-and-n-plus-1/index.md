@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 The isolation lessons worked on single rows. Today we go back to the API's list endpoint. A new small schema, `people.sql`, has 500 customers and 5,000 orders. `store/repo.ts` gets a client that counts queries, an `Order` class shaped like an ORM's, and three ways to build one page.
 
-## The kid version
+## Think of it like this
 <!-- bite: 4d27e857-5483-48a8-9a4b-d3bec2d7438e -->
 
 Mama sends you to the market for the ingredients on a list of 50 dishes. You walk to the market, buy what the first dish needs, walk home. Walk back, buy for the second dish, walk home. Fifty trips. Each trip is short, but you spend the whole day walking.

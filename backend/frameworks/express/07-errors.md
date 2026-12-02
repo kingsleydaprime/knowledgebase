@@ -47,7 +47,7 @@ if (!result.ok) {
 
 Every route that calls a service has to unpack a result and pick a status. Forget one `if`, and a failure is sent as success.
 
-## The kid version
+## Think of it like this
 <!-- bite: a749703c-494b-46f7-9c1c-859b02ba2341 -->
 
 When a customer's order can't be served, Mama's helpers used to each say it their own way. One says "e don finish". Another just shakes her head. Another writes "NO" on a paper. Customers got confused.

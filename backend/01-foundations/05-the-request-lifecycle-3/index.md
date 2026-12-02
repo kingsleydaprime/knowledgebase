@@ -23,7 +23,7 @@ After this lesson you will be able to:
 3. Key metrics by route template, and say what goes wrong when they're keyed by the raw path.
 4. Go from a symptom ("works in Postman, fails in the browser") to the stage that causes it.
 
-## The kid version
+## Think of it like this
 <!-- bite: 93931147-6321-48b8-a948-5164862a7424 -->
 
 At a nightclub door there's a bouncer who checks IDs, which takes a while, and a clicker that counts people. If the clicker is *after* the bouncer, a crowd of people with fake IDs keeps the bouncer busy all night, and the clicker never counts them, because they never got past him. Put the clicker first, and after the hundredth person in a minute, the door just closes, before anyone's ID is checked.

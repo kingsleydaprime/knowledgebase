@@ -25,7 +25,7 @@ After this lesson you will be able to:
 3. Name four places the line between frontend and backend can sit, and say what doesn't move.
 4. Name the three things that make backend work hard.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 146ec660-d3a0-4eb8-be46-bcd639f8c7bf -->
 
 A restaurant has a **dining room** and a **kitchen**.

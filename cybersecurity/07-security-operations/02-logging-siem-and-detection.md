@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Write a real detection — SSH spraying followed by a success — as a one-liner, an SPL query, and a portable Sigma rule.
 4. Explain why *tuning* a rule, not writing it, is the actual job.
 
-**Study route.** Kid version and §1–3, then the worked example: writing a detection rule three ways.
+**Study route.** *Think of it like this* and §1–3, then the worked example: writing a detection rule three ways.
 
 ## What logging and detection are
 <!-- bite: 37973a00-d66f-4092-8342-d61bd852d8e5 -->
@@ -31,7 +31,7 @@ Architecture (lesson 1) makes failures survivable. Detection is how you *hear* t
 
 A **log** is a line a system writes when something happens: a login, a config change, a connection. One machine's logs are useful; a thousand machines' logs are a flood. A **SIEM** (Security Information and Event Management) is the tool that collects them all centrally and *correlates* them — connects events across sources into a story — so an attack that's invisible in any single log becomes visible across them. By the end you'll have written the most common detection in existence, three ways.
 
-## The kid version
+## Think of it like this
 <!-- bite: c5f14446-6d32-46b2-b70a-0a7dda55e0de -->
 
 Imagine every door, till and camera in a shop keeps its own little notebook: "9:01, back door opened", "9:02, till drawer opened", "9:02, camera 3 saw someone". Each notebook alone is boring. But a manager who reads *all* of them together sees a story: back door opened, then the till, with nobody on camera at the front — that's a robbery, even though no single notebook said so.

@@ -48,7 +48,7 @@ curl -X PATCH localhost:8080/menu/1 -H 'x-staff-key: sekret' -H 'content-type: a
 
 And the refusals are uneven. The `Json` extractor answers a wrong shape with 422, the service answers a bad price with 422 too, and both send plain text. A body with three mistakes gets told about the first one only. And Axum will read a body of up to 2 MB, for an API whose biggest request is a few hundred bytes.
 
-## The kid version
+## Think of it like this
 <!-- bite: 1dcbf430-2333-4100-a0f0-1aa35f2965d7 -->
 
 Before an order reaches Mama, her nephew at the gate reads the slip. Is it really an order slip? Is the plate count a number between 1 and 20? Is the dish written in letters, not scribbled? Anything wrong, he hands it back at once, with every problem circled, not just the first.

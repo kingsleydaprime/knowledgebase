@@ -21,7 +21,7 @@ After this lesson you will be able to:
 3. Choose a backup approach and set one up.
 4. Run the ten-minute restore test that proves a backup actually works.
 
-**Study route.** Kid version and §1–3, then the practice task: set up one backup and test a restore.
+**Study route.** *Think of it like this* and §1–3, then the practice task: set up one backup and test a restore.
 
 ## What a backup is
 <!-- bite: 6fa566cf-5b38-4d99-bafd-55165d43ec21 -->
@@ -30,7 +30,7 @@ This is thing number five, and the one that's different from all the others: eve
 
 A backup is a second copy of your files, kept somewhere else, so you can get them back when the original is lost — to a dead drive, a stolen phone, or ransomware that encrypts everything until you pay. It's the measure people are most confident they have and most often don't, because an untested backup is a belief, not a backup. This lesson covers why it's a security matter, the 3-2-1 rule, the crucial sync-isn't-backup trap, and the ten-minute test that separates a real backup from a hope.
 
-## The kid version
+## Think of it like this
 <!-- bite: 5ef732b0-6616-428e-9595-061018b63f90 -->
 
 Imagine your only copy of every photo, document and memory lives in one notebook. If it's lost, soaked, or stolen, it's all gone — there's no getting it back. So you photocopy the notebook and keep the copy at a friend's house. Now losing the original is annoying, not devastating. A backup is that copy at your friend's house: somewhere else, so one accident can't take both.

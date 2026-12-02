@@ -22,9 +22,9 @@ You can clip a line with Cohen–Sutherland ([[computer-graphics/15-clipping-1|C
 
 Parametric clipping writes the line with a number $t$ that runs from 0 at one end to 1 at the other, and turns every window edge into a limit on $t$. The visible part is whatever range of $t$ is left once all the limits are applied. Unlike [[computer-graphics/15-clipping-1|Cohen–Sutherland]], it never cuts and re-tests: both ends are found in one pass.
 
-Next: the kid version, then the words you need.
+Next: an everyday picture, then the words you need.
 
-## The kid version
+## Think of it like this
 <!-- bite: cdb5d125-e0b6-49b5-8e27-a4157d27271b -->
 
 Walk along the line with a stopwatch that reads 0 at the start and 1 at the end. Each edge of the window tells you one thing: either "you can't be inside before time …" or "you must be out by time …". Keep the latest "not before" and the earliest "out by". If "not before" comes after "out by", you were never inside.

@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `cache/` has `writes.ts`, with prices read through the cache and deleted on write. Today it gets `invalidate.ts`, the same idea with one addition: a way to pause the reader in the gap where the race happens, so the lab can make it happen every time instead of once in a million requests.
 
-## The kid version
+## Think of it like this
 <!-- bite: dab569a3-169c-4b0f-9c99-a306b7fee791 -->
 
 A customer asks the boy for jollof's price. He walks to the kitchen and Mama Put says "₦2,500". On his way back, he stops to chat.

@@ -24,7 +24,7 @@ You don't need to know any programming.
 
 **How to study it:** type every query yourself rather than copying and pasting. Before each result, guess what it will show, then check.
 
-## The kid version
+## Think of it like this
 <!-- bite: 6e7bc0ec-6799-4b8e-be9e-03962422424a -->
 
 Imagine a shop owner who keeps two exercise books. One lists every customer: their name and city. The other lists every sale: who bought what, how much it cost and when. Each book is a **table**: every line is one customer or one sale, and every column is one piece of information about it.

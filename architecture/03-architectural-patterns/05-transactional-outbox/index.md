@@ -21,7 +21,7 @@ After this lesson you will be able to:
 3. Explain why the relay delivers at least once, and make the consumer safe against it.
 4. Choose between a polling relay and change data capture.
 
-**Study route.** The kid version and §1–4, then the worked example. The prediction before running it is the point. §6 (trade-offs) matters for interviews.
+**Study route.** *Think of it like this* and §1–4, then the worked example. The prediction before running it is the point. §6 (trade-offs) matters for interviews.
 
 ## What the transactional outbox is
 <!-- bite: 0d8587b4-e441-45f9-86e6-81f4c6f8a148 -->
@@ -30,7 +30,7 @@ The transactional outbox saves a change and its message together, so you never g
 
 Think of a shop app that saves your order but fails to send the "order placed" message to the warehouse. This lesson shows how the outbox stops that from happening.
 
-## The kid version
+## Think of it like this
 <!-- bite: d7142210-eea8-46e2-bef2-b95ab499d1ab -->
 
 You've done your homework and you need to tell your teacher it's done. If you message "done!" first and then your laptop dies before you save, the teacher thinks it's done and it isn't. If you save first and your laptop dies before you message, it's done and nobody knows.

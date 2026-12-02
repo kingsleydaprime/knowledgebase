@@ -28,7 +28,7 @@ Open `src/server.ts`. Everything is in there: the `Dish` type, the dishes array,
 
 In one big file, the answers are "somewhere", "lots of them, all over" and "you can't, really". Good structure turns each answer into one file.
 
-## The kid version
+## Think of it like this
 <!-- bite: d9ac4142-13df-4300-b81f-4c64dd69b0d3 -->
 
 Mama Put has grown. She now has a proper kitchen with three people:

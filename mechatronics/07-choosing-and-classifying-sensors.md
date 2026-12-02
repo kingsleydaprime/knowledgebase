@@ -26,7 +26,7 @@ There are thousands of sensors. **Classifying** them puts them into groups so yo
 
 We keep the **drone** from lesson 5 as the running example, and add the exam's other case, a **wearable health monitor** (a smartwatch reading heart rate and temperature).
 
-## The kid version
+## Think of it like this
 <!-- bite: 8cb31ed0-f163-4c05-b596-011d85fcf6de -->
 
 Think of sorting a big box of toys. You can sort them by colour, by size, by whether they need batteries, or by what they are for. A single toy fits into one group in *each* sorting — a red, small, battery-powered car. Sensors are sorted the same way, four different ways at once. Then, when you need one toy for a particular game, you read the label on its box to check it will do the job.

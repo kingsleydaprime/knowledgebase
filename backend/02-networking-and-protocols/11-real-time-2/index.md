@@ -30,7 +30,7 @@ Libraries like `ws` (Node), `tokio-tungstenite` (Rust) or `gorilla/websocket` (G
 
 `wire/sse.ts` pushes events one way. The kitchen screen also needs to talk back ("order 42 started"), so we need a WebSocket. Step one is getting the connection open.
 
-## The kid version
+## Think of it like this
 <!-- bite: 745dfa3d-a7a1-4a52-9080-d90f52c79aa0 -->
 
 You phone a company's main line (HTTP) and say, "I'd like to switch to the private line. My code word is *blue-mango*." The receptionist does a calculation only real staff know, and answers: "Switching you now. My answer is *7-tiger-9*." You do the same calculation, and if your answer matches, you know a real member of staff picked up, not a recorded message. From then on you're on the private line, and nobody's following the main line's script any more.

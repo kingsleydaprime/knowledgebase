@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Spot ARP spoofing in an ARP table, and name the defences.
 4. Describe Wi-Fi attacks (evil twin, deauth), denial of service, replay and session hijacking, each with its defence.
 
-**Study route.** Kid version and §1–4, then the worked example: an ARP-spoofing attack and its detection, entirely inside Docker on your laptop.
+**Study route.** *Think of it like this* and §1–4, then the worked example: an ARP-spoofing attack and its detection, entirely inside Docker on your laptop.
 
 ## What network attacks are
 <!-- bite: 09189416-d2c3-44f6-9384-d5d480afb7de -->
@@ -31,7 +31,7 @@ The network-security section built defences: a firewall, zones, a tunnel, an int
 
 The hotel Wi-Fi, the café hotspot, the shared office network: on all of them, the person next to you is on the same local network as you. You'll see exactly what that lets them do by doing it yourself, safely, between containers you own.
 
-## The kid version
+## Think of it like this
 <!-- bite: e2db7a3b-652d-4666-99a4-464891da38f9 -->
 
 Imagine a class where notes are passed from desk to desk to reach the teacher. A sneaky pupil in the middle tells everyone, "I sit next to the teacher now, pass the notes to me." Everyone believes him, because nobody ever checks. Now every note goes through his hands. He can read them, change them, or bin them.

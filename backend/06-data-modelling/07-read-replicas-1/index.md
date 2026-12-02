@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/model/` has well-shaped, partitioned tables on one server. Today it gets a second server. The lab's `with-replica.sh` makes both in a temporary folder; on a real system, your cloud provider's "add read replica" button does the same thing.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7b8fa098-1818-4341-b9b5-f61cb8038043 -->
 
 Mama Put has one order book, and the queue to look things up in it is out of the door. So her niece sits in the corner with a copy. Every time Mama Put writes an order, she shouts it across, and the niece writes it into her copy. Customers who only want to check something ask the niece. Mama Put only has to deal with new orders.

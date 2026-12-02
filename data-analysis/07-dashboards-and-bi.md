@@ -6,7 +6,7 @@ id: d22ae415-6042-4f0f-8d67-f77838f14082
 
 A dashboard is a screen of charts and numbers that shows how something is doing at a glance, and BI (business intelligence) is the set of tools companies use to build them. A car's dashboard, showing speed and fuel, is the same idea. Most dashboards are badly designed, so this lesson also covers how to make good ones.
 
-## The kid version first
+## Think of it like this
 <!-- bite: e6573632-8a10-4e6b-8c78-0faeea62c522 -->
 
 An analyst can't personally answer every question for every person — so **business intelligence tools let people see the data themselves**, through dashboards and reports that update automatically. Done well, this frees the analyst from repetitive pulls and lets the business self-serve. Done badly — and it usually is — you get a graveyard of unused dashboards, and three teams reporting three different revenue numbers because everyone defined it differently.

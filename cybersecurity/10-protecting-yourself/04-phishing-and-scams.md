@@ -21,7 +21,7 @@ After this lesson you will be able to:
 3. Apply the two habits that stop most phishing, and the five rules.
 4. Know exactly what to do in the first minutes after you click.
 
-**Study route.** Kid version and the tells, then the rules and the practice task: audit a real message and agree a family code word.
+**Study route.** *Think of it like this* and the tells, then the rules and the practice task: audit a real message and agree a family code word.
 
 ## What phishing is
 <!-- bite: 42757212-34a4-4524-aa48-0b7dcc21740f -->
@@ -30,7 +30,7 @@ This is thing number four, and the most common way people actually lose money. A
 
 Because the target is *you*, not your computer, no software fully fixes it and no technical skill makes you immune. What works is procedural — two habits that require no expertise. This lesson covers the tells (and the two that stopped working), the varieties from bulk email to months-long romance fraud, the rules, and what to do the moment you realise you clicked.
 
-## The kid version
+## Think of it like this
 <!-- bite: 80c61e78-bc82-43b6-8d02-a698239586b2 -->
 
 Imagine a stranger phones pretending to be your school, your bank, your mum — anyone you'd trust — and says something alarming: *there's a problem, you must act right now.* The trick isn't clever technology; it's the rush. If they can make you panic, you'll do what they say before you stop to check. The cure is boring and total: when a message makes you feel you must act *immediately* about money or a password, that feeling is the attack, so you slow down and check through a channel you chose yourself.

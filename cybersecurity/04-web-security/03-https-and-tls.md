@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Turn off old TLS versions, redirect HTTP to HTTPS and add HSTS, then check it all the way a pentester would.
 4. Watch the public certificate logs for certificates issued for your domain that you didn't ask for.
 
-**Study route.** Kid version and §1–4, then the worked example on your VPS. How the handshake works inside, with the maths, is in [[networking/12-tls-and-transport-security/index|TLS and transport security]]; this lesson is about running it well.
+**Study route.** *Think of it like this* and §1–4, then the worked example on your VPS. How the handshake works inside, with the maths, is in [[networking/12-tls-and-transport-security/index|TLS and transport security]]; this lesson is about running it well.
 
 ## What HTTPS and TLS are
 <!-- bite: a4b46146-f105-479f-9b8b-68da423c33fd -->
@@ -31,7 +31,7 @@ Remember the password from lesson 02, travelling from the login form to your ser
 
 HTTPS is what makes that assumption true. You met the idea in the network-security section: encryption in transit, for one connection. This lesson puts it on your own VPS, properly: a real certificate, no weak old versions, no plain-HTTP gap, and a way to notice if someone gets a certificate for your name.
 
-## The kid version
+## Think of it like this
 <!-- bite: b17582be-b42b-4a21-90c6-f5c830b817b7 -->
 
 Imagine sending a parcel through a courier. Three things could go wrong. Someone could open it and look inside. Someone could swap what's inside. Or a stranger could pretend to be the courier and take it from you.

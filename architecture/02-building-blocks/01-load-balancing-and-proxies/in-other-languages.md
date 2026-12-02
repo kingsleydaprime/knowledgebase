@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Hold, compare and divide a 32-bit hash correctly in a language without unsigned integers.
 3. Name the load balancer or balancing library people use in your language, and its default algorithm.
 
-## The kid version
+## Think of it like this
 
 A class shares out library books by the first letter of each title: A to F on shelf 1, G to M on shelf 2, and so on. Everyone has to use the same rule, or someone looks on the wrong shelf. Now imagine each child's rule changed every morning. On Monday "Zebra" is on shelf 4, on Tuesday shelf 1. Nobody could find anything. Some languages' built-in "which shelf?" rules really do change every time the program starts, on purpose.
 

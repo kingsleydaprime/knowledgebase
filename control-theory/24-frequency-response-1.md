@@ -27,7 +27,7 @@ $$u(t) = A\sin\omega t \quad\longrightarrow\quad y(t) = A|G(j\omega)|\sin\big(\o
 
 So to find out what happens at frequency $\omega$, put $s = j\omega$ into the transfer function. You get a complex number: its **size** $|G(j\omega)|$ is the gain, and its **angle** $\angle G(j\omega)$ is the phase shift, how far the output lags behind.
 
-## The kid version
+## Think of it like this
 <!-- bite: 544117c8-d63e-41f9-bdc6-ace283e9ced2 -->
 
 You're on a swing, and a friend pushes you in rhythm. If they push slowly, you just drift back and forth with their hands. Push at just the right rhythm and you go higher and higher. Push very fast, tiny jabs, and you barely move. The swing treats each pushing speed differently, and the frequency response is the list of how much you move, and how late, for every pushing speed.

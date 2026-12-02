@@ -21,7 +21,7 @@ After this lesson you will be able to:
 3. Reduce almost every web attack to one of two root causes.
 4. Classify a real finding by its OWASP category, and run the list as a review of an app.
 
-**Study route.** Kid version and §1–4, then the worked example: classify the Juice Shop bugs you already found, then use the list on your own app.
+**Study route.** *Think of it like this* and §1–4, then the worked example: classify the Juice Shop bugs you already found, then use the list on your own app.
 
 ## What web application attacks are
 <!-- bite: 8725905d-1fe8-4d0a-8f01-a199d8f19389 -->
@@ -30,7 +30,7 @@ The web-security section taught the *defences* one at a time. This lesson is the
 
 The organising tool is the **OWASP Top 10**: a list, updated every few years by the Open Worldwide Application Security Project, of the most serious kinds of web app weakness. It's the shared vocabulary of web security, and it's most useful as a *checklist*: run down it against any app and ask "could this one happen here?"
 
-## The kid version
+## Think of it like this
 <!-- bite: fcb34a6d-b186-4028-8c5b-3b5099c5a4f4 -->
 
 Think of a shop with a self-service till. Most attacks on it are one of a few tricks. Scanning a cheap barcode stuck over an expensive item (making the machine believe a lie you typed in). Walking into the "staff only" stockroom because the door was unlocked (going where you're not allowed). Or finding the till still logged in as the manager (using access that was left lying around).

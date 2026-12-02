@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Lesson 03 built the car's transfer function from a differential equation. For circuits there's a quicker road: write each component as an **impedance** in $s$, and treat it like a resistor. Then voltage dividers, loop equations and op-amp formulas give the transfer function directly, with no differential equation in sight.
 
-## The kid version
+## Think of it like this
 <!-- bite: 1fc4b386-1400-4d6d-a77c-e24efc67e36d -->
 
 A water pipe resists flow the same whether the water is steady or sloshing. A narrow pipe with a heavy flywheel pump resists sloshing more than steady flow; a stretchy balloon in the line passes sloshing easily but blocks steady flow. Impedance is a component's resistance that depends on how fast the signal wiggles, and $s$ stands for that wiggle speed.

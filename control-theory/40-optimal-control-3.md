@@ -29,7 +29,7 @@ $$x_{k+1} = Ax_k + Bu_k, \qquad J = \tfrac12x_N^TS_Nx_N + \tfrac12\sum_{k=0}^{N-
 
 The final state is free, but penalised by $S_N$. The recipe gives the costate equation $\lambda_k = Qx_k + A^T\lambda_{k+1}$, stationarity $u_k = -R^{-1}B^T\lambda_{k+1}$, and the end condition $\lambda_N = S_Nx_N$.
 
-## The kid version
+## Think of it like this
 <!-- bite: 675b745b-317a-441d-9efe-e582a5634b19 -->
 
 A satnav doesn't store one route from your house. It stores, for *every* junction, which way to turn from there. Get lost, take a wrong turn, and it still knows what to do, because the answer depends only on where you are now. The Riccati equation builds that "from here, do this" table, starting from the destination and working back.
@@ -60,7 +60,7 @@ The matrix $S_k$ has a meaning of its own: the best cost still to pay, from step
 
 $$J_k^* = \tfrac12x_k^TS_kx_k$$
 
-So $S_k$ is the price of being at a given state with $N - k$ steps left. The kid version's price tags, made exact.
+So $S_k$ is the price of being at a given state with $N - k$ steps left. The everyday picture's price tags, made exact.
 
 ## The worked problem: the setup
 <!-- bite: ca31efa4-e57b-4ab6-9d10-8eaaf40dfde1 -->

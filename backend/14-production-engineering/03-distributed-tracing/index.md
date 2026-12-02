@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 Each service logs with a request id and counts with metrics. Today `trace.ts` adds spans, the `traceparent` header, sampling and `slowestStep`. The lab runs a gateway, orders and payments as servers in one process; payments' card provider takes 400 ms.
 
-## The kid version
+## Think of it like this
 <!-- bite: 4a6770e0-0f88-45ba-b6b7-8986cde7bcc9 -->
 
 An order goes from the counter to the kitchen to the cashier. Each of them writes down when they started and finished their part, on a slip that travels with the order. The slip has the order's number, and each person writes who handed it to them.

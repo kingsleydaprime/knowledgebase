@@ -50,7 +50,7 @@ Could it use the REST API? It could. But look at what it would be signing up for
 
 What services want from each other is different: a strict, shared contract, small fast messages, and built-in deadlines. That's what gRPC is for.
 
-## The kid version
+## Think of it like this
 <!-- bite: 5aa0977f-7165-47b6-8790-c4d92f44dfb5 -->
 
 When Mama sends her son to the market, she doesn't say "buy some stuff". She writes a list on a form they both know: "Line 1: tomatoes, how many. Line 2: pepper, how many." She fills in numbers; he reads numbers. No long sentences, no confusion about what "some" means.

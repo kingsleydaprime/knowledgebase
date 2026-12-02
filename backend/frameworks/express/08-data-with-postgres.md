@@ -31,7 +31,7 @@ Lesson 7 ended with three problems:
 
 A database solves all three. And because we built the repositories as async factories in lessons 4 and 5, the rest of the app barely notices the change.
 
-## The kid version
+## Think of it like this
 <!-- bite: 962466e6-9763-4f44-8abe-cb803c952a8d -->
 
 Up to now, Mama has been keeping her orders in her head. It works until she sleeps (restart), or until her sister helps at a second stand (two copies) and neither knows what the other sold.

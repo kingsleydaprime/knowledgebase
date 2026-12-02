@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Build a segmented app with Docker networks, where the database has no route in or out, and prove it.
 4. Explain what Zero Trust adds on top of zones.
 
-**Study route.** Kid version and §1–4, then the worked example on your laptop. It runs locally, no VPS needed.
+**Study route.** *Think of it like this* and §1–4, then the worked example on your laptop. It runs locally, no VPS needed.
 
 ## What network segmentation is
 <!-- bite: 48dea46e-805b-4c00-af18-afe440444dd0 -->
@@ -31,7 +31,7 @@ Remember the attack chain from [[cybersecurity/02-ethical-hacking/07-exploitatio
 
 On a **flat network**, the answer is "everything": every machine can talk to every other machine. Segmentation changes the answer to "only what the app needed anyway". It doesn't stop the first break-in. It stops the break-in from spreading. In this lesson you split your app into zones and prove the database can't be reached by anything except the app.
 
-## The kid version
+## Think of it like this
 <!-- bite: 383ee84e-918d-4464-a5b7-6eefaf37f350 -->
 
 Think of a big house with no inside doors. Once a thief climbs through the kitchen window, every room is open: the bedroom, the office, the safe. Now think of a hotel. A thief who gets into one room is stuck in that room. Their key card doesn't open the next room, the staff office or the kitchen.

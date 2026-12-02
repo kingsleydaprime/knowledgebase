@@ -24,7 +24,7 @@ You now have six methods, and each one answered the question "which node next?" 
 
 There's nothing new to learn here, only things to connect. If any row of the table surprises you, go back to that method's lesson.
 
-## The kid version
+## Think of it like this
 <!-- bite: 71c43cda-9132-4481-ad3a-74b3baf73487 -->
 
 Think of six friends looking for the same shop in a market. One checks every stall in the first row, then the second row (BFS). One walks straight down the first aisle to the end before trying another (DFS). One does the same but never goes past the tenth stall (depth-limited). One checks to the first stall, comes back, then to the second, and so on, further each time (iterative deepening). One always walks to whichever stall is cheapest to reach next (uniform-cost). And two start from opposite ends and meet in the middle (bidirectional). They all find the shop eventually, mostly. They differ in how far they walk and how much they have to remember.

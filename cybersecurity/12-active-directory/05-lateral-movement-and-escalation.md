@@ -21,14 +21,14 @@ After this lesson you will be able to:
 2. Explain the named escalations — DCSync, Golden/Silver Tickets, ACL abuse, delegation, ADCS — as abuses of legitimate features.
 3. Trace the full kill chain from one foothold to Domain Admin and persistence.
 
-**Study route.** Read the kid version and lateral movement, then study the named attacks — these are the BloodHound edges made real. The practice task walks one path end to end on your lab.
+**Study route.** Read *Think of it like this* and lateral movement, then study the named attacks — these are the BloodHound edges made real. The practice task walks one path end to end on your lab.
 
 ## What lateral movement and escalation are
 <!-- bite: ea2dd396-e1d3-47cc-b160-245ed9d0e57d -->
 
 Once you have a credential, lateral movement spends it: you use it to execute code on *other* machines, spreading sideways across the network with the same remote-administration protocols real admins use. Escalation is the vertical move — turning a foothold account into a more powerful one by abusing a misconfiguration. They interleave: move to a machine, harvest a better credential, escalate, move somewhere better, until you reach Domain Admin or the Domain Controller itself. Every named attack in this lesson is one of the BloodHound edges from enumeration, made real.
 
-## The kid version
+## Think of it like this
 <!-- bite: b37e1113-1d00-4ebe-9232-6b8782543f89 -->
 
 **Lateral movement** is using credentials from one machine to log into another — spreading sideways across the network. **Escalation** is climbing from a normal account to a powerful one. They interleave: you move to a machine, harvest better credentials, use them to move somewhere better, until you reach a Domain Admin or the Domain Controller itself.

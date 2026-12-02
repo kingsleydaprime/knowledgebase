@@ -24,7 +24,7 @@ After this lesson you will be able to:
 2. Use Little's law to work out how many threads a thread-per-request server needs.
 3. Explain why such a server stops answering when its database slows down, while its CPU is nearly idle, and why timeouts fix it better than more threads.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 5eeefd30-7954-4c44-a571-7f2fc6e33181 -->
 
 A restaurant, many tables, and the question of how many waiters.

@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `runSaga` ran steps in memory. Today `saga.sql` adds a `sagas` table to the orders database, a `payments` row per order, and a `reservations` table in the kitchen. `saga.ts` has the same four steps made idempotent, `advance`, which runs and saves one step at a time, and `resumeStuck`.
 
-## The kid version
+## Think of it like this
 <!-- bite: 63ad996e-5eb7-4e1a-9e01-4b701e9fba9f -->
 
 The manager now carries a clipboard: "order 1: next, take payment". After each step she ticks it and writes the next one. If she faints, the next manager reads the clipboard and carries on.

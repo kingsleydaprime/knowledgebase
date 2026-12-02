@@ -25,7 +25,7 @@ So far we have added vectors and scaled them by a number. We also need to **mult
 1. **The dot product** answers "how much do these two vectors point the same way?" Its answer is one number.
 2. **The cross product** answers "which direction is at right angles to both of these?" Its answer is a vector.
 
-## The kid version
+## Think of it like this
 <!-- bite: cc3090da-f10a-4ffd-8c6c-97354a35c22d -->
 
 Hold a torch over a stick. The stick's shadow on the floor is long when the stick lies flat and disappears when the stick stands straight up. **The dot product measures that shadow**: how much of one vector lies along another. Now hold two pencils flat on a table at an angle. A third pencil standing straight up out of the table is at right angles to both. **The cross product finds that third pencil.**

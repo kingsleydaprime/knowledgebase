@@ -21,7 +21,7 @@ You can derive Bresenham's $p_k$, its update and $p_0$ for a gentle slope, and t
 
 Everything in part 3 assumed a gentle slope, $dx > dy$, so we stepped $x$ and asked whether $y$ should go up. For a steep line, stepping $x$ would leave gaps, the same problem DDA had in part 1. So we swap: step $y$ every time, and ask whether $x$ should move. After that, one more idea (signs) covers lines going left or down, and we finish with one program for every slope.
 
-## The kid version
+## Think of it like this
 <!-- bite: ce73e59e-76b5-4d06-81b0-0d5e62b5d655 -->
 
 Now you're climbing a ladder instead of walking along the floor. Every step takes you up exactly one rung. At each rung you ask: "is the line closer to straight above me, or one square to the right?" and you shuffle across only when the answer is "right". Same score-keeping trick as before, just turned on its side.

@@ -31,7 +31,7 @@ After this lesson you will be able to:
 
 `jobs/rabbit.ts` publishes and consumes texts and copies orders with a fanout exchange. Today we add `reliable.ts`: declaring the `sms` queue two ways, publishing with confirms, and routing order events by topic. The lab restarts the RabbitMQ container in the middle of its checks.
 
-## The kid version
+## Think of it like this
 <!-- bite: 5de97376-1194-4d6d-a11e-2a380d9b1943 -->
 
 The post office keeps letters on a table. One night the lights go off and the cleaner clears the table. In the morning, only the letters that had been filed in the cabinet are still there. Filing takes longer, so the post office only files letters marked "keep".

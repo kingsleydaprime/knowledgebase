@@ -6,7 +6,7 @@ id: 10e9be47-2260-410f-af8e-aa257cb33a30
 
 TCP is the set of rules most apps use to send data reliably, and its connection lifecycle is how a connection is opened, used and closed. There is no real wire between your phone and the server, only messages that might get lost. TCP builds a dependable conversation out of them, and it is behind most web pages you load.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 76efb923-1013-4535-8ae8-7982a4a507b0 -->
 
 Two people want to have a phone conversation, but there are no phones — only postcards that may get lost.

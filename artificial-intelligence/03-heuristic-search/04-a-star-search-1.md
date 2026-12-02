@@ -33,7 +33,7 @@ $$f(n) = g(n) + h(n)$$
 
 A\* always expands the frontier node with the lowest $f$. It's pronounced "A-star".
 
-## The kid version
+## Think of it like this
 <!-- bite: a843f925-d867-4319-b29e-922205acee4e -->
 
 You're choosing between two bus routes to a friend's house. Route one: you've already spent ₦500 getting to a junction, and from there it's maybe ₦200 more. Route two: you've spent ₦100 so far, but from where you are it's maybe ₦900 more. Greedy you would pick the junction that's closer to your friend; careful you would add up "already spent" plus "still to spend" and pick the smallest total: ₦700 against ₦1,000. A\* is the careful you.

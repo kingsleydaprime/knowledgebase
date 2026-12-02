@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 Payments are safe against double taps and dropped connections. Today `ops.sql` holds customers (with a password hash and staff notes), orders, and an `emails` table, and `ops.ts` has an order that queues its receipt, an email sender, an error handler, a `me` endpoint, and backup and restore.
 
-## The kid version
+## Think of it like this
 <!-- bite: ba3d7aa7-36bf-417c-912b-b17de6133a3f -->
 
 Mama Put promises every customer a written receipt. On the day the printer breaks, the cashier writes "receipt owed" on each order, and when the printer is fixed, she prints them all.

@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Write the main lesson's fee rules two ways in your language — open (a strategy per method) and closed (an enum and an exhaustive match) — and choose between them.
 3. Show whether your compiler catches a forgotten case.
 
-## The kid version
+## Think of it like this
 
 A toy box with a lid that only fits certain shapes is **closed**: when a new shape of toy arrives, the box won't take it until you redesign the lid — but you'll never lose a toy you forgot about. An open basket takes anything — easy to add new toys, but nothing tells you when a new toy needs special care.
 

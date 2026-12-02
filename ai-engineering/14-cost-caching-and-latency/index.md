@@ -25,7 +25,7 @@ After this lesson you will be able to:
 
 **Study route.** Read §1–4, and stop at the prediction in §3 before reading on. Then §5–7, the lab, and this week's Build.
 
-## The kid version
+## Think of it like this
 <!-- bite: a38dc7e5-e032-4f6a-9603-9ddee6a03ca1 -->
 
 A copy shop charges you by the page: a little for every page you hand in, and five times as much for every page it writes for you. Lots of your friends hand in the same first fifty pages, so the shop keeps those already copied and charges almost nothing to reuse them, but only if those fifty pages are exactly the same each time. If you write today's date on page one, nothing after it can be reused. For easy jobs, you ask the cheap assistant first, and only go to the expensive expert when the assistant isn't sure. And the shop hands you each page as it comes out of the machine, so you can start reading straight away instead of waiting for the whole stack.

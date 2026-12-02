@@ -19,7 +19,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–3 with a pencil and graph paper. Stop after section 3 and do the workshop graph yourself with the note closed. Then sections 4–5.
 
-## The kid version
+## Think of it like this
 <!-- bite: 729352b4-ad2d-4434-bb59-ad122ae9d6cd -->
 
 Imagine a fenced field with straight fences, and a hill that rises steadily in one direction — no bumps, no dips, just a tilted flat plane. You want to stand as high as possible without leaving the field. Walk uphill and you'll hit a fence. Walk along the fence uphill and you'll hit a corner. **The highest spot in a field with straight fences on a tilted plane is always at a corner.** So you never need to search the middle of the field: just check the corners.

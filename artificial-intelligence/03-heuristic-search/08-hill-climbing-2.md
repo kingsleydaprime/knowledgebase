@@ -29,7 +29,7 @@ Hill Climbing 1 gave you one version of hill climbing: look at the neighbours, m
 
 The old SSG 503 papers ask for short notes on "hill climbing, foothills, plateaus, ridges", so this is well-trodden exam ground. ("Foothills" is the old name for local maxima.)
 
-## The kid version
+## Think of it like this
 <!-- bite: e526eacf-9082-4f84-b960-957b4286856c -->
 
 Three friends are climbing a hill in the fog. The first takes the very first step she finds that goes up at all. The second feels every direction around her first, and takes the steepest. The third picks any upward direction at random. All three get higher, but they take different routes, and sometimes reach different tops.

@@ -27,7 +27,7 @@ $$C(s) = G(s)R(s)$$
 
 Unlike a pile of differential equations, a block diagram lets you combine parts by algebra. This lesson gives the three basic connections; the next two lessons reduce complicated diagrams and handle several inputs.
 
-## The kid version
+## Think of it like this
 <!-- bite: 1b14faa9-cc3f-42e1-ae8e-39ae1625be33 -->
 
 A factory line: raw material goes into machine 1, its output into machine 2, and so on. Each machine changes what it's given in its own way. A block diagram is the factory's floor plan. Some lines split (a take-off point), some merge (a summing point), and some send finished products back to the start for checking (feedback).

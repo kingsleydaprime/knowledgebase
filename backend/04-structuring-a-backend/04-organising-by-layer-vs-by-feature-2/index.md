@@ -24,7 +24,7 @@ After this lesson you will be able to:
 2. Lay out a React app by feature, and connect two features with the slot pattern instead of an import.
 3. Configure ESLint's `import/no-restricted-paths` so a forbidden import fails `npx eslint src`.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 4504674f-51a0-4eec-b4a8-12d0d85a6d51 -->
 
 Picture a market with no stalls marked out. Anyone can set up anywhere and reach into anyone's basket. In Express and React, that's where you start: the framework draws no lines.

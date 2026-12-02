@@ -25,7 +25,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–3 are the algorithms. Stop at the predictions in sections 2, 5 and 7 and try them before reading on. Section 9 is the lab. The practice task is this week's "by Sunday" task.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7f6a5d16-1799-445b-b78e-c5ab39321369 -->
 
 At home time, 300 children have to be matched with the grown-ups collecting them. One way: each child walks along the whole line of grown-ups looking for theirs. Another: the grown-ups stand in a list sorted by surname, so each child looks them up quickly. A third: everyone splits into 26 groups by the first letter of their surname, and matching happens inside each small group. A fourth: children and grown-ups both line up alphabetically and walk forward together. All four work; which is fastest depends on how many people there are and whether anyone is already in order. The teacher has to pick one before the doors open.

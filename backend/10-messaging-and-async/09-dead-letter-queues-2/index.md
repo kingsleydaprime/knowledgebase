@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `jobs/deadletter.ts` dead-letters texts in RabbitMQ. Today we add `dlt.ts` for Kafka: a consumer with a dead-letter topic, a reader for dead letters, a count by error, and a redrive. The lab's 20 orders have three problems: offsets 5 and 12 have phones written `+234…`, which the handler doesn't accept yet, and offset 17 is for ofada stew, which isn't on the menu.
 
-## The kid version
+## Think of it like this
 <!-- bite: 3b47e6ba-9183-4a40-b879-8836299efec9 -->
 
 The three order books from Kafka 1 are read one line at a time, with a bookmark. On line 5, an order's phone number is written the international way and the cook can't read it. She won't move the bookmark past a line she hasn't done, so she stares at line 5 all evening while the rest of the book waits.

@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Say which structural patterns your language has as syntax or standard-library features.
 3. Explain why Rust sometimes *requires* an adapter.
 
-## The kid version
+## Think of it like this
 
 Wrapping a present is the same idea everywhere — paper, then a ribbon, then a card. But some shops have a wrapping counter that does it in one go (**language features** like Python's `@` or Java's proxies), and in others you do every fold yourself (**hand-written wrapper classes**). Same present, same layers.
 

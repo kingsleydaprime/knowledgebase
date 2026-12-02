@@ -42,7 +42,7 @@ cargo add subtle
 
 The menu works, but nothing is recorded. When a customer says "the app showed an error at 12:40", there's no way to see what came in or what went out. If a handler panics, the customer's connection is just cut. And anyone at all can add, change or delete dishes.
 
-## The kid version
+## Think of it like this
 <!-- bite: 975619bf-fb8e-4423-990a-bdbbeb5063bf -->
 
 Mama's stall has a gate with a helper standing at it. Every customer passes the helper on the way in and on the way out. On the way in, the helper writes their name in a notebook; on the way out, what they bought and how long it took.

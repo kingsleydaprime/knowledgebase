@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/` has the orders, the menu and `plan.ts`. Mama Put's accountant has a report, `GET /reports/refunds`, which adds up the money paid on refunded orders. Last night a payment-provider problem refunded a third of all paid orders, and this morning the report is slow. Today `store/` gets `analyze.ts`, which shows each step's guess next to what happened.
 
-## The kid version
+## Think of it like this
 <!-- bite: e863b379-8c07-48df-a143-1f10dd67b3d0 -->
 
 Your sister plans her trip to the shop from what she remembers: "There's only one bag of rice left, I'll carry it in my hand." But since she last looked, a delivery came: there are thirty bags. She walks to the shop thirty times, one bag in her hand each trip, because her plan was right for one bag.

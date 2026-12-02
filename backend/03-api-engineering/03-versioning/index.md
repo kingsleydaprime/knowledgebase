@@ -34,7 +34,7 @@ After this lesson you will be able to:
 
 The fix is prices as whole kobo with a currency, and a list of items. Both change the shape the shipped app reads. Today we add `api/versions.ts` and serve that change as v2.
 
-## The kid version
+## Think of it like this
 <!-- bite: c8e52ca8-5581-4f71-8280-9c9feff7e5a1 -->
 
 The Mama Put board says "No. 3: jollof and chicken". Regulars just shout "number 3!". If you renumber the board, every regular gets the wrong food, and they'll never know why.

@@ -30,7 +30,7 @@ $$J = \int_0^\infty \left(\mathbf{x}^TQ\mathbf{x} + \mathbf{u}^TR\mathbf{u}\righ
 
 Pole placement asked "where do I want the poles?", which on a 12-state drone is twelve numbers to guess. LQR asks "what do I care about, and what will I pay?", and **$Q$ and $R$ mean something physical** in a way pole locations don't. "Position error matters ten times more than speed error, and I have limited torque" is a sentence an engineer can say with confidence.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7f9fe591-334f-4a16-a045-848284ddcb71 -->
 
 You're teaching someone to park a car. You could tell them exactly how far to turn the wheel at every moment (pole placement). Or you could just say "end up close to the kerb, but don't yank the wheel", and let them work out the moves. LQR is the second way: you state the priorities, and the maths finds the best steering rule.

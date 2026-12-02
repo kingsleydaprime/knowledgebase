@@ -6,7 +6,7 @@ id: b934d25a-1190-427b-b2de-6a08ea279b05
 
 Ethereum is a blockchain that stores programs as well as balances, and runs those programs whenever someone calls them. Bitcoin only tracks who has what. Ethereum works like one shared computer that thousands of machines copy, where every step you ask it to run comes with a bill.
 
-## The kid version first
+## Think of it like this
 <!-- bite: ca18f8ef-0cd0-4aaf-a04c-e3a7ce089e3c -->
 
 Bitcoin is a ledger: it tracks who has what. **Ethereum is a computer**: it tracks who has what *and* what programs are stored, and it runs those programs when you poke them.

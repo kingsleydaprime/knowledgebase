@@ -13,7 +13,7 @@ Modern distributed transactions are newer ways to change data on many computers 
 
 Older methods made you choose between safe and slow or fast and less safe. This lesson looks at how systems built at companies like Google got both.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 486b3a32-3644-4018-a81c-18a5928b0fa5 -->
 
 The last note said you can have money-safe transactions across rooms (2PC) *or* fast-and-always-available ones (sagas) — but the safe one is slow and freezes if the referee faints. For years, "go big" meant "give up the safe kind."

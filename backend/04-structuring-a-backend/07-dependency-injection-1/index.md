@@ -24,7 +24,7 @@ After this lesson you will be able to:
 2. Write a composition root that builds the real pieces once, and lets a test swap one.
 3. Say what field injection hides, and when an interface is worth writing.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 38c668e5-0577-4b4a-94fc-ffabfefbe847 -->
 
 A cook needs a pot.
@@ -164,7 +164,7 @@ export function compose(config: Config, overrides: { sms?: Sms } = {}) {
 }
 ```
 
-`OrdersService` never says `new`. It doesn't know whether its SMS sender talks to a real provider or writes into a list. `WeldedOrdersService` is the "Option A" from the kid version, kept for the last test.
+`OrdersService` never says `new`. It doesn't know whether its SMS sender talks to a real provider or writes into a list. `WeldedOrdersService` is the "Option A" from the everyday picture, kept for the last test.
 
 **Done when** you can say which two things `OrdersService` is handed, and which line of `WeldedOrdersService` makes it untestable.
 

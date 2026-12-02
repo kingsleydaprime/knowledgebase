@@ -32,7 +32,7 @@ A monolith, microservices and serverless are three ways to build and run an app.
 
 Big apps you use are built in one of these ways, or a mix. This lesson compares the three and when each one fits.
 
-## The kid version
+## Think of it like this
 <!-- bite: 09566a32-197c-4c44-9bc0-f34c766c10bb -->
 
 A family kitchen has one cook who makes everything. It's fast and simple, until twenty people need feeding and the cooks keep bumping into each other. A food court gives every dish its own stall, own cook and own till, so the pizza stall can be busy while the curry stall is quiet, and a broken oven only closes one stall. But a meal needing three stalls means queueing at three tills, and someone has to run the whole food court. A pop-up chef who's only paid while cooking is cheap when you eat out once a month and expensive when you eat out every day, and they take a while to arrive when nobody's called them recently.

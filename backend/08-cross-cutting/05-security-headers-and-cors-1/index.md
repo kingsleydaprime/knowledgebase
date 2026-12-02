@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 Errors leave through `handle` in `api/errors.ts`. Today `api/headers.ts` adds the security headers to every response, with a fresh nonce for each page.
 
-## The kid version
+## Think of it like this
 <!-- bite: 9e3e9da8-cfaf-4394-aef0-997d91870e42 -->
 
 Mama Put's restaurant puts signs on the door: "Card payments only on this till", "Staff only past this point", "No outside food". The signs don't lock anything, but the security guard (the browser) reads them and enforces them for everyone who walks in.

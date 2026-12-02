@@ -31,7 +31,7 @@ Everything lives in memory. Stop the server and Mama's moi moi is gone, and so i
 
 There's a quieter problem too. Mama doesn't have endless jollof. She cooks 40 plates in the morning, and when they're gone, they're gone. The menu needs a `portionsLeft` count, and when two customers order the very last plate at the same moment, only one of them can get it.
 
-## The kid version
+## Think of it like this
 <!-- bite: 36e36d3f-c033-40db-8283-505e139c27aa -->
 
 Up to now, Mama has kept the day's orders in her head. When she goes home, they're gone. If her sister helps at a second table, the sister has no idea what Mama promised.

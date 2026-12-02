@@ -41,7 +41,7 @@ It's 2pm. Ada writes to support: "I paid at 12:40 and never got a receipt." Supp
 
 Three programs, three log streams, no common thread. You'd be reading timestamps and guessing. And separately: is the API slow today? Slower than last week? Is the outbox backing up right now? Nobody knows until a customer complains.
 
-## The kid version
+## Think of it like this
 <!-- bite: f8b529b4-2966-4c8e-b4c7-2ca7e2c41e09 -->
 
 Mama Put's business has grown, and Mama can't watch everything herself. So she does three things.

@@ -6,7 +6,7 @@ id: 1cc0a3ea-5ae1-4e5e-9c48-267133824903
 
 Navigation is how an app moves you between its screens and brings you back. On a phone there is no address bar, so the app keeps a pile of screens: open one and it goes on top, press back and it comes off. This lesson covers how that works, including links that open a specific screen and what happens when the phone closes the app.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 47ba44a6-89e2-40a9-9255-720e5c133005 -->
 
 On the web, the URL *is* the state — paste it anywhere and you land on the same page.

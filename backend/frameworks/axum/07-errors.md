@@ -52,7 +52,7 @@ Mama Put answers in five different shapes:
 
 A client developer has to handle every one. And when a customer says "the app showed an error at 12:40", there's nothing tying what they saw to a line in our logs.
 
-## The kid version
+## Think of it like this
 <!-- bite: 550eb44d-383d-4f0d-9287-2d6d566f6f55 -->
 
 Mama used to answer complaints however she felt: a shout, a shrug, a note on the back of a receipt. Now every complaint, about anything, gets the same small printed form: what kind of problem (a short word you can tick), a sentence saying what went wrong, and a number. She keeps a copy of every form, filed by number.

@@ -31,7 +31,7 @@ This is the last real-time lesson. It joins the section together: TCP connection
 
 The echo server has auth, heartbeats, backoff and catch-up, on one process. Mama Put grows, so you run two servers behind a load balancer. The next day the cooks complain: about half of the paid orders never appear on the kitchen screen.
 
-## The kid version
+## Think of it like this
 <!-- bite: f9494835-d3f6-421e-915a-a3c8aa19ec08 -->
 
 The school has two halls. The kitchen screen is in Hall B. Ada pays at the desk in Hall A. The monitor in Hall A shouts "order 42 paid!", but only Hall A can hear it. The fix: every monitor shouts into one shared intercom, and every hall's speaker repeats what comes out of it to everyone in that hall.

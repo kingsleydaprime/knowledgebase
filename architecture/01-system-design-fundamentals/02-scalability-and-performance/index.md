@@ -31,7 +31,7 @@ Scalability and performance are about how a system copes with many users and how
 
 A school results website that works fine for ten students can freeze when the whole school checks at once. This lesson shows how to measure speed and how to find the part that slows everything down.
 
-## The kid version
+## Think of it like this
 <!-- bite: d17cd6eb-ed86-4929-a934-6e6e34f3f393 -->
 
 A school canteen has one dinner lady. With five children in the queue, everyone is served in a minute; with fifty, the last child waits twenty. Her serving speed didn't change, but the queue did. If she's slow even with no queue, she needs a faster method, which is a **performance** problem. If she's quick alone but swamped at lunchtime, she needs help, which is a **scalability** problem. Adding a second server helps, until both are waiting on the one person who refills the trays. Then the trays are the bottleneck.

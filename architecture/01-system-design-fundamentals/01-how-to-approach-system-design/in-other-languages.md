@@ -16,7 +16,7 @@ After this lesson you will be able to:
 2. Format a number to two significant figures without an exponent, and round a half the way you mean to.
 3. Write the Fenwick tree's lowest-set-bit step in a language with unsigned sizes.
 
-## The kid version
+## Think of it like this
 
 Five friends each do the same sum on a different calculator. Four get 173,600,000,000. One gets 1,801,308,160, and the calculator doesn't beep or flash; it just shows the wrong number with full confidence. That calculator has only ten digits of room and quietly threw the rest away. Before trusting an estimate, know how much room your calculator has.
 

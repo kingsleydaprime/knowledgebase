@@ -13,7 +13,7 @@ Replication is keeping copies of the same data on more than one computer.
 
 If one copy is lost, the others survive, and people can read from whichever copy is closest to them. This lesson covers the main ways of keeping those copies in step.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 3c5f2592-6558-46cd-a253-d5d77a5260d5 -->
 
 You have a favorite notebook. You make **three copies** and keep them in three different rooms. Why bother?
@@ -26,7 +26,7 @@ The catch — and it's the *entire* difficulty of the topic: **when you change o
 ## Architecture 1 — Single-leader (one boss notebook)
 <!-- bite: 8e363bd7-32a0-4986-9ac2-76bea5a039eb -->
 
-**Kid version:** one notebook is the **boss**. Anyone who wants to *change* something tells the boss; the boss writes it and then tells the copies "update to match." Anyone who just wants to *read* can look at any copy.
+**Everyday picture:** one notebook is the **boss**. Anyone who wants to *change* something tells the boss; the boss writes it and then tells the copies "update to match." Anyone who just wants to *read* can look at any copy.
 
 **Precise:** all **writes** go to one **leader**; the leader streams its changes (a replication log) to **followers**; **reads** can hit any replica. This is the most common setup — nearly every SQL database (Postgres, MySQL) works this way. It's popular because writes have a single place that decides the order, so there are **no write conflicts**.
 
@@ -63,7 +63,7 @@ Time runs down each panel. On the left, the leader waits for the follower's "got
 ## Architecture 2 — Multi-leader (several bosses)
 <!-- bite: be726e88-bfae-45ea-bb3e-9cfa637d1c4b -->
 
-**Kid version:** each *region* (say, one classroom per city) has its own boss notebook, so kids write to their *nearby* boss instead of a far-away one. The bosses then tell each other what changed.
+**Everyday picture:** each *region* (say, one classroom per city) has its own boss notebook, so kids write to their *nearby* boss instead of a far-away one. The bosses then tell each other what changed.
 
 **Precise:** multiple leaders each accept writes and replicate to one another. Great for **write latency** (write locally) and **write availability** (a region keeps working even if cut off from the others) — common for multi-datacenter and offline-capable apps. The price: **the same data can be changed in two places at once**, so you get **write conflicts** (two cities edit the same profile field differently). Now you *must* resolve conflicts — see [[architecture/04-distributed-systems/06-crdts-and-conflict-resolution|conflict resolution]].
 
@@ -77,7 +77,7 @@ In the picture, each city writes to its own nearby leader, and the leaders copy 
 ## Architecture 3 — Leaderless (no boss — ask the crowd)
 <!-- bite: 2c25f472-261f-4441-b2b6-c175718e960d -->
 
-**Kid version:** there's *no* boss. To **change** something, you tell **several** friends directly. To **read** something, you *ask several friends* and take the most recent answer. As long as the group you tell and the group you ask **overlap**, at least one friend you ask will know the latest.
+**Everyday picture:** there's *no* boss. To **change** something, you tell **several** friends directly. To **read** something, you *ask several friends* and take the most recent answer. As long as the group you tell and the group you ask **overlap**, at least one friend you ask will know the latest.
 
 **Precise:** any replica accepts writes; the client (or a coordinator) writes to *several* replicas and reads from *several*, using **quorums** for consistency. This is the **Dynamo / Cassandra** model — extremely available (no leader to fail over, no single point of failure) at the cost of the client handling staleness and conflicts.
 
@@ -97,7 +97,7 @@ then the write-set and any read-set **must share at least one copy** — so a re
 
 Here is the same idea with a secret and three friends, and how changing the numbers shifts the tradeoff.
 
-**Kid version:** 3 friends know the secret (N=3). You *tell* 2 of them the new secret (W=2) and later *ask* 2 of them (R=2). Since `2 + 2 > 3`, the two you ask can't *both* be the one friend you didn't tell — at least one of them has the new secret. 
+**Everyday picture:** 3 friends know the secret (N=3). You *tell* 2 of them the new secret (W=2) and later *ask* 2 of them (R=2). Since `2 + 2 > 3`, the two you ask can't *both* be the one friend you didn't tell — at least one of them has the new secret. 
 
 Tuning W and R slides you along the tradeoff: `W=N, R=1` → fast reads, slow/fragile writes; `W=1, R=N` → fast writes, slow reads; `W=R=⌈(N+1)/2⌉` → balanced. Leaderless systems expose these knobs so you get **tunable consistency** per query. Two repair mechanisms keep lagging replicas honest: **read-repair** (on a read, push the latest value to any replica found stale) and **anti-entropy** (a background process that compares replicas — via [[architecture/04-distributed-systems/14-failure-detection-and-membership|Merkle trees]] — and fixes differences).
 

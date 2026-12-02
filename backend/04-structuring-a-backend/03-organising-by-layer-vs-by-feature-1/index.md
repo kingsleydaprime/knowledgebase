@@ -25,7 +25,7 @@ After this lesson you will be able to:
 3. Write a check that fails when one feature imports another's insides.
 4. Say when `shared/` is the right place for code, and when it's a junk drawer.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 25facd11-6196-41ad-b2cc-42f0efca3608 -->
 
 You're sorting a toolbox.

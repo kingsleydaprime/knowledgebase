@@ -25,7 +25,7 @@ After this lesson you will be able to:
 3. Explain why a by-layer Django project is expensive to split later.
 4. Enforce "apps meet only through `services.py`" with import-linter.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 9f02e345-d229-474f-b393-76168b2accf7 -->
 
 Part 2's market had no stalls. These two frameworks are a shopping mall: every shop already has walls, a door and a sign. You just rent a unit.

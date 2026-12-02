@@ -24,7 +24,7 @@ After this lesson you will be able to:
 2. Say why *where the interface file lives* is the whole trick.
 3. Write business rules as pure functions, and test them in milliseconds.
 
-## The kid version first
+## Think of it like this
 <!-- bite: ad2b33c4-5508-4bce-b85e-81d9f3246767 -->
 
 A wall socket doesn't care what you plug into it: a lamp, a phone charger, a kettle. The socket was designed first, and every appliance is built to fit **it**. Nobody rewires the house for a new kettle.

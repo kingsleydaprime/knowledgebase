@@ -25,7 +25,7 @@ After this lesson you will be able to:
 3. Read input from the three places it comes from: the path, the query string and the body.
 4. Write middleware that hands on with `next()`, and predict what goes wrong when it's in the wrong order or forgets `next()`.
 
-## The kid version first
+## Think of it like this
 <!-- bite: ba185765-5edf-456e-b8cf-2eba7adad1e1 -->
 
 A big office building has one front door and many departments. Every letter comes in the same door. The receptionist reads the envelope ("Orders department, room 7"), and walks it to the right room. On the way, it passes a security desk that checks the sender has a pass, and a clerk who writes it in the logbook.

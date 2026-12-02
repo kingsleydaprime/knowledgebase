@@ -28,7 +28,7 @@ The T_4 tutorials use five: the **workspace** (where it can reach), the **joint 
 
 The running example is the T_4 **six-link planar arm** with links (0.5, 0.7, 0.8, 0.6, 0.9, 0.7) m and every joint limited to [0°, 180°].
 
-## The kid version
+## Think of it like this
 <!-- bite: 68fd875d-7fd0-4af4-989b-368c71df50c5 -->
 
 Imagine comparing two fishing rods. One reaches further — bigger workspace. One has a reel that lets out more line for its size — better range per length. One is easy to flick in any direction from where you hold it — better manipulability. And one wobbles at the tip when your hand shakes a little — worse error propagation. You would pick the rod whose numbers suit the fish you want.

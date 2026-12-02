@@ -44,7 +44,7 @@ Count what it takes to run Mama Put on your laptop today:
 
 And on a real server it gets worse. When you deploy a new version, the old one is killed: what happens to the order being placed at that instant? To the kitchen screens' streams? To the event notifications was halfway through?
 
-## The kid version
+## Think of it like this
 <!-- bite: e550a92a-b8fe-401c-90e9-0186f0300c3b -->
 
 Mama is opening a second stall, and her cousin will run it. Mama can't be there, so she packs everything into one box: the pots, the gas, the recipes, the price list. Her cousin opens the box anywhere and the stall works exactly the same.

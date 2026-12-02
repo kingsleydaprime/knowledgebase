@@ -29,7 +29,7 @@ Look at how the API got its settings until now: `env("PUBLIC_URL")?` in one plac
 2. **Secrets are ordinary strings.** One `tracing::info!(?settings)` and the Paystack key is in the logs.
 3. **`127.0.0.1` inside a container is the container itself.** Nothing outside could ever reach the API. It worked on the laptop only because everything ran on the laptop.
 
-## The kid version
+## Think of it like this
 <!-- bite: b5f4c9f5-6f95-47c6-b3d1-542f71b304e8 -->
 
 Before opening, Mama walks round the stall with a list: gas, rice, oil, plates, change. If three things are missing she wants to know all three now, not find the gas missing at noon and the change missing at one.

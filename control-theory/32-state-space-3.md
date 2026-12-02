@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Lesson State Space 2 went from state space to a transfer function with $G(s) = C(sI - A)^{-1}B + D$. The course notes' chapter 5 spends much of its time on the reverse: **decomposition**, turning a transfer function (or a differential equation) into state equations. You'll need it whenever a design method, like pole placement or a Kalman filter, wants state space but the plant came to you as a transfer function.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7f7ec643-8344-44fa-a12a-220448f78f51 -->
 
 A recipe written as one long sentence is hard to follow. Breaking it into numbered steps, each using the result of the step before, makes it easy to run one step at a time. Decomposition breaks one high-order equation into a chain of first-order steps, each state being the derivative of the one before.

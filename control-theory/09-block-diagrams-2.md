@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Real diagrams aren't one tidy loop. A motor drive has a current loop inside a speed loop inside a position loop; a feedback path may start in the middle of the forward path. The three rules of lesson Block Diagrams 1 only apply when blocks are *already* in series, parallel or a single loop. **Reduction** rearranges the diagram, without changing what it does, until those rules apply, ending in the canonical single loop and then one block.
 
-## The kid version
+## Think of it like this
 <!-- bite: 806c8df3-499f-4147-8a95-78d47e717af2 -->
 
 Untangling a knot of headphone cables. You don't cut anything; you slide loops along the cable until each one comes free, then pull it straight. Moving a summing or take-off point past a block is the slide; combining a loop into one block is pulling it straight.

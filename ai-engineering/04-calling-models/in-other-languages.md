@@ -16,7 +16,7 @@ After this lesson you will be able to:
 3. Test HTTP code the way your ecosystem does it: a real local server, `httptest`, or a fake handler.
 4. Explain how your language's I/O library deals with chunks that split lines and characters.
 
-## The kid version
+## Think of it like this
 
 Every country has a post office, and they all deliver letters, but each one has its own forms, its own stamps and its own rules for parcels. If you write your letters on your own standard paper and let a helper fill in each post office's forms, you can switch post offices without rewriting a single letter. This page builds that helper in seven languages. Each one also builds a pretend post office for practising, so you can check your letters arrive correctly without posting anything for real.
 

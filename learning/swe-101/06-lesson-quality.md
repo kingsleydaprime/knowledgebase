@@ -4,24 +4,24 @@
 
 **Generated, not hand-written** — run `python3 learning/swe-101/scripts/audit-standard.py` from the vault root after converting a lesson.
 
-**What the check looks for:** a kid version, a "Before you start" section, a numbered "Terms used in…" list, questions with answers hidden behind a fold, and a "Practice" task. Passing the check means the sections are there — not that the lesson teaches well. That is only established by studying it closed-book, so **note anywhere you got stuck** in the review log below.
+**What the check looks for:** an everyday picture, a "Before you start" section, a numbered "Terms used in…" list, questions with answers hidden behind a fold, and a "Practice" task. Passing the check means the sections are there — not that the lesson teaches well. That is only established by studying it closed-book, so **note anywhere you got stuck** in the review log below.
 
 **Order of work:** SWE 101 core → SWE 102 core → SWE 103 core, then optional lessons. References, interview banks and exercise sets keep their own shapes and are marked n/a.
 
 <!-- AUDIT:START -->
 
-**Core lessons: 40 of 43 meet the standard. Optional: 13 of 36.**
+**Core lessons: 33 of 44 meet the standard. Optional: 15 of 36.**
 
 | Course | Week | Lane | Status | Missing | Lesson |
 |---|---|---|---|---|---|
-| SWE 101 | 1 | core | ✅ meets | — | [[backend/04-structuring-a-backend/01-layers-1/index\|index]] |
-| SWE 101 | 1 | core | ✅ meets | — | [[backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index\|index]] |
+| SWE 101 | 1 | core | 🟡 partial | practice | [[backend/04-structuring-a-backend/01-layers-1/index\|index]] |
+| SWE 101 | 1 | core | 🟡 partial | practice | [[backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index\|index]] |
 | SWE 101 | 1 | optional | ✅ meets | — | [[backend/04-structuring-a-backend/06-organising-by-layer-vs-by-feature-4/in-compiled-languages\|in-compiled-languages]] |
 | SWE 101 | 1 | optional | ✅ meets | — | [[software-engineering/01-what-software-engineering-is\|01-what-software-engineering-is]] |
 | SWE 101 | 1 | optional | ✅ meets | — | [[software-engineering/02-the-software-development-lifecycle\|02-the-software-development-lifecycle]] |
-| SWE 101 | 2 | core | ✅ meets | — | [[backend/04-structuring-a-backend/07-dependency-injection-1/index\|index]] |
+| SWE 101 | 2 | core | 🟡 partial | practice | [[backend/04-structuring-a-backend/07-dependency-injection-1/index\|index]] |
 | SWE 101 | 2 | core | ✅ meets | — | [[concepts/01-best-practices/03-testing-fundamentals/index\|index]] |
-| SWE 101 | 2 | optional | 🟡 partial | start, terms, checks, practice | [[backend/15-testing-and-hardening/02-testing-a-backend/index\|02-testing-a-backend]] |
+| SWE 101 | 2 | optional | 🟡 partial | practice | [[backend/15-testing-and-hardening/02-testing-a-backend/index\|index]] |
 | SWE 101 | 2 | optional | ✅ meets | — | [[backend/04-structuring-a-backend/07-dependency-injection-1/in-other-languages\|in-other-languages]] |
 | SWE 101 | 3 | core | ✅ meets | — | [[concepts/01-best-practices/06-coupling-and-cohesion/index\|index]] |
 | SWE 101 | 3 | core | ✅ meets | — | [[concepts/01-best-practices/07-solid-principles/index\|index]] |
@@ -29,8 +29,8 @@
 | SWE 101 | 4 | core | ✅ meets | — | [[concepts/02-design-patterns/03-behavioral-patterns/index\|index]] |
 | SWE 101 | 4 | core | ✅ meets | — | [[concepts/02-design-patterns/02-structural-patterns/index\|index]] |
 | SWE 101 | 4 | optional | ✅ meets | — | [[concepts/02-design-patterns/01-creational-patterns/index\|index]] |
-| SWE 101 | 5 | core | ✅ meets | — | [[backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/index\|index]] |
-| SWE 101 | 5 | core | ✅ meets | — | [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/index\|index]] |
+| SWE 101 | 5 | core | 🟡 partial | practice | [[backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/index\|index]] |
+| SWE 101 | 5 | core | 🟡 partial | practice | [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/index\|index]] |
 | SWE 101 | 5 | optional | ✅ meets | — | [[architecture/03-architectural-patterns/05-transactional-outbox/index\|index]] |
 | SWE 101 | 6 | core | ✅ meets | — | [[backend/15-testing-and-hardening/01-backend-best-practices/index\|index]] |
 | SWE 101 | 6 | core | ✅ meets | — | [[devops/07-observability/01-observability-fundamentals/index\|index]] |
@@ -38,7 +38,7 @@
 | SWE 101 | 7 | core | ✅ meets | — | [[cybersecurity/04-web-security/01-input-validation-and-output-encoding/index\|index]] |
 | SWE 101 | 7 | core | ✅ meets | — | [[cybersecurity/04-web-security/04-security-headers-and-same-origin-policy/index\|index]] |
 | SWE 101 | 7 | optional | ⬜ not started | kid, start, terms, checks, practice | [[devops/06-secret-management/01-secret-management\|01-secret-management]] |
-| SWE 101 | 7 | optional | ⬜ not started | kid, start, terms, checks, practice | [[backend/07-auth/01-authentication-1/index\|01-authentication-1]] |
+| SWE 101 | 7 | optional | 🟡 partial | practice | [[backend/07-auth/01-authentication-1/index\|index]] |
 | SWE 102 | 1 | core | ✅ meets | — | [[ai-engineering/02-how-llms-work/index\|index]] |
 | SWE 102 | 1 | core | ✅ meets | — | [[ai-engineering/04-calling-models/index\|index]] |
 | SWE 102 | 1 | optional | ✅ meets | — | [[ai-engineering/01-the-ai-engineer-role\|01-the-ai-engineer-role]] |
@@ -61,40 +61,41 @@
 | SWE 103 | 1 | optional | n/a | keeps its own shape | [[architecture/interview/01-system-design-round\|01-system-design-round]] |
 | SWE 103 | 2 | core | ✅ meets | — | [[architecture/02-building-blocks/02-caching/index\|index]] |
 | SWE 103 | 2 | core | ✅ meets | — | [[architecture/02-building-blocks/01-load-balancing-and-proxies/index\|index]] |
-| SWE 103 | 2 | optional | ⬜ not started | kid, start, terms, checks, practice | [[architecture/01-system-design-fundamentals/03-availability-and-reliability\|03-availability-and-reliability]] |
-| SWE 103 | 2 | optional | ⬜ not started | kid, start, terms, checks, practice | [[architecture/01-system-design-fundamentals/04-cap-and-consistency\|04-cap-and-consistency]] |
+| SWE 103 | 2 | optional | 🟡 partial | kid, start, terms, practice | [[architecture/01-system-design-fundamentals/03-availability-and-reliability\|03-availability-and-reliability]] |
+| SWE 103 | 2 | optional | 🟡 partial | kid, start, terms, practice | [[architecture/01-system-design-fundamentals/04-cap-and-consistency\|04-cap-and-consistency]] |
 | SWE 103 | 3 | core | ✅ meets | — | [[architecture/02-building-blocks/04-messaging-and-async/index\|index]] |
 | SWE 103 | 3 | core | ✅ meets | — | [[architecture/02-building-blocks/05-communication/index\|index]] |
-| SWE 103 | 3 | optional | ⬜ not started | kid, start, terms, checks, practice | [[architecture/02-building-blocks/03-databases-at-scale\|03-databases-at-scale]] |
+| SWE 103 | 3 | optional | 🟡 partial | kid, start, terms, practice | [[architecture/02-building-blocks/03-databases-at-scale\|03-databases-at-scale]] |
 | SWE 103 | 4 | core | ✅ meets | — | [[architecture/03-architectural-patterns/01-monolith-microservices-serverless/index\|index]] |
-| SWE 103 | 4 | optional | ⬜ not started | kid, start, terms, checks, practice | [[architecture/03-architectural-patterns/03-data-and-integration-patterns\|03-data-and-integration-patterns]] |
-| SWE 103 | 4 | optional | ⬜ not started | kid, start, terms, checks, practice | [[architecture/03-architectural-patterns/04-microservices-patterns\|04-microservices-patterns]] |
+| SWE 103 | 4 | optional | 🟡 partial | kid, start, terms, practice | [[architecture/03-architectural-patterns/03-data-and-integration-patterns\|03-data-and-integration-patterns]] |
+| SWE 103 | 4 | optional | 🟡 partial | kid, start, terms, practice | [[architecture/03-architectural-patterns/04-microservices-patterns\|04-microservices-patterns]] |
 | SWE 103 | 5 | core | ✅ meets | — | [[databases/04-b-trees-and-indexes/index\|index]] |
 | SWE 103 | 5 | core | ✅ meets | — | [[databases/07-join-algorithms-and-the-optimiser/index\|index]] |
-| SWE 103 | 5 | optional | ⬜ not started | kid, start, terms, checks, practice | [[databases/01-what-a-database-is\|01-what-a-database-is]] |
-| SWE 103 | 5 | optional | ⬜ not started | kid, start, terms, checks, practice | [[databases/02-the-relational-model\|02-the-relational-model]] |
-| SWE 103 | 5 | optional | ⬜ not started | kid, start, terms, checks, practice | [[databases/06-the-query-pipeline\|06-the-query-pipeline]] |
+| SWE 103 | 5 | optional | 🟡 partial | kid, start, terms, practice | [[databases/01-what-a-database-is\|01-what-a-database-is]] |
+| SWE 103 | 5 | optional | 🟡 partial | kid, start, terms, practice | [[databases/02-the-relational-model\|02-the-relational-model]] |
+| SWE 103 | 5 | optional | 🟡 partial | kid, start, terms, practice | [[databases/06-the-query-pipeline\|06-the-query-pipeline]] |
 | SWE 103 | 6 | core | ✅ meets | — | [[databases/08-transactions-and-acid/index\|index]] |
 | SWE 103 | 6 | core | ✅ meets | — | [[databases/09-mvcc-and-concurrency-control/index\|index]] |
-| SWE 103 | 6 | optional | ⬜ not started | kid, start, terms, checks, practice | [[databases/12-operating-a-database\|12-operating-a-database]] |
-| SWE 103 | 6 | optional | ⬜ not started | kid, start, terms, checks, practice | [[databases/11-replication-and-scaling\|11-replication-and-scaling]] |
+| SWE 103 | 6 | optional | 🟡 partial | kid, start, terms, practice | [[databases/12-operating-a-database\|12-operating-a-database]] |
+| SWE 103 | 6 | optional | 🟡 partial | kid, start, terms, practice | [[databases/11-replication-and-scaling\|11-replication-and-scaling]] |
 | SWE 103 | 7 | core | ✅ meets | — | [[networking/10-dns-in-depth/index\|index]] |
 | SWE 103 | 7 | core | ✅ meets | — | [[networking/11-http-evolution/index\|index]] |
 | SWE 103 | 7 | core | ✅ meets | — | [[networking/12-tls-and-transport-security/index\|index]] |
-| SWE 103 | 7 | optional | 🟡 partial | start, terms, checks, practice | [[networking/06-tcp-connection-lifecycle\|06-tcp-connection-lifecycle]] |
-| SWE 103 | 8 | core | ✅ meets | — | [[backend/01-foundations/03-the-request-lifecycle-1/index\|index]] |
-| SWE 103 | 8 | core | ✅ meets | — | [[backend/01-foundations/06-runtime-and-concurrency-models-1/index\|index]] |
-| SWE 103 | 8 | optional | ⬜ not started | kid, start, terms, checks, practice | [[networking/16-debugging-networks\|16-debugging-networks]] |
-| SWE 103 | 8 | optional | ⬜ not started | kid, start, terms, checks, practice | [[os/06-concurrency-primitives\|06-concurrency-primitives]] |
-| SWE 103 | 9 | core | ⬜ not started | kid, start, terms, checks, practice | [[backend/07-auth/07-oauth-1/index\|07-oauth-1]] |
-| SWE 103 | 9 | optional | ⬜ not started | kid, start, terms, checks, practice | [[backend/07-auth/05-authorization-1/index\|05-authorization-1]] |
-| SWE 103 | 9 | optional | ⬜ not started | kid, start, terms, checks, practice | [[cybersecurity/05-cryptography/03-hashing-and-integrity\|03-hashing-and-integrity]] |
-| SWE 103 | 9 | optional | ⬜ not started | kid, start, terms, checks, practice | [[cybersecurity/05-cryptography/05-digital-signatures-and-pki\|05-digital-signatures-and-pki]] |
-| SWE 103 | 10 | core | 🟡 partial | start, terms, checks, practice | [[architecture/04-distributed-systems/01-what-makes-distributed-systems-hard\|01-what-makes-distributed-systems-hard]] |
-| SWE 103 | 10 | core | 🟡 partial | start, terms, checks, practice | [[architecture/04-distributed-systems/04-consistency-models\|04-consistency-models]] |
-| SWE 103 | 10 | optional | 🟡 partial | start, terms, checks, practice | [[architecture/04-distributed-systems/05-replication\|05-replication]] |
-| SWE 103 | 10 | optional | 🟡 partial | start, terms, checks, practice | [[architecture/04-distributed-systems/13-partitioning\|13-partitioning]] |
-| SWE 103 | 10 | optional | 🟡 partial | start, terms, checks, practice | [[architecture/04-distributed-systems/10-distributed-transactions\|10-distributed-transactions]] |
+| SWE 103 | 7 | optional | 🟡 partial | start, terms, practice | [[networking/06-tcp-connection-lifecycle\|06-tcp-connection-lifecycle]] |
+| SWE 103 | 8 | core | 🟡 partial | practice | [[backend/01-foundations/03-the-request-lifecycle-1/index\|index]] |
+| SWE 103 | 8 | core | 🟡 partial | practice | [[backend/01-foundations/06-runtime-and-concurrency-models-1/index\|index]] |
+| SWE 103 | 8 | optional | 🟡 partial | kid, start, terms, practice | [[networking/16-debugging-networks\|16-debugging-networks]] |
+| SWE 103 | 8 | optional | 🟡 partial | kid, start, terms, practice | [[os/06-concurrency-primitives\|06-concurrency-primitives]] |
+| SWE 103 | 9 | core | 🟡 partial | practice | [[backend/07-auth/03-authentication-3/index\|index]] |
+| SWE 103 | 9 | core | 🟡 partial | practice | [[backend/07-auth/07-oauth-1/index\|index]] |
+| SWE 103 | 9 | optional | 🟡 partial | practice | [[backend/07-auth/05-authorization-1/index\|index]] |
+| SWE 103 | 9 | optional | ✅ meets | — | [[cybersecurity/05-cryptography/03-hashing-and-integrity\|03-hashing-and-integrity]] |
+| SWE 103 | 9 | optional | ✅ meets | — | [[cybersecurity/05-cryptography/05-digital-signatures-and-pki\|05-digital-signatures-and-pki]] |
+| SWE 103 | 10 | core | 🟡 partial | start, terms, practice | [[architecture/04-distributed-systems/01-what-makes-distributed-systems-hard\|01-what-makes-distributed-systems-hard]] |
+| SWE 103 | 10 | core | 🟡 partial | start, terms, practice | [[architecture/04-distributed-systems/04-consistency-models\|04-consistency-models]] |
+| SWE 103 | 10 | optional | 🟡 partial | start, terms, practice | [[architecture/04-distributed-systems/05-replication\|05-replication]] |
+| SWE 103 | 10 | optional | 🟡 partial | start, terms, practice | [[architecture/04-distributed-systems/13-partitioning\|13-partitioning]] |
+| SWE 103 | 10 | optional | 🟡 partial | start, terms, practice | [[architecture/04-distributed-systems/10-distributed-transactions\|10-distributed-transactions]] |
 
 <!-- AUDIT:END -->
 

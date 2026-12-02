@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 Mama Put's customers can sign in with a provider. Now Mama Put wants to post its daily menu to X, TikTok and Facebook for each restaurant that connects an account. Today we add `api/providers.ts`.
 
-## The kid version
+## Think of it like this
 <!-- bite: 0b4c4b51-a528-4b15-982a-27365b723b5f -->
 
 Mama Put sends a messenger to three offices with the same form. The X office takes it as it is. The TikTok office crosses out "member number" and insists it's called "member key", and only accepts forms delivered by the front gate, never the side gate. The Facebook office gives the messenger a pass that lasts an hour, which can be swapped for one lasting two months, which can be swapped for a pass for the restaurant's own page; and the two-month pass can only be renewed while it still works.

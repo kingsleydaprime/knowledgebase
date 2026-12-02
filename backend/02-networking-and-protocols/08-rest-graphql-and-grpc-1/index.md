@@ -29,7 +29,7 @@ Mama Put's phone app needs, for the Yaba branch, each dish's name and price. We'
 
 `wire/tiny-http.ts` answers `GET /menu` with JSON. That's REST already, in its simplest form.
 
-## The kid version
+## Think of it like this
 <!-- bite: 4ac1c582-b12e-4bd4-9478-87874996c62b -->
 
 You want lunch. In a **REST** restaurant there are separate counters: one for the menu, one for prices, one for photos. You walk to each one. In a **GraphQL** restaurant there's one counter and you hand over a written list: "jollof's name and price, and suya's name only". You get exactly that on one tray. In a **gRPC** restaurant, you and the cook agreed a numbered code sheet in advance, so you just say "3, 7" and he knows it means "Yaba menu, with prices".

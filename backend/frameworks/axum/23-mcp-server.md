@@ -47,7 +47,7 @@ MCP is the missing standard. The assistant asks any MCP server "what can you do?
 
 This lesson makes the read-only part: searching the menu and reading dishes. Doing things *as* Bayo (his orders, placing an order) needs him to log in, and a lot of care about an AI spending his money. That's the whole of lesson 24.
 
-## The kid version
+## Think of it like this
 <!-- bite: 92f83abc-a9f0-48c0-8fa8-979d4ef48b52 -->
 
 Bayo sends his younger brother to buy lunch. The boy can read, but he's never been to Mama Put.

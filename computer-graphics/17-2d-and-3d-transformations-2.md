@@ -22,9 +22,9 @@ You can write and compose 2D transforms as 3 × 3 homogeneous matrices and rotat
 
 A 3D transformation moves, resizes or turns an object in space, written as a 4 × 4 matrix. It is the same idea as in 2D: the extra coordinate makes translation a multiplication, so a whole chain of moves becomes one matrix. Every 3D game moves every object, every frame, this way.
 
-Next: the kid version, then the words you need.
+Next: an everyday picture, then the words you need.
 
-## The kid version
+## Think of it like this
 <!-- bite: 3972bc24-164a-42aa-acee-5f1225ada885 -->
 
 The paper shape from the last lesson is now a toy in your hand. You can still slide it and stretch it, but now you can turn it three different ways: tip it forward like a nod, spin it like a top, or roll it sideways. Each of those is its own grid of numbers, and order still matters: nod-then-spin ends differently from spin-then-nod.

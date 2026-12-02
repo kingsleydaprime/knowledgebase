@@ -31,7 +31,7 @@ Lesson 10 showed the recipe: make a model, `fit`, `predict`. This lesson shows w
 2. **Swapping**: because every model has `fit` and `predict`, trying a different model is a one-line change.
 3. **`transform`**: some steps don't predict anything, they **prepare** the data. They have `fit` and `transform`, and they join with models into **pipelines**.
 
-## The kid version
+## Think of it like this
 <!-- bite: 71715747-b068-4212-9405-4d982d9f9b72 -->
 
 Back to the apprentice. To know if Chidi is any good, Mama Put doesn't quiz him on days from his notebook: he's read those! She covers the last page, and asks him about those days. Then she can compare him with another apprentice, Bisi, on the same covered page. Whoever is fewer plates off wins.

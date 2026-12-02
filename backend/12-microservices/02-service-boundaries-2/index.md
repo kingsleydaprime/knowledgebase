@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `split.ts` asked the menu service once per dish. Today we add `fakes.ts`, four stand-in services (orders, menu, payments, customers) that each take 15 ms a call, and `page.ts`, which builds the "my order" page three ways.
 
-## The kid version
+## Think of it like this
 <!-- bite: c9ae98c1-b201-4ce9-bb8d-cec72857f875 -->
 
 A customer asks "what's in my order, and has it been paid for?" The counter boy runs to the order desk for the slip, then to the menu stall four times, once for each dish's name, then to the cashier, then to the customer desk. Seven trips, one after another.

@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `api/` has orders, problem+json errors and two versions. `GET /v2/orders` still returns the whole list. Today we add `api/offset.ts` and send the kitchen screen its pending orders a page at a time.
 
-## The kid version
+## Think of it like this
 <!-- bite: 5a39901c-6d71-42bf-bff9-08d97f9ad444 -->
 
 You're reading the Mama Put noticeboard to a friend over the phone, three notices at a time. "Read me notices 4 to 6," they say. But while you were talking, someone pinned a new notice at the very top. Now notice 4 is the one you already read out as notice 3. Your friend hears it twice.

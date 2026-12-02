@@ -30,7 +30,7 @@ Lesson 13 ended with three attacks we haven't stopped:
 
 And a few we haven't even mentioned: requests that dribble in one byte a minute to hold connections open, and responses that let a browser guess what kind of content they are.
 
-## The kid version
+## Think of it like this
 <!-- bite: 0dc2d07b-1f42-4843-88e5-5c67f99f0a9a -->
 
 Mama Put's stand is now on a busy road, not in a quiet street. So she does what any sensible seller on a busy road does:

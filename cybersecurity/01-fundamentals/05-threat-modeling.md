@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Use STRIDE to list threats systematically, at each flow and boundary.
 4. Choose a response for each threat (mitigate, eliminate, transfer, accept) and rank them.
 
-**Study route.** Kid version and §1–4, then the worked example: a full threat model of Mama Put's order flow. Keep paper handy; you'll draw.
+**Study route.** *Think of it like this* and §1–4, then the worked example: a full threat model of Mama Put's order flow. Keep paper handy; you'll draw.
 
 ## What threat modelling is
 <!-- bite: cd7490d4-f99b-43fa-9950-627b3174a0e0 -->
@@ -31,7 +31,7 @@ Every lesson so far gave you a piece: risk scoring (01), the three things to pro
 
 Without it, security is guesswork: you defend against whatever you read about last. With it, you get a short, ranked list of the threats that matter for *your* system, each with a decision about what to do. And it's cheapest at the very start: a threat found on a whiteboard costs a conversation; the same threat found after launch costs an incident.
 
-## The kid version
+## Think of it like this
 <!-- bite: 5dfc7515-3530-46ac-99d8-44f835d6331a -->
 
 Before a school trip to the beach, a good teacher sits down and thinks. What are we doing? (Taking 30 children to the sea.) What could go wrong? (Someone gets lost, someone swims too far, someone gets sunburnt.) What will we do about each? (Buddy pairs, a swimming line, sunscreen.) Did our plan work? (Count everyone on the bus home.)

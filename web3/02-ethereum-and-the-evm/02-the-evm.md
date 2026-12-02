@@ -6,7 +6,7 @@ id: bf72b7f1-6c72-4042-bc38-cf740e851281
 
 The EVM, or Ethereum Virtual Machine, is the very simple pretend computer that runs every Ethereum program. Thousands of machines run the same program and must get exactly the same answer, so it is built to be boring and predictable. This lesson looks at how it stores and works with data, and why it was built that way.
 
-## The kid version first
+## Think of it like this
 <!-- bite: f84cfe29-213d-4a44-9aa3-f3a68465be41 -->
 
 The EVM is a **very simple pretend computer**. It has no registers — just a stack you push things onto and pop them off. It has a scratchpad that's wiped after every call, and a hard drive that costs a fortune to write to. It counts every instruction and stops you when you run out of budget.

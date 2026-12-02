@@ -21,9 +21,9 @@ After this lesson you will be able to:
 3. Write structured logs that carry a request ID and never contain secrets.
 4. Rate-limit an endpoint with a token bucket, and make a payment endpoint safe to retry with an idempotency key.
 
-**Study route.** The kid version and §1–6, then the worked example — make the predictions first. The practice task is SWE 101's week 6 milestone.
+**Study route.** *Think of it like this* and §1–6, then the worked example — make the predictions first. The practice task is SWE 101's week 6 milestone.
 
-## The kid version
+## Think of it like this
 <!-- bite: 49c692be-5f36-41f7-9c52-dda725d1e462 -->
 
 Think of a good post office counter. It checks your form before taking it, and tells you **every** box you got wrong, not one at a time. When something goes wrong in the back, the clerk says "sorry, there's a problem — here's your ticket number", not the details of the broken machine. It keeps a logbook, so a supervisor can find out later what happened to ticket 4071 — but it never writes your PIN in it. One person can't hand in a thousand forms and block the queue. And if you hand the same stamped form in twice because you weren't sure it went through, they recognise it and don't send your parcel twice.

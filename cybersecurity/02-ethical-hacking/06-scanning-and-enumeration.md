@@ -21,14 +21,14 @@ After this lesson you will be able to:
 3. Enumerate a web app's hidden paths and endpoints, and say why that's the web equivalent of port scanning.
 4. Tell port scanning, enumeration and vulnerability scanning apart, and know which is noisiest.
 
-**Study route.** Kid version and §1–5, then the two worked examples (nmap on a host, directory enumeration on Juice Shop), then the practice task.
+**Study route.** *Think of it like this* and §1–5, then the two worked examples (nmap on a host, directory enumeration on Juice Shop), then the practice task.
 
 ## What scanning and enumeration is
 <!-- bite: 6f167a37-abe9-4d6c-9a9f-65ae388c3208 -->
 
 It's stage 3 of the [[cybersecurity/02-ethical-hacking/02-penetration-testing-methodology|engagement loop]], and it turns [[cybersecurity/02-ethical-hacking/03-reconnaissance|recon]]'s rough picture into a concrete list of things to attack.
 
-## The kid version
+## Think of it like this
 <!-- bite: 00e152c7-a4d2-49c0-86b5-7a3156bad4be -->
 
 Imagine checking out a building you're allowed to survey. First you walk every side and write down which doors and windows actually exist and which are open — not what's inside yet, just which openings are there (that's port scanning). Then, at each open door, you lean in and ask questions: what's this room for, how old is the lock, who has keys? (that's enumeration). By the end you don't just know "there are three open doors" — you know "the side door is a 2009 lock model with a known flaw," which is a much more useful thing to know.

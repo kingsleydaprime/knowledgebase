@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 **Study route.** Read §1–6. Before running `live.ts`, predict which mode will produce more failures, and what kind.
 
-## The kid version
+## Think of it like this
 <!-- bite: 2912025d-e9fe-47b3-b363-6c7ceff0b9ba -->
 
 Imagine asking a friend to fill in a form for you, but instead of a form you just say "write down the name, the date and the total". They write a lovely paragraph. Now you have to hunt through it for the bits you need. So next time you give them a real form, with a box for each thing and "write the date like 2026-10-15" printed beside the box. Much easier. But even with a perfect form, they could still write the wrong total in the total box. So you add the numbers up yourself before you believe it.

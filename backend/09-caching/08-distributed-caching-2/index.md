@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `cache/` has a two-level cache with one Redis behind it. Today's lab starts four Redis servers, `cache-1` to `cache-4`, and `nodes.ts` decides which one each key goes to. The "database" in this lab is a counter: every miss adds 1, which is the number we care about.
 
-## The kid version
+## Think of it like this
 <!-- bite: 729ee11c-8559-4c68-aeea-51eaaf90c1bd -->
 
 Mama Put's slips no longer fit on one counter, so she uses three: slips for some dishes on counter 1, some on 2, some on 3. The rule for which counter: add up the letters of the dish's name in a special way, divide by 3, and use the remainder.

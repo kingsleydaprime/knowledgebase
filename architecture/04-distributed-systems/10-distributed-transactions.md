@@ -13,7 +13,7 @@ A distributed transaction is a change on several computers that must happen ever
 
 Moving money from your account in one bank to an account in another bank is a good example. This lesson covers the two main ways of doing this and where each one can go wrong.
 
-## The kid version first
+## Think of it like this
 <!-- bite: c328c13b-e35d-4fe5-b5c2-47d34b39ae4e -->
 
 You want to move **$50 from your piggy bank to your sister's piggy bank** — but the two banks are in **different rooms**. The rule you need is **"both change, or neither does"**: it must never happen that $50 leaves yours and *doesn't* arrive in hers (money vanished) or arrives *without* leaving yours (money duplicated). Easy when both banks are on your desk. Hard when a room can get **locked** (a machine or network fails) *right in the middle*. Two ways people handle it:
@@ -78,7 +78,7 @@ Atomicity is "all-or-nothing per transaction." **Isolation** is the *other* half
 
 Here are the anomalies from the table in plain pictures, and how databases avoid blocking.
 
-*Kid version of the anomalies:* a **dirty read** is peeking at a change someone might still erase; a **non-repeatable read** is the price changing while you're still shopping; **write skew** is two doctors each going off-call because they each saw *the other* was still on — individually fine, together nobody's covering.
+*Everyday picture of the anomalies:* a **dirty read** is peeking at a change someone might still erase; a **non-repeatable read** is the price changing while you're still shopping; **write skew** is two doctors each going off-call because they each saw *the other* was still on — individually fine, together nobody's covering.
 
 **MVCC (Multi-Version Concurrency Control)** is how modern databases give strong isolation without everyone blocking on locks: keep **multiple versions** of each row, and give each transaction a consistent **snapshot** (as of its start). Readers never block writers and vice-versa — they just read the version their snapshot points to. MVCC powers snapshot isolation and serializable-snapshot isolation in Postgres, Oracle, and the [[architecture/04-distributed-systems/11-modern-distributed-transactions|distributed databases]] in the next note. **Serializability** (isolation's strongest) and **linearizability** ([[architecture/04-distributed-systems/04-consistency-models|consistency's strongest]]) together are **strict serializability** — what Spanner offers.
 

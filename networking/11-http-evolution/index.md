@@ -25,7 +25,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–3 cover HTTP/1.1. Stop at the predictions in sections 3 and 5 and try them before reading on. Section 7 is the lab. Then read [[networking/12-tls-and-transport-security/index|TLS]], which this connection runs inside.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 4d81ed50-e436-4309-9602-445ae0ffdf21 -->
 
 You're ordering from a shop by post.

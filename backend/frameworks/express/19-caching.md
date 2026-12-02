@@ -27,7 +27,7 @@ Count the menu requests. Every phone that opens the app asks for `GET /v2/menu`.
 
 Postgres can handle it today. But it's work for nothing, it makes every other query (placing orders, which matter more) wait in line behind it, and the day Mama is featured on a food blog, it won't handle it.
 
-## The kid version
+## Think of it like this
 <!-- bite: 590c2a50-56b3-48f3-80f7-2e5b0d676892 -->
 
 Ada asks Mama "how much is jollof?". Mama checks her notebook: ₦1,500. Bayo asks the same. Mama checks the notebook again. Then Chidi.

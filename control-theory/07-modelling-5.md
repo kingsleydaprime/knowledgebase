@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Every modelling lesson so far assumed the plant was linear and that we knew its numbers. Neither is quite true. Real drag isn't a straight line in speed, and some plants are too messy to write down at all. Linearisation and identification are how engineers get a usable transfer function anyway.
 
-## The kid version
+## Think of it like this
 <!-- bite: 3947b1e9-73bd-4899-95ad-2499d24ea02e -->
 
 The Earth is round, but a map of your street can be flat, because over a short distance the curve doesn't show. Linearising is drawing that flat map around the point where the machine usually runs. And when you can't survey the land at all, you walk it and measure: that's identification.

@@ -19,7 +19,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–4 (build, improve), then do the 2-opt check question by hand. Then metaheuristics and evaluation.
 
-## The kid version
+## Think of it like this
 <!-- bite: 9155c72e-46ce-4d4b-bb97-b6f1748164f1 -->
 
 You need to visit eight friends' houses and get home, walking as little as possible. A quick plan: always walk to the nearest house you haven't visited yet. That's fast and pretty good, but sometimes it leaves you a long walk at the end. So you look at your map for two paths that cross each other, and swap them so they don't — that always makes the route shorter. Keep un-crossing until nothing crosses. **Heuristics are quick, sensible rules for getting a good answer, plus ways of polishing it.** They don't promise the best answer, but they finish before tea.

@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `app/` has a multi-stage `Dockerfile`. Today `server.ts` reads `PORT`, `GREETING` and `HANDLE_SIGTERM` from the environment and can drain on `SIGTERM`, and `Dockerfile.wrapped` starts the same server through a shell, as many real images do.
 
-## The kid version
+## Think of it like this
 <!-- bite: d68aba39-278e-4982-8257-dcfde115b9bb -->
 
 Mama Put sends the same packed box to both kitchens, with a note pinned on the door of each: "this is the Yaba kitchen, open at 7". The box doesn't change; the note does.

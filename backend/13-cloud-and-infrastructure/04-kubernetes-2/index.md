@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `deployment.yaml` keeps 3 pods and nothing else. Today `server.ts` (shown in full below) answers `/health/ready` and `/health/live`, drains for `DRAIN_MS` after `SIGTERM`, and can be broken on purpose. `deployment-plain.yaml` is lesson 03's Deployment, and the new `deployment.yaml` adds probes, a strategy, a clean stop and resources.
 
-## The kid version
+## Think of it like this
 <!-- bite: dfe9aa91-352a-4135-bc5b-b3276febc392 -->
 
 The manager now pops into each kitchen every two minutes and asks two questions. "Can you take an order?" A cook who's still lighting her stove, or packing up, says no, and the waiter stops sending her orders for now. "Are you all right?" A cook who twice doesn't answer at all gets sent home and replaced.

@@ -39,7 +39,7 @@ Everything is in `main.rs`: the dish types, the menu behind `Arc<Mutex<>>`, six 
 
 And there's no line between HTTP and Mama's rules. `add_dish` takes a dish with a price of ₦0 and stores it happily, because there's nowhere obvious for a rule to live. If there were, it would end up inside a handler, and the background jobs in lesson 18, which have no HTTP request, couldn't use it.
 
-## The kid version
+## Think of it like this
 <!-- bite: b8a7ee75-3df1-4af6-bcb8-86f546152d22 -->
 
 When Mama started, she did everything at one table: took the money, cooked, served, washed plates. When the queue grew, she gave each job its own place. The money box by the front. The pots at the back. The plates in a basin to the side.

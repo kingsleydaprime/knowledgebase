@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `scale/` has copies sharing a port and state in Redis. Today we add `kitchen.ts`, a backend that answers one request at a time at a speed we set, and `balancer.ts`, a load balancer with two rules for choosing. The lab runs 9 customers placing 10 requests each, against kitchens that take 20, 20 and 200 ms.
 
-## The kid version
+## Think of it like this
 <!-- bite: 954d52ac-c490-4ee3-b255-37e6f2177022 -->
 
 Mama Put now has three cooks in three kitchens, and a waiter at the door. Two cooks take two minutes a plate; the third is new and takes twenty.

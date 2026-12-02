@@ -31,7 +31,7 @@ The course gives two tools for this. The **free-body diagram** looks at one mass
 
 The running example is the notes' **translational mass–spring–damper**: a mass M hanging from a fixed ceiling by a spring K and a damper f side by side, with a force F(t) on the mass.
 
-## The kid version
+## Think of it like this
 <!-- bite: 1823921a-5e80-4aa3-b03c-68c8c49904fc -->
 
 Imagine you are the mass, hanging from the ceiling. To find out how you will move, you list everyone pulling on you: someone below pulling you down (the force F), a spring above pulling you back up the further you go, and a honey-pot damper above fighting you the faster you go. Whatever is left over after all those pulls is what makes you speed up. Writing down that list, with arrows, is the free-body diagram.

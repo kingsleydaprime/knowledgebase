@@ -68,7 +68,7 @@ It works. But look at what's coming:
 
 Write a table, a loop and a lease for each, and you have five little queues, each with its own bugs. Time for a real one.
 
-## The kid version
+## Think of it like this
 <!-- bite: 054f94aa-9478-4dc4-8211-e686c9a9b293 -->
 
 At Mama Put, the person who takes your order isn't the person who cooks it. The waiter writes your order on a slip and pins it to the board in the kitchen. Then he's free to take the next customer's order.

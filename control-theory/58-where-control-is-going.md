@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 You've now covered the core of control: classical loops, state space, optimal control, digital implementation and nonlinear systems. This short last lesson is an honest map of the frontier, so you know where each new idea sits relative to what you've learned, and what's hype.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7601e50d-b8a7-4bf3-b0db-7ffd33297d24 -->
 
 Two ways to learn to ride a bike: read the physics and work out exactly how to balance, or just keep trying and falling until your body figures it out. Engineers used to do only the first. Now computers can do the second, millions of falls in a simulator. The best riders use both: the physics for what's certain, practice for what isn't.

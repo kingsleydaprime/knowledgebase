@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Run Suricata against your own Juice Shop, write two rules of your own, and catch your own scan and SQL injection.
 4. Explain why encryption hides attacks from a network IDS, and what to do about it.
 
-**Study route.** Kid version and §1–4, then the worked example on your laptop (no VPS needed).
+**Study route.** *Think of it like this* and §1–4, then the worked example on your laptop (no VPS needed).
 
 ## What intrusion detection is
 <!-- bite: b2a94dcd-3d7a-4256-975e-4ba6f4eed3cc -->
@@ -31,7 +31,7 @@ Remember how every finding in the ethical-hacking section ended? "What would hav
 
 The firewall from lesson 01 can't help there. It allowed port 3000 (or 443 on the VPS) on purpose, so the attack looked like any other visit. An **IDS** reads what's *inside* the allowed traffic and asks: does this look like an attack? In this lesson you run one, write the rules that catch your own scan and your own SQL injection, and close the loop the ethical-hacking section opened.
 
-## The kid version
+## Think of it like this
 <!-- bite: 2c7b9624-3561-458b-9bbe-c16a2bd8dd66 -->
 
 Picture the gate man from lesson 01 again. He lets visitors to house 3 in, as he should. But inside the estate there's a security camera with someone watching it. When a "visitor" walks past house 3 and starts trying every back door, the person at the camera spots it and radios for help.

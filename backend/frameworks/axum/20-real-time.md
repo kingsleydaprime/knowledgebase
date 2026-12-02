@@ -30,7 +30,7 @@ The kitchen has a tablet on the wall. Right now its page would have to ask `GET 
 
 Mama wants the screen to show each paid order the moment it's paid, and Ada's app to change to "ready" the moment the cook taps it.
 
-## The kid version
+## Think of it like this
 <!-- bite: a0cdd442-58f5-45bd-9512-094a5c454738 -->
 
 At a busy buka, there are two ways to know when your food is ready. You can keep walking up to the counter: "is mine ready? is mine ready?" That's polling. Or Mama can call out your name when it's done. That's real-time.

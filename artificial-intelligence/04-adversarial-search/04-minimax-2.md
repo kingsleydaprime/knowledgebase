@@ -25,7 +25,7 @@ In part 1 you backed up values through a tree by hand, level by level. A program
 
 The cost is the problem. For chess, the tree has about $10^{154}$ positions. So this lesson also covers the fix every real game program uses: stop at a fixed depth, and *estimate* the positions there instead of playing them out to the end.
 
-## The kid version
+## Think of it like this
 <!-- bite: 5109f5c3-1208-4233-a951-dfb5c44e95f8 -->
 
 When you play draughts with a friend, you don't think through every move to the end of the game. You think "if I move here, they'll probably take there, then I can jump two pieces", maybe three moves ahead, and then you just look at the board and judge: "I'll have more pieces, that's good for me." That last judgement is an evaluation function. Minimax with a cut-off is exactly how you already play.

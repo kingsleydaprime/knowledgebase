@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `orders.ts` is tested against the real database. Today `rules.ts` holds three pieces of Mama Put: password reset links that last an hour, an "is this order from today?" check, and `GET /orders/:id`, each written so a test can supply the clock or the caller.
 
-## The kid version
+## Think of it like this
 <!-- bite: f66eebe4-98a4-4d51-aa00-c5295e56669e -->
 
 Mama Put's vouchers say "valid for one hour". To check the till refuses an old voucher, nobody wants to stand there for an hour. So she sets the till's clock forward by hand and tries it.

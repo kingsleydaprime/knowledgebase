@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Name your ecosystem's image libraries, and why you might not need them just to identify a file.
 3. Say how your language rounds a half, and when that changes a result.
 
-## The kid version
+## Think of it like this
 
 Every image file starts with a short secret handshake: a PNG always begins with the same eight bytes, a JPEG with three others. Six people check the handshake, each reading the bytes with their own tools. Some read numbers starting from the biggest end, some from the smallest, depending on the file type, and they all have to read them the same way to get the same width and height.
 

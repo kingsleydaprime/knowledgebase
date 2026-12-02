@@ -29,7 +29,7 @@ The ML toolkit is the set of software tools machine learning engineers use every
 
 Next: why Python, then the core libraries one by one, each used on Mama Put's data.
 
-## The kid version
+## Think of it like this
 <!-- bite: 6c995143-2e01-485e-a115-e5f458c74a1a -->
 
 Mama Put doesn't cook with one tool. She has a knife for cutting, a pot for boiling, a sieve for washing rice, and a big spoon for serving. Each tool does one job well, and she uses them together.

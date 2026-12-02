@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 **Study route.** §1–6 are the patterns; §5 (State) and the worked example are the heaviest. Make the prediction before running the example.
 
-## The kid version
+## Think of it like this
 <!-- bite: aca5f294-1dfc-4fe3-9496-f57a08b06c9f -->
 
 At a football match, the referee blows the whistle, and everyone who cares reacts — players stop, the crowd cheers, the scoreboard updates. The referee doesn't tell each person what to do; **they just blow the whistle, and whoever is listening responds.** That's the observer pattern. And the game itself has stages — before kick-off, playing, half-time, finished — and what's allowed depends on the stage: you can't score at half-time. That's the state pattern.

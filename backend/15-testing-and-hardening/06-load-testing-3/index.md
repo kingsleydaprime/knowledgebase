@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `stages.ts` ran rates for seconds. Today `server.ts` adds a login that hashes with scrypt, a menu that can leak, and a WebSocket endpoint with a broadcast; `pool.ts` holds a token pool and a helper that opens many WebSockets.
 
-## The kid version
+## Think of it like this
 <!-- bite: 35fe123f-73fc-4bc0-8642-c69844180d76 -->
 
 The kitchen handles Friday lunch fine for an hour. But one cook drops a spoon behind the stove every few minutes and never picks it up. After an hour nobody notices; after a week of lunches, the stove is surrounded by spoons and the cooks can't get to it. Only a long practice shows it.

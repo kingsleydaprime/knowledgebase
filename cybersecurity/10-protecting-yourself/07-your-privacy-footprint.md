@@ -21,7 +21,7 @@ After this lesson you will be able to:
 3. Apply the highest-value habits — severing the link between public facts and account access.
 4. Tell what's worth doing from what's sold to you.
 
-**Study route.** Kid version and §1–2, then the practice task: the privacy habits that remove an attack path.
+**Study route.** *Think of it like this* and §1–2, then the practice task: the privacy habits that remove an attack path.
 
 ## What your privacy footprint is
 <!-- bite: b7133877-3392-47c0-9af7-c681368df88a -->
@@ -30,7 +30,7 @@ This is the quieter of the six-plus topics, and it connects two things people tr
 
 Your birthday, first school, mother's maiden name, pet, employer, street — those aren't just personal details. They're the *answers to security questions*, and the ingredients of a phone call that sounds like it's really from your bank. This lesson covers where your data already is (and what can't come back), the practical fix (not hiding your life, but severing the link between public facts and account access), and an honest split of what's worth doing from what's sold to you.
 
-## The kid version
+## Think of it like this
 <!-- bite: 8bc9c3e9-01c8-4125-8e72-15b777b91829 -->
 
 Imagine a con artist who, before knocking on your door, reads everything about you from a notice board in the town square: your name, your dog, where you went to school, when your birthday is. Now when they knock, they can say *"Hi, it's about Rex, and I know it's nearly your birthday"* — and you believe them, because how would a stranger know that? The facts themselves are harmless. The danger is that they make the *next lie* believable.

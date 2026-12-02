@@ -13,7 +13,7 @@ Testing distributed systems is finding bugs that only appear with bad timing, lo
 
 These bugs rarely show up in normal testing, so you can't wait to stumble on them. This lesson covers the methods engineers use to cause the bad timing on purpose.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 2bfb5fd4-cd31-4b5a-982d-34354f920b43 -->
 
 Imagine a toy that works *perfectly* every time you play with it gently on the carpet — but breaks **only** if you drop it, on the corner, while the battery is low, at the same moment your sister bumps the table. You'll never find that bug by playing normally. You'd have to **deliberately try to break it in the meanest ways**, at the worst possible moments, over and over.

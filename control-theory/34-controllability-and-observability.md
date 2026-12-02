@@ -28,7 +28,7 @@ Lesson 21 warned that cancelling an unstable pole hides it without removing it. 
 
 Before designing any controller in lesson 35, you check both. If either fails on an unstable part of the system, no controller in the world will save it.
 
-## The kid version
+## Think of it like this
 <!-- bite: 8a145203-226a-4f68-97d9-2935a4fb0c16 -->
 
 You're steering a shopping trolley with one stuck wheel. You can push it forward and back fine, but however you push, you can't make it go sideways. That direction is **uncontrollable**. Now you're in a car with only a speedometer, no map, no windows. You know exactly how fast you're going, but not *where* you are. Your position is **unobservable**.

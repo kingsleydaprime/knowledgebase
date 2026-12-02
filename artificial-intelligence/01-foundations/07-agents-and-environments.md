@@ -27,7 +27,7 @@ An agent is anything that takes in information about its surroundings and does s
 
 The course slides put it in one line: **an agent is an entity that perceives and acts.** The rest of this lesson builds that line out into something you can design with.
 
-## The kid version
+## Think of it like this
 <!-- bite: 4c596c6a-7e1c-4f57-b6a6-bfe789509b89 -->
 
 A robot vacuum is an agent. Its bump sensor and dirt sensor tell it what's going on: "I hit a wall", "this spot is dirty". Its little brain decides: "turn left", "suck harder here". Its wheels and brush carry that out. Then it senses again, decides again, acts again, all day long. Every AI system in this subject works the same way: sense, decide, act, repeat.

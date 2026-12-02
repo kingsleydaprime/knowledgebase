@@ -19,7 +19,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–3 (EOQ) with a pencil; stop and derive the formula yourself. Then sections 4–5.
 
-## The kid version
+## Think of it like this
 <!-- bite: cab120e3-0381-4a9a-832d-e22c72956380 -->
 
 You keep snacks in your cupboard. Every trip to the shop is a hassle, so you'd like to buy a lot at once. But a huge pile of snacks takes up space and some go stale. Buy too little and you're always at the shop; buy too much and the cupboard is full of stale crisps. **Inventory models find the amount to buy each time that balances the hassle of shopping against the cost of keeping stuff.** And because you never know exactly how many snacks you'll eat this week, they also tell you how many spare to keep so you don't run out.

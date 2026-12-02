@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Lesson Steady-State Error 1 assumed unity feedback ($H = 1$) and a reference as the only input. Real loops break both: sensors have their own dynamics and gains, so $H \ne 1$, and disturbances act on the plant. This lesson extends the error calculation to both.
 
-## The kid version
+## Think of it like this
 <!-- bite: b27e2bc8-1884-4d88-a8f6-d071f46bed6a -->
 
 You're steering a boat towards a buoy using a compass that reads a few degrees off. You'll faithfully steer to where the compass says the buoy is, and miss the real one. A non-unity feedback path is like that compass. And a side current pushing the boat is a disturbance: how much it pushes you off depends on how hard you steer back, and on where your steering acts.

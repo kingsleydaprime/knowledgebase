@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 Section 11's events stayed in one database and were read there. Now they have to reach other services through a broker. Today we add `outbox.sql`, `orders` and `outbox`, and `outbox.ts`, with a stand-in broker, both ways of placing an order, and the relay.
 
-## The kid version
+## Think of it like this
 <!-- bite: a7f64c25-628a-4a3c-981d-df824ad13f37 -->
 
 The order counter writes each order in the book, then runs across the yard to shout it to the kitchen. One day the counter boy trips after writing an order and before shouting it. The order is in the book; the kitchen never cooks it; the customer waits for ever.

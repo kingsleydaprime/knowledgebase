@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Find where your HTTP client pools connections, and the common mistake that defeats it.
 3. Read and write HTTP/1.1 messages by hand: request line, headers, the blank line, and a body framed by length or by chunks.
 
-## The kid version
+## Think of it like this
 
 Five post offices all deliver the same letters, by the same rules. One also offers a fast lane where many letters travel together in one van (HTTP/2). One offers the fast lane for sending but not for receiving. Two have only the ordinary counter. And one has no counter at all, so you have to build it yourself from a table, a stamp and a bag, after which you really understand what a counter does.
 

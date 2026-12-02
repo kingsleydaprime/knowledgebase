@@ -28,7 +28,7 @@ After this lesson you will be able to:
 
 Paystack works in **kobo**, not naira (₦1 is 100 kobo), and the phone team wants prices as `{"amount": 150000, "currency": "NGN"}`, so they can show "₦1,500.00" properly and one day sell in another currency. That changes the shape of every dish and every order in every response. But last month's app, on thousands of customers' phones, reads `priceNaira`. Change it, and their app shows nothing, or worse, the wrong price. Don't change it, and the new app can't move forward.
 
-## The kid version
+## Think of it like this
 <!-- bite: 744320f7-8508-43cf-aca7-8d319bbd49f4 -->
 
 Mama prints a new menu card, with prices in a new style. But some regulars still carry last year's card, folded in their pockets, and order from it. So for a while, Mama keeps both cards at the stall. Same pots, same food, same kitchen. Just two cards.

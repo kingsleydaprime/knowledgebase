@@ -30,7 +30,7 @@ Once you've done it by hand, a whole class of bugs stops being mysterious: a req
 
 `wire/order-server.ts` speaks our own little protocol: one `ORDER jollof 2` per line. Only `nc` understands it. A browser, a phone app or `curl` speaks HTTP, so to them our server is useless. We'll keep the same idea (read bytes, find where the message ends, answer) but use HTTP's rules.
 
-## The kid version
+## Think of it like this
 <!-- bite: 468f35c7-e2ed-4f64-bd11-71748bc1f77b -->
 
 Filling a form at the bank: the top line is what you want ("Withdrawal"). Then there are boxes: name, account number, how much. Then you leave a gap, and below it you attach the documents. And in one box you write "3 pages attached", so the cashier knows when she has them all.

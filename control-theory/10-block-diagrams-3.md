@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Lesson 01's car met a hill: a **disturbance**, a second input that nobody chose. Every real loop has some: wind on a drone, load torque on a motor, an open door on a heated room. Block diagrams show them as a second arrow into a summing point. This lesson finds the output when both the reference and the disturbance act at once.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7c65e4f6-48d8-4258-ba94-f10713f6d35d -->
 
 Two people push a swing at once. To work out how far it goes, figure out how far each push alone would move it, then add the two. That works because the swing (for small pushes) is linear: each push's effect doesn't change the other's.

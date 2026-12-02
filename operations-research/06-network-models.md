@@ -20,7 +20,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–2, then max flow (section 4) with a pencil. Stop and do check question 2. Then assignment, project scheduling and the code.
 
-## The kid version
+## Think of it like this
 <!-- bite: 91059357-f3bd-4f8b-a390-5a7513bc1a97 -->
 
 Picture the water pipes under a town. Water goes in at the reservoir and comes out at the taps; every pipe has a maximum it can carry, and what flows into a junction must flow out of it. Lots of questions are really pipe questions: the shortest way for one drop to get through, the most water the whole system can push per second, the cheapest way to deliver what each tap needs. **Network models are those pipe questions, and they turn out to be the easiest optimisation problems there are.**

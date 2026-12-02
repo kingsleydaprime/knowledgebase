@@ -27,7 +27,7 @@ Think of an exam timetable. Nobody cares about the order in which you shuffled e
 
 Your slides call these problems where only the final state matters, not the path to it. For them, we don't need a frontier or a search tree. We can keep just *one* state, and keep improving it. That's **local search**. It uses almost no memory and works on enormous problems, but it gives up the guarantee of finding the best answer.
 
-## The kid version
+## Think of it like this
 <!-- bite: b9214d62-c60d-4bce-ba06-fa51b6582a50 -->
 
 You're standing on a hillside in thick fog and you want to reach the top. You can't see the summit, only the ground right around your feet. So you feel which direction slopes upward most steeply and take a step that way. Then again. And again. When every direction around you slopes down, you stop: you're at a top.

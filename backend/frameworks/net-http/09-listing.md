@@ -35,7 +35,7 @@ Lesson 8 ended with a picture of Mama Put six months from now: thousands of orde
 
 Remember the rule from [[backend/frameworks/net-http/02-routing|lesson 2]]: the path says **which thing**, the query says **how you want it**. All four wishes are "how", so they're all query parameters, on two routes: `GET /menu` and a new kitchen route, `GET /orders`.
 
-## The kid version
+## Think of it like this
 <!-- bite: 3b79abce-e747-4867-9833-f05725750d31 -->
 
 Mama's order notebook has hundreds of pages. When the kitchen asks "what's still waiting?", she doesn't read out the whole book. She flips to the waiting ones (filtering), starts from the oldest (sorting), reads twenty (a page), and puts her finger on the last one she read, so next time she carries on from there (a cursor).

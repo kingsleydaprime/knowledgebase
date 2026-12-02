@@ -6,7 +6,7 @@ id: 2f4ef1bb-e497-4b29-b634-7190fbe63b3e
 
 Gas is the price you pay for each step of work the Ethereum computer does for you. It is a bit like a prepaid meter: you load a limit before you start, the meter counts down as the work runs, and you get the change back if it finishes early. This lesson explains why every action has a price and how fees are worked out.
 
-## The kid version first
+## Think of it like this
 <!-- bite: a7323049-5e97-4084-8992-f8123cc0d635 -->
 
 Every instruction has a price. Before your transaction runs, you say **"I'll allow at most this much"** and you pre-pay it. The machine counts down as it works. If it finishes, you get the change back. If it runs out mid-way, **the work is undone but the money is gone.**

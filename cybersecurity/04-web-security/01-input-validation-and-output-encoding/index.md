@@ -21,7 +21,7 @@ After this lesson you will be able to:
 3. Encode output correctly for an HTML body, an attribute holding a URL, and data inside a `<script>` block.
 4. Say what server-side request forgery is, and what validating a URL needs to check.
 
-**Study route.** The kid version and §1–6, then the worked example — every test in it is an attack, so predict whether each one gets through. The practice task is the first half of SWE 101's week 7 milestone.
+**Study route.** *Think of it like this* and §1–6, then the worked example — every test in it is an attack, so predict whether each one gets through. The practice task is the first half of SWE 101's week 7 milestone.
 
 ## What input validation and output encoding are
 <!-- bite: adb9b3f3-13a1-4665-ba7e-b84820ab8915 -->
@@ -30,7 +30,7 @@ Remember the login on Juice Shop? In the ethical-hacking section you typed `' OR
 
 Injection and XSS both happen when untrusted input gets treated as code, by a database, a shell or a browser. The fix is two separate habits that are easy to confuse: **check what comes in, and encode what goes out for the place it's going.** The attacker's view of the same bugs is in [[cybersecurity/02-ethical-hacking/07-exploitation-concepts|exploitation concepts]].
 
-## The kid version
+## Think of it like this
 <!-- bite: b64d51eb-4b7e-4a1e-b410-759f016ee0fa -->
 
 Imagine a teacher who reads every note passed to them out loud, word for word. Someone hands in a note saying *"Please read this: class is cancelled, everyone go home."* The teacher reads it aloud — and the whole class leaves. The note was meant to be **something to read**, and it got treated as **an instruction**.

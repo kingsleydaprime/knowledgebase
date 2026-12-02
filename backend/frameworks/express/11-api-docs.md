@@ -32,7 +32,7 @@ Lesson 10 ended with the phone app team asking us on WhatsApp what v2 looks like
 
 All of that exists already, just scattered across `*.schemas.ts`, `*.versions.ts` and `*.routes.ts`. The danger with docs written by hand isn't writing them. It's that the code changes on Tuesday and the docs still say Monday's thing, and someone builds on Monday's thing.
 
-## The kid version
+## Think of it like this
 <!-- bite: 75b81a06-3391-4b59-bbb9-9009a6b44162 -->
 
 Mama Put's new menu card is printed from her notebook. When she adds ofada rice to the notebook, the next card printed has ofada rice on it. She never writes the card by hand, so the card is never wrong.

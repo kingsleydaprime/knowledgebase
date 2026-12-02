@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 **Study route.** Read §1–4, do the prediction in the worked example before reading its answer, then the practice task.
 
-## The kid version
+## Think of it like this
 <!-- bite: 69b0fee5-b78b-402e-ac5f-347ef646f01c -->
 
 Think of models like vehicles. A bicycle, a van, a bus and a lorry each suit different jobs, and you'd pick by the job, not by which is newest. You can also rent or own. Renting a van (a hosted model) means someone else maintains it and you pay per trip, and you get the newest model. Owning one (running a model yourself) costs more up front, it's slower to get the newest, but each trip is nearly free and nobody else sees what you carry.

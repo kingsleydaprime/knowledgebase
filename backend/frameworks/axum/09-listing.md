@@ -41,7 +41,7 @@ cargo add serde_json --features preserve_order
 
 And the kitchen has no list of orders at all. It can look one up by id, if it knows the id.
 
-## The kid version
+## Think of it like this
 <!-- bite: 6b0faad1-11cc-47c5-ba78-e650fbd81433 -->
 
 Mama's order notebook has hundreds of pages. When the kitchen asks "what's still waiting?", she doesn't read out the whole book. She flips to the waiting ones (filtering), starts from the oldest (sorting), reads twenty (a page), and puts her finger on the last one she read, so next time she carries on from there (a cursor).

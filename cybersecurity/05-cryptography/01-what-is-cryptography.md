@@ -21,7 +21,7 @@ After this lesson you will be able to:
 3. Explain Kerckhoffs's principle, and why a secret algorithm is a warning sign.
 4. Tell encoding, encryption and hashing apart on sight, and decode a JWT to prove encoding hides nothing.
 
-**Study route.** Kid version and §1–4, then the worked example in your terminal. It takes ten minutes.
+**Study route.** *Think of it like this* and §1–4, then the worked example in your terminal. It takes ten minutes.
 
 ## What cryptography is
 <!-- bite: 15f9639b-7a00-4179-8bd6-569e604bde82 -->
@@ -30,7 +30,7 @@ You've already leaned on cryptography all through this course without stopping t
 
 This section opens the box. This first lesson is the map: the four jobs cryptography does, the two families of tools, the one rule every good design follows, and the three words people mix up most. The next five lessons take the tools one at a time, and every one has something you run.
 
-## The kid version
+## Think of it like this
 <!-- bite: e508bec3-eb98-4e6c-ac6e-955b3775b6ad -->
 
 Imagine passing notes in class with a friend. You want three things. The teacher who grabs the note can't read it, so you write it in a code only you two know. Nobody can change "meet at 3" into "meet at 4" without you noticing, so you add a check mark that only works for the real words. And your friend knows the note really came from you, so you sign it in a way nobody else can copy.

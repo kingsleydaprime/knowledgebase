@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `api/` has orders, errors, versions, pages and a rate limiter, and the limiter now tells clients to come back later. When the chops app does come back with a `POST /orders`, nothing stops a duplicate. Today we add `api/idempotency.ts`.
 
-## The kid version
+## Think of it like this
 <!-- bite: 9174fd4c-8c1d-4050-9ea0-1a00063fbb36 -->
 
 You send your little brother to buy one plate of jollof, and give him a ticket with a number on it. He pays, but drops the plate on the way home. You send him back with the **same ticket**. The seller looks at the number and says "I've served this ticket. Here's your receipt again" and doesn't charge you twice.

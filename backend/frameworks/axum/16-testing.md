@@ -37,7 +37,7 @@ cargo add --dev futures
 
 There are 25 tests, and they grew one lesson at a time. Some test a function (`camel_case`, the policy), some a service on a real database (the last plate), two test the whole app with `oneshot` (the docs, the sunset). Each whole-app test built its own `AppState` by hand, and after lessons 12 to 15 that's twelve fields. Nothing checks, through the actual routes, that Ada gets a 403 on the kitchen's routes, that a reused refresh token ends her sessions, or that a retried order is the same order.
 
-## The kid version
+## Think of it like this
 <!-- bite: a4198271-390b-4ada-81a5-d18e47c03782 -->
 
 Mama doesn't taste every grain of rice. She tastes the stew at the end of cooking, because that's what customers eat. But she also checks the salt before it goes in, because a whole pot of salty stew is expensive to throw away.

@@ -24,7 +24,7 @@ The next eight lessons give you six search methods. You'll want to know which on
 
 There are four, and they come straight from the course slides. Two are about the answer you get. Two are about what it costs you to get it.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7b254f95-9f20-426f-92b4-adedfd5334af -->
 
 Say you're choosing how to look for your lost keys. You'd ask four things. Will this way definitely find them, if they're in the house? Will it find them by the shortest walk? How long will it take? And how much do I have to remember as I go: just "I'm in the bedroom", or a whole list of every drawer I still have to open? Those four questions are exactly how search methods are compared.

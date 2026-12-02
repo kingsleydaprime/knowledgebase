@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 The coordinator in `tpc.ts` made two databases one transaction, and locked them when it died. Today we add `saga.sql`, three databases (orders, payments with wallets, the kitchen with stock), and `saga.ts`: `runSaga`, the orchestrator, and `placeOrderSaga`, the four steps of placing an order.
 
-## The kid version
+## Think of it like this
 <!-- bite: bd982d52-ef13-43d0-9791-1b11038bfb2c -->
 
 A customer orders two jollof and pays from her wallet. The counter writes "order 3: pending". The cashier takes ₦30 from her wallet. The kitchen goes to reserve two portions and finds the pot empty.

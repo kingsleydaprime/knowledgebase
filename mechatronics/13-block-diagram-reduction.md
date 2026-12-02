@@ -35,7 +35,7 @@ It has only three kinds of part:
 
 Reduction is just algebra on those three parts, and the running examples are the five diagrams from SSG 415 Quiz 1.
 
-## The kid version
+## Think of it like this
 <!-- bite: 56b45c64-c6df-49ec-a7dd-77a647ac726b -->
 
 Imagine passing a message along a line of friends. Each friend changes it a bit in their own way — one doubles every number, one halves it. Two friends in a row act like one friend who does both changes. Now suppose the last friend shouts the result back to the first, who uses it to correct what they say next. Reduction is working out the single "super-friend" who would produce the same final message straight from the first.

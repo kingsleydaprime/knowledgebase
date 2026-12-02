@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/model/` has the split design from Normalisation 1: customers, dishes and orders, each order holding one dish. Real orders hold several dishes, and real deliveries have fees. Today we add both, three times over: first written badly, then checked, then fixed.
 
-## The kid version
+## Think of it like this
 <!-- bite: b78a1be3-26e0-4009-af55-4e3c60c1118c -->
 
 Ask "if I know this, do I know that?". If you know a child's class, do you know their class teacher? Yes: everyone in Primary 4B has Mrs Okafor. So "teacher" depends on "class", and the school should write "4B: Mrs Okafor" once, in the list of classes. It shouldn't write it on every child's report card.

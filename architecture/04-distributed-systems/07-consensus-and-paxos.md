@@ -13,7 +13,7 @@ Consensus is how a group of computers agrees on one value, even when some of the
 
 It is like a group of friends picking one restaurant by majority vote over text. Paxos is a well-known method for doing this safely, and this lesson explains how it works.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 195421f0-7851-4162-bd9a-dd9e343893de -->
 
 A group of friends has to pick **one** restaurant, and they'll all go to whatever gets picked. Trouble: some friends might **leave partway** (crash), some **texts get lost** (network), and you often **can't tell** who's still around. How do you get *everyone who's still there* to agree on the **same** choice, and never end up with half going to pizza and half going to tacos?

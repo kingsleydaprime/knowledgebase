@@ -29,7 +29,7 @@ At the end of lesson 2 we noticed three things that didn't fit inside any single
 
 These are all the same kind of thing: work that should happen **around** your routes, not inside one of them. Express's answer is middleware.
 
-## The kid version
+## Think of it like this
 <!-- bite: 101fa58a-018f-4717-8d4e-f61f9c91cf05 -->
 
 Back to Mama Put's stand, but now she has helpers. A customer's order passes along a line:
@@ -101,7 +101,7 @@ GET /menu/99 → 404 (0 ms)
 POST /menu → 201 (1 ms)
 ```
 
-Read it slowly, because it shows the in-and-out idea from the kid version:
+Read it slowly, because it shows the in-and-out idea from the everyday picture:
 
 1. On the way **in**, the logger notes the time and calls `next()` so the request carries on.
 2. `res.on("finish", ...)` sets up a small function for later. Express runs it when the response has been sent, on the way **out**.

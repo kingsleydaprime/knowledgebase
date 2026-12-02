@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `api/uploads.ts` checks a photo the API has in hand. Today `api/signed.ts` signs upload URLs, checks them the way storage does, and sets the headers for serving files back.
 
-## The kid version
+## Think of it like this
 <!-- bite: 8badd2c3-42c3-4797-a1af-9fde7ccd948c -->
 
 Mama Put's photo wall is in a back room. Instead of every customer queuing at the counter so the cashier can carry their photo back, the cashier hands out passes: "Customer 7 may pin one photo, up to this size, in slot 3f1c, before 12:05", stamped with the manager's seal. The customer walks to the back room; the guard there checks the seal, the size and the time, and lets them pin it.

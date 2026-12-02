@@ -20,14 +20,14 @@ After this lesson you will be able to:
 2. Explain why internal pentesting *is* AD pentesting.
 3. State the four-part attacker's mental model (graph, credentials, misconfiguration, living off the land).
 
-**Study route.** Read the kid version and §1–2 for the why, then the structure and the mental model carefully — they're the frame every later lesson hangs on.
+**Study route.** Read *Think of it like this* and §1–2 for the why, then the structure and the mental model carefully — they're the frame every later lesson hangs on.
 
 ## What Active Directory is
 <!-- bite: f6a5513a-6fc8-4358-b73f-9e6f47b628c1 -->
 
 Active Directory is one central system that holds every user, every computer and every group in a company, plus the rules connecting them. Log in once and it lets you into everything you're allowed to touch. That central control is what makes it convenient to run a company on — and it's exactly why an attacker who gets onto one laptop spends all their effort trying to reach *that central system*, because owning it means owning the whole network. The rest of this section is how they try, and how you stop them.
 
-## The kid version
+## Think of it like this
 <!-- bite: 825652cf-d785-4ada-a158-8d12a6ca1310 -->
 
 Almost every company runs Windows, and **Active Directory is the thing that decides who's allowed to log into what.** One central system holds every user, every computer, every group, and the rules connecting them. Log in once and it lets you into everything you're allowed to touch.

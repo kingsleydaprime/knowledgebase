@@ -6,7 +6,7 @@ id: b7be113e-881a-461f-b81f-198fae64adcc
 
 A blockchain is a record book where you can only add new pages, and each page carries a stamp worked out from the page before it. The pages record what happened, like "Alice paid Bob 5", and the current balances are worked out by reading every page in order. It is a bit like a bank statement, where your balance comes from adding up every line.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 3226e1cb-0ace-48f4-8c61-985bf3c0f250 -->
 
 A blockchain is a **notebook where you can only ever add a new page**, and each new page has a stamp on it that's calculated from the page before. Tear out an old page and every stamp after it is wrong, visibly, to everyone.

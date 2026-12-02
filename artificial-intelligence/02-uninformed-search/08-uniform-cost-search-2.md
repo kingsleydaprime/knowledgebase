@@ -25,7 +25,7 @@ In part 1 you traced UCS on the small graph from your notes. Now it's time for t
 
 The trace has one moment worth watching closely. Abuja gets onto the frontier early, at a cost that *isn't* the best. What UCS does next is the reason for its "when to stop" rule.
 
-## The kid version
+## Think of it like this
 <!-- bite: 225df782-8ebc-424a-b366-b050685ba061 -->
 
 You're comparing bus fares to Abuja. Early on, a friend says "there's a bus via Ilorin for ₦8,100." You could book it on the spot. But you still have cheaper part-routes on your list that haven't reached Abuja yet, like one that's only ₦5,900 so far at Lokoja. If you book now, you might miss a cheaper trip. So you keep extending the cheapest route on your list, and you only book Abuja when the Abuja fare is the cheapest thing left on the list.

@@ -25,7 +25,7 @@ When you set the air conditioner to a new temperature, how fast the room gets th
 
 Lesson 07 showed that most plants are first order (like the car's speed) or second order (like its suspension). This lesson shows what each one's step response looks like, and gives the handful of numbers engineers write in a specification.
 
-## The kid version
+## Think of it like this
 <!-- bite: 4a42caf5-1be7-43ed-99fc-1f3a3996b0cf -->
 
 Push a heavy shopping trolley with a steady force. It speeds up quickly at first, then more and more slowly, until drag balances your push. That's first order: it creeps up to its final value and never passes it.

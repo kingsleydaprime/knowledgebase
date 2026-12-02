@@ -6,7 +6,7 @@ id: b65d3ca4-1bdc-4393-b62d-2b492420ed01
 
 Exploratory analysis is looking through data to understand it before you trust it, and diagnostic analysis is digging into the data to find out why something changed. If an app's sign-ups suddenly drop on Tuesday, diagnostic analysis is how you find the cause. These are the skills analysts use most to get to a correct answer.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 737cf492-a4b7-499a-b6de-620c3e2dd788 -->
 
 Two of the most common analyst tasks: first, **getting to know a new dataset** — what's in it, what's weird, what you can trust (exploratory). Second — and this is the valuable one — **explaining a change**: sales dropped, signups spiked, a metric moved, and someone needs to know *why* (diagnostic). "Revenue fell 12%" is a fact anyone can pull; "revenue fell 12% *because* mobile checkout broke in Germany after Tuesday's release" is the insight that leads to a fix.

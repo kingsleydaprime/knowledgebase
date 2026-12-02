@@ -25,7 +25,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–4 build the structure. Stop at the predictions in sections 3, 6 and 8 and try them before reading on. Section 10 is the lab. Next week's lesson builds on the plans you learn to read here.
 
-## The kid version
+## Think of it like this
 <!-- bite: cf3263c7-e5fd-4a5f-a7ec-0d71bfbb3612 -->
 
 A school's lost-property office has thousands of items in boxes. To find one, you'd have to open every box. So the office keeps a ring binder at the front: the first page says "A–F: shelf 1, G–M: shelf 2…", each shelf has its own card saying which box holds which names, and each box is sorted. You turn one page, read one card, open one box. Because each page of the binder points to hundreds of places, three steps are enough for a huge office.

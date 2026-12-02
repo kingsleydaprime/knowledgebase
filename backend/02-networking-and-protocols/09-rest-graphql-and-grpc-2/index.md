@@ -30,7 +30,7 @@ Most real systems use more than one: REST for the public API, gRPC between inter
 
 `wire/` can encode a protobuf message by hand, and you've seen the three shapes. Now we look at what happens *behind* the GraphQL query that made one request look so tidy.
 
-## The kid version
+## Think of it like this
 <!-- bite: 9c17a29c-9f03-4a02-9833-9f95580277fb -->
 
 The GraphQL counter took your whole list at once, which felt quick. But behind the counter, the attendant runs to the store room separately for every single item: suya, run; jollof, run; puff-puff, run. Twenty dishes, twenty runs. A smart attendant reads the whole list first and makes one trip with a basket.

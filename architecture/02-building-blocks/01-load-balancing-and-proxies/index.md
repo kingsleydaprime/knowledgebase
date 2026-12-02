@@ -32,7 +32,7 @@ A load balancer is the front door that hands each request to one of many servers
 
 When millions of people open the same app, their requests don't all go to one machine. This lesson shows how load balancers and proxies sit in front of servers and decide where each request goes.
 
-## The kid version
+## Think of it like this
 <!-- bite: 2274eac2-f9c9-4026-873b-a93fda62d689 -->
 
 A busy supermarket has eight tills and a person at the end of the aisles pointing each shopper to one. Pointing to each till in turn is fair, but if one shopper has a trolley piled high, everyone sent to that till after them waits. Pointing to the shortest queue works better. If a till breaks, the pointer stops sending people there, and starts again only once it's clearly fixed. And the pointer must never go on a break, because then no one gets to any till.

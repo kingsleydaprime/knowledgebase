@@ -21,14 +21,14 @@ After this lesson you will be able to:
 2. Avoid the recurring JWT pitfalls (`alg:none`, algorithm confusion, unverified signatures).
 3. Store a token safely on mobile, SPA and server-to-server clients.
 
-**Study route.** Read the kid version and the mechanisms, then study the JWT pitfalls checklist — it prevents most real incidents. The practice task is a JWT review.
+**Study route.** Read *Think of it like this* and the mechanisms, then study the JWT pitfalls checklist — it prevents most real incidents. The practice task is a JWT review.
 
 ## What API authentication is
 <!-- bite: 1f35ba23-1508-47e6-803d-b15b5b9e6ec6 -->
 
 Authentication (authN) answers "who are you"; authorization (authZ) answers "what may you do." This lesson is authN. Because an API request stands alone — no browser, no automatic session cookie — the caller must attach proof of identity to *every single request*: an API key, a signed token, a certificate. Getting that proof right means issuing it, validating it, expiring it and revoking it, and the most common mistakes are in the *validation*. The next lesson is authZ, where the bigger bugs live — but a broken authN (especially JWT) hands an attacker the identity those authZ checks rely on.
 
-## The kid version
+## Think of it like this
 <!-- bite: 32a9b65c-e444-47c1-b8c0-ba89fe35e4fb -->
 
 A website remembers you with a cookie the browser sends automatically. An API has no browser, so the caller must **attach proof of identity to every single request** — an API key, or a token — because each request stands alone. Getting that proof right (issuing it, validating it, expiring it, revoking it) is API authentication, and the most common mistakes are in the *validation*.

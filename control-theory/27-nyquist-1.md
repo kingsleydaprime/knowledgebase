@@ -25,7 +25,7 @@ A Bode plot shows the loop gain $L(j\omega)$ as two graphs: size and angle. A **
 
 Why bother, when Bode margins are so handy? Because Bode margins quietly assume two things: **the plant is stable on its own, and the phase crosses −180° only once.** For an unstable plant, a plant with several crossings, or a big delay, Bode margins can give a confidently wrong answer. Nyquist handles all of it, because it is a proper theorem, not a rule of thumb.
 
-## The kid version
+## Think of it like this
 <!-- bite: 188ee401-64e0-4eca-bcba-2764c4c4a755 -->
 
 Imagine walking a dog on a long lead around a tree. Afterwards, you can tell how many times the lead wrapped around the tree just by counting how many times you circled it, without tracing every step. Nyquist does the same: the point −1 is the tree, the curve is your walk, and the number of wraps tells you how many unstable poles the closed loop has.

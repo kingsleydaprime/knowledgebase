@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `balancer.ts` has health checks and a fixed list of backends. Today it gains `update()`, which replaces the list while it runs, and we add `registry.ts` with `register`, `instances` and `follow`. The lab registers menu servers with a 3-second TTL and has the balancer re-read the list every 500 ms.
 
-## The kid version
+## Think of it like this
 <!-- bite: a75e3748-a8b7-4196-b9e3-ffeb77de6aca -->
 
 Mama Put has more cooks than kitchens now, and they move around. So there's a board by the door: each cook writes "Ada, kitchen 3, until 1:05" and, every twenty minutes, crosses it out and writes a later time. The waiter reads the board every few minutes and sends orders to whoever is on it.

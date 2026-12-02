@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `jobs/events.ts` publishes keyed order events and reads them back. Today we add `groups.ts`: a group member that reports which partitions it holds, and a reader that commits offsets by hand. The lab uses the same throwaway Kafka.
 
-## The kid version
+## Think of it like this
 <!-- bite: 903eca9d-43df-44f9-8db9-712c846013f7 -->
 
 The three order books from Kafka 1 are shared by whoever is cooking. With one cook, she reads all three books. When a second cook arrives, Mama Put takes one book from the first cook and hands it to the second. A third cook gets a book too. A fourth cook stands around: there are only three books, and two cooks can't share one without muddling its order.

@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 **Study route.** Read §1–6, then run the lab. Before you run `live.ts`, guess how long the first token and the whole reply will take.
 
-## The kid version
+## Think of it like this
 <!-- bite: 69cd723b-c332-4709-b62d-4a0754a65713 -->
 
 Imagine sending letters to a very clever pen pal who has no memory at all. Every letter you send, they read, write back, and then forget you completely. So if you want them to remember what you talked about, you have to copy out the whole conversation so far into every new letter. Sometimes they reply word by word on postcards so you can start reading straight away, instead of waiting for the full letter. And every pen-pal company has its own envelope rules. So you write your letters on your own standard paper, and a helper puts each one in whichever envelope that company wants.

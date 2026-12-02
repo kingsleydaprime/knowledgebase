@@ -33,7 +33,7 @@ After this lesson you will be able to:
 
 `jobs/` can talk to a job table, RabbitMQ and Kafka. Today we add `servicebus.ts`, written with `@azure/service-bus`, the same library you'd use against a real namespace. The lab runs the Service Bus emulator and the SQL Server it keeps its data in (`labs/shared/with-servicebus.sh`), with the queues and topic listed in `labs/shared/servicebus-config.json`.
 
-## The kid version
+## Think of it like this
 <!-- bite: 423f51ee-2fc5-410d-80ed-51df27a9b9e2 -->
 
 Mama Put stops running her own post office and pays the big one in town. Its clerks hand a letter out for 5 minutes at a time: bring it back marked "done" and it's thrown away; bring it back "couldn't" and it goes out again. After three "couldn't"s it goes to a box at the back for Mama Put to look at.

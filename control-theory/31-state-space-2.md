@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Lesson 30 wrote the suspension as matrices. Now we solve those equations, and find the bridge back to everything in lessons 03 to 29: the eigenvalues of $A$ are the poles. Once that's clear, every classical idea (stability, damping, dominant poles) carries straight over to matrices.
 
-## The kid version
+## Think of it like this
 <!-- bite: 88178609-96df-4764-b8dd-2aec8430fad3 -->
 
 Imagine a ball rolling on a shaped floor. Wherever you put it, the floor's slopes say exactly which way it moves next. The matrix $A$ is the floor. Some directions are special: put the ball on one of those lines and it rolls straight along it, speeding up or slowing down at a fixed rate. Those special directions are eigenvectors, and their rates are eigenvalues.

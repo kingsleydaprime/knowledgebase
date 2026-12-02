@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/model/` has `orders` partitioned by month, `fill.sql` with 100,000 orders, and `partitions.ts` to list what a query read. That table had no primary key. Today it gets one, and that's where the first rule appears.
 
-## The kid version
+## Think of it like this
 <!-- bite: e56ba592-1e76-4c0b-ab76-ee88dac4a0d7 -->
 
 Mama Put's receipts are in 12 monthly boxes. At the start of February next year, last January's receipts have to go. With one big box, she'd go through every receipt pulling out January's. With monthly boxes, she picks up the January box and throws it away. One move.

@@ -31,7 +31,7 @@ The surprise for most new writers is that a paper isn't a report of what you did
 
 Your study folder holds everything a paper needs: your contribution sentence in `journal.md`, the gap in `lit-review.md`, the method and ethics in `plan.md`, the honest claims in `results.md`, and the credits in `credits.md`. Now you'll set up `paper.md`, map each section to the file that feeds it, and draft the two sections that are easiest to write first.
 
-## The kid version
+## Think of it like this
 <!-- bite: e180e4dd-01b9-468b-bc42-2a27143e90bf -->
 
 A paper isn't a diary of *"here's everything I did all month, in order"*. It's like a lawyer speaking to a jury: *"Here's my claim. Here's why you should care. Here's my evidence. So believe me."*

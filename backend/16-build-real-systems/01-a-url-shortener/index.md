@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 Sections 01 to 15 built and tested Mama Put piece by piece. This section designs whole features. Today `shortener.ts` holds the schema, base 62 encoding, the URL check, link creation, a small cache and a batched click counter.
 
-## The kid version
+## Think of it like this
 <!-- bite: 41076b09-0cb6-461c-aa37-dd7267c455d3 -->
 
 Mama Put's menu board is too long to shout across the market. So she gives each page a number: "page 1,207". Customers shout "1,207!" and the runner fetches that page. Numbers given out in order, one after another, can never clash; numbers picked out of a hat clash sooner than you'd think.

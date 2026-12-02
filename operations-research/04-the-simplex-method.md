@@ -20,7 +20,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–3, then **close the note** and redo the workshop tableau on paper. Then sections 4–6 and the code.
 
-## The kid version
+## Think of it like this
 <!-- bite: f32bab18-ab2a-438a-8f7f-daa0d77f457e -->
 
 You're on a big crystal, standing on one of its corners, and you want to reach the highest corner. You can't see the whole crystal — only the edges leaving the corner you're on. So you look at each edge, pick one that goes uphill, and walk along it to the next corner. Repeat. When every edge from where you stand goes downhill, you're at the top. **The simplex method is that walk, done with arithmetic instead of eyes.**

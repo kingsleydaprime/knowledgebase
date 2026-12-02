@@ -25,7 +25,7 @@ In part 1, A\* beat greedy search and uniform-cost search on the slides' small g
 
 The answer is one rule about the heuristic, called **admissibility**. Your notes give it in one line: if $h(n)$ is admissible, A\* is both complete and optimal; it will find the shortest path if one exists.
 
-## The kid version
+## Think of it like this
 <!-- bite: 145b3bd9-e085-49ef-a061-613428deb4cc -->
 
 You're estimating how much it'll cost to finish building a house. If your estimates are always a bit *too low*, you'll never wrongly give up on a good plan: anything that looks cheap enough is worth checking, and you'll find the truly cheapest. But if you sometimes *overestimate*, you might throw away the cheapest plan because you thought it was dearer than it really was.

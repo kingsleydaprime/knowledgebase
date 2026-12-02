@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 So far `api/` kept its orders in memory, so every restart lost them. From this section on, orders live in PostgreSQL, and we grow a new folder, `store/`, beside `api/`: the database setup and the small tools for looking at what the database does. Today it gets a table of 100,000 orders and a helper that tells us how many pages each query reads.
 
-## The kid version
+## Think of it like this
 <!-- bite: b5c2b36b-579a-4ae7-ae7e-b4bf1a3bbf35 -->
 
 Mama Put keeps every receipt in a big box, in the order they were written. A customer asks for their receipts. You tip the box out and look at every single one, because a receipt for 08000000042 could be anywhere. That's slow, and it gets slower every day the box fills up.

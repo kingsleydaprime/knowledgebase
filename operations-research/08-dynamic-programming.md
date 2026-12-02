@@ -20,7 +20,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–3, then **close the note** and rebuild the allocation tables yourself. Then section 4 (uncertainty) and the code.
 
-## The kid version
+## Think of it like this
 <!-- bite: ede9d616-a838-4231-8c56-ff79c3193165 -->
 
 You're walking home through a town and want the shortest route. At every crossroads you have a choice. Here's the trick: whichever crossroads you're at, the best way home *from there* doesn't depend on how you got there. So work backwards: from the crossroads next to your house, the best way is obvious. From one further out, it's "the best first step, then whatever was best from where that lands you." **Dynamic programming is solving a big decision by working backwards one step at a time, remembering the best answer from each place.**

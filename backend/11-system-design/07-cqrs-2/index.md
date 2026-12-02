@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `sales.ts` updated the read model inside `placeOrder`. Today we add `events.sql`, which adds `order_events` and a `projector` table holding the projector's position, and `projector.ts`, with `placeOrder` writing an event, `project`, `waitFor` and `rebuild`.
 
-## The kid version
+## Think of it like this
 <!-- bite: 4eb79f86-ce65-4d66-b88c-ae6343e61da5 -->
 
 The waiter no longer touches the board on the wall. He writes each order in the book as before and adds a line to a second book: "2 jollof, ₦3,000". Every few minutes, a girl with a pencil reads the new lines of the second book, adds them to the board, and puts her bookmark after the last line she read.

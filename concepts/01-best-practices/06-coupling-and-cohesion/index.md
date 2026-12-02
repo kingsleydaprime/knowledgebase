@@ -21,9 +21,9 @@ After this lesson you will be able to:
 3. Name the kinds of cohesion that show up as `utils.js` and `init()` junk drawers.
 4. Measure fan-in, fan-out and instability for the modules of a real project, and find import cycles.
 
-**Study route.** The kid version and §1–4 are the ideas. §5 is the measurement; run the lab on the sample, then on one of your own projects. Stop at *Check your understanding* before reading the answers.
+**Study route.** *Think of it like this* and §1–4 are the ideas. §5 is the measurement; run the lab on the sample, then on one of your own projects. Stop at *Check your understanding* before reading the answers.
 
-## The kid version
+## Think of it like this
 <!-- bite: 98f75147-c81a-4b00-9dd7-c58c75b11f85 -->
 
 Think of a group project at school. A **good group** is one where each person has a clear job — one researches, one writes, one makes the poster — and they only need to talk at a few agreed moments. That's **high cohesion** (each person's work hangs together) and **low coupling** (they don't need to keep interrupting each other).

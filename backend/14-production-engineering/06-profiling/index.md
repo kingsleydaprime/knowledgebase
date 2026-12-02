@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `ops/` can see a slow service from outside. Today `server.ts` is a menu search with two planted problems: finding related dishes compares every dish with every other, and an option keeps every result in memory. `profile.ts` reads a CPU profile and measures event loop delay.
 
-## The kid version
+## Think of it like this
 <!-- bite: ad74831b-cb7b-4a15-ae1f-15d436690dac -->
 
 The kitchen is slow and nobody knows why. Mama Put stands at the door with a notebook and, every minute, writes down what each cook is doing. By evening, one line stands out: half the minutes, the cooks were looking through the whole storeroom for each ingredient. So she puts labels on the shelves.

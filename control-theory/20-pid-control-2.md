@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Lesson 19 said what each term does. Now the two practical questions: what numbers to put in, and how to write the code. Both matter equally. A well-tuned PID with no anti-windup still overshoots wildly, and perfect code with bad gains still oscillates. We'll finish by running the car's controller as a real program.
 
-## The kid version
+## Think of it like this
 <!-- bite: 6aca066c-3b3e-4ab7-bdb7-a4e02ca469ef -->
 
 Tuning a PID is like adjusting a shower with three knobs: one for how hard you react, one for how patient you are, one for how much you look ahead. There are recipes that get you close quickly, then you nudge each knob and watch.

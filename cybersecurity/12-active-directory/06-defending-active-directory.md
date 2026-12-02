@@ -20,14 +20,14 @@ After this lesson you will be able to:
 2. Map each named attack to the specific control that stops it (gMSA, LAPS, Credential Guard, KRBTGT rotation…).
 3. Say why detection must be behavioural, and name two high-signal AD detections.
 
-**Study route.** Read the kid version and tiering carefully — it's the one idea that matters most — then the countermeasure tables and detection. The practice task runs the attacker's own audit tools against your lab defensively.
+**Study route.** Read *Think of it like this* and tiering carefully — it's the one idea that matters most — then the countermeasure tables and detection. The practice task runs the attacker's own audit tools against your lab defensively.
 
 ## What defending AD is
 <!-- bite: 4278b8f3-cf03-40c6-804e-e9c57aeca319 -->
 
 Defending AD is the blue-team mirror of everything in this section. Every attack abuses a default, a misconfiguration, or a credential left where an attacker could reach it — so defence runs the mirror: turn off insecure defaults, remove over-generous permissions, keep powerful credentials off ordinary machines, and watch the graph for the paths attackers walk. Because every control is the answer to a specific attack, this lesson comes last: you can't see why a defence matters until you've seen the attack it blocks.
 
-## The kid version
+## Think of it like this
 <!-- bite: e096e83d-06fe-4293-849f-004367f17d94 -->
 
 Every attack in this folder abuses a *default*, a *misconfiguration*, or a *credential left where an attacker could reach it*. So defence is the mirror image: turn off insecure defaults, remove the over-generous permissions, keep powerful credentials off ordinary machines, and **watch the graph for the paths attackers walk.**

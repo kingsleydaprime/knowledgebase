@@ -40,7 +40,7 @@ That's a real production backend, the kind a small company would actually run. W
 
 Today we just get the pot on the fire: an app that starts and answers its first request.
 
-## The kid version
+## Think of it like this
 <!-- bite: fe262719-ba70-4bc7-a923-aad78b46efa3 -->
 
 Think of Mama Put's stand. A customer walks up and says "one plate of jollof". Mama listens, picks the right pot, dishes the food and hands it over.

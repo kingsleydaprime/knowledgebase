@@ -24,7 +24,7 @@ Reinforcement learning is learning from reward. My class notes name it as the th
 
 There is no table of examples with answers at all. Instead, a learner acts in a world: it tries something, the world answers with a reward (good) or a penalty (bad), and the learner slowly changes what it does so that the rewards add up to as much as possible. Game-playing programs (AlphaGo, which beat the world's best Go players), robots learning to walk, and the step that makes chatbots follow instructions all use it.
 
-## The kid version
+## Think of it like this
 <!-- bite: 4a4f0ff1-ae66-46d9-ace3-7ff2de649339 -->
 
 Think of training a dog to sit. You can't explain "sit" in words. So the dog tries things: it jumps, it barks, it lies down, and once in a while it sits. When it sits, it gets a biscuit. After many tries, the dog has worked out that sitting is what brings biscuits, and it sits when you ask.

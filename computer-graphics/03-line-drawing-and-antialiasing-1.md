@@ -37,7 +37,7 @@ Each part is one sitting, and each one needs the part before it:
 5. **The midpoint view and drawing shapes**: the same algorithm seen another way, then polygons and dashed lines.
 6. **Antialiasing**: making the staircase look smooth.
 
-## The kid version
+## Think of it like this
 <!-- bite: f1219cdb-ea2c-4f47-819e-6821f58ec641 -->
 
 You want to draw a slanted line on squared paper, but you may only colour whole squares. So you walk along the paper one square at a time. At every step, the line climbs by the same small amount, say a little more than half a square. You keep a running total of how high the line should be, and colour the square nearest to that height. **That is DDA: add the same climb every step, then round to the nearest square.**

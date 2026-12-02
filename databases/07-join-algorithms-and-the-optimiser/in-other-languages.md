@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Explain why the merge join is given input sorted with a stable sort, and what an unstable sort would change.
 3. Run the planner experiments (`work_mem`, `CREATE STATISTICS`, keyset pagination) from your language.
 
-## The kid version
+## Think of it like this
 
 Five classes each match 10,000 lunch orders to 1,000 pupils. Every class gets the same 10,000 matches, and every class that uses the same method does the same amount of work, whatever language the instructions were written in. What differs is the equipment: one class's "hash table" is a set of labelled trays, another's a filing cabinet. The answer and the count of steps don't change; how you write it down does.
 

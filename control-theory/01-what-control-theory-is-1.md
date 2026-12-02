@@ -31,7 +31,7 @@ The obvious way is to work out the right input and apply it: press the accelerat
 
 Control theory is the maths of making a system behave in spite of all four. Its main tool is the **feedback loop**: measure, compare, correct, again and again.
 
-## The kid version
+## Think of it like this
 <!-- bite: 8157d00a-f4fc-4447-b893-1371b921d562 -->
 
 You're carrying a full cup of tea across a room. You don't plan every step in advance and then walk with your eyes shut. You watch the tea, and the moment it tilts one way you tilt your hand the other way. Watch, compare, fix, many times a second. That is a feedback loop, and your eyes and hand are doing control theory.

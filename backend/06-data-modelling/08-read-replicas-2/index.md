@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/model/` has `replica.ts`: `placeOrder`, `getOrder`, `lagBytes` and `waitForReplica`. The API still has one database connection. Today it gets two pools and a router between them.
 
-## The kid version
+## Think of it like this
 <!-- bite: 2c804018-0a4f-4416-912d-14b465d09d14 -->
 
 Back at Mama Put's: the niece in the corner keeps a copy of the order book. Mama Put now gives every customer who places an order a ticket with a number: the line in the book where their order was written.

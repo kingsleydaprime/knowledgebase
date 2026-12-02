@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Work a Diffie–Hellman exchange, and say what forward secrecy means.
 4. Build hybrid encryption in Python: an X25519 exchange that becomes an AES-GCM key.
 
-**Study route.** Kid version and §1–5, working the small-number examples with a calculator, then the worked example.
+**Study route.** *Think of it like this* and §1–5, working the small-number examples with a calculator, then the worked example.
 
 ## What asymmetric encryption is
 <!-- bite: d8e4ef1f-53e6-43f9-aa4f-8aa43ace8b05 -->
@@ -31,7 +31,7 @@ Lesson 02 ended on a problem: AES needs the same key on both sides, and you can'
 
 The trick is a key *pair*. What one key does, only the other can undo. You'll meet the two ways it's used: encrypting to someone's public key (RSA), and two strangers each computing the same secret without sending it (Diffie–Hellman). Then you'll see why real systems use this only for a moment, at the start, and hand over to AES. Your WireGuard tunnel from the network-security section does exactly that: its keys are X25519 keys, the kind you'll generate here.
 
-## The kid version
+## Think of it like this
 <!-- bite: d99d2ca6-c004-4f19-853e-9dd6458186f9 -->
 
 Imagine an open padlock that anyone can snap shut, but only you have the key to open. You make hundreds of copies of the open padlock and leave them everywhere. A friend wants to send you a secret: they put it in a box, snap your padlock shut, and post it. Nobody on the way can open it, not even your friend. Only you can.

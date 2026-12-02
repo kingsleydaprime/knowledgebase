@@ -21,14 +21,14 @@ After this lesson you will be able to:
 3. Do first-pass recon on a web app from the browser alone, and read what it gives away.
 4. Explain why recon quality caps the whole engagement, and why it's revisited, not done once.
 
-**Study route.** Kid version and §1–4, then the worked example (recon on Juice Shop from the browser), then the practice task.
+**Study route.** *Think of it like this* and §1–4, then the worked example (recon on Juice Shop from the browser), then the practice task.
 
 ## What reconnaissance is
 <!-- bite: 8cc7c521-b8f2-4aaa-8f17-2143c20cafe6 -->
 
 It's stage 2 of the [[cybersecurity/02-ethical-hacking/02-penetration-testing-methodology|engagement loop]], and it decides how good the rest of the test is: you can't scan or break what you don't know is there.
 
-## The kid version
+## Think of it like this
 <!-- bite: ca7d13eb-8f48-4250-a613-db36c61d397c -->
 
 Before a good pickpocket makes a move, they watch. Who's carrying a bag loosely, which pocket the phone went into, who's distracted on their phone, where the exits are. They never touch anyone during this — they just look, and by the time they act they already know exactly what they're reaching for.

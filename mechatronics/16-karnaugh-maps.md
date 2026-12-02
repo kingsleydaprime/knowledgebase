@@ -30,7 +30,7 @@ and the job is to find the **simplest** sum-of-products expression that gives th
 
 The running example is that function, from the 2020/21 and 2023/24 papers. Later we do the robotic-arm function from 2024/25 and 2025/26, which has a surprise in it.
 
-## The kid version
+## Think of it like this
 <!-- bite: 1e685090-7f72-4870-bdf0-ef380ede91c3 -->
 
 Imagine a big table of every possible answer to four yes/no questions — 16 rows. Many rows say "go". Writing out all 16 rules separately is long. But if you notice "whenever questions A and D are both yes, it's always go, whatever B and C say", you can replace four rows with one short rule. A Karnaugh map is a clever way of laying out the table so those patterns jump out as blocks you can circle.

@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Add a queue limit to a semaphore that doesn't have one.
 3. Make a caller who gives up leave the queue without taking a place with them.
 
-## The kid version
+## Think of it like this
 
 A bouncy castle allows five children at a time, with a short line outside. When a child comes out, the one at the front of the line goes in next. Seven helpers each run the same castle with their own rules. Some hand the free spot straight to the front of the line. Others just shout "there's a space!", and whoever is nearest runs in, which might be a child who has only just arrived and pushed past the line.
 

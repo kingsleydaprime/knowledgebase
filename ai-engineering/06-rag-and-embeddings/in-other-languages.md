@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Get identical rankings across languages by sorting stably and keeping insertion order.
 3. Check a hand-written score against a library, as the Python lab does.
 
-## The kid version
+## Think of it like this
 
 Five judges score the same ten cakes with the same rules and get the same marks. But two cakes tie. One judge lists the tied cakes in the order they came out of the oven; another lists them in a random order each time. Their marks agree, and their rankings don't. For a ranking to come out the same everywhere, everyone has to agree what happens on a tie.
 

@@ -22,7 +22,7 @@ After this lesson you will be able to:
 2. Explain why file reads can be slow while event-loop delay is near zero.
 3. Explain why a long chain of `await`s can starve timers and other requests, and how to give the loop a real turn.
 
-## The kid version
+## Think of it like this
 <!-- bite: a3f37403-de0d-472c-930d-774ec8703b3f -->
 
 The one waiter from before isn't quite alone. Behind the kitchen door there are **4 helpers** for jobs he can't do while walking around, like grinding pepper or counting the till. He hands a job through the door and carries on. Lovely, until twenty tables want pepper at once: only 4 jobs happen at a time, and everyone else's pepper waits, even though the waiter himself looks relaxed.

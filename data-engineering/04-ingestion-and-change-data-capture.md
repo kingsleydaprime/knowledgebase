@@ -6,7 +6,7 @@ id: c330b5aa-0be6-4a8e-acbe-c60d3517c717
 
 Ingestion is copying data out of the places it lives, such as an app's database, a payment provider or a pile of files, into the place where it will be analysed. Change data capture is a clever way of doing this for databases, by reading the database's own record of what changed instead of asking it for everything again.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 73202986-401b-4479-82ba-33c53a64ce5f -->
 
 Before you can analyse data, you have to copy it out of wherever it lives — the app's database, a payment provider's API, a stream of clicks, a pile of files — into your warehouse. That copying is **ingestion**, and it sounds trivial until you ask: *how do I copy only what changed since last time, without hammering the source system or missing anything?*

@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 Sections 09 and 10 made Mama Put's server faster per request (a cache) and moved slow work out of it (jobs). Today we start `scale/` with three files: `serve.ts`, one server that spends about 20 ms of CPU on each `GET /price`; `fleet.ts`, which starts several copies and fires requests at them; and a test that measures 1, 3 and many copies.
 
-## The kid version
+## Think of it like this
 <!-- bite: f5d4588e-1d54-4d0f-a733-db9fb2d75f5e -->
 
 Mama Put has one cook. Each plate takes her two minutes. Sixty customers arrive at lunch, and the last one waits two hours. Buying her a bigger kitchen with six stoves doesn't help: she still has two hands.

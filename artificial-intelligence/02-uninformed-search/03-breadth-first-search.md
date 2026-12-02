@@ -27,7 +27,7 @@ That one rule makes the search spread out level by level. It checks everything o
 
 Your notes put it this way: it starts from the root node, explores the neighbouring nodes first, then moves towards the next-level neighbours. You explore all the nodes at the same distance before moving to the next distance. And your notes' tip for remembering the name: the *breadth* of a rectangle is how wide it is, so breadth-first means going across, horizontally, before going down.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7f201270-060f-4485-9d61-017b9bf4a44e -->
 
 You're looking for your friend in a big compound. First you knock on every door on the ground floor. Only when you've tried every one do you go up to the first floor and knock on every door there. Then the second floor. If your friend is on the first floor, you're guaranteed to find them before you waste time on the second.

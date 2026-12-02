@@ -24,7 +24,7 @@ After this lesson you will be able to:
 2. Write a service that throws errors named in the business's words, not HTTP's.
 3. Test a business rule with plain function calls: no request, no server, no database.
 
-## The kid version first
+## Think of it like this
 <!-- bite: ec467197-8ddd-427a-ac82-750f5fbe5157 -->
 
 Think of Mama Put's own buka.

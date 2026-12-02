@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 So far `store/model/` has had one database, with replicas copying it. Today it gets four databases with the same tables, `shard_0` to `shard_3`, and a `Shards` class that decides which one each query goes to. In the lab, all four live in one throwaway PostgreSQL. In production each would be its own server, usually with its own replicas.
 
-## The kid version
+## Think of it like this
 <!-- bite: 70d1effe-17dd-4d97-af5d-0052cc31967c -->
 
 Mama Put's order books got too heavy for one shelf, so she split her customers across four books. Which book? She adds up the digits of the customer's phone number in a special way and keeps the remainder after dividing by 4: 0, 1, 2 or 3. Ada always gets book 0, so all of Ada's orders are in book 0.

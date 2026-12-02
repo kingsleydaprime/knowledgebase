@@ -38,7 +38,7 @@ mkdir api && cd api
 
 Each file is plain TypeScript run straight by Node 23.6 or later, no packages.
 
-## The kid version
+## Think of it like this
 <!-- bite: e39d4f6b-a50f-4023-87fc-37052a78b211 -->
 
 Mama Put keeps an order book. Every order gets its own numbered page. You can ask the cashier four kinds of thing: "show me the whole book", "show me page 7", "write a new page", "change what page 7 says". The cashier answers in a fixed way too: "here it is", "done, it's page 8", "there's no page 99", "we don't tear pages out".

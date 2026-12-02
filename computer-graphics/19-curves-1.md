@@ -34,7 +34,7 @@ Curves come in five parts, each one sitting:
 4. **de Casteljau, splitting and drawing with lines**: how computers actually draw curves.
 5. **B-splines and other curve families**: long curves, and curves that pass through every point.
 
-## The kid version
+## Think of it like this
 <!-- bite: 64ad974d-4030-4efe-bfd9-38ba6f2d6e65 -->
 
 Stick a pin in a board at the start and another at the end, and add a couple of "magnet" pins in between. A bendy wire runs from the first pin to the last and is pulled towards the magnets without usually touching them. Move a magnet and the wire bends. **That wire is a Bézier curve, and the pins are its control points.**
@@ -61,7 +61,7 @@ Two points give a straight line. More points give a curve:
 2. **3 points**: a curve with one bend (a **quadratic** Bézier).
 3. **4 points**: a curve that can bend twice, like an S (a **cubic** Bézier).
 
-The extra points in the middle are the magnets from the kid version. The curve starts at the first point and ends at the last, but the points in between pull the curve toward them without the curve usually touching them.
+The extra points in the middle are the magnets from the everyday picture. The curve starts at the first point and ends at the last, but the points in between pull the curve toward them without the curve usually touching them.
 
 **The key link:** a Bézier curve is just the line idea (a blend of points controlled by $t$) repeated with more points. Every point on the curve is still a mix of the control points, and $t$ still goes from 0 (start) to 1 (end).
 
@@ -355,4 +355,4 @@ You can build a point on a 3-point Bézier from three line steps, say why Q and 
 
 **Level:** Beginner. **Covers:** what a Bézier curve is; from a line to a curve; the three line steps ("lerp of lerps") with numbers; fixed and temporary end points; freezing $t$; why $C(t)$ lies on $QR$; why the curve bends (three walkers, the rounded corner); and what $C(t)$ means.
 
-Part 1 of 5 on curves, in Part 1 of the course, after [[computer-graphics/18-chaikins-algorithm|note 18]]. Added in November 2026 from the author's study conversation on Bézier curves: the running example $P_0 = (0, 0)$, $P_1 = (2, 4)$, $P_2 = (4, 0)$, the frozen-$t$ table, the walkers and the rounded corner are all from it. The kid version and terms came from the earlier single curves note, which this part and the next four replaced.
+Part 1 of 5 on curves, in Part 1 of the course, after [[computer-graphics/18-chaikins-algorithm|note 18]]. Added in November 2026 from the author's study conversation on Bézier curves: the running example $P_0 = (0, 0)$, $P_1 = (2, 4)$, $P_2 = (4, 0)$, the frozen-$t$ table, the walkers and the rounded corner are all from it. The everyday picture and terms came from the earlier single curves note, which this part and the next four replaced.

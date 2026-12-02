@@ -6,7 +6,7 @@ id: af5910af-9626-450f-a22a-a29fcb1becca
 
 A time series is a set of measurements taken over time, like daily sales or the hourly temperature, and time series analysis is the study of the patterns in it. Your phone's weekly screen-time chart is a simple time series. Analysts use these patterns to understand the past and forecast what comes next.
 
-## The kid version first
+## Think of it like this
 <!-- bite: b1f66094-b4d3-4ca1-b8ac-80792e7743ea -->
 
 A huge amount of business data is a **time series** — a number measured repeatedly over time: daily revenue, hourly traffic, monthly signups. It looks simple, but it has a trap: **the points aren't independent** (today depends on yesterday), which breaks the ordinary statistics that assume they are. And the eye is easily fooled — a "spike" might just be Monday, a "trend" might just be Christmas. Time series analysis is the toolkit for telling a real signal from the rhythm and the noise.

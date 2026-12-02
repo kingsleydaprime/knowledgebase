@@ -21,9 +21,9 @@ After this lesson you will be able to:
 3. Define an SLI, SLO and SLA for a real endpoint, and work out its error budget.
 4. Decide when an alert should wake a person up, using burn rate.
 
-**Study route.** The kid version and §1–5, then the worked example — predict the numbers first. The practice task is the second half of SWE 101's week 6 milestone.
+**Study route.** *Think of it like this* and §1–5, then the worked example — predict the numbers first. The practice task is the second half of SWE 101's week 6 milestone.
 
-## The kid version
+## Think of it like this
 <!-- bite: acf849b6-666d-43f9-85ba-56d406852f60 -->
 
 A car's dashboard doesn't tell you what's wrong with the engine. It tells you a few things that matter right now — speed, fuel, temperature — and lights a warning when one goes wrong. Then a mechanic plugs in and reads the detailed record of what the engine did. **Observability is the dashboard plus the mechanic's record, for software.** The dashboard (metrics) tells you something's wrong; the record (logs and traces) tells you what.

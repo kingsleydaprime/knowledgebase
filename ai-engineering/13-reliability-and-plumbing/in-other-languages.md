@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Cancel a slow call properly in your language, and say what happens to the request when you do.
 3. Test code that waits for 30 seconds without the test taking 30 seconds.
 
-## The kid version
+## Think of it like this
 
 Six families all have the same rule for a busy phone line: wait, then try again, waiting longer each time. They each use a different kitchen timer, and they each hang up differently. One family presses a button. Another unplugs the phone. A third says "please hang up" and hopes the person on the other end does. But give them all the same busy afternoon, and they should all make their calls at exactly the same moments.
 

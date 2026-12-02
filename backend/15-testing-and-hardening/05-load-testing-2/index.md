@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `load.ts` ran one rate at a time. Today `stages.ts` runs several rates in a row, like k6's `ramping-arrival-rate`, and reports each window's p99 and refusals; `server.ts` is the same menu server with an optional `MAX_IN_FLIGHT` limit.
 
-## The kid version
+## Think of it like this
 <!-- bite: 023797f8-262a-437a-90a5-f4ecd28ce10f -->
 
 Mama Put's kitchen does 50 plates an hour. At 40 customers an hour, nobody waits long. At 60, ten more arrive each hour than leave, and the line gets longer and longer; by the end of lunch the last customer waits an hour and a half.

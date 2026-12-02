@@ -25,7 +25,7 @@ No model is exact. The car gets heavier with passengers, the drag changes with t
 
 That only means something once you say *how* wrong the model might be. Lesson 27 measured the closest approach to −1. This lesson asks how big the model error can get before the curve is pushed onto −1, and what limits exist whatever you do.
 
-## The kid version
+## Think of it like this
 <!-- bite: f49600d9-4a30-43fa-8f10-a422b73d559b -->
 
 You've packed a suitcase so tightly you can only close it by pressing down on one corner. Press there and another corner pops up. You can choose *where* the bulge goes, but the stuff inside doesn't shrink. Control has the same kind of law: push the loop's error down at some frequencies, and it must bulge up somewhere else.

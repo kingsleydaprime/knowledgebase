@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 Section 05 was about what the database does with a table: how it finds rows, plans queries and keeps requests apart. This section is about the shape of the tables themselves. We start with a small, deliberately badly shaped copy of Mama Put's orders in `store/model/`, fix its shape over two lessons, then make it fast again (Denormalisation), and finally split it across files and machines (Partitioning, Read Replicas, Sharding).
 
-## The kid version
+## Think of it like this
 <!-- bite: 3ca5af50-d2d7-495d-b6e1-40e5349fbec6 -->
 
 Mama Put writes every order in one big notebook. Each line has the customer's name, their address and what they ate. Ada orders five times, so her address is written five times.

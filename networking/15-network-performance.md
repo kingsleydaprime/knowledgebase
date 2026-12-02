@@ -6,7 +6,7 @@ id: 95c42c75-5bd0-4eff-be94-40a8d2d9f03d
 
 Network performance is how quickly data gets from one place to another, and it depends on two different things: how much data can flow at once, and how long each trip takes. A faster internet plan does not always make an app feel faster. This lesson shows which of the two really matters for what you build.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 344a37d8-db25-4a84-9a23-bd88bce6593e -->
 
 Two ways to move data:

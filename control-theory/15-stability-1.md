@@ -29,7 +29,7 @@ $$\boxed{\text{Stable} \iff \text{every closed-loop pole has a negative real par
 
 And remember **closed-loop**: the poles that matter are the roots of $1 + L(s) = 0$, not the plant's own poles. Feedback can steady an unstable plant (that's the point of it) and it can also shake a stable plant apart.
 
-## The kid version
+## Think of it like this
 <!-- bite: 14d10c91-a0c7-423c-ad4c-c068ecd4c06b -->
 
 Put a marble in a bowl and nudge it: it rolls back and settles at the bottom. That's stable. Balance it on an upside-down bowl and nudge it: it rolls off and never comes back. Unstable. Put it on a flat table: nudged, it rolls a little way and stays. That's marginal.

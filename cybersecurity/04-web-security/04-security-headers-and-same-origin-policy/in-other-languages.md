@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Say which of them your framework already sets by default.
 3. Test the policy without a browser.
 
-## The kid version
+## Think of it like this
 
 Every house on a street needs a lock, but some builders fit one as standard and with others you buy your own. The lock is the same kind of lock either way. **Knowing which builder you have tells you whether you still need to fit one.**
 

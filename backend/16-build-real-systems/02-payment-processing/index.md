@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 The shortener lost nothing serious if a click went uncounted. Today `payments.sql` holds payments, the provider events already applied, and the ledger; `payments.ts` verifies webhooks, moves payments forward, posts ledger entries and reconciles.
 
-## The kid version
+## Think of it like this
 <!-- bite: cdee773d-0234-4fdc-97ab-686d9013fd0a -->
 
 Mama Put's cashier keeps a book where every naira that moves is written twice: once where it left, once where it arrived. "₦30 from the customer's card; ₦29.55 to Mama Put; ₦0.45 to the bank's fee." Add up every line ever written and you get zero, every time. If you don't, something's wrong, and you know straight away.

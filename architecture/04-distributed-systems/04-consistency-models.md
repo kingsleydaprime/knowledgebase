@@ -13,12 +13,12 @@ A consistency model is a rule about what a read may show when data is copied acr
 
 Sometimes you post a comment and it doesn't show up on your other device for a moment. This lesson walks through the different rules, from strict to relaxed, and what each one costs.
 
-## The kid version first
+## Think of it like this
 <!-- bite: bbb4a49f-a96e-4929-899b-856b223b7fb8 -->
 
 Imagine a group of friends keeping score in a game. Instead of one shared scoreboard, **each friend has their own little notebook** and they shout updates to each other ("+1 for the red team!"). Copying data across machines is exactly this: many notebooks that are *supposed* to say the same thing but take a moment to catch up.
 
-## The kid version: strict and loose promises
+## Think of it like this: strict and loose promises
 <!-- bite: fdde4a44-7a67-4542-87d7-01152cb46a65 -->
 
 The notebooks story leads to one question, with a strict answer and a loose one.
@@ -43,7 +43,7 @@ Two big families, then the ladder:
 <!-- bite: 4f021e1c-8ab5-4f57-92e1-50f51efa5028 -->
 
 ### Linearizability (the gold standard)
-**Kid version:** it's as if there's only **one** scoreboard that everyone shares. The instant someone writes, the very next person to look sees it — no exceptions.
+**Everyday picture:** it's as if there's only **one** scoreboard that everyone shares. The instant someone writes, the very next person to look sees it — no exceptions.
 
 **Precise:** every operation appears to take effect **instantaneously at some single point** between when it started and when it finished, and that single order **respects real time** — if write A finished before read B started (by the wall clock), B *must* see A. This is the "recency" guarantee: a read always returns the *latest completed* write.
 
@@ -56,7 +56,7 @@ Two big families, then the ladder:
 
 One step down the ladder, everyone sees the same order, but maybe late.
 
-**Kid version:** everyone watches the *same replay of the game in the same order* — but some friends started watching a bit later. They all agree on the order of goals; they just might be at different points.
+**Everyday picture:** everyone watches the *same replay of the game in the same order* — but some friends started watching a bit later. They all agree on the order of goals; they just might be at different points.
 
 **Precise:** all nodes see all operations in **one agreed total order**, and each client's own operations keep their order — **but** that order need not match real time. So a write can be "seen" by others a little after it really happened, as long as *everyone* sees the same sequence. Strictly weaker than linearizable (drops the real-time tie).
 
@@ -65,7 +65,7 @@ One step down the ladder, everyone sees the same order, but maybe late.
 
 Next down, only things linked by cause and effect must appear in order.
 
-**Kid version:** you'll always see a **question before its answer** — anything that *caused* something else shows up first. But two unrelated things (two different friends' unrelated comments) might show up in different orders for different people, and that's fine.
+**Everyday picture:** you'll always see a **question before its answer** — anything that *caused* something else shows up first. But two unrelated things (two different friends' unrelated comments) might show up in different orders for different people, and that's fine.
 
 **Precise:** operations related by [[architecture/04-distributed-systems/03-time-and-ordering|happens-before]] are seen in that order by everyone; **concurrent** operations may be seen in different orders on different nodes. This is the **strongest model you can have while staying available under partition** ([[architecture/04-distributed-systems/02-theoretical-limits|CALM]]/COPS result) — the sweet spot for many AP systems, because it kills the most confusing anomalies (you never see a reply before its message) without paying for full coordination.
 
@@ -74,7 +74,7 @@ Next down, only things linked by cause and effect must appear in order.
 
 At the bottom of the ladder, copies only promise to agree in the end.
 
-**Kid version:** like a rumor spreading through the playground. For a while, different kids have heard different versions — but if everyone stops adding to it, **eventually** everyone ends up with the same story.
+**Everyday picture:** like a rumor spreading through the playground. For a while, different kids have heard different versions — but if everyone stops adding to it, **eventually** everyone ends up with the same story.
 
 **Precise:** *if writes stop, all replicas eventually converge to the same value.* That's the **only** promise — no ordering, no recency. Until convergence, reads can be stale, out of order, or flip-flop. Cheapest, most available, most anomalies for the app to handle. Cassandra/Dynamo default.
 

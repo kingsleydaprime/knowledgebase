@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `logIn` says "welcome", and then forgets Ada at once. Today we add `api/sessions.ts`, which gives her a session at login and checks it on every request.
 
-## The kid version
+## Think of it like this
 <!-- bite: dcfdb0ef-4364-4c74-baed-17e13bc20254 -->
 
 At the members' club, once the doorman has checked Ada's secret word, he gives her a wristband with a long number on it and writes the number in his book next to her name. For the rest of the night she shows the wristband, not the word.

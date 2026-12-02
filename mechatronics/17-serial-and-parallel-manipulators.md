@@ -26,7 +26,7 @@ This section is the second robotics course, SSG 515/519 (Mechanics and Robotic S
 
 Every manipulator is built from **links** (the rigid pieces) joined by **joints** (the parts that turn or slide). Each joint a motor can drive adds a **degree of freedom (DOF)** — one independent way the arm can move. How the links and joints are arranged is the big design choice, and there are two families.
 
-## The kid version
+## Think of it like this
 <!-- bite: 23f9c162-c0e1-4ac0-b2c4-2ae7eb7ff63e -->
 
 Think of your own arm: shoulder, elbow, wrist, one after the other. Each joint carries all the joints after it. That is **serial**: a chain. Now think of a table with three legs, where the tabletop moves when you change the length or angle of the legs. Every leg holds the top at the same time. That is **parallel**: many supports sharing the work.

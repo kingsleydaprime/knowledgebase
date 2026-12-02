@@ -19,7 +19,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–3 (Monte Carlo), then run the queue simulation (section 4) and compare with note 12. Then sections 5–6.
 
-## The kid version
+## Think of it like this
 <!-- bite: 469b31cb-cbc5-441f-b9fe-619bc06b008a -->
 
 You want to know how often you'd get at least one six when rolling four dice. You could work it out with fractions — or you could just roll four dice a thousand times, count how often a six shows up, and divide. **Simulation is answering a question about chance by acting it out many times, on a computer, very fast.** The more times you act it out, the closer your answer gets to the truth.

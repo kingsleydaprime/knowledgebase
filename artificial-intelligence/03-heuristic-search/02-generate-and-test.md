@@ -29,7 +29,7 @@ Your notes put generate-and-test in the heuristic search lecture, and give it as
 
 That's the whole algorithm. It's how you'd open a combination padlock if you'd forgotten the code: try a number, pull the shackle, try the next number.
 
-## The kid version
+## Think of it like this
 <!-- bite: 47a24900-5103-4e46-ba78-49b94daef9ae -->
 
 You've lost the cap of your pen and you have a box of twenty caps. You pick one up, try it on the pen. Doesn't fit? Put it aside and pick up the next. Eventually one clicks on. That's generate (pick a cap) and test (does it fit?). If you're clever, you try the blue caps first, because your pen is blue. That's a heuristic generator.

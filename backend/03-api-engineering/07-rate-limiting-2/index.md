@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `api/` serves orders with errors, versions and cursor pages. But the chops app has a bug: when the network is slow it re-requests the menu in a tight loop, and one phone sends hundreds of requests a minute. Today we add `api/limiter.ts`.
 
-## The kid version
+## Think of it like this
 <!-- bite: 949ae2c0-e867-44ab-91d7-5eab134ec96b -->
 
 Every customer at Mama Put gets a card with 10 stamps. Each plate costs a stamp. Every minute, the cashier adds one stamp back, but a card never holds more than 10. Come in hungry after a quiet week, and you can order 10 plates at once. Try to order a plate every few seconds all day, and you'll get one a minute.

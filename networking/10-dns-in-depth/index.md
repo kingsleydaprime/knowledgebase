@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–4 cover how a lookup works. Stop at the predictions in sections 3, 5 and 7 and try them before reading on. Section 9 is the lab. This week's "by Sunday" task, *what happens when I type google.com?*, starts here: write your answer before reading this lesson, and again after all three.
 
-## The kid version first
+## Think of it like this
 <!-- bite: d75ddad5-7f5a-49b7-9248-81c214588a09 -->
 
 You know your friend's *name* but not their *house number*, so you ask someone.

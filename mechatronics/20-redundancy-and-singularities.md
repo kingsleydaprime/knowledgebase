@@ -26,7 +26,7 @@ In the last lesson two things kept coming up. Arms with more joints than coordin
 
 The running example is a **three-link planar arm** with three 1 m links. On a 2-D position task it has one spare joint — just enough to show both ideas.
 
-## The kid version
+## Think of it like this
 <!-- bite: 6ec3eb1f-ba90-451a-b033-f028e4ddb63a -->
 
 Imagine carrying a tray through a crowded room. If you could only move your shoulder and elbow, there would be exactly one way to hold the tray in each spot, and some spots would leave your arm locked straight. But you also have a wrist, so you can keep the tray in the same place while wiggling your elbow out of someone's way. The wrist is the **redundant** joint. And the "locked straight" arm — where you can't push the tray any further forward, however hard you try — is the **singularity**.

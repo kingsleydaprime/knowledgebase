@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 Accounts are tested. Today `input.ts` holds Mama Put's review, photo, dish and order endpoints, built twice: `careful: false` trusts what arrives, `careful: true` checks it.
 
-## The kid version
+## Think of it like this
 <!-- bite: c37ababb-0913-45f5-acd0-76972ae59d88 -->
 
 The suggestion box at Mama Put's door takes notes from customers. Someone posts an empty note, and the boy who reads them falls off his chair trying to read nothing. Someone posts a whole book, and the box overflows. Someone posts a "photo of their meal" that's actually a letter with instructions to the cashier. Someone writes "visit my stall at [a trick address]".

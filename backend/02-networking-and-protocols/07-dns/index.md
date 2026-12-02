@@ -30,7 +30,7 @@ For a backend engineer, DNS shows up in three places: pointing your domain at yo
 
 `wire/https-server.ts` serves `https://localhost:8443`. `localhost` is special: it's in your computer's own hosts file and always means `127.0.0.1`. A real domain is looked up in DNS.
 
-## The kid version
+## Think of it like this
 <!-- bite: ea0b1994-1884-48f1-b170-90d7f61c19ea -->
 
 You want to call your uncle but you only know his name. You ask your mum. She doesn't know either, so she asks grandma, who says "ask Aunty Bisi, she has the family list". Aunty Bisi gives the number. Mum writes it on the fridge so she doesn't have to ask again, and tells you.

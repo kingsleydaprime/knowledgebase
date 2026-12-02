@@ -33,7 +33,7 @@ So this lesson has two directions:
 1. **Webhooks coming in**: Paystack telling us "this payment succeeded".
 2. **Webhooks going out**: us telling Okada Riders "order 42 is ready for pickup".
 
-## The kid version
+## Think of it like this
 <!-- bite: a6b716af-e2d5-4d9a-a59f-03a16d851c7a -->
 
 Ada buys a plate, but she pays at the bank across the road, not at Mama's table. Mama can't see the bank.

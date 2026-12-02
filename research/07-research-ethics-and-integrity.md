@@ -31,7 +31,7 @@ So one faked or bent result doesn't only help the person who faked it. It wastes
 
 Your study has four weeks of data, a script that scores it, and `results.md` with honest claims. Before you write the paper, you'll check three things: that every number traces back to what you actually wrote down, that everyone and everything you used is credited, and that your study didn't need permissions you haven't got.
 
-## The kid version
+## Think of it like this
 <!-- bite: 5c5525c0-77ef-450b-8aff-5d7c9c9f2e93 -->
 
 Imagine a game where everyone keeps their own score and nobody checks. It only works if everyone is honest. The moment one player lies, nobody can trust any score, and the game is ruined for everyone.

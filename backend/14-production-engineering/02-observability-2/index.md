@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `ops/log.ts` writes one structured line per request. Today `metrics.ts` adds a `Counter`, a `Histogram` and `withMetrics`, which counts and times every request and serves `/metrics`. The lab sends 1,000 orders: most about 10 ms, 2 in 100 at 800 ms, 3 in 100 failing.
 
-## The kid version
+## Think of it like this
 <!-- bite: 907e689b-83b0-408e-ba21-c013f361d0b8 -->
 
 The boy with the notebook writes a line for every plate. To know how many plates went out today, Mama Put has to count every line.

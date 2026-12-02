@@ -27,7 +27,7 @@ Remember the question from part 1: **what does your data come with?** Supervised
 
 Neither is in my class notes, but you'll hear both all the time, because self-supervised learning is how chatbots like ChatGPT and Claude learned language. Semi-supervised first.
 
-## The kid version: semi-supervised
+## Think of it like this: semi-supervised
 <!-- bite: 5154f64d-5d96-4f09-a855-a8b2cdcd8bc0 -->
 
 You start at a new school and the teacher tells you the names of just 4 of your 40 classmates. By the end of the week you know far more than 4, because you watch: whoever sits with Tunde in class is probably in Tunde's study group, whoever the teacher calls "Ada" after you've heard it twice is surely Ada. You start from the few you're sure of, and use them to work out the rest.
@@ -121,7 +121,7 @@ Self-supervised learning is learning where the labels come from the data itself.
 
 That one idea is how large language models (the LLMs behind chatbots) are trained first: "predict the next word" is a label the text provides for free. It is what let models learn from billions of pages of internet text that nobody labelled. [[ai-engineering/02-how-llms-work/index|How LLMs work]] follows that story further.
 
-## The kid version: self-supervised
+## Think of it like this: self-supervised
 <!-- bite: f5181393-8930-4bba-a6ff-2ec483228726 -->
 
 Remember the reading tests where a sentence has a gap: "Mama Put sells the best ___ in Yaba"? You fill the gap from the words around it. Nobody needs to give you a separate answer sheet: cover any word in any book, and the book itself knows the answer.

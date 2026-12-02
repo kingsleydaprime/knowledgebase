@@ -6,7 +6,7 @@ id: a941daa8-887e-48ff-80d7-a86870acbab9
 
 A DAO is a group that makes decisions by voting on a blockchain, where the winning vote carries out the decision automatically. Votes are counted by how many tokens each person holds, not one vote per person. This lesson shows how DAOs work and why a few large holders often decide the outcome.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 68d027d2-1bda-4783-af46-83be71aa1797 -->
 
 A DAO is **a group that makes decisions by on-chain vote, where the vote directly executes the outcome.** No board, no bank account requiring signatures, no incorporation.

@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Audit a deployment: given a setup, list who's responsible for each layer and spot the customer-side mistake.
 4. Explain why misconfiguration — not provider hacks — causes almost all cloud breaches.
 
-**Study route.** Kid version and §1–3, then the worked example: a responsibility audit of a Mama Put cloud deployment.
+**Study route.** *Think of it like this* and §1–3, then the worked example: a responsibility audit of a Mama Put cloud deployment.
 
 ## What the shared responsibility model is
 <!-- bite: d267c89a-4711-4597-908a-09a1c3ed3e6a -->
@@ -31,7 +31,7 @@ The previous sections mostly assumed you run your own machines. Most organisatio
 
 The split is simple to state and easy to get wrong: the provider secures the cloud (the buildings, the hardware, the hypervisor); you secure what you put in it (your data, your access controls, your configuration). The providers are world-class at their half — so **almost every cloud breach is a customer leaving their own half open**. This lesson pins down exactly where the line sits, how it *moves* with the service model, and why that makes cloud security a discipline of configuration, not exotic exploits.
 
-## The kid version
+## Think of it like this
 <!-- bite: a1bc7ee3-d5b5-4a17-9aa7-7d88eea35884 -->
 
 Imagine renting a storage unit at a big, well-run facility. The company secures the *building*: the perimeter fence, the cameras, the guard at the gate, the structure itself. They're very good at it. But inside your unit, *you* decide what to store, how to pack it, and — crucially — who you hand a key to. If you give a copy of your key to a stranger, or leave your unit's own padlock open, the facility's excellent fence didn't fail; *you* did.

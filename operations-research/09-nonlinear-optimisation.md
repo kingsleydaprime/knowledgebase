@@ -20,7 +20,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–3. Stop after the fence example and redo it on paper. Then KKT (section 4), the portfolio and the code.
 
-## The kid version
+## Think of it like this
 <!-- bite: d6fbad38-2575-425b-ae82-e0574ac00618 -->
 
 Back in note 03, the field was a flat tilted plane, so the top was always at a corner. Now imagine a field with a real hill in it — a smooth round mound. The highest point might be in the middle of the field, nowhere near a fence. And if the field had *several* hills, standing on top of one wouldn't tell you whether a taller one is somewhere else. **Nonlinear optimisation is finding the top when the ground curves — and the most important question is whether there's only one hill.**

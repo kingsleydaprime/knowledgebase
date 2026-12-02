@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/tx.ts` (from [[backend/05-database-internals/07-transactions-1/index|Transactions 1]]) borrows a client with `pool.connect()` and releases it in `finally`. Today `store/load.ts` sends bursts of requests through pools of different sizes and records how long each one waited for a connection.
 
-## The kid version
+## Think of it like this
 <!-- bite: 38cfcb39-299e-4140-ae0e-c12fef2c360f -->
 
 Mama Put has 5 plates. Every customer needs a plate while they eat, then gives it back to be washed and handed to the next. With 5 customers, nobody waits. With 20 arriving at once, 15 stand in line, and the last 5 wait for three rounds of eating before they get a plate.

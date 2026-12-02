@@ -6,7 +6,7 @@ id: 4668f2b6-ca5a-4411-9db2-737b6966f2d6
 
 Kafka is a system that works like a shared notebook: many programs write events onto the end of it, and many others read from it at their own pace, each keeping its own bookmark. When you order food in an app, events like "order placed" and "rider assigned" can flow through a log like this to every service that needs them.
 
-## The kid version first
+## Think of it like this
 <!-- bite: a5faf4c5-6188-4009-8ea6-b112898dec33 -->
 
 Imagine a shared notebook that many programs write into and many others read from. Writers only ever *append* to the end. Readers each keep their own bookmark and read forward at their own pace — a fast reader and a slow reader don't interfere, and a reader that crashes just resumes from its bookmark.

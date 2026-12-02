@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 **Study route.** Read it straight through, then do the practice task on your own flagship. It takes about half an hour.
 
-## The kid version
+## Think of it like this
 <!-- bite: f3508232-05da-4c5c-9b03-cdcc9d8243b6 -->
 
 Imagine you need a cake for a party. You could become a baker: buy ovens, learn recipes, practise for years. Or you could buy a very good cake from a shop and spend your effort on the party: the decorations, the candles, making sure it arrives on time and nobody's allergic. An ML engineer is the baker. An AI engineer buys the cake, which is a model someone else trained, and builds the party around it. And sometimes the right answer is that the party doesn't need a cake at all; biscuits would do.

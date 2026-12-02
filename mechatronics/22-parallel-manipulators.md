@@ -28,7 +28,7 @@ That one change flips the difficulty. For a serial arm, FK is easy and IK is har
 
 The running example is the course's **three-legged planar manipulator**.
 
-## The kid version
+## Think of it like this
 <!-- bite: e92f75cb-6312-4d68-81d5-d512ebec7ee4 -->
 
 Imagine three friends holding up one tray from three corners of a room, each holding the tray with a stick. Each friend only has to point their own stick at the tray — that's easy, and nobody's choice depends on anyone else's. But if you're told only how each friend is holding their stick, working out where the tray is, and whether it's level, is much harder, because all three sticks are fighting over the same tray.

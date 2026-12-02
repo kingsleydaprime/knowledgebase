@@ -6,7 +6,7 @@ id: f35b65b0-9e2e-4b73-a023-30b9b9503e83
 
 A large language model is a computer program that has read a huge amount of text and writes answers by guessing what words usually come next. ChatGPT, Claude and Gemini are all built on one. This first lesson gives you the plain words the rest of the course uses.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 1ef13051-fd8e-445d-80e0-d64282d982c7 -->
 
 Imagine someone who has read almost everything ever written, remembers none of it exactly, and cannot look anything up. Ask them a question and they answer from a very strong sense of *how sentences like this usually go*. They're often right, because most of what's been written is roughly right. They're occasionally wrong in a way that sounds exactly as confident as when they're right — because to them, both feel the same.

@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `api/authz.ts` checks roles and ownership inside each function. Today we add `api/policy.ts`, with the same rules written two ways: scattered across handlers, and in one policy.
 
-## The kid version
+## Think of it like this
 <!-- bite: 16209fae-f88d-4ac0-9e24-7ddc6954250a -->
 
 Mama Put's office used to have a rule taped inside every drawer: "customers may cancel", "support may refund". Each was written by a different clerk, on a different day. One drawer's note forgot to say "their own order"; another forgot "up to ₦20,000". Nobody noticed, because nobody reads forty notes side by side.

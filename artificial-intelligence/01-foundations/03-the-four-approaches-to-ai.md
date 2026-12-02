@@ -26,7 +26,7 @@ Some people judge an AI by how it **thinks** (the process inside). Others judge 
 
 Two questions, two answers each, gives four boxes. This lesson walks through all four and ends with the one this subject uses.
 
-## The kid version
+## Think of it like this
 <!-- bite: bd452bce-b60c-43a3-ad64-aff2eb589856 -->
 
 Imagine a cooking competition. One judge says "cook it the way my grandma does, step by step." Another says "follow the recipe book exactly." A third says "I don't care how you cooked it. If it tastes like grandma's, you win." The fourth says "I don't care how you cooked it either. Just make the best meal you can with what's in the kitchen." The four judges are the four approaches to AI. This subject listens to the fourth judge.

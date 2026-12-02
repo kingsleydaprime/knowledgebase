@@ -27,7 +27,7 @@ Simulated annealing does exactly that, but carefully. Your slides put it in one 
 
 Early on, it's adventurous and takes plenty of downhill steps, exploring widely. As time goes on, it gets more and more careful, until at the end it behaves just like hill climbing and settles on a peak.
 
-## The kid version
+## Think of it like this
 <!-- bite: d95943fc-b638-42f7-8624-914bfe16f68d -->
 
 You're shaking a tray of sand with a marble on it, trying to get the marble into the deepest dip. If you only tilt gently, the marble rolls into the nearest dip and stays there, even if a deeper one is next door. So you start by shaking hard, so the marble bounces out of shallow dips. Then you shake more and more gently. By the end, the marble is resting in a deep dip, and gentle shakes can no longer knock it out.

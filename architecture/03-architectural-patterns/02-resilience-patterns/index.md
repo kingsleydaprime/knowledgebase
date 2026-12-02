@@ -30,7 +30,7 @@ Resilience patterns are ways to stop one broken part from taking down a whole sy
 
 When a payment provider is slow, a good shopping app still lets you browse instead of freezing. This lesson shows the patterns that make that possible.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7a18bfa2-11d7-412a-ab3b-660c0373fdf3 -->
 
 A ship is divided into watertight rooms. If the hull cracks, only one room floods, and the ship stays afloat. Without the walls, one crack sinks everything. A service is like a ship whose rooms are its workers: if one slow thing it depends on is allowed to use every worker, a crack in that one thing floods the whole service, even the parts that never touch it. So you put up walls (bulkheads), close the door on a room that's flooding (a circuit breaker), stop waiting for anyone forever (timeouts), and turn people away politely at the door when it's full, instead of letting them stand in the corridor until they give up (load shedding).

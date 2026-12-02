@@ -25,7 +25,7 @@ Lesson 56's tools work around the nonlinearity: approximate it, or switch betwee
 
 $$\dot{x}_1 = x_2, \qquad \dot{x}_2 = -10\sin x_1 + u$$
 
-## The kid version
+## Think of it like this
 <!-- bite: f7801805-a21b-47ce-a15d-553da40f78be -->
 
 You're carrying a tray on a ship that rolls. You could **cancel** the roll exactly by tilting your hands opposite to it (feedback linearisation): perfect if you know the roll exactly. You could just **grip hard and force** the tray level whatever happens (sliding mode): crude, robust, and tiring. Or you could **learn** the ship's rhythm as you walk and adjust (adaptive control).

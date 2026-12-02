@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Explain how certificates and the chain of trust answer "whose public key is this?"
 4. Build a tiny certificate authority with `openssl`, issue a certificate from it, and verify the chain.
 
-**Study route.** Kid version and §1–4, then both worked examples: signing in Python, then your own CA in the terminal.
+**Study route.** *Think of it like this* and §1–4, then both worked examples: signing in Python, then your own CA in the terminal.
 
 ## What digital signatures and PKI are
 <!-- bite: 95fe6f1d-8e6c-4888-a3e1-ef2671c7b4df -->
@@ -31,7 +31,7 @@ Lesson 04 left a hole. Diffie–Hellman agrees a secret, but not *with whom*: an
 
 That's a digital signature. And signatures lead straight to the next question: when you check a signature with a public key, how do you know the key really belongs to your bank and not an attacker? The answer is **PKI**, the system of certificates and certificate authorities behind the padlock on your VPS from the web-security section. You'll build a small one yourself.
 
-## The kid version
+## Think of it like this
 <!-- bite: 95740387-805b-4ee0-bf2f-6a45f7cd6fb4 -->
 
 Imagine a wax seal with a stamp only you own. You press it onto every letter you send. Anyone can look at the seal and compare it to a picture of your stamp, published everywhere, and know the letter is from you. And if anyone opens and reseals the letter, the seal is broken.

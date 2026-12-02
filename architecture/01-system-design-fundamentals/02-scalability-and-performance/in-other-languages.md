@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Make a simulation give the same numbers in two languages, and say why each language's own random generator can't.
 3. Say how a single process in your language uses several cores, and what that means for scaling up.
 
-## The kid version
+## Think of it like this
 
 Five children each measure how long the school queue takes, every lunchtime for a month, and work out "the slowest one in a hundred". They get slightly different answers from the same times, because each was taught a different rule for picking that one: take the 99th-from-the-bottom time, or take a point between two times. And when they each pretend-roll a die to make up queues, they get different rolls, so they can't check each other's sums until they all agree to use the same die.
 

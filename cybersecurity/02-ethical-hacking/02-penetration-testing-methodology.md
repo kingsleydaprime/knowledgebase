@@ -20,14 +20,14 @@ After this lesson you will be able to:
 3. Tell a penetration test apart from a red-team engagement, and black-box from white-box.
 4. Trace the whole loop once, at a high level, against a real target you can run today.
 
-**Study route.** Read the kid version and §1–4, look at the loop diagram until you can redraw it from memory, then do the practice task: plan (don't execute) a full engagement against Juice Shop on paper.
+**Study route.** Read *Think of it like this* and §1–4, look at the loop diagram until you can redraw it from memory, then do the practice task: plan (don't execute) a full engagement against Juice Shop on paper.
 
 ## What a penetration test is
 <!-- bite: b136f814-fea6-45c6-a108-b6b7e220a282 -->
 
 The order is the whole point. A beginner pokes at whatever looks interesting; a professional walks the same stages every time, because each stage produces the information the next one needs. This lesson is the map of those stages — the loop every other lesson in this section is one piece of.
 
-## The kid version
+## Think of it like this
 <!-- bite: 2d024071-0994-45c4-b1c2-3ad10cdb69c0 -->
 
 Think of how a careful burglar really robs a house. They don't run at the front door. First they watch for a few days — who lives there, when they leave, which windows stay open (recon). Then they walk the perimeter trying handles (scanning). Only then do they climb in through the one unlocked window (exploitation). Inside, they find the keys to the garage, worth more than the house (post-exploitation).

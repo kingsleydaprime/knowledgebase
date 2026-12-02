@@ -31,7 +31,7 @@ So far in this section the robot's hand has been a point we placed. Now we open 
 
 The running example is the T_5 tutorial's **three-fingered hand** holding a triangular object, with finger forces 10, 12 and 8 N.
 
-## The kid version
+## Think of it like this
 <!-- bite: fcaa290c-4ee4-4a0b-bc9c-7642ffce5470 -->
 
 Try picking up a ball with two pencils. Push gently and it slips out; squeeze from opposite sides and it holds. Now try it with three pencils spread around the ball — it is much harder to knock loose, because whichever way you push the ball, some pencil is already pushing back. That "some finger is always pushing back" is what engineers call **force closure**.

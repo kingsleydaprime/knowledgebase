@@ -31,7 +31,7 @@ Messaging is one part of a system leaving work in a queue for another part to do
 
 When you place an order online, you get a confirmation straight away while the email and the delivery booking happen a bit later. This lesson shows how queues work and how to stop messages getting lost or handled twice.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7cb2de81-d503-415f-856a-873ff649a2db -->
 
 In a busy restaurant, the waiter doesn't stand in the kitchen while each meal is cooked. They pin the order ticket on a rail and go back to the tables. Cooks take tickets from the rail when they're free. In a rush, the rail fills up, but nobody is turned away at the door; the food just takes longer. If a cook drops a ticket half-made, it goes back on the rail for someone else. And the receipt printer gets its own copy of every ticket, so the till and the kitchen each see every order.

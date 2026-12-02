@@ -13,7 +13,7 @@ A distributed system is many computers working together over a network as one.
 
 It is like a group project where everyone is in a different house and can only text each other, and texts can be late or lost. This lesson explains why that makes even simple things hard to get right.
 
-## The kid version first
+## Think of it like this
 <!-- bite: ac620cc6-7207-48da-aea1-216a2c15b9b5 -->
 
 Doing your homework **alone**, you always know if it's finished — it's on your desk. Now imagine a **group project** where your teammates are in *different houses* and you can only text each other. Three annoying things happen that never happened when you worked alone:

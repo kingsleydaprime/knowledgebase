@@ -28,7 +28,7 @@ Start from a guess of the joint angles. Use forward kinematics — the easy dire
 
 The running example is the exam's own: **Exam Q5 / Tutorial Q8**, a 3-link arm with l = (1.8, 1.3, 1.0) m reaching (2.8, 2.0), solved by Jacobian transpose with α = 0.05 and tolerance ε = 0.00005.
 
-## The kid version
+## Think of it like this
 <!-- bite: 2aefdc2d-c31b-4eed-a70a-7b44df402b24 -->
 
 Remember playing "hot and cold"? Someone hides a sweet, and you take a step; they say "warmer" or "colder", and you adjust. You never know the exact answer in advance, but each step brings you closer, and you stop when you are close enough. Numerical IK is hot-and-cold for a robot arm: the Jacobian is the friend who tells you not just "warmer" but which way to turn each joint.

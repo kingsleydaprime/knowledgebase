@@ -25,7 +25,7 @@ Lesson 23 compared a parametric and a non-parametric classifier on one point. Re
 
 To read that paper properly, you need its process and its four measures. And once you have them, you'll spot a serious problem in its conclusion, which teaches the most important lesson in evaluating any classifier.
 
-## The kid version
+## Think of it like this
 <!-- bite: e67846c3-bd1a-4a26-adde-d6f8b585f5db -->
 
 Two students are preparing for an exam. One memorises the answers to last year's paper word for word. The other actually learns the topics. If you test them on last year's paper, the memoriser scores 100% and looks like a genius. Test them on a *new* paper, and the memoriser falls apart while the other student does fine. To know who really learned, you must test on questions they haven't seen.
@@ -65,7 +65,7 @@ Step 7 can be done four ways in WEKA, and the paper's whole argument turns on wh
 3. **Cross-validation**: split the data into, say, 10 parts (**folds**). Train on 9 and test on the 10th, ten times over, so every part is tested once by a model that didn't see it. Average the ten scores. This is **10-fold cross-validation**.
 4. **Percentage split**: train on one percentage of the data (say 66%) and test on the rest.
 
-Options 2, 3 and 4 all test on data the model hasn't seen. Option 1 doesn't. Remember the kid version.
+Options 2, 3 and 4 all test on data the model hasn't seen. Option 1 doesn't. Remember the everyday picture.
 
 ## Measure 1: Cohen's kappa
 <!-- bite: 2ef4efdf-83a5-4c57-ad22-5ca2d65a5956 -->
@@ -138,7 +138,7 @@ Before reading on, look at the MLP row. What do you think happened?
 ## What the results really show
 <!-- bite: 46c04556-07e4-4ef2-b980-541fb3259bce -->
 
-The MLP scored an "outstanding" 0.91 kappa on the data it was trained on, and a nearly worthless 0.045 on data it hadn't seen. That's the memorising student from the kid version. A neural network has enough weights to memorise 927 examples, so it learned the training set, not the pattern. This is **overfitting**.
+The MLP scored an "outstanding" 0.91 kappa on the data it was trained on, and a nearly worthless 0.045 on data it hadn't seen. That's the memorising student from the everyday picture. A neural network has enough weights to memorise 927 examples, so it learned the training set, not the pattern. This is **overfitting**.
 
 So the "use training set" method didn't *perform* better. It *flattered* every classifier, by marking them on questions they'd already seen. The 10-fold cross-validation numbers are the honest ones, and they say something quite different: all four classifiers do poorly on this dataset (kappa around 0.1 or below), and the MLP does worst.
 

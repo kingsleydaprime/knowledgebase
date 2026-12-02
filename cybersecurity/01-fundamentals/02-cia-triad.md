@@ -20,7 +20,7 @@ After this lesson you will be able to:
 3. Name the main controls that protect each one.
 4. Explain how the three pull against each other, and why availability is the one people forget.
 
-**Study route.** Kid version and §1–4, then the worked example, where you classify six Mama Put incidents.
+**Study route.** *Think of it like this* and §1–4, then the worked example, where you classify six Mama Put incidents.
 
 ## What the CIA triad is
 <!-- bite: ed5116d7-245d-4c3e-a1dc-cacc28f3405a -->
@@ -29,7 +29,7 @@ Lesson 01 said cybersecurity protects assets. But "protect" from *what*, exactly
 
 Those three are the **CIA triad** (nothing to do with the American spy agency). Naming which one a problem hits is the fastest way to understand it, explain it, and pick the right fix. You'll use these three words in every lesson after this one.
 
-## The kid version
+## Think of it like this
 <!-- bite: efba3d9f-a487-4711-bce7-bb466a9c19dc -->
 
 Imagine your school report card. Three things could go wrong with it.

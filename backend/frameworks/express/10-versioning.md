@@ -35,7 +35,7 @@ instead of today's:
 
 It's a better shape. It can carry kobo, so ₦1,499.50 becomes possible, and the currency is written down instead of assumed. But thousands of customers still have last month's app on their phones, and that app reads `priceNaira`. People don't update apps quickly. Some never do. Ship the new shape on the same URL, and every one of those phones shows "₦undefined".
 
-## The kid version
+## Think of it like this
 <!-- bite: 4c2f0eb7-a19e-4d17-99f0-0bb46531733e -->
 
 Mama Put prints a menu card. One day she changes the layout: prices move to the right, dishes are grouped differently. If she just swapped every card overnight, the regular customers who order by pointing at "the third thing on the left" would get the wrong food.

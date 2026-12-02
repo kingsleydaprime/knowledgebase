@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `store/` measured PostgreSQL's B-tree: random ids changed about 460 pages for 1,000 inserts. Today we add `store/lsm.ts`, a small LSM tree in memory, and feed it a day of Mama Put order updates.
 
-## The kid version
+## Think of it like this
 <!-- bite: 8010a657-8d82-4ef4-97d0-61bc1e9d86cb -->
 
 Mama Put's cashier has no time to find the right page of the receipts book for every sale. So she writes each sale on a notepad, in any order, as it happens. When the notepad is full, she copies it out neatly, sorted by order number, onto one clean sheet, and puts the sheet on top of a pile. She never changes a sheet once it's on the pile.

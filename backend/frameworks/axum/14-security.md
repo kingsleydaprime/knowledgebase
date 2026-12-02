@@ -42,7 +42,7 @@ Four holes, each one used on real APIs every day:
 3. **Any website can try to call us** from a visitor's browser. Today the browser blocks it, by accident, because we never said who's allowed. When the phone team builds a web app, we'll need to say.
 4. **The kitchen wants photos of each dish.** That means accepting files from people, and files are where attacks like to hide.
 
-## The kid version
+## Think of it like this
 <!-- bite: 19024816-8b44-4972-bd1c-e44d72e8817f -->
 
 Mama's stall now has a few rules that have nothing to do with food.

@@ -29,7 +29,7 @@ After this part you will be able to:
 
 `GrpcApi::contact` asks the API for Ada's contact details with a 500 ms deadline, and anything but `NotFound` makes the event come back later. That's a start. But think about the bad days. The API restarts during a deploy: one call fails that would have worked 50 ms later. The API is overloaded for a minute: every event waits its full deadline, fails, comes back, waits again, and every one of those calls adds load to a service that's already struggling. Notifications is making the API's bad minute worse.
 
-## The kid version
+## Think of it like this
 <!-- bite: 2fe9b774-a7f4-406c-ba5b-26af6274ad53 -->
 
 Bayo's brother runs to Mama's stall to ask Ada's phone number. The stall is shut: Mama's gone to the market.

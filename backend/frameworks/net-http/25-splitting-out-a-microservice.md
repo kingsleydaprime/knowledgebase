@@ -61,7 +61,7 @@ Also, Mama has hired someone to look after customer messages: wording, templates
 
 Those are the two real reasons to split something out: **one part's failures shouldn't reach the rest**, and **one part should change on its own schedule**. Notifications has both.
 
-## The kid version
+## Think of it like this
 <!-- bite: 31dba463-bbd2-457d-b78e-1f5cc30bab93 -->
 
 When Mama Put was small, Mama took orders, cooked, collected money and shouted "Bayo, your food is ready!", all herself.

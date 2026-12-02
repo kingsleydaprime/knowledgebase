@@ -28,7 +28,7 @@ The notes put it in one line: a transducer **converts a signal from one physical
 
 The running example for this lesson is a **drone holding its height and speed** — the exam asks about choosing its position and speed sensors, so we will keep coming back to it.
 
-## The kid version
+## Think of it like this
 <!-- bite: 2175e392-a0d4-4e40-b508-7517fac1f1fd -->
 
 Think of a thermometer with red liquid in it. You cannot see "temperature" — it is not a thing you can look at. But the liquid swells when it is hot, and you *can* see how high the liquid goes. The thermometer has changed something you cannot see (heat) into something you can (a length). Every sensor does that trick: it turns the thing you care about into something a person or a computer can read.

@@ -13,7 +13,7 @@ Conflict resolution is deciding what to do when two copies of the same data chan
 
 You see this in Google Docs, where two people type in the same document and both edits survive. A CRDT is a kind of data that can always merge such edits without losing anyone's work, and this lesson shows how.
 
-## The kid version first
+## Think of it like this
 <!-- bite: faa641f0-fbd6-490c-baed-35b12b8a7666 -->
 
 Two friends, Ada and Ben, are coloring the **same picture** — but each has their own copy because they're in different rooms. Ada colors the sun yellow; at the exact same moment, Ben colors the sun orange. Later they compare copies. **Now what?**
@@ -32,8 +32,8 @@ You can't resolve a conflict you didn't notice. The tool is [[architecture/04-di
 ## The not-so-clever resolutions (and their costs)
 <!-- bite: 8f260e0b-e978-4dd4-a31d-1ecb8b9c0440 -->
 
-- **Last-Write-Wins (LWW)** — keep the copy with the higher timestamp, discard the other. *Kid version:* "whoever's clock says later, wins." Dead simple, and it's what Cassandra does by default — but it **loses data** (Ben's orange is gone) and is **unreliable** because clocks lie. Fine for data where losing a concurrent write is acceptable (a "last seen" timestamp); dangerous for anything you care about.
-- **Keep both as "siblings"** — store *both* values and hand them to the application (or the user) to merge. *Kid version:* "keep both drawings, let a person decide." Safe (nothing lost) but pushes the work onto the app, and users hate being asked "which version did you mean?" This is Dynamo's classic approach.
+- **Last-Write-Wins (LWW)** — keep the copy with the higher timestamp, discard the other. *Everyday picture:* "whoever's clock says later, wins." Dead simple, and it's what Cassandra does by default — but it **loses data** (Ben's orange is gone) and is **unreliable** because clocks lie. Fine for data where losing a concurrent write is acceptable (a "last seen" timestamp); dangerous for anything you care about.
+- **Keep both as "siblings"** — store *both* values and hand them to the application (or the user) to merge. *Everyday picture:* "keep both drawings, let a person decide." Safe (nothing lost) but pushes the work onto the app, and users hate being asked "which version did you mean?" This is Dynamo's classic approach.
 - **Application-specific merge** — write custom code that knows how to combine the two (e.g. union two shopping carts). Works, but you write and test merge logic for every data type, and it's easy to get subtly wrong.
 
 CRDTs are the way to get the *safety* of "keep both" with the *automation* of a merge that's provably correct.

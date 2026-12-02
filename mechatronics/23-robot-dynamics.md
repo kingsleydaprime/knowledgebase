@@ -30,7 +30,7 @@ $$\boldsymbol{\tau} = M(q)\ddot{q} + C(q, \dot{q})\dot{q} + g(q)$$
 
 The running example is the exam's **one-link robot arm** — a uniform rod of mass m and length a, swinging about one end.
 
-## The kid version
+## Think of it like this
 <!-- bite: 6b2596ae-b64c-44a2-947c-e5e6a05b4c54 -->
 
 Hold a broom out straight by the very end of its handle. It is hard work even standing still — that's gravity. Swing it quickly up and down and it fights you more — that's its inertia. Now hold two brooms taped end to end with a hinge between them: when you swing the first, the second flops about and tugs on your hand. Dynamics is the maths of exactly those tugs.

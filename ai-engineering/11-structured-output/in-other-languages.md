@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Configure your language's JSON parser to reject everything a model can get wrong: extra keys, missing fields, wrong types.
 3. Say which defaults in your language would quietly accept a wrong reply, and switch them off.
 
-## The kid version
+## Think of it like this
 
 Imagine one stencil that does three jobs. Hold it up, and it shows the model the shape to draw. Lay it over the model's drawing, and it shows anything outside the lines. And your own code can use the stencil to know exactly where everything is. Each language here has its own stencil kit. Some kits are fussy out of the box and complain about every smudge. Others are relaxed, and quietly "fix" a smudge for you — they'll round 655.5 down to 655 without a word. With model output, a relaxed kit is dangerous.
 

@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Connect your language's PostgreSQL driver to a local database, and run setup scripts that include `VACUUM`.
 3. Read an `EXPLAIN … FORMAT JSON` plan through your driver, and know what type each value arrives as.
 
-## The kid version
+## Think of it like this
 
 Five people are handed the same library's catalogue, written in five languages. They all find the same book in the same four steps. But one is handed page numbers as words ("twelve") instead of digits, one gets the catalogue as a single block of text to cut up themselves, and one can only get into the library by the front door, not the side entrance the others use. The library is the same; the getting in and the reading are not.
 

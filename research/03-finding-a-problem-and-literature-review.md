@@ -31,7 +31,7 @@ And the **literature review** isn't a summary of everything written on your topi
 
 Your reading log has ten flyovers and three proper reads, and your journal has a contribution you rewrote after reading. Now you'll check that it's a good question, and write down, as an argument, why it's new.
 
-## The kid version
+## Think of it like this
 <!-- bite: d3d31065-77de-45e2-a05d-6707606e3458 -->
 
 A good research question is like a good place to dig for treasure. It has to be three things at once. **Nobody has dug there yet**, or you'll just find what someone else already found. **There's probably treasure**, or you'll dig a lot for nothing. And **your shovel can reach it**: dig toward the centre of the Earth with a plastic spade and you'll never get there.

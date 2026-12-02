@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Lessons 24 and 25 went from a transfer function to its Bode plot and margins. The course notes' chapter 12 also goes the other way: given a *measured* Bode plot, what's the system? And it uses the simplest design tool there is, the gain, to set the margins. Finally it looks at the *closed* loop's frequency response, which connects back to overshoot.
 
-## The kid version
+## Think of it like this
 <!-- bite: da751023-beb4-438a-ba83-7f6809a6f8b1 -->
 
 A tailor can measure you and cut a suit (the transfer function to the Bode plot). A good tailor can also look at a suit and tell your measurements (the plot back to the transfer function). And sometimes the only alteration needed is lengthening the whole suit evenly: that's adjusting the gain, which slides the magnitude plot up or down without changing its shape.

@@ -20,7 +20,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–3, then stop and do check question 1. Then M/M/c and pooling (section 5), variability, and the code.
 
-## The kid version
+## Think of it like this
 <!-- bite: efbda929-48d7-443b-b26e-59f29ae1f613 -->
 
 At a school tuck shop, one person serves and each customer takes about a minute. If a customer arrives every two minutes, there's hardly ever a queue. If one arrives every 70 seconds, sometimes two turn up close together and a small queue forms, then clears. But if one arrives every 62 seconds, the server is busy almost all the time, and whenever a little bunch of customers arrives, the queue has no time to clear before the next bunch. **Queues don't grow steadily as a shop gets busier. They stay small, then suddenly get huge as the server gets close to never resting.**

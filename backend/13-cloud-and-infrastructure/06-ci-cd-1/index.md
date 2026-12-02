@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 Each lab so far has run checks on the laptop. Today `project/` holds a small piece of Mama Put (`orders.ts` and its test against PostgreSQL), `ci.sh` with every check, and `.github/workflows/ci.yml`. The lab plays the part of the pipeline.
 
-## The kid version
+## Think of it like this
 <!-- bite: 1d1611af-287b-465b-93ba-bbb92558fc07 -->
 
 Every cook used to taste her own soup and say "it's fine". So Mama Put put a taster at the kitchen door. Every pot that leaves passes the taster first, tasted the same way every time, with a clean spoon. A pot that fails goes back, and the cook is told which test it failed.

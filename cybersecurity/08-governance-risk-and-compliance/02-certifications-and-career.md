@@ -21,7 +21,7 @@ After this lesson you will be able to:
 3. Explain why hands-on certs (OSCP) are valued over paper ones, and where certs stop helping.
 4. Pick a realistic next step for your own direction.
 
-**Study route.** Kid version and §1–3, then the practice task: drafting your own path and next cert.
+**Study route.** *Think of it like this* and §1–3, then the practice task: drafting your own path and next cert.
 
 ## What this lesson is
 <!-- bite: 83eab7d6-ff9c-4417-8f31-dc2c2ed8604b -->
@@ -30,7 +30,7 @@ The rest of this course teaches the *skills*. This one is about the *job market*
 
 Security hiring leans on certs more than most of tech because much of the field (especially government and defence) *requires* them, and because skills are hard to verify in an interview. By the end you'll know which path builds on skills you already have, which cert opens its door, and — just as important — why a cert without real practice shows through quickly.
 
-## The kid version
+## Think of it like this
 <!-- bite: c1748fd4-ce13-4f79-a71a-ac67a3b8c1d7 -->
 
 Think of security jobs like roles on a football team. There are attackers (strikers), defenders, the medics who deal with injuries, and the manager who runs the whole thing and talks to the owners. They're all "football", but each needs different training and proves it differently — a striker proves themselves by scoring, a manager by results and a coaching badge.

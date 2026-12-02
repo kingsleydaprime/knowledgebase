@@ -20,14 +20,14 @@ After this lesson you will be able to:
 2. Explain the two encryption keys — KRBTGT's and the service account's — that generate almost every named attack.
 3. Say why "any authenticated user can request a service ticket" is the crack that makes Kerberoasting work.
 
-**Study route.** Read the kid version and the two protocols, then study the ticket flow and the two keys slowly — the whole attack section (04–05) is applied versions of this one diagram.
+**Study route.** Read *Think of it like this* and the two protocols, then study the ticket flow and the two keys slowly — the whole attack section (04–05) is applied versions of this one diagram.
 
 ## What Kerberos is
 <!-- bite: 767357e4-7eab-4252-b95a-a4bf586b6ffe -->
 
 Kerberos is the authentication protocol an AD network uses to prove who you are. Rather than send your password to every server, you prove yourself once to a central authority and get back a **ticket** — a stamped pass the other servers trust because it carries that authority's stamp. NTLM, an older scheme, still runs alongside it. Nearly every named AD attack is a trick played on this ticketing, so the whole attack section is really applied Kerberos — which is why this lesson comes before the attacks.
 
-## The kid version
+## Think of it like this
 <!-- bite: eeb5bed7-a9aa-40aa-86bd-28bbe2c62d30 -->
 
 When you log into a Windows domain, you don't send your password to every server you use. Instead you get a **ticket** from a central authority — a stamped pass that says "this really is Alice." You show the ticket to file servers, databases and apps, and they trust it because it's stamped by the authority they all trust.

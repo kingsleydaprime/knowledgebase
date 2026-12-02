@@ -30,7 +30,7 @@ There are two ways to get the qualitative picture of a second-order nonlinear sy
 
 This lesson is the second way, and it explains what the first way shows.
 
-## The kid version
+## Think of it like this
 <!-- bite: 3ce460d5-b522-4d16-95d9-c2203bde77dc -->
 
 The Earth is round, but your street looks flat. Zoomed in close enough, a curved surface looks like a flat one, and a map of your street drawn as if the Earth were flat works fine. Linearising is drawing that flat street map around each equilibrium.

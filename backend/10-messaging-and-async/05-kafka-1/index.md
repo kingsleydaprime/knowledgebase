@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `jobs/` talks to RabbitMQ through `rabbit.ts` and `reliable.ts`. Today we add `events.ts`, which publishes order events to Kafka and reads them back. The lab starts a throwaway single-node Kafka 4.1 in a container (`labs/shared/with-kafka.sh`).
 
-## The kid version
+## Think of it like this
 <!-- bite: b50f5501-98fd-4bcc-822a-4930a08243ba -->
 
 Mama Put keeps three exercise books for orders, because one would fill too fast and only one person could write in it at a time. Every order for Ada goes in the same book, always, so Ada's orders read in the order she made them.

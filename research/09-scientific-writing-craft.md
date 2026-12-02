@@ -32,7 +32,7 @@ Good scientific writing isn't fancy. It's the opposite: **a hard idea made easy 
 
 `paper.md` has its skeleton, a rough Method and Results, and a six-bullet introduction outline with numbered contributions. Now you'll write the remaining sections (discussion, conclusion, introduction, related work, then the abstract and title) and revise the whole paper.
 
-## The kid version
+## Think of it like this
 <!-- bite: 7c8831bf-0e80-44d3-8b11-98fdb13c60b8 -->
 
 Think of the best teacher you ever had. They didn't use big words to sound clever. They explained hard things so plainly that you barely noticed you were learning.

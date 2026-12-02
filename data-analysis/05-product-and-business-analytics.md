@@ -6,7 +6,7 @@ id: e9fddb5b-3f19-4bad-a805-419865979f94
 
 Product and business analytics is using data to see how people use a product and whether the business behind it makes money. Questions like "where do people give up during sign-up?" or "do new users come back next week?" are its daily work. Every app you use, from WhatsApp to a ride-hailing app, tracks numbers like these.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 386a87a5-f7fb-458c-9d70-42262f41d457 -->
 
 Most analyst work isn't abstract — it's a handful of standard, high-value analyses that every product and growth team needs: **where do users drop off (funnels), do they come back (retention/cohorts), and is each customer worth more than they cost (unit economics)?** These aren't exotic techniques; they're the bread and butter, and knowing them cold is most of being a product/business analyst.

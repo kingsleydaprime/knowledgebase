@@ -6,7 +6,7 @@ id: 051a799b-c304-4c88-a1de-7cafee7df6e7
 
 The frequency domain is a way of describing a signal by which pure tones, at which strengths, add up to make it, instead of by how it moves over time. Your ear already does this when it hears three separate notes in one chord. The bass and treble bars on a music player's equaliser are a picture of the frequency domain.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 981c0446-b701-4c80-a31e-33d21e642394 -->
 
 A musical chord looks like a single messy wiggle on an oscilloscope. But your ear hears **three distinct notes** — it takes that one wiggle apart into its constituent pure tones.

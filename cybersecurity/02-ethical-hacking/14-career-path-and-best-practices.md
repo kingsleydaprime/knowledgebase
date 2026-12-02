@@ -20,14 +20,14 @@ After this lesson you will be able to:
 3. List the habits that actually mark a senior, beyond tool use.
 4. Build a visible portfolio when most real work is under NDA.
 
-**Study route.** Kid version and §1–5, then the practice task: write your own path from where you are now.
+**Study route.** *Think of it like this* and §1–5, then the practice task: write your own path from where you are now.
 
 ## What senior means here
 <!-- bite: ed8cab89-c0bc-432a-8e7e-00b9e7830c15 -->
 
 This lesson maps the skills to build, in order, and the habits that actually separate junior from senior, on top of everything else in this section.
 
-## The kid version
+## Think of it like this
 <!-- bite: ca81602f-b197-4839-914c-44e9c1be2e27 -->
 
 Think about the difference between someone who can drive and a rally driver. Both turn the same wheel and press the same pedals. What makes the rally driver isn't extra buttons — it's that they understand *why* the car behaves as it does, so they can handle a corner they've never seen, on a road nobody mapped for them. The learner driver can only do roads they've practised.

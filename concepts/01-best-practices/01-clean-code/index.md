@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 **Study route.** §1–6 are the ideas. Then attempt the worked example's refactor *yourself* before reading the solution. The practice task links to the interview bank.
 
-## The kid version
+## Think of it like this
 <!-- bite: a49d22b4-73d3-4738-bd91-e61d3eb421c6 -->
 
 Imagine your school bag after a month of never tidying it. Everything you need is in there somewhere, but finding your maths homework means pulling out everything else first. A tidy bag has a pocket for each thing, and each pocket is labelled. **Clean code is a tidy bag for the next person who opens it** — and that person is usually you, three months later, having forgotten everything.

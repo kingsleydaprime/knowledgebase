@@ -29,7 +29,7 @@ $$\dot{x}(t) = f(x(t), 0, t) \qquad\text{or}\qquad x(k+1) = f(x(k), 0, k)$$
 
 A point $\bar{x}$ is an **equilibrium** from time $t_0$ if $f(\bar{x}, 0, t) = 0$ for all $t \ge t_0$ (in DT: $f(\bar{x}, 0, k) = \bar{x}$). Start there and you stay there. We always shift coordinates so the equilibrium of interest is at the origin.
 
-## The kid version
+## Think of it like this
 <!-- bite: ada98aab-7b85-4f19-8e91-4c1ecabcf391 -->
 
 You're balancing a ball in a bowl. "Stable" means: if I promise to only nudge it a tiny bit, you can promise it'll never roll further than some distance you choose, however small. "Asymptotically stable" adds: and it rolls back to the bottom. "Unstable" means no promise is possible: some tiny nudges, eventually, send it far away.

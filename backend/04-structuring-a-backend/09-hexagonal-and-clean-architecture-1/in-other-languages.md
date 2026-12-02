@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Make your build fail when the domain imports an adapter.
 3. Say what your language uses as a port: an interface, a `Protocol`, a trait, an abstract class, or a struct of function pointers.
 
-## The kid version
+## Think of it like this
 
 The main lesson's wall socket only works if the house is wired so appliances plug into the wall, never the wall into an appliance. In some houses an electrician checked the wiring when it was built — it's **impossible** to wire it backwards (the build refuses). In others nobody checked, and a backwards wire works until someone notices (**you need an inspector** — a lint rule or a test).
 

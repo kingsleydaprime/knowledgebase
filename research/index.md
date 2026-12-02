@@ -50,4 +50,4 @@ Reading this subject won't make you a researcher; doing research will. The path 
 
 **Sources:** distilled from the standard guidance on doing research and writing papers: *The Craft of Research* (Booth, Colomb and Williams), Simon Peyton Jones's "How to Write a Great Research Paper", Keshav's three-pass method for reading papers, *Writing for Computer Science* (Zobel), and standard scientific-method and peer-review practice.
 
-**Status:** lessons 01–09 are full lessons; 10–15 are being written and are hidden on EruditeMe until they're finished. Added to EruditeMe on 2026-11-26 (before that, `scripts/lesson-ids.py` left this folder out). Lessons are being brought up to the course standard one at a time: plain opening, kid version, pictures, a quiz, and this "About" section at the end.
+**Status:** lessons 01–09 are full lessons; 10–15 are being written and are hidden on EruditeMe until they're finished. Added to EruditeMe on 2026-11-26 (before that, `scripts/lesson-ids.py` left this folder out). Lessons are being brought up to the course standard one at a time: plain opening, everyday picture, pictures, a quiz, and this "About" section at the end.

@@ -21,7 +21,7 @@ After this lesson you will be able to:
 3. Set up home Wi-Fi safely, and judge public Wi-Fi honestly.
 4. Give a straight answer on whether you need a VPN.
 
-**Study route.** Kid version and §1–2, then the practice task: turn on updates and encryption and check them.
+**Study route.** *Think of it like this* and §1–2, then the practice task: turn on updates and encryption and check them.
 
 ## What device security is
 <!-- bite: dd15f4d6-f59b-46d8-b245-9c19c408fe67 -->
@@ -30,7 +30,7 @@ This covers things three and six on the list. It sounds like it should need spec
 
 Both are free, built in, and one-time. Almost everything *sold* as "security software" — extra antivirus, a consumer VPN "for safety" — is competing for your attention with these two steps that outperform it. This lesson turns the two settings on, sets up your Wi-Fi, and gives the honest version of the VPN question.
 
-## The kid version
+## Think of it like this
 <!-- bite: 5935bc16-97a2-4845-9a60-4171f1c5290a -->
 
 Imagine your diary. Two things keep it safe: writing it in a code only you can read, so a thief who grabs it sees gibberish, and fixing the broken lock on your drawer whenever the locksmith warns you about it. The code is encryption; fixing the lock is updates. You don't need a guard dog, an alarm company, or the gadgets in the shop window — those two habits do most of the job.

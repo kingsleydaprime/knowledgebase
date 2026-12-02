@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Write the order lifecycle with observers idiomatically in your language.
 3. Explain typestate, and when it beats a runtime transition table.
 
-## The kid version
+## Think of it like this
 
 Some board games come with a spinner, a timer and a scorepad in the box; with others you bring your own. The rules of play are the same either way. Languages are like that: in C#, the "tell everyone when something happens" pattern comes in the box as `event`; in C you build it from function pointers.
 

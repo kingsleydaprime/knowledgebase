@@ -21,7 +21,7 @@ After this lesson you will be able to:
 3. Explain why passkeys are categorically better, not incrementally.
 4. Save the backup codes everyone skips, and spot the "read me the code" scam.
 
-**Study route.** Kid version and §1–4, then the practice task: turn on real 2FA on your email and save the backup codes.
+**Study route.** *Think of it like this* and §1–4, then the practice task: turn on real 2FA on your email and save the backup codes.
 
 ## What two-factor is
 <!-- bite: 835e6e66-dd60-4c50-9feb-f3d00b8638bb -->
@@ -30,7 +30,7 @@ This is thing number two: the layer that survives even a stolen password. A pass
 
 But not all second factors are equal, and the gap between them is the whole point of this lesson. The most common kind, a code by text message, is the weakest, and it's weak in a way that has cost people everything. By the end you'll know which kind to turn on where, why passkeys end phishing in a way codes never can, and how not to lock yourself out doing it.
 
-## The kid version
+## Think of it like this
 <!-- bite: 128a52aa-a911-4e15-b6e1-719ad32b8ac7 -->
 
 Imagine your front door needs both a key *and* a fingerprint. Losing the key isn't enough for a burglar — they'd need your finger too. That's two-factor: a second lock of a different kind, so stealing one doesn't open the door.

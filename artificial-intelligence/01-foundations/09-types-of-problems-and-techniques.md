@@ -26,7 +26,7 @@ Take three cases. A maths proof: if you write down a fact you didn't need, no ha
 
 In AI, problems are classified by exactly this: what their characteristics are and how they affect the problem-solving process. There are three main types.
 
-## The kid version
+## Think of it like this
 <!-- bite: ac26da63-22b8-4cf8-a6c3-a80ac1fce226 -->
 
 Think of three ways to write. With a pencil and a huge sheet of paper, a bad sentence doesn't matter, you just write the right one after it. With a pencil and an eraser, you can rub out a mistake and try again. With a pen on your exam script, what you write stays. You'd write carelessly in the first case, try things in the second, and think hard before every word in the third. Problems in AI are the same three kinds.

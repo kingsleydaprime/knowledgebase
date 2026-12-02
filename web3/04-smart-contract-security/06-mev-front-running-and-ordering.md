@@ -6,7 +6,7 @@ id: 10b8e179-8380-4c9e-a3fd-f4df9a0c689c
 
 Front-running is when someone sees your transaction waiting to run and pushes their own transaction in ahead of it to profit from yours. On a blockchain, your trade sits in public view for a few seconds before it runs. You still get your trade, just at a worse price, and this lesson explains how that happens and how to protect yourself.
 
-## The kid version first
+## Think of it like this
 <!-- bite: b9429578-316b-4be6-bebd-21d4ab9a7d24 -->
 
 Your transaction sits in public view for a few seconds before it runs. In that window, **anyone can read exactly what you're about to do and put their own transaction in front of it.**

@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Verify a download with its published SHA-256.
 4. Sign and verify a webhook with HMAC, and compare MACs safely.
 
-**Study route.** Kid version and §1–4, then the worked example: a webhook you sign, tamper with, and verify.
+**Study route.** *Think of it like this* and §1–4, then the worked example: a webhook you sign, tamper with, and verify.
 
 ## What hashing is
 <!-- bite: 74d826c0-e0a1-41f4-8743-9945650580de -->
@@ -31,7 +31,7 @@ You've used hashes twice already in this course: bcrypt stored passwords as hash
 
 But a plain hash has a gap: anyone can compute one, so it can't tell you *who* made it. This lesson builds up to the fix, HMAC, which puts a secret key into the hash. It's how your payment provider proves a "payment received" message really came from them, and you'll build exactly that.
 
-## The kid version
+## Think of it like this
 <!-- bite: e8f25342-952e-4083-9630-47574fb82374 -->
 
 Think of a fingerprint. Every person has one, it's tiny compared to the whole person, and two different people practically never share one. Looking at a fingerprint, you can't rebuild the person. But if someone shows you a fingerprint and a person, you can check in seconds whether they match.

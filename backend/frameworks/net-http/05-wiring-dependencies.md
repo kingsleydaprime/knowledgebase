@@ -26,7 +26,7 @@ After this lesson you will be able to:
 
 `orders.Service` needs a `*menu.Service` and a `*MemoryStore`, and it calls `time.Now()` itself to check the shop is open. That works when the app runs. But to test the shop-hours rule you'd have to run the test at 22:00. To test "a finished dish can't be ordered" you need a real menu service with a real store holding a finished dish. And when lesson 8 swaps the memory store for PostgreSQL, the orders service would have to change too, even though its rules didn't.
 
-## The kid version
+## Think of it like this
 <!-- bite: f97c3790-ad0d-4d71-a89e-d6500cefcb85 -->
 
 Mama doesn't grow her own rice. She doesn't care which farm it's from, either. She needs "a bag of rice, good quality", and whoever brings that is fine. If the usual supplier is out, her son buys from the next market and she cooks exactly the same way.

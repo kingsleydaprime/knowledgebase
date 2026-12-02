@@ -6,7 +6,7 @@ id: b3530cdd-df33-4654-b98d-f2ab0b68673e
 
 Routing is how a message finds its way across the internet from your device to a server far away, one step at a time. No single machine knows the whole path. Each router along the way only knows which direction to send the message next, like signposts on a road.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 8406412b-62c8-4558-9997-4240aa089c1a -->
 
 You're in a strange city trying to reach the airport, and there are no maps. But at every junction there's a signpost saying only: **"Airport → turn left."** Not how far, not the route after that. Just the next turn.

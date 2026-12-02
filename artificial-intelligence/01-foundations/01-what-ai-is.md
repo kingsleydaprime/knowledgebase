@@ -26,7 +26,7 @@ That is the kind of thing artificial intelligence is about. If a person planned 
 
 This lesson gives you the definition, the two big families of AI, and a map of the whole field, so every later lesson has a place to sit.
 
-## The kid version
+## Think of it like this
 <!-- bite: c5dacd55-3397-4ec4-aa78-fd3b18e166ac -->
 
 Imagine you want a toy robot that can find its way out of a maze. You could give it a very long list of instructions for one maze: "go left, go left, go right…". But move it to a new maze and it walks into a wall. Or you could teach it *how to think about* mazes: "try a path; if it's a dead end, go back and try another." Now it can get out of any maze, even one you've never seen. AI is building the second kind of robot: one that works out what to do, instead of being told every step.

@@ -29,7 +29,7 @@ Count the `curl` checks from the last fifteen lessons: wrong passwords, refresh 
 
 Tomorrow you change one line in the auth service. Which of those hundred checks might it break? You don't know, so either you run them all by hand (you won't), or you ship and hope. Tests end that choice.
 
-## The kid version
+## Think of it like this
 <!-- bite: 0d5ceb7e-a0ce-4785-a2d7-582f99a50820 -->
 
 Before Mama Put opens each morning, Mama tastes every pot. Not a whole plate, just a spoon from each. If the stew is too salty, she finds out now, not from a customer at lunch.

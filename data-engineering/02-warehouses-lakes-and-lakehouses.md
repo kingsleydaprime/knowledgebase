@@ -6,7 +6,7 @@ id: 90b03296-3219-4ce8-9de1-e47c91f372de
 
 A data warehouse, a data lake and a lakehouse are three kinds of storage built to hold a company's data so people can ask questions of it. A warehouse is tidy and structured, a lake is a cheap pile of raw files, and a lakehouse tries to give you both.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 7cd9af6b-f0f0-41cf-bbdb-c428e563d49a -->
 
 You need somewhere to put all the data you've extracted, in a form that answers analytical questions fast. Three answers evolved:

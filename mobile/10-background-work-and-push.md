@@ -6,7 +6,7 @@ id: 4d933963-5364-47df-8a76-b5fc92026d2d
 
 Background work is anything an app does while it is not on screen, and a push notification is a message a server sends to wake the phone and show an alert. The phone limits background work heavily to save battery. This lesson shows how apps still sync data and send alerts, like a bank app telling you money just came in.
 
-## The kid version first
+## Think of it like this
 <!-- bite: f7003dd0-488e-4643-b5bd-18b42eba50f9 -->
 
 Your app is not on screen. **You are essentially not running.**

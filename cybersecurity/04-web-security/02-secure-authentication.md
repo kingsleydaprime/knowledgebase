@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Say what actually stops online guessing, credential stuffing and phished passwords.
 4. Name the session and JWT mistakes that undo a good login.
 
-**Study route.** Kid version and §1–5, then the worked example. It runs on your laptop; the accounts are fake people you make up.
+**Study route.** *Think of it like this* and §1–5, then the worked example. It runs on your laptop; the accounts are fake people you make up.
 
 ## What secure authentication is
 <!-- bite: 3f85c32b-27d5-4020-8b33-e57ff02465b7 -->
@@ -31,7 +31,7 @@ Remember lesson 07 of the ethical-hacking section? One SQL injection on Juice Sh
 
 Attackers love the login, because getting past it skips almost every other defence. This lesson goes through the ways it breaks, one at a time. The centrepiece is the one you've already done from the attacker's side: cracking stored passwords. This time you build the database, choose how it's stored, and watch what the attacker gets.
 
-## The kid version
+## Think of it like this
 <!-- bite: 0b499ff6-ec70-4df2-96ec-fb0200173197 -->
 
 Imagine a club that keeps a notebook of every member's secret password. If a thief steals the notebook, they can walk in as anyone. So the club gets clever: instead of the password, it writes down what the password looks like after going through a slow, messy kitchen blender. At the door, you say your password, they blend it, and check it matches the notebook.

@@ -27,7 +27,7 @@ Pick a number $\ell$, the **depth limit**. DLS runs exactly like DFS, except tha
 
 A one-sentence version for an exam: DLS is just DFS with a maximum depth. It sets a boundary to prevent an infinite path.
 
-## The kid version
+## Think of it like this
 <!-- bite: 318f7e6e-4e72-4ca3-ae12-91a0d4387158 -->
 
 You're exploring a cave with a rope tied to the entrance, and the rope is only 50 metres long. You still explore depth-first, following one tunnel as far as you can, but when the rope runs out you have to turn back, even if the tunnel keeps going. You can't get lost forever. But if the treasure is 60 metres in, you'll never reach it.

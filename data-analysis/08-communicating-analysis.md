@@ -6,7 +6,7 @@ id: db702a2f-3241-426b-9c0a-cc4b8977e0c8
 
 Communicating analysis is explaining what you found in the data so clearly that people understand it and act on it. A correct finding that nobody reads or believes changes nothing. This lesson covers leading with the answer, telling a clear story and staying honest with charts and numbers.
 
-## The kid version first
+## Think of it like this
 <!-- bite: f72d831a-e6f7-476c-ac89-6ff3d8218412 -->
 
 You did the analysis, found the answer, and it's correct. **You're only halfway done.** If you communicate it as a wall of numbers, or bury the finding on slide 14, or answer a question nobody asked, it changes nothing — and an analysis that changes nothing has failed, however correct it was. **The best analysts are the ones whose findings actually get acted on**, and that's a communication skill as much as a technical one.

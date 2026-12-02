@@ -21,14 +21,14 @@ After this lesson you will be able to:
 3. Avoid the single most common wireless-testing mistake before spending any money.
 4. Keep your lab isolated from your real network, and test your own phone sensibly.
 
-**Study route.** Kid version and §1–5, then the practice task (decide and write down your own setup). The actual install is lesson 05.
+**Study route.** *Think of it like this* and §1–5, then the practice task (decide and write down your own setup). The actual install is lesson 05.
 
 ## What a lab setup is
 <!-- bite: 1321221b-6501-435f-af03-2dc0c53c778d -->
 
 This lesson is the set of choices; [[cybersecurity/02-ethical-hacking/05-home-lab-setup|lesson 05]] is the concrete build.
 
-## The kid version
+## Think of it like this
 <!-- bite: 8f8b64e9-1c95-4d45-b6fe-60470f79b974 -->
 
 A mechanic doesn't work on a car in your living room. They have a garage: a space built for messy, risky work, with the right tools on the wall, and a floor you can hose down. If they spill oil or a part catches fire, it's contained — the house is fine.

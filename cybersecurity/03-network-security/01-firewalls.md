@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Write a default-deny firewall for your VPS with `ufw`, and read the `nftables` rules underneath.
 4. Prove the firewall works by rescanning, and turn on the log that shows who knocked.
 
-**Study route.** Read the kid version and §1–4, then do the worked example on your VPS. If you don't have a VPS yet, read it through and come back; it's in `cybersecurity/LIVE-RUNS-TODO.md`.
+**Study route.** Read *Think of it like this* and §1–4, then do the worked example on your VPS. If you don't have a VPS yet, read it through and come back; it's in `cybersecurity/LIVE-RUNS-TODO.md`.
 
 ## What a firewall is
 <!-- bite: 6b2b420e-9b2e-43ec-9a25-08c728e51309 -->
@@ -31,7 +31,7 @@ Remember the scan from the ethical-hacking section? Your VPS answered on four do
 
 A firewall is how you decide which doors answer. It looks at every packet that arrives, checks it against your rules, and either lets it in or drops it. This whole section is the defender's side of the same VPS you attacked: this lesson closes the doors, and the next three split the box into zones, hide SSH in a tunnel, and catch the next scan.
 
-## The kid version
+## Think of it like this
 <!-- bite: 9a7ec479-f531-45ac-bb50-0337d84ba1c3 -->
 
 Think of a gate man at an estate. He has a list: "Visitors for house 3, let them in. Delivery bikes, only to the gatehouse." Anyone not on the list doesn't enter, no matter how nicely they ask. And when a resident drives out and comes back, he waves them in without checking the list again, because he saw them leave.

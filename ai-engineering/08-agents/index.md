@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 **Study route.** Read §1–3 first: they answer this week's closed-book question. Then §4–5, stopping at the prediction in §4, then the lab, then §6–8.
 
-## The kid version
+## Think of it like this
 <!-- bite: a791a4fd-98a8-4c96-b0ff-b8832c8f99d4 -->
 
 There are two ways to make dinner. You can follow a recipe: the same steps every time, easy to check, and you know how long it takes. Or you can hand a cook some money and say "make something nice", and they decide as they go: look in the fridge, go to the shop, change plans. The cook can handle surprises the recipe can't. But you'd give them a time limit, a budget, and a rule that anything expensive needs your OK, and you'd want them to tell you what they did. And if dinner is the same every night, you'd just use the recipe.

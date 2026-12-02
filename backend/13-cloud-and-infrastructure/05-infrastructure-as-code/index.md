@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 The Kubernetes lab made its cluster with a script. Today we add `infra/main.tf`, which describes a network, the PostgreSQL image and a database container. The lab copies it to a temporary folder, so the state file never lands in the vault, and runs Terraform against podman's socket.
 
-## The kid version
+## Think of it like this
 <!-- bite: 924b5716-7e66-4199-b5f5-fe81ee71a83d -->
 
 Mama Put used to set up each new kitchen from memory: "a big pot here, the gas over there". Every kitchen came out a bit different, and when something broke nobody knew what it was supposed to look like.

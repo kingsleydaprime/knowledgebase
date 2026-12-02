@@ -20,7 +20,7 @@ After this lesson you will be able to:
 
 **Study route:** sections 1–4 (decisions under uncertainty), then stop and redo the survey calculation. Then sections 5–6 (games).
 
-## The kid version
+## Think of it like this
 <!-- bite: 5c6d4e80-17ef-453d-b558-2fe5ac916922 -->
 
 You're deciding whether to bring an umbrella. If it rains and you have one, you're fine; if it rains and you don't, you're soaked; if it's sunny, the umbrella is just a nuisance. Draw a little tree: your choice first, then the weather, then how happy you'd be. Weigh each ending by how likely it is, and pick the choice that comes out best on average. **Decision analysis is drawing that tree properly.** And if a friend could tell you the weather in advance, the tree also tells you how much that tip is worth.

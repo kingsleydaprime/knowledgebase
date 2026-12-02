@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 The tests so far send one request at a time. Today `load.ts` adds an open-model and a closed-model load generator and a `summary` of the results, and `server.ts` is Mama Put's menu as one process doing 20 ms of work a request, so it can answer at most 50 a second.
 
-## The kid version
+## Think of it like this
 <!-- bite: c8bab508-c41a-4245-a37d-6cb2ffe20a06 -->
 
 Mama Put wants to know if her kitchen can handle Friday lunch. She doesn't wait for Friday. On Tuesday she asks her cousins to come in, one every few seconds, and order.

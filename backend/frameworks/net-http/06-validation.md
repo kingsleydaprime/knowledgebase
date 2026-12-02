@@ -42,7 +42,7 @@ curl -X POST localhost:8080/menu -H "X-Staff-Key: mama-secret" \
 
 None of these are Mama's rules. They're about the **shape** of what came in. They need checking before the service ever sees them.
 
-## The kid version
+## Think of it like this
 <!-- bite: c7b51101-3c4b-4738-9543-3326b463b709 -->
 
 At Mama's stand, her son at the gate checks every order slip before it reaches her. Is it actually an order slip, not a shopping list? Is it readable? Is there a dish name and a number of plates? If not, he hands it straight back: "you forgot to say how many plates".

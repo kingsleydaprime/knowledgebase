@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `balancer.ts` chooses a backend by round robin or least connections and returns `502` when one can't be reached. Today it grows: it sends only to healthy backends, checks `/health` every 200 ms, and can retry a `GET`. We also replace the kitchen with `backend.ts`, which answers `/health` and can stop two ways: `kill()`, a crash, and `drain()`, a clean stop.
 
-## The kid version
+## Think of it like this
 <!-- bite: 5a8113f4-e996-43d8-9936-54677b7ff67d -->
 
 One of the three cooks goes home sick without telling anyone. The waiter keeps sending every third order to an empty kitchen, and every third customer gets nothing.

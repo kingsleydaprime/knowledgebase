@@ -30,7 +30,7 @@ Most of the time a library handles frames. Knowing them by heart pays off when a
 
 `wire/ws-handshake.ts` answers the upgrade with `101` and then holds the socket, doing nothing. A real client can connect, but if it sends "order 42 started", our server just ignores the bytes.
 
-## The kid version
+## Think of it like this
 <!-- bite: 13461810-4d39-404a-9e5e-002668fa0d16 -->
 
 Each message you post through the walkie-talkie line goes in a small envelope. On the front: "this is a text note" or "this is a ping, please say pong" or "I'm hanging up". Then how many letters are inside. Notes going *from you to the base* are also scrambled with a 4-letter code written on the envelope, so a nosy middleman can't mistake them for anything else. The base unscrambles with the same code.

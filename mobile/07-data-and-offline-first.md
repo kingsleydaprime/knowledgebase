@@ -6,7 +6,7 @@ id: 0dde5f17-8179-41dd-90e5-42267ac00450
 
 Offline-first is a way of building an app so it reads and saves data on the phone first, and syncs with the server in the background. Think of WhatsApp letting you type and queue a message with no signal, then sending it when you are back online. This lesson shows how to build apps that keep working without a network.
 
-## The kid version first
+## Think of it like this
 <!-- bite: 3e65fc54-4fed-4484-a7eb-006e6babd99f -->
 
 **Online-first:** tap → spinner → wait for the server → show it. No network, no app.

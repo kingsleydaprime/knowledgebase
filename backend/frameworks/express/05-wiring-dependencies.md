@@ -32,7 +32,7 @@ It looks harmless. But it means the orders service decides for itself *which* me
 2. **The database.** In lesson 8 the repositories need a database connection. Where does each one get it? If every file imports a global connection, you can't open the connection late, close it cleanly, or point tests at a different database.
 3. **Hidden shape.** To know what the orders service depends on, you have to read its imports. Nothing in its signature tells you.
 
-## The kid version
+## Think of it like this
 <!-- bite: e05caf3c-b3f8-4dfc-819f-ef9765110c92 -->
 
 Think of the cook in Mama's kitchen again. In lesson 4, the cook walked to the market himself every morning and bought whatever rice he found. If you wanted him to try a new rice, you had to change his route to the market.

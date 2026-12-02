@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 Ada logs in and gets a session cookie. That works well for Mama Put's website. But the delivery riders' app talks to four services, and each one looking up a shared session store on every request is slow. Today we add `api/tokens.ts`.
 
-## The kid version
+## Think of it like this
 <!-- bite: 43e89996-80f2-4a2c-873b-fd5bea1c91f2 -->
 
 Instead of writing Ada's wristband number in a book, the doorman writes on the wristband itself: "Ada, member, until 9:15", and stamps it with a stamp only he owns. Any doorman at any branch who knows the stamp can let Ada in without phoning head office.

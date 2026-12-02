@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Write the harness, the gate and the judge checks in your language.
 3. Keep a slow, model-calling eval separate from the unit tests, using your test framework's own mechanism.
 
-## The kid version
+## Think of it like this
 
 Five teachers in five schools mark the same 20 exam papers, using the same answer sheet. If they all follow the marking rules, they all give the same scores: the same 15 out of 20, the same five mistakes. If one teacher gets 14, you don't argue about which teacher is right; you go and find the rule they read differently. That's this page: one answer sheet, five languages, and identical marks as the proof that everyone marks the same way.
 

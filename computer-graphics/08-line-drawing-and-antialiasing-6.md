@@ -21,7 +21,7 @@ You can draw a line with Bresenham ([[computer-graphics/05-line-drawing-and-anti
 
 Every line in parts 1 to 5 was drawn with pixels that are fully on or fully off, and that is why a slanted line looks like a staircase. Look closely at the text on any screen and you'll see the fix: the edge pixels are in-between shades. This part explains why the staircase appears, and the four ways to soften it.
 
-## The kid version
+## Think of it like this
 <!-- bite: a293b643-d3ac-4f8f-9bbc-617971b06c2b -->
 
 Draw a slanted line on squared paper by colouring whole squares, then step back: it looks like stairs. Now, instead of colouring a square fully or not at all, shade it lightly when the line only clips its corner and darkly when the line runs right through it. Step back again, and your eye blends the shades into a smooth line.

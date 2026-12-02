@@ -24,7 +24,7 @@ Every request your backend ever answers, whether it's a JSON API call, a WebSock
 
 This lesson sends one order line, `ORDER jollof 2`, from your terminal to a server you write yourself, with no HTTP and no framework. That's the bare floor that everything else in this section is built on. The next lesson then shows why that bare floor has holes in it.
 
-## The kid version
+## Think of it like this
 <!-- bite: a9a75c84-b61a-47ed-9146-9670c2b6a0c8 -->
 
 Sending a letter to your aunt in Enugu, you write the street address on the envelope. That gets it to the right house. But five people live in that house, so you also write "Attn: Aunty Ngozi". That gets it to the right person.

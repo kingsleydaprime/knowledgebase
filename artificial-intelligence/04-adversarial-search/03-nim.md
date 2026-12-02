@@ -27,7 +27,7 @@ The 2019/20 SSG 503 exam asks this:
 
 Unlike chess, Nim is small enough to search to the very end. So instead of estimating anything, minimax tells us exactly who wins.
 
-## The kid version
+## Think of it like this
 <!-- bite: d6a851e5-e87d-455d-9b1a-11a7beccd11f -->
 
 You and a friend take turns breaking a bar of chocolate with 7 squares into two uneven pieces, then breaking any piece again, always into two uneven parts. A piece of 1 can't be broken, and a piece of 2 can only be broken into 1 and 1, which aren't uneven, so that's not allowed either. Whoever can't break anything loses. Because there are so few ways to play, you can sit down and work out every possible game in advance, and find out who should win.

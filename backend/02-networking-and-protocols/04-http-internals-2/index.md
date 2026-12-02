@@ -30,7 +30,7 @@ This lesson walks through the fixes in the order they came, and for each says wh
 
 `tiny-http.ts` sends `Connection: close` and works out the full body before sending it. Both are fine for a menu. Neither is fine for a long report that takes 5 seconds to build, or a phone making 10 calls in a row on a slow network.
 
-## The kid version
+## Think of it like this
 <!-- bite: 2072d29a-29a1-4392-9d0c-9f47f264d432 -->
 
 You call your friend to ask five questions. HTTP/1.0 is: call, ask one question, hang up, call again. Keep-alive is: stay on the line and ask all five, one after the other. HTTP/2 is: send all five questions as voice notes at once, and he answers them in any order, each answer labelled with its question.

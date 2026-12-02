@@ -27,7 +27,7 @@ Beam search picks a number in between. Like BFS, it goes level by level. But whe
 
 The name comes from a torch beam: you only light up a narrow strip of the search space, the strip that looks most promising.
 
-## The kid version
+## Think of it like this
 <!-- bite: 865dd191-01dd-4b71-b737-c65896478042 -->
 
 A football coach has 40 children at trials and room for 2 at each stage. After the first drill, the coach keeps the 2 best and sends the rest home. Those 2 bring friends to the next drill, and again only the best 2 go through. Each stage keeps the field small and focuses on the most promising players.

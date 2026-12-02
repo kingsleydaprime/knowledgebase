@@ -32,7 +32,7 @@ In other words: here is data, figure out what is going on!
 - Segmenting customers into groups with similar preferences
 - Detecting the abnormal access patterns to a website
 
-## The kid version
+## Think of it like this
 <!-- bite: f6689906-7757-4a3c-a72f-4cd9ffd544a3 -->
 
 Pour a big bag of mixed sweets on the table and ask a child to sort them. You don't tell them how. They might put the red ones together and the green ones together, or the chewy ones in one pile and the hard ones in another. Nobody told them the "right" piles: they found the groups themselves by looking at what's alike.

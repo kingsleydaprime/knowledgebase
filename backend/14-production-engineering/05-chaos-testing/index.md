@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `ops/` has logs, metrics, traces and SLOs. Today `chaos.ts` adds `chaosProxy` and three defences: `withTimeout`, `withRetries` and `breaker`. The lab puts the proxy in front of a payments service that normally answers in 20 ms.
 
-## The kid version
+## Think of it like this
 <!-- bite: 13dfe010-0028-449e-bb93-dabcd5c6c341 -->
 
 The kitchen sends a boy to the market for pepper. Usually he's back in five minutes. One day the market is jammed and he takes an hour, and every order waiting for pepper waits an hour. So Mama Put says: "if you're not back in ten minutes, come back without it, and we'll tell customers there's no pepper today."

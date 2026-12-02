@@ -25,7 +25,7 @@ The first lesson ended with a field in trouble. Search was a good idea, but on r
 
 This lesson follows the three ways out that AI tried, one after another. Each one worked for a while, hit its own wall, and was overtaken by the next. That's the pattern to watch for: **a new method appears because an old one stopped being enough.**
 
-## The kid version
+## Think of it like this
 <!-- bite: 504f8244-b566-478a-8694-193b89edf4b2 -->
 
 Think of learning to cook jollof. First you try every mix of ingredients until one tastes right: that's search, and it takes forever. Then you ask your mum for her recipe and follow it exactly: that's an expert system, fast, but stuck the day an ingredient is missing. Finally you cook it a hundred times and learn the taste yourself: that's learning from data, and it's how most AI works today.

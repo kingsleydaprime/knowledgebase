@@ -38,7 +38,7 @@ cargo add utoipa-scalar --features axum
 
 The phone team asked "what exactly does v2 send and accept?", and the honest answer is "read the Rust". They can't. They need to know that a price is `{"amount", "currency"}` in kobo, that `sort` takes `-price`, that a bad body gets a problem with an `errors` list, and that `POST /v2/menu` needs a staff key. Today, that knowledge is spread across `versions.rs`, `handlers.rs`, `extract.rs` and `deprecation.rs`.
 
-## The kid version
+## Think of it like this
 <!-- bite: 6ea942eb-d0e1-4f09-8ffd-5add8e314bcd -->
 
 Mama's regulars know the menu by heart. A new customer doesn't. So Mama paints a board: every dish, what's in it, the price, and "ask at the counter if you want extra pepper". A painted board is only useful if it's right, though. If Mama changes the price of jollof and forgets the board, customers are angrier than if there were no board at all.

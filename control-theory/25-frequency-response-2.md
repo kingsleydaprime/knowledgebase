@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Lesson 24 drew Bode plots. Now we use them. The big idea: you don't design the closed loop directly. You shape the **open-loop** gain $L(j\omega)$, because it's what you can see and what the controller directly changes. Then you read off two numbers that say how far the loop is from going unstable, and lesson 15's "stability needs a margin" finally gets measured.
 
-## The kid version
+## Think of it like this
 <!-- bite: ee9ffd60-e5f5-4de6-8454-08e62f7abdd4 -->
 
 Think of the loop as a guard who listens for trouble and shoves back. You want the guard very alert to slow, real trouble (a hill, a drift) and deaf to fast chatter (sensor noise, wobbles the model doesn't know about). Loop shaping is tuning the guard's hearing: loud at low pitches, quiet at high ones.

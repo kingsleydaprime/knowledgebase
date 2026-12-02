@@ -6,7 +6,7 @@ id: d88b2d3d-ae24-4d5a-bc83-e38f6570bdd7
 
 Modulation is changing a radio wave in step with your data, its height, speed or timing, so the wave carries your voice, music or messages. Software-defined radio means doing that work in software on an ordinary computer, instead of with special circuits. FM radio, Wi-Fi and the signal your phone uses for calls all depend on modulation.
 
-## The kid version first
+## Think of it like this
 <!-- bite: bdc8b179-21bb-499e-bf76-92bdbd2da6fc -->
 
 A radio wave is a fast sinusoid — say 100 million cycles a second. On its own it carries nothing. **Modulation is nudging that wave — its height, its speed, or its timing — in step with your data**, so the wobbles encode your voice, your Wi-Fi packet, your GPS signal. The receiver watches the wobbles and reconstructs the data.

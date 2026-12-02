@@ -40,11 +40,11 @@ Give two to four observable outcomes. “Understand BFS” is vague. “Trace it
 
 Name the artifact: a working function, a proof, a circuit measurement, a query plan, a design with justified tradeoffs. State tools and versions where relevant. Do not promise “zero prior background” for an intermediate lesson.
 
-### 2. Open with the kid version, then a problem worth solving
+### 2. Open with the everyday picture, then a problem worth solving
 
-Every lesson opens with **a kid version**: the whole idea explained in a few sentences a twelve-year-old could follow, using an everyday picture (a toolbox, a queue at a shop, a library card index). It comes before the definitions and before any code. Then say where the picture stops matching the real mechanism — an analogy left unchecked teaches the wrong edge cases. See [Writing conventions](#the-kid-version-comes-first).
+Every lesson opens with **an everyday picture**, in a section called "Think of it like this": the whole idea explained in a few sentences a twelve-year-old could follow, using something from everyday life (a toolbox, a queue at a shop, a library card index). It comes before the definitions and before any code. Then say where the picture stops matching the real mechanism — an analogy left unchecked teaches the wrong edge cases. See [Writing conventions](#the-everyday-picture-comes-first).
 
-After the kid version, use one concrete situation and show why the simpler approach is insufficient.
+After the everyday picture, use one concrete situation and show why the simpler approach is insufficient.
 
 A short motivating example is enough. Three production name-drops are not a substitute for a problem the reader can work through.
 
@@ -179,7 +179,7 @@ Read that lesson before writing or rewriting any other.
    headings (taken from his own phrases, so the platform can cut bites) and fix
    clear typos.
 
-### The kid version comes first
+### The everyday picture comes first
 
 *Optional when the lesson already opens the way the rule above describes: a lesson
 written like Graphics Systems and Display Hardware doesn't need one.*
@@ -187,22 +187,24 @@ written like Graphics Systems and Display Hardware doesn't need one.*
 Before the terms, before the mechanism, explain the whole idea as if to a
 twelve-year-old: three to six sentences, one everyday picture, no jargon. It gives
 the reader a hook to hang every later detail on, and it is a test for the writer —
-if you cannot write the kid version, you do not yet understand the topic well
+if you cannot write the everyday picture, you do not yet understand the topic well
 enough to teach it.
 
 End it with **where the analogy stops working**, in one or two sentences. That
 sentence is not optional: it is where the reader learns the real mechanism's
 edge, instead of carrying the analogy's.
 
-> **The kid version.** You're organising a toolbox. By type: all screwdrivers in
+> **Think of it like this.** You're organising a toolbox. By type: all screwdrivers in
 > one drawer, all wrenches in another. By job: a "bike box" holding everything
 > for the bike. To fix the bike you open four drawers, or grab one box...
 >
 > **Where the analogy stops working.** A box on a shelf does nothing until you
 > plug it in — in software, every feature must be registered with the app somewhere.
 
-Call the section "The kid version" (or "The kid version first") so it is easy to
-find and skip on a re-read.
+Call the section "Think of it like this" so it is easy to find and skip on a re-read.
+Don't call it "the kid version" (renamed 2026-12-02): it reads as talking down to the
+reader. The section should simply be simple, and the reader will see that for themselves.
+In lesson text, refer to it as "the everyday picture" or by its heading.
 
 ### Definitions are a numbered list in plain English
 
@@ -307,7 +309,7 @@ Prerequisites as things you can already do, each with one direct link.
 "After this lesson you will be able to:" — two to four observable outcomes.
 Study route: which sections to read, where to stop and attempt.
 
-## The kid version
+## Think of it like this
 
 The whole idea in three to six sentences a twelve-year-old could follow, with one
 everyday picture. Then: where the analogy stops working.
@@ -474,7 +476,7 @@ A lesson teaches in **one** language — TypeScript for software-engineering top
 - **One section per language, the same shape each time:** the idiomatic way to do it, what the language *changes* about the idea, and one verified example. Write what's different, not a line-by-line translation — if a section would only translate syntax, keep it to a few sentences.
 - **Only where the language makes sense.** C and C++ get a section when the idea exists there (memory, concurrency, boundaries, error handling). A web-framework idea in C, or pandas in Rust, gets one sentence saying what's used instead, or nothing.
 - **Every example runs.** Each language's code lives in a lab beside the lesson (`<lesson folder>/labs/<language>/`) and is checked by `python3 labs/run.py`. Lab folders aren't published on the site, so link the lab's path to its folder on GitHub: [`<lesson folder>/labs/<language>/`](https://github.com/kingsleydaprime/knowledgebase/tree/main/<lesson folder>/labs/<language>). C# labs run in the .NET SDK container.
-- **The full lesson shape still applies** — a short kid version, terms, checks and a practice task — but the main lesson holds the explanation; the companion assumes it's been read.
+- **The full lesson shape still applies** — a short everyday picture, terms, checks and a practice task — but the main lesson holds the explanation; the companion assumes it's been read.
 
 ## Subjects, lessons, bites, courses and study plans
 
@@ -761,7 +763,7 @@ The project notes in the private repo use the same interview banks and mock inte
 - [ ] A course index opens with a plain sentence saying what the subject is, and keeps word counts and build history at the end.
 - [ ] The lesson reads like the author's own notes ("Write it the way the author writes"): each part ends by leading into the next, one example runs through, ideas come before their names.
 - [ ] A lesson opens with a plain sentence saying what the thing is. Its level, contents summary, course position and sources are in "About this lesson" at the end.
-- [ ] A kid version opens the lesson, and says where its analogy stops working.
+- [ ] An everyday picture opens the lesson, and says where its analogy stops working.
 - [ ] Definitions are a numbered list in plain full sentences, not a table.
 - [ ] Every result is stated in words before its formula appears.
 - [ ] Every acronym and notation such as `p99` is in `glossary.json` — `check.py` reports nothing for the lesson.

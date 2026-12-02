@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `GET /v2/orders?page=2&size=3` works, but it repeats and skips orders while the kitchen is busy, and gets slower the deeper you go. Today we add `api/cursor.ts` and switch the orders list to cursors.
 
-## The kid version
+## Think of it like this
 <!-- bite: 0f12300a-760f-4274-ac61-37266d7024f6 -->
 
 You're reading a long book and someone keeps adding pages at the front. If you remember "I was on page 47", you'll reread or miss things. If you put a bookmark in, you go back to exactly where you were, whatever happened to the pages in front.

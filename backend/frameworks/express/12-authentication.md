@@ -29,7 +29,7 @@ Lesson 11 ended by looking at our only "security": `X-Staff-Key: jollof123`.
 
 From this lesson, every order belongs to a customer, and the API knows which customer is calling. (Who is *allowed* to do what, like "only staff can change the menu" and "you can only see your own orders", is the next lesson, authorization. Here we first need to know who's who.)
 
-## The kid version
+## Think of it like this
 <!-- bite: 01e37774-e7b9-44b7-bb0d-3af5ec9e5ac1 -->
 
 When you first join Mama Put's regulars, you show your face and give your name (signing up). She writes you in her book. Next time, you show your face again and she checks the book (logging in).

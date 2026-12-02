@@ -30,7 +30,7 @@ A second derivative, a first derivative, the variable itself, and an input. Now 
 
 The running example stays the mass–spring–damper. At the end, we do the exam's rotational system.
 
-## The kid version
+## Think of it like this
 <!-- bite: 3c0e6d49-7816-459c-a1b5-d46f7a8583a2 -->
 
 Water in pipes behaves a lot like electricity in wires: pressure pushes water like voltage pushes current, a narrow pipe resists flow like a resistor. Once you see that, you can explain a circuit by talking about plumbing. A mechanical analogy is the same trick with pushes and springs: a heavy trolley acts like a coil of wire that hates sudden changes of current, a spring acts like a capacitor storing charge. Same behaviour, different stuff.

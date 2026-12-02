@@ -25,7 +25,7 @@ After this lesson you will be able to:
 
 **Study route.** Read §1–7. Then, before running anything, do week 3's Build step: write your flagship's golden set. Run the lab after that, and compare your set with this one.
 
-## The kid version
+## Think of it like this
 <!-- bite: 08f7193a-8b0b-4b40-9c38-dfdecbed426f -->
 
 Imagine you're learning to bake bread, and you want to know whether a new recipe is better. Tasting one slice and saying "yum, better!" doesn't really tell you. So you write down 20 things a good loaf must do: rise properly, not burn, slice cleanly, and so on. You check every loaf against the same list, and count. Now "better" is a number: the old recipe passed 15, the new one passed 18. And because a friend might just like whichever loaf they taste first, you make them taste in both orders.

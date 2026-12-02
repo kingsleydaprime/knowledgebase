@@ -29,7 +29,7 @@ Compensators come in three families (the course notes' list):
 2. **Lag compensator**, a practical PI: improves the steady-state error.
 3. **Lag-lead compensator**, a practical PID: both.
 
-## The kid version
+## Think of it like this
 <!-- bite: 89bb6a40-35a1-48eb-b7ce-e84bc16a08f7 -->
 
 The root locus is a set of railway tracks the poles must ride. If the station you want isn't on the tracks, turning the throttle (the gain) won't get you there. A compensator is a track-laying crew: it bends the line so it runs through your station.

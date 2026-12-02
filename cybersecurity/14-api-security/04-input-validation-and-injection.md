@@ -21,14 +21,14 @@ After this lesson you will be able to:
 2. Apply the real injection fixes on an API surface (parameterise, type-check, safe APIs, disable XXE).
 3. Recognise and defend SSRF — the API era's signature vulnerability — in layers.
 
-**Study route.** Read the kid version and schema validation, then the injection classes, then SSRF carefully — it's the one that earned its own OWASP slot. The practice task is an SSRF defence review.
+**Study route.** Read *Think of it like this* and schema validation, then the injection classes, then SSRF carefully — it's the one that earned its own OWASP slot. The practice task is an SSRF defence review.
 
 ## What this lesson covers
 <!-- bite: 7bcc3112-dffa-4784-a25c-e84bc7b86839 -->
 
 An API takes input from untrusted callers and does things with it — queries a database, calls other services, builds responses. If it trusts that input, the caller can make it run their SQL, fetch a URL they chose, or crash it with a malicious payload. Most of this is the same injection story as web security, with two API-specific twists: schema validation matters more (you're parsing structured JSON, not form fields), and **SSRF** — tricking your server into fetching attacker-chosen URLs — has become a signature API vulnerability because modern APIs constantly fetch URLs. Schema validation at the edge shrinks the attack surface, but the specific fixes below are what actually stop the attacks.
 
-## The kid version
+## Think of it like this
 <!-- bite: 600df6e3-c702-49e0-919b-3342c33ae64e -->
 
 An API takes input from untrusted callers and does things with it — queries a database, calls other services, builds responses. **If it trusts that input, the caller can make it do things it shouldn't:** run their SQL, fetch a URL they chose, or crash it with a malicious payload.

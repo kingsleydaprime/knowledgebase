@@ -42,7 +42,7 @@ Every one of those steps is a chance to make a mistake, and the steps you forget
 
 The fix isn't being more careful. It's making the careful way the only way: written down once, run by a machine, every time.
 
-## The kid version
+## Think of it like this
 <!-- bite: 47fe7883-3191-4307-8651-4ced4150849b -->
 
 Mama Put's food now comes from a central kitchen and goes out to three stalls. Before any new recipe reaches a stall, the head cook tastes it, checks the salt, checks the price on the card matches the price in the book. Every time, the same checks, whoever made the recipe. That's CI.

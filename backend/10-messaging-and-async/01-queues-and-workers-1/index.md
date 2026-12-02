@@ -34,7 +34,7 @@ Sections 05 and 06 grew `store/`, and section 09 grew `cache/`. This section gro
 
 The lab runs everything against a throwaway PostgreSQL, so each count and time below is measured, not guessed.
 
-## The kid version
+## Think of it like this
 <!-- bite: 45942087-2fe6-40b5-8b0f-02ea3d0e69c3 -->
 
 At lunchtime Mama Put's boy takes an order, then walks to the phone booth to text the customer, waits for the text to go, and walks back. Meanwhile the queue at the counter grows.

@@ -46,7 +46,7 @@ For that, three things must be true:
 
 Each of those is a section of this lesson.
 
-## The kid version
+## Think of it like this
 <!-- bite: 181af646-b1df-4359-aaa9-4b3aea2b12ed -->
 
 Bayo sends his younger brother to Mama Put with a note: "This is my brother. He can order for me. Bayo." Mama checks the note is really Bayo's handwriting. She lets the boy order *for Bayo*, but not see other customers' orders, and not walk into the kitchen.

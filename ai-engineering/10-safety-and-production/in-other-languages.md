@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Say whether your language's regex engine backtracks or runs in linear time, and what each costs on attacker-written text.
 3. Redact personal data with or without lookarounds, and check the result against the same cases.
 
-## The kid version
+## Think of it like this
 
 Five locksmiths each make the same lock. One rule matters more than the rest: the key's pattern must be truly random, because a key cut from a pattern someone could guess is no lock at all. Each workshop has a cheap random-number dice for games and a proper one for keys, and using the game dice by mistake is the classic error. They also each have their own magnifying glass for reading the small print on letters. Two of the glasses can't look backwards, so those locksmiths read each whole line first and then decide what it says. They reach the same answers.
 

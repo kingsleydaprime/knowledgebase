@@ -15,7 +15,7 @@ After this lesson you will be able to:
 2. Say whether your language allows dependency cycles between modules, and where it stops them.
 3. Rank the languages by typical cold start, and name each slow runtime's fix.
 
-## The kid version
+## Think of it like this
 
 Five houses each have a rule about bedrooms. In one, bedroom doors lock, so nobody can wander into your room. In another, there's a sign saying "please knock" and nothing else. In a third, there's no lock, but a grown-up checks every evening who went where. The rooms are the same; how firmly the rule is kept is not. And on a cold morning, some houses heat up in seconds and some take half an hour, and that matters most if you only go in for a minute.
 

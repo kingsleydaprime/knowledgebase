@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 `api/orders.ts` calls `validateOrder` and sends a 422 when it finds bad fields. Today we add `api/parse.ts`, with `parseOrder`, and show a bug the validator lets through.
 
-## The kid version
+## Think of it like this
 <!-- bite: 6c19f9c8-5609-4df0-ac7c-8d2cc902f685 -->
 
 At Mama Put's counter, a cashier who validates looks at your handwritten order, says "looks fine", and passes your paper to the kitchen. The cook squints at " Jollof " with a smudge and a capital letter, can't find it on the price list, and charges you nothing.

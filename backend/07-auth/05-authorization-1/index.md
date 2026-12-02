@@ -30,7 +30,7 @@ After this lesson you will be able to:
 
 `GET /orders/:id` checks that someone is logged in, then returns the order. Today we add `api/authz.ts` with that check done two ways.
 
-## The kid version
+## Think of it like this
 <!-- bite: 205d7b27-f7b6-4217-a39c-702da1450a42 -->
 
 At Mama Put's office there's a cabinet of order slips. The rule is "customers may look at order slips". So when Bola asks for slip number 1, the clerk checks: is Bola a customer? Yes. Here's slip 1. It's Ada's, with Ada's address on it.

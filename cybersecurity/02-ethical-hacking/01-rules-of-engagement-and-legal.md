@@ -21,14 +21,14 @@ After this lesson you will be able to:
 3. Name the main computer-misuse laws and say what they all have in common.
 4. Explain scope creep and what to do when you find something interesting that's out of bounds.
 
-**Study route.** Read the kid version and §1–4, then do the practice task: you write the actual authorization record for the VPS you'll attack in the rest of this section. That record is the artifact — don't skip it, because every later lesson assumes it exists.
+**Study route.** Read *Think of it like this* and §1–4, then do the practice task: you write the actual authorization record for the VPS you'll attack in the rest of this section. That record is the artifact — don't skip it, because every later lesson assumes it exists.
 
 ## What ethical hacking is
 <!-- bite: 638e7b12-40c3-444b-850f-84b59ea41388 -->
 
 The technical action is identical; the only difference between a job and a prison sentence is whether you were allowed to touch that machine. This lesson is about getting that one thing right, every time, before you type a command.
 
-## The kid version
+## Think of it like this
 <!-- bite: 2f0130ee-d316-4774-90f3-21dfcb326900 -->
 
 Imagine a locksmith. The skill — opening a lock without the key — is the same whether they're hired to get you back into your own house or they're breaking into your neighbour's. The only difference is a piece of paper: *you asked them to open your door.* Without that paper, the exact same hands doing the exact same thing is burglary.

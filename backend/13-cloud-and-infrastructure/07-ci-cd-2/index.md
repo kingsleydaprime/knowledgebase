@@ -32,7 +32,7 @@ After this lesson you will be able to:
 
 The pipeline builds and tests an image for every change. Today `migrate.ts` holds four releases of the order code, `v1` to `v4`, and the migrations between them, and the lab runs two releases side by side after each migration, as a rolling deploy would.
 
-## The kid version
+## Think of it like this
 <!-- bite: d2a07de8-3194-4dec-9d32-7bc234d736d2 -->
 
 The order book has a column headed "phone". Mama Put wants it headed "customer phone". She crosses out "phone" and writes "customer phone" at lunchtime. The new waiters are happy; the old waiters, still on shift, look for "phone", can't find it, and stop taking orders.
