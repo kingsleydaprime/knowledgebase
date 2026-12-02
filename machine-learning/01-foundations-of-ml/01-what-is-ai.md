@@ -4,23 +4,27 @@ id: 187436d2-61b1-449f-a8c2-581915509757
 
 # What is AI, actually
 
-AI means three different things that sit inside each other.
+We hear AI and machine learning a lot, and people often use them as if they mean the same thing. They don't. So what is AI?
 
 ## What AI is
 <!-- bite: 0bcbd5c7-8096-4820-a6c1-ffc9f3525317 -->
 
-"AI" gets used for three different things that nest inside each other, and most confusion about the field comes from not being clear which one is meant in a given sentence.
+AI, short for artificial intelligence, simply means making a machine do things intelligently, the way a human would do them. Recognising a face, playing chess, translating a sentence, deciding whether an email is spam: when a person does these, we call it thinking. When a machine does them, we call it AI.
 
-The next bite shows the three, one inside the other.
+Notice that this says nothing about *how* the machine does it. A programmer could write every rule by hand. A chess program built from thousands of if/else rules, with no learning at all, still counts as AI. For decades, that is mostly what AI meant.
+
+So AI is the thing we are trying to get a machine to do. Machine learning is one way of getting there, and the next bite shows where it sits.
 
 ## The nesting
 <!-- bite: 07b8f085-f632-4018-8569-6f623f42b15d -->
 
 ![Three nested boxes: Artificial Intelligence, the broad goal, contains Machine Learning, learning patterns from data, which contains Deep Learning, learning with layered neural networks.](../images/ai-ml-dl-nesting.svg)
 
-- **AI** is the goal/category, not a technique — even a hand-written chess engine with explicit if/else rules and no learning at all is "AI" in the classical sense (this is what AI meant for decades before ML took over as the dominant approach).
-- **Machine Learning** is a specific strategy for achieving AI: instead of a human writing the rules, the system infers rules (a function mapping input to output) from examples. Classic ML — linear regression, decision trees, SVMs — falls here.
-- **Deep Learning** is a specific strategy for doing ML, using neural networks with many layers ("deep") to learn increasingly abstract representations of the input. This is what powers LLMs, image recognition, and most of what's called "AI" in the current wave.
+Take one job, spotting spam email, and watch it move through the three boxes.
+
+- **AI** is the outer box: a machine acting intelligently, however it gets there. A spam filter built from hand-written rules ("if the subject says *you have won*, block it") is already AI.
+- **Machine learning (ML)** is one way of doing AI. Instead of a person writing the rules, the machine works them out from examples. Show it thousands of emails already marked spam or not spam, and it learns what spam looks like. Classic ML, like linear regression and decision trees, lives here.
+- **Deep learning (DL)** is one way of doing machine learning. It uses neural networks with many layers (that is the "deep"), each layer picking out more abstract patterns than the one before. LLMs, image recognition and most of the "AI" in today's news are deep learning.
 
 ## Why the distinction matters practically
 <!-- bite: 115023a0-6d3e-43fd-bb97-31f3e76e9e39 -->
@@ -50,7 +54,7 @@ Regardless of whether it's classic ML or deep learning: you give the system a la
 Try each one before you open the answer.
 
 1. <!-- q: gap id="994f1705" answers="machine learning|ml;deep learning|dl" -->
-   Fill in the gaps. AI is the broad goal. ___ is one way to get there, by learning patterns from data. ___ is one way to do that, using layered neural networks.
+   Fill in the gaps. AI means making a machine act intelligently. ___ is one way to get there, by learning patterns from data. ___ is one way to do that, using layered neural networks.
 
    <details><summary>Answer</summary>
 
@@ -68,7 +72,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   AI, but not machine learning. AI is the goal, not a technique. A hand-written rules system still counts as AI in the classical sense, but nothing was learned from data, so it isn't ML.
+   AI, but not machine learning. AI is about what the machine does, not how it does it. A hand-written rules system still counts as AI in the classical sense, but nothing was learned from data, so it isn't ML.
 
    </details>
 
