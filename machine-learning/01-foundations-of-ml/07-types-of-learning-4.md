@@ -4,7 +4,7 @@ id: 42f034e9-4dd9-42f2-b674-14fdf70b2b2a
 
 # Types of Learning 4: Reinforcement Learning
 
-Reinforcement learning is learning by trying things and getting a reward or a penalty for each try.
+All four types so far learn from a table of examples. The last one doesn't: you'll hear it called reinforcement learning. But what is that?
 
 ## Before you start
 <!-- bite: bbc2a147-694a-4fd2-8dce-73e8d28f7953 -->
@@ -27,7 +27,7 @@ There is no table of examples with answers at all. Instead, a learner acts in a 
 ## Think of it like this
 <!-- bite: 4a4f0ff1-ae66-46d9-ace3-7ff2de649339 -->
 
-Think of training a dog to sit. You can't explain "sit" in words. So the dog tries things: it jumps, it barks, it lies down, and once in a while it sits. When it sits, it gets a biscuit. After many tries, the dog has worked out that sitting is what brings biscuits, and it sits when you ask.
+Remember the child learning to ride a bicycle in [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|Types of Learning 1]]? The falls were the teacher. Here is the same idea with a reward instead of a fall. Think of training a dog to sit. You can't explain "sit" in words. So the dog tries things: it jumps, it barks, it lies down, and once in a while it sits. When it sits, it gets a biscuit. After many tries, the dog has worked out that sitting is what brings biscuits, and it sits when you ask.
 
 Nobody showed the dog the right answer. It found it by trying, guided only by the biscuits. That's reinforcement learning: **try, get a reward or not, adjust, try again**.
 
@@ -42,6 +42,7 @@ These words come together, so here they all are, each one on the running example
 2. **Environment**: This is the world the agent acts in, which answers each choice. Here, the street.
 3. **State**: This is where things stand right now, as the agent sees it. Here, which square of the street the rider is on.
 4. **Action**: This is a choice the agent can make in a state. Here, "move left" or "move right".
+
 ## Terms used in reinforcement learning: rewards and policies
 <!-- bite: b7e74698-1acb-4d8a-a216-c33817d5954b -->
 
@@ -77,7 +78,7 @@ Before the next bite: how much reward can the rider still collect if he is alrea
 ## Seeing the value of each square
 <!-- bite: 27d2e062-9f9f-4854-8fa3-18f8da0e54f5 -->
 
-The **value** of a square is the return the rider can still collect from there, if he plays well from then on.
+That question has a name. The return the rider can still collect from a square, if he plays well from then on, is called that square's **value**.
 
 ![A street of four squares. Square 0 says rider starts and has value 8. Square 1 has value 9. Square 2 has value 10. Square 3 is the customer, plus 10 on arrival. Arrows point right between the squares, labelled minus 1, minus 1 and plus 10.](../images/ml-corridor-values.svg)
 
@@ -124,7 +125,7 @@ If she only exploits, she'll never find out that ofada might be better. If she o
 ## Where reinforcement learning is used, and its catch
 <!-- bite: d77f0dd8-219a-44a2-93a6-d65534f33817 -->
 
-Reinforcement learning shines where you can say what a good outcome is, and try things cheaply, usually in a simulation:
+So where does reinforcement learning actually get used? It shines where you can say what a good outcome is, and try things cheaply, usually in a simulation:
 
 - **Games**: AlphaGo and the programs that play chess and video games better than people. A game gives a clear reward (win or lose) and can be played millions of times.
 - **Robots and control**: learning to walk, or to grip things, first in a simulator.
