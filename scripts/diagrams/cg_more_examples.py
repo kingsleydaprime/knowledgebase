@@ -10,10 +10,11 @@ Output: computer-graphics/images/*.svg.
 """
 import os
 import sys
+from fractions import Fraction
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from svgkit import INK, PIX, TRUE, Svg  # noqa: E402
-from computer_graphics import ORANGE, OUT, PixelGrid, dda_points  # noqa: E402
+from svgkit import GRID, INK, PIX, TRUE, Svg  # noqa: E402
+from computer_graphics import ORANGE, OUT, PixelGrid, bresenham, dda_points, half_up  # noqa: E402
 
 
 def fmt(v):
@@ -86,5 +87,97 @@ def dda_lesson_03():
                 'dda-8-6-to-2-2.svg', 10, 8, 30)
 
 
+def dda_stored(x1, y1, x2, y2, xinc, yinc):
+    """DDA with the increments as the machine stored them (cut to 2 decimals), in exact fractions."""
+    steps = max(abs(x2 - x1), abs(y2 - y1))
+    x, y = Fraction(x1), Fraction(y1)
+    pts = [(half_up(x), half_up(y))]
+    for _ in range(steps):
+        x, y = x + xinc, y + yinc
+        pts.append((half_up(x), half_up(y)))
+    return pts
+
+
+def drift_end_picture(x1, y1, x2, y2, xinc, yinc, want_end, off, name, last=12):
+    """The last `last` steps of a long line: correct pixels (Bresenham) against DDA with stored increments."""
+    good = bresenham(x1, y1, x2, y2)
+    bad = dda_stored(x1, y1, x2, y2, xinc, yinc)
+    assert good[-1] == (x2, y2) and bad[-1] == want_end, (good[-1], bad[-1])
+    tail = good[-last:] + bad[-last:]
+    c0, c1 = min(p[0] for p in tail) - 1, max(p[0] for p in tail) + 1
+    r0, r1 = min(p[1] for p in tail) - 1, max(p[1] for p in tail) + 1
+    ncol, nrow, cell = c1 - c0 + 1, r1 - r0 + 1, 26
+    W, H = 110 + ncol * cell + 40, 40 + nrow * cell + 80
+    s = Svg(W, H, f'The last {last} steps of the line ({x1}, {y1}) to ({x2}, {y2}): the correct pixels end on '
+                  f'({x2}, {y2}); DDA with the increments kept to 2 decimals ends at {want_end}, {off}')
+    g = PixelGrid(s, ncol, nrow, cell, left=110, top=20)
+    for i in range(ncol + 1):
+        s.line(g.left + i * cell, g.top, g.left + i * cell, g.top + nrow * cell, GRID, 1)
+    for j in range(nrow + 1):
+        s.line(g.left, g.top + j * cell, g.left + ncol * cell, g.top + j * cell, GRID, 1)
+    for i in range(0, ncol, 3):
+        s.text(g.px(i), g.top + nrow * cell + 16, str(c0 + i), 9)
+    for j in range(0, nrow, 2):
+        s.text(g.left - 8, g.py(j) + 4, str(r0 + j), 9, anchor='end')
+    for pts, col in ((good[-last:], PIX), (bad[-last:], ORANGE)):
+        for x, y in pts:
+            g.pixel(x - c0, y - r0, col)
+    # the true line across the window, along the long axis
+    dx, dy = x2 - x1, y2 - y1
+    if abs(dx) >= abs(dy):
+        at = lambda x: (x - c0, y1 + Fraction(dy, dx) * (x - x1) - r0)
+        a, b = at(c0 - Fraction(1, 2)), at(c1 + Fraction(1, 2))
+    else:
+        at = lambda y: (x1 + Fraction(dx, dy) * (y - y1) - c0, y - r0)
+        a, b = at(r0 - Fraction(1, 2)), at(r1 + Fraction(1, 2))
+    g.true_line(float(a[0]), float(a[1]), float(b[0]), float(b[1]))
+    ly = g.top + nrow * cell + 38
+    s.rect(20, ly - 11, 14, 14, PIX)
+    s.text(40, ly, f'correct: ends on ({x2}, {y2})', 11, anchor='start')
+    s.rect(20, ly + 9, 14, 14, ORANGE)
+    s.text(40, ly + 20, f'DDA, 2 decimals: ends at {want_end}, {off}', 11, anchor='start', weight='bold')
+    s.save(name, OUT)
+
+
+def decimals_chart():
+    """Error across an HD screen (1,920 steps) for 4/7 kept to 2, 3 and 4 decimals."""
+    kept = {2: Fraction(57, 100), 3: Fraction(571, 1000), 4: Fraction(5714, 10000)}
+    err = {d: 1920 * (Fraction(4, 7) - v) for d, v in kept.items()}
+    assert [round(float(e), 2) for e in err.values()] == [2.74, 0.82, 0.05]
+    s = Svg(560, 330, 'Error after 1,920 steps when 4/7 is kept as 0.57, 0.571 and 0.5714: 2.74, 0.82 and 0.05 '
+                      'pixels. Only 4 decimals stays under half a pixel')
+    ox, oy, H, bw = 80, 260, 200, 90
+    Y = lambda e: oy - e / 3 * H
+    for e in range(4):
+        s.line(ox, Y(e), 520, Y(e), '#eef2f6', 1)
+        s.text(ox - 8, Y(e) + 4, str(e), 10, anchor='end')
+    s.line(ox, oy, 520, oy, INK, 1.2)
+    s.line(ox, Y(0.5), 520, Y(0.5), ORANGE, 1.5, '6 4')
+    s.text(516, Y(0.5) - 6, 'half a pixel', 10, ORANGE, 'end', 'bold')
+    for i, (d, e) in enumerate(err.items()):
+        x = ox + 30 + i * 140
+        ok = e < Fraction(1, 2)
+        s.rect(x, Y(float(e)), bw, oy - Y(float(e)), PIX if ok else ORANGE)
+        s.text(x + bw / 2, Y(float(e)) - 8, f'{float(e):.2f}', 12, INK, weight='bold')
+        s.text(x + bw / 2, oy + 18, f'{float(kept[d])} ({d} decimals)', 11)
+        s.text(x + bw / 2, oy + 34, 'fine' if ok else 'drifts', 11, PIX if ok else ORANGE, weight='bold')
+    s.text(280, 22, 'Error across an HD screen (1,920 steps), y increment 4/7', 12, weight='bold')
+    s.save('dda-decimals-needed.svg', OUT)
+
+
+def drift_lesson_04():
+    # Example 2: 2/3 rounded UP to 0.67, so the line climbs too fast and ends above
+    drift_end_picture(0, 0, 600, 400, 1, Fraction(67, 100), (600, 402), '2 rows too high', 'dda-drift-0-0-to-600-400.svg')
+    # Example 3: a falling line, -5/9 kept as -0.56, so it falls too fast and ends below
+    drift_end_picture(0, 1000, 900, 500, 1, Fraction(-56, 100), (900, 496), '4 rows too low',
+                      'dda-drift-0-1000-to-900-500.svg')
+    # Example 4: a steep line, x increment 3/7 kept as 0.43, so it drifts sideways
+    drift_end_picture(0, 0, 1500, 3500, Fraction(43, 100), 1, (1505, 3500), '5 columns too far right',
+                      'dda-drift-0-0-to-1500-3500.svg')
+    # Example 5: how many decimals does 4/7 need across an HD screen?
+    decimals_chart()
+
+
 if __name__ == '__main__':
     dda_lesson_03()
+    drift_lesson_04()

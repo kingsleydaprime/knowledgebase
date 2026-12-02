@@ -13,9 +13,10 @@ DDA draws short lines perfectly, but it drifts off long ones and spends floating
 You can build a DDA table by hand for a line like $(1, 1)$ to $(8, 5)$ ([[computer-graphics/03-line-drawing-and-antialiasing-1|Line Drawing and Antialiasing 1]]), and you know that $4/7$ written as a decimal never ends.
 
 **After this lesson you will be able to:**
-1. Explain cumulative rounding error, and work out how far DDA drifts after a given number of steps.
-2. Say why the drift only shows on big screens, with the measured numbers.
-3. Explain why DDA is computationally expensive, and why the cost is time, not memory.
+1. Explain cumulative rounding error, and work out how far DDA drifts, and in which direction, for gentle, falling and steep lines.
+2. Work out how many decimals an increment needs to stay under half a pixel.
+3. Say why the drift only shows on big screens, with the measured numbers.
+4. Explain why DDA is computationally expensive, and why the cost is time, not memory.
 
 ## What this part is about
 <!-- bite: eebf7f80-f282-45a5-b0f6-98ed6d3ff274 -->
@@ -70,6 +71,91 @@ Blue is the line drawn correctly (with Bresenham, which you'll meet in part 3). 
 
 ![The last 12 columns of the line (1,1) to (3837,2193). Blue pixels sit on the red true line and end exactly on (3837, 2193). Orange DDA pixels with the increment kept as 0.57 run 5 rows lower and end at (3837, 2188).](images/dda-drift-4k-end.svg)
 
+## Working out the drift: four steps
+<!-- bite: 64ec5c53-23ef-4f6d-953a-407feed36a18 -->
+
+Every drift question is worked the same way:
+
+1. Write the **exact** increment as a fraction, like $4/7$.
+2. Write the **stored** increment, the one cut to a few decimals, like $0.57$.
+3. **Error per step** $=$ stored $-$ exact. The sign tells you the direction. If it's negative, the line falls behind and ends too low (or too far left). If it's positive, the line runs ahead and ends too high (or too far right).
+4. **Total drift** $=$ error per step $\times$ number of steps. For "when does it reach half a pixel?", work out $0.5 \div$ (error per step).
+
+For our line: $0.57 - 4/7 = -1/700$ per step. Times 3,836 steps gives $-5.48$, so the line ends about 5 rows too low. The next four examples use the same four steps on different cases.
+
+## Drift example 2: rounded up, (0, 0) to (600, 400)
+<!-- bite: 988640d5-fbf4-44ea-abb5-b30deecf40fa -->
+
+This time the increment is rounded **up**.
+
+1. $\Delta x = 600$ and $\Delta y = 400$, so steps $= 600$. The exact $y_{inc} = 400/600 = 2/3 = 0.6666\ldots$
+2. To 2 decimals it is stored as $0.67$.
+3. Error per step $= 0.67 - 2/3 = 201/300 - 200/300 = +1/300$ of a pixel. It's positive, so the line climbs too fast.
+4. After 600 steps: $600 \times 1/300 = 2$ pixels. DDA ends at $(600, 402)$, **2 rows too high**.
+
+Half a pixel comes after $0.5 \div 1/300 = 150$ steps. From there on, pixels start landing in the row above where they belong.
+
+## Seeing example 2
+<!-- bite: 60650ec6-7e5b-4945-94a0-9227a3ffbfd8 -->
+
+Orange starts one row above blue and ends two rows above it. The rounding went up, so the drift goes up.
+
+![The last 12 steps of the line (0,0) to (600,400). Blue pixels follow the red true line and end on (600, 400). Orange DDA pixels with the increment kept as 0.67 sit above them and end at (600, 402), 2 rows too high.](images/dda-drift-0-0-to-600-400.svg)
+
+## Drift example 3: a falling line, (0, 1000) to (900, 500)
+<!-- bite: da643efe-5e05-4d4d-8c67-a4b851fb0002 -->
+
+1. $\Delta x = 900$ and $\Delta y = 500 - 1000 = -500$, so steps $= 900$. The exact $y_{inc} = -500/900 = -5/9 = -0.5555\ldots$
+2. To 2 decimals it is stored as $-0.56$.
+3. Error per step $= -0.56 - (-5/9) = -0.56 + 5/9 = -504/900 + 500/900 = -1/225$. It's negative, so every step goes down a little too far.
+4. After 900 steps: $900 \times (-1/225) = -4$. DDA ends at $(900, 496)$, **4 rows too low**.
+
+Half a pixel comes after $0.5 \div 1/225 = 112.5$ steps, so from step 113. **Keep the minus signs.** Dropping one is the easiest way to get the direction wrong.
+
+## Seeing example 3
+<!-- bite: c22390d9-544e-4fed-823d-b1b8798c477e -->
+
+The line falls from left to right, and orange falls faster than blue. By the last column it is 4 rows under the true end.
+
+![The last 12 steps of the falling line (0,1000) to (900,500). Blue pixels follow the red true line and end on (900, 500). Orange DDA pixels with the increment kept as minus 0.56 sit below them and end at (900, 496), 4 rows too low.](images/dda-drift-0-1000-to-900-500.svg)
+
+## Drift example 4: a steep line, (0, 0) to (1500, 3500)
+<!-- bite: ceb85c9d-38af-4e12-b8ee-c3bd6d3decfd -->
+
+On a steep line, $y$ goes up by exactly 1 each step, so the error is in $x$. The line slides **sideways**.
+
+1. $\Delta x = 1500$ and $\Delta y = 3500$, so steps $= 3500$. The exact $x_{inc} = 1500/3500 = 3/7 = 0.428571\ldots$
+2. To 2 decimals it is stored as $0.43$.
+3. Error per step $= 0.43 - 3/7 = 301/700 - 300/700 = +1/700$. It's positive, so $x$ runs ahead.
+4. After 3,500 steps: $3500 \times 1/700 = 5$. DDA ends at $(1505, 3500)$, **5 columns too far right**.
+
+A line this long fits on an 8K screen (7680 × 4320).
+
+## Seeing example 4
+<!-- bite: 7ad90b15-3a44-4e20-98fd-510a809e657c -->
+
+Here the picture runs up the screen. Blue hugs the red line, and orange leans further right with every row.
+
+![The last 12 steps of the steep line (0,0) to (1500,3500). Blue pixels follow the red true line and end on (1500, 3500). Orange DDA pixels with the x increment kept as 0.43 sit to the right and end at (1505, 3500), 5 columns too far right.](images/dda-drift-0-0-to-1500-3500.svg)
+
+## Drift example 5: how many decimals are enough?
+<!-- bite: d48df524-dc14-4c15-8cb7-22f1b2e36522 -->
+
+An exam can turn the question around: "How many decimals must DDA keep for $y_{inc} = 4/7$ so that a line across an HD screen (1,920 steps) is never off by half a pixel or more?" Try each one in turn:
+
+1. **2 decimals**, $0.57$: error per step $4/7 - 0.57 = 1/700$, so $1920 \times 1/700 \approx 2.74$. Too big.
+2. **3 decimals**, $0.571$: $4/7 - 0.571 = 4000/7000 - 3997/7000 = 3/7000$, so $1920 \times 3/7000 \approx 0.82$. Still over half.
+3. **4 decimals**, $0.5714$: $4/7 - 0.5714 = 40000/70000 - 39998/70000 = 1/35000$, so $1920 \times 1/35000 \approx 0.05$. Under half.
+
+So the answer is **4 decimals**. Each extra decimal cuts the error by about 10 times, but it never makes it zero. Only Bresenham gets it to zero.
+
+## Seeing example 5
+<!-- bite: 6fc29a27-3e09-411d-98ba-0a1761ba4aa4 -->
+
+Each extra decimal shrinks the bar, but only the last one gets below the half-pixel line.
+
+![A bar chart of the error after 1,920 steps with y increment 4/7: 2.74 pixels kept as 0.57, 0.82 kept as 0.571, 0.05 kept as 0.5714. Only the 4-decimal bar is below the half-pixel line.](images/dda-decimals-needed.svg)
+
 ## How much real computers drift
 <!-- bite: eda379f5-ca70-4902-a8e7-1b9b579fe387 -->
 
@@ -106,6 +192,7 @@ Both problems come from the same place: the fraction $0.57\ldots$. And this is w
 1. **Thinking the error is too small to matter.** It is small per step, but it never goes away, so it grows with the length of the line.
 2. **Blaming memory.** DDA keeps only four numbers. Its cost is the floating-point work on every pixel.
 3. **Testing only short lines.** A 7-pixel line can't show the drift. Test a line thousands of pixels long.
+4. **Assuming the drift always goes down.** It goes whichever way the rounding went. If the stored increment is bigger than the exact one (like $0.67$ for $2/3$), the line runs ahead; if it is smaller, it falls behind. Work out stored $-$ exact, keep the sign, and on a falling line keep the minus sign on the increment too.
 
 ## Check your understanding
 <!-- bite: 20d77540-24c5-4d8e-9f6b-957f8901c20e -->
@@ -165,6 +252,61 @@ Try each one before you open the answer.
 
    </details>
 
+6. <!-- q: exact id="a1d7615d" answer="225" -->
+   A DDA stores the y increment 2/9 as 0.22. How many steps until its error reaches half a pixel?
+
+   <details><summary>Answer</summary>
+
+   225. The error per step is 0.22 − 2/9 = 198/900 − 200/900 = −2/900 = −1/450 of a pixel. Half a pixel takes 0.5 ÷ 1/450 = 225 steps.
+
+   </details>
+
+7. <!-- q: gap id="233ad8d7" answers="4;996" -->
+   Fill in the gaps. DDA draws (0, 0) to (1200, 1000), so steps = 1200 and the exact y increment is 5/6. It stores 5/6 as 0.83. After 1,200 steps the line is ___ rows too low, so the last pixel is (1200, ___).
+
+   <details><summary>Answer</summary>
+
+   4 and 996. The error per step is 0.83 − 5/6 = 498/600 − 500/600 = −1/300. Times 1200 steps gives −4, so the line ends at 1000 − 4 = 996.
+
+   </details>
+
+8. <!-- q: mcq id="5827ea90" -->
+   DDA draws the falling line (0, 900) to (1500, 400). Steps = 1500 and the exact y increment is −500/1500 = −1/3, stored as −0.33. Where does the last pixel land?
+
+   - [ ] (1500, 395), 5 rows too low
+   - [x] (1500, 405), 5 rows too high
+   - [ ] (1500, 400), exactly on the end
+   - [ ] (1500, 410), 10 rows too high
+
+   <details><summary>Answer</summary>
+
+   (1500, 405). The error per step is −0.33 − (−1/3) = −0.33 + 1/3 = +1/300. The stored step goes down by less than it should, so the line falls too slowly. After 1500 steps that is 1500 × 1/300 = +5, so it ends at 400 + 5 = 405.
+
+   </details>
+
+9. <!-- q: exact id="2ff6627a" answer="510" -->
+   DDA draws the steep line (0, 0) to (500, 3000). Steps = 3000, y goes up by exactly 1 each step, and the exact x increment 500/3000 = 1/6 is stored as 0.17. What is the x of the last pixel DDA lights?
+
+   <details><summary>Answer</summary>
+
+   510. The error per step is 0.17 − 1/6 = 102/600 − 100/600 = +1/300, so x runs ahead. After 3000 steps that is 3000 × 1/300 = 10 columns, so the last pixel is (510, 3000) instead of (500, 3000).
+
+   </details>
+
+10. <!-- q: mcq id="31507cd8" -->
+    A DDA uses the y increment 2/3 to draw a line 1,920 steps long. What is the fewest decimals it can keep so that the error at the end is under half a pixel?
+
+    - [ ] 2 decimals (0.67)
+    - [ ] 3 decimals (0.667)
+    - [x] 4 decimals (0.6667)
+    - [ ] No number of decimals is enough
+
+    <details><summary>Answer</summary>
+
+    4 decimals. With 0.67 the error per step is 1/300, so 1920 × 1/300 = 6.4 pixels. With 0.667 it is 1/3000, so 0.64 pixels, still over half. With 0.6667 it is 1/30000, so 0.064 pixels, which is under half.
+
+    </details>
+
 ## Practice: independent task
 <!-- bite: 2587dfff-6f0d-44d3-9352-aacef99ba64b -->
 
@@ -185,6 +327,6 @@ You can explain cumulative rounding error, work out the drift after any number o
 ## About this lesson
 <!-- bite: a2e0ffa8-c18f-472c-b13c-a4ec7ec0962f -->
 
-**Level:** Beginner to intermediate. **Covers:** DDA's two disadvantages: cumulative rounding error, worked by hand and measured on real screen sizes, and the cost of floating-point work on every pixel.
+**Level:** Beginner to intermediate. **Covers:** DDA's two disadvantages: cumulative rounding error, worked by hand in five examples (rounded down, rounded up, falling, steep, and how many decimals are enough) and measured on real screen sizes, and the cost of floating-point work on every pixel.
 
-Part 2 of 6 on line drawing and antialiasing, in Part 1 of the course. The drift numbers come from running DDA in `scripts/diagrams/computer_graphics.py`, which asserts every one of them.
+Part 2 of 6 on line drawing and antialiasing, in Part 1 of the course. The drift numbers come from running DDA in `scripts/diagrams/computer_graphics.py` and, for drift examples 2–5, `scripts/diagrams/cg_more_examples.py`; both assert every number before drawing.
