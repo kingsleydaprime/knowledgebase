@@ -624,9 +624,35 @@ def entropy_vs_gini():
     s.save('entropy-vs-gini.svg', OUT)
 
 
+def ai_same_job():
+    """What AI means: a machine doing a job we'd call thinking if a person did it."""
+    s = Svg(460, 250, 'A person and a machine each read the email "You have won 5 million naira!" and both answer '
+                      'spam. When the person does it we call it thinking; when the machine does it we call it AI')
+    for x, who, label in [(20, 'person', 'A person does it: we call it thinking'),
+                          (240, 'machine', 'A machine does it: we call it AI')]:
+        s.rect(x, 15, 200, 180, '#f3f4f6', INK, 1.3)
+        cx = x + 100
+        if who == 'person':
+            s.circle(cx, 45, 14, '#fde68a', INK)
+            s.path(f'M {cx - 22} 85 Q {cx} 58 {cx + 22} 85 Z', INK, 1.3, '#fde68a')
+        else:
+            s.rect(cx - 26, 30, 52, 38, '#dbeafe', INK, 1.3)
+            s.rect(cx - 8, 68, 16, 8, '#dbeafe', INK, 1.3)
+            s.line(cx - 22, 80, cx + 22, 80, INK, 2)
+        s.rect(x + 20, 96, 160, 34, '#ffffff', INK, 1)
+        s.text(cx, 110, 'Subject:', 10)
+        s.text(cx, 124, '"You have won ₦5m!"', 11, weight='bold')
+        s.line(cx, 133, cx, 148, INK, 1.5)
+        s.text(cx, 166, 'Spam', 15, TRUE, weight='bold')
+        s.text(cx, 186, label, 10.5)
+    s.text(230, 222, 'Same job, same answer. AI is about what the machine does,', 12)
+    s.text(230, 240, 'not how it does it.', 12)
+    s.save('ai-same-job.svg', OUT)
+
+
 def ai_nesting():
     s = Svg(460, 300, 'Nested boxes: Artificial Intelligence contains Machine Learning, which contains Deep Learning')
-    boxes = [(15, 15, 430, 270, '#f3f4f6', 'Artificial Intelligence', 'the broad goal: machines doing tasks that seem to need intelligence'),
+    boxes = [(15, 15, 430, 270, '#f3f4f6', 'Artificial Intelligence', 'a machine doing things intelligently, however it gets there'),
              (55, 75, 350, 195, '#dbeafe', 'Machine Learning', 'learn patterns from data instead of hand-coded rules'),
              (100, 140, 260, 115, '#d1fae5', 'Deep Learning', 'learn patterns with layered neural networks')]
     for x, y, w, h, fill, name, sub in boxes:
@@ -1239,6 +1265,7 @@ if __name__ == '__main__':
     kmeans_clusters()
     pca_directions()
     entropy_vs_gini()
+    ai_same_job()
     ai_nesting()
     graph_svg('gan-loop.svg', 'A GAN: random noise goes into the Generator, which makes a fake image; the Discriminator '
               'sees fake and real images and decides real or fake',

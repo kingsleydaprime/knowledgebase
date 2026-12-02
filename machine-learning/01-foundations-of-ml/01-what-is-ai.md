@@ -11,42 +11,61 @@ We hear AI and machine learning a lot, and people often use them as if they mean
 
 AI, short for artificial intelligence, simply means making a machine do things intelligently, the way a human would do them. Recognising a face, playing chess, translating a sentence, deciding whether an email is spam: when a person does these, we call it thinking. When a machine does them, we call it AI.
 
-Notice that this says nothing about *how* the machine does it. A programmer could write every rule by hand. A chess program built from thousands of if/else rules, with no learning at all, still counts as AI. For decades, that is mostly what AI meant.
+![Two panels. On the left a person reads an email with the subject "You have won 5 million naira!" and answers Spam: when a person does it, we call it thinking. On the right a computer reads the same email and gives the same answer: when a machine does it, we call it AI. Same job, same answer. AI is about what the machine does, not how it does it.](../images/ai-same-job.svg)
+
+Notice that this only talks about the job, not how the machine does it.
+
+## AI says nothing about how
+<!-- bite: 3d32a2ed-405a-43a0-a049-8d2e20c1a6f1 -->
+
+A programmer could write every rule by hand. A chess program built from thousands of if/else rules, with no learning at all, still counts as AI. For decades, that is mostly what AI meant.
+
+One more thing makes the word slippery: the bar keeps moving. A calculator adds faster than any person, but nobody calls it AI, because adding feels like following steps, not thinking. Chess programs were proudly called AI in the 1990s. Now chess on your phone feels ordinary. Once a machine does a job routinely, people tend to stop calling it AI.
 
 So AI is the thing we are trying to get a machine to do. Machine learning is one way of getting there, and the next bite shows where it sits.
 
 ## The nesting
 <!-- bite: 07b8f085-f632-4018-8569-6f623f42b15d -->
 
-![Three nested boxes: Artificial Intelligence, the broad goal, contains Machine Learning, learning patterns from data, which contains Deep Learning, learning with layered neural networks.](../images/ai-ml-dl-nesting.svg)
+![Three nested boxes: Artificial Intelligence, a machine doing things intelligently however it gets there, contains Machine Learning, learning patterns from data, which contains Deep Learning, learning with layered neural networks.](../images/ai-ml-dl-nesting.svg)
 
-Take one job, spotting spam email, and watch it move through the three boxes.
+Each box is one way of doing the box around it. The next bite walks one job through all three.
+
+## Spam through the three boxes
+<!-- bite: 7b4da442-d55c-4e4c-8796-2b09d18e7771 -->
+
+Take one job, spotting spam email.
 
 - **AI** is the outer box: a machine acting intelligently, however it gets there. A spam filter built from hand-written rules ("if the subject says *you have won*, block it") is already AI.
 - **Machine learning (ML)** is one way of doing AI. Instead of a person writing the rules, the machine works them out from examples. Show it thousands of emails already marked spam or not spam, and it learns what spam looks like. Classic ML, like linear regression and decision trees, lives here.
 - **Deep learning (DL)** is one way of doing machine learning. It uses neural networks with many layers (that is the "deep"), each layer picking out more abstract patterns than the one before. LLMs, image recognition and most of the "AI" in today's news are deep learning.
 
-## Why the distinction matters practically
+## Why the box matters
 <!-- bite: 115023a0-6d3e-43fd-bb97-31f3e76e9e39 -->
 
-When someone says "we should use AI for this," the actual decision space is much bigger than "use an LLM." A rules-based system might be the right call if the logic is genuinely well-understood and doesn't need to be learned from data (see [[ai-engineering/01-the-ai-engineer-role|choosing-the-right-ai-tool]]). A small classic-ML model (logistic regression, gradient-boosted trees) might beat a deep learning model on structured/tabular data, train in seconds instead of hours, and be far more interpretable. Deep learning — and LLMs specifically — earn their cost when the problem involves unstructured data (text, images, audio) or patterns too complex to hand-specify.
+When someone says "let's use AI for this", they haven't yet said which box. The box changes what it costs and how it fails. Here is the spam job done three ways.
+
+1. **Hand-written rules.** Cheap, and you can read every rule. But a spammer writes "you have w0n" and slips past, and someone has to keep writing new rules forever.
+2. **Machine learning.** Learn from thousands of marked emails and the filter picks up patterns nobody wrote down. Feed it new emails now and then, and it keeps up with the spammers. For a job like spam, a small ML model is often all you need. It learns in seconds and costs little to run.
+3. **Deep learning.** Too much for plain spam. It earns its cost when the input is messy, like photos, sound or long pieces of text, where nobody could write the patterns down.
+
+So the first question is never "should we use AI?" It is "which box does this job need?"
 
 ## Narrow vs general AI
 <!-- bite: 64e64e4a-e734-4a04-bdc8-3beb401a9479 -->
 
-- **Narrow AI** (aka weak AI): built for one task or a bounded family of tasks — a spam filter, a recommendation system, an LLM answering questions. Everything that exists today, including LLMs, is narrow AI, regardless of how general-purpose it feels in conversation.
-- **General AI** (AGI): a system with human-level, general-purpose reasoning across arbitrary domains, without task-specific training. This doesn't exist yet — it's a research goal and a frequent source of hype-vs-reality confusion, since LLMs can *feel* general because language itself is general-purpose, without the underlying system actually reasoning the way a general intelligence would.
+Every AI that exists today is **narrow AI**, also called weak AI. It is built for one job, or a small family of jobs. The spam filter does spam and nothing else.
 
-## How a model "learns" at the highest level
-<!-- bite: 30a28128-8150-4356-9d5a-5566cedb858f -->
+A chatbot feels like it can do anything, but it is still narrow. Its job is to carry on text in a useful way. It feels general because language covers everything we talk about.
 
-Regardless of whether it's classic ML or deep learning: you give the system a large number of (input, correct output) examples, it makes a guess, you measure how wrong the guess was (the **loss**), and you nudge the model's internal numbers (**parameters**) in the direction that would have made the guess less wrong. Repeat this millions of times and the parameters converge toward something that generalizes to inputs it's never seen. This is covered mechanically in [[machine-learning/01-foundations-of-ml/02-what-is-a-model|what-is-a-model]] and [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|optimization]] — this note is just the map of where that fits in the bigger picture.
+**General AI**, or AGI, would think across any area the way a person can, without being trained for each job. Nobody has built it yet. It is a research aim, and a lot of the hype you hear comes from talking about today's chatbots as if they already were AGI.
 
-## Gotchas
+## Common mistakes
 <!-- bite: 15c5208f-9fe6-4da9-aa81-4f4511d60560 -->
 
-- Calling something "AI" says nothing about *how* it works — always ask "is this a hand-coded system, classic ML, or deep learning?" before reasoning about its behavior, cost, or failure modes, since those differ enormously between the three.
-- "The AI understands X" is a loose shorthand almost everyone uses (this note included, elsewhere) — worth remembering that what's actually happening is closer to "the model's learned parameters produce outputs that correlate well with X," not literal understanding in the human sense. This matters for calibrating trust in model output.
+1. **Using AI and ML as the same word.** All machine learning is AI, but not all AI is machine learning. The hand-written chess program is the proof.
+2. **Hearing "AI" and assuming it learns.** The word tells you the job, not the method. Ask whether it is hand-written rules, machine learning or deep learning, because the three cost differently and fail differently.
+3. **Taking "the AI understands" literally.** People say it all the time, and it's a handy shorthand. What really happens is that the machine gives answers that match a pattern well. That is not the same as understanding the way you do, so check its answers before you trust them.
 
 ## Check your understanding
 <!-- bite: 85c5ee68-00fe-4c2f-a489-633a704118f3 -->
@@ -72,7 +91,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   AI, but not machine learning. AI is about what the machine does, not how it does it. A hand-written rules system still counts as AI in the classical sense, but nothing was learned from data, so it isn't ML.
+   AI, but not machine learning. AI is about what the machine does, not how it does it. A hand-written rules system still counts as AI, but nothing was learned from data, so it isn't ML.
 
    </details>
 
@@ -84,32 +103,37 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Narrow AI. Everything that exists today is built for one task or a bounded family of tasks. LLMs feel general because language is general-purpose, but AGI is still a research goal.
+   Narrow AI. Everything that exists today is built for one job or a small family of jobs. Chatbots feel general because language covers everything, but AGI is still a research aim.
 
    </details>
 
-4. <!-- q: gap id="09c749fd" answers="loss;parameters|parameter|weights" -->
-   Fill in the gaps. The model makes a guess, we measure how wrong it was (the ___), and we nudge the model's internal numbers (the ___) so the next guess is less wrong.
+4. <!-- q: mcq id="5b0e7c21" -->
+   A bank builds a fraud checker. It learns from 50,000 past card payments, each marked fraud or not fraud, using a decision tree. There is no neural network in it. Which boxes is it in?
+
+   - [ ] AI only
+   - [x] AI and machine learning, but not deep learning
+   - [ ] AI, machine learning and deep learning
+   - [ ] None of them
 
    <details><summary>Answer</summary>
 
-   Loss, then parameters. Repeat that millions of times and the parameters settle on values that work for inputs the model has never seen.
+   AI and machine learning. It learned its rules from marked examples, so it is ML, and all ML is AI. With no layered neural network inside, it isn't deep learning.
 
    </details>
 
 5. <!-- q: open id="86536574" -->
-   Someone says "let's use AI for this". Why is it worth asking whether they mean a rules system, classic ML or deep learning?
+   Someone says "let's use AI for this". Why is it worth asking whether they mean hand-written rules, machine learning or deep learning?
 
    <details><summary>Answer</summary>
 
-   Because the three work differently, cost differently and fail differently. A rules system may be right when the logic is already well understood. A small classic ML model can beat deep learning on tabular data, train in seconds and be easier to explain. Deep learning earns its cost on unstructured data like text, images and audio.
+   Because the three cost differently and fail differently. Hand-written rules are cheap and readable but easy to dodge and need constant updating. A small ML model learns patterns from examples, learns quickly and costs little. Deep learning is the expensive one, and it earns its cost on messy input like photos, sound and long text.
 
    </details>
 
 ## Before moving on
 <!-- bite: 4be9165e-4505-4aca-b7ff-078ca6c8c858 -->
 
-You now know that machine learning means learning from examples, and that what it learns is called a model. **Next:** [[machine-learning/01-foundations-of-ml/02-what-is-a-model|What Is a Model]] opens one up, so you can see the numbers inside it.
+You now know that AI is a machine doing things intelligently, that machine learning is one way to get there by learning from examples, and that deep learning is one way of doing machine learning. What machine learning ends up with after learning is called a **model**. **Next:** [[machine-learning/01-foundations-of-ml/02-what-is-a-model|What Is a Model]] opens one up, so you can see the numbers inside it.
 
 ## Related
 <!-- bite: 0b7335a4-e942-4f75-b338-6ce572cf4eb9 -->
