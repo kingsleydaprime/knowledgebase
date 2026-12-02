@@ -4,12 +4,12 @@ id: 1a40de71-3a12-44be-9dad-207800bb85c9
 
 # Types of Learning 1: What ML Is, and Supervised Learning
 
-Machine learning is about extracting knowledge from data, and supervised learning is the type you meet first.
+Machine learning comes in types: supervised, unsupervised and more. But what are they, and how do you tell them apart?
 
 ## Before you start
 <!-- bite: 7051d644-480e-4c52-afab-bee332513b6a -->
 
-You don't need any machine learning yet. If you can read a table of rows and columns, you are ready.
+You should have read [[machine-learning/01-foundations-of-ml/03-models-and-algorithms|Models and Algorithms]], so you know a learning algorithm takes examples and produces a model. If you can read a table of rows and columns, you are ready.
 
 After this lesson you will be able to:
 
@@ -20,6 +20,8 @@ After this lesson you will be able to:
 ## What machine learning is
 <!-- bite: 48abf378-a45e-48a1-ae1f-ad8afed4adc5 -->
 
+You already know machine learning means learning from examples. My class notes put it like this.
+
 Machine learning is about extracting knowledge from data. It is also known as predictive analytics or statistical learning. ML teaches systems to think and understand like humans by learning from the data.
 
 ### Types of Machine Learning
@@ -28,16 +30,20 @@ Machine learning is about extracting knowledge from data. It is also known as pr
 2. Unsupervised
 3. Reinforcement
 
-My class notes stop at these three. Outside class you will also hear of two more, **semi-supervised** and **self-supervised** learning, and they matter a lot today (it's how chatbots are trained), so this subject teaches all five. This lesson does supervised learning. The next three lessons do the rest.
+My class notes stop at these three. You'll also hear of **semi-supervised** and **self-supervised** learning (it's how chatbots are trained), so this subject teaches all five: supervised here, the rest in the next three lessons.
 
-## The kid version
+## Think of it like this
 <!-- bite: 4b4e4219-94d6-43ce-85b3-626bd2f9bd66 -->
 
-Think of how a child learns to tell a dog from a cat. Nobody gives the child a rulebook ("four legs, pointy ears, says meow…"). You just point: "that's a dog", "that's a cat", again and again. After enough examples, the child sees a brand new animal and says "cat!" on their own.
+Think of three ways a child learns.
 
-Machine learning is the same thing for a computer. We show it many examples, and it works out the pattern itself. What it ends up with, the pattern it found, is called a **model**.
+1. You point at animals and say "that's a dog", "that's a cat", again and again, until the child names a new animal on their own. Every example came with its answer.
+2. You pour a box of toys on the floor and say nothing. The child sorts them into piles anyway: cars here, dolls there. Nobody gave any answers; the child found the groups.
+3. The child learns to ride a bicycle. Nobody explains balance. They wobble, fall, try again, and the falls teach them.
 
-**Where the picture stops working.** A child understands what a cat *is*. A model doesn't. It only finds patterns in numbers, so if every cat photo you showed it was taken indoors, it may decide "indoors = cat". It learns exactly what is in the examples, good and bad.
+Those are the three types in my notes: **supervised**, **unsupervised** and **reinforcement**. The only difference between them is what the learner gets along with the examples.
+
+**Where the picture stops working.** A child understands what a cat *is*. A model doesn't. It only finds patterns in numbers, so if every cat photo you showed it was taken indoors, it may decide "indoors = cat". And the toy-sorting child knows what a car is; a model sorting data may group things by something you never meant, like colour.
 
 ## How you tell the types apart
 <!-- bite: 5a537f6f-e082-436e-a30b-3a5c1ac073c3 -->
@@ -51,7 +57,7 @@ Keep this picture in mind. Each of the next lessons takes one branch of it.
 ## The example we'll carry through: Mama Put
 <!-- bite: 68b72154-c842-4733-b3d2-e2eb27109d5d -->
 
-All through this subject we'll help one person: **Mama Put**, who sells jollof rice by the roadside. Every morning she has to decide how many plates to cook. Cook too few and customers go home hungry (money lost). Cook too many and food is wasted (money lost again).
+You've met **Mama Put** in the last two lessons. Here is her whole story, because she stays with us all through this subject. She sells jollof rice by the roadside. Every morning she has to decide how many plates to cook. Cook too few and customers go home hungry (money lost). Cook too many and food is wasted (money lost again).
 
 She has a notebook where she writes down every day: the date, whether it rained, whether it was the end of the month (when people have just been paid), and how many plates she sold. That notebook is her **data**. By the end of this subject you'll have built her a model that reads tomorrow's details and says "cook about 56 plates", and put it online so her ordering app can ask it every morning.
 
@@ -114,7 +120,7 @@ Notice what all four share: somebody, at some point, wrote down the right answer
 ## How supervised learning works
 <!-- bite: 0b89bb84-a81a-4b63-b2bb-b8dbbbdd33f2 -->
 
-These are the steps from my notes, in order.
+So how do you actually do supervised learning, from a notebook to a model you can trust? These are the steps from my notes, in order.
 
 1. Collect a dataset
 2. Split the dataset
@@ -139,6 +145,8 @@ Why hide part of the data? Because a model that has seen the answers can just re
 
 ## Types of supervised learning
 <!-- bite: a8c0b5d2-91af-4596-a575-1989e84d788e -->
+
+Look back at the examples. Spam gets a yes-or-no answer. Mama Put's gets a number of plates. That difference in the answer splits supervised learning in two.
 
 There are two major types of supervised machine learning which are:
 
@@ -182,7 +190,7 @@ Careful with numbers that are really boxes. A zip code is made of digits, but 23
 ## Samples and Features
 <!-- bite: e6f1a3f7-7b4e-4ef9-a116-a6fc270ad6b4 -->
 
-Every dataset in ML, supervised or unsupervised, is made of these two things, so we need these words before we go further.
+We keep saying "a day in the notebook" and "what she knew in the morning". ML has its own words for these. Every dataset in ML, supervised or unsupervised, is made of these two things, so we need these words before we go further.
 
 1. **Sample** (data point): Each entity or row.
 2. **Features**: Columns, the properties that describe these entities.
@@ -319,4 +327,4 @@ Machine learning extracts knowledge from data. You tell the types apart by what 
 ## About this lesson
 <!-- bite: d8db04ef-4326-41c6-bba8-ce1d676ec9e4 -->
 
-**Level:** Beginner. Part 1 of 4 on the types of learning. **Covers:** what machine learning is, how to tell the types apart, supervised learning, classification and regression, samples, features and labels, and the steps of an ML project. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The class-note wording is kept as it was; the kid version, the Mama Put example, the pictures, the "seeing" bites and questions 5 and 6 were added.
+**Level:** Beginner. Part 1 of 4 on the types of learning. **Covers:** what machine learning is, how to tell the types apart, supervised learning, classification and regression, samples, features and labels, and the steps of an ML project. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The class-note wording is kept as it was; the everyday picture, the Mama Put example, the pictures, the "seeing" bites and questions 5 and 6 were added.
