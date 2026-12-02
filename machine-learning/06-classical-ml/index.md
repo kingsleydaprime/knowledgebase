@@ -13,7 +13,7 @@ Start at lesson 1 and go in order. Big topics are split into numbered parts (Dec
 
 ## Asking questions: decision trees
 
-5. [[machine-learning/06-classical-ml/05-decision-trees-1|05 — Decision Trees 1]] — the parts of a tree, and how to measure how mixed a group is
+5. [[machine-learning/06-classical-ml/05-decision-trees-1|05 — Decision Trees 1]] — the parts of a tree, and the information theory part: entropy and information gain
 6. [[machine-learning/06-classical-ml/06-decision-trees-2|06 — Decision Trees 2]] — Play Tennis by hand: choosing the first question
 7. [[machine-learning/06-classical-ml/07-decision-trees-3|07 — Decision Trees 3]] — Play Tennis by hand: growing the branches to the final tree
 8. [[machine-learning/06-classical-ml/08-decision-trees-4|08 — Decision Trees 4]] — the second way of choosing a question (Gini), on the Weekend Decision data

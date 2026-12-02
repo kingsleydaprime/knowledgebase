@@ -93,7 +93,7 @@ $$I(X;Y) = H(X) + H(Y) - H(X,Y) = \sum_{x,y}p(x,y)\log_2\frac{p(x,y)}{p(x)p(y)}$
 
 *The known weakness:* it's marginal. Two features individually uninformative can be jointly predictive (XOR is the standard example), and pairwise MI ranking will discard both. **mRMR** (max-relevance, min-redundancy) partially addresses this.
 
-**Decision trees.** **Information gain *is* mutual information** — at each split, choose the feature maximising $I(\text{feature};\text{label})$, i.e. the one that most reduces label entropy. ID3, C4.5, and the `entropy` criterion in scikit-learn. → [[machine-learning/06-classical-ml/index|Classical ML]]
+**Decision trees.** **Information gain *is* mutual information** — at each split, choose the feature maximising $I(\text{feature};\text{label})$, i.e. the one that most reduces label entropy. ID3, C4.5, and the `entropy` criterion in scikit-learn. → [[machine-learning/06-classical-ml/05-decision-trees-1|Decision Trees 1]]
 
 *(Gini impurity is the common alternative and behaves similarly — it's a second-order approximation to entropy, and cheaper because there's no logarithm.)*
 

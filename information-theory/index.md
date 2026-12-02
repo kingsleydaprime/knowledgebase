@@ -6,6 +6,8 @@
 
 Its central idea is simple: **information is surprise.** If a friend who's always late texts "I'll be late", you learn almost nothing, because you expected it. If they text "I'm early", you learn a lot. Claude Shannon turned that into a number in 1948, measured in **bits**, and that one number turned out to govern a surprising range of things.
 
+**Looking for the decision tree calculations from SSG 535?** Entropy and information gain for decision trees are worked in the machine learning subject: the formulas in [[machine-learning/06-classical-ml/05-decision-trees-1|Decision Trees 1]], Play Tennis by hand in [[machine-learning/06-classical-ml/06-decision-trees-2|Decision Trees 2]] and [[machine-learning/06-classical-ml/07-decision-trees-3|3]], and entropy against Gini in [[machine-learning/06-classical-ml/09-decision-trees-5|Decision Trees 5]]. This subject is where entropy itself comes from.
+
 It sets the limit on how small a file can be zipped. It sets the top speed of Wi-Fi and mobile data. It explains the error-correcting codes that let a scratched DVD still play. It measures how strong a password really is. And it's the maths behind the "loss" that almost every AI model is trained to reduce.
 
 ## What you'll be able to do
