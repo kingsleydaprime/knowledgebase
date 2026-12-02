@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 290" width="460" height="290" role="img">
+<title>A neural network reading an email. Three layers of small calculations are stacked. Layer 1 picks up single words such as won and click, layer 2 picks up phrases such as you have won, layer 3 picks up the overall feel, and the answer is spam. The stack of layers is the deep</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="96.0" x2="150.0" y2="62.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="60.0" y1="96.0" x2="150.0" y2="96.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="60.0" y1="96.0" x2="150.0" y2="130.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="60.0" y1="96.0" x2="150.0" y2="164.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="60.0" y1="96.0" x2="150.0" y2="198.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="60.0" y1="130.0" x2="150.0" y2="62.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="60.0" y1="130.0" x2="150.0" y2="96.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="60.0" y1="130.0" x2="150.0" y2="130.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="60.0" y1="130.0" x2="150.0" y2="164.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="60.0" y1="130.0" x2="150.0" y2="198.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="60.0" y1="164.0" x2="150.0" y2="62.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="60.0" y1="164.0" x2="150.0" y2="96.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="60.0" y1="164.0" x2="150.0" y2="130.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="60.0" y1="164.0" x2="150.0" y2="164.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="60.0" y1="164.0" x2="150.0" y2="198.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="62.0" x2="240.0" y2="62.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="62.0" x2="240.0" y2="96.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="62.0" x2="240.0" y2="130.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="62.0" x2="240.0" y2="164.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="62.0" x2="240.0" y2="198.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="96.0" x2="240.0" y2="62.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="96.0" x2="240.0" y2="96.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="96.0" x2="240.0" y2="130.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="96.0" x2="240.0" y2="164.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="96.0" x2="240.0" y2="198.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="130.0" x2="240.0" y2="62.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="130.0" x2="240.0" y2="96.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="130.0" x2="240.0" y2="130.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="130.0" x2="240.0" y2="164.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="130.0" x2="240.0" y2="198.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="164.0" x2="240.0" y2="62.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="164.0" x2="240.0" y2="96.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="164.0" x2="240.0" y2="130.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="164.0" x2="240.0" y2="164.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="164.0" x2="240.0" y2="198.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="198.0" x2="240.0" y2="62.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="198.0" x2="240.0" y2="96.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="198.0" x2="240.0" y2="130.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="198.0" x2="240.0" y2="164.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="150.0" y1="198.0" x2="240.0" y2="198.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="62.0" x2="330.0" y2="79.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="62.0" x2="330.0" y2="113.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="62.0" x2="330.0" y2="147.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="62.0" x2="330.0" y2="181.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="96.0" x2="330.0" y2="79.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="96.0" x2="330.0" y2="113.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="96.0" x2="330.0" y2="147.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="96.0" x2="330.0" y2="181.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="130.0" x2="330.0" y2="79.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="130.0" x2="330.0" y2="113.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="130.0" x2="330.0" y2="147.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="130.0" x2="330.0" y2="181.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="164.0" x2="330.0" y2="79.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="164.0" x2="330.0" y2="113.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="164.0" x2="330.0" y2="147.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="164.0" x2="330.0" y2="181.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="198.0" x2="330.0" y2="79.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="198.0" x2="330.0" y2="113.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="198.0" x2="330.0" y2="147.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="240.0" y1="198.0" x2="330.0" y2="181.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="330.0" y1="79.0" x2="410.0" y2="130.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="330.0" y1="113.0" x2="410.0" y2="130.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="330.0" y1="147.0" x2="410.0" y2="130.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="330.0" y1="181.0" x2="410.0" y2="130.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<circle cx="60.0" cy="96.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="60.0" cy="130.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="60.0" cy="164.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<text x="60.0" y="232.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the email</text>
+<circle cx="150.0" cy="62.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
+<circle cx="150.0" cy="96.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
+<circle cx="150.0" cy="130.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
+<circle cx="150.0" cy="164.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
+<circle cx="150.0" cy="198.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
+<text x="150.0" y="232.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">layer 1</text>
+<text x="150.0" y="248.0" font-size="10.5" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">words</text>
+<circle cx="240.0" cy="62.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
+<circle cx="240.0" cy="96.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
+<circle cx="240.0" cy="130.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
+<circle cx="240.0" cy="164.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
+<circle cx="240.0" cy="198.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
+<text x="240.0" y="232.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">layer 2</text>
+<text x="240.0" y="248.0" font-size="10.5" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">phrases</text>
+<circle cx="330.0" cy="79.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
+<circle cx="330.0" cy="113.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
+<circle cx="330.0" cy="147.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
+<circle cx="330.0" cy="181.0" r="10" fill="#dbeafe" stroke="#1f2933"/>
+<text x="330.0" y="232.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">layer 3</text>
+<text x="330.0" y="248.0" font-size="10.5" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">overall feel</text>
+<circle cx="410.0" cy="130.0" r="10" fill="#fecaca" stroke="#1f2933"/>
+<text x="410.0" y="232.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">answer</text>
+<text x="60.0" y="30.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">"You have won</text>
+<text x="60.0" y="44.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">₦5m! Click..."</text>
+<text x="150.0" y="30.0" font-size="10" fill="#3b82f6" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">"won" "click"</text>
+<text x="240.0" y="30.0" font-size="10" fill="#3b82f6" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">"you have won"</text>
+<text x="330.0" y="30.0" font-size="10" fill="#3b82f6" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">reads like a scam</text>
+<text x="410.0" y="110.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Spam</text>
+<path d="M 125 262 L 125 268 L 355 268 L 355 262" stroke="#1f2933" stroke-width="1.2" fill="none"/>
+<text x="240.0" y="284.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the stack of layers is the "deep"</text>
+</svg>

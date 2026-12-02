@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 300" width="460" height="300" role="img">
+<title>Two ways to build a spam filter. Hand-written rules: a person writes "if the subject says you have won, block it" and the filter uses it. Machine learning: thousands of emails already marked spam or not spam go in, the machine works out the rule itself, and the filter uses it</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="15.0" width="200.0" height="250.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" fill-opacity="1"/>
+<text x="120.0" y="38.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Hand-written rules</text>
+<text x="120.0" y="55.0" font-size="10.5" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">AI, no learning</text>
+<rect x="240.0" y="15.0" width="200.0" height="250.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" fill-opacity="1"/>
+<text x="340.0" y="38.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Machine learning</text>
+<text x="340.0" y="55.0" font-size="10.5" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">AI that learns</text>
+<circle cx="120.0" cy="85.0" r="12" fill="#fde68a" stroke="#1f2933"/>
+<path d="M 100 120 Q 120 96 140 120 Z" stroke="#1f2933" stroke-width="1.3" fill="#fde68a"/>
+<text x="120.0" y="136.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a person writes it</text>
+<line x1="120.0" y1="142.0" x2="120.0" y2="175.0" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M 120 175 L 115.9 168.1 L 124.1 168.1 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<rect x="280.0" y="70.0" width="90.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="288.0" y="76.0" width="90.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="296.0" y="82.0" width="90.0" height="26.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="341.0" y="99.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">spam / not spam</text>
+<text x="340.0" y="122.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">thousands of marked emails</text>
+<line x1="340.0" y1="126.0" x2="340.0" y2="136.0" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M 340 136 L 335.9 129.1 L 344.1 129.1 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<rect x="322.0" y="138.0" width="36.0" height="22.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="335.0" y="160.0" width="10.0" height="4.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="326.0" y1="166.0" x2="354.0" y2="166.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="366.0" y="150.0" font-size="9.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the machine</text>
+<text x="366.0" y="161.0" font-size="9.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">works it out</text>
+<line x1="340.0" y1="167.0" x2="340.0" y2="175.0" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M 340 175 L 335.9 168.1 L 344.1 168.1 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<rect x="35.0" y="176.0" width="170.0" height="44.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="120.0" y="194.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Rule: if the subject says</text>
+<text x="120.0" y="210.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">"you have won", block it</text>
+<line x1="120.0" y1="222.0" x2="120.0" y2="238.0" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M 120 238 L 115.9 231.1 L 124.1 231.1 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<text x="120.0" y="254.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">spam filter</text>
+<rect x="255.0" y="176.0" width="170.0" height="44.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="340.0" y="194.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Rule: if the subject says</text>
+<text x="340.0" y="210.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">"you have won", block it</text>
+<line x1="340.0" y1="222.0" x2="340.0" y2="238.0" stroke="#1f2933" stroke-width="1.6"/>
+<path d="M 340 238 L 335.9 231.1 L 344.1 231.1 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<text x="340.0" y="254.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">spam filter</text>
+<text x="230.0" y="288.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Same kind of rule. The difference is who wrote it.</text>
+</svg>

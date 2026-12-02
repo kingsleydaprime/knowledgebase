@@ -15,7 +15,7 @@ import sys
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from svgkit import INK, PIX, PIX2, TRUE, ACCENT, FONT, Svg, save_dot  # noqa: E402
+from svgkit import GRID, INK, PIX, PIX2, TRUE, ACCENT, FONT, Svg, save_dot  # noqa: E402
 
 BG_STROKE = '#ffffff'
 
@@ -650,6 +650,87 @@ def ai_same_job():
     s.save('ai-same-job.svg', OUT)
 
 
+def _arrow(s, x1, y1, x2, y2, color=INK):
+    s.line(x1, y1, x2, y2, color, 1.6)
+    ang = math.atan2(y2 - y1, x2 - x1)
+    a, b = ang + 2.6, ang - 2.6
+    s.path(f'M {x2} {y2} L {x2 + 8 * math.cos(a):.1f} {y2 + 8 * math.sin(a):.1f} '
+           f'L {x2 + 8 * math.cos(b):.1f} {y2 + 8 * math.sin(b):.1f} Z', color, 1, color)
+
+
+def ai_rules_vs_learning():
+    """ML in one picture: who writes the spam rule, a person or the machine?"""
+    s = Svg(460, 300, 'Two ways to build a spam filter. Hand-written rules: a person writes "if the subject says you '
+                      'have won, block it" and the filter uses it. Machine learning: thousands of emails already '
+                      'marked spam or not spam go in, the machine works out the rule itself, and the filter uses it')
+    panels = [(20, 'Hand-written rules', 'AI, no learning'), (240, 'Machine learning', 'AI that learns')]
+    for x, head, tag in panels:
+        s.rect(x, 15, 200, 250, '#f3f4f6', INK, 1.3)
+        s.text(x + 100, 38, head, 14, weight='bold')
+        s.text(x + 100, 55, tag, 10.5, ACCENT, weight='bold')
+    # left: person -> rule
+    cx = 120
+    s.circle(cx, 85, 12, '#fde68a', INK)
+    s.path(f'M {cx - 20} 120 Q {cx} 96 {cx + 20} 120 Z', INK, 1.3, '#fde68a')
+    s.text(cx, 136, 'a person writes it', 10.5)
+    _arrow(s, cx, 142, cx, 175)
+    # right: pile of marked emails -> machine
+    cx2 = 340
+    for i, (lab, col) in enumerate([('spam', TRUE), ('not spam', ACCENT), ('spam', TRUE)]):
+        y = 70 + i * 6
+        s.rect(cx2 - 60 + i * 8, y, 90, 26, '#ffffff', INK, 1)
+    s.text(cx2 + 1, 99, 'spam / not spam', 10, TRUE, weight='bold')
+    s.text(cx2, 122, 'thousands of marked emails', 10.5)
+    _arrow(s, cx2, 126, cx2, 136)
+    s.rect(cx2 - 18, 138, 36, 22, '#dbeafe', INK, 1.2)
+    s.rect(cx2 - 5, 160, 10, 4, '#dbeafe', INK, 1)
+    s.line(cx2 - 14, 166, cx2 + 14, 166, INK, 1.6)
+    s.text(cx2 + 26, 150, 'the machine', 9.5, anchor='start')
+    s.text(cx2 + 26, 161, 'works it out', 9.5, anchor='start')
+    _arrow(s, cx2, 167, cx2, 175)
+    for x, c in [(20, 120), (240, 340)]:
+        s.rect(x + 15, 176, 170, 44, '#ffffff', INK, 1.2)
+        s.text(c, 194, 'Rule: if the subject says', 10.5)
+        s.text(c, 210, '"you have won", block it', 10.5, weight='bold')
+        _arrow(s, c, 222, c, 238)
+        s.text(c, 254, 'spam filter', 12, weight='bold')
+    s.text(230, 288, 'Same kind of rule. The difference is who wrote it.', 12)
+    s.save('ai-rules-vs-learning.svg', OUT)
+
+
+def ai_deep_layers():
+    """Deep learning: layers stacked, each building on the one before (spam example)."""
+    s = Svg(460, 290, 'A neural network reading an email. Three layers of small calculations are stacked. Layer 1 '
+                      'picks up single words such as won and click, layer 2 picks up phrases such as you have won, '
+                      'layer 3 picks up the overall feel, and the answer is spam. The stack of layers is the deep')
+    cols = [(60, 3, 'the email', ''), (150, 5, 'layer 1', 'words'), (240, 5, 'layer 2', 'phrases'),
+            (330, 4, 'layer 3', 'overall feel'), (410, 1, 'answer', '')]
+    pts = []
+    for x, n, name, what in cols:
+        ys = [130 + (i - (n - 1) / 2) * 34 for i in range(n)]
+        pts.append([(x, y) for y in ys])
+    for a, b in zip(pts, pts[1:]):
+        for (x1, y1) in a:
+            for (x2, y2) in b:
+                s.line(x1, y1, x2, y2, GRID, 0.8)
+    for i, ((x, n, name, what), col) in enumerate(zip(cols, pts)):
+        fill = '#ffffff' if i == 0 else ('#fecaca' if i == 4 else '#dbeafe')
+        for (px, py) in col:
+            s.circle(px, py, 10, fill, INK)
+        s.text(x, 232, name, 11.5, weight='bold')
+        if what:
+            s.text(x, 248, what, 10.5, ACCENT)
+    s.text(60, 30, '"You have won', 10.5, anchor='middle')
+    s.text(60, 44, '₦5m! Click..."', 10.5, anchor='middle')
+    s.text(150, 30, '"won" "click"', 10, PIX)
+    s.text(240, 30, '"you have won"', 10, PIX)
+    s.text(330, 30, 'reads like a scam', 10, PIX)
+    s.text(410, 110, 'Spam', 13, TRUE, weight='bold')
+    s.path('M 125 262 L 125 268 L 355 268 L 355 262', INK, 1.2)
+    s.text(240, 284, 'the stack of layers is the "deep"', 11.5, weight='bold')
+    s.save('ai-deep-layers.svg', OUT)
+
+
 def ai_nesting():
     s = Svg(460, 300, 'Nested boxes: Artificial Intelligence contains Machine Learning, which contains Deep Learning')
     boxes = [(15, 15, 430, 270, '#f3f4f6', 'Artificial Intelligence', 'a machine doing things intelligently, however it gets there'),
@@ -1266,6 +1347,8 @@ if __name__ == '__main__':
     pca_directions()
     entropy_vs_gini()
     ai_same_job()
+    ai_rules_vs_learning()
+    ai_deep_layers()
     ai_nesting()
     graph_svg('gan-loop.svg', 'A GAN: random noise goes into the Generator, which makes a fake image; the Discriminator '
               'sees fake and real images and decides real or fake',

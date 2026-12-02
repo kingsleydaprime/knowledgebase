@@ -4,7 +4,7 @@ id: f46eb353-9800-4c4b-9e31-6b3968a7e38b
 
 # What Is a Model
 
-A model is a rule for answering a question, whose numbers were learned from examples instead of written by a person.
+At the end of the last lesson we said that what machine learning ends up with is called a model. But what is a model?
 
 ## Before you start
 <!-- bite: 0c18e2b1-e0dc-484e-829f-61a2b8c28c59 -->
@@ -62,9 +62,7 @@ where $\text{rained}$ is 1 on a rainy day and 0 on a dry day. The 71 is the aver
 ## Where the model's knowledge lives
 <!-- bite: 593b3b8b-70f5-4a1f-8d60-339291de3562 -->
 
-Now look at what those two numbers are doing.
-
-Those two numbers, 71 and $-15$, are the model's **parameters**. Everything the model knows about Mama Put's sales is in them. Throw away the six days, keep the two numbers, and you can still predict.
+Look at what those two numbers, 71 and $-15$, are doing. They are the model's **parameters**. Everything the model knows about Mama Put's sales is in them. Throw away the six days, keep the two numbers, and you can still predict.
 
 A big model is the same idea with far more numbers. A model with "7 billion parameters" has 7 billion of these, and no single one means much by itself. The knowledge is spread across all of them together.
 
@@ -82,7 +80,7 @@ Look at what happened. Nothing was learned. The numbers stayed 71 and $-15$. We 
 ## Training and inference are two different jobs
 <!-- bite: 5c821790-a19b-485b-91d1-ab13df58e2cb -->
 
-So a model has two lives, and they're very different.
+Two words you'll hear all the time with models are **training** and **inference**. But what are they? They are the two lives of a model, and they're very different.
 
 1. **Training** is where the numbers come from. The computer looks at many examples with their answers, and adjusts the numbers until the rule's answers match the examples as closely as it can. It can be slow and expensive: seconds for Mama Put's six days, weeks of many computers for a chatbot. It happens once, or now and then when the model is updated.
 2. **Inference** is using the finished rule on a new input. It's quick, and the numbers don't move.
@@ -101,14 +99,14 @@ When you chat with a chatbot, that's inference. It isn't learning from your mess
 
 Mama Put's rule has one shape: a starting number, plus a number times each input. That's called a **linear** rule, because on a chart it's a straight line.
 
-Other models have other shapes. A **decision tree** is a set of yes/no questions: "Did it rain? Is it a weekend?", with an answer at the end of each path. A **neural network** passes the input through layers, each one multiplying and adding, then bending the result a little. The shape is chosen before training. Training only fills in the numbers.
+Other models have other shapes. A **decision tree** is a set of yes/no questions: "Did it rain? Is it a weekend?", with an answer at the end of each path. And remember the **neural network** from the last lesson? That's a shape too: layers stacked one on another, each multiplying and adding, then bending the result a little.
 
-So now we have two parts to a model: its shape, and its numbers. The next lesson asks where both come from, and that's where the word *algorithm* comes in.
+The shape is chosen before training. Training only fills in the numbers. So a model has two parts, its shape and its numbers. Mama Put's shape has two numbers. A neural network can have billions. So are more numbers better?
 
 ## More numbers isn't always better
 <!-- bite: 0f009e20-8b25-4b4c-a7d7-90be7dc0ebf5 -->
 
-A model with more numbers can capture more complicated patterns. But it also:
+Not always. More numbers let a model catch more complicated patterns, but they come with a price. A model with more numbers:
 
 1. **Needs more examples.** Six days can set two numbers well. They can't set a hundred.
 2. **Costs more** to train and to use.
