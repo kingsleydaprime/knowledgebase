@@ -4,7 +4,7 @@ id: f7ae935d-0c4a-427d-b172-c3a2345d0e87
 
 # Types of Learning 3: Semi-Supervised and Self-Supervised Learning
 
-Semi-supervised learning stretches a few answers a long way, and self-supervised learning finds the answers inside the data itself.
+Between "all the answers" and "no answers" there is a middle ground. Two words you'll hear for it are semi-supervised and self-supervised. But what are they?
 
 ## Before you start
 <!-- bite: c85e45f1-17b3-477b-ae24-3f80cb34e069 -->
@@ -17,15 +17,14 @@ After this lesson you will be able to:
 - explain self-supervised learning and turn a sentence into training examples by hand;
 - say how these two differ from each other and from supervised and unsupervised learning.
 
-## What these two types are
+## What semi-supervised learning is
 <!-- bite: 914a3fd1-7fc1-468b-98a9-8075a416ad36 -->
 
-Remember the question from part 1: **what does your data come with?** Supervised learning has every answer. Unsupervised learning has none. Real life is usually in between, and that's where these two types live:
+Remember the question from [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|Types of Learning 1]]: **what does your data come with?** Supervised learning has every answer. Unsupervised learning has none. Real life is usually somewhere in between.
 
-1. **Semi-supervised learning** is for when **a few** examples have answers and **many** don't. It uses the few to label the many.
-2. **Self-supervised learning** is for when **no** examples have answers, but you can **make** answers from the data itself, by hiding part of each example and asking the model to fill it in.
+Neither type in this lesson is in my class notes, but you'll hear both all the time. One of them is how chatbots like ChatGPT and Claude learned language. Let's start with the first: semi-supervised learning. But what is that?
 
-Neither is in my class notes, but you'll hear both all the time, because self-supervised learning is how chatbots like ChatGPT and Claude learned language. Semi-supervised first.
+Semi-supervised learning is for when **a few** examples have answers and **many** don't. It uses the few to work out answers for the many.
 
 ## Think of it like this: semi-supervised
 <!-- bite: 5154f64d-5d96-4f09-a855-a8b2cdcd8bc0 -->
@@ -43,7 +42,7 @@ Mama Put's ordering app lets customers write reviews. After a month there are **
 
 She has time to label **20**. That's far too few for ordinary supervised learning to learn well. But the other 1,980 aren't useless: they show what real reviews look like, even without labels.
 
-Semi-supervised learning uses both: **the 20 labelled reviews to start, and the 1,980 unlabelled ones to learn more**. The simplest way to do it is called **self-training**.
+Semi-supervised learning uses both: **the 20 labelled reviews to start, and the 1,980 unlabelled ones to learn more**. The simplest way to do it is called **self-training**. But how does it work?
 
 ## How self-training works
 <!-- bite: 4d24661b-d99e-4135-b456-cef438348861 -->
@@ -58,7 +57,7 @@ It stops when nothing new is sure enough, or after a set number of rounds. The t
 
 The next two bites run it by hand on a tiny example.
 
-## Self-training by hand: round 1
+## Self-training by hand: the reviews
 <!-- bite: 9978ee38-1fb8-4a9f-abe4-47cdcbc6b0d3 -->
 
 To keep the numbers small, each review is described by **one feature: how many happy words it has** ("sweet", "fast", "delicious"…).
@@ -94,12 +93,12 @@ Before the next bite: once those five pseudo-labels are added, where do you thin
 
 ![Two number lines from 0 to 5 happy words. Round 1: four squares labelled by a person (red complaints at 0 and 1, green praise at 4 and 5), seven grey unlabelled circles, and a dashed line at 2.5. Round 2: the sure guesses at 0, 1, 4, 5 and 5 are now filled red or green as pseudo-labels, 2 and 3 are still grey, and the dashed line has moved to 2.55.](../images/ml-self-training.svg)
 
-Look at round 2 in the picture: the filled circles are the model's own guesses, now treated as if they were labels. The line moved only a little, which is good: the sure guesses agreed with what the person labelled.
+Look at round 2 in the picture: the filled circles are the model's own guesses, now treated as if they were labels. The line moved only a little, which is good: the sure guesses agreed with what the person labelled. But what if they hadn't?
 
 ## The danger: wrong guesses spread
 <!-- bite: 6aa34519-7ca0-40be-bbec-a43f5d4aafce -->
 
-Self-training trusts its own guesses. If an early pseudo-label is wrong, the next model learns from that mistake, makes more like it, and the error spreads. This is called **confirmation bias**: the model keeps confirming what it already believed.
+Then things go wrong. Self-training trusts its own guesses. If an early pseudo-label is wrong, the next model learns from that mistake, makes more like it, and the error spreads. This is called **confirmation bias**: the model keeps confirming what it already believed.
 
 ## Three habits that keep self-training safe
 <!-- bite: d4219096-0a4b-47a9-ba28-c577eb371af4 -->
@@ -117,7 +116,7 @@ That's semi-supervised: a few answers go far. Now, what if there are **no** answ
 ## What self-supervised learning is
 <!-- bite: 8f4fa880-ffdf-4657-9f04-1233c821551f -->
 
-Self-supervised learning is learning where the labels come from the data itself. The model hides part of each example from itself, then tries to predict the hidden part. The hidden part is the answer, and it was there all along, so nobody has to write any labels.
+That's the second word: **self-supervised learning**. But what is that? It's learning where the answers come from the data itself. The model hides part of each example from itself, then tries to predict the hidden part. The hidden part is the answer, and it was there all along, so nobody has to write any labels.
 
 That one idea is how large language models (the LLMs behind chatbots) are trained first: "predict the next word" is a label the text provides for free. It is what let models learn from billions of pages of internet text that nobody labelled. [[ai-engineering/02-how-llms-work/index|How LLMs work]] follows that story further.
 
