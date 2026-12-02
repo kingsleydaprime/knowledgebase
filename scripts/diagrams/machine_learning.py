@@ -731,6 +731,62 @@ def ai_deep_layers():
     s.save('ai-deep-layers.svg', OUT)
 
 
+def ml_child_learns():
+    """Types of learning 1: three ways a child learns = supervised, unsupervised, reinforcement."""
+    s = Svg(480, 270, 'Three ways a child learns. Supervised: an adult names each animal, dog, cat, so every example '
+                      'comes with its answer, and the child names a new one. Unsupervised: toys are poured out with no '
+                      'names and the child sorts them into piles. Reinforcement: the child rides a bicycle, falls, '
+                      'tries again, and the falls are the only teacher')
+    heads = [('Supervised', 'every example has its answer'), ('Unsupervised', 'no answers: find the groups'),
+             ('Reinforcement', 'only a result after each try')]
+    for i, (h, sub) in enumerate(heads):
+        x = 10 + i * 157
+        s.rect(x, 12, 147, 222, '#f3f4f6', INK, 1.3)
+        s.text(x + 73.5, 34, h, 13.5, weight='bold')
+        s.text(x + 73.5, 224, sub, 10, ACCENT, weight='bold')
+    # 1. labelled animal cards -> new one named
+    for j, (lab, y) in enumerate([('dog', 52), ('cat', 100)]):
+        s.rect(22, y, 60, 38, '#ffffff', INK, 1)
+        s.circle(52, y + 19, 11, '#fde68a', INK)
+        s.rect(88, y + 10, 40, 18, '#dbeafe', INK, 1)
+        s.text(108, y + 23, lab, 11, weight='bold')
+    s.rect(22, 150, 60, 38, '#ffffff', INK, 1)
+    s.circle(52, 169, 11, '#fde68a', INK)
+    s.text(52, 173, '?', 12, weight='bold')
+    _arrow(s, 86, 169, 100, 169)
+    s.text(118, 174, '"cat!"', 12, TRUE, weight='bold')
+    s.text(83.5, 206, 'new animal, named alone', 9.5)
+    # 2. mixed toys -> two piles
+    ox = 167
+    mixed = [(25, 62, 'c'), (55, 52, 's'), (85, 66, 'c'), (115, 54, 's'), (40, 88, 's'), (100, 90, 'c')]
+    for dx, dy, k in mixed:
+        if k == 'c':
+            s.circle(ox + dx, dy, 8, '#fecaca', INK)
+        else:
+            s.rect(ox + dx - 8, dy - 8, 16, 16, '#bfdbfe', INK, 1)
+    _arrow(s, ox + 73.5, 104, ox + 73.5, 122)
+    for dx, dy in [(25, 140), (45, 140), (35, 158)]:
+        s.circle(ox + dx, dy, 8, '#fecaca', INK)
+    for dx, dy in [(105, 140), (125, 140), (115, 158)]:
+        s.rect(ox + dx - 8, dy - 8, 16, 16, '#bfdbfe', INK, 1)
+    s.path(f'M {ox + 12} 172 Q {ox + 35} 182 {ox + 58} 172', INK, 1.2)
+    s.path(f'M {ox + 92} 172 Q {ox + 115} 182 {ox + 138} 172', INK, 1.2)
+    s.text(ox + 73.5, 200, 'piles nobody named', 9.5)
+    # 3. bicycle, fall, try again
+    bx = 324
+    s.circle(bx + 45, 92, 16, 'none', INK)
+    s.circle(bx + 102, 92, 16, 'none', INK)
+    s.path(f'M {bx + 45} 92 L {bx + 68} 92 L {bx + 92} 68 L {bx + 102} 92 M {bx + 68} 92 L {bx + 60} 68 '
+           f'L {bx + 92} 68 M {bx + 56} 66 L {bx + 66} 66 M {bx + 92} 68 L {bx + 90} 60', INK, 1.6)
+    steps = [('wobble', INK), ('fall: ouch', TRUE), ('try again', INK), ('ride!', ACCENT)]
+    for k, (t, c) in enumerate(steps):
+        s.text(bx + 73.5, 130 + k * 17, t, 10.5, c, weight='bold' if k in (1, 3) else 'normal')
+    s.path(f'M {bx + 120} 158 C {bx + 138} 150 {bx + 138} 128 {bx + 112} 128', INK, 1.1)
+    s.text(bx + 73.5, 206, 'the falls are the teacher', 9.5)
+    s.text(240, 258, 'Same child. What changes is what comes with each example.', 11.5)
+    s.save('ml-child-learns.svg', OUT)
+
+
 def ai_nesting():
     s = Svg(460, 300, 'Nested boxes: Artificial Intelligence contains Machine Learning, which contains Deep Learning')
     boxes = [(15, 15, 430, 270, '#f3f4f6', 'Artificial Intelligence', 'a machine doing things intelligently, however it gets there'),
@@ -1347,6 +1403,7 @@ if __name__ == '__main__':
     pca_directions()
     entropy_vs_gini()
     ai_same_job()
+    ml_child_learns()
     ai_rules_vs_learning()
     ai_deep_layers()
     ai_nesting()

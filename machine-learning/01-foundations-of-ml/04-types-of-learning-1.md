@@ -37,13 +37,18 @@ My class notes stop at these three. You'll also hear of **semi-supervised** and 
 
 Think of three ways a child learns.
 
-1. You point at animals and say "that's a dog", "that's a cat", again and again, until the child names a new animal on their own. Every example came with its answer.
-2. You pour a box of toys on the floor and say nothing. The child sorts them into piles anyway: cars here, dolls there. Nobody gave any answers; the child found the groups.
-3. The child learns to ride a bicycle. Nobody explains balance. They wobble, fall, try again, and the falls teach them.
+1. You point at animals: "that's a dog", "that's a cat", until the child names a new one alone. Every example came with its answer.
+2. You pour toys on the floor and say nothing. The child sorts them into piles anyway. Nobody gave any answers.
+3. The child learns to ride a bicycle. Nobody explains balance. They fall, try again, and the falls teach them.
 
-Those are the three types in my notes: **supervised**, **unsupervised** and **reinforcement**. The only difference between them is what the learner gets along with the examples.
+![Three panels. Supervised: animal cards each tagged dog or cat, then a new animal the child names "cat!" alone; every example has its answer. Unsupervised: circles and squares poured out mixed, then sorted into a pile of circles and a pile of squares that nobody named; no answers, find the groups. Reinforcement: a bicycle, then wobble, fall (ouch), try again, ride; the falls are the teacher, only a result after each try. Caption: same child, what changes is what comes with each example.](../images/ml-child-learns.svg)
 
-**Where the picture stops working.** A child understands what a cat *is*. A model doesn't. It only finds patterns in numbers, so if every cat photo you showed it was taken indoors, it may decide "indoors = cat". And the toy-sorting child knows what a car is; a model sorting data may group things by something you never meant, like colour.
+Those are the three types in my notes: **supervised**, **unsupervised** and **reinforcement**.
+
+## Where the picture stops working
+<!-- bite: 964e661b-3fef-484a-9b4a-22808651d221 -->
+
+A child understands what a cat *is*. A model doesn't. It only finds patterns in numbers, so if every cat photo you showed it was taken indoors, it may decide "indoors = cat". And the toy-sorting child knows what the toys are; a model sorting data may group things by something you never meant, like colour.
 
 ## How you tell the types apart
 <!-- bite: 5a537f6f-e082-436e-a30b-3a5c1ac073c3 -->

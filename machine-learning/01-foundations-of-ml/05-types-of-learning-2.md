@@ -4,7 +4,7 @@ id: 665df803-e609-43f2-a58f-c6f5f421b2e7
 
 # Types of Learning 2: Unsupervised Learning
 
-Unsupervised learning finds structure in data that comes with no answers.
+Supervised learning needs someone to write the answers down. But what if nobody did? That's unsupervised learning.
 
 ## Before you start
 <!-- bite: 726e717d-2b94-4d11-8748-bd9bb0acce59 -->
@@ -35,7 +35,7 @@ In other words: here is data, figure out what is going on!
 ## Think of it like this
 <!-- bite: f6689906-7757-4a3c-a72f-4cd9ffd544a3 -->
 
-Pour a big bag of mixed sweets on the table and ask a child to sort them. You don't tell them how. They might put the red ones together and the green ones together, or the chewy ones in one pile and the hard ones in another. Nobody told them the "right" piles: they found the groups themselves by looking at what's alike.
+Remember the child sorting toys in the last lesson? Let's look closer. Pour a big bag of mixed sweets on the table and ask a child to sort them. You don't tell them how. They might put the red ones together and the green ones together, or the chewy ones in one pile and the hard ones in another. Nobody told them the "right" piles: they found the groups themselves by looking at what's alike.
 
 That's unsupervised learning. The computer gets the data with no answers, and finds the groups or patterns hiding in it.
 
@@ -53,7 +53,7 @@ So unsupervised learning doesn't predict an answer. It describes the data. It ha
 ## Job 1: finding groups (clustering)
 <!-- bite: 3ec1dbd1-9d9b-43b3-9383-cb9caee99215 -->
 
-**Clustering** means putting samples into groups so that samples in the same group are alike, and samples in different groups are not. The groups are called **clusters**.
+The first job is finding groups, where samples in one group are alike and samples in different groups are not. That's called **clustering**, and the groups are **clusters**.
 
 Here are eight of Mama Put's regular customers. For each one we have two features: how many times a week they order, and how many plates they take each time.
 
@@ -89,21 +89,28 @@ The orange cross in each group is its **centre**: the average of its points. For
 
 The k-means algorithm in [[machine-learning/06-classical-ml/17-clustering-1|Clustering 1]] finds these centres by itself, by guessing centres and moving them to the average of their points again and again. Now Mama Put can do something useful with it: a "family pack" deal for one group, a quick lunch queue for the other.
 
+That's the first job. The second one solves a different problem: too many columns.
+
 ## Job 2: squeezing many columns into a few (dimensionality reduction)
 <!-- bite: 13cacde5-7ff7-432b-969a-6d49219c2a30 -->
 
-Sometimes a dataset has far too many features to look at. The breast cancer dataset you'll meet in lesson 09 has **30** measurements for each tumour. You can't draw a 30-dimensional chart.
+Sometimes a dataset has far too many features to look at. The breast cancer dataset you'll meet in lesson 09 has **30** measurements for each tumour. You can't draw a chart with 30 directions.
 
-**Dimensionality reduction** means replacing many features with a few new ones that keep most of the information. Many of the 30 measurements move together (a bigger tumour has a bigger radius, a bigger area *and* a bigger perimeter), so they're repeating each other. Squeeze those into one new feature, "size", and do the same for the others, and 30 columns can become 2 that you can plot on paper.
+But many of those 30 measurements move together: a bigger tumour has a bigger radius, a bigger area *and* a bigger perimeter, so they're repeating each other. Squeeze those into one new feature, "size", do the same for the others, and 30 columns can become 2 that you can plot on paper.
 
-A **dimension** here just means one feature, one column. Reducing dimensions means fewer columns.
+Each feature, each column, is called a **dimension**. So replacing many features with a few new ones that keep most of the information is called **dimensionality reduction**: fewer dimensions, fewer columns.
+
+## Squeezing Mama Put's weather columns
+<!-- bite: 60868088-b82e-4285-ab7d-659e5a85d6ee -->
 
 For Mama Put: if she tracked 15 things about each day (rain, temperature, humidity, wind, cloud…), many of them are really "is the weather bad?" said in different ways. Squeezing them down gives the model fewer, cleaner inputs. The main method is PCA (principal component analysis), taught in [[machine-learning/06-classical-ml/19-dimensionality-reduction-pca|Dimensionality Reduction with PCA]].
+
+The third job isn't about the whole dataset at all. It looks for the one sample that doesn't fit.
 
 ## Job 3: spotting the unusual (anomaly detection)
 <!-- bite: f49057a9-92ee-484d-a3c6-c6b44ae7c762 -->
 
-**Anomaly detection** means finding the samples that don't look like the rest. An **anomaly** (also called an **outlier**) is a sample that is far from all the others.
+Sometimes one sample is far from all the others. That sample is called an **anomaly**, or an **outlier**, and finding such samples is called **anomaly detection**.
 
 Here are ten of Mama Put's orders, by number of plates.
 
@@ -119,7 +126,7 @@ This is the same idea as the third example in my notes, "detecting the abnormal 
 ## The catch: how do you know it worked?
 <!-- bite: d5025d84-153f-4308-900f-020f7eaad043 -->
 
-In supervised learning you check the model against the real answers: "off by 6 plates". In unsupervised learning **there are no answers to check against**. That's what makes it harder.
+All three jobs share one catch. In supervised learning you check the model against the real answers: "off by 6 plates". In unsupervised learning **there are no answers to check against**. That's what makes it harder.
 
 If clustering says Mama Put has three customer groups instead of two, who is right? Nobody can say from the data alone. You judge it by:
 
