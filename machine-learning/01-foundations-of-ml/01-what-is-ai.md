@@ -22,23 +22,40 @@ A programmer could write every rule by hand. A chess program built from thousand
 
 One more thing makes the word slippery: the bar keeps moving. A calculator adds faster than any person, but nobody calls it AI, because adding feels like following steps, not thinking. Chess programs were proudly called AI in the 1990s. Now chess on your phone feels ordinary. Once a machine does a job routinely, people tend to stop calling it AI.
 
-So AI is the thing we are trying to get a machine to do. Machine learning is one way of getting there, and the next bite shows where it sits.
+So AI is the thing we are trying to get a machine to do. But how do you get it there? One way, the one this whole subject is about, is machine learning.
 
-## The nesting
+## What machine learning is
+<!-- bite: 7b4da442-d55c-4e4c-8796-2b09d18e7771 -->
+
+Machine learning, or ML, is one way of doing AI. Instead of a person writing the rules, the machine works them out from examples.
+
+Go back to spam. One way to build a spam filter is to write the rules yourself: "if the subject says *you have won*, block it". A person wrote that rule. That filter is AI, but there is no learning in it.
+
+With machine learning, you show the machine thousands of emails already marked spam or not spam, and it works out for itself what spam looks like. Nobody types the rules in.
+
+So all machine learning is AI, but not all AI is machine learning. The hand-written spam filter and the chess program are AI with no learning in them.
+
+## What deep learning is
+<!-- bite: 40ab36b3-9052-490f-a16a-a5679224116f -->
+
+Another word always thrown around is deep learning. But what is that?
+
+Deep learning, or DL, is one way of doing machine learning. It still learns from examples, but it learns with a **neural network**: layers of small calculations stacked one on top of another. That stack of layers is the "deep".
+
+Each layer builds on the one before it. For an email, the early layers might pick up single words, later ones phrases like "you have won", and the last one the overall feel: this reads like a scam.
+
+LLMs like ChatGPT, face unlock on your phone and most of the "AI" in today's news are deep learning.
+
+## How the three sit together
 <!-- bite: 07b8f085-f632-4018-8569-6f623f42b15d -->
+
+So now we have three words, and they sit inside each other.
 
 ![Three nested boxes: Artificial Intelligence, a machine doing things intelligently however it gets there, contains Machine Learning, learning patterns from data, which contains Deep Learning, learning with layered neural networks.](../images/ai-ml-dl-nesting.svg)
 
-Each box is one way of doing the box around it. The next bite walks one job through all three.
+AI is the aim. Machine learning is one way of doing AI. Deep learning is one way of doing machine learning. That is why people mix the words up: a chatbot is deep learning, machine learning and AI all at once.
 
-## Spam through the three boxes
-<!-- bite: 7b4da442-d55c-4e4c-8796-2b09d18e7771 -->
-
-Take one job, spotting spam email.
-
-- **AI** is the outer box: a machine acting intelligently, however it gets there. A spam filter built from hand-written rules ("if the subject says *you have won*, block it") is already AI.
-- **Machine learning (ML)** is one way of doing AI. Instead of a person writing the rules, the machine works them out from examples. Show it thousands of emails already marked spam or not spam, and it learns what spam looks like. Classic ML, like linear regression and decision trees, lives here.
-- **Deep learning (DL)** is one way of doing machine learning. It uses neural networks with many layers (that is the "deep"), each layer picking out more abstract patterns than the one before. LLMs, image recognition and most of the "AI" in today's news are deep learning.
+But if all three count as AI, does it matter which one you use? It matters a lot.
 
 ## Why the box matters
 <!-- bite: 115023a0-6d3e-43fd-bb97-31f3e76e9e39 -->
