@@ -4,7 +4,7 @@ id: 8309faa9-c4f8-4e09-b679-0ba82113e6b7
 
 # Setting Up Your Workspace
 
-Your workspace is the set of programs and folders on your computer where you'll build every model in this subject.
+You know the five types of learning now. But before a computer can learn anything, it needs a place to work. So what does that place look like?
 
 ## Before you start
 <!-- bite: 43353e4f-867c-4ad4-891b-9d017df5709e -->
@@ -51,6 +51,7 @@ You'll meet all of these in this lesson. Read them once now and come back when o
 4. **PyPI**: The letters stand for Python Package Index. It is the free online store pip downloads packages from.
 5. **Dependency**: This is a package your project needs in order to run. Mama Put's project depends on pandas, for example.
 6. **Virtual environment**: This is also called a **venv**. It is a folder (we'll call ours `.venv`) holding a private copy of Python and the packages for one project.
+
 ## Terms used in setting up a workspace: scripts, notebooks and GPUs
 <!-- bite: 17520cc9-9bbe-424a-bfeb-4030b0da48c2 -->
 
@@ -126,7 +127,7 @@ cd mama-put-ml
 ## Step 4: make the virtual environment
 <!-- bite: 9f3aa0cd-59d1-429a-9b12-dc98a61b9b91 -->
 
-Still inside `mama-put-ml`, make the project's own environment:
+Remember Mama Put's own set of pots, the ones nobody else uses? This step makes them. Still inside `mama-put-ml`, make the project's own environment:
 
 ```bash
 python -m venv .venv
@@ -155,10 +156,10 @@ source .venv/bin/activate        # Windows: .venv\Scripts\Activate.ps1
 
 To switch it off, type `deactivate`. Remember this one: **no `(.venv)` in the prompt means you're not in the project's environment**, and anything you install goes to the wrong place.
 
-## Step 5: install the libraries
+## Step 5: list the libraries
 <!-- bite: 392da5a6-46bc-49f5-8884-29ec60b31178 -->
 
-Make a file called `requirements.txt` in the `mama-put-ml` folder, listing what the project needs. You can make it with any text editor (step 7 sets one up), or by running this:
+Make a file called `requirements.txt` in the `mama-put-ml` folder, listing what the project needs. You can make it with any text editor (step 9 sets one up), or by running this:
 
 ```bash
 python -c "open('requirements.txt','w').write('numpy\npandas\nmatplotlib\nscikit-learn\njupyterlab\nipykernel\n')"
@@ -175,12 +176,10 @@ jupyterlab
 ipykernel
 ```
 
-## Step 5: run the install
+## Step 6: install them
 <!-- bite: d5447fb8-3ecd-4e97-b3a2-6c61570d6c8d -->
 
-The list is ready, so now pip can fetch everything on it.
-
-Then, with `(.venv)` showing, install them all:
+The list is ready, so now pip can fetch everything on it. With `(.venv)` showing, run:
 
 ```bash
 pip install -r requirements.txt
@@ -204,7 +203,7 @@ Each of the six packages has one job. Lesson 09 shows each one working, so this 
 
 PyTorch, for deep learning, is big (about 1 GB), so we leave it until section 08, when you need it.
 
-## Step 6: check everything works
+## Step 7: write a check script
 <!-- bite: 9848c8d3-ea76-46dc-b894-b50191359d70 -->
 
 Make a file called `check_setup.py` in `mama-put-ml` with this inside:
@@ -226,12 +225,10 @@ print("scikit-learn", sklearn.__version__)
 print("All good. The workspace is ready.")
 ```
 
-## Step 6: run the check
+## Step 8: run the check
 <!-- bite: e85d62c0-05e7-4686-8a3f-e2e253f06bc5 -->
 
-Now run the file you just made.
-
-Run it from the terminal, with `(.venv)` on:
+Now run the file you just made, from the terminal, with `(.venv)` on:
 
 ```bash
 python check_setup.py
@@ -239,9 +236,9 @@ python check_setup.py
 
 You should see five lines of version numbers (yours may be newer) and then `All good. The workspace is ready.`
 
-**If you see `ModuleNotFoundError: No module named 'sklearn'`**, the script ran with the wrong Python. Check the prompt shows `(.venv)`, and run step 5 again.
+**If you see `ModuleNotFoundError: No module named 'sklearn'`**, the script ran with the wrong Python. Check the prompt shows `(.venv)`, and run step 6 again.
 
-## Step 7: an editor and your first notebook
+## Step 9: an editor and your first notebook
 <!-- bite: 8219bdb8-6149-4b40-964c-79c0504e3f92 -->
 
 You can write code in any text editor, but **VS Code** is free and makes notebooks easy.
@@ -276,7 +273,7 @@ That same memory is the trap. If you run cell 3, then change cell 1, then run ce
 
 In the notebook menu, **Restart Kernel and Run All** runs every cell fresh from the top. Do it before trusting any result.
 
-## Step 8: keep the folder tidy
+## Step 10: keep the folder tidy
 <!-- bite: 1d82bdb8-e7bf-4578-8a8f-a6a16b0257d2 -->
 
 Some things shouldn't be shared or saved in version control (lesson 09 makes data you can regenerate any time, and `.venv` is big and different on every computer). Make a file called `.gitignore` in `mama-put-ml` with these lines:
@@ -403,7 +400,7 @@ Python is installed once; each project gets its own `.venv`, which you activate 
 ## Related
 <!-- bite: 09ac8c35-8369-40c0-8ebe-b38247cbb55e -->
 
-- [[machine-learning/02-python-and-data-tools/01-python-for-data|Python for Data]]: the Python you'll be typing
+- [[machine-learning/02-python-and-data-tools/01-python-for-data/index|Python for Data]]: the Python you'll be typing
 - [[devops/index|DevOps]]: environments and dependencies, from the operations side
 - [[machine-learning/13-mlops/index|MLOps]]: where this workspace grows into a reproducible pipeline
 

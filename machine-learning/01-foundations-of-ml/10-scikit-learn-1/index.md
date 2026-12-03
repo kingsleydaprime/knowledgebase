@@ -4,7 +4,7 @@ id: f9f1fbd2-7868-4f26-b596-a8545b6ad2a5
 
 # scikit-learn 1: Your First Model
 
-scikit-learn is the Python library for classic machine learning, and every model in it is used the same way: make it, fit it, predict with it.
+So far you've made Mama Put's model by hand. Now the computer does it, and the library you'll hear named for that everywhere is scikit-learn. But what is it?
 
 ## Before you start
 <!-- bite: 75ac4a15-8c8b-4d03-9ec8-10b60904622f -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## Where we stopped
 <!-- bite: 0d2c6f6a-1bfa-4e6f-a0c1-7204d737014e -->
 
-The project has two years of sales in `data/mama_put_sales.csv`, and `explore.py` showed the hidden rule's parts in a chart: weekends up, rain down, slow growth. By grouping, we found that rain costs about 16 plates. In this lesson a model finds **all** the parts of the rule at once, and predicts a day it has never seen.
+The project has two years of sales in `data/mama_put_sales.csv`, and `explore.py` showed the hidden rule's parts in a chart: payday up, weekends up, rain down, slow growth. By grouping, we found that rain costs about 16 plates. In this lesson a model finds **all** the parts of the rule at once, and predicts a day it has never seen.
 
 ## What scikit-learn is
 <!-- bite: e57171fe-18aa-4c4e-83c8-2e263eb81d64 -->
@@ -73,12 +73,12 @@ model.predict(new_X)           # 3. answer for new examples
 2. **Fit it.** `.fit(X, y)` is training. The model looks at the inputs `X` and the answers `y`, and works out its own numbers. After this line, the model has learned something.
 3. **Predict with it.** `.predict(new_X)` gives you answers for new rows, using what was learned. You give it inputs only, never answers.
 
-`fit` is where the learning happens. `predict` is using it. But what does "learning" actually mean for a computer? The next bite works it out by hand.
+Remember the two lives of a model from [[machine-learning/01-foundations-of-ml/02-what-is-a-model|What Is a Model]]? `fit` is training and `predict` is inference. But what does `fit` actually do inside? You've already seen it, so the next bite is a quick reminder.
 
-## What fit learns: a tiny example by hand
+## What fit learns: the six days again
 <!-- bite: e24ad3cd-afe8-46b8-8186-63777c5914ac -->
 
-Take just six days, with one feature (did it rain?) and the answer (plates sold):
+You've met these six days twice already, in [[machine-learning/01-foundations-of-ml/02-what-is-a-model|What Is a Model]] and [[machine-learning/01-foundations-of-ml/03-models-and-algorithms|Models and Algorithms]]. Here they are once more, because they show exactly what `fit` does. One feature (did it rain?) and the answer (plates sold):
 
 | day | rained | plates sold |
 |---|---|---|
@@ -110,7 +110,7 @@ Here are the six days, and the line made by the two learned numbers:
 
 The line passes through the middle of each group. For a rainy day, `predict` gives $71 + (-15) \times 1 = 56$ plates.
 
-"Best" has an exact meaning here: the line that makes the **squared** misses as small as possible, called **least squares**. You'll see why squares, and how it works with many features, in [[machine-learning/06-classical-ml/15-linear-models-and-regression|Linear Models and Regression]]. For now, the important thing is: **fit turns examples into a few numbers, and predict uses those numbers**.
+"Best" has an exact meaning here: the line that makes the **squared** misses as small as possible. That's the **least squares** algorithm from [[machine-learning/01-foundations-of-ml/03-models-and-algorithms|Models and Algorithms]], and `LinearRegression.fit` runs it for you. You'll see why squares, and how it works with many features, in [[machine-learning/06-classical-ml/15-linear-models-and-regression|Linear Models and Regression]]. For now, the important thing is: **fit turns examples into a few numbers, and predict uses those numbers**.
 
 ## Seeing fit and predict together
 <!-- bite: 1af18f29-43d1-4884-9396-0d533f4af0b9 -->

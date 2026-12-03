@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230" width="560" height="230" role="img">
+<title>One multiplication by 1500 turns the whole first week into naira at once; the plain Python loop does it as seven separate steps</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="30.0" width="66.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="63.0" y="49.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">61</text>
+<rect x="30.0" y="110.0" width="66.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="63.0" y="129.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">91,500</text>
+<rect x="102.0" y="30.0" width="66.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="135.0" y="49.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">51</text>
+<rect x="102.0" y="110.0" width="66.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="135.0" y="129.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">76,500</text>
+<rect x="174.0" y="30.0" width="66.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="207.0" y="49.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">63</text>
+<rect x="174.0" y="110.0" width="66.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="207.0" y="129.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">94,500</text>
+<rect x="246.0" y="30.0" width="66.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="279.0" y="49.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">52</text>
+<rect x="246.0" y="110.0" width="66.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="279.0" y="129.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">78,000</text>
+<rect x="318.0" y="30.0" width="66.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="351.0" y="49.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">53</text>
+<rect x="318.0" y="110.0" width="66.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="351.0" y="129.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">79,500</text>
+<rect x="390.0" y="30.0" width="66.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="423.0" y="49.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">93</text>
+<rect x="390.0" y="110.0" width="66.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="423.0" y="129.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">139,500</text>
+<rect x="462.0" y="30.0" width="66.0" height="30.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="495.0" y="49.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">86</text>
+<rect x="462.0" y="110.0" width="66.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="495.0" y="129.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">129,000</text>
+<rect x="24.0" y="24.0" width="510.0" height="42.0" fill="none" stroke="#3b82f6" stroke-width="1.5" fill-opacity="1"/>
+<line x1="280.0" y1="68.0" x2="280.0" y2="104.0" stroke="#3b82f6" stroke-width="3"/>
+<path d="M 280.0 104.0 L 276.5 95.7 L 283.5 95.7 Z" stroke="#3b82f6" stroke-width="1" fill="#3b82f6"/>
+<text x="300.0" y="92.0" font-size="13" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">plates * 1500   (all at once)</text>
+<text x="280.0" y="172.0" font-size="12" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">The loop from the last lesson, for comparison:</text>
+<line x1="63.0" y1="182.0" x2="63.0" y2="204.0" stroke="#9ca3af" stroke-width="1.2"/>
+<path d="M 63.0 204.0 L 59.5 195.7 L 66.5 195.7 Z" stroke="#9ca3af" stroke-width="1" fill="#9ca3af"/>
+<line x1="135.0" y1="182.0" x2="135.0" y2="204.0" stroke="#9ca3af" stroke-width="1.2"/>
+<path d="M 135.0 204.0 L 131.5 195.7 L 138.5 195.7 Z" stroke="#9ca3af" stroke-width="1" fill="#9ca3af"/>
+<line x1="207.0" y1="182.0" x2="207.0" y2="204.0" stroke="#9ca3af" stroke-width="1.2"/>
+<path d="M 207.0 204.0 L 203.5 195.7 L 210.5 195.7 Z" stroke="#9ca3af" stroke-width="1" fill="#9ca3af"/>
+<line x1="279.0" y1="182.0" x2="279.0" y2="204.0" stroke="#9ca3af" stroke-width="1.2"/>
+<path d="M 279.0 204.0 L 275.5 195.7 L 282.5 195.7 Z" stroke="#9ca3af" stroke-width="1" fill="#9ca3af"/>
+<line x1="351.0" y1="182.0" x2="351.0" y2="204.0" stroke="#9ca3af" stroke-width="1.2"/>
+<path d="M 351.0 204.0 L 347.5 195.7 L 354.5 195.7 Z" stroke="#9ca3af" stroke-width="1" fill="#9ca3af"/>
+<line x1="423.0" y1="182.0" x2="423.0" y2="204.0" stroke="#9ca3af" stroke-width="1.2"/>
+<path d="M 423.0 204.0 L 419.5 195.7 L 426.5 195.7 Z" stroke="#9ca3af" stroke-width="1" fill="#9ca3af"/>
+<line x1="495.0" y1="182.0" x2="495.0" y2="204.0" stroke="#9ca3af" stroke-width="1.2"/>
+<path d="M 495.0 204.0 L 491.5 195.7 L 498.5 195.7 Z" stroke="#9ca3af" stroke-width="1" fill="#9ca3af"/>
+<text x="280.0" y="224.0" font-size="11" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">seven small steps, one at a time</text>
+</svg>

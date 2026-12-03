@@ -1,0 +1,8 @@
+{
+  "lesson": "machine-learning/02-python-and-data-tools/08-visualisation-2/index.md",
+  "run": [
+    ["python3", "../../../../01-foundations-of-ml/09-the-ml-toolkit/labs/python/make_data.py"],
+    ["uv", "run", "-q", "--no-project", "--with", "pandas", "--with", "seaborn", "python", "eda.py"]
+  ],
+  "embedded": ["eda.py"]
+}

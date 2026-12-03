@@ -23,7 +23,7 @@ Not Python, not a BI tool — **SQL is where analysts spend most of their time**
 - **It's the shared language** — analysts, engineers, and BI tools all speak it, so a SQL analysis is reproducible and reviewable
 - **BI tools generate SQL underneath** — understanding it means you can debug and extend what the dashboard does → [[data-analysis/07-dashboards-and-bi|BI]]
 
-**Python and pandas are the analyst's second tool** — for stats, complex reshaping, and anything SQL is awkward at → [[machine-learning/02-python-and-data-tools/03-pandas|pandas]]. But start in SQL; leave it only when you must.
+**Python and pandas are the analyst's second tool** — for stats, complex reshaping, and anything SQL is awkward at → [[machine-learning/02-python-and-data-tools/04-pandas-1/index|pandas]]. But start in SQL; leave it only when you must.
 
 ## Window functions — the single most important skill
 <!-- bite: b1420a53-d34e-421c-a90b-4edc1d195630 -->
@@ -152,7 +152,7 @@ Reach for **Python/pandas** when SQL gets awkward: statistical tests, complex re
 - [[databases/sql-reference|SQL reference]] — the syntax lookup · [[databases/index|the databases course]] — how the engine runs it
 - [[data-analysis/05-product-and-business-analytics|product and business analytics]] — where these patterns get applied
 - [[data-engineering/07-transformation-and-dbt|dbt]] — CTEs as the transformation layer
-- [[machine-learning/02-python-and-data-tools/03-pandas|pandas]] — the second tool
+- [[machine-learning/02-python-and-data-tools/04-pandas-1/index|pandas]] — the second tool
 
 ## About this lesson
 <!-- bite: e96f3c71-5aae-49c2-a7de-c79126e1f46e -->

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 230" width="620" height="230" role="img">
+<title>Split, apply, combine: 731 days split by weekend into 523 weekdays and 208 weekend days; the mean of each group, 67.9 and 93.3; combined into one small table</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="90.0" y="26.0" font-size="14" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">split</text>
+<text x="300.0" y="26.0" font-size="14" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">apply: mean</text>
+<text x="510.0" y="26.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">combine</text>
+<rect x="20.0" y="90.0" width="120.0" height="50.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="80.0" y="119.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">731 days</text>
+<line x1="142.0" y1="115.0" x2="196.0" y2="69.0" stroke="#3b82f6" stroke-width="1.6"/>
+<path d="M 196.0 69.0 L 192.0 77.0 L 187.4 71.7 Z" stroke="#3b82f6" stroke-width="1" fill="#3b82f6"/>
+<rect x="200.0" y="44.0" width="150.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="275.0" y="73.3" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">weekend = 0: 523 days</text>
+<line x1="352.0" y1="69.0" x2="392.0" y2="69.0" stroke="#f59e0b" stroke-width="1.6"/>
+<path d="M 392.0 69.0 L 383.7 72.5 L 383.7 65.5 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<rect x="396.0" y="44.0" width="64.0" height="50.0" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1" fill-opacity="1"/>
+<text x="428.0" y="74.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">67.9</text>
+<line x1="462.0" y1="69.0" x2="498.0" y2="103.0" stroke="#059669" stroke-width="1.6"/>
+<path d="M 498.0 103.0 L 489.6 99.9 L 494.4 94.8 Z" stroke="#059669" stroke-width="1" fill="#059669"/>
+<line x1="142.0" y1="115.0" x2="196.0" y2="169.0" stroke="#3b82f6" stroke-width="1.6"/>
+<path d="M 196.0 169.0 L 187.7 165.6 L 192.6 160.7 Z" stroke="#3b82f6" stroke-width="1" fill="#3b82f6"/>
+<rect x="200.0" y="144.0" width="150.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="275.0" y="173.3" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">weekend = 1: 208 days</text>
+<line x1="352.0" y1="169.0" x2="392.0" y2="169.0" stroke="#f59e0b" stroke-width="1.6"/>
+<path d="M 392.0 169.0 L 383.7 172.5 L 383.7 165.5 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<rect x="396.0" y="144.0" width="64.0" height="50.0" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1" fill-opacity="1"/>
+<text x="428.0" y="174.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">93.3</text>
+<line x1="462.0" y1="169.0" x2="498.0" y2="127.0" stroke="#059669" stroke-width="1.6"/>
+<path d="M 498.0 127.0 L 495.3 135.6 L 489.9 131.0 Z" stroke="#059669" stroke-width="1" fill="#059669"/>
+<rect x="500.0" y="80.0" width="40.0" height="24.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="520.0" y="95.2" font-size="9" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">weekend</text>
+<rect x="540.0" y="80.0" width="60.0" height="24.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="570.0" y="95.2" font-size="9" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">plates</text>
+<rect x="500.0" y="104.0" width="40.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="520.0" y="120.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<rect x="540.0" y="104.0" width="60.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="570.0" y="120.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">67.9</text>
+<rect x="500.0" y="128.0" width="40.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="520.0" y="144.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="540.0" y="128.0" width="60.0" height="24.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="570.0" y="144.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">93.3</text>
+<text x="310.0" y="220.0" font-size="12" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">df.groupby("weekend")["plates_sold"].mean()</text>
+</svg>

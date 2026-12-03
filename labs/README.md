@@ -133,6 +133,14 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[backend/16-build-real-systems/03-a-notification-platform/index\|A Notification Platform]] | `python3 labs/run.py a-notification-platform/typescript` | nothing |
 | [[backend/16-build-real-systems/04-a-distributed-job-scheduler/index\|A Distributed Job Scheduler]] | `python3 labs/run.py a-distributed-job-scheduler/typescript` | a local PostgreSQL |
 | [[backend/16-build-real-systems/05-a-real-time-messaging-system/index\|A Real-Time Messaging System]] | `python3 labs/run.py a-real-time-messaging-system/typescript` | a local PostgreSQL |
+| [[machine-learning/02-python-and-data-tools/01-python-for-data/index\|Python for Data]] | `python3 labs/run.py python-for-data` | nothing beyond Python |
+| [[machine-learning/02-python-and-data-tools/02-numpy-1/index\|NumPy 1]] | `python3 labs/run.py numpy-1` | uv (installs NumPy); prints a timing, so its last line differs per machine |
+| [[machine-learning/02-python-and-data-tools/03-numpy-2/index\|NumPy 2]] | `python3 labs/run.py numpy-2` | uv (installs NumPy) |
+| [[machine-learning/02-python-and-data-tools/04-pandas-1/index\|pandas 1]] | `python3 labs/run.py pandas-1` | uv (installs pandas); pandas 3 prints `str` where the lesson shows `object` |
+| [[machine-learning/02-python-and-data-tools/05-pandas-2/index\|pandas 2]] | `python3 labs/run.py pandas-2` | uv (installs pandas) |
+| [[machine-learning/02-python-and-data-tools/06-pandas-3/index\|pandas 3]] | `python3 labs/run.py pandas-3` | uv (installs pandas); prints a timing |
+| [[machine-learning/02-python-and-data-tools/07-visualisation-1/index\|Visualisation 1]] | `python3 labs/run.py visualisation-1` | uv (installs pandas, matplotlib); check the two saved PNGs by eye |
+| [[machine-learning/02-python-and-data-tools/08-visualisation-2/index\|Visualisation 2]] | `python3 labs/run.py visualisation-2` | uv (installs pandas, seaborn); check plots/eda.png by eye |
 
 ## Live runs still to do
 

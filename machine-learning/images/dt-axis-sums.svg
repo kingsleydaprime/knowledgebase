@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img">
+<title>The first three weeks as a 3 by 7 grid; axis=0 runs down the columns, one value per column; axis=1 runs across the rows, one total per row: 459, 457 and 493</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="88.0" y="30.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Mon</text>
+<text x="144.0" y="30.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Tue</text>
+<text x="200.0" y="30.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Wed</text>
+<text x="256.0" y="30.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Thu</text>
+<text x="312.0" y="30.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Fri</text>
+<text x="368.0" y="30.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Sat</text>
+<text x="424.0" y="30.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Sun</text>
+<text x="50.0" y="62.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">week 0</text>
+<rect x="60.0" y="40.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="88.0" y="61.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">61</text>
+<rect x="116.0" y="40.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="144.0" y="61.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">51</text>
+<rect x="172.0" y="40.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="200.0" y="61.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">63</text>
+<rect x="228.0" y="40.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="256.0" y="61.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">52</text>
+<rect x="284.0" y="40.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="312.0" y="61.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">53</text>
+<rect x="340.0" y="40.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="368.0" y="61.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">93</text>
+<rect x="396.0" y="40.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="424.0" y="61.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">86</text>
+<rect x="498.0" y="40.0" width="60.0" height="34.0" fill="#d1fae5" stroke="#059669" stroke-width="1.1" fill-opacity="1"/>
+<text x="528.0" y="61.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">459</text>
+<text x="50.0" y="96.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">week 1</text>
+<rect x="60.0" y="74.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="88.0" y="95.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">63</text>
+<rect x="116.0" y="74.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="144.0" y="95.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">62</text>
+<rect x="172.0" y="74.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="200.0" y="95.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">54</text>
+<rect x="228.0" y="74.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="256.0" y="95.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">53</text>
+<rect x="284.0" y="74.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="312.0" y="95.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">65</text>
+<rect x="340.0" y="74.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="368.0" y="95.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">77</text>
+<rect x="396.0" y="74.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="424.0" y="95.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">83</text>
+<rect x="498.0" y="74.0" width="60.0" height="34.0" fill="#d1fae5" stroke="#059669" stroke-width="1.1" fill-opacity="1"/>
+<text x="528.0" y="95.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">457</text>
+<text x="50.0" y="130.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">week 2</text>
+<rect x="60.0" y="108.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="88.0" y="129.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">63</text>
+<rect x="116.0" y="108.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="144.0" y="129.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">63</text>
+<rect x="172.0" y="108.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="200.0" y="129.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">65</text>
+<rect x="228.0" y="108.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="256.0" y="129.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">74</text>
+<rect x="284.0" y="108.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="312.0" y="129.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">58</text>
+<rect x="340.0" y="108.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="368.0" y="129.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">90</text>
+<rect x="396.0" y="108.0" width="56.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1" fill-opacity="1"/>
+<text x="424.0" y="129.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">80</text>
+<rect x="498.0" y="108.0" width="60.0" height="34.0" fill="#d1fae5" stroke="#059669" stroke-width="1.1" fill-opacity="1"/>
+<text x="528.0" y="129.7" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">493</text>
+<line x1="458.0" y1="91.0" x2="494.0" y2="91.0" stroke="#059669" stroke-width="2.5"/>
+<path d="M 494.0 91.0 L 485.7 94.5 L 485.7 87.5 Z" stroke="#059669" stroke-width="1" fill="#059669"/>
+<text x="528.0" y="30.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">axis=1</text>
+<text x="528.0" y="160.0" font-size="11" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">one total per row</text>
+<line x1="368.0" y1="148.0" x2="368.0" y2="182.0" stroke="#3b82f6" stroke-width="2.5"/>
+<path d="M 368.0 182.0 L 364.5 173.7 L 371.5 173.7 Z" stroke="#3b82f6" stroke-width="1" fill="#3b82f6"/>
+<text x="256.0" y="202.0" font-size="12" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">axis=0: down the columns, one value per column</text>
+<text x="256.0" y="222.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(over all 104 weeks: the usual Monday to Sunday)</text>
+<text x="300.0" y="250.0" font-size="12" fill="#374151" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">The axis you name is the one that disappears.</text>
+</svg>

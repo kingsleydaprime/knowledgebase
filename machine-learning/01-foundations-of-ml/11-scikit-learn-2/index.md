@@ -4,7 +4,7 @@ id: 2493958d-7f73-40f1-a109-c84dedbb5651
 
 # scikit-learn 2: Swapping Models, Scaling and Pipelines
 
-Because every scikit-learn model is used the same way, you can test several on the same data by changing one line, and chain preparation steps and a model into one pipeline.
+Your first model works. But how good is it really, and is it the best model for the job? This lesson answers both.
 
 ## Before you start
 <!-- bite: 5a7730b4-b449-4a04-b904-228e9e7b34f8 -->
@@ -43,7 +43,7 @@ And before either of them cooks, someone has to wash the rice. Washing isn't coo
 ## A fair test: train on 2024, test on 2025
 <!-- bite: 8c4876f4-bfbf-46ba-a644-e5cc196cfa67 -->
 
-To test fairly, split the data into two parts:
+Remember from [[machine-learning/01-foundations-of-ml/02-what-is-a-model|What Is a Model]]: a model is judged on days it has never seen, not the days it learned from. So to test fairly, split the data into two parts:
 
 1. **Training set**: the days the model learns from. Here, all of **2024** (366 days).
 2. **Test set**: the days kept hidden, used only to score it. Here, all of **2025** (365 days).
@@ -166,7 +166,7 @@ The most common one is `StandardScaler`. To see why we need it, look at what goe
 ## Why scaling matters: a problem with distance
 <!-- bite: 7d485d08-37eb-429b-b13b-b87e901c5895 -->
 
-Lesson 05-01 teaches **k-nearest neighbours** (KNN): to predict a new day, find the past days most **like** it, and average what they sold. "Like" means close, measured as a distance between rows.
+Remember **k-nearest neighbours** (KNN) from [[machine-learning/01-foundations-of-ml/03-models-and-algorithms|Models and Algorithms]]: to predict a new day, find the past days most **like** it, and average what they sold. ([[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]] teaches it properly.) "Like" means close, measured as a distance between rows.
 
 Now add temperature as a feature. A new day: rained, 31°C. Two past days:
 
@@ -418,7 +418,7 @@ Try each one before you open the answer.
 
 Test a model on data it has never seen (for time data, train on the past and test on the future), score it with the mean absolute error, and always compare it with a baseline. Swapping models is one line because they all share `fit` and `predict`. Transformers have `fit` and `transform`; a scaler puts features on the same footing, and must be fitted on training data only. A pipeline joins them, so it can't be done in the wrong order.
 
-**Next:** [[machine-learning/02-python-and-data-tools/01-python-for-data|Python for Data]]. In section 01 every line of code was given to you. Section 02 opens up the tools you've been using (Python, NumPy, pandas and charts), so you can write your own.
+**Next:** [[machine-learning/02-python-and-data-tools/01-python-for-data/index|Python for Data]]. In section 01 every line of code was given to you. Section 02 opens up the tools you've been using (Python, NumPy, pandas and charts), so you can write your own.
 
 ## Related
 <!-- bite: 498b07a6-94b7-4c85-be4d-82cf94955820 -->

@@ -1,0 +1,8 @@
+{
+  "lesson": "machine-learning/02-python-and-data-tools/04-pandas-1/index.md",
+  "run": [
+    ["python3", "../../../../01-foundations-of-ml/09-the-ml-toolkit/labs/python/make_data.py"],
+    ["uv", "run", "-q", "--no-project", "--with", "pandas", "python", "pandas_look.py"]
+  ],
+  "embedded": ["pandas_look.py"]
+}

@@ -946,5 +946,7 @@
   "LOCKED": "in SQL, part of SKIP LOCKED: with FOR UPDATE, pass over rows another transaction has locked instead of waiting for them",
   "SKIP": "in SQL, part of SKIP LOCKED: with FOR UPDATE, pass over rows another transaction has locked instead of waiting for them",
   "BFF": "backend for frontend: a thin server for one kind of client, shaping data for it in front of shared services",
-  "HTMX": "a small JavaScript library that lets HTML elements make requests and swap in the HTML the server sends back"
+  "HTMX": "a small JavaScript library that lets HTML elements make requests and swap in the HTML the server sends back",
+  "BI": "business intelligence: tools such as Power BI and Tableau that turn a company's data into dashboards and reports",
+  "NaN": "not a number: the value pandas and NumPy use to mark a missing or undefined number"
 }

@@ -1,0 +1,7 @@
+{
+  "lesson": "machine-learning/02-python-and-data-tools/01-python-for-data/index.md",
+  "run": [
+    ["python3", "first_week.py"]
+  ],
+  "embedded": ["first_week.py"]
+}

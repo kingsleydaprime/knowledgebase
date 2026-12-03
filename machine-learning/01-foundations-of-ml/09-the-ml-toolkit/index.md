@@ -4,12 +4,12 @@ id: 6d77e3c4-ad04-4fb5-918d-b783a6fd81b9
 
 # The ML Toolkit
 
-The ML toolkit is the set of tools ML engineers use every day.
+In ML you'll hear the same few names everywhere: NumPy, pandas, scikit-learn, PyTorch. Together they're called the ML toolkit. But what is each one for?
 
 ## Before you start
 <!-- bite: 052ffd83-48d7-46b1-861a-f6c1e78863df -->
 
-You need the workspace from [[machine-learning/01-foundations-of-ml/08-setting-up-your-workspace/index|Setting Up Your Workspace]]: the `mama-put-ml` folder, its `.venv` activated, and `check_setup.py` printing "All good." You don't need to know Python yet: every line of code is given in full, and [[machine-learning/02-python-and-data-tools/01-python-for-data|section 02]] explains these tools properly once you've seen them work. If you've never programmed at all, [[programming-fundamentals/05-variables-and-types|Variables and Types]] and the two lessons after it are a short warm-up.
+You need the workspace from [[machine-learning/01-foundations-of-ml/08-setting-up-your-workspace/index|Setting Up Your Workspace]]: the `mama-put-ml` folder, its `.venv` activated, and `check_setup.py` printing "All good." You don't need to know Python yet: every line of code is given in full, and [[machine-learning/02-python-and-data-tools/01-python-for-data/index|section 02]] explains these tools properly once you've seen them work. If you've never programmed at all, [[programming-fundamentals/05-variables-and-types|Variables and Types]] and the two lessons after it are a short warm-up.
 
 After this lesson you will be able to:
 
@@ -27,7 +27,7 @@ Your `mama-put-ml` folder has a working `.venv`, six installed packages, a `chec
 
 The ML toolkit is the set of software tools machine learning engineers use every day: Python, a few core libraries such as NumPy, pandas, scikit-learn and PyTorch, and a tidy working setup. You do not need to know them all deeply at the start. Knowing what each one is for saves a lot of confusion later.
 
-Next: why Python, then the core libraries one by one, each used on Mama Put's data.
+But notice that every one of them is a Python library. Why Python? That comes right after the everyday picture.
 
 ## Think of it like this
 <!-- bite: 6c995143-2e01-485e-a115-e5f458c74a1a -->
@@ -192,7 +192,7 @@ Each of these is one cell. Predict the answer before you run it.
 df.shape
 ```
 
-`(731, 7)`: 731 rows (samples) and 7 columns. Remember part 1: rows are samples, columns are features.
+`(731, 7)`: 731 rows (samples) and 7 columns. Remember [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|Types of Learning 1]]: rows are samples, columns are features.
 
 ```python
 print(df["plates_sold"].mean().round(1))
@@ -232,7 +232,7 @@ print((plates * 1500).sum(), "naira")
 
 It prints `82380000 naira`: if every plate costs ₦1,500, that's what Mama Put took in over two years.
 
-Look at `plates * 1500`. `plates` holds 731 numbers, and one `*` multiplied **every one of them** by 1,500. No loop. That's called **vectorised** maths, and it's why NumPy is fast: the loop happens in C, underneath. In plain Python you'd write a `for` loop over 731 days. On big arrays the NumPy way is many times faster; you'll time the difference yourself in the NumPy lesson. [[machine-learning/02-python-and-data-tools/02-numpy|NumPy]] goes deeper.
+Look at `plates * 1500`. `plates` holds 731 numbers, and one `*` multiplied **every one of them** by 1,500. No loop. That's called **vectorised** maths, and it's why NumPy is fast: the loop happens in C, underneath. In plain Python you'd write a `for` loop over 731 days. On big arrays the NumPy way is many times faster; you'll time the difference yourself in the NumPy lesson. [[machine-learning/02-python-and-data-tools/02-numpy-1/index|NumPy]] goes deeper.
 
 ## Step 5: see it with Matplotlib
 <!-- bite: 9a762387-1409-4481-a597-5d8659572d6b -->
@@ -269,7 +269,7 @@ Look for four things, because each is part of the hidden rule:
 3. **Lower stretches in the middle of the year**: the rainy season, when the $-15$ hits most days.
 4. **A slow climb from left to right**: the business growing.
 
-This is exploratory data analysis (EDA), step 5 of "How Machine Learning Works" in part 1: look before you model.
+This is exploratory data analysis (EDA), step 5 of "How Machine Learning Works" in [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|Types of Learning 1]]: look before you model.
 
 ## Step 6: save it as a script
 <!-- bite: 5964138b-1481-4f51-84d2-e9ece4c2ae94 -->
@@ -344,7 +344,7 @@ So it's the same shape of problem as Mama Put's, just with different columns: sa
 ## PyTorch vs TensorFlow, the short version
 <!-- bite: 0f3b7c20-ea13-4ecc-8d09-3f5ecc90be6f -->
 
-Both do deep learning, and these days they can do mostly the same things. **PyTorch** is what most researchers use, and more and more companies too; its code reads like ordinary Python. **TensorFlow** is still strong for putting models inside phone apps (with a tool called TFLite). For learning, PyTorch is the practical pick, and this subject uses it from section 08. Easier wrappers on top of each (PyTorch Lightning, Keras) save typing once you understand the [[machine-learning/08-deep-learning/02-training-loop-in-pytorch|plain training loop]] underneath.
+One row of the core stack table is still a puzzle: why are there two deep learning libraries? Both do deep learning, and these days they can do mostly the same things. **PyTorch** is what most researchers use, and more and more companies too; its code reads like ordinary Python. **TensorFlow** is still strong for putting models inside phone apps (with a tool called TFLite). For learning, PyTorch is the practical pick, and this subject uses it from section 08. Easier wrappers on top of each (PyTorch Lightning, Keras) save typing once you understand the [[machine-learning/08-deep-learning/02-training-loop-in-pytorch|plain training loop]] underneath.
 
 ## The environment, in one paragraph
 <!-- bite: 46e6d963-7a50-423c-a901-e3ef8c4e6680 -->
@@ -392,7 +392,7 @@ Try each one before you open the answer.
    </details>
 
 2. <!-- q: mcq id="caa694d6" -->
-   Which deep learning framework does this track use?
+   Which deep learning framework does this subject use?
 
    - [x] PyTorch
    - [ ] TensorFlow
@@ -451,7 +451,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 64f70d28-20fd-4c2b-a4b0-3afacf8b3189 -->
 
-NumPy does fast maths on arrays, pandas holds tables, Matplotlib draws charts, scikit-learn makes classic models and PyTorch does deep learning. You made two years of Mama Put's sales, loaded them into a DataFrame, asked it questions, and saw the hidden rule's three parts in a chart: weekends, rain and growth.
+NumPy does fast maths on arrays, pandas holds tables, Matplotlib draws charts, scikit-learn makes classic models and PyTorch does deep learning. You made two years of Mama Put's sales, loaded them into a DataFrame, asked it questions, and saw the hidden rule's four parts in a chart: payday, weekends, rain and growth.
 
 **Next:** [[machine-learning/01-foundations-of-ml/10-scikit-learn-1/index|scikit-learn 1: Your First Model]]. You found "rain costs about 16 plates" by grouping. Next, a model finds every part of the rule at once, and predicts tomorrow.
 
@@ -459,7 +459,7 @@ NumPy does fast maths on arrays, pandas holds tables, Matplotlib draws charts, s
 <!-- bite: 750e2a01-0a1d-49f3-ab6b-eb72a4f4c99e -->
 - [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|Types of Learning 1]]: what these tools are for
 - [[machine-learning/03-working-with-data/index|Working with Data]]: pandas and NumPy on messier data
-- [[machine-learning/02-python-and-data-tools/03-pandas|pandas]]: more of what DataFrames can do
+- [[machine-learning/02-python-and-data-tools/04-pandas-1/index|pandas]]: more of what DataFrames can do
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/index|Linear Algebra, Calculus and Optimisation]]: what NumPy computes
 
 ## About this lesson

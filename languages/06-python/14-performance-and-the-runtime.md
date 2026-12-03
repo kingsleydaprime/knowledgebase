@@ -149,7 +149,7 @@ Then: **generators** instead of lists for large sequences → [[languages/06-pyt
 - [[computer-architecture/12-performance|performance method]] — how to measure anything
 - [[gpu-and-parallel-computing/index|GPU and parallel computing]] — where the numeric work actually goes
 - [[compilers/12-jit-compilation|JIT compilation]] — what PyPy and 3.13 are doing
-- [[machine-learning/02-python-and-data-tools/02-numpy|NumPy]] — vectorisation, hands-on
+- [[machine-learning/02-python-and-data-tools/02-numpy-1/index|NumPy]] — vectorisation, hands-on
 
 _Source: [reference] — from CPython internals documentation, PEP 659, and the profiling tools' own docs._
 

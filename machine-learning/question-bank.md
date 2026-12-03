@@ -59,7 +59,7 @@ NumPy arrays and pandas tables.
 
 ### NumPy shapes and a pandas group-by
 
-→ [[machine-learning/02-python-and-data-tools/02-numpy|NumPy]], [[machine-learning/02-python-and-data-tools/03-pandas|pandas]]
+→ [[machine-learning/02-python-and-data-tools/02-numpy-1/index|NumPy]], [[machine-learning/02-python-and-data-tools/04-pandas-1/index|pandas]]
 
 **(a) An array `a` has shape (3, 1) and an array `b` has shape (4,). What is the shape of `a + b`, and why? (b) A table of daily plate sales has the rows (Weekday, 62), (Weekend, 90), (Weekday, 58), (Weekend, 84), (Weekday, 65) in the columns `day_type` and `plates`. What does `df.groupby("day_type")["plates"].mean()` return?**
 

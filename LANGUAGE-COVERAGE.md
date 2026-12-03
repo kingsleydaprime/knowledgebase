@@ -10,9 +10,9 @@
 
 <!-- COVERAGE:START -->
 
-**41 of 633 single-language lessons have a companion.**
+**41 of 637 single-language lessons have a companion.**
 
-By area: backend 260 · dsa 67 · machine-learning 39 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · programming-language-theory 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1 · research 1
+By area: backend 260 · dsa 67 · machine-learning 43 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · programming-language-theory 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1 · research 1
 
 | Priority | Lesson | Written in | Companion |
 |---|---|---|---|
@@ -537,13 +537,21 @@ By area: backend 260 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | other | [[machine-learning/01-foundations-of-ml/09-the-ml-toolkit/index\|machine-learning/01-foundations-of-ml/09-the-ml-toolkit/index]] | Python | — |
 | other | [[machine-learning/01-foundations-of-ml/10-scikit-learn-1/index\|machine-learning/01-foundations-of-ml/10-scikit-learn-1/index]] | Python | — |
 | other | [[machine-learning/01-foundations-of-ml/11-scikit-learn-2/index\|machine-learning/01-foundations-of-ml/11-scikit-learn-2/index]] | Python | — |
-| other | [[machine-learning/02-python-and-data-tools/01-python-for-data\|machine-learning/02-python-and-data-tools/01-python-for-data]] | Python | — |
-| other | [[machine-learning/02-python-and-data-tools/02-numpy\|machine-learning/02-python-and-data-tools/02-numpy]] | Python | — |
-| other | [[machine-learning/02-python-and-data-tools/03-pandas\|machine-learning/02-python-and-data-tools/03-pandas]] | Python | — |
-| other | [[machine-learning/02-python-and-data-tools/04-visualization-basics\|machine-learning/02-python-and-data-tools/04-visualization-basics]] | Python | — |
+| other | [[machine-learning/02-python-and-data-tools/01-python-for-data/index\|machine-learning/02-python-and-data-tools/01-python-for-data/index]] | Python | — |
+| other | [[machine-learning/02-python-and-data-tools/02-numpy-1/index\|machine-learning/02-python-and-data-tools/02-numpy-1/index]] | Python | — |
+| other | [[machine-learning/02-python-and-data-tools/03-numpy-2/index\|machine-learning/02-python-and-data-tools/03-numpy-2/index]] | Python | — |
+| other | [[machine-learning/02-python-and-data-tools/04-pandas-1/index\|machine-learning/02-python-and-data-tools/04-pandas-1/index]] | Python | — |
+| other | [[machine-learning/02-python-and-data-tools/05-pandas-2/index\|machine-learning/02-python-and-data-tools/05-pandas-2/index]] | Python | — |
+| other | [[machine-learning/02-python-and-data-tools/06-pandas-3/index\|machine-learning/02-python-and-data-tools/06-pandas-3/index]] | Python | — |
+| other | [[machine-learning/02-python-and-data-tools/07-visualisation-1/index\|machine-learning/02-python-and-data-tools/07-visualisation-1/index]] | Python | — |
+| other | [[machine-learning/02-python-and-data-tools/08-visualisation-2/index\|machine-learning/02-python-and-data-tools/08-visualisation-2/index]] | Python | — |
 | other | [[machine-learning/03-working-with-data/01-missing-data-and-cleaning\|machine-learning/03-working-with-data/01-missing-data-and-cleaning]] | Python | — |
 | other | [[machine-learning/03-working-with-data/02-feature-engineering-and-scaling\|machine-learning/03-working-with-data/02-feature-engineering-and-scaling]] | Python | — |
 | other | [[machine-learning/03-working-with-data/03-train-val-test-splits\|machine-learning/03-working-with-data/03-train-val-test-splits]] | Python | — |
+| other | [[machine-learning/05-model-evaluation/01-evaluation-metrics-1\|machine-learning/05-model-evaluation/01-evaluation-metrics-1]] | Python | — |
+| other | [[machine-learning/05-model-evaluation/03-evaluation-metrics-3\|machine-learning/05-model-evaluation/03-evaluation-metrics-3]] | Python | — |
+| other | [[machine-learning/05-model-evaluation/04-overfitting-and-regularization\|machine-learning/05-model-evaluation/04-overfitting-and-regularization]] | Python | — |
+| other | [[machine-learning/05-model-evaluation/05-validation-and-tuning\|machine-learning/05-model-evaluation/05-validation-and-tuning]] | Python | — |
 | other | [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1\|machine-learning/06-classical-ml/01-k-nearest-neighbours-1]] | Python | — |
 | other | [[machine-learning/06-classical-ml/02-k-nearest-neighbours-2\|machine-learning/06-classical-ml/02-k-nearest-neighbours-2]] | Python | — |
 | other | [[machine-learning/06-classical-ml/10-decision-trees-6\|machine-learning/06-classical-ml/10-decision-trees-6]] | Python | — |
@@ -553,10 +561,6 @@ By area: backend 260 · dsa 67 · machine-learning 39 · frontend 37 · mathemat
 | other | [[machine-learning/06-classical-ml/16-kernel-machines\|machine-learning/06-classical-ml/16-kernel-machines]] | Python | — |
 | other | [[machine-learning/06-classical-ml/18-clustering-2\|machine-learning/06-classical-ml/18-clustering-2]] | Python | — |
 | other | [[machine-learning/06-classical-ml/19-dimensionality-reduction-pca\|machine-learning/06-classical-ml/19-dimensionality-reduction-pca]] | Python | — |
-| other | [[machine-learning/05-model-evaluation/01-evaluation-metrics-1\|machine-learning/05-model-evaluation/01-evaluation-metrics-1]] | Python | — |
-| other | [[machine-learning/05-model-evaluation/03-evaluation-metrics-3\|machine-learning/05-model-evaluation/03-evaluation-metrics-3]] | Python | — |
-| other | [[machine-learning/05-model-evaluation/04-overfitting-and-regularization\|machine-learning/05-model-evaluation/04-overfitting-and-regularization]] | Python | — |
-| other | [[machine-learning/05-model-evaluation/05-validation-and-tuning\|machine-learning/05-model-evaluation/05-validation-and-tuning]] | Python | — |
 | other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/01-vectors\|machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/01-vectors]] | Python | — |
 | other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/02-matrices\|machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/02-matrices]] | Python | — |
 | other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product\|machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product]] | Python | — |
