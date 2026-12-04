@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 350" width="470" height="350" role="img">
+<title>Kernel machines example 1: mapping x to (x, x²). Class A points −1.2, −0.6, 0, 0.5 and 1.1 rise to at most 1.44; class B points −3, −2.4, −2, 2.1, 2.6 and 3.1 rise to at least 4, so the flat line x² = 2.5 separates them</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="87.1" y1="20.0" x2="87.1" y2="260.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="87.1" y="276.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-3</text>
+<line x1="141.4" y1="20.0" x2="141.4" y2="260.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="141.4" y="276.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-2</text>
+<line x1="195.7" y1="20.0" x2="195.7" y2="260.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="195.7" y="276.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="250.0" y1="20.0" x2="250.0" y2="260.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="250.0" y="276.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="304.3" y1="20.0" x2="304.3" y2="260.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="304.3" y="276.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="358.6" y1="20.0" x2="358.6" y2="260.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="358.6" y="276.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="412.9" y1="20.0" x2="412.9" y2="260.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="412.9" y="276.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="60.0" y1="260.0" x2="440.0" y2="260.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="52.0" y="264.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="60.0" y1="212.0" x2="440.0" y2="212.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="52.0" y="216.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="60.0" y1="164.0" x2="440.0" y2="164.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="52.0" y="168.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="60.0" y1="116.0" x2="440.0" y2="116.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="52.0" y="120.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="60.0" y1="68.0" x2="440.0" y2="68.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="52.0" y="72.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="60.0" y1="20.0" x2="440.0" y2="20.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="52.0" y="24.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="60.0" y1="260.0" x2="440.0" y2="260.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="60.0" y1="20.0" x2="60.0" y2="260.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="250.0" y="294.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x</text>
+<text x="22.0" y="140.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 22.0 140.0)">x²</text>
+<path d="M 76.3 14.2 L 81.7 29.4 L 87.1 44.0 L 92.6 58.2 L 98.0 71.8 L 103.4 85.0 L 108.9 97.8 L 114.3 110.0 L 119.7 121.8 L 125.1 133.0 L 130.6 143.8 L 136.0 154.2 L 141.4 164.0 L 146.9 173.4 L 152.3 182.2 L 157.7 190.6 L 163.1 198.6 L 168.6 206.0 L 174.0 213.0 L 179.4 219.4 L 184.9 225.4 L 190.3 231.0 L 195.7 236.0 L 201.1 240.6 L 206.6 244.6 L 212.0 248.2 L 217.4 251.4 L 222.9 254.0 L 228.3 256.2 L 233.7 257.8 L 239.1 259.0 L 244.6 259.8 L 250.0 260.0 L 255.4 259.8 L 260.9 259.0 L 266.3 257.8 L 271.7 256.2 L 277.1 254.0 L 282.6 251.4 L 288.0 248.2 L 293.4 244.6 L 298.9 240.6 L 304.3 236.0 L 309.7 231.0 L 315.1 225.4 L 320.6 219.4 L 326.0 213.0 L 331.4 206.0 L 336.9 198.6 L 342.3 190.6 L 347.7 182.2 L 353.1 173.4 L 358.6 164.0 L 364.0 154.2 L 369.4 143.8 L 374.9 133.0 L 380.3 121.8 L 385.7 110.0 L 391.1 97.8 L 396.6 85.0 L 402.0 71.8 L 407.4 58.2 L 412.9 44.0 L 418.3 29.4 L 423.7 14.2" stroke="#d1d5db" stroke-width="1" fill="none"/>
+<line x1="60.0" y1="200.0" x2="440.0" y2="200.0" stroke="#059669" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="434.6" y="194.0" font-size="11" fill="#059669" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">x² = 2.5 separates them</text>
+<circle cx="184.9" cy="225.4" r="6" fill="#f59e0b" stroke="none"/>
+<circle cx="217.4" cy="251.4" r="6" fill="#f59e0b" stroke="none"/>
+<circle cx="250.0" cy="260.0" r="6" fill="#f59e0b" stroke="none"/>
+<circle cx="277.1" cy="254.0" r="6" fill="#f59e0b" stroke="none"/>
+<circle cx="309.7" cy="231.0" r="6" fill="#f59e0b" stroke="none"/>
+<circle cx="87.1" cy="44.0" r="6" fill="#3b82f6" stroke="none"/>
+<text x="87.1" y="35.0" font-size="9" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">9</text>
+<circle cx="119.7" cy="121.8" r="6" fill="#3b82f6" stroke="none"/>
+<text x="119.7" y="112.8" font-size="9" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5.76</text>
+<circle cx="141.4" cy="164.0" r="6" fill="#3b82f6" stroke="none"/>
+<text x="141.4" y="155.0" font-size="9" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<circle cx="364.0" cy="154.2" r="6" fill="#3b82f6" stroke="none"/>
+<text x="364.0" y="145.2" font-size="9" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4.41</text>
+<circle cx="391.1" cy="97.8" r="6" fill="#3b82f6" stroke="none"/>
+<text x="391.1" y="88.8" font-size="9" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">6.76</text>
+<circle cx="418.3" cy="29.4" r="6" fill="#3b82f6" stroke="none"/>
+<text x="418.3" y="20.4" font-size="9" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">9.61</text>
+<text x="250.0" y="211.4" font-size="10" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A: at most 1.44</text>
+<text x="235.0" y="318.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">On the line alone, no single cut works: B is on both sides of A.</text>
+<text x="235.0" y="338.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Lifted by x², every A is below 1.44 and every B above 4.</text>
+</svg>

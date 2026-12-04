@@ -15,6 +15,7 @@ After this lesson you will be able to:
 
 - calculate a joint probability by multiplying each node's probability given its parents;
 - calculate a single probability like P(J) by summing out the unknown variables;
+- reason backwards from evidence to a cause, such as P(Burglary | Alarm);
 - explain conditional independence and the main ways to do inference.
 
 ## The burglary alarm network
@@ -90,6 +91,34 @@ $$
 P(J) = 0.00226 + 0.04987 = 0.05213
 $$
 
+Next: the same network, used backwards.
+
+## Example 3: from the alarm back to a burglary
+<!-- bite: ab61c182-922a-4e0f-bb57-10ab6c36f4eb -->
+
+**The alarm has sounded. How likely is a burglary?** This is diagnosis: we see the effect and ask about the cause.
+
+First, how likely is the alarm if there *is* a burglary? An earthquake may or may not happen too, so add both cases:
+
+$$
+P(A \mid B) = 0.95 \times 0.002 + 0.94 \times 0.998 = 0.0019 + 0.93812 = 0.94002
+$$
+
+Example 2 found $P(A) = 0.00251644$ (the sum in its brackets). Now Bayes theorem flips it:
+
+$$
+P(B \mid A) = \frac{P(A \mid B)\,P(B)}{P(A)} = \frac{0.94002 \times 0.001}{0.00251644} \approx 0.374
+$$
+
+Only about 37%. Burglaries are so rare (0.001) that most alarms come from earthquakes and the small false-alarm rate. Even so, the alarm raised the chance of a burglary from 0.1% to 37%.
+
+## Seeing example 3
+<!-- bite: ace0bd30-3488-4d90-9738-00b917e458ee -->
+
+We observe the Alarm and reason back up to Burglary.
+
+![The alarm network: Burglary and Earthquake point to Alarm. With the alarm observed, burglary rises from 0.001 before to 0.374 after: P(A given B) = 0.94002, P(A) = 0.00251644, so P(B given A) = 0.94002 × 0.001 / 0.00251644.](../images/bn2-ex3-diagnosis.svg)
+
 ## Conditional Independence
 <!-- bite: 96554ed4-7bee-4243-91d4-c031159707f2 -->
 
@@ -150,6 +179,36 @@ With more than one variable to sum out, we sum over each one:
 $$
 P(X) = \sum_{y} \sum_{z} P(X, y, z)
 $$
+
+Next: the sum for P(W) set up earlier, worked all the way through.
+
+## Example 4: P(WetGrass) by summing out
+<!-- bite: ca738b5a-4f14-4403-a204-226c10005246 -->
+
+The Joint Probability Distribution section wrote $P(W)$ as a sum over Cloudy, Sprinkler and Rain. Do it in two steps, using the tables from [[machine-learning/06-classical-ml/13-bayesian-networks-1|Bayesian Networks 1]].
+
+**Step 1: sum out Cloudy** to get each Sprinkler-and-Rain case. For both on:
+
+$$
+P(S = T, R = T) = 0.5 \times 0.1 \times 0.8 + 0.5 \times 0.5 \times 0.2 = 0.04 + 0.05 = 0.09
+$$
+
+The same way, $P(S = T, R = F) = 0.21$, $P(S = F, R = T) = 0.41$ and $P(S = F, R = F) = 0.29$. They add to 1, which is a good check.
+
+**Step 2: sum out Sprinkler and Rain**, weighting each case by how likely wet grass is in it:
+
+$$
+P(W = T) = 0.09 \times 0.99 + 0.21 \times 0.9 + 0.41 \times 0.9 + 0.29 \times 0 = 0.0891 + 0.189 + 0.369 + 0 = 0.6471
+$$
+
+The grass is wet about 65% of the time. Rain without the sprinkler gives the biggest share.
+
+## Seeing example 4
+<!-- bite: 1857d848-b1d6-458a-910b-4fa4e6b45c20 -->
+
+Each bar is one Sprinkler-and-Rain case. The dark part is the share of it where the grass is wet.
+
+![Four bars, one for each case of Sprinkler and Rain: 0.09 × 0.99 = 0.0891, 0.21 × 0.9 = 0.189, 0.41 × 0.9 = 0.369 and 0.29 × 0 = 0. They add to P(W = T) = 0.6471.](../images/bn2-ex4-sum-out.svg)
 
 ## Learning Bayesian Networks
 <!-- bite: 7d559e5b-4653-4335-88f8-f97d7504dd5b -->
@@ -255,6 +314,24 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+4. <!-- q: exact id="7b3e90c5" answer="0.231009" sigfigs="2" -->
+   In the alarm network, $P(B) = 0.001$, $P(E) = 0.002$, $P(A \mid B, E) = 0.95$, $P(A \mid \neg B, E) = 0.29$ and $P(A) = 0.00251644$. The alarm sounded. What is $P(E \mid A)$, the chance an earthquake happened?
+
+   <details><summary>Answer</summary>
+
+   About 0.23. $P(A \mid E) = 0.95 \times 0.001 + 0.29 \times 0.999 = 0.29066$. Then $P(E \mid A) = \frac{0.29066 \times 0.002}{0.00251644} \approx 0.231$.
+
+   </details>
+
+5. <!-- q: exact id="e40f6b28" answer="0.707928" sigfigs="2" -->
+   In a sprinkler network, $P(S = T, R = T) = 0.09$, $P(S = F, R = T) = 0.41$, $P(W = T \mid S = T, R = T) = 0.99$, $P(W = T \mid S = F, R = T) = 0.9$ and $P(W = T) = 0.6471$. The grass is wet. What is $P(R = T \mid W = T)$?
+
+   <details><summary>Answer</summary>
+
+   About 0.71. $P(R = T, W = T) = 0.09 \times 0.99 + 0.41 \times 0.9 = 0.0891 + 0.369 = 0.4581$. Divide by $P(W = T)$: $\frac{0.4581}{0.6471} \approx 0.708$.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 316ae2c8-ef45-4b1a-bff5-004a6962e500 -->
 
@@ -265,4 +342,4 @@ The joint probability of a Bayesian network is the product of each variable's pr
 ## About this lesson
 <!-- bite: 9bbbec24-ccaa-4ef8-9e17-1000e67dd9ad -->
 
-**Level:** Intermediate. **Covers:** the burglary alarm worked examples, conditional independence, the joint probability distribution, inference, marginalization, learning and applications. Part 2 of 2 on Bayesian networks. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; only headings, links and the checks were added.
+**Level:** Intermediate. **Covers:** the burglary alarm worked examples (a joint probability, P(J) by adding cases, the diagnosis P(B | A)), P(WetGrass) summed out by hand, conditional independence, the joint probability distribution, inference, marginalization, learning and applications. Part 2 of 2 on Bayesian networks. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. The new examples' numbers are asserted by `scripts/diagrams/ml_more_examples_3.py`.

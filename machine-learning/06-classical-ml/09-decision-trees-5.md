@@ -320,7 +320,7 @@ Work each one out on paper first, then type your answer.
    </details>
 
 5. <!-- q: exact id="d28f6a93" answer="0.3125" accept="5/16" -->
-   The same split: 2 +, 0 −; 1 +, 3 −; and 1 +, 1 −, out of 8. What is its Gini Index (the weighted average)?
+   A set of 4 + and 4 − is split three ways: 2 +, 0 −; 1 +, 3 −; and 1 +, 1 −. What is the split's Gini Index (the weighted average)?
 
    <details><summary>Answer</summary>
 

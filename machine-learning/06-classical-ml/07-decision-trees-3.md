@@ -260,7 +260,7 @@ Try each one before you open the answer.
    </details>
 
 3. <!-- q: mcq id="d4821a32" -->
-   Same loan tree:
+   Here is a loan decision tree:
 
    ![Loan decision tree: Credit at the root; Bad credit gives Reject; Good credit asks Income, where High gives Approve and Low asks Employed, where Yes gives Approve and No gives Reject.](../images/loan-tree.svg)
 
@@ -324,7 +324,7 @@ Work each one out on paper first, then type your answer.
    </details>
 
 2. <!-- q: exact id="c84a17f2" answer="0.918296" sigfigs="2" -->
-   The same branch (2 Yes, 4 No, entropy 0.918) is split by Wind. Weak holds 2 Yes, 0 No. Strong holds 0 Yes, 4 No. What is the information gain of Wind?
+   A branch holds 6 days: 2 Yes and 4 No (entropy 0.918). It is split by Wind. Weak holds 2 Yes, 0 No. Strong holds 0 Yes, 4 No. What is the information gain of Wind?
 
    <details><summary>Answer</summary>
 
@@ -333,11 +333,11 @@ Work each one out on paper first, then type your answer.
    </details>
 
 3. <!-- q: exact id="51d6fa08" answer="0.0441104" sigfigs="2" -->
-   The same branch (2 Yes, 4 No, entropy 0.918) is split by Humidity instead. High holds 1 Yes, 3 No (entropy 0.811). Normal holds 1 Yes, 1 No. What is the information gain of Humidity?
+   A branch holds 6 days: 2 Yes and 4 No (entropy 0.918). It is split by Humidity. High holds 1 Yes, 3 No (entropy 0.811). Normal holds 1 Yes, 1 No. What is the information gain of Humidity?
 
    <details><summary>Answer</summary>
 
-   About 0.044. Normal has entropy 1. After the split: $\frac{4}{6} \times 0.811 + \frac{2}{6} \times 1 = 0.541 + 0.333 = 0.874$. $IG = 0.918 - 0.874 = 0.044$. Wind (0.918) beats it easily.
+   About 0.044. Normal has entropy 1. After the split: $\frac{4}{6} \times 0.811 + \frac{2}{6} \times 1 = 0.541 + 0.333 = 0.874$. $IG = 0.918 - 0.874 = 0.044$. A perfect split of this branch would gain the whole 0.918, so Humidity tells us very little.
 
    </details>
 

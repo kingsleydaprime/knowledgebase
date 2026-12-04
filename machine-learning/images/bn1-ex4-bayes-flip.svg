@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340" role="img">
+<title>Bayesian network example 4, Bayes flip: the sprinkler is on, so how likely is it cloudy? P(C = T given S = T) = 0.1 × 0.5 / 0.30 ≈ 0.167, down from 0.5</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b82f6"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker></defs>
+<line x1="195.3" y1="52.5" x2="118.0" y2="116.3" stroke="#1f2933" stroke-width="1.4" marker-end="url(#a0)"/>
+<line x1="244.7" y1="52.5" x2="322.0" y2="116.3" stroke="#1f2933" stroke-width="1.4" marker-end="url(#a0)"/>
+<line x1="114.7" y1="142.5" x2="192.0" y2="206.3" stroke="#1f2933" stroke-width="1.4" marker-end="url(#a0)"/>
+<line x1="325.3" y1="142.5" x2="248.0" y2="206.3" stroke="#1f2933" stroke-width="1.4" marker-end="url(#a0)"/>
+<rect x="168.0" y="23.0" width="104" height="34" rx="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+<text x="220.0" y="45.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Cloudy</text>
+<text x="220.0" y="16.0" font-size="11" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">before: 0.5   after: 0.167</text>
+<rect x="38.0" y="113.0" width="104" height="34" rx="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+<text x="90.0" y="135.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Sprinkler</text>
+<text x="90.0" y="164.0" font-size="11" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">seen: S = T</text>
+<rect x="298.0" y="113.0" width="104" height="34" rx="16" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+<text x="350.0" y="135.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Rain</text>
+<rect x="168.0" y="203.0" width="104" height="34" rx="16" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/>
+<text x="220.0" y="225.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">WetGrass</text>
+<text x="220.0" y="290.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">The arrow points Cloudy → Sprinkler; Bayes lets us reason back up it.</text>
+<text x="220.0" y="310.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">P(C = T | S = T) = (0.1 × 0.5) / 0.30 ≈ 0.167</text>
+</svg>

@@ -15,7 +15,8 @@ After this lesson you will be able to:
 
 - describe a Bayesian network's nodes, arcs and conditional probability tables;
 - read a probability from a conditional probability table (CPT);
-- derive Bayes theorem from the definition of conditional probability.
+- derive Bayes theorem from the definition of conditional probability;
+- work out a joint probability, a total probability and a Bayes flip on a small network by hand.
 
 ## What a Bayesian network is
 <!-- bite: bb2060d5-27de-4cf9-bef7-39f6c388f4fe -->
@@ -118,6 +119,92 @@ Putting it together:
 $$
 P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}
 $$
+
+Next: four worked examples on the Cloudy, Sprinkler, Rain and WetGrass network, using the tables above.
+
+## Worked example 1: two nodes on one arrow
+<!-- bite: b0b2f3e0-3d90-4917-9afe-5f1a65ffc24a -->
+
+**What is the probability that it is clear (not cloudy) and the sprinkler is on?**
+
+The arrow goes Cloudy → Sprinkler, so start with the parent and then take the child given its parent. This is $P(A \cap B) = P(B \mid A)\,P(A)$ from the Bayes theorem section:
+
+$$
+P(C = F,\ S = T) = P(C = F) \times P(S = T \mid C = F) = 0.5 \times 0.5 = 0.25
+$$
+
+Read $P(S = T \mid C = F)$ from the Sprinkler table: the row C = F, the column S = T.
+
+## Seeing example 1
+<!-- bite: c9d7d02c-f13c-4d0c-8fee-8768143a5ff0 -->
+
+Only the two nodes on the arrow are used.
+
+![The sprinkler network with Cloudy and Sprinkler highlighted: P(C = F) = 0.5 and P(S = T given C = F) = 0.5, so P(C = F, S = T) = 0.25.](../images/bn1-ex1-two-nodes.svg)
+
+## Worked example 2: a whole chain of four nodes
+<!-- bite: bbe8ca03-63f8-4e2d-95ac-9df883e69cd0 -->
+
+**What is the probability that it is cloudy, the sprinkler is off, it rains and the grass is wet?**
+
+Each node's table only asks about that node's parents. So take one number from each table, each given its parents, and multiply:
+
+$$
+P(C = T, S = F, R = T, W = T) = P(C = T)\,P(S = F \mid C = T)\,P(R = T \mid C = T)\,P(W = T \mid S = F, R = T)
+$$
+
+$$
+= 0.5 \times 0.9 \times 0.8 \times 0.9 = 0.324
+$$
+
+$P(S = F \mid C = T) = 1 - 0.1 = 0.9$, the other column of the same row. WetGrass uses the row S = F, R = T.
+
+## Seeing example 2
+<!-- bite: ead5867c-a13f-4e14-9c86-36138a057c9c -->
+
+Every node gives one number, and each number only depends on that node's parents.
+
+![The sprinkler network with all four nodes highlighted, each with its number: P(C = T) = 0.5, P(S = F given C = T) = 0.9, P(R = T given C = T) = 0.8 and P(W = T given S = F, R = T) = 0.9, which multiply to 0.324.](../images/bn1-ex2-full-chain.svg)
+
+## Worked example 3: adding up the cases
+<!-- bite: 376af134-2f48-453f-a6be-43d20f7ba05f -->
+
+**What is the probability that the sprinkler is on, when we don't know the weather?**
+
+The sprinkler can be on on a cloudy day or on a clear day. Work out each case as in example 1, then add them, because the two cases can't both happen:
+
+$$
+P(S = T) = \underbrace{0.5 \times 0.1}_{\text{cloudy}} + \underbrace{0.5 \times 0.5}_{\text{clear}} = 0.05 + 0.25 = 0.30
+$$
+
+The sprinkler is on 30% of the time overall. Most of that is on clear days.
+
+## Seeing example 3
+<!-- bite: 5b3ecaba-d757-4178-9749-9185f7da4834 -->
+
+Two cases, one per value of Cloudy, added together.
+
+![The sprinkler network with Cloudy and Sprinkler highlighted. On a cloudy day the sprinkler is on with 0.5 × 0.1 = 0.05; on a clear day with 0.5 × 0.5 = 0.25; together P(S = T) = 0.30.](../images/bn1-ex3-add-cases.svg)
+
+## Worked example 4: reasoning backwards with Bayes
+<!-- bite: fbec08db-047d-4a7d-bbaa-dc79f9eb4a03 -->
+
+**The sprinkler is on. How likely is it that the day is cloudy?**
+
+The table gives $P(S \mid C)$, but we want $P(C \mid S)$. That is exactly the flip Bayes theorem does, and example 3 already gave the bottom:
+
+$$
+P(C = T \mid S = T) = \frac{P(S = T \mid C = T)\,P(C = T)}{P(S = T)} = \frac{0.1 \times 0.5}{0.30} \approx 0.167
+$$
+
+Before we saw the sprinkler, cloudy was 0.5. Seeing it on drops cloudy to about 0.167, because people rarely run sprinklers on cloudy days. Evidence flows back up the arrow.
+
+## Seeing example 4
+<!-- bite: 797e5e25-ee9e-4889-bb1d-dc8958257d09 -->
+
+The arrow points down from Cloudy, but the reasoning goes up.
+
+![The sprinkler network with Sprinkler observed on. Cloudy's probability drops from 0.5 before to 0.167 after, by Bayes theorem: (0.1 × 0.5) / 0.30.](../images/bn1-ex4-bayes-flip.svg)
 
 ## Check your understanding
 <!-- bite: d115ff6f-61c1-451c-b08e-5b6a4b9bf459 -->
@@ -256,6 +343,24 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+5. <!-- q: exact id="91c2e7a4" answer="0.34" -->
+   A network has Cloudy → Rain. $P(C = T) = 0.4$, $P(R = T \mid C = T) = 0.7$ and $P(R = T \mid C = F) = 0.1$. What is $P(R = T)$?
+
+   <details><summary>Answer</summary>
+
+   0.34. Add the cloudy and clear cases: $0.4 \times 0.7 + 0.6 \times 0.1 = 0.28 + 0.06 = 0.34$.
+
+   </details>
+
+6. <!-- q: exact id="d5a8f013" answer="0.823529" sigfigs="2" -->
+   A network has Cloudy → Rain. $P(C = T) = 0.4$, $P(R = T \mid C = T) = 0.7$ and $P(R = T \mid C = F) = 0.1$, so $P(R = T) = 0.34$. It is raining. What is $P(C = T \mid R = T)$?
+
+   <details><summary>Answer</summary>
+
+   About 0.82. $\frac{P(R = T \mid C = T)\,P(C = T)}{P(R = T)} = \frac{0.7 \times 0.4}{0.34} = \frac{0.28}{0.34} \approx 0.824$. Rain makes cloudy much more likely than its prior of 0.4.
+
+   </details>
+
 ## Before moving on
 <!-- bite: fde07d20-998f-4a5c-9204-0ccf7e837d8b -->
 
@@ -266,4 +371,4 @@ A Bayesian network is a directed acyclic graph: each node is a random variable, 
 ## About this lesson
 <!-- bite: 918bdd5d-fcb7-455d-87f5-86224a5432f6 -->
 
-**Level:** Intermediate. **Covers:** the structure of a Bayesian network, the Cloudy/Sprinkler/Rain/WetGrass example, CPTs and the derivation of Bayes theorem. Part 1 of 2 on Bayesian networks. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; only headings, links and the checks were added.
+**Level:** Intermediate. **Covers:** the structure of a Bayesian network, the Cloudy/Sprinkler/Rain/WetGrass example, CPTs and the derivation of Bayes theorem, with four worked examples (two nodes, a four-node chain, adding cases, a Bayes flip). Part 1 of 2 on Bayesian networks. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. The new examples' numbers are asserted by `scripts/diagrams/ml_more_examples_3.py`.
