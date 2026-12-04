@@ -2,14 +2,14 @@
 id: 21f66c6f-6a9e-4d5b-b349-1d7ad6de7254
 ---
 
-# Decision Trees 2: Play Tennis, Choosing the Root Node
+# Decision Trees 3: Play Tennis, Choosing the Root Node
 
 ID3 builds a decision tree by splitting on the attribute with the highest information gain.
 
 ## Before you start
 <!-- bite: 1aa03e6c-986c-41b8-8da3-18cc0c848f31 -->
 
-You should be able to calculate entropy and information gain ([[machine-learning/06-classical-ml/05-decision-trees-1|Decision Trees 1]]). Keep a calculator next to you and work each number before you read it.
+You should be able to calculate entropy and information gain ([[machine-learning/06-classical-ml/08-decision-trees-1|Decision Trees 1]] and [[machine-learning/06-classical-ml/09-decision-trees-2|Decision Trees 2]]). Keep a calculator next to you and work each number before you read it.
 
 After this lesson you will be able to:
 
@@ -333,9 +333,9 @@ Work each one out on paper first, then type your answer.
 
 Find the entropy of the whole data, then the weighted entropy after splitting on each attribute. The biggest drop (information gain) wins. For Play Tennis that is Outlook, and Overcast is already a leaf.
 
-**Next:** [[machine-learning/06-classical-ml/07-decision-trees-3|Decision Trees 3]]. Sunny and Rain still have both Yes and No days, so we repeat the same steps for each of them.
+**Next:** [[machine-learning/06-classical-ml/11-decision-trees-4|Decision Trees 4]]. Sunny and Rain still have both Yes and No days, so we repeat the same steps for each of them.
 
 ## About this lesson
 <!-- bite: 7fddff4a-bfd2-417d-976e-737159a12b33 -->
 
-**Level:** Intermediate. **Covers:** the Play Tennis data and the full calculation for the root node with ID3. Part 2 of 6 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; only headings, links and the checks were added.
+**Level:** Intermediate. **Covers:** the Play Tennis data and the full calculation for the root node with ID3. Part 3 of 8 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; only headings, links and the checks were added.

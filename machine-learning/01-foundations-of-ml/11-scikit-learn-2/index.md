@@ -123,7 +123,7 @@ for name, model in models.items():
 ## Step 1: why one loop works for every model
 <!-- bite: 06e3d72b-31ac-44e6-8fe9-8272be88ae4d -->
 
-Look at the loop. The three models learn in completely different ways: one averages, one draws a straight-line rule, one builds a tree of yes/no questions ([[machine-learning/06-classical-ml/05-decision-trees-1|Decision Trees 1]]). But the loop body is **the same two lines for all three**. That's what "learn one, know them all" means. `max_depth=3` is a setting you choose when you make the model (lesson [[machine-learning/05-model-evaluation/05-validation-and-tuning|Validation and Tuning]] explains how to choose it well).
+Look at the loop. The three models learn in completely different ways: one averages, one draws a straight-line rule, one builds a tree of yes/no questions ([[machine-learning/06-classical-ml/08-decision-trees-1|Decision Trees 1]]). But the loop body is **the same two lines for all three**. That's what "learn one, know them all" means. `max_depth=3` is a setting you choose when you make the model (lesson [[machine-learning/05-model-evaluation/05-validation-and-tuning|Validation and Tuning]] explains how to choose it well).
 
 ## Step 1: run it and read the scores
 <!-- bite: 64da9735-c39a-4d61-bd65-5aed3d81c79a -->

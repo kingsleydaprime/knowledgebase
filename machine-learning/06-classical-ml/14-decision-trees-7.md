@@ -2,14 +2,14 @@
 id: 1231abaa-7146-4b2e-a3d1-25251d7cd225
 ---
 
-# Decision Trees 5: Entropy, Information Gain and Gini on the Same Data
+# Decision Trees 7: Entropy, Information Gain and Gini on the Same Data
 
 Entropy and the Gini Index both pick the best split; here we use both on the same data.
 
 ## Before you start
 <!-- bite: 8d3ccad9-f0eb-4f2c-a3f3-39b2e19876f7 -->
 
-You should be able to calculate information gain ([[machine-learning/06-classical-ml/06-decision-trees-2|Decision Trees 2]]) and the Gini Index ([[machine-learning/06-classical-ml/08-decision-trees-4|Decision Trees 4]]).
+You should be able to calculate information gain ([[machine-learning/06-classical-ml/10-decision-trees-3|Decision Trees 3]]) and the Gini Index ([[machine-learning/06-classical-ml/12-decision-trees-5|Decision Trees 5]]).
 
 After this lesson you will be able to:
 
@@ -333,9 +333,9 @@ Work each one out on paper first, then type your answer.
 
 Information gain and the Gini Index are two different ways of measuring the same thing: how pure the groups are after the split. Here both picked a1.
 
-**Next:** [[machine-learning/06-classical-ml/10-decision-trees-6|Decision Trees 6]]. A tree grown until every leaf is pure fits the training data too closely. Next: how to stop that, and how many trees together do even better.
+**Next:** [[machine-learning/06-classical-ml/15-decision-trees-8|Decision Trees 8]]. A tree grown until every leaf is pure fits the training data too closely. Next: how to stop that, and how many trees together do even better.
 
 ## About this lesson
 <!-- bite: 549fb2c9-1f94-4838-8341-d515b610292b -->
 
-**Level:** Intermediate. **Covers:** entropy, information gain and the Gini Index calculated on one dataset and compared, plus a three-way split and a case where the two measures disagree. Part 5 of 6 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. Their numbers are asserted by `scripts/diagrams/ml_more_examples_2.py`.
+**Level:** Intermediate. **Covers:** entropy, information gain and the Gini Index calculated on one dataset and compared, plus a three-way split and a case where the two measures disagree. Part 7 of 8 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. Their numbers are asserted by `scripts/diagrams/ml_more_examples_2.py`.

@@ -2,20 +2,19 @@
 id: 2758d4f4-9c70-41d7-be93-224f3e61d63f
 ---
 
-# Clustering 1: Grouping Data Without Labels
+# Clustering 1: Grouping Data and K-Means
 
 Clustering groups similar data points together, without labels.
 
 ## Before you start
 <!-- bite: 67fee50c-8277-4232-98c6-13de63f37f6d -->
 
-You should know what unsupervised learning is ([[machine-learning/01-foundations-of-ml/04-types-of-learning-1|What ML Is]]) and how distance is measured ([[machine-learning/06-classical-ml/03-distance-measures|Distance Measures]]).
+You should know what unsupervised learning is ([[machine-learning/01-foundations-of-ml/04-types-of-learning-1|What ML Is]]) and how distance is measured ([[machine-learning/06-classical-ml/05-distance-measures|Distance Measures]]).
 
 After this lesson you will be able to:
 
 - say what clustering is for and what it outputs;
-- name the five types of clustering methods with one algorithm each;
-- pick a suitable type for a dataset from its pros and cons;
+- describe centroid-based clustering, K-means and K-medoid;
 - run K-means by hand: assign each point, move each centroid, and stop when nothing changes.
 
 ## What clustering is
@@ -171,97 +170,12 @@ The mean is dragged towards 40. The medoid stays with the crowd.
 
 ![Values 2, 3, 4, 5 and 40 on a number line. The mean, 10.8, sits between the crowd and the outlier; the medoid, 4, sits in the crowd. Total distances: 2 → 44, 3 → 41, 4 → 40, 5 → 41, 40 → 146.](../images/km1-ex4-medoid.svg)
 
-## Clustering type 2: density-based (model-based methods)
-<!-- bite: e378a3fe-344d-41c7-94d3-cad6b28c81b1 -->
-
-Density-based clustering defines clusters as contiguous regions of high data density separated by areas of lower density. This approach can identify clusters of arbitrary shapes, handles noise well and does not require predefining the number of clusters, though its effectiveness depends on chosen density parameters.
-
-**Algorithms:**
-
-- **DBSCAN** (Density Based Spatial Clustering of Application with Noise): Groups points with sufficient neighbors, labels sparse points as noise.
-- **OPTICS** (Ordering Points To Identify Clustering Structure): Extends DBSCAN to handle varying densities.
-
-| Pros | Cons |
-| --- | --- |
-| Handles clusters of varying shapes and sizes | Difficult to choose parameters like epsilon and min points |
-| Effective on noisy datasets | Less effective for varying density clusters (except OPTICS) |
-| Does not require cluster count upfront |  |
-
-## Clustering type 3: connectivity-based (hierarchical)
-<!-- bite: 960869c8-6f19-4ec0-853a-bbc8759699b1 -->
-
-Connectivity-based clustering builds nested groupings of data by evaluating how data points are connected to their neighbors. It creates a **dendrogram**, a tree-like structure that reflects relationships at various granularity levels and does not require specifying clustering numbers in advance, but can be computationally intensive.
-
-**Algorithms:**
-
-- **Agglomerative (Hierarchical, bottom-up):** Start with each point as a cluster, iteratively merge closest clusters. It has no predict method.
-- **Divisive (top-down):** Start with one cluster, iteratively split into smaller clusters.
-
-A dendrogram is a visualization tool for hierarchical clustering that can handle multidimensional datasets.
-
-| Pros | Cons |
-| --- | --- |
-| It provides a full hierarchy, easy to visualize | It is computationally intensive for large datasets |
-| No need to specify number of clusters upfront | Merging/splitting decisions are irreversible |
-
-## Clustering type 4: distribution-based
-<!-- bite: 7dc00dcd-c28b-4be3-aa9c-1c53fca3055e -->
-
-It assumes data is generated from a mixture of probability distributions such as Gaussian distributions and assigns points to clusters based on statistical likelihood. This method supports cluster with flexible shape and overlaps, but usually requires specifying the number of distributions.
-
-**Algorithm:**
-
-- **Gaussian Mixture Model (GMM):** Fits data as a weighted mixture of Gaussian distributions, assigns data points based on likelihood.
-
-| Pros | Cons |
-| --- | --- |
-| Flexible cluster shapes | Requires specific number of components |
-| Provides probabilistic membership | Computationally more expensive |
-| Suitable for overlapping clusters | Sensitive to initialization |
-
-## Clustering type 5: fuzzy
-<!-- bite: 7b6c6d92-027b-4c94-ae9d-e4c4608e1999 -->
-
-Fuzzy clustering extends traditional methods by allowing each data point to belong to multiple clusters with varying degrees of membership. This approach captures ambiguity and soft boundaries in data and is particularly useful when the clusters overlap or boundaries are not clear-cut.
-
-**Algorithm:**
-
-- **Fuzzy C-Means:** Similar to K-Means but with fuzzy memberships updated iteratively.
-
-| Pros | Cons |
-| --- | --- |
-| Models data ambiguity explicitly | Choosing fuzziness parameter can be tricky |
-| Useful for complex or imprecise data | Computational overhead compared to hard clustering |
-
-## Applications of Clustering
-<!-- bite: 62de6ce1-77ce-4328-b898-c4f0649a184a -->
-
-- **Customer segmentation:** Grouping customers based on behaviour or demographics for targeted marketing and personalized services.
-- **Anomaly detection:** Identifying outliers or fraudulent activities in finance, network security and sensor data.
-- **Image segmentation:** Dividing images into meaningful parts for object detection, medical diagnostics or computer vision tasks.
-- **Recommendation system:** Clustering user preferences to recommend movies, products or content tailored to different groups.
-- **Market-basket analysis:** Discovering products frequently bought together to optimize store layouts and promotions.
-
 ## Check your understanding
 <!-- bite: c0ad0a89-57fc-4f03-9f01-dac5ebbf320e -->
 
 Try each one before you open the answer.
 
-1. <!-- q: mcq id="f768530d" -->
-   Which clustering type does not need the number of clusters upfront and labels sparse points as noise?
-
-   - [ ] Centroid-based
-   - [x] Density-based
-   - [ ] Distribution-based
-   - [ ] Fuzzy
-
-   <details><summary>Answer</summary>
-
-   Density-based clustering, for example DBSCAN.
-
-   </details>
-
-2. <!-- q: open id="88600d58" -->
+1. <!-- q: open id="88600d58" -->
    What is the difference between K-means and K-medoid?
 
    <details><summary>Answer</summary>
@@ -270,38 +184,29 @@ Try each one before you open the answer.
 
    </details>
 
-3. <!-- q: mcq id="27755bb8" -->
-   In fuzzy clustering, how many clusters can one point belong to?
+2. <!-- q: mcq id="d3bb8d02" -->
+   Which number must you choose before K-means starts?
 
-   - [ ] Exactly one
-   - [x] More than one, each with a degree of membership
+   - [x] k, the number of clusters
+   - [ ] The number of rounds it will run
+   - [ ] The final WCSS
 
    <details><summary>Answer</summary>
 
-   More than one, each with a degree of membership.
+   k. K-means then runs as many rounds as it needs, until no point changes group.
 
    </details>
 
-4. <!-- q: gap id="81e825ad" answers="dendrogram" -->
-   Fill in the gap. Hierarchical clustering produces a tree-like diagram called a ___.
+3. <!-- q: mcq id="2ed50bd9" -->
+   When does K-means stop?
+
+   - [ ] After exactly k rounds
+   - [x] When a round of assigning leaves every point in the same group
+   - [ ] When the WCSS reaches 0
 
    <details><summary>Answer</summary>
 
-   A dendrogram. It shows how the points are grouped at every level, from single points up to one big cluster.
-
-   </details>
-
-5. <!-- q: mcq id="8145e0fb" -->
-   Which algorithm fits the data as a mixture of Gaussian distributions?
-
-   - [ ] DBSCAN
-   - [ ] Agglomerative
-   - [x] Gaussian Mixture Model (GMM)
-   - [ ] Fuzzy C-Means
-
-   <details><summary>Answer</summary>
-
-   The GMM, which is distribution-based. It assigns each point by likelihood, so clusters can overlap.
+   When nothing changes. If no point switches group, the centroids don't move, so another round would give the same answer.
 
    </details>
 
@@ -352,11 +257,11 @@ Work each one out on paper first, then answer.
 ## Before moving on
 <!-- bite: cd8625fa-b005-4c6b-b9c5-ff8d4f6b26c9 -->
 
-Clustering groups similar unlabelled points. Centroid-based (K-means), density-based (DBSCAN), connectivity-based (hierarchical), distribution-based (GMM) and fuzzy (Fuzzy C-Means) form clusters in different ways.
+Clustering groups similar unlabelled points. K-means repeats two steps, assign each point to its nearest centroid and move each centroid to its group's mean, until nothing changes. It needs k up front, can get stuck after a bad start, and is pulled about by outliers, which K-medoid resists.
 
-**Next:** [[machine-learning/06-classical-ml/18-clustering-2|Clustering 2]]. K-Means needs us to choose k first, and clustering has no correct answers to compare with. Next: how to choose k and check the result.
+**Next:** [[machine-learning/06-classical-ml/27-clustering-2|Clustering 2]]. K-means is one of five kinds of clustering. Next: the other four.
 
 ## About this lesson
 <!-- bite: 441e31d0-0c0b-43e3-a3bc-09bd018307bd -->
 
-**Level:** Intermediate. **Covers:** what clustering is, the five types of clustering methods with their pros and cons, K-means worked by hand (a first round, convergence, a bad start that gets stuck, the mean against the medoid), and applications. Part 1 of 2 on clustering. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. The new examples' numbers are asserted by `scripts/diagrams/ml_more_examples_4.py`.
+**Level:** Intermediate. **Covers:** what clustering is, the types of clustering methods, centroid-based clustering, and K-means worked by hand (a first round, convergence, a bad start that gets stuck, the mean against the medoid). Part 1 of 3 on clustering. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. The examples' numbers are asserted by `scripts/diagrams/ml_more_examples_4.py`. Split from the longer lesson on 2026-12-04, so each part fits one sitting.

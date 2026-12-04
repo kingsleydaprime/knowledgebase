@@ -136,7 +136,7 @@ Past question 5(b) in the [[machine-learning/question-bank|question bank]] gives
 
 ILP induces readable if-then rules from background knowledge, positive examples and negative examples, using logic programming.
 
-**Next:** [[machine-learning/06-classical-ml/21-pattern-recognition-1|Pattern Recognition 1]]. We have now seen many kinds of models. The last four lessons of this section step back and look at them all as pattern recognition, and ask how to compare them fairly.
+**Next:** [[machine-learning/06-classical-ml/31-pattern-recognition-1|Pattern Recognition 1]]. We have now seen many kinds of models. The last four lessons of this section step back and look at them all as pattern recognition, and ask how to compare them fairly.
 
 ## About this lesson
 <!-- bite: 10c9eeb1-f523-4740-80d1-2c6767e0c8ed -->

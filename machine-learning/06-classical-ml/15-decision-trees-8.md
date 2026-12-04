@@ -2,14 +2,14 @@
 id: db728c1f-21ef-4d34-942b-12b335ee0bc2
 ---
 
-# Decision Trees 6: Pruning, Strengths and Ensembles
+# Decision Trees 8: Pruning, Strengths and Ensembles
 
 Pruning is how we stop a decision tree from over-fitting. If we let the tree grow until every leaf is pure, it fits the training data too closely and will not generalize well.
 
 ## Before you start
 <!-- bite: 74f478d0-7a92-454c-ac1b-e9c73fb71d57 -->
 
-You should be able to build a tree with entropy or Gini ([[machine-learning/06-classical-ml/08-decision-trees-4|Decision Trees 4]]) and know what over-fitting means ([[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting]]).
+You should be able to build a tree with entropy or Gini ([[machine-learning/06-classical-ml/12-decision-trees-5|Decision Trees 5]]) and know what over-fitting means ([[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting]]).
 
 After this lesson you will be able to:
 
@@ -322,9 +322,9 @@ Past question 6(b) in the [[machine-learning/question-bank|question bank]] asks 
 
 Pruning stops a tree memorising its training data. Trees are easy to interpret and need little data preparation, but they over-fit and have high variance. Many trees together (random forests, boosting) fix most of that.
 
-**Next:** [[machine-learning/06-classical-ml/11-naive-bayes-1|Naive Bayes]]. KNN used distance and decision trees used questions. Naive Bayes uses probability.
+**Next:** [[machine-learning/06-classical-ml/16-naive-bayes-1|Naive Bayes]]. KNN used distance and decision trees used questions. Naive Bayes uses probability.
 
 ## About this lesson
 <!-- bite: 5e918c84-ef8d-48da-97e5-400005ddd3f6 -->
 
-**Level:** Intermediate. **Covers:** pre-pruning and post-pruning, advantages, disadvantages and applications of decision trees, random forests and gradient boosting, with four worked examples (a forest's vote, a forest's average, a bootstrap sample, two rounds of boosting). Part 6 of 6 on decision trees. The ensembles part comes from the roadmap.sh machine-learning roadmap, not the class notes. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. Their numbers are asserted by `scripts/diagrams/ml_more_examples_2.py`.
+**Level:** Intermediate. **Covers:** pre-pruning and post-pruning, advantages, disadvantages and applications of decision trees, random forests and gradient boosting, with four worked examples (a forest's vote, a forest's average, a bootstrap sample, two rounds of boosting). Part 8 of 8 on decision trees. The ensembles part comes from the roadmap.sh machine-learning roadmap, not the class notes. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. Their numbers are asserted by `scripts/diagrams/ml_more_examples_2.py`.

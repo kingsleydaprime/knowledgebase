@@ -321,7 +321,7 @@ def nb1_examples():
                 'Normal has never seen a .exe, so its factor is 0/6 and the whole Normal score is 0, whatever the other '
                 'clues say; spam gets probability 1',
                 [('Spam', TRUE, ['0.4', '3/4', '2/4', '2/4'], s4), ('Normal', ACCENT, ['0.6', '2/6', '5/6', '0/6'], n4)],
-                'One zero wipes out Normal: spam gets probability 1', 'Too sure. Naive Bayes 2 fixes this by adding one.')
+                'One zero wipes out Normal: spam gets probability 1', 'Too sure. Naive Bayes 3 fixes this by adding one.')
 
 
 def nb2_examples():

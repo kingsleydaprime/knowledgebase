@@ -37,7 +37,7 @@ The real SSG 535 (Introduction to Machine Learning) first-semester exam for 2025
 
 **a) Evaluate decision trees (2 marks).**
 
-A decision tree is a supervised learning method that makes a decision by asking a chain of if/else questions about the data. It has a root node, branches, internal nodes and leaf nodes. Each internal node tests one attribute, each branch is one answer to that test, and each leaf gives the final result. It can be used for classification and regression. Its strengths are that it is easy to understand and to draw, and it needs little data preparation. Its weaknesses are that it overfits easily if it grows too deep (pruning helps) and a small change in the data can change the whole tree. (See [[machine-learning/06-classical-ml/05-decision-trees-1|Decision Trees 1]] and [[machine-learning/06-classical-ml/10-decision-trees-6|Decision Trees 6]].)
+A decision tree is a supervised learning method that makes a decision by asking a chain of if/else questions about the data. It has a root node, branches, internal nodes and leaf nodes. Each internal node tests one attribute, each branch is one answer to that test, and each leaf gives the final result. It can be used for classification and regression. Its strengths are that it is easy to understand and to draw, and it needs little data preparation. Its weaknesses are that it overfits easily if it grows too deep (pruning helps) and a small change in the data can change the whole tree. (See [[machine-learning/06-classical-ml/08-decision-trees-1|Decision Trees 1]] and [[machine-learning/06-classical-ml/15-decision-trees-8|Decision Trees 8]].)
 
 **b) Find the best attribute for the root node and build the tree (13 marks).**
 
@@ -146,7 +146,7 @@ All 10 days are classified correctly by this tree, because every leaf is pure.
 4. **Senior** tests **Credit Rating**: Fair → Yes, Excellent → No.
 5. Every branch is labelled with its value, and every leaf says Yes or No.
 
-**Revise:** [[machine-learning/06-classical-ml/05-decision-trees-1|Decision Trees 1]], [[machine-learning/06-classical-ml/06-decision-trees-2|Decision Trees 2]], [[machine-learning/06-classical-ml/07-decision-trees-3|Decision Trees 3]], [[machine-learning/06-classical-ml/10-decision-trees-6|Decision Trees 6]].
+**Revise:** [[machine-learning/06-classical-ml/08-decision-trees-1|Decision Trees 1]] and [[machine-learning/06-classical-ml/09-decision-trees-2|Decision Trees 2]], [[machine-learning/06-classical-ml/10-decision-trees-3|Decision Trees 3]], [[machine-learning/06-classical-ml/11-decision-trees-4|Decision Trees 4]], [[machine-learning/06-classical-ml/15-decision-trees-8|Decision Trees 8]].
 
 </details>
 
@@ -341,7 +341,7 @@ $$
 
 <details><summary>Solution</summary>
 
-**a) Instance-based learning for predicting customer purchase behaviour.** (See [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]] and [[machine-learning/06-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]].)
+**a) Instance-based learning for predicting customer purchase behaviour.** (See [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]] and [[machine-learning/06-classical-ml/04-k-nearest-neighbours-4|K-Nearest Neighbours 4]].)
 
 **How it differs from model-based learning.**
 
@@ -362,7 +362,7 @@ $$
 
 **Ways to reduce the problems:** scale the features, remove useless features, choose k with cross-validation, and use faster search structures or a smaller sample of representative customers.
 
-**b) Linear classifier or kernel-based model (SVM) for complex non-linear data.** (See [[machine-learning/06-classical-ml/16-kernel-machines|Kernel Machines]].)
+**b) Linear classifier or kernel-based model (SVM) for complex non-linear data.** (See [[machine-learning/06-classical-ml/25-kernel-machines-2|Kernel Machines 2]].)
 
 A linear classifier separates the classes with a straight line (or flat plane). A kernel machine such as an SVM uses a kernel function to work as if the data were moved into a higher-dimensional space where a clean separation exists, without actually calculating the new coordinates (the kernel trick). Common kernels are linear, polynomial and RBF.
 
@@ -381,7 +381,7 @@ A linear classifier separates the classes with a straight line (or flat plane). 
 
 **Conclusion:** if the data is truly complex and non-linear and the dataset is small to medium, use the kernel-based SVM. If the dataset is very large, or we need an easy explanation, start with the linear classifier and move to a kernel model only if the linear one performs badly.
 
-**Revise:** [[machine-learning/06-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]] and [[machine-learning/06-classical-ml/16-kernel-machines|Kernel Machines]].
+**Revise:** [[machine-learning/06-classical-ml/04-k-nearest-neighbours-4|K-Nearest Neighbours 4]] and [[machine-learning/06-classical-ml/25-kernel-machines-2|Kernel Machines 2]].
 
 </details>
 
@@ -398,7 +398,7 @@ A linear classifier separates the classes with a straight line (or flat plane). 
 
 <details><summary>Solution</summary>
 
-**a) Customer segmentation for a telecommunications company.** The features are monthly call duration, data usage, number of SMS messages and monthly billing amount. (See [[machine-learning/06-classical-ml/17-clustering-1|Clustering 1]] and [[machine-learning/06-classical-ml/18-clustering-2|Clustering 2]].)
+**a) Customer segmentation for a telecommunications company.** The features are monthly call duration, data usage, number of SMS messages and monthly billing amount. (See [[machine-learning/06-classical-ml/26-clustering-1|Clustering 1]] and [[machine-learning/06-classical-ml/28-clustering-3|Clustering 3]].)
 
 **i) How clustering helps the company.**
 
@@ -422,7 +422,7 @@ With these groups the company can design different marketing for each: a big dat
 2. **Algorithm selection:** use K-Means as the main method. Choose k using the elbow method (plot the total within-cluster distance for different k and pick the point where it stops dropping quickly), and optionally confirm with a dendrogram from hierarchical clustering on a sample.
 3. **Evaluation of cluster quality:** use the silhouette score, which measures how close each customer is to its own cluster compared with the nearest other cluster (closer to 1 is better). Also check that clusters are stable when run again with different starting centroids or a different sample. Finally, check that the groups make business sense: look at the average values of each group and see if each one can be described and used by the marketing team.
 
-**b) ILP: finding a rule for sibling(X, Y).** (See [[machine-learning/06-classical-ml/20-inductive-logic-programming|Inductive Logic Programming]].)
+**b) ILP: finding a rule for sibling(X, Y).** (See [[machine-learning/06-classical-ml/30-inductive-logic-programming|Inductive Logic Programming]].)
 
 **What we know.** The background knowledge says that mary is the mother of john and anna, and paul is the father of john and anna. The two rules say that a mother or a father is a parent. So from the background, parent(mary, john), parent(mary, anna), parent(paul, john) and parent(paul, anna) are all true.
 
@@ -438,7 +438,7 @@ In words: X is a sibling of Y if some person Z is a parent of both of them, and 
 
 **Check.** sibling(john, anna) is true (Z = mary, john is not anna). sibling(anna, john) is true. sibling(john, john) is false because of X = Y, so the negative example is not covered. The rule covers all positives and no negatives.
 
-**Revise:** [[machine-learning/06-classical-ml/17-clustering-1|Clustering 1]], [[machine-learning/06-classical-ml/18-clustering-2|Clustering 2]] and [[machine-learning/06-classical-ml/20-inductive-logic-programming|Inductive Logic Programming]].
+**Revise:** [[machine-learning/06-classical-ml/26-clustering-1|Clustering 1]], [[machine-learning/06-classical-ml/28-clustering-3|Clustering 3]] and [[machine-learning/06-classical-ml/30-inductive-logic-programming|Inductive Logic Programming]].
 
 </details>
 
@@ -465,7 +465,7 @@ In words: X is a sibling of Y if some person Z is a parent of both of them, and 
 
 To fix Model A we could use a simpler model, get more training data, remove unneeded features, use cross-validation, or add regularization (or pruning, if it is a decision tree).
 
-**b) Workflow for predicting student academic performance with a decision tree.** (See [[machine-learning/06-classical-ml/05-decision-trees-1|Decision Trees 1]] and [[machine-learning/06-classical-ml/10-decision-trees-6|Decision Trees 6]].)
+**b) Workflow for predicting student academic performance with a decision tree.** (See [[machine-learning/06-classical-ml/08-decision-trees-1|Decision Trees 1]] and [[machine-learning/06-classical-ml/15-decision-trees-8|Decision Trees 8]].)
 
 **i) Data preprocessing**
 
@@ -486,7 +486,7 @@ To fix Model A we could use a simpler model, get more training data, remove unne
 - Build a confusion matrix and calculate accuracy, precision, recall and F1-score. Recall for the "fail" class is especially useful, because we want to catch students who are at risk.
 - Compare training and test accuracy. If training is much higher than test, the tree is overfitting (as with Model A) and needs more pruning.
 
-**Revise:** [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting]] and [[machine-learning/06-classical-ml/10-decision-trees-6|Decision Trees 6]].
+**Revise:** [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting]] and [[machine-learning/06-classical-ml/15-decision-trees-8|Decision Trees 8]].
 
 </details>
 

@@ -2,21 +2,20 @@
 id: d9e1f26e-ab36-4302-a7eb-52d6ed7bf5e3
 ---
 
-# Decision Trees 1: The Tree, Entropy and Information Gain
+# Decision Trees 1: The Tree and Entropy
 
 A decision tree makes a decision by asking questions about the features, one after another.
 
 ## Before you start
 <!-- bite: f448c51b-02eb-4bf7-a2f4-198f48d40e39 -->
 
-You should know what classification is ([[machine-learning/01-foundations-of-ml/04-types-of-learning-1|What ML Is]]). You need logarithms in base 2: log₂(0.5) = −1, and your calculator does the rest.
+You should know what classification is ([[machine-learning/01-foundations-of-ml/04-types-of-learning-1|What ML Is]]). You need logarithms in base 2: $\log_2(0.5) = -1$, and your calculator does the rest.
 
 After this lesson you will be able to:
 
 - name the parts of a decision tree;
 - say what ID3, C4.5 and CART use to choose a split;
-- calculate entropy for two or three classes, and information gain for an attribute, including groups of different sizes;
-- compare two attributes by their information gain and pick the better split.
+- calculate entropy for two or three classes.
 
 ## What a decision tree is
 <!-- bite: b4f01f74-84a9-4d80-9b09-b7d74478cb9b -->
@@ -62,7 +61,7 @@ There are multiple ways to select the best attribute at each node:
 
 When building a decision tree, the big question is: which attribute should we ask about first? Entropy and information gain help us answer this.
 
-In class, this part comes under **information theory**. All its decision tree calculations are in these lessons: the entropy and information gain formulas here, Play Tennis worked by hand in [[machine-learning/06-classical-ml/06-decision-trees-2|Decision Trees 2]] and [[machine-learning/06-classical-ml/07-decision-trees-3|3]], and entropy against Gini in [[machine-learning/06-classical-ml/09-decision-trees-5|Decision Trees 5]].
+In class, this part comes under **information theory**. All its decision tree calculations are in these lessons: the entropy and information gain formulas here, Play Tennis worked by hand in [[machine-learning/06-classical-ml/10-decision-trees-3|Decision Trees 3]] and [[machine-learning/06-classical-ml/11-decision-trees-4|4]], and entropy against Gini in [[machine-learning/06-classical-ml/14-decision-trees-7|Decision Trees 7]].
 
 ## Entropy
 <!-- bite: 6de61aa5-6eb6-445c-9ab4-fe80b75e7e66 -->
@@ -152,93 +151,6 @@ Each class gives one term. Here all three terms happen to be 0.5.
 
 ![A bar split into Yes one half, No one quarter and Maybe one quarter. Their terms are 0.5 each, so the entropy is 1.5, more than 1, which three classes allow; the most is log2 of 3, about 1.585.](../images/dt-ex3-three-classes.svg)
 
-Next: with entropy in hand, we can measure how much a split helps.
-
-## Information gain
-<!-- bite: 8cdddcd1-6ba3-4c4e-95af-2f97446f0556 -->
-
-**Information Gain** is the difference in entropy before and after a split on a given attribute.
-
-> **Note:** The attribute with the highest information gain will produce the best split as it's doing the best job at classifying the training data according to its target classification.
-
-## The information gain formula
-<!-- bite: 0ce30787-aedd-478e-8d67-8a3b1e814fa9 -->
-
-Mathematical representation:
-
-$$
-IG(S, a) = Entropy(S) - \sum_{v} \frac{|S_v|}{|S|} Entropy(S_v)
-$$
-
-where:
-
-- **a** – specific attribute or class label
-- **S** – the data set (all the data before the split)
-- **S\_v** – the part of S that has value v for attribute a
-- **|S\_v|/|S|** – The proportion of values in S\_v, to the number of values in the data set S
-
-## Worked example 4: comparing two attributes
-<!-- bite: ad17d7d5-8489-46f6-afcb-8c28ff6b04fc -->
-
-A set has 4 Yes and 4 No, so its entropy is 1 (example 1). Which attribute is the better first question, Windy or Sunny?
-
-**Windy** splits it into Windy = Yes: 3 Yes, 1 No, and Windy = No: 1 Yes, 3 No. Each group has entropy
-
-$$
--\left(\tfrac{3}{4}\log_2\tfrac{3}{4} + \tfrac{1}{4}\log_2\tfrac{1}{4}\right) = 0.311 + 0.5 = 0.811
-$$
-
-Each group holds 4 of the 8, a weight of $\frac{1}{2}$:
-
-$$
-IG(S, Windy) = 1 - \left(\tfrac{1}{2} \times 0.811 + \tfrac{1}{2} \times 0.811\right) = 1 - 0.811 = 0.189
-$$
-
-**Sunny** splits it into two groups of 2 Yes and 2 No. Both have entropy 1, so
-
-$$
-IG(S, Sunny) = 1 - \left(\tfrac{1}{2} \times 1 + \tfrac{1}{2} \times 1\right) = 0
-$$
-
-Windy has the higher gain, so it is the better split. Sunny's groups are just as mixed as the whole set: asking about Sunny tells us nothing.
-
-## Seeing example 4
-<!-- bite: 19a6834c-2ddf-4584-8c69-910fc00254a7 -->
-
-Left, Windy: each group leans one way, gain 0.189. Right, Sunny: each group is still half and half, gain 0.
-
-![Two splits of 4 Yes and 4 No. Windy gives 3 Yes 1 No and 1 Yes 3 No, entropy 0.811 each, gain 0.189. Sunny gives 2 Yes 2 No twice, entropy 1 each, gain 0. Windy is the better split.](../images/dt-ex4-compare.svg)
-
-## Worked example 5: groups of different sizes
-<!-- bite: d4dafe29-7645-4bb9-bce7-9fae11e07a93 -->
-
-A set has 6 Yes and 4 No. Its entropy is
-
-$$
--\left(0.6 \log_2 0.6 + 0.4 \log_2 0.4\right) = 0.442 + 0.529 = 0.971
-$$
-
-An attribute splits it into a group of 4 (4 Yes, 0 No) and a group of 6 (2 Yes, 4 No). The first is pure, entropy 0. The second has entropy
-
-$$
--\left(\tfrac{2}{6}\log_2\tfrac{2}{6} + \tfrac{4}{6}\log_2\tfrac{4}{6}\right) = 0.528 + 0.390 = 0.918
-$$
-
-Now the weights matter: $\frac{|S_v|}{|S|}$ is $\frac{4}{10}$ for the first group and $\frac{6}{10}$ for the second.
-
-$$
-IG = 0.971 - \left(\tfrac{4}{10} \times 0 + \tfrac{6}{10} \times 0.918\right) = 0.971 - 0.551 = 0.420
-$$
-
-The common slip is to average the two entropies equally, $\frac{0 + 0.918}{2} = 0.459$, which gives the wrong gain, 0.512. The bigger group must count more.
-
-## Seeing example 5
-<!-- bite: 2e566666-5ff5-40ca-8b8d-0dafa230b95b -->
-
-The two groups have different sizes, so each line carries its weight.
-
-![A split of 6 Yes and 4 No (entropy 0.971) into 4 Yes 0 No with weight 4/10 and entropy 0, and 2 Yes 4 No with weight 6/10 and entropy 0.918. The weighted entropy after is 0.551, so the gain is 0.420.](../images/dt-ex5-weighted.svg)
-
 ## Check your understanding
 <!-- bite: ed352f81-72af-4ed9-bff2-b55c880c3556 -->
 
@@ -253,16 +165,7 @@ Try each one before you open the answer.
 
    </details>
 
-2. <!-- q: exact id="c64236d5" answer="0.5" accept="1/2" tolerance="0.001" -->
-   A set S has entropy 1. An attribute splits it into two halves, each with entropy 0.5. What is the information gain?
-
-   <details><summary>Answer</summary>
-
-   IG = 1 − [(½ × 0.5) + (½ × 0.5)] = 1 − 0.5 = 0.5.
-
-   </details>
-
-3. <!-- q: mcq id="dad93b27" -->
+2. <!-- q: mcq id="dad93b27" -->
    Which decision tree algorithm uses Gini impurity?
 
    - [ ] ID3
@@ -275,7 +178,7 @@ Try each one before you open the answer.
 
    </details>
 
-4. <!-- q: mcq id="066f54b7" -->
+3. <!-- q: mcq id="066f54b7" -->
    Where in a decision tree is the final decision or prediction made?
 
    - [ ] Root node
@@ -285,15 +188,6 @@ Try each one before you open the answer.
    <details><summary>Answer</summary>
 
    The leaf node, also called a terminal node. The root node stands for the whole dataset, and internal nodes are where decisions on features are made.
-
-   </details>
-
-5. <!-- q: open id="d7173c82" -->
-   At a node, why do we split on the attribute with the highest information gain?
-
-   <details><summary>Answer</summary>
-
-   Information gain is how much the entropy drops after the split. The highest gain leaves the smallest entropy, so the groups after the split are the purest. That attribute does the best job of separating the classes.
 
    </details>
 
@@ -320,16 +214,7 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
-3. <!-- q: exact id="9000ca6c" answer="1" accept="one" -->
-   A set of 4 Yes and 4 No is split into one group of 4 Yes and one group of 4 No. What is the information gain?
-
-   <details><summary>Answer</summary>
-
-   1. The entropy before is 1, and both groups after are pure (entropy 0), so IG = 1 − 0 = 1, the most possible for two classes.
-
-   </details>
-
-4. <!-- q: exact id="e2b81c5d" answer="1.58496" sigfigs="3" -->
+3. <!-- q: exact id="e2b81c5d" answer="1.58496" sigfigs="3" -->
    A set has 3 Yes, 3 No and 3 Maybe. What is its entropy?
 
    <details><summary>Answer</summary>
@@ -338,23 +223,14 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
-5. <!-- q: exact id="7f40d9a6" answer="0.311278" sigfigs="2" -->
-   A set of 4 Yes and 4 No (entropy 1) is split into a group of 2 Yes, 0 No and a group of 2 Yes, 4 No. The second group's entropy is 0.918. What is the information gain?
-
-   <details><summary>Answer</summary>
-
-   About 0.31. The weights are $\frac{2}{8}$ and $\frac{6}{8}$. $IG = 1 - \left(\frac{2}{8} \times 0 + \frac{6}{8} \times 0.918\right) = 1 - 0.689 = 0.311$.
-
-   </details>
-
 ## Before moving on
 <!-- bite: 6aa6b979-14d5-47c2-a8d4-4cf74d18e5f3 -->
 
-A decision tree is a hierarchy of if/else questions. Entropy measures how mixed a set is, and information gain is how much the entropy drops after a split. The attribute with the highest information gain is the best split.
+A decision tree is a hierarchy of if/else questions. Entropy measures how mixed a set is: 0 when it holds one class, 1 for an even two-class set, and up to $\log_2$ of the number of classes in general.
 
-**Next:** [[machine-learning/06-classical-ml/06-decision-trees-2|Decision Trees 2]]. Now we use these two formulas to build a whole tree by hand, on the Play Tennis data.
+**Next:** [[machine-learning/06-classical-ml/09-decision-trees-2|Decision Trees 2]]. Entropy says how mixed one set is. Next: how much a split lowers it, which is information gain.
 
 ## About this lesson
 <!-- bite: 6cd8087e-24e4-4803-a0ad-7f63cbafdd97 -->
 
-**Level:** Intermediate. **Covers:** the parts of a decision tree, ID3, C4.5 and CART, entropy and information gain, with five worked examples (pure and even sets, an uneven set, three classes, comparing two attributes, groups of different sizes). Part 1 of 4 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. Their numbers are asserted by `scripts/diagrams/ml_more_examples.py`.
+**Level:** Intermediate. **Covers:** the parts of a decision tree, ID3, C4.5 and CART, and entropy, with three worked examples (pure and even sets, an uneven set, three classes). Part 1 of 8 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. Their numbers are asserted by `scripts/diagrams/ml_more_examples.py`. Split from the longer lesson on 2026-12-04, so each part fits one sitting.

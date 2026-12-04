@@ -9,7 +9,7 @@ Pattern recognition is the ability to classify patterns in data and in the envir
 ## Before you start
 <!-- bite: 5d4efb29-f24a-44f3-b5a6-217c7a41a202 -->
 
-You should have met at least one classifier in this section, such as [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]], and the idea of grouping without labels from [[machine-learning/06-classical-ml/17-clustering-1|Clustering 1]].
+You should have met at least one classifier in this section, such as [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]], and the idea of grouping without labels from [[machine-learning/06-classical-ml/26-clustering-1|Clustering 1]].
 
 After this lesson you will be able to:
 
@@ -49,7 +49,7 @@ Once every example is a list of features, a pattern is just a region where simil
 Your notes say pattern recognition involves two jobs:
 
 1. **Classification**: the process of putting items into categories. The categories are known in advance, and the system learns them from labelled examples. "Is this mango ripe or unripe?" This is supervised learning.
-2. **Clustering**: the system groups similar things together *without any labels*. Nobody tells it the categories; it finds the groups itself. "Here are 1,000 customers; which ones behave alike?" This is unsupervised learning, the subject of [[machine-learning/06-classical-ml/17-clustering-1|Clustering 1]].
+2. **Clustering**: the system groups similar things together *without any labels*. Nobody tells it the categories; it finds the groups itself. "Here are 1,000 customers; which ones behave alike?" This is unsupervised learning, the subject of [[machine-learning/06-classical-ml/26-clustering-1|Clustering 1]].
 
 Most of this lesson and the next is about classification, because that's where the course spends its time.
 
@@ -73,7 +73,7 @@ Your notes describe learning as the phenomenon through which a system gets train
 1. **The training set** is used to build the model. It's the set of images or data used to train the system, usually about 80% of the dataset.
 2. **The testing set** is used to test the system. It's the data used to check whether the system produces the correct output after being trained.
 
-The two must be kept apart. If you test on the same examples you trained on, you only learn whether the system *memorised* them, not whether it can handle new ones. (Lesson 24 shows a published paper that made exactly this mistake.) [[machine-learning/03-working-with-data/03-train-val-test-splits|Train, Validation and Test Splits]] covers the split in depth.
+The two must be kept apart. If you test on the same examples you trained on, you only learn whether the system *memorised* them, not whether it can handle new ones. (Parametric and Non-Parametric Classifiers 4 shows a published paper that made exactly this mistake.) [[machine-learning/03-working-with-data/03-train-val-test-splits|Train, Validation and Test Splits]] covers the split in depth.
 
 ## Data and information
 <!-- bite: 7da05fe2-c575-4b56-9d93-ed3868a737f1 -->
@@ -202,7 +202,7 @@ You're done when you can define pattern recognition, name its two jobs and the f
 
 Recap: pattern recognition classifies patterns in data by finding similarities and regularities. It involves classification (known categories, labels) and clustering (no labels). A good system recognises familiar and unfamiliar objects, from any angle, even partly hidden. The data is split into a training set (about 80%) and a testing set. The steps are data collection, feature choice, model choice, training and evaluation.
 
-Next, [[machine-learning/06-classical-ml/22-pattern-recognition-2|Pattern Recognition 2]] covers the phases a system goes through, and the three families of model: statistical, structural and neural.
+Next, [[machine-learning/06-classical-ml/32-pattern-recognition-2|Pattern Recognition 2]] covers the phases a system goes through, and the first of three families of model, statistical models.
 
 ## Related
 <!-- bite: 8497bbcb-11dc-4031-8505-077ffb28c9d4 -->
@@ -213,6 +213,6 @@ Next, [[machine-learning/06-classical-ml/22-pattern-recognition-2|Pattern Recogn
 ## About this lesson
 <!-- bite: ad0f9918-8445-4a69-912b-b6efdbbca8c9 -->
 
-**Level:** introductory. Lesson 21 of the classical ML section, part 1 of 2 on pattern recognition. It covers the definition, classification and clustering, the features of a good system, training and testing sets, data and information, and the steps of pattern recognition.
+**Level:** introductory. Lesson 31 of the classical ML section, part 1 of 3 on pattern recognition. It covers the definition, classification and clustering, the features of a good system, training and testing sets, data and information, and the steps of pattern recognition.
 
 **Source:** University of Lagos SSG 518 (Artificial Intelligence II) class notes, *Pattern Recognition* (07/02/26), weeks 5–6 of the course outline. The diagram is drawn by `scripts/diagrams/ml_pattern_recognition.py`.

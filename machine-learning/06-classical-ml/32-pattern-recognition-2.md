@@ -2,28 +2,28 @@
 id: 380b91da-5a66-4022-a351-adc16ce4d7ca
 ---
 
-# Pattern Recognition 2: Phases and the Three Kinds of Model
+# Pattern Recognition 2: The Four Phases and Statistical Models
 
-A pattern-recognition system goes through four phases (preprocessing, training, testing and deployment), and its model is one of three kinds: statistical, structural or neural.
+A pattern-recognition system goes through four phases, and a statistical model such as the nearest-mean classifier learns from averages and probability.
 
 ## Before you start
 <!-- bite: d34eae74-077d-4e93-ba10-305c0dac6e16 -->
 
-Read [[machine-learning/06-classical-ml/21-pattern-recognition-1|Pattern Recognition 1]] first. You need features, the training and testing sets, and the five steps. The worked example uses Euclidean distance from [[machine-learning/06-classical-ml/03-distance-measures|Distance Measures]].
+Read [[machine-learning/06-classical-ml/31-pattern-recognition-1|Pattern Recognition 1]] first. You need features, the training and testing sets, and the five steps. The worked examples use Euclidean distance from [[machine-learning/06-classical-ml/05-distance-measures|Distance Measures]].
 
 After this lesson you will be able to:
 
 1. name and describe the four phases of the pattern-recognition process;
-2. describe statistical, structural and neural-network models, with the advantages and disadvantages of each;
-3. classify a new example by hand with a minimum-distance (nearest-mean) classifier, with two or three classes, and find its boundary;
-4. choose a kind of model for a described problem.
+2. tell parameters from hyperparameters;
+3. describe statistical models, with their advantages and disadvantages;
+4. classify a new example by hand with a minimum-distance (nearest-mean) classifier, with two or three classes, and find its boundary.
 
 ## What this lesson covers
 <!-- bite: bc594927-f673-46ab-a0cd-bc2e5120b7a1 -->
 
-Lesson 21 gave you the steps for *building* a pattern-recognition system. Your notes also describe the **phases** of the process, which follow the system from raw data all the way to being used for real. And in step 3, model choice, there are three broad families of model to choose from.
+Pattern Recognition 1 gave you the steps for *building* a pattern-recognition system. Your notes also describe the **phases** of the process, which follow the system from raw data all the way to being used for real. And in step 3, model choice, there are three broad families of model to choose from.
 
-This lesson covers both, and works one simple statistical model by hand, so the word "model" stops being abstract.
+This lesson covers the phases and the first family, statistical models, and works one simple statistical model by hand, so the word "model" stops being abstract. The other two families come in Pattern Recognition 3.
 
 ## Think of it like this
 <!-- bite: 769fc459-e1ec-48f5-b861-8480132251f8 -->
@@ -50,7 +50,7 @@ Two words in phase 2 need explaining. **Parameters** are the numbers the model l
 ## Model 1: statistical models
 <!-- bite: 4ff0d416-14b6-484e-9d2d-6a207eda285d -->
 
-Your notes describe statistical models as based on mathematics and probability, classifying data based on its features. Examples include the Bayes classifier and Gaussian models. [[machine-learning/06-classical-ml/11-naive-bayes-1|Naive Bayes]] from this section is one.
+Your notes describe statistical models as based on mathematics and probability, classifying data based on its features. Examples include the Bayes classifier and Gaussian models. [[machine-learning/06-classical-ml/16-naive-bayes-1|Naive Bayes]] from this section is one.
 
 **Advantages:**
 
@@ -62,7 +62,7 @@ Your notes describe statistical models as based on mathematics and probability, 
 1. They require large training data.
 2. Their performance drops when the assumptions about the data's distribution are wrong.
 
-That second disadvantage is the whole subject of lesson 23. Hold on to it.
+That second disadvantage is the whole subject of [[machine-learning/06-classical-ml/35-parametric-and-non-parametric-classifiers-2|Parametric and Non-Parametric Classifiers 2]]. Hold on to it.
 
 ## Worked example 1: a nearest-mean model
 <!-- bite: c879791a-f219-4476-b84f-cc5928962857 -->
@@ -94,7 +94,7 @@ Here are the mangoes, the two means and the new mango on one plot.
 
 ![A scatter plot of mangoes by sweetness (across) and firmness (up): ripe mangoes at (8, 3), (9, 2) and (7, 4) with mean (8, 3); unripe at (3, 8), (2, 9) and (4, 7) with mean (3, 8); the new mango at (6, 5) is 2.83 from the ripe mean and 4.24 from the unripe mean, so it is classed ripe.](../images/pr-mango-nearest-mean.svg)
 
-Compare it with [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|KNN]], which keeps every training point. The nearest-mean classifier throws the points away after training and keeps only one mean per class. That's very fast and very small, but it assumes each class is one round blob around its mean. Lesson 23 shows what happens when that's false.
+Compare it with [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|KNN]], which keeps every training point. The nearest-mean classifier throws the points away after training and keeps only one mean per class. That's very fast and very small, but it assumes each class is one round blob around its mean. Parametric and Non-Parametric Classifiers 2 shows what happens when that's false.
 
 ## Worked example 2: three classes
 <!-- bite: 0aad5a4e-eaba-4ad1-90ac-0f921b271718 -->
@@ -132,56 +132,6 @@ The red line is the boundary. Everything below it is closer to the ripe mean.
 
 ![The ripe mean (8, 3) and unripe mean (3, 8) with the boundary line firmness = sweetness between them. The mango (5, 5) is on the line, 13 from each; the mango (6, 5) is below it, 8 from ripe against 18 from unripe.](../images/pr2-ex3-boundary.svg)
 
-## Model 2: structural models
-<!-- bite: cde3edd5-7c3e-464e-b3d1-b455e7088870 -->
-
-Your notes describe structural models, also called **syntactic** models, as representing patterns using symbols and relationships, similar to grammar rules.
-
-Instead of numbers, a structural model breaks a pattern into simple parts, called **primitives**, and describes how they fit together. A house in a drawing might be: *a triangle above a square, sharing its top edge*. A handwritten letter A: *two slanted strokes meeting at the top, joined by a horizontal stroke in the middle*. Recognising a pattern means checking whether the parts and their relationships match the rule, much as a grammar checks whether a sentence is well formed.
-
-## Structural models: advantages and disadvantages
-<!-- bite: ad85724c-4607-4b00-b1d8-7d2921b7b4f2 -->
-
-Here's what your notes say structural models are good and bad at.
-
-**Advantages:**
-
-1. Good for complex patterns with a clear structure, such as characters, chemical diagrams or circuit drawings.
-2. They can represent relationships between pattern components, which a list of numbers can't.
-
-**Disadvantages:**
-
-1. They are computationally complex.
-2. The grammar rules are difficult to design.
-
-## Model 3: neural network models
-<!-- bite: 5704a724-164c-4e14-9db9-f28c8ef4db68 -->
-
-Your notes describe neural network models as imitating the human brain and learning patterns automatically. You don't write any rules or choose a distribution; the network adjusts its weights from many labelled examples until it gives the right outputs. [[machine-learning/08-deep-learning/01-neural-network-fundamentals|Neural Network Fundamentals]] covers how.
-
-**Advantages** (from your notes):
-
-1. High accuracy.
-2. They can handle noisy and complex data, such as photos and speech.
-
-**Disadvantages** (the notes are cut off here, so these are the standard ones):
-
-1. They need a lot of training data and computing power.
-2. They are hard to interpret: you can't easily say *why* the network made a decision.
-
-## Choosing a kind of model
-<!-- bite: a2ebdb00-2bc6-4127-921d-c2f3b2eb91dd -->
-
-Put the three side by side:
-
-| | Statistical | Structural | Neural |
-|---|---|---|---|
-| Describes a pattern as | numbers and probabilities | parts and rules | learned weights |
-| Best when | the data's distribution is known | the pattern has clear parts | data is plentiful, noisy and complex |
-| Main weakness | wrong assumptions hurt it | rules are hard to write | needs lots of data; hard to explain |
-
-So: sorting mangoes by a few measured features, start statistical. Reading circuit diagrams, structural. Recognising faces in photos, neural.
-
 ## Terms used in this lesson
 <!-- bite: 57ea9928-a3d8-4bc0-a018-d930444b89ef -->
 
@@ -196,16 +146,12 @@ So: sorting mangoes by a few measured features, start statistical. Reading circu
 
 6. **Statistical model**: This is a pattern-recognition model based on mathematics and probability, such as a Bayes or Gaussian classifier.
 7. **Minimum-distance classifier**: This is also known as the **nearest-mean classifier**. It assigns a new example to the class whose mean feature values are closest.
-8. **Structural model**: This is also known as a **syntactic model**. It represents a pattern as simple parts (primitives) and the rules joining them, like a grammar.
-9. **Primitive**: This is one of the simple parts a structural model builds a pattern from, such as a straight stroke.
-10. **Neural network model**: This is a model that imitates the brain and learns patterns automatically by adjusting weights from examples.
 
 ## Common pitfalls and traps
 <!-- bite: 498482b0-6e58-4bda-81d0-d2289120820d -->
 
-- **Mixing up phases and steps.** The *steps* (lesson 21) build the system: collect, choose features, choose model, train, evaluate. The *phases* follow the process through to use: preprocess, train, test, deploy.
+- **Mixing up phases and steps.** The *steps* (Pattern Recognition 1) build the system: collect, choose features, choose model, train, evaluate. The *phases* follow the process through to use: preprocess, train, test, deploy.
 - **Mixing up parameters and hyperparameters.** The model learns parameters; you choose hyperparameters.
-- **Thinking structural means "uses a tree".** It means describing a pattern as parts and rules, like a grammar.
 
 ## Check your understanding
 <!-- bite: 70f4d996-e66a-4e33-a283-cf834334385b -->
@@ -240,16 +186,7 @@ Try each one before you open the answer.
 
    </details>
 
-3. <!-- q: gap id="089ce0e1" answers="syntactic;grammar|grammar rules" -->
-   Structural models are also called ___ models, because they describe patterns with symbols and relationships, like ___.
-
-   <details><summary>Answer</summary>
-
-   Syntactic models, like grammar rules.
-
-   </details>
-
-4. <!-- q: mcq id="74838189" -->
+3. <!-- q: mcq id="74838189" -->
    Which are disadvantages of statistical models listed in your notes? (choose all that apply)
 
    - [x] They require large training data
@@ -260,15 +197,6 @@ Try each one before you open the answer.
    <details><summary>Answer</summary>
 
    Needing large training data, and suffering when the distribution assumptions are wrong. Difficult grammar rules belong to structural models.
-
-   </details>
-
-5. <!-- q: open id="789890d1" -->
-   A company wants to read handwritten postcodes on envelopes. Another wants to sort oranges into three sizes by weight and diameter. Which kind of pattern-recognition model would you suggest for each, and why?
-
-   <details><summary>Answer</summary>
-
-   Handwritten postcodes: a neural network model. Handwriting is noisy and varies a lot between people, and there's plenty of example data, which is where neural models do well (a structural model describing each digit's strokes would also be a reasonable answer). Oranges: a statistical model, such as nearest mean or naive Bayes. There are only two clean numeric features, and their distribution for each size is easy to estimate.
 
    </details>
 
@@ -314,21 +242,21 @@ Work each one out on paper first, then answer.
 ## Before moving on
 <!-- bite: 2d951557-d137-4239-83bc-8cf48db3ba8a -->
 
-You're done when you can name the four phases, describe the three kinds of model with their advantages and disadvantages, and classify a new example with a nearest-mean classifier by hand.
+You're done when you can name the four phases and classify a new example with a nearest-mean classifier by hand, with two or three classes.
 
-Recap: the phases are preprocessing, training, testing and deployment. Statistical models use probability and are best when the distribution is known; structural models use parts and grammar-like rules; neural models learn automatically from lots of data. The nearest-mean classifier keeps only each class's mean and picks the closest: the mango (6, 5) is ripe, at 2.83 from the ripe mean against 4.24.
+Recap: the phases are preprocessing, training, testing and deployment. Statistical models use probability and are best when the distribution is known. The nearest-mean classifier keeps only each class's mean and picks the closest: the mango (6, 5) is ripe, at 2.83 from the ripe mean against 4.24, and the boundary between two means is the line halfway between them.
 
-Next, [[machine-learning/06-classical-ml/23-parametric-and-non-parametric-classifiers-1|Parametric and Non-Parametric Classifiers 1]] asks the question the nearest-mean classifier raises: what happens when you assume the wrong shape for your data?
+**Next:** [[machine-learning/06-classical-ml/33-pattern-recognition-3|Pattern Recognition 3]]. Statistical models are one of three kinds. Next: structural and neural models, and how to choose between all three.
 
 ## Related
 <!-- bite: e403f9f6-c225-4f58-bf51-fe3b999c800f -->
 
-- [[machine-learning/06-classical-ml/03-distance-measures|Distance Measures]]: the Euclidean distance used here.
-- [[machine-learning/06-classical-ml/04-learning-vector-quantization|Learning Vector Quantization]]: keeping a few typical points per class, between nearest mean and KNN.
+- [[machine-learning/06-classical-ml/05-distance-measures|Distance Measures]]: the Euclidean distance used here.
+- [[machine-learning/06-classical-ml/06-learning-vector-quantization-1|Learning Vector Quantization]]: keeping a few typical points per class, between nearest mean and KNN.
 
 ## About this lesson
 <!-- bite: 0c64c2ae-baa6-4919-beac-ba6ff191fdd7 -->
 
-**Level:** introductory. Lesson 22 of the classical ML section, part 2 of 2 on pattern recognition. It covers the four phases, statistical, structural and neural models, and a worked nearest-mean classifier (two classes, three classes, and the boundary between two means). The extra examples' numbers are asserted by `scripts/diagrams/ml_more_examples_4.py`.
+**Level:** introductory. Lesson 32 of the classical ML section, part 2 of 3 on pattern recognition. It covers the four phases, parameters and hyperparameters, statistical models, and a worked nearest-mean classifier (two classes, three classes, and the boundary between two means). The extra examples' numbers are asserted by `scripts/diagrams/ml_more_examples_4.py`. Split from the longer lesson on 2026-12-04, so each part fits one sitting.
 
-**Source:** University of Lagos SSG 518 class notes, *Pattern Recognition* (07/02/26: phases, and the three models with their advantages and disadvantages). The notes' list of neural-network disadvantages is cut off on the page, so the two given are the standard ones and labelled as such. The mango example is computed and asserted by `scripts/diagrams/ml_pattern_recognition.py`.
+**Source:** University of Lagos SSG 518 class notes, *Pattern Recognition* (07/02/26: phases, and the statistical model with its advantages and disadvantages). The mango example is computed and asserted by `scripts/diagrams/ml_pattern_recognition.py`.

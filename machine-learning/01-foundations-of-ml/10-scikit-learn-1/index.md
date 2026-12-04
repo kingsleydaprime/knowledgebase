@@ -110,7 +110,7 @@ Here are the six days, and the line made by the two learned numbers:
 
 The line passes through the middle of each group. For a rainy day, `predict` gives $71 + (-15) \times 1 = 56$ plates.
 
-"Best" has an exact meaning here: the line that makes the **squared** misses as small as possible. That's the **least squares** algorithm from [[machine-learning/01-foundations-of-ml/03-models-and-algorithms|Models and Algorithms]], and `LinearRegression.fit` runs it for you. You'll see why squares, and how it works with many features, in [[machine-learning/06-classical-ml/15-linear-models-and-regression|Linear Models and Regression]]. For now, the important thing is: **fit turns examples into a few numbers, and predict uses those numbers**.
+"Best" has an exact meaning here: the line that makes the **squared** misses as small as possible. That's the **least squares** algorithm from [[machine-learning/01-foundations-of-ml/03-models-and-algorithms|Models and Algorithms]], and `LinearRegression.fit` runs it for you. You'll see why squares, and how it works with many features, in [[machine-learning/06-classical-ml/22-linear-models-1|Linear Models 1]]. For now, the important thing is: **fit turns examples into a few numbers, and predict uses those numbers**.
 
 ## Seeing fit and predict together
 <!-- bite: 1af18f29-43d1-4884-9396-0d533f4af0b9 -->
@@ -346,7 +346,7 @@ Every scikit-learn model is used in three steps: make it, `fit(X, y)` to learn, 
 ## Related
 <!-- bite: 1720cb2c-178f-41f7-8ab8-ab90e1fc3c06 -->
 
-- [[machine-learning/06-classical-ml/15-linear-models-and-regression|Linear Models and Regression]]: what least squares is, and how fit finds the numbers
+- [[machine-learning/06-classical-ml/22-linear-models-1|Linear Models 1]]: what least squares is, and how fit finds the numbers
 - [[machine-learning/01-foundations-of-ml/02-what-is-a-model|What Is a Model]]: parameters, training and inference
 - [[machine-learning/01-foundations-of-ml/09-the-ml-toolkit/index|The ML Toolkit]]: the data this lesson uses
 

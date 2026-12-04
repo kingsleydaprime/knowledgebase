@@ -150,7 +150,7 @@ $$
 \text{score(Spam)} = 0.4 \times \tfrac{3}{4} \times \tfrac{2}{4} \times \tfrac{2}{4} = 0.075 \qquad \text{score(Normal)} = 0.6 \times \tfrac{2}{6} \times \tfrac{5}{6} \times \tfrac{0}{6} = 0
 $$
 
-One factor of $\frac{0}{6}$ makes the whole Normal score 0, so spam gets probability $\frac{0.075}{0.075 + 0} = 1$. The model is *certain*, just because 6 normal emails happened to have no `.exe`. That is too sure. [[machine-learning/06-classical-ml/12-naive-bayes-2|Naive Bayes 2]] fixes it by adding one to every count.
+One factor of $\frac{0}{6}$ makes the whole Normal score 0, so spam gets probability $\frac{0.075}{0.075 + 0} = 1$. The model is *certain*, just because 6 normal emails happened to have no `.exe`. That is too sure. [[machine-learning/06-classical-ml/18-naive-bayes-3|Naive Bayes 3]] fixes it by adding one to every count.
 
 ## Seeing example 4
 <!-- bite: 847a700a-dfcd-48b0-9354-2a3a3d0f24b8 -->
@@ -282,9 +282,9 @@ Work each one out on paper first, then answer.
 
 Naive Bayes learns per-class statistics from each feature on its own, which makes it very fast to train and predict. GaussianNB is for continuous data, BernoulliNB for binary data and MultinomialNB for counts.
 
-**Next:** [[machine-learning/06-classical-ml/12-naive-bayes-2|Naive Bayes 2]]. You know MultinomialNB is the one for word counts. Part 2 opens it up and builds a spam filter with it by hand.
+**Next:** [[machine-learning/06-classical-ml/17-naive-bayes-2|Naive Bayes 2]]. You know MultinomialNB is the one for word counts. Parts 2 to 4 open it up and build a spam filter with it, by hand and then in code.
 
 ## About this lesson
 <!-- bite: a3a71c10-1d13-47cb-9e53-b4b8262ed090 -->
 
-**Level:** Intermediate. Part 1 of 2 on naive Bayes. **Covers:** why naive Bayes is efficient, the three scikit-learn naive Bayes classifiers, the independence assumption, and four worked classifications by hand from yes/no features (both clues, a missing clue, no clues, the zero problem). **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. Their numbers are asserted by `scripts/diagrams/ml_more_examples_2.py`.
+**Level:** Intermediate. Part 1 of 4 on naive Bayes. **Covers:** why naive Bayes is efficient, the three scikit-learn naive Bayes classifiers, the independence assumption, and four worked classifications by hand from yes/no features (both clues, a missing clue, no clues, the zero problem). **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. Their numbers are asserted by `scripts/diagrams/ml_more_examples_2.py`.

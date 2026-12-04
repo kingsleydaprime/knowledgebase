@@ -2,14 +2,14 @@
 id: cf0971df-897a-4fdf-bf8c-d52358ab5e38
 ---
 
-# Clustering 2: Choosing k and Checking Cluster Quality
+# Clustering 3: Choosing k and Checking Cluster Quality
 
 Clustering has no right answers to check against, so we need tools to choose k and judge the clusters.
 
 ## Before you start
 <!-- bite: f609ed30-b19a-4f04-827c-9313b8351dfc -->
 
-Read [[machine-learning/06-classical-ml/17-clustering-1|Clustering 1]] first.
+Read [[machine-learning/06-classical-ml/26-clustering-1|Clustering 1]] and [[machine-learning/06-classical-ml/27-clustering-2|Clustering 2]] first.
 
 After this lesson you will be able to:
 
@@ -268,9 +268,9 @@ Past question 5(a) in the [[machine-learning/question-bank|question bank]] is a 
 
 Choose k by plotting WCSS against k and finding the elbow. Check quality with the silhouette score (closer to 1 is better), stability across runs, and whether the business can use the groups.
 
-**Next:** [[machine-learning/06-classical-ml/19-dimensionality-reduction-pca|Dimensionality Reduction with PCA]]. Clustering finds groups of rows. PCA is the other big unsupervised tool: it shrinks the columns.
+**Next:** [[machine-learning/06-classical-ml/29-dimensionality-reduction-pca|Dimensionality Reduction with PCA]]. Clustering finds groups of rows. PCA is the other big unsupervised tool: it shrinks the columns.
 
 ## About this lesson
 <!-- bite: 414864d0-71fa-4076-a566-bddec1acfb6e -->
 
-**Level:** Intermediate. **Covers:** the elbow method, WCSS worked by hand, the silhouette score (from given distances and from raw points) and other cluster checks. Part 2 of 2 on clustering. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. The new examples' numbers are asserted by `scripts/diagrams/ml_more_examples_4.py`.
+**Level:** Intermediate. **Covers:** the elbow method, WCSS worked by hand, the silhouette score (from given distances and from raw points) and other cluster checks. Part 3 of 3 on clustering. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. The new examples' numbers are asserted by `scripts/diagrams/ml_more_examples_4.py`.

@@ -288,7 +288,7 @@ Work each one out on paper first, then type your answer.
 
 A distance measure turns "how alike are these two points?" into a number. Euclidean is the straight line, Manhattan adds up the differences, Minkowski is the general form and Hamming counts differences between categories.
 
-**Next:** [[machine-learning/06-classical-ml/04-learning-vector-quantization|Learning Vector Quantization]]. KNN measures distance to every stored point. LVQ uses the same distances but keeps only a few points.
+**Next:** [[machine-learning/06-classical-ml/06-learning-vector-quantization-1|Learning Vector Quantization]]. KNN measures distance to every stored point. LVQ uses the same distances but keeps only a few points.
 
 ## About this lesson
 <!-- bite: 4a959887-400d-4880-8b35-e2c81cf4c808 -->

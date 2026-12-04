@@ -346,7 +346,7 @@ Entropy measures uncertainty. A fair coin is as unpredictable as a two-outcome e
 
 ### Classifying leaves by nearest neighbour and centroid (SSG 503, 2012/13, 2014/15)
 
-→ [[machine-learning/06-classical-ml/22-pattern-recognition-2|Pattern Recognition 2]], [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]]
+→ [[machine-learning/06-classical-ml/32-pattern-recognition-2|Pattern Recognition 2]], [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]]
 
 **A chart shows a two-dimensional plot of two features of leaves: class 1 points around feature 1 = 8 to 13, feature 2 = 9 to 13; class 2 around 10 to 14, 3 to 6; class 3 around 28 to 37, 15 to 20. Classify these samples using both the nearest neighbour and centroid methods: (a) 14 mm, 6.5 mm; (b) 10 mm, 13.5 mm; (c) 35 mm, 18 mm.**
 

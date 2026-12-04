@@ -2,14 +2,14 @@
 id: ba98dc34-d8c0-4def-8a76-8e7de6b41a77
 ---
 
-# Decision Trees 3: Play Tennis, Growing the Branches
+# Decision Trees 4: Play Tennis, Growing the Branches
 
 Growing a branch means repeating the root-node steps, using only that branch's days.
 
 ## Before you start
 <!-- bite: 7e7543b9-8514-4ccd-b0d3-071b42269603 -->
 
-Finish [[machine-learning/06-classical-ml/06-decision-trees-2|Decision Trees 2]] first: you need its root node (Outlook) and the entropy of 0.97095 for a 2-and-3 split.
+Finish [[machine-learning/06-classical-ml/10-decision-trees-3|Decision Trees 3]] first: you need its root node (Outlook) and the entropy of 0.97095 for a 2-and-3 split.
 
 After this lesson you will be able to:
 
@@ -360,9 +360,9 @@ Past question 1(b) in the [[machine-learning/question-bank|question bank]] gives
 
 ID3 repeats on each impure branch with only that branch's rows, and stops when every leaf is pure. Play Tennis ends as Outlook at the root, Humidity under Sunny and Wind under Rain.
 
-**Next:** [[machine-learning/06-classical-ml/08-decision-trees-4|Decision Trees 4]]. We built this tree with entropy. Next is the other way of choosing the best attribute: Gini impurity.
+**Next:** [[machine-learning/06-classical-ml/12-decision-trees-5|Decision Trees 5]]. We built this tree with entropy. Next is the other way of choosing the best attribute: Gini impurity.
 
 ## About this lesson
 <!-- bite: 90c435bf-99be-4138-a090-09e63af194e7 -->
 
-**Level:** Intermediate. **Covers:** the Sunny and Rain branches of the Play Tennis tree and the final decision tree, with a worked-problems quiz on fresh branches. Part 3 of 6 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; only headings, links and the checks were added.
+**Level:** Intermediate. **Covers:** the Sunny and Rain branches of the Play Tennis tree and the final decision tree, with a worked-problems quiz on fresh branches. Part 4 of 8 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; only headings, links and the checks were added.

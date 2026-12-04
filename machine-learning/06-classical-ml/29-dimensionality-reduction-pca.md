@@ -146,7 +146,7 @@ The bars are the running share. The first bar above the dashed 95% line is the a
 There are three main reasons:
 
 - **Visualization** — squash high-dimensional data to 2D/3D to actually see it.
-- **Speed & the curse of dimensionality** — fewer features means faster training and less overfitting; many algorithms (like [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|KNN]]) degrade badly in high dimensions.
+- **Speed & the curse of dimensionality** — fewer features means faster training and less overfitting; many algorithms (like [[machine-learning/06-classical-ml/04-k-nearest-neighbours-4|KNN]]) degrade badly in high dimensions.
 - **Denoising** — dropping low-variance components discards noise.
 
 The cost: the new components are **linear combinations** of original features, so interpretability is lost (a component isn't "age" anymore, it's a blend). For non-linear structure, **t-SNE** and **UMAP** are the go-to visualization alternatives (great for seeing clusters, but for plotting only, not as features).
@@ -273,7 +273,7 @@ Work each one out on paper first, then answer.
 
 PCA projects the data onto the few directions where it varies most. It helps plotting, speed and noise, at the cost of interpretability.
 
-**Next:** [[machine-learning/06-classical-ml/20-inductive-logic-programming|Inductive Logic Programming]]. So far every model learned from numbers in tables. ILP learns rules instead.
+**Next:** [[machine-learning/06-classical-ml/30-inductive-logic-programming|Inductive Logic Programming]]. So far every model learned from numbers in tables. ILP learns rules instead.
 
 ## About this lesson
 <!-- bite: 846aba36-cbdc-4c20-ac00-5d9db8a8f6ae -->

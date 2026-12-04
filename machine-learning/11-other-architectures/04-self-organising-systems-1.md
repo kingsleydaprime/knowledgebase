@@ -9,7 +9,7 @@ A self-organising system is one where order appears on its own, from parts react
 ## Before you start
 <!-- bite: c6fb1008-ab4d-412b-8969-6dac23863c8d -->
 
-You don't need anything new for this part. It helps to have met [[machine-learning/06-classical-ml/17-clustering-1|clustering]] and [[machine-learning/06-classical-ml/04-learning-vector-quantization|LVQ]], because self-organising maps come up at the end and they are close cousins of both.
+You don't need anything new for this part. It helps to have met [[machine-learning/06-classical-ml/26-clustering-1|clustering]] and [[machine-learning/06-classical-ml/06-learning-vector-quantization-1|LVQ]], because self-organising maps come up at the end and they are close cousins of both.
 
 After this lesson you will be able to:
 
