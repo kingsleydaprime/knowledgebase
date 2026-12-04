@@ -10,11 +10,11 @@ A good course note — whether university or high school — does not just list 
 
 - Define terms before using them, and keep the definition local to the section where it first matters.
 - Explain the _why_ behind each definition or rule, not just the _what_. If a definition has a common alternative, say why this one is chosen and when the alternative appears.
-- Use one or two comprehensive worked examples that trace the full mechanism step by step, not three superficial name-drops.
+- Work every method you can calculate with **3 to 5 full worked examples**, each tracing the mechanism step by step (see [Worked examples](#4-give-complete-worked-examples)). Full means every line of working, not a name-drop.
 - Separate the core idea from advanced applications; advanced material belongs in an optional extension, not the entry path.
 - Acknowledge limitations, edge cases, and common mistakes explicitly rather than burying them in a short "gotchas" line.
 
-This does not mean every note becomes a textbook chapter. A 10-minute pattern note can still be complete if it motivates the pattern, defines the terms, walks through one full example, and gives the learner a task they cannot complete by skimming.
+This does not mean every note becomes a textbook chapter. A 10-minute pattern note can still be complete if it motivates the pattern, defines the terms, walks through full examples, and gives the learner a task they cannot complete by skimming.
 
 ## What to borrow from data structures
 
@@ -62,9 +62,20 @@ Use one running example where possible:
 
 Define symbols before equations. Write all maths as formatted maths, never as plain text: $P_b$, $n^2$, $x_{\max}$, $\Theta(n \log n)$, not `P_b`, n^2, x_max or Θ(n log n) typed out. That goes for single symbols in a sentence, table cells, headings, quiz options and answers too (EruditeMe renders `$…$` in all of them). Use `$…$`, never `\(…\)`, which neither Quartz nor EruditeMe renders. Image alt text is the one exception, because it can't hold maths. `python3 scripts/plain-maths.py <subject>` lists any plain-text maths left. For code, explain decisions, boundaries, and state transitions rather than commenting `i += 1` as “increment i”. Include the invariant or correctness argument at the level the lesson requires.
 
-### 4. Give one complete worked example
+### 4. Give complete worked examples
 
-Clearly distinguish **runnable example**, **fragment**, **pseudocode**, and **exercise checks**.
+**Every subject: any method the learner can calculate gets 3 to 5 full worked examples, not one.** One example teaches the learner to copy; several, each a different case, teach them the method. This came from the author studying for exams by working problems: one example never made him confident. It applies to every subject with numbers in it (maths, ML, graphics, control, circuits, algorithms, finance), not just the maths subject.
+
+- **Each example is a different case**, with fresh numbers: the plain case first, then the cases where learners slip, such as a negative or falling value, a parameter that changes the answer (K = 1 against K = 3), more dimensions or features, a tie, a rounding half, an edge case or a result below zero.
+- **Show every line of working.** Put the numbers in a small table when there are several rows (one row per point, distance or term), and bold the answer.
+- **Each example gets its own picture**, asserted by the subject's diagram script like every other picture ([Diagrams](#diagrams)). A "Seeing example N" bite right after the working keeps each bite to one screen.
+- **One example per `##` section.** Title it `Worked example N: <the case>`, so the learner can see which case each one covers.
+- **Teach each tool before an example uses it** (strict building order). If the method needs maths from another subject, link to that lesson as a prerequisite in "Before you start" and recap the formula in one short section. Don't use the formula before it has been taught.
+- **The quiz follows the examples.** Lessons with a calculable method end with a `## Check your understanding: worked problems` set of calculations, each with fresh numbers (see [Check your understanding](#check-your-understanding)). Up to 10 questions per lesson is fine when they are calculations.
+- Pure-theory lessons with nothing to calculate keep one or two full examples (a traced scenario, a design walked through).
+- If a lesson can't hold its examples within about 15 minutes, split it into numbered parts ([When a topic is too big for one lesson](#when-a-topic-is-too-big-for-one-lesson)) rather than cutting examples.
+
+For code lessons, the worked examples are runnable programs. Clearly distinguish **runnable example**, **fragment**, **pseudocode**, and **exercise checks**.
 
 A runnable example includes:
 
@@ -352,6 +363,8 @@ The mistakes this topic actually produces, named explicitly.
 
 Every lesson ends with this. 3 to 6 questions, each tagged
 <!-- q: TYPE id="…" --> so EruditeMe can make it interactive.
+A lesson with a method you can calculate adds a second set,
+"## Check your understanding: worked problems", of calculations on fresh numbers.
 See "End-of-lesson questions" below for the format.
 
 ## Practice — independent task
@@ -442,6 +455,7 @@ The rules:
 - **A question the app can't mark** also becomes `open`, and EruditeMe shows an author warning. That covers an `mcq` with no `[x]` or outside 2 to 6 options, an `exact` with no `answer=`, a `gap` whose blank count doesn't match its answers, and a missing or duplicate `id`. A blank is exactly three underscores; four or more is not a blank.
 - **Every question stands on its own.** EruditeMe shows one question per screen, so a question can't lean on the lesson's tables, an earlier question ("Same data…"), or memory of a worked example. Put every value the learner needs in the question itself: a small markdown table for a dataset, the numbers for a calculation, or the picture (`![…](…svg)`) for "use this tree". Prefer fresh numbers to the lesson's own example, so the learner applies the method instead of recalling the answer.
 - **Mix the kinds.** Use `mcq`, `exact` and `gap` for facts, terms and calculations, and `open` for "why" and "explain" questions.
+- **Lessons with a method you can calculate must have calculation questions**, in every subject: a `## Check your understanding: worked problems` set where the learner works the method on fresh numbers (a distance, a prediction from a small data table, a score, a probability) and types the result. Recall questions alone don't count. These come on top of the usual quiz, up to about 10 questions per lesson in total.
 - **More than 6 questions** get split into two `##` sections, each with its own bite marker, so each quiz takes about 3 to 4 minutes. The second heading is `## Check your understanding:` followed by a subtitle, for example `## Check your understanding: worked problems` for the calculation set in maths-heavy lessons. The colon matters: "Check your understanding of X" is not read as a quiz.
 - **Pick `sigfigs` so a wrong value can't round to a right-looking one.** For 0.985 at 2 figures, "1.0" would pass, so ask for 3.
 
@@ -780,7 +794,8 @@ The project notes in the private repo use the same interview banks and mock inte
 - [ ] The first bite is a `## What <thing> is` intro, and the line under the title is one sentence.
 - [ ] Every bite fits one screen (`python3 scripts/long-bites.py <subject>`), apart from quizzes and whole lab programs.
 - [ ] Every new `##` section has a bite id (`python3 scripts/lesson-ids.py --assign`, then `python3 scripts/lesson-ids.py` reports 0 problems).
-- [ ] The lesson ends with a tagged quiz whose questions each stand on their own.
+- [ ] Every method the learner can calculate has 3 to 5 worked examples, each a different case with every line of working and its own asserted picture.
+- [ ] The lesson ends with a tagged quiz whose questions each stand on their own, and a lesson with a calculable method has a worked-problems set of calculations.
 - [ ] All maths is formatted, not plain text like `P_b` or n^2 (`python3 scripts/plain-maths.py <subject>` reports 0).
 - [ ] The lesson has pictures, and every equation block has a picture of what it describes (the system, geometry, graph or vectors, with its symbols labelled).
 - [ ] No drawings made of text characters; every picture comes from a diagram script and its alt text has no square brackets.
