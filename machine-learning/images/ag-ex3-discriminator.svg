@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" role="img">
+<title>GAN example: early on, the discriminator gives a real image 0.9 and a fake 0.2. Its loss is −ln 0.9 − ln 0.8 = 0.3285 and the generator's loss is −ln 0.2 = 1.6094. Later the fake gets 0.6: the discriminator's loss rises to 1.0217 and the generator's falls to 0.5108</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="170.0" y="26.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">early: D(fake) = 0.2</text>
+<text x="122.0" y="66.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">discriminator</text>
+<rect x="130.0" y="50.0" width="23.0" height="24.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="159.0" y="66.0" font-size="11" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.3285</text>
+<text x="122.0" y="102.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">generator</text>
+<rect x="130.0" y="86.0" width="112.7" height="24.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="248.7" y="102.0" font-size="11" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1.6094</text>
+<text x="440.0" y="26.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">later: D(fake) = 0.6</text>
+<text x="392.0" y="66.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">discriminator</text>
+<rect x="400.0" y="50.0" width="71.5" height="24.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="477.5" y="66.0" font-size="11" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1.0217</text>
+<text x="392.0" y="102.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">generator</text>
+<rect x="400.0" y="86.0" width="35.8" height="24.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="441.8" y="102.0" font-size="11" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.5108</text>
+<text x="280.0" y="150.0" font-size="11" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Discriminator loss = −ln D(real) − ln(1 − D(fake))</text>
+<text x="280.0" y="172.0" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Generator loss = −ln D(fake)</text>
+<text x="280.0" y="206.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">As the fakes get more convincing, one network's loss falls while the other's rises.</text>
+<text x="280.0" y="228.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">That tug of war is the whole of GAN training.</text>
+</svg>

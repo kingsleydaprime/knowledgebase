@@ -6,6 +6,18 @@ id: 09576e26-78b2-466a-a884-7d0482669284
 
 A recommendation system guesses what a person will want next.
 
+## Before you start
+<!-- bite: 0259428d-79c4-432a-ba8c-5ee19a179dfc -->
+
+You should know the dot product ([[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product|The Dot Product]]) and what an embedding is ([[machine-learning/10-sequence-models-and-nlp/01-nlp-and-embeddings|NLP and Embeddings]]).
+
+After this lesson you will be able to:
+
+- measure how alike two users are with cosine similarity;
+- predict a rating from similar users' ratings;
+- score items from user and item vectors;
+- explain the cold-start problem and how real systems handle it.
+
 ## What a recommendation system is
 <!-- bite: b84f779f-387f-4c48-b2d5-0f9d5ba77fcd -->
 
@@ -27,6 +39,70 @@ The classic approach uses only the **interaction matrix** (who interacted with w
 - **Item-based** — find items similar to ones you liked (similarity measured by *who* liked them, not their content).
 
 The scalable version is **matrix factorization**: decompose the sparse user×item matrix into learned **embeddings** — a vector for each user and each item — such that a user's predicted rating for an item is the [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product|dot product]] of their vectors. Users and items that "go together" end up with aligned vectors. This is the same [[machine-learning/10-sequence-models-and-nlp/01-nlp-and-embeddings|embedding]] idea as everywhere else: represent things as vectors so similarity is geometry.
+
+## Worked example 1: which user is most like you?
+<!-- bite: 770ebdaf-b049-42de-ad5c-42c5926d494f -->
+
+Three people rated the same three films from 1 to 5:
+
+| | Film 1 | Film 2 | Film 3 |
+| --- | --- | --- | --- |
+| You | 5 | 3 | 4 |
+| Ada | 4 | 3 | 5 |
+| Ben | 1 | 5 | 2 |
+
+**Cosine similarity** compares two rating vectors: their dot product divided by both lengths. 1 means the same taste; near 0 means unrelated.
+
+$$
+\cos(a, b) = \frac{a \cdot b}{\lVert a \rVert \, \lVert b \rVert}
+$$
+
+- You and Ada: $a \cdot b = 20 + 9 + 20 = 49$. Both lengths are $\sqrt{50}$, so $\cos = \frac{49}{50} = 0.98$.
+- You and Ben: $a \cdot b = 5 + 15 + 8 = 28$. Ben's length is $\sqrt{1 + 25 + 4} = \sqrt{30}$, so $\cos = \frac{28}{\sqrt{50} \times \sqrt{30}} \approx \frac{28}{38.73} \approx 0.723$.
+
+Ada is more like you: she rates highly what you rate highly.
+
+## Seeing example 1
+<!-- bite: 54b74169-3d99-4a2a-9539-ca4b6e46db8a -->
+
+Ada's bars rise and fall with yours; Ben's go the other way.
+
+![Ratings for three films: you 5, 3, 4; Ada 4, 3, 5; Ben 1, 5, 2. Cosine similarity with you: Ada 0.98, Ben 0.723.](../images/rs-ex1-cosine.svg)
+
+## Worked example 2: predicting your rating
+<!-- bite: 41754403-67ad-4415-839a-4d4fdc09156b -->
+
+You haven't seen film 4. Ada rated it 5 and Ben rated it 2. Weight each rating by how similar that user is to you, from example 1:
+
+$$
+\hat{r} = \frac{0.98 \times 5 + 0.723 \times 2}{0.98 + 0.723} = \frac{6.346}{1.703} \approx 3.73
+$$
+
+A plain average would give 3.5. The weighted one leans towards Ada, whose taste matches yours. That is user-based collaborative filtering in one line.
+
+## Seeing example 2
+<!-- bite: a56b644d-dc91-4126-8b61-e5c8cd32c29c -->
+
+The prediction lands nearer the more similar user's rating.
+
+![On a 1 to 5 scale, Ben's rating 2 (weight 0.723) and Ada's rating 5 (weight 0.98) give a predicted rating of about 3.73 for you.](../images/rs-ex2-predict.svg)
+
+## Worked example 3: scoring films with embeddings
+<!-- bite: d48a1d17-16fe-451d-a555-4302934dc8fe -->
+
+Matrix factorisation gives every user and every film a vector. Here each has two numbers, which you can read as "likes action" and "likes romance". Your vector is (1.2, 0.5). The predicted score for a film is the dot product:
+
+- Action film (2, 0.1): $1.2 \times 2 + 0.5 \times 0.1 = 2.4 + 0.05 = 2.45$.
+- Romance film (0.3, 1.8): $1.2 \times 0.3 + 0.5 \times 1.8 = 0.36 + 0.9 = 1.26$.
+
+Recommend the action film: your vector points the same way as its vector, so the dot product is big. Real systems learn vectors with dozens of numbers that nobody names, but the arithmetic is the same.
+
+## Seeing example 3
+<!-- bite: 87ec3391-cd01-4bc5-bddb-5dfb44a47658 -->
+
+Your arrow sits much closer to the action film's than to the romance film's.
+
+![User vector (1.2, 0.5), action film (2, 0.1) and romance film (0.3, 1.8) drawn as arrows. Dot products: 2.45 with the action film, 1.26 with the romance.](../images/rs-ex3-dot-product.svg)
 
 ## Content-based filtering — "similar to what you liked"
 <!-- bite: 7ef1f7f6-053e-4ef2-8f5d-87ea15a764ec -->
@@ -110,6 +186,38 @@ Try each one before you open the answer.
 
    </details>
 
+## Check your understanding: worked problems
+<!-- bite: 51443cbf-28db-4328-82f7-160a4a7c460d -->
+
+Work each one out on paper first, then type your answer.
+
+1. <!-- q: exact id="deba02e0" answer="1" accept="one" -->
+   User X rated two films 1 and 2. User Y rated them 2 and 4. What is their cosine similarity?
+
+   <details><summary>Answer</summary>
+
+   1. $\frac{1 \times 2 + 2 \times 4}{\sqrt{5} \times \sqrt{20}} = \frac{10}{10} = 1$. Y's ratings are X's doubled, so they point the same way: the same taste.
+
+   </details>
+
+2. <!-- q: exact id="d4a73618" answer="5" accept="five" -->
+   A user's vector is (3, 1) and a film's vector is (1, 2). What is the predicted score, their dot product?
+
+   <details><summary>Answer</summary>
+
+   5. $3 \times 1 + 1 \times 2 = 5$.
+
+   </details>
+
+3. <!-- q: exact id="32d116d6" answer="4" accept="four" -->
+   Two users have similarities 0.8 and 0.2 to you. They rated a film 5 and 0. What is your similarity-weighted predicted rating?
+
+   <details><summary>Answer</summary>
+
+   4. $\frac{0.8 \times 5 + 0.2 \times 0}{0.8 + 0.2} = \frac{4}{1} = 4$.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 44ea42f0-b24a-459f-b027-9c216cbd67d5 -->
 
@@ -125,3 +233,5 @@ A recommender learns from what people clicked in the past. **Next:** [[machine-l
 <!-- bite: 469b37ef-c617-452e-8b8f-aa89c92fe2f5 -->
 
 **Level:** reference. **Covers:** from the roadmap.sh `machine-learning` roadmap. One of the highest-business-value ML applications — the engine behind "recommended for you," feeds, and product suggestions.
+
+Three worked examples (cosine similarity, a weighted prediction, scoring with embeddings) and calculation questions were added; their numbers are asserted by `scripts/diagrams/ml_other_examples.py`.

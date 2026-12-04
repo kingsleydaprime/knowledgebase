@@ -2,13 +2,17 @@
 
 Model evaluation is checking how good a model really is, on data it has never seen. A model can look perfect on the data it learned from and still fail on new data, so this is how you tell a real result from a number that only looks nice.
 
-Start at lesson 1. The three metrics lessons build on each other.
+Start at lesson 1. Each lesson builds on the one before.
 
 1. [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|01 — Evaluation Metrics 1]] — the confusion matrix, and accuracy, precision, recall and F1-score
-2. [[machine-learning/05-model-evaluation/02-evaluation-metrics-2|02 — Evaluation Metrics 2]] — judging a model's probabilities: log loss, the ROC curve and AUC
-3. [[machine-learning/05-model-evaluation/03-evaluation-metrics-3|03 — Evaluation Metrics 3]] — metrics for predicted numbers: MAE, MSE, RMSE, R² and MAPE
-4. [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|04 — Overfitting and Regularization]] — when a model memorises instead of learning, and how to stop it
-5. [[machine-learning/05-model-evaluation/05-validation-and-tuning|05 — Validation and Tuning]] — cross-validation, and finding a model's best settings fairly
+2. [[machine-learning/05-model-evaluation/02-evaluation-metrics-2|02 — Evaluation Metrics 2]] — the precision/recall trade-off, scikit-learn, and more than two classes
+3. [[machine-learning/05-model-evaluation/03-evaluation-metrics-3|03 — Evaluation Metrics 3]] — judging a model's probabilities with log loss
+4. [[machine-learning/05-model-evaluation/04-evaluation-metrics-4|04 — Evaluation Metrics 4]] — the ROC curve and AUC, drawn and worked out by hand
+5. [[machine-learning/05-model-evaluation/05-evaluation-metrics-5|05 — Evaluation Metrics 5]] — metrics for predicted numbers: MAE, MSE, RMSE, R² and MAPE
+6. [[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1|06 — Overfitting and Regularization 1]] — when a model memorises instead of learning, and how to spot it from training and test scores
+7. [[machine-learning/05-model-evaluation/07-overfitting-and-regularization-2|07 — Overfitting and Regularization 2]] — regularization: L2 penalties, dropout, early stopping and more data
+8. [[machine-learning/05-model-evaluation/08-validation-and-tuning-1|08 — Validation and Tuning 1]] — K-fold cross-validation, fold sizes and stratified folds
+9. [[machine-learning/05-model-evaluation/09-validation-and-tuning-2|09 — Validation and Tuning 2]] — reading fold scores, grid search, and choosing a model fairly
 
 When you finish, try the past paper in the [[machine-learning/question-bank|question bank]].
 
@@ -20,4 +24,4 @@ When you finish, try the past paper in the [[machine-learning/question-bank|ques
 
 ## About this course
 
-Lessons 1–3 and the cross-validation part of lesson 5 follow the SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. Regularization, tuning and model selection come from the roadmap.sh machine-learning roadmap.
+The metrics lessons (1–5), over- and under-fitting (6) and cross-validation (8) follow the SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. Regularization, tuning and model selection come from the roadmap.sh machine-learning roadmap.

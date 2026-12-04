@@ -44,7 +44,7 @@ One attention computation captures one kind of relationship. **Multi-head attent
 Stack these pieces into a block, then stack many blocks:
 
 - **Self-attention** — mix information across positions (above).
-- **Feed-forward network** — an [[machine-learning/08-deep-learning/01-neural-network-fundamentals|MLP]] applied to each position, for per-token processing.
+- **Feed-forward network** — an [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|MLP]] applied to each position, for per-token processing.
 - **Residual connections + layer normalization** — let gradients flow through many layers, making very deep stacks trainable.
 - **Positional encoding** — since attention has no inherent notion of order (it sees a *set*, not a sequence), position information is added to the inputs so the model knows word order.
 

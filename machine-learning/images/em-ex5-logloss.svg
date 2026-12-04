@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" width="560" height="240" role="img">
+<title>Log loss example 1: three samples. True 1 given 0.9 loses −ln 0.9 = 0.105; true 0 given 0.2 for class 1 loses −ln 0.8 = 0.223; true 1 given 0.6 loses −ln 0.6 = 0.511. The average is 0.280</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="150.0" y="46.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">true 1, P(1) = 0.9</text>
+<rect x="160.0" y="30.0" width="200.0" height="22.0" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<rect x="160.0" y="30.0" width="180.0" height="22.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="370.0" y="46.0" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">P(true) 0.9 → −ln = 0.105</text>
+<text x="150.0" y="92.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">true 0, P(1) = 0.2</text>
+<rect x="160.0" y="76.0" width="200.0" height="22.0" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<rect x="160.0" y="76.0" width="160.0" height="22.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="370.0" y="92.0" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">P(true) 0.8 → −ln = 0.223</text>
+<text x="150.0" y="138.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">true 1, P(1) = 0.6</text>
+<rect x="160.0" y="122.0" width="200.0" height="22.0" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<rect x="160.0" y="122.0" width="120.0" height="22.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="370.0" y="138.0" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">P(true) 0.6 → −ln = 0.511</text>
+<text x="240.0" y="180.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Green: the probability given to the true class. Only that one counts.</text>
+<text x="240.0" y="206.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Log loss = (0.105 + 0.223 + 0.511) / 3 ≈ 0.280</text>
+<text x="240.0" y="228.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">For a true 0, the probability of the true class is 1 − P(1).</text>
+</svg>

@@ -16,7 +16,7 @@ Next: why order needs a special kind of network.
 ## Why sequences need special architectures
 <!-- bite: 65da6871-16b2-4f87-bb2a-ae2683450321 -->
 
-A plain [[machine-learning/08-deep-learning/01-neural-network-fundamentals|MLP]] or [[machine-learning/09-computer-vision/01-cnns|CNN]] takes a fixed-size input with no notion of order. But text, time series, speech, and DNA are **sequences** — variable length, and order matters ("dog bites man" ≠ "man bites dog"). Sequence models process elements one at a time while carrying information forward.
+A plain [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|MLP]] or [[machine-learning/09-computer-vision/01-cnns|CNN]] takes a fixed-size input with no notion of order. But text, time series, speech, and DNA are **sequences** — variable length, and order matters ("dog bites man" ≠ "man bites dog"). Sequence models process elements one at a time while carrying information forward.
 
 ## Recurrent Neural Networks (RNNs)
 <!-- bite: 3793fea9-833a-4dac-a034-241ca8923539 -->
@@ -25,12 +25,12 @@ An RNN processes a sequence step by step, maintaining a **hidden state** that ac
 
 ![An RNN unrolled over four steps: each input x feeds the hidden state h at its step, and each hidden state passes forward to the next through the same weights W.](../images/rnn-unrolled.svg)
 
-This lets earlier context influence later predictions. Trained by **backpropagation through time** (unroll the sequence, then ordinary [[machine-learning/08-deep-learning/01-neural-network-fundamentals|backprop]]).
+This lets earlier context influence later predictions. Trained by **backpropagation through time** (unroll the sequence, then ordinary [[machine-learning/08-deep-learning/02-neural-network-fundamentals-2|backprop]]).
 
 ## The problem: long-range memory
 <!-- bite: ea8cf29e-f0b5-419d-a374-df4d1ebb54f0 -->
 
-Plain RNNs fail on **long-range dependencies** because of vanishing/exploding gradients ([[machine-learning/08-deep-learning/01-neural-network-fundamentals|vanishing gradients]]) — as information (and gradient) propagates across many steps, it decays away. So an RNN struggles to connect "The **cat**, which … [30 words] … , **was** hungry" — by the time it reaches "was," it's effectively forgotten "cat."
+Plain RNNs fail on **long-range dependencies** because of vanishing/exploding gradients ([[machine-learning/08-deep-learning/02-neural-network-fundamentals-2|vanishing gradients]]) — as information (and gradient) propagates across many steps, it decays away. So an RNN struggles to connect "The **cat**, which … [30 words] … , **was** hungry" — by the time it reaches "was," it's effectively forgotten "cat."
 
 ## LSTMs and GRUs — gating fixes memory
 <!-- bite: 6d06e7bf-f273-4eb2-91f4-f6799d100c35 -->
@@ -124,7 +124,7 @@ Reading one word at a time is slow, and far-back words fade. **Next:** [[machine
 ## Related
 <!-- bite: a2d6bdf8-c566-4288-ac94-d3d12be3f3b4 -->
 - [[machine-learning/10-sequence-models-and-nlp/03-transformers-and-attention|Transformers & Attention]] — what replaced these and why
-- [[machine-learning/08-deep-learning/01-neural-network-fundamentals|Neural Network Fundamentals]] — vanishing gradients, the core problem here
+- [[machine-learning/08-deep-learning/02-neural-network-fundamentals-2|Neural Network Fundamentals 2]] — vanishing gradients, the core problem here
 - [[machine-learning/10-sequence-models-and-nlp/01-nlp-and-embeddings|NLP & Embeddings]] — how text becomes model input
 
 ## About this lesson

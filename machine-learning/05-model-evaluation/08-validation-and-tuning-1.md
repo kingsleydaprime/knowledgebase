@@ -2,25 +2,26 @@
 id: 7632d626-7ddf-4321-8bda-2f655f8709ff
 ---
 
-# Validation and Tuning
+# Validation and Tuning 1: Cross-Validation
 
 Cross-validation tests a model on several splits of the data, not just one.
 
 ## Before you start
 <!-- bite: 9b9de903-5d62-43b3-aaee-ec8e94946d07 -->
 
-You should know what a train/test split is and what over-fitting looks like ([[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting]]).
+Read [[machine-learning/05-model-evaluation/07-overfitting-and-regularization-2|Overfitting and Regularization 2]] first. You need over-fitting and a train/test split ([[machine-learning/03-working-with-data/03-train-val-test-splits|Train/Val/Test Splits]]).
 
 After this lesson you will be able to:
 
 - explain five-fold cross-validation with the table of folds;
+- work out the fold sizes and training sizes for any number of rows;
 - give the benefits and the cost of cross-validation, and name its variants;
-- tune a model's settings without peeking at the test set.
+- say why stratified folds matter for imbalanced classes.
 
-## What cross-validation and tuning are
+## What cross-validation is
 <!-- bite: 7a6d892b-74e6-404d-a8b6-89f822dfba8b -->
 
-Cross-validation is a statistical method of evaluating generalization performance that is more stable and thorough than using a split into a training and a test set. Tuning is trying different settings of a model to find the ones that work best.
+Cross-validation is a statistical method of evaluating generalization performance that is more stable and thorough than using a split into a training and a test set. It splits the data several ways and tests the model on each.
 
 Next: what goes wrong with a single train/test split.
 
@@ -79,6 +80,33 @@ Next, a sequence of models is trained. The first model is trained using the firs
 
 > **Note:** Cross-validation does not produce a final model. It is used only to evaluate how well a model is expected to generalize. After cross-validation, you must still train a final model on the full dataset.
 
+## Worked example 1: fold sizes when the rows don't divide evenly
+<!-- bite: dd999da1-7dd1-46bd-bb0e-3f784bccdaae -->
+
+You run 5-fold cross-validation on 103 rows.
+
+**Step 1: divide.** $103 \div 5 = 20$ remainder 3. Every fold gets 20 rows, and the 3 left over go one each to the first three folds.
+
+| Fold | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| Rows | 21 | 21 | 21 | 20 | 20 |
+
+Check: $3 \times 21 + 2 \times 20 = 63 + 40 = 103$.
+
+**Step 2: training sizes.** Each model trains on every fold except its test fold.
+
+- Testing on a 21-row fold: $103 - 21 = 82$ training rows.
+- Testing on a 20-row fold: $103 - 20 = 83$ training rows.
+
+So the five models train on 82, 82, 82, 83 and 83 rows, close to the 80% that 5-fold always gives. scikit-learn's `KFold` splits this way.
+
+## Seeing example 1
+<!-- bite: 7ec127f3-0cea-4e9d-bf3e-e40e7f27689f -->
+
+Five folds of 103 rows: three of 21, two of 20.
+
+![103 rows in 5 folds: folds 1 to 3 have 21 rows and folds 4 and 5 have 20. Testing on a 21-row fold leaves 82 training rows; testing on a 20-row fold leaves 83.](../images/cv-ex2-fold-sizes.svg)
+
 ## Techniques of Cross-Validation
 <!-- bite: d33f1c64-7556-4ac8-ac85-43facf13f117 -->
 
@@ -88,43 +116,30 @@ Next, a sequence of models is trained. The first model is trained using the firs
 - **Stratified ShuffleSplit:** It gives more reliable results for classification tasks.
 - **Group K-Fold Cross Validation:** It ensures that data from specific groups (e.g. patients) are not split across train/test sets.
 
-## Cross-validation in scikit-learn
-<!-- bite: 60e092e7-1492-4c33-a1da-bd11235fc1ef -->
+## Worked example 2: why stratified folds matter
+<!-- bite: bc5c2091-4676-44e8-aacc-5f68fe60ac90 -->
 
-```python
-from sklearn.model_selection import cross_val_score
-scores = cross_val_score(model, X, y, cv=5)   # 5-fold
-scores.mean(), scores.std()                    # estimate AND its stability
-```
+100 rows, 20 of them positive (20%), split into 5 folds of 20 rows.
 
-- **Stratified k-fold** preserves class proportions in each fold — essential for imbalanced classification.
-- **LOOCV** (leave-one-out) is k-fold taken to the extreme (`k` = number of points) — nearly unbiased but expensive and high-variance; rarely worth it over 5- or 10-fold.
-- **Time-series data breaks ordinary CV** — you can't validate on the past using a model trained on the future. Use forward-chaining / `TimeSeriesSplit` so validation is always chronologically after training.
+**A plain split, unlucky.** The rows are shuffled at random, and the positives land 9, 6, 3, 2 and 0 per fold.
 
-The discipline that ties it together: keep a **final test set** completely untouched until the very end. Tune with cross-validation on the training data; touch the test set once, to report the number you'll actually trust.
+- Fold 1 is $\frac{9}{20} = 45\%$ positive; fold 5 is 0%.
+- When fold 5 is the test set there are no positives to find, so recall there is $\frac{0}{0}$. It can't be calculated, and the average over the folds breaks.
 
-## Hyperparameter tuning
-<!-- bite: c5fc996c-9784-4a52-a7cb-d0ae307e24e1 -->
+**A stratified split.** Each fold keeps the class proportions of the whole data:
 
-**Parameters** are learned during training (the weights); **hyperparameters** are set *before* training and control the learning (a tree's `max_depth`, regularization `alpha`, a boosting `learning_rate`, `k` in KNN). Finding good ones is a search, evaluated by cross-validation:
+- positives per fold: $20 \div 5 = 4$;
+- negatives per fold: $80 \div 5 = 16$;
+- each fold is $\frac{4}{20} = 20\%$ positive, like the whole data.
 
-```python
-from sklearn.model_selection import GridSearchCV
-grid = GridSearchCV(model, {"max_depth": [3, 5, 10], "n_estimators": [100, 300]}, cv=5)
-grid.fit(X_train, y_train)
-grid.best_params_
-```
+Every fold now tests the model on the same mix it will meet in real use. With rare classes, use stratified K-fold (scikit-learn's `StratifiedKFold`).
 
-- **Grid search** — try every combination. Exhaustive but explodes combinatorially.
-- **Random search** — sample random combinations; often finds near-best settings far faster, because usually only a few hyperparameters actually matter.
-- **Bayesian optimization** (Optuna, Hyperopt) — model which settings are promising and search intelligently; the efficient choice for expensive models.
+## Seeing example 2
+<!-- bite: 45556c57-1d29-4f9e-b411-4f9dc5c45c61 -->
 
-**The cardinal rule: tune using cross-validation on the training data, never on the test set.** The moment you pick hyperparameters by test-set performance, the test set is contaminated and your final number is optimistic. Nesting (an inner CV loop for tuning, an outer for evaluation) makes this rigorous.
+The positives in each fold, with a plain split and with a stratified one.
 
-## Model selection
-<!-- bite: 6bcdd09e-b2ca-4a22-ab66-51914ffaac77 -->
-
-Choosing *which* model, not just its settings, follows the same logic: compare candidates by cross-validated performance on the training data, then confirm the winner once on the held-out test set. Don't forget the non-accuracy axes — training/inference cost, interpretability ([[machine-learning/12-building-and-fine-tuning/04-explainable-ai|explainability]]), and maintenance — a slightly-less-accurate model that's interpretable and cheap often wins in production.
+![100 rows with 20 positives in 5 folds of 20. An unlucky plain split puts 9, 6, 3, 2 and 0 positives in the folds; a stratified split puts 4 in every fold.](../images/cv-ex3-stratified.svg)
 
 ## Check your understanding
 <!-- bite: 465b33b0-6272-460c-bbba-b83cd4927541 -->
@@ -166,29 +181,6 @@ Try each one before you open the answer.
 
    </details>
 
-4. <!-- q: mcq id="e52dfcf6" -->
-   Which of these are hyperparameters, set before training? Choose all that apply.
-
-   - [x] A tree's `max_depth`
-   - [x] `k` in KNN
-   - [x] A boosting `learning_rate`
-   - [ ] The weights learned by linear regression
-
-   <details><summary>Answer</summary>
-
-   The first three. The weights are parameters: they are learned during training.
-
-   </details>
-
-5. <!-- q: open id="4fc55dfb" -->
-   Why must you tune hyperparameters with cross-validation on the training data, and not against the test set?
-
-   <details><summary>Answer</summary>
-
-   If you pick settings by test-set performance, the test set has helped shape the model. It is contaminated, and the final number becomes too optimistic. Tune with cross-validation on the training data, then touch the test set once to report a number you can trust.
-
-   </details>
-
 ## Check your understanding: worked problems
 <!-- bite: 1147cffb-c3f9-420d-81f7-695abca152c2 -->
 
@@ -212,29 +204,32 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
-3. <!-- q: exact id="9474ee7b" answer="30" -->
-   A grid search tries max_depth in {3, 5, 10} and n_estimators in {100, 300}, with 5-fold cross-validation. How many models are trained?
+3. <!-- q: exact id="ca4782ba" answer="2" accept="two" -->
+   You run 5-fold cross-validation on 52 rows. How many of the folds have 11 rows?
 
    <details><summary>Answer</summary>
 
-   30. 3 × 2 = 6 combinations, each trained 5 times.
+   2. $52 \div 5 = 10$ remainder 2, so every fold gets 10 rows and the first two get one extra: 11, 11, 10, 10, 10.
+
+   </details>
+
+4. <!-- q: exact id="c3392fd5" answer="6" accept="six" -->
+   A dataset has 200 rows, 30 of them positive. With stratified 5-fold cross-validation, how many positives are in each fold?
+
+   <details><summary>Answer</summary>
+
+   6. Stratified folds keep the class proportions, so the 30 positives are shared equally: $30 \div 5 = 6$ per fold, 15% of each 40-row fold, just like the whole data.
 
    </details>
 
 ## Before moving on
-<!-- bite: e816fe14-389d-4975-88c0-07823733d068 -->
+<!-- bite: d1095ef3-15d0-4a02-8c42-d4c4249563cf -->
 
-Cross-validation splits the data repeatedly so every sample is tested once, which gives a steadier score and shows its spread, at K times the cost.
+Cross-validation splits the data K ways so that every row is tested once. That gives a steadier score and shows its spread, at K times the cost. When the rows don't divide evenly, the first folds get one extra row; with imbalanced classes, stratify the folds.
 
-**Next:** [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]]. You can now judge any model fairly: the right metric, on data it hasn't seen, checked with cross-validation. Now come the models themselves, one at a time, starting with the simplest: predict from the closest examples.
-
-## Related
-<!-- bite: 71661771-2ac7-4e56-a09b-5b3460aad805 -->
-- [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics]] — the metrics being cross-validated
-- [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting & Regularization]] — what honest validation detects
-- [[machine-learning/03-working-with-data/03-train-val-test-splits|Train/Val/Test Splits]] — the untouched-test-set discipline
+**Next:** [[machine-learning/05-model-evaluation/09-validation-and-tuning-2|Validation and Tuning 2]]. Now put cross-validation to work: run it in scikit-learn, read its scores, and use it to tune a model's settings.
 
 ## About this lesson
-<!-- bite: 6c695349-96fd-4a69-84da-b57bbea6ee6b -->
+<!-- bite: 42fa6e80-83d2-4092-9636-52f95b9b674f -->
 
-**Level:** Intermediate → Advanced. **Covers:** cross-validation and its variants, hyperparameter tuning and model selection. The tuning and model selection parts come from the roadmap.sh machine-learning roadmap. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; only headings, links and the checks were added.
+**Level:** Intermediate. **Covers:** why one split isn't enough, K-fold cross-validation, and its benefits, cost and variants, with two worked examples (fold sizes when the rows don't divide evenly, and stratified folds). Part 1 of 2 on validation and tuning. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. The worked examples' numbers are asserted by `scripts/diagrams/ml_validation_examples.py`. Split from the longer lesson on 2026-12-04, so each part fits one sitting.

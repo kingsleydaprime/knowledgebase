@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 280" width="520" height="280" role="img">
+<title>Overfitting example 1: three models. A scores 0.62 on training and 0.60 on test, low on both: under-fitting. B scores 0.90 and 0.87, high on both with a small gap: a good fit. C scores 1.00 and 0.71, a gap of 0.29: over-fitting</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="70.0" y="100.8" width="40.0" height="99.2" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="90.0" y="94.8" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.62</text>
+<text x="90.0" y="216.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">train</text>
+<rect x="116.0" y="104.0" width="40.0" height="96.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="136.0" y="98.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.60</text>
+<text x="136.0" y="216.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">test</text>
+<text x="113.0" y="236.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Model A: gap 0.02</text>
+<text x="113.0" y="254.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">under-fitting</text>
+<rect x="220.0" y="56.0" width="40.0" height="144.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="240.0" y="50.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.90</text>
+<text x="240.0" y="216.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">train</text>
+<rect x="266.0" y="60.8" width="40.0" height="139.2" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="286.0" y="54.8" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.87</text>
+<text x="286.0" y="216.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">test</text>
+<text x="263.0" y="236.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Model B: gap 0.03</text>
+<text x="263.0" y="254.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">good fit</text>
+<rect x="370.0" y="40.0" width="40.0" height="160.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="390.0" y="34.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1.00</text>
+<text x="390.0" y="216.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">train</text>
+<rect x="416.0" y="86.4" width="40.0" height="113.6" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="436.0" y="80.4" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.71</text>
+<text x="436.0" y="216.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">test</text>
+<text x="413.0" y="236.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Model C: gap 0.29</text>
+<text x="413.0" y="254.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">over-fitting</text>
+<line x1="50.0" y1="200.0" x2="500.0" y2="200.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="260.0" y="272.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Gap = training accuracy − test accuracy. Low on both means too simple.</text>
+</svg>

@@ -176,7 +176,7 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 0d33bad3-dafc-404f-85b6-0b6ab5e60845 -->
 
-You have every piece now: vectors and matrices to carry the data, derivatives to find the downhill direction, and gradient descent to take the steps. **Next:** [[machine-learning/08-deep-learning/01-neural-network-fundamentals|Neural Network Fundamentals]] puts them together into a neural network.
+You have every piece now: vectors and matrices to carry the data, derivatives to find the downhill direction, and gradient descent to take the steps. **Next:** [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural Network Fundamentals 1]] puts them together into a neural network.
 
 ## Related
 <!-- bite: 9d4f37b1-4c90-435e-879b-c8800ddec41e -->

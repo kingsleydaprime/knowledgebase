@@ -1,201 +1,185 @@
 ---
-id: adc99fd9-ba20-4271-8c90-eafbd9215c31
+id: 7ab0fb1f-9263-4c6a-9c17-ad87451b5609
 ---
 
-# Evaluation Metrics 3: Regression Metrics
+# Evaluation Metrics 3: Log Loss
 
-Regression metrics measure how far predicted numbers are from the actual numbers.
+Log loss judges a model by the probability it gave to the right answer.
 
 ## Before you start
-<!-- bite: 6541a25f-9dc9-41ab-b639-4e04a767f787 -->
+<!-- bite: 867d879d-a3ce-4992-b285-ef2541014082 -->
 
-You should know what regression is ([[machine-learning/01-foundations-of-ml/04-types-of-learning-1|What ML Is]]). You need averages, squares and square roots.
+Read [[machine-learning/05-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]] first. You need natural logarithms: your calculator's ln key, with $\ln 1 = 0$.
 
 After this lesson you will be able to:
 
-- calculate MAE, MSE, RMSE, R² and MAPE from a table of actual and predicted values;
-- say what each one tells you and how they differ;
-- interpret the results for someone who doesn't know the formulas.
+- calculate log loss for a few predictions, with two or more classes;
+- explain why one confident wrong prediction can dominate it.
 
-Those metrics were for classification. For regression we use different ones, because the output is a number and not a class.
+## What log loss is
+<!-- bite: e2af155f-5930-4b74-bfd3-cff9e9586ce6 -->
 
-## What regression metrics are
-<!-- bite: 50c46bab-b853-4c46-90ce-efe23eeee35d -->
+The metrics so far only looked at the final yes or no. But most classifiers first give a probability, such as "0.9 chance of spam". Log loss scores those probabilities: it is small when the model gave a high probability to the true class, and large when it didn't.
 
-Regression metrics measure how far a model's predicted numbers are from the actual numbers. In the regression task, we are supposed to predict the target variable which is in the form of continuous values.
+Next: the formula, then three worked examples.
 
-Next: five metrics, one per bite, starting with MAE.
+## Logarithmic Loss (Log Loss)
+<!-- bite: 8c375efa-d567-47c9-b50c-17bb748ebd4c -->
 
-## 1. Mean Absolute Error (MAE)
-<!-- bite: d1e86f31-add5-4404-9e8c-89589cf1a89b -->
-
-It calculates the average of the absolute difference between the predicted and actual values. It gives a clear view of the model's prediction accuracy but it does not show whether the errors are due to over- or under-prediction.
+Log loss measures the uncertainty of the model's predictions. It is calculated by penalizing the model for assigning low probabilities to the correct classes. This metric is used in multi-class classification and is helpful when we want to assess a model's confidence in its predictions. If there are N samples belonging to the M class, then we calculate the Log Loss this way:
 
 $$
-MAE = \frac{1}{N} \sum_{j=1}^{N} |y_j - \hat{y}_j|
+LogLoss = -\frac{1}{N} \sum_{i=1}^{N} \sum_{j=1}^{M} y_{ij} \cdot \log(p_{ij})
 $$
 
-where y\_j = Actual value and ŷ\_j = Predicted value.
+where:
 
-## 2. Mean Squared Error (MSE)
-<!-- bite: a48d246a-5714-4561-ab84-53ef97080dd5 -->
+- **y\_ij** = Actual class (0 or 1) for sample i and class j
+- **p\_ij** = Predicted probability for sample i and class j
 
-It calculates the average of the squared difference between the predicted and actual values. Squaring the differences ensures that larger errors are penalized more heavily, which helps in making it sensitive to outliers.
+The goal is to minimize Log Loss, as a lower Log Loss shows higher prediction accuracy.
 
-$$
-MSE = \frac{1}{N} \sum_{j=1}^{N} (y_j - \hat{y}_j)^2
-$$
+## Worked example 1: log loss for three predictions
+<!-- bite: eb3edb56-41f5-445b-a59c-41429af4062d -->
 
-## 3. Root Mean Squared Error (RMSE)
-<!-- bite: ec98a294-7204-42f0-b37c-ec8bdba9b948 -->
+With two classes the formula keeps one term per sample: minus the log of the probability the model gave to the **true** class. If the true class is 0, that probability is $1 - p$, where $p$ is the probability of class 1. We use natural logs.
 
-This is the square root of MSE, bringing the metric back to the original scale of the data. Like MSE, it heavily penalizes larger errors but is easier to interpret as it is in the same units as the target variable.
-
-$$
-RMSE = \sqrt{\frac{\sum_{j=1}^{N} (y_j - \hat{y}_j)^2}{N}}
-$$
-
-## 4. R² (R-squared)
-<!-- bite: d5fd5163-2eba-4158-ac33-5351289b7bd8 -->
-
-The R² score represents the proportion of the variance in the dependent variable that is predictable from the independent variable(s).
+| Sample | True class | $p$ (class 1) | Probability of the true class | Loss $-\ln(\cdot)$ |
+|---|---|---|---|---|
+| 1 | 1 | 0.9 | 0.9 | 0.105 |
+| 2 | 0 | 0.2 | 0.8 | 0.223 |
+| 3 | 1 | 0.6 | 0.6 | 0.511 |
 
 $$
-R^2 = 1 - \frac{\sum_{j=1}^{N} (y_j - \hat{y}_j)^2}{\sum_{j=1}^{N} (y_j - \bar{y})^2}
+\text{Log loss} = \frac{0.105 + 0.223 + 0.511}{3} \approx 0.280
 $$
 
-where ȳ = Mean of the actual values, y\_j = Actual value and ŷ\_j = Predicted value.
+Sample 3 costs the most: the model was right, but not sure.
 
-## 5. Mean Absolute Percentage Error (MAPE)
-<!-- bite: 34a2be1c-bcd8-48af-a81c-39bd0ed81ee4 -->
+## Seeing example 1
+<!-- bite: 97bf18d7-3d29-4382-be9a-feb1ee01ed6a -->
 
-MAPE is a popular percentage-based metric used to measure forecasting accuracy by calculating the average absolute percentage difference between predicted and actual values.
+The green part of each bar is the probability given to the true class. The shorter it is, the bigger the loss.
 
-The formula is below, where N = number of observations, A\_i is the actual value and P\_i is the predicted value.
+![Three samples. True 1 given 0.9 loses 0.105; true 0 given 0.2 for class 1, so 0.8 for the true class, loses 0.223; true 1 given 0.6 loses 0.511. Average 0.280.](../images/em-ex5-logloss.svg)
+
+## Worked example 2: one confident mistake
+<!-- bite: a155ecaf-9b00-4363-a9ee-61f67662c051 -->
+
+Three samples, all truly class 1. The model gives them 0.9, 0.9 and 0.01.
 
 $$
-\text{MAPE} = \frac{1}{N} \sum_{i=1}^{N} \left| \frac{A_i - P_i}{A_i} \right| \times 100\%
+-\ln 0.9 \approx 0.105 \qquad -\ln 0.01 \approx 4.605 \qquad \text{Log loss} = \frac{0.105 + 0.105 + 4.605}{3} \approx 1.605
 $$
 
-## Regression metrics in scikit-learn
-<!-- bite: fe96f416-6232-489f-9662-67248c2ecbcc -->
+Two good predictions and one confident wrong one, and the wrong one is almost all of the loss. That is what log loss is for: a model that says "1% chance" about something that happens should pay heavily.
 
-For predicting a continuous number rather than a class:
+## Seeing example 2
+<!-- bite: 50e7c6f9-2e51-4392-b59d-337820e1829f -->
 
-- **Mean Absolute Error (MAE)** — average of `|prediction - actual|`, in the original units, easy to interpret directly ("predictions are off by $8,000 on average").
-- **Mean Squared Error (MSE)** — average of `(prediction - actual)²` — penalizes large errors disproportionately more than small ones, since the error is squared before averaging (see [[02-expectation-and-variance|expectation-and-variance]] for the variance-flavored reasoning behind this).
-- **R² (R-squared)** — the fraction of variance in the target that the model explains, from 0 (no better than predicting the mean every time) to 1 (perfect predictions).
+The loss curve shoots up as the probability on the true class falls towards 0.
 
-```python
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-mean_absolute_error(y_true, y_pred)
-mean_squared_error(y_true, y_pred)
-r2_score(y_true, y_pred)
-```
+![The curve of −ln p against the probability given to the true class. At 0.9 the loss is 0.105; at 0.01 it is 4.605. The average of 0.105, 0.105 and 4.605 is 1.605.](../images/em-ex6-confident-wrong.svg)
+
+## Worked example 3: three classes
+<!-- bite: 9a3e8e11-614a-43aa-a099-9e48a168dba8 -->
+
+With more classes, $y_{ij}$ is 1 only for the true class, so again only the true class's probability counts.
+
+- Sample 1 is truly B, and the model gives A 0.2, B 0.7, C 0.1. Loss $= -\ln 0.7 \approx 0.357$.
+- Sample 2 is truly C, and the model gives A 0.1, B 0.3, C 0.6. Loss $= -\ln 0.6 \approx 0.511$.
+
+$$
+\text{Log loss} = \frac{0.357 + 0.511}{2} \approx 0.434
+$$
+
+The probabilities on the wrong classes don't appear in the sum at all. They matter only because they take probability away from the true class.
+
+## Seeing example 3
+<!-- bite: 60e5eba6-e7fb-4e16-bafd-f17a7c7bd759 -->
+
+Only the green bar, the true class, enters the loss.
+
+![Two samples with probabilities for classes A, B and C. Sample 1 is truly B with 0.7, losing 0.357; sample 2 is truly C with 0.6, losing 0.511. Average 0.434.](../images/em-ex7-multiclass-logloss.svg)
 
 ## Check your understanding
-<!-- bite: 02100e52-73e4-4806-85e3-ccc1981e0e6a -->
+<!-- bite: d24a4be1-b7da-416e-b428-5a744ebd0bf1 -->
 
 Try each one before you open the answer.
 
-1. <!-- q: gap id="bcf9c1f7" answers="1.33333333333|4/3;2.66666666667|8/3" sigfigs="2" -->
-   Fill in the gaps. Actual = (10, 20, 30), predicted = (12, 18, 30). MAE is ___ and MSE is ___.
+1. <!-- q: mcq id="7314857e" -->
+   For one sample whose true class is 1, the model gave probability 0.9. For another, 0.1. Which one adds more to the log loss?
+
+   - [ ] The 0.9 one
+   - [x] The 0.1 one
 
    <details><summary>Answer</summary>
 
-   Errors are 2, 2 and 0. MAE = (2 + 2 + 0) / 3 = 1.333. MSE = (4 + 4 + 0) / 3 = 2.667.
+   The 0.1 one: −log(0.1) ≈ 2.30 against −log(0.9) ≈ 0.105. Log loss punishes giving a low probability to the correct class.
 
    </details>
 
-2. <!-- q: mcq id="05cbd500" -->
-   Why is RMSE often easier to explain than MSE?
+2. <!-- q: mcq id="4bb4ce53" -->
+   Is a lower or a higher log loss better?
 
-   - [ ] It is always smaller
-   - [x] It is in the same units as the target, because the square root undoes the squaring
-   - [ ] It ignores outliers
+   - [x] Lower
+   - [ ] Higher
 
    <details><summary>Answer</summary>
 
-   It is in the same units as the target variable, because the square root undoes the squaring.
+   Lower. A perfect model gives probability 1 to every true class, and $-\ln 1 = 0$.
 
    </details>
 
-3. <!-- q: exact id="e7d57f70" answer="10" accept="10%" tolerance="0.01" -->
-   The actual value is 200 and the prediction is 180. With only this one value, what is the MAPE, as a percentage?
+3. <!-- q: exact id="e062868a" answer="0" accept="zero" -->
+   A model gives probability 1 to the true class of every sample. What is its log loss?
 
    <details><summary>Answer</summary>
 
-   10%. |200 − 180| / 200 × 100% = 20 / 200 × 100% = 10%.
-
-   </details>
-
-4. <!-- q: mcq id="bc0da31c" -->
-   A model has R² = 1. What does that mean?
-
-   - [x] Perfect predictions
-   - [ ] No better than predicting the mean every time
-   - [ ] Every prediction is off by 1
-
-   <details><summary>Answer</summary>
-
-   Perfect predictions. R² = 0 means no better than always predicting the mean.
-
-   </details>
-
-5. <!-- q: open id="fd115cc9" -->
-   MAE = 4.1 and RMSE = 4.32 for a forecast. What does it mean that they are so close?
-
-   <details><summary>Answer</summary>
-
-   There are no big, sudden misses. RMSE punishes large errors more, so if it is close to MAE the errors are all about the same size.
+   0. Each sample loses $-\ln 1 = 0$.
 
    </details>
 
 ## Check your understanding: worked problems
-<!-- bite: 3dc91ae6-cd88-4cf0-ad43-8be89649475b -->
+<!-- bite: 8b6f5e31-6811-4813-8c43-1bc77d03f8a5 -->
 
 Work each one out on paper first, then type your answer.
 
-1. <!-- q: exact id="93d301cd" answer="1" accept="one" -->
-   Actual = (3, 5, 8), predicted = (2, 5, 10). What is the MAE?
+1. <!-- q: exact id="4375478f" answer="0.223143551314" sigfigs="2" -->
+   One sample's true class is 1, and the model gave it probability 0.8. What is its log loss, −ln(0.8)?
 
    <details><summary>Answer</summary>
 
-   1. The errors are 1, 0 and 2, so MAE = 3/3 = 1.
+   About 0.22. −ln(0.8) ≈ 0.223. A confident, correct prediction costs little.
 
    </details>
 
-2. <!-- q: gap id="caf644e3" answers="1.66666666667|5/3;1.29099444874" sigfigs="2" -->
-   Fill in the gaps. Actual = (3, 5, 8), predicted = (2, 5, 10). MSE is ___ and RMSE is ___.
+2. <!-- q: exact id="12b7c498" answer="0.399253848109" sigfigs="2" -->
+   Two samples, both truly class 1. The model gave them probabilities 0.9 and 0.5. What is the average log loss (natural log)?
 
    <details><summary>Answer</summary>
 
-   MSE = (1 + 0 + 4)/3 ≈ 1.67. RMSE = √(5/3) ≈ 1.29, in the same units as the target.
+   About 0.40. −ln(0.9) ≈ 0.105 and −ln(0.5) ≈ 0.693, and their average is about 0.399. The less confident answer costs far more.
 
    </details>
 
-3. <!-- q: exact id="2b8c2b46" answer="0.605263157895" sigfigs="2" -->
-   Actual = (3, 5, 8), predicted = (2, 5, 10). What is R²? (ȳ = 16/3, and Σ(y − ȳ)² = 38/3.)
+3. <!-- q: exact id="474ab106" answer="1.38629" sigfigs="3" -->
+   A three-class model gives one sample the probabilities 0.5, 0.25 and 0.25. Its true class is the second one. What is this sample's log loss (natural log)?
 
    <details><summary>Answer</summary>
 
-   About 0.61. R² = 1 − 5 ÷ (38/3) = 1 − 15/38 ≈ 0.605.
+   About 1.39. Only the true class counts: $-\ln 0.25 \approx 1.386$.
 
    </details>
-
-## Practice — independent task
-<!-- bite: bd7d2d80-eb4d-46e5-8019-80cbeed06f20 -->
-
-Practice question 1 and past question 2 in the [[machine-learning/question-bank|question bank]] each give a table of actual and predicted values. Calculate every metric the question asks for, then write two sentences on what they mean. **Done when** your table has the total of the squared errors and the total of (y − ȳ)², because R² needs both.
 
 ## Before moving on
-<!-- bite: 37ef4aac-65fe-4600-85e5-0242d61e4f75 -->
+<!-- bite: a2935b86-f82c-432e-a42e-b73dfe8e9b5f -->
 
-MAE is the average size of the error, MSE squares the errors so big ones count more, RMSE brings MSE back to the original units, R² compares the model with always guessing the mean, and MAPE gives the error as a percentage.
+Log loss is the average of $-\ln$(probability given to the true class). Confident right answers cost almost nothing; confident wrong ones cost a lot, so one of them can dominate the average.
 
-**Next:** [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting and Regularization]]. A metric is only honest if it is measured on unseen data. That brings us back to generalizing, overfitting and underfitting.
+**Next:** [[machine-learning/05-model-evaluation/04-evaluation-metrics-4|Evaluation Metrics 4]]. Log loss judges probabilities one at a time. Next: the ROC curve and AUC, which judge how well the scores rank positives above negatives.
 
 ## About this lesson
-<!-- bite: 071c4099-1b38-4e00-a1fc-03ad4dc0e6da -->
+<!-- bite: da18c5f1-0fc9-46d9-a7fd-45e38b995028 -->
 
-**Level:** Intermediate. **Covers:** MAE, MSE, RMSE, R² and MAPE. Part 3 of 3 on evaluation metrics. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; only headings, links and the checks were added.
+**Level:** Intermediate. **Covers:** log loss, with three worked examples (two classes, one confident mistake, three classes). Part 3 of 5 on evaluation metrics. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. The worked examples' numbers are asserted by `scripts/diagrams/ml_eval_examples.py`. Split from the longer lesson on 2026-12-04, so each part fits one sitting.

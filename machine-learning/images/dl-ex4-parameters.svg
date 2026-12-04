@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 270" width="560" height="270" role="img">
+<title>Network example 4: a 3-4-4-2 network. Weights between layers: 3 × 4 = 12, 4 × 4 = 16, 4 × 2 = 8, total 36. Biases, one per neuron after the input: 4 + 4 + 2 = 10. Parameters: 46</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="72.0" y1="90.0" x2="188.0" y2="70.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="72.0" y1="90.0" x2="188.0" y2="110.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="72.0" y1="90.0" x2="188.0" y2="150.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="72.0" y1="90.0" x2="188.0" y2="190.0" stroke="#e5e7eb" stroke-width="1"/>
+<circle cx="60.0" cy="90.0" r="12" fill="#3b82f6" stroke="none"/>
+<line x1="72.0" y1="130.0" x2="188.0" y2="70.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="72.0" y1="130.0" x2="188.0" y2="110.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="72.0" y1="130.0" x2="188.0" y2="150.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="72.0" y1="130.0" x2="188.0" y2="190.0" stroke="#e5e7eb" stroke-width="1"/>
+<circle cx="60.0" cy="130.0" r="12" fill="#3b82f6" stroke="none"/>
+<line x1="72.0" y1="170.0" x2="188.0" y2="70.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="72.0" y1="170.0" x2="188.0" y2="110.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="72.0" y1="170.0" x2="188.0" y2="150.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="72.0" y1="170.0" x2="188.0" y2="190.0" stroke="#e5e7eb" stroke-width="1"/>
+<circle cx="60.0" cy="170.0" r="12" fill="#3b82f6" stroke="none"/>
+<text x="60.0" y="225.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3 neurons</text>
+<line x1="212.0" y1="70.0" x2="328.0" y2="70.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="212.0" y1="70.0" x2="328.0" y2="110.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="212.0" y1="70.0" x2="328.0" y2="150.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="212.0" y1="70.0" x2="328.0" y2="190.0" stroke="#e5e7eb" stroke-width="1"/>
+<circle cx="200.0" cy="70.0" r="12" fill="#059669" stroke="none"/>
+<line x1="212.0" y1="110.0" x2="328.0" y2="70.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="212.0" y1="110.0" x2="328.0" y2="110.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="212.0" y1="110.0" x2="328.0" y2="150.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="212.0" y1="110.0" x2="328.0" y2="190.0" stroke="#e5e7eb" stroke-width="1"/>
+<circle cx="200.0" cy="110.0" r="12" fill="#059669" stroke="none"/>
+<line x1="212.0" y1="150.0" x2="328.0" y2="70.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="212.0" y1="150.0" x2="328.0" y2="110.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="212.0" y1="150.0" x2="328.0" y2="150.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="212.0" y1="150.0" x2="328.0" y2="190.0" stroke="#e5e7eb" stroke-width="1"/>
+<circle cx="200.0" cy="150.0" r="12" fill="#059669" stroke="none"/>
+<line x1="212.0" y1="190.0" x2="328.0" y2="70.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="212.0" y1="190.0" x2="328.0" y2="110.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="212.0" y1="190.0" x2="328.0" y2="150.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="212.0" y1="190.0" x2="328.0" y2="190.0" stroke="#e5e7eb" stroke-width="1"/>
+<circle cx="200.0" cy="190.0" r="12" fill="#059669" stroke="none"/>
+<text x="200.0" y="225.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4 neurons</text>
+<line x1="352.0" y1="70.0" x2="468.0" y2="110.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="352.0" y1="70.0" x2="468.0" y2="150.0" stroke="#e5e7eb" stroke-width="1"/>
+<circle cx="340.0" cy="70.0" r="12" fill="#059669" stroke="none"/>
+<line x1="352.0" y1="110.0" x2="468.0" y2="110.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="352.0" y1="110.0" x2="468.0" y2="150.0" stroke="#e5e7eb" stroke-width="1"/>
+<circle cx="340.0" cy="110.0" r="12" fill="#059669" stroke="none"/>
+<line x1="352.0" y1="150.0" x2="468.0" y2="110.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="352.0" y1="150.0" x2="468.0" y2="150.0" stroke="#e5e7eb" stroke-width="1"/>
+<circle cx="340.0" cy="150.0" r="12" fill="#059669" stroke="none"/>
+<line x1="352.0" y1="190.0" x2="468.0" y2="110.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="352.0" y1="190.0" x2="468.0" y2="150.0" stroke="#e5e7eb" stroke-width="1"/>
+<circle cx="340.0" cy="190.0" r="12" fill="#059669" stroke="none"/>
+<text x="340.0" y="225.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4 neurons</text>
+<circle cx="480.0" cy="110.0" r="12" fill="#f59e0b" stroke="none"/>
+<circle cx="480.0" cy="150.0" r="12" fill="#f59e0b" stroke="none"/>
+<text x="480.0" y="225.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2 neurons</text>
+<text x="130.0" y="30.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3 × 4 = 12</text>
+<text x="130.0" y="46.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">+ 4 biases</text>
+<text x="270.0" y="30.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4 × 4 = 16</text>
+<text x="270.0" y="46.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">+ 4 biases</text>
+<text x="410.0" y="30.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4 × 2 = 8</text>
+<text x="410.0" y="46.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">+ 2 biases</text>
+<text x="280.0" y="250.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Weights 12 + 16 + 8 = 36, biases 4 + 4 + 2 = 10: 46 parameters to learn</text>
+</svg>

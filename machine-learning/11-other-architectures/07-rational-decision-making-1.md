@@ -56,7 +56,7 @@ Each type has its own tool. "Which one" uses **net benefit**, and "how many" use
 5. **Marginal benefit**: This is the extra benefit of taking the next step, doing something one more time.
 6. **Marginal cost**: This is the extra cost of taking the next step, doing something one more time.
 
-## "Which one": choosing a car by net benefit
+## Worked example 1, "which one": choosing a car by net benefit
 <!-- bite: e36b70dc-f987-4e20-9003-00068c86abb2 -->
 
 You have three used cars to choose from. You've measured how much each car is worth to you in dollars:
@@ -78,7 +78,14 @@ The Corolla is the car you *love*, but it costs $2,000 more than it is worth to 
 
 You've bought the Taurus. Now the tyres are worn, and that is a different kind of question.
 
-## "How many": marginal analysis
+## Seeing example 1
+<!-- bite: 7d10905c-9e24-44a6-9bd6-acff1473e64e -->
+
+The Corolla's bar points the wrong way, however much you love it.
+
+![Net benefit = benefit − cost: Corolla −2,000 dollars, Taurus +1,000, Sonata +500. Choose the Taurus.](../images/rd-ex1-cars.svg)
+
+## Worked example 2, "how many": marginal analysis
 <!-- bite: b9fd5394-045c-41d9-8888-a4a78f61b970 -->
 
 The question is no longer "which one" but "how many tyres should I replace?". Here, we take it one step at a time and ask: is the **next** tyre worth it?
@@ -100,6 +107,47 @@ The marginal benefit of a new tyre is how much it raises the resale price of the
 ![Marginal benefit of replacing each tyre against a marginal cost of 100 dollars each: 200, 150, 90 and 10 dollars; only the first two tyres have a benefit above the cost, so replace two tyres.](../images/marginal-tyres.svg)
 
 Notice the marginal benefit falls with each tyre. The worst tyre helps most; by the fourth, a new tyre barely changes anything. That shrinking pattern is very common, and it is why "how many" questions have a stopping point.
+
+## Worked example 3: when every option loses
+<!-- bite: 75115ac7-cd9d-4261-ac2c-54143e4ebc6c -->
+
+Your phone still works, but three new phones tempt you:
+
+| Phone | Benefit | Cost | Net benefit |
+| --- | --- | --- | --- |
+| A | $500 | $600 | −$100 |
+| B | $300 | $350 | −$50 |
+| C | $200 | $220 | −$20 |
+
+Every phone has a negative net benefit, so the rule rules them all out. The rational choice is the option that is always there: **buy nothing**, with net benefit $0. C is the least bad, but least bad still leaves you $20 worse off.
+
+## Seeing example 3
+<!-- bite: f93cc52e-da1b-4fc7-b00e-dd94f3b57885 -->
+
+All three bars point left of zero; doing nothing sits on zero.
+
+![Net benefits: phone A −100, phone B −50, phone C −20, buy nothing 0. Buying nothing is best.](../images/rd-ex3-buy-none.svg)
+
+## Worked example 4: how many hours of extra lessons?
+<!-- bite: 079b78ce-6b3d-461b-897f-f43b2bf69471 -->
+
+Extra lessons cost ₦2,000 an hour. You value each extra hour by how much it helps your exam:
+
+| Hour | Marginal benefit | Marginal cost | Net benefit |
+| --- | --- | --- | --- |
+| 1 | ₦5,000 | ₦2,000 | ₦3,000 |
+| 2 | ₦3,000 | ₦2,000 | ₦1,000 |
+| 3 | ₦2,000 | ₦2,000 | ₦0 |
+| 4 | ₦1,000 | ₦2,000 | −₦1,000 |
+
+Hours 1 and 2 pass the marginal rule. Hour 3 doesn't: its benefit is equal to its cost, not bigger, so it adds nothing, and you're no better or worse off either way. Hour 4 loses ₦1,000. **Take 2 hours**, for a total net benefit of ₦3,000 + ₦1,000 = ₦4,000.
+
+## Seeing example 4
+<!-- bite: 5e2d6dc4-87c0-40ca-bdf2-277e7a63a832 -->
+
+Stop where the bars drop to the cost line.
+
+![Marginal benefits of 5,000, 3,000, 2,000 and 1,000 naira against a cost of 2,000 naira an hour. Hours 1 and 2 are above the line, hour 3 is on it, hour 4 is below.](../images/rd-ex4-lessons.svg)
 
 ## Five lessons for rational decision making
 <!-- bite: 55635e24-1890-4cc5-9e02-6346f3962b2d -->
@@ -184,6 +232,34 @@ Try each one before you open the answer.
 
    </details>
 
+## Check your understanding: worked problems
+<!-- bite: 27054a53-9afa-4ca0-aefb-772c9f23686b -->
+
+Work each one out on paper first, then type your answer.
+
+1. <!-- q: mcq id="a61d5e02" -->
+   Three options have benefit and cost of: X, $900 and $1,000; Y, $400 and $300; Z, $700 and $650. Which does a rational decision maker choose?
+
+   - [ ] X
+   - [x] Y
+   - [ ] Z
+   - [ ] None of them
+
+   <details><summary>Answer</summary>
+
+   Y. The net benefits are −$100, $100 and $50. X is ruled out, and Y's $100 beats Z's $50.
+
+   </details>
+
+2. <!-- q: exact id="c7f8e913" answer="3" accept="three" -->
+   Each extra unit costs $450. The marginal benefits of units 1 to 4 are $800, $600, $500 and $300. How many units should you take?
+
+   <details><summary>Answer</summary>
+
+   3. Units 1, 2 and 3 each bring more than $450. Unit 4 brings only $300, less than its cost.
+
+   </details>
+
 ## Before moving on
 <!-- bite: ee6a95d2-b8e6-46b2-bf48-25eb8de9e6fd -->
 
@@ -191,9 +267,11 @@ You're done when you can pick the best option from a benefit-and-cost table and 
 
 The short version: for "which one", subtract cost from benefit and take the highest positive net benefit. For "how many", keep taking the next step while its marginal benefit beats its marginal cost.
 
-**Next:** [[machine-learning/11-other-architectures/07-rational-decision-making-2|Rational Decision Making 2]]. Here every option had one number for its benefit. Real problems have several things to care about at once, like cost, time and how long the fix lasts. Part 2 gives you a six-step model for exactly that.
+**Next:** [[machine-learning/11-other-architectures/08-rational-decision-making-2|Rational Decision Making 2]]. Here every option had one number for its benefit. Real problems have several things to care about at once, like cost, time and how long the fix lasts. Part 2 gives you a six-step model for exactly that.
 
 ## About this lesson
 <!-- bite: b96efeab-937d-40ce-b3d6-e1a8f99ae96f -->
 
-**Level:** Beginner. Part 1 of 2 on rational decision making. **Covers:** decision making, rational decision making, the two types of decision, net benefit, marginal analysis and the five lessons. **Source:** SSG 518 (Introduction to Artificial Intelligence), Module 4: Rational Decision Making (RDM), class slides, including the two textbook tables (choosing a car, and comparing marginal benefit and marginal cost for tyres). The same cost ideas appear in [[engineering-economics/index|Engineering Economics]]. Diagram from `scripts/diagrams/machine_learning.py`, which asserts the tyre numbers.
+**Level:** Beginner. Part 1 of 3 on rational decision making. **Covers:** decision making, rational decision making, the two types of decision, net benefit, marginal analysis and the five lessons. **Source:** SSG 518 (Introduction to Artificial Intelligence), Module 4: Rational Decision Making (RDM), class slides, including the two textbook tables (choosing a car, and comparing marginal benefit and marginal cost for tyres). The same cost ideas appear in [[engineering-economics/index|Engineering Economics]]. Diagram from `scripts/diagrams/machine_learning.py`, which asserts the tyre numbers.
+
+Two more worked examples (every option losing, and hours of extra lessons), the pictures and calculation questions were added; their numbers are asserted by `scripts/diagrams/ml_other_examples.py`.

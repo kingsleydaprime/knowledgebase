@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 240" width="460" height="240" role="img">
+<title>Regression example 4, MAPE near zero: actual 100 predicted 110 is a 10% error; actual 2 predicted 4 is a 100% error, though it is only 2 off. MAPE is 55%, MAE is 6</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="150.0" y="56.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">actual 100, predicted 110</text>
+<rect x="160.0" y="40.0" width="20.0" height="22.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="186.0" y="56.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">|100 − 110| / 100 = 10%</text>
+<text x="150.0" y="116.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">actual 2, predicted 4</text>
+<rect x="160.0" y="100.0" width="200.0" height="22.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="366.0" y="116.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">|2 − 4| / 2 = 100%</text>
+<text x="230.0" y="180.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">MAPE = (10% + 100%) / 2 = 55%   ·   MAE = (10 + 2) / 2 = 6</text>
+<text x="230.0" y="206.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">A 2-unit miss on a tiny value dominates MAPE.</text>
+<text x="230.0" y="226.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">When actual values can be near zero, use MAE or RMSE instead.</text>
+</svg>

@@ -19,7 +19,7 @@ id: c347e78b-b2a1-47f6-8caf-eee7103157ce
 <!-- bite: c51823bb-fcd8-4d92-a148-88b106889cd6 -->
 
 - **Backpropagation, written by hand at least once** — do [[build-your-own-shit/10-your-own-neural-network|guide 10]] first. This guide uses a framework's autodiff, and that is only safe if you have already written your own
-- **The training loop in PyTorch** → [[machine-learning/08-deep-learning/02-training-loop-in-pytorch|training loop]]
+- **The training loop in PyTorch** → [[machine-learning/08-deep-learning/03-training-loop-in-pytorch|training loop]]
 - **What a transformer is, and what attention computes** → [[machine-learning/10-sequence-models-and-nlp/03-transformers-and-attention|transformers and attention]]
 - **How LLMs work at the level of the application** → [[ai-engineering/02-how-llms-work/index|how LLMs work]]
 - **Matrix multiplication, and being able to track shapes** → [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|matrices]]

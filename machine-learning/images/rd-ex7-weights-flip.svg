@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 250" width="540" height="250" role="img">
+<title>Decision example 7: the same ranks with weights LS 0.4, T 0.4, C 0.2. BH 2.8, S 2.2, IS 2.4, R 2.6. Now better storage, S at 2.2, wins</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="110.0" y="57.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">BH</text>
+<rect x="120.0" y="40.0" width="44.0" height="26.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="164.0" y="40.0" width="176.0" height="26.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="340.0" y="40.0" width="88.0" height="26.0" fill="#7c3aed" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="436.0" y="58.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">2.8</text>
+<text x="110.0" y="97.0" font-size="12" fill="#059669" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">S</text>
+<rect x="120.0" y="80.0" width="176.0" height="26.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="296.0" y="80.0" width="44.0" height="26.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="340.0" y="80.0" width="22.0" height="26.0" fill="#7c3aed" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="370.0" y="98.0" font-size="11" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">2.2  ← lowest wins</text>
+<text x="110.0" y="137.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">IS</text>
+<rect x="120.0" y="120.0" width="88.0" height="26.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="208.0" y="120.0" width="132.0" height="26.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="340.0" y="120.0" width="44.0" height="26.0" fill="#7c3aed" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="392.0" y="138.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">2.4</text>
+<text x="110.0" y="177.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">R</text>
+<rect x="120.0" y="160.0" width="132.0" height="26.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="252.0" y="160.0" width="88.0" height="26.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="340.0" y="160.0" width="66.0" height="26.0" fill="#7c3aed" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="414.0" y="178.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">2.6</text>
+<rect x="140.0" y="214.0" width="12.0" height="12.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="158.0" y="224.0" font-size="10" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">LS rank × 0.4</text>
+<rect x="260.0" y="214.0" width="12.0" height="12.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="278.0" y="224.0" font-size="10" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">T rank × 0.4</text>
+<rect x="380.0" y="214.0" width="12.0" height="12.0" fill="#7c3aed" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="398.0" y="224.0" font-size="10" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">C rank × 0.2</text>
+<text x="270.0" y="22.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">weights LS 0.4 · T 0.4 · C 0.2</text>
+</svg>

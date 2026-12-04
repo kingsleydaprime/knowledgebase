@@ -328,7 +328,7 @@ A mask (`plates[rained == 1]`) picks the elements where a test is True; combine 
 <!-- bite: 54d0db4b-d8fe-4ffc-a3c8-56b09b0b3455 -->
 
 - [[machine-learning/01-foundations-of-ml/11-scikit-learn-2/index|scikit-learn 2]]: StandardScaler, the scaling you just did by hand
-- [[machine-learning/08-deep-learning/01-neural-network-fundamentals|Neural Network Fundamentals]]: broadcasting applies one layer to a whole batch at once
+- [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural Network Fundamentals 1]]: broadcasting applies one layer to a whole batch at once
 - [[machine-learning/03-working-with-data/index|Working with Data]]: masks used for cleaning
 
 ## About this lesson

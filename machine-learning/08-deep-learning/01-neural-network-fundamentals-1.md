@@ -2,9 +2,21 @@
 id: d5e0f6c0-ce55-478d-b4ce-9e1ca2c82d4c
 ---
 
-# Neural Network Fundamentals
+# Neural Network Fundamentals 1: Neurons, Layers and Activations
 
 A neural network is many small units, called neurons, connected in layers.
+
+## Before you start
+<!-- bite: 1c883f64-5c42-454b-907a-0e8d7ae6ca87 -->
+
+You should know the dot product ([[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product|The Dot Product]]).
+
+After this lesson you will be able to:
+
+- say what a neuron, a layer and an MLP are;
+- count the weights and biases in a dense network;
+- compute a neuron's output with ReLU or sigmoid;
+- explain why the layers need a non-linear activation between them.
 
 ## What a neural network is
 <!-- bite: 47b42c83-d88b-4769-892e-38f90b2962b2 -->
@@ -36,6 +48,26 @@ Three inputs, two hidden layers and two outputs. Every neuron connects to every 
 
 ![A neural network diagram: 3 input neurons, two hidden layers of 4 neurons and 2 output neurons, with every neuron connected to every neuron in the next layer.](../images/mlp-layers.svg)
 
+## Worked example 1: counting a network's parameters
+<!-- bite: 6581e0c0-d269-42a4-ba16-f8926e92952a -->
+
+The network in the picture above has layers of 3, 4, 4 and 2 neurons. Every line is one weight, and every neuron after the input layer has one bias.
+
+**Weights**, layer by layer: $3 \times 4 = 12$, $4 \times 4 = 16$ and $4 \times 2 = 8$. Total $12 + 16 + 8 = 36$.
+
+**Biases:** $4 + 4 + 2 = 10$.
+
+**Parameters:** $36 + 10 = 46$ numbers for training to learn.
+
+In general, a dense layer from $m$ neurons to $n$ neurons has $m \times n + n$ parameters. The PyTorch model in [[machine-learning/08-deep-learning/03-training-loop-in-pytorch|The Training Loop in PyTorch]] has layers of 10, 32 and 1: $10 \times 32 + 32 = 352$ and $32 \times 1 + 1 = 33$, so 385.
+
+## Seeing example 1
+<!-- bite: c6c58f49-fa22-4267-b9bb-86dfe0fc8892 -->
+
+The count for each gap between layers sits above it.
+
+![A 3-4-4-2 network. Between layers there are 3 × 4 = 12, 4 × 4 = 16 and 4 × 2 = 8 weights, plus 4, 4 and 2 biases: 46 parameters.](../images/dl-ex4-parameters.svg)
+
 ## Activation functions — where non-linearity comes from
 <!-- bite: 69412ac7-5645-492c-a5ca-530804e3c1e8 -->
 
@@ -50,6 +82,14 @@ Without a non-linear activation between layers, stacking layers is pointless —
 
 ReLU's dominance in hidden layers is a big part of why deep networks became trainable — it doesn't saturate for positive values, so gradients flow.
 
+As formulas, for a neuron's weighted sum $z$:
+
+$$
+\text{ReLU}(z) = \max(0, z) \qquad \sigma(z) = \frac{1}{1 + e^{-z}}
+$$
+
+Softmax takes one score $z_i$ per class and turns the scores into probabilities that add to 1: $p_i = \frac{e^{z_i}}{\sum_j e^{z_j}}$.
+
 ## Seeing the activation functions
 <!-- bite: 6f519304-6386-4ad2-94a9-ed23e309b897 -->
 
@@ -57,39 +97,30 @@ The three shapes side by side. ReLU is flat for negatives and a straight line fo
 
 ![Three activation function plots: ReLU flat at zero then rising straight; sigmoid an S curve from 0 to 1; tanh an S curve from minus 1 to 1.](../images/activation-functions.svg)
 
-## Forward propagation
-<!-- bite: ee0d25b8-502f-4313-b218-b3cf81098296 -->
+## Worked example 2: one neuron, two activations
+<!-- bite: 30b48c79-1107-4cae-8d0b-7745a5f2fa78 -->
 
-**Forward pass**: feed the input through the layers — each layer computes its weighted sums and activations — until the output layer produces a prediction. Then a **loss function** measures how wrong that prediction is versus the true answer:
+Inputs $x = (2, -1, 3)$, weights $w = (0.5, 2, -1)$ and bias $b = 1$.
 
-| Loss              | For                                         |
-| ----------------- | ------------------------------------------- |
-| **Cross-entropy** | classification (pairs with softmax/sigmoid) |
-| **MSE**           | regression                                  |
+**Step 1: the weighted sum.**
 
-## Backpropagation — how it learns
-<!-- bite: 29092880-8ff3-41b9-aa4b-8c47981ddb18 -->
+$$
+z = 2 \times 0.5 + (-1) \times 2 + 3 \times (-1) + 1 = 1 - 2 - 3 + 1 = -3
+$$
 
-The core algorithm of deep learning. After the forward pass computes the loss, **backpropagation** works _backward_ through the network computing the gradient of the loss with respect to every weight — how much each weight contributed to the error — by applying the [[machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/03-chain-rule|chain rule]] of calculus layer by layer. Then an **optimizer** (gradient descent and its variants — [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|optimization]]) nudges each weight in the direction that reduces the loss.
+**Step 2: the activation.**
 
-```text
-forward pass → compute loss → backpropagate (chain rule → gradients) → optimizer updates weights → repeat
-```
+- ReLU: $\max(0, -3) = 0$. The neuron passes nothing on.
+- Sigmoid: $\sigma(-3) = \frac{1}{1 + e^{3}} = \frac{1}{1 + 20.09} \approx 0.047$. Small, but not zero.
 
-That loop, run over many batches for many epochs, _is_ training. Everything fancier — CNNs, transformers — is this same forward/backward/update loop with different layer types. Seeing it as real code is the whole point of the [[machine-learning/08-deep-learning/02-training-loop-in-pytorch|PyTorch training loop]] note.
+The same sum gives different outputs: the activation decides what the neuron passes on.
 
-## Key training concepts
-<!-- bite: 5f3949cf-76f3-485a-93c4-614875ec025a -->
+## Seeing example 2
+<!-- bite: fd38c55c-2c11-4f8b-9fd6-4db2e5c7520d -->
 
-- **Epoch** — one full pass over the training data; **batch** — the subset processed before each weight update ([[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|batches]]).
-- **Learning rate** — how big each update step is; the single most important hyperparameter. Too high diverges, too low crawls.
-- **Vanishing/exploding gradients** — in deep networks, gradients can shrink to nothing or blow up as they propagate back; ReLU, careful initialization, batch normalization, and residual connections are the fixes that made very deep networks trainable.
-- **Regularization for nets** — dropout (randomly zeroing neurons during training) and weight decay (L2) fight [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|overfitting]], the same battle as everywhere.
+Three inputs, three weights, one sum and two possible outputs.
 
-## When to reach for deep learning
-<!-- bite: 1a5b3478-43bc-4a8a-be21-382a975c9b08 -->
-
-Neural nets earn their cost on **unstructured data** — images ([[machine-learning/09-computer-vision/index|CNNs]]), text/sequences ([[machine-learning/10-sequence-models-and-nlp/index|transformers]]), audio — and huge datasets. On structured/tabular data, [[machine-learning/06-classical-ml/15-decision-trees-8|gradient boosting]] usually wins for less cost. Match the tool to the data shape.
+![Inputs 2, −1 and 3 with weights 0.5, 2 and −1 and bias 1 give z = −3. ReLU(−3) = 0 and sigmoid(−3) ≈ 0.047.](../images/dl-ex1-neuron.svg)
 
 ## Check your understanding
 <!-- bite: 82b4da7c-bf64-4774-9aca-4a62c6c58fcd -->
@@ -132,16 +163,7 @@ Try each one before you open the answer.
 
    </details>
 
-4. <!-- q: gap id="4ee1c252" answers="cross-entropy|cross entropy;mse|mean squared error" -->
-   Fill in the gaps. For classification, the usual loss is ___. For regression, it is ___.
-
-   <details><summary>Answer</summary>
-
-   Cross-entropy for classification (it pairs with softmax or sigmoid), and MSE for regression.
-
-   </details>
-
-5. <!-- q: open id="dc7d1da9" -->
+4. <!-- q: open id="dc7d1da9" -->
    Why is it pointless to stack layers without a non-linear activation between them?
 
    <details><summary>Answer</summary>
@@ -150,19 +172,37 @@ Try each one before you open the answer.
 
    </details>
 
+## Check your understanding: worked problems
+<!-- bite: 179fa9bc-d08b-4436-af20-dc17475972bd -->
+
+Work each one out on paper first, then type your answer.
+
+1. <!-- q: exact id="585cb23c" answer="0.5" accept="1/2" -->
+   A neuron has weights 1 and 1, bias −2 and a sigmoid activation. The inputs are 1 and 1. What is its output?
+
+   <details><summary>Answer</summary>
+
+   0.5. The weighted sum is $1 + 1 - 2 = 0$, and $\sigma(0) = \frac{1}{1 + e^{0}} = \frac{1}{2}$.
+
+   </details>
+
+2. <!-- q: exact id="7d946297" answer="43" -->
+   A dense network has layers of 4, 5 and 3 neurons. How many parameters (weights and biases) does it have?
+
+   <details><summary>Answer</summary>
+
+   43. From 4 to 5: $4 \times 5 + 5 = 25$. From 5 to 3: $5 \times 3 + 3 = 18$. Total $25 + 18 = 43$.
+
+   </details>
+
 ## Before moving on
-<!-- bite: 9defbc89-cbbe-48a0-aab3-3336bc6b9627 -->
+<!-- bite: cdb4e5ee-8637-4d1a-b94a-069e21273d4a -->
 
-You know how a network learns on paper. **Next:** [[machine-learning/08-deep-learning/02-training-loop-in-pytorch|The Training Loop in PyTorch]], the same steps as real code.
+A neuron multiplies its inputs by weights, adds a bias, and passes the sum through an activation. Layers of neurons make an MLP, a dense layer from $m$ neurons to $n$ has $m \times n + n$ parameters, and the non-linear activations between layers are what let a network learn curved patterns.
 
-## Related
-<!-- bite: bd074feb-df4c-4e1f-b0b7-a2057f84d4db -->
-
-- [[machine-learning/08-deep-learning/02-training-loop-in-pytorch|Training Loop in PyTorch]] — this as runnable code
-- [[machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/03-chain-rule|Chain Rule]] — the calculus backprop is built on
-- [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|Optimization]] — the gradient descent that updates weights
+**Next:** [[machine-learning/08-deep-learning/02-neural-network-fundamentals-2|Neural Network Fundamentals 2]]. You know what one neuron does. Next: running data through a whole network, scoring its answer, and learning from the mistake.
 
 ## About this lesson
 <!-- bite: fefb238d-c553-42b6-b689-9d9930d49ef6 -->
 
-**Level:** reference. **Covers:** from the roadmap.sh `machine-learning` roadmap. The theory under the [[machine-learning/08-deep-learning/02-training-loop-in-pytorch|PyTorch training loop]] — what a network is and how it learns.
+**Level:** reference. **Covers:** from the roadmap.sh `machine-learning` roadmap. The perceptron, layers and the MLP, and activation functions, with two worked examples (counting parameters, and one neuron with two activations). Part 1 of 2 on neural network fundamentals. The worked examples and checks were added. The worked examples' numbers are asserted by `scripts/diagrams/ml_dl_examples.py`. Split from the longer lesson on 2026-12-04, so each part fits one sitting.

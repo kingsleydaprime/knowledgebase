@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 230" width="500" height="230" role="img">
+<title>Classification example 2: 100 patients, 5 sick, and a model that always says healthy: TN 95, FN 5, no positives at all. Accuracy 0.95, recall 0, precision undefined</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="120.0" y="34.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Says healthy</text>
+<text x="200.0" y="34.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Says sick</text>
+<text x="74.0" y="64.0" font-size="10" fill="#6b7280" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">Healthy</text>
+<rect x="80.0" y="40.0" width="76.0" height="36.0" fill="#ecfdf5" stroke="#059669" stroke-width="1" fill-opacity="1"/>
+<text x="118.0" y="63.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">95</text>
+<rect x="160.0" y="40.0" width="76.0" height="36.0" fill="#fee2e2" stroke="#dc2626" stroke-width="1" fill-opacity="1"/>
+<text x="198.0" y="63.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<text x="74.0" y="104.0" font-size="10" fill="#6b7280" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">Sick</text>
+<rect x="80.0" y="80.0" width="76.0" height="36.0" fill="#fee2e2" stroke="#dc2626" stroke-width="1" fill-opacity="1"/>
+<text x="118.0" y="103.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5</text>
+<rect x="160.0" y="80.0" width="76.0" height="36.0" fill="#ecfdf5" stroke="#059669" stroke-width="1" fill-opacity="1"/>
+<text x="198.0" y="103.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<text x="322.0" y="55.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">accuracy</text>
+<rect x="330.0" y="40.0" width="100.0" height="22.0" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<rect x="330.0" y="40.0" width="95.0" height="22.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="438.0" y="55.0" font-size="11" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.95</text>
+<text x="322.0" y="87.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">recall</text>
+<rect x="330.0" y="72.0" width="100.0" height="22.0" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="438.0" y="87.0" font-size="11" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<text x="322.0" y="119.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">precision</text>
+<rect x="330.0" y="104.0" width="100.0" height="22.0" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="438.0" y="119.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">none (0/0)</text>
+<text x="250.0" y="196.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">95 right out of 100, yet all 5 sick patients are missed.</text>
+<text x="250.0" y="218.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">It never says "sick", so precision has nothing to divide: 0/0.</text>
+</svg>

@@ -9,7 +9,7 @@ Linear regression predicts a number from a weighted sum of the features, with th
 ## Before you start
 <!-- bite: 3c3bad11-c551-4a07-bc44-c502e4a1d0bd -->
 
-You should know what regression and classification are ([[machine-learning/01-foundations-of-ml/04-types-of-learning-1|What ML Is]]) and what MSE measures ([[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]] — or come back to it).
+You should know what regression and classification are ([[machine-learning/01-foundations-of-ml/04-types-of-learning-1|What ML Is]]) and what MSE measures ([[machine-learning/05-model-evaluation/05-evaluation-metrics-5|Evaluation Metrics 5]] — or come back to it).
 
 After this lesson you will be able to:
 
@@ -33,7 +33,7 @@ $$
 \hat{y} = w_0 + w_1 x_1 + w_2 x_2 + \cdots + w_n x_n
 $$
 
-The weights are chosen so that the total squared error on the training data is as small as possible (the least squares method). This is the same squared error we used in MSE (see [[machine-learning/05-model-evaluation/03-evaluation-metrics-3|regression metrics]]):
+The weights are chosen so that the total squared error on the training data is as small as possible (the least squares method). This is the same squared error we used in MSE (see [[machine-learning/05-model-evaluation/05-evaluation-metrics-5|regression metrics]]):
 
 $$
 \min \sum_{i=1}^{N} (y_i - \hat{y}_i)^2

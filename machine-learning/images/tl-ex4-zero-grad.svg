@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 310" width="520" height="310" role="img">
+<title>Training example 4: batch gradients 0.4, 0.6 and 0.5, learning rate 0.1, starting at w = 2. With zero_grad the weight goes 1.96, 1.90, 1.85. Without it the gradients pile up to 0.4, 1.0 and 1.5, and the weight goes 1.96, 1.86, 1.71</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="220.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="70.0" y="236.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="196.7" y1="20.0" x2="196.7" y2="220.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="196.7" y="236.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="323.3" y1="20.0" x2="323.3" y2="220.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="323.3" y="236.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="450.0" y1="20.0" x2="450.0" y2="220.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="450.0" y="236.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="70.0" y1="175.6" x2="450.0" y2="175.6" stroke="#eef2f6" stroke-width="1"/>
+<text x="62.0" y="179.6" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1.7</text>
+<line x1="70.0" y1="131.1" x2="450.0" y2="131.1" stroke="#eef2f6" stroke-width="1"/>
+<text x="62.0" y="135.1" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1.8</text>
+<line x1="70.0" y1="86.7" x2="450.0" y2="86.7" stroke="#eef2f6" stroke-width="1"/>
+<text x="62.0" y="90.7" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1.9</text>
+<line x1="70.0" y1="42.2" x2="450.0" y2="42.2" stroke="#eef2f6" stroke-width="1"/>
+<text x="62.0" y="46.2" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="70.0" y1="220.0" x2="450.0" y2="220.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="220.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="260.0" y="254.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">step</text>
+<text x="32.0" y="120.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 32.0 120.0)">weight w</text>
+<path d="M 70.0 42.2 L 196.7 60.0 L 323.3 86.7 L 450.0 108.9" stroke="#059669" stroke-width="2.2" fill="none"/>
+<circle cx="70.0" cy="42.2" r="4.5" fill="#059669" stroke="none"/>
+<circle cx="196.7" cy="60.0" r="4.5" fill="#059669" stroke="none"/>
+<text x="202.7" y="52.0" font-size="10" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1.96</text>
+<circle cx="323.3" cy="86.7" r="4.5" fill="#059669" stroke="none"/>
+<text x="329.3" y="78.7" font-size="10" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1.90</text>
+<circle cx="450.0" cy="108.9" r="4.5" fill="#059669" stroke="none"/>
+<text x="456.0" y="100.9" font-size="10" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1.85</text>
+<text x="446.0" y="84.9" font-size="11" fill="#059669" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">with zero_grad</text>
+<path d="M 70.0 42.2 L 196.7 60.0 L 323.3 104.4 L 450.0 171.1" stroke="#dc2626" stroke-width="2.2" fill="none"/>
+<circle cx="70.0" cy="42.2" r="4.5" fill="#dc2626" stroke="none"/>
+<circle cx="196.7" cy="60.0" r="4.5" fill="#dc2626" stroke="none"/>
+<circle cx="323.3" cy="104.4" r="4.5" fill="#dc2626" stroke="none"/>
+<text x="329.3" y="120.4" font-size="10" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1.86</text>
+<circle cx="450.0" cy="171.1" r="4.5" fill="#dc2626" stroke="none"/>
+<text x="456.0" y="187.1" font-size="10" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1.71</text>
+<text x="446.0" y="201.1" font-size="11" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">without zero_grad</text>
+<text x="260.0" y="276.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Without zero_grad, step 3 uses 0.4 + 0.6 + 0.5 = 1.5 instead of 0.5.</text>
+<text x="260.0" y="298.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Old batches keep pushing, so the weight moves too far.</text>
+</svg>

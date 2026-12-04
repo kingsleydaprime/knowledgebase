@@ -79,7 +79,7 @@ The errors are more even, so the two lines sit closer together.
 ## Measure 4: ROC area
 <!-- bite: 007d4eac-9ae7-4499-ad43-198a412fe2b5 -->
 
-The **ROC area** (area under the ROC curve) summarises how well a classifier separates the classes across every possible decision threshold. The paper explains that by default a binary classifier predicts a class when its probability is 0.5 or more; moving that threshold, say to 0.7, makes fewer positive predictions and changes the confusion matrix. The ROC curve plots the trade-off across all thresholds. The area runs from 0 to 1; 0.5 is no better than guessing and 1 is perfect. [[machine-learning/05-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]] draws the curve.
+The **ROC area** (area under the ROC curve) summarises how well a classifier separates the classes across every possible decision threshold. The paper explains that by default a binary classifier predicts a class when its probability is 0.5 or more; moving that threshold, say to 0.7, makes fewer positive predictions and changes the confusion matrix. The ROC curve plots the trade-off across all thresholds. The area runs from 0 to 1; 0.5 is no better than guessing and 1 is perfect. [[machine-learning/05-model-evaluation/04-evaluation-metrics-4|Evaluation Metrics 4]] draws the curve.
 
 ## The paper's experiment
 <!-- bite: c63f86f7-2629-4ada-8999-deb784d98b47 -->
@@ -122,7 +122,7 @@ The table shows two more things worth noticing:
 1. Naive Bayes and the Bayesian net scored exactly the same. The paper notes it without explaining; most likely WEKA's Bayesian net learned the same structure as naive Bayes here.
 2. The paper's comparison can't show parametric beating non-parametric or the reverse: with honest testing, the differences are tiny and the dataset is simply hard.
 
-The lesson for every classifier you'll ever build: **report the score on unseen data.** A training-set score tells you about memory, not about skill. [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting and Regularization]] covers how to prevent it.
+The lesson for every classifier you'll ever build: **report the score on unseen data.** A training-set score tells you about memory, not about skill. [[machine-learning/05-model-evaluation/07-overfitting-and-regularization-2|Overfitting and Regularization 2]] covers how to prevent it.
 
 ## Terms used in this lesson
 <!-- bite: 298e4bbd-d8b2-4ac1-98e0-1745539a2443 -->
@@ -197,8 +197,8 @@ That completes the classical ML section, and the SSG 518 pattern-recognition top
 ## Related
 <!-- bite: 89b34b64-72d4-4bc2-9b19-d0b0d84f4544 -->
 
-- [[machine-learning/05-model-evaluation/05-validation-and-tuning|Validation and Tuning]]: cross-validation and tuning in depth.
-- [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting and Regularization]]: what went wrong for the MLP, and how to prevent it.
+- [[machine-learning/05-model-evaluation/08-validation-and-tuning-1|Validation and Tuning 1]]: cross-validation and tuning in depth.
+- [[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1|Overfitting and Regularization 1]] and [[machine-learning/05-model-evaluation/07-overfitting-and-regularization-2|Overfitting and Regularization 2]]: what went wrong for the MLP, and how to prevent it.
 
 ## About this lesson
 <!-- bite: 0ce1f050-68a9-4722-a5af-6b3284566146 -->

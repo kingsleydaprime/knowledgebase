@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400" width="440" height="400" role="img">
+<title>SOM example 2: input (0, 2). Squared distances 2, 10 and 34, so node 1 at (1, 1) wins. It moves half way to (0.5, 1.5). Its only neighbour, node 2, moves a quarter of the way to (2.25, 2.75). Node 3 is not a neighbour of node 1 and stays at (5, 5)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="86.7" y1="20.0" x2="86.7" y2="340.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="86.7" y="356.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="140.0" y1="20.0" x2="140.0" y2="340.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="140.0" y="356.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="193.3" y1="20.0" x2="193.3" y2="340.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="193.3" y="356.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="246.7" y1="20.0" x2="246.7" y2="340.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="246.7" y="356.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="300.0" y1="20.0" x2="300.0" y2="340.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="300.0" y="356.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="353.3" y1="20.0" x2="353.3" y2="340.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="353.3" y="356.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="60.0" y1="313.3" x2="380.0" y2="313.3" stroke="#eef2f6" stroke-width="1"/>
+<text x="52.0" y="317.3" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="60.0" y1="260.0" x2="380.0" y2="260.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="52.0" y="264.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="60.0" y1="206.7" x2="380.0" y2="206.7" stroke="#eef2f6" stroke-width="1"/>
+<text x="52.0" y="210.7" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="60.0" y1="153.3" x2="380.0" y2="153.3" stroke="#eef2f6" stroke-width="1"/>
+<text x="52.0" y="157.3" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="60.0" y1="100.0" x2="380.0" y2="100.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="52.0" y="104.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="60.0" y1="46.7" x2="380.0" y2="46.7" stroke="#eef2f6" stroke-width="1"/>
+<text x="52.0" y="50.7" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="60.0" y1="340.0" x2="380.0" y2="340.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="60.0" y1="20.0" x2="60.0" y2="340.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="220.0" y="374.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<text x="22.0" y="180.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 22.0 180.0)"></text>
+<path d="M 140.0 260.0 L 246.7 153.3 L 353.3 46.7" stroke="#9ca3af" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+<path d="M 113.3 233.3 L 206.7 166.7 L 353.3 46.7" stroke="#059669" stroke-width="2.4" fill="none"/>
+<circle cx="140.0" cy="260.0" r="6" fill="#9ca3af" stroke="none"/>
+<circle cx="113.3" cy="233.3" r="6" fill="#059669" stroke="none"/>
+<text x="123.3" y="249.3" font-size="10" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">node 1 (winner) → (0.5, 1.5)</text>
+<circle cx="246.7" cy="153.3" r="6" fill="#9ca3af" stroke="none"/>
+<circle cx="206.7" cy="166.7" r="6" fill="#059669" stroke="none"/>
+<text x="216.7" y="182.7" font-size="10" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">node 2 → (2.25, 2.75)</text>
+<circle cx="353.3" cy="46.7" r="6" fill="#9ca3af" stroke="none"/>
+<circle cx="353.3" cy="46.7" r="6" fill="#059669" stroke="none"/>
+<text x="363.3" y="62.7" font-size="10" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">node 3 → (5, 5)</text>
+<circle cx="86.7" cy="206.7" r="7" fill="#f59e0b" stroke="none"/>
+<text x="96.7" y="198.7" font-size="11" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">input (0, 2)</text>
+<text x="220.0" y="392.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Grey: before. Green: after. An end node has only one neighbour to drag.</text>
+</svg>

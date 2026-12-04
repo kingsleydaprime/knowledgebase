@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 290" width="560" height="290" role="img">
+<title>Regularization example 1, L2: model A has weights 3 and −4 and data loss 0.50; model B has weights 1 and 1 and data loss 0.70. With λ = 0.1 the totals are 3.0 and 0.9, so B wins. With λ = 0.001 they are 0.525 and 0.702, so A wins</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="140.0" y="22.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">λ = 0.1</text>
+<text x="90.0" y="58.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">model A</text>
+<rect x="100.0" y="40.0" width="50.0" height="26.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="150.0" y="40.0" width="110.0" height="26.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="100.0" y="84.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.50 + 0.1 × 25 = 3</text>
+<text x="90.0" y="128.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">model B</text>
+<rect x="100.0" y="110.0" width="70.0" height="26.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="170.0" y="110.0" width="20.0" height="26.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="100.0" y="154.0" font-size="11" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.70 + 0.1 × 2 = 0.9</text>
+<text x="140.0" y="196.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B has the lower total</text>
+<text x="440.0" y="22.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">λ = 0.001</text>
+<text x="390.0" y="58.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">model A</text>
+<rect x="400.0" y="40.0" width="50.0" height="26.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="450.0" y="40.0" width="2.5" height="26.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="400.0" y="84.0" font-size="11" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.50 + 0.001 × 25 = 0.525</text>
+<text x="390.0" y="128.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">model B</text>
+<rect x="400.0" y="110.0" width="70.0" height="26.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="470.0" y="110.0" width="0.2" height="26.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="400.0" y="154.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.70 + 0.001 × 2 = 0.702</text>
+<text x="440.0" y="196.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A has the lower total</text>
+<rect x="150.0" y="222.0" width="14.0" height="12.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="170.0" y="232.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">data loss</text>
+<rect x="260.0" y="222.0" width="14.0" height="12.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="280.0" y="232.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">penalty λ × (sum of squared weights)</text>
+<text x="280.0" y="262.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A big λ favours small weights; with a tiny λ the lower data loss wins.</text>
+<text x="280.0" y="282.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">A's penalty bar at λ = 0.1 (2.5) is cut short to fit.</text>
+</svg>

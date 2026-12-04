@@ -244,7 +244,7 @@ $$
 - Add a small safety stock, around 5 units, since the forecast can miss by about that much in either direction.
 - To improve it further, look at the months with the biggest misses (Jan, Feb, Apr, Jun, Aug, Sep and Oct, all off by 5) and check whether something like promotions or holidays explains them.
 
-**Revise:** [[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]].
+**Revise:** [[machine-learning/05-model-evaluation/05-evaluation-metrics-5|Evaluation Metrics 5]].
 
 </details>
 
@@ -451,7 +451,7 @@ In words: X is a sibling of Y if some person Z is a parent of both of them, and 
 
 <details><summary>Solution</summary>
 
-**a) Comparing Model A and Model B.** (See [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting]].)
+**a) Comparing Model A and Model B.** (See [[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1|Overfitting]].)
 
 | Model | Training Accuracy | Test Accuracy | Gap |
 | --- | --- | --- | --- |
@@ -486,7 +486,7 @@ To fix Model A we could use a simpler model, get more training data, remove unne
 - Build a confusion matrix and calculate accuracy, precision, recall and F1-score. Recall for the "fail" class is especially useful, because we want to catch students who are at risk.
 - Compare training and test accuracy. If training is much higher than test, the tree is overfitting (as with Model A) and needs more pruning.
 
-**Revise:** [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting]] and [[machine-learning/06-classical-ml/15-decision-trees-8|Decision Trees 8]].
+**Revise:** [[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1|Overfitting]] and [[machine-learning/06-classical-ml/15-decision-trees-8|Decision Trees 8]].
 
 </details>
 

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img">
+<title>Network example 3: scores 2, 1 and 0.1 for cat, dog and bird. e to each score: 7.389, 2.718, 1.105, total 11.213. Softmax probabilities 0.659, 0.242, 0.099. The true class is cat, so cross-entropy is −ln 0.659 = 0.417</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="50.0" y="56.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">cat</text>
+<text x="100.0" y="56.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">score 2</text>
+<text x="190.0" y="56.0" font-size="11" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">e^2 = 7.389</text>
+<rect x="270.0" y="40.0" width="220.0" height="24.0" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<rect x="270.0" y="40.0" width="145.0" height="24.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="500.0" y="56.0" font-size="11" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.659</text>
+<text x="50.0" y="106.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">dog</text>
+<text x="100.0" y="106.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">score 1</text>
+<text x="190.0" y="106.0" font-size="11" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">e^1 = 2.718</text>
+<rect x="270.0" y="90.0" width="220.0" height="24.0" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<rect x="270.0" y="90.0" width="53.3" height="24.0" fill="#9ca3af" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="500.0" y="106.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.242</text>
+<text x="50.0" y="156.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">bird</text>
+<text x="100.0" y="156.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">score 0.1</text>
+<text x="190.0" y="156.0" font-size="11" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">e^0.1 = 1.105</text>
+<rect x="270.0" y="140.0" width="220.0" height="24.0" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<rect x="270.0" y="140.0" width="21.7" height="24.0" fill="#9ca3af" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="500.0" y="156.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.099</text>
+<text x="380.0" y="30.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">probability = e^score / 11.213</text>
+<text x="280.0" y="210.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Probabilities add to 1. The true class is cat:</text>
+<text x="280.0" y="234.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">cross-entropy = −ln 0.659 ≈ 0.417</text>
+</svg>

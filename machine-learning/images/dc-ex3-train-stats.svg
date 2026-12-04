@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 210" width="540" height="210" role="img">
+<title>Cleaning example 3: the training ages 22, 28, 30, 40 have mean 30, so the missing test age is filled with 30. Using the test set's own mean, 55, would leak test information</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="140.0" y="30.0" font-size="12" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">training set</text>
+<rect x="40.0" y="44.0" width="44.0" height="30.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" fill-opacity="1"/>
+<text x="62.0" y="64.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">22</text>
+<rect x="90.0" y="44.0" width="44.0" height="30.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" fill-opacity="1"/>
+<text x="112.0" y="64.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">28</text>
+<rect x="140.0" y="44.0" width="44.0" height="30.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" fill-opacity="1"/>
+<text x="162.0" y="64.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">30</text>
+<rect x="190.0" y="44.0" width="44.0" height="30.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" fill-opacity="1"/>
+<text x="212.0" y="64.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">40</text>
+<text x="140.0" y="100.0" font-size="12" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">mean = 120 / 4 = 30</text>
+<text x="420.0" y="30.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">test set</text>
+<rect x="345.0" y="44.0" width="44.0" height="30.0" fill="#fff7ed" stroke="#f59e0b" stroke-width="1" fill-opacity="1"/>
+<text x="367.0" y="64.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">50</text>
+<rect x="395.0" y="44.0" width="44.0" height="30.0" fill="#fff7ed" stroke="#f59e0b" stroke-width="1" fill-opacity="1"/>
+<text x="417.0" y="64.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">30</text>
+<rect x="445.0" y="44.0" width="44.0" height="30.0" fill="#fff7ed" stroke="#f59e0b" stroke-width="1" fill-opacity="1"/>
+<text x="467.0" y="64.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">60</text>
+<line x1="200.0" y1="100.0" x2="385.0" y2="70.0" stroke="#059669" stroke-width="1.6"/>
+<text x="300.0" y="120.0" font-size="11" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">fill with 30</text>
+<text x="270.0" y="160.0" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Not 55, the mean of the test ages 50 and 60: that would use the test set</text>
+<text x="270.0" y="180.0" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">to prepare the test set.</text>
+<text x="270.0" y="202.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Statistics come from the training set, then get applied unchanged.</text>
+</svg>

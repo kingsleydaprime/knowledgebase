@@ -229,7 +229,7 @@ Recap: Turing's 1936 machine showed what a computer could do; his 1950 paper ask
 ## Related
 <!-- bite: 77582503-9538-40a3-a732-37483e872f7e -->
 
-- [[machine-learning/08-deep-learning/01-neural-network-fundamentals|Neural Network Fundamentals]]: the perceptron and what came after it.
+- [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural Network Fundamentals 1]]: the perceptron and what came after it.
 - [[artificial-intelligence/04-adversarial-search/01-games-as-search|Games as Search]]: the look-ahead game playing Samuel started.
 
 ## About this lesson

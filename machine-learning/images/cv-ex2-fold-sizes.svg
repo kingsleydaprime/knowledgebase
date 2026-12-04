@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" width="560" height="200" role="img">
+<title>Cross-validation example 2: 103 rows in 5 folds. 103 = 5 × 20 + 3, so three folds get 21 rows and two get 20. A model tested on a 21-row fold trains on 82 rows; one tested on a 20-row fold trains on 83</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="50.0" width="97.8" height="40.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="80.4" y="75.0" font-size="11" fill="white" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">fold 1: 21</text>
+<rect x="130.8" y="50.0" width="97.8" height="40.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="181.2" y="75.0" font-size="11" fill="white" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">fold 2: 21</text>
+<rect x="231.6" y="50.0" width="97.8" height="40.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="282.0" y="75.0" font-size="11" fill="white" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">fold 3: 21</text>
+<rect x="332.4" y="50.0" width="93.0" height="40.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="380.4" y="75.0" font-size="11" fill="white" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">fold 4: 20</text>
+<rect x="428.4" y="50.0" width="93.0" height="40.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="476.4" y="75.0" font-size="11" fill="white" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">fold 5: 20</text>
+<text x="280.0" y="34.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">103 rows</text>
+<text x="280.0" y="120.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">103 ÷ 5 = 20 remainder 3: the first 3 folds get one extra row.</text>
+<text x="280.0" y="144.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Test on a 21-row fold → train on 103 − 21 = 82 rows.</text>
+<text x="280.0" y="164.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Test on a 20-row fold → train on 103 − 20 = 83 rows.</text>
+<text x="280.0" y="188.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">scikit-learn's KFold splits the same way.</text>
+</svg>

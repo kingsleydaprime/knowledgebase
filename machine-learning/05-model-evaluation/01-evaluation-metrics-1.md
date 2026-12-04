@@ -2,7 +2,7 @@
 id: 1493d13e-b8fe-45a0-a29d-85294493b9f7
 ---
 
-# Evaluation Metrics 1: The Confusion Matrix, Accuracy, Precision, Recall and F1
+# Evaluation Metrics 1: The Confusion Matrix and Four Metrics
 
 Evaluation is checking how good a model is on data it has not seen.
 
@@ -15,7 +15,7 @@ After this lesson you will be able to:
 
 - fill in a confusion matrix and name TP, TN, FP and FN;
 - calculate accuracy, precision, recall and F1-score from it;
-- choose between precision and recall from the cost of each mistake.
+- spot when accuracy misleads, on imbalanced data.
 
 ## What evaluation is
 <!-- bite: a22c4640-e431-4dac-9e5c-77afcf0c8f4d -->
@@ -126,94 +126,65 @@ $$
 F1\ Score = 2 \times \frac{Precision \times Recall}{Precision + Recall}
 $$
 
-## Why precision/recall tradeoffs matter more than accuracy
-<!-- bite: 0663d107-3229-4fd5-9e76-c1e75f5de849 -->
+## Worked example 1: all four metrics from one matrix
+<!-- bite: a854baee-0236-4885-a36e-2cd39617ccbe -->
 
-A spam filter and a cancer-screening test have opposite priorities even though both are binary classifiers. A spam filter that occasionally lets spam through (false negative) is a minor annoyance; one that occasionally blocks a legitimate email (false positive) can be a real problem — so precision matters more there. A cancer screen that misses an actual case (false negative) is far worse than one that flags a healthy patient for further (more expensive, more precise) testing (false positive) — so recall matters more there. Picking the right metric means understanding which error type is actually more costly for the specific problem, not defaulting to whichever number looks best.
+Take the N = 165 matrix: TN = 50, FP = 10, FN = 5, TP = 100.
 
-## The same metrics in scikit-learn
-<!-- bite: 266b52b9-2641-4312-ac79-67dfd88ec2ed -->
+$$
+\text{Accuracy} = \frac{TP + TN}{N} = \frac{100 + 50}{165} = \frac{150}{165} \approx 0.909
+$$
 
-For a binary classifier, every prediction falls into one of four buckets:
+$$
+\text{Precision} = \frac{TP}{TP + FP} = \frac{100}{110} \approx 0.909 \qquad \text{Recall} = \frac{TP}{TP + FN} = \frac{100}{105} \approx 0.952
+$$
 
-```text
-                  Actual: Positive    Actual: Negative
-Predicted: Positive    True Positive (TP)    False Positive (FP)
-Predicted: Negative    False Negative (FN)    True Negative (TN)
-```
+$$
+F1 = 2 \times \frac{0.909 \times 0.952}{0.909 + 0.952} \approx 0.930
+$$
 
-- **Accuracy** = (TP + TN) / total — the fraction of predictions that were correct. Misleading on imbalanced data: a model that always predicts "no fraud" on a dataset that's 99% non-fraud gets 99% accuracy while being completely useless.
-- **Precision** = TP / (TP + FP) — of everything predicted positive, how much actually was? High precision means few false alarms.
-- **Recall** = TP / (TP + FN) — of everything that actually was positive, how much did the model catch? High recall means few missed cases.
-- **F1 score** — the harmonic mean of precision and recall, a single number balancing both when neither can be prioritized in isolation.
+Read the bottom of each fraction to know what you're dividing by. Precision divides by everything the model *called* Yes (the Pred Yes column). Recall divides by everything that *really was* Yes (the Actual Yes row).
 
-## The four metrics in code
-<!-- bite: e34095f7-525d-4796-8dd3-49dd046eb50b -->
+## Seeing example 1
+<!-- bite: 0a24d400-168b-42b5-97b8-32d1d82062c4 -->
 
-scikit-learn has a function for each of the four metrics.
+The matrix and its four metrics side by side.
 
-```python
-from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
-accuracy_score(y_true, y_pred)
-precision_score(y_true, y_pred)
-recall_score(y_true, y_pred)
-f1_score(y_true, y_pred)
-```
+![The N = 165 confusion matrix (TN 50, FP 10, FN 5, TP 100) beside four bars: accuracy 0.909, precision 0.909, recall 0.952 and F1 0.930.](../images/em-ex1-four-metrics.svg)
 
-## Confusion matrices with more than two classes
-<!-- bite: c56f3e65-a6e2-4008-ba2f-c5e0fd0feba8 -->
+## Worked example 2: when accuracy lies
+<!-- bite: 267dff0c-9ab0-406f-a029-2ada7657aa9d -->
 
-A confusion matrix lays out every combination of predicted vs. actual class as a grid, for problems with more than two classes as well as binary ones — it shows *which* classes get confused with which, information a single accuracy number discards entirely. Worth generating routinely, not just when something looks wrong.
+100 patients, 5 of them sick. A lazy model says "healthy" for everyone: TN = 95, FN = 5, and TP = FP = 0.
 
-```python
-from sklearn.metrics import confusion_matrix
-confusion_matrix(y_true, y_pred)
-```
+- Accuracy $= \frac{0 + 95}{100} = 0.95$. It looks excellent.
+- Recall $= \frac{0}{0 + 5} = 0$. It found none of the sick patients.
+- Precision $= \frac{0}{0 + 0}$, which is undefined: the model never said "sick", so there is nothing to divide by. (scikit-learn reports 0 and warns you.)
 
-## Gotchas
-<!-- bite: 59f22aa6-6cee-4d04-9518-8ca2f208b45d -->
+This is the imbalanced-data trap from the accuracy section, in numbers. On a test where missing a sick patient matters, recall is the number to look at.
 
-- Always compute metrics on the **validation/test set** (see [[03-train-val-test-splits|train-val-test-splits]]), never on training data — training-set metrics measure memorization, not generalization.
-- On imbalanced classification data, accuracy alone can be actively misleading (the "always predict the majority class" trap above) — precision, recall, and F1 (or their per-class breakdowns) tell a much more honest story.
-- A single aggregate metric can hide poor performance on an important minority subgroup of the data — worth checking metrics broken out by subgroup when different segments matter differently, not just the overall number.
+## Seeing example 2
+<!-- bite: c034dacc-d45d-4e9c-86cf-7f4a3a7bd649 -->
+
+A tall accuracy bar next to an empty recall bar.
+
+![A confusion matrix of 100 patients where the model always says healthy: 95 healthy correctly, 5 sick missed. Accuracy 0.95, recall 0, precision undefined.](../images/em-ex2-imbalanced.svg)
 
 ## Check your understanding
 <!-- bite: 2f81571d-f28f-4fd7-8fc9-47bc2cff8b52 -->
 
 Try each one before you open the answer.
 
-1. <!-- q: gap id="b681e0db" answers="0.909090909091|90.9%;0.909090909091|90.9%;0.952380952381|95.2%" sigfigs="2" -->
-   Fill in the gaps. From the N = 165 example (TN = 50, FP = 10, FN = 5, TP = 100): accuracy is ___, precision is ___ and recall is ___.
+1. <!-- q: gap id="b681e0db" answers="0.85|85%;0.818182|81.8%;0.9|90%" sigfigs="2" -->
+   Fill in the gaps. A confusion matrix has TN = 80, FP = 20, FN = 10 and TP = 90. Accuracy is ___, precision is ___ and recall is ___.
 
    <details><summary>Answer</summary>
 
-   Accuracy = (100 + 50) / 165 = 0.909. Precision = 100 / (100 + 10) = 0.909. Recall = 100 / (100 + 5) = 0.952.
+   Accuracy = (90 + 80) / 200 = 0.85. Precision = 90 / (90 + 20) ≈ 0.818. Recall = 90 / (90 + 10) = 0.9.
 
    </details>
 
-2. <!-- q: mcq id="4196b6c5" -->
-   A disease test must not miss sick people. Which metric matters most?
-
-   - [ ] Accuracy
-   - [ ] Precision
-   - [x] Recall
-
-   <details><summary>Answer</summary>
-
-   Recall, because a false negative (a sick person told they are fine) is the costly mistake.
-
-   </details>
-
-3. <!-- q: exact id="33dafbb9" answer="0.666666666667" accept="2/3|66.7%" sigfigs="2" -->
-   Precision = 0.5 and recall = 1.0. What is the F1-score?
-
-   <details><summary>Answer</summary>
-
-   F1 = 2 × (0.5 × 1.0) / (0.5 + 1.0) = 1.0 / 1.5 = 0.667.
-
-   </details>
-
-4. <!-- q: mcq id="c1cb1ce9" -->
+2. <!-- q: mcq id="c1cb1ce9" -->
    The model predicted Yes, but the real answer was No. What is that, and which error type?
 
    - [x] A false positive, a Type I error
@@ -226,7 +197,16 @@ Try each one before you open the answer.
 
    </details>
 
-5. <!-- q: open id="a3288b10" -->
+3. <!-- q: exact id="33dafbb9" answer="0.666666666667" accept="2/3|66.7%" sigfigs="2" -->
+   Precision = 0.5 and recall = 1.0. What is the F1-score?
+
+   <details><summary>Answer</summary>
+
+   F1 = 2 × (0.5 × 1.0) / (0.5 + 1.0) = 1.0 / 1.5 = 0.667.
+
+   </details>
+
+4. <!-- q: open id="a3288b10" -->
    A fraud dataset is 99% "not fraud". A model that always predicts "not fraud" gets 99% accuracy. Why is it useless, and what should you look at instead?
 
    <details><summary>Answer</summary>
@@ -267,6 +247,15 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+4. <!-- q: gap id="291c6a6a" answers="0.98|98%;0|0%" -->
+   Fill in the gaps. 200 card payments, 4 of them fraud. A model says "not fraud" for every one. Its accuracy is ___ and its recall for fraud is ___.
+
+   <details><summary>Answer</summary>
+
+   Accuracy = 196 / 200 = 0.98. Recall = 0 / 4 = 0: it caught no fraud at all.
+
+   </details>
+
 ## Practice — independent task
 <!-- bite: 066d48f1-d938-466f-b868-b30d5473de6f -->
 
@@ -275,11 +264,11 @@ Past question 3 in the [[machine-learning/question-bank|question bank]] gives 10
 ## Before moving on
 <!-- bite: 97002fd2-8f98-4fda-9623-5dfe4759cdec -->
 
-Every classification metric here comes from the confusion matrix. Accuracy can mislead on imbalanced data; precision counts false alarms, recall counts misses, and F1 balances the two.
+Every classification metric here comes from the confusion matrix. Accuracy is the share of right answers and can mislead on imbalanced data; precision counts false alarms, recall counts misses, and F1 balances the two.
 
-**Next:** [[machine-learning/05-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]]. These metrics judge the final yes/no answer. Next are two metrics that judge the model's probabilities and scores: log loss and AUC.
+**Next:** [[machine-learning/05-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]]. Which metric matters depends on which mistake costs more. Next: that trade-off, the same metrics in scikit-learn, and matrices with more than two classes.
 
 ## About this lesson
 <!-- bite: a9463041-cafb-45a1-b2b2-db5f67637e5a -->
 
-**Level:** Intermediate. **Covers:** what evaluation is and why it matters, the confusion matrix, accuracy, precision, recall and F1-score. Part 1 of 3 on evaluation metrics. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; only headings, links and the checks were added.
+**Level:** Intermediate. **Covers:** what evaluation is and why it matters, the confusion matrix, accuracy, precision, recall and F1-score, with two worked examples (all four metrics from one matrix, and accuracy on imbalanced data). Part 1 of 5 on evaluation metrics. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. The worked examples' numbers are asserted by `scripts/diagrams/ml_eval_examples.py`. Split from the longer lesson on 2026-12-04, so each part fits one sitting.

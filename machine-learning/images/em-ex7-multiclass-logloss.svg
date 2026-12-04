@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240" role="img">
+<title>Log loss example 3, three classes: sample 1 is truly B and gets probabilities A 0.2, B 0.7, C 0.1, so it loses −ln 0.7 = 0.357; sample 2 is truly C with A 0.1, B 0.3, C 0.6, so it loses −ln 0.6 = 0.511. Average 0.434</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="130.0" y="24.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">sample 1: truly B</text>
+<rect x="60.0" y="136.0" width="40.0" height="24.0" fill="#9ca3af" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="80.0" y="132.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.2</text>
+<text x="80.0" y="176.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<rect x="115.0" y="76.0" width="40.0" height="84.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="135.0" y="72.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.7</text>
+<text x="135.0" y="176.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<rect x="170.0" y="148.0" width="40.0" height="12.0" fill="#9ca3af" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="190.0" y="144.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.1</text>
+<text x="190.0" y="176.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<text x="130.0" y="198.0" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−ln 0.7 = 0.357</text>
+<text x="360.0" y="24.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">sample 2: truly C</text>
+<rect x="290.0" y="148.0" width="40.0" height="12.0" fill="#9ca3af" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="310.0" y="144.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.1</text>
+<text x="310.0" y="176.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<rect x="345.0" y="124.0" width="40.0" height="36.0" fill="#9ca3af" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="365.0" y="120.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.3</text>
+<text x="365.0" y="176.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<rect x="400.0" y="88.0" width="40.0" height="72.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="420.0" y="84.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.6</text>
+<text x="420.0" y="176.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<text x="360.0" y="198.0" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−ln 0.6 = 0.511</text>
+<text x="240.0" y="228.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Only the true class's bar (green) counts. Average = (0.357 + 0.511) / 2 ≈ 0.434</text>
+</svg>

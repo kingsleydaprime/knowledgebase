@@ -9,7 +9,7 @@ KNN regression predicts a number by averaging the K closest training examples.
 ## Before you start
 <!-- bite: ef2bace4-b5b4-4e8a-a25e-aaa34e1b652d -->
 
-Read [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]] first ([[machine-learning/06-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]] too, if you want to run the code), and know the R² formula from [[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]].
+Read [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]] first ([[machine-learning/06-classical-ml/02-k-nearest-neighbours-2|K-Nearest Neighbours 2]] too, if you want to run the code), and know the R² formula from [[machine-learning/05-model-evaluation/05-evaluation-metrics-5|Evaluation Metrics 5]].
 
 After this lesson you will be able to:
 
@@ -118,7 +118,7 @@ Next: R² worked out by hand for some KNN predictions.
 ## Worked example 4: R² by hand
 <!-- bite: 143b7935-42dd-48e1-8f16-9834e3e67088 -->
 
-A KNN model predicted three test deliveries. Recall the formula from [[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]]:
+A KNN model predicted three test deliveries. Recall the formula from [[machine-learning/05-model-evaluation/05-evaluation-metrics-5|Evaluation Metrics 5]]:
 
 $$
 R^2 = 1 - \frac{\sum (y_j - \hat{y}_j)^2}{\sum (y_j - \bar{y})^2}

@@ -170,7 +170,7 @@ Next, [[artificial-intelligence/04-adversarial-search/03-nim|Nim]] uses minimax 
 ## Related
 <!-- bite: e80dcd13-3387-4ec1-baae-6b458c810a62 -->
 
-- [[machine-learning/11-other-architectures/06-rational-decision-making-1|Rational Decision Making 1]]: choosing by net benefit, the same kind of best-choice reasoning without an opponent.
+- [[machine-learning/11-other-architectures/07-rational-decision-making-1|Rational Decision Making 1]]: choosing by net benefit, the same kind of best-choice reasoning without an opponent.
 
 ## About this lesson
 <!-- bite: bd2c1f18-1e95-4a2e-99fd-d725586817ee -->

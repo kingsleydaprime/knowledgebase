@@ -6,6 +6,19 @@ id: 97b942fd-5ea6-4b09-9c04-d0f45e2c5c88
 
 The training loop is gradient descent written as real PyTorch code.
 
+## Before you start
+<!-- bite: f2d26d85-6031-47ca-b2b6-81563eb461aa -->
+
+Read [[machine-learning/08-deep-learning/02-neural-network-fundamentals-2|Neural Network Fundamentals 2]] first. You need derivatives and gradient descent ([[machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/01-derivatives|Derivatives]] and [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|Optimization]]).
+
+After this lesson you will be able to:
+
+- name the pieces of a PyTorch training loop and what each line does;
+- take a gradient-descent step by hand;
+- spot a learning rate that is too high;
+- explain what forgetting `zero_grad()` does to the weights;
+- work out the steps per epoch.
+
 ## What the training loop is
 <!-- bite: 2a66b26e-fa0e-4bb2-a252-451330d4ac95 -->
 
@@ -49,10 +62,75 @@ for epoch in range(num_epochs):
 
 Each of these four lines inside the batch loop maps directly onto a step of gradient descent from [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|optimization]]: compute predictions, measure the loss, compute gradients, apply the update. Nothing here is conceptually new — this is that exact loop, expressed in a framework that handles the derivative computation for you.
 
+## Worked example 1: one gradient-descent step by hand
+<!-- bite: a606225c-3eb7-4ef8-8a9a-4e76b2d67335 -->
+
+A model with one weight predicts $\hat{y} = w x$. There is one training example, $x = 2$ and $y = 6$. Start at $w = 1$, with plain gradient descent (`torch.optim.SGD`) and learning rate 0.05.
+
+**Step 1: forward pass and loss.** $\hat{y} = 1 \times 2 = 2$, so the loss is $L = (\hat{y} - y)^2 = (2 - 6)^2 = 16$.
+
+**Step 2: gradient.** By the chain rule, $\frac{dL}{dw} = 2(wx - y) \times x = 2 \times (2 - 6) \times 2 = -16$.
+
+**Step 3: update.** $w \leftarrow 1 - 0.05 \times (-16) = 1 + 0.8 = 1.8$.
+
+The new loss is $(1.8 \times 2 - 6)^2 = (-2.4)^2 = 5.76$, down from 16. One more step: the gradient is $2 \times (3.6 - 6) \times 2 = -9.6$, so $w = 1.8 + 0.48 = 2.28$ and the loss is about 2.07. The best weight is $w = 3$, because $3 \times 2 = 6$.
+
+Step 2 is what `loss.backward()` does, and Step 3 is what `optimizer.step()` does, for every weight at once.
+
+## Seeing example 1
+<!-- bite: 9b6051f2-d573-422e-8a81-c5259f030c2b -->
+
+Each step slides down the loss curve towards its bottom at $w = 3$.
+
+![The loss (2w − 6)² against w. From w = 1 (loss 16) the steps go to w = 1.8 (loss 5.76) and w = 2.28 (loss 2.07).](../images/tl-ex2-gd-step.svg)
+
+## Worked example 2: a learning rate that is too high
+<!-- bite: a67b6c26-5519-439e-9928-2d385dae7e88 -->
+
+The same model and example, $\hat{y} = wx$ with $x = 2$ and $y = 6$, starting at $w = 1$, but with learning rate 0.3.
+
+- Step 1: the gradient is −16, so $w = 1 - 0.3 \times (-16) = 5.8$. Loss $(11.6 - 6)^2 = 31.36$.
+- Step 2: the gradient is $2 \times (11.6 - 6) \times 2 = 22.4$, so $w = 5.8 - 0.3 \times 22.4 = -0.92$. Loss $(-1.84 - 6)^2 \approx 61.47$.
+
+The loss went 16, 31.36, 61.47. Each step jumps right over the minimum at $w = 3$ and lands further away. For this loss, the gap to 3 is multiplied by $1 - 8 \times \text{learning rate}$ at every step: by 0.6 for a rate of 0.05, so it shrinks, and by −1.4 for 0.3, so it grows and flips side. Any rate above 0.25 diverges. If the loss climbs or becomes `NaN`, lower the learning rate first.
+
+## Seeing example 2
+<!-- bite: 1bdf6dba-de6e-470f-8276-dd9b6a50a54f -->
+
+Too big a step overshoots the bottom, and each overshoot is bigger than the last.
+
+![The same loss curve. With learning rate 0.3, w goes from 1 (loss 16) to 5.8 (loss 31.36) to −0.92 (loss 61.47), bouncing further from the minimum at 3.](../images/tl-ex3-lr-too-high.svg)
+
 ## Why `optimizer.zero_grad()` is easy to forget and breaks everything
 <!-- bite: b35e5b1e-e05b-4343-8cf0-b93e2ba399f1 -->
 
 PyTorch **accumulates** gradients by default rather than overwriting them on each `.backward()` call (useful for some advanced techniques, but not what you want in the basic loop). Skipping `zero_grad()` means each batch's gradient gets added on top of the previous batch's, silently corrupting training — a loss that behaves strangely or refuses to improve is a common symptom of this exact mistake.
+
+## Worked example 3: what forgetting zero_grad does
+<!-- bite: b45b6c33-b41a-4f54-955a-7a851e2f90da -->
+
+One weight starts at $w = 2$, with learning rate 0.1. Suppose three batches give the gradients 0.4, 0.6 and 0.5.
+
+**With `zero_grad()`**, each step uses only its own batch's gradient:
+
+- $2 - 0.1 \times 0.4 = 1.96$
+- $1.96 - 0.1 \times 0.6 = 1.90$
+- $1.90 - 0.1 \times 0.5 = 1.85$
+
+**Without it**, the gradients pile up: 0.4, then $0.4 + 0.6 = 1.0$, then $1.0 + 0.5 = 1.5$:
+
+- $2 - 0.1 \times 0.4 = 1.96$
+- $1.96 - 0.1 \times 1.0 = 1.86$
+- $1.86 - 0.1 \times 1.5 = 1.71$
+
+After three steps the weight has moved 0.29 instead of 0.15, and the gap grows with every batch, because old batches keep pushing.
+
+## Seeing example 3
+<!-- bite: 13d2780b-eb65-4291-9af7-82692785cb6a -->
+
+The two paths agree for one step, then split further apart with every batch.
+
+![Starting at w = 2 with learning rate 0.1 and batch gradients 0.4, 0.6, 0.5: with zero_grad the weight goes 1.96, 1.90, 1.85; without it, 1.96, 1.86, 1.71.](../images/tl-ex4-zero-grad.svg)
 
 ## Epochs vs batches vs steps
 <!-- bite: 2776849d-a200-4eb6-900f-7f32c147d11d -->
@@ -62,6 +140,26 @@ PyTorch **accumulates** gradients by default rather than overwriting them on eac
 - **Step** — one single update to the parameters (one batch processed).
 
 A dataset of 10,000 examples with a batch size of 100 means 100 steps per epoch — these numbers matter for both estimating training time and for setting learning rate schedules that change over the course of training.
+
+## Worked example 4: steps when the batch size doesn't divide evenly
+<!-- bite: 0866f8e2-a117-4d3a-afca-3b4ea9807364 -->
+
+10,000 examples, batch size 64, 20 epochs.
+
+**Step 1: batches per epoch.** $10000 \div 64 = 156$ remainder 16. That is 156 full batches of 64 ($156 \times 64 = 9984$) and one last batch of 16.
+
+**Step 2: steps per epoch.** One update per batch: $156 + 1 = 157$.
+
+**Step 3: total steps.** $157 \times 20 = 3140$.
+
+PyTorch's `DataLoader` keeps the short last batch unless you pass `drop_last=True`. With it, there are 156 steps per epoch, and those 16 examples sit out that epoch.
+
+## Seeing example 4
+<!-- bite: 3e0b53a0-5d14-4421-a9ac-18bfe14583ff -->
+
+Many full batches, then one short one.
+
+![10,000 examples in batches of 64: 156 full batches and a last batch of 16, so 157 steps per epoch and 3,140 steps over 20 epochs.](../images/tl-ex1-steps.svg)
 
 ## Moving to a GPU
 <!-- bite: f1b004f7-5eda-48b0-9904-78071b8e77db -->
@@ -139,6 +237,38 @@ Try each one before you open the answer.
 
    </details>
 
+## Check your understanding: worked problems
+<!-- bite: 56384564-5480-4ed5-9f86-6b310c6ffbff -->
+
+Work each one out on paper first, then type your answer.
+
+1. <!-- q: exact id="64015f7b" answer="32" -->
+   A dataset has 1,000 examples and the batch size is 32. The `DataLoader` keeps the last short batch. How many steps are there per epoch?
+
+   <details><summary>Answer</summary>
+
+   32. $1000 \div 32 = 31$ remainder 8, so there are 31 full batches and one batch of 8.
+
+   </details>
+
+2. <!-- q: exact id="3d5e7795" answer="2.4" -->
+   A model predicts $\hat{y} = wx$ with loss $(wx - y)^2$. For one example $x = 1$, $y = 4$, the weight is $w = 2$ and the learning rate is 0.1. What is $w$ after one gradient-descent step?
+
+   <details><summary>Answer</summary>
+
+   2.4. The gradient is $2(wx - y)x = 2 \times (2 - 4) \times 1 = -4$, so $w = 2 - 0.1 \times (-4) = 2.4$.
+
+   </details>
+
+3. <!-- q: exact id="2bb8477e" answer="0.65" -->
+   A weight starts at 1 with learning rate 0.5. Two batches give the gradients 0.2 and 0.3, and the loop forgets `zero_grad()`. What is the weight after the second step?
+
+   <details><summary>Answer</summary>
+
+   0.65. Step 1 uses 0.2: $1 - 0.5 \times 0.2 = 0.9$. Step 2 uses the piled-up $0.2 + 0.3 = 0.5$: $0.9 - 0.5 \times 0.5 = 0.65$. With `zero_grad()` it would be $0.9 - 0.5 \times 0.3 = 0.75$.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 771bcac6-de5b-466a-b538-7d1aa634f070 -->
 
@@ -148,4 +278,9 @@ A plain network treats every input on its own, so on a photo it ignores which pi
 <!-- bite: 0511624b-6482-4fe0-86b3-a06a6834f1c7 -->
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|optimization]]
 - [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|evaluation-metrics]]
-- [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|overfitting-and-regularization]]
+- [[machine-learning/05-model-evaluation/07-overfitting-and-regularization-2|overfitting-and-regularization]]
+
+## About this lesson
+<!-- bite: ed7b9208-babc-4248-b899-c2085a3ffed3 -->
+
+**Level:** reference. **Covers:** from the roadmap.sh `machine-learning` roadmap. The PyTorch training loop: the model, loss and optimizer, the loop itself, epochs, batches and steps, and moving to a GPU, with four worked examples (one gradient-descent step, a learning rate that is too high, forgetting `zero_grad()`, and steps per epoch). The worked examples and checks were added. The worked examples' numbers are asserted by `scripts/diagrams/ml_dl_examples.py`.

@@ -49,7 +49,7 @@ Here's what your notes say structural models are good and bad at.
 ## Model 3: neural network models
 <!-- bite: 5704a724-164c-4e14-9db9-f28c8ef4db68 -->
 
-Your notes describe neural network models as imitating the human brain and learning patterns automatically. You don't write any rules or choose a distribution; the network adjusts its weights from many labelled examples until it gives the right outputs. [[machine-learning/08-deep-learning/01-neural-network-fundamentals|Neural Network Fundamentals]] covers how.
+Your notes describe neural network models as imitating the human brain and learning patterns automatically. You don't write any rules or choose a distribution; the network adjusts its weights from many labelled examples until it gives the right outputs. [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural Network Fundamentals 1]] covers how.
 
 **Advantages** (from your notes):
 

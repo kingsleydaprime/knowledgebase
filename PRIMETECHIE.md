@@ -119,7 +119,7 @@ This is also the rank where the four columns stop being separate skills. The met
 
 **🧠 ML & Data**
 - [ ] Diagnose a model that scored well in your notebook and badly in reality — and identify **which** it was: leakage, distribution shift, or a broken split → [[machine-learning/03-working-with-data/03-train-val-test-splits|splits & leakage]]
-- [ ] Read a learning curve and say whether you're looking at bias or variance → [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|overfitting]]
+- [ ] Read a learning curve and say whether you're looking at bias or variance → [[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1|overfitting]]
 - [ ] Find the bug that was in the **data**, not the model. It usually is
 
 **Universal:** write a postmortem with a real root cause and no blame (`blog-drafts/four-bugs-that-shipped.md` is one).
@@ -141,7 +141,7 @@ Depth becomes bedrock. You stop treating infrastructure as magic because you've 
 - [ ] 🔌 **Design, order, and bring up your own PCB** — schematic → layout → fab → first power-on without releasing the smoke → [[hardware/10-kicad-basics|KiCad]], IoT Bridge PCB
 - [ ] 🔐 **Exploit something end to end in your own lab** — recon → foothold → privilege escalation → written up as a report someone could act on → [[cybersecurity/02-ethical-hacking/12-practice-exercises|practice exercises]]
 - [ ] ☁️ **Run the thing you usually rent** — self-host the database, the queue, the object store, and survive the operational reality of it
-- [ ] 🧠 **Implement the algorithm you usually import** — gradient descent and backprop by hand on a small network, or a decision tree from scratch, then check it against the library version → [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|optimization]], [[machine-learning/08-deep-learning/02-training-loop-in-pytorch|the training loop]]
+- [ ] 🧠 **Implement the algorithm you usually import** — gradient descent and backprop by hand on a small network, or a decision tree from scratch, then check it against the library version → [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|optimization]], [[machine-learning/08-deep-learning/03-training-loop-in-pytorch|the training loop]]
 
 **Also at this rank, whatever your column:**
 - [ ] Write concurrent code and **prove** it correct — where "prove" means a stress test that actually fails on a bad version → [[languages/01-java/02-jvm-and-concurrency/index|concurrency]]

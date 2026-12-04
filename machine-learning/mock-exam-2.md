@@ -284,7 +284,7 @@ with $F1 = \frac{2PR}{P + R}$; for example Unripe: $\frac{2 \times 0.857 \times 
 
 **Interpretation (1 mark).** Overripe has the lowest recall: 4 of the 15 overripe plantains were called Ripe, the biggest single error in the matrix. Ripe has the lowest precision, because it collects mistakes from both neighbours. The model mostly confuses neighbouring stages, never Unripe with Overripe, so more training examples near the Ripe/Overripe boundary would help most.
 
-**Revise:** [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]] (confusion matrices with more than two classes).
+**Revise:** [[machine-learning/05-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]] (confusion matrices with more than two classes).
 
 </details>
 
@@ -311,7 +311,7 @@ Raising the threshold made the model stricter: fewer false alarms, but fewer pos
 
 **AUC (2 marks).** AUC is the area under the ROC curve, from 0 to 1. An AUC of 0.84 means that if you pick one positive and one negative case at random, the model gives the positive the higher score 84% of the time. 0.5 is guessing, 1 is perfect. It's useful because it judges the model's ranking over every threshold at once, so you can compare models before choosing a threshold.
 
-**Revise:** [[machine-learning/05-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]].
+**Revise:** [[machine-learning/05-model-evaluation/04-evaluation-metrics-4|Evaluation Metrics 4]].
 
 </details>
 
@@ -407,7 +407,7 @@ Which model underfits, which overfits, and which would you choose? Explain using
 3. **Choose degree 3 (1 mark):** the lowest validation error (12), with training error close to it.
 4. **The trade-off (2 marks).** Making a model more flexible lowers bias (it can fit more shapes) but raises variance (it changes a lot with the training sample). The best model sits where the total error on unseen data is smallest, which is why you choose by validation error, never training error.
 
-**Revise:** [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting and Regularization]].
+**Revise:** [[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1|Overfitting and Regularization 1]] and [[machine-learning/05-model-evaluation/07-overfitting-and-regularization-2|Overfitting and Regularization 2]].
 
 </details>
 
@@ -422,7 +422,7 @@ A model is checked with 5-fold cross-validation and scores accuracies of 0.81, 0
 - **Mean (1 mark).** $\frac{0.81 + 0.78 + 0.84 + 0.80 + 0.77}{5} = 0.80$.
 - **Standard deviation (1 mark).** The differences from 0.80 are 0.01, −0.02, 0.04, 0, −0.03; their squares add to 0.0030, so the variance is $0.0030 / 5 = 0.0006$ and the standard deviation $\approx 0.024$. It's small, so the model performs about the same on every part of the data: report it as $0.80 \pm 0.02$.
 
-**Revise:** [[machine-learning/05-model-evaluation/05-validation-and-tuning|Validation and Tuning]].
+**Revise:** [[machine-learning/05-model-evaluation/08-validation-and-tuning-1|Validation and Tuning 1]] and [[machine-learning/05-model-evaluation/09-validation-and-tuning-2|Validation and Tuning 2]].
 
 </details>
 
@@ -443,7 +443,7 @@ One mark each, any five:
 6. **Early stopping:** watch the validation error during training and stop when it starts to rise.
 7. **Cross-validation** to choose settings, so they're judged on held-out data, not the training data.
 
-**Revise:** [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting and Regularization]].
+**Revise:** [[machine-learning/05-model-evaluation/07-overfitting-and-regularization-2|Overfitting and Regularization 2]].
 
 </details>
 

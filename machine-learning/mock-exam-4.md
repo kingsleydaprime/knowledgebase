@@ -119,7 +119,7 @@ $$R^2 = 1 - \frac{\sum(A_i - P_i)^2}{\sum(A_i - \bar A)^2} = 1 - \frac{150}{2333
 
 **MAPE (2 marks).** Percentage errors $\left|\frac{A_i - P_i}{A_i}\right| \times 100$: 10%, 10%, 5%, 10%, 0%, 6%. Mean: $\frac{41}{6} \approx 6.83\%$.
 
-**Revise:** [[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]].
+**Revise:** [[machine-learning/05-model-evaluation/05-evaluation-metrics-5|Evaluation Metrics 5]].
 
 </details>
 
@@ -135,7 +135,7 @@ A canteen forecast model has MAE 4.33 plates, RMSE 5 plates, R² 0.936 and MAPE 
 3. **R² (1 mark):** the model explains about 94% of the day-to-day variation in sales, much better than always predicting the average.
 4. **MAPE (1 mark):** the forecast is off by about 7% of the day's sales on average. The manager can cook to the forecast and add a buffer of about 7–10%.
 
-**Revise:** [[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]].
+**Revise:** [[machine-learning/05-model-evaluation/05-evaluation-metrics-5|Evaluation Metrics 5]].
 
 </details>
 
@@ -167,7 +167,7 @@ The probability given to the true class is $p$ when the class is 1, and $1 - p$ 
 
 **Case 4 (1 mark).** Model Y was confident and wrong, giving the true class only 0.1. That one case costs 2.303, more than all of X's losses together. Log loss punishes confident mistakes very heavily, which is why it's used when the probabilities themselves matter, not just the predicted class.
 
-**Revise:** [[machine-learning/05-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]] (log loss).
+**Revise:** [[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]] (log loss).
 
 </details>
 
@@ -243,7 +243,7 @@ Explain swarm intelligence, and describe how ant colony optimisation finds a sho
 - **Ant colony optimisation (2 marks).** Artificial ants walk routes and lay "pheromone" on the edges they use, more on shorter routes. Later ants prefer edges with more pheromone, and the pheromone evaporates over time, so short routes get stronger and long ones fade. The colony converges on a short route.
 - **Advantage and challenge (1 mark).** Advantage: robust and scalable, with no single point of failure, and it adapts when things change. Challenge: hard to predict, tune or prove correct, and it can settle on a good-but-not-best answer.
 
-**Revise:** [[machine-learning/11-other-architectures/05-self-organising-systems-2|Self-Organising Systems 2]].
+**Revise:** [[machine-learning/11-other-architectures/06-self-organising-systems-3|Self-Organising Systems 3]].
 
 </details>
 
@@ -286,7 +286,7 @@ List the six steps of the model. Total the comparison table, say which criterion
 
 **Choice (1 mark).** **Laptop A (1.8).** It's the most expensive, but it wins on battery life, the criterion she said matters most.
 
-**Revise:** [[machine-learning/11-other-architectures/07-rational-decision-making-2|Rational Decision Making 2]].
+**Revise:** [[machine-learning/11-other-architectures/08-rational-decision-making-2|Rational Decision Making 2]].
 
 </details>
 
@@ -312,7 +312,7 @@ A restaurant is deciding how many extra delivery riders to hire for weekends. Ea
 
 **Why it falls (1 mark).** Diminishing returns: the first rider clears the backlog of orders, and each extra rider has fewer waiting orders left to deliver.
 
-**Revise:** [[machine-learning/11-other-architectures/06-rational-decision-making-1|Rational Decision Making 1]] (marginal analysis).
+**Revise:** [[machine-learning/11-other-architectures/07-rational-decision-making-1|Rational Decision Making 1]] (marginal analysis).
 
 </details>
 

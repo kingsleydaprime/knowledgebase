@@ -1,192 +1,204 @@
 ---
-id: 6cf2a190-7741-447b-b769-6ea1a9f99fdd
+id: a28b8f04-728d-4643-8a56-93be044ce507
 ---
 
-# Evaluation Metrics 2: Log Loss, ROC and AUC
+# Evaluation Metrics 2: Trade-offs, More Classes and scikit-learn
 
-Log loss and AUC judge a model by its probabilities, not just its yes or no.
+Which metric matters depends on which mistake costs more, and every metric works for more than two classes too.
 
 ## Before you start
-<!-- bite: 0f79b437-1c6c-4bd6-a489-107d060389ae -->
+<!-- bite: 7e786249-9ee3-408f-9340-eefa2161564e -->
 
-You should be able to build a confusion matrix and calculate recall ([[machine-learning/05-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]]).
+Read [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]] first: you need the confusion matrix and the four metrics.
 
 After this lesson you will be able to:
 
-- calculate log loss for a few predictions;
-- calculate TPR, TNR, FPR and FNR from a confusion matrix;
-- read an ROC curve and an AUC value.
+- choose between precision and recall from the cost of each mistake;
+- compute the four metrics in scikit-learn;
+- read a confusion matrix with more than two classes and get each class's precision and recall.
 
-## What log loss and AUC are
-<!-- bite: 3c00127a-20f6-4c39-bc62-ffc39532f878 -->
+## What the trade-off is
+<!-- bite: 9c4dd56e-ba8b-49e0-86e4-252fcdea0746 -->
 
-Log loss measures the uncertainty of the model's predictions, and AUC measures how well the model separates the positive class from the negative class. Both look at the model's probabilities, not just its final yes or no.
+Evaluation Metrics 1 gave four numbers for one model. In practice you usually can't push precision and recall up together: catching more positives means more false alarms. Which side to favour depends on what each mistake costs. This lesson works that trade-off, runs the metrics in scikit-learn, and extends them to more than two classes.
 
-Next: log loss, then AUC and the ROC curve.
+Next: why the trade-off matters more than accuracy.
 
-## Logarithmic Loss (Log Loss)
-<!-- bite: 8c375efa-d567-47c9-b50c-17bb748ebd4c -->
+## Why precision/recall tradeoffs matter more than accuracy
+<!-- bite: 0663d107-3229-4fd5-9e76-c1e75f5de849 -->
 
-Log loss measures the uncertainty of the model's predictions. It is calculated by penalizing the model for assigning low probabilities to the correct classes. This metric is used in multi-class classification and is helpful when we want to assess a model's confidence in its predictions. If there are N samples belonging to the M class, then we calculate the Log Loss this way:
+A spam filter and a cancer-screening test have opposite priorities even though both are binary classifiers. A spam filter that occasionally lets spam through (false negative) is a minor annoyance; one that occasionally blocks a legitimate email (false positive) can be a real problem — so precision matters more there. A cancer screen that misses an actual case (false negative) is far worse than one that flags a healthy patient for further (more expensive, more precise) testing (false positive) — so recall matters more there. Picking the right metric means understanding which error type is actually more costly for the specific problem, not defaulting to whichever number looks best.
 
-$$
-LogLoss = -\frac{1}{N} \sum_{i=1}^{N} \sum_{j=1}^{M} y_{ij} \cdot \log(p_{ij})
-$$
+## Worked example 1: two spam filters
+<!-- bite: 76d1ff05-f5e0-4b69-bba2-01b9bf3d4bfc -->
 
-where:
+100 emails, 60 of them spam. Two filters:
 
-- **y\_ij** = Actual class (0 or 1) for sample i and class j
-- **p\_ij** = Predicted probability for sample i and class j
+| | TP | FP | FN | TN | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|---|
+| A (careful) | 40 | 2 | 20 | 38 | $\frac{40}{42} = 0.952$ | $\frac{40}{60} = 0.667$ | 0.784 |
+| B (eager) | 55 | 15 | 5 | 25 | $\frac{55}{70} = 0.786$ | $\frac{55}{60} = 0.917$ | 0.846 |
 
-The goal is to minimize Log Loss, as a lower Log Loss shows higher prediction accuracy.
+A almost never blocks a real email (2 false alarms) but lets a third of the spam through. B catches nearly all spam but blocks 15 real emails. F1 prefers B, but if a blocked job offer costs you more than a spam email, A is the better filter.
 
-## Area Under Curve (AUC) and ROC Curve
-<!-- bite: 08e45968-1f6b-4ec7-a1e5-063339649fab -->
+Notice F1 for A is 0.784, below the plain average of its precision and recall, $\frac{0.952 + 0.667}{2} \approx 0.810$. F1 is a harmonic mean, which pulls towards the smaller number, so a model can't hide a poor recall behind a great precision.
 
-It is useful for binary classification tasks. The AUC value represents the probability that the model will rank a randomly chosen positive example higher than a randomly chosen negative example. AUC ranges from 0 to 1 with a higher value showing better model performance.
+## Seeing example 1
+<!-- bite: 5079ca51-1674-4e68-be56-a9d4275bd05c -->
 
-## The four rates behind the ROC curve
-<!-- bite: 2b6e64a6-b1e0-4ea5-988a-076116c798d1 -->
+Same emails, two filters, opposite strengths.
 
-The ROC curve is built from four rates, all made from the four confusion-matrix counts:
+![Two spam filters on 100 emails. Filter A: precision 0.952, recall 0.667, F1 0.784. Filter B: precision 0.786, recall 0.917, F1 0.846.](../images/em-ex3-tradeoff.svg)
 
-| Rate | Formula | What it measures |
-| --- | --- | --- |
-| **True Positive Rate (TPR)**, also known as sensitivity or recall | TP / (TP + FN) | How many actual positive instances were correctly identified by the model |
-| **True Negative Rate (TNR)**, also called specificity | TN / (TN + FP) | How many actual negative instances were correctly identified by the model |
-| **False Positive Rate (FPR)** | FP / (FP + TN) | How many actual negative instances were incorrectly classified as positive |
-| **False Negative Rate (FNR)** | FN / (FN + TP) | How many actual positive instances were incorrectly classified as negative. It answers: out of all the actual positive cases, how many were misclassified as negative? |
+## The same metrics in scikit-learn
+<!-- bite: 266b52b9-2641-4312-ac79-67dfd88ec2ed -->
 
-where TP = True Positive (correctly predicted positive cases), FN = False Negative (actual positive cases incorrectly predicted as negative), TN = True Negative (correctly predicted negative cases), and FP = False Positive (actual negative cases incorrectly predicted as positive).
+For a binary classifier, every prediction falls into one of four buckets:
 
-## The ROC curve and AUC values
-<!-- bite: 18c41aef-9871-42a6-8c7c-f96d4622aa08 -->
+```text
+                  Actual: Positive    Actual: Negative
+Predicted: Positive    True Positive (TP)    False Positive (FP)
+Predicted: Negative    False Negative (FN)    True Negative (TN)
+```
 
-**ROC Curve:** It is a graphical representation of the True Positive Rate (TPR) vs the False Positive Rate (FPR) at different classification thresholds. The curve helps us visualize the trade-offs between sensitivity (TPR) and specificity (1 − FPR) across various thresholds.
+- **Accuracy** = (TP + TN) / total — the fraction of predictions that were correct. Misleading on imbalanced data: a model that always predicts "no fraud" on a dataset that's 99% non-fraud gets 99% accuracy while being completely useless.
+- **Precision** = TP / (TP + FP) — of everything predicted positive, how much actually was? High precision means few false alarms.
+- **Recall** = TP / (TP + FN) — of everything that actually was positive, how much did the model catch? High recall means few missed cases.
+- **F1 score** — the harmonic mean of precision and recall, a single number balancing both when neither can be prioritized in isolation.
 
-- **AUC = 1:** Perfect model (always correctly classifies positive and negative cases)
-- **AUC = 0.5:** Model performs no better than random guessing
-- **AUC < 0.5:** Model performs worse than random guessing (showing that the model is inverted)
+## The four metrics in code
+<!-- bite: e34095f7-525d-4796-8dd3-49dd046eb50b -->
 
-AUC quantifies the overall ability of the model to distinguish between positive and negative classes.
+scikit-learn has a function for each of the four metrics.
 
-## Seeing an ROC curve
-<!-- bite: 9f162ab5-e74a-498f-b270-d94368f2356d -->
+```python
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+accuracy_score(y_true, y_pred)
+precision_score(y_true, y_pred)
+recall_score(y_true, y_pred)
+f1_score(y_true, y_pred)
+```
 
-Each point on the curve is one threshold. Lowering the threshold moves up and to the right: more true positives, but more false positives too. The shaded area is the AUC; the dashed diagonal is random guessing.
+## Confusion matrices with more than two classes
+<!-- bite: c56f3e65-a6e2-4008-ba2f-c5e0fd0feba8 -->
 
-![An ROC curve bowing towards the top-left corner with the area under it shaded, AUC 0.79, above the dashed diagonal for random guessing at 0.5.](../images/roc-curve.svg)
+A confusion matrix lays out every combination of predicted vs. actual class as a grid, for problems with more than two classes as well as binary ones — it shows *which* classes get confused with which, information a single accuracy number discards entirely. Worth generating routinely, not just when something looks wrong.
 
-## Why AUC and log loss don't depend on one threshold
-<!-- bite: bd65ef23-5831-4fd0-8e09-1d86649e508e -->
+```python
+from sklearn.metrics import confusion_matrix
+confusion_matrix(y_true, y_pred)
+```
 
-Beyond the accuracy/precision/recall/F1 in [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|evaluation metrics]], two threshold-independent measures:
+## Worked example 2: three classes
+<!-- bite: aece1517-bec5-4ecd-86a3-5403ab0a1bdf -->
 
-- **ROC-AUC** — a classifier outputs a *score*; where you set the threshold trades false positives against false negatives. The ROC curve plots that tradeoff across all thresholds, and **AUC** (area under it) summarizes it: 1.0 is perfect, 0.5 is random. Great for comparing models independent of a specific threshold, and robust to class imbalance.
-- **Log-loss** — penalizes *confident wrong* predictions heavily, rewarding well-**calibrated** probabilities (a model that says "90%" should be right ~90% of the time). The metric to watch when you care about the probability, not just the label. It's also what [[machine-learning/06-classical-ml/23-linear-models-2|logistic regression]] optimizes.
+A model sorts 30 pet photos into cat, dog and rabbit. Rows are the actual class, columns the predicted class:
+
+| | pred cat | pred dog | pred rabbit |
+|---|---|---|---|
+| **actual cat** | 8 | 2 | 0 |
+| **actual dog** | 1 | 6 | 3 |
+| **actual rabbit** | 0 | 1 | 9 |
+
+- **Accuracy:** the diagonal over the total, $\frac{8 + 6 + 9}{30} = \frac{23}{30} \approx 0.767$.
+- **Precision for each class:** its diagonal cell over its *column*. Cat $\frac{8}{9} \approx 0.889$, dog $\frac{6}{9} \approx 0.667$, rabbit $\frac{9}{12} = 0.75$.
+- **Recall for each class:** its diagonal cell over its *row*. Cat $\frac{8}{10} = 0.8$, dog $\frac{6}{10} = 0.6$, rabbit $\frac{9}{10} = 0.9$.
+
+Each class is treated as "positive" in turn, with the other two as "negative". Dog is the weak class: 3 dogs were called rabbits, which also drags rabbit's precision down.
+
+## Seeing example 2
+<!-- bite: 373ff996-a120-4102-9c6e-47598241be57 -->
+
+The diagonal holds the right answers. Each off-diagonal cell says which class was mistaken for which.
+
+![A 3 by 3 confusion matrix for cat, dog and rabbit with 8, 6 and 9 on the diagonal. Accuracy 0.767. Precision: cat 0.889, dog 0.667, rabbit 0.75. Recall: cat 0.8, dog 0.6, rabbit 0.9.](../images/em-ex4-three-classes.svg)
+
+## Gotchas
+<!-- bite: 59f22aa6-6cee-4d04-9518-8ca2f208b45d -->
+
+- Always compute metrics on the **validation/test set** (see [[03-train-val-test-splits|train-val-test-splits]]), never on training data — training-set metrics measure memorization, not generalization.
+- On imbalanced classification data, accuracy alone can be actively misleading (the "always predict the majority class" trap above) — precision, recall, and F1 (or their per-class breakdowns) tell a much more honest story.
+- A single aggregate metric can hide poor performance on an important minority subgroup of the data — worth checking metrics broken out by subgroup when different segments matter differently, not just the overall number.
 
 ## Check your understanding
-<!-- bite: 1a113eb7-48d1-4e11-b2df-c3c7f26d9655 -->
+<!-- bite: 2c6a2bac-4a4f-410c-adb7-05140e46e888 -->
 
 Try each one before you open the answer.
 
-1. <!-- q: gap id="259f0f90" answers="0.8|80%;0.1|10%" -->
-   Fill in the gaps. TP = 40, FN = 10, FP = 5, TN = 45. The TPR is ___ and the FPR is ___.
+1. <!-- q: mcq id="4196b6c5" -->
+   A disease test must not miss sick people. Which metric matters most?
+
+   - [ ] Accuracy
+   - [ ] Precision
+   - [x] Recall
 
    <details><summary>Answer</summary>
 
-   TPR = 40 / (40 + 10) = 0.8. FPR = 5 / (5 + 45) = 0.1.
+   Recall, because a false negative (a sick person told they are fine) is the costly mistake.
 
    </details>
 
-2. <!-- q: mcq id="304b8994" -->
-   A model has AUC = 0.5. What does that tell you?
+2. <!-- q: mcq id="b9fe3416" -->
+   Which scikit-learn function gives the whole grid of predicted against actual classes?
 
-   - [ ] It is a perfect model
-   - [x] It performs no better than random guessing
-   - [ ] It is inverted, worse than random
+   - [ ] `accuracy_score`
+   - [x] `confusion_matrix`
+   - [ ] `f1_score`
 
    <details><summary>Answer</summary>
 
-   It performs no better than random guessing. AUC = 1 is perfect, and below 0.5 is worse than random.
+   `confusion_matrix(y_true, y_pred)`. The other functions each return one number.
 
    </details>
 
-3. <!-- q: mcq id="7314857e" -->
-   For one sample whose true class is 1, the model gave probability 0.9. For another, 0.1. Which one adds more to the log loss?
-
-   - [ ] The 0.9 one
-   - [x] The 0.1 one
+3. <!-- q: open id="f7bf6a1c" -->
+   A spam filter and a cancer-screening test are both binary classifiers. Which one should favour precision and which recall, and why?
 
    <details><summary>Answer</summary>
 
-   The 0.1 one: −log(0.1) ≈ 2.30 against −log(0.9) ≈ 0.105. Log loss punishes giving a low probability to the correct class.
-
-   </details>
-
-4. <!-- q: gap id="1effd64c" answers="sensitivity|recall;specificity" -->
-   Fill in the gaps. The true positive rate is also called ___. The true negative rate is also called ___.
-
-   <details><summary>Answer</summary>
-
-   Sensitivity (or recall), then specificity.
-
-   </details>
-
-5. <!-- q: open id="912da621" -->
-   Why is AUC useful for comparing two models, even before you choose a threshold?
-
-   <details><summary>Answer</summary>
-
-   The ROC curve plots TPR against FPR across every threshold, and AUC sums up the whole curve. So it measures how well the model separates the classes overall, not at one chosen threshold. It also holds up well when the classes are imbalanced.
+   The spam filter should favour precision: a false positive blocks a real email, which costs more than letting some spam through. The cancer test should favour recall: a false negative sends a sick patient home, which costs far more than a false alarm and a second test.
 
    </details>
 
 ## Check your understanding: worked problems
-<!-- bite: 3b8b74d6-8804-4052-b339-42e323ec8f40 -->
+<!-- bite: c5392f36-6f3a-476e-8b74-07836f03b2c6 -->
 
 Work each one out on paper first, then type your answer.
 
-1. <!-- q: gap id="5e95e81b" answers="0.9;0.2" -->
-   Fill in the gaps. TP = 40, FN = 10, FP = 5, TN = 45. The TNR (specificity) is ___ and the FNR is ___.
+1. <!-- q: exact id="57d50915" answer="0.636364" accept="7/11" sigfigs="2" -->
+   A three-class confusion matrix, rows actual and columns predicted:
+
+   | | pred A | pred B | pred C |
+   |---|---|---|---|
+   | **actual A** | 5 | 1 | 0 |
+   | **actual B** | 2 | 7 | 1 |
+   | **actual C** | 0 | 3 | 5 |
+
+   What is the precision for class B?
 
    <details><summary>Answer</summary>
 
-   TNR = 45 / (45 + 5) = 0.9. FNR = 10 / (10 + 40) = 0.2.
+   About 0.64. Precision divides by the column: $\frac{7}{1 + 7 + 3} = \frac{7}{11} \approx 0.636$.
 
    </details>
 
-2. <!-- q: exact id="4375478f" answer="0.223143551314" sigfigs="2" -->
-   One sample's true class is 1, and the model gave it probability 0.8. What is its log loss, −ln(0.8)?
+2. <!-- q: gap id="e6a07220" answers="0.9|90%;0.75|75%" -->
+   Fill in the gaps. A filter has TP = 45, FP = 5 and FN = 15. Its precision is ___ and its recall is ___.
 
    <details><summary>Answer</summary>
 
-   About 0.22. −ln(0.8) ≈ 0.223. A confident, correct prediction costs little.
+   Precision = 45 / (45 + 5) = 0.9. Recall = 45 / (45 + 15) = 0.75. A careful filter: few false alarms, but a quarter of the positives missed.
 
    </details>
-
-3. <!-- q: exact id="12b7c498" answer="0.399253848109" sigfigs="2" -->
-   Two samples, both truly class 1. The model gave them probabilities 0.9 and 0.5. What is the average log loss (natural log)?
-
-   <details><summary>Answer</summary>
-
-   About 0.40. −ln(0.9) ≈ 0.105 and −ln(0.5) ≈ 0.693, and their average is about 0.399. The less confident answer costs far more.
-
-   </details>
-
-## Practice — independent task
-<!-- bite: 610429f5-f361-4352-8635-492aa457c17b -->
-
-Practice question 2 in the [[machine-learning/question-bank|question bank]] sets a recall rate of at least 60% and an FPR of 20% or less on 10,000 instances. Work out the precision, recall and F1-score at those limits. **Done when** you have stated your assumption about how many positives there are.
 
 ## Before moving on
-<!-- bite: 242dad15-5897-4099-b1f0-d12dcda7f378 -->
+<!-- bite: bba119d7-8b7c-4e15-be5b-dc7171578000 -->
 
-Log loss punishes low probabilities on the correct class. The ROC curve plots TPR against FPR at every threshold, and AUC sums it up: 1 is perfect, 0.5 is random guessing.
+Precision and recall pull against each other, and F1, a harmonic mean, can't hide a weak one behind a strong one. With more than two classes, each class's precision divides its diagonal cell by its column, and its recall by its row.
 
-**Next:** [[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]]. Those metrics were for classification. For regression we use different ones, because the output is a number and not a class.
+**Next:** [[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]]. These metrics judge the final yes/no answer. Next is a metric that judges the model's probabilities: log loss.
 
 ## About this lesson
-<!-- bite: 10cae02a-0279-4eb3-9d06-a67e1c91069d -->
+<!-- bite: a54b8ea3-f002-4a87-8939-2dc97c3852e6 -->
 
-**Level:** Intermediate. **Covers:** log loss, TPR, TNR, FPR, FNR, the ROC curve and AUC. Part 2 of 3 on evaluation metrics. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; only headings, links and the checks were added.
+**Level:** Intermediate. **Covers:** the precision/recall trade-off with two spam filters, the metrics in scikit-learn, confusion matrices with more than two classes with a worked example, and gotchas. Part 2 of 5 on evaluation metrics. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. The worked examples' numbers are asserted by `scripts/diagrams/ml_eval_examples.py`. Split from the longer lesson on 2026-12-04, so each part fits one sitting.

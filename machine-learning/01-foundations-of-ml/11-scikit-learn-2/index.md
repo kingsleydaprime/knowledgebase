@@ -123,7 +123,7 @@ for name, model in models.items():
 ## Step 1: why one loop works for every model
 <!-- bite: 06e3d72b-31ac-44e6-8fe9-8272be88ae4d -->
 
-Look at the loop. The three models learn in completely different ways: one averages, one draws a straight-line rule, one builds a tree of yes/no questions ([[machine-learning/06-classical-ml/08-decision-trees-1|Decision Trees 1]]). But the loop body is **the same two lines for all three**. That's what "learn one, know them all" means. `max_depth=3` is a setting you choose when you make the model (lesson [[machine-learning/05-model-evaluation/05-validation-and-tuning|Validation and Tuning]] explains how to choose it well).
+Look at the loop. The three models learn in completely different ways: one averages, one draws a straight-line rule, one builds a tree of yes/no questions ([[machine-learning/06-classical-ml/08-decision-trees-1|Decision Trees 1]]). But the loop body is **the same two lines for all three**. That's what "learn one, know them all" means. `max_depth=3` is a setting you choose when you make the model (lesson [[machine-learning/05-model-evaluation/08-validation-and-tuning-1|Validation and Tuning 1]] explains how to choose it well).
 
 ## Step 1: run it and read the scores
 <!-- bite: 64da9735-c39a-4d61-bd65-5aed3d81c79a -->
@@ -303,7 +303,7 @@ Now the sentence from the start of this lesson makes sense. scikit-learn has one
 2. **Transformers** have `fit(X)` and `transform(X)`.
 3. **Pipelines** join them, and behave like a model.
 
-Everything bigger in scikit-learn is built on that contract. **Cross-validation** (testing on several different splits, not just one) calls `fit` and `predict` for you many times. **Grid search** (trying many settings, like `max_depth=2, 3, 4…`, to find the best) does the same. They work with any model or pipeline, because they only ever call `fit` and `predict`. You'll use both in [[machine-learning/05-model-evaluation/05-validation-and-tuning|Validation and Tuning]].
+Everything bigger in scikit-learn is built on that contract. **Cross-validation** (testing on several different splits, not just one) calls `fit` and `predict` for you many times. **Grid search** (trying many settings, like `max_depth=2, 3, 4…`, to find the best) does the same. They work with any model or pipeline, because they only ever call `fit` and `predict`. You'll use both in [[machine-learning/05-model-evaluation/09-validation-and-tuning-2|Validation and Tuning 2]].
 
 ## Practice: add a fourth model
 <!-- bite: 096e1060-96cf-4aaf-b4ff-792c275b4201 -->
@@ -423,7 +423,7 @@ Test a model on data it has never seen (for time data, train on the past and tes
 ## Related
 <!-- bite: 498b07a6-94b7-4c85-be4d-82cf94955820 -->
 
-- [[machine-learning/05-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]]: MAE and the other ways to score a regression
+- [[machine-learning/05-model-evaluation/05-evaluation-metrics-5|Evaluation Metrics 5]]: MAE and the other ways to score a regression
 - [[machine-learning/03-working-with-data/02-feature-engineering-and-scaling|Feature Engineering and Scaling]]: scaling methods, and when each fits
 - [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]]: how KNN predicts
 

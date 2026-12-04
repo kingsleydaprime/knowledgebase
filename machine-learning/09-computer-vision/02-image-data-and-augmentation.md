@@ -48,7 +48,7 @@ augment = transforms.Compose([
 ])
 ```
 
-This directly attacks [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|overfitting]]: a model trained on the same exact 1,000 images repeatedly can memorize their specific quirks, but a model that sees a different random variation of those images every epoch has a much harder time doing so, since the "noise" it might otherwise memorize keeps changing.
+This directly attacks [[machine-learning/05-model-evaluation/07-overfitting-and-regularization-2|overfitting]]: a model trained on the same exact 1,000 images repeatedly can memorize their specific quirks, but a model that sees a different random variation of those images every epoch has a much harder time doing so, since the "noise" it might otherwise memorize keeps changing.
 
 ## Why augmentation choices should match the real-world task
 <!-- bite: 579eb950-9625-4424-999d-65eb59644f45 -->
@@ -139,4 +139,4 @@ Even with augmentation, training a big CNN from zero needs more images than most
 <!-- bite: b4bc067c-b06e-42e8-a955-4ab5d53a79ef -->
 - [[01-cnns|cnns]]
 - [[02-feature-engineering-and-scaling|feature-engineering-and-scaling]]
-- [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|overfitting-and-regularization]]
+- [[machine-learning/05-model-evaluation/07-overfitting-and-regularization-2|overfitting-and-regularization]]

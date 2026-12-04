@@ -112,7 +112,7 @@ With the aid of a sketch, explain what an ROC curve shows and what the area unde
 
 **The area (1 mark).** It summarises separation across *all* thresholds: 1 is perfect, 0.5 is no better than guessing. Here 0.84 means a randomly chosen positive case gets a higher score than a randomly chosen negative 84% of the time.
 
-**Revise:** [[machine-learning/06-classical-ml/37-parametric-and-non-parametric-classifiers-4|Parametric and Non-Parametric Classifiers 4]], [[machine-learning/05-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]].
+**Revise:** [[machine-learning/06-classical-ml/37-parametric-and-non-parametric-classifiers-4|Parametric and Non-Parametric Classifiers 4]], [[machine-learning/05-model-evaluation/04-evaluation-metrics-4|Evaluation Metrics 4]].
 
 </details>
 

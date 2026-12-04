@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 170" width="520" height="170" role="img">
+<title>Scaling example 2, standardization: 10, 20 and 30 have mean 20 and standard deviation 8.165, and become −1.225, 0 and 1.225</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="50.0" x2="480.0" y2="50.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="60.0" y1="46.0" x2="60.0" y2="54.0" stroke="#1f2933" stroke-width="1"/>
+<text x="60.0" y="68.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="165.0" y1="46.0" x2="165.0" y2="54.0" stroke="#1f2933" stroke-width="1"/>
+<text x="165.0" y="68.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="270.0" y1="46.0" x2="270.0" y2="54.0" stroke="#1f2933" stroke-width="1"/>
+<text x="270.0" y="68.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="375.0" y1="46.0" x2="375.0" y2="54.0" stroke="#1f2933" stroke-width="1"/>
+<text x="375.0" y="68.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="480.0" y1="46.0" x2="480.0" y2="54.0" stroke="#1f2933" stroke-width="1"/>
+<text x="480.0" y="68.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="60.0" y1="130.0" x2="480.0" y2="130.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="60.0" y1="126.0" x2="60.0" y2="134.0" stroke="#1f2933" stroke-width="1"/>
+<text x="60.0" y="148.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-2</text>
+<line x1="165.0" y1="126.0" x2="165.0" y2="134.0" stroke="#1f2933" stroke-width="1"/>
+<text x="165.0" y="148.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="270.0" y1="126.0" x2="270.0" y2="134.0" stroke="#1f2933" stroke-width="1"/>
+<text x="270.0" y="148.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="375.0" y1="126.0" x2="375.0" y2="134.0" stroke="#1f2933" stroke-width="1"/>
+<text x="375.0" y="148.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="480.0" y1="126.0" x2="480.0" y2="134.0" stroke="#1f2933" stroke-width="1"/>
+<text x="480.0" y="148.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<circle cx="165.0" cy="50.0" r="6" fill="#3b82f6" stroke="none"/>
+<circle cx="141.4" cy="130.0" r="6" fill="#f59e0b" stroke="none"/>
+<line x1="165.0" y1="56.0" x2="141.4" y2="124.0" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="141.4" y="116.0" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−1.225</text>
+<circle cx="270.0" cy="50.0" r="6" fill="#3b82f6" stroke="none"/>
+<circle cx="270.0" cy="130.0" r="6" fill="#f59e0b" stroke="none"/>
+<line x1="270.0" y1="56.0" x2="270.0" y2="124.0" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="270.0" y="116.0" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<circle cx="375.0" cy="50.0" r="6" fill="#3b82f6" stroke="none"/>
+<circle cx="398.6" cy="130.0" r="6" fill="#f59e0b" stroke="none"/>
+<line x1="375.0" y1="56.0" x2="398.6" y2="124.0" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="398.6" y="116.0" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1.225</text>
+<text x="260.0" y="90.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">(x − 20) / 8.165</text>
+<text x="34.0" y="54.0" font-size="10" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">x</text>
+<text x="34.0" y="134.0" font-size="10" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">z</text>
+</svg>

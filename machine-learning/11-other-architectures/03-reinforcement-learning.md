@@ -6,6 +6,18 @@ id: eeb6f2c1-d58c-4182-877a-0de059063c1d
 
 Reinforcement learning is training by trial and error, with rewards.
 
+## Before you start
+<!-- bite: 0833eef1-42c7-4373-b43e-6512f615e463 -->
+
+Read [[machine-learning/11-other-architectures/02-recommendation-systems|Recommendation Systems]] first. You need supervised learning, to see what is different here ([[machine-learning/01-foundations-of-ml/04-types-of-learning-1|Types of Learning 1]]).
+
+After this lesson you will be able to:
+
+- name the agent, environment, state, action, reward and policy;
+- compute a discounted return;
+- make one Q-learning update by hand;
+- work out the probabilities in ε-greedy exploration.
+
 ## What reinforcement learning is
 <!-- bite: 257f0e8f-ed20-41d7-b02a-da870aefa163 -->
 
@@ -26,12 +38,80 @@ The defining challenges that make RL distinct:
 - **Exploration vs exploitation** — do you exploit the best-known action, or explore an uncertain one that might be better? Balancing this is central.
 - **No supervision** — the agent must discover good behavior by trial and error, guided only by reward.
 
+## Worked example 1: discounted return
+<!-- bite: becb23c7-acb7-4f46-8ed9-588d9ff7dc43 -->
+
+An agent adds up its rewards, but a reward $k$ steps away is multiplied by $\gamma^k$, where the discount $\gamma$ (gamma) is between 0 and 1:
+
+$$
+G = r_1 + \gamma r_2 + \gamma^2 r_3 + \dots
+$$
+
+Plan A earns 10 at step 3. Plan B earns 12 at step 4. Every other reward is 0.
+
+**With $\gamma = 0.9$:** A is worth $0.9^2 \times 10 = 0.81 \times 10 = 8.1$, and B is worth $0.9^3 \times 12 = 0.729 \times 12 = 8.748$. Wait for B.
+
+**With $\gamma = 0.5$:** A is worth $0.25 \times 10 = 2.5$, and B is worth $0.125 \times 12 = 1.5$. Take A.
+
+The discount sets how patient the agent is. That is how RL turns "a reward that comes later" into one number it can compare.
+
+## Seeing example 1
+<!-- bite: 921c4517-e19f-4522-9039-7c9d75872a26 -->
+
+Each later step is multiplied by one more 0.9.
+
+![Plan A: rewards 0, 0, 10, worth 8.1 with γ = 0.9. Plan B: rewards 0, 0, 0, 12, worth 8.748. With γ = 0.5 they are worth 2.5 and 1.5.](../images/rl-ex1-return.svg)
+
 ## The main approaches
 <!-- bite: c60373ce-fda5-46f9-83b5-fc5aff4734bb -->
 
 - **Value-based (Q-learning)** — learn the *value* of taking each action in each state (the "Q-value" = expected future reward), then act greedily on it. **Deep Q-Networks (DQN)** use a neural network to approximate Q-values, famously learning to play Atari games from pixels.
 - **Policy-based (policy gradient)** — directly learn the policy (a network mapping state → action probabilities), adjusting it in the direction of higher reward. Handles continuous action spaces better.
 - **Actor-critic** — combine both: an *actor* (policy) chooses actions, a *critic* (value estimate) evaluates them, stabilizing learning. Modern algorithms (PPO) are actor-critic.
+
+## Worked example 2: one Q-learning update
+<!-- bite: e2257e09-3237-4f26-b446-a54bb78f1cd5 -->
+
+Q-learning keeps a value $Q(s, a)$ for each action in each state. After taking action $a$ in state $s$, getting reward $r$ and landing in state $s'$, it nudges the value towards a target:
+
+$$
+Q(s, a) \leftarrow Q(s, a) + \alpha \left( r + \gamma \max_{a'} Q(s', a') - Q(s, a) \right)
+$$
+
+Say $Q(s, a) = 2$, the reward is 1, the best Q-value in the new state is 4, $\gamma = 0.9$, and the learning rate is $\alpha = 0.5$.
+
+**Step 1: the target.** $1 + 0.9 \times 4 = 4.6$: the reward now, plus the discounted best you can do next.
+
+**Step 2: the gap.** $4.6 - 2 = 2.6$.
+
+**Step 3: move part of the way.** $2 + 0.5 \times 2.6 = 3.3$.
+
+Q rises from 2 to 3.3, not all the way to 4.6. One experience can be lucky, so each one only moves the estimate part of the way.
+
+## Seeing example 2
+<!-- bite: 7d0b1988-ee6f-40d0-9086-7325a00826c5 -->
+
+The old value moves towards the target, but stops halfway.
+
+![On a number line: old Q = 2, target 4.6, and the new Q = 3.3, half way between them because α = 0.5.](../images/rl-ex2-q-update.svg)
+
+## Worked example 3: ε-greedy exploration
+<!-- bite: 11c21588-edf9-4ea7-ba22-df455610509e -->
+
+ε-greedy is the simplest answer to "explore or exploit?". With probability $1 - \varepsilon$, take the best-known action; with probability $\varepsilon$, pick any action at random. Take $\varepsilon = 0.1$ and four actions:
+
+- a random pick lands on each action with probability $\frac{0.1}{4} = 0.025$;
+- the best-known action: $0.9 + 0.025 = 0.925$, because a random pick can land on it too;
+- each of the other three: $0.025$.
+
+Check: $0.925 + 3 \times 0.025 = 1$. The agent mostly uses what it knows, but every action still gets tried now and then, so a better one can be found.
+
+## Seeing example 3
+<!-- bite: b67e7a79-305a-4fa9-ab31-1976666ff34f -->
+
+One tall bar, three short ones that never reach zero.
+
+![With ε = 0.1 and four actions, the best action is chosen with probability 0.925 and each other action with 0.025.](../images/rl-ex3-epsilon.svg)
 
 ## Where RL is used — and its catch
 <!-- bite: c0968575-1f90-4323-abc6-9ade18da3798 -->
@@ -105,6 +185,38 @@ Try each one before you open the answer.
 
    </details>
 
+## Check your understanding: worked problems
+<!-- bite: 73c8fd7f-61fa-41b7-b772-5c2854e39871 -->
+
+Work each one out on paper first, then type your answer.
+
+1. <!-- q: exact id="f8b24b7d" answer="7.5" -->
+   An agent gets reward 5 at step 1 and reward 5 at step 2, with $\gamma = 0.5$. What is the discounted return?
+
+   <details><summary>Answer</summary>
+
+   7.5. $5 + 0.5 \times 5 = 7.5$.
+
+   </details>
+
+2. <!-- q: exact id="2e29259b" answer="3.2" -->
+   $Q(s, a) = 3$. The agent gets reward 2, the best Q-value in the next state is 6, $\gamma = 0.5$ and $\alpha = 0.1$. What is the new $Q(s, a)$?
+
+   <details><summary>Answer</summary>
+
+   3.2. The target is $2 + 0.5 \times 6 = 5$, the gap is $5 - 3 = 2$, and $3 + 0.1 \times 2 = 3.2$.
+
+   </details>
+
+3. <!-- q: exact id="d292f95c" answer="0.84" -->
+   An agent uses ε-greedy with $\varepsilon = 0.2$ and has 5 actions. What is the probability that it picks the best-known action?
+
+   <details><summary>Answer</summary>
+
+   0.84. $0.8 + \frac{0.2}{5} = 0.8 + 0.04 = 0.84$.
+
+   </details>
+
 ## Before moving on
 <!-- bite: cbbc859d-6734-40e7-9a64-70f0d3fd7de0 -->
 
@@ -121,3 +233,5 @@ In reinforcement learning one agent learns on its own. **Next:** [[machine-learn
 <!-- bite: 4b053945-2b78-4fa3-b8a8-5e8f43547aa3 -->
 
 **Level:** reference. **Covers:** from the roadmap.sh `machine-learning` roadmap. A fundamentally different learning paradigm — and the one behind the RLHF that makes LLMs usable.
+
+Three worked examples (discounted return, a Q-learning update, ε-greedy) and calculation questions were added; their numbers are asserted by `scripts/diagrams/ml_other_examples.py`.

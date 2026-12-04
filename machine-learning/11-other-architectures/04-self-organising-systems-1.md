@@ -171,9 +171,9 @@ You're done when you can explain a flock of birds using the words local interact
 
 The short version: order appears without a boss when simple parts follow local rules and feedback loops spread or steady the pattern. AI uses this in self-organising maps, cellular automata, multi-agent systems and evolutionary algorithms.
 
-**Next:** [[machine-learning/11-other-architectures/05-self-organising-systems-2|Self-Organising Systems 2]]. Now that you know what self-organisation is, part 2 shows it doing real work: a self-organising map learning by hand, swarms finding short paths, and where all this is used.
+**Next:** [[machine-learning/11-other-architectures/05-self-organising-systems-2|Self-Organising Systems 2]]. Now that you know what self-organisation is, part 2 shows it doing real work: a self-organising map, learning step by step. Part 3 then covers swarms finding short paths, and where all this is used.
 
 ## About this lesson
 <!-- bite: fac2c80e-b149-41c3-9af9-e2e817053000 -->
 
-**Level:** Intermediate. Part 1 of 2 on self-organising systems. **Covers:** the definition, why AI cares, the key characteristics, the three components, five examples and the four types of self-organising system. **Source:** SSG 518 (Introduction to Artificial Intelligence Systems), Module 2: Self-Organising System, class slides. The flock of birds as one running example was added to tie the slides' points together.
+**Level:** Intermediate. Part 1 of 3 on self-organising systems. **Covers:** the definition, why AI cares, the key characteristics, the three components, five examples and the four types of self-organising system. **Source:** SSG 518 (Introduction to Artificial Intelligence Systems), Module 2: Self-Organising System, class slides. The flock of birds as one running example was added to tie the slides' points together.

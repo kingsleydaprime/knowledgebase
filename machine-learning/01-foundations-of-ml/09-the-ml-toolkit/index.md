@@ -344,7 +344,7 @@ So it's the same shape of problem as Mama Put's, just with different columns: sa
 ## PyTorch vs TensorFlow, the short version
 <!-- bite: 0f3b7c20-ea13-4ecc-8d09-3f5ecc90be6f -->
 
-One row of the core stack table is still a puzzle: why are there two deep learning libraries? Both do deep learning, and these days they can do mostly the same things. **PyTorch** is what most researchers use, and more and more companies too; its code reads like ordinary Python. **TensorFlow** is still strong for putting models inside phone apps (with a tool called TFLite). For learning, PyTorch is the practical pick, and this subject uses it from section 08. Easier wrappers on top of each (PyTorch Lightning, Keras) save typing once you understand the [[machine-learning/08-deep-learning/02-training-loop-in-pytorch|plain training loop]] underneath.
+One row of the core stack table is still a puzzle: why are there two deep learning libraries? Both do deep learning, and these days they can do mostly the same things. **PyTorch** is what most researchers use, and more and more companies too; its code reads like ordinary Python. **TensorFlow** is still strong for putting models inside phone apps (with a tool called TFLite). For learning, PyTorch is the practical pick, and this subject uses it from section 08. Easier wrappers on top of each (PyTorch Lightning, Keras) save typing once you understand the [[machine-learning/08-deep-learning/03-training-loop-in-pytorch|plain training loop]] underneath.
 
 ## The environment, in one paragraph
 <!-- bite: 46e6d963-7a50-423c-a901-e3ef8c4e6680 -->

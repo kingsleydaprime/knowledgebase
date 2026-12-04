@@ -548,10 +548,10 @@ By area: backend 260 · dsa 67 · machine-learning 43 · frontend 37 · mathemat
 | other | [[machine-learning/03-working-with-data/01-missing-data-and-cleaning\|machine-learning/03-working-with-data/01-missing-data-and-cleaning]] | Python | — |
 | other | [[machine-learning/03-working-with-data/02-feature-engineering-and-scaling\|machine-learning/03-working-with-data/02-feature-engineering-and-scaling]] | Python | — |
 | other | [[machine-learning/03-working-with-data/03-train-val-test-splits\|machine-learning/03-working-with-data/03-train-val-test-splits]] | Python | — |
-| other | [[machine-learning/05-model-evaluation/01-evaluation-metrics-1\|machine-learning/05-model-evaluation/01-evaluation-metrics-1]] | Python | — |
-| other | [[machine-learning/05-model-evaluation/03-evaluation-metrics-3\|machine-learning/05-model-evaluation/03-evaluation-metrics-3]] | Python | — |
-| other | [[machine-learning/05-model-evaluation/04-overfitting-and-regularization\|machine-learning/05-model-evaluation/04-overfitting-and-regularization]] | Python | — |
-| other | [[machine-learning/05-model-evaluation/05-validation-and-tuning\|machine-learning/05-model-evaluation/05-validation-and-tuning]] | Python | — |
+| other | [[machine-learning/05-model-evaluation/02-evaluation-metrics-2\|machine-learning/05-model-evaluation/02-evaluation-metrics-2]] | Python | — |
+| other | [[machine-learning/05-model-evaluation/05-evaluation-metrics-5\|machine-learning/05-model-evaluation/05-evaluation-metrics-5]] | Python | — |
+| other | [[machine-learning/05-model-evaluation/07-overfitting-and-regularization-2\|machine-learning/05-model-evaluation/07-overfitting-and-regularization-2]] | Python | — |
+| other | [[machine-learning/05-model-evaluation/09-validation-and-tuning-2\|machine-learning/05-model-evaluation/09-validation-and-tuning-2]] | Python | — |
 | other | [[machine-learning/06-classical-ml/02-k-nearest-neighbours-2\|machine-learning/06-classical-ml/02-k-nearest-neighbours-2]] | Python | — |
 | other | [[machine-learning/06-classical-ml/04-k-nearest-neighbours-4\|machine-learning/06-classical-ml/04-k-nearest-neighbours-4]] | Python | — |
 | other | [[machine-learning/06-classical-ml/15-decision-trees-8\|machine-learning/06-classical-ml/15-decision-trees-8]] | Python | — |
@@ -567,7 +567,7 @@ By area: backend 260 · dsa 67 · machine-learning 43 · frontend 37 · mathemat
 | other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/04-matrix-multiplication\|machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/04-matrix-multiplication]] | Python | — |
 | other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/02-gradients\|machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/02-gradients]] | Python | — |
 | other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization\|machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization]] | Python | — |
-| other | [[machine-learning/08-deep-learning/02-training-loop-in-pytorch\|machine-learning/08-deep-learning/02-training-loop-in-pytorch]] | Python | — |
+| other | [[machine-learning/08-deep-learning/03-training-loop-in-pytorch\|machine-learning/08-deep-learning/03-training-loop-in-pytorch]] | Python | — |
 | other | [[machine-learning/09-computer-vision/01-cnns\|machine-learning/09-computer-vision/01-cnns]] | Python | — |
 | other | [[machine-learning/09-computer-vision/02-image-data-and-augmentation\|machine-learning/09-computer-vision/02-image-data-and-augmentation]] | Python | — |
 | other | [[machine-learning/09-computer-vision/03-transfer-learning\|machine-learning/09-computer-vision/03-transfer-learning]] | Python | — |

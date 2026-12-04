@@ -9,7 +9,7 @@ Pruning is how we stop a decision tree from over-fitting. If we let the tree gro
 ## Before you start
 <!-- bite: 74f478d0-7a92-454c-ac1b-e9c73fb71d57 -->
 
-You should be able to build a tree with entropy or Gini ([[machine-learning/06-classical-ml/12-decision-trees-5|Decision Trees 5]]) and know what over-fitting means ([[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting]]).
+You should be able to build a tree with entropy or Gini ([[machine-learning/06-classical-ml/12-decision-trees-5|Decision Trees 5]]) and know what over-fitting means ([[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1|Overfitting]]).
 
 After this lesson you will be able to:
 
@@ -149,7 +149,7 @@ from lightgbm import LGBMClassifier
 LGBMClassifier(n_estimators=500, learning_rate=0.05).fit(X_train, y_train)
 ```
 
-More powerful than random forests but more tuning-sensitive (learning rate, tree depth, number of trees interact — [[machine-learning/05-model-evaluation/05-validation-and-tuning|hyperparameter tuning]] matters here), and it *can* overfit without care.
+More powerful than random forests but more tuning-sensitive (learning rate, tree depth, number of trees interact — [[machine-learning/05-model-evaluation/09-validation-and-tuning-2|hyperparameter tuning]] matters here), and it *can* overfit without care.
 
 ## Worked example 4: two rounds of boosting
 <!-- bite: 2fa60397-03ce-4b55-b5bf-282b45da578e -->

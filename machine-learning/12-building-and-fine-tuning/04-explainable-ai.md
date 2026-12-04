@@ -31,7 +31,7 @@ Models trade accuracy against transparency:
 - **Intrinsically interpretable** — [[machine-learning/06-classical-ml/22-linear-models-1|linear/logistic regression]] (read the weights), shallow [[machine-learning/06-classical-ml/15-decision-trees-8|decision trees]] (read the path). You get explanation for free.
 - **Black boxes** — deep networks, large ensembles. Accurate but opaque; they need *post-hoc* explanation tools.
 
-A recurring engineering decision: a slightly less accurate but interpretable model is often the better *product* choice when explanation is required — accuracy isn't the only axis ([[machine-learning/05-model-evaluation/05-validation-and-tuning|model selection]]).
+A recurring engineering decision: a slightly less accurate but interpretable model is often the better *product* choice when explanation is required — accuracy isn't the only axis ([[machine-learning/05-model-evaluation/09-validation-and-tuning-2|model selection]]).
 
 ## Global vs local explanations
 <!-- bite: 10112585-0f5a-4788-b03e-611fa8377433 -->
@@ -130,7 +130,7 @@ That ends the modelling half: you can build, train and explain a model. But a mo
 ## Related
 <!-- bite: 711153a3-2273-495d-b130-92e430ba3c15 -->
 - [[machine-learning/06-classical-ml/15-decision-trees-8|Trees & Ensembles]] — feature importances, and SHAP's home turf
-- [[machine-learning/05-model-evaluation/05-validation-and-tuning|Validation & Tuning]] — interpretability as a model-selection axis
+- [[machine-learning/05-model-evaluation/09-validation-and-tuning-2|Validation and Tuning 2]] — interpretability as a model-selection axis
 - [[ai-engineering/10-safety-and-production/index|Safety & Production]] — bias/fairness, where explanations are checked
 
 ## About this lesson

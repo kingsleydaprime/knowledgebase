@@ -51,7 +51,7 @@ The same [[machine-learning/06-classical-ml/22-linear-models-1|linear regression
 ## Time series (the econometrics staple)
 <!-- bite: 481655ac-1ca6-470e-88c6-f27da71c3f2f -->
 
-Much economic/business data is a sequence over time (sales, prices, GDP), which breaks the "independent observations" assumption most methods rely on. Key ideas worth recognizing: **trend** and **seasonality** (decompose them out), **autocorrelation** (today depends on yesterday), **stationarity** (statistical properties stable over time — usually required, achieved by differencing), and models like **ARIMA** (classical) or Prophet/ML approaches for forecasting. Critically, time-series validation must respect order — you can't [[machine-learning/05-model-evaluation/05-validation-and-tuning|validate]] on the past using a model trained on the future.
+Much economic/business data is a sequence over time (sales, prices, GDP), which breaks the "independent observations" assumption most methods rely on. Key ideas worth recognizing: **trend** and **seasonality** (decompose them out), **autocorrelation** (today depends on yesterday), **stationarity** (statistical properties stable over time — usually required, achieved by differencing), and models like **ARIMA** (classical) or Prophet/ML approaches for forecasting. Critically, time-series validation must respect order — you can't [[machine-learning/05-model-evaluation/09-validation-and-tuning-2|validate]] on the past using a model trained on the future.
 
 ## The honest bottom line
 <!-- bite: b2c7cd76-af50-4d2f-b6fd-f49812547d77 -->

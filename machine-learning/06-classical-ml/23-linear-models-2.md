@@ -80,7 +80,7 @@ The point sits on the low side of the S, below the threshold.
 <!-- bite: 14a03496-0221-41a8-8bfa-f4ec5cc1ce6e -->
 
 - **Strengths:** very fast to train and to predict, works on large datasets, and is easy to explain, because each weight tells us how much a feature pushes the result up or down.
-- **Weaknesses:** it can only draw straight boundaries. If the classes are tangled together, a linear model underfits (see [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|overfitting]]). Kernel machines fix this, and they come next.
+- **Weaknesses:** it can only draw straight boundaries. If the classes are tangled together, a linear model underfits (see [[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1|overfitting]]). Kernel machines fix this, and they come next.
 
 ```python
 from sklearn.linear_model import LinearRegression, LogisticRegression
@@ -93,7 +93,7 @@ print(clf.score(X_test, y_test))
 ## Polynomial regression — curved relationships
 <!-- bite: bdb044f9-8221-4080-874f-d899ddac2a84 -->
 
-Still linear *in the weights*, but you add powers of features (`x², x³`) so the model can fit curves. Powerful but the classic overfitting trap: a high enough degree fits the training points perfectly and generalizes terribly ([[machine-learning/05-model-evaluation/04-overfitting-and-regularization|overfitting]]). Degree is a hyperparameter to tune, not maximize.
+Still linear *in the weights*, but you add powers of features (`x², x³`) so the model can fit curves. Powerful but the classic overfitting trap: a high enough degree fits the training points perfectly and generalizes terribly ([[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1|overfitting]]). Degree is a hyperparameter to tune, not maximize.
 
 ## Regularization — the cure for overfitting
 <!-- bite: 01370fe4-0bb5-40c5-bba1-805e3f71c58b -->
@@ -111,7 +111,7 @@ from sklearn.linear_model import Ridge, Lasso
 Ridge(alpha=1.0).fit(X_train, y_train)   # alpha = regularization strength, a key hyperparameter
 ```
 
-Regularization is the concrete mechanism behind the bias-variance tradeoff ([[machine-learning/05-model-evaluation/04-overfitting-and-regularization|overfitting & regularization]]): more penalty = simpler model = more bias, less variance. `alpha` is tuned via [[machine-learning/05-model-evaluation/05-validation-and-tuning|cross-validation]]. The same L1/L2 idea reappears in deep learning as weight decay.
+Regularization is the concrete mechanism behind the bias-variance tradeoff ([[machine-learning/05-model-evaluation/07-overfitting-and-regularization-2|overfitting & regularization]]): more penalty = simpler model = more bias, less variance. `alpha` is tuned via [[machine-learning/05-model-evaluation/08-validation-and-tuning-1|cross-validation]]. The same L1/L2 idea reappears in deep learning as weight decay.
 
 ## Worked example 2: what ridge changes
 <!-- bite: 5ecd4024-4bda-4bbe-81fd-061c0f34c411 -->

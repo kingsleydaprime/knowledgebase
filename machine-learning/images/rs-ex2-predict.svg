@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 210" width="560" height="210" role="img">
+<title>Recommendation example 2: Ada (similarity 0.98) rated film 4 a 5, Ben (0.723) rated it a 2. The predicted rating for you is (0.98 × 5 + 0.723 × 2) / (0.98 + 0.723) ≈ 3.73</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="100.0" x2="500.0" y2="100.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="60.0" y1="95.0" x2="60.0" y2="105.0" stroke="#1f2933" stroke-width="1"/>
+<text x="60.0" y="124.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="170.0" y1="95.0" x2="170.0" y2="105.0" stroke="#1f2933" stroke-width="1"/>
+<text x="170.0" y="124.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="280.0" y1="95.0" x2="280.0" y2="105.0" stroke="#1f2933" stroke-width="1"/>
+<text x="280.0" y="124.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="390.0" y1="95.0" x2="390.0" y2="105.0" stroke="#1f2933" stroke-width="1"/>
+<text x="390.0" y="124.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="500.0" y1="95.0" x2="500.0" y2="105.0" stroke="#1f2933" stroke-width="1"/>
+<text x="500.0" y="124.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<circle cx="500.0" cy="100.0" r="6" fill="#059669" stroke="none"/>
+<text x="500.0" y="80.0" font-size="11" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Ada: 5 (weight 0.98)</text>
+<circle cx="170.0" cy="100.0" r="6" fill="#f59e0b" stroke="none"/>
+<text x="170.0" y="80.0" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Ben: 2 (weight 0.723)</text>
+<circle cx="359.9" cy="100.0" r="8" fill="#3b82f6" stroke="none"/>
+<text x="359.9" y="150.0" font-size="11" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">you: ≈ 3.73</text>
+<text x="280.0" y="30.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">rating for film 4 (1 to 5 stars)</text>
+<text x="280.0" y="184.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">A weighted average: the more similar user pulls the prediction towards their rating.</text>
+</svg>

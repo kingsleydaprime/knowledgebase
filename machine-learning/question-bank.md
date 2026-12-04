@@ -151,7 +151,7 @@ Classification and regression metrics, overfitting and cross-validation.
 
 ### Regression metrics: MAPE, R² and RMSE (SSG 535 practice question 1)
 
-→ [[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]]
+→ [[machine-learning/05-model-evaluation/05-evaluation-metrics-5|Evaluation Metrics 5]]
 
 **Given the table below, calculate the Mean Absolute Percentage Error (MAPE), R-squared (R²) score and RMSE.**
 
@@ -230,7 +230,7 @@ $$
 
 ### Choosing a model by its metrics (SSG 535 practice question 2)
 
-→ [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]] and [[machine-learning/05-model-evaluation/02-evaluation-metrics-2|Evaluation Metrics 2]]
+→ [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]] and [[machine-learning/05-model-evaluation/04-evaluation-metrics-4|Evaluation Metrics 4]]
 
 **A data scientist is evaluating different binary classification models. A false positive result is 10 times more expensive (from a business perspective) than a false negative result. The models should be evaluated based on the following criteria:**
 
@@ -286,7 +286,7 @@ $$
 
 ### Question 2: Sales forecast error metrics (SSG 535, 2025/26)
 
-→ [[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]]
+→ [[machine-learning/05-model-evaluation/05-evaluation-metrics-5|Evaluation Metrics 5]]
 
 A company recorded its actual monthly sales, and a model forecast them:
 
@@ -464,7 +464,7 @@ $$
 
 ### Question 6: Overfitting and a decision tree workflow (SSG 535, 2025/26)
 
-→ [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting]] and [[machine-learning/06-classical-ml/15-decision-trees-8|Decision Trees 8]]
+→ [[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1|Overfitting]] and [[machine-learning/06-classical-ml/15-decision-trees-8|Decision Trees 8]]
 
 **a)** Model A has 98% training accuracy and 60% test accuracy. Model B has 85% training accuracy and 82% test accuracy. Compare them and say which is better.
 
@@ -472,7 +472,7 @@ $$
 
 <details><summary>Solution</summary>
 
-**a) Comparing Model A and Model B.** (See [[machine-learning/05-model-evaluation/04-overfitting-and-regularization|Overfitting]].)
+**a) Comparing Model A and Model B.** (See [[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1|Overfitting]].)
 
 | Model | Training Accuracy | Test Accuracy | Gap |
 | --- | --- | --- | --- |
@@ -542,7 +542,7 @@ On imbalanced data, report precision, recall and F1 for the rare class (or the c
 
 ### Five folds of 1,000 rows
 
-→ [[machine-learning/05-model-evaluation/05-validation-and-tuning|Validation and Tuning]]
+→ [[machine-learning/05-model-evaluation/08-validation-and-tuning-1|Validation and Tuning 1]]
 
 **A dataset of 1,000 rows is used for 5-fold cross-validation. How many rows are in each test fold and each training set, how many models are trained, and what is reported at the end?**
 
@@ -900,7 +900,7 @@ Neurons, layers and the training loop.
 
 ### One neuron and a small network
 
-→ [[machine-learning/08-deep-learning/01-neural-network-fundamentals|Neural Network Fundamentals]]
+→ [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural Network Fundamentals 1]] and [[machine-learning/08-deep-learning/02-neural-network-fundamentals-2|Neural Network Fundamentals 2]]
 
 **(a) A neuron has weights $(0.5, 1, -0.5)$ and bias 1. Its input is $(2, -1, 3)$. Find its weighted sum $z$, and its output with a ReLU activation and with a sigmoid, $\sigma(z) = \frac{1}{1 + e^{-z}}$. (b) A fully connected network has 4 inputs, one hidden layer of 8 neurons and 3 outputs. How many weights and biases does it have?**
 
@@ -914,7 +914,7 @@ Neurons, layers and the training loop.
 
 ### Training a network
 
-→ [[machine-learning/08-deep-learning/02-training-loop-in-pytorch|The Training Loop in PyTorch]]
+→ [[machine-learning/08-deep-learning/03-training-loop-in-pytorch|The Training Loop in PyTorch]]
 
 **List the steps of one training iteration of a neural network, and say what an epoch is.**
 
