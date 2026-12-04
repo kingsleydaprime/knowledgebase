@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 230" width="460" height="230" role="img">
+<title>Entropy example 1: a pure set of 5 Yes and 0 No has entropy 0; an even set of 4 Yes and 4 No has entropy 1, the most for two classes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="110.0" y="62.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">5 Yes, 0 No</text>
+<rect x="120.0" y="40.0" width="200.0" height="34.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="120.0" y="40.0" width="200.0" height="34.0" fill="none" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="330.0" y="62.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">entropy = 0</text>
+<text x="220.0" y="94.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−(1 × log₂1) = −(1 × 0) = 0</text>
+<text x="110.0" y="142.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">4 Yes, 4 No</text>
+<rect x="120.0" y="120.0" width="100.0" height="34.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="220.0" y="120.0" width="100.0" height="34.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="120.0" y="120.0" width="200.0" height="34.0" fill="none" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="330.0" y="142.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">entropy = 1</text>
+<text x="220.0" y="174.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−(½ × −1 + ½ × −1) = 1</text>
+<text x="230.0" y="20.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">green = Yes, red = No</text>
+<text x="230.0" y="214.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">One class only: no surprise, entropy 0. Half and half: most mixed, entropy 1.</text>
+</svg>

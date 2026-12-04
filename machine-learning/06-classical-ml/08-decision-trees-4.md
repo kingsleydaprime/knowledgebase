@@ -13,7 +13,7 @@ You should have built the Play Tennis tree with entropy ([[machine-learning/06-c
 
 After this lesson you will be able to:
 
-- calculate the Gini impurity of a node;
+- calculate the Gini impurity of a node, with two or three classes;
 - calculate the Gini Index (the weighted average) of an attribute;
 - build a whole tree by choosing the smallest Gini Index at each node.
 
@@ -31,6 +31,72 @@ G = 1 - \sum_{i=1} (P_i)^2
 $$
 
 > **Note:** Gini Index selects the lowest weighted average of the Gini Impurity.
+
+Next: three short examples of the Gini impurity of one node, then a whole tree.
+
+## Gini worked example 1: a pure node and an even node
+<!-- bite: 51d85795-5ff0-4d37-9af1-11fad92d3cea -->
+
+Square each class's proportion, add the squares, and take the total away from 1.
+
+**5 Yes, 0 No.** The proportions are 1 and 0:
+
+$$
+G = 1 - (1^2 + 0^2) = 1 - 1 = 0
+$$
+
+**3 Yes, 3 No.** Both proportions are $\frac{1}{2}$:
+
+$$
+G = 1 - \left(\left(\tfrac{1}{2}\right)^2 + \left(\tfrac{1}{2}\right)^2\right) = 1 - \tfrac{1}{2} = 0.5
+$$
+
+Same ends as entropy: 0 when pure, highest when even. But the top for two classes is 0.5, not 1.
+
+## Seeing Gini example 1
+<!-- bite: 4470ebaf-ac8d-497d-a510-9e6b55b390de -->
+
+One colour gives 0. Half and half gives 0.5.
+
+![Two bars: 5 Yes and 0 No, all green, Gini 0; 3 Yes and 3 No, half green and half red, Gini 0.5.](../images/dt4-ex1-gini-pure-even.svg)
+
+## Gini worked example 2: an uneven node
+<!-- bite: de83e52e-7cfc-428f-9791-ab0bff4dabfe -->
+
+**1 Yes, 5 No.** The proportions are $\frac{1}{6}$ and $\frac{5}{6}$:
+
+$$
+G = 1 - \left(\left(\tfrac{1}{6}\right)^2 + \left(\tfrac{5}{6}\right)^2\right) = 1 - \left(\tfrac{1}{36} + \tfrac{25}{36}\right) = \tfrac{10}{36} \approx 0.278
+$$
+
+Working in 36ths keeps it exact. No logarithms are needed, which is one reason CART uses Gini: it is quicker to compute.
+
+## Seeing Gini example 2
+<!-- bite: e83da2a0-ea2f-4444-b248-ec3bb8b0536b -->
+
+The curve is the Gini impurity for every mix of two classes. Our node, one sixth Yes, sits at 0.278.
+
+![The two-class Gini curve: 0 when the proportion of Yes is 0 or 1, peaking at 0.5 in the middle. The point for 1 Yes and 5 No, proportion one sixth, sits at 0.278.](../images/dt4-ex2-gini-curve.svg)
+
+## Gini worked example 3: three classes
+<!-- bite: 1633bcc1-b847-4d70-80b3-3fbe3942881d -->
+
+**3 Cinema, 2 Tennis, 1 Shopping** (6 in all). Square each proportion:
+
+$$
+G = 1 - \left(\left(\tfrac{3}{6}\right)^2 + \left(\tfrac{2}{6}\right)^2 + \left(\tfrac{1}{6}\right)^2\right) = 1 - \tfrac{9 + 4 + 1}{36} = \tfrac{22}{36} \approx 0.611
+$$
+
+With three classes Gini can go above 0.5. The top is $1 - \frac{1}{3} \approx 0.667$, when all three are equal. In general the top is $1 - \frac{1}{k}$ for $k$ classes.
+
+## Seeing Gini example 3
+<!-- bite: d802178f-95e6-4c55-82df-d5487723bba6 -->
+
+Each class adds one square. The squares add to 14/36, so Gini is 22/36.
+
+![A bar split into Cinema 3/6, Tennis 2/6 and Shopping 1/6. Their squares are 9/36, 4/36 and 1/36, adding to 14/36, so the Gini impurity is 22/36, about 0.611; the most for three classes is 2/3.](../images/dt4-ex3-gini-three-classes.svg)
+
+Next: the same formula, used over and over, to build a whole tree.
 
 ## Gini Index Worked Example: Weekend Decision
 <!-- bite: e5a07592-c8a0-4bb5-9f21-a6a9c9ade1b0 -->
@@ -378,6 +444,24 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+4. <!-- q: exact id="9d27f3b0" answer="0.666667" accept="2/3|24/36" sigfigs="2" -->
+   A node has 3 Cinema, 1 Tennis, 1 Shopping and 1 Stay In. What is its Gini impurity?
+
+   <details><summary>Answer</summary>
+
+   About 0.67. $1 - \frac{9 + 1 + 1 + 1}{36} = 1 - \frac{12}{36} = \frac{24}{36} \approx 0.667$.
+
+   </details>
+
+5. <!-- q: exact id="40c5e8a1" answer="0.2" accept="1/5" -->
+   An attribute splits 8 rows into a group of 3 (3 Yes, 0 No) and a group of 5 (1 Yes, 4 No). What is its Gini Index (the weighted average)?
+
+   <details><summary>Answer</summary>
+
+   0.2. The first group is pure, Gini 0. The second: $1 - \left(\frac{1}{25} + \frac{16}{25}\right) = \frac{8}{25} = 0.32$. Weighted: $\frac{3}{8} \times 0 + \frac{5}{8} \times 0.32 = 0.2$.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 0c2caf75-9b4d-4785-9587-ecc9790e6837 -->
 
@@ -388,4 +472,4 @@ Gini impurity is 1 minus the sum of the squared class proportions. The Gini Inde
 ## About this lesson
 <!-- bite: 1cf0e7c8-00e8-4a6a-98f7-6c7ff11f0710 -->
 
-**Level:** Intermediate. **Covers:** Gini impurity, the Gini Index and the full Weekend Decision worked example. Part 4 of 6 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; only headings, links and the checks were added.
+**Level:** Intermediate. **Covers:** Gini impurity with three worked examples (pure and even, uneven, three classes), the Gini Index and the full Weekend Decision worked example. Part 4 of 6 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. Their numbers are asserted by `scripts/diagrams/ml_more_examples_2.py`.

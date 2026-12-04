@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440" role="img">
+<title>LVQ example 3, two steps: w1 (2, 2) class A and w2 (6, 6) class B. Step 1, alpha 0.5: x = (4, 2) class A is nearest w1, same class, so w1 moves halfway to (3, 2). Step 2, alpha 0.25: x = (4, 5) class B is nearest w2, same class, so w2 moves a quarter of the way to (5.5, 5.75)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b82f6"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker></defs>
+<line x1="50.0" y1="20.0" x2="50.0" y2="320.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="50.0" y="336.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="92.9" y1="20.0" x2="92.9" y2="320.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="92.9" y="336.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="135.7" y1="20.0" x2="135.7" y2="320.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="135.7" y="336.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="178.6" y1="20.0" x2="178.6" y2="320.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="178.6" y="336.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="221.4" y1="20.0" x2="221.4" y2="320.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="221.4" y="336.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="264.3" y1="20.0" x2="264.3" y2="320.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="264.3" y="336.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="307.1" y1="20.0" x2="307.1" y2="320.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="307.1" y="336.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="350.0" y1="20.0" x2="350.0" y2="320.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="350.0" y="336.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="50.0" y1="320.0" x2="350.0" y2="320.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="324.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="50.0" y1="277.1" x2="350.0" y2="277.1" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="281.1" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="50.0" y1="234.3" x2="350.0" y2="234.3" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="238.3" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="50.0" y1="191.4" x2="350.0" y2="191.4" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="195.4" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="50.0" y1="148.6" x2="350.0" y2="148.6" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="152.6" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="50.0" y1="105.7" x2="350.0" y2="105.7" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="109.7" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="50.0" y1="62.9" x2="350.0" y2="62.9" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="66.9" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="50.0" y1="20.0" x2="350.0" y2="20.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="24.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="50.0" y1="320.0" x2="350.0" y2="320.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="50.0" y1="20.0" x2="50.0" y2="320.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="200.0" y="354.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">feature 1</text>
+<text x="12.0" y="170.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 12.0 170.0)">feature 2</text>
+<rect x="128.7" y="227.3" width="14" height="14" fill="#f59e0b"/>
+<rect x="300.1" y="55.9" width="14" height="14" fill="#3b82f6"/>
+<rect x="171.6" y="227.3" width="14" height="14" fill="none" stroke="#f59e0b" stroke-width="2"/>
+<rect x="278.7" y="66.6" width="14" height="14" fill="none" stroke="#3b82f6" stroke-width="2"/>
+<line x1="135.7" y1="234.3" x2="178.6" y2="234.3" stroke="#059669" stroke-width="2.4" marker-end="url(#a4)"/>
+<line x1="307.1" y1="62.9" x2="285.7" y2="73.6" stroke="#059669" stroke-width="2.4" marker-end="url(#a4)"/>
+<circle cx="221.4" cy="234.3" r="6" fill="#f59e0b" stroke="none"/>
+<circle cx="221.4" cy="234.3" r="6" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="231.4" y="252.3" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">step 1: x (4, 2) A</text>
+<circle cx="221.4" cy="105.7" r="6" fill="#3b82f6" stroke="none"/>
+<circle cx="221.4" cy="105.7" r="6" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="211.4" y="123.7" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">step 2: x (4, 5) B</text>
+<text x="125.7" y="238.3" font-size="11" fill="#f59e0b" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">w1 (2, 2)</text>
+<text x="182.6" y="222.3" font-size="11" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">→ (3, 2)</text>
+<text x="317.1" y="56.9" font-size="11" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">w2 (6, 6)</text>
+<text x="295.7" y="91.6" font-size="11" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">→ (5.5, 5.75)</text>
+<text x="220.0" y="384.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Step 1 (α = 0.5): w1 moves halfway to x: (3, 2).</text>
+<text x="220.0" y="404.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Step 2 (α = 0.25): w2 moves a quarter of the way: (5.5, 5.75).</text>
+<text x="220.0" y="424.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Hollow squares: where the prototypes end up.</text>
+</svg>

@@ -309,6 +309,47 @@ Try each one before you open the answer.
 
    </details>
 
+## Check your understanding: worked problems
+<!-- bite: 96ab2a2b-c568-479e-846a-fa2778063fae -->
+
+Work each one out on paper first, then type your answer.
+
+1. <!-- q: exact id="3b9e0c71" answer="0.918296" sigfigs="2" -->
+   A branch holds 6 days: 2 Yes and 4 No. What is the entropy of this branch?
+
+   <details><summary>Answer</summary>
+
+   About 0.92. $-\left(\frac{2}{6}\log_2\frac{2}{6} + \frac{4}{6}\log_2\frac{4}{6}\right) = 0.528 + 0.390 = 0.918$.
+
+   </details>
+
+2. <!-- q: exact id="c84a17f2" answer="0.918296" sigfigs="2" -->
+   The same branch (2 Yes, 4 No, entropy 0.918) is split by Wind. Weak holds 2 Yes, 0 No. Strong holds 0 Yes, 4 No. What is the information gain of Wind?
+
+   <details><summary>Answer</summary>
+
+   About 0.92. Both groups are pure (entropy 0), so nothing is left after the split: $IG = 0.918 - 0 = 0.918$, all of the branch's entropy. Both new nodes become leaves.
+
+   </details>
+
+3. <!-- q: exact id="51d6fa08" answer="0.0441104" sigfigs="2" -->
+   The same branch (2 Yes, 4 No, entropy 0.918) is split by Humidity instead. High holds 1 Yes, 3 No (entropy 0.811). Normal holds 1 Yes, 1 No. What is the information gain of Humidity?
+
+   <details><summary>Answer</summary>
+
+   About 0.044. Normal has entropy 1. After the split: $\frac{4}{6} \times 0.811 + \frac{2}{6} \times 1 = 0.541 + 0.333 = 0.874$. $IG = 0.918 - 0.874 = 0.044$. Wind (0.918) beats it easily.
+
+   </details>
+
+4. <!-- q: exact id="e6a3d295" answer="0.419973" sigfigs="2" -->
+   A branch holds 5 days: 3 Yes and 2 No (entropy 0.971). Temperature splits it three ways: Hot holds 0 Yes, 1 No. Mild holds 2 Yes, 1 No (entropy 0.918). Cool holds 1 Yes, 0 No. What is the information gain of Temperature?
+
+   <details><summary>Answer</summary>
+
+   About 0.42. Hot and Cool are pure. After the split: $\frac{1}{5} \times 0 + \frac{3}{5} \times 0.918 + \frac{1}{5} \times 0 = 0.551$. $IG = 0.971 - 0.551 = 0.420$.
+
+   </details>
+
 ## Practice — independent task
 <!-- bite: a25aa3f3-c5e3-4b18-9477-2655d1119d8d -->
 
@@ -324,4 +365,4 @@ ID3 repeats on each impure branch with only that branch's rows, and stops when e
 ## About this lesson
 <!-- bite: 90c435bf-99be-4138-a090-09e63af194e7 -->
 
-**Level:** Intermediate. **Covers:** the Sunny and Rain branches of the Play Tennis tree and the final decision tree. Part 3 of 6 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; only headings, links and the checks were added.
+**Level:** Intermediate. **Covers:** the Sunny and Rain branches of the Play Tennis tree and the final decision tree, with a worked-problems quiz on fresh branches. Part 3 of 6 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; only headings, links and the checks were added.

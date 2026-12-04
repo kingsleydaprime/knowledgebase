@@ -14,7 +14,7 @@ You should know KNN ([[machine-learning/06-classical-ml/02-k-nearest-neighbours-
 After this lesson you will be able to:
 
 - explain what a prototype is and how LVQ trains its prototypes;
-- work one training step by hand: the distance to every prototype, the winner, and the move;
+- work a training step by hand: the distance to every prototype, the winner, and the move, including a wrong-class winner, several steps in a row and three features;
 - move a prototype closer or away by hand with the update rule;
 - give a new point a class using trained prototypes;
 - compare LVQ with KNN.
@@ -170,7 +170,7 @@ $$
 
 Here α (alpha) is the **learning rate**, a small number such as 0.1 that controls how big each move is.
 
-## LVQ worked example
+## Worked example 1: the winner moves closer
 <!-- bite: 0ac82ca5-2f2b-4b6d-aa3b-3fba4d7c2631 -->
 
 Back to the running example. The winner is w = $w_1$ = (2, 2), the training point is x = (4, 3), and α = 0.1. First, x − w = (2, 1).
@@ -225,6 +225,80 @@ Try each one before you open the answer.
    (0.5, 3.5). $x - w = (2, -2)$, and $w - 0.25 \times (2, -2) = (1, 3) - (0.5, -0.5) = (0.5, 3.5)$: a quarter of the gap, away from $x$.
 
    </details>
+
+## Worked example 2: the winner has the wrong class
+<!-- bite: 8de60158-5081-494a-8c31-845d064b9ba0 -->
+
+A new set-up. The prototypes are $w_1 = (1, 1)$ class A, $w_2 = (5, 5)$ class B and $w_3 = (6, 1)$ class A. The training point is $x = (4, 4)$, class A, and $\alpha = 0.2$.
+
+**Find the winner** with squared distances:
+
+- $w_1$: $(4-1)^2 + (4-1)^2 = 9 + 9 = 18$
+- $w_2$: $(4-5)^2 + (4-5)^2 = 1 + 1 = 2$
+- $w_3$: $(4-6)^2 + (4-1)^2 = 4 + 9 = 13$
+
+$w_2$ wins with 2. **Compare classes:** $w_2$ is B and $x$ is A, so $w_2$ moves **away**. **Move it:** $x - w_2 = (-1, -1)$, so
+
+$$
+w_2 \leftarrow (5, 5) - 0.2 \times (-1, -1) = (5, 5) + (0.2, 0.2) = (5.2,\ 5.2)
+$$
+
+Subtracting a negative adds, so the prototype moves up and right, away from $x$. Notice that $w_1$ and $w_3$ are class A like $x$, but they don't move, because only the winner moves.
+
+## Seeing example 2
+<!-- bite: ace1612c-6c89-4d81-a8d8-9db058ca3c80 -->
+
+The winner $w_2$ is class B, so its arrow points away from $x$.
+
+![LVQ example 2: x at (4, 4) class A. Squared distances 18 to w1 (1, 1) A, 2 to w2 (5, 5) B and 13 to w3 (6, 1) A. The winner w2 has the wrong class, so an arrow shows it moving away from x, to (5.2, 5.2).](../images/lvq-ex2-wrong-class.svg)
+
+## Worked example 3: two steps in a row
+<!-- bite: 5d32554f-fae3-4e08-8dc6-be1f85c3f006 -->
+
+Training goes through the points one at a time, and step 5 shrinks α as it goes. Start with $w_1 = (2, 2)$ class A and $w_2 = (6, 6)$ class B.
+
+**Step 1:** $x = (4, 2)$, class A, $\alpha = 0.5$. Squared distances: 4 to $w_1$ and $4 + 16 = 20$ to $w_2$. $w_1$ wins and the classes match, so it moves closer:
+
+$$
+w_1 \leftarrow (2, 2) + 0.5 \times (2, 0) = (3, 2)
+$$
+
+**Step 2:** $x = (4, 5)$, class B, and α has shrunk to 0.25. Use the **new** $w_1 = (3, 2)$: squared distance $1 + 9 = 10$. To $w_2$: $4 + 1 = 5$. $w_2$ wins and the classes match:
+
+$$
+w_2 \leftarrow (6, 6) + 0.25 \times (-2, -1) = (6, 6) + (-0.5, -0.25) = (5.5,\ 5.75)
+$$
+
+Two things to remember: every step uses the prototypes as they are *now*, and a smaller α means a smaller step.
+
+## Seeing example 3
+<!-- bite: 5ec98ad2-ff39-464f-af98-9f32a8abaab8 -->
+
+Step 1 moves $w_1$ halfway to its point. Step 2 moves $w_2$ only a quarter of the way, because α is smaller.
+
+![LVQ example 3: step 1, alpha 0.5, moves w1 from (2, 2) halfway towards x = (4, 2), to (3, 2). Step 2, alpha 0.25, moves w2 from (6, 6) a quarter of the way towards x = (4, 5), to (5.5, 5.75).](../images/lvq-ex3-two-steps.svg)
+
+## Worked example 4: three features
+<!-- bite: 9358fe6e-4f5c-40f0-8731-aa3087d836bd -->
+
+Nothing changes with more features: every sum just gets one more term. The prototypes are $w_1 = (1, 2, 3)$ class A and $w_2 = (4, 0, 2)$ class B. The training point is $x = (3, 1, 2)$, class A, and $\alpha = 0.1$.
+
+**Winner:** to $w_1$, $4 + 1 + 1 = 6$. To $w_2$, $1 + 1 + 0 = 2$. $w_2$ wins, and it is class B, so it moves **away**.
+
+**Move:** $x - w_2 = (-1, 1, 0)$, and
+
+$$
+w_2 \leftarrow (4, 0, 2) - 0.1 \times (-1, 1, 0) = (4.1,\ -0.1,\ 2)
+$$
+
+A coordinate can go negative. The third feature doesn't move at all, because $x$ and $w_2$ already agree on it.
+
+## Seeing example 4
+<!-- bite: 64654209-a057-478d-8cae-9eff37ac8272 -->
+
+The bars find the winner. The table underneath does the move, one feature per column.
+
+![LVQ example 4: squared distances from x = (3, 1, 2) class A are 2 to w2 (4, 0, 2) class B, the winner, and 6 to w1 (1, 2, 3) class A. The winner has the wrong class, so it moves away: x − w2 = (−1, 1, 0), times 0.1 is (−0.1, 0.1, 0), and w2 becomes (4.1, −0.1, 2).](../images/lvq-ex4-three-features.svg)
 
 ## Predicting a new point
 <!-- bite: cf8fa941-3dd4-41db-847f-ebe536d69d9e -->
@@ -408,4 +482,4 @@ LVQ keeps a few labelled prototypes. In training, the nearest prototype moves cl
 ## About this lesson
 <!-- bite: 64011e6d-f3ef-4f22-88f8-dd4439f8e10e -->
 
-**Level:** Intermediate. **Covers:** prototypes, the LVQ training rule, a worked update, and LVQ compared with KNN. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes, except for the running example ($w_1$, $w_2$, $w_3$ and $x = (4, 3)$), which was added so each step can be worked and practised in turn. The quizzes after each step are a pilot (2026-12-01) of asking questions after every step, not only at the end.
+**Level:** Intermediate. **Covers:** prototypes, the LVQ training rule, four worked training steps (same class, wrong class, two steps in a row with a shrinking α, three features), and LVQ compared with KNN. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes, except for the running example ($w_1$, $w_2$, $w_3$ and $x = (4, 3)$), which was added so each step can be worked and practised in turn, and worked examples 2–4, whose numbers are asserted by `scripts/diagrams/ml_more_examples.py`. The quizzes after each step are a pilot (2026-12-01) of asking questions after every step, not only at the end.

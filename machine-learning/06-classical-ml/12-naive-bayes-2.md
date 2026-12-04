@@ -171,6 +171,46 @@ $$
 
 That is 1 against 8, so **Normal wins**, with probability 8/9 ≈ 0.889.
 
+Next: two more messages, each with a twist.
+
+## Worked example 3: a repeated word
+<!-- bite: 64e49c60-8ba5-4ff5-8536-baf87a19d28f -->
+
+"Free free meeting". In a bag of words, "free" has a count of 2, so its likelihood is multiplied in **twice**. Working in 42nds:
+
+$$
+\text{Spam: } \tfrac{4}{42} \times \tfrac{4}{42} \times \tfrac{1}{42} \to 4 \times 4 \times 1 = 16 \qquad \text{Normal: } \tfrac{1}{42} \times \tfrac{1}{42} \times \tfrac{2}{42} \to 1 \times 1 \times 2 = 2
+$$
+
+The 0.5 priors and the $42^3$ are the same on both sides, so they cancel. Spam wins 16 to 2, a probability of $\frac{16}{18} \approx 0.889$. "Meeting" points to Normal, but a doubled "free" outweighs it.
+
+## Seeing example 3
+<!-- bite: e478eb48-a4b1-4298-8f7e-a15add56988c -->
+
+The rows show the word factors in 42nds. "free" appears twice in each row.
+
+![Free free meeting, in 42nds: Spam is 4 × 4 × 1 = 16 and Normal is 1 × 1 × 2 = 2, so spam wins with probability 16/18 ≈ 0.889.](../images/nb2-ex3-repeated-word.svg)
+
+## Worked example 4: a word the model has never seen
+<!-- bite: 2d1ca89b-981f-47b8-8961-ef9fd75f1dea -->
+
+"Hello free lunch". "Hello" is not in the 27-word vocabulary, so the vectorizer has no column for it and it is simply skipped. Smoothing is for words the model knows but never saw in a class; an unknown word plays no part at all.
+
+That leaves "free" (4 in Spam, 1 in Normal) and "lunch" (0 in Spam, 1 in Normal, so 1 and 2 in 42nds):
+
+$$
+\text{Spam: } 4 \times 1 = 4 \qquad \text{Normal: } 1 \times 2 = 2
+$$
+
+Spam wins with probability $\frac{4}{4 + 2} = \frac{2}{3} \approx 0.667$. That is a much weaker call than "Free cash bonus" (0.941), because "lunch" pulls the other way.
+
+## Seeing example 4
+<!-- bite: 02fd2879-1ee0-4fd0-bb67-27e5f3da7302 -->
+
+Only the two known words count.
+
+![Hello free lunch: hello is not in the vocabulary, so it is skipped. In 42nds, Spam is 4 × 1 = 4 and Normal is 1 × 2 = 2, so spam wins with probability 2/3.](../images/nb2-ex4-unknown-word.svg)
+
 Okay!!! You have just done everything the model does when it trains and predicts. Counting is training, and multiplying is predicting. Now let's see the same thing as code.
 
 ## The five-step procedure
@@ -360,6 +400,24 @@ Try each one before you open the answer.
 
    </details>
 
+9. <!-- q: exact id="5e07c3a9" answer="0.9" accept="9/10|18/20" -->
+   A spam filter uses add-one smoothing. The vocabulary has 10 words and each class has 8 words in total, so every likelihood is (count + 1)/18. "win" appeared 2 times in spam and 0 times in normal mail. "now" appeared once in each. The priors are equal. What is the probability that "win win now" is spam?
+
+   <details><summary>Answer</summary>
+
+   0.9. In 18ths, Spam: win 3, win 3, now 2, so $3 \times 3 \times 2 = 18$. Normal: win 1, win 1, now 2, so $1 \times 1 \times 2 = 2$. $\frac{18}{18 + 2} = 0.9$.
+
+   </details>
+
+10. <!-- q: exact id="c1d84f72" answer="0.5" accept="1/2" -->
+    Only 25% of emails are spam. For a message, the word factors multiply to 6 parts for Spam and 2 parts for Normal. What is the probability that it is spam?
+
+    <details><summary>Answer</summary>
+
+    0.5. Spam: $0.25 \times 6 = 1.5$. Normal: $0.75 \times 2 = 1.5$. The words favour spam 3 to 1, but normal mail is 3 times as common, so it's an exact tie: $\frac{1.5}{3} = 0.5$.
+
+    </details>
+
 ## Before moving on
 <!-- bite: 84856225-7e22-4534-83a5-eb46860057d4 -->
 
@@ -372,4 +430,4 @@ The short version: turn text into a bag of words, take P(Class) from how common 
 ## About this lesson
 <!-- bite: fe371e5b-d910-477b-98b8-5c3bfa933fa8 -->
 
-**Level:** Intermediate. Part 2 of 2 on naive Bayes. **Covers:** what multinomial naive Bayes is, where it is used, the bag of words, priors and word likelihoods with add-one smoothing, a spam filter classified by hand, and the scikit-learn code. **Source:** the class slides "Multinomial Naïve Bayes: Concept, Dataset, Step-by-Step Procedure & Python Implementation". The slides give the dataset, the formula, the five steps and the code; the hand calculation with add-one smoothing, the expected output and the code run on all six emails were added so the numbers can be followed. Diagram from `scripts/diagrams/machine_learning.py`, which asserts the 4/42, 2/42 and 16-to-1 numbers.
+**Level:** Intermediate. Part 2 of 2 on naive Bayes. **Covers:** what multinomial naive Bayes is, where it is used, the bag of words, priors and word likelihoods with add-one smoothing, a spam filter classified by hand (four messages, including a repeated word and an unknown word), and the scikit-learn code. **Source:** the class slides "Multinomial Naïve Bayes: Concept, Dataset, Step-by-Step Procedure & Python Implementation". The slides give the dataset, the formula, the five steps and the code; the hand calculation with add-one smoothing, the expected output and the code run on all six emails were added so the numbers can be followed. Diagram from `scripts/diagrams/machine_learning.py`, which asserts the 4/42, 2/42 and 16-to-1 numbers; examples 3–4 from `scripts/diagrams/ml_more_examples_2.py`.

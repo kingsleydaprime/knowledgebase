@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 230" width="470" height="230" role="img">
+<title>Gini example 3, three classes: 3 Cinema, 2 Tennis and 1 Shopping out of 6; the squared proportions are 9/36, 4/36 and 1/36, adding to 14/36, so the Gini impurity is 22/36, about 0.611; the most for three classes is 2/3</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="40.0" width="175.0" height="36.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="235.0" y="40.0" width="116.7" height="36.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="351.7" y="40.0" width="58.3" height="36.0" fill="#7c3aed" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="60.0" y="40.0" width="350.0" height="36.0" fill="none" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="147.5" y="63.0" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Cinema: 3/6</text>
+<text x="147.5" y="100.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">(3/6)² = 9/36</text>
+<text x="293.4" y="63.0" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Tennis: 2/6</text>
+<text x="293.4" y="100.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">(2/6)² = 4/36</text>
+<text x="380.8" y="63.0" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Shop: 1/6</text>
+<text x="380.8" y="100.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">(1/6)² = 1/36</text>
+<text x="235.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Gini = 1 − 14/36 = 22/36 ≈ 0.611</text>
+<text x="235.0" y="170.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">With 3 classes the top is 1 − 1/3 ≈ 0.667 (all three equal).</text>
+<text x="235.0" y="192.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">green = Cinema, red = Tennis, purple = Shopping</text>
+</svg>

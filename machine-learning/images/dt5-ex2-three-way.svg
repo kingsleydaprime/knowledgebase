@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img">
+<title>Entropy and Gini example 2: 5 plus and 5 minus. Colour splits three ways into 3+0−, 1+3− and 1+2−: information gain 0.400 and Gini Index 0.283. Size splits into 4+1− and 1+4−: gain 0.278 and Gini Index 0.32. Both measures pick Colour</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="110.5" y="20.0" width="140.0" height="58.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="180.5" y="36.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">all: 5 +, 5 −</text>
+<rect x="118.5" y="42.0" width="62.0" height="12.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="180.5" y="42.0" width="62.0" height="12.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="118.5" y="42.0" width="124.0" height="12.0" fill="none" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="180.5" y="70.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">H 1 · G 0.5</text>
+<line x1="180.5" y1="78.0" x2="67.5" y2="130.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="67.5" y="124.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">red</text>
+<rect x="15.0" y="130.0" width="105.0" height="58.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="67.5" y="146.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3 +, 0 −</text>
+<rect x="23.0" y="152.0" width="89.0" height="12.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="23.0" y="152.0" width="89.0" height="12.0" fill="none" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="67.5" y="180.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">H 0 · G 0</text>
+<line x1="180.5" y1="78.0" x2="180.5" y2="130.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="180.5" y="124.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">green</text>
+<rect x="128.0" y="130.0" width="105.0" height="58.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="180.5" y="146.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1 +, 3 −</text>
+<rect x="136.0" y="152.0" width="22.2" height="12.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="158.2" y="152.0" width="66.8" height="12.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="136.0" y="152.0" width="89.0" height="12.0" fill="none" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="180.5" y="180.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">H 0.811 · G 0.375</text>
+<line x1="180.5" y1="78.0" x2="293.5" y2="130.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="293.5" y="124.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">blue</text>
+<rect x="241.0" y="130.0" width="105.0" height="58.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="293.5" y="146.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1 +, 2 −</text>
+<rect x="249.0" y="152.0" width="29.7" height="12.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="278.7" y="152.0" width="59.3" height="12.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="249.0" y="152.0" width="89.0" height="12.0" fill="none" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="293.5" y="180.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">H 0.918 · G 0.444</text>
+<text x="175.0" y="214.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Colour: gain 0.400, Gini Index 0.283</text>
+<rect x="411.0" y="20.0" width="140.0" height="58.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="481.0" y="36.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">all: 5 +, 5 −</text>
+<rect x="419.0" y="42.0" width="62.0" height="12.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="481.0" y="42.0" width="62.0" height="12.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="419.0" y="42.0" width="124.0" height="12.0" fill="none" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="481.0" y="70.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">H 1 · G 0.5</text>
+<line x1="481.0" y1="78.0" x2="424.5" y2="130.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="424.5" y="124.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">small</text>
+<rect x="372.0" y="130.0" width="105.0" height="58.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="424.5" y="146.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4 +, 1 −</text>
+<rect x="380.0" y="152.0" width="71.2" height="12.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="451.2" y="152.0" width="17.8" height="12.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="380.0" y="152.0" width="89.0" height="12.0" fill="none" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="424.5" y="180.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">H 0.722 · G 0.320</text>
+<line x1="481.0" y1="78.0" x2="537.5" y2="130.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="537.5" y="124.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">large</text>
+<rect x="485.0" y="130.0" width="105.0" height="58.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="537.5" y="146.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1 +, 4 −</text>
+<rect x="493.0" y="152.0" width="17.8" height="12.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="510.8" y="152.0" width="71.2" height="12.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="493.0" y="152.0" width="89.0" height="12.0" fill="none" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="537.5" y="180.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">H 0.722 · G 0.320</text>
+<text x="481.0" y="214.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Size: gain 0.278</text>
+<text x="481.0" y="232.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Gini Index 0.32</text>
+<text x="300.0" y="266.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">H = entropy, G = Gini. Higher gain and lower Gini Index both point to Colour.</text>
+<text x="300.0" y="286.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">A three-way split works the same: one weighted term per branch.</text>
+</svg>

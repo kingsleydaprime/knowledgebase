@@ -15,7 +15,8 @@ After this lesson you will be able to:
 
 - name the parts of a decision tree;
 - say what ID3, C4.5 and CART use to choose a split;
-- calculate entropy and information gain for one attribute.
+- calculate entropy for two or three classes, and information gain for an attribute, including groups of different sizes;
+- compare two attributes by their information gain and pick the better split.
 
 ## What a decision tree is
 <!-- bite: b4f01f74-84a9-4d80-9b09-b7d74478cb9b -->
@@ -87,6 +88,72 @@ The entropy formula gives a number. Here is how to read it.
 
 > **Note:** Entropy values can fall between 0 and 1 (when there are two classes). If all samples in data set, S, belong to one class, then entropy will equal zero (0). To select the best feature to split on and find the optimal decision tree, the attribute with the smallest amount of entropy should be used. This means the smallest entropy left after the split, which is the same as the highest information gain.
 
+## Worked example 1: a pure set and an even set
+<!-- bite: 0ae0829e-e175-4ecf-9f09-edc7aa227cc2 -->
+
+Start with the two ends. Each term in the formula is $P_c \log_2 P_c$ for one class.
+
+**5 Yes, 0 No.** $P_{Yes} = 1$ and $P_{No} = 0$. Since $\log_2 1 = 0$, the Yes term is 0. A class with no members adds nothing (we take $0 \log_2 0$ as 0). So
+
+$$
+Entropy = -(1 \times 0 + 0) = 0
+$$
+
+**4 Yes, 4 No.** Both proportions are $\frac{1}{2}$, and $\log_2 \frac{1}{2} = -1$:
+
+$$
+Entropy = -\left(\tfrac{1}{2} \times (-1) + \tfrac{1}{2} \times (-1)\right) = -(-1) = 1
+$$
+
+A set of one class has no surprise in it: entropy 0. Half and half is as mixed as two classes get: entropy 1.
+
+## Seeing example 1
+<!-- bite: 7184f0e5-5261-4d2f-96cb-23e221865639 -->
+
+Green is Yes and red is No. One colour gives 0; an even split gives 1.
+
+![Two bars: 5 Yes and 0 No, all green, entropy 0; 4 Yes and 4 No, half green and half red, entropy 1.](../images/dt-ex1-pure-even.svg)
+
+## Worked example 2: an uneven set
+<!-- bite: daebe9d4-9862-4631-9ec8-8e8c4b67d052 -->
+
+**1 Yes, 4 No.** $P_{Yes} = \frac{1}{5} = 0.2$ and $P_{No} = \frac{4}{5} = 0.8$. From a calculator, $\log_2 0.2 \approx -2.322$ and $\log_2 0.8 \approx -0.322$.
+
+$$
+Entropy = -\left(0.2 \times (-2.322) + 0.8 \times (-0.322)\right) = 0.464 + 0.258 = 0.722
+$$
+
+The minus sign in front of the formula cancels the negative logs, so entropy is never negative. 0.722 sits between 0 (pure) and 1 (even), which matches how mixed the set is: mostly No, with one Yes.
+
+**Calculator tip:** if your calculator has no $\log_2$ key, use $\log_2 x = \frac{\ln x}{\ln 2}$.
+
+## Seeing example 2
+<!-- bite: ef0a8fb4-d035-4ef7-82a0-d82846bd6686 -->
+
+The curve is the entropy for every mix of two classes. Our set, 0.2 Yes, sits at 0.722.
+
+![The two-class entropy curve: 0 when the proportion of Yes is 0 or 1, peaking at 1 when it is 0.5. The point for 1 Yes and 4 No, proportion 0.2, sits at entropy 0.722.](../images/dt-ex2-curve.svg)
+
+## Worked example 3: three classes
+<!-- bite: 50a92397-938b-4174-82b2-c3a43a8fe342 -->
+
+**2 Yes, 1 No, 1 Maybe** (4 in all). The proportions are $\frac{1}{2}$, $\frac{1}{4}$ and $\frac{1}{4}$, and $\log_2 \frac{1}{2} = -1$, $\log_2 \frac{1}{4} = -2$:
+
+$$
+Entropy = -\left(\tfrac{1}{2}(-1) + \tfrac{1}{4}(-2) + \tfrac{1}{4}(-2)\right) = 0.5 + 0.5 + 0.5 = 1.5
+$$
+
+That is more than 1. The rule "entropy is between 0 and 1" only holds for **two** classes. With three classes the top is $\log_2 3 \approx 1.585$, reached when all three are equal. In general the top is $\log_2$ of the number of classes.
+
+## Seeing example 3
+<!-- bite: a2635144-053e-4b2f-af7e-32a1e611c8c2 -->
+
+Each class gives one term. Here all three terms happen to be 0.5.
+
+![A bar split into Yes one half, No one quarter and Maybe one quarter. Their terms are 0.5 each, so the entropy is 1.5, more than 1, which three classes allow; the most is log2 of 3, about 1.585.](../images/dt-ex3-three-classes.svg)
+
+Next: with entropy in hand, we can measure how much a split helps.
+
 ## Information gain
 <!-- bite: 8cdddcd1-6ba3-4c4e-95af-2f97446f0556 -->
 
@@ -109,6 +176,68 @@ where:
 - **S** – the data set (all the data before the split)
 - **S\_v** – the part of S that has value v for attribute a
 - **|S\_v|/|S|** – The proportion of values in S\_v, to the number of values in the data set S
+
+## Worked example 4: comparing two attributes
+<!-- bite: ad17d7d5-8489-46f6-afcb-8c28ff6b04fc -->
+
+A set has 4 Yes and 4 No, so its entropy is 1 (example 1). Which attribute is the better first question, Windy or Sunny?
+
+**Windy** splits it into Windy = Yes: 3 Yes, 1 No, and Windy = No: 1 Yes, 3 No. Each group has entropy
+
+$$
+-\left(\tfrac{3}{4}\log_2\tfrac{3}{4} + \tfrac{1}{4}\log_2\tfrac{1}{4}\right) = 0.311 + 0.5 = 0.811
+$$
+
+Each group holds 4 of the 8, a weight of $\frac{1}{2}$:
+
+$$
+IG(S, Windy) = 1 - \left(\tfrac{1}{2} \times 0.811 + \tfrac{1}{2} \times 0.811\right) = 1 - 0.811 = 0.189
+$$
+
+**Sunny** splits it into two groups of 2 Yes and 2 No. Both have entropy 1, so
+
+$$
+IG(S, Sunny) = 1 - \left(\tfrac{1}{2} \times 1 + \tfrac{1}{2} \times 1\right) = 0
+$$
+
+Windy has the higher gain, so it is the better split. Sunny's groups are just as mixed as the whole set: asking about Sunny tells us nothing.
+
+## Seeing example 4
+<!-- bite: 19a6834c-2ddf-4584-8c69-910fc00254a7 -->
+
+Left, Windy: each group leans one way, gain 0.189. Right, Sunny: each group is still half and half, gain 0.
+
+![Two splits of 4 Yes and 4 No. Windy gives 3 Yes 1 No and 1 Yes 3 No, entropy 0.811 each, gain 0.189. Sunny gives 2 Yes 2 No twice, entropy 1 each, gain 0. Windy is the better split.](../images/dt-ex4-compare.svg)
+
+## Worked example 5: groups of different sizes
+<!-- bite: d4dafe29-7645-4bb9-bce7-9fae11e07a93 -->
+
+A set has 6 Yes and 4 No. Its entropy is
+
+$$
+-\left(0.6 \log_2 0.6 + 0.4 \log_2 0.4\right) = 0.442 + 0.529 = 0.971
+$$
+
+An attribute splits it into a group of 4 (4 Yes, 0 No) and a group of 6 (2 Yes, 4 No). The first is pure, entropy 0. The second has entropy
+
+$$
+-\left(\tfrac{2}{6}\log_2\tfrac{2}{6} + \tfrac{4}{6}\log_2\tfrac{4}{6}\right) = 0.528 + 0.390 = 0.918
+$$
+
+Now the weights matter: $\frac{|S_v|}{|S|}$ is $\frac{4}{10}$ for the first group and $\frac{6}{10}$ for the second.
+
+$$
+IG = 0.971 - \left(\tfrac{4}{10} \times 0 + \tfrac{6}{10} \times 0.918\right) = 0.971 - 0.551 = 0.420
+$$
+
+The common slip is to average the two entropies equally, $\frac{0 + 0.918}{2} = 0.459$, which gives the wrong gain, 0.512. The bigger group must count more.
+
+## Seeing example 5
+<!-- bite: 2e566666-5ff5-40ca-8b8d-0dafa230b95b -->
+
+The two groups have different sizes, so each line carries its weight.
+
+![A split of 6 Yes and 4 No (entropy 0.971) into 4 Yes 0 No with weight 4/10 and entropy 0, and 2 Yes 4 No with weight 6/10 and entropy 0.918. The weighted entropy after is 0.551, so the gain is 0.420.](../images/dt-ex5-weighted.svg)
 
 ## Check your understanding
 <!-- bite: ed352f81-72af-4ed9-bff2-b55c880c3556 -->
@@ -200,6 +329,24 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+4. <!-- q: exact id="e2b81c5d" answer="1.58496" sigfigs="3" -->
+   A set has 3 Yes, 3 No and 3 Maybe. What is its entropy?
+
+   <details><summary>Answer</summary>
+
+   About 1.585. Each proportion is $\frac{1}{3}$, so the entropy is $-3 \times \frac{1}{3}\log_2\frac{1}{3} = \log_2 3 \approx 1.585$, the most possible for three classes.
+
+   </details>
+
+5. <!-- q: exact id="7f40d9a6" answer="0.311278" sigfigs="2" -->
+   A set of 4 Yes and 4 No (entropy 1) is split into a group of 2 Yes, 0 No and a group of 2 Yes, 4 No. The second group's entropy is 0.918. What is the information gain?
+
+   <details><summary>Answer</summary>
+
+   About 0.31. The weights are $\frac{2}{8}$ and $\frac{6}{8}$. $IG = 1 - \left(\frac{2}{8} \times 0 + \frac{6}{8} \times 0.918\right) = 1 - 0.689 = 0.311$.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 6aa6b979-14d5-47c2-a8d4-4cf74d18e5f3 -->
 
@@ -210,4 +357,4 @@ A decision tree is a hierarchy of if/else questions. Entropy measures how mixed 
 ## About this lesson
 <!-- bite: 6cd8087e-24e4-4803-a0ad-7f63cbafdd97 -->
 
-**Level:** Intermediate. **Covers:** the parts of a decision tree, ID3, C4.5 and CART, entropy and information gain. Part 1 of 4 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; only headings, links and the checks were added.
+**Level:** Intermediate. **Covers:** the parts of a decision tree, ID3, C4.5 and CART, entropy and information gain, with five worked examples (pure and even sets, an uneven set, three classes, comparing two attributes, groups of different sizes). Part 1 of 4 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. Their numbers are asserted by `scripts/diagrams/ml_more_examples.py`.

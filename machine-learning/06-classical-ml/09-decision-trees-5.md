@@ -159,6 +159,81 @@ Both measures for a two-class node, plotted against the share of class 1. Both a
 
 ![Entropy and Gini impurity against the share of class 1: both are 0 at the ends, entropy peaks at 1 and Gini at 0.5 when the classes are evenly mixed.](../images/entropy-vs-gini.svg)
 
+Next: two more comparisons, one where an attribute has three values, and one where the two measures disagree.
+
+## Worked example 2: a three-way split
+<!-- bite: 28ddf8dd-1d06-47f2-bcfb-8cfa895dfeb4 -->
+
+A set has 5 + and 5 −, so its entropy is 1 and its Gini is 0.5. Two attributes are on offer.
+
+**Colour** splits it three ways: red 3 +, 0 −; green 1 +, 3 −; blue 1 +, 2 −. There is just one more weighted term per branch:
+
+| Branch | Weight | Entropy | Gini |
+|---|---|---|---|
+| red (3, 0) | $\frac{3}{10}$ | 0 | 0 |
+| green (1, 3) | $\frac{4}{10}$ | 0.811 | $1 - \frac{1 + 9}{16} = 0.375$ |
+| blue (1, 2) | $\frac{3}{10}$ | 0.918 | $1 - \frac{1 + 4}{9} \approx 0.444$ |
+
+$$
+IG = 1 - (0.4 \times 0.811 + 0.3 \times 0.918) = 1 - 0.600 = 0.400
+$$
+
+$$
+\text{Gini Index} = 0.4 \times 0.375 + 0.3 \times 0.444 = 0.150 + 0.133 = 0.283
+$$
+
+Next: the second attribute, and the verdict.
+
+## Example 2: comparing with Size
+<!-- bite: 5030c03c-c047-40fd-815f-8cdfe5e06538 -->
+
+**Size** splits the same 5 +, 5 − into small 4 +, 1 − and large 1 +, 4 −. Each has entropy 0.722 and Gini $1 - \frac{16 + 1}{25} = 0.32$, so $IG = 1 - 0.722 = 0.278$ and the Gini Index is 0.32.
+
+Colour has the higher gain (0.400 against 0.278) **and** the lower Gini Index (0.283 against 0.32). Both measures pick Colour.
+
+## Seeing example 2
+<!-- bite: 512c86e1-df7c-4fd4-983d-dc3b32e2f239 -->
+
+Each child box shows both measures: H for entropy and G for Gini.
+
+![5 plus and 5 minus split two ways. Colour gives 3+0−, 1+3− and 1+2−: gain 0.400, Gini Index 0.283. Size gives 4+1− and 1+4−: gain 0.278, Gini Index 0.32. Both measures pick Colour.](../images/dt5-ex2-three-way.svg)
+
+## Worked example 3: when the two measures disagree
+<!-- bite: 7a7204c2-d22e-40f2-b141-04931a0c05e7 -->
+
+They nearly always agree, but not always. A set has 8 + and 2 −: entropy 0.722, Gini $1 - (0.64 + 0.04) = 0.32$.
+
+**Split A** gives 6 +, 0 − and 2 +, 2 −. The pure group adds nothing, and the 50/50 group has entropy 1 and Gini 0.5:
+
+$$
+\text{entropy after} = \tfrac{4}{10} \times 1 = 0.400 \qquad \text{Gini Index} = \tfrac{4}{10} \times 0.5 = 0.200
+$$
+
+**Split B** gives 8 +, 1 − and 0 +, 1 −. The single − is pure. The big group has entropy 0.503 and Gini $1 - \frac{64 + 1}{81} \approx 0.198$:
+
+$$
+\text{entropy after} = \tfrac{9}{10} \times 0.503 = 0.453 \qquad \text{Gini Index} = \tfrac{9}{10} \times 0.198 = 0.178
+$$
+
+Next: put the two splits side by side.
+
+## Example 3: the verdict
+<!-- bite: 1383ce73-732e-4323-8a47-195858c473a8 -->
+
+| | Split A | Split B | Better |
+|---|---|---|---|
+| Information gain | $0.722 - 0.400 = 0.322$ | $0.722 - 0.453 = 0.269$ | **A** |
+| Gini Index | 0.200 | 0.178 | **B** |
+
+Entropy picks A and Gini picks B. Entropy is harsher on a group with a few odd ones out: it rates 8 +, 1 − at half of its maximum (0.503 of 1), while Gini rates it at about 40% (0.198 of 0.5). So the two measures can rank two close splits differently. The gaps are small, which is why it rarely matters in practice.
+
+## Seeing example 3
+<!-- bite: b3add649-b2f2-4e76-b562-cb011e9c22f2 -->
+
+Same data, two splits. The tick shows which measure prefers which split.
+
+![8 plus and 2 minus. Split A gives 6+0− and 2+2−: gain 0.322, Gini Index 0.200. Split B gives 8+1− and 0+1−: gain 0.269, Gini Index 0.178. Entropy picks A, Gini picks B.](../images/dt5-ex3-disagree.svg)
+
 ## Check your understanding
 <!-- bite: b070d3c2-c83a-46cc-afe4-21cebf03a72d -->
 
@@ -235,6 +310,24 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+4. <!-- q: exact id="b71e4c02" answer="0.344361" sigfigs="2" -->
+   A set has 4 + and 4 − (entropy 1). An attribute splits it three ways: 2 +, 0 −; 1 +, 3 − (entropy 0.811); and 1 +, 1 −. What is the information gain?
+
+   <details><summary>Answer</summary>
+
+   About 0.34. After the split: $\frac{2}{8} \times 0 + \frac{4}{8} \times 0.811 + \frac{2}{8} \times 1 = 0.406 + 0.25 = 0.656$. $IG = 1 - 0.656 = 0.344$.
+
+   </details>
+
+5. <!-- q: exact id="d28f6a93" answer="0.3125" accept="5/16" -->
+   The same split: 2 +, 0 −; 1 +, 3 −; and 1 +, 1 −, out of 8. What is its Gini Index (the weighted average)?
+
+   <details><summary>Answer</summary>
+
+   0.3125. The Gini values are 0, $1 - \frac{1 + 9}{16} = 0.375$ and 0.5. Weighted: $\frac{2}{8} \times 0 + \frac{4}{8} \times 0.375 + \frac{2}{8} \times 0.5 = 0.1875 + 0.125 = 0.3125$.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 661d52cb-1466-4365-a68a-ec27ab9e7a27 -->
 
@@ -245,4 +338,4 @@ Information gain and the Gini Index are two different ways of measuring the same
 ## About this lesson
 <!-- bite: 549fb2c9-1f94-4838-8341-d515b610292b -->
 
-**Level:** Intermediate. **Covers:** entropy, information gain and the Gini Index calculated on one dataset and compared. Part 5 of 6 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; only headings, links and the checks were added.
+**Level:** Intermediate. **Covers:** entropy, information gain and the Gini Index calculated on one dataset and compared, plus a three-way split and a case where the two measures disagree. Part 5 of 6 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. Their numbers are asserted by `scripts/diagrams/ml_more_examples_2.py`.

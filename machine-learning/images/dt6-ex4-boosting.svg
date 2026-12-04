@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 380" width="480" height="380" role="img">
+<title>Gradient boosting example 4: four houses priced 100, 120, 140, 160. Round 0 predicts the mean, 130, for all (squared error 2000). Round 1 adds half of a small tree fitted to the errors: 120, 120, 140, 140 (error 800). Round 2 adds half of another: 115, 115, 145, 145 (error 500)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="117.5" y1="20.0" x2="117.5" y2="240.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="117.5" y="256.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="212.5" y1="20.0" x2="212.5" y2="240.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="212.5" y="256.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="307.5" y1="20.0" x2="307.5" y2="240.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="307.5" y="256.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="402.5" y1="20.0" x2="402.5" y2="240.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="402.5" y="256.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="70.0" y1="212.5" x2="450.0" y2="212.5" stroke="#eef2f6" stroke-width="1"/>
+<text x="62.0" y="216.5" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="70.0" y1="157.5" x2="450.0" y2="157.5" stroke="#eef2f6" stroke-width="1"/>
+<text x="62.0" y="161.5" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">120</text>
+<line x1="70.0" y1="102.5" x2="450.0" y2="102.5" stroke="#eef2f6" stroke-width="1"/>
+<text x="62.0" y="106.5" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">140</text>
+<line x1="70.0" y1="47.5" x2="450.0" y2="47.5" stroke="#eef2f6" stroke-width="1"/>
+<text x="62.0" y="51.5" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">160</text>
+<line x1="70.0" y1="240.0" x2="450.0" y2="240.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="240.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="260.0" y="274.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">house</text>
+<text x="32.0" y="130.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 32.0 130.0)">price (thousands)</text>
+<circle cx="117.5" cy="212.5" r="6" fill="#1f2933" stroke="none"/>
+<text x="117.5" y="200.5" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">100</text>
+<circle cx="212.5" cy="157.5" r="6" fill="#1f2933" stroke="none"/>
+<text x="212.5" y="145.5" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">120</text>
+<circle cx="307.5" cy="102.5" r="6" fill="#1f2933" stroke="none"/>
+<text x="307.5" y="90.5" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">140</text>
+<circle cx="402.5" cy="47.5" r="6" fill="#1f2933" stroke="none"/>
+<text x="402.5" y="35.5" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">160</text>
+<path d="M 89.0 130.0 L 146.0 130.0" stroke="#6b7280" stroke-width="2.4" fill="none" stroke-dasharray="2 3"/>
+<path d="M 184.0 130.0 L 241.0 130.0" stroke="#6b7280" stroke-width="2.4" fill="none" stroke-dasharray="2 3"/>
+<path d="M 279.0 130.0 L 336.0 130.0" stroke="#6b7280" stroke-width="2.4" fill="none" stroke-dasharray="2 3"/>
+<path d="M 374.0 130.0 L 431.0 130.0" stroke="#6b7280" stroke-width="2.4" fill="none" stroke-dasharray="2 3"/>
+<path d="M 89.0 157.5 L 146.0 157.5" stroke="#f59e0b" stroke-width="2.4" fill="none" stroke-dasharray="6 4"/>
+<path d="M 184.0 157.5 L 241.0 157.5" stroke="#f59e0b" stroke-width="2.4" fill="none" stroke-dasharray="6 4"/>
+<path d="M 279.0 102.5 L 336.0 102.5" stroke="#f59e0b" stroke-width="2.4" fill="none" stroke-dasharray="6 4"/>
+<path d="M 374.0 102.5 L 431.0 102.5" stroke="#f59e0b" stroke-width="2.4" fill="none" stroke-dasharray="6 4"/>
+<path d="M 89.0 171.2 L 146.0 171.2" stroke="#059669" stroke-width="2.4" fill="none"/>
+<path d="M 184.0 171.2 L 241.0 171.2" stroke="#059669" stroke-width="2.4" fill="none"/>
+<path d="M 279.0 88.8 L 336.0 88.8" stroke="#059669" stroke-width="2.4" fill="none"/>
+<path d="M 374.0 88.8 L 431.0 88.8" stroke="#059669" stroke-width="2.4" fill="none"/>
+<text x="75.0" y="300.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">round 0: 130 everywhere, error 2000</text>
+<text x="75.0" y="318.0" font-size="11" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">round 1: 120, 120, 140, 140, error 800</text>
+<text x="75.0" y="336.0" font-size="11" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">round 2: 115, 115, 145, 145, error 500</text>
+<text x="240.0" y="370.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Each round fits a small tree to what is still wrong, and adds half of it (learning rate 0.5).</text>
+</svg>
