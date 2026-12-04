@@ -15,7 +15,7 @@ After this lesson you will be able to:
 
 1. name and describe the four phases of the pattern-recognition process;
 2. describe statistical, structural and neural-network models, with the advantages and disadvantages of each;
-3. classify a new example by hand with a minimum-distance (nearest-mean) classifier;
+3. classify a new example by hand with a minimum-distance (nearest-mean) classifier, with two or three classes, and find its boundary;
 4. choose a kind of model for a described problem.
 
 ## What this lesson covers
@@ -64,7 +64,7 @@ Your notes describe statistical models as based on mathematics and probability, 
 
 That second disadvantage is the whole subject of lesson 23. Hold on to it.
 
-## A worked statistical model: nearest mean
+## Worked example 1: a nearest-mean model
 <!-- bite: c879791a-f219-4476-b84f-cc5928962857 -->
 
 The simplest statistical-style classifier is the **minimum-distance classifier**, also called the **nearest-mean classifier**. It's in the parametric list of your course's classifier tree. Training it means finding the average (mean) feature values of each class. Classifying means assigning a new example to the class whose mean is closest.
@@ -95,6 +95,42 @@ Here are the mangoes, the two means and the new mango on one plot.
 ![A scatter plot of mangoes by sweetness (across) and firmness (up): ripe mangoes at (8, 3), (9, 2) and (7, 4) with mean (8, 3); unripe at (3, 8), (2, 9) and (4, 7) with mean (3, 8); the new mango at (6, 5) is 2.83 from the ripe mean and 4.24 from the unripe mean, so it is classed ripe.](../images/pr-mango-nearest-mean.svg)
 
 Compare it with [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|KNN]], which keeps every training point. The nearest-mean classifier throws the points away after training and keeps only one mean per class. That's very fast and very small, but it assumes each class is one round blob around its mean. Lesson 23 shows what happens when that's false.
+
+## Worked example 2: three classes
+<!-- bite: 0aad5a4e-eaba-4ad1-90ac-0f921b271718 -->
+
+Add a third class, overripe mangoes: (9, 1), (10, 1), (8, 1). Their mean is $\left(\frac{27}{3}, \frac{3}{3}\right) = (9, 1)$. Nothing else changes: one more mean to compare against.
+
+A new mango scores (9, 2). Squared distances:
+
+- to ripe (8, 3): $1 + 1 = 2$
+- to overripe (9, 1): $0 + 1 = 1$
+- to unripe (3, 8): $36 + 36 = 72$
+
+The nearest is **overripe**. With two classes it would have been called ripe, so adding a class can change an answer.
+
+## Seeing example 2
+<!-- bite: 07dd8901-280f-4e86-abf7-3b810294d483 -->
+
+Three means, three dashed lines from the new mango. The shortest goes to overripe.
+
+![Three classes of mango by sweetness and firmness, with means ripe (8, 3), unripe (3, 8) and overripe (9, 1). The new mango (9, 2) has squared distance 2 to ripe, 72 to unripe and 1 to overripe, so it is classed overripe.](../images/pr2-ex2-three-classes.svg)
+
+## Worked example 3: the boundary between two means
+<!-- bite: 725bedf9-ab0d-4bff-b734-7235a01f5717 -->
+
+Back to two classes, ripe (8, 3) and unripe (3, 8). Where does the answer switch?
+
+A mango at (5, 5) is $3^2 + 2^2 = 13$ from the ripe mean and $2^2 + 3^2 = 13$ from the unripe mean. It's a tie, so it sits exactly on the boundary. Every point that is equally far from the two means lies on the line halfway between them, at right angles to the line joining them. Here that line is **firmness = sweetness**.
+
+So the whole classifier becomes one rule: sweeter than firm means ripe, firmer than sweet means unripe. The mango (6, 5) is sweeter than firm: 8 from ripe against 18 from unripe, so **ripe**, as the rule says.
+
+## Seeing example 3
+<!-- bite: 57e28f2d-b064-41c2-b60c-54c255de2736 -->
+
+The red line is the boundary. Everything below it is closer to the ripe mean.
+
+![The ripe mean (8, 3) and unripe mean (3, 8) with the boundary line firmness = sweetness between them. The mango (5, 5) is on the line, 13 from each; the mango (6, 5) is below it, 8 from ripe against 18 from unripe.](../images/pr2-ex3-boundary.svg)
 
 ## Model 2: structural models
 <!-- bite: cde3edd5-7c3e-464e-b3d1-b455e7088870 -->
@@ -236,6 +272,45 @@ Try each one before you open the answer.
 
    </details>
 
+## Check your understanding: worked problems
+<!-- bite: c3908b6e-b471-40c7-a31f-4f1655236cb2 -->
+
+Work each one out on paper first, then answer.
+
+1. <!-- q: gap id="b3e7d521" answers="4;6" -->
+   Fill in the gaps. A class has the training examples (2, 6), (4, 8) and (6, 4). Its mean is (___, ___).
+
+   <details><summary>Answer</summary>
+
+   (4, 6). $\frac{2 + 4 + 6}{3} = 4$ and $\frac{6 + 8 + 4}{3} = 6$.
+
+   </details>
+
+2. <!-- q: mcq id="4e90a6c3" -->
+   A nearest-mean classifier has class means A = (2, 2) and B = (7, 5). Which class does it give the new example (5, 4)?
+
+   - [ ] A
+   - [x] B
+
+   <details><summary>Answer</summary>
+
+   B. Squared distances: $9 + 4 = 13$ to A and $4 + 1 = 5$ to B.
+
+   </details>
+
+3. <!-- q: mcq id="c61f2d08" -->
+   Class means are A = (2, 6) and B = (6, 2). Where does the example (4, 4) go?
+
+   - [ ] A
+   - [ ] B
+   - [x] It's a tie: it lies on the boundary
+
+   <details><summary>Answer</summary>
+
+   A tie. It is $4 + 4 = 8$ from each mean, so it sits exactly on the boundary, the line halfway between the means.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 2d951557-d137-4239-83bc-8cf48db3ba8a -->
 
@@ -254,6 +329,6 @@ Next, [[machine-learning/06-classical-ml/23-parametric-and-non-parametric-classi
 ## About this lesson
 <!-- bite: 0c64c2ae-baa6-4919-beac-ba6ff191fdd7 -->
 
-**Level:** introductory. Lesson 22 of the classical ML section, part 2 of 2 on pattern recognition. It covers the four phases, statistical, structural and neural models, and a worked nearest-mean classifier.
+**Level:** introductory. Lesson 22 of the classical ML section, part 2 of 2 on pattern recognition. It covers the four phases, statistical, structural and neural models, and a worked nearest-mean classifier (two classes, three classes, and the boundary between two means). The extra examples' numbers are asserted by `scripts/diagrams/ml_more_examples_4.py`.
 
 **Source:** University of Lagos SSG 518 class notes, *Pattern Recognition* (07/02/26: phases, and the three models with their advantages and disadvantages). The notes' list of neural-network disadvantages is cut off on the page, so the two given are the standard ones and labelled as such. The mango example is computed and asserted by `scripts/diagrams/ml_pattern_recognition.py`.

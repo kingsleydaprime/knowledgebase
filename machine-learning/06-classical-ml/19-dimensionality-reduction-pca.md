@@ -9,13 +9,14 @@ PCA shrinks data with many columns down to a few that keep most of the informati
 ## Before you start
 <!-- bite: 23900c06-725c-49c8-a2e9-5885e053ddf0 -->
 
-You should know what features are ([[machine-learning/01-foundations-of-ml/04-types-of-learning-1|What ML Is]]). The maths behind PCA uses [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|linear algebra]], but you can use it without that.
+You should know what features are ([[machine-learning/01-foundations-of-ml/04-types-of-learning-1|What ML Is]]). The maths behind PCA uses [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|linear algebra]], but you can use it without that. For the worked examples you need variance ([[machine-learning/04-probability-and-statistics/02-expectation-and-variance|Expectation and Variance]]) and what an eigenvalue is ([[mathematics/04-linear-algebra/06-eigenvalues/01-eigenvalues-and-eigenvectors|Eigenvalues and Eigenvectors]]): a direction $v$ that a matrix $A$ only stretches, $Av = \lambda v$, and $\lambda$ is how much.
 
 After this lesson you will be able to:
 
 - say what PCA does and three reasons to reduce dimensions;
 - run PCA in scikit-learn;
-- explain what is lost when you use principal components.
+- explain what is lost when you use principal components;
+- work PCA by hand on a small dataset: centre it, find the covariance, read off the components and their share of the variance, project the points, and choose how many components to keep.
 
 ## What PCA is
 <!-- bite: edcfe4cc-5033-4ab1-b98b-701f23df48a0 -->
@@ -40,6 +41,104 @@ X_reduced = PCA(n_components=2).fit_transform(X)   # e.g. 100 features → 2, fo
 The first principal component points along the direction the cloud is most spread out. The second is at right angles and carries much less. Keep only PC 1 and you have squeezed two features into one, keeping most of the variation.
 
 ![A cloud of points stretched along a diagonal, with PC 1 pointing along the long direction and a short PC 2 at right angles.](../images/pca-directions.svg)
+
+## PCA by hand, in four steps
+<!-- bite: 8c725f74-189e-41e7-91bb-eae207a77bd6 -->
+
+On a small dataset PCA is four steps, each one a short calculation:
+
+1. **Centre** the data: subtract each feature's mean, so the cloud sits on (0, 0).
+2. **Covariance matrix:** the variances of the features on the diagonal, and their **covariance** off it. Covariance is like variance for two features at once: the average of $(x - \bar{x})(y - \bar{y})$. Positive means they rise together. We divide by $n - 1$, as scikit-learn does; dividing by $n$ changes every number by the same factor, so the directions and percentages stay the same.
+3. **Eigenvectors and eigenvalues** of that matrix. The eigenvectors are the principal components. Each eigenvalue is the variance along its component.
+4. **Project:** each point's new feature is its dot product with the unit-length first component.
+
+Next: the four steps on one small dataset.
+
+## Worked example 1: centre and covariance
+<!-- bite: 6ce19114-8c10-4a33-8cfd-064c221350b8 -->
+
+Four points: (1, 2), (2, 1), (3, 4), (4, 3). Both features have mean 2.5, so the centred points are (−1.5, −0.5), (−0.5, −1.5), (0.5, 1.5) and (1.5, 0.5).
+
+$$
+\text{var}(x) = \frac{1.5^2 + 0.5^2 + 0.5^2 + 1.5^2}{3} = \frac{5}{3} \qquad \text{var}(y) = \frac{5}{3} \text{ (the same numbers)}
+$$
+
+$$
+\text{cov}(x, y) = \frac{(-1.5)(-0.5) + (-0.5)(-1.5) + (0.5)(1.5) + (1.5)(0.5)}{3} = \frac{0.75 \times 4}{3} = 1
+$$
+
+So the covariance matrix is $C = \begin{pmatrix} 5/3 & 1 \\ 1 & 5/3 \end{pmatrix}$.
+
+## Seeing PCA example 1
+<!-- bite: 04f522a7-c8a6-4a09-b7ce-5d754123bef7 -->
+
+The centred points around (0, 0), and the three numbers that summarise their spread.
+
+![Four points centred on (0, 0): (−1.5, −0.5), (−0.5, −1.5), (0.5, 1.5) and (1.5, 0.5). Their variances are 5/3 each and their covariance is 1, giving the covariance matrix with 5/3 on the diagonal and 1 off it.](../images/pca-ex1-centre.svg)
+
+## Worked example 2: the components and their share
+<!-- bite: fd3f25d1-8be3-4418-8f47-8029463947f3 -->
+
+For a matrix of the form $\begin{pmatrix} a & b \\ b & a \end{pmatrix}$, check the direction (1, 1):
+
+$$
+\begin{pmatrix} a & b \\ b & a \end{pmatrix} \begin{pmatrix} 1 \\ 1 \end{pmatrix} = \begin{pmatrix} a + b \\ a + b \end{pmatrix} = (a + b) \begin{pmatrix} 1 \\ 1 \end{pmatrix}
+$$
+
+So (1, 1) is an eigenvector with eigenvalue $a + b$. The same check shows (1, −1) has eigenvalue $a - b$. Here $a = \frac{5}{3}$ and $b = 1$:
+
+- **PC 1**, direction (1, 1): $\lambda_1 = \frac{5}{3} + 1 = \frac{8}{3}$.
+- **PC 2**, direction (1, −1): $\lambda_2 = \frac{5}{3} - 1 = \frac{2}{3}$.
+
+The total variance is $\frac{5}{3} + \frac{5}{3} = \frac{10}{3}$, and so is $\frac{8}{3} + \frac{2}{3}$. PC 1's share is $\frac{8/3}{10/3} = 0.8$. **80% of the spread lies along one direction.**
+
+## Seeing PCA example 2
+<!-- bite: 2c1524c0-7be2-4f96-b816-7e480a5de597 -->
+
+Each bar is a component's share of the total variance.
+
+![Two bars: PC 1, direction (1, 1), eigenvalue 8/3, 80% of the variance; PC 2, direction (1, −1), eigenvalue 2/3, 20%.](../images/pca-ex2-eigen.svg)
+
+## Worked example 3: projecting onto PC 1
+<!-- bite: 8bd0bd4e-a33e-4279-b07c-a3c000b36e08 -->
+
+To project, use the unit-length direction $u = \frac{(1, 1)}{\sqrt{2}}$. Each centred point's score is its dot product with $u$:
+
+$$
+(0.5, 1.5) \cdot \tfrac{(1, 1)}{\sqrt{2}} = \frac{0.5 + 1.5}{\sqrt{2}} = \frac{2}{\sqrt{2}} \approx 1.414
+$$
+
+The four points give −1.414, −1.414, 1.414 and 1.414. Two features have become one. Check: the variance of these four scores is $\frac{4 \times 2}{3} = \frac{8}{3}$, exactly $\lambda_1$, as it should be.
+
+The two points that share a score differ only along PC 2, which we dropped. That is the 20% we chose to lose.
+
+## Seeing PCA example 3
+<!-- bite: 0890ccc2-bba1-480c-973b-32ac9790df9d -->
+
+Each point drops straight onto the PC 1 line. Its position along the line is its score.
+
+![The centred points projected onto the PC 1 line through (0, 0) at 45 degrees. The scores are −1.414, −1.414, 1.414 and 1.414.](../images/pca-ex3-project.svg)
+
+## Worked example 4: how many components to keep
+<!-- bite: aeef4e4b-53e5-41bc-9bf9-9298f0678544 -->
+
+A dataset with four features has eigenvalues 4.2, 2.1, 0.5 and 0.2, so the total variance is 7. Keep adding components until the running share passes your target, say 95%:
+
+| Components kept | Variance kept | Share |
+|---|---|---|
+| 1 | 4.2 | $\frac{4.2}{7} = 60\%$ |
+| 2 | 4.2 + 2.1 = 6.3 | 90% |
+| 3 | 6.3 + 0.5 = 6.8 | 97.1% |
+| 4 | 7 | 100% |
+
+Two components fall short of 95%, and three pass it, so keep **3**. In scikit-learn, `PCA(n_components=0.95)` does this choice for you.
+
+## Seeing PCA example 4
+<!-- bite: 21c20c8a-3c4a-4a7b-a0ac-93d9db80cdeb -->
+
+The bars are the running share. The first bar above the dashed 95% line is the answer.
+
+![Cumulative share of variance kept: 60% with 1 component, 90% with 2, 97.1% with 3 and 100% with 4. The 95% target is first passed at 3 components.](../images/pca-ex4-how-many.svg)
 
 ## Why reduce dimensions
 <!-- bite: 0f227db0-f2f0-4d3f-89a5-dc32fa5eb780 -->
@@ -119,6 +218,56 @@ Try each one before you open the answer.
 
    </details>
 
+## Check your understanding: worked problems
+<!-- bite: 685c7ca8-d258-4524-8451-24559c0b0806 -->
+
+Work each one out on paper first, then answer.
+
+1. <!-- q: exact id="c7a59e12" answer="4" -->
+   Two centred points are (−1, −2) and (1, 2). Dividing by $n - 1$, what is their covariance?
+
+   <details><summary>Answer</summary>
+
+   4. $\frac{(-1)(-2) + (1)(2)}{2 - 1} = \frac{2 + 2}{1} = 4$.
+
+   </details>
+
+2. <!-- q: gap id="19e4b0f6" answers="4;2" -->
+   Fill in the gaps. The covariance matrix $\begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}$ has eigenvalue ___ along (1, 1) and eigenvalue ___ along (1, −1).
+
+   <details><summary>Answer</summary>
+
+   4, then 2. For $\begin{pmatrix} a & b \\ b & a \end{pmatrix}$ they are $a + b = 4$ and $a - b = 2$.
+
+   </details>
+
+3. <!-- q: exact id="d0e6f381" answer="0.666667" accept="2/3" sigfigs="2" -->
+   A covariance matrix has eigenvalues 4 and 2. What share of the variance does PC 1 keep?
+
+   <details><summary>Answer</summary>
+
+   About 0.67. $\frac{4}{4 + 2} = \frac{2}{3}$.
+
+   </details>
+
+4. <!-- q: exact id="8a4c27e9" answer="2.82843" sigfigs="3" -->
+   PC 1 points along (1, 1). What is the PC 1 score of the centred point (2, 2)?
+
+   <details><summary>Answer</summary>
+
+   About 2.83. Use the unit direction $\frac{(1, 1)}{\sqrt{2}}$: $\frac{2 + 2}{\sqrt{2}} = \frac{4}{\sqrt{2}} = 2\sqrt{2} \approx 2.83$.
+
+   </details>
+
+5. <!-- q: exact id="5f2b91d8" answer="2" accept="two" -->
+   A dataset's eigenvalues are 5, 3, 1 and 1. What is the smallest number of components that keeps at least 80% of the variance?
+
+   <details><summary>Answer</summary>
+
+   2. The total is 10. One component keeps 50%, two keep $\frac{5 + 3}{10} = 80\%$.
+
+   </details>
+
 ## Before moving on
 <!-- bite: e85c6b8b-c8c0-4e4e-9118-bf7bed311eab -->
 
@@ -129,4 +278,4 @@ PCA projects the data onto the few directions where it varies most. It helps plo
 ## About this lesson
 <!-- bite: 846aba36-cbdc-4c20-ac00-5d9db8a8f6ae -->
 
-**Level:** Intermediate. **Covers:** PCA and where unsupervised methods fit in a pipeline. This part was not in the SSG 535 notes; it comes from the roadmap.sh machine-learning roadmap.
+**Level:** Intermediate. **Covers:** PCA, worked by hand on a small dataset (centring and covariance, the components and their share, projecting, choosing how many to keep), and where unsupervised methods fit in a pipeline. The worked examples' numbers are asserted by `scripts/diagrams/ml_more_examples_4.py`. This part was not in the SSG 535 notes; it comes from the roadmap.sh machine-learning roadmap.

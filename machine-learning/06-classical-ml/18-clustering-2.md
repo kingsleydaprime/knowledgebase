@@ -13,8 +13,8 @@ Read [[machine-learning/06-classical-ml/17-clustering-1|Clustering 1]] first.
 
 After this lesson you will be able to:
 
-- choose k with the elbow method;
-- calculate the silhouette value of a point and read the silhouette score;
+- choose k with the elbow method, working out WCSS by hand;
+- calculate the silhouette value of a point, from given distances or from raw points, and read the silhouette score;
 - name other ways to check that clusters are real and useful.
 
 ## What we need to check
@@ -50,6 +50,30 @@ This plot comes from running K-Means on 90 points that form three groups. WCSS f
 
 ![Elbow plot of WCSS against k from 1 to 8: a steep fall from about 1300 at k = 1 to about 100 at k = 3, then an almost flat line; the elbow at k = 3 is marked.](../images/elbow-plot.svg)
 
+## Worked example: WCSS by hand
+<!-- bite: d75e7c8d-d90b-44fe-b405-9fcd1d2ddc14 -->
+
+Six values: 1, 2, 3, 10, 11, 12. Work out WCSS for k = 1, 2 and 3.
+
+**k = 1.** One cluster, centre $\frac{39}{6} = 6.5$. Squared gaps: $5.5^2, 4.5^2, 3.5^2, 3.5^2, 4.5^2, 5.5^2$:
+
+$$
+30.25 + 20.25 + 12.25 + 12.25 + 20.25 + 30.25 = 125.5
+$$
+
+**k = 2.** Clusters {1, 2, 3} (centre 2) and {10, 11, 12} (centre 11). Each gives $1 + 0 + 1 = 2$, so WCSS $= 4$.
+
+**k = 3.** The best you can do is split one group, say {10, 11} and {12}: $2 + 0.5 + 0 = 2.5$.
+
+From 125.5 to 4 is a huge drop. From 4 to 2.5 is tiny. So the elbow is at **k = 2**, and the data really is two groups.
+
+## Seeing the WCSS example
+<!-- bite: f6ad1baa-42a9-4718-aea1-4f419b247f9a -->
+
+The line falls off a cliff from k = 1 to k = 2, then flattens.
+
+![WCSS against k for the values 1, 2, 3, 10, 11, 12: 125.5 at k = 1, 4 at k = 2 and 2.5 at k = 3. The elbow at k = 2 is marked.](../images/km2-ex3-wcss.svg)
+
 ## The silhouette score (checking quality)
 <!-- bite: 56863b34-2fc6-4ff4-99df-8904cb279118 -->
 
@@ -84,6 +108,27 @@ from sklearn.metrics import silhouette_score
 km = KMeans(n_clusters=3, n_init=10, random_state=0).fit(X)
 print(silhouette_score(X, km.labels_))
 ```
+
+## Silhouette from raw points
+<!-- bite: 0f76e52e-fb55-4268-84fd-35d92441a38f -->
+
+The examples above were given a(i) and b(i). Usually you work them out yourself. Take the clusters {1, 2, 3} and {10, 11, 12}, and the point 3.
+
+- **a(3):** the average distance to the *other* points of its own cluster: $\frac{|3 - 1| + |3 - 2|}{2} = \frac{2 + 1}{2} = 1.5$.
+- **b(3):** the average distance to the points of the nearest other cluster: $\frac{7 + 8 + 9}{3} = 8$.
+
+$$
+s(3) = \frac{8 - 1.5}{\max(1.5,\ 8)} = \frac{6.5}{8} = 0.8125
+$$
+
+Do the same for every point: 1 gives 0.85, 2 gives 0.889 and 3 gives 0.8125, and the other cluster mirrors them. The average is about 0.850, so this is a very clean clustering.
+
+## Seeing the silhouette example
+<!-- bite: e6d05f03-70df-42f2-9560-e82d623be5ef -->
+
+Orange lines are the distances inside 3's own cluster. Blue lines are the distances to the other cluster.
+
+![The values 1, 2, 3, 10, 11, 12 on a number line. From the point 3, the distances to its own cluster are 2 and 1, averaging 1.5; to the other cluster they are 7, 8 and 9, averaging 8. So s(3) = (8 − 1.5) / 8 = 0.8125.](../images/km2-ex4-silhouette.svg)
 
 ## Other checks
 <!-- bite: 66bfd80e-2027-41d4-bd41-23beeda910f8 -->
@@ -195,6 +240,24 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+5. <!-- q: exact id="96e2c0d4" answer="26" -->
+   A cluster holds the values 2, 4 and 9. What is its WCSS?
+
+   <details><summary>Answer</summary>
+
+   26. The centre is $\frac{15}{3} = 5$. Squared gaps: $9 + 1 + 16 = 26$.
+
+   </details>
+
+6. <!-- q: exact id="1b8f5e7a" answer="0.666667" accept="2/3" sigfigs="2" -->
+   Two clusters on a number line: {2, 4} and {9, 11}. What is the silhouette value of the point 4?
+
+   <details><summary>Answer</summary>
+
+   About 0.67. a(4) = distance to 2 = 2. b(4) = average distance to 9 and 11 = $\frac{5 + 7}{2} = 6$. $s = \frac{6 - 2}{6} \approx 0.667$.
+
+   </details>
+
 ## Practice — independent task
 <!-- bite: 065252b7-261a-4cc6-845c-d84067a2bc75 -->
 
@@ -210,4 +273,4 @@ Choose k by plotting WCSS against k and finding the elbow. Check quality with th
 ## About this lesson
 <!-- bite: 414864d0-71fa-4076-a566-bddec1acfb6e -->
 
-**Level:** Intermediate. **Covers:** the elbow method, WCSS, the silhouette score and other cluster checks. Part 2 of 2 on clustering. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; only headings, links and the checks were added.
+**Level:** Intermediate. **Covers:** the elbow method, WCSS worked by hand, the silhouette score (from given distances and from raw points) and other cluster checks. Part 2 of 2 on clustering. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. The new examples' numbers are asserted by `scripts/diagrams/ml_more_examples_4.py`.

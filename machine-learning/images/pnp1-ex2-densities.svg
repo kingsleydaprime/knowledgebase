@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 230" width="500" height="230" role="img">
+<title>Gaussian example 2, the densities step by step at x = 7.5. Class A: squared gap 7.29, divided by 2 × 14.96 is 0.2436, e to the minus that is 0.784, times 0.1031 gives 0.0808. Class B: squared gap 2.89, divided by 2 × 0.56 is 2.580, e to the minus that is 0.0758, times 0.533 gives 0.0404</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="120.0" y="30.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif"></text>
+<text x="210.0" y="30.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">(x − μ)²</text>
+<text x="290.0" y="30.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">÷ 2σ²</text>
+<text x="370.0" y="30.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">e^(−…)</text>
+<text x="450.0" y="30.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">× 1/√(2πσ²)</text>
+<text x="120.0" y="70.0" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A: μ 4.8, σ² 14.96</text>
+<text x="210.0" y="70.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">7.29</text>
+<text x="290.0" y="70.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.2436</text>
+<text x="370.0" y="70.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.784</text>
+<text x="450.0" y="70.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.0808</text>
+<text x="120.0" y="120.0" font-size="11" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B: μ 5.8, σ² 0.56</text>
+<text x="210.0" y="120.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2.89</text>
+<text x="290.0" y="120.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2.580</text>
+<text x="370.0" y="120.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.0758</text>
+<text x="450.0" y="120.0" font-size="12" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.0404</text>
+<text x="250.0" y="180.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">A’s wide bell is still fairly high at 7.5; B’s narrow bell has fallen away.</text>
+<text x="250.0" y="206.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Density A 0.0808 &gt; density B 0.0404, so the Gaussian says A.</text>
+</svg>

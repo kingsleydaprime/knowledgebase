@@ -15,7 +15,7 @@ After this lesson you will be able to:
 
 1. draw the course's tree of classifiers and place parametric and non-parametric classifiers on it;
 2. define parametric and non-parametric classifiers, in the course's words and the standard statistical way;
-3. fit a Gaussian to a class (mean and variance) and estimate a density with a Parzen window, by hand;
+3. fit a Gaussian to a class (mean and variance), work its density out step by step, and estimate a density with a Parzen window of any width, by hand;
 4. show with an example how a wrong shape assumption makes a parametric classifier fail.
 
 ## What parametric and non-parametric mean
@@ -132,6 +132,70 @@ Class A isn't one bell. It's two clumps, one at 1–2 and one at 9–10, with *n
 
 The Parzen window and KNN look only at the points actually near 7.5, so they get it right.
 
+## Worked example 2: the densities, step by step
+<!-- bite: 6118d055-8f31-4957-9f62-1d7dfc012831 -->
+
+The verdict gave $p \approx 0.081$ for A and $p \approx 0.040$ for B. Here is where they come from, one step at a time, at $x = 7.5$:
+
+| Step | Class A ($\mu = 4.8$, $\sigma^2 = 14.96$) | Class B ($\mu = 5.8$, $\sigma^2 = 0.56$) |
+|---|---|---|
+| $(x - \mu)^2$ | $2.7^2 = 7.29$ | $1.7^2 = 2.89$ |
+| divide by $2\sigma^2$ | $\frac{7.29}{29.92} = 0.2436$ | $\frac{2.89}{1.12} = 2.580$ |
+| $e^{-\text{that}}$ | $e^{-0.2436} = 0.784$ | $e^{-2.580} = 0.0758$ |
+| $\frac{1}{\sqrt{2\pi\sigma^2}}$ | $\frac{1}{\sqrt{94.0}} = 0.1031$ | $\frac{1}{\sqrt{3.519}} = 0.533$ |
+| multiply | $0.1031 \times 0.784 = 0.0808$ | $0.533 \times 0.0758 = 0.0404$ |
+
+B's front factor is bigger (its bell is narrow, so it is tall), but 7.5 is $\frac{1.7}{\sqrt{0.56}} \approx 2.3$ standard deviations from B's mean, so the exponential crushes it. A's bell is wide, so 7.5 is still close to its middle.
+
+## Seeing example 2
+<!-- bite: be940321-eb77-4edc-9860-76d27dde9727 -->
+
+Each column is one step of the formula. The last column is the density.
+
+![The Gaussian density at x = 7.5, step by step. Class A: squared gap 7.29, divided by 29.92 is 0.2436, e to the minus that is 0.784, times 0.1031 gives 0.0808. Class B: squared gap 2.89, divided by 1.12 is 2.580, e to the minus that is 0.0758, times 0.533 gives 0.0404.](../images/pnp1-ex2-densities.svg)
+
+## Worked example 3: when the bell does fit
+<!-- bite: 8986ff1c-3add-4063-9675-47a25f594312 -->
+
+The Gaussian failed because class A was two clumps. Here each class really is one clump. Class C: 3, 4, 4, 5. Class D: 8, 9, 9, 10. A new value is $x = 6$.
+
+**Fit.** C has mean 4 and variance $\frac{1 + 0 + 0 + 1}{4} = 0.5$. D has mean 9 and variance 0.5 too.
+
+**Densities.** With $\sigma^2 = 0.5$, the front factor is $\frac{1}{\sqrt{2\pi \times 0.5}} = \frac{1}{\sqrt{\pi}} \approx 0.5642$ for both, and $2\sigma^2 = 1$:
+
+$$
+p_C(6) = 0.5642 \times e^{-(6 - 4)^2} = 0.5642 \times e^{-4} \approx 0.0103 \qquad p_D(6) = 0.5642 \times e^{-9} \approx 0.00007
+$$
+
+The Gaussian says **C**, and so does the data: the nearest point to 6 is 5, a C. When the shape assumption is right, the parametric model is right too, and it only had to store four numbers.
+
+## Seeing example 3
+<!-- bite: a0dcbfd5-7856-4fc7-8563-76c4b38d7796 -->
+
+Two narrow bells, one per class, and the new value between them.
+
+![Two Gaussians: class C at 3, 4, 4, 5 with mean 4, class D at 8, 9, 9, 10 with mean 9, both with variance 0.5. At x = 6 the C curve is about 0.0103 high and the D curve about 0.00007, so C.](../images/pnp1-ex3-bell-fits.svg)
+
+## Worked example 4: the window width matters
+<!-- bite: dcbd3e27-728e-42f9-8b1a-f1bd8c360d6f -->
+
+Back to A = 1, 2, 2, 9, 10 and B = 5, 5, 6, 6, 7, at $x = 7.5$. A Parzen window has one setting, its width $h$, and it changes the answer.
+
+| Width | Window | A inside | B inside | A density | B density | Verdict |
+|---|---|---|---|---|---|---|
+| 0.5 | 7.25 to 7.75 | 0 | 0 | 0 | 0 | no answer |
+| 2 | 6.5 to 8.5 | 0 | 1 (the 7) | 0 | $\frac{1}{5 \times 2} = 0.1$ | B |
+| 6 | 4.5 to 10.5 | 2 (9, 10) | 5 | $\frac{2}{5 \times 6} \approx 0.0667$ | $\frac{5}{5 \times 6} \approx 0.1667$ | B |
+
+Too narrow, and the window is empty: no verdict at all. Wider, and more points count, so the estimate gets smoother. Make it wide enough and it blurs every clump together, which is the same mistake the single Gaussian made. The width is a hyperparameter you tune.
+
+## Seeing example 4
+<!-- bite: a86eec0a-f129-43b2-9389-c0451fc5c0fd -->
+
+Three windows of different widths, all centred on 7.5.
+
+![The points of A at 1, 2, 2, 9, 10 and B at 5, 5, 6, 6, 7 on a number line, with three windows around 7.5: width 0.5 holds no points, no answer; width 2 holds one B, density 0.1 against 0; width 6 holds two A and five B, densities 0.0667 against 0.1667.](../images/pnp1-ex4-window-width.svg)
+
 ## Terms used in this lesson
 <!-- bite: 4dcd3c96-759e-4599-bdd5-ebf896ec58b0 -->
 
@@ -215,6 +279,38 @@ Try each one before you open the answer.
 
    </details>
 
+## Check your understanding: worked problems
+<!-- bite: 7a18a7c1-c9e8-43eb-bf54-c7e93e11bbc4 -->
+
+Work each one out on paper first, then type your answer.
+
+1. <!-- q: exact id="e5c3a719" answer="0.241971" sigfigs="3" -->
+   A class is fitted with a Gaussian of mean 2 and variance 1. What is its density at $x = 3$?
+
+   <details><summary>Answer</summary>
+
+   About 0.242. $\frac{1}{\sqrt{2\pi}} \times e^{-(3 - 2)^2 / 2} = 0.3989 \times e^{-0.5} = 0.3989 \times 0.6065 \approx 0.242$.
+
+   </details>
+
+2. <!-- q: exact id="0d8b6f24" answer="0.398942" sigfigs="3" -->
+   A class is fitted with a Gaussian of mean 2 and variance 1. What is its density at its own mean, $x = 2$?
+
+   <details><summary>Answer</summary>
+
+   About 0.399. At the mean the exponent is $e^0 = 1$, so the density is just the front factor $\frac{1}{\sqrt{2\pi}} \approx 0.399$, the top of the bell.
+
+   </details>
+
+3. <!-- q: exact id="7a1e9c50" answer="0.125" accept="1/8" -->
+   A class has the training values 1, 3, 4 and 8. Using a Parzen window from 2 to 6 (width 4), what is the density estimate at $x = 4$?
+
+   <details><summary>Answer</summary>
+
+   0.125. Two points, 3 and 4, fall inside. Density $= \frac{2}{4 \times 4} = \frac{2}{16} = 0.125$.
+
+   </details>
+
 ## Before moving on
 <!-- bite: f70cc489-0bba-4918-809e-7a8dd218cd21 -->
 
@@ -233,6 +329,6 @@ Next, [[machine-learning/06-classical-ml/24-parametric-and-non-parametric-classi
 ## About this lesson
 <!-- bite: 3f5ceb9f-e866-4d79-99a8-3e8bc3cafea6 -->
 
-**Level:** intermediate. Lesson 23 of the classical ML section, part 1 of 2 on parametric and non-parametric classifiers. It covers the course's classifier tree, both definitions, a Gaussian fit and a Parzen window by hand, and an example where they disagree.
+**Level:** intermediate. Lesson 23 of the classical ML section, part 1 of 2 on parametric and non-parametric classifiers. It covers the course's classifier tree, both definitions, a Gaussian fit and a Parzen window by hand, an example where they disagree, the densities worked step by step, a case where the Gaussian fits, and how the Parzen window width changes the answer. The extra examples' numbers are asserted by `scripts/diagrams/ml_more_examples_4.py`.
 
 **Source:** University of Lagos SSG 518 class notes (the classification tree, 07/02/26) and the course paper, Y. Kumar and G. Sahoo, *Analysis of Parametric & Non Parametric Classifiers for Classification Technique using WEKA*, International Journal of Information Technology and Computer Science, 2012 (figure 1 and section I). The standard definition and the notes on where the paper's lists differ from it are added. Every number is computed and asserted by `scripts/diagrams/ml_pattern_recognition.py`.

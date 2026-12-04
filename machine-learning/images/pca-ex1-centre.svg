@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 350" width="440" height="350" role="img">
+<title>PCA example 1, centring: four points (1, 2), (2, 1), (3, 4), (4, 3) have mean (2.5, 2.5). Subtracting it gives (−1.5, −0.5), (−0.5, −1.5), (0.5, 1.5), (1.5, 0.5), now centred on (0, 0). Their variances are 5/3 each and their covariance is 1</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="50.0" y1="20.0" x2="50.0" y2="280.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="50.0" y="296.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-2</text>
+<line x1="115.0" y1="20.0" x2="115.0" y2="280.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="115.0" y="296.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="180.0" y1="20.0" x2="180.0" y2="280.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="180.0" y="296.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="245.0" y1="20.0" x2="245.0" y2="280.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="245.0" y="296.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="310.0" y1="20.0" x2="310.0" y2="280.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="310.0" y="296.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="50.0" y1="280.0" x2="310.0" y2="280.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="284.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-2</text>
+<line x1="50.0" y1="215.0" x2="310.0" y2="215.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="219.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="50.0" y1="150.0" x2="310.0" y2="150.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="154.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="50.0" y1="85.0" x2="310.0" y2="85.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="89.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="50.0" y1="20.0" x2="310.0" y2="20.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="24.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="50.0" y1="280.0" x2="310.0" y2="280.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="50.0" y1="20.0" x2="50.0" y2="280.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="180.0" y="314.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x − 2.5</text>
+<text x="12.0" y="150.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 12.0 150.0)">y − 2.5</text>
+<circle cx="82.5" cy="182.5" r="6" fill="#3b82f6" stroke="none"/>
+<text x="90.5" y="176.5" font-size="10" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(-1.5, -0.5)</text>
+<circle cx="147.5" cy="247.5" r="6" fill="#3b82f6" stroke="none"/>
+<text x="155.5" y="241.5" font-size="10" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(-0.5, -1.5)</text>
+<circle cx="212.5" cy="52.5" r="6" fill="#3b82f6" stroke="none"/>
+<text x="220.5" y="46.5" font-size="10" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(0.5, 1.5)</text>
+<circle cx="277.5" cy="117.5" r="6" fill="#3b82f6" stroke="none"/>
+<text x="285.5" y="111.5" font-size="10" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(1.5, 0.5)</text>
+<circle cx="180.0" cy="150.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="330.0" y="60.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">var(x) = 5/3</text>
+<text x="330.0" y="84.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">var(y) = 5/3</text>
+<text x="330.0" y="108.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">cov(x, y) = 1</text>
+<text x="330.0" y="150.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">covariance</text>
+<text x="330.0" y="168.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">matrix:</text>
+<text x="330.0" y="194.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">[</text>
+<text x="355.0" y="194.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5/3</text>
+<text x="395.0" y="194.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="412.0" y="194.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">]</text>
+<text x="330.0" y="216.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">[</text>
+<text x="355.0" y="216.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="395.0" y="216.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5/3</text>
+<text x="412.0" y="216.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">]</text>
+<text x="220.0" y="342.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Positive covariance: when x is above its mean, y tends to be too.</text>
+</svg>

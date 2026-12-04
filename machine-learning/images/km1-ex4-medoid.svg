@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200" width="500" height="200" role="img">
+<title>K-means against K-medoid with an outlier: values 2, 3, 4, 5 and 40. The mean, 10.8, is dragged towards 40 where no point is; the medoid, the point with the smallest total distance to the others, is 4</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="30.0" y1="80.0" x2="470.0" y2="80.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="30.0" y1="76.0" x2="30.0" y2="84.0" stroke="#1f2933" stroke-width="1"/>
+<text x="30.0" y="100.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="134.8" y1="76.0" x2="134.8" y2="84.0" stroke="#1f2933" stroke-width="1"/>
+<text x="134.8" y="100.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="239.5" y1="76.0" x2="239.5" y2="84.0" stroke="#1f2933" stroke-width="1"/>
+<text x="239.5" y="100.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="344.3" y1="76.0" x2="344.3" y2="84.0" stroke="#1f2933" stroke-width="1"/>
+<text x="344.3" y="100.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="449.0" y1="76.0" x2="449.0" y2="84.0" stroke="#1f2933" stroke-width="1"/>
+<text x="449.0" y="100.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<circle cx="51.0" cy="80.0" r="6" fill="#3b82f6" stroke="none"/>
+<circle cx="61.4" cy="80.0" r="6" fill="#3b82f6" stroke="none"/>
+<circle cx="71.9" cy="80.0" r="6" fill="#3b82f6" stroke="none"/>
+<circle cx="82.4" cy="80.0" r="6" fill="#3b82f6" stroke="none"/>
+<circle cx="449.0" cy="80.0" r="6" fill="#3b82f6" stroke="none"/>
+<line x1="143.1" y1="40.0" x2="143.1" y2="80.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="143.1" y="34.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">mean 10.8</text>
+<line x1="71.9" y1="58.0" x2="71.9" y2="80.0" stroke="#059669" stroke-width="2"/>
+<text x="71.9" y="52.0" font-size="12" fill="#059669" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">medoid 4</text>
+<text x="250.0" y="130.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Total distance from each candidate: 2 → 44, 3 → 41, 4 → 40, 5 → 41, 40 → 146.</text>
+<text x="250.0" y="156.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">The medoid is a real point and ignores how far away 40 is; the mean is pulled 6.8 towards it.</text>
+<text x="250.0" y="182.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">One outlier moves a mean a lot and a medoid hardly at all.</text>
+</svg>

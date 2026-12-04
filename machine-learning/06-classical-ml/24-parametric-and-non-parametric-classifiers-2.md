@@ -89,6 +89,42 @@ A classifier is tested on 100 cases. Its confusion matrix: 40 true positives, 10
 
 The classifier is 70% accurate, but half of that could happen by luck, so its kappa is a merely moderate 0.40. That's why kappa is more honest than plain accuracy.
 
+## Kappa worked example 2: the lazy classifier
+<!-- bite: 167af852-5d16-4284-b0ab-733a2a294cbe -->
+
+100 cases, but only 10 are positive. A lazy classifier says "negative" every time: 0 true positives, 10 false negatives, 0 false positives, 90 true negatives.
+
+1. **Observed agreement:** $p_o = \frac{0 + 90}{100} = 0.90$. That is 90% accurate.
+2. **Chance agreement:** it said "positive" 0 times and "negative" 100 times. $p_e = \frac{10 \times 0 + 90 \times 100}{100^2} = \frac{9{,}000}{10{,}000} = 0.90$.
+3. **Kappa:** $\kappa = \frac{0.90 - 0.90}{1 - 0.90} = 0$.
+
+90% accurate, kappa 0. It never found a single positive, and kappa sees straight through the accuracy.
+
+## Seeing kappa example 2
+<!-- bite: 32dc0858-8e21-4c8c-af3f-ae5c4c88f64f -->
+
+The whole left column is empty: it never said "positive".
+
+![Confusion matrix of a classifier that always says negative: TP 0, FN 10, FP 0, TN 90. Observed agreement 0.9, chance agreement 0.9, kappa 0.](../images/pnp2-ex2-kappa-lazy.svg)
+
+## Kappa worked example 3: worse than chance
+<!-- bite: 05aeb7f2-24b2-4149-9dcd-e6723fbb2e15 -->
+
+100 cases, 50 positive. A badly broken classifier gets 10 true positives, 40 false negatives, 40 false positives and 10 true negatives.
+
+1. $p_o = \frac{10 + 10}{100} = 0.20$.
+2. 50 are positive and it said "positive" 50 times; the same for negative. $p_e = \frac{50 \times 50 + 50 \times 50}{100^2} = 0.50$.
+3. $\kappa = \frac{0.20 - 0.50}{1 - 0.50} = \frac{-0.30}{0.50} = -0.6$.
+
+The paper's scale starts at 0, but kappa can go below it. Negative means it does worse than guessing with the same totals: flip its answers and it would be good.
+
+## Seeing kappa example 3
+<!-- bite: 10c64f32-a52a-4669-b79e-c799fee2e2bf -->
+
+Most of the cases sit in the red, wrong cells.
+
+![Confusion matrix of a classifier that does worse than luck: TP 10, FN 40, FP 40, TN 10. Observed agreement 0.2, chance agreement 0.5, kappa −0.6.](../images/pnp2-ex3-kappa-negative.svg)
+
 ## Measures 2 and 3: MAE and RMSE
 <!-- bite: 8ae7e973-816b-4e01-8320-7f5583626b00 -->
 
@@ -103,6 +139,42 @@ For both, smaller is better. Example: four predictions with errors 0.1, 0.4, 0.2
 2. RMSE = $\sqrt{(0.01 + 0.16 + 0.04 + 0.09)/4} = \sqrt{0.075} \approx$ **0.274**.
 
 RMSE is a bit larger than MAE because the 0.4 error counts extra when squared.
+
+## MAE and RMSE worked example 2: one big error
+<!-- bite: fa401bf7-9709-406d-897b-5ff94e5405be -->
+
+Four predictions with errors 0.1, 0.1, 0.1 and 0.9.
+
+1. MAE $= \frac{0.1 + 0.1 + 0.1 + 0.9}{4} = \frac{1.2}{4} = 0.3$.
+2. RMSE $= \sqrt{\frac{0.01 + 0.01 + 0.01 + 0.81}{4}} = \sqrt{0.21} \approx 0.458$.
+
+The MAE is 0.3, but the RMSE is 0.458, much higher, because the one big error, squared to 0.81, takes over. When RMSE is much bigger than MAE, look for a few large mistakes.
+
+## Seeing MAE and RMSE example 2
+<!-- bite: 0eaf3c14-c7f9-463d-9e2e-0a4996caa9d6 -->
+
+One tall bar lifts the RMSE line well above the MAE line.
+
+![Errors 0.1, 0.1, 0.1 and 0.9 as bars. The MAE line sits at 0.3 and the RMSE line at 0.458, pulled up by the one big error.](../images/pnp2-ex4-one-big-error.svg)
+
+## MAE and RMSE worked example 3: from probabilities
+<!-- bite: fce85b44-12be-492a-b3de-8fa184cf7563 -->
+
+Usually you get probabilities, not errors. A classifier gives the probabilities 0.9, 0.2, 0.6 and 0.7 of class 1, and the true classes are 1, 0, 0 and 1.
+
+**Errors** = |true − probability|: $|1 - 0.9| = 0.1$, $|0 - 0.2| = 0.2$, $|0 - 0.6| = 0.6$, $|1 - 0.7| = 0.3$.
+
+1. MAE $= \frac{0.1 + 0.2 + 0.6 + 0.3}{4} = 0.3$.
+2. RMSE $= \sqrt{\frac{0.01 + 0.04 + 0.36 + 0.09}{4}} = \sqrt{0.125} \approx 0.354$.
+
+Same MAE as example 2, but a smaller RMSE: the errors are more even, with no single 0.9.
+
+## Seeing MAE and RMSE example 3
+<!-- bite: ddbb4b49-4be2-44ea-8f8e-b0abb5fa438e -->
+
+The errors are more even, so the two lines sit closer together.
+
+![Errors 0.1, 0.2, 0.6 and 0.3 from probabilities 0.9, 0.2, 0.6, 0.7 against true classes 1, 0, 0, 1. MAE 0.3, RMSE 0.354.](../images/pnp2-ex5-from-probabilities.svg)
 
 ## Measure 4: ROC area
 <!-- bite: 007d4eac-9ae7-4499-ad43-198a412fe2b5 -->
@@ -226,6 +298,42 @@ Try each one before you open the answer.
 
    </details>
 
+## Check your understanding: worked problems
+<!-- bite: bbb574ee-b2b7-4b51-b3b8-da3ea50ed900 -->
+
+Work each one out on paper first, then type your answer.
+
+1. <!-- q: exact id="9b6d0e3f" answer="0.8" accept="0.80|4/5" -->
+   A classifier on 100 cases has 45 true positives, 5 false negatives, 5 false positives and 45 true negatives. What is its kappa?
+
+   <details><summary>Answer</summary>
+
+   0.8. $p_o = \frac{90}{100} = 0.9$. 50 are positive and it said "positive" 50 times, so $p_e = \frac{50 \times 50 + 50 \times 50}{10{,}000} = 0.5$. $\kappa = \frac{0.9 - 0.5}{0.5} = 0.8$.
+
+   </details>
+
+2. <!-- q: exact id="2c47f8a1" answer="0.547723" sigfigs="2" -->
+   Four predictions have errors 0.2, 0.4, 0.6 and 0.8. What is the RMSE?
+
+   <details><summary>Answer</summary>
+
+   About 0.55. $\sqrt{\frac{0.04 + 0.16 + 0.36 + 0.64}{4}} = \sqrt{\frac{1.2}{4}} = \sqrt{0.3} \approx 0.548$. (The MAE is 0.5.)
+
+   </details>
+
+3. <!-- q: mcq id="d83a5b16" -->
+   A classifier on 200 cases, 20 of them positive, says "negative" for all 200. What are its accuracy and kappa?
+
+   - [ ] Accuracy 0.9, kappa 0.9
+   - [x] Accuracy 0.9, kappa 0
+   - [ ] Accuracy 0.1, kappa 0
+
+   <details><summary>Answer</summary>
+
+   Accuracy 0.9 and kappa 0. $p_o = \frac{180}{200} = 0.9$. It never says "positive", so $p_e = \frac{20 \times 0 + 180 \times 200}{200^2} = 0.9$, and $\kappa = \frac{0.9 - 0.9}{0.1} = 0$.
+
+   </details>
+
 ## Before moving on
 <!-- bite: f901ffc1-3e82-4fdf-b10e-26b96b119fba -->
 
@@ -244,6 +352,6 @@ That completes the classical ML section, and the SSG 518 pattern-recognition top
 ## About this lesson
 <!-- bite: eb9afe05-fcc8-402d-bbd1-86402258801b -->
 
-**Level:** intermediate. Lesson 24 of the classical ML section, part 2 of 2 on parametric and non-parametric classifiers. It covers the process of supervised classification, the four test options, kappa, MAE, RMSE and ROC area with worked numbers, and a critical reading of the course paper's results.
+**Level:** intermediate. Lesson 24 of the classical ML section, part 2 of 2 on parametric and non-parametric classifiers. It covers the process of supervised classification, the four test options, kappa (three worked examples, including a lazy classifier and a negative kappa), MAE and RMSE (three worked examples, including errors from probabilities), ROC area, and a critical reading of the course paper's results.
 
 **Source:** Y. Kumar and G. Sahoo, *Analysis of Parametric & Non Parametric Classifiers for Classification Technique using WEKA*, International Journal of Information Technology and Computer Science, 2012 (figure 2, sections III and IV, and table 1), the paper SSG 518 uses for weeks 8–9. The paper's figures are quoted as published; the reading of its results as overfitting is this lesson's, not the paper's. The worked kappa, MAE and RMSE examples are computed and asserted by `scripts/diagrams/ml_pattern_recognition.py`.

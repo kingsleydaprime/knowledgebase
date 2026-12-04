@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 316" width="470" height="316" role="img">
+<title>Clustering example 3, WCSS by hand on 1, 2, 3, 10, 11, 12: one cluster gives 125.5, two clusters {1, 2, 3} and {10, 11, 12} give 2 + 2 = 4, three clusters give 2.5. The big drop stops at k = 2, which is the elbow</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="131.7" y1="20.0" x2="131.7" y2="230.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="131.7" y="246.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="255.0" y1="20.0" x2="255.0" y2="230.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="255.0" y="246.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="378.3" y1="20.0" x2="378.3" y2="230.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="378.3" y="246.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="70.0" y1="230.0" x2="440.0" y2="230.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="62.0" y="234.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="170.0" x2="440.0" y2="170.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="62.0" y="174.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="70.0" y1="110.0" x2="440.0" y2="110.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="62.0" y="114.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">80</text>
+<line x1="70.0" y1="50.0" x2="440.0" y2="50.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="62.0" y="54.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">120</text>
+<line x1="70.0" y1="230.0" x2="440.0" y2="230.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="230.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="255.0" y="264.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">k (number of clusters)</text>
+<text x="32.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 32.0 125.0)">WCSS</text>
+<path d="M 131.7 41.8 L 255.0 224.0 L 378.3 226.2" stroke="#3b82f6" stroke-width="2.2" fill="none"/>
+<circle cx="131.7" cy="41.8" r="5" fill="#3b82f6" stroke="none"/>
+<text x="141.7" y="33.8" font-size="12" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">125.5</text>
+<circle cx="255.0" cy="224.0" r="7" fill="#f59e0b" stroke="none"/>
+<text x="265.0" y="216.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<circle cx="378.3" cy="226.2" r="5" fill="#3b82f6" stroke="none"/>
+<text x="388.3" y="218.2" font-size="12" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">2.5</text>
+<text x="265.0" y="198.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">elbow</text>
+<text x="235.0" y="288.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">k = 1: mean 6.5, squares 30.25 + 20.25 + 12.25 + 12.25 + 20.25 + 30.25 = 125.5</text>
+<text x="235.0" y="306.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">k = 2: each half has mean 2 or 11 and squares 1 + 0 + 1 = 2, total 4</text>
+</svg>

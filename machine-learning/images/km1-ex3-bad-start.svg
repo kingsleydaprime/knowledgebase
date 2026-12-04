@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 280" width="520" height="280" role="img">
+<title>K-means example 3, a bad start: four points at the corners of a 4 by 1 rectangle. Starting at (0, 0) and (0, 1), K-means splits top from bottom, centroids (2, 0) and (2, 1), WCSS 16, and gets stuck. Starting at (0, 0) and (4, 0), it splits left from right, WCSS 1</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="140.0" y="28.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">start (0, 0), (0, 1): stuck</text>
+<line x1="60.0" y1="100.0" x2="140.0" y2="100.0" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="60.0" cy="100.0" r="7" fill="#f59e0b" stroke="none"/>
+<line x1="220.0" y1="100.0" x2="140.0" y2="100.0" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="220.0" cy="100.0" r="7" fill="#f59e0b" stroke="none"/>
+<line x1="133.0" y1="93.0" x2="147.0" y2="107.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="133.0" y1="107.0" x2="147.0" y2="93.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="60.0" y1="60.0" x2="140.0" y2="60.0" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="60.0" cy="60.0" r="7" fill="#3b82f6" stroke="none"/>
+<line x1="220.0" y1="60.0" x2="140.0" y2="60.0" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="220.0" cy="60.0" r="7" fill="#3b82f6" stroke="none"/>
+<line x1="133.0" y1="53.0" x2="147.0" y2="67.0" stroke="#3b82f6" stroke-width="3"/>
+<line x1="133.0" y1="67.0" x2="147.0" y2="53.0" stroke="#3b82f6" stroke-width="3"/>
+<text x="140.0" y="160.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">WCSS = 16</text>
+<text x="400.0" y="28.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">start (0, 0), (4, 0): good</text>
+<line x1="320.0" y1="100.0" x2="320.0" y2="80.0" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="320.0" cy="100.0" r="7" fill="#f59e0b" stroke="none"/>
+<line x1="320.0" y1="60.0" x2="320.0" y2="80.0" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="320.0" cy="60.0" r="7" fill="#f59e0b" stroke="none"/>
+<line x1="313.0" y1="73.0" x2="327.0" y2="87.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="313.0" y1="87.0" x2="327.0" y2="73.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="480.0" y1="100.0" x2="480.0" y2="80.0" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="480.0" cy="100.0" r="7" fill="#3b82f6" stroke="none"/>
+<line x1="480.0" y1="60.0" x2="480.0" y2="80.0" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="480.0" cy="60.0" r="7" fill="#3b82f6" stroke="none"/>
+<line x1="473.0" y1="73.0" x2="487.0" y2="87.0" stroke="#3b82f6" stroke-width="3"/>
+<line x1="473.0" y1="87.0" x2="487.0" y2="73.0" stroke="#3b82f6" stroke-width="3"/>
+<text x="400.0" y="160.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">WCSS = 1</text>
+<text x="260.0" y="210.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Each round of the stuck run keeps the same groups: every point is already</text>
+<text x="260.0" y="228.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">nearest its own centroid. K-means only finds a local best.</text>
+<text x="260.0" y="256.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Fix: run it several times from different starts and keep the lowest WCSS (n_init).</text>
+</svg>

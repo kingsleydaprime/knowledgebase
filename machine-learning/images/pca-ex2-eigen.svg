@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230" width="440" height="230" role="img">
+<title>PCA example 2, eigenvalues: the covariance matrix with 5/3 on the diagonal and 1 off it has eigenvalues 5/3 + 1 = 8/3 along (1, 1) and 5/3 − 1 = 2/3 along (1, −1). PC 1 carries 8/3 of the total 10/3, which is 80% of the variance</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="170.0" y="60.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">PC 1, direction (1, 1)</text>
+<rect x="180.0" y="40.0" width="176.0" height="30.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="364.0" y="60.0" font-size="12" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">8/3 → 80%</text>
+<text x="170.0" y="120.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">PC 2, direction (1, −1)</text>
+<rect x="180.0" y="100.0" width="44.0" height="30.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="232.0" y="120.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">2/3 → 20%</text>
+<text x="220.0" y="172.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Total variance = 5/3 + 5/3 = 10/3, and 8/3 + 2/3 = 10/3 too.</text>
+<text x="220.0" y="196.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Keeping only PC 1 keeps 80% of the spread with half the features.</text>
+<text x="220.0" y="220.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">For [a b; b a] the eigenvalues are a + b and a − b.</text>
+</svg>

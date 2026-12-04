@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250" width="300" height="250" role="img">
+<title>Kappa example: a classifier that worse than luck, with TP 10, FN 40, FP 40, TN 10: observed agreement 0.2, chance agreement 0.5, kappa −0.6</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="140.0" y="20.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">worse than luck</text>
+<rect x="70.0" y="50.0" width="76.0" height="46.0" fill="#ecfdf5" stroke="#059669" stroke-width="1" fill-opacity="1"/>
+<text x="108.0" y="70.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">TP</text>
+<text x="108.0" y="88.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">10</text>
+<rect x="150.0" y="50.0" width="76.0" height="46.0" fill="#fee2e2" stroke="#dc2626" stroke-width="1" fill-opacity="1"/>
+<text x="188.0" y="70.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">FN</text>
+<text x="188.0" y="88.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">40</text>
+<rect x="70.0" y="100.0" width="76.0" height="46.0" fill="#fee2e2" stroke="#dc2626" stroke-width="1" fill-opacity="1"/>
+<text x="108.0" y="120.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">FP</text>
+<text x="108.0" y="138.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">40</text>
+<rect x="150.0" y="100.0" width="76.0" height="46.0" fill="#ecfdf5" stroke="#059669" stroke-width="1" fill-opacity="1"/>
+<text x="188.0" y="120.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">TN</text>
+<text x="188.0" y="138.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">10</text>
+<text x="108.0" y="44.0" font-size="9" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">said +</text>
+<text x="188.0" y="44.0" font-size="9" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">said −</text>
+<text x="66.0" y="78.0" font-size="9" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">is +</text>
+<text x="66.0" y="128.0" font-size="9" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">is −</text>
+<text x="150.0" y="170.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">p_o = 0.2   p_e = 0.5</text>
+<text x="150.0" y="194.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">κ = (0.2 − 0.5) / (1 − 0.5) = −0.6</text>
+<text x="150.0" y="226.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Below 0: worse than guessing with the same totals.</text>
+</svg>
