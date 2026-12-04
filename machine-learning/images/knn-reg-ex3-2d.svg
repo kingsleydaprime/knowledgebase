@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 412" width="440" height="412" role="img">
+<title>Example 3, two features: a new order 3 km away with 2 plates; its three nearest past orders are (4, 2) at distance 1 taking 22 minutes, (2, 3) at 1.41 taking 18, and (3, 4) at 2 taking 20; the prediction is their average, 20 minutes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="50.0" y1="20.0" x2="50.0" y2="328.6" stroke="#eef2f6" stroke-width="1"/>
+<text x="50.0" y="344.6" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="101.4" y1="20.0" x2="101.4" y2="328.6" stroke="#eef2f6" stroke-width="1"/>
+<text x="101.4" y="344.6" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="152.9" y1="20.0" x2="152.9" y2="328.6" stroke="#eef2f6" stroke-width="1"/>
+<text x="152.9" y="344.6" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="204.3" y1="20.0" x2="204.3" y2="328.6" stroke="#eef2f6" stroke-width="1"/>
+<text x="204.3" y="344.6" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="255.7" y1="20.0" x2="255.7" y2="328.6" stroke="#eef2f6" stroke-width="1"/>
+<text x="255.7" y="344.6" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="307.1" y1="20.0" x2="307.1" y2="328.6" stroke="#eef2f6" stroke-width="1"/>
+<text x="307.1" y="344.6" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="358.6" y1="20.0" x2="358.6" y2="328.6" stroke="#eef2f6" stroke-width="1"/>
+<text x="358.6" y="344.6" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="410.0" y1="20.0" x2="410.0" y2="328.6" stroke="#eef2f6" stroke-width="1"/>
+<text x="410.0" y="344.6" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="50.0" y1="328.6" x2="410.0" y2="328.6" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="332.6" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="50.0" y1="277.1" x2="410.0" y2="277.1" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="281.1" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="50.0" y1="225.7" x2="410.0" y2="225.7" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="229.7" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="50.0" y1="174.3" x2="410.0" y2="174.3" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="178.3" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="50.0" y1="122.9" x2="410.0" y2="122.9" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="126.9" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="50.0" y1="71.4" x2="410.0" y2="71.4" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="75.4" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="50.0" y1="20.0" x2="410.0" y2="20.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="42.0" y="24.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="50.0" y1="328.6" x2="410.0" y2="328.6" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="50.0" y1="20.0" x2="50.0" y2="328.6" stroke="#1f2933" stroke-width="1.2"/>
+<text x="230.0" y="362.6" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">distance (km)</text>
+<text x="12.0" y="174.3" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 12.0 174.3)">plates in the order</text>
+<line x1="204.3" y1="225.7" x2="101.4" y2="277.1" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="101.4" cy="277.1" r="6" fill="#3b82f6" stroke="none"/>
+<text x="111.4" y="269.1" font-size="11" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">12 min</text>
+<line x1="204.3" y1="225.7" x2="152.9" y2="174.3" stroke="#059669" stroke-width="2"/>
+<circle cx="152.9" cy="174.3" r="6" fill="#3b82f6" stroke="none"/>
+<text x="162.9" y="166.3" font-size="11" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">18 min</text>
+<circle cx="152.9" cy="174.3" r="11" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="204.3" y1="225.7" x2="255.7" y2="225.7" stroke="#059669" stroke-width="2"/>
+<circle cx="255.7" cy="225.7" r="6" fill="#3b82f6" stroke="none"/>
+<text x="265.7" y="217.7" font-size="11" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">22 min</text>
+<circle cx="255.7" cy="225.7" r="11" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="204.3" y1="225.7" x2="204.3" y2="122.9" stroke="#059669" stroke-width="2"/>
+<circle cx="204.3" cy="122.9" r="6" fill="#3b82f6" stroke="none"/>
+<text x="214.3" y="114.9" font-size="11" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">20 min</text>
+<circle cx="204.3" cy="122.9" r="11" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="204.3" y1="225.7" x2="307.1" y2="71.4" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="307.1" cy="71.4" r="6" fill="#3b82f6" stroke="none"/>
+<text x="317.1" y="63.4" font-size="11" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">30 min</text>
+<line x1="204.3" y1="225.7" x2="358.6" y2="277.1" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="358.6" cy="277.1" r="6" fill="#3b82f6" stroke="none"/>
+<text x="368.6" y="269.1" font-size="11" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">26 min</text>
+<circle cx="204.3" cy="225.7" r="7" fill="#6b7280" stroke="none"/>
+<text x="194.3" y="245.7" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">new (3, 2)</text>
+<text x="220.0" y="402.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Nearest 3 took 22, 18 and 20 min. Prediction: 60 / 3 = 20 min.</text>
+</svg>

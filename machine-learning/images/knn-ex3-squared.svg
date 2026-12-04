@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" width="460" height="330" role="img">
+<title>Example 3, three features: squared distances from the new flower (5, 2, 4) to six flowers, smallest first: P4 4 versicolor, P5 5 virginica, P3 6 versicolor, P2 11 setosa, P6 14 virginica, P1 21 setosa; the three smallest vote 2 versicolor to 1 virginica, so the prediction is versicolor</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="150.0" y="30.0" width="48.0" height="26.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="142.0" y="47.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">P4 (5, 2, 6)</text>
+<text x="204.0" y="47.0" font-size="11" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">4  versicolor</text>
+<rect x="150.0" y="68.0" width="60.0" height="26.0" fill="#7c3aed" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="142.0" y="85.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">P5 (6, 2, 6)</text>
+<text x="216.0" y="85.0" font-size="11" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">5  virginica</text>
+<rect x="150.0" y="106.0" width="72.0" height="26.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="142.0" y="123.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">P3 (4, 1, 6)</text>
+<text x="228.0" y="123.0" font-size="11" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">6  versicolor</text>
+<rect x="150.0" y="144.0" width="132.0" height="26.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.35"/>
+<text x="142.0" y="161.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">P2 (2, 1, 5)</text>
+<text x="288.0" y="161.0" font-size="11" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">11  setosa</text>
+<rect x="150.0" y="182.0" width="168.0" height="26.0" fill="#7c3aed" stroke="none" stroke-width="1" fill-opacity="0.35"/>
+<text x="142.0" y="199.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">P6 (7, 3, 7)</text>
+<text x="324.0" y="199.0" font-size="11" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">14  virginica</text>
+<rect x="150.0" y="220.0" width="252.0" height="26.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.35"/>
+<text x="142.0" y="237.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">P1 (1, 0, 5)</text>
+<text x="408.0" y="237.0" font-size="11" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">21  setosa</text>
+<line x1="20.0" y1="138.0" x2="440.0" y2="138.0" stroke="#1f2933" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="440.0" y="134.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">K = 3 stops here</text>
+<text x="230.0" y="280.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Bars are squared distances. No square root needed to rank them.</text>
+<text x="230.0" y="300.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Top 3: versicolor, virginica, versicolor. Prediction: versicolor.</text>
+</svg>
