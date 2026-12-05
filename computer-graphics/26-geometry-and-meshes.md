@@ -137,7 +137,7 @@ repeat:
 
 **Point clouds** — just positions, from lidar or photogrammetry. **No connectivity**, so rendering means splatting or surface reconstruction (Poisson, ball-pivoting).
 
-**Directly relevant to [[robotics/14-localisation-and-slam|SLAM]]**, where the map often *is* a point cloud.
+**Directly relevant to [[robotics/15-localisation-and-slam|SLAM]]**, where the map often *is* a point cloud.
 
 **Gaussian splatting** (2023) represents a scene as millions of anisotropic 3D Gaussians, rasterised with alpha blending. **Photorealistic novel views at real-time rates**, trained from photos. **A genuinely significant recent development** — it's faster than NeRF at both training and rendering, and it revived splatting as a technique.
 

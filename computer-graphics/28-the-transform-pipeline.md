@@ -121,7 +121,7 @@ $$\mathbf{n}' = (M^{-1})^T\,\mathbf{n}$$
 
 **Left-handed** — Direct3D traditionally, and Unity's world space.
 
-**Up axis:** $+y$ up in most graphics; $+z$ up in CAD, Blender and [[robotics/04-rigid-body-transforms|robotics]].
+**Up axis:** $+y$ up in most graphics; $+z$ up in CAD, Blender and [[robotics/05-rigid-body-transforms|robotics]].
 
 > **Importing an asset from a tool with different conventions gives you a model that's rotated, mirrored, or both** — and a mirrored model has inverted winding order, so backface culling hides the front and shows the back. **The symptom ("my model is inside-out") looks like a rendering bug and is a coordinate convention bug.**
 
@@ -136,7 +136,7 @@ $$M_{\text{wheel→world}} = M_{\text{car→world}} \cdot M_{\text{wheel→car}}
 
 **Compose down the tree.** Move the car and the wheels follow.
 
-**This is exactly [[robotics/04-rigid-body-transforms|the transform tree]]** — and `tf2` in ROS solves the same problem with the same maths. **Graphics calls it a scene graph; robotics calls it a kinematic chain.**
+**This is exactly [[robotics/05-rigid-body-transforms|the transform tree]]** — and `tf2` in ROS solves the same problem with the same maths. **Graphics calls it a scene graph; robotics calls it a kinematic chain.**
 
 **Practical notes:** cache world transforms and mark dirty on change rather than recomputing every frame; flatten the hierarchy for rendering (GPUs want flat arrays, not tree traversal); and **watch for accumulated floating-point error in deep hierarchies** — renormalise rotation matrices periodically. → [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|Error accumulation]]
 
@@ -241,7 +241,7 @@ At the end of the chain, every triangle's corners have screen positions. **Next:
 
 ## Related
 <!-- bite: 44849c26-bcfb-4f44-9833-342d747b462c -->
-- [[robotics/04-rigid-body-transforms|Rigid Body Transforms]] — the same maths, more depth on rotations
+- [[robotics/05-rigid-body-transforms|Rigid Body Transforms]] — the same maths, more depth on rotations
 - [[computer-graphics/29-rasterisation|Rasterisation]] — what happens after this
 - [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]] and [[computer-graphics/17-2d-and-3d-transformations-2|17]] — the basic matrices, by hand
 - [[computer-graphics/15-clipping-1|Clipping 1]] and [[computer-graphics/16-clipping-2|Clipping 2]] — the clipping algorithms
@@ -253,4 +253,4 @@ At the end of the chain, every triangle's corners have screen positions. **Next:
 
 **Level:** Intermediate. **Covers:** Model to world to camera to screen. The matrix chain every vertex goes through.
 
-**[[robotics/04-rigid-body-transforms|Rigid Body Transforms]] covers rotations, quaternions and homogeneous matrices** — the same mathematics, in a different field's vocabulary. **This note is the graphics-specific part**: the projection matrices and the clip-space conventions. **For the basic 2D and 3D matrices worked by hand** — shear, reflection, recognising a matrix by its pattern, rotating about a pivot, row- versus column-vector conventions — see [[computer-graphics/14-2d-and-3d-transformations-1|note 14]].
+**[[robotics/05-rigid-body-transforms|Rigid Body Transforms]] covers rotations, quaternions and homogeneous matrices** — the same mathematics, in a different field's vocabulary. **This note is the graphics-specific part**: the projection matrices and the clip-space conventions. **For the basic 2D and 3D matrices worked by hand** — shear, reflection, recognising a matrix by its pattern, rotating about a pivot, row- versus column-vector conventions — see [[computer-graphics/14-2d-and-3d-transformations-1|note 14]].

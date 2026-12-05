@@ -119,7 +119,7 @@ Given $(P, w)$, construct machine $M$ that ignores its input, runs $P$ on $w$, a
 
 **Antivirus cannot be perfect.** "Is this program malicious?" is semantic. **Signature matching is the syntactic proxy**, which is why novel malware gets through and why heuristics produce false positives. **Provably no perfect virus scanner exists** (Cohen, 1987).
 
-**eBPF requires provable termination.** The kernel verifier rejects anything it can't prove halts — bounded loops only. **Rather than solve an undecidable problem, they restricted the language.** → [[os/10-syscalls-interrupts-and-the-abi|Syscalls and the ABI]]
+**eBPF requires provable termination.** The kernel verifier rejects anything it can't prove halts — bounded loops only. **Rather than solve an undecidable problem, they restricted the language.** → [[os/11-syscalls-interrupts-and-the-abi|Syscalls and the ABI]]
 
 **Total languages (Coq, Agda, Idris) reject general recursion** for the same reason: to keep type checking decidable, they give up Turing completeness. **A deliberate, principled trade.**
 

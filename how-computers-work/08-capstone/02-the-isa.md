@@ -453,7 +453,7 @@ isa_lab: passed
 
 <details><summary>Hint for (f), only if stuck</summary>
 With one link register: <code>JAL A</code> puts the return address in R7. Inside A, <code>JAL B</code> <strong>overwrites R7</strong> with A's internal address. When B returns to A, A's own return address is gone — it returns to itself, and loops forever.<br>
-The fix: at the top of any function that calls another, <strong>push R7 onto a stack</strong> (<code>SUB R6,R6,one</code> then <code>ST R7,R6,0</code>), and pop it before returning. That is the <strong>function prologue and epilogue</strong>, and you have just derived why calling conventions exist — see [[os/10-syscalls-interrupts-and-the-abi|os/syscalls and the ABI]].
+The fix: at the top of any function that calls another, <strong>push R7 onto a stack</strong> (<code>SUB R6,R6,one</code> then <code>ST R7,R6,0</code>), and pop it before returning. That is the <strong>function prologue and epilogue</strong>, and you have just derived why calling conventions exist — see [[os/11-syscalls-interrupts-and-the-abi|os/syscalls and the ABI]].
 </details>
 
 ---

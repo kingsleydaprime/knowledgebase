@@ -103,7 +103,7 @@ $$\min_\beta \|A\beta - y\|^2$$
 
 $$\min_\beta \|A\beta - y\|^2 + \lambda\|\beta\|^2 \qquad\text{(ridge / Tikhonov)}$$
 
-**This is exactly the damping in [[robotics/07-jacobians-and-singularities|damped least squares]]** — adding $\lambda I$ bounds the solution near a singularity. Same mathematics, different field's vocabulary.
+**This is exactly the damping in [[robotics/08-jacobians-and-singularities|damped least squares]]** — adding $\lambda I$ bounds the solution near a singularity. Same mathematics, different field's vocabulary.
 
 ## Choosing a fit
 <!-- bite: 910ad96f-c1d2-4171-8bac-fa208d75b933 -->

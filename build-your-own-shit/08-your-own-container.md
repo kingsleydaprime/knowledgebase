@@ -15,14 +15,14 @@ By the end **you'll run a real Alpine root filesystem in it** — the same tarba
 
 **What you're deliberately not building:** an image format and registry (pulling and layering OCI images is a separate project), a daemon, an orchestrator, or full network setup with veth pairs and NAT (we'll isolate the network, not connect it).
 
-**Why this one:** it's the shortest path to deleting a piece of mystique. [[os/12-isolation-and-containers|There is no such thing as a container]] — there are namespaces, cgroups, and a pivot_root, and after this you'll have assembled them yourself.
+**Why this one:** it's the shortest path to deleting a piece of mystique. [[os/13-isolation-and-containers|There is no such thing as a container]] — there are namespaces, cgroups, and a pivot_root, and after this you'll have assembled them yourself.
 
 ## What you need first
 <!-- bite: ad9a889f-9c90-4c6c-be6c-1f1843e6049d -->
 
 | You should know | Where |
 |---|---|
-| **Namespaces and cgroups** | [[os/12-isolation-and-containers\|os/11]] — **read this first; it's the spec** |
+| **Namespaces and cgroups** | [[os/13-isolation-and-containers\|os/11]] — **read this first; it's the spec** |
 | **`fork`/`exec`, and PID 1's duties** | [[os/02-processes-and-threads\|os/02]] |
 | **Mounts and the filesystem tree** | [[os/07-filesystems-and-storage\|os/07]] |
 | **What Docker does from above** | [[devops/03-docker/index\|Docker]] |
@@ -109,7 +109,7 @@ mount("proc", "/proc", "proc", 0, NULL);             // now ps works correctly
 
 **`MS_REC | MS_PRIVATE` on `/` first.** Without it your mounts propagate to the host, and unmounting inside affects the parent. This is the most common bug in a hand-rolled container.
 
-**`pivot_root`, not `chroot`.** `chroot` is escapable by a process with `CAP_SYS_CHROOT` — a few lines of C gets you out. `pivot_root` combined with unmounting the old root is the real boundary. → [[os/12-isolation-and-containers|Isolation]]
+**`pivot_root`, not `chroot`.** `chroot` is escapable by a process with `CAP_SYS_CHROOT` — a few lines of C gets you out. `pivot_root` combined with unmounting the old root is the real boundary. → [[os/13-isolation-and-containers|Isolation]]
 
 **Mount `/proc` after pivoting**, or `ps` reads the host's.
 
@@ -291,7 +291,7 @@ ls -l /proc/<pid>/ns/                    # your container's namespace IDs vs the
 
 **Real runtimes additionally have:** the OCI image and runtime specs, registry pull with layer deduplication, full CNI networking, volume management, checkpoint/restore, rootless with subuid mapping, and integration with systemd, SELinux and AppArmor.
 
-**And the boundary is real:** namespaces isolate *views*, not the kernel. A kernel vulnerability is a shared failure domain. For untrusted code you need gVisor or a microVM like Firecracker. → [[os/12-isolation-and-containers|Isolation and Containers]]
+**And the boundary is real:** namespaces isolate *views*, not the kernel. A kernel vulnerability is a shared failure domain. For untrusted code you need gVisor or a microVM like Firecracker. → [[os/13-isolation-and-containers|Isolation and Containers]]
 
 **If you want to go further:** implement **image pulling** — fetch an OCI image from a registry, unpack the layers, and assemble them with overlayfs. It's the other half of Docker, and it's mostly HTTP and tar rather than kernel work.
 
@@ -299,7 +299,7 @@ ls -l /proc/<pid>/ns/                    # your container's namespace IDs vs the
 
 ## Related
 <!-- bite: 298863a6-e014-43dd-ba78-a008d018c740 -->
-- [[os/12-isolation-and-containers|Isolation and Containers]] — the specification for this project
+- [[os/13-isolation-and-containers|Isolation and Containers]] — the specification for this project
 - [[devops/03-docker/index|Docker]] — the same thing from above
 - [[build-your-own-shit/07-your-own-shell|Your Own Shell]] — the `fork`/`exec` skeleton
 - [[cybersecurity/09-cloud-security/index|Cloud Security]] — container escape as a threat model

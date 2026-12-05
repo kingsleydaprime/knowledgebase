@@ -260,7 +260,7 @@ You're ready when you can say whether a problem is convex and why it matters, so
 3. KKT: stationarity, feasibility, $\mu \ge 0$, complementary slackness. Sufficient for convex problems.
 4. Portfolios are convex QPs; diversification falls out of the maths.
 
-**Next:** [[operations-research/10-heuristics-and-metaheuristics|Heuristics and Metaheuristics]] — what to do when no method can promise the optimum in reasonable time.
+**Next:** [[operations-research/13-heuristics-and-metaheuristics|Heuristics and Metaheuristics]] — what to do when no method can promise the optimum in reasonable time.
 
 ## Related
 <!-- bite: e27ad8b1-7b5b-4b9a-b54b-a382bc7dc0af -->

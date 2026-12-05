@@ -296,7 +296,7 @@ Next, [[mechatronics/33-manipulator-performance-evaluation|Manipulator Performan
 ## Related
 <!-- bite: 2f654045-1e2a-4cd2-aeaa-a21855632f02 -->
 
-- [[robotics/07-jacobians-and-singularities|Jacobians and Singularities]]: singularities in 3-D arms.
+- [[robotics/08-jacobians-and-singularities|Jacobians and Singularities]]: singularities in 3-D arms.
 - [[mechatronics/31-numerical-inverse-kinematics|Numerical Methods for Inverse Kinematics]]: damped least squares and the pseudoinverse.
 
 ## About this lesson

@@ -313,7 +313,7 @@ Next, [[mechatronics/17-block-diagram-reduction|Block Diagram Reduction]] shows 
 <!-- bite: 9e95b575-b7ab-4e03-afd6-98fa1b02b548 -->
 
 - [[mechatronics/18-electrical-systems-and-analogies|Electrical Systems and the Two Analogies]]: the exam's "analogous electrical circuits" for these rotational systems.
-- [[robotics/08-dynamics|Robotics: Dynamics]]: torques in a robot arm.
+- [[robotics/09-dynamics|Robotics: Dynamics]]: torques in a robot arm.
 
 ## About this lesson
 <!-- bite: 37249b27-28a3-4f8a-90a0-1b9c62a072f8 -->

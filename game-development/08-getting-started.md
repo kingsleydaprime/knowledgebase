@@ -60,8 +60,8 @@ They work because they force the thing you'll otherwise avoid — **brutal scope
 
 | Roadmap area | Already in this vault |
 |---|---|
-| Linear algebra, vectors, matrices, transforms | [[computer-graphics/28-the-transform-pipeline\|transforms]] · [[robotics/04-rigid-body-transforms\|rigid body transforms]] |
-| **Quaternions** | [[robotics/04-rigid-body-transforms\|robotics 04]] |
+| Linear algebra, vectors, matrices, transforms | [[computer-graphics/28-the-transform-pipeline\|transforms]] · [[robotics/05-rigid-body-transforms\|rigid body transforms]] |
+| **Quaternions** | [[robotics/05-rigid-body-transforms\|robotics 04]] |
 | Rendering, rasterisation, PBR, shading, ray tracing | [[computer-graphics/index\|computer graphics]] — 9 notes |
 | GPU pipeline, shaders, parallelism | [[gpu-and-parallel-computing/index\|GPU & parallel computing]] |
 | Integration, ODEs, numerical stability | [[mathematics/07-applied-and-computational/01-numerical-methods/index\|numerical methods]] |

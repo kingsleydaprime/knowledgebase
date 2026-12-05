@@ -117,7 +117,7 @@ With binaries $a$, $b$, $c$ for three yes/no choices:
 2. **Facility location:** which warehouses to open (binary, with a fixed cost each) and how to serve customers from the open ones (continuous flows, allowed only from open sites).
 3. **Set covering:** choose the cheapest set of fire stations so every district is within 10 minutes of at least one.
 4. **Bin packing:** pack items into the fewest bins. This is what Kubernetes does with pods on nodes, approximately.
-5. **Travelling salesman:** visit every city once with the shortest tour. Integer programs solve instances with tens of thousands of cities to proven optimality, but it takes serious machinery → [[operations-research/10-heuristics-and-metaheuristics|note 10]] for the heuristic approach.
+5. **Travelling salesman:** visit every city once with the shortest tour. Integer programs solve instances with tens of thousands of cities to proven optimality, but it takes serious machinery → [[operations-research/13-heuristics-and-metaheuristics|note 13]] for the heuristic approach.
 
 ## 4. Branch and bound
 <!-- bite: da3a9a86-c7b9-4a19-9ab4-196e52da7bcd -->
@@ -205,7 +205,7 @@ In practice that's less bleak than it sounds:
 2. A proven gap of a few percent is usually enough.
 3. Network problems (note 06) are integer programs that happen to be easy.
 
-But some models of a few hundred binary variables will not solve in a lifetime. When that happens, reformulate (stronger), decompose (solve pieces separately), or switch to heuristics (note 10).
+But some models of a few hundred binary variables will not solve in a lifetime. When that happens, reformulate (stronger), decompose (solve pieces separately), or switch to heuristics (note 13).
 
 ## Worked example — LP relaxation vs MILP in SciPy
 <!-- bite: fc630ce4-bcfd-4239-b3eb-a6b9334a1266 -->
@@ -336,7 +336,7 @@ You're ready when you can model a fixed charge and an either-or rule from words,
 
 - [[operations-research/05-duality-and-sensitivity|Duality and Sensitivity]] — where the bounds come from
 - [[operations-research/06-network-models|Network Models]] — integer programs that are secretly easy
-- [[operations-research/10-heuristics-and-metaheuristics|Heuristics and Metaheuristics]] — when proving optimality is out of reach
+- [[operations-research/13-heuristics-and-metaheuristics|Heuristics and Metaheuristics]] — when proving optimality is out of reach
 - [[theory-of-computation/07-complexity-classes|Complexity classes]] — why it's NP-hard
 - [[operations-research/index|Operations research map]]
 

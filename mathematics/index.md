@@ -34,7 +34,10 @@ The order matters more here than anywhere else in the vault: each subject depend
 
 ### 2. Numbers and algebra
 
-- [[mathematics/01-core/01-numbers/01-number-bases/01-introduction|Number Bases]]: counting in bases other than ten, with a hands-on lab. Then [[mathematics/01-core/01-numbers/01-number-bases/02-binary|Binary]], [[mathematics/01-core/01-numbers/01-number-bases/03-decimal|Decimal]] and [[mathematics/01-core/01-numbers/01-number-bases/04-hexadecimal|Hexadecimal]].
+- [[mathematics/01-core/01-numbers/01-number-bases/01-introduction|Number Bases]]: counting in bases other than ten, with a hands-on lab.
+- [[mathematics/01-core/01-numbers/01-number-bases/02-binary|Binary]]: base two, and the kilobyte problem.
+- [[mathematics/01-core/01-numbers/01-number-bases/03-decimal|Decimal]]: base ten, which fractions end, and why 0.999… = 1.
+- [[mathematics/01-core/01-numbers/01-number-bases/04-hexadecimal|Hexadecimal]]: base sixteen, and why a byte is two hex digits.
 - [[mathematics/01-core/01-numbers/03-indices-and-logarithms/01-indices-and-logarithms|Indices and Logarithms]]: powers and their opposite, worked out rather than memorised.
 - [[mathematics/01-core/01-numbers/04-sets/01-sets|Sets]]: groups of things, and Venn diagrams.
 - [[mathematics/01-core/02-algebra/02-linear-equations/01-linear-equations|Linear Equations]]: solving equations, including two at once.
@@ -83,14 +86,48 @@ Read in order; each lesson names what it needs.
 12. [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives|Partial Derivatives]]: rates of change when there are several inputs, and why gradient descent works.
 13. [[mathematics/06-calculus/04-calculus-3/02-multiple-integrals|Multiple Integrals]]: adding up over an area or volume.
 14. [[mathematics/06-calculus/04-calculus-3/03-optimization|Multivariable Optimisation]]: finding the best value when there are several inputs.
+15. [[mathematics/06-calculus/04-calculus-3/04-total-differentials|Total Differentials]]: coming soon — the total differential, exact differentials and integrating them, with uses in mechanics.
+16. [[mathematics/06-calculus/04-calculus-3/05-jacobians|Jacobians]]: coming soon — the Jacobian matrix and determinant, and changing variables in integrals.
+17. [[mathematics/06-calculus/04-calculus-3/06-taylor-series-in-several-variables|Taylor Series in Several Variables]]: coming soon — approximating a function of several variables near a point.
+18. [[mathematics/06-calculus/04-calculus-3/07-differentiation-under-the-integral-sign|Differentiation Under the Integral Sign]]: coming soon — Leibniz's rule for differentiating an integral.
+19. [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations|The Calculus of Variations]]: coming soon — finding the function that makes an integral smallest: the Euler–Lagrange equation.
+
+**Vector calculus**
+
+20. [[mathematics/06-calculus/07-vector-calculus/01-vector-fields-divergence-and-curl|Vector Fields, Divergence and Curl]]: coming soon — fields of arrows, and measuring how they spread and swirl.
+21. [[mathematics/06-calculus/07-vector-calculus/02-line-integrals|Line Integrals]]: coming soon — integrating along a curve, and using it for areas and volumes.
+
+**Complex analysis**
+
+22. [[mathematics/06-calculus/09-complex-analysis/01-complex-functions|Complex Functions]]: coming soon — complex numbers as points, and the elementary functions of a complex variable.
+23. [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations|The Cauchy–Riemann Equations]]: coming soon — the test for whether a complex function has a derivative.
+24. [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions|Analytic Functions]]: coming soon — functions that are differentiable everywhere in a region, and harmonic functions.
+25. [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions|Mapping by Elementary Functions]]: coming soon — how complex functions stretch and bend the plane.
+26. [[mathematics/06-calculus/09-complex-analysis/05-complex-integration|Complex Integration]]: coming soon — integrating along a path in the complex plane.
+27. [[mathematics/06-calculus/09-complex-analysis/06-cauchys-theorem-and-integral-formula|Cauchy's Theorem and Integral Formula]]: coming soon — why closed integrals of analytic functions vanish, and the integral formula.
+28. [[mathematics/06-calculus/09-complex-analysis/07-taylor-and-laurent-series|Taylor and Laurent Series]]: coming soon — power series of a complex function, and series with negative powers.
+29. [[mathematics/06-calculus/09-complex-analysis/08-residue-calculus|Residue Calculus]]: coming soon — residues and using them to evaluate real integrals.
+
+**Fourier series and transforms**
+
+30. [[mathematics/06-calculus/10-fourier-and-transforms/01-fourier-series-1|Fourier Series 1: Periodic Functions]]: coming soon — writing a periodic function as a sum of sines and cosines, and the Dirichlet conditions.
+31. [[mathematics/06-calculus/10-fourier-and-transforms/02-fourier-series-2|Fourier Series 2: Odd, Even and Half-Range Series]]: coming soon — odd and even functions, and half-range sine and cosine series.
+32. [[mathematics/06-calculus/10-fourier-and-transforms/03-fourier-series-3|Fourier Series 3: Parseval, Differentiation and Integration]]: coming soon — Parseval's identity, and differentiating and integrating a series term by term.
+33. [[mathematics/06-calculus/10-fourier-and-transforms/04-inverse-transforms-and-the-bromwich-integral|Inverse Transforms and the Bromwich Integral]]: coming soon — inverting a Laplace transform by contour integration.
+34. [[mathematics/06-calculus/10-fourier-and-transforms/05-the-multiplication-theorem|The Multiplication Theorem]]: coming soon — the transform of a product, and Parseval's relation.
+35. [[mathematics/06-calculus/10-fourier-and-transforms/06-multiple-fourier-transforms|Multiple Fourier Transforms]]: coming soon — Fourier transforms in two and three dimensions.
+
+**Partial differential equations**
+
+36. [[mathematics/06-calculus/06-pde/01-boundary-value-problems|Boundary Value Problems]]: coming soon — differential equations fixed by conditions at the edges.
+37. [[mathematics/06-calculus/06-pde/02-separation-of-variables|Separation of Variables]]: coming soon — solving a partial differential equation by splitting it into ordinary ones.
+38. [[mathematics/06-calculus/06-pde/03-laplaces-equation|Laplace's Equation]]: coming soon — Laplace's equation in rectangular, cylindrical and spherical coordinates.
+39. [[mathematics/06-calculus/06-pde/04-maxwells-equations|Maxwell's Equations]]: coming soon — the four equations of electromagnetism as partial differential equations.
 
 ### 8. Numerical methods
 
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical Methods]]: 13 notes and 2 coming soon on getting answers with a computer when no exact formula exists: rounding errors, finding roots, solving systems, and approximating areas and change. Needs linear algebra and calculus.
 
-### 9. Complex analysis and transforms
-
-- [[mathematics/07-applied-and-computational/03-complex-analysis-and-transforms/index|Complex Analysis and Transforms]]: 8 lessons, all coming soon: complex functions, Cauchy's theorem, series, residues, and inverse and multiple transforms. Needs calculus.
 
 ## Where this maths is used
 

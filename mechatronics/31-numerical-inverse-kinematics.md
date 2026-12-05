@@ -362,7 +362,7 @@ Next, [[mechatronics/32-redundancy-and-singularities|Redundancy and Singularitie
 ## Related
 <!-- bite: 1befd765-c760-47fd-9429-31515b3275f1 -->
 
-- [[robotics/07-jacobians-and-singularities|Jacobians and Singularities]]: the Jacobian in 3D.
+- [[robotics/08-jacobians-and-singularities|Jacobians and Singularities]]: the Jacobian in 3D.
 - [[mechatronics/30-forward-and-inverse-kinematics|Forward and Inverse Kinematics]]: the forward kinematics every iteration calls.
 
 ## About this lesson

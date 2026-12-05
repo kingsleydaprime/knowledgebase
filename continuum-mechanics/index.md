@@ -45,6 +45,7 @@ Notes 01–07 are the foundation and build strictly on each other. Notes 08–13
 11. [[continuum-mechanics/11-viscous-fluids-and-navier-stokes|Viscous Fluids and Navier–Stokes]]: the equations of fluid flow, the thin layer next to surfaces, and where turbulence comes from.
 12. [[continuum-mechanics/12-failure-and-yield|Failure and Yield]]: predicting when a material gives way, and why most real failures come from repeated loading.
 13. [[continuum-mechanics/13-computational-methods-and-fem|Computational Methods and FEM]]: how simulation software solves these problems, and how a believable result can still be wrong.
+14. [[continuum-mechanics/14-conservation-laws-for-a-control-volume|Conservation Laws for a Control Volume]]: coming soon — mass, momentum and energy balances for a fixed region that material flows through.
 
 ## Practice
 

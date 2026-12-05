@@ -303,7 +303,7 @@ You're ready when you can write the dual of a three-constraint LP from memory, e
 - [[operations-research/04-the-simplex-method|The Simplex Method]] — where the shadow prices first appeared
 - [[operations-research/07-integer-programming|Integer Programming]] — where weak duality's bounds do the pruning
 - [[operations-research/09-nonlinear-optimisation|Nonlinear Optimisation]] — Lagrange multipliers are shadow prices for nonlinear models
-- [[operations-research/11-decision-analysis-and-game-theory|Decision Analysis and Game Theory]] — zero-sum games are solved by an LP and its dual
+- [[operations-research/14-decision-analysis-and-game-theory|Decision Analysis and Game Theory]] — zero-sum games are solved by an LP and its dual
 - [[operations-research/index|Operations research map]]
 
 ## About this lesson

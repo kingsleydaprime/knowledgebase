@@ -18,7 +18,7 @@ kind: guide
 3. [[systems-simulation/11-queueing-systems-2|Memoryless random variables]]
 4. [[mathematics/05-probability-statistics/06-stochastic-processes/04-replacement-models|Replacement models]]
 5. [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|Continuous-time stochastic processes]]
-6. [[operations-research/12-queueing-theory|General queueing systems]]
+6. [[operations-research/17-queueing-theory|General queueing systems]]
 7. [[mathematics/05-probability-statistics/06-stochastic-processes/03-renewal-processes|Renewal processes]]
 
 ## About this page

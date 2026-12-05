@@ -143,7 +143,7 @@ You can define and compute the six rules. **Next:** [[planning-and-scheduling/29
 <!-- bite: 0e69bf18-43d4-40e6-b47b-b67c0f608228 -->
 
 - [[planning-and-scheduling/index|Planning and scheduling map]]
-- [[operations-research/10-heuristics-and-metaheuristics|Heuristics and Metaheuristics]]: why rules of thumb are used when the best answer is too hard to find.
+- [[operations-research/13-heuristics-and-metaheuristics|Heuristics and Metaheuristics]]: why rules of thumb are used when the best answer is too hard to find.
 
 ## About this lesson
 <!-- bite: 2aeb3c9d-938c-442b-9105-b499a793506e -->

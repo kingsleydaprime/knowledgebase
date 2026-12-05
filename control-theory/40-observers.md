@@ -176,7 +176,7 @@ You can design an observer by placing its poles and explain separation. **Next:*
 ## Related
 <!-- bite: 58c43621-86ae-44dc-9b73-bd6db5c1847d -->
 
-- [[robotics/13-state-estimation-and-filtering|Robotics: State Estimation and Filtering]]
+- [[robotics/14-state-estimation-and-filtering|Robotics: State Estimation and Filtering]]
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson

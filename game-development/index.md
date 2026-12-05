@@ -68,7 +68,7 @@ These courses go deeper into what games use:
 - [[computer-architecture/index|Computer Architecture]]: why data layout makes games fast.
 - [[networking/index|Networking]]: the internet underneath multiplayer.
 - [[dsa/index|Data Structures and Algorithms]]: pathfinding and the trees used to find collisions quickly.
-- [[robotics/04-rigid-body-transforms|Rigid Body Transforms]]: rotations in 3D.
+- [[robotics/05-rigid-body-transforms|Rigid Body Transforms]]: rotations in 3D.
 
 ---
 

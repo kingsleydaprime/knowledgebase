@@ -27,7 +27,7 @@ kind: guide
 12. [[computer-graphics/39-adobe-graphics-packages|Adobe Illustrator]]
 13. [[computer-graphics/39-adobe-graphics-packages|Macromedia]]
 14. [[research/02-reading-papers|Article review]]
-15. [[engineering-economics/37-projects-1|Feasibility studies]]
+15. [[engineering-economics/36-capital-budgeting-2|Feasibility studies]]
 
 ## About this page
 

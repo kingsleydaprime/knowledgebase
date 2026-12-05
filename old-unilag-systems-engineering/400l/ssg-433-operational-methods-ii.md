@@ -14,19 +14,19 @@ kind: guide
 
 ## Topics
 
-1. [[mathematics/07-applied-and-computational/03-complex-analysis-and-transforms/01-complex-functions|Elementary complex functions]]
-2. [[mathematics/07-applied-and-computational/03-complex-analysis-and-transforms/02-complex-integration|Complex integration]]
-3. [[mathematics/07-applied-and-computational/03-complex-analysis-and-transforms/03-cauchys-theorem-and-integral-formula|Cauchy's theorem]]
-4. [[mathematics/07-applied-and-computational/03-complex-analysis-and-transforms/03-cauchys-theorem-and-integral-formula|Cauchy's integral formula]]
-5. [[mathematics/07-applied-and-computational/03-complex-analysis-and-transforms/04-taylor-and-laurent-series|Taylor series]]
-6. [[mathematics/07-applied-and-computational/03-complex-analysis-and-transforms/04-taylor-and-laurent-series|Laurent series]]
-7. [[mathematics/07-applied-and-computational/03-complex-analysis-and-transforms/05-residue-calculus|Residue calculus and its applications]]
+1. [[mathematics/06-calculus/09-complex-analysis/01-complex-functions|Elementary complex functions]]
+2. [[mathematics/06-calculus/09-complex-analysis/05-complex-integration|Complex integration]]
+3. [[mathematics/06-calculus/09-complex-analysis/06-cauchys-theorem-and-integral-formula|Cauchy's theorem]]
+4. [[mathematics/06-calculus/09-complex-analysis/06-cauchys-theorem-and-integral-formula|Cauchy's integral formula]]
+5. [[mathematics/06-calculus/09-complex-analysis/07-taylor-and-laurent-series|Taylor series]]
+6. [[mathematics/06-calculus/09-complex-analysis/07-taylor-and-laurent-series|Laurent series]]
+7. [[mathematics/06-calculus/09-complex-analysis/08-residue-calculus|Residue calculus and its applications]]
 8. [[digital-signal-processing/05-convolution-and-lti-systems|The convolution theorem]]
-9. [[mathematics/07-applied-and-computational/03-complex-analysis-and-transforms/06-inverse-transforms-and-the-bromwich-integral|The Bromwich integral]]
-10. [[mathematics/07-applied-and-computational/03-complex-analysis-and-transforms/07-the-multiplication-theorem|The multiplication theorem]]
-11. [[mathematics/07-applied-and-computational/03-complex-analysis-and-transforms/06-inverse-transforms-and-the-bromwich-integral|Inverse transforms]]
+9. [[mathematics/06-calculus/10-fourier-and-transforms/04-inverse-transforms-and-the-bromwich-integral|The Bromwich integral]]
+10. [[mathematics/06-calculus/10-fourier-and-transforms/05-the-multiplication-theorem|The multiplication theorem]]
+11. [[mathematics/06-calculus/10-fourier-and-transforms/04-inverse-transforms-and-the-bromwich-integral|Inverse transforms]]
 12. [[control-theory/03-modelling-1|Properties and applications of transforms]]
-13. [[mathematics/07-applied-and-computational/03-complex-analysis-and-transforms/08-multiple-fourier-transforms|Multiple Fourier transforms]]
+13. [[mathematics/06-calculus/10-fourier-and-transforms/06-multiple-fourier-transforms|Multiple Fourier transforms]]
 
 ## About this page
 

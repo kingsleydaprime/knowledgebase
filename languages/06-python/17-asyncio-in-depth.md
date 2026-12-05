@@ -175,7 +175,7 @@ logging.basicConfig(level=logging.DEBUG)
 ## What has no async version
 <!-- bite: b42ea3d4-a978-4133-ba1e-49d0ed09b5d7 -->
 
-**Async file I/O barely exists.** The OS has no good non-blocking interface for regular files, so `aiofiles` uses a threadpool underneath — it isn't faster, it just stops blocking the loop. Disk I/O is usually fast enough that `to_thread` is fine → [[os/09-io-models|I/O models]].
+**Async file I/O barely exists.** The OS has no good non-blocking interface for regular files, so `aiofiles` uses a threadpool underneath — it isn't faster, it just stops blocking the loop. Disk I/O is usually fast enough that `to_thread` is fine → [[os/10-io-models|I/O models]].
 
 **Async is for network I/O.** For files, for CPU work, and for anything else, it's the wrong tool.
 
@@ -194,7 +194,7 @@ logging.basicConfig(level=logging.DEBUG)
 <!-- bite: 6604f6f5-a815-4297-8640-a38d38ac279e -->
 - [[languages/06-python/12-concurrency-and-the-gil|concurrency and the GIL]] — the prerequisite
 - [[backend/frameworks/fastapi/01-fastapi|FastAPI]] — asyncio in production
-- [[os/09-io-models|I/O models]] — epoll, and what the loop sits on
+- [[os/10-io-models|I/O models]] — epoll, and what the loop sits on
 - [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|runtime models]] — the cross-language comparison
 
 ## About this lesson

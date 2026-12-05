@@ -160,7 +160,7 @@ You can collect data properly, write a system's assumptions table and trace how 
 <!-- bite: b436a070-c269-449d-8242-6b421d02a5a9 -->
 
 - [[systems-simulation/index|Systems simulation map]]
-- [[operations-research/13-inventory-models|Inventory Models]]: the reorder-point idea from the operations research side.
+- [[operations-research/18-inventory-models|Inventory Models]]: the reorder-point idea from the operations research side.
 
 ## About this lesson
 <!-- bite: d430735c-4907-4c61-9411-925bde034a5c -->

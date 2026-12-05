@@ -122,7 +122,7 @@ $$C_{\text{pixel}} = \int_{\text{pixel}} \text{image}(x,y)\,dx\,dy$$
 
 **GPU programming.** Graphics *is* why GPUs exist, and the [[gpu-and-parallel-computing/index|compute model]] is the graphics model generalised. Understanding the pipeline explains why GPUs are shaped the way they are.
 
-**Linear algebra and transforms.** The [[robotics/04-rigid-body-transforms|same homogeneous transforms]] as robotics — same matrices, different application. Learning one gives you the other.
+**Linear algebra and transforms.** The [[robotics/05-rigid-body-transforms|same homogeneous transforms]] as robotics — same matrices, different application. Learning one gives you the other.
 
 **Numerical methods.** Monte Carlo integration, interpolation, splines and ODE integration for physics. → [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical Methods]]
 
@@ -145,7 +145,7 @@ This note opens Part 2. It assumes Part 1 (notes 01–24): how a screen shows pi
 
 **33 is movement**: animation and simulation.
 
-**Prerequisites:** [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|linear algebra]] — vectors, matrices, dot and cross products — is essential. Trigonometry. **[[robotics/04-rigid-body-transforms|Rigid body transforms]] covers most of note 28 already** if you've read it.
+**Prerequisites:** [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|linear algebra]] — vectors, matrices, dot and cross products — is essential. Trigonometry. **[[robotics/05-rigid-body-transforms|Rigid body transforms]] covers most of note 28 already** if you've read it.
 
 ## Check your understanding
 <!-- bite: a83597b1-22fe-4fef-b2dc-becdde06d6c5 -->

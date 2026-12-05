@@ -68,7 +68,7 @@ The deepest foundations reps are all written up as full guides in [[build-your-o
 | | Guide | Makes concrete |
 |---|---|---|
 | 🟠 | [[build-your-own-shit/07-your-own-shell\|Shell]] | [[os/index\|OS]] — `fork`/`exec`, fds, pipes |
-| 🟠 | [[build-your-own-shit/08-your-own-container\|Container]] | [[os/12-isolation-and-containers\|namespaces and cgroups]] |
+| 🟠 | [[build-your-own-shit/08-your-own-container\|Container]] | [[os/13-isolation-and-containers\|namespaces and cgroups]] |
 | 🟠 | [[build-your-own-shit/01-http-server\|HTTP server]] | [[networking/index\|networking]] |
 | 🔴 | [[build-your-own-shit/09-your-own-regex-engine\|Regex engine]] | [[theory-of-computation/index\|automata]] — **theory to code, one evening** |
 | 🔴 | [[build-your-own-shit/04-your-own-language\|Language]] | [[compilers/index\|compilers]] — the deepest single lesson |

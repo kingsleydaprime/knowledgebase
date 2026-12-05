@@ -145,7 +145,7 @@ You can run a Monte Carlo estimate, a news vendor day, and explain how replicati
 <!-- bite: 7d01c57b-5673-45b2-8819-ad2c13e6f890 -->
 
 - [[systems-simulation/index|Systems simulation map]]
-- [[operations-research/14-simulation|Simulation]] in operations research: Monte Carlo used for decisions.
+- [[operations-research/19-simulation|Simulation]] in operations research: Monte Carlo used for decisions.
 
 ## About this lesson
 <!-- bite: 61fbee73-ef09-45e1-bab3-bb6677b64904 -->

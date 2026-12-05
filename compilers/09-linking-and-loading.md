@@ -465,7 +465,7 @@ linker_lab: passed
 <!-- bite: e03af18c-ec33-4385-94d5-90f32539ee96 -->
 
 - [[08-code-generation|Code generation]] — where the object files come from
-- [[os/10-syscalls-interrupts-and-the-abi|os/syscalls and the ABI]] — the calling convention the linker assumes
+- [[os/11-syscalls-interrupts-and-the-abi|os/syscalls and the ABI]] — the calling convention the linker assumes
 - [[how-computers-work/07-the-bridge|How Computers Work — the bridge]] — which flagged this as the missing link
 - [[build-your-own-shit/11-your-own-memory-allocator|Your own memory allocator]] — uses `LD_PRELOAD`
 - [[build-your-own-shit/18-your-own-compiler|Your own compiler]] — emits the assembly this links

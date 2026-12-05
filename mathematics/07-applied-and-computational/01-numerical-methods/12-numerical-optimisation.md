@@ -60,7 +60,7 @@ $$\mathbf{v}_{k+1} = \beta\mathbf{v}_k - \alpha\nabla f, \qquad \mathbf{x}_{k+1}
 
 **Trust region** — the dual approach. Fix a radius you trust the local model within, minimise the model inside it, then **grow or shrink the radius based on how well the model predicted the actual decrease.**
 
-> **Trust regions handle non-convexity and negative curvature more gracefully than line search**, because they never take an unboundedly large step toward a saddle. **Levenberg–Marquardt is a trust-region method**, and it's the same damping as [[robotics/07-jacobians-and-singularities|damped least squares]] — three fields, one idea.
+> **Trust regions handle non-convexity and negative curvature more gracefully than line search**, because they never take an unboundedly large step toward a saddle. **Levenberg–Marquardt is a trust-region method**, and it's the same damping as [[robotics/08-jacobians-and-singularities|damped least squares]] — three fields, one idea.
 
 ## Newton and quasi-Newton
 <!-- bite: 26539062-d442-48d0-9c35-a44241a85f2e -->

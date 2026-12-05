@@ -29,7 +29,7 @@ Next: keyframe animation.
 > **Use quaternion SLERP** — constant angular velocity along the shortest arc:
 > $$\text{slerp}(q_0,q_1,t) = \frac{\sin((1-t)\theta)}{\sin\theta}q_0 + \frac{\sin(t\theta)}{\sin\theta}q_1$$
 >
-> **And check the sign first.** $q$ and $-q$ are the same rotation, so **if $q_0\cdot q_1 < 0$, negate one** — otherwise you interpolate the long way round, and the object spins 350° instead of 10°. **A classic and very visible bug.** → [[robotics/04-rigid-body-transforms|Quaternions]]
+> **And check the sign first.** $q$ and $-q$ are the same rotation, so **if $q_0\cdot q_1 < 0$, negate one** — otherwise you interpolate the long way round, and the object spins 350° instead of 10°. **A classic and very visible bug.** → [[robotics/05-rigid-body-transforms|Quaternions]]
 
 **Easing** — `smoothstep` and its relatives shape the timing. **Linear interpolation looks mechanical**; the ease-in/ease-out that animators use is a perceptual necessity, not decoration.
 
@@ -53,7 +53,7 @@ $$\mathbf{v}' = \sum_i w_i\,M_i\,B_i^{-1}\,\mathbf{v}$$
 
 **Runs in the vertex shader**, with bone matrices in a uniform buffer — one of the standard uses of the vertex stage.
 
-**Inverse kinematics** — *"put the hand here, work out the joint angles."* **Exactly the [[robotics/06-inverse-kinematics|robotics problem]]**, and graphics uses the same methods: analytic two-bone solutions for limbs, CCD or FABRIK for chains. **Used for foot placement on uneven terrain and for hands reaching objects.**
+**Inverse kinematics** — *"put the hand here, work out the joint angles."* **Exactly the [[robotics/07-inverse-kinematics|robotics problem]]**, and graphics uses the same methods: analytic two-bone solutions for limbs, CCD or FABRIK for chains. **Used for foot placement on uneven terrain and for hands reaching objects.**
 
 ## Blend trees, state machines and IK
 <!-- bite: 2745daf8-1a71-46ad-beab-a7b50cfe371d -->
@@ -68,7 +68,7 @@ $$\mathbf{v}' = \sum_i w_i\,M_i\,B_i^{-1}\,\mathbf{v}$$
 $$\dot{\mathbf{x}} = \mathbf{v}, \qquad \dot{\mathbf{v}} = \mathbf{F}/m$$
 $$\dot{\mathbf{q}} = \tfrac{1}{2}\boldsymbol\omega\,q, \qquad I\dot{\boldsymbol\omega} + \boldsymbol\omega\times I\boldsymbol\omega = \boldsymbol\tau$$
 
-**Rotation is the awkward half** — the inertia tensor is configuration-dependent and the gyroscopic term is nonlinear. **Same equations as [[robotics/08-dynamics|robot dynamics]]**, different application.
+**Rotation is the awkward half** — the inertia tensor is configuration-dependent and the gyroscopic term is nonlinear. **Same equations as [[robotics/09-dynamics|robot dynamics]]**, different application.
 
 **The integrator matters:**
 
@@ -116,7 +116,7 @@ The same planet, the same time step, the same number of steps. Explicit Euler ga
 
 **Position-based dynamics (PBD)** — work directly on positions, project constraints, derive velocity afterwards. **Unconditionally stable, fast, not physically exact.** **XPBD** adds proper compliance so stiffness is a real material parameter rather than an iteration artefact. **The basis of most modern cloth and soft-body solvers.**
 
-**Featherstone's articulated body algorithm** — $O(n)$ for a kinematic chain, and **used in robotics simulators** because it handles high joint stiffness ratios that impulse solvers struggle with. → [[robotics/08-dynamics|Dynamics]]
+**Featherstone's articulated body algorithm** — $O(n)$ for a kinematic chain, and **used in robotics simulators** because it handles high joint stiffness ratios that impulse solvers struggle with. → [[robotics/09-dynamics|Dynamics]]
 
 ## Deformable simulation
 <!-- bite: b8a4302c-d791-46ae-b5b9-09b70ebdead9 -->
@@ -248,7 +248,7 @@ That ends Part 2. **Next:** the [[computer-graphics/35-practice-exercises|practi
 
 ## Related
 <!-- bite: 2a072d74-df88-4f06-852d-bef1f552c8cc -->
-- [[robotics/08-dynamics|Robot Dynamics]] — the same equations, more rigour
+- [[robotics/09-dynamics|Robot Dynamics]] — the same equations, more rigour
 - [[mathematics/07-applied-and-computational/01-numerical-methods/10-ordinary-differential-equations|ODEs]] — integrators and why symplectic matters
 - [[computer-graphics/26-geometry-and-meshes|Geometry and Meshes]] — what gets deformed
 - [[computer-graphics/index|Computer graphics map]]

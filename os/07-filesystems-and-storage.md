@@ -298,7 +298,7 @@ Try each one before you open the answer.
 
 ## Related
 <!-- bite: 214a613a-8c31-49b8-8ee7-4655922bf9f1 -->
-- [[os/09-io-models|I/O Models]] — blocking, epoll, io_uring
+- [[os/10-io-models|I/O Models]] — blocking, epoll, io_uring
 - [[os/04-virtual-memory|Virtual Memory]] — the page cache from the memory side
 - [[devops/01-linux/18-disks-and-filesystems|Linux: Disks and Filesystems]] — the operational view
 - [[databases/database-design-reference|Database Design]] — why durability costs what it does

@@ -45,7 +45,7 @@ This is numbered `00` because it sits *under* Linux, not after it. It is also th
 | [[devops/08-cloud/index\|08-cloud/]] | **The direct consumer.** Instance types, regions, AZs — this is what they're renting |
 | [[devops/03-docker/index\|03-docker/]] | Note 02's other half, in depth |
 | [[networking/index\|networking]] | Note 04 is the DC-shaped inversion of that course's assumptions |
-| [[os/12-isolation-and-containers\|OS: isolation]] | The kernel primitives under containers |
+| [[os/13-isolation-and-containers\|OS: isolation]] | The kernel primitives under containers |
 | [[architecture/01-system-design-fundamentals/03-availability-and-reliability\|availability]] | Where the tier numbers turn into design |
 | [[hardware/index\|hardware/]] | The layer below this one — boards, not buildings |
 

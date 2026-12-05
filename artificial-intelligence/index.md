@@ -100,6 +100,12 @@ Read the sections in order. Section 01 sets up the words every later lesson uses
 
 51. [[artificial-intelligence/07-planning/01-planning|01 — Planning]]: coming soon — states, actions and goals, and searching for a plan.
 
+### 08. Reasoning under uncertainty
+
+52. [[artificial-intelligence/08-reasoning-under-uncertainty/01-reasoning-under-uncertainty|01 — Reasoning Under Uncertainty]]: coming soon — why rules need degrees of belief, and the main ways to represent them.
+53. [[artificial-intelligence/08-reasoning-under-uncertainty/02-certainty-factors|02 — Certainty Factors]]: coming soon — the MYCIN way of combining evidence in an expert system.
+54. [[artificial-intelligence/08-reasoning-under-uncertainty/03-fuzzy-sets|03 — Fuzzy Sets]]: coming soon — membership by degree, fuzzy rules and fuzzy inference.
+
 ### Coming later
 
 Everything SSG 518 covers in this subject is now written, plus the SSG 503 topics its exams still ask. The subject will grow into the rest of classical AI: more constraint satisfaction, inference and reasoning under uncertainty. Sections 06 (logic and knowledge, with expert systems) and 07 (planning) are planned from the SSG 524 outline; their lessons show as Coming soon until they are written.

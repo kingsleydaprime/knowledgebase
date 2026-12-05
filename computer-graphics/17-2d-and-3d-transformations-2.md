@@ -188,7 +188,7 @@ You can write 4 × 4 matrices for 3D moves, read the blocks of a 4 × 4 matrix, 
 ## Related
 <!-- bite: 48dd116e-a57f-47ba-9a7b-9e8edef88f27 -->
 - [[computer-graphics/28-the-transform-pipeline|The Transform Pipeline]] — model/view/projection, the normal matrix
-- [[robotics/04-rigid-body-transforms|Rigid Body Transforms]] — rotations and quaternions in depth
+- [[robotics/05-rigid-body-transforms|Rigid Body Transforms]] — rotations and quaternions in depth
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson
@@ -196,4 +196,4 @@ You can write 4 × 4 matrices for 3D moves, read the blocks of a 4 × 4 matrix, 
 
 **Level:** Intermediate. **Covers:** 3D translation, scaling and rotation as 4 × 4 homogeneous matrices; what each block of a 4 × 4 matrix does; rotation about an arbitrary axis; and the "move this object so its features end up there" method for 3D questions.
 
-Part 1 of the course. [[computer-graphics/28-the-transform-pipeline|Note 28]] uses these matrices in the camera pipeline; [[robotics/04-rigid-body-transforms|Rigid Body Transforms]] goes deeper on rotations. **This note is the by-hand, exam version.**
+Part 1 of the course. [[computer-graphics/28-the-transform-pipeline|Note 28]] uses these matrices in the camera pipeline; [[robotics/05-rigid-body-transforms|Rigid Body Transforms]] goes deeper on rotations. **This note is the by-hand, exam version.**

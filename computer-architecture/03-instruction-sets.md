@@ -17,7 +17,7 @@ An instruction set is the full list of basic jobs a processor can be told to do,
 
 **Control flow** — jump, branch, call, return.
 
-**System** — syscall, interrupt handling, privileged operations. → [[os/10-syscalls-interrupts-and-the-abi|Syscalls and the ABI]]
+**System** — syscall, interrupt handling, privileged operations. → [[os/11-syscalls-interrupts-and-the-abi|Syscalls and the ABI]]
 
 ## Registers
 <!-- bite: 877abf55-c107-41e5-8f48-1c90ca75d94d -->

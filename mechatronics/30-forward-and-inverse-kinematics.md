@@ -321,7 +321,7 @@ Next, [[mechatronics/31-numerical-inverse-kinematics|Numerical Methods for Inver
 ## Related
 <!-- bite: 74050962-bde4-455f-8498-7c51b7db8ac3 -->
 
-- [[robotics/05-forward-kinematics-and-dh-parameters|Forward Kinematics]] and [[robotics/06-inverse-kinematics|Inverse Kinematics]]: the same ideas in 3D, with Denavit–Hartenberg parameters.
+- [[robotics/06-forward-kinematics-and-dh-parameters|Forward Kinematics]] and [[robotics/07-inverse-kinematics|Inverse Kinematics]]: the same ideas in 3D, with Denavit–Hartenberg parameters.
 
 ## About this lesson
 <!-- bite: d9662abc-92c9-4fb9-a224-08da5c787b9c -->

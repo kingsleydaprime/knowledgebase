@@ -5,7 +5,7 @@ kind: guide
 
 # SSG 530: Final Year Project I
 
-**This page lists every topic in SSG 530's course outline, and each topic links to the lesson that teaches it.**
+**SSG 530 has no list of topics to study, so this page gives its details and how it runs.**
 
 - **Level:** 500 Level, first semester
 - **Units:** 3

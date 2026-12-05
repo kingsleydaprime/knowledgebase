@@ -25,9 +25,9 @@ That's it. **The decomposition is not a teaching device — it's how robot softw
 
 **Sense** — read encoders, IMUs, cameras, lidar. Turn raw, noisy, partial measurements into a usable belief about the world and about yourself. → [[robotics/02-sensors-and-perception|Sensors and Perception]]
 
-**Plan** — decide what to do. At the top, "go to the kitchen". In the middle, "follow this path". At the bottom, "these joint angles, at this velocity". → [[robotics/12-motion-planning|Motion Planning]]
+**Plan** — decide what to do. At the top, "go to the kitchen". In the middle, "follow this path". At the bottom, "these joint angles, at this velocity". → [[robotics/13-motion-planning|Motion Planning]]
 
-**Act** — drive motors so the physical thing actually does it, against gravity, friction, and a load you didn't model. → [[robotics/03-actuators-and-motion|Actuators and Motion]], [[robotics/10-robot-control|Robot Control]]
+**Act** — drive motors so the physical thing actually does it, against gravity, friction, and a load you didn't model. → [[robotics/03-actuators-and-motion|Actuators and Motion]], [[robotics/11-robot-control|Robot Control]]
 
 **And then repeat, fast.** The loop runs continuously because the world moves, the model is wrong, and the last action didn't do exactly what you asked.
 
@@ -49,9 +49,9 @@ The honest framing, and it's worth internalising before anything else.
 
 **Four properties cause most of the difficulty:**
 
-**1. Everything is uncertain.** Sensors are noisy and biased. Actuators don't do exactly what you asked. Models are approximations. **There is no ground truth available to the robot** — only estimates. Which is why [[robotics/13-state-estimation-and-filtering|state estimation]] is a first-class subject rather than a detail.
+**1. Everything is uncertain.** Sensors are noisy and biased. Actuators don't do exactly what you asked. Models are approximations. **There is no ground truth available to the robot** — only estimates. Which is why [[robotics/14-state-estimation-and-filtering|state estimation]] is a first-class subject rather than a detail.
 
-**2. Time is a correctness constraint.** A control loop that misses its deadline doesn't run slower — it produces wrong output, because the maths assumed a fixed sample interval. → [[robotics/16-safety-and-real-time|Safety and Real-Time]]
+**2. Time is a correctness constraint.** A control loop that misses its deadline doesn't run slower — it produces wrong output, because the maths assumed a fixed sample interval. → [[robotics/17-safety-and-real-time|Safety and Real-Time]]
 
 **3. Physics doesn't accept invalid input.** You can't command infinite torque. You can't move a joint past its limit. You can't stop instantly. **Constraints are physical, not validation you can skip.**
 
@@ -77,7 +77,7 @@ Real robot software is layered by **timescale**, and the layers have genuinely d
 
 **The rule that makes this work: the lower the layer, the faster, simpler, and more reliable it must be.** The bottom layer runs on a microcontroller or a real-time thread, has no dynamic allocation, and cannot be allowed to fail. The top layer can run in Python, take a second to think, and return "no plan found".
 
-**Safety lives at the bottom, always.** An emergency stop that goes through the planner is not an emergency stop. → [[robotics/16-safety-and-real-time|Safety and Real-Time]]
+**Safety lives at the bottom, always.** An emergency stop that goes through the planner is not an emergency stop. → [[robotics/17-safety-and-real-time|Safety and Real-Time]]
 
 This layering is also why [[architecture/04-distributed-systems/index|distributed-systems]] thinking shows up: a real robot is several computers (an MCU per joint, an onboard SBC, sometimes an offboard machine) exchanging messages with latency, partial failure, and no shared clock.
 
@@ -86,11 +86,11 @@ This layering is also why [[architecture/04-distributed-systems/index|distribute
 
 Almost every robotics problem is one of these, and naming which one you're on is most of getting unstuck:
 
-**"Where am I?"** — [[robotics/14-localisation-and-slam|localisation]], odometry, [[robotics/13-state-estimation-and-filtering|state estimation]]. Also "where is my hand?", which is [[robotics/05-forward-kinematics-and-dh-parameters|forward kinematics]].
+**"Where am I?"** — [[robotics/15-localisation-and-slam|localisation]], odometry, [[robotics/14-state-estimation-and-filtering|state estimation]]. Also "where is my hand?", which is [[robotics/06-forward-kinematics-and-dh-parameters|forward kinematics]].
 
-**"How do I get there?"** — [[robotics/12-motion-planning|motion planning]], trajectory generation, and [[robotics/06-inverse-kinematics|inverse kinematics]] for "what joint angles put the gripper *there*".
+**"How do I get there?"** — [[robotics/13-motion-planning|motion planning]], trajectory generation, and [[robotics/07-inverse-kinematics|inverse kinematics]] for "what joint angles put the gripper *there*".
 
-**"How do I make the hardware do it?"** — [[robotics/10-robot-control|control]], [[robotics/08-dynamics|dynamics]], and the [[control-theory/index|control theory]] underneath.
+**"How do I make the hardware do it?"** — [[robotics/11-robot-control|control]], [[robotics/09-dynamics|dynamics]], and the [[control-theory/index|control theory]] underneath.
 
 ## Kinds of robot
 <!-- bite: a3f6ea18-241b-46d3-ba3d-9cb858bfd46f -->
@@ -118,11 +118,11 @@ The counting argument that underlies most of the kinematics notes.
 
 **So a general-purpose arm needs at least 6 joints.** That's why industrial arms are 6-axis, and it isn't a coincidence — it's the minimum to reach an arbitrary pose in the workspace.
 
-**7+ joints is redundant** — infinitely many joint configurations reach the same hand pose. That sounds like a problem and is actually a feature: the extra freedom lets you avoid obstacles, dodge [[robotics/07-jacobians-and-singularities|singularities]], or keep joints away from their limits while the hand stays put. It's why collaborative arms (UR, Franka, Kuka iiwa) are 7-axis and why the human arm is too.
+**7+ joints is redundant** — infinitely many joint configurations reach the same hand pose. That sounds like a problem and is actually a feature: the extra freedom lets you avoid obstacles, dodge [[robotics/08-jacobians-and-singularities|singularities]], or keep joints away from their limits while the hand stays put. It's why collaborative arms (UR, Franka, Kuka iiwa) are 7-axis and why the human arm is too.
 
 **Fewer than 6 means a restricted workspace.** A SCARA arm has 4 DOF and can only do "move in a plane and rotate about vertical" — which is exactly what pick-and-place needs, at much lower cost.
 
-**Mobile robots are often *underactuated*:** a car has 3 DOF in the plane ($x, y, \theta$) but only 2 controls (drive and steer). You cannot move sideways. **That's why parallel parking takes a manoeuvre** rather than a translation, and it's a genuine mathematical constraint called nonholonomy, not a limitation of the car. → [[robotics/12-motion-planning|Motion Planning]]
+**Mobile robots are often *underactuated*:** a car has 3 DOF in the plane ($x, y, \theta$) but only 2 controls (drive and steer). You cannot move sideways. **That's why parallel parking takes a manoeuvre** rather than a translation, and it's a genuine mathematical constraint called nonholonomy, not a limitation of the car. → [[robotics/13-motion-planning|Motion Planning]]
 
 ## What you actually build
 <!-- bite: a7deb6d6-d546-4494-825e-c4ef3da2a0ec -->
@@ -133,7 +133,7 @@ The gap between the subject and the practice.
 
 **Calibration is a bigger deal than it sounds.** Camera intrinsics, camera-to-robot extrinsics, joint zero offsets, wheel radius and track width. **A 1° error in a joint zero is a centimetre of error at the end of a metre-long arm**, and no amount of clever control fixes a wrong model.
 
-**Coordinate frames cause more bugs than anything else.** World, base, joint, tool, camera, map, odom — every one is a frame, and getting the transform between two of them backwards produces a robot that confidently moves in exactly the wrong direction. ROS has a whole subsystem (`tf2`) for nothing but bookkeeping frames, which tells you how common the problem is. → [[robotics/04-rigid-body-transforms|Rigid Body Transforms]]
+**Coordinate frames cause more bugs than anything else.** World, base, joint, tool, camera, map, odom — every one is a frame, and getting the transform between two of them backwards produces a robot that confidently moves in exactly the wrong direction. ROS has a whole subsystem (`tf2`) for nothing but bookkeeping frames, which tells you how common the problem is. → [[robotics/05-rigid-body-transforms|Rigid Body Transforms]]
 
 ## Reading this track
 <!-- bite: 44487133-8da2-4be8-a29a-2187614e8a6b -->
@@ -148,14 +148,14 @@ The gap between the subject and the practice.
 
 **13–14 are the engineering around it** — the software architecture and the safety obligations.
 
-**Prerequisites:** linear algebra (matrices, rotations, eigenvalues), calculus, and [[control-theory/index|control theory]] for notes 08–10. The control track carries the feedback theory this domain applies.
+**Prerequisites:** linear algebra (matrices, rotations, eigenvalues), calculus, and [[control-theory/index|control theory]] for notes 09–11. The control track carries the feedback theory this domain applies.
 
 ---
 
 ## Related
 <!-- bite: 5a1036e0-1425-47c8-932c-18096386acec -->
 - [[robotics/02-sensors-and-perception|Sensors and Perception]] — the sense half
-- [[robotics/10-robot-control|Robot Control]] — the act half
+- [[robotics/11-robot-control|Robot Control]] — the act half
 - [[control-theory/index|Control Theory]] — the theory underneath all of it
 - [[robotics/index|Robotics map]]
 

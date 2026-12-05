@@ -12,7 +12,33 @@ Pick your course below. Its page lists the topics from the departmental course o
 
 This is the old curriculum. Students admitted under the newer COREN-aligned curriculum have a different course list.
 
-## 400 Level · First semester
+## 300L · First semester
+
+- [[old-unilag-systems-engineering/300l/geg-311-calculus-of-several-variables|GEG 311 Calculus of Several Variables]]
+- [[old-unilag-systems-engineering/300l/ssg-311-mathematical-modelling-for-artificial-intelligence-systems|SSG 311 Mathematical Modelling for Artificial Intelligence Systems]]
+- [[old-unilag-systems-engineering/300l/ssg-317-operations-research-i|SSG 317 Operations Research I]]
+- [[old-unilag-systems-engineering/300l/ssg-335-introductory-robotic-systems|SSG 335 Introductory Robotic Systems]]
+- [[old-unilag-systems-engineering/300l/ssg-336-robotics-laboratory-i|SSG 336 Robotics Laboratory I]]
+- [[old-unilag-systems-engineering/300l/eeg-315-electronics-circuits-i-laboratory|EEG 315 Electronics Circuits I Laboratory]]
+- [[old-unilag-systems-engineering/300l/eeg-317-instrumentation-and-measurement|EEG 317 Instrumentation and Measurement]]
+- [[old-unilag-systems-engineering/300l/eeg-335-electronics-circuits-i|EEG 335 Electronics Circuits I]]
+- [[old-unilag-systems-engineering/300l/meg-311-mechanical-engineering-technology|MEG 311 Mechanical Engineering Technology]]
+- [[old-unilag-systems-engineering/300l/gst-307-entrepreneurship-and-corporate-governance-i|GST 307 Entrepreneurship and Corporate Governance I]]
+
+## 300L · Second semester
+
+- [[old-unilag-systems-engineering/300l/geg-322-operational-methods-i|GEG 322 Operational Methods I]]
+- [[old-unilag-systems-engineering/300l/ssg-320-rigid-body-dynamics|SSG 320 Rigid Body Dynamics]]
+- [[old-unilag-systems-engineering/300l/ssg-321-introduction-to-continuum-mechanics|SSG 321 Introduction to Continuum Mechanics]]
+- [[old-unilag-systems-engineering/300l/ssg-322-control-theory-i|SSG 322 Control Theory I]]
+- [[old-unilag-systems-engineering/300l/ssg-324-algorithms-and-data-structures|SSG 324 Algorithms and Data Structures]]
+- [[old-unilag-systems-engineering/300l/ssg-326-engineering-materials-and-the-environment|SSG 326 Engineering Materials and the Environment]]
+- [[old-unilag-systems-engineering/300l/ssg-328-operations-research-ii|SSG 328 Operations Research II]]
+- [[old-unilag-systems-engineering/300l/ssg-340-technical-computing-laboratory|SSG 340 Technical Computing Laboratory]]
+- [[old-unilag-systems-engineering/300l/ssg-342-control-laboratory-i|SSG 342 Control Laboratory I]]
+- [[old-unilag-systems-engineering/300l/ssg-348-industrial-engineering|SSG 348 Industrial Engineering]]
+
+## 400L · First semester
 
 - [[old-unilag-systems-engineering/400l/geg-411-technical-communications|GEG 411 Technical Communications]]
 - [[old-unilag-systems-engineering/400l/geg-412-numerical-methods-in-engineering|GEG 412 Numerical Methods in Engineering]]
@@ -29,11 +55,11 @@ This is the old curriculum. Students admitted under the newer COREN-aligned curr
 - [[old-unilag-systems-engineering/400l/ssg-438-bio-inspired-computing|SSG 438 Bio-Inspired Computing]]
 - [[old-unilag-systems-engineering/400l/ssg-439-production-planning-and-inventory-control|SSG 439 Production Planning and Inventory Control]]
 
-## 400 Level · Second semester
+## 400L · Second semester
 
 - [[old-unilag-systems-engineering/400l/siw-400-industrial-training|SIW 400 Industrial Training]]
 
-## 500 Level · First semester
+## 500L · First semester
 
 - [[old-unilag-systems-engineering/500l/ecn-451-engineering-economics|ECN 451 Engineering Economics]]
 - [[old-unilag-systems-engineering/500l/ssg-511-computer-graphics|SSG 511 Computer Graphics]]
@@ -48,7 +74,7 @@ This is the old curriculum. Students admitted under the newer COREN-aligned curr
 - [[old-unilag-systems-engineering/500l/ssg-535-introduction-to-machine-learning|SSG 535 Introduction to Machine Learning]]
 - [[old-unilag-systems-engineering/500l/ssg-537-human-factors-engineering-and-ergonomics|SSG 537 Human Factors Engineering and Ergonomics]]
 
-## 500 Level · Second semester
+## 500L · Second semester
 
 - [[old-unilag-systems-engineering/500l/cil-524-introduction-to-engineering-contract|CIL 524 Introduction to Engineering Contract]]
 - [[old-unilag-systems-engineering/500l/bus-430-management-for-engineers|BUS 430 Management for Engineers]]
@@ -67,4 +93,4 @@ This is the old curriculum. Students admitted under the newer COREN-aligned curr
 
 ## About this guide
 
-The course list, units, status and outlines come from the department's programme document for the old curriculum (Section 8, the courses by level, and Section 9, the course content). Lecturers and staff are left out on purpose. Levels in the guide so far: 400, 500.
+The course list, units, status and outlines come from the department's programme document for the old curriculum (Section 8, the courses by level, and Section 9, the course content). Lecturers and staff are left out on purpose. Levels in the guide so far: 300, 400, 500.

@@ -56,14 +56,15 @@ Read in the order below. Inside each folder, the file numbers follow this order.
 14. [[dsa/02-data-structures/09-graphs/05-traversal/index|Graph Traversal]]: exploring a graph, going deep first (DFS) or wide first (BFS).
 15. [[dsa/02-data-structures/09-graphs/06-algorithms/index|Graph Algorithms]]: shortest routes, putting tasks in a valid order, and connecting everything as cheaply as possible.
 16. [[dsa/02-data-structures/10-union-find|10 — Union-Find / Disjoint Set Union]]: quickly tracking which items belong to the same group.
+17. [[dsa/02-data-structures/11-sparse-matrices|11 — Sparse Matrices]]: coming soon — storing matrices that are mostly zeros.
 
 ### Step 6: Classic algorithms
 
-17. [[dsa/03-algorithms/03-searching/index|Searching]]: looking through items one by one, and halving the search each time (binary search).
-18. [[dsa/03-algorithms/04-divide-and-conquer|04 — Divide and Conquer]]: splitting a problem in half, solving each half, and combining the answers.
-19. [[dsa/03-algorithms/05-sorting/index|Sorting]]: putting things in order, and why some methods are much faster than others. The fast ones are divide and conquer.
-20. [[dsa/03-algorithms/06-greedy-algorithms/index|Greedy Algorithms]]: taking the best-looking choice at each step, and when that's safe.
-21. [[dsa/03-algorithms/07-dynamic-programming/index|Dynamic Programming]]: remembering answers to smaller problems so you never solve the same one twice.
+18. [[dsa/03-algorithms/03-searching/index|Searching]]: looking through items one by one, and halving the search each time (binary search).
+19. [[dsa/03-algorithms/04-divide-and-conquer|04 — Divide and Conquer]]: splitting a problem in half, solving each half, and combining the answers.
+20. [[dsa/03-algorithms/05-sorting/index|Sorting]]: putting things in order, and why some methods are much faster than others. The fast ones are divide and conquer.
+21. [[dsa/03-algorithms/06-greedy-algorithms/index|Greedy Algorithms]]: taking the best-looking choice at each step, and when that's safe.
+22. [[dsa/03-algorithms/07-dynamic-programming/index|Dynamic Programming]]: remembering answers to smaller problems so you never solve the same one twice.
 
 ### Step 7: Extra techniques (read as needed)
 
@@ -77,7 +78,7 @@ Read in the order below. Inside each folder, the file numbers follow this order.
 ## Practice
 
 - **Question banks:** every lesson has a matching `-qb` note: short questions with hidden answers, for testing yourself without looking. Start with [[dsa/01-loops-and-what-they-cost-qb|Loops and What They Cost: question bank]]. The method is explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].
-22. [[dsa/04-patterns/index|LeetCode Patterns]]: 15 techniques that keep coming up in problems, such as two pointers and sliding window. Recognising which one a problem needs is most of the battle. Do these after Step 6.
+23. [[dsa/04-patterns/index|LeetCode Patterns]]: 15 techniques that keep coming up in problems, such as two pointers and sliding window. Recognising which one a problem needs is most of the battle. Do these after Step 6.
 - **Problems:** [[dsa/neetcode-150/index|NeetCode 150]] has all 150 problems from a well-known practice list, each worked through and linked to the lesson behind it.
 - **Interviews:** [[dsa/interview/index|DSA interview prep]], and the [[dsa/neetcode-150/interview-playbook|interview playbook]] for a step-by-step process to use in a coding interview.
 

@@ -16,7 +16,7 @@ $$\frac{d\mathbf{y}}{dt} = \mathbf{f}(t, \mathbf{y}), \qquad \mathbf{y}(t_0) = \
 **This is what simulation *is*:**
 
 - **[[control-theory/33-state-space-1|Control systems]]** — $\dot{x} = Ax + Bu$
-- **[[robotics/08-dynamics|Robot dynamics]]** — $M\ddot{q} + C\dot{q} + g = \tau$
+- **[[robotics/09-dynamics|Robot dynamics]]** — $M\ddot{q} + C\dot{q} + g = \tau$
 - **Orbital mechanics, molecular dynamics, chemical kinetics**
 - **Circuit simulation** — SPICE is an ODE solver
 - **Epidemic models, population dynamics**
@@ -177,7 +177,7 @@ $$y'' = f(x,y,y'), \qquad y(a)=\alpha,\ y(b)=\beta$$
 
 **Check convergence.** Halve the tolerance; the answer should change by less than the tolerance. **If it doesn't, don't trust it.**
 
-**Beware discontinuities.** A force that switches abruptly (contact, friction reversal, a control saturating) breaks the smoothness every high-order method assumes. **Detect the event, stop, restart** — don't integrate through it. This is a common source of mysterious inaccuracy in [[robotics/10-robot-control|robot simulation]].
+**Beware discontinuities.** A force that switches abruptly (contact, friction reversal, a control saturating) breaks the smoothness every high-order method assumes. **Detect the event, stop, restart** — don't integrate through it. This is a common source of mysterious inaccuracy in [[robotics/11-robot-control|robot simulation]].
 
 ---
 
@@ -185,7 +185,7 @@ $$y'' = f(x,y,y'), \qquad y(a)=\alpha,\ y(b)=\beta$$
 <!-- bite: aca0c144-4fea-4ed4-b891-c4913e9eb9fe -->
 - [[mathematics/07-applied-and-computational/01-numerical-methods/11-partial-differential-equations|PDEs]] — the same, with space as well as time
 - [[control-theory/48-digital-control-1|Digital Control]] — discretisation from the control side
-- [[robotics/08-dynamics|Robot Dynamics]] — what gets integrated
+- [[robotics/09-dynamics|Robot Dynamics]] — what gets integrated
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson

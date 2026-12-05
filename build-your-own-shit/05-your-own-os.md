@@ -25,10 +25,10 @@ By the end **it boots from a USB stick on a real machine.** That's the hook, and
 | You should know | Where |
 |---|---|
 | **C**, thoroughly — pointers, memory layout, `volatile`, UB | [[languages/04-c/index\|the C course]] |
-| **The boot chain** | [[os/13-boot-and-init\|os/12]] |
+| **The boot chain** | [[os/14-boot-and-init\|os/12]] |
 | **Virtual memory and page tables** | [[os/04-virtual-memory\|os/04]] — **the hardest milestone depends on this** |
 | **Processes, context switching** | [[os/02-processes-and-threads\|os/02]] · [[os/03-scheduling\|os/03]] |
-| **Interrupts, syscalls, the ABI** | [[os/10-syscalls-interrupts-and-the-abi\|os/09]] |
+| **Interrupts, syscalls, the ABI** | [[os/11-syscalls-interrupts-and-the-abi\|os/09]] |
 | **Some x86-64 assembly** | not covered in the vault — see the gaps note in [[os/index\|os/index]] |
 
 **You'll also need the [OSDev Wiki](https://wiki.osdev.org)**, which is the canonical reference and effectively the specification for this project. [Philipp Oppermann's *Writing an OS in Rust*](https://os.phil-opp.com) is the best modern tutorial in any language.
@@ -44,7 +44,7 @@ x86_64-elf-gcc          # a cross-compiler, built or installed
 clang --target=x86_64-elf -ffreestanding -nostdlib -mno-red-zone
 ```
 
-`-ffreestanding` says "no standard library, no assumptions". `-mno-red-zone` is **mandatory for kernel code** — the [[os/10-syscalls-interrupts-and-the-abi|red zone]] is 128 bytes below the stack pointer that leaf functions may use, and an interrupt handler will silently corrupt it.
+`-ffreestanding` says "no standard library, no assumptions". `-mno-red-zone` is **mandatory for kernel code** — the [[os/11-syscalls-interrupts-and-the-abi|red zone]] is 128 bytes below the stack pointer that leaf functions may use, and an interrupt handler will silently corrupt it.
 
 **QEMU**, and use it for everything:
 
@@ -84,7 +84,7 @@ Two descriptor tables the CPU requires.
 
 **GDT** (Global Descriptor Table) — memory segments. In 64-bit mode segmentation is mostly vestigial, so you need a minimal flat GDT plus a **TSS** (Task State Segment) that holds the kernel stack pointer used when an interrupt arrives from user mode.
 
-**IDT** (Interrupt Descriptor Table) — 256 entries mapping interrupt vectors to handler addresses. → [[os/10-syscalls-interrupts-and-the-abi|Syscalls and Interrupts]]
+**IDT** (Interrupt Descriptor Table) — 256 entries mapping interrupt vectors to handler addresses. → [[os/11-syscalls-interrupts-and-the-abi|Syscalls and Interrupts]]
 
 **Test:** load both without the machine resetting. Then deliberately divide by zero and see your handler run.
 
@@ -268,6 +268,6 @@ This is the natural endpoint of [[build-your-own-shit/07-your-own-shell|the shel
 <!-- bite: 9db9da0c-a884-4b85-a367-3992abb420ca -->
 - [[os/index|Operating Systems]] — the whole domain, written to unblock this
 - [[os/04-virtual-memory|Virtual Memory]] — the hardest milestone
-- [[os/10-syscalls-interrupts-and-the-abi|Syscalls, Interrupts and the ABI]] — milestones 2, 3 and 8
+- [[os/11-syscalls-interrupts-and-the-abi|Syscalls, Interrupts and the ABI]] — milestones 2, 3 and 8
 - [[languages/04-c/index|C]] — the language most of this is written in
 - [[build-your-own-shit/index|build-your-own-shit]]

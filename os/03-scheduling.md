@@ -265,7 +265,7 @@ Try each one before you open the answer.
 ## Related
 <!-- bite: 8c24f9f4-f8c0-432e-994e-a5b48c1d1835 -->
 - [[os/02-processes-and-threads|Processes and Threads]] — what's being scheduled
-- [[os/12-isolation-and-containers|Isolation and Containers]] — cgroups in full
+- [[os/13-isolation-and-containers|Isolation and Containers]] — cgroups in full
 - [[os/06-concurrency-primitives|Concurrency Primitives]] — blocking, and priority inheritance
 - [[languages/02-go/13-performance-and-runtime|Go: the G-M-P scheduler]] — a user-space scheduler on top of this
 - [[os/index|OS course map]]

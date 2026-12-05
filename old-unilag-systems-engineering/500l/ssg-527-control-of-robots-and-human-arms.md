@@ -15,14 +15,14 @@ kind: guide
 
 1. [[robotics/03-actuators-and-motion|Robot actuation]]
 2. [[mechatronics/29-serial-and-parallel-manipulators|Robot arm design]]
-3. [[robotics/08-dynamics|Identifying actuator dynamics]]
-4. [[robotics/08-dynamics|Identifying joint dynamics]]
-5. [[robotics/09-kinematic-calibration|Kinematic calibration]]
-6. [[robotics/08-dynamics|Inertial parameter estimation]]
-7. [[robotics/08-dynamics|Model-based position control]]
-8. [[robotics/08-dynamics|Model-based force control]]
-9. [[robotics/11-human-operator-dynamics|Human operator dynamics]]
-10. [[robotics/10-robot-control|Teleoperation]]
+3. [[robotics/09-dynamics|Identifying actuator dynamics]]
+4. [[robotics/09-dynamics|Identifying joint dynamics]]
+5. [[robotics/10-kinematic-calibration|Kinematic calibration]]
+6. [[robotics/09-dynamics|Inertial parameter estimation]]
+7. [[robotics/09-dynamics|Model-based position control]]
+8. [[robotics/09-dynamics|Model-based force control]]
+9. [[robotics/12-human-operator-dynamics|Human operator dynamics]]
+10. [[robotics/11-robot-control|Teleoperation]]
 
 ## About this page
 

@@ -151,7 +151,7 @@ You can use Little's law and the M/M/1 formulas, and explain why utilisation nea
 <!-- bite: 5fdab3db-c985-46c8-89d3-370e144d0b40 -->
 
 - [[systems-simulation/index|Systems simulation map]]
-- [[operations-research/12-queueing-theory|Queueing Theory]]: the same formulas from the operations research side.
+- [[operations-research/17-queueing-theory|Queueing Theory]]: the same formulas from the operations research side.
 
 ## About this lesson
 <!-- bite: cd689b66-0946-4833-8ddb-70e301608724 -->

@@ -5,7 +5,7 @@ kind: guide
 
 # SSG 560: Final Year Project II
 
-**This page lists every topic in SSG 560's course outline, and each topic links to the lesson that teaches it.**
+**SSG 560 has no list of topics to study, so this page gives its details and how it runs.**
 
 - **Level:** 500 Level, second semester
 - **Units:** 3

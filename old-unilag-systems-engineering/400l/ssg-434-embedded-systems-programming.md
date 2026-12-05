@@ -15,7 +15,7 @@ kind: guide
 
 1. [[computer-architecture/05-macro-assemblers-and-conditional-assembly|Macro-assemblers]]
 2. [[computer-architecture/05-macro-assemblers-and-conditional-assembly|Conditional assembly]]
-3. [[os/09-io-models|Access methods for I/O devices]]
+3. [[os/10-io-models|Access methods for I/O devices]]
 4. [[os/08-job-control-languages|Job control languages]]
 5. [[os/07-filesystems-and-storage|File structures]]
 6. [[os/07-filesystems-and-storage|File and storage management]]

@@ -29,7 +29,7 @@ kind: guide
 14. [[engineering-design-and-prototyping/31-reliability|Reliability models]]
 15. [[reliability-engineering/06-non-maintained-systems|Non-maintained systems]]
 16. [[reliability-engineering/07-maintained-systems|Maintained systems]]
-17. [[reliability-engineering/08-reliability-evaluation-methods|Evaluation methods]]
+17. [[reliability-engineering/09-reliability-evaluation-methods|Evaluation methods]]
 
 ## About this page
 

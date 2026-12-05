@@ -21,6 +21,7 @@ Ordered so each builds on the last: dynamic arrays assume arrays, graph searchin
 8. [[08-tries|08 — Tries / Prefix Trees]] — shared prefixes, and trading memory for prefix queries
 9. [[09-graphs/index|Graphs]] — vertices and edges, adjacency list vs. matrix, and the space/time tradeoff between them
 10. [[10-union-find|10 — Union-Find / Disjoint Set Union]] — dynamic connectivity, path compression, and union by rank
+11. [[11-sparse-matrices|11 — Sparse Matrices]] — coming soon — storing matrices that are mostly zeros
 
 ## Question banks
 

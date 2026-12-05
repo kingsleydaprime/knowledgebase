@@ -16,7 +16,7 @@
 1. **A window and an input event loop** — SDL3, GLFW, or raw platform APIs
 2. **A render backend** — OpenGL or WebGPU to start; Vulkan/DX12 if you want the pain → [[computer-graphics/32-the-gpu-graphics-pipeline|the GPU pipeline]]
 3. **The game loop with a fixed timestep** → [[game-development/02-engines-and-the-game-loop|note 02]]. **Get this right first; everything else depends on it**
-4. **Maths** — vectors, matrices, quaternions → [[robotics/04-rigid-body-transforms|transforms]]
+4. **Maths** — vectors, matrices, quaternions → [[robotics/05-rigid-body-transforms|transforms]]
 5. **A scene representation** — a hierarchy, or an ECS
 6. **Asset loading** — images, meshes (glTF), audio
 7. **Collision and physics** → [[game-development/04-game-physics|note 04]]

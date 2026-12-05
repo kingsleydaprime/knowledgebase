@@ -17,7 +17,7 @@ A linear system is a set of equations that must all be true at once, and this le
 | [[continuum-mechanics/13-computational-methods-and-fem\|FEM]] | $Ku = f$ — often millions of unknowns |
 | [[mathematics/07-applied-and-computational/01-numerical-methods/11-partial-differential-equations\|Implicit PDE solvers]] | a linear solve per time step |
 | Least squares / regression | the normal equations |
-| [[robotics/13-state-estimation-and-filtering\|Kalman filter]] | a solve in the gain computation |
+| [[robotics/14-state-estimation-and-filtering\|Kalman filter]] | a solve in the gain computation |
 | [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization\|Second-order optimisation]] | $H\Delta x = -\nabla f$ |
 
 **If you optimise one thing in a scientific code, it's usually the linear solve.**

@@ -40,6 +40,7 @@ Every course goes from beginner to advanced.
 8. [[languages/08-swift/index|Swift]]: 12 notes. Optionals (values that might be missing), memory management, protocols, and safe concurrency. The language for iOS.
 9. [[languages/09-kotlin/index|Kotlin]]: 8 notes. What carries over from Java, safety from missing values, and coroutines. Short, because the Java course covers the shared platform.
 10. [[languages/10-dart/index|Dart]]: 6 notes. How hot reload works, safety from missing values, and how Dart runs several things at once. Written for Flutter.
+11. [[languages/11-matlab/index|MATLAB]]: 7 lessons, all coming soon. The environment, m-files, programming, plotting, toolboxes and symbolic maths, from the SSG 340 outline.
 
 ## Practice
 

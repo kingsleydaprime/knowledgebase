@@ -131,7 +131,7 @@ That assumption fails constantly in practice. Several devices raise interrupts i
 | `1010` | 2 | 1 |
 | `1111` | 3 | 1 |
 
-**Interrupt controllers are priority encoders.** When the disk and the timer and the network card all interrupt at once, a priority encoder decides which the CPU services first. You will meet this again as interrupt handling in [[os/10-syscalls-interrupts-and-the-abi|os/syscalls and interrupts]].
+**Interrupt controllers are priority encoders.** When the disk and the timer and the network card all interrupt at once, a priority encoder decides which the CPU services first. You will meet this again as interrupt handling in [[os/11-syscalls-interrupts-and-the-abi|os/syscalls and interrupts]].
 
 ---
 
@@ -468,7 +468,7 @@ So <strong>larger, power-of-two-sized, properly aligned regions are cheaper to d
 - [[how-computers-work/04-logic/04-universal-gates|Module 18]] — the other universality result
 - [[how-computers-work/06-memory/03-memory-technology|Module 24]] — where hierarchical decoding returns
 - [[dsa/02-data-structures/01-arrays|dsa/arrays]] — the O(1) indexing this module explains
-- [[os/10-syscalls-interrupts-and-the-abi|os/syscalls and interrupts]] — priority encoders as interrupt controllers
+- [[os/11-syscalls-interrupts-and-the-abi|os/syscalls and interrupts]] — priority encoders as interrupt controllers
 
 ## About this lesson
 <!-- bite: 970bb1db-4dc6-4d67-95a4-8feaee081144 -->

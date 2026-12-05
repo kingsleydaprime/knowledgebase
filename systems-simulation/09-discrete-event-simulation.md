@@ -137,7 +137,7 @@ You can name the four building blocks and step a small event list by hand. **Nex
 <!-- bite: 6465f345-5287-416a-bb66-c1968be53310 -->
 
 - [[systems-simulation/index|Systems simulation map]]
-- [[operations-research/12-queueing-theory|Queueing Theory]]: the formulas behind queues, from the operations research side.
+- [[operations-research/17-queueing-theory|Queueing Theory]]: the formulas behind queues, from the operations research side.
 
 ## About this lesson
 <!-- bite: 48629771-2e89-4595-9bc3-167eecbe73fc -->

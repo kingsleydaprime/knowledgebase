@@ -307,7 +307,7 @@ Next, [[mechatronics/36-multi-fingered-grasping|Multi-Fingered Grasping]] looks 
 ## Related
 <!-- bite: ed528611-771e-4c3e-bd12-6c1bb3015563 -->
 
-- [[robotics/08-dynamics|Robotics: Dynamics]]: robot dynamics in 3-D.
+- [[robotics/09-dynamics|Robotics: Dynamics]]: robot dynamics in 3-D.
 - [[mechatronics/16-rotational-systems|Rotational Systems]]: the same inertia–spring–damper physics on a shaft.
 - [[control-theory/index|Control Theory]]: what to do with a state-space model.
 

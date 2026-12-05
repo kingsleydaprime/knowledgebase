@@ -57,7 +57,7 @@ $$\int_{-1}^{1}f(x)dx \approx \sum_{i=1}^{n} w_i f(x_i)$$
 
 **This is why FEM uses Gauss points.** A quadratic element's stiffness integrand is degree 4-ish, so **2×2 Gauss points suffice in 2D** — and that's exactly what FEM codes use. → [[continuum-mechanics/13-computational-methods-and-fem|FEM]]
 
-**Variants for awkward integrands:** Gauss–Chebyshev, Gauss–Laguerre (infinite range with $e^{-x}$ weight), Gauss–Hermite ($e^{-x^2}$ weight — **used for Gaussian expectations in ML and in the [[robotics/13-state-estimation-and-filtering|unscented Kalman filter]]**).
+**Variants for awkward integrands:** Gauss–Chebyshev, Gauss–Laguerre (infinite range with $e^{-x}$ weight), Gauss–Hermite ($e^{-x^2}$ weight — **used for Gaussian expectations in ML and in the [[robotics/14-state-estimation-and-filtering|unscented Kalman filter]]**).
 
 **Gauss–Kronrod** extends an $n$-point Gauss rule with $n+1$ more points, **reusing the originals**, giving a higher-order estimate and therefore an error estimate for free. **This is what adaptive quadrature routines are built on** — `scipy.integrate.quad` is QUADPACK, which is Gauss–Kronrod.
 

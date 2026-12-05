@@ -18,7 +18,7 @@ id: 830bda39-16fe-44ee-a52a-6377edb693ae
 
 - **C, and pointers you're comfortable with** → [[languages/04-c/index|C]]
 - **What the stack and heap actually are** → [[os/05-memory-allocation|memory allocation]]
-- **`sbrk` or `mmap`** — how a process asks the kernel for memory → [[os/10-syscalls-interrupts-and-the-abi|syscalls]]
+- **`sbrk` or `mmap`** — how a process asks the kernel for memory → [[os/11-syscalls-interrupts-and-the-abi|syscalls]]
 - Helpful: [[computer-architecture/09-the-memory-hierarchy|the memory hierarchy]]
 
 **C is the natural language** — you need raw pointers and pointer arithmetic. Rust with `unsafe` works and fights you productively.
@@ -84,7 +84,7 @@ Segregate free lists by size to avoid walking a long list for a small request. T
 
 **Alignment.** If your header is 24 bytes, payloads land at 24-byte offsets — misaligned. Round the header up.
 
-**`LD_PRELOAD` bootstrapping.** The dynamic linker may call `malloc` before your allocator initialises. A small static buffer for early allocations is the usual fix, and hitting this is instructive about how processes start → [[os/13-boot-and-init|boot and init]].
+**`LD_PRELOAD` bootstrapping.** The dynamic linker may call `malloc` before your allocator initialises. A small static buffer for early allocations is the usual fix, and hitting this is instructive about how processes start → [[os/14-boot-and-init|boot and init]].
 
 **Freeing a pointer you didn't allocate**, or twice. Real allocators detect some of this; yours will corrupt silently. **A magic number in the header catches it cheaply.**
 

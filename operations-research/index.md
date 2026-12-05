@@ -21,13 +21,13 @@ By the end you will be able to:
 
 ## Where to start
 
-**Before you start:** school algebra (straight lines, simultaneous equations), basic probability (averages and chances), and enough Python to run a script. Notes 09 and 13 also need [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives|derivatives]], and [[mathematics/04-linear-algebra/index|linear algebra]] helps from note 03.
+**Before you start:** school algebra (straight lines, simultaneous equations), basic probability (averages and chances), and enough Python to run a script. Notes 09 and 18 also need [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives|derivatives]], and [[mathematics/04-linear-algebra/index|linear algebra]] helps from note 03.
 
 **Tools:** Python with SciPy (`uv` or `pip install scipy`). It includes a free, professional-grade solver, so nothing here needs a paid licence.
 
 Notes 02–05 build strictly in order. After that, each note lists what it needs, so you can choose. Read 12 before 14.
 
-**You don't have to read all 14.** After note 02 you can already solve real problems. After 05 you know linear programming properly. After 07 you can model most scheduling, routing and planning problems. And note 12 on its own is the most useful one for a software engineer.
+**You don't have to read all 14.** After note 02 you can already solve real problems. After 05 you know linear programming properly. After 07 you can model most scheduling, routing and planning problems. And note 17 on its own is the most useful one for a software engineer.
 
 ### Getting oriented
 
@@ -46,14 +46,19 @@ Notes 02–05 build strictly in order. After that, each note lists what it needs
 7. [[operations-research/07-integer-programming|Integer Programming]]: decisions that must be whole numbers or yes/no, why rounding doesn't work, and how solvers search.
 8. [[operations-research/08-dynamic-programming|Dynamic Programming]]: decisions made in stages over time, solved by working backwards.
 9. [[operations-research/09-nonlinear-optimisation|Nonlinear Optimisation]]: when the goal or limits curve, with an example of choosing a low-risk investment mix.
-10. [[operations-research/10-heuristics-and-metaheuristics|Heuristics and Metaheuristics]]: quick methods that find good answers to problems too big to solve exactly, and how to judge them honestly.
+10. [[operations-research/10-direct-search-and-the-complex-method|Direct Search and the Complex Method]]: coming soon — searching for an optimum without derivatives, and Box's complex method.
+11. [[operations-research/11-separable-programming|Separable Programming]]: coming soon — approximating a separable non-linear program with straight-line pieces.
+12. [[operations-research/12-sumt|SUMT]]: coming soon — turning a constrained problem into a run of unconstrained ones with penalty terms.
+13. [[operations-research/13-heuristics-and-metaheuristics|Heuristics and Metaheuristics]]: quick methods that find good answers to problems too big to solve exactly, and how to judge them honestly.
 
 ### Uncertainty
 
-11. [[operations-research/11-decision-analysis-and-game-theory|Decision Analysis and Game Theory]]: decision trees, what extra information is worth, attitudes to risk, and games against an opponent.
-12. [[operations-research/12-queueing-theory|Queueing Theory]]: waiting in line, maths version. Why waiting times explode as a system gets close to full, and why one shared queue beats several.
-13. [[operations-research/13-inventory-models|Inventory Models]]: how much stock to order and when, and how much spare to keep.
-14. [[operations-research/14-simulation|Simulation]]: running thousands of random trials on a computer when the maths is too hard, and checking the results against theory.
+14. [[operations-research/14-decision-analysis-and-game-theory|Decision Analysis and Game Theory]]: decision trees, what extra information is worth, attitudes to risk, and games against an opponent.
+15. [[operations-research/15-the-analytic-hierarchy-process|The Analytic Hierarchy Process]]: coming soon — ranking options by pairwise comparisons and weights.
+16. [[operations-research/16-decision-support-systems|Decision Support Systems]]: coming soon — information systems that help managers decide.
+17. [[operations-research/17-queueing-theory|Queueing Theory]]: waiting in line, maths version. Why waiting times explode as a system gets close to full, and why one shared queue beats several.
+18. [[operations-research/18-inventory-models|Inventory Models]]: how much stock to order and when, and how much spare to keep.
+19. [[operations-research/19-simulation|Simulation]]: running thousands of random trials on a computer when the maths is too hard, and checking the results against theory.
 
 ## Practice
 
@@ -65,8 +70,8 @@ Notes 02–05 build strictly in order. After that, each note lists what it needs
 2. **For a linear program, the best answer is always at a corner.** → [[operations-research/03-the-geometry-of-linear-programs|03]]
 3. **Rounding a fractional answer to whole numbers can be badly wrong,** or not even allowed. → [[operations-research/07-integer-programming|07]]
 4. **A better-written model beats a faster computer.** → [[operations-research/07-integer-programming|07]]
-5. **Waiting times shoot up as a system nears full capacity.** A server at 90% busy has far longer queues than one at 80%. → [[operations-research/12-queueing-theory|12]]
-6. **One shared queue beats separate queues** for each server. → [[operations-research/12-queueing-theory|12]]
+5. **Waiting times shoot up as a system nears full capacity.** A server at 90% busy has far longer queues than one at 80%. → [[operations-research/17-queueing-theory|17]]
+6. **One shared queue beats separate queues** for each server. → [[operations-research/17-queueing-theory|17]]
 
 ## Related
 
@@ -80,11 +85,11 @@ Notes 02–05 build strictly in order. After that, each note lists what it needs
 ## About this course
 
 - **Size:** 14 notes, about 40,000 words, written in November 2026.
-- **Where it came from:** standard textbooks and solver documentation, not real operations research work. The examples using only Python's standard library (notes 04, 08, 10, 12, 13 and 14) were run and their output checked.
+- **Where it came from:** standard textbooks and solver documentation, not real operations research work. The examples using only Python's standard library (notes 04, 08, 13, 17, 18 and 19) were run and their output checked.
 - **Still to run:** SciPy couldn't be installed when this was written, so these scripts were checked by hand but never executed. Run each with `uv run --with scipy python <file>.py`, compare with the expected output in its note, and tick it off here:
   - [ ] `product_mix.py`: [[operations-research/02-formulating-linear-programs|note 02]]
   - [ ] `duality.py`: [[operations-research/05-duality-and-sensitivity|note 05]]
   - [ ] `networks.py`: [[operations-research/06-network-models|note 06]]
   - [ ] `branch_and_bound.py`: [[operations-research/07-integer-programming|note 07]]
   - [ ] `kkt.py`: [[operations-research/09-nonlinear-optimisation|note 09]]
-  - [ ] `game.py`: [[operations-research/11-decision-analysis-and-game-theory|note 11]]
+  - [ ] `game.py`: [[operations-research/14-decision-analysis-and-game-theory|note 14]]

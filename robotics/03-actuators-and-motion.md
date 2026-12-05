@@ -104,7 +104,7 @@ Which is why precision arms use harmonic drives despite the cost, and why a chea
 
 **Reflected inertia scales as $N^2$.** A high reduction makes the load feel enormously heavier to the motor, which is good for holding a load and bad for backdrivability.
 
-**Backdrivability matters for safety.** A worm gear self-locks — it holds position with no power, which is great for a lift and terrible for a collaborative arm, because a human cannot push it out of the way. **Non-backdrivable joints and humans are a bad combination.** → [[robotics/16-safety-and-real-time|Safety]]
+**Backdrivability matters for safety.** A worm gear self-locks — it holds position with no power, which is great for a lift and terrible for a collaborative arm, because a human cannot push it out of the way. **Non-backdrivable joints and humans are a bad combination.** → [[robotics/17-safety-and-real-time|Safety]]
 
 ## Drivers
 <!-- bite: a8bedb2a-4aa1-4aaf-8343-fd852db7d8c1 -->
@@ -156,7 +156,7 @@ Tying it together — the chain from "move there" to actual movement:
                               [CURRENT LOOP] → PWM → motor
 ```
 
-**Three nested loops, each faster than the one outside it** — typically 100 Hz / 1 kHz / 10–20 kHz. That's [[control-theory/21-pid-control-1|cascade control]], and it's how essentially every robot joint is driven. The inner loops absorb disturbances and linearise the actuator before the outer loop ever sees them. → [[robotics/10-robot-control|Robot Control]]
+**Three nested loops, each faster than the one outside it** — typically 100 Hz / 1 kHz / 10–20 kHz. That's [[control-theory/21-pid-control-1|cascade control]], and it's how essentially every robot joint is driven. The inner loops absorb disturbances and linearise the actuator before the outer loop ever sees them. → [[robotics/11-robot-control|Robot Control]]
 
 **The physical limits your planner must respect:**
 
@@ -165,13 +165,13 @@ Tying it together — the chain from "move there" to actual movement:
 - **Thermal limits** — you can exceed rated torque briefly, not continuously
 - **Joint limits** — mechanical hard stops, and hitting one at speed damages things
 
-**A trajectory that ignores these isn't a trajectory, it's a wish.** → [[robotics/12-motion-planning|Motion Planning]]
+**A trajectory that ignores these isn't a trajectory, it's a wish.** → [[robotics/13-motion-planning|Motion Planning]]
 
 ---
 
 ## Related
 <!-- bite: 9f0a343f-3ddd-4f8e-aed2-10a962f88b6e -->
-- [[robotics/10-robot-control|Robot Control]] — the loops that drive these
+- [[robotics/11-robot-control|Robot Control]] — the loops that drive these
 - [[hardware/01-electricity|Electricity]] — power, current, and why motors are noisy
 - [[hardware/04-microcontrollers|Microcontrollers]] — PWM, timers, and what generates these signals
 - [[robotics/index|Robotics map]]

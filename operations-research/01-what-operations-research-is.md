@@ -136,7 +136,7 @@ Two moments matter for this track:
 
 1. **Shortest paths.** Dijkstra's algorithm is an operations research method; Google Maps runs a descendant of it → [[operations-research/06-network-models|note 06]].
 2. **Dynamic programming.** Richard Bellman invented it in the 1950s for multi-stage decision problems, and the DSA pattern is the same idea → [[dsa/04-patterns/15-dynamic-programming|DSA: dynamic programming]].
-3. **Server capacity.** "Why does latency explode when the CPU hits 90%?" is a queueing theory question with an exact answer → [[operations-research/12-queueing-theory|note 12]].
+3. **Server capacity.** "Why does latency explode when the CPU hits 90%?" is a queueing theory question with an exact answer → [[operations-research/17-queueing-theory|note 17]].
 4. **Scheduling.** Kubernetes placing pods on nodes is bin packing, a classic integer programming problem → [[operations-research/07-integer-programming|note 07]].
 
 ## Common pitfalls and traps

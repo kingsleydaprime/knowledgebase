@@ -81,7 +81,7 @@ Euler angles suffer **gimbal lock** — at certain orientations two axes align a
 
 **Quaternions** avoid both: compact (4 floats), no lock, and they interpolate smoothly with **slerp**. You need almost no theory — construct from axis-angle, multiply to compose, slerp to interpolate.
 
-**This vault already covers them properly in [[robotics/04-rigid-body-transforms|rigid body transforms]]**, because robotics needs identical maths. Rotation, transforms and kinematics are the same subject in both fields.
+**This vault already covers them properly in [[robotics/05-rigid-body-transforms|rigid body transforms]]**, because robotics needs identical maths. Rotation, transforms and kinematics are the same subject in both fields.
 
 ## When not to use a physics engine
 <!-- bite: d826c1e3-2578-4ab7-9e81-354be1065054 -->
@@ -96,7 +96,7 @@ Euler angles suffer **gimbal lock** — at certain orientations two axes align a
 ## Related
 <!-- bite: 0b87d463-2482-4f16-ae9c-37689ca34767 -->
 - [[mathematics/07-applied-and-computational/01-numerical-methods/10-ordinary-differential-equations|ODEs]] — integrators, properly
-- [[robotics/04-rigid-body-transforms|rigid body transforms]] — quaternions, already written
+- [[robotics/05-rigid-body-transforms|rigid body transforms]] — quaternions, already written
 - [[game-development/02-engines-and-the-game-loop|the game loop]] — the fixed timestep
 - [[continuum-mechanics/index|continuum mechanics]] — what real simulation looks like
 

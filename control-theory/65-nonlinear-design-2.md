@@ -41,7 +41,7 @@ $$u = 10\sin x_1 + v$$
 
 The $\sin$ terms cancel exactly, leaving $\dot{x}_1 = x_2$, $\dot{x}_2 = v$: a linear double integrator. Now control it linearly with $v = -k_1x_1 - k_2x_2$, giving the characteristic polynomial $s^2 + k_2s + k_1$. For both poles at $-4$, $s^2 + 8s + 16$: $k_1 = 16$, $k_2 = 8$. The pendulum now behaves like a linear system at **every** angle, not just near the bottom.
 
-In general, for $\dot{x} = f(x) + g(x)u$, choose $u = (-f(x) + v)/g(x)$, leaving $\dot{x} = v$. For robot arms this is **computed-torque control**, and it works well because rigid-body dynamics are known precisely. → [[robotics/10-robot-control|Robot control]]
+In general, for $\dot{x} = f(x) + g(x)u$, choose $u = (-f(x) + v)/g(x)$, leaving $\dot{x} = v$. For robot arms this is **computed-torque control**, and it works well because rigid-body dynamics are known precisely. → [[robotics/11-robot-control|Robot control]]
 
 ## Feedback linearisation: the risks
 <!-- bite: def81d08-b33f-4425-be22-cc42d7647671 -->
@@ -184,7 +184,7 @@ You can design feedback-linearising and sliding-mode controllers, and describe b
 ## Related
 <!-- bite: 5fd84a3f-34bb-488b-80e8-b60fc597386f -->
 
-- [[robotics/10-robot-control|Robot control]]: computed torque in practice.
+- [[robotics/11-robot-control|Robot control]]: computed torque in practice.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson

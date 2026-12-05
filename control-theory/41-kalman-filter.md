@@ -199,7 +199,7 @@ You can run a Kalman update by hand, tune $Q$ and $R$, check the innovation and 
 <!-- bite: 096187e3-b657-4b8c-bb60-b501ca7ff811 -->
 
 - [[control-theory/projects|Projects]]: a Kalman filter on real phone data.
-- [[robotics/13-state-estimation-and-filtering|Robotics: State Estimation and Filtering]]
+- [[robotics/14-state-estimation-and-filtering|Robotics: State Estimation and Filtering]]
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson

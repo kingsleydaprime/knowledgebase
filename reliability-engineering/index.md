@@ -15,7 +15,8 @@ Every lesson here is planned but not written yet, so each one shows as Coming so
 5. [[reliability-engineering/05-life-distribution-measurements|05 — Life Distribution Measurements]]: estimating a failure distribution from test and field data.
 6. [[reliability-engineering/06-non-maintained-systems|06 — Non-Maintained Systems]]: reliability of systems that are never repaired.
 7. [[reliability-engineering/07-maintained-systems|07 — Maintained Systems]]: availability, repair rates and maintainability of repaired systems.
-8. [[reliability-engineering/08-reliability-evaluation-methods|08 — Reliability Evaluation Methods]]: fault trees, Markov models and other ways to evaluate a system's reliability.
+8. [[reliability-engineering/08-maintenance-management|08 — Maintenance Management]]: coming soon — planning preventive, corrective and condition-based maintenance.
+9. [[reliability-engineering/09-reliability-evaluation-methods|09 — Reliability Evaluation Methods]]: fault trees, Markov models and other ways to evaluate a system's reliability.
 
 ## About this course
 

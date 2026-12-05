@@ -146,7 +146,7 @@ And [[computer-architecture/13-performance|performance]] will discuss the power 
 
 - [[compilers/08-code-generation|compilers/code generation]] — covers assembly output, object files, symbols and relocation
 - [[languages/04-c/01-why-c-and-the-compilation-model|languages/c/the compilation model]] — the four stages, and why headers exist
-- [[os/10-syscalls-interrupts-and-the-abi|os/syscalls, interrupts and the ABI]] — the calling convention and how a program talks to the kernel
+- [[os/11-syscalls-interrupts-and-the-abi|os/syscalls, interrupts and the ABI]] — the calling convention and how a program talks to the kernel
 
 > [!NOTE]
 > **Honest gap.** This vault has no dedicated note on **linkers and executable formats**. Static versus dynamic linking, relocation entries, the ELF layout and the dynamic loader are covered *in passing* across the three notes above rather than taught as a unit.
@@ -168,7 +168,7 @@ And [[computer-architecture/13-performance|performance]] will discuss the power 
 - [[os/02-processes-and-threads|processes and threads]]
 - [[os/03-scheduling|scheduling]]
 - [[os/04-virtual-memory|virtual memory]] — if you skipped it in Part X, read it now
-- [[os/10-syscalls-interrupts-and-the-abi|syscalls and interrupts]]
+- [[os/11-syscalls-interrupts-and-the-abi|syscalls and interrupts]]
 
 **What to watch for:** **interrupts are a hardware mechanism.** A device asserts a line, the CPU finishes its current instruction, saves the PC, and jumps to a handler. That is your program counter ([[how-computers-work/06-memory/02-registers-and-counters|module 25]]) being loaded by something other than the program — the same mechanism as a branch, triggered externally.
 

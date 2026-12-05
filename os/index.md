@@ -41,17 +41,18 @@ By the end you will be able to:
 
 7. [[os/07-filesystems-and-storage|Filesystems and Storage]]: how files are stored, and the exact moment saved data is truly safe on disk.
 8. [[os/08-job-control-languages|Job Control Languages]]: coming soon — describing batch jobs and their files to the operating system.
-9. [[os/09-io-models|I/O Models]]: the different ways a program waits for data from disks and networks, and how servers handle thousands of connections.
+9. [[os/09-record-formats-and-blocking|Record Formats and Blocking]]: coming soon — fixed and variable records, and blocking and deblocking them in files.
+10. [[os/10-io-models|I/O Models]]: the different ways a program waits for data from disks and networks, and how servers handle thousands of connections.
 
 ### Where programs meet the operating system
 
-10. [[os/10-syscalls-interrupts-and-the-abi|Syscalls, Interrupts and the ABI]]: how a program asks the kernel to do something, and how hardware gets the kernel's attention.
-11. [[os/11-signals-and-ipc|Signals and IPC]]: how the operating system interrupts a program (for example on Ctrl+C), and how programs send data to each other.
+11. [[os/11-syscalls-interrupts-and-the-abi|Syscalls, Interrupts and the ABI]]: how a program asks the kernel to do something, and how hardware gets the kernel's attention.
+12. [[os/12-signals-and-ipc|Signals and IPC]]: how the operating system interrupts a program (for example on Ctrl+C), and how programs send data to each other.
 
 ### Putting it together
 
-12. [[os/12-isolation-and-containers|Isolation and Containers]]: what a container really is. There's no single "container" thing in the kernel, just several features combined.
-13. [[os/13-boot-and-init|Boot and Init]]: everything that happens from pressing the power button to the login screen.
+13. [[os/13-isolation-and-containers|Isolation and Containers]]: what a container really is. There's no single "container" thing in the kernel, just several features combined.
+14. [[os/14-boot-and-init|Boot and Init]]: everything that happens from pressing the power button to the login screen.
 
 ## Practice
 
@@ -66,7 +67,7 @@ Notes alone won't make this stick. The best way to learn operating systems is to
 2. **"No free memory" on Linux is usually healthy.** Spare memory is used to speed up the disk, and it's handed back the moment a program needs it. Look at "available", not "free". → [[os/04-virtual-memory|04]]
 3. **A lock costs almost nothing when nobody else wants it,** and a lot when threads fight over it. Hold locks briefly rather than avoiding them. → [[os/06-concurrency-primitives|06]]
 4. **A cloud CPU limit is a hard stop, not a slowdown.** Use up your share early and every thread freezes until the next time slot. → [[os/03-scheduling|03]]
-5. **A container is just a normal program with limits around what it can see and use.** → [[os/12-isolation-and-containers|12]]
+5. **A container is just a normal program with limits around what it can see and use.** → [[os/13-isolation-and-containers|13]]
 
 ## Related
 

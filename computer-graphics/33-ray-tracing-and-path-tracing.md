@@ -179,7 +179,7 @@ $$\text{error} \propto \frac{1}{\sqrt{N}}$$
 
 **Collision detection and physics** — ray casts and sweeps. → [[computer-graphics/34-animation-and-simulation|Simulation]]
 
-**Robotics** — lidar simulation is literally ray casting, and visibility queries for planning. → [[robotics/14-localisation-and-slam|SLAM]]
+**Robotics** — lidar simulation is literally ray casting, and visibility queries for planning. → [[robotics/15-localisation-and-slam|SLAM]]
 
 **Acoustics** — sound propagation modelled with rays.
 
