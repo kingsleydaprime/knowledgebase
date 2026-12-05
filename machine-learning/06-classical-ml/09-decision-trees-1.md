@@ -24,10 +24,14 @@ A decision tree is a non-parametric supervised learning algorithm, which is util
 
 KNN makes decisions using distance. A decision tree uses a different idea: it asks questions about the features, one after the other.
 
+And now we see "supervised" again. In [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|Types of Learning 1]] we explained what it was, but just to remind you: supervised means the model learns from examples where the right answer is already written down, either a class (classification) or a number (regression).
+
 Next: the parts of a tree, then how it chooses which question to ask first.
 
 ## Parts of a decision tree
 <!-- bite: aa548a9d-5174-48b4-97fa-39c57d49c168 -->
+
+A tree has parts, and their names come up in every lesson after this one. But what are they?
 
 The tree branches out into different possibilities based on features in the data:
 
@@ -42,6 +46,8 @@ Here are the four parts on a small tree:
 
 ## Types of Decision Trees
 <!-- bite: a6a5b6a9-3e9d-4056-af41-bafa115c8ce5 -->
+
+You'll also hear three names thrown around: ID3, C4.5 and CART. But what are they? They are three ways of building a tree, and the difference is how each one chooses its questions.
 
 | Type | How it works |
 | --- | --- |
@@ -65,6 +71,8 @@ In class, this part comes under **information theory**. All its decision tree ca
 
 ## Entropy
 <!-- bite: 6de61aa5-6eb6-445c-9ab4-fe80b75e7e66 -->
+
+So the first tool is entropy. But what is entropy?
 
 **Entropy** is a concept that stems from information theory which measures the impurity of the sample values. Mathematically represented as:
 

@@ -24,10 +24,14 @@ Those metrics were for classification. For regression we use different ones, bec
 
 Regression metrics measure how far a model's predicted numbers are from the actual numbers. In the regression task, we are supposed to predict the target variable which is in the form of continuous values.
 
+So "regression" is back. We met it in [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|Types of Learning 1]], but in case it has slipped: regression is when the answer is a number, like a price or tomorrow's sales, not a class like spam or not spam.
+
 Next: five metrics, one per bite, starting with MAE.
 
 ## 1. Mean Absolute Error (MAE)
 <!-- bite: d1e86f31-add5-4404-9e8c-89589cf1a89b -->
+
+The simplest question first: on average, how far off is the model? That's MAE.
 
 It calculates the average of the absolute difference between the predicted and actual values. It gives a clear view of the model's prediction accuracy but it does not show whether the errors are due to over- or under-prediction.
 
@@ -40,6 +44,8 @@ where y\_j = Actual value and ŷ\_j = Predicted value.
 ## 2. Mean Squared Error (MSE)
 <!-- bite: a48d246a-5714-4561-ab84-53ef97080dd5 -->
 
+But what if a big miss should count for more than a few small ones? That's MSE.
+
 It calculates the average of the squared difference between the predicted and actual values. Squaring the differences ensures that larger errors are penalized more heavily, which helps in making it sensitive to outliers.
 
 $$
@@ -49,6 +55,8 @@ $$
 ## 3. Root Mean Squared Error (RMSE)
 <!-- bite: ec98a294-7204-42f0-b37c-ec8bdba9b948 -->
 
+MSE comes out in squared units (naira squared, say), which is hard to picture. So how do we get back to the data's own units? That's RMSE.
+
 This is the square root of MSE, bringing the metric back to the original scale of the data. Like MSE, it heavily penalizes larger errors but is easier to interpret as it is in the same units as the target variable.
 
 $$
@@ -57,6 +65,8 @@ $$
 
 ## 4. R² (R-squared)
 <!-- bite: d5fd5163-2eba-4158-ac33-5351289b7bd8 -->
+
+The three so far are all in the data's units. But how much better is the model than just guessing the average every time? That's what R² tells you.
 
 The R² score represents the proportion of the variance in the dependent variable that is predictable from the independent variable(s).
 
@@ -68,6 +78,8 @@ where ȳ = Mean of the actual values, y\_j = Actual value and ŷ\_j = Predicted 
 
 ## 5. Mean Absolute Percentage Error (MAPE)
 <!-- bite: 34a2be1c-bcd8-48af-a81c-39bd0ed81ee4 -->
+
+And what if you want the error as a percentage instead? That's MAPE.
 
 MAPE is a popular percentage-based metric used to measure forecasting accuracy by calculating the average absolute percentage difference between predicted and actual values.
 

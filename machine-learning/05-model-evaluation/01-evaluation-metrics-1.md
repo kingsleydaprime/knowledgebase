@@ -24,10 +24,14 @@ Evaluation is the crucial process of assessing a model's performance, accuracy, 
 
 We have now seen many kinds of models. The next question is: how do we know if a model is any good? That is what evaluation is about. It connects back to generalization, because we want to know how the model does on data it has not seen.
 
+Remember generalisation from [[machine-learning/01-foundations-of-ml/02-what-is-a-model|What Is a Model]]? Just to bring it back: a model generalises when it does well on new data it has never seen, not only on the examples it learned from. That is the real goal, and evaluation is how we check it.
+
 Next: the metrics and methods we use, starting with the confusion matrix.
 
 ## Evaluation Metrics and Methods
 <!-- bite: 727603fb-126f-4d92-8d96-ca532e59a941 -->
+
+So what do we actually measure a model with? Here are the names you'll keep hearing in this section.
 
 - **Classification metrics:** Accuracy, Precision, Recall, F1-score, and Confusion Matrix.
 - **Regression metrics:** Mean Absolute Error (MAE), Mean Squared Error (MSE), Root Mean Squared Error (RMSE), and R².
@@ -44,6 +48,8 @@ Next: the metrics and methods we use, starting with the confusion matrix.
 ## Evaluation Phases
 <!-- bite: 20dab3bc-fcaa-423a-8690-bb75ea01400b -->
 
+But when does evaluation happen? Not just once. There are two phases.
+
 - **Offline evaluation:** It is performed during training/experimentation.
 - **Online evaluation / monitoring:** It is conducted after deployment to detect issues like data drift.
 
@@ -55,6 +61,8 @@ Classification problems aim to predict discrete categories. To evaluate the perf
 ## Confusion Matrix
 <!-- bite: 017584a3-5ff2-49e1-8a34-811b208c4cf2 -->
 
+Most of these metrics come from one small table. But what is that table? It's called the confusion matrix.
+
 A confusion matrix creates an N×N matrix, where N is the number of classes or categories that can be predicted.
 
 **Example:**
@@ -63,6 +71,11 @@ A confusion matrix creates an N×N matrix, where N is the number of classes or c
 | --- | --- | --- |
 | **Actual No** | 50 | 10 |
 | **Actual Yes** | 5 | 100 |
+
+## The four cells of the matrix
+<!-- bite: 92822e42-2806-4787-a622-c9d394b91d5a -->
+
+Each cell of the confusion matrix has a name. But what do they mean? Here are the four.
 
 - **True Positive (TP):** It is the case where we predicted Yes and the real output was also Yes.
 - **True Negative (TN):** It is the case where we predicted No and the real output was also No.
@@ -81,6 +94,8 @@ The N = 165 example as a picture. The green diagonal holds the right answers; th
 ## 1. Accuracy
 <!-- bite: c706eb8d-4ae4-42b1-97cf-0f398b4e73d1 -->
 
+The first metric is the one everybody already knows. But what does accuracy measure, exactly?
+
 This is a fundamental metric used for evaluating the performance of classification models. It tells us the proportion of correct predictions made by the model out of all predictions.
 
 $$
@@ -93,6 +108,8 @@ While accuracy provides a quick snapshot, it can be misleading in cases of imbal
 
 ## 2. Precision
 <!-- bite: 89c43161-5490-4ff8-84db-5534e2e05be4 -->
+
+Now, what if a wrong "Yes" is the costly mistake? That's what precision looks at.
 
 It measures how many of the positive predictions made by the model are actually correct. It is useful when the cost of false positive is high such as in medical diagnoses where predicting a disease when it is not present can have serious consequences.
 
@@ -107,6 +124,8 @@ Precision helps ensure that when the model predicts a positive outcome, it is li
 ## 3. Recall
 <!-- bite: 2a59c97b-97b4-4018-9f73-bd67bebe987c -->
 
+And what if a missed "Yes" is the costly one? That's recall.
+
 Recall or sensitivity measures how many of the actual positive cases were correctly identified by the model. It is important when missing a positive case (false negative) is more costly than false positives.
 
 $$
@@ -119,6 +138,8 @@ In scenarios where catching all positive cases is important (like disease detect
 
 ## 4. F1-Score
 <!-- bite: 0b599b4e-9aaa-4bae-a3d2-40cdc35c5623 -->
+
+Precision and recall pull in different directions. But what if we want one number that cares about both? That's the F1 score.
 
 The F1 score is the harmonic mean of precision and recall. It is useful when we need a balance between precision and recall as it combines both into a single number. A high F1 score means the model performs well on both metrics. It ranges in \[0, 1\]. Lower recall and higher precision gives us great accuracy but then it misses a large number of instances. The more the F1 score, the better the performance will be.
 

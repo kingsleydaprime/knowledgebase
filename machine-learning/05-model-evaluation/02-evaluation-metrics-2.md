@@ -27,6 +27,8 @@ Next: why the trade-off matters more than accuracy.
 ## Why precision/recall tradeoffs matter more than accuracy
 <!-- bite: 0663d107-3229-4fd5-9e76-c1e75f5de849 -->
 
+Quick reminder from [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]], because this bite leans on both words: a false positive is when the model says Yes but the real answer is No, and a false negative is when it says No but the real answer is Yes.
+
 A spam filter and a cancer-screening test have opposite priorities even though both are binary classifiers. A spam filter that occasionally lets spam through (false negative) is a minor annoyance; one that occasionally blocks a legitimate email (false positive) can be a real problem — so precision matters more there. A cancer screen that misses an actual case (false negative) is far worse than one that flags a healthy patient for further (more expensive, more precise) testing (false positive) — so recall matters more there. Picking the right metric means understanding which error type is actually more costly for the specific problem, not defaulting to whichever number looks best.
 
 ## Worked example 1: two spam filters
@@ -81,6 +83,8 @@ f1_score(y_true, y_pred)
 
 ## Confusion matrices with more than two classes
 <!-- bite: c56f3e65-a6e2-4008-ba2f-c5e0fd0feba8 -->
+
+So far every confusion matrix has been two by two. But what if there are three classes, or more?
 
 A confusion matrix lays out every combination of predicted vs. actual class as a grid, for problems with more than two classes as well as binary ones — it shows *which* classes get confused with which, information a single accuracy number discards entirely. Worth generating routinely, not just when something looks wrong.
 

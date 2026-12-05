@@ -21,12 +21,16 @@ After this lesson you will be able to:
 ## What tuning is
 <!-- bite: 4afcfec7-6e3f-403d-9b7d-818427069428 -->
 
+Tuning works on a model's hyperparameters. But what are those?
+
 A model's hyperparameters are settings you choose before training, such as a tree's depth or $\lambda$ in L2 regularization. Tuning tries different values and keeps the ones with the best cross-validated score. This lesson runs cross-validation in scikit-learn and reads its scores, then tunes.
 
 Next: cross-validation in code.
 
 ## Cross-validation in scikit-learn
 <!-- bite: 60e092e7-1492-4c33-a1da-bd11235fc1ef -->
+
+And here is cross-validation again, this time in code. In [[machine-learning/05-model-evaluation/08-validation-and-tuning-1|Validation and Tuning 1]] we explained it, but just to remind you: K-fold cross-validation cuts the data into K folds, and each fold takes one turn as the test set while the rest train the model.
 
 ```python
 from sklearn.model_selection import cross_val_score
@@ -51,6 +55,8 @@ The discipline that ties it together: keep a **final test set** completely untou
 | Model B | 0.83 | 0.82 | 0.81 | 0.82 | 0.82 |
 
 **Step 1: the means.** Both sets add to 4.10, so both means are $\frac{4.10}{5} = 0.82$. A tie.
+
+Standard deviation is back from [[machine-learning/04-probability-and-statistics/02-expectation-and-variance|Expectation and Variance]]. In short: it says how far the numbers typically sit from their mean. Small means they all sit close together.
 
 **Step 2: the standard deviations.** `scores.std()` divides by the number of folds.
 
@@ -77,6 +83,8 @@ grid = GridSearchCV(model, {"max_depth": [3, 5, 10], "n_estimators": [100, 300]}
 grid.fit(X_train, y_train)
 grid.best_params_
 ```
+
+So finding good hyperparameters is a search. But how do you search? There are three common ways.
 
 - **Grid search** — try every combination. Exhaustive but explodes combinatorially.
 - **Random search** — sample random combinations; often finds near-best settings far faster, because usually only a few hyperparameters actually matter.

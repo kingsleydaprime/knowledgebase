@@ -19,6 +19,8 @@ After this lesson you will be able to:
 ## What information gain is
 <!-- bite: 400c7f5d-0a61-418d-b4c8-dbb45b3760c3 -->
 
+And now we see "entropy" again. In [[machine-learning/06-classical-ml/09-decision-trees-1|Decision Trees 1]] we explained what it was, but just to remind you: entropy is a number for how mixed a set is. It is 0 when every example has the same class, and 1 when two classes are split half and half.
+
 Decision Trees 1 measured how mixed one set is. A split turns one set into several smaller ones, and if those are purer, the entropy has dropped. That drop is information gain, and it is how ID3 picks each question in the tree.
 
 Next: the definition and the formula, then two worked examples.

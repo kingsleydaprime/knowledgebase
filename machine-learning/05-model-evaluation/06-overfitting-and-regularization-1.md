@@ -39,6 +39,8 @@ If a model is able to make accurate predictions on unseen data, we say it is abl
 
 The two failures side by side, and how model complexity moves you between them.
 
+You'll also see these two failures called high bias and high variance. But what do those mean? High bias: the model is stuck on an idea of the data that's too simple. High variance: the model changes a lot depending on which training examples it happened to see.
+
 |  | Under-fitting | Over-fitting |
 | --- | --- | --- |
 | Also called | High Bias | High variance |
@@ -57,6 +59,8 @@ The same ten noisy points fitted three ways. The straight line is too simple and
 
 ## Recognizing it
 <!-- bite: 115c9d4e-83af-4416-b2b3-d857aa4cb798 -->
+
+To spot it, we watch the loss. But what is loss? It's a number for how wrong the model is on a set of examples, and training keeps trying to make it smaller. Each pass over the whole training set is called an epoch.
 
 The textbook signature: training loss keeps dropping while validation loss flattens out or starts rising.
 

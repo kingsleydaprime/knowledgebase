@@ -28,6 +28,8 @@ Next: what goes wrong with a single train/test split.
 ## The problem with a single train/test split
 <!-- bite: 521c4fcd-82f0-4099-b9ff-ed9a3c5b8389 -->
 
+Quick reminder from [[machine-learning/03-working-with-data/03-train-val-test-splits|Train/Val/Test Splits]]: we hold back part of the data, the test set, so we can check the model on rows it never trained on.
+
 A single [[machine-learning/03-working-with-data/03-train-val-test-splits|train/test split]] gives one estimate of performance — and that estimate is noisy. You might have gotten a lucky (or unlucky) test set. Worse, if you tune your model against the test set repeatedly, you start *overfitting to the test set itself*, and your reported number stops meaning anything.
 
 ## Cross-validation
@@ -109,6 +111,8 @@ Five folds of 103 rows: three of 21, two of 20.
 
 ## Techniques of Cross-Validation
 <!-- bite: d33f1c64-7556-4ac8-ac85-43facf13f117 -->
+
+K-fold is only one kind. You'll hear a few others named in exams. But what are they, and when do you use each?
 
 - **Stratified K-Fold:** A K-fold variation ensuring each fold maintains class proportions, ideal for imbalanced datasets.
 - **Leave-one-Out Cross Validation:** Exhaustive method where p (here, one) observation is used for validation, offering low bias but high computational cost.

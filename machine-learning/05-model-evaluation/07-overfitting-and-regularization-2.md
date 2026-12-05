@@ -27,9 +27,14 @@ Next: the first one, a penalty on large weights.
 ## Regularization techniques
 <!-- bite: 31d73974-3d2d-4b29-be20-51befd789a3a -->
 
+The first technique is L2 regularization, and it works on the model's weights. Weights came up back in [[machine-learning/01-foundations-of-ml/02-what-is-a-model|What Is a Model]]; just to remind you, a weight is one of the numbers a model learns, like the 71 and −15 in the Mama Put model. So what does L2 do with them?
+
 **L2 regularization (weight decay)** — add a penalty to the loss proportional to the size of the model's weights, discouraging any single weight from growing very large. Large weights tend to make a model extremely sensitive to small input changes — exactly the kind of fragile, memorization-prone behavior overfitting produces.
 
-As a formula, with weights $w_1, \dots, w_n$:
+## The L2 formula
+<!-- bite: e537eb55-eae8-4e9b-9d3d-5b070bbd4386 -->
+
+So how big is the penalty, exactly? As a formula, with weights $w_1, \dots, w_n$:
 
 $$
 \text{total loss} = \text{data loss} + \lambda \sum_{i=1}^{n} w_i^2
@@ -73,11 +78,15 @@ The orange part of each bar is the penalty. At $\lambda = 0.1$ it swamps model A
 
 Two more regularization techniques, both used while training.
 
+First, dropout. But what does it drop?
+
 **Dropout** — during training, randomly zero out a fraction of a layer's neurons on each forward pass, forcing the network to not rely too heavily on any single neuron or narrow path through the network. Disabled automatically at inference time (this is part of why `model.eval()` matters, see [[machine-learning/08-deep-learning/03-training-loop-in-pytorch|training-loop-in-pytorch]]).
 
 ```python
 nn.Dropout(p=0.5)   # zero out 50% of activations during training
 ```
+
+Next, early stopping. But stop what, and when?
 
 **Early stopping** — track validation loss during training and stop (or restore the best-seen checkpoint) once it stops improving, rather than training for a fixed number of epochs regardless of what validation performance is doing. Directly targets the exact symptom shown in the loss-curve picture in [[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1|Overfitting and Regularization 1]]. **Patience** is how many epochs in a row validation loss may fail to improve before you stop.
 
@@ -110,6 +119,8 @@ Validation loss bottoms out at epoch 5; two epochs without improvement trigger t
 <!-- bite: 2e2d744a-a4d2-42d2-b72a-9778f6c2664d -->
 
 The last two techniques work on the data instead of the model.
+
+First, data augmentation. But what does that mean? Making new training examples out of the ones you already have.
 
 **Data augmentation** — artificially expand the effective size/diversity of the training set (rotating/cropping images, paraphrasing text) so the model sees more variation and has a harder time simply memorizing exact training examples (covered concretely for images in [[02-image-data-and-augmentation|image-data-and-augmentation]]).
 

@@ -20,6 +20,8 @@ After this lesson you will be able to:
 ## What the ROC curve and AUC are
 <!-- bite: 3c00127a-20f6-4c39-bc62-ffc39532f878 -->
 
+Most classifiers first give a score, like 0.73. But how does a score become a yes or no? With a threshold: a cut-off, say 0.5, where anything above it counts as yes.
+
 A classifier turns a score into yes or no with a threshold, and every threshold gives a different confusion matrix. The ROC curve draws all of them at once, and AUC sums the curve up in one number. Neither depends on picking one threshold.
 
 Next: the four rates the curve is made from, then the curve and AUC.
@@ -31,6 +33,8 @@ It is useful for binary classification tasks. The AUC value represents the proba
 
 ## The four rates behind the ROC curve
 <!-- bite: 2b6e64a6-b1e0-4ea5-988a-076116c798d1 -->
+
+Before the curve, you'll meet four more names. But what are they? Each is a rate: one count from the confusion matrix divided by a row total.
 
 The ROC curve is built from four rates, all made from the four confusion-matrix counts:
 
@@ -62,6 +66,8 @@ Each pair of rates comes from one row of the matrix.
 
 ## The ROC curve and AUC values
 <!-- bite: 18c41aef-9871-42a6-8c7c-f96d4622aa08 -->
+
+Now we have the rates. So what exactly is the ROC curve?
 
 **ROC Curve:** It is a graphical representation of the True Positive Rate (TPR) vs the False Positive Rate (FPR) at different classification thresholds. The curve helps us visualize the trade-offs between sensitivity (TPR) and specificity (1 − FPR) across various thresholds.
 
