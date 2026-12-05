@@ -4,7 +4,7 @@ id: 7da2b07e-c72b-45fd-a9e5-d563493b7454
 
 # Learning Vector Quantization 2: More Training Steps and Predicting
 
-The same update rule handles a wrong-class winner, many steps in a row and any number of features, and the trained prototypes then classify new points.
+Learning Vector Quantization 1 worked one step where the winner had the right class. But what happens when it has the wrong class, step after step?
 
 ## Before you start
 <!-- bite: 4838a426-d99b-4007-9d3c-6abd50ca58a8 -->

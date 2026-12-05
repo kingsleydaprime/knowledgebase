@@ -4,7 +4,7 @@ id: d9e1f26e-ab36-4302-a7eb-52d6ed7bf5e3
 
 # Decision Trees 1: The Tree and Entropy
 
-A decision tree makes a decision by asking questions about the features, one after another.
+KNN decides by distance. But what if a model decided by asking questions, one after another? That's a decision tree.
 
 ## Before you start
 <!-- bite: f448c51b-02eb-4bf7-a2f4-198f48d40e39 -->

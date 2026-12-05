@@ -4,7 +4,7 @@ id: 1493d13e-b8fe-45a0-a29d-85294493b9f7
 
 # Evaluation Metrics 1: The Confusion Matrix and Four Metrics
 
-Evaluation is checking how good a model is on data it has not seen.
+We can build a model now. But how do we know if it is any good? That is what evaluation is about.
 
 ## Before you start
 <!-- bite: be6fb5b3-d8dd-41b8-a615-8cb5f57cd8ba -->

@@ -4,7 +4,7 @@ id: 20acd03a-309a-40a4-9779-148106ec37a0
 
 # Instance-Based Learning
 
-Some learners build a model from the data; an instance-based learner keeps the data itself and works only when a question arrives.
+Most models we've met squeeze the data into a rule and throw the data away. But what if a learner kept the data itself? That's instance-based learning.
 
 ## Before you start
 <!-- bite: e93430fe-e4b3-4f6c-9289-d5a22b6ad9d1 -->

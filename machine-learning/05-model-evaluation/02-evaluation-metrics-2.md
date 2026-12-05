@@ -4,7 +4,7 @@ id: a28b8f04-728d-4643-8a56-93be044ce507
 
 # Evaluation Metrics 2: Trade-offs, More Classes and scikit-learn
 
-Which metric matters depends on which mistake costs more, and every metric works for more than two classes too.
+Evaluation Metrics 1 gave us precision and recall. But what happens when pushing one up drags the other down?
 
 ## Before you start
 <!-- bite: 7e786249-9ee3-408f-9340-eefa2161564e -->

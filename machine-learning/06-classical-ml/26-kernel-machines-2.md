@@ -4,7 +4,7 @@ id: b97e4771-8c24-4376-9e0e-51f7a643b3b5
 
 # Kernel Machines 2: Support Vector Machines
 
-A support vector machine draws the boundary with the widest possible gap between the classes.
+Kernel Machines 1 lifted the data so a straight line can split it. But which line? A support vector machine picks the one with the widest gap.
 
 ## Before you start
 <!-- bite: 31c41b90-7702-408a-b2ed-e4c09bb5cb3b -->

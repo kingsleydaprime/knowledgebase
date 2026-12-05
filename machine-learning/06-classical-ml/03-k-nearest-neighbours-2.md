@@ -4,7 +4,7 @@ id: 7c818753-a24a-4b3a-9cde-dd2d7a769f04
 
 # K-Nearest Neighbours 2: Your First Model in scikit-learn
 
-scikit-learn does every KNN step for you in a few lines of code.
+In K-Nearest Neighbours 1 you did KNN by hand. But how do you do it in code? scikit-learn does every step in a few lines.
 
 ## Before you start
 <!-- bite: cb88d883-7405-4c23-b86c-bfb249e17398 -->

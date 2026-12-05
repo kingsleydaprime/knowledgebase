@@ -4,7 +4,7 @@ id: ba98dc34-d8c0-4def-8a76-8e7de6b41a77
 
 # Decision Trees 4: Play Tennis, Growing the Branches
 
-Growing a branch means repeating the root-node steps, using only that branch's days.
+Decision Trees 3 picked the root. But what about the branches that are still mixed? We grow them the same way.
 
 ## Before you start
 <!-- bite: 7e7543b9-8514-4ccd-b0d3-071b42269603 -->

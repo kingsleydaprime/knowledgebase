@@ -4,7 +4,7 @@ id: 8f586509-f318-49ab-ae86-bb24fddf91a2
 
 # Naive Bayes 2: Multinomial Naive Bayes and the Bag of Words
 
-Multinomial naive Bayes is a word-counting classifier that sorts text into categories.
+Naive Bayes 1 named three kinds. But how does the one for text actually work? It counts words.
 
 ## Before you start
 <!-- bite: 5212160d-60b4-436c-b105-7836dc505fe0 -->

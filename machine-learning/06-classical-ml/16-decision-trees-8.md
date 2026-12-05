@@ -4,7 +4,7 @@ id: db728c1f-21ef-4d34-942b-12b335ee0bc2
 
 # Decision Trees 8: Pruning, Strengths and Ensembles
 
-Pruning is how we stop a decision tree from over-fitting. If we let the tree grow until every leaf is pure, it fits the training data too closely and will not generalize well.
+A tree grown until every leaf is pure fits its training data too closely. But how do we stop that? That's pruning.
 
 ## Before you start
 <!-- bite: 74f478d0-7a92-454c-ac1b-e9c73fb71d57 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## Pruning: Preventing Over-fitting in Decision Trees
 <!-- bite: c0f0e488-ba1f-48cb-9a1c-edc84c637f3e -->
 
-Remember that decision trees are prone to over-fitting. If we let the tree grow until every leaf is pure, it fits the training data too closely and will not generalize well.
+Pruning is how we stop a decision tree from over-fitting. Remember that decision trees are prone to over-fitting. If we let the tree grow until every leaf is pure, it fits the training data too closely and will not generalize well.
 
 > **Note:** There are two common strategies to prevent over-fitting:
 >

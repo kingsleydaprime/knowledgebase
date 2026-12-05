@@ -4,7 +4,7 @@ id: ea867fb4-d8c4-4a7b-b41c-b91f45bd87a9
 
 # Learning Vector Quantization 1: Prototypes and the Update Rule
 
-LVQ classifies a point by its nearest prototype, a few points that stand for each class.
+KNN keeps every training point. But what if a few points could stand for each class instead? That's LVQ.
 
 ## Before you start
 <!-- bite: c7dbf8ad-31c6-40a3-a327-75990331b32d -->

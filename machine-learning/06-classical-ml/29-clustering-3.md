@@ -4,7 +4,7 @@ id: cf0971df-897a-4fdf-bf8c-d52358ab5e38
 
 # Clustering 3: Choosing k and Checking Cluster Quality
 
-Clustering has no right answers to check against, so we need tools to choose k and judge the clusters.
+Clustering has no right answers to check against. But then how do we choose k, or know the clusters are any good?
 
 ## Before you start
 <!-- bite: f609ed30-b19a-4f04-827c-9313b8351dfc -->

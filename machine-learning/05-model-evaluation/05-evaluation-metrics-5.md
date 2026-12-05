@@ -4,7 +4,7 @@ id: adc99fd9-ba20-4271-8c90-eafbd9215c31
 
 # Evaluation Metrics 5: Regression Metrics
 
-Regression metrics measure how far predicted numbers are from the actual numbers.
+All the metrics so far score classes. But what if the model predicts a number, like tomorrow's sales? Then we need regression metrics.
 
 ## Before you start
 <!-- bite: 6541a25f-9dc9-41ab-b639-4e04a767f787 -->

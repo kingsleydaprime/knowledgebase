@@ -4,7 +4,7 @@ id: 2758d4f4-9c70-41d7-be93-224f3e61d63f
 
 # Clustering 1: Grouping Data and K-Means
 
-Clustering groups similar data points together, without labels.
+Everything so far had labels to learn from. But what if there are none, and we just want groups? That's clustering.
 
 ## Before you start
 <!-- bite: 67fee50c-8277-4232-98c6-13de63f37f6d -->

@@ -4,7 +4,7 @@ id: 209f18b5-e654-451c-aafb-14d0761be265
 
 # Decision Trees 2: Information Gain
 
-Information gain is how much a split lowers the entropy.
+Decision Trees 1 measured how mixed a set is. But how does the tree choose which question to ask? That's information gain.
 
 ## Before you start
 <!-- bite: 3f57ba9b-1088-44c5-9b4d-714011b78581 -->

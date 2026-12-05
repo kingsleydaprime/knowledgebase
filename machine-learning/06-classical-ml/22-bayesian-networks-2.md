@@ -4,7 +4,7 @@ id: e81aaec3-118d-45e9-93c5-dc9ae601f1bd
 
 # Bayesian Networks 2: Working Out Probabilities
 
-In this lesson we use a Bayesian network to calculate probabilities, by multiplying the right numbers from its tables and adding up the cases we don't know.
+Bayesian Networks 1 drew the network and its tables. But how do we actually calculate a probability with it?
 
 ## Before you start
 <!-- bite: 814f7c9a-df8c-4e27-995a-153f722a9a94 -->

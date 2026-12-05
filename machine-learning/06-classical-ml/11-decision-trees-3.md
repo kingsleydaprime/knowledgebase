@@ -4,7 +4,7 @@ id: 21f66c6f-6a9e-4d5b-b349-1d7ad6de7254
 
 # Decision Trees 3: Play Tennis, Choosing the Root Node
 
-ID3 builds a decision tree by splitting on the attribute with the highest information gain.
+We now have information gain. But how do we use it to build a whole tree? That's ID3, worked by hand.
 
 ## Before you start
 <!-- bite: 1aa03e6c-986c-41b8-8da3-18cc0c848f31 -->

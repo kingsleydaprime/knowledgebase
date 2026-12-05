@@ -4,7 +4,7 @@ id: a00cc136-fd79-4944-9c1f-a1c25b2fc4b3
 
 # Linear Models 2: Logistic Regression and Regularization
 
-Logistic regression turns a weighted sum into a probability, and regularization keeps the weights small.
+Linear Models 1 predicted a number. But what if we want a class, like yes or no? That's logistic regression.
 
 ## Before you start
 <!-- bite: 22b9cc8e-119f-4d4a-a248-a956880e3f91 -->

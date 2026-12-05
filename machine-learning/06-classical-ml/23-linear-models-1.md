@@ -4,7 +4,7 @@ id: cdcae978-c828-4db6-b1f9-830a9252bcd2
 
 # Linear Models 1: Linear Regression and Least Squares
 
-Linear regression predicts a number from a weighted sum of the features, with the weights chosen by least squares.
+Our models so far used distance, questions and probability. But what is the simplest model of all? A weighted sum of the features: a linear model.
 
 ## Before you start
 <!-- bite: 3c3bad11-c551-4a07-bc44-c502e4a1d0bd -->

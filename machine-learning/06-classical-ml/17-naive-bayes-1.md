@@ -4,7 +4,7 @@ id: 7d2becbe-6623-43a7-a00e-0fcfaeda496f
 
 # Naive Bayes 1: The Three Naive Bayes Classifiers
 
-Naive Bayes predicts a class using probability.
+KNN used distance and decision trees used questions. But can a model decide with probability instead? That's naive Bayes.
 
 ## Before you start
 <!-- bite: bd228c71-9f6e-4173-9efb-aad57e8b2d9c -->

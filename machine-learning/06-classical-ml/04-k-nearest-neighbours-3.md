@@ -4,7 +4,7 @@ id: 0bf37d32-1718-4457-aa0d-39e5b9101ce9
 
 # K-Nearest Neighbours 3: Predicting Numbers
 
-KNN regression predicts a number by averaging the K closest training examples.
+So far KNN has voted on a class. But what if the answer is a number, like a price? That's KNN regression.
 
 ## Before you start
 <!-- bite: ef2bace4-b5b4-4e8a-a25e-aaa34e1b652d -->

@@ -4,7 +4,7 @@ id: 1231abaa-7146-4b2e-a3d1-25251d7cd225
 
 # Decision Trees 7: Entropy, Information Gain and Gini on the Same Data
 
-Entropy and the Gini Index both pick the best split; here we use both on the same data.
+We now have two ways to pick a split, entropy and Gini. But do they agree? Let's use both on the same data.
 
 ## Before you start
 <!-- bite: 8d3ccad9-f0eb-4f2c-a3f3-39b2e19876f7 -->

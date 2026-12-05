@@ -4,7 +4,7 @@ id: 19f349a7-e42f-43a1-8f04-b861ef562e86
 
 # Clustering 2: Four More Kinds of Clustering
 
-Density, connectivity, distribution and fuzzy clustering each form groups in a different way.
+K-means makes round groups around centres. But what if the data isn't shaped like that? There are other kinds of clustering.
 
 ## Before you start
 <!-- bite: 9e167186-0ce5-45a2-a58c-8b338bd534f4 -->

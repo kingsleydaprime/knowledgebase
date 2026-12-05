@@ -4,7 +4,7 @@ id: 1a468ea4-9343-4012-b991-5e1dee4b6711
 
 # Kernel Machines 1: Kernels and the Kernel Trick
 
-Kernel machines let linear models solve problems a straight line can't.
+Some data can't be split with a straight line. But then what do we do? Kernel machines are one answer.
 
 ## Before you start
 <!-- bite: b939c4db-d7c9-448a-a70a-25ebbe70b311 -->

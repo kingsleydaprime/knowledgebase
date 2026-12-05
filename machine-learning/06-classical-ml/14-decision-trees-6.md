@@ -4,7 +4,7 @@ id: e8b19bd2-f703-4030-9a13-9aed746c9049
 
 # Decision Trees 6: The Weekend Decision, Growing the Branches
 
-After the root, each mixed branch repeats the Gini Index on its own rows until every leaf is pure.
+Decision Trees 5 chose the root with Gini. But what about the branch that is still mixed? We repeat the steps until every leaf is pure.
 
 ## Before you start
 <!-- bite: 9eb170a3-80e1-444f-9ebd-a337eaaf2bfa -->

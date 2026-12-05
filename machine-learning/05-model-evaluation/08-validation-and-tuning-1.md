@@ -4,7 +4,7 @@ id: 7632d626-7ddf-4321-8bda-2f655f8709ff
 
 # Validation and Tuning 1: Cross-Validation
 
-Cross-validation tests a model on several splits of the data, not just one.
+One train/test split can be lucky or unlucky. But how do we get a score we can trust? That's cross-validation.
 
 ## Before you start
 <!-- bite: 9b9de903-5d62-43b3-aaee-ec8e94946d07 -->

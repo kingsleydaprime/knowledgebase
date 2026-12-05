@@ -4,7 +4,7 @@ id: a5b29cda-188d-442c-bc4a-db57a042839e
 
 # Overfitting and Regularization 1: Over-fitting and Under-fitting
 
-Overfitting is when a model learns the training data too closely to work on new data.
+A model can do well on its training data and still fail on new data. But why? That's overfitting.
 
 ## Before you start
 <!-- bite: 142122be-5703-4442-84df-22c95fedf900 -->

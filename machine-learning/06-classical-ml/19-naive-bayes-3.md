@@ -4,7 +4,7 @@ id: bde5f47a-d397-4fc6-9e0a-863659c175eb
 
 # Naive Bayes 3: Classifying Emails by Hand
 
-Multiply how common a class is by how likely each word is in it, and the bigger score wins.
+Naive Bayes 2 turned emails into word counts. But how do the counts classify a new email? We multiply probabilities, by hand.
 
 ## Before you start
 <!-- bite: b8769bf6-bf97-47f3-b6ed-7e9bbf739041 -->

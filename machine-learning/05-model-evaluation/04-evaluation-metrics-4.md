@@ -4,7 +4,7 @@ id: 6cf2a190-7741-447b-b769-6ea1a9f99fdd
 
 # Evaluation Metrics 4: ROC Curves and AUC
 
-The ROC curve shows a classifier at every threshold, and AUC sums it up in one number.
+Every threshold gives a different confusion matrix. But how do you judge a classifier without picking one? That's the ROC curve and AUC.
 
 ## Before you start
 <!-- bite: 0f79b437-1c6c-4bd6-a489-107d060389ae -->

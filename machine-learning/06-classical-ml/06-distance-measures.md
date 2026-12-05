@@ -4,7 +4,7 @@ id: 810bdab8-7464-4cdd-9b83-de095e22bdcf
 
 # Distance Measures
 
-A distance measure says how close two points are, as a number.
+KNN keeps asking which point is closest. But what does "close" mean, as a number? That's a distance measure.
 
 ## Before you start
 <!-- bite: c14b1766-c8df-46bd-90c8-c35cbce35cdd -->

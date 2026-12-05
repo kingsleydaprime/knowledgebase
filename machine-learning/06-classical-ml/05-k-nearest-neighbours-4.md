@@ -4,7 +4,7 @@ id: d932c93f-8218-4b49-a215-37f5d92c5a8d
 
 # K-Nearest Neighbours 4: Strengths, Weaknesses and Choosing K
 
-What KNN is good and bad at, and how to choose K.
+We can now use KNN for classes and for numbers. But when is it a good choice, and how do you choose K?
 
 ## Before you start
 <!-- bite: ab83b6df-4a5e-42d8-9b83-99c4ec2eb58d -->

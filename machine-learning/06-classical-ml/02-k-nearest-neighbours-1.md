@@ -4,7 +4,7 @@ id: 37f13a4d-8388-4ae1-80a5-c47be5b7e1ba
 
 # K-Nearest Neighbours 1: Predicting from the Closest Points
 
-KNN predicts from the closest points in the training data.
+An instance-based learner keeps every example. But how does it predict with them? The simplest answer is KNN.
 
 ## Before you start
 <!-- bite: 1adc21c7-1c23-40ef-a22b-e6b90d54a635 -->

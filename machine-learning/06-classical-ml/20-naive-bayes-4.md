@@ -4,7 +4,7 @@ id: e0702884-1b91-47a9-a702-fe4533fe4a29
 
 # Naive Bayes 4: The Spam Filter in scikit-learn
 
-`CountVectorizer` counts the words and `MultinomialNB` does the multiplying.
+Naive Bayes 3 did the counting and multiplying by hand. But how do you do it in code? Two scikit-learn classes do it.
 
 ## Before you start
 <!-- bite: b3fdad99-d47e-4c0a-930a-16f82a67a1ee -->

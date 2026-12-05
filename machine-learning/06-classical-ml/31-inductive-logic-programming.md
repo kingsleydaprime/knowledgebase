@@ -4,7 +4,7 @@ id: 6e5f471a-10b4-4d81-b4c6-d6c36af749b1
 
 # Inductive Logic Programming (ILP)
 
-ILP learns rules from examples, instead of numbers.
+Every model so far learns from numbers in tables. But can a machine learn rules instead? That's inductive logic programming.
 
 ## Before you start
 <!-- bite: af45a0c4-aff7-4311-acf3-84cfbe4886b3 -->

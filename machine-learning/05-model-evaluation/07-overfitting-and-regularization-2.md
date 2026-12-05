@@ -4,7 +4,7 @@ id: e9a62418-04f7-4382-a1df-ad9d8e642044
 
 # Overfitting and Regularization 2: Regularization
 
-Regularization makes it harder for a model to memorise its training data.
+Overfitting and Regularization 1 showed a model memorising its training data. But how do we stop it? That's regularization.
 
 ## Before you start
 <!-- bite: 28111268-35f1-45fd-ae35-3eaa4f02eb79 -->

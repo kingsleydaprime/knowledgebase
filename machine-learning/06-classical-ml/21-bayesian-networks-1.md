@@ -4,7 +4,7 @@ id: 653eb995-911d-4873-ba42-f71d171e19ad
 
 # Bayesian Networks 1: Nodes, Arcs and Bayes Theorem
 
-A Bayesian network is a graph that shows how variables affect each other's probabilities.
+Naive Bayes looks at each feature on its own. But what if the variables affect each other? That's a Bayesian network.
 
 ## Before you start
 <!-- bite: 0ec5014c-ebef-4e43-89b1-cc19eb364edc -->

@@ -4,7 +4,7 @@ id: fc169f7b-bc69-4c34-866e-d132d1992b89
 
 # Validation and Tuning 2: Tuning and Model Selection
 
-Tuning finds a model's best settings with cross-validation, without touching the test set.
+Every model has settings you choose before training. But how do you pick the best ones without touching the test set? That's tuning.
 
 ## Before you start
 <!-- bite: 03dc4ffb-6665-4fca-986c-5989f163f241 -->

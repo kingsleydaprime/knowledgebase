@@ -4,7 +4,7 @@ id: 1d2a8899-e981-4339-9942-02ab0fc14076
 
 # Dimensionality Reduction with PCA
 
-PCA shrinks data with many columns down to a few that keep most of the information.
+Clustering finds groups without labels. But what if the problem is too many columns? That's what PCA shrinks.
 
 ## Before you start
 <!-- bite: 23900c06-725c-49c8-a2e9-5885e053ddf0 -->

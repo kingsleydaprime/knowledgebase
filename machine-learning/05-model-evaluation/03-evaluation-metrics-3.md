@@ -4,7 +4,7 @@ id: 7ab0fb1f-9263-4c6a-9c17-ad87451b5609
 
 # Evaluation Metrics 3: Log Loss
 
-Log loss judges a model by the probability it gave to the right answer.
+So far we only scored the final yes or no. But what about the probability the model gave? That's what log loss judges.
 
 ## Before you start
 <!-- bite: 867d879d-a3ce-4992-b285-ef2541014082 -->
