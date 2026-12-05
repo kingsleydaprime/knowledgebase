@@ -21,7 +21,7 @@ for i,p in enumerate(lessons):
     body=s[:end]
     later_pre=[t for t in link.findall(bys) if pos.get(t.removesuffix("/index"),-1)>i]
     later_body=sorted({t for t in link.findall(body) if pos.get(t.removesuffix("/index"),-1)>i})
-    nxt="**Next:**" in s or "**Next**" in s
+    nxt="**Next:**" in s or "**Next**" in s or bool(re.search(r"^status:\s*stub\s*$",s,re.M|re.I))  # stubs have no hand-off yet
     flag=("PRE→LATER " if later_pre else "")+("" if nxt else "NO-NEXT ")
     print(f"{i+1:3d} {k.split('/',1)[1]:70s} {flag}")
     for t in later_pre: print("      prereq uses later:",t.split('/',1)[1])

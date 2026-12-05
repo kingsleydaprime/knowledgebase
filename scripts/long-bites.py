@@ -193,7 +193,10 @@ def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("-")]
     verbose = "-v" in sys.argv
     prefix = args[0].rstrip("/") if args else ""
-    lessons = [p for p in lesson_ids.all_lessons() if str(p).startswith(prefix)]
+    # papers, reference and guide pages are one item on the platform, never cut into bites
+    lessons = [p for p in lesson_ids.all_lessons() if str(p).startswith(prefix)
+               and not lesson_ids.page_kind(p.read_text(errors="ignore"))
+               and not lesson_ids.is_stub(p.read_text(errors="ignore"))]
 
     n_long = n_border = n_lessons = 0
     for path in lessons:

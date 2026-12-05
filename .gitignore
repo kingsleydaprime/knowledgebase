@@ -41,3 +41,6 @@ workspace/
 # what the Python labs write when they run
 **/labs/**/data/
 **/labs/**/plots/
+
+# UNILAG Systems Engineering programme document (has staff names): kept local
+sources/Systems Engineering Course Details.md

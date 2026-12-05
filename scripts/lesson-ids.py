@@ -18,7 +18,7 @@ What counts as a lesson (see COURSE-STANDARD.md, "Subjects, lessons, bites..."):
     doesn't match NOT_LESSON (question banks, solutions, formula sheets).
   - To leave out any other file, put `lesson: false` in its frontmatter.
   - A paper, reference page or interview bank (frontmatter `kind: exam`, `kind: checkpoint`,
-    `kind: reference` or `kind: interview-bank`) anywhere inside a subject counts too, whatever its name. It
+    `kind: reference`, `kind: interview-bank` or `kind: guide`) anywhere inside a subject counts too, whatever its name. It
     gets a page id but no bite ids: EruditeMe shows it as one item, not as bites.
 Courses and study plans are never touched: they only link to lessons.
 
@@ -52,7 +52,7 @@ NOT_LESSON = re.compile(r"(question-bank|-qb|solutions|formula-sheet)", re.I)
 OPT_OUT = re.compile(r"^lesson:\s*false\s*$", re.M)
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 ID_LINE = re.compile(r"^id:\s*(\S+)\s*$", re.M)
-KIND_LINE = re.compile(r"^kind:\s*(exam|checkpoint|reference|interview-bank)\s*$", re.M)
+KIND_LINE = re.compile(r"^kind:\s*(exam|checkpoint|reference|interview-bank|guide)\s*$", re.M)
 BITE_MARK = re.compile(r"^<!-- bite: (\S+) -->\s*$")
 FENCE = re.compile(r"^\s*(```|~~~)")
 SKIP_DIRS = ("node_modules", ".git", "quartz")
@@ -69,13 +69,24 @@ def has_numbered_children(folder: pathlib.Path) -> bool:
 
 
 def page_kind(text: str) -> str | None:
-    """`exam`, `checkpoint`, `reference` or `interview-bank` for a page shown as one item, else None."""
+    """`exam`, `checkpoint`, `reference`, `interview-bank` or `guide` for a page shown as one item, else None."""
     fm = FRONTMATTER.match(text)
     m = fm and KIND_LINE.search(fm.group(1))
     return m.group(1) if m else None
 
 
+STUB_LINE = re.compile(r"^status:\s*stub\s*$", re.M | re.I)
+
+
+def is_stub(text: str) -> bool:
+    """A planned lesson with no content yet (`status: stub`): EruditeMe shows it as Coming soon."""
+    fm = FRONTMATTER.match(text)
+    return bool(fm and STUB_LINE.search(fm.group(1)) and not KIND_LINE.search(fm.group(1)))
+
+
 def is_lesson(path: pathlib.Path) -> bool:
+    if path.name == "index.md" and len(path.parts) == 2:
+        return False  # a subject's own index is never a lesson, whatever its `kind:`
     text = path.read_text(errors="ignore")
     if page_kind(text):
         fm = FRONTMATTER.match(text)
