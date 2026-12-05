@@ -1,3 +1,8 @@
+---
+id: 7ad2f178-b863-4ba8-908e-67ffd29e609b
+kind: reference
+---
+
 # SSG 532 Question Bank
 
 Every question from the SSG 532 (Engineering Design and Prototyping) exam paper, 2025/2026 first semester, in one place. The questions are left unsolved on purpose, and each one points to the lesson that teaches it.

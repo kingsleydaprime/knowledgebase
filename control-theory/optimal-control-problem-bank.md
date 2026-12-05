@@ -1,3 +1,8 @@
+---
+id: 919b5641-4af5-4e8c-a5e0-741c05a9543a
+kind: reference
+---
+
 # Optimal Control Problem Bank
 
 Every problem from the author's optimal-control problem sheets, in one place. They come from F. L. Lewis, *Optimal Control*: problems 2.1-1 to 2.2-8 (discrete time) and 3.2-2 to 3.2-6 (continuous time). Each one points to the lesson that teaches it, and the final answers sit in a hidden "Check" block so you can mark your attempt without seeing the working.

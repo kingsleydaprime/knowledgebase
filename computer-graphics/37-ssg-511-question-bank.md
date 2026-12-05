@@ -1,3 +1,8 @@
+---
+id: 768af233-2511-46aa-8155-79fd87b03503
+kind: reference
+---
+
 # SSG 511 Question Bank
 
 > **[Intermediate]** · Every exam and assignment question from SSG 511 (Computer Graphics, Systems Engineering, first semester 2025/2026) in one place, **left unsolved on purpose.** Each one points to the note that teaches the method. Where a figure or matrix was missing from the source text, that is flagged — the question can't be answered without it.

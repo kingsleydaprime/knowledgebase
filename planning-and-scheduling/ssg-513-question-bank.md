@@ -1,3 +1,8 @@
+---
+id: 1a6880fc-6200-4c32-bb80-410cdb4eb583
+kind: reference
+---
+
 # SSG 513 Question Bank
 
 Every question from the SSG 513 (Techniques of Planning and Scheduling) papers the author collected, in one place. The questions are left unsolved on purpose, and each one points to the lesson that teaches it. For calculation questions, the final figures sit in a hidden "Check" block so you can mark your attempt without seeing the working.

@@ -1,3 +1,8 @@
+---
+id: d57e1f54-706e-489c-af27-5c9c575c86af
+kind: reference
+---
+
 # SSG 418 and SSG 517 Question Bank
 
 Every past and practice question from SSG 418 (Systems Simulation 1) and SSG 517 (Systems Simulation 2) that the author collected, in one place. The questions are left unsolved on purpose, and each one points to the lesson that teaches it.

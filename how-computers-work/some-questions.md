@@ -1,3 +1,8 @@
+---
+id: d4b20adb-4824-401e-b470-4207cfa629c8
+kind: reference
+---
+
 Absolutely. And I actually think this is a **really good way to study this course**: instead of memorizing explanations, collect the questions that expose the layers underneath the computer.
 
 Here’s a research checklist based on what you’ve asked so far, followed by questions I think you _should_ ask as you go deeper.

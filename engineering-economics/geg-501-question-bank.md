@@ -1,3 +1,8 @@
+---
+id: dd946163-178c-4d79-90f8-13044aaa7be8
+kind: reference
+---
+
 # GEG 501 Question Bank
 
 Every past question from GEG 501 (Engineering Economics) that the author collected, in one place: the 2025/2026 exam, the 2017/2018 exam and the ESCA practice booklet. The questions are left unsolved on purpose, and each one points to the lesson that teaches it.

@@ -1,3 +1,8 @@
+---
+id: 99b0dd44-9ca0-4a84-b8d2-8b656e87d121
+kind: reference
+---
+
 # The Coding Round — Question Bank
 
 Micro-questions over [[01-the-coding-round|the coding round module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].
