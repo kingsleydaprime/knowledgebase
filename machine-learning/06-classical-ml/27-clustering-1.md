@@ -254,6 +254,58 @@ Work each one out on paper first, then answer.
 
    </details>
 
+## Flashcards
+<!-- bite: 3777eb9c-297f-4b86-aae6-91b4de2136a5 -->
+
+1. <!-- card: id="70c88f53" --> What is clustering?
+
+   <details><summary>Answer</summary>
+
+   An unsupervised technique that groups similar data points together without labels, so points in one cluster are more like each other than like points in other clusters.
+
+   </details>
+
+2. <!-- card: id="721d8cc0" --> What is a centroid?
+
+   <details><summary>Answer</summary>
+
+   The centre of a cluster: the mean of the points in it.
+
+   </details>
+
+3. <!-- card: id="16d5f2a4" --> What are the two steps K-means repeats?
+
+   <details><summary>Answer</summary>
+
+   Assign: each point joins its nearest centroid. Update: each centroid moves to the mean of the points that joined it.
+
+   </details>
+
+4. <!-- card: id="a850a5e5" --> What is WCSS?
+
+   <details><summary>Answer</summary>
+
+   Within-cluster sum of squares: the total squared distance from every point to the centroid of its own cluster.
+
+   </details>
+
+5. <!-- card: id="fcc31250" --> Why can K-means give different results on the same data with the same k?
+
+   <details><summary>Answer</summary>
+
+   It only finds a local best, so a bad start can get stuck. That is why it is run from several starts (`KMeans(n_init=10)` in scikit-learn) and the lowest WCSS is kept.
+
+   </details>
+
+6. <!-- card: id="8cd78a91" --> Name two pros and three cons of centroid-based clustering.
+
+   <details><summary>Answer</summary>
+
+   Pros: fast and scalable; simple to implement and interpret.
+   Cons: needs k in advance; sensitive to the starting centroids and to outliers; poor on clusters that aren't round.
+
+   </details>
+
 ## Before moving on
 <!-- bite: cd8625fa-b005-4c6b-b9c5-ff8d4f6b26c9 -->
 

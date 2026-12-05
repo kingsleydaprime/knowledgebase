@@ -256,6 +256,74 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Flashcards
+<!-- bite: d25df801-d359-4dac-978f-3ece6dae8daa -->
+
+1. <!-- card: id="38bf78ec" --> What is a confusion matrix?
+
+   <details><summary>Answer</summary>
+
+   An $N \times N$ grid of actual class against predicted class, where $N$ is the number of classes. Its diagonal holds the right answers.
+
+   </details>
+
+2. <!-- card: id="66df0249" --> Define TP, TN, FP and FN.
+
+   <details><summary>Answer</summary>
+
+   TP: predicted Yes, actually Yes. TN: predicted No, actually No.
+   FP: predicted Yes, actually No. FN: predicted No, actually Yes.
+
+   </details>
+
+3. <!-- card: id="961ffa6d" --> What is a Type II error?
+
+   <details><summary>Answer</summary>
+
+   A false negative: the model said No, but the answer was Yes.
+
+   </details>
+
+4. <!-- card: id="a8d4f682" --> State the formula for precision, and say what it measures.
+
+   <details><summary>Answer</summary>
+
+   $Precision = \frac{TP}{TP + FP}$: of everything the model called positive, the share that really was.
+
+   </details>
+
+5. <!-- card: id="bdad3eea" --> State the formula for recall, and say what it measures.
+
+   <details><summary>Answer</summary>
+
+   $Recall = \frac{TP}{TP + FN}$: of everything that really was positive, the share the model caught. Also called sensitivity.
+
+   </details>
+
+6. <!-- card: id="eece2b9c" --> State the formula for the F1-score.
+
+   <details><summary>Answer</summary>
+
+   $F1 = 2 \times \frac{Precision \times Recall}{Precision + Recall}$, the harmonic mean of precision and recall.
+
+   </details>
+
+7. <!-- card: id="72a1f96f" --> Name two ways of splitting data to evaluate a model.
+
+   <details><summary>Answer</summary>
+
+   The holdout method (a train-test split such as 70/30 or 80/20) and k-fold cross-validation.
+
+   </details>
+
+8. <!-- card: id="d846ab91" --> What is the difference between offline and online evaluation?
+
+   <details><summary>Answer</summary>
+
+   Offline evaluation happens during training and experiments. Online evaluation (monitoring) happens after deployment, to catch problems like data drift.
+
+   </details>
+
 ## Practice — independent task
 <!-- bite: 066d48f1-d938-466f-b868-b30d5473de6f -->
 

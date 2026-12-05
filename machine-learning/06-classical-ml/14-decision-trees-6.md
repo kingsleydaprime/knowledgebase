@@ -174,6 +174,41 @@ Try each one before you open the answer.
 
    </details>
 
+## Flashcards
+<!-- bite: d79e7eaf-4463-4bc0-b630-49b0c02fe066 -->
+
+1. <!-- card: id="d78f4fc8" --> After the root is chosen with the Gini Index, how do you grow a mixed branch?
+
+   <details><summary>Answer</summary>
+
+   Work out the Gini Index of each remaining attribute using only that branch's rows, and split on the smallest.
+
+   </details>
+
+2. <!-- card: id="94e8184e" --> When does a branch stop growing?
+
+   <details><summary>Answer</summary>
+
+   When every row in it has the same decision. Its Gini impurity is 0, so it becomes a leaf.
+
+   </details>
+
+3. <!-- card: id="d109f6ea" --> Does a branch's tree have to end at the same depth as the other branches?
+
+   <details><summary>Answer</summary>
+
+   No. A branch that is already pure stops at once, while a mixed branch can split again and again.
+
+   </details>
+
+4. <!-- card: id="2e12d96d" --> When is a decision tree finished?
+
+   <details><summary>Answer</summary>
+
+   When every branch ends in a leaf, so each leaf holds one decision.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 6e8e431a-72de-4207-b56b-9e5461efb8e9 -->
 

@@ -350,6 +350,41 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Flashcards
+<!-- bite: 84c39749-d886-40ee-9aa2-f8548297a83e -->
+
+1. <!-- card: id="dcab9660" --> When growing a branch, which rows do you use?
+
+   <details><summary>Answer</summary>
+
+   Only the rows that reach that branch, not the whole dataset.
+
+   </details>
+
+2. <!-- card: id="f9fd33fc" --> When does ID3 stop growing a branch?
+
+   <details><summary>Answer</summary>
+
+   When the branch is pure: all its rows have the same class, so it becomes a leaf.
+
+   </details>
+
+3. <!-- card: id="a3b2a380" --> How do you read a prediction from a finished decision tree?
+
+   <details><summary>Answer</summary>
+
+   Start at the root, follow the branch that matches the example's value at each question, and stop at a leaf. The leaf's class is the prediction.
+
+   </details>
+
+4. <!-- card: id="7f7a2009" --> In the classic 14-day Play Tennis data, what does the finished ID3 tree look like?
+
+   <details><summary>Answer</summary>
+
+   Outlook at the root. Sunny splits on Humidity (High gives No, Normal gives Yes). Overcast is always Yes. Rain splits on Wind (Strong gives No, Weak gives Yes).
+
+   </details>
+
 ## Practice — independent task
 <!-- bite: a25aa3f3-c5e3-4b18-9477-2655d1119d8d -->
 

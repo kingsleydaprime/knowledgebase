@@ -335,6 +335,49 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Flashcards
+<!-- bite: e74d2086-957e-48ee-8bcd-541080eb41e8 -->
+
+1. <!-- card: id="517fd357" --> State the formula for Gini impurity.
+
+   <details><summary>Answer</summary>
+
+   $G = 1 - \sum_{i} (P_i)^2$, where $P_i$ is the share of the node in class $i$.
+
+   </details>
+
+2. <!-- card: id="b6ca41c4" --> What does Gini impurity measure?
+
+   <details><summary>Answer</summary>
+
+   How often a randomly chosen item would be wrongly labelled if you labelled it at random by the node's class shares. Lower is purer.
+
+   </details>
+
+3. <!-- card: id="0bd91f90" --> What is the highest Gini impurity a two-class node can have?
+
+   <details><summary>Answer</summary>
+
+   0.5, when the two classes are split 50/50.
+
+   </details>
+
+4. <!-- card: id="61888a99" --> What is the Gini Index of an attribute?
+
+   <details><summary>Answer</summary>
+
+   The weighted average of the Gini impurity of its branches, each weighted by its share of the rows.
+
+   </details>
+
+5. <!-- card: id="3810c1e6" --> Which split measure does CART use?
+
+   <details><summary>Answer</summary>
+
+   Gini impurity: it splits on the attribute with the smallest Gini Index.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 0c2caf75-9b4d-4785-9587-ecc9790e6837 -->
 

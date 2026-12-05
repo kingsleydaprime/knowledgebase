@@ -332,6 +332,73 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Flashcards
+<!-- bite: 647430c6-c3f8-4254-a261-e40d370c2fe1 -->
+
+1. <!-- card: id="57761071" --> State the joint probability of a Bayesian network.
+
+   <details><summary>Answer</summary>
+
+   $P(X_1, \ldots, X_n) = \prod_{i=1}^{n} P(X_i \mid Parents(X_i))$: multiply each variable's probability given its parents.
+
+   </details>
+
+2. <!-- card: id="506e54a9" --> What conditional independence does a Bayesian network encode?
+
+   <details><summary>Answer</summary>
+
+   Each node is conditionally independent of its non-descendants, given its parents.
+
+   </details>
+
+3. <!-- card: id="29c6016d" --> Why does conditional independence matter in a Bayesian network?
+
+   <details><summary>Answer</summary>
+
+   It breaks one huge joint table into small local tables, one per node, so far fewer numbers need storing and multiplying.
+
+   </details>
+
+4. <!-- card: id="17b50a1e" --> What is inference in a Bayesian network?
+
+   <details><summary>Answer</summary>
+
+   Working out the probabilities of some variables when the values of others are known.
+
+   </details>
+
+5. <!-- card: id="72abef3e" --> Name two approximate inference methods.
+
+   <details><summary>Answer</summary>
+
+   Monte Carlo methods and Loopy Belief Propagation.
+
+   </details>
+
+6. <!-- card: id="0c3d9194" --> What is diagnosis in a Bayesian network?
+
+   <details><summary>Answer</summary>
+
+   Seeing an effect and reasoning back to how likely each cause is, using Bayes theorem. For example: the alarm sounded, so how likely is a burglary?
+
+   </details>
+
+7. <!-- card: id="372813cc" --> An alarm almost always sounds during a burglary. Why can the chance of a burglary, given the alarm, still be small?
+
+   <details><summary>Answer</summary>
+
+   Burglaries are very rare, so most alarms come from other causes (earthquakes, false alarms). A small prior keeps the answer small, even though the alarm raises it a lot.
+
+   </details>
+
+8. <!-- card: id="cede17f8" --> Name three applications of Bayesian networks.
+
+   <details><summary>Answer</summary>
+
+   Medical diagnosis, risk assessment and decision support systems.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 316ae2c8-ef45-4b1a-bff5-004a6962e500 -->
 

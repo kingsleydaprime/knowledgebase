@@ -328,6 +328,41 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Flashcards
+<!-- bite: 6fd5a118-2543-4a08-9389-0f7acaa46948 -->
+
+1. <!-- card: id="aba748fa" --> What do information gain and the Gini Index both measure?
+
+   <details><summary>Answer</summary>
+
+   How pure the groups are after a split. They are two ways of measuring the same thing.
+
+   </details>
+
+2. <!-- card: id="ea054fea" --> How do you compare entropy and Gini on the same data?
+
+   <details><summary>Answer</summary>
+
+   Work out the information gain and the Gini Index of every attribute. Pick the highest gain and the smallest Gini Index, then see whether they name the same attribute.
+
+   </details>
+
+3. <!-- card: id="026059dc" --> For a two-class node, where are entropy and Gini impurity highest, and what are their maximums?
+
+   <details><summary>Answer</summary>
+
+   Both are highest at a 50/50 mix. Entropy reaches 1; Gini reaches 0.5. Both are 0 for a pure node.
+
+   </details>
+
+4. <!-- card: id="9fa85786" --> Why can entropy and Gini sometimes pick different splits?
+
+   <details><summary>Answer</summary>
+
+   Entropy is harsher on a group with a few odd ones out than Gini is, so on two close splits they can rank them differently. The gap is small, so it rarely matters.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 661d52cb-1466-4365-a68a-ec27ab9e7a27 -->
 

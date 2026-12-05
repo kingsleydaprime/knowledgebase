@@ -172,6 +172,65 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Flashcards
+<!-- bite: 1232537d-1f36-428f-b343-aeac926a2897 -->
+
+1. <!-- card: id="812757cd" --> What does log loss judge that accuracy doesn't?
+
+   <details><summary>Answer</summary>
+
+   The probabilities a model gives, not just its final answer. It punishes a low probability on the true class.
+
+   </details>
+
+2. <!-- card: id="dc4f28a3" --> State the log loss formula.
+
+   <details><summary>Answer</summary>
+
+   $LogLoss = -\frac{1}{N} \sum_{i=1}^{N} \sum_{j=1}^{M} y_{ij} \log(p_{ij})$, where $y_{ij}$ is 1 for sample $i$'s true class $j$ and $p_{ij}$ is the predicted probability.
+
+   </details>
+
+3. <!-- card: id="6b07a40c" --> With two classes, what is one sample's log loss?
+
+   <details><summary>Answer</summary>
+
+   $-\ln$ of the probability the model gave to the true class. If the true class is 0, that probability is $1 - p$, where $p$ is the probability of class 1.
+
+   </details>
+
+4. <!-- card: id="59b707d2" --> Why can one prediction take over a whole log loss?
+
+   <details><summary>Answer</summary>
+
+   A confident wrong answer has a tiny probability on the true class, and $-\ln$ of a tiny number is huge. For example, $-\ln 0.01 \approx 4.6$, against $-\ln 0.9 \approx 0.1$.
+
+   </details>
+
+5. <!-- card: id="3af16f53" --> Do the probabilities on the wrong classes enter the log loss sum?
+
+   <details><summary>Answer</summary>
+
+   No. Only the true class's probability counts. The wrong classes matter only because they take probability away from it.
+
+   </details>
+
+6. <!-- card: id="904302b4" --> What is a well-calibrated model?
+
+   <details><summary>Answer</summary>
+
+   One whose probabilities match how often it is right: when it says 90%, it is right about 90% of the time.
+
+   </details>
+
+7. <!-- card: id="76ddc4aa" --> Which model is trained by minimising log loss?
+
+   <details><summary>Answer</summary>
+
+   Logistic regression.
+
+   </details>
+
 ## Before moving on
 <!-- bite: a2935b86-f82c-432e-a42e-b73dfe8e9b5f -->
 

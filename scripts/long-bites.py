@@ -47,7 +47,8 @@ _spec.loader.exec_module(lesson_ids)
 
 # Same list as eruditeme src/content/constants.ts SKIPPED_BITE_HEADINGS.
 SKIPPED = {"related", "about this course", "about this lesson", "before moving on",
-           "before you start", "further reading", "sources", "references", "see also", "next"}
+           "before you start", "further reading", "sources", "references", "see also", "next",
+           "flashcards"}
 
 SCREEN = 14        # lines of text that fit on one screen
 TOO_LONG = 18      # past this it's a clear scroll, not a borderline one

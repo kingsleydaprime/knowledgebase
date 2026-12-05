@@ -196,6 +196,65 @@ Work each one out on paper first, then answer.
 
    </details>
 
+## Flashcards
+<!-- bite: b29c7311-a82a-46bc-9704-c657dc367d81 -->
+
+1. <!-- card: id="8b1a7663" --> What is a kernel machine, and what is its best-known member?
+
+   <details><summary>Answer</summary>
+
+   An algorithm for pattern analysis that uses a kernel function to work in a high-dimensional space without computing the new coordinates. The best-known one is the support vector machine (SVM).
+
+   </details>
+
+2. <!-- card: id="ad4515aa" --> What does a kernel function compute?
+
+   <details><summary>Answer</summary>
+
+   A dot product in a transformed space: $K(x, y) = \phi(x) \cdot \phi(y)$, where $\phi$ maps the data into a higher-dimensional space.
+
+   </details>
+
+3. <!-- card: id="efde9be7" --> Why can mapping points into a higher dimension help a linear model?
+
+   <details><summary>Answer</summary>
+
+   Classes that no straight line can separate may become separable by a straight line there. For example, mapping $x$ to $(x, x^2)$ lifts the outer points above the middle ones.
+
+   </details>
+
+4. <!-- card: id="92526c7f" --> A straight boundary in the lifted space looks like what in the original space?
+
+   <details><summary>Answer</summary>
+
+   A curved boundary.
+
+   </details>
+
+5. <!-- card: id="f8fa6e58" --> Name the four common kernel functions.
+
+   <details><summary>Answer</summary>
+
+   Linear, polynomial, radial basis function (RBF) and sigmoid.
+
+   </details>
+
+6. <!-- card: id="69950474" --> State the RBF kernel.
+
+   <details><summary>Answer</summary>
+
+   $K(x, y) = e^{-\gamma \lVert x - y \rVert^2}$, where $\lVert x - y \rVert^2$ is the squared distance between the points.
+
+   </details>
+
+7. <!-- card: id="27f99c11" --> In the RBF kernel, what does $\gamma$ control?
+
+   <details><summary>Answer</summary>
+
+   How fast the similarity fades as points get further apart. A bigger $\gamma$ makes it fade faster.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 2040fb04-ca94-434f-b10f-98771aaddc9a -->
 

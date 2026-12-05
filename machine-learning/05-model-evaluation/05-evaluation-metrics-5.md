@@ -278,6 +278,73 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Flashcards
+<!-- bite: 5e38e1c8-16b0-476b-bd14-ae94c3a8270e -->
+
+1. <!-- card: id="a3b6e98c" --> State the formula for MAE.
+
+   <details><summary>Answer</summary>
+
+   $MAE = \frac{1}{N} \sum_{j=1}^{N} |y_j - \hat{y}_j|$: the average size of the error.
+
+   </details>
+
+2. <!-- card: id="26f85868" --> State the formula for MSE, and say why it squares the errors.
+
+   <details><summary>Answer</summary>
+
+   $MSE = \frac{1}{N} \sum_{j=1}^{N} (y_j - \hat{y}_j)^2$. Squaring makes big errors count much more than small ones.
+
+   </details>
+
+3. <!-- card: id="48493a88" --> State the formula for RMSE.
+
+   <details><summary>Answer</summary>
+
+   $RMSE = \sqrt{\frac{\sum_{j=1}^{N} (y_j - \hat{y}_j)^2}{N}}$, the square root of MSE.
+
+   </details>
+
+4. <!-- card: id="1bdec80f" --> State the formula for $R^2$.
+
+   <details><summary>Answer</summary>
+
+   $R^2 = 1 - \frac{\sum_{j} (y_j - \hat{y}_j)^2}{\sum_{j} (y_j - \bar{y})^2}$, where $\bar{y}$ is the mean of the actual values.
+
+   </details>
+
+5. <!-- card: id="093b00ff" --> What does $R^2 = 0$ mean?
+
+   <details><summary>Answer</summary>
+
+   The model is no better than always predicting the mean of the actual values.
+
+   </details>
+
+6. <!-- card: id="b23a7424" --> State the formula for MAPE.
+
+   <details><summary>Answer</summary>
+
+   $\text{MAPE} = \frac{1}{N} \sum_{i=1}^{N} \left| \frac{A_i - P_i}{A_i} \right| \times 100\%$, where $A_i$ is the actual value and $P_i$ the prediction.
+
+   </details>
+
+7. <!-- card: id="bae05df6" --> Why avoid MAPE when actual values can be near zero?
+
+   <details><summary>Answer</summary>
+
+   Dividing by a tiny actual value turns a small miss into a huge percentage, which takes over the average.
+
+   </details>
+
+8. <!-- card: id="bb2c19c1" --> Which regression metrics are in the data's own units?
+
+   <details><summary>Answer</summary>
+
+   MAE and RMSE. MSE is in squared units, and $R^2$ and MAPE have no units.
+
+   </details>
+
 ## Practice — independent task
 <!-- bite: bd7d2d80-eb4d-46e5-8019-80cbeed06f20 -->
 

@@ -312,6 +312,66 @@ Work each one out on paper first, then answer.
 
    </details>
 
+## Flashcards
+<!-- bite: f564ccce-c507-4712-a486-1c129891326f -->
+
+1. <!-- card: id="b0089e54" --> Why does a decision tree grown until every leaf is pure do badly on new data?
+
+   <details><summary>Answer</summary>
+
+   It fits the training data too closely (over-fits), so it memorises noise instead of the pattern.
+
+   </details>
+
+2. <!-- card: id="c40c0fb0" --> Name three advantages and three disadvantages of decision trees.
+
+   <details><summary>Answer</summary>
+
+   Advantages: easy to interpret, flexible, need little or no data preparation.
+   Disadvantages: prone to over-fitting, high variance, can be costly.
+
+   </details>
+
+3. <!-- card: id="84bc6ad4" --> What is bagging?
+
+   <details><summary>Answer</summary>
+
+   Bootstrap aggregating: train many models on random samples of the data (drawn with replacement), then average or vote their predictions.
+
+   </details>
+
+4. <!-- card: id="272ca0b4" --> What makes a random forest different from plain bagging of trees?
+
+   <details><summary>Answer</summary>
+
+   Each tree also sees a random subset of the features, not only a random sample of the rows.
+
+   </details>
+
+5. <!-- card: id="cd3aeb8d" --> How do bagging and boosting build their trees?
+
+   <details><summary>Answer</summary>
+
+   Bagging builds trees independently, in parallel. Boosting builds them one after another, each new tree fixing the errors of the ones before.
+
+   </details>
+
+6. <!-- card: id="2a492b57" --> What does bagging mainly reduce, and what does boosting reduce?
+
+   <details><summary>Answer</summary>
+
+   Bagging reduces variance (over-fitting). Boosting reduces bias (under-fitting) as well as variance.
+
+   </details>
+
+7. <!-- card: id="e80ceef5" --> Name three gradient boosting libraries.
+
+   <details><summary>Answer</summary>
+
+   XGBoost, LightGBM and CatBoost.
+
+   </details>
+
 ## Practice — independent task
 <!-- bite: 57c3dc48-e6a3-4540-8103-27f36d3c85f6 -->
 

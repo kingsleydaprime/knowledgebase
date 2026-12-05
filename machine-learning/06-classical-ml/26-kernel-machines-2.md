@@ -168,6 +168,67 @@ Work each one out on paper first, then answer.
 
    </details>
 
+## Flashcards
+<!-- bite: 5bb904d8-b326-4077-a72b-7e9f8182f2e5 -->
+
+1. <!-- card: id="aa43d752" --> What rule does a linear SVM use to classify a point?
+
+   <details><summary>Answer</summary>
+
+   It works out $f(x) = w \cdot x + b$. A positive $f(x)$ gives one class and a negative $f(x)$ gives the other.
+
+   </details>
+
+2. <!-- card: id="3661d816" --> Where are an SVM's margin lines, and how wide is the margin?
+
+   <details><summary>Answer</summary>
+
+   The margin lines are where $f(x) = 1$ and $f(x) = -1$. The margin is $\frac{2}{\lVert w \rVert}$ wide.
+
+   </details>
+
+3. <!-- card: id="3e6de024" --> A point has $f(x) = 0.5$ in a linear SVM. What does that tell you?
+
+   <details><summary>Answer</summary>
+
+   It is on the positive side, but inside the margin, so the SVM is less sure about it.
+
+   </details>
+
+4. <!-- card: id="d32df5c9" --> How does an SVM handle data that is not linearly separable?
+
+   <details><summary>Answer</summary>
+
+   It uses a kernel to work in a higher-dimensional space where the classes can be separated. In the original space the boundary is curved.
+
+   </details>
+
+5. <!-- card: id="c3f84a08" --> What is kernel ridge regression?
+
+   <details><summary>Answer</summary>
+
+   Linear regression with a kernel (and regularisation), so it can model non-linear relationships between inputs and outputs.
+
+   </details>
+
+6. <!-- card: id="381909c8" --> Name three areas where kernel methods are used.
+
+   <details><summary>Answer</summary>
+
+   Image classification and face recognition, bioinformatics (DNA and protein data), and text classification such as spam filtering.
+
+   </details>
+
+7. <!-- card: id="5d05111e" --> When does each of these shine: SVM, KNN, naive Bayes?
+
+   <details><summary>Answer</summary>
+
+   SVM: small to medium data with clear margins, including high-dimensional data.
+   KNN: small, low-dimensional data, or a simple baseline.
+   Naive Bayes: text, sparse high-dimensional features, tiny data.
+
+   </details>
+
 ## Practice — independent task
 <!-- bite: aab09a01-40bc-4192-9d2d-b018d55d0184 -->
 

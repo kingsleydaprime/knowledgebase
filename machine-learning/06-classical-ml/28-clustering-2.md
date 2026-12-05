@@ -149,6 +149,73 @@ Try each one before you open the answer.
 
    </details>
 
+## Flashcards
+<!-- bite: 52b5b64d-a851-40e7-b4f3-770318a2b6ab -->
+
+1. <!-- card: id="1d7b2e2a" --> Name the five kinds of clustering.
+
+   <details><summary>Answer</summary>
+
+   Centroid-based, density-based, connectivity-based (hierarchical), distribution-based and fuzzy.
+
+   </details>
+
+2. <!-- card: id="dbdca975" --> How does density-based clustering define a cluster?
+
+   <details><summary>Answer</summary>
+
+   As a connected region where points are crowded together, separated from other clusters by sparser areas. The clusters can be any shape.
+
+   </details>
+
+3. <!-- card: id="a141d0be" --> What does DBSCAN stand for?
+
+   <details><summary>Answer</summary>
+
+   Density-Based Spatial Clustering of Applications with Noise.
+
+   </details>
+
+4. <!-- card: id="c1eb5015" --> What does OPTICS add to DBSCAN?
+
+   <details><summary>Answer</summary>
+
+   It handles clusters of different densities.
+
+   </details>
+
+5. <!-- card: id="40065a81" --> What is the difference between agglomerative and divisive clustering?
+
+   <details><summary>Answer</summary>
+
+   Agglomerative is bottom-up: every point starts as its own cluster and the closest clusters merge. Divisive is top-down: one cluster keeps splitting.
+
+   </details>
+
+6. <!-- card: id="87034ff1" --> Name two drawbacks of hierarchical clustering.
+
+   <details><summary>Answer</summary>
+
+   It is slow on large datasets, and a merge or split can't be undone.
+
+   </details>
+
+7. <!-- card: id="bb0ab04f" --> What does a Gaussian mixture model give that K-means doesn't?
+
+   <details><summary>Answer</summary>
+
+   A probability of belonging to each cluster, and clusters that can be different shapes and overlap.
+
+   </details>
+
+8. <!-- card: id="acfcf669" --> Name four uses of clustering.
+
+   <details><summary>Answer</summary>
+
+   Customer segmentation, anomaly detection, image segmentation, recommendation systems, market-basket analysis (any four).
+
+   </details>
+
 ## Before moving on
 <!-- bite: e5461a37-cd9a-4f1f-95b4-0439443db2ea -->
 

@@ -191,6 +191,65 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Flashcards
+<!-- bite: ebaf69ad-7848-44bb-a7ff-4615522a4f0c -->
+
+1. <!-- card: id="17e9dc8f" --> Why can't you usually raise precision and recall together?
+
+   <details><summary>Answer</summary>
+
+   Catching more positives means saying Yes more often, which brings more false alarms. So one usually goes down as the other goes up.
+
+   </details>
+
+2. <!-- card: id="c011aaa3" --> Why is the F1-score lower than the plain average when precision or recall is weak?
+
+   <details><summary>Answer</summary>
+
+   F1 is a harmonic mean, which pulls towards the smaller number. A model can't hide a poor recall behind a great precision.
+
+   </details>
+
+3. <!-- card: id="02eef9fb" --> In a confusion matrix with rows as actual and columns as predicted, how do you find one class's precision and recall?
+
+   <details><summary>Answer</summary>
+
+   Precision: its diagonal cell divided by its column total. Recall: its diagonal cell divided by its row total.
+
+   </details>
+
+4. <!-- card: id="effb4b11" --> How do you find accuracy from a confusion matrix with more than two classes?
+
+   <details><summary>Answer</summary>
+
+   Add the diagonal cells and divide by the total number of predictions.
+
+   </details>
+
+5. <!-- card: id="a5475d4b" --> Why must metrics be measured on the test set, not the training set?
+
+   <details><summary>Answer</summary>
+
+   Training-set metrics measure how well the model memorised, not how well it generalises to new data.
+
+   </details>
+
+6. <!-- card: id="81769370" --> Why check metrics for each subgroup, not just overall?
+
+   <details><summary>Answer</summary>
+
+   One overall number can hide poor performance on a small but important group.
+
+   </details>
+
+7. <!-- card: id="1c1a0e6b" --> Name the four scikit-learn functions for accuracy, precision, recall and F1.
+
+   <details><summary>Answer</summary>
+
+   `accuracy_score`, `precision_score`, `recall_score` and `f1_score`, each called with `(y_true, y_pred)`.
+
+   </details>
+
 ## Before moving on
 <!-- bite: bba119d7-8b7c-4e15-be5b-dc7171578000 -->
 

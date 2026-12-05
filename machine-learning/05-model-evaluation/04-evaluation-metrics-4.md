@@ -190,6 +190,65 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Flashcards
+<!-- bite: 3bb5f16c-121c-4774-8682-20d8404b27a8 -->
+
+1. <!-- card: id="59218f6b" --> State the false positive rate.
+
+   <details><summary>Answer</summary>
+
+   $FPR = \frac{FP}{FP + TN}$: the share of actual negatives wrongly called positive.
+
+   </details>
+
+2. <!-- card: id="6c9b7171" --> State the false negative rate, and how it relates to the true positive rate.
+
+   <details><summary>Answer</summary>
+
+   $FNR = \frac{FN}{FN + TP}$. Both divide by the actual positives, so $TPR + FNR = 1$.
+
+   </details>
+
+3. <!-- card: id="d0bfc3e9" --> What does an ROC curve plot?
+
+   <details><summary>Answer</summary>
+
+   The true positive rate against the false positive rate, at every classification threshold.
+
+   </details>
+
+4. <!-- card: id="8a15ab9e" --> What does AUC mean as a probability?
+
+   <details><summary>Answer</summary>
+
+   The chance that a randomly chosen positive gets a higher score than a randomly chosen negative.
+
+   </details>
+
+5. <!-- card: id="75e0470e" --> What does an AUC below 0.5 mean?
+
+   <details><summary>Answer</summary>
+
+   The model does worse than random guessing: its ranking is upside down.
+
+   </details>
+
+6. <!-- card: id="1e37e617" --> What happens on the ROC curve when you lower the threshold?
+
+   <details><summary>Answer</summary>
+
+   The point moves up and to the right: more true positives, but more false positives too.
+
+   </details>
+
+7. <!-- card: id="5986f366" --> How do you draw an ROC curve by hand from scores?
+
+   <details><summary>Answer</summary>
+
+   Sort the scores from highest to lowest and start at (0, 0). Pass one score at a time: a positive moves the curve up by $\frac{1}{P}$ and a negative moves it right by $\frac{1}{N}$, where $P$ and $N$ count the positives and negatives.
+
+   </details>
+
 ## Practice — independent task
 <!-- bite: 610429f5-f361-4352-8635-492aa457c17b -->
 

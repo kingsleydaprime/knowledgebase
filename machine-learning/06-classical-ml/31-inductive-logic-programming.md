@@ -126,6 +126,73 @@ Try each one before you open the answer.
 
    </details>
 
+## Flashcards
+<!-- bite: 08e2be97-828b-4a51-9c25-fec0b735f350 -->
+
+1. <!-- card: id="8e7236bf" --> What is inductive logic programming (ILP)?
+
+   <details><summary>Answer</summary>
+
+   Machine learning that uses logic programming and first-order logic to learn general if-then rules from examples and background knowledge.
+
+   </details>
+
+2. <!-- card: id="cb5f742b" --> How is ILP different from most machine learning?
+
+   <details><summary>Answer</summary>
+
+   Most machine learning finds statistical patterns in tables of numbers. ILP learns readable rules.
+
+   </details>
+
+3. <!-- card: id="3a98eee0" --> What is background knowledge in ILP? Give an example.
+
+   <details><summary>Answer</summary>
+
+   Facts already known about the domain, which the learned rules can build on. For example: "all humans are mammals".
+
+   </details>
+
+4. <!-- card: id="2d2c09dc" --> What does Progol do?
+
+   <details><summary>Answer</summary>
+
+   It uses inverse entailment: it finds the most specific rule that explains an example, then generalises it.
+
+   </details>
+
+5. <!-- card: id="43d6eb7b" --> What is Aleph?
+
+   <details><summary>Answer</summary>
+
+   One of the most widely used ILP systems for general-purpose rule learning.
+
+   </details>
+
+6. <!-- card: id="6ed21c8e" --> What is relational learning?
+
+   <details><summary>Answer</summary>
+
+   Finding patterns in structured data, like graphs, molecules or family trees, where the relationships between things matter more than each thing's own attributes.
+
+   </details>
+
+7. <!-- card: id="0c4b2269" --> Why can ILP learn from only a few examples?
+
+   <details><summary>Answer</summary>
+
+   It leans on its background knowledge, so the examples don't have to teach everything.
+
+   </details>
+
+8. <!-- card: id="00a70c38" --> Name three applications of ILP.
+
+   <details><summary>Answer</summary>
+
+   Bioinformatics (predicting drug activity from chemical structure), natural language processing (learning grammars or turning sentences into database queries) and robotics (learning rules like "key opens lock").
+
+   </details>
+
 ## Practice — independent task
 <!-- bite: 2092df96-852f-4d47-9806-6c497bfb0ca5 -->
 

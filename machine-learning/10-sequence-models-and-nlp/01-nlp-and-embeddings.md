@@ -112,6 +112,73 @@ Try each one before you open the answer.
 
    </details>
 
+## Flashcards
+<!-- bite: 28f2392f-e31b-4dcf-88d0-1f725fc2ebe6 -->
+
+1. <!-- card: id="a465f3e7" --> What is natural language processing (NLP)?
+
+   <details><summary>Answer</summary>
+
+   Teaching computers to work with human language: reading, sorting and writing text.
+
+   </details>
+
+2. <!-- card: id="8b78c0ae" --> What is an embedding?
+
+   <details><summary>Answer</summary>
+
+   A list of numbers (a dense vector) that stands for a word, sentence or document, placed so that similar meanings land near each other.
+
+   </details>
+
+3. <!-- card: id="7a079069" --> What is tokenization?
+
+   <details><summary>Answer</summary>
+
+   Splitting text into units called tokens.
+
+   </details>
+
+4. <!-- card: id="486853f4" --> What is stemming? Give an example.
+
+   <details><summary>Answer</summary>
+
+   Chopping words down to a rough root by rules, such as running → run and studies → studi. Fast but imprecise.
+
+   </details>
+
+5. <!-- card: id="d26c69ea" --> What is stop-word removal?
+
+   <details><summary>Answer</summary>
+
+   Dropping very common words like "the" and "is", which some classical tasks don't need.
+
+   </details>
+
+6. <!-- card: id="469bb483" --> What is TF-IDF?
+
+   <details><summary>Answer</summary>
+
+   Word counts weighted by how distinctive each word is, so common words count for less.
+
+   </details>
+
+7. <!-- card: id="38f805a4" --> What is a contextual embedding?
+
+   <details><summary>Answer</summary>
+
+   An embedding where a word's vector depends on its sentence, as in BERT. "Bank" gets a different vector by a river than in a money sentence.
+
+   </details>
+
+8. <!-- card: id="2c66fde4" --> Name three things embeddings are used for.
+
+   <details><summary>Answer</summary>
+
+   Semantic search, clustering, classification and recommendation (any three). Each turns "similar in meaning?" into "are these vectors close?".
+
+   </details>
+
 ## Before moving on
 <!-- bite: 55cef785-3a93-4750-89a6-14be7bf52493 -->
 

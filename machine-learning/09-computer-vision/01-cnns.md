@@ -133,6 +133,73 @@ Try each one before you open the answer.
 
    </details>
 
+## Flashcards
+<!-- bite: c732dd3e-c2fd-46f8-8108-ece4ce89f922 -->
+
+1. <!-- card: id="a08a4f1d" --> What is a convolutional neural network (CNN)?
+
+   <details><summary>Answer</summary>
+
+   A neural network that scans an image in small patches with a shared, learned filter, instead of treating every pixel as a separate input.
+
+   </details>
+
+2. <!-- card: id="a8e3c775" --> What is a filter in a CNN, and what does it compute?
+
+   <details><summary>Answer</summary>
+
+   A small grid of numbers (say $3 \times 3$) that slides across the image. At each position it takes the dot product with the patch underneath, giving one output value.
+
+   </details>
+
+3. <!-- card: id="e8e9e974" --> How do a CNN's filters become useful pattern detectors?
+
+   <details><summary>Answer</summary>
+
+   They start as random numbers. Training by backpropagation shapes them into detectors for the patterns the task needs.
+
+   </details>
+
+4. <!-- card: id="218be231" --> What do the deeper layers of a CNN learn?
+
+   <details><summary>Answer</summary>
+
+   Combinations of the simple early patterns: textures, then parts (an eye, a wheel), then whole objects.
+
+   </details>
+
+5. <!-- card: id="0c8bd588" --> What does pooling do in a CNN?
+
+   <details><summary>Answer</summary>
+
+   It shrinks the representation, which cuts computation for later layers and makes the network tolerate small shifts in where a pattern appears.
+
+   </details>
+
+6. <!-- card: id="5f49082a" --> How does a Vision Transformer read an image?
+
+   <details><summary>Answer</summary>
+
+   It cuts the image into fixed-size patches, treats each patch like a token, and applies self-attention across them.
+
+   </details>
+
+7. <!-- card: id="b0bd54d7" --> Why must images be resized to one size before going into a CNN?
+
+   <details><summary>Answer</summary>
+
+   The later fully-connected layers expect one fixed input size, so mismatched images cause errors.
+
+   </details>
+
+8. <!-- card: id="aee89e17" --> How do very deep CNNs avoid vanishing gradients?
+
+   <details><summary>Answer</summary>
+
+   With residual (skip) connections.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 279c0653-91a2-4828-9c7b-174381ff75c7 -->
 

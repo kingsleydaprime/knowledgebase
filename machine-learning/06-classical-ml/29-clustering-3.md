@@ -258,6 +258,65 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Flashcards
+<!-- bite: f748b648-6b70-4cc7-ab2f-32abae298329 -->
+
+1. <!-- card: id="5be92a4b" --> State the WCSS formula.
+
+   <details><summary>Answer</summary>
+
+   $\text{WCSS} = \sum_{j=1}^{k} \sum_{x \in C_j} \lVert x - \mu_j \rVert^2$, where $C_j$ is cluster $j$ and $\mu_j$ is its centre.
+
+   </details>
+
+2. <!-- card: id="044d6d9a" --> How does the elbow method choose k?
+
+   <details><summary>Answer</summary>
+
+   Run K-means for k = 1, 2, 3, …, plot WCSS against k, and pick the k where the drop suddenly becomes small (the elbow).
+
+   </details>
+
+3. <!-- card: id="76307cd2" --> In the silhouette score, what are $a(i)$ and $b(i)$?
+
+   <details><summary>Answer</summary>
+
+   $a(i)$ is the average distance from point $i$ to the other points in its own cluster. $b(i)$ is its average distance to the points of the nearest other cluster.
+
+   </details>
+
+4. <!-- card: id="fa3d4d13" --> State the silhouette formula for one point.
+
+   <details><summary>Answer</summary>
+
+   $s(i) = \frac{b(i) - a(i)}{\max\big(a(i),\ b(i)\big)}$
+
+   </details>
+
+5. <!-- card: id="58eee34c" --> What range does a silhouette value take, and what do values near 1 and near 0 mean?
+
+   <details><summary>Answer</summary>
+
+   From −1 to 1. Near 1: the point sits well inside its own cluster. Near 0: it is on the border between two clusters.
+
+   </details>
+
+6. <!-- card: id="5432b767" --> How do you get the silhouette score of a whole clustering?
+
+   <details><summary>Answer</summary>
+
+   Average $s(i)$ over all the points. Higher is better.
+
+   </details>
+
+7. <!-- card: id="5135ea1c" --> What is a stability check for clusters?
+
+   <details><summary>Answer</summary>
+
+   Run the clustering again from different starting centres, or on a different sample, and see whether the same groups come back.
+
+   </details>
+
 ## Practice — independent task
 <!-- bite: 065252b7-261a-4cc6-845c-d84067a2bc75 -->
 

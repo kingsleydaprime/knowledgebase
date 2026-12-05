@@ -115,6 +115,67 @@ Try each one before you open the answer.
 
    </details>
 
+## Flashcards
+<!-- bite: 491d948b-5e7c-4eb2-824a-f60969f64a11 -->
+
+1. <!-- card: id="e9df7333" --> What is instance-based learning?
+
+   <details><summary>Answer</summary>
+
+   Learning that keeps every training example instead of building a model. When a new question arrives, it finds the most similar stored examples and answers from them.
+
+   </details>
+
+2. <!-- card: id="dd81a9da" --> What are the three steps an instance-based learner takes to predict?
+
+   <details><summary>Answer</summary>
+
+   1. Store all the training examples.
+   2. When a query arrives, measure its distance to the stored examples and pick the nearest.
+   3. Predict from those neighbours: a vote for a class, or an average for a number.
+
+   </details>
+
+3. <!-- card: id="4721611e" --> Name three measures of how similar two examples are.
+
+   <details><summary>Answer</summary>
+
+   Euclidean distance, Manhattan distance and cosine similarity.
+
+   </details>
+
+4. <!-- card: id="3989ef0e" --> What does "local decision making" mean in instance-based learning?
+
+   <details><summary>Answer</summary>
+
+   The prediction uses only the neighbourhood of the query (for example its k nearest examples), not the whole training set.
+
+   </details>
+
+5. <!-- card: id="9e8a4039" --> Why does an instance-based learner adapt quickly to new data?
+
+   <details><summary>Answer</summary>
+
+   A new example is simply added to the store. Nothing needs retraining.
+
+   </details>
+
+6. <!-- card: id="140e443c" --> Why does feature scaling matter for an instance-based learner?
+
+   <details><summary>Answer</summary>
+
+   Predictions rest on distances. A feature with a big range swamps the others in the distance unless the features are scaled.
+
+   </details>
+
+7. <!-- card: id="e33e1bb1" --> What is the best-known instance-based learner?
+
+   <details><summary>Answer</summary>
+
+   K-nearest neighbours (KNN).
+
+   </details>
+
 ## Before moving on
 <!-- bite: 425a09d2-e780-4f25-bfaf-62cd785a1c18 -->
 

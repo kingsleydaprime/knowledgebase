@@ -328,6 +328,43 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Flashcards
+<!-- bite: c7e62947-ee57-46c9-82b1-49261e316fa9 -->
+
+1. <!-- card: id="82cd0090" --> What are the three steps ID3 takes to choose the root node?
+
+   <details><summary>Answer</summary>
+
+   1. Find the entropy of the whole dataset.
+   2. For each attribute, find the weighted entropy after splitting on it, and so its information gain.
+   3. Split on the attribute with the highest information gain.
+
+   </details>
+
+2. <!-- card: id="c0921cf3" --> How many attributes do you compare when choosing the root node?
+
+   <details><summary>Answer</summary>
+
+   All of them. Every attribute gets its own information gain, and only the highest wins.
+
+   </details>
+
+3. <!-- card: id="fd0fdd75" --> After a split, when is a branch already a leaf node?
+
+   <details><summary>Answer</summary>
+
+   When all its rows have the same class. Its entropy is 0, so there is nothing left to split.
+
+   </details>
+
+4. <!-- card: id="696bdd80" --> After choosing the root, what happens to a branch that still mixes Yes and No?
+
+   <details><summary>Answer</summary>
+
+   You repeat the same steps on it, using only the rows in that branch.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 2a19c777-f71a-497e-8155-af47d970f7e1 -->
 

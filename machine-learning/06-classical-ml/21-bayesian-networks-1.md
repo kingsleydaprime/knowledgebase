@@ -361,6 +361,73 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Flashcards
+<!-- bite: 0b70f373-7cb7-4f2b-9d8b-5854beb83679 -->
+
+1. <!-- card: id="ddc93525" --> What is a Bayesian network?
+
+   <details><summary>Answer</summary>
+
+   A graphical model of how variables affect each other's probabilities. It is a directed acyclic graph where each node is a random variable and each arc shows influence.
+
+   </details>
+
+2. <!-- card: id="2561644b" --> What are two other names for a Bayesian network?
+
+   <details><summary>Answer</summary>
+
+   A belief network, or a Bayesian belief network (BBN).
+
+   </details>
+
+3. <!-- card: id="1bbabd9a" --> In a Bayesian network, what does a node stand for, and what does an arc show?
+
+   <details><summary>Answer</summary>
+
+   A node is a random variable (discrete or continuous). An arc points from one node to a node it influences.
+
+   </details>
+
+4. <!-- card: id="6b8c58be" --> What does DAG stand for, and what does each word mean?
+
+   <details><summary>Answer</summary>
+
+   Directed acyclic graph. Directed: every arc has a direction. Acyclic: no path of arcs leads back to where it started.
+
+   </details>
+
+5. <!-- card: id="b58a8f82" --> What is a parent node?
+
+   <details><summary>Answer</summary>
+
+   A node with an arc pointing straight into another node. It directly affects that node.
+
+   </details>
+
+6. <!-- card: id="28898813" --> State Bayes theorem.
+
+   <details><summary>Answer</summary>
+
+   $P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}$
+
+   </details>
+
+7. <!-- card: id="b726b648" --> Where does Bayes theorem come from?
+
+   <details><summary>Answer</summary>
+
+   $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$ and $P(A \cap B) = P(B \mid A)\,P(A)$. Put the second into the first.
+
+   </details>
+
+8. <!-- card: id="01681491" --> Why do we need Bayes theorem to reason backwards in a network?
+
+   <details><summary>Answer</summary>
+
+   The tables give the chance of a child given its parents, $P(\text{effect} \mid \text{cause})$. Bayes theorem flips that to $P(\text{cause} \mid \text{effect})$, so seeing an effect updates our belief in its cause.
+
+   </details>
+
 ## Before moving on
 <!-- bite: fde07d20-998f-4a5c-9204-0ccf7e837d8b -->
 

@@ -167,6 +167,49 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Flashcards
+<!-- bite: a1d2fd8e-da49-47c1-8c0c-88c4dd19ce40 -->
+
+1. <!-- card: id="d0450554" --> What is information gain?
+
+   <details><summary>Answer</summary>
+
+   The drop in entropy when a set is split on an attribute: the entropy before the split minus the weighted entropy after it.
+
+   </details>
+
+2. <!-- card: id="6dad5c89" --> State the information gain formula.
+
+   <details><summary>Answer</summary>
+
+   $IG(S, a) = Entropy(S) - \sum_{v} \frac{|S_v|}{|S|} Entropy(S_v)$
+
+   </details>
+
+3. <!-- card: id="5004a7ac" --> In the information gain formula, what does $\frac{|S_v|}{|S|}$ do?
+
+   <details><summary>Answer</summary>
+
+   It is the share of the rows that go into group $v$. It weights each group's entropy by the group's size, so a big group counts more than a small one.
+
+   </details>
+
+4. <!-- card: id="28766522" --> Why does the highest information gain mean the smallest entropy after the split?
+
+   <details><summary>Answer</summary>
+
+   At one node, the entropy before the split is the same for every attribute. So the smaller the weighted entropy after the split, the bigger the gain.
+
+   </details>
+
+5. <!-- card: id="4b68e356" --> Which attribute does ID3 split on at a node?
+
+   <details><summary>Answer</summary>
+
+   The one with the highest information gain, because it does the best job of separating the classes.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 21133e05-5617-4e57-ad0a-2b6ef74f783d -->
 

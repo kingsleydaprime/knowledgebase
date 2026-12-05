@@ -223,6 +223,73 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+## Flashcards
+<!-- bite: 2cfb0092-cc8f-4a7d-b984-e10e0f5f98f0 -->
+
+1. <!-- card: id="335e9021" --> What is a decision tree?
+
+   <details><summary>Answer</summary>
+
+   A supervised learning algorithm, used for classification and regression, that learns a hierarchy of if/else questions about the features, leading to a decision.
+
+   </details>
+
+2. <!-- card: id="5940068b" --> What is the root node of a decision tree?
+
+   <details><summary>Answer</summary>
+
+   The starting point at the top of the tree. It represents the whole dataset.
+
+   </details>
+
+3. <!-- card: id="2c42e9f1" --> What is the difference between an internal node and a leaf node?
+
+   <details><summary>Answer</summary>
+
+   An internal node asks a question about a feature. A leaf (terminal) node asks nothing: it holds the final decision.
+
+   </details>
+
+4. <!-- card: id="0acdbb5d" --> What does ID3 stand for, and what does it use to choose a split?
+
+   <details><summary>Answer</summary>
+
+   Iterative Dichotomiser 3. It uses entropy and information gain.
+
+   </details>
+
+5. <!-- card: id="aa342805" --> What does CART stand for?
+
+   <details><summary>Answer</summary>
+
+   Classification and Regression Trees.
+
+   </details>
+
+6. <!-- card: id="d19d7844" --> State the entropy formula.
+
+   <details><summary>Answer</summary>
+
+   $Entropy(S) = -\sum_{c} P_c \log_2 (P_c)$, where $P_c$ is the share of the set $S$ that belongs to class $c$.
+
+   </details>
+
+7. <!-- card: id="c463b0d0" --> What does entropy measure?
+
+   <details><summary>Answer</summary>
+
+   How mixed (impure) a set is. It is 0 when every item belongs to one class.
+
+   </details>
+
+8. <!-- card: id="47cfc97f" --> What is the highest entropy a set with $k$ classes can have?
+
+   <details><summary>Answer</summary>
+
+   $\log_2 k$, when every class has the same share. For two classes that is 1.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 6aa6b979-14d5-47c2-a8d4-4cf74d18e5f3 -->
 
