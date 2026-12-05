@@ -13,18 +13,18 @@ kind: guide
 
 ## Topics
 
-1. [[rigid-body-dynamics/01-particle-dynamics-and-moving-axes|Particle dynamics: the three-dimensional projectile and moving axes]]
-2. [[rigid-body-dynamics/02-motion-in-an-electromagnetic-field|Motion in a general electromagnetic field]]
-3. [[rigid-body-dynamics/03-rigid-bodies-and-the-key-theorems|Rigid body dynamics]]
-4. [[rigid-body-dynamics/03-rigid-bodies-and-the-key-theorems|The key theorems]]
-5. [[rigid-body-dynamics/04-moments-and-products-of-inertia|Moments and products of inertia]]
-6. [[rigid-body-dynamics/05-the-inertia-tensor|The inertia tensor]]
-7. [[rigid-body-dynamics/06-angular-velocity-and-angular-momentum|Angular velocity and angular momentum]]
-8. [[rigid-body-dynamics/07-systems-of-particles-and-rigid-bodies|Systems of particles and rigid bodies]]
-9. [[rigid-body-dynamics/07-systems-of-particles-and-rigid-bodies|The rate of change of angular momentum]]
-10. [[rigid-body-dynamics/08-rolling|Rolling]]
-11. [[rigid-body-dynamics/09-motion-under-no-forces|Motion under no forces]]
-12. [[rigid-body-dynamics/10-spinning-tops-and-gyrostats|Spinning tops and gyrostats]]
+1. [[rigid-body-dynamics/05-particle-dynamics-and-moving-axes|Particle dynamics: the three-dimensional projectile and moving axes]]
+2. [[rigid-body-dynamics/06-motion-in-an-electromagnetic-field|Motion in a general electromagnetic field]]
+3. [[rigid-body-dynamics/07-rigid-bodies-and-the-key-theorems|Rigid body dynamics]]
+4. [[rigid-body-dynamics/07-rigid-bodies-and-the-key-theorems|The key theorems]]
+5. [[rigid-body-dynamics/08-moments-and-products-of-inertia|Moments and products of inertia]]
+6. [[rigid-body-dynamics/09-the-inertia-tensor|The inertia tensor]]
+7. [[rigid-body-dynamics/10-angular-velocity-and-angular-momentum|Angular velocity and angular momentum]]
+8. [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies|Systems of particles and rigid bodies]]
+9. [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies|The rate of change of angular momentum]]
+10. [[rigid-body-dynamics/13-rolling|Rolling]]
+11. [[rigid-body-dynamics/14-motion-under-no-forces|Motion under no forces]]
+12. [[rigid-body-dynamics/15-spinning-tops-and-gyrostats|Spinning tops and gyrostats]]
 13. [[mechatronics/35-robot-dynamics|Lagrange's equations and their applications]]
 
 ## About this page

@@ -12,6 +12,28 @@ Pick your course below. Its page lists the topics from the departmental course o
 
 This is the old curriculum. Students admitted under the newer COREN-aligned curriculum have a different course list.
 
+## 100L · First semester
+
+- [[old-unilag-systems-engineering/100l/geg-113-engineering-applied-mathematics-i|GEG 113 Engineering Applied Mathematics I]]
+- [[old-unilag-systems-engineering/100l/geg-115-engineering-algebra-i|GEG 115 Engineering Algebra I]]
+- [[old-unilag-systems-engineering/100l/geg-117-engineering-calculus-i|GEG 117 Engineering Calculus I]]
+- [[old-unilag-systems-engineering/100l/meg-111-workshop-practice-i|MEG 111 Workshop Practice I]]
+- [[old-unilag-systems-engineering/100l/fsc-112-introductory-chemistry-i|FSC 112 Introductory Chemistry I]]
+- [[old-unilag-systems-engineering/100l/fsc-115-introductory-physics-i|FSC 115 Introductory Physics I]]
+- [[old-unilag-systems-engineering/100l/gst-102-philosophy-logic-and-philosophy-of-science|GST 102 Philosophy, Logic and Philosophy of Science]]
+- [[old-unilag-systems-engineering/100l/gst-105-use-of-english|GST 105 Use of English]]
+
+## 100L · Second semester
+
+- [[old-unilag-systems-engineering/100l/geg-124-engineering-applied-mathematics-ii|GEG 124 Engineering Applied Mathematics II]]
+- [[old-unilag-systems-engineering/100l/geg-126-engineering-algebra-ii|GEG 126 Engineering Algebra II]]
+- [[old-unilag-systems-engineering/100l/geg-128-engineering-calculus-ii|GEG 128 Engineering Calculus II]]
+- [[old-unilag-systems-engineering/100l/meg-121-workshop-practice-ii|MEG 121 Workshop Practice II]]
+- [[old-unilag-systems-engineering/100l/phs-121-introductory-physics-ii|PHS 121 Introductory Physics II]]
+- [[old-unilag-systems-engineering/100l/phs-122-introductory-physics-iii|PHS 122 Introductory Physics III]]
+- [[old-unilag-systems-engineering/100l/phs-123-physics-practical|PHS 123 Physics Practical]]
+- [[old-unilag-systems-engineering/100l/gst-103-nigerian-peoples-and-cultures-i|GST 103 Nigerian Peoples and Cultures I]]
+
 ## 200L · First semester
 
 - [[old-unilag-systems-engineering/200l/geg-217-engineering-calculus-iii|GEG 217 Engineering Calculus III]]
@@ -117,6 +139,13 @@ This is the old curriculum. Students admitted under the newer COREN-aligned curr
 - [[old-unilag-systems-engineering/500l/ssg-549-systems-reliability-and-maintainability|SSG 549 Systems Reliability and Maintainability]]
 - [[old-unilag-systems-engineering/500l/ssg-560-final-year-project-ii|SSG 560 Final Year Project II]]
 
+## Service courses for other departments
+
+The department teaches these on request to non-engineering students (Building, Quantity Surveying, and Science and Technology Education). They are not part of the Systems Engineering degree.
+
+- [[old-unilag-systems-engineering/100l/ssg-132-engineering-mathematics-for-non-engineers-i|SSG 132 Engineering Mathematics for Non-Engineers I]]
+- [[old-unilag-systems-engineering/100l/ssg-141-engineering-mathematics-for-non-engineers-ii|SSG 141 Engineering Mathematics for Non-Engineers II]]
+
 ## About this guide
 
-The course list, units, status and outlines come from the department's programme document for the old curriculum (Section 8, the courses by level, and Section 9, the course content). Lecturers and staff are left out on purpose. Levels in the guide so far: 200, 300, 400, 500.
+The course list, units, status and outlines come from the department's programme document for the old curriculum (Section 8, the courses by level, and Section 9, the course content). Lecturers and staff are left out on purpose. Levels in the guide so far: 100, 200, 300, 400, 500.

@@ -16,6 +16,7 @@ Dependencies are strict. Matrices before systems, systems before vector spaces, 
    - [[02-vectors/02-vectors-2|Vectors 2: The Line Between Two Points]] — **[Beginner]** — $P(t) = A + t(B - A)$, lerp, affine and barycentric combinations, $O + tD$
    - [[02-vectors/03-vectors-3|Vectors 3: The Dot and Cross Products]] — **[Beginner → Intermediate]** — how aligned two vectors are, the angle between them, and a vector at right angles to two others
    - [[02-vectors/04-vectors-4|Vectors 4: Vectors with Any Number of Parts]] — **[Intermediate]** — the same algebra in 2 or 50,000 dimensions, projection, Cauchy–Schwarz derived, and why cosine similarity compares documents
+   - [[02-vectors/05-direction-cosines|Direction Cosines]] — coming soon — the cosines of the angles a vector makes with the axes
 3. [[03-systems-of-linear-equations/01-gaussian-elimination|Systems of Linear Equations]] — **[Intermediate]** — how software really solves $A\mathbf{x}=\mathbf{b}$, and the one-line change without which it returns wrong answers silently
 4. [[04-vector-spaces/01-vector-spaces|Vector Spaces]] — **[Advanced]** — the abstraction that makes polynomials vectors, and the rank–nullity theorem
 5. [[05-linear-transformations/01-linear-transformations|Linear Transformations]] — **[Advanced]** — why the multiplication rule is what it is, derived rather than asserted
