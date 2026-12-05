@@ -196,7 +196,7 @@ You can list the seven phases in order, say what goes in and comes out of each, 
 <!-- bite: fb3bf554-7da3-4115-96a6-e2cc20a85d85 -->
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
-- [[systems-engineering/04-the-lifecycle-and-the-v-model|The Lifecycle and the V-Model]]: the systems engineering view of the same journey.
+- [[systems-engineering/06-the-lifecycle-and-the-v-model|The Lifecycle and the V-Model]]: the systems engineering view of the same journey.
 
 ## About this lesson
 <!-- bite: 9f211dd6-c02c-415f-aec5-d2983feafb48 -->

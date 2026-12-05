@@ -30,12 +30,13 @@ Computing answers to problems that have no closed form — and knowing how wrong
 4. [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]] — **[Intermediate → Advanced]** — **never invert the matrix.** LU, Cholesky, QR, SVD, conditioning, sparse direct vs iterative, preconditioning
 5. [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues|Eigenvalues]] — **[Advanced]** — why not the characteristic polynomial, the power method, the QR algorithm, and **why `eigh` beats `eig` for free**
 6. [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators|Finite Difference Operators]] — coming soon — the shift, forward, backward and central difference operators and how they relate.
-7. [[mathematics/07-applied-and-computational/01-numerical-methods/07-interpolation-and-approximation|Interpolation and Approximation]] — **[Intermediate]** — **the Runge phenomenon**, splines, least squares done properly
-8. [[mathematics/07-applied-and-computational/01-numerical-methods/08-newtons-divided-difference-interpolation|Newton's Divided-Difference Interpolation]] — coming soon — building an interpolating polynomial from a divided-difference table.
-9. [[mathematics/07-applied-and-computational/01-numerical-methods/09-numerical-integration/index|Numerical Integration]] — **[Intermediate]** — Newton–Cotes, **Gaussian quadrature's factor-of-two**, adaptive rules, Monte Carlo and when dimension forces it
-10. [[mathematics/07-applied-and-computational/01-numerical-methods/10-ordinary-differential-equations|Ordinary Differential Equations]] — **[Intermediate → Advanced]** — RK4, adaptive stepping, **stiffness**, and why orbital mechanics uses Verlet instead
-11. [[mathematics/07-applied-and-computational/01-numerical-methods/11-partial-differential-equations|Partial Differential Equations]] — **[Advanced]** — elliptic/parabolic/hyperbolic, **the CFL condition**, finite difference vs volume vs element, and the method of manufactured solutions
-12. [[mathematics/07-applied-and-computational/01-numerical-methods/12-numerical-optimisation|Numerical Optimisation]] — **[Intermediate → Advanced]** — gradient descent's conditioning dependence, line search, quasi-Newton, SGD and Adam, convexity
+7. [[mathematics/07-applied-and-computational/01-numerical-methods/07-difference-equations|Difference Equations]] — coming soon — equations in steps instead of derivatives, and how to solve them.
+8. [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|Interpolation and Approximation]] — **[Intermediate]** — **the Runge phenomenon**, splines, least squares done properly
+9. [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation|Newton's Divided-Difference Interpolation]] — coming soon — building an interpolating polynomial from a divided-difference table.
+10. [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/index|Numerical Integration]] — **[Intermediate]** — Newton–Cotes, **Gaussian quadrature's factor-of-two**, adaptive rules, Monte Carlo and when dimension forces it
+11. [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|Ordinary Differential Equations]] — **[Intermediate → Advanced]** — RK4, adaptive stepping, **stiffness**, and why orbital mechanics uses Verlet instead
+12. [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|Partial Differential Equations]] — **[Advanced]** — elliptic/parabolic/hyperbolic, **the CFL condition**, finite difference vs volume vs element, and the method of manufactured solutions
+13. [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation|Numerical Optimisation]] — **[Intermediate → Advanced]** — gradient descent's conditioning dependence, line search, quasi-Newton, SGD and Adam, convexity
 
 ## The things worth carrying
 
@@ -45,19 +46,19 @@ Computing answers to problems that have no closed form — and knowing how wrong
 4. **Never invert a matrix. Solve.** 3× cheaper, more accurate, and it preserves sparsity → [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|04]]
 5. **Never form the normal equations for least squares** — it squares the condition number. Use QR or SVD. **The most common numerical mistake in ML and statistics code** → [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|04]]
 6. **$\kappa = 10^k$ means you lose about $k$ digits**, and a small residual doesn't imply a small error → [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|04]]
-7. **Never fit a high-degree polynomial to equally-spaced data.** Runge — more points makes it worse → [[mathematics/07-applied-and-computational/01-numerical-methods/07-interpolation-and-approximation|07]]
-8. **An $n$-point Gaussian rule is exact to degree $2n-1$** — twice what equal spacing buys. It's why FEM uses 2×2 Gauss points → [[mathematics/07-applied-and-computational/01-numerical-methods/09-numerical-integration/index|07]]
-9. **Stiffness means the fastest mode dictates your step even after it's died out.** Switch to an implicit method before optimising anything else → [[mathematics/07-applied-and-computational/01-numerical-methods/10-ordinary-differential-equations|10]]
-10. **CFL: information must not travel more than one cell per time step** — and the heat equation's $\Delta t \propto \Delta x^2$ makes explicit refinement brutally expensive → [[mathematics/07-applied-and-computational/01-numerical-methods/11-partial-differential-equations|11]]
-11. **Slow gradient descent is usually a conditioning problem, not a learning-rate problem.** Which is why feature scaling matters → [[mathematics/07-applied-and-computational/01-numerical-methods/12-numerical-optimisation|12]]
-12. **Method of manufactured solutions** — pick the answer, derive the source term, test the whole code against it. The most rigorous verification available → [[mathematics/07-applied-and-computational/01-numerical-methods/11-partial-differential-equations|11]]
+7. **Never fit a high-degree polynomial to equally-spaced data.** Runge — more points makes it worse → [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|08]]
+8. **An $n$-point Gaussian rule is exact to degree $2n-1$** — twice what equal spacing buys. It's why FEM uses 2×2 Gauss points → [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/index|07]]
+9. **Stiffness means the fastest mode dictates your step even after it's died out.** Switch to an implicit method before optimising anything else → [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|11]]
+10. **CFL: information must not travel more than one cell per time step** — and the heat equation's $\Delta t \propto \Delta x^2$ makes explicit refinement brutally expensive → [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|12]]
+11. **Slow gradient descent is usually a conditioning problem, not a learning-rate problem.** Which is why feature scaling matters → [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation|13]]
+12. **Method of manufactured solutions** — pick the answer, derive the source term, test the whole code against it. The most rigorous verification available → [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|12]]
 
 ## Where this connects
 
 | | |
 |---|---|
 | [[control-theory/index\|control theory]] · [[continuum-mechanics/index\|continuum mechanics]] | **The domain that asked.** FEM, CFD, control discretisation |
-| [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization\|ML optimisation]] | Note 12 is the numerical view of the same subject |
+| [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization\|ML optimisation]] | Note 13 is the numerical view of the same subject |
 | [[computer-architecture/02-data-representation\|data representation]] | IEEE 754, which note 02 builds on |
 | [[robotics/index\|robotics/]] | IK, Kalman filtering, dynamics integration |
 | [[gpu-and-parallel-computing/index\|GPU and parallel]] | Where the big linear algebra actually runs |
@@ -78,14 +79,14 @@ Unlike a compiler error or a failing test, **a bad numerical result looks exactl
 6. **Do a convergence study.** Halve the step on anything here and check the error falls at the promised rate. **This is the single most useful habit in the domain**
 7. **The books:** Trefethen & Bau's *Numerical Linear Algebra* (outstanding, and readable); Press et al.'s *Numerical Recipes* (dated on some algorithms, excellent on judgement); LeVeque for finite differences and PDEs; Nocedal & Wright for optimisation
 
-**What's missing here:** ~~exercises~~ — **closed by notes 13–14 (Aug 2026)**; complex analysis and contour methods, FFT and spectral methods in depth (only mentioned), interval arithmetic, arbitrary-precision arithmetic, numerical linear algebra at scale (communication-avoiding algorithms), and uncertainty quantification.
+**What's missing here:** ~~exercises~~ — **closed by notes 14–15 (Aug 2026)**; complex analysis and contour methods, FFT and spectral methods in depth (only mentioned), interval arithmetic, arbitrary-precision arithmetic, numerical linear algebra at scale (communication-avoiding algorithms), and uncertainty quantification.
 
 → [[PRIMETECHIE|Reading is not a rank.]]
 
 ## Practice
 
-- [[mathematics/07-applied-and-computational/01-numerical-methods/13-practice-exercises|Practice Exercises]] — twelve short scripts — the finite-difference U-curve, catastrophic cancellation, Hilbert conditioning, Runge's phenomenon, convergence studies
-- [[mathematics/07-applied-and-computational/01-numerical-methods/14-practice-exercises-solutions|Solutions]] — worked answers, **after you've tried**
+- [[mathematics/07-applied-and-computational/01-numerical-methods/14-practice-exercises|Practice Exercises]] — twelve short scripts — the finite-difference U-curve, catastrophic cancellation, Hilbert conditioning, Runge's phenomenon, convergence studies
+- [[mathematics/07-applied-and-computational/01-numerical-methods/15-practice-exercises-solutions|Solutions]] — worked answers, **after you've tried**
 
 ## Related
 - [[control-theory/index|control theory]] · [[continuum-mechanics/index|continuum mechanics]] — the domain that needed this

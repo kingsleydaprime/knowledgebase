@@ -186,7 +186,7 @@ You can name the four refinement skills and use functional decomposition, DSM an
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
 - [[engineering-design-and-prototyping/15-the-house-of-quality|The House of Quality]]: QFD in full, with the bottle's numbers.
-- [[systems-engineering/05-architecture-and-interfaces|Architecture and Interfaces]]: breaking a system into parts and defining how they connect.
+- [[systems-engineering/07-architecture-and-interfaces|Architecture and Interfaces]]: breaking a system into parts and defining how they connect.
 
 ## About this lesson
 <!-- bite: 71500d7b-6e98-43f4-b1e2-6125e03c9ca2 -->

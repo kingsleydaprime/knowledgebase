@@ -150,6 +150,6 @@ All in the line drawing notes, [[computer-graphics/03-line-drawing-and-antialias
 - The figures and matrices flagged ⚠️ above.
 
 ## Related
-- [[computer-graphics/40-ssg-511-formula-sheet|Formula sheet]] — everything you need to memorise, on one page
+- [[computer-graphics/41-ssg-511-formula-sheet|Formula sheet]] — everything you need to memorise, on one page
 - [[computer-graphics/35-practice-exercises|Part 2 practice exercises]] — the modern-pipeline exercises
 - [[computer-graphics/index|Computer graphics map]]

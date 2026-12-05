@@ -377,7 +377,7 @@ You can derive the quadratic formula from the three line steps, explain the 2, r
 
 - [[computer-graphics/19-curves-1|Curves 1]] — the three line steps
 - [[computer-graphics/21-curves-3|Curves 3]] — the cubic, its velocity and end conditions
-- [[mathematics/07-applied-and-computational/01-numerical-methods/07-interpolation-and-approximation|Interpolation and splines]]
+- [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|Interpolation and splines]]
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

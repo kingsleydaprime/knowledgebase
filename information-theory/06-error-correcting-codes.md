@@ -52,7 +52,7 @@ $$\text{detect } d-1 \text{ errors} \qquad \text{correct } \left\lfloor\frac{d-1
 
 **Operates on symbols (bytes) rather than bits, over a finite field $GF(2^m)$.** → [[mathematics/02-discrete-math/08-number-theory-and-modular-arithmetic|Modular arithmetic and finite fields]]
 
-**The idea:** treat the $k$ data symbols as coefficients of a polynomial, and **evaluate it at $n$ points.** Any $k$ of those $n$ values reconstruct the polynomial — **it's polynomial interpolation as error correction.** → [[mathematics/07-applied-and-computational/01-numerical-methods/07-interpolation-and-approximation|Interpolation]]
+**The idea:** treat the $k$ data symbols as coefficients of a polynomial, and **evaluate it at $n$ points.** Any $k$ of those $n$ values reconstruct the polynomial — **it's polynomial interpolation as error correction.** → [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|Interpolation]]
 
 **RS$(n,k)$ corrects $\lfloor(n-k)/2\rfloor$ symbol errors**, or $n-k$ erasures.
 

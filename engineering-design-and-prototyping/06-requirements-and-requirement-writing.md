@@ -155,7 +155,7 @@ You can name eight types of requirements, show how each influences a design deci
 <!-- bite: c79720ca-9b65-4266-9c1a-2e686ec33ce0 -->
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
-- [[systems-engineering/03-requirements|Requirements (Systems Engineering)]]: tracing each requirement through a large system.
+- [[systems-engineering/05-requirements|Requirements (Systems Engineering)]]: tracing each requirement through a large system.
 
 ## About this lesson
 <!-- bite: add99c35-db58-46e0-a301-acc33a2d5679 -->

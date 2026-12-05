@@ -17,7 +17,7 @@ $$\text{Find } x \text{ such that } f(x) = 0$$
 
 - **[[robotics/07-inverse-kinematics|Inverse kinematics]]** — find joint angles where the pose error is zero
 - **[[control-theory/16-stability-1|Root locus]]** — roots of the characteristic equation
-- **Implicit ODE solvers** — each step solves a nonlinear equation → [[mathematics/07-applied-and-computational/01-numerical-methods/10-ordinary-differential-equations|ODEs]]
+- **Implicit ODE solvers** — each step solves a nonlinear equation → [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|ODEs]]
 - **[[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|Optimisation]]** — minimising $f$ means finding a root of $f'$
 - Internal rate of return, equilibrium points, break-even analysis
 
@@ -162,7 +162,7 @@ $$J(\mathbf{x}_n)\,\Delta\mathbf{x} = -\mathbf{F}(\mathbf{x}_n), \qquad \mathbf{
 ## Related
 <!-- bite: 2c51a2dd-62ae-492f-80a5-dfd3cf52610c -->
 - [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]] — solved inside every Newton step
-- [[mathematics/07-applied-and-computational/01-numerical-methods/12-numerical-optimisation|Numerical Optimisation]] — minimisation is root-finding on the gradient
+- [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation|Numerical Optimisation]] — minimisation is root-finding on the gradient
 - [[robotics/07-inverse-kinematics|Inverse Kinematics]] — this, applied
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

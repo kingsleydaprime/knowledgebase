@@ -15,7 +15,7 @@ A linear system is a set of equations that must all be true at once, and this le
 |---|---|
 | [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding\|Newton's method]] | $J\Delta x = -F$ each iteration |
 | [[continuum-mechanics/13-computational-methods-and-fem\|FEM]] | $Ku = f$ — often millions of unknowns |
-| [[mathematics/07-applied-and-computational/01-numerical-methods/11-partial-differential-equations\|Implicit PDE solvers]] | a linear solve per time step |
+| [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations\|Implicit PDE solvers]] | a linear solve per time step |
 | Least squares / regression | the normal equations |
 | [[robotics/14-state-estimation-and-filtering\|Kalman filter]] | a solve in the gain computation |
 | [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization\|Second-order optimisation]] | $H\Delta x = -\nabla f$ |
@@ -204,7 +204,7 @@ Is A large and sparse?
 ## Related
 <!-- bite: a98e87ed-7129-48c4-9d7e-07b0330d311d -->
 - [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues|Eigenvalues]] — the other big linear-algebra computation
-- [[mathematics/07-applied-and-computational/01-numerical-methods/11-partial-differential-equations|PDEs]] — where the huge sparse systems come from
+- [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|PDEs]] — where the huge sparse systems come from
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear Algebra]] — the theory
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

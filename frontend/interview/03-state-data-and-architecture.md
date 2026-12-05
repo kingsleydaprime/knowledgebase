@@ -69,7 +69,7 @@ From [[frontend/03-state-and-data/01-state-management|state management]], [[fron
 
 **Strong answer covers:** **feature-based over type-based.** `features/checkout/{components,hooks,api,types}` rather than a top-level `components/` with 200 files.
 
-**Why:** a change to checkout touches one directory. Type-based grouping means every feature change touches five directories, and two people working on different features constantly collide → [[systems-engineering/05-architecture-and-interfaces|coupling and cohesion]].
+**Why:** a change to checkout touches one directory. Type-based grouping means every feature change touches five directories, and two people working on different features constantly collide → [[systems-engineering/07-architecture-and-interfaces|coupling and cohesion]].
 
 **Other things worth raising:**
 - **A shared `ui/` layer** of genuinely generic primitives — and the discipline to keep business logic out of it
@@ -78,7 +78,7 @@ From [[frontend/03-state-and-data/01-state-management|state management]], [[fron
 - **Where the API layer lives** — one typed client, not `fetch` scattered through components
 - **Barrel files** (`index.ts`) help imports and can hurt tree-shaking and build time — know the trade
 
-**The senior point:** Conway's law applies to frontends too. **Structure the code the way you want teams to be able to work in parallel** → [[systems-engineering/05-architecture-and-interfaces|Conway]].
+**The senior point:** Conway's law applies to frontends too. **Structure the code the way you want teams to be able to work in parallel** → [[systems-engineering/07-architecture-and-interfaces|Conway]].
 
 ---
 

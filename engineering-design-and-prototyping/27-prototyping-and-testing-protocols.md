@@ -157,7 +157,7 @@ You can tell low- from high-fidelity prototypes, say what a test protocol contai
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
 - [[engineering-design-and-prototyping/28-rapid-prototyping|Rapid Prototyping]]: which machine to make a prototype with.
-- [[systems-engineering/07-verification-and-validation|Verification and Validation]]: checking you built it right, and built the right thing.
+- [[systems-engineering/09-verification-and-validation|Verification and Validation]]: checking you built it right, and built the right thing.
 
 ## About this lesson
 <!-- bite: 1d827da3-f82d-4eca-9f16-38284b0b1785 -->

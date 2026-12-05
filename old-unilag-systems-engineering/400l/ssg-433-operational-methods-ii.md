@@ -15,12 +15,12 @@ kind: guide
 ## Topics
 
 1. [[mathematics/06-calculus/09-complex-analysis/01-complex-functions|Elementary complex functions]]
-2. [[mathematics/06-calculus/09-complex-analysis/05-complex-integration|Complex integration]]
-3. [[mathematics/06-calculus/09-complex-analysis/06-cauchys-theorem-and-integral-formula|Cauchy's theorem]]
-4. [[mathematics/06-calculus/09-complex-analysis/06-cauchys-theorem-and-integral-formula|Cauchy's integral formula]]
-5. [[mathematics/06-calculus/09-complex-analysis/07-taylor-and-laurent-series|Taylor series]]
-6. [[mathematics/06-calculus/09-complex-analysis/07-taylor-and-laurent-series|Laurent series]]
-7. [[mathematics/06-calculus/09-complex-analysis/08-residue-calculus|Residue calculus and its applications]]
+2. [[mathematics/06-calculus/09-complex-analysis/06-complex-integration|Complex integration]]
+3. [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's theorem]]
+4. [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's integral formula]]
+5. [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series|Taylor series]]
+6. [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series|Laurent series]]
+7. [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus|Residue calculus and its applications]]
 8. [[digital-signal-processing/05-convolution-and-lti-systems|The convolution theorem]]
 9. [[mathematics/06-calculus/10-fourier-and-transforms/04-inverse-transforms-and-the-bromwich-integral|The Bromwich integral]]
 10. [[mathematics/06-calculus/10-fourier-and-transforms/05-the-multiplication-theorem|The multiplication theorem]]

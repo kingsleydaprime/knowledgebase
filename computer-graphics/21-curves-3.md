@@ -245,7 +245,7 @@ You can say why curves are parametric, evaluate a cubic and its velocity, turn e
 - [[computer-graphics/20-curves-2|Curves 2]] — the formula and Pascal's triangle
 - [[computer-graphics/22-curves-4|Curves 4]] — de Casteljau and splitting
 - [[computer-graphics/34-animation-and-simulation|Animation]] — curves as motion paths
-- [[computer-graphics/40-ssg-511-formula-sheet|Formula sheet]]
+- [[computer-graphics/41-ssg-511-formula-sheet|Formula sheet]]
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

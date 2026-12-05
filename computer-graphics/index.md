@@ -77,12 +77,16 @@ Read Part 2 in order too. 25 gives the map: the two ways to draw a 3D scene. 26 
 33. [[computer-graphics/33-ray-tracing-and-path-tracing|33 — Ray Tracing and Path Tracing]]: following rays of light around a scene, the way films get realistic lighting.
 34. [[computer-graphics/34-animation-and-simulation|34 — Animation and Simulation]]: making things move: turning smoothly, bending characters, and simple physics.
 
+### Graphics packages
+
+35. [[computer-graphics/39-adobe-graphics-packages|39 — Adobe Graphics Packages]]: coming soon — the Adobe tools used for engineering graphics and their file types.
+36. [[computer-graphics/40-maya|40 — Maya]]: coming soon — 3D modelling and animation in Autodesk Maya.
+
 ### Exam support (SSG 511)
 
-35. [[computer-graphics/37-ssg-511-question-bank|37 — SSG 511 Question Bank]]: the exam paper and every assignment question, without answers, each pointing to the note that teaches it.
-36. [[computer-graphics/38-comsol-ink-jet-breakup|38 — COMSOL: Modelling Ink Jet Breakup]]: the model answer to exam question 3. It's about fluids, not graphics, so skip it unless you need it.
-37. [[computer-graphics/39-adobe-graphics-packages|39 — Adobe Graphics Packages]]: coming soon — the Adobe tools used for engineering graphics and their file types.
-38. [[computer-graphics/40-ssg-511-formula-sheet|40 — SSG 511 Formula Sheet]]: every Part 1 formula on one page.
+37. [[computer-graphics/37-ssg-511-question-bank|37 — SSG 511 Question Bank]]: the exam paper and every assignment question, without answers, each pointing to the note that teaches it.
+38. [[computer-graphics/38-comsol-ink-jet-breakup|38 — COMSOL: Modelling Ink Jet Breakup]]: the model answer to exam question 3. It's about fluids, not graphics, so skip it unless you need it.
+39. [[computer-graphics/41-ssg-511-formula-sheet|41 — SSG 511 Formula Sheet]]: every Part 1 formula on one page.
 
 ## Practice
 

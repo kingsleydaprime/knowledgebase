@@ -22,7 +22,7 @@ id: ef166b83-6cc5-48ef-9da3-30b04087647b
 - **Newton's laws**, and $F = ma$
 - **The fixed timestep**, and why → [[game-development/02-engines-and-the-game-loop|the game loop]]
 - **The theory this implements** → [[game-development/04-game-physics|game physics]]
-- Helpful: [[mathematics/07-applied-and-computational/01-numerical-methods/10-ordinary-differential-equations|ODEs]]
+- Helpful: [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|ODEs]]
 
 **Any language with a simple drawing surface.** Python + pygame, JS + canvas, C++ + SDL, Rust + macroquad. **Rendering must be trivial or it becomes the project.**
 
@@ -114,7 +114,7 @@ Bodies below a velocity threshold for N frames stop being simulated until touche
 <!-- bite: 7a3c60f9-37f7-4afc-ba1a-8804d060435f -->
 - [[game-development/04-game-physics|game physics]] — the theory this implements
 - [[game-development/engines/from-scratch|from scratch]] — where this fits in an engine
-- [[mathematics/07-applied-and-computational/01-numerical-methods/10-ordinary-differential-equations|ODEs]] — integrators properly
+- [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|ODEs]] — integrators properly
 - [[continuum-mechanics/index|continuum mechanics]] — what real simulation looks like
 
 *Source: [reference] — build guide, Aug 2026.*

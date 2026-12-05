@@ -15,12 +15,12 @@ kind: guide
 
 1. [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding|Multi-variable Newton–Raphson for simultaneous non-linear equations]]
 2. [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators|Finite difference operators]]
-3. [[mathematics/07-applied-and-computational/01-numerical-methods/08-newtons-divided-difference-interpolation|Newton's divided-difference interpolation]]
-4. [[mathematics/07-applied-and-computational/01-numerical-methods/07-interpolation-and-approximation|Lagrange interpolation]]
-5. [[mathematics/07-applied-and-computational/01-numerical-methods/10-ordinary-differential-equations|Numerical solution of ordinary differential equations]]
-6. [[mathematics/07-applied-and-computational/01-numerical-methods/11-partial-differential-equations|Numerical solution of partial differential equations]]
-7. [[mathematics/07-applied-and-computational/01-numerical-methods/11-partial-differential-equations|The finite difference method]]
-8. [[mathematics/07-applied-and-computational/01-numerical-methods/11-partial-differential-equations|The finite element method]]
+3. [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation|Newton's divided-difference interpolation]]
+4. [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|Lagrange interpolation]]
+5. [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|Numerical solution of ordinary differential equations]]
+6. [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|Numerical solution of partial differential equations]]
+7. [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|The finite difference method]]
+8. [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|The finite element method]]
 9. [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding|Applications to non-linear equations]]
 
 ## About this page

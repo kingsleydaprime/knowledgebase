@@ -148,7 +148,7 @@ You can name the four parts of a problem definition, tell them apart, and explai
 <!-- bite: 610cb1de-547a-4c4e-80ec-6c1276170df3 -->
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
-- [[systems-engineering/03-requirements|Requirements (Systems Engineering)]]: the same idea from the systems engineering side.
+- [[systems-engineering/05-requirements|Requirements (Systems Engineering)]]: the same idea from the systems engineering side.
 
 ## About this lesson
 <!-- bite: 58ec66f6-82d0-4a53-b99b-5c772fc47239 -->

@@ -24,11 +24,11 @@ A car has 30,000 parts, made by hundreds of suppliers, designed by thousands of 
 ## The three things it actually does
 <!-- bite: b518fa20-f6d9-4135-9fad-2048155fd08d -->
 
-**1. Turn a need into a specification.** Stakeholders say "safer" and "faster". Somebody has to convert that into numbers a supplier can build against, and be answerable when the numbers were wrong → [[systems-engineering/03-requirements|requirements]].
+**1. Turn a need into a specification.** Stakeholders say "safer" and "faster". Somebody has to convert that into numbers a supplier can build against, and be answerable when the numbers were wrong → [[systems-engineering/05-requirements|requirements]].
 
-**2. Decompose, and own the seams.** Split the system into subsystems, define their interfaces exactly, and hold the boundaries stable while specialists work behind them → [[systems-engineering/05-architecture-and-interfaces|architecture and interfaces]].
+**2. Decompose, and own the seams.** Split the system into subsystems, define their interfaces exactly, and hold the boundaries stable while specialists work behind them → [[systems-engineering/07-architecture-and-interfaces|architecture and interfaces]].
 
-**3. Prove the whole works.** Not "each part passed" — that the integrated system satisfies the original need in its real environment → [[systems-engineering/07-verification-and-validation|V&V]].
+**3. Prove the whole works.** Not "each part passed" — that the integrated system satisfies the original need in its real environment → [[systems-engineering/09-verification-and-validation|V&V]].
 
 ## Emergence — the concept underneath all of it
 <!-- bite: 5d30ac6f-b421-4882-a9d0-e0c9003c4634 -->
@@ -81,7 +81,7 @@ Genuine overlaps exist — decomposition, interfaces, trade-offs, non-functional
 | **Disciplines** | Mostly one | Mechanical + electrical + software + human + legal |
 | **Lifespan** | Rewritten in 5 years | **Aircraft: 40 years. Nuclear plant: 60** |
 
-**That first row explains nearly all the cultural distance.** Agile's core move — reduce batch size, learn from feedback — assumes changing your mind is cheap. When a wrong decision costs a tooling change, you buy confidence upfront with analysis instead → [[systems-engineering/04-the-lifecycle-and-the-v-model|the V-model]].
+**That first row explains nearly all the cultural distance.** Agile's core move — reduce batch size, learn from feedback — assumes changing your mind is cheap. When a wrong decision costs a tooling change, you buy confidence upfront with analysis instead → [[systems-engineering/06-the-lifecycle-and-the-v-model|the V-model]].
 
 **Neither culture is right.** The mistake is applying either where its assumption doesn't hold: heavyweight requirements documents for a web app, or "we'll iterate" for a satellite.
 
@@ -98,8 +98,8 @@ Deliberately: **the systems-engineering habit is already all over here without t
 
 ## Related
 <!-- bite: 42905d64-c767-496b-9321-bf6123cca120 -->
-- [[systems-engineering/03-requirements|requirements]] — where it starts, and where it fails
-- [[systems-engineering/04-the-lifecycle-and-the-v-model|the lifecycle and the V-model]]
+- [[systems-engineering/05-requirements|requirements]] — where it starts, and where it fails
+- [[systems-engineering/06-the-lifecycle-and-the-v-model|the lifecycle and the V-model]]
 - [[architecture/index|architecture]] — the software-shaped version
 - [[software-engineering/01-what-software-engineering-is|what software engineering is]] — the sibling note
 

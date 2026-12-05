@@ -18,7 +18,7 @@ Next: keyframe animation.
 
 **Store poses at key times; interpolate between them.**
 
-**Interpolating positions is straightforward** — linear, or a spline for smoothness. → [[mathematics/07-applied-and-computational/01-numerical-methods/07-interpolation-and-approximation|Interpolation]]
+**Interpolating positions is straightforward** — linear, or a spline for smoothness. → [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|Interpolation]]
 
 **Interpolating rotations is not.**
 
@@ -63,7 +63,7 @@ $$\mathbf{v}' = \sum_i w_i\,M_i\,B_i^{-1}\,\mathbf{v}$$
 ## Rigid body physics
 <!-- bite: c01565bb-a125-4910-ab53-6f39838ecdfe -->
 
-**Integrate the equations of motion.** → [[mathematics/07-applied-and-computational/01-numerical-methods/10-ordinary-differential-equations|ODEs]]
+**Integrate the equations of motion.** → [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|ODEs]]
 
 $$\dot{\mathbf{x}} = \mathbf{v}, \qquad \dot{\mathbf{v}} = \mathbf{F}/m$$
 $$\dot{\mathbf{q}} = \tfrac{1}{2}\boldsymbol\omega\,q, \qquad I\dot{\boldsymbol\omega} + \boldsymbol\omega\times I\boldsymbol\omega = \boldsymbol\tau$$
@@ -81,7 +81,7 @@ $$\dot{\mathbf{q}} = \tfrac{1}{2}\boldsymbol\omega\,q, \qquad I\dot{\boldsymbol\
 
 **Velocity Verlet** — second-order, symplectic, time-reversible. **The standard for anything needing long-term energy conservation.**
 
-> **This is the same argument as [[mathematics/07-applied-and-computational/01-numerical-methods/10-ordinary-differential-equations|note 20]]:** for physics you want **long-term qualitative correctness** — the simulation shouldn't gain energy and fly apart — **rather than per-step accuracy.** RK4 is more accurate per step and drifts in energy; symplectic integrators don't.
+> **This is the same argument as [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|note 20]]:** for physics you want **long-term qualitative correctness** — the simulation shouldn't gain energy and fly apart — **rather than per-step accuracy.** RK4 is more accurate per step and drifts in energy; symplectic integrators don't.
 >
 > **A fixed timestep is essential.** Variable timesteps break the symplectic property and make simulations non-deterministic. **Use a fixed physics step with an accumulator**, interpolating for rendering — the standard "fix your timestep" pattern.
 
@@ -249,7 +249,7 @@ That ends Part 2. **Next:** the [[computer-graphics/35-practice-exercises|practi
 ## Related
 <!-- bite: 2a072d74-df88-4f06-852d-bef1f552c8cc -->
 - [[robotics/09-dynamics|Robot Dynamics]] — the same equations, more rigour
-- [[mathematics/07-applied-and-computational/01-numerical-methods/10-ordinary-differential-equations|ODEs]] — integrators and why symplectic matters
+- [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|ODEs]] — integrators and why symplectic matters
 - [[computer-graphics/26-geometry-and-meshes|Geometry and Meshes]] — what gets deformed
 - [[computer-graphics/index|Computer graphics map]]
 

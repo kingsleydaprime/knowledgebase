@@ -62,7 +62,7 @@ The disciplines, and roughly how a team divides:
 
 **Essential for 3D** — matrices and transforms, and quaternions for rotation. Not the theory; the operations and what they mean → [[computer-graphics/28-the-transform-pipeline|transforms]] and [[robotics/05-rigid-body-transforms|rigid body transforms]], which this vault already has because robotics needed exactly the same maths.
 
-**For physics** — Newtonian mechanics, integration, and why Euler integration explodes → [[mathematics/07-applied-and-computational/01-numerical-methods/10-ordinary-differential-equations|ODEs]].
+**For physics** — Newtonian mechanics, integration, and why Euler integration explodes → [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|ODEs]].
 
 **For graphics** — linear algebra properly, plus the rendering equation → [[computer-graphics/index|computer graphics]].
 

@@ -71,7 +71,7 @@ func take_damage(amount: int) -> void:
     health_changed.emit(health)      # anyone listening reacts
 ```
 
-**Why it matters architecturally: signals point *upward*.** A child emits; a parent connects. That keeps children ignorant of their context, so a health bar doesn't need to know what a player is — which is exactly the coupling argument from [[systems-engineering/05-architecture-and-interfaces|interfaces]].
+**Why it matters architecturally: signals point *upward*.** A child emits; a parent connects. That keeps children ignorant of their context, so a health bar doesn't need to know what a player is — which is exactly the coupling argument from [[systems-engineering/07-architecture-and-interfaces|interfaces]].
 
 **The Godot idiom is "call down, signal up."** Get that and the architecture mostly writes itself.
 

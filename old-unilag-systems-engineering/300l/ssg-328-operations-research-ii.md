@@ -16,7 +16,7 @@ kind: guide
 1. [[operations-research/07-integer-programming|Integer programming]]
 2. [[operations-research/08-dynamic-programming|Dynamic programming]]
 3. [[operations-research/10-direct-search-and-the-complex-method|Non-linear programming: direct search]]
-4. [[mathematics/07-applied-and-computational/01-numerical-methods/12-numerical-optimisation|Non-linear programming: the gradient method]]
+4. [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation|Non-linear programming: the gradient method]]
 5. [[operations-research/11-separable-programming|Separable programming]]
 6. [[operations-research/10-direct-search-and-the-complex-method|The complex optimisation method]]
 7. [[operations-research/12-sumt|The sequential unconstrained minimisation technique (SUMT)]]

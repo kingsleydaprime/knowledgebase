@@ -23,28 +23,31 @@ By the end you will be able to:
 
 No special background is needed, though some experience building software or hardware helps everything click.
 
-Read in order. Notes 01–04 set the frame, 04–05 are about design, and 06–08 are about proving it works and handling what you missed.
+Read in order. Notes 01–06 set the frame, 04–05 are about design, and 06–08 are about proving it works and handling what you missed.
 
 1. [[systems-engineering/01-what-systems-engineering-is|What Systems Engineering Is]]: behaviour no single part has, the three classic failures, and why most of a project's cost is decided before anyone feels sure.
 2. [[systems-engineering/02-the-postulates-of-systems-analysis|The Postulates of Systems Analysis]]: coming soon — the basic assumptions systems analysis starts from.
-3. [[systems-engineering/03-requirements|Requirements]]: what makes a requirement good, why "can it be tested?" catches most bad ones, and tracing each requirement through the design.
-4. [[systems-engineering/04-the-lifecycle-and-the-v-model|The Lifecycle and the V-Model]]: the standard stages, checking you built it right versus built the right thing, and why this isn't the opposite of agile.
-5. [[systems-engineering/05-architecture-and-interfaces|Architecture and Interfaces]]: splitting a system by what it does before deciding what it's made of, writing down exactly how parts connect, and leaving spare capacity.
-6. [[systems-engineering/06-trade-studies|Trade Studies]]: comparing design options properly, the four ways a scoring table misleads, and testing how sensitive the answer is.
-7. [[systems-engineering/07-verification-and-validation|Verification and Validation]]: the four ways of checking a system, testing in realistic conditions, and why "every line was tested" isn't the same as confidence.
-8. [[systems-engineering/08-mbse-and-modelling|MBSE and Modelling]]: describing a system as a model instead of documents, the SysML language, and "digital twins".
-9. [[systems-engineering/09-risk-and-failure-analysis|Risk and Failure Analysis]]: tables of how each part can fail, fault trees, failures that hit several parts at once, and how warning signs become normal until disaster.
+3. [[systems-engineering/03-systems-in-nature|Systems in Nature]]: coming soon — the solar system and the body's circulatory and nervous systems seen as systems.
+4. [[systems-engineering/04-system-dynamics|System Dynamics]]: coming soon — stocks, flows and feedback loops, and how they make behaviour over time.
+5. [[systems-engineering/05-requirements|Requirements]]: what makes a requirement good, why "can it be tested?" catches most bad ones, and tracing each requirement through the design.
+6. [[systems-engineering/06-the-lifecycle-and-the-v-model|The Lifecycle and the V-Model]]: the standard stages, checking you built it right versus built the right thing, and why this isn't the opposite of agile.
+7. [[systems-engineering/07-architecture-and-interfaces|Architecture and Interfaces]]: splitting a system by what it does before deciding what it's made of, writing down exactly how parts connect, and leaving spare capacity.
+8. [[systems-engineering/08-trade-studies|Trade Studies]]: comparing design options properly, the four ways a scoring table misleads, and testing how sensitive the answer is.
+9. [[systems-engineering/09-verification-and-validation|Verification and Validation]]: the four ways of checking a system, testing in realistic conditions, and why "every line was tested" isn't the same as confidence.
+10. [[systems-engineering/10-mbse-and-modelling|MBSE and Modelling]]: describing a system as a model instead of documents, the SysML language, and "digital twins".
+11. [[systems-engineering/11-risk-and-failure-analysis|Risk and Failure Analysis]]: tables of how each part can fail, fault trees, failures that hit several parts at once, and how warning signs become normal until disaster.
+12. [[systems-engineering/12-case-study-of-an-operational-system|Case Study of an Operational System]]: coming soon — one real system followed through its whole life with the subject's tools.
 
 ## Key ideas to remember
 
 1. **A system can do things none of its parts do, good and bad.** That's why the discipline exists. → [[systems-engineering/01-what-systems-engineering-is|01]]
 2. **About 80% of a project's lifetime cost is locked in before 15% is spent.** The early decisions matter most. → [[systems-engineering/01-what-systems-engineering-is|01]]
-3. **If you can't write the test, the requirement isn't finished.** → [[systems-engineering/03-requirements|03]]
-4. **The connection between two parts belongs to neither team,** and it's harder to change than either part. → [[systems-engineering/05-architecture-and-interfaces|05]]
-5. **Agree how much each factor matters before scoring the options.** Whoever sets the weights has already made the decision. → [[systems-engineering/06-trade-studies|06]]
-6. **The people who built it share the blind spots that would cause it to fail.** That's why independent testing matters. → [[systems-engineering/07-verification-and-validation|07]]
-7. **A backup only helps if it can't fail for the same reason as the main part.** → [[systems-engineering/09-risk-and-failure-analysis|09]]
-8. **Getting away with a known problem isn't proof it's safe.** → [[systems-engineering/09-risk-and-failure-analysis|09]]
+3. **If you can't write the test, the requirement isn't finished.** → [[systems-engineering/05-requirements|05]]
+4. **The connection between two parts belongs to neither team,** and it's harder to change than either part. → [[systems-engineering/07-architecture-and-interfaces|07]]
+5. **Agree how much each factor matters before scoring the options.** Whoever sets the weights has already made the decision. → [[systems-engineering/08-trade-studies|08]]
+6. **The people who built it share the blind spots that would cause it to fail.** That's why independent testing matters. → [[systems-engineering/09-verification-and-validation|09]]
+7. **A backup only helps if it can't fail for the same reason as the main part.** → [[systems-engineering/11-risk-and-failure-analysis|11]]
+8. **Getting away with a known problem isn't proof it's safe.** → [[systems-engineering/11-risk-and-failure-analysis|11]]
 
 ## Related
 

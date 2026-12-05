@@ -172,7 +172,7 @@ You can define the reliability measures, read the bathtub curve, calculate serie
 <!-- bite: 64de91f8-3a3c-4d36-bac6-a1edc0ab9ef2 -->
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
-- [[systems-engineering/09-risk-and-failure-analysis|Risk and Failure Analysis]] in systems engineering.
+- [[systems-engineering/11-risk-and-failure-analysis|Risk and Failure Analysis]] in systems engineering.
 
 ## About this lesson
 <!-- bite: 4989344f-641a-4e9d-8d98-f216778d0aa3 -->

@@ -21,8 +21,8 @@ Difficulty: 🟢 starter (hours–days) · 🟡 intermediate (a week or two) · 
 - 🟢 ⭐ **Plot the finite-difference error U-curve** — compute $f'(x)$ at $h$ from $10^{-1}$ to $10^{-16}$, plot the error. **The V shape is the whole of [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods|note 01]] in one picture**, and it takes five minutes.
 - 🟢 **Break the quadratic formula** — solve $x^2 + 10^8x + 1 = 0$ naively and with the stable form. **Watch half your digits vanish** → [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|02]].
 - 🟢 **Measure the entropy of a real file**, then compare against what `gzip` and `zstd` achieve. **The gap is the redundancy your model isn't capturing** → [[information-theory/01-what-information-is|01]].
-- 🟡 **Reproduce Runge's phenomenon** — interpolate $1/(1+25x^2)$ at 5, 10, 20 equally-spaced points. **More points makes it worse.** Then use Chebyshev nodes and watch it converge → [[mathematics/07-applied-and-computational/01-numerical-methods/07-interpolation-and-approximation|07]].
-- 🟡 **Hit a stiffness wall** — integrate a stiff ODE with `RK45` and with `BDF`. **Compare step counts; it's usually orders of magnitude** → [[mathematics/07-applied-and-computational/01-numerical-methods/10-ordinary-differential-equations|10]].
+- 🟡 **Reproduce Runge's phenomenon** — interpolate $1/(1+25x^2)$ at 5, 10, 20 equally-spaced points. **More points makes it worse.** Then use Chebyshev nodes and watch it converge → [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|08]].
+- 🟡 **Hit a stiffness wall** — integrate a stiff ODE with `RK45` and with `BDF`. **Compare step counts; it's usually orders of magnitude** → [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|11]].
 - 🟡 **Fit forward vs reverse KL to a bimodal distribution.** One covers both modes, one picks a single mode. **Twenty lines, and [[information-theory/04-cross-entropy-and-kl-divergence|note 04]]'s central point becomes visual.**
 - 🔴 **Do a convergence study on anything** — halve the step, confirm the error falls at the promised rate. **The single most useful habit in numerical work.**
 
@@ -77,7 +77,7 @@ The deepest foundations reps are all written up as full guides in [[build-your-o
 
 ## Practice exercises already written
 
-Several foundations courses ship exercises with solutions. **Do these before inventing your own:** [[mathematics/02-discrete-math/09-practice-exercises|discrete maths]] · [[theory-of-computation/09-practice-exercises|theory of computation]] · [[computer-architecture/14-practice-exercises|computer architecture]] · [[mathematics/07-applied-and-computational/01-numerical-methods/13-practice-exercises|numerical methods]] · [[information-theory/08-practice-exercises|information theory]] · [[gpu-and-parallel-computing/08-practice-exercises|GPU & parallel]] · [[computer-graphics/35-practice-exercises|graphics]] · [[programming-language-theory/08-practice-exercises|PL theory]] · [[programming-fundamentals/16-practice-exercises|programming fundamentals]]
+Several foundations courses ship exercises with solutions. **Do these before inventing your own:** [[mathematics/02-discrete-math/09-practice-exercises|discrete maths]] · [[theory-of-computation/09-practice-exercises|theory of computation]] · [[computer-architecture/14-practice-exercises|computer architecture]] · [[mathematics/07-applied-and-computational/01-numerical-methods/14-practice-exercises|numerical methods]] · [[information-theory/08-practice-exercises|information theory]] · [[gpu-and-parallel-computing/08-practice-exercises|GPU & parallel]] · [[computer-graphics/35-practice-exercises|graphics]] · [[programming-language-theory/08-practice-exercises|PL theory]] · [[programming-fundamentals/16-practice-exercises|programming fundamentals]]
 
 
 ## If you only do one

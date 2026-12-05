@@ -219,7 +219,7 @@ You can explain local control and the knot vector, connect Chaikin's algorithm t
 - [[computer-graphics/19-curves-1|Curves 1]] — Bézier curves from straight lines
 - [[computer-graphics/26-geometry-and-meshes|Geometry and Meshes]] — NURBS, subdivision surfaces, the CAD divide
 - [[computer-graphics/34-animation-and-simulation|Animation]] — curves as motion paths
-- [[mathematics/07-applied-and-computational/01-numerical-methods/07-interpolation-and-approximation|Interpolation and splines]]
+- [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|Interpolation and splines]]
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

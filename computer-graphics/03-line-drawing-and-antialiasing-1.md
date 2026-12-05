@@ -453,7 +453,7 @@ You can find $\Delta x$, $\Delta y$ and the slope type, pick the steps, and buil
 <!-- bite: 3118e4a3-e284-4d88-8b64-774cef488570 -->
 
 - [[computer-graphics/04-line-drawing-and-antialiasing-2|Line Drawing and Antialiasing 2]] — where DDA goes wrong
-- [[computer-graphics/40-ssg-511-formula-sheet|Formula sheet]]
+- [[computer-graphics/41-ssg-511-formula-sheet|Formula sheet]]
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

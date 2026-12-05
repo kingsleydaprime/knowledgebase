@@ -92,37 +92,52 @@ Read in order; each lesson names what it needs.
 18. [[mathematics/06-calculus/04-calculus-3/07-differentiation-under-the-integral-sign|Differentiation Under the Integral Sign]]: coming soon — Leibniz's rule for differentiating an integral.
 19. [[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations|The Calculus of Variations]]: coming soon — finding the function that makes an integral smallest: the Euler–Lagrange equation.
 
+**Ordinary differential equations**
+
+20. [[mathematics/06-calculus/05-ode/01-what-differential-equations-are|What Differential Equations Are]]: coming soon — what an ODE is, how ODEs are classified, and order, degree and linearity.
+21. [[mathematics/06-calculus/05-ode/02-first-order-odes-1|First-Order ODEs 1: Solving Them]]: coming soon — separable, homogeneous, exact and linear first-order equations.
+22. [[mathematics/06-calculus/05-ode/03-first-order-odes-2|First-Order ODEs 2: Picard's Method and Applications]]: coming soon — Picard's iteration, and first-order models of real systems.
+23. [[mathematics/06-calculus/05-ode/04-higher-order-linear-equations|Higher-Order Linear Equations]]: coming soon — the theory: linear operators, linear dependence and the Wronskian.
+24. [[mathematics/06-calculus/05-ode/05-constant-coefficients-1|Constant Coefficients 1: Undetermined Coefficients]]: coming soon — the characteristic equation and guessing the particular solution.
+25. [[mathematics/06-calculus/05-ode/06-constant-coefficients-2|Constant Coefficients 2: Variation of Parameters and the D-Operator]]: coming soon — two more ways to find a particular solution.
+26. [[mathematics/06-calculus/05-ode/07-applications-of-higher-order-equations|Applications of Higher-Order Equations]]: coming soon — springs, circuits and other systems modelled by second-order ODEs.
+27. [[mathematics/06-calculus/05-ode/08-variable-coefficients-and-cauchy-euler-equations|Variable Coefficients and Cauchy–Euler Equations]]: coming soon — linear equations whose coefficients change, and the Cauchy–Euler case.
+28. [[mathematics/06-calculus/05-ode/09-systems-of-linear-odes|Systems of Linear ODEs]]: coming soon — several coupled equations solved together.
+29. [[mathematics/06-calculus/05-ode/10-power-series-methods|Series Solutions]]: coming soon — solving an ODE as a power series.
+30. [[mathematics/06-calculus/05-ode/11-first-order-non-linear-equations|First-Order Non-Linear Equations]]: coming soon — autonomous, equidimensional and scale-invariant equations.
+
 **Vector calculus**
 
-20. [[mathematics/06-calculus/07-vector-calculus/01-vector-fields-divergence-and-curl|Vector Fields, Divergence and Curl]]: coming soon — fields of arrows, and measuring how they spread and swirl.
-21. [[mathematics/06-calculus/07-vector-calculus/02-line-integrals|Line Integrals]]: coming soon — integrating along a curve, and using it for areas and volumes.
+31. [[mathematics/06-calculus/07-vector-calculus/01-vector-fields-divergence-and-curl|Vector Fields, Divergence and Curl]]: coming soon — fields of arrows, and measuring how they spread and swirl.
+32. [[mathematics/06-calculus/07-vector-calculus/02-line-integrals|Line Integrals]]: coming soon — integrating along a curve, and using it for areas and volumes.
 
 **Complex analysis**
 
-22. [[mathematics/06-calculus/09-complex-analysis/01-complex-functions|Complex Functions]]: coming soon — complex numbers as points, and the elementary functions of a complex variable.
-23. [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations|The Cauchy–Riemann Equations]]: coming soon — the test for whether a complex function has a derivative.
-24. [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions|Analytic Functions]]: coming soon — functions that are differentiable everywhere in a region, and harmonic functions.
-25. [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions|Mapping by Elementary Functions]]: coming soon — how complex functions stretch and bend the plane.
-26. [[mathematics/06-calculus/09-complex-analysis/05-complex-integration|Complex Integration]]: coming soon — integrating along a path in the complex plane.
-27. [[mathematics/06-calculus/09-complex-analysis/06-cauchys-theorem-and-integral-formula|Cauchy's Theorem and Integral Formula]]: coming soon — why closed integrals of analytic functions vanish, and the integral formula.
-28. [[mathematics/06-calculus/09-complex-analysis/07-taylor-and-laurent-series|Taylor and Laurent Series]]: coming soon — power series of a complex function, and series with negative powers.
-29. [[mathematics/06-calculus/09-complex-analysis/08-residue-calculus|Residue Calculus]]: coming soon — residues and using them to evaluate real integrals.
+33. [[mathematics/06-calculus/09-complex-analysis/01-complex-functions|Complex Functions]]: coming soon — complex numbers as points, and the elementary functions of a complex variable.
+34. [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations|The Cauchy–Riemann Equations]]: coming soon — the test for whether a complex function has a derivative.
+35. [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions|Analytic Functions]]: coming soon — functions that are differentiable everywhere in a region, and harmonic functions.
+36. [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions|Mapping by Elementary Functions]]: coming soon — how complex functions stretch and bend the plane.
+37. [[mathematics/06-calculus/09-complex-analysis/05-conformal-mapping|Conformal Mapping]]: coming soon — mappings that keep angles, and using them to solve problems.
+38. [[mathematics/06-calculus/09-complex-analysis/06-complex-integration|Complex Integration]]: coming soon — integrating along a path in the complex plane.
+39. [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem and Integral Formula]]: coming soon — why closed integrals of analytic functions vanish, and the integral formula.
+40. [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series|Taylor and Laurent Series]]: coming soon — power series of a complex function, and series with negative powers.
+41. [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus|Residue Calculus]]: coming soon — residues and using them to evaluate real integrals.
 
 **Fourier series and transforms**
 
-30. [[mathematics/06-calculus/10-fourier-and-transforms/01-fourier-series-1|Fourier Series 1: Periodic Functions]]: coming soon — writing a periodic function as a sum of sines and cosines, and the Dirichlet conditions.
-31. [[mathematics/06-calculus/10-fourier-and-transforms/02-fourier-series-2|Fourier Series 2: Odd, Even and Half-Range Series]]: coming soon — odd and even functions, and half-range sine and cosine series.
-32. [[mathematics/06-calculus/10-fourier-and-transforms/03-fourier-series-3|Fourier Series 3: Parseval, Differentiation and Integration]]: coming soon — Parseval's identity, and differentiating and integrating a series term by term.
-33. [[mathematics/06-calculus/10-fourier-and-transforms/04-inverse-transforms-and-the-bromwich-integral|Inverse Transforms and the Bromwich Integral]]: coming soon — inverting a Laplace transform by contour integration.
-34. [[mathematics/06-calculus/10-fourier-and-transforms/05-the-multiplication-theorem|The Multiplication Theorem]]: coming soon — the transform of a product, and Parseval's relation.
-35. [[mathematics/06-calculus/10-fourier-and-transforms/06-multiple-fourier-transforms|Multiple Fourier Transforms]]: coming soon — Fourier transforms in two and three dimensions.
+42. [[mathematics/06-calculus/10-fourier-and-transforms/01-fourier-series-1|Fourier Series 1: Periodic Functions]]: coming soon — writing a periodic function as a sum of sines and cosines, and the Dirichlet conditions.
+43. [[mathematics/06-calculus/10-fourier-and-transforms/02-fourier-series-2|Fourier Series 2: Odd, Even and Half-Range Series]]: coming soon — odd and even functions, and half-range sine and cosine series.
+44. [[mathematics/06-calculus/10-fourier-and-transforms/03-fourier-series-3|Fourier Series 3: Parseval, Differentiation and Integration]]: coming soon — Parseval's identity, and differentiating and integrating a series term by term.
+45. [[mathematics/06-calculus/10-fourier-and-transforms/04-inverse-transforms-and-the-bromwich-integral|Inverse Transforms and the Bromwich Integral]]: coming soon — inverting a Laplace transform by contour integration.
+46. [[mathematics/06-calculus/10-fourier-and-transforms/05-the-multiplication-theorem|The Multiplication Theorem]]: coming soon — the transform of a product, and Parseval's relation.
+47. [[mathematics/06-calculus/10-fourier-and-transforms/06-multiple-fourier-transforms|Multiple Fourier Transforms]]: coming soon — Fourier transforms in two and three dimensions.
 
 **Partial differential equations**
 
-36. [[mathematics/06-calculus/06-pde/01-boundary-value-problems|Boundary Value Problems]]: coming soon — differential equations fixed by conditions at the edges.
-37. [[mathematics/06-calculus/06-pde/02-separation-of-variables|Separation of Variables]]: coming soon — solving a partial differential equation by splitting it into ordinary ones.
-38. [[mathematics/06-calculus/06-pde/03-laplaces-equation|Laplace's Equation]]: coming soon — Laplace's equation in rectangular, cylindrical and spherical coordinates.
-39. [[mathematics/06-calculus/06-pde/04-maxwells-equations|Maxwell's Equations]]: coming soon — the four equations of electromagnetism as partial differential equations.
+48. [[mathematics/06-calculus/06-pde/01-boundary-value-problems|Boundary Value Problems]]: coming soon — differential equations fixed by conditions at the edges.
+49. [[mathematics/06-calculus/06-pde/02-separation-of-variables|Separation of Variables]]: coming soon — solving a partial differential equation by splitting it into ordinary ones.
+50. [[mathematics/06-calculus/06-pde/03-laplaces-equation|Laplace's Equation]]: coming soon — Laplace's equation in rectangular, cylindrical and spherical coordinates.
+51. [[mathematics/06-calculus/06-pde/04-maxwells-equations|Maxwell's Equations]]: coming soon — the four equations of electromagnetism as partial differential equations.
 
 ### 8. Numerical methods
 

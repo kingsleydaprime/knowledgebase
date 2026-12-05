@@ -96,7 +96,7 @@ MovementSystem: for all entities with (Position, Velocity) → position += veloc
 
 **Recommendation, for someone curious rather than committed: Godot.** MIT-licensed with no revenue conditions, small enough to understand, GDScript is close enough to Python to be immediately productive → [[languages/06-python/index|Python]], and the editor is itself a Godot application, so the engine is legible in a way the others aren't. **The concepts transfer** — nodes, scenes, the loop, components — so nothing is wasted if you move to Unity later.
 
-**Unity** if you want the largest job market and asset ecosystem. Note the 2023 runtime-fee episode: it was reversed after significant backlash, but it demonstrated that licence terms on a proprietary engine can change under you. That's a real trade-study input → [[systems-engineering/06-trade-studies|trade studies]].
+**Unity** if you want the largest job market and asset ecosystem. Note the 2023 runtime-fee episode: it was reversed after significant backlash, but it demonstrated that licence terms on a proprietary engine can change under you. That's a real trade-study input → [[systems-engineering/08-trade-studies|trade studies]].
 
 **Unreal** if the goal is photorealism or AAA employment. Its C++ is a specific dialect with its own macros, reflection and memory conventions — closer to a framework than to the [[languages/05-cpp/index|C++]] in this vault.
 

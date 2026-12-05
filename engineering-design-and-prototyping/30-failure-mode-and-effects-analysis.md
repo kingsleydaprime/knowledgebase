@@ -166,7 +166,7 @@ You can justify FMEA, follow its seven steps, calculate an RPN, and give failure
 <!-- bite: 35c52abe-d8f5-4848-b2c5-05cebf6eacaf -->
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
-- [[systems-engineering/09-risk-and-failure-analysis|Risk and Failure Analysis]]: FMEA and fault trees from the systems engineering side.
+- [[systems-engineering/11-risk-and-failure-analysis|Risk and Failure Analysis]]: FMEA and fault trees from the systems engineering side.
 
 ## About this lesson
 <!-- bite: f866f4fe-2eeb-4813-adb0-7f25614ac223 -->

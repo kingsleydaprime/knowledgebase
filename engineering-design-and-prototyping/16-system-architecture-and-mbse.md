@@ -186,8 +186,8 @@ You can build a functional and physical architecture, allocate functions, list i
 <!-- bite: e5ba0920-fd32-4c6b-b067-e0ad2037b13e -->
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
-- [[systems-engineering/05-architecture-and-interfaces|Architecture and Interfaces]]: coupling, N² diagrams and interface control documents in depth.
-- [[systems-engineering/08-mbse-and-modelling|MBSE and Modelling]]: SysML, SysML v2 and digital twins.
+- [[systems-engineering/07-architecture-and-interfaces|Architecture and Interfaces]]: coupling, N² diagrams and interface control documents in depth.
+- [[systems-engineering/10-mbse-and-modelling|MBSE and Modelling]]: SysML, SysML v2 and digital twins.
 
 ## About this lesson
 <!-- bite: fbc117b9-5c9b-4021-b43e-abe031505081 -->

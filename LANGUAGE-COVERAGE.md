@@ -609,7 +609,7 @@ By area: backend 260 · dsa 67 · machine-learning 43 · frontend 37 · mathemat
 | other | [[mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains\|mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains]] | Python | — |
 | other | [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error\|mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error]] | Python | — |
 | other | [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding\|mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding]] | Python | — |
-| other | [[mathematics/07-applied-and-computational/01-numerical-methods/09-numerical-integration/01-riemann-sums\|mathematics/07-applied-and-computational/01-numerical-methods/09-numerical-integration/01-riemann-sums]] | Python | — |
+| other | [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/01-riemann-sums\|mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/01-riemann-sums]] | Python | — |
 | other | [[mobile/04-declarative-ui\|mobile/04-declarative-ui]] | Kotlin | — |
 | other | [[mobile/05-state-and-architecture\|mobile/05-state-and-architecture]] | Kotlin | — |
 | other | [[mobile/06-navigation\|mobile/06-navigation]] | Kotlin | — |

@@ -61,7 +61,7 @@ If you're revising for the SSG 532 exam, the [[engineering-design-and-prototypin
 ### Part 6: Detailed design
 
 20. [[engineering-design-and-prototyping/20-cad-and-simulation|20 — CAD and Simulation]]: building the design as an exact computer model, and testing it on screen before making it.
-21. [[engineering-design-and-prototyping/21-cad-packages-autodesk|21 — CAD Packages: Autodesk]]: coming soon — AutoCAD, Inventor and Fusion 360, and what each is for.
+21. [[engineering-design-and-prototyping/21-cad-packages|21 — CAD Packages]]: coming soon — AutoCAD, Inventor, Fusion 360 and Solid Edge, and what each is for.
 22. [[engineering-design-and-prototyping/22-multi-objective-design-optimisation|22 — Multi-Objective Design Optimisation]]: coming soon — improving a design against several goals at once, and the Pareto front.
 23. [[engineering-design-and-prototyping/23-engineering-drawings-and-dfma|23 — Engineering Drawings and DFMA]]: telling a factory exactly what to make, and making it easy to make.
 24. [[engineering-design-and-prototyping/24-materials-polymers-and-frames|24 — Materials: Polymers and Frames]]: two families of plastic, and picking a material for a bicycle frame.

@@ -174,7 +174,7 @@ You can separate verification from validation, read the V-model, choose tests, p
 <!-- bite: 87ca7421-693a-4b58-92fc-ed050ab38fe0 -->
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
-- [[systems-engineering/07-verification-and-validation|Verification and Validation]] in systems engineering.
+- [[systems-engineering/09-verification-and-validation|Verification and Validation]] in systems engineering.
 - [[systems-simulation/31-verification-and-validation-1|Verification and Validation 1]]: the same idea applied to simulation models.
 
 ## About this lesson

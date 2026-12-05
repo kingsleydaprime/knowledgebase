@@ -12,6 +12,32 @@ Pick your course below. Its page lists the topics from the departmental course o
 
 This is the old curriculum. Students admitted under the newer COREN-aligned curriculum have a different course list.
 
+## 200L · First semester
+
+- [[old-unilag-systems-engineering/200l/geg-217-engineering-calculus-iii|GEG 217 Engineering Calculus III]]
+- [[old-unilag-systems-engineering/200l/geg-219-ordinary-differential-equations|GEG 219 Ordinary Differential Equations]]
+- [[old-unilag-systems-engineering/200l/ssg-215-introduction-to-engineering-computing|SSG 215 Introduction to Engineering Computing]]
+- [[old-unilag-systems-engineering/200l/eeg-213-signals-and-systems-theory|EEG 213 Signals and Systems Theory]]
+- [[old-unilag-systems-engineering/200l/eeg-211-fundamentals-of-electrical-engineering-i|EEG 211 Fundamentals of Electrical Engineering I]]
+- [[old-unilag-systems-engineering/200l/eeg-219-fundamentals-of-electrical-engineering-i-laboratory|EEG 219 Fundamentals of Electrical Engineering I Laboratory]]
+- [[old-unilag-systems-engineering/200l/ceg-211-mechanics-of-materials-i|CEG 211 Mechanics of Materials I]]
+- [[old-unilag-systems-engineering/200l/meg-212-fundamentals-of-thermodynamics|MEG 212 Fundamentals of Thermodynamics]]
+- [[old-unilag-systems-engineering/200l/meg-211-engineering-drawing|MEG 211 Engineering Drawing]]
+- [[old-unilag-systems-engineering/200l/gst-201-general-african-studies-i|GST 201 General African Studies I]]
+
+## 200L · Second semester
+
+- [[old-unilag-systems-engineering/200l/geg-222-introduction-to-engineering-statistics|GEG 222 Introduction to Engineering Statistics]]
+- [[old-unilag-systems-engineering/200l/geg-228-engineers-in-society|GEG 228 Engineers in Society]]
+- [[old-unilag-systems-engineering/200l/ssg-222-introduction-to-systems-methodology|SSG 222 Introduction to Systems Methodology]]
+- [[old-unilag-systems-engineering/200l/ssg-226-introductory-numerical-methods|SSG 226 Introductory Numerical Methods]]
+- [[old-unilag-systems-engineering/200l/ssg-227-engineering-computer-graphics|SSG 227 Engineering Computer Graphics]]
+- [[old-unilag-systems-engineering/200l/ceg-221-mechanics-of-materials-ii|CEG 221 Mechanics of Materials II]]
+- [[old-unilag-systems-engineering/200l/eeg-220-fundamentals-of-electrical-engineering-ii-laboratory|EEG 220 Fundamentals of Electrical Engineering II Laboratory]]
+- [[old-unilag-systems-engineering/200l/eeg-222-fundamentals-of-electrical-engineering-ii|EEG 222 Fundamentals of Electrical Engineering II]]
+- [[old-unilag-systems-engineering/200l/eeg-224-introduction-to-switching-and-logic-systems|EEG 224 Introduction to Switching and Logic Systems]]
+- [[old-unilag-systems-engineering/200l/meg-222-fundamentals-of-fluid-mechanics|MEG 222 Fundamentals of Fluid Mechanics]]
+
 ## 300L · First semester
 
 - [[old-unilag-systems-engineering/300l/geg-311-calculus-of-several-variables|GEG 311 Calculus of Several Variables]]
@@ -93,4 +119,4 @@ This is the old curriculum. Students admitted under the newer COREN-aligned curr
 
 ## About this guide
 
-The course list, units, status and outlines come from the department's programme document for the old curriculum (Section 8, the courses by level, and Section 9, the course content). Lecturers and staff are left out on purpose. Levels in the guide so far: 300, 400, 500.
+The course list, units, status and outlines come from the department's programme document for the old curriculum (Section 8, the courses by level, and Section 9, the course content). Lecturers and staff are left out on purpose. Levels in the guide so far: 200, 300, 400, 500.

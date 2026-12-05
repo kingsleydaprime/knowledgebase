@@ -41,6 +41,7 @@ Every course goes from beginner to advanced.
 9. [[languages/09-kotlin/index|Kotlin]]: 8 notes. What carries over from Java, safety from missing values, and coroutines. Short, because the Java course covers the shared platform.
 10. [[languages/10-dart/index|Dart]]: 6 notes. How hot reload works, safety from missing values, and how Dart runs several things at once. Written for Flutter.
 11. [[languages/11-matlab/index|MATLAB]]: 7 lessons, all coming soon. The environment, m-files, programming, plotting, toolboxes and symbolic maths, from the SSG 340 outline.
+12. [[languages/12-r/index|R]]: 4 lessons, all coming soon. The R lab for engineering statistics: basics, sampling, probability by simulation and modelling real data, from the GEG 222 outline.
 
 ## Practice
 

@@ -72,7 +72,7 @@ Games are **large binary assets** — textures, models, audio, video. Git handle
 
 **Then the milestones** — prototype → vertical slice → alpha (feature complete) → beta (content complete) → gold. The definitions matter because *feature complete* and *content complete* are different dates and conflating them is a scheduling failure.
 
-**Playtesting is the only real feedback.** Watch someone play without helping them. **What players do bears little relation to what designers expected**, and there's no substitute for the discomfort of watching someone fail at something you thought was obvious. It's [[systems-engineering/07-verification-and-validation|operational validation]], and the same finding recurs: technically correct systems fail on human factors.
+**Playtesting is the only real feedback.** Watch someone play without helping them. **What players do bears little relation to what designers expected**, and there's no substitute for the discomfort of watching someone fail at something you thought was obvious. It's [[systems-engineering/09-verification-and-validation|operational validation]], and the same finding recurs: technically correct systems fail on human factors.
 
 **Scope is the killer.** Almost every failed indie project failed on scope, not skill. The reliable heuristic: **estimate, then cut to a third**, and ship the third.
 
@@ -97,7 +97,7 @@ Tools: engine profilers, RenderDoc (frame capture), platform vendor tools (PIX, 
 - [[game-development/08-getting-started|getting started]] — scope, applied to you
 - [[devops/12-sre-and-platform-engineering/03-platform-engineering|platform engineering]] — the same productivity argument
 - [[git/index|git]] — and where it doesn't fit
-- [[systems-engineering/07-verification-and-validation|V&V]] — playtesting as validation
+- [[systems-engineering/09-verification-and-validation|V&V]] — playtesting as validation
 
 ## About this lesson
 <!-- bite: e71b48ba-ff02-48e1-b79d-ff2a2f582bc3 -->

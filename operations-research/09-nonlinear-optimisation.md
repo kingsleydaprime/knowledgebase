@@ -9,7 +9,7 @@ id: 39b50011-85ee-4238-a628-566f3e19f6a1
 ## Before you start
 <!-- bite: 70c015b2-eb3d-4b1a-ad31-dd9595316c22 -->
 
-You need partial derivatives and the gradient (the vector of partial derivatives) → [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives|partial derivatives]], and the idea of a shadow price → [[operations-research/05-duality-and-sensitivity|note 05]]. The vault's numerical-methods note covers the algorithms in more depth than this one → [[mathematics/07-applied-and-computational/01-numerical-methods/12-numerical-optimisation|numerical optimisation]].
+You need partial derivatives and the gradient (the vector of partial derivatives) → [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives|partial derivatives]], and the idea of a shadow price → [[operations-research/05-duality-and-sensitivity|note 05]]. The vault's numerical-methods note covers the algorithms in more depth than this one → [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation|numerical optimisation]].
 
 After this lesson you will be able to:
 
@@ -146,7 +146,7 @@ where $\Sigma$ is the covariance matrix and $\mu$ the expected returns. It's a c
 ## 6. How solvers work, briefly
 <!-- bite: e6a55daa-4216-4f29-a1d4-b5e83f415b76 -->
 
-1. **Unconstrained:** **gradient descent** steps downhill, $x \leftarrow x - \alpha \nabla f$. **Newton's method** uses second derivatives to jump towards the bottom of a local quadratic approximation, converging much faster near the optimum. Quasi-Newton methods (BFGS) approximate the second derivatives cheaply. → [[mathematics/07-applied-and-computational/01-numerical-methods/12-numerical-optimisation|numerical optimisation]]
+1. **Unconstrained:** **gradient descent** steps downhill, $x \leftarrow x - \alpha \nabla f$. **Newton's method** uses second derivatives to jump towards the bottom of a local quadratic approximation, converging much faster near the optimum. Quasi-Newton methods (BFGS) approximate the second derivatives cheaply. → [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation|numerical optimisation]]
 2. **Constrained:** **sequential quadratic programming** (SQP) repeatedly solves a QP approximation of the problem. **Interior-point methods** (the same family as note 04's) handle large convex problems.
 3. **Non-convex, global:** multistart (run a local method from many starting points), or spatial branch and bound, which works like note 07 but branches on continuous variables.
 
@@ -265,7 +265,7 @@ You're ready when you can say whether a problem is convex and why it matters, so
 ## Related
 <!-- bite: e27ad8b1-7b5b-4b9a-b54b-a382bc7dc0af -->
 
-- [[mathematics/07-applied-and-computational/01-numerical-methods/12-numerical-optimisation|Numerical optimisation]] — the algorithms in depth
+- [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation|Numerical optimisation]] — the algorithms in depth
 - [[operations-research/05-duality-and-sensitivity|Duality and Sensitivity]] — the linear version of multipliers
 - [[control-theory/46-lqr|Optimal control and LQR]] — quadratic optimisation over time
 - [[machine-learning/index|AI and machine learning]] — training a model is (usually non-convex) nonlinear optimisation

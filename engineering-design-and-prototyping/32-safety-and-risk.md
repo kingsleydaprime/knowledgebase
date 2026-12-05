@@ -182,7 +182,7 @@ You can tell hazard from risk and safety from reliability, rate risks, apply the
 <!-- bite: 5f4159f4-c2c4-4161-8606-66c622563eba -->
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
-- [[systems-engineering/09-risk-and-failure-analysis|Risk and Failure Analysis]] in systems engineering.
+- [[systems-engineering/11-risk-and-failure-analysis|Risk and Failure Analysis]] in systems engineering.
 
 ## About this lesson
 <!-- bite: 30105f83-4030-4c4a-acbb-b2bc0d3f991b -->

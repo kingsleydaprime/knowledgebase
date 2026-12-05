@@ -376,7 +376,7 @@ You can derive the steep case, draw a line in any of the eight directions, and r
 
 - [[computer-graphics/05-line-drawing-and-antialiasing-3|Line Drawing and Antialiasing 3]] — the gentle case this mirrors
 - [[computer-graphics/07-line-drawing-and-antialiasing-5|Line Drawing and Antialiasing 5]] — the midpoint view and shapes
-- [[computer-graphics/40-ssg-511-formula-sheet|Formula sheet]]
+- [[computer-graphics/41-ssg-511-formula-sheet|Formula sheet]]
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

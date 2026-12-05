@@ -28,7 +28,7 @@ kind: guide
 13. [[engineering-design-and-prototyping/20-cad-and-simulation|3D solid modelling and design]]
 14. [[engineering-design-and-prototyping/20-cad-and-simulation|Numerical simulation in engineering design]]
 15. [[computer-graphics/38-comsol-ink-jet-breakup|Visualisation and simulation of engineering systems]]
-16. [[engineering-design-and-prototyping/21-cad-packages-autodesk|Autodesk packages]]
+16. [[engineering-design-and-prototyping/21-cad-packages|Autodesk packages]]
 17. [[computer-graphics/39-adobe-graphics-packages|Adobe packages]]
 18. [[finite-element-method/09-nastran|NASTRAN]]
 19. [[computer-graphics/38-comsol-ink-jet-breakup|COMSOL Multiphysics]]
