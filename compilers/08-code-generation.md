@@ -87,7 +87,7 @@ Callee-saved vs caller-saved registers interact with this — a value live acros
 ## Calling conventions
 <!-- bite: 9839203e-fdda-4a15-a10c-118938143b2d -->
 
-The ABI contract, and it's not negotiable. → [[os/09-syscalls-interrupts-and-the-abi|Syscalls and the ABI]]
+The ABI contract, and it's not negotiable. → [[os/10-syscalls-interrupts-and-the-abi|Syscalls and the ABI]]
 
 **System V AMD64** (Linux, macOS, BSD):
 
@@ -197,7 +197,7 @@ For a JIT specifically, Cranelift or a hand-rolled assembler over a small instru
 <!-- bite: 4c828d3b-743d-4f16-9bc4-9ec386d7fbba -->
 - [[compilers/06-intermediate-representations|Intermediate Representations]] — the input
 - [[compilers/07-optimisation|Optimisation]] — what runs before this
-- [[os/09-syscalls-interrupts-and-the-abi|Syscalls and the ABI]] — the calling convention as a contract
+- [[os/10-syscalls-interrupts-and-the-abi|Syscalls and the ABI]] — the calling convention as a contract
 - [[languages/04-c/12-build-systems|C: Build Systems]] — assembling and linking, practically
 - [[compilers/index|Compilers course map]]
 

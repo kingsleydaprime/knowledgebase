@@ -211,7 +211,7 @@ If SRAM were merely more expensive, you would buy less of it. If DRAM were merel
 
 **So the machine uses a small amount of the fast one and a large amount of the cheap one**, and tries hard to keep the data it needs in the fast one. That "tries hard" is **caching**, and it works only because real programs exhibit locality — they reuse recent data and access neighbouring addresses.
 
-**The memory hierarchy is not a design someone chose.** It is what you are forced into when no single technology is both fast and cheap. If someone invented a memory that was as fast as SRAM and as dense as DRAM, the hierarchy would collapse to one level and a large part of [[computer-architecture/08-the-memory-hierarchy|computer architecture]] would become unnecessary.
+**The memory hierarchy is not a design someone chose.** It is what you are forced into when no single technology is both fast and cheap. If someone invented a memory that was as fast as SRAM and as dense as DRAM, the hierarchy would collapse to one level and a large part of [[computer-architecture/09-the-memory-hierarchy|computer architecture]] would become unnecessary.
 </details>
 
 ---
@@ -547,8 +547,8 @@ The reason: at high hit rates the average is dominated by the <em>miss</em> term
 - [[how-computers-work/index|How Computers Work — course index]]
 - [[how-computers-work/06-memory/01-latches-and-flip-flops|Module 24]] — the bistable loop inside every SRAM cell
 - [[how-computers-work/05-combinational/01-multiplexers-and-decoders|Module 20]] — the decoders addressing the array
-- [[computer-architecture/08-the-memory-hierarchy|computer-architecture/memory hierarchy]] — where this hierarchy is exploited
-- [[computer-architecture/09-caches-in-depth|computer-architecture/caches in depth]] — the machinery built on top of these tradeoffs
+- [[computer-architecture/09-the-memory-hierarchy|computer-architecture/memory hierarchy]] — where this hierarchy is exploited
+- [[computer-architecture/10-caches-in-depth|computer-architecture/caches in depth]] — the machinery built on top of these tradeoffs
 - [[dsa/02-data-structures/01-arrays|dsa/arrays]] — why locality beats complexity analysis
 
 ## About this lesson

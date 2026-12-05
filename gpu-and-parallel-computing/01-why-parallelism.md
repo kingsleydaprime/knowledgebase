@@ -101,9 +101,9 @@ for i in range(N):   y[i] = f(x[i])      # every i independent
 
 **Load imbalance.** If one worker gets twice the work, you've halved your efficiency. **Dynamic scheduling and work stealing** address it at some overhead.
 
-**Contention.** Shared cache lines, memory bandwidth, a hot lock. **[[computer-architecture/09-caches-in-depth|False sharing]] can make a parallel program slower than the serial one** — independent variables on the same cache line, ping-ponging between cores.
+**Contention.** Shared cache lines, memory bandwidth, a hot lock. **[[computer-architecture/10-caches-in-depth|False sharing]] can make a parallel program slower than the serial one** — independent variables on the same cache line, ping-ponging between cores.
 
-**Correctness.** Race conditions, deadlocks, and memory-ordering bugs that appear once in $10^9$ runs on one architecture. → [[computer-architecture/11-multicore-and-memory-models|Memory Models]]
+**Correctness.** Race conditions, deadlocks, and memory-ordering bugs that appear once in $10^9$ runs on one architecture. → [[computer-architecture/12-multicore-and-memory-models|Memory Models]]
 
 ## Which hardware
 <!-- bite: d6dbf34d-f15a-40c0-b968-393d09a14fe0 -->
@@ -133,7 +133,7 @@ for i in range(N):   y[i] = f(x[i])      # every i independent
 
 **The practical procedure:**
 
-1. **Profile the serial version first.** Parallelising unoptimised code just wastes more cores → [[computer-architecture/12-performance|Performance]]
+1. **Profile the serial version first.** Parallelising unoptimised code just wastes more cores → [[computer-architecture/13-performance|Performance]]
 2. **Find the parallelisable fraction.** Amdahl tells you the ceiling before you start
 3. **Start with the coarsest granularity that works.** Fine-grained parallelism has proportionally more overhead
 4. **Measure at 1, 2, 4, 8, … workers.** **Plot it.** Where the curve bends is where your bottleneck is
@@ -159,8 +159,8 @@ for i in range(N):   y[i] = f(x[i])      # every i independent
 ## Related
 <!-- bite: 4cd59341-3203-44fb-a285-534b7c365156 -->
 - [[gpu-and-parallel-computing/02-gpu-architecture|GPU Architecture]] — what a GPU actually is
-- [[computer-architecture/11-multicore-and-memory-models|Multicore and Memory Models]] — the correctness side
-- [[computer-architecture/12-performance|Performance]] — profile before parallelising
+- [[computer-architecture/12-multicore-and-memory-models|Multicore and Memory Models]] — the correctness side
+- [[computer-architecture/13-performance|Performance]] — profile before parallelising
 - [[gpu-and-parallel-computing/index|GPU and parallel map]]
 
 ## About this lesson

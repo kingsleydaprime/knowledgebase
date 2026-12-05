@@ -46,7 +46,7 @@ The central structural fact:
 
 That hardware enforcement is what makes isolation real rather than a convention. Without it, "don't touch other processes' memory" would be a request.
 
-The consequence you feel daily: **anything interesting requires asking the kernel**, and asking costs a privilege transition. → [[os/09-syscalls-interrupts-and-the-abi|Syscalls, Interrupts and the ABI]]
+The consequence you feel daily: **anything interesting requires asking the kernel**, and asking costs a privilege transition. → [[os/10-syscalls-interrupts-and-the-abi|Syscalls, Interrupts and the ABI]]
 
 ## Why a bug in the kernel is different
 <!-- bite: f9e3a0f9-af83-4485-bbfe-b56cdb8782e4 -->
@@ -85,7 +85,7 @@ The Tanenbaum–Torvalds debate (1992) argued this out publicly, and the practic
 
 Meanwhile microkernels won where correctness is non-negotiable: seL4 is formally verified and used in aviation and defence; QNX runs in cars.
 
-**Where this matters to you:** it explains why a Linux driver bug is a kernel panic, why FUSE filesystems are slower, and why "just do it in user space" is a real performance strategy for I/O. → [[os/08-io-models|I/O Models]]
+**Where this matters to you:** it explains why a Linux driver bug is a kernel panic, why FUSE filesystems are slower, and why "just do it in user space" is a real performance strategy for I/O. → [[os/09-io-models|I/O Models]]
 
 ## The abstractions the kernel exposes
 <!-- bite: 1f7bc116-0c84-4375-9bc0-e72055f3fe6b -->
@@ -98,7 +98,7 @@ Almost everything a program does resolves to one of these:
 | **Thread** | a schedulable execution context | shares the address space |
 | **File descriptor** | an index into a per-process table | the universal I/O handle |
 | **Virtual memory** | a per-process address→page mapping | → [[os/04-virtual-memory\|04]] |
-| **Signal** | asynchronous notification | → [[os/10-signals-and-ipc\|10]] |
+| **Signal** | asynchronous notification | → [[os/11-signals-and-ipc\|11]] |
 | **Socket** | a file descriptor for a network endpoint | → [[networking/09-sockets-and-the-network-api\|sockets]] |
 
 ### "Everything is a file"
@@ -242,7 +242,7 @@ Try each one before you open the answer.
 <!-- bite: 59048d1f-6ae5-48a2-aabe-c862d3c8e3b6 -->
 - [[os/fundamentals|OS Fundamentals]] — the original overview note
 - [[os/02-processes-and-threads|Processes and Threads]] — the first real abstraction
-- [[os/09-syscalls-interrupts-and-the-abi|Syscalls, Interrupts and the ABI]] — crossing the boundary
+- [[os/10-syscalls-interrupts-and-the-abi|Syscalls, Interrupts and the ABI]] — crossing the boundary
 - [[devops/01-linux/index|Linux]] — the same machine from the command line
 - [[os/index|OS course map]]
 

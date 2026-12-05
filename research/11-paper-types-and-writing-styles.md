@@ -30,4 +30,4 @@ There is no single "research paper" template. The **structure, tone, evidence, a
 - How to **infer the target style**: read 3–5 recent papers *from your exact target venue* and mirror their structure, length, tone, and citation style before writing a word.
 
 ## Related
-- [[research/08-anatomy-of-a-paper|Anatomy of a Paper]] · [[research/09-scientific-writing-craft|Scientific Writing Craft]] · [[research/13-venues-and-publication|Venues & Publication]] · [[research/01-what-research-is|What Research Is (contribution kinds)]]
+- [[research/08-anatomy-of-a-paper|Anatomy of a Paper]] · [[research/09-scientific-writing-craft|Scientific Writing Craft]] · [[research/14-venues-and-publication|Venues & Publication]] · [[research/01-what-research-is|What Research Is (contribution kinds)]]

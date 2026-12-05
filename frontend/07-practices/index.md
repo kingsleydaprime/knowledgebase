@@ -7,5 +7,5 @@ Habits and measurement.
 4. [[frontend/07-practices/04-end-to-end-with-playwright|End-to-End with Playwright]] — **[Intermediate]** — **why auto-waiting is the whole design**, locators as descriptions, `await expect` vs `expect(await`, fixtures over `beforeEach`, and the trace viewer
 
 ## Related
-- [[frontend/index|the course]] · [[computer-architecture/12-performance|performance method]]
+- [[frontend/index|the course]] · [[computer-architecture/13-performance|performance method]]
 - [[concepts/01-best-practices/03-testing-fundamentals/index|testing fundamentals]] · [[backend/15-testing-and-hardening/02-testing-a-backend/index|testing a backend]]

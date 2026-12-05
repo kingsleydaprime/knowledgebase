@@ -98,7 +98,7 @@ $$y_i = x_0 \oplus x_1 \oplus \cdots \oplus x_i$$
 
 $$y_i = f(x_{i-1}, x_i, x_{i+1})$$
 
-**Convolutions, image filters, finite-difference PDE solvers, cellular automata, blur kernels.** → [[mathematics/07-applied-and-computational/01-numerical-methods/09-partial-differential-equations|Finite Differences]]
+**Convolutions, image filters, finite-difference PDE solvers, cellular automata, blur kernels.** → [[mathematics/07-applied-and-computational/01-numerical-methods/11-partial-differential-equations|Finite Differences]]
 
 **The optimisation that matters: shared memory tiling.**
 
@@ -146,7 +146,7 @@ $$y_i = f(x_{i-1}, x_i, x_{i+1})$$
 1. **Each block builds a private histogram in shared memory** (atomics there are much cheaper)
 2. **One atomic per bin per block** to merge into the global histogram
 
-**Often 10× faster**, and it generalises: **privatise the contended resource, then combine.** That's the same principle as per-thread accumulators on a CPU. → [[computer-architecture/11-multicore-and-memory-models|Sharding]]
+**Often 10× faster**, and it generalises: **privatise the contended resource, then combine.** That's the same principle as per-thread accumulators on a CPU. → [[computer-architecture/12-multicore-and-memory-models|Sharding]]
 
 **Sub-histograms per warp** help further when bin counts are small enough to fit.
 

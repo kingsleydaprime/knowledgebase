@@ -264,7 +264,7 @@ You are done when you can state the propagation rule in words, apply the power r
 
 Recap: $\delta R = \sqrt{\sum (\partial R/\partial x_i \cdot \delta x_i)^2}$; for $R = k x^a y^b z^c$, $\delta R/R = \sqrt{(a\,\delta x/x)^2 + (b\,\delta y/y)^2 + (c\,\delta z/z)^2}$; powers multiply a measurement's share, so squared quantities dominate.
 
-This closes section B. Next, section C starts modelling the machines themselves: [[mechatronics/09-mechanical-system-elements|Mechanical System Elements]] introduces the mass, spring and damper that every mechanical model is built from.
+This closes section B. Next, section C starts modelling the machines themselves: [[mechatronics/13-mechanical-system-elements|Mechanical System Elements]] introduces the mass, spring and damper that every mechanical model is built from.
 
 ## Related
 <!-- bite: b0cf99ba-50cf-4e83-89e1-25662ab49414 -->

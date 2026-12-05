@@ -15,7 +15,7 @@ Semantics is the exact meaning of a program, written down so there is no room fo
 
 **JavaScript's `==`** — the coercion rules are famously surprising *because* they were specified operationally without a guiding principle.
 
-**Memory models** — "what can another thread observe?" is unanswerable without a formal semantics, which is why C++11 and Java both needed one written. → [[computer-architecture/11-multicore-and-memory-models|Memory Models]]
+**Memory models** — "what can another thread observe?" is unanswerable without a formal semantics, which is why C++11 and Java both needed one written. → [[computer-architecture/12-multicore-and-memory-models|Memory Models]]
 
 > **And you cannot prove a compiler correct without one.** "Correct" means *preserves meaning*, so meaning must be defined. **CompCert — a C compiler verified in Coq — required formalising a large subset of C first**, and that formalisation found real ambiguities in the standard.
 
@@ -130,7 +130,7 @@ $$\frac{\{I \wedge B\}\ C\ \{I\}}{\{I\}\ \text{while } B \text{ do } C\ \{I \wed
 
 **Sequential semantics doesn't extend cleanly.**
 
-**Interleaving semantics** — concurrent execution is *some* interleaving of atomic steps. **Simple, and it assumes sequential consistency, which real hardware doesn't provide.** → [[computer-architecture/11-multicore-and-memory-models|Memory Models]]
+**Interleaving semantics** — concurrent execution is *some* interleaving of atomic steps. **Simple, and it assumes sequential consistency, which real hardware doesn't provide.** → [[computer-architecture/12-multicore-and-memory-models|Memory Models]]
 
 **Weak memory models** must be specified formally, and it's genuinely difficult. **The C++11 memory model took years and had known bugs** (the "out-of-thin-air" problem, where a value appears from a self-justifying cycle, was unresolved for a decade).
 

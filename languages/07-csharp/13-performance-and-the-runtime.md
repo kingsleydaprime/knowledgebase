@@ -56,7 +56,7 @@ Compiles to a **self-contained native binary** ahead of time. No JIT, no runtime
 ## The optimisation ladder
 <!-- bite: 91b34f0e-da48-42f2-91d9-4ac4c2091eaa -->
 
-**Same order as everywhere** → [[computer-architecture/12-performance|performance method]]:
+**Same order as everywhere** → [[computer-architecture/13-performance|performance method]]:
 
 **1. Algorithm.** `List.Contains` in a loop → `HashSet`. No runtime feature rescues O(n²) → [[dsa/index|DSA]].
 
@@ -103,7 +103,7 @@ dotnet-dump collect -p <pid>              # heap analysis
 ## Related
 <!-- bite: ae23a78e-b1aa-4c50-8b61-f2e325ef08c7 -->
 - [[languages/07-csharp/08-memory-gc-and-spans|memory, GC and spans]]
-- [[computer-architecture/12-performance|performance method]]
+- [[computer-architecture/13-performance|performance method]]
 - [[languages/01-java/index|Java]] — the closest comparison
 
 ## About this lesson

@@ -17,7 +17,7 @@ An instruction set is the full list of basic jobs a processor can be told to do,
 
 **Control flow** — jump, branch, call, return.
 
-**System** — syscall, interrupt handling, privileged operations. → [[os/09-syscalls-interrupts-and-the-abi|Syscalls and the ABI]]
+**System** — syscall, interrupt handling, privileged operations. → [[os/10-syscalls-interrupts-and-the-abi|Syscalls and the ABI]]
 
 ## Registers
 <!-- bite: 877abf55-c107-41e5-8f48-1c90ca75d94d -->
@@ -33,7 +33,7 @@ An instruction set is the full list of basic jobs a processor can be told to do,
 
 > **Register count matters more than it sounds.** With few registers the compiler must **spill** values to the stack and reload them, which costs memory traffic. **x86-64 doubling the register count was a bigger performance win than the 64-bit addressing** for most code.
 >
-> But note the twist: modern x86 chips have **hundreds of physical registers** and rename the architectural ones onto them. The ISA exposes 16; the hardware has far more. → [[computer-architecture/10-out-of-order-and-superscalar|Register Renaming]]
+> But note the twist: modern x86 chips have **hundreds of physical registers** and rename the architectural ones onto them. The ISA exposes 16; the hardware has far more. → [[computer-architecture/11-out-of-order-and-superscalar|Register Renaming]]
 
 **Special registers:** the **program counter** (RIP/PC), the **stack pointer** (RSP/SP), and **flags** (zero, carry, sign, overflow) set by arithmetic and tested by branches.
 
@@ -147,7 +147,7 @@ add  qword [rbx], 1  // read-modify-write in one instruction
 
 **Libraries** — BLAS, Eigen, `std::simd`, `ndarray`. **Usually the right answer.**
 
-> **Two practical warnings.** **AVX-512 causes frequency throttling** on many Intel chips — heavy use downclocks the core, and it can be a net loss for mixed workloads. And **vectorisation only helps if you're compute-bound**; if you're waiting on memory, wider registers change nothing. **Check with a profiler before reaching for intrinsics.** → [[computer-architecture/12-performance|Performance]]
+> **Two practical warnings.** **AVX-512 causes frequency throttling** on many Intel chips — heavy use downclocks the core, and it can be a net loss for mixed workloads. And **vectorisation only helps if you're compute-bound**; if you're waiting on memory, wider registers change nothing. **Check with a profiler before reaching for intrinsics.** → [[computer-architecture/13-performance|Performance]]
 
 **ARM SVE and RISC-V's vector extension are the modern design**: the code doesn't specify the vector width, so the same binary uses 128-bit or 2048-bit hardware. **No recompiling for each generation** — a genuinely better approach than AVX's fixed widths.
 
@@ -183,7 +183,7 @@ add  qword [rbx], 1  // read-modify-write in one instruction
 ## Related
 <!-- bite: bbb35fae-8ef7-4558-a600-d8156793a8e4 -->
 - [[computer-architecture/04-assembly|Assembly]] — reading and writing this
-- [[computer-architecture/05-the-datapath|The Datapath]] — how instructions execute
+- [[computer-architecture/06-the-datapath|The Datapath]] — how instructions execute
 - [[compilers/08-code-generation|Code Generation]] — what emits these
 - [[computer-architecture/index|Architecture map]]
 

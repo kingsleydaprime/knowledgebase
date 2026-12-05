@@ -83,7 +83,7 @@ Games profile continuously, not at the end — because a frame budget is a hard 
 
 **Profile on the target hardware.** A game running at 120 fps on a development machine may run at 22 on a base console or a mid-range Android. **The dev machine is the least representative hardware you own.**
 
-Tools: engine profilers, RenderDoc (frame capture), platform vendor tools (PIX, Instruments, Nsight). And the same method as everywhere else — **measure, hypothesise, change one thing, measure again** → [[computer-architecture/12-performance|performance method]].
+Tools: engine profilers, RenderDoc (frame capture), platform vendor tools (PIX, Instruments, Nsight). And the same method as everywhere else — **measure, hypothesise, change one thing, measure again** → [[computer-architecture/13-performance|performance method]].
 
 ## Shipping
 <!-- bite: 24ec3b27-0aa5-41de-b412-ae64403a4ebf -->

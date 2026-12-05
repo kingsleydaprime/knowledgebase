@@ -83,7 +83,7 @@ Let's carry one example through the whole subject: a car's cruise control. The c
 
 **Open loop.** We want 20 m/s, so we set the engine force to $50 \times 20 = 1000$ N and leave it there. On flat road, the car settles at exactly 20 m/s.
 
-**Closed loop.** The controller measures the speed and pushes with 500 N for every m/s of error, on top of nothing else. At steady state the push must still balance drag: $500(20 - v) = 50v$, so $v = 10000/550 = 18.18$ m/s. It settles a little short of 20. Hold that thought: lesson 17 explains this gap and lesson 20 removes it.
+**Closed loop.** The controller measures the speed and pushes with 500 N for every m/s of error, on top of nothing else. At steady state the push must still balance drag: $500(20 - v) = 50v$, so $v = 10000/550 = 18.18$ m/s. It settles a little short of 20. Hold that thought: lesson 18 explains this gap and lesson 21 removes it.
 
 Now the car reaches a hill that pulls back with 300 N. Before reading on, predict: which car slows down more?
 
@@ -116,7 +116,7 @@ With $L = 100$ that ratio is 0.990; double the plant so $L = 200$ and it is 0.99
 
 **3. It can steady a plant that would fall over by itself.** A drone, a balancing robot and a modern fighter jet are all unstable without control: left alone, a tiny tilt grows until they crash. Feedback catches each tilt while it is still small.
 
-**4. It can change how a plant moves.** A sluggish system can be made quicker, and a wobbly one calmer, without changing the hardware. Our car on its own takes about 80 seconds to settle (lesson 13 shows why); with the 500 N per m/s loop it settles in about 7.
+**4. It can change how a plant moves.** A sluggish system can be made quicker, and a wobbly one calmer, without changing the hardware. Our car on its own takes about 80 seconds to settle (lesson 14 shows why); with the 500 N per m/s loop it settles in about 7.
 
 All of this sounds free. It isn't. Feedback can also make a perfectly calm system shake itself apart, and that is the next lesson.
 

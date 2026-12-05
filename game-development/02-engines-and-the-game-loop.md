@@ -81,7 +81,7 @@ MovementSystem: for all entities with (Position, Velocity) → position += veloc
 
 **And the performance argument is the real reason it won.** Components of one type are stored in contiguous arrays, so a system iterating `Position` walks memory linearly — every cache line fully used, hardware prefetching working. The object-oriented version chases pointers to scattered objects and stalls on cache misses.
 
-**On modern hardware that difference is often 10× or more**, because a cache miss costs hundreds of cycles while the arithmetic costs one → [[computer-architecture/09-caches-in-depth|caches]] and [[computer-architecture/08-the-memory-hierarchy|the memory hierarchy]]. This is **data-oriented design**, and games hit it first because they were the software most limited by memory access patterns.
+**On modern hardware that difference is often 10× or more**, because a cache miss costs hundreds of cycles while the arithmetic costs one → [[computer-architecture/10-caches-in-depth|caches]] and [[computer-architecture/09-the-memory-hierarchy|the memory hierarchy]]. This is **data-oriented design**, and games hit it first because they were the software most limited by memory access patterns.
 
 ## Choosing an engine
 <!-- bite: 0d1113d4-019b-44d6-9303-be749e166ec0 -->
@@ -106,7 +106,7 @@ MovementSystem: for all entities with (Position, Velocity) → position += veloc
 <!-- bite: 748303ca-0f70-4a7b-b00c-6756918981b5 -->
 - [[game-development/03-graphics-for-games|graphics for games]] — what `render()` does
 - [[game-development/04-game-physics|game physics]] — what `update()` does
-- [[computer-architecture/09-caches-in-depth|caches]] — why ECS is fast
+- [[computer-architecture/10-caches-in-depth|caches]] — why ECS is fast
 - [[programming-fundamentals/13-objects-and-classes|objects and classes]] — the inheritance failure ECS answers
 
 ## About this lesson

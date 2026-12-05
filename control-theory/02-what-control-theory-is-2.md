@@ -33,10 +33,10 @@ You're steering a bicycle while looking only at the road right under your front 
 ## What feedback costs
 <!-- bite: 9cefa132-01e6-48a7-92bf-96236ef91574 -->
 
-1. **It can make a calm system unstable.** This is the central risk. Gain plus delay can make a loop correct too late and too hard, then overcorrect the other way, again and again. You know this from a shower: turn it hotter, feel nothing, turn it more, then both turns arrive and you're scalded. → [[control-theory/15-stability-1|15 — Stability 1: What Stability Means and Routh–Hurwitz]]
+1. **It can make a calm system unstable.** This is the central risk. Gain plus delay can make a loop correct too late and too hard, then overcorrect the other way, again and again. You know this from a shower: turn it hotter, feel nothing, turn it more, then both turns arrive and you're scalded. → [[control-theory/16-stability-1|16 — Stability 1: What Stability Means and Routh–Hurwitz]]
 2. **It amplifies sensor noise.** The controller can't tell a real error from a noisy reading, so it acts on both. High gain means a jittery actuator.
 3. **It needs a sensor.** Sensors cost money, add delay, and fail. A failed sensor is worse than none, because the controller acts confidently on rubbish.
-4. **Speed and robustness pull against each other.** A faster loop tolerates less model error. This isn't a gap in our methods; it's a law, called the **waterbed effect**: push the loop's error down at some frequencies and it must rise at others. → [[control-theory/30-nyquist-3|30 — Nyquist 3: Uncertainty and Fundamental Limits]]
+4. **Speed and robustness pull against each other.** A faster loop tolerates less model error. This isn't a gap in our methods; it's a law, called the **waterbed effect**: push the loop's error down at some frequencies and it must rise at others. → [[control-theory/31-nyquist-3|31 — Nyquist 3: Uncertainty and Fundamental Limits]]
 
 ## Feedforward: acting before the error
 <!-- bite: 3bdbc224-8c9f-4a8e-a9cf-0b7069f38951 -->
@@ -73,7 +73,7 @@ These fight each other. **A faster response usually means more overshoot and les
 
 **MIMO** means multiple inputs, multiple outputs, usually **coupled**, so changing one input moves several outputs. A drone has four motors and six ways to move (three directions, three rotations); speeding up one motor changes its height, its tilt and its spin at once.
 
-Coupling is what makes MIMO hard: you can't tune each loop alone, because each one disturbs the others. **State-space methods handle MIMO naturally**, which is the main reason they exist. → [[control-theory/31-state-space-1|31 — State Space 1: States and the State Equation]]
+Coupling is what makes MIMO hard: you can't tune each loop alone, because each one disturbs the others. **State-space methods handle MIMO naturally**, which is the main reason they exist. → [[control-theory/33-state-space-1|33 — State Space 1: States and the State Equation]]
 
 ## The two traditions
 <!-- bite: 197c31af-da6d-4615-ba73-ec3e4dc645cc -->

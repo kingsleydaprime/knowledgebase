@@ -100,7 +100,7 @@ trace(ray, depth):
 
 $$\text{error} \propto \frac{1}{\sqrt{N}}$$
 
-**4× the samples for 2× less noise.** → [[mathematics/07-applied-and-computational/01-numerical-methods/07-numerical-integration/index|Monte Carlo]]
+**4× the samples for 2× less noise.** → [[mathematics/07-applied-and-computational/01-numerical-methods/09-numerical-integration/index|Monte Carlo]]
 
 **Which is why film renders take hours per frame at thousands of samples**, and why the noise-reduction techniques below are not optional extras.
 
@@ -207,7 +207,7 @@ $$\text{error} \propto \frac{1}{\sqrt{N}}$$
 
 **Trace in linear colour space** and tone map at the end. → [[computer-graphics/30-shading-and-lighting|Colour]]
 
-**Validate with a furnace test:** a scene with a uniform environment light and a white diffuse object should render the object exactly the same brightness as the background. **Any deviation means your BRDF isn't energy-conserving or your sampling weights are wrong.** It's the manufactured-solution idea applied to rendering, and it catches a whole class of subtle bugs. → [[mathematics/07-applied-and-computational/01-numerical-methods/09-partial-differential-equations|Verification]]
+**Validate with a furnace test:** a scene with a uniform environment light and a white diffuse object should render the object exactly the same brightness as the background. **Any deviation means your BRDF isn't energy-conserving or your sampling weights are wrong.** It's the manufactured-solution idea applied to rendering, and it catches a whole class of subtle bugs. → [[mathematics/07-applied-and-computational/01-numerical-methods/11-partial-differential-equations|Verification]]
 
 **Start with a CPU path tracer.** *Ray Tracing in One Weekend* is genuinely a weekend, produces a real image, and teaches the whole structure before any API complexity.
 
@@ -284,7 +284,7 @@ Every picture so far has been one still frame. **Next:** [[computer-graphics/34-
 ## Related
 <!-- bite: 61e3517d-bc6d-46ce-9ca0-15c845bbef80 -->
 - [[computer-graphics/25-how-rendering-works|How Rendering Works]] — the rendering equation
-- [[mathematics/07-applied-and-computational/01-numerical-methods/07-numerical-integration/index|Numerical Integration]] — Monte Carlo and variance reduction
+- [[mathematics/07-applied-and-computational/01-numerical-methods/09-numerical-integration/index|Numerical Integration]] — Monte Carlo and variance reduction
 - [[computer-graphics/30-shading-and-lighting|Shading and Lighting]] — the BRDFs being sampled
 - [[computer-graphics/index|Computer graphics map]]
 - [[build-your-own-shit/22-your-own-ray-tracer|Your Own Ray Tracer]] — **this note as running code**, in a weekend, ending with a BVH and the furnace test

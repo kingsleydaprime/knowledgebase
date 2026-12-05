@@ -96,7 +96,7 @@ Representative: **stride-32 access is roughly 10–30× slower** than consecutiv
 
 **Same instruction count. Same FLOPs. 32× the memory traffic.**
 
-**This is the GPU version of exercise 5 in [[computer-architecture/13-practice-exercises|the architecture exercises]]** — cache-line utilisation — and it is why data layout (struct-of-arrays over array-of-structs) dominates GPU performance work.
+**This is the GPU version of exercise 5 in [[computer-architecture/14-practice-exercises|the architecture exercises]]** — cache-line utilisation — and it is why data layout (struct-of-arrays over array-of-structs) dominates GPU performance work.
 
 ### 8. Shared memory tiling
 
@@ -144,7 +144,7 @@ Plotted log-log, that's a diagonal (bandwidth-limited) meeting a horizontal ceil
 
 No answer — the log is the artefact.
 
-**The systematic error is underestimating the transfer tax.** People predict "the copy is maybe 20% of the time" and it's 90%+. **Being wrong here is more instructive than being right**, and it's the same calibration habit as [[computer-architecture/13-practice-exercises|architecture exercise 12]].
+**The systematic error is underestimating the transfer tax.** People predict "the copy is maybe 20% of the time" and it's 90%+. **Being wrong here is more instructive than being right**, and it's the same calibration habit as [[computer-architecture/14-practice-exercises|architecture exercise 12]].
 
 ### 12. Profile a real kernel
 

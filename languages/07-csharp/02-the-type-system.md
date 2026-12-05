@@ -28,7 +28,7 @@ var b1 = new Box { X = 1 };   var b2 = b1; b2.X = 99;
 
 **This is the same names-and-objects distinction as [[programming-fundamentals/05-variables-and-types|programming fundamentals]]** — except C# lets _you_ choose which behaviour a type has.
 
-**Where value types live:** on the stack when local, **inline inside their container** when a field. That's the performance argument — an array of 1,000 structs is one contiguous block; an array of 1,000 class instances is 1,000 scattered heap objects plus a pointer array → [[computer-architecture/09-caches-in-depth|caches]]. **This is why game code uses structs for vectors and particles.**
+**Where value types live:** on the stack when local, **inline inside their container** when a field. That's the performance argument — an array of 1,000 structs is one contiguous block; an array of 1,000 class instances is 1,000 scattered heap objects plus a pointer array → [[computer-architecture/10-caches-in-depth|caches]]. **This is why game code uses structs for vectors and particles.**
 
 **When to use a struct:** small (roughly ≤16 bytes), logically a single value, immutable, short-lived. `Vector3`, `Complex`, `DateTime`.
 

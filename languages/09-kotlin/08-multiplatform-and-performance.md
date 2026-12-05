@@ -91,7 +91,7 @@ actual class Platform { actual val name = UIDevice.currentDevice.systemName() }
 - [[mobile/14-native-vs-cross-platform|native vs cross-platform]] — where KMP fits
 - [[languages/01-java/index|Java]] — the JVM performance model
 - [[languages/09-kotlin/05-coroutines-and-flow|coroutines]] — cheap concurrency
-- [[computer-architecture/12-performance|performance method]]
+- [[computer-architecture/13-performance|performance method]]
 
 ## About this lesson
 <!-- bite: 19a917f5-94eb-4bb5-a667-ef3fbc33d0b0 -->

@@ -26,7 +26,7 @@ Testing every pair of *n* objects is **O(n²)** — 1,000 objects is half a mill
 ## Integration
 <!-- bite: 8b0b377e-f216-4e40-a799-730f560cc055 -->
 
-Given force, find motion — numerically, at discrete steps → [[mathematics/07-applied-and-computational/01-numerical-methods/08-ordinary-differential-equations|ODEs]].
+Given force, find motion — numerically, at discrete steps → [[mathematics/07-applied-and-computational/01-numerical-methods/10-ordinary-differential-equations|ODEs]].
 
 **Explicit Euler** — the obvious one, and wrong:
 ```text
@@ -95,7 +95,7 @@ Euler angles suffer **gimbal lock** — at certain orientations two axes align a
 
 ## Related
 <!-- bite: 0b87d463-2482-4f16-ae9c-37689ca34767 -->
-- [[mathematics/07-applied-and-computational/01-numerical-methods/08-ordinary-differential-equations|ODEs]] — integrators, properly
+- [[mathematics/07-applied-and-computational/01-numerical-methods/10-ordinary-differential-equations|ODEs]] — integrators, properly
 - [[robotics/04-rigid-body-transforms|rigid body transforms]] — quaternions, already written
 - [[game-development/02-engines-and-the-game-loop|the game loop]] — the fixed timestep
 - [[continuum-mechanics/index|continuum mechanics]] — what real simulation looks like

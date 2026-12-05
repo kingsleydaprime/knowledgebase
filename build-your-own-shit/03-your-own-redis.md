@@ -22,7 +22,7 @@ A server speaking the Redis protocol, holding data in memory, supporting the cor
 |---|---|
 | **Sockets and an accept loop** | [[build-your-own-shit/01-http-server\|guide 01]] — build that first |
 | **Hash maps** — what they cost and why | [[dsa/02-data-structures/03-hash-maps\|dsa/03-hash-maps]] |
-| **Event loops** — `epoll`/`kqueue` | [[os/08-io-models\|os/08]] |
+| **Event loops** — `epoll`/`kqueue` | [[os/09-io-models\|os/08]] |
 | **`fsync` and durability** | [[os/07-filesystems-and-storage\|os/07]] — **the AOF milestone depends on this** |
 | **Caching concepts** — TTL, eviction | [[architecture/02-building-blocks/02-caching/index\|caching]] |
 
@@ -274,6 +274,6 @@ Compare behaviour against real Redis for edge cases — `GET` on a missing key, 
 <!-- bite: 77f6bb59-d0d1-4f29-9e27-87132b131f49 -->
 - [[build-your-own-shit/01-http-server|Build Your Own HTTP Server]] — do this first
 - [[os/07-filesystems-and-storage|Filesystems and Storage]] — the `fsync` milestone
-- [[os/08-io-models|I/O Models]] — the event loop
+- [[os/09-io-models|I/O Models]] — the event loop
 - [[architecture/02-building-blocks/02-caching/index|Caching]] — what you're building, conceptually
 - [[build-your-own-shit/index|build-your-own-shit]]

@@ -12,6 +12,27 @@ Pick your course below. Its page lists the topics from the departmental course o
 
 This is the old curriculum. Students admitted under the newer COREN-aligned curriculum have a different course list.
 
+## 400 Level · First semester
+
+- [[old-unilag-systems-engineering/400l/geg-411-technical-communications|GEG 411 Technical Communications]]
+- [[old-unilag-systems-engineering/400l/geg-412-numerical-methods-in-engineering|GEG 412 Numerical Methods in Engineering]]
+- [[old-unilag-systems-engineering/400l/geg-413-engineering-statistics|GEG 413 Engineering Statistics]]
+- [[old-unilag-systems-engineering/400l/ssg-411-stochastic-models|SSG 411 Stochastic Models]]
+- [[old-unilag-systems-engineering/400l/ssg-415-mechatronics-and-robotic-systems|SSG 415 Mechatronics and Robotic Systems]]
+- [[old-unilag-systems-engineering/400l/ssg-418-systems-simulation-i|SSG 418 Systems Simulation I]]
+- [[old-unilag-systems-engineering/400l/ssg-431-continuum-mechanics-ii|SSG 431 Continuum Mechanics II]]
+- [[old-unilag-systems-engineering/400l/ssg-432-statistical-quality-control|SSG 432 Statistical Quality Control]]
+- [[old-unilag-systems-engineering/400l/ssg-433-operational-methods-ii|SSG 433 Operational Methods II]]
+- [[old-unilag-systems-engineering/400l/ssg-434-embedded-systems-programming|SSG 434 Embedded Systems Programming]]
+- [[old-unilag-systems-engineering/400l/ssg-435-control-systems-analysis|SSG 435 Control Systems Analysis]]
+- [[old-unilag-systems-engineering/400l/ssg-437-emerging-concepts-and-technologies|SSG 437 Emerging Concepts and Technologies]]
+- [[old-unilag-systems-engineering/400l/ssg-438-bio-inspired-computing|SSG 438 Bio-Inspired Computing]]
+- [[old-unilag-systems-engineering/400l/ssg-439-production-planning-and-inventory-control|SSG 439 Production Planning and Inventory Control]]
+
+## 400 Level · Second semester
+
+- [[old-unilag-systems-engineering/400l/siw-400-industrial-training|SIW 400 Industrial Training]]
+
 ## 500 Level · First semester
 
 - [[old-unilag-systems-engineering/500l/ecn-451-engineering-economics|ECN 451 Engineering Economics]]
@@ -46,4 +67,4 @@ This is the old curriculum. Students admitted under the newer COREN-aligned curr
 
 ## About this guide
 
-The course list, units, status and outlines come from the department's programme document for the old curriculum (Section 8, the courses by level, and Section 9, the course content). Lecturers and staff are left out on purpose. Levels in the guide so far: 500.
+The course list, units, status and outlines come from the department's programme document for the old curriculum (Section 8, the courses by level, and Section 9, the course content). Lecturers and staff are left out on purpose. Levels in the guide so far: 400, 500.

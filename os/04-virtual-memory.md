@@ -302,7 +302,7 @@ Try each one before you open the answer.
 <!-- bite: 053cde13-1f4b-4bd2-b018-c3b40b16de5b -->
 - [[os/05-memory-allocation|Memory Allocation]] — what `malloc` does with this
 - [[os/07-filesystems-and-storage|Filesystems and Storage]] — the page cache from the other side
-- [[os/11-isolation-and-containers|Isolation and Containers]] — cgroup memory limits
+- [[os/12-isolation-and-containers|Isolation and Containers]] — cgroup memory limits
 - [[languages/04-c/07-memory-management|C: Memory Management]] — the same picture from user space
 - [[os/index|OS course map]]
 

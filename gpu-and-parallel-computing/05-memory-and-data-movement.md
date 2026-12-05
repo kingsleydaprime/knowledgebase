@@ -67,7 +67,7 @@ value = matrix[row * width + col];
  SoA: [x0 x1 x2][y0 y1 y2][z0 z1 z2]   reading all x = contiguous ✓
 ```
 
-→ [[computer-architecture/08-the-memory-hierarchy|AoS vs SoA]]
+→ [[computer-architecture/09-the-memory-hierarchy|AoS vs SoA]]
 
 **Alignment matters too** — a 128-byte transaction starting mid-boundary spans two transactions. `cudaMalloc` returns 256-byte-aligned memory; `cudaMallocPitch` pads 2D allocations so each row starts aligned.
 
@@ -211,7 +211,7 @@ Compute-bound near peak FLOPS           → you're done
 ## Related
 <!-- bite: 0990f0a2-517f-41f8-a56f-a45caeda2120 -->
 - [[gpu-and-parallel-computing/06-performance-and-the-roofline|Performance and the Roofline]] — which bound you're against
-- [[computer-architecture/08-the-memory-hierarchy|The Memory Hierarchy]] — the CPU analogue
+- [[computer-architecture/09-the-memory-hierarchy|The Memory Hierarchy]] — the CPU analogue
 - [[gpu-and-parallel-computing/04-parallel-patterns|Parallel Patterns]] — tiling and fusion
 - [[gpu-and-parallel-computing/index|GPU and parallel map]]
 

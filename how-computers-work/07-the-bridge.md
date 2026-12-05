@@ -76,7 +76,7 @@ So each section below gives you:
 **Read:**
 
 - [[computer-architecture/01-what-architecture-is|computer-architecture/what architecture is]]
-- [[computer-architecture/05-the-datapath|computer-architecture/the datapath]] — **the central note for this part**
+- [[computer-architecture/06-the-datapath|computer-architecture/the datapath]] — **the central note for this part**
 
 **What to watch for:** the datapath diagram will look familiar, because you built every box in it. **The new idea is the control unit** — the block turning an opcode into the signals steering everything else.
 
@@ -107,8 +107,8 @@ You have already met it concretely: the control table in [[build-your-own-shit/1
 
 **Read:**
 
-- [[computer-architecture/08-the-memory-hierarchy|computer-architecture/the memory hierarchy]]
-- [[computer-architecture/09-caches-in-depth|computer-architecture/caches in depth]]
+- [[computer-architecture/09-the-memory-hierarchy|computer-architecture/the memory hierarchy]]
+- [[computer-architecture/10-caches-in-depth|computer-architecture/caches in depth]]
 - [[os/04-virtual-memory|os/virtual memory]] — address translation, page tables, the TLB
 
 **What to watch for:** caching only works because programs exhibit **locality**. Nothing in the hardware guarantees that — it is an empirical property of real code, and a program that violates it (random access over a huge array) gets no benefit at all.
@@ -126,14 +126,14 @@ Also connect it back: [[how-computers-work/06-memory/03-memory-technology|module
 
 **Read, in order:**
 
-- [[computer-architecture/06-pipelining|computer-architecture/pipelining]] — stages, hazards, forwarding, stalls
-- [[computer-architecture/07-branch-prediction-and-speculation|computer-architecture/branch prediction]]
-- [[computer-architecture/10-out-of-order-and-superscalar|computer-architecture/out-of-order and superscalar]]
-- [[computer-architecture/12-performance|computer-architecture/performance]] — CPI, Amdahl's law, and the power wall
+- [[computer-architecture/07-pipelining|computer-architecture/pipelining]] — stages, hazards, forwarding, stalls
+- [[computer-architecture/08-branch-prediction-and-speculation|computer-architecture/branch prediction]]
+- [[computer-architecture/11-out-of-order-and-superscalar|computer-architecture/out-of-order and superscalar]]
+- [[computer-architecture/13-performance|computer-architecture/performance]] — CPI, Amdahl's law, and the power wall
 
 **What to watch for:** the **read-after-write hazard** in pipelining is the exact timing question from [[how-computers-work/06-memory/02-registers-and-counters|module 25]] — an instruction reading a register before an earlier instruction's write has landed. You met it as "reads see the old value"; here it becomes a problem needing forwarding logic.
 
-And [[computer-architecture/12-performance|performance]] will discuss the power wall. **You derived it** in [[how-computers-work/01-electricity/02-resistance-and-ohms-law|module 2]] and again in [[how-computers-work/03-transistors/02-mosfet-physics|module 12]]: $P = \alpha CV^2f$, with $V$ floored by the 60 mV/decade subthreshold limit. Read it as confirmation rather than new information.
+And [[computer-architecture/13-performance|performance]] will discuss the power wall. **You derived it** in [[how-computers-work/01-electricity/02-resistance-and-ohms-law|module 2]] and again in [[how-computers-work/03-transistors/02-mosfet-physics|module 12]]: $P = \alpha CV^2f$, with $V$ floored by the 60 mV/decade subthreshold limit. Read it as confirmation rather than new information.
 
 ---
 
@@ -146,7 +146,7 @@ And [[computer-architecture/12-performance|performance]] will discuss the power 
 
 - [[compilers/08-code-generation|compilers/code generation]] — covers assembly output, object files, symbols and relocation
 - [[languages/04-c/01-why-c-and-the-compilation-model|languages/c/the compilation model]] — the four stages, and why headers exist
-- [[os/09-syscalls-interrupts-and-the-abi|os/syscalls, interrupts and the ABI]] — the calling convention and how a program talks to the kernel
+- [[os/10-syscalls-interrupts-and-the-abi|os/syscalls, interrupts and the ABI]] — the calling convention and how a program talks to the kernel
 
 > [!NOTE]
 > **Honest gap.** This vault has no dedicated note on **linkers and executable formats**. Static versus dynamic linking, relocation entries, the ELF layout and the dynamic loader are covered *in passing* across the three notes above rather than taught as a unit.
@@ -168,7 +168,7 @@ And [[computer-architecture/12-performance|performance]] will discuss the power 
 - [[os/02-processes-and-threads|processes and threads]]
 - [[os/03-scheduling|scheduling]]
 - [[os/04-virtual-memory|virtual memory]] — if you skipped it in Part X, read it now
-- [[os/09-syscalls-interrupts-and-the-abi|syscalls and interrupts]]
+- [[os/10-syscalls-interrupts-and-the-abi|syscalls and interrupts]]
 
 **What to watch for:** **interrupts are a hardware mechanism.** A device asserts a line, the CPU finishes its current instruction, saves the PC, and jumps to a handler. That is your program counter ([[how-computers-work/06-memory/02-registers-and-counters|module 25]]) being loaded by something other than the program — the same mechanism as a branch, triggered externally.
 
@@ -216,7 +216,7 @@ The capstone builds the machine end of this. [[how-computers-work/08-capstone/07
 
 **If you want the shortest path to the capstone** (you can start building after this):
 
-1. [[computer-architecture/05-the-datapath|the datapath]]
+1. [[computer-architecture/06-the-datapath|the datapath]]
 2. [[computer-architecture/03-instruction-sets|instruction sets]]
 3. [[computer-architecture/04-assembly|assembly]]
 4. → start [[how-computers-work/08-capstone/01-design-the-cpu|the capstone]]

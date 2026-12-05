@@ -21,8 +21,8 @@ Difficulty: 🟢 starter (hours–days) · 🟡 intermediate (a week or two) · 
 - 🟢 ⭐ **Plot the finite-difference error U-curve** — compute $f'(x)$ at $h$ from $10^{-1}$ to $10^{-16}$, plot the error. **The V shape is the whole of [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods|note 01]] in one picture**, and it takes five minutes.
 - 🟢 **Break the quadratic formula** — solve $x^2 + 10^8x + 1 = 0$ naively and with the stable form. **Watch half your digits vanish** → [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|02]].
 - 🟢 **Measure the entropy of a real file**, then compare against what `gzip` and `zstd` achieve. **The gap is the redundancy your model isn't capturing** → [[information-theory/01-what-information-is|01]].
-- 🟡 **Reproduce Runge's phenomenon** — interpolate $1/(1+25x^2)$ at 5, 10, 20 equally-spaced points. **More points makes it worse.** Then use Chebyshev nodes and watch it converge → [[mathematics/07-applied-and-computational/01-numerical-methods/06-interpolation-and-approximation|06]].
-- 🟡 **Hit a stiffness wall** — integrate a stiff ODE with `RK45` and with `BDF`. **Compare step counts; it's usually orders of magnitude** → [[mathematics/07-applied-and-computational/01-numerical-methods/08-ordinary-differential-equations|08]].
+- 🟡 **Reproduce Runge's phenomenon** — interpolate $1/(1+25x^2)$ at 5, 10, 20 equally-spaced points. **More points makes it worse.** Then use Chebyshev nodes and watch it converge → [[mathematics/07-applied-and-computational/01-numerical-methods/07-interpolation-and-approximation|07]].
+- 🟡 **Hit a stiffness wall** — integrate a stiff ODE with `RK45` and with `BDF`. **Compare step counts; it's usually orders of magnitude** → [[mathematics/07-applied-and-computational/01-numerical-methods/10-ordinary-differential-equations|10]].
 - 🟡 **Fit forward vs reverse KL to a bimodal distribution.** One covers both modes, one picks a single mode. **Twenty lines, and [[information-theory/04-cross-entropy-and-kl-divergence|note 04]]'s central point becomes visual.**
 - 🔴 **Do a convergence study on anything** — halve the step, confirm the error falls at the promised rate. **The single most useful habit in numerical work.**
 
@@ -42,10 +42,10 @@ Difficulty: 🟢 starter (hours–days) · 🟡 intermediate (a week or two) · 
 
 ## CS theory — the cheapest reps in this vault
 
-- 🟢 **Run `perf stat` on something you wrote** — look at the IPC, then work out *why* it's that number. Twenty minutes, and it turns [[computer-architecture/12-performance|the whole performance note]] from reading into a method you've used.
-- 🟢 **Reproduce the sorted-array branch experiment** — the same loop over sorted vs shuffled data, several-fold difference, identical instruction count. **Seeing it yourself is different from reading it** → [[computer-architecture/06-pipelining|pipelining]].
-- 🟢 **Demonstrate false sharing** — two threads incrementing adjacent array elements, then padded to 64 bytes. **Watch a parallel program get faster by adding memory** → [[computer-architecture/09-caches-in-depth|caches]].
-- 🟡 ⭐ **Matrix multiply, three ways** — naive, loop-interchanged, blocked. Measure each. **A 10× spread from reordering identical arithmetic** is the single best demonstration of [[computer-architecture/08-the-memory-hierarchy|the memory hierarchy]].
+- 🟢 **Run `perf stat` on something you wrote** — look at the IPC, then work out *why* it's that number. Twenty minutes, and it turns [[computer-architecture/13-performance|the whole performance note]] from reading into a method you've used.
+- 🟢 **Reproduce the sorted-array branch experiment** — the same loop over sorted vs shuffled data, several-fold difference, identical instruction count. **Seeing it yourself is different from reading it** → [[computer-architecture/07-pipelining|pipelining]].
+- 🟢 **Demonstrate false sharing** — two threads incrementing adjacent array elements, then padded to 64 bytes. **Watch a parallel program get faster by adding memory** → [[computer-architecture/10-caches-in-depth|caches]].
+- 🟡 ⭐ **Matrix multiply, three ways** — naive, loop-interchanged, blocked. Measure each. **A 10× spread from reordering identical arithmetic** is the single best demonstration of [[computer-architecture/09-the-memory-hierarchy|the memory hierarchy]].
 - 🟡 **Prove three things on paper** — $\{a^nb^n\}$ isn't regular, the halting problem is undecidable, one NP-completeness reduction. **Reading a proof and producing one are different skills** → [[mathematics/02-discrete-math/03-proof-techniques|proof techniques]].
 - 🟡 ⭐ **Build a regex engine** — Thompson's construction → subset construction → simulate the DFA. A few hundred lines, and it makes [[theory-of-computation/02-finite-automata|the regex/NFA/DFA equivalence]] concrete. **This is the missing ninth guide in [[build-your-own-shit/index|build-your-own-shit]].**
 - 🔴 **Write a SAT solver** — DPLL is short; adding clause learning makes it genuinely useful. The best way to understand why [[theory-of-computation/07-complexity-classes|NP-completeness]] is survivable in practice.
@@ -68,7 +68,7 @@ The deepest foundations reps are all written up as full guides in [[build-your-o
 | | Guide | Makes concrete |
 |---|---|---|
 | 🟠 | [[build-your-own-shit/07-your-own-shell\|Shell]] | [[os/index\|OS]] — `fork`/`exec`, fds, pipes |
-| 🟠 | [[build-your-own-shit/08-your-own-container\|Container]] | [[os/11-isolation-and-containers\|namespaces and cgroups]] |
+| 🟠 | [[build-your-own-shit/08-your-own-container\|Container]] | [[os/12-isolation-and-containers\|namespaces and cgroups]] |
 | 🟠 | [[build-your-own-shit/01-http-server\|HTTP server]] | [[networking/index\|networking]] |
 | 🔴 | [[build-your-own-shit/09-your-own-regex-engine\|Regex engine]] | [[theory-of-computation/index\|automata]] — **theory to code, one evening** |
 | 🔴 | [[build-your-own-shit/04-your-own-language\|Language]] | [[compilers/index\|compilers]] — the deepest single lesson |
@@ -77,7 +77,7 @@ The deepest foundations reps are all written up as full guides in [[build-your-o
 
 ## Practice exercises already written
 
-Several foundations courses ship exercises with solutions. **Do these before inventing your own:** [[mathematics/02-discrete-math/09-practice-exercises|discrete maths]] · [[theory-of-computation/09-practice-exercises|theory of computation]] · [[computer-architecture/13-practice-exercises|computer architecture]] · [[mathematics/07-applied-and-computational/01-numerical-methods/11-practice-exercises|numerical methods]] · [[information-theory/08-practice-exercises|information theory]] · [[gpu-and-parallel-computing/08-practice-exercises|GPU & parallel]] · [[computer-graphics/35-practice-exercises|graphics]] · [[programming-language-theory/08-practice-exercises|PL theory]] · [[programming-fundamentals/16-practice-exercises|programming fundamentals]]
+Several foundations courses ship exercises with solutions. **Do these before inventing your own:** [[mathematics/02-discrete-math/09-practice-exercises|discrete maths]] · [[theory-of-computation/09-practice-exercises|theory of computation]] · [[computer-architecture/14-practice-exercises|computer architecture]] · [[mathematics/07-applied-and-computational/01-numerical-methods/13-practice-exercises|numerical methods]] · [[information-theory/08-practice-exercises|information theory]] · [[gpu-and-parallel-computing/08-practice-exercises|GPU & parallel]] · [[computer-graphics/35-practice-exercises|graphics]] · [[programming-language-theory/08-practice-exercises|PL theory]] · [[programming-fundamentals/16-practice-exercises|programming fundamentals]]
 
 
 ## If you only do one

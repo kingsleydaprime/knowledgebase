@@ -52,7 +52,7 @@ $$\frac{V_C(s)}{V(s)} = \frac{1/(Cs)}{Ls + R + 1/(Cs)} = \frac{1}{LCs^2 + RCs + 
 
 That's the voltage divider rule, $V_{out}/V_{in} = Z_{out}/Z_{total}$, and it matches lesson 03's differential equation.
 
-With $L = 1$ H, $C = 0.25$ F and $R = 1$ Ω: $\dfrac{1}{0.25s^2 + 0.25s + 1} = \dfrac{4}{s^2 + s + 4}$. So $\omega_n = 2$ rad/s and $\zeta = 1/(2 \times 2) = 0.25$: a wobbly circuit, 44% overshoot (lesson 13).
+With $L = 1$ H, $C = 0.25$ F and $R = 1$ Ω: $\dfrac{1}{0.25s^2 + 0.25s + 1} = \dfrac{4}{s^2 + s + 4}$. So $\omega_n = 2$ rad/s and $\zeta = 1/(2 \times 2) = 0.25$: a wobbly circuit, 44% overshoot (lesson 14).
 
 ## Mesh analysis: two loops
 <!-- bite: c4620982-786a-433b-8287-ad4aaf6e13d1 -->
@@ -89,7 +89,7 @@ Op-amps are how analogue controllers are built. Put a resistor $R_2$ in series w
 
 $$\frac{V_o}{V_i} = -\frac{R_2 + 1/(Cs)}{R_1} = -\left(\frac{R_2}{R_1} + \frac{1}{R_1Cs}\right)$$
 
-A **PI controller** (lesson 20), with $K_p = R_2/R_1$ and $K_i = 1/(R_1C)$, and a sign flip a second inverter removes.
+A **PI controller** (lesson 21), with $K_p = R_2/R_1$ and $K_i = 1/(R_1C)$, and a sign flip a second inverter removes.
 
 ## Loading: why stages don't just multiply
 <!-- bite: 87395b41-25f8-41c1-a2f0-5ddd6800af85 -->

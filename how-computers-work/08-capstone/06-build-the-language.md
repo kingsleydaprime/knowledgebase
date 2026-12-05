@@ -159,7 +159,7 @@ The obvious translation of `while (cond) body` is:
 
 ### Output
 
-PRIME-1 has no I/O instruction. **`print` writes to memory address 31, and the emulator watches that address** — memory-mapped I/O, exactly as described in [[os/09-syscalls-interrupts-and-the-abi|os/syscalls and interrupts]], and how real hardware exposes peripherals.
+PRIME-1 has no I/O instruction. **`print` writes to memory address 31, and the emulator watches that address** — memory-mapped I/O, exactly as described in [[os/10-syscalls-interrupts-and-the-abi|os/syscalls and interrupts]], and how real hardware exposes peripherals.
 
 Address 31 is used because `ST` takes a 6-bit signed displacement, so 31 is the highest directly reachable slot. **The ISA's encoding budget decided where the output port lives.**
 

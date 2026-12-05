@@ -87,7 +87,7 @@ The intuition is wrong here, so it's worth stating the order:
 ## Measure before you optimise
 <!-- bite: 12c00dcc-8aa5-423d-96a7-9c73cf6be845 -->
 
-Same discipline as everywhere → [[computer-architecture/12-performance|performance method]]:
+Same discipline as everywhere → [[computer-architecture/13-performance|performance method]]:
 
 | | Tool |
 |---|---|
@@ -107,7 +107,7 @@ Same discipline as everywhere → [[computer-architecture/12-performance|perform
 - [[mobile/08-networking-on-mobile|networking]] — the radio tail
 - [[mobile/04-declarative-ui|declarative UI]] — recomposition cost
 - [[mobile/10-background-work-and-push|background work]] — why the OS restricts you
-- [[computer-architecture/12-performance|performance method]] — measure first
+- [[computer-architecture/13-performance|performance method]] — measure first
 
 ## About this lesson
 <!-- bite: 864bdb27-d238-44bb-b6c8-b45f0f50d7cc -->

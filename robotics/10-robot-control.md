@@ -31,7 +31,7 @@ Essentially every robot joint is driven by three nested loops:
          └──── encoder ─────────  MOTOR
 ```
 
-**Each loop is faster than the one outside it** — 5–10× is the standard guidance, and the reason is that the inner loop must settle before the outer loop notices it moved. → [[control-theory/20-pid-control-1|Cascade control]]
+**Each loop is faster than the one outside it** — 5–10× is the standard guidance, and the reason is that the inner loop must settle before the outer loop notices it moved. → [[control-theory/21-pid-control-1|Cascade control]]
 
 **Why this arrangement rather than one big loop:**
 
@@ -43,7 +43,7 @@ Essentially every robot joint is driven by three nested loops:
 
 **Tune inner-out, always.** Current loop first with the mechanics locked, then velocity, then position. **Tuning the position loop while the velocity loop is badly tuned is unproductive** — you're fighting a moving target, and the gains you find won't survive fixing the inner loop.
 
-**Typical structure:** the current loop is PI (no D — the signal is noisy and the plant is essentially first-order). The velocity loop is PI. The position loop is often **P only**, because the plant already contains an integrator (velocity integrates to position) so it's type 1 and has no steady-state error. Adding I to a position loop is a common mistake that mostly buys you windup. → [[control-theory/13-time-response-1|System type]]
+**Typical structure:** the current loop is PI (no D — the signal is noisy and the plant is essentially first-order). The velocity loop is PI. The position loop is often **P only**, because the plant already contains an integrator (velocity integrates to position) so it's type 1 and has no steady-state error. Adding I to a position loop is a common mistake that mostly buys you windup. → [[control-theory/14-time-response-1|System type]]
 
 ## Joint space vs Cartesian space
 <!-- bite: 20c2c435-c7fc-4002-b0e1-e8d432c682d5 -->
@@ -106,9 +106,9 @@ The problems you don't have with a single motor:
 
 **Coupling.** Accelerating joint 2 exerts torque on joints 1 and 3. Each joint's controller sees this as an unexplained disturbance, and it grows with speed.
 
-**Joint flexibility.** Harmonic drives, belts and long links are springy, so motor position ≠ joint position. **This creates a resonance that caps your achievable bandwidth**, and it's usually the real limit on how fast an arm can be tuned. Push the gains past it and the arm rings. → [[control-theory/25-frequency-response-1|Resonance]]
+**Joint flexibility.** Harmonic drives, belts and long links are springy, so motor position ≠ joint position. **This creates a resonance that caps your achievable bandwidth**, and it's usually the real limit on how fast an arm can be tuned. Push the gains past it and the arm rings. → [[control-theory/26-frequency-response-1|Resonance]]
 
-**Backlash.** Free play in the gearbox. A hard nonlinearity that no tuning removes, and it causes limit cycling around a setpoint. → [[control-theory/47-nonlinear-systems|Nonlinear Control]]
+**Backlash.** Free play in the gearbox. A hard nonlinearity that no tuning removes, and it causes limit cycling around a setpoint. → [[control-theory/50-nonlinear-systems|Nonlinear Control]]
 
 ## Compliance and interaction
 <!-- bite: 895a394c-9209-4e4b-b176-3114b78c687d -->
@@ -143,7 +143,7 @@ $$v = \frac{r(\omega_R + \omega_L)}{2}, \qquad \omega = \frac{r(\omega_R - \omeg
 
 **Stanley controller** — used on the DARPA Grand Challenge winner. Combines cross-track error and heading error, measured at the front axle. Better tracking than pure pursuit, more sensitive to noise.
 
-**MPC** — predicts ahead and respects constraints. Increasingly standard in autonomous driving, and the right answer when you have limits that bind. → [[control-theory/43-lqr|MPC]]
+**MPC** — predicts ahead and respects constraints. Increasingly standard in autonomous driving, and the right answer when you have limits that bind. → [[control-theory/46-lqr|MPC]]
 
 **Balancing robots** (Segway, two-wheeled) are **unstable open loop** and need fast attitude feedback just to stay upright — the classic inverted pendulum. → [[control-theory/01-what-control-theory-is-1|Stabilising unstable plants]]
 
@@ -158,20 +158,20 @@ Closing the loop on camera images directly.
 
 **Image-based (IBVS)** — define the error in *image* coordinates (pixels) and control directly on it, using an image Jacobian. **Robust to calibration error** — you're driving a pixel error to zero, and being slightly wrong about the camera model just changes the path, not the destination. The 3D trajectory can be strange, and it can fail if features leave the frame.
 
-**The practical difficulty is latency.** 50–100 ms from photon to control action is normal, and that phase lag limits your gain hard. Predict forward, or run a fast inner loop with slow visual correction — the same structure as everything else in this note. → [[control-theory/13-time-response-1|Time delay]]
+**The practical difficulty is latency.** 50–100 ms from photon to control action is normal, and that phase lag limits your gain hard. Predict forward, or run a fast inner loop with slow visual correction — the same structure as everything else in this note. → [[control-theory/14-time-response-1|Time delay]]
 
 ## What actually goes wrong
 <!-- bite: 72e51a2b-4b00-4475-aba8-fd118fdf9043 -->
 
 Roughly in the order you'll meet it:
 
-**Sample rate too low.** Simulates beautifully, oscillates on hardware. The zero-order hold costs $T/2$ of delay. → [[control-theory/45-digital-control-1|Digital Control]]
+**Sample rate too low.** Simulates beautifully, oscillates on hardware. The zero-order hold costs $T/2$ of delay. → [[control-theory/48-digital-control-1|Digital Control]]
 
 **Timing jitter.** A control loop in a `while` loop with a `sleep` has varying $dt$, and therefore varying effective gains. **Use a timer interrupt or a real-time thread.**
 
-**Derivative on a quantised encoder.** Differencing a staircase gives spikes. Filter it, or estimate velocity with an observer. → [[control-theory/37-observers|Observers]]
+**Derivative on a quantised encoder.** Differencing a staircase gives spikes. Filter it, or estimate velocity with an observer. → [[control-theory/40-observers|Observers]]
 
-**Integral windup** on a saturated joint — and joints saturate constantly, whenever they hit something or lift a heavy payload. → [[control-theory/20-pid-control-1|Anti-windup]]
+**Integral windup** on a saturated joint — and joints saturate constantly, whenever they hit something or lift a heavy payload. → [[control-theory/21-pid-control-1|Anti-windup]]
 
 **Angle wrapping.** Error between 179° and −179° is 2°, not 358°. Without wrapping, the joint takes the long way round at full speed. **This one is dramatic when it happens.** → [[robotics/04-rigid-body-transforms|Transforms]]
 

@@ -46,7 +46,7 @@ Embedded is software running on hardware that isn't a general-purpose computer: 
 
 **The feedback loop is slow.** Compile, flash, test on hardware. Seconds to minutes, not milliseconds — and that changes how you work: you think more before running, because running is expensive → [[programming-fundamentals/11-planning-before-you-type|planning]].
 
-**Concurrency is interrupts, not threads.** An interrupt can fire between any two instructions. Shared state between an ISR and main code needs `volatile`, atomics, or disabled interrupts — and getting it wrong produces bugs that appear once a week → [[os/10-signals-and-ipc|signals]].
+**Concurrency is interrupts, not threads.** An interrupt can fire between any two instructions. Shared state between an ISR and main code needs `volatile`, atomics, or disabled interrupts — and getting it wrong produces bugs that appear once a week → [[os/11-signals-and-ipc|signals]].
 
 **What you need:** C, properly — pointers, memory layout, undefined behaviour → [[languages/04-c/index|C]]. Then datasheets, the common protocols (I2C, SPI, UART, CAN) → [[hardware/05-communication-protocols|communication protocols]], interrupts and timers, and enough electronics to read a schematic and not damage the board → [[hardware/01-electricity|electricity]].
 

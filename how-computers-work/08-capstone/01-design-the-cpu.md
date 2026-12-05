@@ -10,7 +10,7 @@ A CPU is the part of a computer that reads instructions and carries them out, on
 <!-- bite: 7e61b5a3-f948-46b2-a487-3a14c2b758c5 -->
 
 - You have completed modules 1–26 and can build every component of a CPU.
-- You have read [[how-computers-work/07-the-bridge|module 27]] and at minimum [[computer-architecture/05-the-datapath|computer-architecture/the datapath]].
+- You have read [[how-computers-work/07-the-bridge|module 27]] and at minimum [[computer-architecture/06-the-datapath|computer-architecture/the datapath]].
 
 **After this lesson you will be able to:**
 

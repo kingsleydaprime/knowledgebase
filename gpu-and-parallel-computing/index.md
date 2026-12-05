@@ -21,7 +21,7 @@ By the end you will be able to:
 
 ## Where to start
 
-**Before you start:** solid programming, and [[computer-architecture/index|Computer Architecture]], especially [[computer-architecture/08-the-memory-hierarchy|the memory hierarchy]]. **No GPU?** Google Colab and Kaggle give free ones, and most of the exercises run fine on them.
+**Before you start:** solid programming, and [[computer-architecture/index|Computer Architecture]], especially [[computer-architecture/09-the-memory-hierarchy|the memory hierarchy]]. **No GPU?** Google Colab and Kaggle give free ones, and most of the exercises run fine on them.
 
 Read in order. Notes 01–02 are the ideas; 03–05 are writing and tuning code; 06 is how to diagnose speed; 07 is using many GPUs.
 

@@ -14,7 +14,7 @@ kind: guide
 ## Topics
 
 1. [[robotics/03-actuators-and-motion|Robot actuation]]
-2. [[mechatronics/17-serial-and-parallel-manipulators|Robot arm design]]
+2. [[mechatronics/29-serial-and-parallel-manipulators|Robot arm design]]
 3. [[robotics/08-dynamics|Identifying actuator dynamics]]
 4. [[robotics/08-dynamics|Identifying joint dynamics]]
 5. [[robotics/09-kinematic-calibration|Kinematic calibration]]

@@ -507,7 +507,7 @@ For each layer, answer three questions — the ones [[how-computers-work/index|t
 
 | Direction | Where |
 | :--- | :--- |
-| Make the CPU fast | [[computer-architecture/06-pipelining\|pipelining]], [[computer-architecture/09-caches-in-depth\|caches]], [[computer-architecture/10-out-of-order-and-superscalar\|out-of-order]] |
+| Make the CPU fast | [[computer-architecture/07-pipelining\|pipelining]], [[computer-architecture/10-caches-in-depth\|caches]], [[computer-architecture/11-out-of-order-and-superscalar\|out-of-order]] |
 | Run programs on it | [[build-your-own-shit/05-your-own-os\|Your Own OS]] |
 | Make the language real | [[build-your-own-shit/04-your-own-language\|Your Own Language]] — bytecode VM, closures, GC |
 | Optimise the compiler | [[compilers/07-optimisation\|compilers/optimisation]] — register allocation is the big win |

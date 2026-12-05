@@ -170,11 +170,11 @@ struct Good { int b; char a; char c; };  // 8 bytes
 //            bbbb  a  c  pad2
 ```
 
-> **Order fields largest-to-smallest and you get the packing for free.** On a struct allocated millions of times this is a real memory saving — and a real *cache* saving, which usually matters more. → [[computer-architecture/08-the-memory-hierarchy|Memory Hierarchy]]
+> **Order fields largest-to-smallest and you get the packing for free.** On a struct allocated millions of times this is a real memory saving — and a real *cache* saving, which usually matters more. → [[computer-architecture/09-the-memory-hierarchy|Memory Hierarchy]]
 
 **`#pragma pack(1)`** removes padding for wire formats — at the cost of unaligned access. **Use it for serialisation, not for hot data.**
 
-**Cache line alignment** is the other side: two variables written by different cores should be on **different** 64-byte lines, or you get false sharing. → [[computer-architecture/11-multicore-and-memory-models|False Sharing]]
+**Cache line alignment** is the other side: two variables written by different cores should be on **different** 64-byte lines, or you get false sharing. → [[computer-architecture/12-multicore-and-memory-models|False Sharing]]
 
 ## Practical notes
 <!-- bite: 18dea07f-d2b2-47a2-9bab-5e08f8361af9 -->
@@ -198,7 +198,7 @@ struct Good { int b; char a; char c; };  // 8 bytes
 ## Related
 <!-- bite: fbb97785-f6f2-4946-a13b-ecbe39d69d88 -->
 - [[languages/04-c/04-types-and-integers|C: Types and Integers]] — the language-level view
-- [[computer-architecture/08-the-memory-hierarchy|The Memory Hierarchy]] — why layout matters so much
+- [[computer-architecture/09-the-memory-hierarchy|The Memory Hierarchy]] — why layout matters so much
 - [[computer-architecture/03-instruction-sets|Instruction Sets]] — what operates on this data
 - [[computer-architecture/index|Architecture map]]
 

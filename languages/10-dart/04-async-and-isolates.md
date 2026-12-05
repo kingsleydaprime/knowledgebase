@@ -145,7 +145,7 @@ await Isolate.run(() => heavyLoop());
 - [[languages/10-dart/03-classes-and-collections|collections]] — `Iterable` laziness is a related idea
 - [[mobile/frameworks/flutter/index|Flutter]] — where blocking the loop is visible
 - [[languages/09-kotlin/05-coroutines-and-flow|Kotlin coroutines]] — the comparison
-- [[os/08-io-models|I/O models]] — event loops generally
+- [[os/09-io-models|I/O models]] — event loops generally
 
 ## About this lesson
 <!-- bite: 53235206-1f49-459e-b45c-b0619b229f7d -->

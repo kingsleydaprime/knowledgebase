@@ -70,7 +70,7 @@ so a 100-million-row index needs **four levels**, and a million-row index **thre
 
 > **Four page reads instead of twenty-seven.** And the top two levels are almost always in memory, **so a lookup in a 100-million-row table is typically one or two physical reads.**
 >
-> **This is the same argument as [[computer-architecture/08-the-memory-hierarchy|cache lines]]:** you pay per *block fetched*, not per comparison, so make each block do as much work as possible. **A binary tree does one comparison per fetch; a B+ tree does hundreds.**
+> **This is the same argument as [[computer-architecture/09-the-memory-hierarchy|cache lines]]:** you pay per *block fetched*, not per comparison, so make each block do as much work as possible. **A binary tree does one comparison per fetch; a B+ tree does hundreds.**
 
 ## 3. The structure, and how it grows
 <!-- bite: 5a73fb28-3258-47f7-9e46-4ecdf76e7f97 -->

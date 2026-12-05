@@ -71,7 +71,7 @@ Span<int> nums = stackalloc int[64];        // on the STACK, no heap at all
 - A `List<Vector3>` of structs is **one contiguous block** — cache-friendly, no per-element allocation
 - A `List<Vector3>` of classes is a pointer array plus N scattered heap objects — a cache miss per element
 
-**On modern hardware that difference is often 10× or more**, because a cache miss costs hundreds of cycles → [[computer-architecture/09-caches-in-depth|caches]]. **This is why game engines use structs for maths types**, and it's the same data-oriented argument as [[game-development/02-engines-and-the-game-loop|ECS]].
+**On modern hardware that difference is often 10× or more**, because a cache miss costs hundreds of cycles → [[computer-architecture/10-caches-in-depth|caches]]. **This is why game engines use structs for maths types**, and it's the same data-oriented argument as [[game-development/02-engines-and-the-game-loop|ECS]].
 
 ## `IDisposable` — deterministic cleanup
 <!-- bite: a63fd853-390f-45c6-83d5-c34ebf87c4cb -->
@@ -98,7 +98,7 @@ dotnet-trace collect --process-id <pid>        # traces for analysis
 
 **BenchmarkDotNet** is the standard for microbenchmarks and reports **allocations per operation** alongside time — which is exactly the number you're optimising here.
 
-**Measure before optimising.** Allocation-free C# is meaningfully harder to read, and most code has no reason to be → [[computer-architecture/12-performance|performance method]].
+**Measure before optimising.** Allocation-free C# is meaningfully harder to read, and most code has no reason to be → [[computer-architecture/13-performance|performance method]].
 
 ## Related
 <!-- bite: 8be581ad-79c2-4d2a-8058-c27cf291615a -->

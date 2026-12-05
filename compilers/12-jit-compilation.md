@@ -173,7 +173,7 @@ The interpreter/JIT/AOT distinction is blurring:
 - **CPython 3.13** added a copy-and-patch JIT — a lightweight technique that stencils precompiled machine-code templates together, far simpler than a traditional JIT
 - **GraalVM** AOT-compiles Java *and* provides Truffle, a framework for building self-optimising interpreters that become JITs almost for free
 - **WebAssembly** is a compilation target that browsers JIT, and `wasmtime` AOT-compiles
-- **eBPF** JITs verified bytecode inside the kernel → [[os/09-syscalls-interrupts-and-the-abi|eBPF]]
+- **eBPF** JITs verified bytecode inside the kernel → [[os/10-syscalls-interrupts-and-the-abi|eBPF]]
 
 **Copy-and-patch is worth knowing about** if you want JIT-like speed without writing a compiler: you precompile small machine-code templates for each bytecode operation at build time, then at runtime concatenate and patch them. It's ~2× faster than an interpreter for a small fraction of a real JIT's complexity, and it's a genuinely practical option for a hobby language.
 

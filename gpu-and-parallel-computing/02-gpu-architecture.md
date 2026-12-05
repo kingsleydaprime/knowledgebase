@@ -24,7 +24,7 @@ GPU architecture is how a graphics card's chip is built on the inside. A CPU has
  └──────────────────────┘          └──────────────────────┘
 ```
 
-**A CPU spends most of its transistors on making *one* instruction stream fast** — branch prediction, out-of-order execution, speculation, deep caches. → [[computer-architecture/10-out-of-order-and-superscalar|Out-of-Order Execution]]
+**A CPU spends most of its transistors on making *one* instruction stream fast** — branch prediction, out-of-order execution, speculation, deep caches. → [[computer-architecture/11-out-of-order-and-superscalar|Out-of-Order Execution]]
 
 **A GPU spends them on arithmetic units** and hides latency a completely different way.
 

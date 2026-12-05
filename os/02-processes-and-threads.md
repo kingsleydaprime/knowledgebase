@@ -157,7 +157,7 @@ signal(SIGCHLD, SIG_IGN);        // or: tell the kernel you don't care
 
 Zombies accumulate if a parent spawns children and never waits. They're harmless individually and eventually exhaust the PID table.
 
-**An orphan is the opposite** — the parent died first. Orphans are re-parented to PID 1, which reaps them automatically. That's why `init`/`systemd` matters, and why **PID 1 in a container must reap children** — a container whose PID 1 is your application, and which spawns subprocesses, accumulates zombies unless you handle `SIGCHLD` or use `--init`. → [[os/11-isolation-and-containers|Isolation and Containers]]
+**An orphan is the opposite** — the parent died first. Orphans are re-parented to PID 1, which reaps them automatically. That's why `init`/`systemd` matters, and why **PID 1 in a container must reap children** — a container whose PID 1 is your application, and which spawns subprocesses, accumulates zombies unless you handle `SIGCHLD` or use `--init`. → [[os/12-isolation-and-containers|Isolation and Containers]]
 
 ```bash
 ps aux | awk '$8 ~ /^Z/'     # find zombies (state Z, "defunct")
@@ -199,7 +199,7 @@ That's why Linux threads are relatively cheap compared to systems where processe
 | Context switch, same process | ~1–2µs |
 | Context switch, different process | more — the TLB and cache suffer |
 
-The 8MB is virtual reservation, not RAM — a thousand threads reserve 8GB of address space and use far less physically. But **thousands of threads is still the wrong design**: the scheduler overhead and cache pressure dominate. That's the C10K problem, and the reason for [[os/08-io-models|event loops]], goroutines, and virtual threads.
+The 8MB is virtual reservation, not RAM — a thousand threads reserve 8GB of address space and use far less physically. But **thousands of threads is still the wrong design**: the scheduler overhead and cache pressure dominate. That's the C10K problem, and the reason for [[os/09-io-models|event loops]], goroutines, and virtual threads.
 
 ```c
 pthread_attr_setstacksize(&attr, 512 * 1024);    // if you really need many threads
@@ -307,7 +307,7 @@ Try each one before you open the answer.
 <!-- bite: ac2878f4-1b9c-4634-b26d-307349ed8618 -->
 - [[os/03-scheduling|Scheduling]] — how the kernel picks what runs
 - [[os/04-virtual-memory|Virtual Memory]] — copy-on-write, in full
-- [[os/10-signals-and-ipc|Signals and IPC]] — how processes talk
+- [[os/11-signals-and-ipc|Signals and IPC]] — how processes talk
 - [[devops/01-linux/06-process-management|Linux: Process Management]] — the same thing from the shell
 - [[os/index|OS course map]]
 

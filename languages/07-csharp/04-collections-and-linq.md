@@ -92,7 +92,7 @@ db.Orders.ToList().Where(o => o.Total > 100);        // ✗ loads EVERY order, f
 
 **Unity code frequently bans LINQ in `Update`** for exactly this reason, and that's a legitimate rule — not a general indictment.
 
-**The judgement:** write LINQ by default because it's clearer; replace it with a loop where a profiler says it matters. **Not before** → [[computer-architecture/12-performance|performance method]].
+**The judgement:** write LINQ by default because it's clearer; replace it with a loop where a profiler says it matters. **Not before** → [[computer-architecture/13-performance|performance method]].
 
 ## Related
 <!-- bite: 7c8d224a-7735-46ce-a55d-5c3cef81925b -->

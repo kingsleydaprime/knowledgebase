@@ -19,8 +19,8 @@ id: 1df22c92-35d9-4f43-a391-5b8a9386f024
 <!-- bite: 0f5c8aee-01c9-4143-8b84-8e1fc48c2e79 -->
 
 - **Processes, `fork` and `exec`** → [[os/02-processes-and-threads|processes and threads]]
-- **Signals**, because the entire mechanism is a `SIGTRAP` conversation → [[os/10-signals-and-ipc|signals and IPC]]
-- **System calls and the ABI** → [[os/09-syscalls-interrupts-and-the-abi|syscalls and the ABI]]
+- **Signals**, because the entire mechanism is a `SIGTRAP` conversation → [[os/11-signals-and-ipc|signals and IPC]]
+- **System calls and the ABI** → [[os/10-syscalls-interrupts-and-the-abi|syscalls and the ABI]]
 - **The ELF format and how a binary is laid out** → [[compilers/09-linking-and-loading|linking and loading]]
 - **x86-64 assembly**, enough to read a disassembly and know what `RIP` and `RSP` do → [[computer-architecture/04-assembly|assembly]]
 - **Process memory layout** — the stack, the heap, and where a frame lives → [[cybersecurity/11-binary-exploitation/01-process-memory-and-why-it-breaks|process memory]]
@@ -123,7 +123,7 @@ x86 has four hardware debug registers, `DR0`–`DR3`, that trap on *access* to a
 <!-- bite: 9c220eb6-a0ff-43df-b834-7c834c12b4c5 -->
 
 - [[compilers/09-linking-and-loading|Linking and loading]] — the ELF reference for this guide
-- [[os/10-signals-and-ipc|Signals and IPC]] — the mechanism the whole thing rides on
+- [[os/11-signals-and-ipc|Signals and IPC]] — the mechanism the whole thing rides on
 - [[cybersecurity/11-binary-exploitation/01-process-memory-and-why-it-breaks|Process memory]] — the layout you will be reading
 - [[build-your-own-shit/18-your-own-compiler|Your Own Compiler]] — the other end: emit the DWARF this consumes
 - [[build-your-own-shit/index|Build Your Own Shit index]]

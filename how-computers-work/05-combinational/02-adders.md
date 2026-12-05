@@ -231,7 +231,7 @@ $$C_3 = G_2 + P_2 G_1 + P_2 P_1 G_0 + P_2 P_1 P_0 C_0$$
 >
 > Real adders therefore use **hierarchical lookahead**: 4-bit lookahead blocks, themselves combined by a second level of lookahead. Modern designs use refinements like Kogge–Stone and Brent–Kung, which are different points on the same area-versus-depth tradeoff.
 >
-> **This is the recurring shape of digital design:** a sequential dependency is the enemy, and you pay area to convert it into a parallel tree. You will see exactly this pattern again in pipelining ([[computer-architecture/06-pipelining|computer-architecture/pipelining]]) and in parallel prefix algorithms.
+> **This is the recurring shape of digital design:** a sequential dependency is the enemy, and you pay area to convert it into a parallel tree. You will see exactly this pattern again in pipelining ([[computer-architecture/07-pipelining|computer-architecture/pipelining]]) and in parallel prefix algorithms.
 
 ---
 
@@ -537,7 +537,7 @@ Note `full_adder` calls `half_adder` twice — the hierarchy is real, not decora
 3. **A CPU has a 64-bit ripple-carry ALU on its critical path. Marketing wants 4 GHz. What must change?**
    <details><summary>Answer</summary>
    4 GHz means a 250 ps period. A 64-bit ripple-carry adder needs 2560 ps — <strong>ten times too slow</strong>. No amount of process improvement closes a 10× gap.<br>
-   The fix is architectural: replace ripple-carry with carry-lookahead (280 ps, from the table) or a parallel-prefix adder. Alternatively, <em>pipeline</em> the adder across several cycles — which raises throughput without reducing latency, and introduces the hazards handled in [[computer-architecture/06-pipelining|computer-architecture/pipelining]].<br>
+   The fix is architectural: replace ripple-carry with carry-lookahead (280 ps, from the table) or a parallel-prefix adder. Alternatively, <em>pipeline</em> the adder across several cycles — which raises throughput without reducing latency, and introduces the hazards handled in [[computer-architecture/07-pipelining|computer-architecture/pipelining]].<br>
    This is a concrete instance of module 4's lesson: clock speed is deduced from the critical path, so making a chip faster means finding and shortening that path.
    </details>
 
@@ -605,7 +605,7 @@ The two flags genuinely answer different questions, which is why hardware provid
 - [[how-computers-work/01-electricity/04-signals-and-time|Module 4]] — critical path and clock frequency
 - [[how-computers-work/05-combinational/01-multiplexers-and-decoders|Module 20]] — the MUX that selects the ALU's operation
 - [[computer-architecture/02-data-representation|computer-architecture/data representation]] — two's complement and real overflow bugs
-- [[computer-architecture/06-pipelining|computer-architecture/pipelining]] — the other answer to a long critical path
+- [[computer-architecture/07-pipelining|computer-architecture/pipelining]] — the other answer to a long critical path
 
 ## About this lesson
 <!-- bite: e7acc2fe-2163-4b87-852c-d623216b8048 -->

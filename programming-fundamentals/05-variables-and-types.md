@@ -62,7 +62,7 @@ const TAX = 0.075;      // JavaScript: cannot be reassigned
 
 `const`/`final`/`val` says **this must not be reassigned**. Use it by default and reach for a mutable variable when you need one — a value that can't change is one fewer thing to track when you're reading code later.
 
-Underneath, the variable is a **name bound to a location in memory**. The name is for you; the machine works in addresses. That's the whole of the model you need for now — [[os/04-virtual-memory|virtual memory]] and [[computer-architecture/08-the-memory-hierarchy|the memory hierarchy]] are there when you want the real thing.
+Underneath, the variable is a **name bound to a location in memory**. The name is for you; the machine works in addresses. That's the whole of the model you need for now — [[os/04-virtual-memory|virtual memory]] and [[computer-architecture/09-the-memory-hierarchy|the memory hierarchy]] are there when you want the real thing.
 
 ## Where the box metaphor breaks
 <!-- bite: f2222cd3-5eb8-4d71-82f5-ebc0d2fd4424 -->

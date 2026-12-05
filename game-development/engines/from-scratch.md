@@ -32,7 +32,7 @@
 
 - **Where the frame budget actually goes**, because you wrote every part of it
 - **Why engines make the API choices they do** — most "weird" engine decisions turn out to be forced
-- **Data-oriented design as a felt constraint**, not a slogan → [[computer-architecture/09-caches-in-depth|caches]]
+- **Data-oriented design as a felt constraint**, not a slogan → [[computer-architecture/10-caches-in-depth|caches]]
 - **The whole [[computer-graphics/index|graphics course]] becomes concrete**
 - **Memory management under a hard deadline** — why per-frame allocation is a bug → [[languages/04-c/index|C]] · [[languages/03-rust/index|Rust]]
 

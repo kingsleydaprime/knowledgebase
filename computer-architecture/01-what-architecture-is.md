@@ -53,9 +53,9 @@ id: 6ad52a71-8d08-4ca7-b7bb-ff4994a01b69
 
 **Performance is not in the contract.** Same instructions, wildly different speed. **This is the leak you'll actually hit**, and most of this track is about it.
 
-**Timing side channels.** Spectre and Meltdown exploited *microarchitectural* state (caches, speculation) to leak data the *architectural* contract said was inaccessible. **The abstraction was violated by the implementation**, and it took a decade to notice. → [[computer-architecture/07-branch-prediction-and-speculation|Speculation]]
+**Timing side channels.** Spectre and Meltdown exploited *microarchitectural* state (caches, speculation) to leak data the *architectural* contract said was inaccessible. **The abstraction was violated by the implementation**, and it took a decade to notice. → [[computer-architecture/08-branch-prediction-and-speculation|Speculation]]
 
-**Memory ordering.** What other cores observe depends on the model, and it differs sharply between x86 and ARM. **This is a real portability trap.** → [[computer-architecture/11-multicore-and-memory-models|Memory Models]]
+**Memory ordering.** What other cores observe depends on the model, and it differs sharply between x86 and ARM. **This is a real portability trap.** → [[computer-architecture/12-multicore-and-memory-models|Memory Models]]
 
 ## The major ISAs
 <!-- bite: 427302e2-d75a-4718-872b-210ace55bd05 -->
@@ -102,7 +102,7 @@ id: 6ad52a71-8d08-4ca7-b7bb-ff4994a01b69
 **The consequences you live with:**
 
 - **Free lunch over.** Single-threaded performance improves slowly now. **To go faster, go parallel** → [[os/02-processes-and-threads|Threads]]
-- **Memory is the bottleneck**, not compute. CPUs got much faster than DRAM, so most programs wait on memory → [[computer-architecture/08-the-memory-hierarchy|Memory Hierarchy]]
+- **Memory is the bottleneck**, not compute. CPUs got much faster than DRAM, so most programs wait on memory → [[computer-architecture/09-the-memory-hierarchy|Memory Hierarchy]]
 - **Dark silicon** — you can't power all the transistors at once, so chips include specialised units used intermittently
 - **Specialisation** — GPUs, TPUs, video encoders, crypto units. **When general-purpose scaling stops, build specific hardware**
 
@@ -123,7 +123,7 @@ id: 6ad52a71-8d08-4ca7-b7bb-ff4994a01b69
 
 > **Memory is 50× slower than L1.** That single ratio explains cache-friendly data structures, why an array of structs beats a struct of pointers, why linked lists underperform their Big-O, and why "just add an index" sometimes makes a database slower.
 
-**Throughput vs latency** is the other distinction. A modern core issues 4–6 instructions per cycle **if they're independent.** A dependency chain runs at the latency of each step. **Same instruction count, several times the runtime** — which is why loop unrolling and instruction-level parallelism matter. → [[computer-architecture/10-out-of-order-and-superscalar|Out-of-Order Execution]]
+**Throughput vs latency** is the other distinction. A modern core issues 4–6 instructions per cycle **if they're independent.** A dependency chain runs at the latency of each step. **Same instruction count, several times the runtime** — which is why loop unrolling and instruction-level parallelism matter. → [[computer-architecture/11-out-of-order-and-superscalar|Out-of-Order Execution]]
 
 ## The abstractions that leak
 <!-- bite: bd2d9168-807d-4569-ae48-ffa52634fbf3 -->
@@ -160,7 +160,7 @@ id: 6ad52a71-8d08-4ca7-b7bb-ff4994a01b69
 ## Related
 <!-- bite: 9f11aa8d-bb57-4350-902d-e699defcea83 -->
 - [[computer-architecture/02-data-representation|Data Representation]] — how numbers are actually stored
-- [[computer-architecture/08-the-memory-hierarchy|The Memory Hierarchy]] — the most practically important part
+- [[computer-architecture/09-the-memory-hierarchy|The Memory Hierarchy]] — the most practically important part
 - [[hardware/index|Hardware & Embedded]] — the layer below
 - [[computer-architecture/index|Architecture map]]
 

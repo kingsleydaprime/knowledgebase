@@ -104,8 +104,8 @@ No new patterns. **Every week: five problems drawn at random from NeetCode 150 p
 
 Not a course yet. When the series is done, or once employed, this becomes its own course through the usual [[learning/03-the-course-system|make-a-course]] step:
 
-- **How a program runs:** [[compilers/01-what-a-compiler-is|compilers]] · [[os/05-memory-allocation|memory allocation]] · [[os/04-virtual-memory|virtual memory]] · [[os/09-syscalls-interrupts-and-the-abi|syscalls]]
-- **Hardware and performance:** [[computer-architecture/08-the-memory-hierarchy|the memory hierarchy]] · [[computer-architecture/09-caches-in-depth|caches]] · [[computer-architecture/12-performance|performance]]
+- **How a program runs:** [[compilers/01-what-a-compiler-is|compilers]] · [[os/05-memory-allocation|memory allocation]] · [[os/04-virtual-memory|virtual memory]] · [[os/10-syscalls-interrupts-and-the-abi|syscalls]]
+- **Hardware and performance:** [[computer-architecture/09-the-memory-hierarchy|the memory hierarchy]] · [[computer-architecture/10-caches-in-depth|caches]] · [[computer-architecture/13-performance|performance]]
 - **Theory:** [[theory-of-computation/07-complexity-classes|complexity classes]] · [[theory-of-computation/02-finite-automata|automata]] · [[compilers/02-lexical-analysis|lexing]] · [[compilers/03-parsing|parsing]] · [[compilers/11-garbage-collection|garbage collection]]
 - **Moved here from the old scheme:** [[networking/02-the-link-layer|link layer]] · [[networking/03-ip-addressing-and-subnetting|subnetting]] · [[networking/04-routing|routing]] · [[networking/08-congestion-control|congestion control]] · [[networking/13-quic-and-modern-transport|QUIC]] · [[networking/14-nat-firewalls-and-middleboxes|NAT and firewalls]] · [[databases/03-storage-and-page-layout|page layout]] · [[databases/05-lsm-trees|LSM trees]] · [[databases/10-durability-and-recovery|durability]] · [[architecture/04-distributed-systems/07-consensus-and-paxos|consensus]] · [[architecture/04-distributed-systems/08-raft-in-depth|Raft]]
 

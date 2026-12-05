@@ -190,7 +190,7 @@ if not target.is_relative_to(base.resolve()):     # 3.9+
 - [[languages/06-python/11-the-standard-library|the standard library]] — `pathlib`, `json`, `csv` in context
 - [[languages/06-python/17-asyncio-in-depth|asyncio]] — why async file I/O barely exists
 - [[os/07-filesystems-and-storage|filesystems and storage]] — what `fsync` actually does
-- [[os/08-io-models|I/O models]] — blocking, non-blocking, io_uring
+- [[os/09-io-models|I/O models]] — blocking, non-blocking, io_uring
 
 ## About this lesson
 <!-- bite: 80fbdb3f-aff0-4416-9980-9ecb7a8fdd32 -->

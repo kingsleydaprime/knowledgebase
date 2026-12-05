@@ -55,7 +55,7 @@ The part computing uses most.
 
 ### 6. Probability and statistics
 
-- [[mathematics/05-probability-statistics/index|Probability and Statistics]]: 6 lessons, from averages and charts to probability, distributions, estimating from samples, and processes that change randomly over time.
+- [[mathematics/05-probability-statistics/index|Probability and Statistics]]: 6 lessons and 6 coming soon, from averages and charts to probability, distributions, estimating from samples, and processes that change randomly over time.
 
 ### 7. Calculus
 
@@ -86,7 +86,11 @@ Read in order; each lesson names what it needs.
 
 ### 8. Numerical methods
 
-- [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical Methods]]: 13 notes on getting answers with a computer when no exact formula exists: rounding errors, finding roots, solving systems, and approximating areas and change. Needs linear algebra and calculus.
+- [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical Methods]]: 13 notes and 2 coming soon on getting answers with a computer when no exact formula exists: rounding errors, finding roots, solving systems, and approximating areas and change. Needs linear algebra and calculus.
+
+### 9. Complex analysis and transforms
+
+- [[mathematics/07-applied-and-computational/03-complex-analysis-and-transforms/index|Complex Analysis and Transforms]]: 8 lessons, all coming soon: complex functions, Cauchy's theorem, series, residues, and inverse and multiple transforms. Needs calculus.
 
 ## Where this maths is used
 

@@ -22,7 +22,7 @@ An interactive shell: read a line, parse it, run the command, repeat. By the end
 |---|---|
 | **Processes** — `fork`, `exec`, `wait`, and zombies | [[os/02-processes-and-threads\|os/02]] — **the core prerequisite** |
 | **File descriptors** — what 0, 1, 2 are, and `dup2` | [[os/01-what-an-os-is\|os/01]] |
-| **Pipes and signals** | [[os/10-signals-and-ipc\|os/10]] |
+| **Pipes and signals** | [[os/11-signals-and-ipc\|os/10]] |
 | **Basic tokenising** | [[compilers/02-lexical-analysis\|compilers/02]] — light touch; the grammar is tiny |
 
 You **don't** need: parsing theory beyond splitting on whitespace, networking, or threads.
@@ -181,7 +181,7 @@ Background: don't `waitpid` immediately. Track the PID in a job table, and reap 
 
 - **Ctrl-C must kill the foreground job, not your shell.** The shell ignores `SIGINT`; the child gets the default handler restored after `fork`
 - **Process groups.** Each job gets its own group (`setpgid`), and the terminal's foreground group is set with `tcsetpgrp` — that's what makes Ctrl-C reach the right processes
-- **Reap in the handler carefully** — only async-signal-safe functions → [[os/10-signals-and-ipc|Signals]]
+- **Reap in the handler carefully** — only async-signal-safe functions → [[os/11-signals-and-ipc|Signals]]
 
 Job control is genuinely the hardest part of a shell and the least essential. **Background jobs are worth doing; full `fg`/`bg`/Ctrl-Z is optional.**
 
@@ -293,7 +293,7 @@ This pairs naturally with [[build-your-own-shit/01-http-server|the HTTP server]]
 ## Related
 <!-- bite: 0c3ebd99-4a5d-4d76-9446-cf35c96d9d15 -->
 - [[os/02-processes-and-threads|Processes and Threads]] — `fork`/`exec`, the core prerequisite
-- [[os/10-signals-and-ipc|Signals and IPC]] — pipes, `dup2`, signal handling
+- [[os/11-signals-and-ipc|Signals and IPC]] — pipes, `dup2`, signal handling
 - [[devops/01-linux/12-bash-scripting|Bash Scripting]] — the thing you're reimplementing
 - [[devops/01-linux/06-process-management|Linux: Process Management]] — jobs and signals from the user side
 - [[build-your-own-shit/index|build-your-own-shit]]

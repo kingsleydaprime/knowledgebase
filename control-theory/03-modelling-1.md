@@ -74,7 +74,7 @@ You'll use these few again and again, so this table is one to memorise:
 | $\sin\omega t$ | $\omega/(s^2+\omega^2)$ |
 | $f(t-T)$, a delay | $e^{-sT}F(s)$ |
 
-Look at the last row. A pure time delay becomes $e^{-sT}$, which is not a ratio of polynomials like everything else, and lesson 14 shows why that makes delay so dangerous.
+Look at the last row. A pure time delay becomes $e^{-sT}$, which is not a ratio of polynomials like everything else, and lesson 15 shows why that makes delay so dangerous.
 
 ## Terms used in transfer functions
 <!-- bite: 38e876a5-4cf9-4d51-af4d-e54c8e523c70 -->
@@ -127,9 +127,9 @@ From that list, one rule follows, and the whole field rests on it. A system is s
 
 $$\boxed{\text{Stable} \iff \text{every pole has a negative real part}}$$
 
-That is, every pole sits in the **left half** of the s-plane. → [[control-theory/15-stability-1|15 — Stability 1: What Stability Means and Routh–Hurwitz]]
+That is, every pole sits in the **left half** of the s-plane. → [[control-theory/16-stability-1|16 — Stability 1: What Stability Means and Routh–Hurwitz]]
 
-Distance from the imaginary axis sets the speed. A pole at $-10$ decays ten times faster than one at $-1$. Our car's pole at $-0.05$ is very close to the axis, which is why the car takes about 80 seconds to settle. The poles nearest the axis are the slowest, so they dominate the response, and lesson 14 uses that.
+Distance from the imaginary axis sets the speed. A pole at $-10$ decays ten times faster than one at $-1$. Our car's pole at $-0.05$ is very close to the axis, which is why the car takes about 80 seconds to settle. The poles nearest the axis are the slowest, so they dominate the response, and lesson 15 uses that.
 
 ## What zeros mean
 <!-- bite: 135ddc9d-0732-4db9-8953-54f4a1a83a52 -->
@@ -228,8 +228,8 @@ You can go from a physical balance to a transfer function, and read its poles an
 ## Related
 <!-- bite: 3b273321-c796-447e-b244-b1c9c9adc9ee -->
 
-- [[control-theory/13-time-response-1|13 — Time Response 1: First- and Second-Order Systems]]: what these poles produce over time.
-- [[control-theory/31-state-space-1|31 — State Space 1: States and the State Equation]]: the other way to write a model.
+- [[control-theory/14-time-response-1|14 — Time Response 1: First- and Second-Order Systems]]: what these poles produce over time.
+- [[control-theory/33-state-space-1|33 — State Space 1: States and the State Equation]]: the other way to write a model.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson

@@ -26,7 +26,7 @@ var x = new T();                               // works, given new()
 
 **Three practical consequences:**
 
-**`List<int>` stores unboxed ints** in a contiguous `int[]`. Java's `List<Integer>` stores boxed objects on the heap. **For numeric collections this is a large, real performance gap** → [[computer-architecture/09-caches-in-depth|caches]].
+**`List<int>` stores unboxed ints** in a contiguous `int[]`. Java's `List<Integer>` stores boxed objects on the heap. **For numeric collections this is a large, real performance gap** → [[computer-architecture/10-caches-in-depth|caches]].
 
 **No type tokens.** Java code is full of `Class<T> clazz` parameters passed purely to recover the erased type. C# doesn't need them.
 

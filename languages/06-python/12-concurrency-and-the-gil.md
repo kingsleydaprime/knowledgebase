@@ -113,7 +113,7 @@ The costs are real: arguments and results are **pickled** across the boundary (s
 
 The trade is honest: removing the GIL costs single-threaded performance (finer-grained locking isn't free) and requires C extensions to be updated for thread safety. The whole ecosystem has to move.
 
-**What it changes:** `threading` becomes genuinely parallel for CPU-bound Python, and the multiprocessing tax disappears for a large class of work. **What it doesn't:** every race condition threads have always had is still there, and now they actually happen. → [[os/06-concurrency-primitives|concurrency primitives]] and [[computer-architecture/11-multicore-and-memory-models|memory models]] stop being optional reading.
+**What it changes:** `threading` becomes genuinely parallel for CPU-bound Python, and the multiprocessing tax disappears for a large class of work. **What it doesn't:** every race condition threads have always had is still there, and now they actually happen. → [[os/06-concurrency-primitives|concurrency primitives]] and [[computer-architecture/12-multicore-and-memory-models|memory models]] stop being optional reading.
 
 For now: assume the GIL, treat free-threading as something to track rather than deploy.
 

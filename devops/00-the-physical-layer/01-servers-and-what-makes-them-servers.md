@@ -58,7 +58,7 @@ Terabytes are the easy number and rarely the interesting one. The interesting on
 
 That's a **five-orders-of-magnitude** spread on random access from the same shelf of hardware. A spinning disk has to physically move a head; an SSD does not. This is the entire reason [[databases/04-b-trees-and-indexes/index|B-trees]] are shaped the way they are — they were designed to minimise seeks on a device where a seek cost 10ms — and why [[databases/05-lsm-trees|LSM trees]] became attractive once sequential writes stopped being the only fast thing.
 
-**When someone says a database is "slow", ask what the storage is before you look at the query.** See [[computer-architecture/09-caches-in-depth|the memory hierarchy]] for the layers above this.
+**When someone says a database is "slow", ask what the storage is before you look at the query.** See [[computer-architecture/10-caches-in-depth|the memory hierarchy]] for the layers above this.
 
 ## Why one application per server was the norm — and the bill it created
 <!-- bite: 3c8e04ee-25c7-48d8-89ec-640482b2a61c -->

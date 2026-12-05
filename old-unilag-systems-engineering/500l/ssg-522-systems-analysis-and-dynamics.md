@@ -18,13 +18,13 @@ kind: guide
 3. [[information-theory/01-what-information-is|Information]]
 4. [[digital-signal-processing/01-signals-and-systems|Signals]]
 5. [[control-theory/01-what-control-theory-is-1|Feedback]]
-6. [[control-theory/08-block-diagrams-1|Representing a system model]]
-7. [[mechatronics/09-mechanical-system-elements|Relationships between a model's variables]]
-8. [[mechatronics/10-translational-systems|Writing the equations of a dynamic model network]]
-9. [[control-theory/13-time-response-1|Solving system equations analytically]]
-10. [[control-theory/13-time-response-1|Free response of linear systems]]
-11. [[control-theory/13-time-response-1|Forced response of linear systems]]
-12. [[control-theory/19-sensitivity-to-parameter-changes|Parameter variation and system changes]]
+6. [[control-theory/09-block-diagrams-1|Representing a system model]]
+7. [[mechatronics/13-mechanical-system-elements|Relationships between a model's variables]]
+8. [[mechatronics/14-translational-systems|Writing the equations of a dynamic model network]]
+9. [[control-theory/14-time-response-1|Solving system equations analytically]]
+10. [[control-theory/14-time-response-1|Free response of linear systems]]
+11. [[control-theory/14-time-response-1|Forced response of linear systems]]
+12. [[control-theory/20-sensitivity-to-parameter-changes|Parameter variation and system changes]]
 
 ## About this page
 

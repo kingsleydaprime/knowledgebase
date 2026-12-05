@@ -287,7 +287,7 @@ Try each one before you open the answer.
 - [[programming-fundamentals/08-functions|functions]] — packaging this up
 - [[programming-fundamentals/09-recursion-and-the-call-stack|recursion]] — the other way to repeat
 - [[dsa/index|DSA]] — when "how many times does this run?" starts to matter
-- [[computer-architecture/07-branch-prediction-and-speculation|branch prediction]] — what an `if` costs the hardware
+- [[computer-architecture/08-branch-prediction-and-speculation|branch prediction]] — what an `if` costs the hardware
 
 ## About this lesson
 <!-- bite: 47501b7b-c23c-4b2d-b26c-ead1f341521a -->

@@ -815,13 +815,13 @@ No deadline, no interviewer asking. **This is the unit that answers your actual 
 - **31.1** How a program runs — compile, link, load → [[compilers/01-what-a-compiler-is|compilers 01]]
 - **31.2** Memory: stack, heap, process layout → [[os/05-memory-allocation|allocation]]
 - **31.3** Virtual memory and the MMU → [[os/04-virtual-memory|virtual memory]]
-- **31.4** The memory hierarchy and caches → [[computer-architecture/08-the-memory-hierarchy|hierarchy]] · [[computer-architecture/09-caches-in-depth|caches]]
-- **31.5** Syscalls and the kernel boundary → [[os/09-syscalls-interrupts-and-the-abi|syscalls]]
+- **31.4** The memory hierarchy and caches → [[computer-architecture/09-the-memory-hierarchy|hierarchy]] · [[computer-architecture/10-caches-in-depth|caches]]
+- **31.5** Syscalls and the kernel boundary → [[os/10-syscalls-interrupts-and-the-abi|syscalls]]
 - **31.6** Complexity classes, P vs NP — **knowing when to stop looking** → [[theory-of-computation/07-complexity-classes|complexity]]
 - **31.7** Automata — why regexes and parsers look the way they do → [[theory-of-computation/02-finite-automata|automata]]
 - **31.8** Compilers: lexer → parser → IR → codegen → [[compilers/02-lexical-analysis|lexing]] · [[compilers/03-parsing|parsing]]
 - **31.9** Garbage collection → [[compilers/11-garbage-collection|GC]]
-- **31.10** Why one O(n) loop is 30× slower than another → [[computer-architecture/12-performance|performance]]
+- **31.10** Why one O(n) loop is 30× slower than another → [[computer-architecture/13-performance|performance]]
 
 **Exercise:** `perf stat` on your own code; explain the IPC.
 

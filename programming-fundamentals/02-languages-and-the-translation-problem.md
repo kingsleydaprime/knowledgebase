@@ -23,7 +23,7 @@ The trade is consistent, and it's not a quality ranking:
 | Ways to hurt yourself | Many, and quiet | Fewer, and loud |
 | Good for | Kernels, drivers, embedded, engines | Nearly everything else |
 
-**"Faster" needs qualifying.** C is faster at runtime. Python is faster to write, and often faster to *get a correct answer with*. Most software is limited by network calls, disk, and developer time — none of which a language change fixes. Optimising the language before you've measured is a classic misuse of effort. See [[computer-architecture/12-performance|performance]].
+**"Faster" needs qualifying.** C is faster at runtime. Python is faster to write, and often faster to *get a correct answer with*. Most software is limited by network calls, disk, and developer time — none of which a language change fixes. Optimising the language before you've measured is a classic misuse of effort. See [[computer-architecture/13-performance|performance]].
 
 ## Compiled, interpreted, and the middle
 <!-- bite: 073fee6e-03d6-4cbf-ae0e-79823cfc8b1e -->

@@ -13,15 +13,15 @@ kind: guide
 
 ## Topics
 
-1. [[control-theory/48-phase-plane-1|The phase plane portrait]]
-2. [[control-theory/50-phase-plane-3|Linearisation of non-linear second-order systems (Lyapunov's first method)]]
-3. [[control-theory/60-envelope-methods|Envelope methods]]
-4. [[control-theory/59-absolute-stability-2|The Popov criterion]]
-5. [[control-theory/58-absolute-stability-1|The circle criterion]]
-6. [[control-theory/51-limit-cycles-1|Limit cycles]]
-7. [[control-theory/53-lienards-equation-and-relaxation-oscillations|Relaxation oscillations]]
-8. [[control-theory/53-lienards-equation-and-relaxation-oscillations|Liénard's equation]]
-9. [[control-theory/57-lyapunov-stability-4|Gradient system decomposition]]
+1. [[control-theory/51-phase-plane-1|The phase plane portrait]]
+2. [[control-theory/53-phase-plane-3|Linearisation of non-linear second-order systems (Lyapunov's first method)]]
+3. [[control-theory/63-envelope-methods|Envelope methods]]
+4. [[control-theory/62-absolute-stability-2|The Popov criterion]]
+5. [[control-theory/61-absolute-stability-1|The circle criterion]]
+6. [[control-theory/54-limit-cycles-1|Limit cycles]]
+7. [[control-theory/56-lienards-equation-and-relaxation-oscillations|Relaxation oscillations]]
+8. [[control-theory/56-lienards-equation-and-relaxation-oscillations|Liénard's equation]]
+9. [[control-theory/60-lyapunov-stability-4|Gradient system decomposition]]
 
 ## About this page
 

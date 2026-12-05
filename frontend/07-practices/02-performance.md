@@ -27,7 +27,7 @@ Frontend performance is how fast a web page loads and how quickly it responds wh
 3. Fix one thing
 4. **Measure again**
 
-**Guessing is the expensive path** — the same method as [[computer-architecture/12-performance|performance method]] several layers down.
+**Guessing is the expensive path** — the same method as [[computer-architecture/13-performance|performance method]] several layers down.
 
 ## Network
 <!-- bite: 0382ed47-1088-40c5-b517-6449dc426236 -->
@@ -99,7 +99,7 @@ CLS ≤ 0.1
 - [[frontend/07-practices/01-frontend-best-practices|frontend best practices]]
 - [[frontend/01-foundations/02-the-browser-and-the-dom|the browser and the DOM]]
 - [[frontend/06-rendering/index|rendering]] — strategy affects LCP directly
-- [[computer-architecture/12-performance|performance method]]
+- [[computer-architecture/13-performance|performance method]]
 
 ## About this lesson
 <!-- bite: e6a5153f-6684-43a9-8cdb-f423b34b4bc3 -->

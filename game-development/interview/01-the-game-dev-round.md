@@ -75,7 +75,7 @@ render(accumulator / FIXED_DT)      // interpolate between the last two states
 - In C++ it's fragmentation and allocator cost, and the answer is usually an **arena or pool allocator** → [[os/05-memory-allocation|memory allocation]]
 - **Pooling has a cost:** objects must be reset properly on reuse, and stale state is a classic bug — a pooled enemy that remembers its old health
 
-**The senior point:** this is the same instinct as data-oriented design — **contiguous, reused memory beats scattered allocation**, and the reason is cache locality as much as GC → [[computer-architecture/09-caches-in-depth|caches]].
+**The senior point:** this is the same instinct as data-oriented design — **contiguous, reused memory beats scattered allocation**, and the reason is cache locality as much as GC → [[computer-architecture/10-caches-in-depth|caches]].
 
 ---
 
@@ -123,7 +123,7 @@ In an OO hierarchy, objects are scattered on the heap; iterating them chases poi
 
 **The secondary benefit — and the reason it was adopted before performance mattered:** composition over inheritance. A rock that should now take damage gets a `Health` component; no hierarchy changes → [[programming-fundamentals/13-objects-and-classes|note 13]].
 
-**The senior point:** ECS is not free — it's harder to debug, harder to reason about one entity, and overkill for a small game. **"We used plain GameObjects because we had 200 entities, not 200,000"** is a strong answer → [[computer-architecture/08-the-memory-hierarchy|memory hierarchy]].
+**The senior point:** ECS is not free — it's harder to debug, harder to reason about one entity, and overkill for a small game. **"We used plain GameObjects because we had 200 entities, not 200,000"** is a strong answer → [[computer-architecture/09-the-memory-hierarchy|memory hierarchy]].
 
 ---
 

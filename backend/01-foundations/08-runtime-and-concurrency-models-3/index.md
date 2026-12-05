@@ -251,7 +251,7 @@ We've now seen limits inside Node. But the limits that bite most often are outsi
 
 - [[backend/07-auth/01-authentication-1/index|Authentication 1]]: why password hashes must be slow, and what that costs a server.
 - [[backend/interview/02-node-runtime-and-api|Node runtime interview]]: the event loop's phases and microtasks.
-- [[os/08-io-models|I/O models]]: which kinds of I/O the operating system can do without a thread.
+- [[os/09-io-models|I/O models]]: which kinds of I/O the operating system can do without a thread.
 
 ## About this lesson
 <!-- bite: f43e8839-0591-419f-b20c-94314965aa82 -->

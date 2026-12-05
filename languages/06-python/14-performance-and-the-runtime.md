@@ -29,7 +29,7 @@ dis.dis(lambda x: x + 1)
 
 Four costs, and they're inherent to the design rather than fixable bugs:
 
-**Everything is a heap object.** A C `int` is 4 bytes in a register. A Python `int` is a heap-allocated object with a refcount, a type pointer and arbitrary precision — **28+ bytes**, reached through a pointer. A list of a million ints is a million objects and a million pointer dereferences, which destroys cache locality → [[computer-architecture/09-caches-in-depth|caches]].
+**Everything is a heap object.** A C `int` is 4 bytes in a register. A Python `int` is a heap-allocated object with a refcount, a type pointer and arbitrary precision — **28+ bytes**, reached through a pointer. A list of a million ints is a million objects and a million pointer dereferences, which destroys cache locality → [[computer-architecture/10-caches-in-depth|caches]].
 
 **Dynamic dispatch on every operation.** `a + b` must check both types at runtime and find the right `__add__`. The compiler cannot specialise it, because the types could be anything.
 
@@ -58,7 +58,7 @@ pip install memray && memray run script.py            # memory
 python -m timeit -s "setup" "statement"               # micro-benchmarks, done right
 ```
 
-**Profile before changing anything, and measure after.** "It should be faster" is a hypothesis → [[computer-architecture/12-performance|performance method]].
+**Profile before changing anything, and measure after.** "It should be faster" is a hypothesis → [[computer-architecture/13-performance|performance method]].
 
 ## The ordered list
 <!-- bite: 2c200429-2232-437b-bf81-4e271201f4ee -->
@@ -146,7 +146,7 @@ Then: **generators** instead of lists for large sequences → [[languages/06-pyt
 <!-- bite: ba65fb45-bc57-4c04-8a06-72b701a4831f -->
 
 - [[languages/06-python/12-concurrency-and-the-gil|concurrency and the GIL]] — the parallelism half
-- [[computer-architecture/12-performance|performance method]] — how to measure anything
+- [[computer-architecture/13-performance|performance method]] — how to measure anything
 - [[gpu-and-parallel-computing/index|GPU and parallel computing]] — where the numeric work actually goes
 - [[compilers/12-jit-compilation|JIT compilation]] — what PyPy and 3.13 are doing
 - [[machine-learning/02-python-and-data-tools/02-numpy-1/index|NumPy]] — vectorisation, hands-on

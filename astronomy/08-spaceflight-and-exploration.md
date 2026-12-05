@@ -91,7 +91,7 @@ $$\Delta v = v_e \ln\frac{m_0}{m_f}$$
 <!-- bite: 98e47271-f7b6-4f9d-9e15-b101ab1aff03 -->
 - [[systems-engineering/index|systems engineering]] — the discipline this field created
 - [[astronomy/05-planets-and-solar-systems|planets]] — the destinations
-- [[mathematics/07-applied-and-computational/01-numerical-methods/08-ordinary-differential-equations|ODEs]] — how trajectories are computed
+- [[mathematics/07-applied-and-computational/01-numerical-methods/10-ordinary-differential-equations|ODEs]] — how trajectories are computed
 - [[control-theory/index|control theory]] — guidance and attitude control
 
 ## About this lesson

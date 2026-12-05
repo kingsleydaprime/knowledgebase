@@ -52,7 +52,7 @@ A typical PostgreSQL build uses 8 KiB pages, InnoDB defaults to 16 KiB, and SQLi
 - A cache can reserve equal-sized frames for pages rather than allocate differently sized space for every row.
 - A page number identifies a location in a file; a slot identifies a record within that page.
 
-An SQL query asks for rows, but the storage machinery commonly fetches and caches the pages containing those rows. See [[computer-architecture/08-the-memory-hierarchy|the memory hierarchy]] for the same reasoning at the CPU-cache level.
+An SQL query asks for rows, but the storage machinery commonly fetches and caches the pages containing those rows. See [[computer-architecture/09-the-memory-hierarchy|the memory hierarchy]] for the same reasoning at the CPU-cache level.
 
 ## Inside a page
 <!-- bite: d9af8535-1a79-49a4-a3ad-a0077c79af3a -->
@@ -488,7 +488,7 @@ For a larger implementation, [[build-your-own-shit/06-your-own-database|build yo
 
 - [[databases/04-b-trees-and-indexes/index|B-Trees and Indexes]] — the structure built on these pages
 - [[databases/05-lsm-trees|LSM Trees]] — the write-optimised alternative
-- [[computer-architecture/08-the-memory-hierarchy|The Memory Hierarchy]] — the same argument, one level down
+- [[computer-architecture/09-the-memory-hierarchy|The Memory Hierarchy]] — the same argument, one level down
 - [[databases/index|Databases map]]
 
 ## Further reading

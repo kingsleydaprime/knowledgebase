@@ -90,7 +90,7 @@ MALLOC_ARENA_MAX=2 ./prog          # fewer glibc arenas
 LD_PRELOAD=/usr/lib/libjemalloc.so ./prog     # swap allocator without recompiling
 ```
 
-That `LD_PRELOAD` swap is worth knowing — it's a one-line experiment that sometimes cuts RSS substantially, and it works because `malloc` is a dynamically-linked symbol. → [[os/12-boot-and-init|dynamic linking]]
+That `LD_PRELOAD` swap is worth knowing — it's a one-line experiment that sometimes cuts RSS substantially, and it works because `malloc` is a dynamically-linked symbol. → [[os/13-boot-and-init|dynamic linking]]
 
 ## Which allocator
 <!-- bite: dcf8964d-e2d8-48ff-b67d-f22c96380a62 -->

@@ -14,18 +14,18 @@ kind: guide
 
 ## Topics
 
-1. [[mechatronics/19-numerical-inverse-kinematics|Numerical methods for inverse kinematics of manipulators]]
-2. [[mechatronics/20-redundancy-and-singularities|Handling redundancy]]
-3. [[mechatronics/20-redundancy-and-singularities|Handling singularities]]
-4. [[mechatronics/22-parallel-manipulators|Kinematics of parallel manipulators]]
-5. [[mechatronics/23-robot-dynamics|Dynamics of parallel manipulators]]
-6. [[mechatronics/21-manipulator-performance-evaluation|Manipulator performance evaluation]]
-7. [[mechatronics/21-manipulator-performance-evaluation|Manipulator optimisation]]
-8. [[mechatronics/24-multi-fingered-grasping|Multi-fingered hand grasping]]
-9. [[mechatronics/24-multi-fingered-grasping|Multi-fingered manipulation]]
-10. [[mechatronics/25-compliant-motion-and-obstacle-avoidance|Robot compliant motion]]
-11. [[mechatronics/25-compliant-motion-and-obstacle-avoidance|Robot constrained motion]]
-12. [[mechatronics/25-compliant-motion-and-obstacle-avoidance|Obstacle avoidance]]
+1. [[mechatronics/31-numerical-inverse-kinematics|Numerical methods for inverse kinematics of manipulators]]
+2. [[mechatronics/32-redundancy-and-singularities|Handling redundancy]]
+3. [[mechatronics/32-redundancy-and-singularities|Handling singularities]]
+4. [[mechatronics/34-parallel-manipulators|Kinematics of parallel manipulators]]
+5. [[mechatronics/35-robot-dynamics|Dynamics of parallel manipulators]]
+6. [[mechatronics/33-manipulator-performance-evaluation|Manipulator performance evaluation]]
+7. [[mechatronics/33-manipulator-performance-evaluation|Manipulator optimisation]]
+8. [[mechatronics/36-multi-fingered-grasping|Multi-fingered hand grasping]]
+9. [[mechatronics/36-multi-fingered-grasping|Multi-fingered manipulation]]
+10. [[mechatronics/37-compliant-motion-and-obstacle-avoidance|Robot compliant motion]]
+11. [[mechatronics/37-compliant-motion-and-obstacle-avoidance|Robot constrained motion]]
+12. [[mechatronics/37-compliant-motion-and-obstacle-avoidance|Obstacle avoidance]]
 
 ## About this page
 

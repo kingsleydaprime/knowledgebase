@@ -91,7 +91,7 @@ $$H = \log_2(\text{number of equally likely possibilities})$$
 
 **This makes "how bad is this leak" quantitative:**
 
-- **Timing** — a secret-dependent branch leaks; constant-time code targets zero capacity → [[computer-architecture/07-branch-prediction-and-speculation|Spectre]]
+- **Timing** — a secret-dependent branch leaks; constant-time code targets zero capacity → [[computer-architecture/08-branch-prediction-and-speculation|Spectre]]
 - **Compression + encryption** — CRIME and BREACH extract secrets by watching compressed length. **The leak is real bits, and you can count them** → [[information-theory/03-source-coding-and-compression|Compression]]
 - **Padding oracles** — one bit per query, and one bit per query is enough
 - **Differential privacy** bounds information leakage explicitly: the $\epsilon$ in $\epsilon$-DP is a bound on how much any individual's data can shift the output distribution

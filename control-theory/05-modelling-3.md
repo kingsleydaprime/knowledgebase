@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What this lesson covers
 <!-- bite: d6c5efcd-066b-44c9-95d1-7a7ceeb1399c -->
 
-Lesson 13 met the suspension as one mass on a spring and damper. Real machines have several masses joined by springs and dampers: a car body and its wheels, a train of carriages, a building's floors. This lesson gives the method that handles all of them: write Newton's law at every point that can move, transform, and solve, the same way mesh analysis handled loops.
+Lesson 14 met the suspension as one mass on a spring and damper. Real machines have several masses joined by springs and dampers: a car body and its wheels, a train of carriages, a building's floors. This lesson gives the method that handles all of them: write Newton's law at every point that can move, transform, and solve, the same way mesh analysis handled loops.
 
 ## Think of it like this
 <!-- bite: 13e06b46-2a2a-4fe4-9a0f-5d6d3baa749e -->
@@ -98,7 +98,7 @@ That's why the textbook can show (its example 13) a mechanical system and an ele
 ## From the equations to state space
 <!-- bite: a04ab873-ca42-4cca-8322-c4bbf799e24a -->
 
-The same node equations give a state-space model (lesson 31) with each mass's position and speed as states. The textbook's example 5 does this for two masses, with $x_2$ as the output, giving a 4-state model. That's the bridge from this lesson to the modern methods.
+The same node equations give a state-space model (lesson 33) with each mass's position and speed as states. The textbook's example 5 does this for two masses, with $x_2$ as the output, giving a 4-state model. That's the bridge from this lesson to the modern methods.
 
 ## Common pitfalls
 <!-- bite: 03e19614-1d8b-4e74-b1be-44bf7bc9e076 -->
@@ -176,7 +176,7 @@ You can model translational mechanical systems with any number of masses. **Next
 ## Related
 <!-- bite: be464b80-a61e-4ad4-8772-7231eceb5a29 -->
 
-- [[control-theory/31-state-space-1|31 — State Space 1: States and the State Equation]]: the same equations as states.
+- [[control-theory/33-state-space-1|33 — State Space 1: States and the State Equation]]: the same equations as states.
 - [[continuum-mechanics/index|Continuum Mechanics]]
 - [[control-theory/index|Control theory map]]
 

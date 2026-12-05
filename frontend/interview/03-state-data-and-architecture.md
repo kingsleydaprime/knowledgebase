@@ -110,7 +110,7 @@ From [[frontend/03-state-and-data/01-state-management|state management]], [[fron
 
 **The fixes worth naming:** code splitting per route, `next/image`-style responsive images with modern formats, preloading the LCP resource, deferring third-party scripts (**usually the biggest single win, and the least technical**), virtualising long lists, memoising genuinely expensive subtrees.
 
-**The senior point:** *"I'd profile before optimising"* is the answer, and the follow-up that scores is naming the **specific** tool and metric you'd look at first — the same method as [[computer-architecture/12-performance|performance method]] one layer down.
+**The senior point:** *"I'd profile before optimising"* is the answer, and the follow-up that scores is naming the **specific** tool and metric you'd look at first — the same method as [[computer-architecture/13-performance|performance method]] one layer down.
 
 ---
 

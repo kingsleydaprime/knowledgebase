@@ -93,6 +93,8 @@ If you're revising for the SSG 418 or SSG 517 exam, the [[systems-simulation/ssg
 42. [[systems-simulation/42-animating-simulation-models|42 — Animating Simulation Models]]: coming soon — why and how a simulation is animated.
 43. [[systems-simulation/43-animation-software|43 — Animation Software]]: coming soon — the software used to animate a system model.
 44. [[systems-simulation/44-proof-animation|44 — Proof Animation]]: coming soon — animating a simulation in Proof Animation.
+45. [[systems-simulation/45-simulating-continuous-systems|45 — Simulating Continuous Systems]]: coming soon — simulating systems that change smoothly, with differential equations.
+46. [[systems-simulation/46-continuous-system-simulation-languages|46 — Continuous System Simulation Languages]]: coming soon — CSMP and other languages for continuous models.
 
 ### Exam support (SSG 418 and SSG 517)
 

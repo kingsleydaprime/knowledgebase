@@ -274,7 +274,7 @@ That was the Java service's bad day. The Node API's bad day was the opposite: pl
 ## Related
 <!-- bite: 9c860120-55b2-433f-9850-0a5bee96a844 -->
 
-- [[os/08-io-models|I/O models]] and [[networking/09-sockets-and-the-network-api|sockets]]: `select`, `epoll` and `io_uring` from the operating system's side.
+- [[os/09-io-models|I/O models]] and [[networking/09-sockets-and-the-network-api|sockets]]: `select`, `epoll` and `io_uring` from the operating system's side.
 - [[os/06-concurrency-primitives|Locks, races and deadlock]]: what goes wrong when threads share memory.
 - [[languages/01-java/02-jvm-and-concurrency/03-virtual-threads|Virtual threads (Java)]] · [[languages/02-go/06-goroutines-and-channels|goroutines]] · [[languages/03-rust/14-async-and-tokio|tokio]] · [[languages/06-python/17-asyncio-in-depth|asyncio]]
 - [[architecture/01-system-design-fundamentals/02-scalability-and-performance/index|Scalability and performance]]: Little's law in system design.

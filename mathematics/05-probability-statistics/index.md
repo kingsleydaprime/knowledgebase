@@ -14,8 +14,14 @@ Strictly sequential. Inference needs distributions, which need probability, whic
 2. [[02-dispersion-and-cumulative-frequency/01-dispersion|Dispersion and Cumulative Frequency]] — **[Beginner]** — range, IQR, variance, ogives, outliers, and **why the variance formula divides by $n-1$**, demonstrated rather than asserted
 3. [[03-probability/01-probability|Probability]] — **[Beginner → Intermediate]** — sample spaces, the rules, conditional probability, Bayes, and why a **99%-accurate test is wrong 91% of the time it fires**
 4. [[04-random-variables-and-distributions/01-distributions|Random Variables and Distributions]] — **[Intermediate]** — expectation, variance, and the five distributions worth knowing, each tied to the mechanism that produces it
-5. [[05-inference-and-estimation/01-inference|Inference and Estimation]] — **[Advanced]** — the Central Limit Theorem, standard error, confidence intervals, hypothesis tests, and what a $p$-value is not
-6. [[06-stochastic-processes/01-markov-chains|Stochastic Processes]] — **[Advanced]** — Markov chains, random walks, queues, and **why the last 10% of capacity is unusable**
+5. [[04-random-variables-and-distributions/02-the-multinomial-distribution|The Multinomial Distribution]] — coming soon — counts across more than two outcomes
+6. [[04-random-variables-and-distributions/03-the-gamma-distribution|The Gamma Distribution]] — coming soon — waiting times for several events, and the gamma function
+7. [[05-inference-and-estimation/01-inference|Inference and Estimation]] — **[Advanced]** — the Central Limit Theorem, standard error, confidence intervals, hypothesis tests, and what a $p$-value is not
+8. [[05-inference-and-estimation/02-regression-analysis|Regression Analysis]] — coming soon — fitting a line by least squares and testing it
+9. [[06-stochastic-processes/01-markov-chains|Stochastic Processes]] — **[Advanced]** — Markov chains, random walks, queues, and **why the last 10% of capacity is unusable**
+10. [[06-stochastic-processes/02-continuous-time-stochastic-processes|Continuous-Time Stochastic Processes]] — coming soon — processes that change at any moment: the Poisson process and continuous-time Markov chains
+11. [[06-stochastic-processes/03-renewal-processes|Renewal Processes]] — coming soon — events that restart a clock, and the renewal equation
+12. [[06-stochastic-processes/04-replacement-models|Replacement Models]] — coming soon — when to replace equipment that wears out or fails
 
 ## Where the two curricula meet
 

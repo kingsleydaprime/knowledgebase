@@ -329,7 +329,7 @@ But Node has queues that even a free event loop can be stuck behind, and that ev
 
 - [[backend/interview/02-node-runtime-and-api|Node runtime interview]]: "what blocks the event loop, and how would you find out?"
 - [[backend/14-production-engineering/index|14. Production Engineering]]: profiling and metrics in depth.
-- [[os/08-io-models|I/O models]]: how the operating system tells the loop which connections have data.
+- [[os/09-io-models|I/O models]]: how the operating system tells the loop which connections have data.
 
 ## About this lesson
 <!-- bite: 48b3e048-13ba-49cf-b7c2-18464573d23b -->

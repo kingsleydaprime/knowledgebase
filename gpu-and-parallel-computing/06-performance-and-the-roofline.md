@@ -131,7 +131,7 @@ cudaDeviceSynchronize();  end = now();     // ✓
 ## The optimisation order
 <!-- bite: 41ef8e80-490b-492d-8520-48c741fe3c98 -->
 
-**Same discipline as [[computer-architecture/12-performance|CPU performance]], different specifics:**
+**Same discipline as [[computer-architecture/13-performance|CPU performance]], different specifics:**
 
 ```text
 1. PROFILE               Nsight Systems for the timeline
@@ -167,7 +167,7 @@ cudaDeviceSynchronize();  end = now();     // ✓
 ## Related
 <!-- bite: a081fe4d-991b-4681-9bf7-beeb4b04e8b9 -->
 - [[gpu-and-parallel-computing/05-memory-and-data-movement|Memory and Data Movement]] — the memory-bound fixes
-- [[computer-architecture/12-performance|Performance]] — the CPU-side methodology
+- [[computer-architecture/13-performance|Performance]] — the CPU-side methodology
 - [[gpu-and-parallel-computing/07-distributed-and-multi-gpu|Distributed and Multi-GPU]] — when one GPU isn't enough
 - [[gpu-and-parallel-computing/index|GPU and parallel map]]
 

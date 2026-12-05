@@ -16,8 +16,8 @@ $$\text{Find } x \text{ such that } f(x) = 0$$
 **Where it shows up in this vault:**
 
 - **[[robotics/06-inverse-kinematics|Inverse kinematics]]** — find joint angles where the pose error is zero
-- **[[control-theory/15-stability-1|Root locus]]** — roots of the characteristic equation
-- **Implicit ODE solvers** — each step solves a nonlinear equation → [[mathematics/07-applied-and-computational/01-numerical-methods/08-ordinary-differential-equations|ODEs]]
+- **[[control-theory/16-stability-1|Root locus]]** — roots of the characteristic equation
+- **Implicit ODE solvers** — each step solves a nonlinear equation → [[mathematics/07-applied-and-computational/01-numerical-methods/10-ordinary-differential-equations|ODEs]]
 - **[[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|Optimisation]]** — minimising $f$ means finding a root of $f'$
 - Internal rate of return, equilibrium points, break-even analysis
 
@@ -108,7 +108,7 @@ $$x_{n+1} = x_n - f(x_n)\frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}$$
 
 **Ridders' method** is a simpler alternative with similar behaviour and is easier to implement if you must.
 
-**The general principle worth carrying beyond this note:** a fast method that can fail, wrapped in a slow method that can't, gives you both. **The same pattern appears in [[control-theory/28-nyquist-1|robust control]] and in optimisation line searches.**
+**The general principle worth carrying beyond this note:** a fast method that can fail, wrapped in a slow method that can't, gives you both. **The same pattern appears in [[control-theory/29-nyquist-1|robust control]] and in optimisation line searches.**
 
 ## Systems of equations
 <!-- bite: d83f072d-4391-4ea0-8046-c193aa1325e6 -->
@@ -162,7 +162,7 @@ $$J(\mathbf{x}_n)\,\Delta\mathbf{x} = -\mathbf{F}(\mathbf{x}_n), \qquad \mathbf{
 ## Related
 <!-- bite: 2c51a2dd-62ae-492f-80a5-dfd3cf52610c -->
 - [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]] — solved inside every Newton step
-- [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-optimisation|Numerical Optimisation]] — minimisation is root-finding on the gradient
+- [[mathematics/07-applied-and-computational/01-numerical-methods/12-numerical-optimisation|Numerical Optimisation]] — minimisation is root-finding on the gradient
 - [[robotics/06-inverse-kinematics|Inverse Kinematics]] — this, applied
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

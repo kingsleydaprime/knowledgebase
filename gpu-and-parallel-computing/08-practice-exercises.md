@@ -89,7 +89,7 @@ Run Nsight Compute (or `nvprof`) on your tiled matmul. Find achieved occupancy, 
 <!-- bite: 8cadeb2d-4695-4be5-ac35-569d61d1c237 -->
 - [[gpu-and-parallel-computing/09-practice-exercises-solutions|Solutions]]
 - [[gpu-and-parallel-computing/index|the course]]
-- [[computer-architecture/13-practice-exercises|architecture exercises]] — the same method on the CPU
+- [[computer-architecture/14-practice-exercises|architecture exercises]] — the same method on the CPU
 
 ## About this lesson
 <!-- bite: fb6119c6-4093-4e87-be44-3d8289c30826 -->

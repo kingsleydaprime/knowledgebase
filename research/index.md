@@ -24,15 +24,16 @@ You meet research everywhere at university: a final-year project, a seminar pape
 
 8. [[research/08-anatomy-of-a-paper|08 — The Anatomy of a Paper]]: section by section, from abstract to conclusion, and the argument underneath it.
 9. [[research/09-scientific-writing-craft|09 — Scientific Writing Craft]]: clarity, precision, the story and the claim, and the common mistakes.
-10. Figures, Tables and Presenting Data: figures that carry the argument, and honest visualisation. *(Being written.)*
-11. Paper Types and Writing Styles: empirical, systems, theory, hardware, survey and position papers, and how fields differ. *(Being written.)*
-12. Citations, Referencing and Tools: citation styles, BibTeX and Zotero, LaTeX and Overleaf, avoiding plagiarism. *(Being written.)*
+10. [[research/10-figures-tables-and-presenting-data|10 — Figures, Tables and Presenting Data]]: figures that carry the argument, and honest visualisation. *(Being written.)*
+11. [[research/11-paper-types-and-writing-styles|11 — Paper Types and Writing Styles]]: empirical, systems, theory, hardware, survey and position papers, and how fields differ. *(Being written.)*
+12. [[research/12-citations-referencing-and-tools|12 — Citations, Referencing and Tools]]: citation styles, BibTeX and Zotero, LaTeX and Overleaf, avoiding plagiarism. *(Being written.)*
+13. [[research/13-authoring-tools|13 — Authoring Tools]]: coming soon — office suites for writing reports: styles, captions, references and templates.
 
 ## Part C: Getting it out
 
-13. Venues and the Publication Process: preprints, conferences and journals, and choosing where to submit. *(Being written.)*
-14. Peer Review and Rebuttals: how review works, reading your reviews, writing a rebuttal, being a reviewer. *(Being written.)*
-15. Presenting and Defending: talks, posters, and defending your work. *(Being written.)*
+14. [[research/14-venues-and-publication|14 — Venues and the Publication Process]]: preprints, conferences and journals, and choosing where to submit. *(Being written.)*
+15. [[research/15-peer-review-and-rebuttals|15 — Peer Review and Rebuttals]]: how review works, reading your reviews, writing a rebuttal, being a reviewer. *(Being written.)*
+16. [[research/16-presenting-and-defending|16 — Presenting and Defending]]: talks, posters, and defending your work. *(Being written.)*
 
 ## How to actually learn this
 

@@ -54,16 +54,16 @@ The standard textbook example is the pendulum, $\ddot\theta + (g/L)\sin\theta = 
 Three things to keep in mind:
 
 1. **A linearised model is local.** It holds near the operating point and nowhere else. A drone model linearised at hover doesn't describe a fast dive.
-2. **Gain scheduling** is the practical answer: linearise at several points, design a controller for each, and switch between them. → [[control-theory/61-nonlinear-design-1|61 — Nonlinear Design 1: Describing Functions and Gain Scheduling]]
-3. **Some nonlinearities can't be linearised away**: actuator limits, gear play, friction that sticks. Those need the nonlinear methods from lesson 47 on.
+2. **Gain scheduling** is the practical answer: linearise at several points, design a controller for each, and switch between them. → [[control-theory/64-nonlinear-design-1|64 — Nonlinear Design 1: Describing Functions and Gain Scheduling]]
+3. **Some nonlinearities can't be linearised away**: actuator limits, gear play, friction that sticks. Those need the nonlinear methods from lesson 50 on.
 
 ## System identification
 <!-- bite: 43aee48c-de52-4235-934a-26f970280bc1 -->
 
 Often you can't derive a model: the plant is too complicated or its numbers are unknown. So you measure one. This is **system identification**.
 
-1. **Step test.** Apply a sudden change, record the output, fit a model. A first-order model with a dead time, $G(s) = Ke^{-\theta s}/(\tau s + 1)$, describes a surprising number of industrial processes with three numbers. Lesson 14 shows how to read them off.
-2. **Frequency sweep.** Inject sine waves of many frequencies and measure how much each is amplified and delayed. This gives the Bode plot directly (lesson 25). Most informative, but slow.
+1. **Step test.** Apply a sudden change, record the output, fit a model. A first-order model with a dead time, $G(s) = Ke^{-\theta s}/(\tau s + 1)$, describes a surprising number of industrial processes with three numbers. Lesson 15 shows how to read them off.
+2. **Frequency sweep.** Inject sine waves of many frequencies and measure how much each is amplified and delayed. This gives the Bode plot directly (lesson 26). Most informative, but slow.
 3. **Least-squares fitting.** Apply a rich, random-looking input, then fit a model numerically. This is what identification software does.
 
 ## Identification: the traps
@@ -148,12 +148,12 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 4cbb9f0a-bbed-46ac-b9ed-c6c329c7cf70 -->
 
-You can linearise, identify and recognise standard forms. **Next:** [[control-theory/08-block-diagrams-1|08 — Block Diagrams 1: Connections and the Feedback Rule]], which joins all these models into control loops.
+You can linearise, identify and recognise standard forms. **Next:** [[control-theory/09-block-diagrams-1|09 — Block Diagrams 1: Connections and the Feedback Rule]], which joins all these models into control loops.
 
 ## Related
 <!-- bite: 6ea85f4d-fd67-4505-9a57-b837e28bffc5 -->
 
-- [[control-theory/50-phase-plane-3|50 — Phase Plane 3: Linearising Around an Equilibrium]]: linearisation again, for nonlinear systems with several equilibria.
+- [[control-theory/53-phase-plane-3|53 — Phase Plane 3: Linearising Around an Equilibrium]]: linearisation again, for nonlinear systems with several equilibria.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
