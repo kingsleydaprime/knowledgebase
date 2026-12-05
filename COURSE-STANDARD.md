@@ -398,7 +398,7 @@ For a mathematics lesson, substitute a worked derivation and an independent proo
 
 ## End-of-lesson questions
 
-Every lesson ends with questions you answer, not just read. The section is `## Check your understanding`, placed just before `## Before moving on`. EruditeMe turns it into an interactive quiz, showing one question per screen. On the Quartz site it stays a normal numbered list with hidden answers.
+Every lesson ends with questions you answer, not just read. The section is `## Check your understanding`, placed after `## Common pitfalls and traps` and before `## Practice — independent task`, as in the lesson shape above. If a lesson has no Practice or Tradeoffs section, the quiz comes just before `## Before moving on`. EruditeMe turns it into an interactive quiz, showing one question per screen. On the Quartz site it stays a normal numbered list with hidden answers.
 
 There are seven kinds of question:
 
