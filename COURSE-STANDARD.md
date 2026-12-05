@@ -367,6 +367,11 @@ A lesson with a method you can calculate adds a second set,
 "## Check your understanding: worked problems", of calculations on fresh numbers.
 See "End-of-lesson questions" below for the format.
 
+## Flashcards
+
+Optional. 4 to 8 memory cards after the last quiz section. Not a bite; an optional
+step after the lesson. See "Flashcards" below for the format.
+
 ## Practice — independent task
 
 Inputs, expected behaviour, edge cases, and an explicit "Done when".
@@ -458,6 +463,45 @@ The rules:
 - **Lessons with a method you can calculate must have calculation questions**, in every subject: a `## Check your understanding: worked problems` set where the learner works the method on fresh numbers (a distance, a prediction from a small data table, a score, a probability) and types the result. Recall questions alone don't count. These come on top of the usual quiz, up to about 10 questions per lesson in total.
 - **More than 6 questions** get split into two `##` sections, each with its own bite marker, so each quiz takes about 3 to 4 minutes. The second heading is `## Check your understanding:` followed by a subtitle, for example `## Check your understanding: worked problems` for the calculation set in maths-heavy lessons. The colon matters: "Check your understanding of X" is not read as a quiz.
 - **Pick `sigfigs` so a wrong value can't round to a right-looking one.** For 0.985 at 2 figures, "1.0" would pass, so ask for 3.
+
+## Flashcards
+
+Flashcards are cards you use to test your memory. You read the front, try to remember the answer, then flip the card to check. A lesson can end with a few of them. They are optional: a lesson without a `## Flashcards` section simply has no cards. The quiz asks you to use the method; flashcards ask you to remember the lesson's terms, formulas and reasons. In the first version you just flip the cards. There are no points, no streak credit and no marking.
+
+**Flashcards is not a bite; it's an optional step after the lesson.** EruditeMe skips the section when it builds bites, so it never counts towards bite totals, course progress or plan pace. Instead the app shows the cards as an optional "Flashcards" step after "Lesson done", and in the full lesson. On the Quartz site they stay a numbered list with hidden answers.
+
+```markdown
+## Flashcards
+<!-- bite: … -->
+
+1. <!-- card: id="3fa2c9d1" --> What does an index trade for faster reads?
+
+   <details><summary>Answer</summary>
+
+   Slower writes and extra storage: every insert or update must also update the index.
+
+   </details>
+
+2. <!-- card: id="9b07e4a2" --> State the formula for the mean of $n$ numbers.
+
+   <details><summary>Answer</summary>
+
+   $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i$: add them all up, then divide by how many there are.
+
+   </details>
+```
+
+The rules:
+
+- **The heading is exactly `## Flashcards`.** A lesson has at most one, and the heading takes no subtitle.
+- **Where it goes.** Put it after the lesson's last "Check your understanding…" section (after `## Check your understanding: worked problems` if the lesson has one) and before Practice or `## Before moving on`. If a lesson has no quiz, put it just before `## Before moving on`.
+- **The bite line stays.** `scripts/lesson-ids.py --assign` gives the section a `<!-- bite: … -->` line like any other `##` section. Leave it there; the app ignores it.
+- **Each card is one numbered item.** It starts with `N. <!-- card: id="…" -->`, then the front. The back goes in `<details><summary>Answer</summary> … </details>`, the same as an `open` question. Each card has exactly one `<details>`, and it comes last.
+- **`id` is required.** It is 8 hex characters, made with the same command as question ids (`python3 -c "import secrets; print(secrets.token_hex(4))"`). It must be unique within the lesson, across both question ids and card ids. Never change it once the lesson is published, because spaced review will remember each card by its id. A card with a missing or duplicate id gets an author warning in EruditeMe. A card with no `<details>` answer also gets a warning, and the app leaves it out.
+- **4 to 8 cards per lesson.** That takes about 2 minutes.
+- **Short fronts, short backs.** The front is one line: a term to define, a formula to state, or a "why…?". The back is 1 to 3 lines. Maths and pictures are allowed, as everywhere else, and each card fits one screen.
+- **Cards test memory; the quiz tests using the method.** Good sources are the lesson's "Terms used" list, its formulas, and the reasons it gives. Don't repeat a quiz question as a card.
+- **Every card stands on its own,** like a quiz question. Never write "the example above" or "the same data".
 
 ## Diagrams
 
