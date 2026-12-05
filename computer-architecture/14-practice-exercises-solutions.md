@@ -147,7 +147,7 @@ No answer — the log is the artefact.
 
 **The common wrong predictions:** people guess 10× for exercise 6 (it's 6.5× at N=1024 and 2.4× at N=512), and almost nobody predicts that exercise 7 shows *nothing* at `-O2`.
 
-**Being wrong is the deliverable.** An engineer who predicts and checks develops calibration; one who only measures develops a collection of numbers → [[systems-engineering/05-trade-studies|trade studies]] makes the same argument about sensitivity analysis.
+**Being wrong is the deliverable.** An engineer who predicts and checks develops calibration; one who only measures develops a collection of numbers → [[systems-engineering/06-trade-studies|trade studies]] makes the same argument about sensitivity analysis.
 
 ## Related
 - [[computer-architecture/13-practice-exercises|the exercises]]

@@ -17,7 +17,7 @@ Sensors answer one of two things, and the split matters because they fail differ
 
 > **The pattern that recurs everywhere: proprioceptive sensors are precise but drift; exteroceptive sensors are noisy but absolute.** An IMU tells you exactly how you rotated over the last millisecond and is hopeless about where you're pointing after a minute. A camera looking at a landmark has no idea what happened in the last millisecond and knows exactly where you are.
 >
-> **Fusing those two characteristics is what [[robotics/11-state-estimation-and-filtering|state estimation]] is for.** It's not a coincidence that the maths works out — the two error profiles are complementary by nature.
+> **Fusing those two characteristics is what [[robotics/13-state-estimation-and-filtering|state estimation]] is for.** It's not a coincidence that the maths works out — the two error profiles are complementary by nature.
 
 ## Encoders
 <!-- bite: 8bed1acd-59c9-4c85-abe6-cd1b6566fad9 -->
@@ -40,7 +40,7 @@ B  ─┐  ┌──┐  ┌──┐  ┌───
 
 **What bites:**
 
-- **Resolution vs quantisation noise.** Differentiating position to get velocity amplifies quantisation directly. At low speed you get very few counts per sample and the velocity estimate is garbage. **Estimate velocity with a filter or an observer, don't just difference.** → [[control-theory/44-digital-control-1|Digital Control]]
+- **Resolution vs quantisation noise.** Differentiating position to get velocity amplifies quantisation directly. At low speed you get very few counts per sample and the velocity estimate is garbage. **Estimate velocity with a filter or an observer, don't just difference.** → [[control-theory/45-digital-control-1|Digital Control]]
 - **Counting on the wrong edges.** Use hardware quadrature decoding (most MCUs have it) rather than interrupts. At speed, software counting drops edges and the position silently drifts.
 - **Encoder on the motor vs on the joint.** With a gearbox, motor-side gives resolution and joint-side gives truth. **Backlash lives between them** and the difference is real.
 
@@ -67,9 +67,9 @@ Accelerometer + gyroscope, usually + magnetometer. On every drone, every balanci
 
 $$\theta_k = \alpha\left(\theta_{k-1} + \omega\,\Delta t\right) + (1-\alpha)\,\theta_{accel}$$
 
-with $\alpha \approx 0.98$. **Five lines of code, and on a balancing robot it works.** The Kalman filter is the principled version of exactly this, with the blend chosen by the noise statistics instead of by hand. → [[robotics/11-state-estimation-and-filtering|State Estimation]]
+with $\alpha \approx 0.98$. **Five lines of code, and on a balancing robot it works.** The Kalman filter is the principled version of exactly this, with the blend chosen by the noise statistics instead of by hand. → [[robotics/13-state-estimation-and-filtering|State Estimation]]
 
-**Estimate gyro bias as a state.** It drifts slowly with temperature, and a filter that tracks and subtracts it is the difference between an attitude estimate that holds and one that doesn't. → [[control-theory/36-observers|Observers and Kalman Filters]]
+**Estimate gyro bias as a state.** It drifts slowly with temperature, and a filter that tracks and subtracts it is the difference between an attitude estimate that holds and one that doesn't. → [[control-theory/37-observers|Observers and Kalman Filters]]
 
 **Yaw is the hard one.** Roll and pitch have gravity as an absolute reference. **Yaw has nothing** except the magnetometer or an external fix, so indoors, where the magnetometer is unreliable, yaw drifts and there's no clean fix. This is a real, common, and frequently underestimated problem.
 
@@ -125,7 +125,7 @@ Underrated, and what separates a robot that can only follow a trajectory from on
 
 **Tactile sensors** — arrays on a gripper. Grasp quality, slip detection. Still a research area more than a solved product.
 
-> **Force sensing changes what's possible.** Position control alone requires knowing exactly where the world is. **Force control lets you say "push until you feel 5 N" and stop caring**, which is how a human inserts a plug without measuring anything. → [[robotics/09-robot-control|Robot Control]]
+> **Force sensing changes what's possible.** Position control alone requires knowing exactly where the world is. **Force control lets you say "push until you feel 5 N" and stop caring**, which is how a human inserts a plug without measuring anything. → [[robotics/10-robot-control|Robot Control]]
 
 ## GPS and absolute positioning
 <!-- bite: b2a65097-f6cb-4039-9825-b8be18e703f2 -->
@@ -149,17 +149,17 @@ What experience teaches, compressed:
 
 **4. Calibrate, then calibrate again.** Most "algorithm" problems are calibration problems.
 
-**5. Reject outliers explicitly.** One bad reading through an unguarded filter corrupts the estimate. Gate on the innovation. → [[control-theory/36-observers|Observers and Kalman]]
+**5. Reject outliers explicitly.** One bad reading through an unguarded filter corrupts the estimate. Gate on the innovation. → [[control-theory/37-observers|Observers and Kalman]]
 
 **6. Check units and signs first.** Degrees vs radians, and a flipped axis, account for an embarrassing share of robotics bugs. The robot moving smoothly in exactly the wrong direction is the signature.
 
-**7. Log everything, timestamped.** You cannot reproduce a physical run. The log is the only debugger you have. → [[robotics/13-ros-and-robot-software|ROS and Robot Software]]
+**7. Log everything, timestamped.** You cannot reproduce a physical run. The log is the only debugger you have. → [[robotics/15-ros-and-robot-software|ROS and Robot Software]]
 
 ---
 
 ## Related
 <!-- bite: a9c215a2-04f9-4ecf-9879-f46d566108b2 -->
-- [[robotics/11-state-estimation-and-filtering|State Estimation and Filtering]] — turning these into a usable belief
+- [[robotics/13-state-estimation-and-filtering|State Estimation and Filtering]] — turning these into a usable belief
 - [[robotics/03-actuators-and-motion|Actuators and Motion]] — the other half of the hardware
 - [[hardware/05-communication-protocols|Communication Protocols]] — I2C/SPI/UART, how sensors physically talk
 - [[robotics/index|Robotics map]]

@@ -38,21 +38,23 @@ Read in order. Notes 01–03 need little maths. Notes 04–08 are the mathematic
 6. [[robotics/06-inverse-kinematics|Inverse Kinematics]]: the hard direction: which joint angles put the hand at a given point. There may be no answer, one, or many.
 7. [[robotics/07-jacobians-and-singularities|Jacobians and Singularities]]: linking joint speeds to hand speed, and the positions where an arm loses the ability to move in some direction.
 8. [[robotics/08-dynamics|Dynamics]]: the forces involved, not just the shapes: holding an arm up against gravity, and moving it accurately.
+9. [[robotics/09-kinematic-calibration|Kinematic Calibration]]: coming soon — measuring a real robot's link lengths and offsets so its kinematic model matches the hardware.
 
 ### Making it move
 
-9. [[robotics/09-robot-control|Robot Control]]: controlling motors in layers, planning smooth movements, and what goes wrong on real hardware.
-10. [[robotics/10-motion-planning|Motion Planning]]: finding a path around obstacles, and turning it into a movement the robot can actually follow.
+10. [[robotics/10-robot-control|Robot Control]]: controlling motors in layers, planning smooth movements, and what goes wrong on real hardware.
+11. [[robotics/11-human-operator-dynamics|Human Operator Dynamics]]: coming soon — modelling the person in the loop when a human steers or teleoperates a robot.
+12. [[robotics/12-motion-planning|Motion Planning]]: finding a path around obstacles, and turning it into a movement the robot can actually follow.
 
 ### Knowing where you are
 
-11. [[robotics/11-state-estimation-and-filtering|State Estimation and Filtering]]: combining sensor readings to estimate position, and why counting wheel turns alone always drifts.
-12. [[robotics/12-localisation-and-slam|Localisation and SLAM]]: working out where you are on a map, and building the map at the same time.
+13. [[robotics/13-state-estimation-and-filtering|State Estimation and Filtering]]: combining sensor readings to estimate position, and why counting wheel turns alone always drifts.
+14. [[robotics/14-localisation-and-slam|Localisation and SLAM]]: working out where you are on a map, and building the map at the same time.
 
 ### Building it properly
 
-13. [[robotics/13-ros-and-robot-software|ROS and Robot Software]]: ROS, the standard framework that connects a robot's programs, and what not to write yourself.
-14. [[robotics/14-safety-and-real-time|Safety and Real-Time]]: meeting deadlines every time, stopping safely when something fails, and why an emergency stop must never depend on software.
+15. [[robotics/15-ros-and-robot-software|ROS and Robot Software]]: ROS, the standard framework that connects a robot's programs, and what not to write yourself.
+16. [[robotics/16-safety-and-real-time|Safety and Real-Time]]: meeting deadlines every time, stopping safely when something fails, and why an emergency stop must never depend on software.
 
 ## Practice
 
@@ -68,17 +70,17 @@ These notes should only be trusted once something has actually been made to move
 
 ## Key ideas to remember
 
-1. **Counting wheel turns to track position always drifts.** A 1° error in heading puts you 17 cm off after 10 metres. → [[robotics/11-state-estimation-and-filtering|11]]
+1. **Counting wheel turns to track position always drifts.** A 1° error in heading puts you 17 cm off after 10 metres. → [[robotics/13-state-estimation-and-filtering|13]]
 2. **Never trust one sensor.** Each is wrong in its own way, and a faulty one keeps reporting confidently. → [[robotics/02-sensors-and-perception|02]]
 3. **Mixed-up coordinate frames cause more bugs than any algorithm.** → [[robotics/04-rigid-body-transforms|04]]
 4. **Angles wrap around.** From 179° to −179° is 2°, not 358°. → [[robotics/04-rigid-body-transforms|04]]
-5. **In robot software, predictable timing matters more than speed.** → [[robotics/14-safety-and-real-time|14]]
-6. **Switching the power off isn't automatically safe.** An arm holding something drops it. Design what "safe" means. → [[robotics/14-safety-and-real-time|14]]
+5. **In robot software, predictable timing matters more than speed.** → [[robotics/16-safety-and-real-time|16]]
+6. **Switching the power off isn't automatically safe.** An arm holding something drops it. Design what "safe" means. → [[robotics/16-safety-and-real-time|16]]
 7. **Most robotics work is calibration, wiring and coordinate frames.** The algorithm is usually the part that works. → [[robotics/01-what-robotics-actually-is|01]]
 
 ## Related
 
-- [[control-theory/index|Control Theory]]: the theory of feedback loops; the [[control-theory/36-observers|Kalman filter]] used in note 11 is taught there.
+- [[control-theory/index|Control Theory]]: the theory of feedback loops; the [[control-theory/37-observers|Kalman filter]] used in note 13 is taught there.
 - [[hardware/index|Hardware & Embedded]]: microcontrollers, motor drivers, power and sensors.
 - [[machine-learning/09-computer-vision/index|Computer Vision]]: making sense of camera images.
 - [[machine-learning/11-other-architectures/03-reinforcement-learning|Reinforcement Learning]]: robots that learn by trial and error.

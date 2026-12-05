@@ -55,7 +55,7 @@ Most of what follows is **Time** management: networks, critical path, PERT. But 
 2. Lessons 22 to 24 (crashing) join **Time** and **Cost**.
 3. Lessons 17 to 21 (PERT) are **Time** with a little **Risk**.
 4. Lessons 25 to 31 (resources) are **Time** and **Human Resources**.
-5. Lesson 35 (earned value) is **Cost** and **Integration** through monitoring.
+5. Lesson 37 (earned value) is **Cost** and **Integration** through monitoring.
 
 ## Methodologies and certifications
 <!-- bite: 94acec56-1e9e-4f26-93a8-4e5b3ff28b85 -->

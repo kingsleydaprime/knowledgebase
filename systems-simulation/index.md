@@ -87,6 +87,12 @@ If you're revising for the SSG 418 or SSG 517 exam, the [[systems-simulation/ssg
 36. [[systems-simulation/36-arena-2|36 — Arena 2: How Time Works and the Activity Diagram]]: how Arena moves time, and sketching a model before building it.
 37. [[systems-simulation/37-arena-3|37 — Arena 3: Building and Running a Single-Server Queue]]: building and running a one-teller bank, and checking it against theory.
 38. [[systems-simulation/38-arena-4|38 — Arena 4: Branching, Balking and Arena's Other Tools]]: branching paths, customers who give up, and Arena's analysis tools.
+39. [[systems-simulation/39-slx|39 — SLX]]: coming soon — the SLX simulation language.
+40. [[systems-simulation/40-promodel|40 — ProModel]]: coming soon — building a model in ProModel.
+41. [[systems-simulation/41-extend|41 — Extend]]: coming soon — building a model in Extend (ExtendSim).
+42. [[systems-simulation/42-animating-simulation-models|42 — Animating Simulation Models]]: coming soon — why and how a simulation is animated.
+43. [[systems-simulation/43-animation-software|43 — Animation Software]]: coming soon — the software used to animate a system model.
+44. [[systems-simulation/44-proof-animation|44 — Proof Animation]]: coming soon — animating a simulation in Proof Animation.
 
 ### Exam support (SSG 418 and SSG 517)
 

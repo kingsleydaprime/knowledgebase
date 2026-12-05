@@ -111,7 +111,7 @@ After refinement, the concept is ready to be detailed. But before we draw it up,
 <!-- bite: 8916c052-d195-431f-be1c-20a811b85c20 -->
 
 1. **Mixing up functional and structural analysis.** Functional is about what it *does* (contain liquid). Structural is about what it's *made of* (body, cap, seal).
-2. **Using a DSM when nothing interacts.** If there are no bottlenecks, you can skip it and say why. Lesson 35 does exactly that for the study desk.
+2. **Using a DSM when nothing interacts.** If there are no bottlenecks, you can skip it and say why. Lesson 38 does exactly that for the study desk.
 3. **Forgetting the customer.** QFD keeps refinement pointed at what the customer actually values, not at what's interesting to engineer.
 
 ## Check your understanding
@@ -186,7 +186,7 @@ You can name the four refinement skills and use functional decomposition, DSM an
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
 - [[engineering-design-and-prototyping/15-the-house-of-quality|The House of Quality]]: QFD in full, with the bottle's numbers.
-- [[systems-engineering/04-architecture-and-interfaces|Architecture and Interfaces]]: breaking a system into parts and defining how they connect.
+- [[systems-engineering/05-architecture-and-interfaces|Architecture and Interfaces]]: breaking a system into parts and defining how they connect.
 
 ## About this lesson
 <!-- bite: 71500d7b-6e98-43f4-b1e2-6125e03c9ca2 -->

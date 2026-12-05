@@ -231,7 +231,7 @@ That is the end of the course. Go back to the [[mechatronics/index|Mechatronics]
 ## Related
 <!-- bite: 94b592d0-c396-4e60-b871-4e8cc863231e -->
 
-- [[robotics/10-motion-planning|Robotics: Motion Planning]]: road maps and sampling-based planners beyond potential fields.
+- [[robotics/12-motion-planning|Robotics: Motion Planning]]: road maps and sampling-based planners beyond potential fields.
 - [[mechatronics/10-translational-systems|Translational Systems]]: the spring–damper behind compliance.
 
 ## About this lesson

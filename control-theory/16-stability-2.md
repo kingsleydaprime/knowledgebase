@@ -152,7 +152,7 @@ You can handle both special cases and design a parameter for stability. **Next:*
 ## Related
 <!-- bite: 3cffb58b-ad7c-4261-afdf-598c4fc6c188 -->
 
-- [[control-theory/20-pid-control-2|20 — PID Control 2: Tuning and Implementation]]: the ultimate gain and period.
+- [[control-theory/21-pid-control-2|21 — PID Control 2: Tuning and Implementation]]: the ultimate gain and period.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson

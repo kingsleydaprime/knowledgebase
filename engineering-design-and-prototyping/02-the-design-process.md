@@ -66,7 +66,7 @@ That arrow is what "iterative" means. Each trip around makes the design better.
 ## Inputs, outputs and decisions: phases 1 to 4
 <!-- bite: 93b5c4d1-0514-4cc5-b232-879c34f089fe -->
 
-An exam can ask what goes into each phase, what comes out, and how you decide you're done. The output of one phase is the input of the next. The example is a student study desk stand, which lessons 34 and 35 build in full.
+An exam can ask what goes into each phase, what comes out, and how you decide you're done. The output of one phase is the input of the next. The example is a student study desk stand, which lessons 37 and 38 build in full.
 
 | Phase | Input | Output | Decision-making criteria | Example |
 | --- | --- | --- | --- | --- |
@@ -196,7 +196,7 @@ You can list the seven phases in order, say what goes in and comes out of each, 
 <!-- bite: fb3bf554-7da3-4115-96a6-e2cc20a85d85 -->
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
-- [[systems-engineering/03-the-lifecycle-and-the-v-model|The Lifecycle and the V-Model]]: the systems engineering view of the same journey.
+- [[systems-engineering/04-the-lifecycle-and-the-v-model|The Lifecycle and the V-Model]]: the systems engineering view of the same journey.
 
 ## About this lesson
 <!-- bite: 9f211dd6-c02c-415f-aec5-d2983feafb48 -->

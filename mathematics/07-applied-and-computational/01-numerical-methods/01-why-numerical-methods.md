@@ -33,9 +33,9 @@ It gets worse quickly:
 | Already written | Depends on |
 |---|---|
 | [[continuum-mechanics/13-computational-methods-and-fem\|FEM]] | quadrature, linear solvers, stability |
-| [[control-theory/44-digital-control-1\|digital control]] | discretisation, ODE integration |
+| [[control-theory/45-digital-control-1\|digital control]] | discretisation, ODE integration |
 | [[robotics/06-inverse-kinematics\|inverse kinematics]] | Newton's method, damped least squares |
-| [[robotics/11-state-estimation-and-filtering\|Kalman filters]] | matrix conditioning, numerical stability |
+| [[robotics/13-state-estimation-and-filtering\|Kalman filters]] | matrix conditioning, numerical stability |
 | [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization\|ML optimisation]] | gradient descent, conditioning, line search |
 | [[continuum-mechanics/index\|continuum mechanics]] | **says so explicitly in its gaps section** |
 

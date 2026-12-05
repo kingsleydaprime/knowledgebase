@@ -135,7 +135,7 @@ You can list what vectors hold in graphics, store a point with $w = 1$ and a dir
 
 - [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|Vectors 1 (maths)]]: points, vectors and $B - A$
 - [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]]: moving vectors with matrices, and $w$ in full
-- [[computer-graphics/38-ssg-511-formula-sheet|Formula sheet]]
+- [[computer-graphics/40-ssg-511-formula-sheet|Formula sheet]]
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

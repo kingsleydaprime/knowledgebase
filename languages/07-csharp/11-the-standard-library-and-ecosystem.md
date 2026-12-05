@@ -107,7 +107,7 @@ foreach (var o in db.Orders.ToList())     // 1 query
 
 **The ecosystem is narrower than the JVM's or Python's** for data science, ML and scientific computing — ML.NET exists and is not where the field is.
 
-**Microsoft dependency.** Open source, .NET Foundation governed, and still overwhelmingly one company's roadmap. **Some people consider that a risk; it's a legitimate input to a trade study** → [[systems-engineering/05-trade-studies|trade studies]].
+**Microsoft dependency.** Open source, .NET Foundation governed, and still overwhelmingly one company's roadmap. **Some people consider that a risk; it's a legitimate input to a trade study** → [[systems-engineering/06-trade-studies|trade studies]].
 
 ## Related
 <!-- bite: 95fdb2bb-8743-419c-9d0c-61c3044307be -->

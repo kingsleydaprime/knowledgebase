@@ -52,7 +52,7 @@ A pure delay of $T$ seconds has transfer function
 
 $$G_{delay}(s) = e^{-sT}$$
 
-It doesn't change how big a signal is at any frequency, but it shifts it later, and the faster the signal wobbles, the bigger that shift is as a fraction of a wobble. Lesson 25 shows this is exactly what eats a loop's safety margin, while giving nothing back.
+It doesn't change how big a signal is at any frequency, but it shifts it later, and the faster the signal wobbles, the bigger that shift is as a fraction of a wobble. Lesson 26 shows this is exactly what eats a loop's safety margin, while giving nothing back.
 
 For analysis, $e^{-sT}$ is often replaced by a ratio of polynomials, the **Padé approximation**:
 
@@ -68,7 +68,7 @@ All of these count, and they add up:
 1. **Transport**: fluid travelling down a pipe, material on a conveyor.
 2. **Sensors**: processing and filtering take time.
 3. **Computation**: the controller takes time to calculate.
-4. **Sampling**: a digital controller holds each command for one sample period, an average delay of half a sample. → [[control-theory/44-digital-control-1|44 — Digital Control 1: Sampling and the z-Transform]]
+4. **Sampling**: a digital controller holds each command for one sample period, an average delay of half a sample. → [[control-theory/45-digital-control-1|45 — Digital Control 1: Sampling and the z-Transform]]
 5. **Networks**: messages between parts of a distributed system.
 
 Delay is why cloud autoscaling oscillates: new servers take minutes to boot, so the controller keeps adding more while the first batch is still starting. The classic remedy is the **Smith predictor**: use a model to predict what the delayed output *will* be and control against the prediction. It works well when the delay is known and steady, and badly when it isn't.
@@ -90,7 +90,7 @@ From that picture, read off three numbers:
 3. **Gain $K$**: final change divided by step size. Here 2.
 4. For an oscillating response, overshoot gives $\zeta$ (lesson 13's table) and the wobble period gives $\omega_d$.
 
-That gives $G(s) = 2e^{-3s}/(10s + 1)$, enough to design a controller. This is what Ziegler–Nichols tuning does (lesson 20).
+That gives $G(s) = 2e^{-3s}/(10s + 1)$, enough to design a controller. This is what Ziegler–Nichols tuning does (lesson 21).
 
 **The ratio $\theta/\tau$ is the most useful number** from the test: below about 0.2 the loop is easy; above about 1 it's genuinely hard, and no PID tuning will make it fast. Here it is 0.3.
 
@@ -160,7 +160,7 @@ You can check the dominant-pole rule, cost a delay and fit a model to a step tes
 ## Related
 <!-- bite: c0956efa-ed97-4488-b589-3365178a3f40 -->
 
-- [[control-theory/25-frequency-response-2|25 — Frequency Response 2: Loop Shaping, Bandwidth and Margins]]: delay and phase margin.
+- [[control-theory/26-frequency-response-2|26 — Frequency Response 2: Loop Shaping, Bandwidth and Margins]]: delay and phase margin.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson

@@ -98,7 +98,7 @@ That's why the textbook can show (its example 13) a mechanical system and an ele
 ## From the equations to state space
 <!-- bite: a04ab873-ca42-4cca-8322-c4bbf799e24a -->
 
-The same node equations give a state-space model (lesson 30) with each mass's position and speed as states. The textbook's example 5 does this for two masses, with $x_2$ as the output, giving a 4-state model. That's the bridge from this lesson to the modern methods.
+The same node equations give a state-space model (lesson 31) with each mass's position and speed as states. The textbook's example 5 does this for two masses, with $x_2$ as the output, giving a 4-state model. That's the bridge from this lesson to the modern methods.
 
 ## Common pitfalls
 <!-- bite: 03e19614-1d8b-4e74-b1be-44bf7bc9e076 -->
@@ -176,7 +176,7 @@ You can model translational mechanical systems with any number of masses. **Next
 ## Related
 <!-- bite: be464b80-a61e-4ad4-8772-7231eceb5a29 -->
 
-- [[control-theory/30-state-space-1|30 — State Space 1: States and the State Equation]]: the same equations as states.
+- [[control-theory/31-state-space-1|31 — State Space 1: States and the State Equation]]: the same equations as states.
 - [[continuum-mechanics/index|Continuum Mechanics]]
 - [[control-theory/index|Control theory map]]
 

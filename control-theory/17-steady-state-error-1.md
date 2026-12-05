@@ -42,7 +42,7 @@ Real inputs are messy, so systems are judged on simple **test signals** (chapter
 1. **Step**, $r(t) = 1$, $R(s) = 1/s$: a sudden change of setpoint.
 2. **Ramp**, $r(t) = t$, $R(s) = 1/s^2$: a steadily moving target, like tracking a satellite.
 3. **Parabola**, $r(t) = \tfrac12t^2$, $R(s) = 1/s^3$: a steadily accelerating target.
-4. **Impulse**, $R(s) = 1$: a sudden shock. **Sinusoid**: used in frequency response (lesson 24).
+4. **Impulse**, $R(s) = 1$: a sudden shock. **Sinusoid**: used in frequency response (lesson 25).
 
 The response to any of them has two parts: the **natural (transient)** part, which dies away if the system is stable, and the **forced (steady-state)** part, which remains. This lesson is about the forced part.
 
@@ -72,7 +72,7 @@ How the error depends on type, for each kind of input:
 
 Here $K_v = \lim_{s\to0} sL(s)$ and $K_a = \lim_{s\to0} s^2L(s)$.
 
-In words: **each integrator in the loop removes the steady-state error for one more kind of input.** That is precisely why the **I** in PID kills the car's offset: it adds an integrator, making the loop type 1. → [[control-theory/19-pid-control-1|19 — PID Control 1: The Three Terms]]
+In words: **each integrator in the loop removes the steady-state error for one more kind of input.** That is precisely why the **I** in PID kills the car's offset: it adds an integrator, making the loop type 1. → [[control-theory/20-pid-control-1|20 — PID Control 1: The Three Terms]]
 
 And it doesn't matter where the integrator comes from. A motor's *position* loop is naturally type 1, because speed integrates into position, so a plain gain gives zero position error. A motor's *speed* loop, like our car, is type 0 and needs the I term.
 
@@ -179,7 +179,7 @@ You can compute any of the three error constants and design a gain for an accura
 ## Related
 <!-- bite: e746495b-e29c-4143-ae41-26d95b8c1e1b -->
 
-- [[control-theory/19-pid-control-1|19 — PID Control 1: The Three Terms]]: the I term that adds an integrator.
+- [[control-theory/20-pid-control-1|20 — PID Control 1: The Three Terms]]: the I term that adds an integrator.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson

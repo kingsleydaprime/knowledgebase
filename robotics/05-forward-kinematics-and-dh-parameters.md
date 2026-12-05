@@ -76,7 +76,7 @@ $$^{i-1}_{i}T = \begin{bmatrix}
 - **It cannot represent branching** — a humanoid or a hand isn't a serial chain
 - **It's degenerate when consecutive axes are parallel**, where the common normal isn't unique
 
-**What modern practice actually uses:** URDF (in ROS) and similar formats specify each joint with an explicit parent frame, child frame, origin transform and axis. **More verbose, no conventions to get wrong, handles trees, and generated directly from CAD.** → [[robotics/13-ros-and-robot-software|ROS and Robot Software]]
+**What modern practice actually uses:** URDF (in ROS) and similar formats specify each joint with an explicit parent frame, child frame, origin transform and axis. **More verbose, no conventions to get wrong, handles trees, and generated directly from CAD.** → [[robotics/15-ros-and-robot-software|ROS and Robot Software]]
 
 > **Learn DH to read the literature. Use URDF to build the robot.**
 
@@ -131,7 +131,7 @@ More places than "where's the hand":
 
 **Visualisation** — drawing the robot in RViz is forward kinematics at every joint.
 
-**Collision checking** — a planner needs every link's pose, for every candidate configuration, thousands of times per second. **This is why FK performance matters** even though a single evaluation is cheap. → [[robotics/10-motion-planning|Motion Planning]]
+**Collision checking** — a planner needs every link's pose, for every candidate configuration, thousands of times per second. **This is why FK performance matters** even though a single evaluation is cheap. → [[robotics/12-motion-planning|Motion Planning]]
 
 **Inside inverse kinematics** — numerical IK solvers evaluate FK repeatedly to measure error and iterate.
 

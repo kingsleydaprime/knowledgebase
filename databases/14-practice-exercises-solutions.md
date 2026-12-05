@@ -170,7 +170,7 @@ Postgres detects the cycle in the wait-for graph after `deadlock_timeout` (defau
 
 **What (c) gives up, precisely:** with `synchronous_commit = off`, a commit returns *before* the WAL is flushed. You keep **atomicity and consistency** — recovery never leaves a torn transaction — but lose **durability** for a small window (~0.5s). A crash loses recently committed transactions that the client was told had succeeded.
 
-**That's a legitimate trade for analytics and a catastrophic one for payments**, and it should be a deliberate decision recorded somewhere → [[systems-engineering/05-trade-studies|trade studies]].
+**That's a legitimate trade for analytics and a catastrophic one for payments**, and it should be a deliberate decision recorded somewhere → [[systems-engineering/06-trade-studies|trade studies]].
 
 ### 14. Kill it mid-write
 

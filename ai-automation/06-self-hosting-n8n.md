@@ -13,7 +13,7 @@ Self-hosting n8n means running the n8n automation tool on your own server instea
 
 Secondary: cost at volume (cloud plans price per execution), no execution limits, and network access to internal systems a hosted service cannot reach.
 
-**Against it, honestly:** you now operate a stateful service with a database, backups, upgrades, TLS and monitoring. **That is a real, ongoing cost**, and for a small team the cloud plan is frequently the better trade → [[systems-engineering/05-trade-studies|trade studies]].
+**Against it, honestly:** you now operate a stateful service with a database, backups, upgrades, TLS and monitoring. **That is a real, ongoing cost**, and for a small team the cloud plan is frequently the better trade → [[systems-engineering/06-trade-studies|trade studies]].
 
 ## The licence, stated plainly
 <!-- bite: 1051e5b8-0ba3-4945-981d-c9757530927e -->

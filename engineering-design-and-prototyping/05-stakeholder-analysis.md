@@ -183,7 +183,7 @@ You can find a design's stakeholders, place them on the power-interest grid, and
 <!-- bite: bbcaaa20-0e9f-4e90-a637-324736735874 -->
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
-- [[systems-engineering/02-requirements|Requirements]] in systems engineering.
+- [[systems-engineering/03-requirements|Requirements]] in systems engineering.
 
 ## About this lesson
 <!-- bite: 05a389a1-d60b-4514-bbc4-b13832b88281 -->

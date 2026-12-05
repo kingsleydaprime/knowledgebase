@@ -72,7 +72,7 @@ A good requirement is:
 5. **Consistent** with the other requirements: it doesn't contradict them.
 6. **Traceable** to a user need: you can say which need it came from.
 
-"The stand should be strong" is weak; "the stand must hold at least 4 textbooks" is good (it comes from the study desk example in lesson 34).
+"The stand should be strong" is weak; "the stand must hold at least 4 textbooks" is good (it comes from the study desk example in lesson 37).
 
 Writing one requirement well is the first skill. A real product has hundreds, so the next lesson covers the whole process of finding, checking and tracking them.
 
@@ -155,7 +155,7 @@ You can name eight types of requirements, show how each influences a design deci
 <!-- bite: c79720ca-9b65-4266-9c1a-2e686ec33ce0 -->
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
-- [[systems-engineering/02-requirements|Requirements (Systems Engineering)]]: tracing each requirement through a large system.
+- [[systems-engineering/03-requirements|Requirements (Systems Engineering)]]: tracing each requirement through a large system.
 
 ## About this lesson
 <!-- bite: add99c35-db58-46e0-a301-acc33a2d5679 -->

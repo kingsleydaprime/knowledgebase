@@ -224,7 +224,7 @@ Describe the chain of transformations that carries a vertex from the model's own
 - $A = (4, -2, 1, 2)$: $x = 4 > w = 2$, so **$A$ is outside** (it would be at $x_{ndc} = 2$, off the right of the screen). It is clipped.
 - $B = (1, -0.5, 1.5, 2)$: every coordinate lies between $-2$ and 2, so **$B$ is inside**. NDC: $(1/2,\ -0.5/2,\ 1.5/2) = (0.5,\ -0.25,\ 0.75)$. Pixel: $x_{px} = \frac{1.5}{2} \times 1920 = 1440$, $y_{px} = \frac{1.25}{2} \times 1080 = 675$, so **pixel (1440, 675)**, right of centre and a little below the middle.
 
-**Revise:** [[computer-graphics/27-the-transform-pipeline|The Transform Pipeline]], [[computer-graphics/25-how-rendering-works|How Rendering Works]].
+**Revise:** [[computer-graphics/28-the-transform-pipeline|The Transform Pipeline]], [[computer-graphics/25-how-rendering-works|How Rendering Works]].
 
 </details>
 

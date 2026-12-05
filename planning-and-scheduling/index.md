@@ -80,7 +80,13 @@ If you're revising for the SSG 513 exam, the [[planning-and-scheduling/ssg-513-q
 32. [[planning-and-scheduling/32-project-scoring-models|32 — Project Scoring Models]]: ranking projects to choose which to run.
 33. [[planning-and-scheduling/33-bar-charts-line-of-balance-and-time-location-charts|33 — Bar Charts, Line of Balance and Time-Location Charts]]: three ways to draw a schedule against time.
 34. [[planning-and-scheduling/34-the-master-schedule|34 — The Master Schedule]]: the main timetable and the schedules built from it.
-35. [[planning-and-scheduling/35-earned-value|35 — Earned Value]]: measuring whether a project is behind or over budget.
+35. [[planning-and-scheduling/35-ms-project|35 — MS Project]]: coming soon — building, scheduling and tracking a project in Microsoft Project.
+36. [[planning-and-scheduling/36-the-pmt-tool|36 — The PMT Tool]]: coming soon — the project management tool taught in SSG 521.
+37. [[planning-and-scheduling/37-earned-value|37 — Earned Value]]: measuring whether a project is behind or over budget.
+38. [[planning-and-scheduling/38-leadership-and-project-management|38 — Leadership and Project Management]]: coming soon — what a project manager does as a leader.
+39. [[planning-and-scheduling/39-managing-project-teams|39 — Managing Project Teams]]: coming soon — building a team and keeping it working.
+40. [[planning-and-scheduling/40-partnering|40 — Partnering]]: coming soon — working with contractors and other organisations as partners.
+41. [[planning-and-scheduling/41-project-closure|41 — Project Closure]]: coming soon — finishing a project: handover, review and lessons learned.
 
 ### Exam support (SSG 513)
 
@@ -97,7 +103,7 @@ Once you've read the lessons, these are the points worth keeping. Each links to 
 5. **PERT: $t_e = (a + 4m + b)/6$, and add variances along the critical path only.** → [[planning-and-scheduling/18-pert-2|18]]
 6. **Crash only critical activities, cheapest slope first, while the slope is below the daily overhead.** → [[planning-and-scheduling/23-crashing-2|23]]
 7. **A network with times is not a schedule until resources are assigned,** and limited resources usually lengthen a project. → [[planning-and-scheduling/26-resources-2|26]]
-8. **Earned value separates "behind schedule" from "over budget";** negative variances and indices below 1 are bad. → [[planning-and-scheduling/35-earned-value|35]]
+8. **Earned value separates "behind schedule" from "over budget";** negative variances and indices below 1 are bad. → [[planning-and-scheduling/37-earned-value|37]]
 
 ## Related
 

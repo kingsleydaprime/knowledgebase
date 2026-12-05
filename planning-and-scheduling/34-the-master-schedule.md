@@ -133,7 +133,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: e22ec362-0068-4ed5-bc9b-372f6f417ece -->
 
-You can prepare a schedule, name the derived schedules and explain why it must be revised. **Next:** [[planning-and-scheduling/35-earned-value|35 — Earned Value]].
+You can prepare a schedule, name the derived schedules and explain why it must be revised. **Next:** [[planning-and-scheduling/37-earned-value|37 — Earned Value]].
 
 ## Related
 <!-- bite: 6ace2e82-8d27-416c-9f75-54c47688d38f -->

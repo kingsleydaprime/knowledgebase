@@ -236,7 +236,7 @@ Work each one out on paper first, then type your answer.
 ## Practice — independent tasks
 <!-- bite: f706de3e-a1b3-4408-a4dc-cfaf9f1f678e -->
 
-1. **Exam Q5b** — window from $A(-3,1)$ to $C(2,6)$; five lines. Codes first, accept/reject tests, intersections only for lines that pass neither. → [[computer-graphics/36-ssg-511-question-bank|question bank]]
+1. **Exam Q5b** — window from $A(-3,1)$ to $C(2,6)$; five lines. Codes first, accept/reject tests, intersections only for lines that pass neither. → [[computer-graphics/37-ssg-511-question-bank|question bank]]
 2. **Assignment B-7.5** — $P_1(40,15)$–$P_2(75,45)$ and $P_3(70,20)$–$P_4(100,10)$ against window $(50,10)$–$(80,40)$.
 3. **Write `cohen_sutherland(x0, y0, x1, y1, xmin, ymin, xmax, ymax)`** returning the clipped end points, or `None` for a rejected line. **Done when** it gives every result in the three worked bites above, including the rejection of Line 3 after one clip.
 

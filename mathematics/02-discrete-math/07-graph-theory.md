@@ -125,7 +125,7 @@ Recognising these tells you which algorithms apply:
 - **Distributed systems** — the happens-before relation is a DAG, consensus depends on the connectivity of the node graph → [[architecture/04-distributed-systems/03-time-and-ordering|Time and Ordering]]
 - **Social and web graphs** — PageRank is an eigenvector computation on the link graph
 - **ML** — computation graphs for autodiff, and graph neural networks operating on the structure directly
-- **Robotics** — [[robotics/12-localisation-and-slam|graph-based SLAM]] is literally optimising a pose graph
+- **Robotics** — [[robotics/14-localisation-and-slam|graph-based SLAM]] is literally optimising a pose graph
 - **Filesystems** — a tree, except symlinks and hard links make it a general graph, which is why `find` needs cycle protection
 
 ## Practical notes

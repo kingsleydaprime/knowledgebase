@@ -260,7 +260,7 @@ Work each one out on paper first, then type your answer.
 ## Practice — independent tasks
 <!-- bite: 208958e3-ec15-47ee-a2e3-6169d88ea0d2 -->
 
-From SSG 511 — full wording in the [[computer-graphics/36-ssg-511-question-bank|question bank]]:
+From SSG 511 — full wording in the [[computer-graphics/37-ssg-511-question-bank|question bank]]:
 
 1. **Exam Q1(c), last part** — the first half's control points for the particle from $(0,0,0)$ to $(4,0,2)$ (the first parts are in [[computer-graphics/21-curves-3|Curves 3]]).
 2. **B-9** — $P_0(0,0)$, $P_1(2,0)$, $P_2(0,2)$, $P_3(4,4)$: sketch, de Casteljau $B(\tfrac12)$, sketch the curve with end slopes.

@@ -93,9 +93,9 @@ The first column is $1,\ 3,\ (6-K)/3,\ K$. All positive needs $K > 0$ and $6 - K
 
 $$0 < K < 6$$
 
-At $K = 6$ the $s^1$ row is all zero: the poles sit on the imaginary axis and the loop oscillates steadily. That gain is called the **ultimate gain** $K_u$. Remember it: Ziegler–Nichols tuning in lesson 20 starts from exactly this number. The row above gives the **auxiliary equation** $3s^2 + K = 0$, so $3s^2 + 6 = 0$ and $s = \pm j\sqrt{2}$. The loop oscillates at $\omega = 1.414$ rad/s, a period $T_u = 2\pi/1.414 = 4.44$ s.
+At $K = 6$ the $s^1$ row is all zero: the poles sit on the imaginary axis and the loop oscillates steadily. That gain is called the **ultimate gain** $K_u$. Remember it: Ziegler–Nichols tuning in lesson 21 starts from exactly this number. The row above gives the **auxiliary equation** $3s^2 + K = 0$, so $3s^2 + 6 = 0$ and $s = \pm j\sqrt{2}$. The loop oscillates at $\omega = 1.414$ rad/s, a period $T_u = 2\pi/1.414 = 4.44$ s.
 
-So Routh gives these numbers on paper, without having to drive a real plant into oscillation. In lesson 20 you'll see that this is exactly what a PID tuning recipe needs.
+So Routh gives these numbers on paper, without having to drive a real plant into oscillation. In lesson 21 you'll see that this is exactly what a PID tuning recipe needs.
 
 ## Stability isn't yes or no
 <!-- bite: 29f90074-cf10-4207-a329-12dfe9963f45 -->
@@ -104,7 +104,7 @@ Knowing a loop is stable tells you surprisingly little. A pole at $-0.001$ is st
 
 What you need is a **margin**: how much can the plant change before stability is lost? With the loop above, running at $K = 2$ leaves a factor of 3 before $K_u = 6$. That factor is called the **gain margin**.
 
-Lesson 21 shows the poles moving as $K$ grows, which lets you see how close the loop is to the edge. The systematic answer, gain and phase margin read off a frequency plot, comes in lessons 25 and 27, and that's what working engineers design against.
+Lesson 22 shows the poles moving as $K$ grows, which lets you see how close the loop is to the edge. The systematic answer, gain and phase margin read off a frequency plot, comes in lessons 26 and 28, and that's what working engineers design against.
 
 ## Common pitfalls
 <!-- bite: 113f9774-960d-404b-b73a-710565c3f4b2 -->
@@ -177,8 +177,8 @@ You can test stability with Routh and find the stable gain range and the ultimat
 ## Related
 <!-- bite: fee6d490-963c-4a98-9f3a-1e30d6cabe08 -->
 
-- [[control-theory/20-pid-control-2|20 — PID Control 2: Tuning and Implementation]]: the ultimate gain in Ziegler–Nichols.
-- [[control-theory/52-lyapunov-stability-1|52 — Lyapunov Stability 1: What Stable Means]]: what stability means for nonlinear systems.
+- [[control-theory/21-pid-control-2|21 — PID Control 2: Tuning and Implementation]]: the ultimate gain in Ziegler–Nichols.
+- [[control-theory/54-lyapunov-stability-1|54 — Lyapunov Stability 1: What Stable Means]]: what stability means for nonlinear systems.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson

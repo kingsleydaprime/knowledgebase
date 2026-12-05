@@ -502,6 +502,10 @@ The vault and the EruditeMe platform use these five words, and each one means on
 4. **Course**: A course is a short, ordered list of lessons picked from any subjects, with one promise: "after this, you can do X". It holds no lessons of its own, only links to them, so one lesson can sit in many courses. For example, "Structure a Backend Properly" links six lessons from `backend/` and `concepts/`. A course has no dates and no owner.
 5. **Study plan**: A study plan is one person putting one or more courses on their own calendar, with a pace, start date and reason. For example, "4 bites a day, weekdays, from Monday, to explain backend structure in interviews". Study plans are personal: in the vault they live in `learning/`, and on the platform they are a per-user setting.
 
+**Stub lessons.** A lesson that is planned but not written yet is a stub: a numbered lesson file whose frontmatter has `status: stub` (and no `kind:`), with only its `# Title`, one bold line "**Not written yet. This lesson will cover …**" and `## About this lesson` saying where it was planned from. It sits at its proper place in the reading order and is listed in the index like any lesson. EruditeMe shows it greyed as "Coming soon": not openable, no bites, left out of progress, pace and streak. Links to it show as plain text. To write it, fill in the lesson and delete the `status: stub` line; its id carries over. `lesson-order.py` and `long-bites.py` skip stubs.
+
+**Guide pages.** A page with `kind: guide` (like the courses in `old-unilag-systems-engineering/`) only lists links to lessons in other subjects. It gets a page id but no bites or quiz, and EruditeMe shows it in its reading view as "Guide · links to lessons".
+
 Older text in the vault says "course index" where it means a **subject** index, and SWE 101–103 are study plans with their courses built in. Both get renamed as files are revised.
 
 ## Fitting a bite on one screen

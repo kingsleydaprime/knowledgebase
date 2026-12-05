@@ -280,7 +280,7 @@ Work each one out on paper first, then type your answer.
 ## Practice — independent tasks
 <!-- bite: 13d731c6-802d-4c94-8efa-087d4137fc11 -->
 
-From SSG 511 (see the [[computer-graphics/36-ssg-511-question-bank|question bank]] for the full wording):
+From SSG 511 (see the [[computer-graphics/37-ssg-511-question-bank|question bank]] for the full wording):
 
 1. **Exam Q2** — draw the subdivided square's image under the 60° rotation, the matrix $\begin{pmatrix}1&0&0\\1&3&0\\0&0&1\end{pmatrix}$, and $\begin{pmatrix}1&0&0.5\\0&1&0\\0&0&1\end{pmatrix}$. Transform the midpoints too.
 2. **Assignment B-3** — translate, rotate, rotate-about-a-point, and **recover an affine matrix from three point pairs** (six unknowns, six equations).

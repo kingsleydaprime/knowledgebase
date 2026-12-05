@@ -122,7 +122,7 @@ into the analog transfer function. This is **the trapezoidal rule applied to a s
 | Fixable by | pre-warping the design frequencies | nothing — it is inherent |
 | Safe for high-pass? | yes | **no** |
 
-**Bilinear is the default**, and impulse invariance is reached for only when matching the time-domain response matters more than the frequency response. The same bilinear substitution is how a continuous PID controller becomes a difference equation — see [[control-theory/44-digital-control-1|digital control]], which does it from the control side.
+**Bilinear is the default**, and impulse invariance is reached for only when matching the time-domain response matters more than the frequency response. The same bilinear substitution is how a continuous PID controller becomes a difference equation — see [[control-theory/45-digital-control-1|digital control]], which does it from the control side.
 
 ## Related
 <!-- bite: 3f1ba2ca-5cb8-4ff3-965f-0aedcacf351b -->

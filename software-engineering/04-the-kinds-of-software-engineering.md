@@ -66,7 +66,7 @@ Frequently confused with embedded; **not the same thing.**
 
 **The consequence people find counterintuitive: you optimise for predictability, not speed.** A function that always takes 1 ms is better than one averaging 0.1 ms with an occasional 5 ms spike. That's why hard real-time systems avoid garbage collection, dynamic allocation, and unbounded loops — and why **worst-case execution time** analysis is a discipline in itself.
 
-**Safety-critical** adds regulation: DO-178C (avionics), ISO 26262 (automotive), IEC 62304 (medical). Certification means traceability from requirement to test for every line, restricted language subsets (MISRA C), mandated static analysis, and independent review. **Slow, expensive, and appropriate** → [[systems-engineering/08-risk-and-failure-analysis|risk and failure analysis]].
+**Safety-critical** adds regulation: DO-178C (avionics), ISO 26262 (automotive), IEC 62304 (medical). Certification means traceability from requirement to test for every line, restricted language subsets (MISRA C), mandated static analysis, and independent review. **Slow, expensive, and appropriate** → [[systems-engineering/09-risk-and-failure-analysis|risk and failure analysis]].
 
 ## The others, briefly
 <!-- bite: 865aaaf3-cc48-4f41-8625-c547000e79fc -->

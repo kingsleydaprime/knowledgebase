@@ -49,7 +49,7 @@ Draw a slanted line on squared paper by colouring whole squares, then step back:
 
 1. **Higher resolution.** More, smaller pixels make smaller steps. It works, but costs memory and time.
 2. **Area sampling** (shading the in-between pixels). **Set each pixel's intensity in proportion to how much of it the line covers.** A line covering 30% of a pixel gives it 30% of the line's intensity — shades of grey on a monochrome screen, or shades of the line colour. **Wu's line algorithm** is the well-known example.
-3. **Supersampling.** Compute the image at higher resolution (say 4 samples per pixel), then average each pixel's samples. Simple and works for any shape, but cost multiplies with the sample count. **MSAA** is the cheaper hardware version that takes extra samples only near edges → [[computer-graphics/28-rasterisation|note 28]].
+3. **Supersampling.** Compute the image at higher resolution (say 4 samples per pixel), then average each pixel's samples. Simple and works for any shape, but cost multiplies with the sample count. **MSAA** is the cheaper hardware version that takes extra samples only near edges → [[computer-graphics/29-rasterisation|note 29]].
 4. **Pixel phasing** (smoothing). The output device shifts pixel positions by fractions of a pixel, adjusting dot size and horizontal alignment so lines and curves land more exactly.
 
 **Trade-off:** antialiased lines look smoother but also **softer (fuzzier)**, and need more computation.
@@ -150,7 +150,7 @@ You can explain why jaggies happen, describe four ways to soften them, and work 
 ## Related
 <!-- bite: b087abd8-e669-422e-9ca7-f5fcb9682d60 -->
 
-- [[computer-graphics/28-rasterisation|Rasterisation]] — MSAA and the modern versions of these methods
+- [[computer-graphics/29-rasterisation|Rasterisation]] — MSAA and the modern versions of these methods
 - [[computer-graphics/25-how-rendering-works|How Rendering Works]] — rendering as sampling, the signal-processing view
 - [[computer-graphics/index|Computer graphics map]]
 

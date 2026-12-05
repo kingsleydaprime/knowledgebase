@@ -111,7 +111,7 @@ The unglamorous but critical part: **an ambiguous metric definition means every 
 - [[data-analysis/04-exploratory-and-diagnostic-analysis|diagnostic analysis]] — walking the metric tree to explain a change
 - [[data-analysis/05-product-and-business-analytics|product and business analytics]] — the specific product metrics
 - [[data-analysis/07-dashboards-and-bi|dashboards and BI]] — where metrics get surfaced (and their definitions live)
-- [[systems-engineering/05-trade-studies|trade studies]] — weighting criteria, the same "what do we optimise" problem
+- [[systems-engineering/06-trade-studies|trade studies]] — weighting criteria, the same "what do we optimise" problem
 
 ## About this lesson
 <!-- bite: fe252f14-def9-4bf2-a4ec-7cdaf8b56afb -->

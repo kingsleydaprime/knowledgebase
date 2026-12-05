@@ -55,7 +55,7 @@ To find where the ray hits something, you **solve for $t$**. A ray from $O = (0,
 ## Which hit the camera sees
 <!-- bite: 6a43648f-b5f0-46f4-986f-1f281e389e28 -->
 
-A ray only goes forward, so only $t > 0$ counts: a hit at negative $t$ is behind the camera. And when a ray crosses several things, the nearest one hides the others. So every intersection test in [[computer-graphics/32-ray-tracing-and-path-tracing|ray tracing]] comes down to one rule: **keep the smallest positive $t$**.
+A ray only goes forward, so only $t > 0$ counts: a hit at negative $t$ is behind the camera. And when a ray crosses several things, the nearest one hides the others. So every intersection test in [[computer-graphics/33-ray-tracing-and-path-tracing|ray tracing]] comes down to one rule: **keep the smallest positive $t$**.
 
 For example, a ray meets a sphere at $t = -2$ and $t = 3$, and a wall at $t = 5$. The hit at $-2$ is behind the camera; of the rest, $t = 3$ is nearest. The camera sees the sphere.
 
@@ -68,7 +68,7 @@ $$\text{colour} = \alpha_1 C_1 + \alpha_2 C_2 + \alpha_3 C_3$$
 
 ![Barycentric coordinates: a point P inside triangle with corners A, B and C splits it into three smaller triangles, and each weight is the area of the triangle opposite a corner divided by the whole area.](images/barycentric-weights.svg)
 
-Worked: corners red $(255, 0, 0)$, green $(0, 255, 0)$ and blue $(0, 0, 255)$, and a pixel with weights $0.5, 0.3, 0.2$. Its colour is $(0.5 \times 255,\ 0.3 \times 255,\ 0.2 \times 255) = (127.5, 76.5, 51)$. Texture positions and normals are blended the same way → [[computer-graphics/28-rasterisation|Rasterisation]].
+Worked: corners red $(255, 0, 0)$, green $(0, 255, 0)$ and blue $(0, 0, 255)$, and a pixel with weights $0.5, 0.3, 0.2$. Its colour is $(0.5 \times 255,\ 0.3 \times 255,\ 0.2 \times 255) = (127.5, 76.5, 51)$. Texture positions and normals are blended the same way → [[computer-graphics/29-rasterisation|Rasterisation]].
 
 ## The big picture
 <!-- bite: e6d4ccc1-5b21-4d3a-8575-eb9f88f52cb9 -->
@@ -173,7 +173,7 @@ You can say where graphics uses part of the range of $t$, lerp a colour, solve a
 - [[mathematics/04-linear-algebra/02-vectors/02-vectors-2|Vectors 2 (maths)]]: the line between two points
 - [[computer-graphics/19-curves-1|Curves 1]]: the same formula, used three times, makes a curve
 - [[computer-graphics/16-clipping-2|Clipping 2]]: Liang–Barsky works with the range of $t$
-- [[computer-graphics/28-rasterisation|Rasterisation]]: barycentric blending, pixel by pixel
+- [[computer-graphics/29-rasterisation|Rasterisation]]: barycentric blending, pixel by pixel
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

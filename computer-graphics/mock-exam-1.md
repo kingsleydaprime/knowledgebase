@@ -240,7 +240,7 @@ About 1 mark a step; a full answer covers most of these.
 
 The jet breaks up because of the Rayleigh–Plateau instability: surface tension amplifies the periodic disturbance until the jet pinches off into droplets.
 
-**Revise:** [[computer-graphics/37-comsol-ink-jet-breakup|COMSOL: Modelling Ink Jet Breakup]].
+**Revise:** [[computer-graphics/38-comsol-ink-jet-breakup|COMSOL: Modelling Ink Jet Breakup]].
 
 </details>
 
@@ -369,4 +369,4 @@ for px in bresenham(x0, y0, x1, y1):
 
 ## About this paper
 
-This is the real SSG 511 first-semester exam for 2025/2026, in its original order, wording and marks. Question 3 was not in the lecture notes: its answer comes from a published COMSOL inkjet paper, written up in [[computer-graphics/37-comsol-ink-jet-breakup|note 37]]. The square in Question 2 was a figure in the paper; its vertices and dividing lines are written into the question here. Every number in the worked answers, and every answer picture, is computed and checked by `scripts/diagrams/cg_papers.py`.
+This is the real SSG 511 first-semester exam for 2025/2026, in its original order, wording and marks. Question 3 was not in the lecture notes: its answer comes from a published COMSOL inkjet paper, written up in [[computer-graphics/38-comsol-ink-jet-breakup|note 38]]. The square in Question 2 was a figure in the paper; its vertices and dividing lines are written into the question here. Every number in the worked answers, and every answer picture, is computed and checked by `scripts/diagrams/cg_papers.py`.

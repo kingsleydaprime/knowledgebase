@@ -149,7 +149,7 @@ A real robot has many frames, and they form a tree:
 
 **The transform between any two frames is the product along the path**, inverting where you travel against an edge. Finding `camera → tool0` means going up to `base_link` and back down.
 
-**This is exactly what ROS's `tf2` does**, and it does one more important thing: **it buffers transforms with timestamps**, so you can ask "where was the camera relative to the gripper *at the moment that image was captured*". Because sensors have latency and the robot moved in the meantime, using the current transform for an old measurement is wrong — and this is a subtle, real, and very common source of error. → [[robotics/13-ros-and-robot-software|ROS and Robot Software]]
+**This is exactly what ROS's `tf2` does**, and it does one more important thing: **it buffers transforms with timestamps**, so you can ask "where was the camera relative to the gripper *at the moment that image was captured*". Because sensors have latency and the robot moved in the meantime, using the current transform for an old measurement is wrong — and this is a subtle, real, and very common source of error. → [[robotics/15-ros-and-robot-software|ROS and Robot Software]]
 
 ## Conventions to pin down
 <!-- bite: ae0c6b9c-c53a-4c56-b8f4-cc6f5af39a31 -->

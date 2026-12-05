@@ -71,7 +71,7 @@ src/
 
 **Keep business logic out of `ui/`.** A `Button` that knows about orders isn't a primitive. The test: could you copy `ui/` into another product unchanged?
 
-**Enforce the boundaries.** Features shouldn't import each other's internals — ESLint rules (`no-restricted-imports`) make that mechanical rather than a code-review argument → [[systems-engineering/04-architecture-and-interfaces|interfaces]].
+**Enforce the boundaries.** Features shouldn't import each other's internals — ESLint rules (`no-restricted-imports`) make that mechanical rather than a code-review argument → [[systems-engineering/05-architecture-and-interfaces|interfaces]].
 
 ## The patterns worth knowing
 <!-- bite: 028e97a7-c3fe-4888-bf52-7513cb4e4c7c -->

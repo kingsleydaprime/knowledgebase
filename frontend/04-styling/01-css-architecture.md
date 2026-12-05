@@ -108,7 +108,7 @@ Screen is `1 - (1-source)(1-backdrop)`, so a source of `0` returns the backdrop 
 
 **Semantic names survive a rebrand; literal ones don't.** `--blue-500` used for a warning is a lie the day the brand changes.
 
-**Tokens are the boundary between design and code**, and they're what design-system tooling (Style Dictionary, Figma variables) exchanges → [[systems-engineering/04-architecture-and-interfaces|interfaces]].
+**Tokens are the boundary between design and code**, and they're what design-system tooling (Style Dictionary, Figma variables) exchanges → [[systems-engineering/05-architecture-and-interfaces|interfaces]].
 
 ## Responsive, and the two habits
 <!-- bite: d3bc510e-d86c-4070-a6d7-b6e389c9dfd5 -->

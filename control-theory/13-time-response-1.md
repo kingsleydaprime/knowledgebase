@@ -102,7 +102,7 @@ Remember this one: **$\zeta \approx 0.7$ is the classic design target**: about 5
 ## Reading the poles
 <!-- bite: 6a4bf68b-f8ad-4672-8976-2123a832db14 -->
 
-A pole's position in the s-plane carries both numbers, and once you can read it, pole placement (lesson 35) becomes intuitive.
+A pole's position in the s-plane carries both numbers, and once you can read it, pole placement (lesson 36) becomes intuitive.
 
 ![A complex pole drawn in the s-plane: its distance from the origin is the natural frequency, the angle theta from the negative real axis has cosine equal to the damping ratio, its horizontal distance from the imaginary axis is zeta times omega n, which sets the decay rate, and its height is the damped frequency.](images/ct-pole-geometry.svg)
 
@@ -240,7 +240,7 @@ You can sketch first- and second-order step responses and calculate the four spe
 <!-- bite: 10eeb856-c904-4c16-bd1f-070ef0b67ec5 -->
 
 - [[control-theory/03-modelling-1|03 — Modelling 1: From Physics to Transfer Functions]]: where poles come from.
-- [[control-theory/21-root-locus-1|21 — Root Locus 1: Sketching the Locus]]: moving poles on purpose.
+- [[control-theory/22-root-locus-1|22 — Root Locus 1: Sketching the Locus]]: moving poles on purpose.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson

@@ -1,0 +1,55 @@
+---
+id: 4e912ed7-b990-40e9-a138-5ead9904e81f
+kind: guide
+---
+
+# SSG 537: Human Factors Engineering and Ergonomics
+
+**This page lists every topic in SSG 537's course outline, and each topic links to the lesson that teaches it.**
+
+- **Level:** 500 Level, first semester
+- **Units:** 3 (The level table gives 3 units; the course outline gives 2.)
+- **Status:** Elective (Industrial and Management Engineering)
+
+## Topics
+
+1. [[human-factors-and-ergonomics/01-what-ergonomics-is|What ergonomics is]]
+2. [[human-factors-and-ergonomics/01-what-ergonomics-is|The history of ergonomics]]
+3. [[human-factors-and-ergonomics/01-what-ergonomics-is|The benefits of ergonomics]]
+4. [[human-factors-and-ergonomics/02-the-science-behind-ergonomics|The scientific foundation of ergonomics]]
+5. [[human-factors-and-ergonomics/02-the-science-behind-ergonomics|The principles of ergonomics]]
+6. [[human-factors-and-ergonomics/03-designing-human-work-and-human-technology-systems|Designing human-work systems]]
+7. [[human-factors-and-ergonomics/03-designing-human-work-and-human-technology-systems|Designing human-technology systems]]
+8. [[human-factors-and-ergonomics/04-work-method-analysis|Work method analysis]]
+9. [[human-factors-and-ergonomics/06-time-standards|Developing time standards]]
+10. [[human-factors-and-ergonomics/07-designing-manual-work|Manual work design]]
+11. [[human-factors-and-ergonomics/08-workstation-design|Workstation design]]
+12. [[human-factors-and-ergonomics/09-equipment-tool-and-control-design|Equipment design]]
+13. [[human-factors-and-ergonomics/09-equipment-tool-and-control-design|Tool design]]
+14. [[human-factors-and-ergonomics/09-equipment-tool-and-control-design|Control design]]
+15. [[human-factors-and-ergonomics/10-work-environment-1|Noise]]
+16. [[human-factors-and-ergonomics/11-work-environment-2|Illumination]]
+17. [[human-factors-and-ergonomics/12-work-environment-3|Climate]]
+18. [[human-factors-and-ergonomics/12-work-environment-3|Ventilation]]
+19. [[human-factors-and-ergonomics/10-work-environment-1|Vibration]]
+20. [[human-factors-and-ergonomics/13-work-environment-4|Radiation]]
+21. [[human-factors-and-ergonomics/13-work-environment-4|Chemical substances]]
+22. [[human-factors-and-ergonomics/14-occupational-health-and-safety|Occupational health and safety]]
+23. [[human-factors-and-ergonomics/15-cognitive-work-design-1|Information coding]]
+24. [[human-factors-and-ergonomics/15-cognitive-work-design-1|Display design]]
+25. [[human-factors-and-ergonomics/16-cognitive-work-design-2|Human-computer interaction]]
+26. [[human-factors-and-ergonomics/16-cognitive-work-design-2|User experience]]
+27. [[human-factors-and-ergonomics/05-time-and-motion-studies|Time and motion studies]]
+28. [[human-factors-and-ergonomics/17-shiftwork-and-working-hours|Shiftwork]]
+29. [[human-factors-and-ergonomics/17-shiftwork-and-working-hours|Working hours]]
+30. [[human-factors-and-ergonomics/18-ergonomics-problem-solving-tools|Problem-solving tools]]
+31. [[human-factors-and-ergonomics/19-designing-products-for-a-global-market|Consumer product design for a global market]]
+32. [[human-factors-and-ergonomics/19-designing-products-for-a-global-market|Human factors and user desires across cultures]]
+33. [[human-factors-and-ergonomics/20-visual-inspection-and-industrial-applications|Visual inspection]]
+34. [[human-factors-and-ergonomics/20-visual-inspection-and-industrial-applications|Other industrial applications]]
+
+## About this page
+
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet.
+
+Back to [[old-unilag-systems-engineering/index|all courses]].

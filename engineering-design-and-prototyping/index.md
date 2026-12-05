@@ -20,7 +20,7 @@ By the end you will be able to:
 
 ## Where to start
 
-No special background is needed. **Start with 01** and read in order: lessons 01 to 03 set the frame, and from 04 each lesson takes the next step of the design process, from defining the problem to testing, making and reporting the design. Lessons 34 to 36 put every step together on one real problem.
+No special background is needed. **Start with 01** and read in order: lessons 01 to 03 set the frame, and from 04 each lesson takes the next step of the design process, from defining the problem to testing, making and reporting the design. Lessons 37 to 36 put every step together on one real problem.
 
 If you're revising for the SSG 532 exam, the [[engineering-design-and-prototyping/ssg-532-question-bank|question bank]] points each exam question to its lesson.
 
@@ -61,34 +61,37 @@ If you're revising for the SSG 532 exam, the [[engineering-design-and-prototypin
 ### Part 6: Detailed design
 
 20. [[engineering-design-and-prototyping/20-cad-and-simulation|20 — CAD and Simulation]]: building the design as an exact computer model, and testing it on screen before making it.
-21. [[engineering-design-and-prototyping/21-engineering-drawings-and-dfma|21 — Engineering Drawings and DFMA]]: telling a factory exactly what to make, and making it easy to make.
-22. [[engineering-design-and-prototyping/22-materials-polymers-and-frames|22 — Materials: Polymers and Frames]]: two families of plastic, and picking a material for a bicycle frame.
-23. [[engineering-design-and-prototyping/23-factor-of-safety|23 — Factor of Safety]]: making parts stronger than they need to be, and by how much.
-24. [[engineering-design-and-prototyping/24-embedded-electronics-and-mechatronics|24 — Embedded Electronics and Mechatronic Integration]]: sensors, a small computer and motors working together inside one product.
+21. [[engineering-design-and-prototyping/21-cad-packages-autodesk|21 — CAD Packages: Autodesk]]: coming soon — AutoCAD, Inventor and Fusion 360, and what each is for.
+22. [[engineering-design-and-prototyping/22-multi-objective-design-optimisation|22 — Multi-Objective Design Optimisation]]: coming soon — improving a design against several goals at once, and the Pareto front.
+23. [[engineering-design-and-prototyping/23-engineering-drawings-and-dfma|23 — Engineering Drawings and DFMA]]: telling a factory exactly what to make, and making it easy to make.
+24. [[engineering-design-and-prototyping/24-materials-polymers-and-frames|24 — Materials: Polymers and Frames]]: two families of plastic, and picking a material for a bicycle frame.
+25. [[engineering-design-and-prototyping/25-factor-of-safety|25 — Factor of Safety]]: making parts stronger than they need to be, and by how much.
+26. [[engineering-design-and-prototyping/26-embedded-electronics-and-mechatronics|26 — Embedded Electronics and Mechatronic Integration]]: sensors, a small computer and motors working together inside one product.
 
 ### Part 7: Prototyping and fabrication
 
-25. [[engineering-design-and-prototyping/25-prototyping-and-testing-protocols|25 — Prototyping and Testing Protocols]]: rough models, real models, and the tests that decide pass or fail.
-26. [[engineering-design-and-prototyping/26-rapid-prototyping|26 — Rapid Prototyping]]: 3D printing, CNC machining and laser cutting, and which to use when.
+27. [[engineering-design-and-prototyping/27-prototyping-and-testing-protocols|27 — Prototyping and Testing Protocols]]: rough models, real models, and the tests that decide pass or fail.
+28. [[engineering-design-and-prototyping/28-rapid-prototyping|28 — Rapid Prototyping]]: 3D printing, CNC machining and laser cutting, and which to use when.
+29. [[engineering-design-and-prototyping/29-cam-programming|29 — CAM Programming]]: coming soon — turning a CAD model into toolpaths and G-code for a CNC machine.
 
 ### Part 8: Making it safe and proving it works
 
-27. [[engineering-design-and-prototyping/27-failure-mode-and-effects-analysis|27 — Failure Mode and Effects Analysis]]: finding how a design could fail, and which failure to fix first.
-28. [[engineering-design-and-prototyping/28-reliability|28 — Reliability]]: how likely a product is to keep working, and how to design that in.
-29. [[engineering-design-and-prototyping/29-safety-and-risk|29 — Safety and Risk]]: finding how a product could hurt someone, and removing the danger in the right order.
-30. [[engineering-design-and-prototyping/30-verification-validation-and-testing|30 — Verification, Validation and Testing]]: proving the design meets its requirements and suits its users.
+30. [[engineering-design-and-prototyping/30-failure-mode-and-effects-analysis|30 — Failure Mode and Effects Analysis]]: finding how a design could fail, and which failure to fix first.
+31. [[engineering-design-and-prototyping/31-reliability|31 — Reliability]]: how likely a product is to keep working, and how to design that in.
+32. [[engineering-design-and-prototyping/32-safety-and-risk|32 — Safety and Risk]]: finding how a product could hurt someone, and removing the danger in the right order.
+33. [[engineering-design-and-prototyping/33-verification-validation-and-testing|33 — Verification, Validation and Testing]]: proving the design meets its requirements and suits its users.
 
 ### Part 9: Making it and working as a professional
 
-31. [[engineering-design-and-prototyping/31-manufacturing-processes|31 — Manufacturing Processes]]: moulding, casting, forging, extrusion and sheet metal, and when a mould pays for itself.
-32. [[engineering-design-and-prototyping/32-professional-practice|32 — Professional Practice]]: an engineer's duties, protecting ideas, running the project and keeping records.
-33. [[engineering-design-and-prototyping/33-technical-communication|33 — Technical Communication]]: reports, figures and presentations that the right reader can act on.
+34. [[engineering-design-and-prototyping/34-manufacturing-processes|34 — Manufacturing Processes]]: moulding, casting, forging, extrusion and sheet metal, and when a mould pays for itself.
+35. [[engineering-design-and-prototyping/35-professional-practice|35 — Professional Practice]]: an engineer's duties, protecting ideas, running the project and keeping records.
+36. [[engineering-design-and-prototyping/36-technical-communication|36 — Technical Communication]]: reports, figures and presentations that the right reader can act on.
 
 ### Part 10: The whole process on one problem
 
-34. [[engineering-design-and-prototyping/34-study-desk-1|34 — Study Desk 1: Defining the Problem and Choosing a Concept]]: a student study desk stand, from the problem to the chosen idea.
-35. [[engineering-design-and-prototyping/35-study-desk-2|35 — Study Desk 2: Refining, Detailing, Building and Testing]]: the same stand, from the chosen idea to the tests.
-36. [[engineering-design-and-prototyping/36-design-thinking|36 — Design Thinking]]: the five-stage version of the design process many books and teams use.
+37. [[engineering-design-and-prototyping/37-study-desk-1|37 — Study Desk 1: Defining the Problem and Choosing a Concept]]: a student study desk stand, from the problem to the chosen idea.
+38. [[engineering-design-and-prototyping/38-study-desk-2|38 — Study Desk 2: Refining, Detailing, Building and Testing]]: the same stand, from the chosen idea to the tests.
+39. [[engineering-design-and-prototyping/39-design-thinking|39 — Design Thinking]]: the five-stage version of the design process many books and teams use.
 
 ### Exam support (SSG 532)
 
@@ -105,10 +108,10 @@ Once you've read the lessons, these are the points worth keeping. Each links to 
 5. **Weighted totals are weight × score, added up.** Show the working, because even lecture slides get it wrong. → [[engineering-design-and-prototyping/13-concept-selection-3|13]]
 6. **Basic needs come before delight.** A delightful product that misses a basic need still fails. → [[engineering-design-and-prototyping/12-concept-selection-2|12]]
 7. **Most of a product's impact can come from how it's used, not what it's made of.** → [[engineering-design-and-prototyping/19-considerations-of-good-design-3|19]]
-8. **Find failures on paper, where they're cheap.** FMEA ranks them by severity × occurrence × detection. → [[engineering-design-and-prototyping/27-failure-mode-and-effects-analysis|27]]
-9. **Parts in series multiply their reliabilities,** so every extra part lowers reliability; parallel spares raise it. → [[engineering-design-and-prototyping/28-reliability|28]]
-10. **Design the hazard out before you reach for a warning label.** → [[engineering-design-and-prototyping/29-safety-and-risk|29]]
-11. **Verification: built right. Validation: built the right thing.** A design can pass every requirement and still fail its users. → [[engineering-design-and-prototyping/30-verification-validation-and-testing|30]]
+8. **Find failures on paper, where they're cheap.** FMEA ranks them by severity × occurrence × detection. → [[engineering-design-and-prototyping/30-failure-mode-and-effects-analysis|30]]
+9. **Parts in series multiply their reliabilities,** so every extra part lowers reliability; parallel spares raise it. → [[engineering-design-and-prototyping/31-reliability|31]]
+10. **Design the hazard out before you reach for a warning label.** → [[engineering-design-and-prototyping/32-safety-and-risk|32]]
+11. **Verification: built right. Validation: built the right thing.** A design can pass every requirement and still fail its users. → [[engineering-design-and-prototyping/33-verification-validation-and-testing|33]]
 
 ## Related
 

@@ -171,7 +171,7 @@ You can name the four selection skills, build a Pugh matrix, and calculate its w
 <!-- bite: 68b83153-a63f-45cf-8b0d-d9dc8dfba493 -->
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
-- [[systems-engineering/05-trade-studies|Trade Studies]]: comparing design options fairly, from the systems engineering side.
+- [[systems-engineering/06-trade-studies|Trade Studies]]: comparing design options fairly, from the systems engineering side.
 
 ## About this lesson
 <!-- bite: e756b4b6-8bf2-4ff2-b4ee-f0178a5bae08 -->

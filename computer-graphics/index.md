@@ -68,25 +68,27 @@ Read Part 2 in order too. 25 gives the map: the two ways to draw a 3D scene. 26 
 
 25. [[computer-graphics/25-how-rendering-works|25 — How Rendering Works]]: the two ways to turn a 3D scene into a flat picture, and the one equation both are trying to solve.
 26. [[computer-graphics/26-geometry-and-meshes|26 — Geometry and Meshes]]: how 3D shapes are stored as many small triangles, and other ways to describe them.
-27. [[computer-graphics/27-the-transform-pipeline|27 — The Transform Pipeline]]: the steps that carry a 3D object from where it sits in the world to a spot on your screen.
-28. [[computer-graphics/28-rasterisation|28 — Rasterisation]]: how a graphics card fills in triangles pixel by pixel, and keeps track of what's in front.
-29. [[computer-graphics/29-shading-and-lighting|29 — Shading and Lighting]]: how light and materials decide each pixel's colour, so metal looks like metal and wood like wood.
-30. [[computer-graphics/30-textures-and-sampling|30 — Textures and Sampling]]: wrapping images around 3D shapes, and keeping them sharp but not shimmering.
-31. [[computer-graphics/31-the-gpu-graphics-pipeline|31 — The GPU Graphics Pipeline]]: how a graphics card is programmed, and which tools to learn it with.
-32. [[computer-graphics/32-ray-tracing-and-path-tracing|32 — Ray Tracing and Path Tracing]]: following rays of light around a scene, the way films get realistic lighting.
-33. [[computer-graphics/33-animation-and-simulation|33 — Animation and Simulation]]: making things move: turning smoothly, bending characters, and simple physics.
+27. [[computer-graphics/27-procedural-modelling|27 — Procedural Modelling]]: coming soon — building shapes, terrain and motion from rules and noise instead of by hand.
+28. [[computer-graphics/28-the-transform-pipeline|28 — The Transform Pipeline]]: the steps that carry a 3D object from where it sits in the world to a spot on your screen.
+29. [[computer-graphics/29-rasterisation|29 — Rasterisation]]: how a graphics card fills in triangles pixel by pixel, and keeps track of what's in front.
+30. [[computer-graphics/30-shading-and-lighting|30 — Shading and Lighting]]: how light and materials decide each pixel's colour, so metal looks like metal and wood like wood.
+31. [[computer-graphics/31-textures-and-sampling|31 — Textures and Sampling]]: wrapping images around 3D shapes, and keeping them sharp but not shimmering.
+32. [[computer-graphics/32-the-gpu-graphics-pipeline|32 — The GPU Graphics Pipeline]]: how a graphics card is programmed, and which tools to learn it with.
+33. [[computer-graphics/33-ray-tracing-and-path-tracing|33 — Ray Tracing and Path Tracing]]: following rays of light around a scene, the way films get realistic lighting.
+34. [[computer-graphics/34-animation-and-simulation|34 — Animation and Simulation]]: making things move: turning smoothly, bending characters, and simple physics.
 
 ### Exam support (SSG 511)
 
-36. [[computer-graphics/36-ssg-511-question-bank|36 — SSG 511 Question Bank]]: the exam paper and every assignment question, without answers, each pointing to the note that teaches it.
-37. [[computer-graphics/37-comsol-ink-jet-breakup|37 — COMSOL: Modelling Ink Jet Breakup]]: the model answer to exam question 3. It's about fluids, not graphics, so skip it unless you need it.
-38. [[computer-graphics/38-ssg-511-formula-sheet|38 — SSG 511 Formula Sheet]]: every Part 1 formula on one page.
+35. [[computer-graphics/37-ssg-511-question-bank|37 — SSG 511 Question Bank]]: the exam paper and every assignment question, without answers, each pointing to the note that teaches it.
+36. [[computer-graphics/38-comsol-ink-jet-breakup|38 — COMSOL: Modelling Ink Jet Breakup]]: the model answer to exam question 3. It's about fluids, not graphics, so skip it unless you need it.
+37. [[computer-graphics/39-adobe-graphics-packages|39 — Adobe Graphics Packages]]: coming soon — the Adobe tools used for engineering graphics and their file types.
+38. [[computer-graphics/40-ssg-511-formula-sheet|40 — SSG 511 Formula Sheet]]: every Part 1 formula on one page.
 
 ## Practice
 
-- [[computer-graphics/34-practice-exercises|34 — Practice Exercises]]: twelve exercises, from colouring a shape by hand to writing a small program that draws a picture.
-- [[computer-graphics/35-practice-exercises-solutions|35 — Solutions]]: worked answers. Try first.
-- [[computer-graphics/36-ssg-511-question-bank|36 — SSG 511 Question Bank]]: Part 1's practice. Notes 03, 06, 16 and 22 have small programs to check your answers.
+- [[computer-graphics/35-practice-exercises|35 — Practice Exercises]]: twelve exercises, from colouring a shape by hand to writing a small program that draws a picture.
+- [[computer-graphics/36-practice-exercises-solutions|36 — Solutions]]: worked answers. Try first.
+- [[computer-graphics/37-ssg-511-question-bank|37 — SSG 511 Question Bank]]: Part 1's practice. Notes 03, 06, 16 and 22 have small programs to check your answers.
 - [[build-your-own-shit/22-your-own-ray-tracer|Build your own ray tracer]]: a step-by-step project. You write a program that draws a 3D scene with realistic light, from scratch.
 
 ## Test yourself
@@ -110,10 +112,10 @@ Once you've read the notes, these are the points worth keeping. Each links to wh
 7. **A Bézier curve is the line formula used on lines of lines.** Find a point on each control-polygon line, then a point between those, all at the same t. It bends because the helper points move in different directions. → [[computer-graphics/19-curves-1|19]]
 8. **A smooth curve can be split in half at any point** using a simple averaging trick, which is how computers draw curves. → [[computer-graphics/22-curves-4|22]]
 9. **There are two ways to draw a 3D scene.** Fill in triangles one at a time (fast; used by games), or follow rays of light (slow but realistic; used by films). → [[computer-graphics/25-how-rendering-works|25]]
-10. **The depth buffer won because it needs no sorting.** Each pixel remembers how far away its colour came from, and a nearer object simply replaces it. → [[computer-graphics/28-rasterisation|28]]
-11. **Do lighting maths before converting colours for the screen,** or the picture comes out too dark with washed-out highlights. → [[computer-graphics/29-shading-and-lighting|29]]
-12. **To find out what's slowing a game down, lower the resolution.** If it doesn't get faster, the graphics card isn't the problem. → [[computer-graphics/31-the-gpu-graphics-pipeline|31]]
-13. **Move physics forward in fixed steps,** not "however long the last frame took", or the simulation behaves differently on fast and slow machines. → [[computer-graphics/33-animation-and-simulation|33]]
+10. **The depth buffer won because it needs no sorting.** Each pixel remembers how far away its colour came from, and a nearer object simply replaces it. → [[computer-graphics/29-rasterisation|29]]
+11. **Do lighting maths before converting colours for the screen,** or the picture comes out too dark with washed-out highlights. → [[computer-graphics/30-shading-and-lighting|30]]
+12. **To find out what's slowing a game down, lower the resolution.** If it doesn't get faster, the graphics card isn't the problem. → [[computer-graphics/32-the-gpu-graphics-pipeline|32]]
+13. **Move physics forward in fixed steps,** not "however long the last frame took", or the simulation behaves differently on fast and slow machines. → [[computer-graphics/34-animation-and-simulation|34]]
 
 ## Where to go next
 
@@ -133,5 +135,5 @@ Once you've read the notes, these are the points worth keeping. Each links to wh
 ## About this course
 
 - **Size:** 35 notes, about 54,000 words, including practice, solutions, a question bank and a formula sheet.
-- **History:** Part 2 (modern 3D, notes 22–30, with practice notes 31–32) was written in August 2026. Part 1 (drawing on the screen, notes 01–21) and the exam notes (33–35) were added in November 2026 from the SSG 511 course notes, and the notes were renumbered so the beginner part comes first. Later in November 2026 the one line drawing note was split into six parts (03–08), with more pictures, and the notes after it moved up by five. Then, still in November 2026, vectors were added in three parts (11–13) from a study conversation on vectors and Bézier curves, and the one curves note was split into five parts (16–20), with the conversation's step-by-step Bézier explanation as Curves 1 and 2; the notes after it moved up by seven. Finally, Chaikin's corner-cutting algorithm was promoted to its own lesson (note 15) right before Bézier curves to match the lecture sequence, moving notes 15–34 up by one. On 2026-12-01 the lessons were put in strict building order, so that no lesson uses an idea before it is taught: vectors and 2D transformations (now 11–14) come before clipping (now 15–16), because Clipping 2 uses the dot product and the line formula; meshes (now 26) open Part 2 right after the rendering overview; and every Part 2 lesson now ends with a hand-off to the next. The lesson text was not changed.
+- **History:** Part 2 (modern 3D, notes 22–31, with practice notes 32–33) was written in August 2026. Part 1 (drawing on the screen, notes 01–21) and the exam notes (33–35) were added in November 2026 from the SSG 511 course notes, and the notes were renumbered so the beginner part comes first. Later in November 2026 the one line drawing note was split into six parts (03–08), with more pictures, and the notes after it moved up by five. Then, still in November 2026, vectors were added in three parts (11–13) from a study conversation on vectors and Bézier curves, and the one curves note was split into five parts (16–20), with the conversation's step-by-step Bézier explanation as Curves 1 and 2; the notes after it moved up by seven. Finally, Chaikin's corner-cutting algorithm was promoted to its own lesson (note 15) right before Bézier curves to match the lecture sequence, moving notes 15–35 up by one. On 2026-12-01 the lessons were put in strict building order, so that no lesson uses an idea before it is taught: vectors and 2D transformations (now 11–14) come before clipping (now 15–16), because Clipping 2 uses the dot product and the line formula; meshes (now 26) open Part 2 right after the rendering overview; and every Part 2 lesson now ends with a hand-off to the next. The lesson text was not changed.
 - **Not covered yet:** colour science in depth, smoke and fog, light passing through skin, generating content procedurally, VR and AR, video compression, and drawing text and fonts.

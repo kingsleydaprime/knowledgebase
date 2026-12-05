@@ -88,7 +88,7 @@ A system with several inputs and several outputs (MIMO) is handled the same way,
 
 $$C_1 = T_{11}R_1 + T_{12}R_2, \qquad C_2 = T_{21}R_1 + T_{22}R_2$$
 
-where $T_{ij}$ is the transfer function from input $j$ to output $i$, found with every other input set to zero. Arranged in a matrix, $\mathbf{C} = T(s)\mathbf{R}$: the **transfer function matrix**. The off-diagonal terms are the **coupling** that makes MIMO hard (lesson 02), and state space (lesson 30) is the cleaner way to handle them.
+where $T_{ij}$ is the transfer function from input $j$ to output $i$, found with every other input set to zero. Arranged in a matrix, $\mathbf{C} = T(s)\mathbf{R}$: the **transfer function matrix**. The off-diagonal terms are the **coupling** that makes MIMO hard (lesson 02), and state space (lesson 31) is the cleaner way to handle them.
 
 ## Common pitfalls
 <!-- bite: e29f170f-d9b7-4aaa-889e-7df81ea514bf -->

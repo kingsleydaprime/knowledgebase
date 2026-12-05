@@ -224,7 +224,7 @@ The orange arrow is $D$, one step along the line. Four of those steps reach $x =
 
 ![A line from O (0, 1) in direction D = (1, 0.5) travels until it meets the line x = 4 at t = 4, at the point (4, 3).](../../images/vec-ray-wall.svg)
 
-If only $t > 0$ is allowed, the line starts at $O$ and goes one way only. That half-line is called a **ray**, and [[computer-graphics/32-ray-tracing-and-path-tracing|ray tracing]] is built on finding the smallest positive $t$ where a ray meets something.
+If only $t > 0$ is allowed, the line starts at $O$ and goes one way only. That half-line is called a **ray**, and [[computer-graphics/33-ray-tracing-and-path-tracing|ray tracing]] is built on finding the smallest positive $t$ where a ray meets something.
 
 ## Common pitfalls
 <!-- bite: ec0e4de4-c8d7-4cff-a959-db13deb43a00 -->

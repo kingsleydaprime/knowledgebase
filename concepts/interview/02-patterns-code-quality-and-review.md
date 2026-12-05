@@ -52,7 +52,7 @@ From [[concepts/02-design-patterns/index|design patterns]], [[concepts/01-best-p
 
 **Most useful in practice — Single Responsibility and Dependency Inversion.** SRP as *"one reason to change"* is the one that prevents the 2,000-line service. DI is what makes anything testable.
 
-**The one worth arguing about — Open/Closed.** *"Open for extension, closed for modification"* was formulated when recompiling and redistributing was expensive. **With version control, tests and CI, editing a class is cheap.** Designing extension points speculatively usually produces indirection for variation that never arrives → [[systems-engineering/05-trade-studies|YAGNI]].
+**The one worth arguing about — Open/Closed.** *"Open for extension, closed for modification"* was formulated when recompiling and redistributing was expensive. **With version control, tests and CI, editing a class is cheap.** Designing extension points speculatively usually produces indirection for variation that never arrives → [[systems-engineering/06-trade-studies|YAGNI]].
 
 **Liskov** matters and is usually violated by inheritance that shouldn't exist — the square/rectangle case is really an argument for composition → [[programming-fundamentals/13-objects-and-classes|objects and classes]].
 
@@ -122,7 +122,7 @@ The failure mode is abstracting two things that *look* alike but aren't the same
 **The heuristics worth naming:**
 - **Rule of three** — wait for a third occurrence before extracting; two data points don't establish a pattern
 - **"Duplication is far cheaper than the wrong abstraction"** (Sandi Metz) — the standard formulation, and the one to cite
-- **Ask whether they'd change together.** Two pieces of code that would always change for the same reason are one concept. Coincidentally identical code is two → [[systems-engineering/04-architecture-and-interfaces|cohesion]]
+- **Ask whether they'd change together.** Two pieces of code that would always change for the same reason are one concept. Coincidentally identical code is two → [[systems-engineering/05-architecture-and-interfaces|cohesion]]
 - **Un-abstracting is harder than abstracting**, because callers have accumulated
 
 **The senior point:** DRY is about **knowledge**, not characters — *"every piece of knowledge should have a single authoritative representation."* Two identical validation functions encoding *different business rules* that happen to agree today are not a DRY violation.

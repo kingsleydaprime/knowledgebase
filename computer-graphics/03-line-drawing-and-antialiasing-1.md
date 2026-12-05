@@ -21,7 +21,7 @@ You can use `setpixel(x, y, colour)` on a grid ([[computer-graphics/02-graphics-
 
 Line drawing is the job of choosing which pixels on the screen's grid to light up so that together they look like a straight line. Antialiasing is softening the jagged, staircase edges that this leaves, which is why lines and text on your phone look smooth instead of blocky.
 
-Turning any shape into pixels is called **rasterisation**, and a line is the simplest shape to rasterise. So everything in these six parts, and the circles and filled polygons in [[computer-graphics/09-circle-drawing|notes 09]]–[[computer-graphics/10-polygon-filling|10]], is rasterisation. [[computer-graphics/28-rasterisation|Note 28]] does the same job for the triangles that 3D games are made of.
+Turning any shape into pixels is called **rasterisation**, and a line is the simplest shape to rasterise. So everything in these six parts, and the circles and filled polygons in [[computer-graphics/09-circle-drawing|notes 09]]–[[computer-graphics/10-polygon-filling|10]], is rasterisation. [[computer-graphics/29-rasterisation|Note 29]] does the same job for the triangles that 3D games are made of.
 
 The topic is big, so it comes in six parts, listed next.
 
@@ -442,7 +442,7 @@ Try each one before you open the answer.
 
 1. **$A(20,10)$ to $B(30,18)$ by DDA by hand**, then compare with your program. **Done when** both give 11 pixels, ending at $(30, 18)$.
 
-All of these are collected, with the rest of the paper, in the [[computer-graphics/36-ssg-511-question-bank|question bank]].
+All of these are collected, with the rest of the paper, in the [[computer-graphics/37-ssg-511-question-bank|question bank]].
 
 ## Before moving on
 <!-- bite: a8e0f0e0-f2c7-467c-95cb-71aac51dd315 -->
@@ -453,7 +453,7 @@ You can find $\Delta x$, $\Delta y$ and the slope type, pick the steps, and buil
 <!-- bite: 3118e4a3-e284-4d88-8b64-774cef488570 -->
 
 - [[computer-graphics/04-line-drawing-and-antialiasing-2|Line Drawing and Antialiasing 2]] — where DDA goes wrong
-- [[computer-graphics/38-ssg-511-formula-sheet|Formula sheet]]
+- [[computer-graphics/40-ssg-511-formula-sheet|Formula sheet]]
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

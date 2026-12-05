@@ -169,7 +169,7 @@ Work each one out on paper first, then type your answer.
 <!-- bite: 1159af80-6e84-4dfe-aaa4-7e41189a4383 -->
 
 1. **Supplementary, Chaikin** — run two rounds by hand on the triangle $(0, 0)$, $(8, 0)$, $(4, 8)$, then write a Python function `chaikin(points, rounds)` for closed polygons. **Done when** your program prints the same 6 points after one round as your hand working, and 12 after two.
-2. **The lecturer's version** — check the $\frac{1}{4}$ / $\frac{3}{4}$ rule against your SSG 511 slides ([[computer-graphics/36-ssg-511-question-bank|question bank]]).
+2. **The lecturer's version** — check the $\frac{1}{4}$ / $\frac{3}{4}$ rule against your SSG 511 slides ([[computer-graphics/37-ssg-511-question-bank|question bank]]).
 
 ## Before moving on
 <!-- bite: 893aa978-1db9-40cf-a4ba-a8c23c1bfbdd -->

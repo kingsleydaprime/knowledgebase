@@ -9,7 +9,7 @@ Extra practice questions for the Computer Graphics subject, grouped by topic, ea
 
 **How to use this:** when you finish a topic, try its questions closed-book, on paper, with a calculator and graph paper. Open the solution only after you have an answer, then compare step by step. For timed practice on the real SSG 511 paper, sit [[computer-graphics/mock-exam-1|SSG 511 Mock Exam 1]]; its six questions aren't repeated here.
 
-**Where the questions come from:** the SSG 511 (2025/26) assignment, Parts A and B, and the supplementary questions, labelled with their number; plus new questions written from the lessons, with no label. Four assignment questions are left out because the figures or matrices they need weren't in the source: B-2, B-4(iii), B-5 and B-6(a). [[computer-graphics/36-ssg-511-question-bank|Note 36]] keeps every SSG 511 question, unsolved, for a first attempt.
+**Where the questions come from:** the SSG 511 (2025/26) assignment, Parts A and B, and the supplementary questions, labelled with their number; plus new questions written from the lessons, with no label. Four assignment questions are left out because the figures or matrices they need weren't in the source: B-2, B-4(iii), B-5 and B-6(a). [[computer-graphics/37-ssg-511-question-bank|Note 37]] keeps every SSG 511 question, unsolved, for a first attempt.
 
 ## 01. Screens and display hardware
 
@@ -515,7 +515,7 @@ The transform pipeline, rasterisation, shading, textures, the GPU and ray tracin
 
 ### A point outside the view volume
 
-→ [[computer-graphics/27-the-transform-pipeline|The Transform Pipeline]]
+→ [[computer-graphics/28-the-transform-pipeline|The Transform Pipeline]]
 
 **After projection a vertex has clip coordinates $(4, -2, 1, 2)$. Find its normalised device coordinates. Is it visible?**
 
@@ -527,7 +527,7 @@ Divide by $w = 2$: NDC $= (2, -1, 0.5)$. Visible points have every NDC coordinat
 
 ### Mipmap levels
 
-→ [[computer-graphics/30-textures-and-sampling|Textures and Sampling]]
+→ [[computer-graphics/31-textures-and-sampling|Textures and Sampling]]
 
 **How many levels does a full mipmap chain have for a $1024 \times 1024$ texture, and why do mipmaps reduce shimmering?**
 

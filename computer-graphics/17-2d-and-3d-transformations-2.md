@@ -64,7 +64,7 @@ $$\begin{pmatrix} a_{11} & a_{12} & a_{13} & b_1 \\ a_{21} & a_{22} & a_{23} & b
 | Bottom row | $c_1$ … $c_3$ | **Perspective (projection)** |
 | Bottom-right | $d$ | **Overall uniform scaling** via $W$; 1 for an ordinary matrix |
 
-**A projection shows up as a bottom row that is not $(0, 0, 0, 1)$** — exactly the $-1$ in [[computer-graphics/27-the-transform-pipeline|note 27]]'s perspective matrix.
+**A projection shows up as a bottom row that is not $(0, 0, 0, 1)$** — exactly the $-1$ in [[computer-graphics/28-the-transform-pipeline|note 28]]'s perspective matrix.
 
 ## Worked: rotation about an arbitrary axis
 <!-- bite: 1b568cae-073b-4bba-a44c-7d142e64ffac -->
@@ -176,7 +176,7 @@ Work each one out on paper first, then type your answer.
 ## Practice — independent task
 <!-- bite: 39312da4-680f-4be6-b65c-4dbff114b0e5 -->
 
-**Exam Q4** (see the [[computer-graphics/36-ssg-511-question-bank|question bank]] for the full wording) — the cone: apex $(0,1,0)$, base of diameter 1 centred at the origin, to apex $(-1,2,-3)$, base centred at $(1,4,-3)$, diameter 2. Name the transforms, their order, and the product.
+**Exam Q4** (see the [[computer-graphics/37-ssg-511-question-bank|question bank]] for the full wording) — the cone: apex $(0,1,0)$, base of diameter 1 centred at the origin, to apex $(-1,2,-3)$, base centred at $(1,4,-3)$, diameter 2. Name the transforms, their order, and the product.
 
 **Done when** your sequence passes the feature check: the apex and base centre land on their targets, and the distance between them is the new height.
 
@@ -187,7 +187,7 @@ You can write 4 × 4 matrices for 3D moves, read the blocks of a 4 × 4 matrix, 
 
 ## Related
 <!-- bite: 48dd116e-a57f-47ba-9a7b-9e8edef88f27 -->
-- [[computer-graphics/27-the-transform-pipeline|The Transform Pipeline]] — model/view/projection, the normal matrix
+- [[computer-graphics/28-the-transform-pipeline|The Transform Pipeline]] — model/view/projection, the normal matrix
 - [[robotics/04-rigid-body-transforms|Rigid Body Transforms]] — rotations and quaternions in depth
 - [[computer-graphics/index|Computer graphics map]]
 
@@ -196,4 +196,4 @@ You can write 4 × 4 matrices for 3D moves, read the blocks of a 4 × 4 matrix, 
 
 **Level:** Intermediate. **Covers:** 3D translation, scaling and rotation as 4 × 4 homogeneous matrices; what each block of a 4 × 4 matrix does; rotation about an arbitrary axis; and the "move this object so its features end up there" method for 3D questions.
 
-Part 1 of the course. [[computer-graphics/27-the-transform-pipeline|Note 27]] uses these matrices in the camera pipeline; [[robotics/04-rigid-body-transforms|Rigid Body Transforms]] goes deeper on rotations. **This note is the by-hand, exam version.**
+Part 1 of the course. [[computer-graphics/28-the-transform-pipeline|Note 28]] uses these matrices in the camera pipeline; [[robotics/04-rigid-body-transforms|Rigid Body Transforms]] goes deeper on rotations. **This note is the by-hand, exam version.**

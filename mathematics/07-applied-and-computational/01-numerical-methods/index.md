@@ -15,9 +15,9 @@ Computing answers to problems that have no closed form — and knowing how wrong
 | Already written | Was leaning on this |
 |---|---|
 | [[continuum-mechanics/13-computational-methods-and-fem\|FEM]] | quadrature, sparse solvers, stability |
-| [[control-theory/44-digital-control-1\|digital control]] | discretisation, ODE integration |
+| [[control-theory/45-digital-control-1\|digital control]] | discretisation, ODE integration |
 | [[robotics/06-inverse-kinematics\|inverse kinematics]] | Newton's method, damped least squares |
-| [[robotics/11-state-estimation-and-filtering\|Kalman filters]] | conditioning, numerical stability |
+| [[robotics/13-state-estimation-and-filtering\|Kalman filters]] | conditioning, numerical stability |
 | [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization\|ML optimisation]] | conditioning, line search, convergence |
 
 ## Reading order

@@ -226,7 +226,7 @@ Work each one out on paper first, then type your answer.
 ## Practice: independent tasks
 <!-- bite: 5180350e-0912-4ddb-b608-937dad64262b -->
 
-From SSG 511 — full wording in the [[computer-graphics/36-ssg-511-question-bank|question bank]]:
+From SSG 511 — full wording in the [[computer-graphics/37-ssg-511-question-bank|question bank]]:
 
 1. **Exam Q1(c), first parts** — particle from $(0,0,0)$ to $(4,0,2)$, velocities $(6,0,0)$ and $(0,0,3)$: the equations, $P_1$, $P_2$ and $B(\tfrac12)$. (The first half's control points need [[computer-graphics/22-curves-4|Curves 4]].)
 2. **B-8** — the derivative of a Bézier curve, then the particle from $(1,0,1)$ to $(5,2,4)$.
@@ -244,8 +244,8 @@ You can say why curves are parametric, evaluate a cubic and its velocity, turn e
 
 - [[computer-graphics/20-curves-2|Curves 2]] — the formula and Pascal's triangle
 - [[computer-graphics/22-curves-4|Curves 4]] — de Casteljau and splitting
-- [[computer-graphics/33-animation-and-simulation|Animation]] — curves as motion paths
-- [[computer-graphics/38-ssg-511-formula-sheet|Formula sheet]]
+- [[computer-graphics/34-animation-and-simulation|Animation]] — curves as motion paths
+- [[computer-graphics/40-ssg-511-formula-sheet|Formula sheet]]
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

@@ -164,7 +164,7 @@ Next, [[mechatronics/02-the-five-elements-of-mechatronics|The Five Elements of M
 <!-- bite: 6d16b119-0f65-44f9-99be-7924f047120a -->
 
 - [[mechatronics/02-the-five-elements-of-mechatronics|The Five Elements of Mechatronics]]: the parts list behind the definition.
-- [[engineering-design-and-prototyping/24-embedded-electronics-and-mechatronics|Embedded Electronics and Mechatronic Integration]]: the same idea from the product-design side.
+- [[engineering-design-and-prototyping/26-embedded-electronics-and-mechatronics|Embedded Electronics and Mechatronic Integration]]: the same idea from the product-design side.
 
 ## About this lesson
 <!-- bite: a964fa85-1eca-44cc-9eca-713e10c7d0d7 -->

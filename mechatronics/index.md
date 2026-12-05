@@ -75,7 +75,7 @@ Read in order within a section. The first two sections (fundamentals and sensors
 
 - [[robotics/index|Robotics]]: the general robotics course. It covers kinematics, Jacobians, dynamics and SLAM for their own sake; this course covers the robotics that sits inside the University of Lagos mechatronics syllabus, with its own worked examples and exam questions.
 - [[control-theory/index|Control Theory]]: the theory of transfer functions, block diagrams and feedback in depth. This course uses those tools; that one explains them.
-- [[engineering-design-and-prototyping/24-embedded-electronics-and-mechatronics|Embedded Electronics and Mechatronic Integration]]: mechatronics from the product-design side — ADCs, PWM, motor drivers and battery life.
+- [[engineering-design-and-prototyping/26-embedded-electronics-and-mechatronics|Embedded Electronics and Mechatronic Integration]]: mechatronics from the product-design side — ADCs, PWM, motor drivers and battery life.
 
 ## About this course
 

@@ -362,7 +362,7 @@ By area: backend 260 · dsa 67 · machine-learning 43 · frontend 37 · mathemat
 | other | [[computer-graphics/mock-exam-2\|computer-graphics/mock-exam-2]] | Python | — |
 | other | [[computer-graphics/mock-exam-3\|computer-graphics/mock-exam-3]] | Python | — |
 | other | [[concepts/01-best-practices/08-data-migrations\|concepts/01-best-practices/08-data-migrations]] | TS/JS | — |
-| other | [[control-theory/20-pid-control-2\|control-theory/20-pid-control-2]] | Python | — |
+| other | [[control-theory/21-pid-control-2\|control-theory/21-pid-control-2]] | Python | — |
 | other | [[cybersecurity/01-fundamentals/04-security-principles\|cybersecurity/01-fundamentals/04-security-principles]] | Python | — |
 | other | [[cybersecurity/04-web-security/02-secure-authentication\|cybersecurity/04-web-security/02-secure-authentication]] | Python | — |
 | other | [[cybersecurity/05-cryptography/02-symmetric-encryption\|cybersecurity/05-cryptography/02-symmetric-encryption]] | Python | — |

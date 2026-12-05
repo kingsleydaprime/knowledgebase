@@ -57,7 +57,7 @@ A requirement isn't finished until you know how you will prove it is met. There 
 3. **Demonstration:** operate it and watch. "The seat height can be adjusted without tools."
 4. **Test:** measure performance under set conditions. "The frame survives 100,000 load cycles."
 
-Choosing the method early exposes untestable requirements: if you can't name a method, the requirement is too vague. Lesson 30 uses these four methods when the design is tested.
+Choosing the method early exposes untestable requirements: if you can't name a method, the requirement is too vague. Lesson 33 uses these four methods when the design is tested.
 
 ## The traceability matrix
 <!-- bite: 124a1bf8-8aa9-447e-890b-02f85641b0b8 -->
@@ -178,7 +178,7 @@ You can run the five activities, prioritise with MoSCoW, give each requirement a
 <!-- bite: 872983e2-6336-4722-874a-261ee1f83ae8 -->
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
-- [[systems-engineering/02-requirements|Requirements]] in systems engineering.
+- [[systems-engineering/03-requirements|Requirements]] in systems engineering.
 
 ## About this lesson
 <!-- bite: 1fa5b300-0aac-4dc8-a578-dfa121c79e0a -->

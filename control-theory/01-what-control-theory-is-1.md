@@ -83,7 +83,7 @@ Let's carry one example through the whole subject: a car's cruise control. The c
 
 **Open loop.** We want 20 m/s, so we set the engine force to $50 \times 20 = 1000$ N and leave it there. On flat road, the car settles at exactly 20 m/s.
 
-**Closed loop.** The controller measures the speed and pushes with 500 N for every m/s of error, on top of nothing else. At steady state the push must still balance drag: $500(20 - v) = 50v$, so $v = 10000/550 = 18.18$ m/s. It settles a little short of 20. Hold that thought: lesson 17 explains this gap and lesson 19 removes it.
+**Closed loop.** The controller measures the speed and pushes with 500 N for every m/s of error, on top of nothing else. At steady state the push must still balance drag: $500(20 - v) = 50v$, so $v = 10000/550 = 18.18$ m/s. It settles a little short of 20. Hold that thought: lesson 17 explains this gap and lesson 20 removes it.
 
 Now the car reaches a hill that pulls back with 300 N. Before reading on, predict: which car slows down more?
 

@@ -24,7 +24,7 @@ Remember the Pugh matrix's weakness? +1 said "better" but not *how much* better.
 
 AHP goes further, for decisions that are big and complicated, with many criteria and many people to satisfy. It breaks the decision into levels and compares things two at a time.
 
-We start with the decision matrix, because it's the one you'll use most (and the one lesson 34 uses for the study desk).
+We start with the decision matrix, because it's the one you'll use most (and the one lesson 37 uses for the study desk).
 
 ## The decision matrix
 <!-- bite: 956c1735-965f-44cf-bcf3-6f081772c6fc -->

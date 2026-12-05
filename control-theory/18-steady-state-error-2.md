@@ -140,7 +140,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: b134ebd3-9a14-4641-8096-b615b3527f0f -->
 
-You can find the steady-state error of any linear loop, from any input. **Next:** [[control-theory/19-pid-control-1|19 — PID Control 1: The Three Terms]], which finally gives the car its integrator.
+You can find the steady-state error of any linear loop, from any input. **Next:** [[control-theory/20-pid-control-1|20 — PID Control 1: The Three Terms]], which finally gives the car its integrator.
 
 ## Related
 <!-- bite: b298409c-cf5c-4700-9e24-ace5c70112ac -->

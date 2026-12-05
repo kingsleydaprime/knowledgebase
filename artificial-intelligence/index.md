@@ -85,9 +85,24 @@ Read the sections in order. Section 01 sets up the words every later lesson uses
 41. [[artificial-intelligence/05-constraint-satisfaction/02-cryptarithmetic-1|02 — Cryptarithmetic 1: The Rules and a Worked Sum]]: sums in letters, solved column by column.
 42. [[artificial-intelligence/05-constraint-satisfaction/03-cryptarithmetic-2|03 — Cryptarithmetic 2: The Exam Puzzles and the Search Tree]]: the two puzzles the past papers set, and how to draw the search tree.
 
+### 06. Logic and knowledge
+
+43. [[artificial-intelligence/06-logic-and-knowledge/01-representing-knowledge|01 — Representing Knowledge]]: coming soon — ways to write down what a program knows: rules, frames, semantic nets and logic.
+44. [[artificial-intelligence/06-logic-and-knowledge/02-the-case-for-logic|02 — The Case for Logic]]: coming soon — why logic is a good language for knowledge.
+45. [[artificial-intelligence/06-logic-and-knowledge/03-reasoning-with-knowledge|03 — Reasoning with Knowledge]]: coming soon — inference: getting new facts from known ones.
+46. [[artificial-intelligence/06-logic-and-knowledge/04-logic-programming|04 — Logic Programming]]: coming soon — programs written as facts and rules, run by search.
+47. [[artificial-intelligence/06-logic-and-knowledge/05-prolog|05 — Prolog]]: coming soon — writing and running logic programs in Prolog.
+48. [[artificial-intelligence/06-logic-and-knowledge/06-ai-applications-of-logic-programming|06 — AI Applications of Logic Programming]]: coming soon — where logic programs are used in AI.
+49. [[artificial-intelligence/06-logic-and-knowledge/07-lisp|07 — Lisp]]: coming soon — the list-processing language of classical AI.
+50. [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems|08 — Implementing Expert Systems]]: coming soon — building a rule-based expert system: knowledge base, inference engine, explanation.
+
+### 07. Planning
+
+51. [[artificial-intelligence/07-planning/01-planning|01 — Planning]]: coming soon — states, actions and goals, and searching for a plan.
+
 ### Coming later
 
-Everything SSG 518 covers in this subject is now written, plus the SSG 503 topics its exams still ask. The subject will grow into the rest of classical AI: more constraint satisfaction, logic and knowledge representation, inference, planning, reasoning under uncertainty and expert systems.
+Everything SSG 518 covers in this subject is now written, plus the SSG 503 topics its exams still ask. The subject will grow into the rest of classical AI: more constraint satisfaction, inference and reasoning under uncertainty. Sections 06 (logic and knowledge, with expert systems) and 07 (planning) are planned from the SSG 524 outline; their lessons show as Coming soon until they are written.
 
 ## Test yourself
 

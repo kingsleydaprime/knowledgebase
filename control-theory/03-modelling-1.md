@@ -229,7 +229,7 @@ You can go from a physical balance to a transfer function, and read its poles an
 <!-- bite: 3b273321-c796-447e-b244-b1c9c9adc9ee -->
 
 - [[control-theory/13-time-response-1|13 — Time Response 1: First- and Second-Order Systems]]: what these poles produce over time.
-- [[control-theory/30-state-space-1|30 — State Space 1: States and the State Equation]]: the other way to write a model.
+- [[control-theory/31-state-space-1|31 — State Space 1: States and the State Equation]]: the other way to write a model.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson

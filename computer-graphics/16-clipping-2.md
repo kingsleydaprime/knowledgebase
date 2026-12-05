@@ -146,7 +146,7 @@ Here is that line against the window. Both algorithms keep the same red part:
 3. Otherwise pick an outside end point and a plane named by one of its 1 bits, and intersect. With $P(t) = P_0 + t(P_1 - P_0)$ and a plane such as $x = xw$: $t = (xw - x_0)/(x_1 - x_0)$, then $y$ and $z$ follow from the same $t$.
 4. Replace the end point, recompute its code, repeat.
 
-**It is much simpler after the perspective transformation.** In the canonical view volume the planes become $x = \pm1$, $y = \pm1$, $z = \pm1$; in homogeneous clip coordinates the test is $-w \le x, y, z \le w$ — exactly what GPUs do → [[computer-graphics/27-the-transform-pipeline|note 27]]. **Cyrus–Beck with six planes also works, because the frustum is convex.**
+**It is much simpler after the perspective transformation.** In the canonical view volume the planes become $x = \pm1$, $y = \pm1$, $z = \pm1$; in homogeneous clip coordinates the test is $-w \le x, y, z \le w$ — exactly what GPUs do → [[computer-graphics/28-the-transform-pipeline|note 28]]. **Cyrus–Beck with six planes also works, because the frustum is convex.**
 
 ## 4. Clipping a Bézier curve against a rectangle
 <!-- bite: 0d96418c-23c2-412d-b27a-85ad53d83f2c -->
@@ -266,7 +266,7 @@ Work each one out on paper first, then type your answer.
 ## Practice — independent tasks
 <!-- bite: 275883b0-aeea-4ca0-8c9a-f5b1e2a9d127 -->
 
-1. **Exam Q5b again** — check every line you clipped in [[computer-graphics/15-clipping-1|Clipping 1]] with the Liang–Barsky code above. → [[computer-graphics/36-ssg-511-question-bank|question bank]]
+1. **Exam Q5b again** — check every line you clipped in [[computer-graphics/15-clipping-1|Clipping 1]] with the Liang–Barsky code above. → [[computer-graphics/37-ssg-511-question-bank|question bank]]
 2. **Write `cyrus_beck(p0, p1, polygon)`** for any convex polygon given as corners in anticlockwise order. **Done when** it agrees with `liang_barsky` on a rectangle and clips a line through a triangle correctly.
 3. **Compare** your `cohen_sutherland` from Clipping 1 with `liang_barsky` on 1,000 random lines. **Done when** every line matches to within $10^{-9}$.
 
@@ -277,7 +277,7 @@ You can clip a line with Liang–Barsky, classify Cyrus–Beck edges as entering
 
 ## Related
 <!-- bite: 5ea11992-f3e2-4dc5-a900-9433f93360f8 -->
-- [[computer-graphics/27-the-transform-pipeline|The Transform Pipeline]] — clipping in homogeneous clip space
+- [[computer-graphics/28-the-transform-pipeline|The Transform Pipeline]] — clipping in homogeneous clip space
 - [[computer-graphics/22-curves-4|Curves 4]] — the de Casteljau split used above
 - [[computer-graphics/index|Computer graphics map]]
 
@@ -286,4 +286,4 @@ You can clip a line with Liang–Barsky, classify Cyrus–Beck edges as entering
 
 **Level:** Intermediate. **Covers:** Parametric clipping: Cyrus–Beck for any convex window, Liang–Barsky for rectangles, how they compare with Cohen–Sutherland, and extending clipping to a 3D frustum and to Bézier curves.
 
-Part 1 of the course. The 3D, clip-space version of this lives in [[computer-graphics/27-the-transform-pipeline|note 27]] ("Clip space and NDC") — this note is where the algorithms behind it are worked by hand.
+Part 1 of the course. The 3D, clip-space version of this lives in [[computer-graphics/28-the-transform-pipeline|note 28]] ("Clip space and NDC") — this note is where the algorithms behind it are worked by hand.

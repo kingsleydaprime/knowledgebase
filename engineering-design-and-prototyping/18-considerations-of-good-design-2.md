@@ -90,7 +90,7 @@ Material properties to consider: static yield strength, fatigue, creep, toughnes
 ## The material properties, in plain words
 <!-- bite: 830651ed-0bcd-4f45-8e03-406ed70b3508 -->
 
-Those six properties come up again in lesson 22, so here's what each one means:
+Those six properties come up again in lesson 24, so here's what each one means:
 
 1. **Static yield strength**: the load at which the material starts to bend permanently.
 2. **Fatigue**: weakening from a load applied again and again, like bending a paper clip back and forth until it snaps.

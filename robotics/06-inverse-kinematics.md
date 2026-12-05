@@ -157,7 +157,7 @@ The first term achieves the task. **The second does whatever you like, projected
 <!-- bite: c232409e-f35e-43a3-9011-187e7d3d2cff -->
 - [[robotics/05-forward-kinematics-and-dh-parameters|Forward Kinematics]] — the easy direction
 - [[robotics/07-jacobians-and-singularities|Jacobians and Singularities]] — the maths this depends on
-- [[robotics/10-motion-planning|Motion Planning]] — where IK gets called in a loop
+- [[robotics/12-motion-planning|Motion Planning]] — where IK gets called in a loop
 - [[robotics/index|Robotics map]]
 
 ## About this lesson

@@ -108,7 +108,7 @@ $$x_{n+1} = x_n - f(x_n)\frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}$$
 
 **Ridders' method** is a simpler alternative with similar behaviour and is easier to implement if you must.
 
-**The general principle worth carrying beyond this note:** a fast method that can fail, wrapped in a slow method that can't, gives you both. **The same pattern appears in [[control-theory/27-nyquist-1|robust control]] and in optimisation line searches.**
+**The general principle worth carrying beyond this note:** a fast method that can fail, wrapped in a slow method that can't, gives you both. **The same pattern appears in [[control-theory/28-nyquist-1|robust control]] and in optimisation line searches.**
 
 ## Systems of equations
 <!-- bite: d83f072d-4391-4ea0-8046-c193aa1325e6 -->

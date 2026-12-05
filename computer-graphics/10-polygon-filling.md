@@ -231,7 +231,7 @@ You can fill a polygon row by row with the scan-line algorithm, pick between flo
 ## Related
 <!-- bite: 6122bc58-9981-451b-9c8a-0f5b29558fdc -->
 - [[computer-graphics/09-circle-drawing|Circle Drawing]] — the lesson before, which this one used to share
-- [[computer-graphics/28-rasterisation|Rasterisation]] — the modern triangle-coverage approach (edge functions) that replaced scan-line fill in hardware
+- [[computer-graphics/29-rasterisation|Rasterisation]] — the modern triangle-coverage approach (edge functions) that replaced scan-line fill in hardware
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson
