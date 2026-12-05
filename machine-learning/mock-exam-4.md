@@ -39,7 +39,7 @@ Why do decision trees overfit, and what is pruning? Distinguish pre-pruning from
 - **Pruning (1 mark).** Cutting the tree back, removing branches that add little, so it generalises better to new data.
 - **Pre- and post-pruning (1 mark).** Pre-pruning stops growth early, with rules such as a maximum depth or a minimum number of examples per leaf. Post-pruning grows the full tree first, then removes the branches that don't improve the score on validation data.
 
-**Revise:** [[machine-learning/06-classical-ml/15-decision-trees-8|Decision Trees 8]].
+**Revise:** [[machine-learning/06-classical-ml/16-decision-trees-8|Decision Trees 8]].
 
 </details>
 
@@ -85,7 +85,7 @@ As rules: **if an exam is soon, the student attends; if not, they attend only if
 
 **What to check in your drawing:** Exam soon at the root; its Yes branch ends in an Attends = Yes leaf; its No branch leads to a Distance node with Near → Yes and Far → No; every branch is labelled.
 
-**Revise:** [[machine-learning/06-classical-ml/10-decision-trees-3|Decision Trees 3]], [[machine-learning/06-classical-ml/14-decision-trees-7|Decision Trees 7]].
+**Revise:** [[machine-learning/06-classical-ml/11-decision-trees-3|Decision Trees 3]], [[machine-learning/06-classical-ml/15-decision-trees-7|Decision Trees 7]].
 
 </details>
 
@@ -182,7 +182,7 @@ On the same data, a single deep decision tree scores 100% training accuracy and 
 2. **A random forest (2 marks).** Build many decision trees, each on a bootstrap sample of the data (rows drawn at random with replacement), and at each split let the tree consider only a random subset of the features. Predict by majority vote (or by averaging, for regression). The two kinds of randomness make the trees different, so their mistakes don't all agree.
 3. **Bagging vs boosting (3 marks).** Bagging (as in random forests) trains the models independently, in parallel, on different samples, and averages them; it mainly reduces variance. Boosting (as in gradient boosting) trains models one after another, each one fixing the errors of those before it, and adds them up; it mainly reduces bias, and is usually the strongest choice on tabular data, but it's easier to overfit and needs careful tuning.
 
-**Revise:** [[machine-learning/06-classical-ml/15-decision-trees-8|Decision Trees 8]] (random forests, gradient boosting, bagging vs boosting).
+**Revise:** [[machine-learning/06-classical-ml/16-decision-trees-8|Decision Trees 8]] (random forests, gradient boosting, bagging vs boosting).
 
 </details>
 

@@ -200,7 +200,7 @@ Work each one out on paper first, then type your answer.
 
 Cross-validation gives a steadier score and its spread. Tuning uses it to pick hyperparameters, and model selection uses it to pick between models, all on the training data. The test set is touched once, at the end.
 
-**Next:** [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]]. You can now judge any model fairly: the right metric, on data it hasn't seen, checked with cross-validation. Now come the models themselves, one at a time, starting with the simplest: predict from the closest examples.
+**Next:** [[machine-learning/06-classical-ml/01-instance-based-learning|Instance-Based Learning]]. You can now judge any model fairly. Section 06 starts with the simplest kind of learner: one that builds no model at all, but keeps the examples and compares new cases with them.
 
 ## Related
 <!-- bite: 71661771-2ac7-4e56-a09b-5b3460aad805 -->

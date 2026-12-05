@@ -108,7 +108,7 @@ That loop, run over many batches for many epochs, _is_ training. Everything fanc
 ## When to reach for deep learning
 <!-- bite: 1a5b3478-43bc-4a8a-be21-382a975c9b08 -->
 
-Neural nets earn their cost on **unstructured data** — images ([[machine-learning/09-computer-vision/index|CNNs]]), text/sequences ([[machine-learning/10-sequence-models-and-nlp/index|transformers]]), audio — and huge datasets. On structured/tabular data, [[machine-learning/06-classical-ml/15-decision-trees-8|gradient boosting]] usually wins for less cost. Match the tool to the data shape.
+Neural nets earn their cost on **unstructured data** — images ([[machine-learning/09-computer-vision/index|CNNs]]), text/sequences ([[machine-learning/10-sequence-models-and-nlp/index|transformers]]), audio — and huge datasets. On structured/tabular data, [[machine-learning/06-classical-ml/16-decision-trees-8|gradient boosting]] usually wins for less cost. Match the tool to the data shape.
 
 ## Check your understanding
 <!-- bite: 60e4d463-6f87-45cf-8ecd-19b906607725 -->

@@ -9,7 +9,7 @@ A self-organising map learns, without labels, to place similar data on neighbour
 ## Before you start
 <!-- bite: 79173241-da19-4147-9c13-2a272bd0865b -->
 
-You should have read [[machine-learning/11-other-architectures/04-self-organising-systems-1|Self-Organising Systems 1]]: local interactions, feedback loops, emergence, and the four types. The SOM update uses the same move-a-point rule as [[machine-learning/06-classical-ml/06-learning-vector-quantization-1|LVQ]], so look at that lesson if the maths feels new.
+You should have read [[machine-learning/11-other-architectures/04-self-organising-systems-1|Self-Organising Systems 1]]: local interactions, feedback loops, emergence, and the four types. The SOM update uses the same move-a-point rule as [[machine-learning/06-classical-ml/07-learning-vector-quantization-1|LVQ]], so look at that lesson if the maths feels new.
 
 After this lesson you will be able to:
 
@@ -70,7 +70,7 @@ The grey chain is before, the green chain is after. Look at how the winner's pul
 
 ![One self-organising map step: three nodes in a chain at (1, 1), (3, 3) and (5, 5) and an input at (4, 2); the winner (3, 3) moves half way to (3.5, 2.5), and its two neighbours move a quarter of the way, to (1.75, 1.25) and (4.75, 4.25).](../images/som-update.svg)
 
-Compare this with LVQ. LVQ moves only the winner and uses class labels. A SOM uses no labels at all, which makes it unsupervised, like [[machine-learning/06-classical-ml/26-clustering-1|clustering]].
+Compare this with LVQ. LVQ moves only the winner and uses class labels. A SOM uses no labels at all, which makes it unsupervised, like [[machine-learning/06-classical-ml/27-clustering-1|clustering]].
 
 ## Worked example 2: when an end node wins
 <!-- bite: 7c5d6d3c-5ac4-45b5-9c51-da4de2bedf15 -->

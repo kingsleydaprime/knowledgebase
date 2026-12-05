@@ -21,7 +21,7 @@ kind: guide
 5. [[mathematics/06-calculus/10-fourier-and-transforms/03-fourier-series-3|Parseval's identity]]
 6. [[mathematics/06-calculus/10-fourier-and-transforms/03-fourier-series-3|Differentiating and integrating Fourier series]]
 7. [[mathematics/06-calculus/06-pde/01-boundary-value-problems|Boundary value problems]]
-8. [[control-theory/03-modelling-1|The Laplace transform and its applications]]
+8. [[mathematics/06-calculus/10-fourier-and-transforms/04-the-laplace-transform|The Laplace transform and its applications]]
 9. [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|Classifying partial differential equations: elliptic, parabolic and hyperbolic]]
 10. [[mathematics/06-calculus/06-pde/02-separation-of-variables|Methods of solving partial differential equations]]
 11. [[mathematics/06-calculus/06-pde/02-separation-of-variables|Separation of variables]]

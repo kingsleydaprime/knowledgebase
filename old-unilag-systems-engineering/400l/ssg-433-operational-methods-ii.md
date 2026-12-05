@@ -21,12 +21,12 @@ kind: guide
 5. [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series|Taylor series]]
 6. [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series|Laurent series]]
 7. [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus|Residue calculus and its applications]]
-8. [[digital-signal-processing/05-convolution-and-lti-systems|The convolution theorem]]
-9. [[mathematics/06-calculus/10-fourier-and-transforms/04-inverse-transforms-and-the-bromwich-integral|The Bromwich integral]]
-10. [[mathematics/06-calculus/10-fourier-and-transforms/05-the-multiplication-theorem|The multiplication theorem]]
-11. [[mathematics/06-calculus/10-fourier-and-transforms/04-inverse-transforms-and-the-bromwich-integral|Inverse transforms]]
-12. [[control-theory/03-modelling-1|Properties and applications of transforms]]
-13. [[mathematics/06-calculus/10-fourier-and-transforms/06-multiple-fourier-transforms|Multiple Fourier transforms]]
+8. [[mathematics/06-calculus/10-fourier-and-transforms/05-the-convolution-theorem|The convolution theorem]]
+9. [[mathematics/06-calculus/10-fourier-and-transforms/06-inverse-transforms-and-the-bromwich-integral|The Bromwich integral]]
+10. [[mathematics/06-calculus/10-fourier-and-transforms/07-the-multiplication-theorem|The multiplication theorem]]
+11. [[mathematics/06-calculus/10-fourier-and-transforms/06-inverse-transforms-and-the-bromwich-integral|Inverse transforms]]
+12. [[mathematics/06-calculus/10-fourier-and-transforms/04-the-laplace-transform|Properties and applications of transforms]]
+13. [[mathematics/06-calculus/10-fourier-and-transforms/08-multiple-fourier-transforms|Multiple Fourier transforms]]
 
 ## About this page
 

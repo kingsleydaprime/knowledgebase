@@ -33,7 +33,7 @@ kind: guide
 18. [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|Estimating population parameters]]
 19. [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|Statistical tests]]
 20. [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis|Regression analysis]]
-21. [[data-science/03-inferential-statistics|Analysis of variance]]
+21. [[mathematics/05-probability-statistics/05-inference-and-estimation/03-analysis-of-variance|Analysis of variance]]
 
 ## About this page
 

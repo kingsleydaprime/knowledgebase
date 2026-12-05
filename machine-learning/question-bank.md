@@ -464,7 +464,7 @@ $$
 
 ### Question 6: Overfitting and a decision tree workflow (SSG 535, 2025/26)
 
-→ [[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1|Overfitting]] and [[machine-learning/06-classical-ml/15-decision-trees-8|Decision Trees 8]]
+→ [[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1|Overfitting]] and [[machine-learning/06-classical-ml/16-decision-trees-8|Decision Trees 8]]
 
 **a)** Model A has 98% training accuracy and 60% test accuracy. Model B has 85% training accuracy and 82% test accuracy. Compare them and say which is better.
 
@@ -486,7 +486,7 @@ $$
 
 To fix Model A we could use a simpler model, get more training data, remove unneeded features, use cross-validation, or add regularization (or pruning, if it is a decision tree).
 
-**b) Workflow for predicting student academic performance with a decision tree.** (See [[machine-learning/06-classical-ml/08-decision-trees-1|Decision Trees 1]] and [[machine-learning/06-classical-ml/15-decision-trees-8|Decision Trees 8]].)
+**b) Workflow for predicting student academic performance with a decision tree.** (See [[machine-learning/06-classical-ml/09-decision-trees-1|Decision Trees 1]] and [[machine-learning/06-classical-ml/16-decision-trees-8|Decision Trees 8]].)
 
 **i) Data preprocessing**
 
@@ -558,7 +558,7 @@ KNN, decision trees, naive Bayes, linear models, kernel machines, clustering and
 
 ### Question 1: Decision tree (SSG 535, 2025/26)
 
-→ [[machine-learning/06-classical-ml/08-decision-trees-1|Decision Trees 1]] and [[machine-learning/06-classical-ml/09-decision-trees-2|Decision Trees 2]], [[machine-learning/06-classical-ml/10-decision-trees-3|Decision Trees 3]], [[machine-learning/06-classical-ml/11-decision-trees-4|Decision Trees 4]], [[machine-learning/06-classical-ml/15-decision-trees-8|Decision Trees 8]]
+→ [[machine-learning/06-classical-ml/09-decision-trees-1|Decision Trees 1]] and [[machine-learning/06-classical-ml/10-decision-trees-2|Decision Trees 2]], [[machine-learning/06-classical-ml/11-decision-trees-3|Decision Trees 3]], [[machine-learning/06-classical-ml/12-decision-trees-4|Decision Trees 4]], [[machine-learning/06-classical-ml/16-decision-trees-8|Decision Trees 8]]
 
 **a)** Evaluate decision trees. *(2 marks)*
 
@@ -583,7 +583,7 @@ KNN, decision trees, naive Bayes, linear models, kernel machines, clustering and
 
 **a) Evaluate decision trees (2 marks).**
 
-A decision tree is a supervised learning method that makes a decision by asking a chain of if/else questions about the data. It has a root node, branches, internal nodes and leaf nodes. Each internal node tests one attribute, each branch is one answer to that test, and each leaf gives the final result. It can be used for classification and regression. Its strengths are that it is easy to understand and to draw, and it needs little data preparation. Its weaknesses are that it overfits easily if it grows too deep (pruning helps) and a small change in the data can change the whole tree. (See [[machine-learning/06-classical-ml/08-decision-trees-1|Decision Trees 1]] and [[machine-learning/06-classical-ml/15-decision-trees-8|Decision Trees 8]].)
+A decision tree is a supervised learning method that makes a decision by asking a chain of if/else questions about the data. It has a root node, branches, internal nodes and leaf nodes. Each internal node tests one attribute, each branch is one answer to that test, and each leaf gives the final result. It can be used for classification and regression. Its strengths are that it is easy to understand and to draw, and it needs little data preparation. Its weaknesses are that it overfits easily if it grows too deep (pruning helps) and a small change in the data can change the whole tree. (See [[machine-learning/06-classical-ml/09-decision-trees-1|Decision Trees 1]] and [[machine-learning/06-classical-ml/16-decision-trees-8|Decision Trees 8]].)
 
 **b) Find the best attribute for the root node and build the tree (13 marks).**
 
@@ -696,7 +696,7 @@ All 10 days are classified correctly by this tree, because every leaf is pure.
 
 ### Question 4: Instance-based learning and kernel machines (SSG 535, 2025/26)
 
-→ [[machine-learning/06-classical-ml/04-k-nearest-neighbours-4|K-Nearest Neighbours 4]] and [[machine-learning/06-classical-ml/25-kernel-machines-2|Kernel Machines 2]]
+→ [[machine-learning/06-classical-ml/01-instance-based-learning|Instance-Based Learning]] and [[machine-learning/06-classical-ml/26-kernel-machines-2|Kernel Machines 2]]
 
 **a)** A company wants to use instance-based learning to predict customer purchase behaviour. Explain how it differs from model-based learning, give its advantages, and discuss its limitations on a large customer dataset in terms of memory usage, computation time and prediction accuracy.
 
@@ -704,7 +704,7 @@ All 10 days are classified correctly by this tree, because every leaf is pure.
 
 <details><summary>Solution</summary>
 
-**a) Instance-based learning for predicting customer purchase behaviour.** (See [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]] and [[machine-learning/06-classical-ml/04-k-nearest-neighbours-4|K-Nearest Neighbours 4]].)
+**a) Instance-based learning for predicting customer purchase behaviour.** (See [[machine-learning/06-classical-ml/01-instance-based-learning|Instance-Based Learning]] and [[machine-learning/06-classical-ml/02-k-nearest-neighbours-1|K-Nearest Neighbours 1]].)
 
 **How it differs from model-based learning.**
 
@@ -725,7 +725,7 @@ All 10 days are classified correctly by this tree, because every leaf is pure.
 
 **Ways to reduce the problems:** scale the features, remove useless features, choose k with cross-validation, and use faster search structures or a smaller sample of representative customers.
 
-**b) Linear classifier or kernel-based model (SVM) for complex non-linear data.** (See [[machine-learning/06-classical-ml/25-kernel-machines-2|Kernel Machines 2]].)
+**b) Linear classifier or kernel-based model (SVM) for complex non-linear data.** (See [[machine-learning/06-classical-ml/26-kernel-machines-2|Kernel Machines 2]].)
 
 A linear classifier separates the classes with a straight line (or flat plane). A kernel machine such as an SVM uses a kernel function to work as if the data were moved into a higher-dimensional space where a clean separation exists, without actually calculating the new coordinates (the kernel trick). Common kernels are linear, polynomial and RBF.
 
@@ -748,7 +748,7 @@ A linear classifier separates the classes with a straight line (or flat plane). 
 
 ### Question 5: Clustering and ILP (SSG 535, 2025/26)
 
-→ [[machine-learning/06-classical-ml/26-clustering-1|Clustering 1]], [[machine-learning/06-classical-ml/28-clustering-3|Clustering 3]] and [[machine-learning/06-classical-ml/30-inductive-logic-programming|Inductive Logic Programming]]
+→ [[machine-learning/06-classical-ml/27-clustering-1|Clustering 1]], [[machine-learning/06-classical-ml/29-clustering-3|Clustering 3]] and [[machine-learning/06-classical-ml/31-inductive-logic-programming|Inductive Logic Programming]]
 
 **a)** A telecommunications company wants to segment its customers. The features are monthly call duration, data usage, number of SMS messages and monthly billing amount.
 
@@ -760,7 +760,7 @@ A linear classifier separates the classes with a straight line (or flat plane). 
 
 <details><summary>Solution</summary>
 
-**a) Customer segmentation for a telecommunications company.** The features are monthly call duration, data usage, number of SMS messages and monthly billing amount. (See [[machine-learning/06-classical-ml/26-clustering-1|Clustering 1]] and [[machine-learning/06-classical-ml/28-clustering-3|Clustering 3]].)
+**a) Customer segmentation for a telecommunications company.** The features are monthly call duration, data usage, number of SMS messages and monthly billing amount. (See [[machine-learning/06-classical-ml/27-clustering-1|Clustering 1]] and [[machine-learning/06-classical-ml/29-clustering-3|Clustering 3]].)
 
 **i) How clustering helps the company.**
 
@@ -784,7 +784,7 @@ With these groups the company can design different marketing for each: a big dat
 2. **Algorithm selection:** use K-Means as the main method. Choose k using the elbow method (plot the total within-cluster distance for different k and pick the point where it stops dropping quickly), and optionally confirm with a dendrogram from hierarchical clustering on a sample.
 3. **Evaluation of cluster quality:** use the silhouette score, which measures how close each customer is to its own cluster compared with the nearest other cluster (closer to 1 is better). Also check that clusters are stable when run again with different starting centroids or a different sample. Finally, check that the groups make business sense: look at the average values of each group and see if each one can be described and used by the marketing team.
 
-**b) ILP: finding a rule for sibling(X, Y).** (See [[machine-learning/06-classical-ml/30-inductive-logic-programming|Inductive Logic Programming]].)
+**b) ILP: finding a rule for sibling(X, Y).** (See [[machine-learning/06-classical-ml/31-inductive-logic-programming|Inductive Logic Programming]].)
 
 **What we know.** The background knowledge says that mary is the mother of john and anna, and paul is the father of john and anna. The two rules say that a mother or a father is a parent. So from the background, parent(mary, john), parent(mary, anna), parent(paul, john) and parent(paul, anna) are all true.
 
@@ -804,7 +804,7 @@ In words: X is a sibling of Y if some person Z is a parent of both of them, and 
 
 ### KNN regression and Bayes on one word
 
-→ [[machine-learning/06-classical-ml/03-k-nearest-neighbours-3|K-Nearest Neighbours 3]], [[machine-learning/06-classical-ml/16-naive-bayes-1|Naive Bayes 1]]
+→ [[machine-learning/06-classical-ml/04-k-nearest-neighbours-3|K-Nearest Neighbours 3]], [[machine-learning/06-classical-ml/17-naive-bayes-1|Naive Bayes 1]]
 
 **(a) A KNN regressor with $k = 3$ finds a new house's three nearest neighbours, which sold for ₦120m, ₦150m and ₦135m. What does it predict? (b) 40% of emails are spam. The word "free" appears in 50% of spam emails and 5% of other emails. An email contains "free". What is the probability it is spam?**
 
@@ -822,7 +822,7 @@ Seeing "free" raises the chance of spam from 40% to about 87%. Naive Bayes does 
 
 ### Information gain of one split
 
-→ [[machine-learning/06-classical-ml/10-decision-trees-3|Decision Trees 3]]
+→ [[machine-learning/06-classical-ml/11-decision-trees-3|Decision Trees 3]]
 
 **A node has 8 Yes and 4 No examples. A split sends 6 Yes and 0 No to the left and 2 Yes and 4 No to the right. Find the entropy of the node, of each child, and the information gain of the split.**
 
@@ -840,7 +840,7 @@ The split halves the uncertainty: half the examples end up in a pure leaf.
 
 ### A linear model's prediction
 
-→ [[machine-learning/06-classical-ml/22-linear-models-1|Linear Models 1]]
+→ [[machine-learning/06-classical-ml/23-linear-models-1|Linear Models 1]]
 
 **A linear regression model learned $\hat y = 10 + 3x_1 - 2x_2$. Predict $\hat y$ for $x_1 = 4$, $x_2 = 5$, and say what the weight $-2$ means.**
 

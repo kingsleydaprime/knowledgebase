@@ -128,16 +128,18 @@ Read in order; each lesson names what it needs.
 42. [[mathematics/06-calculus/10-fourier-and-transforms/01-fourier-series-1|Fourier Series 1: Periodic Functions]]: coming soon — writing a periodic function as a sum of sines and cosines, and the Dirichlet conditions.
 43. [[mathematics/06-calculus/10-fourier-and-transforms/02-fourier-series-2|Fourier Series 2: Odd, Even and Half-Range Series]]: coming soon — odd and even functions, and half-range sine and cosine series.
 44. [[mathematics/06-calculus/10-fourier-and-transforms/03-fourier-series-3|Fourier Series 3: Parseval, Differentiation and Integration]]: coming soon — Parseval's identity, and differentiating and integrating a series term by term.
-45. [[mathematics/06-calculus/10-fourier-and-transforms/04-inverse-transforms-and-the-bromwich-integral|Inverse Transforms and the Bromwich Integral]]: coming soon — inverting a Laplace transform by contour integration.
-46. [[mathematics/06-calculus/10-fourier-and-transforms/05-the-multiplication-theorem|The Multiplication Theorem]]: coming soon — the transform of a product, and Parseval's relation.
-47. [[mathematics/06-calculus/10-fourier-and-transforms/06-multiple-fourier-transforms|Multiple Fourier Transforms]]: coming soon — Fourier transforms in two and three dimensions.
+45. [[mathematics/06-calculus/10-fourier-and-transforms/04-the-laplace-transform|The Laplace Transform]]: coming soon — the Laplace transform, its properties and table, and solving ODEs with it.
+46. [[mathematics/06-calculus/10-fourier-and-transforms/05-the-convolution-theorem|The Convolution Theorem]]: coming soon — convolution, and why the transform of a convolution is a product.
+47. [[mathematics/06-calculus/10-fourier-and-transforms/06-inverse-transforms-and-the-bromwich-integral|Inverse Transforms and the Bromwich Integral]]: coming soon — inverting a Laplace transform by contour integration.
+48. [[mathematics/06-calculus/10-fourier-and-transforms/07-the-multiplication-theorem|The Multiplication Theorem]]: coming soon — the transform of a product, and Parseval's relation.
+49. [[mathematics/06-calculus/10-fourier-and-transforms/08-multiple-fourier-transforms|Multiple Fourier Transforms]]: coming soon — Fourier transforms in two and three dimensions.
 
 **Partial differential equations**
 
-48. [[mathematics/06-calculus/06-pde/01-boundary-value-problems|Boundary Value Problems]]: coming soon — differential equations fixed by conditions at the edges.
-49. [[mathematics/06-calculus/06-pde/02-separation-of-variables|Separation of Variables]]: coming soon — solving a partial differential equation by splitting it into ordinary ones.
-50. [[mathematics/06-calculus/06-pde/03-laplaces-equation|Laplace's Equation]]: coming soon — Laplace's equation in rectangular, cylindrical and spherical coordinates.
-51. [[mathematics/06-calculus/06-pde/04-maxwells-equations|Maxwell's Equations]]: coming soon — the four equations of electromagnetism as partial differential equations.
+50. [[mathematics/06-calculus/06-pde/01-boundary-value-problems|Boundary Value Problems]]: coming soon — differential equations fixed by conditions at the edges.
+51. [[mathematics/06-calculus/06-pde/02-separation-of-variables|Separation of Variables]]: coming soon — solving a partial differential equation by splitting it into ordinary ones.
+52. [[mathematics/06-calculus/06-pde/03-laplaces-equation|Laplace's Equation]]: coming soon — Laplace's equation in rectangular, cylindrical and spherical coordinates.
+53. [[mathematics/06-calculus/06-pde/04-maxwells-equations|Maxwell's Equations]]: coming soon — the four equations of electromagnetism as partial differential equations.
 
 ### 8. Numerical methods
 

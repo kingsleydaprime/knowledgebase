@@ -14,8 +14,8 @@ kind: guide
 ## Topics
 
 1. [[mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains|Markov chains]]
-2. [[systems-simulation/11-queueing-systems-2|The Poisson process]]
-3. [[systems-simulation/11-queueing-systems-2|Memoryless random variables]]
+2. [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|The Poisson process]]
+3. [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|Memoryless random variables]]
 4. [[mathematics/05-probability-statistics/06-stochastic-processes/04-replacement-models|Replacement models]]
 5. [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|Continuous-time stochastic processes]]
 6. [[operations-research/17-queueing-theory|General queueing systems]]

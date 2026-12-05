@@ -40,7 +40,7 @@ Explain the difference between classification and clustering, and describe the f
 3. **Testing**: measure performance on tubers the model hasn't seen, to check it generalises.
 4. **Deployment**: use it on the processing line to sort new tubers, and keep collecting labelled ones to retrain.
 
-**Revise:** [[machine-learning/06-classical-ml/31-pattern-recognition-1|Pattern Recognition 1]], [[machine-learning/06-classical-ml/32-pattern-recognition-2|Pattern Recognition 2]].
+**Revise:** [[machine-learning/06-classical-ml/32-pattern-recognition-1|Pattern Recognition 1]], [[machine-learning/06-classical-ml/33-pattern-recognition-2|Pattern Recognition 2]].
 
 </details>
 
@@ -77,7 +77,7 @@ Which variety does the classifier assign the new tuber to? Give one situation in
 
 **A weakness (2 marks):** the classifier keeps only one mean per class, so it assumes each class is a single round blob. If a class has two separate clumps (say, variety Y grown in two very different soils), its mean can fall in the empty space between them, near the other class's points, and new tubers get misclassified. KNN or a Parzen window, which look at the actual nearby points, handle that.
 
-**Revise:** [[machine-learning/06-classical-ml/32-pattern-recognition-2|Pattern Recognition 2]].
+**Revise:** [[machine-learning/06-classical-ml/33-pattern-recognition-2|Pattern Recognition 2]].
 
 </details>
 
@@ -96,7 +96,7 @@ A student reports that a multilayer perceptron scored a kappa of 0.93 using the 
 2. **Why the result proves little (2 marks):** "Use Training Set" tests the model on the same data it trained on, so it measures memory, not prediction. A multilayer perceptron has enough weights to memorise a dataset, so a high training-set kappa is exactly what overfitting looks like; in the course's breast-feeding study, an MLP with training-set kappa 0.91 fell to 0.045 under cross-validation.
 3. **10-fold cross-validation (2 marks):** split the data into 10 parts; train on 9 and test on the held-out part; repeat so every part is tested once; average the 10 scores. Every case is predicted by a model that never saw it, so the score estimates performance on new data. The student should compare classifiers on their cross-validated scores.
 
-**Revise:** [[machine-learning/06-classical-ml/36-parametric-and-non-parametric-classifiers-3|Parametric and Non-Parametric Classifiers 3]] and [[machine-learning/06-classical-ml/37-parametric-and-non-parametric-classifiers-4|Parametric and Non-Parametric Classifiers 4]].
+**Revise:** [[machine-learning/06-classical-ml/37-parametric-and-non-parametric-classifiers-3|Parametric and Non-Parametric Classifiers 3]] and [[machine-learning/06-classical-ml/38-parametric-and-non-parametric-classifiers-4|Parametric and Non-Parametric Classifiers 4]].
 
 </details>
 
@@ -142,7 +142,7 @@ What is the second classifier's RMSE? (3 marks)
 
 Square the errors: 0.04, 0.25, 0.01, 0.16, 0.09. Their mean is $0.55 / 5 = 0.11$, so $\text{RMSE} = \sqrt{0.11} = 0.332$. It's larger than the MAE of 0.3 because squaring makes the 0.5 error count extra.
 
-**Revise:** [[machine-learning/06-classical-ml/37-parametric-and-non-parametric-classifiers-4|Parametric and Non-Parametric Classifiers 4]].
+**Revise:** [[machine-learning/06-classical-ml/38-parametric-and-non-parametric-classifiers-4|Parametric and Non-Parametric Classifiers 4]].
 
 </details>
 

@@ -35,7 +35,7 @@ An autoencoder is a network trained to **reconstruct its own input**, forced thr
 
 ![An autoencoder: input goes through the encoder to a small latent vector, then the decoder rebuilds it as a reconstruction; the loss is the difference between input and reconstruction.](../images/autoencoder.svg)
 
-Because the bottleneck can't hold everything, the network is forced to learn a compressed, meaningful representation — the *neural, non-linear* counterpart to [[machine-learning/06-classical-ml/29-dimensionality-reduction-pca|PCA]]. It's [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|unsupervised]] (the label is the input itself, a form of self-supervision). Uses:
+Because the bottleneck can't hold everything, the network is forced to learn a compressed, meaningful representation — the *neural, non-linear* counterpart to [[machine-learning/06-classical-ml/30-dimensionality-reduction-pca|PCA]]. It's [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|unsupervised]] (the label is the input itself, a form of self-supervision). Uses:
 
 - **Dimensionality reduction** and feature learning.
 - **Anomaly detection** — train on normal data; anything that reconstructs *badly* is anomalous (fraud, defects).
@@ -223,7 +223,7 @@ An autoencoder squeezes data into a few numbers, the same idea as an embedding. 
 
 ## Related
 <!-- bite: 1378fcc1-66e9-474a-8830-cf63a29bc178 -->
-- [[machine-learning/06-classical-ml/26-clustering-1|Clustering & PCA]] — the linear version of dimensionality reduction
+- [[machine-learning/06-classical-ml/27-clustering-1|Clustering & PCA]] — the linear version of dimensionality reduction
 - [[ai-engineering/09-multimodal/index|Multimodal AI]] — diffusion models, the current generative frontier
 - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural Network Fundamentals 1]] — the building blocks
 

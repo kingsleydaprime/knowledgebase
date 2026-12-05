@@ -123,7 +123,7 @@ for name, model in models.items():
 ## Step 1: why one loop works for every model
 <!-- bite: 06e3d72b-31ac-44e6-8fe9-8272be88ae4d -->
 
-Look at the loop. The three models learn in completely different ways: one averages, one draws a straight-line rule, one builds a tree of yes/no questions ([[machine-learning/06-classical-ml/08-decision-trees-1|Decision Trees 1]]). But the loop body is **the same two lines for all three**. That's what "learn one, know them all" means. `max_depth=3` is a setting you choose when you make the model (lesson [[machine-learning/05-model-evaluation/08-validation-and-tuning-1|Validation and Tuning 1]] explains how to choose it well).
+Look at the loop. The three models learn in completely different ways: one averages, one draws a straight-line rule, one builds a tree of yes/no questions ([[machine-learning/06-classical-ml/09-decision-trees-1|Decision Trees 1]]). But the loop body is **the same two lines for all three**. That's what "learn one, know them all" means. `max_depth=3` is a setting you choose when you make the model (lesson [[machine-learning/05-model-evaluation/08-validation-and-tuning-1|Validation and Tuning 1]] explains how to choose it well).
 
 ## Step 1: run it and read the scores
 <!-- bite: 64da9735-c39a-4d61-bd65-5aed3d81c79a -->
@@ -166,7 +166,7 @@ The most common one is `StandardScaler`. To see why we need it, look at what goe
 ## Why scaling matters: a problem with distance
 <!-- bite: 7d485d08-37eb-429b-b13b-b87e901c5895 -->
 
-Remember **k-nearest neighbours** (KNN) from [[machine-learning/01-foundations-of-ml/03-models-and-algorithms|Models and Algorithms]]: to predict a new day, find the past days most **like** it, and average what they sold. ([[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]] teaches it properly.) "Like" means close, measured as a distance between rows.
+Remember **k-nearest neighbours** (KNN) from [[machine-learning/01-foundations-of-ml/03-models-and-algorithms|Models and Algorithms]]: to predict a new day, find the past days most **like** it, and average what they sold. ([[machine-learning/06-classical-ml/02-k-nearest-neighbours-1|K-Nearest Neighbours 1]] teaches it properly.) "Like" means close, measured as a distance between rows.
 
 Now add temperature as a feature. A new day: rained, 31°C. Two past days:
 
@@ -425,7 +425,7 @@ Test a model on data it has never seen (for time data, train on the past and tes
 
 - [[machine-learning/05-model-evaluation/05-evaluation-metrics-5|Evaluation Metrics 5]]: MAE and the other ways to score a regression
 - [[machine-learning/03-working-with-data/02-feature-engineering-and-scaling|Feature Engineering and Scaling]]: scaling methods, and when each fits
-- [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]]: how KNN predicts
+- [[machine-learning/06-classical-ml/02-k-nearest-neighbours-1|K-Nearest Neighbours 1]]: how KNN predicts
 
 ## About this lesson
 <!-- bite: fc5b55ec-e07c-45a6-971b-8e9b2d6341d9 -->

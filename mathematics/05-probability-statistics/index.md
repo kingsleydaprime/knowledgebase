@@ -16,12 +16,15 @@ Strictly sequential. Inference needs distributions, which need probability, whic
 4. [[04-random-variables-and-distributions/01-distributions|Random Variables and Distributions]] — **[Intermediate]** — expectation, variance, and the five distributions worth knowing, each tied to the mechanism that produces it
 5. [[04-random-variables-and-distributions/02-the-multinomial-distribution|The Multinomial Distribution]] — coming soon — counts across more than two outcomes
 6. [[04-random-variables-and-distributions/03-the-gamma-distribution|The Gamma Distribution]] — coming soon — waiting times for several events, and the gamma function
-7. [[05-inference-and-estimation/01-inference|Inference and Estimation]] — **[Advanced]** — the Central Limit Theorem, standard error, confidence intervals, hypothesis tests, and what a $p$-value is not
-8. [[05-inference-and-estimation/02-regression-analysis|Regression Analysis]] — coming soon — fitting a line by least squares and testing it
-9. [[06-stochastic-processes/01-markov-chains|Stochastic Processes]] — **[Advanced]** — Markov chains, random walks, queues, and **why the last 10% of capacity is unusable**
-10. [[06-stochastic-processes/02-continuous-time-stochastic-processes|Continuous-Time Stochastic Processes]] — coming soon — processes that change at any moment: the Poisson process and continuous-time Markov chains
-11. [[06-stochastic-processes/03-renewal-processes|Renewal Processes]] — coming soon — events that restart a clock, and the renewal equation
-12. [[06-stochastic-processes/04-replacement-models|Replacement Models]] — coming soon — when to replace equipment that wears out or fails
+7. [[04-random-variables-and-distributions/04-covariance-and-correlation|Covariance and Correlation]] — coming soon — how two random variables move together, and the correlation coefficient
+8. [[04-random-variables-and-distributions/05-the-theory-of-errors|The Theory of Errors]] — coming soon — random and systematic errors in measurement, the normal law of errors, and how errors combine
+9. [[05-inference-and-estimation/01-inference|Inference and Estimation]] — **[Advanced]** — the Central Limit Theorem, standard error, confidence intervals, hypothesis tests, and what a $p$-value is not
+10. [[05-inference-and-estimation/02-regression-analysis|Regression Analysis]] — coming soon — fitting a line by least squares and testing it
+11. [[05-inference-and-estimation/03-analysis-of-variance|Analysis of Variance]] — coming soon — testing whether several group means differ, with the F-test (ANOVA)
+12. [[06-stochastic-processes/01-markov-chains|Stochastic Processes]] — **[Advanced]** — Markov chains, random walks, queues, and **why the last 10% of capacity is unusable**
+13. [[06-stochastic-processes/02-continuous-time-stochastic-processes|Continuous-Time Stochastic Processes]] — coming soon — processes that change at any moment: the Poisson process and continuous-time Markov chains
+14. [[06-stochastic-processes/03-renewal-processes|Renewal Processes]] — coming soon — events that restart a clock, and the renewal equation
+15. [[06-stochastic-processes/04-replacement-models|Replacement Models]] — coming soon — when to replace equipment that wears out or fails
 
 ## Where the two curricula meet
 

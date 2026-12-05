@@ -1,0 +1,236 @@
+---
+id: d9e1f26e-ab36-4302-a7eb-52d6ed7bf5e3
+---
+
+# Decision Trees 1: The Tree and Entropy
+
+A decision tree makes a decision by asking questions about the features, one after another.
+
+## Before you start
+<!-- bite: f448c51b-02eb-4bf7-a2f4-198f48d40e39 -->
+
+You should know what classification is ([[machine-learning/01-foundations-of-ml/04-types-of-learning-1|What ML Is]]). You need logarithms in base 2: $\log_2(0.5) = -1$, and your calculator does the rest.
+
+After this lesson you will be able to:
+
+- name the parts of a decision tree;
+- say what ID3, C4.5 and CART use to choose a split;
+- calculate entropy for two or three classes.
+
+## What a decision tree is
+<!-- bite: b4f01f74-84a9-4d80-9b09-b7d74478cb9b -->
+
+A decision tree is a non-parametric supervised learning algorithm, which is utilized for both classification and regression tasks. It has a hierarchical tree structure which consists of a root node, branches, internal nodes and leaf nodes. They learn a hierarchy of if/else questions leading to a decision.
+
+KNN makes decisions using distance. A decision tree uses a different idea: it asks questions about the features, one after the other.
+
+Next: the parts of a tree, then how it chooses which question to ask first.
+
+## Parts of a decision tree
+<!-- bite: aa548a9d-5174-48b4-97fa-39c57d49c168 -->
+
+The tree branches out into different possibilities based on features in the data:
+
+1. **Root Node**: Starting point representing the whole dataset.
+2. **Branches**: Lines connecting nodes showing the flow from one decision to another.
+3. **Internal Node**: Points where decisions are made based on data features.
+4. **Leaf Node**: Endpoints of the tree where the final decision or prediction is made. It is also known as a terminal node.
+
+Here are the four parts on a small tree:
+
+![A small decision tree labelled with its parts: Outlook at the top is the root node, Humidity below it is an internal node, the answers on the lines are branches, and Yes and No at the bottom are leaf nodes.](../images/tree-parts.svg)
+
+## Types of Decision Trees
+<!-- bite: a6a5b6a9-3e9d-4056-af41-bafa115c8ce5 -->
+
+| Type | How it works |
+| --- | --- |
+| **ID3** (Iterative Dichotomizer 3) | This algorithm leverages entropy and information gain as metrics to evaluate candidate splits. **(This is the one we will be using for now)** |
+| **C4.5** | It can use information gain or gain ratio to evaluate split points within the decision trees. |
+| **CART** (Classification and Regression Trees) | This algorithm typically utilizes Gini impurity to identify the ideal attributes to split on. |
+
+> **Note:** Gini Impurity measures how often a randomly chosen data point is misclassified. When evaluating Gini Impurity, a lower value is more ideal.
+
+## How to Choose the Best Attribute at Each Node
+<!-- bite: 2a4ebcef-0c47-496f-a894-8e45afce9ab4 -->
+
+There are multiple ways to select the best attribute at each node:
+
+- Entropy and Information Gain
+- Gini Impurity
+
+When building a decision tree, the big question is: which attribute should we ask about first? Entropy and information gain help us answer this.
+
+In class, this part comes under **information theory**. All its decision tree calculations are in these lessons: the entropy and information gain formulas here, Play Tennis worked by hand in [[machine-learning/06-classical-ml/11-decision-trees-3|Decision Trees 3]] and [[machine-learning/06-classical-ml/12-decision-trees-4|4]], and entropy against Gini in [[machine-learning/06-classical-ml/15-decision-trees-7|Decision Trees 7]].
+
+## Entropy
+<!-- bite: 6de61aa5-6eb6-445c-9ab4-fe80b75e7e66 -->
+
+**Entropy** is a concept that stems from information theory which measures the impurity of the sample values. Mathematically represented as:
+
+$$
+Entropy(S) = -\sum_{c} P_c \log_2 (P_c)
+$$
+
+where:
+
+- **S** – The data set that entropy is calculated
+- **C** – represents the classes in set S
+- **P\_c** – The proportion of data points that belong to class C to the number of total data in set, S
+
+## What entropy values mean
+<!-- bite: ed27cf31-8a6d-4bf5-99bc-b51b7b67358f -->
+
+The entropy formula gives a number. Here is how to read it.
+
+> **Note:** If P\_c = 1 or 0, the entropy = 0. If P\_c = 0.5, the value of entropy is the highest possible entropy you can get for that set.
+
+> **Note:** Entropy values can fall between 0 and 1 (when there are two classes). If all samples in data set, S, belong to one class, then entropy will equal zero (0). To select the best feature to split on and find the optimal decision tree, the attribute with the smallest amount of entropy should be used. This means the smallest entropy left after the split, which is the same as the highest information gain.
+
+## Worked example 1: a pure set and an even set
+<!-- bite: 0ae0829e-e175-4ecf-9f09-edc7aa227cc2 -->
+
+Start with the two ends. Each term in the formula is $P_c \log_2 P_c$ for one class.
+
+**5 Yes, 0 No.** $P_{Yes} = 1$ and $P_{No} = 0$. Since $\log_2 1 = 0$, the Yes term is 0. A class with no members adds nothing (we take $0 \log_2 0$ as 0). So
+
+$$
+Entropy = -(1 \times 0 + 0) = 0
+$$
+
+**4 Yes, 4 No.** Both proportions are $\frac{1}{2}$, and $\log_2 \frac{1}{2} = -1$:
+
+$$
+Entropy = -\left(\tfrac{1}{2} \times (-1) + \tfrac{1}{2} \times (-1)\right) = -(-1) = 1
+$$
+
+A set of one class has no surprise in it: entropy 0. Half and half is as mixed as two classes get: entropy 1.
+
+## Seeing example 1
+<!-- bite: 7184f0e5-5261-4d2f-96cb-23e221865639 -->
+
+Green is Yes and red is No. One colour gives 0; an even split gives 1.
+
+![Two bars: 5 Yes and 0 No, all green, entropy 0; 4 Yes and 4 No, half green and half red, entropy 1.](../images/dt-ex1-pure-even.svg)
+
+## Worked example 2: an uneven set
+<!-- bite: daebe9d4-9862-4631-9ec8-8e8c4b67d052 -->
+
+**1 Yes, 4 No.** $P_{Yes} = \frac{1}{5} = 0.2$ and $P_{No} = \frac{4}{5} = 0.8$. From a calculator, $\log_2 0.2 \approx -2.322$ and $\log_2 0.8 \approx -0.322$.
+
+$$
+Entropy = -\left(0.2 \times (-2.322) + 0.8 \times (-0.322)\right) = 0.464 + 0.258 = 0.722
+$$
+
+The minus sign in front of the formula cancels the negative logs, so entropy is never negative. 0.722 sits between 0 (pure) and 1 (even), which matches how mixed the set is: mostly No, with one Yes.
+
+**Calculator tip:** if your calculator has no $\log_2$ key, use $\log_2 x = \frac{\ln x}{\ln 2}$.
+
+## Seeing example 2
+<!-- bite: ef0a8fb4-d035-4ef7-82a0-d82846bd6686 -->
+
+The curve is the entropy for every mix of two classes. Our set, 0.2 Yes, sits at 0.722.
+
+![The two-class entropy curve: 0 when the proportion of Yes is 0 or 1, peaking at 1 when it is 0.5. The point for 1 Yes and 4 No, proportion 0.2, sits at entropy 0.722.](../images/dt-ex2-curve.svg)
+
+## Worked example 3: three classes
+<!-- bite: 50a92397-938b-4174-82b2-c3a43a8fe342 -->
+
+**2 Yes, 1 No, 1 Maybe** (4 in all). The proportions are $\frac{1}{2}$, $\frac{1}{4}$ and $\frac{1}{4}$, and $\log_2 \frac{1}{2} = -1$, $\log_2 \frac{1}{4} = -2$:
+
+$$
+Entropy = -\left(\tfrac{1}{2}(-1) + \tfrac{1}{4}(-2) + \tfrac{1}{4}(-2)\right) = 0.5 + 0.5 + 0.5 = 1.5
+$$
+
+That is more than 1. The rule "entropy is between 0 and 1" only holds for **two** classes. With three classes the top is $\log_2 3 \approx 1.585$, reached when all three are equal. In general the top is $\log_2$ of the number of classes.
+
+## Seeing example 3
+<!-- bite: a2635144-053e-4b2f-af7e-32a1e611c8c2 -->
+
+Each class gives one term. Here all three terms happen to be 0.5.
+
+![A bar split into Yes one half, No one quarter and Maybe one quarter. Their terms are 0.5 each, so the entropy is 1.5, more than 1, which three classes allow; the most is log2 of 3, about 1.585.](../images/dt-ex3-three-classes.svg)
+
+## Check your understanding
+<!-- bite: ed352f81-72af-4ed9-bff2-b55c880c3556 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: gap id="46be0cfe" answers="1|one;0|zero" -->
+   Fill in the gaps. A set with 4 Yes and 4 No has entropy ___. A set with 8 Yes and 0 No has entropy ___.
+
+   <details><summary>Answer</summary>
+
+   4 Yes and 4 No: P = 0.5 for each class, so entropy is 1, the highest for two classes. 8 Yes and 0 No: the set is pure, so entropy is 0.
+
+   </details>
+
+2. <!-- q: mcq id="dad93b27" -->
+   Which decision tree algorithm uses Gini impurity?
+
+   - [ ] ID3
+   - [ ] C4.5
+   - [x] CART
+
+   <details><summary>Answer</summary>
+
+   CART (Classification and Regression Trees). ID3 uses entropy and information gain; C4.5 uses information gain or gain ratio.
+
+   </details>
+
+3. <!-- q: mcq id="066f54b7" -->
+   Where in a decision tree is the final decision or prediction made?
+
+   - [ ] Root node
+   - [ ] Internal node
+   - [x] Leaf node
+
+   <details><summary>Answer</summary>
+
+   The leaf node, also called a terminal node. The root node stands for the whole dataset, and internal nodes are where decisions on features are made.
+
+   </details>
+
+## Check your understanding: worked problems
+<!-- bite: 3d3a7950-baaf-48cd-ab00-70783e4304b2 -->
+
+Work each one out on paper first, then type your answer.
+
+1. <!-- q: exact id="c0ae3f93" answer="0.811278124459" sigfigs="2" -->
+   A set has 3 Yes and 1 No. What is its entropy?
+
+   <details><summary>Answer</summary>
+
+   About 0.81. −[(3/4) log₂(3/4) + (1/4) log₂(1/4)] = 0.311 + 0.5 = 0.811.
+
+   </details>
+
+2. <!-- q: exact id="d4ac2789" answer="0.954434002925" sigfigs="2" -->
+   A set has 5 Yes and 3 No. What is its entropy?
+
+   <details><summary>Answer</summary>
+
+   About 0.95. −[(5/8) log₂(5/8) + (3/8) log₂(3/8)] ≈ 0.954. Close to 1, because the classes are fairly evenly mixed.
+
+   </details>
+
+3. <!-- q: exact id="e2b81c5d" answer="1.58496" sigfigs="3" -->
+   A set has 3 Yes, 3 No and 3 Maybe. What is its entropy?
+
+   <details><summary>Answer</summary>
+
+   About 1.585. Each proportion is $\frac{1}{3}$, so the entropy is $-3 \times \frac{1}{3}\log_2\frac{1}{3} = \log_2 3 \approx 1.585$, the most possible for three classes.
+
+   </details>
+
+## Before moving on
+<!-- bite: 6aa6b979-14d5-47c2-a8d4-4cf74d18e5f3 -->
+
+A decision tree is a hierarchy of if/else questions. Entropy measures how mixed a set is: 0 when it holds one class, 1 for an even two-class set, and up to $\log_2$ of the number of classes in general.
+
+**Next:** [[machine-learning/06-classical-ml/10-decision-trees-2|Decision Trees 2]]. Entropy says how mixed one set is. Next: how much a split lowers it, which is information gain.
+
+## About this lesson
+<!-- bite: 6cd8087e-24e4-4803-a0ad-7f63cbafdd97 -->
+
+**Level:** Intermediate. **Covers:** the parts of a decision tree, ID3, C4.5 and CART, and entropy, with three worked examples (pure and even sets, an uneven set, three classes). Part 1 of 8 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. Their numbers are asserted by `scripts/diagrams/ml_more_examples.py`. Split from the longer lesson on 2026-12-04, so each part fits one sitting.

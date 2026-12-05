@@ -45,7 +45,7 @@ With the aid of diagrams, distinguish classification from clustering in pattern 
 
 **Examples (2 marks).** Classification: sorting emails into spam or not spam, from emails already labelled. Clustering: grouping a bank's customers by spending patterns to find customer types nobody had defined.
 
-**Revise:** [[machine-learning/06-classical-ml/31-pattern-recognition-1|Pattern Recognition 1]].
+**Revise:** [[machine-learning/06-classical-ml/32-pattern-recognition-1|Pattern Recognition 1]].
 
 </details>
 
@@ -83,7 +83,7 @@ Why did the prediction change, and how would you choose $k$ in practice? (2 mark
 
 With $k = 1$ the prediction rests on one point, so a single nearby example (perhaps an unusual one) decides it; a larger $k$ smooths that out by voting, but too large a $k$ blurs the boundary and lets the bigger class win. In practice, choose $k$ by cross-validation, trying several odd values (odd avoids ties between two classes) and keeping the one with the best validated score.
 
-**Revise:** [[machine-learning/06-classical-ml/04-k-nearest-neighbours-4|K-Nearest Neighbours 4]].
+**Revise:** [[machine-learning/06-classical-ml/05-k-nearest-neighbours-4|K-Nearest Neighbours 4]].
 
 </details>
 
@@ -112,7 +112,7 @@ With the aid of a sketch, explain what an ROC curve shows and what the area unde
 
 **The area (1 mark).** It summarises separation across *all* thresholds: 1 is perfect, 0.5 is no better than guessing. Here 0.84 means a randomly chosen positive case gets a higher score than a randomly chosen negative 84% of the time.
 
-**Revise:** [[machine-learning/06-classical-ml/37-parametric-and-non-parametric-classifiers-4|Parametric and Non-Parametric Classifiers 4]], [[machine-learning/05-model-evaluation/04-evaluation-metrics-4|Evaluation Metrics 4]].
+**Revise:** [[machine-learning/06-classical-ml/38-parametric-and-non-parametric-classifiers-4|Parametric and Non-Parametric Classifiers 4]], [[machine-learning/05-model-evaluation/04-evaluation-metrics-4|Evaluation Metrics 4]].
 
 </details>
 
@@ -158,7 +158,7 @@ For the same confusion matrix, what is Cohen's kappa? (3 marks)
 
 $p_o = (30 + 40) / 100 = 0.7$, so $\kappa = (0.7 - 0.5) / (1 - 0.5) = 0.4$: **moderate**, the bottom of the 0.40–0.59 band, though the accuracy is 70%.
 
-**Revise:** [[machine-learning/06-classical-ml/36-parametric-and-non-parametric-classifiers-3|Parametric and Non-Parametric Classifiers 3]].
+**Revise:** [[machine-learning/06-classical-ml/37-parametric-and-non-parametric-classifiers-3|Parametric and Non-Parametric Classifiers 3]].
 
 </details>
 

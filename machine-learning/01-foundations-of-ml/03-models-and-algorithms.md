@@ -80,7 +80,7 @@ Here are the three side by side, each answering for a rainy day.
 
 ![The same six days go into three learning algorithms. Taking the average makes the model always say 66, which predicts 66 plates for a rainy day. Least squares makes the model plates = 71 minus 15 times rained, which predicts 56. K-nearest neighbours with K = 2 makes a model that is just the six stored days, and averages the two most similar, predicting 56.](../images/ml-three-algorithms.svg)
 
-Same ingredients, three cakes. And the third one is the case the everyday picture warned about: KNN's model isn't a few numbers at all. It's the stored days themselves, plus the choice $K = 2$. That's why KNN is called a **lazy learner**: it puts off the work until you ask a question. You'll meet it properly in [[machine-learning/06-classical-ml/01-k-nearest-neighbours-1|K-Nearest Neighbours 1]].
+Same ingredients, three cakes. And the third one is the case the everyday picture warned about: KNN's model isn't a few numbers at all. It's the stored days themselves, plus the choice $K = 2$. That's why KNN is called a **lazy learner**: it puts off the work until you ask a question. You'll meet it properly in [[machine-learning/06-classical-ml/02-k-nearest-neighbours-1|K-Nearest Neighbours 1]].
 
 ## Why one name means both
 <!-- bite: cc058ce9-baf9-457a-b750-5d91d9ef1092 -->
