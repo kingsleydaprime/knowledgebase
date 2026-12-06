@@ -61,13 +61,36 @@ Each node carries a table. But what is in it?
 
 The nodes with an arrow pointing into a node are its **parents**. Sprinkler's parent is Cloudy; WetGrass has two parents, Sprinkler and Rain; Cloudy has none.
 
-A node's table answers one question: what are the chances of this node's values, given the values of its parents? So the table has one row for each mix of its parents' values. With yes/no (T/F) parents, each parent doubles the rows: no parent, 1 row; one parent, 2 rows; two parents, 4 rows.
+A node's table answers one question: what are the chances of this node's values, given the values of its parents? So the table has one row for each mix of its parents' values. How many rows is that? The next section works it out.
 
 The strength of these relationships is defined in the **Conditional Probability Tables (CPTs)** attached to each node. CPTs specify the degree of belief (expressed as probabilities) that the node will be in a particular state given the states of the parent nodes (the nodes that directly affect the node).
 
 | Method | Theoretical basis | Black-box or model-based | Possibility of incorporation of expert opinion | Use for data analysis |
 | --- | --- | --- | --- | --- |
 | Bayesian Networks | Probability Theory | Model-based | Yes | Yes |
+
+## How many rows a table needs
+<!-- bite: 433b7244-060b-41d7-9929-38ab77f7067f -->
+
+When every parent is yes/no (T/F), each parent doubles the rows.
+
+**The formula:** $\text{rows} = 2^n$, where $n$ is the number of parents.
+
+| Parents $n$ | Rows $2^n$ | Example |
+| --- | --- | --- |
+| 0 | $2^0 = 1$ | Cloudy |
+| 1 | $2^1 = 2$ | Sprinkler, Rain |
+| 2 | $2^2 = 4$ | WetGrass |
+| 3 | $2^3 = 8$ | |
+
+## When a parent has more than two values
+<!-- bite: 5c11f106-aac2-4e37-8291-f63313b09599 -->
+
+The 2 is there because each parent has two values. When a parent has more values, multiply by its own count instead. Weather (Sunny/Cloudy/Rainy) and Weekend (yes/no) as parents give $3 \times 2 = 6$ rows.
+
+Two three-valued parents, such as Weather and Traffic (Low/Medium/High), give $3 \times 3 = 9$ rows: every value of one pairs with every value of the other.
+
+> **Note:** Multiply the number of **values** of each parent, not the rows of its own table. Weather may have no parents, so its own table has 1 row, but it has 3 values.
 
 ## The Cloudy and Sprinkler tables
 <!-- bite: bf99d4bc-ac39-402c-9a1c-274376f24d45 -->
@@ -333,6 +356,15 @@ Try each one before you open the answer.
    <details><summary>Answer</summary>
 
    8. The table needs one row for every mix of the parents' values, and each yes/no parent doubles the rows: 2 × 2 × 2 = 8.
+
+   </details>
+
+8. <!-- q: exact id="8b3865ce" answer="6" -->
+   A node has two parents: Weather, with three values (Sunny, Cloudy, Rainy), and Weekend, with two values (yes, no). How many rows does the node's CPT need?
+
+   <details><summary>Answer</summary>
+
+   6. Each parent multiplies the rows by its own number of values: $3 \times 2 = 6$. The rule $2^n$ only works when every parent is yes/no.
 
    </details>
 
