@@ -258,10 +258,13 @@ This is called the **chain rule**. It is always true, for any four events, netwo
 
 But two of those terms are not in our tables. The Rain table gives $P(R \mid C)$, not $P(R \mid C \cap S)$. The WetGrass table gives $P(W \mid S, R)$, not $P(W \mid C \cap S \cap R)$.
 
-This is where the arrows come in. A network says: **once you know a node's parents, the other nodes before it tell you nothing more about it.** This is called **conditional independence**, and Bayesian Networks 2 gives its full definition.
+This is where the arrows come in. A network says: **once you know a node's parents, the nodes above it and beside it tell you nothing more about it.** Nodes below it (its children, their children, and so on) still can; "Above, beside and below" shows why, after the proof. This is called **conditional independence**, and Bayesian Networks 2 gives its full definition.
 
 - Rain's only parent is Cloudy. Once we know whether it is cloudy, knowing the sprinkler changes nothing about rain: $P(R \mid C \cap S) = P(R \mid C)$.
 - WetGrass's parents are Sprinkler and Rain. Once we know those, cloudiness adds nothing, because the grass only cares whether water fell on it: $P(W \mid C \cap S \cap R) = P(W \mid S, R)$.
+
+## Why we multiply each node given its parents, step 3
+<!-- bite: d9d22d3b-f119-4698-a0d8-d791cd43705d -->
 
 Swap those two into the chain rule:
 
@@ -270,6 +273,23 @@ P(C \cap S \cap R \cap W) = P(C)\,P(S \mid C)\,P(R \mid C)\,P(W \mid S, R)
 $$
 
 Each node given only its parents: exactly the four tables.
+
+## Above, beside and below
+<!-- bite: a16348c0-8ef3-499a-a5b7-e18df9296ee2 -->
+
+Take Rain, and say we know its parent: it is cloudy, so $P(R = T \mid C = T) = 0.8$.
+
+- **Above** (Cloudy's own parents, if it had any) and **beside** (Sprinkler, another child of Cloudy): they drop out. Worked out from the four tables, $P(R = T \mid C = T, S = T) = 0.8$, no change. The sprinkler doesn't make it rain.
+- **Below** (WetGrass, a child of Rain): it still counts. $P(R = T \mid C = T, W = T) = 0.976$. Wet grass needs water from somewhere, so seeing it makes rain more likely, even when we already know it is cloudy.
+
+## Seeing above, beside and below
+<!-- bite: 826fe418-8e2e-457b-801a-607196ef1b3d -->
+
+Blue is what we know or ask about. Green says what each other node does.
+
+![The sprinkler network. Cloudy is the parent of Rain and is known; Sprinkler, beside Rain, drops out: P(R = T given C = T, S = T) stays 0.8. WetGrass, below Rain, still counts: P(R = T given C = T, W = T) = 0.976.](../images/bn1-conditional-independence.svg)
+
+The proof above never needed a node below: we peeled the last node first, so each term only had nodes above or beside it after the bar.
 
 ## Worked example 2: a whole chain of four nodes
 <!-- bite: bbe8ca03-63f8-4e2d-95ac-9df883e69cd0 -->

@@ -231,7 +231,7 @@ We observe the Alarm and reason back up to Burglary.
 ## Conditional Independence
 <!-- bite: 96554ed4-7bee-4243-91d4-c031159707f2 -->
 
-Here's a phrase you'll meet in exam questions: conditional independence. But what does it mean? You met it in [[machine-learning/06-classical-ml/21-bayesian-networks-1|Bayesian Networks 1]]: once you know a node's parents, the other nodes before it tell you nothing more about it. Here is the full definition.
+Here's a phrase you'll meet in exam questions: conditional independence. But what does it mean? You met it in [[machine-learning/06-classical-ml/21-bayesian-networks-1|Bayesian Networks 1]]: once you know a node's parents, the nodes above it and beside it tell you nothing more about it (nodes below it still can). Here is the full definition; "non-descendants" means every node that is not below it.
 
 The fundamental property of Bayesian networks is that they encode conditional independence relationships between variables. This means that each node is conditionally independent of its non-descendants given its parents. This property significantly reduces the complexity of the network by breaking down the joint probability distribution into simpler, local distributions.
 

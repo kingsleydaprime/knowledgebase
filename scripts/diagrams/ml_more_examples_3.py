@@ -107,6 +107,29 @@ def bn1_examples():
                        'P(C = T | S = T) = (0.1 × 0.5) / 0.30 ≈ 0.167'])
 
 
+def bn1_independence():
+    """Rain given its parent Cloudy: a node beside it (Sprinkler) adds nothing, a node below it (WetGrass) does."""
+    # Sprinkler beside Rain: P(R = T | C = T, S = T) = P(R = T | C = T)
+    joint = lambda c, sp, rr, w: p_c(c) * p_s(sp, c) * p_r(rr, c) * p_w(w, sp, rr)
+    tf = (True, False)
+    r_given_cs = sum(joint(True, True, True, w) for w in tf) / sum(joint(True, True, rr, w) for rr in tf for w in tf)
+    assert r(r_given_cs, 6) == 0.8 == SPR_R[True]
+    # WetGrass below Rain: P(R = T | C = T, W = T) is not 0.8
+    top = sum(joint(True, sp, True, True) for sp in tf)
+    bottom = sum(joint(True, sp, rr, True) for sp in tf for rr in tf)
+    assert (r(top / p_c(True), 4), r(bottom / p_c(True), 4)) == (0.7272, 0.7452)
+    assert r(top / bottom, 3) == 0.976
+    sprinkler_picture('bn1-conditional-independence.svg', 'Conditional independence in the sprinkler network: once Cloudy, '
+                      'the parent of Rain, is known, Sprinkler (beside Rain) adds nothing: P(R = T given C = T, S = T) '
+                      'stays 0.8. WetGrass (below Rain) still does: P(R = T given C = T, W = T) = 0.976.',
+                      {'Cloudy', 'Rain'}, {'Cloudy': 'parent: known, C = T', 'Sprinkler': 'beside: drops out',
+                                           'Rain': 'we ask about Rain', 'WetGrass': 'below: still counts'},
+                      ['Cloudy known: P(R = T | C = T) = 0.8.',
+                       'Add Sprinkler: P(R = T | C = T, S = T) = 0.8, no change.',
+                       'Add WetGrass: P(R = T | C = T, W = T) = 0.976, it goes up.',
+                       'Above and beside drop out; below does not.'])
+
+
 ALARM_NODES = {'Burglary': (110, 40), 'Earthquake': (330, 40), 'Alarm': (220, 130)}
 ALARM_EDGES = [('Burglary', 'Alarm'), ('Earthquake', 'Alarm')]
 PB, PE = 0.001, 0.002
@@ -360,6 +383,7 @@ def quiz_checks():
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     bn1_examples()
+    bn1_independence()
     bn2_examples()
     lm_examples()
     km_examples()
