@@ -23,11 +23,19 @@ After this lesson you will be able to:
 
 In the last section you formulated the road trip: start in Lagos, drive along roads, stop when you're in Abuja, add up the kilometres. That told the computer *what* the problem is. It didn't tell it *how* to find the answer.
 
-That's what search does. Your class notes define it like this:
+Search is the *how*: the step-by-step method the computer follows to find the path. Formulation describes the puzzle; search is the plan for solving it. Your class notes define it like this:
 
 A one-sentence version for an exam: search is a method that can be used by computers to examine a problem space to find a goal. It is the systematic examination of states to find a path from the start (root) state to the goal state.
 
 "Systematic" is the key word. The computer doesn't guess. It works through the states in a fixed order, keeping track of where it has been, until it reaches a goal. The order it uses is what makes one search method different from another, and the next nine lessons are about those orders.
+
+## Formulation versus search
+<!-- bite: 1074381b-0236-407c-85ec-5874d6fdaf43 -->
+
+Formulation and search do two different jobs. Two things follow from that:
+
+1. **The answer is a path, not a place.** The computer already knows where Abuja is, because the formulation said so. What it is looking for is the route: Lagos → Ibadan → … → Abuja. That's why the definition says "find a *path* from the start state to the goal state."
+2. **Search is a family of methods, not one method.** Every search method works through the states in some order. What makes them different is *which* state they try next. The formulation stays the same; only the search method changes.
 
 ## Think of it like this
 <!-- bite: a4d3b381-af1f-4dc5-860e-178c1f6473d1 -->
