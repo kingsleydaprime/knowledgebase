@@ -1,0 +1,74 @@
+<svg role="img" width="354pt" height="234pt"
+ viewBox="0.00 0.00 354.00 234.00" xmlns="http://www.w3.org/2000/svg">
+<title>The Play decision tree: Weather at the root; Cloudy gives Yes; Sunny goes to Humidity (High gives No, Normal gives Yes); Rainy goes to Wind (Strong gives No, Weak gives Yes)</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 215.5)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-215.5 335.79,-215.5 335.79,18 -18,18"/>
+<g id="node1" class="node">
+<ellipse fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" cx="112" cy="-179.5" rx="45.51" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="112" y="-173.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Weather?</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M42,-116.75C42,-116.75 12,-116.75 12,-116.75 6,-116.75 0,-110.75 0,-104.75 0,-104.75 0,-92.75 0,-92.75 0,-86.75 6,-80.75 12,-80.75 12,-80.75 42,-80.75 42,-80.75 48,-80.75 54,-86.75 54,-92.75 54,-92.75 54,-104.75 54,-104.75 54,-110.75 48,-116.75 42,-116.75"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-93.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Yes</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M83.27,-165.13C73.82,-159.87 63.71,-153.23 55.75,-145.5 50.27,-140.19 45.37,-133.63 41.23,-127.15"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="44.25,-125.38 36.16,-118.54 38.22,-128.93 44.25,-125.38"/>
+<text xml:space="preserve" text-anchor="middle" x="80.88" y="-134.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;Cloudy &#160;</text>
+</g>
+<g id="node3" class="node">
+<ellipse fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" cx="112" cy="-98.75" rx="33.35" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="112" y="-93.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Wind?</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M112,-161.02C112,-151.44 112,-139.32 112,-128.39"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="115.5,-128.69 112,-118.69 108.5,-128.69 115.5,-128.69"/>
+<text xml:space="preserve" text-anchor="middle" x="133.38" y="-134.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;Rainy &#160;</text>
+</g>
+<g id="node6" class="node">
+<ellipse fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" cx="217" cy="-98.75" rx="46.44" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="217" y="-93.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Humidity?</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M135.24,-163.49C143.49,-157.99 152.77,-151.62 161,-145.5 170.6,-138.37 180.81,-130.21 189.84,-122.78"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="191.8,-125.7 197.26,-116.62 187.33,-120.32 191.8,-125.7"/>
+<text xml:space="preserve" text-anchor="middle" x="199.98" y="-134.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;Sunny &#160;</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M54,-36C54,-36 24,-36 24,-36 18,-36 12,-30 12,-24 12,-24 12,-12 12,-12 12,-6 18,0 24,0 24,0 54,0 54,0 60,0 66,-6 66,-12 66,-12 66,-24 66,-24 66,-30 60,-36 54,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="39" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">No</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M88.02,-85.56C78.97,-80.11 69.09,-73.03 61.75,-64.75 57.07,-59.48 53.11,-53.07 49.87,-46.75"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="53.09,-45.37 45.72,-37.76 46.73,-48.3 53.09,-45.37"/>
+<text xml:space="preserve" text-anchor="middle" x="85.38" y="-53.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;Strong &#160;</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M133,-36C133,-36 103,-36 103,-36 97,-36 91,-30 91,-24 91,-24 91,-12 91,-12 91,-6 97,0 103,0 103,0 133,0 133,0 139,0 145,-6 145,-12 145,-12 145,-24 145,-24 145,-30 139,-36 133,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="118" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Yes</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M113.33,-80.27C114.06,-70.69 114.99,-58.57 115.82,-47.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="119.29,-48.17 116.56,-37.94 112.31,-47.64 119.29,-48.17"/>
+<text xml:space="preserve" text-anchor="middle" x="136.73" y="-53.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;Weak &#160;</text>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M225,-36C225,-36 195,-36 195,-36 189,-36 183,-30 183,-24 183,-24 183,-12 183,-12 183,-6 189,0 195,0 195,0 225,0 225,0 231,0 237,-6 237,-12 237,-12 237,-24 237,-24 237,-30 231,-36 225,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="210" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">No</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M215.45,-80.27C214.59,-70.69 213.52,-58.57 212.55,-47.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="216.05,-47.59 211.68,-37.94 209.08,-48.21 216.05,-47.59"/>
+<text xml:space="preserve" text-anchor="middle" x="232.67" y="-53.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;High &#160;</text>
+</g>
+<g id="node8" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M304,-36C304,-36 274,-36 274,-36 268,-36 262,-30 262,-24 262,-24 262,-12 262,-12 262,-6 268,0 274,0 274,0 304,0 304,0 310,0 316,-6 316,-12 316,-12 316,-24 316,-24 316,-30 310,-36 304,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="289" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Yes</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M237.88,-82.3C244.34,-77.07 251.26,-70.97 257,-64.75 262.39,-58.91 267.61,-52.12 272.21,-45.59"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="274.92,-47.84 277.62,-37.6 269.12,-43.92 274.92,-47.84"/>
+<text xml:space="preserve" text-anchor="middle" x="292.29" y="-53.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;Normal &#160;</text>
+</g>
+</g>
+</svg>

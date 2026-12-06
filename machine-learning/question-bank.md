@@ -9,7 +9,7 @@ Extra practice questions for the Machine Learning subject, grouped by section, e
 
 **How to use this:** when you finish a section, try its questions closed-book, on paper, with a calculator. Open the solution only after you have an answer, then compare step by step. For timed practice in the SSG 535 format, sit the mock exams: [[machine-learning/mock-exam-1|Mock Exam 1]] is the real 2025/26 paper.
 
-**Where the questions come from:** the SSG 535 (Introduction to Machine Learning) 2025/26 exam and its two practice questions, labelled with their source; plus new questions written from the lessons, with no label. The six exam questions are here in the section they belong to, and together they make up Mock Exam 1.
+**Where the questions come from:** the SSG 535 (Introduction to Machine Learning) 2025/26 exam and its two practice questions, labelled with their source; plus new questions written from the lessons, with no label. The six exam questions are here in the section they belong to, and together they make up Mock Exam 1. An older SSG 535 paper (year unknown) has its own section near the end, [[machine-learning/question-bank#SSG 535 past paper (year unknown)|SSG 535 past paper (year unknown)]], with its 30 multiple-choice questions and its Section B.
 
 ## 01. Foundations of Machine Learning
 
@@ -1037,6 +1037,666 @@ Running a model in production and watching it.
 
 </details>
 
+## SSG 535 past paper (year unknown)
+
+An older SSG 535 paper, year not known. Section A is 30 multiple-choice questions: answer all of them. Section B has three questions of 20 marks: answer any two. Two parts of Section B are already earlier in this bank, so they are linked here rather than copied: Question Two (a) is [[machine-learning/question-bank#Regression metrics: MAPE, R² and RMSE (SSG 535 practice question 1)|practice question 1]] and Question Three (d) is [[machine-learning/question-bank#Choosing a model by its metrics (SSG 535 practice question 2)|practice question 2]].
+
+### Section A: multiple choice, questions 1 to 10
+
+Decision trees, Bayesian networks, and the start of instance-based learning. Pick one answer each.
+
+1. <!-- q: mcq id="b23ab275" -->
+   What is the primary function of a decision tree in machine learning?
+
+   - [ ] Clustering data
+   - [x] Predicting categorical and numerical outcomes
+   - [ ] Reducing dimensionality
+   - [ ] Performing feature scaling
+
+   <details><summary>Answer</summary>
+
+   Predicting categorical and numerical outcomes. A decision tree is supervised: a classification tree predicts a class, and a regression tree predicts a number. **Revise:** [[machine-learning/06-classical-ml/09-decision-trees-1|Decision Trees 1]].
+
+   </details>
+
+2. <!-- q: mcq id="4578697f" -->
+   Which of the following is NOT a splitting criterion in decision trees?
+
+   - [ ] Gini Index
+   - [ ] Information Gain
+   - [ ] Entropy
+   - [x] Mean Squared Error
+
+   <details><summary>Answer</summary>
+
+   Mean Squared Error is the expected answer, because the course's splitting criteria for classification trees are entropy (with information gain) and the Gini Index. Be aware that regression trees do split by reducing squared error, so in a wider sense it is a criterion too; in this exam, pick D. **Revise:** [[machine-learning/06-classical-ml/13-decision-trees-5|Decision Trees 5]].
+
+   </details>
+
+3. <!-- q: mcq id="1a21bb8a" -->
+   What does the "leaf node" in a decision tree represent?
+
+   - [ ] A node that contains a decision rule
+   - [ ] A node with child nodes
+   - [x] A node that represents the final prediction/class
+   - [ ] A node that has a single feature
+
+   <details><summary>Answer</summary>
+
+   The final prediction or class. Internal nodes hold the tests; a leaf has no children and gives the answer. **Revise:** [[machine-learning/06-classical-ml/09-decision-trees-1|Decision Trees 1]].
+
+   </details>
+
+4. <!-- q: mcq id="aeeeb079" -->
+   In decision trees, which term describes the purity of a node?
+
+   - [ ] Precision
+   - [x] Gini Index
+   - [ ] Recall
+   - [ ] R-squared
+
+   <details><summary>Answer</summary>
+
+   Gini Index. Gini impurity is 0 for a pure node and largest when the classes are evenly mixed. Precision, recall and $R^2$ measure a model's predictions, not a node. **Revise:** [[machine-learning/06-classical-ml/13-decision-trees-5|Decision Trees 5]].
+
+   </details>
+
+5. <!-- q: mcq id="99c590ef" -->
+   What is a Bayesian Network?
+
+   - [ ] A type of supervised learning algorithm
+   - [x] A probabilistic graphical model that represents variables and their dependencies
+   - [ ] A deterministic model for rule-based systems
+   - [ ] A clustering algorithm used for unsupervised learning
+
+   <details><summary>Answer</summary>
+
+   A probabilistic graphical model: the nodes are variables and the arrows show which variables depend on which. **Revise:** [[machine-learning/06-classical-ml/21-bayesian-networks-1|Bayesian Networks 1]].
+
+   </details>
+
+6. <!-- q: mcq id="ddec634a" -->
+   Which of the following best represents the structure of a Bayesian Network?
+
+   - [ ] Undirected Graph
+   - [x] Directed Acyclic Graph (DAG)
+   - [ ] Fully Connected Graph
+   - [ ] Bipartite Graph
+
+   <details><summary>Answer</summary>
+
+   A directed acyclic graph: every edge has a direction (cause to effect), and following the arrows never brings you back to where you started. **Revise:** [[machine-learning/06-classical-ml/21-bayesian-networks-1|Bayesian Networks 1]].
+
+   </details>
+
+7. <!-- q: mcq id="c9d74d02" -->
+   What does each node in a Bayesian Network represent?
+
+   - [ ] A single feature value
+   - [x] A probability distribution over a random variable
+   - [ ] A deterministic outcome
+   - [ ] A clustering center
+
+   <details><summary>Answer</summary>
+
+   A random variable with its probability distribution, given by the node's probability table (conditional on its parents). **Revise:** [[machine-learning/06-classical-ml/21-bayesian-networks-1|Bayesian Networks 1]].
+
+   </details>
+
+8. <!-- q: mcq id="948257d1" -->
+   What assumption is made in Bayesian Networks to simplify computations?
+
+   - [ ] All variables are independent
+   - [x] Conditional independence between some variables
+   - [ ] All edges form cycles
+   - [ ] No prior knowledge is required
+
+   <details><summary>Answer</summary>
+
+   Conditional independence: each variable depends only on its parents, so the joint probability becomes a product of small tables. "All variables are independent" goes too far; that would need no arrows at all. **Revise:** [[machine-learning/06-classical-ml/22-bayesian-networks-2|Bayesian Networks 2]].
+
+   </details>
+
+9. <!-- q: mcq id="439754ea" -->
+   Which of the following is an advantage of Bayesian Networks?
+
+   - [ ] They cannot handle missing data
+   - [ ] They only work with categorical data
+   - [x] They explicitly model uncertainty using probability
+   - [ ] They require all variables to be independent
+
+   <details><summary>Answer</summary>
+
+   They model uncertainty explicitly with probability. The other three are either disadvantages or false. **Revise:** [[machine-learning/06-classical-ml/21-bayesian-networks-1|Bayesian Networks 1]].
+
+   </details>
+
+10. <!-- q: mcq id="0ed9ebaf" -->
+    What is Instance-Based Learning (IBL) in Machine Learning?
+
+    - [x] A type of supervised learning that memorizes training data and makes predictions based on it
+    - [ ] A method that creates a mathematical model from the dataset
+    - [ ] A technique used only for clustering
+    - [ ] A method that eliminates training data after learning
+
+    <details><summary>Answer</summary>
+
+    It stores the training data and predicts from the stored examples most like the new one. Building a model and throwing the data away is model-based learning, the opposite. **Revise:** [[machine-learning/06-classical-ml/01-instance-based-learning|Instance-Based Learning]].
+
+    </details>
+
+### Section A: questions 11 to 20
+
+Instance-based learning, k-NN and kernels.
+
+11. <!-- q: mcq id="0ae96205" -->
+    Which of the following is an example of an Instance-Based Learning algorithm?
+
+    - [ ] Decision Trees
+    - [ ] Naïve Bayes
+    - [x] k-Nearest Neighbors (k-NN)
+    - [ ] Logistic Regression
+
+    <details><summary>Answer</summary>
+
+    k-NN. It keeps every training example and looks for the nearest ones at prediction time. The other three build a model. **Revise:** [[machine-learning/06-classical-ml/02-k-nearest-neighbours-1|K-Nearest Neighbours 1]].
+
+    </details>
+
+12. <!-- q: mcq id="3121bb1e" -->
+    What is the main characteristic of Instance-Based Learning?
+
+    - [ ] It builds a general model before making predictions
+    - [ ] It does not require labeled data
+    - [x] It delays computation until a query instance is encountered
+    - [ ] It is used for dimensionality reduction
+
+    <details><summary>Answer</summary>
+
+    It delays the work until a query arrives. That is why it is called lazy learning. **Revise:** [[machine-learning/06-classical-ml/01-instance-based-learning|Instance-Based Learning]].
+
+    </details>
+
+13. <!-- q: mcq id="899b406d" -->
+    What is the primary disadvantage of Instance-Based Learning algorithms?
+
+    - [ ] They are computationally expensive during training
+    - [x] They require a lot of computation at prediction time
+    - [ ] They do not work with non-numeric data
+    - [ ] They require feature scaling
+
+    <details><summary>Answer</summary>
+
+    Prediction is slow: each new query needs a distance to every stored example. Training is almost free, so A is backwards. Scaling matters, but it is a step you take, not the main drawback. **Revise:** [[machine-learning/06-classical-ml/01-instance-based-learning|Instance-Based Learning]].
+
+    </details>
+
+14. <!-- q: mcq id="2ce10485" -->
+    In k-Nearest Neighbors (k-NN), how is the label of a new data point determined?
+
+    - [x] By finding the most common label among the k-nearest training examples
+    - [ ] By computing the average of all data labels
+    - [ ] By constructing a decision tree
+    - [ ] By applying gradient descent
+
+    <details><summary>Answer</summary>
+
+    A majority vote among the k nearest training examples. (For regression, k-NN averages the k nearest values, not all of them.) **Revise:** [[machine-learning/06-classical-ml/02-k-nearest-neighbours-1|K-Nearest Neighbours 1]].
+
+    </details>
+
+15. <!-- q: mcq id="da71bf25" -->
+    Which distance metric is most commonly used in k-Nearest Neighbors (k-NN)?
+
+    - [ ] Manhattan Distance
+    - [x] Euclidean Distance
+    - [ ] Hamming Distance
+    - [ ] Cosine Similarity
+
+    <details><summary>Answer</summary>
+
+    Euclidean distance, the straight-line distance. It is scikit-learn's default too. **Revise:** [[machine-learning/06-classical-ml/06-distance-measures|Distance Measures]].
+
+    </details>
+
+16. <!-- q: mcq id="d50d84cd" -->
+    What is the primary purpose of using a kernel in machine learning?
+
+    - [ ] To increase the number of training examples
+    - [x] To transform data into a higher-dimensional space for better classification
+    - [ ] To reduce the number of features in the dataset
+    - [ ] To eliminate the need for labeled data
+
+    <details><summary>Answer</summary>
+
+    To work as if the data were in a higher-dimensional space, where classes that are tangled in the original space can be separated by a flat boundary. **Revise:** [[machine-learning/06-classical-ml/25-kernel-machines-1|Kernel Machines 1]].
+
+    </details>
+
+17. <!-- q: mcq id="fafb874d" -->
+    Kernel methods are most commonly associated with which machine learning algorithm?
+
+    - [ ] Decision Trees
+    - [ ] k-Nearest Neighbors
+    - [x] Support Vector Machines (SVM)
+    - [ ] Naïve Bayes
+
+    <details><summary>Answer</summary>
+
+    Support vector machines. The kernel trick is what lets an SVM draw curved boundaries. **Revise:** [[machine-learning/06-classical-ml/25-kernel-machines-1|Kernel Machines 1]].
+
+    </details>
+
+18. <!-- q: mcq id="d47260b5" -->
+    What is the "Kernel Trick" in machine learning?
+
+    - [x] A technique that allows the transformation of non-linearly separable data into a higher-dimensional space
+    - [ ] A method to reduce the number of training examples
+    - [ ] A way to replace missing data in a dataset
+    - [ ] A technique for speeding up neural network training
+
+    <details><summary>Answer</summary>
+
+    It gets the effect of moving the data into a higher-dimensional space without ever calculating the new coordinates: the kernel function gives the dot product there directly. **Revise:** [[machine-learning/06-classical-ml/26-kernel-machines-2|Kernel Machines 2]].
+
+    </details>
+
+19. <!-- q: mcq id="ef3b6b34" -->
+    Which of the following is NOT a commonly used kernel function?
+
+    - [ ] Polynomial Kernel
+    - [ ] Radial Basis Function (RBF) Kernel
+    - [ ] Gaussian Kernel
+    - [x] Activation Kernel
+
+    <details><summary>Answer</summary>
+
+    "Activation kernel" is not a kernel; activation functions belong to neural networks. The common kernels are linear, polynomial, RBF (Gaussian) and sigmoid. **Revise:** [[machine-learning/06-classical-ml/26-kernel-machines-2|Kernel Machines 2]].
+
+    </details>
+
+20. <!-- q: mcq id="d46f64f5" -->
+    The Radial Basis Function (RBF) kernel is also known as:
+
+    - [ ] Polynomial Kernel
+    - [ ] Sigmoid Kernel
+    - [x] Gaussian Kernel
+    - [ ] Linear Kernel
+
+    <details><summary>Answer</summary>
+
+    The Gaussian kernel, because its formula has the same bell shape as the Gaussian (normal) curve. **Revise:** [[machine-learning/06-classical-ml/26-kernel-machines-2|Kernel Machines 2]].
+
+    </details>
+
+### Section A: questions 21 to 30
+
+Kernels, clustering and inductive logic programming.
+
+21. <!-- q: mcq id="eee2d6ab" -->
+    Which of the following machine learning tasks is best suited for kernel-based methods?
+
+    - [ ] Clustering
+    - [ ] Dimensionality Reduction
+    - [x] Non-linear Classification
+    - [ ] Reinforcement Learning
+
+    <details><summary>Answer</summary>
+
+    Non-linear classification: classes that no straight line can separate. **Revise:** [[machine-learning/06-classical-ml/25-kernel-machines-1|Kernel Machines 1]].
+
+    </details>
+
+22. <!-- q: mcq id="496f4f46" -->
+    What is Clustering in machine learning?
+
+    - [ ] A type of supervised learning used for classification
+    - [x] A technique for grouping similar data points together
+    - [ ] A method used only for image recognition
+    - [ ] A type of reinforcement learning
+
+    <details><summary>Answer</summary>
+
+    Grouping similar data points together, with no labels given: it is unsupervised. **Revise:** [[machine-learning/06-classical-ml/27-clustering-1|Clustering 1]].
+
+    </details>
+
+23. <!-- q: mcq id="d499830b" -->
+    Which of the following is NOT a clustering algorithm?
+
+    - [ ] K-Means
+    - [ ] Hierarchical Clustering
+    - [x] Support Vector Machine (SVM)
+    - [ ] DBSCAN
+
+    <details><summary>Answer</summary>
+
+    The SVM is a supervised classifier. K-Means, hierarchical clustering and DBSCAN all group unlabelled data. **Revise:** [[machine-learning/06-classical-ml/27-clustering-1|Clustering 1]].
+
+    </details>
+
+24. <!-- q: mcq id="402c4ef2" -->
+    In K-Means clustering, what does the parameter 'K' represent?
+
+    - [ ] The number of iterations
+    - [x] The number of clusters
+    - [ ] The number of nearest neighbors
+    - [ ] The number of features in the dataset
+
+    <details><summary>Answer</summary>
+
+    The number of clusters. Don't mix it up with the k in k-NN, which is the number of neighbours. **Revise:** [[machine-learning/06-classical-ml/28-clustering-2|Clustering 2]].
+
+    </details>
+
+25. <!-- q: mcq id="eaba55bf" -->
+    What metric does K-Means clustering use to evaluate cluster assignments?
+
+    - [ ] Cosine Similarity
+    - [ ] Manhattan Distance
+    - [x] Euclidean Distance
+    - [ ] Jaccard Similarity
+
+    <details><summary>Answer</summary>
+
+    Euclidean distance: each point joins the centroid it is nearest to, and K-Means makes the total squared distance as small as it can. **Revise:** [[machine-learning/06-classical-ml/28-clustering-2|Clustering 2]].
+
+    </details>
+
+26. <!-- q: mcq id="b55b85f7" -->
+    What is Inductive Logic Programming (ILP)?
+
+    - [x] A type of supervised learning that learns from structured logical representations
+    - [ ] A method used for clustering large datasets
+    - [ ] A probabilistic learning algorithm
+    - [ ] A technique used exclusively in reinforcement learning
+
+    <details><summary>Answer</summary>
+
+    Learning from examples written as logic: from positive and negative examples plus background knowledge, it induces rules. **Revise:** [[machine-learning/06-classical-ml/31-inductive-logic-programming|Inductive Logic Programming]].
+
+    </details>
+
+27. <!-- q: mcq id="d0e9eb15" -->
+    Inductive Logic Programming (ILP) is mainly based on which of the following?
+
+    - [ ] Decision Trees
+    - [x] First-Order Logic (FOL)
+    - [ ] Neural Networks
+    - [ ] k-Nearest Neighbors (k-NN)
+
+    <details><summary>Answer</summary>
+
+    First-order logic, which can talk about relations between things, like parent(X, Y). **Revise:** [[machine-learning/06-classical-ml/31-inductive-logic-programming|Inductive Logic Programming]].
+
+    </details>
+
+28. <!-- q: mcq id="331bfde7" -->
+    Which of the following is the primary goal of ILP?
+
+    - [x] To discover new logical rules from given examples and background knowledge
+    - [ ] To classify unstructured data
+    - [ ] To optimize gradient descent algorithms
+    - [ ] To perform dimensionality reduction
+
+    <details><summary>Answer</summary>
+
+    To find rules (a hypothesis) that, with the background knowledge, cover every positive example and no negative one. **Revise:** [[machine-learning/06-classical-ml/31-inductive-logic-programming|Inductive Logic Programming]].
+
+    </details>
+
+29. <!-- q: mcq id="6d4fb4e9" -->
+    Which of the following fields commonly use ILP?
+
+    - [x] Bioinformatics and Drug Discovery
+    - [ ] Image Recognition
+    - [ ] Time-Series Forecasting
+    - [ ] Unsupervised Anomaly Detection
+
+    <details><summary>Answer</summary>
+
+    Bioinformatics and drug discovery, where the data is relational (atoms bonded to atoms) and readable rules are valuable. **Revise:** [[machine-learning/06-classical-ml/31-inductive-logic-programming|Inductive Logic Programming]].
+
+    </details>
+
+30. <!-- q: mcq id="4722af89" -->
+    Which logic programming language is most commonly used in ILP?
+
+    - [ ] Python
+    - [x] Prolog
+    - [ ] C++
+    - [ ] R
+
+    <details><summary>Answer</summary>
+
+    Prolog. ILP systems such as Progol and Aleph read and write Prolog rules. **Revise:** [[machine-learning/06-classical-ml/31-inductive-logic-programming|Inductive Logic Programming]].
+
+    </details>
+
+### Section B Question One: a decision tree with entropy and Gini (20 marks)
+
+→ [[machine-learning/06-classical-ml/10-decision-trees-2|Decision Trees 2]], [[machine-learning/06-classical-ml/12-decision-trees-4|Decision Trees 4]], [[machine-learning/06-classical-ml/13-decision-trees-5|Decision Trees 5]] and [[machine-learning/06-classical-ml/14-decision-trees-6|Decision Trees 6]]
+
+**You are given the following dataset. Implement a Decision Tree using manual calculations for Entropy and Gini Impurity, then construct the resulting tree.**
+
+| Day | Weather | Temperature | Humidity | Wind | Play? |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Sunny | Hot | High | Weak | No |
+| 2 | Cloudy | Hot | High | Weak | Yes |
+| 3 | Sunny | Mild | Normal | Strong | Yes |
+| 4 | Cloudy | Mild | High | Strong | Yes |
+| 5 | Rainy | Mild | High | Strong | No |
+| 6 | Rainy | Cool | Normal | Strong | No |
+| 7 | Rainy | Mild | High | Weak | Yes |
+| 8 | Sunny | Hot | High | Strong | No |
+| 9 | Cloudy | Hot | Normal | Weak | Yes |
+| 10 | Rainy | Mild | High | Strong | No |
+
+<details><summary>Solution</summary>
+
+**The plan.** For every attribute we work out two things: the information gain (from entropy) and the Gini Index (the weighted Gini impurity). The best root has the **largest** gain and the **smallest** Gini Index. Then we repeat on each branch that is still mixed.
+
+**The formulas.** For a set $S$ where $p_i$ is the share of class $i$:
+
+$$
+\text{Entropy}(S) = -\sum_i p_i \log_2 p_i \qquad \text{Gini}(S) = 1 - \sum_i p_i^2
+$$
+
+For an attribute $A$ that splits $S$ into groups $S_v$:
+
+$$
+\text{Gain}(S, A) = \text{Entropy}(S) - \sum_v \frac{|S_v|}{|S|}\,\text{Entropy}(S_v) \qquad \text{Gini Index}(A) = \sum_v \frac{|S_v|}{|S|}\,\text{Gini}(S_v)
+$$
+
+**Step 1: the whole table (2 marks).** Knowns: 10 days, Yes on days 2, 3, 4, 7, 9 (5) and No on days 1, 5, 6, 8, 10 (5). Unknowns: Entropy(S) = ? and Gini(S) = ?
+
+$$
+\text{Entropy}(S) = -\tfrac{5}{10}\log_2\tfrac{5}{10} - \tfrac{5}{10}\log_2\tfrac{5}{10} = 0.5 + 0.5 = 1
+$$
+
+$$
+\text{Gini}(S) = 1 - \left[\left(\tfrac{5}{10}\right)^2 + \left(\tfrac{5}{10}\right)^2\right] = 1 - 0.5 = 0.5
+$$
+
+Half and half is as mixed as two classes can be, so both are at their highest.
+
+**Step 2: Weather (3 marks).**
+
+| Weather | Days | Yes / No | Entropy | Gini |
+| --- | --- | --- | --- | --- |
+| Sunny | 1, 3, 8 | 1 / 2 | 0.91830 | $1 - \left[\left(\tfrac{1}{3}\right)^2 + \left(\tfrac{2}{3}\right)^2\right] = 0.44444$ |
+| Cloudy | 2, 4, 9 | 3 / 0 | 0 | 0 |
+| Rainy | 5, 6, 7, 10 | 1 / 3 | 0.81128 | $1 - \left[\left(\tfrac{1}{4}\right)^2 + \left(\tfrac{3}{4}\right)^2\right] = 0.375$ |
+
+$$
+\text{Weighted entropy} = \tfrac{3}{10}(0.91830) + \tfrac{3}{10}(0) + \tfrac{4}{10}(0.81128) = 0.6 \qquad \text{Gain} = 1 - 0.6 = 0.4
+$$
+
+$$
+\text{Gini Index} = \tfrac{3}{10}(0.44444) + \tfrac{3}{10}(0) + \tfrac{4}{10}(0.375) = 0.28333
+$$
+
+**Step 3: Temperature (3 marks).**
+
+| Temperature | Days | Yes / No | Entropy | Gini |
+| --- | --- | --- | --- | --- |
+| Hot | 1, 2, 8, 9 | 2 / 2 | 1 | 0.5 |
+| Mild | 3, 4, 5, 7, 10 | 3 / 2 | 0.97095 | $1 - \left[\left(\tfrac{3}{5}\right)^2 + \left(\tfrac{2}{5}\right)^2\right] = 0.48$ |
+| Cool | 6 | 0 / 1 | 0 | 0 |
+
+$$
+\text{Weighted entropy} = \tfrac{4}{10}(1) + \tfrac{5}{10}(0.97095) + \tfrac{1}{10}(0) = 0.88548 \qquad \text{Gain} = 1 - 0.88548 = 0.11452
+$$
+
+$$
+\text{Gini Index} = \tfrac{4}{10}(0.5) + \tfrac{5}{10}(0.48) + \tfrac{1}{10}(0) = 0.44
+$$
+
+**Step 4: Humidity (2 marks).**
+
+| Humidity | Days | Yes / No | Entropy | Gini |
+| --- | --- | --- | --- | --- |
+| High | 1, 2, 4, 5, 7, 8, 10 | 3 / 4 | 0.98523 | $1 - \left[\left(\tfrac{3}{7}\right)^2 + \left(\tfrac{4}{7}\right)^2\right] = 0.48980$ |
+| Normal | 3, 6, 9 | 2 / 1 | 0.91830 | 0.44444 |
+
+$$
+\text{Weighted entropy} = \tfrac{7}{10}(0.98523) + \tfrac{3}{10}(0.91830) = 0.96515 \qquad \text{Gain} = 1 - 0.96515 = 0.03485
+$$
+
+$$
+\text{Gini Index} = \tfrac{7}{10}(0.48980) + \tfrac{3}{10}(0.44444) = 0.47619
+$$
+
+**Step 5: Wind (2 marks).**
+
+| Wind | Days | Yes / No | Entropy | Gini |
+| --- | --- | --- | --- | --- |
+| Weak | 1, 2, 7, 9 | 3 / 1 | 0.81128 | 0.375 |
+| Strong | 3, 4, 5, 6, 8, 10 | 2 / 4 | 0.91830 | 0.44444 |
+
+$$
+\text{Weighted entropy} = \tfrac{4}{10}(0.81128) + \tfrac{6}{10}(0.91830) = 0.87549 \qquad \text{Gain} = 1 - 0.87549 = 0.12451
+$$
+
+$$
+\text{Gini Index} = \tfrac{4}{10}(0.375) + \tfrac{6}{10}(0.44444) = 0.41667
+$$
+
+**Step 6: pick the root (1 mark).**
+
+| Attribute | Information gain (largest wins) | Gini Index (smallest wins) |
+| --- | --- | --- |
+| Weather | **0.4** | **0.28333** |
+| Wind | 0.12451 | 0.41667 |
+| Temperature | 0.11452 | 0.44 |
+| Humidity | 0.03485 | 0.47619 |
+
+Both methods agree: **Weather is the root.** Cloudy (days 2, 4, 9) is all Yes, so it becomes a **Yes** leaf. Sunny and Rainy are still mixed.
+
+**Step 7: the Sunny branch, days 1, 3, 8 (3 marks).** Here Entropy = 0.91830 and Gini = 0.44444 (1 Yes, 2 No). We test the three attributes left, using only these days:
+
+- **Temperature:** Hot (days 1, 8) is No, No; Mild (day 3) is Yes. Both groups are pure: weighted entropy 0, gain 0.91830, Gini Index 0.
+- **Humidity:** High (days 1, 8) is No, No; Normal (day 3) is Yes. Also pure: gain 0.91830, Gini Index 0.
+- **Wind:** Strong (days 3, 8) is Yes, No (entropy 1, Gini 0.5); Weak (day 1) is No. Weighted entropy $\tfrac{2}{3}(1) = 0.66667$, gain 0.25163, Gini Index $\tfrac{2}{3}(0.5) = 0.33333$.
+
+Temperature and Humidity tie. We choose **Humidity**: it has only two values (High and Normal), so every sunny day has a branch to follow. A Temperature split here has no Cool branch, because no sunny day in the table is Cool. (Temperature also earns the marks if you explain the tie.) High → **No**, Normal → **Yes**.
+
+**Step 8: the Rainy branch, days 5, 6, 7, 10 (3 marks).** Here Entropy = 0.81128 and Gini = 0.375 (1 Yes, 3 No).
+
+- **Temperature:** Mild (days 5, 7, 10) is 1 Yes, 2 No (entropy 0.91830, Gini 0.44444); Cool (day 6) is No. Weighted entropy $\tfrac{3}{4}(0.91830) = 0.68872$, gain 0.12256, Gini Index 0.33333.
+- **Humidity:** High (days 5, 7, 10) and Normal (day 6) give exactly the same groups: gain 0.12256, Gini Index 0.33333.
+- **Wind:** Strong (days 5, 6, 10) is No, No, No; Weak (day 7) is Yes. Both pure: gain 0.81128, Gini Index 0.
+
+**Wind** wins on both measures. Strong → **No**, Weak → **Yes**.
+
+**Step 9: the finished tree (1 mark).**
+
+- **Weather = Cloudy** → **Yes**
+- **Weather = Sunny** → test Humidity
+  - Humidity = High → **No**
+  - Humidity = Normal → **Yes**
+- **Weather = Rainy** → test Wind
+  - Wind = Strong → **No**
+  - Wind = Weak → **Yes**
+
+Every leaf is pure, so the tree classifies all 10 days correctly.
+
+![The Play decision tree: Weather at the root; Cloudy gives Yes; Sunny goes to Humidity (High gives No, Normal gives Yes); Rainy goes to Wind (Strong gives No, Weak gives Yes).](images/paper-ml-play-tree.svg)
+
+**What to check in your drawing:**
+
+1. **Weather** is the root, with three branches: Sunny, Cloudy, Rainy.
+2. **Cloudy** goes straight to a **Yes** leaf.
+3. **Sunny** tests **Humidity**: High → No, Normal → Yes. (Temperature, with Hot → No and Mild → Yes, also earns the marks.)
+4. **Rainy** tests **Wind**: Strong → No, Weak → Yes.
+5. Every branch is labelled with its value, and every leaf says Yes or No.
+
+</details>
+
+### Section B Question Two (b): regression and classification use cases (10 marks)
+
+→ [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|Types of Learning 1]]
+
+**Give 2 use cases each in which you could apply a Regression Model and a Classification Model.**
+
+(Part (a) is [[machine-learning/question-bank#Regression metrics: MAPE, R² and RMSE (SSG 535 practice question 1)|practice question 1]].)
+
+<details><summary>Solution</summary>
+
+The test is what the model outputs. A **regression** model predicts a number on a continuous scale. A **classification** model predicts a category from a fixed list. For each use case, say what goes in and what comes out; that is where the marks are (about 2.5 marks each).
+
+**Regression**
+
+1. **House prices.** Inputs: size, number of bedrooms, location, age of the building. Output: the price in naira, for example ₦85m. The answer is a number, so it is regression.
+2. **Daily sales at a food stall.** Inputs: day of the week, weather, whether it is payday week. Output: the number of plates sold tomorrow, for example 74. A shop uses it to decide how much food to cook.
+
+**Classification**
+
+1. **Spam filtering.** Inputs: the words in an email, the sender, the links. Output: spam or not spam. Two classes, so it is (binary) classification.
+2. **Disease diagnosis.** Inputs: a patient's symptoms and test results. Output: has the disease or not, or which of several diseases. A fixed list of answers, so it is classification.
+
+Other good answers: predicting a student's exam score, rainfall in millimetres or electricity demand (regression); fraud or not fraud on a card payment, will a customer leave, or which digit is in a handwritten image (classification).
+
+</details>
+
+### Section B Question Three (a)–(c): instance-based learning and ILP (10 marks)
+
+→ [[machine-learning/06-classical-ml/01-instance-based-learning|Instance-Based Learning]] and [[machine-learning/06-classical-ml/31-inductive-logic-programming|Inductive Logic Programming]]
+
+**a)** Define instance-based learning. *(2 marks)*
+
+**b)** Discuss the advantages and disadvantages of instance-based learning. *(6 marks)*
+
+**c)** Define Inductive Logic Programming. *(2 marks)*
+
+(Part (d) is [[machine-learning/question-bank#Choosing a model by its metrics (SSG 535 practice question 2)|practice question 2]].)
+
+<details><summary>Solution</summary>
+
+**a) Define instance-based learning (2 marks).**
+
+Instance-based learning, also called memory-based or lazy learning, is a type of machine learning where the algorithm stores the training instances and uses them directly to make predictions on new data. It builds no explicit model during training: it waits until a query arrives, finds the stored instances most similar to it (for example with Euclidean distance), and predicts from them, by a vote for classification or an average for regression. k-nearest neighbours is the best-known example.
+
+**b) Advantages and disadvantages (6 marks: about 1 mark per point, 3 each).**
+
+Advantages:
+
+1. It is easy to implement and understand, with almost no training phase.
+2. It adapts to new data straight away: add the new examples to the store, with no retraining.
+3. It makes no assumption about the shape of the data, so it handles irregular decision boundaries that one global model can't capture, and data that changes over time.
+
+Disadvantages:
+
+1. High storage: every training instance must be kept.
+2. Slow prediction on large datasets, because each query needs a distance to every stored instance.
+3. It is sensitive to noise and outliers, and to feature scaling: a feature measured in thousands drowns one measured in ones unless the features are scaled. Irrelevant features and many dimensions also make the distances less meaningful.
+
+**c) Define Inductive Logic Programming (2 marks).**
+
+Inductive Logic Programming (ILP) is a branch of machine learning that uses logic programming (usually Prolog) and first-order logic to induce general rules from examples. Given background knowledge, positive examples and negative examples, it finds a hypothesis (a set of if-then rules) that, together with the background knowledge, covers all the positive examples and none of the negative ones. Its rules are easy for people to read, and it is used where data is relational, such as drug design and protein structure.
+
+</details>
+
 ## About this question bank
 
-The SSG 535 questions are from the 2025/26 first-semester exam and the course's practice questions. Where the notes kept only a worked solution, the question wording was rebuilt from it (the Question 1 table among them), so check them against the original paper if you have it. This page replaced the older `ssg-535-question-bank.md` on 2026-11-29, keeping every question it had. Every number in the solutions is computed and asserted by `scripts/diagrams/ml_papers.py`: `q1()`, `q2()` and `q3()` for the SSG 535 questions and `bank()` for the new ones. The same script builds Mock Exam 1 from the six exam questions here, so edit this page, then rerun it. More questions get added to each section over time, including any written for a mock that didn't make the final paper.
+The SSG 535 questions are from the 2025/26 first-semester exam and the course's practice questions. Where the notes kept only a worked solution, the question wording was rebuilt from it (the Question 1 table among them), so check them against the original paper if you have it. This page replaced the older `ssg-535-question-bank.md` on 2026-11-29, keeping every question it had. Every number in the solutions is computed and asserted by `scripts/diagrams/ml_papers.py`: `q1()`, `q2()` and `q3()` for the 2025/26 SSG 535 questions, `past_paper_q1()` for the decision tree in the year-unknown paper (it also draws the answer tree) and `bank()` for the new ones. The same script builds Mock Exam 1 from the six exam questions here, so edit this page, then rerun it. More questions get added to each section over time, including any written for a mock that didn't make the final paper.

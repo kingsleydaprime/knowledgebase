@@ -620,8 +620,96 @@ def bank():
     print('bank ok')
 
 
+# ======================================================================
+# PAST PAPER (year unknown): Section B Question One, the Play table, worked with
+# entropy AND Gini for every split. Every number shown in the bank is asserted here.
+# ======================================================================
+
+PLAY = [  # Weather, Temperature, Humidity, Wind, Play?
+    ('Sunny', 'Hot', 'High', 'Weak', 'No'), ('Cloudy', 'Hot', 'High', 'Weak', 'Yes'),
+    ('Sunny', 'Mild', 'Normal', 'Strong', 'Yes'), ('Cloudy', 'Mild', 'High', 'Strong', 'Yes'),
+    ('Rainy', 'Mild', 'High', 'Strong', 'No'), ('Rainy', 'Cool', 'Normal', 'Strong', 'No'),
+    ('Rainy', 'Mild', 'High', 'Weak', 'Yes'), ('Sunny', 'Hot', 'High', 'Strong', 'No'),
+    ('Cloudy', 'Hot', 'Normal', 'Weak', 'Yes'), ('Rainy', 'Mild', 'High', 'Strong', 'No'),
+]
+PLAY_NAMES = ['Weather', 'Temperature', 'Humidity', 'Wind']
+
+
+def gini(labels):
+    n = len(labels)
+    return 1 - sum((c / n) ** 2 for c in Counter(labels).values())
+
+
+def split_scores(days, col):
+    """For one attribute on the given day numbers: per value (days, entropy, gini), then the
+    weighted entropy, the information gain and the Gini Index (weighted Gini)."""
+    rows = [PLAY[d - 1] for d in days]
+    parts, w_h, w_g = {}, 0, 0
+    for v in sorted({r[col] for r in rows}):
+        sub = [d for d in days if PLAY[d - 1][col] == v]
+        lab = [PLAY[d - 1][-1] for d in sub]
+        parts[v] = (sub, entropy(lab), gini(lab))
+        w_h += len(sub) / len(days) * entropy(lab)
+        w_g += len(sub) / len(days) * gini(lab)
+    return parts, w_h, entropy([r[-1] for r in rows]) - w_h, w_g
+
+
+def past_paper_q1():
+    f = lambda x: f'{abs(x) if abs(x) < 1e-12 else x:.5f}'  # noqa: E731
+    days = list(range(1, 11))
+    lab = [r[-1] for r in PLAY]
+    assert (f(entropy(lab)), f(gini(lab))) == ('1.00000', '0.50000')
+    want = {  # attribute: ({value: (days, H, G)}, weighted H, gain, Gini Index)
+        'Weather': ({'Cloudy': ([2, 4, 9], '0.00000', '0.00000'), 'Rainy': ([5, 6, 7, 10], '0.81128', '0.37500'),
+                     'Sunny': ([1, 3, 8], '0.91830', '0.44444')}, '0.60000', '0.40000', '0.28333'),
+        'Temperature': ({'Cool': ([6], '0.00000', '0.00000'), 'Hot': ([1, 2, 8, 9], '1.00000', '0.50000'),
+                         'Mild': ([3, 4, 5, 7, 10], '0.97095', '0.48000')}, '0.88548', '0.11452', '0.44000'),
+        'Humidity': ({'High': ([1, 2, 4, 5, 7, 8, 10], '0.98523', '0.48980'),
+                      'Normal': ([3, 6, 9], '0.91830', '0.44444')}, '0.96515', '0.03485', '0.47619'),
+        'Wind': ({'Strong': ([3, 4, 5, 6, 8, 10], '0.91830', '0.44444'), 'Weak': ([1, 2, 7, 9], '0.81128', '0.37500')},
+                 '0.87549', '0.12451', '0.41667'),
+    }
+    for c, name in enumerate(PLAY_NAMES):
+        parts, wh, g, wg = split_scores(days, c)
+        got = ({v: (s, f(h), f(gi)) for v, (s, h, gi) in parts.items()}, f(wh), f(g), f(wg))
+        assert got == want[name], (name, got)
+    # Both criteria choose Weather: the largest gain and the smallest Gini Index.
+    # Sunny branch (days 1, 3, 8): Temperature and Humidity both split it perfectly; Wind does not.
+    sunny = {name: split_scores([1, 3, 8], c)[1:] for c, name in enumerate(PLAY_NAMES) if c}
+    assert {k: tuple(f(x) for x in v) for k, v in sunny.items()} == {
+        'Temperature': ('0.00000', '0.91830', '0.00000'), 'Humidity': ('0.00000', '0.91830', '0.00000'),
+        'Wind': ('0.66667', '0.25163', '0.33333')}
+    # Rainy branch (days 5, 6, 7, 10): Wind splits it perfectly.
+    rainy = {name: split_scores([5, 6, 7, 10], c)[1:] for c, name in enumerate(PLAY_NAMES) if c}
+    assert {k: tuple(f(x) for x in v) for k, v in rainy.items()} == {
+        'Temperature': ('0.68872', '0.12256', '0.33333'), 'Humidity': ('0.68872', '0.12256', '0.33333'),
+        'Wind': ('0.00000', '0.81128', '0.00000')}
+    tree = ('Weather', {'Cloudy': 'Yes', 'Rainy': ('Wind', {'Strong': 'No', 'Weak': 'Yes'}),
+                        'Sunny': ('Humidity', {'High': 'No', 'Normal': 'Yes'})})
+
+    def predict(t, r):
+        while not isinstance(t, str):
+            t = t[1][r[PLAY_NAMES.index(t[0])]]
+        return t
+    assert all(predict(tree, r) == r[-1] for r in PLAY)
+    draw_tree(tree, 'paper-ml-play-tree.svg', 'The Play decision tree: Weather at the root; Cloudy gives Yes; '
+              'Sunny goes to Humidity (High gives No, Normal gives Yes); Rainy goes to Wind (Strong gives No, '
+              'Weak gives Yes)')
+    # every number above appears in the bank
+    text = open(BANK).read()
+    sec = text[text.index('## SSG 535 past paper (year unknown)'):text.index('## About this question bank')]
+    for v in want.values():
+        for s in [*[x for p in v[0].values() for x in p[1:]], *v[1:]]:
+            if s not in ('0.00000', '1.00000', '0.50000'):
+                assert s.rstrip('0') in sec, s
+    for s in ['0.25163', '0.66667', '0.33333', '0.68872', '0.12256', '0.91830', '0.81128']:
+        assert s.rstrip('0') in sec, s
+    print('past paper q1 ok')
+
+
 def main():
     laptop_tree()
+    past_paper_q1()
     nums = list(q1()) + q2() + q3()
     build_mock1(nums)
     mock2()
