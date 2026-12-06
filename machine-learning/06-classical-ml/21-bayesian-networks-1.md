@@ -185,13 +185,41 @@ Next: four worked examples on the Cloudy, Sprinkler, Rain and WetGrass network, 
 
 **What is the probability that it is clear (not cloudy) and the sprinkler is on?**
 
-The arrow goes Cloudy → Sprinkler, so start with the parent and then take the child given its parent. This is $P(A \cap B) = P(B \mid A)\,P(A)$ from the Bayes theorem section:
+**What we are looking for:** $P(C = F \cap S = T) = ?$ Books also write it with a comma, $P(C = F,\ S = T)$. The comma means "and", the same as $\cap$.
+
+But we don't have that directly. The tables only give a node given its parents, such as $P(S = T \mid C = F)$, never "this and that" together.
+
+**The formula:** start from the definition of conditional probability:
 
 $$
-P(C = F,\ S = T) = P(C = F) \times P(S = T \mid C = F) = 0.5 \times 0.5 = 0.25
+P(S = T \mid C = F) = \frac{P(S = T \cap C = F)}{P(C = F)}
 $$
 
-Read $P(S = T \mid C = F)$ from the Sprinkler table: the row C = F, the column S = T.
+**Rearrange:** multiply both sides by $P(C = F)$:
+
+$$
+P(S = T \cap C = F) = P(S = T \mid C = F) \times P(C = F)
+$$
+
+## Worked example 1, step 2: put in the values
+<!-- bite: 4620c160-69ef-4d05-bde8-5d4ad3232b37 -->
+
+**What we know:**
+
+- $P(S = T \mid C = F) = 0.5$, from the Sprinkler table, row C = F, column S = T;
+- $P(C = F) = 0.5$, from the Cloudy table.
+
+**Put in the values:**
+
+$$
+P(S = T \cap C = F) = 0.5 \times 0.5 = 0.25
+$$
+
+But $P(C = F \cap S = T) = P(S = T \cap C = F)$: "and" doesn't care about the order. Therefore:
+
+$$
+P(C = F \cap S = T) = \mathbf{0.25}
+$$
 
 ## Seeing example 1
 <!-- bite: c9d7d02c-f13c-4d0c-8fee-8768143a5ff0 -->
@@ -205,17 +233,35 @@ Only the two nodes on the arrow are used.
 
 **What is the probability that it is cloudy, the sprinkler is off, it rains and the grass is wet?**
 
-Each node's table only asks about that node's parents. So take one number from each table, each given its parents, and multiply:
+**What we are looking for:** $P(C = T \cap S = F \cap R = T \cap W = T) = ?$
+
+But we don't have that directly. No table holds all four nodes at once.
+
+**The formula:** example 1 did two nodes on one arrow: the parent, times the child given its parent. A network keeps going the same way down the arrows: take each node given its parents, and multiply them all.
 
 $$
-P(C = T, S = F, R = T, W = T) = P(C = T)\,P(S = F \mid C = T)\,P(R = T \mid C = T)\,P(W = T \mid S = F, R = T)
+P(C \cap S \cap R \cap W) = P(C)\,P(S \mid C)\,P(R \mid C)\,P(W \mid S, R)
 $$
 
-$$
-= 0.5 \times 0.9 \times 0.8 \times 0.9 = 0.324
-$$
+Each node is given only its parents, because that is all its table asks about. Bayesian Networks 2 shows why that is allowed (conditional independence).
 
-$P(S = F \mid C = T) = 1 - 0.1 = 0.9$, the other column of the same row. WetGrass uses the row S = F, R = T.
+## Worked example 2, step 2: put in the values
+<!-- bite: 0bc661c1-5a75-4c6d-b2ab-bff2934065cb -->
+
+**What we know:** one number from each table.
+
+| Term | Value | From |
+| --- | --- | --- |
+| $P(C = T)$ | 0.5 | Cloudy table |
+| $P(S = F \mid C = T)$ | 0.9 | Sprinkler table, row C = T, column S = F |
+| $P(R = T \mid C = T)$ | 0.8 | Rain table, row C = T, column R = T |
+| $P(W = T \mid S = F, R = T)$ | 0.9 | WetGrass table, row S = F, R = T |
+
+**Put in the values:**
+
+$$
+P(C = T \cap S = F \cap R = T \cap W = T) = 0.5 \times 0.9 \times 0.8 \times 0.9 = \mathbf{0.324}
+$$
 
 ## Seeing example 2
 <!-- bite: ead5867c-a13f-4e14-9c86-36138a057c9c -->
@@ -229,13 +275,41 @@ Every node gives one number, and each number only depends on that node's parents
 
 **What is the probability that the sprinkler is on, when we don't know the weather?**
 
-The sprinkler can be on on a cloudy day or on a clear day. Work out each case as in example 1, then add them, because the two cases can't both happen:
+**What we are looking for:** $P(S = T) = ?$
+
+But we don't have that directly. The Sprinkler table only gives the sprinkler given Cloudy, and we don't know Cloudy.
+
+**The formula:** the sprinkler is on either on a cloudy day or on a clear day. The two cases can't both happen, so add them:
 
 $$
-P(S = T) = \underbrace{0.5 \times 0.1}_{\text{cloudy}} + \underbrace{0.5 \times 0.5}_{\text{clear}} = 0.05 + 0.25 = 0.30
+P(S = T) = P(C = T \cap S = T) + P(C = F \cap S = T)
 $$
 
-The sprinkler is on 30% of the time overall. Most of that is on clear days.
+Each case is example 1's rule, $P(S \cap C) = P(S \mid C) \times P(C)$. Put it in for both:
+
+$$
+P(S = T) = P(S = T \mid C = T)\,P(C = T) + P(S = T \mid C = F)\,P(C = F)
+$$
+
+## Worked example 3, step 2: put in the values
+<!-- bite: 966b7de1-d79e-4217-950b-2a6463dba485 -->
+
+**What we know:**
+
+| Term | Value | From |
+| --- | --- | --- |
+| $P(S = T \mid C = T)$ | 0.1 | Sprinkler table, row C = T |
+| $P(C = T)$ | 0.5 | Cloudy table |
+| $P(S = T \mid C = F)$ | 0.5 | Sprinkler table, row C = F |
+| $P(C = F)$ | 0.5 | Cloudy table |
+
+**Put in the values:**
+
+$$
+P(S = T) = \underbrace{0.1 \times 0.5}_{\text{cloudy}} + \underbrace{0.5 \times 0.5}_{\text{clear}} = 0.05 + 0.25 = \mathbf{0.30}
+$$
+
+The clear-day case, 0.25, is example 1's answer. The sprinkler is on 30% of the time overall, and most of that is on clear days.
 
 ## Seeing example 3
 <!-- bite: 5b3ecaba-d757-4178-9749-9185f7da4834 -->
@@ -249,10 +323,37 @@ Two cases, one per value of Cloudy, added together.
 
 **The sprinkler is on. How likely is it that the day is cloudy?**
 
-The table gives $P(S \mid C)$, but we want $P(C \mid S)$. That is exactly the flip Bayes theorem does, and example 3 already gave the bottom:
+**What we are looking for:** $P(C = T \mid S = T) = ?$
+
+But we don't have that directly. The Sprinkler table gives $P(S \mid C)$, the other way round.
+
+**The formula:** that flip is exactly what Bayes theorem does:
 
 $$
-P(C = T \mid S = T) = \frac{P(S = T \mid C = T)\,P(C = T)}{P(S = T)} = \frac{0.1 \times 0.5}{0.30} \approx 0.167
+P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}
+$$
+
+Here $A$ is "cloudy" ($C = T$) and $B$ is "the sprinkler is on" ($S = T$):
+
+$$
+P(C = T \mid S = T) = \frac{P(S = T \mid C = T)\,P(C = T)}{P(S = T)}
+$$
+
+## Worked example 4, step 2: put in the values
+<!-- bite: 66ef2f55-b595-43af-8c89-58278abf4f87 -->
+
+**What we know:**
+
+| Term | Value | From |
+| --- | --- | --- |
+| $P(S = T \mid C = T)$ | 0.1 | Sprinkler table, row C = T |
+| $P(C = T)$ | 0.5 | Cloudy table |
+| $P(S = T)$ | 0.30 | example 3 |
+
+**Put in the values:**
+
+$$
+P(C = T \mid S = T) = \frac{0.1 \times 0.5}{0.30} = \frac{0.05}{0.30} \approx \mathbf{0.167}
 $$
 
 Before we saw the sprinkler, cloudy was 0.5. Seeing it on drops cloudy to about 0.167, because people rarely run sprinklers on cloudy days. Evidence flows back up the arrow.
