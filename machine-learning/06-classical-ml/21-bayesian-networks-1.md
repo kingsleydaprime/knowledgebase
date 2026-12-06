@@ -228,6 +228,49 @@ Only the two nodes on the arrow are used.
 
 ![The sprinkler network with Cloudy and Sprinkler highlighted: P(C = F) = 0.5 and P(S = T given C = F) = 0.5, so P(C = F, S = T) = 0.25.](../images/bn1-ex1-two-nodes.svg)
 
+## Why we multiply each node given its parents, step 1
+<!-- bite: b4c89048-831f-49cc-88f7-574b06bce68a -->
+
+Example 2 needs all four nodes at once: $P(C \cap S \cap R \cap W)$. We don't have that directly, so we build it from example 1's step, used again and again.
+
+**The formula** (from example 1): $P(X \cap Y) = P(X \mid Y) \times P(Y)$. Peel off one node at a time, last node first. Take $X = W$ and $Y = C \cap S \cap R$:
+
+$$
+P(C \cap S \cap R \cap W) = P(W \mid C \cap S \cap R) \times P(C \cap S \cap R)
+$$
+
+Now do the same to $P(C \cap S \cap R)$, with $X = R$ and $Y = C \cap S$:
+
+$$
+P(C \cap S \cap R) = P(R \mid C \cap S) \times P(C \cap S)
+$$
+
+And $P(C \cap S) = P(S \mid C) \times P(C)$ is example 1 itself. Put the three together:
+
+$$
+P(C \cap S \cap R \cap W) = P(C)\,P(S \mid C)\,P(R \mid C \cap S)\,P(W \mid C \cap S \cap R)
+$$
+
+This is called the **chain rule**. It is always true, for any four events, network or not.
+
+## Why we multiply each node given its parents, step 2
+<!-- bite: eec6fbf2-15cd-49d9-a6d4-2eee260586f3 -->
+
+But two of those terms are not in our tables. The Rain table gives $P(R \mid C)$, not $P(R \mid C \cap S)$. The WetGrass table gives $P(W \mid S, R)$, not $P(W \mid C \cap S \cap R)$.
+
+This is where the arrows come in. A network says: **once you know a node's parents, the other nodes before it tell you nothing more about it.** This is called **conditional independence**, and Bayesian Networks 2 gives its full definition.
+
+- Rain's only parent is Cloudy. Once we know whether it is cloudy, knowing the sprinkler changes nothing about rain: $P(R \mid C \cap S) = P(R \mid C)$.
+- WetGrass's parents are Sprinkler and Rain. Once we know those, cloudiness adds nothing, because the grass only cares whether water fell on it: $P(W \mid C \cap S \cap R) = P(W \mid S, R)$.
+
+Swap those two into the chain rule:
+
+$$
+P(C \cap S \cap R \cap W) = P(C)\,P(S \mid C)\,P(R \mid C)\,P(W \mid S, R)
+$$
+
+Each node given only its parents: exactly the four tables.
+
 ## Worked example 2: a whole chain of four nodes
 <!-- bite: bbe8ca03-63f8-4e2d-95ac-9df883e69cd0 -->
 
@@ -237,13 +280,11 @@ Only the two nodes on the arrow are used.
 
 But we don't have that directly. No table holds all four nodes at once.
 
-**The formula:** example 1 did two nodes on one arrow: the parent, times the child given its parent. A network keeps going the same way down the arrows: take each node given its parents, and multiply them all.
+**The formula:** the one we just proved: each node given its parents, multiplied together.
 
 $$
 P(C \cap S \cap R \cap W) = P(C)\,P(S \mid C)\,P(R \mid C)\,P(W \mid S, R)
 $$
-
-Each node is given only its parents, because that is all its table asks about. Bayesian Networks 2 shows why that is allowed (conditional independence).
 
 ## Worked example 2, step 2: put in the values
 <!-- bite: 0bc661c1-5a75-4c6d-b2ab-bff2934065cb -->

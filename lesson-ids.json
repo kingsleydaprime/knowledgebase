@@ -19840,6 +19840,8 @@
     "bb2060d5-27de-4cf9-bef7-39f6c388f4fe": "machine-learning/06-classical-ml/21-bayesian-networks-1.md#What a Bayesian network is",
     "5c11f106-aac2-4e37-8291-f63313b09599": "machine-learning/06-classical-ml/21-bayesian-networks-1.md#When a parent has more than two values",
     "f8251161-3bd2-42cd-ae46-4adbd3224641": "machine-learning/06-classical-ml/21-bayesian-networks-1.md#Where Bayes theorem comes from",
+    "b4c89048-831f-49cc-88f7-574b06bce68a": "machine-learning/06-classical-ml/21-bayesian-networks-1.md#Why we multiply each node given its parents, step 1",
+    "eec6fbf2-15cd-49d9-a6d4-2eee260586f3": "machine-learning/06-classical-ml/21-bayesian-networks-1.md#Why we multiply each node given its parents, step 2",
     "4620c160-69ef-4d05-bde8-5d4ad3232b37": "machine-learning/06-classical-ml/21-bayesian-networks-1.md#Worked example 1, step 2: put in the values",
     "b0b2f3e0-3d90-4917-9afe-5f1a65ffc24a": "machine-learning/06-classical-ml/21-bayesian-networks-1.md#Worked example 1: two nodes on one arrow",
     "0bc661c1-5a75-4c6d-b2ab-bff2934065cb": "machine-learning/06-classical-ml/21-bayesian-networks-1.md#Worked example 2, step 2: put in the values",
