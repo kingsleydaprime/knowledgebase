@@ -61,7 +61,7 @@ Each node carries a table. But what is in it?
 
 The nodes with an arrow pointing into a node are its **parents**. Sprinkler's parent is Cloudy; WetGrass has two parents, Sprinkler and Rain; Cloudy has none.
 
-A node's table answers one question: what are the chances of this node's values, given the values of its parents? So the table has one row for each mix of its parents' values. How many rows is that? The next section works it out.
+A node's table answers one question: what are the chances of this node's values, given the values of its parents? That is $P(A \mid B)$ from [[machine-learning/04-probability-and-statistics/03-bayes-theorem|Bayes' Theorem]], with the node as $A$ and its parents as $B$: Sprinkler's table is $P(S \mid C)$, WetGrass's is $P(W \mid S, R)$. So the table has one row for each mix of its parents' values. How many rows is that? The next section works it out.
 
 The strength of these relationships is defined in the **Conditional Probability Tables (CPTs)** attached to each node. CPTs specify the degree of belief (expressed as probabilities) that the node will be in a particular state given the states of the parent nodes (the nodes that directly affect the node).
 
@@ -95,15 +95,15 @@ Two three-valued parents, such as Weather and Traffic (Low/Medium/High), give $3
 ## The Cloudy and Sprinkler tables
 <!-- bite: bf99d4bc-ac39-402c-9a1c-274376f24d45 -->
 
-**Cloudy** has no parents, so its table is just the chance of each value. P(C=T) means the chance that Cloudy is True, that is, it is cloudy.
+**Cloudy** has no parents, so there is nothing after a bar: its table is just $P(C)$, the chance of each value. P(C=T) means the chance that Cloudy is True, that is, it is cloudy.
 
 | Cloudy: P(C=T) | P(C=F) |
 | --- | --- |
 | 0.5 | 0.5 |
 
-**Sprinkler** has one parent, Cloudy, so it has one row for each value of Cloudy. P(S=T) is the chance the sprinkler is on.
+**Sprinkler** has one parent, Cloudy, so it has one row for each value of Cloudy. P(S=T | C) is the chance the sprinkler is on, given the value of Cloudy in that row.
 
-| Cloudy (C) | P(S=T) | P(S=F) |
+| Cloudy (C) | P(S=T \| C) | P(S=F \| C) |
 | --- | --- | --- |
 | T | 0.1 | 0.9 |
 | F | 0.5 | 0.5 |
@@ -115,7 +115,7 @@ Read it row by row: when it is cloudy, the sprinkler is on with probability 0.1 
 
 **Rain** has one parent, Cloudy: when it is cloudy, rain has probability 0.8; when it is not, 0.2.
 
-| Cloudy (C) | P(R=T) | P(R=F) |
+| Cloudy (C) | P(R=T \| C) | P(R=F \| C) |
 | --- | --- | --- |
 | T | 0.8 | 0.2 |
 | F | 0.2 | 0.8 |
@@ -125,7 +125,7 @@ Read it row by row: when it is cloudy, the sprinkler is on with probability 0.1 
 
 **WetGrass** has two parents, Sprinkler and Rain, so it needs a row for every mix of the two: 2 × 2 = 4 rows.
 
-| Sprinkler (S) | Rain (R) | P(W=T) | P(W=F) | In words |
+| Sprinkler (S) | Rain (R) | P(W=T \| S, R) | P(W=F \| S, R) | In words |
 | --- | --- | --- | --- | --- |
 | T | T | 0.99 | 0.01 | both on, almost surely wet |
 | T | F | 0.9 | 0.1 | only the sprinkler |
@@ -272,7 +272,7 @@ Try each one before you open the answer.
 1. <!-- q: exact id="8f7fb0ee" answer="0.9" tolerance="0.001" -->
    WetGrass depends on Sprinkler (S) and Rain (R):
 
-   | S | R | P(W = T) |
+   | S | R | P(W = T \| S, R) |
    | --- | --- | --- |
    | T | T | 0.99 |
    | T | F | 0.9 |
@@ -337,7 +337,7 @@ Try each one before you open the answer.
 6. <!-- q: exact id="26107c57" answer="0.2" accept="1/5" tolerance="0.001" -->
    Rain has one parent, Cloudy (C):
 
-   | Cloudy (C) | P(R = T) | P(R = F) |
+   | Cloudy (C) | P(R = T \| C) | P(R = F \| C) |
    | --- | --- | --- |
    | T | 0.8 | 0.2 |
    | F | 0.2 | 0.8 |
