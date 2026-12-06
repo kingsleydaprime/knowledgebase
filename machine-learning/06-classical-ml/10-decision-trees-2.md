@@ -57,18 +57,74 @@ A set S has 4 Yes and 4 No. Windy splits it into $S_1$ (Windy = Yes: 3 Yes, 1 No
 
 **What we know:** $Entropy(S) = 1$ (Decision Trees 1, example 2), $|S| = 8$, $|S_1| = 4$, $|S_2| = 4$. **What we want:** $IG(S, Windy) = ?$
 
-**Step 1: the entropy of each group.** The formula is $Entropy(S_v) = -\left(P_{Yes} \log_2 P_{Yes} + P_{No} \log_2 P_{No}\right)$. In $S_1$, $P_{Yes} = \frac{3}{4}$ and $P_{No} = \frac{1}{4}$. Put in the values:
+## Worked example 1: the set S as a table
+<!-- bite: 4a6ac792-360b-451d-96b7-0f6080230332 -->
+
+Here are the 8 rows of S. Count the Class column: 4 Yes and 4 No, so $Entropy(S) = 1$.
+
+| Day | Windy | Class |
+| --- | ----- | ----- |
+| 1   | Yes   | Yes   |
+| 2   | No    | No    |
+| 3   | Yes   | Yes   |
+| 4   | No    | Yes   |
+| 5   | Yes   | No    |
+| 6   | No    | No    |
+| 7   | Yes   | Yes   |
+| 8   | No    | No    |
+
+## Worked example 1, step 1: the group Windy = Yes
+<!-- bite: 51871b00-23f6-4d63-a7ad-a2c8e55d8fd3 -->
+
+**Step 1: the entropy of each group.** Splitting on Windy pulls out the rows where Windy = Yes. That is $S_1$:
+
+| Day | Windy | Class |
+| --- | ----- | ----- |
+| 1   | Yes   | Yes   |
+| 3   | Yes   | Yes   |
+| 5   | Yes   | No    |
+| 7   | Yes   | Yes   |
+
+4 rows: 3 Yes and 1 No. So $P_{Yes} = \frac{3}{4}$ and $P_{No} = \frac{1}{4}$.
+
+The formula is $Entropy(S_v) = -\left(P_{Yes} \log_2 P_{Yes} + P_{No} \log_2 P_{No}\right)$. Put in the values:
 
 $$
 Entropy(S_1) = -\left(\tfrac{3}{4}(-0.415) + \tfrac{1}{4}(-2)\right) = 0.311 + 0.5 = 0.811
 $$
 
-$S_2$ has the same shares the other way round, so $Entropy(S_2) = 0.811$.
+## Worked example 1, step 1: the group Windy = No
+<!-- bite: 3dedb511-0c4a-423d-8cd9-4d17b36b6f18 -->
+
+The rows left, where Windy = No, make $S_2$:
+
+| Day | Windy | Class |
+| --- | ----- | ----- |
+| 2   | No    | No    |
+| 4   | No    | Yes   |
+| 6   | No    | No    |
+| 8   | No    | No    |
+
+4 rows: 1 Yes and 3 No. So $P_{Yes} = \frac{1}{4}$ and $P_{No} = \frac{3}{4}$. Put in the values:
+
+$$
+Entropy(S_2) = -\left(\tfrac{1}{4}(-2) + \tfrac{3}{4}(-0.415)\right) = 0.5 + 0.311 = 0.811
+$$
+
+Same shares as $S_1$, the other way round, so the same entropy.
 
 ## Worked example 1, step 2: the gain
 <!-- bite: 73a33a77-7209-4330-a0cf-2467d881f9fd -->
 
-**Step 2: the gain.** We know $Entropy(S) = 1$, $Entropy(S_1) = Entropy(S_2) = 0.811$, and each group holds 4 of the 8 rows. With two groups, the sum has two terms:
+**Step 2: the gain.** Here is everything we now know, one row per set:
+
+| Set                   | Rows | Yes | No | Weight $\frac{\vert S_v \vert}{\vert S \vert}$ | Entropy |
+| --------------------- | ---- | --- | -- | ------------------------------------------------ | ------- |
+| $S$ (before)          | 8    | 4   | 4  | –                                                | 1       |
+| $S_1$ (Windy = Yes)   | 4    | 3   | 1  | $\frac{4}{8}$                                    | 0.811   |
+| $S_2$ (Windy = No)    | 4    | 1   | 3  | $\frac{4}{8}$                                    | 0.811   |
+
+With two groups, the sum has two terms:
 
 $$
 IG(S, Windy) = Entropy(S) - \left(\tfrac{|S_1|}{|S|} Entropy(S_1) + \tfrac{|S_2|}{|S|} Entropy(S_2)\right)
