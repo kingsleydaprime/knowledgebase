@@ -34,6 +34,8 @@ A network is drawn with just two kinds of thing. But what are they?
 
 A Bayesian network (BN) is a probabilistic graphical model for representing knowledge about an uncertain domain where each **node** corresponds to a random variable (which can be continuous or discrete), and each **edge** represents the conditional probability for the corresponding random variables.
 
+In plain words: a **node** is a circle, one variable, such as Cloudy or Rain. An **arc** is the arrow between two nodes. The notes also call it an **edge**; arc, edge and arrow all mean the same thing here.
+
 > **Note:** Arcs show a link between one node and its influence on another.
 
 ## A Simple Example (Directed Acyclic Graph with 4 nodes)
@@ -41,53 +43,73 @@ A Bayesian network (BN) is a probabilistic graphical model for representing know
 
 You'll see a network like this called a directed acyclic graph, or DAG. But what does that mean? Directed: every arrow points one way. Acyclic: you can never follow the arrows round in a circle back to where you started.
 
-The arcs are: Cloudy → Sprinkler, Cloudy → Rain, Sprinkler → WetGrass and Rain → WetGrass.
+Our example has four nodes: Cloudy, Sprinkler, Rain and WetGrass. The arcs are: Cloudy → Sprinkler, Cloudy → Rain, Sprinkler → WetGrass and Rain → WetGrass.
 
-| Cloudy: P(C=T) | P(C=F) |
-| --- | --- |
-| 0.5 | 0.5 |
-
-| Cloudy (C) | P(S=T) | P(S=F) |
-| --- | --- | --- |
-| T | 0.1 | 0.9 |
-| F | 0.5 | 0.5 |
+So whether it is cloudy affects the sprinkler and the rain, and those two affect whether the grass is wet.
 
 ## Seeing the network
 <!-- bite: 409a527a-4466-48eb-88cf-090ba36ca210 -->
 
-Here are the four arcs as a picture. Each arrow points from a cause to what it affects. WetGrass has two arrows coming in, so its table needs a row for every mix of Sprinkler and Rain.
+Here are the four arcs as a picture. Each arrow points from a cause to what it affects.
 
 ![Bayesian network with four nodes: Cloudy points to Sprinkler and to Rain, and Sprinkler and Rain both point to WetGrass.](../images/sprinkler-network.svg)
-
-## The Rain and WetGrass tables
-<!-- bite: 3d95609f-c9a1-4612-b1b3-56d001d17671 -->
-
-The last two tables: Rain depends on Cloudy, and WetGrass depends on both Sprinkler and Rain.
-
-| Cloudy (C) | P(R=T) | P(R=F) |
-| --- | --- | --- |
-| T | 0.8 | 0.2 |
-| F | 0.2 | 0.8 |
-
-| Sprinkler (S) | Rain (R) | P(W=T) | P(W=F) |
-| --- | --- | --- | --- |
-| T | T | 0.99 | 0.01 |
-| T | F | 0.9 | 0.1 |
-| F | T | 0.9 | 0.1 |
-| F | F | 0.0 | 1.0 |
 
 ## Conditional Probability Tables (CPTs)
 <!-- bite: f20c938e-d277-4039-a33d-ac4a9953421f -->
 
 Each node carries a table. But what is in it?
 
-> **Note:** The probabilities of the wet grass can be changed based on the information on the cloud, rain and sprinkler condition. For example, if it rains and the sprinkler is on, the probability that the grass is wet is 0.99.
+The nodes with an arrow pointing into a node are its **parents**. Sprinkler's parent is Cloudy; WetGrass has two parents, Sprinkler and Rain; Cloudy has none.
 
-The strength of these relationships is defined in the **Conditional Probability Tables (CPTs)** attached to each node (the four tables above). CPTs specify the degree of belief (expressed as probabilities) that the node will be in a particular state given the states of the parent nodes (the nodes that directly affect the node).
+A node's table answers one question: what are the chances of this node's values, given the values of its parents? So the table has one row for each mix of its parents' values. With yes/no (T/F) parents, each parent doubles the rows: no parent, 1 row; one parent, 2 rows; two parents, 4 rows.
+
+The strength of these relationships is defined in the **Conditional Probability Tables (CPTs)** attached to each node. CPTs specify the degree of belief (expressed as probabilities) that the node will be in a particular state given the states of the parent nodes (the nodes that directly affect the node).
 
 | Method | Theoretical basis | Black-box or model-based | Possibility of incorporation of expert opinion | Use for data analysis |
 | --- | --- | --- | --- | --- |
 | Bayesian Networks | Probability Theory | Model-based | Yes | Yes |
+
+## The Cloudy and Sprinkler tables
+<!-- bite: bf99d4bc-ac39-402c-9a1c-274376f24d45 -->
+
+**Cloudy** has no parents, so its table is just the chance of each value. P(C=T) means the chance that Cloudy is True, that is, it is cloudy.
+
+| Cloudy: P(C=T) | P(C=F) |
+| --- | --- |
+| 0.5 | 0.5 |
+
+**Sprinkler** has one parent, Cloudy, so it has one row for each value of Cloudy. P(S=T) is the chance the sprinkler is on.
+
+| Cloudy (C) | P(S=T) | P(S=F) |
+| --- | --- | --- |
+| T | 0.1 | 0.9 |
+| F | 0.5 | 0.5 |
+
+Read it row by row: when it is cloudy, the sprinkler is on with probability 0.1 (nobody waters on a cloudy day); when it is not cloudy, 0.5. Each row adds up to 1, because the sprinkler is either on or off.
+
+## The Rain table
+<!-- bite: 3d95609f-c9a1-4612-b1b3-56d001d17671 -->
+
+**Rain** has one parent, Cloudy: when it is cloudy, rain has probability 0.8; when it is not, 0.2.
+
+| Cloudy (C) | P(R=T) | P(R=F) |
+| --- | --- | --- |
+| T | 0.8 | 0.2 |
+| F | 0.2 | 0.8 |
+
+## The WetGrass table
+<!-- bite: db79cc8c-2ae1-499a-81c9-a5b982df4eac -->
+
+**WetGrass** has two parents, Sprinkler and Rain, so it needs a row for every mix of the two: 2 × 2 = 4 rows.
+
+| Sprinkler (S) | Rain (R) | P(W=T) | P(W=F) | In words |
+| --- | --- | --- | --- | --- |
+| T | T | 0.99 | 0.01 | both on, almost surely wet |
+| T | F | 0.9 | 0.1 | only the sprinkler |
+| F | T | 0.9 | 0.1 | only the rain |
+| F | F | 0.0 | 1.0 | neither, so it can't be wet |
+
+> **Note:** The probabilities of the wet grass can be changed based on the information on the cloud, rain and sprinkler condition. For example, if it rains and the sprinkler is on, the probability that the grass is wet is 0.99. With neither, it is 0: nothing wets the grass.
 
 ## Bayes Theorem
 <!-- bite: cf20d53e-973d-476e-aa97-49c8d9d7e05e -->
@@ -286,6 +308,31 @@ Try each one before you open the answer.
    <details><summary>Answer</summary>
 
    0.8, from the Rain CPT row C = T.
+
+   </details>
+
+6. <!-- q: exact id="26107c57" answer="0.2" accept="1/5" tolerance="0.001" -->
+   Rain has one parent, Cloudy (C):
+
+   | Cloudy (C) | P(R = T) | P(R = F) |
+   | --- | --- | --- |
+   | T | 0.8 | 0.2 |
+   | F | 0.2 | 0.8 |
+
+   It is **not** cloudy. What is P(Rain = T)?
+
+   <details><summary>Answer</summary>
+
+   0.2, from the row C = F. Pick the row from the parent's value first, then read the column you want.
+
+   </details>
+
+7. <!-- q: exact id="2a27dbeb" answer="8" -->
+   A node has three parents, and each parent is yes/no (T/F). How many rows does the node's CPT need?
+
+   <details><summary>Answer</summary>
+
+   8. The table needs one row for every mix of the parents' values, and each yes/no parent doubles the rows: 2 × 2 × 2 = 8.
 
    </details>
 
