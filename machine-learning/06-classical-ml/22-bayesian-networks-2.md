@@ -107,6 +107,15 @@ $$
 P(J \cap M \cap A \cap \neg B \cap \neg E) = 0.90 \times 0.70 \times 0.001 \times 0.999 \times 0.998 = \mathbf{0.000628}
 $$
 
+## Does the order matter?
+<!-- bite: 91c31afd-af1d-479c-83e6-fe84b4d0cf73 -->
+
+Could we write example 1's event as $P(A \cap \neg B \cap \neg E \cap J \cap M)$ instead? There are three different orders here, and only one of them matters.
+
+1. **Writing the event: any order.** It is the same event, because "and" doesn't care about the order.
+2. **Peeling with the chain rule: children first.** Peel $A$ first and you get $P(A \mid \neg B, \neg E, J, M)$. That is true, but $J$ and $M$ are **below** $A$, so they can't drop out, and no table gives it. Peel the children ($J$, $M$) before their parent ($A$), and $A$ before its parents ($B$, $E$). Then only nodes above or beside are ever behind the bar, and they drop out.
+3. **Writing the final product: any order.** Once you have the table terms, it is just multiplication.
+
 ## Worked example 2: will John call?
 <!-- bite: cc69bba7-a376-4b3a-8028-e5b765e1189b -->
 
