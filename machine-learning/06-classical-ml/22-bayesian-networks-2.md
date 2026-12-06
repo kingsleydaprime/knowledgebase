@@ -25,89 +25,198 @@ Now we use the network and Bayes theorem on an example. The network has two caus
 
 The arcs are: Burglary → Alarm, Earthquake → Alarm, Alarm → John Calls and Alarm → Mary Calls.
 
-As a picture:
+## Seeing the burglary network
+<!-- bite: 96fa1151-d27f-4246-bbbe-5ce118b1976e -->
+
+Burglary and Earthquake both point into Alarm, so Alarm has two parents. Alarm points to both callers.
 
 ![Bayesian network: Burglary and Earthquake both point to Alarm, and Alarm points to John Calls and Mary Calls.](../images/burglary-alarm-network.svg)
 
 ## The burglary network's tables
 <!-- bite: 158a12ce-e48f-4062-a936-7bc9edd3bd6a -->
 
-Each node has a table of probabilities. Alarm depends on Burglary and Earthquake; John and Mary depend on Alarm.
+Each node has a table of probabilities: the node given its parents, as in [[machine-learning/06-classical-ml/21-bayesian-networks-1|Bayesian Networks 1]]. Alarm has two parents, Burglary and Earthquake; John and Mary each have one parent, Alarm.
+
+**Burglary** and **Earthquake** have no parents, so their tables are just $P(B)$ and $P(E)$:
 
 | P(B) | P(E) |
 | --- | --- |
 | 0.001 | 0.002 |
 
-| B | E | P(A\|B,E) |
-| --- | --- | --- |
-| T | T | 0.95 |
-| T | F | 0.94 |
-| F | T | 0.29 |
-| F | F | 0.001 |
+A burglary happens on 1 day in 1000, an earthquake on 2 days in 1000.
+
+The sign $\neg$ means "not": $\neg B$ is "no burglary", the same as $B = F$. Each row adds up to 1, so $P(\neg B) = 1 - 0.001 = 0.999$ and $P(\neg E) = 1 - 0.002 = 0.998$.
+
+## The Alarm table
+<!-- bite: 6ef83ea4-5a2e-43da-9d59-98bd98f47cdf -->
+
+**Alarm** has two parents, so it has $2^2 = 4$ rows, one for each mix of Burglary and Earthquake.
+
+| B | E | P(A\|B,E) | In words |
+| --- | --- | --- | --- |
+| T | T | 0.95 | both, almost surely rings |
+| T | F | 0.94 | only a burglary |
+| F | T | 0.29 | only an earthquake |
+| F | F | 0.001 | neither: a false alarm |
+
+The table only shows the alarm ringing. For "not ringing", take 1 minus the row: $P(\neg A \mid \neg B, \neg E) = 1 - 0.001 = 0.999$.
+
+## The John and Mary tables
+<!-- bite: c8097c04-21f7-471b-8a12-d54c86755162 -->
+
+**John Calls** and **Mary Calls** each have one parent, Alarm, so each has 2 rows.
 
 | A | P(J\|A) | P(M\|A) |
 | --- | --- | --- |
 | T | 0.90 | 0.70 |
 | F | 0.05 | 0.01 |
 
-## Example 1
+When the alarm rings, John calls with probability 0.90 and Mary with 0.70. When it is silent, John still calls with 0.05 (he sometimes mistakes the phone for the alarm), and Mary with 0.01.
+
+## Worked example 1: a false alarm, and both call
 <!-- bite: 7de67f7b-6eb8-4edf-8b8e-2d9674958fc6 -->
 
 **What is the probability that the alarm has sounded but neither a burglary nor an earthquake has occurred, and both John and Mary call?**
 
+**What we are looking for:** $P(J \cap M \cap A \cap \neg B \cap \neg E) = ?$
+
+But we don't have that directly. No table holds all five nodes at once.
+
+**The formula:** as in Bayesian Networks 1, example 2: take each node given its parents, and multiply them all.
+
 $$
-\begin{aligned}P(J \cap M \cap A \cap \neg B \cap \neg E) &= P(J \mid A) \times P(M \mid A) \times P(A \mid \neg B, \neg E) \times P(\neg B) \times P(\neg E) \\ &= 0.90 \times 0.70 \times 0.001 \times (1 - 0.001) \times (1 - 0.002) \\ &= 0.90 \times 0.70 \times 0.001 \times 0.999 \times 0.998 \\ &= 0.000628\end{aligned}
+P(J \cap M \cap A \cap \neg B \cap \neg E) = P(J \mid A)\,P(M \mid A)\,P(A \mid \neg B, \neg E)\,P(\neg B)\,P(\neg E)
 $$
 
-## Example 2
+## Worked example 1, step 2: put in the values
+<!-- bite: b9397b10-8462-4e66-a196-ed8706fe3234 -->
+
+**What we know:**
+
+| Term | Value | From |
+| --- | --- | --- |
+| $P(J \mid A)$ | 0.90 | John table, row A = T |
+| $P(M \mid A)$ | 0.70 | Mary table, row A = T |
+| $P(A \mid \neg B, \neg E)$ | 0.001 | Alarm table, row B = F, E = F |
+| $P(\neg B)$ | $1 - 0.001 = 0.999$ | Burglary table |
+| $P(\neg E)$ | $1 - 0.002 = 0.998$ | Earthquake table |
+
+**Put in the values:**
+
+$$
+P(J \cap M \cap A \cap \neg B \cap \neg E) = 0.90 \times 0.70 \times 0.001 \times 0.999 \times 0.998 = \mathbf{0.000628}
+$$
+
+## Worked example 2: will John call?
 <!-- bite: cc69bba7-a376-4b3a-8028-e5b765e1189b -->
 
 **What is the probability that John calls?**
 
-John can call when the alarm sounded (A) or when it did not (¬A), so we add the two cases:
+**What we are looking for:** $P(J) = ?$
+
+But we don't have that directly. The John table only gives John given the Alarm, and we don't know if the alarm rang.
+
+**The formula:** John can call when the alarm sounded ($A$) or when it did not ($\neg A$). The two cases can't both happen, so add them, each worked out as parent times child given parent:
 
 $$
 P(J) = P(J \mid A)\,P(A) + P(J \mid \neg A)\,P(\neg A)
 $$
 
-**Case 1: the alarm sounded.** P(A) is found by adding up every way the alarm can sound (burglary and/or earthquake):
+The John table gives $P(J \mid A)$ and $P(J \mid \neg A)$. But we don't have $P(A)$ directly either, so step 2 finds it.
+
+## Worked example 2, step 2: how likely the alarm is
+<!-- bite: d9c17dad-752b-4e37-bbaf-11c204ed05c9 -->
+
+**What we are looking for:** $P(A) = ?$
+
+**The formula:** the alarm can ring in four cases, one per mix of Burglary and Earthquake. Add them, each as parents times alarm given parents:
 
 $$
-\begin{aligned}P(J \mid A)\,P(A) &= 0.90 \times [(0.95 \times 0.001 \times 0.002) + (0.29 \times 0.999 \times 0.002) + (0.94 \times 0.001 \times 0.998) + (0.001 \times 0.999 \times 0.998)] \\ &= 0.90 \times 0.00251644 \\ &= 0.00226\end{aligned}
+P(A) = \sum_{B}\sum_{E} P(A \mid B, E)\,P(B)\,P(E)
 $$
 
-## Example 2, case 2: the alarm did not sound
+| B | E | $P(A \mid B, E)$ | $P(B)$ | $P(E)$ | Product |
+| --- | --- | --- | --- | --- | --- |
+| T | T | 0.95 | 0.001 | 0.002 | 0.0000019 |
+| F | T | 0.29 | 0.999 | 0.002 | 0.00057942 |
+| T | F | 0.94 | 0.001 | 0.998 | 0.00093812 |
+| F | F | 0.001 | 0.999 | 0.998 | 0.00099700 |
+
+Add the last column: $P(A) = 0.00251644$.
+
+## Worked example 2, step 3: put in the values
 <!-- bite: 38421364-68e3-4975-b09a-497b37839628 -->
 
-Now the second case from Example 2. John can still call when the alarm is silent.
+**What we know:**
+
+| Term | Value | From |
+| --- | --- | --- |
+| $P(J \mid A)$ | 0.90 | John table, row A = T |
+| $P(J \mid \neg A)$ | 0.05 | John table, row A = F |
+| $P(A)$ | 0.00251644 | step 2 |
+| $P(\neg A)$ | $1 - 0.00251644 = 0.99748$ | the alarm either rings or it doesn't |
+
+**Put in the values:**
 
 $$
-\begin{aligned}P(J \mid \neg A)\,P(\neg A) &= 0.05 \times [(0.05 \times 0.001 \times 0.002) + (0.71 \times 0.999 \times 0.002) + (0.06 \times 0.001 \times 0.998) + (0.999 \times 0.999 \times 0.998)] \\ &= 0.05 \times 0.99748 \\ &= 0.04987\end{aligned}
+P(J) = 0.90 \times 0.00251644 + 0.05 \times 0.99748 = 0.00226 + 0.04987 = \mathbf{0.05213}
 $$
 
-Add them:
-
-$$
-P(J) = 0.00226 + 0.04987 = 0.05213
-$$
+The notes get $P(\neg A)$ by adding the four not-ringing cases, with 1 minus each Alarm row: $0.05, 0.71, 0.06, 0.999$. That gives the same 0.99748; $1 - P(A)$ is the short way.
 
 Next: the same network, used backwards.
 
-## Example 3: from the alarm back to a burglary
+## Worked example 3: from the alarm back to a burglary
 <!-- bite: ab61c182-922a-4e0f-bb57-10ab6c36f4eb -->
 
 **The alarm has sounded. How likely is a burglary?** This is diagnosis: we see the effect and ask about the cause.
 
-First, how likely is the alarm if there *is* a burglary? An earthquake may or may not happen too, so add both cases:
+**What we are looking for:** $P(B \mid A) = ?$
+
+But we don't have that directly. The Alarm table gives the alarm given a burglary, the other way round.
+
+**The formula:** that flip is Bayes theorem, with $A$ the alarm and $B$ the burglary:
+
+$$
+P(B \mid A) = \frac{P(A \mid B)\,P(B)}{P(A)}
+$$
+
+We have $P(B)$ and $P(A)$ (example 2, step 2), but not $P(A \mid B)$: the table needs Earthquake too. So step 2 finds it.
+
+## Worked example 3, step 2: the alarm, given a burglary
+<!-- bite: 965c9012-b101-43c9-baa2-2f29b169edfc -->
+
+**What we are looking for:** $P(A \mid B) = ?$
+
+**The formula:** with a burglary, an earthquake may or may not happen too. Add both cases:
+
+$$
+P(A \mid B) = P(A \mid B, E)\,P(E) + P(A \mid B, \neg E)\,P(\neg E)
+$$
+
+**What we know:** $P(A \mid B, E) = 0.95$ and $P(A \mid B, \neg E) = 0.94$ (Alarm table, rows B = T), $P(E) = 0.002$ and $P(\neg E) = 0.998$.
+
+**Put in the values:**
 
 $$
 P(A \mid B) = 0.95 \times 0.002 + 0.94 \times 0.998 = 0.0019 + 0.93812 = 0.94002
 $$
 
-Example 2 found $P(A) = 0.00251644$ (the sum in its brackets). Now Bayes theorem flips it:
+## Worked example 3, step 3: put in the values
+<!-- bite: dcbe3bd7-6a82-406a-be9c-5860ad6e96aa -->
+
+**What we know:**
+
+| Term | Value | From |
+| --- | --- | --- |
+| $P(A \mid B)$ | 0.94002 | step 2 |
+| $P(B)$ | 0.001 | Burglary table |
+| $P(A)$ | 0.00251644 | example 2, step 2 |
+
+**Put in the values:**
 
 $$
-P(B \mid A) = \frac{P(A \mid B)\,P(B)}{P(A)} = \frac{0.94002 \times 0.001}{0.00251644} \approx 0.374
+P(B \mid A) = \frac{0.94002 \times 0.001}{0.00251644} = \frac{0.00094002}{0.00251644} \approx \mathbf{0.374}
 $$
 
 Only about 37%. Burglaries are so rare (0.001) that most alarms come from earthquakes and the small false-alarm rate. Even so, the alarm raised the chance of a burglary from 0.1% to 37%.
@@ -195,23 +304,65 @@ $$
 
 Next: the sum for P(W) set up earlier, worked all the way through.
 
-## Example 4: P(WetGrass) by summing out
+## Worked example 4: P(WetGrass) by summing out
 <!-- bite: ca738b5a-4f14-4403-a204-226c10005246 -->
 
-The Joint Probability Distribution section wrote $P(W)$ as a sum over Cloudy, Sprinkler and Rain. Do it in two steps, using the tables from [[machine-learning/06-classical-ml/21-bayesian-networks-1|Bayesian Networks 1]].
+**How likely is it that the grass is wet, when we know nothing else?** Use the sprinkler network's tables from [[machine-learning/06-classical-ml/21-bayesian-networks-1|Bayesian Networks 1]].
 
-**Step 1: sum out Cloudy** to get each Sprinkler-and-Rain case. For both on:
+**What we are looking for:** $P(W = T) = ?$
 
-$$
-P(S = T, R = T) = 0.5 \times 0.1 \times 0.8 + 0.5 \times 0.5 \times 0.2 = 0.04 + 0.05 = 0.09
-$$
+But we don't have that directly. The WetGrass table gives wet grass given Sprinkler and Rain, and we don't know either of them.
 
-The same way, $P(S = T, R = F) = 0.21$, $P(S = F, R = T) = 0.41$ and $P(S = F, R = F) = 0.29$. They add to 1, which is a good check.
-
-**Step 2: sum out Sprinkler and Rain**, weighting each case by how likely wet grass is in it:
+**The formula:** sum out Sprinkler and Rain. Each of the four cases is its chance, times wet grass given that case:
 
 $$
-P(W = T) = 0.09 \times 0.99 + 0.21 \times 0.9 + 0.41 \times 0.9 + 0.29 \times 0 = 0.0891 + 0.189 + 0.369 + 0 = 0.6471
+P(W = T) = \sum_{S}\sum_{R} P(S, R)\,P(W = T \mid S, R)
+$$
+
+And $P(S, R)$ itself is not in a table, because both depend on Cloudy. So sum out Cloudy first:
+
+$$
+P(S, R) = \sum_{C} P(C)\,P(S \mid C)\,P(R \mid C)
+$$
+
+## Worked example 4, step 1: sum out Cloudy
+<!-- bite: 75e4cd8e-04be-4021-b368-d72cbf0246d5 -->
+
+For both on, $S = T$ and $R = T$. **What we know:** $P(C = T) = P(C = F) = 0.5$; $P(S = T \mid C = T) = 0.1$, $P(S = T \mid C = F) = 0.5$ (Sprinkler table); $P(R = T \mid C = T) = 0.8$, $P(R = T \mid C = F) = 0.2$ (Rain table).
+
+**Put in the values:**
+
+$$
+P(S = T, R = T) = \underbrace{0.5 \times 0.1 \times 0.8}_{\text{cloudy}} + \underbrace{0.5 \times 0.5 \times 0.2}_{\text{clear}} = 0.04 + 0.05 = 0.09
+$$
+
+The same way for the other three cases:
+
+| S | R | $P(S, R)$ |
+| --- | --- | --- |
+| T | T | $0.04 + 0.05 = 0.09$ |
+| T | F | $0.01 + 0.20 = 0.21$ |
+| F | T | $0.36 + 0.05 = 0.41$ |
+| F | F | $0.09 + 0.20 = 0.29$ |
+
+They add to 1, which is a good check.
+
+## Worked example 4, step 2: sum out Sprinkler and Rain
+<!-- bite: 6f83d927-aacd-43bb-8839-7ea1f69effa7 -->
+
+Weight each case by how likely wet grass is in it (WetGrass table):
+
+| S | R | $P(S, R)$ | $P(W = T \mid S, R)$ | Product |
+| --- | --- | --- | --- | --- |
+| T | T | 0.09 | 0.99 | 0.0891 |
+| T | F | 0.21 | 0.9 | 0.189 |
+| F | T | 0.41 | 0.9 | 0.369 |
+| F | F | 0.29 | 0 | 0 |
+
+**Put in the values:** add the last column.
+
+$$
+P(W = T) = 0.0891 + 0.189 + 0.369 + 0 = \mathbf{0.6471}
 $$
 
 The grass is wet about 65% of the time. Rain without the sprinkler gives the biggest share.
