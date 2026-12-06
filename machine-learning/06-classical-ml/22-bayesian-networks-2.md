@@ -122,10 +122,14 @@ We observe the Alarm and reason back up to Burglary.
 ## Conditional Independence
 <!-- bite: 96554ed4-7bee-4243-91d4-c031159707f2 -->
 
+Here's a phrase you'll meet in exam questions: conditional independence. But what does it mean?
+
 The fundamental property of Bayesian networks is that they encode conditional independence relationships between variables. This means that each node is conditionally independent of its non-descendants given its parents. This property significantly reduces the complexity of the network by breaking down the joint probability distribution into simpler, local distributions.
 
 ## Joint Probability Distribution
 <!-- bite: 1f782451-5462-45ce-8120-99c5e323edc4 -->
+
+And what is a joint probability distribution? It's the probability of every variable taking a particular value, all at the same time, like "cloudy, sprinkler off, rain, wet grass".
 
 A Bayesian network defines a joint probability distribution over its variables. The joint probability of a set of variables can be expressed as the product of the conditional probabilities of each variable given its parents:
 
@@ -134,6 +138,11 @@ P(X_1, X_2, \ldots, X_n) = \prod_{i=1}^{n} P(X_i \mid Parents(X_i))
 $$
 
 This factorization is what allows Bayesian networks to efficiently represent the probabilistic relationships in a system.
+
+## The sprinkler network's joint distribution
+<!-- bite: e4342878-fe5d-4083-a897-060ff04c4d70 -->
+
+What does that product look like on a real network?
 
 For the Cloudy, Sprinkler, Rain, WetGrass network from earlier, the full joint probability distribution is:
 
@@ -150,6 +159,8 @@ $$
 ## Inference in Bayesian Networks
 <!-- bite: ba9c888f-6185-482b-a8d7-a0df1a42d7d1 -->
 
+You'll hear the word inference here. But what does it mean for a network?
+
 Inference in Bayesian networks involves computing the probability distribution of a subset of variables given known values for other variables. This can be achieved through various methods:
 
 - **Exact inference:** Algorithms like Variable Elimination and Junction Tree Algorithm.
@@ -159,6 +170,8 @@ These inference methods are crucial for querying the network and making predicti
 
 ## Summing Out Variables (Marginalization)
 <!-- bite: 2385c9a2-6f1a-495a-88d4-8bbdae98113a -->
+
+We've been adding up cases all lesson. But what is that step called?
 
 The sums we used above all come from the same idea:
 
@@ -217,6 +230,8 @@ Learning a Bayesian network involves two main tasks:
 
 - **Structure learning:** Determining the network structure, i.e. the DAG
 - **Parameter learning:** Estimating the conditional probability distributions
+
+DAG is back from [[machine-learning/06-classical-ml/21-bayesian-networks-1|Bayesian Networks 1]]: the network's arrows, all pointing one way and never round in a circle.
 
 ## Applications of Bayesian Networks (Forecasting)
 <!-- bite: 14bbac8c-d42d-4cae-8cf3-d308b0e99b94 -->

@@ -26,12 +26,21 @@ KNN is our first supervised algorithm. It can do both types of supervised learni
 
 KNN is a supervised learning algorithm used for classification and regression. It is simple, and often used as baseline model in ML.
 
+"Baseline" is back from [[machine-learning/01-foundations-of-ml/11-scikit-learn-2/index|scikit-learn 2]]: a simple model you build first, so every fancier model has a score to beat.
+
+## KNN in four points
+<!-- bite: 8ab42911-00d5-4206-a331-5c62b3a2efa8 -->
+
+Here is KNN in four short points, the ones to remember for an exam.
+
 > **Note:**
 >
 > - A datapoint is classified based on the majority class of its K-nearest neighbors
 > - K = number of nearest data points considered
 > - Uses distance
 > - No explicit training phase – lazy learner
+
+And there's "lazy" again, from [[machine-learning/06-classical-ml/01-instance-based-learning|Instance-Based Learning]]: a lazy learner just stores the examples and does its work only when a question arrives. KNN is the textbook case.
 
 ## How KNN Works (step by step)
 <!-- bite: 54ffbd34-a60f-46df-bdb1-8800e0dca5d4 -->

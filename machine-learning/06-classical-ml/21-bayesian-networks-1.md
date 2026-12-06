@@ -30,12 +30,16 @@ Bayesian networks, also known as belief networks or Bayesian belief networks (BB
 ## Basic Structure of a Bayesian Network
 <!-- bite: 0f70f7d8-0a10-49f2-a3ee-225e8ca239c2 -->
 
+A network is drawn with just two kinds of thing. But what are they?
+
 A Bayesian network (BN) is a probabilistic graphical model for representing knowledge about an uncertain domain where each **node** corresponds to a random variable (which can be continuous or discrete), and each **edge** represents the conditional probability for the corresponding random variables.
 
 > **Note:** Arcs show a link between one node and its influence on another.
 
 ## A Simple Example (Directed Acyclic Graph with 4 nodes)
 <!-- bite: 1ac0461d-8388-4abf-973b-a68b6623c959 -->
+
+You'll see a network like this called a directed acyclic graph, or DAG. But what does that mean? Directed: every arrow points one way. Acyclic: you can never follow the arrows round in a circle back to where you started.
 
 The arcs are: Cloudy → Sprinkler, Cloudy → Rain, Sprinkler → WetGrass and Rain → WetGrass.
 
@@ -75,6 +79,8 @@ The last two tables: Rain depends on Cloudy, and WetGrass depends on both Sprink
 ## Conditional Probability Tables (CPTs)
 <!-- bite: f20c938e-d277-4039-a33d-ac4a9953421f -->
 
+Each node carries a table. But what is in it?
+
 > **Note:** The probabilities of the wet grass can be changed based on the information on the cloud, rain and sprinkler condition. For example, if it rains and the sprinkler is on, the probability that the grass is wet is 0.99.
 
 The strength of these relationships is defined in the **Conditional Probability Tables (CPTs)** attached to each node (the four tables above). CPTs specify the degree of belief (expressed as probabilities) that the node will be in a particular state given the states of the parent nodes (the nodes that directly affect the node).
@@ -86,11 +92,18 @@ The strength of these relationships is defined in the **Conditional Probability 
 ## Bayes Theorem
 <!-- bite: cf20d53e-973d-476e-aa97-49c8d9d7e05e -->
 
+Bayes' theorem is back, from [[machine-learning/04-probability-and-statistics/03-bayes-theorem|Bayes' Theorem]] and Naive Bayes 1. Just to remind you: it flips a probability around, from P(B | A) to P(A | B). This time we also see where it comes from.
+
 Bayesian networks are built on Bayes theorem. P(A|B) means the probability of A given B.
 
 $$
 P(A|B) = \frac{P(B|A)\,P(A)}{P(B)}
 $$
+
+## Where Bayes theorem comes from
+<!-- bite: f8251161-3bd2-42cd-ae46-4adbd3224641 -->
+
+But why is the theorem true? It falls out of the definition of P(A | B).
 
 Where this comes from:
 

@@ -29,6 +29,8 @@ Next: KNN regression in more detail, four worked examples, and how to score it w
 
 So far we used KNN for classification. There is also a regression variant of the k-nearest neighbors algorithm. This is a non-parametric, instance-based machine learning algorithm that predicts continuous target values by averaging the outcomes of the K closest training examples in the feature space.
 
+But what does non-parametric mean? It means the model doesn't fix its shape before it sees the data. A straight-line model always has the same shape and only learns a couple of numbers. KNN has no fixed shape at all: its predictions follow wherever the training points happen to be. [[machine-learning/06-classical-ml/35-parametric-and-non-parametric-classifiers-1|Parametric and Non-Parametric Classifiers 1]] goes deeper.
+
 > **Note:** When using multiple nearest neighbors, the prediction is the average, or mean, of the relevant neighbors.
 
 It uses distance metrics, commonly Euclidean distance, to determine proximity. It is effective for complex, non-linear data without making underlying distribution assumptions.

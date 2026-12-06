@@ -77,6 +77,8 @@ The line falls off a cliff from k = 1 to k = 2, then flattens.
 ## The silhouette score (checking quality)
 <!-- bite: 56863b34-2fc6-4ff4-99df-8904cb279118 -->
 
+Once you have the clusters, how do you know they're any good? That's what the silhouette score measures.
+
  For each point i, we work out two numbers. a(i) is the average distance from i to the other points in its own cluster. b(i) is the average distance from i to the points in the nearest other cluster. Then:
 
 $$

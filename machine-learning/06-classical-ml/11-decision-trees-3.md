@@ -22,6 +22,8 @@ After this lesson you will be able to:
 
 This lesson starts building a whole decision tree by hand with ID3. At every node, we find the information gain of each attribute and split on the one with the highest information gain. Here we do it for the first node, the root.
 
+ID3 is back from [[machine-learning/06-classical-ml/09-decision-trees-1|Decision Trees 1]]. In case it's faded: ID3 is the tree-building method that picks each question by information gain, the highest gain wins.
+
 Next: the data, then the root node, worked one attribute at a time.
 
 ## The Play Tennis data
@@ -48,6 +50,8 @@ We will build the decision tree for this data using ID3. At every node, we find 
 
 ## Step 1: Choose the root node
 <!-- bite: 9dbb87e5-2023-4b1e-9363-384bf28f1f62 -->
+
+Quick reminder: the root node is the very first question at the top of the tree, the one that sees the whole dataset.
 
 We want to decide which attribute to split on for the root node. The attributes are Outlook, Temp, Humidity and Wind, so we find the information gain of all four.
 

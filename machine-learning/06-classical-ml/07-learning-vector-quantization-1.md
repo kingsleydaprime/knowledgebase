@@ -22,6 +22,8 @@ After this lesson you will be able to:
 
 Learning Vector Quantization, or LVQ, was introduced by Teuvo Kohonen. It is a supervised method for classification, and it sits between two things we already know. Like KNN, it classifies a new point by finding the closest stored point. But KNN stores the whole training set, which uses a lot of memory and makes predictions slow (see [[machine-learning/06-classical-ml/05-k-nearest-neighbours-4|instance-based learning]]). LVQ instead keeps only a small set of **prototypes** (also called codebook vectors). Each prototype is a point with a class label, and it stands for a whole group of training points. Like K-Means, the prototypes move around during training, but unlike K-Means, LVQ uses the class labels to decide how they move.
 
+K-Means? We haven't met it yet; it comes in [[machine-learning/06-classical-ml/27-clustering-1|Clustering 1]]. For now, all you need is this: K-Means also keeps a few centre points and moves them during training, but it has no labels at all.
+
 Next: how LVQ trains its prototypes, step by step.
 
 ## How LVQ works
@@ -165,6 +167,8 @@ $$
 $$
 w \leftarrow w - \alpha \, (x - w) \qquad \text{(different class: move away)}
 $$
+
+But what is α in these two formulas?
 
 Here α (alpha) is the **learning rate**, a small number such as 0.1 that controls how big each move is.
 

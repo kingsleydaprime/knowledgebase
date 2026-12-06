@@ -29,6 +29,8 @@ Next: what a kernel function computes, then the kernel trick.
 ## What a kernel function computes
 <!-- bite: 0b0b212b-5a2e-4da9-bab1-1b46fc07fa4a -->
 
+But what does a kernel function actually compute? One phrase first: a higher-dimensional space just means more axes, more numbers per point, than the data started with.
+
 Mathematically, a kernel function K(x,y) computes an inner product in a transformed space:
 
 $$
@@ -37,10 +39,14 @@ $$
 
 where φ(x) is a transformation that maps input data into a higher-dimensional space.
 
+And what is an inner product? It's also called a dot product: multiply two lists of numbers position by position, then add. For example, (1, 2) · (3, 1) = 1 × 3 + 2 × 1 = 5.
+
 Kernel methods are especially useful in classification and regression problems where traditional linear models fail. They enable algorithms like Support Vector Machines (SVMs) and Kernel Ridge Regression to capture nonlinear relationships without explicitly performing complex transformations.
 
 ## Kernel Trick
 <!-- bite: 6512906a-6165-44cb-a310-806055f651e0 -->
+
+So what is the trick, then?
 
 The kernel trick is a mathematical technique that allows machine learning models to operate in higher-dimensional spaces without explicitly computing the transformation. Instead of performing expensive feature mapping, the kernel trick directly computes the similarity between data points in the transformed space using kernel functions.
 
@@ -105,6 +111,8 @@ Left, the long way. Right, the kernel. Both land on 25.
 
 ## Worked example 3: the RBF kernel as a similarity
 <!-- bite: a7da45cb-7423-4b0b-866f-ec7516a685da -->
+
+RBF is the kernel you'll meet most. But what does it measure?
 
 The RBF kernel is $K(x, y) = e^{-\gamma \lVert x - y \rVert^2}$, where $\lVert x - y \rVert^2$ is the squared distance. Take $\gamma = 0.5$ and measure from $x = (1, 1)$:
 

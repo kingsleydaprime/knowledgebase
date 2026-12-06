@@ -24,9 +24,16 @@ A decision tree is a non-parametric supervised learning algorithm, which is util
 
 KNN makes decisions using distance. A decision tree uses a different idea: it asks questions about the features, one after the other.
 
+Next: two words from earlier lessons, then the parts of a tree, then how it chooses which question to ask first.
+
+## Two words from earlier lessons
+<!-- bite: c0fd102c-df97-469d-bf31-1eebc83739eb -->
+
+That definition used two words you've met before.
+
 And now we see "supervised" again. In [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|Types of Learning 1]] we explained what it was, but just to remind you: supervised means the model learns from examples where the right answer is already written down, either a class (classification) or a number (regression).
 
-Next: the parts of a tree, then how it chooses which question to ask first.
+"Non-parametric" came up first in [[machine-learning/06-classical-ml/04-k-nearest-neighbours-3|K-Nearest Neighbours 3]]. Just to remind you: it means the model doesn't fix its shape before it sees the data. A tree grows as many questions as the data needs, instead of always having the same shape.
 
 ## Parts of a decision tree
 <!-- bite: aa548a9d-5174-48b4-97fa-39c57d49c168 -->

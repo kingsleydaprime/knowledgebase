@@ -41,9 +41,16 @@ All four are the same job: read some text, count the words, pick a category. We'
 ## Terms used in multinomial naive Bayes
 <!-- bite: 30943f52-0c65-47e7-94c5-24408ae9174d -->
 
+A few words come up again and again in this lesson. But what do they mean?
+
 1. **Class**: This is also called a **category** or **label**. It is the group we want to put a message into, like Spam or Normal.
 2. **Vocabulary**: This is the list of every different word that appears in the training messages. Each word is counted once, however many times it appears.
 3. **Bag of words**: This is a way of turning a sentence into numbers by counting how many times each vocabulary word appears in it. The order of the words is thrown away, like pouring the words into a bag.
+## Three more terms: prior, likelihood and smoothing
+<!-- bite: aa232e0c-66a3-4e31-accd-cae7e69bf896 -->
+
+The last three terms are the ones the maths is built from. But what are they?
+
 4. **Prior**: This is written **P(Class)**. It is how common a class is overall, before we read the message. If 3 of 6 training emails are spam, the prior for Spam is 3/6.
 5. **Likelihood of a word**: This is written **P(word | Class)**, read "the probability of the word given the class". It is how likely that word is to appear in messages of that class.
 6. **Add-one smoothing**: This is also known as **Laplace smoothing**. It means adding 1 to every word count before working out probabilities, so that a word the model has never seen in a class doesn't get a probability of zero.

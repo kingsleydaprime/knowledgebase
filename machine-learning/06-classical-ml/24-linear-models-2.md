@@ -27,6 +27,8 @@ Next: logistic regression, then what linear models can't do, then regularization
 ## Logistic regression and linear classifiers
 <!-- bite: adebfcfd-0d2e-4a63-96cb-e3d42ac503b7 -->
 
+So how do you squeeze any score, even 50 or −3, into a probability between 0 and 1?
+
 Despite its name, logistic regression is a classification method. It first works out a score z from the features, then squeezes that score into a probability between 0 and 1 with the sigmoid function:
 
 $$
@@ -41,7 +43,7 @@ $$
 
 which is above 0.5, so we predict class 1.
 
-The boundary between the two classes is where z = 0, and that is a straight line (or a flat plane when there are more features). Any method that separates classes with a straight boundary like this is called a **linear classifier**. A linear SVM is another example.
+The boundary between the two classes is where z = 0, and that is a straight line (or a flat plane when there are more features). Any method that separates classes with a straight boundary like this is called a **linear classifier**. A linear SVM is another example (SVMs come in [[machine-learning/06-classical-ml/26-kernel-machines-2|Kernel Machines 2]]).
 
 ## Seeing the sigmoid
 <!-- bite: c83f0da3-3fd0-4205-8873-6d52a4388623 -->
@@ -92,6 +94,8 @@ print(clf.score(X_test, y_test))
 
 ## Polynomial regression — curved relationships
 <!-- bite: bdb044f9-8221-4080-874f-d899ddac2a84 -->
+
+But what if the relationship isn't a straight line at all?
 
 Still linear *in the weights*, but you add powers of features (`x², x³`) so the model can fit curves. Powerful but the classic overfitting trap: a high enough degree fits the training points perfectly and generalizes terribly ([[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1|overfitting]]). Degree is a hyperparameter to tune, not maximize.
 

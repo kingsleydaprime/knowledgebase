@@ -1063,5 +1063,6 @@
   "SSG 313": "SSG 313: the code the course outline gives SSG 311, Mathematical Modelling for Artificial Intelligence Systems",
   "SSG 315": "SSG 315: the code the course outline gives SSG 326, Engineering Materials and the Environment",
   "SSG 512": "SSG 512: the code the course outline gives SSG 542, Image Processing",
-  "SSG 519": "SSG 519: Mechanics and Robotic Systems II, taught with SSG 515"
+  "SSG 519": "SSG 519: Mechanics and Robotic Systems II, taught with SSG 515",
+  "BBN": "Bayesian belief network: another name for a Bayesian network"
 }

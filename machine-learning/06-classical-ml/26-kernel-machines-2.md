@@ -29,7 +29,14 @@ Next: kernels inside SVMs, then the margin in scikit-learn, then the SVM's rule 
 
 Support Vector Machines (SVMs) are powerful classification algorithms that separate data points using the optimal hyperplanes. However, when data is not linearly separable, SVMs rely on a kernel function to transform the input space into a higher-dimensional representation where a clear separation exists.
 
+But what is a hyperplane? It's a straight boundary in any number of dimensions: a line in 2D, a flat plane in 3D, and the same idea with more axes.
+
 By applying kernel methods, SVMs can efficiently classify complex, nonlinear patterns. The Radial Basis Function (RBF) kernel is the most commonly used because it captures intricate decision boundaries. Polynomial kernels work well when the relationship between features follows a polynomial function.
+
+## A kernelized SVM in action
+<!-- bite: 9595b6a5-f56e-45cd-8a07-d7aa4a4d6005 -->
+
+So where does a kernel actually help an SVM?
 
 **Example of kernelized SVM in action:** In handwritten digit recognition, linear SVMs struggle to classify digits due to their complex shapes. By applying an RBF kernel, the SVM effectively differentiates digits by mapping them into a higher-dimensional space where separation becomes possible.
 
@@ -37,6 +44,8 @@ SVMs with kernel functions are widely used in image classification, bioinformati
 
 ## Kernel Ridge Regression: A Regularized Approach
 <!-- bite: 0aa3cabe-c684-41e0-9417-63863d0d5782 -->
+
+Ridge is back from [[machine-learning/06-classical-ml/24-linear-models-2|Linear Models 2]]: least squares plus a penalty on big weights. So what happens when you give it a kernel?
 
 Kernel Ridge Regression (KRR) extends linear regression by incorporating kernel methods to handle nonlinear relationships in data. Unlike standard regression, which assumes a direct linear relationship between inputs and outputs, KRR transforms the feature space using kernels to model complex functions.
 
@@ -51,6 +60,8 @@ Kernel methods are widely used across various domains due to their ability to ha
 
 ## Support vector machines in scikit-learn
 <!-- bite: e11fd089-9e1c-4b08-b5d4-9ca67fc59021 -->
+
+But what exactly is the margin, and which points are the support vectors?
 
 An SVM finds the decision boundary that **maximizes the margin** — the widest possible gap between the two classes. The points sitting on the edge of that gap (the "support vectors") are the only ones that matter; the rest don't affect the boundary.
 

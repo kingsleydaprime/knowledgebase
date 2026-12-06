@@ -35,6 +35,8 @@ The reason that naive Bayes models are efficient is that they learn parameters b
 
 There are three kinds of naive Bayes classifiers implemented in scikit-learn: **GaussianNB**, **BernoulliNB** and **MultinomialNB**.
 
+But what's the difference between them? It comes down to what kind of data each one expects.
+
 | Classifier | What it assumes | What it stores or is used for |
 | --- | --- | --- |
 | **GaussianNB** | Can be applied to any continuous data | Stores the average value as well as the standard deviation of each feature for each class |
@@ -43,8 +45,12 @@ There are three kinds of naive Bayes classifiers implemented in scikit-learn: **
 
 The naive Bayes models share many strengths and weaknesses of the linear models. They are very fast to train and predict.
 
+Linear models? We meet them properly in [[machine-learning/06-classical-ml/23-linear-models-1|Linear Models 1]]. For now: they predict from a weighted sum of the features, and like naive Bayes they are quick.
+
 ## The naive assumption, and when to use it
 <!-- bite: 33fab239-45f7-436a-84e7-8e7eda1e4676 -->
+
+Bayes' theorem is back from [[machine-learning/04-probability-and-statistics/03-bayes-theorem|Bayes' Theorem]]. In short: it turns "how likely is this evidence if the class is true?" into "how likely is the class, now that I've seen the evidence?"
 
 Applies [[machine-learning/04-probability-and-statistics/03-bayes-theorem|Bayes' theorem]] with a "naive" assumption: that all features are independent given the class. That assumption is almost always false, yet the model works surprisingly well anyway — especially for **text classification** (spam filtering, sentiment):
 
@@ -52,6 +58,8 @@ Applies [[machine-learning/04-probability-and-statistics/03-bayes-theorem|Bayes'
 from sklearn.naive_bayes import MultinomialNB
 MultinomialNB().fit(X_train, y_train)   # great for word-count / TF-IDF text features
 ```
+
+But what does "independent" mean here? That once you know the class, knowing one feature tells you nothing extra about another. In real emails, "free" and "cash" clearly travel together, so the assumption is false, and the model still does well.
 
 Extremely fast to train and predict, works with little data, and a strong baseline for text. Its probability estimates are poorly calibrated (the independence assumption), so trust the *ranking* more than the exact probabilities.
 
@@ -72,6 +80,8 @@ Next: four worked examples on the same small spam dataset.
 
 ## The training counts
 <!-- bite: b916c51b-da89-4bab-849a-752cfa1646d0 -->
+
+The first row of the table below is the prior. But what is a prior? It's how common a class is before you look at the email at all.
 
 Ten emails: 4 spam and 6 normal. For each one we note two yes/no features: does it have a link, and does it say "win"?
 

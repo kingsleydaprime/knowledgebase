@@ -22,6 +22,8 @@ After this lesson you will be able to:
 
 Learning Vector Quantization 1 worked one step where the winner had the right class. Real training meets every case: winners of the wrong class, step after step with α shrinking, and more than two features. The rule never changes; only the numbers do. Then the trained prototypes are used to classify.
 
+Quick reminder before we start: α is the learning rate from [[machine-learning/06-classical-ml/07-learning-vector-quantization-1|Learning Vector Quantization 1]], the small number that sets how far each move goes.
+
 Next: three worked training steps, then predicting.
 
 ## Worked example 1: the winner has the wrong class

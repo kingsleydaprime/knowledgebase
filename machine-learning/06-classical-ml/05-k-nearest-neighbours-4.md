@@ -36,6 +36,8 @@ Strengths and weaknesses:
 - It is very easy to understand, often gives reasonable performance without a lot of adjustments.
 - It is very fast, but when the training set is very large (meaning a large number of features or samples) prediction can be slow.
 
+You'll see the word "sparse" in exam questions about KNN. But what is a sparse dataset?
+
 > **Note:** A sparse dataset is a dataset in which most features are 0 most of the time.
 
 ## Choosing K, and why too many features hurt
@@ -48,9 +50,16 @@ from sklearn.neighbors import KNeighborsClassifier
 KNeighborsClassifier(n_neighbors=5).fit(X_train, y_train)
 ```
 
+## What KNN costs you
+<!-- bite: 717e4498-3833-454d-b87d-3c858f7ee2f6 -->
+
+So KNN is simple. But what does that simplicity cost, and where does K come in?
+
 - Simple, no assumptions about the data's shape, naturally handles multi-class.
 - **Prediction is slow** (must compare to all training points) and it degrades in high dimensions (the "curse of dimensionality" — distances become meaningless when there are many features). Needs scaling, since it's distance-based.
 - `k` is the key hyperparameter: small `k` overfits (noisy), large `k` oversmooths.
+
+"Hyperparameter" is back from [[machine-learning/05-model-evaluation/09-validation-and-tuning-2|Validation and Tuning 2]]: a setting you choose before training, not a number the model learns. So you pick `k` the same way, by trying a few values with cross-validation.
 
 The *idea* — "similar inputs have similar outputs, measured by distance" — is exactly the intuition behind [[ai-engineering/06-rag-and-embeddings/index|semantic search over embeddings]], which is essentially KNN in a learned vector space.
 

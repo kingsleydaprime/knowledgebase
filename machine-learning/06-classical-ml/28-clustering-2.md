@@ -27,6 +27,8 @@ Next: each kind with its algorithms, pros and cons, then where clustering is use
 ## Clustering type 2: density-based (model-based methods)
 <!-- bite: e378a3fe-344d-41c7-94d3-cad6b28c81b1 -->
 
+But what does density mean for data? Simply how crowded the points are in one area.
+
 Density-based clustering defines clusters as contiguous regions of high data density separated by areas of lower density. This approach can identify clusters of arbitrary shapes, handles noise well and does not require predefining the number of clusters, though its effectiveness depends on chosen density parameters.
 
 **Algorithms:**
@@ -60,6 +62,8 @@ A dendrogram is a visualization tool for hierarchical clustering that can handle
 ## Clustering type 4: distribution-based
 <!-- bite: 7dc00dcd-c28b-4be3-aa9c-1c53fca3055e -->
 
+"Gaussian" is back from [[machine-learning/04-probability-and-statistics/01-distributions|Distributions]]. In short: it's the bell curve, where most values sit near the middle and fewer and fewer sit further out.
+
 It assumes data is generated from a mixture of probability distributions such as Gaussian distributions and assigns points to clusters based on statistical likelihood. This method supports cluster with flexible shape and overlaps, but usually requires specifying the number of distributions.
 
 **Algorithm:**
@@ -74,6 +78,8 @@ It assumes data is generated from a mixture of probability distributions such as
 
 ## Clustering type 5: fuzzy
 <!-- bite: 7b6c6d92-027b-4c94-ae9d-e4c4608e1999 -->
+
+But what does fuzzy mean here? That a point doesn't have to pick just one group.
 
 Fuzzy clustering extends traditional methods by allowing each data point to belong to multiple clusters with varying degrees of membership. This approach captures ambiguity and soft boundaries in data and is particularly useful when the clusters overlap or boundaries are not clear-cut.
 

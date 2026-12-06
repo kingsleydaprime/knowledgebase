@@ -24,6 +24,13 @@ Gini impurity is the probability of incorrectly classifying a random data point 
 
 It is the second way of choosing the best attribute (the first was entropy and information gain). It is the one CART uses.
 
+CART is back from [[machine-learning/06-classical-ml/09-decision-trees-1|Decision Trees 1]]: it's one of the three tree-building methods, the one that picks its splits with Gini instead of entropy.
+
+## The Gini formula
+<!-- bite: beb273be-dff7-476d-a0e6-29ec8c6ac201 -->
+
+So how do we actually calculate Gini impurity?
+
 Similar to entropy, if set S, is pure i.e. belonging to one (same) class, then its impurity is zero.
 
 Mathematical representation:
@@ -31,6 +38,8 @@ Mathematical representation:
 $$
 G = 1 - \sum_{i=1} (P_i)^2
 $$
+
+You'll also see "Gini Index". But is that the same thing as Gini impurity? Not quite:
 
 > **Note:** Gini Index selects the lowest weighted average of the Gini Impurity.
 

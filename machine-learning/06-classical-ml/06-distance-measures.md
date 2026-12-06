@@ -33,17 +33,26 @@ $$
 d(p, q) = \sqrt{\sum_{i=1}^{n} (p_i - q_i)^2}
 $$
 
+But what if you can't go in a straight line, like walking through a city with blocks in the way?
+
 **Manhattan distance** adds up the differences along each feature, like walking along city blocks:
 
 $$
 d(p, q) = \sum_{i=1}^{n} |p_i - q_i|
 $$
 
+## Two more distance measures
+<!-- bite: a968b642-2207-4046-8a63-9d02be10f1ec -->
+
+Euclidean and Manhattan are the two you'll use most. Is there one formula that covers both of them? Yes.
+
 **Minkowski distance** is a general form. When r = 1 it becomes Manhattan, and when r = 2 it becomes Euclidean:
 
 $$
 d(p, q) = \left( \sum_{i=1}^{n} |p_i - q_i|^r \right)^{1/r}
 $$
+
+And what if the features aren't numbers at all, but categories like city or food?
 
 **Hamming distance** is for categories. It counts the number of features where the two points are different.
 

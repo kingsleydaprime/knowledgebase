@@ -45,12 +45,19 @@ The first principal component points along the direction the cloud is most sprea
 ## PCA by hand, in four steps
 <!-- bite: 8c725f74-189e-41e7-91bb-eae207a77bd6 -->
 
+Variance is back from [[machine-learning/04-probability-and-statistics/02-expectation-and-variance|Expectation and Variance]]: the average squared gap from the mean, a number for how spread out a feature is. PCA is all about spread.
+
 On a small dataset PCA is four steps, each one a short calculation:
 
 1. **Centre** the data: subtract each feature's mean, so the cloud sits on (0, 0).
 2. **Covariance matrix:** the variances of the features on the diagonal, and their **covariance** off it. Covariance is like variance for two features at once: the average of $(x - \bar{x})(y - \bar{y})$. Positive means they rise together. We divide by $n - 1$, as scikit-learn does; dividing by $n$ changes every number by the same factor, so the directions and percentages stay the same.
 3. **Eigenvectors and eigenvalues** of that matrix. The eigenvectors are the principal components. Each eigenvalue is the variance along its component.
 4. **Project:** each point's new feature is its dot product with the unit-length first component.
+
+## Eigenvectors and eigenvalues
+<!-- bite: 572cd338-2cda-4edc-b518-9ea5756e00b7 -->
+
+Step 3 brings two new words. But what are eigenvectors and eigenvalues? An eigenvector of a matrix is a direction that the matrix only stretches, never turns. Its eigenvalue is how much it stretches. Worked example 2 finds them for our data.
 
 Next: the four steps on one small dataset.
 

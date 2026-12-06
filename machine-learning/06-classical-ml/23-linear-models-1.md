@@ -22,6 +22,8 @@ After this lesson you will be able to:
 
 A linear model makes its prediction from a weighted sum of the features. It is the simplest kind of model, and it is the starting point for the Kernel Machines section that follows, which begins by saying that simple linear models fail when the data cannot be separated by a straight line.
 
+And here "weight" is back, from [[machine-learning/01-foundations-of-ml/02-what-is-a-model|What Is a Model]]. Just to remind you: a weight is one of the numbers a model learns, like the 71 and −15 in the Mama Put model. So a weighted sum means: multiply each feature by its weight, then add them all up.
+
 Next: linear regression, then how `fit` finds the line.
 
 ## Linear regression

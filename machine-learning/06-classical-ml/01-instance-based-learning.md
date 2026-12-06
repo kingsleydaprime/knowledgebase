@@ -27,6 +27,8 @@ Next: the idea in full, its three key characteristics, how it works step by step
 ## Instance-Based Learning
 <!-- bite: efdfddbc-1579-457b-9af9-345abaacb9fc -->
 
+You'll hear this idea under three names. But what does it actually say, and why would anyone call a learner lazy?
+
 Instance-based learning, also known as **memory-based learning** or **lazy learning**, is a type of machine learning where the algorithm stores instances of training data and uses them to make predictions on new data. Instead of explicitly creating a model during the training phase, instance-based learning methods delay the generalization process until a query is made during the prediction phase.
 
 The best-known instance-based learner is K-nearest neighbours (KNN), the next lesson.
@@ -37,6 +39,8 @@ The best-known instance-based learner is K-nearest neighbours (KNN), the next le
 - **Lazy learning:** No explicit model is built during training. The algorithm simply stores the training instances. Generalization occurs at the time of prediction.
 - **Similarity-based:** Predictions are made based on the similarity between the new data instance and stored training instances. Common similarity measures include Euclidean distance, Manhattan distance, cosine similarity.
 - **Local decision making:** Decisions are made based on the local neighbourhood of the input instance. The algorithm considers only a subset of the training data (e.g. k-nearest neighbours) to make a prediction.
+
+Euclidean, Manhattan, cosine: what are those? Each is a way of putting a number on how close two examples are. [[machine-learning/06-classical-ml/06-distance-measures|Distance Measures]], a few lessons on, works out the main ones.
 
 ## How instance-based learning works
 <!-- bite: eca69ad0-f3dd-44fd-81e1-399203eeb3bf -->
@@ -56,6 +60,8 @@ The best-known instance-based learner is K-nearest neighbours (KNN), the next le
 - It is useful for applications where the data distribution changes over time
 - It is effective for problems where the decision boundary is irregular and cannot be easily captured by a global model
 
+That last point uses a new phrase. But what is a decision boundary? It's the line or curve on a plot where the prediction switches from one class to the other.
+
 ## Disadvantages of instance-based learning
 <!-- bite: 4a8ad553-a10f-4857-8f4f-bb993b01b68b -->
 
@@ -63,6 +69,8 @@ The best-known instance-based learner is K-nearest neighbours (KNN), the next le
 - Prediction can be slow for large datasets due to the need to compute distances to all stored instances
 - It can be sensitive to noisy data, as outliers can affect the prediction
 - Its performance depends on the proper scaling of features, as different scales can distort distance calculations
+
+Scaling is back from [[machine-learning/01-foundations-of-ml/11-scikit-learn-2/index|scikit-learn 2]]. In short: it puts every feature on a similar range, so a feature measured in thousands (income in naira) doesn't drown one measured in ones (number of children).
 
 ## Check your understanding
 <!-- bite: 7f334c4b-d78f-4d7e-ba54-79d240afaae7 -->

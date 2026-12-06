@@ -29,10 +29,14 @@ Next: how ILP is different from the models we have met so far.
 ## How ILP is different
 <!-- bite: 79dddae9-25c5-461f-ae98-ff5a390f00da -->
 
+The definition used a lot of new words at once. But what is logic programming? It's writing a program as facts and if-then rules, like "John is Mary's parent" and "a parent of a parent is a grandparent", and letting the computer reason from them. Prolog is the best-known language for it.
+
 Unlike most machine learning that focuses on statistical correlation in tables, ILP focuses on deriving interpretable if-then rules from specific examples and background knowledge.
 
 ## Core Components
 <!-- bite: 28ff02f4-88a5-4ade-85e6-b229b4d1963a -->
+
+Every ILP problem has four parts. But what are they?
 
 - **Background Knowledge (B):** Pre-existing facts or domain-specific information, e.g. ("all humans are mammals").
 - **Positive Examples (E+):** Facts that the learned rules must explain (e.g. John is a parent).

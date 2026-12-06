@@ -34,6 +34,8 @@ Next: building the model.
 > - To make a prediction for a new data point, the algorithm finds the point on the training set that is closest to the new point, then it assigns the label of the training point to the new data point.
 > - The K in K-nearest neighbors signifies that instead of using only the closest neighbor to the new data point, we can consider any fixed number K of neighbors in the training. For example, the closest 3 or 5 neighbors.
 
+scikit-learn has its own word for a model. But what is it?
+
 All machine learning models in scikit-learn are implemented in their own classes which are called **estimator classes**.
 
 The most important parameter of K-Neighbors Classifier is the number of neighbors, which we will set to 1.
@@ -47,7 +49,7 @@ knn = KNeighborsClassifier(n_neighbors=1)
 ## The Iris dataset
 <!-- bite: 00cc89e9-85ce-4f17-a419-c583320a3a82 -->
 
-Our first model learns from the Iris dataset of flowers. Two words first:
+Our first model learns from the Iris dataset of flowers. Two words first. You met both in [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|Types of Learning 1]], but what do they mean for flowers?
 
 - The possible species are called **classes**
 - The species of a single iris is called its **label**
@@ -63,6 +65,8 @@ The Iris dataset consists of 2 NumPy arrays, one containing the data which is re
 - Split the data into a training and a test set so we can evaluate generalization performance.
 
 > **Note:** **Decision boundary** is the divide between where the algorithm assigns class 0 versus where it assigns class 1.
+
+One more setting appears in the code below. But what does random state do?
 
 > **Note:** **Random state** controls the shuffling applied to the data before applying the split.
 

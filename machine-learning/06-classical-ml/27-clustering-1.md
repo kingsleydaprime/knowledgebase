@@ -44,7 +44,14 @@ Clustering methods can be classified on the basis of how they form clusters. The
 ## Clustering type 1: centroid-based (partitioning methods)
 <!-- bite: 6756a4fa-4cf2-4c69-99fd-3daac83a320d -->
 
+The first kind is built around centroids. But what is a centroid? It's the middle of a group: the average of all its points.
+
 Centroid-based clustering organizes data points around central prototypes called centroids, where each cluster is represented by the mean (or medoid) of its members. The number of clusters is specified in advance and the algorithm allocates points to the nearest centroid, making this technique efficient for spherical and similarly sized clusters but sensitive to outliers and initialization.
+
+## Centroid-based algorithms: K-means and K-medoid
+<!-- bite: d13ca644-27f9-48ab-80f6-396d43771138 -->
+
+Two algorithms work with centroids. But how do they differ?
 
 **Algorithms:**
 

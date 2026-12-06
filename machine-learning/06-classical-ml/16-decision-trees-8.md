@@ -70,6 +70,8 @@ The catch: a single unconstrained tree **overfits badly** — grown deep enough,
 ## Random forests — many trees, averaged
 <!-- bite: 16c2c210-2d18-4b05-b093-80317ae6c055 -->
 
+The last bite said the real fix is an ensemble. But what is an ensemble? It's many models whose answers are combined into one. The best-known one for trees is the random forest.
+
 Train many decision trees, each on a random subset of the data *and* a random subset of features, then average their predictions (or majority-vote). This **bagging** (bootstrap aggregating) dramatically reduces the overfitting of a single tree — individual trees overfit in *different* ways, and averaging cancels the noise:
 
 ```python
@@ -139,6 +141,8 @@ Top: the five rows. Bottom: the five draws. Rows 3 and 4 never come up.
 
 ## Gradient boosting — the tabular-data champion
 <!-- bite: 285a7176-2e58-4f4b-b5db-a028e5a8a78a -->
+
+Averaging isn't the only way to combine trees. What if each new tree fixed the mistakes of the trees before it?
 
 Instead of averaging independent trees, **boosting** builds trees *sequentially*, each new tree correcting the errors of the ensemble so far. This is usually the **most accurate** approach on structured/tabular data, full stop:
 
