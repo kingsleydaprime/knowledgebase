@@ -23,7 +23,23 @@ And now we see "entropy" again. In [[machine-learning/06-classical-ml/09-decisio
 
 Decision Trees 1 measured how mixed one set is. A split turns one set into several smaller ones, and if those are purer, the entropy has dropped. That drop is information gain, and it is how ID3 picks each question in the tree.
 
-Next: the definition and the formula, then three worked examples.
+Next: what a split is, then the definition and the formula, then three worked examples.
+
+## What a split is
+<!-- bite: 28cc97e8-bfd4-4d5f-b702-eac636b54f1c -->
+
+Information gain works out the entropy for each group of a split. So what is the split?
+
+First, pick a column (feature) and find the values in it. It could be Yes/No, it could be Red/Green/Blue. Now divide the rows based on those values, and look at the final labels in each group. Something like: when this feature is Red, what are the final labels? It gives you something like: when Color is Red, we have 3 Yes and 1 No; when Color is Blue, we have 2 Yes and 3 No.
+
+That division of the rows by the feature's values is what we call the split. Each piece is a group, and we find the entropy of each group.
+
+> **Note:** Values and classes are different things. Red, Green and Blue are the **values** of the feature Color. Yes and No are the **classes** of the final label.
+
+## Checking a split
+<!-- bite: 5d365391-93ef-48ad-89f6-dd00a4d2e446 -->
+
+Each row goes into exactly one group, so the group sizes add up to the whole set. In the Color example, $4 + 5 = 9$ rows, so the set had 9 rows. If the group sizes don't add up to $|S|$, a row has been miscounted.
 
 ## Information gain
 <!-- bite: 8cdddcd1-6ba3-4c4e-95af-2f97446f0556 -->
