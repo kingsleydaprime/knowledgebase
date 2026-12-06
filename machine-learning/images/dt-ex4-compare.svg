@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" height="300" role="img">
-<title>Information gain example 4: 4 Yes and 4 No, entropy 1. Splitting on Windy gives 3 Yes 1 No and 1 Yes 3 No, entropy 0.811 each, so the gain is 0.189. Splitting on Sunny gives 2 Yes 2 No twice, entropy 1 each, so the gain is 0. Windy is the better split</title>
+<title>Information gain examples 1 and 2: 4 Yes and 4 No, entropy 1. Splitting on Windy gives 3 Yes 1 No and 1 Yes 3 No, entropy 0.811 each, so the gain is 0.189. Splitting on Sunny gives 2 Yes 2 No twice, entropy 1 each, so the gain is 0. Windy is the better split</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
 <rect x="75.0" y="20.0" width="120.0" height="58.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
 <text x="135.0" y="36.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">all: 4 Yes, 4 No</text>

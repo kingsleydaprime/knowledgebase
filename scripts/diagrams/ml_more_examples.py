@@ -264,7 +264,7 @@ def class_bar(s, x, y, w, h, counts, cols=(ACCENT, TRUE, PURPLE)):
 
 def dt_ex1_pure_and_even():
     assert entropy([5, 0]) == 0 and entropy([4, 4]) == 1
-    s = Svg(460, 230, 'Entropy example 1: a pure set of 5 Yes and 0 No has entropy 0; an even set of 4 Yes and 4 No has '
+    s = Svg(460, 230, 'Entropy examples 1 and 2: a pure set of 5 Yes and 0 No has entropy 0; an even set of 4 Yes and 4 No has '
                       'entropy 1, the most for two classes')
     for i, (counts, lab, ent, work) in enumerate((([5, 0], '5 Yes, 0 No', 0, '−(1 × log₂1) = −(1 × 0) = 0'),
                                                   ([4, 4], '4 Yes, 4 No', 1, '−(½ × −1 + ½ × −1) = 1'))):
@@ -282,7 +282,10 @@ def dt_ex2_curve():
     e = entropy([1, 4])
     assert r(e, 3) == 0.722 and r(-math.log2(0.2), 3) == 2.322 and r(-math.log2(0.8), 3) == 0.322
     assert r(0.2 * -math.log2(0.2), 3) == 0.464 and r(0.8 * -math.log2(0.8), 3) == 0.258
-    s = Svg(470, 330, 'Entropy example 2: 1 Yes and 4 No gives a proportion of 0.2 Yes and an entropy of about 0.722, shown '
+    # "Logs in base 2 on a calculator": ln x / ln 2 with the rounded logs the lesson shows
+    assert r(math.log(0.2), 3) == -1.609 and r(math.log(0.8), 3) == -0.223 and r(math.log(2), 3) == 0.693
+    assert r(-1.609 / 0.693, 3) == -2.322 and r(-0.223 / 0.693, 3) == -0.322
+    s = Svg(470, 330, 'Entropy example 3: 1 Yes and 4 No gives a proportion of 0.2 Yes and an entropy of about 0.722, shown '
                       'on the two-class entropy curve, which is 0 at proportions 0 and 1 and peaks at 1 when the proportion is 0.5')
     p = Plot(s, 70, 20, 370, 230, (0, 1), (0, 1.1))
     p.axes('proportion of Yes', 'entropy', xticks=(0, 0.2, 0.4, 0.5, 0.6, 0.8, 1), yticks=(0, 0.5, 1))
@@ -301,7 +304,7 @@ def dt_ex2_curve():
 def dt_ex3_three_classes():
     e = entropy([2, 1, 1])
     assert e == 1.5 and r(math.log2(3), 3) == 1.585
-    s = Svg(470, 240, 'Entropy example 3, three classes: 2 Yes, 1 No and 1 Maybe out of 4 give proportions one half, one '
+    s = Svg(470, 240, 'Entropy example 4, three classes: 2 Yes, 1 No and 1 Maybe out of 4 give proportions one half, one '
                       'quarter and one quarter; their terms are 0.5, 0.5 and 0.5, so the entropy is 1.5, more than 1, which '
                       'is possible with three classes (the most is log2 of 3, about 1.585)')
     class_bar(s, 60, 40, 350, 36, [2, 1, 1])
@@ -330,7 +333,7 @@ def dt_ex4_compare():
     ig_w = 1 - (4 / 8 * entropy(windy[0]) + 4 / 8 * entropy(windy[1]))
     ig_s = 1 - (4 / 8 * entropy(sunny[0]) + 4 / 8 * entropy(sunny[1]))
     assert entropy(parent) == 1 and r(ew, 3) == 0.811 and r(ig_w, 3) == 0.189 and ig_s == 0
-    s = Svg(520, 300, 'Information gain example 4: 4 Yes and 4 No, entropy 1. Splitting on Windy gives 3 Yes 1 No and 1 Yes '
+    s = Svg(520, 300, 'Information gain examples 1 and 2: 4 Yes and 4 No, entropy 1. Splitting on Windy gives 3 Yes 1 No and 1 Yes '
                       '3 No, entropy 0.811 each, so the gain is 0.189. Splitting on Sunny gives 2 Yes 2 No twice, entropy 1 '
                       'each, so the gain is 0. Windy is the better split')
     for k, (attr, groups, ig) in enumerate((('Windy', windy, ig_w), ('Sunny', sunny, ig_s))):
@@ -356,7 +359,7 @@ def dt_ex5_weighted():
     term = lambda p: r(-p * math.log2(p), 3)                     # the per-class terms the lesson prints
     assert (term(0.6), term(0.4), term(2 / 6), term(4 / 6)) == (0.442, 0.529, 0.528, 0.390)
     assert r(ep - (0 + e2) / 2, 3) == 0.512                      # the wrong, unweighted answer the lesson warns about
-    s = Svg(470, 280, 'Information gain example 5, groups of different sizes: 6 Yes and 4 No, entropy 0.971, split into 4 '
+    s = Svg(470, 280, 'Information gain example 3, groups of different sizes: 6 Yes and 4 No, entropy 0.971, split into 4 '
                       'Yes 0 No (weight 4/10, entropy 0) and 2 Yes 4 No (weight 6/10, entropy 0.918); the weighted entropy '
                       'after is 0.551, so the gain is 0.420')
     split_box(s, 165, 20, 140, parent, 'all: 6 Yes, 4 No', 'entropy 0.971')
@@ -376,8 +379,17 @@ def quiz_checks():
     sa, sb = ((30 - 20) / 40, (200 - 100) / 400), ((40 - 20) / 40, (300 - 100) / 400)
     assert r(math.dist(sa, sb), 5) == 0.35355
     # Decision Trees 1
-    assert r(entropy([3, 3, 3]), 5) == 1.58496
+    assert r(entropy([3, 3, 3]), 5) == 1.58496 and r(math.log2(1 / 3), 3) == -1.585
+    assert r(entropy([3, 1]), 3) == 0.811 and r(math.log2(3 / 4), 3) == -0.415 and r(-3 / 4 * math.log2(3 / 4), 3) == 0.311
+    assert r(math.log2(5 / 8), 3) == -0.678 and r(math.log2(3 / 8), 3) == -1.415
+    assert r(-5 / 8 * math.log2(5 / 8), 4) == 0.4238 and r(-3 / 8 * math.log2(3 / 8), 4) == 0.5306 and r(entropy([5, 3]), 3) == 0.954
     assert r(1 - 6 / 8 * entropy([2, 4]), 4) == 0.3113
+    # Decision Trees 2 worked examples: the logs and terms the lesson writes out
+    assert r(math.log2(0.6), 3) == -0.737 and r(math.log2(0.4), 3) == -1.322
+    assert r(-0.6 * math.log2(0.6), 3) == 0.442 and r(-0.4 * math.log2(0.4), 3) == 0.529 and r(entropy([6, 4]), 3) == 0.971
+    assert r(math.log2(1 / 3), 3) == -1.585 and r(math.log2(2 / 3), 3) == -0.585
+    assert r(-1 / 3 * math.log2(1 / 3), 3) == 0.528 and r(-2 / 3 * math.log2(2 / 3), 3) == 0.390 and r(entropy([2, 4]), 3) == 0.918
+    assert r(6 / 10 * 0.918, 3) == 0.551 and r(0.971 - 0.551, 3) == 0.420 and r(6 / 8 * 0.918, 3) == 0.689
 
 
 if __name__ == '__main__':

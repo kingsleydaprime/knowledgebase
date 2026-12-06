@@ -102,67 +102,131 @@ The entropy formula gives a number. Here is how to read it.
 
 > **Note:** Entropy values can fall between 0 and 1 (when there are two classes). If all samples in data set, S, belong to one class, then entropy will equal zero (0). To select the best feature to split on and find the optimal decision tree, the attribute with the smallest amount of entropy should be used. This means the smallest entropy left after the split, which is the same as the highest information gain.
 
-## Worked example 1: a pure set and an even set
+## Worked example 1: a pure set
 <!-- bite: 0ae0829e-e175-4ecf-9f09-edc7aa227cc2 -->
 
-Start with the two ends. Each term in the formula is $P_c \log_2 P_c$ for one class.
+A set has 5 Yes and 0 No. What is its entropy?
 
-**5 Yes, 0 No.** $P_{Yes} = 1$ and $P_{No} = 0$. Since $\log_2 1 = 0$, the Yes term is 0. A class with no members adds nothing (we take $0 \log_2 0$ as 0). So
+**The formula:** $Entropy(S) = -\sum_{c} P_c \log_2 P_c$
+
+**What we know:** 5 Yes, 0 No, 5 rows in all. **What we want:** $Entropy(S) = ?$
+
+**Step 1: the proportions.** The formula is $P_c = \frac{n_c}{n}$, where $n_c$ is the number of rows in class $c$ and $n$ is the number of rows in the set. Put in the values: $P_{Yes} = \frac{5}{5} = 1$ and $P_{No} = \frac{0}{5} = 0$.
+
+**Step 2: the entropy.** With two classes, the sum has two terms:
 
 $$
-Entropy = -(1 \times 0 + 0) = 0
+Entropy(S) = -\left(P_{Yes} \log_2 P_{Yes} + P_{No} \log_2 P_{No}\right)
 $$
 
-**4 Yes, 4 No.** Both proportions are $\frac{1}{2}$, and $\log_2 \frac{1}{2} = -1$:
+Put in the values. $\log_2 1 = 0$, and a class with no members adds nothing (we take $0 \log_2 0$ as 0):
 
 $$
-Entropy = -\left(\tfrac{1}{2} \times (-1) + \tfrac{1}{2} \times (-1)\right) = -(-1) = 1
+Entropy(S) = -\left(1 \times 0 + 0\right) = \mathbf{0}
 $$
 
-A set of one class has no surprise in it: entropy 0. Half and half is as mixed as two classes get: entropy 1.
+## Worked example 2: an even set
+<!-- bite: 3dda6bfd-37ba-4d43-84d3-6bc15f1b6431 -->
 
-## Seeing example 1
+A set has 4 Yes and 4 No. What is its entropy?
+
+**The formula:** $Entropy(S) = -\sum_{c} P_c \log_2 P_c$
+
+**What we know:** 4 Yes, 4 No, 8 rows in all. **What we want:** $Entropy(S) = ?$
+
+**Step 1: the proportions.** The formula is $P_c = \frac{n_c}{n}$. Put in the values: $P_{Yes} = \frac{4}{8} = \frac{1}{2}$ and $P_{No} = \frac{4}{8} = \frac{1}{2}$.
+
+**Step 2: the entropy.** The formula for two classes:
+
+$$
+Entropy(S) = -\left(P_{Yes} \log_2 P_{Yes} + P_{No} \log_2 P_{No}\right)
+$$
+
+Put in the values. $\log_2 \frac{1}{2} = -1$, because $2^{-1} = \frac{1}{2}$:
+
+$$
+Entropy(S) = -\left(\tfrac{1}{2} \times (-1) + \tfrac{1}{2} \times (-1)\right) = -(-1) = \mathbf{1}
+$$
+
+## Seeing examples 1 and 2
 <!-- bite: 7184f0e5-5261-4d2f-96cb-23e221865639 -->
 
-Green is Yes and red is No. One colour gives 0; an even split gives 1.
+A set of one class has no surprise in it: entropy 0. Half and half is as mixed as two classes get: entropy 1. Green is Yes and red is No.
 
 ![Two bars: 5 Yes and 0 No, all green, entropy 0; 4 Yes and 4 No, half green and half red, entropy 1.](../images/dt-ex1-pure-even.svg)
 
-## Worked example 2: an uneven set
+## Logs in base 2 on a calculator
+<!-- bite: 39e7415a-b6fd-434d-8b5e-dbddf455b23c -->
+
+The next example needs $\log_2 0.2$ and $\log_2 0.8$. If your calculator has no $\log_2$ key, use this formula:
+
+$$
+\log_2 x = \frac{\ln x}{\ln 2}
+$$
+
+**What we know:** $x = 0.2$, $\ln 0.2 = -1.609$ and $\ln 2 = 0.693$. **What we want:** $\log_2 0.2 = ?$
+
+Put in the values: $\log_2 0.2 = \frac{-1.609}{0.693} = -2.322$.
+
+The same way, with $\ln 0.8 = -0.223$: $\log_2 0.8 = \frac{-0.223}{0.693} = -0.322$.
+
+## Worked example 3: an uneven set
 <!-- bite: daebe9d4-9862-4631-9ec8-8e8c4b67d052 -->
 
-**1 Yes, 4 No.** $P_{Yes} = \frac{1}{5} = 0.2$ and $P_{No} = \frac{4}{5} = 0.8$. From a calculator, $\log_2 0.2 \approx -2.322$ and $\log_2 0.8 \approx -0.322$.
+A set has 1 Yes and 4 No. What is its entropy?
+
+**The formula:** $Entropy(S) = -\sum_{c} P_c \log_2 P_c$
+
+**What we know:** 1 Yes, 4 No, 5 rows in all. **What we want:** $Entropy(S) = ?$
+
+**Step 1: the proportions.** The formula is $P_c = \frac{n_c}{n}$. Put in the values: $P_{Yes} = \frac{1}{5} = 0.2$ and $P_{No} = \frac{4}{5} = 0.8$.
+
+**Step 2: the entropy.** The formula for two classes:
 
 $$
-Entropy = -\left(0.2 \times (-2.322) + 0.8 \times (-0.322)\right) = 0.464 + 0.258 = 0.722
+Entropy(S) = -\left(P_{Yes} \log_2 P_{Yes} + P_{No} \log_2 P_{No}\right)
 $$
 
-The minus sign in front of the formula cancels the negative logs, so entropy is never negative. 0.722 sits between 0 (pure) and 1 (even), which matches how mixed the set is: mostly No, with one Yes.
+Put in the values, with the logs from the last section:
 
-**Calculator tip:** if your calculator has no $\log_2$ key, use $\log_2 x = \frac{\ln x}{\ln 2}$.
+$$
+Entropy(S) = -\left(0.2 \times (-2.322) + 0.8 \times (-0.322)\right) = 0.464 + 0.258 = \mathbf{0.722}
+$$
 
-## Seeing example 2
+## Seeing example 3
 <!-- bite: ef0a8fb4-d035-4ef7-82a0-d82846bd6686 -->
 
-The curve is the entropy for every mix of two classes. Our set, 0.2 Yes, sits at 0.722.
+The curve is the entropy for every mix of two classes. Our set, 0.2 Yes, sits at 0.722: between 0 (pure) and 1 (even), because it is mostly No with one Yes. The minus sign in front of the formula cancels the negative logs, so entropy is never negative.
 
 ![The two-class entropy curve: 0 when the proportion of Yes is 0 or 1, peaking at 1 when it is 0.5. The point for 1 Yes and 4 No, proportion 0.2, sits at entropy 0.722.](../images/dt-ex2-curve.svg)
 
-## Worked example 3: three classes
+## Worked example 4: three classes
 <!-- bite: 50a92397-938b-4174-82b2-c3a43a8fe342 -->
 
-**2 Yes, 1 No, 1 Maybe** (4 in all). The proportions are $\frac{1}{2}$, $\frac{1}{4}$ and $\frac{1}{4}$, and $\log_2 \frac{1}{2} = -1$, $\log_2 \frac{1}{4} = -2$:
+A set has 2 Yes, 1 No and 1 Maybe. What is its entropy?
+
+**The formula:** $Entropy(S) = -\sum_{c} P_c \log_2 P_c$
+
+**What we know:** 2 Yes, 1 No, 1 Maybe, 4 rows in all. **What we want:** $Entropy(S) = ?$
+
+**Step 1: the proportions.** The formula is $P_c = \frac{n_c}{n}$. Put in the values: $P_{Yes} = \frac{2}{4} = \frac{1}{2}$, $P_{No} = \frac{1}{4}$ and $P_{Maybe} = \frac{1}{4}$.
+
+**Step 2: the entropy.** With three classes, the sum has three terms:
 
 $$
-Entropy = -\left(\tfrac{1}{2}(-1) + \tfrac{1}{4}(-2) + \tfrac{1}{4}(-2)\right) = 0.5 + 0.5 + 0.5 = 1.5
+Entropy(S) = -\left(P_{Yes} \log_2 P_{Yes} + P_{No} \log_2 P_{No} + P_{Maybe} \log_2 P_{Maybe}\right)
 $$
 
-That is more than 1. The rule "entropy is between 0 and 1" only holds for **two** classes. With three classes the top is $\log_2 3 \approx 1.585$, reached when all three are equal. In general the top is $\log_2$ of the number of classes.
+Put in the values. $\log_2 \frac{1}{2} = -1$ and $\log_2 \frac{1}{4} = -2$, because $2^{-2} = \frac{1}{4}$:
 
-## Seeing example 3
+$$
+Entropy(S) = -\left(\tfrac{1}{2}(-1) + \tfrac{1}{4}(-2) + \tfrac{1}{4}(-2)\right) = 0.5 + 0.5 + 0.5 = \mathbf{1.5}
+$$
+
+## Seeing example 4
 <!-- bite: a2635144-053e-4b2f-af7e-32a1e611c8c2 -->
 
-Each class gives one term. Here all three terms happen to be 0.5.
+1.5 is more than 1. The rule "entropy is between 0 and 1" only holds for **two** classes. With three classes the top is $\log_2 3 \approx 1.585$, reached when all three are equal. In general the top is $\log_2$ of the number of classes.
 
 ![A bar split into Yes one half, No one quarter and Maybe one quarter. Their terms are 0.5 each, so the entropy is 1.5, more than 1, which three classes allow; the most is log2 of 3, about 1.585.](../images/dt-ex3-three-classes.svg)
 
@@ -216,7 +280,12 @@ Work each one out on paper first, then type your answer.
 
    <details><summary>Answer</summary>
 
-   About 0.81. −[(3/4) log₂(3/4) + (1/4) log₂(1/4)] = 0.311 + 0.5 = 0.811.
+   About 0.81.
+
+   - **The formula:** $Entropy(S) = -\left(P_{Yes} \log_2 P_{Yes} + P_{No} \log_2 P_{No}\right)$, with $P_c = \frac{n_c}{n}$.
+   - **What we know:** 3 Yes, 1 No, 4 rows. **What we want:** $Entropy(S) = ?$
+   - **Proportions:** $P_{Yes} = \frac{3}{4}$, $P_{No} = \frac{1}{4}$.
+   - **Put in the values:** $Entropy(S) = -\left(\frac{3}{4} \log_2 \frac{3}{4} + \frac{1}{4} \log_2 \frac{1}{4}\right) = -\left(\frac{3}{4}(-0.415) + \frac{1}{4}(-2)\right) = 0.311 + 0.5 = 0.811$
 
    </details>
 
@@ -225,7 +294,12 @@ Work each one out on paper first, then type your answer.
 
    <details><summary>Answer</summary>
 
-   About 0.95. −[(5/8) log₂(5/8) + (3/8) log₂(3/8)] ≈ 0.954. Close to 1, because the classes are fairly evenly mixed.
+   About 0.95. Close to 1, because the classes are fairly evenly mixed.
+
+   - **The formula:** $Entropy(S) = -\left(P_{Yes} \log_2 P_{Yes} + P_{No} \log_2 P_{No}\right)$, with $P_c = \frac{n_c}{n}$.
+   - **What we know:** 5 Yes, 3 No, 8 rows. **What we want:** $Entropy(S) = ?$
+   - **Proportions:** $P_{Yes} = \frac{5}{8} = 0.625$, $P_{No} = \frac{3}{8} = 0.375$.
+   - **Put in the values:** $Entropy(S) = -\left(0.625 \times (-0.678) + 0.375 \times (-1.415)\right) = 0.4238 + 0.5306 = 0.954$
 
    </details>
 
@@ -234,7 +308,12 @@ Work each one out on paper first, then type your answer.
 
    <details><summary>Answer</summary>
 
-   About 1.585. Each proportion is $\frac{1}{3}$, so the entropy is $-3 \times \frac{1}{3}\log_2\frac{1}{3} = \log_2 3 \approx 1.585$, the most possible for three classes.
+   About 1.585, the most possible for three classes.
+
+   - **The formula:** $Entropy(S) = -\left(P_{Yes} \log_2 P_{Yes} + P_{No} \log_2 P_{No} + P_{Maybe} \log_2 P_{Maybe}\right)$, with $P_c = \frac{n_c}{n}$.
+   - **What we know:** 3 Yes, 3 No, 3 Maybe, 9 rows. **What we want:** $Entropy(S) = ?$
+   - **Proportions:** each is $\frac{3}{9} = \frac{1}{3}$, and $\log_2 \frac{1}{3} = -1.585$.
+   - **Put in the values:** the three terms are the same, so $Entropy(S) = -3 \times \frac{1}{3} \times (-1.585) = 1.585$
 
    </details>
 
@@ -315,4 +394,4 @@ A decision tree is a hierarchy of if/else questions. Entropy measures how mixed 
 ## About this lesson
 <!-- bite: 6cd8087e-24e4-4803-a0ad-7f63cbafdd97 -->
 
-**Level:** Intermediate. **Covers:** the parts of a decision tree, ID3, C4.5 and CART, and entropy, with three worked examples (pure and even sets, an uneven set, three classes). Part 1 of 8 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. Their numbers are asserted by `scripts/diagrams/ml_more_examples.py`. Split from the longer lesson on 2026-12-04, so each part fits one sitting.
+**Level:** Intermediate. **Covers:** the parts of a decision tree, ID3, C4.5 and CART, and entropy, with four worked examples (a pure set, an even set, an uneven set, three classes). Part 1 of 8 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. Their numbers are asserted by `scripts/diagrams/ml_more_examples.py`. Split from the longer lesson on 2026-12-04, so each part fits one sitting.

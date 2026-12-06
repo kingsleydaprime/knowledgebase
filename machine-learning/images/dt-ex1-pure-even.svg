@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 230" width="460" height="230" role="img">
-<title>Entropy example 1: a pure set of 5 Yes and 0 No has entropy 0; an even set of 4 Yes and 4 No has entropy 1, the most for two classes</title>
+<title>Entropy examples 1 and 2: a pure set of 5 Yes and 0 No has entropy 0; an even set of 4 Yes and 4 No has entropy 1, the most for two classes</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
 <text x="110.0" y="62.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">5 Yes, 0 No</text>
 <rect x="120.0" y="40.0" width="200.0" height="34.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>

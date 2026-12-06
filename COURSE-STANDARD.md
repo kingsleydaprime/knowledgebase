@@ -67,6 +67,14 @@ Define symbols before equations. Write all maths as formatted maths, never as pl
 **Every subject: any method the learner can calculate gets 3 to 5 full worked examples, not one.** One example teaches the learner to copy; several, each a different case, teach them the method. This came from the author studying for exams by working problems: one example never made him confident. It applies to every subject with numbers in it (maths, ML, graphics, control, circuits, algorithms, finance), not just the maths subject.
 
 - **Each example is a different case**, with fresh numbers: the plain case first, then the cases where learners slip, such as a negative or falling value, a parameter that changes the answer (K = 1 against K = 3), more dimensions or features, a tie, a rounding half, an edge case or a result below zero.
+- **Formula first, then the values.** Wherever a formula is used (worked examples and quiz answers alike), lay it out in this order, never as one bare "plug in and solve" line:
+  1. **The formula**, written out.
+  2. **What we know**: each parameter and its value. **What we want**: the unknown written as an equation with a question mark, such as $Entropy(S) = ?$.
+  3. **Rearrange** if the unknown is not already the subject: one step per line, saying what was done to both sides, nothing skipped.
+  4. **The formula** again, in the form we will use.
+  5. **Put in the values**, then work it to the answer.
+
+  A value that has its own formula (such as $P_c = \frac{n_c}{n}$ inside entropy) gets the same treatment as its own step. Added 2026-12-06 at the author's request; ML Decision Trees 1–8 were the first lessons converted.
 - **Show every line of working.** Put the numbers in a small table when there are several rows (one row per point, distance or term), and bold the answer.
 - **Each example gets its own picture**, asserted by the subject's diagram script like every other picture ([Diagrams](#diagrams)). A "Seeing example N" bite right after the working keeps each bite to one screen.
 - **One example per `##` section.** Title it `Worked example N: <the case>`, so the learner can see which case each one covers.

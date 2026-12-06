@@ -23,7 +23,7 @@ And now we see "entropy" again. In [[machine-learning/06-classical-ml/09-decisio
 
 Decision Trees 1 measured how mixed one set is. A split turns one set into several smaller ones, and if those are purer, the entropy has dropped. That drop is information gain, and it is how ID3 picks each question in the tree.
 
-Next: the definition and the formula, then two worked examples.
+Next: the definition and the formula, then three worked examples.
 
 ## Information gain
 <!-- bite: 8cdddcd1-6ba3-4c4e-95af-2f97446f0556 -->
@@ -48,62 +48,101 @@ where:
 - **S\_v** – the part of S that has value v for attribute a
 - **|S\_v|/|S|** – The proportion of values in S\_v, to the number of values in the data set S
 
-## Worked example 1: comparing two attributes
+## Worked example 1: the gain of Windy
 <!-- bite: ad17d7d5-8489-46f6-afcb-8c28ff6b04fc -->
 
-A set has 4 Yes and 4 No, so its entropy is 1 (Decision Trees 1, example 1). Which attribute is the better first question, Windy or Sunny?
+A set S has 4 Yes and 4 No. Windy splits it into $S_1$ (Windy = Yes: 3 Yes, 1 No) and $S_2$ (Windy = No: 1 Yes, 3 No). What is the information gain of Windy?
 
-**Windy** splits it into Windy = Yes: 3 Yes, 1 No, and Windy = No: 1 Yes, 3 No. Each group has entropy
+**The formula:** $IG(S, a) = Entropy(S) - \sum_{v} \frac{|S_v|}{|S|} Entropy(S_v)$
 
-$$
--\left(\tfrac{3}{4}\log_2\tfrac{3}{4} + \tfrac{1}{4}\log_2\tfrac{1}{4}\right) = 0.311 + 0.5 = 0.811
-$$
+**What we know:** $Entropy(S) = 1$ (Decision Trees 1, example 2), $|S| = 8$, $|S_1| = 4$, $|S_2| = 4$. **What we want:** $IG(S, Windy) = ?$
 
-Each group holds 4 of the 8, a weight of $\frac{1}{2}$:
+**Step 1: the entropy of each group.** The formula is $Entropy(S_v) = -\left(P_{Yes} \log_2 P_{Yes} + P_{No} \log_2 P_{No}\right)$. In $S_1$, $P_{Yes} = \frac{3}{4}$ and $P_{No} = \frac{1}{4}$. Put in the values:
 
 $$
-IG(S, Windy) = 1 - \left(\tfrac{1}{2} \times 0.811 + \tfrac{1}{2} \times 0.811\right) = 1 - 0.811 = 0.189
+Entropy(S_1) = -\left(\tfrac{3}{4}(-0.415) + \tfrac{1}{4}(-2)\right) = 0.311 + 0.5 = 0.811
 $$
 
-**Sunny** splits it into two groups of 2 Yes and 2 No. Both have entropy 1, so
+$S_2$ has the same shares the other way round, so $Entropy(S_2) = 0.811$.
+
+## Worked example 1, step 2: the gain
+<!-- bite: 73a33a77-7209-4330-a0cf-2467d881f9fd -->
+
+**Step 2: the gain.** We know $Entropy(S) = 1$, $Entropy(S_1) = Entropy(S_2) = 0.811$, and each group holds 4 of the 8 rows. With two groups, the sum has two terms:
 
 $$
-IG(S, Sunny) = 1 - \left(\tfrac{1}{2} \times 1 + \tfrac{1}{2} \times 1\right) = 0
+IG(S, Windy) = Entropy(S) - \left(\tfrac{|S_1|}{|S|} Entropy(S_1) + \tfrac{|S_2|}{|S|} Entropy(S_2)\right)
 $$
 
-Windy has the higher gain, so it is the better split. Sunny's groups are just as mixed as the whole set: asking about Sunny tells us nothing.
+Put in the values: $IG(S, Windy) = 1 - \left(\frac{4}{8} \times 0.811 + \frac{4}{8} \times 0.811\right) = 1 - 0.811 = \mathbf{0.189}$
 
-## Seeing example 1
+## Worked example 2: the gain of Sunny
+<!-- bite: cbfb5fe9-c821-4087-adb0-6233c17b351b -->
+
+The same set S, 4 Yes and 4 No. Sunny splits it into $S_1$ (Sunny = Yes: 2 Yes, 2 No) and $S_2$ (Sunny = No: 2 Yes, 2 No). What is the information gain of Sunny?
+
+**The formula:** $IG(S, a) = Entropy(S) - \sum_{v} \frac{|S_v|}{|S|} Entropy(S_v)$
+
+**What we know:** $Entropy(S) = 1$, $|S| = 8$, $|S_1| = 4$, $|S_2| = 4$. **What we want:** $IG(S, Sunny) = ?$
+
+**Step 1: the entropy of each group.** Both groups are half and half, $P_{Yes} = P_{No} = \frac{1}{2}$, so, as in Decision Trees 1, example 2: $Entropy(S_1) = Entropy(S_2) = 1$.
+
+**Step 2: the gain.** The formula with two groups:
+
+$$
+IG(S, Sunny) = Entropy(S) - \left(\tfrac{|S_1|}{|S|} Entropy(S_1) + \tfrac{|S_2|}{|S|} Entropy(S_2)\right)
+$$
+
+Put in the values: $IG(S, Sunny) = 1 - \left(\frac{4}{8} \times 1 + \frac{4}{8} \times 1\right) = 1 - 1 = \mathbf{0}$
+
+Windy (0.189) beats Sunny (0), so Windy is the better first question.
+
+## Seeing examples 1 and 2
 <!-- bite: 19a6834c-2ddf-4584-8c69-910fc00254a7 -->
 
-Left, Windy: each group leans one way, gain 0.189. Right, Sunny: each group is still half and half, gain 0.
+Left, Windy: each group leans one way, gain 0.189. Right, Sunny: each group is still half and half, gain 0. Sunny's groups are just as mixed as the whole set, so asking about Sunny tells us nothing.
 
 ![Two splits of 4 Yes and 4 No. Windy gives 3 Yes 1 No and 1 Yes 3 No, entropy 0.811 each, gain 0.189. Sunny gives 2 Yes 2 No twice, entropy 1 each, gain 0. Windy is the better split.](../images/dt-ex4-compare.svg)
 
-## Worked example 2: groups of different sizes
+## Worked example 3: groups of different sizes
 <!-- bite: d4dafe29-7645-4bb9-bce7-9fae11e07a93 -->
 
-A set has 6 Yes and 4 No. Its entropy is
+A set S has 6 Yes and 4 No. An attribute splits it into $S_1$ (4 Yes, 0 No) and $S_2$ (2 Yes, 4 No). What is the information gain?
+
+**The formula:** $IG(S, a) = Entropy(S) - \sum_{v} \frac{|S_v|}{|S|} Entropy(S_v)$
+
+**What we know:** $|S| = 10$, $|S_1| = 4$, $|S_2| = 6$. **What we want:** $IG = ?$
+
+**Step 1: the entropy before.** The formula is $Entropy(S) = -\left(P_{Yes} \log_2 P_{Yes} + P_{No} \log_2 P_{No}\right)$, with $P_{Yes} = \frac{6}{10} = 0.6$ and $P_{No} = \frac{4}{10} = 0.4$. Put in the values:
 
 $$
--\left(0.6 \log_2 0.6 + 0.4 \log_2 0.4\right) = 0.442 + 0.529 = 0.971
+Entropy(S) = -\left(0.6(-0.737) + 0.4(-1.322)\right) = 0.442 + 0.529 = 0.971
 $$
 
-An attribute splits it into a group of 4 (4 Yes, 0 No) and a group of 6 (2 Yes, 4 No). The first is pure, entropy 0. The second has entropy
+**Step 2: the entropy of each group.** $S_1$ is pure, so $Entropy(S_1) = 0$. In $S_2$, $P_{Yes} = \frac{2}{6} = \frac{1}{3}$ and $P_{No} = \frac{4}{6} = \frac{2}{3}$:
 
 $$
--\left(\tfrac{2}{6}\log_2\tfrac{2}{6} + \tfrac{4}{6}\log_2\tfrac{4}{6}\right) = 0.528 + 0.390 = 0.918
+Entropy(S_2) = -\left(\tfrac{1}{3}(-1.585) + \tfrac{2}{3}(-0.585)\right) = 0.528 + 0.390 = 0.918
 $$
 
-Now the weights matter: $\frac{|S_v|}{|S|}$ is $\frac{4}{10}$ for the first group and $\frac{6}{10}$ for the second.
+## Worked example 3, step 3: the gain
+<!-- bite: bb2a703b-c9e9-479a-8f63-e749e7ecf5c6 -->
+
+**Step 3: the gain.** The formula with two groups:
 
 $$
-IG = 0.971 - \left(\tfrac{4}{10} \times 0 + \tfrac{6}{10} \times 0.918\right) = 0.971 - 0.551 = 0.420
+IG = Entropy(S) - \left(\tfrac{|S_1|}{|S|} Entropy(S_1) + \tfrac{|S_2|}{|S|} Entropy(S_2)\right)
+$$
+
+Now the weights matter: $\frac{|S_1|}{|S|} = \frac{4}{10}$ and $\frac{|S_2|}{|S|} = \frac{6}{10}$. Put in the values:
+
+$$
+IG = 0.971 - \left(\tfrac{4}{10} \times 0 + \tfrac{6}{10} \times 0.918\right) = 0.971 - 0.551 = \mathbf{0.420}
 $$
 
 The common slip is to average the two entropies equally, $\frac{0 + 0.918}{2} = 0.459$, which gives the wrong gain, 0.512. The bigger group must count more.
 
-## Seeing example 2
+## Seeing example 3
 <!-- bite: 2e566666-5ff5-40ca-8b8d-0dafa230b95b -->
 
 The two groups have different sizes, so each line carries its weight.
@@ -120,7 +159,11 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   IG = 1 − [(½ × 0.5) + (½ × 0.5)] = 1 − 0.5 = 0.5.
+   0.5.
+
+   - **The formula:** $IG(S, a) = Entropy(S) - \left(\frac{|S_1|}{|S|} Entropy(S_1) + \frac{|S_2|}{|S|} Entropy(S_2)\right)$
+   - **What we know:** $Entropy(S) = 1$, each half has weight $\frac{1}{2}$ and entropy 0.5. **What we want:** $IG = ?$
+   - **Put in the values:** $IG = 1 - \left(\frac{1}{2} \times 0.5 + \frac{1}{2} \times 0.5\right) = 1 - 0.5 = 0.5$
 
    </details>
 
@@ -156,7 +199,11 @@ Work each one out on paper first, then type your answer.
 
    <details><summary>Answer</summary>
 
-   1. The entropy before is 1, and both groups after are pure (entropy 0), so IG = 1 − 0 = 1, the most possible for two classes.
+   1, the most possible for two classes.
+
+   - **The formula:** $IG(S, a) = Entropy(S) - \left(\frac{|S_1|}{|S|} Entropy(S_1) + \frac{|S_2|}{|S|} Entropy(S_2)\right)$
+   - **What we know:** $Entropy(S) = 1$ (4 Yes, 4 No), $|S| = 8$, $|S_1| = |S_2| = 4$, and both groups are pure, so $Entropy(S_1) = Entropy(S_2) = 0$. **What we want:** $IG = ?$
+   - **Put in the values:** $IG = 1 - \left(\frac{4}{8} \times 0 + \frac{4}{8} \times 0\right) = 1 - 0 = 1$
 
    </details>
 
@@ -165,7 +212,11 @@ Work each one out on paper first, then type your answer.
 
    <details><summary>Answer</summary>
 
-   About 0.31. The weights are $\frac{2}{8}$ and $\frac{6}{8}$. $IG = 1 - \left(\frac{2}{8} \times 0 + \frac{6}{8} \times 0.918\right) = 1 - 0.689 = 0.311$.
+   About 0.31.
+
+   - **The formula:** $IG(S, a) = Entropy(S) - \left(\frac{|S_1|}{|S|} Entropy(S_1) + \frac{|S_2|}{|S|} Entropy(S_2)\right)$
+   - **What we know:** $Entropy(S) = 1$, $|S| = 8$, $|S_1| = 2$ with $Entropy(S_1) = 0$ (pure), $|S_2| = 6$ with $Entropy(S_2) = 0.918$. **What we want:** $IG = ?$
+   - **Put in the values:** $IG = 1 - \left(\frac{2}{8} \times 0 + \frac{6}{8} \times 0.918\right) = 1 - 0.689 = 0.311$
 
    </details>
 
@@ -222,4 +273,4 @@ Information gain is the entropy before a split minus the weighted entropy after 
 ## About this lesson
 <!-- bite: 29d48bed-70e2-49a7-a7c8-8c2ddd4f2f10 -->
 
-**Level:** Intermediate. **Covers:** information gain and its formula, with two worked examples (comparing two attributes, groups of different sizes). Part 2 of 8 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. Their numbers are asserted by `scripts/diagrams/ml_more_examples.py`. Split from the longer lesson on 2026-12-04, so each part fits one sitting.
+**Level:** Intermediate. **Covers:** information gain and its formula, with three worked examples (the gain of Windy, the gain of Sunny, groups of different sizes). Part 2 of 8 on decision trees. **Source:** SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. The wording is kept from the notes; the worked examples, headings, links and checks were added. Their numbers are asserted by `scripts/diagrams/ml_more_examples.py`. Split from the longer lesson on 2026-12-04, so each part fits one sitting.

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 280" width="470" height="280" role="img">
-<title>Information gain example 5, groups of different sizes: 6 Yes and 4 No, entropy 0.971, split into 4 Yes 0 No (weight 4/10, entropy 0) and 2 Yes 4 No (weight 6/10, entropy 0.918); the weighted entropy after is 0.551, so the gain is 0.420</title>
+<title>Information gain example 3, groups of different sizes: 6 Yes and 4 No, entropy 0.971, split into 4 Yes 0 No (weight 4/10, entropy 0) and 2 Yes 4 No (weight 6/10, entropy 0.918); the weighted entropy after is 0.551, so the gain is 0.420</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
 <rect x="165.0" y="20.0" width="140.0" height="58.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
 <text x="235.0" y="36.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">all: 6 Yes, 4 No</text>
