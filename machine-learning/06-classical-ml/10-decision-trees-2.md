@@ -135,15 +135,78 @@ Put in the values: $IG(S, Windy) = 1 - \left(\frac{4}{8} \times 0.811 + \frac{4}
 ## Worked example 2: the gain of Sunny
 <!-- bite: cbfb5fe9-c821-4087-adb0-6233c17b351b -->
 
-The same set S, 4 Yes and 4 No. Sunny splits it into $S_1$ (Sunny = Yes: 2 Yes, 2 No) and $S_2$ (Sunny = No: 2 Yes, 2 No). What is the information gain of Sunny?
+The same set S, 4 Yes and 4 No. Sunny splits it into $S_1$ (when Sunny = Yes, we have 2 Yes, 2 No) and $S_2$ (when Sunny = No, we have 2 Yes, 2 No). What is the information gain of Sunny?
 
 **The formula:** $IG(S, a) = Entropy(S) - \sum_{v} \frac{|S_v|}{|S|} Entropy(S_v)$
 
 **What we know:** $Entropy(S) = 1$, $|S| = 8$, $|S_1| = 4$, $|S_2| = 4$. **What we want:** $IG(S, Sunny) = ?$
 
-**Step 1: the entropy of each group.** Both groups are half and half, $P_{Yes} = P_{No} = \frac{1}{2}$, so, as in Decision Trees 1, example 2: $Entropy(S_1) = Entropy(S_2) = 1$.
+## Worked example 2: the set S as a table
+<!-- bite: b634dd86-2502-42c3-a29d-089ae51430e8 -->
 
-**Step 2: the gain.** The formula with two groups:
+The same 8 days and the same Class column as example 1, now with a Sunny column. Still 4 Yes and 4 No, so $Entropy(S) = 1$.
+
+| Day | Sunny | Class |
+| --- | ----- | ----- |
+| 1   | Yes   | Yes   |
+| 2   | Yes   | No    |
+| 3   | No    | Yes   |
+| 4   | Yes   | Yes   |
+| 5   | No    | No    |
+| 6   | Yes   | No    |
+| 7   | No    | Yes   |
+| 8   | No    | No    |
+
+## Worked example 2, step 1: the group Sunny = Yes
+<!-- bite: 5fe946d0-9d3a-418c-81c9-72d71c1d4f15 -->
+
+**Step 1: the entropy of each group.** The rows where Sunny = Yes make $S_1$:
+
+| Day | Sunny | Class |
+| --- | ----- | ----- |
+| 1   | Yes   | Yes   |
+| 2   | Yes   | No    |
+| 4   | Yes   | Yes   |
+| 6   | Yes   | No    |
+
+4 rows: 2 Yes and 2 No. So $P_{Yes} = \frac{1}{2}$ and $P_{No} = \frac{1}{2}$.
+
+The formula is $Entropy(S_v) = -\left(P_{Yes} \log_2 P_{Yes} + P_{No} \log_2 P_{No}\right)$. Put in the values, with $\log_2 \frac{1}{2} = -1$:
+
+$$
+Entropy(S_1) = -\left(\tfrac{1}{2}(-1) + \tfrac{1}{2}(-1)\right) = 1
+$$
+
+## Worked example 2, step 1: the group Sunny = No
+<!-- bite: 0b8c753d-fd70-4041-90f5-12a1beba7196 -->
+
+The rows left, where Sunny = No, make $S_2$:
+
+| Day | Sunny | Class |
+| --- | ----- | ----- |
+| 3   | No    | Yes   |
+| 5   | No    | No    |
+| 7   | No    | Yes   |
+| 8   | No    | No    |
+
+4 rows: 2 Yes and 2 No, half and half again. Put in the values:
+
+$$
+Entropy(S_2) = -\left(\tfrac{1}{2}(-1) + \tfrac{1}{2}(-1)\right) = 1
+$$
+
+## Worked example 2, step 2: the gain
+<!-- bite: f683586b-dfd1-41e4-8f2c-65ebda8158b7 -->
+
+**Step 2: the gain.** Here is everything we now know, one row per set:
+
+| Set                   | Rows | Yes | No | Weight $\frac{\vert S_v \vert}{\vert S \vert}$ | Entropy |
+| --------------------- | ---- | --- | -- | ------------------------------------------------ | ------- |
+| $S$ (before)          | 8    | 4   | 4  | –                                                | 1       |
+| $S_1$ (Sunny = Yes)   | 4    | 2   | 2  | $\frac{4}{8}$                                    | 1       |
+| $S_2$ (Sunny = No)    | 4    | 2   | 2  | $\frac{4}{8}$                                    | 1       |
+
+The formula with two groups:
 
 $$
 IG(S, Sunny) = Entropy(S) - \left(\tfrac{|S_1|}{|S|} Entropy(S_1) + \tfrac{|S_2|}{|S|} Entropy(S_2)\right)
@@ -163,19 +226,74 @@ Left, Windy: each group leans one way, gain 0.189. Right, Sunny: each group is s
 ## Worked example 3: groups of different sizes
 <!-- bite: d4dafe29-7645-4bb9-bce7-9fae11e07a93 -->
 
-A set S has 6 Yes and 4 No. An attribute splits it into $S_1$ (4 Yes, 0 No) and $S_2$ (2 Yes, 4 No). What is the information gain?
+A set S has 6 Yes and 4 No. Humid splits it into $S_1$ (when Humid = No, we have 4 Yes, 0 No) and $S_2$ (when Humid = Yes, we have 2 Yes, 4 No). What is the information gain of Humid?
 
 **The formula:** $IG(S, a) = Entropy(S) - \sum_{v} \frac{|S_v|}{|S|} Entropy(S_v)$
 
-**What we know:** $|S| = 10$, $|S_1| = 4$, $|S_2| = 6$. **What we want:** $IG = ?$
+**What we know:** $|S| = 10$, $|S_1| = 4$, $|S_2| = 6$. **What we want:** $IG(S, Humid) = ?$
 
-**Step 1: the entropy before.** The formula is $Entropy(S) = -\left(P_{Yes} \log_2 P_{Yes} + P_{No} \log_2 P_{No}\right)$, with $P_{Yes} = \frac{6}{10} = 0.6$ and $P_{No} = \frac{4}{10} = 0.4$. Put in the values:
+## Worked example 3: the set S as a table
+<!-- bite: 0bd384b6-3787-4b81-aa82-6dbdc690e13d -->
+
+Here are the 10 rows of S. Count the Class column: 6 Yes and 4 No.
+
+| Day | Humid | Class |
+| --- | ----- | ----- |
+| 1   | No    | Yes   |
+| 2   | Yes   | No    |
+| 3   | Yes   | Yes   |
+| 4   | No    | Yes   |
+| 5   | Yes   | No    |
+| 6   | Yes   | No    |
+| 7   | No    | Yes   |
+| 8   | Yes   | Yes   |
+| 9   | Yes   | No    |
+| 10  | No    | Yes   |
+
+## Worked example 3, step 1: the entropy before
+<!-- bite: 4c144ca8-be93-4d3e-ba5a-8c502a1cf292 -->
+
+**Step 1: the entropy before.** From the table, $P_{Yes} = \frac{6}{10} = 0.6$ and $P_{No} = \frac{4}{10} = 0.4$.
+
+The formula is $Entropy(S) = -\left(P_{Yes} \log_2 P_{Yes} + P_{No} \log_2 P_{No}\right)$. Put in the values:
 
 $$
 Entropy(S) = -\left(0.6(-0.737) + 0.4(-1.322)\right) = 0.442 + 0.529 = 0.971
 $$
 
-**Step 2: the entropy of each group.** $S_1$ is pure, so $Entropy(S_1) = 0$. In $S_2$, $P_{Yes} = \frac{2}{6} = \frac{1}{3}$ and $P_{No} = \frac{4}{6} = \frac{2}{3}$:
+## Worked example 3, step 2: the group Humid = No
+<!-- bite: 581bdfee-ecb6-4ae0-8010-444549469b98 -->
+
+**Step 2: the entropy of each group.** The rows where Humid = No make $S_1$:
+
+| Day | Humid | Class |
+| --- | ----- | ----- |
+| 1   | No    | Yes   |
+| 4   | No    | Yes   |
+| 7   | No    | Yes   |
+| 10  | No    | Yes   |
+
+4 rows: 4 Yes and 0 No. So $P_{Yes} = 1$ and $P_{No} = 0$. The group is pure. Put in the values ($\log_2 1 = 0$, and we take $0 \log_2 0$ as 0):
+
+$$
+Entropy(S_1) = -\left(1 \times 0 + 0\right) = 0
+$$
+
+## Worked example 3, step 2: the group Humid = Yes
+<!-- bite: 68904887-97e5-4353-a2c3-aea2f4c7bd2f -->
+
+The rows left, where Humid = Yes, make $S_2$:
+
+| Day | Humid | Class |
+| --- | ----- | ----- |
+| 2   | Yes   | No    |
+| 3   | Yes   | Yes   |
+| 5   | Yes   | No    |
+| 6   | Yes   | No    |
+| 8   | Yes   | Yes   |
+| 9   | Yes   | No    |
+
+6 rows: 2 Yes and 4 No. So $P_{Yes} = \frac{2}{6} = \frac{1}{3}$ and $P_{No} = \frac{4}{6} = \frac{2}{3}$. Put in the values:
 
 $$
 Entropy(S_2) = -\left(\tfrac{1}{3}(-1.585) + \tfrac{2}{3}(-0.585)\right) = 0.528 + 0.390 = 0.918
@@ -184,17 +302,28 @@ $$
 ## Worked example 3, step 3: the gain
 <!-- bite: bb2a703b-c9e9-479a-8f63-e749e7ecf5c6 -->
 
-**Step 3: the gain.** The formula with two groups:
+**Step 3: the gain.** Here is everything we now know, one row per set:
+
+| Set                   | Rows | Yes | No | Weight $\frac{\vert S_v \vert}{\vert S \vert}$ | Entropy |
+| --------------------- | ---- | --- | -- | ------------------------------------------------ | ------- |
+| $S$ (before)          | 10   | 6   | 4  | –                                                | 0.971   |
+| $S_1$ (Humid = No)    | 4    | 4   | 0  | $\frac{4}{10}$                                   | 0       |
+| $S_2$ (Humid = Yes)   | 6    | 2   | 4  | $\frac{6}{10}$                                   | 0.918   |
+
+The formula with two groups:
 
 $$
-IG = Entropy(S) - \left(\tfrac{|S_1|}{|S|} Entropy(S_1) + \tfrac{|S_2|}{|S|} Entropy(S_2)\right)
+IG(S, Humid) = Entropy(S) - \left(\tfrac{|S_1|}{|S|} Entropy(S_1) + \tfrac{|S_2|}{|S|} Entropy(S_2)\right)
 $$
 
 Now the weights matter: $\frac{|S_1|}{|S|} = \frac{4}{10}$ and $\frac{|S_2|}{|S|} = \frac{6}{10}$. Put in the values:
 
 $$
-IG = 0.971 - \left(\tfrac{4}{10} \times 0 + \tfrac{6}{10} \times 0.918\right) = 0.971 - 0.551 = \mathbf{0.420}
+IG(S, Humid) = 0.971 - \left(\tfrac{4}{10} \times 0 + \tfrac{6}{10} \times 0.918\right) = 0.971 - 0.551 = \mathbf{0.420}
 $$
+
+## Worked example 3: the common slip
+<!-- bite: 1a4643a1-9922-42d4-a264-909adde01bbb -->
 
 The common slip is to average the two entropies equally, $\frac{0 + 0.918}{2} = 0.459$, which gives the wrong gain, 0.512. The bigger group must count more.
 

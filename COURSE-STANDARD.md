@@ -76,6 +76,13 @@ Define symbols before equations. Write all maths as formatted maths, never as pl
 
   A value that has its own formula (such as $P_c = \frac{n_c}{n}$ inside entropy) gets the same treatment as its own step. Added 2026-12-06 at the author's request; ML Decision Trees 1–8 were the first lessons converted.
 - **Show every line of working.** Put the numbers in a small table when there are several rows (one row per point, distance or term), and bold the answer.
+- **Show the data as a table, where it helps.** Use this when an example works on a set of rows that gets split, filtered or grouped (decision trees, Naive Bayes counts, KNN neighbours, joins in databases and the like). It is not needed for an example that only has a few numbers to put into a formula.
+  1. Straight after "What we know / What we want", give the whole set as a table, in its own bite: one row per example (Day, the attribute, Class), mixed in a realistic order, not already sorted into groups.
+  2. At each step, show the table for the set that step works on (only the rows of $S_1$, then only the rows of $S_2$), and read the counts off it in words: "4 rows: 3 Yes and 1 No".
+  3. Before the final formula, a summary table with one row per set (rows, counts, weight, the value found), so every number going into the formula is in front of the learner.
+  4. In the question, name each group in words: "$S_1$ (when Windy = Yes, we have 3 Yes, 1 No)", not the shorthand "(Windy = Yes: 3 Yes, 1 No)".
+
+  Added 2026-12-06 at the author's request; ML Decision Trees 2 (information gain, examples 1–3) was the first lesson converted.
 - **Each example gets its own picture**, asserted by the subject's diagram script like every other picture ([Diagrams](#diagrams)). A "Seeing example N" bite right after the working keeps each bite to one screen.
 - **One example per `##` section.** Title it `Worked example N: <the case>`, so the learner can see which case each one covers.
 - **Teach each tool before an example uses it** (strict building order). If the method needs maths from another subject, link to that lesson as a prerequisite in "Before you start" and recap the formula in one short section. Don't use the formula before it has been taught.
