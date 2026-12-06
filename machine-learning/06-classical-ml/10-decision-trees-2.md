@@ -51,7 +51,7 @@ where:
 ## Worked example 1: the gain of Windy
 <!-- bite: ad17d7d5-8489-46f6-afcb-8c28ff6b04fc -->
 
-A set S has 4 Yes and 4 No. Windy splits it into $S_1$ (Windy = Yes: 3 Yes, 1 No) and $S_2$ (Windy = No: 1 Yes, 3 No). What is the information gain of Windy?
+A set S has 4 Yes and 4 No. Windy splits it into $S_1$ (when Windy = Yes, we have 3 Yes, 1 No) and $S_2$ (when Windy = No, we have 1 Yes, 3 No). What is the information gain of Windy?
 
 **The formula:** $IG(S, a) = Entropy(S) - \sum_{v} \frac{|S_v|}{|S|} Entropy(S_v)$
 
