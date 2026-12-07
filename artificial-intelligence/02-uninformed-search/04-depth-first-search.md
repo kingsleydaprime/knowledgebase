@@ -69,6 +69,13 @@ Now DFS on the Lagos-to-Abuja map. Same conventions as before: neighbours tried 
 
 DFS never had to backtrack here: the first branch happened to reach Abuja.
 
+## Why Benin before Ibadan?
+<!-- bite: 4488f80d-a53c-4420-9e8e-a0d44a7b4c54 -->
+
+So why did DFS go to Benin first and not Ibadan? It wasn't random. DFS itself has no reason to like one neighbour more than another. It only says "go deep on whichever one you pick first." Which one comes first is a separate choice, and we fixed it back in the BFS lesson: neighbours are tried in alphabetical order. B comes before I, so Benin goes first. In the code, that's the `sorted(out)` line in `neighbours()`.
+
+A different order gives a different route, and it's still DFS. Try Ibadan first from Lagos, keeping alphabetical order after that, and DFS goes Lagos → Ibadan → Akure → Benin → Lokoja → Abuja: 130 + 210 + 165 + 300 + 200 = 1,005 km. That's 380 km shorter, just from changing the first choice. So when a question doesn't tell you the order, write down the one you're using.
+
 ## The route DFS returns
 <!-- bite: 6cb269cf-a39e-411e-899a-a53629dd210d -->
 
@@ -226,6 +233,19 @@ Try each one before you open the answer.
    <details><summary>Answer</summary>
 
    From S it tries A first (alphabetical), then from A it reaches G. Route S → A → G, cost 4 + 1 = 5. It isn't the cheapest: S → B → G costs 1 + 2 = 3. DFS took the first branch alphabetically and stopped at the first solution, without comparing costs.
+
+   </details>
+
+6. <!-- q: open id="3224680d" -->
+   A map has roads Kano–Zaria 150, Kano–Bauchi 300, Zaria–Kaduna 80, Bauchi–Jos 130, Kaduna–Jos 250, Jos–Abuja 280, Kaduna–Abuja 190. DFS starts at Kano and stops at the first time it reaches Abuja, never visiting a city twice. Trace it twice: once trying neighbours in alphabetical order, once in reverse alphabetical order. Give each route and its length. Is either one wrong?
+
+   <details><summary>Answer</summary>
+
+   Alphabetical: from Kano, Bauchi comes before Zaria. Bauchi → Jos (only new neighbour). At Jos, Abuja comes before Kaduna, so Kano → Bauchi → Jos → Abuja, 300 + 130 + 280 = 710 km.
+
+   Reverse alphabetical: from Kano, Zaria first. Zaria → Kaduna. At Kaduna, Jos comes before Abuja in reverse order, so Kaduna → Jos. At Jos, the unvisited neighbours are Bauchi and Abuja; Bauchi comes first in reverse order, but Bauchi's only other neighbour is Kano (visited), a dead end, so DFS backs up to Jos and goes to Abuja. Route Kano → Zaria → Kaduna → Jos → Abuja, 150 + 80 + 250 + 280 = 760 km.
+
+   Neither is wrong. Both are valid DFS; the neighbour order is a choice DFS doesn't make for you, which is why you state it.
 
    </details>
 
