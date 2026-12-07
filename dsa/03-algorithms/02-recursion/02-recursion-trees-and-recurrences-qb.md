@@ -1,3 +1,8 @@
+---
+id: c41d39b0-3d18-4569-9c33-5a46ab400dbe
+kind: reference
+---
+
 # Recursion Trees & Recurrences — Question Bank
 
 Micro-questions over [[02-recursion-trees-and-recurrences|the recurrences module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

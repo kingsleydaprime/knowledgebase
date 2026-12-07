@@ -1,3 +1,8 @@
+---
+id: 1bbe0515-62b5-452a-87f6-6b638e25adfe
+kind: reference
+---
+
 # Classic Two-Dimensional DP — Question Bank
 
 Micro-questions over [[04-classic-two-dimensional|the 2-D DP module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

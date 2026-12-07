@@ -1,3 +1,8 @@
+---
+id: a0ceb209-c136-44d6-8860-eed893ff9fea
+kind: reference
+---
+
 # Amortized Analysis — Question Bank
 
 Micro-questions over [[02-amortized-analysis|the amortised analysis module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

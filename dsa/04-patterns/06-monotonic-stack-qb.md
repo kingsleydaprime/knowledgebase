@@ -1,3 +1,8 @@
+---
+id: cb42bf97-2a45-44c4-8865-7bc306bc587d
+kind: reference
+---
+
 # Monotonic Stack — Question Bank
 
 Micro-questions over [[06-monotonic-stack|the monotonic stack pattern]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

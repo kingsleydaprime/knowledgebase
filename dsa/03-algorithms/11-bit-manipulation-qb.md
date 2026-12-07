@@ -1,3 +1,8 @@
+---
+id: 041cf1cb-b2f4-4153-aa67-d7eb2436e924
+kind: reference
+---
+
 # Bit Manipulation — Question Bank
 
 Micro-questions over [[11-bit-manipulation|the bit manipulation module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

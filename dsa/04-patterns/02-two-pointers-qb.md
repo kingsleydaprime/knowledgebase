@@ -1,3 +1,8 @@
+---
+id: acfc2f00-5a1b-4927-bf82-37d274bb00b5
+kind: reference
+---
+
 # Two Pointers — Question Bank
 
 Micro-questions over [[02-two-pointers|the two pointers pattern]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

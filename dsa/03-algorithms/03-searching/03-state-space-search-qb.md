@@ -1,3 +1,8 @@
+---
+id: 0bc04c9e-3951-4c9d-9a84-8ee8f587e6f8
+kind: reference
+---
+
 # State-Space Search — Question Bank
 
 Micro-questions over [[03-state-space-search|the state-space search module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

@@ -53,11 +53,11 @@ Every lab was executed and its expected output generated from that run. Several 
 
 One bank per lesson: micro-questions with the answers hidden behind toggles, for closed-book recall rather than reading. Method explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].
 
-- [[01-the-lower-bound-qb|The Sorting Lower Bound]]
-- [[02-elementary-sorts-qb|Elementary Sorts]]
-- [[03-merge-sort-qb|Merge Sort]]
-- [[04-quicksort-qb|Quicksort]]
-- [[05-non-comparison-sorts-qb|Non-Comparison Sorts]]
+- [[01-the-lower-bound-qb|The Sorting Lower Bound: question bank]]
+- [[02-elementary-sorts-qb|Elementary Sorts: question bank]]
+- [[03-merge-sort-qb|Merge Sort: question bank]]
+- [[04-quicksort-qb|Quicksort: question bank]]
+- [[05-non-comparison-sorts-qb|Non-Comparison Sorts: question bank]]
 
 ---
 

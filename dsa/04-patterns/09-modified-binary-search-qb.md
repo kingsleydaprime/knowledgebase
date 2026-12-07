@@ -1,3 +1,8 @@
+---
+id: b57413af-4b33-4988-bcb3-6a54b0672a23
+kind: reference
+---
+
 # Modified Binary Search — Question Bank
 
 Micro-questions over [[09-modified-binary-search|the modified binary search pattern]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

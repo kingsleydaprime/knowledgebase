@@ -49,8 +49,8 @@ Every lab was executed and its expected output generated from that run. **Every 
 
 One bank per lesson: micro-questions with the answers hidden behind toggles, for closed-book recall rather than reading. Method explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].
 
-- [[01-when-greedy-works-qb|When Greedy Works]]
-- [[02-selection-and-scheduling-qb|Selection & Scheduling]]
+- [[01-when-greedy-works-qb|When Greedy Works: question bank]]
+- [[02-selection-and-scheduling-qb|Selection & Scheduling: question bank]]
 
 ---
 

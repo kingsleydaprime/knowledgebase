@@ -1,3 +1,8 @@
+---
+id: 9100cdee-15b8-4eee-9522-a3c5aaeee00d
+kind: reference
+---
+
 # Sliding Window — Question Bank
 
 Micro-questions over [[03-sliding-window|the sliding window pattern]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

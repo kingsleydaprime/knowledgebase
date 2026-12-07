@@ -1,3 +1,8 @@
+---
+id: 570e3a0f-88a1-48ac-8442-6c3ebf0ec7a2
+kind: reference
+---
+
 # DFS Pattern — Question Bank
 
 Micro-questions over [[11-dfs-pattern|the DFS pattern]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

@@ -1,3 +1,8 @@
+---
+id: c4ede0ab-1144-43b1-b794-a29c5a3f60df
+kind: reference
+---
+
 # Number Theory Basics — Question Bank
 
 Micro-questions over [[08-number-theory-basics|the number theory module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

@@ -26,8 +26,8 @@ A tree holds its data in a shape, not in a sequence. So the moment you want to *
 
 One bank per lesson: micro-questions with the answers hidden behind toggles, for closed-book recall rather than reading. Method explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].
 
-- [[01-depth-first-traversals-qb|Depth-First Traversals]]
-- [[02-level-order-traversal-qb|Level-Order Traversal]]
+- [[01-depth-first-traversals-qb|Depth-First Traversals: question bank]]
+- [[02-level-order-traversal-qb|Level-Order Traversal: question bank]]
 
 ---
 

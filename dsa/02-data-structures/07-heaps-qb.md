@@ -1,3 +1,8 @@
+---
+id: 15ab088a-0ceb-467a-9344-e113e3875792
+kind: reference
+---
+
 # Heaps & Priority Queues — Question Bank
 
 Micro-questions over [[07-heaps|the heaps module]]. Answer in a full sentence before opening the toggle. Format explained in [[01-arrays-qb|the arrays bank]].

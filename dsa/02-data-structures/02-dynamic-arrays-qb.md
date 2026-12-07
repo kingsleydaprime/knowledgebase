@@ -1,3 +1,8 @@
+---
+id: 2c57060a-eb7e-4c80-9bfb-d1206c566428
+kind: reference
+---
+
 # Dynamic Arrays — Question Bank
 
 Micro-questions over [[02-dynamic-arrays|the dynamic arrays module]]. Answer each one out loud in a full sentence **before** opening the toggle; mark yourself got it / close / blank. Format explained in [[01-arrays-qb|the arrays bank]].

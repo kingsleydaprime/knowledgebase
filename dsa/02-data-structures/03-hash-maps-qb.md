@@ -1,3 +1,8 @@
+---
+id: 37676064-c1f4-44a8-b00f-bad252cc45c2
+kind: reference
+---
+
 # Hash Maps & Hash Sets — Question Bank
 
 Micro-questions over [[03-hash-maps|the hash maps module]]. Answer in a full sentence before opening the toggle. Format explained in [[01-arrays-qb|the arrays bank]].

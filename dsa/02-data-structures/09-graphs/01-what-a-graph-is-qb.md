@@ -1,3 +1,8 @@
+---
+id: fe0a19dd-f140-4947-90bd-beb7db6cd9ac
+kind: reference
+---
+
 # What a Graph Is — Question Bank
 
 Micro-questions over [[01-what-a-graph-is|the graph fundamentals module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

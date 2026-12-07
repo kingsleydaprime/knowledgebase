@@ -1,3 +1,8 @@
+---
+id: f363ab96-9169-4a34-a36d-d86dae94d570
+kind: reference
+---
+
 # Subgraphs, Trees and Forests — Question Bank
 
 Micro-questions over [[03-subgraphs-trees-and-forests|the subgraphs and trees module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

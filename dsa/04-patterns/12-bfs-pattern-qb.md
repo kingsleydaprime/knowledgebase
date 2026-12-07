@@ -1,3 +1,8 @@
+---
+id: 567f07f6-f3e7-4f10-8340-65efee0727c7
+kind: reference
+---
+
 # BFS Pattern — Question Bank
 
 Micro-questions over [[12-bfs-pattern|the BFS pattern]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

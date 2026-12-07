@@ -1,3 +1,8 @@
+---
+id: 1781ebec-3ab3-43fc-a54c-ffb9f3042daa
+kind: reference
+---
+
 # Binary Search on the Answer — Question Bank
 
 Micro-questions over [[02-binary-search-on-the-answer|the parametric search module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

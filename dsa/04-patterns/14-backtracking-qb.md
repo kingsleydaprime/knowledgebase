@@ -1,3 +1,8 @@
+---
+id: 45667c3e-aa13-4ce1-afc0-f7c8636f37c7
+kind: reference
+---
+
 # Backtracking — Question Bank
 
 Micro-questions over [[14-backtracking|the backtracking pattern]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

@@ -40,9 +40,9 @@ Every lab was executed and its expected output generated from that run:
 
 One bank per lesson: micro-questions with the answers hidden behind toggles, for closed-book recall rather than reading. Method explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].
 
-- [[01-recursion-fundamentals-qb|Recursion Fundamentals]]
-- [[02-recursion-trees-and-recurrences-qb|Recursion Trees & Recurrences]]
-- [[03-the-master-theorem-qb|The Master Theorem]]
+- [[01-recursion-fundamentals-qb|Recursion Fundamentals: question bank]]
+- [[02-recursion-trees-and-recurrences-qb|Recursion Trees & Recurrences: question bank]]
+- [[03-the-master-theorem-qb|The Master Theorem: question bank]]
 
 ---
 

@@ -1,3 +1,8 @@
+---
+id: 645b2eb1-0ad4-43c4-8629-ebe0ade6f3e1
+kind: reference
+---
+
 # Elementary Sorts — Question Bank
 
 Micro-questions over [[02-elementary-sorts|the elementary sorts module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

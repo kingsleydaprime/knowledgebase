@@ -1,3 +1,8 @@
+---
+id: 6934310d-213a-4426-95f7-043364729c82
+kind: reference
+---
+
 # OS — Interview Prep
 
 From [[os/fundamentals|foundations/os]]. The layer directly beneath [[networking/index|networking]], [[languages/01-java/02-jvm-and-concurrency/index|the JVM]], and [[devops/01-linux/index|Linux]] — thin as a folder, but the questions here underpin all three.

@@ -1,3 +1,8 @@
+---
+id: 9c54bd6b-26b0-425d-9f2b-494f03f160b1
+kind: reference
+---
+
 # The Master Theorem — Question Bank
 
 Micro-questions over [[03-the-master-theorem|the Master Theorem module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

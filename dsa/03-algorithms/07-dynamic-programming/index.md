@@ -60,10 +60,10 @@ Every lab was executed and its expected output generated from that run. **Every 
 
 One bank per lesson: micro-questions with the answers hidden behind toggles, for closed-book recall rather than reading. Method explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].
 
-- [[01-what-makes-a-problem-dp-qb|What Makes a Problem DP]]
-- [[02-memoisation-and-tabulation-qb|Memoisation & Tabulation]]
-- [[03-classic-one-dimensional-qb|Classic One-Dimensional DP]]
-- [[04-classic-two-dimensional-qb|Classic Two-Dimensional DP]]
+- [[01-what-makes-a-problem-dp-qb|What Makes a Problem DP: question bank]]
+- [[02-memoisation-and-tabulation-qb|Memoisation & Tabulation: question bank]]
+- [[03-classic-one-dimensional-qb|Classic One-Dimensional DP: question bank]]
+- [[04-classic-two-dimensional-qb|Classic Two-Dimensional DP: question bank]]
 
 ---
 

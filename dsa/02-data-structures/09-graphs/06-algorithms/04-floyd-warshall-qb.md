@@ -1,3 +1,8 @@
+---
+id: 5169ea2d-c956-4a60-b3dd-ecb95771409e
+kind: reference
+---
+
 # Floyd–Warshall — Question Bank
 
 Micro-questions over [[04-floyd-warshall|the Floyd–Warshall module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

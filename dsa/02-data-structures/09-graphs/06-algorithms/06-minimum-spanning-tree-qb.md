@@ -1,3 +1,8 @@
+---
+id: 02d2ebb9-1a46-430c-bcd3-d00f6a264a64
+kind: reference
+---
+
 # Minimum Spanning Tree — Question Bank
 
 Micro-questions over [[06-minimum-spanning-tree|the MST module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

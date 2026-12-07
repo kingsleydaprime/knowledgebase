@@ -1,3 +1,8 @@
+---
+id: f585c2b8-cbd2-4bf6-8132-571698953727
+kind: reference
+---
+
 # Paths, Cycles and Connectivity — Question Bank
 
 Micro-questions over [[02-paths-cycles-and-connectivity|the paths and connectivity module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

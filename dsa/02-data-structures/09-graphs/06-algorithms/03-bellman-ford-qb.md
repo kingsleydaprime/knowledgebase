@@ -1,3 +1,8 @@
+---
+id: cda8a863-0df0-4b9e-bbe2-5e0231bc2dbf
+kind: reference
+---
+
 # Bellman–Ford — Question Bank
 
 Micro-questions over [[03-bellman-ford|the Bellman–Ford module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

@@ -24,8 +24,8 @@ The second is the one that gets skipped, and it is the one interviews reach for 
 
 One bank per lesson: micro-questions with the answers hidden behind toggles, for closed-book recall rather than reading. Method explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].
 
-- [[01-growth-and-asymptotic-notation-qb|Growth & Asymptotic Notation]]
-- [[02-amortized-analysis-qb|Amortized Analysis]]
+- [[01-growth-and-asymptotic-notation-qb|Growth & Asymptotic Notation: question bank]]
+- [[02-amortized-analysis-qb|Amortized Analysis: question bank]]
 
 ---
 

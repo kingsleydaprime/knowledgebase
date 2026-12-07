@@ -1,3 +1,8 @@
+---
+id: 825bc2f2-a7b1-44de-9377-d9ccf658738a
+kind: reference
+---
+
 # A\* Search — Question Bank
 
 Micro-questions over [[05-a-star|the A\* module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

@@ -1,3 +1,8 @@
+---
+id: b6e7328c-4a33-4f2b-8523-4b9c6705f722
+kind: reference
+---
+
 # Divide and Conquer — Question Bank
 
 Micro-questions over [[04-divide-and-conquer|the divide and conquer module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

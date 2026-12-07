@@ -1,3 +1,8 @@
+---
+id: e99ce952-4b03-45b1-bc87-0f059681724c
+kind: reference
+---
+
 # The Sorting Lower Bound — Question Bank
 
 Micro-questions over [[01-the-lower-bound|the lower bound module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

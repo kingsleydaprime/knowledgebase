@@ -1,3 +1,8 @@
+---
+id: 2603be77-e591-4fc7-9d18-5544252db66e
+kind: reference
+---
+
 # Top K Elements — Question Bank
 
 Micro-questions over [[07-top-k-elements|the top-k pattern]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

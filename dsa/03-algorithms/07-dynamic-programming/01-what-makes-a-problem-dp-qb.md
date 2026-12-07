@@ -1,3 +1,8 @@
+---
+id: 2cff58fc-b7ea-44f5-84d3-bb5ec368a84d
+kind: reference
+---
+
 # What Makes a Problem DP — Question Bank
 
 Micro-questions over [[01-what-makes-a-problem-dp|the DP recognition module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

@@ -1,3 +1,8 @@
+---
+id: 7253b314-46c2-442c-9430-31df11943015
+kind: reference
+---
+
 # Binary Tree Traversal Pattern — Question Bank
 
 Micro-questions over [[10-binary-tree-traversal-pattern|the tree traversal pattern]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

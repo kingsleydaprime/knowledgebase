@@ -1,3 +1,8 @@
+---
+id: f74a1a00-417f-4825-a1e7-125e4f0b6e5e
+kind: reference
+---
+
 # Matrix Traversal — Question Bank
 
 Micro-questions over [[13-matrix-traversal|the matrix traversal pattern]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

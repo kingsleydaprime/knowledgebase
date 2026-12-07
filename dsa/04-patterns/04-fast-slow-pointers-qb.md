@@ -1,3 +1,8 @@
+---
+id: aa26b3af-6eda-4c8a-b269-877ef8bee6cf
+kind: reference
+---
+
 # Fast & Slow Pointers — Question Bank
 
 Micro-questions over [[04-fast-slow-pointers|the fast & slow pointers pattern]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

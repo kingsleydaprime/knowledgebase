@@ -1,3 +1,8 @@
+---
+id: 31d171e1-fd58-4f00-8f30-a3968846fa53
+kind: reference
+---
+
 # Prefix Sum — Question Bank
 
 Micro-questions over [[01-prefix-sum|the prefix sum pattern]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

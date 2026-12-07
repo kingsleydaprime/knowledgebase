@@ -1,3 +1,8 @@
+---
+id: 54882500-d8ea-4b4b-9609-8a18371b0c86
+kind: reference
+---
+
 # The Leader Algorithm — Question Bank
 
 Micro-questions over [[09-leader-algorithm|the leader/majority module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

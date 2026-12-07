@@ -1,3 +1,8 @@
+---
+id: e0d0ba14-9fec-49ff-98fb-1bdd8e34117c
+kind: reference
+---
+
 # Classic One-Dimensional DP — Question Bank
 
 Micro-questions over [[03-classic-one-dimensional|the 1-D DP module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

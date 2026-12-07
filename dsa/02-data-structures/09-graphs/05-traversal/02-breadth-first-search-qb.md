@@ -1,3 +1,8 @@
+---
+id: 9af2ed05-d944-49fa-a085-0a094cbff20a
+kind: reference
+---
+
 # Breadth-First Search — Question Bank
 
 Micro-questions over [[02-breadth-first-search|the BFS module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

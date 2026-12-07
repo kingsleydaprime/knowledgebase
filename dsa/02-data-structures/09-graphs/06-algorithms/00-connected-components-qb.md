@@ -1,3 +1,8 @@
+---
+id: 21a72ba6-781d-4d12-873e-a02932898937
+kind: reference
+---
+
 # Connected Components — Question Bank
 
 Micro-questions over [[00-connected-components|the connected components module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

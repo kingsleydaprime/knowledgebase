@@ -1,3 +1,8 @@
+---
+id: 06feaf0b-7b2e-4b22-9640-04f28409657e
+kind: reference
+---
+
 # Practice Exercises — Solutions
 
 > **[Intermediate → Advanced]** · Worked answers to [[computer-graphics/35-practice-exercises|note 35]].

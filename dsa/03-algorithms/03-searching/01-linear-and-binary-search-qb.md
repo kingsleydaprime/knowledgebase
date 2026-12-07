@@ -1,3 +1,8 @@
+---
+id: af6f353e-1fa6-4aa0-bb80-3e4a4a4e676d
+kind: reference
+---
+
 # Linear & Binary Search — Question Bank
 
 Micro-questions over [[01-linear-and-binary-search|the search module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

@@ -1,3 +1,8 @@
+---
+id: 773be89d-220f-4b30-beae-4c5e75fa8227
+kind: reference
+---
+
 # Quicksort — Question Bank
 
 Micro-questions over [[04-quicksort|the quicksort module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

@@ -42,9 +42,9 @@ Every lab in this folder was executed and its expected output generated from tha
 
 One bank per lesson: micro-questions with the answers hidden behind toggles, for closed-book recall rather than reading. Method explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].
 
-- [[01-depth-first-search-qb|Depth-First Search]]
-- [[02-breadth-first-search-qb|Breadth-First Search]]
-- [[03-traversal-trees-and-edge-classification-qb|Traversal Trees & Edge Classification]]
+- [[01-depth-first-search-qb|Depth-First Search: question bank]]
+- [[02-breadth-first-search-qb|Breadth-First Search: question bank]]
+- [[03-traversal-trees-and-edge-classification-qb|Traversal Trees & Edge Classification: question bank]]
 
 ---
 

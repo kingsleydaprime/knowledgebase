@@ -1,3 +1,8 @@
+---
+id: 07679700-7bf4-4898-a83a-15d5d9c8c1a0
+kind: reference
+---
+
 # Recursion Fundamentals — Question Bank
 
 Micro-questions over [[01-recursion-fundamentals|the recursion fundamentals module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

@@ -1,3 +1,8 @@
+---
+id: 23925b81-d5b2-489f-8ec1-f249715a97d9
+kind: reference
+---
+
 # Graph Representations — Question Bank
 
 Micro-questions over [[04-representations|the graph representations module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

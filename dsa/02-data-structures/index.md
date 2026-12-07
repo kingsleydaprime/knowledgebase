@@ -27,14 +27,14 @@ Ordered so each builds on the last: dynamic arrays assume arrays, graph searchin
 
 One bank per lesson: micro-questions with the answers hidden behind toggles, for closed-book recall rather than reading. Method explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].
 
-- [[01-arrays-qb|Arrays]]
-- [[02-dynamic-arrays-qb|Dynamic Arrays]]
-- [[03-hash-maps-qb|Hash Maps & Hash Sets]]
-- [[04-linked-lists-qb|Linked Lists]]
-- [[05-stacks-and-queues-qb|Stacks and Queues]]
-- [[07-heaps-qb|Heaps & Priority Queues]]
-- [[08-tries-qb|Tries / Prefix Trees]]
-- [[10-union-find-qb|Union-Find]]
+- [[01-arrays-qb|Arrays: question bank]]
+- [[02-dynamic-arrays-qb|Dynamic Arrays: question bank]]
+- [[03-hash-maps-qb|Hash Maps & Hash Sets: question bank]]
+- [[04-linked-lists-qb|Linked Lists: question bank]]
+- [[05-stacks-and-queues-qb|Stacks and Queues: question bank]]
+- [[07-heaps-qb|Heaps & Priority Queues: question bank]]
+- [[08-tries-qb|Tries / Prefix Trees: question bank]]
+- [[10-union-find-qb|Union-Find: question bank]]
 - [[06-trees/index|Trees]] — banks for that folder's lessons
 - [[09-graphs/index|Graphs]] — banks for that folder's lessons
 

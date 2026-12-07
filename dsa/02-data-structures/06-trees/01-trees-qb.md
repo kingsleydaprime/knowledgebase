@@ -1,3 +1,8 @@
+---
+id: 5895856e-f249-4a01-a916-aeb8eccee17c
+kind: reference
+---
+
 # Trees — Question Bank
 
 Micro-questions over [[01-trees|the trees module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

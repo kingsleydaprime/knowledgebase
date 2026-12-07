@@ -89,12 +89,12 @@ Where a lab claims an output, that output came from executing the code.
 
 One bank per lesson: micro-questions with the answers hidden behind toggles, for closed-book recall rather than reading. Method explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].
 
-- [[04-divide-and-conquer-qb|Divide and Conquer]]
-- [[08-number-theory-basics-qb|Number Theory Basics]]
-- [[09-leader-algorithm-qb|The Leader Algorithm]]
-- [[10-max-slice-algorithms-qb|Max Slice Algorithms]]
-- [[11-bit-manipulation-qb|Bit Manipulation]]
-- [[12-math-and-geometry-qb|Math & Geometry]]
+- [[04-divide-and-conquer-qb|Divide and Conquer: question bank]]
+- [[08-number-theory-basics-qb|Number Theory Basics: question bank]]
+- [[09-leader-algorithm-qb|The Leader Algorithm: question bank]]
+- [[10-max-slice-algorithms-qb|Max Slice Algorithms: question bank]]
+- [[11-bit-manipulation-qb|Bit Manipulation: question bank]]
+- [[12-math-and-geometry-qb|Math & Geometry: question bank]]
 - [[01-complexity-analysis/index|Complexity Analysis]] — banks for that folder's lessons
 - [[02-recursion/index|Recursion]] — banks for that folder's lessons
 - [[05-sorting/index|Sorting]] — banks for that folder's lessons

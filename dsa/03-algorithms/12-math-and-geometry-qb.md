@@ -1,3 +1,8 @@
+---
+id: ffd1503b-e759-4c55-83e7-bc3934ab6d6a
+kind: reference
+---
+
 # Math & Geometry — Question Bank
 
 Micro-questions over [[12-math-and-geometry|the math and geometry module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

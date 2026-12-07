@@ -31,9 +31,9 @@ Both are called search. Only the second one has a frontier, a heuristic, or a re
 
 One bank per lesson: micro-questions with the answers hidden behind toggles, for closed-book recall rather than reading. Method explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].
 
-- [[01-linear-and-binary-search-qb|Linear & Binary Search]]
-- [[02-binary-search-on-the-answer-qb|Binary Search on the Answer]]
-- [[03-state-space-search-qb|State-Space Search]]
+- [[01-linear-and-binary-search-qb|Linear & Binary Search: question bank]]
+- [[02-binary-search-on-the-answer-qb|Binary Search on the Answer: question bank]]
+- [[03-state-space-search-qb|State-Space Search: question bank]]
 
 ---
 

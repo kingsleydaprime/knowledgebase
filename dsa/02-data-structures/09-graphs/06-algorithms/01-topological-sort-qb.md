@@ -1,3 +1,8 @@
+---
+id: 51967e57-a6cb-48ea-85e6-2b43052a2b9c
+kind: reference
+---
+
 # Topological Sort — Question Bank
 
 Micro-questions over [[01-topological-sort|the topological sort module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

@@ -1,3 +1,8 @@
+---
+id: 4778b7cf-51cb-4988-a13f-ce501b41b41a
+kind: reference
+---
+
 # Stacks and Queues — Question Bank
 
 Micro-questions over [[05-stacks-and-queues|the stacks and queues module]]. Answer in a full sentence before opening the toggle. Format explained in [[01-arrays-qb|the arrays bank]].

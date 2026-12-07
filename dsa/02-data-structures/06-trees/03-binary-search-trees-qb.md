@@ -1,3 +1,8 @@
+---
+id: 4411ef94-95a1-4efb-9a5d-68625e0df80d
+kind: reference
+---
+
 # Binary Search Trees — Question Bank
 
 Micro-questions over [[03-binary-search-trees|the BST module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

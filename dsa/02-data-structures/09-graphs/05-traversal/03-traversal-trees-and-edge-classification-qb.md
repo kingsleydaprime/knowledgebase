@@ -1,3 +1,8 @@
+---
+id: 611389a4-dbad-4c98-ac51-7110f644daef
+kind: reference
+---
+
 # Traversal Trees & Edge Classification — Question Bank
 
 Micro-questions over [[03-traversal-trees-and-edge-classification|the edge classification module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

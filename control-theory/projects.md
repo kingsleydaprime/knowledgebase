@@ -1,3 +1,8 @@
+---
+id: ba4a7e21-8c94-4dc4-a08e-f7bfcb67122f
+kind: reference
+---
+
 # Control Theory — Projects
 
 _From the vault's bluntest `[reference]` label: **this material validates against an experiment, not a compiler.** These projects are the cheapest available substitute — simulate it, then check the simulation against something physical you can measure._

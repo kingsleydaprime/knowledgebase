@@ -1,3 +1,8 @@
+---
+id: 6a85f7b0-018a-4dcd-a1eb-ae1afbddcb30
+kind: reference
+---
+
 # Linked Lists — Question Bank
 
 Micro-questions over [[04-linked-lists|the linked lists module]]. Answer in a full sentence before opening the toggle. Format explained in [[01-arrays-qb|the arrays bank]].

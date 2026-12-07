@@ -1,3 +1,8 @@
+---
+id: 4ff58421-23bc-4015-9374-c7ed31e2ce9b
+kind: reference
+---
+
 # Non-Comparison Sorts — Question Bank
 
 Micro-questions over [[05-non-comparison-sorts|the non-comparison sorts module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

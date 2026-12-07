@@ -1,3 +1,8 @@
+---
+id: 14d0d3e3-3581-4ff2-ac52-edeec7f9f694
+kind: reference
+---
+
 # Loops and What They Cost — Question Bank
 
 Micro-questions over [[01-loops-and-what-they-cost|the loops module]]. Answer in a full sentence before opening the toggle. Format explained in [[02-data-structures/01-arrays-qb|the arrays bank]].

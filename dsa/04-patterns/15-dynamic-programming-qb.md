@@ -1,3 +1,8 @@
+---
+id: ff518e75-34a9-4a47-8114-233ea1cae2a4
+kind: reference
+---
+
 # Dynamic Programming Pattern — Question Bank
 
 Micro-questions over [[15-dynamic-programming|the DP pattern note]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

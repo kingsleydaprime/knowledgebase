@@ -1,3 +1,8 @@
+---
+id: 360ea82c-e1a9-421b-a4d1-4e4e2bd7aff5
+kind: reference
+---
+
 # Max Slice Algorithms — Question Bank
 
 Micro-questions over [[10-max-slice-algorithms|the max slice module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

@@ -1,3 +1,8 @@
+---
+id: a4ae9f03-dfae-4084-9143-f288b88bf303
+kind: reference
+---
+
 # Dijkstra's Algorithm — Question Bank
 
 Micro-questions over [[02-dijkstra|the Dijkstra module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

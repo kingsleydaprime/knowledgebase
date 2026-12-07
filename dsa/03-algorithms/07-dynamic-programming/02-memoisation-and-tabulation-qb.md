@@ -1,3 +1,8 @@
+---
+id: 7ac1c2f5-d2c4-4341-85f0-1c817a2ec086
+kind: reference
+---
+
 # Memoisation & Tabulation — Question Bank
 
 Micro-questions over [[02-memoisation-and-tabulation|the memoisation and tabulation module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

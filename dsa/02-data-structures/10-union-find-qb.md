@@ -1,3 +1,8 @@
+---
+id: df387c41-05db-4773-8e93-3317bf7723b7
+kind: reference
+---
+
 # Union-Find — Question Bank
 
 Micro-questions over [[10-union-find|the union-find module]]. Answer in a full sentence before opening the toggle. Format explained in [[01-arrays-qb|the arrays bank]].

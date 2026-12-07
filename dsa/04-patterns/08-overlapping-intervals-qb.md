@@ -1,3 +1,8 @@
+---
+id: c969e951-d256-4e9a-aaae-c8e824e42f20
+kind: reference
+---
+
 # Overlapping Intervals — Question Bank
 
 Micro-questions over [[08-overlapping-intervals|the intervals pattern]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

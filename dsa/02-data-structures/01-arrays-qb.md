@@ -1,3 +1,8 @@
+---
+id: eb2869bc-b570-477c-956d-879e1c59b42f
+kind: reference
+---
+
 # Arrays — Question Bank
 
 An experiment in a different note format. Instead of prose you read, this is a list of **micro-questions** you answer. One question per idea, down to the smallest term, with the answer hidden until you commit to one.

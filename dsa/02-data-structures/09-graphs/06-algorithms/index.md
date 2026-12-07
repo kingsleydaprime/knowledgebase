@@ -78,13 +78,13 @@ Every algorithm in this folder is a traversal with one thing changed:
 
 One bank per lesson: micro-questions with the answers hidden behind toggles, for closed-book recall rather than reading. Method explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].
 
-- [[00-connected-components-qb|Connected Components]]
-- [[01-topological-sort-qb|Topological Sort]]
-- [[02-dijkstra-qb|Dijkstra's Algorithm]]
-- [[03-bellman-ford-qb|Bellman–Ford]]
-- [[04-floyd-warshall-qb|Floyd–Warshall]]
-- [[05-a-star-qb|A\* Search]]
-- [[06-minimum-spanning-tree-qb|Minimum Spanning Tree]]
+- [[00-connected-components-qb|Connected Components: question bank]]
+- [[01-topological-sort-qb|Topological Sort: question bank]]
+- [[02-dijkstra-qb|Dijkstra's Algorithm: question bank]]
+- [[03-bellman-ford-qb|Bellman–Ford: question bank]]
+- [[04-floyd-warshall-qb|Floyd–Warshall: question bank]]
+- [[05-a-star-qb|A\* Search: question bank]]
+- [[06-minimum-spanning-tree-qb|Minimum Spanning Tree: question bank]]
 
 ---
 

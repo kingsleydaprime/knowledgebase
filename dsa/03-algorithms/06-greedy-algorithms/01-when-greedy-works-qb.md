@@ -1,3 +1,8 @@
+---
+id: f38e7c47-cd23-4117-ac22-96f35f2191ce
+kind: reference
+---
+
 # When Greedy Works — Question Bank
 
 Micro-questions over [[01-when-greedy-works|the greedy module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

@@ -1,132 +1,238 @@
 ---
 id: 7fb1fe5a-9491-4ebc-8c45-70e5b999e32c
+kind: interview-bank
 ---
 
-# OS Interview — Processes, Memory & I/O
+# OS Interview Questions: Processes, Memory and I/O
 
-From [[os/fundamentals|OS fundamentals]]. Depth probes — they're checking whether your model bottoms out at the runtime or goes below it.
+These questions check whether your picture of a running program stops at the language runtime or goes below it, into the operating system. Nobody asks you to write a scheduler. They ask what a context switch costs or what happens on a page fault, and listen for the layer underneath.
 
----
+## Processes and memory
 
-### Q1. [Intermediate] 🔥 Process vs thread, and what does a context switch actually cost?
+### Process versus thread, and the cost of a context switch
+<!-- q: interview id="450f98ee" level="intermediate" hot="2" -->
 
-**Strong answer covers:** a **process** has its own virtual address space, file descriptor table, and permissions. A **thread** shares all of that with its siblings and has only its own stack, registers, and program counter. On Linux both are "tasks" to the scheduler — `clone()` with different flags decides what's shared, which is why the distinction is softer than textbooks imply.
+What's the difference between a process and a thread, and what does a context switch actually cost?
 
-**The cost, which is the real question:**
-- **Thread → thread in the same process:** save/restore registers, scheduler bookkeeping. ~1–2 microseconds.
-- **Process → process:** the above **plus a page-table switch**, which flushes TLB entries. The direct cost is similar, but the *indirect* cost is much higher — the new process runs with a cold TLB and cold caches, so it's slow for a while afterwards. That indirect cost usually dominates and is invisible in microbenchmarks.
-
-**Why it matters:** at ~1–5 microseconds of real cost, a context switch is an eternity when your latency budget is sub-microsecond. That's the entire argument for **busy-spinning** instead of blocking in low-latency code, for [[languages/01-java/interview/02-jvm-and-concurrency|lock-free data structures]], and for **thread pinning** to keep a thread on one core with its cache warm.
-
----
-
-### Q2. [Intermediate] 🔥 Explain virtual memory. What happens on a page fault?
-
-**Strong answer covers:** every process sees its own flat address space; the MMU translates virtual → physical via page tables, cached in the **TLB**. This gives isolation (you can't address another process's memory), enables overcommit and sharing (the same physical page for a shared library across processes), and lets the OS relocate pages freely.
-
-**On a page fault**, the address isn't currently mapped. Three cases, and distinguishing them is the answer:
-- **Minor fault** — the page is in memory but not mapped in this process's tables (first touch of a lazily-allocated page, or a shared page already resident). Cheap — no I/O.
-- **Major fault** — the page must be read from disk (swap, or a memory-mapped file). **Expensive** — a disk round trip, so the process blocks.
-- **Invalid** — nothing there → `SIGSEGV`.
-
-**Detail that scores:** **`malloc` doesn't allocate physical memory.** It reserves virtual address space; physical pages are assigned on first *touch*, via minor faults. That's why a process's virtual size (VSZ) can vastly exceed physical (RSS), why overcommit works, and why touching a large buffer once at startup ("pre-faulting") is a real low-latency technique — you pay the faults up front rather than at an unpredictable moment.
-
-**Related:** huge pages reduce TLB pressure for large heaps; the **OOM killer** appears because Linux overcommits and eventually has to renege.
-
----
-
-### Q3. [Intermediate] 🔥 What is a system call and why is it expensive?
-
-**Strong answer covers:** a controlled transition from user mode to kernel mode — the CPU switches privilege level, the kernel validates arguments (it cannot trust user pointers), does the work, and returns.
-
-**The cost:** the mode switch itself is now fairly cheap (`syscall`/`sysret` instructions), on the order of 100ns. But: it pollutes caches and branch predictors, may cause a reschedule, and — since **Spectre/Meltdown mitigations** (KPTI) — involves page-table switching that made syscalls significantly more expensive again. That's a nice detail to know: a *security* mitigation measurably changed the performance calculus for syscall-heavy workloads.
-
-**Why it matters:** it's why batching syscalls is a real optimisation, and it drives the whole progression in [[networking/09-sockets-and-the-network-api|the sockets note]] — `select` → `epoll` → **`io_uring`**, where io_uring's headline feature is submitting many operations through a shared ring buffer with *no syscall at all* in the steady state.
-
----
-
-### Q4. [Intermediate] What's the page cache, and why does `free` show almost no free memory?
-
-**Strong answer covers:** the kernel caches file contents in otherwise-unused RAM. A read that hits the page cache never touches disk; writes go to the cache and are flushed later (which is why `fsync` exists and why "the write returned" ≠ "the data is durable").
-
-**The `free` output:** memory used as page cache shows as "used" but is **reclaimable instantly** under pressure. This is why "Linux is using all my RAM!" is a non-problem — free RAM is wasted RAM. Read the `available` column, not `free`.
-
-**Where it bites:**
-- **Databases** often bypass or duplicate it (`O_DIRECT`) because they know their access patterns better than the kernel's LRU.
-- **In containers**, page cache counts against the **cgroup memory limit** — so an application that reads lots of files can get OOM-killed by cache it doesn't control. A genuinely confusing production failure and a great thing to know.
-- **`fsync` semantics** are the durability boundary; the 2018 "fsync gate" (Postgres discovering that a failed fsync could be reported once and then forgotten) is a good war story.
-
----
-
-### Q5. [Intermediate] How does the scheduler decide what runs next?
-
-**Strong answer covers:** Linux's **CFS** (Completely Fair Scheduler) tracks each task's **virtual runtime** and always runs the task with the lowest — approximating "everyone gets a fair share," weighted by nice value. In a red-black tree, so selection is O(log n). (Newer kernels use **EEVDF**, which improves latency fairness — worth knowing that CFS is being replaced.)
-
-**Real-time classes** (`SCHED_FIFO`, `SCHED_RR`) sit above and preempt everything normal — used in trading and audio, and dangerous because a spinning RT thread can lock out the kernel.
-
-**What matters for latency work:**
-- **CPU affinity / pinning** (`taskset`, `isolcpus`) keeps a thread on one core so its cache stays warm and it isn't migrated.
-- **NUMA** — memory attached to another socket is meaningfully slower. Pin memory with the thread.
-- **`cgroups` CPU quota** — in Kubernetes, a CPU limit is enforced by **throttling within a 100ms period**, so a bursty application can be throttled while showing low average CPU utilisation. This is one of the most common and most misdiagnosed container performance problems, and naming it is a strong practical signal.
-
----
-
-### Q6. [Intermediate] 🔥 What is a deadlock and how do you prevent one?
-
-**Strong answer covers Coffman's four necessary conditions** — mutual exclusion, hold-and-wait, no preemption, circular wait. **Break any one and deadlock is impossible.**
-
-**In practice, the one you break is circular wait:** impose a **global lock ordering** — always acquire locks in a consistent order (say, by memory address or ID). Simple, and it eliminates the entire class.
-
-**Alternatives:** `tryLock` with a timeout and backoff (breaks hold-and-wait); take one coarse lock instead of several; or avoid shared mutable state entirely (message passing, immutability).
-
-**Distinguish the neighbours, because they get conflated:**
-- **Livelock** — threads are active but making no progress (each politely backing off for the other).
-- **Starvation** — a thread never gets the resource because others keep winning.
-- **Priority inversion** — a low-priority thread holds a lock a high-priority thread needs, and a medium-priority thread preempts the low one, blocking the high one indefinitely. This is the **Mars Pathfinder** bug; the fix is priority inheritance.
-
-**How you'd diagnose it:** a thread dump — the JVM will explicitly report "Found one Java-level deadlock" with the cycle.
-
----
-
-### Q7. [Intermediate] Blocking vs non-blocking vs async I/O.
+<details><summary>Strong answer</summary>
 
 **Strong answer covers:**
-- **Blocking** — the thread sleeps until the operation completes. Simple, and costs a thread per concurrent operation.
-- **Non-blocking** — the call returns immediately with "would block"; you must poll or use readiness notification (`epoll`). One thread handles many descriptors, but you must not block it.
-- **Async (completion-based)** — you submit an operation and are notified when it's *done*, not when it's *ready*. `io_uring` on Linux, IOCP on Windows.
 
-**The distinction people miss — readiness vs completion:** `epoll` tells you *"you can read now without blocking"*; you still do the read yourself. `io_uring` does the read for you and hands you the result. That's why `epoll` never worked properly for **file** I/O — a regular file is always "ready," so readiness notification is meaningless, and reads still block. Completion-based APIs are what finally fixed async file I/O on Linux.
+- A process has its own virtual address space, file descriptor table and permissions; a thread shares all of those with the other threads in its process and owns only its stack, registers and program counter.
+- On Linux both are "tasks" to the scheduler, and `clone()` flags decide what is shared, so the line is softer than textbooks suggest.
+- Switching between threads of one process costs a register save and restore plus scheduler bookkeeping, about 1 to 2 microseconds.
+- Switching between processes adds a page-table switch, which throws away TLB entries.
+- The hidden cost is bigger than the switch itself: the new process starts with a cold TLB and cold caches and runs slowly for a while, and microbenchmarks don't show this.
 
-**Bring it up a layer:** the same tension resolves in the language runtime — goroutines and [[languages/01-java/02-jvm-and-concurrency/03-virtual-threads|virtual threads]] give you blocking-style *code* on non-blocking *execution*. The programming model and the execution model never had to match.
+**Follow-up:** If a context switch costs only a few microseconds, why do low-latency systems go out of their way to avoid one?
 
----
+**Detail worth adding:** When the latency budget is below a microsecond, a few microseconds is an eternity, and the cold-cache cost comes on top. That is the whole case for busy-spinning instead of blocking, for lock-free data structures, and for pinning a thread to one core so its cache stays warm.
 
-### Q8. [Intermediate] What actually happens when a program starts?
+**Revise:** [[os/02-processes-and-threads|Processes and Threads]], [[os/03-scheduling|Scheduling]].
 
-**Strong answer covers:** `fork()` duplicates the current process — with **copy-on-write**, so pages are shared until one side writes, which is what makes fork cheap despite copying an address space. Then `exec()` replaces the process image with a new program.
+</details>
 
-**Then:** the kernel maps the ELF segments, loads the **dynamic linker**, which resolves shared library dependencies and relocations (lazily by default, via the PLT/GOT — which is why the first call to a library function is slower). Then control passes to `_start` → runtime init → `main`.
+### Virtual memory and page faults
+<!-- q: interview id="17f75870" level="intermediate" hot="2" -->
 
-**Details worth adding:** the fork/exec split looks redundant but is elegant — between the two calls you're in a child process where you can freely set up redirections, close descriptors, and drop privileges before the new program exists. That's exactly how a shell implements pipes and `>` redirection. `posix_spawn` and `vfork` exist for when you don't need that and want to avoid duplicating a large address space.
+Explain virtual memory. What happens on a page fault?
 
----
+<details><summary>Strong answer</summary>
 
-### Q9. [Advanced] Why is `LD_PRELOAD` interesting, and what does that tell you about dynamic linking?
+**Strong answer covers:**
 
-**Strong answer covers:** `LD_PRELOAD` loads a library *before* all others, so its symbols win resolution. You can transparently replace `malloc`, `open`, or any libc function without recompiling anything.
+- Every process sees its own flat address space, and the MMU translates virtual addresses to physical ones through page tables, cached in the TLB.
+- This gives isolation (a process can't address another's memory), sharing (one physical copy of a shared library) and lets the OS move pages freely.
+- A minor fault is a page already in memory but not yet mapped in this process, such as the first touch of freshly allocated memory; it is cheap, with no disk access.
+- A major fault needs the page read from disk (swap or a memory-mapped file), so the process blocks on I/O and it is expensive.
+- An invalid address with nothing behind it ends in `SIGSEGV`.
 
-**Legitimate uses:** profilers and allocators (jemalloc, tcmalloc), `fakeroot`, network shims, debugging tools.
+**Follow-up:** When you call `malloc` for 1 GB, how much physical memory do you get straight away?
 
-**Security implication:** it's a classic persistence and privilege-escalation technique, which is why it's **ignored for setuid binaries** — otherwise any user could inject code into a root program.
+**Detail worth adding:** Almost none. `malloc` reserves virtual address space; physical pages arrive one by one on first touch, through minor faults. That is why a process's virtual size (VSZ) can be far above its resident size (RSS), why Linux can overcommit (and why the OOM killer exists), and why low-latency programs touch big buffers once at startup ("pre-faulting") so the faults don't land at an unpredictable moment later.
 
-**What it tells you about dynamic linking:** symbol resolution is a **runtime name lookup**, not a compile-time binding. That's the same property that makes shared libraries updatable without relinking, that makes symbol interposition possible, and that causes "wrong library version" dependency hell. Static linking trades all of that away for a bigger, self-contained, more predictable binary — which is exactly why Go defaults to static and why distroless container images work.
+**Revise:** [[os/04-virtual-memory|Virtual Memory]], [[os/05-memory-allocation|Memory Allocation]].
 
----
+</details>
 
-### Q10. [Intermediate] 🔥 What does "everything is a file" actually buy you?
+### What a system call costs
+<!-- q: interview id="e3aedd4d" level="intermediate" hot="2" -->
 
-**Strong answer covers:** files, pipes, sockets, devices, and even kernel state (`/proc`, `/sys`) are all accessed through **file descriptors** with the same small API — `read`, `write`, `close`, `select`/`epoll`.
+What is a system call, and why is it expensive?
 
-**What it buys:** composability. `epoll` works on sockets *and* pipes *and* timerfd *and* signalfd, so an event loop can wait on network I/O, timers, and signals in **one** call. Shell redirection and pipes work uniformly across every program ever written. A tool that reads stdin works on a file, a socket, or another program's output without knowing the difference.
+<details><summary>Strong answer</summary>
 
-**Where the abstraction leaks — and naming this is what separates a good answer:** an fd doesn't tell you message boundaries ([[networking/09-sockets-and-the-network-api|TCP is a byte stream]]), a successful `write` doesn't mean delivery, regular files are always "ready" so `epoll` is useless on them, and `open()` on a network filesystem can block for minutes in a way a local `open` never does. The uniform interface hides genuinely different failure modes, which is precisely where the hard bugs live.
+**Strong answer covers:**
+
+- A system call is a controlled jump from user mode into kernel mode: the CPU raises its privilege level, the kernel checks the arguments (it can't trust user pointers), does the work and returns.
+- The mode switch itself is fairly cheap with the `syscall` and `sysret` instructions, around 100 nanoseconds.
+- The real cost is indirect: it disturbs caches and branch predictors and may trigger a reschedule.
+- Since the Spectre and Meltdown fixes (KPTI), a system call also switches page tables, which made syscall-heavy programs noticeably slower again.
+
+**Follow-up:** If system calls are expensive, how do modern I/O interfaces reduce how many you make?
+
+**Detail worth adding:** By batching. The path runs `select` → `epoll` → `io_uring`: `epoll` stops you re-sending the whole list of descriptors each time, and `io_uring` lets you submit many operations through a ring buffer shared with the kernel, so in steady state there is no system call at all. It is also a good example of a security fix changing performance trade-offs.
+
+**Revise:** [[os/11-syscalls-interrupts-and-the-abi|Syscalls, Interrupts and the ABI]], [[networking/09-sockets-and-the-network-api|Sockets and the Network API]].
+
+</details>
+
+### The page cache and "no free memory"
+<!-- q: interview id="9051ae75" level="intermediate" hot="1" -->
+
+What's the page cache, and why does `free` show almost no free memory on a healthy Linux box?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- The kernel keeps file contents in otherwise unused RAM, so a read that hits the cache never touches the disk.
+- Writes go to the cache and are flushed later, so "the write returned" doesn't mean "the data is safe on disk"; that is what `fsync` is for.
+- Cache memory shows as used but can be reclaimed instantly, so you read the `available` column, not `free`: free RAM is wasted RAM.
+- Databases often bypass it with `O_DIRECT`, because they know their own access pattern better than the kernel's LRU does.
+
+**Follow-up:** How can the page cache get a container OOM-killed?
+
+**Detail worth adding:** Page cache counts against the container's cgroup memory limit, so an app that reads a lot of files can hit its limit with cache it never asked for. It is a confusing production failure. A related story is Postgres's 2018 "fsyncgate": a failed `fsync` could be reported once and then forgotten, so the data was never written and nobody knew.
+
+**Revise:** [[os/07-filesystems-and-storage|Filesystems and Storage]], [[os/13-isolation-and-containers|Isolation and Containers]].
+
+</details>
+
+## Scheduling and concurrency
+
+### How the scheduler picks what runs next
+<!-- q: interview id="8625cc1b" level="intermediate" hot="1" -->
+
+How does the Linux scheduler decide what runs next?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- CFS, the Completely Fair Scheduler, tracks each task's virtual runtime and always runs the one with the lowest, weighted by nice value.
+- Tasks sit in a red-black tree, so picking the next one is $O(\log n)$.
+- Newer kernels replace CFS with EEVDF, which is fairer about latency.
+- Real-time classes (`SCHED_FIFO`, `SCHED_RR`) preempt every normal task; they are used in trading and audio, and a spinning real-time thread can starve the whole machine.
+- For latency work: pin threads with `taskset` or `isolcpus` to keep caches warm, and keep memory on the same NUMA node as the thread.
+
+**Follow-up:** A Kubernetes pod shows low average CPU but bad latency spikes. What's a likely scheduler cause?
+
+**Detail worth adding:** CPU limits are enforced by cgroup throttling inside a 100 ms period. A bursty app uses its whole quota early in the period and then waits, throttled, for the rest of it, while its average CPU still looks low. It is one of the most common misdiagnosed container performance problems; the throttling counters (`nr_throttled`) show it.
+
+**Revise:** [[os/03-scheduling|Scheduling]], [[os/13-isolation-and-containers|Isolation and Containers]].
+
+</details>
+
+### Deadlock and how to prevent it
+<!-- q: interview id="5ac882c3" level="intermediate" hot="2" -->
+
+What is a deadlock, and how do you prevent one?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Coffman's four conditions must all hold: mutual exclusion, hold-and-wait, no preemption and circular wait; break any one and deadlock can't happen.
+- In practice you break circular wait with a global lock order: always take locks in the same order, for example by ID.
+- Other options: `tryLock` with a timeout and back-off (breaks hold-and-wait), one coarse lock instead of several, or no shared mutable state at all (message passing, immutable data).
+- It is told apart from its neighbours: livelock (busy but no progress), starvation (one thread never wins) and priority inversion.
+- It is diagnosed with a thread dump; the JVM even prints "Found one Java-level deadlock" with the cycle.
+
+**Follow-up:** What is priority inversion, and how is it fixed?
+
+**Detail worth adding:** A low-priority thread holds a lock a high-priority thread needs, and a medium-priority thread preempts the low one, so the high-priority thread waits indefinitely. It famously froze the Mars Pathfinder lander. The fix is priority inheritance: while the low-priority thread holds the lock, it runs at the waiting thread's priority.
+
+**Revise:** [[os/06-concurrency-primitives|Concurrency Primitives]].
+
+</details>
+
+## I/O and programs
+
+### Blocking, non-blocking and async I/O
+<!-- q: interview id="7d6f6561" level="intermediate" hot="1" -->
+
+Explain the difference between blocking, non-blocking and async I/O.
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Blocking: the thread sleeps until the operation finishes; it is simple, but you need one thread per concurrent operation.
+- Non-blocking: the call returns at once with "would block", and you wait for readiness with `epoll`, so one thread can serve many descriptors as long as it never blocks.
+- Async (completion-based): you submit the operation and are told when it is done, as with `io_uring` on Linux or IOCP on Windows.
+- The key difference is readiness versus completion: `epoll` says "you can read now", and you still do the read; `io_uring` does the read and hands you the result.
+
+**Follow-up:** Why did `epoll` never really work for regular files?
+
+**Detail worth adding:** A regular file always counts as "ready", so readiness tells you nothing and the read can still block on the disk. Completion-based interfaces like `io_uring` finally fixed async file I/O on Linux. One layer up, goroutines and Java's virtual threads give you blocking-style code running on non-blocking execution: the programming model and the execution model don't have to match.
+
+**Revise:** [[os/10-io-models|I/O Models]], [[languages/01-java/02-jvm-and-concurrency/03-virtual-threads|Virtual Threads]].
+
+</details>
+
+### What happens when a program starts
+<!-- q: interview id="1e14b5c8" level="intermediate" hot="1" -->
+
+What actually happens when a program starts on Linux?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- `fork()` copies the current process using copy-on-write, so pages are shared until one side writes, which keeps fork cheap.
+- `exec()` then replaces the process image with the new program.
+- The kernel maps the ELF segments and loads the dynamic linker, which resolves shared libraries and relocations, lazily by default through the PLT and GOT (so the first call to a library function is slower).
+- Control passes to `_start`, then runtime start-up, then `main`.
+
+**Follow-up:** Why split it into two calls, `fork` and `exec`, instead of one "start this program" call?
+
+**Detail worth adding:** Between the two calls you are in the child process before the new program exists, so you can set up redirections, close descriptors and drop privileges. That is exactly how a shell builds pipes and `>` redirection. When you don't need that gap, `posix_spawn` or `vfork` avoid copying a large address space.
+
+**Revise:** [[os/02-processes-and-threads|Processes and Threads]], [[os/11-syscalls-interrupts-and-the-abi|Syscalls, Interrupts and the ABI]].
+
+</details>
+
+### LD_PRELOAD and dynamic linking
+<!-- q: interview id="0dbc5f5b" level="advanced" hot="0" -->
+
+Why is `LD_PRELOAD` interesting, and what does it tell you about dynamic linking?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- `LD_PRELOAD` loads a library before all others, so its symbols win, and you can replace `malloc`, `open` or any libc function without recompiling.
+- Legitimate uses: profilers, other allocators (jemalloc, tcmalloc), `fakeroot`, network shims and debugging tools.
+- It is also a classic attacker technique for persistence and privilege escalation, which is why it is ignored for setuid programs.
+- It shows that symbol resolution is a name lookup at run time, not a binding fixed at compile time.
+
+**Follow-up:** What do you gain and lose by linking statically instead?
+
+**Detail worth adding:** The same run-time lookup is what lets you update a shared library without relinking, what makes interposition possible, and what causes "wrong library version" dependency hell. Static linking gives all that up for a bigger but self-contained, predictable binary, which is why Go links statically by default and why distroless container images work.
+
+**Revise:** [[os/11-syscalls-interrupts-and-the-abi|Syscalls, Interrupts and the ABI]].
+
+</details>
+
+### What "everything is a file" buys you
+<!-- q: interview id="d2ddf573" level="intermediate" hot="2" -->
+
+Unix says "everything is a file". What does that actually buy you?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Files, pipes, sockets, devices and even kernel state (`/proc`, `/sys`) are all used through file descriptors with the same small API: `read`, `write`, `close`, `epoll`.
+- One event loop can wait on network I/O, timers (`timerfd`) and signals (`signalfd`) in a single `epoll` call.
+- Shell pipes and redirection work the same for every program ever written.
+- A tool that reads standard input works on a file, a socket or another program's output without knowing the difference.
+
+**Follow-up:** Where does that abstraction leak?
+
+**Detail worth adding:** A descriptor doesn't tell you message boundaries (TCP is a byte stream), a successful `write` doesn't mean delivery, regular files are always "ready" so `epoll` is useless on them, and `open()` on a network filesystem can block for minutes where a local one never would. The same interface hides very different failure modes, and that is where the hard bugs live.
+
+**Revise:** [[os/10-io-models|I/O Models]], [[os/12-signals-and-ipc|Signals and IPC]], [[networking/09-sockets-and-the-network-api|Sockets and the Network API]].
+
+</details>

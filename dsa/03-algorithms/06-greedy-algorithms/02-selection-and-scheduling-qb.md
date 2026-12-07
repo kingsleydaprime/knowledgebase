@@ -1,3 +1,8 @@
+---
+id: f8c0b71f-5691-41b0-8ece-be800216f5b9
+kind: reference
+---
+
 # Selection & Scheduling — Question Bank
 
 Micro-questions over [[02-selection-and-scheduling|the selection and scheduling module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

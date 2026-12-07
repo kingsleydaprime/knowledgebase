@@ -32,9 +32,9 @@ And [[../09-graphs/03-subgraphs-trees-and-forests|the graphs folder]] defines a 
 
 One bank per lesson: micro-questions with the answers hidden behind toggles, for closed-book recall rather than reading. Method explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].
 
-- [[01-trees-qb|Trees]]
-- [[02-binary-trees-qb|Binary Trees]]
-- [[03-binary-search-trees-qb|Binary Search Trees]]
+- [[01-trees-qb|Trees: question bank]]
+- [[02-binary-trees-qb|Binary Trees: question bank]]
+- [[03-binary-search-trees-qb|Binary Search Trees: question bank]]
 - [[04-traversal/index|Traversal]] — banks for that folder's lessons
 
 ---

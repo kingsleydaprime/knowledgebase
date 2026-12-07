@@ -1,3 +1,8 @@
+---
+id: 57fccdab-e550-48e2-968b-90f4d7fdb400
+kind: reference
+---
+
 # Level-Order Traversal — Question Bank
 
 Micro-questions over [[02-level-order-traversal|the level-order traversal module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

@@ -1,3 +1,8 @@
+---
+id: 6af5c546-7c2f-4c71-9774-ff62ab81b4bf
+kind: reference
+---
+
 # Growth & Asymptotic Notation — Question Bank
 
 Micro-questions over [[01-growth-and-asymptotic-notation|the growth and asymptotics module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

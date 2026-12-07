@@ -1,3 +1,8 @@
+---
+id: cb66d11f-0666-4697-aea5-a131ccd06bc9
+kind: reference
+---
+
 # Binary Trees — Question Bank
 
 Micro-questions over [[02-binary-trees|the binary trees module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

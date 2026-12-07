@@ -1,3 +1,8 @@
+---
+id: 9a14113b-c6a4-490b-aecb-2a6acde6de1e
+kind: reference
+---
+
 # Tries / Prefix Trees — Question Bank
 
 Micro-questions over [[08-tries|the tries module]]. Answer in a full sentence before opening the toggle. Format explained in [[01-arrays-qb|the arrays bank]].

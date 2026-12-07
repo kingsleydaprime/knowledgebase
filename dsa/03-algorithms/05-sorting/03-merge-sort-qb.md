@@ -1,3 +1,8 @@
+---
+id: 14a1c21a-cf47-4142-8059-c6f341eb01f3
+kind: reference
+---
+
 # Merge Sort — Question Bank
 
 Micro-questions over [[03-merge-sort|the merge sort module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

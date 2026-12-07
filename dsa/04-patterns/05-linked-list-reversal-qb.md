@@ -1,3 +1,8 @@
+---
+id: 0a4ea73c-8244-4191-a152-ea0bf094fe94
+kind: reference
+---
+
 # Linked List Reversal — Question Bank
 
 Micro-questions over [[05-linked-list-reversal|the linked list reversal pattern]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

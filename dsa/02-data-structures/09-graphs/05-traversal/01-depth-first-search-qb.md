@@ -1,3 +1,8 @@
+---
+id: d3e5a83f-66df-40b3-81b9-0bb5e269c0ba
+kind: reference
+---
+
 # Depth-First Search — Question Bank
 
 Micro-questions over [[01-depth-first-search|the DFS module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].

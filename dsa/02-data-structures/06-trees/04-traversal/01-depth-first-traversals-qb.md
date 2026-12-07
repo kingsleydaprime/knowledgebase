@@ -1,3 +1,8 @@
+---
+id: b7729f4b-8129-4fe7-944b-db0f7a707428
+kind: reference
+---
+
 # Depth-First Traversals — Question Bank
 
 Micro-questions over [[01-depth-first-traversals|the depth-first traversals module]]. Answer in a full sentence before opening the toggle. Format explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].
