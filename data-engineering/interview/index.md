@@ -1,3 +1,8 @@
+---
+id: 501782b4-f0d4-4b6e-a563-696be5b5fe25
+kind: reference
+---
+
 # Data Engineering — Interview Prep
 
 From the [[data-engineering/index|data engineering course]].

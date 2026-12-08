@@ -66,3 +66,4 @@ The project-grounded high-throughput work — the strongest "real engineering" s
 - [[dsa/index|DSA]] — language-agnostic algorithms behind [[languages/01-java/01-language/04-collections|collections]]
 - [[concepts/02-design-patterns/index|design patterns]]
 - [[devops/03-docker/index|Docker]]
+- [[languages/01-java/interview/index|Java interview prep]]: what interviewers ask about all this.

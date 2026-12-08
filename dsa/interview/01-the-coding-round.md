@@ -1,5 +1,6 @@
 ---
 id: f3538426-e31d-4c84-8a96-6ffa49dbb66f
+kind: reference
 ---
 
 # DSA Interview — The Coding Round

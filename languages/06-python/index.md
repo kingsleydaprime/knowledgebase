@@ -127,4 +127,5 @@ Audited against the [roadmap.sh Python track](https://roadmap.sh/python) (August
 
 - [[languages/index|languages/]] — the domain index
 - [[backend/frameworks/index|Choosing a Python framework]]
+- [[languages/06-python/interview/index|Python interview prep]]: what interviewers ask about all this.
 - [[BUILD-PLAN|Build Plan]]

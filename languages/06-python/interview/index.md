@@ -1,3 +1,8 @@
+---
+id: cb6eeb54-8396-459a-8139-e82401522f5f
+kind: reference
+---
+
 # Python — Interview Prep
 
 From [[languages/06-python/index|the Python course]]. **Python interviews test the data model and the gotchas, not syntax** — and the questions cluster tightly, because the same handful of behaviours account for most real Python bugs.

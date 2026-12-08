@@ -1,3 +1,8 @@
+---
+id: 8f1826fd-2050-49a9-bdeb-ccbdae7326b0
+kind: reference
+---
+
 # Frontend — Interview Prep
 
 From [[frontend/index|frontend/]] and [[frontend/index|frontend]].

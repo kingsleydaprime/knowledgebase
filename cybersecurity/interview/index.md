@@ -1,3 +1,8 @@
+---
+id: 230a9ac5-eb34-498f-8b14-590a0c63609d
+kind: reference
+---
+
 # Cybersecurity — Interview Prep
 
 From the [[cybersecurity/index|Cybersecurity course]]. Covers both halves — offensive (how it's attacked) and defensive (how it's detected and stopped) — because interviews for either side probe the other.

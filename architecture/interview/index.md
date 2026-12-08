@@ -1,3 +1,8 @@
+---
+id: c4564702-d38c-4093-a145-43c9df6014e7
+kind: reference
+---
+
 # Architecture — Interview Prep
 
 From the [[architecture/index|Architecture course]]. Two rounds, tested very differently:

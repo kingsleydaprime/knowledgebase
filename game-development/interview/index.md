@@ -1,3 +1,8 @@
+---
+id: e35eaee4-e4b9-44a8-be89-634f5b4cdc2e
+kind: reference
+---
+
 # Game Development — Interview Prep
 
 From the [[game-development/index|game development course]].

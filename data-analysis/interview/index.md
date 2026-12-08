@@ -1,3 +1,8 @@
+---
+id: c77d8a24-7699-4e3e-94fe-983dd3413c94
+kind: reference
+---
+
 # Data Analysis — Interview Prep
 
 From the [[data-analysis/index|data analysis course]].

@@ -1,3 +1,8 @@
+---
+id: bad66ef1-1ef2-421b-88d2-bf0bfa624981
+kind: reference
+---
+
 # Hardware — Interview Prep
 
 From the [[hardware/index|Hardware & Embedded course]]. Two files: the electronics/embedded half, and the RF/IoT half.

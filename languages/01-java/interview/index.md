@@ -1,3 +1,8 @@
+---
+id: 2af5a138-b18e-47b0-8c12-eda43a50d440
+kind: reference
+---
+
 # Java — Interview Prep
 
 Question bank from the [[languages/01-java/index|Java course]], weighted toward what a **low-latency / systems** role screens for — that's the stated target in [[PRIMETECHIE|the Primetechie path]], and file 02 is where those interviews are actually won or lost.

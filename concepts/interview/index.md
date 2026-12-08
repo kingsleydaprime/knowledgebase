@@ -1,3 +1,8 @@
+---
+id: 1a9f007d-5f09-473e-9db5-29c0b4924f2d
+kind: reference
+---
+
 # Concepts — Interview Prep
 
 From [[concepts/index|concepts/]]. The framework-agnostic round: API design, auth, patterns, testing, code quality. These come up in nearly every backend interview regardless of stack.

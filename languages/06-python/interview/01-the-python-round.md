@@ -1,94 +1,114 @@
 ---
 id: cd24a204-81d3-4602-92a5-adcd2040a7ba
+kind: interview-bank
 ---
 
-# Python Interview — The Language Round
+# Python Interview Questions: The Language Round
 
-**Python interviews test the data model and the gotchas**, not syntax. If you can explain *why* the mutable default bug happens, you've demonstrated the model that every other answer depends on.
+Python interviews test the data model and the gotchas, not syntax. If you can explain *why* the mutable default bug happens, you've shown the model every other answer depends on. Each question links back to the note in [[languages/06-python/index|the Python course]] that teaches it.
 
-From [[languages/06-python/index|the Python course]] — each question maps to a note.
+## Objects and identity
 
----
+### The mutable default argument
+<!-- q: interview id="6e68d785" level="intermediate" hot="2" -->
 
-### Q1. [Beginner→Intermediate] 🔥 What's wrong with `def f(x, items=[])`?
+What's wrong with `def f(x, items=[])`?
 
-**Strong answer covers:** the default is evaluated **once, when `def` executes** — not per call. So one list is created at definition time and shared by every call, accumulating across them.
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- The default is evaluated once, when the `def` statement runs, not on every call.
+- So one list is created at definition time and shared by every call, and it keeps growing: `add(1)` gives `[1]`, then `add(2)` gives `[1, 2]`.
+- You can see it on the function object: `add.__defaults__` is `([1, 2],)`.
+- The fix: default to `items=None`, then `if items is None: items = []` inside the function.
+- The same trap freezes `datetime.now()` as a default at import time.
 
 ```python
 def add(x, items=[]):
     items.append(x); return items
 add(1)   # [1]
 add(2)   # [1, 2]   ← the same list
-add.__defaults__     # ([1, 2],) — it's an attribute of the function object
 ```
 
-**Fix:** `items=None`, then `if items is None: items = []`.
+**Follow-up:** Is this a wart in Python, or does it follow from something deeper?
 
-**Details that matter:**
-- The same trap catches `datetime.now()` as a default — frozen at import time
-- `@dataclass` **rejects** a mutable default outright (`use default_factory`) — a rare case of Python protecting you → [[languages/06-python/05-classes-and-the-object-model|note 05]]
+**Detail worth adding:** It follows from the model: `def` is an executable statement that builds a function *object*, everything in Python is an object, and defaults are just attributes of that object ([[languages/06-python/02-the-data-model|note 02]]). `@dataclass` refuses a mutable default outright and tells you to use `default_factory`, a rare case of Python protecting you ([[languages/06-python/05-classes-and-the-object-model|note 05]]).
 
-**The senior point:** this isn't a wart, it's a consequence of `def` being an executable statement that builds a function *object*. **Everything in Python is an object**, and defaults are just attributes → [[languages/06-python/02-the-data-model|note 02]].
+**Revise:** [[languages/06-python/04-functions-and-scope|Functions and Scope]].
 
----
+</details>
 
-### Q2. [Beginner→Intermediate] 🔥 `is` vs `==`.
+### is vs ==
+<!-- q: interview id="8428054f" level="intermediate" hot="2" -->
 
-**Strong answer covers:** `==` calls `__eq__` (equality); `is` compares identity. **Use `is` for `None`, `True`, `False` and sentinels — nothing else.**
+What's the difference between `is` and `==`?
 
-**The demonstration that shows you understand it:**
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- `==` calls `__eq__` and asks whether two values are equal.
+- `is` asks whether they are the same object (identity).
+- Use `is` only for `None`, `True`, `False` and your own sentinel objects.
+- `int("256") is int("256")` is `True` but `int("257") is int("257")` is `False`, because CPython caches the small integers −5 to 256.
+
 ```python
 a = int("257"); b = int("257"); a is b     # False
 a = int("256"); b = int("256"); a is b     # True  ← small-int cache (-5..256)
 ```
-And in a *script* (but not the REPL), `a = 257; b = 257; a is b` is **True** — because the compiler folds equal constants within one code object.
 
-**The senior point:** both behaviours are **unspecified implementation details** that differ between CPython versions and other interpreters. Code depending on them is broken by definition. Being able to name *both* mechanisms — the cache and constant folding — is what separates this from trivia → [[languages/06-python/19-practice-exercises-solutions|exercise 2]].
+**Follow-up:** In a script, `a = 257; b = 257; a is b` is `True`, but not in the REPL. Why, and what does that tell you?
 
----
+**Detail worth adding:** In a script the compiler folds equal constants within one code object into a single object; the REPL compiles each line separately. Both the cache and the folding are unspecified implementation details that differ between CPython versions and other interpreters, so code that depends on them is broken by definition. Naming *both* mechanisms is what lifts this above trivia ([[languages/06-python/19-practice-exercises-solutions|exercise 2]]).
 
-### Q3. [Intermediate] 🔥 Explain the GIL. Does it make threads useless?
+**Revise:** [[languages/06-python/02-the-data-model|The Data Model]].
 
-**Strong answer covers:** one lock must be held to execute Python bytecode, so **only one thread runs Python at a time per process.** It exists because CPython uses reference counting, and making every refcount update atomic would be slow and error-prone.
+</details>
 
-**The crucial qualifier: the GIL is released during I/O.** So:
+## Functions and iteration
 
-| Workload | Threads | Processes |
-|---|---|---|
-| **CPU-bound** | **No speedup — often slower** | True parallelism |
-| **I/O-bound** | **Near-linear speedup** | Also works, more overhead |
+### Generators
+<!-- q: interview id="a1d757b7" level="intermediate" hot="2" -->
 
-**Measured, 4× a tight numeric loop on a 4-core machine:** serial 2.81 s, 4 threads **5.76 s**, 4 processes 0.98 s. Threads made it **twice as slow as serial** — contention on top of no parallelism.
+What is a generator, and why would you use one?
 
-**Details that matter:**
-- NumPy, and well-behaved C extensions, **release the GIL** around heavy work — so "Python can't do parallel computation" is false; *pure* Python can't
-- **PEP 703** — free-threaded builds (experimental in 3.13) remove it, at some single-threaded cost, and every race threads always had becomes real
-- `asyncio` is a third option: one thread, cooperative, best for **many** concurrent I/O operations
+<details><summary>Strong answer</summary>
 
-**The senior point:** the right question is never "threads or processes" but **"what is this bound by?"** → [[languages/06-python/12-concurrency-and-the-gil|note 12]].
+**Strong answer covers:**
 
----
+- A function with `yield` returns an iterator; calling it runs nothing yet.
+- Each `next()` runs to the next `yield`, then freezes the whole frame (local variables and position) until it's asked again.
+- The win is memory: a list of 5 million squares takes 43,947,864 bytes; the generator expression takes 208 bytes, about 211,287 times less.
+- That's the difference between a script that runs and one the out-of-memory killer stops.
+- A generator can only be consumed once; looping over it a second time silently gives nothing, and the empty result shows up far from the cause.
 
-### Q4. [Intermediate] 🔥 Generators — what and why?
-
-**Strong answer covers:** a function with `yield` returns an iterator. Calling it executes nothing; each `next()` runs to the next `yield` and **freezes the entire frame** — locals and instruction pointer — until asked again.
-
-**Why it matters — memory:**
 ```python
 sys.getsizeof([x*x for x in range(5_000_000)])   # 43,947,864 bytes
 sys.getsizeof((x*x for x in range(5_000_000)))   #        208 bytes
 ```
-**211,287×.** That's the difference between a script that runs and one the OOM killer terminates.
 
-**The bug to raise unprompted:** a generator is consumed **once**. Iterating twice silently gives nothing the second time — and it shows up as an empty result far from the cause.
+**Follow-up:** What are generators good for beyond saving memory, and what do they cost you?
 
-**The senior point:** generators compose into pipelines with nothing buffered between stages — Unix pipes as a language feature. The costs: no `len()`, no indexing, one pass, and exceptions surface where it's *consumed* rather than defined → [[languages/06-python/06-iterators-generators-and-comprehensions|note 06]].
+**Detail worth adding:** They chain into pipelines with nothing buffered between stages, like Unix pipes built into the language. The costs: no `len()`, no indexing, only one pass, and an exception surfaces where the generator is *consumed*, not where it was defined.
 
----
+**Revise:** [[languages/06-python/06-iterators-generators-and-comprehensions|Iterators, Generators and Comprehensions]].
 
-### Q5. [Intermediate] Decorators — write one.
+</details>
 
-**Strong answer covers:** a function that takes a function and returns a replacement. `@d` is sugar for `f = d(f)`.
+### Write a decorator
+<!-- q: interview id="1e097c93" level="intermediate" hot="1" -->
+
+What is a decorator? Write one that retries a function a few times.
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- A decorator is a function that takes a function and returns a replacement; `@d` is shorthand for `f = d(f)`.
+- The wrapper takes `*args, **kwargs`, so it can wrap any signature.
+- It must `return` the wrapped function's result, or every decorated function returns `None`.
+- `@functools.wraps(func)` keeps the original name and docstring; without it, every frame in your tracebacks is called `wrapper`.
 
 ```python
 import functools
@@ -107,54 +127,109 @@ def retry(times=3):
     return decorator
 ```
 
-**Three details that make it correct rather than nearly correct:** `*args/**kwargs` so it wraps any signature; **`return`** the result (forgetting it makes every decorated function return `None`); and **`@functools.wraps`**, without which every frame in your tracebacks is called `wrapper`.
+**Follow-up:** When does a decorator's code run?
 
-**The senior point:** **decorators run at import time**, not call time — which is why `@app.route` registers a route when the module is imported, and why import order matters in web frameworks → [[languages/06-python/07-decorators-and-context-managers|note 07]].
+**Detail worth adding:** At import time, when the `def` it decorates runs, not when the function is called. That's why `@app.route` registers a route as soon as the module is imported, and why import order matters in web frameworks.
 
----
+**Revise:** [[languages/06-python/07-decorators-and-context-managers|Decorators and Context Managers]].
 
-### Q6. [Intermediate] EAFP vs LBYL — which and why?
+</details>
 
-**Strong answer covers:** *Easier to Ask Forgiveness than Permission* is the Pythonic default, and the reason is **correctness, not style**:
+## Writing safe code
 
-```python
-if os.path.exists(path):        # ✗ TOCTOU — the file can vanish between these lines
-    open(path)
-```
+### EAFP vs LBYL
+<!-- q: interview id="ccef84ae" level="intermediate" hot="1" -->
 
-The check-then-act version has a **race condition**. `try/except FileNotFoundError` has none, and it's faster on the success path. In a security context, time-of-check-to-time-of-use is an exploitable bug class → [[cybersecurity/06-attacks-and-threats/index|attacks]].
+EAFP vs LBYL: which do you use, and why?
 
-**The follow-up worth pre-empting — what's wrong with `except: pass`:** it catches `KeyboardInterrupt` and `SystemExit` (which sit outside `Exception` deliberately), swallows your own typos, and discards the evidence. If you must continue, `except Exception:` with `log.exception(...)` — which records the full traceback → [[languages/06-python/09-errors-and-exceptions|note 09]].
+<details><summary>Strong answer</summary>
 
----
+**Strong answer covers:**
 
-### Q7. [Intermediate] What do type hints actually do?
+- EAFP ("easier to ask forgiveness than permission": just try it and catch the error) is the Pythonic default.
+- The reason is correctness, not style: LBYL ("look before you leap") checks first, then acts.
+- `if os.path.exists(path): open(path)` has a race: the file can vanish between the two lines (time-of-check to time-of-use, TOCTOU).
+- `try: open(path)` with `except FileNotFoundError` has no race, and it's faster when the file is there.
+- In security, TOCTOU is an exploitable class of bug ([[cybersecurity/06-attacks-and-threats/index|attacks]]).
 
-**Strong answer covers:** **nothing at runtime.** They're erased as far as execution is concerned — `calculate(  "100" )` on an `int` parameter runs happily. They exist for **static checkers, editors and readers**.
+**Follow-up:** What's wrong with `except: pass`?
 
-**The consequence:** data crossing a boundary — an API response, a form, a file — is unchecked whatever you annotated. **Validate at the boundary** with Pydantic, then the type is earned → [[backend/frameworks/fastapi/01-fastapi|FastAPI]].
+**Detail worth adding:** A bare `except` also catches `KeyboardInterrupt` and `SystemExit`, which sit outside `Exception` on purpose, so Ctrl-C stops working. It swallows your own typos and throws away the evidence. If you must carry on, write `except Exception:` with `log.exception(...)`, which records the full traceback.
 
-**Details that matter:** modern spellings (`list[str]`, `X | None`) over `List`/`Optional`; `Protocol` for structural typing, which fits duck-typed code far better than an ABC; `Any` disables checking and spreads — prefer `object` and narrow.
+**Revise:** [[languages/06-python/09-errors-and-exceptions|Errors and Exceptions]].
 
-**The senior point, and the practical one:** adopt incrementally. **Turning on `--strict` across a large untyped codebase produces thousands of errors, nobody triages them, and the tool gets removed** — the same alert-fatigue failure as everywhere else → [[languages/06-python/08-typing-and-type-hints|note 08]].
+</details>
 
----
+### What type hints do
+<!-- q: interview id="8f33d5ff" level="intermediate" hot="1" -->
 
-### Q8. [Advanced] Why is Python slow, and what do you do about it?
+What do type hints actually do?
 
-**Strong answer covers** the four structural costs: every value is a **heap object** (a Python `int` is 28+ bytes behind a pointer, destroying cache locality), **dynamic dispatch** on every operation, **attribute lookup is a dict lookup**, and per-bytecode interpreter overhead. **10–100× slower than C on tight numeric loops** — and ~0× on I/O-bound work.
+<details><summary>Strong answer</summary>
 
-**The ordered response, which is the actual answer:**
-1. **Fix the algorithm.** An O(n²) loop isn't rescued by a faster language
-2. **Fix the I/O** — most "slow Python" in production is an N+1 query or serial network calls
-3. **Use the built-ins** — they run in C; the interpreter loop is the cost
-4. **Cache** — `@functools.cache`
-5. **Move the hot loop out of Python** — NumPy/Polars vectorisation is the ecosystem's whole strategy, and it releases the GIL
-6. **Change interpreter** — PyPy; and **upgrading CPython is the cheapest optimisation available** (3.11 was ~25% faster than 3.10)
+**Strong answer covers:**
 
-**The senior point:** *"measure first"* — and naming the tool (`cProfile`, then `line_profiler` on the hot function) is what makes that more than a slogan → [[languages/06-python/14-performance-and-the-runtime|note 14]].
+- Nothing at runtime: calling a function with `"100"` for an `int` parameter runs happily.
+- They exist for static checkers, editors and human readers.
+- So data crossing a boundary (an API response, a form, a file) is unchecked, whatever you annotated; validate it at the boundary with Pydantic, as [[backend/frameworks/fastapi/01-fastapi|FastAPI]] does.
+- Use the modern spellings (`list[str]`, `X | None`) and `Protocol` for structural typing, which fits duck-typed code better than an abstract base class.
+- `Any` turns checking off and spreads; prefer `object` and narrow it.
 
----
+**Follow-up:** You join a big untyped codebase. Do you turn on `mypy --strict`?
+
+**Detail worth adding:** Not across the whole thing at once. That produces thousands of errors that nobody triages, and the tool gets removed: the same alert-fatigue failure as everywhere else. Adopt it gradually: check new and touched modules strictly, and tighten the rest module by module.
+
+**Revise:** [[languages/06-python/08-typing-and-type-hints|Typing and Type Hints]].
+
+</details>
+
+## Performance and concurrency
+
+### The GIL
+<!-- q: interview id="6b7c040e" level="intermediate" hot="2" -->
+
+Explain the GIL. Does it make threads useless?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- The global interpreter lock must be held to run Python bytecode, so only one thread runs Python at a time in a process.
+- It exists because CPython uses reference counting, and making every count update atomic would be slow and error-prone.
+- The GIL is released during I/O, so threads give a near-linear speedup on I/O-bound work.
+- On CPU-bound work threads give no speedup, often worse: 4 copies of a tight loop on 4 cores took 2.81 s serially, 5.76 s with 4 threads, and 0.98 s with 4 processes.
+- NumPy and well-behaved C extensions release the GIL around heavy work, so "Python can't compute in parallel" is false; *pure* Python can't.
+
+**Follow-up:** So how do you choose between threads, processes and asyncio?
+
+**Detail worth adding:** Ask what the work is bound by. CPU-bound: processes (or NumPy). I/O-bound: threads, or `asyncio` (one thread, cooperative) when there are *many* concurrent I/O operations. And note PEP 703: free-threaded builds (experimental in 3.13) remove the GIL at some single-threaded cost, and every race threads always had becomes real.
+
+**Revise:** [[languages/06-python/12-concurrency-and-the-gil|Concurrency and the GIL]].
+
+</details>
+
+### Why Python is slow
+<!-- q: interview id="bd809081" level="advanced" hot="1" -->
+
+Why is Python slow, and what do you do about it?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Every value is a heap object behind a pointer (a Python `int` is 28+ bytes), which destroys cache locality.
+- Every operation is dispatched dynamically, attribute lookup is a dict lookup, and each bytecode pays interpreter overhead.
+- The result is 10–100 times slower than C on tight numeric loops, and almost no difference on I/O-bound work.
+- Fix in order: the algorithm first (an O(n²) loop isn't rescued by a faster language), then the I/O (most slow production Python is an N+1 query or serial network calls).
+- Then use the built-ins (they run in C), cache (`@functools.cache`), and move the hot loop out of Python with NumPy or Polars, which also release the GIL.
+
+**Follow-up:** How do you find what to fix, and what's the cheapest speed-up of all?
+
+**Detail worth adding:** Measure first, and name the tools: `cProfile` to find the hot function, then `line_profiler` on it. The cheapest speed-up is upgrading CPython (3.11 was about 25% faster than 3.10); after that, trying PyPy.
+
+**Revise:** [[languages/06-python/14-performance-and-the-runtime|Performance and the Runtime]].
+
+</details>
 
 ## Related
 <!-- bite: cd61b12a-74f2-4cba-9ff8-cb6b890fd48d -->

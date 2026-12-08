@@ -1,3 +1,8 @@
+---
+id: 97d4b1e3-6cbf-4e96-bb63-211eefdc19f4
+kind: reference
+---
+
 # DSA — Interview Prep
 
 From [[dsa/index|the DSA course]] and [[dsa/04-patterns/index|the 15 patterns]]. This folder is about **how to run a coding interview**, not about grinding more problems — the problems live in [[dsa/neetcode-150/interview-playbook|the NeetCode playbook]].

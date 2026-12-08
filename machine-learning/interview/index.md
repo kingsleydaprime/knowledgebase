@@ -1,3 +1,8 @@
+---
+id: 44cdf85b-3d7c-456d-838a-9650268dc149
+kind: reference
+---
+
 # Machine Learning — Interview Prep
 
 Questions and strong answers for machine learning and data science interviews, from the [[machine-learning/index|Machine Learning]] and [[data-science/index|Data Science]] subjects.

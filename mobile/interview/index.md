@@ -1,3 +1,8 @@
+---
+id: f96bd0b4-a732-493f-938f-1b6de1293330
+kind: reference
+---
+
 # Mobile — Interview Prep
 
 From the [[mobile/index|mobile course]].

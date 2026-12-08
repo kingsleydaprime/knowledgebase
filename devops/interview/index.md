@@ -1,3 +1,8 @@
+---
+id: f459a2bf-963e-4436-b353-5dee181e803a
+kind: reference
+---
+
 # DevOps — Interview Prep
 
 From the [[devops/index|DevOps course]]. Weighted toward Linux, containers, and operations — the parts that come up in **backend and platform interviews**, not just dedicated SRE roles.

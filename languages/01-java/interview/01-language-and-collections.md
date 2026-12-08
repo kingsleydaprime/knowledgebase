@@ -1,107 +1,242 @@
 ---
 id: d8d82e00-d0b9-4352-a4a3-d0a50078c1aa
+kind: interview-bank
 ---
 
-# Java Interview — Language & Collections
+# Java Interview Questions: Language and Collections
 
-From [[languages/01-java/01-language/index|01-language/]]. The screening round — get these fast and clean so the conversation can move to the interesting parts.
+This is the screening round: equality, strings, the collections, generics, modern Java and error handling. Get these fast and clean so the conversation can move on to the interesting parts.
 
-🔥 marks questions that come up constantly.
+## Equality and strings
 
----
+### == vs equals
+<!-- q: interview id="39951d65" level="beginner" hot="2" -->
 
-### Q1. [Beginner] 🔥 `==` vs `.equals()`, and what's the contract you must not break?
+What's the difference between `==` and `.equals()`, and what contract must you not break?
 
-**Strong answer covers:** `==` compares references for objects (identity), values for primitives. `.equals()` compares logical equality as the class defines it.
+<details><summary>Strong answer</summary>
 
-**The contract, which is the actual question:** if you override `equals`, you **must** override `hashCode`, because "equal objects must have equal hash codes." Break it and your object silently misbehaves in every `HashMap` and `HashSet` — you put it in, then can't find it, because lookup goes to a different bucket. It's silent data loss, not an exception.
+**Strong answer covers:**
 
-**Detail worth adding:** `equals` must also be reflexive, symmetric, transitive, and consistent. The classic symmetry violation is a subclass adding a field to the comparison, so `a.equals(b)` and `b.equals(a)` disagree. `record` types generate both correctly, which is one good reason to reach for them.
+- For objects, `==` compares references (is it the same object); for primitives it compares values.
+- `.equals()` compares logical equality, the way the class defines it.
+- If you override `equals`, you must override `hashCode`, because equal objects must have equal hash codes.
+- Break that and the object silently misbehaves in every `HashMap` and `HashSet`: you put it in and can't find it, because lookup goes to a different bucket. It's silent data loss, not an exception.
+- `equals` must also be reflexive, symmetric, transitive and consistent; a subclass that adds a field to the comparison is the classic symmetry break.
 
-**The Integer cache trap:** `Integer a = 127, b = 127; a == b` is `true`; at `128` it's `false`, because `Integer.valueOf` caches −128..127. Never compare boxed types with `==`.
+**Follow-up:** `Integer a = 127, b = 127;` gives `a == b` as `true`. What happens at 128, and why?
 
----
+**Detail worth adding:** At 128 it's `false`. `Integer.valueOf` caches the boxed values −128 to 127, so small values share one object and larger ones don't. Never compare boxed types with `==`. `record` types generate `equals` and `hashCode` correctly, which is one good reason to reach for them.
 
-### Q2. [Beginner] 🔥 `ArrayList` vs `LinkedList` — when would you actually use `LinkedList`?
+**Revise:** [[languages/01-java/01-language/02-oop|Object-Oriented Programming in Java]].
 
-**Strong answer covers:** `ArrayList` is a backing array — O(1) random access, O(n) middle insert, amortised O(1) append (with a resize-and-copy at the boundary). `LinkedList` is a doubly-linked list — O(1) insert/remove *given a node*, but O(n) to *find* it, and O(n) random access.
+</details>
 
-**The honest answer, and the one that scores:** **almost never.** Even for frequent middle inserts, `ArrayList` usually wins because its elements are contiguous, so it's cache-friendly, while `LinkedList` chases pointers all over the heap and carries a node object of overhead per element. The theoretical complexity favours `LinkedList`; the memory hierarchy overrules it. If you need queue semantics, use `ArrayDeque` — it beats both.
+### String immutability and interning
+<!-- q: interview id="bddcded5" level="intermediate" hot="1" -->
 
-**This is a mechanical-sympathy question in disguise.** Saying "O(1) insert so LinkedList" is the wrong answer; saying "big-O ignores the constant factor and cache behaviour dominates at realistic sizes" is the right one.
+Why is `String` immutable, and what's the interning trap?
 
----
+<details><summary>Strong answer</summary>
 
-### Q3. [Intermediate] 🔥 How does `HashMap` work internally?
+**Strong answer covers:**
 
-**Strong answer covers:** an array of buckets; index = `hash(key)` spread and masked to the table size. Collisions chain in a linked list, and **since Java 8 a bucket converts to a red-black tree at 8 entries** (back to a list at 6), so worst-case lookup degrades to O(log n) rather than O(n). Resize doubles the table at the load factor (0.75) and rehashes.
+- An immutable string is safe to share across threads without locks.
+- It's safe as a `HashMap` key, because its hash can't change and can be cached.
+- It can be passed around without defensive copies.
+- String literals are interned in a pool, so identical literals are the same object.
+- That's why `==` seems to work on strings and then breaks once a string comes from user input or runtime concatenation; always use `.equals()`.
 
-**Detail worth adding:** the table size is always a power of two so the index is a cheap `hash & (n-1)` rather than a modulo. And `HashMap` applies its own spreading function (`h ^ (h >>> 16)`) because a bad `hashCode` that only varies in high bits would otherwise collide constantly.
+**Follow-up:** What's wrong with building a string with `+` inside a loop?
 
-**The security angle:** the treeify behaviour was added partly to blunt **hash-collision DoS**, where an attacker submits keys engineered to land in one bucket and turns every lookup into O(n).
+**Detail worth adding:** Each `+` makes a new string and copies the old one, so the loop is O(n²); use a `StringBuilder`. Since Java 9, `+` compiles to `invokedynamic` with `StringConcatFactory`, which is faster than the old `StringBuilder` translation, but it still isn't free in a loop.
 
-**The concurrency trap:** a `HashMap` resized concurrently by two threads could historically form a **circular linked list**, making a subsequent `get` spin forever at 100% CPU. Not a data race you'll ever see in a test — use `ConcurrentHashMap`.
+**Revise:** [[languages/01-java/01-language/08-core-apis|Core APIs]].
 
----
+</details>
 
-### Q4. [Intermediate] Checked vs unchecked exceptions — what's your actual policy?
+## Collections
 
-**Strong answer covers:** checked extend `Exception` and must be declared or caught; unchecked extend `RuntimeException` and needn't be. The intent was "checked = recoverable."
+### ArrayList vs LinkedList
+<!-- q: interview id="44e254af" level="beginner" hot="2" -->
 
-**Have an opinion, because they're asking for one:** checked exceptions largely failed in practice — they don't compose with lambdas/streams, they leak implementation details up through interfaces, and they push people into `catch (Exception e) {}`. Most modern Java leans unchecked, with checked reserved for genuinely recoverable, caller-actionable conditions. Spring and most modern libraries wrap checked exceptions into unchecked ones for exactly this reason.
+`ArrayList` vs `LinkedList`: when would you actually use `LinkedList`?
 
-**The rules regardless of policy:** never swallow an exception silently; always preserve the cause when wrapping (`new XException(msg, e)`) or you destroy the stack trace; don't use exceptions for control flow (they're expensive, mostly from stack-trace capture).
+<details><summary>Strong answer</summary>
 
----
+**Strong answer covers:**
 
-### Q5. [Intermediate] 🔥 What does `final` mean in each place it can appear?
+- `ArrayList` is backed by an array: O(1) random access, O(n) insert in the middle, and amortised O(1) append (with a resize and copy now and then).
+- `LinkedList` is a doubly linked list: O(1) insert or remove *once you have the node*, but O(n) to find it and O(n) random access.
+- The honest answer is almost never.
+- Even with many middle inserts, `ArrayList` usually wins, because its elements sit next to each other in memory (cache-friendly), while `LinkedList` chases pointers across the heap and carries a node object per element.
+- For queue behaviour, use `ArrayDeque`, which beats both.
 
-**Strong answer covers:** `final` **variable** = can't be reassigned (**but the object it points at is still mutable** — `final List` can still be `add`ed to; this is the distinction they're testing). `final` **method** = can't be overridden. `final` **class** = can't be extended.
+**Follow-up:** Big-O says `LinkedList` insert is O(1). Why doesn't that win?
 
-**Detail worth adding:** `final` fields have a real **memory-model** guarantee — a properly constructed object's final fields are visible to other threads without synchronisation, provided the reference doesn't escape during construction. That's why immutability is a genuine concurrency strategy rather than just a style preference. → [[languages/01-java/02-jvm-and-concurrency/01-jvm-internals|JVM internals]]
+**Detail worth adding:** Big-O ignores constant factors, and at realistic sizes the memory hierarchy dominates: a cache miss on every node costs far more than shifting a contiguous block. Saying "O(1) insert, so LinkedList" is the wrong answer; this is a mechanical-sympathy question in disguise.
 
----
+**Revise:** [[languages/01-java/01-language/04-collections|The Collections Framework]].
 
-### Q6. [Intermediate] Explain generics and type erasure. What does erasure cost you?
+</details>
 
-**Strong answer covers:** generics are compile-time only — the compiler checks types and inserts casts, then **erases** the parameter to its bound (usually `Object`). `List<String>` and `List<Integer>` are the same class at runtime.
+### How HashMap works
+<!-- q: interview id="23cd35e6" level="intermediate" hot="2" -->
 
-**What erasure costs:** you can't do `new T[]`, can't `instanceof List<String>`, can't overload on `List<String>` vs `List<Integer>` (same erased signature), and you need `Class<T>` tokens or a `TypeReference` to recover type info at runtime (which is why Jackson's API looks the way it does).
+How does `HashMap` work internally?
 
-**Why they did it:** migration compatibility — pre-generics code had to keep working. A deliberate trade of runtime power for adoption, and worth naming as such.
+<details><summary>Strong answer</summary>
 
-**Bonus — PECS:** `? extends T` to read (Producer), `? super T` to write (Consumer). "Producer Extends, Consumer Super."
+**Strong answer covers:**
 
----
+- It's an array of buckets; a key's bucket is its hash, spread and masked to the table size.
+- Collisions chain in a linked list, and since Java 8 a bucket turns into a red-black tree at 8 entries (back to a list at 6), so the worst-case lookup is O(log n), not O(n).
+- When the size passes the load factor (0.75), the table doubles and every entry is rehashed.
+- The table size is always a power of two, so the index is a cheap `hash & (n-1)` instead of a modulo.
+- `HashMap` mixes the hash with `h ^ (h >>> 16)`, because a `hashCode` that only varies in its high bits would otherwise collide all the time.
 
-### Q7. [Intermediate] 🔥 What's the difference between a stream and a collection, and when do streams hurt?
+**Follow-up:** Why shouldn't two threads share a plain `HashMap`, and why were the tree buckets added?
 
-**Strong answer covers:** a collection *holds* elements; a stream *describes a computation over* them. Streams are lazy (nothing happens until a terminal operation), single-use, and don't mutate the source.
+**Detail worth adding:** Historically, two threads resizing at once could form a circular linked list, so a later `get` spun forever at 100% CPU, a bug you'll never see in a test; use `ConcurrentHashMap`. The tree buckets were added partly to blunt hash-collision denial of service, where an attacker sends keys built to land in one bucket and turns every lookup into O(n).
 
-**When they hurt — have a real answer here:** on hot paths, streams allocate (lambdas, boxed values, intermediate objects) and are harder for the JIT to inline than a plain loop, so a tight numeric loop is usually faster written plainly. And `parallelStream()` is a trap — it uses the common `ForkJoinPool`, so one slow parallel stream can starve every other user of it, and it only pays off with large datasets and genuinely CPU-bound, side-effect-free work.
+**Revise:** [[languages/01-java/01-language/04-collections|The Collections Framework]].
 
-**Given a low-latency target, say this:** in allocation-sensitive code you avoid streams on the hot path entirely, for the same reason you avoid boxing — it's GC pressure, and GC pressure is p99 latency. → [[languages/01-java/02-jvm-and-concurrency/01-jvm-internals|GC]]
+</details>
 
----
+### Streams vs collections
+<!-- q: interview id="92ea67ad" level="intermediate" hot="2" -->
 
-### Q8. [Intermediate] What are records, sealed types, and pattern matching for?
+What's the difference between a stream and a collection, and when do streams hurt?
 
-**Strong answer covers:** `record` = a transparent immutable data carrier, with generated constructor/accessors/`equals`/`hashCode`/`toString`. `sealed` = an explicitly closed set of permitted subtypes. Pattern matching (`instanceof` patterns, switch patterns) destructures them.
+<details><summary>Strong answer</summary>
 
-**The point they're driving at:** together these bring **algebraic data types** and exhaustive matching to Java. Sealed + switch patterns means the *compiler* tells you when you've missed a case — which turns a class of runtime bug into a compile error, and makes modelling a domain as data far more pleasant than the visitor-pattern gymnastics it used to require. → [[languages/01-java/01-language/07-modern-java|modern java]]
+**Strong answer covers:**
 
----
+- A collection *holds* elements; a stream *describes a computation* over them.
+- Streams are lazy (nothing runs until a terminal operation), single-use, and don't change the source.
+- On hot paths, streams allocate (lambdas, boxed values, intermediate objects) and are harder for the JIT to inline, so a tight numeric loop is usually faster as a plain loop.
+- `parallelStream()` uses the shared common `ForkJoinPool`, so one slow parallel stream can starve every other user of it.
+- Parallel streams only pay off on large data with CPU-bound work that has no side effects.
 
-### Q9. [Beginner→Intermediate] String immutability — why, and what's the interning trap?
+**Follow-up:** You're writing low-latency code. Would you use streams on the hot path?
 
-**Strong answer covers:** `String` is immutable, so it's safe to share across threads, safe as a `HashMap` key (its hash can be cached), and safe to pass without defensive copying. String literals are **interned** in a pool, so identical literals are the same object — which is exactly why `==` sometimes appears to work on strings and then breaks the moment a string comes from user input or concatenation at runtime. Always `.equals()`.
+**Detail worth adding:** No. In allocation-sensitive code you keep streams off the hot path for the same reason you avoid boxing: every allocation is GC pressure, and GC pressure shows up as p99 latency. See [[languages/01-java/02-jvm-and-concurrency/01-jvm-internals|JVM internals]] for the GC side.
 
-**Detail worth adding:** string concatenation in a loop creates a new object each iteration (O(n²)); use `StringBuilder`. Since Java 9, `+` on strings compiles to `invokedynamic` with `StringConcatFactory`, which is faster than the old `StringBuilder` desugaring — but still not free in a loop.
+**Revise:** [[languages/01-java/01-language/05-functional-programming|Functional Programming]].
 
----
+</details>
 
-### Q10. [Advanced] Why is `Optional` recommended as a return type but not a field or parameter?
+## Types and modern Java
 
-**Strong answer covers:** `Optional` was designed to express "this method may not return a value" at the API boundary, so callers can't ignore it the way they ignore the possibility of `null`. As a **field** it's wasteful (an extra object per instance) and isn't `Serializable`. As a **parameter** it just moves the null check without removing it — callers now have to construct an `Optional` to pass nothing.
+### What final means
+<!-- q: interview id="d8ff68a0" level="intermediate" hot="2" -->
 
-**The anti-patterns to name:** `optional.get()` without `isPresent()` is just a worse NPE; `Optional.of(maybeNull)` throws (use `ofNullable`); and returning `Optional<List<T>>` is almost always wrong — return an empty list.
+What does `final` mean in each place it can appear?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- A `final` variable can't be reassigned.
+- The object it points at can still change: a `final List` can still be added to, and that's the distinction they're testing.
+- A `final` method can't be overridden.
+- A `final` class can't be extended.
+
+**Follow-up:** Does `final` have anything to do with threads?
+
+**Detail worth adding:** Yes. The Java memory model guarantees that a properly constructed object's `final` fields are visible to other threads without synchronisation, as long as the reference doesn't escape during construction. That's why immutability is a real concurrency strategy, not just a style preference.
+
+**Revise:** [[languages/01-java/01-language/01-fundamentals|Java Fundamentals]], [[languages/01-java/02-jvm-and-concurrency/01-jvm-internals|JVM Internals]].
+
+</details>
+
+### Generics and type erasure
+<!-- q: interview id="2d03b264" level="intermediate" hot="1" -->
+
+Explain generics and type erasure. What does erasure cost you?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Generics are compile-time only: the compiler checks types and inserts casts, then erases the type parameter to its bound (usually `Object`).
+- So `List<String>` and `List<Integer>` are the same class at runtime.
+- You can't write `new T[]` or `instanceof List<String>`, and you can't overload on `List<String>` vs `List<Integer>`, because the erased signatures match.
+- To get type information at runtime you need a `Class<T>` token or a `TypeReference`, which is why Jackson's API looks the way it does.
+- It was done for migration: pre-generics code had to keep working, a deliberate trade of runtime power for adoption.
+
+**Follow-up:** When do you write `? extends T` and when `? super T`?
+
+**Detail worth adding:** PECS: Producer Extends, Consumer Super. Use `? extends T` when you only read `T`s out of the collection, and `? super T` when you only put `T`s in. For example, `Collections.copy(List<? super T> dest, List<? extends T> src)`.
+
+**Revise:** [[languages/01-java/01-language/03-generics|Generics]].
+
+</details>
+
+### Records, sealed types and pattern matching
+<!-- q: interview id="6f6a310e" level="intermediate" hot="1" -->
+
+What are records, sealed types and pattern matching for?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- A `record` is an immutable data carrier, with the constructor, accessors, `equals`, `hashCode` and `toString` generated.
+- A `sealed` type lists exactly which subtypes are allowed.
+- Pattern matching (`instanceof` patterns and switch patterns) takes values apart by their shape.
+- Together they bring algebraic data types and exhaustive matching to Java.
+
+**Follow-up:** What does "exhaustive" buy you in practice?
+
+**Detail worth adding:** With a sealed type and a switch over it, the *compiler* tells you when you've missed a case, so a whole class of runtime bug becomes a compile error. Add a new subtype and every switch that doesn't handle it stops compiling. Modelling a domain as data this way is far more pleasant than the visitor-pattern gymnastics it used to need.
+
+**Revise:** [[languages/01-java/01-language/07-modern-java|Modern Java]].
+
+</details>
+
+## Errors and missing values
+
+### Checked vs unchecked exceptions
+<!-- q: interview id="3d296157" level="intermediate" hot="1" -->
+
+Checked vs unchecked exceptions: what's your actual policy?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Checked exceptions extend `Exception` and must be declared or caught; unchecked ones extend `RuntimeException` and needn't be. The intent was "checked means recoverable".
+- Have an opinion: checked exceptions largely failed in practice, because they don't work with lambdas and streams, leak implementation details through interfaces, and push people into `catch (Exception e) {}`.
+- Most modern Java leans unchecked, keeping checked for conditions the caller can really act on; Spring wraps checked exceptions into unchecked ones for this reason.
+- Whatever the policy, never swallow an exception silently.
+
+**Follow-up:** What else goes wrong with exceptions regardless of checked or unchecked?
+
+**Detail worth adding:** Losing the cause: when you wrap, always pass it on (`new XException(msg, e)`), or you destroy the original stack trace. And don't use exceptions for control flow; they're expensive, mostly because capturing the stack trace is.
+
+**Revise:** [[languages/01-java/01-language/06-exceptions|Exceptions]].
+
+</details>
+
+### Where Optional belongs
+<!-- q: interview id="40e77d8b" level="advanced" hot="1" -->
+
+Why is `Optional` recommended as a return type but not as a field or a parameter?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- `Optional` was designed to say "this method may not return a value" at an API boundary, so callers can't ignore it the way they ignore a possible `null`.
+- As a field it's wasteful (an extra object per instance) and isn't `Serializable`.
+- As a parameter it only moves the null check: callers now have to build an `Optional` just to pass nothing.
+- Returning `Optional<List<T>>` is almost always wrong; return an empty list instead.
+
+**Follow-up:** What are the common ways people misuse `Optional`?
+
+**Detail worth adding:** Calling `optional.get()` without checking is just a worse `NullPointerException`. `Optional.of(maybeNull)` throws on null, so use `Optional.ofNullable`. Prefer `orElse`, `orElseGet` (when the default is expensive to build), `map` and `orElseThrow` over `isPresent()` followed by `get()`.
+
+**Revise:** [[languages/01-java/01-language/05-functional-programming|Functional Programming]].
+
+</details>

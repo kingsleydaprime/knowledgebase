@@ -1,3 +1,8 @@
+---
+id: 89f09f68-82fa-478f-b95e-a10b5c923390
+kind: reference
+---
+
 # Networking — Interview Prep
 
 Question bank drawn from [[networking/index|the networking course]]. Format follows the arete interview notes: the question, what a **strong answer covers**, and the **detail worth adding** that separates a memorised answer from an understood one.

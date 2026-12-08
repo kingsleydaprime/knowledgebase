@@ -1,3 +1,8 @@
+---
+id: 25a92509-a3a2-4e93-be33-25764873964d
+kind: reference
+---
+
 # Web3 — Interview Prep
 
 From the [[web3/index|web3 course]].
