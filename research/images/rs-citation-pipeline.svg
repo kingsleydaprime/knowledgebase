@@ -1,0 +1,51 @@
+<svg role="img" width="344pt" height="362pt"
+ viewBox="0.00 0.00 344.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>How references get into the paper: the sources checked in lit-review.md go into Zotero, one record each; Zotero exports refs.bib; paper.md cites them with keys like [@murphy1993]; pandoc with citeproc and the IEEE style file turns the keys into numbered citations and builds the reference list in paper.docx</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 325.75,-344 325.75,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M263.88,-326C263.88,-326 43.88,-326 43.88,-326 37.88,-326 31.87,-320 31.87,-314 31.87,-314 31.87,-302 31.87,-302 31.87,-296 37.87,-290 43.87,-290 43.87,-290 263.88,-290 263.88,-290 269.88,-290 275.88,-296 275.88,-302 275.88,-302 275.88,-314 275.88,-314 275.88,-320 269.88,-326 263.88,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="153.88" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">lit&#45;review.md: the sources you checked</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M257.07,-268C257.07,-268 50.68,-268 50.68,-268 44.68,-268 38.67,-262 38.67,-256 38.67,-256 38.67,-244 38.67,-244 38.67,-238 44.67,-232 50.67,-232 50.67,-232 257.07,-232 257.07,-232 263.07,-232 269.07,-238 269.07,-244 269.07,-244 269.07,-256 269.07,-256 269.07,-262 263.07,-268 257.07,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="153.88" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Zotero: one record per source</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M153.88,-289.59C153.88,-286.56 153.88,-283.34 153.88,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="157.38,-280.11 153.88,-270.11 150.38,-280.11 157.38,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M257.07,-210C257.07,-210 50.68,-210 50.68,-210 44.68,-210 38.67,-204 38.67,-198 38.67,-198 38.67,-186 38.67,-186 38.67,-180 44.67,-174 50.67,-174 50.67,-174 257.07,-174 257.07,-174 263.07,-174 269.07,-180 269.07,-186 269.07,-186 269.07,-198 269.07,-198 269.07,-204 263.07,-210 257.07,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="153.88" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">refs.bib: exported from Zotero</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M153.88,-231.59C153.88,-228.56 153.88,-225.34 153.88,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="157.38,-222.11 153.88,-212.11 150.38,-222.11 157.38,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M273.62,-152C273.62,-152 34.12,-152 34.12,-152 28.12,-152 22.12,-146 22.12,-140 22.12,-140 22.12,-128 22.12,-128 22.12,-122 28.12,-116 34.12,-116 34.12,-116 273.62,-116 273.62,-116 279.62,-116 285.62,-122 285.62,-128 285.62,-128 285.62,-140 285.62,-140 285.62,-146 279.62,-152 273.62,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="153.88" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">paper.md: [@murphy1993] where you cite</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M153.88,-173.59C153.88,-170.56 153.88,-167.34 153.88,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="157.38,-164.11 153.88,-154.11 150.38,-164.11 157.38,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M257.07,-94C257.07,-94 50.68,-94 50.68,-94 44.68,-94 38.67,-88 38.67,-82 38.67,-82 38.67,-70 38.67,-70 38.67,-64 44.67,-58 50.67,-58 50.67,-58 257.07,-58 257.07,-58 263.07,-58 269.07,-64 269.07,-70 269.07,-70 269.07,-82 269.07,-82 269.07,-88 263.07,-94 257.07,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="153.88" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pandoc &#45;&#45;citeproc &#45;&#45;csl ieee.csl</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M153.88,-115.59C153.88,-112.56 153.88,-109.34 153.88,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="157.38,-106.11 153.88,-96.11 150.38,-106.11 157.38,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M295.75,-36C295.75,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 295.75,0 295.75,0 301.75,0 307.75,-6 307.75,-12 307.75,-12 307.75,-24 307.75,-24 307.75,-30 301.75,-36 295.75,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="153.88" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">paper.docx: numbered citations and reference list</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M153.88,-57.59C153.88,-54.56 153.88,-51.34 153.88,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="157.38,-48.11 153.88,-38.11 150.38,-48.11 157.38,-48.11"/>
+</g>
+</g>
+</svg>

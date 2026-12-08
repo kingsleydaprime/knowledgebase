@@ -382,7 +382,7 @@ You're done when you can turn a topic into a measurable question and a falsifiab
 
 Recap: a topic is a direction, a question is answerable, and a hypothesis is a prediction that could be wrong. Turn every fuzzy word into a metric, and remember each metric is a choice. Change one thing, measure another, keep the rest the same, and hunt the confounds that could fool you. Write the null and the alternative as a pair, and write the plan down, dated, before you collect anything.
 
-Next: [[research/05-methodology-and-experiment-design|Methodology and Experiment Design]], where your plan becomes a fair test.
+**Next:** [[research/05-methodology-and-experiment-design|Methodology and Experiment Design]], where your plan becomes a fair test.
 
 ## Related
 <!-- bite: f0501b7a-94c7-43d4-bb29-8ee813369981 -->

@@ -141,6 +141,7 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[machine-learning/02-python-and-data-tools/06-pandas-3/index\|pandas 3]] | `python3 labs/run.py pandas-3` | uv (installs pandas); prints a timing |
 | [[machine-learning/02-python-and-data-tools/07-visualisation-1/index\|Visualisation 1]] | `python3 labs/run.py visualisation-1` | uv (installs pandas, matplotlib); check the two saved PNGs by eye |
 | [[machine-learning/02-python-and-data-tools/08-visualisation-2/index\|Visualisation 2]] | `python3 labs/run.py visualisation-2` | uv (installs pandas, seaborn); check plots/eda.png by eye |
+| [[research/10-figures-tables-and-presenting-data\|Figures, Tables and Presenting Data]] | `python3 labs/run.py weather-figures` | uv (installs matplotlib); look at the two saved figures by eye |
 | [[git/01-how-git-works\|How Git Actually Works]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | git 2.35+ |
 | [[git/02-configuration-and-setup\|Configuration and Setup]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | git 2.35+ |
 | [[git/03-the-three-trees\|The Three Trees — Working Directory, Index, HEAD]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | git 2.35+ |

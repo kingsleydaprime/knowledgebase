@@ -364,7 +364,7 @@ You're done when you can compare results with baselines, run and explain the coi
 
 Recap: score everything on the same days and read it against the baselines. To ask "real or luck?", count only the days two methods disagree and ask how often a coin would do as well: that's the p-value. A small p means "probably not luck", not "important": report the effect size in plain units. Claim only what you tested, with its scope. Hunt the boring explanation, report what didn't work, and correct for running many tests.
 
-Next: [[research/07-research-ethics-and-integrity|Research Ethics and Integrity]], where honest analysis meets the rules of the research community.
+**Next:** [[research/07-research-ethics-and-integrity|Research Ethics and Integrity]], where honest analysis meets the rules of the research community.
 
 ## Related
 <!-- bite: 35ea588f-b793-455e-8481-c0718fb5227f -->

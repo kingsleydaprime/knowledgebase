@@ -24,10 +24,10 @@ You meet research everywhere at university: a final-year project, a seminar pape
 
 8. [[research/08-anatomy-of-a-paper|08 — The Anatomy of a Paper]]: section by section, from abstract to conclusion, and the argument underneath it.
 9. [[research/09-scientific-writing-craft|09 — Scientific Writing Craft]]: clarity, precision, the story and the claim, and the common mistakes.
-10. [[research/10-figures-tables-and-presenting-data|10 — Figures, Tables and Presenting Data]]: figures that carry the argument, and honest visualisation. *(Coming soon.)*
-11. [[research/11-paper-types-and-writing-styles|11 — Paper Types and Writing Styles]]: empirical, systems, theory, hardware, survey and position papers, and how fields differ. *(Coming soon.)*
-12. [[research/12-citations-referencing-and-tools|12 — Citations, Referencing and Tools]]: citation styles, BibTeX and Zotero, LaTeX and Overleaf, avoiding plagiarism. *(Coming soon.)*
-13. [[research/13-authoring-tools|13 — Authoring Tools]]: coming soon — office suites for writing reports: styles, captions, references and templates.
+10. [[research/10-figures-tables-and-presenting-data|10 — Figures, Tables and Presenting Data]]: figures that carry the argument, and honest visualisation. 
+11. [[research/11-paper-types-and-writing-styles|11 — Paper Types and Writing Styles]]: empirical, systems, theory, hardware, survey and position papers, and how fields differ.
+12. [[research/12-citations-referencing-and-tools|12 — Citations, Referencing and Tools]]: citation styles, BibTeX and Zotero, LaTeX and Overleaf, avoiding plagiarism.
+13. [[research/13-authoring-tools|13 — Authoring Tools]]: word processors used properly: styles, numbered captions and cross-references, templates, tracked changes, and a PDF ready to submit.
 
 ## Part C: Getting it out
 
@@ -51,4 +51,4 @@ Reading this subject won't make you a researcher; doing research will. The path 
 
 **Sources:** distilled from the standard guidance on doing research and writing papers: *The Craft of Research* (Booth, Colomb and Williams), Simon Peyton Jones's "How to Write a Great Research Paper", Keshav's three-pass method for reading papers, *Writing for Computer Science* (Zobel), and standard scientific-method and peer-review practice.
 
-**Status:** lessons 01–09 are full lessons; 10–15 are being written and are hidden on EruditeMe until they're finished. Added to EruditeMe on 2026-11-26 (before that, `scripts/lesson-ids.py` left this folder out). Lessons are being brought up to the course standard one at a time: plain opening, everyday picture, pictures, a quiz, and this "About" section at the end.
+**Status:** lessons 01–13 are full lessons (10–13 written 2026-12-08); 14–16 are being written and are hidden on EruditeMe until they're finished. Added to EruditeMe on 2026-11-26 (before that, `scripts/lesson-ids.py` left this folder out). Lessons are being brought up to the course standard one at a time: plain opening, everyday picture, pictures, a quiz, and this "About" section at the end.

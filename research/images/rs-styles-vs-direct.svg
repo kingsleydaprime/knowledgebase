@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" width="700" height="340" role="img">
+<title>Direct formatting against styles. Left, direct formatting: each of the seven headings was made bold and 14 point by hand, two of them came out slightly different, and changing the heading font means seven separate edits. Right, styles: every heading has the style Heading 1, defined once; changing that one definition changes all seven, and the table of contents and numbering come for free</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="180.0" y="30.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">direct formatting: 7 edits to change</text>
+<rect x="30.0" y="46.0" width="300.0" height="28.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="42.0" y="65.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1. Introduction</text>
+<text x="320.0" y="65.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">bold, 14 pt</text>
+<rect x="30.0" y="82.0" width="300.0" height="28.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="42.0" y="101.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">2. Related work</text>
+<text x="320.0" y="101.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">bold, 14 pt</text>
+<rect x="30.0" y="118.0" width="300.0" height="28.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="42.0" y="137.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">3. Method</text>
+<text x="320.0" y="137.0" font-size="11" fill="#dc2626" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">13 pt</text>
+<rect x="30.0" y="154.0" width="300.0" height="28.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="42.0" y="173.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">4. Results</text>
+<text x="320.0" y="173.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">bold, 14 pt</text>
+<rect x="30.0" y="190.0" width="300.0" height="28.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="42.0" y="209.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">5. Discussion</text>
+<text x="320.0" y="209.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">bold, 14 pt</text>
+<rect x="30.0" y="226.0" width="300.0" height="28.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="42.0" y="245.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">6. Conclusion</text>
+<text x="320.0" y="245.0" font-size="11" fill="#dc2626" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">not bold</text>
+<rect x="30.0" y="262.0" width="300.0" height="28.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="42.0" y="281.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">References</text>
+<text x="320.0" y="281.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">bold, 14 pt</text>
+<text x="520.0" y="30.0" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">style "Heading 1": 1 edit to change</text>
+<rect x="370.0" y="46.0" width="300.0" height="28.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="382.0" y="65.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1. Introduction</text>
+<text x="660.0" y="65.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Heading 1</text>
+<rect x="370.0" y="82.0" width="300.0" height="28.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="382.0" y="101.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">2. Related work</text>
+<text x="660.0" y="101.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Heading 1</text>
+<rect x="370.0" y="118.0" width="300.0" height="28.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="382.0" y="137.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">3. Method</text>
+<text x="660.0" y="137.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Heading 1</text>
+<rect x="370.0" y="154.0" width="300.0" height="28.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="382.0" y="173.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">4. Results</text>
+<text x="660.0" y="173.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Heading 1</text>
+<rect x="370.0" y="190.0" width="300.0" height="28.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="382.0" y="209.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">5. Discussion</text>
+<text x="660.0" y="209.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Heading 1</text>
+<rect x="370.0" y="226.0" width="300.0" height="28.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="382.0" y="245.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">6. Conclusion</text>
+<text x="660.0" y="245.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Heading 1</text>
+<rect x="370.0" y="262.0" width="300.0" height="28.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="382.0" y="281.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">References</text>
+<text x="660.0" y="281.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Heading 1</text>
+<text x="350.0" y="330.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">styles: change one definition, and every heading, the contents and the numbering follow</text>
+</svg>

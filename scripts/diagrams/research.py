@@ -686,6 +686,174 @@ def reverse_outline():
     s.save('rs-reverse-outline.svg', OUT)
 
 
+# ---------- 10: figures ----------
+
+HIT_PCT = {'app A': 64, 'app B': 79, 'app C': 54}
+TEMP_ERR = {'app A': 1.2, 'app B': 0.7, 'app C': 2.0}     # average error in the forecast high, °C (lesson 06)
+
+
+def truncated_axis():
+    pct = {k: round(100 * BASELINE_HITS[k] / DAYS) for k in HIT_PCT}
+    assert pct == HIT_PCT
+    honest = HIT_PCT['app B'] / HIT_PCT['app C']
+    cut = (HIT_PCT['app B'] - 50) / (HIT_PCT['app C'] - 50)
+    assert round(honest, 2) == 1.46 and round(cut, 2) == 7.25
+    s = Svg(680, 330, 'The same three hit rates drawn twice. Left, honest: the axis starts at 0, and app A 64 percent, app B '
+                      '79 percent and app C 54 percent look like what they are, app B about one and a half times app C. Right, '
+                      'misleading: the axis starts at 50 percent, so app B\'s bar is about seven times as tall as app C\'s, '
+                      'although the numbers have not changed')
+    for panel, (x0, lo, title, col) in enumerate([(60, 0, 'axis from 0: honest', BLUE), (390, 50, 'axis from 50: misleading', RED)]):
+        y0, top = 260, 60
+        sy = lambda v: y0 - (v - lo) / (100 - lo) * (y0 - top)
+        for v in range(lo, 101, 25 if lo == 0 else 10):
+            s.line(x0, sy(v), x0 + 230, sy(v), color='#e5e7eb', width=1)
+            s.text(x0 - 8, sy(v) + 4, f'{v}%', size=11, color=GREY, anchor='end')
+        for i, (k, v) in enumerate(HIT_PCT.items()):
+            x = x0 + 20 + i * 72
+            s.rect(x, sy(v), 50, y0 - sy(v), col, opacity=0.85)
+            s.text(x + 25, sy(v) - 6, f'{v}%', size=12, weight='bold')
+            s.text(x + 25, y0 + 18, k, size=12)
+        s.text(x0 + 115, 36, title, size=14, weight='bold', color=col)
+    s.text(175, 312, f'B is {honest:.1f} times C', size=13, weight='bold', color=BLUE)
+    s.text(505, 312, f'B looks {cut:.1f} times C', size=13, weight='bold', color=RED)
+    s.save('rs-truncated-axis.svg', OUT)
+
+
+def figure_anatomy():
+    assert min(TEMP_ERR, key=TEMP_ERR.get) == 'app B' and max(TEMP_ERR, key=TEMP_ERR.get) == 'app C'
+    s = Svg(700, 380, 'The anatomy of a good results figure, using the average error in each app\'s forecast high: app A 1.2, '
+                      'app B 0.7 and app C 2.0 degrees Celsius. Labels point to five parts: the axis says what is measured and in '
+                      'what unit; the axis starts at zero; each bar carries its own value, so no legend is needed; one colour '
+                      'means one thing; and the caption underneath says what to see, so the figure stands on its own')
+    x0, y0, top = 110, 250, 70
+    sy = lambda v: y0 - v / 2.5 * (y0 - top)
+    for v in (0, 0.5, 1.0, 1.5, 2.0, 2.5):
+        s.line(x0, sy(v), x0 + 270, sy(v), color='#e5e7eb', width=1)
+        s.text(x0 - 8, sy(v) + 4, f'{v:.1f}', size=11, color=GREY, anchor='end')
+    tops = {}
+    for i, (k, v) in enumerate(TEMP_ERR.items()):
+        x = x0 + 30 + i * 85
+        s.rect(x, sy(v), 55, y0 - sy(v), BLUE, opacity=0.85)
+        s.text(x + 27, sy(v) - 6, f'{v} °C', size=12, weight='bold')
+        s.text(x + 27, y0 + 18, k, size=12)
+        tops[k] = (x, sy(v))
+    s.text(x0 - 30, 52, 'error in forecast high (°C)', size=12, weight='bold', anchor='start')
+    s.text(240, 300, 'Figure 2. App B\'s daily high was closest: 0.7 °C off on an', size=12)
+    s.text(240, 318, 'average day, against 2.0 °C for app C (28 days, Yaba).', size=12)
+    cx, cy = tops['app C']
+    notes = [((x0 + 130, 48), 70, 'axis: what, and in what unit'), ((cx + 50, cy - 10), 120, 'values on the bars: no legend'),
+             ((cx + 55, cy + 60), 170, 'one colour, one meaning'), ((x0 + 272, y0), 254, 'the axis starts at zero'),
+             ((400, 310), 300, 'caption says what to see')]
+    for (tx, ty), y, t in notes:
+        s.line(tx, ty, 500, y - 4, color=ORANGE, width=1.5)
+        s.circle(tx, ty, 3.5, ORANGE)
+        s.text(508, y, t, size=12.5, weight='bold', color='#b45309', anchor='start')
+    s.text(240, 24, 'a figure a skimmer understands in 10 seconds', size=14, weight='bold')
+    s.save('rs-figure-anatomy.svg', OUT)
+
+
+# ---------- 11: paper types ----------
+
+PAPER_TYPES = [('empirical', 'experiments and results', 'Results'),
+               ('systems', 'a thing you built, measured', 'Design and Evaluation'),
+               ('theory', 'definitions, theorems, proofs', 'the proofs'),
+               ('hardware and robotics', 'a device tested in the real world', 'Experiments, often with a video'),
+               ('survey', 'a map of a whole field', 'the taxonomy'),
+               ('position', 'an argument for a direction', 'the argument'),
+               ('short or workshop', 'one crisp idea, early evidence', 'a single result'),
+               ('reproduction', 'someone else\'s result, checked', 'what matched and what did not')]
+
+
+def paper_types():
+    assert len(PAPER_TYPES) == 8
+    s = Svg(700, 400, 'Eight kinds of paper, each with what its contribution is and the part of the paper that grows to carry '
+                      'it: empirical, experiments, the Results; systems, a thing you built and measured, the design and '
+                      'evaluation; theory, definitions and proofs; hardware and robotics, a device tested in the real world; '
+                      'survey, a map of a field, the taxonomy; position, an argument; short or workshop, one crisp idea; '
+                      'reproduction, someone else\'s result checked. The weather study is empirical, and short')
+    s.text(30, 30, 'type', size=13, weight='bold', anchor='start')
+    s.text(230, 30, 'the contribution is…', size=13, weight='bold', anchor='start')
+    s.text(480, 30, 'the part that grows', size=13, weight='bold', anchor='start')
+    for i, (t, c, part) in enumerate(PAPER_TYPES):
+        y = 60 + i * 42
+        ours = t in ('empirical', 'short or workshop')
+        s.rect(20, y - 18, 660, 34, KNOWN if ours else '#f9fafb', stroke='#e5e7eb')
+        s.text(30, y + 4, t, size=13, weight='bold', color=BLUE if ours else INK, anchor='start')
+        s.text(230, y + 4, c, size=12.5, anchor='start')
+        s.text(480, y + 4, part, size=12.5, color=GREY, anchor='start')
+    s.text(350, 392, 'shaded: the weather study is an empirical paper, written as a short one', size=12.5, color=BLUE, weight='bold')
+    s.save('rs-paper-types.svg', OUT)
+
+
+# ---------- 12: citations ----------
+
+MURPHY = dict(author='A. H. Murphy', year='1993', title='What is a good forecast? An essay on the nature of goodness in '
+              'weather forecasting', journal='Weather and Forecasting', vol='8', issue='2', pages='281–293')
+IEEE = '[1] A. H. Murphy, "What is a good forecast? An essay on the nature of goodness in weather forecasting," ' \
+       'Weather and Forecasting, vol. 8, no. 2, pp. 281–293, 1993.'
+APA = 'Murphy, A. H. (1993). What is a good forecast? An essay on the nature of goodness in weather forecasting. ' \
+      'Weather and Forecasting, 8(2), 281–293.'
+
+
+def two_styles():
+    for ref in (IEEE, APA):
+        for k in ('year', 'title', 'journal', 'pages'):
+            assert MURPHY[k] in ref, (k, ref)
+    assert 'Murphy, A. H.' in APA and 'A. H. Murphy' in IEEE
+    s = Svg(700, 330, 'One source, Murphy 1993, What is a good forecast?, in two citation styles. IEEE, numeric: the text says '
+                      '[1], and the reference list is numbered in order of first citation, with the initials first, the title in '
+                      'quotation marks, and the year at the end. APA, author-year: the text says (Murphy, 1993), the list is '
+                      'alphabetical by surname, and the year comes straight after the name. The facts are the same; only the order '
+                      'and punctuation change, which is why a reference manager should do it for you')
+    for y, name, intext, ref, col in [(40, 'IEEE (numeric)', 'in the text: "…as Murphy argued [1]."', IEEE, BLUE),
+                                      (180, 'APA (author-year)', 'in the text: "…as Murphy (1993) argued."', APA, GREEN)]:
+        s.text(30, y, name, size=14, weight='bold', color=col, anchor='start')
+        s.text(30, y + 24, intext, size=12.5, anchor='start')
+        for j, line in enumerate(wrap(ref, 92)):
+            s.text(30, y + 56 + j * 18, line, size=12, color=INK, anchor='start')
+    s.text(350, 318, 'same facts, different order and punctuation: let the tool format it', size=13, weight='bold', color=GREY)
+    s.save('rs-two-styles.svg', OUT)
+
+
+CITE_PIPE = [('lit-review.md: the sources you checked', 'data'), ('Zotero: one record per source', 'prog'),
+             ('refs.bib: exported from Zotero', 'prog'), ('paper.md: [@murphy1993] where you cite', 'prog'),
+             ('pandoc --citeproc --csl ieee.csl', 'prog'), ('paper.docx: numbered citations and reference list', 'fixed')]
+
+
+def citation_pipeline():
+    assert CITE_PIPE[0][0].startswith('lit-review.md') and CITE_PIPE[-1][0].startswith('paper.docx')
+    flowchart(CITE_PIPE, 'rs-citation-pipeline.svg',
+              'How references get into the paper: the sources checked in lit-review.md go into Zotero, one record each; Zotero '
+              'exports refs.bib; paper.md cites them with keys like [@murphy1993]; pandoc with citeproc and the IEEE style file '
+              'turns the keys into numbered citations and builds the reference list in paper.docx', OUT)
+
+
+# ---------- 13: authoring tools ----------
+
+HEADINGS = ['1. Introduction', '2. Related work', '3. Method', '4. Results', '5. Discussion', '6. Conclusion', 'References']
+
+
+def styles_vs_direct():
+    n = len(HEADINGS)
+    assert n == 7
+    s = Svg(700, 340, 'Direct formatting against styles. Left, direct formatting: each of the seven headings was made bold and '
+                      '14 point by hand, two of them came out slightly different, and changing the heading font means seven '
+                      'separate edits. Right, styles: every heading has the style Heading 1, defined once; changing that one '
+                      'definition changes all seven, and the table of contents and numbering come for free')
+    for x0, title, col, odd in [(30, 'direct formatting: 7 edits to change', RED, {2: '13 pt', 5: 'not bold'}),
+                                (370, 'style "Heading 1": 1 edit to change', GREEN, {})]:
+        s.text(x0 + 150, 30, title, size=13.5, weight='bold', color=col)
+        for i, h in enumerate(HEADINGS):
+            y = 64 + i * 36
+            s.rect(x0, y - 18, 300, 28, '#f9fafb', stroke='#e5e7eb')
+            s.text(x0 + 12, y + 1, h, size=13 if i not in odd else 12, weight='normal' if i in odd else 'bold', anchor='start')
+            tag = odd.get(i, 'bold, 14 pt' if x0 < 300 else 'Heading 1')
+            s.text(x0 + 290, y + 1, tag, size=11, color=RED if i in odd else GREY, anchor='end')
+    s.text(350, 330, 'styles: change one definition, and every heading, the contents and the numbering follow', size=12.5,
+           weight='bold', color=GREEN)
+    s.save('rs-styles-vs-direct.svg', OUT)
+
+
 if __name__ == '__main__':
     knowledge_edge()
     lifecycle()
@@ -711,4 +879,10 @@ if __name__ == '__main__':
     before_after()
     old_new_chain()
     reverse_outline()
+    truncated_axis()
+    figure_anatomy()
+    paper_types()
+    two_styles()
+    citation_pipeline()
+    styles_vs_direct()
     print('research diagrams: done')

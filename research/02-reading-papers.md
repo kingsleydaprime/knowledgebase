@@ -270,7 +270,7 @@ You're done when you can flyover a paper in ten minutes and answer the five C's,
 
 Recap: read in three passes (flyover, walk-through, deep dive), so you can cover many papers and go deep on few. Read critically: the exact claim, the evidence, the missing comparisons, the hidden limitations. Map a field from a survey, backward to the foundations and forward to the frontier. Note every paper from day one.
 
-Next: [[research/03-finding-a-problem-and-literature-review|Finding a Problem and the Literature Review]], where your reading turns into a gap you can attack.
+**Next:** [[research/03-finding-a-problem-and-literature-review|Finding a Problem and the Literature Review]], where your reading turns into a gap you can attack.
 
 ## Related
 <!-- bite: e8c64d35-9705-478b-b2d8-dfeadc766a51 -->

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380" width="700" height="380" role="img">
+<title>The anatomy of a good results figure, using the average error in each app's forecast high: app A 1.2, app B 0.7 and app C 2.0 degrees Celsius. Labels point to five parts: the axis says what is measured and in what unit; the axis starts at zero; each bar carries its own value, so no legend is needed; one colour means one thing; and the caption underneath says what to see, so the figure stands on its own</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="110.0" y1="250.0" x2="380.0" y2="250.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="102.0" y="254.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.0</text>
+<line x1="110.0" y1="214.0" x2="380.0" y2="214.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="102.0" y="218.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="110.0" y1="178.0" x2="380.0" y2="178.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="102.0" y="182.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1.0</text>
+<line x1="110.0" y1="142.0" x2="380.0" y2="142.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="102.0" y="146.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1.5</text>
+<line x1="110.0" y1="106.0" x2="380.0" y2="106.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="102.0" y="110.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2.0</text>
+<line x1="110.0" y1="70.0" x2="380.0" y2="70.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="102.0" y="74.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2.5</text>
+<rect x="140.0" y="163.6" width="55.0" height="86.4" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="167.0" y="157.6" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1.2 °C</text>
+<text x="167.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">app A</text>
+<rect x="225.0" y="199.6" width="55.0" height="50.4" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="252.0" y="193.6" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.7 °C</text>
+<text x="252.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">app B</text>
+<rect x="310.0" y="106.0" width="55.0" height="144.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="337.0" y="100.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2.0 °C</text>
+<text x="337.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">app C</text>
+<text x="80.0" y="52.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">error in forecast high (°C)</text>
+<text x="240.0" y="300.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Figure 2. App B's daily high was closest: 0.7 °C off on an</text>
+<text x="240.0" y="318.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">average day, against 2.0 °C for app C (28 days, Yaba).</text>
+<line x1="240.0" y1="48.0" x2="500.0" y2="66.0" stroke="#f59e0b" stroke-width="1.5"/>
+<circle cx="240.0" cy="48.0" r="3.5" fill="#f59e0b" stroke="none"/>
+<text x="508.0" y="70.0" font-size="12.5" fill="#b45309" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">axis: what, and in what unit</text>
+<line x1="360.0" y1="96.0" x2="500.0" y2="116.0" stroke="#f59e0b" stroke-width="1.5"/>
+<circle cx="360.0" cy="96.0" r="3.5" fill="#f59e0b" stroke="none"/>
+<text x="508.0" y="120.0" font-size="12.5" fill="#b45309" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">values on the bars: no legend</text>
+<line x1="365.0" y1="166.0" x2="500.0" y2="166.0" stroke="#f59e0b" stroke-width="1.5"/>
+<circle cx="365.0" cy="166.0" r="3.5" fill="#f59e0b" stroke="none"/>
+<text x="508.0" y="170.0" font-size="12.5" fill="#b45309" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">one colour, one meaning</text>
+<line x1="382.0" y1="250.0" x2="500.0" y2="250.0" stroke="#f59e0b" stroke-width="1.5"/>
+<circle cx="382.0" cy="250.0" r="3.5" fill="#f59e0b" stroke="none"/>
+<text x="508.0" y="254.0" font-size="12.5" fill="#b45309" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">the axis starts at zero</text>
+<line x1="400.0" y1="310.0" x2="500.0" y2="296.0" stroke="#f59e0b" stroke-width="1.5"/>
+<circle cx="400.0" cy="310.0" r="3.5" fill="#f59e0b" stroke="none"/>
+<text x="508.0" y="300.0" font-size="12.5" fill="#b45309" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">caption says what to see</text>
+<text x="240.0" y="24.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a figure a skimmer understands in 10 seconds</text>
+</svg>

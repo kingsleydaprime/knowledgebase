@@ -297,7 +297,7 @@ You're done when you can explain why research depends on trust, name FFP and the
 
 Recap: other people build on your work without re-checking it, so honesty holds everything up. Fabrication, falsification and plagiarism are bright lines; cherry-picking and its cousins are the grey zone that leads there. Keep raw data untouched and log every fix. Credit authors, helpers, data and AI tools, and check every reference exists. If people are involved, get approval and consent first.
 
-Next: [[research/08-anatomy-of-a-paper|Anatomy of a Paper]], where your study starts becoming a paper.
+**Next:** [[research/08-anatomy-of-a-paper|Anatomy of a Paper]], where your study starts becoming a paper.
 
 ## Related
 <!-- bite: 4e4534bb-e212-45e3-92db-949f7551adbe -->

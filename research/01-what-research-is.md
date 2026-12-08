@@ -254,7 +254,7 @@ You're done when you can tell a report from research, write any project's contri
 
 Recap: research creates a small piece of new knowledge and makes it checkable. Its heart is one nameable contribution. Fields prove things differently (measuring, proving, building, interpreting), good research is novel, valid, significant and reproducible, and every project goes round the same lifecycle. You learn it by doing it.
 
-Next: [[research/02-reading-papers|Reading Papers]], the first real skill, because you can only push the edge out once you know where it is.
+**Next:** [[research/02-reading-papers|Reading Papers]], the first real skill, because you can only push the edge out once you know where it is.
 
 ## Related
 <!-- bite: cab5f308-452b-4520-a6a6-24da5eb1acc1 -->

@@ -253,7 +253,7 @@ You're done when you can say whether a question is novel, significant and feasib
 
 Recap: the scarce resource in research is a good question: novel, significant and feasible. Questions hide in limitations and future-work sections, in testing results under new conditions, in borrowing across fields, in disagreements, and in your own problems. The literature review is an argument organised by theme that ends in the gap you'll fill. Scope with FINER and "so what?".
 
-Next: [[research/04-research-questions-and-hypotheses|Research Questions and Hypotheses]], where your question becomes precise enough to test.
+**Next:** [[research/04-research-questions-and-hypotheses|Research Questions and Hypotheses]], where your question becomes precise enough to test.
 
 ## Related
 <!-- bite: 573f9bd1-0b66-4d1d-a44d-1d5a1e6ef40d -->

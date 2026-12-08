@@ -295,7 +295,7 @@ You're done when you can write a paragraph that opens with its point, make a cla
 
 Recap: write to be understood with the least effort, not to impress. One idea per paragraph, point first. Be concrete, and give each thing one name. Use active voice and strong verbs, and cut the filler. Start each sentence with what the reader knows. Then revise in passes: structure first with a reverse outline, then filler, then read aloud, then cut, then an outside reader.
 
-Next: [[research/10-figures-tables-and-presenting-data|Figures, Tables and Presenting Data]], where your results table becomes figures that carry the argument.
+**Next:** [[research/10-figures-tables-and-presenting-data|Figures, Tables and Presenting Data]], where your results table becomes figures that carry the argument.
 
 ## Related
 <!-- bite: 14d37778-448f-42b6-842d-a27f301ee11e -->

@@ -1,0 +1,5 @@
+{
+  "lesson": "research/10-figures-tables-and-presenting-data.md",
+  "run": [["uv", "run", "-q", "--no-project", "--with", "matplotlib", "python", "check.py"]],
+  "embedded": ["figures.py"]
+}

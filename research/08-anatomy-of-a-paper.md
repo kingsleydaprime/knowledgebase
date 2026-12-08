@@ -291,7 +291,7 @@ You're done when you can explain why a paper is an argument, give the job of eac
 
 Recap: a paper argues for one contribution, in the order of the argument, not the order of events. It's an hourglass: broad problem, narrow method and results, broad meaning. Each section has one job. Write from the middle out, results first, title last, and lead with the point at every level.
 
-Next: [[research/09-scientific-writing-craft|Scientific Writing Craft]], where the rough draft becomes clear writing.
+**Next:** [[research/09-scientific-writing-craft|Scientific Writing Craft]], where the rough draft becomes clear writing.
 
 ## Related
 <!-- bite: ba0b388d-0305-4f3b-afd9-73ee4e35b5b1 -->

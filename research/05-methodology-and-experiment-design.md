@@ -327,7 +327,7 @@ You're done when you can design a fair comparison, pick simple and prior-work ba
 
 Recap: change only what you're testing, keep everything else the same, and shuffle what you can't hold still. Compare every result with baselines, especially the cheap guesses. Treat every option the same. Name the threats to internal, construct, external and statistical validity. Fix your rules before you look, repeat enough to beat luck, keep every raw reading, and pilot first.
 
-Next: [[research/06-analyzing-and-interpreting-results|Analysing and Interpreting Results]], where your four weeks of data become an honest answer.
+**Next:** [[research/06-analyzing-and-interpreting-results|Analysing and Interpreting Results]], where your four weeks of data become an honest answer.
 
 ## Related
 <!-- bite: ff4ddd3f-f4db-421b-acd4-8da3ff8f6091 -->
