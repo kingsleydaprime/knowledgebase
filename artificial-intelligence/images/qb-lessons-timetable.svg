@@ -1,0 +1,42 @@
+<svg role="img" width="324pt" height="282pt"
+ viewBox="0.00 0.00 324.00 282.00" xmlns="http://www.w3.org/2000/svg">
+<title>The exam timetable as a constraint graph: four exams, SSG 501, 503, 505 and 511, with a line between each pair that share students (501-503, 503-505, 505-511, 501-511, 503-511); coloured by the backtracking answer: 501 and 505 on Monday, 503 on Tuesday, 511 on Wednesday</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 267.34)">
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-267.34 309.41,-267.34 309.41,14.4 -14.4,14.4"/>
+<g id="node1" class="node">
+<ellipse fill="#fde68a" stroke="#1f2933" cx="147.51" cy="-23.69" rx="44.72" ry="23.69"/>
+<text xml:space="preserve" text-anchor="middle" x="147.51" y="-25.04" font-family="Helvetica,Arial,sans-serif" font-size="12.00">SSG 501</text>
+<text xml:space="preserve" text-anchor="middle" x="147.51" y="-12.29" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Mon</text>
+</g>
+<g id="node2" class="node">
+<ellipse fill="#bfdbfe" stroke="#1f2933" cx="44.72" cy="-126.47" rx="44.72" ry="23.69"/>
+<text xml:space="preserve" text-anchor="middle" x="44.72" y="-127.82" font-family="Helvetica,Arial,sans-serif" font-size="12.00">SSG 503</text>
+<text xml:space="preserve" text-anchor="middle" x="44.72" y="-115.07" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Tue</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M126.21,-44.98C108.57,-62.62 83.63,-87.57 65.99,-105.2"/>
+</g>
+<g id="node4" class="node">
+<ellipse fill="#bbf7d0" stroke="#1f2933" cx="250.29" cy="-126.47" rx="44.72" ry="23.69"/>
+<text xml:space="preserve" text-anchor="middle" x="250.29" y="-127.82" font-family="Helvetica,Arial,sans-serif" font-size="12.00">SSG 511</text>
+<text xml:space="preserve" text-anchor="middle" x="250.29" y="-115.07" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Wed</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M168.8,-44.98C186.44,-62.62 211.39,-87.57 229.02,-105.2"/>
+</g>
+<g id="node3" class="node">
+<ellipse fill="#fde68a" stroke="#1f2933" cx="147.51" cy="-229.25" rx="44.72" ry="23.69"/>
+<text xml:space="preserve" text-anchor="middle" x="147.51" y="-230.6" font-family="Helvetica,Arial,sans-serif" font-size="12.00">SSG 505</text>
+<text xml:space="preserve" text-anchor="middle" x="147.51" y="-217.85" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Mon</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M66.02,-147.77C83.66,-165.41 108.6,-190.35 126.24,-207.98"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M89.84,-126.47C124.11,-126.47 171.03,-126.47 205.28,-126.47"/>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M168.8,-207.95C186.44,-190.32 211.39,-165.37 229.02,-147.74"/>
+</g>
+</g>
+</svg>

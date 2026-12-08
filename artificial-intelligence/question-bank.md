@@ -9,7 +9,7 @@ Extra practice questions for the Artificial Intelligence subject, grouped by sec
 
 **How to use this:** when you finish a section, try its questions closed-book, on paper, with a calculator. Open the solution only after you have an answer, then compare step by step. For timed practice on the real SSG 518 paper, sit [[artificial-intelligence/mock-exam-1|SSG 518 Mock Exam 1]].
 
-**Where the questions come from:** the older SSG 503 (Artificial Intelligence) papers, 2012/13, 2014/15, 2015/16, 2016/17, 2017/18 and 2019/20, marked "SSG 503" with their year. SSG 503 was the course before SSG 518, with the same lecturers' topics. Questions it asked that aren't on the SSG 518 outline (speech recognition, speech feature vectors, morphemes and parsing) are left out. More questions get added to each section over time.
+**Where the questions come from:** the older SSG 503 (Artificial Intelligence) papers, 2012/13, 2014/15, 2015/16, 2016/17, 2017/18 and 2019/20, marked "SSG 503" with their year. SSG 503 was the course before SSG 518, with the same lecturers' topics. Questions it asked that aren't on the SSG 518 outline (speech recognition, speech feature vectors, morphemes and parsing) are left out. Questions marked **(from the lessons)** were written from the lessons, with fresh numbers, so every written section has practice beyond the past papers. Sections 06 to 08 (logic, planning, uncertainty) get questions once their lessons are written.
 
 **One of the papers' tables is broken**, and the solution shows what to do: the 2019/20 entropy table adds up to 2. In an exam, say so in one line, state the fix you're using, and carry on.
 
@@ -70,6 +70,28 @@ Combinatorial explosion is the exponential (or faster) growth in the number of p
 <details><summary>Solution</summary>
 
 In ayo each player has 6 pits, so a move chooses one of at most 6 pits: branching factor $b \le 6$. If the search looks $m$ moves ahead, the game tree has at most $6^m$ leaves: worst-case time $O(6^m)$ (space $O(6m)$ with depth-first minimax). The worst case matters because a game program must answer in fixed time on *every* move; the average case says nothing about the worst position, where it might run out of time. The heuristic prunes the tree: positions with runs of empty holes leave the opponent easy captures, so the program doesn't explore moves that create them. Each skipped move removes a whole subtree, shrinking the effective branching factor below 6. See [[artificial-intelligence/01-foundations/10-combinatorial-explosion|Combinatorial Explosion]].
+
+</details>
+
+### PEAS and the environment for a mango-sorting robot (from the lessons)
+
+**A packing house in Kano sorts mangoes on a moving belt: a camera looks at each mango, and a robot arm pushes ripe ones into one crate and unripe ones into another. (a) Write a PEAS description of the robot's task. (b) Classify its environment on all six dimensions, giving one reason each.**
+
+<details><summary>Solution</summary>
+
+(a) **Performance measure:** most mangoes sorted correctly, few bruised, keeps up with the belt. **Environment:** the belt, the mangoes, the two crates, the lighting. **Actuators:** the arm and its pusher. **Sensors:** the camera, and a sensor that says a mango has arrived.
+
+(b) 1. **Partially observable:** the camera sees the skin, not the flesh, and ripeness is partly inside. 2. **Stochastic:** a push can roll a mango the wrong way. 3. **Episodic:** each mango's decision doesn't depend on the last one. 4. **Dynamic:** the belt keeps moving while the robot decides. 5. **Continuous:** positions and colours vary smoothly (you could call the two-crate decision discrete; say which part you mean). 6. **Single-agent:** nothing competes with it. Any answer with a sensible reason for each is fine. See [[artificial-intelligence/01-foundations/07-agents-and-environments|Agents and Environments]].
+
+</details>
+
+### Ignorable, recoverable or irrecoverable? (from the lessons)
+
+**Classify each problem as ignorable, recoverable or irrecoverable, and say which kind of control it needs: (a) proving a geometry result, where a lemma you proved turns out to be useless; (b) arranging furniture in a room; (c) placing an order on the stock market.**
+
+<details><summary>Solution</summary>
+
+(a) **Ignorable:** a useless step can simply be ignored, so a simple control that never goes back works. (b) **Recoverable:** a bad move can be undone by moving the chair back, so the solver needs backtracking. (c) **Irrecoverable:** once the order is filled, it can't be taken back, so every step needs careful planning before it's made. See [[artificial-intelligence/01-foundations/09-types-of-problems-and-techniques|Types of Problems and Techniques]].
 
 </details>
 
@@ -144,6 +166,34 @@ Check every row: no bank ever has missionaries outnumbered while missionaries ar
 
 </details>
 
+### Iterative deepening against breadth-first: how much repeated work? (from the lessons)
+
+**A tree has branching factor $b = 3$ and the shallowest goal is at depth $d = 4$. Count the nodes generated (not counting the root) by breadth-first search and by iterative deepening search, in the worst case. How much extra work does IDS do?**
+
+<details><summary>Solution</summary>
+
+**BFS** generates every level once:
+
+$$3 + 9 + 27 + 81 = 120$$
+
+**IDS** generates level 1 in all four rounds, level 2 in three, level 3 in two and level 4 once:
+
+$$4(3) + 3(9) + 2(27) + 1(81) = 12 + 27 + 54 + 81 = 174$$
+
+$174 / 120 = 1.45$, so IDS does about 45% more work, and in exchange uses only depth-first memory. With a bigger branching factor the extra shrinks: for $b = 10$, $d = 5$ it's $123{,}450$ against $111{,}110$, about 11%. See [[artificial-intelligence/02-uninformed-search/06-iterative-deepening-search|Iterative Deepening Search]], where the picture shows the rounds.
+
+</details>
+
+### Choosing an uninformed method (from the lessons)
+
+**Pick the uninformed search method you'd use for each, and give the reason: (a) a road map where roads have different lengths and you need the shortest route; (b) a puzzle whose tree is very deep, possibly infinite, with a shallow goal and little memory; (c) a problem where every step costs the same and memory is plentiful.**
+
+<details><summary>Solution</summary>
+
+(a) **Uniform-cost search:** it expands the cheapest path first, so it's optimal when step costs differ; BFS would find the fewest roads, not the shortest distance. (b) **Iterative deepening:** complete and optimal for equal step costs, with depth-first memory, and it never dives down an infinite branch. (c) **Breadth-first search:** complete and optimal for equal costs, and its memory cost doesn't matter here. See [[artificial-intelligence/02-uninformed-search/10-comparing-uninformed-search|Comparing Uninformed Search Methods]].
+
+</details>
+
 ## 03. Heuristic search
 
 Heuristics, best-first search, A\*, and local search.
@@ -186,6 +236,41 @@ A greedy algorithm always takes the move that looks best right now and never tak
 
 </details>
 
+### Simulated annealing: will it take the worse move? (from the lessons)
+
+**A simulated annealing search is maximising. The current state has value 10, and the chosen neighbour has value 7. Find the probability of accepting the move at temperatures $T = 15$, $T = 3$ and $T = 0.5$. Then compare a smaller drop, to a neighbour of value 9, at $T = 3$.**
+
+<details><summary>Solution</summary>
+
+$\Delta E = 7 - 10 = -3$, and $P(\text{accept}) = e^{\Delta E / T}$:
+
+1. $T = 15$: $e^{-3/15} = e^{-0.2} \approx 0.819$
+2. $T = 3$: $e^{-3/3} = e^{-1} \approx 0.368$
+3. $T = 0.5$: $e^{-3/0.5} = e^{-6} \approx 0.00248$
+
+The smaller drop, $\Delta E = 9 - 10 = -1$ at $T = 3$: $e^{-1/3} \approx 0.717$. Small drops are accepted more readily than big ones, and every drop gets rarer as the search cools. See [[artificial-intelligence/03-heuristic-search/10-simulated-annealing|Simulated Annealing]], whose landscape picture shows these moves.
+
+</details>
+
+### Two heuristics for one 8-puzzle state (from the lessons)
+
+**The 8-puzzle's goal is 1 2 3 / 4 5 6 / 7 8 blank. For the state 2 8 3 / 1 6 4 / 7 blank 5, compute $h_1$ (misplaced tiles) and $h_2$ (Manhattan distance), showing each tile. Which is the better heuristic for A\*, and why?**
+
+<details><summary>Solution</summary>
+
+![An 8-puzzle start state 2 8 3, 1 6 4, 7 blank 5 beside the goal 1 2 3, 4 5 6, 7 8 blank; the start box shows h = 6 misplaced tiles.](images/qb-lessons-8puzzle.svg)
+
+Tile by tile, with each tile's distance from home (rows plus columns):
+
+| Tile | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| In place? | no | no | yes | no | no | no | yes | no |
+| Distance | 1 | 1 | 0 | 2 | 2 | 1 | 0 | 2 |
+
+$h_1 = 6$ (tiles 1, 2, 4, 5, 6, 8) and $h_2 = 1 + 1 + 0 + 2 + 2 + 1 + 0 + 2 = 9$. Both are admissible, and $h_2 \ge h_1$ for every state, so $h_2$ **dominates**: it's closer to the true cost, and A\* expands fewer nodes with it. See [[artificial-intelligence/03-heuristic-search/06-heuristics-for-the-8-puzzle|Heuristics for the 8-Puzzle]].
+
+</details>
+
 ## 04. Adversarial search
 
 Minimax, alpha-beta and solving small games.
@@ -224,6 +309,22 @@ Minimax, alpha-beta and solving small games.
 ![The 2019/20 SSG 503 tree solved with alpha-beta: root A is 6; the leaf 10 under E and the whole subtree G with leaves 15 and 18 are pruned.](images/qb-1920-alphabeta.svg)
 
 Leaves examined: H, I, J, L, M (5 of 8). The cut at E is a **beta cut** (a MAX node stops because MIN above already has better); the cut at C is an **alpha cut** (a MIN node stops because MAX above already has better).
+
+</details>
+
+### Minimax and alpha-beta on a three-way choice (from the lessons)
+
+**A MAX root has three MIN children. Their leaves, left to right, are 4, 7, 9; 3, 8, 6; and 5, 2, 10. (a) Find the minimax value of the root. (b) Run alpha-beta left to right and list the leaves it never examines.**
+
+<details><summary>Solution</summary>
+
+(a) The MIN nodes are $\min(4,7,9) = 4$, $\min(3,8,6) = 3$ and $\min(5,2,10) = 2$, so the root is $\max(4,3,2) = $ **4**.
+
+(b) The first MIN node examines all three leaves and returns 4, so the root has $\alpha = 4$. At the second, leaf 3 makes its $\beta = 3 \le \alpha$: MIN will give at most 3, which MAX already beats, so **8 and 6 are pruned**. At the third, 5 gives $\beta = 5$ (no prune), then 2 gives $\beta = 2 \le 4$, so **10 is pruned**. Three of nine leaves skipped, and the root is still 4.
+
+![A two-level game tree: a MAX root over three MIN nodes with leaves 4, 7, 9; 3, 8, 6; and 5, 2, 10. The MIN values are 4, at most 3 and at most 2, so the root is 4; leaves 8 and 6 and leaf 10 are pruned and greyed out.](images/qb-lessons-alphabeta.svg)
+
+See [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-1|Alpha-Beta Pruning 1]].
 
 </details>
 
@@ -283,6 +384,36 @@ Drawing it: the root box, two children for $c_1$ (one crossed out), two children
 **`SEND + MORE = MONEY`:** M = 1 (the carry into the fifth column), then O = 0, S = 9, E = 5, N = 6, D = 7, R = 8, Y = 2. Check: 9567 + 1085 = 10652. ✓ Unique.
 
 **`CROSS + ROADS = DANGER`:** D = 1 (the carry), then C = 9, R = 6, O = 2, S = 3, A = 5, N = 8, G = 7, E = 4. Check: 96233 + 62513 = 158746. ✓ Unique.
+
+</details>
+
+### An exam timetable as a CSP (from the lessons)
+
+**Four exams, SSG 501, 503, 505 and 511, go into three slots: Monday, Tuesday, Wednesday. These pairs share students, so they can't be in the same slot: 501–503, 503–505, 505–511, 501–511, 503–511. (a) State the variables, domains and constraints. (b) Solve it by backtracking, taking exams in the order listed and slots in the order Mon, Tue, Wed. List every value that fails.**
+
+<details><summary>Solution</summary>
+
+(a) **Variables:** the four exams. **Domains:** {Mon, Tue, Wed} for each. **Constraints:** for each clashing pair, the two slots differ.
+
+(b) 501 = Mon. 503: Mon fails (clashes with 501), Tue works. 505: Mon works (it clashes only with 503 and 511). 511: Mon fails (505 and 501), Tue fails (503), Wed works. **Answer:** 501 Mon, 503 Tue, 505 Mon, 511 Wed, with three failed values and no backtracking needed.
+
+![The exam timetable as a constraint graph: SSG 501, 503, 505 and 511, with a line between each clashing pair; 501 and 505 on Monday, 503 on Tuesday, 511 on Wednesday.](images/qb-lessons-timetable.svg)
+
+See [[artificial-intelligence/05-constraint-satisfaction/01-constraint-satisfaction-problems|Constraint Satisfaction Problems]].
+
+</details>
+
+### Cryptarithmetic: `TO + GO = OUT` (from the lessons)
+
+**Solve `TO + GO = OUT`: each letter is a different digit, and no number starts with 0. Show the column reasoning.**
+
+<details><summary>Solution</summary>
+
+1. Two 2-digit numbers sum to under 200, so the carry into the hundreds is 1: **O = 1**.
+2. Units: O + O = 2, no carry, so **T = 2**.
+3. Tens: T + G = 2 + G must give U with a carry of 1, so $2 + G = 10 + U$, which means $G \ge 8$. G = 9 gives U = 1, already taken by O. So **G = 8, U = 0**.
+
+Check: $21 + 81 = 102$. It's the only solution. See [[artificial-intelligence/05-constraint-satisfaction/02-cryptarithmetic-1|Cryptarithmetic 1]].
 
 </details>
 
@@ -376,4 +507,4 @@ A self-organising system is one in which overall order arises from local interac
 
 ## About this question bank
 
-The SSG 503 questions are copied from the papers, supplied as scans, with typos fixed. The leaf-classification chart is described in words because the original is a scan; its class centres are read off the chart and are approximate. Every calculation is computed and asserted by `scripts/diagrams/ai_question_bank.py`, which also draws the diagrams. First added 2026-11-26 with the 2025/26 SSG 518 paper in it; that paper is now [[artificial-intelligence/mock-exam-1|SSG 518 Mock Exam 1]].
+The SSG 503 questions are copied from the papers, supplied as scans, with typos fixed. The leaf-classification chart is described in words because the original is a scan; its class centres are read off the chart and are approximate. Every calculation is computed and asserted by `scripts/diagrams/ai_question_bank.py` (run it from the vault root), which also draws the diagrams; the questions from the lessons, added 2026-12-08, are in its `check_new()`. First added 2026-11-26 with the 2025/26 SSG 518 paper in it; that paper is now [[artificial-intelligence/mock-exam-1|SSG 518 Mock Exam 1]].

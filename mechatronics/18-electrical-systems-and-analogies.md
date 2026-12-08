@@ -26,6 +26,9 @@ Look at the mass–spring–damper's equation again:
 
 $$M\frac{d^2x}{dt^2} + f\frac{dx}{dt} + Kx = F$$
 
+## Same shape, different system
+<!-- bite: 626f64a1-708b-41cd-b848-b82c5beeae03 -->
+
 A second derivative, a first derivative, the variable itself, and an input. Now we will find **two** electrical circuits whose equations have exactly this shape. When two systems obey equations of the same form, they are **analogous**: whatever one does, the other does too, with the letters renamed. Remember the notes' list of the five elements of mechatronics? "Physical system analogies" was in the very first one.
 
 The running example stays the mass–spring–damper. At the end, we do the exam's rotational system.
@@ -59,6 +62,9 @@ Kirchhoff's voltage law says the voltages around the loop add up to the source:
 
 $$L\frac{di}{dt} + Ri + \frac{1}{C}\int i\,dt = e, \qquad e_0 = \frac{1}{C}\int i\,dt$$
 
+## The series RLC circuit in terms of charge
+<!-- bite: 30b3e4f0-2555-4d00-98dc-744d8aa438b4 -->
+
 Written in terms of the charge q = ∫i dt, it becomes
 
 $$L\frac{d^2q}{dt^2} + R\frac{dq}{dt} + \frac{1}{C}q = e, \qquad e_0 = \frac{q}{C}$$
@@ -75,6 +81,9 @@ Now a current source i feeds one node with voltage e, and C, R and L each connec
 Kirchhoff's current law says the currents leaving the node add up to the source current:
 
 $$C\frac{de}{dt} + \frac{e}{R} + \frac{1}{L}\int_{-\infty}^{t} e\,dt = i$$
+
+## The parallel RLC circuit in terms of flux
+<!-- bite: 9e3b9d1e-2704-40f4-91fd-05b2e28de135 -->
 
 In terms of the magnetic flux linkage φ = ∫e dt:
 

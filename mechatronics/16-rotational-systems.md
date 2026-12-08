@@ -29,6 +29,9 @@ Remember the pattern from lesson 13? Inertia uses the second derivative, the dam
 3. mass M → moment of inertia J;
 4. spring K and damper f → torsional spring K and rotational damper f.
 
+## What stays the same
+<!-- bite: 737eca79-2c73-4a54-b0b7-630a39f4610f -->
+
 The free-body diagram becomes a list of torques, the network has a node for each different angle, and the node rule still writes the equations. So this lesson is mostly practice — on the exact systems the exam keeps setting.
 
 ## Think of it like this

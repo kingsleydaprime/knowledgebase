@@ -28,6 +28,9 @@ $$\boldsymbol{\tau} = M(q)\ddot{q} + C(q, \dot{q})\dot{q} + g(q)$$
 
 — torques equal **inertia** (mass matrix times acceleration), plus **coupling** (Coriolis and centrifugal terms), plus **gravity**. Both methods in this lesson produce exactly this; they just get there differently.
 
+## The running example: a one-link arm
+<!-- bite: 400c3f2d-841d-4364-97de-eefa14cc0e5a -->
+
 The running example is the exam's **one-link robot arm** — a uniform rod of mass m and length a, swinging about one end.
 
 ## Think of it like this

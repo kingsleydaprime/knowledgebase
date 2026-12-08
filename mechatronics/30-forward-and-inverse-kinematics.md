@@ -27,6 +27,9 @@ In the last lesson we said a serial arm is "easier to model". This lesson shows 
 1. **Forward kinematics (FK):** "My joints are at these angles. Where is the hand?" Direct substitution into a formula — easy, and always exactly one answer.
 2. **Inverse kinematics (IK):** "I want the hand *there*. What joint angles do that?" Nonlinear equations to solve — hard, and there may be no answer, one, two, or infinitely many.
 
+## Why a robot needs both
+<!-- bite: 61599982-1452-4a10-98f4-dd8584b938df -->
+
 A robot needs both. FK to know where it is, IK to know how to get where it is told to go. The running example is a **two-link planar arm** — an arm that moves in a flat plane, like a desk lamp.
 
 ## Think of it like this

@@ -96,6 +96,9 @@ Take the running example at θ₂ = 0 and θ₃ = 0, so all three links point th
 
 $$J = \begin{bmatrix} -3\sin\theta_1 & -2\sin\theta_1 & -\sin\theta_1 \\ 3\cos\theta_1 & 2\cos\theta_1 & \cos\theta_1 \end{bmatrix} = \begin{bmatrix} -\sin\theta_1 \\ \cos\theta_1 \end{bmatrix}\begin{bmatrix} 3 & 2 & 1\end{bmatrix}$$
 
+## Why the stretched arm is singular
+<!-- bite: a7e6f285-99a5-4d99-b67c-4552c6d05e72 -->
+
 All columns are proportional to (−sin θ₁, cos θ₁), so J has **rank 1** and det(JJᵀ) = 0. That is an **arm singularity**: whatever the joints do, the hand can only move sideways to the arm, never along it.
 
 ![A three-link planar arm in a normal pose (left) and in the arm singularity (right), where theta2 = theta3 = 0 and all links lie on one line, so the hand cannot move along that line](images/robot-singular-poses.svg)

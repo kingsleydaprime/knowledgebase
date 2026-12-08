@@ -26,6 +26,9 @@ The two-link formula from the last lesson does not extend nicely: a three-link p
 
 Start from a guess of the joint angles. Use forward kinematics — the easy direction — to see where that guess puts the hand. The gap to the target is the **error**. Use the Jacobian to turn that error into a joint correction. Apply it, and repeat until the error is tiny.
 
+## The running example: exam Q5
+<!-- bite: fc9f69ee-8ac5-46ac-bda6-ffae640a1891 -->
+
 The running example is the exam's own: **Exam Q5 / Tutorial Q8**, a 3-link arm with l = (1.8, 1.3, 1.0) m reaching (2.8, 2.0), solved by Jacobian transpose with α = 0.05 and tolerance ε = 0.00005.
 
 ## Think of it like this
@@ -241,6 +244,9 @@ Swapping the step line gives the other methods: `0.05 * J' * e` for the transpos
 2. **Singular Jacobian**: this is a Jacobian that has lost rank (det J = 0 or det JJᵀ = 0). At such a pose the arm cannot move in some direction.
 3. **Pseudoinverse, J⁺**: this is Jᵀ(JJᵀ)⁻¹, the "inverse" of a wide Jacobian that gives the smallest joint step achieving a hand step.
 4. **Damping factor, λ**: this is the small number added (as λ²) to JJᵀ in damped least squares so that it can always be inverted.
+## Terms used in numerical IK: stopping and limits
+<!-- bite: b6cc9cec-8d3b-467b-b612-faa8b1215d2c -->
+
 5. **Convergence**: this is the error shrinking towards zero as the iterations go on. Quadratic convergence doubles the correct digits each step; linear convergence removes a fixed fraction of the error each step.
 6. **Tolerance, ε**: this is the size below which the error (or step) counts as zero and the loop stops.
 7. **Step clipping**: this is scaling down a step that is too large so that no joint moves more than a set amount per iteration.

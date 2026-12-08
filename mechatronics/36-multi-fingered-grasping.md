@@ -29,6 +29,9 @@ So far in this section the robot's hand has been a point we placed. Now we open 
 3. **Keep it from slipping** at each contact, which friction must allow.
 4. **Resist disturbances** — a bump, a tug, a sudden acceleration of the arm.
 
+## The running example: a three-fingered hand
+<!-- bite: f887ddef-c483-48e2-a1c4-93ad87548b53 -->
+
 The running example is the T_5 tutorial's **three-fingered hand** holding a triangular object, with finger forces 10, 12 and 8 N.
 
 ## Think of it like this

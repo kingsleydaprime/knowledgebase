@@ -24,6 +24,9 @@ After this lesson you will be able to:
 
 At the end of the last lesson we had equations like M d²x/dt² + f dx/dt + Kx = F. That is correct, but awkward: to know how x responds you must solve a differential equation for every new F. The transfer function swaps the calculus for algebra. Laplace-transform both sides and the derivatives become powers of s; then the output divided by the input is a fraction that **does not depend on the input at all**. It belongs to the system.
 
+## The definition
+<!-- bite: cced6b0b-612c-4adc-addc-73a72b7de35f -->
+
 The notes' definition, for a **linear time-invariant (LTI)** system with input r(t) and output c(t):
 
 $$G(s) = \frac{C(s)}{R(s)}\quad\text{(with zero initial conditions)}$$
@@ -176,6 +179,9 @@ The lecture slides give nine steps. Follow them in order every time:
 3. **Write the differential equations** — free-body diagram or network.
 4. **Transform to the Laplace domain.**
 5. **Apply the initial conditions** — zero, so every derivative is just a power of s.
+## The procedure, steps 6 to 9
+<!-- bite: 6f324043-1918-4163-9e59-da8dcd5da540 -->
+
 6. **Express output and input in the Laplace domain** — collect each unknown's terms.
 7. **Derive the transfer function** — eliminate the other unknowns, then divide output by input.
 8. **Simplify and standardise** — highest power of s first, no fractions inside fractions.

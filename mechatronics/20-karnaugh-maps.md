@@ -28,6 +28,9 @@ $$F(A,B,C,D) = \sum m(1,3,4,6,8,9,11,13,15) + \sum d(0,2,14)$$
 
 and the job is to find the **simplest** sum-of-products expression that gives the same output. Simplest means fewest terms, then fewest literals (variables in the terms) — because each term is an AND gate and each literal is a gate input.
 
+## The running example
+<!-- bite: d51d0b5b-83d3-474b-8d81-8c7b56480fa3 -->
+
 The running example is that function, from the 2020/21 and 2023/24 papers. Later we do the robotic-arm function from 2024/25 and 2025/26, which has a surprise in it.
 
 ## Think of it like this

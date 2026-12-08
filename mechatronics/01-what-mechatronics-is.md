@@ -24,6 +24,9 @@ After this lesson you will be able to:
 
 The word **mechatronics** was coined in Japan in the late 1960s by joining **"mecha"** from *mechanism* and **"tronics"** from *electronics*. So right there in the name you already have the two halves: the moving machine, and the electronics that drive it.
 
+## The modern meaning
+<!-- bite: 4f51d952-a3a7-430c-bcdd-56a3c461f58f -->
+
 But the modern meaning is wider than those two words. Mechatronics is a **multi-disciplinary field** built on the **synergistic integration** of **mechanical engineering, electronic engineering, electrical engineering, control engineering and computer technology**, for the design, manufacture, analysis and maintenance of engineering products and processes.
 
 Two phrases in that definition are doing the real work, so let us slow down on them. "Multi-disciplinary" just means it pulls from several fields of engineering at once. "Synergistic integration" is the important one, and the next section is all about it.
@@ -60,7 +63,7 @@ Mechatronics did not appear overnight. Machines crossed into it in stages, as ea
 
 ![A left-to-right timeline: purely mechanical machines before 1900, mechanical with electrical drives around 1920, mechanical with automatic control around 1935, electronic analog and sequential control around 1955, digital continuous and sequential control around 1975, and fully mechatronic systems integrating hardware and software from 1985 onward](images/mecha-history.svg)
 
-## The six stages, from metal to software
+## The six stages, from metal to automatic control
 <!-- bite: 70673c92-f6c7-44ec-b27c-ef4089f1dd9f -->
 
 Read the stages in order — each one adds a technology that the one before could not use:
@@ -68,6 +71,9 @@ Read the stages in order — each one adds a technology that the one before coul
 1. **Pure mechanical (before 1900).** Gears, cams and linkages. A clock, a loom. The "control" is the shape of the metal.
 2. **Mechanical with electrical drives (around 1920).** The electric motor replaces the steam shaft, but the machine is still steered by mechanical means.
 3. **Mechanical with automatic control (around 1935).** Feedback governors and relays — the machine starts to correct itself.
+## The six stages, from electronics to software
+<!-- bite: 485c76b5-dec8-4237-957e-7e3896d6887d -->
+
 4. **Electronic analog and sequential control (around 1955).** Valves and transistors do the controlling; electronics now shape behaviour, not just supply power.
 5. **Digital continuous and sequential control (around 1975).** The microprocessor arrives. Now a *program* decides, and the same hardware can be given a new job by changing code.
 6. **Mechatronic systems (1985 onward).** Hardware and software are designed as one, with the synergistic effects we just met. This is where we are.

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 722 282" width="722" height="282" role="img">
+<title>A two-level game tree: a MAX root over three MIN nodes with leaves 4, 7, 9; 3, 8, 6; and 5, 2, 10. The MIN values are 4, at most 3 and at most 2, so the root is 4; leaves 8 and 6 under the second MIN node and leaf 10 under the third are pruned and greyed out</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="154.0" y1="126.0" x2="90.0" y2="212.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="154.0" y1="126.0" x2="154.0" y2="212.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="154.0" y1="126.0" x2="218.0" y2="212.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="346.0" y1="40.0" x2="154.0" y2="126.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="346.0" y1="126.0" x2="282.0" y2="212.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="346.0" y1="126.0" x2="346.0" y2="212.0" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="346.0" y1="126.0" x2="410.0" y2="212.0" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="346.0" y1="40.0" x2="346.0" y2="126.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="538.0" y1="126.0" x2="474.0" y2="212.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="538.0" y1="126.0" x2="538.0" y2="212.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="538.0" y1="126.0" x2="602.0" y2="212.0" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="346.0" y1="40.0" x2="538.0" y2="126.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="30.0" y="45.0" font-size="12" fill="#1d4ed8" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">MAX</text>
+<text x="30.0" y="131.0" font-size="12" fill="#b45309" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">MIN</text>
+<rect x="74.0" y="198.0" width="32.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="90.0" y="217.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<rect x="138.0" y="198.0" width="32.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="154.0" y="217.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">7</text>
+<rect x="202.0" y="198.0" width="32.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="218.0" y="217.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">9</text>
+<polygon points="134.0,110.0 174.0,110.0 154.0,146" fill="#fde68a" stroke="#1f2933" stroke-width="1.2"/>
+<text x="154.0" y="128.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<rect x="266.0" y="198.0" width="32.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="282.0" y="217.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<rect x="330.0" y="198.0" width="32.0" height="28.0" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.2" fill-opacity="1"/>
+<text x="346.0" y="217.0" font-size="13" fill="#9ca3af" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">8</text>
+<rect x="394.0" y="198.0" width="32.0" height="28.0" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.2" fill-opacity="1"/>
+<text x="410.0" y="217.0" font-size="13" fill="#9ca3af" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">6</text>
+<polygon points="326.0,110.0 366.0,110.0 346.0,146" fill="#fde68a" stroke="#1f2933" stroke-width="1.2"/>
+<text x="346.0" y="128.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<rect x="458.0" y="198.0" width="32.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="474.0" y="217.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5</text>
+<rect x="522.0" y="198.0" width="32.0" height="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<text x="538.0" y="217.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<rect x="586.0" y="198.0" width="32.0" height="28.0" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.2" fill-opacity="1"/>
+<text x="602.0" y="217.0" font-size="13" fill="#9ca3af" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">10</text>
+<polygon points="518.0,110.0 558.0,110.0 538.0,146" fill="#fde68a" stroke="#1f2933" stroke-width="1.2"/>
+<text x="538.0" y="128.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<polygon points="346.0,20 326.0,56.0 366.0,56.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.2"/>
+<text x="346.0" y="47.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+</svg>

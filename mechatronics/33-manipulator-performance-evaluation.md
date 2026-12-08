@@ -70,6 +70,9 @@ The workspace is the set of *all* such points as the joints sweep their ranges �
 
 **Q5(b)** allows "numerical methods or an approximation technique". The obvious one is Monte Carlo: pick random joint angles, compute the hand position, and count the grid cells that get hit. But it has a trap. Choosing each angle uniformly in [0°, 180°] gives only about **16 m²** for this arm — far too small — because the outer rim needs all six links lined up, which random angles almost never do.
 
+## A better estimate: link by link
+<!-- bite: 0817f70d-659c-4b3b-9e30-e7640cbc911a -->
+
 A better method builds the reachable set link by link: start at the base, and add every position of the next link's half-circle arc to every point reached so far. On a fine grid this converges to about **25.6 m²**:
 
 ![Workspace of the 6-link arm with links 0.5, 0.7, 0.8, 0.6, 0.9 and 0.7 m and every joint between 0 and 180 degrees: it fills almost all of the upper half of a disc of radius 4.2 m, with thin gaps along the x-axis](images/robot-workspace.svg)

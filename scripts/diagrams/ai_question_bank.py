@@ -392,8 +392,124 @@ def draw_1516():
              'F to K 2 and F to L 2; H to I 1 and H to J 1; G is the goal', OUT)
 
 
+# ---------- questions written from the lessons (added 2026-12-08) ----------
+
+STATE_QB = (2, 8, 3, 1, 6, 4, 7, 0, 5)
+TREE_QB = [[4, 7, 9], [3, 8, 6], [5, 2, 10]]
+EXAMS = ['SSG 501', 'SSG 503', 'SSG 505', 'SSG 511']
+CLASHES = [('SSG 501', 'SSG 503'), ('SSG 503', 'SSG 505'), ('SSG 505', 'SSG 511'),
+           ('SSG 501', 'SSG 511'), ('SSG 503', 'SSG 511')]
+SLOTS = ['Mon', 'Tue', 'Wed']
+
+
+def ids_vs_bfs(b, d):
+    ids = sum((d - k + 1) * b ** k for k in range(1, d + 1))
+    bfs = sum(b ** k for k in range(1, d + 1))
+    return ids, bfs
+
+
+def timetable():
+    """Backtracking in the order given, first slot first; returns assignment and the
+    list of (exam, slot, ok) tries."""
+    tries = []
+
+    def bt(i, a):
+        if i == len(EXAMS):
+            return dict(a)
+        e = EXAMS[i]
+        for slot in SLOTS:
+            ok = all(a.get(o) != slot for x, y in CLASHES for o in ((y,) if x == e else (x,) if y == e else ()))
+            tries.append((e, slot, ok))
+            if ok:
+                a[e] = slot
+                r = bt(i + 1, a)
+                if r:
+                    return r
+                del a[e]
+        return None
+    return bt(0, {}), tries
+
+
+def check_new():
+    # 02: IDS vs BFS, b = 3, d = 4
+    ids, bfs = ids_vs_bfs(3, 4)
+    assert (ids, bfs) == (174, 120)
+    assert round(ids / bfs, 2) == 1.45
+    assert ids_vs_bfs(10, 5) == (123450, 111110)   # the lesson's own numbers
+
+    # 03: simulated annealing, value 10 -> neighbour 7
+    dE = 7 - 10
+    assert dE == -3
+    assert round(math.exp(dE / 15), 3) == 0.819
+    assert round(math.exp(dE / 3), 3) == 0.368
+    assert round(math.exp(dE / 0.5), 5) == 0.00248
+    assert round(math.exp(-1 / 3), 3) == 0.717    # a smaller drop (-1) at T = 3
+
+    # 03: 8-puzzle heuristics
+    assert misplaced(STATE_QB) == 6
+    assert manhattan(STATE_QB) == 9
+    per_tile = {}
+    for i, t in enumerate(STATE_QB):
+        if t:
+            g = GOAL8.index(t)
+            per_tile[t] = abs(i // 3 - g // 3) + abs(i % 3 - g % 3)
+    assert per_tile == {1: 1, 2: 1, 3: 0, 4: 2, 5: 2, 6: 1, 7: 0, 8: 2}
+
+    # 04: minimax and alpha-beta
+    v, log = alphabeta(TREE_QB)
+    assert v == 4
+    assert [min(c) for c in TREE_QB] == [4, 3, 2]
+    assert leaves_seen(log) == [4, 7, 9, 3, 5, 2]
+    assert pruned(log) == [(1, 1), (1, 2), (2, 2)]
+
+    # 05: exam timetable CSP
+    a, tries = timetable()
+    assert a == {'SSG 501': 'Mon', 'SSG 503': 'Tue', 'SSG 505': 'Mon', 'SSG 511': 'Wed'}
+    assert [t[:2] for t in tries if not t[2]] == [("SSG 503", "Mon"), ("SSG 511", "Mon"), ("SSG 511", "Tue")]
+
+    # 05: TO + GO = OUT
+    sols = crypt(['TO', 'GO'], 'OUT')
+    assert len(sols) == 1
+    assert sols[0] == {'G': 8, 'O': 1, 'T': 2, 'U': 0}
+
+
+def draw_new():
+    v, log = alphabeta(TREE_QB)
+    abvals = {e[1]: e[4] for e in log if e[0] == 'node'}
+    draw_game_tree(TREE_QB, 'qb-lessons-alphabeta.svg',
+                   'A two-level game tree: a MAX root over three MIN nodes with leaves 4, 7, 9; 3, 8, 6; and 5, 2, 10. '
+                   'The MIN values are 4, at most 3 and at most 2, so the root is 4; leaves 8 and 6 under the second MIN '
+                   'node and leaf 10 under the third are pruned and greyed out',
+                   values=abvals, pruned_paths=pruned(log))
+    lines = ['digraph { bgcolor="white"; pad=0.2; rankdir=LR; nodesep=0.4;',
+             f'node [shape=plaintext, fontname="{FONT}", fontsize=11];']
+    lines.append(f'a [label={puzzle_label(STATE_QB, 0, misplaced(STATE_QB), True)}, xlabel="start"];')
+    lines.append(f'b [label={puzzle_label(GOAL8, 0, 0)}, xlabel="goal"];')
+    lines.append(f'a -> b [style=dashed, color="{INK}", label="?"];')
+    lines.append('}')
+    save_dot('\n'.join(lines), 'qb-lessons-8puzzle.svg',
+             'An 8-puzzle start state 2 8 3, 1 6 4, 7 blank 5 beside the goal 1 2 3, 4 5 6, 7 8 blank; '
+             'the start box shows h = 6 misplaced tiles', OUT)
+    a, _ = timetable()
+    fills = {'Mon': '#fde68a', 'Tue': '#bfdbfe', 'Wed': '#bbf7d0'}
+    lines = ['graph { bgcolor="white"; pad=0.2; layout=circo;',
+             f'node [shape=ellipse, style=filled, fontname="{FONT}", fontsize=12, color="{INK}"];',
+             f'edge [color="{INK}"];']
+    for e in EXAMS:
+        lines.append(f'"{e}" [label="{e}\\n{a[e]}", fillcolor="{fills[a[e]]}"];')
+    for x, y in CLASHES:
+        lines.append(f'"{x}" -- "{y}";')
+    lines.append('}')
+    save_dot('\n'.join(lines), 'qb-lessons-timetable.svg',
+             'The exam timetable as a constraint graph: four exams, SSG 501, 503, 505 and 511, with a line between each pair '
+             'that share students (501-503, 503-505, 505-511, 501-511, 503-511); coloured by the backtracking answer: '
+             '501 and 505 on Monday, 503 on Tuesday, 511 on Wednesday', OUT)
+
+
 if __name__ == '__main__':
     vals = check()
+    check_new()
+    draw_new()
     flowchart([('Data collection', 'data'), ('Feature choice', 'prog'), ('Model choice', 'prog'),
                ('Training the classifier', 'prog'), ('Evaluating the classifier', 'fixed')], 'qb-pr-steps.svg',
               'The steps in pattern recognition: data collection, feature choice, model choice, training the classifier, '

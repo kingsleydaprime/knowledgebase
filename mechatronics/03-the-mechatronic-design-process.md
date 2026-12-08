@@ -40,6 +40,9 @@ This is the phase you do **before cutting any metal** — everything here is on 
 
 1. **Recognition of the need.** State the problem the product must solve. *Assembly line:* "parts arrive on a belt and must be picked, placed and fastened, 600 per hour, with no human in the danger zone."
 2. **Conceptual design and functional specification.** Sketch the concept and write down, in measurable terms, what it must do. *Assembly line:* a gantry with two robot arms and a vision camera; spec of reach, speed, payload, cycle time.
+## 1. The modelling phase: rough models and choosing parts
+<!-- bite: 8b8c9712-65a8-4ef0-ba9e-7d2ed7e510c9 -->
+
 3. **First-principle modular mathematical modelling.** Build a rough model of each module from physics — forces, masses, speeds — just good enough to size things. "Modular" means you model each part (arm, belt, gripper) on its own so you can swap one without redoing the rest.
 4. **Sensor and actuator selection.** Now that the rough model tells you the forces and speeds, choose the sensors and actuators that can meet them. *Assembly line:* motors with enough torque for the arm's model, encoders with enough resolution for the placement accuracy. (This is where the sensor datasheet, a lesson of its own, earns its keep.)
 ## 1. The modelling phase: from parts to control

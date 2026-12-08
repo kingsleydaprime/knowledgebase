@@ -93,6 +93,9 @@ $$\frac{\delta\omega}{\omega} = \sqrt{0.0005^2 + 0.000025^2 + 0.0002^2} = 5.39\t
 
 So **ω = 316.23 ± 0.17 rad/s**. The force's uncertainty is the biggest contributor; the mass hardly matters.
 
+## Worked example 1: the worst-case method
+<!-- bite: eede9418-c719-4bb8-8c1d-11e3ef33b7a3 -->
+
 *A note on the worst case.* Some lecturers add the terms directly instead of root-sum-square: 0.0005 + 0.000025 + 0.0002 = 0.0725 %, giving ±0.23 rad/s. That assumes every error pushes the same way. State which method you use; root-sum-square is the standard for independent errors.
 
 ## Worked example 2: the dosing valve — setting up
