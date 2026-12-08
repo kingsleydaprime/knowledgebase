@@ -175,6 +175,8 @@ $$h(X) = -\int p(x)\log p(x)\,dx$$
 
 **Sanity-check against the bounds.** $0 \leq I(X;Y) \leq \min(H(X), H(Y))$. **A negative MI estimate means your estimator is broken**, since the true value can't be.
 
+**Next:** [[information-theory/03-source-coding-and-compression|Source Coding and Compression]]. Entropy is the average number of bits an outcome carries. The first practical use of that number is compression, where entropy turns out to be a floor that no compressor can get below.
+
 ---
 
 ## Related

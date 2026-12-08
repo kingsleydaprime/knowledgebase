@@ -148,6 +148,8 @@ $$H(p) = -p\log_2 p - (1-p)\log_2(1-p)$$
 
 **Prerequisites:** [[machine-learning/04-probability-and-statistics/index|probability]] — distributions, expectation, independence, conditional probability. Logarithms. **Nothing else.**
 
+**Next:** [[information-theory/02-entropy-joint-conditional-and-mutual|Joint, Conditional and Mutual Information]]. Entropy measures the surprise in *one* variable, but most real questions involve two: does the sky tell you anything about the rain? The next lesson measures how much one variable tells you about another.
+
 ---
 
 ## Related

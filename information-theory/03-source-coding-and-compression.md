@@ -178,6 +178,8 @@ $$K(x) = \text{length of the shortest program that outputs } x$$
 
 **Measure on your actual data.** Benchmark ratios are for text corpora and may not resemble your workload at all.
 
+**Next:** [[information-theory/04-cross-entropy-and-kl-divergence|Cross-Entropy and KL Divergence]]. A compressor is only as good as its model of the source, and a wrong model costs extra bits. The next lesson puts a number on that cost, and that number is the loss function you train ML models with.
+
 ---
 
 ## Related

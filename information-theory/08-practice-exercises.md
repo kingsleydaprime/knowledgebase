@@ -71,6 +71,8 @@ Fit a single Gaussian to a bimodal target by minimising $D_{KL}(p\|q)$ and then 
 Implement Hamming(7,4). Encode a nibble, flip one bit, and correct it. Then flip two bits.
 **Done when:** single errors are corrected and **you can show a double error is silently mis-corrected** — which is why real systems use SECDED → [[information-theory/06-error-correcting-codes|note 06]] · [[devops/00-the-physical-layer/01-servers-and-what-makes-them-servers|ECC memory]].
 
+**Next:** [[information-theory/09-practice-exercises-solutions|Solutions]]. Try every exercise before you open them; compare your numbers, not just your conclusions.
+
 ## Related
 <!-- bite: a7249c04-f837-4832-b067-e7a839714abb -->
 - [[information-theory/09-practice-exercises-solutions|Solutions]]

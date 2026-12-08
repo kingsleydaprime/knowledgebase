@@ -143,6 +143,8 @@ $$\text{detect } d-1 \text{ errors} \qquad \text{correct } \left\lfloor\frac{d-1
 
 **Test the recovery path.** **An erasure-coded system whose reconstruction has never been exercised is not known to work** — the same argument as untested backups. → [[databases/10-durability-and-recovery|Backups]]
 
+**Next:** [[information-theory/07-where-information-theory-shows-up|Where Information Theory Shows Up]]. You now have the whole toolkit: entropy, mutual information, compression, cross-entropy, capacity and codes. Next, watch the same one measure turn up in cryptography, machine learning, networking, storage and more.
+
 ---
 
 ## Related

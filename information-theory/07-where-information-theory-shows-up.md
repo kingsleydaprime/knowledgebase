@@ -151,6 +151,8 @@ $$H = \log_2(\text{number of equally likely possibilities})$$
 
 > **Shannon's paper was titled *A Mathematical Theory of Communication*.** It turned out to be a mathematical theory of a great deal more, and **the reason is that "how surprised should I be" is a question with the same structure everywhere.**
 
+**Next:** [[information-theory/08-practice-exercises|Practice Exercises]]. Recognising an idea isn't the same as using it, so the next page gives you twelve short scripts over real data that make you compute every idea in this course yourself.
+
 ---
 
 ## Related

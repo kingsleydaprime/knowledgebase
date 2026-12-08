@@ -165,6 +165,8 @@ $$C = B\log_2\left(1 + \frac{S}{N}\right) \quad\text{bits/second}$$
 
 **Watch the dB.** 3 dB is 2×, 10 dB is 10×, 30 dB is 1000×. **These are power ratios, and mixing up power and amplitude dB (factor of 2 in the exponent) is a common error.** → [[hardware/06-radio-frequency|Radio Frequency]]
 
+**Next:** [[information-theory/06-error-correcting-codes|Error-Correcting Codes]]. Shannon proved that error-free sending up to capacity is possible, but not how to do it. The next lesson shows the codes that do: extra bits added in a pattern, so errors can be found and fixed.
+
 ---
 
 ## Related

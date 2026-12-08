@@ -166,6 +166,8 @@ $$D_{KL}(\mathcal{N}(\mu,\sigma^2)\|\mathcal{N}(0,1)) = \tfrac{1}{2}\left(\mu^2 
 
 **Cross-entropy is not calibration.** A model can have low cross-entropy and still be overconfident. **Check reliability diagrams and expected calibration error separately.** → [[machine-learning/05-model-evaluation/index|Model Evaluation]]
 
+**Next:** [[information-theory/05-channel-capacity-and-noise|Channel Capacity and Noise]]. So far every bit arrived exactly as sent. Next, the bits cross a noisy channel (a radio link, a long wire): how much can it carry without errors? The answer is the mutual information from lesson 02, pushed as high as it will go.
+
 ---
 
 ## Related
