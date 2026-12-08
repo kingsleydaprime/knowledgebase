@@ -6,6 +6,22 @@ id: c0ced81a-24af-418b-afc6-913900de0832
 
 This is where most confusion happens. There are multiple ways to undo in Git, and choosing the wrong one can make things worse.
 
+## Before you start
+<!-- bite: f6df0631-9887-46f9-bb02-7e1eac0db77b -->
+
+You need [[git/09-investigating-history|Investigating History]] done, and the remotes from [[git/08-remotes-and-collaboration|Remotes and Collaboration]]: this lesson's drill has a shared copy and two laptops, just like yours.
+
+After this lesson you will be able to recover, in under a minute each, from:
+
+- a commit on the wrong branch, a `reset --hard` too far, and a deleted branch;
+- a dropped stash and a rebase that lost a commit;
+- a force-push over someone else's work.
+
+## Where we stopped
+<!-- bite: 87fdc6fd-545d-4950-bb73-2d71b64fa903 -->
+
+`mama-put-menu` has a price checker and a shared copy. This lesson leaves it alone: you break a throwaway copy instead, so your real repository is never where you try a recovery for the first time.
+
 ## The Undo Decision Tree
 <!-- bite: 0fb459e0-5d78-477e-adf3-a6d06143b5c4 -->
 
@@ -216,6 +232,146 @@ git add -A && git commit -m "WIP: [description]"
 # Later: git reset HEAD~1 to un-commit
 ```
 
+## Step 1: set up the drill
+<!-- bite: 5a0ed7a3-e309-4794-89de-4664ad5e0429 -->
+
+```bash
+cd ~/git-practice
+curl -O https://raw.githubusercontent.com/kingsleydaprime/knowledgebase/main/git/data/make-drill.sh
+bash make-drill.sh
+cd drill/you
+git lg
+```
+
+You should see four commits on `main` (pushed to `drill/remote.git`) and a local branch `add-drinks` with two more. `drill/ada` is Ada's laptop, in step with `main`.
+
+Each step below: cause the disaster, look at the damage, recover, check. If a step goes badly wrong, delete `drill` and run the script again.
+
+**Done when:** `git lg` matches that description.
+
+## Step 2: committed on the wrong branch
+<!-- bite: cadadca5-51a1-4656-9c70-dbc3ae768538 -->
+
+**Cause it:** on `main`, add `- Egusi` to `menu.md` and `git commit -am "Add egusi"`. It was meant for a new branch.
+
+**Recover:**
+
+```bash
+git branch add-egusi          # a label on the commit, so it's kept
+git reset --hard HEAD~1       # main back one commit
+git switch add-egusi
+```
+
+This is safe because the commit wasn't pushed.
+
+**Done when:** on `main`, `git status` says `up to date with 'origin/main'`, and `git log --oneline -1 add-egusi` shows "Add egusi".
+
+## Step 3: reset --hard too far
+<!-- bite: 2c059693-ff6c-41ab-a9a7-9946c9216bec -->
+
+**Cause it:**
+
+```bash
+git switch main
+git reset --hard HEAD~2       # two pushed commits gone from main
+git log --oneline             # only two commits left
+```
+
+**Recover:** the reflog remembers where `HEAD` was before.
+
+```bash
+git reflog                    # HEAD@{1}: the commit before the reset
+git reset --hard HEAD@{1}
+```
+
+**Done when:** `git log --oneline -1` matches `git log --oneline -1 origin/main`.
+
+## Step 4: deleted a branch
+<!-- bite: 3de78ea9-1eff-4c37-9c7e-eaaece4ee93c -->
+
+**Cause it:**
+
+```bash
+git branch -D add-drinks      # Deleted branch add-drinks (was 1a2b3c4).
+```
+
+`-D` deletes even though the branch was never merged. Its two commits now have no name.
+
+**Recover:** use the hash Git just printed.
+
+```bash
+git branch add-drinks 1a2b3c4
+```
+
+If that line has scrolled away, `git reflog` still lists `checkout: moving from add-drinks` with the hash, as long as you'd switched to the branch at some point.
+
+**Done when:** `git log --oneline main..add-drinks` shows "Add zobo" and "Add chapman".
+
+## Step 5: dropped a stash
+<!-- bite: ff7f411b-55f3-4c78-be87-3fc03c9dc92c -->
+
+**Cause it:** add `- Moi moi` to `menu.md`, then:
+
+```bash
+git stash
+git stash drop                # Dropped refs/stash@{0} (9f8e7d6...)
+```
+
+**Recover:** the stash is a commit, and the hash was in that message.
+
+```bash
+git stash apply 9f8e7d6
+```
+
+If you lost the message, `git fsck --no-reflog | grep commit` lists unreachable commits; a stash shows up as one of them.
+
+**Done when:** `git diff` shows the moi moi line again. Then `git restore menu.md`.
+
+## Step 6: a rebase that lost a commit
+<!-- bite: 3a5e98eb-d6ff-48f3-ae69-79ea642e7feb -->
+
+**Cause it:**
+
+```bash
+git switch add-drinks
+git rebase -i main
+```
+
+In the todo list, delete the `pick ... Add chapman` line, save. The rebase succeeds, and chapman is gone.
+
+**Recover:** before a rebase, Git saves where the branch was as `ORIG_HEAD`.
+
+```bash
+git reset --hard ORIG_HEAD
+```
+
+`git reflog add-drinks` would also show the old tip, as `add-drinks@{1}`.
+
+**Done when:** `git log --oneline main..add-drinks` shows both commits again.
+
+## Step 7: force-pushed over Ada
+<!-- bite: 3eee9d73-eb20-4ee1-98bb-d73d67098d68 -->
+
+**Cause it:** Ada pushes, then you force-push without fetching.
+
+```bash
+cd ../ada && printf -- '- Suya\n' >> menu.md && git commit -am "Add suya" && git push
+cd ../you && git switch main
+printf 'Open 10am to 8pm.\n' >> menu.md && git commit -am "Add hours"
+git push --force              # Ada's "Add suya" is gone from the remote
+```
+
+**Recover:** Ada still has her commit. In `../ada`: `git fetch`, `git rebase origin/main`, `git push`. Then in `you`: `git pull`.
+
+**Prevent:** make another commit in `ada` and push it, commit in `you`, and try `git push --force-with-lease`. It should refuse with `stale info`, because the remote moved since you last fetched.
+
+**Done when:** `git log --oneline origin/main` in `you` has both "Add suya" and "Add hours", and you've seen `--force-with-lease` refuse.
+
+## Your repo so far
+<!-- bite: 34b54f77-daef-426e-916e-b1bd89ef847a -->
+
+No change to `mama-put-menu`. In `~/git-practice/drill`, you broke and recovered six things. Delete it, run `make-drill.sh` again next week, and time yourself: the goal is under a minute each.
+
 ---
 
 ## Check your understanding
@@ -297,6 +453,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: b61db532-559c-467e-983c-b1fab1fc587e -->
+
+Almost nothing in Git is lost straight away: a commit with no branch still exists, and the reflog, `ORIG_HEAD` and the hashes Git prints lead back to it. The one real loss is someone else's pushed work, which is why `--force-with-lease` exists.
+
+**Next:** [[git/11-tags-and-versioning|Tags and Versioning]]. You can now get back to any commit. Next you give the important ones permanent names: the menu's first release, `v0.1.0`.
+
 ## Related
 <!-- bite: 310dff3d-de2c-47d5-ba99-bc5b575fb2c2 -->
 - [[git/git-troubleshooting|Troubleshooting]] — the symptom-first version of this note
@@ -307,4 +470,6 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: 6ec3bfca-8150-40d2-8697-2c83914fe5e6 -->
 
-**Level:** Intermediate. **Covers:** Where most Git confusion lives. A decision tree first, then `reset` vs `revert` vs `restore`, the reflog as a safety net, and stashing.
+- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
+
+**Level:** Intermediate. **Covers:** Where most Git confusion lives. A decision tree first, then `reset` vs `revert` vs `restore`, the reflog as a safety net, and stashing. **Position:** Lesson 10 of 17, step 10 of the practice repository (the disaster drill, in a throwaway `drill/`). Scenario script: `git/data/make-drill.sh`.

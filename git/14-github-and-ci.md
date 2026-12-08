@@ -6,6 +6,22 @@ id: 7f8bb123-c851-4949-a99a-4f940264160d
 
 GitHub is a website that hosts Git projects and adds team features such as pull requests, reviews and rules about who can change what. CI (continuous integration) means having tests and checks run automatically every time someone pushes code. Together they stop broken code from slipping into the main version unnoticed.
 
+## Before you start
+<!-- bite: c02e5129-8369-4934-b70e-1eaeefab3183 -->
+
+You need [[git/13-branching-strategies|Branching Strategies]] done: `CONTRIBUTING.md` on `main`. You also need a free GitHub account, and a way to push to it: an SSH key added to GitHub under **Settings → SSH and GPG keys** (make one with `ssh-keygen -t ed25519` if `~/.ssh/id_ed25519.pub` doesn't exist).
+
+After this lesson you will be able to:
+
+- put a repository on GitHub next to an existing remote;
+- run `check-prices.sh` on every push and pull request;
+- protect `main` so a failing change can't reach it, and see that happen.
+
+## Where we stopped
+<!-- bite: eb3b08fe-e2ea-4ed0-8c27-888d8faaf1d4 -->
+
+`mama-put-menu` follows GitHub Flow, with a written rule to run the checker. Its only remote is the folder `remote/mama-put-menu.git`, and nothing enforces the rule.
+
 ## Why Branch Protection Matters
 <!-- bite: 09b1e644-cf34-417c-bfab-87b1ebca1706 -->
 
@@ -360,6 +376,110 @@ git commit -m "chore: configure LFS for design assets"
     lfs: true   # explicitly enable LFS (default is false for speed)
 ```
 
+## Step 1: put it on GitHub
+<!-- bite: c2d74415-efb2-4dbe-ac67-f5b904ee3d6a -->
+
+On github.com, make a new **empty** repository called `mama-put-menu` (no README, no licence). Then:
+
+```bash
+cd ~/git-practice/mama-put-menu
+git remote rename origin local
+git remote add origin git@github.com:<your-username>/mama-put-menu.git
+git push -u origin main
+git push origin --tags
+git remote -v
+```
+
+The folder remote keeps working as `local`; GitHub is now `origin`, which is where `gh` (next lesson) looks.
+
+**Done when:** your repository's page shows the files, and the tags list shows `v0.1.0` and `v0.2.0`.
+
+## Step 2: run the checker on every change
+<!-- bite: 3f06c2f3-336d-41f4-81f0-29e7db5b0e14 -->
+
+```bash
+git switch -c ci/check-prices
+mkdir -p .github/workflows
+```
+
+Save as `.github/workflows/check-prices.yml`:
+
+```yaml
+name: check prices
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./check-prices.sh
+```
+
+**Done when:** the file is saved at exactly `.github/workflows/check-prices.yml`; GitHub only looks there.
+
+## Step 2: commit it and watch it run
+<!-- bite: aa050641-9d21-498d-bc62-5ed342664962 -->
+
+```bash
+git add .github && git commit -m "ci: check prices on every change"
+git switch main && git merge --no-ff ci/check-prices -m "Merge ci/check-prices"
+git push && git branch -d ci/check-prices
+```
+
+**Done when:** the **Actions** tab shows a green "check prices" run.
+
+## Step 3: protect main
+<!-- bite: 7be0b617-6097-4612-a72f-d32581d823c4 -->
+
+On GitHub: **Settings → Rules → Rulesets → New branch ruleset**. Name it `main`, set Enforcement to **Active**, add the target **Include default branch**, and tick:
+
+- **Require a pull request before merging** (required approvals: 0, since you can't approve your own);
+- **Require status checks to pass**, and add `check`;
+- **Block force pushes**.
+
+Leave the bypass list empty, so it applies to you too. Then test it:
+
+```bash
+git commit --allow-empty -m "chore: test the rule"
+git push                      # rejected: GH013: Repository rule violations
+git reset --hard origin/main
+```
+
+**Done when:** the direct push is rejected.
+
+## Step 4: watch it catch a bad price
+<!-- bite: 0e44ca79-5e7b-4a21-9522-baf372072c0c -->
+
+```bash
+git switch -c fix/plantain-price
+```
+
+Change plantain to `6OO` (letter O) on purpose, commit `fix: plantain is 600`, and `git push -u origin fix/plantain-price`. On GitHub, open a pull request. The check should go red, and the merge button should be blocked.
+
+Now fix it: change `6OO` to `600`, commit `fix: use digits in plantain price`, push. The check goes green. Merge with **Squash and merge**, and delete the branch.
+
+**Done when:** you've seen red, then green, and `main` has one squashed commit. Locally: `git switch main && git pull && git branch -D fix/plantain-price` (`-D`, because the squash means Git can't see it as merged).
+
+## Your repo so far
+<!-- bite: 5790dbe3-558e-41ab-9225-adaa5bba22a4 -->
+
+```text
+mama-put-menu/
+├── .github/workflows/
+│   └── check-prices.yml   NEW: runs ./check-prices.sh on pushes and PRs
+├── CHANGELOG.md
+├── check-prices.sh
+├── CONTRIBUTING.md
+├── menu.md
+├── prices.csv             plantain 600
+└── README.md
+```
+
+Remotes: `origin` = GitHub (with a ruleset on `main`), `local` = the folder from lesson 08.
+
 ---
 
 ## Check your understanding
@@ -436,6 +556,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: e43009ed-23ab-4fd8-bc6d-e15f0129a44c -->
+
+GitHub adds rules on top of Git: pull requests, required checks and protected branches. The check is your own script; GitHub only decides that `main` won't take a change until it passes.
+
+**Next:** [[git/15-the-github-cli|The GitHub CLI (gh)]]. You opened that pull request by clicking around the website. Next you do the whole loop, from branch to merged pull request to release, without leaving the terminal.
+
 ## Related
 <!-- bite: 27687957-74ac-4fcb-9563-b13e3362cdaf -->
 - [[devops/05-ci-cd/02-ci-cd-tools|CI/CD Tools]] — GitHub Actions dissected via this vault's own deploy pipeline
@@ -448,4 +575,6 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: d5d21ad1-0acb-42df-965f-1db675b4564d -->
 
-**Level:** Intermediate. **Covers:** The layer above Git itself: branch protection, CODEOWNERS, rulesets, pull request practice — and how a CI system interacts with your repository once those rules exist.
+- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
+
+**Level:** Intermediate. **Covers:** The layer above Git itself: branch protection, CODEOWNERS, rulesets, pull request practice — and how a CI system interacts with your repository once those rules exist. **Position:** Lesson 14 of 17, step 14 of the practice repository. Needs a GitHub account.

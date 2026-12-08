@@ -6,6 +6,22 @@ id: 350327ef-e32d-4446-9980-820c4207b70f
 
 Investigating history is using Git's saved record to find out what changed, when, who changed it and why. Git can show you the full list of commits, the exact lines each one changed, and even help you find which commit brought in a bug. It is like checking your bank statement line by line to see where the money went.
 
+## Before you start
+<!-- bite: b91ba163-fd3d-46a9-a852-76f19c918f90 -->
+
+You need [[git/08-remotes-and-collaboration|Remotes and Collaboration]] done: `mama-put-menu` and `ada-laptop` in step, with commits from both of you.
+
+After this lesson you will be able to:
+
+- add a checking script to the project;
+- find who changed a line, when and why;
+- find the commit that broke something with `git bisect`, by hand and automatically.
+
+## Where we stopped
+<!-- bite: 604053f2-1d76-43c3-9152-245ce499856f -->
+
+The menu has commits from you and Ada, two merge commits, and a shared copy in `remote/`. Nobody has checked the prices automatically yet.
+
 ## git log
 <!-- bite: 44bcd223-4403-4d93-bcc1-ea43797c280d -->
 
@@ -148,6 +164,103 @@ git bisect run ./test.sh               # Automatically bisects using the script
 # and should exit 0 if good, 1 if bad, 125 if the commit can't be tested
 ```
 
+## Step 1: a script that checks the prices
+<!-- bite: 4aa476e9-07a6-4b66-8da4-fcf1f7f69aac -->
+
+Save this as `check-prices.sh` in `mama-put-menu`:
+
+```bash
+#!/usr/bin/env bash
+# check-prices.sh: every price in prices.csv must be a whole number above 0.
+status=0
+while IFS=, read -r item price; do
+  if ! [[ "$price" =~ ^[1-9][0-9]*$ ]]; then
+    echo "bad price for $item: '$price'"
+    status=1
+  fi
+done < <(tail -n +2 prices.csv)
+if [ "$status" -eq 0 ]; then echo "all prices ok"; fi
+exit "$status"
+```
+
+```bash
+chmod +x check-prices.sh
+./check-prices.sh                 # all prices ok
+git add check-prices.sh && git commit -m "Add a script that checks prices"
+git push
+```
+
+**Done when:** it prints `all prices ok`, and the commit is pushed. Lessons 14 and 17 run this same script for you.
+
+## Step 2: question your own history
+<!-- bite: 2d2c7cbf-b677-4aa2-8206-8f9d8182dc6e -->
+
+```bash
+git log --oneline -- prices.csv     # every commit that touched prices
+git log -S "Suya" --oneline         # the commit that added or removed "Suya"
+git blame prices.csv                # who last changed each line
+git shortlog -sn                    # commits per person
+```
+
+Look at the jollof line in `git blame`. It should name the merge commit from lesson 05, not "Raise jollof rice to 1800": you typed 1700 while resolving that conflict, so the merge commit wrote that line.
+
+**Done when:** you can answer: who added suya and on what day, and which commit set jollof rice to 1700.
+
+## Step 3: get the bisect repo
+<!-- bite: 9ef6d7b8-1477-43e2-b8ec-b01dba04e8c9 -->
+
+```bash
+cd ~/git-practice
+curl -O https://raw.githubusercontent.com/kingsleydaprime/knowledgebase/main/git/data/make-bisect.sh
+bash make-bisect.sh
+cd bisect-practice
+./check-prices.sh
+git log --oneline | wc -l
+```
+
+The check should fail with `bad price for zobo: '6OO'`: the letter O twice, which looks like 600 but isn't a number. There are 30 commits. The first one is tagged `opening-day`, and it passed.
+
+**Done when:** you've seen the failure and know there are 30 commits to search.
+
+## Step 4: bisect by hand
+<!-- bite: 56a0bef1-5a18-49b0-befe-b0f1f2a026a4 -->
+
+```bash
+git bisect start
+git bisect bad                  # the current commit is broken
+git bisect good opening-day     # this one was fine
+```
+
+Git checks out a commit halfway between. Run `./check-prices.sh`, then type `git bisect good` or `git bisect bad` depending on the result. Repeat. With 30 commits it takes about 5 rounds, because each answer halves what's left.
+
+**Done when:** Git prints `<hash> is the first bad commit` and the message is "Update zobo price". Then `git bisect reset` to go back to `main`.
+
+## Step 5: let bisect run the test
+<!-- bite: eaaedb80-ec25-4d3d-b4a0-e04c1c480961 -->
+
+```bash
+git bisect start HEAD opening-day
+git bisect run ./check-prices.sh
+git bisect reset
+```
+
+`bisect run` uses the script's exit code: 0 means good, anything from 1 to 127 except 125 means bad. That's why `check-prices.sh` ends with `exit "$status"`.
+
+**Done when:** it names the same commit as Step 4 without you typing good or bad once.
+
+## Your repo so far
+<!-- bite: a05d445d-5e27-4248-a8ea-4e13dfb49416 -->
+
+```text
+mama-put-menu/
+├── check-prices.sh   NEW: fails on any price that isn't a whole number above 0
+├── menu.md
+├── prices.csv
+└── README.md
+```
+
+Pushed to `remote/`. Also in `~/git-practice`: `bisect-practice/`, which you can delete.
+
 ---
 
 ## Check your understanding
@@ -224,6 +337,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 4f31c3f6-4a03-4d45-9a05-6700cf0e9093 -->
+
+History answers questions: `log` with `-S` or a path finds when, `blame` finds who last touched a line, and `bisect` halves the search until one commit is left. A script that exits 0 or 1 lets bisect do it alone.
+
+**Next:** [[git/10-undoing-things|Undoing Things]]. You can now find a bad commit. Next you undo things, including the mistakes that look permanent, in a drill where you break a repository on purpose.
+
 ## Related
 <!-- bite: a06523a0-fcc1-45ad-bc79-fd461814e793 -->
 - [[git/12-conventions-and-hygiene|Conventions and Hygiene]] — good messages are what make `log` searchable at all
@@ -234,4 +354,6 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: 92573c1e-3c77-4108-a825-1103c4647993 -->
 
-**Level:** Intermediate. **Covers:** Reading the past: `log` and its filters, `show`, `diff`, `blame`, `shortlog`, and `bisect` for finding the commit that broke something by binary search.
+- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
+
+**Level:** Intermediate. **Covers:** Reading the past: `log` and its filters, `show`, `diff`, `blame`, `shortlog`, and `bisect` for finding the commit that broke something by binary search. **Position:** Lesson 9 of 17, step 9 of the practice repository. Scenario script: `git/data/make-bisect.sh`.

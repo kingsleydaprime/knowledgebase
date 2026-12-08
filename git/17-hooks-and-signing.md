@@ -6,6 +6,23 @@ id: f77e854d-2fd4-4cf4-a623-18bd2d21e786
 
 A hook is a small script that Git runs by itself at certain moments, such as just before a commit is saved. Signing is attaching a digital signature to a commit so others can check it really came from you. Hooks catch mistakes early, and signing works like a stamp that proves who made the change.
 
+## Before you start
+<!-- bite: 435d1a8f-569b-413d-8f5e-6b0c059c5ae2 -->
+
+You need [[git/16-power-tools|Power Tools]] done: you're on `feat/sunday-menu` with the Sunday menu committed. You need an SSH key (`ls ~/.ssh/id_ed25519.pub`; if it's missing, `ssh-keygen -t ed25519`).
+
+After this lesson you will be able to:
+
+- block a commit with a bad price before it's made;
+- reject commit messages that don't follow Conventional Commits;
+- sign commits and tags with your SSH key, and see them verified;
+- ship the menu's first full release.
+
+## Where we stopped
+<!-- bite: 6262e500-d399-419c-8a46-7c7b9453a6f6 -->
+
+The menu is on GitHub with a required check, `v0.3.1` is out, and the Sunday menu is on its own branch. Every check so far runs after you push.
+
 ## What Hooks Are
 <!-- bite: 6c58990d-a7ec-4a4e-9912-92d9d40c9577 -->
 
@@ -223,6 +240,99 @@ git config --global gpg.ssh.allowedSignersFile ~/.ssh/allowed_signers
 echo "email@example.com $(cat ~/.ssh/id_ed25519.pub)" >> ~/.ssh/allowed_signers
 ```
 
+## Step 1: a pre-commit hook
+<!-- bite: 3e33f7f2-cf83-43f9-a37b-41f20c132c78 -->
+
+Keep hooks in the repository, so they're versioned like everything else:
+
+```bash
+mkdir -p .githooks
+printf '#!/usr/bin/env bash\nexec ./check-prices.sh\n' > .githooks/pre-commit
+chmod +x .githooks/pre-commit
+git config core.hooksPath .githooks
+```
+
+Test it: change one price to `abc`, then `git commit -am "fix: test"`. It should print `bad price for ...` and make no commit. Put the price back with `git restore prices.csv`.
+
+**Done when:** the bad commit was refused.
+
+## Step 2: a commit-msg hook
+<!-- bite: 65b263fa-3a92-4f91-82e6-6433bf31d55e -->
+
+Save as `.githooks/commit-msg` and `chmod +x` it:
+
+```bash
+#!/usr/bin/env bash
+# commit-msg: the first line must look like "type: subject" or "type(scope): subject".
+first=$(head -n1 "$1")
+if [[ "$first" =~ ^(Merge|Revert|fixup!|squash!) ]]; then exit 0; fi
+if ! [[ "$first" =~ ^(feat|fix|docs|chore|refactor|test|ci|style|perf|build)(\([a-z0-9-]+\))?!?:\ .+ ]]; then
+  echo "commit message must start with a type, like 'feat: add suya'"
+  echo "got: $first"
+  exit 1
+fi
+```
+
+Git's own merge and revert messages, and `fixup!` commits, are let through. Test: `git commit --allow-empty -m "stuff"` is refused; `git commit --allow-empty -m "chore: test hooks"` works. Then `git reset --hard HEAD~1`, and commit the hooks: `git add .githooks && git commit -m "chore: add pre-commit and commit-msg hooks"`.
+
+**Done when:** "stuff" was refused, and the hooks are committed.
+
+## Step 3: sign your commits
+<!-- bite: e24174a6-b72a-4cc7-a741-a6ce4599192e -->
+
+```bash
+git config gpg.format ssh
+git config user.signingkey ~/.ssh/id_ed25519.pub
+git config commit.gpgsign true
+git config tag.gpgsign true
+echo "$(git config user.email) $(cat ~/.ssh/id_ed25519.pub)" >> ~/.ssh/allowed_signers
+git config gpg.ssh.allowedSignersFile ~/.ssh/allowed_signers
+git commit --allow-empty -m "chore: first signed commit"
+git log --show-signature -1
+```
+
+It should say `Good "git" signature for you@example.com with ED25519 key SHA256:...`. On GitHub, add the same public key under **Settings → SSH and GPG keys** with key type **Signing Key**.
+
+**Done when:** `--show-signature` says Good.
+
+## Step 4: ship 1.0.0
+<!-- bite: ca4a4f1b-2392-4b5c-a9ac-b3193d5f19dd -->
+
+Merge the Sunday menu through a pull request, then sign the release tag:
+
+```bash
+git push -u origin HEAD
+gh pr create --fill --body "Closes #1"
+gh pr checks --watch && gh pr merge --merge --delete-branch
+git pull
+git tag -s v1.0.0 -m "The full Mama Put menu"
+git push origin v1.0.0
+gh release create v1.0.0 --generate-notes
+```
+
+`Closes #1` closes the Sunday-menu issue when the pull request merges. A merge commit made on GitHub is signed by GitHub, so it shows Verified too.
+
+**Done when:** the release page shows `v1.0.0`, issue #1 is closed, and your signed commits show **Verified** on GitHub.
+
+## Your repo so far
+<!-- bite: a162f7ff-2c31-4c86-a058-ddef4f7eed5f -->
+
+```text
+mama-put-menu/                  on GitHub, v1.0.0
+├── .githooks/
+│   ├── commit-msg              NEW: Conventional Commits or no commit
+│   └── pre-commit              NEW: runs check-prices.sh
+├── .github/workflows/check-prices.yml
+├── CHANGELOG.md
+├── check-prices.sh
+├── CONTRIBUTING.md
+├── menu.md
+├── prices.csv
+└── README.md
+```
+
+That's the finished project: a public repository with a protected `main`, a required check, hooks, signed commits and a signed `v1.0.0` release.
+
 ---
 
 ## Check your understanding
@@ -290,6 +400,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 3fc17249-348f-49d3-ae65-58ddb07635d2 -->
+
+Hooks run your checks at the moment you commit, so mistakes never reach a push; `core.hooksPath` keeps them in the repository. Signing proves a commit or tag came from your key.
+
+**Next:** you've finished the course, and the menu is a real repository on GitHub. Put the link in your notes, then use the same habits on your next project from its first commit. If you'd like to see Git from the inside, build it: [[build-your-own-shit/02-your-own-git|Build Your Own Git]]. When something goes wrong later, start at [[git/git-troubleshooting|Git troubleshooting]].
+
 ## Related
 <!-- bite: c75623e1-44b4-42f3-8916-19dd0ea84d78 -->
 - [[git/12-conventions-and-hygiene|Conventions and Hygiene]] — the rules a pre-commit hook enforces
@@ -301,4 +418,6 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: f3de3637-3cc4-4a71-bd9f-d0d6c3de4790 -->
 
-**Level:** Advanced. **Covers:** Automating checks at commit and push time (client-side, server-side, and via Husky), and proving commits are yours with GPG or SSH signatures.
+- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
+
+**Level:** Advanced. **Covers:** Automating checks at commit and push time (client-side, server-side, and via Husky), and proving commits are yours with GPG or SSH signatures. **Position:** Lesson 17 of 17, the last step of the practice repository. Needs GitHub, `gh` and an SSH key.

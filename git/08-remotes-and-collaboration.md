@@ -6,6 +6,22 @@ id: 8cb6c959-1721-410f-b903-fab71084a958
 
 A remote is a copy of your Git project kept somewhere else, usually on a site like GitHub, so other people can share it. You push your work up to it and pull other people's work down from it. It works a bit like a shared Google Drive folder, except every change is tracked and nothing is overwritten by accident.
 
+## Before you start
+<!-- bite: aad2fa7f-2a6d-4530-8123-0b113ea42856 -->
+
+You need [[git/07-merge-vs-rebase|Merge vs Rebase]] done, and `mama-put-menu` on `main` with a clean working tree. No GitHub account is needed yet: this lesson's shared copy is a folder on your own computer.
+
+After this lesson you will be able to:
+
+- push to a remote and set up tracking;
+- fetch, look at what came in, then merge it;
+- deal with a rejected push when someone else pushed first.
+
+## Where we stopped
+<!-- bite: da45d078-fe03-45fb-a139-12c98970b17c -->
+
+`mama-put-menu` lives only on your laptop. If your laptop died, the menu would die with it, and nobody else can work on it.
+
 ## Fetching and Pulling
 <!-- bite: cd446072-c148-439d-bea2-20516119bafa -->
 
@@ -68,6 +84,92 @@ git push origin main           # Push to your fork
 # Open a PR: push your feature branch to your fork, then PR on GitHub
 git push -u origin feature/my-feature
 ```
+
+## Step 1: a shared copy, no account needed
+<!-- bite: add56e57-11d1-48ac-a7e9-ff3dcf06ed04 -->
+
+A **bare** repository is just the contents of `.git`, with no working folder. That's what GitHub keeps on its servers, and you can make one yourself:
+
+```bash
+cd ~/git-practice
+git init --bare -b main remote/mama-put-menu.git
+cd mama-put-menu
+git remote add origin ~/git-practice/remote/mama-put-menu.git
+git push -u origin main
+git branch -vv
+```
+
+`-u` makes `main` track `origin/main`, so later `git push` and `git status` know where to compare.
+
+**Done when:** `git branch -vv` shows `[origin/main]` beside `main`.
+
+## Step 2: Ada's laptop
+<!-- bite: 73597bd0-90b3-48ef-b159-c45222802775 -->
+
+```bash
+cd ~/git-practice
+git clone remote/mama-put-menu.git ada-laptop
+cd ada-laptop
+git config user.name "Ada"
+git config user.email "ada@example.com"
+printf -- '- Suya\n' >> menu.md
+git commit -am "Add suya"
+git push
+```
+
+The `git config` lines have no `--global`, so they only apply to Ada's folder.
+
+**Done when:** the push prints `main -> main`.
+
+## Step 3: fetch, look, then merge
+<!-- bite: f644d2cf-7a2e-4e29-a55e-7716cb610b9c -->
+
+Back on your laptop:
+
+```bash
+cd ~/git-practice/mama-put-menu
+git fetch
+git status                         # behind 'origin/main' by 1 commit
+git log --oneline main..origin/main
+git merge origin/main
+```
+
+`fetch` only downloads; your files don't change until you merge. The `main..origin/main` log shows what's coming before you take it.
+
+**Done when:** your `menu.md` has suya, and `git log -1 --format=%an` prints `Ada`.
+
+## Step 4: a rejected push
+<!-- bite: aed07c3c-9e97-4328-88cb-973f1402adb3 -->
+
+Make a change on each laptop without pulling in between. In `ada-laptop`: add `- Puff-puff` to `menu.md`, commit, `git push`. In `mama-put-menu`: add `Open from 9am on weekdays.` to `README.md`, commit, then:
+
+```bash
+git push
+```
+
+It should be rejected: `! [rejected] main -> main (fetch first)`. Ada's commit is on the remote and not in your copy. Bring it in, then push:
+
+```bash
+git fetch
+git rebase origin/main     # your commit isn't pushed yet, so rebase is safe
+git push
+```
+
+Finally, in `ada-laptop`, run `git pull`.
+
+**Done when:** `git log -1 --format=%H` prints the same hash in both laptops.
+
+## Your repo so far
+<!-- bite: 225deee8-5805-4bf4-a85e-ee4aec51b0b6 -->
+
+```text
+~/git-practice/
+├── remote/mama-put-menu.git    NEW: the shared copy
+├── ada-laptop/                 NEW: Ada's clone
+└── mama-put-menu/              origin → remote/mama-put-menu.git
+```
+
+The menu now has suya and puff-puff (Ada's), and the README has weekday hours (yours).
 
 
 ---
@@ -132,6 +234,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: b6948246-e5b5-4fb6-a19e-585a1115f278 -->
+
+A remote is another copy of the repository, and `origin/main` is your laptop's memory of where its `main` was at the last fetch. Fetch to see, merge or rebase to take, push to share; a rejected push just means "fetch first".
+
+**Next:** [[git/09-investigating-history|Investigating History]]. Two people now write to the menu. Next you ask the history questions that come with that: who added this, when, why, and which commit broke the prices.
+
 ## Related
 <!-- bite: bbe1d025-52ab-4cce-9941-99339a3f1f24 -->
 - [[git/13-branching-strategies|Branching Strategies]] — the forking workflow in full
@@ -142,4 +251,6 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: f88a41b8-be5d-4cc1-9462-1b97b98efead -->
 
-**Level:** Beginner → Intermediate. **Covers:** `fetch` vs `pull`, pushing safely (including why `--force-with-lease` exists), and the fork + upstream workflow.
+- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
+
+**Level:** Beginner → Intermediate. **Covers:** `fetch` vs `pull`, pushing safely (including why `--force-with-lease` exists), and the fork + upstream workflow. **Position:** Lesson 8 of 17, step 8 of the practice repository.

@@ -6,6 +6,22 @@ id: 615f55c0-1fb4-4ee7-96c5-9dccb734209f
 
 This is the most important conceptual model for understanding Git commands.
 
+## Before you start
+<!-- bite: ae001931-2f11-4734-9c94-5537204c2175 -->
+
+You need [[git/02-configuration-and-setup|Configuration and Setup]] done: `mama-put-menu` has two commits, and the `lg` alias works.
+
+After this lesson you will be able to:
+
+- say which version of a file is in your folder, the staging area and the last commit;
+- commit only what's staged, and only part of a file;
+- unstage a change, and throw a change away.
+
+## Where we stopped
+<!-- bite: b5c50d4b-fdf8-4923-9794-f760977af4c5 -->
+
+`mama-put-menu` has two commits ("Add the menu", "Add README and .gitignore") and a clean working tree.
+
 ## The Three Areas
 <!-- bite: e669044f-8f34-4588-b1d4-ec00553bac13 -->
 
@@ -128,6 +144,82 @@ echo "file.txt" >> .gitignore      # Then add to .gitignore
 git commit -m "stop tracking file.txt"
 ```
 
+## Step 1: one file staged, one not
+<!-- bite: 79a9b107-f6b9-43cb-937b-5827689a753c -->
+
+```bash
+printf 'item,price\njollof rice,1500\nfried rice,1500\nplantain,500\n' > prices.csv
+git add prices.csv
+printf -- '- Moi moi\n' >> menu.md
+git status
+git diff
+git diff --staged
+```
+
+`git status` should show `prices.csv` under "Changes to be committed" and `menu.md` under "Changes not staged for commit". `git diff` (folder against staging area) shows only the moi moi line; `git diff --staged` (staging area against last commit) shows only `prices.csv`.
+
+**Done when:** for each of the two files, you can say which of the three trees holds which version.
+
+## Step 2: commit only what's staged
+<!-- bite: ef23092a-c080-46a1-b6dc-f6ea1882a3a6 -->
+
+```bash
+git commit -m "Add the price list"
+git status                    # menu.md still modified
+git add menu.md
+git commit -m "Add moi moi"
+```
+
+The first commit took `prices.csv` and left the moi moi change sitting in your folder, because it was never staged.
+
+**Done when:** `git lg` shows four commits and `git status` is clean.
+
+## Step 3: stage part of a file
+<!-- bite: 241076e7-5a89-4f3f-9642-2ae355c1e365 -->
+
+Open `menu.md` and make two changes: change `- Plantain` to `- Plantain (dodo)`, and add `- Beans` at the end. Then:
+
+```bash
+git add -p menu.md
+```
+
+Git shows the changes one piece (a **hunk**) at a time and asks `Stage this hunk [y,n,q,a,d,s,e,?]?`. If both changes come as one hunk, press `s` to split it. Answer `y` for the dodo line and `n` for beans.
+
+```bash
+git commit -m "Call plantain dodo"
+git commit -am "Add beans"
+```
+
+**Done when:** `git lg` shows the dodo change and the beans change as two separate commits.
+
+## Step 4: unstage, then throw away
+<!-- bite: 5f9215c4-93d0-4e2c-ae95-9314bdc8d181 -->
+
+```bash
+printf -- '- Pounded yam\n' >> menu.md
+git add menu.md
+git restore --staged menu.md     # out of the staging area, still in your folder
+git status                       # modified, not staged
+git restore menu.md              # gone from your folder too
+```
+
+The second `restore` really deletes your change: there's no copy anywhere, because it was never committed or stashed.
+
+**Done when:** `git status` is clean and `menu.md` has no pounded yam.
+
+## Your repo so far
+<!-- bite: 4904df52-c457-48e8-9029-9fe2d3eb4316 -->
+
+```text
+mama-put-menu/
+├── .gitignore
+├── menu.md        jollof, fried rice, plantain (dodo), moi moi, beans
+├── prices.csv     NEW: jollof 1500, fried rice 1500, plantain 500
+└── README.md
+```
+
+Six commits on `main`, the last two made from one editing session.
+
 
 ---
 
@@ -210,6 +302,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 6adfa6b4-116a-42cb-a3a1-a5dd55cdc06b -->
+
+A file can be in three places at once: your folder, the staging area and the last commit. `git add` copies from the folder to the staging area, `git commit` turns the staging area into a commit, and `git restore` copies back the other way.
+
+**Next:** [[git/04-branching|Branching]]. Every commit so far went straight onto `main`. Next you try new menu ideas on separate branches, so `main` stays the menu Mama Put actually serves.
+
 ## Related
 <!-- bite: 78255e00-f2ae-4064-a094-8078eed9c7fb -->
 - [[git/01-how-git-works|How Git Actually Works]] — what the index is a binary file *of*
@@ -220,4 +319,6 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: 38136c11-11c3-40ac-82a8-33c92cd3644d -->
 
-**Level:** Beginner. **Covers:** The most important mental model in Git, and the staging, committing and `.gitignore` mechanics that sit on top of it.
+- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
+
+**Level:** Beginner. **Covers:** The most important mental model in Git, and the staging, committing and `.gitignore` mechanics that sit on top of it. **Position:** Lesson 3 of 17, step 3 of the practice repository.

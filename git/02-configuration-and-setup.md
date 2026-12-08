@@ -6,6 +6,22 @@ id: 1bc19400-b9b5-4fe9-9049-75eb61def0bb
 
 Configuration is telling Git who you are and how you like it to behave, such as your name, your email and your default editor. You set it once and Git uses it for every project. It is like setting up a new phone: a few minutes of settings at the start save you trouble later.
 
+## Before you start
+<!-- bite: bb49dd84-f62f-4f4e-8d92-d79bee68b378 -->
+
+You need [[git/01-how-git-works|How Git Actually Works]] done: `~/git-practice/mama-put-menu` exists with one commit, and Git knows your name and email.
+
+After this lesson you will be able to:
+
+- set the configuration the rest of this course relies on;
+- tell which file a setting comes from, and override it for one repository;
+- keep files out of a repository with `.gitignore`.
+
+## Where we stopped
+<!-- bite: d5eaabae-6a0c-4186-a929-56b39a8b6146 -->
+
+`mama-put-menu` has one commit, "Add the menu". Git knows your name and email, and nothing else about how you like to work.
+
 ## Config Levels
 <!-- bite: f8b0c820-caf8-4f6d-ba5d-31f2c9ab2935 -->
 
@@ -197,6 +213,70 @@ git remote remove origin           # Remove remote
 git remote set-url origin new-url  # Change remote URL
 ```
 
+## Step 1: the settings this course relies on
+<!-- bite: 2449e7e2-e674-4980-86c6-97bd21e424a0 -->
+
+```bash
+git config --global init.defaultBranch main
+git config --global merge.conflictstyle zdiff3
+git config --global core.editor "nano"
+git config --global alias.lg "log --oneline --graph --decorate --all"
+git config --global alias.st status
+```
+
+`zdiff3` shows the original lines inside a conflict, which you'll want when you meet your first conflict in lesson 05; it needs Git 2.35 or newer, so use `diff3` on an older one. For the editor, put whichever you're happy in: `"nano"`, `"vim"`, or `"code --wait"` for VS Code.
+
+**Done when:** `git config --global --get merge.conflictstyle` prints `zdiff3`, and `git lg` prints your one commit.
+
+## Step 2: see where a setting lives, then override it
+<!-- bite: 2227627e-9a50-40a6-a2d8-193c71bcf9a0 -->
+
+```bash
+cd ~/git-practice/mama-put-menu
+git config --show-origin user.email         # file:/home/you/.gitconfig ...
+git config user.email "menu@mamaput.example"
+git config --show-origin user.email         # file:.git/config ...
+git config --unset user.email
+git config --show-origin user.email         # back to ~/.gitconfig
+```
+
+The setting without `--global` goes into this repository's `.git/config` and wins over the global one, only here. That's how you'd use a work email in work repositories and a personal one everywhere else.
+
+**Done when:** you've seen the local value win, and then removed it.
+
+## Step 3: a README and a .gitignore
+<!-- bite: b23e3607-f67d-4c3f-92dc-96d67fee378d -->
+
+```bash
+printf '# Mama Put menu\n\nThe menu and prices for Mama Put, kept in Git.\n' > README.md
+printf '*.tmp\n.DS_Store\n' > .gitignore
+touch notes.tmp
+git status
+```
+
+`git status` should list `README.md` and `.gitignore` as untracked, and say nothing about `notes.tmp`: the `.gitignore` hides it.
+
+```bash
+git add README.md .gitignore
+git commit -m "Add README and .gitignore"
+```
+
+**Done when:** `git status` says `nothing to commit, working tree clean`, even though `notes.tmp` is still in the folder.
+
+## Your repo so far
+<!-- bite: e833262f-0c78-438b-b44e-1177793e6e29 -->
+
+```text
+mama-put-menu/
+├── .git/
+├── .gitignore     NEW: hides *.tmp and .DS_Store
+├── menu.md
+├── notes.tmp      ignored
+└── README.md      NEW
+```
+
+Two commits on `main`. Your `~/.gitconfig` has the default branch, editor, `zdiff3` and the `lg` and `st` aliases.
+
 ---
 
 ## Check your understanding
@@ -259,6 +339,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: b7e66fb4-b34b-4d5b-84de-d10eeff83518 -->
+
+Settings live at three levels, and the closest one wins: the repository's `.git/config` beats your `~/.gitconfig`, which beats the system file. `--show-origin` tells you which file a value came from.
+
+**Next:** [[git/03-the-three-trees|The Three Trees]]. You've run `git add` and `git commit` twice without looking at what happens between them. Next: the three places a file lives, and how to commit only part of what you changed.
+
 ## Related
 <!-- bite: 576888d4-3a3c-4ae1-89b3-cc809df75257 -->
 - [[git/03-the-three-trees|The Three Trees]] — the next step once a repo exists
@@ -269,4 +356,6 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: 1150fa7e-5487-4a3d-a6a9-dfd9fd006d20 -->
 
-**Level:** Beginner. **Covers:** The three config levels, the `~/.gitconfig` worth copying, a global `.gitignore`, and the full set of `init` / `clone` / `remote` options.
+- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
+
+**Level:** Beginner. **Covers:** The three config levels, the `~/.gitconfig` worth copying, a global `.gitignore`, and the full set of `init` / `clone` / `remote` options. **Position:** Lesson 2 of 17, step 2 of the practice repository.

@@ -6,6 +6,22 @@ id: 51646469-0421-4d48-82c1-7be015f5ef66
 
 The GitHub CLI, called gh, is a command you type in the terminal to do GitHub jobs without opening the website. You can open pull requests, read issues and check test runs from the same window where you write code. It saves the time you would spend switching to the browser and clicking around.
 
+## Before you start
+<!-- bite: bde9e987-e94b-4641-8c2f-0ed523afecae -->
+
+You need [[git/14-github-and-ci|GitHub as a Platform, and Git in CI]] done: the menu on GitHub as `origin`, with the price check and the ruleset on `main`.
+
+After this lesson you will be able to:
+
+- open, watch and merge a pull request from the terminal;
+- open an issue and make a release with `gh`;
+- ask GitHub's API a question with `gh api`.
+
+## Where we stopped
+<!-- bite: 11c7eb78-43d2-47c5-88ec-01e50e1acc73 -->
+
+`mama-put-menu` is on GitHub, `main` only takes pull requests with a green check, and you did the last one through the website.
+
 ## Why it exists
 <!-- bite: 5421942a-90e1-4dc4-8315-2013bd6ce52f -->
 
@@ -222,6 +238,78 @@ Worth keeping straight, because it's the thing that confuses people:
 
 If a command changes commits, it's `git`. If it changes something you'd otherwise click in a browser, it's `gh`.
 
+## Step 1: install and log in
+<!-- bite: 0daf86bb-da0a-46db-be9a-11cbfefe78eb -->
+
+Install `gh` (`sudo dnf install gh`, `sudo apt install gh` or `brew install gh`), then:
+
+```bash
+gh auth login           # GitHub.com → SSH or HTTPS → log in with a browser
+gh auth status
+cd ~/git-practice/mama-put-menu
+gh repo view
+```
+
+`gh repo view` should print your README: `gh` found the repository from the `origin` remote.
+
+**Done when:** `gh auth status` says you're logged in.
+
+## Step 2: a whole pull request from the terminal
+<!-- bite: ba445305-b881-4d30-bb55-c95e018dee53 -->
+
+```bash
+git switch -c feat/add-zobo-large
+printf 'zobo (large),500\n' >> prices.csv
+./check-prices.sh
+git commit -am "feat: add a large zobo"
+git push -u origin HEAD
+gh pr create --fill
+gh pr checks --watch
+gh pr merge --squash --delete-branch
+```
+
+`--fill` uses the commit message as the title and body. `checks --watch` waits until the check finishes. `merge --delete-branch` deletes the branch on GitHub and locally, and switches you back to `main`.
+
+**Done when:** `gh pr list --state merged` shows two pull requests.
+
+## Step 3: an issue and a release
+<!-- bite: 6ed2d9b9-4945-4f6b-b9a8-ca5e47692640 -->
+
+```bash
+gh issue create --title "Add a Sunday menu" --body "Customers keep asking what we serve on Sundays."
+gh issue list
+git pull
+gh release create v0.3.0 --generate-notes
+git fetch --tags
+gh release list
+```
+
+`--generate-notes` writes the release notes from the pull requests merged since `v0.2.0`. GitHub makes the `v0.3.0` tag; `git fetch --tags` brings it to your laptop.
+
+**Done when:** `gh release list` shows `v0.3.0` as Latest, and `git tag` lists it.
+
+## Step 4: ask the API
+<!-- bite: 6a1243c3-db20-4569-90a3-3a8fae9e226e -->
+
+```bash
+gh api repos/{owner}/{repo}/commits --jq '.[0].commit.message'
+gh api repos/{owner}/{repo} --jq '.stargazers_count, .default_branch'
+```
+
+`{owner}` and `{repo}` are filled in from the current folder's remote. `--jq` picks fields out of the JSON answer.
+
+**Done when:** the first command prints your latest commit's message, the squashed "feat: add a large zobo".
+
+## Your repo so far
+<!-- bite: 9f6503b2-24bc-4df0-bd50-61590b4b145a -->
+
+```text
+mama-put-menu/
+└── prices.csv      + zobo (large),500
+```
+
+On GitHub: two merged pull requests, issue #1 "Add a Sunday menu", release `v0.3.0`.
+
 ---
 
 ## Check your understanding
@@ -289,6 +377,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 6669b026-bd95-4f2e-8ad7-5c44f527d985 -->
+
+`git` talks to repositories; `gh` talks to GitHub: pull requests, checks, issues, releases and the raw API. Together they make the whole loop a few commands.
+
+**Next:** [[git/16-power-tools|Power Tools]]. Your loop is smooth for one change at a time. Next, the tools for awkward moments: fixing a price while you're halfway through something else, copying one fix to an old release, and sending a commit as a file.
+
 ## Related
 <!-- bite: e41b0d4d-c8f0-4fcb-b8fd-08ce28098b89 -->
 - [[git/14-github-and-ci|GitHub as a Platform, and Git in CI]] — the rules `gh pr merge` has to satisfy
@@ -301,4 +396,6 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: 81b202ae-1325-44ba-9aad-97d80ab82286 -->
 
-**Level:** Intermediate. **Covers:** `git` talks to a repository; `gh` talks to GitHub. Pull requests, issues, releases, CI runs and the raw API, from the terminal — without the browser round-trip that breaks your flow.
+- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
+
+**Level:** Intermediate. **Covers:** `git` talks to a repository; `gh` talks to GitHub. Pull requests, issues, releases, CI runs and the raw API, from the terminal — without the browser round-trip that breaks your flow. **Position:** Lesson 15 of 17, step 15 of the practice repository. Needs a GitHub account and `gh`.

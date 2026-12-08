@@ -6,6 +6,22 @@ id: a6c85929-128a-48ae-be4f-62de6404a892
 
 Merging is joining the work from one branch into another, so both sets of changes end up together. Usually Git does this by itself. When two people changed the same lines, Git asks you to choose, and that is called a merge conflict.
 
+## Before you start
+<!-- bite: 760a69d1-52c6-4254-8946-13994bc95c42 -->
+
+You need [[git/04-branching|Branching]] done: `main` plus `add-drinks` and `weekend-hours`, one commit each. Your `merge.conflictstyle` should be `zdiff3` (or `diff3`) from [[git/02-configuration-and-setup|Configuration and Setup]].
+
+After this lesson you will be able to:
+
+- do a fast-forward merge and a three-way merge, and tell them apart in `git lg`;
+- resolve a conflict by reading all three versions;
+- abort a merge you don't want to finish.
+
+## Where we stopped
+<!-- bite: 01f50d6e-ef78-495c-bfb1-a7e454fe7193 -->
+
+`main` has six commits. `add-drinks` and `weekend-hours` each have one more, and they forked from the same `main` commit.
+
 ## What Merge Does
 <!-- bite: f45c4e7c-3a1a-4475-a784-97189654154e -->
 
@@ -112,6 +128,112 @@ git commit -m "feat: implement feature X"
 # Use when you want a clean single commit but don't want to rebase
 ```
 
+## Step 1: a fast-forward
+<!-- bite: dc2eedae-77fd-492a-bc4e-43980f481c7d -->
+
+```bash
+git switch main
+git merge add-drinks
+```
+
+Git should print `Fast-forward`. `main` hadn't moved since `add-drinks` was made, so Git just moved the `main` label up to the drinks commit. No merge commit.
+
+**Done when:** `git lg` shows `(HEAD -> main, add-drinks)` on the same commit.
+
+## Step 2: a three-way merge
+<!-- bite: 79196d26-bf6a-4303-81b4-77ffc06d5779 -->
+
+```bash
+git merge weekend-hours
+```
+
+Now both sides have new commits, so Git makes a merge commit and opens your editor with the message `Merge branch 'weekend-hours'`. Save and close.
+
+```bash
+git lg
+git log --merges --oneline
+```
+
+`git lg` should show the two lines joining again, and `--merges` lists exactly one commit.
+
+**Done when:** `git show --format='%P' -s HEAD` prints two hashes: the merge commit's two parents.
+
+## Step 3: cause a conflict in your own repo
+<!-- bite: 3aebc730-a92e-4ae3-b541-fdae8b64b741 -->
+
+```bash
+git switch -c price-rise
+```
+
+Open `prices.csv`, change `jollof rice,1500` to `jollof rice,1800`, save, then `git commit -am "Raise jollof rice to 1800"`. Then:
+
+```bash
+git switch main
+```
+
+Change the same line to `jollof rice,1600`, save, `git commit -am "Jollof rice 1600"`, and merge:
+
+```bash
+git merge price-rise
+```
+
+Git should stop with `CONFLICT (content): Merge conflict in prices.csv`.
+
+**Done when:** `git status` lists `prices.csv` under "Unmerged paths".
+
+## Step 3: reading the conflict
+<!-- bite: b0251965-ee88-4a19-bd2d-e587dc35e66b -->
+
+Open `prices.csv`. Because of `zdiff3`, you should see all three versions:
+
+```text
+<<<<<<< HEAD
+jollof rice,1600
+||||||| 1a2b3c4
+jollof rice,1500
+=======
+jollof rice,1800
+>>>>>>> price-rise
+```
+
+Top is `main`, the middle is the merge base (what both started from), the bottom is `price-rise`. Both raised the price, by different amounts. Mama Put decides on 1700: replace all seven lines with `jollof rice,1700`.
+
+```bash
+git add prices.csv
+git commit                   # or: git merge --continue
+git branch -d add-drinks weekend-hours price-rise
+```
+
+**Done when:** `grep -c '<<<' prices.csv` prints `0`, `git lg` shows the merge, and `git branch` lists only `main`.
+
+## Step 4: more conflicts from the scenario script
+<!-- bite: 37645fa0-9032-4f62-8e1f-bbcb6a44edb6 -->
+
+Practise until it's boring. Download the script once:
+
+```bash
+cd ~/git-practice
+curl -O https://raw.githubusercontent.com/kingsleydaprime/knowledgebase/main/git/data/make-conflict.sh
+bash make-conflict.sh
+cd conflict-practice && git merge price-rise
+```
+
+Resolve it. Then make a fresh one with `bash make-conflict.sh again` (in `~/git-practice`), merge, and this time back out with `git merge --abort`. The plantain line changed on one side only, so Git merges it by itself: only jollof conflicts.
+
+**Done when:** you've resolved one conflict and aborted another, and `git status` in the aborted one is clean.
+
+## Your repo so far
+<!-- bite: 0e4c2b5d-c612-48c3-b4df-bf29f1c32c05 -->
+
+```text
+mama-put-menu/
+├── menu.md        + Drinks section (zobo, chapman)
+├── prices.csv     jollof 1700 (after the conflict), + zobo 300, chapman 800
+└── README.md      + weekend opening hours
+```
+
+`main` holds everything, including two merge commits. Every side branch is merged and deleted. In `~/git-practice` there are also `conflict-practice/` and `again/`; delete them whenever you like.
+
 
 ---
 
@@ -180,6 +302,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: a1422ef3-db9b-4a7f-ba43-3a47e0f1fae1 -->
+
+A merge finds the commit both branches started from, compares each side with it, and keeps both sets of changes. When both changed the same lines, it stops and shows you all three versions, and you decide.
+
+**Next:** [[git/06-rebasing|Rebasing]]. Merging keeps the fork in the history. Next you move commits on top of `main` instead, and clean up a branch full of "wip" commits before anyone sees it.
+
 ## Related
 <!-- bite: 0118d34e-651d-4c3b-8bd0-067f377cd617 -->
 - [[git/06-rebasing|Rebasing]] — the other way to integrate
@@ -190,4 +319,6 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: 3ee9792d-77fc-46e3-8b0b-9e83927d9340 -->
 
-**Level:** Intermediate. **Covers:** Fast-forward vs three-way merges, reading and resolving conflict markers, and the merge strategies beyond the default.
+- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
+
+**Level:** Intermediate. **Covers:** Fast-forward vs three-way merges, reading and resolving conflict markers, and the merge strategies beyond the default. **Position:** Lesson 5 of 17, step 5 of the practice repository. Scenario script: `git/data/make-conflict.sh`.

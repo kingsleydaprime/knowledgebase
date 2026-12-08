@@ -141,6 +141,23 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[machine-learning/02-python-and-data-tools/06-pandas-3/index\|pandas 3]] | `python3 labs/run.py pandas-3` | uv (installs pandas); prints a timing |
 | [[machine-learning/02-python-and-data-tools/07-visualisation-1/index\|Visualisation 1]] | `python3 labs/run.py visualisation-1` | uv (installs pandas, matplotlib); check the two saved PNGs by eye |
 | [[machine-learning/02-python-and-data-tools/08-visualisation-2/index\|Visualisation 2]] | `python3 labs/run.py visualisation-2` | uv (installs pandas, seaborn); check plots/eda.png by eye |
+| [[git/01-how-git-works\|How Git Actually Works]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | git 2.35+ |
+| [[git/02-configuration-and-setup\|Configuration and Setup]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | git 2.35+ |
+| [[git/03-the-three-trees\|The Three Trees — Working Directory, Index, HEAD]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | git 2.35+ |
+| [[git/04-branching\|Branching]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | git 2.35+ |
+| [[git/05-merging\|Merging]] | follow the Steps by hand in `~/git-practice` (uses `make-conflict.sh`); outputs differ only in hashes and dates | git 2.35+ |
+| [[git/06-rebasing\|Rebasing]] | follow the Steps by hand in `~/git-practice` (uses `make-messy-branch.sh`); outputs differ only in hashes and dates | git 2.35+ |
+| [[git/07-merge-vs-rebase\|Merge vs Rebase — When to Use Which]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | git 2.35+ |
+| [[git/08-remotes-and-collaboration\|Remotes and Collaboration]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | git 2.35+ |
+| [[git/09-investigating-history\|Investigating History]] | follow the Steps by hand in `~/git-practice` (uses `make-bisect.sh`); outputs differ only in hashes and dates | git 2.35+ |
+| [[git/10-undoing-things\|Undoing Things]] | follow the Steps by hand in `~/git-practice` (uses `make-drill.sh`); outputs differ only in hashes and dates | git 2.35+ |
+| [[git/11-tags-and-versioning\|Tags and Versioning]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | git 2.35+ |
+| [[git/12-conventions-and-hygiene\|Conventions and Hygiene]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | git 2.35+ |
+| [[git/13-branching-strategies\|Branching Strategies]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | git 2.35+ |
+| [[git/14-github-and-ci\|GitHub as a Platform, and Git in CI]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | a GitHub account |
+| [[git/15-the-github-cli\|The GitHub CLI (`gh`)]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | GitHub account, `gh` |
+| [[git/16-power-tools\|Power Tools]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | GitHub account, `gh` |
+| [[git/17-hooks-and-signing\|Hooks and Signing]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | GitHub account, `gh`, an SSH key |
 
 ## Live runs still to do
 

@@ -6,6 +6,23 @@ id: e4c37a1b-9732-450f-af6f-1b9fd4eab157
 
 Git's power tools are the less common features you reach for in special cases, such as submodules, worktrees and patches. A submodule puts one Git project inside another, and a worktree lets you have two branches open in separate folders at the same time. Most days you will not need them, but they save a lot of trouble when you do.
 
+## Before you start
+<!-- bite: bc50dcc4-077f-473d-a508-bf86880c8cb5 -->
+
+You need [[git/15-the-github-cli|The GitHub CLI (gh)]] done: release `v0.3.0` exists, and issue #1 asks for a Sunday menu. `ada-laptop` from [[git/08-remotes-and-collaboration|Remotes and Collaboration]] is used in Step 3.
+
+After this lesson you will be able to:
+
+- fix something urgent in a second worktree without touching unfinished work;
+- copy one commit to another branch with `cherry-pick`;
+- send a commit as a patch file and apply it;
+- add a repository inside another as a submodule.
+
+## Where we stopped
+<!-- bite: 70aeda5c-dfa2-4f63-9f45-747ce82fb195 -->
+
+`mama-put-menu` is at `v0.3.0` on GitHub, with issue #1 open: "Add a Sunday menu".
+
 ## What Submodules Are
 <!-- bite: 5346b5f8-b6e4-40e2-8390-0d16919a652c -->
 
@@ -159,6 +176,115 @@ git cherry-pick --abort                       # Abort on conflict
 git cherry-pick --continue                    # Continue after resolving conflict
 ```
 
+## Step 1: an urgent fix while you're mid-change
+<!-- bite: ffb3feb4-262f-4590-be69-b0dca258c374 -->
+
+Start the Sunday menu, and don't commit it:
+
+```bash
+git switch -c feat/sunday-menu
+printf '\n## Sunday\n\n- Jollof rice and chicken\n' >> menu.md
+```
+
+Now beans should be 900, today. Instead of stashing, open a second folder on a new branch:
+
+```bash
+git fetch
+git worktree add ../menu-hotfix -b fix/beans-price origin/main
+cd ../menu-hotfix
+```
+
+**Done when:** `git worktree list` shows two folders, and `git status` in `menu-hotfix` is clean.
+
+## Step 1: fix it in the second folder
+<!-- bite: 07416480-9fbe-4ede-a206-b4602e49d775 -->
+
+In `~/git-practice/menu-hotfix`, change `beans,800` to `beans,900`, check, commit `fix: beans is 900`, then `git push -u origin HEAD && gh pr create --fill && gh pr checks --watch && gh pr merge --squash`.
+
+```bash
+cd ../mama-put-menu
+git worktree list
+git worktree remove ../menu-hotfix
+git status                    # your Sunday edit is still here
+```
+
+**Done when:** the fix is merged on GitHub and `git status` still shows `menu.md` modified.
+
+## Step 2: copy the fix to the old release
+<!-- bite: 2e6c2560-a436-4886-a313-b0b583c40803 -->
+
+Someone still prints menus from `v0.3.0`. Give that release the fix too:
+
+```bash
+git stash
+git fetch
+git switch -c release/0.3 v0.3.0
+git cherry-pick <hash of the squashed beans commit on origin/main>
+./check-prices.sh
+git tag -a v0.3.1 -m "Beans is 900"
+git push -u origin release/0.3 && git push origin v0.3.1
+git switch feat/sunday-menu && git stash pop
+```
+
+Find the hash with `git log --oneline -3 origin/main`. `cherry-pick` makes a new commit on `release/0.3` with the same change.
+
+**Done when:** `git log --oneline -2 release/0.3` shows the beans fix on top of `v0.3.0`.
+
+## Step 3: send a commit as a file
+<!-- bite: e3e61149-69b3-4ccb-ae2b-8832e988256d -->
+
+Commit the Sunday menu (`feat: add a Sunday menu`), then make it a patch:
+
+```bash
+git format-patch -1 HEAD -o ~/git-practice/patches
+```
+
+Ada has no access to GitHub yet, so she applies the file:
+
+```bash
+cd ~/git-practice/ada-laptop
+git pull
+git am ~/git-practice/patches/0001-feat-add-a-Sunday-menu.patch
+git log -1 --format='%an | %cn | %s'
+```
+
+It should print your name as author, Ada as committer, and the message. That's how the Linux kernel still takes changes: by email.
+
+**Done when:** Ada's `menu.md` has the Sunday section.
+
+## Step 4: a submodule
+<!-- bite: 279877ca-f796-4495-a0c5-f169abaede1c -->
+
+Say recipes live in a repository of their own. Try it on a throwaway branch, because this submodule points at a folder on your disk, which nobody on GitHub could fetch:
+
+```bash
+cd ~/git-practice
+git init -b main recipes && cd recipes
+printf '# Jollof rice\n\nParboil the rice...\n' > jollof.md
+git add . && git commit -m "Add jollof recipe"
+cd ../mama-put-menu
+git switch -c try/submodule
+git -c protocol.file.allow=always submodule add ~/git-practice/recipes recipes
+git commit -m "chore: add recipes as a submodule"
+git submodule status
+```
+
+The `-c protocol.file.allow=always` is needed only because this submodule is a folder on your disk; Git blocks that by default for safety. A GitHub URL wouldn't need it.
+
+**Done when:** `git submodule status` shows `recipes` at a hash, and `.gitmodules` exists. Then clear it away: `git switch feat/sunday-menu`, `git branch -D try/submodule`, `rm -rf recipes .git/modules/recipes`.
+
+## Your repo so far
+<!-- bite: 258631ba-60de-4f4d-9fa1-6d86b73714d2 -->
+
+```text
+mama-put-menu/                 on feat/sunday-menu
+├── menu.md                    + Sunday section
+├── prices.csv                 beans 900 (from main)
+└── ...
+```
+
+Also: `release/0.3` with tag `v0.3.1` on GitHub; a patch in `~/git-practice/patches`; Ada has the Sunday menu.
+
 ---
 
 ## Check your understanding
@@ -231,6 +357,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 51d4a276-3994-4e1d-b889-7deafad7a499 -->
+
+A worktree is a second working folder on the same repository, `cherry-pick` copies one commit's change onto another branch, a patch carries a commit as a file, and a submodule pins another repository at one commit. You won't need them daily, but when you do, nothing else does the job.
+
+**Next:** [[git/17-hooks-and-signing|Hooks and Signing]]. The price check runs on GitHub, after you've pushed. Next you run it on your own laptop before every commit, and sign the menu's first full release.
+
 ## Related
 <!-- bite: 98143d97-dec3-473a-b61a-2218b333d0db -->
 - [[git/06-rebasing|Rebasing]] — cherry-pick is the same replay machinery, one commit at a time
@@ -241,4 +374,6 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: f11f5f5b-6f73-4ebc-b532-3c50c8d926d9 -->
 
-**Level:** Advanced. **Covers:** Submodules, worktrees, patch files and cherry-pick: the tools you reach for occasionally and want documented when you do.
+- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
+
+**Level:** Advanced. **Covers:** Submodules, worktrees, patch files and cherry-pick: the tools you reach for occasionally and want documented when you do. **Position:** Lesson 16 of 17, step 16 of the practice repository. Needs GitHub and `gh` (Steps 1 and 2).

@@ -6,6 +6,22 @@ id: 90538810-ed41-4dd2-b3d5-549c6f4a9a66
 
 Rebasing is moving your commits so they sit on top of a newer version of another branch, as if you had started your work from there. It gives a cleaner, straight-line history than merging. It is like rewriting your notes neatly after the teacher updated the board, instead of squeezing the new bits into the margins.
 
+## Before you start
+<!-- bite: 0c14d52b-20d9-4c12-bfcc-2814b98372d7 -->
+
+You need [[git/05-merging|Merging]] done: `main` holds the drinks, the weekend hours and the 1700 jollof price, and the side branches are deleted.
+
+After this lesson you will be able to:
+
+- rebase a branch onto `main`, and see that its commits get new hashes;
+- squash fifteen messy commits into four clean ones with `git rebase -i`;
+- fix an old commit with a `fixup!` commit and `--autosquash`.
+
+## Where we stopped
+<!-- bite: 41ae6824-c304-4abb-8fbf-71f12c89b6cf -->
+
+`main` has the full menu so far, with two merge commits in its history. No other branches.
+
 ## What Rebase Does
 <!-- bite: 9bddd1a0-96d4-4510-b4c9-5bc295e5164b -->
 
@@ -142,6 +158,102 @@ git rebase --skip
 git rebase --abort
 ```
 
+## Step 1: a basic rebase
+<!-- bite: 133e4357-4e75-4c57-9e3a-3600caa61ba2 -->
+
+```bash
+git switch -c add-soups
+printf '\n## Soups\n\n- Pepper soup\n- Egusi\n' >> menu.md
+git commit -am "Add soups"
+git log --oneline -1          # note this hash
+git switch main
+printf 'Cash and transfer accepted.\n' >> README.md
+git commit -am "Say how to pay"
+git switch add-soups
+git rebase main
+git log --oneline -1          # same message, new hash
+```
+
+**Done when:** `git lg` shows `add-soups` sitting straight on top of `main` with no fork, and you've written down the two different hashes for "Add soups". Then `git switch main && git merge --ff-only add-soups && git branch -d add-soups`.
+
+## Step 2: get the messy branch
+<!-- bite: 9f5c760d-ee6d-480a-825c-f1a6e4654650 -->
+
+```bash
+cd ~/git-practice
+curl -O https://raw.githubusercontent.com/kingsleydaprime/knowledgebase/main/git/data/make-messy-branch.sh
+bash make-messy-branch.sh
+cd messy-branch
+git lg
+git log --oneline main..weekend-specials
+```
+
+The last command should list 15 commits with messages like `wip`, `stuff` and `oops wrong price`, adding four weekend specials: asun, pepper soup, ofada rice and small chops. `main` has also moved on by one commit ("Add opening hours").
+
+**Done when:** you can say which commits belong to which special (`git show <hash>` helps).
+
+## Step 3: rebase it onto main
+<!-- bite: f1b34387-3442-4393-9dbc-54805a994fbb -->
+
+```bash
+git switch weekend-specials
+git rebase main
+git lg
+```
+
+There's no conflict, because `main` only changed `README.md`. The fork should be gone: the 15 commits now sit on top of "Add opening hours".
+
+**Done when:** `git log --oneline main..weekend-specials` still shows 15 commits, and `git merge-base main weekend-specials` prints the same hash as `git rev-parse main`.
+
+## Step 4: squash fifteen into four
+<!-- bite: 7d9299c5-9983-4b68-b546-825ffca784ac -->
+
+```bash
+git rebase -i main
+```
+
+Your editor opens with 15 `pick` lines, oldest first. Keep one `pick` per special and turn the rest into `f` (fixup: fold in, drop its message). Change the first `pick` of each special to `r` (reword) so you can rename it:
+
+```text
+r 1111111 wip              ← becomes "Add asun"
+f 2222222 fix typo
+f 3333333 price
+r 4444444 wip              ← becomes "Add pepper soup"
+f 5555555 more
+f 6666666 add price
+...
+```
+
+Save. Git stops four times for the new messages.
+
+**Done when:** `git log --oneline main..` shows exactly 4 commits, one per special, and `git diff ORIG_HEAD` prints nothing (same files as before, tidier history).
+
+## Step 5: fix an old commit with fixup!
+<!-- bite: 0593bf27-04c7-48c5-b5d1-1e7e80c16566 -->
+
+Asun's price goes up. Edit `specials.md`, change `2500 naira` to `2700 naira`, then:
+
+```bash
+git commit -a --fixup=":/Add asun"
+git rebase -i --autosquash main
+```
+
+`:/Add asun` means "the newest commit whose message contains *Add asun*". The rebase todo list opens with the fixup already moved under "Add asun" and marked `fixup`. Save without changing anything.
+
+**Done when:** still 4 commits, and `git show ":/Add asun"` shows 2700.
+
+## Your repo so far
+<!-- bite: 7abc8099-a0b5-40fd-a69b-fd75194711b4 -->
+
+```text
+mama-put-menu/
+├── menu.md        + Soups section (pepper soup, egusi)
+├── prices.csv
+└── README.md      + how to pay
+```
+
+`main` is linear since the last merge: "Say how to pay", then "Add soups". In `~/git-practice/messy-branch`, `weekend-specials` is 4 clean commits on top of `main`.
+
 
 ---
 
@@ -219,6 +331,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 6892ff93-79f7-471c-979a-a19c0780ab23 -->
+
+Rebase replays your commits on top of another commit, so each one gets a new hash. Interactive rebase lets you squash, reword, reorder and drop them first. All of it is safe on commits nobody else has.
+
+**Next:** [[git/07-merge-vs-rebase|Merge vs Rebase]]. You've now combined work both ways. Next you put the two side by side on the same change and learn which one to reach for.
+
 ## Related
 <!-- bite: bf3bde7d-270a-4d31-93a4-b6e35e0c9bf9 -->
 - [[git/07-merge-vs-rebase|Merge vs Rebase]] — the rules for when this is safe
@@ -229,4 +348,6 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: ceec7cf2-9e2c-4323-97fa-e8df571d2da2 -->
 
-**Level:** Intermediate → Advanced. **Covers:** What replaying commits actually does to their SHAs, interactive rebase as a history-editing tool, `fixup!` commits, and `--onto`.
+- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
+
+**Level:** Intermediate → Advanced. **Covers:** What replaying commits actually does to their SHAs, interactive rebase as a history-editing tool, `fixup!` commits, and `--onto`. **Position:** Lesson 6 of 17, step 6 of the practice repository. Scenario script: `git/data/make-messy-branch.sh`.

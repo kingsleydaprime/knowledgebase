@@ -6,6 +6,22 @@ id: 18eef2a6-632f-4267-87c2-a647b46ea57c
 
 A branching strategy is the set of rules a team agrees on for how branches are made, named and merged. Without one, everyone works differently and the main version breaks often. It is like a school timetable: everyone knows where to be and when, so classes do not clash.
 
+## Before you start
+<!-- bite: be19c5d1-8382-4773-8ca3-01ba28197bb2 -->
+
+You need [[git/12-conventions-and-hygiene|Conventions and Hygiene]] done: Conventional Commits messages and only `main` left as a branch.
+
+After this lesson you will be able to:
+
+- pick a branching strategy for a project and write it down;
+- name, push, merge and delete a branch the way that strategy says;
+- say what the same release would look like under GitFlow.
+
+## Where we stopped
+<!-- bite: 59a36a5c-02bb-415f-84a6-99f3fb3084b3 -->
+
+`mama-put-menu` has a tidy `main`, tags `v0.1.0` and `v0.2.0`, and a shared copy that both you and Ada push to. There's no written rule for how changes reach `main`.
+
 ## Why Strategy Matters
 <!-- bite: bd77a61b-e930-4a6b-97bf-cff6d06bee62 -->
 
@@ -316,6 +332,81 @@ spike/postgres-migration
 # - Type matches conventional commit type where applicable
 ```
 
+## Step 1: write the strategy down
+<!-- bite: 1840cfe3-d611-4cb5-a836-f7284a329de6 -->
+
+The menu is small, changes go out as soon as they're right, and there are two people: [GitHub Flow](#github-flow--simple-continuous-deployment) fits. Make the rule its own change:
+
+```bash
+git switch -c docs/contributing
+```
+
+Write `CONTRIBUTING.md`:
+
+```markdown
+# Contributing
+
+- `main` is always the menu we serve.
+- Every change goes on its own branch from `main`: `feat/...`, `fix/...` or `docs/...`.
+- Run `./check-prices.sh` before you commit.
+- Merge into `main` when it's done, then delete the branch.
+```
+
+```bash
+git add CONTRIBUTING.md && git commit -m "docs: add contributing rules"
+```
+
+**Done when:** the commit is on `docs/contributing` and not on `main`.
+
+## Step 2: follow it once, all the way
+<!-- bite: 516924d0-ea68-4987-b5b3-807006af04b4 -->
+
+```bash
+git switch main && git merge --no-ff docs/contributing -m "Merge docs/contributing"
+git branch -d docs/contributing
+git switch -c feat/price-suya
+```
+
+Ada added suya in lesson 08 but no price. Add `suya,1000` to `prices.csv`, check, commit `feat: price suya at 1000`, then push the branch so Ada could look at it:
+
+```bash
+git push -u origin feat/price-suya
+git switch main && git merge --no-ff feat/price-suya -m "Merge feat/price-suya"
+git push
+git branch -d feat/price-suya
+git push origin --delete feat/price-suya
+```
+
+**Done when:** `git ls-remote --heads origin` lists only `main`.
+
+## Step 3: the same release under GitFlow
+<!-- bite: da36afe1-9301-4396-946b-b97f89ee21e0 -->
+
+On paper, write the branches GitFlow would need to ship `v0.3.0` with suya's price, and then to fix a wrong price in `v0.3.0` after it's out. Then check.
+
+<details><summary>Answer</summary>
+
+`feat/price-suya` branches from `develop` and merges back into `develop`. `release/0.3.0` branches from `develop`, gets only fixes, then merges into `main` (tagged `v0.3.0`) and back into `develop`. The wrong price is a `hotfix/0.3.1` from `main`, merged into `main` (tagged `v0.3.1`) and into `develop`. Five branches where GitHub Flow used one, which is why it's too much for a menu.
+
+</details>
+
+**Done when:** your branches and merges match.
+
+## Your repo so far
+<!-- bite: 6178c6ed-924f-42e2-905f-8977ad40d596 -->
+
+```text
+mama-put-menu/
+├── CHANGELOG.md
+├── check-prices.sh
+├── CONTRIBUTING.md   NEW: GitHub Flow, branch names, run the checker
+├── menu.md
+├── prices.csv        + suya,1000
+└── README.md
+```
+
+Two `--no-ff` merges on `main`, both pushed. No branches left on the remote except `main`.
+
 ---
 
 ## Check your understanding
@@ -388,6 +479,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 5b7ed25d-6995-46ac-a8a4-1e0d24cd3658 -->
+
+A branching strategy is a team's agreement about how work reaches `main`. Pick the lightest one that fits how often you ship, write it down, and the branch names follow from it.
+
+**Next:** [[git/14-github-and-ci|GitHub as a Platform, and Git in CI]]. `CONTRIBUTING.md` says "run the checker", but nothing makes anyone do it. Next you put the menu on GitHub, where a check runs on every change and `main` refuses anything that fails.
+
 ## Related
 <!-- bite: c283da08-6a5d-46a7-9ca6-54a9777a4b23 -->
 - [[git/07-merge-vs-rebase|Merge vs Rebase]] — the per-commit decision inside each strategy
@@ -398,4 +496,6 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: 4d889b7f-2cac-4e18-a2e0-7f7536403fc8 -->
 
-**Level:** Intermediate. **Covers:** GitHub Flow, GitFlow, trunk-based development and the forking workflow: what each optimises for, when it fits, and the branch naming convention that goes with them.
+- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
+
+**Level:** Intermediate. **Covers:** GitHub Flow, GitFlow, trunk-based development and the forking workflow: what each optimises for, when it fits, and the branch naming convention that goes with them. **Position:** Lesson 13 of 17, step 13 of the practice repository.

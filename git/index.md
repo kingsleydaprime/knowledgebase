@@ -18,6 +18,14 @@ By the end you will be able to:
 - undo almost any mistake, including ones that look permanent;
 - work the way real teams do: pull requests, code review and automatic checks on GitHub.
 
+## The practice project
+
+You don't just read this course; you do it in one repository of your own, **`mama-put-menu`**: the menu and price list of Mama Put, a small food stall, kept as plain text in `~/git-practice`. Lesson 01 makes its first commit, and every lesson after it does something real to it: branches for new dishes, a conflict over the jollof price, a shared copy and a second laptop (Ada's), a script that checks prices, tags, a GitHub repository with a required check, hooks and signed commits. Each lesson opens with **Where we stopped**, works through numbered **Steps** that end in **Done when**, and shows **Your repo so far**.
+
+By the end you'll have a public GitHub repository with a protected `main` branch, a check that runs on every pull request, hooks that stop bad commits on your laptop, and a signed `v1.0.0` release.
+
+Some situations are slow to set up by hand, so four scripts in [[git/data/README|git/data]] build them for you to break and fix again: a merge conflict, a branch of fifteen "wip" commits, thirty commits hiding one bug, and a team to force-push over. Lesson 10's disaster drill uses the last one.
+
 ## Where to start
 
 The notes build on each other, so read them in order. Notes 01–11 are Git on your own computer; 12–15 are Git with a team; 16–17 are tools you'll only need now and then.
@@ -63,7 +71,7 @@ The notes build on each other, so read them in order. Notes 01–11 are Git on y
 
 ## Practice
 
-- [[git/projects|Projects]]: hands-on tasks, from easy (🟢) to hard (🔴), each with a clear "done when".
+- The practice project runs through every lesson (above). [[git/projects|Projects]] lists the bigger exercises it includes, and which lesson each is in.
 - The best practice is real use. Type every Git command yourself in your own projects instead of letting a tool do it for you. The Gees Arise and SocioBoom logs show what that looked like on real projects, mistakes included.
 
 ## Key ideas to remember
@@ -84,5 +92,6 @@ The notes build on each other, so read them in order. Notes 01–11 are Git on y
 
 ## About this course
 
-- **Size:** 17 notes, about 17,000 words, plus a command reference and a troubleshooting guide. Split in August 2026 out of one very long reference file.
+- **Size:** 17 lessons, plus a command reference and a troubleshooting guide. Split in August 2026 out of one very long reference file; made hands-on in December 2026, with the `mama-put-menu` practice repository running through every lesson and four scenario scripts in `git/data/`.
+- **Not run yet:** the lesson steps and the scenario scripts were written but haven't been run; each lesson says so under "About this lesson".
 - **Not covered yet:** how Git compresses and maintains its storage; tools for very large repositories (sparse checkout, partial clone, rewriting a repository's history with `git filter-repo`); GitLab and Bitbucket, which are only mentioned in passing.

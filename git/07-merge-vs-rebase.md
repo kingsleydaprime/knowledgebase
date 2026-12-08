@@ -6,6 +6,21 @@ id: 7e86d051-fe91-4547-aa1f-aafe434a0f86
 
 This is one of the most debated topics in Git. Here's the complete, honest answer.
 
+## Before you start
+<!-- bite: b6df00e2-967b-49f4-b8f7-c789a064062d -->
+
+You need [[git/06-rebasing|Rebasing]] done: you've rebased `add-soups` and squashed the messy branch. Cloning a folder comes from "Repository Setup and Cloning" in [[git/02-configuration-and-setup|Configuration and Setup]].
+
+After this lesson you will be able to:
+
+- do the same piece of work with a merge and with a rebase, and compare the histories;
+- choose between them for a given situation, and say why.
+
+## Where we stopped
+<!-- bite: 43a73fe8-474f-4b08-b56e-c814f80a10fa -->
+
+`main` in `mama-put-menu` has soups and payment details. You've used both merge (lesson 05) and rebase (lesson 06), but never on the same change.
+
 ## The Core Tradeoff
 <!-- bite: 2d50d51a-fb24-4d6f-92d4-08e9d53ece1f -->
 
@@ -140,6 +155,72 @@ Are you working alone on a branch no one else touches?
   └─ Yes → rebase freely
 ```
 
+## Step 1: two copies to compare
+<!-- bite: 84af3adc-588e-40c4-ab52-856500736356 -->
+
+```bash
+cd ~/git-practice
+git clone mama-put-menu try-merge
+git clone mama-put-menu try-rebase
+```
+
+Then in **each** copy, make the same two changes:
+
+```bash
+git switch -c add-swallow
+printf '\n## Swallow\n\n- Eba\n- Amala\n' >> menu.md
+git commit -am "Add swallow"
+git switch main
+printf 'Delivery within Yaba only.\n' >> README.md
+git commit -am "Add delivery area"
+```
+
+**Done when:** `git lg` in both copies shows the same fork.
+
+## Step 2: merge one, rebase the other
+<!-- bite: 87ef1bf7-9186-479a-a7bc-0e82738bbe78 -->
+
+In `try-merge`:
+
+```bash
+git merge --no-ff add-swallow -m "Merge add-swallow"
+```
+
+In `try-rebase`:
+
+```bash
+git switch add-swallow && git rebase main
+git switch main && git merge --ff-only add-swallow
+```
+
+Now run `git lg` in each and look at them side by side. Same files (from `~/git-practice`, `diff try-merge/menu.md try-rebase/menu.md` prints nothing), different stories.
+
+**Done when:** you can point at the merge commit in `try-merge`, and say why `try-rebase` has none. Then delete both copies: `rm -rf try-merge try-rebase`.
+
+## Step 3: choose for three situations
+<!-- bite: 66154b4a-8f93-47df-a0a5-11ac18071b7c -->
+
+Use the [decision flowchart](#the-decision-flowchart) and write your answer for each before opening the answers.
+
+1. Your `add-swallow` branch exists only on your laptop, and `main` has moved on. You want your branch up to date.
+2. Ada has already pulled your `add-swallow` branch and is building on it. `main` has moved on.
+3. Your team wants `main`'s history to record that "add swallow" was one piece of work that came in as a unit.
+
+<details><summary>Answers</summary>
+
+1. Rebase: nobody else has those commits, so new hashes hurt no one.
+2. Merge `main` into the branch: rebasing would rewrite commits Ada already has.
+3. Merge with `--no-ff`, so the merge commit marks where the work came in.
+
+</details>
+
+**Done when:** your three answers and your reasons match.
+
+## Your repo so far
+<!-- bite: 7b529153-141d-4c17-a14d-334d170dce78 -->
+
+No change to `mama-put-menu` in this lesson: the experiments ran in throwaway clones.
+
 
 ---
 
@@ -208,6 +289,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: dc009f6c-3344-4968-8de3-38eb53cddc93 -->
+
+Merge keeps what really happened, forks and all; rebase rewrites it into a straight line. The safe rule: rebase your own unshared work, merge anything someone else has.
+
+**Next:** [[git/08-remotes-and-collaboration|Remotes and Collaboration]]. Until now the menu lives only on your laptop. Next you give it a shared copy and a second laptop, so "someone else has it" becomes real.
+
 ## Related
 <!-- bite: 60a73032-9d5d-49a3-a99d-e7d99bfcd887 -->
 - [[git/05-merging|Merging]] — the mechanics of one option
@@ -218,4 +306,6 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: 0f4f2ab2-b407-45e1-85f2-9ad18ea00b29 -->
 
-**Level:** Intermediate. **Covers:** The honest answer to the most-argued question in Git: the tradeoff, the cases for each, the rules a team can actually hold to, and a decision flowchart.
+- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
+
+**Level:** Intermediate. **Covers:** The honest answer to the most-argued question in Git: the tradeoff, the cases for each, the rules a team can actually hold to, and a decision flowchart. **Position:** Lesson 7 of 17, step 7 of the practice repository (experiments in throwaway clones).

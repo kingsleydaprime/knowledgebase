@@ -6,6 +6,22 @@ id: 20d3afaf-1772-439c-9d48-c2c88ef320c8
 
 Git conventions are agreed ways of writing commit messages, naming branches and keeping a project's history tidy. They make the history easy to read, for people and for tools. A clear commit message is like a clear label on a box in a store room: anyone can find what they need later.
 
+## Before you start
+<!-- bite: 312daca7-899b-4036-b905-ea7fd104d0ac -->
+
+You need [[git/11-tags-and-versioning|Tags and Versioning]] done: `v0.2.0` tagged and pushed, and a `CHANGELOG.md`.
+
+After this lesson you will be able to:
+
+- write Conventional Commits messages, with a body when the reason matters;
+- fix a bad message before it's pushed;
+- clear out merged and stale branches.
+
+## Where we stopped
+<!-- bite: 97391abe-c244-4d58-b714-d6d32019d917 -->
+
+`mama-put-menu` is at `v0.2.0` plus a changelog commit. Its messages so far are plain ("Add suya", "Add ofada rice"), and they don't say what kind of change each is.
+
 ## The Conventional Commits Standard
 <!-- bite: 1ba3e167-e11a-42ee-9ae4-0b73f20ca4ca -->
 
@@ -243,6 +259,81 @@ git config --global help.autocorrect 20       # Auto-correct mistyped commands (
 git config --global core.excludesfile ~/.gitignore_global
 ```
 
+## Step 1: a commit template for this repo
+<!-- bite: f7d65377-f318-4806-99bf-48834c625e9d -->
+
+Save this as `~/.gitmessage-menu`:
+
+```text
+# type: subject (50 characters or less, imperative: "add", not "added")
+#   types: feat, fix, docs, chore, refactor, test, ci
+#
+# Why this change? (wrap at 72 characters)
+```
+
+```bash
+git config commit.template ~/.gitmessage-menu
+```
+
+No `--global`: only this repository uses it. Lines starting with `#` are left out of the message.
+
+**Done when:** `git commit` (with something staged) opens your editor with the template.
+
+## Step 2: three conventional commits
+<!-- bite: b9c4430e-e107-4946-b86a-8ae1a343ada2 -->
+
+Make each change, then commit with the type that fits:
+
+1. Fried rice goes to 1600 in `prices.csv` → `fix: raise fried rice to 1600`, with a body line: `Rice went up at Mile 12 market this week.`
+2. Add `- Abacha` to `menu.md` and `abacha,1200` to `prices.csv` → `feat: add abacha`.
+3. Add a `## Prices` line to `README.md` saying prices are in naira → `docs: say prices are in naira`.
+
+Run `./check-prices.sh` before the first two.
+
+**Done when:** `git log --oneline -3` shows three messages that each start with a type, and `git log -1 --format=%b HEAD~2` shows the Mile 12 reason.
+
+## Step 3: fix a bad message before pushing
+<!-- bite: 17b8ba53-67ab-4551-9ac8-b3e78572d3e0 -->
+
+```bash
+printf 'Cash, transfer and POS accepted.\n' >> README.md
+git commit -am "stuff"
+git commit --amend -m "docs: add POS as a way to pay"
+git log --oneline -1
+```
+
+`--amend` replaces the last commit with a new one. It's fine here because nothing is pushed yet; on a pushed commit it's a rewrite of shared history.
+
+**Done when:** "stuff" appears nowhere in `git log --oneline`. Then `git push`.
+
+## Step 4: branch hygiene
+<!-- bite: 01a28b9d-ac28-4192-a594-b40ac8bc79df -->
+
+```bash
+git branch --merged main          # branches already in main: safe to delete
+git branch --no-merged main       # branches with work main doesn't have
+git config --global fetch.prune true
+git fetch                         # now also forgets deleted remote branches
+```
+
+Delete anything in the `--merged` list except `main` with `git branch -d <name>`.
+
+**Done when:** `git branch` shows only branches with unmerged work, plus `main`.
+
+## Your repo so far
+<!-- bite: 4736201b-7741-428c-a4e7-b6a298a8f2f0 -->
+
+```text
+mama-put-menu/
+├── CHANGELOG.md
+├── check-prices.sh
+├── menu.md          + abacha
+├── prices.csv       fried rice 1600, + abacha 1200
+└── README.md        + prices in naira, + POS
+```
+
+Four new commits, all in Conventional Commits style, all pushed. `~/.gitmessage-menu` is the repo's commit template.
+
 ---
 
 ## Check your understanding
@@ -319,6 +410,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: a080e1fe-2c67-4b6f-b2c7-7f0a1ccbd1eb -->
+
+A good message says what kind of change it is, what it does in under 50 characters, and why in the body. Fix messages before pushing, not after; and delete merged branches, so the list shows only work in progress.
+
+**Next:** [[git/13-branching-strategies|Branching Strategies]]. You've been branching whenever it felt right. Next you choose a strategy for the menu, write it down, and follow it for one change.
+
 ## Related
 <!-- bite: d49720dc-4ced-4091-a376-7de309993881 -->
 - [[git/11-tags-and-versioning|Tags and Versioning]] — what conventional commits let you automate
@@ -329,4 +427,6 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: 76fc933e-f994-4658-a222-8d454fa03ca0 -->
 
-**Level:** Beginner → Intermediate. **Covers:** Conventional Commits, what makes a commit message worth reading, and the commit/branch/repo hygiene that keeps a history usable a year later.
+- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
+
+**Level:** Beginner → Intermediate. **Covers:** Conventional Commits, what makes a commit message worth reading, and the commit/branch/repo hygiene that keeps a history usable a year later. **Position:** Lesson 12 of 17, step 12 of the practice repository.

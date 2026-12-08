@@ -6,6 +6,24 @@ id: de75a8c6-3d63-41e7-8a95-97497bcc3e5f
 
 Git is a tool that keeps a full history of your project's files, so you can see every saved version and go back to any of them. Each save, called a commit, is a snapshot of all your files at that moment. This lesson looks under the hood at how Git stores those snapshots, which makes the rest of Git much less confusing.
 
+## Before you start
+<!-- bite: 088fcec5-36a1-47d3-a39b-eabf27909d76 -->
+
+Nothing from this course yet. You need a terminal you can type commands into: Terminal on macOS or Linux, or Git Bash on Windows.
+
+After this lesson you will be able to:
+
+- make a repository and your first commit;
+- walk from a commit to its tree to the file inside it, using only hashes;
+- find those three objects in the `.git` folder.
+
+## Where we stopped
+<!-- bite: 8ec7cb7d-48f5-4658-b749-7b8615858ecd -->
+
+This is the first lesson, so there's no project yet. You make it now: **`mama-put-menu`**, a folder holding the menu and price list of Mama Put, a small food stall. It's plain text on purpose, so you're learning Git and not a programming language at the same time.
+
+Every lesson after this one does something real to this repository. By lesson 17 it's a public GitHub repository with a protected `main` branch, automatic checks, hooks and a signed release.
+
 ## Git is a Content-Addressable Filesystem
 <!-- bite: 3f52c9c8-a308-46f7-ade8-b4658d3017c8 -->
 
@@ -125,6 +143,83 @@ cat .git/refs/heads/feature   # a1b2c3d4... (same SHA, new ref)
     └── tags/         # Tags
 ```
 
+## Step 1: check Git is installed and tell it who you are
+<!-- bite: 9ce4c382-fb84-43b8-a10d-f3fce442017a -->
+
+```bash
+git --version
+```
+
+This should print something like `git version 2.47.1`. You need 2.28 or newer. If it says `command not found`, install Git: `sudo dnf install git` on Fedora, `sudo apt install git` on Ubuntu, `xcode-select --install` on macOS, or Git for Windows from git-scm.com.
+
+Every commit records who made it, so Git won't commit until it knows your name and email:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
+[[git/02-configuration-and-setup|Configuration and Setup]] explains these settings and the rest.
+
+**Done when:** `git config user.name` prints your name.
+
+## Step 2: make the repository and the first commit
+<!-- bite: 1c7111e8-c248-4ae2-8527-cc4a2847ce0d -->
+
+```bash
+mkdir -p ~/git-practice/mama-put-menu
+cd ~/git-practice/mama-put-menu
+git init -b main
+printf '# Mama Put menu\n\n- Jollof rice\n- Fried rice\n- Plantain\n' > menu.md
+git add menu.md
+git commit -m "Add the menu"
+```
+
+You should see `[main (root-commit) 3f9a2c1] Add the menu` and `1 file changed, 5 insertions(+)`. Your seven characters will be different, because the hash depends on your name, email and the time.
+
+**Done when:** `git log --oneline` shows one commit.
+
+## Step 3: walk from the commit to the file
+<!-- bite: 3df32784-78b6-418c-966b-48671953ba70 -->
+
+Ask Git what each object is and what's inside it. The quotes stop zsh treating `^` and `{}` as special characters.
+
+```bash
+git cat-file -t HEAD              # commit
+git cat-file -p HEAD              # tree <hash>, author, committer, message
+git cat-file -p 'HEAD^{tree}'     # 100644 blob <hash>    menu.md
+git cat-file -p HEAD:menu.md      # the menu itself
+```
+
+Now do it with hashes only. Copy the tree hash from the second command and run `git cat-file -p <tree hash>`. Copy the blob hash from that and run `git cat-file -p <blob hash>`. That's the commit → tree → blob chain from [The Four Object Types](#the-four-object-types).
+
+**Done when:** you've printed the menu using only hashes you copied.
+
+## Step 4: find the objects on disk
+<!-- bite: 4476dd9f-17bb-4ce6-bc32-ea6f5ad8a4c4 -->
+
+```bash
+find .git/objects -type f
+cat .git/HEAD
+cat .git/refs/heads/main
+```
+
+The first command should list three files: the commit, the tree and the blob. Each sits in a folder named after the first two characters of its hash, and the file name is the rest. `.git/HEAD` should say `ref: refs/heads/main`, and `.git/refs/heads/main` should hold the commit's full hash.
+
+**Done when:** you can match each of the three files to the commit, tree and blob hashes from Step 3.
+
+## Your repo so far
+<!-- bite: c2539a32-e54c-4aec-8d44-239db31ff800 -->
+
+```text
+~/git-practice/
+└── mama-put-menu/
+    ├── .git/
+    └── menu.md        NEW
+```
+
+One commit on `main`: "Add the menu".
+
 ---
 
 ## Check your understanding
@@ -192,6 +287,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: e6e48049-2cfe-41d4-bdbf-d8b5ba709352 -->
+
+A commit is a snapshot: it points to a tree, the tree lists the files and points to their blobs, and a branch is a file holding a commit's hash. You've now seen each of those with your own eyes in `mama-put-menu`.
+
+**Next:** [[git/02-configuration-and-setup|Configuration and Setup]]. So far Git knows only your name and email. Next you set up the rest: the default branch name, your editor, a clearer way to show conflicts, and the aliases every later lesson uses.
+
 ## Related
 <!-- bite: d028184a-1e4a-4844-afe8-1839643e13ff -->
 - [[git/03-the-three-trees|The Three Trees]] — the model layered on top of the object store
@@ -202,4 +304,6 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: 92dfd1dc-3f98-48f3-9a21-b72fdbe2f887 -->
 
-**Level:** Beginner → Intermediate. **Covers:** The object model underneath every command: blobs, trees, commits and tags, the refs that name them, and what is actually inside `.git/`. Every later note is easier once this one lands.
+- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
+
+**Level:** Beginner → Intermediate. **Covers:** The object model underneath every command: blobs, trees, commits and tags, the refs that name them, and what is actually inside `.git/`. Every later note is easier once this one lands. **Position:** Lesson 1 of 17, step 1 of the practice repository (`mama-put-menu`).

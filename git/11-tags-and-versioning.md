@@ -6,6 +6,22 @@ id: 9867fd3d-5a0a-4c6f-9979-86f4f988489b
 
 A tag is a permanent name you stick on one commit, such as v1.2.0, to mark a release. Versioning is the system for choosing those numbers so people know how big a change is. When your phone says an app updated from 4.1 to 5.0, that version number came from a system like this.
 
+## Before you start
+<!-- bite: b6f26052-f4db-4f1c-a8b2-c9d543cfc17e -->
+
+You need [[git/10-undoing-things|Undoing Things]] done, and `mama-put-menu` pushed to its remote from [[git/08-remotes-and-collaboration|Remotes and Collaboration]].
+
+After this lesson you will be able to:
+
+- make an annotated tag and tell it apart from a lightweight one;
+- read `git describe`;
+- push tags, and write a changelog between two of them.
+
+## Where we stopped
+<!-- bite: 644263be-caf2-48a5-8074-2beb9d35e588 -->
+
+`mama-put-menu` has the full menu, a price checker and a shared copy. Nothing in its history is marked as a release.
+
 ## Lightweight vs Annotated Tags
 <!-- bite: e963fdbd-d13b-4bc0-8274-efc7755d1776 -->
 
@@ -203,6 +219,95 @@ gh release create v1.2.3 \
 gh release create v1.2.3 --generate-notes
 ```
 
+## Step 1: tag the first release
+<!-- bite: 5022f971-b279-4ca6-84a5-887c1333ed32 -->
+
+```bash
+cd ~/git-practice/mama-put-menu
+git switch main
+git tag -a v0.1.0 -m "First menu: rice, drinks, soups"
+git show v0.1.0 | head -8
+```
+
+The output should start with `tag v0.1.0`, `Tagger: ...` and your message, then the commit. Compare a lightweight tag:
+
+```bash
+git tag try-light
+git cat-file -t try-light     # commit: just a name for a commit
+git cat-file -t v0.1.0        # tag: an object of its own, with who, when and why
+git tag -d try-light
+```
+
+**Done when:** `git tag` lists only `v0.1.0`.
+
+## Step 2: one change later, describe it
+<!-- bite: 464972c8-271d-4fbe-9af9-f1891e5eb580 -->
+
+Add `- Ofada rice` to `menu.md` and `ofada rice,2000` to `prices.csv`, then:
+
+```bash
+./check-prices.sh
+git commit -am "Add ofada rice"
+git describe
+```
+
+`git describe` should print something like `v0.1.0-1-g4d5e6f7`: one commit since `v0.1.0`, at commit `4d5e6f7`. Build tools use this as a version number between releases.
+
+**Done when:** you can read each part of your `describe` output.
+
+## Step 3: release 0.2.0 and push the tags
+<!-- bite: 35489ef2-be91-4bd6-b621-3fa4c894b5d0 -->
+
+Adding a dish adds something without breaking what was there, so by [the SemVer contract](#the-semver-contract) it's a minor release. (What would be a major one? Removing a dish someone orders every day.)
+
+```bash
+git tag -a v0.2.0 -m "Adds ofada rice"
+git push
+git push origin v0.1.0 v0.2.0
+git ls-remote --tags origin
+```
+
+Tags aren't pushed by a plain `git push`; you push them by name.
+
+**Done when:** `ls-remote` lists both tags.
+
+## Step 4: a changelog between two tags
+<!-- bite: 8e17d4da-0c77-4832-a7cb-6f95a45d96c7 -->
+
+```bash
+git log --oneline v0.1.0..v0.2.0
+```
+
+From that, write `CHANGELOG.md` by hand:
+
+```markdown
+# Changelog
+
+## 0.2.0
+- Added ofada rice (2000 naira).
+
+## 0.1.0
+- First menu: rice, swallow, drinks and soups, with a price checker.
+```
+
+Commit it with `git commit -m "Add a changelog"` and push.
+
+**Done when:** `git log --oneline -1` shows the changelog commit, and `git describe` now says `v0.2.0-1-g...`.
+
+## Your repo so far
+<!-- bite: 54d065af-a724-4488-a246-0ea378f86f7e -->
+
+```text
+mama-put-menu/
+├── CHANGELOG.md     NEW
+├── check-prices.sh
+├── menu.md          + ofada rice
+├── prices.csv       + ofada rice,2000
+└── README.md
+```
+
+Tags `v0.1.0` and `v0.2.0`, both pushed.
+
 ---
 
 ## Check your understanding
@@ -265,6 +370,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: a1582db2-a77a-42d4-b3cb-d96b1b2ddb22 -->
+
+A tag is a permanent name for one commit; an annotated tag also records who made it, when and why, so use those for releases. Version numbers promise something: major breaks, minor adds, patch fixes.
+
+**Next:** [[git/12-conventions-and-hygiene|Conventions and Hygiene]]. Your changelog was written by hand from commit messages like "Add ofada rice". Next you write messages that say what kind of change each is, so a tool could write the changelog for you.
+
 ## Related
 <!-- bite: ad5a9d1d-44e3-47fb-ae90-63679bcf7bfd -->
 - [[git/12-conventions-and-hygiene|Conventions and Hygiene]] — the commit types that drive an automated version bump
@@ -276,4 +388,6 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: 0ff54d49-9196-4f68-a3c2-a73f1ed4451b -->
 
-**Level:** Intermediate. **Covers:** Lightweight vs annotated tags, and the semantic versioning contract they encode — including automating versions and changelogs from conventional commits.
+- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
+
+**Level:** Intermediate. **Covers:** Lightweight vs annotated tags, and the semantic versioning contract they encode — including automating versions and changelogs from conventional commits. **Position:** Lesson 11 of 17, step 11 of the practice repository.

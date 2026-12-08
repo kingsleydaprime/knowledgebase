@@ -6,6 +6,22 @@ id: 97a54d0f-e435-467d-bdf0-ed674a82217c
 
 A branch in Git is a separate line of work inside the same project, so you can try a change without touching the main version. When the change is ready, you bring it back in. It is like writing a draft essay on a copy of your notes, so the clean copy stays safe until you are happy with the draft.
 
+## Before you start
+<!-- bite: a25eb0ed-b802-4570-8991-031ca912accc -->
+
+You need [[git/03-the-three-trees|The Three Trees]] done: `mama-put-menu` has six commits on `main` and a clean working tree.
+
+After this lesson you will be able to:
+
+- make a branch, commit on it and switch between branches;
+- read a forked history in `git lg`;
+- get into and out of a detached HEAD on purpose.
+
+## Where we stopped
+<!-- bite: d38c353f-69fa-4594-bdd8-4eceb34bc62b -->
+
+Six commits on `main`; `menu.md` and `prices.csv` hold the everyday menu. Nothing has been tried on the side yet.
+
 ## Branch Commands
 <!-- bite: e8597352-2978-4bc9-a01c-830ddd3da1c5 -->
 
@@ -76,6 +92,76 @@ git branch new-branch           # Create branch at current position
 git checkout -b new-branch      # Create and switch
 ```
 
+## Step 1: a branch for drinks
+<!-- bite: 4331a301-6068-4ee4-b6ca-048bc32c8e3a -->
+
+```bash
+git switch -c add-drinks
+printf '\n## Drinks\n\n- Zobo\n- Chapman\n' >> menu.md
+printf 'zobo,300\nchapman,800\n' >> prices.csv
+git commit -am "Add drinks"
+git lg
+```
+
+The top line should read like `* 7c1d2e3 (HEAD -> add-drinks) Add drinks`, with `(main)` one line below it: the new branch is one commit ahead.
+
+**Done when:** `git lg` shows `add-drinks` one commit above `main`.
+
+## Step 2: switch and watch the file change
+<!-- bite: a81c49c9-aeb1-4432-aff7-4389965aa2ab -->
+
+```bash
+git switch main
+cat menu.md          # no Drinks section
+git switch add-drinks
+cat menu.md          # Drinks are back
+```
+
+Switching changes the files in your folder to match the branch's last commit. Nothing was lost: the drinks commit was there the whole time.
+
+**Done when:** you've seen the Drinks section disappear and come back.
+
+## Step 3: a second branch, so history forks
+<!-- bite: e5c55e39-6b6e-4d39-b3ef-fa690867c9ba -->
+
+```bash
+git switch main
+git switch -c weekend-hours
+printf '\nOpen Saturdays 10am to 8pm. Closed Sundays.\n' >> README.md
+git commit -am "Add weekend opening hours"
+git lg
+git branch
+```
+
+`git lg` should now draw a fork: `add-drinks` and `weekend-hours` both grow out of the same `main` commit. `git branch` lists three branches with a `*` beside `weekend-hours`.
+
+**Done when:** you can point at the commit where the two branches split.
+
+## Step 4: a detached HEAD on purpose
+<!-- bite: c3b3e227-b318-460a-bd99-021f990db818 -->
+
+```bash
+git switch --detach HEAD~2
+git status            # HEAD detached at ...
+cat menu.md           # the menu two commits ago
+git switch main
+```
+
+In detached HEAD you're looking at a commit with no branch name attached. Commits made here would belong to no branch; [Detached HEAD](#detached-head) shows how to keep them if you do make some.
+
+**Done when:** you've seen `HEAD detached at` and got back to `main`.
+
+## Your repo so far
+<!-- bite: 11dfe3a5-58b2-496c-a11d-60ce04c0bdf5 -->
+
+```text
+main            6 commits
+├── add-drinks      +1  Add drinks
+└── weekend-hours   +1  Add weekend opening hours
+```
+
+Three branches. Files on `main` are unchanged from lesson 03.
+
 
 ---
 
@@ -139,6 +225,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: e916ac0f-5e75-419f-9674-8ae9905739c6 -->
+
+A branch is a name pointing at a commit, and `HEAD` says which branch you're on. Making a branch costs nothing; switching rewrites your folder to match that branch.
+
+**Next:** [[git/05-merging|Merging]]. You have two finished side branches. Next you bring both into `main`, and then cause a real conflict and fix it.
+
 ## Related
 <!-- bite: 0d3ad197-2135-45e0-b10b-a463ce2cedaa -->
 - [[git/05-merging|Merging]] — bringing a branch back
@@ -149,4 +242,6 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: df9a04c9-5fa2-436d-baeb-bec77ca24f82 -->
 
-**Level:** Beginner. **Covers:** Creating, listing, switching and deleting branches; tracking branches and what `ahead`/`behind` mean; and how to get out of a detached HEAD.
+- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
+
+**Level:** Beginner. **Covers:** Creating, listing, switching and deleting branches; tracking branches and what `ahead`/`behind` mean; and how to get out of a detached HEAD. **Position:** Lesson 4 of 17, step 4 of the practice repository.
