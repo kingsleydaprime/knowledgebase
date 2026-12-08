@@ -226,6 +226,8 @@ Try each one before you open the answer.
 
    </details>
 
+**Next:** [[databases/07-join-algorithms-and-the-optimiser/index|Join Algorithms and the Optimiser]]. The planner stage is where most slow queries are decided, so the next lesson opens it up: how tables are joined and how the optimiser guesses which way is fastest.
+
 ## Related
 <!-- bite: 522c881c-b6cc-48fc-b56b-080f38270fb9 -->
 - [[databases/07-join-algorithms-and-the-optimiser/index|Join Algorithms and the Optimiser]] — the planning stage in depth

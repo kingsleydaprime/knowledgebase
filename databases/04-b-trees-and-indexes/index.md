@@ -682,7 +682,7 @@ You can work out a B+ tree's height and a lookup's page reads, design a composit
 
 **Recap.** A B+ tree puts hundreds of keys in each page-sized node, so a million rows need 3 levels and a hundred million 4; a lookup reads one page per level plus the row's table page, 4 pages in the lab. All values sit in linked leaves, so ranges are cheap. A composite index narrows by its leading equality columns and then one range; PostgreSQL 18's skip scan can work around a leading column with few values. Index-only scans skip the table when every needed column is in the index and the table is vacuumed. The planner rightly ignores an index for common values, and can't use one through a function without an expression index. Every index costs space, memory and write work: four extra indexes tripled the WAL per insert.
 
-**Next.** [[databases/07-join-algorithms-and-the-optimiser/index|Join algorithms and the optimiser]]: how the planner chooses between these access paths and joins, and why it sometimes chooses badly.
+**Next:** [[databases/05-lsm-trees|LSM Trees]]. A B-tree updates pages in place, which makes writes slow when there are very many; the next lesson shows the other way to store data, built for writing fast.
 
 ## Related
 <!-- bite: dd397554-aa78-4636-8012-2958b9f3d2be -->

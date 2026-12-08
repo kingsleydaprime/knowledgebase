@@ -267,6 +267,8 @@ Try each one before you open the answer.
 
    </details>
 
+**Next:** [[databases/13-practice-exercises|Practice Exercises]]. You've read the whole course; now break a real database on purpose, with a big table, and watch each idea from the course happen.
+
 ## Related
 <!-- bite: 7ae0b1e8-db61-4ef3-ba11-cf18a24a6473 -->
 - [[databases/11-replication-and-scaling|Replication and Scaling]] — when one machine isn't enough

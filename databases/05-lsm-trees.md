@@ -211,6 +211,8 @@ Try each one before you open the answer.
 
    </details>
 
+**Next:** [[databases/06-the-query-pipeline|The Query Pipeline]]. You've seen the two ways data is stored and found; next, what happens to your SQL text before it ever touches a page: parsing, planning and running it.
+
 ## Related
 <!-- bite: f5d90fff-fb8e-4e58-a0be-87e250c7f777 -->
 - [[databases/04-b-trees-and-indexes/index|B-Trees and Indexes]] — the read-optimised alternative

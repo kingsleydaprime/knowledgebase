@@ -247,6 +247,8 @@ Try each one before you open the answer.
 
    </details>
 
+**Next:** [[databases/03-storage-and-page-layout|Storage and Page Layout]]. A table is an idea; next you see what it really is on disk, rows packed into fixed-size pages, because every later trick (indexes, joins, crash safety) works on those pages.
+
 ## Related
 <!-- bite: 8d5fdc62-70be-4561-8ed3-82caa42ae4ef -->
 - [[databases/06-the-query-pipeline|The Query Pipeline]] — where this algebra gets used

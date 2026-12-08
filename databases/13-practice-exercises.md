@@ -131,6 +131,8 @@ A short warm-up before the exercises. Try each one before you open the answer.
 
    </details>
 
+**Next:** [[databases/14-practice-exercises-solutions|Solutions]], once you've tried each exercise yourself. After that, pick one engine to learn in depth from [[databases/engines/index|database engines]].
+
 ## Related
 <!-- bite: 4c81bd1a-52d6-43fa-a6b2-d9cd48976f83 -->
 - [[databases/14-practice-exercises-solutions|Solutions]] — with measured results

@@ -23,7 +23,7 @@ By the end you will be able to:
 
 ## Where to start
 
-**Before you start:** you should be able to write basic SQL; [[databases/00-your-first-sql|Your First SQL Queries]] teaches it.
+**Before you start:** you should be able to write basic SQL; [[databases/01-your-first-sql|Your First SQL Queries]] teaches it.
 
 Read in order. Note 01 sets the frame, note 02 is the main skill, and notes 04 and 05 are the daily job.
 

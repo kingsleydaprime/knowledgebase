@@ -71,7 +71,7 @@
 | SWE 103 | 4 | optional | 🟡 partial | kid, start, terms, practice | [[architecture/03-architectural-patterns/04-microservices-patterns\|04-microservices-patterns]] |
 | SWE 103 | 5 | core | ✅ meets | — | [[databases/04-b-trees-and-indexes/index\|index]] |
 | SWE 103 | 5 | core | ✅ meets | — | [[databases/07-join-algorithms-and-the-optimiser/index\|index]] |
-| SWE 103 | 5 | optional | 🟡 partial | kid, start, terms, practice | [[databases/01-what-a-database-is\|01-what-a-database-is]] |
+| SWE 103 | 5 | optional | 🟡 partial | kid, start, terms, practice | [[databases/00-what-a-database-is\|00-what-a-database-is]] |
 | SWE 103 | 5 | optional | 🟡 partial | kid, start, terms, practice | [[databases/02-the-relational-model\|02-the-relational-model]] |
 | SWE 103 | 5 | optional | 🟡 partial | kid, start, terms, practice | [[databases/06-the-query-pipeline\|06-the-query-pipeline]] |
 | SWE 103 | 6 | core | ✅ meets | — | [[databases/08-transactions-and-acid/index\|index]] |

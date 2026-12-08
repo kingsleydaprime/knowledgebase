@@ -241,6 +241,8 @@ Try each one before you open the answer.
 
    </details>
 
+**Next:** [[databases/11-replication-and-scaling|Replication and Scaling]]. One machine can now survive a crash; next, what happens when you keep copies on several machines, and when one machine isn't big enough.
+
 ## Related
 <!-- bite: 888279f5-5576-4112-a67f-f09561762c8e -->
 - [[databases/09-mvcc-and-concurrency-control/index|MVCC]] — what the log is protecting

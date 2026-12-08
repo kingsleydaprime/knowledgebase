@@ -4,7 +4,7 @@ id: 9750bed2-c86f-4e68-af45-77410ab78dfc
 
 # What a Database Is
 
-**Source:** `[reference]` — see [[databases/index|the domain note]].
+A database is a program that stores information and lets you find it, change it and keep it safe, even when many people use it at once. Your bank balance, your WhatsApp messages and the menu of an online food shop all sit in one. So why not just save them in ordinary files? This lesson answers that, and it's the first lesson of the course: you don't need to know anything about databases or SQL yet.
 
 ## Why not just files
 <!-- bite: 2ae6c3c1-6a43-4115-b8e7-1847f034eba7 -->
@@ -124,7 +124,7 @@ Worth knowing because the vocabulary is still around.
 ## Reading this track
 <!-- bite: a7591daa-27bf-446e-afc9-30f6d196d203 -->
 
-**These 12 notes are the *internals* layer — how a database works underneath.** The vault's four reference files cover the surface in depth and are not repeated here:
+**After Your First SQL Queries, the next 12 notes are the *internals* layer — how a database works underneath.** The vault's four reference files cover the surface in depth and are not repeated here:
 
 | For | Read |
 |---|---|
@@ -138,7 +138,9 @@ Worth knowing because the vocabulary is still around.
 **08–10 are transactions** — ACID, MVCC, and crash recovery.
 **11–12 are scaling and operating.**
 
-**Prerequisites:** you should be able to write SQL. [[dsa/02-data-structures/06-trees/01-trees|Trees]] and [[computer-architecture/09-the-memory-hierarchy|the memory hierarchy]] make notes 03–05 much more concrete.
+**Prerequisites:** none for this lesson; the next one, [[databases/01-your-first-sql|Your First SQL Queries]], teaches SQL before the rest of the course uses it. [[dsa/02-data-structures/06-trees/01-trees|Trees]] and [[computer-architecture/09-the-memory-hierarchy|the memory hierarchy]] make notes 03–05 much more concrete.
+
+**Next:** [[databases/01-your-first-sql|Your First SQL Queries]]. You now know what a database does for you; next you use one, building a small shop's tables and asking them questions in SQL, so that the rest of the course has real queries to look inside.
 
 ---
 

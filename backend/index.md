@@ -26,7 +26,7 @@ By the end you will be able to:
 
 Read the sections in order. Section 04 is the heart of the course.
 
-**Before you start:** you should be able to write basic code ([[programming-fundamentals/index|Programming Fundamentals]]). Knowing a little about [[networking/index|how the internet works]] and [[databases/00-your-first-sql|basic SQL]] helps.
+**Before you start:** you should be able to write basic code ([[programming-fundamentals/index|Programming Fundamentals]]). Knowing a little about [[networking/index|how the internet works]] and [[databases/01-your-first-sql|basic SQL]] helps.
 
 ### 01. Foundations
 

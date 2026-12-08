@@ -268,6 +268,8 @@ Try each one before you open the answer.
 
    </details>
 
+**Next:** [[databases/12-operating-a-database|Operating a Database]]. You know how a database works and grows; the last lesson is about running one day to day: changing it while it's live, finding slow queries and choosing which database to use.
+
 ## Related
 <!-- bite: 755d74a0-85d7-4bb8-ac3c-4385f5561664 -->
 - [[architecture/04-distributed-systems/index|Distributed Systems]] — the theory: consensus, CAP, consistency

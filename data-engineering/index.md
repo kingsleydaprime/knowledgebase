@@ -21,7 +21,7 @@ By the end you will be able to:
 
 ## Where to start
 
-**Before you start:** you should know [[databases/00-your-first-sql|basic SQL]] and what a [[databases/index|database]] does. Some Python helps.
+**Before you start:** you should know [[databases/01-your-first-sql|basic SQL]] and what a [[databases/index|database]] does. Some Python helps.
 
 Read note 01 first; it's the map. Notes 02–06 are where data lives and how it moves; notes 07–10 are how you shape it and make sure it's right.
 

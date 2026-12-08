@@ -22,7 +22,7 @@ After this lesson you will be able to:
 3. Say what PostgreSQL's Read Committed, Repeatable Read and Serializable each prevent, and what they cost.
 4. Fix a lost update four ways, and write the retry loop that Repeatable Read and Serializable require.
 
-**Study route:** sections 1–4 build the vocabulary. Stop at the predictions in sections 5 and 7 and try them before reading on. Section 10 is the lab. Then read [[databases/09-mvcc-and-concurrency-control/index|MVCC]] for *how* PostgreSQL does all this.
+**Study route:** sections 1–4 build the vocabulary. Stop at the predictions in sections 5 and 7 and try them before reading on. Section 10 is the lab. The next lesson, MVCC, shows *how* PostgreSQL does all this.
 
 ## Think of it like this
 <!-- bite: 292d67ff-45dc-4d94-aa63-93f83b06515f -->
@@ -525,7 +525,7 @@ You can say what each part of ACID guards against, name the five anomalies from 
 
 **Recap.** A transaction is all-or-nothing against failures (atomicity, durability) and shielded from other transactions to the degree its isolation level says. PostgreSQL's default, Read Committed, takes a snapshot per statement: no dirty reads, but non-repeatable reads, phantoms, lost updates and write skew all happen. Repeatable Read takes one snapshot per transaction and refuses conflicting writes with a serialization failure; Serializable (SSI) also catches write skew. Fix lost updates with SQL arithmetic, `FOR UPDATE`, a stronger level, or a version column. And whenever the database can say "try again", retry the whole transaction.
 
-**Next.** [[databases/09-mvcc-and-concurrency-control/index|MVCC and concurrency control]]: how PostgreSQL keeps all these snapshots without readers and writers blocking each other, and what that costs.
+**Next:** [[databases/09-mvcc-and-concurrency-control/index|MVCC and concurrency control]]: how PostgreSQL keeps all these snapshots without readers and writers blocking each other, and what that costs.
 
 ## Related
 <!-- bite: 69f892a7-2be4-4137-a78e-757efe624bba -->

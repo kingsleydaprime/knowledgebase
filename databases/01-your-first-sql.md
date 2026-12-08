@@ -532,7 +532,7 @@ You're ready for the next note when you can, without looking:
 
 **Recap:** a database holds tables of rows and columns. `SELECT … FROM` asks, `WHERE` filters rows, `ORDER BY` sorts, `LIMIT` trims, `COUNT` and `SUM` total things up, `GROUP BY` totals per group, `HAVING` filters groups, and `JOIN … ON` lines up related rows from two tables. `INSERT`, `UPDATE` and `DELETE` change data, and the last two always need a `WHERE`.
 
-**Next:** [[databases/01-what-a-database-is|What a Database Is]]. Now that you've used a database, it explains what the database is doing for you behind each of these queries, and why you couldn't get the same from plain files.
+**Next:** [[databases/02-the-relational-model|The Relational Model]]. You've written tables and queries; it explains the idea behind them: why data sits in tables, and why you say *what* you want and let the database work out *how*.
 
 ## Related
 <!-- bite: 3a9d3317-d7b7-4860-82ef-f07760198eaa -->
