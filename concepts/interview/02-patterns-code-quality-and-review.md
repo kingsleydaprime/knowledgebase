@@ -1,139 +1,180 @@
 ---
 id: 03d7ee52-6a67-4bd4-aa62-1bdf3b852794
+kind: interview-bank
 ---
 
-# Concepts Interview — Patterns, Code Quality & Review
+# Concepts Interview Questions: Patterns, Code Quality and Review
 
-The round that asks *"can you work in a codebase with other people?"* It shows up as a design-patterns question, a code-review exercise, or a "how would you refactor this" — and the grading is almost entirely about judgement rather than recall.
+This round asks one thing: can you work in a codebase with other people? It shows up as a design-patterns question, a code-review exercise, or "how would you refactor this", and it's marked on judgement, not recall.
 
-From [[concepts/02-design-patterns/index|design patterns]], [[concepts/01-best-practices/index|best practices]], and [[software-engineering/index|software engineering]].
+## Patterns and principles
 
----
+### A design pattern you've used
+<!-- q: interview id="d3c874b1" level="intermediate" hot="2" -->
 
-### Q1. [Intermediate] 🔥 Name a design pattern you've used and why.
+Name a design pattern you've used, and tell me why you used it.
 
-**Strong answer covers** a *specific* problem and the alternative you rejected. The pattern name is the least interesting part of the answer.
-
-**The ones that genuinely come up:**
-
-| Pattern | The problem it solves | Where you've met it |
-|---|---|---|
-| **Strategy** | Swapping one algorithm for another | Payment providers, sorting comparators, auth strategies |
-| **Adapter** | Two incompatible interfaces | Wrapping a third-party SDK behind your own interface |
-| **Observer** | One-to-many notification | Event emitters, `addEventListener`, pub/sub, React state |
-| **Factory** | Construction logic that varies | Creating a client per environment |
-| **Decorator** | Adding behaviour without subclassing | Middleware, Python decorators, HOCs |
-| **Repository** | Isolating persistence from domain logic | Any layered backend |
-
-**The answer that scores:** *"We had three payment providers with different SDKs. I put an interface in front of them — Strategy plus Adapter — so the checkout code has one code path and adding a provider is a new file, not an edit. The alternative was a switch statement, which we'd have had to find and edit in four places every time."*
-
-**The senior point, worth raising unprompted:** **patterns are a vocabulary, not a goal.** Applying them speculatively is how you get `AbstractRequestHandlerFactoryBean`. The strongest version of this answer includes a pattern you *removed* because it was unnecessary indirection.
-
----
-
-### Q2. [Intermediate] 🔥 What's wrong with a Singleton?
-
-**Strong answer covers:** it's global mutable state with a nicer name.
-
-- **Untestable** — tests can't substitute it, and state leaks between them, producing order-dependent failures
-- **Hidden dependency** — a class using a singleton has a dependency its signature doesn't declare, so you can't tell what it needs by reading it
-- **Concurrency** — shared mutable state across threads → [[os/06-concurrency-primitives|concurrency primitives]]
-- **Lifecycle is unmanaged** — you can't control initialisation order or shut it down cleanly
-
-**What to do instead:** create one instance and **inject** it. You get a single instance *and* substitutability, which is the actual requirement — "there should be one" and "it must be globally reachable" are different demands, and Singleton conflates them.
-
-**Where it's defensible:** stateless utilities, a logger, or a connection pool that's genuinely process-wide — and even then, injected rather than reached for.
-
----
-
-### Q3. [Intermediate] 🔥 SOLID — pick the one you use most and the one that's overrated.
-
-**Strong answer covers** actual opinions, because reciting five definitions is the expected answer and scores nothing.
-
-**Most useful in practice — Single Responsibility and Dependency Inversion.** SRP as *"one reason to change"* is the one that prevents the 2,000-line service. DI is what makes anything testable.
-
-**The one worth arguing about — Open/Closed.** *"Open for extension, closed for modification"* was formulated when recompiling and redistributing was expensive. **With version control, tests and CI, editing a class is cheap.** Designing extension points speculatively usually produces indirection for variation that never arrives → [[systems-engineering/08-trade-studies|YAGNI]].
-
-**Liskov** matters and is usually violated by inheritance that shouldn't exist — the square/rectangle case is really an argument for composition → [[programming-fundamentals/13-objects-and-classes|objects and classes]].
-
-**The senior point:** SOLID is object-oriented-shaped. In a functional or data-oriented codebase the underlying goals — small pieces, explicit dependencies, substitutable parts — survive; the specific five don't map cleanly. **Knowing they're heuristics, not laws, is the answer.**
-
----
-
-### Q4. [Intermediate] 🔥 Here's a PR. What do you comment on?
-
-**Strong answer covers** an *order*, because reviewing linearly is what juniors do:
-
-1. **Does it do the right thing?** Read the description and the tests before the diff. A well-implemented wrong feature is the most expensive outcome
-2. **Correctness** — edge cases, error paths, concurrency, the empty/zero/null cases
-3. **Security** — injection, authz on the new endpoint, secrets, unvalidated input → [[devops/12-sre-and-platform-engineering/04-devsecops|DevSecOps]]
-4. **Tests** — do they actually assert, and would they fail if the code were wrong?
-5. **Readability and naming**
-6. **Style** — **which should be a formatter's job, not yours**
-
-**How to comment, which is half of what's being assessed:**
-- **Distinguish blocking from optional.** "nit:" for preferences, and mean it
-- **Ask rather than assert** — "what happens if `items` is empty?" surfaces the bug *and* leaves room to be wrong
-- **Explain the why**, with a link
-- **Praise something specific.** Reviews that are purely negative make people defensive and slow
-
-**The senior point:** review is where most engineering culture is actually transmitted. **The best signal in this answer is a candidate who mentions review *latency*** — a PR sitting for two days costs more than most of the issues found in it.
-
----
-
-### Q5. [Intermediate] What makes a good test, and what's testing theatre?
-
-**Strong answer covers:** a good test fails when behaviour breaks and passes otherwise. That sounds trivial and rules out most bad tests.
-
-**Theatre:**
-- **Tests with no meaningful assertion** — they execute code and prove nothing, while producing coverage
-- **Testing the framework** — that `useState` updates, that the ORM saves
-- **Mocking everything**, so the test asserts your assumptions rather than the system's behaviour. A suite full of mocks passes while the system is broken
-- **Coverage as a target.** **Coverage measures what ran, not what was checked** → [[languages/06-python/13-testing-and-tooling|testing and tooling]]
-- **Tests that restate the implementation** — they change whenever the code does, so they block refactoring instead of enabling it
-
-**What good looks like:** the pyramid as a heuristic (many fast unit tests, fewer integration, few E2E), tests named for the behaviour, **a failing test written first when fixing a bug**, and mocks only at genuine boundaries — network, time, randomness, paid APIs.
-
-**The senior point:** the purpose of tests is **to let you change the code**. A suite that must be rewritten for every refactor is a liability. Judge tests by whether they'd survive an internal rewrite that preserved behaviour.
-
----
-
-### Q6. [Intermediate] How do you approach refactoring a codebase you don't understand?
+<details><summary>Strong answer</summary>
 
 **Strong answer covers:**
 
-1. **Get it under test first.** Characterisation tests capture what it *currently* does, correct or not — that's your safety net
-2. **Small, reversible steps**, each one shippable. A three-week refactor branch is a rewrite with worse odds
-3. **Find the seams** — the natural boundaries where you can insert an interface without touching everything
-4. **Don't mix refactoring with behaviour change.** Separate commits, ideally separate PRs. A reviewer can check "no behaviour changed" *or* "the new behaviour is right", not both at once
-5. **Use the tooling** — automated renames and extractions are safer than hand-editing
-6. **Leave it better than you found it**, in proportion to how much you touched
+- A specific problem from your own work, not a textbook definition; the pattern's name is the least interesting part.
+- The alternative you rejected and why, for example a `switch` on the provider name that you'd have to find and edit in four places for every new provider.
+- What the pattern bought you, such as "adding a payment provider is now a new file, not an edit to checkout".
+- That you know the common ones by the problem they solve: Strategy swaps an algorithm, Adapter hides an awkward interface, Observer notifies many listeners, Decorator adds behaviour without subclassing, Repository keeps storage out of business logic.
 
-**The senior point, and the one interviewers listen for:** **the reason to refactor is a change you're about to make** — *"make the change easy, then make the easy change."* Refactoring with no upcoming feature behind it is difficult to justify against anything else on the backlog, and that's an honest thing to say.
+**Follow-up:** Have you ever removed a pattern? Why?
 
----
+**Detail worth adding:** The strongest answers include one: an interface with a single implementation, or a factory that only ever built one thing, removed because the indirection cost every reader something and the variation never came. Patterns are vocabulary, not a goal; adding them speculatively is how you get `AbstractRequestHandlerFactoryBean`.
 
-### Q7. [Advanced] When is duplication better than abstraction?
+**Revise:** [[concepts/02-design-patterns/03-behavioral-patterns/index|Behavioral Patterns]], [[concepts/02-design-patterns/02-structural-patterns/index|Structural Patterns]].
 
-**Strong answer covers:** **more often than DRY's reputation suggests.**
+</details>
 
-The failure mode is abstracting two things that *look* alike but aren't the same *concept*. When they diverge — and they do — you get a shared function with a boolean parameter, then two, then a config object, and every caller must now understand every branch.
+### What's wrong with a Singleton
+<!-- q: interview id="f4fc342e" level="intermediate" hot="2" -->
 
-**The heuristics worth naming:**
-- **Rule of three** — wait for a third occurrence before extracting; two data points don't establish a pattern
-- **"Duplication is far cheaper than the wrong abstraction"** (Sandi Metz) — the standard formulation, and the one to cite
-- **Ask whether they'd change together.** Two pieces of code that would always change for the same reason are one concept. Coincidentally identical code is two → [[systems-engineering/07-architecture-and-interfaces|cohesion]]
-- **Un-abstracting is harder than abstracting**, because callers have accumulated
+What's wrong with the Singleton pattern?
 
-**The senior point:** DRY is about **knowledge**, not characters — *"every piece of knowledge should have a single authoritative representation."* Two identical validation functions encoding *different business rules* that happen to agree today are not a DRY violation.
+<details><summary>Strong answer</summary>
 
----
+**Strong answer covers:**
+
+- It's global mutable state with a nicer name.
+- Tests can't swap it out, and its state leaks from one test into the next, so tests pass or fail depending on their order.
+- A class that reaches for a singleton has a dependency its signature doesn't show, so you can't tell what it needs by reading it.
+- Shared mutable state across threads needs locking, and its start-up and shut-down order is out of your control.
+- The fix: make one instance and inject it, which gives you "only one" *and* the ability to substitute it.
+
+**Follow-up:** Is a Singleton ever defensible?
+
+**Detail worth adding:** For something truly process-wide and stateless or nearly so: a logger, or a connection pool. Even then, create it once at start-up and pass it in rather than letting code reach for it. "There should be one" and "anyone can grab it from anywhere" are different demands, and the Singleton pattern wrongly ties them together.
+
+**Revise:** [[concepts/02-design-patterns/01-creational-patterns/index|Creational Patterns]].
+
+</details>
+
+### SOLID, with an opinion
+<!-- q: interview id="3cf9fe15" level="intermediate" hot="2" -->
+
+Which SOLID principle do you use most, and which one is overrated?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- An opinion, not five definitions, because reciting them is what everyone does and scores nothing.
+- Single Responsibility, read as "one reason to change", is the one that prevents the 2,000-line service.
+- Dependency Inversion is what makes code testable: depend on an interface you can swap.
+- Open/Closed is the one to argue with: it dates from when recompiling and shipping was expensive; with tests and CI, editing a class is cheap, and speculative extension points add indirection for changes that never come.
+- Liskov matters, and breaking it usually means inheritance that shouldn't exist (the square-and-rectangle case is really an argument for composition).
+
+**Follow-up:** Does SOLID still apply in a functional or data-oriented codebase?
+
+**Detail worth adding:** The goals carry over (small pieces, explicit dependencies, parts you can swap), but the five rules are shaped for classes and don't map one to one. Saying they're rules of thumb, not laws, is the senior answer.
+
+**Revise:** [[concepts/01-best-practices/07-solid-principles/index|SOLID Principles]], [[concepts/01-best-practices/06-coupling-and-cohesion/index|Coupling and Cohesion]].
+
+</details>
+
+### Duplication or abstraction
+<!-- q: interview id="e420210c" level="advanced" hot="1" -->
+
+When is duplication better than abstraction?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- More often than DRY's reputation suggests.
+- The failure is abstracting two things that *look* alike but are different ideas; when they drift apart you get a shared function with a boolean flag, then two, then a config object.
+- The rule of three: wait for a third copy before extracting, because two examples don't show a pattern.
+- Ask whether the two would always change together for the same reason; if not, they're two ideas that happen to look the same today.
+- "Duplication is far cheaper than the wrong abstraction" (Sandi Metz), partly because undoing an abstraction is harder than making one once callers pile up.
+
+**Follow-up:** So what is DRY actually about?
+
+**Detail worth adding:** Knowledge, not characters: "every piece of knowledge should have a single authoritative representation". Two identical validation functions that encode *different* business rules, which happen to agree today, are not a DRY violation, and merging them couples rules that will change separately.
+
+**Revise:** [[concepts/01-best-practices/06-coupling-and-cohesion/index|Coupling and Cohesion]], [[concepts/01-best-practices/02-habits-that-make-change-easier|Habits That Make Change Easier]].
+
+</details>
+
+## Code quality and review
+
+### Reviewing a pull request
+<!-- q: interview id="3c3b7d21" level="intermediate" hot="2" -->
+
+Here's a pull request. What do you comment on, and in what order?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- First, does it do the right thing? Read the description and the tests before the diff, because a well-built wrong feature is the most expensive outcome.
+- Then correctness: edge cases, error paths, concurrency, and the empty, zero and null cases.
+- Then security: injection, authorization on any new endpoint, secrets, unchecked input.
+- Then the tests: do they assert anything, and would they fail if the code were wrong?
+- Readability and naming last, and leave style to a formatter, not to you.
+- Mark blocking comments apart from preferences ("nit:"), ask instead of ordering, and praise something specific.
+
+**Follow-up:** What does a team lose when PRs sit unreviewed for two days?
+
+**Detail worth adding:** More than most review comments save. The author has moved on and must reload the context, the branch drifts from main and picks up conflicts, and people start batching work into bigger PRs to avoid the wait, which then get reviewed worse. Mentioning review *latency* unprompted is a strong signal.
+
+**Revise:** [[concepts/01-best-practices/04-pr-structure|PR Structure]].
+
+</details>
+
+### Good tests and testing theatre
+<!-- q: interview id="bdb4b8c4" level="intermediate" hot="1" -->
+
+What makes a good test, and what is testing theatre?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- A good test fails when behaviour breaks and passes otherwise, which sounds obvious and rules out most bad tests.
+- Theatre: tests with no meaningful assertion, which run code, prove nothing and inflate coverage.
+- Theatre: testing the framework (that the ORM saves, that `useState` updates) instead of your code.
+- Theatre: mocking everything, so the test checks your assumptions, not the system; and tests that restate the implementation, so they break on every refactor.
+- Coverage measures what ran, not what was checked, so it's a poor target.
+
+**Follow-up:** How do you judge whether a test suite is actually good?
+
+**Detail worth adding:** Ask whether it would survive an internal rewrite that kept the behaviour the same. The point of tests is to let you change code safely; a suite that has to be rewritten with every refactor is a cost, not a safety net. Mocks belong only at real boundaries: the network, time, randomness and paid APIs.
+
+**Revise:** [[concepts/01-best-practices/03-testing-fundamentals/index|Testing Fundamentals]].
+
+</details>
+
+### Refactoring code you don't understand
+<!-- q: interview id="61b510e1" level="intermediate" hot="1" -->
+
+How do you approach refactoring a codebase you don't understand?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Get it under test first: characterisation tests record what it does today, right or wrong, as a safety net.
+- Take small, reversible steps, each one shippable; a three-week refactor branch is a rewrite with worse odds.
+- Find the seams, the natural boundaries where you can put an interface without touching everything.
+- Never mix refactoring with behaviour change: a reviewer can check "nothing changed" or "the new behaviour is right", not both at once.
+- Use the editor's automated renames and extractions, which are safer than hand edits.
+
+**Follow-up:** How do you justify refactoring time to your team?
+
+**Detail worth adding:** Tie it to a change you're about to make: "make the change easy, then make the easy change". Refactoring with no feature behind it is hard to defend against everything else on the backlog, and saying so honestly shows judgement.
+
+**Revise:** [[concepts/01-best-practices/02-habits-that-make-change-easier|Habits That Make Change Easier]], [[concepts/01-best-practices/01-clean-code/index|Clean Code]].
+
+</details>
 
 ## Related
 <!-- bite: 6d8a4140-48bb-40dc-afc9-a9658a7ba31f -->
-- [[concepts/interview/01-apis-auth-and-practices|APIs, auth & practices]]
-- [[concepts/02-design-patterns/index|design patterns]] · [[concepts/01-best-practices/index|best practices]]
-- [[software-engineering/index|software engineering]] — what the profession is
+- [[concepts/interview/01-apis-auth-and-practices|APIs, auth and practices]]
+- [[concepts/02-design-patterns/index|Design patterns]] · [[concepts/01-best-practices/index|Best practices]]
+- [[software-engineering/index|Software engineering]]: what the profession is
 - [[backend/interview/index|Backend interview prep]]
-
-*Source: [reference] — assembled Aug 2026.*

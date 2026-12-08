@@ -1,139 +1,243 @@
 ---
 id: 9564f961-2480-404b-9f98-024c9f68a5f7
+kind: interview-bank
 ---
 
-# AI/ML Interview — ML & Stats Fundamentals
+# Machine Learning Interview Questions: ML and Statistics Fundamentals
 
-From [[machine-learning/index|02-ml-engineer]] and [[data-science/index|01-data-scientist]]. The fundamentals round — these come up even in AI-engineering interviews, because they test whether you can reason about a model's behaviour rather than just call an API.
+These fundamentals come up even in AI-engineering interviews, because they test whether you can reason about how a model behaves rather than just call an API: why it overfits, why a high accuracy can mean nothing, how results leak, and why a model that tested well decays in production.
 
----
+## Models and errors
 
-### Q1. [Beginner→Intermediate] 🔥 Explain the bias-variance tradeoff.
+### Bias and variance
+<!-- q: interview id="f3d49087" level="beginner" hot="2" -->
 
-**Strong answer covers:** **bias** is error from wrong assumptions — the model is too simple to capture the pattern (**underfitting**). **Variance** is sensitivity to the particular training sample — the model memorises noise (**overfitting**). Total error decomposes into bias² + variance + irreducible noise.
+Explain the bias-variance trade-off.
 
-**The diagnostic, which is more useful than the definition:**
-- **High training error** → high bias. More capacity, better features, train longer.
-- **Low training error, high validation error** → high variance. More data, regularisation, simpler model, early stopping.
+<details><summary>Strong answer</summary>
 
-**The nuance worth adding:** the classic U-shaped curve isn't the whole story. **Double descent** — heavily overparameterised models (deep nets, LLMs) get *worse* then *better again* past the interpolation threshold. It's why "more parameters overfits" stopped being reliable advice.
+**Strong answer covers:**
 
----
+- Bias is error from wrong assumptions: the model is too simple to capture the pattern (underfitting).
+- Variance is sensitivity to the particular training sample: the model memorises noise (overfitting).
+- Expected error splits into bias squared, plus variance, plus noise nothing can remove.
+- High training error points to high bias: add capacity, better features, or train longer.
+- Low training error with high validation error points to high variance: more data, regularisation, a simpler model, early stopping.
 
-### Q2. [Intermediate] 🔥 Your model is 99% accurate. Why might that be worthless?
+**Follow-up:** Does adding parameters always increase overfitting?
 
-**Strong answer covers:** **class imbalance.** If 99% of transactions are legitimate, predicting "legitimate" always scores 99% and catches zero fraud. Accuracy is nearly meaningless on imbalanced data.
+**Detail worth adding:** No. With "double descent", very over-parameterised models (deep nets, LLMs) get worse and then better again once they're past the point where they can fit the training data exactly. That's why "more parameters means more overfitting" stopped being reliable advice; the classic U-shaped curve isn't the whole story.
 
-**Use instead:**
-- **Precision** — of those flagged, how many were real? (Cost of false positives.)
-- **Recall** — of the real ones, how many did we catch? (Cost of false negatives.)
-- **F1** — harmonic mean, when you need one number.
-- **PR-AUC** over **ROC-AUC** for heavy imbalance — ROC looks deceptively good because the true-negative count dominates.
+**Revise:** [[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1|Overfitting and Regularization 1]].
 
-**The senior framing:** *"the metric follows from the cost of each error type."* Cancer screening: recall dominates — a missed case is catastrophic, a false positive means another test. Spam filtering: precision dominates — a lost legitimate email is worse than a spam that got through. **Pick the operating point from the business cost, not the F1 maximum**, and present the precision/recall curve so the decision is explicit.
+</details>
 
----
+### L1 and L2 regularisation
+<!-- q: interview id="8c076285" level="intermediate" hot="1" -->
 
-### Q3. [Intermediate] 🔥 What is data leakage, and how does it hide?
+Explain regularisation. What's the difference between L1 and L2?
 
-**Strong answer covers:** information available at training time that won't be available at prediction time. It produces a model that looks brilliant offline and fails in production — the most expensive and most common ML bug.
+<details><summary>Strong answer</summary>
 
-**Where it hides:**
-- **Preprocessing before splitting.** Fitting a scaler or imputer on the full dataset leaks test statistics into training. Fit on train, transform test. Use a pipeline so this is structural, not a discipline problem.
-- **Temporal leakage.** Random splits on time-series data let the model see the future. **Split by time.**
-- **Target leakage.** A feature that's a proxy for the outcome — `discount_applied` predicting `purchase`, or a field only populated after the event occurs.
-- **Group leakage.** The same user/patient in both train and test.
-- **Tuning on the test set.** Repeatedly checking test performance leaks it through *your* decisions. That's what the validation set is for.
+**Strong answer covers:**
 
-**The tell to name:** *"suspiciously good results are a bug report, not a success."* If accuracy jumps unexpectedly, look for leakage before celebrating.
+- Both add a penalty on large weights to the loss, to reduce variance.
+- L2 (ridge) penalises the squared size of the weights: it shrinks them smoothly towards zero and spreads weight across correlated features.
+- L1 (lasso) penalises their absolute size and drives some weights exactly to zero, so it also selects features.
+- Elastic net blends the two.
+- Dropout, early stopping, data augmentation and weight decay are regularisation too: anything that cuts effective capacity or adds noise to training.
 
----
+**Follow-up:** *Why* does L1 set weights exactly to zero when L2 doesn't?
 
-### Q4. [Intermediate] Explain cross-validation and when a random split is wrong.
+**Detail worth adding:** It's geometric. The L1 constraint region is a diamond with corners on the axes, so the point where the loss's contours first touch it is often a corner, where some weights are exactly zero. The L2 region is a circle with no corners, so the touching point almost never lies on an axis. Saying *why*, not just *that*, is the differentiator.
 
-**Strong answer covers:** k-fold CV splits into k parts, trains on k−1 and validates on the held-out one, rotating — so every point is used for validation once. Gives a **variance estimate** on your performance, not just a point estimate, which is the actual value.
+**Revise:** [[machine-learning/05-model-evaluation/07-overfitting-and-regularization-2|Overfitting and Regularization 2]].
 
-**When random splitting is wrong:**
-- **Time series** → forward-chaining / rolling-origin. Never let the model see the future.
-- **Grouped data** → GroupKFold, so a user appears in only one fold.
-- **Imbalanced classes** → StratifiedKFold, so rare classes appear in every fold.
+</details>
 
-**The three-way split point:** train / validation / test. **The test set is touched once, at the end.** Every time you look at it and make a decision, it becomes a validation set and stops being an unbiased estimate.
+### Gradient boosting or a neural network
+<!-- q: interview id="b794aa56" level="intermediate" hot="1" -->
 
----
+When would you use a gradient-boosted tree model over a neural network?
 
-### Q5. [Intermediate] 🔥 How do you run and interpret an A/B test?
+<details><summary>Strong answer</summary>
 
-**Strong answer covers:** define **one primary metric** and the **minimum detectable effect** *before* starting; compute the required sample size from that plus your baseline rate and desired power (typically 80%); randomise at the right unit (usually user, not session/pageview — otherwise the same user lands in both arms and you break independence); run for a **pre-determined duration** covering full weekly cycles.
+**Strong answer covers:**
 
-**The mistakes to name — this is where the interview is decided:**
-- **Peeking.** Checking daily and stopping when significant inflates your false-positive rate dramatically. Fix: fix the duration up front, or use sequential testing designed for it.
-- **Multiple comparisons.** Testing 20 metrics at p<0.05 gives you ~1 false positive by construction. Correct for it, or pre-register one primary metric.
-- **Ignoring practical significance.** A statistically significant 0.01% lift may not be worth the complexity. **Report the confidence interval, not just the p-value** — it shows the effect *size*, which is what the decision actually needs.
-- **Simpson's paradox** — an aggregate result reversing within every segment. Check segments.
-- **Novelty effects** — an initial lift that decays as the novelty wears off.
+- On tabular data, gradient boosting (XGBoost, LightGBM, CatBoost) usually still wins.
+- It handles mixed types and missing values natively, needs little preprocessing, trains fast on a CPU and gives usable feature importances.
+- Neural networks win where structure matters (images, audio, text, sequences), because their architecture builds in assumptions like locality and attention, and because of transfer learning from large pretrained models.
+- Start with an almost embarrassingly simple baseline (predict the mean, or logistic regression), then gradient boosting.
 
-**What a p-value means, precisely:** the probability of seeing data at least this extreme *if the null hypothesis were true*. **Not** the probability that the null is true, and not the probability your feature works. Getting this right is a strong signal; almost everyone gets it wrong. → [[data-science/06-experimentation-and-ab-testing|experimentation & A/B testing]]
+**Follow-up:** Why insist on the simple baseline first?
 
----
+**Detail worth adding:** Without it you can't tell whether the fancy model is any good: a 0.85 AUC means nothing until you know the baseline got 0.83. It also catches pipeline bugs early, and sometimes the baseline is good enough. And a model you can't explain to a stakeholder has a real cost that belongs in the decision.
 
-### Q6. [Intermediate] Correlation isn't causation — so how *do* you establish causation?
+**Revise:** [[machine-learning/06-classical-ml/16-decision-trees-8|Decision Trees 8: Pruning, Strengths and Ensembles]].
 
-**Strong answer covers:** an RCT (A/B test) when you can randomise — randomisation balances confounders in expectation, including the ones you didn't think of. That's the whole reason it works.
+</details>
 
-**When you can't randomise** (ethics, cost, or it already happened), quasi-experimental methods:
-- **Difference-in-differences** — compare change over time in a treated group vs an untreated one, differencing out fixed group effects.
-- **Regression discontinuity** — exploit a sharp threshold (a cutoff score) where units just above and below are otherwise comparable.
-- **Instrumental variables** — find something affecting treatment but not the outcome directly.
-- **Propensity score matching** — match on the probability of treatment. Weakest of these; only adjusts for observed confounders.
+## Evaluation
 
-**The point to make:** every one of these rests on an assumption you cannot verify from the data alone (parallel trends, exclusion restriction, no unobserved confounding). **Stating the assumption is the analysis**, and an answer that names it is far stronger than one that names the method. → [[data-science/07-causal-inference-and-econometrics|causal inference]]
+### 99% accuracy that's worthless
+<!-- q: interview id="bf3f4604" level="intermediate" hot="2" -->
 
----
+Your fraud model is 99% accurate. Why might that be worthless?
 
-### Q7. [Intermediate] 🔥 Your model performed well in testing and is degrading in production. Why?
+<details><summary>Strong answer</summary>
 
-**Strong answer covers the drift taxonomy:**
-- **Data drift** (covariate shift) — the input distribution moved. New user demographics, a changed upstream feature, a different sensor.
-- **Concept drift** — the *relationship* between input and target moved. Fraud patterns adapt; user preferences shift. The model is now wrong even on familiar-looking inputs.
-- **Training-serving skew** — the features are computed differently in production than in training. Extremely common, and the strongest argument for a shared feature pipeline or a feature store.
-- **Feedback loops** — the model's own predictions change the data it later trains on. A recommender that only shows popular items generates data proving those items are popular.
-- **A silent upstream change** — a schema change, a unit change, a nulled column. Often the actual cause.
+**Strong answer covers:**
 
-**How you'd catch it:** monitor input feature distributions (not just output metrics), track prediction distribution, and where possible measure **delayed ground truth**. And have a retraining cadence plus a rollback path, because the question isn't whether it degrades but when.
+- Class imbalance: if 99% of transactions are legitimate, always predicting "legitimate" scores 99% and catches no fraud.
+- Precision: of the cases flagged, how many were real (the cost of false alarms).
+- Recall: of the real cases, how many were caught (the cost of misses).
+- F1, their harmonic mean, when you need one number.
+- For heavy imbalance, prefer PR-AUC to ROC-AUC, because ROC looks deceptively good when true negatives dominate.
 
----
+**Follow-up:** How do you pick the decision threshold?
 
-### Q8. [Intermediate] Explain regularisation — L1 vs L2.
+**Detail worth adding:** From the cost of each kind of error, not from maximising F1. In cancer screening recall dominates, because a miss is catastrophic and a false alarm means another test. In spam filtering precision dominates, because losing a real email is worse than letting spam through. Show the precision-recall curve so the trade-off is an explicit business decision.
 
-**Strong answer covers:** both penalise large coefficients to reduce variance. **L2 (Ridge)** penalises squared magnitude — shrinks coefficients smoothly toward zero, handles correlated features by spreading weight across them. **L1 (Lasso)** penalises absolute magnitude — **drives coefficients exactly to zero**, so it performs feature selection.
+**Revise:** [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|Evaluation Metrics 1]], [[machine-learning/05-model-evaluation/04-evaluation-metrics-4|Evaluation Metrics 4]].
 
-**Why L1 zeroes and L2 doesn't:** the L1 constraint region has corners on the axes, so the optimum frequently lands exactly on one. It's a geometric result, and being able to say *why* rather than just *that* is the differentiator here.
+</details>
 
-**Elastic net** blends both. And note the equivalents elsewhere: dropout, early stopping, data augmentation, and weight decay are all regularisation in different clothes — **anything that reduces effective model capacity or adds noise to training**.
+### Data leakage
+<!-- q: interview id="25e6759d" level="intermediate" hot="2" -->
 
----
+What is data leakage, and where does it hide?
 
-### Q9. [Intermediate] When would you use a gradient-boosted tree over a neural network?
+<details><summary>Strong answer</summary>
 
-**Strong answer covers:** **on tabular data, gradient boosting (XGBoost/LightGBM/CatBoost) usually still wins** — and it's worth stating plainly because people assume deep learning dominates everywhere. It handles mixed types and missing values natively, needs little preprocessing (no scaling), trains fast on CPU, and gives usable feature importances.
+**Strong answer covers:**
 
-**Neural networks win where structure matters** — images, audio, text, sequences — because the architecture encodes an inductive bias (locality, translation invariance, attention) that trees can't express, and because they benefit from transfer learning from large pretrained models.
+- Information available during training that won't be there at prediction time, giving a model that looks brilliant offline and fails in production.
+- Preprocessing before splitting: fitting a scaler or imputer on all the data leaks test statistics into training; fit on train only, ideally inside a pipeline.
+- Time: random splits on time series let the model see the future, so split by time.
+- Target leakage: a feature that's really a proxy for the answer, or is only filled in after the event.
+- Groups: the same user or patient in both train and test.
 
-**The practical rule:** start with a baseline that's almost embarrassingly simple (logistic regression, or predicting the mean). Then gradient boosting. Reach for deep learning when you have unstructured data, or a pretrained model to fine-tune, or enormous data. **A model you can't explain to a stakeholder has a real cost**, and that belongs in the decision too.
+**Follow-up:** Your new model's accuracy jumped from 78% to 97% overnight. What do you do?
 
----
+**Detail worth adding:** Treat it as a bug report, not a success. Check for leakage first: which feature suddenly carries the signal, whether the split changed, whether a column is populated after the outcome. Also remember that repeatedly checking the test set and adjusting leaks it through *your* decisions, which is what the validation set is for.
 
-### Q10. [Intermediate] What does "putting a model in production" actually involve?
+**Revise:** [[machine-learning/03-working-with-data/03-train-val-test-splits|Train, Validation and Test Splits]].
 
-**Strong answer covers everything that isn't the model — which is the point:**
+</details>
 
-- **Reproducibility** — versioned data, code, and model artefacts. "Which model made this prediction?" must be answerable.
-- **A feature pipeline shared between training and serving**, or you get skew (Q7).
-- **Serving** — batch vs real-time, latency budget, autoscaling.
-- **Monitoring** — input distributions, prediction distributions, business metrics, and ground truth when it arrives.
-- **A rollback path**, and ideally shadow-mode/canary deployment so a new model is evaluated on live traffic before it decides anything.
-- **Retraining** — scheduled or triggered by drift, with the same eval gate as the original.
-- **Governance** — who approved it, what data it was trained on, fairness evaluation across segments, and an audit trail if it's a regulated decision.
+### Cross-validation
+<!-- q: interview id="9b8a0019" level="intermediate" hot="1" -->
 
-**The line that lands:** *"the model is maybe 10% of the work; the other 90% is the system around it."* → [[project-ideas|the end-to-end MLOps project]] is the ⭐ that proves this rather than asserting it.
+Explain cross-validation, and say when a random split is wrong.
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- k-fold cross-validation splits the data into k parts, trains on k − 1 and validates on the remaining one, rotating so every point is validated once.
+- It gives a spread of scores, an estimate of how much performance varies, not just one number; that's its real value.
+- Time series need forward-chaining splits: never let the model see the future.
+- Grouped data needs GroupKFold, so one user appears in only one fold; imbalanced classes need StratifiedKFold, so rare classes appear in every fold.
+
+**Follow-up:** Where does the test set fit if you're already cross-validating?
+
+**Detail worth adding:** Outside it, touched once at the very end. Cross-validation (or a validation set) is for choosing models and settings; the test set gives the final, unbiased estimate. Every time you look at the test set and change something, it quietly becomes a validation set and stops being unbiased.
+
+**Revise:** [[machine-learning/05-model-evaluation/08-validation-and-tuning-1|Validation and Tuning 1]].
+
+</details>
+
+## Statistics and experiments
+
+### Running an A/B test
+<!-- q: interview id="9b2032e6" level="intermediate" hot="2" -->
+
+How do you run and interpret an A/B test?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Before starting, choose one primary metric and the minimum effect worth detecting.
+- Work out the sample size from that, the baseline rate and the power you want (usually 80%).
+- Randomise by user, not by session or page view, or one user lands in both arms.
+- Run for a fixed duration that covers whole weeks.
+- Don't peek and stop early when it looks significant; don't test 20 metrics at p < 0.05 (about one will be "significant" by chance); and report the confidence interval, which shows the size of the effect.
+
+**Follow-up:** What does a p-value of 0.03 actually mean?
+
+**Detail worth adding:** If there were truly no difference, data at least this extreme would turn up 3% of the time. It is *not* the probability that the null hypothesis is true, nor the probability your feature works. Almost everyone gets this wrong, so getting it right is a strong signal. Also check segments for Simpson's paradox and watch for novelty effects that fade.
+
+**Revise:** [[data-science/06-experimentation-and-ab-testing|Experimentation and A/B Testing]].
+
+</details>
+
+### Establishing causation
+<!-- q: interview id="65b39218" level="intermediate" hot="1" -->
+
+Correlation isn't causation. So how *do* you establish causation?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- A randomised controlled trial (an A/B test) when you can randomise: randomisation balances confounders on average, even ones you didn't think of.
+- Difference-in-differences: compare the change over time in a treated group with an untreated one.
+- Regression discontinuity: use a sharp cutoff, where units just above and just below are otherwise alike.
+- Instrumental variables: something that affects the treatment but not the outcome directly; propensity score matching is the weakest, adjusting only for confounders you measured.
+
+**Follow-up:** What makes an analysis with these methods convincing?
+
+**Detail worth adding:** Stating its assumption, because each rests on one you can't fully check from the data: parallel trends for difference-in-differences, the exclusion restriction for instruments, no unmeasured confounding for matching. Naming the assumption and arguing why it holds *is* the analysis, and it's stronger than naming the method.
+
+**Revise:** [[data-science/07-causal-inference-and-econometrics|Causal Inference and Econometrics]].
+
+</details>
+
+## Production
+
+### A model degrading in production
+<!-- q: interview id="cda06dd9" level="intermediate" hot="2" -->
+
+Your model did well in testing and is getting worse in production. Why?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Data drift: the inputs' distribution moved (new users, a changed upstream feature, a different sensor).
+- Concept drift: the relationship between inputs and answer moved (fraudsters adapt, tastes change), so the model is wrong even on familiar-looking inputs.
+- Training-serving skew: features are computed differently in production than in training; very common, and the case for a shared feature pipeline.
+- Feedback loops: the model's own predictions shape the data it later learns from.
+- A silent upstream change: a new schema, a changed unit, a column that became null.
+
+**Follow-up:** How would you catch it early?
+
+**Detail worth adding:** Monitor the input feature distributions, not just the output metric; track the distribution of predictions; and measure against ground truth when it arrives, even if late. Have a retraining routine and a rollback path, because the question isn't whether it degrades but when.
+
+**Revise:** [[machine-learning/13-mlops/03-serving-and-monitoring|Serving and Monitoring]], [[machine-learning/13-mlops/04-monitoring-and-edge|Monitoring and Edge]].
+
+</details>
+
+### Putting a model in production
+<!-- q: interview id="e03ee639" level="intermediate" hot="1" -->
+
+What does "putting a model in production" actually involve?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Reproducibility: versioned data, code and model files, so "which model made this prediction?" can be answered.
+- One feature pipeline shared by training and serving, to avoid skew.
+- Serving: batch or real-time, a latency budget, autoscaling.
+- Monitoring of inputs, predictions, business metrics and ground truth, plus a rollback path and a shadow or canary release before a new model decides anything.
+- Retraining, on a schedule or triggered by drift, through the same evaluation gate; and governance: who approved it, what data trained it, fairness across groups, an audit trail.
+
+**Follow-up:** How much of the work is the model itself?
+
+**Detail worth adding:** Maybe a tenth; the rest is the system around it. Building one end-to-end project, from data to a monitored, rollback-able deployment, proves this far better than saying it.
+
+**Revise:** [[machine-learning/13-mlops/01-mlops-fundamentals|MLOps Fundamentals]], [[machine-learning/13-mlops/02-experiment-tracking-and-pipelines|Experiment Tracking and Pipelines]].
+
+</details>

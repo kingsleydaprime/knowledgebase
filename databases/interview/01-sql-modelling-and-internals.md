@@ -1,138 +1,245 @@
 ---
 id: ac2d0a52-b8f6-4262-b919-f981e956f773
+kind: interview-bank
 ---
 
-# Database Interview — SQL, Modelling & Internals
+# Database Interview Questions: SQL, Modelling and Internals
 
-From [[databases/sql-reference|sql-reference]], [[databases/database-design-reference|database-design-reference]], [[databases/nosql-reference|nosql-reference]].
+These questions check whether you have only queried a database or have also run one. Interviewers ask how an index works, what isolation really protects you from, and how you'd change a huge table without an outage, and they listen for the mechanism underneath your answer.
 
----
+## Indexes and slow queries
 
-### Q1. [Intermediate] 🔥 How does an index actually work, and when does it *not* help?
+### How an index works, and when it doesn't help
+<!-- q: interview id="bedc0c6b" level="intermediate" hot="2" -->
 
-**Strong answer covers:** a B+tree — sorted, balanced, with all values in the leaves linked together (which is what makes range scans cheap). Lookup is O(log n) page reads instead of a full table scan. Typically 3–4 levels deep even for hundreds of millions of rows, and the upper levels stay in memory, so a lookup is often one or two actual disk reads.
+How does an index actually work, and when does it *not* help?
 
-**When it doesn't help — this is the real question:**
-- **Low cardinality.** An index on a boolean is usually useless; if 50% of rows match, a table scan is cheaper than an index lookup plus a random-access fetch per row.
-- **Leading-column rule.** An index on `(a, b)` serves queries on `a` and on `(a, b)`, but **not on `b` alone**. Think of it as a phone book sorted by (surname, first name) — useless for finding everyone named "Kingsley."
-- **Functions on the column.** `WHERE UPPER(email) = ?` can't use an index on `email`. You need a functional/expression index.
-- **Writes.** Every index must be maintained on insert/update/delete. Indexes are a **read/write tradeoff**, and an over-indexed table has slow writes.
-
-**Detail that scores:** a **covering index** (one that contains every column the query needs) lets the database answer from the index alone — an "index-only scan," skipping the table entirely. Often a bigger win than adding another index.
-
----
-
-### Q2. [Intermediate] 🔥 Explain ACID. Which property is the interesting one?
-
-**Strong answer covers:** **Atomicity** (all or nothing), **Consistency** (constraints hold before and after — arguably the odd one out, since it's about your schema rather than the engine), **Isolation** (concurrent transactions don't corrupt each other), **Durability** (committed means survives a crash).
-
-**Isolation is the interesting one**, because it's the only one that comes in *degrees* — and because the default in most databases is not the strictest. Everything in Q3 follows from that.
-
-**Mechanisms worth naming:** durability comes from the **write-ahead log** — write the intent to a sequential log and `fsync` it *before* mutating pages, so a crash mid-write is recoverable. Sequential log writes are far cheaper than random page writes, which is why WAL is both a correctness and a performance mechanism.
-
----
-
-### Q3. [Advanced] 🔥 Walk the isolation levels and the anomalies each one allows.
+<details><summary>Strong answer</summary>
 
 **Strong answer covers:**
 
-| Level | Prevents | Still allows |
-|---|---|---|
-| **Read Uncommitted** | — | dirty reads |
-| **Read Committed** | dirty reads | non-repeatable reads, phantoms |
-| **Repeatable Read** | + non-repeatable reads | phantoms (classically) |
-| **Serializable** | everything | — (but with contention/aborts) |
+- Most indexes are B+trees: sorted and balanced, with every value in the leaves and the leaves linked together, which is what makes range scans cheap.
+- A lookup reads about log n pages instead of the whole table; even hundreds of millions of rows need only 3 or 4 levels, and the top levels stay in memory.
+- A column with few distinct values (a boolean, say) rarely gains from an index: if half the rows match, scanning the table beats one index lookup plus one random fetch per row.
+- An index on `(a, b)` helps queries on `a` or on `a` and `b`, but not on `b` alone, the way a phone book sorted by surname can't find everyone called Kingsley.
+- A function on the column, like `WHERE UPPER(email) = ?`, can't use a plain index on `email`; it needs an expression index.
+- Every index slows inserts, updates and deletes, because each one must be kept up to date, so indexes trade write speed for read speed.
 
-- **Dirty read** — you see another transaction's uncommitted data.
-- **Non-repeatable read** — you read the same row twice and get different values.
-- **Phantom** — you run the same *range query* twice and get different rows.
+**Follow-up:** What is a covering index, and why can it beat adding another index?
 
-**What separates a strong answer:**
-- **Know your defaults.** Postgres and Oracle default to **Read Committed**; MySQL/InnoDB defaults to **Repeatable Read**. The same application code behaves differently on each — a genuinely dangerous portability trap.
-- **Postgres's "Repeatable Read" is actually snapshot isolation**, which prevents phantoms but permits **write skew** — two transactions each read an overlapping set, each makes a decision valid on its own snapshot, and together they violate an invariant. (Two doctors both go off-call because each sees the other still on-call.) Only `SERIALIZABLE` prevents it. Naming write skew is a strong senior signal.
-- **MVCC** is the mechanism: readers see a snapshot rather than blocking on writers, which is why "readers don't block writers" in Postgres — at the cost of keeping old row versions around, and hence `VACUUM` and bloat.
+**Detail worth adding:** A covering index holds every column the query needs, so the database answers from the index alone (an index-only scan) and never touches the table. That saves one random page read per row, which is often a bigger win than another index on a different column.
 
----
+**Revise:** [[databases/04-b-trees-and-indexes/index|B-Trees and Indexes]].
 
-### Q4. [Intermediate] 🔥 A query is slow. Walk me through it.
+</details>
 
-**Strong answer covers a method, not guesses:**
-1. **`EXPLAIN ANALYZE`** — get the actual plan and actual timings, not the estimate.
-2. **Look for a sequential scan on a large table** where you expected an index. Why wasn't it used? Wrong column order, a function on the column, a type mismatch, or the planner correctly deciding a scan is cheaper.
-3. **Compare estimated vs actual rows.** A large divergence means **stale statistics** — the planner is choosing based on a wrong picture. `ANALYZE` the table.
-4. **Look for the expensive node** — a nested loop over a large set (should be a hash join?), a sort that spilled to disk (`work_mem` too small), a filter applied late.
-5. **Check whether it's the query at all** — lock contention, connection-pool exhaustion, and I/O saturation all look like "slow query" from the application.
+### A slow query, step by step
+<!-- q: interview id="7a4e9499" level="intermediate" hot="2" -->
 
-**Join strategies to know:** nested loop (good when one side is tiny), hash join (good for large unsorted sets, needs memory), merge join (good when both are sorted). The planner picks; you influence it by giving it good statistics and useful indexes.
+A query is slow. Walk me through how you'd find out why.
 
----
+<details><summary>Strong answer</summary>
 
-### Q5. [Intermediate] Normalise or denormalise?
+**Strong answer covers:**
 
-**Strong answer covers:** normalise by default — 3NF means each fact lives in exactly one place, so updates can't produce contradictions. Denormalise **deliberately**, for a measured read problem, accepting that you now own the consistency of the duplicate.
+- Start with `EXPLAIN ANALYZE`, which shows the plan the database actually ran and the real timings, not just its guess.
+- Look for a sequential scan on a big table where you expected an index, then ask why: wrong column order, a function on the column, a type mismatch, or the planner rightly choosing the scan.
+- Compare estimated rows with actual rows; a big gap means stale statistics, so the planner chose from a wrong picture, and `ANALYZE` fixes it.
+- Find the most expensive node: a nested loop over a big set, a sort that spilled to disk because `work_mem` is too small, or a filter applied too late.
+- Check that it is the query at all: lock waits, an exhausted connection pool or a saturated disk all look like "slow query" from the app.
 
-**The framing that scores:** denormalisation is a **cache**, and it has every problem a cache has — invalidation, staleness, and drift. Treat it as such: know how it gets updated, and have a way to detect divergence.
+**Follow-up:** Name the three join methods and when each one is a good choice.
 
-**When it's clearly right:** a counter you'd otherwise compute with a `COUNT(*)` over millions of rows on every page load; a materialised view for an expensive aggregate; storing a display name alongside a foreign key on an append-only record where the historical value is *supposed* to be frozen.
+**Detail worth adding:** A nested loop is good when one side is tiny, a hash join suits two large unsorted sets as long as the hash table fits in memory, and a merge join suits two inputs that are already sorted on the join key. You don't pick the method yourself; you steer the planner with good statistics and useful indexes.
 
----
+**Revise:** [[databases/06-the-query-pipeline|The Query Pipeline]], [[databases/07-join-algorithms-and-the-optimiser/index|Join Algorithms and the Optimiser]].
 
-### Q6. [Intermediate] 🔥 SQL vs NoSQL — how do you actually decide?
+</details>
 
-**Strong answer covers:** the honest default is **relational**, because you usually don't know your access patterns up front, and SQL lets you ask questions you didn't anticipate. NoSQL generally requires you to model *for* your queries, which is fine when you know them and painful when they change.
+## Transactions
 
-**Reach for NoSQL when there's a specific reason:**
-- **Document** (Mongo) — genuinely variable schema, aggregate-oriented access, no cross-entity joins.
-- **Key-value** (Redis, DynamoDB) — known access path, extreme throughput, simple lookups.
-- **Wide-column** (Cassandra) — massive write throughput, time-series, tunable consistency, no single point of failure.
-- **Graph** (Neo4j) — relationship traversal *is* the query (recommendations, fraud rings).
-- **Vector** (pgvector, Pinecone) — similarity search for [[ai-engineering/06-rag-and-embeddings/index|RAG]].
+### ACID, and which letter is the interesting one
+<!-- q: interview id="de4f56d4" level="intermediate" hot="2" -->
 
-**Two things that make this answer better than most:**
-1. "NoSQL scales, SQL doesn't" is outdated. Postgres with partitioning and read replicas handles the vast majority of applications, and modern distributed SQL (CockroachDB, Spanner, Vitess) gives horizontal scale without giving up joins or transactions.
-2. **Postgres often is the NoSQL database** — `JSONB` for documents, `pgvector` for embeddings, `LISTEN/NOTIFY` for pub/sub, arrays, full-text search. "One well-understood database" is a real operational advantage; the strongest version of this answer defends *not* adding a second datastore.
+Explain ACID. Which property is the interesting one?
 
----
+<details><summary>Strong answer</summary>
 
-### Q7. [Intermediate] What are the tradeoffs of a UUID primary key?
+**Strong answer covers:**
 
-**Strong answer covers:** UUIDs let clients generate IDs without coordination, don't leak row counts, and make merging data from multiple sources safe. But **UUIDv4 is random**, and as a clustered primary key that's genuinely bad: inserts land at random points in the B+tree, causing page splits, fragmentation, and a working set that doesn't fit in cache. They're also 16 bytes vs 4–8, and every secondary index carries a copy.
+- Atomicity: all of a transaction's changes happen, or none do.
+- Consistency: the constraints you declared hold before and after; it's the odd one out, because it's about your schema's rules rather than something the engine does on its own.
+- Isolation: transactions running at the same time don't corrupt each other.
+- Durability: once a commit returns, the change survives a crash.
+- Isolation is the interesting one, because it comes in degrees, and most databases don't use the strictest degree by default.
 
-**The modern answer:** **UUIDv7 / ULID** — a time-ordered prefix plus randomness. You keep coordination-free generation *and* get insert locality. Use it. → [[languages/01-java/06-applied-systems/02-id-generation-and-idempotency|id generation]]
+**Follow-up:** Where does durability actually come from?
 
----
+**Detail worth adding:** The write-ahead log. The database writes what it is about to do to a sequential log and `fsync`s it before changing any data page, so after a crash it can replay or undo the log. Sequential log writes are much cheaper than random page writes, so the WAL is a speed trick as well as a safety one.
 
-### Q8. [Intermediate] 🔥 How do connection pools work and how do you size one?
+**Revise:** [[databases/08-transactions-and-acid/index|Transactions and ACID]], [[databases/10-durability-and-recovery|Durability and Recovery]].
 
-**Strong answer covers:** opening a database connection is expensive (TCP handshake, TLS, auth, backend process spawn in Postgres), so a pool keeps them open and hands them out. Key settings: max size, min idle, connection timeout, max lifetime, validation.
+</details>
 
-**Sizing — and the counterintuitive point is the answer:** **smaller is usually faster.** A common formula is `connections ≈ (2 × cores) + effective_spindles`. A pool of 300 against an 8-core database is slower than a pool of 20, because you've moved the queue from your application (where it's cheap) into the database (where every connection competes for CPU, memory, and locks). HikariCP's documentation makes this case well and it's a great thing to cite.
+### Isolation levels and their anomalies
+<!-- q: interview id="880e5ffd" level="advanced" hot="2" -->
 
-**Operational details:** set `maxLifetime` below any network/firewall idle timeout so the pool retires connections before a [[networking/06-tcp-connection-lifecycle|middlebox silently kills them]]. And in serverless/high-instance-count environments, use a proxy (PgBouncer, RDS Proxy) — otherwise 500 lambda instances × 10 connections exhausts the server.
+Walk me through the isolation levels and the anomalies each one still allows.
 
----
+<details><summary>Strong answer</summary>
 
-### Q9. [Advanced] What happens when a replica lags, and how do you handle read-your-own-writes?
+**Strong answer covers:**
 
-**Strong answer covers:** async replication means a replica may be seconds behind. A user posts a comment (write → primary), the page reloads (read → replica), and the comment isn't there. They post it again. This is the **read-your-own-writes** violation and it's one of the most common real bugs in a read-replica architecture.
+- Read Uncommitted allows dirty reads: you see another transaction's changes before it commits.
+- Read Committed stops dirty reads but allows non-repeatable reads (the same row read twice gives two values) and phantoms (the same range query gives different rows).
+- Repeatable Read also stops non-repeatable reads; classically it still allows phantoms.
+- Serializable stops all of them, at the cost of more waiting or more aborted transactions.
+- Know the defaults: PostgreSQL and Oracle use Read Committed, MySQL's InnoDB uses Repeatable Read, so the same app code can behave differently on each.
 
-**Fixes, with tradeoffs:** route reads to the primary for a short window after a user's write (simple, effective, gives up some read scaling); track the write position (LSN) and require the replica to have caught up to it (precise, more machinery); or use sticky routing per session.
+**Follow-up:** PostgreSQL's Repeatable Read is really snapshot isolation. What can still go wrong under it?
 
-**Related session guarantees to name:** monotonic reads (don't let a user see time go backwards by hitting a less-caught-up replica), consistent prefix. → [[architecture/04-distributed-systems/04-consistency-models|consistency models]]
+**Detail worth adding:** Write skew. Two transactions each read overlapping data, each makes a decision that is valid on its own snapshot, and together they break a rule: two doctors each see the other still on call, and both go off call. Only `SERIALIZABLE` stops it. The mechanism underneath is MVCC: readers see a snapshot instead of waiting for writers, which is why old row versions pile up and `VACUUM` exists.
 
----
+**Revise:** [[databases/08-transactions-and-acid/index|Transactions and ACID]], [[databases/09-mvcc-and-concurrency-control/index|MVCC and Concurrency Control]].
 
-### Q10. [Intermediate] 🔥 How would you safely add a NOT NULL column to a 500-million-row table in production?
+</details>
 
-**A brilliant question, because it separates people who've done migrations from people who've written them.**
+## Modelling
 
-**Strong answer covers:** the naive `ALTER TABLE ... ADD COLUMN NOT NULL DEFAULT x` historically rewrote the entire table while holding an exclusive lock — an outage. (Postgres 11+ and recent MySQL handle a constant default via metadata only, so **know your version** — that's part of the answer.)
+### Normalise or denormalise
+<!-- q: interview id="be6040cd" level="intermediate" hot="1" -->
 
-**The safe general pattern — expand/contract:**
-1. Add the column as **nullable**, no default. Instant.
-2. **Backfill in batches**, with pauses, so you don't saturate I/O or hold long transactions that bloat the WAL.
-3. Deploy code that writes the column for all new rows (dual-write).
-4. Once fully backfilled, add the `NOT NULL` constraint — as `NOT VALID` first, then `VALIDATE` separately, which takes a weaker lock.
-5. Contract: remove the old path.
+When do you normalise, and when do you denormalise?
 
-**The principle to state:** **every schema migration must be backwards-compatible with the currently-running code**, because deploy and migration are never simultaneous, and you need to be able to roll back. That principle — expand, migrate, contract — is the real answer, and it generalises to renaming columns, changing types, and splitting tables.
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Normalise by default: in third normal form each fact lives in exactly one place, so an update can't leave two copies disagreeing.
+- Denormalise on purpose, for a read problem you have measured, not one you imagine.
+- A denormalised copy is a cache, with every problem a cache has: it can go stale and drift from the truth.
+- So you must know how the copy gets updated and have a way to spot when it has diverged.
+
+**Follow-up:** Give a case where denormalising is clearly the right call.
+
+**Detail worth adding:** A counter you would otherwise compute with `COUNT(*)` over millions of rows on every page load; a materialised view for an expensive report; or a customer's name copied onto an old invoice, where the value is *supposed* to stay as it was on the day of the sale.
+
+**Revise:** [[backend/06-data-modelling/index|Data Modelling]], [[databases/database-design-reference|Database design reference]].
+
+</details>
+
+### SQL or NoSQL
+<!-- q: interview id="d3831749" level="intermediate" hot="2" -->
+
+SQL or NoSQL: how do you actually decide?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- The honest default is relational, because you rarely know all your questions up front and SQL answers ones you didn't plan for.
+- NoSQL stores usually make you model *for* your queries, which works while the queries stay the same and hurts when they change.
+- Pick a document store for truly varied records read as one unit, key-value for known lookups at huge throughput, wide-column for heavy writes and time series, graph when following relationships *is* the query.
+- "NoSQL scales and SQL doesn't" is out of date: partitioned PostgreSQL with replicas serves most apps, and distributed SQL (Spanner, CockroachDB, Vitess) scales without dropping joins or transactions.
+- PostgreSQL often already is the NoSQL store you need: `JSONB` for documents, `pgvector` for embeddings, full-text search, so one well-run database is a real advantage.
+
+**Follow-up:** Your team wants to add MongoDB next to PostgreSQL for one feature. What do you ask first?
+
+**Detail worth adding:** What PostgreSQL can't do for that feature, measured, not assumed. A second datastore means a second thing to back up, monitor, upgrade and keep consistent with the first, and the data between them can disagree. If `JSONB` and an index cover the need, the cheapest database is the one you already run.
+
+**Revise:** [[databases/00-what-a-database-is|What a Database Is]], [[databases/nosql-reference|NoSQL reference]].
+
+</details>
+
+### UUID primary keys
+<!-- q: interview id="3b5d58fc" level="intermediate" hot="1" -->
+
+What are the trade-offs of using a UUID as the primary key?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- A UUID can be made by any client with no coordination, doesn't reveal how many rows you have, and makes merging data from several sources safe.
+- UUIDv4 is random, so new rows land at random places in the primary-key B-tree, causing page splits, fragmentation and a working set that no longer fits in memory.
+- It is 16 bytes against 4 or 8 for an integer, and every secondary index carries a copy of the primary key.
+- The modern answer is a time-ordered ID such as UUIDv7 or ULID: a time prefix plus randomness, so you keep coordination-free IDs and new rows still land at the end of the tree.
+
+**Follow-up:** Why do random keys hurt inserts more as the table grows?
+
+**Detail worth adding:** With an increasing key, every insert goes to the last leaf page, which stays in memory. With random keys, each insert can hit any leaf, so once the index is bigger than memory most inserts need a disk read first, and half-full pages from splits waste the space you do have.
+
+**Revise:** [[databases/04-b-trees-and-indexes/index|B-Trees and Indexes]], [[languages/01-java/06-applied-systems/02-id-generation-and-idempotency|ID generation and idempotency]].
+
+</details>
+
+## Running it in production
+
+### Connection pools and their size
+<!-- q: interview id="15d3667a" level="intermediate" hot="2" -->
+
+How does a connection pool work, and how do you size one?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Opening a database connection is expensive (TCP handshake, TLS, login, and in PostgreSQL a new server process), so a pool keeps connections open and lends them out.
+- The main settings are the maximum size, the minimum idle, how long to wait for a connection, and each connection's maximum lifetime.
+- Smaller is usually faster: a common starting point is about two connections per database core plus the number of disks.
+- A pool of 300 against an 8-core database is slower than one of 20, because the queue moves from your app, where waiting is cheap, into the database, where every connection fights for CPU, memory and locks.
+- Set the maximum lifetime below any firewall or load balancer idle timeout, so the pool retires connections before something in the middle silently drops them.
+
+**Follow-up:** You move to serverless functions and the database runs out of connections. Why, and what fixes it?
+
+**Detail worth adding:** Each function instance keeps its own pool, so 500 instances with 10 connections each ask for 5,000 connections. Put a proxy in front, such as PgBouncer or RDS Proxy, so many short-lived clients share a small, fixed set of real connections.
+
+**Revise:** [[databases/12-operating-a-database|Operating a Database]], [[backend/01-foundations/09-runtime-and-concurrency-models-4/index|Runtime and Concurrency Models 4]].
+
+</details>
+
+### Replica lag and reading your own writes
+<!-- q: interview id="2b78af7c" level="advanced" hot="1" -->
+
+What happens when a read replica lags behind, and how do you make sure users see their own writes?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- With asynchronous replication a replica can be seconds behind the primary.
+- The classic bug: a user posts a comment (written to the primary), the page reloads (read from a replica), the comment isn't there, and they post it again.
+- Fix 1: send a user's reads to the primary for a short time after they write; simple, but gives up some read scaling.
+- Fix 2: remember the write's log position and only read from a replica that has caught up to it; precise, but more machinery.
+- Fix 3: sticky routing, so one session always reads from the same replica.
+
+**Follow-up:** What is a monotonic read, and how can replicas break it?
+
+**Detail worth adding:** A monotonic read means you never see time go backwards: once you've seen a value, you never see an older one. If one request hits a replica that's up to date and the next hits one that's further behind, a comment can appear and then vanish. Pinning a user to one replica gives monotonic reads.
+
+**Revise:** [[databases/11-replication-and-scaling|Replication and Scaling]], [[architecture/04-distributed-systems/04-consistency-models|Consistency models]].
+
+</details>
+
+### Adding a NOT NULL column to a huge table
+<!-- q: interview id="50f9ffb8" level="intermediate" hot="2" -->
+
+How would you safely add a `NOT NULL` column to a 500-million-row table in production?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- The naive `ALTER TABLE … ADD COLUMN … NOT NULL DEFAULT x` used to rewrite the whole table under an exclusive lock, which is an outage; PostgreSQL 11+ and recent MySQL do a constant default as a metadata change, so know your version.
+- Step 1: add the column as nullable with no default, which is instant.
+- Step 2: backfill in small batches with pauses, so you don't saturate the disk or hold one long transaction.
+- Step 3: deploy code that writes the column for every new row.
+- Step 4: add the constraint as `NOT VALID`, then `VALIDATE` it separately, which takes a weaker lock.
+
+**Follow-up:** What general rule is this pattern following, and why?
+
+**Detail worth adding:** Expand, migrate, contract: every schema change must work with the code that is running right now, because the deploy and the migration never happen at the same instant and you must be able to roll back. The same rule covers renaming a column, changing its type or splitting a table.
+
+**Revise:** [[databases/12-operating-a-database|Operating a Database]], [[databases/migrations-reference|Migrations reference]].
+
+</details>

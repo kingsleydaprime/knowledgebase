@@ -1,123 +1,242 @@
 ---
 id: 756bf300-f343-4823-b3d5-a0d1f3da04b1
+kind: interview-bank
 ---
 
-# Concepts Interview — APIs, Auth & Practices
+# Concepts Interview Questions: APIs, Auth and Practices
 
-From [[backend/index|01-backend]], [[concepts/02-design-patterns/index|02-design-patterns]], [[concepts/01-best-practices/index|01-best-practices]].
+These questions come up in almost every backend or full-stack round: how you design an HTTP API, how you sign people in and decide what they may do, and how you work with a team. Interviewers listen for the reason behind each habit, not just the habit.
 
----
+## APIs
 
-### Q1. [Beginner→Intermediate] 🔥 What makes an API RESTful, and does it matter?
+### What makes an API RESTful
+<!-- q: interview id="a6178ca8" level="beginner" hot="2" -->
 
-**Strong answer covers:** resources identified by URIs, standard methods with their standard meanings, stateless requests, and representations. Most "REST" APIs are really RPC over HTTP with nice URLs — actual HATEOAS is rare and mostly not worth it.
+What makes an API RESTful, and does it matter?
 
-**Have an opinion:** the parts of REST that genuinely pay off are **using HTTP correctly** — right status codes, right methods, cacheability, and idempotency semantics — because that's what lets every intermediary (browsers, CDNs, proxies, client libraries) behave sensibly without knowing your domain. The parts that don't pay off are the purity arguments.
+<details><summary>Strong answer</summary>
 
-**Status codes worth getting right:** 200 vs 201 (created, with a `Location`) vs 204 (no content); **400 vs 422** (malformed vs semantically invalid); **401 vs 403** (not authenticated vs authenticated-but-not-allowed — mixed up constantly); 409 (conflict); 429 (rate limited, with `Retry-After`).
+**Strong answer covers:**
 
----
+- REST means resources named by URLs, standard methods used with their standard meanings, stateless requests, and representations such as JSON.
+- Most "REST" APIs are really remote procedure calls over HTTP with tidy URLs; full HATEOAS (links that drive the client) is rare and seldom worth it.
+- The part that pays off is using HTTP correctly: the right methods, status codes, caching and retry rules, because browsers, CDNs, proxies and client libraries then behave sensibly without knowing your app.
+- Status codes worth getting right: 201 Created with a `Location` header, 204 No Content, 400 for a malformed request against 422 for a well-formed but invalid one, 409 Conflict, and 429 Too Many Requests with `Retry-After`.
 
-### Q2. [Intermediate] 🔥 Which methods are safe and idempotent, and why does it matter operationally?
+**Follow-up:** What's the difference between 401 and 403?
 
-**Strong answer covers:** **safe** (no side effects): `GET`, `HEAD`, `OPTIONS`. **Idempotent** (N calls = 1 call): `GET`, `HEAD`, `PUT`, `DELETE`. **Neither:** `POST`, `PATCH`.
+**Detail worth adding:** 401 Unauthorized really means *not authenticated*: we don't know who you are, so sign in. 403 Forbidden means we know who you are and you still may not do this. They're mixed up constantly, and the mix-up breaks clients, which react to a 401 by asking the user to sign in again.
 
-**Why it matters:** it determines what clients, proxies, and load balancers may **retry automatically**. And a retry is not optional — a network failure after the server processed the request is indistinguishable from one before it. So the client *must* retry, and the server *must* make retrying safe.
+**Revise:** [[backend/03-api-engineering/01-rest-resources-1/index|REST Resources 1]].
 
-**The mechanism to name:** **idempotency keys.** The client sends a unique key; the server stores key → result on first execution and replays the stored result on retry. This is why Stripe's API works the way it does, and it's the practical form of "exactly-once is impossible; use at-least-once plus an idempotent receiver." → [[architecture/04-distributed-systems/10-distributed-transactions|distributed transactions]]
+</details>
 
----
+### Safe and idempotent methods
+<!-- q: interview id="3649213f" level="intermediate" hot="2" -->
 
-### Q3. [Intermediate] 🔥 Sessions vs JWT — which and why?
+Which HTTP methods are safe and which are idempotent, and why does it matter in production?
 
-**Strong answer covers the actual tradeoff, which is *revocation vs. lookup*:**
+<details><summary>Strong answer</summary>
 
-- **Server-side sessions** — the client holds an opaque ID; state lives on the server. **Revocation is instant** (delete the row). Costs a lookup per request, and needs shared storage across instances.
-- **JWT** — the token *is* the state, signed. No lookup needed, so it scales statelessly across services. **But you cannot revoke it** — it's valid until it expires, so a stolen token is usable for its whole lifetime, and a logout doesn't actually log anyone out.
+**Strong answer covers:**
 
-**The honest position:** most applications should use **sessions**. JWTs are popular far beyond the cases that need them. They genuinely shine for service-to-service auth and short-lived access tokens paired with a refresh token — where the refresh token *is* revocable, so you get statelessness with a revocation point.
+- Safe means no side effects: `GET`, `HEAD`, `OPTIONS`.
+- Idempotent means calling it many times has the same effect as calling it once: `GET`, `HEAD`, `PUT`, `DELETE`.
+- `POST` and `PATCH` are neither.
+- This decides what clients, proxies and load balancers may retry on their own.
+- Retries can't be avoided: a network failure *after* the server did the work looks exactly like one *before*, so the client must retry and the server must make retrying safe.
 
-**Mistakes to name:**
-- Accepting the `alg` header from the token (`alg: none`, or algorithm confusion where an RS256 verifier is tricked into HMAC with the public key). **Pin the algorithm server-side.**
-- Putting sensitive data in the payload — a JWT is **signed, not encrypted**; anyone can base64-decode it.
-- Storing tokens in `localStorage`, which is readable by any XSS. `httpOnly` cookies with `SameSite` are safer, at the cost of needing CSRF protection.
+**Follow-up:** How do you make a `POST` safe to retry, for example a payment?
 
----
+**Detail worth adding:** An idempotency key. The client sends a unique key with the request; the server stores key → result the first time and returns the stored result for any repeat with the same key. That's how Stripe's API works, and it's the practical form of "exactly-once is impossible, so use at-least-once delivery plus a receiver that ignores repeats".
 
-### Q4. [Intermediate] 🔥 Explain the OAuth authorization code flow with PKCE. What problem does PKCE solve?
+**Revise:** [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and Retries 1]].
 
-**Strong answer covers:** the user is redirected to the provider, authenticates there, and the provider redirects back with a short-lived **authorization code**; the client then exchanges that code (plus its secret) for tokens on a **back channel**. The point of the two-step dance is that the access token never travels through the browser's address bar or history.
+</details>
 
-**PKCE:** a public client (mobile app, SPA) can't hold a secret — anyone can decompile the app. So an attacker who intercepts the redirect could exchange the code themselves. PKCE fixes it: the client generates a random `code_verifier`, sends its hash (`code_challenge`) with the initial request, and must present the original verifier at exchange time. The intercepted code alone is useless.
+### Error handling in an API
+<!-- q: interview id="bcac5570" level="intermediate" hot="1" -->
 
-**PKCE is now recommended for *all* clients, including confidential ones.** The implicit flow is deprecated — it returned tokens directly in the URL fragment.
+What's your approach to error handling in an API?
 
-**Distinction to make:** **OAuth is authorisation** (delegated access to a resource); **OIDC is authentication** (who the user is) layered on top, adding the `id_token`. "Login with Google" is OIDC. Getting this wrong is a common tell.
+<details><summary>Strong answer</summary>
 
----
+**Strong answer covers:**
 
-### Q5. [Intermediate] Authentication vs authorization, and how do you model authorization?
+- Every endpoint returns errors in the same shape: a machine-readable code, a human message, and a request ID the user can quote to support; RFC 9457 (`application/problem+json`) is a fair standard to follow.
+- Never leak internals: a stack trace in a response tells an attacker your framework and version.
+- Use real status codes; returning 200 with `{"error": …}` fools every client library, retry rule and monitor.
+- Log each error with its context (request ID, user, inputs), enough to reproduce it.
+- Never catch an exception and ignore it; the bugs that cost most are the ones somebody swallowed.
 
-**Strong answer covers:** authn = *who are you*; authz = *what may you do*. Separate concerns, separate failure modes: 401 vs 403.
+**Follow-up:** A client sends a valid JSON body whose `quantity` is −3. Which status code, and what should the body say?
 
-**Models:** **RBAC** (roles → permissions) — simple, most common, degrades into role explosion when rules get contextual. **ABAC** (rules over attributes of user/resource/environment) — expressive, harder to reason about and audit. **ReBAC** (relationship-based, Google Zanzibar / OpenFGA) — "can edit if in the document's editor set" — the right model for anything with sharing and hierarchies.
+**Detail worth adding:** 422 (or 400 if you don't distinguish), with a body that names the field and the rule it broke, such as `quantity` must be at least 1, so the client can show it next to the right input. The whole point of a good error is that the caller can act on it without reading your logs.
 
-**The rule that matters more than the model:** **authorise on the server, at the data access layer, every time.** Hiding a button is UX, not security. The single most common real-world authorization bug is **IDOR** — accepting a resource ID from the user and returning it without checking ownership. → [[cybersecurity/04-web-security/index|web security]]
+**Revise:** [[backend/03-api-engineering/02-rest-resources-2/index|REST Resources 2]].
 
----
+</details>
 
-### Q6. [Intermediate] 🔥 How do you store passwords?
+## Authentication and authorization
 
-**Strong answer covers:** a **slow, salted, memory-hard hash** — **Argon2id** preferred, then **scrypt** or **bcrypt**. Never MD5/SHA-256 (far too fast — a GPU does billions per second), never encryption (reversible by definition), never plaintext.
+### Sessions or JWTs
+<!-- q: interview id="69ec7992" level="intermediate" hot="2" -->
 
-- **Salt** (unique per user, stored alongside) defeats rainbow tables and stops identical passwords producing identical hashes.
-- **Work factor** is tunable so you can raise the cost as hardware improves.
-- **Memory-hardness** (Argon2/scrypt) is what specifically defeats GPU and ASIC cracking, which is why it's preferred over bcrypt now.
+Sessions or JWTs: which would you use, and why?
 
-**Details that score:** compare with a **constant-time** comparison to avoid timing attacks. Check candidate passwords against a breached-password list (HIBP's k-anonymity API) — that's far more effective than complexity rules, which mostly produce `Password1!`. And the login response must not reveal whether the *username* existed — same message, same timing.
+<details><summary>Strong answer</summary>
 
----
+**Strong answer covers:**
 
-### Q7. [Intermediate] Which design patterns do you actually use, and which are overrated?
+- The real trade-off is revoking access against looking something up on every request.
+- With a server-side session the client holds an opaque ID and the state lives on the server, so logging someone out is instant (delete the row), at the cost of one lookup per request and storage every server can reach.
+- A JWT carries its own signed state, so no lookup is needed, but you can't revoke it: a stolen token works until it expires, and "logout" doesn't really log anyone out.
+- Most apps should use sessions; JWTs suit service-to-service calls and short-lived access tokens paired with a refresh token, which *can* be revoked.
+- A JWT is signed, not encrypted: anyone can base64-decode it and read the payload, so keep secrets out of it.
 
-**Strong answer covers real usage:** **Strategy** (swap an algorithm — usually just a lambda now), **Adapter** (wrap a third-party API so it doesn't leak through your codebase), **Factory** (non-trivial construction), **Observer** (events), **Decorator** (layered behaviour — middleware is this), **Builder** (many optional parameters).
+**Follow-up:** What mistakes do people make when verifying a JWT, and where should the token live in a browser?
 
-**Overrated, and say so with a reason:** **Singleton** — it's global mutable state with better PR; it makes testing hard and hides dependencies. Dependency injection gives you one instance without the coupling. **Visitor** — largely obsolete now that sealed types plus pattern matching express the same thing directly.
+**Detail worth adding:** Trusting the token's own `alg` header lets an attacker send `alg: none`, or trick an RS256 verifier into checking an HMAC with the public key, so fix the algorithm on the server. In the browser, `localStorage` is readable by any XSS; an `httpOnly`, `SameSite` cookie is safer, though cookies then need CSRF protection.
 
-**The framing that scores:** patterns are **vocabulary for structures that already exist**, not a shopping list. Applying a pattern you don't need is how you get an `AbstractSingletonProxyFactoryBean`. The right instinct is to notice you've written a pattern, then name it — not to choose one up front.
+**Revise:** [[backend/07-auth/02-authentication-2/index|Authentication 2: Sessions and Cookies]], [[backend/07-auth/03-authentication-3/index|Authentication 3: Signed Tokens]].
 
----
+</details>
 
-### Q8. [Intermediate] 🔥 What's your testing philosophy?
+### OAuth with PKCE
+<!-- q: interview id="506433b4" level="intermediate" hot="2" -->
 
-**Strong answer covers:** many fast unit tests, fewer integration tests, few end-to-end tests — but **the reason** matters more than the shape: fast tests get run, and a test suite people skip is worth nothing.
+Explain the OAuth authorization code flow with PKCE. What problem does PKCE solve?
 
-**Opinions worth holding:**
-- **Test behaviour, not implementation.** A test that breaks on every refactor is a liability — it's asserting *how* rather than *what*.
-- **Mock what you don't own** (external APIs); **use the real thing for what you do** (your database, via Testcontainers). Over-mocking gives you a suite that passes while the system is broken.
-- **Coverage is a smoke detector, not a goal.** 100% coverage with no assertions is possible; 60% on the code that handles money beats 95% spread evenly.
-- **Every bug fix gets a test that fails before the fix.** That's how a suite accumulates value tied to real failures rather than imagined ones.
+<details><summary>Strong answer</summary>
 
-**Bonus:** property-based testing (jqwik/QuickCheck) for anything with an invariant — it generates the edge cases you didn't think of, which is precisely the class you keep shipping.
+**Strong answer covers:**
 
----
+- The user is sent to the provider, signs in there, and is sent back with a short-lived authorization code.
+- The app then swaps that code for tokens over a direct back-channel call, so the access token never passes through the browser's address bar or history.
+- A mobile app or single-page app can't keep a secret, so someone who intercepts the redirect could swap the code themselves.
+- PKCE fixes that: the app makes a random `code_verifier`, sends its hash (the `code_challenge`) at the start, and must show the original verifier when swapping the code, so a stolen code alone is useless.
+- PKCE is now recommended for every client, and the old implicit flow, which put tokens straight in the URL, is deprecated.
 
-### Q9. [Beginner→Intermediate] What makes a good pull request?
+**Follow-up:** What's the difference between OAuth and OpenID Connect?
 
-**Strong answer covers:** **small and single-purpose** — one logical change. A 2,000-line PR gets rubber-stamped; a 200-line PR gets read, and being read is the entire point.
+**Detail worth adding:** OAuth is about *authorization*: letting an app act on a resource for you. OpenID Connect adds *authentication* on top, an `id_token` that says who the user is. "Sign in with Google" is OIDC; calling OAuth a login protocol is a common tell that someone has only used the button.
 
-The description says **why**, not what (the diff already shows what) — the problem, the approach, what was considered and rejected. Self-review before requesting review. Keep refactors in separate commits (or PRs) from behaviour changes, so the reviewer isn't diffing formatting against logic.
+**Revise:** [[backend/07-auth/07-oauth-1/index|OAuth 1: Signing In With a Provider]], [[backend/07-auth/08-oauth-2/index|OAuth 2: Real Providers]].
 
-**As a reviewer:** distinguish blocking issues from preferences (say which). Ask questions rather than issuing commands — *"what happens if this is null?"* teaches; *"add a null check"* doesn't. Approve when it's better than what's on main, not when it's perfect. → [[concepts/01-best-practices/04-pr-structure|PR structure]]
+</details>
 
----
+### Authentication versus authorization
+<!-- q: interview id="965bcdc4" level="intermediate" hot="1" -->
 
-### Q10. [Intermediate] What's your approach to error handling in an API?
+What's the difference between authentication and authorization, and how do you model authorization?
 
-**Strong answer covers:** fail fast and loudly internally; return something useful and non-leaky externally.
+<details><summary>Strong answer</summary>
 
-- **Consistent error shape** across every endpoint — a machine-readable code, a human message, and a request/correlation ID the user can quote in a support ticket. RFC 9457 (`application/problem+json`) is a reasonable standard to point at.
-- **Never leak internals** — a stack trace in a response is an information-disclosure vulnerability and tells an attacker your framework and version.
-- **Distinguish client errors from server errors properly.** Returning 200 with `{"error": ...}` breaks every client library, retry policy, and monitor.
-- **Log with context** — correlation ID, user, inputs. An error log without enough context to reproduce the request is noise.
-- **Don't swallow exceptions.** The most expensive bugs are the ones that were caught and ignored.
+**Strong answer covers:**
+
+- Authentication asks *who are you*; authorization asks *what may you do*; they fail differently, 401 against 403.
+- RBAC maps roles to permissions: simple and common, but it turns into a pile of roles once rules depend on context.
+- ABAC writes rules over attributes of the user, the resource and the moment: expressive, but harder to reason about and audit.
+- ReBAC decides from relationships ("may edit if in the document's editors"), as in Google Zanzibar or OpenFGA, and fits anything with sharing and folders.
+- Whatever the model, check on the server, at the data layer, on every request; hiding a button is UX, not security.
+
+**Follow-up:** What is IDOR, and how do you stop it?
+
+**Detail worth adding:** Insecure direct object reference: the API takes an ID from the user, say `/invoices/1042`, and returns it without checking that this user owns it, so changing the number shows someone else's invoice. Stop it by scoping every query to the user (`WHERE id = ? AND owner_id = ?`) or by a policy check that runs before any record is returned.
+
+**Revise:** [[backend/07-auth/05-authorization-1/index|Authorization 1: Roles and Ownership]], [[backend/07-auth/06-authorization-2/index|Authorization 2: Policies in One Place]].
+
+</details>
+
+### Storing passwords
+<!-- q: interview id="331aba3c" level="intermediate" hot="2" -->
+
+How do you store passwords?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Use a slow, salted, memory-hard hash: Argon2id first, then scrypt or bcrypt.
+- Never a fast hash like MD5 or SHA-256 (a GPU tries billions a second), never encryption (it can be reversed), never plain text.
+- A salt, unique per user and stored beside the hash, defeats precomputed tables and stops two equal passwords having equal hashes.
+- The work factor can be raised as hardware gets faster.
+- Memory-hardness is what beats GPU and custom-chip cracking, which is why Argon2id is now preferred over bcrypt.
+
+**Follow-up:** Beyond the hash, what else makes a login safer?
+
+**Detail worth adding:** Compare hashes in constant time so timing doesn't leak anything; check new passwords against a breached-password list (Have I Been Pwned's k-anonymity API), which beats complexity rules that mostly produce `Password1!`; and give the same message, in the same time, whether the username exists or not, so the login form can't be used to find accounts.
+
+**Revise:** [[backend/07-auth/01-authentication-1/index|Authentication 1: Storing Passwords]].
+
+</details>
+
+## Working practices
+
+### Design patterns you actually use
+<!-- q: interview id="0f3b15c0" level="intermediate" hot="1" -->
+
+Which design patterns do you actually use, and which are overrated?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Strategy, to swap an algorithm, which today is often just a function passed in.
+- Adapter, to wrap a third-party API so it doesn't leak through your code.
+- Decorator, for layered behaviour; web middleware is exactly this.
+- Factory and Builder for awkward construction, and Observer for events.
+- Singleton is overrated: it's global mutable state with better PR, hides dependencies and makes tests hard; dependency injection gives you one instance without that coupling.
+
+**Follow-up:** So should you choose patterns at the start of a design?
+
+**Detail worth adding:** No. Patterns are names for shapes that already appear in code, not a shopping list. Notice you've written one, then name it so the team shares the word. Picking patterns up front is how you get an `AbstractSingletonProxyFactoryBean`. Visitor is a good example of a pattern that sealed types plus pattern matching have mostly replaced.
+
+**Revise:** [[concepts/02-design-patterns/index|Design Patterns]].
+
+</details>
+
+### Your testing philosophy
+<!-- q: interview id="0d9983de" level="intermediate" hot="2" -->
+
+What's your testing philosophy?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Many fast unit tests, fewer integration tests, few end-to-end tests, because fast tests get run and a suite people skip is worth nothing.
+- Test behaviour, not implementation: a test that breaks on every refactor checks *how* instead of *what*.
+- Mock what you don't own, such as external APIs, but use the real thing for what you do own, such as your database in a container; too much mocking gives a green suite over a broken system.
+- Coverage is a smoke detector, not a target: 60% on the code that moves money beats 95% spread evenly.
+- Every bug fix comes with a test that fails before the fix.
+
+**Follow-up:** What is property-based testing, and when is it worth it?
+
+**Detail worth adding:** Instead of writing examples, you state a rule that must always hold (sorting twice equals sorting once; decode(encode(x)) == x) and the tool generates hundreds of inputs, then shrinks any failure to the smallest one. It's worth it wherever there's an invariant, because it finds the edge cases you didn't think of, which are exactly the ones you keep shipping.
+
+**Revise:** [[concepts/01-best-practices/03-testing-fundamentals/index|Testing Fundamentals]].
+
+</details>
+
+### A good pull request
+<!-- q: interview id="f85d7ffd" level="beginner" hot="1" -->
+
+What makes a good pull request?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Small and about one thing: a 2,000-line PR gets rubber-stamped, a 200-line one gets read, and being read is the point.
+- The description says *why*: the problem, the approach, and what you considered and rejected; the diff already shows *what*.
+- Review your own diff before asking anyone else.
+- Keep refactors in separate commits or PRs from behaviour changes, so the reviewer isn't hunting logic among formatting.
+
+**Follow-up:** And when you're the reviewer, how do you behave?
+
+**Detail worth adding:** Say which comments block merging and which are preferences. Ask instead of ordering: "what happens if this is null?" teaches, "add a null check" doesn't. And approve when the change makes main better, not when it's perfect, or every PR stalls.
+
+**Revise:** [[concepts/01-best-practices/04-pr-structure|PR Structure]].
+
+</details>

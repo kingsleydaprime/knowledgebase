@@ -1,163 +1,252 @@
 ---
 id: e681ffa5-9f92-4fc0-a0ab-002eda01b585
+kind: interview-bank
 ---
 
-# Architecture Interview — The System Design Round
+# Architecture Interview Questions: The System Design Round
 
-From [[architecture/01-system-design-fundamentals/index|01-fundamentals]], [[architecture/02-building-blocks/index|02-building-blocks]], [[architecture/03-architectural-patterns/index|03-patterns]].
+This round isn't a knowledge test; it's a "can I work with you" test. The interviewer watches you handle a vague brief, make a call and say why. Candidates fail far more often by jumping straight to a diagram than by not knowing what a CDN is.
 
-**This round is not a knowledge test — it's a "can I work with you" test.** The interviewer is watching you handle ambiguity, make a call, and say why. Candidates fail far more often by jumping to a diagram than by not knowing what a CDN is.
+## The framework, every time
 
----
+Use the same six steps in every design question:
 
-## The framework (use it every time)
-<!-- bite: a48952e3-01fe-4777-b4c7-b0a9f3e80cd1 -->
+1. **Requirements (5 min):** what it must do, how big and how fast, and what's explicitly out of scope.
+2. **Estimation (5 min):** requests per second, storage and bandwidth, in round numbers, out loud.
+3. **API and data (5 min):** the interface, then the data model.
+4. **High level (10 min):** boxes and arrows, happy path only.
+5. **Deep dive (15 min):** the part they pick, or the interesting bottleneck you offer.
+6. **Trade-offs (5 min):** what breaks, and what you'd change at ten times the size.
 
-```text
-1. REQUIREMENTS   (5 min)  functional, non-functional, explicitly out of scope
-2. ESTIMATION     (5 min)  QPS, storage, bandwidth — round numbers, out loud
-3. API + DATA     (5 min)  the interface, then the model
-4. HIGH LEVEL    (10 min)  boxes and arrows, happy path only
-5. DEEP DIVE     (15 min)  they pick, or you offer the interesting bottleneck
-6. TRADEOFFS      (5 min)  what breaks, what you'd do differently at 10×
-```
+Skipping step 1 is the most common failure. Numbers worth knowing: 1 million requests a day is about 12 per second, and 1 billion a day about 12,000; consumer products read about 100 times more than they write; one PostgreSQL machine handles thousands of queries a second, so don't shard on the first slide; 1 KB × 1 million a day is about 1 GB a day, or 365 GB a year.
 
-**The single most common failure is skipping step 1.** Designing before you know whether it's 1,000 or 100 million users is designing the wrong thing, and it reads as someone who'd do the same on a real project.
+## Classic designs
 
-**Numbers to have memorised:**
-- 1M requests/day ≈ **12 QPS**. 1B/day ≈ **12,000 QPS**.
-- Read:write is usually **100:1** or worse for consumer products — say so, because it justifies caching and read replicas.
-- A single Postgres box handles thousands of QPS comfortably. **Don't shard on slide one.**
-- 1 KB × 1M/day ≈ 1 GB/day ≈ **365 GB/year**.
+### A URL shortener
+<!-- q: interview id="a5c91fb1" level="intermediate" hot="2" -->
 
----
+Design a URL shortener.
 
-### Q1. [Intermediate] 🔥 Design a URL shortener.
+<details><summary>Strong answer</summary>
 
-**What they're testing:** whether you handle the *interesting* part or just draw a database.
+**Strong answer covers:**
 
-**Strong answer covers:** functional (shorten, redirect, maybe analytics/expiry), scale (heavily read-dominated, ~100:1), the API, then the **actual design decision — how you generate the short key:**
-- **Hash the URL and truncate** — needs collision handling, and identical URLs collide by design (sometimes desirable).
-- **Auto-increment + base62 encode** — no collisions, but sequential IDs are enumerable, which is an information-disclosure problem.
-- **Pre-generated key pool** — a service hands out unused keys in batches. No coordination on the write path, no collisions. Usually the best answer.
+- Requirements first: shorten, redirect, maybe analytics and expiry; heavily read-dominated, about 100 reads to 1 write.
+- The real decision is how to make the short key.
+- Hash the URL and truncate: needs collision handling, and the same URL always gives the same key.
+- Auto-increment plus base62: no collisions, but sequential codes can be enumerated, which leaks information.
+- A pool of pre-generated keys handed out in batches: no coordination on writes and no collisions, usually the best answer; then a cache in front of the store absorbs most reads.
 
-Then: redirect uses **301 vs 302** — and this is a real tradeoff worth naming: 301 is cached by the browser so subsequent hits never reach you (great for load, fatal for analytics); 302 keeps every hit visible.
+**Follow-up:** Should the redirect be a 301 or a 302?
 
-**The deep dive to steer toward:** caching. It's read-heavy with a small hot set, so an LRU cache in front of the store absorbs almost everything. → [[architecture/02-building-blocks/02-caching/index|caching]]
+**Detail worth adding:** A 301 (permanent) is cached by the browser, so later clicks never reach your servers: great for load, fatal for click analytics. A 302 (temporary) brings every click back to you. Pick based on whether analytics is a requirement, which is why step 1 matters.
 
----
+**Revise:** [[backend/16-build-real-systems/01-a-url-shortener/index|A URL Shortener]], [[architecture/02-building-blocks/02-caching/index|Caching]].
 
-### Q2. [Intermediate→Advanced] 🔥 Design a rate limiter.
+</details>
 
-**Strong answer covers the algorithms and why you'd pick each:**
+### A rate limiter
+<!-- q: interview id="9bac1ddc" level="advanced" hot="2" -->
 
-| Algorithm | Behaviour | Trade |
-|---|---|---|
-| **Fixed window** | count per clock window | simple; **2× burst at the boundary** |
-| **Sliding window log** | timestamps of every request | exact; memory-heavy |
-| **Sliding window counter** | weighted blend of two windows | good approximation, cheap — usual choice |
-| **Token bucket** | tokens refill at a rate, burst up to capacity | **allows bursts deliberately** — best for APIs |
-| **Leaky bucket** | fixed outflow rate | smooths traffic, no bursts |
+Design a rate limiter.
 
-**The distributed part is the real question:** per-instance counters mean N instances allow N× the limit. Options: centralised Redis (a network hop on every request, and Redis becomes a dependency and a SPOF), or local counters with an approximate sync (faster, less exact). Say which you'd pick and why — for most APIs, Redis with a Lua script for atomicity is right; for extreme throughput, local buckets with periodic reconciliation.
+<details><summary>Strong answer</summary>
 
-**Details that score:** return `429` with `Retry-After` and `X-RateLimit-*` headers; decide fail-open vs fail-closed when Redis is down (fail-open for availability, fail-closed for abuse protection — *name the choice*); and rate-limit by API key, not IP, when you can, because NAT means many users share an IP.
+**Strong answer covers:**
 
-**You have this in the vault** — the token-bucket exercise in [[languages/01-java/02-jvm-and-concurrency/exercises/index|the concurrency exercises]]. Build it.
+- Fixed window: count per clock window; simple, but allows twice the limit in a burst across a boundary.
+- Sliding window log: store every request's timestamp; exact but memory-hungry. Sliding window counter: a weighted blend of two windows; cheap and close, the usual choice.
+- Token bucket: tokens refill at a steady rate and allow bursts up to the bucket size; best for APIs. Leaky bucket: a fixed outflow that smooths traffic.
+- The real question is distribution: counters per instance let N instances allow N times the limit, so use a shared store like Redis (atomic with a Lua script) or local buckets with periodic syncing.
+- Return `429` with `Retry-After` and rate-limit headers, and limit by API key rather than IP, because many users share an IP behind NAT.
 
----
+**Follow-up:** Redis goes down. Does your limiter let everything through or block everything?
 
-### Q3. [Advanced] 🔥 Design a news feed (Twitter/Instagram timeline).
+**Detail worth adding:** It's a deliberate choice, and you must name it. Fail open keeps the service available but drops abuse protection while Redis is out; fail closed protects you but turns a Redis outage into a full outage. Most public APIs fail open with a looser local limit as a backstop.
 
-**Strong answer covers the central tradeoff, which is the entire question — fan-out on write vs fan-out on read:**
+**Revise:** [[backend/03-api-engineering/06-rate-limiting-1/index|Rate Limiting 1]], [[backend/03-api-engineering/07-rate-limiting-2/index|Rate Limiting 2]].
 
-- **Fan-out on write (push)** — when you post, write into every follower's precomputed feed. Reads are trivially fast (one lookup). But a celebrity with 50M followers triggers 50M writes per post — the **hot key / celebrity problem**.
-- **Fan-out on read (pull)** — assemble the feed at read time by querying everyone you follow. Cheap writes, expensive reads, and it scales badly for users following thousands of accounts.
+</details>
 
-**The answer that separates candidates: a hybrid.** Push for normal users, pull for celebrities, merge at read time. That's what Twitter actually does, and knowing *why* — that the distribution of follower counts is extremely skewed, so no single strategy fits — is the insight.
+### A news feed
+<!-- q: interview id="9e8e1ce4" level="advanced" hot="2" -->
 
-**Deep dives available:** ranking vs chronological, pagination (**cursor-based, not offset** — offset pagination breaks when items are inserted, and gets slower with depth), and cache invalidation on edit/delete.
+Design a news feed, like a Twitter or Instagram timeline.
 
----
+<details><summary>Strong answer</summary>
 
-### Q4. [Intermediate] 🔥 When would you *not* use microservices?
+**Strong answer covers:**
 
-**Strong answer covers:** microservices trade **local complexity for distributed complexity**. You buy independent deploys, independent scaling, and team autonomy. You pay with network calls that fail, distributed transactions you now can't have, eventual consistency, distributed tracing, and an operational burden that needs a platform team.
+- The central trade-off is fan-out on write against fan-out on read.
+- Fan-out on write (push): when you post, write into every follower's precomputed feed; reads are one lookup, but a celebrity with 50 million followers triggers 50 million writes.
+- Fan-out on read (pull): build the feed when it's read by querying everyone you follow; cheap writes, expensive reads, and bad for people who follow thousands.
+- The answer is a hybrid: push for normal users, pull for celebrities, merged at read time.
+- Follower counts are extremely skewed, so no single strategy fits everyone.
 
-**Say the unpopular thing, because it's correct:** for a small team or an unproven product, **start with a modular monolith**. You can't draw correct service boundaries before you understand the domain, and wrong boundaries are far more expensive to fix once they're network calls instead of function calls. Extract services when you have a *specific* reason — a component with genuinely different scaling needs, or a team that's blocked on someone else's deploy cadence.
+**Follow-up:** How do you paginate the feed?
 
-**The pattern to name:** [[architecture/03-architectural-patterns/03-data-and-integration-patterns|strangler fig]] — extract incrementally behind a facade rather than rewriting.
+**Detail worth adding:** With a cursor ("items older than this ID"), not an offset. Offset pagination shows duplicates or skips items when new posts arrive while you scroll, and gets slower the deeper you go because the database still walks past every skipped row.
 
----
+**Revise:** [[architecture/05-case-studies/01-designing-real-systems|Designing Real Systems]].
 
-### Q5. [Intermediate] 🔥 Where would you cache, and what's the hardest part?
+</details>
 
-**Strong answer covers the layers:** browser → CDN → API gateway → application (in-process) → distributed cache (Redis) → database buffer pool. Each is cheaper and closer than the next.
+## Building blocks
 
-**Strategies:** cache-aside (lazy, most common), read-through, write-through (consistent, slower writes), write-behind (fast, risks loss).
+### When not to use microservices
+<!-- q: interview id="b26d0cfe" level="intermediate" hot="2" -->
 
-**The hardest part — and this is the answer:** **invalidation**. Then name the three failure modes, because they're what production actually throws at you:
-- **Stampede / thundering herd** — a hot key expires and 10,000 requests hit the database at once. Fix: a lock or single-flight so one request refills while others wait, plus jittered TTLs so keys don't expire together.
-- **Cache penetration** — repeated requests for a key that doesn't exist bypass the cache every time. Fix: cache the negative result, or a Bloom filter.
-- **Cache avalanche** — everything expires simultaneously (e.g. after a restart). Fix: jitter, warmup.
+When would you *not* use microservices?
 
----
+<details><summary>Strong answer</summary>
 
-### Q6. [Intermediate] Explain CAP correctly — and why most people quoting it are wrong.
+**Strong answer covers:**
 
-**Strong answer covers:** during a **network partition**, you must choose consistency or availability. That's the whole theorem, and it's narrower than the folklore.
+- Microservices trade local complexity for distributed complexity.
+- You gain independent deploys, independent scaling and team autonomy.
+- You pay with network calls that fail, no easy transactions across services, eventual consistency, distributed tracing, and an operational load that needs a platform team.
+- For a small team or an unproven product, start with a modular monolith: you can't draw good service boundaries before you understand the domain.
+- Extract a service for a specific reason: very different scaling needs, or a team blocked by someone else's deploys.
 
-**The three corrections that show you actually understand it:**
-1. **"CA" is not a real option.** Partitions are not something you choose to have — they happen. Any distributed system is either CP or AP.
-2. It says nothing about behaviour when there's **no** partition — which is nearly all the time. **PACELC** completes it: *if Partitioned, choose A or C; Else, choose Latency or Consistency.* That "else" branch is where systems actually live day to day, and it's why Dynamo-style stores are fast even when healthy.
-3. "Consistency" here is **linearizability**, not the C in ACID. Different word, different meaning.
+**Follow-up:** You've decided to extract a service from the monolith. How do you do it without a big rewrite?
 
-→ [[architecture/04-distributed-systems/02-theoretical-limits|theoretical limits]]
+**Detail worth adding:** The strangler fig pattern: put a facade in front, route one piece of functionality at a time to the new service, and remove it from the monolith once traffic has moved. Wrong boundaries are much cheaper to fix while they're function calls than once they're network calls.
 
----
+**Revise:** [[architecture/03-architectural-patterns/01-monolith-microservices-serverless/index|Monolith, Microservices, Serverless]], [[backend/12-microservices/01-service-boundaries-1/index|Service Boundaries 1]].
 
-### Q7. [Intermediate] How do you scale a database that's become the bottleneck?
+</details>
 
-**Strong answer covers the ladder, in order — and the order is the point:**
-1. **Measure first.** Which queries? `EXPLAIN` them. Most "we need to shard" problems are a missing index.
-2. **Indexes and query fixes** — including killing N+1s.
-3. **Caching** — take reads off the database entirely.
-4. **Vertical scaling** — genuinely underrated. Modern hardware is enormous and a bigger box costs less than an engineer-quarter.
-5. **Read replicas** — for read-heavy loads. Now you must handle **replication lag** and read-your-own-writes.
-6. **Partitioning/sharding** — last, because it costs you cross-shard joins, distributed transactions, rebalancing, and hot shards.
+### Where to cache
+<!-- q: interview id="06c2a2fa" level="intermediate" hot="2" -->
 
-**What scores:** "sharding is the last resort, not the first" plus a named shard-key concern (a poorly chosen key gives you a hot shard, and changing it later is a migration nightmare). → [[architecture/04-distributed-systems/13-partitioning|partitioning]]
+Where would you cache, and what's the hardest part?
 
----
+<details><summary>Strong answer</summary>
 
-### Q8. [Intermediate] 🔥 How do you design for failure?
+**Strong answer covers:**
 
-**Strong answer covers the patterns and, crucially, what each is *for*:**
-- **Timeouts** — the default is often infinite; that's how one slow dependency exhausts your thread pool.
-- **Retries with exponential backoff *and jitter*** — without jitter, retries synchronise into a thundering herd. Only retry idempotent operations.
-- **Circuit breaker** — after N failures, stop calling and fail fast. Prevents you from hammering a dying service and from tying up your own resources waiting.
-- **Bulkhead** — separate resource pools so one failing dependency can't consume every thread.
-- **Graceful degradation** — serve stale cache or a reduced feature set rather than an error.
-- **Backpressure** — reject work you can't handle instead of queueing forever. A queue that grows without bound is just a slower way to fail.
+- The layers: browser, CDN, API gateway, in-process in the app, a shared cache like Redis, and the database's own buffer pool.
+- Strategies: cache-aside (the most common), read-through, write-through (consistent but slower writes), write-behind (fast writes, risk of loss).
+- The hardest part is invalidation.
+- Stampede: a hot key expires and thousands of requests hit the database at once; let one request refill while the others wait, and add jitter to expiry times.
+- Penetration: repeated requests for keys that don't exist skip the cache every time; cache the "not found" result or use a Bloom filter.
 
-**The framing that lands:** the goal isn't preventing failure, it's **containing the blast radius**. Then mention testing it — chaos engineering, or at minimum a game day. → [[architecture/03-architectural-patterns/02-resilience-patterns/index|resilience patterns]]
+**Follow-up:** After a restart, the whole cache is empty and the database falls over. What happened, and how do you prevent it?
 
----
+**Detail worth adding:** A cache avalanche: every key is missing or expires at once, so all traffic lands on the database together. Prevent it with jittered expiry times so keys don't expire together, and by warming the cache (loading the hottest keys) before taking full traffic.
 
-### Q9. [Advanced] Design a system where correctness matters more than availability — say, payments.
+**Revise:** [[backend/09-caching/05-invalidation-1/index|Invalidation 1]], [[architecture/02-building-blocks/02-caching/index|Caching]].
 
-**Strong answer covers:** flip the usual defaults. Choose **CP**: refuse to process rather than risk a double-charge. Every operation gets an **idempotency key**. Use a **saga** with explicit compensating transactions rather than 2PC across services (2PC blocks if the coordinator dies, and holds locks the whole time). Maintain an **append-only ledger** as the source of truth — never mutate a balance in place; balances are derived from immutable entries, which makes every state reconstructible and auditable.
+</details>
 
-**Reconciliation is the part people forget:** an out-of-band job that compares your ledger against the provider's and flags divergence. Distributed systems drift; assume it and detect it rather than assuming correctness.
+### CAP, correctly
+<!-- q: interview id="53b59150" level="intermediate" hot="1" -->
 
-**Lead with your own experience** — you've built a direct-debit sandbox. Real domain experience beats a textbook answer every time.
+Explain the CAP theorem correctly, and say why most people who quote it get it wrong.
 
----
+<details><summary>Strong answer</summary>
 
-### Q10. [Intermediate] The interviewer says "now make it 10× bigger." What do you do?
+**Strong answer covers:**
 
-**Strong answer covers:** don't redesign — **find the first thing that breaks**. Walk the request path and name the constraint at each hop: is it the database's write throughput? Connection count? A single-instance component? The cache's memory? Fan-out amplification?
+- During a network partition, a system must choose between consistency and availability; that's the whole theorem.
+- "CA" isn't a real option: partitions happen whether you like it or not, so a distributed system is CP or AP.
+- The "C" is linearizability, not the C in ACID.
+- CAP says nothing about the normal case with no partition, which is almost all the time.
 
-**The behaviour they're grading:** identifying *the* bottleneck rather than uniformly scaling everything. Uniform scaling is what people do when they can't tell where the limit is. Then say what you'd measure to confirm before spending money.
+**Follow-up:** What does PACELC add?
 
-**A strong closer:** "and at 10× I'd want to know whether the traffic is uniform or bursty, because those need completely different answers" — bringing it back to requirements shows the framework wasn't just a ritual at the start.
+**Detail worth adding:** If Partitioned, choose Availability or Consistency; Else, choose Latency or Consistency. The "else" half is where systems live day to day: even when healthy, stronger consistency costs latency, which is why Dynamo-style stores are fast when nothing is wrong.
+
+**Revise:** [[architecture/01-system-design-fundamentals/04-cap-and-consistency|CAP and Consistency]], [[architecture/04-distributed-systems/02-theoretical-limits|Theoretical Limits]].
+
+</details>
+
+### Scaling a database bottleneck
+<!-- q: interview id="b5a70cf6" level="intermediate" hot="2" -->
+
+The database has become the bottleneck. How do you scale it?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Measure first: which queries? `EXPLAIN` them; most "we need to shard" problems are a missing index.
+- Fix indexes and queries, including N+1 query loops.
+- Cache to take reads off the database.
+- Scale vertically: underrated, because a bigger machine costs less than an engineer's quarter.
+- Add read replicas for read-heavy loads (now handling replication lag), and shard last of all.
+
+**Follow-up:** Why is sharding the last resort, and what's the riskiest decision in it?
+
+**Detail worth adding:** It costs you joins across shards, transactions across shards, rebalancing and operational complexity forever. The riskiest decision is the shard key: a poor one creates a hot shard that takes most of the traffic, and changing it later means moving all the data.
+
+**Revise:** [[architecture/02-building-blocks/03-databases-at-scale|Databases at Scale]], [[architecture/04-distributed-systems/13-partitioning|Partitioning]].
+
+</details>
+
+### Designing for failure
+<!-- q: interview id="66a2ec54" level="intermediate" hot="2" -->
+
+How do you design a system for failure?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Timeouts on every call: the default is often infinite, which is how one slow dependency eats your whole thread pool.
+- Retries with exponential backoff *and* jitter, and only for idempotent operations; without jitter, retries line up into a thundering herd.
+- A circuit breaker: after repeated failures, stop calling and fail fast, sparing both the dying service and your own resources.
+- Bulkheads: separate resource pools, so one failing dependency can't use up every thread.
+- Graceful degradation (stale cache, fewer features) and backpressure (reject work you can't handle instead of queueing forever).
+
+**Follow-up:** What's the actual goal, and how do you know your measures work?
+
+**Detail worth adding:** The goal isn't preventing failure but containing the blast radius, so one broken part doesn't take everything down. You only know it works by testing it: chaos experiments, or at least a game day where you break a dependency on purpose and watch.
+
+**Revise:** [[architecture/03-architectural-patterns/02-resilience-patterns/index|Resilience Patterns]].
+
+</details>
+
+### Payments, where correctness wins
+<!-- q: interview id="2614471d" level="advanced" hot="1" -->
+
+Design a system where correctness matters more than availability, such as payments.
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Flip the usual defaults and choose consistency: refuse to process rather than risk a double charge.
+- Every operation carries an idempotency key.
+- Across services, use a saga with explicit compensating steps rather than two-phase commit, which blocks if the coordinator dies and holds locks throughout.
+- Keep an append-only ledger as the source of truth: never change a balance in place; derive balances from immutable entries, so every state can be rebuilt and audited.
+
+**Follow-up:** What do people forget to add, even with all that?
+
+**Detail worth adding:** Reconciliation: a separate job that compares your ledger with the payment provider's records and flags differences. Distributed systems drift, through timeouts, webhooks that never arrived and manual fixes, so assume drift and detect it instead of assuming you're correct.
+
+**Revise:** [[backend/16-build-real-systems/02-payment-processing/index|Payment Processing]], [[backend/12-microservices/06-sagas-1/index|Sagas 1]].
+
+</details>
+
+### "Now make it ten times bigger"
+<!-- q: interview id="f7cfd5bf" level="intermediate" hot="1" -->
+
+The interviewer says, "Now make it ten times bigger." What do you do?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Don't redesign; find the first thing that breaks.
+- Walk the request path and name the limit at each hop: the database's write rate, connection count, a single-instance component, cache memory, fan-out.
+- Fix *the* bottleneck instead of scaling everything evenly, which is what people do when they can't tell where the limit is.
+- Say what you'd measure to confirm it before spending money.
+
+**Follow-up:** What one question would you ask before answering?
+
+**Detail worth adding:** "Is the traffic steady or bursty?" Ten times the average and ten times the peak need very different answers: steady load wants more capacity, bursts want queues, autoscaling and backpressure. Going back to requirements shows the framework wasn't a ritual you did once at the start.
+
+**Revise:** [[architecture/01-system-design-fundamentals/02-scalability-and-performance/index|Scalability and Performance]], [[backend/11-system-design/01-horizontal-scaling-1/index|Horizontal Scaling 1]].
+
+</details>

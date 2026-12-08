@@ -1,152 +1,178 @@
 ---
 id: 84f1bcd5-e401-4c20-9d91-60940b47da2e
+kind: interview-bank
 ---
 
-# Frontend Interview — JavaScript & TypeScript
+# Frontend Interview Questions: JavaScript and TypeScript
 
-The language round. **Every frontend and full-stack interview has one**, and it's the round most candidates under-prepare because they've been writing framework code rather than language code.
+Every frontend and full-stack interview has a language round, and it's the one people under-prepare, because they've been writing framework code instead of language code. These questions check that you know what JavaScript itself does: the event loop, closures, coercion, `this`, promises and memory, and what TypeScript does and doesn't promise.
 
-From [[frontend/index|frontend]], [[backend/frameworks/node/index|the Node runtime]], and [[programming-fundamentals/index|programming fundamentals]].
+## How JavaScript runs
 
----
+### The event loop
+<!-- q: interview id="0bc50940" level="beginner" hot="2" -->
 
-### Q1. [Beginner→Intermediate] 🔥 Explain the event loop.
+Explain the event loop.
 
-**Strong answer covers:** JavaScript has **one** thread for your code. The runtime keeps a **call stack**; when the stack empties, the event loop pulls work from queues and pushes it on. Async APIs (timers, network, I/O) are handled *outside* the JS thread — by the browser or by libuv in Node — and their callbacks are queued when ready.
+<details><summary>Strong answer</summary>
 
-**Details that matter:**
-- **Two queues, not one.** **Microtasks** (promise callbacks, `queueMicrotask`, `MutationObserver`) drain **completely** after each macrotask. **Macrotasks** (timers, I/O, events) run one per tick. So a promise chain always resolves before a `setTimeout(…, 0)` queued earlier.
-- **A microtask that queues another microtask starves the macrotask queue** — an infinite promise loop freezes the page in a way an infinite `setTimeout` doesn't.
-- **`setTimeout(fn, 0)` is not "immediately"** — it's "after the current stack unwinds, and no sooner than the clamped minimum" (~4ms for nested timers in browsers).
-- **Blocking is blocking.** A 500ms synchronous loop freezes rendering, input and everything else. That's what Web Workers exist for.
+**Strong answer covers:**
 
-**The senior point:** *asynchronous* is not *parallel*. One thread, interleaved. Which is why a CPU-bound task needs a Worker (browser) or a worker thread / separate process (Node), and why `Promise.all` doesn't make anything faster unless the work was already off-thread — it just stops you awaiting sequentially → [[languages/06-python/12-concurrency-and-the-gil|the same argument in Python]].
+- Your code runs on one thread with one call stack; when the stack empties, the event loop takes the next job from a queue.
+- Timers, network and file I/O are handled outside the JS thread (by the browser, or libuv in Node), and their callbacks are queued when ready.
+- There are two kinds of queue: microtasks (promise callbacks, `queueMicrotask`) drain completely after each macrotask; macrotasks (timers, I/O, events) run one per turn.
+- So a promise callback always runs before a `setTimeout(…, 0)` queued earlier, and `setTimeout(fn, 0)` means "after the current stack, and no sooner than a clamped minimum", not "now".
+- A long synchronous loop blocks everything, rendering and input included; that's what Web Workers are for.
 
----
+**Follow-up:** Does `Promise.all` make CPU-heavy work faster?
 
-### Q2. [Intermediate] 🔥 What's a closure, and where have you actually used one?
+**Detail worth adding:** No. Asynchronous isn't parallel: it's one thread taking turns. `Promise.all` only helps when the work already happens off the thread, like network calls, by letting them wait at the same time. CPU-bound work needs a Worker in the browser or a worker thread or separate process in Node. And a microtask that keeps queuing microtasks starves the macrotask queue, freezing the page in a way an endless `setTimeout` chain doesn't.
 
-**Strong answer covers:** a function bundled with the scope it was created in, keeping those variables alive after the enclosing function returns.
+**Revise:** [[backend/01-foundations/07-runtime-and-concurrency-models-2/index|Runtime and Concurrency Models 2: The Event Loop, Measured]], [[backend/01-foundations/08-runtime-and-concurrency-models-3/index|Runtime and Concurrency Models 3: Node's Hidden Queues]].
 
-```js
-function counter() {
-  let n = 0;                 // captured
-  return () => ++n;
-}
-```
+</details>
 
-**Where they genuinely show up** — and having a real example is what separates a memorised answer:
-- **Module privacy** — variables reachable only through the returned functions
-- **Event handlers and callbacks** capturing the props/state of the render that created them
-- **`useState`** — React's hook state lives in a closure over the fibre, which is *why* hooks can't be called conditionally
-- **Debounce and throttle** — the pending timer id lives in the closure
+### Promises and concurrent work
+<!-- q: interview id="8453dfa6" level="intermediate" hot="1" -->
 
-**The trap to raise unprompted — stale closures:**
-```js
-useEffect(() => {
-  const id = setInterval(() => setCount(count + 1), 1000);   // ✗ always 0 + 1
-  return () => clearInterval(id);
-}, []);                                                       // captured the FIRST count
-```
-Fix with the updater form `setCount(c => c + 1)`, or add the dep. **This is the single most common React bug caused by a language feature**, and it's the same late-binding trap as [[languages/06-python/04-functions-and-scope|Python's loop closures]].
+Explain promises and `async`/`await`. How do you run several pieces of async work at once?
 
----
+<details><summary>Strong answer</summary>
 
-### Q3. [Intermediate] 🔥 `==` vs `===`, and what actually surprises people.
+**Strong answer covers:**
 
-**Strong answer covers:** `===` compares without coercion; `==` coerces first via a documented but unintuitive algorithm. **Use `===`**, with the one idiomatic exception below.
+- A promise stands for a future value and is pending, fulfilled or rejected; `async`/`await` is syntax over it, and `await` hands control back to the event loop.
+- `await Promise.all([fetchA(), fetchB()])` runs both at once; awaiting them one after another takes twice as long.
+- `Promise.all` rejects on the first failure while the others keep running; `Promise.allSettled` gives you every result.
+- `await` inside a `for` loop is sequential; `.map` plus `Promise.all` is concurrent.
+- Every network call needs a timeout, through `AbortController`, and an unhandled rejection crashes a modern Node process.
 
-**Details that matter:**
-- `null == undefined` is **true**; `null === undefined` is false. So `if (x == null)` is the idiomatic "null or undefined" check, and it's the one legitimate use of `==`
-- `NaN !== NaN`. Test with `Number.isNaN`, and note `isNaN("foo")` is `true` because it coerces — `Number.isNaN` doesn't
-- `0 == "0"` true, `0 == []` true, `"0" == []` **false** — three coercions, no transitivity
-- `typeof null === "object"` — a bug from 1995, unfixable for compatibility
-- **Objects compare by reference.** `{} === {}` is false → [[programming-fundamentals/05-variables-and-types|reference vs value]]
+**Follow-up:** You need to fetch 10,000 URLs. What goes wrong with `Promise.all(urls.map(fetch))`?
 
-**The senior point:** this is trivia *unless* you can say why it matters — coercion bugs surface at boundaries where data arrives as strings (query params, form inputs, env vars, JSON). **Parse at the boundary**, then the rest of your code never faces the question.
+**Detail worth adding:** It starts all 10,000 at once: thousands of open sockets, rate limits hit, memory spikes, and the server may treat you as an attack. Cap the concurrency, for example a pool of 10 workers pulling from the list, or a library like `p-limit`. It's the same mistake as unbounded fan-out in Python's asyncio, and seeing that it's one bug in two languages is what a strong answer sounds like.
 
----
+**Revise:** [[backend/01-foundations/07-runtime-and-concurrency-models-2/index|Runtime and Concurrency Models 2]], [[languages/06-python/17-asyncio-in-depth|asyncio in depth]].
 
-### Q4. [Intermediate] What is `this`, and how do the rules resolve?
+</details>
 
-**Strong answer covers:** in a normal function, `this` is determined by **how the function is called**, not where it's defined. Four rules, in precedence order: `new` binding → explicit (`call`/`apply`/`bind`) → method call (the object before the dot) → default (`undefined` in strict mode/modules, `globalThis` otherwise).
+### Memory and leaks
+<!-- q: interview id="82d762ba" level="advanced" hot="1" -->
 
-**Arrow functions have no `this` of their own** — they close over the enclosing lexical scope, which is why they're correct for callbacks and wrong as object methods or constructors.
+How does JavaScript manage memory, and how do frontend apps leak it?
 
-**The classic failure:**
-```js
-const obj = { name: "x", greet() { setTimeout(function () { console.log(this.name); }, 0); } };
-// undefined — the timer calls it with no receiver
-```
-Fix: arrow function, or `.bind(this)`.
+<details><summary>Strong answer</summary>
 
-**The senior point:** modern code largely sidesteps this by using arrows and modules. Being able to *read* it still matters — you'll meet it in older codebases and library internals.
+**Strong answer covers:**
 
----
+- A tracing garbage collector keeps anything reachable from a root, and is generational, with a fast area for short-lived objects.
+- Event listeners not removed when a component unmounts keep the handler's closure, and everything it captured, alive.
+- Timers and intervals that are never cleared.
+- Detached DOM nodes that JavaScript still references.
+- Caches and module-level arrays that only grow, and closures capturing far more than they need.
 
-### Q5. [Intermediate] 🔥 What does TypeScript actually give you, and what doesn't it?
+**Follow-up:** How would you find a leak?
 
-**Strong answer covers:** compile-time structural type checking that **erases entirely** at runtime. It catches type errors before execution and drives editor tooling. It does **not** validate data at runtime.
+**Detail worth adding:** In Chrome DevTools, take heap snapshots before and after repeating the same interaction a few times, compare the retained sizes, and look for detached nodes and objects that keep growing. A memory line that climbs with each repeat in the Performance panel is the signal. In React, the effect's cleanup function is the fix, and StrictMode's double mount exists to expose a missing one.
 
-**The consequence that matters most:**
-```ts
-const user: User = await res.json();   // ✗ a lie — `any` cast to User
-```
-**Nothing checked that.** If the API changed, you have a `User`-shaped hole and a crash somewhere unrelated. **Validate at the boundary** with `zod`/`valibot`, then the type is earned rather than asserted → [[backend/frameworks/fastapi/01-fastapi|the same argument for Pydantic]].
+**Revise:** [[programming-fundamentals/15-how-types-actually-work|How Types Actually Work]].
 
-**Details that matter:**
-- **Structural, not nominal** — anything with the right shape satisfies the type. Two unrelated interfaces with identical members are interchangeable
-- **`any` disables checking and spreads.** Prefer `unknown`, which forces you to narrow
-- **Narrowing** via `typeof`, `instanceof`, `in`, and custom type guards (`x is Foo`)
-- **Generics** for relating input and output types; `keyof`, mapped and conditional types for the library-level work
-- **`strict` is worth the cost**, especially `strictNullChecks` — that flag alone eliminates a whole bug class
+</details>
 
-**The senior point:** TypeScript's value is proportional to how much it's told. A codebase full of `any` and `as` casts has the build cost and none of the benefit.
+## The language itself
 
----
+### Closures
+<!-- q: interview id="8029dbb0" level="intermediate" hot="2" -->
 
-### Q6. [Intermediate] Explain promises, `async/await`, and how you handle concurrent work.
+What's a closure, and where have you actually used one?
 
-**Strong answer covers:** a promise is an object representing a future value in one of three states. `async/await` is syntax over the same machinery — `await` suspends the function and yields to the event loop.
+<details><summary>Strong answer</summary>
 
-```js
-const [a, b] = await Promise.all([fetchA(), fetchB()]);   // concurrent
-const a = await fetchA(); const b = await fetchB();       // sequential — 2x slower
-```
+**Strong answer covers:**
 
-**Details that matter:**
-- **`Promise.all` rejects on the first failure** and the others keep running unawaited. `Promise.allSettled` when you want every result
-- `Promise.race` (first to settle) vs `Promise.any` (first to *fulfil*)
-- **An unhandled rejection crashes a Node process** by default in modern versions
-- `await` in a `for` loop is sequential. `.map` + `Promise.all` is concurrent — **and needs a concurrency cap** for large arrays, or you open 10,000 sockets
-- **Every network call needs a timeout** — `AbortController` in the browser and Node
+- A closure is a function bundled with the variables of the scope it was created in, which stay alive after the outer function returns.
+- Example: `function counter() { let n = 0; return () => ++n; }`; each returned function keeps its own `n`.
+- Real uses: private variables in a module, event handlers that capture the props of the render that made them, and debounce or throttle, where the pending timer ID lives in the closure.
+- React hooks depend on it: hook state lives in a closure, which is part of why hooks can't be called conditionally.
 
-**The senior point:** this is the same set of mistakes as [[languages/06-python/17-asyncio-in-depth|asyncio]] — sequential awaits masquerading as concurrency, and unbounded fan-out. **Recognising that they're the same bug in two languages is what a strong answer sounds like.**
+**Follow-up:** What's a stale closure? Show the bug and the fix.
 
----
+**Detail worth adding:** In `useEffect(() => { const id = setInterval(() => setCount(count + 1), 1000); return () => clearInterval(id); }, [])`, the callback captured `count` from the first render, so it sets 0 + 1 forever. Fix it with the updater form `setCount(c => c + 1)`, or by adding `count` to the dependencies. It's the most common React bug caused by a language feature, and the same late-binding trap as Python closures in a loop.
 
-### Q7. [Advanced] How does JavaScript manage memory, and how do you leak?
+**Revise:** [[programming-fundamentals/08-functions|Functions]], [[frontend/frameworks/react/01-the-react-model|The React Model]].
 
-**Strong answer covers:** a tracing garbage collector, generational, with a fast nursery for short-lived objects. Anything **reachable** from a root is retained.
+</details>
 
-**The leaks that actually happen in frontend code:**
-- **Listeners not removed** on unmount — the handler's closure retains the whole component scope
-- **Timers/intervals not cleared**
-- **Detached DOM nodes** still referenced by JS
-- **Unbounded caches and module-level arrays** that only grow
-- **Closures capturing more than intended** — one small callback pinning a large object
+### == versus ===
+<!-- q: interview id="6e43b85c" level="intermediate" hot="2" -->
 
-**How you'd find one:** Chrome DevTools → Memory → heap snapshots at three points, compare retained size, look for detached nodes. The Performance panel's memory line going up-and-to-the-right across repeated interactions is the signal.
+What's the difference between `==` and `===`, and what actually surprises people?
 
-**The senior point:** the cleanup function in `useEffect` exists for precisely this, and StrictMode's double-invoke in development is designed to expose a missing one.
+<details><summary>Strong answer</summary>
 
----
+**Strong answer covers:**
+
+- `===` compares without converting types; `==` converts first, using rules that are documented but surprising, so use `===`.
+- The one fair use of `==`: `x == null` is true for both `null` and `undefined`.
+- `NaN !== NaN`; test with `Number.isNaN`, because the global `isNaN("foo")` converts and returns true.
+- `0 == "0"` and `0 == []` are true but `"0" == []` is false, so `==` isn't even transitive; and `typeof null` is `"object"`, a 1995 bug kept for compatibility.
+- Objects compare by reference, so `{} === {}` is false.
+
+**Follow-up:** Why does this matter in real code rather than as trivia?
+
+**Detail worth adding:** Coercion bugs appear where data arrives as strings: query parameters, form inputs, environment variables, JSON. Parse and convert at that boundary (turn `"3"` into `3`, `"false"` into `false`) and the rest of your code never meets the question.
+
+**Revise:** [[frontend/01-foundations/03-javascript-basics|JavaScript Basics]], [[programming-fundamentals/05-variables-and-types|Variables and Types]].
+
+</details>
+
+### What `this` refers to
+<!-- q: interview id="fc3e0cd1" level="intermediate" hot="1" -->
+
+What is `this` in JavaScript, and how is it decided?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- In a normal function, `this` depends on *how* the function is called, not where it's written.
+- Four rules, strongest first: called with `new`; set explicitly with `call`, `apply` or `bind`; called as a method (the object before the dot); otherwise the default (`undefined` in strict mode and modules).
+- Arrow functions have no `this` of their own; they use the surrounding scope's, which is right for callbacks and wrong for object methods or constructors.
+- The classic bug: inside `greet() { setTimeout(function () { console.log(this.name) }, 0) }` the timer calls the function with no object, so `this.name` is undefined.
+
+**Follow-up:** How do you fix that `setTimeout` bug, and why does modern code rarely hit it?
+
+**Detail worth adding:** Use an arrow function, which keeps `greet`'s `this`, or `.bind(this)`. Modern code with arrow functions, modules and fewer classes sidesteps most of it, but you still need to read it in older codebases and library internals.
+
+**Revise:** [[programming-fundamentals/13-objects-and-classes|Objects and Classes]].
+
+</details>
+
+### What TypeScript gives you
+<!-- q: interview id="431f0fa4" level="intermediate" hot="2" -->
+
+What does TypeScript actually give you, and what doesn't it?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Type checking at compile time, which is erased completely at runtime; it catches type errors early and powers editor tooling.
+- It's structural, not nominal: anything with the right shape fits the type.
+- `any` turns checking off and spreads; prefer `unknown`, which forces you to narrow with `typeof`, `instanceof`, `in` or a custom type guard.
+- Generics relate input and output types; `strict` mode, especially `strictNullChecks`, removes a whole class of bugs.
+- It does *not* check data at runtime.
+
+**Follow-up:** What's wrong with `const user: User = await res.json()`?
+
+**Detail worth adding:** It's a lie: `res.json()` returns `any`, so nothing checked the shape. If the API changes you have a `User`-shaped hole that crashes somewhere unrelated. Validate at the boundary with a schema library such as zod or valibot, so the type is earned, not asserted. A codebase full of `any` and `as` casts pays TypeScript's build cost and gets none of its benefit.
+
+**Revise:** [[programming-fundamentals/15-how-types-actually-work|How Types Actually Work]], [[backend/frameworks/node/01-env-validation|Env validation]].
+
+</details>
 
 ## Related
 <!-- bite: fab30933-bea5-4e60-8925-b9137c337b26 -->
-- [[frontend/interview/01-react-rendering-and-performance|React, rendering & performance]]
-- [[frontend/interview/03-state-data-and-architecture|State, data & architecture]]
-- [[backend/frameworks/node/index|the Node runtime]] — the event loop, server-side
+- [[frontend/interview/01-react-rendering-and-performance|React, rendering and performance]]
+- [[frontend/interview/03-state-data-and-architecture|State, data and architecture]]
+- [[backend/frameworks/node/index|The Node runtime]]: the event loop, server-side
 - [[backend/interview/02-node-runtime-and-api|Node interview prep]]
-
-*Source: [reference] — the language round, assembled Aug 2026.*

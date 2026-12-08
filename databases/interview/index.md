@@ -1,3 +1,8 @@
+---
+id: c4c1ef44-098e-45d9-838c-eae2797e39b5
+kind: reference
+---
+
 # Databases — Interview Prep
 
 From [[databases/sql-reference|sql-reference]], [[databases/database-design-reference|database-design-reference]], [[databases/nosql-reference|nosql-reference]] — and now backed by the [[databases/index|numbered course]], whose notes 04 (indexes), 07 (the optimiser), 08 (isolation) and 09 (MVCC) cover exactly what this round asks about.

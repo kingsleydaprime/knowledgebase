@@ -1,155 +1,465 @@
 ---
 id: 7d797e78-6fd6-4c3b-9f01-d8fadd520382
+kind: interview-bank
 ---
 
-# The Web3 Round
+# Web3 Interview Questions: The Round
 
-**[Intermediate → Advanced]** — the questions that come up, what a strong answer covers, and the detail that separates memorised from understood. 🔥 marks the ones asked constantly.
+These questions test three things: whether you think like an attacker by default, whether you understand the machine underneath Solidity, and whether you're honest about what blockchains are good and bad at. Interviewers want calibration, not enthusiasm.
 
 ## Fundamentals
-<!-- bite: 213d95f3-1f68-49bd-9c52-25f7d15a877c -->
 
-**🔥 Q: What problem does a blockchain actually solve?**
+### What a blockchain solves
+<!-- q: interview id="1bf548e0" level="intermediate" hot="2" -->
 
-**A strong answer covers:** not double-spending — *ordering*. Detecting a conflicting spend is trivial; agreeing globally on which came first, with no trusted clock and no authority, is the hard part. Add open membership and you get the Sybil problem: votes can't be counted per identity because identities are free. So influence is tied to something costly — work or stake.
+What problem does a blockchain actually solve?
 
-**The detail worth adding:** every cryptographic primitive Bitcoin used existed by 1998. **The contribution was economic, not cryptographic** — making the right to write costly enough that lying costs more than it earns → [[web3/01-foundations/02-the-double-spend-problem|the double-spend problem]].
+<details><summary>Strong answer</summary>
 
-**🔥 Q: When would you *not* use a blockchain?**
+**Strong answer covers:**
 
-**A strong answer covers:** almost always. If any party could be trusted to run the database, use a database — it's faster, cheaper, private and fixable. Blockchains buy exactly one property: no administrator.
+- Not double-spending as such, but *ordering*: spotting two conflicting spends is easy; agreeing worldwide on which came first, with no trusted clock or authority, is hard.
+- With open membership you also get the Sybil problem: you can't count votes per identity, because identities are free to make.
+- So influence is tied to something costly: computing work (proof of work) or money locked up (proof of stake).
+- Lying then costs more than it earns.
 
-**The detail worth adding:** the sharpest follow-up is about **data origin**. A chain guarantees a record wasn't altered, not that it was ever true. Supply chain provenance fails on this — someone scans a QR onto a pallet and the lie becomes permanent → [[web3/08-the-honest-assessment/01-what-blockchains-are-actually-good-for|what blockchains are good for]].
+**Follow-up:** Every cryptographic tool Bitcoin used existed by 1998. So what was new?
 
-**Q: UTXO vs account model?**
+**Detail worth adding:** The contribution was economic, not cryptographic: making the right to write to the ledger expensive enough that honest behaviour is the profitable one. Hashing, signatures and Merkle trees were old; tying them to an incentive was the invention.
 
-**A strong answer covers:** UTXO has no stored balances — value is discrete unspent outputs, consumed whole, with change. Accounts are a mutable map. UTXO parallelises (disjoint outputs don't conflict) and gets replay protection free. Accounts are natural for stateful contracts, and need a nonce precisely *because* they lost that property.
+**Revise:** [[web3/01-foundations/02-the-double-spend-problem|The Double-Spend Problem]].
 
-**The detail worth adding:** Ethereum's sequential execution is a direct consequence, and Solana's declared-account model is an attempt to recover UTXO's parallelism inside an account model → [[web3/01-foundations/04-blocks-chains-and-state|state models]].
+</details>
 
-**Q: What did the Merge change?**
+### When not to use a blockchain
+<!-- q: interview id="41a7a1fc" level="intermediate" hot="2" -->
 
-**A strong answer covers:** consensus only — PoW to PoS. ~99.95% less energy, much lower issuance. **No throughput change.** Anyone who expected it to make Ethereum fast or cheap misunderstood what it was.
+When would you *not* use a blockchain?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Almost always.
+- If any party could be trusted to run the database, use a database: faster, cheaper, private, and you can fix mistakes.
+- A blockchain buys exactly one property: no administrator.
+- That property is worth its cost only when the parties truly can't agree on anyone to trust.
+
+**Follow-up:** A client wants to track food supply chains "on the blockchain" so records can't be faked. What's the flaw?
+
+**Detail worth adding:** The chain guarantees a record wasn't *changed* after it was written, not that it was ever *true*. Someone scans a QR code onto a pallet of the wrong goods and the lie becomes permanent. Where data comes from in the real world is the weak point, and a chain does nothing for it.
+
+**Revise:** [[web3/08-the-honest-assessment/01-what-blockchains-are-actually-good-for|What Blockchains Are Actually Good For]].
+
+</details>
+
+### UTXO versus accounts
+<!-- q: interview id="d1acb56f" level="intermediate" hot="1" -->
+
+What's the difference between the UTXO model and the account model?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- UTXO (Bitcoin) stores no balances: value sits in separate unspent outputs, each spent whole, with change sent back.
+- The account model (Ethereum) is a map of addresses to balances and state that changes in place.
+- UTXO runs in parallel easily, since transactions spending different outputs can't conflict, and it protects against replays for free.
+- Accounts suit contracts with state, but need a nonce on each transaction precisely because they lost that replay protection.
+
+**Follow-up:** How does this explain Ethereum running transactions one at a time, and what did Solana do about it?
+
+**Detail worth adding:** With shared mutable accounts, any transaction might touch any state, so Ethereum executes them in order. Solana makes each transaction declare up front which accounts it will touch, so transactions with no accounts in common run in parallel: an attempt to win back UTXO's parallelism inside an account model.
+
+**Revise:** [[web3/01-foundations/04-blocks-chains-and-state|Blocks, Chains and State]].
+
+</details>
+
+### What the Merge changed
+<!-- q: interview id="d82a2151" level="beginner" hot="1" -->
+
+What did Ethereum's Merge change?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Only consensus: from proof of work to proof of stake.
+- About 99.95% less energy.
+- Much lower issuance of new ether.
+- No change to throughput or fees.
+
+**Follow-up:** So what *does* make Ethereum cheaper to use?
+
+**Detail worth adding:** Rollups. They run transactions off the main chain and post compressed data or proofs back to it, and changes like blobs (EIP-4844) made posting that data cheap. Anyone who expected the Merge to make Ethereum fast or cheap misunderstood what it was.
+
+**Revise:** [[web3/05-beyond-ethereum/02-layer-2s-and-rollups|Layer 2s and Rollups]].
+
+</details>
 
 ## The EVM
-<!-- bite: 908a60ba-f284-43a5-b22f-ee72bd6c7e89 -->
 
-**🔥 Q: Walk me through storage, memory and calldata.**
+### Storage, memory and calldata
+<!-- q: interview id="040cdf1b" level="intermediate" hot="2" -->
 
-**A strong answer covers:** storage is persistent, ~20,000 gas to create a slot, 2,100 to read cold. Memory is per-call, ~3 gas, quadratic when it expands. Calldata is read-only transaction input, cheapest to read.
+Walk me through storage, memory and calldata in the EVM.
 
-**The detail worth adding — this is the real question:** assigning a storage struct to a `memory` local makes a **copy**, so mutating it writes nothing on-chain. It compiles, it runs, it silently does nothing. `storage` locals are references; `memory` from storage is a copy → [[web3/03-smart-contracts-with-solidity/03-storage-memory-calldata|storage/memory/calldata]].
+<details><summary>Strong answer</summary>
 
-**Q: Why does gas exist?**
+**Strong answer covers:**
 
-**A strong answer covers:** the halting problem. You can't decide whether a program terminates, and on a network where every node executes everything, an infinite loop is a DoS. Gas converts an undecidable question into an economic one — bound the budget instead of proving termination. It also prices resources: storage burdens every node forever, so it costs far more than arithmetic.
+- Storage persists between calls and is expensive: about 20,000 gas to create a slot, 2,100 to read one cold.
+- Memory lasts one call and is cheap (about 3 gas a word), but its cost grows quadratically as it expands.
+- Calldata is the transaction's read-only input, the cheapest to read.
+- A `storage` local variable is a reference to the slot; a `memory` local copied from storage is a separate copy.
 
-**The detail worth adding:** **a revert refunds state but not gas.** That asymmetry is what makes spam expensive → [[web3/02-ethereum-and-the-evm/03-gas-and-fees|gas and fees]].
+**Follow-up:** A function loads a struct from storage into a `memory` variable, changes a field and returns. What happened on-chain?
 
-**Q: What does `DELEGATECALL` do, and why is it dangerous?**
+**Detail worth adding:** Nothing. The function changed a copy in memory, which disappears when the call ends. It compiles, runs and silently does nothing, which is why this is the real question behind the definitions. Declare the local as `storage` to change the stored struct.
 
-**A strong answer covers:** runs another contract's code in *your* storage context, with your `msg.sender` and `msg.value`. It's how libraries and every proxy work. Dangerous because the callee can write any of your storage slots — so delegating to untrusted code is total compromise.
+**Revise:** [[web3/03-smart-contracts-with-solidity/03-storage-memory-calldata|Storage, Memory and Calldata]].
 
-## Solidity and security
-<!-- bite: 0e68abd8-be1d-44aa-b40e-42c2b0c0a83b -->
+</details>
 
-**🔥 Q: Explain reentrancy and how you'd prevent it.**
+### Why gas exists
+<!-- q: interview id="9c5cda2c" level="intermediate" hot="1" -->
 
-**A strong answer covers:** an external call transfers control; if state wasn't updated first, the callee re-enters and sees stale state. Fix with Checks-Effects-Interactions — update state before calling out — plus a `nonReentrant` guard as backup.
+Why does gas exist?
 
-**The detail worth adding, and this is what separates candidates:** the **three variants**. Cross-function (the guard is on `withdraw` but not on `transfer`, which reads the same state). Cross-contract (each contract's guard holds; the system invariant doesn't). **Read-only** (re-entering a `view` function during your inconsistent window, so a *different* protocol reads a wrong price). And: `.transfer()`'s 2300-gas stipend is **not** the answer — it breaks smart-contract wallets and gas costs get repriced → [[web3/04-smart-contract-security/02-reentrancy|reentrancy]].
+<details><summary>Strong answer</summary>
 
-**🔥 Q: Where has most of the money actually been lost?**
+**Strong answer covers:**
 
-**A strong answer covers:** **not reentrancy.** Access control and operational failures dominate — Ronin ($625M) was compromised keys and stale permissions; Parity ($280M) was an uninitialised library. Then oracle manipulation, then bridges. Bridges alone account for the majority of the largest losses.
+- The halting problem: you can't tell in general whether a program will finish.
+- Every node runs every transaction, so an endless loop would be a denial-of-service attack on the whole network.
+- Gas turns an unanswerable question into an economic one: instead of proving a program stops, you cap its budget.
+- It also prices resources: storage burdens every node forever, so it costs far more than arithmetic.
 
-**The detail worth adding:** this reframes what security work is. The field's attention goes to clever vulnerability classes; **the losses come from operations, key management, and trusting a manipulable number** → [[web3/04-smart-contract-security/08-case-studies|case studies]].
+**Follow-up:** A transaction reverts. What happens to the gas it used?
 
-**🔥 Q: How would a flash loan break my protocol?**
+**Detail worth adding:** It's still paid. A revert undoes the state changes but not the gas spent. That asymmetry is what makes spam expensive: an attacker can't flood the network with failing transactions for free.
 
-**A strong answer covers:** capital is rentable for the duration of one transaction with no collateral. So **any check based on a balance, share of supply, vote weight, or spot price is defeated for a fee.** "Only large holders can do this" is not a security control.
+**Revise:** [[web3/02-ethereum-and-the-evm/03-gas-and-fees|Gas and Fees]].
 
-**The detail worth adding:** the classic form is manipulating an AMM's reserve ratio — which *is* its price — then calling a protocol that reads it as truth. Defences: real oracles with staleness checks, TWAPs (with the caveat that thin pools are cheap to hold), sanity bounds, or **designing so you never need an external price at all**, which is what Uniswap's core does → [[web3/04-smart-contract-security/05-oracle-and-price-manipulation|price manipulation]].
+</details>
 
-**Q: `tx.origin` vs `msg.sender`?**
+### DELEGATECALL
+<!-- q: interview id="568220dc" level="advanced" hot="1" -->
 
-**A strong answer covers:** `msg.sender` is the immediate caller; `tx.origin` is the EOA that started the chain. **Never use `tx.origin` for auth** — any contract the owner is tricked into calling can then call yours and pass the check.
+What does `DELEGATECALL` do, and why is it dangerous?
 
-**Q: Why is `private` not private?**
+<details><summary>Strong answer</summary>
 
-**A strong answer covers:** it's a compiler visibility modifier. Storage is readable by anyone via `eth_getStorageAt`, and bytecode is public. There is no confidentiality on a public chain.
+**Strong answer covers:**
 
-**Q: What breaks when you upgrade a proxy?**
+- It runs another contract's code in *your* contract's storage.
+- `msg.sender` and `msg.value` stay those of your caller.
+- It's how libraries and every proxy contract work.
+- It's dangerous because the code you delegate to can write any of your storage slots, so delegating to untrusted code hands it everything.
 
-**A strong answer covers:** storage layout. The implementation's declaration order decides which of the *proxy's* slots it reads — so reordering, retyping or removing a variable makes new code read old data as something else. Rules: append only, reserve `__gap`, use ERC-1967 slots for proxy metadata, and **diff the layout in CI**.
+**Follow-up:** What rule keeps `DELEGATECALL` safe in practice?
 
-**The detail worth adding:** `_disableInitializers()` in the implementation's constructor. Skipping it is the Parity freeze — anyone initialises the implementation, becomes its owner, and bricks every proxy → [[web3/03-smart-contracts-with-solidity/08-upgradeability-and-proxies|proxies]].
+**Detail worth adding:** Only delegate to code you control and have audited, at an address users can't choose, and treat changing that address as a governance action (a timelock, a multisig). Never delegate to an address passed in by a caller, which is a one-line total compromise.
 
-**Q: How do you test a contract?**
+**Revise:** [[web3/03-smart-contracts-with-solidity/08-upgradeability-and-proxies|Upgradeability and Proxies]].
 
-**A strong answer covers:** Foundry. Unit tests, then **fuzz tests by default** (one line, and it tries zero, one wei, and max), then **invariant tests** — state a property that must hold under any call sequence and let the fuzzer attack it. Fork tests against real mainnet integrations. Slither in CI.
+</details>
 
-**The detail worth adding:** invariants are what catch multi-step exploits, where each individual call is fine and the combination isn't. **That's the class unit tests structurally cannot find** → [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|testing]].
+## Security
 
-## Building
-<!-- bite: 182ae57d-5a23-4d99-812b-0827fd4bc06f -->
+### Reentrancy
+<!-- q: interview id="70add2f9" level="advanced" hot="2" -->
 
-**🔥 Q: How do you show a user their transaction history?**
+Explain reentrancy and how you'd prevent it.
 
-**A strong answer covers:** you can't ask the chain. There's no query language — it answers point lookups and log queries over bounded ranges. **You need an indexer**: replay logs into Postgres, serve from there. The Graph, Ponder, or a prebuilt provider API.
+<details><summary>Strong answer</summary>
 
-**The detail worth adding:** **reorgs.** An indexed block can be un-happened, so you either wait for finality or track block hashes and unwind on mismatch. Ignoring `log.removed` is the standard bug in hand-rolled indexers → [[web3/06-building-dapps/04-indexing-and-events|indexing]].
+**Strong answer covers:**
 
-**Q: What states does a transaction have?**
+- An external call hands control to the other contract; if your state wasn't updated first, it can call back in and see the old state, for example withdrawing again before its balance was set to zero.
+- Fix it with Checks-Effects-Interactions: check, update your state, *then* call out.
+- Add a `nonReentrant` guard as a backup.
+- `.transfer()`'s 2,300-gas limit is not the answer: it breaks smart-contract wallets, and gas prices of operations get changed.
 
-**A strong answer covers:** idle, awaiting signature, rejected, pending, mined-success, **mined-and-reverted**, dropped, replaced — and success is still reorg-able briefly.
+**Follow-up:** You've put `nonReentrant` on `withdraw`. How can reentrancy still get you?
 
-**The detail worth adding:** **mined-and-reverted is the one people miss.** It succeeded at the network level, failed at the application level, and the user paid. A UI showing "success" on receipt without checking `status` is wrong.
+**Detail worth adding:** Three variants. Cross-function: the guard is on `withdraw` but not on `transfer`, which reads the same balance. Cross-contract: each contract's guard holds, but the system's invariant across them doesn't. Read-only: an attacker re-enters a `view` function during your inconsistent moment, so a *different* protocol reads a wrong price from you. Knowing these separates candidates.
 
-**Q: Is your dapp decentralised?**
+**Revise:** [[web3/04-smart-contract-security/02-reentrancy|Reentrancy]].
 
-**A strong answer covers:** honestly, mostly not. The contract is; the RPC provider, indexer, frontend host, domain and storage gateway usually aren't. Infura has censored addresses and its outages take down large parts of the ecosystem.
+</details>
 
-**The detail worth adding:** the question that matters is **"if your company disappears, can users still get their assets out?"** Verified source on Etherscan is a real escape hatch and costs nothing to provide → [[web3/06-building-dapps/01-the-dapp-architecture|dapp architecture]].
+### Where the money was lost
+<!-- q: interview id="a7197df5" level="intermediate" hot="2" -->
 
-**Q: How do you get randomness on-chain?**
+Where has most of the money actually been lost in crypto hacks?
 
-**A strong answer covers:** you don't, natively. Everything available is proposer-influenced or predictable. `block.timestamp` is proposer-set; `prevrandao` is biasable by slot-skipping. Use Chainlink VRF, or commit-reveal.
+<details><summary>Strong answer</summary>
 
-**The detail worth adding:** **an attacker can revert.** Call your lottery from a contract that checks the result and reverts if it lost — retrying for gas. **Any randomness resolved in the same transaction as the entry is defeated regardless of source** → [[web3/06-building-dapps/06-oracles|oracles]].
+**Strong answer covers:**
 
-## The judgement questions
-<!-- bite: a801730e-5840-4364-93ad-595e3e4f3905 -->
+- Not reentrancy.
+- Access control and operational failures dominate: Ronin ($625M) was stolen keys and permissions never revoked; Parity ($280M frozen) was an uninitialised library.
+- Then oracle and price manipulation.
+- Bridges alone account for most of the largest losses.
 
-**Q: Optimistic vs zk rollups?**
+**Follow-up:** What does that tell you about where security effort should go?
 
-**A strong answer covers:** optimistic assumes validity with a 7-day fraud-proof window (hence 7-day withdrawals); zk proves validity, so finality is immediate. zk costs more to prove, less to trust.
+**Detail worth adding:** The field's attention goes to clever bug classes, but the losses come from operations: key management, stale permissions, and trusting a number someone can manipulate. Audits of the code matter, but so do who holds the keys, how upgrades are approved and what happens when a signer leaves.
 
-**The detail worth adding:** both usually run **one sequencer** that can censor and reorder but not steal. Check for forced inclusion via L1, and check who holds the upgrade keys — L2Beat's staging classification tracks exactly this → [[web3/05-beyond-ethereum/02-layer-2s-and-rollups|rollups]].
+**Revise:** [[web3/04-smart-contract-security/08-case-studies|Case Studies]].
 
-**Q: Why do bridges get hacked so much?**
+</details>
 
-**A strong answer covers:** a chain can't observe another chain, so someone must attest. Most bridges use a small multisig — **hundreds of millions secured by a handful of keys.** Add concentration (all value in one contract) and complexity (two chains, two codebases).
+### Flash loans
+<!-- q: interview id="b0421c55" level="advanced" hot="2" -->
 
-**The detail worth adding:** Ronin was 5-of-9 on paper, with 4 keys at one entity and a 5th reachable through unrevoked delegated access. **Count independent signers, not keys.** The real fix is light-client verification, made affordable by zk proofs → [[web3/05-beyond-ethereum/06-bridges-and-interoperability|bridges]].
+How would a flash loan break my protocol?
 
-**Q: What's your view on the industry?**
+<details><summary>Strong answer</summary>
 
-**A strong answer covers:** an honest one. The engineering is genuinely interesting; the use cases that survive scrutiny are narrower than the marketing; most value created has been financial; and there's real, under-reported non-speculative use of stablecoins where currencies have failed.
+**Strong answer covers:**
 
-**The detail worth adding:** **interviewers are testing calibration, not enthusiasm.** Uncritical boosterism and blanket dismissal both read as not having thought about it. Naming what doesn't work is what demonstrates you understand what does.
+- A flash loan lends any amount with no collateral, as long as it's repaid in the same transaction.
+- So any check based on a balance, a share of supply, voting weight or a spot price can be defeated for a small fee.
+- "Only large holders can do this" is not a security control.
+- The classic attack: borrow, push an AMM pool's reserves out of balance (which *is* its price), call a protocol that reads that price as truth, repay.
 
-## What this round is really testing
-<!-- bite: 997dd775-5f52-4cfa-b5ea-7442e6a441ec -->
+**Follow-up:** How do you defend against price manipulation?
 
-**Three things:**
+**Detail worth adding:** Use a real oracle with staleness checks; or a time-weighted average price (though a thin pool is still cheap to hold off-balance for a while); add sanity bounds on how far a price may move; or design so you never need an outside price at all, which is what Uniswap's core does.
 
-1. **Do you think adversarially by default?** Every question above has a "what if the caller is hostile" version, and reaching for it unprompted is the strongest signal
-2. **Do you understand the machine, not just the syntax?** Storage costs, gas, `DELEGATECALL`, determinism — the Solidity questions are EVM questions
-3. **Are you calibrated?** Knowing where the money actually went, and what blockchains are bad at, distinguishes people who've engaged with the field from people who've read its marketing
+**Revise:** [[web3/04-smart-contract-security/05-oracle-and-price-manipulation|Oracle and Price Manipulation]].
+
+</details>
+
+### Controls that aren't controls
+<!-- q: interview id="64477ecb" level="intermediate" hot="1" -->
+
+Name two Solidity features that look like security controls but aren't.
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- `tx.origin` for authorization: `msg.sender` is the immediate caller, `tx.origin` is the wallet that started the whole chain of calls.
+- Checking `tx.origin == owner` passes whenever the owner is the one who started the transaction, whatever contract is calling you.
+- `private` variables: `private` only stops other contracts reading the variable in code.
+- Anyone can read every storage slot with `eth_getStorageAt`, and bytecode is public, so nothing on a public chain is confidential.
+
+**Follow-up:** Show how an attacker exploits a `tx.origin` check.
+
+**Detail worth adding:** They deploy a contract that does something tempting (claim a free NFT) and trick the owner into calling it. That contract then calls your contract's `withdrawAll`. `tx.origin` is still the owner, so the check passes and the funds go to the attacker. Use `msg.sender` for authorization.
+
+**Revise:** [[web3/04-smart-contract-security/index|Smart Contract Security]].
+
+</details>
+
+### Upgrading a proxy
+<!-- q: interview id="ee4eb57d" level="advanced" hot="1" -->
+
+What breaks when you upgrade a proxy contract?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Storage layout: the order variables are declared in the implementation decides which of the *proxy's* storage slots it reads.
+- Reordering, retyping or removing a variable makes the new code read old data as something else.
+- So: only append new variables, and reserve a `__gap` array for future ones.
+- Keep proxy metadata in the ERC-1967 slots, and compare storage layouts automatically in CI.
+
+**Follow-up:** Why must the implementation's constructor call `_disableInitializers()`?
+
+**Detail worth adding:** Otherwise anyone can call `initialize` on the implementation contract itself, become its owner, and use that to destroy it or misuse it, which breaks every proxy pointing at it. That's the Parity freeze. One line in the constructor prevents it.
+
+**Revise:** [[web3/03-smart-contracts-with-solidity/08-upgradeability-and-proxies|Upgradeability and Proxies]].
+
+</details>
+
+### Testing a contract
+<!-- q: interview id="e1576ca8" level="intermediate" hot="1" -->
+
+How do you test a smart contract?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Foundry, with unit tests first.
+- Fuzz tests by default: one line, and the fuzzer tries zero, one wei, the maximum and everything between.
+- Invariant tests: state a property that must hold after any sequence of calls ("total deposits equal the contract's balance") and let the fuzzer attack it.
+- Fork tests against real mainnet contracts you integrate with.
+- A static analyser such as Slither in CI.
+
+**Follow-up:** What do invariant tests catch that unit tests can't?
+
+**Detail worth adding:** Multi-step exploits, where every call on its own is fine and only a particular combination breaks the system. Unit tests check the sequences you thought of; an invariant fuzzer explores sequences you didn't, which is exactly where real exploits live.
+
+**Revise:** [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|Testing and Tooling]].
+
+</details>
+
+## Building dapps
+
+### Showing transaction history
+<!-- q: interview id="5ebaa3e2" level="intermediate" hot="2" -->
+
+How do you show a user their transaction history?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- You can't just ask the chain: it has no query language, only point lookups and log searches over limited block ranges.
+- You need an indexer: replay the contract's event logs into a database like PostgreSQL and serve the history from there.
+- Options: The Graph, Ponder, or a provider's ready-made API.
+- The indexer must handle blocks that get undone.
+
+**Follow-up:** What are reorgs, and how does an indexer deal with them?
+
+**Detail worth adding:** A reorg replaces recent blocks with a different chain, so events you indexed can un-happen. Either wait for finality before indexing, or store each block's hash and, when a new block's parent doesn't match, unwind the rows from the orphaned blocks. Ignoring `log.removed` is the standard bug in hand-written indexers.
+
+**Revise:** [[web3/06-building-dapps/04-indexing-and-events|Indexing and Events]].
+
+</details>
+
+### The states of a transaction
+<!-- q: interview id="d28984bf" level="intermediate" hot="1" -->
+
+What states can a transaction be in, from the user's side?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Idle, waiting for the user to sign, or rejected by the user.
+- Pending in the mempool.
+- Mined and succeeded, or mined and reverted.
+- Dropped, or replaced by another transaction with the same nonce.
+- Even success can be undone briefly by a reorg until the block is final.
+
+**Follow-up:** Which state do UIs most often get wrong?
+
+**Detail worth adding:** Mined and reverted. The transaction made it into a block, so at network level it "succeeded", but it failed at the application level and the user still paid gas. A UI that shows "Success" as soon as a receipt arrives, without checking `status`, lies to the user.
+
+**Revise:** [[web3/06-building-dapps/01-the-dapp-architecture|The Dapp Architecture]].
+
+</details>
+
+### Is your dapp decentralised
+<!-- q: interview id="cf22941c" level="intermediate" hot="1" -->
+
+Is your dapp actually decentralised?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Honestly, mostly not.
+- The contract is; the RPC provider, indexer, frontend hosting, domain name and storage gateway usually aren't.
+- Infura has blocked addresses, and its outages have taken down large parts of the ecosystem.
+- Each centralised piece is a place where users can be censored or locked out.
+
+**Follow-up:** What one question decides whether that matters?
+
+**Detail worth adding:** "If our company disappears, can users still get their assets out?" Publishing verified source code on Etherscan gives users a way to call the contract directly without your frontend, which is a real escape hatch that costs nothing to provide.
+
+**Revise:** [[web3/06-building-dapps/01-the-dapp-architecture|The Dapp Architecture]].
+
+</details>
+
+### Randomness on-chain
+<!-- q: interview id="354bd8ce" level="advanced" hot="1" -->
+
+How do you get randomness on-chain?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- You don't, natively: everything available is predictable or can be influenced by the block proposer.
+- `block.timestamp` is set by the proposer; `prevrandao` can be biased by a proposer skipping their slot.
+- Use a verifiable random function service such as Chainlink VRF.
+- Or commit-reveal: users commit to a hidden value first and reveal it later.
+
+**Follow-up:** Your lottery uses a perfect random source but picks the winner in the same transaction as the entry. What goes wrong?
+
+**Detail worth adding:** The attacker enters from a contract that checks the result and reverts if it lost, paying only gas for each try until it wins. Any randomness resolved in the same transaction as the entry is defeated, whatever the source. Split entry and draw into separate transactions.
+
+**Revise:** [[web3/06-building-dapps/06-oracles|Oracles]].
+
+</details>
+
+## Judgement
+
+### Optimistic or zk rollups
+<!-- q: interview id="5b315463" level="advanced" hot="1" -->
+
+Compare optimistic rollups and zk rollups.
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Optimistic rollups assume transactions are valid and allow a 7-day window for anyone to post a fraud proof, hence 7-day withdrawals.
+- zk rollups prove every batch valid with a cryptographic proof, so finality is immediate once the proof is checked.
+- zk proofs cost more to produce; they ask you to trust less.
+- Both settle to Ethereum, which is what makes them more than separate chains.
+
+**Follow-up:** What should you check about a rollup's trust beyond its proof system?
+
+**Detail worth adding:** Most run a single sequencer, which can censor or reorder transactions but not steal funds. Check whether users can force a transaction in through Ethereum if the sequencer ignores them, and who holds the upgrade keys, since an upgrade can change any rule. L2Beat's stages track exactly this.
+
+**Revise:** [[web3/05-beyond-ethereum/02-layer-2s-and-rollups|Layer 2s and Rollups]].
+
+</details>
+
+### Why bridges get hacked
+<!-- q: interview id="ee2db7f0" level="advanced" hot="2" -->
+
+Why do bridges get hacked so often?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- A chain can't see another chain, so someone has to vouch for what happened on the other side.
+- Most bridges use a small multisig, so hundreds of millions of dollars sit behind a handful of keys.
+- All the bridged value sits in one contract, which makes it a huge single target.
+- Two chains and two codebases mean twice the places to get it wrong.
+
+**Follow-up:** Ronin was "5 of 9 signers". How did one attacker get 5?
+
+**Detail worth adding:** Four keys were held by one company, and a fifth was reachable through delegated access that was never revoked. Count independent signers, not keys. The lasting fix is light-client verification, one chain checking the other's consensus directly, made affordable by zk proofs.
+
+**Revise:** [[web3/05-beyond-ethereum/06-bridges-and-interoperability|Bridges and Interoperability]].
+
+</details>
+
+### Your view on the industry
+<!-- q: interview id="02dae747" level="intermediate" hot="1" -->
+
+What's your honest view of the web3 industry?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- The engineering is genuinely interesting.
+- The use cases that survive scrutiny are narrower than the marketing says.
+- Most of the value created so far has been financial and speculative.
+- There's real, under-reported everyday use of stablecoins in places where local currencies have failed.
+
+**Follow-up:** What is the interviewer actually testing with this question?
+
+**Detail worth adding:** Calibration, not enthusiasm. Uncritical cheerleading and blanket dismissal both sound like someone who hasn't thought it through. Naming what doesn't work is what shows you understand what does.
+
+**Revise:** [[web3/08-the-honest-assessment/01-what-blockchains-are-actually-good-for|What Blockchains Are Actually Good For]].
+
+</details>
 
 ## Related
-<!-- bite: cb37fb46-e3e6-44d1-8036-43f05ea2017d -->
-- [[web3/index|the web3 course]]
-- [[web3/04-smart-contract-security/index|smart contract security]] — most of the hard questions live here
+- [[web3/index|The web3 course]]
+- [[web3/04-smart-contract-security/index|Smart contract security]]: most of the hard questions live here
 - [[INTERVIEW|Interview Prep Index]]

@@ -1,138 +1,181 @@
 ---
 id: 95c27f46-3a7d-4a2f-a91f-d4dda38abb00
+kind: interview-bank
 ---
 
-# Frontend Interview — State, Data & Architecture
+# Frontend Interview Questions: State, Data and Architecture
 
-The round that separates *"I can build a component"* from *"I can structure an application."* It's where senior frontend interviews spend most of their time, and where the answers are judgement rather than recall.
+This round separates "I can build a component" from "I can structure an application". Senior frontend interviews spend most of their time here, and the answers are judgement, not recall: where state lives, how data is fetched, how a codebase is laid out, and where the server ends and the browser begins.
 
-From [[frontend/03-state-and-data/01-state-management|state management]], [[frontend/06-rendering/01-rendering-strategies|rendering]], and the React/Next material in projects/.
+## State
 
----
+### Where state lives
+<!-- q: interview id="912fce1b" level="intermediate" hot="2" -->
 
-### Q1. [Intermediate] 🔥 How do you decide where state lives?
+How do you decide where a piece of state lives?
 
-**Strong answer covers:** start local, lift only when genuinely shared, and reach for a global store last. The real skill is recognising that **most "state management problems" are actually data-fetching problems.**
+<details><summary>Strong answer</summary>
 
-**The categories, which is the framing that scores:**
+**Strong answer covers:**
 
-| Kind | Example | Belongs in |
-|---|---|---|
-| **Local UI** | is this dropdown open | `useState` in the component |
-| **Shared UI** | theme, sidebar collapsed | context, or a small store |
-| **Form** | field values, validation | a form library, or local |
-| **URL** | filters, page, tab, search | **the URL** |
-| **Server cache** | the user, the product list | **a query library** |
+- Start local, lift state only when it's really shared, and reach for a global store last.
+- Local UI (is this dropdown open) lives in `useState`; shared UI (theme, collapsed sidebar) in context or a small store; form fields in a form library.
+- URL state (filters, page, tab, search) belongs in the URL: if a user would share the link and expect the same view, it goes there.
+- Server data (the user, the product list) isn't state but a *cache* of someone else's state, so it belongs in a query library that handles staleness and refetching.
+- Most "state management problems" are really data-fetching problems.
 
-**The two most common mistakes:**
-- **Putting server data in a global store.** It isn't state, it's a *cache* of someone else's state — it goes stale, needs revalidation, refetching, and loading/error handling. React Query / SWR / RTK Query exist because hand-rolling that in Redux is thousands of lines of the same code
-- **Not using the URL.** Filters and pagination in `useState` mean the page isn't shareable, bookmarkable, or back-button-correct. **If a user would expect to share the link and see the same thing, it belongs in the URL**
+**Follow-up:** Once server data lives in a query library, how much client state is usually left?
 
-**The senior point:** since server-cache libraries took over, the amount of genuine *client* state in a typical app is small — often a theme and a couple of toggles. Candidates who still reach for Redux first are describing 2018.
+**Detail worth adding:** Very little, often a theme and a few toggles. That's why reaching for Redux first describes how apps were built around 2018; today the store is often unnecessary, and what remains fits in local state or a small store like Zustand.
 
----
+**Revise:** [[frontend/03-state-and-data/01-state-management|State Management]].
 
-### Q2. [Intermediate] 🔥 Context re-renders everything. Discuss.
+</details>
 
-**Strong answer covers:** when a context's **value** changes, every consumer re-renders — `memo` doesn't help, because it isn't a prop change. And the value is a new object every render unless memoised:
+### Context re-renders everything
+<!-- q: interview id="8966712a" level="intermediate" hot="2" -->
 
-```jsx
-<Ctx.Provider value={{ user, setUser }}>   {/* ✗ new object each render */}
-```
+People say React context re-renders everything. Is that true, and what do you do about it?
 
-**Fixes, in order of preference:**
-1. **`useMemo` the value** — the minimum
-2. **Split contexts** — a rarely-changing `UserContext` and a frequently-changing one, so consumers subscribe only to what they need
-3. **Separate state and dispatch contexts** — dispatch is stable, so components that only dispatch never re-render
-4. **Use a store with selectors** (Zustand, Jotai, Redux) when consumers need *fine-grained* subscription — that's the thing context structurally cannot do
+<details><summary>Strong answer</summary>
 
-**The senior point:** context is a **dependency-injection mechanism**, not a state manager. It's excellent for things that rarely change (theme, locale, the current user, a client instance) and a poor fit for high-frequency updates.
+**Strong answer covers:**
 
----
+- When a context's value changes, every consumer re-renders, and `memo` can't stop it because it isn't a prop change.
+- `<Ctx.Provider value={{ user, setUser }}>` creates a new object every render, so consumers re-render even when nothing changed; wrap the value in `useMemo` as the minimum fix.
+- Split contexts: one that rarely changes and one that changes often, so consumers subscribe only to what they need.
+- Put state and dispatch in separate contexts: dispatch never changes, so components that only dispatch never re-render.
+- When consumers need fine-grained subscriptions, use a store with selectors (Zustand, Jotai, Redux), which context structurally can't do.
 
-### Q3. [Intermediate] 🔥 Walk me through fetching data properly.
+**Follow-up:** So what is context actually for?
 
-**Strong answer covers** the states people forget: loading, error, **empty**, stale, and refetching. Then:
+**Detail worth adding:** It's dependency injection, not a state manager: a way to hand things down the tree without threading props. It's excellent for values that rarely change (theme, locale, the signed-in user, an API client) and a poor fit for anything updating many times a second.
 
-- **Race conditions.** Type fast in a search box and responses return out of order — the *older* one can land last and win. Fix with `AbortController` cancellation, or by discarding responses that don't match the current query key
-- **Caching and revalidation** — stale-while-revalidate: show cached data instantly, refetch in the background
-- **Deduplication** — three components asking for the same user should produce one request
-- **Waterfalls.** Sequential dependent fetches down the component tree. Fix by hoisting the fetch, prefetching on the route, or fetching on the server
-- **Optimistic updates**, and rolling them back on failure
-- **Pagination vs infinite scroll**, and keeping the cache coherent across pages
+**Revise:** [[frontend/03-state-and-data/01-state-management|State Management]], [[frontend/frameworks/react/01-the-react-model|The React Model]].
 
-**The senior point:** *"I'd use React Query rather than hand-roll this"* is a strong answer **only if you can list what it's doing for you** — dedupe, cache, retry, background revalidation, cancellation, and the request lifecycle. Naming the library without the list reads as cargo-culting.
+</details>
 
----
+## Data
 
-### Q4. [Intermediate] How do you structure a frontend codebase that four people work in?
+### Fetching data properly
+<!-- q: interview id="def8d762" level="intermediate" hot="2" -->
 
-**Strong answer covers:** **feature-based over type-based.** `features/checkout/{components,hooks,api,types}` rather than a top-level `components/` with 200 files.
+Walk me through fetching data in a component properly.
 
-**Why:** a change to checkout touches one directory. Type-based grouping means every feature change touches five directories, and two people working on different features constantly collide → [[systems-engineering/07-architecture-and-interfaces|coupling and cohesion]].
+<details><summary>Strong answer</summary>
 
-**Other things worth raising:**
-- **A shared `ui/` layer** of genuinely generic primitives — and the discipline to keep business logic out of it
-- **Import boundaries** — features shouldn't import each other's internals. Enforceable with ESLint rules
-- **Colocate tests** with the code
-- **Where the API layer lives** — one typed client, not `fetch` scattered through components
-- **Barrel files** (`index.ts`) help imports and can hurt tree-shaking and build time — know the trade
+**Strong answer covers:**
 
-**The senior point:** Conway's law applies to frontends too. **Structure the code the way you want teams to be able to work in parallel** → [[systems-engineering/07-architecture-and-interfaces|Conway]].
+- Handle every state, including the ones people forget: loading, error, *empty*, stale and refetching.
+- Race conditions: in a search box, responses come back out of order and an older one can land last and win; cancel with `AbortController` or drop responses that don't match the current query.
+- Cache with stale-while-revalidate (show cached data at once, refresh in the background), and de-duplicate, so three components asking for one user send one request.
+- Avoid waterfalls of dependent fetches down the tree by hoisting the fetch, prefetching on the route, or fetching on the server.
+- Optimistic updates, rolled back if the request fails.
 
----
+**Follow-up:** "I'd just use React Query." When is that a strong answer?
 
-### Q5. [Intermediate] 🔥 How do you make a component accessible? Give specifics.
+**Detail worth adding:** Only when you can say what it does for you: de-duplication, caching, retries, background revalidation, cancellation and the loading and error lifecycle. Naming the library without that list sounds like copying what everyone uses; with it, it shows you know the problem it solves.
 
-**Strong answer covers** — and this is a genuine differentiator, because most candidates say "use semantic HTML" and stop:
+**Revise:** [[frontend/03-state-and-data/02-data-fetching-and-server-state|Data Fetching and Server State]].
 
-- **Semantic HTML first.** A `<button>` gives you focus, Enter/Space, and the right role for free. `<div onClick>` gives you none of it, and adding them back correctly is more work than using the button
-- **Keyboard.** Everything reachable and operable by keyboard; **visible focus indicators** (removing the outline without replacing it is the single most common accessibility failure)
-- **Focus management** — a modal traps focus, returns it on close, and closes on Escape
-- **ARIA only when semantics run out**, and correctly: `aria-label`, `aria-expanded`, `aria-live` for async updates. **Wrong ARIA is worse than none** — it overrides the correct native semantics
-- **Forms** — real `<label>`s tied to inputs; errors announced, not just coloured
-- **Colour is never the only signal**; contrast ≥ 4.5:1 for body text
-- **Test it**: keyboard-only for one flow, then a screen reader, then axe/Lighthouse
+</details>
 
-**The senior point:** it's a legal requirement in many markets (EAA, ADA, WCAG 2.2), and it's the frontend area where most candidates are weakest — which makes it cheap to stand out in.
+## Architecture
 
----
+### Structuring a shared codebase
+<!-- q: interview id="b9522f26" level="intermediate" hot="1" -->
 
-### Q6. [Advanced] The page is slow. How do you diagnose it?
+How do you structure a frontend codebase that four people work in?
 
-**Strong answer covers** a method rather than a list of fixes:
+<details><summary>Strong answer</summary>
 
-1. **Measure first** — Lighthouse for a lab baseline, then **field data** (real users, real devices). Lab numbers on a fast laptop mislead
-2. **Which metric?** LCP → the largest element loads late. INP → the main thread is blocked. CLS → layout shifting
-3. **Network or CPU?** The waterfall tells you. Large bundle, unoptimised images, no compression, blocking requests — versus long tasks in the Performance panel
-4. **For CPU:** find long tasks, look at the flame chart, check for excessive re-renders with the React Profiler
-5. **Fix, then re-measure**
+**Strong answer covers:**
 
-**The fixes worth naming:** code splitting per route, `next/image`-style responsive images with modern formats, preloading the LCP resource, deferring third-party scripts (**usually the biggest single win, and the least technical**), virtualising long lists, memoising genuinely expensive subtrees.
+- By feature, not by file type: `features/checkout/{components,hooks,api,types}` instead of one top-level `components/` folder with 200 files.
+- A change to checkout then touches one folder, and two people on different features stop colliding.
+- A shared `ui/` folder of truly generic pieces, kept free of business logic.
+- Import boundaries: features don't reach into each other's internals, enforced with lint rules.
+- One typed API client, not `fetch` calls scattered through components, and tests kept next to the code they test.
 
-**The senior point:** *"I'd profile before optimising"* is the answer, and the follow-up that scores is naming the **specific** tool and metric you'd look at first — the same method as [[computer-architecture/13-performance|performance method]] one layer down.
+**Follow-up:** What does Conway's law have to do with folder structure?
 
----
+**Detail worth adding:** Systems end up shaped like the teams that build them, so lay out the code the way you want people to work in parallel: one team or person per feature folder, with narrow, deliberate interfaces between them. Barrel files (`index.ts`) are part of that boundary but can hurt tree-shaking and build time, so know the trade-off.
 
-### Q7. [Advanced] Where would you put the rendering boundary in a Next.js app?
+**Revise:** [[frontend/02-structuring-a-frontend/01-components-and-composition|Components and Composition]], [[systems-engineering/07-architecture-and-interfaces|Architecture and Interfaces]].
 
-**Strong answer covers:** Server Components render on the server and ship **no JS**; Client Components hydrate. The boundary is a **per-subtree** decision, and the goal is to push it as far down the tree as possible.
+</details>
 
-**Details that matter:**
-- Data fetching, secrets and heavy dependencies belong on the server — a date library used only in a Server Component never reaches the bundle
-- `"use client"` marks a boundary: everything imported below it becomes client code. **One badly-placed directive near the root ships the whole tree**
-- Server Components can render Client ones, but you can't pass functions across the boundary — only serialisable props
-- **Streaming + Suspense** lets you send the shell immediately and fill slow regions as they resolve, so a slow query doesn't block first paint
+### The server and client boundary in Next.js
+<!-- q: interview id="eda4c50e" level="advanced" hot="1" -->
 
-**The senior point:** the honest framing is that this is a **bundle-size and data-locality** optimisation with real added complexity — and worth it in proportion to how content-heavy the app is. A highly interactive dashboard gains far less than a commerce site.
+Where would you put the rendering boundary in a Next.js app?
 
----
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Server Components render on the server and send no JavaScript; Client Components are hydrated in the browser.
+- Push the boundary as far down the tree as you can, because `"use client"` makes everything imported below it client code; one directive near the root ships the whole tree.
+- Data fetching, secrets and heavy libraries stay on the server, so a date library used only there never reaches the bundle.
+- Only serialisable props cross the boundary; you can't pass a function from a Server Component to a Client one.
+- Streaming with Suspense sends the page shell at once and fills slow parts as they're ready.
+
+**Follow-up:** Is moving to Server Components always worth it?
+
+**Detail worth adding:** No. It's an optimisation for bundle size and keeping data close to the server, and it adds real complexity. A content-heavy commerce site gains a lot; a highly interactive dashboard, where most components need the browser anyway, gains little. Saying that honestly is the senior answer.
+
+**Revise:** [[frontend/06-rendering/02-hydration-and-the-server-boundary|Hydration and the Server Boundary]].
+
+</details>
+
+### Accessibility in a component, in detail
+<!-- q: interview id="b7d70e7f" level="intermediate" hot="1" -->
+
+You're building a modal dialog. What makes it accessible?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- When it opens, focus moves into the dialog, and Tab stays trapped inside it.
+- Escape closes it, and closing returns focus to the button that opened it.
+- It has `role="dialog"` (or uses the native `<dialog>` element) with `aria-modal="true"` and a label from its title via `aria-labelledby`.
+- The page behind is inert, so screen readers and the keyboard can't wander into it.
+- Buttons inside are real `<button>`s with a visible focus outline.
+
+**Follow-up:** How would you test that it really works?
+
+**Detail worth adding:** Use it with the keyboard alone: open it, tab around, press Escape, check where focus lands. Then use a screen reader (VoiceOver or NVDA) to hear what's announced, and run axe or Lighthouse to catch what you missed. Automated tools find only part of the problems, which is why the keyboard and screen-reader pass matter.
+
+**Revise:** [[frontend/05-cross-cutting/01-accessibility|Accessibility]].
+
+</details>
+
+### Diagnosing a slow page with field data
+<!-- q: interview id="e53ff8c2" level="advanced" hot="1" -->
+
+Lighthouse gives your page 95, but users say it's slow. How do you investigate?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Lighthouse is a lab test on your machine; field data from real users on real devices is the truth, so look at real-user metrics (the Chrome UX Report or your own monitoring).
+- Find which metric is bad in the field: LCP (main content late), INP (input slow, main thread busy) or CLS (layout jumps).
+- Then decide network or CPU: the waterfall for large bundles, unoptimised images and blocking requests; the Performance panel for long tasks.
+- Fix, then measure again in the field.
+
+**Follow-up:** Which single change is often the biggest win, and the least technical?
+
+**Detail worth adding:** Deferring or removing third-party scripts: chat widgets, analytics, ad and A/B-testing tags. They load on every page, run on the main thread and are often added by other teams. After that come code splitting per route, responsive modern images, preloading the LCP resource and virtualising long lists.
+
+**Revise:** [[frontend/07-practices/02-performance|Performance]].
+
+</details>
 
 ## Related
 <!-- bite: fc682173-20ab-403b-b8c7-5218497e7b72 -->
-- [[frontend/interview/01-react-rendering-and-performance|React, rendering & performance]]
-- [[frontend/interview/02-javascript-and-typescript|JavaScript & TypeScript]]
-- [[concepts/interview/01-apis-auth-and-practices|APIs, auth & practices]]
-- [[architecture/interview/index|Architecture interview prep]] — the system-design round
-
-*Source: [reference] — assembled Aug 2026.*
+- [[frontend/interview/01-react-rendering-and-performance|React, rendering and performance]]
+- [[frontend/interview/02-javascript-and-typescript|JavaScript and TypeScript]]
+- [[concepts/interview/01-apis-auth-and-practices|APIs, auth and practices]]
+- [[architecture/interview/index|Architecture interview prep]]: the system-design round

@@ -1,134 +1,239 @@
 ---
 id: 8d096f0b-b69c-4114-a1bd-31f82e71ff1b
+kind: interview-bank
 ---
 
-# Security Interview — AppSec, Crypto & Defence
+# Security Interview Questions: AppSec, Crypto and Defence
 
-From [[cybersecurity/04-web-security/index|04-web-security]], [[cybersecurity/05-cryptography/index|05-cryptography]], [[cybersecurity/06-attacks-and-threats/index|06-attacks-and-threats]], [[cybersecurity/07-security-operations/index|07-security-operations]].
+These questions check whether you understand *why* a fix works, not just its name: why parameterised queries make injection impossible, why encoding depends on context, why cloud makes SSRF so dangerous, and how you'd find an attacker already inside. Interviewers listen for the general rule behind each answer.
 
----
+## Application security
 
-### Q1. [Intermediate] 🔥 Explain SQL injection and the *correct* fix.
+### SQL injection and the right fix
+<!-- q: interview id="4bf49653" level="intermediate" hot="2" -->
 
-**Strong answer covers:** user input is concatenated into a query, so the attacker's data is parsed as **code**. `' OR '1'='1` changes the query's meaning entirely.
+Explain SQL injection and the *correct* fix.
 
-**The correct fix is parameterised queries / prepared statements** — and the reason matters: the query structure is sent to the database **separately** from the values, so a value can never be re-parsed as syntax. It's not escaping done well; it's making the injection structurally impossible.
-
-**What's *not* the fix:** escaping (encoding bugs and charset tricks defeat it), blocklists (`DROP`, `--`) which are trivially bypassed, and stored procedures — which are only safe if they *themselves* don't concatenate.
-
-**The generalisation to state, because it's the real insight:** this is one instance of a whole class — **data being interpreted as code**. XSS, command injection, LDAP injection, template injection, XXE, deserialisation, and prompt injection are all the same bug in different interpreters. The fix is always the same shape: **separate code from data at the interface, don't try to sanitise the mixture.**
-
----
-
-### Q2. [Intermediate] 🔥 XSS — the three types, and how you actually prevent it.
+<details><summary>Strong answer</summary>
 
 **Strong answer covers:**
-- **Stored** — the payload is persisted (a comment) and served to every viewer. Worst impact.
-- **Reflected** — the payload is in the request and echoed back; needs a crafted link.
-- **DOM-based** — never touches the server; client-side JS writes attacker-controlled data into a sink like `innerHTML`.
 
-**Prevention — and the key point is that it's context-dependent:** **output encoding at the point of use**, where the correct encoding depends on whether you're writing into HTML body, an attribute, JavaScript, a URL, or CSS. HTML-encoding data that lands inside a `<script>` block does nothing. That context-sensitivity is why hand-rolled sanitisers fail and why you use a framework that encodes by default (React, Angular) and treat every escape hatch (`dangerouslySetInnerHTML`, `v-html`, `innerHTML`) as a code-review trigger.
+- User input is glued into a query, so the attacker's data is parsed as code: `' OR '1'='1` changes the query's meaning.
+- The fix is parameterised queries (prepared statements): the query's structure goes to the database separately from the values, so a value can never be read as syntax.
+- That makes injection structurally impossible; it isn't "escaping done well".
+- Not fixes: escaping (charset tricks defeat it), blocklists of words like `DROP` (easily bypassed), and stored procedures that themselves build SQL from strings.
 
-**Defence in depth:** a strict **Content-Security-Policy** (nonce-based, no `unsafe-inline`) turns many XSS bugs from critical to non-exploitable. `httpOnly` cookies mean XSS can't steal the session directly. Neither replaces encoding.
+**Follow-up:** What general class of bug is SQL injection one example of?
 
----
+**Detail worth adding:** Data being interpreted as code. XSS, command injection, template injection, XXE, unsafe deserialisation and prompt injection are the same bug in different interpreters. The fix always has the same shape: keep code and data separate at the interface, rather than trying to clean up a mixture of the two.
 
-### Q3. [Intermediate] 🔥 What is CSRF and why did `SameSite` largely solve it?
+**Revise:** [[cybersecurity/04-web-security/01-input-validation-and-output-encoding/index|Input Validation and Output Encoding]], [[cybersecurity/06-attacks-and-threats/03-web-application-attacks|Web Application Attacks]].
 
-**Strong answer covers:** the browser attaches cookies to requests **automatically, based on destination**, regardless of which site initiated them. So a malicious page can trigger a state-changing request to your bank, and the browser helpfully includes the session cookie. The attacker can't *read* the response (same-origin policy), but the *action* happens.
+</details>
 
-**Classic defence:** a **synchroniser token** — a per-session random value the server issues and the form must return. The attacker can't read it cross-origin, so they can't include it.
+### XSS
+<!-- q: interview id="46bb08be" level="intermediate" hot="2" -->
 
-**Why it's now largely solved:** `SameSite=Lax` is the **default** in modern browsers, so cookies aren't sent on cross-site *state-changing* requests (POST, etc.). Combined with checking `Origin`/`Referer`, that covers most cases.
+Name the three types of XSS, and say how you actually prevent it.
 
-**The nuance worth adding:** CSRF only applies to **implicit credentials** — cookies, HTTP auth, client certs. An API using an `Authorization: Bearer` header set explicitly by JavaScript isn't vulnerable, because nothing attaches it automatically. That's a genuinely useful distinction to be able to draw.
+<details><summary>Strong answer</summary>
 
----
+**Strong answer covers:**
 
-### Q4. [Intermediate] 🔥 What's SSRF and why is it so severe in cloud environments?
+- Stored: the payload is saved (in a comment, say) and served to everyone who views it; the worst impact.
+- Reflected: the payload is in the request and echoed back, so the victim must follow a crafted link.
+- DOM-based: never reaches the server; the page's own JavaScript writes attacker data into a sink like `innerHTML`.
+- Prevent it by encoding output where it's used, and the right encoding depends on the context: HTML body, attribute, JavaScript, URL or CSS.
+- Use a framework that encodes by default (React, Angular) and treat every escape hatch (`dangerouslySetInnerHTML`, `v-html`, `innerHTML`) as something to review.
 
-**Strong answer covers:** you make the *server* issue a request to an attacker-chosen URL. The server is inside the network perimeter, so it can reach things the attacker can't — internal admin panels, databases, and **the cloud metadata service at `169.254.169.254`**, which historically hands out IAM credentials to anything that asks.
+**Follow-up:** What defences limit the damage if an XSS bug slips through anyway?
 
-That's the escalation path: a webhook or image-fetch feature becomes full cloud account compromise. **Capital One (2019)** is the canonical case.
+**Detail worth adding:** A strict Content Security Policy (nonce-based, no `unsafe-inline`) stops injected scripts from running, turning many XSS bugs from critical to unexploitable. `httpOnly` cookies stop a script stealing the session cookie directly. Neither replaces encoding; they're layers behind it.
 
-**Defence — and the point is that blocklists don't work:** DNS rebinding, redirects, IPv6 forms, decimal/octal IP encodings, and `0.0.0.0` all defeat naive filters. So:
-- **Allowlist** destinations rather than blocklisting.
-- Resolve the hostname and validate the **resolved IP** against private ranges, then connect to *that IP* (to defeat DNS rebinding between check and use).
-- Don't follow redirects, or re-validate each hop.
-- **Enforce IMDSv2** (session-token-required) — a single setting that kills the metadata escalation.
-- Egress-filter at the network layer. Defence in depth, because application-layer validation will eventually be bypassed.
+**Revise:** [[cybersecurity/04-web-security/01-input-validation-and-output-encoding/index|Input Validation and Output Encoding]], [[cybersecurity/04-web-security/04-security-headers-and-same-origin-policy/index|Security Headers and Same-Origin Policy]].
 
----
+</details>
 
-### Q5. [Intermediate] Hashing vs encryption vs encoding — when do you use each?
+### CSRF and SameSite
+<!-- q: interview id="94eeb19b" level="intermediate" hot="2" -->
 
-**Strong answer covers:** **Encoding** (base64, URL encoding) is **not security** — it's a data-format transformation, trivially reversible, for transport safety. **Hashing** is one-way, for integrity and password storage. **Encryption** is two-way with a key, for confidentiality.
+What is CSRF, and why did `SameSite` cookies largely solve it?
 
-**Then the specifics:** for passwords, a *slow, memory-hard* hash (Argon2id/scrypt/bcrypt) — general-purpose hashes like SHA-256 are far too fast. For integrity with authentication, an **HMAC** (a plain hash of `secret || message` is vulnerable to length-extension). For encryption, **AEAD** modes (AES-GCM, ChaCha20-Poly1305) that give confidentiality *and* integrity together — because encryption without integrity lets an attacker flip bits in ciphertext, which is how padding-oracle attacks work.
+<details><summary>Strong answer</summary>
 
-**The rule to end on:** **don't implement crypto.** Use a vetted library at the highest level of abstraction available (libsodium, your platform's AEAD API). Nearly every real-world crypto failure is a *usage* failure — reused nonces, ECB mode, hardcoded keys, no key rotation — not a broken algorithm.
+**Strong answer covers:**
 
----
+- Browsers attach cookies to requests based on where they're going, whichever site started them.
+- So a malicious page can make your browser send a state-changing request to your bank, cookie included; the attacker can't read the response, but the action happens.
+- The classic defence is a synchroniser token: a random value per session that the form must send back, which another site can't read.
+- `SameSite=Lax` is now the default in modern browsers, so cookies aren't sent on cross-site POSTs; with an `Origin` check, that covers most cases.
 
-### Q6. [Intermediate] 🔥 Walk me through securing a new web application from scratch.
+**Follow-up:** Is an API that uses an `Authorization: Bearer` header vulnerable to CSRF?
 
-**Strong answer covers, framed as threat modelling rather than a checklist:**
+**Detail worth adding:** No. CSRF only works against credentials the browser attaches automatically: cookies, HTTP auth, client certificates. A bearer token set explicitly by your JavaScript isn't attached by anything on a cross-site request, so there's nothing to forge. Being able to draw that line is genuinely useful.
 
-- **Identity** — strong password hashing, MFA available, secure session handling, rate-limited login, no user enumeration.
-- **Authorisation on every request, at the data layer** — the IDOR defence. Never trust a client-supplied ID.
-- **Input** — validate on the server (client validation is UX), parameterised queries, context-aware output encoding, strict file-upload handling (type by content not extension, serve from a separate origin).
-- **Transport** — TLS everywhere, HSTS, secure cookie flags (`httpOnly`, `Secure`, `SameSite`).
-- **Headers** — CSP, `X-Content-Type-Options: nosniff`, frame-ancestors.
-- **Secrets** — in a secret manager, never in the repo, rotated. Scan history for leaked credentials.
-- **Dependencies** — SCA scanning in CI, a patch cadence. Most breaches come through a known CVE in something you didn't write.
-- **Logging and detection** — log auth events and authorisation failures; you can't respond to what you can't see.
-- **Least privilege everywhere** — database user, cloud IAM role, container user.
+**Revise:** [[cybersecurity/04-web-security/02-secure-authentication|Secure Authentication]].
 
-**What lifts this answer:** name the **trust boundaries** first (browser ↔ API, API ↔ database, API ↔ third parties) and reason about what crosses each. That's threat modelling, and it's what they're actually testing.
+</details>
 
----
+### SSRF in the cloud
+<!-- q: interview id="af185095" level="intermediate" hot="2" -->
 
-### Q7. [Intermediate] What's the difference between a vulnerability, a threat, and a risk?
+What's SSRF, and why is it so severe in cloud environments?
 
-**Strong answer covers:** a **vulnerability** is a weakness. A **threat** is an actor or event that could exploit it. **Risk** = likelihood × impact — the thing you actually make decisions on.
+<details><summary>Strong answer</summary>
 
-**Why the distinction matters practically:** it's how you prioritise. A critical CVE in a component that isn't network-reachable and handles no sensitive data may be lower risk than a medium-severity bug on your login page. **CVSS is a severity score, not a risk score** — using it as a work queue means fixing loud things while real exposure sits untouched. Being able to say that clearly is a mark of someone who's done remediation rather than just scanning.
+**Strong answer covers:**
 
----
+- Server-side request forgery makes *your server* request a URL the attacker chooses.
+- The server sits inside the network, so it can reach what the attacker can't: internal admin panels, databases, and the cloud metadata service at `169.254.169.254`, which historically handed out cloud credentials to anything that asked.
+- So a harmless-looking webhook or image-fetch feature becomes a full cloud account takeover; Capital One (2019) is the classic case.
+- Blocklists don't work: redirects, DNS rebinding, IPv6 forms and decimal or octal IP encodings all slip past them.
 
-### Q8. [Intermediate] 🔥 What is defence in depth, and give a concrete example.
+**Follow-up:** So how *do* you defend against it?
 
-**Strong answer covers:** layered controls so no single failure is fatal — because every control eventually fails, and the question is what happens next.
+**Detail worth adding:** Allowlist the destinations you need; resolve the hostname, check the resolved IP isn't private, then connect to that exact IP (so DNS can't change between check and use); don't follow redirects without rechecking; turn on IMDSv2, which requires a session token and kills the metadata escalation in one setting; and filter outbound traffic at the network, because application checks will eventually be bypassed.
 
-**A good concrete example (SSRF, from Q4):** application-layer URL allowlisting → resolve-and-validate the IP → IMDSv2 so metadata needs a token → network egress filtering → an IAM role scoped to almost nothing → alerting on unusual metadata access. Any one of those can be bypassed; all six failing simultaneously is unlikely.
+**Revise:** [[cybersecurity/09-cloud-security/03-the-cloud-attack-surface|The Cloud Attack Surface]], [[cybersecurity/06-attacks-and-threats/03-web-application-attacks|Web Application Attacks]].
 
-**The mindset to state:** **assume breach.** Perimeter security assumes the inside is trustworthy, which is why lateral movement is so easy once someone's in. Zero-trust means authenticating and authorising every request regardless of network position — which is what [[networking/12-tls-and-transport-security/index|mTLS]] and service mesh identity exist to provide. → [[cybersecurity/07-security-operations/01-defensive-architecture|defensive architecture]]
+</details>
 
----
+### Securing a new web app
+<!-- q: interview id="1f99f57d" level="intermediate" hot="2" -->
 
-### Q9. [Intermediate] Walk me through incident response.
+Walk me through securing a new web application from scratch.
 
-**Strong answer covers the standard phases with real content:**
-1. **Preparation** — the phase that determines everything else. Runbooks, logging that exists *before* you need it, defined roles, practised communication paths.
-2. **Detection & analysis** — is it real? What's the scope? Establish a timeline.
-3. **Containment** — short-term (isolate the host) then long-term. **Preserve evidence before you remediate** — memory and volatile state are gone after a reboot.
-4. **Eradication** — remove the foothold, close the vector. Assume persistence mechanisms.
-5. **Recovery** — restore from known-good, monitor closely for reinfection.
-6. **Lessons learned** — blameless, with owned action items.
+<details><summary>Strong answer</summary>
 
-**The judgement call to raise:** containment often conflicts with investigation — pulling the plug stops the bleeding but destroys the evidence and tips off the attacker. That's a *business* decision about risk tolerance, not a technical one, and knowing to escalate it rather than decide unilaterally is the senior signal. → [[cybersecurity/07-security-operations/04-incident-response|incident response]]
+**Strong answer covers:**
 
----
+- Start with the trust boundaries (browser to API, API to database, API to third parties) and reason about what crosses each: that's threat modelling.
+- Identity: strong password hashing, MFA, secure sessions, rate-limited login, no way to discover which accounts exist.
+- Authorization on every request at the data layer (the IDOR defence), and server-side validation with parameterised queries and context-aware output encoding.
+- Transport and headers: TLS everywhere with HSTS, secure cookie flags, CSP and `nosniff`; secrets in a secret manager, never in the repo.
+- Dependencies scanned in CI with a patch routine, logging of auth events and authorization failures, and least privilege for the database user, cloud role and container.
 
-### Q10. [Intermediate] How would you detect an attacker already inside the network?
+**Follow-up:** Where do most real breaches actually come in?
 
-**Strong answer covers:** you're looking for **behaviour**, not signatures — a competent attacker uses legitimate tools (**living off the land**: PowerShell, `psexec`, WMI, `certutil`), so "malware detected" won't fire.
+**Detail worth adding:** Through a known vulnerability in code you didn't write: an unpatched dependency, framework or server. That's why dependency scanning and a regular patch routine matter as much as your own code review, and why you also scan git history for leaked credentials.
 
-**Signals worth naming:**
-- **Authentication anomalies** — impossible travel, a service account logging in interactively, a spike in failed logins followed by a success.
-- **Lateral movement** — a workstation connecting to another workstation, unusual SMB/RDP patterns.
-- **Discovery activity** — enumeration of AD, shares, or network scanning from an endpoint.
-- **Exfiltration** — large or unusual outbound transfers, **DNS tunnelling** (long, high-entropy subdomains — an under-monitored channel precisely because DNS is usually allowed out).
-- **Persistence** — new scheduled tasks, services, or registry run keys.
+**Revise:** [[cybersecurity/07-security-operations/01-defensive-architecture|Defensive Architecture]], [[cybersecurity/08-governance-risk-and-compliance/04-third-party-and-supply-chain-risk|Third-Party and Supply-Chain Risk]].
 
-**The framing that scores:** map detections to **MITRE ATT&CK** so you can reason about coverage gaps systematically rather than accumulating ad-hoc rules. And mention **honeytokens** — a fake credential or file that nobody legitimate should ever touch, so an alert on it is essentially zero false-positive. Cheap and remarkably effective. → [[cybersecurity/07-security-operations/03-threat-intelligence-and-hunting|threat hunting]]
+</details>
+
+## Cryptography
+
+### Hashing, encryption and encoding
+<!-- q: interview id="265b5371" level="intermediate" hot="1" -->
+
+What's the difference between hashing, encryption and encoding, and when do you use each?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Encoding (base64, URL encoding) isn't security at all: a format change for safe transport, reversible by anyone.
+- Hashing is one-way, for integrity and for storing passwords; passwords need a slow, memory-hard hash (Argon2id, scrypt, bcrypt), not a fast one like SHA-256.
+- Encryption is two-way with a key, for confidentiality.
+- To check a message's integrity and origin, use an HMAC, not a plain hash of `secret || message`, which is open to length-extension attacks.
+- Encrypt with an AEAD mode (AES-GCM, ChaCha20-Poly1305), which gives confidentiality and integrity together.
+
+**Follow-up:** Why does encryption without integrity cause problems?
+
+**Detail worth adding:** An attacker can flip bits in the ciphertext and change the decrypted message in predictable ways, or watch how the server reacts to tampered messages, which is how padding-oracle attacks recover plaintext. And the rule to end on: don't implement crypto. Nearly every real failure is a usage mistake (reused nonces, ECB mode, hard-coded keys), so use a vetted high-level library like libsodium.
+
+**Revise:** [[cybersecurity/05-cryptography/03-hashing-and-integrity|Hashing and Integrity]], [[cybersecurity/05-cryptography/06-cryptographic-attacks-and-best-practices|Cryptographic Attacks and Best Practices]].
+
+</details>
+
+## Risk and defence
+
+### Vulnerability, threat and risk
+<!-- q: interview id="3a3aa3bb" level="intermediate" hot="1" -->
+
+What's the difference between a vulnerability, a threat and a risk?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- A vulnerability is a weakness.
+- A threat is an actor or event that could exploit it.
+- Risk is likelihood times impact, and it's what you actually make decisions on.
+- The distinction is how you prioritise: a critical bug in a part nobody can reach may be lower risk than a medium bug on your login page.
+
+**Follow-up:** Why is sorting your work queue by CVSS score a mistake?
+
+**Detail worth adding:** CVSS measures severity in general, not risk to *you*: it doesn't know whether the component is reachable, what data it touches or whether attackers are exploiting it. A queue sorted by CVSS fixes loud things while real exposure sits untouched. Saying so marks someone who has done remediation, not just scanning.
+
+**Revise:** [[cybersecurity/08-governance-risk-and-compliance/01-risk-and-frameworks|Risk and Frameworks]].
+
+</details>
+
+### Defence in depth
+<!-- q: interview id="9f7e0146" level="intermediate" hot="2" -->
+
+What is defence in depth? Give a concrete example.
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Layered controls, so that no single failure is fatal, because every control eventually fails.
+- An SSRF example: allowlist URLs in the app, then check the resolved IP, then require IMDSv2 for metadata, then filter outbound traffic, then scope the cloud role to almost nothing, then alert on unusual metadata access.
+- Any one layer can be bypassed; all six failing at once is unlikely.
+- The mindset is "assume breach".
+
+**Follow-up:** How does zero trust relate to this?
+
+**Detail worth adding:** Perimeter security trusts everything inside the network, which is why attackers move sideways so easily once in. Zero trust authenticates and authorizes every request whatever network it comes from, using things like mutual TLS and service identities. It's defence in depth applied to the network itself.
+
+**Revise:** [[cybersecurity/07-security-operations/01-defensive-architecture|Defensive Architecture]], [[cybersecurity/09-cloud-security/02-identity-is-the-perimeter|Identity Is the Perimeter]].
+
+</details>
+
+### Incident response
+<!-- q: interview id="a90fa612" level="intermediate" hot="1" -->
+
+Walk me through incident response.
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Preparation decides everything else: runbooks, logging that exists *before* you need it, defined roles, practised communication.
+- Detection and analysis: is it real, what's the scope, what's the timeline?
+- Containment, short-term (isolate the host) then long-term, saving evidence before you clean anything, since memory is gone after a reboot.
+- Eradication: remove the foothold and close the way in, assuming the attacker left persistence behind.
+- Recovery from known-good backups with close monitoring, then a blameless lessons-learned review with owned actions.
+
+**Follow-up:** Containment and investigation often pull in opposite directions. Who decides?
+
+**Detail worth adding:** Pulling the plug stops the damage but destroys evidence and warns the attacker; watching longer learns more but risks more. That's a business decision about risk tolerance, not a technical one, so the senior move is to lay out the options and escalate it, not decide alone.
+
+**Revise:** [[cybersecurity/07-security-operations/04-incident-response|Incident Response]].
+
+</details>
+
+### Finding an attacker already inside
+<!-- q: interview id="19848d3f" level="advanced" hot="1" -->
+
+How would you detect an attacker who is already inside the network?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Look for behaviour, not malware signatures: skilled attackers "live off the land" with PowerShell, `psexec`, WMI and `certutil`.
+- Login anomalies: impossible travel, a service account logging in interactively, many failed logins then a success.
+- Lateral movement and discovery: one workstation connecting to another, unusual SMB or RDP, scanning or Active Directory enumeration from a laptop.
+- Exfiltration: large or unusual outbound transfers, and DNS tunnelling (long, random-looking subdomains), since DNS is usually allowed out.
+- Persistence: new scheduled tasks, services or registry run keys.
+
+**Follow-up:** How do you organise detections, and what cheap trick catches intruders with almost no false alarms?
+
+**Detail worth adding:** Map detections to MITRE ATT&CK so you can see coverage gaps systematically instead of piling up ad-hoc rules. And plant honeytokens: a fake credential or file no legitimate person should ever touch, so any use of it is almost certainly an attacker.
+
+**Revise:** [[cybersecurity/07-security-operations/03-threat-intelligence-and-hunting|Threat Intelligence and Hunting]], [[cybersecurity/07-security-operations/02-logging-siem-and-detection|Logging, SIEM and Detection]].
+
+</details>

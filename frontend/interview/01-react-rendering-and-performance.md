@@ -1,120 +1,220 @@
 ---
 id: da3eb4ad-00fa-497e-b948-a83c39919bbe
+kind: interview-bank
 ---
 
-# Frontend Interview — React, Rendering & Performance
+# Frontend Interview Questions: React, Rendering and Performance
 
-From [[frontend/index|frontend]], [[frontend/frameworks/gsap/07-performance-and-gotchas|GSAP performance]], [[frontend/frameworks/threejs/08-performance-and-gotchas|Three.js performance]].
+These questions check whether you know what the browser and React are doing under your components: what a re-render really costs, where a page is rendered, why one animation is smooth and another stutters. Interviewers listen for the pipeline underneath, not the API names.
 
----
+## React
 
-### Q1. [Beginner→Intermediate] 🔥 What actually happens when React state changes?
+### What happens when state changes
+<!-- q: interview id="c8077c83" level="beginner" hot="2" -->
 
-**Strong answer covers:** `setState` schedules a re-render. React calls your component function again, producing a new element tree, **diffs** it against the previous one (reconciliation), and applies the minimum set of DOM mutations. Rendering is not the same as touching the DOM — a re-render that produces identical output costs CPU but no DOM work.
+What actually happens when React state changes?
 
-**Details that matter:**
-- **Updates are batched** — multiple `setState` calls in one event handler produce one render (and since React 18, this holds in promises and timeouts too, not just event handlers).
-- **State updates are asynchronous** with respect to the current function scope — reading the state variable right after setting it gives you the old value. Use the updater form (`setX(x => x + 1)`) when the new value depends on the old.
-- **Keys drive reconciliation.** Using an array index as a key means React matches the wrong elements when the list reorders, producing wrong state in children — the classic "the checkbox moved to the wrong row" bug. Use a stable id.
-
----
-
-### Q2. [Intermediate] 🔥 Why does my `useEffect` run twice / loop forever?
-
-**Strong answer covers:**
-- **Twice in development** is React 18's StrictMode intentionally double-invoking effects to surface missing cleanup. It's a *feature* — if double-mounting breaks your component, it has a real bug (an unremoved listener, an unaborted fetch). It doesn't happen in production.
-- **Infinite loop** means the dependency array contains something recreated every render — an inline object, array, or function. Each render makes a new reference, the effect reruns, sets state, renders again. Fix with `useMemo`/`useCallback`, or by moving the value out, or by restructuring so the effect isn't needed.
-
-**The senior point:** most `useEffect` uses are unnecessary. Effects are for **synchronising with something outside React** (a subscription, a timer, an imperative animation library, a WebSocket). Deriving state from props, transforming data for rendering, or responding to a user event should not be effects — calculate during render or handle it in the event handler.
-
----
-
-### Q3. [Intermediate] 🔥 CSR, SSR, SSG, ISR — pick one and defend it.
+<details><summary>Strong answer</summary>
 
 **Strong answer covers:**
 
-| Strategy | Rendered | Good for | Costs |
-|---|---|---|---|
-| **CSR** | in the browser | app-like, authenticated dashboards | slow first paint, bad SEO |
-| **SSR** | per request on the server | personalised + needs SEO | server cost, TTFB includes your data fetching |
-| **SSG** | at build time | content that rarely changes | rebuild to update; bad at scale of pages |
-| **ISR** | build + revalidate | large content sites | stale window, more complex |
+- Setting state schedules a re-render: React calls your component function again and gets a new element tree.
+- It compares the new tree with the old one (reconciliation) and applies only the DOM changes needed.
+- Rendering isn't touching the DOM: a re-render that produces the same output costs CPU but no DOM work.
+- Updates are batched, so several state updates in one handler give one render (since React 18, in promises and timeouts too).
+- Reading the state variable right after setting it gives the old value, so use the updater form `setX(x => x + 1)` when the new value depends on the old.
 
-**The framing that scores:** it's a per-route decision, not a per-app one. A marketing page is SSG; a dashboard is CSR; a product page needing SEO and fresh stock levels is SSR or ISR. Modern frameworks let you mix, and a candidate who picks per-route shows they've actually shipped.
+**Follow-up:** Why shouldn't you use the array index as a list item's `key`?
 
-**On hydration — worth raising unprompted:** SSR sends HTML *and* the JS to make it interactive, so you pay for the markup twice, and there's a window where the page looks ready but doesn't respond. That's the gap **React Server Components** and streaming/selective hydration target: send components that never need client JS as pure output, and hydrate interactive islands independently.
+**Detail worth adding:** Keys tell React which old element matches which new one. With index keys, when the list is reordered or an item is removed, React matches the wrong elements, so state inside the children ends up on the wrong row: the classic "the ticked checkbox moved to another item" bug. Use a stable ID from the data.
 
----
+**Revise:** [[frontend/frameworks/react/01-the-react-model|The React Model]].
 
-### Q4. [Intermediate] What are Core Web Vitals and how do you fix each?
+</details>
+
+### useEffect running twice or forever
+<!-- q: interview id="121dd377" level="intermediate" hot="2" -->
+
+Why does my `useEffect` run twice, or loop forever?
+
+<details><summary>Strong answer</summary>
 
 **Strong answer covers:**
-- **LCP** (Largest Contentful Paint) — when the main content appears. Usually fixed at the **network** layer, not in JS: preload the hero image, use a CDN, serve modern formats, reduce round trips before the image is discoverable. → [[networking/15-network-performance|network performance]]
-- **INP** (Interaction to Next Paint, which replaced FID) — responsiveness across the whole session. Fixed by breaking up long tasks, deferring non-critical JS, and moving work off the main thread.
-- **CLS** (Cumulative Layout Shift) — visual stability. Fixed by reserving space: width/height on images, `aspect-ratio`, no injecting content above existing content, and `font-display: optional`/`swap` with a matched fallback metric.
 
-**The point that lifts this:** most LCP problems are **network** problems (round trips, render-blocking resources) and most INP problems are **main-thread** problems. Knowing which axis you're on tells you where to look — the same bisect-the-layers instinct as [[networking/16-debugging-networks|network debugging]].
+- Twice in development is StrictMode mounting effects twice on purpose to expose missing cleanup; it doesn't happen in production.
+- If running twice breaks the component, there's a real bug, such as a listener never removed or a fetch never aborted.
+- An infinite loop means a dependency is recreated on every render (an inline object, array or function), so the effect reruns, sets state, renders, and reruns.
+- Fix it by memoising the value (`useMemo`, `useCallback`), moving it out of the component, or restructuring so no effect is needed.
 
----
+**Follow-up:** When do you actually need an effect at all?
 
-### Q5. [Intermediate] 🔥 Why is animating `transform` faster than animating `top`/`left`?
+**Detail worth adding:** Only to keep in sync with something outside React: a subscription, a timer, a WebSocket, an imperative library. Deriving values from props should be calculated during render, and reacting to a click belongs in the click handler. Most effects in real codebases are unnecessary and are where these bugs live.
 
-**Strong answer covers the browser's rendering pipeline** — style → layout → paint → composite:
+**Revise:** [[frontend/frameworks/react/01-the-react-model|The React Model]].
 
-- Animating `top`/`left`/`width` changes **geometry**, so the browser must re-run **layout** (reflow) and **paint** on every frame, for that element and potentially its siblings.
-- Animating `transform` and `opacity` can be handled **entirely by the compositor**, often on the GPU, skipping layout and paint completely.
+</details>
 
-At 60fps you have **16.7ms per frame** for everything. Layout on a complex tree can eat that alone.
+### Where state should live
+<!-- q: interview id="aacf264b" level="intermediate" hot="1" -->
 
-**Details that show real experience:**
-- `will-change: transform` (or a 3D transform) promotes an element to its own compositor layer — but **overusing it costs memory** and can make things worse. Promote deliberately, not defensively.
-- **Layout thrashing** — reading a layout property (`offsetHeight`) after writing one forces a **synchronous reflow**. In a loop that's O(n) forced reflows and a frozen page. Batch reads, then writes.
-- Use `requestAnimationFrame`, not `setInterval`, so you're aligned with the frame budget.
+How do you handle state management, and when do you need a library?
 
-This is straight from [[frontend/frameworks/gsap/07-performance-and-gotchas|the GSAP performance note]], and it's the kind of answer most candidates can't give.
+<details><summary>Strong answer</summary>
 
----
+**Strong answer covers:**
 
-### Q6. [Intermediate] How do you handle state management, and when do you need a library?
+- Split state into kinds first, because mixing them is the real mistake.
+- Server state (data the backend owns) needs caching, refetching and de-duplication: TanStack Query or SWR, not Redux.
+- Client state (open modals, drafts) lives in `useState`, or a small store like Zustand when widely shared.
+- URL state (filters, page number, tab) belongs in the URL so it can be shared and survives a refresh, and it's often forgotten.
+- Form state is its own problem, with tools such as React Hook Form.
 
-**Strong answer covers the categories, because conflating them is the mistake:**
-- **Server state** — data owned by the backend. Needs caching, revalidation, and dedup. **TanStack Query / SWR**, not Redux.
-- **Client state** — UI state (modals, form drafts, filters). `useState`, or Zustand/Jotai when shared widely.
-- **URL state** — filters, pagination, tabs. Should live in the URL so it's shareable and survives refresh. Chronically under-used.
-- **Form state** — its own problem; React Hook Form et al.
+**Follow-up:** A team says "we need Redux". What do you check first?
 
-**The answer that scores:** *"most 'we need Redux' problems are actually server state being cached badly."* Once you pull server data into a query library, the remaining global client state is usually small enough for context or a tiny store. Start with local state and lift only when there's an actual need — premature global state is the frontend equivalent of premature microservices.
+**Detail worth adding:** Whether most of that "global state" is really server data being cached badly. Once server data moves into a query library, what's left is usually small enough for local state, context or a tiny store. Start local and lift state only when something needs it; premature global state is the frontend's premature microservices.
 
----
+**Revise:** [[frontend/03-state-and-data/01-state-management|State Management]], [[frontend/03-state-and-data/02-data-fetching-and-server-state|Data Fetching and Server State]].
 
-### Q7. [Intermediate] How do you make a web app accessible, and why does it matter beyond compliance?
+</details>
 
-**Strong answer covers:** **semantic HTML first** — a `<button>` gives you keyboard activation, focus, and screen-reader semantics for free; a `<div onClick>` gives you none of it and you'll reimplement all three badly. ARIA is for what HTML can't express, and **incorrect ARIA is worse than none**.
+## Rendering
 
-Then: keyboard navigation for every interactive element, visible focus indicators (don't `outline: none` without a replacement), sufficient colour contrast, labelled form inputs, alt text that conveys purpose, and `prefers-reduced-motion` respected for animation.
+### CSR, SSR, SSG or ISR
+<!-- q: interview id="980cba5a" level="intermediate" hot="2" -->
 
-**Why beyond compliance:** semantic markup improves SEO, keyboard support helps power users, and `prefers-reduced-motion` prevents genuine harm — vestibular disorders make parallax and large motion physically nauseating. **In an animation-heavy codebase, honouring `prefers-reduced-motion` is the single highest-value accessibility control**, and it's a one-media-query change. → [[frontend/frameworks/framer-motion/08-performance-and-gotchas|Framer Motion gotchas]]
+CSR, SSR, SSG, ISR: pick one and defend it.
 
----
+<details><summary>Strong answer</summary>
 
-### Q8. [Intermediate] 🔥 Where do you store an auth token in a browser?
+**Strong answer covers:**
 
-**Strong answer covers the tradeoff honestly:**
-- **`localStorage`** — readable by **any** JavaScript on your page, so a single XSS (or a compromised npm dependency) exfiltrates every user's token. Convenient, and the common choice for the wrong reasons.
-- **`httpOnly` cookie** — invisible to JS, so XSS can't read it. But it's sent automatically, so you need **CSRF** protection — `SameSite=Lax`/`Strict` covers most of it now.
-- **In memory** — safest, lost on refresh; pair with a refresh token in an `httpOnly` cookie.
+- CSR renders in the browser: fine for logged-in dashboards, but a slow first paint and weak SEO.
+- SSR renders on the server for every request: personalised pages that need SEO, at the cost of server time, and time-to-first-byte includes your data fetching.
+- SSG renders at build time: content that rarely changes, but updating means a rebuild, which gets slow with many pages.
+- ISR builds pages and refreshes them in the background: large content sites, at the price of a stale window.
+- It's a decision per route, not per app: marketing pages static, a dashboard client-rendered, a product page with live stock server-rendered.
 
-**The strongest position:** `httpOnly`, `Secure`, `SameSite` cookies for the refresh token, access token in memory. And note that **if you have XSS, you have lost anyway** — an attacker with script execution can make authenticated requests from the user's session whether or not they can read the token. So token storage is a mitigation, not a substitute for preventing XSS. → [[cybersecurity/interview/01-appsec-crypto-and-defence|web security]]
+**Follow-up:** What does hydration cost, and what are server components trying to fix?
 
----
+**Detail worth adding:** SSR sends the HTML *and* the JavaScript to make it interactive, so the markup is paid for twice, and there's a gap where the page looks ready but ignores clicks. React Server Components send parts that never need client JS as plain output, and streaming with selective hydration lets interactive islands wake up one at a time.
 
-### Q9. [Intermediate] How would you debug "the page is slow"?
+**Revise:** [[frontend/06-rendering/01-rendering-strategies|Rendering Strategies]], [[frontend/06-rendering/02-hydration-and-the-server-boundary|Hydration and the Server Boundary]].
 
-**Strong answer covers a method:**
-1. **Which slow?** Initial load, interaction, or scroll/animation? Completely different investigations.
-2. **Network tab** — waterfall. Render-blocking resources? Too many round trips? Huge unoptimised images? Is TTFB high (server's problem) or is transfer slow (payload/network)?
-3. **Performance panel** — record. Long tasks over 50ms block interaction. Look for layout thrashing (purple layout bars in a loop) and excessive scripting.
-4. **React Profiler** — which components re-render and why. Often a context value recreated each render is re-rendering the whole tree.
-5. **Coverage tab** — how much shipped JS/CSS is unused? Bundle analysis usually finds a date library or an icon set imported wholesale.
+</details>
 
-**The framing:** **measure before optimising**, and measure on a **throttled CPU and network** profile. Everything is fast on a developer laptop on office Wi-Fi; the users you're losing are on a mid-range Android on 3G.
+## Performance
+
+### Core Web Vitals
+<!-- q: interview id="2dd6bfde" level="intermediate" hot="1" -->
+
+What are the Core Web Vitals, and how do you fix each?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- LCP (Largest Contentful Paint) is when the main content appears; fix it mostly at the network layer: preload the hero image, use a CDN and modern image formats, cut round trips.
+- INP (Interaction to Next Paint, which replaced FID) is how fast the page responds to input across the visit; fix it by breaking up long tasks, deferring non-critical JS and moving work off the main thread.
+- CLS (Cumulative Layout Shift) is how much the page jumps; fix it by reserving space: width and height on images, `aspect-ratio`, no content injected above what's there, fonts with matched fallbacks.
+- Most LCP problems are network problems and most INP problems are main-thread problems, so knowing which you face tells you where to look.
+
+**Follow-up:** LCP is 4 seconds on mobile. Where do you look first?
+
+**Detail worth adding:** At the network waterfall for the LCP element: how late the browser *discovers* the image (is it in CSS, or added by JavaScript?), render-blocking CSS and scripts in front of it, and its size. Preloading the image and serving a smaller, modern version often halves LCP without touching any component code.
+
+**Revise:** [[frontend/07-practices/02-performance|Performance]], [[networking/15-network-performance|Network performance]].
+
+</details>
+
+### Animating transform versus top and left
+<!-- q: interview id="199bcb23" level="intermediate" hot="2" -->
+
+Why is animating `transform` faster than animating `top` or `left`?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- The browser draws a frame in four stages: style, layout, paint, composite.
+- Changing `top`, `left` or `width` changes geometry, so layout and paint run again on every frame, for that element and maybe its neighbours.
+- Changing `transform` or `opacity` can be done by the compositor alone, often on the GPU, skipping layout and paint.
+- At 60 frames a second you have 16.7 ms per frame for everything, and layout on a complex page can use all of it.
+- Use `requestAnimationFrame`, not `setInterval`, so updates line up with frames.
+
+**Follow-up:** What is layout thrashing, and how do you avoid it?
+
+**Detail worth adding:** Reading a layout value (`offsetHeight`) right after writing a style forces the browser to run layout immediately so the read is correct. Do that inside a loop and you get one forced layout per item, and the page freezes. Batch all the reads first, then all the writes. And use `will-change: transform` deliberately: each promoted layer costs memory, so promoting everything makes things worse.
+
+**Revise:** [[frontend/07-practices/02-performance|Performance]], [[frontend/frameworks/gsap/07-performance-and-gotchas|GSAP performance and gotchas]].
+
+</details>
+
+### Debugging a slow page
+<!-- q: interview id="ae203689" level="intermediate" hot="1" -->
+
+How would you debug "the page is slow"?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- First ask which slow: the first load, responding to clicks, or scrolling and animation, because each is a different investigation.
+- The Network tab's waterfall: render-blocking resources, too many round trips, huge images, and whether time-to-first-byte (the server) or transfer (the payload) is the slow part.
+- The Performance panel: long tasks over 50 ms block input; look for layout thrashing and heavy scripting.
+- The React Profiler shows which components re-render and why; often a context value recreated each render re-renders the whole tree.
+- The Coverage tab and a bundle analyser find unused JS, often a date library or icon set imported whole.
+
+**Follow-up:** It's fast on your laptop but users complain. Why might that be?
+
+**Detail worth adding:** Your laptop has a fast CPU and office Wi-Fi; your users may have a mid-range Android on a slow mobile network. Measure with CPU and network throttling turned on, or on a real cheap phone, before optimising anything; the users you're losing are the ones you're not testing as.
+
+**Revise:** [[frontend/07-practices/02-performance|Performance]].
+
+</details>
+
+## Accessibility and security
+
+### Making an app accessible
+<!-- q: interview id="8618b2a9" level="intermediate" hot="1" -->
+
+How do you make a web app accessible, and why does it matter beyond compliance?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- Semantic HTML first: a `<button>` gives keyboard use, focus and screen-reader meaning for free; a `<div onClick>` gives none of it.
+- ARIA only for what HTML can't express, because wrong ARIA is worse than none.
+- Every control reachable by keyboard, with a visible focus outline (never `outline: none` without a replacement).
+- Enough colour contrast, labelled form inputs, and alt text that says what the image is for.
+- Respect `prefers-reduced-motion` in animations.
+
+**Follow-up:** Why does `prefers-reduced-motion` matter so much in an animation-heavy site?
+
+**Detail worth adding:** For people with vestibular disorders, parallax and large motion can cause real nausea and dizziness, so it's harm, not polish. It's also one media query to honour. Beyond that, semantic markup helps SEO and keyboard support helps power users, so accessibility work pays for everyone.
+
+**Revise:** [[frontend/05-cross-cutting/01-accessibility|Accessibility]].
+
+</details>
+
+### Where to store an auth token
+<!-- q: interview id="7577065a" level="intermediate" hot="2" -->
+
+Where do you store an auth token in a browser?
+
+<details><summary>Strong answer</summary>
+
+**Strong answer covers:**
+
+- `localStorage` is readable by any JavaScript on the page, so one XSS bug or a compromised npm package can steal every user's token.
+- An `httpOnly` cookie is invisible to JavaScript, so XSS can't read it, but it's sent automatically, so you need CSRF protection; `SameSite=Lax` or `Strict` covers most of it.
+- In memory is safest but lost on refresh, so pair it with a refresh token in an `httpOnly` cookie.
+- A strong setup: refresh token in an `httpOnly`, `Secure`, `SameSite` cookie, access token in memory.
+
+**Follow-up:** If you use `httpOnly` cookies, are you safe from XSS?
+
+**Detail worth adding:** No. An attacker running script on your page can't read the cookie, but can still send requests from the user's browser, and the browser attaches the cookie for them. Token storage limits the damage (the token can't be carried away and reused elsewhere); it doesn't replace preventing XSS with output encoding and a Content Security Policy.
+
+**Revise:** [[backend/07-auth/02-authentication-2/index|Authentication 2: Sessions and Cookies]], [[cybersecurity/04-web-security/index|Web security]].
+
+</details>
