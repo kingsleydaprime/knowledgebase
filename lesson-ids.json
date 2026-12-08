@@ -25,6 +25,8 @@
     "4660e6f8-3126-4308-a5bb-dd2b7049be43": "ai-engineering/17-voice-and-realtime.md",
     "a35d9866-466c-4236-ae76-15a2cd3896c3": "ai-engineering/18-lab-setup.md",
     "aa4fd667-3cef-4ab7-af22-95b042756ddc": "ai-engineering/19-practice-exercises.md",
+    "329e741c-9ab2-4263-bd95-f857551891b5": "ai-engineering/interview/01-ai-engineering.md",
+    "d6e70bd2-5636-41ae-81ff-b2a4e897b3b9": "ai-engineering/interview/index.md",
     "ba371252-0536-41d0-9678-71bb091ffc96": "architecture/01-system-design-fundamentals/01-how-to-approach-system-design/index.md",
     "88a1fa75-0006-4a9b-881f-7dc53af0f4e5": "architecture/01-system-design-fundamentals/02-scalability-and-performance/index.md",
     "c3b7e75b-381b-4867-ae92-b9f9a75153de": "architecture/01-system-design-fundamentals/03-availability-and-reliability.md",
@@ -2170,7 +2172,6 @@
   },
   "retired": {
     "9e484a91-b76f-46fb-ad52-6e2d4ea9aee8": "backend/05-database-internals/01-databases-in-the-backend.md (replaced by backend 05 lessons 07, 11 and 13)",
-    "329e741c-9ab2-4263-bd95-f857551891b5": "ai-ml/interview/01-ai-engineering.md (no longer a lesson)",
     "c8ef07aa-6cac-4988-8cde-6699cbc709d1": "backend/03-structuring-a-backend/02-organising-by-layer-vs-by-feature/in-compiled-languages.md (no longer a lesson)",
     "b6230c24-9a02-40cd-8907-7eb3a9ad3b2c": "backend/03-structuring-a-backend/03-dependency-injection-and-wiring/in-other-languages.md (no longer a lesson)",
     "f3538426-e31d-4c84-8a96-6ffa49dbb66f": "dsa/interview/01-the-coding-round.md (no longer a lesson)",

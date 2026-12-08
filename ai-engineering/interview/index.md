@@ -1,9 +1,14 @@
+---
+id: d6e70bd2-5636-41ae-81ff-b2a4e897b3b9
+kind: reference
+---
+
 # AI Engineering — Interview Prep
 
 Questions and strong answers for AI engineering interviews, from the [[ai-engineering/index|AI Engineering]] subject.
 
 ## Files
-1. [[ai-engineering/interview/01-ai-engineering|AI Engineering]] — LLMs, prompting, RAG, tools/MCP, agents, evals, safety
+1. [[ai-engineering/interview/01-ai-engineering|Building with LLMs]] — how models generate text, RAG, vector search, fine-tuning, MCP, agents, prompt injection, evals, cost, launch
 
 ## What these interviews actually test
 
