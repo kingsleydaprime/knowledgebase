@@ -80,7 +80,7 @@ Time series has specific, common footguns:
 - **Spurious correlation** — two unrelated series that both trend upward will correlate strongly (ice-cream sales and drownings both rise in summer). **Trending series correlate by default; it means nothing** → [[data-analysis/04-exploratory-and-diagnostic-analysis|correlation ≠ causation]]
 - **Overfitting a forecast** — a model that fits history perfectly often predicts the future terribly; validate on held-out *later* data, never a random split (that leaks the future)
 - **Ignoring changepoints** — a real structural break (a new pricing model, a pandemic) means the past no longer predicts the future, and a naive forecast sails straight through it
-- **Anomaly vs noise** — flagging normal variation as an "anomaly." Set thresholds against the series' actual seasonal variation, not a flat line → [[digital-signal-processing/07-spectral-analysis|the same signal-vs-noise problem]]
+- **Anomaly vs noise** — flagging normal variation as an "anomaly." Set thresholds against the series' actual seasonal variation, not a flat line → [[digital-signal-processing/06-spectral-analysis|the same signal-vs-noise problem]]
 
 ## Key insight
 <!-- bite: c66e9cd3-ff0e-4e18-8763-f4c92b730d6b -->

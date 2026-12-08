@@ -68,7 +68,7 @@ Since aliasing is irreversible, **you must remove frequencies above `fs/2` *befo
               removes what would alias, while it still can
 ```
 
-**This is a hardware step that cannot be skipped or done later**, because once the ADC has sampled, the aliased frequencies are already indistinguishable from real ones. It's why real ADC front-ends always include one → [[digital-signal-processing/06-digital-filters|filters]].
+**This is a hardware step that cannot be skipped or done later**, because once the ADC has sampled, the aliased frequencies are already indistinguishable from real ones. It's why real ADC front-ends always include one → [[digital-signal-processing/07-digital-filters|filters]].
 
 ## Why the standard rates are what they are
 <!-- bite: b750f21e-be98-443d-929e-6785e83fbf7e -->
@@ -94,10 +94,12 @@ Sampling discretises *time*; **quantisation discretises *amplitude*.** The ADC c
 
 **Sampling perfectly captures a continuous signal *if and only if* you sample at more than twice its highest frequency — and if you don't, the excess frequencies don't vanish, they fold down and masquerade as lower ones you can never remove.** That irreversibility is why the anti-aliasing filter is a mandatory analog step *before* the ADC, and why every sample rate you've ever seen is "just over twice the top frequency of interest." Nyquist for time, bit depth for amplitude — those two numbers define a digital signal.
 
+**Next:** [[digital-signal-processing/03-the-frequency-domain|The Frequency Domain]]. The sampling rule is stated in frequencies (more than twice the highest one), so the next lesson makes "the frequencies in a signal" precise: any signal is a sum of pure tones, and seeing it that way makes hard problems easy.
+
 ## Related
 <!-- bite: f8328c50-b0ac-4a5e-9820-3b515c2728eb -->
 - [[digital-signal-processing/03-the-frequency-domain|the frequency domain]] — "highest frequency" only means something in the frequency domain
-- [[digital-signal-processing/07-spectral-analysis|spectral analysis]] — seeing aliasing in a spectrum
+- [[digital-signal-processing/06-spectral-analysis|spectral analysis]] — seeing aliasing in a spectrum
 - [[information-theory/01-what-information-is|information theory]] — sampling as an information bound
 - [[hardware/02-digital-and-analog|digital and analog]] — the ADC/DAC hardware
 

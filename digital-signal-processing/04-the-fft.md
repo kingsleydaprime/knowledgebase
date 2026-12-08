@@ -78,7 +78,7 @@ phase = np.angle(X)                  # timing per frequency
 ## The practical gotchas
 <!-- bite: 048dad6f-a2b5-43c0-926b-73395aa5cd70 -->
 
-Two things bite everyone, and both get their own treatment in [[digital-signal-processing/07-spectral-analysis|spectral analysis]]:
+Two things bite everyone, and both get their own treatment in [[digital-signal-processing/06-spectral-analysis|spectral analysis]]:
 
 - **Spectral leakage** — the FFT assumes your `N` samples are one period of a signal that repeats forever. If they aren't (they usually aren't), energy "leaks" across bins, smearing sharp peaks. **Windowing** mitigates it
 - **The resolution/latency trade** — a longer FFT gives finer frequency bins but needs more samples, so it captures a longer time window and adds latency. You can't have fine frequency resolution *and* fine time resolution at once — the FFT's version of an uncertainty principle
@@ -88,11 +88,13 @@ Two things bite everyone, and both get their own treatment in [[digital-signal-p
 
 **The FFT computes the exact same DFT as the naive method but in O(N log N) instead of O(N²), via divide-and-conquer, and that single speed-up is what moved the frequency domain from theory into every real-time system on the planet.** You'll never write one, but you must read its output (complex bins = magnitude and phase, bin `k` = frequency `k·fs/N`) and respect its two gotchas — leakage and the resolution/latency trade — because those are where practical spectral analysis lives.
 
+**Next:** [[digital-signal-processing/05-convolution-and-lti-systems|Convolution and LTI Systems]]. Lesson 01 promised that one impulse response tells you everything an LTI system does. The next lesson shows the operation that delivers on that promise, and why the FFT you just met makes it fast.
+
 ## Related
 <!-- bite: bd7e26b5-c304-4a9d-ac51-14eb995b4ec1 -->
 - [[digital-signal-processing/03-the-frequency-domain|the frequency domain]] — the DFT the FFT computes
 - [[digital-signal-processing/05-convolution-and-lti-systems|convolution]] — made fast by the FFT
-- [[digital-signal-processing/07-spectral-analysis|spectral analysis]] — leakage, windowing, the resolution trade
+- [[digital-signal-processing/06-spectral-analysis|spectral analysis]] — leakage, windowing, the resolution trade
 - [[01-growth-and-asymptotic-notation|algorithms]] — divide and conquer, and O(N log N)
 
 ## About this lesson

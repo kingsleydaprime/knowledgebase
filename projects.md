@@ -33,7 +33,7 @@ Difficulty: 🟢 starter (hours–days) · 🟡 intermediate (a week or two) · 
 
 *The fuller ladder is in [[digital-signal-processing/projects|the DSP projects file]]; the highest-signal ones:*
 
-- 🟢 ⭐ **See a sound's spectrum** — record a whistle or a chord, FFT it, plot the spectrum and a spectrogram. **An hour, and the frequency domain stops being abstract** → [[digital-signal-processing/07-spectral-analysis|07]].
+- 🟢 ⭐ **See a sound's spectrum** — record a whistle or a chord, FFT it, plot the spectrum and a spectrogram. **An hour, and the frequency domain stops being abstract** → [[digital-signal-processing/06-spectral-analysis|07]].
 - 🟡 ⭐ **Convolution from scratch, then the theorem** — hand-write slide-multiply-sum, verify against `np.convolve`, then get the same answer via FFT→multiply→inverse-FFT. **You'll *see* that time-convolution = frequency-multiplication** → [[digital-signal-processing/05-convolution-and-lti-systems|05]].
 - 🔴 ⭐ **Decode real aircraft with an RTL-SDR** — a ~$30 dongle + GNU Radio, demodulate FM, then decode **ADS-B** and plot the planes overhead. **The most satisfying payoff in foundations**, and legal because you're only receiving → [[digital-signal-processing/08-modulation-and-sdr|08]].
 

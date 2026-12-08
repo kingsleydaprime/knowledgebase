@@ -75,6 +75,8 @@ Modern radio represents a signal as two components: **In-phase (I)** and **Quadr
 
 **Modulation shifts low-frequency information onto a high-frequency carrier by varying its amplitude, frequency or phase — and once you represent the signal as I/Q (complex) samples, every modulation scheme becomes simple DSP arithmetic.** That realisation is what makes software-defined radio possible: digitise a band into I/Q, and a computer can *be* any radio in software. A $30 dongle plus GNU Radio turns this whole folder into a working receiver, which is the most tangible payoff DSP offers.
 
+**Next:** [[digital-signal-processing/09-dsp-in-practice|DSP in Practice]]. You have every concept in the subject. The next lesson is where they meet the keyboard: the tools, the trouble with whole-number arithmetic on small chips, and how much everyday technology runs on what you've learned.
+
 ## Related
 <!-- bite: 43b76edb-7d64-4197-8401-3908354446c1 -->
 - [[hardware/06-radio-frequency|radio frequency]] — the analog/antenna side

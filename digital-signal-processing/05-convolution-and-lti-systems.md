@@ -57,7 +57,7 @@ This is the result that ties the whole field together:
 
 Slide-and-sum in time is the *same operation* as element-wise multiply of the two spectra. This is profound and practical:
 
-**1. It explains why the frequency domain matters.** An [[digital-signal-processing/03-the-frequency-domain|LTI system]] convolves the input with `h[n]` — equivalently, it multiplies the input's spectrum by `H(f)`, the system's **frequency response**. So a filter is just "a gain to apply at each frequency," which is why filter design is done in the frequency domain → [[digital-signal-processing/06-digital-filters|filters]].
+**1. It explains why the frequency domain matters.** An [[digital-signal-processing/03-the-frequency-domain|LTI system]] convolves the input with `h[n]` — equivalently, it multiplies the input's spectrum by `H(f)`, the system's **frequency response**. So a filter is just "a gain to apply at each frequency," which is why filter design is done in the frequency domain → [[digital-signal-processing/07-digital-filters|filters]].
 
 **2. It makes big convolutions fast.** Direct convolution is O(N²). But *multiplication* is O(N), so for large signals you go **FFT → multiply → inverse-FFT**, which is O(N log N) → [[digital-signal-processing/04-the-fft|the FFT]]. Large filters, long correlations, and template matching all use this.
 
@@ -69,7 +69,7 @@ Slide-and-sum in time is the *same operation* as element-wise multiply of the tw
 Because an LTI system multiplies each frequency by a complex number, that set of numbers — the **frequency response `H(f)`** — tells you everything the system does:
 
 - **Magnitude `|H(f)|`** — the gain at each frequency. `>1` boosts, `<1` attenuates, `0` removes. **This is what a filter's "shape" is** (low-pass = high near 0, zero at high frequencies)
-- **Phase `∠H(f)`** — the delay at each frequency. Matters for waveform shape and for [[digital-signal-processing/06-digital-filters|linear-phase filters]]
+- **Phase `∠H(f)`** — the delay at each frequency. Matters for waveform shape and for [[digital-signal-processing/07-digital-filters|linear-phase filters]]
 
 `H(f)` is just the [[digital-signal-processing/03-the-frequency-domain|Fourier transform]] of the impulse response `h[n]`. So the two complete descriptions of an LTI system — impulse response (time) and frequency response (frequency) — are a Fourier pair. Same system, two views, again.
 
@@ -89,9 +89,11 @@ The identical operation, in more dimensions and more fields:
 
 **Convolution is how an LTI system's single impulse response is used to process any input — slide, multiply, sum — and the convolution theorem makes it the hinge of the entire field: convolution in time *is* multiplication in frequency.** That equivalence explains why filters are designed as frequency shapes, lets the FFT make big convolutions fast, and connects audio filtering, image processing and CNNs as literally the same operation with different kernels. Master convolution and the frequency response, and most of DSP is downstream.
 
+**Next:** [[digital-signal-processing/06-spectral-analysis|Spectral Analysis]]. Everything so far assumed you could see a signal's frequencies exactly. A real recording is a finite chunk, and that chunk smears and blurs its own spectrum. The next lesson shows the two ways it lies and the window that tames it, which the filter lesson after it needs.
+
 ## Related
 <!-- bite: 49a8dded-42a5-4350-8490-0f59684ef534 -->
-- [[digital-signal-processing/06-digital-filters|digital filters]] — designing the `h[n]` that does what you want
+- [[digital-signal-processing/07-digital-filters|digital filters]] — designing the `h[n]` that does what you want
 - [[digital-signal-processing/03-the-frequency-domain|the frequency domain]] · [[digital-signal-processing/04-the-fft|the FFT]]
 - [[machine-learning/09-computer-vision/index|computer vision]] — convolution as the CNN's core
 - [[digital-signal-processing/01-signals-and-systems|signals and systems]] — the LTI foundation

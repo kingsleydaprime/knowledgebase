@@ -44,7 +44,7 @@ A system transforms an input signal into an output signal. We classify systems b
 - **Superposition.** This is the property that lets you decompose a hard signal into simple parts, process each, and add the results
 - **Time-invariant** — the system behaves the same today as tomorrow; delaying the input just delays the output. The rules don't change over time
 - **Causal** — the output depends only on present and past inputs, not the future. Required for real-time processing (you can't use samples you haven't received yet)
-- **Stable** — a bounded input produces a bounded output; it doesn't blow up → [[digital-signal-processing/06-digital-filters|filter stability]]
+- **Stable** — a bounded input produces a bounded output; it doesn't blow up → [[digital-signal-processing/07-digital-filters|filter stability]]
 
 ## LTI — the abstraction that makes DSP tractable
 <!-- bite: 9aa29464-d3a5-4bbb-8423-00c070ebe05b -->
@@ -77,6 +77,8 @@ Once signals are numbers, you can do anything computation can do, precisely and 
 <!-- bite: f3ce5139-4870-4308-8f7b-d5b3aa66bf91 -->
 
 **A signal is a measurement over time, a system transforms it, and the entire classical toolkit exists because *Linear Time-Invariant* systems are fully described by their response to a single impulse.** That one fact — poke it once and you know everything it does — is what makes convolution, the frequency domain, and filter design all work. Learn to recognise when a system is LTI, and the rest of DSP is the machinery for exploiting it.
+
+**Next:** [[digital-signal-processing/02-sampling-and-aliasing|Sampling and Aliasing]]. The real world is continuous and a computer only holds numbers, so before any of this can run on a computer, the signal has to be turned into numbers. The next lesson shows how often you must measure, and what goes wrong if you don't.
 
 ## Related
 <!-- bite: 008dc389-04a3-4e11-a52e-1f7be99e942e -->

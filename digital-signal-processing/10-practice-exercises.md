@@ -31,7 +31,7 @@ Implement the O(N²) DFT directly (a double loop). Time it and `np.fft.fft` for 
 
 ---
 
-## Part B — Convolution and filtering (notes 05–06)
+## Part B — Convolution and filtering (notes 05 and 07)
 <!-- bite: 5ffcaa82-c5bf-4533-962f-a990e762e526 -->
 
 **5. Prove the convolution theorem yourself.**
@@ -40,28 +40,28 @@ Take two short signals. Convolve them (a) with your own slide-multiply-sum loop,
 
 **6. Recover a signal buried in noise.**
 Add heavy Gaussian noise to a 50 Hz sine. Design a low-pass filter (`scipy.signal.butter` + `filtfilt`) and recover it. Plot noisy vs filtered, and both spectra.
-**Done when:** the tone is clearly recovered, the noise above the cutoff is gone from the spectrum, and you can explain what `filtfilt` does that a single-pass filter doesn't (zero phase) → [[digital-signal-processing/06-digital-filters|note 06]].
+**Done when:** the tone is clearly recovered, the noise above the cutoff is gone from the spectrum, and you can explain what `filtfilt` does that a single-pass filter doesn't (zero phase) → [[digital-signal-processing/07-digital-filters|note 06]].
 
 **7. FIR vs IIR to the same spec.**
 Design a low-pass at the same cutoff both ways: an FIR (`firwin`) and an IIR (`butter`). Compare the number of coefficients (taps), and plot both frequency responses (`freqz`) — magnitude *and* phase.
-**Done when:** you can show the IIR needs far fewer coefficients, the FIR has linear phase and the IIR doesn't, and you can state which you'd ship for audio vs a tight embedded loop → [[digital-signal-processing/06-digital-filters|note 06]].
+**Done when:** you can show the IIR needs far fewer coefficients, the FIR has linear phase and the IIR doesn't, and you can state which you'd ship for audio vs a tight embedded loop → [[digital-signal-processing/07-digital-filters|note 06]].
 
 **8. Plot IIR poles against the unit circle.**
 For your IIR filter from #7, get the poles (`scipy.signal.tf2zpk`) and plot them on the complex plane with the unit circle. Then deliberately nudge a coefficient until a pole crosses outside, and observe the output blow up.
-**Done when:** the stable filter's poles are all inside the circle, and you've *seen* instability appear the moment one crosses out — the same rule as [[control-theory/16-stability-1|control-theory stability]] → [[digital-signal-processing/06-digital-filters|note 06]].
+**Done when:** the stable filter's poles are all inside the circle, and you've *seen* instability appear the moment one crosses out — the same rule as [[control-theory/16-stability-1|control-theory stability]] → [[digital-signal-processing/07-digital-filters|note 06]].
 
 ---
 
-## Part C — Spectral analysis (note 07)
+## Part C — Spectral analysis (note 06)
 <!-- bite: c245ec90-47a3-49a2-9969-6fd4f8e29212 -->
 
 **9. Cause and cure spectral leakage.**
 FFT a sinusoid whose frequency is *not* an exact bin (a non-integer number of cycles in the window), with no window. Then apply a Hann window and FFT again.
-**Done when:** the un-windowed spectrum smears a single tone across many bins, the Hann-windowed one is far cleaner, and you can state the trade you made (leakage down, main-lobe width up) → [[digital-signal-processing/07-spectral-analysis|note 07]].
+**Done when:** the un-windowed spectrum smears a single tone across many bins, the Hann-windowed one is far cleaner, and you can state the trade you made (leakage down, main-lobe width up) → [[digital-signal-processing/06-spectral-analysis|note 07]].
 
 **10. Build a spectrogram of a chirp.**
 Synthesise a tone that sweeps from 200 Hz to 2000 Hz over a few seconds. Plot its spectrogram (`scipy.signal.spectrogram`). Then redo it with a short window and a long window.
-**Done when:** you see the frequency ramp diagonally, and you can show the time-frequency trade — short window = crisp timing/blurry frequency, long window = the reverse (the uncertainty principle, visible) → [[digital-signal-processing/07-spectral-analysis|note 07]].
+**Done when:** you see the frequency ramp diagonally, and you can show the time-frequency trade — short window = crisp timing/blurry frequency, long window = the reverse (the uncertainty principle, visible) → [[digital-signal-processing/06-spectral-analysis|note 07]].
 
 ---
 
@@ -82,6 +82,8 @@ Tune to 1090 MHz and decode ADS-B transponder messages (`dump1090`), then plot t
 <!-- bite: 7401a045-52c4-4078-863b-868989dab4ea -->
 
 If you do only three: **#1** (a tone becomes a spike — the frequency domain made concrete), **#5** (prove the convolution theorem — the hinge of the field), and **#2** (make aliasing happen — the sampling theorem you can hear). Then buy the dongle for #11–12.
+
+**Next:** [[digital-signal-processing/11-practice-exercises-solutions|Solutions]]. Try every exercise before you open them; compare your plots and numbers, not just your conclusions.
 
 ## Related
 <!-- bite: d9dbb740-017e-4da2-b9db-d66f4ee4d5c1 -->

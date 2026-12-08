@@ -36,7 +36,7 @@ This is **Fourier's theorem**, and it's one of the most consequential ideas in a
 
 Three things become obvious in the frequency domain that are hard in the time domain:
 
-**1. Filtering becomes selection.** "Remove the hum" is hopeless to express as time-domain arithmetic, but in the frequency domain it's "delete the spike at 50 Hz." Noise, hum, and unwanted bands are *visible and separable* → [[digital-signal-processing/06-digital-filters|filters]].
+**1. Filtering becomes selection.** "Remove the hum" is hopeless to express as time-domain arithmetic, but in the frequency domain it's "delete the spike at 50 Hz." Noise, hum, and unwanted bands are *visible and separable* → [[digital-signal-processing/07-digital-filters|filters]].
 
 **2. LTI systems become multiplication.** An [[digital-signal-processing/01-signals-and-systems|LTI system]] applies a gain and phase shift *per frequency* — so its effect is just multiplying the input's spectrum by the system's frequency response. The messy time-domain operation ([[digital-signal-processing/05-convolution-and-lti-systems|convolution]]) becomes simple multiplication. **This is the single biggest reason the frequency domain matters.**
 
@@ -66,7 +66,7 @@ The DFT of `N` samples gives `N` complex numbers, one per **frequency bin**. Eac
 
 The bins span from 0 (DC, the average) up to the [[digital-signal-processing/02-sampling-and-aliasing|Nyquist frequency]] `fs/2`. For real signals the upper half mirrors the lower (conjugate symmetry), so you usually plot only the first `N/2` bins.
 
-**Frequency resolution** = `fs / N`: more samples → finer bins → you can distinguish closer frequencies. This is a fundamental trade — capturing more time gives better frequency resolution, which is the seed of the [[digital-signal-processing/07-spectral-analysis|time-frequency uncertainty]].
+**Frequency resolution** = `fs / N`: more samples → finer bins → you can distinguish closer frequencies. This is a fundamental trade — capturing more time gives better frequency resolution, which is the seed of the [[digital-signal-processing/06-spectral-analysis|time-frequency uncertainty]].
 
 ## Why complex numbers?
 <!-- bite: 7c5580c0-491d-4489-a0bb-2595f9c993ed -->
@@ -80,11 +80,13 @@ Practically, the two numbers per frequency (real/imaginary, or magnitude/phase) 
 
 **The frequency domain is the same signal seen as "which sinusoids it's made of," and switching to that view is powerful because filtering becomes selection and LTI processing becomes multiplication.** Fourier's theorem — any signal is a sum of sinusoids — is what lets you move between the two views losslessly, and the DFT is the finite, discrete version a computer can actually run. Once you're comfortable that a signal *is* its spectrum, half of DSP becomes "do the easy thing in whichever domain it's easy in."
 
+**Next:** [[digital-signal-processing/04-the-fft|The FFT]]. The DFT gives you a signal's frequencies, but computed the direct way it's far too slow for a big signal. The next lesson shows the shortcut that gets the exact same answer fast enough to run in every phone.
+
 ## Related
 <!-- bite: d6079a16-bee9-4b80-b8bd-c3a0aa5e0986 -->
 - [[digital-signal-processing/04-the-fft|the FFT]] — the algorithm that computes the DFT fast enough to matter
 - [[digital-signal-processing/05-convolution-and-lti-systems|convolution]] — why "convolution in time = multiplication in frequency"
-- [[digital-signal-processing/07-spectral-analysis|spectral analysis]] — the DFT applied to real, noisy, finite data
+- [[digital-signal-processing/06-spectral-analysis|spectral analysis]] — the DFT applied to real, noisy, finite data
 - [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|approximation]] — Fourier as a basis expansion
 
 ## About this lesson

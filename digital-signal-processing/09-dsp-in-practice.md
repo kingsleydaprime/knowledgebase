@@ -47,7 +47,7 @@ Your NumPy code uses floating-point — huge dynamic range, you never think abou
 
 - **You manage the decimal point yourself** (Q-format: how many bits are the fractional part). Get the scaling wrong and values overflow or lose all precision
 - **Overflow wraps or saturates** — a large intermediate result silently becomes garbage or clamps
-- **Coefficient quantisation destabilises filters** — an [[digital-signal-processing/06-digital-filters|IIR filter]] that's perfectly stable in floating-point can have a pole pushed *outside* the unit circle when its coefficients are rounded to fixed-point, and then it oscillates or explodes. **This is a real, shipped-product failure mode**
+- **Coefficient quantisation destabilises filters** — an [[digital-signal-processing/07-digital-filters|IIR filter]] that's perfectly stable in floating-point can have a pole pushed *outside* the unit circle when its coefficients are rounded to fixed-point, and then it oscillates or explodes. **This is a real, shipped-product failure mode**
 
 **Why bother with fixed-point:** it's faster, cheaper, and lower-power — critical for battery devices and high-volume chips. **The craft of embedded DSP is largely making floating-point algorithms survive fixed-point**, and it's why "it worked in my simulation" is not the end of the job → [[computer-architecture/02-data-representation|data representation]].
 
@@ -59,7 +59,7 @@ The point of this note is to make the ubiquity concrete — you interact with DS
 **Audio:**
 - Every noise-cancelling headphone runs adaptive filters in real time
 - MP3/AAC compression transforms to a frequency domain and discards the inaudible → [[information-theory/03-source-coding-and-compression|compression]]
-- Voice assistants convert speech to [[digital-signal-processing/07-spectral-analysis|mel-spectrograms]] before the ML model sees it
+- Voice assistants convert speech to [[digital-signal-processing/06-spectral-analysis|mel-spectrograms]] before the ML model sees it
 - EQ, autotune, reverb, and every audio effect is filtering and convolution
 
 **Images and video:**
@@ -92,6 +92,8 @@ How real signal work actually goes:
 <!-- bite: 2f474f11-1f45-4926-98bc-4b249e108982 -->
 
 **DSP in practice is "sample, transform, filter, reconstruct" — a few lines of SciPy for analysis — and the one thing that separates it from textbook DSP is fixed-point arithmetic, where a filter that's stable in floating-point can destabilise once its coefficients are quantised for a cheap chip.** The reason to learn it despite the maths is ubiquity: audio, images, comms, sensors and even CNNs all reduce to the same handful of operations, so understanding convolution and the frequency domain pays off across an unusually wide span of the vault.
+
+**Next:** [[digital-signal-processing/10-practice-exercises|Practice Exercises]]. Reading about a spectrum isn't the same as making one, so the next page gives you twelve short Python scripts that make you see, hear and prove every idea in this course.
 
 ## Related
 <!-- bite: 2fbfb50e-435b-41ca-9a37-93522e384bdf -->

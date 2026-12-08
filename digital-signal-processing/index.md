@@ -29,8 +29,8 @@ Read notes 01–05 in order; they're the core. Notes 06–09 apply it.
 3. [[digital-signal-processing/03-the-frequency-domain|The Frequency Domain]]: the central idea: any signal is a sum of simple waves, and seeing it that way makes hard problems easy.
 4. [[digital-signal-processing/04-the-fft|The FFT]]: the fast method for breaking a signal into frequencies, which made real-time signal processing possible everywhere.
 5. [[digital-signal-processing/05-convolution-and-lti-systems|Convolution and LTI Systems]]: sliding one signal across another, why it equals multiplying their frequencies, and why it's the heart of image-recognition AI.
-6. [[digital-signal-processing/06-digital-filters|Digital Filters]]: keeping some frequencies and removing others, the two main kinds of filter, and keeping them stable.
-7. [[digital-signal-processing/07-spectral-analysis|Spectral Analysis]]: measuring the frequencies in real, messy recordings, and the trade-off between precision in time and in frequency.
+6. [[digital-signal-processing/06-spectral-analysis|Spectral Analysis]]: measuring the frequencies in real, messy recordings, and the trade-off between precision in time and in frequency.
+7. [[digital-signal-processing/07-digital-filters|Digital Filters]]: keeping some frequencies and removing others, the two main kinds of filter, and keeping them stable.
 8. [[digital-signal-processing/08-modulation-and-sdr|Modulation and SDR]]: how data rides on radio waves, and software-defined radio, where a computer does the work of a radio's circuits.
 9. [[digital-signal-processing/09-dsp-in-practice|DSP in Practice]]: the tools, doing the maths with whole numbers on small chips, and how much everyday technology quietly relies on DSP.
 

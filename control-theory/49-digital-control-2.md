@@ -60,7 +60,7 @@ $$u[k] = b_0e[k] + b_1e[k-1] + b_2e[k-2] - a_1u[k-1] - a_2u[k-2]$$
 
 Multiply, add, shift the history along. That's the whole controller.
 
-**Use second-order sections.** A high-order filter written as one big difference equation is numerically fragile, and gets worse with order. Factor it into a chain of second-order pieces ("biquads"), as in [[digital-signal-processing/06-digital-filters|digital filters]].
+**Use second-order sections.** A high-order filter written as one big difference equation is numerically fragile, and gets worse with order. Factor it into a chain of second-order pieces ("biquads"), as in [[digital-signal-processing/07-digital-filters|digital filters]].
 
 ## The car's PI controller as code
 <!-- bite: f55e89ac-3117-431e-b773-5a502ac8ddc9 -->

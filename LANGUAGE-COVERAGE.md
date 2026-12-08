@@ -391,7 +391,7 @@ By area: backend 260 · dsa 67 · machine-learning 43 · frontend 37 · mathemat
 | other | [[devops/08-cloud/03-object-storage-and-direct-uploads\|devops/08-cloud/03-object-storage-and-direct-uploads]] | TS/JS | — |
 | other | [[devops/devops-reference\|devops/devops-reference]] | TS/JS | — |
 | other | [[digital-signal-processing/04-the-fft\|digital-signal-processing/04-the-fft]] | Python | — |
-| other | [[digital-signal-processing/07-spectral-analysis\|digital-signal-processing/07-spectral-analysis]] | Python | — |
+| other | [[digital-signal-processing/06-spectral-analysis\|digital-signal-processing/06-spectral-analysis]] | Python | — |
 | other | [[digital-signal-processing/09-dsp-in-practice\|digital-signal-processing/09-dsp-in-practice]] | Python | — |
 | other | [[dsa/01-loops-and-what-they-cost\|dsa/01-loops-and-what-they-cost]] | Python | — |
 | other | [[dsa/02-data-structures/01-arrays\|dsa/02-data-structures/01-arrays]] | Python | — |

@@ -43,7 +43,7 @@ The impulse response is finite (`M+1` taps, then it stops) — it's literally th
 - **Linear phase achievable** — with symmetric coefficients, every frequency is delayed by the *same* amount, so the waveform shape is preserved (no phase distortion). **Essential for audio and for anything where the shape matters** (ECG, data)
 - **The cost:** to cut sharply you need many taps (long kernel = more computation and more latency)
 
-**Design methods:** the window method (take the ideal response, truncate it with a [[digital-signal-processing/07-spectral-analysis|window]]), or Parks–McClellan for optimal equiripple designs. In practice, `scipy.signal.firwin`.
+**Design methods:** the window method (take the ideal response, truncate it with a [[digital-signal-processing/06-spectral-analysis|window]]), or Parks–McClellan for optimal equiripple designs. In practice, `scipy.signal.firwin`.
 
 ## IIR — Infinite Impulse Response
 <!-- bite: 3e3ae5de-371f-47e7-9c25-6c67b0b97e74 -->
@@ -124,10 +124,12 @@ into the analog transfer function. This is **the trapezoidal rule applied to a s
 
 **Bilinear is the default**, and impulse invariance is reached for only when matching the time-domain response matters more than the frequency response. The same bilinear substitution is how a continuous PID controller becomes a difference equation — see [[control-theory/48-digital-control-1|digital control]], which does it from the control side.
 
+**Next:** [[digital-signal-processing/08-modulation-and-sdr|Modulation and SDR]]. Filters shape the frequencies in a signal; modulation moves a whole signal to a new frequency, so it can ride on a radio wave. The next lesson shows how, and how a computer can do a radio's whole job with the sampling, frequency and filter tools you now have.
+
 ## Related
 <!-- bite: 3f1ba2ca-5cb8-4ff3-965f-0aedcacf351b -->
 - [[digital-signal-processing/05-convolution-and-lti-systems|convolution]] — applying a filter *is* convolution
-- [[digital-signal-processing/07-spectral-analysis|spectral analysis]] — windows, used in FIR design
+- [[digital-signal-processing/06-spectral-analysis|spectral analysis]] — windows, used in FIR design
 - [[control-theory/16-stability-1|control theory: stability]] — the same pole analysis in `s`
 - [[digital-signal-processing/09-dsp-in-practice|DSP in practice]] — fixed-point pitfalls
 

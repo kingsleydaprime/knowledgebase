@@ -94,6 +94,8 @@ f, t, Sxx = signal.spectrogram(x, fs, window='hann', nperseg=1024)
 
 **A finite chunk of signal lies about its spectrum in two fixed ways — leakage (smearing from the window's edges) and the resolution/latency trade (you can't pin down frequency *and* time at once) — and spectral analysis is the craft of managing both.** Windowing (Hann by default) buys leakage suppression at a resolution cost you can't escape, and the spectrogram makes the time-frequency trade visible by sliding short FFTs along the signal. The uncertainty principle here isn't a limitation to engineer around; it's the terrain.
 
+**Next:** [[digital-signal-processing/07-digital-filters|Digital Filters]]. You can now see a signal's frequencies honestly. Next, change them: keep the ones you want and remove the rest, using a filter built by convolution and, for FIR filters, the window from this lesson.
+
 ## Related
 <!-- bite: df816757-1dc3-4285-b614-29f20c51098a -->
 - [[digital-signal-processing/04-the-fft|the FFT]] — what spectral analysis runs on
