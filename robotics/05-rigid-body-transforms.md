@@ -181,12 +181,14 @@ The practical checklist, since this is where the time goes:
 
 **Read the subscripts.** $^{A}_{B}T\ ^{C}\mathbf{p}$ is meaningless — $B \neq C$. Most composition bugs are visible in the notation before they're visible in the robot.
 
+**Next:** [[robotics/06-forward-kinematics-and-dh-parameters|Forward Kinematics and DH Parameters]]. One transform describes one frame. An arm is a chain of joints, each adding a transform, so the next lesson multiplies them together to find where the hand is from the joint angles.
+
 ---
 
 ## Related
 <!-- bite: f69dff1c-bd9e-40cd-9a9f-04508f569007 -->
 - [[robotics/06-forward-kinematics-and-dh-parameters|Forward Kinematics]] — chaining these into a robot
-- [[robotics/08-jacobians-and-singularities|Jacobians]] — the derivative of this chain
+- [[robotics/07-jacobians-and-singularities|Jacobians]] — the derivative of this chain
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear Algebra]] — matrices and orthogonality
 - [[robotics/index|Robotics map]]
 

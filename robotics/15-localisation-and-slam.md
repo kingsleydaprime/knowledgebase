@@ -177,6 +177,8 @@ Worth recognising by name:
 
 **Evaluate honestly.** Absolute Trajectory Error (ATE) against ground truth for global consistency; Relative Pose Error (RPE) for local drift. **Ground truth needs motion capture or a survey** — "the map looks right" is not evaluation. → [[research/06-analyzing-and-interpreting-results|Analysing Results]]
 
+**Next:** [[robotics/16-ros-and-robot-software|ROS and Robot Software]]. You now have every piece: sensing, kinematics, control, planning, estimation and mapping. The next lesson shows the software that wires them together as separate programs running at different rates.
+
 ---
 
 ## Related

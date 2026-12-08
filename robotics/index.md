@@ -36,8 +36,8 @@ Read in order. Notes 01–03 need little maths. Notes 05–09 are the mathematic
 
 5. [[robotics/05-rigid-body-transforms|Rigid Body Transforms]]: describing where something is and which way it faces in 3D, and keeping track of many coordinate frames. Get this right and the rest follows.
 6. [[robotics/06-forward-kinematics-and-dh-parameters|Forward Kinematics]]: working out where an arm's hand is from its joint angles, the easy direction.
-7. [[robotics/07-inverse-kinematics|Inverse Kinematics]]: the hard direction: which joint angles put the hand at a given point. There may be no answer, one, or many.
-8. [[robotics/08-jacobians-and-singularities|Jacobians and Singularities]]: linking joint speeds to hand speed, and the positions where an arm loses the ability to move in some direction.
+7. [[robotics/07-jacobians-and-singularities|Jacobians and Singularities]]: linking joint speeds to hand speed, and the positions where an arm loses the ability to move in some direction.
+8. [[robotics/08-inverse-kinematics|Inverse Kinematics]]: the hard direction: which joint angles put the hand at a given point. There may be no answer, one, or many.
 9. [[robotics/09-dynamics|Dynamics]]: the forces involved, not just the shapes: holding an arm up against gravity, and moving it accurately.
 10. [[robotics/10-kinematic-calibration|Kinematic Calibration]]: coming soon — measuring a real robot's link lengths and offsets so its kinematic model matches the hardware.
 

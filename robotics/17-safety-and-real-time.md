@@ -176,6 +176,8 @@ Dual encoders that disagree indicate a fault. **Comparison is itself a detection
 
 > **The cultural point.** In software, moving fast and fixing forward is often correct. **A robot that fails injures someone or destroys hardware, and there's no rollback.** The conservatism in robotics engineering isn't timidity — it's calibrated to a failure mode that software people don't usually face. → [[PRIMETECHIE|Reading is not a rank.]]
 
+**Next:** [[robotics/projects|Projects]]. You've finished the lessons; now build with them, up a ladder from making one motor go exactly where you tell it to a robot that maps a room.
+
 ---
 
 ## Related

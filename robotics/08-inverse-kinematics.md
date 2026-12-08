@@ -26,7 +26,7 @@ Forward kinematics is a chain of matrix multiplies. Inverse kinematics means **s
 
 **There may be infinitely many.** A 7-DOF arm has a continuous **null space** — a whole family of configurations reaching the same pose, which you can slide along while the tool stays put.
 
-**Near singularities it misbehaves.** Small tool motions demand enormous joint motions. → [[robotics/08-jacobians-and-singularities|Jacobians and Singularities]]
+**Near singularities it misbehaves.** Small tool motions demand enormous joint motions. → [[robotics/07-jacobians-and-singularities|Jacobians and Singularities]]
 
 > **So IK is not "the inverse function". It's a search with choices**, and picking *which* solution is as much of the problem as finding one.
 
@@ -65,7 +65,7 @@ Iterate towards the answer. **Works for any geometry**, which is why it's the ge
 
 ### Jacobian-based
 
-The workhorse. Uses the [[robotics/08-jacobians-and-singularities|Jacobian]] $J$, which relates joint velocities to tool velocities:
+The workhorse. Uses the [[robotics/07-jacobians-and-singularities|Jacobian]] $J$, which relates joint velocities to tool velocities:
 
 ```text
 θ ← initial guess
@@ -115,7 +115,7 @@ Often the real work, and the part that determines whether the robot is usable.
 
 **Away from joint limits** — maximise clearance, so you don't paint yourself into a corner.
 
-**Away from singularities** — maximise manipulability. → [[robotics/08-jacobians-and-singularities|Jacobians and Singularities]]
+**Away from singularities** — maximise manipulability. → [[robotics/07-jacobians-and-singularities|Jacobians and Singularities]]
 
 **Collision-free** — check each candidate against the environment.
 
@@ -151,12 +151,14 @@ The first term achieves the task. **The second does whatever you like, projected
 
 **Verify with forward kinematics.** Run FK on the solution and confirm it produces the pose you asked for. It's cheap, and it catches sign and convention errors immediately.
 
+**Next:** [[robotics/09-dynamics|Dynamics]]. Lessons 05–08 were geometry: where things are, ignoring why. The next lesson adds the physics: what torques the motors must produce to move the arm against its mass, inertia and gravity.
+
 ---
 
 ## Related
 <!-- bite: c232409e-f35e-43a3-9011-187e7d3d2cff -->
 - [[robotics/06-forward-kinematics-and-dh-parameters|Forward Kinematics]] — the easy direction
-- [[robotics/08-jacobians-and-singularities|Jacobians and Singularities]] — the maths this depends on
+- [[robotics/07-jacobians-and-singularities|Jacobians and Singularities]] — the maths this depends on
 - [[robotics/13-motion-planning|Motion Planning]] — where IK gets called in a loop
 - [[robotics/index|Robotics map]]
 

@@ -88,7 +88,7 @@ Almost every robotics problem is one of these, and naming which one you're on is
 
 **"Where am I?"** — [[robotics/15-localisation-and-slam|localisation]], odometry, [[robotics/14-state-estimation-and-filtering|state estimation]]. Also "where is my hand?", which is [[robotics/06-forward-kinematics-and-dh-parameters|forward kinematics]].
 
-**"How do I get there?"** — [[robotics/13-motion-planning|motion planning]], trajectory generation, and [[robotics/07-inverse-kinematics|inverse kinematics]] for "what joint angles put the gripper *there*".
+**"How do I get there?"** — [[robotics/13-motion-planning|motion planning]], trajectory generation, and [[robotics/08-inverse-kinematics|inverse kinematics]] for "what joint angles put the gripper *there*".
 
 **"How do I make the hardware do it?"** — [[robotics/11-robot-control|control]], [[robotics/09-dynamics|dynamics]], and the [[control-theory/index|control theory]] underneath.
 
@@ -118,7 +118,7 @@ The counting argument that underlies most of the kinematics notes.
 
 **So a general-purpose arm needs at least 6 joints.** That's why industrial arms are 6-axis, and it isn't a coincidence — it's the minimum to reach an arbitrary pose in the workspace.
 
-**7+ joints is redundant** — infinitely many joint configurations reach the same hand pose. That sounds like a problem and is actually a feature: the extra freedom lets you avoid obstacles, dodge [[robotics/08-jacobians-and-singularities|singularities]], or keep joints away from their limits while the hand stays put. It's why collaborative arms (UR, Franka, Kuka iiwa) are 7-axis and why the human arm is too.
+**7+ joints is redundant** — infinitely many joint configurations reach the same hand pose. That sounds like a problem and is actually a feature: the extra freedom lets you avoid obstacles, dodge [[robotics/07-jacobians-and-singularities|singularities]], or keep joints away from their limits while the hand stays put. It's why collaborative arms (UR, Franka, Kuka iiwa) are 7-axis and why the human arm is too.
 
 **Fewer than 6 means a restricted workspace.** A SCARA arm has 4 DOF and can only do "move in a plane and rotate about vertical" — which is exactly what pick-and-place needs, at much lower cost.
 
@@ -149,6 +149,8 @@ The gap between the subject and the practice.
 **13–14 are the engineering around it** — the software architecture and the safety obligations.
 
 **Prerequisites:** linear algebra (matrices, rotations, eigenvalues), calculus, and [[control-theory/index|control theory]] for notes 09–11. The control track carries the feedback theory this domain applies.
+
+**Next:** [[robotics/02-sensors-and-perception|Sensors and Perception]]. Every robot runs sense, plan, act, and it can't plan or act until it knows what's going on. The next lesson covers the sensors, and why each kind fails in its own way.
 
 ---
 

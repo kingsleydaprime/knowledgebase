@@ -53,7 +53,7 @@ $$\mathbf{v}' = \sum_i w_i\,M_i\,B_i^{-1}\,\mathbf{v}$$
 
 **Runs in the vertex shader**, with bone matrices in a uniform buffer — one of the standard uses of the vertex stage.
 
-**Inverse kinematics** — *"put the hand here, work out the joint angles."* **Exactly the [[robotics/07-inverse-kinematics|robotics problem]]**, and graphics uses the same methods: analytic two-bone solutions for limbs, CCD or FABRIK for chains. **Used for foot placement on uneven terrain and for hands reaching objects.**
+**Inverse kinematics** — *"put the hand here, work out the joint angles."* **Exactly the [[robotics/08-inverse-kinematics|robotics problem]]**, and graphics uses the same methods: analytic two-bone solutions for limbs, CCD or FABRIK for chains. **Used for foot placement on uneven terrain and for hands reaching objects.**
 
 ## Blend trees, state machines and IK
 <!-- bite: 2745daf8-1a71-46ad-beab-a7b50cfe371d -->

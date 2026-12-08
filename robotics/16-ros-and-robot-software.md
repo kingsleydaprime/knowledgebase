@@ -182,6 +182,8 @@ Worth knowing that ROS isn't the only answer:
 
 **When not to use ROS:** a single microcontroller with one loop (just write the loop), a hard-real-time safety-certified system (ROS isn't certifiable), or an extremely resource-constrained target. **ROS earns its keep when you have multiple sensors, multiple processes, and want the ecosystem.**
 
+**Next:** [[robotics/17-safety-and-real-time|Safety and Real-Time]]. ROS connects the pieces, but it doesn't make them safe or on time. The last lesson covers the two things that must never fail: hard deadlines, and stopping safely.
+
 ---
 
 ## Related

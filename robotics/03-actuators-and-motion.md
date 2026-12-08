@@ -167,6 +167,8 @@ Tying it together — the chain from "move there" to actual movement:
 
 **A trajectory that ignores these isn't a trajectory, it's a wish.** → [[robotics/13-motion-planning|Motion Planning]]
 
+**Next:** [[robotics/05-rigid-body-transforms|Rigid Body Transforms]]. You know the hardware; now the maths. Every sensor reading and every motor command lives in its own coordinate frame, so the first tool you need converts between frames. (Lesson 04, Robot Manufacturers and Kits, isn't written yet.)
+
 ---
 
 ## Related

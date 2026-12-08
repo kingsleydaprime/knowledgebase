@@ -54,7 +54,7 @@ Essentially every robot joint is driven by three nested loops:
 
 *Simple, decoupled, no Jacobian in the loop, and it behaves predictably near singularities.* The tool path between waypoints is **not a straight line** — it's whatever curve the joint interpolation produces, which can be surprising and can collide with things.
 
-**Cartesian control** — close the loop on tool pose, converting to joint commands each cycle via the [[robotics/08-jacobians-and-singularities|Jacobian]] or IK.
+**Cartesian control** — close the loop on tool pose, converting to joint commands each cycle via the [[robotics/07-jacobians-and-singularities|Jacobian]] or IK.
 
 *The tool follows the path you specified.* Costs a Jacobian or IK solve every cycle, and **degrades badly near singularities** where the mapping blows up.
 
@@ -178,6 +178,8 @@ Roughly in the order you'll meet it:
 **Gains tuned in one configuration.** Works folded, unstable extended.
 
 **No feedforward.** Tracking error that grows with speed and looks like a tuning problem but isn't.
+
+**Next:** [[robotics/13-motion-planning|Motion Planning]]. Control makes a joint follow the path you give it. The next lesson finds that path: one that reaches the goal without hitting anything. (Lesson 12, Human Operator Dynamics, isn't written yet.)
 
 ---
 

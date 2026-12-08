@@ -155,6 +155,8 @@ What experience teaches, compressed:
 
 **7. Log everything, timestamped.** You cannot reproduce a physical run. The log is the only debugger you have. → [[robotics/16-ros-and-robot-software|ROS and Robot Software]]
 
+**Next:** [[robotics/03-actuators-and-motion|Actuators and Motion]]. Sensing tells the robot what's happening; acting changes it. The next lesson covers the motors and drives that do the moving, and why choosing them limits the robot more than any software decision.
+
 ---
 
 ## Related

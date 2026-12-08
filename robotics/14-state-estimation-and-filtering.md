@@ -140,6 +140,8 @@ Applying it as if it were current is wrong — you're correcting the present wit
 
 **Log the covariance, not just the estimate.** When something goes wrong, the uncertainty history tells you whether the filter knew it was lost.
 
+**Next:** [[robotics/15-localisation-and-slam|Localisation and SLAM]]. State estimation tracks the robot against a map it already has. The next lesson asks the harder question: where am I when there's no map, so the robot has to build one while using it?
+
 ---
 
 ## Related

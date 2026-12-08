@@ -169,7 +169,7 @@ Above motion planning sits _what to do_.
 ## Practical notes
 <!-- bite: 7cb7446a-0c53-44bf-8833-1fbfd87a3029 -->
 
-**Plan in joint space for arms.** Cartesian paths can be unreachable, pass through singularities, or require a configuration flip mid-path. → [[robotics/08-jacobians-and-singularities|Singularities]]
+**Plan in joint space for arms.** Cartesian paths can be unreachable, pass through singularities, or require a configuration flip mid-path. → [[robotics/07-jacobians-and-singularities|Singularities]]
 
 **Always smooth after sampling-based planning.** Non-negotiable — raw RRT output is not something you should execute.
 
@@ -181,12 +181,14 @@ Above motion planning sits _what to do_.
 
 **Use MoveIt (arms) or Nav2 (mobile) before writing your own.** Both wrap OMPL/planners plus collision checking, kinematics, execution and monitoring. **Writing an RRT is a great exercise; shipping your own planning stack usually isn't.** → [[robotics/16-ros-and-robot-software|ROS and Robot Software]]
 
+**Next:** [[robotics/14-state-estimation-and-filtering|State Estimation and Filtering]]. A planner assumes the robot knows where it is, and it never knows exactly. The next lesson shows how it keeps a best estimate of its own state from noisy sensors.
+
 ---
 
 ## Related
 <!-- bite: 42f25165-8860-488d-b3e8-da9c49cf8f4c -->
 
-- [[robotics/07-inverse-kinematics|Inverse Kinematics]] — called constantly inside planning
+- [[robotics/08-inverse-kinematics|Inverse Kinematics]] — called constantly inside planning
 - [[robotics/11-robot-control|Robot Control]] — executing what this produces
 - [[02-dijkstra|Dijkstra and graph search]] — A*, Dijkstra, graph search
 - [[robotics/index|Robotics map]]

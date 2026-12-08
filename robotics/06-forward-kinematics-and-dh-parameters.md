@@ -17,7 +17,7 @@ $$^{0}_{n}T(\boldsymbol\theta) = {^{0}_{1}T(\theta_1)}\ {^{1}_{2}T(\theta_2)}\cd
 
 **That's the whole idea.** Everything else in this note is bookkeeping to make the individual link transforms systematic.
 
-Contrast with [[robotics/07-inverse-kinematics|inverse kinematics]], which may have no solution, one, several, or infinitely many. **Forward is easy; inverse is the subject.**
+Contrast with [[robotics/08-inverse-kinematics|inverse kinematics]], which may have no solution, one, several, or infinitely many. **Forward is easy; inverse is the subject.**
 
 ## A worked two-link arm
 <!-- bite: 391e6d96-42ee-441e-ad02-5e95160908ba -->
@@ -107,7 +107,7 @@ The design decision that makes 6-DOF arms tractable.
 
 $$\mathbf{p}_{wrist} = \mathbf{p}_{tool} - d_6\,R\,\hat{z}$$
 
-**That's why 6-DOF industrial arms have closed-form inverse kinematics** and arbitrary 6-joint arms generally don't. You solve a 3-DOF position problem, then a 3-DOF orientation problem, instead of one coupled 6-DOF problem. → [[robotics/07-inverse-kinematics|Inverse Kinematics]]
+**That's why 6-DOF industrial arms have closed-form inverse kinematics** and arbitrary 6-joint arms generally don't. You solve a 3-DOF position problem, then a 3-DOF orientation problem, instead of one coupled 6-DOF problem. → [[robotics/08-inverse-kinematics|Inverse Kinematics]]
 
 **It's a mechanical design choice made specifically to make the maths solvable**, which is a nice example of hardware and software being co-designed. Some modern arms (notably some collaborative designs) give it up for other benefits, and pay in IK complexity.
 
@@ -152,13 +152,15 @@ More places than "where's the hand":
 
 **Test against the physical robot.** Command a known configuration, measure where the tool actually is. **A tape measure has settled more kinematics arguments than any simulation.**
 
+**Next:** [[robotics/07-jacobians-and-singularities|Jacobians and Singularities]]. Forward kinematics tells you where the hand *is*. The next lesson takes its derivative: how fast the hand moves when the joints move, and the poses where the arm suddenly can't move in some direction. Inverse kinematics, after it, runs on exactly this.
+
 ---
 
 ## Related
 <!-- bite: 25cf17b9-5432-4f41-be72-c31f6028f158 -->
 - [[robotics/05-rigid-body-transforms|Rigid Body Transforms]] — the transforms being chained
-- [[robotics/07-inverse-kinematics|Inverse Kinematics]] — the hard direction
-- [[robotics/08-jacobians-and-singularities|Jacobians]] — differentiating this
+- [[robotics/08-inverse-kinematics|Inverse Kinematics]] — the hard direction
+- [[robotics/07-jacobians-and-singularities|Jacobians]] — differentiating this
 - [[robotics/index|Robotics map]]
 
 ## About this lesson

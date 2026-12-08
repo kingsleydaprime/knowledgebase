@@ -57,7 +57,7 @@ $$\dot{\boldsymbol\theta} = J^{-1}\dot{\mathbf{x}} \quad\text{(or } J^+ \text{ f
 
 **This is how you jog a robot in Cartesian space** — the operator pushes a joystick "move right", and the Jacobian converts it into six joint rates.
 
-**2. Inverse kinematics.** Iterate on the same relation. → [[robotics/07-inverse-kinematics|Inverse Kinematics]]
+**2. Inverse kinematics.** Iterate on the same relation. → [[robotics/08-inverse-kinematics|Inverse Kinematics]]
 
 **3. Force and torque mapping.** The duality that surprises people:
 
@@ -152,7 +152,7 @@ Map the unit sphere of joint velocities through $J$ and you get an ellipsoid of 
 ## Dealing with them
 <!-- bite: 3c502f1f-d826-46ad-92e6-210b9ece8abc -->
 
-**Avoid, at planning time.** Add manipulability to the planner's cost function or IK's null-space objective. **The best fix is not being there.**
+**Avoid, at planning time.** Add manipulability to the planner's cost function, or to the inverse-kinematics solver's goal (next lesson). **The best fix is not being there.**
 
 **Damped least squares**, when you must pass nearby:
 
@@ -171,7 +171,7 @@ $$\dot{\boldsymbol\theta} = J^T(JJ^T + \lambda^2I)^{-1}\dot{\mathbf{x}}$$
 ## Practical notes
 <!-- bite: b332fb5c-1e91-4673-a5a8-1af624b3e1e3 -->
 
-**Singularities are configuration-dependent, not workspace-dependent.** The same tool pose reached elbow-up may be fine and elbow-down may be singular. **So the branch you chose in IK determines whether you hit one.**
+**Singularities are configuration-dependent, not workspace-dependent.** The same tool pose reached elbow-up may be fine and elbow-down may be singular. **So which branch the inverse-kinematics solver picks (elbow-up or elbow-down, next lesson) decides whether you hit one.**
 
 **Check manipulability along a planned path**, not just at the endpoints. The interesting failures are in the middle.
 
@@ -181,11 +181,13 @@ $$\dot{\boldsymbol\theta} = J^T(JJ^T + \lambda^2I)^{-1}\dot{\mathbf{x}}$$
 
 **Watch your units again.** The top three rows of $J$ are in metres, the bottom three dimensionless per radian. **Singular values of a mixed-unit matrix are unit-dependent and therefore somewhat arbitrary** — scale the rows consistently (by a characteristic length) before drawing conclusions from a condition number.
 
+**Next:** [[robotics/08-inverse-kinematics|Inverse Kinematics]]. You can now turn joint speeds into hand speed, and back again with $J^-1$. The next lesson uses that to answer the question a robot is actually asked: which joint angles put the hand *there*?
+
 ---
 
 ## Related
 <!-- bite: 71be0074-926c-46dd-9a8f-e44e9eef38f6 -->
-- [[robotics/07-inverse-kinematics|Inverse Kinematics]] — the main consumer of this
+- [[robotics/08-inverse-kinematics|Inverse Kinematics]] — the main consumer of this
 - [[robotics/09-dynamics|Dynamics]] — where $J^T$ appears again
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear Algebra]] — rank, SVD, singular values
 - [[robotics/index|Robotics map]]
