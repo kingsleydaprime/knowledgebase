@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" width="700" height="330" role="img">
+<title>How a SIWES logbook becomes the report. On the left, weekly logbook entries, week 1 to week 24. Arrows group them by theme into Chapter 3, work and experience, which is the heart of the report. The other chapters come from elsewhere: Chapter 1 introduces SIWES, its aims and your placement; Chapter 2 describes the organisation; Chapter 4 the problems and recommendations; Chapter 5 concludes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="50.0" width="120.0" height="30.0" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="80.0" y="70.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">week 1</text>
+<line x1="140.0" y1="65.0" x2="300.0" y2="175.0" stroke="#6b7280" stroke-width="1"/>
+<rect x="20.0" y="92.0" width="120.0" height="30.0" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="80.0" y="112.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">week 2</text>
+<line x1="140.0" y1="107.0" x2="300.0" y2="175.0" stroke="#6b7280" stroke-width="1"/>
+<rect x="20.0" y="134.0" width="120.0" height="30.0" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="80.0" y="154.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">week 3</text>
+<line x1="140.0" y1="149.0" x2="300.0" y2="175.0" stroke="#6b7280" stroke-width="1"/>
+<rect x="20.0" y="176.0" width="120.0" height="30.0" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="80.0" y="196.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">…</text>
+<rect x="20.0" y="218.0" width="120.0" height="30.0" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="80.0" y="238.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">week 23</text>
+<line x1="140.0" y1="233.0" x2="300.0" y2="175.0" stroke="#6b7280" stroke-width="1"/>
+<rect x="20.0" y="260.0" width="120.0" height="30.0" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="80.0" y="280.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">week 24</text>
+<line x1="140.0" y1="275.0" x2="300.0" y2="175.0" stroke="#6b7280" stroke-width="1"/>
+<text x="80.0" y="34.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">logbook</text>
+<rect x="300.0" y="50.0" width="380.0" height="40.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="312.0" y="67.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Chapter 1: Introduction</text>
+<text x="312.0" y="83.0" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">SIWES, its aims, your placement</text>
+<rect x="300.0" y="104.0" width="380.0" height="40.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="312.0" y="121.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Chapter 2: The organisation</text>
+<text x="312.0" y="137.0" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">history, structure, what it does</text>
+<rect x="300.0" y="158.0" width="380.0" height="40.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.2"/>
+<text x="312.0" y="175.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Chapter 3: Work and experience</text>
+<text x="312.0" y="191.0" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the logbook weeks, grouped by theme</text>
+<rect x="300.0" y="212.0" width="380.0" height="40.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="312.0" y="229.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Chapter 4: Problems and recommendations</text>
+<text x="312.0" y="245.0" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">what got in the way, what would help</text>
+<rect x="300.0" y="266.0" width="380.0" height="40.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="312.0" y="283.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Chapter 5: Conclusion</text>
+<text x="312.0" y="299.0" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">what you learned, in a page</text>
+<text x="490.0" y="34.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the report</text>
+</svg>

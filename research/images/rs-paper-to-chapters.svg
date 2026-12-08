@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 360" width="700" height="360" role="img">
+<title>How the sections of a short paper grow into the five chapters of a final-year project report. Introduction becomes Chapter 1, with background, problem statement, aim and objectives, scope and significance. Related work becomes Chapter 2, the literature review. Method becomes Chapter 3, methodology, in full detail. Results and Discussion together become Chapter 4. Conclusion becomes Chapter 5, conclusion and recommendations. Each chapter is several times longer than the section it came from</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="50.0" width="160.0" height="30.0" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="100.0" y="70.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Introduction</text>
+<rect x="20.0" y="98.0" width="160.0" height="30.0" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="100.0" y="118.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Related work</text>
+<rect x="20.0" y="146.0" width="160.0" height="30.0" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="100.0" y="166.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Method</text>
+<rect x="20.0" y="194.0" width="160.0" height="30.0" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="100.0" y="214.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Results</text>
+<rect x="20.0" y="242.0" width="160.0" height="30.0" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="100.0" y="262.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Discussion</text>
+<rect x="20.0" y="290.0" width="160.0" height="30.0" fill="#f3f4f6" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="100.0" y="310.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Conclusion</text>
+<text x="100.0" y="34.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">paper section</text>
+<text x="470.0" y="34.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">report chapter</text>
+<rect x="300.0" y="50.0" width="380.0" height="40.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.15"/>
+<text x="490.0" y="75.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Chapter 1: Introduction</text>
+<line x1="180.0" y1="65.0" x2="300.0" y2="70.0" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="300.0" y="108.0" width="380.0" height="40.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.15"/>
+<text x="490.0" y="133.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Chapter 2: Literature review</text>
+<line x1="180.0" y1="113.0" x2="300.0" y2="128.0" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="300.0" y="166.0" width="380.0" height="40.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.15"/>
+<text x="490.0" y="191.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Chapter 3: Methodology</text>
+<line x1="180.0" y1="161.0" x2="300.0" y2="186.0" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="300.0" y="224.0" width="380.0" height="40.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.15"/>
+<text x="490.0" y="249.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Chapter 4: Results and discussion</text>
+<line x1="180.0" y1="209.0" x2="300.0" y2="244.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="180.0" y1="257.0" x2="300.0" y2="244.0" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="300.0" y="282.0" width="380.0" height="40.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.15"/>
+<text x="490.0" y="307.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Chapter 5: Conclusion and recommendations</text>
+<line x1="180.0" y1="305.0" x2="300.0" y2="302.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="350.0" y="350.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">same study, more room: each chapter is several times its section</text>
+</svg>

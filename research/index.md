@@ -31,9 +31,9 @@ You meet research everywhere at university: a final-year project, a seminar pape
 
 ## Part C: Getting it out
 
-14. [[research/14-venues-and-publication|14 — Venues and the Publication Process]]: preprints, conferences and journals, and choosing where to submit. *(Coming soon.)*
-15. [[research/15-peer-review-and-rebuttals|15 — Peer Review and Rebuttals]]: how review works, reading your reviews, writing a rebuttal, being a reviewer. *(Coming soon.)*
-16. [[research/16-presenting-and-defending|16 — Presenting and Defending]]: talks, posters, and defending your work. *(Coming soon.)*
+14. [[research/14-venues-and-publication|14 — Venues and the Publication Process]]: preprints, conferences and journals, and choosing where to submit.
+15. [[research/15-peer-review-and-rebuttals|15 — Peer Review and Rebuttals]]: how review works, reading your reviews, writing a rebuttal, being a reviewer.
+16. [[research/16-presenting-and-defending|16 — Presenting and Defending]]: talks, posters, and defending your work.
 
 ## How to actually learn this
 
@@ -51,4 +51,4 @@ Reading this subject won't make you a researcher; doing research will. The path 
 
 **Sources:** distilled from the standard guidance on doing research and writing papers: *The Craft of Research* (Booth, Colomb and Williams), Simon Peyton Jones's "How to Write a Great Research Paper", Keshav's three-pass method for reading papers, *Writing for Computer Science* (Zobel), and standard scientific-method and peer-review practice.
 
-**Status:** lessons 01–13 are full lessons (10–13 written 2026-12-08); 14–16 are being written and are hidden on EruditeMe until they're finished. Added to EruditeMe on 2026-11-26 (before that, `scripts/lesson-ids.py` left this folder out). Lessons are being brought up to the course standard one at a time: plain opening, everyday picture, pictures, a quiz, and this "About" section at the end.
+**Status:** all 16 lessons are full lessons (10–16 written 2026-12-08), and the weather study runs from the first question to a presented, shared paper. Added to EruditeMe on 2026-11-26 (before that, `scripts/lesson-ids.py` left this folder out). Lessons are being brought up to the course standard one at a time: plain opening, everyday picture, pictures, a quiz, and this "About" section at the end.

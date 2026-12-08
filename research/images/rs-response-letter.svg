@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img">
+<title>How a response letter is laid out, with three rows from the practice reviews of the weather paper. Each row has the reviewer's comment quoted, your reply, and the exact change made to the paper. Reviewer 1 says 28 days at one site cannot support the most accurate app in Lagos; the reply agrees and the abstract and conclusion now name the site and month. Reviewer 2 says there was no correction for three tests; the reply agrees and adds the Bonferroni line, 0.05 divided by 3, about 0.017, which leaves p about 0.09 not significant. Reviewer 5 asks for a neural network; the reply politely says it is out of scope and names it as future work</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="30.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">the reviewer said (quoted)</text>
+<text x="260.0" y="30.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">your reply</text>
+<text x="480.0" y="30.0" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">the change, and where</text>
+<rect x="12.0" y="52.0" width="696.0" height="100.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="20.0" y="76.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">R1: "28 days at one site can't</text>
+<text x="20.0" y="94.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">support 'the most accurate app</text>
+<text x="20.0" y="112.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">in Lagos'."</text>
+<text x="260.0" y="76.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Agreed: the claim was too</text>
+<text x="260.0" y="94.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">broad.</text>
+<text x="480.0" y="76.0" font-size="12" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Abstract and Conclusion now</text>
+<text x="480.0" y="94.0" font-size="12" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">say "at one site in Yaba,</text>
+<text x="480.0" y="112.0" font-size="12" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">June 2026".</text>
+<rect x="12.0" y="164.0" width="696.0" height="100.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="20.0" y="188.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">R2: "Three apps were tested</text>
+<text x="20.0" y="206.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">with no correction for</text>
+<text x="20.0" y="224.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">multiple tests."</text>
+<text x="260.0" y="188.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Agreed, and it doesn't</text>
+<text x="260.0" y="206.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">change the conclusion.</text>
+<text x="480.0" y="188.0" font-size="12" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Results: Bonferroni line</text>
+<text x="480.0" y="206.0" font-size="12" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0.05 / 3 ≈ 0.017; p ≈ 0.09</text>
+<text x="480.0" y="224.0" font-size="12" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">stays not significant.</text>
+<rect x="12.0" y="276.0" width="696.0" height="100.0" fill="#f9fafb" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="20.0" y="300.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">R5: "The authors should build</text>
+<text x="20.0" y="318.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">a neural network to predict</text>
+<text x="20.0" y="336.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">rain."</text>
+<text x="260.0" y="300.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Respectfully, out of</text>
+<text x="260.0" y="318.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">scope: we evaluate apps,</text>
+<text x="260.0" y="336.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">not build one.</text>
+<text x="480.0" y="300.0" font-size="12" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">No change; Conclusion names</text>
+<text x="480.0" y="318.0" font-size="12" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">it as future work.</text>
+<text x="360.0" y="392.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">every comment gets a reply, and every reply points to a change or a reason</text>
+</svg>

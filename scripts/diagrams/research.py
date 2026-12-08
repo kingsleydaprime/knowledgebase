@@ -854,6 +854,246 @@ def styles_vs_direct():
     s.save('rs-styles-vs-direct.svg', OUT)
 
 
+# ---------- 14: venues ----------
+
+PIPELINE = [('Choose the venue: fit, deadline, page limit, legitimacy', 'data'),
+            ('Format to its template; anonymise if review is double-blind', 'prog'),
+            ('Submit (and, if allowed, post a preprint)', 'prog'),
+            ('Review: weeks for a conference, months for a journal', 'prog'),
+            ('Decision: accept, revise, or reject', 'prog'),
+            ('Camera-ready: final fixes, copyright form, published', 'fixed')]
+
+
+def submission_pipeline():
+    assert PIPELINE[0][0].startswith('Choose') and PIPELINE[-1][0].startswith('Camera-ready')
+    flowchart(PIPELINE, 'rs-submission-pipeline.svg',
+              'The path from finished paper to published paper: choose the venue for fit, deadline, page limit and legitimacy; '
+              'format to its template and anonymise if review is double-blind; submit, posting a preprint if allowed; wait for '
+              'review, weeks for a conference and months for a journal; get a decision, accept, revise or reject; then the '
+              'camera-ready version is published',
+              OUT)
+
+
+# ---------- 15: peer review ----------
+
+RESPONSES = [('R1: "28 days at one site can\'t support \'the most accurate app in Lagos\'."',
+              'Agreed: the claim was too broad.', 'Abstract and Conclusion now say "at one site in Yaba, June 2026".'),
+             ('R2: "Three apps were tested with no correction for multiple tests."',
+              'Agreed, and it doesn\'t change the conclusion.', 'Results: Bonferroni line 0.05 / 3 ≈ 0.017; p ≈ 0.09 stays not significant.'),
+             ('R5: "The authors should build a neural network to predict rain."',
+              'Respectfully, out of scope: we evaluate apps, not build one.', 'No change; Conclusion names it as future work.')]
+
+
+def response_letter():
+    assert all(len(r) == 3 and all(r) for r in RESPONSES)
+    assert round(0.05 / 3, 3) == 0.017
+    s = Svg(720, 400, 'How a response letter is laid out, with three rows from the practice reviews of the weather paper. Each row '
+                      'has the reviewer\'s comment quoted, your reply, and the exact change made to the paper. Reviewer 1 says 28 '
+                      'days at one site cannot support the most accurate app in Lagos; the reply agrees and the abstract and '
+                      'conclusion now name the site and month. Reviewer 2 says there was no correction for three tests; the reply '
+                      'agrees and adds the Bonferroni line, 0.05 divided by 3, about 0.017, which leaves p about 0.09 not '
+                      'significant. Reviewer 5 asks for a neural network; the reply politely says it is out of scope and names it '
+                      'as future work')
+    heads = [(20, 'the reviewer said (quoted)', GREY), (260, 'your reply', BLUE), (480, 'the change, and where', GREEN)]
+    for x, t, c in heads:
+        s.text(x, 30, t, size=13, weight='bold', color=c, anchor='start')
+    for i, (said, reply, change) in enumerate(RESPONSES):
+        y = 52 + i * 112
+        s.rect(12, y, 696, 100, '#f9fafb', stroke='#e5e7eb')
+        for x, txt, w, c in [(20, said, 30, INK), (260, reply, 26, BLUE), (480, change, 28, GREEN)]:
+            for j, line in enumerate(wrap(txt, w)):
+                s.text(x, y + 24 + j * 18, line, size=12, color=c, anchor='start')
+    s.text(360, 392, 'every comment gets a reply, and every reply points to a change or a reason', size=13, weight='bold')
+    s.save('rs-response-letter.svg', OUT)
+
+
+# ---------- 16: presenting ----------
+
+TALK = [('hook', 30, 'Which free app should a Lagos commuter trust?'), ('problem', 45, 'nobody checks the apps'),
+        ('what we did', 60, '3 apps, home gauge, 28 days'), ('key result', 105, 'Figure 1: app B 79% vs guess 61%'),
+        ('limits', 30, 'one site, one month, p ≈ 0.09'), ('takeaway', 30, 'check before you trust')]
+
+
+def talk_budget():
+    total = sum(t for _, t, _ in TALK)
+    assert total == 300 and len(TALK) == 6
+    key = dict((n, t) for n, t, _ in TALK)['key result']
+    assert key == max(t for _, t, _ in TALK) and round(100 * key / total) == 35
+    s = Svg(720, 250, 'A five-minute talk as a time budget of 300 seconds and six slides: hook 30 seconds, which free app should a '
+                      'Lagos commuter trust; problem 45, nobody checks the apps; what we did 60, three apps, a home gauge, 28 days; '
+                      'the key result 105, the biggest share at 35 percent, Figure 1 with app B at 79 percent against the guess at '
+                      '61; limits 30, one site, one month, p about 0.09; takeaway 30, check before you trust')
+    x, scale = 20, 680 / total
+    cols = [GREY, GREY, BLUE, ORANGE, GREY, GREEN]
+    for (name, t, line), c in zip(TALK, cols):
+        w = t * scale
+        s.rect(x, 50, w - 3, 60, c, opacity=0.85)
+        s.text(x + w / 2, 76, name, size=12, weight='bold', color='#ffffff')
+        s.text(x + w / 2, 96, f'{t} s', size=12, color='#ffffff')
+        x += w
+    y = 140
+    for i, (name, t, line) in enumerate(TALK):
+        s.text(20 + (i % 2) * 350, y + (i // 2) * 24, f'slide {i + 1}, {name}: {line}', size=12, anchor='start')
+    s.text(360, 30, '5 minutes = 300 seconds, 6 slides: the key result gets the most time', size=14, weight='bold')
+    s.save('rs-talk-budget.svg', OUT)
+
+
+# ---------- 17-21: reports ----------
+
+FRONT = ['title page', 'declaration or certification', 'dedication (optional)', 'acknowledgements',
+         'abstract or executive summary', 'table of contents', 'lists of figures and tables']
+BODY = ['introduction', 'the main chapters or sections', 'conclusion and recommendations']
+BACK = ['references', 'appendices']
+
+
+def report_anatomy():
+    assert len(FRONT) == 7 and BACK == ['references', 'appendices']
+    s = Svg(700, 360, 'The three parts of a report. Front matter, numbered in small Roman numerals i, ii, iii: title page, '
+                      'declaration or certification, an optional dedication, acknowledgements, abstract or executive summary, '
+                      'table of contents, and lists of figures and tables. The body, numbered 1, 2, 3 from the first page of the '
+                      'introduction: introduction, the main chapters or sections, conclusion and recommendations. Back matter: '
+                      'references and appendices')
+    cols = [('front matter', 'pages i, ii, iii…', FRONT, GREY, 20), ('body', 'pages 1, 2, 3…', BODY, BLUE, 250),
+            ('back matter', 'continues 1, 2, 3', BACK, GREEN, 480)]
+    for title, num, items, col, x in cols:
+        s.text(x + 100, 32, title, size=14, weight='bold', color=col)
+        s.text(x + 100, 52, num, size=12, color=GREY)
+        for i, it in enumerate(items):
+            y = 70 + i * 38
+            s.rect(x, y, 200, 30, col, opacity=0.15, stroke=col)
+            s.text(x + 100, y + 20, it, size=12)
+    s.text(350, 350, 'readers find things by these parts: an examiner turns straight to the abstract and the contents',
+           size=12.5, weight='bold', color=GREY)
+    s.save('rs-report-anatomy.svg', OUT)
+
+
+TIN_D_CM = 10.0
+VOLUMES_ML = [100, 200, 300, 400, 500]
+MEASURED_MM = [12.5, 25.0, 37.5, 50.0, 62.5]
+
+
+def gauge_calibration():
+    area = math.pi * (TIN_D_CM / 2) ** 2
+    assert round(area, 2) == 78.54
+    theory = [10 * v / area for v in VOLUMES_ML]
+    assert [round(t, 2) for t in theory] == [12.73, 25.46, 38.2, 50.93, 63.66]
+    ratio = sum(m * t for m, t in zip(MEASURED_MM, theory)) / sum(t * t for t in theory)
+    assert round(ratio, 4) == 0.9817 and round(100 * (ratio - 1), 1) == -1.8
+    assert round(100 * 0.5 / 12.5, 1) == 4.0 and round(100 * 0.5 / 62.5, 1) == 0.8
+    d_implied = TIN_D_CM / math.sqrt(ratio)
+    assert round(d_implied, 2) == 10.09
+    s = Svg(660, 360, 'Calibrating the tin rain gauge: water depth against volume poured. The straight line is the theory for a '
+                      'tin 10.0 cm across, whose base is 78.54 square centimetres: 100 mL should stand 12.73 mm deep, 500 mL 63.66 '
+                      'mm. The five measured depths, 12.5, 25.0, 37.5, 50.0 and 62.5 mm, sit just below the line, all about 1.8 '
+                      'percent low. Error bars of plus or minus 0.5 mm show the ruler\'s reading uncertainty, which is 4 percent of '
+                      'the smallest reading but under 1 percent of the largest')
+    x0, y0, w, h = 80, 300, 520, 250
+    sx = lambda v: x0 + v / 550 * w
+    sy = lambda d: y0 - d / 70 * h
+    for d in range(0, 71, 10):
+        s.line(x0, sy(d), x0 + w, sy(d), color='#e5e7eb', width=1)
+        s.text(x0 - 8, sy(d) + 4, str(d), size=11, color=GREY, anchor='end')
+    for v in VOLUMES_ML:
+        s.text(sx(v), y0 + 18, str(v), size=11, color=GREY)
+    s.line(sx(0), sy(0), sx(550), sy(10 * 550 / area), color=BLUE, width=2)
+    s.text(sx(470), sy(10 * 550 / area) - 6, 'theory: depth = volume / 78.54 cm²', size=12, color=BLUE, anchor='end')
+    for v, m in zip(VOLUMES_ML, MEASURED_MM):
+        s.line(sx(v), sy(m - 0.5), sx(v), sy(m + 0.5), color=ORANGE, width=2)
+        s.circle(sx(v), sy(m), 5, ORANGE)
+        s.text(sx(v) + 10, sy(m) + 16, f'{m}', size=11.5, color='#b45309', anchor='start')
+    s.text(x0 + w / 2, y0 + 40, 'volume poured (mL)', size=12.5, weight='bold')
+    s.text(x0 - 50, 36, 'depth (mm)', size=12.5, weight='bold', anchor='start')
+    s.text(x0 + w / 2, 30, f'measured depths average {100 * (1 - ratio):.1f}% below theory', size=14, weight='bold')
+    s.save('rs-gauge-calibration.svg', OUT)
+
+
+PAPER_ORDER = ['Abstract', 'Introduction', 'Method', 'Results', 'Discussion', 'Conclusion']
+TECH_ORDER = ['Executive summary (with the answer)', 'Recommendations', 'Background', 'Options compared',
+              'Findings', 'Appendices: method and data']
+
+
+def report_vs_paper():
+    assert len(PAPER_ORDER) == len(TECH_ORDER) == 6
+    s = Svg(680, 340, 'A research paper against a technical report, top to bottom. The paper builds up to its answer: abstract, '
+                      'introduction, method, results, discussion, and the conclusion last. The technical report gives the answer '
+                      'first: an executive summary that contains the answer, then the recommendations, then background, the '
+                      'options compared, the findings, and the method and data moved to appendices. An arrow shows the conclusion '
+                      'moving from the end of the paper to the front of the report')
+    for x, title, items, col in [(40, 'research paper: builds to the answer', PAPER_ORDER, GREY),
+                                 (380, 'technical report: answer first', TECH_ORDER, BLUE)]:
+        s.text(x + 130, 30, title, size=13.5, weight='bold', color=col)
+        for i, it in enumerate(items):
+            y = 50 + i * 44
+            hi = (x < 300 and it == 'Conclusion') or (x > 300 and i < 2)
+            s.rect(x, y, 260, 34, ORANGE if hi else col, opacity=0.2 if not hi else 0.35, stroke=ORANGE if hi else col)
+            s.text(x + 130, y + 22, it, size=12.5, weight='bold' if hi else 'normal')
+    s.path(f'M 300 {50 + 5 * 44 + 17} C 340 {50 + 5 * 44 + 17}, 340 67, 380 67', ORANGE, width=2.5)
+    s.text(340, 330, 'a manager may read only the first page, so the answer goes there', size=12.5, weight='bold', color=GREY)
+    s.save('rs-report-vs-paper.svg', OUT)
+
+
+SIWES_CHAPTERS = [('Chapter 1: Introduction', 'SIWES, its aims, your placement'),
+                  ('Chapter 2: The organisation', 'history, structure, what it does'),
+                  ('Chapter 3: Work and experience', 'the logbook weeks, grouped by theme'),
+                  ('Chapter 4: Problems and recommendations', 'what got in the way, what would help'),
+                  ('Chapter 5: Conclusion', 'what you learned, in a page')]
+
+
+def logbook_to_report():
+    assert len(SIWES_CHAPTERS) == 5
+    s = Svg(700, 330, 'How a SIWES logbook becomes the report. On the left, weekly logbook entries, week 1 to week 24. Arrows '
+                      'group them by theme into Chapter 3, work and experience, which is the heart of the report. The other '
+                      'chapters come from elsewhere: Chapter 1 introduces SIWES, its aims and your placement; Chapter 2 describes '
+                      'the organisation; Chapter 4 the problems and recommendations; Chapter 5 concludes')
+    for i, wk in enumerate(['week 1', 'week 2', 'week 3', '…', 'week 23', 'week 24']):
+        y = 50 + i * 42
+        s.rect(20, y, 120, 30, '#f3f4f6', stroke=GREY)
+        s.text(80, y + 20, wk, size=12)
+        if wk != '…':
+            s.line(140, y + 15, 300, 50 + 2 * 54 + 17, color=GREY, width=1)
+    s.text(80, 34, 'logbook', size=13.5, weight='bold')
+    for i, (ch, what) in enumerate(SIWES_CHAPTERS):
+        y = 50 + i * 54
+        main = ch.startswith('Chapter 3')
+        s.rect(300, y, 380, 40, BLUE if main else '#f9fafb', opacity=0.2 if main else 1, stroke=BLUE if main else '#e5e7eb')
+        s.text(312, y + 17, ch, size=12.5, weight='bold', anchor='start')
+        s.text(312, y + 33, what, size=11.5, color=GREY, anchor='start')
+    s.text(490, 34, 'the report', size=13.5, weight='bold')
+    s.save('rs-logbook-to-report.svg', OUT)
+
+
+CHAPTERS = [('Chapter 1: Introduction', ['Introduction']), ('Chapter 2: Literature review', ['Related work']),
+            ('Chapter 3: Methodology', ['Method']), ('Chapter 4: Results and discussion', ['Results', 'Discussion']),
+            ('Chapter 5: Conclusion and recommendations', ['Conclusion'])]
+PAPER_SECTIONS = ['Introduction', 'Related work', 'Method', 'Results', 'Discussion', 'Conclusion']
+
+
+def paper_to_chapters():
+    mapped = [sec for _, secs in CHAPTERS for sec in secs]
+    assert mapped == PAPER_SECTIONS
+    s = Svg(700, 360, 'How the sections of a short paper grow into the five chapters of a final-year project report. Introduction '
+                      'becomes Chapter 1, with background, problem statement, aim and objectives, scope and significance. Related '
+                      'work becomes Chapter 2, the literature review. Method becomes Chapter 3, methodology, in full detail. Results '
+                      'and Discussion together become Chapter 4. Conclusion becomes Chapter 5, conclusion and recommendations. Each '
+                      'chapter is several times longer than the section it came from')
+    ys = {}
+    for i, sec in enumerate(PAPER_SECTIONS):
+        y = 50 + i * 48
+        ys[sec] = y + 15
+        s.rect(20, y, 160, 30, '#f3f4f6', stroke=GREY)
+        s.text(100, y + 20, sec, size=12.5)
+    s.text(100, 34, 'paper section', size=13.5, weight='bold')
+    s.text(470, 34, 'report chapter', size=13.5, weight='bold')
+    for i, (ch, secs) in enumerate(CHAPTERS):
+        y = 50 + i * 58
+        s.rect(300, y, 380, 40, BLUE, opacity=0.15, stroke=BLUE)
+        s.text(490, y + 25, ch, size=12.5, weight='bold')
+        for sec in secs:
+            s.line(180, ys[sec], 300, y + 20, color=BLUE, width=1.5)
+    s.text(350, 350, 'same study, more room: each chapter is several times its section', size=12.5, weight='bold', color=GREY)
+    s.save('rs-paper-to-chapters.svg', OUT)
+
+
 if __name__ == '__main__':
     knowledge_edge()
     lifecycle()
@@ -885,4 +1125,12 @@ if __name__ == '__main__':
     two_styles()
     citation_pipeline()
     styles_vs_direct()
+    submission_pipeline()
+    response_letter()
+    talk_budget()
+    report_anatomy()
+    gauge_calibration()
+    report_vs_paper()
+    logbook_to_report()
+    paper_to_chapters()
     print('research diagrams: done')
