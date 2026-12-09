@@ -1,0 +1,42 @@
+<svg role="img" width="680pt" height="69pt"
+ viewBox="0.00 0.00 680.00 69.00" xmlns="http://www.w3.org/2000/svg">
+<title>A forward deployed engineer goes from an AI company to a customer, makes the product work inside the customer's business, and brings what they learn back to the product team</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 54.52)">
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-54.52 665.4,-54.52 665.4,14.4 -14.4,14.4"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="black" d="M82,-40.12C82,-40.12 12,-40.12 12,-40.12 6,-40.12 0,-34.12 0,-28.12 0,-28.12 0,-15.62 0,-15.62 0,-9.62 6,-3.62 12,-3.62 12,-3.62 82,-3.62 82,-3.62 88,-3.62 94,-9.62 94,-15.62 94,-15.62 94,-28.12 94,-28.12 94,-34.12 88,-40.12 82,-40.12"/>
+<text xml:space="preserve" text-anchor="middle" x="47" y="-24.72" font-family="Helvetica,sans-Serif" font-size="12.00">AI company</text>
+<text xml:space="preserve" text-anchor="middle" x="47" y="-10.47" font-family="Helvetica,sans-Serif" font-size="12.00">(the product)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="black" d="M343.25,-40.12C343.25,-40.12 246.25,-40.12 246.25,-40.12 240.25,-40.12 234.25,-34.12 234.25,-28.12 234.25,-28.12 234.25,-15.62 234.25,-15.62 234.25,-9.62 240.25,-3.62 246.25,-3.62 246.25,-3.62 343.25,-3.62 343.25,-3.62 349.25,-3.62 355.25,-9.62 355.25,-15.62 355.25,-15.62 355.25,-28.12 355.25,-28.12 355.25,-34.12 349.25,-40.12 343.25,-40.12"/>
+<text xml:space="preserve" text-anchor="middle" x="294.75" y="-24.72" font-family="Helvetica,sans-Serif" font-size="12.00">forward deployed</text>
+<text xml:space="preserve" text-anchor="middle" x="294.75" y="-10.47" font-family="Helvetica,sans-Serif" font-size="12.00">engineer</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#6b7280" d="M94.22,-21.87C130.32,-21.87 181.1,-21.87 222.4,-21.87"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="222.27,-25.37 232.27,-21.87 222.27,-18.37 222.27,-25.37"/>
+<text xml:space="preserve" text-anchor="middle" x="164.12" y="-24.92" font-family="Helvetica,sans-Serif" font-size="11.00"> sends</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#6b7280" d="M233.89,-6.97C227.96,-5.91 222.01,-5.01 216.25,-4.37 170.2,0.77 157.92,1.8 112,-4.37 109.82,-4.66 107.6,-5.01 105.37,-5.4"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="104.77,-1.95 95.67,-7.37 106.17,-8.81 104.77,-1.95"/>
+<text xml:space="preserve" text-anchor="middle" x="164.12" y="-7.42" font-family="Helvetica,sans-Serif" font-size="11.00"> what to build next</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="black" d="M639,-40.12C639,-40.12 520.25,-40.12 520.25,-40.12 514.25,-40.12 508.25,-34.12 508.25,-28.12 508.25,-28.12 508.25,-15.62 508.25,-15.62 508.25,-9.62 514.25,-3.62 520.25,-3.62 520.25,-3.62 639,-3.62 639,-3.62 645,-3.62 651,-9.62 651,-15.62 651,-15.62 651,-28.12 651,-28.12 651,-34.12 645,-40.12 639,-40.12"/>
+<text xml:space="preserve" text-anchor="middle" x="579.62" y="-24.72" font-family="Helvetica,sans-Serif" font-size="12.00">customer: a bank,</text>
+<text xml:space="preserve" text-anchor="middle" x="579.62" y="-10.47" font-family="Helvetica,sans-Serif" font-size="12.00">hospital, government</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#6b7280" d="M355.74,-21.87C396.78,-21.87 451.7,-21.87 496.75,-21.87"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="496.47,-25.37 506.47,-21.87 496.47,-18.37 496.47,-25.37"/>
+<text xml:space="preserve" text-anchor="middle" x="431.75" y="-24.92" font-family="Helvetica,sans-Serif" font-size="11.00"> makes it work inside</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#6b7280" d="M507.9,-6.6C501.95,-5.7 496.01,-4.93 490.25,-4.37 438.5,0.71 424.93,1.4 373.25,-4.37 371.09,-4.61 368.9,-4.88 366.7,-5.19"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="366.42,-1.69 357.1,-6.73 367.53,-8.6 366.42,-1.69"/>
+<text xml:space="preserve" text-anchor="middle" x="431.75" y="-7.42" font-family="Helvetica,sans-Serif" font-size="11.00"> real problems</text>
+</g>
+</g>
+</svg>

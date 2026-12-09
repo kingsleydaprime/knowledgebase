@@ -1,0 +1,51 @@
+<svg role="img" width="366pt" height="362pt"
+ viewBox="0.00 0.00 366.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>The route to forward deployed engineering: two or three years of software engineering, AI engineering, integration skills, security and cloud, one industry, then communication</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 347.5,-344 347.5,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M289,-326C289,-326 40.5,-326 40.5,-326 34.5,-326 28.5,-320 28.5,-314 28.5,-314 28.5,-302 28.5,-302 28.5,-296 34.5,-290 40.5,-290 40.5,-290 289,-290 289,-290 295,-290 301,-296 301,-302 301,-302 301,-314 301,-314 301,-320 295,-326 289,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="164.75" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Software engineer route, two or three years</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M281.88,-268C281.88,-268 47.62,-268 47.62,-268 41.62,-268 35.62,-262 35.62,-256 35.62,-256 35.62,-244 35.62,-244 35.62,-238 41.62,-232 47.62,-232 47.62,-232 281.88,-232 281.88,-232 287.88,-232 293.88,-238 293.88,-244 293.88,-244 293.88,-256 293.88,-256 293.88,-262 287.88,-268 281.88,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="164.75" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">AI engineering: RAG, tools, agents, evals</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M164.75,-289.59C164.75,-286.56 164.75,-283.34 164.75,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="168.25,-280.11 164.75,-270.11 161.25,-280.11 168.25,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M288.62,-210C288.62,-210 40.88,-210 40.88,-210 34.88,-210 28.88,-204 28.88,-198 28.88,-198 28.88,-186 28.88,-186 28.88,-180 34.88,-174 40.88,-174 40.88,-174 288.62,-174 288.62,-174 294.62,-174 300.62,-180 300.62,-186 300.62,-186 300.62,-198 300.62,-198 300.62,-204 294.62,-210 288.62,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="164.75" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Integration: APIs, databases, data pipelines</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M164.75,-231.59C164.75,-228.56 164.75,-225.34 164.75,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="168.25,-222.11 164.75,-212.11 161.25,-222.11 168.25,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M291.25,-152C291.25,-152 38.25,-152 38.25,-152 32.25,-152 26.25,-146 26.25,-140 26.25,-140 26.25,-128 26.25,-128 26.25,-122 32.25,-116 38.25,-116 38.25,-116 291.25,-116 291.25,-116 297.25,-116 303.25,-122 303.25,-128 303.25,-128 303.25,-140 303.25,-140 303.25,-146 297.25,-152 291.25,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="164.75" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Security and the cloud: what customers fear</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M164.75,-173.59C164.75,-170.56 164.75,-167.34 164.75,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="168.25,-164.11 164.75,-154.11 161.25,-164.11 168.25,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M317.5,-94C317.5,-94 12,-94 12,-94 6,-94 0,-88 0,-82 0,-82 0,-70 0,-70 0,-64 6,-58 12,-58 12,-58 317.5,-58 317.5,-58 323.5,-58 329.5,-64 329.5,-70 329.5,-70 329.5,-82 329.5,-82 329.5,-88 323.5,-94 317.5,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="164.75" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">One industry&#39;s language: banking, health, oil and gas</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M164.75,-115.59C164.75,-112.56 164.75,-109.34 164.75,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="168.25,-106.11 164.75,-96.11 161.25,-106.11 168.25,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M275.88,-36C275.88,-36 53.62,-36 53.62,-36 47.62,-36 41.62,-30 41.62,-24 41.62,-24 41.62,-12 41.62,-12 41.62,-6 47.62,0 53.62,0 53.62,0 275.88,0 275.88,0 281.88,0 287.88,-6 287.88,-12 287.88,-12 287.88,-24 287.88,-24 287.88,-30 281.88,-36 275.88,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="164.75" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Communication: workshops and writing</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M164.75,-57.59C164.75,-54.56 164.75,-51.34 164.75,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="168.25,-48.11 164.75,-38.11 161.25,-48.11 168.25,-48.11"/>
+</g>
+</g>
+</svg>

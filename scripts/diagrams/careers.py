@@ -297,6 +297,132 @@ def lesson10():
               'tc-mlops-route.svg', 'The route through the vault for AI infrastructure: Linux, networking and Docker, CI/CD and the cloud, infrastructure as code and SRE, MLOps, GPUs, then serving language models', OUT)
 
 
+def lesson11():
+    # BLS Occupational Outlook Handbook, 2025-35 edition
+    arch, computer, admins = 8, 6, -4
+    assert arch > computer > 0 > admins
+    bars('tc-bls-infra.svg',
+         'US Bureau of Labor Statistics projections for 2025 to 2035: computer network architects grow 8%, all computer jobs 6%, while network and computer systems administrators shrink 4%',
+         'Projected US job change, 2025 to 2035 (BLS)',
+         [('network architects', arch, GREEN), ('all computer jobs', computer, BLUE), ('systems administrators', admins, RED)],
+         unit='%', maxv=10, note='the old hands-on admin job shrinks; designing and automating infrastructure grows')
+    day('tc-devops-day.svg',
+        'One normal day for a DevOps or site reliability engineer: stand-up, speeding up the deploy pipeline, a review of last week\'s outage, infrastructure changes in code, on-call handover',
+        'A normal day for a DevOps engineer or SRE',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'speed up the\ndeploy pipeline', 2.5, BLUE), ('12:00', 'lunch', 1, GREY),
+         ('13:00', 'review last\nweek\'s outage', 1, RED), ('14:00', 'change servers\nin code', 2, GREEN), ('16:00', 'on-call\nhandover', 1, ORANGE)],
+        'the goal: every team ships safely, quickly, and nobody gets woken at 2 a.m.')
+    from svgkit import flowchart
+    flowchart([('How computers work, the physical layer', 'data'), ('Linux, networking, Docker', 'prog'),
+               ('A VPS, CI/CD, secrets', 'prog'), ('Observability, the cloud', 'prog'),
+               ('Infrastructure as code, Kubernetes', 'prog'), ('SRE and platform engineering', 'fixed')],
+              'tc-devops-route.svg', 'The route through the vault for DevOps: how computers work, Linux, networking and Docker, a VPS with CI/CD and secrets, observability and the cloud, infrastructure as code and Kubernetes, then SRE and platform engineering', OUT)
+
+
+def lesson12():
+    sec, computer, alljobs = 21, 6, 3            # BLS 2025-35
+    assert sec > 3 * computer and computer > alljobs
+    bars('tc-bls-security.svg',
+         'US Bureau of Labor Statistics projections for 2025 to 2035: information security analysts grow 21%, all computer jobs 6%, all jobs 3%',
+         'Projected US job growth, 2025 to 2035 (BLS)',
+         [('information security analysts', sec, GREEN), ('all computer jobs', computer, BLUE), ('all jobs', alljobs, GREY)],
+         unit='%', maxv=25)
+    ai, cloud, cant_find = 41, 36, 30            # ISC2 2025 Cybersecurity Workforce Study, 16,029 respondents
+    assert ai > cloud > cant_find
+    bars('tc-isc2-skills.svg',
+         'ISC2 2025 Cybersecurity Workforce Study: AI was the most pressing skills need (41% of respondents), then cloud security (36%); 30% could not find people with the skills they needed',
+         'What security teams are short of (ISC2 2025)',
+         [('AI skills needed', ai, ORANGE), ('cloud security needed', cloud, BLUE), ('can\'t find skilled people', cant_find, RED)],
+         unit='%', maxv=50, note='16,029 security professionals surveyed in 2025')
+    day('tc-sec-day.svg',
+        'One normal day for a security engineer: stand-up, checking overnight alerts, reviewing a new feature for security holes, testing an AI assistant against prompt injection, patching',
+        'A normal day for a security engineer',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'check the\nnight\'s alerts', 1.5, RED), ('11:00', 'review a new\nfeature', 1, BLUE),
+         ('12:00', 'lunch', 1, GREY), ('13:00', 'attack the new\nAI assistant', 2, ORANGE), ('15:00', 'patch and\nwrite it up', 2, GREEN)],
+        'think like an attacker, build like a defender, and write it down')
+    src = DOT_HEAD + """
+      sec [label="cyber security", fillcolor="#fef3c7"];
+      red [label="red team\\n(attack, with permission)"]; blue [label="blue team\\n(detect and respond)"];
+      app [label="application security\\n(secure the code)"]; cloud [label="cloud security"]; grc [label="governance, risk\\nand compliance"];
+      ai [label="AI security\\n(agents, jailbreaks)", fillcolor="#d1fae5"];
+      sec -> red; sec -> blue; sec -> app; sec -> cloud; sec -> grc; sec -> ai; }"""
+    save_dot(src, 'tc-sec-areas.svg', 'The areas of cyber security: red team, blue team, application security, cloud security, governance risk and compliance, and the new area of AI security', OUT)
+    from svgkit import flowchart
+    flowchart([('Networking, Linux, programming basics', 'data'), ('Security fundamentals, cryptography', 'prog'),
+               ('Network and web security, API security', 'prog'), ('Ethical hacking, attacks and threats', 'prog'),
+               ('Security operations, cloud security', 'prog'), ('One area deeply: red, blue, appsec, cloud or GRC', 'fixed')],
+              'tc-sec-route.svg', 'The route through the vault for cyber security: networking, Linux and programming, fundamentals and cryptography, network, web and API security, ethical hacking, security operations and cloud, then one area deeply', OUT)
+
+
+def lesson13():
+    v2023, v2024 = 600, 1070                     # NIBSS Instant Payment value, trillion naira
+    vol2023, vol2024 = 9.7, 11.2                 # billion transactions processed by NIBSS
+    assert v2024 / v2023 > 1.75 and vol2024 > vol2023
+    bars('tc-nibss.svg',
+         'NIBSS data: value moved through NIBSS Instant Payment rose from about 600 trillion naira in 2023 to about 1,070 trillion naira (1.07 quadrillion) in 2024',
+         'Money moved by instant transfer in Nigeria (NIBSS, trillion naira)',
+         [('2023', v2023, BLUE), ('2024', v2024, GREEN)], maxv=1200,
+         note='transactions processed by NIBSS: 9.7 billion in 2023, 11.2 billion in 2024')
+    day('tc-fintech-day.svg',
+        'One normal day for a fintech engineer: stand-up, investigating a failed transfer, building a payment feature safely, reviewing fraud model alerts, a compliance check',
+        'A normal day for a fintech engineer',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'trace a failed\ntransfer', 1.5, RED), ('11:00', 'build a payment\nfeature', 1, BLUE),
+         ('12:00', 'lunch', 1, GREY), ('13:00', 'finish it: retries,\nno double-charge', 1.5, BLUE), ('14:30', 'fraud alerts\nreview', 1.5, ORANGE), ('16:00', 'compliance\ncheck', 1, GREEN)],
+        'every bug is somebody\'s money; correctness beats speed')
+    from svgkit import flowchart
+    flowchart([('Software engineer route (lesson 02), backend first', 'data'), ('Databases: transactions and ACID', 'prog'),
+               ('APIs: idempotency and retries', 'prog'), ('Build a payment system (Backend 16)', 'prog'),
+               ('Security: web, API, cryptography', 'prog'), ('Fraud and credit: data science and ML basics', 'fixed')],
+              'tc-fintech-route.svg', 'The route through the vault for fintech: the software engineer route with backend first, database transactions, idempotent APIs, building a payment system, security, then data science and ML for fraud and credit', OUT)
+
+
+def lesson14():
+    before, after = 8, 50                        # public company transcripts mentioning the role, 2024 vs 2025 (AlphaSense, via WSJ)
+    assert after > 6 * before
+    bars('tc-fde-mentions.svg',
+         'AlphaSense data reported by the Wall Street Journal: public company earnings-call transcripts mentioning forward deployed engineers rose from 8 in 2024 to 50 in 2025',
+         'Company earnings calls mentioning forward deployed engineers',
+         [('2024', before, BLUE), ('2025', after, GREEN)], maxv=60,
+         note='Indeed job adverts for the role grew more than tenfold over the same years')
+    day('tc-fde-day.svg',
+        'One normal day for a forward deployed engineer: stand-up with the customer\'s team, connecting the AI product to their systems, a workshop with their staff, fixing what broke, reporting back to your own product team',
+        'A normal day for a forward deployed engineer',
+        [('9:00', 'stand-up at the\ncustomer', 0.5, GREY), ('9:30', 'connect the AI to\ntheir old systems', 2.5, BLUE), ('12:00', 'lunch', 1, GREY),
+         ('13:00', 'workshop with\ntheir staff', 1.5, GREEN), ('14:30', 'fix what\nbroke', 1.5, RED), ('16:00', 'report to your\nproduct team', 1, ORANGE)],
+        'half engineer, half consultant: you write code, but in someone else\'s building')
+    src = DOT_HEAD + """
+      vendor [label="AI company\\n(the product)", fillcolor="#dbeafe"]; fde [label="forward deployed\\nengineer", fillcolor="#fef3c7"];
+      cust [label="customer: a bank,\\nhospital, government", fillcolor="#d1fae5"];
+      vendor -> fde [label=" sends"]; fde -> cust [label=" makes it work inside"]; cust -> fde [label=" real problems"]; fde -> vendor [label=" what to build next"]; }"""
+    save_dot(src, 'tc-fde-flow.svg', 'A forward deployed engineer goes from an AI company to a customer, makes the product work inside the customer\'s business, and brings what they learn back to the product team', OUT)
+    from svgkit import flowchart
+    flowchart([('Software engineer route, two or three years', 'data'), ('AI engineering: RAG, tools, agents, evals', 'prog'),
+               ('Integration: APIs, databases, data pipelines', 'prog'), ('Security and the cloud: what customers fear', 'prog'),
+               ('One industry\'s language: banking, health, oil and gas', 'prog'), ('Communication: workshops and writing', 'fixed')],
+              'tc-fde-route.svg', 'The route to forward deployed engineering: two or three years of software engineering, AI engineering, integration skills, security and cloud, one industry, then communication', OUT)
+
+
+def lesson15():
+    src = DOT_HEAD + """
+      users [label="users and the business\\nwhat they need, what pays", fillcolor="#d1fae5"];
+      tech [label="AI and technology\\nwhat's possible, what it costs,\\nhow it fails", fillcolor="#fef3c7"];
+      people [label="people\\nleading designers and\\nengineers without being their boss", fillcolor="#e5e7eb"];
+      pm [label="AI product manager", fillcolor="#dbeafe"];
+      users -> pm; tech -> pm; people -> pm; }"""
+    save_dot(src, 'tc-aipm-mix.svg', 'An AI product manager combines three things: understanding users and the business, knowing what AI can and cannot do, and leading people without being their boss', OUT)
+    day('tc-aipm-day.svg',
+        'One normal day for an AI product manager: stand-up, talking to customers, reading the evaluation results with engineers, deciding what to cut, writing the plan for the next feature',
+        'A normal day for an AI product manager',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'talk to\ncustomers', 1.5, GREEN), ('11:00', 'read evals with\nthe engineers', 1, ORANGE),
+         ('12:00', 'lunch', 1, GREY), ('13:00', 'decide what\nto cut', 1.5, RED), ('14:30', 'write the plan for\nthe next feature', 2.5, BLUE)],
+        'the job is deciding what gets built, and saying no to almost everything else')
+    from svgkit import flowchart
+    flowchart([('Using AI as a person first', 'data'), ('Software engineering: how teams build', 'prog'),
+               ('Data analysis: metrics and A/B tests', 'prog'), ('AI engineering basics: how LLMs work, evals', 'prog'),
+               ('Product skills: users, priorities, writing (not in the vault yet)', 'prog'), ('Ship one AI feature with a team', 'fixed')],
+              'tc-aipm-route.svg', 'The route to AI product management: using AI yourself, how software teams build, metrics and A/B tests, AI engineering basics and evals, product skills (not in the vault yet), then shipping one AI feature with a team', OUT)
+
+
 if __name__ == '__main__':
     lesson01()
     lesson02()
@@ -308,3 +434,8 @@ if __name__ == '__main__':
     lesson08()
     lesson09()
     lesson10()
+    lesson11()
+    lesson12()
+    lesson13()
+    lesson14()
+    lesson15()

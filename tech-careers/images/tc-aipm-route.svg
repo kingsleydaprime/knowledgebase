@@ -1,0 +1,51 @@
+<svg role="img" width="393pt" height="362pt"
+ viewBox="0.00 0.00 393.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>The route to AI product management: using AI yourself, how software teams build, metrics and A/B tests, AI engineering basics and evals, product skills (not in the vault yet), then shipping one AI feature with a team</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 375.25,-344 375.25,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M281.82,-326C281.82,-326 75.43,-326 75.43,-326 69.43,-326 63.42,-320 63.42,-314 63.42,-314 63.42,-302 63.42,-302 63.42,-296 69.42,-290 75.42,-290 75.42,-290 281.82,-290 281.82,-290 287.82,-290 293.82,-296 293.82,-302 293.82,-302 293.82,-314 293.82,-314 293.82,-320 287.82,-326 281.82,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="178.62" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Using AI as a person first</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M289.75,-268C289.75,-268 67.5,-268 67.5,-268 61.5,-268 55.5,-262 55.5,-256 55.5,-256 55.5,-244 55.5,-244 55.5,-238 61.5,-232 67.5,-232 67.5,-232 289.75,-232 289.75,-232 295.75,-232 301.75,-238 301.75,-244 301.75,-244 301.75,-256 301.75,-256 301.75,-262 295.75,-268 289.75,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="178.62" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Software engineering: how teams build</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M178.62,-289.59C178.62,-286.56 178.62,-283.34 178.62,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="182.13,-280.11 178.63,-270.11 175.13,-280.11 182.13,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M281.82,-210C281.82,-210 75.43,-210 75.43,-210 69.43,-210 63.42,-204 63.42,-198 63.42,-198 63.42,-186 63.42,-186 63.42,-180 69.42,-174 75.42,-174 75.42,-174 281.82,-174 281.82,-174 287.82,-174 293.82,-180 293.82,-186 293.82,-186 293.82,-198 293.82,-198 293.82,-204 287.82,-210 281.82,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="178.62" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Data analysis: metrics and A/B tests</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M178.62,-231.59C178.62,-228.56 178.62,-225.34 178.62,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="182.13,-222.11 178.63,-212.11 175.13,-222.11 182.13,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M306.62,-152C306.62,-152 50.62,-152 50.62,-152 44.62,-152 38.62,-146 38.62,-140 38.62,-140 38.62,-128 38.62,-128 38.62,-122 44.62,-116 50.62,-116 50.62,-116 306.62,-116 306.62,-116 312.62,-116 318.62,-122 318.62,-128 318.62,-128 318.62,-140 318.62,-140 318.62,-146 312.62,-152 306.62,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="178.62" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">AI engineering basics: how LLMs work, evals</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M178.62,-173.59C178.62,-170.56 178.62,-167.34 178.62,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="182.13,-164.11 178.63,-154.11 175.13,-164.11 182.13,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M345.25,-94C345.25,-94 12,-94 12,-94 6,-94 0,-88 0,-82 0,-82 0,-70 0,-70 0,-64 6,-58 12,-58 12,-58 345.25,-58 345.25,-58 351.25,-58 357.25,-64 357.25,-70 357.25,-70 357.25,-82 357.25,-82 357.25,-88 351.25,-94 345.25,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="178.62" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Product skills: users, priorities, writing (not in the vault yet)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M178.62,-115.59C178.62,-112.56 178.62,-109.34 178.62,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="182.13,-106.11 178.63,-96.11 175.13,-106.11 182.13,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M281.82,-36C281.82,-36 75.43,-36 75.43,-36 69.43,-36 63.42,-30 63.42,-24 63.42,-24 63.42,-12 63.42,-12 63.42,-6 69.42,0 75.42,0 75.42,0 281.82,0 281.82,0 287.82,0 293.82,-6 293.82,-12 293.82,-12 293.82,-24 293.82,-24 293.82,-30 287.82,-36 281.82,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="178.62" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ship one AI feature with a team</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M178.62,-57.59C178.62,-54.56 178.62,-51.34 178.62,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="182.13,-48.11 178.63,-38.11 175.13,-48.11 182.13,-48.11"/>
+</g>
+</g>
+</svg>
