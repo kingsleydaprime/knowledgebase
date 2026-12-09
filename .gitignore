@@ -44,3 +44,6 @@ workspace/
 
 # UNILAG Systems Engineering programme document (has staff names): kept local
 sources/Systems Engineering Course Details.md
+
+# personal notes (video transcript): kept local
+/jobs.md
