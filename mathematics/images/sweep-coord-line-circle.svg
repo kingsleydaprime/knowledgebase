@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" role="img">
-<title>A line meeting a circle. Put y = 3x + c into x² + y² = 10 to get 10x² + 6cx + c² − 10 = 0, whose discriminant is 400 − 4c². For c = 2 it is 384 > 0: two crossing points. For c = 10 it is 0: one point, (−3, 1), a tangent. For c = 12 it is −176 < 0: the line misses</title>
+<title>A line meeting a circle. Put y = 3x + c into x² + y² = 10 to get 10x² + 6cx + c² − 10 = 0, whose discriminant is 400 − 4c². For c = 2 it is 384 &gt; 0: two crossing points. For c = 10 it is 0: one point, (−3, 1), a tangent. For c = 12 it is −176 &lt; 0: the line misses</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
 <line x1="70.0" y1="364.0" x2="70.0" y2="112.0" stroke="#e5e7eb" stroke-width="1"/>
 <line x1="106.0" y1="364.0" x2="106.0" y2="112.0" stroke="#e5e7eb" stroke-width="1"/>

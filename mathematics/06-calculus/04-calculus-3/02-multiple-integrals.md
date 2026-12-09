@@ -32,6 +32,13 @@ $$\iint_R f(x,y)\,dA$$
 
 **One slice is now a tiny rectangle** of area $dA = dx\,dy$, and $f(x,y)$ is its height — so the whole thing is a volume under a surface, just as the single integral was an area under a curve.
 
+## Seeing volume as columns
+<!-- bite: 0afe5a6a-ec64-430d-8d88-c3345838e579 -->
+
+![24 columns standing on a 0.5 by 0.5 grid over the rectangle 0 to 2 in x and 0 to 3 in y, each as tall as xy at its centre. They total 9](../../images/sweep-mi-columns.svg)
+
+The volume under $z = xy$ over the rectangle, built from $24$ columns. Each stands on a small square of area $dA = 0.25$ and is as tall as the surface at its centre. Together they make $9$, the double integral worked out next.
+
 ## 2. Iterated integration
 <!-- bite: e0cef87d-33f5-4975-86d4-7b55d911a510 -->
 
@@ -46,6 +53,13 @@ $$\iint_R f\,dA = \int_c^d\left[\int_a^b f(x,y)\,dx\right]dy$$
 $$\int_0^3\int_0^2 xy\,dx\,dy = \int_0^3\left[\frac{x^2y}{2}\right]_0^2 dy = \int_0^3 2y\,dy = \left[y^2\right]_0^3 = 9$$
 
 **Over a rectangle with fixed limits, the order does not matter** — Fubini's theorem. Over anything else, it can matter a great deal.
+
+## Seeing the inner and outer integral
+<!-- bite: efca4f98-ca24-4871-973b-e324256181f5 -->
+
+![Left: slices of xy at y = 1, 2, 3 as lines; the slice at y = 2 has area 4 under it. Right: the slice areas 2y plotted against y, with area 9 under them](../../images/sweep-mi-iterated.svg)
+
+Left, the inner integral: hold $y = 2$ and the slice is the line $2x$ from $0$ to $2$, area $4$. In general the slice area is $2y$. Right, the outer integral: add up those slice areas from $y = 0$ to $3$ and get $9$.
 
 ## 3. Non-rectangular regions
 <!-- bite: fcc29a9e-74be-4644-9bfa-9a08cebf0f7b -->
@@ -64,6 +78,13 @@ $$\int_0^2\int_0^{x^2} f(x,y)\,dy\,dx$$
 > **Always sketch the region.** Nearly every mistake in multiple integration is a limits mistake, and limits are geometry — they are far easier to see than to derive algebraically.
 >
 > Sketch it, decide whether to slice vertically or horizontally, and read the limits off the picture.
+
+## Seeing the limits on the region
+<!-- bite: 7362962a-533e-47f7-ba4c-305568520a5e -->
+
+![The region under y = x² from 0 to 2 shaded, with a vertical strip at x = 1.2 running from y = 0 to 1.44](../../images/sweep-mi-region.svg)
+
+Slice the region vertically. The strip at $x = 1.2$ runs from $y = 0$ up to $1.2^2 = 1.44$: for each $x$, $y$ goes from $0$ to $x^2$, the inner limits. Then the strips run from $x = 0$ to $2$, the outer limits, which are plain numbers.
 
 ## 4. Changing the order
 <!-- bite: 21a46067-807e-4f1c-ae53-9c1d20e5a6d0 -->
@@ -85,6 +106,13 @@ $$\int_0^1\int_0^y e^{y^2}\,dx\,dy = \int_0^1 e^{y^2}\left[x\right]_0^y dy = \in
 $$= \frac12\left[e^{y^2}\right]_0^1 = \frac{e-1}{2}$$
 
 **The integral was always solvable — the first ordering just hid it.** That extra factor of $y$, which appeared from integrating $dx$ over $[0,y]$, is exactly what the substitution needed.
+
+## Seeing the triangle sliced two ways
+<!-- bite: 76558fc8-5ed3-4787-8ac0-7f9c96d5a48c -->
+
+![The triangle above y = x in the unit square, twice. Left: vertical strips from y = x up to 1. Right: horizontal strips from x = 0 across to x = y](../../images/sweep-mi-order.svg)
+
+One triangle, two ways to slice it. Vertical strips (left) leave you integrating $e^{y^2}$ first, which has no formula. Horizontal strips (right) run from $x = 0$ to $x = y$, so the inner integral gives a factor of $y$, and $\int_0^1 ye^{y^2}\,dy = \frac{e - 1}{2} \approx 0.859$.
 
 ## 5. Polar coordinates
 <!-- bite: 2ef1e51c-6d7d-4f8d-89f8-ebd23b77d7bb -->
@@ -120,6 +148,13 @@ $$\int_0^{2\pi}\int_0^a r\,dr\,d\theta = \int_0^{2\pi}\frac{a^2}{2}d\theta = \pi
 $$\left(\int_{-\infty}^{\infty}e^{-x^2}dx\right)^2 = \iint e^{-(x^2+y^2)}dA = \int_0^{2\pi}\int_0^\infty e^{-r^2}r\,dr\,d\theta = \pi$$
 
 so the original integral is $\sqrt\pi$. **The $r$ from the Jacobian is precisely what makes the substitution work** — this is the classic demonstration that the factor is real.
+
+## Seeing why dA = r dr dθ
+<!-- bite: 929ceace-ff26-4d9b-83a1-f2d8f5f8aba1 -->
+
+![A disc of radius 2 cut into rings 0.5 wide and wedges of angle π/6. An inner patch from r = 0.5 to 1 has area 0.196; an outer patch from r = 1.5 to 2 has area 0.458](../../images/sweep-mi-polar.svg)
+
+Both shaded patches span the same $dr = 0.5$ and $d\theta = \frac{\pi}{6}$, but the outer one is much bigger: $0.458$ against $0.196$. Each is about $r\,dr\,d\theta$ with $r$ the middle radius: $0.75 \times 0.5 \times \frac{\pi}{6}$ and $1.75 \times 0.5 \times \frac{\pi}{6}$. That growing width is the extra $r$.
 
 ## 6. Practice — problems
 <!-- bite: 0c725ad0-9fa2-4470-b8af-c350f3ee8973 -->

@@ -17,6 +17,7 @@ Batch 4 (2026-12-09): 04-linear-algebra, matrices, vectors 2–4, elimination, v
 transformations, eigenvalues.
 Batch 5 (2026-12-09): 05-probability-statistics.
 Batch 6a (2026-12-09): 06-calculus, calculus 1.
+Batch 6b (2026-12-09): 06-calculus, calculus 2 and 3.
 """
 import math
 import os
@@ -4422,6 +4423,757 @@ def calc_critical():
     s.save('sweep-calc-critical.svg', OUT)
 
 
+# ================= Batch 6b: calculus 2 and 3 =================
+
+def contour(pl, f, level, col, w=1.6, nx=120, ny=120, dash=None):
+    """Draw the level curve f = level inside Plot pl by marching squares."""
+    x0, x1 = pl.xr
+    y0, y1 = pl.yr
+    dx, dy = (x1 - x0) / nx, (y1 - y0) / ny
+    segs = []
+    for i in range(nx):
+        for j in range(ny):
+            xa, ya = x0 + i * dx, y0 + j * dy
+            cs = [(xa, ya), (xa + dx, ya), (xa + dx, ya + dy), (xa, ya + dy)]
+            vs = [f(*c) - level for c in cs]
+            pts = []
+            for k in range(4):
+                a, b = cs[k], cs[(k + 1) % 4]
+                va, vb = vs[k], vs[(k + 1) % 4]
+                if (va < 0) != (vb < 0):
+                    t = va / (va - vb)
+                    pts.append((a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])))
+            if len(pts) == 2:
+                segs.append(pts)
+            elif len(pts) == 4:
+                segs += [pts[:2], pts[2:]]
+    d = ' '.join(f'M {pl.X(p[0]):.1f} {pl.Y(p[1]):.1f} L {pl.X(q[0]):.1f} {pl.Y(q[1]):.1f}' for p, q in segs)
+    if d:
+        pl.s.path(d, col, w, dash=dash)
+
+
+def region_fill(pl, top, bot, a, b, col, op=0.25, n=80):
+    xs = [a + (b - a) * i / n for i in range(n + 1)]
+    d = 'M ' + ' L '.join(f'{pl.X(x):.1f} {pl.Y(top(x)):.1f}' for x in xs) + ' ' + \
+        ' '.join(f'L {pl.X(x):.1f} {pl.Y(bot(x)):.1f}' for x in reversed(xs)) + ' Z'
+    pl.s.add(f'<path d="{d}" fill="{col}" fill-opacity="{op}" stroke="none"/>')
+
+
+def simpson(f, a, b, n=1000):
+    h = (b - a) / n
+    return h / 3 * (f(a) + f(b) + sum((4 if i % 2 else 2) * f(a + i * h) for i in range(1, n)))
+
+
+def parrow(pl, p, q, col=INK, w=2.5):
+    arrow(pl.s, pl.X(p[0]), pl.Y(p[1]), pl.X(q[0]), pl.Y(q[1]), col, w)
+
+
+# ---------------- Integration ----------------
+
+def int_two_definitions():
+    sums = {n: sum((3 * k / n) ** 2 * 3 / n for k in range(1, n + 1)) for n in (6, 24, 96)}
+    assert [round(v, 3) for v in sums.values()] == [11.375, 9.57, 9.141]
+    s = Svg(740, 320, 'The two definitions side by side. Left, antiderivatives come in a family: x² − 2, x² and x² + 3 all have '
+                      'derivative 2x, so at x = 1 all three have the same gradient 2 (parallel tangents). Right, the definite '
+                      'integral as thin rectangles under x² from 0 to 3: 6 rectangles give 11.375, 24 give 9.570, 96 give 9.141, '
+                      'closing in on 9')
+    pl = Plot(s, 50, 270, 260, 220, (-2, 2), (-3, 7))
+    frame_axes(pl, (-1, 1), (), 'x')
+    for C, col in ((-2, BLUE), (0, GREEN), (3, PURPLE)):
+        pl.curve(lambda x, C=C: x * x + C, col, -2, 2)
+        pl.curve(lambda x, C=C: 1 + C + 2 * (x - 1), ORANGE, 0.4, 1.6, 2, 2.5)
+        pl.dot(1, 1 + C, ORANGE, 4)
+        s.text(pl.X(-1.95), pl.Y(4 + C) - 4, f'x² {"+" if C > 0 else "−"} {abs(C)}' if C else 'x²', 12, col, 'start', 'bold')
+    s.text(180, 30, 'a family: + C', 14, INK, 'middle', 'bold')
+    pl = Plot(s, 390, 270, 320, 220, (0, 3), (0, 9))
+    pl.axes((0, 1, 2, 3), (0, 3, 6, 9), 'x')
+    for k in range(1, 7):
+        x = 3 * k / 6
+        s.rect(pl.X(x - 0.5), pl.Y(x * x), pl.X(0.5) - pl.X(0), pl.Y(0) - pl.Y(x * x), BLUE, stroke=BLUE, opacity=0.18)
+    pl.curve(lambda x: x * x, INK, 0, 3)
+    s.text(550, 30, 'area as rectangles', 14, INK, 'middle', 'bold')
+    lines_text(s, 400, 70, [('6 rectangles: 11.375', BLUE), ('24: 9.570', GREY), ('96: 9.141', GREY), ('limit: 9', GREEN)],
+               12, 20)
+    s.save('sweep-int-two-definitions.svg', OUT)
+
+
+def int_ftc_heights():
+    def F(x):
+        return x ** 3 / 3
+    assert F(3) - F(0) == 9 and abs(simpson(lambda x: x * x, 0, 3) - 9) < 1e-9
+    s = Svg(720, 320, 'The Fundamental Theorem: the area under f(x) = x² from 0 to 3 (left, shaded) equals the rise of its '
+                      'antiderivative F(x) = x³/3 between the same points (right): F(3) − F(0) = 9 − 0 = 9. Adding up '
+                      'rectangles is replaced by one subtraction')
+    pl = Plot(s, 50, 270, 280, 220, (0, 3.2), (0, 10))
+    pl.axes((0, 1, 2, 3), (0, 9), 'x', 'f(x) = x²')
+    region_fill(pl, lambda x: x * x, lambda x: 0, 0, 3, BLUE, 0.25)
+    pl.curve(lambda x: x * x, INK, 0, 3.15)
+    s.text(pl.X(2.1), pl.Y(1.5), 'area 9', 15, BLUE, 'middle', 'bold')
+    pl = Plot(s, 400, 270, 280, 220, (0, 3.2), (0, 10))
+    pl.axes((0, 1, 2, 3), (0, 9), 'x', 'F(x) = x³/3')
+    pl.curve(F, PURPLE, 0, 3.15)
+    s.line(pl.X(3), pl.Y(0), pl.X(3), pl.Y(9), GREEN, 3)
+    pl.dot(3, 9, PURPLE, 5)
+    pl.dot(0, 0, PURPLE, 5)
+    s.text(pl.X(3) - 8, pl.Y(4.5), 'F(3) − F(0) = 9', 13, GREEN, 'end', 'bold')
+    arrow(s, 340, 160, 390, 160, GREY, 2)
+    s.text(365, 150, '=', 16)
+    s.save('sweep-int-ftc-heights.svg', OUT)
+
+
+def int_gaussian():
+    def f(x):
+        return math.exp(-x * x)
+    a01 = simpson(f, 0, 1)
+    tot = simpson(f, -8, 8, 4000)
+    assert round(a01, 4) == 0.7468 and abs(tot - math.sqrt(math.pi)) < 1e-9 and round(math.sqrt(math.pi), 4) == 1.7725
+    s = Svg(660, 300, 'The curve e^(−x²) has no formula for its area, but the area can still be measured numerically. From '
+                      '0 to 1 it is 0.7468; under the whole curve it is 1.7725, which is √π (shown later with polar '
+                      'coordinates)')
+    pl = Plot(s, 50, 250, 560, 190, (-3, 3), (0, 1.1))
+    pl.axes((-3, -2, -1, 0, 1, 2, 3), (0, 1), 'x')
+    region_fill(pl, f, lambda x: 0, 0, 1, ORANGE, 0.45)
+    region_fill(pl, f, lambda x: 0, -3, 3, BLUE, 0.10)
+    pl.curve(f, INK, -3, 3)
+    s.text(pl.X(0.5), pl.Y(0.25), '0.7468', 13, INK, 'middle', 'bold')
+    s.text(pl.X(1.8), pl.Y(0.75), 'e^(−x²)', 13, INK, 'start', 'bold')
+    s.text(330, 290, 'no formula for the area, but numbers: 0 to 1 = 0.7468,  whole curve = 1.7725 = √π', 12, GREY)
+    s.save('sweep-int-gaussian.svg', OUT)
+
+
+def int_parts_area():
+    e = math.e
+    v_du = e - 1
+    u_dv = simpson(lambda x: x * math.exp(x), 0, 1)
+    assert abs(u_dv - 1) < 1e-9 and abs(u_dv + v_du - e) < 1e-9
+    s = Svg(680, 340, 'Integration by parts as areas, for u = x and v = eˣ from x = 0 to 1. Plot v against u: the curve runs '
+                      'from (0, 1) to (1, e). The whole box up to (1, e) has area uv = 1 × e = 2.718. The part under the curve '
+                      'is ∫v du = e − 1 = 1.718; the part left of the curve is ∫u dv = ∫x eˣ dx = 1. Together: uv = ∫u dv + '
+                      '∫v du, so ∫u dv = uv − ∫v du')
+    pl = Plot(s, 70, 300, 300, 260, (0, 1.2), (0, 3))
+    pl.axes((0, 0.5, 1), (0, 1, 2, e), 'u = x', 'v = eˣ')
+    region_fill(pl, math.exp, lambda x: 0, 0, 1, BLUE, 0.22)
+    vs = [1 + (e - 1) * i / 80 for i in range(81)]
+    d = f'M {pl.X(0):.1f} {pl.Y(1):.1f} ' + ' '.join(f'L {pl.X(math.log(v)):.1f} {pl.Y(v):.1f}' for v in vs) + \
+        f' L {pl.X(0):.1f} {pl.Y(e):.1f} Z'
+    s.add(f'<path d="{d}" fill="{ORANGE}" fill-opacity="0.35" stroke="none"/>')
+    pl.curve(math.exp, INK, 0, 1)
+    s.rect(pl.X(0), pl.Y(e), pl.X(1) - pl.X(0), pl.Y(0) - pl.Y(e), 'none', stroke=GREY, width=1.5)
+    s.text(pl.X(0.62), pl.Y(0.7), '∫ v du = 1.718', 13, BLUE, 'middle', 'bold')
+    s.text(pl.X(0.22), pl.Y(2.25), '∫ u dv = 1', 13, ORANGE, 'middle', 'bold')
+    lines_text(s, 420, 90, [('box: u v = 1 × e = 2.718', INK), ('= ∫ u dv + ∫ v du', GREY), ('= 1 + 1.718', GREY),
+                            ('so ∫ u dv = uv − ∫ v du', GREEN), ('∫ x eˣ dx from 0 to 1 = 1', ORANGE)], 13, 30)
+    s.save('sweep-int-parts-area.svg', OUT)
+
+
+def pf_split():
+    def F(x):
+        return (5 * x - 4) / (x * x - x - 2)
+
+    def A(x):
+        return 2 / (x - 2)
+
+    def B(x):
+        return 3 / (x + 1)
+    for x in (-3, 0, 0.5, 3, 5):
+        assert abs(F(x) - A(x) - B(x)) < 1e-12
+    s = Svg(720, 320, 'One fraction is two simple ones. Left: (5x − 4)/(x² − x − 2), which blows up at x = −1 and x = 2. '
+                      'Middle: 2/(x − 2), blowing up only at 2. Right: 3/(x + 1), blowing up only at −1. Add the middle and '
+                      'right graphs, height by height, and you get the left one exactly')
+    panels = [('(5x − 4)/(x² − x − 2)', F, (-1, 2), PURPLE), ('2/(x − 2)', A, (2,), BLUE), ('3/(x + 1)', B, (-1,), ORANGE)]
+    for n, (title, f, poles, col) in enumerate(panels):
+        ox = 30 + n * 240
+        pl = Plot(s, ox, 260, 200, 200, (-4, 5), (-8, 8))
+        frame_axes(pl, (-1, 2), (), 'x')
+        cuts = [-4] + sorted(poles) + [5]
+        for a, b in zip(cuts, cuts[1:]):
+            lo, hi = a + (0.12 if a in poles else 0), b - (0.12 if b in poles else 0)
+            xs = [lo + (hi - lo) * i / 200 for i in range(201)]
+            pts = [(x, f(x)) for x in xs if abs(f(x)) < 8]
+            if pts:
+                s.path('M ' + ' L '.join(f'{pl.X(x):.1f} {pl.Y(y):.1f}' for x, y in pts), col, 2.5)
+        for p in poles:
+            s.line(pl.X(p), pl.Y(8), pl.X(p), pl.Y(-8), GREY, 1, '4 3')
+        s.text(ox + 100, 40, title, 13, col, 'middle', 'bold')
+    s.text(260, 160, '=', 22, INK, 'middle', 'bold')
+    s.text(500, 160, '+', 22, INK, 'middle', 'bold')
+    s.save('sweep-pf-split.svg', OUT)
+
+
+def pf_roots():
+    A, B = 2, 3
+    for x in range(-3, 4):
+        assert 5 * x - 4 == A * (x + 1) + B * (x - 2)
+    assert (5 * 2 - 4, A * 3) == (6, 6) and (5 * -1 - 4, B * -3) == (-9, -9)
+    s = Svg(680, 320, 'Why substituting the roots works. 5x − 4 (black) is built from two straight lines: 2(x + 1) (blue) and '
+                      '3(x − 2) (orange). At x = 2 the orange line is 0, so only the blue counts: 6 = 3A, A = 2. At x = −1 the '
+                      'blue line is 0, so only the orange counts: −9 = −3B, B = 3')
+    pl = Plot(s, 60, 280, 380, 240, (-2.5, 3), (-12, 12))
+    frame_axes(pl, (-2, -1, 1, 2, 3), (-9, 6), 'x')
+    pl.curve(lambda x: 2 * (x + 1), BLUE, -2.5, 3, 2)
+    pl.curve(lambda x: 3 * (x - 2), ORANGE, -2.5, 3, 2)
+    pl.curve(lambda x: 5 * x - 4, INK, -1.6, 3, 2, 3)
+    pl.dot(2, 6, BLUE, 6)
+    pl.dot(2, 0, ORANGE, 5)
+    pl.dot(-1, -9, ORANGE, 6)
+    pl.dot(-1, 0, BLUE, 5)
+    lines_text(s, 470, 90, [('5x − 4 = A(x + 1) + B(x − 2)', INK), ('', INK), ('x = 2: orange term is 0', ORANGE),
+                            ('6 = 3A  →  A = 2', BLUE), ('', INK), ('x = −1: blue term is 0', BLUE),
+                            ('−9 = −3B  →  B = 3', ORANGE)], 12, 24)
+    s.save('sweep-pf-roots.svg', OUT)
+
+
+def pf_cases():
+    checks = [(lambda x: (x + 7) / ((x - 1) * (x + 3)), lambda x: 2 / (x - 1) - 1 / (x + 3)),
+              (lambda x: (x + 5) / (x - 1) ** 2, lambda x: 1 / (x - 1) + 6 / (x - 1) ** 2),
+              (lambda x: (x * x + x + 2) / ((x + 1) * (x * x + 1)), lambda x: 1 / (x + 1) + 1 / (x * x + 1))]
+    for f, g in checks:
+        for x in (-2.5, 0, 0.5, 2, 4):
+            assert abs(f(x) - g(x)) < 1e-12
+    s = Svg(740, 300, 'The three cases, each with a fresh example checked by adding the pieces back. Distinct linear factors: '
+                      '(x + 7)/((x − 1)(x + 3)) = 2/(x − 1) − 1/(x + 3). Repeated factor: (x + 5)/(x − 1)² = 1/(x − 1) + '
+                      '6/(x − 1)², one term for each power. Irreducible quadratic: (x² + x + 2)/((x + 1)(x² + 1)) = 1/(x + 1) '
+                      '+ 1/(x² + 1), the quadratic\'s numerator has the form Bx + C, here 0x + 1')
+    rows = [('distinct linear', '(x − 1)(x + 3)', 'A/(x − 1) + B/(x + 3)', '(x + 7)/((x − 1)(x + 3)) = 2/(x − 1) − 1/(x + 3)', BLUE),
+            ('repeated', '(x − 1)²', 'A/(x − 1) + B/(x − 1)²', '(x + 5)/(x − 1)² = 1/(x − 1) + 6/(x − 1)²', ORANGE),
+            ('irreducible quadratic', '(x + 1)(x² + 1)', 'A/(x + 1) + (Bx + C)/(x² + 1)',
+             '(x² + x + 2)/((x + 1)(x² + 1)) = 1/(x + 1) + 1/(x² + 1)', PURPLE)]
+    s.text(30, 35, 'case', 12, GREY, 'start', 'bold')
+    s.text(200, 35, 'denominator', 12, GREY, 'start', 'bold')
+    s.text(370, 35, 'pieces to look for', 12, GREY, 'start', 'bold')
+    for i, (c, den, shape, ex, col) in enumerate(rows):
+        y = 75 + i * 75
+        s.rect(20, y - 25, 700, 64, col, opacity=0.08, stroke=col)
+        s.text(30, y, c, 13, col, 'start', 'bold')
+        s.text(200, y, den, 13, INK, 'start')
+        s.text(370, y, shape, 13, INK, 'start', 'bold')
+        s.text(30, y + 26, 'e.g. ' + ex, 12, GREY, 'start')
+    s.save('sweep-pf-cases.svg', OUT)
+
+
+def pf_improper():
+    def f(x):
+        return x * x / (x - 1)
+    for x in (-2, 0, 2, 3.5):
+        assert abs(f(x) - (x + 1 + 1 / (x - 1))) < 1e-12
+    assert abs(f(11) - 12 - 0.1) < 1e-12
+    s = Svg(660, 330, 'Why the division comes first. x²/(x − 1) (blue) is the slanting line x + 1 (orange, dashed) plus a '
+                      'small leftover 1/(x − 1). Far from x = 1 the leftover is tiny: at x = 11 the curve is 12.1 and the line '
+                      '12, a gap of 1/10. Near x = 1 the leftover takes over and the curve shoots off')
+    pl = Plot(s, 60, 290, 540, 250, (-4, 6), (-8, 10))
+    frame_axes(pl, (-2, 1, 2, 4), (-4, 4, 8), 'x')
+    pl.curve(lambda x: x + 1, ORANGE, -4, 6, 2, 2)
+    s.line(pl.X(1), pl.Y(-8), pl.X(1), pl.Y(10), GREY, 1, '4 3')
+    for a, b in ((-4, 0.89), (1.13, 6)):
+        xs = [a + (b - a) * i / 200 for i in range(201)]
+        pts = [(x, f(x)) for x in xs if -8 <= f(x) <= 10]
+        s.path('M ' + ' L '.join(f'{pl.X(x):.1f} {pl.Y(y):.1f}' for x, y in pts), BLUE, 2.5)
+    s.text(pl.X(4.5), pl.Y(5.5) + 22, 'x + 1', 13, ORANGE, 'start', 'bold')
+    s.text(pl.X(2.2), pl.Y(9), 'x²/(x − 1)', 13, BLUE, 'start', 'bold')
+    s.text(330, 320, 'x²/(x − 1) = x + 1 + 1/(x − 1): a whole part plus a proper remainder', 12, INK, 'middle', 'bold')
+    s.save('sweep-pf-improper.svg', OUT)
+
+
+# ---------------- Applications of integration ----------------
+
+def app_between():
+    assert abs(simpson(lambda x: x - x * x, 0, 1) - 1 / 6) < 1e-12
+    s = Svg(620, 320, 'Area between y = x (above) and y = x² (below) from 0 to 1. One slice at x = 0.5 is a thin rectangle of '
+                      'height 0.5 − 0.25 = 0.25. Adding all the slices gives 1/2 − 1/3 = 1/6 ≈ 0.167')
+    pl = Plot(s, 60, 280, 320, 250, (0, 1.1), (0, 1.1))
+    pl.axes((0, 0.5, 1), (0, 0.25, 0.5, 1), 'x', 'y')
+    region_fill(pl, lambda x: x, lambda x: x * x, 0, 1, GREEN, 0.25)
+    pl.curve(lambda x: x, BLUE, 0, 1.1, 2)
+    pl.curve(lambda x: x * x, ORANGE, 0, 1.05)
+    s.rect(pl.X(0.48), pl.Y(0.5), pl.X(0.52) - pl.X(0.48), pl.Y(0.25) - pl.Y(0.5), PURPLE, opacity=0.8)
+    s.text(pl.X(1.05), pl.Y(1.05) - 6, 'y = x', 12, BLUE, 'end', 'bold')
+    s.text(pl.X(1.0) + 4, pl.Y(0.95) + 18, 'y = x²', 12, ORANGE, 'start', 'bold')
+    lines_text(s, 410, 100, [('slice at x = 0.5:', PURPLE), ('height 0.5 − 0.25 = 0.25', PURPLE), ('', INK),
+                             ('total: 1/2 − 1/3 = 1/6', GREEN)], 13, 28)
+    s.save('sweep-app-between.svg', OUT)
+
+
+def app_revolution():
+    vd = math.pi * simpson(lambda x: x ** 4, 0, 2)
+    vs = 2 * math.pi * simpson(lambda x: x * x * x, 0, 2)
+    assert abs(vd - 32 * math.pi / 5) < 1e-9 and round(vd, 2) == 20.11 and abs(vs - 8 * math.pi) < 1e-9
+    s = Svg(740, 340, 'Two ways to slice a solid of revolution, using y = x² from 0 to 2. Left, discs: spin about the x-axis; '
+                      'the slice at x = 1.5 is a disc of radius 1.5² = 2.25. Adding discs gives π ∫ x⁴ dx = 32π/5 ≈ 20.11. '
+                      'Right, shells: spin about the y-axis; the slice at x = 1.5 is a thin cylinder that unrolls into a '
+                      'rectangle 2π × 1.5 long and 2.25 tall. Adding shells gives 2π ∫ x · x² dx = 8π ≈ 25.13')
+    pl = Plot(s, 40, 190, 300, 150, (0, 2.2), (-4.4, 4.4))
+    frame_axes(pl, (1, 2), (), 'x')
+    pl.curve(lambda x: x * x, BLUE, 0, 2)
+    pl.curve(lambda x: -x * x, BLUE, 0, 2, 200, 1.2)
+    for x in (0.5, 1, 1.5, 2):
+        r = x * x
+        ellipse(s, pl.X(x), pl.Y(0), 7, pl.Y(0) - pl.Y(r), GREY if x != 1.5 else ORANGE, 1.2 if x != 1.5 else 2.5,
+                fill=ORANGE if x == 1.5 else 'none', op=0.3 if x == 1.5 else 0)
+    s.text(190, 40, 'discs: about the x-axis', 14, ORANGE, 'middle', 'bold')
+    s.text(190, 310, 'disc at x = 1.5: radius 2.25', 12, INK)
+    s.text(190, 330, 'V = π ∫₀² x⁴ dx = 32π/5 ≈ 20.11', 12, ORANGE, 'middle', 'bold')
+    pl = Plot(s, 420, 270, 280, 200, (-2.2, 2.2), (0, 4.4))
+    frame_axes(pl, (-2, -1, 1, 2), (), 'x')
+    pl.curve(lambda x: x * x, BLUE, -2, 2)
+    s.line(pl.X(-1.5), pl.Y(0), pl.X(-1.5), pl.Y(2.25), PURPLE, 3)
+    s.line(pl.X(1.5), pl.Y(0), pl.X(1.5), pl.Y(2.25), PURPLE, 3)
+    ellipse(s, pl.X(0), pl.Y(2.25), pl.X(1.5) - pl.X(0), 10, PURPLE, 2)
+    ellipse(s, pl.X(0), pl.Y(0), pl.X(1.5) - pl.X(0), 10, PURPLE, 2, '4 3')
+    s.text(560, 40, 'shells: about the y-axis', 14, PURPLE, 'middle', 'bold')
+    s.text(560, 310, 'shell at x = 1.5 unrolls to 2π(1.5) × 2.25', 12, INK)
+    s.text(560, 330, 'V = 2π ∫₀² x · x² dx = 8π ≈ 25.13', 12, PURPLE, 'middle', 'bold')
+    s.save('sweep-app-revolution.svg', OUT)
+
+
+def app_arc():
+    def chords(n):
+        xs = [i / n for i in range(n + 1)]
+        return sum(math.hypot(xs[i + 1] - xs[i], xs[i + 1] ** 2 - xs[i] ** 2) for i in range(n))
+    true = math.sqrt(5) / 2 + math.log(2 + math.sqrt(5)) / 4
+    assert round(true, 4) == 1.4789 and abs(simpson(lambda x: math.sqrt(1 + 4 * x * x), 0, 1) - true) < 1e-12
+    assert [round(chords(n), 4) for n in (2, 4, 16)] == [1.4604, 1.4743, 1.4787]
+    s = Svg(700, 320, 'Arc length of y = x² from 0 to 1, by straight pieces. 2 chords total 1.4604, 4 chords 1.4743, 16 chords '
+                      '1.4787, closing in on the true length 1.4789 from ∫√(1 + 4x²) dx. Each tiny piece is the long side of '
+                      'a right triangle with sides dx and dy: ds = √(dx² + dy²)')
+    pl = Plot(s, 60, 280, 300, 240, (0, 1.05), (0, 1.05))
+    pl.axes((0, 0.5, 1), (0, 0.5, 1), 'x', 'y')
+    pl.curve(lambda x: x * x, INK, 0, 1, 200, 1.2)
+    xs = [i / 4 for i in range(5)]
+    s.path('M ' + ' L '.join(f'{pl.X(x):.1f} {pl.Y(x * x):.1f}' for x in xs), ORANGE, 2.5)
+    for x in xs:
+        pl.dot(x, x * x, ORANGE, 4)
+    a, b = 0.5, 0.75
+    s.line(pl.X(a), pl.Y(a * a), pl.X(b), pl.Y(a * a), BLUE, 2)
+    s.line(pl.X(b), pl.Y(a * a), pl.X(b), pl.Y(b * b), GREEN, 2)
+    s.text((pl.X(a) + pl.X(b)) / 2, pl.Y(a * a) + 15, 'dx', 12, BLUE, 'middle', 'bold')
+    s.text(pl.X(b) + 5, (pl.Y(a * a) + pl.Y(b * b)) / 2, 'dy', 12, GREEN, 'start', 'bold')
+    lines_text(s, 400, 80, [('2 chords:   1.4604', GREY), ('4 chords:   1.4743', ORANGE), ('16 chords: 1.4787', GREY),
+                            ('true:          1.4789', INK), ('', INK), ('ds = √(dx² + dy²)', PURPLE),
+                            ('   = √(1 + (dy/dx)²) dx', PURPLE)], 13, 26)
+    s.save('sweep-app-arc.svg', OUT)
+
+
+def app_average():
+    assert abs(simpson(lambda x: x * x, 0, 3) / 3 - 3) < 1e-12 and (0 + 9) / 2 == 4.5
+    s = Svg(660, 320, 'Average value of x² on [0, 3]. The area under the curve is 9. A rectangle of the same area over the '
+                      'same width 3 has height 9 ÷ 3 = 3: that is the average value. The average of the two endpoints, '
+                      '(0 + 9)/2 = 4.5, is too high, because the curve spends most of the interval low down')
+    pl = Plot(s, 60, 280, 380, 240, (0, 3.2), (0, 9.5))
+    pl.axes((0, 1, 2, 3), (0, 3, 4.5, 9), 'x', 'y')
+    s.rect(pl.X(0), pl.Y(3), pl.X(3) - pl.X(0), pl.Y(0) - pl.Y(3), GREEN, opacity=0.2, stroke=GREEN, width=1.5)
+    region_fill(pl, lambda x: x * x, lambda x: 0, 0, 3, BLUE, 0.18)
+    pl.curve(lambda x: x * x, INK, 0, 3.08)
+    s.line(pl.X(0), pl.Y(4.5), pl.X(3), pl.Y(4.5), RED, 1.5, '5 4')
+    s.text(pl.X(3) + 6, pl.Y(4.5) + 4, 'endpoint average 4.5', 12, RED, 'start', 'bold')
+    s.text(pl.X(3) + 6, pl.Y(3) + 4, 'average value 3', 12, GREEN, 'start', 'bold')
+    s.text(330, 312, 'same area: 9 under the curve = 3 × 3 rectangle', 12, INK, 'middle', 'bold')
+    s.save('sweep-app-average.svg', OUT)
+
+
+def app_probability():
+    def f(x):
+        return math.exp(-x)
+    p12 = simpson(f, 1, 2)
+    assert abs(p12 - (math.exp(-1) - math.exp(-2))) < 1e-12 and round(p12, 4) == 0.2325
+    assert abs(simpson(f, 0, 40, 8000) - 1) < 1e-9
+    s = Svg(660, 300, 'Probability as area, for the waiting-time density f(x) = e^(−x). The whole area under the curve is 1. '
+                      'The chance the wait is between 1 and 2 is the shaded area, e^(−1) − e^(−2) = 0.2325. The chance of '
+                      'exactly 1 is the area of a line with no width: 0')
+    pl = Plot(s, 60, 250, 520, 190, (0, 5), (0, 1.05))
+    pl.axes((0, 1, 2, 3, 4, 5), (0, 1), 'x', 'f(x)')
+    region_fill(pl, f, lambda x: 0, 0, 5, BLUE, 0.08)
+    region_fill(pl, f, lambda x: 0, 1, 2, ORANGE, 0.5)
+    pl.curve(f, INK, 0, 5)
+    s.text(pl.X(1.5), pl.Y(0.1), '0.2325', 13, INK, 'middle', 'bold')
+    s.text(pl.X(3.4), pl.Y(0.5), 'total area under the curve = 1', 12, BLUE, 'middle', 'bold')
+    s.text(pl.X(1) - 4, pl.Y(0.6), 'P(X = 1) = 0', 11, RED, 'end', 'bold')
+    s.line(pl.X(1), pl.Y(0), pl.X(1), pl.Y(math.exp(-1)), RED, 1.5)
+    s.save('sweep-app-probability.svg', OUT)
+
+
+# ---------------- Partial derivatives ----------------
+
+def pd_surface():
+    def f(x, y):
+        return x * x + 3 * x * y + y * y
+    assert f(1, 2) == 11
+    s = Svg(620, 360, 'The surface z = x² + 3xy + y² over the square from −2 to 2 in x and y, drawn as a mesh. Each point '
+                      '(x, y) on the floor has its own height; above (1, 2) the height is 1 + 6 + 4 = 11. Walking along x '
+                      'and walking along y give different slopes')
+    p = Proj3(s, 300, 205, 58)
+    sc = 0.12
+    n = 8
+    g = [-2 + 4 * i / n for i in range(n + 1)]
+    for x in g:
+        pts = [p.P((x, y, sc * f(x, y))) for y in [-2 + 4 * j / 40 for j in range(41)]]
+        s.path('M ' + ' L '.join(f'{a:.1f} {b:.1f}' for a, b in pts), BLUE, 1.2)
+    for y in g:
+        pts = [p.P((x, y, sc * f(x, y))) for x in [-2 + 4 * j / 40 for j in range(41)]]
+        s.path('M ' + ' L '.join(f'{a:.1f} {b:.1f}' for a, b in pts), ORANGE, 1.2)
+    p.seg((1, 2, 0), (1, 2, sc * 11), GREEN, 2, '4 3')
+    p.dot((1, 2, sc * 11), GREEN, 6)
+    p.dot((1, 2, 0), GREEN, 4)
+    p.label((1, 2, sc * 11), 'height 11 above (1, 2)', 10, -6, 12, GREEN, 'start')
+    s.text(310, 340, 'blue lines: x fixed, y varies;  orange lines: y fixed, x varies  (heights scaled by 0.12)', 11, GREY)
+    s.save('sweep-pd-surface.svg', OUT)
+
+
+def pd_slices():
+    def f(x, y):
+        return x * x + 3 * x * y + y * y
+    sx = (f(1 + 1e-6, 2) - f(1, 2)) / 1e-6
+    sy = (f(1, 2 + 1e-6) - f(1, 2)) / 1e-6
+    assert abs(sx - 8) < 1e-4 and abs(sy - 7) < 1e-4
+    s = Svg(720, 320, 'Partial derivatives are slopes of slices. Hold y = 2: the slice is x² + 6x + 4, and at x = 1 its slope '
+                      'is 2(1) + 3(2) = 8, which is ∂f/∂x. Hold x = 1: the slice is 1 + 3y + y², and at y = 2 its slope is '
+                      '3(1) + 2(2) = 7, which is ∂f/∂y')
+    s.h = 340
+    for n, (title, g, var, m, col) in enumerate([('hold y = 2: x² + 6x + 4', lambda x: x * x + 6 * x + 4, 'x', 8, ORANGE),
+                                                 ('hold x = 1: 1 + 3y + y²', lambda y: 1 + 3 * y + y * y, 'y', 7, BLUE)]):
+        ox = 50 + n * 350
+        c = 1 if var == 'x' else 2
+        pl = Plot(s, ox, 260, 280, 200, (c - 1.5, c + 1.5), (0, 25))
+        pl.axes((c - 1, c, c + 1), (0, 11, 20), var, 'f')
+        pl.curve(g, col, c - 1.5, c + 1.5)
+        pl.curve(lambda t: 11 + m * (t - c), GREEN, c - 0.7, c + 0.7, 2, 2.5)
+        pl.dot(c, 11, INK, 5)
+        s.text(ox + 140, 40, title, 13, col, 'middle', 'bold')
+        s.text(ox + 140, 322, f'slope at {var} = {c}: {m}  =  ∂f/∂{var}', 13, GREEN, 'middle', 'bold')
+    s.save('sweep-pd-slices.svg', OUT)
+
+
+def pd_gradient():
+    def f(x, y):
+        return x * x + 3 * x * y + y * y
+    g = (8, 7)
+    assert round(math.hypot(*g), 2) == 10.63
+    tangent = (7, -8)
+    assert g[0] * tangent[0] + g[1] * tangent[1] == 0
+    assert abs((f(1 + 7e-6, 2 - 8e-6) - 11)) < 1e-8
+    s = Svg(640, 340, 'Contour map of f = x² + 3xy + y² with level curves 5, 8, 11, 14 and 17. At (1, 2), on the curve f = 11, '
+                      'the gradient (8, 7) points straight across the contours, the steepest way uphill, with slope √(64 + 49) '
+                      '≈ 10.6. Walking along the contour (direction (7, −8)) the height does not change at first')
+    pl = Plot(s, 60, 300, 300, 260, (0, 3), (0, 3))
+    pl.axes((0, 1, 2, 3), (0, 1, 2, 3), 'x', 'y')
+    for lv, col in ((5, LIGHT), (8, LIGHT), (11, BLUE), (14, LIGHT), (17, LIGHT)):
+        contour(pl, f, lv, col if lv == 11 else GREY, 2.5 if lv == 11 else 1.2, 90, 90)
+    for lv, (x, y) in ((5, (0.2, 1.9)), (8, (0.25, 2.45)), (14, (1.6, 2.1)), (17, (2.2, 1.85))):
+        s.text(pl.X(x), pl.Y(y), str(lv), 10, GREY)
+    pl.dot(1, 2, INK, 5)
+    parrow(pl, (1, 2), (1 + 0.08 * 8, 2 + 0.08 * 7), RED, 3)
+    parrow(pl, (1, 2), (1 + 0.05 * 7, 2 - 0.05 * 8), GREEN, 2)
+    lines_text(s, 400, 90, [('∇f(1, 2) = (8, 7)', RED), ('steepest slope √113 ≈ 10.6', RED), ('', INK),
+                            ('blue: contour f = 11', BLUE), ('green: along the contour,', GREEN),
+                            ('(7, −8) · (8, 7) = 0', GREEN)], 13, 26)
+    s.save('sweep-pd-gradient.svg', OUT)
+
+
+def pd_descent():
+    def run(eta, n=6):
+        w, path = (4.0, 2.0), [(4.0, 2.0)]
+        for _ in range(n):
+            w = (w[0] - eta * 2 * w[0], w[1] - eta * 8 * w[1])
+            path.append(w)
+        return path
+    a, b = run(0.1), run(0.3, 4)
+    assert [tuple(round(v, 4) for v in p) for p in a[:3]] == [(4, 2), (3.2, 0.4), (2.56, 0.08)]
+    assert [tuple(round(v, 4) for v in p) for p in b[:3]] == [(4, 2), (1.6, -2.8), (0.64, 3.92)]
+    s = Svg(740, 330, 'Gradient descent on the bowl L = w₁² + 4w₂², starting at (4, 2). Each step moves by −η∇L = −η(2w₁, 8w₂). '
+                      'Left, η = 0.1: (4, 2), (3.2, 0.4), (2.56, 0.08), … heading into the bottom. Right, η = 0.3: (4, 2), '
+                      '(1.6, −2.8), (0.64, 3.92), … the steep w₂ direction overshoots further every time and the steps fly '
+                      'off')
+
+    def L(x, y):
+        return x * x + 4 * y * y
+    for n, (title, path, col) in enumerate([('η = 0.1: settles', a, GREEN), ('η = 0.3: overshoots', b, RED)]):
+        ox = 50 + n * 360
+        pl = Plot(s, ox, 290, 290, 240, (-5, 5), (-6, 6))
+        frame_axes(pl, (-4, 4), (-4, 4), 'w₁', 'w₂')
+        for lv in (4, 16, 36, 64):
+            contour(pl, L, lv, LIGHT if lv != 16 else GREY, 1.2, 80, 80)
+        for p_, q_ in zip(path, path[1:]):
+            if max(abs(q_[0]), abs(q_[1])) < 6:
+                parrow(pl, p_, q_, col, 2.2)
+        for p_ in path:
+            if max(abs(p_[0]), abs(p_[1])) < 6:
+                pl.dot(*p_, col, 4)
+        s.text(ox + 145, 35, title, 14, col, 'middle', 'bold')
+    s.save('sweep-pd-descent.svg', OUT)
+
+
+def pd_mixed():
+    x, y, h = 2.0, 0.5, 1e-4
+
+    def f(x, y):
+        return x * math.sin(y)
+    fxy = (f(x + h, y + h) - f(x + h, y - h) - f(x - h, y + h) + f(x - h, y - h)) / (4 * h * h)
+    assert abs(fxy - math.cos(0.5)) < 1e-6 and round(math.cos(0.5), 4) == 0.8776
+    s = Svg(700, 300, 'Order does not matter, shown on f = x sin y. Going x first: ∂f/∂x = sin y, then ∂/∂y gives cos y. Going '
+                      'y first: ∂f/∂y = x cos y, then ∂/∂x gives cos y. Both routes arrive at cos y; at (2, 0.5) that is '
+                      '0.8776, and a numerical check of the mixed partial gives the same')
+    box(s, 270, 20, 160, 48, 'f = x sin y', INK)
+    box(s, 60, 120, 180, 48, '∂f/∂x = sin y', BLUE)
+    box(s, 460, 120, 180, 48, '∂f/∂y = x cos y', ORANGE)
+    box(s, 270, 220, 160, 48, 'cos y', GREEN)
+    for (a, b, c, d, col, t, tx, ty) in ((300, 68, 180, 120, BLUE, '∂/∂x', 220, 90), (400, 68, 520, 120, ORANGE, '∂/∂y', 480, 90),
+                                         (180, 168, 300, 220, BLUE, 'then ∂/∂y', 200, 205),
+                                         (520, 168, 400, 220, ORANGE, 'then ∂/∂x', 500, 205)):
+        arrow(s, a, b, c, d, col, 2.2)
+        s.text(tx, ty, t, 12, col, 'middle', 'bold')
+    s.text(350, 292, 'at (2, 0.5): cos 0.5 = 0.8776 either way', 13, GREEN, 'middle', 'bold')
+    s.save('sweep-pd-mixed.svg', OUT)
+
+
+def pd_chain_paths():
+    t = 1.0
+    x, y = t, t * t
+    fx, fy = 2 * x + 3 * y, 3 * x + 2 * y
+    dzdt = fx * 1 + fy * 2 * t
+    direct = 2 * t + 9 * t * t + 4 * t ** 3
+    assert (fx, fy, dzdt, direct) == (5, 5, 15, 15)
+    s = Svg(700, 300, 'The multivariable chain rule as two paths, for z = x² + 3xy + y² with x = t and y = t², at t = 1. Path '
+                      'through x: ∂z/∂x × dx/dt = 5 × 1 = 5. Path through y: ∂z/∂y × dy/dt = 5 × 2 = 10. Add the paths: '
+                      'dz/dt = 15. Check: z = t² + 3t³ + t⁴ has derivative 2 + 9 + 4 = 15 at t = 1')
+    box(s, 40, 120, 110, 50, 't = 1', GREY)
+    box(s, 280, 40, 130, 50, 'x = t = 1', BLUE)
+    box(s, 280, 200, 130, 50, 'y = t² = 1', ORANGE)
+    box(s, 540, 120, 120, 50, 'z', GREEN)
+    for (a, b, c, d, col, txt, tx, ty) in ((150, 135, 280, 70, BLUE, 'dx/dt = 1', 200, 90),
+                                           (150, 155, 280, 220, ORANGE, 'dy/dt = 2t = 2', 205, 210),
+                                           (410, 70, 540, 135, BLUE, '∂z/∂x = 2x + 3y = 5', 480, 85),
+                                           (410, 220, 540, 155, ORANGE, '∂z/∂y = 3x + 2y = 5', 480, 215)):
+        arrow(s, a, b, c, d, col, 2.2)
+        s.text(tx, ty, txt, 11, col, 'middle', 'bold')
+    s.text(350, 285, 'dz/dt = 5 × 1 + 5 × 2 = 15   (multiply along a path, add across paths)', 13, GREEN, 'middle', 'bold')
+    s.save('sweep-pd-chain-paths.svg', OUT)
+
+
+# ---------------- Multiple integrals ----------------
+
+def mi_columns():
+    nx, ny = 4, 6
+    dx, dy = 2 / nx, 3 / ny
+    tot = sum((dx * (i + 0.5)) * (dy * (j + 0.5)) * dx * dy for i in range(nx) for j in range(ny))
+    assert abs(tot - 9) < 1e-12
+    s = Svg(640, 360, 'Volume under the surface z = xy over the rectangle 0 ≤ x ≤ 2, 0 ≤ y ≤ 3, built from 24 columns. Each '
+                      'column stands on a small rectangle 0.5 by 0.5 of area dA = 0.25 and is as tall as the surface at its '
+                      'centre. The columns add to 9.0, the double integral')
+    p = Proj3(s, 170, 270, 80)
+    sc = 0.35
+    p.axes(3.3, True)
+    cells = sorted(((i, j) for i in range(nx) for j in range(ny)), key=lambda c: (c[0], c[1]))
+    for i, j in cells:
+        x0, y0 = dx * i, dy * j
+        x1, y1 = x0 + dx, y0 + dy
+        z = sc * (x0 + dx / 2) * (y0 + dy / 2)
+        p.poly([(x1, y0, 0), (x1, y1, 0), (x1, y1, z), (x1, y0, z)], BLUE, 0.35, 0.8)
+        p.poly([(x0, y1, 0), (x1, y1, 0), (x1, y1, z), (x0, y1, z)], BLUE, 0.22, 0.8)
+        p.poly([(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], ORANGE, 0.55, 0.8)
+    s.text(500, 80, '24 columns', 14, INK, 'middle', 'bold')
+    s.text(500, 104, 'each base dA = 0.25', 12, GREY)
+    s.text(500, 128, 'height = xy at its centre', 12, GREY)
+    s.text(500, 160, 'total volume = 9', 15, GREEN, 'middle', 'bold')
+    s.save('sweep-mi-columns.svg', OUT)
+
+
+def mi_iterated():
+    for y in (1, 2, 3):
+        assert abs(simpson(lambda x: x * y, 0, 2) - 2 * y) < 1e-12
+    assert abs(simpson(lambda y: 2 * y, 0, 3) - 9) < 1e-12
+    s = Svg(720, 320, 'Iterated integration for ∫∫ xy over 0 ≤ x ≤ 2, 0 ≤ y ≤ 3. Left, the inner integral: hold y fixed, say '
+                      'y = 2; the slice is the line 2x from x = 0 to 2, with area 4 = 2y. Right, the outer integral: those '
+                      'slice areas 2y, added up for y from 0 to 3, give 9')
+    pl = Plot(s, 50, 260, 280, 200, (0, 2.2), (0, 6.5))
+    pl.axes((0, 1, 2), (0, 2, 4, 6), 'x', 'xy')
+    for y, col in ((1, LIGHT), (2, BLUE), (3, LIGHT)):
+        if y == 2:
+            region_fill(pl, lambda x: 2 * x, lambda x: 0, 0, 2, BLUE, 0.25)
+        pl.curve(lambda x, y=y: x * y, BLUE if y == 2 else GREY, 0, 2, 2, 2.5 if y == 2 else 1.2)
+        s.text(pl.X(2) + 6, pl.Y(2 * y) + 4, f'y = {y}', 11, BLUE if y == 2 else GREY, 'start')
+    s.text(pl.X(1.4), pl.Y(0.8), 'area 4', 13, BLUE, 'middle', 'bold')
+    s.text(190, 40, 'inner: ∫₀² xy dx = 2y', 14, BLUE, 'middle', 'bold')
+    pl = Plot(s, 420, 260, 260, 200, (0, 3.3), (0, 6.5))
+    pl.axes((0, 1, 2, 3), (0, 2, 4, 6), 'y', '2y')
+    region_fill(pl, lambda y: 2 * y, lambda y: 0, 0, 3, GREEN, 0.25)
+    pl.curve(lambda y: 2 * y, GREEN, 0, 3, 2)
+    pl.dot(2, 4, BLUE, 5)
+    s.text(pl.X(2.2), pl.Y(1.2), 'area 9', 13, GREEN, 'middle', 'bold')
+    s.text(550, 40, 'outer: ∫₀³ 2y dy = 9', 14, GREEN, 'middle', 'bold')
+    s.save('sweep-mi-iterated.svg', OUT)
+
+
+def mi_region():
+    s = Svg(560, 320, 'The region under y = x² from x = 0 to 2, sliced vertically. For a fixed x, say x = 1.2, y runs from 0 '
+                      'up to x² = 1.44: those are the inner limits. Then x runs from 0 to 2: the outer limits, which are plain '
+                      'numbers')
+    assert round(1.2 ** 2, 2) == 1.44
+    pl = Plot(s, 60, 280, 320, 240, (0, 2.2), (0, 4.4))
+    pl.axes((0, 1, 1.2, 2), (0, 1.44, 4), 'x', 'y')
+    region_fill(pl, lambda x: x * x, lambda x: 0, 0, 2, BLUE, 0.18)
+    pl.curve(lambda x: x * x, INK, 0, 2.1)
+    s.line(pl.X(2), pl.Y(0), pl.X(2), pl.Y(4), GREY, 1.2)
+    s.rect(pl.X(1.17), pl.Y(1.44), pl.X(1.23) - pl.X(1.17), pl.Y(0) - pl.Y(1.44), ORANGE, opacity=0.85)
+    lines_text(s, 400, 90, [('inner, for fixed x:', ORANGE), ('y from 0 to x²', ORANGE), ('', INK),
+                            ('outer:', BLUE), ('x from 0 to 2', BLUE)], 13, 26)
+    s.save('sweep-mi-region.svg', OUT)
+
+
+def mi_order():
+    n = 400
+    h = 1 / n
+    tot = sum(math.exp(((j + 0.5) * h) ** 2) * ((j + 0.5) * h) * h for j in range(n))
+    assert abs(tot - (math.e - 1) / 2) < 1e-5 and round((math.e - 1) / 2, 4) == 0.8591
+    s = Svg(700, 320, 'The same triangle, above the line y = x inside the unit square, sliced two ways. Left, vertical strips: '
+                      'for each x, y runs from x up to 1; the inner integral of e^(y²) dy has no formula. Right, horizontal '
+                      'strips: for each y, x runs from 0 to y; the inner integral just gives y, leaving ∫ y e^(y²) dy = '
+                      '(e − 1)/2 ≈ 0.859')
+    for n_, (title, col) in enumerate([('vertical: y from x to 1', RED), ('horizontal: x from 0 to y', GREEN)]):
+        ox = 60 + n_ * 340
+        pl = Plot(s, ox, 270, 220, 220, (0, 1), (0, 1))
+        pl.axes((0, 1), (0, 1), 'x', 'y')
+        region_fill(pl, lambda x: 1, lambda x: x, 0, 1, col, 0.15)
+        s.line(pl.X(0), pl.Y(0), pl.X(1), pl.Y(1), INK, 1.5)
+        for k in range(1, 6):
+            t = k / 6
+            if n_ == 0:
+                s.line(pl.X(t), pl.Y(t), pl.X(t), pl.Y(1), col, 2)
+            else:
+                s.line(pl.X(0), pl.Y(t), pl.X(t), pl.Y(t), col, 2)
+        s.text(ox + 110, 35, title, 13, col, 'middle', 'bold')
+    s.text(170, 305, 'stuck: ∫ e^(y²) dy has no formula', 12, RED, 'middle', 'bold')
+    s.text(510, 305, '∫ y e^(y²) dy = (e − 1)/2 ≈ 0.859', 12, GREEN, 'middle', 'bold')
+    s.save('sweep-mi-order.svg', OUT)
+
+
+def mi_polar():
+    dth = math.pi / 6
+    small = (1 ** 2 - 0.5 ** 2) / 2 * dth
+    big = (2 ** 2 - 1.5 ** 2) / 2 * dth
+    assert abs(small - 0.75 * 0.5 * dth) < 1e-12 and abs(big - 1.75 * 0.5 * dth) < 1e-12
+    assert round(small, 3) == 0.196 and round(big, 3) == 0.458
+    s = Svg(640, 340, 'Why polar area has an extra r. The disc of radius 2 is cut into rings 0.5 wide and wedges of angle π/6. '
+                      'A patch near the middle (r from 0.5 to 1) has area 0.196; a patch further out (r from 1.5 to 2) has area '
+                      '0.458, though both span the same dr and dθ. Each patch is about r dr dθ: 0.75 × 0.5 × π/6 and '
+                      '1.75 × 0.5 × π/6')
+    f = Frame(s, 200, 180, 70)
+    for r in (0.5, 1, 1.5, 2):
+        f.circ((0, 0), r, GREY, 1.2)
+    for k in range(12):
+        a = k * 30
+        f.seg((0, 0), on_circle(a, 2), GREY, 1.2)
+
+    def patch(r1, r2, a1, a2, col):
+        pts = [on_circle(a1 + (a2 - a1) * i / 20, r2) for i in range(21)] + \
+              [on_circle(a2 - (a2 - a1) * i / 20, r1) for i in range(21)]
+        fpoly(f, pts, col, 0.45, 1.5)
+    patch(0.5, 1, 30, 60, BLUE)
+    patch(1.5, 2, 30, 60, ORANGE)
+    lines_text(s, 400, 90, [('same dr = 0.5, dθ = π/6', INK), ('', INK), ('inner patch: 0.196', BLUE),
+                            ('   ≈ 0.75 × 0.5 × π/6', BLUE), ('outer patch: 0.458', ORANGE),
+                            ('   ≈ 1.75 × 0.5 × π/6', ORANGE), ('', INK), ('dA = r dr dθ', GREEN)], 13, 26)
+    s.save('sweep-mi-polar.svg', OUT)
+
+
+# ---------------- Optimisation ----------------
+
+def opt_flat():
+    def f(x, y):
+        return 9 - x * x - 2 * y * y
+    s = Svg(640, 330, 'A hill f = 9 − x² − 2y², drawn as contours (heights 1, 3, 5, 7) with gradient arrows (−2x, −4y). The '
+                      'arrows point uphill towards the top and get shorter as they get closer; at the top, (0, 0), the gradient '
+                      'is (0, 0): level in every direction')
+    pl = Plot(s, 60, 300, 300, 260, (-3, 3), (-2.2, 2.2))
+    frame_axes(pl, (-2, 2), (-2, 2), 'x', 'y')
+    for lv in (1, 3, 5, 7):
+        contour(pl, f, lv, GREY, 1.2, 80, 80)
+    for x in (-2, -1, 1, 2):
+        for y in (-1.5, 0, 1.5):
+            gx, gy = -2 * x, -4 * y
+            parrow(pl, (x, y), (x + 0.12 * gx, y + 0.12 * gy), RED, 1.8)
+    for y in (-1.5, 1.5):
+        parrow(pl, (0, y), (0, y - 0.12 * 4 * y), RED, 1.8)
+    pl.dot(0, 0, GREEN, 6)
+    s.text(pl.X(0) + 8, pl.Y(0) - 8, '∇f = (0, 0)', 12, GREEN, 'start', 'bold')
+    lines_text(s, 400, 100, [('∇f = (−2x, −4y)', RED), ('arrows point uphill', RED), ('', INK),
+                             ('at the top (0, 0):', GREEN), ('both partials are 0', GREEN)], 13, 26)
+    assert (-2 * 0, -4 * 0) == (0, 0)
+    s.save('sweep-opt-flat.svg', OUT)
+
+
+def opt_saddle():
+    s = Svg(620, 360, 'The saddle z = x² − y². Along the x-axis (orange) the surface is a valley, curving up: z = x². Along the '
+                      'y-axis (blue) it is a ridge, curving down: z = −y². At the origin both slopes are 0, and it is the '
+                      'lowest point one way and the highest the other')
+    p = Proj3(s, 310, 190, 55)
+    sc = 0.45
+    g = [-2 + 4 * i / 8 for i in range(9)]
+    for x in g:
+        pts = [p.P((x, y, sc * (x * x - y * y))) for y in [-2 + 4 * j / 40 for j in range(41)]]
+        s.path('M ' + ' L '.join(f'{a:.1f} {b:.1f}' for a, b in pts), LIGHT, 1.2)
+    for y in g:
+        pts = [p.P((x, y, sc * (x * x - y * y))) for x in [-2 + 4 * j / 40 for j in range(41)]]
+        s.path('M ' + ' L '.join(f'{a:.1f} {b:.1f}' for a, b in pts), LIGHT, 1.2)
+    pts = [p.P((x, 0, sc * x * x)) for x in [-2 + 4 * j / 40 for j in range(41)]]
+    s.path('M ' + ' L '.join(f'{a:.1f} {b:.1f}' for a, b in pts), ORANGE, 3)
+    pts = [p.P((0, y, -sc * y * y)) for y in [-2 + 4 * j / 40 for j in range(41)]]
+    s.path('M ' + ' L '.join(f'{a:.1f} {b:.1f}' for a, b in pts), BLUE, 3)
+    p.dot((0, 0, 0), GREEN, 6)
+    p.label((2, 0, sc * 4), 'along x: valley, z = x²', -10, 0, 12, ORANGE, 'end')
+    p.label((0, 2, -sc * 4), 'along y: ridge, z = −y²', 10, 4, 12, BLUE, 'start')
+    s.text(310, 345, 'both partials are 0 at the origin, yet it is neither a max nor a min', 12, GREEN, 'middle', 'bold')
+    s.save('sweep-opt-saddle.svg', OUT)
+
+
+def opt_discriminant():
+    cases = [('x² + y²', lambda x, y: x * x + y * y, (2, 2, 0), 'D = 4 > 0, fₓₓ > 0: minimum', GREEN),
+             ('−x² − y²', lambda x, y: -x * x - y * y, (-2, -2, 0), 'D = 4 > 0, fₓₓ < 0: maximum', BLUE),
+             ('x² − y²', lambda x, y: x * x - y * y, (2, -2, 0), 'D = −4 < 0: saddle', RED)]
+    Ds = [a * b - c * c for _, _, (a, b, c), _, _ in cases]
+    assert Ds == [4, 4, -4]
+    s = Svg(740, 300, 'The second derivative test on three surfaces at the origin, drawn as contour maps. x² + y²: rings, '
+                      'D = 2 × 2 − 0 = 4, positive, and fₓₓ = 2 is positive: a minimum. −x² − y²: rings again, D = 4 is '
+                      'positive but fₓₓ = −2 is negative: a maximum. x² − y²: crossing hyperbolas, D = 2 × (−2) − 0 = −4, '
+                      'negative: a saddle')
+    for n, (name, f, _, note, col) in enumerate(cases):
+        ox = 40 + n * 240
+        pl = Plot(s, ox, 240, 190, 190, (-2, 2), (-2, 2))
+        frame_axes(pl, (), (), 'x', 'y')
+        for lv in ((0.5, 1.5, 3) if n < 2 else (-2, -0.75, 0.75, 2)):
+            contour(pl, f, lv if n != 1 else -lv, col, 1.4, 80, 80)
+        if n == 2:
+            pl.curve(lambda x: x, LIGHT, -2, 2, 2, 1)
+            pl.curve(lambda x: -x, LIGHT, -2, 2, 2, 1)
+        pl.dot(0, 0, INK, 4)
+        s.text(ox + 95, 35, name, 15, col, 'middle', 'bold')
+        s.text(ox + 95, 275, note, 12, col, 'middle', 'bold')
+    s.save('sweep-opt-discriminant.svg', OUT)
+
+
+def opt_lagrange():
+    def f(x, y):
+        return x * y
+    assert f(5, 5) == 25 and (5, 5) == (5 * 1, 5 * 1)
+    for x in (2, 3, 4, 6, 8):
+        assert f(x, 10 - x) < 25
+    s = Svg(660, 340, 'Lagrange multipliers for maximise xy on the line x + y = 10. The contours xy = 9, 16 and 25 are drawn. '
+                      'The line crosses the lower contours, so you can still climb along it; it just touches xy = 25 at (5, 5). '
+                      'There the gradients are parallel: ∇f = (y, x) = (5, 5) and ∇g = (1, 1), so ∇f = 5∇g')
+    pl = Plot(s, 60, 300, 300, 260, (0, 10.5), (0, 10.5))
+    pl.axes((0, 2, 5, 8, 10), (0, 2, 5, 8, 10), 'x', 'y')
+    for c, col in ((9, LIGHT), (16, LIGHT), (25, BLUE)):
+        pl.curve(lambda x, c=c: c / x, GREY if c != 25 else BLUE, c / 10.5, 10.5, 200, 1.3 if c != 25 else 2.5)
+    pl.curve(lambda x: 10 - x, ORANGE, 0, 10, 2, 2.5)
+    pl.dot(5, 5, GREEN, 6)
+    parrow(pl, (5, 5), (6.5, 6.5), RED, 3)
+    parrow(pl, (5, 5), (5.6, 5.6), PURPLE, 3)
+    s.text(pl.X(9.8), pl.Y(0.6) - 6, 'x + y = 10', 12, ORANGE, 'end', 'bold')
+    s.text(pl.X(2.2), pl.Y(9.5), 'xy = 25', 12, BLUE, 'start', 'bold')
+    lines_text(s, 400, 90, [('at (5, 5):', INK), ('∇f = (y, x) = (5, 5)', RED), ('∇g = (1, 1)', PURPLE),
+                            ('∇f = 5 ∇g: parallel', GREEN), ('', INK), ('xy = 25, the most', BLUE),
+                            ('the line can reach', BLUE)], 13, 26)
+    s.save('sweep-opt-lagrange.svg', OUT)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     number_systems()
@@ -4514,4 +5266,32 @@ if __name__ == '__main__':
     calc_chain_nudge()
     calc_ladder()
     calc_critical()
+    int_two_definitions()
+    int_ftc_heights()
+    int_gaussian()
+    int_parts_area()
+    pf_split()
+    pf_roots()
+    pf_cases()
+    pf_improper()
+    app_between()
+    app_revolution()
+    app_arc()
+    app_average()
+    app_probability()
+    pd_surface()
+    pd_slices()
+    pd_gradient()
+    pd_descent()
+    pd_mixed()
+    pd_chain_paths()
+    mi_columns()
+    mi_iterated()
+    mi_region()
+    mi_order()
+    mi_polar()
+    opt_flat()
+    opt_saddle()
+    opt_discriminant()
+    opt_lagrange()
     print('maths sweep: all numbers checked, pictures written')

@@ -36,6 +36,13 @@ One critical point, at $(2,3)$.
 
 **But as in one variable, a critical point need not be an extremum** — and in two variables there is a new possibility that has no one-dimensional analogue.
 
+## Seeing a flat top
+<!-- bite: 1307b1a5-dfa8-4323-968c-fddfed8f11f0 -->
+
+![Contours of the hill 9 − x² − 2y² with red gradient arrows pointing uphill towards the centre, shorter near it. At (0, 0) the gradient is (0, 0)](../../images/sweep-opt-flat.svg)
+
+A hill, $f = 9 - x^2 - 2y^2$. The gradient arrows $(-2x, -4y)$ point uphill and shrink as they near the top. At the top, $(0, 0)$, both partials are $0$: the surface is level in every direction.
+
 ## 2. The saddle point
 <!-- bite: 7745bbf4-4c7c-4587-a9a5-e404aee3b07c -->
 
@@ -56,6 +63,13 @@ At the origin both partials vanish. But along the $x$-axis the surface curves **
 ```
 
 **It is a minimum and a maximum at the same time, in different directions** — hence the name, from the shape of a horse's saddle. There is nothing like this in one variable, where a critical point is a max, a min, or a flat inflection.
+
+## Seeing the saddle
+<!-- bite: 748b1e08-6b3f-42e6-b785-6c56ff8a6bfc -->
+
+![A mesh of z = x² − y². Along the x-axis an orange curve rises on both sides like a valley; along the y-axis a blue curve falls on both sides like a ridge. They meet at the origin](../../images/sweep-opt-saddle.svg)
+
+Along the $x$-axis (orange) the surface is $z = x^2$, a valley; along the $y$-axis (blue) it is $z = -y^2$, a ridge. At the origin both slopes are $0$, yet it is the lowest point one way and the highest the other.
 
 ## 3. The second derivative test
 <!-- bite: 687cbbc1-1ef8-493c-965b-51671ded5d5d -->
@@ -86,6 +100,13 @@ $$H = \begin{pmatrix} f_{xx} & f_{xy} \\ f_{xy} & f_{yy}\end{pmatrix}$$
 >
 > **So in a neural network with millions of parameters, almost every critical point is a saddle, not a local minimum.** This reversed a long-standing belief: training was assumed to get trapped in bad local minima, and the actual difficulty is escaping the flat regions around saddles — which is why momentum and stochastic noise help so much. See [[machine-learning/index|Machine Learning]].
 
+## Seeing the discriminant decide
+<!-- bite: c39055c6-3aa7-43f5-b128-f9e8bff49544 -->
+
+![Three contour maps. x² + y² and −x² − y² both show rings; x² − y² shows crossing hyperbolas. D = 4, 4 and −4](../../images/sweep-opt-discriminant.svg)
+
+$x^2 + y^2$: $D = 2 \times 2 - 0 = 4 > 0$ and $f_{xx} = 2 > 0$, a minimum. $-x^2 - y^2$: the same rings and $D = 4$, but $f_{xx} = -2 < 0$, a maximum. $x^2 - y^2$: crossing hyperbolas and $D = 2 \times (-2) - 0 = -4 < 0$, a saddle.
+
 ## 4. Constrained optimisation and Lagrange multipliers
 <!-- bite: cec9120b-570d-42e6-8b1f-f790409c428e -->
 
@@ -114,6 +135,13 @@ With the constraint $x + y = 10$: $x = y = 5$, giving a maximum product of **25*
 **The general result** — for a fixed sum, the product is largest when the parts are equal — falls straight out, and is more valuable than the number.
 
 **$\lambda$ also has a meaning:** it is the rate at which the optimal value would improve if the constraint were relaxed. In economics that is the *shadow price* — what one more unit of the constrained resource is worth.
+
+## Seeing the tangent contour
+<!-- bite: 022ce1d8-f53b-4bd1-94b1-b7f7c098c91f -->
+
+![Contours xy = 9, 16 and 25 with the line x + y = 10. The line crosses the lower contours and just touches xy = 25 at (5, 5), where arrows for ∇f = (5, 5) and ∇g = (1, 1) point the same way](../../images/sweep-opt-lagrange.svg)
+
+Walk along the line $x + y = 10$. It crosses $xy = 9$ and $xy = 16$, so you can still climb, but it only touches $xy = 25$, at $(5, 5)$. There $\nabla f = (5, 5)$ and $\nabla g = (1, 1)$ point the same way: $\nabla f = 5\nabla g$, so $\lambda = 5$.
 
 ## 5. Practice — problems
 <!-- bite: 74d4dd1d-d51e-4491-8c02-197b138f1ea0 -->

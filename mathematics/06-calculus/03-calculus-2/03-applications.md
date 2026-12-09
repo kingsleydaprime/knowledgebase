@@ -45,6 +45,13 @@ $$A = \int_a^b [f(x) - g(x)]\,dx \qquad\text{where } f \ge g$$
 
 $$\int_0^1 (x - x^2)dx = \left[\frac{x^2}{2}-\frac{x^3}{3}\right]_0^1 = \frac12 - \frac13 = \frac16$$
 
+## Seeing one slice between curves
+<!-- bite: abb469c1-eb75-4326-81c4-260c92c39edd -->
+
+![The region between y = x above and y = x² below, from 0 to 1, shaded. A thin rectangle at x = 0.5 runs from 0.25 up to 0.5](../../images/sweep-app-between.svg)
+
+One slice at $x = 0.5$ runs from the lower curve, $0.25$, to the upper one, $0.5$: height $0.25$. That is $f(x) - g(x)$. Add up every slice from $0$ to $1$ and you get $\frac16$.
+
 ## 3. Volumes of revolution
 <!-- bite: 9beebca6-19b1-4fa9-9f23-0d3f35114922 -->
 
@@ -73,6 +80,13 @@ $$V = 2\pi\int_a^b x\,f(x)\,dx$$
 >
 > **Both always give the same answer.** The choice is purely about which integral you can actually evaluate.
 
+## Seeing discs and shells
+<!-- bite: b02b0b04-b1ff-4993-9145-008a55236a0b -->
+
+![Left: y = x² from 0 to 2 spun about the x-axis, with a disc at x = 1.5 of radius 2.25. Right: the same curve spun about the y-axis, with a shell at x = 1.5 of height 2.25](../../images/sweep-app-revolution.svg)
+
+Left, discs: spin about the $x$-axis and each slice is a coin of radius $x^2$; at $x = 1.5$ the radius is $2.25$. Adding coins gives $\frac{32\pi}{5} \approx 20.11$. Right, shells: spin about the $y$-axis and each slice is a thin tube; at $x = 1.5$ it unrolls into a sheet $2\pi(1.5)$ long and $2.25$ tall. Adding tubes gives $2\pi\int_0^2 x^3\,dx = 8\pi \approx 25.13$.
+
 ## 4. Arc length
 <!-- bite: 6c92a0fc-651b-4bb1-8c56-011ee3c19093 -->
 
@@ -83,6 +97,13 @@ $$L = \int_a^b \sqrt{1 + [f'(x)]^2}\,dx$$
 $$ds = \sqrt{dx^2 + dy^2} = \sqrt{1 + \left(\frac{dy}{dx}\right)^2}\,dx$$
 
 **Be warned: these integrals are usually not elementary.** Even the arc length of a parabola needs a substitution and a logarithm, and the arc length of an ellipse has *no* elementary form — that is where elliptic integrals come from, and they are named after exactly this failure.
+
+## Seeing arc length as straight pieces
+<!-- bite: 9be6525c-5a35-4f43-a5e4-9cd569a7043b -->
+
+![The curve y = x² from 0 to 1 with 4 straight chords along it. Chord totals: 2 chords 1.4604, 4 chords 1.4743, 16 chords 1.4787; the true length is 1.4789. A small triangle shows dx, dy and the chord](../../images/sweep-app-arc.svg)
+
+Lay straight pieces along $y = x^2$ and add their lengths: $2$ pieces give $1.4604$, $4$ give $1.4743$, $16$ give $1.4787$, closing in on the true $1.4789$. Each piece is the long side of a right triangle with sides $dx$ and $dy$, which is where $\sqrt{1 + (dy/dx)^2}\,dx$ comes from.
 
 ## 5. Average value
 <!-- bite: c3257b09-5eef-4f5e-bb1c-bb1e874a6492 -->
@@ -97,6 +118,13 @@ $$f_{\text{avg}} = \frac13\int_0^3 x^2dx = \frac13\cdot 9 = 3$$
 
 whereas the endpoint average would be $\frac{0+9}{2} = 4.5$. **The function spends most of the interval well below its final value**, and the integral accounts for that; the endpoints do not.
 
+## Seeing the average value
+<!-- bite: 7be19f3f-4d67-46ce-9090-1b360d16c071 -->
+
+![The area under x² from 0 to 3, which is 9, overlaid with a rectangle of height 3 and width 3 of the same area. A dashed line at 4.5 marks the endpoint average](../../images/sweep-app-average.svg)
+
+The area under $x^2$ from $0$ to $3$ is $9$. Flatten it into a rectangle of the same width, $3$, and its height is $9 \div 3 = 3$: that is the average value. The endpoint average, $4.5$, sits too high because the curve spends most of the interval low down.
+
 ## 6. Probability
 <!-- bite: b1d7c448-c3fc-48bb-b4b0-27d9ad1a9d17 -->
 
@@ -109,6 +137,13 @@ $$P(a \le X \le b) = \int_a^b f(x)\,dx \qquad\text{and}\qquad \int_{-\infty}^{\i
 **And it explains why $P(X = c) = 0$ for any single value** — the integral over an interval of zero width is zero. A continuous variable has zero probability of any exact value, which sounds paradoxical until you notice that *the same is true of hitting an exact point on a dartboard*.
 
 **This is why the normal distribution needs tables.** Its density is $e^{-x^2/2}$ up to constants, and [[01-integration-by-parts|as noted]], $\int e^{-x^2}dx$ has no elementary antiderivative. **Statistics uses numerical values because the algebra provably cannot be done.**
+
+## Seeing probability as area
+<!-- bite: 1e19a465-f5ea-4362-8cfd-7273f44758a9 -->
+
+![The density e^(−x) from 0 to 5. The area between 1 and 2 is shaded, 0.2325. The total area is 1. A thin line at x = 1 has zero area](../../images/sweep-app-probability.svg)
+
+A waiting-time density, $f(x) = e^{-x}$. The whole area under it is $1$. The chance the wait is between $1$ and $2$ is the shaded area, $e^{-1} - e^{-2} = 0.2325$. The chance it is exactly $1$ is the area of a line with no width: $0$.
 
 ## 7. Practice — problems
 <!-- bite: ba3b519c-e210-4efd-a9ad-c426689e2bcf -->

@@ -38,6 +38,13 @@ $$\int\frac{A}{x-2}dx + \int\frac{B}{x+1}dx = A\ln|x-2| + B\ln|x+1| + C$$
 
 **Partial fractions is the algebra that finds $A$ and $B$.** It is not a calculus technique at all — it is a preparation step that turns an unfamiliar integral into familiar ones.
 
+## Seeing one fraction as two
+<!-- bite: fe7c208b-3328-4db1-8828-8bbeb2233339 -->
+
+![Three graphs. (5x − 4)/(x² − x − 2) blows up at x = −1 and x = 2. 2/(x − 2) blows up only at 2. 3/(x + 1) blows up only at −1. The first equals the sum of the other two](../../images/sweep-pf-split.svg)
+
+The fraction blows up in two places, $x = 2$ and $x = -1$. Each simple piece blows up in just one of them. Add the two right-hand graphs height by height and you get the left one exactly: $\frac{5x - 4}{x^2 - x - 2} = \frac{2}{x - 2} + \frac{3}{x + 1}$.
+
 ## 2. Distinct linear factors
 <!-- bite: 2e9b8ef5-271b-4b97-95d5-b3e370aa8ea3 -->
 
@@ -58,6 +65,13 @@ $$\int\frac{5x-4}{x^2-x-2}dx = 2\ln|x-2| + 3\ln|x+1| + C$$
 
 **Use root substitution when the factors are linear; use coefficient comparison when they are not.**
 
+## Seeing why the roots work
+<!-- bite: 664dcc36-4387-4b1f-8cb9-2bb5bb2eae3f -->
+
+![Three straight lines: 5x − 4, 2(x + 1) and 3(x − 2). At x = 2 the line 3(x − 2) is zero and 5x − 4 = 6 = 2(3). At x = −1 the line 2(x + 1) is zero and 5x − 4 = −9 = 3(−3)](../../images/sweep-pf-roots.svg)
+
+$A(x + 1)$ and $B(x - 2)$ are two straight lines that add up to $5x - 4$. At $x = 2$ the $B$ line passes through zero, so only $A$ is left: $6 = 3A$. At $x = -1$ the $A$ line is zero: $-9 = -3B$. Each root switches one term off.
+
 ## 3. The three cases
 <!-- bite: 1489da32-fa6a-4bbf-9230-af3759f9e9a4 -->
 
@@ -76,6 +90,13 @@ $$\frac{f(x)}{(x-a)^2} = \frac{A}{x-a} + \frac{B}{(x-a)^2}$$
 $$\frac{f(x)}{(x^2+1)} = \frac{Ax + B}{x^2+1}$$
 
 **The rule of thumb:** the numerator over each factor has degree one less than that factor.
+
+## Seeing the three cases with examples
+<!-- bite: 9a611054-9480-4f90-8fe0-ff294cbc73ce -->
+
+![A table of the three cases. Distinct linear: (x + 7)/((x − 1)(x + 3)) = 2/(x − 1) − 1/(x + 3). Repeated: (x + 5)/(x − 1)² = 1/(x − 1) + 6/(x − 1)². Irreducible quadratic: (x² + x + 2)/((x + 1)(x² + 1)) = 1/(x + 1) + 1/(x² + 1)](../../images/sweep-pf-cases.svg)
+
+One fresh example per case. Check any of them by putting the pieces back over a common denominator. In the repeated case, $(x - 1) + 6 = x + 5$; you needed both the $\frac{1}{x - 1}$ and the $\frac{6}{(x - 1)^2}$ term. In the quadratic case the numerator over $x^2 + 1$ is $Bx + C$ with $B = 0$, $C = 1$.
 
 ## 4. Improper fractions must be divided first
 <!-- bite: c46c1178-6942-4374-b6ef-7e5f3ad6427b -->
@@ -98,6 +119,13 @@ $$\int\frac{x^2}{x-1}dx = \frac{x^2}{2} + x + \ln|x-1| + C$$
 > **This is the same idea as improper fractions in arithmetic.** $\frac{7}{3}$ is rewritten as $2 + \frac{1}{3}$ — a whole part plus a proper remainder.
 >
 > Polynomial division does exactly that for polynomials, and partial fractions then handles the proper part. **The technique has an exact arithmetic analogue**, which is worth holding onto when the algebra feels arbitrary.
+
+## Seeing the whole part and the remainder
+<!-- bite: 1c42da41-5036-4039-87ff-3ba3e975da77 -->
+
+![The graph of x²/(x − 1) with the slanting line x + 1 dashed. Far from x = 1 the curve hugs the line; near x = 1 it shoots off. At x = 11 the curve is 12.1 and the line 12](../../images/sweep-pf-improper.svg)
+
+The division says $\frac{x^2}{x - 1} = x + 1 + \frac{1}{x - 1}$. The whole part $x + 1$ is the slanting line the curve follows; the remainder $\frac{1}{x - 1}$ is the small gap, $0.1$ at $x = 11$, which only takes over near $x = 1$.
 
 ## 5. Practice — problems
 <!-- bite: 74effb3b-ced2-4871-8c13-391182a49dc7 -->

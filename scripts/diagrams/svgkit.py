@@ -45,8 +45,9 @@ class Svg:
     def save(self, name, out):
         os.makedirs(out, exist_ok=True)
         body = '\n'.join(self.parts)
+        title = self.title.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" '
-               f'width="{self.w}" height="{self.h}" role="img">\n<title>{self.title}</title>\n'
+               f'width="{self.w}" height="{self.h}" role="img">\n<title>{title}</title>\n'
                f'<rect width="100%" height="100%" rx="8" fill="{BG}"/>\n{body}\n</svg>\n')
         with open(os.path.join(out, name), 'w') as f:
             f.write(svg)

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+<title>Why polar area has an extra r. The disc of radius 2 is cut into rings 0.5 wide and wedges of angle π/6. A patch near the middle (r from 0.5 to 1) has area 0.196; a patch further out (r from 1.5 to 2) has area 0.458, though both span the same dr and dθ. Each patch is about r dr dθ: 0.75 × 0.5 × π/6 and 1.75 × 0.5 × π/6</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="200.0" cy="180.0" r="35.0" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="200.0" cy="180.0" r="70.0" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="200.0" cy="180.0" r="105.0" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="200.0" cy="180.0" r="140.0" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="200.0" y1="180.0" x2="340.0" y2="180.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="200.0" y1="180.0" x2="321.2" y2="110.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="200.0" y1="180.0" x2="270.0" y2="58.8" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="200.0" y1="180.0" x2="200.0" y2="40.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="200.0" y1="180.0" x2="130.0" y2="58.8" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="200.0" y1="180.0" x2="78.8" y2="110.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="200.0" y1="180.0" x2="60.0" y2="180.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="200.0" y1="180.0" x2="78.8" y2="250.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="200.0" y1="180.0" x2="130.0" y2="301.2" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="200.0" y1="180.0" x2="200.0" y2="320.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="200.0" y1="180.0" x2="270.0" y2="301.2" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="200.0" y1="180.0" x2="321.2" y2="250.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 260.6 145.0 L 259.7 143.4 L 258.7 141.9 L 257.7 140.4 L 256.6 138.9 L 255.5 137.4 L 254.4 135.9 L 253.2 134.5 L 252.0 133.2 L 250.8 131.8 L 249.5 130.5 L 248.2 129.2 L 246.8 128.0 L 245.5 126.8 L 244.1 125.6 L 242.6 124.5 L 241.1 123.4 L 239.6 122.3 L 238.1 121.3 L 236.6 120.3 L 235.0 119.4 L 217.5 149.7 L 218.3 150.2 L 219.1 150.6 L 219.8 151.2 L 220.6 151.7 L 221.3 152.2 L 222.0 152.8 L 222.7 153.4 L 223.4 154.0 L 224.1 154.6 L 224.7 155.3 L 225.4 155.9 L 226.0 156.6 L 226.6 157.3 L 227.2 158.0 L 227.8 158.7 L 228.3 159.4 L 228.8 160.2 L 229.4 160.9 L 229.8 161.7 L 230.3 162.5 Z" stroke="#2563eb" stroke-width="1.5" fill="#2563eb" fill-opacity="0.45"/>
+<path d="M 321.2 110.0 L 319.4 106.9 L 317.4 103.8 L 315.4 100.7 L 313.3 97.7 L 311.1 94.8 L 308.8 91.9 L 306.5 89.1 L 304.0 86.3 L 301.6 83.6 L 299.0 81.0 L 296.4 78.4 L 293.7 76.0 L 290.9 73.5 L 288.1 71.2 L 285.2 68.9 L 282.3 66.7 L 279.3 64.6 L 276.2 62.6 L 273.1 60.6 L 270.0 58.8 L 252.5 89.1 L 254.9 90.5 L 257.2 91.9 L 259.5 93.5 L 261.7 95.1 L 263.9 96.7 L 266.1 98.4 L 268.2 100.2 L 270.3 102.0 L 272.3 103.8 L 274.2 105.8 L 276.2 107.7 L 278.0 109.7 L 279.8 111.8 L 281.6 113.9 L 283.3 116.1 L 284.9 118.3 L 286.5 120.5 L 288.1 122.8 L 289.5 125.1 L 290.9 127.5 Z" stroke="#f59e0b" stroke-width="1.5" fill="#f59e0b" fill-opacity="0.45"/>
+<text x="400.0" y="90.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">same dr = 0.5, dθ = π/6</text>
+<text x="400.0" y="116.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif"></text>
+<text x="400.0" y="142.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">inner patch: 0.196</text>
+<text x="400.0" y="168.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">   ≈ 0.75 × 0.5 × π/6</text>
+<text x="400.0" y="194.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">outer patch: 0.458</text>
+<text x="400.0" y="220.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">   ≈ 1.75 × 0.5 × π/6</text>
+<text x="400.0" y="246.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif"></text>
+<text x="400.0" y="272.0" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">dA = r dr dθ</text>
+</svg>

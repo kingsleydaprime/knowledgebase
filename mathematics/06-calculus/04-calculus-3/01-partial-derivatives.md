@@ -32,6 +32,13 @@ $$f(x,y) = x^2 + 3xy + y^2$$
 
 **So the question must be made specific.** A partial derivative answers it for one axis at a time.
 
+## Seeing the surface
+<!-- bite: 51d36fd8-e6d0-4dae-832a-d2bbb8b4caa7 -->
+
+![A mesh of the surface z = x² + 3xy + y² over the square from −2 to 2, with blue lines along y and orange lines along x. A green dot marks the height 11 above the point (1, 2)](../../images/sweep-pd-surface.svg)
+
+The surface $z = x^2 + 3xy + y^2$ as a mesh. Every point $(x, y)$ on the floor has a height above it: over $(1, 2)$ it is $1 + 6 + 4 = 11$. The mesh rises steeply one way and falls another, so "how steep?" needs a direction.
+
 ## 2. The definition
 <!-- bite: 5c58d9d6-ddd8-4162-98fd-c778ebab16ce -->
 
@@ -59,6 +66,13 @@ In the first, $3xy$ differentiates to $3y$ because $y$ is a constant multiplier,
    of a one-variable slice through the surface
 ```
 
+## Seeing partials as slices
+<!-- bite: ad860ec6-51cd-4b3b-a9b8-05b4311a5964 -->
+
+![Two slices of the surface. Holding y = 2 gives x² + 6x + 4, with slope 8 at x = 1. Holding x = 1 gives 1 + 3y + y², with slope 7 at y = 2](../../images/sweep-pd-slices.svg)
+
+Fix $y = 2$ and the surface becomes an ordinary curve, $x^2 + 6x + 4$. Its slope at $x = 1$ is $8$, which is $\frac{\partial f}{\partial x} = 2x + 3y$ at $(1, 2)$. Fix $x = 1$ instead: $1 + 3y + y^2$, slope $7$ at $y = 2$, which is $\frac{\partial f}{\partial y}$.
+
 ## 3. The gradient
 <!-- bite: 4f11e395-2cd8-440c-8674-1fcdf64a5bb2 -->
 
@@ -78,6 +92,13 @@ $$\nabla f = \left(\frac{\partial f}{\partial x},\ \frac{\partial f}{\partial y}
 $$\nabla f = (2(1)+3(2),\ 3(1)+2(2)) = (8, 7)$$
 
 Steepest ascent from that point is in direction $(8,7)$, and the steepest slope is $\sqrt{64+49} \approx 10.6$.
+
+## Seeing the gradient on a contour map
+<!-- bite: 833dd71e-8a76-4337-83cf-5b8631ccb7a6 -->
+
+![Contour lines of x² + 3xy + y² at heights 5, 8, 11, 14, 17. At (1, 2) on the contour 11, a red arrow (8, 7) points across the contours and a green arrow (7, −8) runs along the contour](../../images/sweep-pd-gradient.svg)
+
+The same surface from above, as contour lines. At $(1, 2)$ the red arrow is $\nabla f = (8, 7)$: it cuts straight across the contours, the steepest way up. The green arrow $(7, -8)$ runs along the contour, where the height stays the same; its dot product with $(8, 7)$ is $0$.
 
 ## 4. Why this is the foundation of machine learning
 <!-- bite: 405c53a1-5309-40fd-a35e-918db04fe30d -->
@@ -101,6 +122,13 @@ $$w \leftarrow w - \eta\,\nabla L(w)$$
 >
 > See [[machine-learning/index|Machine Learning]], and [[build-your-own-shit/10-your-own-neural-network|build your own neural network]] where you compute these gradients by hand.
 
+## Seeing gradient descent and the step size
+<!-- bite: 76aa4624-8be6-43bb-a1ce-c8c8e7d1908d -->
+
+![Two contour maps of the bowl w₁² + 4w₂². Left, with η = 0.1, steps from (4, 2) shrink into the centre. Right, with η = 0.3, the steps zigzag across the w₂ direction and get bigger each time](../../images/sweep-pd-descent.svg)
+
+A bowl, $L = w_1^2 + 4w_2^2$, starting at $(4, 2)$. With $\eta = 0.1$ the steps go $(4, 2)$, $(3.2, 0.4)$, $(2.56, 0.08)$, … into the bottom. With $\eta = 0.3$: $(4, 2)$, $(1.6, -2.8)$, $(0.64, 3.92)$, …: the steep $w_2$ direction overshoots further each time. Same rule, different step size.
+
 ## 5. Higher-order and mixed partials
 <!-- bite: 865c9c77-9229-4351-bb5a-7b9379320277 -->
 
@@ -114,6 +142,13 @@ $$\frac{\partial^2 f}{\partial x\,\partial y} = \frac{\partial^2 f}{\partial y\,
 
 **The order of differentiation does not matter.** That is a genuinely surprising result — there is no obvious reason changing $x$ then $y$ should match changing $y$ then $x$ — and it fails for pathological functions, which is what "well-behaved" is doing in the statement.
 
+## Seeing that order does not matter
+<!-- bite: 467fb9cb-c4f3-462f-b654-908c6249660d -->
+
+![A diagram for f = x sin y. Left route: ∂/∂x gives sin y, then ∂/∂y gives cos y. Right route: ∂/∂y gives x cos y, then ∂/∂x gives cos y. Both meet at cos y](../../images/sweep-pd-mixed.svg)
+
+Take $f = x\sin y$. Differentiate by $x$ first ($\sin y$), then by $y$: $\cos y$. Or by $y$ first ($x\cos y$), then by $x$: $\cos y$. Both routes meet. At $(2, 0.5)$ that is $0.8776$, and a numerical check gives the same.
+
 ## 6. The multivariable chain rule
 <!-- bite: 6fc060aa-7468-453b-9be8-7d8f49eff4c4 -->
 
@@ -124,6 +159,13 @@ $$\frac{dz}{dt} = \frac{\partial f}{\partial x}\frac{dx}{dt} + \frac{\partial f}
 **Read it as: total change is the sum of the contributions through each path.** $t$ influences $z$ via $x$ and also via $y$, so both routes contribute and they add.
 
 **This is exactly backpropagation.** In a network, a weight influences the loss through every downstream path, and the total gradient is the sum over all of them. **The single-variable chain rule multiplies along a path; the multivariable one adds across paths** — and a neural network needs both.
+
+## Seeing the two paths
+<!-- bite: 06e93750-9780-46a8-908e-387d2ce3193e -->
+
+![A diagram: t feeds x = t and y = t², and both feed z. Path through x: 5 × 1 = 5. Path through y: 5 × 2 = 10. Total dz/dt = 15](../../images/sweep-pd-chain-paths.svg)
+
+Take $z = x^2 + 3xy + y^2$ with $x = t$ and $y = t^2$, at $t = 1$. Through $x$: $\frac{\partial z}{\partial x}\frac{dx}{dt} = 5 \times 1 = 5$. Through $y$: $5 \times 2 = 10$. Add the paths: $15$. Check by writing $z = t^2 + 3t^3 + t^4$ and differentiating: $2 + 9 + 4 = 15$.
 
 ## 7. Practice — problems
 <!-- bite: 048dcb7e-87cb-4325-9b9b-0a152a37de4c -->

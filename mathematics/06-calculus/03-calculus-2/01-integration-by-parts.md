@@ -36,6 +36,13 @@ $$\int_a^b f(x)\,dx = \lim_{n\to\infty}\sum_{i=1}^{n} f(x_i)\,\Delta x$$
 
 **These two things have no obvious connection.** One reverses a derivative; the other adds up areas.
 
+## Seeing the two definitions
+<!-- bite: 703e94c6-6281-4ea9-aa30-2e7ba77979c5 -->
+
+![Left: the parabolas x² − 2, x² and x² + 3, each with a tangent of gradient 2 at x = 1. Right: rectangles under x² from 0 to 3; 6 of them total 11.375, 24 total 9.570, 96 total 9.141, heading to 9](../../images/sweep-int-two-definitions.svg)
+
+Left: $x^2 - 2$, $x^2$ and $x^2 + 3$ are the same curve shifted up and down, so they have the same gradient everywhere (at $x = 1$ all three tangents are parallel). That is the $+C$. Right: thin rectangles under $x^2$ from $0$ to $3$. Six of them give $11.375$, $24$ give $9.570$, $96$ give $9.141$: the sum is closing in on a limit, $9$.
+
 ## 2. The Fundamental Theorem
 <!-- bite: 6e0d87f5-c614-4cfa-a3e8-a84556e6a498 -->
 
@@ -54,6 +61,13 @@ and taking $h \to 0$ gives $A'(x) = f(x)$. **The area function's derivative is t
 $$\int_0^3 x^2\,dx = \left[\frac{x^3}{3}\right]_0^3 = 9 - 0 = 9$$
 
 **And the $C$ cancels** in the subtraction, which is why definite integrals do not carry one.
+
+## Seeing area become a subtraction
+<!-- bite: 9a0e7118-07c3-49f6-ae26-a8c73d53eee6 -->
+
+![Left: the area under x² from 0 to 3, shaded, equal to 9. Right: the curve x³/3, which rises from 0 at x = 0 to 9 at x = 3](../../images/sweep-int-ftc-heights.svg)
+
+Left is the area the rectangles were closing in on. Right is the antiderivative $F(x) = \frac{x^3}{3}$. The area on the left is the height $F$ gains on the right between the same two points: $F(3) - F(0) = 9 - 0 = 9$.
 
 ## 3. The basic antiderivatives
 <!-- bite: fb8c2a83-c407-4ed1-a629-f3ae68209bf6 -->
@@ -80,6 +94,13 @@ $$\int_0^3 x^2\,dx = \left[\frac{x^3}{3}\right]_0^3 = 9 - 0 = 9$$
 $$\int e^{-x^2}\,dx$$
 
 is not expressible in terms of any combination of polynomials, exponentials, logs and trigonometric functions. **This is a proved impossibility, not a gap in anyone's cleverness** — and that integral is the normal distribution, which is why statistics uses tables and numerical methods rather than a formula.
+
+## Seeing an integral with no formula
+<!-- bite: f5664f75-8d53-4743-8961-bd7f8dbecf9d -->
+
+![The bell curve e^(−x²) with the area from 0 to 1 shaded: 0.7468. The total area under the curve is 1.7725](../../images/sweep-int-gaussian.svg)
+
+No antiderivative of $e^{-x^2}$ can be written down, but the area under it is a perfectly good number, found numerically: $0.7468$ from $0$ to $1$, and $1.7725 = \sqrt{\pi}$ under the whole curve. (The [[02-multiple-integrals|multiple integrals]] lesson shows where the $\sqrt{\pi}$ comes from.)
 
 ## 5. Integration by parts
 <!-- bite: 5935f62a-ee20-46f4-9fce-95bc98d1b385 -->
@@ -117,6 +138,13 @@ Pick $u$ as the first type that appears, in this order:
 **The trick case:** $\int \ln x\,dx$ has no obvious product. Take $u = \ln x$ and $dv = dx$:
 
 $$= x\ln x - \int x\cdot\frac{1}{x}dx = x\ln x - x + C$$
+
+## Seeing integration by parts as areas
+<!-- bite: 6cf9f1af-1a35-41d2-af09-c0514fe52bc2 -->
+
+![The curve v = eᵘ plotted with u = x on the horizontal axis from 0 to 1. The box up to (1, e) has area e. The part under the curve is ∫v du = 1.718 and the part to its left is ∫u dv = 1](../../images/sweep-int-parts-area.svg)
+
+Plot $v = e^x$ against $u = x$ for $x$ from $0$ to $1$. The box up to the corner $(1, e)$ has area $uv = 1 \times e = 2.718$. The curve cuts it in two: below is $\int v\,du = e - 1 = 1.718$, to the left is $\int u\,dv = \int_0^1 xe^x\,dx = 1$. Since the two parts make the box, $\int u\,dv = uv - \int v\,du$.
 
 ## 6. Practice — problems
 <!-- bite: 51f53b42-362c-43e0-a84a-f94006b3e6cf -->
