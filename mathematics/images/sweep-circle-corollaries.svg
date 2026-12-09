@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320" role="img">
+<title>The three corollaries of the central angle theorem, each on a circle of radius 5. Left: every point on the circle sees the diameter at 90°. Middle: P at 30°, 60°, 90° and 120° round the arc all see chord AB at the same 70°. Right: the cyclic quadrilateral has angles 100°, 95°, 80°, 85°, so opposite pairs add to 180°</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="135.0" y="30.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">angle in a semicircle</text>
+<text x="135.0" y="300.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">always 90°</text>
+<circle cx="135.0" cy="165.0" r="110.0" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="135.0" cy="165.0" r="3" fill="#6b7280" stroke="none"/>
+<line x1="245.0" y1="165.0" x2="25.0" y2="165.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="245.0" y1="165.0" x2="222.8" y2="98.8" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="25.0" y1="165.0" x2="222.8" y2="98.8" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M 226.0 108.3 L 216.5 111.5 L 213.4 102.0" stroke="#2563eb" stroke-width="1.5" fill="none"/>
+<line x1="245.0" y1="165.0" x2="47.2" y2="98.8" stroke="#f59e0b" stroke-width="1.5"/>
+<line x1="25.0" y1="165.0" x2="47.2" y2="98.8" stroke="#f59e0b" stroke-width="1.5"/>
+<path d="M 56.6 102.0 L 53.5 111.5 L 44.0 108.3" stroke="#f59e0b" stroke-width="1.5" fill="none"/>
+<line x1="245.0" y1="165.0" x2="97.4" y2="268.4" stroke="#7c3aed" stroke-width="1.5"/>
+<line x1="25.0" y1="165.0" x2="97.4" y2="268.4" stroke="#7c3aed" stroke-width="1.5"/>
+<path d="M 105.6 262.6 L 99.8 254.4 L 91.6 260.2" stroke="#7c3aed" stroke-width="1.5" fill="none"/>
+<text x="400.0" y="30.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">angles in the same segment</text>
+<text x="400.0" y="300.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">all 70°</text>
+<circle cx="400.0" cy="165.0" r="110.0" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="400.0" cy="165.0" r="3" fill="#6b7280" stroke="none"/>
+<line x1="296.6" y1="202.6" x2="503.4" y2="202.6" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="296.6" y1="202.6" x2="495.3" y2="110.0" stroke="#2563eb" stroke-width="1.2"/>
+<line x1="503.4" y1="202.6" x2="495.3" y2="110.0" stroke="#2563eb" stroke-width="1.2"/>
+<path d="M 495.3 110.0 L 480.8 116.8 A 16 16 0 0 0 496.7 125.9 Z" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="296.6" y1="202.6" x2="455.0" y2="69.7" stroke="#f59e0b" stroke-width="1.2"/>
+<line x1="503.4" y1="202.6" x2="455.0" y2="69.7" stroke="#f59e0b" stroke-width="1.2"/>
+<path d="M 455.0 69.7 L 442.7 80.0 A 16 16 0 0 0 460.5 84.8 Z" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="1.5"/>
+<line x1="296.6" y1="202.6" x2="400.0" y2="55.0" stroke="#059669" stroke-width="1.2"/>
+<line x1="503.4" y1="202.6" x2="400.0" y2="55.0" stroke="#059669" stroke-width="1.2"/>
+<path d="M 400.0 55.0 L 390.8 68.1 A 16 16 0 0 0 409.2 68.1 Z" fill="#059669" fill-opacity="0.25" stroke="#059669" stroke-width="1.5"/>
+<line x1="296.6" y1="202.6" x2="345.0" y2="69.7" stroke="#7c3aed" stroke-width="1.2"/>
+<line x1="503.4" y1="202.6" x2="345.0" y2="69.7" stroke="#7c3aed" stroke-width="1.2"/>
+<path d="M 345.0 69.7 L 339.5 84.8 A 16 16 0 0 0 357.3 80.0 Z" fill="#7c3aed" fill-opacity="0.25" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="400.0" y="45.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">70°</text>
+<text x="665.0" y="30.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">cyclic quadrilateral</text>
+<text x="665.0" y="300.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">100 + 80 = 95 + 85 = 180</text>
+<circle cx="665.0" cy="165.0" r="110.0" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="665.0" cy="165.0" r="3" fill="#6b7280" stroke="none"/>
+<path d="M 768.4 127.4 L 645.9 56.7 L 556.7 184.1 L 720.0 260.3 Z" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="2"/>
+<path d="M 768.4 127.4 L 752.8 118.4 A 18 18 0 0 0 762.2 144.3 Z" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb" stroke-width="1.5"/>
+<text x="736.4" y="143.0" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">100°</text>
+<path d="M 645.9 56.7 L 635.6 71.4 A 18 18 0 0 0 661.5 65.7 Z" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="653.3" y="93.9" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">95°</text>
+<path d="M 556.7 184.1 L 573.0 191.7 A 18 18 0 0 0 567.0 169.4 Z" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb" stroke-width="1.5"/>
+<text x="589.5" y="179.3" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">80°</text>
+<path d="M 720.0 260.3 L 726.2 243.3 A 18 18 0 0 0 703.7 252.7 Z" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="707.0" y="232.9" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">85°</text>
+</svg>

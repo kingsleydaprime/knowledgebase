@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img">
+<title>Polygon angle sums on a regular pentagon. Left: lines from one corner cut it into 5 − 2 = 3 triangles, so the inside angles add to 3 × 180 = 540°, 108° each. Right: walking round, you turn through the exterior angle 72° at each corner, and 5 × 72 = 360°, one full turn</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 160.0 50.0 L 64.9 119.1 L 101.2 230.9 Z" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.5"/>
+<text x="108.7" y="138.3" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<path d="M 160.0 50.0 L 101.2 230.9 L 218.8 230.9 Z" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="160.0" y="175.6" font-size="15" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<path d="M 160.0 50.0 L 218.8 230.9 L 255.1 119.1 Z" fill="#059669" fill-opacity="0.18" stroke="#059669" stroke-width="1.5"/>
+<text x="211.3" y="138.3" font-size="15" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<text x="160.0" y="300.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3 triangles × 180° = 540°</text>
+<path d="M 470.0 50.0 L 374.9 119.1 L 411.2 230.9 L 528.8 230.9 L 565.1 119.1 Z" fill="#1f2933" fill-opacity="0.04" stroke="#1f2933" stroke-width="2"/>
+<line x1="374.9" y1="119.1" x2="327.3" y2="153.6" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M 374.9 119.1 L 358.7 130.9 A 20 20 0 0 0 381.1 138.1 Z" fill="#7c3aed" fill-opacity="0.25" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="364.4" y="155.4" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">72°</text>
+<line x1="411.2" y1="230.9" x2="429.4" y2="286.8" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M 411.2 230.9 L 417.4 249.9 A 20 20 0 0 0 431.2 230.9 Z" fill="#7c3aed" fill-opacity="0.25" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="438.7" y="254.9" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">72°</text>
+<line x1="528.8" y1="230.9" x2="587.6" y2="230.9" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M 528.8 230.9 L 548.8 230.9 A 20 20 0 0 0 535.0 211.9 Z" fill="#7c3aed" fill-opacity="0.25" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="556.3" y="214.9" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">72°</text>
+<line x1="565.1" y1="119.1" x2="583.3" y2="63.2" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M 565.1 119.1 L 571.3 100.1 A 20 20 0 0 0 548.9 107.3 Z" fill="#7c3aed" fill-opacity="0.25" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="554.6" y="90.8" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">72°</text>
+<line x1="470.0" y1="50.0" x2="422.4" y2="15.5" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M 470.0 50.0 L 453.8 38.2 A 20 20 0 0 0 453.8 61.8 Z" fill="#7c3aed" fill-opacity="0.25" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="436.0" y="54.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">72°</text>
+<text x="470.0" y="300.0" font-size="14" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5 turns × 72° = 360°</text>
+</svg>

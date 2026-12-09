@@ -110,6 +110,13 @@ That is the whole proof. It is worth noticing what it did **not** use: nothing a
 > [!NOTE]
 > This is the shape of every proof in deductive geometry: take facts you have already accepted, apply them to the figure in front of you, and combine them with ordinary algebra. If you can do [[01-linear-equations|linear equations]], you can already do the algebra half.
 
+## Seeing vertically opposite angles
+<!-- bite: 6ebe0955-eb9d-483c-a5ac-5b55ba108ab9 -->
+
+![Two straight lines cross and make four angles: a = 50° on the left, b = 130° on top, c = 50° on the right, d = 130° below. a + b = 180° and b + c = 180° because each pair sits on a straight line, so a = c: vertically opposite angles are equal](../../images/sweep-geo-vertical-angles.svg)
+
+Here the two lines cross so that $a = 50°$. Each colour pair sits on one straight line, so $a + b = 180°$ and $b + c = 180°$. Take $b$ away from both and $a = c$: the two blue angles facing each other are equal, and so are the two orange ones. Tilt the lines any way you like and the same two steps still work.
+
 ## 4. A transversal across two parallel lines
 <!-- bite: 12798e93-0929-45bd-acb7-f225c2104898 -->
 
@@ -172,6 +179,13 @@ Take $a_1 = 115°$ and $L_1 \parallel L_2$. Work out all eight, naming the reaso
 
 > [!TIP]
 > **Predict before reading on.** Only two distinct values appear in that table, $115°$ and $65°$. Before continuing — is that a coincidence of the number chosen, or must it happen for every starting angle? Decide, then check your reasoning against the answer at the end of *Check your understanding*.
+
+## Seeing the full angle chase
+<!-- bite: cd3912ab-1998-4a90-867e-cebf2fa5308b -->
+
+![Angle chase across two parallel lines L1 and L2 cut by a transversal, starting from a1 = 115°. At each crossing the four angles are 115°, 65°, 65°, 115°: a1 = a4 = a5 = a8 = 115° (blue) and a2 = a3 = a6 = a7 = 65° (orange). Corresponding angles a1 and a5 are equal (F), alternate a4 and a5 are equal (Z), co-interior a3 + a5 = 180° (C)](../../images/sweep-geo-transversal-chase.svg)
+
+This is the table above, drawn. Start from $a_1 = 115°$. Every blue angle is $115°$ and every orange one is $65°$, because at each crossing the angles are a linear pair ($115 + 65 = 180$) and the parallel lines copy the top crossing onto the bottom one. Find the F ($a_1$, $a_5$), the Z ($a_4$, $a_5$) and the C ($a_3$, $a_5$) on the picture.
 
 ## Worked example — runnable
 <!-- bite: bbbca6a3-f6ad-47c0-bb3d-7721b19ddcca -->

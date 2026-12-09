@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img">
+<title>Power of a point. P is 10 from the centre of a circle of radius 6, so OP² − r² = 100 − 36 = 64. Every line through P gives the same product: the line through the centre meets the circle at 4 and 16 (4 × 16 = 64), a slanted line at 4.31 and 14.85 (4.31 × 14.85 ≈ 64, exactly 64 before rounding), and the tangent touches once at 8 (8 × 8 = 64)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="160.0" cy="160.0" r="108.0" fill="none" stroke="#1f2933" stroke-width="2"/>
+<line x1="340.0" y1="160.0" x2="52.0" y2="160.0" stroke="#2563eb" stroke-width="2.5"/>
+<line x1="340.0" y1="160.0" x2="84.1" y2="83.2" stroke="#f59e0b" stroke-width="2.5"/>
+<line x1="340.0" y1="160.0" x2="224.8" y2="73.6" stroke="#059669" stroke-width="2.5"/>
+<circle cx="268.0" cy="160.0" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="52.0" cy="160.0" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="265.7" cy="137.7" r="4" fill="#f59e0b" stroke="none"/>
+<circle cx="84.1" cy="83.2" r="4" fill="#f59e0b" stroke="none"/>
+<circle cx="224.8" cy="73.6" r="4" fill="#059669" stroke="none"/>
+<circle cx="340.0" cy="160.0" r="4" fill="#1f2933" stroke="none"/>
+<circle cx="160.0" cy="160.0" r="3" fill="#6b7280" stroke="none"/>
+<text x="352.0" y="165.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">P</text>
+<text x="160.0" y="176.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">O</text>
+<text x="400.0" y="100.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">OP² − r² = 100 − 36 = 64</text>
+<text x="400.0" y="134.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">4 × 16 = 64</text>
+<text x="400.0" y="168.0" font-size="14" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">4.31 × 14.85 ≈ 64</text>
+<text x="400.0" y="202.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">8 × 8 = 64  (tangent)</text>
+</svg>

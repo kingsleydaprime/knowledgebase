@@ -94,6 +94,20 @@ $\blacksquare$
 
 The proof also shows the exception cleanly. The direction vector $(1, m)$ can never be vertical, so a vertical and a horizontal line — which *are* perpendicular — cannot be tested by this rule at all. Their gradients are undefined and $0$, and the product is meaningless.
 
+## Seeing distance, midpoint and gradient
+<!-- bite: 0e820944-e66d-4189-b543-fb77d675d327 -->
+
+![Distance, midpoint and gradient for A(1, 2) and B(7, 10). The run is 7 − 1 = 6 and the rise is 10 − 2 = 8, so AB = √(6² + 8²) = 10 by Pythagoras, the midpoint is M(4, 6), the average of the coordinates, and the gradient is rise / run = 8 / 6 = 4/3](../../images/sweep-coord-distance-midpoint-gradient.svg)
+
+Take the lab's points $A(1, 2)$ and $B(7, 10)$. Go across $6$ (the run) and up $8$ (the rise), and you have a right triangle. Pythagoras gives $AB = \sqrt{6^2 + 8^2} = 10$. The midpoint averages the coordinates, $M(4, 6)$. The gradient is rise over run, $\frac{8}{6} = \frac{4}{3}$.
+
+## Seeing perpendicular gradients
+<!-- bite: bb1f7f32-b7b9-47f5-9ba4-db42051dfee1 -->
+
+![Perpendicular gradients. The line y = 2x has direction (1, 2): one across, two up. The line y = −x/2 has direction (1, −1/2). Their dot product is 1 × 1 + 2 × (−1/2) = 0, so they meet at 90°, and the gradients multiply to 2 × (−1/2) = −1](../../images/sweep-coord-perpendicular.svg)
+
+The blue line $y = 2x$ goes $1$ across and $2$ up, direction $(1, 2)$. The orange line $y = -\frac{x}{2}$ goes $1$ across and half a step down, direction $(1, -\frac{1}{2})$. Their dot product is $1 \times 1 + 2 \times (-\frac{1}{2}) = 0$, so they meet at $90°$, and the gradients multiply to $2 \times (-\frac{1}{2}) = -1$.
+
 ## 4. The equation of a straight line
 <!-- bite: 234fbc6d-5d15-41e5-a764-f0ab010fd753 -->
 
@@ -116,6 +130,13 @@ $$
 
 The numerator measures how far the point is from satisfying the equation; dividing by $\sqrt{a^2+b^2}$ converts that into an actual distance. This is the perpendicular distance — the shortest one — which is exactly what section 3.1 of [[02-tangents|tangents]] needed.
 
+## Seeing the distance from a point to a line
+<!-- bite: c8fe1b49-0094-44c3-9690-2a486237f51f -->
+
+![Distance from a point to the line 3x − 4y = 0, the line through (0, 0) and (4, 3). For (0, 5): |0 − 20| / √(9 + 16) = 20 / 5 = 4. For (−3, 4): |−9 − 16| / 5 = 25 / 5 = 5. For (8, 6): |24 − 24| / 5 = 0, it is on the line. The distance is measured along the perpendicular, the shortest way](../../images/sweep-coord-point-line-distance.svg)
+
+The line through $(0, 0)$ and $(4, 3)$ is $3x - 4y = 0$, so $a = 3$, $b = -4$, $c = 0$ and $\sqrt{a^2 + b^2} = 5$. For $(0, 5)$: $\frac{\lvert 0 - 20 \rvert}{5} = 4$. For $(-3, 4)$: $\frac{\lvert -9 - 16 \rvert}{5} = 5$. For $(8, 6)$ the top is $\lvert 24 - 24 \rvert = 0$: the point is on the line. Each dashed line meets the line at $90°$, the shortest way.
+
 ## 5. The circle
 <!-- bite: 44834d7c-0b31-4143-82b8-701bba3d1829 -->
 
@@ -129,6 +150,13 @@ That is the whole definition, turned into an equation with no further work. Expa
 
 > [!TIP]
 > **Predict before running the lab.** The line $y = 2x + 1$ and the circle $x^2 + y^2 = 5$: how many points do they share? Substitute and look at the discriminant of the resulting quadratic before opening the answers. What would a discriminant of exactly zero mean geometrically?
+
+## Seeing a line meet a circle
+<!-- bite: 75134efd-10ea-4a00-a108-7d6fea460890 -->
+
+![A line meeting a circle. Put y = 3x + c into x² + y² = 10 to get 10x² + 6cx + c² − 10 = 0, whose discriminant is 400 − 4c². For c = 2 it is 384 > 0: two crossing points. For c = 10 it is 0: one point, (−3, 1), a tangent. For c = 12 it is −176 < 0: the line misses](../../images/sweep-coord-line-circle.svg)
+
+A different circle from the prediction above, so try that one first. Put $y = 3x + c$ into $x^2 + y^2 = 10$ and you get $10x^2 + 6cx + c^2 - 10 = 0$, with discriminant $400 - 4c^2$. For $c = 2$ it is $384$, positive: the blue line crosses twice. For $c = 10$ it is $0$: the green line touches once, at $(-3, 1)$, a tangent. For $c = 12$ it is $-176$, negative: the red line misses.
 
 ## 6. Proving a theorem by coordinates
 <!-- bite: d8a8b60d-7017-43a0-a32d-487ed6a2f139 -->
@@ -176,6 +204,13 @@ $$
 Perpendicular. $\blacksquare$
 
 Notice what happened: **the rhombus condition entered exactly once**, at the last step. That tells you precisely which part of the theorem needs all four sides equal — the perpendicularity — and which part does not — the bisection. The synthetic proof does not make that separation nearly as obvious.
+
+## Seeing the rhombus proof
+<!-- bite: 23620a63-a47a-4a7c-8164-e8dd14eee752 -->
+
+![The coordinate proof on a real rhombus: p = 3, q = 4, s = 5 gives A(0, 0), B(3, 4), C(8, 4), D(5, 0), all sides 5. Both diagonals have midpoint (4, 2), so they bisect each other. Their gradients are 4/8 = 1/2 and −4/2 = −2, which multiply to −1, so they cross at 90°](../../images/sweep-coord-rhombus.svg)
+
+Put numbers into the proof: $p = 3$, $q = 4$, $s = 5$ (and $3^2 + 4^2 = 5^2$, so it is a rhombus). The corners are $A(0, 0)$, $B(3, 4)$, $C(8, 4)$, $D(5, 0)$. Both diagonals have midpoint $(4, 2)$. Their gradients are $\frac{4}{8} = \frac{1}{2}$ and $\frac{-4}{2} = -2$, and $\frac{1}{2} \times (-2) = -1$: they cross at $90°$.
 
 ## Worked example — runnable
 <!-- bite: cad7b298-4e0c-4d81-b697-bfeed8ca8ad3 -->

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" height="360" role="img">
+<title>Distance, midpoint and gradient for A(1, 2) and B(7, 10). The run is 7 − 1 = 6 and the rise is 10 − 2 = 8, so AB = √(6² + 8²) = 10 by Pythagoras, the midpoint is M(4, 6), the average of the coordinates, and the gradient is rise / run = 8 / 6 = 4/3</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="50.0" y1="320.0" x2="50.0" y2="23.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="77.0" y1="320.0" x2="77.0" y2="23.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="77.0" y="335.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="104.0" y1="320.0" x2="104.0" y2="23.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="104.0" y="335.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="131.0" y1="320.0" x2="131.0" y2="23.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="131.0" y="335.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="158.0" y1="320.0" x2="158.0" y2="23.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="158.0" y="335.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="185.0" y1="320.0" x2="185.0" y2="23.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="185.0" y="335.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="212.0" y1="320.0" x2="212.0" y2="23.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="212.0" y="335.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="239.0" y1="320.0" x2="239.0" y2="23.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="239.0" y="335.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="266.0" y1="320.0" x2="266.0" y2="23.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="266.0" y="335.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="50.0" y1="320.0" x2="266.0" y2="320.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="50.0" y1="293.0" x2="266.0" y2="293.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="44.0" y="297.0" font-size="10" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="50.0" y1="266.0" x2="266.0" y2="266.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="44.0" y="270.0" font-size="10" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="50.0" y1="239.0" x2="266.0" y2="239.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="44.0" y="243.0" font-size="10" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="50.0" y1="212.0" x2="266.0" y2="212.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="44.0" y="216.0" font-size="10" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="50.0" y1="185.0" x2="266.0" y2="185.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="44.0" y="189.0" font-size="10" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="50.0" y1="158.0" x2="266.0" y2="158.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="44.0" y="162.0" font-size="10" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="50.0" y1="131.0" x2="266.0" y2="131.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="44.0" y="135.0" font-size="10" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="50.0" y1="104.0" x2="266.0" y2="104.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="44.0" y="108.0" font-size="10" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="50.0" y1="77.0" x2="266.0" y2="77.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="44.0" y="81.0" font-size="10" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<line x1="50.0" y1="50.0" x2="266.0" y2="50.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="44.0" y="54.0" font-size="10" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="50.0" y1="23.0" x2="266.0" y2="23.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="44.0" y="27.0" font-size="10" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">11</text>
+<line x1="50.0" y1="320.0" x2="266.0" y2="320.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="50.0" y1="320.0" x2="50.0" y2="23.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="77.0" y1="266.0" x2="239.0" y2="266.0" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 4"/>
+<line x1="239.0" y1="266.0" x2="239.0" y2="50.0" stroke="#059669" stroke-width="2.5" stroke-dasharray="6 4"/>
+<line x1="77.0" y1="266.0" x2="239.0" y2="50.0" stroke="#2563eb" stroke-width="3"/>
+<path d="M 229.0 266.0 L 229.0 256.0 L 239.0 256.0" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<text x="158.0" y="258.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">run = 6</text>
+<text x="247.0" y="162.0" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">rise = 8</text>
+<text x="127.0" y="127.0" font-size="13" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">AB = 10</text>
+<circle cx="77.0" cy="266.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="85.0" y="288.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">A(1, 2)</text>
+<circle cx="239.0" cy="50.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="231.0" y="42.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">B(7, 10)</text>
+<circle cx="158.0" cy="158.0" r="5" fill="#7c3aed" stroke="none"/>
+<text x="168.0" y="172.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">M(4, 6)</text>
+<text x="420.0" y="90.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">AB = √(6² + 8²) = 10</text>
+<text x="420.0" y="120.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">M = ((1+7)/2, (2+10)/2)</text>
+<text x="420.0" y="140.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">   = (4, 6)</text>
+<text x="420.0" y="170.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">m = 8 / 6 = 4/3</text>
+</svg>

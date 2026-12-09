@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340" width="620" height="340" role="img">
+<title>The central angle theorem on a circle of radius 5. Chord AB subtends 140° at the centre O and 70° at P on the major arc. The proof: PO extended to Q splits it into two isosceles triangles, OAP with base angles a = 50° and OBP with b = 20°. The exterior angles at O are 2a = 100° and 2b = 40°, which add to 140° = 2 × 70°</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="190.0" cy="170.0" r="140.0" fill="none" stroke="#1f2933" stroke-width="2"/>
+<path d="M 190.0 170.0 L 58.4 217.9 L 120.0 48.8 Z" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M 190.0 170.0 L 321.6 217.9 L 120.0 48.8 Z" fill="#f59e0b" fill-opacity="0.1" stroke="#f59e0b" stroke-width="1.5"/>
+<line x1="190.0" y1="170.0" x2="260.0" y2="291.2" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M 120.0 48.8 L 108.4 80.7 A 34 34 0 0 0 137.0 78.2 Z" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb" stroke-width="1.5"/>
+<text x="124.0" y="98.6" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a</text>
+<path d="M 120.0 48.8 L 137.0 78.2 A 34 34 0 0 0 146.0 70.6 Z" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="149.6" y="88.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">b</text>
+<path d="M 58.4 217.9 L 86.6 207.6 A 30 30 0 0 0 68.7 189.7 Z" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb" stroke-width="1.5"/>
+<text x="88.1" y="192.2" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a</text>
+<path d="M 321.6 217.9 L 298.6 198.6 A 30 30 0 0 0 293.4 207.6 Z" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="285.2" y="200.9" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">b</text>
+<path d="M 190.0 170.0 L 171.2 176.8 A 20 20 0 0 0 200.0 187.3 Z" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb" stroke-width="1.5"/>
+<text x="178.4" y="205.9" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2a</text>
+<path d="M 190.0 170.0 L 200.0 187.3 A 20 20 0 0 0 208.8 176.8 Z" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="216.0" y="195.9" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2b</text>
+<circle cx="190.0" cy="170.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="176.0" y="164.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">O</text>
+<circle cx="58.4" cy="217.9" r="4" fill="#1f2933" stroke="none"/>
+<text x="44.4" y="227.9" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<circle cx="321.6" cy="217.9" r="4" fill="#1f2933" stroke="none"/>
+<text x="335.6" y="227.9" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<circle cx="120.0" cy="48.8" r="4" fill="#1f2933" stroke="none"/>
+<text x="112.0" y="36.8" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">P</text>
+<circle cx="260.0" cy="291.2" r="4" fill="#1f2933" stroke="none"/>
+<text x="266.0" y="309.2" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Q</text>
+<text x="380.0" y="110.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">a = 50°,  b = 20°</text>
+<text x="380.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">angle APB = a + b = 70°</text>
+<text x="380.0" y="170.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">angle AOB = 2a + 2b</text>
+<text x="380.0" y="200.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">= 100° + 40° = 140°</text>
+<text x="380.0" y="230.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">= 2 × 70°</text>
+</svg>

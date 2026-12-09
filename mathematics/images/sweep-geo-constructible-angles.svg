@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img">
+<title>The angles a compass and straightedge can make. Left: the arc from A through B and the arc from B through A meet at C, so AB = AC = BC and every angle is 60°. Right: bisecting halves an angle, giving 60, 30, 15, 7.5 and, from the perpendicular bisector, 90, 45, 22.5; sums such as 75 = 60 + 15 and 105 = 60 + 45 follow</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 254.8 286.1 A 208.0 208.0 0 0 0 103.8 49.1" stroke="#2563eb" stroke-width="2" fill="none"/>
+<path d="M 204.2 49.1 A 208.0 208.0 0 0 0 53.2 286.1" stroke="#f59e0b" stroke-width="2" fill="none"/>
+<path d="M 50.0 250.0 L 258.0 250.0 L 154.0 69.9 Z" fill="#059669" fill-opacity="0.1" stroke="#059669" stroke-width="2"/>
+<path d="M 50.0 250.0 L 72.0 250.0 A 22 22 0 0 0 61.0 230.9 Z" fill="#059669" fill-opacity="0.25" stroke="#059669" stroke-width="1.5"/>
+<text x="84.6" y="234.0" font-size="11" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">60°</text>
+<path d="M 258.0 250.0 L 247.0 230.9 A 22 22 0 0 0 236.0 250.0 Z" fill="#059669" fill-opacity="0.25" stroke="#059669" stroke-width="1.5"/>
+<text x="223.4" y="234.0" font-size="11" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">60°</text>
+<path d="M 154.0 69.9 L 143.0 88.9 A 22 22 0 0 0 165.0 88.9 Z" fill="#059669" fill-opacity="0.25" stroke="#059669" stroke-width="1.5"/>
+<text x="154.0" y="113.9" font-size="11" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">60°</text>
+<circle cx="50.0" cy="250.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="40.0" y="266.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<circle cx="258.0" cy="250.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="268.0" y="266.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<circle cx="154.0" cy="69.9" r="4" fill="#1f2933" stroke="none"/>
+<text x="154.0" y="57.9" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<rect x="330.0" y="90.0" width="66.0" height="40.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="363.0" y="115.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">60°</text>
+<line x1="398.0" y1="110.0" x2="413.0" y2="110.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="413.0" y1="110.0" x2="404.9" y2="106.1" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="413.0" y1="110.0" x2="404.9" y2="113.9" stroke="#6b7280" stroke-width="1.5"/>
+<text x="405.0" y="102.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">½</text>
+<rect x="415.0" y="90.0" width="66.0" height="40.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="448.0" y="115.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">30°</text>
+<line x1="483.0" y1="110.0" x2="498.0" y2="110.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="498.0" y1="110.0" x2="489.9" y2="106.1" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="498.0" y1="110.0" x2="489.9" y2="113.9" stroke="#6b7280" stroke-width="1.5"/>
+<text x="490.0" y="102.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">½</text>
+<rect x="500.0" y="90.0" width="66.0" height="40.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="533.0" y="115.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">15°</text>
+<line x1="568.0" y1="110.0" x2="583.0" y2="110.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="583.0" y1="110.0" x2="574.9" y2="106.1" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="583.0" y1="110.0" x2="574.9" y2="113.9" stroke="#6b7280" stroke-width="1.5"/>
+<text x="575.0" y="102.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">½</text>
+<rect x="585.0" y="90.0" width="66.0" height="40.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="618.0" y="115.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">7.5°</text>
+<rect x="330.0" y="180.0" width="66.0" height="40.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="363.0" y="205.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">90°</text>
+<line x1="398.0" y1="200.0" x2="413.0" y2="200.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="413.0" y1="200.0" x2="404.9" y2="196.1" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="413.0" y1="200.0" x2="404.9" y2="203.9" stroke="#6b7280" stroke-width="1.5"/>
+<text x="405.0" y="192.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">½</text>
+<rect x="415.0" y="180.0" width="66.0" height="40.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="448.0" y="205.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">45°</text>
+<line x1="483.0" y1="200.0" x2="498.0" y2="200.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="498.0" y1="200.0" x2="489.9" y2="196.1" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="498.0" y1="200.0" x2="489.9" y2="203.9" stroke="#6b7280" stroke-width="1.5"/>
+<text x="490.0" y="192.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">½</text>
+<rect x="500.0" y="180.0" width="66.0" height="40.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="533.0" y="205.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">22.5°</text>
+<text x="330.0" y="78.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">from the equilateral triangle</text>
+<text x="330.0" y="168.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">from the perpendicular bisector</text>
+<text x="330.0" y="260.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">sums: 75° = 60° + 15°,  105° = 60° + 45°</text>
+</svg>

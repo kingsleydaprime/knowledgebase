@@ -82,6 +82,13 @@ Two consequences worth stating separately:
 - **The tangent lengths are equal.** From Pythagoras in either right triangle, $PT = \sqrt{OP^2 - r^2}$ — which is the square root of the power of the point.
 - **$OP$ bisects the angle between the tangents**, and also bisects $T_1T_2$ at right angles.
 
+## Seeing two tangents from a point
+<!-- bite: 3b1f1eea-2568-4d2f-85c5-9ef2ea1ac6c8 -->
+
+![Two tangents from P, 10 from the centre of a circle of radius 6. Each touches at a right angle to the radius (OT ⊥ PT). The right triangles OT1P and OT2P are congruent by RHS, so both tangents are √(10² − 6²) = 8 long, and OP bisects the angle at P: 36.87° on each side](../../images/sweep-tangent-two-tangents.svg)
+
+Here $P$ is $10$ from the centre of a circle of radius $6$ (not the numbers in the prediction below, so you can still try it). Each tangent meets its radius at $90°$. The two right triangles share $OP$ and have $OT = 6$, so they match (RHS): both tangents are $\sqrt{10^2 - 6^2} = 8$ long, and $OP$ splits the angle at $P$ into $36.87°$ and $36.87°$.
+
 ## 4. The alternate segment theorem
 <!-- bite: c98705a8-89b2-4235-9834-47962588beb8 -->
 
@@ -136,6 +143,13 @@ And $\angle ADB$ is the angle subtended by chord $AB$ at $D$, which lies in the 
 
 **Which segment is "alternate"?** The chord divides the circle into two segments. The tangent-chord angle you are measuring opens towards one of them; the alternate segment is the **other** one. If you find yourself getting the supplement of the expected answer, you have used the near segment instead of the far one.
 
+## Seeing the alternate segment theorem
+<!-- bite: f64e145b-c042-4f10-be7a-7af2cee85cf1 -->
+
+![The alternate segment theorem. The tangent at A and the chord AB make an angle of 40°. Points C in the other (alternate) segment of the circle, at 250°, 300° and 350°, all see chord AB at the same 40°](../../images/sweep-tangent-alternate-segment.svg)
+
+This is the lab's setup: radius $5$, $A$ at $180°$ so the tangent there is vertical, $B$ at $100°$. The green angle between the tangent and chord $AB$ is $40°$. The three points $C$ on the far side of the chord, at $250°$, $300°$ and $350°$, each see $AB$ at $40°$ too.
+
 ## 5. Power of a point — one formula for three theorems
 <!-- bite: 956c28bf-6329-4ebd-a07c-c91443100ad6 -->
 
@@ -162,6 +176,13 @@ You cannot draw a tangent by sliding a ruler until it "looks right". The constru
 3. It cuts the original circle at two points $T_1$ and $T_2$. Draw $PT_1$ and $PT_2$.
 
 **Why it works.** $T_1$ lies on the circle with diameter $OP$, so by the angle in a semicircle, $\angle OT_1P = 90°$. So $PT_1$ is perpendicular to the radius $OT_1$ at a point on the circle — which by the converse of 3.1 makes it a tangent. $\blacksquare$
+
+## Seeing the power of a point
+<!-- bite: 0424faca-d528-45c3-bd27-493a7e624d81 -->
+
+![Power of a point. P is 10 from the centre of a circle of radius 6, so OP² − r² = 100 − 36 = 64. Every line through P gives the same product: the line through the centre meets the circle at 4 and 16 (4 × 16 = 64), a slanted line at 4.31 and 14.85 (4.31 × 14.85 ≈ 64, exactly 64 before rounding), and the tangent touches once at 8 (8 × 8 = 64)](../../images/sweep-tangent-power.svg)
+
+Same circle as the two tangents above: radius $6$, $P$ $10$ from the centre, so $OP^2 - r^2 = 100 - 36 = 64$. The blue line through the centre meets the circle at $4$ and $16$ from $P$: $4 \times 16 = 64$. The orange line meets it at $4.31$ and $14.85$: $64$ again. The green tangent touches once, $8$ away, and $8 \times 8 = 64$. Every line gives the same product.
 
 ## Worked example — runnable
 <!-- bite: 6498239f-4b07-46d1-bdba-59a4e53dcee8 -->

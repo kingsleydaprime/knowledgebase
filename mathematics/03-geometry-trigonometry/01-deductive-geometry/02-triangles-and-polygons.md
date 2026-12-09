@@ -105,6 +105,20 @@ If two sides are equal, the angles opposite them are equal — and conversely. T
 
 The converse matters as much as the theorem: showing two angles equal is often the easiest route to showing two *sides* equal.
 
+## Seeing why the angles add to 180°
+<!-- bite: 045c0a05-8371-4b37-bb83-5322fec9c487 -->
+
+![Why a triangle's angles add to 180°. Triangle with angles x = 71.57° and y = 45° at the base and a = 63.43° at the top. A line through the top, parallel to the base, makes copies of x and y beside a (alternate angles). x, a, y now sit on one straight line, so x + a + y = 180°](../../images/sweep-geo-triangle-sum.svg)
+
+Take the triangle with corners $(0, 0)$, $(4, 0)$ and $(1, 3)$. Its angles are $x = 71.57°$, $y = 45°$ and $a = 63.43°$. The dashed line through the top is parallel to the base, so the alternate angles make copies of $x$ and $y$ up there, either side of $a$. Now all three sit on one straight line: $71.57 + 63.43 + 45 = 180°$.
+
+## Seeing the exterior angle theorem
+<!-- bite: eff47cc3-47a5-4c92-9464-2b74ffb8323a -->
+
+![The exterior angle theorem on the triangle (0, 0), (5, 0), (5, 12). Its angles are 67.38°, 90° and 22.62°. Extend the side through the top corner: the exterior angle there is 180 − 22.62 = 157.38°, which equals 67.38 + 90, the two angles at the other corners](../../images/sweep-geo-exterior-angle.svg)
+
+The triangle $(0, 0)$, $(5, 0)$, $(5, 12)$ has angles $67.38°$, $90°$ and $22.62°$. Extend the side through the top corner. The exterior angle there is $e = 180 - 22.62 = 157.38°$, and that is exactly $67.38 + 90$, the two angles at the other corners. You can skip finding $22.62°$ altogether.
+
 ## 4. Congruence — which three facts are enough
 <!-- bite: cbbaf9a3-413c-4caa-aab3-edc9952c0afa -->
 
@@ -126,6 +140,13 @@ This is called the **ambiguous case**, and it is not a technicality. Block 3 of 
 
 RHS escapes the ambiguity because a right angle is the largest angle a triangle may have besides the obtuse one, and the hypotenuse is forced to be the longest side — which rules the second solution out.
 
+## Seeing the ambiguous case
+<!-- bite: b999ecee-b60d-4bd6-be1a-1241ac4bbaae -->
+
+![Why SSA is not a congruence rule. Angle A = 30°, side b = AC = 8, and side a = 5 swung from C. The swinging side meets the base twice, at B1 and B2, so the same three facts give two triangles: c = 3.93 with B = 126.87°, and c = 9.93 with B = 53.13°](../../images/sweep-geo-ssa-two-triangles.svg)
+
+This is Block 3 of the lab, drawn. Fix $A = 30°$ and $b = AC = 8$. Now swing a side of length $a = 5$ from $C$ (the dashed arc). It lands on the base twice, at $B_1$ and $B_2$. Both triangles have the same angle and the same two sides, yet one has $c = 3.93$ and the other $c = 9.93$. That is why SSA can't prove two triangles are the same.
+
 ## 5. Similarity
 <!-- bite: 164f0356-a52e-47aa-b984-a5ab2683c1c6 -->
 
@@ -142,6 +163,13 @@ $$
 $$
 
 One unknown, one equation. This is how the height of the Great Pyramid was first estimated, and it is the same idea a camera uses to turn image size into distance.
+
+## Seeing similar triangles measure a tower
+<!-- bite: 4c9927e4-ec67-4e9b-93a4-2d89010d8be2 -->
+
+![Measuring a tower with its shadow. A 1.5 m stick casts a 2 m shadow at the same moment the tower casts a 40 m shadow. The sun's rays hit both at the same angle, 36.87°, so the triangles are similar: height / shadow = 1.5 / 2 for both, and the tower is 40 × 1.5 / 2 = 30 m tall](../../images/sweep-geo-shadow-similar.svg)
+
+Some numbers to make the formula concrete. A $1.5$ m stick casts a $2$ m shadow. At the same moment the tower casts a $40$ m shadow. The sun hits both at the same angle ($36.87°$), so the two triangles have the same shape: $\frac{\text{tower}}{40} = \frac{1.5}{2}$, so the tower is $40 \times 1.5 \div 2 = 30$ m. The stick is drawn bigger than scale so you can see its angle.
 
 ## 6. Polygons
 <!-- bite: 46953e85-09a6-4f29-8342-61bb04b79488 -->
@@ -162,6 +190,13 @@ $$
 
 > [!TIP]
 > **Predict before running the lab.** A regular polygon has all angles equal, so each exterior angle is $360°/n$. As $n$ grows, what happens to the interior angle — and what shape is the polygon approaching? Decide before opening the answers.
+
+## Seeing polygon angle sums
+<!-- bite: 7077a7ac-cd43-481a-996f-6f3c4dbf4d6d -->
+
+![Polygon angle sums on a regular pentagon. Left: lines from one corner cut it into 5 − 2 = 3 triangles, so the inside angles add to 3 × 180 = 540°, 108° each. Right: walking round, you turn through the exterior angle 72° at each corner, and 5 × 72 = 360°, one full turn](../../images/sweep-geo-polygon-angles.svg)
+
+Left: from one corner of a pentagon you can draw 2 lines, cutting it into $5 - 2 = 3$ triangles. Each holds $180°$, so the inside angles add to $3 \times 180 = 540°$, $108°$ each. Right: walk round the outline. At each corner you turn through the exterior angle, $180 - 108 = 72°$. Five turns of $72°$ make $360°$, one full turn, back where you started.
 
 ## Worked example — runnable
 <!-- bite: 750e83c5-e7bc-42f8-9662-1acdbb6a954a -->

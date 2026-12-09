@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 320" width="620" height="320" role="img">
+<title>Why SSA is not a congruence rule. Angle A = 30°, side b = AC = 8, and side a = 5 swung from C. The swinging side meets the base twice, at B1 and B2, so the same three facts give two triangles: c = 3.93 with B = 126.87°, and c = 9.93 with B = 53.13°</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="260.0" x2="610.0" y2="260.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 171.5 145.5 A 250.0 250.0 0 0 0 641.3 145.5" stroke="#6b7280" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
+<path d="M 60.0 260.0 L 556.4 260.0 L 406.4 60.0 Z" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-width="2"/>
+<path d="M 60.0 260.0 L 256.4 260.0 L 406.4 60.0 Z" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="2"/>
+<path d="M 60.0 260.0 L 94.0 260.0 A 34 34 0 0 0 89.4 243.0 Z" fill="#1f2933" fill-opacity="0.25" stroke="#1f2933" stroke-width="1.5"/>
+<text x="108.3" y="251.1" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">30°</text>
+<line x1="406.4" y1="60.0" x2="256.4" y2="260.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="406.4" y1="60.0" x2="556.4" y2="260.0" stroke="#2563eb" stroke-width="3"/>
+<circle cx="60.0" cy="260.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="50.0" y="278.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<circle cx="406.4" cy="60.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="406.4" y="48.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<circle cx="256.4" cy="260.0" r="4" fill="#f59e0b" stroke="none"/>
+<text x="256.4" y="282.0" font-size="14" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B1</text>
+<circle cx="556.4" cy="260.0" r="4" fill="#2563eb" stroke="none"/>
+<text x="556.4" y="282.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B2</text>
+<text x="219.2" y="150.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">b = 8</text>
+<text x="305.4" y="160.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a = 5</text>
+<text x="509.4" y="160.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a = 5</text>
+<text x="20.0" y="34.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">triangle 1: c = 3.93, B = 126.87°</text>
+<text x="20.0" y="56.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">triangle 2: c = 9.93, B = 53.13°</text>
+</svg>

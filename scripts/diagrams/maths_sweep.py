@@ -9,6 +9,8 @@ Output: mathematics/images/sweep-*.svg.
 
 Batch 1 (2026-12-09): 01-core foundations, number bases, indices and logarithms, sets, linear
 equations.
+Batch 2 (2026-12-09): 02-discrete-math.
+Batch 3a (2026-12-09): 03-geometry-trigonometry, deductive, circle and coordinate geometry.
 """
 import math
 import os
@@ -930,6 +932,752 @@ def number_theory():
     s.text(300, 190, 'then 3⁷ ≡ 3 and the cycle starts again', 12, GREY)
     s.save('sweep-nt-fermat.svg', OUT)
 
+
+# ================= Batch 3a: geometry (deductive, circle, coordinate) =================
+
+def ang(v, p):
+    """Direction from v to p in degrees, counter-clockwise from +x."""
+    return math.degrees(math.atan2(p[1] - v[1], p[0] - v[0])) % 360
+
+
+def angle_at(v, p, q):
+    u = (p[0] - v[0], p[1] - v[1])
+    w = (q[0] - v[0], q[1] - v[1])
+    c = (u[0] * w[0] + u[1] * w[1]) / (math.hypot(*u) * math.hypot(*w))
+    return math.degrees(math.acos(max(-1.0, min(1.0, c))))
+
+
+def dist(p, q):
+    return math.hypot(q[0] - p[0], q[1] - p[1])
+
+
+def on_circle(deg, r, c=(0.0, 0.0)):
+    t = math.radians(deg)
+    return (c[0] + r * math.cos(t), c[1] + r * math.sin(t))
+
+
+class Frame:
+    """Geometry in math coordinates (y up), drawn at scale k pixels per unit around pixel (ox, oy)."""
+
+    def __init__(self, s, ox, oy, k):
+        self.s, self.ox, self.oy, self.k = s, ox, oy, k
+
+    def P(self, p):
+        return (self.ox + self.k * p[0], self.oy - self.k * p[1])
+
+    def seg(self, p, q, col=INK, w=2, dash=None):
+        a, b = self.P(p), self.P(q)
+        self.s.line(a[0], a[1], b[0], b[1], color=col, width=w, dash=dash)
+
+    def dot(self, p, col=INK, r=4):
+        a = self.P(p)
+        self.s.circle(a[0], a[1], r, col)
+
+    def label(self, p, text, dx=0, dy=0, size=13, col=INK, anchor='middle', weight='bold'):
+        a = self.P(p)
+        self.s.text(a[0] + dx, a[1] + dy, text, size, col, anchor, weight)
+
+    def circ(self, c, r, col=INK, w=2, dash=None):
+        a = self.P(c)
+        d = f' stroke-dasharray="{dash}"' if dash else ''
+        self.s.add(f'<circle cx="{a[0]:.1f}" cy="{a[1]:.1f}" r="{r * self.k:.1f}" fill="none" '
+                   f'stroke="{col}" stroke-width="{w}"{d}/>')
+
+    def arc(self, c, r, a1, a2, col=GREY, w=1.5, dash=None):
+        """Circle arc of radius r (units) from angle a1 counter-clockwise to a2."""
+        span = (a2 - a1) % 360
+        p1, p2 = self.P(on_circle(a1, r, c)), self.P(on_circle(a2, r, c))
+        d = f'M {p1[0]:.1f} {p1[1]:.1f} A {r * self.k:.1f} {r * self.k:.1f} 0 {1 if span > 180 else 0} 0 {p2[0]:.1f} {p2[1]:.1f}'
+        self.s.path(d, col, w, dash=dash)
+
+    def wedge(self, v, a1, a2, rpx=24, col=BLUE, text=None, tr=None, size=12):
+        """Shade the angle at v from direction a1 counter-clockwise to a2 (degrees); label it at the middle."""
+        span = (a2 - a1) % 360
+        c = self.P(v)
+        p1 = (c[0] + rpx * math.cos(math.radians(a1)), c[1] - rpx * math.sin(math.radians(a1)))
+        p2 = (c[0] + rpx * math.cos(math.radians(a2)), c[1] - rpx * math.sin(math.radians(a2)))
+        self.s.add(f'<path d="M {c[0]:.1f} {c[1]:.1f} L {p1[0]:.1f} {p1[1]:.1f} A {rpx} {rpx} 0 '
+                   f'{1 if span > 180 else 0} 0 {p2[0]:.1f} {p2[1]:.1f} Z" fill="{col}" fill-opacity="0.25" '
+                   f'stroke="{col}" stroke-width="1.5"/>')
+        if text:
+            m = math.radians(a1 + span / 2)
+            tr = tr or rpx + 16
+            self.s.text(c[0] + tr * math.cos(m), c[1] - tr * math.sin(m) + 4, text, size, col, 'middle', 'bold')
+
+    def corner(self, v, p, q, size=11, col=INK):
+        """Right-angle square at v between the directions to p and q."""
+        a, b = math.radians(ang(v, p)), math.radians(ang(v, q))
+        c = self.P(v)
+        u = (size * math.cos(a), -size * math.sin(a))
+        w = (size * math.cos(b), -size * math.sin(b))
+        d = (f'M {c[0] + u[0]:.1f} {c[1] + u[1]:.1f} L {c[0] + u[0] + w[0]:.1f} {c[1] + u[1] + w[1]:.1f} '
+             f'L {c[0] + w[0]:.1f} {c[1] + w[1]:.1f}')
+        self.s.path(d, col, 1.5)
+
+    def poly(self, pts, col, opacity=0.12, w=2):
+        d = 'M ' + ' L '.join(f'{self.P(p)[0]:.1f} {self.P(p)[1]:.1f}' for p in pts) + ' Z'
+        self.s.add(f'<path d="{d}" fill="{col}" fill-opacity="{opacity}" stroke="{col}" stroke-width="{w}"/>')
+
+
+def interior(v, p, q):
+    """The two directions (a1, a2) whose counter-clockwise sweep is the interior angle p-v-q."""
+    a1, a2 = ang(v, p), ang(v, q)
+    return (a1, a2) if (a2 - a1) % 360 <= 180 else (a2, a1)
+
+
+# ---------------- Angles and parallel lines ----------------
+
+def angles_parallel():
+    # two lines crossing at 25 and 155 degrees: top/bottom 130, left/right 50
+    a, b, c, d = 205 - 155, 155 - 25, 25 - (-25), 335 - 205
+    assert (a, b, c, d) == (50, 130, 50, 130) and a + b == 180 and b + c == 180 and a == c
+    s = Svg(600, 300, 'Two straight lines cross and make four angles: a = 50° on the left, b = 130° on top, c = 50° on '
+                      'the right, d = 130° below. a + b = 180° and b + c = 180° because each pair sits on a straight '
+                      'line, so a = c: vertically opposite angles are equal')
+    f = Frame(s, 190, 150, 1)
+    for t in (25, 155):
+        f.seg(on_circle(t, 150), on_circle(t + 180, 150), INK, 2.5)
+    f.wedge((0, 0), 155, 205, 40, BLUE, 'a = 50°', 70)
+    f.wedge((0, 0), 25, 155, 30, ORANGE, 'b = 130°', 52)
+    f.wedge((0, 0), 335, 25, 40, BLUE, 'c = 50°', 70)
+    f.wedge((0, 0), 205, 335, 30, ORANGE, 'd = 130°', 52)
+    for i, (t, col) in enumerate([('a + b = 180°  (straight line)', INK), ('b + c = 180°  (straight line)', INK),
+                                  ('so a + b = b + c', GREY), ('a = c', BLUE)]):
+        s.text(380, 100 + 34 * i, t, 15 if i < 3 else 18, col, 'start', 'bold')
+    s.save('sweep-geo-vertical-angles.svg', OUT)
+
+    # transversal at 65 degrees across two parallels; a1 = 115
+    tilt = 65
+    X1, X2 = (0, 70), (-140 / math.tan(math.radians(tilt)), -70)
+    vals = []
+    for _ in (X1, X2):
+        vals += [180 - tilt, tilt, tilt, 180 - tilt]   # upper-left, upper-right, lower-left, lower-right
+    assert vals == [115, 65, 65, 115, 115, 65, 65, 115]
+    s = Svg(720, 360, 'Angle chase across two parallel lines L1 and L2 cut by a transversal, starting from a1 = 115°. '
+                      'At each crossing the four angles are 115°, 65°, 65°, 115°: a1 = a4 = a5 = a8 = 115° (blue) and '
+                      'a2 = a3 = a6 = a7 = 65° (orange). Corresponding angles a1 and a5 are equal (F), alternate '
+                      'a4 and a5 are equal (Z), co-interior a3 + a5 = 180° (C)')
+    f = Frame(s, 250, 175, 1)
+    for y, name in ((70, 'L1'), (-70, 'L2')):
+        f.seg((-220, y), (220, y), INK, 2.5)
+        f.label((-232, y), name, 0, 5, 14, INK, 'end')
+    d = (math.cos(math.radians(tilt)), math.sin(math.radians(tilt)))
+    f.seg((X1[0] + 110 * d[0], X1[1] + 110 * d[1]), (X2[0] - 110 * d[0], X2[1] - 110 * d[1]), GREY, 2.5)
+    k = 0
+    for X in (X1, X2):
+        spots = [(tilt, 180), (0, tilt), (180, 180 + tilt), (180 + tilt, 360)]
+        for a1, a2 in spots:
+            v = vals[k]
+            col = BLUE if v == 115 else ORANGE
+            f.wedge(X, a1, a2, 22, col, f'a{k + 1} {v}°', 50 if v == 65 else 42, 12)
+            k += 1
+    s.text(500, 120, 'a1 = a5  corresponding (F)', 13, INK, 'start')
+    s.text(500, 144, 'a4 = a5  alternate (Z)', 13, INK, 'start')
+    s.text(500, 168, 'a3 + a5 = 180°  co-interior (C)', 13, INK, 'start')
+    s.text(500, 206, 'only two values:', 12, GREY, 'start')
+    s.text(500, 228, '115° and 65°', 15, BLUE, 'start', 'bold')
+    s.save('sweep-geo-transversal-chase.svg', OUT)
+
+
+# ---------------- Triangles and polygons ----------------
+
+def triangles():
+    A, B, C = (0, 0), (4, 0), (1, 3)
+    x, y, a = angle_at(A, B, C), angle_at(B, A, C), angle_at(C, A, B)
+    assert (round(x, 2), round(y, 2), round(a, 2)) == (71.57, 45.0, 63.43) and abs(x + y + a - 180) < 1e-9
+    left, right = (ang(C, A) - 180), (360 - ang(C, B))      # the apex copies of x and y
+    assert abs(left - x) < 1e-9 and abs(right - y) < 1e-9
+    s = Svg(560, 330, 'Why a triangle\'s angles add to 180°. Triangle with angles x = 71.57° and y = 45° at the base and '
+                      'a = 63.43° at the top. A line through the top, parallel to the base, makes copies of x and y '
+                      'beside a (alternate angles). x, a, y now sit on one straight line, so x + a + y = 180°')
+    f = Frame(s, 110, 270, 70)
+    f.seg((-1.2, 3), (5.2, 3), GREEN, 2, '6 4')
+    f.label((5.2, 3), 'parallel to the base', 0, -10, 11, GREEN, 'end', 'normal')
+    f.poly([A, B, C], INK, 0.04)
+    f.wedge(A, 0, ang(A, C), 30, BLUE, 'x 71.57°', 62)
+    f.wedge(B, ang(B, C), 180, 30, ORANGE, 'y 45°', 54)
+    f.wedge(C, ang(C, A), ang(C, B), 30, PURPLE, 'a', 42)
+    f.wedge(C, 180, ang(C, A), 30, BLUE, 'x', 44)
+    f.wedge(C, ang(C, B), 360, 30, ORANGE, 'y', 44)
+    s.text(470, 120, 'x + a + y', 16, INK, 'middle', 'bold')
+    s.text(470, 145, '71.57 + 63.43 + 45', 13, GREY)
+    s.text(470, 172, '= 180°', 18, GREEN, 'middle', 'bold')
+    s.save('sweep-geo-triangle-sum.svg', OUT)
+
+    # exterior angle on (0,0), (5,0), (5,12)
+    A, B, C = (0, 0), (5, 0), (5, 12)
+    a, b, c = angle_at(A, B, C), angle_at(B, A, C), angle_at(C, A, B)
+    e = 180 - c
+    assert (round(a, 2), round(b, 2), round(c, 2), round(e, 2)) == (67.38, 90.0, 22.62, 157.38) and abs(e - a - b) < 1e-9
+    s = Svg(560, 340, 'The exterior angle theorem on the triangle (0, 0), (5, 0), (5, 12). Its angles are 67.38°, 90° '
+                      'and 22.62°. Extend the side through the top corner: the exterior angle there is 180 − 22.62 = '
+                      '157.38°, which equals 67.38 + 90, the two angles at the other corners')
+    f = Frame(s, 70, 300, 21)
+    ext = (5 + 5 * 6 / 13, 12 + 12 * 6 / 13)
+    f.seg(C, ext, GREY, 2, '6 4')
+    f.poly([A, B, C], INK, 0.04)
+    f.wedge(A, 0, ang(A, C), 30, BLUE, '67.38°', 58)
+    f.corner(B, A, C, 12)
+    f.label(B, '90°', 20, -18, 12, ORANGE)
+    f.wedge(C, ang(C, A), ang(C, B), 40, GREY)
+    f.label(C, '22.62°', 8, 62, 11, GREY, 'start')
+    f.wedge(C, ang(C, B), ang(C, ext), 26, GREEN, 'e = 157.38°', 70)
+    s.text(400, 150, 'e = 180 − 22.62 = 157.38°', 14, GREEN, 'middle', 'bold')
+    s.text(400, 180, '67.38 + 90 = 157.38°', 14, INK, 'middle', 'bold')
+    s.text(400, 210, 'exterior = sum of the two opposite', 12, GREY)
+    s.save('sweep-geo-exterior-angle.svg', OUT)
+
+    # SSA: A = 30, b = 8, a = 5 -> two triangles
+    A = (0, 0)
+    Cp = on_circle(30, 8)
+    h = math.sqrt(25 - Cp[1] ** 2)
+    B1, B2 = (Cp[0] - h, 0), (Cp[0] + h, 0)
+    c1, c2 = dist(A, B1), dist(A, B2)
+    assert round(c1, 4) == 3.9282 and round(c2, 4) == 9.9282
+    assert round(angle_at(B1, A, Cp), 4) == 126.8699 and round(angle_at(B2, A, Cp), 4) == 53.1301
+    assert abs(dist(Cp, B1) - 5) < 1e-9 and abs(dist(Cp, B2) - 5) < 1e-9
+    s = Svg(620, 320, 'Why SSA is not a congruence rule. Angle A = 30°, side b = AC = 8, and side a = 5 swung from C. '
+                      'The swinging side meets the base twice, at B1 and B2, so the same three facts give two '
+                      'triangles: c = 3.93 with B = 126.87°, and c = 9.93 with B = 53.13°')
+    f = Frame(s, 60, 260, 50)
+    f.seg((0, 0), (11, 0), INK, 2)
+    f.arc(Cp, 5, 200, 340, GREY, 1.5, '5 4')
+    f.poly([A, B2, Cp], BLUE, 0.10)
+    f.poly([A, B1, Cp], ORANGE, 0.18)
+    f.wedge(A, 0, 30, 34, INK, '30°', 50)
+    f.seg(Cp, B1, ORANGE, 3)
+    f.seg(Cp, B2, BLUE, 3)
+    for p, t, dx, dy, col in [(A, 'A', -10, 18, INK), (Cp, 'C', 0, -12, INK), (B1, 'B1', 0, 22, ORANGE),
+                              (B2, 'B2', 0, 22, BLUE)]:
+        f.dot(p, col)
+        f.label(p, t, dx, dy, 14, col)
+    f.label(on_circle(30, 4), 'b = 8', -14, -10, 13, INK)
+    f.label(((Cp[0] + B1[0]) / 2, 2), 'a = 5', -26, 0, 12, ORANGE)
+    f.label(((Cp[0] + B2[0]) / 2, 2), 'a = 5', 28, 0, 12, BLUE)
+    s.text(20, 34, 'triangle 1: c = 3.93, B = 126.87°', 13, ORANGE, 'start', 'bold')
+    s.text(20, 56, 'triangle 2: c = 9.93, B = 53.13°', 13, BLUE, 'start', 'bold')
+    s.save('sweep-geo-ssa-two-triangles.svg', OUT)
+
+    # similar triangles: stick 1.5 m casts 2 m; tower casts 40 m -> 30 m
+    stick, sshadow, tshadow = 1.5, 2, 40
+    tower = tshadow * stick / sshadow
+    sun = math.degrees(math.atan2(stick, sshadow))
+    assert tower == 30 and round(sun, 2) == 36.87
+    s = Svg(620, 300, 'Measuring a tower with its shadow. A 1.5 m stick casts a 2 m shadow at the same moment the '
+                      'tower casts a 40 m shadow. The sun\'s rays hit both at the same angle, 36.87°, so the triangles '
+                      'are similar: height / shadow = 1.5 / 2 for both, and the tower is 40 × 1.5 / 2 = 30 m tall')
+    f = Frame(s, 40, 250, 5.5)
+    f.poly([(0, 0), (tshadow, 0), (tshadow, tower)], ORANGE, 0.12)
+    f.wedge((0, 0), 0, sun, 40, ORANGE, '36.87°', 62, 11)
+    f.label((tshadow / 2, 0), 'shadow 40 m', 0, 20, 12, INK)
+    f.label((tshadow, tower / 2), 'tower ? = 30 m', 8, 0, 13, ORANGE, 'start')
+    g = Frame(s, 420, 250, 50)
+    g.poly([(0, 0), (sshadow, 0), (sshadow, stick)], BLUE, 0.12)
+    g.wedge((0, 0), 0, sun, 34, BLUE, '36.87°', 56, 11)
+    g.label((sshadow / 2, 0), 'shadow 2 m', 0, 20, 12, INK)
+    g.label((sshadow, stick / 2), 'stick 1.5 m', 8, 0, 12, BLUE, 'start')
+    s.text(470, 60, 'tower / 40 = 1.5 / 2', 14, INK, 'middle', 'bold')
+    s.text(470, 86, 'tower = 30 m', 15, ORANGE, 'middle', 'bold')
+    s.text(470, 112, '(stick drawn bigger, same shape)', 11, GREY)
+    s.save('sweep-geo-shadow-similar.svg', OUT)
+
+    # pentagon: 3 triangles -> 540, exterior 5 x 72 = 360
+    n = 5
+    pts = [on_circle(90 + 360 * i / n, 2) for i in range(n)]
+    interior_each = angle_at(pts[0], pts[1], pts[-1])
+    assert (n - 2) * 180 == 540 and round(interior_each, 6) == 108 and abs(n * (180 - interior_each) - 360) < 1e-9
+    s = Svg(640, 320, 'Polygon angle sums on a regular pentagon. Left: lines from one corner cut it into 5 − 2 = 3 '
+                      'triangles, so the inside angles add to 3 × 180 = 540°, 108° each. Right: walking round, you turn '
+                      'through the exterior angle 72° at each corner, and 5 × 72 = 360°, one full turn')
+    f = Frame(s, 160, 150, 50)
+    for i, col in enumerate((BLUE, ORANGE, GREEN)):
+        f.poly([pts[0], pts[i + 1], pts[i + 2]], col, 0.18, 1.5)
+        cx = (pts[0][0] + pts[i + 1][0] + pts[i + 2][0]) / 3
+        cy = (pts[0][1] + pts[i + 1][1] + pts[i + 2][1]) / 3
+        f.label((cx, cy), f'{i + 1}', 0, 5, 15, col)
+    s.text(160, 300, '3 triangles × 180° = 540°', 14, INK, 'middle', 'bold')
+    g = Frame(s, 470, 150, 50)
+    g.poly(pts, INK, 0.04)
+    for i in range(n):
+        p, q = pts[i], pts[(i + 1) % n]
+        dx, dy = q[0] - p[0], q[1] - p[1]
+        ext = (q[0] + 0.5 * dx, q[1] + 0.5 * dy)
+        g.seg(q, ext, GREY, 1.5, '4 3')
+        nxt = pts[(i + 2) % n]
+        g.wedge(q, ang(q, ext), ang(q, nxt), 20, PURPLE, '72°', 34, 11)
+    s.text(470, 300, '5 turns × 72° = 360°', 14, PURPLE, 'middle', 'bold')
+    s.save('sweep-geo-polygon-angles.svg', OUT)
+
+
+# ---------------- Constructions ----------------
+
+def constructions():
+    A, B, r = (-3, 0), (3, 0), 4
+    h = math.sqrt(r * r - 9)
+    Pt, Q, M = (0, h), (0, -h), (0, 0)
+    assert dist(A, Pt) == dist(B, Pt) == 4 and dist(A, M) == dist(B, M) == 3 and abs(angle_at(M, B, Pt) - 90) < 1e-9
+    s = Svg(560, 330, 'Perpendicular bisector of AB, with A and B 6 apart. Arcs of the same radius 4 from A and from B '
+                      'cross at P and Q. AP = BP = AQ = BQ = 4, so APBQ is a rhombus, and PQ cuts AB at its midpoint M '
+                      '(AM = MB = 3) at 90°')
+    f = Frame(s, 280, 165, 34)
+    a0 = math.degrees(math.atan2(h, 3))
+    f.arc(A, r, -a0 - 15, a0 + 15, BLUE, 2)
+    f.arc(B, r, 180 - a0 - 15, 180 + a0 + 15, ORANGE, 2)
+    for p, q in ((A, Pt), (Pt, B), (B, Q), (Q, A)):
+        f.seg(p, q, GREY, 1.5, '5 4')
+    f.seg(A, B, INK, 3)
+    f.seg((0, h + 0.8), (0, -h - 0.8), GREEN, 2.5)
+    f.corner(M, B, Pt, 12, GREEN)
+    for p, t, dx, dy in [(A, 'A', -14, 5), (B, 'B', 14, 5), (Pt, 'P', 14, -6), (Q, 'Q', 14, 14), (M, 'M', -14, 20)]:
+        f.dot(p)
+        f.label(p, t, dx, dy, 14)
+    f.label((-1.5, 0), '3', 0, 18, 12, GREY)
+    f.label((1.5, 0), '3', 0, 18, 12, GREY)
+    f.label((-1.5, h / 2), '4', -10, -4, 12, BLUE)
+    f.label((1.5, h / 2), '4', 10, -4, 12, ORANGE)
+    s.save('sweep-geo-perp-bisector.svg', OUT)
+
+    # angle bisector: arms at 0 and 70 degrees
+    V, R1, R2 = (0, 0), 3, 2.5
+    X, Y = on_circle(0, R1), on_circle(70, R1)
+    # Z on the 35-degree line with |ZX| = R2: t^2 - 2 t R1 cos35 + R1^2 - R2^2 = 0, take the far root
+    cs = math.cos(math.radians(35))
+    t = R1 * cs + math.sqrt((R1 * cs) ** 2 - (R1 * R1 - R2 * R2))
+    Z = on_circle(35, t)
+    assert abs(dist(X, Z) - R2) < 1e-9 and abs(dist(Y, Z) - R2) < 1e-9
+    assert abs(angle_at(V, X, Z) - 35) < 1e-9 and abs(angle_at(V, Y, Z) - 35) < 1e-9
+    s = Svg(560, 320, 'Bisecting a 70° angle at V. An arc from V cuts the arms at X and Y (VX = VY). Equal arcs from X '
+                      'and Y meet at Z (XZ = YZ). VZ is shared, so triangles VXZ and VYZ are congruent by SSS and VZ '
+                      'splits the angle into 35° and 35°')
+    f = Frame(s, 90, 270, 52)
+    f.seg(V, on_circle(0, 8), INK, 2.5)
+    f.seg(V, on_circle(70, 5), INK, 2.5)
+    f.arc(V, R1, -8, 78, GREY, 1.5)
+    f.arc(X, R2, ang(X, Z) - 18, ang(X, Z) + 18, BLUE, 2)
+    f.arc(Y, R2, ang(Y, Z) - 18, ang(Y, Z) + 18, ORANGE, 2)
+    f.seg(X, Z, BLUE, 1.5, '5 4')
+    f.seg(Y, Z, ORANGE, 1.5, '5 4')
+    f.seg(V, on_circle(35, 7.5), GREEN, 2.5)
+    f.wedge(V, 0, 35, 44, BLUE, '35°', 64)
+    f.wedge(V, 35, 70, 44, ORANGE, '35°', 64)
+    for p, tx, dx, dy in [(V, 'V', -12, 16), (X, 'X', 4, 20), (Y, 'Y', -14, -4), (Z, 'Z', 12, -8)]:
+        f.dot(p)
+        f.label(p, tx, dx, dy, 14)
+    s.text(440, 100, 'VX = VY  (same arc)', 13, INK, 'middle', 'bold')
+    s.text(440, 126, 'XZ = YZ  (equal arcs)', 13, INK, 'middle', 'bold')
+    s.text(440, 152, 'VZ shared → SSS', 13, INK, 'middle', 'bold')
+    s.save('sweep-geo-angle-bisector.svg', OUT)
+
+    # 60 degrees from an equilateral triangle, then halving
+    A, B = (0, 0), (4, 0)
+    C = on_circle(60, 4)
+    assert abs(dist(A, C) - 4) < 1e-9 and abs(dist(B, C) - 4) < 1e-9
+    assert all(abs(x - 60) < 1e-9 for x in (angle_at(A, B, C), angle_at(B, A, C), angle_at(C, A, B)))
+    ladder = [[60 / 2 ** i for i in range(4)], [90 / 2 ** i for i in range(3)]]
+    assert ladder == [[60, 30, 15, 7.5], [90, 45, 22.5]] and 60 + 15 == 75 and 60 + 45 == 105
+    s = Svg(680, 300, 'The angles a compass and straightedge can make. Left: the arc from A through B and the arc from B '
+                      'through A meet at C, so AB = AC = BC and every angle is 60°. Right: bisecting halves an angle, '
+                      'giving 60, 30, 15, 7.5 and, from the perpendicular bisector, 90, 45, 22.5; sums such as '
+                      '75 = 60 + 15 and 105 = 60 + 45 follow')
+    f = Frame(s, 50, 250, 52)
+    f.arc(A, 4, -10, 75, BLUE, 2)
+    f.arc(B, 4, 105, 190, ORANGE, 2)
+    f.poly([A, B, C], GREEN, 0.10)
+    for v, p, q in ((A, B, C), (B, C, A), (C, A, B)):
+        a1, a2 = interior(v, p, q)
+        f.wedge(v, a1, a2, 22, GREEN, '60°', 40, 11)
+    for p, t, dx, dy in [(A, 'A', -10, 16), (B, 'B', 10, 16), (C, 'C', 0, -12)]:
+        f.dot(p)
+        f.label(p, t, dx, dy, 14)
+    for row, (vals, col, y) in enumerate([(ladder[0], GREEN, 90), (ladder[1], BLUE, 180)]):
+        for i, v in enumerate(vals):
+            x = 330 + i * 85
+            box(s, x, y, 66, 40, f'{v:g}°', col, 15)
+            if i < len(vals) - 1:
+                arrow(s, x + 68, y + 20, x + 83, y + 20, GREY, 1.5)
+                s.text(x + 75, y + 12, '½', 11, GREY)
+    s.text(330, 78, 'from the equilateral triangle', 11, GREY, 'start')
+    s.text(330, 168, 'from the perpendicular bisector', 11, GREY, 'start')
+    s.text(330, 260, 'sums: 75° = 60° + 15°,  105° = 60° + 45°', 13, INK, 'start', 'bold')
+    s.save('sweep-geo-constructible-angles.svg', OUT)
+
+
+# ---------------- Circle theorems ----------------
+
+def circle_theorems():
+    O, r = (0.0, 0.0), 5
+    A, B, Pp, Q = on_circle(200, r), on_circle(340, r), on_circle(120, r), on_circle(300, r)
+    aob, apb = angle_at(O, A, B), angle_at(Pp, A, B)
+    a, b = angle_at(A, O, Pp), angle_at(B, O, Pp)
+    assert abs(angle_at(Pp, O, A) - a) < 1e-9 and abs(angle_at(Pp, O, B) - b) < 1e-9     # isosceles
+    assert round(aob, 6) == 140 and round(apb, 6) == 70 and abs(a + b - 70) < 1e-9
+    assert abs(angle_at(O, A, Q) - 2 * a) < 1e-9 and abs(angle_at(O, B, Q) - 2 * b) < 1e-9
+    assert (round(a), round(b)) == (50, 20)
+    s = Svg(620, 340, 'The central angle theorem on a circle of radius 5. Chord AB subtends 140° at the centre O and 70° '
+                      'at P on the major arc. The proof: PO extended to Q splits it into two isosceles triangles, OAP '
+                      'with base angles a = 50° and OBP with b = 20°. The exterior angles at O are 2a = 100° and 2b = '
+                      '40°, which add to 140° = 2 × 70°')
+    f = Frame(s, 190, 170, 28)
+    f.circ(O, r, INK, 2)
+    f.poly([O, A, Pp], BLUE, 0.10, 1.5)
+    f.poly([O, B, Pp], ORANGE, 0.10, 1.5)
+    f.seg(O, Q, GREY, 1.5, '5 4')
+    f.wedge(Pp, *interior(Pp, A, O), 34, BLUE, 'a', 46)
+    f.wedge(Pp, *interior(Pp, O, B), 34, ORANGE, 'b', 46)
+    f.wedge(A, *interior(A, O, Pp), 30, BLUE, 'a', 42)
+    f.wedge(B, *interior(B, Pp, O), 30, ORANGE, 'b', 42)
+    f.wedge(O, *interior(O, A, Q), 20, BLUE, '2a', 34, 11)
+    f.wedge(O, *interior(O, Q, B), 20, ORANGE, '2b', 34, 11)
+    for p, t, dx, dy in [(O, 'O', -14, -6), (A, 'A', -14, 10), (B, 'B', 14, 10), (Pp, 'P', -8, -12),
+                         (Q, 'Q', 6, 18)]:
+        f.dot(p)
+        f.label(p, t, dx, dy, 14)
+    lines = [('a = 50°,  b = 20°', INK), ('angle APB = a + b = 70°', INK), ('angle AOB = 2a + 2b', INK),
+             ('= 100° + 40° = 140°', GREEN), ('= 2 × 70°', GREEN)]
+    for i, (t, col) in enumerate(lines):
+        s.text(380, 110 + 30 * i, t, 14, col, 'start', 'bold')
+    s.save('sweep-circle-central-angle.svg', OUT)
+
+    # three corollaries, one panel each
+    D1, D2 = on_circle(0, r), on_circle(180, r)
+    semi = [angle_at(on_circle(t, r), D1, D2) for t in (37, 143, 250)]
+    same = [angle_at(on_circle(t, r), A, B) for t in (30, 60, 90, 120)]
+    quad = [on_circle(t, r) for t in (20, 100, 190, 300)]
+    qa = [angle_at(quad[i], quad[i - 1], quad[(i + 1) % 4]) for i in range(4)]
+    assert all(abs(x - 90) < 1e-9 for x in semi) and all(abs(x - 70) < 1e-9 for x in same)
+    assert [round(x, 6) for x in qa] == [100, 95, 80, 85]
+    s = Svg(800, 320, 'The three corollaries of the central angle theorem, each on a circle of radius 5. Left: every point '
+                      'on the circle sees the diameter at 90°. Middle: P at 30°, 60°, 90° and 120° round the arc all '
+                      'see chord AB at the same 70°. Right: the cyclic quadrilateral has angles 100°, 95°, 80°, 85°, so '
+                      'opposite pairs add to 180°')
+    for k, (title, sub) in enumerate([('angle in a semicircle', 'always 90°'),
+                                      ('angles in the same segment', 'all 70°'),
+                                      ('cyclic quadrilateral', '100 + 80 = 95 + 85 = 180')]):
+        cx = 135 + 265 * k
+        s.text(cx, 30, title, 14, INK, 'middle', 'bold')
+        s.text(cx, 300, sub, 13, GREEN, 'middle', 'bold')
+        f = Frame(s, cx, 165, 22)
+        f.circ(O, r, GREY, 1.5)
+        f.dot(O, GREY, 3)
+        if k == 0:
+            f.seg(D1, D2, INK, 2.5)
+            for t, col in zip((37, 143, 250), (BLUE, ORANGE, PURPLE)):
+                p = on_circle(t, r)
+                f.seg(D1, p, col, 1.5)
+                f.seg(D2, p, col, 1.5)
+                f.corner(p, D1, D2, 10, col)
+        elif k == 1:
+            f.seg(A, B, INK, 2.5)
+            for t, col in zip((30, 60, 90, 120), (BLUE, ORANGE, GREEN, PURPLE)):
+                p = on_circle(t, r)
+                f.seg(A, p, col, 1.2)
+                f.seg(B, p, col, 1.2)
+                f.wedge(p, *interior(p, A, B), 16, col)
+            f.label(on_circle(90, r), '70°', 0, -10, 12, GREEN)
+        else:
+            f.poly(quad, BLUE, 0.08)
+            for p, v, col in zip(quad, qa, (BLUE, ORANGE, BLUE, ORANGE)):
+                i = quad.index(p)
+                f.wedge(p, *interior(p, quad[i - 1], quad[(i + 1) % 4]), 18, col, f'{v:.0f}°', 34, 11)
+    s.save('sweep-circle-corollaries.svg', OUT)
+
+    # chords in a circle of radius 13: 10 long sits 12 out, 24 long sits 5 out, 26 long is the diameter
+    R = 13
+    rows = [(10, 12), (24, -5), (26, 0)]
+    for L, d in rows:
+        assert R * R == d * d + (L / 2) ** 2
+    s = Svg(600, 340, 'Chords and the centre in a circle of radius 13. The perpendicular from O cuts each chord in half, '
+                      'and r² = d² + ℓ². A chord of 10 (half 5) sits d = 12 from O; a chord of 24 (half 12) sits d = '
+                      '5 from O; the chord of 26 passes through O, d = 0: the diameter. Longer chord, closer to the '
+                      'centre')
+    f = Frame(s, 190, 170, 11.5)
+    f.circ(O, R, INK, 2)
+    for (L, d), col in zip(rows, (BLUE, ORANGE, GREEN)):
+        hl = L / 2
+        f.seg((-hl, d), (hl, d), col, 3)
+        if d:
+            f.seg(O, (0, d), col, 1.5, '4 3')
+            f.corner((0, d), (hl, d), O, 8, col)
+    f.seg(O, (12, -5), ORANGE, 1.5)
+    f.label((6, -2.5), 'r = 13', 18, -2, 12, ORANGE)
+    f.label((0, 6), 'd = 12', -6, 0, 11, BLUE, 'end')
+    f.label((0, -2.5), 'd = 5', -6, 0, 11, ORANGE, 'end')
+    f.dot(O)
+    f.label(O, 'O', -10, -6, 13)
+    for i, (t, col) in enumerate([('r² = d² + ℓ²', INK), ('10: 13² = 12² + 5²', BLUE), ('24: 13² = 5² + 12²', ORANGE),
+                                  ('26: d = 0, a diameter', GREEN)]):
+        s.text(390, 110 + 34 * i, t, 15 if i == 0 else 13, col, 'start', 'bold')
+    s.save('sweep-circle-chords.svg', OUT)
+
+
+# ---------------- Tangents ----------------
+
+def tangent_lines(P, r, c=(0.0, 0.0)):
+    d2 = (P[0] - c[0]) ** 2 + (P[1] - c[1]) ** 2
+    # contact points for P on the x-axis: x = r^2 / OP, y = ± r * PT / OP
+    op = math.sqrt(d2)
+    pt = math.sqrt(d2 - r * r)
+    return (r * r / op, r * pt / op), (r * r / op, -r * pt / op), pt
+
+
+def line_circle(p, direction, r, c=(0.0, 0.0)):
+    dx, dy = direction
+    n = math.hypot(dx, dy)
+    dx, dy = dx / n, dy / n
+    fx, fy = p[0] - c[0], p[1] - c[1]
+    b = 2 * (fx * dx + fy * dy)
+    cc = fx * fx + fy * fy - r * r
+    disc = b * b - 4 * cc
+    sd = math.sqrt(disc)
+    return [(p[0] + t * dx, p[1] + t * dy) for t in ((-b - sd) / 2, (-b + sd) / 2)]
+
+
+def tangents():
+    O, r, P = (0.0, 0.0), 6, (10.0, 0.0)
+    T1, T2, pt = tangent_lines(P, r)
+    assert (round(T1[0], 9), round(T1[1], 9)) == (3.6, 4.8) and pt == 8
+    assert abs(dist(P, T1) - 8) < 1e-9 and abs(dist(P, T2) - 8) < 1e-9
+    assert abs(angle_at(T1, O, P) - 90) < 1e-9 and abs(angle_at(T2, O, P) - 90) < 1e-9
+    half = angle_at(P, T1, O)
+    assert round(half, 2) == 36.87 and abs(half - angle_at(P, T2, O)) < 1e-9
+    s = Svg(600, 320, 'Two tangents from P, 10 from the centre of a circle of radius 6. Each touches at a right angle to '
+                      'the radius (OT ⊥ PT). The right triangles OT1P and OT2P are congruent by RHS, so both tangents '
+                      'are √(10² − 6²) = 8 long, and OP bisects the angle at P: 36.87° on each side')
+    f = Frame(s, 160, 160, 22)
+    f.circ(O, r, INK, 2)
+    for T, col in ((T1, BLUE), (T2, ORANGE)):
+        f.poly([O, T, P], col, 0.10, 1.5)
+        f.seg(P, T, col, 3)
+        f.corner(T, O, P, 10, col)
+    f.seg(O, P, GREY, 1.5, '5 4')
+    f.wedge(P, *interior(P, T1, O), 46, BLUE, '36.87°', 70, 11)
+    f.wedge(P, *interior(P, O, T2), 46, ORANGE, '36.87°', 70, 11)
+    for p, t, dx, dy in [(O, 'O', -12, 5), (P, 'P', 14, 5), (T1, 'T1', -6, -12), (T2, 'T2', -6, 20)]:
+        f.dot(p)
+        f.label(p, t, dx, dy, 14)
+    f.label(((T1[0] + P[0]) / 2, (T1[1] + P[1]) / 2), 'PT1 = 8', 10, -6, 12, BLUE, 'start')
+    f.label(((T2[0] + P[0]) / 2, (T2[1] + P[1]) / 2), 'PT2 = 8', 10, 16, 12, ORANGE, 'start')
+    f.label((T1[0] / 2, T1[1] / 2), 'r = 6', -10, 0, 12, INK, 'end')
+    f.label((8, 0), 'OP = 10', 0, 18, 12, GREY)
+    s.save('sweep-tangent-two-tangents.svg', OUT)
+
+    # alternate segment: r = 5, A at 180 (tangent vertical), B at 100
+    r = 5
+    A, B = on_circle(180, r), on_circle(100, r)
+    up = (A[0], A[1] + 1)
+    tc = angle_at(A, up, B)
+    Cs = [on_circle(t, r) for t in (250, 300, 350)]
+    assert round(tc, 6) == 40 and all(abs(angle_at(C, A, B) - 40) < 1e-9 for C in Cs)
+    s = Svg(560, 370, 'The alternate segment theorem. The tangent at A and the chord AB make an angle of 40°. Points C '
+                      'in the other (alternate) segment of the circle, at 250°, 300° and 350°, all see chord AB at the '
+                      'same 40°')
+    f = Frame(s, 250, 190, 26)
+    f.circ(O, r, INK, 2)
+    f.seg((A[0], -6), (A[0], 6), GREEN, 2.5)
+    f.label((A[0], 6), 'tangent at A', 0, -8, 12, GREEN)
+    f.seg(A, B, INK, 3)
+    for C, col in zip(Cs, (BLUE, ORANGE, PURPLE)):
+        f.seg(A, C, col, 1.3)
+        f.seg(B, C, col, 1.3)
+        f.wedge(C, *interior(C, A, B), 20, col)
+        f.dot(C, col)
+    f.wedge(A, *interior(A, up, B), 40, GREEN, '40°', 56)
+    f.label(Cs[1], '40° at every C', 0, 22, 12, ORANGE)
+    for p, t, dx, dy in [(A, 'A', -14, 16), (B, 'B', 0, -10)]:
+        f.dot(p)
+        f.label(p, t, dx, dy, 14)
+    s.text(470, 150, 'tangent–chord angle', 12, GREEN)
+    s.text(470, 172, '= angle in the', 12, INK)
+    s.text(470, 192, 'alternate segment', 12, INK)
+    s.save('sweep-tangent-alternate-segment.svg', OUT)
+
+    # power of a point: OP = 10, r = 6 -> 64 on every line
+    r, P = 6, (10.0, 0.0)
+    power = 10 ** 2 - r ** 2
+    sec = line_circle(P, (-1, 0), r)
+    pa, pb = dist(P, sec[0]), dist(P, sec[1])
+    other = line_circle(P, (-10, 3), r)
+    qa, qb = dist(P, other[0]), dist(P, other[1])
+    assert power == 64 and (round(pa, 9), round(pb, 9)) == (4, 16) and abs(qa * qb - 64) < 1e-9
+    assert (round(qa, 2), round(qb, 2)) == (4.31, 14.85)
+    s = Svg(640, 320, 'Power of a point. P is 10 from the centre of a circle of radius 6, so OP² − r² = 100 − 36 = 64. '
+                      'Every line through P gives the same product: the line through the centre meets the circle at 4 '
+                      'and 16 (4 × 16 = 64), a slanted line at 4.31 and 14.85 (4.31 × 14.85 ≈ 64, exactly 64 before rounding), and the tangent '
+                      'touches once at 8 (8 × 8 = 64)')
+    f = Frame(s, 160, 160, 18)
+    f.circ(O, r, INK, 2)
+    f.seg(P, sec[1], BLUE, 2.5)
+    f.seg(P, other[1], ORANGE, 2.5)
+    f.seg(P, T1, GREEN, 2.5)
+    for p, col in ((sec[0], BLUE), (sec[1], BLUE), (other[0], ORANGE), (other[1], ORANGE), (T1, GREEN), (P, INK)):
+        f.dot(p, col)
+    f.dot(O, GREY, 3)
+    f.label(P, 'P', 12, 5, 14)
+    f.label(O, 'O', 0, 16, 12, GREY)
+    for i, (t, col) in enumerate([('OP² − r² = 100 − 36 = 64', INK), ('4 × 16 = 64', BLUE),
+                                  ('4.31 × 14.85 ≈ 64', ORANGE), ('8 × 8 = 64  (tangent)', GREEN)]):
+        s.text(400, 100 + 34 * i, t, 14, col, 'start', 'bold')
+    s.save('sweep-tangent-power.svg', OUT)
+
+
+# ---------------- Coordinate geometry ----------------
+
+def grid(f, xr, yr, step=1, labels=True):
+    """Light grid and axes for a Frame over x in xr and y in yr (math units)."""
+    for x in range(xr[0], xr[1] + 1, step):
+        f.seg((x, yr[0]), (x, yr[1]), LIGHT, 1)
+        if labels and x:
+            f.label((x, 0), str(x), 0, 15, 10, GREY, 'middle', 'normal')
+    for y in range(yr[0], yr[1] + 1, step):
+        f.seg((xr[0], y), (xr[1], y), LIGHT, 1)
+        if labels and y:
+            f.label((0, y), str(y), -6, 4, 10, GREY, 'end', 'normal')
+    f.seg((xr[0], 0), (xr[1], 0), GREY, 1.5)
+    f.seg((0, yr[0]), (0, yr[1]), GREY, 1.5)
+
+
+def coordinate_geometry():
+    A, B = (1, 2), (7, 10)
+    run, rise = B[0] - A[0], B[1] - A[1]
+    M = ((A[0] + B[0]) / 2, (A[1] + B[1]) / 2)
+    assert (run, rise, dist(A, B), M, Fr(rise, run)) == (6, 8, 10, (4, 6), Fr(4, 3))
+    s = Svg(560, 360, 'Distance, midpoint and gradient for A(1, 2) and B(7, 10). The run is 7 − 1 = 6 and the rise is '
+                      '10 − 2 = 8, so AB = √(6² + 8²) = 10 by Pythagoras, the midpoint is M(4, 6), the average of the '
+                      'coordinates, and the gradient is rise / run = 8 / 6 = 4/3')
+    f = Frame(s, 50, 320, 27)
+    grid(f, (0, 8), (0, 11))
+    f.seg(A, (B[0], A[1]), ORANGE, 2.5, '6 4')
+    f.seg((B[0], A[1]), B, GREEN, 2.5, '6 4')
+    f.seg(A, B, BLUE, 3)
+    f.corner((B[0], A[1]), A, B, 10)
+    f.label((4, 2), 'run = 6', 0, -8, 12, ORANGE)
+    f.label((7, 6), 'rise = 8', 8, 4, 12, GREEN, 'start')
+    f.label((3, 7), 'AB = 10', -4, -4, 13, BLUE, 'end')
+    for p, t, dx, dy, col in [(A, 'A(1, 2)', 8, 22, INK), (B, 'B(7, 10)', -8, -8, INK), (M, 'M(4, 6)', 10, 14, PURPLE)]:
+        f.dot(p, col, 5)
+        f.label(p, t, dx, dy, 13, col, 'end' if t[0] == 'B' else 'start')
+    s.text(420, 90, 'AB = √(6² + 8²) = 10', 14, BLUE, 'start', 'bold')
+    s.text(420, 120, 'M = ((1+7)/2, (2+10)/2)', 13, PURPLE, 'start', 'bold')
+    s.text(420, 140, '   = (4, 6)', 13, PURPLE, 'start', 'bold')
+    s.text(420, 170, 'm = 8 / 6 = 4/3', 14, GREEN, 'start', 'bold')
+    s.save('sweep-coord-distance-midpoint-gradient.svg', OUT)
+
+    # perpendicular gradients: m1 = 2, m2 = -1/2
+    m1, m2 = Fr(2), Fr(-1, 2)
+    u, v = (1, m1), (1, m2)
+    assert m1 * m2 == -1 and u[0] * v[0] + u[1] * v[1] == 0
+    s = Svg(560, 330, 'Perpendicular gradients. The line y = 2x has direction (1, 2): one across, two up. The line '
+                      'y = −x/2 has direction (1, −1/2). Their dot product is 1 × 1 + 2 × (−1/2) = 0, so they meet at '
+                      '90°, and the gradients multiply to 2 × (−1/2) = −1')
+    f = Frame(s, 200, 175, 34)
+    grid(f, (-4, 4), (-4, 4))
+    f.seg((-2, -4), (2, 4), BLUE, 2.5)
+    f.seg((-4, 2), (4, -2), ORANGE, 2.5)
+    arrow(s, *f.P((0, 0)), *f.P((1, 2)), BLUE, 3)
+    arrow(s, *f.P((0, 0)), *f.P((1, -0.5)), ORANGE, 3)
+    f.corner((0, 0), (1, 2), (1, -0.5), 12)
+    f.label((2, 4), 'y = 2x', 8, 10, 13, BLUE, 'start')
+    f.label((4, -2), 'y = −x/2', 0, 18, 13, ORANGE, 'end')
+    f.label((1, 2), '(1, 2)', 8, 0, 12, BLUE, 'start')
+    f.label((1, -0.5), '(1, −½)', 4, 24, 12, ORANGE, 'start')
+    s.text(410, 120, 'dot product', 12, GREY, 'start')
+    s.text(410, 145, '1·1 + 2·(−½) = 0', 14, INK, 'start', 'bold')
+    s.text(410, 185, 'm₁ m₂ = 2 × (−½)', 14, INK, 'start', 'bold')
+    s.text(410, 210, '= −1', 16, GREEN, 'start', 'bold')
+    s.save('sweep-coord-perpendicular.svg', OUT)
+
+    # distance from a point to 3x - 4y = 0
+    a, b, c = 3, -4, 0
+    pts = [(0, 5), (-3, 4), (8, 6)]
+    ds = [abs(a * x + b * y + c) / math.hypot(a, b) for x, y in pts]
+    assert ds == [4, 5, 0]
+    s = Svg(660, 330, 'Distance from a point to the line 3x − 4y = 0, the line through (0, 0) and (4, 3). For (0, 5): '
+                      '|0 − 20| / √(9 + 16) = 20 / 5 = 4. For (−3, 4): |−9 − 16| / 5 = 25 / 5 = 5. For (8, 6): '
+                      '|24 − 24| / 5 = 0, it is on the line. The distance is measured along the perpendicular, the '
+                      'shortest way')
+    f = Frame(s, 170, 230, 24)
+    grid(f, (-6, 9), (-2, 7), 1, False)
+    for x in (-5, 5):
+        f.label((x, 0), str(x), 0, 15, 10, GREY, 'middle', 'normal')
+    f.label((0, 5), '5', -6, 4, 10, GREY, 'end', 'normal')
+    f.seg((-2.67, -2), (9, 6.75), INK, 2.5)
+    f.label((6, 4.5), '3x − 4y = 0', 12, 16, 13, INK, 'start')
+    for (x, y), d, col in zip(pts, ds, (BLUE, ORANGE, GREEN)):
+        k = (a * x + b * y + c) / (a * a + b * b)
+        foot = (x - k * a, y - k * b)
+        if d:
+            f.seg((x, y), foot, col, 2.5, '5 3')
+            f.corner(foot, (x, y), (9, 6.75), 9, col)
+            f.label(((x + foot[0]) / 2, (y + foot[1]) / 2), f'd = {d:g}', -14, -6, 13, col, 'end')
+        f.dot((x, y), col, 5)
+        f.label((x, y), f'({x}, {y})'.replace('-', '−'), -10 if d == 0 else 8, -8, 12, col, 'end' if d == 0 else 'start')
+    s.text(410, 90, 'd = |ax₀ + by₀ + c| / √(a² + b²)', 13, INK, 'start', 'bold')
+    s.text(410, 120, '(0, 5): 20 / 5 = 4', 13, BLUE, 'start', 'bold')
+    s.text(410, 145, '(−3, 4): 25 / 5 = 5', 13, ORANGE, 'start', 'bold')
+    s.text(410, 170, '(8, 6): 0 / 5 = 0', 13, GREEN, 'start', 'bold')
+    s.save('sweep-coord-point-line-distance.svg', OUT)
+
+    # line meets circle x^2 + y^2 = 10, lines y = 3x + c: disc = 400 - 4c^2
+    R2 = 10
+    cases = []
+    for cc in (2, 10, 12):
+        A2, B2, C2 = 1 + 9, 6 * cc, cc * cc - R2
+        disc = B2 * B2 - 4 * A2 * C2
+        cases.append(disc)
+    assert cases == [384, 0, -176]
+    tx = -6 * 10 / 20
+    assert (tx, 3 * tx + 10) == (-3, 1)
+    xs = [(-12 + s_ * math.sqrt(384)) / 20 for s_ in (-1, 1)]
+    assert all(abs(x * x + (3 * x + 2) ** 2 - 10) < 1e-9 for x in xs)
+    s = Svg(600, 360, 'A line meeting a circle. Put y = 3x + c into x² + y² = 10 to get 10x² + 6cx + c² − 10 = 0, whose '
+                      'discriminant is 400 − 4c². For c = 2 it is 384 > 0: two crossing points. For c = 10 it is 0: '
+                      'one point, (−3, 1), a tangent. For c = 12 it is −176 < 0: the line misses')
+    f = Frame(s, 250, 220, 36)
+    grid(f, (-5, 3), (-4, 3), 1, False)
+    f.circ((0, 0), math.sqrt(R2), INK, 2.5)
+    for cc, col, lab in ((2, BLUE, 'c = 2: disc 384, two points'), (10, GREEN, 'c = 10: disc 0, tangent'),
+                         (12, RED, 'c = 12: disc −176, misses')):
+        x0, x1 = (-4 - cc) / 3, (3 - cc) / 3
+        x0, x1 = max(x0, -5), min(x1, 3)
+        f.seg((x0, 3 * x0 + cc), (x1, 3 * x1 + cc), col, 2.5)
+    for x in xs:
+        f.dot((x, 3 * x + 2), BLUE, 5)
+    f.dot((-3, 1), GREEN, 6)
+    f.label((-3, 1), '(−3, 1)', 10, 16, 12, GREEN, 'start')
+    for i, (t, col) in enumerate([('c = 2: 384 → 2 points', BLUE), ('c = 10: 0 → tangent', GREEN),
+                                  ('c = 12: −176 → misses', RED)]):
+        s.text(410, 110 + 30 * i, t, 13, col, 'start', 'bold')
+    s.text(410, 80, 'disc = 400 − 4c²', 14, INK, 'start', 'bold')
+    s.save('sweep-coord-line-circle.svg', OUT)
+
+    # rhombus proof with p = 3, q = 4, s = 5
+    p, q, sd = 3, 4, 5
+    A, B, C, D = (0, 0), (p, q), (p + sd, q), (sd, 0)
+    assert p * p + q * q == sd * sd and all(dist(*e) == 5 for e in ((A, B), (B, C), (C, D), (D, A)))
+    mid1, mid2 = ((A[0] + C[0]) / 2, (A[1] + C[1]) / 2), ((B[0] + D[0]) / 2, (B[1] + D[1]) / 2)
+    mac, mbd = Fr(C[1] - A[1], C[0] - A[0]), Fr(D[1] - B[1], D[0] - B[0])
+    assert mid1 == mid2 == (4, 2) and (mac, mbd, mac * mbd) == (Fr(1, 2), Fr(-2), -1)
+    s = Svg(560, 300, 'The coordinate proof on a real rhombus: p = 3, q = 4, s = 5 gives A(0, 0), B(3, 4), C(8, 4), '
+                      'D(5, 0), all sides 5. Both diagonals have midpoint (4, 2), so they bisect each other. Their '
+                      'gradients are 4/8 = 1/2 and −4/2 = −2, which multiply to −1, so they cross at 90°')
+    f = Frame(s, 50, 250, 38)
+    grid(f, (0, 9), (0, 5), 1, False)
+    f.poly([A, B, C, D], BLUE, 0.10)
+    f.seg(A, C, ORANGE, 2.5)
+    f.seg(B, D, GREEN, 2.5)
+    f.corner((4, 2), C, B, 10)
+    for pt, t, dx, dy in [(A, 'A(0, 0)', -4, 18), (B, 'B(3, 4)', -4, -10), (C, 'C(8, 4)', 4, -10), (D, 'D(5, 0)', 6, 18)]:
+        f.dot(pt)
+        f.label(pt, t, dx, dy, 12, INK, 'start' if t[0] in 'ACD' else 'end')
+    f.dot((4, 2), PURPLE, 5)
+    f.label((4, 2), '(4, 2)', 10, 18, 12, PURPLE, 'start')
+    s.text(430, 110, 'AC: 4/8 = ½', 13, ORANGE, 'start', 'bold')
+    s.text(430, 135, 'BD: −4/2 = −2', 13, GREEN, 'start', 'bold')
+    s.text(430, 165, '½ × (−2) = −1', 14, INK, 'start', 'bold')
+    s.text(430, 195, 'both midpoints (4, 2)', 12, PURPLE, 'start', 'bold')
+    s.save('sweep-coord-rhombus.svg', OUT)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     number_systems()
@@ -951,4 +1699,10 @@ if __name__ == '__main__':
     combinatorics()
     graphs()
     number_theory()
+    angles_parallel()
+    triangles()
+    constructions()
+    circle_theorems()
+    tangents()
+    coordinate_geometry()
     print('maths sweep: all numbers checked, pictures written')

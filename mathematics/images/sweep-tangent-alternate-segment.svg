@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 370" width="560" height="370" role="img">
+<title>The alternate segment theorem. The tangent at A and the chord AB make an angle of 40°. Points C in the other (alternate) segment of the circle, at 250°, 300° and 350°, all see chord AB at the same 40°</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="250.0" cy="190.0" r="130.0" fill="none" stroke="#1f2933" stroke-width="2"/>
+<line x1="120.0" y1="346.0" x2="120.0" y2="34.0" stroke="#059669" stroke-width="2.5"/>
+<text x="120.0" y="26.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">tangent at A</text>
+<line x1="120.0" y1="190.0" x2="227.4" y2="62.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="120.0" y1="190.0" x2="205.5" y2="312.2" stroke="#2563eb" stroke-width="1.3"/>
+<line x1="227.4" y1="62.0" x2="205.5" y2="312.2" stroke="#2563eb" stroke-width="1.3"/>
+<path d="M 205.5 312.2 L 207.3 292.2 A 20 20 0 0 0 194.1 295.8 Z" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb" stroke-width="1.5"/>
+<circle cx="205.5" cy="312.2" r="4" fill="#2563eb" stroke="none"/>
+<line x1="120.0" y1="190.0" x2="315.0" y2="302.6" stroke="#f59e0b" stroke-width="1.3"/>
+<line x1="227.4" y1="62.0" x2="315.0" y2="302.6" stroke="#f59e0b" stroke-width="1.3"/>
+<path d="M 315.0 302.6 L 308.2 283.8 A 20 20 0 0 0 297.7 292.6 Z" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="1.5"/>
+<circle cx="315.0" cy="302.6" r="4" fill="#f59e0b" stroke="none"/>
+<line x1="120.0" y1="190.0" x2="378.0" y2="212.6" stroke="#7c3aed" stroke-width="1.3"/>
+<line x1="227.4" y1="62.0" x2="378.0" y2="212.6" stroke="#7c3aed" stroke-width="1.3"/>
+<path d="M 378.0 212.6 L 363.9 198.4 A 20 20 0 0 0 358.1 210.8 Z" fill="#7c3aed" fill-opacity="0.25" stroke="#7c3aed" stroke-width="1.5"/>
+<circle cx="378.0" cy="212.6" r="4" fill="#7c3aed" stroke="none"/>
+<path d="M 120.0 190.0 L 145.7 159.4 A 40 40 0 0 0 120.0 150.0 Z" fill="#059669" fill-opacity="0.25" stroke="#059669" stroke-width="1.5"/>
+<text x="139.2" y="141.4" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">40°</text>
+<text x="315.0" y="324.6" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">40° at every C</text>
+<circle cx="120.0" cy="190.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="106.0" y="206.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<circle cx="227.4" cy="62.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="227.4" y="52.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<text x="470.0" y="150.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">tangent–chord angle</text>
+<text x="470.0" y="172.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">= angle in the</text>
+<text x="470.0" y="192.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">alternate segment</text>
+</svg>

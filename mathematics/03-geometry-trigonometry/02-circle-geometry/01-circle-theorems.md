@@ -134,6 +134,20 @@ $$
 
 Opposite angles of a cyclic quadrilateral are **supplementary**. The converse also holds and is often the more useful direction: if a quadrilateral's opposite angles sum to $180°$, its four vertices lie on a circle.
 
+## Seeing the central angle theorem
+<!-- bite: 024034c6-64cb-4d6a-9a4e-0d7d0d67cb09 -->
+
+![The central angle theorem on a circle of radius 5. Chord AB subtends 140° at the centre O and 70° at P on the major arc. The proof: PO extended to Q splits it into two isosceles triangles, OAP with base angles a = 50° and OBP with b = 20°. The exterior angles at O are 2a = 100° and 2b = 40°, which add to 140° = 2 × 70°](../../images/sweep-circle-central-angle.svg)
+
+This is the proof, drawn on the lab's circle (radius $5$, $A$ at $200°$, $B$ at $340°$) with $P$ at $120°$. The line $PO$ carried on to $Q$ splits the picture into two isosceles triangles: blue with base angles $a = 50°$, orange with $b = 20°$. At $P$ the angle is $a + b = 70°$. At $O$ the exterior angles are $2a = 100°$ and $2b = 40°$, together $140°$, twice $70°$.
+
+## Seeing the three corollaries
+<!-- bite: 37f7a188-e0e0-4888-ab47-9aa4c74f5aae -->
+
+![The three corollaries of the central angle theorem, each on a circle of radius 5. Left: every point on the circle sees the diameter at 90°. Middle: P at 30°, 60°, 90° and 120° round the arc all see chord AB at the same 70°. Right: the cyclic quadrilateral has angles 100°, 95°, 80°, 85°, so opposite pairs add to 180°](../../images/sweep-circle-corollaries.svg)
+
+Left: the chord is a diameter, so the central angle is $180°$ and every point on the circle sees it at $90°$. Middle: $P$ at $30°$, $60°$, $90°$ and $120°$ all see chord $AB$ at the same $70°$, half of $140°$. Right: the lab's cyclic quadrilateral has angles $100°$, $95°$, $80°$, $85°$, and opposite pairs add to $180°$.
+
 ## 4. Chords and the centre
 <!-- bite: 8d87b8c9-be43-4b4c-bdab-1da2e0d967b2 -->
 
@@ -156,6 +170,13 @@ Two consequences follow immediately:
 
 > [!TIP]
 > **Predict before running the lab.** A chord of length $6$ sits in a circle of radius $5$. Another chord of the same circle is $8$ long. Which is closer to the centre, and by how much? Work it out before opening the answers.
+
+## Seeing chords and the centre
+<!-- bite: ff62b897-17bb-4fa1-a228-58389d0fe020 -->
+
+![Chords and the centre in a circle of radius 13. The perpendicular from O cuts each chord in half, and r² = d² + ℓ². A chord of 10 (half 5) sits d = 12 from O; a chord of 24 (half 12) sits d = 5 from O; the chord of 26 passes through O, d = 0: the diameter. Longer chord, closer to the centre](../../images/sweep-circle-chords.svg)
+
+This circle has radius $13$ (different numbers from the prediction above, so try that first). Each dashed line from $O$ meets its chord at $90°$ and cuts it in half, making a right triangle with $r^2 = d^2 + \ell^2$. The chord of $10$ (half $5$) sits $12$ away; the chord of $24$ (half $12$) sits only $5$ away; the chord of $26$ goes through $O$. Longer chord, closer to the centre.
 
 ## Worked example — runnable
 <!-- bite: 328da75b-775b-4066-8edd-4a59130573f3 -->

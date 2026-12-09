@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="600" height="360" role="img">
+<title>A line meeting a circle. Put y = 3x + c into x² + y² = 10 to get 10x² + 6cx + c² − 10 = 0, whose discriminant is 400 − 4c². For c = 2 it is 384 > 0: two crossing points. For c = 10 it is 0: one point, (−3, 1), a tangent. For c = 12 it is −176 < 0: the line misses</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="364.0" x2="70.0" y2="112.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="106.0" y1="364.0" x2="106.0" y2="112.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="142.0" y1="364.0" x2="142.0" y2="112.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="178.0" y1="364.0" x2="178.0" y2="112.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="214.0" y1="364.0" x2="214.0" y2="112.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="250.0" y1="364.0" x2="250.0" y2="112.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="286.0" y1="364.0" x2="286.0" y2="112.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="322.0" y1="364.0" x2="322.0" y2="112.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="358.0" y1="364.0" x2="358.0" y2="112.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="70.0" y1="364.0" x2="358.0" y2="364.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="70.0" y1="328.0" x2="358.0" y2="328.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="70.0" y1="292.0" x2="358.0" y2="292.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="70.0" y1="256.0" x2="358.0" y2="256.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="70.0" y1="220.0" x2="358.0" y2="220.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="70.0" y1="184.0" x2="358.0" y2="184.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="70.0" y1="148.0" x2="358.0" y2="148.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="70.0" y1="112.0" x2="358.0" y2="112.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="70.0" y1="220.0" x2="358.0" y2="220.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="250.0" y1="364.0" x2="250.0" y2="112.0" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="250.0" cy="220.0" r="113.8" fill="none" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="178.0" y1="364.0" x2="262.0" y2="112.0" stroke="#2563eb" stroke-width="2.5"/>
+<line x1="82.0" y1="364.0" x2="166.0" y2="112.0" stroke="#059669" stroke-width="2.5"/>
+<line x1="70.0" y1="328.0" x2="142.0" y2="112.0" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="193.1" cy="318.6" r="5" fill="#2563eb" stroke="none"/>
+<circle cx="263.7" cy="107.0" r="5" fill="#2563eb" stroke="none"/>
+<circle cx="142.0" cy="184.0" r="6" fill="#059669" stroke="none"/>
+<text x="152.0" y="200.0" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(−3, 1)</text>
+<text x="410.0" y="110.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">c = 2: 384 → 2 points</text>
+<text x="410.0" y="140.0" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">c = 10: 0 → tangent</text>
+<text x="410.0" y="170.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">c = 12: −176 → misses</text>
+<text x="410.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">disc = 400 − 4c²</text>
+</svg>

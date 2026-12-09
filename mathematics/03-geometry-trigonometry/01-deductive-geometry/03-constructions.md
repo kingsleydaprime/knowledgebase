@@ -120,6 +120,27 @@ $$
 
 and every sum and difference of them — $75° = 60° + 15°$, $105° = 60° + 45°$, and so on.
 
+## Seeing the perpendicular bisector
+<!-- bite: 8a98301f-ddda-471b-b367-924f296285d5 -->
+
+![Perpendicular bisector of AB, with A and B 6 apart. Arcs of the same radius 4 from A and from B cross at P and Q. AP = BP = AQ = BQ = 4, so APBQ is a rhombus, and PQ cuts AB at its midpoint M (AM = MB = 3) at 90°](../../images/sweep-geo-perp-bisector.svg)
+
+Here $A$ and $B$ are $6$ apart and both arcs have radius $4$ (more than half of $6$). They cross at $P$ and $Q$. Every dashed side is $4$, so $APBQ$ is a rhombus, and the green line $PQ$ cuts $AB$ into $3$ and $3$ at a right angle. Pick radius $5$ instead and $P$ and $Q$ move, but the green line stays put.
+
+## Seeing the angle bisector
+<!-- bite: 759901a4-ff64-42da-a6c3-b2d855de72d6 -->
+
+![Bisecting a 70° angle at V. An arc from V cuts the arms at X and Y (VX = VY). Equal arcs from X and Y meet at Z (XZ = YZ). VZ is shared, so triangles VXZ and VYZ are congruent by SSS and VZ splits the angle into 35° and 35°](../../images/sweep-geo-angle-bisector.svg)
+
+The angle at $V$ is $70°$. The grey arc gives $VX = VY$. The blue and orange arcs are the same size, so $XZ = YZ$. With $VZ$ shared, the two triangles match side for side (SSS), so the green line splits $70°$ into $35°$ and $35°$.
+
+## Seeing the angles you can build
+<!-- bite: a37d8d67-be16-4ed4-8f27-2839497edf04 -->
+
+![The angles a compass and straightedge can make. Left: the arc from A through B and the arc from B through A meet at C, so AB = AC = BC and every angle is 60°. Right: bisecting halves an angle, giving 60, 30, 15, 7.5 and, from the perpendicular bisector, 90, 45, 22.5; sums such as 75 = 60 + 15 and 105 = 60 + 45 follow](../../images/sweep-geo-constructible-angles.svg)
+
+Left: the arc from $A$ through $B$ and the arc from $B$ through $A$ meet at $C$, so all three sides are the same length and every angle is $60°$. Right: bisecting halves an angle. Starting from $60°$ you get $30°$, $15°$, $7.5°$; starting from the right angle of the perpendicular bisector you get $45°$, $22.5°$. Add or subtract them for more, such as $75° = 60° + 15°$.
+
 ## 4. Worked example — runnable
 <!-- bite: d3dbc2b7-a9fd-4cb3-92d8-48d30f72995e -->
 
