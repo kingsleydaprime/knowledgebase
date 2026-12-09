@@ -1,0 +1,51 @@
+<svg role="img" width="333pt" height="362pt"
+ viewBox="0.00 0.00 333.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>The route through the vault for frontend: first web page and JavaScript, components and state, styling, accessibility and performance, React and Next.js, then design and motion or backend and databases</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 315.25,-344 315.25,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M273.62,-326C273.62,-326 23.62,-326 23.62,-326 17.62,-326 11.62,-320 11.62,-314 11.62,-314 11.62,-302 11.62,-302 11.62,-296 17.62,-290 23.62,-290 23.62,-290 273.62,-290 273.62,-290 279.62,-290 285.62,-296 285.62,-302 285.62,-302 285.62,-314 285.62,-314 285.62,-320 279.62,-326 273.62,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="148.62" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Your first web page, HTML, CSS, JavaScript</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M252.62,-268C252.62,-268 44.62,-268 44.62,-268 38.62,-268 32.62,-262 32.62,-256 32.62,-256 32.62,-244 32.62,-244 32.62,-238 38.62,-232 44.62,-232 44.62,-232 252.62,-232 252.62,-232 258.62,-232 264.62,-238 264.62,-244 264.62,-244 264.62,-256 264.62,-256 264.62,-262 258.62,-268 252.62,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="148.62" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Components, state and data fetching</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M148.62,-289.59C148.62,-286.56 148.62,-283.34 148.62,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="152.13,-280.11 148.63,-270.11 145.13,-280.11 152.13,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M251.82,-210C251.82,-210 45.43,-210 45.43,-210 39.43,-210 33.42,-204 33.42,-198 33.42,-198 33.42,-186 33.42,-186 33.42,-180 39.42,-174 45.42,-174 45.42,-174 251.82,-174 251.82,-174 257.82,-174 263.82,-180 263.82,-186 263.82,-186 263.82,-198 263.82,-198 263.82,-204 257.82,-210 251.82,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="148.62" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Styling, accessibility, performance</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M148.62,-231.59C148.62,-228.56 148.62,-225.34 148.62,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="152.13,-222.11 148.63,-212.11 145.13,-222.11 152.13,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M251.82,-152C251.82,-152 45.43,-152 45.43,-152 39.43,-152 33.42,-146 33.42,-140 33.42,-140 33.42,-128 33.42,-128 33.42,-122 39.42,-116 45.42,-116 45.42,-116 251.82,-116 251.82,-116 257.82,-116 263.82,-122 263.82,-128 263.82,-128 263.82,-140 263.82,-140 263.82,-146 257.82,-152 251.82,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="148.62" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">React and Next.js</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M148.62,-173.59C148.62,-170.56 148.62,-167.34 148.62,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="152.13,-164.11 148.63,-154.11 145.13,-164.11 152.13,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M285.25,-94C285.25,-94 12,-94 12,-94 6,-94 0,-88 0,-82 0,-82 0,-70 0,-70 0,-64 6,-58 12,-58 12,-58 285.25,-58 285.25,-58 291.25,-58 297.25,-64 297.25,-70 297.25,-70 297.25,-82 297.25,-82 297.25,-88 291.25,-94 285.25,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="148.62" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Then one: design and motion (design engineer)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M148.62,-115.59C148.62,-112.56 148.62,-109.34 148.62,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="152.13,-106.11 148.63,-96.11 145.13,-106.11 152.13,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M251.82,-36C251.82,-36 45.43,-36 45.43,-36 39.43,-36 33.42,-30 33.42,-24 33.42,-24 33.42,-12 33.42,-12 33.42,-6 39.42,0 45.42,0 45.42,0 251.82,0 251.82,0 257.82,0 263.82,-6 263.82,-12 263.82,-12 263.82,-24 263.82,-24 263.82,-30 257.82,-36 251.82,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="148.62" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">or: backend, databases (full&#45;stack)</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M148.62,-57.59C148.62,-54.56 148.62,-51.34 148.62,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="152.13,-48.11 148.63,-38.11 145.13,-48.11 152.13,-48.11"/>
+</g>
+</g>
+</svg>

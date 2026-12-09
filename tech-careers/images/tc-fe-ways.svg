@@ -1,0 +1,32 @@
+<svg role="img" width="467pt" height="120pt"
+ viewBox="0.00 0.00 467.00 120.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two ways forward from pure frontend: deeper into design (design engineer) or wider into the system (full-stack, backend or AI engineer)</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 105.9)">
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-105.9 452.15,-105.9 452.15,14.4 -14.4,14.4"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="black" d="M118.75,-63.5C118.75,-63.5 12,-63.5 12,-63.5 6,-63.5 0,-57.5 0,-51.5 0,-51.5 0,-39 0,-39 0,-33 6,-27 12,-27 12,-27 118.75,-27 118.75,-27 124.75,-27 130.75,-33 130.75,-39 130.75,-39 130.75,-51.5 130.75,-51.5 130.75,-57.5 124.75,-63.5 118.75,-63.5"/>
+<text xml:space="preserve" text-anchor="middle" x="65.38" y="-48.1" font-family="Helvetica,sans-Serif" font-size="12.00">frontend developer</text>
+<text xml:space="preserve" text-anchor="middle" x="65.38" y="-33.85" font-family="Helvetica,sans-Serif" font-size="12.00">(HTML, CSS, React)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="black" d="M423.12,-91.5C423.12,-91.5 323.88,-91.5 323.88,-91.5 317.88,-91.5 311.88,-85.5 311.88,-79.5 311.88,-79.5 311.88,-67 311.88,-67 311.88,-61 317.88,-55 323.88,-55 323.88,-55 423.12,-55 423.12,-55 429.12,-55 435.12,-61 435.12,-67 435.12,-67 435.12,-79.5 435.12,-79.5 435.12,-85.5 429.12,-91.5 423.12,-91.5"/>
+<text xml:space="preserve" text-anchor="middle" x="373.5" y="-76.1" font-family="Helvetica,sans-Serif" font-size="12.00">design engineer</text>
+<text xml:space="preserve" text-anchor="middle" x="373.5" y="-61.85" font-family="Helvetica,sans-Serif" font-size="12.00">code + taste in UI</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#6b7280" d="M130.92,-51.15C180.42,-55.68 248.73,-61.93 300.08,-66.63"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="299.65,-70.1 309.92,-67.53 300.28,-63.13 299.65,-70.1"/>
+<text xml:space="preserve" text-anchor="middle" x="220" y="-68.94" font-family="Times,serif" font-size="14.00"> &#160;go deeper into design</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="black" d="M425.75,-36.5C425.75,-36.5 321.25,-36.5 321.25,-36.5 315.25,-36.5 309.25,-30.5 309.25,-24.5 309.25,-24.5 309.25,-12 309.25,-12 309.25,-6 315.25,0 321.25,0 321.25,0 425.75,0 425.75,0 431.75,0 437.75,-6 437.75,-12 437.75,-12 437.75,-24.5 437.75,-24.5 437.75,-30.5 431.75,-36.5 425.75,-36.5"/>
+<text xml:space="preserve" text-anchor="middle" x="373.5" y="-21.1" font-family="Helvetica,sans-Serif" font-size="12.00">full&#45;stack, backend</text>
+<text xml:space="preserve" text-anchor="middle" x="373.5" y="-6.85" font-family="Helvetica,sans-Serif" font-size="12.00">or AI engineer</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#6b7280" d="M131.09,-36.67C137.06,-35.98 143.01,-35.33 148.75,-34.75 198.2,-29.78 253.94,-25.66 297.42,-22.79"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="297.51,-26.29 307.26,-22.14 297.05,-19.3 297.51,-26.29"/>
+<text xml:space="preserve" text-anchor="middle" x="220" y="-37.95" font-family="Times,serif" font-size="14.00"> &#160;go wider into the system</text>
+</g>
+</g>
+</svg>

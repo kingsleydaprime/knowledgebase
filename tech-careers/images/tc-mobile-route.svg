@@ -1,0 +1,51 @@
+<svg role="img" width="405pt" height="362pt"
+ viewBox="0.00 0.00 405.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>The route through the vault for mobile: fundamentals, what makes mobile different, lifecycle and UI, offline data and networking, performance and release, then one framework deeply</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 387.25,-344 387.25,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M287.82,-326C287.82,-326 81.43,-326 81.43,-326 75.43,-326 69.42,-320 69.42,-314 69.42,-314 69.42,-302 69.42,-302 69.42,-296 75.42,-290 81.42,-290 81.42,-290 287.82,-290 287.82,-290 293.82,-290 299.82,-296 299.82,-302 299.82,-302 299.82,-314 299.82,-314 299.82,-320 293.82,-326 287.82,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="184.62" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Programming Fundamentals, Git</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M323.88,-268C323.88,-268 45.38,-268 45.38,-268 39.38,-268 33.38,-262 33.38,-256 33.38,-256 33.38,-244 33.38,-244 33.38,-238 39.38,-232 45.38,-232 45.38,-232 323.88,-232 323.88,-232 329.88,-232 335.88,-238 335.88,-244 335.88,-244 335.88,-256 335.88,-256 335.88,-262 329.88,-268 323.88,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="184.62" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Mobile: what makes it different, the two platforms</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M184.62,-289.59C184.62,-286.56 184.62,-283.34 184.62,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="188.13,-280.11 184.63,-270.11 181.13,-280.11 188.13,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M301.38,-210C301.38,-210 67.88,-210 67.88,-210 61.88,-210 55.88,-204 55.88,-198 55.88,-198 55.88,-186 55.88,-186 55.88,-180 61.88,-174 67.88,-174 67.88,-174 301.38,-174 301.38,-174 307.38,-174 313.38,-180 313.38,-186 313.38,-186 313.38,-198 313.38,-198 313.38,-204 307.38,-210 301.38,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="184.62" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Lifecycle, declarative UI, state, navigation</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M184.62,-231.59C184.62,-228.56 184.62,-225.34 184.62,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="188.13,-222.11 184.63,-212.11 181.13,-222.11 188.13,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M288.25,-152C288.25,-152 81,-152 81,-152 75,-152 69,-146 69,-140 69,-140 69,-128 69,-128 69,-122 75,-116 81,-116 81,-116 288.25,-116 288.25,-116 294.25,-116 300.25,-122 300.25,-128 300.25,-128 300.25,-140 300.25,-140 300.25,-146 294.25,-152 288.25,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="184.62" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Offline data, networking, permissions</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M184.62,-173.59C184.62,-170.56 184.62,-167.34 184.62,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="188.13,-164.11 184.63,-154.11 181.13,-164.11 188.13,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M287.82,-94C287.82,-94 81.43,-94 81.43,-94 75.43,-94 69.42,-88 69.42,-82 69.42,-82 69.42,-70 69.42,-70 69.42,-64 75.42,-58 81.42,-58 81.42,-58 287.82,-58 287.82,-58 293.82,-58 299.82,-64 299.82,-70 299.82,-70 299.82,-82 299.82,-82 299.82,-88 293.82,-94 287.82,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="184.62" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Performance, security, release</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M184.62,-115.59C184.62,-112.56 184.62,-109.34 184.62,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="188.13,-106.11 184.63,-96.11 181.13,-106.11 188.13,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M357.25,-36C357.25,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 357.25,0 357.25,0 363.25,0 369.25,-6 369.25,-12 369.25,-12 369.25,-24 369.25,-24 369.25,-30 363.25,-36 357.25,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="184.62" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">One framework deeply: Android, iOS, Flutter or React Native</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M184.62,-57.59C184.62,-54.56 184.62,-51.34 184.62,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="188.13,-48.11 184.63,-38.11 181.13,-48.11 188.13,-48.11"/>
+</g>
+</g>
+</svg>

@@ -96,6 +96,101 @@ def lesson02():
     flowchart(stages, 'tc-swe-route.svg', 'The route through the vault to a software engineering job: fundamentals and Git, data structures, one of frontend or backend with databases, software engineering, DevOps and AI, then architecture', OUT)
 
 
+def day(name, title, heading, slots, footer):
+    """slots: (time, label with \\n, hours, colour)."""
+    s = Svg(760, 250, title)
+    s.text(380, 26, heading, size=16, weight='bold')
+    x, k = 30, 88
+    assert abs(sum(h for _, _, h, _ in slots) - 8) < 1e-9     # a working day fills the picture
+    for t, label, hours, col in slots:
+        w = hours * k
+        s.rect(x, 60, w - 4, 110, col, opacity=0.2, stroke=col)
+        s.text(x + 4, 54, t, size=11, color=GREY, anchor='start')
+        for j, line in enumerate(label.split('\n')):
+            s.text(x + (w - 4) / 2, 110 + j * 16, line, size=12, weight='bold')
+        x += w
+    s.text(380, 210, footer, size=12, color=GREY)
+    s.save(name, OUT)
+
+
+def lesson03():
+    # Indeed Hiring Lab, "The US Tech Hiring Freeze Continues" (30 July 2025): early 2020 to early 2025.
+    swe, specialised, ml = -49, -60, 59        # web, iOS, Android, Java, .NET: "all down by over 60%" (60 = the floor)
+    assert specialised < swe < 0 < ml
+    bars('tc-indeed-titles.svg',
+         'Indeed Hiring Lab: from early 2020 to early 2025 US postings for software engineers fell 49%, for web, iOS and Android developers more than 60%, while machine learning engineer postings rose 59%',
+         'US job postings, early 2020 to early 2025 (Indeed Hiring Lab)',
+         [('software engineer', swe, BLUE), ('web, iOS, Android developer', specialised, RED), ('machine learning engineer', ml, GREEN)],
+         unit='%', maxv=65, note='web, iOS and Android: "down by over 60%" (drawn at 60, the least it fell); bars show size, sign shows direction')
+    day('tc-fe-day.svg',
+        'One normal day for a design engineer: stand-up, building a screen from a design, an accessibility and performance check, a session with the designer, polishing animation',
+        'A normal day for a design engineer',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'build a screen\nfrom the design', 2.5, BLUE), ('12:00', 'lunch', 1, GREY),
+         ('13:00', 'accessibility and\nspeed check', 1.5, ORANGE), ('14:30', 'session with\nthe designer', 1, GREEN), ('15:30', 'polish the\nmotion', 1.5, BLUE)],
+        'the code is half the job; the other half is judging whether it looks and feels right')
+    src = '''digraph { rankdir=LR; bgcolor="white"; pad=0.2; node [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", fillcolor="#dbeafe"]; edge [color="#6b7280"];
+      fe [label="frontend developer\\n(HTML, CSS, React)", fillcolor="#fef3c7"];
+      de [label="design engineer\\ncode + taste in UI", fillcolor="#d1fae5"];
+      fs [label="full-stack, backend\\nor AI engineer", fillcolor="#d1fae5"];
+      fe -> de [label="  go deeper into design"]; fe -> fs [label="  go wider into the system"]; }'''
+    save_dot(src, 'tc-fe-ways.svg', 'Two ways forward from pure frontend: deeper into design (design engineer) or wider into the system (full-stack, backend or AI engineer)', OUT)
+    from svgkit import flowchart
+    flowchart([('Your first web page, HTML, CSS, JavaScript', 'data'), ('Components, state and data fetching', 'prog'),
+               ('Styling, accessibility, performance', 'prog'), ('React and Next.js', 'prog'),
+               ('Then one: design and motion (design engineer)', 'fixed'), ('or: backend, databases (full-stack)', 'fixed')],
+              'tc-fe-route.svg', 'The route through the vault for frontend: first web page and JavaScript, components and state, styling, accessibility and performance, React and Next.js, then design and motion or backend and databases', OUT)
+
+
+def lesson04():
+    android, ios = 84.21, 15.67               # StatCounter, Nigeria, mobile OS, September 2026
+    assert android + ios <= 100 and android > 5 * ios
+    bars('tc-ng-mobile-os.svg',
+         'StatCounter, September 2026: in Nigeria about 84% of mobile web traffic came from Android phones and about 16% from iPhones',
+         'Phones in Nigeria by operating system (StatCounter, Sept 2026)',
+         [('Android', round(android), GREEN), ('iOS (iPhone)', round(ios), GREY)], unit='%', maxv=100,
+         note='share of mobile web page views, not of phones sold')
+    day('tc-mobile-day.svg',
+        'One normal day for a mobile developer: stand-up, building a screen, testing on real phones, fixing a crash report, preparing a store release',
+        'A normal day for a mobile developer',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'build a screen\nwith an assistant', 2.5, BLUE), ('12:00', 'lunch', 1, GREY),
+         ('13:00', 'test on cheap\nand old phones', 1.5, ORANGE), ('14:30', 'fix a crash\nreport', 1.5, RED), ('16:00', 'store\nrelease', 1, GREEN)],
+        'the phone is the hard part: slow networks, small batteries, and an app store between you and users')
+    from svgkit import flowchart
+    flowchart([('Programming Fundamentals, Git', 'data'), ('Mobile: what makes it different, the two platforms', 'prog'),
+               ('Lifecycle, declarative UI, state, navigation', 'prog'), ('Offline data, networking, permissions', 'prog'),
+               ('Performance, security, release', 'prog'), ('One framework deeply: Android, iOS, Flutter or React Native', 'fixed')],
+              'tc-mobile-route.svg', 'The route through the vault for mobile: fundamentals, what makes mobile different, lifecycle and UI, offline data and networking, performance and release, then one framework deeply', OUT)
+
+
+def lesson05():
+    day('tc-game-day.svg',
+        'One normal day for a game programmer: stand-up, building a double jump with the designer, fixing playtest bugs, a performance pass, a team playtest',
+        'A normal day for a game programmer',
+        [('10:00', 'stand-\nup', 0.5, GREY), ('10:30', 'build and tune\na double jump', 2, BLUE), ('12:30', 'lunch', 1, GREY),
+         ('13:30', 'fix playtest\nbugs', 1.5, RED), ('15:00', 'make the level\nrun faster', 1.5, ORANGE), ('16:30', 'team\nplaytest', 1.5, GREEN)],
+        'most of the job is feel and speed, judged by playing the game')
+    laid2, laid2_us = 28, 33                  # GDC 2026 State of the Game Industry: laid off in the past two years
+    neg = [(2024, 18), (2025, 30), (2026, 52)]  # think generative AI is having a negative impact on the industry
+    assert laid2 < laid2_us and all(a[1] < b[1] for a, b in zip(neg, neg[1:]))
+    bars('tc-gdc-layoffs.svg',
+         'GDC 2026 State of the Game Industry: 28% of respondents were laid off in the past two years, 33% of US respondents',
+         'Laid off in the past two years (GDC 2026 survey)',
+         [('all respondents', laid2, RED), ('US respondents', laid2_us, RED)], unit='%', maxv=50,
+         note='more than 2,300 game industry professionals answered')
+    bars('tc-gdc-ai.svg',
+         'GDC State of the Game Industry: the share of game developers who think generative AI is hurting the industry rose from 18% in 2024 to 30% in 2025 and 52% in 2026',
+         'Think generative AI is hurting games (GDC survey)',
+         [(f'{y} report', v, ORANGE) for y, v in neg], unit='%', maxv=60)
+    from svgkit import flowchart
+    flowchart([('Programming Fundamentals, maths for games', 'data'), ('Core game development 01-19: the 2D game', 'prog'),
+               ('Build Rooftop Runner in one library', 'prog'), ('Core 20-31: 3D, physics, AI, multiplayer', 'prog'),
+               ('One engine deeply: Godot, Unity or Unreal', 'prog'), ('Ship small games, finish them, put them on itch.io', 'fixed')],
+              'tc-game-route.svg', 'The route through the vault for game development: fundamentals, the core 2D lessons, Rooftop Runner in one library, the 3D lessons, one engine deeply, then shipping small finished games', OUT)
+
+
 if __name__ == '__main__':
     lesson01()
     lesson02()
+    lesson03()
+    lesson04()
+    lesson05()
