@@ -46,6 +46,15 @@ $$\dot{y} = Ay, \qquad A = \frac{\partial f}{\partial x}\bigg|_{x_0} = \begin{bm
 
 That matrix of partial derivatives is the **Jacobian**. The rule, in words: **if the origin of the linearised system is a stable or unstable node, a stable or unstable focus, or a saddle, then near the equilibrium the nonlinear system behaves the same way.**
 
+## Seeing the Jacobian as a slope
+<!-- bite: 28650c66-4f43-4add-8f9f-81d3b6cd7e42 -->
+
+![The pendulum's restoring acceleration -10 sin x1. At the bottom, x1 = 0, the tangent has slope -10: pulled back, stable. At the top, x1 = pi, the tangent has slope +10: pushed away, unstable](images/sweep-jacobian-slopes.svg)
+
+For the pendulum, the entry of the Jacobian that matters is $\partial f_2/\partial x_1$, the slope of $-10\sin x_1$. At the bottom, the tangent (green) has slope $-10$: move the angle a little and the acceleration pulls it back. At the top, the tangent (red) has slope $+10$: move it a little and the acceleration pushes it further away.
+
+Near each point, the curve and its tangent line agree. Linearisation replaces the curve by that line, and the sign of the slope already tells you which equilibrium is stable.
+
 ## The pendulum's two equilibria
 <!-- bite: a16039e5-bc6f-4dcf-ba14-5e764eb9c52f -->
 
@@ -58,6 +67,15 @@ Predict the types before reading on.
 1. **Hanging down**, $(0, 0)$: $A = \begin{bmatrix}0 & 1 \\ -10 & -0.5\end{bmatrix}$, eigenvalues $-0.25 \pm 3.15j$. A **stable focus**: it swings and settles.
 2. **Upright**, $(\pi, 0)$: $A = \begin{bmatrix}0 & 1 \\ 10 & -0.5\end{bmatrix}$, eigenvalues $2.92$ and $-3.42$. A **saddle**: unstable.
 
+## Seeing the two equilibria
+<!-- bite: b2f49071-f79e-4a40-afe7-cf00d55f89de -->
+
+![The damped pendulum near its equilibria. Around the bottom the trajectories spiral in: a stable focus, eigenvalues -0.25 ± 3.15j. Around the top they form a saddle: only starts on the incoming line, slope -3.42, reach the top; the rest are thrown off along the outgoing line, slope 2.92](images/sweep-pendulum-two-eq.svg)
+
+Both predictions, drawn from the real nonlinear equations. At the bottom (left), every trajectory spirals in: a stable focus. At the top (right), it's a saddle. Only a start exactly on the green line, which has slope $-3.42$ (the eigenvector of $-3.42$), coasts up to balance at the top. Everything else is thrown off along the red line, which has slope $2.92$.
+
+In practice that means a pendulum can in principle be swung up to balance at the top, but the slightest error lets it fall away.
+
 ## The tunnel-diode circuit: the model
 <!-- bite: 0140814d-df52-409d-947c-83ef125368fd -->
 
@@ -68,6 +86,15 @@ $$\dot{x}_1 = 0.5\big[-h(x_1) + x_2\big], \qquad \dot{x}_2 = 0.2\big[-x_1 - 1.5x
 $$h(x_1) = 17.76x_1 - 103.79x_1^2 + 229.62x_1^3 - 226.31x_1^4 + 83.72x_1^5$$
 
 Setting both derivatives to zero gives three equilibria: $Q_1 = (0.063, 0.758)$, $Q_2 = (0.285, 0.610)$ and $Q_3 = (0.884, 0.210)$.
+
+## Seeing the three equilibria
+<!-- bite: 73ba1c25-4b27-4e68-b457-b9a1e7339951 -->
+
+![The tunnel-diode circuit's equilibria. Purple: the diode current h(x1), rising, falling and rising again. Orange: the line x2 = (1.2 - x1)/1.5. The three crossings are Q1 = (0.063, 0.758), Q2 = (0.285, 0.610) and Q3 = (0.884, 0.210)](images/sweep-tunnel-load.svg)
+
+An equilibrium needs both derivatives to be zero. $\dot{x}_1 = 0$ means $x_2 = h(x_1)$, the purple curve. $\dot{x}_2 = 0$ means $x_2 = (1.2 - x_1)/1.5$, the orange line. Equilibria are where they cross.
+
+Because the diode's curve rises, falls and rises again, the straight line cuts it three times: $Q_1$, $Q_2$ and $Q_3$. A linear circuit could only give one crossing.
 
 ## The tunnel-diode circuit: classifying
 <!-- bite: 8dc3ac4e-e63d-4476-b515-016bba1d18dc -->

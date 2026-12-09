@@ -27,6 +27,15 @@ It applies to an **autonomous** second-order system, one whose equations don't d
 
 $$\dot{x}_1 = f_1(x_1, x_2), \qquad \dot{x}_2 = f_2(x_1, x_2)$$
 
+## Seeing the two views
+<!-- bite: efba078d-5dde-4f3c-812c-87cfb9a5f777 -->
+
+![The damped pendulum released from 2 rad. Left: angle x1 and speed x2 against time. Right: the same motion as one curve in the phase plane, x2 against x1, spiralling into the origin](images/sweep-two-views.svg)
+
+One motion, drawn two ways: the damped pendulum released from 2 rad. On the left are the usual time plots, angle and speed each against time. On the right the time axis is gone, and the speed is plotted against the angle. The whole motion becomes one curve, spiralling into the origin as the swings die.
+
+That curve is a phase-plane trajectory. Because it doesn't need a time axis, many starts fit on one picture, and the shapes show the behaviour.
+
 ## Why use the phase plane
 <!-- bite: b6ad593c-4980-4a63-8804-2804fbb83f93 -->
 

@@ -41,6 +41,15 @@ $$\nabla \cdot f = \frac{\partial f_1}{\partial x_1} + \frac{\partial f_2}{\part
 
 The proof, by contradiction: along any trajectory $dx_2/dx_1 = f_2/f_1$, so $f_2\,dx_1 - f_1\,dx_2 = 0$, and the integral of that around a closed orbit $L$ is zero. Green's theorem turns it into the integral of $\nabla \cdot f$ over the area $S$ inside $L$, which must therefore be zero too. That's only possible if $\nabla \cdot f$ is zero there or changes sign, which contradicts the assumption.
 
+## Seeing what divergence does
+<!-- bite: 96a87b86-0fe7-4477-afdc-3744a38575b2 -->
+
+![A square patch of starts, area 0.25, flowed forward under x1 dot = x2, x2 dot = -2x1 - x2, whose divergence is -1 everywhere. After 1 s the area is 0.092 (e^-1 of the start), after 2 s 0.034 (e^-2)](images/sweep-divergence-area.svg)
+
+What the divergence measures, seen directly. Take a small square of starting points (blue, area 0.25) and let every point move under a system whose divergence is $-1$ everywhere. After 1 s the patch has turned and squashed to area 0.092. After 2 s it's down to 0.034. Each second the area shrinks by a factor of $e^{-1}$.
+
+A closed orbit would carry the region inside it round and back to itself, with the same area. If the divergence never changes sign, areas only ever shrink (or only ever grow), so that can't happen. That's Bendixson's argument.
+
 ## Bendixson: two examples
 <!-- bite: e7bb7588-0bf3-4652-8050-c2d83438c907 -->
 
@@ -51,6 +60,15 @@ The proof, by contradiction: along any trajectory $dx_2/dx_1 = f_2/f_1$, so $f_2
 $$\dot{x}_1 = g(x_2) + 4x_1x_2^2, \qquad \dot{x}_2 = h(x_1) + 4x_1^2x_2$$
 
 Whatever $g$ and $h$ are, $\nabla \cdot f = 4x_2^2 + 4x_1^2 > 0$ everywhere except the origin. So there is **no limit cycle anywhere in the plane**.
+
+## Seeing the two examples
+<!-- bite: 4f05e9f7-1eeb-4466-9472-41981db0dea3 -->
+
+![Left: with trace 0 the orbit closes; with trace -0.4 the same start spirals in, so there is no periodic solution. Right: the divergence 4x1² + 4x2² of the nonlinear example, shaded; zero only at the origin and positive everywhere else](images/sweep-bendixson-examples.svg)
+
+On the left are the linear cases from the same start. With trace 0 (purple) the orbit closes. With trace $-0.4$ (orange) the divergence is $-0.4$ everywhere and the state spirals in, as Bendixson says it must.
+
+On the right is the nonlinear example's divergence, $4x_1^2 + 4x_2^2$, shaded more darkly where it is smaller. It is zero only at the single point at the origin and positive everywhere else. Whatever $g$ and $h$ are, no closed orbit can fit anywhere.
 
 ## Poincaré–Bendixson: a limit cycle exists
 <!-- bite: b096b1e0-042e-4cab-825a-eea16ee56c6c -->

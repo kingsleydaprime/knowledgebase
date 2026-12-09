@@ -31,6 +31,15 @@ $$PA + A^TP = -Q$$
 
 for some positive definite $Q$ (often $Q = I$), then $V$ is positive definite, radially unbounded, and $\dot{V} = -x^TQx$ is negative definite. The system is globally asymptotically stable. This is the **continuous Lyapunov equation**, and it's linear in the entries of $P$.
 
+## Seeing a quadratic V
+<!-- bite: 74f43296-209f-4275-8e31-824546a222e9 -->
+
+![For A = [0 1; -1 -1], solving PA + A-transposed P = -I gives P = [1.5 0.5; 0.5 1]. Its level curves are ellipses, and the trajectory from (2, 0) crosses every one inwards, because V dot = -x-transposed x is negative everywhere except the origin](images/sweep-lyap-bowl.svg)
+
+A quadratic $V$ for $A = \begin{bmatrix}0 & 1 \\ -1 & -1\end{bmatrix}$. Solving $PA + A^TP = -I$ gives $P = \begin{bmatrix}1.5 & 0.5 \\ 0.5 & 1\end{bmatrix}$. The level curves of $V = x^TPx$ are tilted ellipses (blue), nested around the origin.
+
+The trajectory from $(2, 0)$ crosses every ellipse inwards. That's $\dot{V} = -x^Tx$ at work: negative at every point except the origin, so $V$ can only fall.
+
 ## Think of it like this
 <!-- bite: 66d7527c-b01e-4341-86af-aa10ee585001 -->
 
@@ -52,6 +61,15 @@ exists (the integrand decays exponentially), is symmetric and positive definite,
 
 So a linear system is asymptotically stable **exactly when** the Lyapunov equation has a positive definite solution. That decides stability by solving a linear system of equations, with no eigenvalues needed.
 
+## Seeing P built up
+<!-- bite: bb40d28b-9482-41e2-ae7d-38abd4eb5c2c -->
+
+![P as the running integral of e to the A-transposed t times e to the At for A = [0 1; -1 -1], Q = I. Each entry rises and levels off as e^(At) dies away: p11 at 1.5, p12 at 0.5, p22 at 1.0](images/sweep-lyap-integral.svg)
+
+The converse for the same $A$. Instead of solving the equation, add up $e^{A^Tt}Qe^{At}$ over time and watch the running total. Each entry rises and then levels off, because $e^{At}$ dies away: $p_{11}$ at 1.5, $p_{12}$ at 0.5, $p_{22}$ at 1.0.
+
+Those are the entries of the $P$ found by solving $PA + A^TP = -I$. The integral exists only because the system is stable. For an unstable $A$ the running totals would grow without limit.
+
 ## Solving one by hand
 <!-- bite: 83ce07dd-4c69-4d95-9f04-6be6d3596e52 -->
 
@@ -69,6 +87,15 @@ $$P = \begin{bmatrix}1.25 & 0.25 \\ 0.25 & 0.25\end{bmatrix}$$
 
 Positive definite? $p_1 = 1.25 > 0$ and $\det P = 0.3125 - 0.0625 = 0.25 > 0$. Yes: the system is asymptotically stable, as its eigenvalues said.
 
+## Seeing the solution checked
+<!-- bite: 7582ab81-5e70-4a2a-b10e-199f8f32a4e5 -->
+
+![With P = [1.25 0.25; 0.25 0.25] and A = [0 1; -2 -3], from (1, 1) where V = 2: V along the motion falls to 0, and its measured slope, dots, matches -x-transposed x, line](images/sweep-lyap-hand-check.svg)
+
+A check on the answer. Start at $(1, 1)$, where $V = x^TPx = 1.25 + 0.5 + 0.25 = 2$, and run the system. The purple curve is $V$ along the motion, falling to 0. The dots are its slope, measured from the curve. The grey line is $-x^Tx$ at each state.
+
+They match all the way. $\dot{V} = -x^Tx$ is exactly what $PA + A^TP = -I$ promised, so the hand solution is right.
+
 ## The discrete version
 <!-- bite: fafb202e-c914-408c-8d3c-f709aa545c59 -->
 
@@ -79,6 +106,13 @@ $$A^TPA - P = -Q$$
 and a positive definite solution exists exactly when every eigenvalue of $A$ has size less than 1 (MIT exercise 13.8). It's the same equation lesson 44 used to price a fixed feedback gain, and the one in Lewis problem 2.2-2.
 
 For a scalar $x(k+1) = 0.5x(k)$ with $Q = 1$: $0.25P - P = -1$, so $P = 4/3 > 0$: stable.
+
+## Seeing ΔV = -Q
+<!-- bite: b67b8721-ffae-40c2-8b01-dc5b17b9d105 -->
+
+![x(k+1) = 0.5 x(k) with Q = 1 and P = 4/3. From x = 1, V = (4/3)x² is 1.333, 0.333, 0.083 ... Each step V drops by exactly x(k)²: 1, then 0.25, then 0.0625](images/sweep-dt-lyap-scalar.svg)
+
+The scalar example step by step. From $x = 1$, $V = \tfrac43x^2$ goes 1.333, 0.333, 0.083, and so on. The red brackets are the drops: 1, then 0.25, then 0.0625. Each is exactly $x(k)^2$, the $-Q$ term, just as the equation says.
 
 ## The indirect method
 <!-- bite: a3bfad30-c2f1-4621-b856-9351b8769453 -->
@@ -96,6 +130,15 @@ $$\dot{V} = -x^Tx + 2x^TPh(x) \le -\|x\|^2 + 2\|P\|\,\|h(x)\|\,\|x\|$$
 That's negative whenever $\|h(x)\|/\|x\| < 1/(2\|P\|)$, and near enough to the origin the higher-order terms are that small. So $\dot{V} < 0$ in a small neighbourhood: asymptotically stable.
 
 For the matrix above, $\|P\| = 1.309$ (its largest eigenvalue), so any nonlinear terms smaller than $0.38\|x\|$ can't spoil stability.
+
+## Seeing the guaranteed region
+<!-- bite: 5177d4f5-1909-4dfa-a249-8801bec1c318 -->
+
+![The indirect method on x dot = Ax + h(x), A = [0 1; -2 -3], h = [0, x1²]. Shaded: where V dot < 0 for V = x-transposed P x. Green disc, radius 0.38: where the proof guarantees it. Trajectories from the disc's edge all settle at the origin](images/sweep-indirect-disc.svg)
+
+The proof on a real nonlinear system, $\dot{x} = Ax + h(x)$ with the matrix above and $h = [0,\ x_1^2]^T$. Here $\|h\|/\|x\| \le |x_1|$, so inside a disc of radius $0.38$ the nonlinear term is smaller than the proof needs. The green disc is that guaranteed region, and every trajectory started on its edge settles at the origin.
+
+The blue shading is where $\dot{V} < 0$ really holds. It is much bigger than the disc. The proof is cautious, not wrong: it guarantees a region, and doesn't claim that's all of it.
 
 ## What the indirect method says, in full
 <!-- bite: 5fbdb5e6-2b9d-470d-93d8-82134d6f52b5 -->
@@ -116,6 +159,15 @@ $$\dot{x} = -\nabla P(x)$$
 If $x^*$ is an isolated local minimum of $P$, take $V(x) = P(x) - P(x^*)$, which is lpd around $x^*$. Then $\dot{V} = \nabla P \cdot \dot{x} = -\|\nabla P(x)\|^2 \le 0$, and it's zero only where the gradient vanishes, which near an isolated minimum is only at $x^*$. So $x^*$ is **asymptotically stable** (MIT exercise 13.3).
 
 That's why continuous **gradient descent** converges to a local minimum from nearby. The discrete version, $x(k+1) = x(k) - \alpha\nabla f(x(k))$, needs a step size $\alpha$ that's not too big. For $f = \tfrac12x^TQx$, the step is $x(k+1) = (I - \alpha Q)x(k)$, which converges exactly when $0 < \alpha < 2/\lambda_{max}(Q)$ (MIT exercise 13.4). → [[machine-learning/index|Machine learning]]
+
+## Seeing the step-size limit
+<!-- bite: b39fc8c2-d6f7-467a-bbb1-36a3671a230d -->
+
+![Gradient descent on f = (x1² + 10 x2²)/2, largest curvature 10, so steps converge only for alpha < 0.2. From (2, 1): alpha = 0.05 creeps in; alpha = 0.18 zig-zags but converges; alpha = 0.21 overshoots further each time and diverges](images/sweep-gd-steps.svg)
+
+Gradient descent on $f = \tfrac12(x_1^2 + 10x_2^2)$, from $(2, 1)$. The largest curvature is 10, so the limit is $\alpha < 2/10 = 0.2$. In the steep $x_2$ direction, each step multiplies $x_2$ by $1 - 10\alpha$.
+
+With $\alpha = 0.05$ that factor is 0.5, and the path creeps steadily in (green). With $\alpha = 0.18$ it's $-0.8$: the path zig-zags across the valley, but each zig is smaller (orange). With $\alpha = 0.21$ it's $-1.1$: each zig is bigger, and it diverges (red). This is the discrete Lyapunov condition $|\lambda| < 1$, seen as a path.
 
 ## Common pitfalls
 <!-- bite: 1a4575de-58d3-44ea-ae6e-c0b546400176 -->

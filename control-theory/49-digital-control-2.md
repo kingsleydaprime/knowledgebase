@@ -62,6 +62,15 @@ Multiply, add, shift the history along. That's the whole controller.
 
 **Use second-order sections.** A high-order filter written as one big difference equation is numerically fragile, and gets worse with order. Factor it into a chain of second-order pieces ("biquads"), as in [[digital-signal-processing/07-digital-filters|digital filters]].
 
+## Seeing the difference equation
+<!-- bite: 67f8ade4-223f-462d-bbf5-f9d1397d172b -->
+
+![A second-order difference equation as a diagram. The error e[k] passes through two z-inverse delay boxes, giving e[k-1] and e[k-2]; each is weighted by b0, b1 or b2 and added. The output u[k] passes through two delays, giving u[k-1] and u[k-2], weighted by -a1 and -a2 and added back in](images/sweep-diff-eq-block.svg)
+
+The equation as a wiring diagram. Each $z^{-1}$ box holds one sample: whatever went in last time comes out now. On the left, the error and its two previous values are weighted by $b_0$, $b_1$ and $b_2$. On the right, the two previous outputs are weighted by $-a_1$ and $-a_2$. Everything meets at one sum, and the result is $u[k]$.
+
+In code, the boxes are just variables you shift along at the end of each step.
+
 ## The car's PI controller as code
 <!-- bite: f55e89ac-3117-431e-b773-5a502ac8ddc9 -->
 
@@ -72,6 +81,15 @@ $$u[k] = u[k-1] + \Big(K_p + \tfrac{K_iT}{2}\Big)e[k] + \Big(-K_p + \tfrac{K_iT}
 $$u[k] = u[k-1] + 505\,e[k] - 495\,e[k-1]$$
 
 This is the **velocity form** from lesson 22: it computes the *change* in output, so there is no separate integral state to wind up, and clamping $u[k]$ itself gives anti-windup for free.
+
+## Seeing the code drive the car
+<!-- bite: f106e3e0-efb5-49d5-a2a1-2a4bbe7a8c39 -->
+
+![The car with u[k] = u[k-1] + 505 e[k] - 495 e[k-1], run every 0.1 s, asked to go from 0 to 20 m/s. Left: the speed from the code, dots, lies on the continuous PI design, line, both peaking near 22.5 m/s, never more than 0.25 m/s apart. Right: the push the code computes, 10100 N on the first step, settling at 1000 N](images/sweep-pi-code.svg)
+
+The two-line controller running the car, asked to go from 0 to 20 m/s. On the left, the speed from the code (dots) sits on the continuous PI design (line). Both overshoot to about 22.5 m/s, and they are never more than 0.25 m/s apart.
+
+On the right is what the code computes each step. The first push is $505 \times 20 = 10100$ N, because the first error is the full 20 m/s. It settles at 1000 N, the force that holds 20 m/s against drag. A real car would clamp that first push, which is why the velocity form's free anti-windup matters.
 
 ## Fixed point
 <!-- bite: 174d5996-a930-49db-84f6-9d32407964f0 -->

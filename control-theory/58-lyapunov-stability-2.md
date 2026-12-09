@@ -58,6 +58,15 @@ Everything on the right is known at every point $x$. So $\dot{V}$ is just a func
 
 **A Lyapunov function** for the system is an lpd function $V$ whose $\dot{V}$ is lnsd: the energy never increases.
 
+## Seeing V fall along a trajectory
+<!-- bite: c3d27031-1f45-40c1-91b4-7dff5178256e -->
+
+![The damped pendulum with V = x2²/2 + 10(1 - cos x1). Left: level curves of V and the trajectory from (2, 0), crossing them inwards. Right: V along the trajectory falling from 14.16, and its slope measured from the curve, dots, matching the formula V dot = -0.5 x2², grey](images/sweep-vdot-along.svg)
+
+The damped pendulum, with $V = \tfrac12x_2^2 + 10(1 - \cos x_1)$, its energy. On the left, the trajectory from $(2, 0)$ crosses the level curves of $V$, always inwards.
+
+On the right, purple is $V$ along that trajectory, falling from 14.16. The dots are its slope, measured from the purple curve. The grey line is $\dot{V} = -0.5x_2^2$, worked out at each state from the formula, without ever knowing the trajectory in advance. They match. That's the point of the trick: the sign of $\dot{V}$ is read straight off the state.
+
 ## Lyapunov's theorem
 <!-- bite: af02ce24-4d0c-4fa5-be75-f255900c6cfd -->
 
@@ -96,6 +105,15 @@ It's zero at the bottom and positive nearby, so lpd. Its derivative:
 $$\dot{V} = MgR\sin x_1 \cdot x_2 + MR^2x_2 \cdot \left(-\frac{g}{R}\sin x_1\right) = 0$$
 
 Energy is conserved, so $\dot{V} = 0$, which is lnsd. Conclusion: **stable i.s.L.**, but we can't conclude asymptotic stability. That's right: without friction it swings for ever (lesson 51). Lesson 59 adds friction.
+
+## Seeing energy conserved
+<!-- bite: 4721d811-2bc2-4e08-9e78-dc0e52ad7b14 -->
+
+![The frictionless pendulum and its energy V. Left: the level curves of V, and a simulated trajectory from (1.5, 0) running exactly along the level V = 9.29. Right: V along it stays at 9.29 to within a millionth](images/sweep-energy-levels.svg)
+
+The frictionless pendulum from $(1.5, 0)$, drawn on the level curves of its energy (with $MR^2 = 1$ and $g/R = 10$). The trajectory doesn't cross the level curves at all. It runs along the one at $V = 9.29$ and closes up.
+
+On the right, $V$ stays at 9.29 to within a millionth for the whole run. $\dot{V} = 0$ means the state never goes down to a lower level, so it never settles. It's stable, but not asymptotically stable.
 
 ## What the method can and can't do
 <!-- bite: 5b012928-5b53-46e7-8400-f56221526ec4 -->

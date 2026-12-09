@@ -27,6 +27,15 @@ For $\dot{x} = Ax$ with $A$ a 2×2 matrix, the solution from $x_0$ is $x(t) = Me
 
 $$\begin{bmatrix}\lambda_1 & 0 \\ 0 & \lambda_2\end{bmatrix} \text{ (real, distinct)}, \quad \begin{bmatrix}\lambda & k \\ 0 & \lambda\end{bmatrix} \text{ (real, repeated)}, \quad \begin{bmatrix}\alpha & -\beta \\ \beta & \alpha\end{bmatrix} \text{ (complex } \alpha \pm j\beta)$$
 
+## Seeing a system look like its linearisation
+<!-- bite: e5fa11f8-ad88-4cfb-8f35-f834459119e3 -->
+
+![The damped pendulum, purple, and its linearisation at the bottom, grey dashed, from the same starts. Close in, starts 0.2 from the origin, they are indistinguishable. Far out, starts 2.5 rad, they part company and one trajectory goes over the top](images/sweep-near-equilibrium.svg)
+
+The damped pendulum (purple) and its linearisation at the bottom (grey dashed), from the same starting points. Close in, on the left, they can't be told apart: the grey lies under the purple, and both are the same spiral. Far out, on the right, they separate. One of the real pendulum's trajectories even swings over the top, something the linear model can't do.
+
+So near an equilibrium, a linear portrait is a faithful picture of the nonlinear one. That's why the catalogue of linear portraits comes first.
+
 ## Think of it like this
 <!-- bite: ec418f24-3c87-409c-bee6-62c1ccbf1ef1 -->
 
@@ -46,6 +55,15 @@ Eliminate $t$ and every trajectory is a curve $z_2 = Cz_1^{\lambda_2/\lambda_1}$
 **Stable node** ($\lambda_2 < \lambda_1 < 0$): both terms die, so every trajectory heads into the origin. $e^{\lambda_2t}$ dies faster, so $\lambda_2$ is the **fast** eigenvalue and $v_2$ the fast eigenvector. Near the origin, trajectories are **tangent to the slow eigenvector** $v_1$ (the fast part has already gone); far away, they run **parallel to the fast eigenvector** $v_2$.
 
 **Unstable node** ($\lambda_2 > \lambda_1 > 0$): the same shapes with the arrows reversed.
+
+## Seeing a stable node
+<!-- bite: c9a4479f-56c9-4942-95db-a3840c4910c2 -->
+
+![A stable node: A = [-3 2; 2 -3], eigenvalues -1, slow, eigenvector [1, 1], and -5, fast, eigenvector [1, -1]. Far out the trajectories run parallel to the fast eigenvector; close in they enter tangent to the slow one](images/sweep-stable-node.svg)
+
+A stable node with $\lambda_1 = -1$ (slow, blue line) and $\lambda_2 = -5$ (fast, orange line). Follow any purple trajectory in from the edge. At first it runs roughly parallel to the orange line: far out, the fast part is large and changing quickly. Then it bends and enters the origin along the blue line: the fast part has died, and only the slow part is left.
+
+Every trajectory here is one of the curves $z_2 = Cz_1^{5}$ in eigenvector coordinates, which is why they all flatten onto the slow line.
 
 ## Case 1: the saddle
 <!-- bite: cba9f3e7-759a-4061-806b-50db5332e779 -->

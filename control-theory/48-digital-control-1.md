@@ -76,6 +76,15 @@ or, the same thing, **10 to 20 samples per rise time**. Our PID car (lesson 22) 
 | Drone attitude | 500 Hz to 1 kHz |
 | Hard-disk head | 20 to 50 kHz |
 
+## Seeing the sample rate matter
+<!-- bite: fdcc45ce-3d50-42c9-89fc-f17d8bf1d4a8 -->
+
+![The plant 1/(s + 1) with a proportional gain of 4, continuous closed-loop rise time 0.44 s. Sampled every 0.044 s, 10 samples per rise, the steps follow the smooth curve. Every 0.2 s, about 2 per rise, coarse but working. Every 0.5 s, under 1 per rise, the discrete pole is at -0.97 and the loop rings close to instability](images/sweep-sample-rate.svg)
+
+One loop, three sample rates: the plant $1/(s+1)$ with a proportional gain of 4, which rises in 0.44 s when run continuously (grey curve). At 10 samples per rise (green) the steps hug the curve. At about 2 per rise (orange) it is coarse, but it still works. At less than one sample per rise (red), the discrete pole has moved to $-0.97$, almost on the unit circle, and the loop rings back and forth.
+
+The controller is the same in all three. Only the sample rate changed, and that alone took the loop to the edge of instability.
+
 ## Too slow, too fast, and jitter
 <!-- bite: da2ce4de-4c55-451a-b283-c09547b23a76 -->
 

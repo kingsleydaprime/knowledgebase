@@ -43,6 +43,15 @@ The last condition is the "no rim" one. Without it, the level sets of $V$ may no
 
 **A simple family** (MIT example 13.3): $\dot{x} = -C(x)$ with $C(0) = 0$ and $x^TC(x) > 0$ for $x \ne 0$. Take $V = x^Tx$, which is radially unbounded; then $\dot{V} = -2x^TC(x) < 0$. Globally asymptotically stable.
 
+## Seeing radially unbounded
+<!-- bite: b07f66f2-559e-419e-87fb-1274c9b4628c -->
+
+![Left: V = x1² + x2², level curves closed circles at every level. Right: V = x1² + x2²/(1 + x2²); level 0.5 is closed, but levels 1 and 2 are open, running off to infinity in the x2 direction](images/sweep-radially-unbounded.svg)
+
+On the left, $V = x_1^2 + x_2^2$: every level curve is a closed circle. A trajectory that keeps lowering $V$ is trapped inside smaller and smaller circles.
+
+On the right is the counter-example, $V = x_1^2 + x_2^2/(1 + x_2^2)$. Level 0.5 (green) is still closed. But levels 1 and 2 are open: they never come back round, and run off up and down for ever. A trajectory can keep lowering $V$ while sliding off along one of those curves towards infinity. Radially unbounded is exactly the condition that rules this out.
+
 ## Choosing the constant
 <!-- bite: 993a8718-18f7-4edf-9e59-3fca1a143bc2 -->
 
@@ -89,6 +98,15 @@ Only semidefinite: $\dot{V} = 0$ whenever the speed $x_2$ is zero, whatever the 
 
 That argument, made general, is **LaSalle's invariance principle**: if $\dot{V} \le 0$, trajectories approach the largest set inside $\{\dot{V} = 0\}$ that the system can stay in for ever. Here that set is just the equilibria, so near the bottom, the pendulum is asymptotically stable. LaSalle's principle is needed for most mechanical systems, where damping doesn't act in every direction.
 
+## Seeing LaSalle's argument
+<!-- bite: f73f4e32-c45a-4f73-a3e9-a3a17bdbf120 -->
+
+![The damped pendulum from 2 rad. The energy V never rises, but its slope is zero at every instant the pendulum stops at the end of a swing, orange dots. Each stop lasts an instant, and the energy falls again](images/sweep-lasalle-flats.svg)
+
+The energy of the damped pendulum ($D = 0.5$, $g/R = 10$) released from 2 rad. It never rises. But it has flat moments, the orange dots, each one at the end of a swing, where $x_2 = 0$ and so $\dot{V} = 0$.
+
+Each flat moment lasts only an instant. Gravity starts the pendulum moving again, and the energy goes on falling. The flat moments are where the theorem alone gives up, and LaSalle's principle is the observation that the state can't stay there.
+
 ## Another route: a better V
 <!-- bite: 12465041-21e2-4704-a064-0ef9444d5615 -->
 
@@ -98,6 +116,15 @@ $$V = \tfrac12x_2^2 + \tfrac12(x_1 + x_2)^2 + 2(1 - \cos x_1)$$
 
 Then $\dot{V} = -(x_2^2 + x_1\sin x_1)$. Near the origin, $x_1\sin x_1 > 0$ unless $x_1 = 0$, so $\dot{V}$ is negative definite in a small neighbourhood: **asymptotic stability** directly.
 
+## Seeing the better V
+<!-- bite: 9a611a99-3655-408b-83f1-0fb845ebf56e -->
+
+![The damped pendulum with D = 1, g/R = 1, from 1 rad. The energy has a moment with zero slope when the pendulum stops; the better V = x2²/2 + (x1 + x2)²/2 + 2(1 - cos x1) falls at every instant](images/sweep-better-v.svg)
+
+Both functions along the same motion, from 1 rad. The energy (orange) has a flat moment, marked red, where the pendulum stops. The better $V$ (purple) has no flat moment: its slope, $-(x_2^2 + x_1\sin x_1)$, stays negative right up to the origin.
+
+The extra term $\tfrac12(x_1 + x_2)^2$ is what does it. When the speed is zero, it still changes, as long as the angle isn't zero.
+
 ## Estimating the region of attraction
 <!-- bite: 34f025ed-ce20-4d5e-abed-eb70a865128e -->
 
@@ -106,6 +133,15 @@ When stability is only local, Lyapunov functions also estimate *how* local. Take
 $$\dot{V} = 2x(-x + x^3) = -2x^2(1 - x^2)$$
 
 which is negative for $0 < |x| < 1$. So every level set of $V$ inside $|x| < 1$ is trapped and drains to 0: the region of attraction contains $(-1, 1)$. Here it's exact: beyond $\pm1$, $\dot{x}$ has the sign of $x$ and the state runs away. In general the estimate, the largest level set of $V$ inside the region where $\dot{V} < 0$, is conservative.
+
+## Seeing the region of attraction
+<!-- bite: 7a752c2b-6765-41c1-a782-5a59f6c3f17b -->
+
+![Left: the rate f(x) = -x + x³ with equilibria at 0 (stable) and ±1 (unstable), arrows showing the direction of motion. Right: starts at 0.9, 0.5, -0.5 and -0.95 drain to 0; starts at 1.05 and -1.05 run away](images/sweep-region-attraction.svg)
+
+On the left is the rate $\dot{x} = -x + x^3$. Between $-1$ and 1 it pushes towards 0 (the inner arrows). Outside, it pushes away (the outer arrows).
+
+On the right are the motions themselves. Every start inside $(-1, 1)$ drains to 0 (green), with $|x|$ falling all the time, just as $\dot{V} < 0$ promised. Starts at $\pm1.05$ (red) run away, and actually reach infinity in finite time, about 1.19 s. The estimate $(-1, 1)$ is the whole region of attraction here.
 
 ## Discrete time
 <!-- bite: 39ee5202-c23f-47f6-8937-3286653235cf -->
@@ -123,6 +159,15 @@ With $V = x_1^2 + x_2^2$:
 $$\Delta V = V(x(k))\left[\frac{1}{(1 + x_2(k)^2)^2} - 1\right] \le 0$$
 
 So the origin is stable i.s.L., and a LaSalle-style argument shows it's in fact globally asymptotically stable.
+
+## Seeing ΔV in discrete time
+<!-- bite: bfa7ea17-54a5-40f4-8d94-3939fcf9dda1 -->
+
+![MIT example 13.7 iterated from (1, 0.5). Left: the states joined in order, jumping back and forth as x1 and x2 trade places, each step closer in. Right: V = x1² + x2² at each step: 1.25, then 0.8, 0.297, 0.265 and on down](images/sweep-dt-lyapunov.svg)
+
+The example iterated from $(1, 0.5)$. On the left, the state jumps back and forth as $x_1$ and $x_2$ trade places, each step a little closer to the origin. On the right, $V$ at each step: 1.25, 0.8, 0.297, 0.265, and on down.
+
+Every bar is no taller than the one before, so $\Delta V \le 0$ at every step. The steps get small as the state gets close, because then $x_2^2$ is small and the factor $1/(1 + x_2^2)^2$ is nearly 1. That's why the decrease is slow near the origin.
 
 ## Common pitfalls
 <!-- bite: e33cf741-e265-4ec4-8919-e2efcf13a957 -->

@@ -57,6 +57,15 @@ They're complementary, and the interesting work is in the overlap: RL for the hi
 
 A **control barrier function** (CBF) is a Lyapunov-like function for *safety* rather than stability: it gives a provable condition on the input that keeps the state inside a safe set. Its big practical value is that it works with *any* nominal controller, learned or not: a CBF filter sits after the controller and changes its command only when the command would leave the safe set. It's how you put a hard safety envelope around a policy you don't fully trust.
 
+## Seeing a safety filter
+<!-- bite: e7a64764-8267-4905-b36d-d4f210dc6300 -->
+
+![A car 100 m from a wall at 10 m/s whose untrusted controller keeps asking for +2 m/s². The safe set is speeds below the braking curve v = sqrt(2 x 5 x (distance - 5)), green. Unfiltered, red, it hits the wall at 22.4 m/s. Filtered, purple, the command is left alone while far from the curve, then overridden to brake, and the car stops 5.0 m short](images/sweep-cbf-filter.svg)
+
+A small control barrier function in action. A car is 100 m from a wall at 10 m/s, and its controller (which we don't trust) keeps asking for $+2$ m/s². The green region is the safe set: speeds low enough to stop, braking at 5 m/s², with 5 m to spare.
+
+Unfiltered (red), the car hits the wall at 22.4 m/s. With the filter (purple), the controller's command passes through untouched while the car is well inside the safe set. As the car nears the edge, the filter overrides it and brakes, riding just inside the curve, and the car stops 5.0 m short. The filter never needed to know how the controller works.
+
 ## Networks, swarms and data
 <!-- bite: 822c005b-5f54-4882-95da-63e6d8977fd3 -->
 

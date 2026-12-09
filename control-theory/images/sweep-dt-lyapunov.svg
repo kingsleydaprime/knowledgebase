@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img">
+<title>MIT example 13.7 iterated from (1, 0.5). Left: the states, joined in order, jumping back and forth as x1 and x2 trade places, each step closer in. Right: V = x1² + x2² at each step: 1.25, then 0.8, 0.297, 0.265 and on down. Every step V(next) - V(now) = V(now)[1/(1 + x2²)² - 1] is zero or negative</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="257.0" x2="360.0" y2="257.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="85.0" y1="280.0" x2="85.0" y2="50.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="360.0" y="251.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">x₁</text>
+<text x="91.0" y="62.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">x₂</text>
+<path d="M 335.0 142.0 L 185.0 73.0 L 207.0 200.9 L 142.6 151.1 L 180.0 213.3 L 130.8 172.7 L 165.8 219.8 L 124.4 184.6 L 156.6 224.0 L 120.1 192.4 L 150.1 227.1 L 117.0 198.1 L 145.0 229.4 L 114.6 202.5 L 141.1 231.2 L 112.7 206.1 L 137.8 232.7 L 111.1 209.0 L 135.0 234.0 L 109.8 211.4 L 132.6 235.1" stroke="#6b7280" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<circle cx="335.0" cy="142.0" r="6" fill="#dc2626" stroke="none"/>
+<circle cx="185.0" cy="73.0" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="207.0" cy="200.9" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="142.6" cy="151.1" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="180.0" cy="213.3" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="130.8" cy="172.7" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="165.8" cy="219.8" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="124.4" cy="184.6" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="156.6" cy="224.0" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="120.1" cy="192.4" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="150.1" cy="227.1" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="117.0" cy="198.1" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="145.0" cy="229.4" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="114.6" cy="202.5" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="141.1" cy="231.2" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="112.7" cy="206.1" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="137.8" cy="232.7" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="111.1" cy="209.0" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="135.0" cy="234.0" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="109.8" cy="211.4" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="132.6" cy="235.1" r="4.5" fill="#7c3aed" stroke="none"/>
+<text x="335.0" y="130.0" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">start (1, 0.5)</text>
+<line x1="450.0" y1="250.0" x2="740.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="450.0" y1="250.0" x2="450.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="463.2" y1="250.0" x2="463.2" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="463.2" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="515.9" y1="250.0" x2="515.9" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="515.9" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="568.6" y1="250.0" x2="568.6" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="568.6" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="621.4" y1="250.0" x2="621.4" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="621.4" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="674.1" y1="250.0" x2="674.1" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="674.1" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="726.8" y1="250.0" x2="726.8" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="726.8" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="445.0" y1="250.0" x2="450.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="442.0" y="254.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="445.0" y1="182.1" x2="450.0" y2="182.1" stroke="#1f2933" stroke-width="1.5"/>
+<text x="442.0" y="186.1" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="445.0" y1="141.4" x2="450.0" y2="141.4" stroke="#1f2933" stroke-width="1.5"/>
+<text x="442.0" y="145.4" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.8</text>
+<line x1="445.0" y1="80.4" x2="450.0" y2="80.4" stroke="#1f2933" stroke-width="1.5"/>
+<text x="442.0" y="84.4" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1.25</text>
+<text x="595.0" y="286.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">step k</text>
+<text x="440.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">V = x₁² + x₂²</text>
+<rect x="455.3" y="80.4" width="15.8" height="169.6" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="481.6" y="141.4" width="15.8" height="108.6" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="508.0" y="209.6" width="15.8" height="40.4" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="534.4" y="214.0" width="15.8" height="36.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="560.7" y="225.5" width="15.8" height="24.5" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="587.1" y="227.2" width="15.8" height="22.8" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="613.5" y="232.3" width="15.8" height="17.7" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="639.8" y="233.2" width="15.8" height="16.8" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="666.2" y="236.1" width="15.8" height="13.9" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="692.5" y="236.6" width="15.8" height="13.4" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+<rect x="718.9" y="238.5" width="15.8" height="11.5" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.55"/>
+</svg>

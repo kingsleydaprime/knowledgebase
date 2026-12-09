@@ -29,6 +29,15 @@ $$x(t + T) = x(t) \quad \text{for all } t \ge 0, \text{ for some } T > 0$$
 
 We've met closed orbits already: the frictionless pendulum (lesson 51) and the linear centre (lesson 52) are full of them. This lesson shows why those are fragile, and what a limit cycle does differently.
 
+## Seeing a limit cycle
+<!-- bite: 138203ef-3d1f-4755-8e3b-0ca811c15eec -->
+
+![The Van der Pol oscillator. Left: a start near the origin spirals out and a start far away spirals in; both end on the same closed orbit, amplitude 2.01. Right: x1 against time from the small start: it grows, then repeats exactly every 6.66 s](images/sweep-limit-cycle.svg)
+
+A preview of where this lesson is going: the Van der Pol oscillator, $\dot{x}_1 = x_2$, $\dot{x}_2 = (1 - x_1^2)x_2 - x_1$. On the left, a start near the origin spirals out (purple) and a start far out spirals in (orange). Both end on the same closed orbit (green).
+
+On the right is the small start against time. It grows, then settles into a motion that repeats exactly every 6.66 s: $x(t + T) = x(t)$ with $T = 6.66$. The orbit's size doesn't depend on where you started.
+
 ## Think of it like this
 <!-- bite: 67e7648c-f949-4b85-82da-862f3a40f48f -->
 
@@ -51,6 +60,15 @@ But it's a bad oscillator, for two reasons:
 2. **Its amplitude depends on how you started it.** There's nothing pulling it to a particular size.
 
 A well-built **nonlinear** oscillator fixes both: it's structurally stable, and its steady amplitude doesn't depend on the starting state. That's what every electronic oscillator and every clock relies on.
+
+## Seeing the linear oscillator break
+<!-- bite: 6a7927bb-990a-45ea-ab7e-5f1050ff19de -->
+
+![Left: the centre x1 dot = x2, x2 dot = -x1, with orbits of radius 0.5, 1 and 1.5, one closed orbit for every amplitude. Right: change the damping by 0.05 either way and the orbits are gone: with -0.05 the state spirals out, with +0.05 it spirals in](images/sweep-fragile-centre.svg)
+
+Both problems in one picture. On the left, the centre has a closed orbit for every size: start at radius 1 and you stay at radius 1, start at 1.5 and you stay at 1.5. Nothing picks one size.
+
+On the right, the damping has been changed by just 0.05. With $-0.05$ the state slowly spirals out (red), and with $+0.05$ it slowly spirals in (blue). Either way, there are no closed orbits left. A real circuit is never exactly undamped, so a linear oscillator can't be trusted to keep oscillating.
 
 ## Limit cycles and their three types
 <!-- bite: 916c606d-d61b-4021-8814-4d163bef8640 -->

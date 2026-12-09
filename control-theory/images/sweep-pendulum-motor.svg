@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img">
+<title>The pendulum with a motor at the pivot: x1 dot = x2, x2 dot = -10 sin x1 + u. Left: gravity pulls back with -10 sin x1, the motor adds torque u. Right: the torque needed just to hold the pendulum still at angle x1 is u = 10 sin x1: 4.79 at 0.5 rad, the full 10 at pi/2, and back to 0 at the top. A linear model, 10 x1, gets it badly wrong beyond about 0.5 rad</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="110.0" y1="60.0" x2="190.0" y2="60.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="150.0" y1="60.0" x2="150.0" y2="250.0" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="150.0" y1="60.0" x2="246.0" y2="200.3" stroke="#1f2933" stroke-width="3"/>
+<circle cx="246.0" cy="200.3" r="14" fill="#2563eb" stroke="none"/>
+<path d="M 173.0 79.3 A 30 30 0 0 1 127.0 79.3" stroke="#dc2626" stroke-width="2" fill="none"/>
+<line x1="127.0" y1="79.3" x2="129.2" y2="88.0" stroke="#dc2626" stroke-width="2"/>
+<line x1="127.0" y1="79.3" x2="135.2" y2="83.0" stroke="#dc2626" stroke-width="2"/>
+<text x="116.0" y="104.0" font-size="14" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">u</text>
+<line x1="246.0" y1="214.3" x2="246.0" y2="260.3" stroke="#f59e0b" stroke-width="2"/>
+<line x1="246.0" y1="260.3" x2="249.9" y2="252.2" stroke="#f59e0b" stroke-width="2"/>
+<line x1="246.0" y1="260.3" x2="242.1" y2="252.2" stroke="#f59e0b" stroke-width="2"/>
+<text x="254.0" y="252.3" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">gravity</text>
+<text x="172.0" y="160.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">x₁</text>
+<line x1="400.0" y1="240.0" x2="730.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="400.0" y1="240.0" x2="400.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="400.0" y1="240.0" x2="400.0" y2="245.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="400.0" y="258.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="452.5" y1="240.0" x2="452.5" y2="245.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="452.5" y="258.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="505.0" y1="240.0" x2="505.0" y2="245.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="505.0" y="258.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="610.1" y1="240.0" x2="610.1" y2="245.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="610.1" y="258.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="395.0" y1="240.0" x2="400.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="392.0" y="244.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="395.0" y1="186.1" x2="400.0" y2="186.1" stroke="#1f2933" stroke-width="1.5"/>
+<text x="392.0" y="190.1" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4.79</text>
+<line x1="395.0" y1="127.5" x2="400.0" y2="127.5" stroke="#1f2933" stroke-width="1.5"/>
+<text x="392.0" y="131.5" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="395.0" y1="63.4" x2="400.0" y2="63.4" stroke="#1f2933" stroke-width="1.5"/>
+<text x="392.0" y="67.4" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">15.7</text>
+<text x="565.0" y="276.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">angle x₁ (rad)</text>
+<text x="390.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">torque to hold still</text>
+<text x="565.0" y="258.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">π/2</text>
+<text x="730.0" y="258.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">π</text>
+<path d="M 400.0 240.0 L 401.6 238.2 L 403.3 236.5 L 404.9 234.7 L 406.6 232.9 L 408.2 231.2 L 409.9 229.4 L 411.6 227.7 L 413.2 225.9 L 414.9 224.1 L 416.5 222.4 L 418.1 220.7 L 419.8 218.9 L 421.4 217.2 L 423.1 215.5 L 424.8 213.7 L 426.4 212.0 L 428.1 210.3 L 429.7 208.6 L 431.4 206.9 L 433.0 205.2 L 434.6 203.6 L 436.3 201.9 L 437.9 200.2 L 439.6 198.6 L 441.2 196.9 L 442.9 195.3 L 444.6 193.7 L 446.2 192.1 L 447.9 190.5 L 449.5 188.9 L 451.1 187.4 L 452.8 185.8 L 454.4 184.3 L 456.1 182.7 L 457.8 181.2 L 459.4 179.7 L 461.1 178.2 L 462.7 176.8 L 464.4 175.3 L 466.0 173.9 L 467.6 172.5 L 469.3 171.0 L 470.9 169.7 L 472.6 168.3 L 474.2 166.9 L 475.9 165.6 L 477.6 164.3 L 479.2 163.0 L 480.9 161.7 L 482.5 160.5 L 484.1 159.2 L 485.8 158.0 L 487.4 156.8 L 489.1 155.6 L 490.8 154.5 L 492.4 153.3 L 494.1 152.2 L 495.7 151.1 L 497.4 150.0 L 499.0 149.0 L 500.6 148.0 L 502.3 147.0 L 503.9 146.0 L 505.6 145.0 L 507.2 144.1 L 508.9 143.2 L 510.6 142.3 L 512.2 141.4 L 513.9 140.6 L 515.5 139.8 L 517.1 139.0 L 518.8 138.2 L 520.5 137.5 L 522.1 136.8 L 523.8 136.1 L 525.4 135.4 L 527.0 134.8 L 528.7 134.2 L 530.4 133.6 L 532.0 133.0 L 533.6 132.5 L 535.3 132.0 L 537.0 131.5 L 538.6 131.0 L 540.2 130.6 L 541.9 130.2 L 543.5 129.8 L 545.2 129.5 L 546.9 129.2 L 548.5 128.9 L 550.1 128.6 L 551.8 128.4 L 553.5 128.2 L 555.1 128.0 L 556.8 127.8 L 558.4 127.7 L 560.0 127.6 L 561.7 127.6 L 563.4 127.5 L 565.0 127.5 L 566.6 127.5 L 568.3 127.6 L 570.0 127.6 L 571.6 127.7 L 573.2 127.8 L 574.9 128.0 L 576.5 128.2 L 578.2 128.4 L 579.8 128.6 L 581.5 128.9 L 583.1 129.2 L 584.8 129.5 L 586.5 129.8 L 588.1 130.2 L 589.8 130.6 L 591.4 131.0 L 593.0 131.5 L 594.7 132.0 L 596.4 132.5 L 598.0 133.0 L 599.7 133.6 L 601.3 134.2 L 603.0 134.8 L 604.6 135.4 L 606.2 136.1 L 607.9 136.8 L 609.5 137.5 L 611.2 138.2 L 612.9 139.0 L 614.5 139.8 L 616.1 140.6 L 617.8 141.4 L 619.5 142.3 L 621.1 143.2 L 622.8 144.1 L 624.4 145.0 L 626.0 146.0 L 627.7 147.0 L 629.4 148.0 L 631.0 149.0 L 632.6 150.0 L 634.3 151.1 L 636.0 152.2 L 637.6 153.3 L 639.2 154.5 L 640.9 155.6 L 642.6 156.8 L 644.2 158.0 L 645.9 159.2 L 647.5 160.5 L 649.1 161.7 L 650.8 163.0 L 652.5 164.3 L 654.1 165.6 L 655.8 166.9 L 657.4 168.3 L 659.0 169.7 L 660.7 171.0 L 662.4 172.5 L 664.0 173.9 L 665.6 175.3 L 667.3 176.8 L 669.0 178.2 L 670.6 179.7 L 672.2 181.2 L 673.9 182.7 L 675.5 184.3 L 677.2 185.8 L 678.8 187.4 L 680.5 188.9 L 682.1 190.5 L 683.8 192.1 L 685.5 193.7 L 687.1 195.3 L 688.8 196.9 L 690.4 198.6 L 692.0 200.2 L 693.7 201.9 L 695.4 203.6 L 697.0 205.2 L 698.7 206.9 L 700.3 208.6 L 702.0 210.3 L 703.6 212.0 L 705.2 213.7 L 706.9 215.5 L 708.5 217.2 L 710.2 218.9 L 711.9 220.7 L 713.5 222.4 L 715.1 224.1 L 716.8 225.9 L 718.5 227.7 L 720.1 229.4 L 721.8 231.2 L 723.4 232.9 L 725.0 234.7 L 726.7 236.5 L 728.4 238.2 L 730.0 240.0" stroke="#7c3aed" stroke-width="2.5" fill="none"/>
+<path d="M 400.0 240.0 L 408.4 231.0 L 416.8 222.0 L 425.2 213.0 L 433.6 204.0 L 442.0 195.0 L 450.4 186.0 L 458.8 177.0 L 467.2 168.0 L 475.6 159.0 L 484.0 150.0 L 492.4 141.0 L 500.8 132.0 L 509.2 123.0 L 517.6 114.0 L 526.1 105.0 L 534.5 96.0 L 542.9 87.0 L 551.3 78.0 L 559.7 69.0 L 568.1 60.0" stroke="#6b7280" stroke-width="1.6" fill="none"/>
+<circle cx="452.5" cy="186.1" r="4" fill="#7c3aed" stroke="none"/>
+<text x="570.2" y="67.4" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">linear: 10x₁</text>
+<text x="652.1" y="150.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">10 sin x₁</text>
+</svg>

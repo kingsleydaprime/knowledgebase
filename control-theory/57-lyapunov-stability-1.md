@@ -21,13 +21,22 @@ After this lesson you will be able to:
 ## Why we need a careful definition
 <!-- bite: 24d8926b-4b50-4bab-8cdc-050c7d7ee9b1 -->
 
-The phase plane (lessons 51 to 51) drew stability. That works for two states. For three or more, and to *prove* stability rather than eyeball it, we need a precise definition, and that's what the Russian mathematician Aleksandr Lyapunov gave in 1892. This lesson and the next three follow the MIT course notes on Lyapunov stability that the author studied.
+The phase plane (lessons 51 to 53) drew stability. That works for two states. For three or more, and to *prove* stability rather than eyeball it, we need a precise definition, and that's what the Russian mathematician Aleksandr Lyapunov gave in 1892. This lesson and the next three follow the MIT course notes on Lyapunov stability that the author studied.
 
 Consider an undriven system, in continuous time (CT) or discrete time (DT):
 
 $$\dot{x}(t) = f(x(t), 0, t) \qquad\text{or}\qquad x(k+1) = f(x(k), 0, k)$$
 
 A point $\bar{x}$ is an **equilibrium** from time $t_0$ if $f(\bar{x}, 0, t) = 0$ for all $t \ge t_0$ (in DT: $f(\bar{x}, 0, k) = \bar{x}$). Start there and you stay there. We always shift coordinates so the equilibrium of interest is at the origin.
+
+## Seeing equilibria in both kinds of time
+<!-- bite: e58c75a7-0def-49a7-b70c-faa07483bf54 -->
+
+![Left: x dot = -0.7x, a smooth curve from 1 into 0; started at 0 it stays at 0. Right: x(k+1) = 0.5 x(k), dots halving from 1 towards 0; started at 0 it stays at 0](images/sweep-ct-dt-equilibrium.svg)
+
+The two kinds of system side by side. On the left, continuous time, $\dot{x} = -0.7x$: a smooth curve from 1 into 0. On the right, discrete time, $x(k+1) = 0.5x(k)$: dots halving from 1 towards 0.
+
+In both, the green line is a start at the equilibrium 0, and it stays there. In continuous time that's because $f(0) = 0$: no rate of change. In discrete time it's because the next state, $f(0)$, is 0 again. The definitions below ask what happens to starts *near* that line.
 
 ## Think of it like this
 <!-- bite: ada98aab-7b85-4f19-8e91-4c1ecabcf391 -->

@@ -43,6 +43,15 @@ $$N(A) = \frac{4M}{\pi A}$$
 
 Big inputs see a small gain; small inputs a large one. That's what makes relays oscillate.
 
+## Seeing the relay's describing function
+<!-- bite: a0e0297a-9ae6-4b9d-87c1-36be6121f5e8 -->
+
+![An ideal relay with M = 1. A sine of amplitude 1 goes in; the relay outputs a square wave of height 1; its fundamental is a sine of amplitude 4/pi = 1.273, so N(1) = 1.273](images/sweep-relay-df.svg)
+
+A sine of amplitude 1 goes into an ideal relay (grey). Out comes a square wave of height 1 (purple). Its fundamental, the sine that best matches it, has amplitude $4/\pi = 1.273$ (orange). So $N(1) = 1.273/1 = 1.273$.
+
+Feed in a sine of amplitude 2 and the relay still gives the same square wave, so the fundamental is still 1.273 and $N(2) = 0.637$. The output doesn't grow with the input, so the gain falls as $1/A$.
+
 ## Predicting a limit cycle
 <!-- bite: cb438407-6a64-40e4-9e21-ba0ef6d87da2 -->
 
@@ -57,6 +66,15 @@ Worked: put an ideal relay with $M = 1$ in front of our loop $L = 1/(s(s+1)(s+2)
 $$A = \frac{4}{6\pi} = 0.212, \qquad \omega = 1.414 \text{ rad/s}$$
 
 So the loop settles into an oscillation of amplitude 0.21 at 1.41 rad/s, a period of 4.44 s.
+
+## Seeing the prediction tested
+<!-- bite: 753a4053-b836-4703-b906-46b23423e86f -->
+
+![Left: the Nyquist curve of L = 1/(s(s+1)(s+2)) crosses the negative real axis at -1/6 when omega = 1.414, where the relay's -1/N(A) line gives A = 0.212. Right: a simulation of the relay loop settles into an oscillation of amplitude 0.22 with period 4.55 s](images/sweep-relay-cycle.svg)
+
+On the left is the prediction: the Nyquist curve meets the relay's $-1/N(A)$ line at $-1/6$, giving $A = 0.212$ at $\omega = 1.414$. On the right is a simulation of the real relay loop. It settles into an oscillation of amplitude 0.22 and period 4.55 s.
+
+The prediction was 0.21 and 4.44 s: within about 5%. The gap is the harmonics the describing function threw away. They aren't quite zero, because the loop's low-pass filtering isn't perfect.
 
 ## Relay auto-tuning
 <!-- bite: 179bf88a-ebe8-4168-9538-af635593380d -->

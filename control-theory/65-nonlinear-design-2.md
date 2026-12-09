@@ -21,9 +21,18 @@ After this lesson you will be able to:
 ## What this lesson covers
 <!-- bite: d10664a4-6e4d-45b2-b8f5-4ba6a32af4c7 -->
 
-Lesson 64's tools work around the nonlinearity: approximate it, or switch between linear designs. This lesson's tools face it head-on. Each comes with a proof of stability built on lessons 57 to 55, and each has a practical price. Keep the pendulum in mind, now with a motor torque $u$ at the pivot:
+Lesson 64's tools work around the nonlinearity: approximate it, or switch between linear designs. This lesson's tools face it head-on. Each comes with a proof of stability built on lessons 57 to 60, and each has a practical price. Keep the pendulum in mind, now with a motor torque $u$ at the pivot:
 
 $$\dot{x}_1 = x_2, \qquad \dot{x}_2 = -10\sin x_1 + u$$
+
+## Seeing the pendulum with a motor
+<!-- bite: 6e963631-bf49-409c-8785-32113cf4ad68 -->
+
+![The pendulum with a motor at the pivot. Gravity pulls back with -10 sin x1 and the motor adds torque u. The torque needed to hold it still at angle x1 is 10 sin x1: 4.79 at 0.5 rad, 10 at pi/2, back to 0 at the top. The linear model 10 x1 is badly wrong beyond about 0.5 rad](images/sweep-pendulum-motor.svg)
+
+The running example. Gravity pulls the pendulum back with $-10\sin x_1$, and the motor at the pivot adds a torque $u$. On the right is the torque needed just to hold it still at each angle, $u = 10\sin x_1$. That's 4.79 at 0.5 rad, the full 10 at $\pi/2$, and back to 0 at the top.
+
+The grey line is the linear model's answer, $10x_1$. It's fine up to about 0.5 rad and badly wrong beyond. Every method in this lesson deals with the purple curve itself.
 
 ## Think of it like this
 <!-- bite: f7801805-a21b-47ce-a15d-553da40f78be -->
@@ -43,6 +52,15 @@ The $\sin$ terms cancel exactly, leaving $\dot{x}_1 = x_2$, $\dot{x}_2 = v$: a l
 
 In general, for $\dot{x} = f(x) + g(x)u$, choose $u = (-f(x) + v)/g(x)$, leaving $\dot{x} = v$. For robot arms this is **computed-torque control**, and it works well because rigid-body dynamics are known precisely. → [[robotics/11-robot-control|Robot control]]
 
+## Seeing gravity cancelled
+<!-- bite: d56228a0-ebbf-49fd-832c-36ade089a6d3 -->
+
+![The pendulum from 2.5 rad, target poles both at -4. Purple: u = 10 sin x1 - 16 x1 - 8 x2 cancels gravity exactly, and the angle follows the target 2.5(1 + 4t)e^(-4t), dots. Orange: u = -6 x1 - 8 x2, which puts the poles at -4 only on the linearised model, lags the target by up to 0.50 rad](images/sweep-feedback-lin.svg)
+
+Both controllers aim for poles at $-4$, starting from 2.5 rad, far from the bottom. The feedback-linearising one (purple) cancels $10\sin x_1$ exactly, so the angle follows the target $2.5(1 + 4t)e^{-4t}$ (dots) exactly, even from this far out.
+
+The orange one, $u = -6x_1 - 8x_2$, puts the poles at $-4$ on the linearised model, where gravity is $-10x_1$. At 2.5 rad, gravity's real pull is much weaker than $10x_1$, so the response is slower and lags the target by up to 0.50 rad.
+
 ## Feedback linearisation: the risks
 <!-- bite: def81d08-b33f-4425-be22-cc42d7647671 -->
 
@@ -60,6 +78,15 @@ $$s = x_2 + \lambda x_1, \qquad u = -\lambda x_2 - k\,\text{sign}(s)$$
 On the surface, $s = 0$ means $\dot{x}_1 = -\lambda x_1$: the position decays like $e^{-\lambda t}$ whatever the disturbance. To reach the surface, check with $V = \tfrac12s^2$: $\dot{V} = s\dot{s} = s(d - k\,\text{sign}(s)) \le |s|(|d| - k)$, which is negative whenever $k > |d|$. So with enough switching gain, the state reaches the surface in finite time and stays.
 
 That's the attraction: **provable robustness** to model error and disturbances that enter with the input, which is rare in nonlinear control. With $\lambda = 2$, the position then decays with time constant 0.5 s.
+
+## Seeing the state slide
+<!-- bite: 2e1e4805-6583-4a19-a6a8-7be3737a4743 -->
+
+![Sliding mode on a double integrator with disturbance 0.5 sin 2t, lambda = 2, k = 1. Left: from (1, 1) the state is driven onto the line s = x2 + 2x1 = 0, reaching it at 3.01 s, then slides along it into the origin. Right: once on the line, the position follows x(t_hit) e^(-2(t - t_hit)), dots, whatever the disturbance does](images/sweep-sliding-mode.svg)
+
+The double integrator with an unknown disturbance $0.5\sin 2t$, $\lambda = 2$ and $k = 1$. On the left, the state starts at $(1, 1)$. The switching input drives it onto the green line $s = 0$, reaching it at 3.01 s, well inside the guaranteed $|s_0|/(k - 0.5) = 6$ s. From there it slides along the line into the origin.
+
+On the right is the position. After it reaches the line, it follows $e^{-2(t - t_{hit})}$ (dots) exactly. The disturbance is still pushing, but on the surface it has no effect.
 
 ## Sliding mode: chattering
 <!-- bite: b590aa2b-37ea-4f00-9010-36f693c9ff9a -->

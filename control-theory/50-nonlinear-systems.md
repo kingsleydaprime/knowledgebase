@@ -31,6 +31,15 @@ $$\dot{x}_1 = x_2, \qquad \dot{x}_2 = -10\sin x_1$$
 
 where 10 is $g/L$ for a pendulum about a metre long.
 
+## Seeing superposition fail
+<!-- bite: 3a3d82d2-6730-46f7-ada4-4b0c9ab361de -->
+
+![The pendulum against its linearisation. From 0.3 rad the curves almost coincide, periods 2.00 s and 1.99 s. From 2.5 rad the real pendulum hangs near the top and swings with a period of 3.26 s, while the linear model still says 1.99 s](images/sweep-pendulum-nonlinear.svg)
+
+The pendulum (purple) against its linearisation, $\dot{x}_2 = -10x_1$ (grey dashed). Released from 0.3 rad, the two curves almost coincide: periods of 2.00 s and 1.99 s. Released from 2.5 rad, the real pendulum lingers near the top, and its period stretches to 3.26 s. The linear model still says 1.99 s.
+
+In a linear system, a bigger start just gives a bigger copy of the same motion. Here the shape and the timing change with the size of the start. That's what losing superposition looks like.
+
 ## Think of it like this
 <!-- bite: bd787aa8-b1ad-4644-a8fc-8024888019df -->
 

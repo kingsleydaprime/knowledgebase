@@ -12,6 +12,7 @@ Batch 1b (2026-12-09): block diagrams to steady-state error (lessons 09-19).
 Batch 2 (2026-12-09): PID, root locus, frequency response, Nyquist 1 (lessons 21-29).
 Batch 3a (2026-12-09): state space, controllability and pole placement (lessons 33-39).
 Batch 3b (2026-12-09): Kalman filter, optimal control 1-4, LQR, LQG and MPC (lessons 41-47).
+Batch 4 (2026-12-09): digital control, nonlinear systems, phase plane, limit cycles, Lyapunov, nonlinear design (48-66).
 """
 import cmath
 import math
@@ -20,7 +21,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import INK, Svg  # noqa: E402
-from maths_sweep import BLUE, GREEN, GREY, LIGHT, ORANGE, PURPLE, RED, Plot, arrow, box  # noqa: E402
+from maths_sweep import BLUE, GREEN, GREY, LIGHT, ORANGE, PURPLE, RED, Plot, arrow, box, contour  # noqa: E402
 from control_theory import polymul, rk4, roots, tf_step  # noqa: E402
 
 OUT = os.path.join('control-theory', 'images')
@@ -3726,6 +3727,1114 @@ def mpc_receding():
     s.save('sweep-mpc-receding.svg', OUT)
 
 
+# ================= 48-66 Digital, nonlinear, Lyapunov, nonlinear design =================
+
+SEEN = {}
+
+
+def seen(key, value):
+    """Record a computed number shown in a picture; the asserts below pin each one."""
+    SEEN[key] = value
+    return value
+
+
+def sim(f, x0, t1, n):
+    return rk4(lambda t, x: f(x), x0, 0.0, t1, n)
+
+
+def ups(ts, ys):
+    """Times of upward zero crossings (interpolated)."""
+    out = []
+    for i in range(1, len(ys)):
+        if ys[i - 1] < 0 <= ys[i]:
+            out.append(ts[i - 1] + (0 - ys[i - 1]) / (ys[i] - ys[i - 1]) * (ts[i] - ts[i - 1]))
+    return out
+
+
+def plane(s, x0, y0, w, h, xr, yr, xl='x₁', yl='x₂', ticks=True):
+    pl = Plot(s, x0, y0, w, h, xr, yr)
+    s.line(x0, pl.Y(0) if yr[0] < 0 < yr[1] else y0, x0 + w, pl.Y(0) if yr[0] < 0 < yr[1] else y0, INK, 1.2)
+    s.line(pl.X(0) if xr[0] < 0 < xr[1] else x0, y0, pl.X(0) if xr[0] < 0 < xr[1] else x0, y0 - h, INK, 1.2)
+    label(s, x0 + w, (pl.Y(0) if yr[0] < 0 < yr[1] else y0) - 6, xl, GREY, 12, 'end')
+    label(s, (pl.X(0) if xr[0] < 0 < xr[1] else x0) + 6, y0 - h + 12, yl, GREY, 12, 'start')
+    return pl
+
+
+def path_xy(pl, xs, col, w=2.2, dash=None, arrow_at=None):
+    pts = [(x[0], x[1]) for x in xs if pl.xr[0] <= x[0] <= pl.xr[1] and pl.yr[0] <= x[1] <= pl.yr[1]]
+    if len(pts) < 2:
+        return
+    k = max(1, len(pts) // 400)
+    pp = pts[::k]
+    pl.s.path('M ' + ' L '.join(f'{pl.X(a):.1f} {pl.Y(b):.1f}' for a, b in pp), col, w, dash=dash)
+    if arrow_at is not None:
+        i = min(int(arrow_at * len(pp)), len(pp) - 2)
+        arrow(pl.s, pl.X(pp[i][0]), pl.Y(pp[i][1]), pl.X(pp[i + 1][0]), pl.Y(pp[i + 1][1]), col, 2)
+
+
+def sample_rate():
+    K = 4.0
+    tr = math.log(9) / 5                                  # continuous closed loop pole -5: 10-90% rise
+    assert close(tr, 0.439, 0.001)
+    cases = [(0.044, GREEN), (0.2, ORANGE), (0.5, RED)]
+    poles = []
+    s = Svg(780, 320, 'Choosing the sample rate, on the plant 1/(s + 1) with a proportional gain of 4, whose continuous '
+                      'closed loop rises in 0.44 s. Sampled every 0.044 s (10 samples per rise, green) the steps follow '
+                      'the smooth curve. Every 0.2 s (about 2 per rise, orange) it is coarse but works. Every 0.5 s '
+                      '(less than 1 per rise, red) the discrete pole is at -0.97 and the loop rings, close to instability')
+    for i, (T, col) in enumerate(cases):
+        a = math.exp(-T)
+        p = a - (1 - a) * K
+        poles.append(p)
+        x, xs = 0.0, [0.0]
+        n = int(round(3 / T))
+        for _ in range(n):
+            x = a * x + (1 - a) * K * (1 - x)
+            xs.append(x)
+        pl = Plot(s, 60 + 245 * i, 250, 200, 170, (0, 3), (0, 1.6))
+        pl.axes(xt=(0, 1, 2, 3), yt=(0, 0.8, 1.6) if i == 0 else (), xl='time (s)', yl='output' if i == 0 else '')
+        pl.curve(lambda t: 0.8 * (1 - math.exp(-5 * t)), GREY, 0, 3, 150, 1.5)
+        d = f'M {pl.X(0):.1f} {pl.Y(0):.1f}'
+        for k in range(n):
+            d += f' L {pl.X(k * T):.1f} {pl.Y(xs[k]):.1f} L {pl.X((k + 1) * T):.1f} {pl.Y(xs[k]):.1f}'
+        s.path(d, col, 2)
+        label(s, 160 + 245 * i, 55, f'T = {T:g} s: {tr / T:.1f} per rise', col, 12.5)
+        label(s, 160 + 245 * i, 300, f'discrete pole {p:.2f}'.replace('-', '−'), col, 12)
+    assert close(poles[0], 0.785, 0.001) and close(poles[1], 0.094, 0.001) and close(poles[2], -0.967, 0.001)
+    s.save('sweep-sample-rate.svg', OUT)
+
+
+def diff_eq_block():
+    s = Svg(760, 300, 'A second-order difference equation as a picture. Each z^-1 box holds the previous sample. The '
+                      'present and two past errors are weighted by b0, b1, b2 and added; the two past outputs are '
+                      'weighted by a1 and a2 and subtracted. The sum is u[k]. Multiply, add, shift the history along')
+    y = 80
+    label(s, 30, y - 12, 'e[k]', RED, 13, 'start')
+    xs = [60, 60, 60]
+    taps = [(70, y), (70, y + 80), (70, y + 160)]
+    s.line(50, y, 70, y, INK, 2)
+    for i, (x, yy) in enumerate(taps):
+        s.circle(x, yy, 3.5, INK)
+        if i < 2:
+            arrow(s, x, yy, x, yy + 28)
+            blk(s, x - 25, yy + 30, 50, 30, 'z⁻¹', PURPLE)
+            s.line(x, yy + 60, x, yy + 80, INK, 2)
+        arrow(s, x, yy, 190, yy)
+        blk(s, 192, yy - 16, 50, 32, f'b{"₀₁₂"[i]}', BLUE)
+        s.line(242, yy, 330, yy, INK, 2)
+    for i in range(3):
+        label(s, 110, taps[i][1] - 8, ['e[k]', 'e[k−1]', 'e[k−2]'][i], GREY, 11)
+    sx = 350
+    s.line(330, y + 160, 330, y + 12, INK, 2)
+    s.line(330, y + 80, 330, y + 80, INK, 2)
+    sumj(s, sx, y, left='+', bottom='', top='')
+    s.line(330, y, sx - 13, y, INK, 2)
+    arrow(s, sx + 12, y, 600, y)
+    label(s, 610, y + 5, 'u[k]', PURPLE, 14, 'start')
+    ox = 560
+    s.circle(ox, y, 3.5, INK)
+    for i in range(2):
+        yy = y + 80 * (i + 1)
+        s.line(ox, y + 80 * i, ox, yy - 50, INK, 2)
+        blk(s, ox - 25, yy - 50, 50, 30, 'z⁻¹', PURPLE)
+        s.line(ox, yy - 20, ox, yy, INK, 2)
+        s.circle(ox, yy, 3.5, INK)
+        arrow(s, ox, yy, 492, yy)
+        blk(s, 440, yy - 16, 50, 32, f'−a{"₁₂"[i]}', ORANGE)
+        s.line(440, yy, sx, yy, INK, 2)
+        label(s, ox + 8, yy - 6, ['u[k−1]', 'u[k−2]'][i], GREY, 11, 'start')
+    s.line(sx, y + 160, sx, y + 12, INK, 2)
+    arrow(s, sx, y + 30, sx, y + 13)
+    label(s, 30, 285, 'u[k] = b₀e[k] + b₁e[k−1] + b₂e[k−2] − a₁u[k−1] − a₂u[k−2]', INK, 13.5, 'start')
+    s.save('sweep-diff-eq-block.svg', OUT)
+
+
+def pi_code():
+    T, Kp, Ki = 0.1, 500.0, 100.0
+    assert Kp + Ki * T / 2 == 505 and -Kp + Ki * T / 2 == -495
+    a = math.exp(-0.05 * T)
+    b = (1 - a) / 0.05 * 0.001
+    v, u, e1, vs, us = 0.0, 0.0, 0.0, [0.0], []
+    for k in range(600):
+        e = 20 - v
+        u = u + 505 * e - 495 * e1
+        e1 = e
+        us.append(u)
+        v = a * v + b * u
+        vs.append(v)
+
+    def f(t, x):                                          # continuous PI: x = [v, integral of e]
+        e = 20 - x[0]
+        return [-0.05 * x[0] + 0.001 * (Kp * e + Ki * x[1]), e]
+    ts, xc = rk4(f, [0.0, 0.0], 0.0, 60.0, 6000)
+    gap = max(abs(vs[k] - xc[k * 10][0]) for k in range(601))
+    tp, vp = peak([k * T for k in range(601)], vs)
+    seen('pi gap', gap)
+    seen('pi peak', vp)
+    seen('pi peak t', tp)
+    assert close(gap, 0.25, 0.005) and close(vp, 22.45, 0.01) and close(us[0], 10100, 1e-9) and close(us[-1], 1000, 1)
+    s = Svg(760, 320, 'The car with the PI controller as code, u[k] = u[k-1] + 505 e[k] - 495 e[k-1], run every 0.1 s, '
+                      'asked to go from 0 to 20 m/s. Left: the speed from the code (orange dots, every 2 s) lies on '
+                      f'the continuous PI design (blue line), both peaking near 22.5 m/s; they never differ by more than {gap:.2f} m/s. Right: the '
+                      'push the code computes, 10100 N on the first step, settling at 1000 N, the force that holds 20 m/s')
+    pl = Plot(s, 60, 260, 320, 200, (0, 60), (0, 24))
+    pl.axes(xt=(0, 20, 40, 60), yt=(0, 10, 20), xl='time (s)', yl='speed (m/s)')
+    poly(pl, ts, [x[0] for x in xc], BLUE)
+    for k in range(0, 601, 20):
+        pl.dot(k * T, vs[k], ORANGE, 3.5)
+    label(s, pl.X(58), pl.Y(8), 'line: continuous PI', BLUE, 11.5, 'end')
+    label(s, pl.X(58), pl.Y(5), 'dots: the code', ORANGE, 11.5, 'end')
+    pu = Plot(s, 450, 260, 280, 200, (0, 60), (0, 11000))
+    pu.axes(xt=(0, 20, 40, 60), yt=(0, 1000, 5000, 10100), xl='time (s)', yl='push u[k] (N)')
+    poly(pu, [k * T for k in range(600)], us, ORANGE)
+    label(s, pu.X(4), pu.Y(10100) + 4, 'first step: 505 × 20 = 10100', ORANGE, 11.5, 'start')
+    s.save('sweep-pi-code.svg', OUT)
+
+
+def pend(c=0.0, w2=10.0):
+    return lambda x: [x[1], -w2 * math.sin(x[0]) - c * x[1]]
+
+
+def pendulum_nonlinear():
+    out = {}
+    for th in (0.3, 2.5):
+        ts, xn = sim(pend(), [th, 0.0], 8.0, 8000)
+        _, xl = sim(lambda x: [x[1], -10 * x[0]], [th, 0.0], 8.0, 8000)
+        up_n = ups(ts, [x[1] for x in xn])
+        out[th] = (ts, xn, xl, up_n[1] - up_n[0])
+    Tl = 2 * math.pi / math.sqrt(10)
+    T03, T25 = seen('T 0.3', out[0.3][3]), seen('T 2.5', out[2.5][3])
+    assert close(Tl, 1.987, 0.001) and close(T03, 1.998, 0.003) and close(T25, 3.264, 0.003)
+    s = Svg(780, 320, 'The pendulum x1 dot = x2, x2 dot = -10 sin x1 against its linearisation x2 dot = -10 x1. Left: '
+                      'released from 0.3 rad the two curves almost coincide (periods 2.00 s and 1.99 s). Right: '
+                      'released from 2.5 rad the real pendulum hangs near the top and swings with a period of 3.26 s, '
+                      'while the linear model still says 1.99 s. Doubling the start no longer just doubles the motion')
+    for i, th in enumerate((0.3, 2.5)):
+        ts, xn, xl, T = out[th]
+        pl = Plot(s, 60 + 380 * i, 250, 320, 180, (0, 8), (-th * 1.2, th * 1.2))
+        pl.axes(xt=(0, 2, 4, 6, 8), yt=(-th, 0, th), xl='time (s)', yl='angle x₁ (rad)')
+        s.line(pl.X(0), pl.Y(0), pl.X(8), pl.Y(0), GREY, 1)
+        poly(pl, ts, [x[0] for x in xl], GREY, 2, '6 4')
+        poly(pl, ts, [x[0] for x in xn], PURPLE, 2.6)
+        label(s, 220 + 380 * i, 45, f'from {th} rad: period {T:.2f} s (linear 1.99 s)', PURPLE, 12.5)
+    label(s, 400, 310, 'purple: the real pendulum    grey dashed: the linearised model', INK, 12)
+    s.save('sweep-pendulum-nonlinear.svg', OUT)
+
+
+def two_views():
+    ts, xs = sim(pend(0.5), [2.0, 0.0], 10.0, 5000)
+    assert close(xs[0][0], 2.0, 0) and abs(xs[-1][0]) < 0.05
+    m = min(x[0] for x in xs)
+    seen('two views min', m)
+    assert close(m, -1.39, 0.01)
+    s = Svg(780, 320, 'One motion, two views: the damped pendulum released from 2 rad. Left: the angle x1 (purple) and '
+                      'speed x2 (orange) against time. Right: the same motion as one curve in the phase plane, x2 '
+                      'against x1, spiralling into the origin. Time has gone; the shape of the motion is left, and '
+                      'many starts can be drawn on one picture')
+    pl = Plot(s, 60, 260, 320, 200, (0, 10), (-5, 5))
+    pl.axes(xt=(0, 2, 4, 6, 8, 10), yt=(-4, -2, 0, 2, 4), xl='time (s)')
+    s.line(pl.X(0), pl.Y(0), pl.X(10), pl.Y(0), GREY, 1)
+    poly(pl, ts, [x[1] for x in xs], ORANGE)
+    poly(pl, ts, [x[0] for x in xs], PURPLE, 2.8)
+    label(s, pl.X(1.0), pl.Y(2.6), 'angle x₁', PURPLE, 12, 'start')
+    label(s, pl.X(1.9), pl.Y(-4.4), 'speed x₂', ORANGE, 12, 'start')
+    pp = plane(s, 450, 280, 300, 230, (-2.5, 2.5), (-5, 5))
+    path_xy(pp, xs, PURPLE, 2.4, arrow_at=0.05)
+    pp.dot(2, 0, RED, 5)
+    label(s, pp.X(2), pp.Y(0) + 18, 'start (2, 0)', RED, 11.5)
+    s.save('sweep-two-views.svg', OUT)
+
+
+def near_equilibrium():
+    A = [[0.0, 1.0], [-10.0, -0.5]]
+    s = Svg(780, 340, 'Why the linear catalogue matters. The damped pendulum (purple) and its linearisation at the bottom '
+                      '(grey dashed), from the same starts. Left, close in (starts 0.2 from the origin): the two are '
+                      'almost indistinguishable, both the same stable focus. Right, far out (starts 2.5 rad): they part '
+                      'company, because sin x1 is no longer close to x1')
+    gaps = []
+    for i, (r, lim) in enumerate(((0.2, 0.3), (2.5, 3.2))):
+        pp = plane(s, 60 + 380 * i, 300, 320, 240, (-lim, lim), (-lim * 3.6, lim * 3.6))
+        for ang in (0, 2.1, 4.2):
+            x0 = [r * math.cos(ang), r * 3.16 * math.sin(ang)]
+            _, xn = sim(pend(0.5), x0, 6.0, 3000)
+            _, xl = sim(lambda x: mv(A, x), x0, 6.0, 3000)
+            path_xy(pp, xl, GREY, 2, '6 4')
+            path_xy(pp, xn, PURPLE, 2.2, arrow_at=0.1)
+            gaps.append(max(math.hypot(a[0] - b[0], (a[1] - b[1]) / 3.16) for a, b in zip(xn, xl)) / r)
+        label(s, 220 + 380 * i, 45, ['close in: starts 0.2 away', 'far out: starts 2.5 away'][i], INK, 13)
+    seen('gap small', max(gaps[:3]))
+    seen('gap big', max(gaps[3:]))
+    assert max(gaps[:3]) < 0.01 and max(gaps[3:]) > 0.3
+    s.save('sweep-near-equilibrium.svg', OUT)
+
+
+def stable_node():
+    l1, l2 = -1.0, -5.0                                   # slow, fast
+    v1, v2 = (1.0, 1.0), (1.0, -1.0)
+    M = [[v1[0], v2[0]], [v1[1], v2[1]]]
+    Mi = [[0.5, 0.5], [0.5, -0.5]]
+    A = [[sum(M[i][k] * [l1, l2][k] * Mi[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+    assert A == [[-3.0, 2.0], [2.0, -3.0]]
+    s = Svg(760, 380, 'A stable node: A = [-3 2; 2 -3], eigenvalues -1 (slow, eigenvector [1, 1], blue) and -5 (fast, '
+                      '[1, -1], orange). Far from the origin the trajectories run parallel to the fast eigenvector, '
+                      'because the fast part is large and changing quickly; close in they turn and enter tangent to the '
+                      'slow eigenvector, because the fast part has already died')
+    pp = plane(s, 60, 350, 400, 320, (-2, 2), (-2, 2), xl='x₁', yl='x₂')
+    s.line(pp.X(-2), pp.Y(-2), pp.X(2), pp.Y(2), BLUE, 2, '7 4')
+    s.line(pp.X(-2), pp.Y(2), pp.X(2), pp.Y(-2), ORANGE, 2, '7 4')
+    for ang in range(0, 360, 30):
+        x0 = [1.9 * math.cos(math.radians(ang + 15)), 1.9 * math.sin(math.radians(ang + 15))]
+        _, xs = sim(lambda x: mv(A, x), x0, 6.0, 1200)
+        path_xy(pp, xs, PURPLE, 1.8, arrow_at=0.02)
+    late = mv([[math.exp(l1 * 4) * 0.5 + math.exp(l2 * 4) * 0.5, 0.5 * (math.exp(l1 * 4) - math.exp(l2 * 4))],
+               [0.5 * (math.exp(l1 * 4) - math.exp(l2 * 4)), 0.5 * (math.exp(l1 * 4) + math.exp(l2 * 4))]], [1.0, 0.2])
+    assert close(late[1] / late[0], 1.0, 1e-6)
+    label(s, 490, 90, 'slow: λ = −1, [1, 1]', BLUE, 13, 'start')
+    label(s, 490, 112, 'trajectories end tangent to it', BLUE, 12, 'start', 'normal')
+    label(s, 490, 150, 'fast: λ = −5, [1, −1]', ORANGE, 13, 'start')
+    label(s, 490, 172, 'far out they run parallel to it', ORANGE, 12, 'start', 'normal')
+    label(s, 490, 215, 'z₂ = C z₁⁵: each curve', INK, 12, 'start', 'normal')
+    label(s, 490, 233, 'flattens onto the slow line', INK, 12, 'start', 'normal')
+    s.save('sweep-stable-node.svg', OUT)
+
+
+def jacobian_slopes():
+    f = lambda x: -10 * math.sin(x)
+    assert close(-10 * math.cos(0), -10, 1e-12) and close(-10 * math.cos(math.pi), 10, 1e-12)
+    s = Svg(760, 300, 'The Jacobian entry for the pendulum is the slope of -10 sin x1. Purple: the restoring '
+                      'acceleration -10 sin x1. At the bottom, x1 = 0, the tangent has slope -10 (green): pull back '
+                      'towards the bottom, stable. At the top, x1 = pi, the tangent has slope +10 (red): push further '
+                      'away, unstable. Close to each point the curve and its tangent agree; that is all linearisation uses')
+    pl = Plot(s, 70, 250, 500, 200, (-1.2, 4.3), (-12, 12))
+    pl.axes(xt=(-1, 0, 1, 2, 3.14, 4), yt=(-10, 0, 10), xl='angle x₁ (rad)', yl='−10 sin x₁')
+    s.line(pl.X(-1.2), pl.Y(0), pl.X(4.3), pl.Y(0), GREY, 1)
+    pl.curve(f, PURPLE, -1.2, 4.3, 200)
+    pl.curve(lambda x: -10 * x, GREEN, -1.1, 1.1, 20, 2)
+    pl.curve(lambda x: 10 * (x - math.pi), RED, math.pi - 1.1, math.pi + 1.1, 20, 2)
+    pl.dot(0, 0, GREEN, 5)
+    pl.dot(math.pi, 0, RED, 5)
+    label(s, pl.X(-0.3), pl.Y(9), 'slope −10', GREEN, 12, 'end')
+    label(s, pl.X(3.6), pl.Y(-9), 'slope +10', RED, 12, 'start')
+    label(s, 590, 100, 'bottom: −10 cos 0 = −10', GREEN, 12.5, 'start')
+    label(s, 590, 118, 'pulled back: stable', GREEN, 11.5, 'start', 'normal')
+    label(s, 590, 160, 'top: −10 cos π = +10', RED, 12.5, 'start')
+    label(s, 590, 178, 'pushed away: unstable', RED, 11.5, 'start', 'normal')
+    s.save('sweep-jacobian-slopes.svg', OUT)
+
+
+def pendulum_two_eq():
+    for x0, want in (([0.0, 0.0], (-0.25, 3.152)), ([math.pi, 0.0], (2.922, -3.422))):
+        A = [[0.0, 1.0], [-10 * math.cos(x0[0]), -0.5]]
+        r = sorted(roots(charpoly(A)), key=lambda z: (z.imag, z.real))
+        if x0[0] == 0:
+            assert close(r[1].real, want[0], 1e-6) and close(abs(r[1].imag), want[1], 0.001)
+        else:
+            rr = sorted(z.real for z in r)
+            assert close(rr[1], want[0], 0.001) and close(rr[0], want[1], 0.001)
+    lp, lm = 2.922, -3.422
+    s = Svg(780, 380, 'The damped pendulum near its two equilibria. Around the bottom (0, 0) the trajectories spiral in: '
+                      'a stable focus, eigenvalues -0.25 plus or minus 3.15j. Around the top (pi, 0) they form a saddle: '
+                      'only the two starts on the incoming line (slope -3.42, green) reach the top; everything else is '
+                      'thrown off along the outgoing line (slope 2.92, red)')
+    pa = plane(s, 50, 340, 320, 270, (-1, 1), (-3.5, 3.5))
+    for ang in (0.3, 2.0, 3.6, 5.0):
+        _, xs = sim(pend(0.5), [0.9 * math.cos(ang), 3.2 * math.sin(ang)], 12.0, 4000)
+        path_xy(pa, xs, PURPLE, 1.8, arrow_at=0.03)
+    label(s, 210, 50, 'bottom (0, 0): stable focus', GREEN, 13)
+    pb = plane(s, 430, 340, 320, 270, (math.pi - 1, math.pi + 1), (-3.5, 3.5), xl='x₁', yl='x₂')
+    for sg in (1, -1):
+        s.line(pb.X(math.pi), pb.Y(0), pb.X(math.pi + sg * 1), pb.Y(sg * lp), RED, 2, '6 4')
+        s.line(pb.X(math.pi), pb.Y(0), pb.X(math.pi + sg * 1), pb.Y(sg * lm), GREEN, 2, '6 4')
+    for dx, dv in ((0.6, -1.5), (-0.6, 1.5), (0.6, -2.6), (-0.6, 2.6), (0.9, -0.5), (-0.9, 0.5)):
+        _, xs = sim(pend(0.5), [math.pi + dx, dv], 3.0, 1500)
+        path_xy(pb, xs, PURPLE, 1.8, arrow_at=0.1)
+    pb.dot(math.pi, 0, RED, 5)
+    label(s, 590, 50, 'top (π, 0): saddle', RED, 13)
+    label(s, pb.X(math.pi + 0.55), pb.Y(2.9), 'out: 2.92', RED, 11.5, 'start')
+    label(s, pb.X(math.pi - 0.5), pb.Y(3.1), 'in: −3.42', GREEN, 11.5, 'start')
+    s.save('sweep-pendulum-two-eq.svg', OUT)
+
+
+def tunnel_h(x):
+    return 17.76 * x - 103.79 * x ** 2 + 229.62 * x ** 3 - 226.31 * x ** 4 + 83.72 * x ** 5
+
+
+def tunnel_load():
+    load = lambda x: (1.2 - x) / 1.5
+    eq = []
+    xs = [i / 20000 for i in range(20001)]
+    for a, b in zip(xs, xs[1:]):
+        if (tunnel_h(a) - load(a)) * (tunnel_h(b) - load(b)) <= 0:
+            eq.append(a)
+    assert len(eq) == 3
+    want = [(0.063, 0.758), (0.285, 0.610), (0.884, 0.210)]
+    for x, (wx, wy) in zip(eq, want):
+        assert close(x, wx, 0.001) and close(load(x), wy, 0.001)
+    s = Svg(760, 320, 'Where the tunnel-diode circuit can rest. Purple: the diode current h(x1), which rises, falls and '
+                      'rises again. Orange: the line x2 = (1.2 - x1)/1.5 from the source and resistor. An equilibrium '
+                      'needs both derivatives zero, so x2 = h(x1) and x2 = (1.2 - x1)/1.5: the three crossings, '
+                      'Q1 = (0.063, 0.758), Q2 = (0.285, 0.610) and Q3 = (0.884, 0.210)')
+    pl = Plot(s, 70, 270, 480, 220, (0, 1.1), (0, 1.1))
+    pl.axes(xt=(0, 0.2, 0.4, 0.6, 0.8, 1.0), yt=(0, 0.5, 1.0), xl='capacitor voltage x₁ (V)', yl='current (mA)')
+    hx = [x for x in (i / 1000 for i in range(1100)) if tunnel_h(x) <= 1.1]
+    poly(pl, hx, [tunnel_h(x) for x in hx], PURPLE)
+    pl.curve(load, ORANGE, 0, 1.1, 20)
+    for i, (x, col) in enumerate(zip(eq, (GREEN, RED, GREEN))):
+        pl.dot(x, load(x), col, 5.5)
+        label(s, pl.X(x) + 8, pl.Y(load(x)) - 8, f'Q{i + 1}', col, 13, 'start')
+    label(s, 575, 100, 'x₁ dot = 0: x₂ = h(x₁)', PURPLE, 12.5, 'start')
+    label(s, 575, 125, 'x₂ dot = 0:', ORANGE, 12.5, 'start')
+    label(s, 575, 143, 'x₂ = (1.2 − x₁)/1.5', ORANGE, 12.5, 'start')
+    label(s, 575, 185, 'three crossings,', INK, 12, 'start', 'normal')
+    label(s, 575, 203, 'three equilibria', INK, 12, 'start', 'normal')
+    s.save('sweep-tunnel-load.svg', OUT)
+
+
+def vdp(mu=1.0):
+    return lambda x: [x[1], mu * (1 - x[0] ** 2) * x[1] - x[0]]
+
+
+def limit_cycle():
+    ts, xa = sim(vdp(), [0.1, 0.0], 40.0, 8000)
+    _, xb = sim(vdp(), [3.5, 2.5], 40.0, 8000)
+    u = ups(ts, [x[0] for x in xa])
+    T = seen('vdp T', u[-1] - u[-2])
+    amp = seen('vdp amp', max(x[0] for x in xa[6000:]))
+    assert close(T, 6.66, 0.01) and close(amp, 2.01, 0.01)
+    s = Svg(780, 340, 'A limit cycle: the Van der Pol oscillator x1 dot = x2, x2 dot = (1 - x1²) x2 - x1. Left: a start '
+                      'near the origin (purple) spirals out and a start far away (orange) spirals in; both end on the '
+                      'same closed orbit (green), amplitude 2.01. Right: x1 against time from the small start: it grows, '
+                      'then repeats exactly every 6.66 s, x(t + T) = x(t)')
+    pp = plane(s, 50, 310, 330, 260, (-3, 4), (-3.5, 3.5))
+    path_xy(pp, xa[:4000], PURPLE, 1.8, arrow_at=0.2)
+    path_xy(pp, xb[:3000], ORANGE, 1.8, arrow_at=0.05)
+    path_xy(pp, xa[7000:], GREEN, 3.2)
+    label(s, pp.X(2.2), pp.Y(-2.6), 'the limit cycle', GREEN, 12, 'start')
+    pl = Plot(s, 450, 250, 300, 180, (0, 40), (-2.5, 2.5))
+    pl.axes(xt=(0, 10, 20, 30, 40), yt=(-2, 0, 2), xl='time (s)', yl='x₁')
+    s.line(pl.X(0), pl.Y(0), pl.X(40), pl.Y(0), GREY, 1)
+    poly(pl, ts, [x[0] for x in xa], PURPLE, 2)
+    s.line(pl.X(u[-2]), pl.Y(-2.3), pl.X(u[-1]), pl.Y(-2.3), BLUE, 2)
+    label(s, pl.X((u[-2] + u[-1]) / 2), pl.Y(-2.3) + 16, f'T = {T:.2f} s', BLUE, 11.5)
+    s.save('sweep-limit-cycle.svg', OUT)
+
+
+def fragile_centre():
+    s = Svg(780, 320, 'Why a linear oscillator is fragile. Left: the centre x1 dot = x2, x2 dot = -x1, with orbits of radius '
+                      '0.5, 1 and 1.5: every amplitude is a closed orbit, and which one you get depends only on the start. '
+                      'Right: change the damping by just 0.05 either way and every orbit is gone: with -0.05 the state '
+                      'spirals out (red), with +0.05 it spirals in (blue). No orbit survives')
+    pa = plane(s, 60, 290, 300, 240, (-2, 2), (-2, 2))
+    for r in (0.5, 1.0, 1.5):
+        ts, xs = sim(lambda x: [x[1], -x[0]], [r, 0.0], 2 * math.pi, 600)
+        assert close(xs[-1][0], r, 1e-6) and abs(xs[-1][1]) < 1e-6
+        path_xy(pa, xs, PURPLE, 2.2, arrow_at=0.3)
+    label(s, 210, 40, 'centre: a closed orbit for every size', PURPLE, 12.5)
+    pb = plane(s, 440, 290, 300, 240, (-2, 2), (-2, 2))
+    _, xo = sim(lambda x: [x[1], -x[0] + 0.05 * x[1]], [0.5, 0.0], 40.0, 4000)
+    _, xi = sim(lambda x: [x[1], -x[0] - 0.05 * x[1]], [1.6, 0.0], 40.0, 4000)
+    ro, ri = math.hypot(*xo[-1]), math.hypot(*xi[-1])
+    assert close(ro, 0.5 * math.e, 0.05) and close(ri, 1.6 / math.e, 0.05)
+    path_xy(pb, xo, RED, 1.6, arrow_at=0.5)
+    path_xy(pb, xi, BLUE, 1.6, arrow_at=0.5)
+    label(s, 590, 40, 'damping nudged by ±0.05: no orbits left', INK, 12.5)
+    s.save('sweep-fragile-centre.svg', OUT)
+
+
+def shoelace(pts):
+    return 0.5 * abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1])))
+
+
+def divergence_area():
+    A = [[0.0, 1.0], [-2.0, -1.0]]
+    sq = []
+    for i in range(41):
+        sq.append([-0.25 + i * 0.0125, -0.25])
+    for i in range(1, 41):
+        sq.append([0.25, -0.25 + i * 0.0125])
+    for i in range(1, 41):
+        sq.append([0.25 - i * 0.0125, 0.25])
+    for i in range(1, 40):
+        sq.append([-0.25, 0.25 - i * 0.0125])
+    sq = [[1.0 + p[0], p[1]] for p in sq]
+    shapes = {0: sq}
+    for t in (1.0, 2.0):
+        shapes[t] = [sim(lambda x: mv(A, x), p, t, 200)[1][-1] for p in sq]
+    a0, a1, a2 = (shoelace(shapes[k]) for k in (0, 1.0, 2.0))
+    assert close(a0, 0.25, 1e-9) and close(a1 / a0, math.exp(-1), 1e-4) and close(a2 / a0, math.exp(-2), 1e-4)
+    s = Svg(760, 340, 'What divergence measures. A square patch of starts, area 0.25, flowed forward under x1 dot = x2, '
+                      'x2 dot = -2x1 - x2, whose divergence (the trace) is -1 everywhere. After 1 s the patch has area '
+                      '0.092 (e^-1 of the start), after 2 s 0.034 (e^-2). A closed orbit would have to carry the region '
+                      'inside it round and back to itself with the same area, so a divergence that never changes sign '
+                      'rules it out')
+    pp = plane(s, 60, 310, 420, 270, (-1.2, 1.4), (-1.5, 1.0))
+    for k, col in ((0, BLUE), (1.0, GREEN), (2.0, ORANGE)):
+        pts = shapes[k]
+        d = 'M ' + ' L '.join(f'{pp.X(p[0]):.1f} {pp.Y(p[1]):.1f}' for p in pts) + ' Z'
+        s.add(f'<path d="{d}" fill="{col}" fill-opacity="0.3" stroke="{col}" stroke-width="1.8"/>')
+    label(s, pp.X(1.0), pp.Y(0.25) - 8, 't = 0: 0.25', BLUE, 12)
+    c1 = [sum(p[i] for p in shapes[1.0]) / len(sq) for i in range(2)]
+    c2 = [sum(p[i] for p in shapes[2.0]) / len(sq) for i in range(2)]
+    label(s, pp.X(c1[0]) + 44, pp.Y(c1[1]) + 6, f't = 1 s: {a1:.3f}', GREEN, 12, 'start')
+    label(s, pp.X(c2[0]), pp.Y(c2[1]) + 34, f't = 2 s: {a2:.3f}', ORANGE, 12)
+    label(s, 510, 100, 'divergence = trace = −1', INK, 12.5, 'start')
+    label(s, 510, 122, 'area shrinks by e⁻ᵗ', INK, 12.5, 'start')
+    label(s, 510, 165, 'a closed orbit would bring', GREY, 12, 'start', 'normal')
+    label(s, 510, 183, 'its inside back unchanged:', GREY, 12, 'start', 'normal')
+    label(s, 510, 201, 'impossible if the area', GREY, 12, 'start', 'normal')
+    label(s, 510, 219, 'always shrinks', GREY, 12, 'start', 'normal')
+    s.save('sweep-divergence-area.svg', OUT)
+
+
+def bendixson_examples():
+    s = Svg(780, 330, 'Bendixson on two examples. Left: linear systems. With trace 0 (x2 dot = -x1) the orbits close '
+                      '(purple); with trace -0.4 (x2 dot = -x1 - 0.4 x2) the divergence is -0.4 everywhere and the same '
+                      'start spirals in (orange): no periodic solution. Right: the divergence 4x1² + 4x2² of the '
+                      'nonlinear example, shaded: zero only at the origin, positive everywhere else, so no closed orbit '
+                      'can exist anywhere')
+    pa = plane(s, 60, 300, 300, 240, (-1.5, 1.5), (-1.5, 1.5))
+    _, xc = sim(lambda x: [x[1], -x[0]], [1.2, 0.0], 2 * math.pi, 600)
+    _, xd = sim(lambda x: [x[1], -x[0] - 0.4 * x[1]], [1.2, 0.0], 15.0, 1500)
+    assert close(xc[-1][0], 1.2, 1e-6) and math.hypot(*xd[-1]) < 0.06
+    path_xy(pa, xc, PURPLE, 2.4, arrow_at=0.3)
+    path_xy(pa, xd, ORANGE, 1.8, arrow_at=0.6)
+    label(s, 210, 40, 'trace 0: closes   trace −0.4: spirals in', INK, 12.5)
+    pb = plane(s, 450, 300, 280, 240, (-1.5, 1.5), (-1.5, 1.5))
+    for r in (1.4, 1.1, 0.8, 0.5, 0.25):
+        rr = (pb.X(r) - pb.X(0))
+        s.add(f'<ellipse cx="{pb.X(0):.1f}" cy="{pb.Y(0):.1f}" rx="{rr:.1f}" ry="{pb.Y(0) - pb.Y(r):.1f}" '
+              f'fill="{RED}" fill-opacity="0.12" stroke="{RED}" stroke-width="0.8"/>')
+    for r in (0.5, 1.1):
+        label(s, pb.X(r * 0.7071) + 4, pb.Y(r * 0.7071) - 4, f'{4 * r * r:.2f}', RED, 11, 'start')
+    pb.dot(0, 0, INK, 4)
+    label(s, 590, 40, '∇·f = 4x₁² + 4x₂² > 0', RED, 12.5)
+    s.save('sweep-bendixson-examples.svg', OUT)
+
+
+def ct_dt_equilibrium():
+    s = Svg(760, 300, 'Equilibria in continuous and discrete time. Left: x dot = -0.7x, a smooth curve from 1 into 0; '
+                      'started at 0 it stays at 0 (f(0) = 0). Right: x(k+1) = 0.5 x(k), dots halving from 1 towards 0; '
+                      'started at 0 it stays at 0 (f(0) = 0, the next state equals the present one). In both, the '
+                      'equilibrium is where the motion stops')
+    pa = Plot(s, 60, 250, 300, 190, (0, 6), (-0.1, 1.1))
+    pa.axes(xt=(0, 2, 4, 6), yt=(0, 0.5, 1), xl='time t', yl='x(t)')
+    pa.curve(lambda t: math.exp(-0.7 * t), PURPLE, 0, 6, 150)
+    s.line(pa.X(0), pa.Y(0), pa.X(6), pa.Y(0), GREEN, 3)
+    label(s, 210, 45, 'CT: ẋ = −0.7x', PURPLE, 13)
+    pb = Plot(s, 440, 250, 300, 190, (0, 6), (-0.1, 1.1))
+    pb.axes(xt=(0, 2, 4, 6), yt=(0, 0.5, 1), xl='step k', yl='x(k)')
+    for k in range(7):
+        pb.dot(k, 0.5 ** k, ORANGE, 5)
+        pb.dot(k, 0, GREEN, 4)
+    assert 0.5 ** 6 == 0.015625
+    label(s, 590, 45, 'DT: x(k+1) = 0.5x(k)', ORANGE, 13)
+    label(s, 400, 292, 'green: started at the equilibrium 0, it stays there', GREEN, 12)
+    s.save('sweep-ct-dt-equilibrium.svg', OUT)
+
+
+def penV(x, w2=10.0):
+    return 0.5 * x[1] ** 2 + w2 * (1 - math.cos(x[0]))
+
+
+def vdot_along():
+    ts, xs = sim(pend(0.5), [2.0, 0.0], 10.0, 10000)
+    V = [penV(x) for x in xs]
+    h = ts[1] - ts[0]
+    err = max(abs((V[i + 1] - V[i - 1]) / (2 * h) - (-0.5 * xs[i][1] ** 2)) for i in range(1, len(V) - 1, 50))
+    assert err < 1e-4 and close(V[0], 10 * (1 - math.cos(2)), 1e-12)
+    seen('V0', V[0])
+    assert close(V[0], 14.16, 0.01)
+    s = Svg(780, 320, 'The derivative along trajectories, on the damped pendulum with V = x2²/2 + 10(1 - cos x1). Left: '
+                      'level curves of V and the trajectory from (2, 0), crossing them inwards. Right: V along the '
+                      'trajectory (purple) falling from 14.16, and its slope worked out two ways: by differentiating '
+                      'the curve, and from the formula V dot = -0.5 x2² at each state (orange dots). They agree, without '
+                      'ever solving for the trajectory\'s formula')
+    pp = plane(s, 50, 290, 330, 230, (-2.5, 2.5), (-5, 5))
+    for c in (2, 6, 10, 14.16):
+        contour(pp, lambda a, b: penV([a, b]), c, BLUE, 1.2)
+    path_xy(pp, xs, PURPLE, 2.2, arrow_at=0.02)
+    label(s, pp.X(2.0), pp.Y(4.6), 'level curves of V', BLUE, 11.5, 'middle')
+    pl = Plot(s, 460, 250, 290, 180, (0, 10), (-11, 15))
+    pl.axes(xt=(0, 2, 4, 6, 8, 10), yt=(-10, -5, 0, 5, 10, 14.16), xl='time (s)')
+    s.line(pl.X(0), pl.Y(0), pl.X(10), pl.Y(0), GREY, 1)
+    poly(pl, ts, V, PURPLE, 2.6)
+    poly(pl, ts, [-0.5 * x[1] ** 2 for x in xs], GREY, 1.5)
+    for i in range(50, 10000, 400):
+        pl.dot(ts[i], (V[i + 1] - V[i - 1]) / (2 * h), ORANGE, 3)
+    label(s, pl.X(3), pl.Y(11), 'V(t)', PURPLE, 12, 'start')
+    label(s, pl.X(3.2), pl.Y(-8.5), 'V̇ = −0.5x₂² (grey)', GREY, 11, 'start')
+    label(s, pl.X(3.2), pl.Y(-8.5) + 14, 'slope of V(t) (dots)', ORANGE, 11, 'start')
+    s.save('sweep-vdot-along.svg', OUT)
+
+
+def energy_levels():
+    ts, xs = sim(pend(0.0), [1.5, 0.0], 6.0, 6000)
+    V = [penV(x) for x in xs]
+    drift = max(abs(v - V[0]) for v in V)
+    assert drift < 1e-6
+    s = Svg(760, 330, 'The frictionless pendulum and its energy V = x2²/2 + 10(1 - cos x1) (with M R² = 1). Left: the '
+                      'level curves of V, and a simulated trajectory from (1.5, 0): it runs exactly along the level '
+                      'curve V = 9.29 and closes. Right: V along it stays at 9.29 to within a millionth: V dot = 0, '
+                      'stable but not asymptotically stable')
+    pp = plane(s, 50, 300, 360, 250, (-3.5, 3.5), (-7, 7))
+    for c in (2, 5, 9.29, 15, 20, 25):
+        contour(pp, lambda a, b: penV([a, b]), c, BLUE if c != 9.29 else GREEN, 1.2 if c != 9.29 else 1)
+    path_xy(pp, xs, PURPLE, 3, arrow_at=0.1)
+    assert close(V[0], 10 * (1 - math.cos(1.5)), 1e-12) and close(V[0], 9.29, 0.005)
+    pl = Plot(s, 480, 250, 260, 180, (0, 6), (0, 12))
+    pl.axes(xt=(0, 2, 4, 6), yt=(0, 9.29, 12), xl='time (s)', yl='V along the motion')
+    poly(pl, ts, V, PURPLE, 3)
+    label(s, pl.X(3), pl.Y(9.29) + 18, 'flat: V̇ = 0', PURPLE, 12)
+    s.save('sweep-energy-levels.svg', OUT)
+
+
+def radially_unbounded():
+    s = Svg(780, 320, 'Radially unbounded or not. Left: V = x1² + x2², level curves are closed circles at every level, '
+                      'so a trajectory that keeps lowering V is trapped. Right: V = x1² + x2²/(1 + x2²). Level 0.5 is '
+                      'closed, but levels 1 and above are open: they run off to infinity in the x2 direction, so a '
+                      'trajectory can lower V and still escape')
+    pa = plane(s, 60, 290, 300, 240, (-2.5, 2.5), (-4, 4))
+    pb = plane(s, 440, 290, 300, 240, (-2.5, 2.5), (-4, 4))
+    for c, col in ((0.5, GREEN), (1.0, ORANGE), (2.0, RED)):
+        contour(pa, lambda a, b: a * a + b * b, c, col, 2)
+        if c < 1:
+            contour(pb, lambda a, b: a * a + b * b / (1 + b * b), c, col, 2)
+        else:
+            for sg in (1, -1):
+                ys = [-4 + 8 * i / 400 for i in range(401)]
+                xx = [sg * math.sqrt(c - y * y / (1 + y * y)) for y in ys]
+                poly(pb, xx, ys, col, 2)
+        assert c < 1 or all(c - y * y / (1 + y * y) > 0 for y in (-1e6, 0, 1e6))
+    label(s, 210, 40, 'x₁² + x₂²: every level closed', GREEN, 12.5)
+    label(s, 590, 40, 'x₁² + x₂²/(1 + x₂²): levels ≥ 1 open', RED, 12.5)
+    for c, col, y in ((0.5, GREEN, 60), (1.0, ORANGE, 78), (2.0, RED, 96)):
+        label(s, 750, y + 160, f'V = {c:g}', col, 11.5, 'end')
+    s.save('sweep-radially-unbounded.svg', OUT)
+
+
+def lasalle_flats():
+    ts, xs = sim(pend(0.5), [2.0, 0.0], 12.0, 12000)
+    V = [penV(x) for x in xs]
+    flats = [ts[i] for i in range(1, len(xs)) if xs[i - 1][1] * xs[i][1] < 0]
+    assert all(V[i] <= V[i - 1] + 1e-12 for i in range(1, len(V)))
+    assert len(flats) >= 5
+    s = Svg(760, 320, 'LaSalle on the damped pendulum from 2 rad. The energy V never rises, but its slope -0.5 x2² is '
+                      'zero at every instant the pendulum stops at the end of a swing (orange dots). Each stop lasts an '
+                      'instant only: gravity starts it moving again, the energy falls again, and the only place it can '
+                      'finally rest is the bottom')
+    pl = Plot(s, 70, 260, 500, 210, (0, 12), (0, 15))
+    pl.axes(xt=(0, 2, 4, 6, 8, 10, 12), yt=(0, 5, 10, 14.16), xl='time (s)', yl='energy V')
+    poly(pl, ts, V, PURPLE, 3)
+    for t in flats:
+        i = min(range(len(ts)), key=lambda k: abs(ts[k] - t))
+        pl.dot(t, V[i], ORANGE, 4.5)
+    label(s, 590, 100, 'orange: x₂ = 0,', ORANGE, 12.5, 'start')
+    label(s, 590, 118, 'so V̇ = 0 there', ORANGE, 12.5, 'start')
+    label(s, 590, 158, 'flat for an instant,', INK, 12, 'start', 'normal')
+    label(s, 590, 176, 'then falling again', INK, 12, 'start', 'normal')
+    s.save('sweep-lasalle-flats.svg', OUT)
+
+
+def better_V():
+    f = pend(1.0, 1.0)
+    ts, xs = sim(f, [1.0, 0.0], 10.0, 10000)
+    E = [0.5 * x[1] ** 2 + (1 - math.cos(x[0])) for x in xs]
+    W = [0.5 * x[1] ** 2 + 0.5 * (x[0] + x[1]) ** 2 + 2 * (1 - math.cos(x[0])) for x in xs]
+    h = ts[1] - ts[0]
+    dW = [(W[i + 1] - W[i - 1]) / (2 * h) for i in range(1, len(W) - 1)]
+    form = [-(x[1] ** 2 + x[0] * math.sin(x[0])) for x in xs[1:-1]]
+    assert max(abs(a - b) for a, b in zip(dW, form)) < 1e-4
+    assert max(dW[:-1]) < 0
+    dE = [-(x[1] ** 2) for x in xs]
+    assert any(abs(v) < 1e-6 for v in dE[1:])
+    s = Svg(760, 320, 'Two Lyapunov functions for the damped pendulum (D = 1, g/R = 1) from 1 rad. The energy (orange) '
+                      'has a moment with zero slope, when the pendulum stops at the end of a swing, so on its own it only '
+                      'proves stability. The better V = x2²/2 + (x1 + x2)²/2 + 2(1 - cos x1) (purple) falls at every '
+                      'instant, with slope -(x2² + x1 sin x1): asymptotic stability, no LaSalle needed')
+    pl = Plot(s, 70, 260, 500, 210, (0, 10), (0, 1.6))
+    pl.axes(xt=(0, 2, 4, 6, 8, 10), yt=(0, 0.5, 1, 1.5), xl='time (s)', yl='V along the motion')
+    poly(pl, ts, E, ORANGE, 2.5)
+    poly(pl, ts, W, PURPLE, 3)
+    i0 = next(i for i in range(1, len(xs)) if xs[i - 1][1] * xs[i][1] < 0)
+    pl.dot(ts[i0], E[i0], RED, 5)
+    label(s, pl.X(ts[i0]) + 8, pl.Y(E[i0]) - 10, 'energy: flat here', RED, 11.5, 'start')
+    label(s, 590, 100, 'energy: V̇ = −x₂²', ORANGE, 12.5, 'start')
+    label(s, 590, 118, 'zero when x₂ = 0', ORANGE, 11.5, 'start', 'normal')
+    label(s, 590, 158, 'better V:', PURPLE, 12.5, 'start')
+    label(s, 590, 176, 'V̇ = −(x₂² + x₁ sin x₁)', PURPLE, 11.5, 'start', 'normal')
+    label(s, 590, 194, 'negative at every instant', PURPLE, 11.5, 'start', 'normal')
+    s.save('sweep-better-v.svg', OUT)
+
+
+def region_attraction():
+    f = lambda x: [-x[0] + x[0] ** 3]
+    s = Svg(760, 320, 'The region of attraction of x dot = -x + x³. Left: the rate f(x) = -x + x³ with its three '
+                      'equilibria: 0 stable, plus and minus 1 unstable; arrows show the direction of motion. Right: '
+                      'starts at 0.9, 0.5, -0.5 and -0.95 all drain to 0; starts at 1.05 and -1.05 run away. V = x² '
+                      'falls exactly on -1 < x < 1, the region of attraction')
+    pa = Plot(s, 60, 250, 300, 190, (-1.5, 1.5), (-1.2, 1.2))
+    pa.axes(xt=(-1, 0, 1), yt=(-1, 0, 1), xl='x', yl='ẋ = −x + x³')
+    s.line(pa.X(-1.5), pa.Y(0), pa.X(1.5), pa.Y(0), GREY, 1)
+    pa.curve(lambda x: -x + x ** 3, PURPLE, -1.42, 1.42, 200)
+    for x, col in ((0, GREEN), (1, RED), (-1, RED)):
+        pa.dot(x, 0, col, 5.5)
+    for a, b in ((-0.85, -0.3), (0.85, 0.3), (1.15, 1.45), (-1.15, -1.45)):
+        arrow(s, pa.X(a), pa.Y(0) + 14, pa.X(b), pa.Y(0) + 14, ORANGE, 2)
+    pb = Plot(s, 440, 250, 300, 190, (0, 4), (-1.6, 1.6))
+    pb.axes(xt=(0, 1, 2, 3, 4), yt=(-1, 0, 1), xl='time', yl='x(t)')
+    s.line(pb.X(0), pb.Y(1), pb.X(4), pb.Y(1), RED, 1, '4 3')
+    s.line(pb.X(0), pb.Y(-1), pb.X(4), pb.Y(-1), RED, 1, '4 3')
+    for x0 in (0.9, 0.5, -0.5, -0.95, 1.05, -1.05):
+        t1 = 4.0 if abs(x0) < 1 else 1.1                  # outside, x blows up at t = -ln(1 - 1/x0²)/2 = 1.19 s
+        ts, xs = rk4(lambda t, x: f(x), [x0], 0.0, t1, int(t1 * 1000))
+        ys = [x[0] for x in xs]
+        keep = [i for i, y in enumerate(ys) if abs(y) <= 1.6]
+        poly(pb, [ts[i] for i in keep], [ys[i] for i in keep], GREEN if abs(x0) < 1 else RED, 2.2)
+        if abs(x0) < 1:
+            assert all(abs(b) < abs(a) for a, b in zip(ys, ys[1:])) and abs(ys[-1]) < 0.3
+        else:
+            assert abs(ys[keep[-1]]) > 1.5 and close(-math.log(1 - 1 / x0 ** 2) / 2, 1.19, 0.005)
+    label(s, pb.X(4), pb.Y(1) - 6, '+1', RED, 11, 'end')
+    s.save('sweep-region-attraction.svg', OUT)
+
+
+def dt_lyapunov():
+    x = [1.0, 0.5]
+    pts, Vs = [list(x)], [x[0] ** 2 + x[1] ** 2]
+    for _ in range(20):
+        d = 1 + x[1] ** 2
+        x = [x[1] / d, x[0] / d]
+        pts.append(list(x))
+        Vs.append(x[0] ** 2 + x[1] ** 2)
+    for a, b, p in zip(Vs, Vs[1:], pts):
+        assert close(b - a, a * (1 / (1 + p[1] ** 2) ** 2 - 1), 1e-12) and b <= a + 1e-15
+    seen('dt V', Vs[:6])
+    assert Vs[0] == 1.25 and close(Vs[1], 0.8, 1e-12) and close(Vs[2], 0.297, 0.0005) and close(Vs[3], 0.265, 0.0005)
+    s = Svg(760, 320, 'MIT example 13.7 iterated from (1, 0.5). Left: the states, joined in order, jumping back and forth '
+                      'as x1 and x2 trade places, each step closer in. Right: V = x1² + x2² at each step: 1.25, then 0.8, '
+                      '0.297, 0.265 and on down. Every step V(next) - V(now) = V(now)[1/(1 + x2²)² - 1] is zero or negative')
+    pp = plane(s, 60, 280, 300, 230, (-0.1, 1.1), (-0.1, 0.9))
+    d = 'M ' + ' L '.join(f'{pp.X(p[0]):.1f} {pp.Y(p[1]):.1f}' for p in pts)
+    s.path(d, GREY, 1, dash='3 3')
+    for i, p in enumerate(pts):
+        pp.dot(p[0], p[1], PURPLE if i else RED, 4.5 if i else 6)
+    label(s, pp.X(1), pp.Y(0.5) - 12, 'start (1, 0.5)', RED, 11.5)
+    pb = Plot(s, 450, 250, 290, 190, (-0.5, 10.5), (0, 1.4))
+    pb.axes(xt=(0, 2, 4, 6, 8, 10), yt=(0, 0.5, 0.8, 1.25), xl='step k', yl='V = x₁² + x₂²')
+    for k, v in enumerate(Vs[:11]):
+        s.rect(pb.X(k - 0.3), pb.Y(v), pb.X(0.6) - pb.X(0), pb.Y(0) - pb.Y(v), BLUE, opacity=0.55)
+    s.save('sweep-dt-lyapunov.svg', OUT)
+
+
+def lyap_solve2(A, Q=((1, 0), (0, 1))):
+    """Solve A^T P + P A = -Q for 2x2 symmetric P (unknowns p1, p2, p3) by Cramer."""
+    a, b, c, d = A[0][0], A[0][1], A[1][0], A[1][1]
+    M = [[2 * a, 2 * c, 0], [b, a + d, c], [0, 2 * b, 2 * d]]
+    r = [-Q[0][0], -Q[0][1], -Q[1][1]]
+    det3 = lambda m: (m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0])
+                      + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]))
+    D = det3(M)
+    sol = []
+    for j in range(3):
+        mj = [row[:] for row in M]
+        for i in range(3):
+            mj[i][j] = r[i]
+        sol.append(det3(mj) / D)
+    return [[sol[0], sol[1]], [sol[1], sol[2]]]
+
+
+def quad(P, x):
+    return P[0][0] * x[0] ** 2 + 2 * P[0][1] * x[0] * x[1] + P[1][1] * x[1] ** 2
+
+
+A_L = [[0.0, 1.0], [-1.0, -1.0]]
+
+
+def lyap_bowl():
+    P = lyap_solve2(A_L)
+    assert close(P[0][0], 1.5, 1e-12) and close(P[0][1], 0.5, 1e-12) and close(P[1][1], 1.0, 1e-12)
+    ts, xs = sim(lambda x: mv(A_L, x), [2.0, 0.0], 10.0, 4000)
+    V = [quad(P, x) for x in xs]
+    assert all(b < a for a, b in zip(V, V[1:]))
+    s = Svg(760, 340, 'A quadratic Lyapunov function for x dot = Ax with A = [0 1; -1 -1]. Solving PA + A^T P = -I gives '
+                      'P = [1.5 0.5; 0.5 1]. Its level curves x^T P x = c are ellipses (blue). The trajectory from (2, 0) '
+                      'crosses every ellipse inwards, because V dot = -x^T x is negative everywhere except the origin')
+    pp = plane(s, 60, 310, 420, 270, (-2.5, 2.5), (-2.2, 2.2))
+    for c in (0.5, 1.5, 3, 6):
+        contour(pp, lambda a, b: quad(P, [a, b]), c, BLUE, 1.4)
+    path_xy(pp, xs, PURPLE, 2.6, arrow_at=0.05)
+    pp.dot(2, 0, RED, 5)
+    label(s, 510, 100, 'V = xᵀPx', BLUE, 13, 'start')
+    label(s, 510, 120, 'P = [1.5 0.5; 0.5 1]', BLUE, 12, 'start', 'normal')
+    label(s, 510, 160, 'V̇ = xᵀ(AᵀP + PA)x', INK, 12.5, 'start')
+    label(s, 510, 180, '   = −xᵀx < 0', INK, 12.5, 'start')
+    label(s, 510, 220, 'every ellipse is crossed', PURPLE, 12, 'start', 'normal')
+    label(s, 510, 238, 'inwards: V only falls', PURPLE, 12, 'start', 'normal')
+    s.save('sweep-lyap-bowl.svg', OUT)
+
+
+def lyap_integral():
+    P = lyap_solve2(A_L)
+    ts, c1 = sim(lambda x: mv(A_L, x), [1.0, 0.0], 15.0, 6000)    # columns of e^{At}
+    _, c2 = sim(lambda x: mv(A_L, x), [0.0, 1.0], 15.0, 6000)
+    h = ts[1] - ts[0]
+    acc, run = [[0.0, 0.0], [0.0, 0.0]], {(0, 0): [], (0, 1): [], (1, 1): []}
+    for k in range(len(ts)):
+        E = [[c1[k][0], c2[k][0]], [c1[k][1], c2[k][1]]]   # e^{At}
+        G = [[sum(E[m][i] * E[m][j] for m in range(2)) for j in range(2)] for i in range(2)]   # E^T E (Q = I)
+        w = h * (0.5 if k in (0, len(ts) - 1) else 1)
+        for key in run:
+            acc[key[0]][key[1]] += w * G[key[0]][key[1]]
+            run[key].append(acc[key[0]][key[1]])
+    for key, target in (((0, 0), 1.5), ((0, 1), 0.5), ((1, 1), 1.0)):
+        assert close(run[key][-1], target, 1e-4) and close(P[key[0]][key[1]], target, 1e-12)
+    s = Svg(760, 310, 'The converse, built up: P as the integral of e^(A^T t) e^(At) for A = [0 1; -1 -1], Q = I. Each '
+                      'entry of the running integral rises and levels off as e^(At) dies away: p11 at 1.5, p12 at 0.5, '
+                      'p22 at 1.0. Those are exactly the numbers the Lyapunov equation gives, found without solving it')
+    pl = Plot(s, 70, 260, 480, 210, (0, 15), (0, 1.8))
+    pl.axes(xt=(0, 5, 10, 15), yt=(0, 0.5, 1, 1.5), xl='upper limit of the integral, t', yl='running integral')
+    for key, col, name in (((0, 0), PURPLE, 'p₁₁ → 1.5'), ((0, 1), ORANGE, 'p₁₂ → 0.5'), ((1, 1), GREEN, 'p₂₂ → 1.0')):
+        poly(pl, ts, run[key], col, 2.6)
+        label(s, pl.X(14.8), pl.Y(run[key][-1]) - 8, name, col, 12, 'end')
+    label(s, 575, 100, 'P = ∫₀^∞ e^(Aᵀt) Q e^(At) dt', INK, 12.5, 'start')
+    label(s, 575, 140, 'converges because', GREY, 12, 'start', 'normal')
+    label(s, 575, 158, 'e^(At) dies away:', GREY, 12, 'start', 'normal')
+    label(s, 575, 176, 'A is stable', GREY, 12, 'start', 'normal')
+    s.save('sweep-lyap-integral.svg', OUT)
+
+
+def lyap_hand_check():
+    A = [[0.0, 1.0], [-2.0, -3.0]]
+    P = lyap_solve2(A)
+    assert close(P[0][0], 1.25, 1e-12) and close(P[0][1], 0.25, 1e-12) and close(P[1][1], 0.25, 1e-12)
+    ts, xs = sim(lambda x: mv(A, x), [1.0, 1.0], 5.0, 5000)
+    V = [quad(P, x) for x in xs]
+    h = ts[1] - ts[0]
+    slope = [(V[i + 1] - V[i - 1]) / (2 * h) for i in range(1, len(V) - 1)]
+    form = [-(x[0] ** 2 + x[1] ** 2) for x in xs[1:-1]]
+    assert max(abs(a - b) for a, b in zip(slope, form)) < 1e-4 and close(V[0], 2.0, 1e-12)
+    s = Svg(760, 310, 'Checking the hand solution. With P = [1.25 0.25; 0.25 0.25] and A = [0 1; -2 -3], start at (1, 1), '
+                      'where V = x^T P x = 2. Purple: V along the motion, falling to 0. Orange dots: its slope measured from '
+                      'the curve. Grey line: -x^T x at each state. They match: V dot = -x^T x, exactly as PA + A^T P = -I '
+                      'promised')
+    pl = Plot(s, 70, 260, 480, 210, (0, 5), (-2.2, 2.2))
+    pl.axes(xt=(0, 1, 2, 3, 4, 5), yt=(-2, -1, 0, 1, 2), xl='time (s)')
+    s.line(pl.X(0), pl.Y(0), pl.X(5), pl.Y(0), GREY, 1)
+    poly(pl, ts, V, PURPLE, 3)
+    poly(pl, ts[1:-1], form, GREY, 1.6)
+    for i in range(0, len(slope), 200):
+        pl.dot(ts[i + 1], slope[i], ORANGE, 3.5)
+    label(s, pl.X(0.3), pl.Y(2.05), 'V = xᵀPx, from 2', PURPLE, 12, 'start')
+    label(s, pl.X(1.2), pl.Y(-1.4), 'slope of V (dots) = −xᵀx (line)', ORANGE, 12, 'start')
+    s.save('sweep-lyap-hand-check.svg', OUT)
+
+
+def dt_lyap_scalar():
+    P = 4 / 3
+    assert close(0.25 * P - P, -1, 1e-12)
+    xs = [1.0 * 0.5 ** k for k in range(6)]
+    V = [P * x * x for x in xs]
+    for k in range(5):
+        assert close(V[k + 1] - V[k], -xs[k] ** 2, 1e-12)
+    s = Svg(760, 290, 'The discrete Lyapunov equation on x(k+1) = 0.5 x(k) with Q = 1: P = 4/3. Starting at x = 1, V = (4/3) '
+                      'x² is 1.333, 0.333, 0.083, 0.021 ... Each step V drops by exactly x(k)², the -Q term: 1, then '
+                      '0.25, then 0.0625 (red brackets)')
+    pl = Plot(s, 70, 240, 480, 190, (-0.5, 5.5), (0, 1.5))
+    pl.axes(xt=range(6), yt=(0, 0.333, 1, 1.333), xl='step k', yl='V(k) = (4/3) x(k)²')
+    for k, v in enumerate(V):
+        s.rect(pl.X(k - 0.3), pl.Y(v), pl.X(0.6) - pl.X(0), pl.Y(0) - pl.Y(v), BLUE, opacity=0.55)
+    for k in range(3):
+        x = pl.X(k + 0.38)
+        s.line(x, pl.Y(V[k]), x, pl.Y(V[k + 1]), RED, 2)
+        label(s, x + 4, (pl.Y(V[k]) + pl.Y(V[k + 1])) / 2 + 4, f'−{xs[k] ** 2:g}', RED, 11.5, 'start')
+    label(s, 575, 100, 'AᵀPA − P = −Q', INK, 12.5, 'start')
+    label(s, 575, 120, '0.25P − P = −1', INK, 12.5, 'start')
+    label(s, 575, 140, 'P = 4/3', INK, 12.5, 'start')
+    label(s, 575, 180, 'ΔV = −x(k)² each step', RED, 12, 'start')
+    s.save('sweep-dt-lyap-scalar.svg', OUT)
+
+
+def indirect_disc():
+    A = [[0.0, 1.0], [-2.0, -3.0]]
+    P = lyap_solve2(A)
+    lam = max(roots(charpoly(P)), key=lambda z: z.real).real
+    assert close(lam, 1.309, 0.001) and close(1 / (2 * lam), 0.382, 0.001)
+    r = 1 / (2 * lam)
+    f = lambda x: [x[1], -2 * x[0] - 3 * x[1] + x[0] ** 2]           # h(x) = [0, x1²]: |h|/|x| <= |x1|
+    vdot = lambda a, b: 2 * (P[0][0] * a + P[0][1] * b) * f([a, b])[0] + 2 * (P[0][1] * a + P[1][1] * b) * f([a, b])[1]
+    for ang in range(0, 360, 10):
+        a, b = 0.999 * r * math.cos(math.radians(ang)), 0.999 * r * math.sin(math.radians(ang))
+        assert vdot(a, b) < 0
+    s = Svg(760, 360, 'The indirect method on x dot = Ax + h(x), with A = [0 1; -2 -3] and h = [0, x1²]. Shaded: where '
+                      'V dot < 0 for V = x^T P x, P from the hand solution. The green disc, radius 1/(2 x 1.309) = 0.38, '
+                      'is where the proof guarantees it, since there |h|/|x| <= |x1| < 0.38. Trajectories from its edge '
+                      'all settle at the origin. The true safe region is bigger: the proof is cautious, not wrong')
+    pp = plane(s, 60, 330, 420, 290, (-1.2, 2.4), (-1.5, 1.5))
+    nx, ny = 72, 60
+    for i in range(nx):
+        for j in range(ny):
+            a = -1.2 + (i + 0.5) * 3.6 / nx
+            b = -1.5 + (j + 0.5) * 3.0 / ny
+            if vdot(a, b) < 0:
+                s.rect(pp.X(a - 0.025), pp.Y(b + 0.025), pp.X(0.05) - pp.X(0), pp.Y(0) - pp.Y(0.05), BLUE, opacity=0.13)
+    rx, ry = pp.X(r) - pp.X(0), pp.Y(0) - pp.Y(r)
+    s.add(f'<ellipse cx="{pp.X(0):.1f}" cy="{pp.Y(0):.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="{GREEN}" '
+          f'fill-opacity="0.3" stroke="{GREEN}" stroke-width="2"/>')
+    for ang in range(0, 360, 45):
+        x0 = [r * math.cos(math.radians(ang)), r * math.sin(math.radians(ang))]
+        _, xs = sim(f, x0, 8.0, 1600)
+        assert math.hypot(*xs[-1]) < 1e-2
+        path_xy(pp, xs, PURPLE, 1.6)
+    label(s, 510, 100, 'blue: V̇ < 0', BLUE, 12.5, 'start')
+    label(s, 510, 125, 'green disc, radius 0.38:', GREEN, 12.5, 'start')
+    label(s, 510, 143, 'guaranteed by the proof', GREEN, 12, 'start', 'normal')
+    label(s, 510, 183, 'the higher-order term x₁²', INK, 12, 'start', 'normal')
+    label(s, 510, 201, 'is too small there to', INK, 12, 'start', 'normal')
+    label(s, 510, 219, 'spoil V̇ < 0', INK, 12, 'start', 'normal')
+    s.save('sweep-indirect-disc.svg', OUT)
+
+
+def gd_steps():
+    Q = (1.0, 10.0)
+    s = Svg(780, 330, 'Gradient descent on f = (x1² + 10 x2²)/2, whose largest curvature is 10, so steps converge only for '
+                      'alpha < 2/10 = 0.2. From (2, 1): alpha = 0.05 (green) creeps steadily in; alpha = 0.18 (orange) '
+                      'zig-zags across the valley but converges; alpha = 0.21 (red) overshoots further each time and '
+                      'diverges. In x2 each step multiplies by 1 - 10 alpha: 0.5, -0.8 and -1.1')
+    pp = plane(s, 60, 300, 440, 250, (-0.5, 2.3), (-1.6, 1.6))
+    for c in (0.5, 2, 5, 9):
+        contour(pp, lambda a, b: 0.5 * (a * a + 10 * b * b), c, BLUE, 1.1)
+    results = {}
+    for alpha, col in ((0.05, GREEN), (0.18, ORANGE), (0.21, RED)):
+        x = [2.0, 1.0]
+        pts = [list(x)]
+        for _ in range(12):
+            x = [x[0] * (1 - alpha * Q[0]), x[1] * (1 - alpha * Q[1])]
+            pts.append(list(x))
+        results[alpha] = pts
+        vis = [p for p in pts if abs(p[1]) <= 1.6]
+        d = 'M ' + ' L '.join(f'{pp.X(p[0]):.1f} {pp.Y(p[1]):.1f}' for p in vis)
+        s.path(d, col, 1.8)
+        for p in vis:
+            pp.dot(p[0], p[1], col, 3.2)
+    assert abs(results[0.18][-1][1]) < abs(results[0.18][0][1]) and abs(results[0.21][-1][1]) > 3
+    assert close(1 - 10 * 0.05, 0.5, 1e-12) and close(1 - 10 * 0.18, -0.8, 1e-12) and close(1 - 10 * 0.21, -1.1, 1e-12)
+    label(s, 530, 100, 'α = 0.05: × 0.5 per step', GREEN, 12.5, 'start')
+    label(s, 530, 125, 'α = 0.18: × −0.8, zig-zag', ORANGE, 12.5, 'start')
+    label(s, 530, 150, 'α = 0.21: × −1.1, diverges', RED, 12.5, 'start')
+    label(s, 530, 195, 'limit: α < 2/λ_max = 0.2', INK, 12.5, 'start')
+    s.save('sweep-gd-steps.svg', OUT)
+
+
+def relay_df():
+    n = 20000
+    b1 = 2 / n * sum((1 if math.sin(2 * math.pi * (k + 0.5) / n) >= 0 else -1) * math.sin(2 * math.pi * (k + 0.5) / n)
+                     for k in range(n))
+    assert close(b1, 4 / math.pi, 1e-6) and close(4 / math.pi, 1.273, 0.001)
+    s = Svg(760, 300, 'The describing function of an ideal relay, M = 1. A sine of amplitude A = 1 goes in (grey). The '
+                      'relay outputs a square wave of height 1 (purple). Its fundamental, the first Fourier term, is a '
+                      'sine of amplitude 4/pi = 1.273 (orange), so N(1) = 1.273. Double the input amplitude and the '
+                      'square wave is unchanged, so N halves: N(A) = 4/(pi A)')
+    pl = Plot(s, 70, 240, 480, 190, (0, 2 * math.pi), (-1.5, 1.5))
+    pl.axes(yt=(-1.273, -1, 0, 1, 1.273), xl='ωt (one period)')
+    for t, name in ((0, '0'), (math.pi, 'π'), (2 * math.pi, '2π')):
+        s.text(pl.X(t), pl.y0 + 18, name, 11, GREY)
+    s.line(pl.X(0), pl.Y(0), pl.X(2 * math.pi), pl.Y(0), GREY, 1)
+    pl.curve(math.sin, GREY, 0, 2 * math.pi, 200, 2)
+    poly(pl, [0, 0, math.pi, math.pi, 2 * math.pi, 2 * math.pi], [0, 1, 1, -1, -1, 0], PURPLE, 2.8)
+    pl.curve(lambda t: 4 / math.pi * math.sin(t), ORANGE, 0, 2 * math.pi, 200, 2.4)
+    label(s, 575, 90, 'in: sin ωt, A = 1', GREY, 12.5, 'start')
+    label(s, 575, 115, 'out: square wave, ±1', PURPLE, 12.5, 'start')
+    label(s, 575, 140, 'fundamental: 4/π = 1.273', ORANGE, 12.5, 'start')
+    label(s, 575, 180, 'N(A) = 4M/(πA)', INK, 13, 'start')
+    s.save('sweep-relay-df.svg', OUT)
+
+
+def relay_cycle():
+    Lw = lambda w: 1 / (1j * w * (1j * w + 1) * (1j * w + 2))
+    assert close(Lw(math.sqrt(2)).real, -1 / 6, 1e-12) and abs(Lw(math.sqrt(2)).imag) < 1e-12
+    A_df = 4 / (6 * math.pi)
+    assert close(A_df, 0.212, 0.001)
+
+    def f(t, x):                                          # L = 1/(s(s+1)(s+2)) in phase variables, relay on -y
+        u = -1.0 if x[0] > 0 else 1.0
+        return [x[1], x[2], u - 3 * x[2] - 2 * x[1]]
+    ts, xs = rk4(f, [0.1, 0.0, 0.0], 0.0, 60.0, 60000)
+    ys = [x[0] for x in xs]
+    u = ups(ts, ys)
+    T = seen('relay T', u[-1] - u[-2])
+    amp = seen('relay amp', max(ys[40000:]))
+    assert close(T, 4.44, 0.15) and close(amp, 0.20, 0.03)
+    s = Svg(780, 330, 'Predicting the relay limit cycle. Left: the Nyquist curve of L = 1/(s(s+1)(s+2)) crosses the '
+                      'negative real axis at -1/6 when omega = 1.414; the relay\'s -1/N(A) = -pi A/4 runs along that '
+                      'axis, and meets it at A = 0.212. Right: a simulation of the relay loop: it settles into an '
+                      f'oscillation of amplitude {amp:.2f} with period {T:.2f} s, against the prediction 0.21 and 4.44 s')
+    pp = Plot(s, 60, 290, 330, 230, (-0.8, 0.2), (-0.6, 0.15))
+    s.line(pp.X(-0.8), pp.Y(0), pp.X(0.2), pp.Y(0), INK, 1.2)
+    s.line(pp.X(0), pp.Y(-0.6), pp.X(0), pp.Y(0.15), INK, 1.2)
+    nq = [Lw(0.3 * 10 ** (i / 200)) for i in range(400)]
+    vis = [z for z in nq if -0.8 <= z.real <= 0.2 and -0.6 <= z.imag <= 0.15]
+    poly(pp, [z.real for z in vis], [z.imag for z in vis], BLUE, 2.4)
+    s.line(pp.X(-0.8), pp.Y(0), pp.X(0), pp.Y(0), RED, 3)
+    pp.dot(-1 / 6, 0, PURPLE, 6)
+    label(s, pp.X(-1 / 6), pp.Y(0) - 12, '−1/6: ω = 1.414, A = 0.212', PURPLE, 11.5)
+    label(s, pp.X(-0.78), pp.Y(0) + 18, '−1/N(A) = −πA/4', RED, 11.5, 'start')
+    label(s, pp.X(-0.1), pp.Y(-0.5), 'L(jω)', BLUE, 12, 'end')
+    pl = Plot(s, 460, 250, 290, 180, (40, 60), (-0.35, 0.35))
+    pl.axes(xt=(40, 50, 60), yt=(-0.2, 0, 0.2), xl='time (s)', yl='loop output')
+    s.line(pl.X(40), pl.Y(0), pl.X(60), pl.Y(0), GREY, 1)
+    poly(pl, ts[40000:], ys[40000:], PURPLE, 2.2)
+    s.line(pl.X(40), pl.Y(A_df), pl.X(60), pl.Y(A_df), ORANGE, 1.2, '5 4')
+    label(s, pl.X(59.5), pl.Y(A_df) - 6, 'predicted 0.212', ORANGE, 11, 'end')
+    s.save('sweep-relay-cycle.svg', OUT)
+
+
+def pendulum_motor():
+    s = Svg(760, 300, 'The pendulum with a motor at the pivot: x1 dot = x2, x2 dot = -10 sin x1 + u. Left: gravity pulls '
+                      'back with -10 sin x1, the motor adds torque u. Right: the torque needed just to hold the pendulum '
+                      'still at angle x1 is u = 10 sin x1: 4.79 at 0.5 rad, the full 10 at pi/2, and back to 0 at the top. '
+                      'A linear model, 10 x1, gets it badly wrong beyond about 0.5 rad')
+    cx, cy, Lr = 150, 60, 170
+    th = 0.6
+    px, py = cx + Lr * math.sin(th), cy + Lr * math.cos(th)
+    s.line(cx - 40, cy, cx + 40, cy, INK, 3)
+    s.line(cx, cy, cx, cy + Lr + 20, GREY, 1, '4 3')
+    s.line(cx, cy, px, py, INK, 3)
+    s.circle(px, py, 14, BLUE)
+    curved_arrow(s, cx, cy, 30, 40, 140, RED, 2)
+    label(s, cx - 34, cy + 44, 'u', RED, 14, 'end')
+    arrow(s, px, py + 14, px, py + 60, ORANGE, 2)
+    label(s, px + 8, py + 52, 'gravity', ORANGE, 12, 'start')
+    label(s, cx + 22, cy + 100, 'x₁', PURPLE, 13, 'start')
+    assert close(10 * math.sin(0.5), 4.794, 0.001)
+    pl = Plot(s, 400, 240, 330, 180, (0, math.pi), (0, 16))
+    pl.axes(xt=(0, 0.5, 1, 2), yt=(0, 4.79, 10, 15.7), xl='angle x₁ (rad)', yl='torque to hold still')
+    for t, name in ((math.pi / 2, 'π/2'), (math.pi, 'π')):
+        s.text(pl.X(t), pl.y0 + 18, name, 11, GREY)
+    pl.curve(lambda x: 10 * math.sin(x), PURPLE, 0, math.pi, 200)
+    pl.curve(lambda x: 10 * x, GREY, 0, 1.6, 20, 1.6)
+    pl.dot(0.5, 10 * math.sin(0.5), PURPLE, 4)
+    label(s, pl.X(1.62), pl.Y(15.7) + 4, 'linear: 10x₁', GREY, 11.5, 'start')
+    label(s, pl.X(2.4), pl.Y(8), '10 sin x₁', PURPLE, 12, 'start')
+    s.save('sweep-pendulum-motor.svg', OUT)
+
+
+def feedback_lin():
+    k1, k2 = 16.0, 8.0
+    ideal = lambda t: 2.5 * (1 + 4 * t) * math.exp(-4 * t)
+    fl = lambda x: [x[1], -10 * math.sin(x[0]) + (10 * math.sin(x[0]) - k1 * x[0] - k2 * x[1])]
+    lin = lambda x: [x[1], -10 * math.sin(x[0]) - 6 * x[0] - 8 * x[1]]   # poles at -4 on the linear model only
+    assert polymul([1, 4], [1, 4]) == [1, 8, 16] and 10 + 6 == 16
+    ts, xa = sim(fl, [2.5, 0.0], 3.0, 3000)
+    _, xb = sim(lin, [2.5, 0.0], 3.0, 3000)
+    for t, x in zip(ts, xa):
+        assert close(x[0], ideal(t), 1e-7)
+    miss = seen('fl miss', max(abs(x[0] - ideal(t)) for t, x in zip(ts, xb)))
+    assert close(miss, 0.50, 0.005)
+    s = Svg(760, 310, 'Feedback linearisation on the pendulum from 2.5 rad, target poles both at -4. Purple: '
+                      'u = 10 sin x1 - 16 x1 - 8 x2 cancels gravity exactly, and the angle follows the target '
+                      '2.5(1 + 4t)e^(-4t) (dots) at every angle. Orange: u = -6 x1 - 8 x2, which puts the poles at -4 '
+                      'only on the linearised model; from 2.5 rad, where sin x1 is far from x1, it lags the target by up '
+                      'to 0.50 rad')
+    pl = Plot(s, 70, 260, 500, 210, (0, 3), (-0.1, 2.7))
+    pl.axes(xt=(0, 0.5, 1, 1.5, 2, 2.5, 3), yt=(0, 1, 2, 2.5), xl='time (s)', yl='angle x₁ (rad)')
+    s.line(pl.X(0), pl.Y(0), pl.X(3), pl.Y(0), GREY, 1)
+    poly(pl, ts, [x[0] for x in xb], ORANGE, 2.4)
+    poly(pl, ts, [x[0] for x in xa], PURPLE, 3)
+    for i in range(0, 3001, 150):
+        pl.dot(ts[i], ideal(ts[i]), INK, 2.8)
+    label(s, 590, 100, 'cancels 10 sin x₁:', PURPLE, 12.5, 'start')
+    label(s, 590, 118, 'exactly the target', PURPLE, 12, 'start', 'normal')
+    label(s, 590, 158, 'linear design only:', ORANGE, 12.5, 'start')
+    label(s, 590, 176, 'lags by up to 0.50 rad', ORANGE, 12, 'start', 'normal')
+    label(s, 590, 216, 'dots: 2.5(1 + 4t)e⁻⁴ᵗ', INK, 12, 'start', 'normal')
+    s.save('sweep-feedback-lin.svg', OUT)
+
+
+def sliding_mode():
+    lam, k = 2.0, 1.0
+    d = lambda t: 0.5 * math.sin(2 * t)
+
+    def f(t, x):
+        sv = x[1] + lam * x[0]
+        u = -lam * x[1] - k * (1 if sv > 0 else -1 if sv < 0 else 0)
+        return [x[1], u + d(t)]
+    ts, xs = rk4(f, [1.0, 1.0], 0.0, 5.0, 50000)
+    sv = [x[1] + lam * x[0] for x in xs]
+    t_hit = next(t for t, v in zip(ts, sv) if abs(v) < 1e-3)
+    seen('t hit', t_hit)
+    assert t_hit <= 3.0 / (k - 0.5) + 1e-9 and close(t_hit, 3.01, 0.005)
+    i = ts.index(next(t for t in ts if t >= t_hit))
+    x_hit = xs[i][0]
+    for j in range(i, len(ts), 2000):
+        assert close(xs[j][0], x_hit * math.exp(-lam * (ts[j] - ts[i])), 0.01)
+    s = Svg(780, 330, 'Sliding mode on a double integrator with an unknown disturbance 0.5 sin 2t, lambda = 2, k = 1. Left: '
+                      f'in the phase plane the state from (1, 1) is driven onto the line s = x2 + 2x1 = 0 (green), reaching '
+                      f'it at {t_hit:.2f} s, then slides along it into the origin. Right: once on the line the position '
+                      'follows x(t_hit) e^(-2(t - t_hit)) (dots) whatever the disturbance does')
+    pp = plane(s, 50, 300, 330, 250, (-0.5, 2.0), (-2.5, 1.5))
+    s.line(pp.X(-0.5), pp.Y(1.0), pp.X(1.25), pp.Y(-2.5), GREEN, 2.4, '7 4')
+    path_xy(pp, xs, PURPLE, 2.2, arrow_at=0.1)
+    pp.dot(1, 1, RED, 5)
+    pp.dot(xs[i][0], xs[i][1], ORANGE, 5)
+    label(s, pp.X(1.25) + 4, pp.Y(-2.3), 's = 0', GREEN, 12, 'start')
+    label(s, pp.X(0.55), pp.Y(-0.25), f'reaches s = 0 at {t_hit:.2f} s', ORANGE, 11.5, 'start')
+    pl = Plot(s, 460, 250, 290, 180, (0, 5), (-0.1, 1.9))
+    pl.axes(xt=(0, 1, 2, 3, 4, 5), yt=(0, 1, 1.5), xl='time (s)', yl='position x₁')
+    poly(pl, ts, [x[0] for x in xs], PURPLE, 2.6)
+    for j in range(i, len(ts), 2500):
+        pl.dot(ts[j], x_hit * math.exp(-lam * (ts[j] - ts[i])), INK, 3)
+    s.line(pl.X(t_hit), pl.Y(-0.1), pl.X(t_hit), pl.Y(1.9), ORANGE, 1, '4 3')
+    s.save('sweep-sliding-mode.svg', OUT)
+
+
+def cbf_filter():
+    b, alpha, dt = 5.0, 1.0, 0.001
+    hf = lambda d, v: d - 5 - v * v / (2 * b)              # keep 5 m spare
+
+    def run(filtered):
+        d, v, t, out = 100.0, 10.0, 0.0, []
+        while t < 30 and d > 0 and v >= 0:
+            u = 2.0
+            if filtered and v > 0:
+                u = min(u, b * (alpha * hf(d, v) - v) / v)
+                u = max(u, -b)
+            out.append((t, d, v, u))
+            d -= v * dt
+            v = max(0.0, v + u * dt)
+            t += dt
+            if v == 0 and filtered:
+                out.append((t, d, v, 0.0))
+                break
+        return out
+    nom, fil = run(False), run(True)
+    crash_v = seen('crash v', nom[-1][2])
+    stop_d = seen('stop d', fil[-1][1])
+    assert nom[-1][1] <= 0.02 and close(crash_v, 22.4, 0.2)
+    assert all(hf(d, v) >= -1e-3 for _, d, v, _ in fil) and close(stop_d, 5.0, 0.01) and fil[-1][2] == 0
+    s = Svg(760, 330, 'A safety filter (a control barrier function) around a controller you don\'t trust. A car 100 m from '
+                      'a wall at 10 m/s; the untrusted controller keeps asking for +2 m/s². The safe set is speeds below '
+                      'the braking curve v = sqrt(2 x 5 x (distance - 5)), stopping with 5 m to spare (green). Red: unfiltered, it hits the wall at '
+                      f'{crash_v:.1f} m/s. Purple: filtered, the command is left alone while far from the curve, then '
+                      f'overridden to brake, and the car stops {stop_d:.1f} m short')
+    pl = Plot(s, 70, 280, 480, 230, (100, 0), (0, 26))
+    pl.axes(xt=(100, 75, 50, 25, 0), yt=(0, 10, 20), xl='distance to the wall (m)', yl='speed (m/s)')
+    pl.curve(lambda d: math.sqrt(2 * b * (d - 5)), GREEN, 5, 72.6, 200)
+    xx = [d for d in (5 + i * 0.5 for i in range(201)) if math.sqrt(2 * b * (d - 5)) <= 26]
+    d = f'M {pl.X(5):.1f} {pl.Y(0):.1f} ' + ' '.join(f'L {pl.X(q):.1f} {pl.Y(math.sqrt(2 * b * (q - 5))):.1f}' for q in xx)
+    s.add(f'<path d="{d} L {pl.X(xx[-1]):.1f} {pl.Y(0):.1f} Z" fill="{GREEN}" fill-opacity="0.1" stroke="none"/>')
+    poly(pl, [r[1] for r in nom], [r[2] for r in nom], RED, 2.4)
+    poly(pl, [r[1] for r in fil], [r[2] for r in fil], PURPLE, 3)
+    pl.dot(fil[-1][1], 0, PURPLE, 5)
+    label(s, pl.X(2), pl.Y(24.6), f'crash at {crash_v:.1f} m/s', RED, 12, 'end')
+    label(s, pl.X(44), pl.Y(22.5), 'braking curve', GREEN, 12, 'start')
+    label(s, 575, 100, 'untrusted: always +2', RED, 12.5, 'start')
+    label(s, 575, 140, 'filter: change the command', PURPLE, 12.5, 'start')
+    label(s, 575, 158, 'only when it would leave', PURPLE, 12.5, 'start')
+    label(s, 575, 176, 'the safe set', PURPLE, 12.5, 'start')
+    label(s, 575, 216, f'stops {stop_d:.1f} m short', PURPLE, 12, 'start', 'normal')
+    s.save('sweep-cbf-filter.svg', OUT)
+
+
 if __name__ == '__main__':
     for fn in (car_model, analogy, laplace_map,
                rlc_step, mesh_current, opamp_pi, loading,
@@ -3749,6 +4858,11 @@ if __name__ == '__main__':
                me_effort_spread, runaway_push, me_inputs, me_cost_vs_N,
                plan_vs_feedback, sweep_diagram, cost_to_go, riccati_cobweb, lyap_price,
                sum_to_integral, inductor_leak,
-               lqr_areas, lqr_sweep, lqr_car_response, lqr_tradeoff, mpc_receding):
+               lqr_areas, lqr_sweep, lqr_car_response, lqr_tradeoff, mpc_receding,
+               sample_rate, diff_eq_block, pi_code, pendulum_nonlinear, two_views, near_equilibrium, stable_node,
+               jacobian_slopes, pendulum_two_eq, tunnel_load, limit_cycle, fragile_centre, divergence_area,
+               bendixson_examples, ct_dt_equilibrium, vdot_along, energy_levels, radially_unbounded, lasalle_flats,
+               better_V, region_attraction, dt_lyapunov, lyap_bowl, lyap_integral, lyap_hand_check, dt_lyap_scalar,
+               indirect_disc, gd_steps, relay_df, relay_cycle, pendulum_motor, feedback_lin, sliding_mode, cbf_filter):
         fn()
     print('all numbers check out')
