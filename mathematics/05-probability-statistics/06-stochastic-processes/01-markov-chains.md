@@ -68,6 +68,13 @@ The rate of forgetting is $\lvert\lambda_2\rvert$, the second-largest eigenvalue
 
 **When it fails:** a chain with an **absorbing** state (one you can never leave) is not irreducible, and it converges to that state regardless of the rest. A strictly alternating chain is periodic and never settles — it oscillates forever. The lab shows both.
 
+## Seeing a chain forget its start
+<!-- bite: 6319f7fe-95cb-4253-8b91-0609f10e69b3 -->
+
+![A two-state weather chain: sunny stays sunny 0.9, turns rainy 0.1; rainy turns sunny 0.5, stays rainy 0.5. The chance of sunny day by day from a sunny start and from a rainy start; both settle at 5/6, about 0.833](../../images/sweep-markov-weather.svg)
+
+Sunny stays sunny with probability $0.9$; rainy clears up with probability $0.5$. Start on a sunny day and the chance of sun goes $1, 0.9, 0.86, \dots$; start on a rainy day and it goes $0, 0.5, 0.7, \dots$. Both settle on the steady state $\pi = (5/6, 1/6)$, so after a week the start no longer matters. The gap between the two lines shrinks by $0.4$ a day, the second eigenvalue of this chain.
+
 ## 4. Random walks
 <!-- bite: 5a00728b-7050-49fa-bbbc-e1bd05a883fb -->
 
@@ -83,6 +90,13 @@ This is the same $\sqrt{n}$ as the standard error in [[05-inference-and-estimati
 
 > [!TIP]
 > **Predict before section 5.** A service can handle $10$ requests per second. Requests arrive at $9$ per second — comfortably under capacity. Then traffic rises by $10\%$, to $9.9$ per second, still under capacity. Roughly what happens to the average queue length: up by $10\%$, doubles, or something else? Decide before opening the answers.
+
+## Seeing random walks spread like √n
+<!-- bite: 9657b876-2766-44ac-a7a1-af9044bff183 -->
+
+![Six random walks of 100 steps wandering away from 0, inside dashed curves at plus and minus root n. Over 4,000 walks: mean position −0.10, variance 99.5, mean distance from 0 7.94, against the theory 0, 100 and 7.98](../../images/sweep-markov-walks.svg)
+
+Six walks, each step $+1$ or $-1$. None stays at $0$, but they spread out slowly, roughly inside the dashed $\pm\sqrt{n}$ curves. Measured over $4{,}000$ walks of $100$ steps: average position $-0.10$ (theory $0$), variance $99.5$ (theory $100$), average distance from $0$ of $7.94$ (theory $\sqrt{200/\pi} = 7.98$).
 
 ## 5. Queues, and why the last 10% of capacity is unusable
 <!-- bite: 71de2fbe-de30-4adc-b8a3-fdbd7ba7b61a -->
@@ -108,6 +122,13 @@ Look at the denominator. As $\rho \to 1$, $L \to \infty$ — **not linearly, but
 Going from $90\%$ to $99\%$ utilisation multiplies the queue by **eleven**. This is why systems are provisioned at $60$–$70\%$: the headroom is not waste, it is the entire defence against latency collapse. It is also why a motorway at $95\%$ capacity jams from one brake tap.
 
 **Little's Law**, $L = \lambda W$, holds far more generally than M/M/1 — for essentially any stable queue, regardless of distributions. It is the most useful formula in capacity planning.
+
+## Seeing the queue blow up
+<!-- bite: 9519cb79-a660-4629-ad02-767caa856caa -->
+
+![The curve L = ρ / (1 − ρ) for utilisation ρ from 0 to 0.99, with the table points marked: 1 at 0.5, 4 at 0.8, 9 at 0.9, 19 at 0.95, 99 at 0.99. A shaded band at 0.6 to 0.7 marks where systems are usually run](../../images/sweep-markov-queue.svg)
+
+The table above as a curve. It is nearly flat up to about $\rho = 0.7$, then climbs like a wall: $9$ at $0.9$, $99$ at $0.99$. The shaded band, $60$–$70\%$, is where systems are usually run: still on the flat part.
 
 ## Worked example — runnable
 <!-- bite: 26efa6b7-66ce-4107-b38d-91d903d50e5e -->

@@ -76,6 +76,13 @@ That last row matters more than it looks. The mean is what variance, the normal 
 
 **On skew:** for a right-skewed distribution (a long tail of large values, like incomes) the mean sits **above** the median. That relationship is a quick diagnostic — if a report gives you both and they differ a lot, the data is skewed and the mean alone will mislead.
 
+## Seeing the three averages
+<!-- bite: ac3b8a39-dec9-41b5-ad4d-6ca544a224be -->
+
+![Nine values on a number line: 2, 3, 3, 3, 4, 5, 6, 8, 20. The mode is 3, the median 4, and the mean 6, marked as the balance point. The one large value, 20, pulls the mean to the right of the median](../../images/sweep-stat-averages.svg)
+
+Nine values: $2, 3, 3, 3, 4, 5, 6, 8, 20$. The mode is $3$, the value that turns up most. The median is $4$, the middle of the sorted list. The mean is $54 \div 9 = 6$, the point where the dots would balance: the deviations $-4, -3, -3, -3, -2, -1, 0, 2, 14$ add to $0$. The single $20$ drags the mean past the median, which is what right skew looks like.
+
 ## 4. Grouped data
 <!-- bite: af34e3dc-6c89-4f7a-b345-31ea0f2b5814 -->
 
@@ -107,6 +114,13 @@ Otherwise a wide class looks far more common than it is, purely because it is wi
 
 > [!TIP]
 > **Predict before running the lab.** Four datasets each have eleven $(x, y)$ points. All four agree on mean $x$, mean $y$, both variances, the correlation and the best-fit line, every one of them to within $0.006$. How different can the four actually be? Commit to an answer before opening the answers.
+
+## Seeing grouped data and frequency density
+<!-- bite: bba16b65-1eca-4432-9ce5-26549361fa96 -->
+
+![Four classes: 0–10 with 4 values, 10–20 with 6, 20–40 with 8, 40–60 with 2. Drawn with height = frequency, 20–40 looks the most common. Drawn with height = frequency ÷ width (0.4, 0.6, 0.4, 0.1), 10–20 is the busiest. Midpoints 5, 15, 30, 50 give the estimated mean 22.5](../../images/sweep-stat-grouped.svg)
+
+Four classes, one of them twice as wide. On the left, bar height is the frequency, and the wide class 20–40 looks the most common only because it is wide. On the right, height is frequency $\div$ width, so the **area** is the frequency, and 10–20 is the busiest. Put each class at its midpoint to estimate the mean: $(5 \times 4 + 15 \times 6 + 30 \times 8 + 50 \times 2) \div 20 = 450 \div 20 = 22.5$.
 
 ## 5. What summaries hide
 <!-- bite: 0dfd2b5a-ae93-42b1-b8c8-32a2967552b7 -->

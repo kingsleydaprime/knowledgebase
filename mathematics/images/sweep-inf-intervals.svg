@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img">
+<title>Twenty 95% confidence intervals, each from its own sample of 25 values drawn from a population with true mean 50 and standard deviation 10. Each interval is x̄ ± 1.96 × 10 / √25 = x̄ ± 3.92. 19 of the 20 cross the true mean (green); 1 misses it (red). The 95% is about how often the method catches the truth, not about any single interval</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="330.0" x2="560.0" y2="330.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="40.0" y1="330.0" x2="40.0" y2="40.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="40.0" y1="330.0" x2="40.0" y2="335.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="40.0" y="348.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="144.0" y1="330.0" x2="144.0" y2="335.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="144.0" y="348.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">44</text>
+<line x1="248.0" y1="330.0" x2="248.0" y2="335.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="248.0" y="348.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">48</text>
+<line x1="300.0" y1="330.0" x2="300.0" y2="335.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="300.0" y="348.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">50</text>
+<line x1="352.0" y1="330.0" x2="352.0" y2="335.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="352.0" y="348.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">52</text>
+<line x1="456.0" y1="330.0" x2="456.0" y2="335.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="456.0" y="348.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">56</text>
+<line x1="560.0" y1="330.0" x2="560.0" y2="335.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="560.0" y="348.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<text x="300.0" y="366.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">value</text>
+<line x1="300.0" y1="335.0" x2="300.0" y2="30.0" stroke="#1f2933" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="300.0" y="25.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">true mean 50</text>
+<line x1="175.4" y1="316.2" x2="379.3" y2="316.2" stroke="#059669" stroke-width="3"/>
+<circle cx="277.3" cy="316.2" r="4" fill="#059669" stroke="none"/>
+<line x1="177.7" y1="302.4" x2="381.5" y2="302.4" stroke="#059669" stroke-width="3"/>
+<circle cx="279.6" cy="302.4" r="4" fill="#059669" stroke="none"/>
+<line x1="144.2" y1="288.6" x2="348.1" y2="288.6" stroke="#059669" stroke-width="3"/>
+<circle cx="246.2" cy="288.6" r="4" fill="#059669" stroke="none"/>
+<line x1="234.5" y1="274.8" x2="438.3" y2="274.8" stroke="#059669" stroke-width="3"/>
+<circle cx="336.4" cy="274.8" r="4" fill="#059669" stroke="none"/>
+<line x1="238.7" y1="261.0" x2="442.5" y2="261.0" stroke="#059669" stroke-width="3"/>
+<circle cx="340.6" cy="261.0" r="4" fill="#059669" stroke="none"/>
+<line x1="246.2" y1="247.1" x2="450.0" y2="247.1" stroke="#059669" stroke-width="3"/>
+<circle cx="348.1" cy="247.1" r="4" fill="#059669" stroke="none"/>
+<line x1="181.7" y1="233.3" x2="385.5" y2="233.3" stroke="#059669" stroke-width="3"/>
+<circle cx="283.6" cy="233.3" r="4" fill="#059669" stroke="none"/>
+<line x1="209.7" y1="219.5" x2="413.6" y2="219.5" stroke="#059669" stroke-width="3"/>
+<circle cx="311.7" cy="219.5" r="4" fill="#059669" stroke="none"/>
+<line x1="285.6" y1="205.7" x2="489.5" y2="205.7" stroke="#059669" stroke-width="3"/>
+<circle cx="387.6" cy="205.7" r="4" fill="#059669" stroke="none"/>
+<line x1="209.2" y1="191.9" x2="413.0" y2="191.9" stroke="#059669" stroke-width="3"/>
+<circle cx="311.1" cy="191.9" r="4" fill="#059669" stroke="none"/>
+<line x1="184.4" y1="178.1" x2="388.2" y2="178.1" stroke="#059669" stroke-width="3"/>
+<circle cx="286.3" cy="178.1" r="4" fill="#059669" stroke="none"/>
+<line x1="101.8" y1="164.3" x2="305.6" y2="164.3" stroke="#059669" stroke-width="3"/>
+<circle cx="203.7" cy="164.3" r="4" fill="#059669" stroke="none"/>
+<line x1="262.2" y1="150.5" x2="466.0" y2="150.5" stroke="#059669" stroke-width="3"/>
+<circle cx="364.1" cy="150.5" r="4" fill="#059669" stroke="none"/>
+<line x1="267.9" y1="136.7" x2="471.8" y2="136.7" stroke="#059669" stroke-width="3"/>
+<circle cx="369.9" cy="136.7" r="4" fill="#059669" stroke="none"/>
+<line x1="193.0" y1="122.9" x2="396.8" y2="122.9" stroke="#059669" stroke-width="3"/>
+<circle cx="294.9" cy="122.9" r="4" fill="#059669" stroke="none"/>
+<line x1="131.7" y1="109.0" x2="335.6" y2="109.0" stroke="#059669" stroke-width="3"/>
+<circle cx="233.6" cy="109.0" r="4" fill="#059669" stroke="none"/>
+<line x1="349.8" y1="95.2" x2="553.6" y2="95.2" stroke="#dc2626" stroke-width="3"/>
+<circle cx="451.7" cy="95.2" r="4" fill="#dc2626" stroke="none"/>
+<line x1="199.0" y1="81.4" x2="402.8" y2="81.4" stroke="#059669" stroke-width="3"/>
+<circle cx="300.9" cy="81.4" r="4" fill="#059669" stroke="none"/>
+<line x1="116.6" y1="67.6" x2="320.5" y2="67.6" stroke="#059669" stroke-width="3"/>
+<circle cx="218.5" cy="67.6" r="4" fill="#059669" stroke="none"/>
+<line x1="101.8" y1="53.8" x2="305.6" y2="53.8" stroke="#059669" stroke-width="3"/>
+<circle cx="203.7" cy="53.8" r="4" fill="#059669" stroke="none"/>
+<text x="705.0" y="120.0" font-size="15" fill="#059669" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">19 of 20</text>
+<text x="705.0" y="142.0" font-size="12" fill="#059669" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">catch 50</text>
+<text x="705.0" y="180.0" font-size="15" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">1 misses</text>
+<text x="705.0" y="230.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">each: x̄ ± 3.92</text>
+</svg>

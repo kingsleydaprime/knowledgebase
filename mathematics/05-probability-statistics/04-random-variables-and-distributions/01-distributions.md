@@ -77,6 +77,13 @@ $$
 
 That single condition is what makes the $\sqrt{n}$ appear everywhere in statistics.
 
+## Seeing expectation add and variance not
+<!-- bite: de230c40-198a-4639-af3d-c53a76f5082c -->
+
+![Three bar charts. One die X: mean 3.5, variance 2.92. Two separate dice X + Y: mean 7, variance 5.83. One die counted twice, X + X: mean 7, variance 11.67, more spread out](../../images/sweep-dist-expectation.svg)
+
+One die has $E[X] = 3.5$ and $\operatorname{Var}(X) = \frac{91}{6} - 3.5^2 = \frac{35}{12} \approx 2.92$. Two separate dice: the means add to $7$ and, since they are independent, the variances add to $5.83$. Now count one die twice, $X + X$: the mean is still $7$, but the variance is $11.67$, four times one die's. The two parts aren't independent, so their variances don't simply add.
+
 ## 4. The distributions worth knowing
 <!-- bite: 7c80f703-558d-4233-b922-bb8337f26ff2 -->
 
@@ -104,6 +111,13 @@ converts any normal to the standard one, which is why a single table ever suffic
 
 > [!TIP]
 > **Predict before running the lab.** A binomial with $n = 1000$ trials and $p = 0.003$ has mean $np = 3$. A Poisson with $\lambda = 3$ has the same mean. How close are the two distributions — same to one decimal place, two, three? And what is it about $n$ and $p$ that makes them close? Decide before opening the answers.
+
+## Seeing the 68–95–99.7 rule and z
+<!-- bite: d9c3b95d-db1e-40f2-9507-db80efa77c94 -->
+
+![A bell curve of heights with mean 170 cm and standard deviation 10 cm. Within 160 to 180 lies 68.3%, within 150 to 190 95.4%, within 140 to 200 99.7%. A second axis shows z from −3 to 3. 185 cm is at z = 1.5](../../images/sweep-dist-normal.svg)
+
+Heights with mean $170$ cm and standard deviation $10$ cm. The brackets show the rule: $68.3\%$ within one standard deviation, $95.4\%$ within two, $99.7\%$ within three. The second row of labels is $z$: $185$ cm gives $z = \frac{185 - 170}{10} = 1.5$, one and a half standard deviations above the mean, taller than $93.3\%$ of people.
 
 ## 5. Poisson as a limit of binomial
 <!-- bite: 4e5a642a-1ef4-4763-920d-732117313ae5 -->

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img">
+<title>Counting 100,000 people for a test that is 99% accurate on a disease 1 in 1,000 people have. 100 are ill and the test catches 99. 99,900 are healthy and 1% of them, 999, test positive anyway. Of the 1,098 positives only 99 are ill: 9.0%. The bar below is drawn to scale</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="280.0" y="20.0" width="160.0" height="44.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="360.0" y="47.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">100,000 people</text>
+<rect x="60.0" y="110.0" width="180.0" height="44.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="150.0" y="129.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">100 ill</text>
+<text x="150.0" y="147.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1 in 1,000</text>
+<rect x="480.0" y="110.0" width="180.0" height="44.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="570.0" y="137.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">99,900 healthy</text>
+<line x1="330.0" y1="64.0" x2="150.0" y2="110.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="390.0" y1="64.0" x2="570.0" y2="110.0" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="40.0" y="195.0" width="110.0" height="40.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="95.0" y="220.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">99 positive</text>
+<rect x="160.0" y="195.0" width="90.0" height="40.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="205.0" y="220.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1 negative</text>
+<rect x="440.0" y="195.0" width="110.0" height="40.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="495.0" y="220.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">999 positive</text>
+<rect x="560.0" y="195.0" width="140.0" height="40.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="630.0" y="220.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">98,901 negative</text>
+<line x1="150.0" y1="154.0" x2="95.0" y2="195.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="150.0" y1="154.0" x2="205.0" y2="195.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="570.0" y1="154.0" x2="495.0" y2="195.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="570.0" y1="154.0" x2="630.0" y2="195.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="60.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">all 1,098 positives:</text>
+<rect x="60.0" y="278.0" width="54.1" height="24.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<rect x="114.1" y="278.0" width="545.9" height="24.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.5"/>
+<text x="64.0" y="316.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">99 ill = 9.0%</text>
+<text x="660.0" y="316.0" font-size="12" fill="#f59e0b" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">999 healthy = 91.0%</text>
+</svg>

@@ -81,6 +81,20 @@ The factor works out exactly: dividing by $n$ gives, on average, $\frac{n-1}{n}$
 
 **When $n$ is right.** If you have the **entire population**, there is no estimation and no lost degree of freedom: divide by $n$. The distinction is not about sample size, it is about whether the mean you subtracted was estimated from the same data.
 
+## Seeing variance as squares
+<!-- bite: 0651c4fb-4f13-4394-9012-1dfce2beaa6b -->
+
+![The values 2, 4, 4, 5, 10 with mean 5. The deviations −3, −1, −1, 0, 5 drawn as real squares of area 9, 1, 1 and 25. Total 36; divided by n − 1 = 4 gives variance 9, standard deviation 3](../../images/sweep-stat-squares.svg)
+
+Take $2, 4, 4, 5, 10$, with mean $5$. The deviations are $-3, -1, -1, 0, 5$, and they add to $0$. Squaring each one draws a real square on it: areas $9, 1, 1, 0, 25$, total $36$. Then $s^2 = 36 \div (5 - 1) = 9$, and $s = \sqrt{9} = 3$.
+
+## Seeing why the sample mean gives the smallest squares
+<!-- bite: c2b1b6f2-f58b-4347-aafd-97fb4e6fe1f4 -->
+
+![The sum of squared distances from 2, 4, 4, 5, 10 to a centre c, plotted against c. It is the curve 36 + 5(c − 5) squared, lowest at the sample mean 5 with value 36. At c = 6 it is 41](../../images/sweep-stat-ss-curve.svg)
+
+The same five values. Measure the squares from any centre $c$ and add them: the total is $36 + 5(c - 5)^2$. It is smallest exactly at the sample mean, $5$. If the true mean were $6$, the squares about it would add to $41$. So squares taken about $\bar{x}$ always come out too small, and dividing by $n - 1$ instead of $n$ makes up for it.
+
 ## 4. Quartiles, ogives and outliers
 <!-- bite: 459d3c51-0ff8-4157-91d7-a966355a060b -->
 

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img">
+<title>The addition rule on one die. A = even = {2, 4, 6} and B = 5 or more = {5, 6} overlap in {6}. Adding P(A) = 3/6 and P(B) = 2/6 counts 6 twice, so take the overlap off once: 3/6 + 2/6 − 1/6 = 4/6. Check by counting A or B = {2, 4, 5, 6}: 4 of 6</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<ellipse cx="230.0" cy="140.0" rx="140.0" ry="85.0" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-width="2.5"/>
+<ellipse cx="380.0" cy="140.0" rx="110.0" ry="75.0" fill="#f59e0b" fill-opacity="0.1" stroke="#f59e0b" stroke-width="2.5"/>
+<text x="160.0" y="110.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<text x="180.0" y="175.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<text x="315.0" y="145.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">6</text>
+<text x="420.0" y="140.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5</text>
+<text x="560.0" y="80.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="585.0" y="150.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<text x="150.0" y="50.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A: even</text>
+<text x="430.0" y="55.0" font-size="14" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B: 5 or more</text>
+<text x="315.0" y="175.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A ∩ B</text>
+<rect x="20.0" y="30.0" width="600.0" height="210.0" fill="none" stroke="#6b7280" stroke-width="1.5" fill-opacity="1"/>
+<text x="575.0" y="225.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">S</text>
+<text x="320.0" y="272.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">P(A ∪ B) = 3/6 + 2/6 − 1/6 = 4/6:  the 6 was counted twice</text>
+</svg>

@@ -87,6 +87,13 @@ The incorrect statement: *there is a $95\%$ probability that the true value lies
 
 That distinction sounds pedantic and is not. It is why block 3 of the lab does the only honest check available: build ten thousand intervals from a known population and **count how many contain the truth**. If the procedure is right, that count lands on $95\%$.
 
+## Seeing twenty confidence intervals
+<!-- bite: 5e238d09-fa8f-4f0b-91f5-c3c029f1f9ee -->
+
+![Twenty 95% confidence intervals, each from its own sample of 25 drawn from a population with mean 50 and standard deviation 10, each x-bar plus or minus 3.92. 19 cross the true mean 50; 1 misses it](../../images/sweep-inf-intervals.svg)
+
+Twenty samples of $25$ from a population with true mean $50$ and $\sigma = 10$. Each gives an interval $\bar{x} \pm 1.96 \times \frac{10}{\sqrt{25}} = \bar{x} \pm 3.92$. Nineteen of them cross $50$; one misses. Every interval either contains $50$ or doesn't; the $95\%$ is how often the method catches it.
+
 ## 5. Hypothesis testing
 <!-- bite: cdc20999-5b8b-4722-8538-6181f94bc4e8 -->
 

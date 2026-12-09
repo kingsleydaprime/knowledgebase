@@ -15,6 +15,7 @@ Batch 3b (2026-12-09): 03-geometry-trigonometry, trigonometry, mensuration, lati
 3D analytic geometry.
 Batch 4 (2026-12-09): 04-linear-algebra, matrices, vectors 2–4, elimination, vector spaces, linear
 transformations, eigenvalues.
+Batch 5 (2026-12-09): 05-probability-statistics.
 """
 import math
 import os
@@ -3466,6 +3467,446 @@ def eig_diagonalise():
     s.save('sweep-eig-diagonalise.svg', OUT)
 
 
+# ================= Batch 5: probability and statistics =================
+
+def dotplot(s, pl, data, col, y0=0.0, r=6, gap=0.5):
+    seen = {}
+    for v in data:
+        k = seen.get(v, 0)
+        seen[v] = k + 1
+        pl.dot(v, y0 + gap * (k + 0.5), col, r)
+
+
+def st_averages():
+    data = [2, 3, 3, 3, 4, 5, 6, 8, 20]
+    n = len(data)
+    mean = Fr(sum(data), n)
+    med = sorted(data)[n // 2]
+    mode = max(set(data), key=data.count)
+    assert (mean, med, mode) == (6, 4, 3) and sum(x - mean for x in data) == 0
+    s = Svg(680, 300, 'Nine values: 2, 3, 3, 3, 4, 5, 6, 8, 20. The mode is 3, the most common value. The median is 4, the '
+                      'middle of the sorted list. The mean is 54 / 9 = 6, the balance point: the one big value, 20, pulls it '
+                      'to the right of the median, so the data is right-skewed')
+    pl = Plot(s, 50, 200, 590, 140, (0, 21), (0, 2.2))
+    s.line(pl.X(0), 200, pl.X(21), 200, INK, 1.5)
+    for t in (0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20):
+        s.text(pl.X(t), 218, str(t), 11, GREY)
+    dotplot(s, pl, data, BLUE, 0, 8, 0.45)
+    for v, lab, col, dy in ((3, 'mode 3', ORANGE, 0), (4, 'median 4', PURPLE, 18), (6, 'mean 6', GREEN, 36)):
+        s.line(pl.X(v), 200, pl.X(v), 70 + dy, col, 2, '5 3')
+        s.text(pl.X(v) + 4, 66 + dy, lab, 13, col, 'start', 'bold')
+    tri = pl.X(6)
+    s.path(f'M {tri:.1f} 202 L {tri - 12:.1f} 224 L {tri + 12:.1f} 224 Z', GREEN, 1.5, GREEN)
+    s.text(340, 255, 'the mean is the balance point: deviations −4, −3, −3, −3, −2, −1, 0, 2, 14 add to 0', 12, INK)
+    s.text(340, 280, 'one large value drags the mean above the median: right skew', 12, GREY)
+    s.save('sweep-stat-averages.svg', OUT)
+
+
+def st_grouped():
+    classes = [(0, 10, 4), (10, 20, 6), (20, 40, 8), (40, 60, 2)]
+    mids = [(a + b) / 2 for a, b, _ in classes]
+    dens = [f / (b - a) for a, b, f in classes]
+    est = sum(m * f for m, (_, _, f) in zip(mids, classes)) / sum(f for *_, f in classes)
+    assert mids == [5, 15, 30, 50] and dens == [0.4, 0.6, 0.4, 0.1] and est == 22.5
+    s = Svg(720, 330, 'Grouped data with unequal classes: 0–10 has 4 values, 10–20 has 6, 20–40 has 8, 40–60 has 2. Left: '
+                      'bar height = frequency makes 20–40 look the most common, only because it is twice as wide. Right: '
+                      'height = frequency ÷ width (0.4, 0.6, 0.4, 0.1), so area = frequency. Each class is placed at its '
+                      'midpoint (5, 15, 30, 50) to estimate the mean: (5×4 + 15×6 + 30×8 + 50×2) / 20 = 22.5')
+    for n, (title, hs, yr, col, yl) in enumerate([('wrong: height = frequency', [f for *_, f in classes], 9, RED, 'frequency'),
+                                                  ('right: height = frequency density', dens, 0.7, GREEN, 'density')]):
+        ox = 50 + n * 355
+        pl = Plot(s, ox, 250, 290, 170, (0, 60), (0, yr))
+        pl.axes((0, 10, 20, 40, 60), (), '', yl)
+        for (a, b, f), h in zip(classes, hs):
+            s.rect(pl.X(a), pl.Y(h), pl.X(b) - pl.X(a), pl.Y(0) - pl.Y(h), col, stroke=col, opacity=0.25, width=1.5)
+            s.text((pl.X(a) + pl.X(b)) / 2, pl.Y(h) - 6, fmt(h) if isinstance(h, int) else f'{h:g}', 12, INK, 'middle', 'bold')
+        s.text(ox + 145, 50, title, 13, col, 'middle', 'bold')
+        if n == 1:
+            for m in mids:
+                pl.dot(m, 0, BLUE, 4)
+            s.line(pl.X(22.5), 250, pl.X(22.5), 75, PURPLE, 2, '5 3')
+            s.text(pl.X(22.5) + 4, 72, 'mean ≈ 22.5', 12, PURPLE, 'start', 'bold')
+    s.text(360, 305, 'blue dots: class midpoints 5, 15, 30, 50;  (5×4 + 15×6 + 30×8 + 50×2) / 20 = 450 / 20 = 22.5', 12, INK)
+    s.save('sweep-stat-grouped.svg', OUT)
+
+
+def st_squares():
+    data = [2, 4, 4, 5, 10]
+    m = sum(data) / len(data)
+    dev = [x - m for x in data]
+    sq = [d * d for d in dev]
+    assert m == 5 and dev == [-3, -1, -1, 0, 5] and sum(dev) == 0 and sum(sq) == 36 and sum(sq) / 4 == 9
+    s = Svg(720, 330, 'Variance as real squares, for 2, 4, 4, 5, 10 with mean 5. The deviations −3, −1, −1, 0, 5 add to 0. '
+                      'Squaring them draws a square on each: areas 9, 1, 1, 0 and 25, total 36. Divide by n − 1 = 4: the '
+                      'variance is 9, and the standard deviation is √9 = 3')
+    k = 34
+    ox, oy = 40, 270
+    s.line(ox, oy, ox + 11 * k, oy, INK, 1.5)
+    for t in range(0, 12, 1):
+        s.text(ox + t * k, oy + 18, str(t), 11, GREY)
+    s.line(ox + 5 * k, oy + 4, ox + 5 * k, 70, GREEN, 2, '5 3')
+    s.text(ox + 5 * k + 4, 66, 'mean 5', 12, GREEN, 'start', 'bold')
+    stack = {-1: 0, 1: 0}
+    for x, d in zip(data, dev):
+        if d == 0:
+            continue
+        sd_ = -1 if d < 0 else 1
+        h = stack[sd_]
+        side = abs(d) * k
+        x0 = ox + min(x, m) * k
+        col = ORANGE if d < 0 else PURPLE
+        s.rect(x0, oy - side - h, side, side, col, stroke=col, opacity=0.22, width=1.5)
+        s.text(x0 + side / 2, oy - side / 2 - h + 5, f'{d * d:g}', 13, INK, 'middle', 'bold')
+        if h:
+            s.line(ox + x * k, oy, ox + x * k, oy - h, col, 1.2, '3 3')
+        stack[sd_] = h + side
+    for x in data:
+        s.circle(ox + x * k, oy, 6, BLUE)
+    lines_text(s, 460, 80, [('deviations: −3, −1, −1, 0, 5', INK), ('they add to 0', GREY),
+                            ('squares: 9 + 1 + 1 + 0 + 25 = 36', ORANGE), ('s² = 36 / (5 − 1) = 9', PURPLE),
+                            ('s = √9 = 3', GREEN)], 13, 30)
+    s.save('sweep-stat-squares.svg', OUT)
+
+
+def st_ss_curve():
+    data = [2, 4, 4, 5, 10]
+
+    def ss(c):
+        return sum((x - c) ** 2 for x in data)
+    assert ss(5) == 36 and ss(6) == 41 and ss(4) == 41 and all(ss(c) >= 36 for c in [i / 10 for i in range(0, 101)])
+    assert all(abs(ss(c) - (36 + 5 * (c - 5) ** 2)) < 1e-9 for c in (0, 2.5, 7.3))
+    s = Svg(640, 320, 'Why dividing by n undershoots. The sum of squared distances from 2, 4, 4, 5, 10 to a centre c is '
+                      '36 + 5(c − 5)². It is smallest, 36, exactly at the sample mean 5. Measured from any other centre, '
+                      'such as a true mean of 6, it is bigger: 41. So squares taken about the sample mean always come out '
+                      'too small')
+    pl = Plot(s, 70, 270, 500, 210, (2, 8), (30, 85))
+    pl.axes((2, 3, 4, 5, 6, 7, 8), (36, 41, 50, 60, 70, 80), 'centre c', 'sum of (x − c)²')
+    pl.curve(lambda c: 36 + 5 * (c - 5) ** 2, BLUE, 2, 8)
+    pl.dot(5, 36, GREEN, 6)
+    pl.dot(6, 41, RED, 6)
+    s.text(pl.X(5), pl.Y(36) + 22, 'sample mean 5: 36', 12, GREEN, 'middle', 'bold')
+    s.text(pl.X(6) + 8, pl.Y(41) - 4, 'a true mean of 6: 41', 12, RED, 'start', 'bold')
+    s.save('sweep-stat-ss-curve.svg', OUT)
+
+
+def pr_die(s, x0, y0, sel, col, c=44):
+    for i in range(6):
+        on = (i + 1) in sel
+        s.rect(x0 + i * c, y0, c - 6, c - 6, col if on else '#ffffff', stroke=GREY, opacity=0.3 if on else 1, width=1.5)
+        s.text(x0 + i * c + (c - 6) / 2, y0 + (c - 6) / 2 + 6, str(i + 1), 16, INK, 'middle', 'bold' if on else 'normal')
+
+
+def pr_sample_space():
+    S = set(range(1, 7))
+    even, big = {2, 4, 6}, {5, 6}
+    assert Fr(len(even), len(S)) == Fr(1, 2) and Fr(len(big), len(S)) == Fr(1, 3) and S - even == {1, 3, 5}
+    s = Svg(640, 270, 'One die, six equally likely outcomes. The event "even" is {2, 4, 6}: 3 of the 6 outcomes, so P = 3/6 = '
+                      '1/2. The event "5 or more" is {5, 6}: P = 2/6 = 1/3. Its complement "4 or less" has 4 of 6, '
+                      '1 − 1/3 = 2/3')
+    rows = [('sample space S', S, GREY, '6 outcomes'), ('even = {2, 4, 6}', even, BLUE, 'P = 3/6 = 1/2'),
+            ('5 or more = {5, 6}', big, ORANGE, 'P = 2/6 = 1/3')]
+    for r, (lab, sel, col, p) in enumerate(rows):
+        y0 = 30 + r * 75
+        s.text(20, y0 + 25, lab, 13, col if r else INK, 'start', 'bold')
+        pr_die(s, 190, y0, sel if r else set(), col)
+        s.text(470, y0 + 25, p, 14, col if r else GREY, 'start', 'bold')
+    s.text(320, 255, 'P(A) = outcomes in A ÷ outcomes in S, when every outcome is equally likely', 12, GREY)
+    s.save('sweep-prob-sample-space.svg', OUT)
+
+
+def pr_addition():
+    A, B = {2, 4, 6}, {5, 6}
+    assert A | B == {2, 4, 5, 6} and A & B == {6}
+    assert Fr(3, 6) + Fr(2, 6) - Fr(1, 6) == Fr(len(A | B), 6) == Fr(2, 3)
+    s = Svg(640, 300, 'The addition rule on one die. A = even = {2, 4, 6} and B = 5 or more = {5, 6} overlap in {6}. Adding '
+                      'P(A) = 3/6 and P(B) = 2/6 counts 6 twice, so take the overlap off once: 3/6 + 2/6 − 1/6 = 4/6. '
+                      'Check by counting A or B = {2, 4, 5, 6}: 4 of 6')
+    ellipse(s, 230, 140, 140, 85, BLUE, 2.5, fill=BLUE, op=0.10)
+    ellipse(s, 380, 140, 110, 75, ORANGE, 2.5, fill=ORANGE, op=0.10)
+    for x, y, t in ((160, 110, '2'), (180, 175, '4'), (315, 145, '6'), (420, 140, '5'), (560, 80, '1'), (585, 150, '3')):
+        s.text(x, y, t, 22, INK, 'middle', 'bold')
+    s.text(150, 50, 'A: even', 14, BLUE, 'middle', 'bold')
+    s.text(430, 55, 'B: 5 or more', 14, ORANGE, 'middle', 'bold')
+    s.text(315, 175, 'A ∩ B', 11, PURPLE, 'middle', 'bold')
+    s.rect(20, 30, 600, 210, 'none', stroke=GREY, width=1.5)
+    s.text(575, 225, 'S', 14, GREY, 'middle', 'bold')
+    s.text(320, 272, 'P(A ∪ B) = 3/6 + 2/6 − 1/6 = 4/6:  the 6 was counted twice', 14, INK, 'middle', 'bold')
+    s.save('sweep-prob-addition.svg', OUT)
+
+
+def pr_conditional():
+    A, B = {2, 4, 6}, {5, 6}
+    pBA, pAB = Fr(len(A & B), len(A)), Fr(len(A & B), len(B))
+    assert pBA == Fr(1, 3) and pAB == Fr(1, 2)
+    assert Fr(1, 2) * pBA == Fr(1, 6) == Fr(len(A & B), 6)
+    assert pBA * Fr(1, 2) / Fr(1, 3) == pAB
+    s = Svg(700, 320, 'Conditioning shrinks the world. Given A (even), only 2, 4, 6 are left, and one of them, 6, is in B: '
+                      'P(B | A) = 1/3. Given B (5 or more), only 5 and 6 are left, and one of them is even: P(A | B) = 1/2. The '
+                      'two are different numbers. Bayes turns one into the other: (1/3 × 1/2) / (1/3) = 1/2')
+    s.text(30, 40, 'given A = even: the world is {2, 4, 6}', 13, BLUE, 'start', 'bold')
+    pr_die(s, 30, 55, {6}, ORANGE)
+    for i in (0, 2, 4):
+        s.rect(30 + i * 44, 55, 38, 38, '#ffffff', stroke=LIGHT, opacity=0.75)
+        s.text(30 + i * 44 + 19, 80, str(i + 1), 16, LIGHT, 'middle')
+    s.text(330, 80, 'P(B | A) = 1 of 3 = 1/3', 14, ORANGE, 'start', 'bold')
+    s.text(30, 140, 'given B = 5 or more: the world is {5, 6}', 13, ORANGE, 'start', 'bold')
+    pr_die(s, 30, 155, {6}, BLUE)
+    for i in (0, 1, 2, 3):
+        s.rect(30 + i * 44, 155, 38, 38, '#ffffff', stroke=LIGHT, opacity=0.75)
+        s.text(30 + i * 44 + 19, 180, str(i + 1), 16, LIGHT, 'middle')
+    s.text(330, 180, 'P(A | B) = 1 of 2 = 1/2', 14, BLUE, 'start', 'bold')
+    s.text(30, 240, 'multiplication: P(A ∩ B) = P(A) P(B | A) = 1/2 × 1/3 = 1/6  (just the 6)', 13, INK, 'start', 'bold')
+    s.text(30, 270, 'Bayes: P(A | B) = P(B | A) P(A) / P(B) = (1/3 × 1/2) / (1/3) = 1/2', 13, PURPLE, 'start', 'bold')
+    s.text(30, 300, 'faded faces: ruled out by what you were told', 11, GREY, 'start')
+    s.save('sweep-prob-conditional.svg', OUT)
+
+
+def pr_screening():
+    N, ill = 100_000, 100
+    tp, healthy = 99, N - ill
+    fp = healthy // 100
+    assert healthy == 99_900 and fp == 999 and tp + fp == 1098 and round(100 * tp / (tp + fp), 1) == 9.0
+    s = Svg(720, 330, 'Counting 100,000 people for a test that is 99% accurate on a disease 1 in 1,000 people have. 100 are '
+                      'ill and the test catches 99. 99,900 are healthy and 1% of them, 999, test positive anyway. Of the 1,098 '
+                      'positives only 99 are ill: 9.0%. The bar below is drawn to scale')
+    box(s, 280, 20, 160, 44, '100,000 people', GREY)
+    box(s, 60, 110, 180, 44, '100 ill', RED, sub='1 in 1,000')
+    box(s, 480, 110, 180, 44, '99,900 healthy', BLUE)
+    s.line(330, 64, 150, 110, GREY, 1.5)
+    s.line(390, 64, 570, 110, GREY, 1.5)
+    box(s, 40, 195, 110, 40, '99 positive', RED, 12)
+    box(s, 160, 195, 90, 40, '1 negative', GREY, 12)
+    box(s, 440, 195, 110, 40, '999 positive', ORANGE, 12)
+    box(s, 560, 195, 140, 40, '98,901 negative', GREY, 12)
+    for a, b in ((150, 95), (150, 205), (570, 495), (570, 630)):
+        s.line(a, 154, b, 195, GREY, 1.5)
+    w = 600
+    x0 = 60
+    s.text(x0, 268, 'all 1,098 positives:', 12, INK, 'start', 'bold')
+    s.rect(x0, 278, w * 99 / 1098, 24, RED, opacity=0.8)
+    s.rect(x0 + w * 99 / 1098, 278, w * 999 / 1098, 24, ORANGE, opacity=0.5)
+    s.text(x0 + 4, 316, '99 ill = 9.0%', 12, RED, 'start', 'bold')
+    s.text(x0 + w, 316, '999 healthy = 91.0%', 12, ORANGE, 'end', 'bold')
+    s.save('sweep-prob-screening.svg', OUT)
+
+
+def dist_expectation():
+    X = {k: Fr(1, 6) for k in range(1, 7)}
+    EX = sum(k * p for k, p in X.items())
+    EX2 = sum(k * k * p for k, p in X.items())
+    VX = EX2 - EX ** 2
+    assert EX == Fr(7, 2) and EX2 == Fr(91, 6) and VX == Fr(35, 12)
+    S = {}
+    for a in range(1, 7):
+        for b in range(1, 7):
+            S[a + b] = S.get(a + b, 0) + Fr(1, 36)
+    ES = sum(k * p for k, p in S.items())
+    VS = sum(k * k * p for k, p in S.items()) - ES ** 2
+    assert ES == 7 and VS == 2 * VX == Fr(35, 6)
+    D = {2 * k: Fr(1, 6) for k in range(1, 7)}
+    ED = sum(k * p for k, p in D.items())
+    VD = sum(k * k * p for k, p in D.items()) - ED ** 2
+    assert ED == 7 and VD == 4 * VX == Fr(35, 3)
+    s = Svg(740, 320, 'Expectation adds, variance adds only when independent. Left: one die X, mean 3.5, variance 91/6 − 3.5² '
+                      '= 35/12 ≈ 2.92. Middle: two separate dice X + Y, mean 3.5 + 3.5 = 7 and variance 2.92 + 2.92 = 5.83. '
+                      'Right: one die counted twice, X + X: mean still 7, but variance 11.67, four times one die, because the '
+                      'two parts are not independent')
+    panels = [('one die X', X, (0, 13), 'E = 3.5,  Var = 2.92'), ('two dice X + Y', S, (0, 13), 'E = 7,  Var = 5.83'),
+              ('one die doubled X + X', D, (0, 13), 'E = 7,  Var = 11.67')]
+    for n, (title, dist, xr, note) in enumerate(panels):
+        ox = 30 + n * 240
+        pl = Plot(s, ox, 240, 210, 160, xr, (0, 0.2))
+        pl.axes((0, 2, 4, 6, 8, 10, 12), ())
+        for k, p in dist.items():
+            s.rect(pl.X(k) - 5, pl.Y(float(p)), 10, pl.Y(0) - pl.Y(float(p)), [BLUE, GREEN, PURPLE][n], opacity=0.7)
+        mu = float(sum(k * p for k, p in dist.items()))
+        tx = pl.X(mu)
+        s.path(f'M {tx:.1f} 243 L {tx - 9:.1f} 258 L {tx + 9:.1f} 258 Z', RED, 1.5, RED)
+        s.text(ox + 105, 40, title, 13, INK, 'middle', 'bold')
+        s.text(ox + 105, 290, note, 12, [BLUE, GREEN, PURPLE][n], 'middle', 'bold')
+    s.text(370, 312, 'red triangle: the mean, the balance point', 11, GREY)
+    s.save('sweep-dist-expectation.svg', OUT)
+
+
+def norm_cdf(z):
+    return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+
+def dist_normal():
+    bands = [round(100 * (norm_cdf(k) - norm_cdf(-k)), 1) for k in (1, 2, 3)]
+    assert bands == [68.3, 95.4, 99.7]
+    mu, sd, x = 170, 10, 185
+    z = (x - mu) / sd
+    assert z == 1.5 and round(100 * norm_cdf(z), 1) == 93.3
+    s = Svg(720, 400, 'The 68–95–99.7 rule and z, for heights with mean 170 cm and standard deviation 10 cm. Within 160–180 '
+                      '(1 sd) lies 68.3%, within 150–190 (2 sd) 95.4%, within 140–200 (3 sd) 99.7%. A height of 185 cm has '
+                      'z = (185 − 170) / 10 = 1.5: 1.5 standard deviations above the mean, taller than 93.3% of people')
+    pl = Plot(s, 50, 250, 620, 190, (-3.6, 3.6), (0, 0.45))
+
+    def phi(t):
+        return math.exp(-t * t / 2) / math.sqrt(2 * math.pi)
+    for k, col, op in ((3, PURPLE, 0.10), (2, BLUE, 0.14), (1, GREEN, 0.22)):
+        pts = [(-k + 2 * k * i / 100) for i in range(101)]
+        d = f'M {pl.X(-k):.1f} {pl.Y(0):.1f} ' + ' '.join(f'L {pl.X(t):.1f} {pl.Y(phi(t)):.1f}' for t in pts) + \
+            f' L {pl.X(k):.1f} {pl.Y(0):.1f} Z'
+        s.add(f'<path d="{d}" fill="{col}" fill-opacity="{op}" stroke="none"/>')
+    pl.curve(phi, INK, -3.6, 3.6)
+    s.line(pl.X(-3.6), 250, pl.X(3.6), 250, INK, 1.5)
+    for t in range(-3, 4):
+        s.text(pl.X(t), 268, f'{170 + 10 * t}', 11, INK)
+        s.text(pl.X(t), 286, f'z = {t}'.replace('-', '−'), 11, GREY)
+    for k, col, y, txt in ((1, GREEN, 305, '±1 sd: 68.3%'), (2, BLUE, 325, '±2 sd: 95.4%'),
+                           (3, PURPLE, 345, '±3 sd: 99.7%')):
+        s.line(pl.X(-k), y, pl.X(k), y, col, 2.5)
+        for e in (-k, k):
+            s.line(pl.X(e), y - 5, pl.X(e), y + 5, col, 2.5)
+        s.text(pl.X(k) + 8, y + 4, txt, 12, col, 'start', 'bold')
+    s.line(pl.X(1.5), 250, pl.X(1.5), pl.Y(phi(1.5)) - 30, RED, 2)
+    s.text(pl.X(1.5) + 6, pl.Y(phi(1.5)) - 34, '185 cm: z = 1.5', 12, RED, 'start', 'bold')
+    s.text(360, 385, 'z = (x − 170) / 10 counts standard deviations from the mean', 12, INK, 'middle', 'bold')
+    s.save('sweep-dist-normal.svg', OUT)
+
+
+def inf_intervals():
+    import random
+    rng = random.Random(7)
+    mu, sd, n, k = 50, 10, 25, 20
+    half = 1.96 * sd / math.sqrt(n)
+    assert round(half, 2) == 3.92
+    ivs = []
+    for _ in range(k):
+        xb = sum(rng.gauss(mu, sd) for _ in range(n)) / n
+        ivs.append((xb - half, xb + half))
+    hits = sum(a <= mu <= b for a, b in ivs)
+    assert hits == 19, hits
+    s = Svg(720, 380, 'Twenty 95% confidence intervals, each from its own sample of 25 values drawn from a population with '
+                      'true mean 50 and standard deviation 10. Each interval is x̄ ± 1.96 × 10 / √25 = x̄ ± 3.92. 19 of the 20 '
+                      'cross the true mean (green); 1 misses it (red). The 95% is about how often the method catches the truth, '
+                      'not about any single interval')
+    pl = Plot(s, 40, 330, 520, 290, (40, 60), (0, k + 1))
+    assert all(40 < a and b < 60 for a, b in ivs)
+    pl.axes((40, 44, 48, 50, 52, 56, 60), (), 'value')
+    s.line(pl.X(mu), 335, pl.X(mu), 30, INK, 2, '6 4')
+    s.text(pl.X(mu), 25, 'true mean 50', 12, INK, 'middle', 'bold')
+    for i, (a, b) in enumerate(ivs):
+        col = GREEN if a <= mu <= b else RED
+        y = pl.Y(i + 1)
+        s.line(pl.X(a), y, pl.X(b), y, col, 3)
+        s.circle((pl.X(a) + pl.X(b)) / 2, y, 4, col)
+    s.text(705, 120, '19 of 20', 15, GREEN, 'end', 'bold')
+    s.text(705, 142, 'catch 50', 12, GREEN, 'end')
+    s.text(705, 180, '1 misses', 15, RED, 'end', 'bold')
+    s.text(705, 230, 'each: x̄ ± 3.92', 12, GREY, 'end')
+    s.save('sweep-inf-intervals.svg', OUT)
+
+
+def mk_weather():
+    P = [[Fr(9, 10), Fr(1, 2)], [Fr(1, 10), Fr(1, 2)]]
+    pi = (Fr(5, 6), Fr(1, 6))
+    assert mv(P, pi) == pi
+    tr, dt = P[0][0] + P[1][1], det2(P)
+    assert (tr, dt) == (Fr(7, 5), Fr(2, 5))      # eigenvalues 1 and 0.4
+    runs = []
+    for start in ((1, 0), (0, 1)):
+        x, seq = start, []
+        for _ in range(11):
+            seq.append(float(x[0]))
+            x = mv(P, x)
+        runs.append(seq)
+    assert [round(v, 3) for v in runs[0][:3]] == [1, 0.9, 0.86] and [round(v, 3) for v in runs[1][:3]] == [0, 0.5, 0.7]
+    assert abs(runs[0][10] - 5 / 6) < 1e-3 and abs(runs[1][10] - 5 / 6) < 1e-3
+    s = Svg(720, 320, 'A two-state weather chain. Sunny stays sunny with probability 0.9 and turns rainy with 0.1; rainy turns '
+                      'sunny with 0.5 and stays rainy with 0.5. Right: the chance of sunny, day by day, from a sunny start '
+                      '(1, 0.9, 0.86, …) and a rainy start (0, 0.5, 0.7, …). Both settle at the steady state 5/6 ≈ 0.833: the '
+                      'chain forgets where it started. The gap shrinks by 0.4, the second eigenvalue, each day')
+    s.circle(90, 150, 42, ORANGE)
+    s.circle(250, 150, 42, BLUE)
+    s.text(90, 156, 'sunny', 14, '#ffffff', 'middle', 'bold')
+    s.text(250, 156, 'rainy', 14, '#ffffff', 'middle', 'bold')
+    s.path('M 125 128 Q 170 95 215 128', INK, 2)
+    arrow(s, 205, 121, 216, 129, INK, 2)
+    s.text(170, 98, '0.1', 13, INK, 'middle', 'bold')
+    s.path('M 215 172 Q 170 205 125 172', INK, 2)
+    arrow(s, 135, 179, 124, 171, INK, 2)
+    s.text(170, 214, '0.5', 13, INK, 'middle', 'bold')
+    s.path('M 70 113 Q 90 55 110 113', INK, 2)
+    s.text(90, 66, '0.9', 13, INK, 'middle', 'bold')
+    s.path('M 230 113 Q 250 55 270 113', INK, 2)
+    s.text(250, 66, '0.5', 13, INK, 'middle', 'bold')
+    pl = Plot(s, 360, 260, 320, 200, (0, 10), (0, 1))
+    pl.axes((0, 2, 4, 6, 8, 10), (0, 0.5, 1), 'day', 'P(sunny)')
+    s.line(pl.X(0), pl.Y(5 / 6), pl.X(10), pl.Y(5 / 6), GREEN, 1.5, '5 4')
+    s.text(pl.X(10), pl.Y(5 / 6) - 6, '5/6 ≈ 0.833', 12, GREEN, 'end', 'bold')
+    for seq, col in zip(runs, (ORANGE, BLUE)):
+        s.path('M ' + ' L '.join(f'{pl.X(i):.1f} {pl.Y(v):.1f}' for i, v in enumerate(seq)), col, 2.5)
+        for i, v in enumerate(seq):
+            pl.dot(i, v, col, 3.5)
+    s.save('sweep-markov-weather.svg', OUT)
+
+
+def mk_walks():
+    import random
+    rng = random.Random(3)
+    N, M = 100, 4000
+    finals = []
+    for _ in range(M):
+        x = 0
+        for _ in range(N):
+            x += 1 if rng.random() < 0.5 else -1
+        finals.append(x)
+    mean_abs = sum(abs(v) for v in finals) / M
+    mean = sum(finals) / M
+    var = sum(v * v for v in finals) / M
+    theory = math.sqrt(2 * N / math.pi)
+    assert round(theory, 2) == 7.98 and abs(mean_abs - theory) < 0.25 and abs(mean) < 0.5 and abs(var - N) < 6
+    assert (round(mean_abs, 2), round(mean, 2), round(var, 1)) == (7.94, -0.1, 99.5), (mean_abs, mean, var)
+    rng = random.Random(11)
+    paths = []
+    for _ in range(6):
+        x, p = 0, [0]
+        for _ in range(N):
+            x += 1 if rng.random() < 0.5 else -1
+            p.append(x)
+        paths.append(p)
+    s = Svg(700, 340, 'Six random walks of 100 steps, each step +1 or −1 with equal chance. They wander away from 0 even '
+                      'though the average position stays 0. The dashed curves are ±√n, one standard deviation. Over 4,000 '
+                      'simulated walks, after 100 steps: average position −0.10 (theory 0), variance 99.5 (theory 100), '
+                      'average distance from 0 of 7.94 (theory √(200/π) = 7.98)')
+    pl = Plot(s, 60, 290, 440, 250, (0, 100), (-25, 25))
+    pl.axes((0, 25, 50, 75, 100), (-20, -10, 0, 10, 20), 'step n', 'position')
+    s.line(pl.X(0), pl.Y(0), pl.X(100), pl.Y(0), GREY, 1)
+    cols = [BLUE, ORANGE, GREEN, PURPLE, RED, '#0891b2']
+    for p, c in zip(paths, cols):
+        s.path('M ' + ' L '.join(f'{pl.X(i):.1f} {pl.Y(v):.1f}' for i, v in enumerate(p)), c, 1.6)
+    for sg in (1, -1):
+        s.path('M ' + ' L '.join(f'{pl.X(i):.1f} {pl.Y(sg * math.sqrt(i)):.1f}' for i in range(101)), INK, 2, dash='6 4')
+    s.text(pl.X(100) + 4, pl.Y(10) + 4, '+√n', 12, INK, 'start', 'bold')
+    s.text(pl.X(100) + 4, pl.Y(-10) + 4, '−√n', 12, INK, 'start', 'bold')
+    lines_text(s, 560, 90, [('4,000 walks, n = 100', GREY), ('mean −0.10  (0)', INK), ('variance 99.5  (100)', INK),
+                            ('mean |X| 7.94  (7.98)', GREEN)], 12, 26)
+    s.text(560, 205, '(theory in brackets)', 11, GREY, 'start')
+    s.save('sweep-markov-walks.svg', OUT)
+
+
+def mk_queue():
+    pts = {0.5: 1, 0.8: 4, 0.9: 9, 0.95: 19, 0.99: 99}
+    for r, L in pts.items():
+        assert abs(r / (1 - r) - L) < 1e-9
+    assert abs(1 / (10 - 9) - 1) < 1e-12 and abs(1 / (10 - 9.9) - 10) < 1e-9
+    s = Svg(680, 340, 'An M/M/1 queue: average number in the system L = ρ / (1 − ρ) against utilisation ρ. It stays small up '
+                      'to about 0.7, then shoots up: 1 at ρ = 0.5, 4 at 0.8, 9 at 0.9, 19 at 0.95 and 99 at 0.99. Going from '
+                      '90% to 99% busy multiplies the queue by 11')
+    pl = Plot(s, 70, 290, 540, 240, (0, 1), (0, 100))
+    pl.axes((0, 0.2, 0.4, 0.6, 0.8, 0.9, 1), (0, 20, 40, 60, 80, 100), 'utilisation ρ', 'L, average number in system')
+    pl.curve(lambda r: r / (1 - r), BLUE, 0, 0.99, 400)
+    s.rect(pl.X(0.6), pl.Y(100), pl.X(0.7) - pl.X(0.6), pl.Y(0) - pl.Y(100), GREEN, opacity=0.10)
+    s.text(pl.X(0.65), pl.Y(92), 'run here', 11, GREEN, 'middle', 'bold')
+    for r, L in pts.items():
+        pl.dot(r, L, RED, 5)
+        s.text(pl.X(r) - 8, pl.Y(L) - 6, f'{L}', 12, RED, 'end', 'bold')
+    s.save('sweep-markov-queue.svg', OUT)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     number_systems()
@@ -3524,4 +3965,18 @@ if __name__ == '__main__':
     eig_definition()
     eig_worked()
     eig_diagonalise()
+    st_averages()
+    st_grouped()
+    st_squares()
+    st_ss_curve()
+    pr_sample_space()
+    pr_addition()
+    pr_conditional()
+    pr_screening()
+    dist_expectation()
+    dist_normal()
+    inf_intervals()
+    mk_weather()
+    mk_walks()
+    mk_queue()
     print('maths sweep: all numbers checked, pictures written')

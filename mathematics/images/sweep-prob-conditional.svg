@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 320" width="700" height="320" role="img">
+<title>Conditioning shrinks the world. Given A (even), only 2, 4, 6 are left, and one of them, 6, is in B: P(B | A) = 1/3. Given B (5 or more), only 5 and 6 are left, and one of them is even: P(A | B) = 1/2. The two are different numbers. Bayes turns one into the other: (1/3 × 1/2) / (1/3) = 1/2</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="30.0" y="40.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">given A = even: the world is {2, 4, 6}</text>
+<rect x="30.0" y="55.0" width="38.0" height="38.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" fill-opacity="1"/>
+<text x="49.0" y="80.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="74.0" y="55.0" width="38.0" height="38.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" fill-opacity="1"/>
+<text x="93.0" y="80.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="118.0" y="55.0" width="38.0" height="38.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" fill-opacity="1"/>
+<text x="137.0" y="80.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<rect x="162.0" y="55.0" width="38.0" height="38.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" fill-opacity="1"/>
+<text x="181.0" y="80.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<rect x="206.0" y="55.0" width="38.0" height="38.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" fill-opacity="1"/>
+<text x="225.0" y="80.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<rect x="250.0" y="55.0" width="38.0" height="38.0" fill="#f59e0b" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.3"/>
+<text x="269.0" y="80.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">6</text>
+<rect x="30.0" y="55.0" width="38.0" height="38.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.75"/>
+<text x="49.0" y="80.0" font-size="16" fill="#e5e7eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="118.0" y="55.0" width="38.0" height="38.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.75"/>
+<text x="137.0" y="80.0" font-size="16" fill="#e5e7eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<rect x="206.0" y="55.0" width="38.0" height="38.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.75"/>
+<text x="225.0" y="80.0" font-size="16" fill="#e5e7eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<text x="330.0" y="80.0" font-size="14" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">P(B | A) = 1 of 3 = 1/3</text>
+<text x="30.0" y="140.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">given B = 5 or more: the world is {5, 6}</text>
+<rect x="30.0" y="155.0" width="38.0" height="38.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" fill-opacity="1"/>
+<text x="49.0" y="180.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="74.0" y="155.0" width="38.0" height="38.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" fill-opacity="1"/>
+<text x="93.0" y="180.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="118.0" y="155.0" width="38.0" height="38.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" fill-opacity="1"/>
+<text x="137.0" y="180.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<rect x="162.0" y="155.0" width="38.0" height="38.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" fill-opacity="1"/>
+<text x="181.0" y="180.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<rect x="206.0" y="155.0" width="38.0" height="38.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" fill-opacity="1"/>
+<text x="225.0" y="180.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<rect x="250.0" y="155.0" width="38.0" height="38.0" fill="#2563eb" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.3"/>
+<text x="269.0" y="180.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">6</text>
+<rect x="30.0" y="155.0" width="38.0" height="38.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.75"/>
+<text x="49.0" y="180.0" font-size="16" fill="#e5e7eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="74.0" y="155.0" width="38.0" height="38.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.75"/>
+<text x="93.0" y="180.0" font-size="16" fill="#e5e7eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="118.0" y="155.0" width="38.0" height="38.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.75"/>
+<text x="137.0" y="180.0" font-size="16" fill="#e5e7eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<rect x="162.0" y="155.0" width="38.0" height="38.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.75"/>
+<text x="181.0" y="180.0" font-size="16" fill="#e5e7eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<text x="330.0" y="180.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">P(A | B) = 1 of 2 = 1/2</text>
+<text x="30.0" y="240.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">multiplication: P(A ∩ B) = P(A) P(B | A) = 1/2 × 1/3 = 1/6  (just the 6)</text>
+<text x="30.0" y="270.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Bayes: P(A | B) = P(B | A) P(A) / P(B) = (1/3 × 1/2) / (1/3) = 1/2</text>
+<text x="30.0" y="300.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">faded faces: ruled out by what you were told</text>
+</svg>
