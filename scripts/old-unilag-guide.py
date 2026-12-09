@@ -8,6 +8,9 @@ COURSES below is the source of truth for the guide. To add a level, add its cour
 (level=400, sem=1 or 2) in reading order, then run this and
 `python3 scripts/lesson-ids.py --assign` to give the new pages ids. Existing ids are kept.
 
+Sub-topics, past and practice questions per topic live in scripts/old_unilag_subtopics.py,
+which also states the page standard every course follows.
+
 Each topic is ("Topic", ["subject/lesson-path"]) or ("Topic", NW) for "not written yet".
 Link the first part when a topic is split across lessons. Split lumped outline lines so
 each topic stands alone. A course with no outline gets outline=False (and subject=...
@@ -1098,6 +1101,12 @@ COURSES = [
             "[[old-unilag-systems-engineering/500l/ssg-530-final-year-project-i|SSG 530]]."),
 ]
 
+from old_unilag_subtopics import SUBTOPICS, PAPERS  # noqa: E402  (sub-topic data and the standard)
+
+def lesson_title(p):
+    m = re.search(r"^# (.+)$", (ROOT / (p + ".md")).read_text(), re.M)
+    return m.group(1).strip() if m else p.rsplit("/", 1)[-1]
+
 def slug(c):
     return (c["code"].lower().replace(" ", "-") + "-" +
             re.sub(r"[^a-z0-9]+", "-", c["title"].lower()).strip("-"))
@@ -1110,6 +1119,15 @@ def link(p, text):
     if not exists(p):
         missing.append(p)
     return f"[[{p}|{text}]]"
+
+def anchor(target, text):
+    """A link to one heading of a lesson; fails the run if the file or heading is missing."""
+    p, h = target.split("#", 1)
+    f = ROOT / (p + ".md")
+    # the heading must exist exactly once, or the link would land on the wrong one
+    if not f.exists() or len(re.findall(r"^#{2,4} " + re.escape(h) + r"\s*$", f.read_text(), re.M)) != 1:
+        missing.append(target)
+    return f"[[{target}|{text}]]"
 
 SEM = {1: "first semester", 2: "second semester"}
 def page(c):
@@ -1126,6 +1144,9 @@ for c in COURSES:
         L += [f"**{c['code']} has no list of topics to study, so this page gives its details and how it runs.**", ""]
     elif c.get("outline", True):
         L += [f"**This page lists every topic in {c['code']}'s course outline, and each topic links to the lesson that teaches it.**", ""]
+        if c["code"] in SUBTOPICS:
+            L += ["Below the list, each topic has its own section: the sub-topics it is made of, each linked straight to "
+                  "the part of the lesson that teaches it, and the past exam questions on it with worked answers.", ""]
     else:
         L += [f"**{c['code']} has no course outline in the departmental document, so this page only gives its details.**", ""]
     L += [f"- **Level:** {c['level']} Level, {SEM[c['sem']]}" + (" (a service course for non-engineering departments)" if c.get("service") else ""),
@@ -1147,13 +1168,41 @@ for c in COURSES:
             else:
                 L.append(f"{i}. {t}: " + ", ".join(link(p, f'part {j}') for j, p in enumerate(ps, 1)))
         L.append("")
+    subs = SUBTOPICS.get(c["code"], {})
+    for t, _ in c.get("topics", []):
+        if t not in subs:
+            continue
+        L += [f"## {t}", "", "What this topic is made of, in the order the lessons teach it. "
+              "*(Asked in past papers)* marks the parts the question bank has questions on.", ""]
+        for name, target, what, asked in subs[t]["subs"]:
+            L.append(f"- **{anchor(target, name)}**" + (" *(asked in past papers)*" if asked else "") + f": {what}")
+        if subs[t].get("past"):
+            L += ["", "Past questions, with worked answers:", ""]
+            L += [f"- {anchor(target, label)}" for label, target in subs[t]["past"]]
+        if subs[t].get("practice"):
+            L += ["", "Practice questions written from the lessons, with worked answers:", ""]
+            L += [f"- {anchor(target, label)}" for label, target in subs[t]["practice"]]
+        checks = []
+        for _, target, _, _ in subs[t]["subs"]:
+            lp = target.split("#")[0]
+            if lp not in checks and re.search(r"^## Check your understanding\s*$", (ROOT / (lp + ".md")).read_text(), re.M):
+                checks.append(lp)
+        if checks:
+            L += ["", "Quick checks at the end of each lesson: " + ", ".join(
+                anchor(lp + "#Check your understanding", lesson_title(lp)) for lp in checks) + "."]
+        L.append("")
+    if c["code"] in PAPERS:
+        L += ["## Whole papers and mock exams", "", "For timed practice, sit a whole paper closed-book, then mark it with the worked answers.", ""]
+        L += [f"- {link(pp, label) if '#' not in pp else anchor(pp, label)}" for label, pp in PAPERS[c["code"]]]
+        L.append("")
     if c.get("note"):
         for p in re.findall(r"\[\[([^|\]]+)", c["note"]):
             if not exists(p) and not p.startswith(SUBJ):
                 missing.append(p)
         L += ["## How the course runs" if c.get("topics") else "## What the course is", "", c["note"], ""]
     L += ["## About this page", "",
-          "The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet.",
+          "The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet."
+          + (" The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it." if c["code"] in SUBTOPICS else ""),
           "", f"Back to [[{SUBJ}/index|all courses]].", ""]
     path.write_text("\n".join(L))
 
