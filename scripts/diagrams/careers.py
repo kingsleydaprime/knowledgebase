@@ -423,6 +423,117 @@ def lesson15():
               'tc-aipm-route.svg', 'The route to AI product management: using AI yourself, how software teams build, metrics and A/B tests, AI engineering basics and evals, product skills (not in the vault yet), then shipping one AI feature with a team', OUT)
 
 
+def lesson16():
+    hw, swe = 161740, 134040                     # BLS median pay, May 2025, US dollars a year
+    assert hw - swe == 27700
+    bars('tc-hw-pay.svg',
+         'US Bureau of Labor Statistics median pay in May 2025: computer hardware engineers 161,740 dollars a year, software developers 134,040 dollars',
+         'US median pay, May 2025 (BLS, thousand dollars a year)',
+         [('computer hardware engineers', round(hw / 1000, 1), GREEN), ('software developers', round(swe / 1000, 1), BLUE)], maxv=180,
+         note='hardware engineers earn about 27,700 dollars more at the median; there are far fewer of them (76,100 jobs)')
+    tech, eng, cs = 26400, 27300, 13400          # SIA and Oxford Economics, July 2023: jobs at risk of going unfilled by 2030
+    assert tech + eng + cs == 67100
+    bars('tc-chip-gap.svg',
+         'Semiconductor Industry Association and Oxford Economics, 2023: about 67,000 US chip industry jobs could go unfilled by 2030: 27,300 engineers, 26,400 technicians and 13,400 computer scientists',
+         'US chip jobs that could go unfilled by 2030 (SIA, 2023)',
+         [('engineers', eng, GREEN), ('technicians', tech, ORANGE), ('computer scientists', cs, BLUE)], maxv=32000,
+         note='67,100 in all: a projection made in 2023, not a count')
+    day('tc-hw-day.svg',
+        'One normal day for a chip design engineer: stand-up, writing hardware description code for a block of the chip, running simulations, reviewing timing results, a design review',
+        'A normal day for a chip design engineer',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'describe a chip\nblock in Verilog', 2.5, BLUE), ('12:00', 'lunch', 1, GREY),
+         ('13:00', 'simulate: does\nit work?', 1.5, ORANGE), ('14:30', 'check timing\nand power', 1.5, RED), ('16:00', 'design\nreview', 1, GREEN)],
+        'a bug in software is a patch; a bug in a chip can cost millions of dollars and months')
+    from svgkit import flowchart
+    flowchart([('Electricity, digital and analogue (Hardware 01-02)', 'data'), ('How computers work, data representation', 'prog'),
+               ('Computer architecture: datapath, pipelining, caches', 'prog'), ('GPUs and parallel computing', 'prog'),
+               ('Digital design and Verilog (not in the vault yet)', 'prog'), ('A degree in electrical or computer engineering, often a master\'s', 'fixed')],
+              'tc-hw-route.svg', 'The route to chip engineering: electricity and digital logic, how computers work, computer architecture, GPUs, digital design and Verilog (not in the vault yet), and usually an electrical or computer engineering degree', OUT)
+
+
+def lesson17():
+    src = DOT_HEAD + """
+      sense [label="sensors\\n(temperature, current,\\nposition)", fillcolor="#fef3c7"];
+      mcu [label="microcontroller\\nrunning your code", fillcolor="#dbeafe"];
+      act [label="actuators\\n(motor, relay, valve)", fillcolor="#d1fae5"];
+      world [label="the machine and\\nthe world around it", fillcolor="#e5e7eb"];
+      sense -> mcu [label=" readings"]; mcu -> act [label=" commands"]; act -> world; world -> sense [label=" changes"]; }"""
+    save_dot(src, 'tc-embedded-loop.svg', 'An embedded system is a loop: sensors read the world, a microcontroller runs your code, actuators change the machine, and the sensors read the result', OUT)
+    elec, mech, hw, electronics = 10, 11, 9, 4   # BLS 2025-35
+    assert mech > elec > hw > electronics
+    bars('tc-bls-eng.svg',
+         'US Bureau of Labor Statistics projections for 2025 to 2035: mechanical engineers 11%, electrical engineers 10%, computer hardware engineers 9%, electronics engineers 4%',
+         'Projected US job growth, 2025 to 2035 (BLS)',
+         [('mechanical engineers', mech, GREEN), ('electrical engineers', elec, GREEN), ('computer hardware engineers', hw, BLUE),
+          ('electronics engineers', electronics, ORANGE)], unit='%', maxv=14, note='all engineers 8%, all jobs 3%')
+    day('tc-embedded-day.svg',
+        'One normal day for an embedded engineer: stand-up, writing firmware for a sensor, debugging on the bench with an oscilloscope, a power-use test, a design review with the mechanical engineer',
+        'A normal day for an embedded engineer',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'write firmware\nfor a sensor', 2.5, BLUE), ('12:00', 'lunch', 1, GREY),
+         ('13:00', 'debug on the bench\n(oscilloscope)', 1.5, RED), ('14:30', 'battery-life\ntest', 1.5, ORANGE), ('16:00', 'review with\nmechanical', 1, GREEN)],
+        'code that runs on a small chip, with little memory, inside a machine that must not fail')
+    from svgkit import flowchart
+    flowchart([('Programming Fundamentals, then C', 'data'), ('Electricity, digital and analogue, embedded systems', 'prog'),
+               ('Microcontrollers, communication protocols, IoT', 'prog'), ('Mechatronics: sensors, actuators, system models', 'prog'),
+               ('Control theory: feedback and PID', 'prog'), ('Design and prototyping: build a real device', 'fixed')],
+              'tc-embedded-route.svg', 'The route through the vault for embedded and mechatronics: programming then C, electricity and embedded systems, microcontrollers and protocols, mechatronics, control theory, then design and prototyping a real device', OUT)
+
+
+def lesson18():
+    share = [('China', 43.5), ('Japan', 9.7), ('United States', 8.4), ('South Korea', 8.4), ('Germany', 6.0)]   # IFR World Robotics 2025
+    assert all(a[1] >= b[1] for a, b in zip(share, share[1:])) and sum(v for _, v in share) < 100
+    bars('tc-ifr-stock.svg',
+         'International Federation of Robotics, World Robotics 2025: of about 4.66 million industrial robots working in 2024, China had 43.5%, Japan 9.7%, the United States 8.4%, South Korea 8.4% and Germany 6.0%',
+         'Where the world\'s factory robots are (IFR, 2024)',
+         [(c, v, GREEN if c == 'China' else BLUE) for c, v in share], unit='%', maxv=50,
+         note='about 4.66 million robots at work; 542,000 installed in 2024 alone')
+    ai, robots, energy = 86, 58, 41              # WEF Future of Jobs 2025: share of employers expecting the technology to transform their business by 2030
+    assert ai > robots > energy
+    bars('tc-wef-robots.svg',
+         'World Economic Forum Future of Jobs 2025: 86% of employers expect AI to transform their business by 2030, 58% expect robots and autonomous systems to, and 41% energy technologies',
+         'Employers expecting a technology to transform their business by 2030 (WEF)',
+         [('AI and information processing', ai, ORANGE), ('robots and autonomous systems', robots, GREEN), ('energy generation and storage', energy, BLUE)],
+         unit='%', maxv=100)
+    day('tc-robotics-day.svg',
+        'One normal day for a robotics engineer: stand-up, tuning the arm\'s motion planner, testing on the real robot, debugging the camera\'s perception, a safety review',
+        'A normal day for a robotics engineer',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'tune the motion\nplanner in simulation', 2.5, BLUE), ('12:00', 'lunch', 1, GREY),
+         ('13:00', 'test on the\nreal robot', 1.5, ORANGE), ('14:30', 'fix what the\ncamera misread', 1.5, RED), ('16:00', 'safety\nreview', 1, GREEN)],
+        'works in simulation is the start; works on the real robot, every time, safely, is the job')
+    from svgkit import flowchart
+    flowchart([('Programming (Python, C++), maths: linear algebra', 'data'), ('Robotics: sensors, actuators, transforms, kinematics', 'prog'),
+               ('Dynamics, control, motion planning', 'prog'), ('State estimation, localisation and SLAM', 'prog'),
+               ('ROS, safety and real-time', 'prog'), ('Vision and learning: computer vision, deep learning', 'fixed')],
+              'tc-robotics-route.svg', 'The route through the vault for robotics: programming and linear algebra, sensors, actuators and kinematics, dynamics, control and planning, localisation and SLAM, ROS and safety, then computer vision and learning', OUT)
+
+
+def lesson19():
+    ind, eng, alljobs = 12, 8, 3                 # BLS 2025-35
+    assert ind > eng > alljobs
+    bars('tc-bls-industrial.svg',
+         'US Bureau of Labor Statistics projections for 2025 to 2035: industrial engineers 12%, all engineers 8%, all jobs 3%',
+         'Projected US job growth, 2025 to 2035 (BLS)',
+         [('industrial engineers', ind, GREEN), ('all engineers', eng, BLUE), ('all jobs', alljobs, GREY)], unit='%', maxv=15,
+         note='the BLS has no "systems engineer" job; industrial engineering is its closest count')
+    src = DOT_HEAD.replace('rankdir=LR', 'rankdir=TB') + """
+      need [label="what the users need", fillcolor="#fef3c7"]; req [label="requirements"]; arch [label="architecture:\\nparts and interfaces"];
+      parts [label="build the parts\\n(software, hardware, people)", fillcolor="#d1fae5"];
+      integ [label="put them together\\nand test"]; valid [label="does it meet\\nthe need?", fillcolor="#fef3c7"];
+      need -> req -> arch -> parts -> integ -> valid; valid -> need [label=" if not, back round", style=dashed]; }"""
+    save_dot(src, 'tc-se-loop.svg', 'A systems engineer runs the whole loop: users\' needs become requirements, then an architecture of parts and interfaces, the parts are built, put together and tested, and checked against the original need', OUT)
+    day('tc-se-day.svg',
+        'One normal day for a systems engineer: stand-up, a requirements session with users, an interface meeting between two teams, a trade study, a test review',
+        'A normal day for a systems engineer',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'requirements\nwith users', 1.5, GREEN), ('11:00', 'interface: team A\nmeets team B', 1, BLUE),
+         ('12:00', 'lunch', 1, GREY), ('13:00', 'trade study:\noption 1 or 2?', 2, ORANGE), ('15:00', 'test\nreview', 2, RED)],
+        'nobody else owns the whole; the systems engineer does')
+    from svgkit import flowchart
+    flowchart([('Systems Engineering 01-04: thinking in systems', 'data'), ('Requirements, the lifecycle and the V-model', 'prog'),
+               ('Architecture, interfaces, trade studies', 'prog'), ('Verification, validation, risk and failure', 'prog'),
+               ('Operations research, simulation, reliability', 'prog'), ('Plus one domain: software, power, telecoms or manufacturing', 'fixed')],
+              'tc-se-route.svg', 'The route through the vault for systems engineering: thinking in systems, requirements and the V-model, architecture and trade studies, verification and risk, operations research, simulation and reliability, then one domain', OUT)
+
+
 if __name__ == '__main__':
     lesson01()
     lesson02()
@@ -439,3 +550,7 @@ if __name__ == '__main__':
     lesson13()
     lesson14()
     lesson15()
+    lesson16()
+    lesson17()
+    lesson18()
+    lesson19()

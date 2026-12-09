@@ -1,0 +1,51 @@
+<svg role="img" width="357pt" height="362pt"
+ viewBox="0.00 0.00 357.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>The route through the vault for embedded and mechatronics: programming then C, electricity and embedded systems, microcontrollers and protocols, mechatronics, control theory, then design and prototyping a real device</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 338.5,-344 338.5,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M263.45,-326C263.45,-326 57.05,-326 57.05,-326 51.05,-326 45.05,-320 45.05,-314 45.05,-314 45.05,-302 45.05,-302 45.05,-296 51.05,-290 57.05,-290 57.05,-290 263.45,-290 263.45,-290 269.45,-290 275.45,-296 275.45,-302 275.45,-302 275.45,-314 275.45,-314 275.45,-320 269.45,-326 263.45,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="160.25" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Programming Fundamentals, then C</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M308.5,-268C308.5,-268 12,-268 12,-268 6,-268 0,-262 0,-256 0,-256 0,-244 0,-244 0,-238 6,-232 12,-232 12,-232 308.5,-232 308.5,-232 314.5,-232 320.5,-238 320.5,-244 320.5,-244 320.5,-256 320.5,-256 320.5,-262 314.5,-268 308.5,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="160.25" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Electricity, digital and analogue, embedded systems</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M160.25,-289.59C160.25,-286.56 160.25,-283.34 160.25,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="163.75,-280.11 160.25,-270.11 156.75,-280.11 163.75,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M292.38,-210C292.38,-210 28.12,-210 28.12,-210 22.12,-210 16.12,-204 16.12,-198 16.12,-198 16.12,-186 16.12,-186 16.12,-180 22.12,-174 28.12,-174 28.12,-174 292.38,-174 292.38,-174 298.38,-174 304.38,-180 304.38,-186 304.38,-186 304.38,-198 304.38,-198 304.38,-204 298.38,-210 292.38,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="160.25" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Microcontrollers, communication protocols, IoT</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M160.25,-231.59C160.25,-228.56 160.25,-225.34 160.25,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="163.75,-222.11 160.25,-212.11 156.75,-222.11 163.75,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M300.25,-152C300.25,-152 20.25,-152 20.25,-152 14.25,-152 8.25,-146 8.25,-140 8.25,-140 8.25,-128 8.25,-128 8.25,-122 14.25,-116 20.25,-116 20.25,-116 300.25,-116 300.25,-116 306.25,-116 312.25,-122 312.25,-128 312.25,-128 312.25,-140 312.25,-140 312.25,-146 306.25,-152 300.25,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="160.25" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Mechatronics: sensors, actuators, system models</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M160.25,-173.59C160.25,-170.56 160.25,-167.34 160.25,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="163.75,-164.11 160.25,-154.11 156.75,-164.11 163.75,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M263.45,-94C263.45,-94 57.05,-94 57.05,-94 51.05,-94 45.05,-88 45.05,-82 45.05,-82 45.05,-70 45.05,-70 45.05,-64 51.05,-58 57.05,-58 57.05,-58 263.45,-58 263.45,-58 269.45,-58 275.45,-64 275.45,-70 275.45,-70 275.45,-82 275.45,-82 275.45,-88 269.45,-94 263.45,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="160.25" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Control theory: feedback and PID</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M160.25,-115.59C160.25,-112.56 160.25,-109.34 160.25,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="163.75,-106.11 160.25,-96.11 156.75,-106.11 163.75,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M282.25,-36C282.25,-36 38.25,-36 38.25,-36 32.25,-36 26.25,-30 26.25,-24 26.25,-24 26.25,-12 26.25,-12 26.25,-6 32.25,0 38.25,0 38.25,0 282.25,0 282.25,0 288.25,0 294.25,-6 294.25,-12 294.25,-12 294.25,-24 294.25,-24 294.25,-30 288.25,-36 282.25,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="160.25" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Design and prototyping: build a real device</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M160.25,-57.59C160.25,-54.56 160.25,-51.34 160.25,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="163.75,-48.11 160.25,-38.11 156.75,-48.11 163.75,-48.11"/>
+</g>
+</g>
+</svg>

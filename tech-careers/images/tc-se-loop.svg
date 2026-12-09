@@ -1,0 +1,60 @@
+<svg role="img" width="345pt" height="444pt"
+ viewBox="0.00 0.00 345.00 444.00" xmlns="http://www.w3.org/2000/svg">
+<title>A systems engineer runs the whole loop: users' needs become requirements, then an architecture of parts and interfaces, the parts are built, put together and tested, and checked against the original need</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 429.9)">
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-429.9 330.77,-429.9 330.77,14.4 -14.4,14.4"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="black" d="M235,-415.5C235,-415.5 120.75,-415.5 120.75,-415.5 114.75,-415.5 108.75,-409.5 108.75,-403.5 108.75,-403.5 108.75,-391.5 108.75,-391.5 108.75,-385.5 114.75,-379.5 120.75,-379.5 120.75,-379.5 235,-379.5 235,-379.5 241,-379.5 247,-385.5 247,-391.5 247,-391.5 247,-403.5 247,-403.5 247,-409.5 241,-415.5 235,-415.5"/>
+<text xml:space="preserve" text-anchor="middle" x="177.88" y="-393.23" font-family="Helvetica,sans-Serif" font-size="12.00">what the users need</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="black" d="M170.62,-342.5C170.62,-342.5 99.12,-342.5 99.12,-342.5 93.12,-342.5 87.12,-336.5 87.12,-330.5 87.12,-330.5 87.12,-318.5 87.12,-318.5 87.12,-312.5 93.12,-306.5 99.12,-306.5 99.12,-306.5 170.62,-306.5 170.62,-306.5 176.62,-306.5 182.62,-312.5 182.62,-318.5 182.62,-318.5 182.62,-330.5 182.62,-330.5 182.62,-336.5 176.62,-342.5 170.62,-342.5"/>
+<text xml:space="preserve" text-anchor="middle" x="134.88" y="-320.23" font-family="Helvetica,sans-Serif" font-size="12.00">requirements</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#6b7280" d="M167.47,-379.31C162.55,-371.2 156.58,-361.34 151.09,-352.28"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="154.15,-350.56 145.97,-343.82 148.16,-354.19 154.15,-350.56"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="black" d="M170.25,-269.5C170.25,-269.5 57.5,-269.5 57.5,-269.5 51.5,-269.5 45.5,-263.5 45.5,-257.5 45.5,-257.5 45.5,-245 45.5,-245 45.5,-239 51.5,-233 57.5,-233 57.5,-233 170.25,-233 170.25,-233 176.25,-233 182.25,-239 182.25,-245 182.25,-245 182.25,-257.5 182.25,-257.5 182.25,-263.5 176.25,-269.5 170.25,-269.5"/>
+<text xml:space="preserve" text-anchor="middle" x="113.88" y="-254.1" font-family="Helvetica,sans-Serif" font-size="12.00">architecture:</text>
+<text xml:space="preserve" text-anchor="middle" x="113.88" y="-239.85" font-family="Helvetica,sans-Serif" font-size="12.00">parts and interfaces</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#6b7280" d="M129.79,-306.25C127.53,-298.58 124.81,-289.34 122.26,-280.69"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="125.67,-279.89 119.49,-271.29 118.96,-281.87 125.67,-279.89"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="black" d="M175.75,-183.5C175.75,-183.5 12,-183.5 12,-183.5 6,-183.5 0,-177.5 0,-171.5 0,-171.5 0,-159 0,-159 0,-153 6,-147 12,-147 12,-147 175.75,-147 175.75,-147 181.75,-147 187.75,-153 187.75,-159 187.75,-159 187.75,-171.5 187.75,-171.5 187.75,-177.5 181.75,-183.5 175.75,-183.5"/>
+<text xml:space="preserve" text-anchor="middle" x="93.88" y="-168.1" font-family="Helvetica,sans-Serif" font-size="12.00">build the parts</text>
+<text xml:space="preserve" text-anchor="middle" x="93.88" y="-153.85" font-family="Helvetica,sans-Serif" font-size="12.00">(software, hardware, people)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#6b7280" d="M109.73,-232.85C107.12,-221.88 103.69,-207.46 100.68,-194.85"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="104.15,-194.31 98.43,-185.39 97.34,-195.93 104.15,-194.31"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="black" d="M168,-110C168,-110 65.75,-110 65.75,-110 59.75,-110 53.75,-104 53.75,-98 53.75,-98 53.75,-85.5 53.75,-85.5 53.75,-79.5 59.75,-73.5 65.75,-73.5 65.75,-73.5 168,-73.5 168,-73.5 174,-73.5 180,-79.5 180,-85.5 180,-85.5 180,-98 180,-98 180,-104 174,-110 168,-110"/>
+<text xml:space="preserve" text-anchor="middle" x="116.88" y="-94.6" font-family="Helvetica,sans-Serif" font-size="12.00">put them together</text>
+<text xml:space="preserve" text-anchor="middle" x="116.88" y="-80.35" font-family="Helvetica,sans-Serif" font-size="12.00">and test</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#6b7280" d="M99.56,-146.58C102.04,-138.87 105.01,-129.64 107.78,-121.02"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="111.06,-122.25 110.79,-111.66 104.4,-120.11 111.06,-122.25"/>
+</g>
+<g id="node6" class="node">
+<path fill="#fef3c7" stroke="black" d="M199.38,-36.5C199.38,-36.5 132.38,-36.5 132.38,-36.5 126.38,-36.5 120.38,-30.5 120.38,-24.5 120.38,-24.5 120.38,-12 120.38,-12 120.38,-6 126.38,0 132.38,0 132.38,0 199.38,0 199.38,0 205.38,0 211.38,-6 211.38,-12 211.38,-12 211.38,-24.5 211.38,-24.5 211.38,-30.5 205.38,-36.5 199.38,-36.5"/>
+<text xml:space="preserve" text-anchor="middle" x="165.88" y="-21.1" font-family="Helvetica,sans-Serif" font-size="12.00">does it meet</text>
+<text xml:space="preserve" text-anchor="middle" x="165.88" y="-6.85" font-family="Helvetica,sans-Serif" font-size="12.00">the need?</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#6b7280" d="M128.99,-73.08C134.57,-64.94 141.31,-55.1 147.49,-46.08"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="150.28,-48.2 153.05,-37.97 144.51,-44.24 150.28,-48.2"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#6b7280" stroke-dasharray="5,2" d="M187.37,-36.93C200.92,-50.15 215.88,-69.54 215.88,-90.75 215.88,-325.5 215.88,-325.5 215.88,-325.5 215.88,-341.54 208.24,-357.47 199.81,-370.16"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="197.21,-367.79 194.21,-377.95 202.89,-371.87 197.21,-367.79"/>
+<text xml:space="preserve" text-anchor="middle" x="266.12" y="-204.55" font-family="Helvetica,sans-Serif" font-size="11.00"> if not, back round</text>
+</g>
+</g>
+</svg>

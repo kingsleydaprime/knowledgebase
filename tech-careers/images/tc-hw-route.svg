@@ -1,0 +1,51 @@
+<svg role="img" width="429pt" height="362pt"
+ viewBox="0.00 0.00 429.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>The route to chip engineering: electricity and digital logic, how computers work, computer architecture, GPUs, digital design and Verilog (not in the vault yet), and usually an electrical or computer engineering degree</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 410.5,-344 410.5,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M338.12,-326C338.12,-326 54.38,-326 54.38,-326 48.38,-326 42.38,-320 42.38,-314 42.38,-314 42.38,-302 42.38,-302 42.38,-296 48.38,-290 54.38,-290 54.38,-290 338.12,-290 338.12,-290 344.12,-290 350.12,-296 350.12,-302 350.12,-302 350.12,-314 350.12,-314 350.12,-320 344.12,-326 338.12,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="196.25" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Electricity, digital and analogue (Hardware 01&#45;02)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M315.25,-268C315.25,-268 77.25,-268 77.25,-268 71.25,-268 65.25,-262 65.25,-256 65.25,-256 65.25,-244 65.25,-244 65.25,-238 71.25,-232 77.25,-232 77.25,-232 315.25,-232 315.25,-232 321.25,-232 327.25,-238 327.25,-244 327.25,-244 327.25,-256 327.25,-256 327.25,-262 321.25,-268 315.25,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="196.25" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">How computers work, data representation</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M196.25,-289.59C196.25,-286.56 196.25,-283.34 196.25,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="199.75,-280.11 196.25,-270.11 192.75,-280.11 199.75,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M344.12,-210C344.12,-210 48.38,-210 48.38,-210 42.38,-210 36.38,-204 36.38,-198 36.38,-198 36.38,-186 36.38,-186 36.38,-180 42.38,-174 48.38,-174 48.38,-174 344.12,-174 344.12,-174 350.12,-174 356.12,-180 356.12,-186 356.12,-186 356.12,-198 356.12,-198 356.12,-204 350.12,-210 344.12,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="196.25" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Computer architecture: datapath, pipelining, caches</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M196.25,-231.59C196.25,-228.56 196.25,-225.34 196.25,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="199.75,-222.11 196.25,-212.11 192.75,-222.11 199.75,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M299.45,-152C299.45,-152 93.05,-152 93.05,-152 87.05,-152 81.05,-146 81.05,-140 81.05,-140 81.05,-128 81.05,-128 81.05,-122 87.05,-116 93.05,-116 93.05,-116 299.45,-116 299.45,-116 305.45,-116 311.45,-122 311.45,-128 311.45,-128 311.45,-140 311.45,-140 311.45,-146 305.45,-152 299.45,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="196.25" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GPUs and parallel computing</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M196.25,-173.59C196.25,-170.56 196.25,-167.34 196.25,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="199.75,-164.11 196.25,-154.11 192.75,-164.11 199.75,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M328,-94C328,-94 64.5,-94 64.5,-94 58.5,-94 52.5,-88 52.5,-82 52.5,-82 52.5,-70 52.5,-70 52.5,-64 58.5,-58 64.5,-58 64.5,-58 328,-58 328,-58 334,-58 340,-64 340,-70 340,-70 340,-82 340,-82 340,-88 334,-94 328,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="196.25" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Digital design and Verilog (not in the vault yet)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M196.25,-115.59C196.25,-112.56 196.25,-109.34 196.25,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="199.75,-106.11 196.25,-96.11 192.75,-106.11 199.75,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M380.5,-36C380.5,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 380.5,0 380.5,0 386.5,0 392.5,-6 392.5,-12 392.5,-12 392.5,-24 392.5,-24 392.5,-30 386.5,-36 380.5,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="196.25" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">A degree in electrical or computer engineering, often a master&#39;s</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M196.25,-57.59C196.25,-54.56 196.25,-51.34 196.25,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="199.75,-48.11 196.25,-38.11 192.75,-48.11 199.75,-48.11"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 204" width="720" height="204" role="img">
+<title>US Bureau of Labor Statistics median pay in May 2025: computer hardware engineers 161,740 dollars a year, software developers 134,040 dollars</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="360.0" y="26.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">US median pay, May 2025 (BLS, thousand dollars a year)</text>
+<text x="250.0" y="74.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">computer hardware engineers</text>
+<rect x="262.0" y="56.0" width="323.4" height="28.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.45"/>
+<text x="593.4" y="75.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">161.7</text>
+<text x="250.0" y="126.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">software developers</text>
+<rect x="262.0" y="108.0" width="268.0" height="28.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.45"/>
+<text x="538.0" y="127.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">134</text>
+<text x="360.0" y="190.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">hardware engineers earn about 27,700 dollars more at the median; there are far fewer of them (76,100 jobs)</text>
+</svg>

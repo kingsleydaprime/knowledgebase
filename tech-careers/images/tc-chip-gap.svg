@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" width="720" height="256" role="img">
+<title>Semiconductor Industry Association and Oxford Economics, 2023: about 67,000 US chip industry jobs could go unfilled by 2030: 27,300 engineers, 26,400 technicians and 13,400 computer scientists</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="360.0" y="26.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">US chip jobs that could go unfilled by 2030 (SIA, 2023)</text>
+<text x="250.0" y="74.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">engineers</text>
+<rect x="262.0" y="56.0" width="307.1" height="28.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.45"/>
+<text x="577.1" y="75.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">27300</text>
+<text x="250.0" y="126.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">technicians</text>
+<rect x="262.0" y="108.0" width="297.0" height="28.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.45"/>
+<text x="567.0" y="127.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">26400</text>
+<text x="250.0" y="178.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">computer scientists</text>
+<rect x="262.0" y="160.0" width="150.8" height="28.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.45"/>
+<text x="420.8" y="179.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">13400</text>
+<text x="360.0" y="242.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">67,100 in all: a projection made in 2023, not a count</text>
+</svg>

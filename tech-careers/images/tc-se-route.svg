@@ -1,0 +1,51 @@
+<svg role="img" width="415pt" height="362pt"
+ viewBox="0.00 0.00 415.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>The route through the vault for systems engineering: thinking in systems, requirements and the V-model, architecture and trade studies, verification and risk, operations research, simulation and reliability, then one domain</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 397,-344 397,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M326.88,-326C326.88,-326 52.12,-326 52.12,-326 46.12,-326 40.12,-320 40.12,-314 40.12,-314 40.12,-302 40.12,-302 40.12,-296 46.12,-290 52.12,-290 52.12,-290 326.88,-290 326.88,-290 332.88,-290 338.88,-296 338.88,-302 338.88,-302 338.88,-314 338.88,-314 338.88,-320 332.88,-326 326.88,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="189.5" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Systems Engineering 01&#45;04: thinking in systems</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M315.62,-268C315.62,-268 63.38,-268 63.38,-268 57.38,-268 51.38,-262 51.38,-256 51.38,-256 51.38,-244 51.38,-244 51.38,-238 57.38,-232 63.38,-232 63.38,-232 315.62,-232 315.62,-232 321.62,-232 327.62,-238 327.62,-244 327.62,-244 327.62,-256 327.62,-256 327.62,-262 321.62,-268 315.62,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="189.5" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Requirements, the lifecycle and the V&#45;model</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M189.5,-289.59C189.5,-286.56 189.5,-283.34 189.5,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="193,-280.11 189.5,-270.11 186,-280.11 193,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M296.12,-210C296.12,-210 82.88,-210 82.88,-210 76.88,-210 70.88,-204 70.88,-198 70.88,-198 70.88,-186 70.88,-186 70.88,-180 76.88,-174 82.88,-174 82.88,-174 296.12,-174 296.12,-174 302.12,-174 308.12,-180 308.12,-186 308.12,-186 308.12,-198 308.12,-198 308.12,-204 302.12,-210 296.12,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="189.5" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Architecture, interfaces, trade studies</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M189.5,-231.59C189.5,-228.56 189.5,-225.34 189.5,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="193,-222.11 189.5,-212.11 186,-222.11 193,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M297.25,-152C297.25,-152 81.75,-152 81.75,-152 75.75,-152 69.75,-146 69.75,-140 69.75,-140 69.75,-128 69.75,-128 69.75,-122 75.75,-116 81.75,-116 81.75,-116 297.25,-116 297.25,-116 303.25,-116 309.25,-122 309.25,-128 309.25,-128 309.25,-140 309.25,-140 309.25,-146 303.25,-152 297.25,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="189.5" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Verification, validation, risk and failure</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M189.5,-173.59C189.5,-170.56 189.5,-167.34 189.5,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="193,-164.11 189.5,-154.11 186,-164.11 193,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M309.25,-94C309.25,-94 69.75,-94 69.75,-94 63.75,-94 57.75,-88 57.75,-82 57.75,-82 57.75,-70 57.75,-70 57.75,-64 63.75,-58 69.75,-58 69.75,-58 309.25,-58 309.25,-58 315.25,-58 321.25,-64 321.25,-70 321.25,-70 321.25,-82 321.25,-82 321.25,-88 315.25,-94 309.25,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="189.5" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Operations research, simulation, reliability</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M189.5,-115.59C189.5,-112.56 189.5,-109.34 189.5,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="193,-106.11 189.5,-96.11 186,-106.11 193,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M367,-36C367,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 367,0 367,0 373,0 379,-6 379,-12 379,-12 379,-24 379,-24 379,-30 373,-36 367,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="189.5" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Plus one domain: software, power, telecoms or manufacturing</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M189.5,-57.59C189.5,-54.56 189.5,-51.34 189.5,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="193,-48.11 189.5,-38.11 186,-48.11 193,-48.11"/>
+</g>
+</g>
+</svg>

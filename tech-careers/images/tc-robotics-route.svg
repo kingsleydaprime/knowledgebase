@@ -1,0 +1,51 @@
+<svg role="img" width="357pt" height="362pt"
+ viewBox="0.00 0.00 357.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>The route through the vault for robotics: programming and linear algebra, sensors, actuators and kinematics, dynamics, control and planning, localisation and SLAM, ROS and safety, then computer vision and learning</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 339.25,-344 339.25,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M305.5,-326C305.5,-326 15.75,-326 15.75,-326 9.75,-326 3.75,-320 3.75,-314 3.75,-314 3.75,-302 3.75,-302 3.75,-296 9.75,-290 15.75,-290 15.75,-290 305.5,-290 305.5,-290 311.5,-290 317.5,-296 317.5,-302 317.5,-302 317.5,-314 317.5,-314 317.5,-320 311.5,-326 305.5,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="160.62" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Programming (Python, C++), maths: linear algebra</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M309.25,-268C309.25,-268 12,-268 12,-268 6,-268 0,-262 0,-256 0,-256 0,-244 0,-244 0,-238 6,-232 12,-232 12,-232 309.25,-232 309.25,-232 315.25,-232 321.25,-238 321.25,-244 321.25,-244 321.25,-256 321.25,-256 321.25,-262 315.25,-268 309.25,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="160.62" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Robotics: sensors, actuators, transforms, kinematics</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M160.62,-289.59C160.62,-286.56 160.62,-283.34 160.62,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="164.13,-280.11 160.63,-270.11 157.13,-280.11 164.13,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M263.82,-210C263.82,-210 57.43,-210 57.43,-210 51.43,-210 45.42,-204 45.42,-198 45.42,-198 45.42,-186 45.42,-186 45.42,-180 51.42,-174 57.42,-174 57.42,-174 263.82,-174 263.82,-174 269.82,-174 275.82,-180 275.82,-186 275.82,-186 275.82,-198 275.82,-198 275.82,-204 269.82,-210 263.82,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="160.62" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Dynamics, control, motion planning</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M160.62,-231.59C160.62,-228.56 160.62,-225.34 160.62,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="164.13,-222.11 160.63,-212.11 157.13,-222.11 164.13,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M273.25,-152C273.25,-152 48,-152 48,-152 42,-152 36,-146 36,-140 36,-140 36,-128 36,-128 36,-122 42,-116 48,-116 48,-116 273.25,-116 273.25,-116 279.25,-116 285.25,-122 285.25,-128 285.25,-128 285.25,-140 285.25,-140 285.25,-146 279.25,-152 273.25,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="160.62" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">State estimation, localisation and SLAM</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M160.62,-173.59C160.62,-170.56 160.62,-167.34 160.62,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="164.13,-164.11 160.63,-154.11 157.13,-164.11 164.13,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M263.82,-94C263.82,-94 57.43,-94 57.43,-94 51.43,-94 45.42,-88 45.42,-82 45.42,-82 45.42,-70 45.42,-70 45.42,-64 51.42,-58 57.42,-58 57.42,-58 263.82,-58 263.82,-58 269.82,-58 275.82,-64 275.82,-70 275.82,-70 275.82,-82 275.82,-82 275.82,-88 269.82,-94 263.82,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="160.62" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ROS, safety and real&#45;time</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M160.62,-115.59C160.62,-112.56 160.62,-109.34 160.62,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="164.13,-106.11 160.63,-96.11 157.13,-106.11 164.13,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M308.88,-36C308.88,-36 12.38,-36 12.38,-36 6.38,-36 0.38,-30 0.38,-24 0.38,-24 0.38,-12 0.38,-12 0.38,-6 6.38,0 12.38,0 12.38,0 308.88,0 308.88,0 314.88,0 320.88,-6 320.88,-12 320.88,-12 320.88,-24 320.88,-24 320.88,-30 314.88,-36 308.88,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="160.62" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Vision and learning: computer vision, deep learning</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M160.62,-57.59C160.62,-54.56 160.62,-51.34 160.62,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="164.13,-48.11 160.63,-38.11 157.13,-48.11 164.13,-48.11"/>
+</g>
+</g>
+</svg>
