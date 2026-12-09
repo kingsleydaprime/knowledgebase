@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 220" width="620" height="220" role="img">
+<title>Why checking cases proves nothing: n² + n + 41 is prime for every n from 0 to 39 (green), and at n = 40 it is 1681 = 41 × 41, not prime (red). One counterexample is enough to disprove "prime for all n"</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="26.0" y="140.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<rect x="34.3" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="48.6" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="62.9" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="77.2" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="91.5" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="105.8" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="120.1" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="134.4" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="148.7" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="163.0" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="169.0" y="140.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<rect x="177.3" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="191.6" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="205.9" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="220.2" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="234.5" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="248.8" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="263.1" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="277.4" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="291.7" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="306.0" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="312.0" y="140.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<rect x="320.3" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="334.6" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="348.9" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="363.2" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="377.5" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="391.8" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="406.1" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="420.4" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="434.7" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="449.0" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="455.0" y="140.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<rect x="463.3" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="477.6" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="491.9" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="506.2" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="520.5" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="534.8" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="549.1" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="563.4" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="577.7" y="70.0" width="12.0" height="50.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="592.0" y="70.0" width="12.0" height="50.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="598.0" y="140.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<text x="20.0" y="55.0" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">n = 0 … 39: prime every time</text>
+<text x="600.0" y="55.0" font-size="13" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">n = 40</text>
+<text x="600.0" y="175.0" font-size="13" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">40² + 40 + 41 = 1681 = 41 × 41</text>
+<text x="20.0" y="205.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">40 cases passing still proves nothing; one failure disproves it</text>
+</svg>

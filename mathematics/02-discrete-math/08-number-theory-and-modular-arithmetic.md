@@ -31,6 +31,13 @@ $$ax + by = \gcd(a,b) \qquad \text{(Bézout's identity)}$$
 
 **Coprime** means $\gcd(a,b) = 1$ — no common factor.
 
+## Seeing Euclid's algorithm
+<!-- bite: d6c575b0-6486-491b-b847-c0e9b7cb1721 -->
+
+![Euclid's algorithm for gcd(252, 105). 252 = 2 × 105 + 42, so gcd(252, 105) = gcd(105, 42). 105 = 2 × 42 + 21, so it equals gcd(42, 21). 42 = 2 × 21 + 0, so the answer is 21. Each bar is cut into copies of the next number plus a remainder](../images/sweep-nt-euclid.svg)
+
+Cut each bar into as many copies of the next number as fit, and keep the leftover. 252 holds two 105s with 42 left; 105 holds two 42s with 21 left; 42 holds two 21s exactly. The last number that divides with nothing left, 21, is the gcd.
+
 ## Primes
 <!-- bite: a2df49ff-246a-4eb1-ac85-7b5364373c94 -->
 
@@ -87,6 +94,13 @@ $a^{-1}$ is the value with $a \cdot a^{-1} \equiv 1 \pmod n$.
 
 **There's no division in modular arithmetic** — you multiply by the inverse instead. And when $n$ is prime, *every* nonzero element has an inverse, which makes $\mathbb{Z}_p$ a **field**. That's why cryptography and error-correcting codes work over prime moduli.
 
+## Seeing clock arithmetic
+<!-- bite: edbf7bcc-2b53-40d1-ba2f-41a541b3a5c1 -->
+
+![Modular arithmetic is clock arithmetic. On a 12-hour clock, counting 17 hours from 0 goes once round (12) and on to 5, so 17 ≡ 5 (mod 12): 17 and 5 leave the same remainder](../images/sweep-nt-clock.svg)
+
+Count 17 hours round a 12-hour clock: one full turn uses 12, and 5 more lands on 5. So $17 \equiv 5 \pmod{12}$. Both leave remainder 5 when divided by 12, and $17 - 5 = 12$ is a multiple of 12.
+
 ## The two theorems
 <!-- bite: f77a81f6-59e9-4fbf-8783-7ac29745b91d -->
 
@@ -105,6 +119,13 @@ where $\phi(n)$ counts integers below $n$ coprime to it. For $n = pq$ with $p, q
 **That formula is the key to RSA**, quite literally.
 
 **The Chinese Remainder Theorem** — a system of congruences with coprime moduli has a unique solution mod their product. Used to speed up RSA decryption by about 4×, and in secret sharing.
+
+## Seeing Fermat's little theorem
+<!-- bite: d8b44065-df9e-4fb8-aec2-bf24eae9bb83 -->
+
+![Fermat's little theorem for p = 7 and a = 3. The powers of 3 mod 7 are 3, 2, 6, 4, 5, 1: every non-zero remainder once, and 3⁶ ≡ 1 (mod 7), as aᵖ⁻¹ ≡ 1 says. After that the cycle repeats](../images/sweep-nt-fermat.svg)
+
+Keep multiplying by 3 and take the remainder mod 7: 3, 2, 6, 4, 5, then 1. At the sixth power you are back at 1, exactly as $a^{p-1} \equiv 1 \pmod p$ says with $p = 7$. After that the same six values repeat.
 
 ## RSA, in full
 <!-- bite: 710fdf20-a99b-49d0-8743-c176de4b06a9 -->

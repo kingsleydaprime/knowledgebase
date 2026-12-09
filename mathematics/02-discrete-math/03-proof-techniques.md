@@ -79,6 +79,13 @@ Split into exhaustive cases and prove each.
 
 **And it's why $n = 1, 2, 3$ working proves nothing.** A famous case: $n^2 + n + 41$ is prime for every $n$ from 0 to 39, and composite at 40.
 
+## Seeing why examples are not a proof
+<!-- bite: c605ddad-d5b6-4de6-a911-efb6fe6db2d7 -->
+
+![Why checking cases proves nothing: n² + n + 41 is prime for every n from 0 to 39 (green), and at n = 40 it is 1681 = 41 × 41, not prime (red). One counterexample is enough to disprove "prime for all n"](../images/sweep-proof-counterexample.svg)
+
+Every green bar is a value of $n$ where $n^2 + n + 41$ is prime. Forty in a row look convincing, but at $n = 40$ the value is $1681 = 41 \times 41$. One red bar is enough to sink the claim "prime for every $n$", and no number of green bars could ever prove it.
+
 ## Proof by induction
 <!-- bite: 8e79d02b-3204-4715-83c8-1150be963948 -->
 

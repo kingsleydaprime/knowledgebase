@@ -41,6 +41,13 @@ Recursion is defining something in terms of a smaller version of itself, and ind
 
 **The base case is not a formality.** Without it the chain has nothing to start from — and you can "prove" false statements. *"All horses are the same colour"* is the classic fallacious induction, and it fails precisely at the step from one horse to two.
 
+## Seeing why the sum formula is true
+<!-- bite: d215394b-0859-45ce-b4ff-7eb022fe3097 -->
+
+![Why 1 + 2 + … + n = n(n + 1)/2, for n = 4. The blue staircase has 1 + 2 + 3 + 4 = 10 squares. A second, orange copy turned upside down fills a 4 by 5 rectangle of 20 squares, so one staircase is half of it: 4 × 5 / 2 = 10](../images/sweep-induction-staircase.svg)
+
+The blue staircase is $1 + 2 + 3 + 4$. A second copy (orange), turned upside down, fits on top and makes a $4 \times 5$ rectangle. So one staircase is half the rectangle: $\frac{4 \times 5}{2} = 10$. The same picture works for any $n$, which is what $\frac{n(n+1)}{2}$ says; the induction proof checks it step by step.
+
 ## Strong induction
 <!-- bite: 7fb2d43e-cb75-45c5-a42f-a95c0acb5e6c -->
 
@@ -109,6 +116,13 @@ For $T(n) = a\,T(n/b) + f(n)$ — the shape of every divide-and-conquer algorith
 
 **The Master Theorem doesn't cover everything** — unequal splits, non-polynomial $f$. Then use the **recursion tree method** (draw the levels, sum the work per level) or **substitution** (guess, verify by induction). The recursion tree is the most intuitive and is usually enough.
 
+## Seeing the merge sort recurrence
+<!-- bite: 30add14c-93ec-42a1-ae95-0110f75bf1cf -->
+
+![The merge sort recurrence T(n) = 2T(n/2) + n drawn as a tree for n = 8. Each level splits every piece in two, and the merging on each level costs 8 in total: 8, 4 + 4, 2 + 2 + 2 + 2. There are log₂ 8 = 3 levels of merging, so the work is 8 × 3 = 24, which is n log₂ n](../images/sweep-induction-merge-tree.svg)
+
+Each row splits every piece in two, which is the $2T(n/2)$ part. Merging on each row costs $n$ in total, which is the $+\,n$ part. For $n = 8$ there are $\log_2 8 = 3$ rows of merging, each costing 8, so the total is $8 \times 3 = 24 = n \log_2 n$.
+
 ## Recursion in practice
 <!-- bite: 2393b7ef-e78e-4b90-a8d5-0503bdc7e2ad -->
 
@@ -125,6 +139,13 @@ $$T(n) = T(n-1) + T(n-2) + 1 \quad\Rightarrow\quad \Theta(\phi^n)$$
 **Memoisation collapses it to $\Theta(n)$** by ensuring each subproblem is solved once. **That observation is the whole of dynamic programming** — overlapping subproblems plus optimal substructure. → [[dsa/04-patterns/15-dynamic-programming|Dynamic Programming]]
 
 **Any recursion can be made iterative** with an explicit stack. Sometimes clearer, sometimes much worse. Use recursion when the *data* is recursive.
+
+## Seeing naive recursion repeat itself
+<!-- bite: 2214fb96-891e-4abd-9601-97eb760f0ab8 -->
+
+![Naive recursion repeats work. The call tree for fib(5) has 15 calls: fib(3) is computed twice and fib(2) three times (orange). Memoisation keeps each answer the first time, so only the 6 different calls fib(0) to fib(5) are needed](../images/sweep-induction-fib-tree.svg)
+
+Every box is one call. The orange ones are repeats: $f(3)$ is worked out twice and $f(2)$ three times, all from scratch. That is 15 calls to get $f(5)$. Memoisation saves each answer the first time, so only the 6 different calls $f(0)$ to $f(5)$ are ever computed.
 
 ## Well-founded recursion
 <!-- bite: c90d3c73-ff9f-43a2-b58a-0ba45c440c97 -->

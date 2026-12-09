@@ -15,6 +15,13 @@ id: 2ee0ffe2-c21a-4b8e-ab37-55345a0991dd
 
 > **Computers are discrete machines.** Finite memory, integer arithmetic, a finite instruction set, a countable number of states. **So the maths that describes them is discrete maths** — which is why this is the mathematics requirement in a CS degree while engineering degrees get calculus.
 
+## Seeing continuous against discrete
+<!-- bite: 2aaf5043-5b9f-4e6e-a203-d1f1e61079e1 -->
+
+![Continuous against discrete. Left: a smooth curve, where between any two points there is always another. Right: separate, countable points at 0, 1, 2, … 8 with nothing in between, the way a computer stores values](../images/sweep-discrete-vs-continuous.svg)
+
+On the left, between any two points on the curve there is always another one: that is continuous. On the right there are only separate points, with nothing in between: that is discrete. A computer stores values like the right-hand picture, which is why its maths is discrete maths.
+
 ## Where it's already showing up
 <!-- bite: 15859c87-6a9d-4e98-84bc-bea203e08105 -->
 

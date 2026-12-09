@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="600" height="220" role="img">
+<title>Fermat's little theorem for p = 7 and a = 3. The powers of 3 mod 7 are 3, 2, 6, 4, 5, 1: every non-zero remainder once, and 3⁶ ≡ 1 (mod 7), as aᵖ⁻¹ ≡ 1 says. After that the cycle repeats</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="75.0" y="50.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3¹ mod 7</text>
+<rect x="40.0" y="65.0" width="70.0" height="50.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="75.0" y="95.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<line x1="112.0" y1="90.0" x2="128.0" y2="90.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="128.0" y1="90.0" x2="119.9" y2="86.1" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="128.0" y1="90.0" x2="119.9" y2="93.9" stroke="#6b7280" stroke-width="1.5"/>
+<text x="165.0" y="50.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3² mod 7</text>
+<rect x="130.0" y="65.0" width="70.0" height="50.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="165.0" y="95.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<line x1="202.0" y1="90.0" x2="218.0" y2="90.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="218.0" y1="90.0" x2="209.9" y2="86.1" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="218.0" y1="90.0" x2="209.9" y2="93.9" stroke="#6b7280" stroke-width="1.5"/>
+<text x="255.0" y="50.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3³ mod 7</text>
+<rect x="220.0" y="65.0" width="70.0" height="50.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="255.0" y="95.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">6</text>
+<line x1="292.0" y1="90.0" x2="308.0" y2="90.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="308.0" y1="90.0" x2="299.9" y2="86.1" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="308.0" y1="90.0" x2="299.9" y2="93.9" stroke="#6b7280" stroke-width="1.5"/>
+<text x="345.0" y="50.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3⁴ mod 7</text>
+<rect x="310.0" y="65.0" width="70.0" height="50.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="345.0" y="95.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<line x1="382.0" y1="90.0" x2="398.0" y2="90.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="398.0" y1="90.0" x2="389.9" y2="86.1" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="398.0" y1="90.0" x2="389.9" y2="93.9" stroke="#6b7280" stroke-width="1.5"/>
+<text x="435.0" y="50.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3⁵ mod 7</text>
+<rect x="400.0" y="65.0" width="70.0" height="50.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="435.0" y="95.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5</text>
+<line x1="472.0" y1="90.0" x2="488.0" y2="90.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="488.0" y1="90.0" x2="479.9" y2="86.1" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="488.0" y1="90.0" x2="479.9" y2="93.9" stroke="#6b7280" stroke-width="1.5"/>
+<text x="525.0" y="50.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3⁶ mod 7</text>
+<rect x="490.0" y="65.0" width="70.0" height="50.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="525.0" y="95.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="300.0" y="160.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3⁶ ≡ 1 (mod 7): aᵖ⁻¹ ≡ 1 with p = 7</text>
+<text x="300.0" y="190.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">then 3⁷ ≡ 3 and the cycle starts again</text>
+</svg>

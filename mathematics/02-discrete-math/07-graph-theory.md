@@ -29,6 +29,13 @@ $$\sum_{v \in V}\deg(v) = 2|E|$$
 
 Each edge contributes 1 to each of its two endpoints. **Corollary: the number of odd-degree vertices is always even.** That fact alone settles the Königsberg bridge problem.
 
+## Seeing the handshake lemma
+<!-- bite: e9ef8de2-9e2b-4f28-a06f-1232df101b56 -->
+
+![The handshake lemma on a graph with 5 vertices and 7 edges. The degrees are A 3, B 3, C 2, D 4, E 2, which add to 14 = 2 × 7, because every edge has two ends. The odd-degree vertices, A and B, come in an even number](../images/sweep-graph-handshake.svg)
+
+Count the edges at each vertex and add them up: $3 + 3 + 2 + 4 + 2 = 14$. There are 7 edges, and each one has two ends, so it is counted twice: $14 = 2 \times 7$. Because the total is even, the odd degrees (A and B here) always come in an even number.
+
 ## The special shapes
 <!-- bite: 9c4eb364-2a30-436d-a6e2-e39d00b5cfbc -->
 
@@ -43,6 +50,13 @@ Recognising these tells you which algorithms apply:
 **Complete ($K_n$)** — every pair connected. $\binom{n}{2}$ edges, which is where "$O(n^2)$ messages" in a fully-connected cluster comes from.
 
 **Planar** — drawable without crossings. **Euler's formula:** $V - E + F = 2$. Circuit board routing, and it implies $E \leq 3V - 6$, so planar graphs are sparse.
+
+## Seeing the special shapes
+<!-- bite: e7cf1b47-250d-446d-b60b-91079e4833f3 -->
+
+![Four special graph shapes. A tree on 5 vertices has 4 edges and no cycle. A DAG has arrows and no directed cycle. A bipartite graph has two sides with edges only across. The complete graph K4 joins every pair: C(4, 2) = 6 edges](../images/sweep-graph-shapes.svg)
+
+A tree on 5 vertices has exactly 4 edges and no cycle. A DAG has arrows that never lead back to where they started. A bipartite graph splits into two sides with edges only across. $K_4$ joins every pair, $\binom{4}{2} = 6$ edges.
 
 ## Representation
 <!-- bite: 74d03dec-cdae-4e59-88d1-efe67d78a170 -->

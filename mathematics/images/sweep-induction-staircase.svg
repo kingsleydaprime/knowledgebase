@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img">
+<title>Why 1 + 2 + … + n = n(n + 1)/2, for n = 4. The blue staircase has 1 + 2 + 3 + 4 = 10 squares. A second, orange copy turned upside down fills a 4 by 5 rectangle of 20 squares, so one staircase is half of it: 4 × 5 / 2 = 10</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="140.0" y="40.0" width="31.0" height="31.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="174.0" y="40.0" width="31.0" height="31.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.45"/>
+<rect x="208.0" y="40.0" width="31.0" height="31.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.45"/>
+<rect x="242.0" y="40.0" width="31.0" height="31.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.45"/>
+<rect x="276.0" y="40.0" width="31.0" height="31.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.45"/>
+<rect x="140.0" y="74.0" width="31.0" height="31.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="174.0" y="74.0" width="31.0" height="31.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="208.0" y="74.0" width="31.0" height="31.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.45"/>
+<rect x="242.0" y="74.0" width="31.0" height="31.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.45"/>
+<rect x="276.0" y="74.0" width="31.0" height="31.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.45"/>
+<rect x="140.0" y="108.0" width="31.0" height="31.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="174.0" y="108.0" width="31.0" height="31.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="208.0" y="108.0" width="31.0" height="31.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="242.0" y="108.0" width="31.0" height="31.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.45"/>
+<rect x="276.0" y="108.0" width="31.0" height="31.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.45"/>
+<rect x="140.0" y="142.0" width="31.0" height="31.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="174.0" y="142.0" width="31.0" height="31.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="208.0" y="142.0" width="31.0" height="31.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="242.0" y="142.0" width="31.0" height="31.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="276.0" y="142.0" width="31.0" height="31.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.45"/>
+<text x="225.0" y="201.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4 rows × 5 columns = 20 squares</text>
+<text x="225.0" y="226.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">blue staircase = half = 10 = 1 + 2 + 3 + 4</text>
+</svg>

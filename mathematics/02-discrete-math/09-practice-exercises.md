@@ -91,6 +91,13 @@ Take binary search **as you would actually write it**. State the invariant, prov
 
 ---
 
+## Seeing the graphs in question 15
+<!-- bite: 41cdd77c-7b44-45d3-ab4b-27123b2cdc5a -->
+
+![The four graphs in practice question 15: K4 (four vertices, every pair joined), K5 (five vertices, every pair joined), K3,3 (three on each side, every left joined to every right) and the Königsberg bridge graph (four land masses A, B, C, D joined by seven bridges)](../images/sweep-graph-q15.svg)
+
+These are the four graphs from question 15. Before you decide anything, write the degree next to every vertex; the rule the question is testing only needs those numbers.
+
 ## Where to go next
 <!-- bite: 815125c5-98f5-4911-9d51-f0a278087dcd -->
 

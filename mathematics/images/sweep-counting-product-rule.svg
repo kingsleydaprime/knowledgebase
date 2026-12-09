@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 310" width="560" height="310" role="img">
+<title>The product rule as a tree of choices: 2 shirts, then 3 trousers for each, gives 2 × 3 = 6 outfits, one per leaf. Independent choices multiply</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="140.0" x2="180.0" y2="80.0" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="180.0" y="64.0" width="80.0" height="32.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="220.0" y="85.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">red shirt</text>
+<line x1="260.0" y1="80.0" x2="330.0" y2="40.0" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="330.0" y="26.0" width="100.0" height="28.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="380.0" y="45.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">black</text>
+<text x="445.0" y="45.0" font-size="11" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">outfit 1</text>
+<line x1="260.0" y1="80.0" x2="330.0" y2="80.0" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="330.0" y="66.0" width="100.0" height="28.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="380.0" y="85.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">grey</text>
+<text x="445.0" y="85.0" font-size="11" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">outfit 2</text>
+<line x1="260.0" y1="80.0" x2="330.0" y2="120.0" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="330.0" y="106.0" width="100.0" height="28.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="380.0" y="125.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">brown</text>
+<text x="445.0" y="125.0" font-size="11" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">outfit 3</text>
+<line x1="60.0" y1="140.0" x2="180.0" y2="210.0" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="180.0" y="194.0" width="80.0" height="32.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="220.0" y="215.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">blue shirt</text>
+<line x1="260.0" y1="210.0" x2="330.0" y2="170.0" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="330.0" y="156.0" width="100.0" height="28.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="380.0" y="175.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">black</text>
+<text x="445.0" y="175.0" font-size="11" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">outfit 4</text>
+<line x1="260.0" y1="210.0" x2="330.0" y2="210.0" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="330.0" y="196.0" width="100.0" height="28.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="380.0" y="215.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">grey</text>
+<text x="445.0" y="215.0" font-size="11" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">outfit 5</text>
+<line x1="260.0" y1="210.0" x2="330.0" y2="250.0" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="330.0" y="236.0" width="100.0" height="28.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="380.0" y="255.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">brown</text>
+<text x="445.0" y="255.0" font-size="11" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">outfit 6</text>
+<circle cx="60.0" cy="140.0" r="6" fill="#1f2933" stroke="none"/>
+<text x="280.0" y="300.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2 × 3 = 6 outfits</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img">
+<title>Naive recursion repeats work. The call tree for fib(5) has 15 calls: fib(3) is computed twice and fib(2) three times (orange). Memoisation keeps each answer the first time, so only the 6 different calls fib(0) to fib(5) are needed</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="350.0" y1="35.0" x2="180.0" y2="90.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="180.0" y1="90.0" x2="95.0" y2="145.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="95.0" y1="145.0" x2="52.5" y2="200.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="52.5" y1="200.0" x2="31.2" y2="255.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="52.5" y1="200.0" x2="73.8" y2="255.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="95.0" y1="145.0" x2="137.5" y2="200.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="180.0" y1="90.0" x2="265.0" y2="145.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="265.0" y1="145.0" x2="222.5" y2="200.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="265.0" y1="145.0" x2="307.5" y2="200.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="350.0" y1="35.0" x2="520.0" y2="90.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="520.0" y1="90.0" x2="435.0" y2="145.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="435.0" y1="145.0" x2="392.5" y2="200.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="435.0" y1="145.0" x2="477.5" y2="200.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="520.0" y1="90.0" x2="605.0" y2="145.0" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="334.0" y="22.0" width="32.0" height="26.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="350.0" y="40.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">f5</text>
+<rect x="164.0" y="77.0" width="32.0" height="26.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="180.0" y="95.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">f4</text>
+<rect x="79.0" y="132.0" width="32.0" height="26.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="95.0" y="150.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">f3</text>
+<rect x="36.5" y="187.0" width="32.0" height="26.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="52.5" y="205.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">f2</text>
+<rect x="15.2" y="242.0" width="32.0" height="26.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="31.2" y="260.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">f1</text>
+<rect x="57.8" y="242.0" width="32.0" height="26.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="73.8" y="260.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">f0</text>
+<rect x="121.5" y="187.0" width="32.0" height="26.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="137.5" y="205.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">f1</text>
+<rect x="249.0" y="132.0" width="32.0" height="26.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="265.0" y="150.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">f2</text>
+<rect x="206.5" y="187.0" width="32.0" height="26.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="222.5" y="205.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">f1</text>
+<rect x="291.5" y="187.0" width="32.0" height="26.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="307.5" y="205.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">f0</text>
+<rect x="504.0" y="77.0" width="32.0" height="26.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="520.0" y="95.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">f3</text>
+<rect x="419.0" y="132.0" width="32.0" height="26.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="435.0" y="150.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">f2</text>
+<rect x="376.5" y="187.0" width="32.0" height="26.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="392.5" y="205.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">f1</text>
+<rect x="461.5" y="187.0" width="32.0" height="26.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="477.5" y="205.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">f0</text>
+<rect x="589.0" y="132.0" width="32.0" height="26.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="605.0" y="150.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">f1</text>
+<text x="350.0" y="290.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">15 calls without memo; 6 with memo (one per value 0 … 5)</text>
+</svg>

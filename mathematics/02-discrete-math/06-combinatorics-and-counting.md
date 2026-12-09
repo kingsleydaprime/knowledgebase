@@ -26,6 +26,13 @@ An 8-character password from 62 alphanumerics: $62^8 \approx 2.2 \times 10^{14}$
 
 **Getting these two straight is most of elementary counting.** "And" multiplies, "or" (disjoint) adds — the same structure as [[mathematics/02-discrete-math/02-logic|logic]] and [[machine-learning/04-probability-and-statistics/index|probability]], which is not a coincidence.
 
+## Seeing the product rule
+<!-- bite: 372242f1-90b9-4b33-a008-56ba28e8c768 -->
+
+![The product rule as a tree of choices: 2 shirts, then 3 trousers for each, gives 2 × 3 = 6 outfits, one per leaf. Independent choices multiply](../images/sweep-counting-product-rule.svg)
+
+Each branch is one choice. The first choice has 2 branches, and each of those has 3 more, so there are $2 \times 3 = 6$ leaves, one per outfit. When choices are independent, the numbers of options multiply.
+
 ## Permutations and combinations
 <!-- bite: 7d14b42f-27bf-49c6-b85f-eb9143766377 -->
 
@@ -59,6 +66,13 @@ $$\binom{n}{k} = \binom{n}{n-k} \qquad \binom{n}{k} = \binom{n-1}{k-1} + \binom{
 
 **The middle one is Pascal's rule** — and it's a recurrence, so it's the DP formulation of binomial coefficients. **The last one says the subsets of an $n$-set number $2^n$**, counted by size, which connects straight back to [[mathematics/02-discrete-math/04-sets-relations-and-functions|power sets]].
 
+## Seeing order matter, then not
+<!-- bite: 4fbdbbd7-f4bf-43f5-a3e1-4d26b66226b6 -->
+
+![Choosing 2 of A, B, C. When order matters there are P(3, 2) = 6 arrangements: AB, BA, AC, CA, BC, CB. When it does not, each pair is counted once: C(3, 2) = 3 choices AB, AC, BC. Dividing 6 by the 2! orders of each pair gives 3](../images/sweep-counting-perm-vs-comb.svg)
+
+On the left, AB and BA are different, so there are $P(3,2) = 6$ arrangements. On the right, $\{A, B\}$ is one choice whichever order you picked it in. Each choice of 2 has $2! = 2$ orders, so $\binom{3}{2} = \frac{6}{2} = 3$.
+
 ## The pigeonhole principle
 <!-- bite: 6f29116a-0923-49a6-bd9d-24b52273028d -->
 
@@ -91,6 +105,13 @@ $$|A\cup B\cup C| = |A|+|B|+|C| - |A\cap B| - |A\cap C| - |B\cap C| + |A\cap B\c
 
 **Where it shows up:** counting query results across overlapping conditions, derangements (permutations with no fixed point), and Euler's totient function in [[mathematics/02-discrete-math/08-number-theory-and-modular-arithmetic|number theory]].
 
+## Seeing inclusion–exclusion
+<!-- bite: e5041bc9-ba5c-417a-9234-e3ce6016ac2d -->
+
+![Inclusion–exclusion for three sets with |A| = 12, |B| = 10, |C| = 8, pairwise overlaps 5, 4 and 3, and 2 in all three. Each region holds its count: A only 5, B only 4, C only 3, A and B only 3, A and C only 2, B and C only 1, all three 2. They add to 20 = 12 + 10 + 8 − 5 − 4 − 3 + 2](../images/sweep-counting-inclusion-exclusion.svg)
+
+Adding $|A| + |B| + |C| = 30$ counts the overlaps more than once. Taking away the three pairs (12) removes too much from the middle, so the 2 in all three are added back. Every region is then counted exactly once, and the regions add to 20.
+
 ## The birthday problem
 <!-- bite: 1f62439c-c1c2-4b96-b44d-fca526d4833b -->
 
@@ -122,6 +143,13 @@ $$\boxed{\text{Expect a collision after about } \sqrt{N} \text{ samples from } N
 
 It's also why **UUID collisions are unlikely but not impossible** (122 random bits → expect a collision around $2^{61}$ UUIDs), and why hash tables need collision handling at far lower load factors than naive reasoning suggests.
 
+## Seeing the birthday curve
+<!-- bite: 3b665ff1-663b-461d-aab9-10476aaea485 -->
+
+![The birthday problem: the chance that at least two of k people share a birthday, for k from 1 to 60. It passes one half at k = 23 (50.7%), because 23 people make 253 pairs. By 50 people it is 97%](../images/sweep-counting-birthday.svg)
+
+The curve is the chance that at least two people share a birthday. It climbs much faster than people expect and passes one half at 23 people, because 23 people make $\binom{23}{2} = 253$ pairs, and any pair can match. By 50 people it is 97%.
+
 ## Counting and probability
 <!-- bite: e5d818ed-4530-4271-af04-8b258bb2f18f -->
 
@@ -132,6 +160,13 @@ $$P(\text{event}) = \frac{|\text{favourable outcomes}|}{|\text{all outcomes}|}$$
 Which is why combinatorics comes first. Full treatment: [[machine-learning/04-probability-and-statistics/index|Probability and Statistics]].
 
 **The link worth noting:** $\binom{n}{k}p^k(1-p)^{n-k}$ — the binomial distribution — is *literally* a combination times a product-rule probability. The $\binom{n}{k}$ counts which $k$ of the $n$ trials succeeded.
+
+## Seeing probability as counting
+<!-- bite: db4c0b91-24f6-41da-9d77-50bad01fdbb5 -->
+
+![Probability as counting: two dice give 6 × 6 = 36 equally likely outcomes. The 6 that sum to 7 lie on one diagonal (green), so P(sum is 7) = 6/36 = 1/6](../images/sweep-counting-two-dice.svg)
+
+Each square is one of the 36 equally likely results of two dice. The 6 green squares sum to 7. So the chance of rolling 7 is favourable over total: $\frac{6}{36} = \frac{1}{6}$.
 
 ## Where counting is applied
 <!-- bite: de1f1624-523a-47bf-8b61-a86b26454c72 -->

@@ -70,6 +70,13 @@ A genuinely surprising corner, and it matters for [[theory-of-computation/06-dec
 >
 > **So there are strictly more problems than programs.** Most functions are not computable, and not because we haven't found the algorithm — no algorithm exists. **That's a counting argument, and it's the cleanest way to see why undecidability isn't surprising.**
 
+## Seeing the two counting facts
+<!-- bite: 7411b5fa-1066-4675-ab63-e197e1488cb0 -->
+
+![Two counting facts about sets. Left: the power set of {1, 2, 3}. Each element is either in or out, one yes/no choice each, so there are 2 × 2 × 2 = 2³ = 8 subsets, from {} to {1, 2, 3}. Right: A × B for A = {1, 2, 3} and B = {x, y} is a 3 × 2 grid of 6 ordered pairs](../images/sweep-sets-power-and-product.svg)
+
+On the left, each row is one subset of $\{1, 2, 3\}$: every element is either in (green) or out (dash). Three yes/no choices give $2 \times 2 \times 2 = 8$ rows, so $|\mathcal{P}(A)| = 2^3$. On the right, $A \times B$ pairs every element of $A$ with every element of $B$: 3 rows by 2 columns is 6 pairs, so $|A \times B| = |A| \cdot |B|$.
+
 ## Relations
 <!-- bite: fac218f3-2600-4a26-8dd2-e3d8670a2cb6 -->
 
@@ -145,6 +152,13 @@ The **transitive closure** of $R$ adds every pair reachable by a chain. Given "d
 - **Lossless compression cannot shrink every input.** It's a bijection between the same two countable sets, so if some strings get shorter, others must get longer. **This is a proof, not an engineering limitation** — every "compresses any file by 50%" claim is provably false
 
 **Composition** $(g \circ f)(x) = g(f(x))$ is associative — which is why function pipelines compose freely, and the observation that a monoid of endofunctions underlies a lot of functional programming.
+
+## Seeing the four kinds of mapping
+<!-- bite: 234c97cc-94bd-4f40-86a6-ece7ef72439f -->
+
+![Four mappings from A to B. Not a function: one input has two outputs. Injective: no two inputs share an output, but one output is missed. Surjective: every output is hit, but two inputs collide. Bijective: one-to-one and onto, so it can be undone](../images/sweep-functions-mappings.svg)
+
+Follow the arrows from $A$ to $B$. In the first picture one input has two arrows, so it is not a function. Injective: no two arrows land on the same point. Surjective: every point in $B$ is hit. Bijective: both, so every arrow can be reversed, and that is why only a bijection has an inverse.
 
 ## Where this pays off
 <!-- bite: fb5cd84f-fe91-4370-a930-2b1ef6b0ac12 -->

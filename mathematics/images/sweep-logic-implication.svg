@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 290" width="560" height="290" role="img">
+<title>Implication p → q drawn as a 2 × 2 grid of the four cases. Only the case p true, q false is false (red). The two cases with p false are true however q turns out: vacuous truth. The same grid is ¬p ∨ q, which is why p → q ≡ ¬p ∨ q</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="160.0" y="60.0" width="140.0" height="85.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="230.0" y="99.5" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">T</text>
+<text x="230.0" y="117.5" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">kept the promise</text>
+<rect x="310.0" y="60.0" width="140.0" height="85.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="380.0" y="99.5" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">F</text>
+<text x="380.0" y="117.5" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the only false case</text>
+<rect x="160.0" y="155.0" width="140.0" height="85.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="230.0" y="194.5" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">T</text>
+<text x="230.0" y="212.5" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">vacuously true</text>
+<rect x="310.0" y="155.0" width="140.0" height="85.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="380.0" y="194.5" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">T</text>
+<text x="380.0" y="212.5" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">vacuously true</text>
+<text x="230.0" y="45.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">q true</text>
+<text x="380.0" y="45.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">q false</text>
+<text x="150.0" y="108.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">p true</text>
+<text x="150.0" y="203.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">p false</text>
+<text x="305.0" y="275.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">p → q only breaks its promise when p is true and q is false</text>
+</svg>

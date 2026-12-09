@@ -75,6 +75,13 @@ $$\boxed{p \to q \equiv \neg q \to \neg p}$$
 
 **The contrapositive is a proof technique.** If proving $p \to q$ directly is awkward, prove $\neg q \to \neg p$ instead — it's the same statement and is often much easier. → [[mathematics/02-discrete-math/03-proof-techniques|Proof Techniques]]
 
+## Seeing when an implication is false
+<!-- bite: 986c7c65-e66e-4f85-aaf5-608ccb096674 -->
+
+![Implication p → q drawn as a 2 × 2 grid of the four cases. Only the case p true, q false is false (red). The two cases with p false are true however q turns out: vacuous truth. The same grid is ¬p ∨ q, which is why p → q ≡ ¬p ∨ q](../images/sweep-logic-implication.svg)
+
+Each square is one of the four cases. $p \to q$ is a promise: "if $p$ happens, $q$ happens". The only way to break it is $p$ true and $q$ false, the one red square. When $p$ is false the promise was never tested, so it counts as kept. Shade the same squares for $\neg p \vee q$ and you get the same picture, which is why $p \to q \equiv \neg p \vee q$.
+
 ## Equivalences worth knowing
 <!-- bite: 865b74b2-79de-44f1-af7f-228c62416a69 -->
 
@@ -100,6 +107,13 @@ $$\text{Contradiction: } p \wedge \neg p \equiv \text{F} \qquad \text{Tautology:
 **Tautology** — true under every assignment. **Contradiction** — false under every assignment. **Satisfiable** — true under at least one.
 
 > **That last word is doing a lot of work in practice.** Determining whether a propositional formula is satisfiable is **SAT**, the original NP-complete problem — and modern SAT solvers, despite the worst case being exponential, routinely handle formulas with millions of variables. They're what verify hardware designs, solve package-dependency resolution, and drive symbolic execution engines. → [[theory-of-computation/07-complexity-classes|NP-completeness]]
+
+## Seeing De Morgan's laws
+<!-- bite: 21daa4ec-d48a-40d6-a944-608ac9b6a77c -->
+
+![De Morgan's laws with two circles, p and q. Left: not (p and q) shades everything except the overlap, which is the same region as not p or not q. Right: not (p or q) shades only the outside of both circles, the same region as not p and not q. Negating flips and to or](../images/sweep-logic-de-morgan.svg)
+
+The shaded part is where each statement is true. On the left, "not both" shades everything except the overlap, and that is exactly "not $p$, or not $q$". On the right, "not either" shades only the outside, and that is "not $p$, and not $q$". Negating swaps and for or.
 
 ## Predicate logic
 <!-- bite: 08281adb-857a-488d-8faf-bd3281218c30 -->
@@ -141,6 +155,13 @@ $$\neg\exists x\, P(x) \equiv \forall x\, \neg P(x)$$
 **Mechanically:** to negate, walk inward flipping every quantifier and negating the body.
 
 $$\neg\left[\forall x\,\exists y\, (x < y)\right] \equiv \exists x\,\forall y\, (x \geq y)$$
+
+## Seeing why quantifier order matters
+<!-- bite: 4f0f727f-d1c6-460a-bcbb-b04839d4e5a6 -->
+
+![Quantifier order matters. Left, for every x there is a y: Ada loves Bola, Bola loves Chi, Chi loves Ada, so everyone loves someone, but different people. Right, there is a y for every x: all three arrows point at one person, Chi, who is loved by everyone](../images/sweep-logic-quantifier-order.svg)
+
+Both pictures have three arrows, one from each person. On the left each arrow can go to a different person, so everyone loves someone. On the right all arrows must go to the same person, so one person is loved by all. The right-hand picture is a special case of the left, which is why the second statement implies the first but not the other way round.
 
 ## Arguments and validity
 <!-- bite: e235ff2a-6116-47ee-bbb1-106200ff0bd9 -->
