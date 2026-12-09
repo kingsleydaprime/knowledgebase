@@ -65,7 +65,8 @@ def save_dot(src, name, title, out):
     svg = svg.replace(' xmlns:xlink="http://www.w3.org/1999/xlink"', '')
     svg = re.sub(r'<title>[^<]*</title>\s*', '', svg)            # node ids, not useful
     svg = svg.replace('<svg ', '<svg role="img" ', 1)
-    svg = re.sub(r'(<svg[^>]*>)', r'\1\n<title>' + title + '</title>', svg, count=1)
+    title = title.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    svg = re.sub(r'(<svg[^>]*>)', lambda m: m.group(1) + '\n<title>' + title + '</title>', svg, count=1)
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, name), 'w') as f:
         f.write(svg)
