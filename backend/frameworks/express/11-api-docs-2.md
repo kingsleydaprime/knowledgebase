@@ -272,7 +272,7 @@ Now every change to the API shows up as a change to `openapi/v2.json` in your gi
 npx @redocly/cli lint openapi/v2.json
 ```
 
-**3. Test the real responses against it.** In [[backend/frameworks/express/16-testing|lesson 16]], our tests check that what the API actually sends matches the document. That's the final lock: the docs, the schemas and the running code all have to agree.
+**3. Test the real responses against it.** In [[backend/frameworks/express/16-testing-2|lesson 16]], our tests check that what the API actually sends matches the document. That's the final lock: the docs, the schemas and the running code all have to agree.
 
 ## Seeing the document kept honest
 <!-- bite: 842aebb8-a2c4-4b64-8387-d161a986ab14 -->

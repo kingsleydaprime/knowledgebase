@@ -9,7 +9,7 @@ id: 6712e78c-3884-409d-9e48-287536b33d55
 ## Before you start
 <!-- bite: d2d848cc-63ea-43de-abe8-b0d353eb3532 -->
 
-You should have the read-only MCP server from [[backend/frameworks/express/23-mcp-server|lesson 23]], and the auth from [[backend/frameworks/express/12-authentication-3|lesson 12]] and [[backend/frameworks/express/13-authorization|lesson 13]].
+You should have the read-only MCP server from [[backend/frameworks/express/23-mcp-server|lesson 23]], and the auth from [[backend/frameworks/express/12-authentication-3|lesson 12]] and [[backend/frameworks/express/13-authorization-2|lesson 13]].
 
 After this lesson you will be able to:
 
@@ -512,7 +512,7 @@ That's the end of Part 5. Mama Put API now talks REST, GraphQL, gRPC and MCP, al
 
 - [[backend/frameworks/express/25-splitting-out-a-microservice|Next: Splitting Out a Microservice]]
 - [[backend/frameworks/express/12-authentication-2|Authentication]] — JWTs and jose, now with keys from an authorization server
-- [[backend/frameworks/express/15-idempotency|Idempotency]] — why a retried `place_order` can't make two orders
+- [[backend/frameworks/express/15-idempotency-1|Idempotency]] — why a retried `place_order` can't make two orders
 - [[backend/frameworks/express/17-payments-and-webhooks|Payments and Webhooks]] — the payment step that stays with the person
 - [[ai-engineering/index|AI Engineering]] — prompt injection and tool safety from the assistant's side
 

@@ -512,7 +512,7 @@ But look at the last few lessons' "Done when" lines: "watch the logs", "the logs
 
 - [[backend/frameworks/express/27-observability|Next: Observability]]
 - [[backend/frameworks/express/22-grpc|gRPC]] — deadlines and status codes, where they started
-- [[backend/frameworks/express/15-idempotency|Idempotency]] — what makes a retry of a write safe
+- [[backend/frameworks/express/15-idempotency-1|Idempotency]] — what makes a retry of a write safe
 - [[backend/frameworks/express/24-mcp-in-production|MCP in Production]] — tokens with audiences and scopes, for people instead of services
 
 ## About this lesson

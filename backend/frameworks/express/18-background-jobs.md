@@ -682,7 +682,7 @@ And now Redis is running. It's very good at one more thing. Every time someone o
 
 - [[backend/frameworks/express/19-caching|Next: Caching with Redis]]
 - [[backend/frameworks/express/17-payments-and-webhooks|Payments and Webhooks]] — the hand-made queue this lesson replaced
-- [[backend/frameworks/express/15-idempotency|Idempotency]] — the same "a name for the work makes repeats harmless" idea
+- [[backend/frameworks/express/15-idempotency-1|Idempotency]] — the same "a name for the work makes repeats harmless" idea
 - [[backend/frameworks/express/25-splitting-out-a-microservice|Splitting Out a Microservice]] — the outbox, which closes the Postgres-to-queue gap properly
 
 ## About this lesson

@@ -140,7 +140,7 @@ The handler is long, so here it is as a picture first. Every error enters at the
 Read it as three doors, in order:
 
 1. **Our own `AppError`s.** We look up the status from the kind, and send the code, message and any details (like validation issues) in the problem shape.
-2. **Body parser errors.** If a client sends `{"name": "Jollof"` (missing `}`), `express.json()` fails before any route runs. Until now Express answered that with an HTML page. Now it's a proper 400 problem. A body over the size limit is 413, which matters in [[backend/frameworks/express/14-security|lesson 14]].
+2. **Body parser errors.** If a client sends `{"name": "Jollof"` (missing `}`), `express.json()` fails before any route runs. Until now Express answered that with an HTML page. Now it's a proper 400 problem. A body over the size limit is 413, which matters in [[backend/frameworks/express/14-security-2|lesson 14]].
 3. **Everything else is a bug.** We log the whole thing (the error with its stack trace, the request ID, the method and URL) and the client gets a polite 500 with only the request ID. They can't see your code; you can find the exact log line.
 
 And the `res.headersSent` check at the top? If a response had already started going out when the error happened, we can't change its status any more. Handing the error to Express's own handler with `next(err)` closes the connection properly.

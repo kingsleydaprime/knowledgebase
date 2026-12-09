@@ -594,7 +594,7 @@ But it still only runs where *you* type `docker compose up`. Nothing checks that
 - [[backend/frameworks/express/29-ci-and-deployment|Next: CI and Deployment]]
 - [[devops/03-docker/index|Docker]] — images, containers, networks and volumes in more depth
 - [[devops/06-secret-management/index|Secret Management]] — where `.env` values should really come from
-- [[backend/frameworks/express/14-security|Security]] — least power, here applied to the database user
+- [[backend/frameworks/express/14-security-2|Security]] — least power, here applied to the database user
 
 ## About this lesson
 <!-- bite: 35deaaf6-cf03-4c75-b139-a35424c26de1 -->

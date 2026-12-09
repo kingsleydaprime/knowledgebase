@@ -9,7 +9,7 @@ id: 63b60362-91cb-4260-86a3-9ad737b40698
 ## Before you start
 <!-- bite: 086edf79-6311-4b66-beb8-a457976e4f9d -->
 
-You should have tested, idempotent orders from [[backend/frameworks/express/16-testing|lesson 16]], with money in kobo (from the practice in [[backend/frameworks/express/10-versioning-2|lesson 10]]).
+You should have tested, idempotent orders from [[backend/frameworks/express/16-testing-2|lesson 16]], with money in kobo (from the practice in [[backend/frameworks/express/10-versioning-2|lesson 10]]).
 
 You also need a free Paystack account in **test mode**. Test mode uses pretend money and test cards, so nothing real is charged. Your test secret key starts with `sk_test_`.
 
@@ -833,7 +833,7 @@ function isFromMamaPut(rawBody: Buffer, header: string, secret: string) {
 
 Then they check `MamaPut-Event-Id` against the ids they've already seen, answer 200 quickly, and do their work. It's everything we did for Paystack, from the other side. Good webhook design is just being the sender you'd want to receive from.
 
-One more thing worth knowing. Here the URL comes from our own config. Some products let *customers* type in their own webhook URL. Then you must check it doesn't point inside your own network, or someone sets their URL to `http://169.254.169.254/` or `http://localhost:5432` and makes your server attack itself. That's called **SSRF** (server-side request forgery), and [[backend/frameworks/express/14-security|lesson 14]]'s ideas apply: treat the URL as hostile input.
+One more thing worth knowing. Here the URL comes from our own config. Some products let *customers* type in their own webhook URL. Then you must check it doesn't point inside your own network, or someone sets their URL to `http://169.254.169.254/` or `http://localhost:5432` and makes your server attack itself. That's called **SSRF** (server-side request forgery), and [[backend/frameworks/express/14-security-2|lesson 14]]'s ideas apply: treat the URL as hostile input.
 
 ## Step 10: testing it
 <!-- bite: e1d8b5a3-bfca-4192-8660-dde6ec13f238 -->
@@ -1023,8 +1023,8 @@ But look at what we built by hand along the way: a table of work to do, a loop t
 <!-- bite: 10cbd8f2-29be-4c66-a4d1-a7f302417bbb -->
 
 - [[backend/frameworks/express/18-background-jobs|Next: Background Jobs and Queues]]
-- [[backend/frameworks/express/15-idempotency|Idempotency]] — the same "safe to repeat" idea, for requests coming from our own customers
-- [[backend/frameworks/express/14-security|Security]] — why the secret key must never reach the browser, and treating URLs as hostile input
+- [[backend/frameworks/express/15-idempotency-1|Idempotency]] — the same "safe to repeat" idea, for requests coming from our own customers
+- [[backend/frameworks/express/14-security-2|Security]] — why the secret key must never reach the browser, and treating URLs as hostile input
 - [[devops/02-networking-and-web/03-local-https-tunnels|Local HTTPS Tunnels]] — letting Paystack reach your laptop during development
 - [[backend/03-api-engineering/index|API Design]] — webhooks among the other ways systems talk
 

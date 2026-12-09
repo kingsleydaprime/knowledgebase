@@ -53,10 +53,14 @@ Every lesson ends with **your project so far** (the folder tree and what each fi
 19. [[backend/frameworks/express/12-authentication-1|12 — Authentication 1: Passwords, Sessions and Tokens]]: argon2id password hashing, sessions versus tokens, and the tables.
 20. [[backend/frameworks/express/12-authentication-2|12 — Authentication 2: Access and Refresh Tokens]]: signed JWTs, refresh tokens with rotation and reuse detection, and the auth service.
 21. [[backend/frameworks/express/12-authentication-3|12 — Authentication 3: req.user and the Routes]]: `authenticate` and `requireUser`, a typed `req.user`, the routes, and attacking your own login.
-13. [[backend/frameworks/express/13-authorization|13 — Authorization]]: a policy written once, role and ownership checks, services that demand the actor, and 401 versus 403 versus 404.
-14. [[backend/frameworks/express/14-security|14 — Security]]: `helmet`, CORS, rate limiting, `trust proxy`, size limits and timeouts, and safe dish photo uploads.
-15. [[backend/frameworks/express/15-idempotency|15 — Idempotency]]: the `Idempotency-Key` header, replaying answers, retries in progress, and a database constraint so a retried order never happens twice.
-16. [[backend/frameworks/express/16-testing|16 — Testing]]: unit, HTTP, permission-table, contract and integration tests, including the real races.
+22. [[backend/frameworks/express/13-authorization-1|13 — Authorization 1: One Policy, Checked at the Door]]: roles and permissions, a typed policy with no gaps, and `requirePermission` on routes.
+23. [[backend/frameworks/express/13-authorization-2|13 — Authorization 2: Whose Order Is It?]]: ownership checks in services that demand the actor, scoped lists, 401 versus 403 versus 404, and safe role changes.
+24. [[backend/frameworks/express/14-security-1|14 — Security 1: Headers, CORS and Rate Limits]]: `helmet`, what CORS is and isn't, general and login rate limits, and `trust proxy`.
+25. [[backend/frameworks/express/14-security-2|14 — Security 2: Limits, Uploads and the Boring Things]]: size limits and timeouts, safe dish photo uploads, and the everyday habits.
+26. [[backend/frameworks/express/15-idempotency-1|15 — Idempotency 1: Keys and the Store]]: which methods are already safe, the `Idempotency-Key` header, and a store that claims each key once.
+27. [[backend/frameworks/express/15-idempotency-2|15 — Idempotency 2: Replays, Races and a Database Backstop]]: the four cases, replays, releasing on 5xx, and a unique constraint in the order's transaction.
+28. [[backend/frameworks/express/16-testing-1|16 — Testing 1: Unit and HTTP Tests]]: which tests to write, `node:test`, unit tests for the rules, and HTTP tests through the whole app with no port.
+29. [[backend/frameworks/express/16-testing-2|16 — Testing 2: Permissions, Contracts and a Real Database]]: a permissions table, contract tests, and integration tests that race real transactions.
 
 **Part 4: what real products need**
 
@@ -100,4 +104,4 @@ Every lesson ends with **your project so far** (the folder tree and what each fi
 
 ## About this subject
 
-Written for Express 5 and Node.js 23.6 or later (24 LTS recommended), which runs TypeScript directly with no build step. All 29 lessons were written in November 2026. **Being brought to the vault standard (from 2026-12-09):** a set-up lesson 00, pictures from `scripts/diagrams/backend_express.py`, tagged quizzes and a Next hand-off in every lesson, long lessons split into parts, and the missing Mama Put steps added so the project touches every concept in [[backend/index|Backend]]. Done so far: 00–12 (06, 07, 09, 10, 11 split into two parts each; 08 and 12 into three). File numbers are temporary until the whole subject is done, then everything is renumbered once. Until November 2026 Express shared a subject with Node.js and NestJS, and it had only one note.
+Written for Express 5 and Node.js 23.6 or later (24 LTS recommended), which runs TypeScript directly with no build step. All 29 lessons were written in November 2026. **Being brought to the vault standard (from 2026-12-09):** a set-up lesson 00, pictures from `scripts/diagrams/backend_express.py`, tagged quizzes and a Next hand-off in every lesson, long lessons split into parts, and the missing Mama Put steps added so the project touches every concept in [[backend/index|Backend]]. Done so far: 00–16 (06, 07, 09, 10, 11, 13, 14, 15, 16 split into two parts each; 08 and 12 into three). File numbers are temporary until the whole subject is done, then everything is renumbered once. Until November 2026 Express shared a subject with Node.js and NestJS, and it had only one note.

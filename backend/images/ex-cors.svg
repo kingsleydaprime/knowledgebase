@@ -1,0 +1,68 @@
+<svg role="img" width="604pt" height="223pt"
+ viewBox="0.00 0.00 604.00 223.00" xmlns="http://www.w3.org/2000/svg">
+<title>What CORS does and doesn't do: a page on evil.example can send a request in Ada's browser, but the browser won't let it read the answer unless our server lists that origin; the phone app and curl never ask about CORS at all</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 205.49)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-205.49 585.98,-205.49 585.98,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M134.1,-187.49C134.1,-187.49 12,-187.49 12,-187.49 6,-187.49 0,-181.49 0,-175.49 0,-175.49 0,-162.41 0,-162.41 0,-156.41 6,-150.41 12,-150.41 12,-150.41 134.1,-150.41 134.1,-150.41 140.1,-150.41 146.1,-156.41 146.1,-162.41 146.1,-162.41 146.1,-175.49 146.1,-175.49 146.1,-181.49 140.1,-187.49 134.1,-187.49"/>
+<text xml:space="preserve" text-anchor="middle" x="73.05" y="-170.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">page on evil.example</text>
+<text xml:space="preserve" text-anchor="middle" x="73.05" y="-156.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(in Ada&#39;s browser)</text>
+</g>
+<g id="node4" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M354.73,-117.41C354.73,-117.41 215.38,-117.41 215.38,-117.41 209.38,-117.41 203.38,-111.41 203.38,-105.41 203.38,-105.41 203.38,-92.33 203.38,-92.33 203.38,-86.33 209.38,-80.33 215.38,-80.33 215.38,-80.33 354.73,-80.33 354.73,-80.33 360.73,-80.33 366.73,-86.33 366.73,-92.33 366.73,-92.33 366.73,-105.41 366.73,-105.41 366.73,-111.41 360.73,-117.41 354.73,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="285.05" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Mama Put API</text>
+<text xml:space="preserve" text-anchor="middle" x="285.05" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cors({ origin: allow&#45;list })</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M129.58,-149.8C157.37,-140.87 191.01,-130.07 219.88,-120.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="220.47,-123.55 227.23,-118.44 218.76,-118.22 220.47,-123.55"/>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M386.98,-187.49C386.98,-187.49 183.12,-187.49 183.12,-187.49 177.12,-187.49 171.12,-181.49 171.12,-175.49 171.12,-175.49 171.12,-162.41 171.12,-162.41 171.12,-156.41 177.12,-150.41 183.12,-150.41 183.12,-150.41 386.98,-150.41 386.98,-150.41 392.98,-150.41 398.98,-156.41 398.98,-162.41 398.98,-162.41 398.98,-175.49 398.98,-175.49 398.98,-181.49 392.98,-187.49 386.98,-187.49"/>
+<text xml:space="preserve" text-anchor="middle" x="285.05" y="-170.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">page on kitchen.mamaput.example</text>
+<text xml:space="preserve" text-anchor="middle" x="285.05" y="-156.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(listed origin)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M285.05,-150.06C285.05,-143.08 285.05,-134.92 285.05,-127.23"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="287.85,-127.39 285.05,-119.39 282.25,-127.39 287.85,-127.39"/>
+</g>
+<g id="node3" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M555.98,-187.49C555.98,-187.49 436.12,-187.49 436.12,-187.49 430.12,-187.49 424.12,-181.49 424.12,-175.49 424.12,-175.49 424.12,-162.41 424.12,-162.41 424.12,-156.41 430.12,-150.41 436.12,-150.41 436.12,-150.41 555.98,-150.41 555.98,-150.41 561.98,-150.41 567.98,-156.41 567.98,-162.41 567.98,-162.41 567.98,-175.49 567.98,-175.49 567.98,-181.49 561.98,-187.49 555.98,-187.49"/>
+<text xml:space="preserve" text-anchor="middle" x="496.05" y="-170.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">phone app, curl</text>
+<text xml:space="preserve" text-anchor="middle" x="496.05" y="-156.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(not a browser page)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M439.78,-149.8C412.12,-140.87 378.65,-130.07 349.91,-120.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="351.07,-118.23 342.6,-118.44 349.35,-123.56 351.07,-118.23"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M173.6,-37.08C173.6,-37.08 24.5,-37.08 24.5,-37.08 18.5,-37.08 12.5,-31.08 12.5,-25.08 12.5,-25.08 12.5,-12 12.5,-12 12.5,-6 18.5,0 24.5,0 24.5,0 173.6,0 173.6,0 179.6,0 185.6,-6 185.6,-12 185.6,-12 185.6,-25.08 185.6,-25.08 185.6,-31.08 179.6,-37.08 173.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="99.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">browser hides the answer</text>
+<text xml:space="preserve" text-anchor="middle" x="99.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">from the page</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M241.91,-79.7C214.68,-68.23 179.35,-53.36 150.64,-41.26"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="151.81,-38.72 143.35,-38.2 149.64,-43.88 151.81,-38.72"/>
+<text xml:space="preserve" text-anchor="middle" x="239.94" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no Allow&#45;Origin</text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M347.23,-37.08C347.23,-37.08 222.88,-37.08 222.88,-37.08 216.88,-37.08 210.88,-31.08 210.88,-25.08 210.88,-25.08 210.88,-12 210.88,-12 210.88,-6 216.88,0 222.88,0 222.88,0 347.23,0 347.23,0 353.23,0 359.23,-6 359.23,-12 359.23,-12 359.23,-25.08 359.23,-25.08 359.23,-31.08 353.23,-37.08 347.23,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="285.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">browser lets the page</text>
+<text xml:space="preserve" text-anchor="middle" x="285.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">read the answer</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M285.05,-79.7C285.05,-70.01 285.05,-57.89 285.05,-47.07"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="287.85,-47.12 285.05,-39.12 282.25,-47.12 287.85,-47.12"/>
+<text xml:space="preserve" text-anchor="middle" x="314.3" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">Allow&#45;Origin</text>
+</g>
+<g id="node7" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M498.35,-37.08C498.35,-37.08 395.75,-37.08 395.75,-37.08 389.75,-37.08 383.75,-31.08 383.75,-25.08 383.75,-25.08 383.75,-12 383.75,-12 383.75,-6 389.75,0 395.75,0 395.75,0 498.35,0 498.35,0 504.35,0 510.35,-6 510.35,-12 510.35,-12 510.35,-25.08 510.35,-25.08 510.35,-31.08 504.35,-37.08 498.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="447.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no CORS check:</text>
+<text xml:space="preserve" text-anchor="middle" x="447.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">only auth decides</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M322.62,-79.7C346.03,-68.38 376.32,-53.74 401.15,-41.74"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="402.33,-44.27 408.32,-38.27 399.9,-39.23 402.33,-44.27"/>
+</g>
+</g>
+</svg>

@@ -294,7 +294,7 @@ test("can't order a dish that's finished", async () => {
 });
 ```
 
-Run it with `node --test src/orders/orders.service.test.ts`. The fake menu does one thing: say "this dish exists, but it's finished". The test is about the orders rule and nothing else. (`as any` is there because the fake only has `get`. In [[backend/frameworks/express/16-testing|lesson 16]] we write fakes that match the full type.)
+Run it with `node --test src/orders/orders.service.test.ts`. The fake menu does one thing: say "this dish exists, but it's finished". The test is about the orders rule and nothing else. (`as any` is there because the fake only has `get`. In [[backend/frameworks/express/16-testing-1|lesson 16]] we write fakes that match the full type.)
 
 ## Why not a container?
 <!-- bite: fce893c5-0cae-4122-b5b9-beb7f9e3961b -->

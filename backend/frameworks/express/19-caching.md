@@ -433,7 +433,7 @@ But look at the kitchen. The cooks still have to *refresh* their screen to see n
 
 - [[backend/frameworks/express/20-real-time|Next: Real-time Updates]]
 - [[backend/frameworks/express/09-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection]] — the queries whose answers we now cache
-- [[backend/frameworks/express/14-security|Security]] — where the rate limits started
+- [[backend/frameworks/express/14-security-1|Security]] — where the rate limits started
 - [[backend/frameworks/express/18-background-jobs|Background Jobs and Queues]] — the other Redis, and why it's set up differently
 
 ## About this lesson

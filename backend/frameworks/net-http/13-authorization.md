@@ -576,7 +576,7 @@ But all of this assumes requests come from honest apps at a sensible rate. What 
 
 - [[backend/frameworks/net-http/14-security|Next: Security]]
 - [[backend/07-auth/05-authorization-1/index|Authorization]] — RBAC, ownership and attribute-based rules in any framework
-- [[backend/frameworks/express/13-authorization|The same lesson in Express]] — the policy as a `Record` the compiler checks
+- [[backend/frameworks/express/13-authorization-1|The same lesson in Express]] — the policy as a `Record` the compiler checks
 - [[cybersecurity/index|Cybersecurity]] — broken object level authorization and the OWASP API risks
 
 ## About this lesson

@@ -336,7 +336,7 @@ Mama Put API now knows who's calling. Passwords are hashed, access tokens are sh
 
 But knowing *who* someone is doesn't say what they *may do*. Right now, Ada is logged in, so she can call `GET /orders/7`, which is Bayo's order, with his phone number on it soon. And after practice 2, any staff member can delete the whole menu, including the cook who only started yesterday. That's authorization.
 
-**Next:** [[backend/frameworks/express/13-authorization|Authorization]]. A policy written once, role and ownership checks, and the difference between 401, 403 and 404.
+**Next:** [[backend/frameworks/express/13-authorization-1|Authorization]]. A policy written once, role and ownership checks, and the difference between 401, 403 and 404.
 
 ## Related
 <!-- bite: 858dcc99-ddab-4d0a-80bd-13ae384f30e2 -->

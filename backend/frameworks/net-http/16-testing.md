@@ -916,7 +916,7 @@ That's the end of Part 3: the API knows who's calling, what they may do, how to 
 - [[backend/frameworks/net-http/17-payments-and-webhooks|Next: Payments and Webhooks]]
 - [[concepts/01-best-practices/03-testing-fundamentals/index|Testing Fundamentals]] — the ideas in any language
 - [[languages/02-go/index|The Go course]] — the language, including its testing package
-- [[backend/frameworks/express/16-testing|The same lesson in Express]] — `node:test` and supertest
+- [[backend/frameworks/express/16-testing-1|The same lesson in Express]] — `node:test` and supertest
 
 ## About this lesson
 <!-- bite: a1a21d28-0ef8-4063-a363-f8c4e2979894 -->

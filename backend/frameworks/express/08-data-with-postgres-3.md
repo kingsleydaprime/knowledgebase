@@ -230,7 +230,7 @@ createApp({ menuService, ordersService, kitchenOnly }).listen(3000, () =>
 
 Compare it with lesson 05. `createInMemoryMenuRepository` became `createPgMenuRepository(pool)`. Nothing in `menu.service.ts`, `menu.routes.ts` or `app.ts` changed for the menu. Lessons 04 and 05 were paying for this moment.
 
-(The in-memory repositories stay. Tests use them in [[backend/frameworks/express/16-testing|lesson 16]], so update `createInMemoryOrdersRepository` to match the new type: it takes the in-memory menu repository and does the same check-and-take in plain code.)
+(The in-memory repositories stay. Tests use them in [[backend/frameworks/express/16-testing-1|lesson 16]], so update `createInMemoryOrdersRepository` to match the new type: it takes the in-memory menu repository and does the same check-and-take in plain code.)
 
 ## Trying the last plate
 <!-- bite: edea349a-4531-43c5-aace-0f71eab9fad0 -->

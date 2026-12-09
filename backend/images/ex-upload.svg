@@ -1,0 +1,68 @@
+<svg role="img" width="510pt" height="374pt"
+ viewBox="0.00 0.00 510.00 374.00" xmlns="http://www.w3.org/2000/svg">
+<title>A dish photo, checked at every step: permission first, then multer's limits (2 MB, one file, else 413), then the magic bytes (only JPEG, PNG or WebP, else 400 unsupported-image), then a random file name of our own</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 355.9)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-355.9 491.85,-355.9 491.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M427.1,-337.9C427.1,-337.9 288.5,-337.9 288.5,-337.9 282.5,-337.9 276.5,-331.9 276.5,-325.9 276.5,-325.9 276.5,-312.82 276.5,-312.82 276.5,-306.82 282.5,-300.82 288.5,-300.82 288.5,-300.82 427.1,-300.82 427.1,-300.82 433.1,-300.82 439.1,-306.82 439.1,-312.82 439.1,-312.82 439.1,-325.9 439.1,-325.9 439.1,-331.9 433.1,-337.9 427.1,-337.9"/>
+<text xml:space="preserve" text-anchor="middle" x="357.8" y="-320.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST /v2/menu/1/photo</text>
+<text xml:space="preserve" text-anchor="middle" x="357.8" y="-307.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">form field: photo</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M458.98,-267.82C458.98,-267.82 256.62,-267.82 256.62,-267.82 250.62,-267.82 244.62,-261.82 244.62,-255.82 244.62,-255.82 244.62,-242.74 244.62,-242.74 244.62,-236.74 250.62,-230.74 256.62,-230.74 256.62,-230.74 458.98,-230.74 458.98,-230.74 464.98,-230.74 470.98,-236.74 470.98,-242.74 470.98,-242.74 470.98,-255.82 470.98,-255.82 470.98,-261.82 464.98,-267.82 458.98,-267.82"/>
+<text xml:space="preserve" text-anchor="middle" x="357.8" y="-250.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. requirePermission(&quot;menu:write&quot;)</text>
+<text xml:space="preserve" text-anchor="middle" x="357.8" y="-236.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">before reading any bytes</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M357.8,-300.47C357.8,-293.49 357.8,-285.33 357.8,-277.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="360.6,-277.8 357.8,-269.8 355,-277.8 360.6,-277.8"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M414.73,-197.74C414.73,-197.74 300.88,-197.74 300.88,-197.74 294.88,-197.74 288.88,-191.74 288.88,-185.74 288.88,-185.74 288.88,-172.66 288.88,-172.66 288.88,-166.66 294.88,-160.66 300.88,-160.66 300.88,-160.66 414.73,-160.66 414.73,-160.66 420.73,-160.66 426.73,-166.66 426.73,-172.66 426.73,-172.66 426.73,-185.74 426.73,-185.74 426.73,-191.74 420.73,-197.74 414.73,-197.74"/>
+<text xml:space="preserve" text-anchor="middle" x="357.8" y="-180.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. multer limits</text>
+<text xml:space="preserve" text-anchor="middle" x="357.8" y="-166.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2 MB, 1 file, 0 fields</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M357.8,-230.39C357.8,-223.41 357.8,-215.25 357.8,-207.56"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="360.6,-207.72 357.8,-199.72 355,-207.72 360.6,-207.72"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M303.1,-117.41C303.1,-117.41 122.5,-117.41 122.5,-117.41 116.5,-117.41 110.5,-111.41 110.5,-105.41 110.5,-105.41 110.5,-92.33 110.5,-92.33 110.5,-86.33 116.5,-80.33 122.5,-80.33 122.5,-80.33 303.1,-80.33 303.1,-80.33 309.1,-80.33 315.1,-86.33 315.1,-92.33 315.1,-92.33 315.1,-105.41 315.1,-105.41 315.1,-111.41 309.1,-117.41 303.1,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="212.8" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. file&#45;type reads the first bytes</text>
+<text xml:space="preserve" text-anchor="middle" x="212.8" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">JPEG FF D8 FF, PNG, WebP?</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M324.17,-160.03C303.4,-148.81 276.58,-134.33 254.47,-122.38"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="255.95,-120 247.58,-118.66 253.29,-124.92 255.95,-120"/>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M461.85,-117.41C461.85,-117.41 351.75,-117.41 351.75,-117.41 345.75,-117.41 339.75,-111.41 339.75,-105.41 339.75,-105.41 339.75,-92.33 339.75,-92.33 339.75,-86.33 345.75,-80.33 351.75,-80.33 351.75,-80.33 461.85,-80.33 461.85,-80.33 467.85,-80.33 473.85,-86.33 473.85,-92.33 473.85,-92.33 473.85,-105.41 473.85,-105.41 473.85,-111.41 467.85,-117.41 461.85,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="406.8" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">413 body&#45;too&#45;large</text>
+<text xml:space="preserve" text-anchor="middle" x="406.8" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(a 3 MB photo)</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M369.16,-160.03C375.53,-149.85 383.59,-136.98 390.61,-125.76"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="392.83,-127.49 394.69,-119.22 388.08,-124.52 392.83,-127.49"/>
+<text xml:space="preserve" text-anchor="middle" x="401.36" y="-134.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">too big</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M201.6,-37.08C201.6,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 201.6,0 201.6,0 207.6,0 213.6,-6 213.6,-12 213.6,-12 213.6,-25.08 213.6,-25.08 213.6,-31.08 207.6,-37.08 201.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="106.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4. random name + our extension</text>
+<text xml:space="preserve" text-anchor="middle" x="106.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">uploads/photos/&lt;uuid&gt;.jpg</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M188.22,-79.7C173.5,-68.83 154.63,-54.89 138.77,-43.16"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="140.57,-41.01 132.47,-38.51 137.24,-45.51 140.57,-41.01"/>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M389.48,-37.08C389.48,-37.08 250.12,-37.08 250.12,-37.08 244.12,-37.08 238.12,-31.08 238.12,-25.08 238.12,-25.08 238.12,-12 238.12,-12 238.12,-6 244.12,0 250.12,0 250.12,0 389.48,0 389.48,0 395.48,0 401.48,-6 401.48,-12 401.48,-12 401.48,-25.08 401.48,-25.08 401.48,-31.08 395.48,-37.08 389.48,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="319.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">400 unsupported&#45;image</text>
+<text xml:space="preserve" text-anchor="middle" x="319.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(HTML renamed .jpg)</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M237.62,-79.7C252.47,-68.83 271.52,-54.89 287.53,-43.16"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="289.1,-45.49 293.9,-38.5 285.79,-40.97 289.1,-45.49"/>
+<text xml:space="preserve" text-anchor="middle" x="303.83" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">not an image</text>
+</g>
+</g>
+</svg>

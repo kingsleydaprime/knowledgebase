@@ -430,7 +430,7 @@ That's the end of Part 4. Mama Put API is a full product: accounts, payments, we
 
 - [[backend/frameworks/express/21-graphql|Next: GraphQL]]
 - [[backend/frameworks/express/19-caching|Caching with Redis]] — the other Redis, and why the feed doesn't use it
-- [[backend/frameworks/express/13-authorization|Authorization]] — `kitchen:watch` joins the policy table
+- [[backend/frameworks/express/13-authorization-1|Authorization]] — `kitchen:watch` joins the policy table
 - [[backend/frameworks/express/25-splitting-out-a-microservice|Splitting Out a Microservice]] — Redis Streams, which keep events instead of forgetting them
 
 ## About this lesson

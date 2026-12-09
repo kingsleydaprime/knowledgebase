@@ -486,6 +486,168 @@ def req_user():
       req -> auth; auth -> bad [label="bad or expired token"]; auth -> need; need -> none [label="no user"]; need -> h;""", rankdir='TB')
 
 
+# ---------------------------------------------------------------- 13 authorization
+
+def policy():
+    graph('policy', 'One policy, asked from two places: the table agreed with Mama becomes RULES in policy.ts, can(actor, '
+          'action, resource) looks the rule up, requirePermission asks it before a route runs, and services ask it once '
+          'the order is loaded', f"""
+      table [label="the table, agreed with Mama\\nactions x customer, staff, admin", fillcolor="{FILL['client']}"];
+      rules [label="policy.ts\\nRULES: Record<Action, Rule>\\ncan(actor, action, resource)", fillcolor="{FILL['lb']}"];
+      route [label="requirePermission(\\"menu:write\\")\\nbefore the route: role only"];
+      svc [label="ordersService.get(actor, id)\\nafter loading: is it theirs?"];
+      table -> rules; rules -> route; rules -> svc;""", rankdir='TB')
+
+
+def refusal_status(logged_in, allowed, secret):
+    if not logged_in:
+        return 401
+    if allowed:
+        return 200
+    return 404 if secret else 403
+
+
+def which_refusal():
+    assert refusal_status(False, False, False) == 401
+    assert refusal_status(True, False, False) == 403     # a customer deleting a public dish
+    assert refusal_status(True, False, True) == 404      # Ada asking for Bayo's order
+    graph('which-refusal', 'Choosing the refusal: not logged in is 401; logged in but not allowed is 403 when the thing '
+          'is public, like a customer deleting a dish, and 404 when its existence is private, like Ada asking for '
+          'Bayo\'s order', f"""
+      q1 [label="Do we know who you are?", shape=diamond, style=filled, fillcolor="#fff7ed"];
+      q2 [label="Are you allowed?", shape=diamond, style=filled, fillcolor="#fff7ed"];
+      q3 [label="Is it secret that\\nthe thing exists?", shape=diamond, style=filled, fillcolor="#fff7ed"];
+      s401 [label="401 Unauthorized\\nno token, or a bad one", fillcolor="{FILL['bad']}"];
+      ok [label="200, go ahead", fillcolor="{FILL['ok']}"];
+      s403 [label="403 Forbidden\\ncustomer: DELETE /v2/menu/1", fillcolor="{FILL['bad']}"];
+      s404 [label="404 Not Found\\nAda: GET /v2/orders/7 (Bayo's)", fillcolor="{FILL['bad']}"];
+      q1 -> s401 [label="no"]; q1 -> q2 [label="yes"]; q2 -> ok [label="yes"]; q2 -> q3 [label="no"];
+      q3 -> s403 [label="no"]; q3 -> s404 [label="yes"];""", rankdir='TB')
+
+
+# ---------------------------------------------------------------- 14 security
+
+GENERAL = (600, 15)    # requests per 15 minutes
+LOGIN = (5, 15)        # failed logins per 15 minutes
+
+
+def cors():
+    graph('cors', 'What CORS does and doesn\'t do: a page on evil.example can send a request in Ada\'s browser, but the '
+          'browser won\'t let it read the answer unless our server lists that origin; the phone app and curl never '
+          'ask about CORS at all', f"""
+      evil [label="page on evil.example\\n(in Ada's browser)", fillcolor="{FILL['bad']}"];
+      kitchen [label="page on kitchen.mamaput.example\\n(listed origin)", fillcolor="{FILL['ok']}"];
+      phone [label="phone app, curl\\n(not a browser page)", fillcolor="{FILL['client']}"];
+      api [label="Mama Put API\\ncors({{ origin: allow-list }})", fillcolor="{FILL['lb']}"];
+      b1 [label="browser hides the answer\\nfrom the page", fillcolor="{FILL['bad']}"];
+      b2 [label="browser lets the page\\nread the answer", fillcolor="{FILL['ok']}"];
+      b3 [label="no CORS check:\\nonly auth decides", fillcolor="{FILL['cache']}"];
+      evil -> api; kitchen -> api; phone -> api;
+      api -> b1 [label="no Allow-Origin"]; api -> b2 [label="Allow-Origin"]; api -> b3;""", rankdir='TB')
+
+
+def login_limit():
+    per_min = GENERAL[0] / GENERAL[1]
+    assert per_min == 40
+    attempts = [('fail', 401)] * 5 + [('fail', 429)]
+    assert sum(1 for _, st in attempts if st == 401) == LOGIN[0] and attempts[-1][1] == 429
+    graph('login-limit', 'Two rate limits: everything shares 600 requests per 15 minutes per caller, about 40 a minute; '
+          'login allows 5 failed attempts per 15 minutes, so the sixth wrong password gets 429 Too Many Requests', f"""
+      gen [label="generalLimit\\n{GENERAL[0]} per {GENERAL[1]} min per caller\\n(about {per_min:.0f} a minute)", fillcolor="{FILL['lb']}"];
+      log [label="loginLimit on POST /auth/login\\n{LOGIN[0]} failed per {LOGIN[1]} min\\nskipSuccessfulRequests: true", fillcolor="{FILL['lb']}"];
+      f1 [label="wrong passwords 1-5\\n401 invalid-credentials"];
+      f6 [label="wrong password 6\\n429 + RateLimit headers", fillcolor="{FILL['bad']}"];
+      gen -> log [style=dashed, label="login also counts here"]; log -> f1 -> f6;""", rankdir='TB')
+
+
+def upload():
+    max_bytes = 2 * 1024 * 1024
+    assert max_bytes == 2_097_152 and 3 * 1024 * 1024 > max_bytes     # a 3 MB photo is refused with 413
+    graph('upload', 'A dish photo, checked at every step: permission first, then multer\'s limits (2 MB, one file, '
+          'else 413), then the magic bytes (only JPEG, PNG or WebP, else 400 unsupported-image), then a random '
+          'file name of our own', f"""
+      req [label="POST /v2/menu/1/photo\\nform field: photo", fillcolor="{FILL['client']}"];
+      perm [label="1. requirePermission(\\"menu:write\\")\\nbefore reading any bytes"];
+      lim [label="2. multer limits\\n2 MB, 1 file, 0 fields"];
+      magic [label="3. file-type reads the first bytes\\nJPEG FF D8 FF, PNG, WebP?"];
+      name [label="4. random name + our extension\\nuploads/photos/<uuid>.jpg", fillcolor="{FILL['ok']}"];
+      e413 [label="413 body-too-large\\n(a 3 MB photo)", fillcolor="{FILL['bad']}"];
+      e400 [label="400 unsupported-image\\n(HTML renamed .jpg)", fillcolor="{FILL['bad']}"];
+      req -> perm -> lim -> magic -> name; lim -> e413 [label="too big"]; magic -> e400 [label="not an image"];""", rankdir='TB')
+
+
+# ---------------------------------------------------------------- 15 idempotency
+
+def idem_case(store, key, fingerprint):
+    if key not in store:
+        return 'run'
+    state, fp = store[key]
+    if fp != fingerprint:
+        return 422
+    return 'replay' if state == 'done' else 409
+
+
+def idempotency_retry():
+    graph('idempotency-retry', 'Ada in a tunnel: her first POST /orders with key 9b2f creates order 41 but the 201 is '
+          'lost; her app retries with the same key, and the server replays the stored 201 for order 41 instead of '
+          'making a second order', f"""
+      t1 [label="1. POST /orders\\nIdempotency-Key: 9b2f...", fillcolor="{FILL['client']}"];
+      w [label="2. claim key, take portions,\\nwrite order 41, store the 201"];
+      lost [label="3. 201 lost in the tunnel", fillcolor="{FILL['bad']}"];
+      t2 [label="4. retry: same key, same body", fillcolor="{FILL['client']}"];
+      r [label="5. replay the stored 201\\norder 41, Idempotent-Replayed: true", fillcolor="{FILL['ok']}"];
+      t1 -> w -> lost -> t2 -> r;""", rankdir='TB')
+
+
+def idempotency_cases():
+    store = {'a': ('done', 'f1'), 'b': ('in_progress', 'f2')}
+    assert idem_case(store, 'new', 'f9') == 'run'
+    assert idem_case(store, 'a', 'f1') == 'replay'
+    assert idem_case(store, 'b', 'f2') == 409
+    assert idem_case(store, 'a', 'f-other') == 422
+    graph('idempotency-cases', 'The four cases for an Idempotency-Key: a new key is claimed and the work runs; a finished '
+          'key with the same body replays the stored answer; a key still in progress gets 409 with Retry-After 2; a '
+          'key reused with a different body gets 422', f"""
+      k [label="POST with Idempotency-Key", fillcolor="{FILL['client']}"];
+      q1 [label="seen this key\\n(for this user)?", shape=diamond, style=filled, fillcolor="#fff7ed"];
+      q2 [label="same fingerprint\\n(method, path, body)?", shape=diamond, style=filled, fillcolor="#fff7ed"];
+      q3 [label="state?", shape=diamond, style=filled, fillcolor="#fff7ed"];
+      run [label="claim it, do the work,\\nstore the answer", fillcolor="{FILL['ok']}"];
+      e422 [label="422 idempotency-key-reused", fillcolor="{FILL['bad']}"];
+      rep [label="replay the stored answer", fillcolor="{FILL['ok']}"];
+      e409 [label="409 request-in-progress\\nRetry-After: 2", fillcolor="{FILL['cache']}"];
+      k -> q1; q1 -> run [label="no"]; q1 -> q2 [label="yes"]; q2 -> e422 [label="no"]; q2 -> q3 [label="yes"];
+      q3 -> rep [label="done"]; q3 -> e409 [label="in_progress"];""", rankdir='TB')
+
+
+# ---------------------------------------------------------------- 16 testing
+
+TEST_KINDS = [('Unit', '~1 ms', 'wrong business rules'), ('HTTP', '~5 ms', 'routes, middleware order, statuses, shapes'),
+              ('Contract', '~5 ms', 'docs and code drifting apart'), ('Integration', '~50 ms', 'wrong SQL, constraints, races')]
+
+
+def test_kinds():
+    assert [k for k, _, _ in TEST_KINDS] == ['Unit', 'HTTP', 'Contract', 'Integration']
+    rows = ''.join(f'k{i} [label="{k} ({t})\\ncatches: {c}", fillcolor="{["#d1fae5", "#dbeafe", "#e0e7ff", "#fef3c7"][i]}"];\n'
+                   for i, (k, t, c) in enumerate(TEST_KINDS))
+    graph('test-kinds', 'Four kinds of test for Mama Put: many unit tests (about 1 ms, wrong rules) and HTTP tests (about '
+          '5 ms, routes and middleware), contract tests (about 5 ms, docs drifting), and fewer integration tests (about '
+          '50 ms, SQL, constraints and races)', rows + 'k0 -> k1 -> k2 -> k3 [style=invis];\n'
+          'note [shape=plaintext, style="", label="write many at the top,\\nfewer at the bottom"];', rankdir='TB')
+
+
+def test_db():
+    graph('test-db', 'Integration tests on their own database: .env.test points at mama_put_test, the migrations run '
+          'once, every test starts with TRUNCATE ... RESTART IDENTITY, and the files run one at a time because they '
+          'share the database', f"""
+      env [label=".env.test\\nDATABASE_URL=.../mama_put_test", fillcolor="{FILL['client']}"];
+      mig [label="before all: run the migrations"];
+      tr [label="before each: TRUNCATE ... RESTART IDENTITY\\n(the name must end in _test)", fillcolor="{FILL['cache']}"];
+      t [label="test: 20 parallel orders,\\n5 portions, expect exactly 5", fillcolor="{FILL['ok']}"];
+      one [label="--test-concurrency=1\\none file at a time", fillcolor="{FILL['lb']}"];
+      env -> mig -> tr -> t; one -> t [style=dashed];""", rankdir='TB')
+
+
 if __name__ == '__main__':
     setup()
     request_path()
@@ -500,5 +662,6 @@ if __name__ == '__main__':
     error_doors()
     envelope()
     for f in (migrations, pool, injection, last_plate, offset_page, offset_vs_cursor, presenters, deprecation,
-              schema_to_docs, docs_honest, password_hash, token_refresh, req_user):
+              schema_to_docs, docs_honest, password_hash, token_refresh, req_user, policy, which_refusal, cors,
+              login_limit, upload, idempotency_retry, idempotency_cases, test_kinds, test_db):
         f()

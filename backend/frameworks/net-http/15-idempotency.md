@@ -636,7 +636,7 @@ We've built a lot now: fifteen lessons of rules, checks and edge cases. And almo
 - [[backend/frameworks/net-http/16-testing|Next: Testing]]
 - [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and Retries]] — the idea in any framework
 - [[backend/frameworks/net-http/08-data-with-postgres|Data with PostgreSQL]] — the transaction this builds on
-- [[backend/frameworks/express/15-idempotency|The same lesson in Express]] — wrapping `res.json` and saving on `finish`
+- [[backend/frameworks/express/15-idempotency-1|The same lesson in Express]] — wrapping `res.json` and saving on `finish`
 
 ## About this lesson
 <!-- bite: b302d9e5-53d4-4ea1-8a31-6c1c595cb2e5 -->
