@@ -1,0 +1,60 @@
+<svg role="img" width="424pt" height="230pt"
+ viewBox="0.00 0.00 424.00 230.00" xmlns="http://www.w3.org/2000/svg">
+<title>Where people in shrinking jobs can move: systems administrator to DevOps, cloud or SRE; manual tester to test automation or AI evaluation; programmer to software engineer; pure frontend to design engineer or full-stack</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 215.9)">
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-215.9 409.4,-215.9 409.4,14.4 -14.4,14.4"/>
+<g id="node1" class="node">
+<path fill="#fee2e2" stroke="black" d="M143.5,-36.25C143.5,-36.25 18,-36.25 18,-36.25 12,-36.25 6,-30.25 6,-24.25 6,-24.25 6,-12.25 6,-12.25 6,-6.25 12,-0.25 18,-0.25 18,-0.25 143.5,-0.25 143.5,-0.25 149.5,-0.25 155.5,-6.25 155.5,-12.25 155.5,-12.25 155.5,-24.25 155.5,-24.25 155.5,-30.25 149.5,-36.25 143.5,-36.25"/>
+<text xml:space="preserve" text-anchor="middle" x="80.75" y="-13.97" font-family="Helvetica,sans-Serif" font-size="12.00">systems administrator</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="black" d="M350.75,-36.5C350.75,-36.5 241.75,-36.5 241.75,-36.5 235.75,-36.5 229.75,-30.5 229.75,-24.5 229.75,-24.5 229.75,-12 229.75,-12 229.75,-6 235.75,0 241.75,0 241.75,0 350.75,0 350.75,0 356.75,0 362.75,-6 362.75,-12 362.75,-12 362.75,-24.5 362.75,-24.5 362.75,-30.5 356.75,-36.5 350.75,-36.5"/>
+<text xml:space="preserve" text-anchor="middle" x="296.25" y="-21.1" font-family="Helvetica,sans-Serif" font-size="12.00">DevOps, cloud, SRE</text>
+<text xml:space="preserve" text-anchor="middle" x="296.25" y="-6.85" font-family="Helvetica,sans-Serif" font-size="12.00">(lesson 11)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#6b7280" d="M155.82,-18.25C175.95,-18.25 197.8,-18.25 218.09,-18.25"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="218,-21.75 228,-18.25 218,-14.75 218,-21.75"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="black" d="M118.75,-91.25C118.75,-91.25 42.75,-91.25 42.75,-91.25 36.75,-91.25 30.75,-85.25 30.75,-79.25 30.75,-79.25 30.75,-67.25 30.75,-67.25 30.75,-61.25 36.75,-55.25 42.75,-55.25 42.75,-55.25 118.75,-55.25 118.75,-55.25 124.75,-55.25 130.75,-61.25 130.75,-67.25 130.75,-67.25 130.75,-79.25 130.75,-79.25 130.75,-85.25 124.75,-91.25 118.75,-91.25"/>
+<text xml:space="preserve" text-anchor="middle" x="80.75" y="-68.97" font-family="Helvetica,sans-Serif" font-size="12.00">manual tester</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="black" d="M383,-91.5C383,-91.5 209.5,-91.5 209.5,-91.5 203.5,-91.5 197.5,-85.5 197.5,-79.5 197.5,-79.5 197.5,-67 197.5,-67 197.5,-61 203.5,-55 209.5,-55 209.5,-55 383,-55 383,-55 389,-55 395,-61 395,-67 395,-67 395,-79.5 395,-79.5 395,-85.5 389,-91.5 383,-91.5"/>
+<text xml:space="preserve" text-anchor="middle" x="296.25" y="-76.1" font-family="Helvetica,sans-Serif" font-size="12.00">test automation, QA engineer,</text>
+<text xml:space="preserve" text-anchor="middle" x="296.25" y="-61.85" font-family="Helvetica,sans-Serif" font-size="12.00">AI evals (lesson 09)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#6b7280" d="M131,-73.25C147.47,-73.25 166.54,-73.25 185.74,-73.25"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="185.52,-76.75 195.52,-73.25 185.52,-69.75 185.52,-76.75"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="black" d="M148.75,-146.5C148.75,-146.5 12.75,-146.5 12.75,-146.5 6.75,-146.5 0.75,-140.5 0.75,-134.5 0.75,-134.5 0.75,-122 0.75,-122 0.75,-116 6.75,-110 12.75,-110 12.75,-110 148.75,-110 148.75,-110 154.75,-110 160.75,-116 160.75,-122 160.75,-122 160.75,-134.5 160.75,-134.5 160.75,-140.5 154.75,-146.5 148.75,-146.5"/>
+<text xml:space="preserve" text-anchor="middle" x="80.75" y="-131.1" font-family="Helvetica,sans-Serif" font-size="12.00">programmer who codes</text>
+<text xml:space="preserve" text-anchor="middle" x="80.75" y="-116.85" font-family="Helvetica,sans-Serif" font-size="12.00">to a written spec</text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="black" d="M363.5,-146.5C363.5,-146.5 229,-146.5 229,-146.5 223,-146.5 217,-140.5 217,-134.5 217,-134.5 217,-122 217,-122 217,-116 223,-110 229,-110 229,-110 363.5,-110 363.5,-110 369.5,-110 375.5,-116 375.5,-122 375.5,-122 375.5,-134.5 375.5,-134.5 375.5,-140.5 369.5,-146.5 363.5,-146.5"/>
+<text xml:space="preserve" text-anchor="middle" x="296.25" y="-131.1" font-family="Helvetica,sans-Serif" font-size="12.00">software engineer</text>
+<text xml:space="preserve" text-anchor="middle" x="296.25" y="-116.85" font-family="Helvetica,sans-Serif" font-size="12.00">who designs (lesson 02)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#6b7280" d="M161.25,-128.25C175.7,-128.25 190.87,-128.25 205.6,-128.25"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="205.24,-131.75 215.24,-128.25 205.24,-124.75 205.24,-131.75"/>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="black" d="M149.5,-201.25C149.5,-201.25 12,-201.25 12,-201.25 6,-201.25 0,-195.25 0,-189.25 0,-189.25 0,-177.25 0,-177.25 0,-171.25 6,-165.25 12,-165.25 12,-165.25 149.5,-165.25 149.5,-165.25 155.5,-165.25 161.5,-171.25 161.5,-177.25 161.5,-177.25 161.5,-189.25 161.5,-189.25 161.5,-195.25 155.5,-201.25 149.5,-201.25"/>
+<text xml:space="preserve" text-anchor="middle" x="80.75" y="-178.97" font-family="Helvetica,sans-Serif" font-size="12.00">pure frontend developer</text>
+</g>
+<g id="node8" class="node">
+<path fill="#d1fae5" stroke="black" d="M353.75,-201.5C353.75,-201.5 238.75,-201.5 238.75,-201.5 232.75,-201.5 226.75,-195.5 226.75,-189.5 226.75,-189.5 226.75,-177 226.75,-177 226.75,-171 232.75,-165 238.75,-165 238.75,-165 353.75,-165 353.75,-165 359.75,-165 365.75,-171 365.75,-177 365.75,-177 365.75,-189.5 365.75,-189.5 365.75,-195.5 359.75,-201.5 353.75,-201.5"/>
+<text xml:space="preserve" text-anchor="middle" x="296.25" y="-186.1" font-family="Helvetica,sans-Serif" font-size="12.00">design engineer or</text>
+<text xml:space="preserve" text-anchor="middle" x="296.25" y="-171.85" font-family="Helvetica,sans-Serif" font-size="12.00">full&#45;stack (lesson 03)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#6b7280" d="M161.86,-183.25C179.33,-183.25 197.82,-183.25 215.28,-183.25"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="215.08,-186.75 225.08,-183.25 215.08,-179.75 215.08,-186.75"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,51 @@
+<svg role="img" width="422pt" height="362pt"
+ viewBox="0.00 0.00 422.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>The route to quantum computing: complex numbers, linear algebra and probability, programming and algorithms, the theory of computation, quantum computing itself (not in the vault yet), cryptography, and usually a physics, maths or computer science degree</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 403.75,-344 403.75,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M340.38,-326C340.38,-326 45.38,-326 45.38,-326 39.38,-326 33.38,-320 33.38,-314 33.38,-314 33.38,-302 33.38,-302 33.38,-296 39.38,-290 45.38,-290 45.38,-290 340.38,-290 340.38,-290 346.38,-290 352.38,-296 352.38,-302 352.38,-302 352.38,-314 352.38,-314 352.38,-320 346.38,-326 340.38,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="192.88" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Maths: complex numbers, linear algebra, probability</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M296.07,-268C296.07,-268 89.68,-268 89.68,-268 83.68,-268 77.67,-262 77.67,-256 77.67,-256 77.67,-244 77.67,-244 77.67,-238 83.67,-232 89.67,-232 89.67,-232 296.07,-232 296.07,-232 302.07,-232 308.07,-238 308.07,-244 308.07,-244 308.07,-256 308.07,-256 308.07,-262 302.07,-268 296.07,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="192.88" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Programming (Python), algorithms</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M192.88,-289.59C192.88,-286.56 192.88,-283.34 192.88,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="196.38,-280.11 192.88,-270.11 189.38,-280.11 196.38,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M304.38,-210C304.38,-210 81.38,-210 81.38,-210 75.38,-210 69.38,-204 69.38,-198 69.38,-198 69.38,-186 69.38,-186 69.38,-180 75.38,-174 81.38,-174 81.38,-174 304.38,-174 304.38,-174 310.38,-174 316.38,-180 316.38,-186 316.38,-186 316.38,-198 316.38,-198 316.38,-204 310.38,-210 304.38,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="192.88" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Theory of computation: P, NP and BQP</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M192.88,-231.59C192.88,-228.56 192.88,-225.34 192.88,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="196.38,-222.11 192.88,-212.11 189.38,-222.11 196.38,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M373.75,-152C373.75,-152 12,-152 12,-152 6,-152 0,-146 0,-140 0,-140 0,-128 0,-128 0,-122 6,-116 12,-116 12,-116 373.75,-116 373.75,-116 379.75,-116 385.75,-122 385.75,-128 385.75,-128 385.75,-140 385.75,-140 385.75,-146 379.75,-152 373.75,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="192.88" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Quantum computing: qubits, gates, circuits (not in the vault yet)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M192.88,-173.59C192.88,-170.56 192.88,-167.34 192.88,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="196.38,-164.11 192.88,-154.11 189.38,-164.11 196.38,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M327.62,-94C327.62,-94 58.12,-94 58.12,-94 52.12,-94 46.12,-88 46.12,-82 46.12,-82 46.12,-70 46.12,-70 46.12,-64 52.12,-58 58.12,-58 58.12,-58 327.62,-58 327.62,-58 333.62,-58 339.62,-64 339.62,-70 339.62,-70 339.62,-82 339.62,-82 339.62,-88 333.62,-94 327.62,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="192.88" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Cryptography: why Shor matters, post&#45;quantum</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M192.88,-115.59C192.88,-112.56 192.88,-109.34 192.88,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="196.38,-106.11 192.88,-96.11 189.38,-106.11 196.38,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M341.5,-36C341.5,-36 44.25,-36 44.25,-36 38.25,-36 32.25,-30 32.25,-24 32.25,-24 32.25,-12 32.25,-12 32.25,-6 38.25,0 44.25,0 44.25,0 341.5,0 341.5,0 347.5,0 353.5,-6 353.5,-12 353.5,-12 353.5,-24 353.5,-24 353.5,-30 347.5,-36 341.5,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="192.88" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Usually a physics, maths or CS degree, often a PhD</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M192.88,-57.59C192.88,-54.56 192.88,-51.34 192.88,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="196.38,-48.11 192.88,-38.11 189.38,-48.11 196.38,-48.11"/>
+</g>
+</g>
+</svg>

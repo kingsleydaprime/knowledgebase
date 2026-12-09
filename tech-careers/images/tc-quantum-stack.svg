@@ -1,0 +1,48 @@
+<svg role="img" width="250pt" height="355pt"
+ viewBox="0.00 0.00 250.00 355.00" xmlns="http://www.w3.org/2000/svg">
+<title>The quantum computing stack: applications on top, then algorithms, software and error correction, control electronics, and the physical qubits at the bottom; each layer is a different job</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 340.9)">
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-340.9 235.9,-340.9 235.9,14.4 -14.4,14.4"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="black" d="M209.5,-326.5C209.5,-326.5 12,-326.5 12,-326.5 6,-326.5 0,-320.5 0,-314.5 0,-314.5 0,-302 0,-302 0,-296 6,-290 12,-290 12,-290 209.5,-290 209.5,-290 215.5,-290 221.5,-296 221.5,-302 221.5,-302 221.5,-314.5 221.5,-314.5 221.5,-320.5 215.5,-326.5 209.5,-326.5"/>
+<text xml:space="preserve" text-anchor="middle" x="110.75" y="-311.1" font-family="Helvetica,sans-Serif" font-size="12.00">applications: chemistry, materials,</text>
+<text xml:space="preserve" text-anchor="middle" x="110.75" y="-296.85" font-family="Helvetica,sans-Serif" font-size="12.00">finance, cryptography</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="black" d="M182.12,-254C182.12,-254 39.38,-254 39.38,-254 33.38,-254 27.38,-248 27.38,-242 27.38,-242 27.38,-229.5 27.38,-229.5 27.38,-223.5 33.38,-217.5 39.38,-217.5 39.38,-217.5 182.12,-217.5 182.12,-217.5 188.12,-217.5 194.12,-223.5 194.12,-229.5 194.12,-229.5 194.12,-242 194.12,-242 194.12,-248 188.12,-254 182.12,-254"/>
+<text xml:space="preserve" text-anchor="middle" x="110.75" y="-238.6" font-family="Helvetica,sans-Serif" font-size="12.00">algorithms: Shor, Grover,</text>
+<text xml:space="preserve" text-anchor="middle" x="110.75" y="-224.35" font-family="Helvetica,sans-Serif" font-size="12.00">simulation of molecules</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#6b7280" d="M110.75,-289.82C110.75,-282.59 110.75,-274 110.75,-265.86"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="114.25,-265.98 110.75,-255.98 107.25,-265.98 114.25,-265.98"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="black" d="M201.62,-181.5C201.62,-181.5 19.88,-181.5 19.88,-181.5 13.88,-181.5 7.88,-175.5 7.88,-169.5 7.88,-169.5 7.88,-157 7.88,-157 7.88,-151 13.88,-145 19.88,-145 19.88,-145 201.62,-145 201.62,-145 207.62,-145 213.62,-151 213.62,-157 213.62,-157 213.62,-169.5 213.62,-169.5 213.62,-175.5 207.62,-181.5 201.62,-181.5"/>
+<text xml:space="preserve" text-anchor="middle" x="110.75" y="-166.1" font-family="Helvetica,sans-Serif" font-size="12.00">software: languages, compilers,</text>
+<text xml:space="preserve" text-anchor="middle" x="110.75" y="-151.85" font-family="Helvetica,sans-Serif" font-size="12.00">error correction</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#6b7280" d="M110.75,-217.32C110.75,-210.09 110.75,-201.5 110.75,-193.36"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="114.25,-193.48 110.75,-183.48 107.25,-193.48 114.25,-193.48"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="black" d="M196,-109C196,-109 25.5,-109 25.5,-109 19.5,-109 13.5,-103 13.5,-97 13.5,-97 13.5,-84.5 13.5,-84.5 13.5,-78.5 19.5,-72.5 25.5,-72.5 25.5,-72.5 196,-72.5 196,-72.5 202,-72.5 208,-78.5 208,-84.5 208,-84.5 208,-97 208,-97 208,-103 202,-109 196,-109"/>
+<text xml:space="preserve" text-anchor="middle" x="110.75" y="-93.6" font-family="Helvetica,sans-Serif" font-size="12.00">control electronics:</text>
+<text xml:space="preserve" text-anchor="middle" x="110.75" y="-79.35" font-family="Helvetica,sans-Serif" font-size="12.00">microwave pulses, cryogenics</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#6b7280" d="M110.75,-144.82C110.75,-137.59 110.75,-129 110.75,-120.86"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="114.25,-120.98 110.75,-110.98 107.25,-120.98 114.25,-120.98"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="black" d="M193.38,-36.5C193.38,-36.5 28.12,-36.5 28.12,-36.5 22.12,-36.5 16.12,-30.5 16.12,-24.5 16.12,-24.5 16.12,-12 16.12,-12 16.12,-6 22.12,0 28.12,0 28.12,0 193.38,0 193.38,0 199.38,0 205.38,-6 205.38,-12 205.38,-12 205.38,-24.5 205.38,-24.5 205.38,-30.5 199.38,-36.5 193.38,-36.5"/>
+<text xml:space="preserve" text-anchor="middle" x="110.75" y="-21.1" font-family="Helvetica,sans-Serif" font-size="12.00">the qubits: physics</text>
+<text xml:space="preserve" text-anchor="middle" x="110.75" y="-6.85" font-family="Helvetica,sans-Serif" font-size="12.00">(superconductors, ions, light)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#6b7280" d="M110.75,-72.32C110.75,-65.09 110.75,-56.5 110.75,-48.36"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="114.25,-48.48 110.75,-38.48 107.25,-48.48 114.25,-48.48"/>
+</g>
+</g>
+</svg>

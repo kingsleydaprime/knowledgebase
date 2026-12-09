@@ -534,6 +534,104 @@ def lesson19():
               'tc-se-route.svg', 'The route through the vault for systems engineering: thinking in systems, requirements and the V-model, architecture and trade studies, verification and risk, operations research, simulation and reliability, then one domain', OUT)
 
 
+def lesson20():
+    xr, quest, next_year = 44.4, -42.3, 33.5     # IDC, 23 March 2026
+    assert xr > next_year > 0 > quest
+    bars('tc-idc-xr.svg',
+         'IDC: worldwide XR device shipments grew 44.4% in 2025, driven by smart glasses, while shipments of Meta\'s Quest headsets fell 42.3%; IDC forecasts 33.5% growth in 2026',
+         'XR devices shipped worldwide, change in 2025 (IDC)',
+         [('all XR devices (mostly glasses)', xr, GREEN), ('Meta Quest headsets', quest, RED), ('forecast for 2026', next_year, BLUE)],
+         unit='%', maxv=50, note='the growth moved from headsets to smart glasses')
+    day('tc-xr-day.svg',
+        'One normal day for an XR engineer: stand-up, building a training scene in a game engine, testing in the headset, fixing what makes users dizzy, a session with the client\'s trainers',
+        'A normal day for an XR engineer',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'build a training\nscene in Unity', 2.5, BLUE), ('12:00', 'lunch', 1, GREY),
+         ('13:00', 'test in the\nheadset', 1, ORANGE), ('14:00', 'fix what makes\npeople dizzy', 1.5, RED), ('15:30', 'session with\nthe trainers', 1.5, GREEN)],
+        'game development skills, with a body in the loop: frame rate and comfort are safety issues')
+    from svgkit import flowchart
+    flowchart([('Programming Fundamentals, maths: vectors and matrices', 'data'), ('Game development core: loop, input, 3D space', 'prog'),
+               ('Computer graphics: transforms and rendering', 'prog'), ('Three.js in the browser, or one engine: Unity or Unreal', 'prog'),
+               ('Performance: the 3D frame budget', 'prog'), ('XR itself: headsets, hand tracking, comfort (not in the vault yet)', 'fixed')],
+              'tc-xr-route.svg', 'The route to XR engineering: programming and vector maths, the game development core and 3D space, computer graphics, Three.js or a game engine, the 3D frame budget, then XR itself (not in the vault yet)', OUT)
+
+
+def lesson21():
+    src = DOT_HEAD.replace('rankdir=LR', 'rankdir=TB') + """
+      app [label="applications: chemistry, materials,\\nfinance, cryptography", fillcolor="#d1fae5"];
+      alg [label="algorithms: Shor, Grover,\\nsimulation of molecules"];
+      sw [label="software: languages, compilers,\\nerror correction", fillcolor="#dbeafe"];
+      ctl [label="control electronics:\\nmicrowave pulses, cryogenics"];
+      hw [label="the qubits: physics\\n(superconductors, ions, light)", fillcolor="#fef3c7"];
+      app -> alg -> sw -> ctl -> hw; }"""
+    save_dot(src, 'tc-quantum-stack.svg', 'The quantum computing stack: applications on top, then algorithms, software and error correction, control electronics, and the physical qubits at the bottom; each layer is a different job', OUT)
+    day('tc-quantum-day.svg',
+        'One normal day for a quantum software engineer: stand-up, writing a circuit, running it on a simulator, running it on real quantum hardware and comparing the noise, reading a new paper',
+        'A normal day for a quantum software engineer',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'write a\nquantum circuit', 2, BLUE), ('11:30', 'simulate it', 0.5, ORANGE),
+         ('12:00', 'lunch', 1, GREY), ('13:00', 'run on real hardware:\nhow noisy?', 2, RED), ('15:00', 'read a\nnew paper', 2, GREEN)],
+        'half engineering, half research: the field changes every few months')
+    from svgkit import flowchart
+    flowchart([('Maths: complex numbers, linear algebra, probability', 'data'), ('Programming (Python), algorithms', 'prog'),
+               ('Theory of computation: P, NP and BQP', 'prog'), ('Quantum computing: qubits, gates, circuits (not in the vault yet)', 'prog'),
+               ('Cryptography: why Shor matters, post-quantum', 'prog'), ('Usually a physics, maths or CS degree, often a PhD', 'fixed')],
+              'tc-quantum-route.svg', 'The route to quantum computing: complex numbers, linear algebra and probability, programming and algorithms, the theory of computation, quantum computing itself (not in the vault yet), cryptography, and usually a physics, maths or computer science degree', OUT)
+
+
+def lesson22():
+    pv, bio, hydro, wind, total = 7.3, 2.6, 2.3, 1.9, 16.6   # IRENA-ILO Annual Review 2025, million jobs in 2024
+    assert pv + bio + hydro + wind < total and pv > bio > hydro > wind
+    bars('tc-irena-jobs.svg',
+         'IRENA and ILO: 16.6 million people worked in renewable energy in 2024; solar PV employed 7.3 million, liquid biofuels 2.6 million, hydropower 2.3 million and wind 1.9 million',
+         'Renewable energy jobs worldwide in 2024 (IRENA-ILO, millions)',
+         [('solar PV', pv, ORANGE), ('liquid biofuels', bio, GREEN), ('hydropower', hydro, BLUE), ('wind', wind, BLUE)], maxv=8.5,
+         note='16.6 million in all, up only 2.3% on 2023; China had 44% of them')
+    day('tc-climate-day.svg',
+        'One normal day for a climate tech software engineer: stand-up, forecasting tomorrow\'s solar output, fixing data from a mini-grid\'s meters, tuning battery charging, a call with field technicians',
+        'A normal day for a climate tech software engineer',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'forecast tomorrow\'s\nsolar output', 2, ORANGE), ('11:30', 'fix meter\ndata', 0.5, RED),
+         ('12:00', 'lunch', 1, GREY), ('13:00', 'tune battery\ncharging', 2, GREEN), ('15:00', 'call with field\ntechnicians', 2, BLUE)],
+        'software and data skills, applied to sun, wind, batteries and the grid')
+    from svgkit import flowchart
+    flowchart([('Programming, data analysis, statistics', 'data'), ('Electricity and embedded systems (meters, inverters)', 'prog'),
+               ('IoT: devices that report from the field', 'prog'), ('Machine learning: forecasting and optimisation', 'prog'),
+               ('Control and operations research: running the grid', 'prog'), ('Energy systems themselves (not in the vault yet)', 'fixed')],
+              'tc-climate-route.svg', 'The route to climate tech: programming, data analysis and statistics, electricity and embedded systems, IoT, machine learning for forecasting, control and operations research, then energy systems (not in the vault yet)', OUT)
+
+
+def lesson23():
+    rows = [('software developers', 10, GREEN), ('QA analysts and testers', 6, BLUE),
+            ('systems administrators', -4, RED), ('computer programmers', -7, RED)]   # BLS 2025-35
+    assert [v for _, v, _ in rows] == sorted([v for _, v, _ in rows], reverse=True)
+    bars('tc-bls-losing.svg',
+         'US Bureau of Labor Statistics projections for 2025 to 2035: software developers grow 10%, QA analysts and testers 6%, while network and computer systems administrators shrink 4% and computer programmers 7%',
+         'Projected US job change, 2025 to 2035 (BLS)',
+         rows, unit='%', maxv=12, note='the jobs that only carry out instructions shrink; the ones that decide and design grow')
+    src = DOT_HEAD + """
+      a [label="systems administrator", fillcolor="#fee2e2"]; a2 [label="DevOps, cloud, SRE\\n(lesson 11)", fillcolor="#d1fae5"];
+      b [label="manual tester", fillcolor="#fee2e2"]; b2 [label="test automation, QA engineer,\\nAI evals (lesson 09)", fillcolor="#d1fae5"];
+      c [label="programmer who codes\\nto a written spec", fillcolor="#fee2e2"]; c2 [label="software engineer\\nwho designs (lesson 02)", fillcolor="#d1fae5"];
+      d [label="pure frontend developer", fillcolor="#fee2e2"]; d2 [label="design engineer or\\nfull-stack (lesson 03)", fillcolor="#d1fae5"];
+      a -> a2; b -> b2; c -> c2; d -> d2; }"""
+    save_dot(src, 'tc-moves.svg', 'Where people in shrinking jobs can move: systems administrator to DevOps, cloud or SRE; manual tester to test automation or AI evaluation; programmer to software engineer; pure frontend to design engineer or full-stack', OUT)
+
+
+def lesson24():
+    rows = [('data scientists', 35, GREEN), ('research scientists (AI)', 22, GREEN), ('information security', 21, GREEN),
+            ('industrial engineers', 12, BLUE), ('mechanical engineers', 11, BLUE), ('software developers', 10, BLUE),
+            ('hardware engineers', 9, BLUE), ('network architects', 8, BLUE), ('web developers, designers', 5, ORANGE),
+            ('database admins, architects', 4, ORANGE), ('systems administrators', -4, RED), ('computer programmers', -7, RED)]
+    assert [v for _, v, _ in rows] == sorted([v for _, v, _ in rows], reverse=True)
+    bars('tc-bls-all.svg',
+         'Every US Bureau of Labor Statistics projection used in this subject, 2025 to 2035: data scientists 35%, computer and information research scientists 22%, information security analysts 21%, industrial engineers 12%, mechanical engineers 11%, software developers 10%, hardware engineers 9%, network architects 8%, web developers and designers 5%, database administrators and architects 4%, systems administrators minus 4%, computer programmers minus 7%',
+         'Projected US job change, 2025 to 2035: all the BLS figures in this subject',
+         rows, unit='%', maxv=40, note='all jobs: 3%; all computer jobs: 6%; all engineers: 8%')
+    from svgkit import flowchart
+    flowchart([('Try three areas: one small project each (2-3 weeks)', 'data'), ('Pick the one that kept you curious', 'prog'),
+               ('Follow its route through the vault, in order', 'prog'), ('Build its proof project, finished and public', 'prog'),
+               ('Get the first job: often the software engineer door', 'prog'), ('Aim for senior: own work end to end', 'fixed')],
+              'tc-plan.svg', 'Making your plan: try three areas with one small project each, pick the one that kept you curious, follow its route through the vault, build its proof project, get the first job, then aim for senior', OUT)
+
+
 if __name__ == '__main__':
     lesson01()
     lesson02()
@@ -554,3 +652,8 @@ if __name__ == '__main__':
     lesson17()
     lesson18()
     lesson19()
+    lesson20()
+    lesson21()
+    lesson22()
+    lesson23()
+    lesson24()

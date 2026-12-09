@@ -48,10 +48,10 @@ Where the picture stops working: a building is finished one day. Software is nev
 ![One normal day for a software engineer: stand-up, coding with an AI assistant, reviewing a teammate's code, a meeting about the next feature, fixing a bug from a user](images/tc-swe-day.svg)
 
 1. **9:00, stand-up.** Ten minutes: what I did yesterday, what I'm doing today, what's blocking me.
-2. **9:30, build a feature.** Read the ticket, decide the design, write the code with an AI assistant, write the tests, check what the assistant produced.
+2. **9:30, build a feature.** Decide the design, write code and tests with an AI assistant, check its work.
 3. **13:00, review a teammate's change.** Is it correct? Is it safe? Will the next person understand it?
-4. **14:00, plan the next feature** with a product manager and a designer.
-5. **15:00, fix a bug** a user reported: reproduce it, find the cause, fix it, add a test so it can't come back.
+4. **14:00, plan the next feature** with product and design.
+5. **15:00, fix a user's bug**: reproduce, find the cause, fix, add a test.
 
 ## 1. A normal day: what it tells you
 <!-- bite: 26d0a950-1c39-421f-a289-f5aecffa08cd -->

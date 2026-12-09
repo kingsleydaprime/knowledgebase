@@ -1,0 +1,51 @@
+<svg role="img" width="422pt" height="362pt"
+ viewBox="0.00 0.00 422.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>The route to XR engineering: programming and vector maths, the game development core and 3D space, computer graphics, Three.js or a game engine, the 3D frame budget, then XR itself (not in the vault yet)</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 403.75,-344 403.75,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M358,-326C358,-326 27.75,-326 27.75,-326 21.75,-326 15.75,-320 15.75,-314 15.75,-314 15.75,-302 15.75,-302 15.75,-296 21.75,-290 27.75,-290 27.75,-290 358,-290 358,-290 364,-290 370,-296 370,-302 370,-302 370,-314 370,-314 370,-320 364,-326 358,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="192.88" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Programming Fundamentals, maths: vectors and matrices</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M327.62,-268C327.62,-268 58.12,-268 58.12,-268 52.12,-268 46.12,-262 46.12,-256 46.12,-256 46.12,-244 46.12,-244 46.12,-238 52.12,-232 58.12,-232 58.12,-232 327.62,-232 327.62,-232 333.62,-232 339.62,-238 339.62,-244 339.62,-244 339.62,-256 339.62,-256 339.62,-262 333.62,-268 327.62,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="192.88" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Game development core: loop, input, 3D space</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M192.88,-289.59C192.88,-286.56 192.88,-283.34 192.88,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="196.38,-280.11 192.88,-270.11 189.38,-280.11 196.38,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M323.5,-210C323.5,-210 62.25,-210 62.25,-210 56.25,-210 50.25,-204 50.25,-198 50.25,-198 50.25,-186 50.25,-186 50.25,-180 56.25,-174 62.25,-174 62.25,-174 323.5,-174 323.5,-174 329.5,-174 335.5,-180 335.5,-186 335.5,-186 335.5,-198 335.5,-198 335.5,-204 329.5,-210 323.5,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="192.88" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Computer graphics: transforms and rendering</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M192.88,-231.59C192.88,-228.56 192.88,-225.34 192.88,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="196.38,-222.11 192.88,-212.11 189.38,-222.11 196.38,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M348.62,-152C348.62,-152 37.12,-152 37.12,-152 31.12,-152 25.12,-146 25.12,-140 25.12,-140 25.12,-128 25.12,-128 25.12,-122 31.12,-116 37.12,-116 37.12,-116 348.62,-116 348.62,-116 354.62,-116 360.62,-122 360.62,-128 360.62,-128 360.62,-140 360.62,-140 360.62,-146 354.62,-152 348.62,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="192.88" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Three.js in the browser, or one engine: Unity or Unreal</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M192.88,-173.59C192.88,-170.56 192.88,-167.34 192.88,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="196.38,-164.11 192.88,-154.11 189.38,-164.11 196.38,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M296.07,-94C296.07,-94 89.68,-94 89.68,-94 83.68,-94 77.67,-88 77.67,-82 77.67,-82 77.67,-70 77.67,-70 77.67,-64 83.67,-58 89.67,-58 89.67,-58 296.07,-58 296.07,-58 302.07,-58 308.07,-64 308.07,-70 308.07,-70 308.07,-82 308.07,-82 308.07,-88 302.07,-94 296.07,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="192.88" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Performance: the 3D frame budget</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M192.88,-115.59C192.88,-112.56 192.88,-109.34 192.88,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="196.38,-106.11 192.88,-96.11 189.38,-106.11 196.38,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M373.75,-36C373.75,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 373.75,0 373.75,0 379.75,0 385.75,-6 385.75,-12 385.75,-12 385.75,-24 385.75,-24 385.75,-30 379.75,-36 373.75,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="192.88" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">XR itself: headsets, hand tracking, comfort (not in the vault yet)</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M192.88,-57.59C192.88,-54.56 192.88,-51.34 192.88,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="196.38,-48.11 192.88,-38.11 189.38,-48.11 196.38,-48.11"/>
+</g>
+</g>
+</svg>

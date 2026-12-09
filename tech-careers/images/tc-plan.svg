@@ -1,0 +1,51 @@
+<svg role="img" width="357pt" height="362pt"
+ viewBox="0.00 0.00 357.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>Making your plan: try three areas with one small project each, pick the one that kept you curious, follow its route through the vault, build its proof project, get the first job, then aim for senior</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 338.5,-344 338.5,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M308.5,-326C308.5,-326 12,-326 12,-326 6,-326 0,-320 0,-314 0,-314 0,-302 0,-302 0,-296 6,-290 12,-290 12,-290 308.5,-290 308.5,-290 314.5,-290 320.5,-296 320.5,-302 320.5,-302 320.5,-314 320.5,-314 320.5,-320 314.5,-326 308.5,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="160.25" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Try three areas: one small project each (2&#45;3 weeks)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M263.45,-268C263.45,-268 57.05,-268 57.05,-268 51.05,-268 45.05,-262 45.05,-256 45.05,-256 45.05,-244 45.05,-244 45.05,-238 51.05,-232 57.05,-232 57.05,-232 263.45,-232 263.45,-232 269.45,-232 275.45,-238 275.45,-244 275.45,-244 275.45,-256 275.45,-256 275.45,-262 269.45,-268 263.45,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="160.25" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Pick the one that kept you curious</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M160.25,-289.59C160.25,-286.56 160.25,-283.34 160.25,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="163.75,-280.11 160.25,-270.11 156.75,-280.11 163.75,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M279.25,-210C279.25,-210 41.25,-210 41.25,-210 35.25,-210 29.25,-204 29.25,-198 29.25,-198 29.25,-186 29.25,-186 29.25,-180 35.25,-174 41.25,-174 41.25,-174 279.25,-174 279.25,-174 285.25,-174 291.25,-180 291.25,-186 291.25,-186 291.25,-198 291.25,-198 291.25,-204 285.25,-210 279.25,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="160.25" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Follow its route through the vault, in order</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M160.25,-231.59C160.25,-228.56 160.25,-225.34 160.25,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="163.75,-222.11 160.25,-212.11 156.75,-222.11 163.75,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M278.88,-152C278.88,-152 41.62,-152 41.62,-152 35.62,-152 29.62,-146 29.62,-140 29.62,-140 29.62,-128 29.62,-128 29.62,-122 35.62,-116 41.62,-116 41.62,-116 278.88,-116 278.88,-116 284.88,-116 290.88,-122 290.88,-128 290.88,-128 290.88,-140 290.88,-140 290.88,-146 284.88,-152 278.88,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="160.25" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Build its proof project, finished and public</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M160.25,-173.59C160.25,-170.56 160.25,-167.34 160.25,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="163.75,-164.11 160.25,-154.11 156.75,-164.11 163.75,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M301.75,-94C301.75,-94 18.75,-94 18.75,-94 12.75,-94 6.75,-88 6.75,-82 6.75,-82 6.75,-70 6.75,-70 6.75,-64 12.75,-58 18.75,-58 18.75,-58 301.75,-58 301.75,-58 307.75,-58 313.75,-64 313.75,-70 313.75,-70 313.75,-82 313.75,-82 313.75,-88 307.75,-94 301.75,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="160.25" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Get the first job: often the software engineer door</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M160.25,-115.59C160.25,-112.56 160.25,-109.34 160.25,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="163.75,-106.11 160.25,-96.11 156.75,-106.11 163.75,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M263.45,-36C263.45,-36 57.05,-36 57.05,-36 51.05,-36 45.05,-30 45.05,-24 45.05,-24 45.05,-12 45.05,-12 45.05,-6 51.05,0 57.05,0 57.05,0 263.45,0 263.45,0 269.45,0 275.45,-6 275.45,-12 275.45,-12 275.45,-24 275.45,-24 275.45,-30 269.45,-36 263.45,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="160.25" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Aim for senior: own work end to end</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M160.25,-57.59C160.25,-54.56 160.25,-51.34 160.25,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="163.75,-48.11 160.25,-38.11 156.75,-48.11 163.75,-48.11"/>
+</g>
+</g>
+</svg>
