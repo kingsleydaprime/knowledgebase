@@ -127,7 +127,7 @@ RooftopRunner/
 ## Check your understanding
 <!-- bite: a90a3535-cdb4-45fa-af23-3798b6bcf042 -->
 
-1. <!-- q: mcq id="@@" -->
+1. <!-- q: mcq id="a28a9c0d" -->
    Rooftop Runner is a 2D game. Which plugin gives Unreal its 2D sprites and tile maps?
 
    - [x] Paper2D
@@ -141,7 +141,7 @@ RooftopRunner/
 
    </details>
 
-2. <!-- q: mcq id="@@" -->
+2. <!-- q: mcq id="c9a03da2" -->
    Which way is up in Unreal, and in what unit?
 
    - [x] z is up, in centimetres
@@ -155,7 +155,7 @@ RooftopRunner/
 
    </details>
 
-3. <!-- q: mcq id="@@" -->
+3. <!-- q: mcq id="9902eaf8" -->
    Why will Rooftop Runner's itch.io page be a download, not a game in the browser?
 
    - [x] Unreal 5 doesn't build games for the web

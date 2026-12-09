@@ -131,7 +131,7 @@ rooftop-runner/
 ## Check your understanding
 <!-- bite: 6708693a-9e68-459f-a712-dc08193c2ffd -->
 
-1. <!-- q: mcq id="@@" -->
+1. <!-- q: mcq id="4666058d" -->
    A build fails with "undefined reference to InitWindow", though `raylib.h` was found. Which step failed?
 
    - [x] Linking
@@ -145,7 +145,7 @@ rooftop-runner/
 
    </details>
 
-2. <!-- q: mcq id="@@" -->
+2. <!-- q: mcq id="9da6af25" -->
    What does `pkg-config --cflags --libs raylib` do?
 
    - [x] Prints the flags that tell the compiler and linker where raylib is
@@ -159,7 +159,7 @@ rooftop-runner/
 
    </details>
 
-3. <!-- q: mcq id="@@" -->
+3. <!-- q: mcq id="bf9ebbf2" -->
    `make` says "missing separator". What's the likeliest cause?
 
    - [x] The command line under the target starts with spaces instead of a tab

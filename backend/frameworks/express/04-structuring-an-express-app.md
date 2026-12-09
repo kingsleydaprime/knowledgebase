@@ -4,7 +4,7 @@ id: 7ecdcbeb-eb8c-4869-bca1-1a04a9dbeea8
 
 # Structuring an Express App
 
-**Structuring an app means deciding which code goes in which file, so that each file has one job and you can find, change and test things without reading everything.** Express doesn't decide this for you. It will run a 2,000-line `server.ts` just as happily as a tidy project, so the structure is your job, and the earlier you do it, the cheaper it is.
+Everything we've built lives in one `server.ts`, and it's getting crowded. Express will happily run it like that forever. So how should the code be split up, and who decides? In Express, you do.
 
 ## Before you start
 <!-- bite: ac0e09b3-add9-41cc-990b-f6f9e41d664c -->
@@ -16,6 +16,13 @@ After this lesson you will be able to:
 1. Split an Express app into feature folders.
 2. Explain the job of a route file, a service and a repository, and keep each to its job.
 3. Separate "build the app" (`app.ts`) from "start the app" (`server.ts`), and say why that matters.
+
+## What structuring an app is
+<!-- bite: cfb577e0-fa7b-4a7a-ad9e-f6a4d5a427c9 -->
+
+**Structuring an app means deciding which code goes in which file, so that each file has one job and you can find, change and test things without reading everything.** Express doesn't decide this for you. It will run a 2,000-line `server.ts` just as happily as a tidy project, so the structure is your job, and the earlier you do it, the cheaper it is.
+
+In this lesson Mama Put API gets feature folders (`menu/`, `orders/`), three layers in each (routes, service, repository), and two files where there was one: `app.ts` builds the app and `server.ts` starts it.
 
 ## Where we stopped
 <!-- bite: 1c52df2a-9820-45c0-928c-32a8707a05a0 -->
@@ -51,6 +58,13 @@ When Mama buys a bigger freezer, only the storekeeper's job changes. The waiter 
 5. **Feature folder**: This is one folder per part of the business (`menu/`, `orders/`), holding that feature's route file, service and repository together.
 
 [[backend/04-structuring-a-backend/01-layers-1/index|Layers: Controllers, Services, Repositories]] explains these ideas for any framework. Here we do them the Express way.
+
+## Seeing the layers
+<!-- bite: 28e322c8-7f9d-4064-bb94-c7a4adbf0d74 -->
+
+Here are the three layers for the menu. Each one only calls the one below it, and only the bottom one knows where the dishes are really kept.
+
+![Three layers: app.ts puts middleware and routers in order; menu.routes.ts is the waiter, which reads req, picks the status and sends res; menu.service.ts is the cook, with the business rules and no req or res; menu.repository.ts is the storekeeper, which saves and fetches from an array today and PostgreSQL in lesson 08](../../images/ex-layers.svg)
 
 ## The shape we're aiming for
 <!-- bite: f7860a9d-441e-4ec2-9143-ae5794b457f8 -->
@@ -303,7 +317,7 @@ ordersRouter.post("/", async (req, res) => {
 
 `422 Unprocessable Content` means "I understood your request, but I can't do it": the dish exists but the pot is finished.
 
-The handlers are `async` now, because services return promises. In **Express 5**, if an async handler throws or its promise rejects, Express passes the error to your error handler for you. In Express 4 it didn't: the request just hung. That's one of the main reasons to use Express 5, and we lean on it in [[backend/frameworks/express/07-errors|lesson 7]].
+The handlers are `async` now, because services return promises. In **Express 5**, if an async handler throws or its promise rejects, Express passes the error to your error handler for you. In Express 4 it didn't: the request just hung. That's one of the main reasons to use Express 5, and we lean on it in [[backend/frameworks/express/07-errors-1|lesson 07]].
 
 ## Building the app vs starting it
 <!-- bite: 9b082a72-8b88-4992-9438-6eb5390c799f -->
@@ -354,6 +368,12 @@ And `app.ts` now reads like a table of contents. A new teammate can open it and 
 4. **`Dish | null`**: The `|` means "or". `Promise<Dish | null>` says "you'll get a Dish, or `null` if there isn't one", so TypeScript makes the caller deal with the missing case.
 5. **`?? null`**: `a ?? b` means "use `a`, unless it's `null` or `undefined`, then use `b`". `find` gives `undefined` when nothing matches; we turn that into `null` so the repository always answers in one way.
 6. **`{ id: String(nextId++), ...input, available: true }`**: The `...` is the **spread** operator. It copies every field of `input` into the new object. So this is "a new object with an id, everything from input, and available set to true".
+
+## The TypeScript in this lesson, continued
+<!-- bite: 64bfcdbc-df9e-432f-87cd-dc8b7644fa03 -->
+
+The rest of the TypeScript this lesson used.
+
 7. **`Object.assign(dish, changes)`**: This copies the fields of `changes` onto the existing `dish`, changing it in place.
 8. **`"pending" | "ready" | "collected"`**: A type made of exact text values. An `OrderStatus` can only ever be one of those three words; `"cooking"` would be an error. This is called a **union of literal types**.
 9. **The `PlaceOrderResult` type**: `{ ok: true; order: Order } | { ok: false; reason: ... }` says the result is one of two shapes. After you check `if (!result.ok)`, TypeScript *knows* you're holding the failure shape and lets you read `result.reason`; in the other branch it lets you read `result.order`. This pattern is called a **discriminated union**, and `ok` is the field that tells the shapes apart.
@@ -372,18 +392,67 @@ And `app.ts` now reads like a table of contents. A new teammate can open it and 
 ## Check your understanding
 <!-- bite: 96563bf9-cda8-4f27-868a-c64a0249abb5 -->
 
-1. Mama decides orders over 10 plates get 10% off. Which file changes?
-2. Lesson 8 replaces the menu array with PostgreSQL. Which files change?
-3. Why does the orders service return `{ ok: false, reason: "dish-unavailable" }` instead of calling `res.status(422)`?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: mcq id="a3df7c5f" -->
+   Mama decides orders over 10 plates get 10% off. In an app with feature folders and three layers, which file changes?
 
-1. Only `orders.service.ts`. It's a business rule.
-2. Only `menu.repository.ts`. Because it was async from the start, the service and routes don't change.
-3. Because a service doesn't know about HTTP. It says what went wrong in business words. The route file decides that "unavailable" means 422. The same service could be called from a test or a job where there's no response at all.
+   - [x] `orders/orders.service.ts`
+   - [ ] `orders/orders.routes.ts`
+   - [ ] `orders/orders.repository.ts`
+   - [ ] `app.ts`
 
-</details>
+   <details><summary>Answer</summary>
+
+   It's a business rule, and business rules live in the service.
+
+   </details>
+
+2. <!-- q: mcq id="739ee47d" -->
+   The menu moves from an in-memory array to PostgreSQL. The repository's functions were `async` from the start. Which file has to change?
+
+   - [x] Only `menu/menu.repository.ts`
+   - [ ] The repository and the service
+   - [ ] The repository, the service and the routes
+   - [ ] Every file that mentions a dish
+
+   <details><summary>Answer</summary>
+
+   Only the storekeeper changes. Because the repository already returned promises, the service and routes don't notice the difference.
+
+   </details>
+
+3. <!-- q: open id="4e1f1d81" -->
+   An orders service finds the dish is finished. Why should it return `{ ok: false, reason: "dish-unavailable" }` instead of calling `res.status(422)`?
+
+   <details><summary>Answer</summary>
+
+   A service doesn't know about HTTP. It says what went wrong in business words, and the route file decides that "unavailable" means 422. The same service can then be called from a test or a background job, where there's no response at all.
+
+   </details>
+
+4. <!-- q: mcq id="3d0a8886" -->
+   Why does `app.ts` export `createApp()` without calling `listen`, leaving that to `server.ts`?
+
+   - [x] So tests can build the app and send it requests without opening a real port
+   - [ ] Because Express can't listen from inside a function
+   - [ ] So the app starts faster
+   - [ ] Because `listen` must be in a file called `server.ts`
+
+   <details><summary>Answer</summary>
+
+   Building and starting are separate jobs. A test calls `createApp()` and sends fake requests: no port, no network, no "port already in use".
+
+   </details>
+
+5. <!-- q: gap id="75d3d75c" answers="feature" -->
+   Folders like `menu/` and `orders/`, each holding its own routes, service and repository, are called ___ folders.
+
+   <details><summary>Answer</summary>
+
+   Feature folders. When Mama says "change how orders work", everything you need is in `orders/`.
+
+   </details>
 
 ## Practice
 <!-- bite: a125f03f-22cc-4a1a-86ac-0a53a7280466 -->
@@ -428,12 +497,13 @@ Each file now has one job. Only `*.routes.ts`, `app.ts` and `shared/` import Exp
 
 Each file now has one job: routes talk HTTP, services hold rules, repositories hold data, and `app.ts` puts them in order.
 
-But look at this line in `orders.service.ts`: `import { menuService } from "../menu/menu.service.ts"`. The orders service grabs its own dependencies. So in a test, how do you give it a fake menu? Or in lesson 8, a repository that needs a database connection? You'd have to change the imports. The fix is to *hand* each piece what it needs instead of letting it grab, and that's wiring dependencies, the next lesson.
+But look at this line in `orders.service.ts`: `import { menuService } from "../menu/menu.service.ts"`. The orders service grabs its own dependencies. So in a test, how do you give it a fake menu? Or in lesson 8, a repository that needs a database connection? You'd have to change the imports. The fix is to *hand* each piece what it needs instead of letting it grab.
+
+**Next:** [[backend/frameworks/express/05-wiring-dependencies|Wiring Dependencies]]. Each piece receives what it needs, and one place at startup builds them all.
 
 ## Related
 <!-- bite: cb863691-9df8-422f-a7cd-c46d5c4206d7 -->
 
-- [[backend/frameworks/express/05-wiring-dependencies|Next: Wiring Dependencies]]
 - [[backend/04-structuring-a-backend/01-layers-1/index|Layers: Controllers, Services, Repositories]]
 - [[backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index|Organising by Layer vs by Feature]]
 

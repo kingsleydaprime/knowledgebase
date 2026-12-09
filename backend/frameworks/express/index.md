@@ -8,7 +8,7 @@
 
 The whole subject builds **one** app, a step at a time: **Mama Put API**, the backend for a roadside food seller whose customers now order on their phones.
 
-It starts in lesson 1 as a server that answers "Mama Put is open!". By lesson 29 it's a production system:
+Lesson 00 installs everything. From lesson 01 the app starts as a server that answers "Mama Put is open!", and by the last lesson it's a production system:
 
 1. A main API with a menu, orders, customer accounts and kitchen-staff roles, stored in PostgreSQL.
 2. A well-designed API: one response shape everywhere, pagination, filtering, searching, sorting and field selection, two versions running side by side, and OpenAPI docs.
@@ -20,16 +20,22 @@ Every lesson ends with **your project so far** (the folder tree and what each fi
 
 ## Lessons
 
+**Getting set up**
+
+- [[backend/frameworks/express/00-installing-and-setting-up-express|00 — Installing and Setting Up Express]]: Node, an editor and curl, the `mama-put-api` project with Express and TypeScript, and Docker with the PostgreSQL image, each with a check that it works.
+
 **Part 1: the core backend**
 
-1. [[backend/frameworks/express/01-what-express-is-and-a-first-app|01 — What Express Is, and Your First App]]: setting up the project and following one request from start to finish.
+1. [[backend/frameworks/express/01-what-express-is-and-a-first-app|01 — Your First Express App]]: what Express is, why it exists, and following one request from start to finish.
 2. [[backend/frameworks/express/02-routing|02 — Routing]]: REST resources, methods, path parameters, query parameters, bodies, status codes and `express.Router()`.
 3. [[backend/frameworks/express/03-middleware|03 — Middleware]]: the chain, `next()`, why order is behaviour, and the 404 and error handlers.
 4. [[backend/frameworks/express/04-structuring-an-express-app|04 — Structuring an Express App]]: feature folders, routes, services and repositories, and `app.ts` versus `server.ts`.
 5. [[backend/frameworks/express/05-wiring-dependencies|05 — Wiring Dependencies]]: factory functions, a composition root, and a first test with a fake.
-6. [[backend/frameworks/express/06-validation|06 — Input Validation]]: checking body, path parameters and query parameters with zod at the door, and the line between validation and business rules.
-7. [[backend/frameworks/express/07-errors|07 — Errors and Structured Responses]]: the `{ data, meta }` envelope, problem details for errors, request IDs, and one central error handler.
-8. [[backend/frameworks/express/08-data-with-postgres|08 — Data with PostgreSQL]]: `pg`, a connection pool, migrations, SQL injection, and a transaction so the last plate goes to one customer.
+6. [[backend/frameworks/express/06-validation-1|06 — Input Validation 1: Schemas with zod]]: describing good input, stripping unknown fields, coercing URL text, and one schema giving one type.
+7. [[backend/frameworks/express/06-validation-2|06 — Input Validation 2: Checking Every Request]]: a `validate` helper, a 400 that lists every problem, and the line between validation (400) and business rules (422).
+8. [[backend/frameworks/express/07-errors-1|07 — Errors and Structured Responses 1: One Shape, in Business Words]]: the `{ data, meta }` envelope, problem details, and services that throw `AppError`s with kinds instead of statuses.
+9. [[backend/frameworks/express/07-errors-2|07 — Errors and Structured Responses 2: One Error Handler]]: request IDs, one error handler with three doors, and `{ data }` on every success.
+10. [[backend/frameworks/express/08-data-with-postgres|08 — Data with PostgreSQL]]: `pg`, a connection pool, migrations, SQL injection, and a transaction so the last plate goes to one customer.
 
 **Part 2: designing the API properly**
 
@@ -87,4 +93,4 @@ Every lesson ends with **your project so far** (the folder tree and what each fi
 
 ## About this subject
 
-Written for Express 5 and Node.js 23.6 or later, which runs TypeScript directly with no build step. All 29 lessons were written in November 2026. Until November 2026 Express shared a subject with Node.js and NestJS, and it had only one note.
+Written for Express 5 and Node.js 23.6 or later (24 LTS recommended), which runs TypeScript directly with no build step. All 29 lessons were written in November 2026. **Being brought to the vault standard (from 2026-12-09):** a set-up lesson 00, pictures from `scripts/diagrams/backend_express.py`, tagged quizzes and a Next hand-off in every lesson, long lessons split into parts, and the missing Mama Put steps added so the project touches every concept in [[backend/index|Backend]]. Done so far: 00–07 (06 and 07 split into two parts each). File numbers are temporary until the whole subject is done, then everything is renumbered once. Until November 2026 Express shared a subject with Node.js and NestJS, and it had only one note.

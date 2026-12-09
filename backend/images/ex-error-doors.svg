@@ -1,0 +1,78 @@
+<svg role="img" width="677pt" height="383pt"
+ viewBox="0.00 0.00 677.00 383.00" xmlns="http://www.w3.org/2000/svg">
+<title>The error handler has three doors in order: an AppError becomes a problem with its status, a body parser error becomes 400 malformed-json or 413 body-too-large, and anything else is logged in full and answered 500 with only the request ID</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 365.07)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-365.07 659.22,-365.07 659.22,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M499.47,-347.07C499.47,-347.07 373.62,-347.07 373.62,-347.07 367.62,-347.07 361.62,-341.07 361.62,-335.07 361.62,-335.07 361.62,-321.99 361.62,-321.99 361.62,-315.99 367.62,-309.99 373.62,-309.99 373.62,-309.99 499.47,-309.99 499.47,-309.99 505.47,-309.99 511.47,-315.99 511.47,-321.99 511.47,-321.99 511.47,-335.07 511.47,-335.07 511.47,-341.07 505.47,-347.07 499.47,-347.07"/>
+<text xml:space="preserve" text-anchor="middle" x="436.55" y="-329.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">anything thrown</text>
+<text xml:space="preserve" text-anchor="middle" x="436.55" y="-316.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">or passed to next(err)</text>
+</g>
+<g id="node2" class="node">
+<polygon fill="#fff7ed" stroke="#1f2933" stroke-width="1.3" points="436.55,-276.99 291.41,-258.99 436.55,-240.99 581.69,-258.99 436.55,-276.99"/>
+<text xml:space="preserve" text-anchor="middle" x="436.55" y="-253.39" font-family="Helvetica,Arial,sans-serif" font-size="13.00">headers already sent?</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M436.55,-309.43C436.55,-302.4 436.55,-294.2 436.55,-286.52"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="439.35,-286.72 436.55,-278.72 433.75,-286.72 439.35,-286.72"/>
+</g>
+<g id="node3" class="node">
+<polygon fill="#fff7ed" stroke="#1f2933" stroke-width="1.3" points="307.55,-197.2 149.78,-179.2 307.55,-161.2 465.32,-179.2 307.55,-197.2"/>
+<text xml:space="preserve" text-anchor="middle" x="307.55" y="-173.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">err instanceof AppError?</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M412.29,-243.36C391.88,-231.05 362.51,-213.35 340.07,-199.81"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="341.74,-197.55 333.44,-195.81 338.84,-202.34 341.74,-197.55"/>
+<text xml:space="preserve" text-anchor="middle" x="385.77" y="-214.54" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+</g>
+<g id="node5" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M629.22,-197.74C629.22,-197.74 501.87,-197.74 501.87,-197.74 495.87,-197.74 489.87,-191.74 489.87,-185.74 489.87,-185.74 489.87,-172.66 489.87,-172.66 489.87,-166.66 495.87,-160.66 501.87,-160.66 501.87,-160.66 629.22,-160.66 629.22,-160.66 635.22,-160.66 641.22,-166.66 641.22,-172.66 641.22,-172.66 641.22,-185.74 641.22,-185.74 641.22,-191.74 635.22,-197.74 629.22,-197.74"/>
+<text xml:space="preserve" text-anchor="middle" x="565.55" y="-180.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">next(err): Express</text>
+<text xml:space="preserve" text-anchor="middle" x="565.55" y="-166.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">closes the connection</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M460.81,-243.36C479.58,-232.04 505.92,-216.16 527.48,-203.15"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="528.79,-205.64 534.19,-199.11 525.9,-200.84 528.79,-205.64"/>
+<text xml:space="preserve" text-anchor="middle" x="517.02" y="-214.54" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node4" class="node">
+<polygon fill="#fff7ed" stroke="#1f2933" stroke-width="1.3" points="188.55,-116.87 64.46,-98.87 188.55,-80.87 312.64,-98.87 188.55,-116.87"/>
+<text xml:space="preserve" text-anchor="middle" x="188.55" y="-93.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">body parser error?</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M284.89,-163.28C265.96,-150.82 238.82,-132.96 218.17,-119.37"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="219.81,-117.1 211.59,-115.04 216.73,-121.77 219.81,-117.1"/>
+<text xml:space="preserve" text-anchor="middle" x="261.17" y="-134.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M502.97,-117.41C502.97,-117.41 350.12,-117.41 350.12,-117.41 344.12,-117.41 338.12,-111.41 338.12,-105.41 338.12,-105.41 338.12,-92.33 338.12,-92.33 338.12,-86.33 344.12,-80.33 350.12,-80.33 350.12,-80.33 502.97,-80.33 502.97,-80.33 508.97,-80.33 514.97,-86.33 514.97,-92.33 514.97,-92.33 514.97,-105.41 514.97,-105.41 514.97,-111.41 508.97,-117.41 502.97,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="426.55" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">door 1: problem</text>
+<text xml:space="preserve" text-anchor="middle" x="426.55" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">STATUS[kind], code, detail</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M330.21,-163.28C347.4,-151.97 371.35,-136.2 391.07,-123.22"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="392.54,-125.61 397.69,-118.87 389.47,-120.93 392.54,-125.61"/>
+<text xml:space="preserve" text-anchor="middle" x="382.42" y="-134.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node7" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M173.1,-37.08C173.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 173.1,0 173.1,0 179.1,0 185.1,-6 185.1,-12 185.1,-12 185.1,-25.08 185.1,-25.08 185.1,-31.08 179.1,-37.08 173.1,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="92.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">door 2: 400 malformed&#45;json</text>
+<text xml:space="preserve" text-anchor="middle" x="92.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">or 413 body&#45;too&#45;large</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M170.49,-83.14C156.74,-71.91 137.53,-56.24 121.62,-43.26"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="123.71,-41.35 115.74,-38.46 120.17,-45.69 123.71,-41.35"/>
+<text xml:space="preserve" text-anchor="middle" x="154.55" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node8" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M347.47,-37.08C347.47,-37.08 221.62,-37.08 221.62,-37.08 215.62,-37.08 209.62,-31.08 209.62,-25.08 209.62,-25.08 209.62,-12 209.62,-12 209.62,-6 215.62,0 221.62,0 221.62,0 347.47,0 347.47,0 353.47,0 359.47,-6 359.47,-12 359.47,-12 359.47,-25.08 359.47,-25.08 359.47,-31.08 353.47,-37.08 347.47,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="284.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">door 3: log everything</text>
+<text xml:space="preserve" text-anchor="middle" x="284.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">500 + requestId only</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M206.61,-83.14C220.36,-71.91 239.57,-56.24 255.48,-43.26"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="256.93,-45.69 261.36,-38.46 253.39,-41.35 256.93,-45.69"/>
+<text xml:space="preserve" text-anchor="middle" x="248.3" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+</g>
+</g>
+</svg>

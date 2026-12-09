@@ -521,7 +521,7 @@ Now look at how all of this runs: four terminals, Postgres, two Redis servers, J
 <!-- bite: cb89c7a8-61ff-43fa-b73e-c9cf7517ee90 -->
 
 - [[backend/frameworks/express/28-production-config-and-docker|Next: Production Config and Docker]]
-- [[backend/frameworks/express/07-errors|Errors and Structured Responses]] — where the request id started
+- [[backend/frameworks/express/07-errors-2|Errors and Structured Responses]] — where the request id started
 - [[backend/frameworks/express/10-versioning|Versioning]] — the v1 traffic number that decides its sunset
 - [[backend/08-cross-cutting/index|Cross-cutting Concerns]] — logging, metrics and tracing in any framework
 

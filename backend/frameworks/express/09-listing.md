@@ -78,7 +78,7 @@ And the answer always looks like this:
 }
 ```
 
-That's the `{ data, meta }` envelope from [[backend/frameworks/express/07-errors|lesson 7]] earning its keep: there's a place for paging information that doesn't get mixed up with the dishes.
+That's the `{ data, meta }` envelope from [[backend/frameworks/express/07-errors-1|lesson 07]] earning its keep: there's a place for paging information that doesn't get mixed up with the dishes.
 
 ## Step 2: validate the menu's query
 <!-- bite: 37cc5fa2-1f23-45d6-a76d-cf59713eacc1 -->

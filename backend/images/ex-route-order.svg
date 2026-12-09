@@ -1,0 +1,74 @@
+<svg role="img" width="683pt" height="264pt"
+ viewBox="0.00 0.00 683.00 264.00" xmlns="http://www.w3.org/2000/svg">
+<title>Route order: with /menu/:id first, GET /menu/specials runs the one-dish handler with id "specials" and gets 404; with the fixed path first, specials answers and /menu/2 still reaches :id</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 245.66)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-245.66 665,-245.66 665,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="8,-8 8,-219.66 339,-219.66 339,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="173.5" y="-203.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Wrong order</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#059669" points="348,-8 348,-219.66 639,-219.66 639,-8 348,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="493.5" y="-203.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Right order</text>
+</g>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M235.43,-190.16C235.43,-190.16 118.57,-190.16 118.57,-190.16 112.57,-190.16 106.58,-184.16 106.58,-178.16 106.58,-178.16 106.58,-166.16 106.58,-166.16 106.58,-160.16 112.58,-154.16 118.58,-154.16 118.58,-154.16 235.43,-154.16 235.43,-154.16 241.43,-154.16 247.43,-160.16 247.43,-166.16 247.43,-166.16 247.43,-178.16 247.43,-178.16 247.43,-184.16 241.43,-190.16 235.43,-190.16"/>
+<text xml:space="preserve" text-anchor="middle" x="177" y="-166.56" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /menu/specials</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M225.68,-122.16C225.68,-122.16 128.32,-122.16 128.32,-122.16 122.33,-122.16 116.33,-116.16 116.33,-110.16 116.33,-110.16 116.33,-97.08 116.33,-97.08 116.33,-91.08 122.33,-85.08 128.32,-85.08 128.32,-85.08 225.68,-85.08 225.68,-85.08 231.68,-85.08 237.68,-91.08 237.68,-97.08 237.68,-97.08 237.68,-110.16 237.68,-110.16 237.68,-116.16 231.68,-122.16 225.68,-122.16"/>
+<text xml:space="preserve" text-anchor="middle" x="177" y="-104.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. GET /menu/:id</text>
+<text xml:space="preserve" text-anchor="middle" x="177" y="-91.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">id = &quot;specials&quot;</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M177,-153.68C177,-146.96 177,-139.13 177,-131.72"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="179.8,-132.2 177,-124.2 174.2,-132.2 179.8,-132.2"/>
+</g>
+<g id="node3" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M159.93,-53.08C159.93,-53.08 28.07,-53.08 28.07,-53.08 22.07,-53.08 16.08,-47.08 16.08,-41.08 16.08,-41.08 16.08,-28 16.08,-28 16.08,-22 22.08,-16 28.08,-16 28.08,-16 159.93,-16 159.93,-16 165.93,-16 171.93,-22 171.93,-28 171.93,-28 171.93,-41.08 171.93,-41.08 171.93,-47.08 165.93,-53.08 159.93,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="94" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00" fill="#6b7280">2. GET /menu/specials</text>
+<text xml:space="preserve" text-anchor="middle" x="94" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00" fill="#6b7280">never reached</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#9ca3af" stroke-dasharray="5,2" d="M154.76,-84.64C145.17,-76.9 133.83,-67.73 123.56,-59.43"/>
+<polygon fill="#9ca3af" stroke="#9ca3af" points="125.46,-57.37 117.48,-54.52 121.94,-61.72 125.46,-57.37"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M319.05,-52.54C319.05,-52.54 208.95,-52.54 208.95,-52.54 202.95,-52.54 196.95,-46.54 196.95,-40.54 196.95,-40.54 196.95,-28.54 196.95,-28.54 196.95,-22.54 202.95,-16.54 208.95,-16.54 208.95,-16.54 319.05,-16.54 319.05,-16.54 325.05,-16.54 331.05,-22.54 331.05,-28.54 331.05,-28.54 331.05,-40.54 331.05,-40.54 331.05,-46.54 325.05,-52.54 319.05,-52.54"/>
+<text xml:space="preserve" text-anchor="middle" x="264" y="-28.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">404 Dish not found</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M200.31,-84.64C210.62,-76.7 222.87,-67.25 233.86,-58.78"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="235.4,-61.13 240.02,-54.03 231.98,-56.69 235.4,-61.13"/>
+</g>
+<g id="node5" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M551.42,-190.16C551.42,-190.16 434.57,-190.16 434.57,-190.16 428.57,-190.16 422.57,-184.16 422.57,-178.16 422.57,-178.16 422.57,-166.16 422.57,-166.16 422.57,-160.16 428.57,-154.16 434.57,-154.16 434.57,-154.16 551.42,-154.16 551.42,-154.16 557.42,-154.16 563.42,-160.16 563.42,-166.16 563.42,-166.16 563.42,-178.16 563.42,-178.16 563.42,-184.16 557.42,-190.16 551.42,-190.16"/>
+<text xml:space="preserve" text-anchor="middle" x="493" y="-166.56" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /menu/specials</text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M558.92,-121.62C558.92,-121.62 427.07,-121.62 427.07,-121.62 421.07,-121.62 415.07,-115.62 415.07,-109.62 415.07,-109.62 415.07,-97.62 415.07,-97.62 415.07,-91.62 421.07,-85.62 427.07,-85.62 427.07,-85.62 558.92,-85.62 558.92,-85.62 564.92,-85.62 570.92,-91.62 570.92,-97.62 570.92,-97.62 570.92,-109.62 570.92,-109.62 570.92,-115.62 564.92,-121.62 558.92,-121.62"/>
+<text xml:space="preserve" text-anchor="middle" x="493" y="-98.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. GET /menu/specials</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M493,-153.68C493,-146.93 493,-139.06 493,-131.62"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="495.8,-131.73 493,-123.73 490.2,-131.73 495.8,-131.73"/>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M474.18,-53.08C474.18,-53.08 367.82,-53.08 367.82,-53.08 361.82,-53.08 355.82,-47.08 355.82,-41.08 355.82,-41.08 355.82,-28 355.82,-28 355.82,-22 361.82,-16 367.82,-16 367.82,-16 474.18,-16 474.18,-16 480.18,-16 486.18,-22 486.18,-28 486.18,-28 486.18,-41.08 486.18,-41.08 486.18,-47.08 480.18,-53.08 474.18,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="421" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. GET /menu/:id</text>
+<text xml:space="preserve" text-anchor="middle" x="421" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(still gets /menu/2)</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#9ca3af" stroke-dasharray="5,2" d="M474.08,-85C465.86,-77.34 456.1,-68.24 447.2,-59.95"/>
+<polygon fill="#9ca3af" stroke="#9ca3af" points="449.16,-57.95 441.4,-54.55 445.34,-62.05 449.16,-57.95"/>
+</g>
+<g id="node8" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M618.55,-52.54C618.55,-52.54 523.45,-52.54 523.45,-52.54 517.45,-52.54 511.45,-46.54 511.45,-40.54 511.45,-40.54 511.45,-28.54 511.45,-28.54 511.45,-22.54 517.45,-16.54 523.45,-16.54 523.45,-16.54 618.55,-16.54 618.55,-16.54 624.55,-16.54 630.55,-22.54 630.55,-28.54 630.55,-28.54 630.55,-40.54 630.55,-40.54 630.55,-46.54 624.55,-52.54 618.55,-52.54"/>
+<text xml:space="preserve" text-anchor="middle" x="571" y="-28.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200 the specials</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M513.49,-85C522.72,-77.06 533.74,-67.58 543.66,-59.05"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="545.26,-61.37 549.5,-54.03 541.6,-57.13 545.26,-61.37"/>
+</g>
+</g>
+</svg>

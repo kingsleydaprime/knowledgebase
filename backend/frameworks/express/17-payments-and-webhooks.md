@@ -183,7 +183,7 @@ export type ErrorKind =
   | "upstream";       // a service we depend on failed
 ```
 
-and in the error handler's table, `upstream: 502`. TypeScript won't compile until you add it, thanks to `Record<ErrorKind, number>` from [[backend/frameworks/express/07-errors|lesson 7]].
+and in the error handler's table, `upstream: 502`. TypeScript won't compile until you add it, thanks to `Record<ErrorKind, number>` from [[backend/frameworks/express/07-errors-2|lesson 7]].
 
 Now `src/payments/paystack.ts`:
 

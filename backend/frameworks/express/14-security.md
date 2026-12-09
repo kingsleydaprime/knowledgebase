@@ -202,7 +202,7 @@ Every limit is a promise about what the server will put up with. Write them down
 app.use(express.json({ limit: "20kb" }));
 ```
 
-A bigger body gets the 413 problem from [[backend/frameworks/express/07-errors|lesson 7]], before any of our code runs.
+A bigger body gets the 413 problem from [[backend/frameworks/express/07-errors-2|lesson 07]], before any of our code runs.
 
 **Time.** A slow client can open a connection and send one byte a minute, holding it open forever. Enough of those and the server runs out of connections. In `server.ts`:
 

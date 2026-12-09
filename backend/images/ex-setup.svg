@@ -1,0 +1,59 @@
+<svg role="img" width="547pt" height="420pt"
+ viewBox="0.00 0.00 547.00 420.00" xmlns="http://www.w3.org/2000/svg">
+<title>Setting up for Express: Node, an editor and curl, the project folder, a check that it answers, then Docker and PostgreSQL with a check of their own</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 402)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-402 529,-402 529,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M499,-384C499,-384 12,-384 12,-384 6,-384 0,-378 0,-372 0,-372 0,-360 0,-360 0,-354 6,-348 12,-348 12,-348 499,-348 499,-348 505,-348 511,-354 511,-360 511,-360 511,-372 511,-372 511,-378 505,-384 499,-384"/>
+<text xml:space="preserve" text-anchor="middle" x="255.5" y="-360.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Node.js 24 LTS or newer (nodejs.org, a version manager, or your package manager)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M358.7,-326C358.7,-326 152.3,-326 152.3,-326 146.3,-326 140.3,-320 140.3,-314 140.3,-314 140.3,-302 140.3,-302 140.3,-296 146.3,-290 152.3,-290 152.3,-290 358.7,-290 358.7,-290 364.7,-290 370.7,-296 370.7,-302 370.7,-302 370.7,-314 370.7,-314 370.7,-320 364.7,-326 358.7,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="255.5" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">VS Code, and curl in a terminal</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M255.5,-347.59C255.5,-344.56 255.5,-341.34 255.5,-338.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="259,-338.11 255.5,-328.11 252,-338.11 259,-338.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M462.62,-268C462.62,-268 48.38,-268 48.38,-268 42.38,-268 36.38,-262 36.38,-256 36.38,-256 36.38,-244 36.38,-244 36.38,-238 42.38,-232 48.38,-232 48.38,-232 462.62,-232 462.62,-232 468.62,-232 474.62,-238 474.62,-244 474.62,-244 474.62,-256 474.62,-256 474.62,-262 468.62,-268 462.62,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="255.5" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mama&#45;put&#45;api/: npm init, express, TypeScript and the @types packages</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M255.5,-289.59C255.5,-286.56 255.5,-283.34 255.5,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="259,-280.11 255.5,-270.11 252,-280.11 259,-280.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M358.7,-210C358.7,-210 152.3,-210 152.3,-210 146.3,-210 140.3,-204 140.3,-198 140.3,-198 140.3,-186 140.3,-186 140.3,-180 146.3,-174 152.3,-174 152.3,-174 358.7,-174 358.7,-174 364.7,-174 370.7,-180 370.7,-186 370.7,-186 370.7,-198 370.7,-198 370.7,-204 364.7,-210 358.7,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="255.5" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">package.json scripts + tsconfig.json</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M255.5,-231.59C255.5,-228.56 255.5,-225.34 255.5,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="259,-222.11 255.5,-212.11 252,-222.11 259,-222.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M373.38,-152C373.38,-152 137.62,-152 137.62,-152 131.62,-152 125.62,-146 125.62,-140 125.62,-140 125.62,-128 125.62,-128 125.62,-122 131.62,-116 137.62,-116 137.62,-116 373.38,-116 373.38,-116 379.38,-116 385.38,-122 385.38,-128 385.38,-128 385.38,-140 385.38,-140 385.38,-146 379.38,-152 373.38,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="255.5" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">check: GET / answers Mama Put is open!</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M255.5,-173.59C255.5,-170.56 255.5,-167.34 255.5,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="259,-164.11 255.5,-154.11 252,-164.11 259,-164.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M478.75,-94C478.75,-94 32.25,-94 32.25,-94 26.25,-94 20.25,-88 20.25,-82 20.25,-82 20.25,-70 20.25,-70 20.25,-64 26.25,-58 32.25,-58 32.25,-58 478.75,-58 478.75,-58 484.75,-58 490.75,-64 490.75,-70 490.75,-70 490.75,-82 490.75,-82 490.75,-88 484.75,-94 478.75,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="255.5" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Docker (or Podman), and the PostgreSQL 17 image (needed from lesson 08)</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M255.5,-115.59C255.5,-112.56 255.5,-109.34 255.5,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="259,-106.11 255.5,-96.11 252,-106.11 259,-106.11"/>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M396.62,-36C396.62,-36 114.38,-36 114.38,-36 108.38,-36 102.38,-30 102.38,-24 102.38,-24 102.38,-12 102.38,-12 102.38,-6 108.38,0 114.38,0 114.38,0 396.62,0 396.62,0 402.62,0 408.62,-6 408.62,-12 408.62,-12 408.62,-24 408.62,-24 408.62,-30 402.62,-36 396.62,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="255.5" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">check: docker run hello&#45;world, then psql &#45;&#45;version</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M255.5,-57.59C255.5,-54.56 255.5,-51.34 255.5,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="259,-48.11 255.5,-38.11 252,-48.11 259,-48.11"/>
+</g>
+</g>
+</svg>

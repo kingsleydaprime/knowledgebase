@@ -4,7 +4,7 @@ id: 692006ca-0458-448c-8595-9dba9e9bb29f
 
 # Wiring Dependencies
 
-**Wiring dependencies means handing each part of your app the things it needs (its dependencies) from the outside, instead of letting it grab them itself.** Express has no built-in system for this, unlike NestJS or Spring. So in Express you do it with plain functions, in one place at startup, and that one place is the only file that knows how the whole app fits together.
+Our files each have one job now, but the orders service still imports the real menu itself. So how do you give it a fake menu in a test, or a database connection later? You hand it what it needs, instead of letting it grab.
 
 ## Before you start
 <!-- bite: 0a88b4e7-aba8-4dd5-94af-000da3423eed -->
@@ -16,6 +16,13 @@ After this lesson you will be able to:
 1. Turn a module that imports its own dependencies into a factory function that receives them.
 2. Write a composition root: one function in `server.ts` that builds and connects everything.
 3. Swap a real piece for a fake one without changing any other file.
+
+## What wiring dependencies is
+<!-- bite: 21ca3bc2-c16c-4c58-9a50-05d315a93149 -->
+
+**Wiring dependencies means handing each part of your app the things it needs (its dependencies) from the outside, instead of letting it grab them itself.** Express has no built-in system for this, unlike NestJS or Spring. So in Express you do it with plain functions, in one place at startup, and that one place is the only file that knows how the whole app fits together.
+
+In this lesson every repository, service and router becomes a factory function that receives its dependencies, `server.ts` becomes the one place that builds them, and we write our first test with a fake.
 
 ## Where we stopped
 <!-- bite: 02427e4f-ed0b-4576-93c9-e599b49889ad -->
@@ -254,6 +261,13 @@ const menuRepository = createPgMenuRepository(pool);   // was createInMemoryMenu
 
 One line, in one file. Every service, router and test carries on.
 
+## Seeing the wiring
+<!-- bite: dacbd1b1-4dfe-4349-a4f1-d6ecbbafa13c -->
+
+Here is `buildDeps` as a picture. On the right, a test does its own wiring and hands the orders service a fake menu instead of the real one.
+
+![The composition root: buildDeps in server.ts makes the in-memory menu and orders repositories, hands the menu repository to createMenuService, hands the orders repository and the menu service to createOrdersService, and both services go to createApp; a test hands createOrdersService a fake menu instead](../../images/ex-wiring.svg)
+
 ## What this buys you: a test with a fake
 <!-- bite: 0d025392-9a19-4e65-8743-f18d86e00a50 -->
 
@@ -295,6 +309,12 @@ NestJS and Spring have a **DI container**: a library that reads your classes and
 3. **Closures again**: The object it returns has functions that use `dishes` and `nextId`, variables that live inside `createInMemoryMenuRepository`. Each call makes fresh copies of those variables, which is why each repository has its own private array. Nothing outside can touch `dishes` except through the five functions.
 4. **`deps: { menuRepository: MenuRepository }`**: The parameter is an object with named fields. Passing objects instead of a list of arguments means the order doesn't matter, and adding a dependency later doesn't break any caller.
 5. **`const { menuRepository } = deps`**: Destructuring again, pulling the field out so we can write `menuRepository` instead of `deps.menuRepository`.
+
+## The TypeScript in this lesson, continued
+<!-- bite: dd548e29-1e28-4c93-8eb9-0e2f83a2795f -->
+
+The rest of the TypeScript this lesson used.
+
 6. **`get: (id: string) => menuRepository.findById(id)`**: An arrow function without curly braces gives back whatever is after the arrow. It's short for `(id) => { return menuRepository.findById(id); }`.
 7. **`ReturnType<typeof createMenuService>`**: Read it from the inside. `typeof createMenuService` means "the type of this function". `ReturnType<...>` means "the type of whatever that function gives back". So `MenuService` is the shape of a menu service, worked out from the code, and it can never be out of date.
 8. **`fakeMenu as any`**: `any` switches TypeScript's checking off for that value. We use it here because the fake only has `get`, not every function a real menu service has. It's fine in a small test, and it's a smell anywhere else.
@@ -311,18 +331,62 @@ NestJS and Spring have a **DI container**: a library that reads your classes and
 ## Check your understanding
 <!-- bite: eeebb4c3-064e-41e7-87ae-ef8a52eba4c4 -->
 
-1. Which file is allowed to import `createInMemoryMenuRepository`, and why only that one?
-2. Why does `orders.service.ts` use `import type` for the menu service?
-3. In the old version (lesson 4), what would you have had to do to test the orders rules with a fake menu?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: mcq id="6a23645c" -->
+   In an Express app wired with factories, which file is allowed to import `createInMemoryMenuRepository` (tests aside)?
 
-1. `server.ts`, the composition root (and tests, which build their own). It's the only place that decides which real implementation the app uses, so swapping one means changing one line.
-2. It only needs the *shape* of a menu service to check its code. The actual menu service arrives as an argument, so it never has to load the menu code.
-3. Something awkward: change the import, or use a tool that intercepts imports. With wiring, you just pass a different object.
+   - [x] `server.ts`, the composition root
+   - [ ] `menu.service.ts`
+   - [ ] `menu.routes.ts`
+   - [ ] Any file that needs dishes
 
-</details>
+   <details><summary>Answer</summary>
+
+   Only the composition root decides which real implementation the app uses, so swapping one means changing one line in one file.
+
+   </details>
+
+2. <!-- q: open id="79be8572" -->
+   `orders.service.ts` says `import type { MenuService } from "../menu/menu.service.ts"`. Why `import type`, and not a normal import?
+
+   <details><summary>Answer</summary>
+
+   It only needs the *shape* of a menu service to check its own code. The real menu service arrives as an argument from `buildDeps`, so the orders file never has to load the menu code.
+
+   </details>
+
+3. <!-- q: mcq id="7fd03678" -->
+   A route handler calls `createMenuService({ menuRepository: createInMemoryMenuRepository() })` inside itself. What goes wrong?
+
+   - [x] Every request builds a new service with its own empty repository, so nothing it saves is ever seen again
+   - [ ] Nothing; it's just slower
+   - [ ] TypeScript refuses to compile it
+   - [ ] Express runs the handler twice
+
+   <details><summary>Answer</summary>
+
+   Build dependencies once, at startup. Built per request, each request gets a fresh, empty repository.
+
+   </details>
+
+4. <!-- q: gap id="1dfa2c73" answers="composition" -->
+   The one place at startup where every real piece is built and connected is called the ___ root.
+
+   <details><summary>Answer</summary>
+
+   The composition root. In Mama Put API it's `buildDeps()` in `server.ts`.
+
+   </details>
+
+5. <!-- q: open id="ef5d851d" -->
+   Before wiring, the orders service imported the real menu. What would you have had to do to test "you can't order a finished dish" with a fake menu?
+
+   <details><summary>Answer</summary>
+
+   Something awkward: change the import for the test, or use a tool that intercepts imports. With wiring you just pass a different object.
+
+   </details>
 
 ## Practice
 <!-- bite: 9c4680d2-3aec-4763-b0bd-2051c53ec869 -->
@@ -369,12 +433,13 @@ What changed since lesson 4: every `create...` is now a function that **receives
 
 Every piece of Mama Put API now receives what it needs, and `server.ts` is the one place that builds and connects it all. That made our first real test possible.
 
-Now remember the hole from [[backend/frameworks/express/02-routing|lesson 2]]? We still trust whatever the client sends. `{"priceNaira": "free"}` with no name goes straight to the repository. Wiring made the inside of the app clean. Now we have to guard the door, and that's validation, the next lesson.
+Now remember the hole from [[backend/frameworks/express/02-routing|lesson 2]]? We still trust whatever the client sends. `{"priceNaira": "free"}` with no name goes straight to the repository. Wiring made the inside of the app clean. Now we have to guard the door.
+
+**Next:** [[backend/frameworks/express/06-validation-1|Input Validation 1]]. Every request is checked against a schema before any of our code trusts it.
 
 ## Related
 <!-- bite: a8740070-8df2-4755-b4f2-1c5a8583057d -->
 
-- [[backend/frameworks/express/06-validation|Next: Validation]]
 - [[backend/04-structuring-a-backend/07-dependency-injection-1/index|Dependency Injection and Wiring]] — the idea in every language
 - [[backend/frameworks/nestjs/index|NestJS]] — what a DI container does for you, and what it costs
 

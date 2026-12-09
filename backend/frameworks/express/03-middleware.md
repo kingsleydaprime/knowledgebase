@@ -4,7 +4,7 @@ id: 6b7b78e4-edbc-4803-91dc-593df9449e26
 
 # Middleware
 
-**Middleware is a function that runs in the middle, between a request arriving and your route answering it, and it can look at the request, change it, answer it, or pass it on.** You've already used one: `express.json()` reads the body before your routes run. Logging every request, checking a login, and catching errors are all middleware too. In Express, almost everything is.
+Our routes work, but some jobs don't belong to any one route: reading the body, logging, "find this dish or 404". So where does work that runs around many routes go? In middleware.
 
 ## Before you start
 <!-- bite: 2ae60e63-ffd5-4992-9a19-f46af20ffabe -->
@@ -17,6 +17,13 @@ After this lesson you will be able to:
 2. Write your own middleware: a request logger and a "load this dish or 404" step.
 3. Attach middleware to the whole app, to one router, or to one route.
 4. Predict what goes wrong when middleware is in the wrong order.
+
+## What middleware is
+<!-- bite: 9edc93fe-b1cf-420f-b2f7-384fe32ab8d4 -->
+
+**Middleware is a function that runs in the middle, between a request arriving and your route answering it, and it can look at the request, change it, answer it, or pass it on.** You've already used one: `express.json()` reads the body before your routes run. Logging every request, checking a login, and catching errors are all middleware too. In Express, almost everything is.
+
+In this lesson we see the chain every request walks through, write a logger and a `loadDish` step, attach middleware at three levels, and meet the two special pieces that always go last.
 
 ## Where we stopped
 <!-- bite: 86cc88c8-2f8c-4f6e-b32b-0a171616794a -->
@@ -70,7 +77,7 @@ That's a middleware that answers and doesn't call `next`. Express keeps one list
 3. If it called `next()`, carry on down the list. If it answered, stop.
 4. If it reaches the bottom with no answer, send the default 404.
 
-So when lesson 1 said "Express walks your routes in order", this is what it meant. Routes are just the middleware at the end of the line that answer.
+So when lesson 01 said "Express walks your routes in order", this is what it meant. Routes are just the middleware at the end of the line that answer.
 
 ## Writing your first middleware: a logger
 <!-- bite: a621f06e-0248-4f0d-a7ae-3a7fb3207029 -->
@@ -109,6 +116,13 @@ Read it slowly, because it shows the in-and-out idea from the everyday picture:
 
 If you forget `next()`, every request hangs, because the logger neither answers nor passes it on. Try it once on purpose, so you recognise the symptom.
 
+## Seeing the chain
+<!-- bite: a06d5fdc-d48a-4d64-b1df-79c908390947 -->
+
+Here is the whole chain for one request, `PATCH /menu/2`, once this lesson is done (with `kitchenOnly` from the practice). Each step either calls `next()` and passes the request down, or answers and stops it. The logger acts twice: on the way in, and again on the way out.
+
+![The middleware chain for PATCH /menu/2: logRequests notes the time, express.json reads the body, the menu router takes paths starting /menu, kitchenOnly checks the staff key or answers 401, loadDish puts the dish in res.locals or answers 404, then the handler changes the dish; on finish the logger prints PATCH /menu/2 -> 200 (1 ms)](../../images/ex-middleware-chain.svg)
+
 ## Order is behaviour
 <!-- bite: 7eabdce8-a7d1-4e54-a39d-405f5cd3fc1f -->
 
@@ -119,7 +133,7 @@ Move `app.use(express.json())` *below* your routes and send a POST. Predict firs
 This is the most important habit in Express: **when something "isn't running", check the order first.** A rough order that works for most apps:
 
 1. Things that must see every request: logging, request IDs.
-2. Security headers and CORS (lesson 10).
+2. Security headers and CORS ([[backend/frameworks/express/14-security|lesson 14]]).
 3. Body parsers like `express.json()`.
 4. Your routers.
 5. A catch-all 404.
@@ -197,7 +211,7 @@ And you'll add some from npm later: `helmet` for security headers and `cors` for
 ## The two special ones at the end
 <!-- bite: 3f2f2e72-1cf0-4874-8ae6-c0a95a449e59 -->
 
-Two pieces go at the very bottom of every app. We'll build them properly in [[backend/frameworks/express/07-errors|lesson 7]], but you should know what they are now.
+Two pieces go at the very bottom of every app. We'll build them properly in [[backend/frameworks/express/07-errors-2|lesson 07]], but you should know what they are now.
 
 **A catch-all 404.** If a request gets past every route, this answers in your API's own JSON shape instead of Express's "Cannot GET" text:
 
@@ -240,18 +254,67 @@ The four arguments are how Express tells it apart. Write three, even if you don'
 ## Check your understanding
 <!-- bite: df9af6d8-8076-4034-9bbf-83c948669eaf -->
 
-1. What are the two things a middleware can do with a request?
-2. You put `app.use(requireLogin)` *after* `app.use("/menu", menuRouter)`. Is the menu protected?
-3. Why does the logger use `res.on("finish", ...)` instead of printing straight away?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: mcq id="e6d274f3" -->
+   A middleware receives a request. Which two things can it do with it? Choose all that apply.
 
-1. Answer it (and stop the chain), or call `next()` to pass it on. (It can also change `req` or `res.locals` before passing it on.)
-2. No. The menu router answers the request first, so the chain never reaches `requireLogin`. Middleware only protects what comes after it.
-3. When the request arrives, we don't know the status code or how long it will take. `finish` fires after the response is sent, when both are known.
+   - [x] Answer it, which stops the chain
+   - [x] Call `next()` to pass it on
+   - [ ] Send it back to an earlier middleware
+   - [ ] Skip straight to a route of its choosing
 
-</details>
+   <details><summary>Answer</summary>
+
+   Answer it, or pass it on with `next()`. Before passing it on it can also change `req` or leave things in `res.locals`.
+
+   </details>
+
+2. <!-- q: mcq id="945ff985" -->
+   An app has `app.use("/menu", menuRouter)` and, below it, `app.use(requireLogin)`. A request for `GET /menu` arrives. Is it checked for a login?
+
+   - [x] No: the menu router answers first, so the chain never reaches `requireLogin`
+   - [ ] Yes: `app.use` middleware always runs first
+   - [ ] Yes, but only after the route answers
+   - [ ] It depends on the HTTP method
+
+   <details><summary>Answer</summary>
+
+   Middleware only protects what comes after it. Order is behaviour.
+
+   </details>
+
+3. <!-- q: open id="3cf8d6db" -->
+   A logger prints `GET /menu → 200 (2 ms)`. Why does it print inside `res.on("finish", ...)` instead of straight away when the request arrives?
+
+   <details><summary>Answer</summary>
+
+   When the request arrives, nobody knows the status code or how long it will take. `finish` fires after the response is sent, when both are known.
+
+   </details>
+
+4. <!-- q: exact id="75b5453a" answer="4" accept="four" -->
+   How many parameters must an Express error handler list, so Express knows it's an error handler?
+
+   <details><summary>Answer</summary>
+
+   Four: `(err, req, res, next)`. With three it's ordinary middleware and never sees errors, and nothing warns you.
+
+   </details>
+
+5. <!-- q: mcq id="5315b831" -->
+   Every request to an app "just spins" and never gets an answer, with no error printed. What's the most likely cause?
+
+   - [x] A middleware that neither answers nor calls `next()`
+   - [ ] The error handler has four parameters
+   - [ ] `express.json()` is above the routes
+   - [ ] A route answers with 204
+
+   <details><summary>Answer</summary>
+
+   A middleware that forgets `next()` holds the request forever: nothing answers, and nothing passes it on.
+
+   </details>
 
 ## Practice
 <!-- bite: eccb3ebe-0f17-4dde-98de-a5d427a2e675 -->
@@ -286,12 +349,13 @@ mama-put-api/
 
 You now see an Express app the way Express sees it: one list of functions, walked from the top, where each one answers or passes the request on. Order decides behaviour.
 
-But our `server.ts` is getting crowded. Types, the dishes array, the logger, `loadDish`, the menu router, the orders router, `kitchenOnly`, all in one file. Mama's business is growing, and the code needs rooms. That's the next lesson: structuring an Express app.
+But our `server.ts` is getting crowded. Types, the dishes array, the logger, `loadDish`, the menu router, the orders router, `kitchenOnly`, all in one file. Mama's business is growing, and the code needs rooms.
+
+**Next:** [[backend/frameworks/express/04-structuring-an-express-app|Structuring an Express App]]. One file per job, so each rule, each route and each piece of data has a home you can find.
 
 ## Related
 <!-- bite: 5221a85b-3bef-48df-a14b-bbfff0e3d9c1 -->
 
-- [[backend/frameworks/express/04-structuring-an-express-app|Next: Structuring an Express App]]
 - [[backend/01-foundations/03-the-request-lifecycle-1/index|The Request Lifecycle]] — the same pipeline, in every framework
 - [[backend/frameworks/node/02-error-handling|Error Handling in Node.js]] — what happens below Express when things fail
 

@@ -120,7 +120,7 @@ rooftop-runner/
 ## Check your understanding
 <!-- bite: 7859a130-ad8c-4127-bba1-c2f09579501c -->
 
-1. <!-- q: mcq id="@@" -->
+1. <!-- q: mcq id="3fbc4e4d" -->
    Why does Rooftop Runner use the Compatibility renderer?
 
    - [x] It runs on the most computers and is the one the web export uses
@@ -134,7 +134,7 @@ rooftop-runner/
 
    </details>
 
-2. <!-- q: mcq id="@@" -->
+2. <!-- q: mcq id="0b765bae" -->
    What are export templates for?
 
    - [x] They're the parts of Godot packed into your finished game for each platform
@@ -148,7 +148,7 @@ rooftop-runner/
 
    </details>
 
-3. <!-- q: mcq id="@@" -->
+3. <!-- q: mcq id="371e392b" -->
    The viewport is 640 × 352 and the window opens at 1280 × 704. With Stretch Mode on canvas_items, what does the player see?
 
    - [x] The same 640 × 352 view, drawn twice as big

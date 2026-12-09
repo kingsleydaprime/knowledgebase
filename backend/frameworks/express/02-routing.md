@@ -4,7 +4,7 @@ id: 2794514e-b909-4607-9add-e7deec39714c
 
 # Routing
 
-**Routing is how your app decides which function should answer a request, by looking at its method (like GET or POST) and its path (like `/menu/7`).** You meet routing every time you use a website: `/menu` shows the whole menu, `/menu/7` shows one dish, and the same address can mean "show it" or "delete it" depending on the method.
+Our first app answered two fixed addresses. But a real menu needs one dish by its ID, new dishes, changes and removals. So how does Express decide which function answers which request? That's routing.
 
 ## Before you start
 <!-- bite: e4b5ff94-16d2-4f6d-aaf2-cfb90b1dde19 -->
@@ -17,6 +17,13 @@ After this lesson you will be able to:
 2. Read an ID from the path, filters from the query string, and data from the body.
 3. Choose the right status code for each answer.
 4. Group related routes with `express.Router()`.
+
+## What routing is
+<!-- bite: cb0567eb-8d83-4803-abef-41f3fcb74de2 -->
+
+**Routing is how your app decides which function should answer a request, by looking at its method (like GET or POST) and its path (like `/menu/7`).** You meet routing every time you use a website: `/menu` shows the whole menu, `/menu/7` shows one dish, and the same address can mean "show it" or "delete it" depending on the method.
+
+In this lesson the menu gets all five jobs a resource needs, reads data from the three places a request carries it (path, query string and body), answers with the right status, and moves into a router of its own.
 
 ## Where we stopped
 <!-- bite: 05698644-1882-427f-864a-1b0a775a0dd3 -->
@@ -53,6 +60,13 @@ The usual way to design these routes is around the resource, not the action. One
 | POST | `/menu` | add a dish | 201 Created |
 | PATCH | `/menu/:id` | change some fields of a dish | 200 OK |
 | DELETE | `/menu/:id` | remove a dish | 204 No Content |
+
+## Seeing the menu as a resource
+<!-- bite: ac50e028-71a8-4ae6-86ed-d67a667d2a60 -->
+
+The same five routes as a picture: two paths, and the method decides what happens to each.
+
+![The menu as a resource: /menu is the collection, where GET lists dishes (200) and POST adds one (201 Created with a Location header); /menu/:id is one dish, where GET returns it (200), PATCH changes some fields (200) and DELETE removes it (204)](../../images/ex-menu-resource.svg)
 
 Notice there's no `/addDish` or `/deleteDish`. The method already says "add" or "delete", so the path only needs to say *what*. This is the style called REST, and [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] explains it properly. Here we just use it.
 
@@ -156,7 +170,7 @@ curl -i -X POST http://localhost:3000/menu \
 
 The answer is `201 Created`, not 200, because something new now exists. The `Location` header tells the client where to find it. Good APIs do both, and clients rely on them.
 
-There's a big hole here, sha. We trust whatever the client sends. Send `{"priceNaira": "free"}` with no name and we'll happily save it. Checking the body is [[backend/frameworks/express/06-validation|lesson 6]]. Keep the hole in mind; we'll close it.
+There's a big hole here, sha. We trust whatever the client sends. Send `{"priceNaira": "free"}` with no name and we'll happily save it. Checking the body is [[backend/frameworks/express/06-validation-1|lesson 06]]. Keep the hole in mind; we'll close it.
 
 ## Changing and removing a dish
 <!-- bite: 565ffd3f-13bd-4074-98c3-d3bd0aa0485a -->
@@ -207,7 +221,7 @@ So `GET /orders?customer=ada&status=pending` is the orders list, filtered. And `
 
 Query parameters get a whole lesson later, [[backend/frameworks/express/09-listing|Pagination, Filtering, Searching, Sorting and Field Selection]], because once the menu has 500 dishes, "give me everything" stops working.
 
-One more thing you may have noticed: we answer with a bare array here, a dish there, and `{ "error": "..." }` when it fails. Three different shapes. A client has to guess what it'll get. In [[backend/frameworks/express/07-errors|lesson 7]] every response, good or bad, gets one predictable shape.
+One more thing you may have noticed: we answer with a bare array here, a dish there, and `{ "error": "..." }` when it fails. Three different shapes. A client has to guess what it'll get. In [[backend/frameworks/express/07-errors-1|lesson 07]] every response, good or bad, gets one predictable shape.
 
 ## The order of routes matters
 <!-- bite: 930a0298-9fcc-44c1-8e45-5a579220c179 -->
@@ -223,6 +237,13 @@ app.get("/menu/specials", (req, res) => {
 Before you try it, predict: what does `GET /menu/specials` return?
 
 It returns `404 Dish not found`. Remember from lesson 1 that Express walks down the routes **in the order you wrote them**. `/menu/:id` comes first, and `:id` matches *any* text, including `"specials"`. So Express runs the one-dish handler with `req.params.id === "specials"`, finds no such dish, and answers 404. Your specials route never gets a turn.
+
+## Seeing the route order
+<!-- bite: 0cc57b16-69f5-445a-9e1c-044ff159c88b -->
+
+Here are both orders side by side. On the left, the slot `:id` reaches `specials` first and swallows it. On the right, the fixed path goes first, and `/menu/2` still falls through to `:id`.
+
+![Route order: with GET /menu/:id first, GET /menu/specials runs the one-dish handler with id "specials" and answers 404 Dish not found; with GET /menu/specials first it answers 200, and /menu/2 still reaches /menu/:id](../../images/ex-route-order.svg)
 
 The fix: put fixed paths **before** paths with parameters.
 
@@ -275,6 +296,12 @@ The old forms throw an error when the app starts, which is better than quietly m
 4. **`let nextId = 4`**: `let` makes a name you can change later, which we do with `nextId++`. Use it only when you really need to change the value.
 5. **`nextId++`**: This gives you the current value, then adds one. So the first new dish gets 4 and `nextId` becomes 5.
 6. **`String(nextId++)`**: This turns the number into text, because our IDs are text (they arrive from the URL as text anyway).
+
+## The TypeScript in this lesson, continued
+<!-- bite: a5b779c7-8469-4cd0-8687-3fe5c3dcb593 -->
+
+The rest of the TypeScript this lesson used.
+
 7. **`dishes.find((d) => d.id === req.params.id)`**: `find` walks the array and gives back the first item where your function says true, or `undefined` if none does. `filter` is the same but gives back *all* matching items as a new array. `findIndex` gives back the position instead of the item, or `-1`.
 8. **`===` and `!==`**: These compare two values exactly. `"2" === 2` is false, because one is text and one is a number. Always use these, not `==`, which tries to convert things first and surprises people.
 9. **`const { name, priceNaira } = req.body`**: This is **destructuring**. It's a short way of writing `const name = req.body.name; const priceNaira = req.body.priceNaira;`.
@@ -294,18 +321,76 @@ The old forms throw an error when the app starts, which is better than quietly m
 ## Check your understanding
 <!-- bite: 127919d6-e5a1-4ea6-8147-5e095fe61baa -->
 
-1. Which route and which part of `req` would you use for each? (a) all available dishes, (b) dish 5, (c) a new dish's name and price.
-2. Why is the answer to a successful POST 201 and not 200?
-3. You have `router.get("/:id")` and then `router.get("/popular")`. A request for `/menu/popular` arrives. What runs?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: mcq id="49e138ca" -->
+   A client wants all the dishes that are available today. Which request fits a REST design?
 
-1. (a) `GET /menu?available=true`, using `req.query.available`. (b) `GET /menu/5`, using `req.params.id`. (c) `POST /menu`, using `req.body`.
-2. 201 means "created": a new thing now exists, and the `Location` header says where. 200 only means "it went fine".
-3. The `/:id` handler, with `id` set to `"popular"`, because it was registered first and `:id` matches any text. Move `/popular` above it.
+   - [x] `GET /menu?available=true`
+   - [ ] `GET /menu/available`
+   - [ ] `POST /menu/filter` with `{ "available": true }`
+   - [ ] `GET /getAvailableDishes`
 
-</details>
+   <details><summary>Answer</summary>
+
+   It's still the menu, just filtered, so the filter goes in the query string and Express gives it to you as `req.query.available` (the text `"true"`).
+
+   </details>
+
+2. <!-- q: mcq id="f4cc14e0" -->
+   Where in `req` do you find each of these? Dish 5 in `GET /menu/5`, and the name in `POST /menu` with the JSON body `{ "name": "Suya" }`.
+
+   - [x] `req.params.id` and `req.body.name`
+   - [ ] `req.query.id` and `req.body.name`
+   - [ ] `req.params.id` and `req.query.name`
+   - [ ] `req.body.id` and `req.params.name`
+
+   <details><summary>Answer</summary>
+
+   A route parameter (`/menu/:id`) lands in `req.params`; a JSON body lands in `req.body`, but only once `express.json()` has run.
+
+   </details>
+
+3. <!-- q: exact id="91d14e34" answer="201" -->
+   A `POST /orders` succeeds and a new order now exists. What status code should the API answer with?
+
+   <details><summary>Answer</summary>
+
+   201 Created, with a `Location` header saying where the new order lives. 200 only means "it went fine".
+
+   </details>
+
+4. <!-- q: exact id="65e0bf48" answer="204" -->
+   A `DELETE /menu/3` succeeds and there's nothing more to say. What status code fits?
+
+   <details><summary>Answer</summary>
+
+   204 No Content: it worked, and the response has no body.
+
+   </details>
+
+5. <!-- q: open id="f65518fe" -->
+   A router has `router.get("/:id", ...)` and then `router.get("/popular", ...)`, mounted at `/menu`. A request for `GET /menu/popular` arrives. What runs, and how do you fix it?
+
+   <details><summary>Answer</summary>
+
+   The `/:id` handler runs with `id` set to `"popular"`, because it was added first and `:id` matches any text. It finds no such dish and answers 404. Move `/popular` above `/:id`.
+
+   </details>
+
+6. <!-- q: mcq id="72559bb9" -->
+   A request to `GET /menu?available=true` arrives. What is `req.query.available`?
+
+   - [x] The text `"true"`
+   - [ ] The boolean `true`
+   - [ ] `undefined` until you install a query parser
+   - [ ] The number 1
+
+   <details><summary>Answer</summary>
+
+   Everything in a URL is text. Turning it into a boolean is your job, and lesson 06 does it with a schema.
+
+   </details>
 
 ## Practice
 <!-- bite: 51cc3f9a-f309-4c53-a0d2-b79bbb7e4a91 -->
@@ -340,16 +425,17 @@ mama-put-api/
 
 You can now design a resource's routes, read the three places a request carries data (path, query, body), answer with the right status, and keep related routes together with a Router.
 
-But look at what we keep repeating. Every route that takes an ID does the same "find it or 404". Every route will soon need "is this user logged in?". We switched on `express.json()` with a strange `app.use` line. All of that is **middleware**, the idea Express is really built on. That's the next lesson.
+But look at what we keep repeating. Every route that takes an ID does the same "find it or 404". Every route will soon need "is this user logged in?". We switched on `express.json()` with a strange `app.use` line. All of that is **middleware**, the idea Express is really built on.
+
+**Next:** [[backend/frameworks/express/03-middleware|Middleware]]. It's how one piece of work (reading the body, finding the dish, checking a login) runs around many routes without being copied into each.
 
 ## Related
 <!-- bite: 1e3a176d-5ce0-4dc1-a705-b49f7cf719ba -->
 
-- [[backend/frameworks/express/03-middleware|Next: Middleware]]
 - [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] — the design ideas behind these routes
-- [[backend/frameworks/express/01-what-express-is-and-a-first-app|Previous: What Express Is, and Your First App]]
+- [[backend/frameworks/express/01-what-express-is-and-a-first-app|Previous: Your First Express App]]
 
 ## About this lesson
 <!-- bite: f7c8bf09-0d3a-4bfe-a92e-6022e54adcfc -->
 
-**Level:** Beginner. Lesson 2 of [[backend/frameworks/express/index|Express]]. Covers routes for every common method, route parameters, query strings, JSON bodies, status codes, route order, `express.Router()`, and the Express 5 path rules.
+**Level:** Beginner. Lesson 02 of [[backend/frameworks/express/index|Express]]. Covers routes for every common method, route parameters, query strings, JSON bodies, status codes, route order, `express.Router()`, and the Express 5 path rules.

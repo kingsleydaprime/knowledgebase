@@ -491,8 +491,8 @@ But Bayo doesn't just want to *read*. He wants "order me two plates of jollof". 
 <!-- bite: 3e77ecb7-c553-4c6a-a9cc-5ae549aa508d -->
 
 - [[backend/frameworks/express/24-mcp-in-production|Next: MCP in Production]]
-- [[backend/frameworks/express/06-validation|Input Validation]] — input schemas are validation at the door, again
-- [[backend/frameworks/express/07-errors|Errors and Structured Responses]] — the same split between our errors and hidden ones
+- [[backend/frameworks/express/06-validation-1|Input Validation]] — input schemas are validation at the door, again
+- [[backend/frameworks/express/07-errors-2|Errors and Structured Responses]] — the same split between our errors and hidden ones
 - [[ai-engineering/index|AI Engineering]] — how the assistants on the other side use tools
 
 ## About this lesson

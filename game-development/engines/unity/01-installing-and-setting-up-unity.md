@@ -124,7 +124,7 @@ rooftop-runner/
 ## Check your understanding
 <!-- bite: beb80289-f46e-4925-9c98-983b9b112f35 -->
 
-1. <!-- q: mcq id="@@" -->
+1. <!-- q: mcq id="ec65f64c" -->
    What does Unity Hub do?
 
    - [x] Installs editor versions and modules, and opens projects
@@ -138,7 +138,7 @@ rooftop-runner/
 
    </details>
 
-2. <!-- q: mcq id="@@" -->
+2. <!-- q: mcq id="c642d2b7" -->
    You want to put the game on itch.io in the browser. Which module must the editor have?
 
    - [x] Web Build Support
@@ -152,7 +152,7 @@ rooftop-runner/
 
    </details>
 
-3. <!-- q: mcq id="@@" -->
+3. <!-- q: mcq id="5431ca5a" -->
    Which folder should never go into git?
 
    - [x] Library

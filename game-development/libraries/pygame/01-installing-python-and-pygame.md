@@ -130,7 +130,7 @@ rooftop-runner/
 ## Check your understanding
 <!-- bite: c6dcda5a-f0ba-4807-b310-c14bbcccbb6d -->
 
-1. <!-- q: mcq id="@@" -->
+1. <!-- q: mcq id="8bd6af17" -->
    Why give the game its own virtual environment?
 
    - [x] So its packages and versions don't clash with any other project's
@@ -144,7 +144,7 @@ rooftop-runner/
 
    </details>
 
-2. <!-- q: mcq id="@@" -->
+2. <!-- q: mcq id="7872db47" -->
    You open a new terminal and `import pygame` fails, though it worked yesterday. What's the likeliest cause?
 
    - [x] The virtual environment isn't activated in this terminal
@@ -158,7 +158,7 @@ rooftop-runner/
 
    </details>
 
-3. <!-- q: mcq id="@@" -->
+3. <!-- q: mcq id="cc3be569" -->
    What is `requirements.txt` for?
 
    - [x] Recording exact package versions, so the environment can be rebuilt anywhere

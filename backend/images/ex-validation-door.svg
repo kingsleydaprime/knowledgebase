@@ -1,0 +1,48 @@
+<svg role="img" width="943pt" height="135pt"
+ viewBox="0.00 0.00 943.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>Validation at the door: the request body arrives as unknown, validate() either throws a ValidationError (400, every issue listed) or returns a typed NewDish that the service and repository can trust</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 924.65,-117.08 924.65,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M71.85,-68.08C71.85,-68.08 12,-68.08 12,-68.08 6,-68.08 0,-62.08 0,-56.08 0,-56.08 0,-43 0,-43 0,-37 6,-31 12,-31 12,-31 71.85,-31 71.85,-31 77.85,-31 83.85,-37 83.85,-43 83.85,-43 83.85,-56.08 83.85,-56.08 83.85,-62.08 77.85,-68.08 71.85,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="41.92" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">req.body</text>
+<text xml:space="preserve" text-anchor="middle" x="41.92" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(unknown)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M385.95,-67.54C385.95,-67.54 128.85,-67.54 128.85,-67.54 122.85,-67.54 116.85,-61.54 116.85,-55.54 116.85,-55.54 116.85,-43.54 116.85,-43.54 116.85,-37.54 122.85,-31.54 128.85,-31.54 128.85,-31.54 385.95,-31.54 385.95,-31.54 391.95,-31.54 397.95,-37.54 397.95,-43.54 397.95,-43.54 397.95,-55.54 397.95,-55.54 397.95,-61.54 391.95,-67.54 385.95,-67.54"/>
+<text xml:space="preserve" text-anchor="middle" x="257.4" y="-43.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">validate(NewDishSchema, req.body, &quot;body&quot;)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M84.34,-49.54C91.31,-49.54 98.89,-49.54 106.84,-49.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="106.83,-52.34 114.83,-49.54 106.83,-46.74 106.83,-52.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M673.55,-99.08C673.55,-99.08 555.2,-99.08 555.2,-99.08 549.2,-99.08 543.2,-93.08 543.2,-87.08 543.2,-87.08 543.2,-74 543.2,-74 543.2,-68 549.2,-62 555.2,-62 555.2,-62 673.55,-62 673.55,-62 679.55,-62 685.55,-68 685.55,-74 685.55,-74 685.55,-87.08 685.55,-87.08 685.55,-93.08 679.55,-99.08 673.55,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="614.37" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ValidationError</text>
+<text xml:space="preserve" text-anchor="middle" x="614.37" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">400 with every issue</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#dc2626" d="M398.44,-61.77C444.22,-65.77 493.47,-70.07 533.27,-73.54"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="532.93,-76.33 541.14,-74.23 533.42,-70.75 532.93,-76.33"/>
+<text xml:space="preserve" text-anchor="middle" x="465.32" y="-72.18" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">fails</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M684.05,-37.08C684.05,-37.08 544.7,-37.08 544.7,-37.08 538.7,-37.08 532.7,-31.08 532.7,-25.08 532.7,-25.08 532.7,-12 532.7,-12 532.7,-6 538.7,0 544.7,0 544.7,0 684.05,0 684.05,0 690.05,0 696.05,-6 696.05,-12 696.05,-12 696.05,-25.08 696.05,-25.08 696.05,-31.08 690.05,-37.08 684.05,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="614.37" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menuService.add(input)</text>
+<text xml:space="preserve" text-anchor="middle" x="614.37" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">input: NewDish</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M398.44,-37.31C440.27,-33.66 485.01,-29.75 522.77,-26.45"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="522.99,-29.24 530.71,-25.76 522.5,-23.67 522.99,-29.24"/>
+<text xml:space="preserve" text-anchor="middle" x="465.32" y="-36.7" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">clean, trimmed, typed</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M894.65,-36.54C894.65,-36.54 741.05,-36.54 741.05,-36.54 735.05,-36.54 729.05,-30.54 729.05,-24.54 729.05,-24.54 729.05,-12.54 729.05,-12.54 729.05,-6.54 735.05,-0.54 741.05,-0.54 741.05,-0.54 894.65,-0.54 894.65,-0.54 900.65,-0.54 906.65,-6.54 906.65,-12.54 906.65,-12.54 906.65,-24.54 906.65,-24.54 906.65,-30.54 900.65,-36.54 894.65,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="817.85" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menuRepository.create(...)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M696.45,-18.54C703.99,-18.54 711.69,-18.54 719.35,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="719.17,-21.34 727.17,-18.54 719.17,-15.74 719.17,-21.34"/>
+</g>
+</g>
+</svg>

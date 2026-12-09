@@ -510,7 +510,7 @@ But look at the answers Mama Put API sends now. A bad body gives `{"error": "...
 - [[backend/frameworks/net-http/07-errors|Next: Errors and Structured Responses]]
 - [[backend/08-cross-cutting/01-validation-and-dtos-1/index|Validation and DTOs]] — the idea behind this lesson
 - [[languages/02-go/09-generics|Generics]] — type parameters in the Go course
-- [[backend/frameworks/express/06-validation|The same lesson in Express]] — zod instead of struct tags
+- [[backend/frameworks/express/06-validation-1|The same lesson in Express]] — zod instead of struct tags
 
 ## About this lesson
 <!-- bite: 65562b51-d19e-459a-8017-fa7563cc624d -->

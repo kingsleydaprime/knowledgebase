@@ -701,7 +701,7 @@ But stop the server and start it again. Mama's moi moi is gone. Every order is g
 - [[backend/08-cross-cutting/04-error-handling/index|Error Handling]] — the idea across languages
 - [[languages/02-go/05-errors|Errors]] — wrapping, `errors.Is` and `errors.As` in the Go course
 - [[languages/02-go/08-context|Context]] — what else a context carries
-- [[backend/frameworks/express/07-errors|The same lesson in Express]] — a thrown `AppError` and an error-handling middleware
+- [[backend/frameworks/express/07-errors-1|The same lesson in Express]] — a thrown `AppError` and an error-handling middleware
 
 ## About this lesson
 <!-- bite: 35fbb1c4-6742-4de0-b7f4-9c508c6419b9 -->

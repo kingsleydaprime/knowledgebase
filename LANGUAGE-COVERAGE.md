@@ -10,9 +10,9 @@
 
 <!-- COVERAGE:START -->
 
-**41 of 637 single-language lessons have a companion.**
+**41 of 682 single-language lessons have a companion.**
 
-By area: backend 260 · dsa 67 · machine-learning 43 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · programming-language-theory 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1 · research 1
+By area: backend 263 · dsa 67 · machine-learning 43 · game-development 41 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · programming-language-theory 2 · research 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1
 
 | Priority | Lesson | Written in | Companion |
 |---|---|---|---|
@@ -262,13 +262,16 @@ By area: backend 260 · dsa 67 · machine-learning 43 · frontend 37 · mathemat
 | other | [[backend/frameworks/drogon/01-drogon\|backend/frameworks/drogon/01-drogon]] | C++ | — |
 | other | [[backend/frameworks/drogon/02-json-and-serialisation\|backend/frameworks/drogon/02-json-and-serialisation]] | C++ | — |
 | other | [[backend/frameworks/drogon/03-database-and-production\|backend/frameworks/drogon/03-database-and-production]] | C++ | — |
+| other | [[backend/frameworks/express/00-installing-and-setting-up-express\|backend/frameworks/express/00-installing-and-setting-up-express]] | TS/JS | — |
 | other | [[backend/frameworks/express/01-what-express-is-and-a-first-app\|backend/frameworks/express/01-what-express-is-and-a-first-app]] | TS/JS | — |
 | other | [[backend/frameworks/express/02-routing\|backend/frameworks/express/02-routing]] | TS/JS | — |
 | other | [[backend/frameworks/express/03-middleware\|backend/frameworks/express/03-middleware]] | TS/JS | — |
 | other | [[backend/frameworks/express/04-structuring-an-express-app\|backend/frameworks/express/04-structuring-an-express-app]] | TS/JS | — |
 | other | [[backend/frameworks/express/05-wiring-dependencies\|backend/frameworks/express/05-wiring-dependencies]] | TS/JS | — |
-| other | [[backend/frameworks/express/06-validation\|backend/frameworks/express/06-validation]] | TS/JS | — |
-| other | [[backend/frameworks/express/07-errors\|backend/frameworks/express/07-errors]] | TS/JS | — |
+| other | [[backend/frameworks/express/06-validation-1\|backend/frameworks/express/06-validation-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/06-validation-2\|backend/frameworks/express/06-validation-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/07-errors-1\|backend/frameworks/express/07-errors-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/07-errors-2\|backend/frameworks/express/07-errors-2]] | TS/JS | — |
 | other | [[backend/frameworks/express/08-data-with-postgres\|backend/frameworks/express/08-data-with-postgres]] | TS/JS | — |
 | other | [[backend/frameworks/express/09-listing\|backend/frameworks/express/09-listing]] | TS/JS | — |
 | other | [[backend/frameworks/express/10-versioning\|backend/frameworks/express/10-versioning]] | TS/JS | — |
@@ -497,6 +500,47 @@ By area: backend 260 · dsa 67 · machine-learning 43 · frontend 37 · mathemat
 | other | [[frontend/frameworks/threejs/06-camera-controls-and-raycasting\|frontend/frameworks/threejs/06-camera-controls-and-raycasting]] | TS/JS | — |
 | other | [[frontend/frameworks/threejs/07-react-three-fiber\|frontend/frameworks/threejs/07-react-three-fiber]] | TS/JS | — |
 | other | [[frontend/frameworks/threejs/08-performance-and-gotchas\|frontend/frameworks/threejs/08-performance-and-gotchas]] | TS/JS | — |
+| other | [[game-development/03-frame-time-and-delta-time\|game-development/03-frame-time-and-delta-time]] | TS/JS | — |
+| other | [[game-development/04-the-fixed-timestep\|game-development/04-the-fixed-timestep]] | TS/JS | — |
+| other | [[game-development/06-movement-and-gravity\|game-development/06-movement-and-gravity]] | TS/JS | — |
+| other | [[game-development/07-tile-maps\|game-development/07-tile-maps]] | TS/JS | — |
+| other | [[game-development/08-collision-detection\|game-development/08-collision-detection]] | TS/JS | — |
+| other | [[game-development/10-game-feel\|game-development/10-game-feel]] | TS/JS | — |
+| other | [[game-development/11-cameras\|game-development/11-cameras]] | TS/JS | — |
+| other | [[game-development/12-sprites-and-animation\|game-development/12-sprites-and-animation]] | TS/JS | — |
+| other | [[game-development/16-game-states-and-menus\|game-development/16-game-states-and-menus]] | TS/JS | — |
+| other | [[game-development/18-performance-and-the-frame-budget\|game-development/18-performance-and-the-frame-budget]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/01-your-first-frame\|game-development/libraries/canvas-threejs/01-your-first-frame]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/02-the-game-loop-1\|game-development/libraries/canvas-threejs/02-the-game-loop-1]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/03-the-game-loop-2/index\|game-development/libraries/canvas-threejs/03-the-game-loop-2/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/04-input-and-actions/index\|game-development/libraries/canvas-threejs/04-input-and-actions/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/05-running-and-gravity/index\|game-development/libraries/canvas-threejs/05-running-and-gravity/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/06-the-level-as-a-grid/index\|game-development/libraries/canvas-threejs/06-the-level-as-a-grid/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/07-collisions-1/index\|game-development/libraries/canvas-threejs/07-collisions-1/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/08-collisions-2/index\|game-development/libraries/canvas-threejs/08-collisions-2/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/09-jumping-that-feels-good/index\|game-development/libraries/canvas-threejs/09-jumping-that-feels-good/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/10-the-camera/index\|game-development/libraries/canvas-threejs/10-the-camera/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/11-sprites-and-animation/index\|game-development/libraries/canvas-threejs/11-sprites-and-animation/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/12-goats-1/index\|game-development/libraries/canvas-threejs/12-goats-1/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/13-goats-2/index\|game-development/libraries/canvas-threejs/13-goats-2/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/14-sound-and-volume/index\|game-development/libraries/canvas-threejs/14-sound-and-volume/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/15-screens-menus-and-the-hud/index\|game-development/libraries/canvas-threejs/15-screens-menus-and-the-hud/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/16-saving-progress/index\|game-development/libraries/canvas-threejs/16-saving-progress/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/17-performance/index\|game-development/libraries/canvas-threejs/17-performance/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/18-shipping-rooftop-runner\|game-development/libraries/canvas-threejs/18-shipping-rooftop-runner]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/19-into-3d\|game-development/libraries/canvas-threejs/19-into-3d]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/20-transforms-and-the-scene-graph/index\|game-development/libraries/canvas-threejs/20-transforms-and-the-scene-graph/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/21-the-market-as-a-grid/index\|game-development/libraries/canvas-threejs/21-the-market-as-a-grid/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/22-meshes-materials-and-lights/index\|game-development/libraries/canvas-threejs/22-meshes-materials-and-lights/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/23-a-third-person-camera/index\|game-development/libraries/canvas-threejs/23-a-third-person-camera/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/24-moving-relative-to-the-camera/index\|game-development/libraries/canvas-threejs/24-moving-relative-to-the-camera/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/25-colliding-with-stalls/index\|game-development/libraries/canvas-threejs/25-colliding-with-stalls/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/26-crates-and-a-physics-engine\|game-development/libraries/canvas-threejs/26-crates-and-a-physics-engine]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/27-goats-that-find-their-way/index\|game-development/libraries/canvas-threejs/27-goats-that-find-their-way/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/28-the-shopping-list-and-the-clock/index\|game-development/libraries/canvas-threejs/28-the-shopping-list-and-the-clock/index]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/29-the-3d-frame-budget\|game-development/libraries/canvas-threejs/29-the-3d-frame-budget]] | TS/JS | — |
+| other | [[game-development/libraries/canvas-threejs/30-shipping-market-maze\|game-development/libraries/canvas-threejs/30-shipping-market-maze]] | TS/JS | — |
+| other | [[game-development/libraries/raylib/01-installing-a-c-compiler-and-raylib\|game-development/libraries/raylib/01-installing-a-c-compiler-and-raylib]] | C | — |
 | other | [[hardware/03-embedded-systems\|hardware/03-embedded-systems]] | C | — |
 | other | [[how computers work\|how computers work]] | C | — |
 | other | [[how-computers-work/01-electricity/01-charge-current-and-voltage\|how-computers-work/01-electricity/01-charge-current-and-voltage]] | Python | — |
@@ -644,6 +688,7 @@ By area: backend 260 · dsa 67 · machine-learning 43 · frontend 37 · mathemat
 | other | [[programming-language-theory/04-type-systems-formally\|programming-language-theory/04-type-systems-formally]] | Java | — |
 | other | [[programming-language-theory/06-curry-howard-and-proofs\|programming-language-theory/06-curry-howard-and-proofs]] | Rust | — |
 | other | [[research/06-analyzing-and-interpreting-results\|research/06-analyzing-and-interpreting-results]] | Python | — |
+| other | [[research/10-figures-tables-and-presenting-data\|research/10-figures-tables-and-presenting-data]] | Python | — |
 | other | [[tools/agent-skills/01-skill-files-and-frontmatter\|tools/agent-skills/01-skill-files-and-frontmatter]] | Python | — |
 | other | [[tools/quartz/02-configuration\|tools/quartz/02-configuration]] | TS/JS | — |
 | other | [[tools/quartz/03-theming-and-styling\|tools/quartz/03-theming-and-styling]] | TS/JS | — |

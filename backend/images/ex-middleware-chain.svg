@@ -1,0 +1,99 @@
+<svg role="img" width="440pt" height="634pt"
+ viewBox="0.00 0.00 440.00 634.00" xmlns="http://www.w3.org/2000/svg">
+<title>The middleware chain for PATCH /menu/2: logRequests, express.json, the menu router, kitchenOnly, loadDish, then the handler; each step passes on with next() or answers and stops; the logger prints on the way out</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 616.31)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-616.31 422.23,-616.31 422.23,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M298.23,-598.31C298.23,-598.31 207.62,-598.31 207.62,-598.31 201.62,-598.31 195.62,-592.31 195.62,-586.31 195.62,-586.31 195.62,-574.31 195.62,-574.31 195.62,-568.31 201.62,-562.31 207.62,-562.31 207.62,-562.31 298.23,-562.31 298.23,-562.31 304.23,-562.31 310.23,-568.31 310.23,-574.31 310.23,-574.31 310.23,-586.31 310.23,-586.31 310.23,-592.31 304.23,-598.31 298.23,-598.31"/>
+<text xml:space="preserve" text-anchor="middle" x="252.93" y="-574.71" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PATCH /menu/2</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M293.35,-519.06C293.35,-519.06 212.5,-519.06 212.5,-519.06 206.5,-519.06 200.5,-513.06 200.5,-507.06 200.5,-507.06 200.5,-493.98 200.5,-493.98 200.5,-487.98 206.5,-481.98 212.5,-481.98 212.5,-481.98 293.35,-481.98 293.35,-481.98 299.35,-481.98 305.35,-487.98 305.35,-493.98 305.35,-493.98 305.35,-507.06 305.35,-507.06 305.35,-513.06 299.35,-519.06 293.35,-519.06"/>
+<text xml:space="preserve" text-anchor="middle" x="252.93" y="-501.67" font-family="Helvetica,Arial,sans-serif" font-size="13.00">logRequests</text>
+<text xml:space="preserve" text-anchor="middle" x="252.93" y="-488.17" font-family="Helvetica,Arial,sans-serif" font-size="13.00">notes the time</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M252.93,-562.05C252.93,-552.28 252.93,-539.85 252.93,-528.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="255.73,-529.06 252.93,-521.06 250.13,-529.06 255.73,-529.06"/>
+<text xml:space="preserve" text-anchor="middle" x="266.8" y="-535.86" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">next()</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M296.35,-438.73C296.35,-438.73 209.5,-438.73 209.5,-438.73 203.5,-438.73 197.5,-432.73 197.5,-426.73 197.5,-426.73 197.5,-413.65 197.5,-413.65 197.5,-407.65 203.5,-401.65 209.5,-401.65 209.5,-401.65 296.35,-401.65 296.35,-401.65 302.35,-401.65 308.35,-407.65 308.35,-413.65 308.35,-413.65 308.35,-426.73 308.35,-426.73 308.35,-432.73 302.35,-438.73 296.35,-438.73"/>
+<text xml:space="preserve" text-anchor="middle" x="252.93" y="-421.34" font-family="Helvetica,Arial,sans-serif" font-size="13.00">express.json()</text>
+<text xml:space="preserve" text-anchor="middle" x="252.93" y="-407.84" font-family="Helvetica,Arial,sans-serif" font-size="13.00">reads the body</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M252.93,-481.35C252.93,-471.66 252.93,-459.54 252.93,-448.72"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="255.73,-448.77 252.93,-440.77 250.13,-448.77 255.73,-448.77"/>
+<text xml:space="preserve" text-anchor="middle" x="266.8" y="-455.53" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">next()</text>
+</g>
+<g id="node4" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M307.6,-358.4C307.6,-358.4 198.25,-358.4 198.25,-358.4 192.25,-358.4 186.25,-352.4 186.25,-346.4 186.25,-346.4 186.25,-333.32 186.25,-333.32 186.25,-327.32 192.25,-321.32 198.25,-321.32 198.25,-321.32 307.6,-321.32 307.6,-321.32 313.6,-321.32 319.6,-327.32 319.6,-333.32 319.6,-333.32 319.6,-346.4 319.6,-346.4 319.6,-352.4 313.6,-358.4 307.6,-358.4"/>
+<text xml:space="preserve" text-anchor="middle" x="252.93" y="-341.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menuRouter</text>
+<text xml:space="preserve" text-anchor="middle" x="252.93" y="-327.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(path starts /menu)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M252.93,-401.02C252.93,-391.33 252.93,-379.21 252.93,-368.39"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="255.73,-368.44 252.93,-360.44 250.13,-368.44 255.73,-368.44"/>
+<text xml:space="preserve" text-anchor="middle" x="266.8" y="-375.2" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">next()</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M310.23,-278.07C310.23,-278.07 195.62,-278.07 195.62,-278.07 189.62,-278.07 183.62,-272.07 183.62,-266.07 183.62,-266.07 183.62,-252.99 183.62,-252.99 183.62,-246.99 189.62,-240.99 195.62,-240.99 195.62,-240.99 310.23,-240.99 310.23,-240.99 316.23,-240.99 322.23,-246.99 322.23,-252.99 322.23,-252.99 322.23,-266.07 322.23,-266.07 322.23,-272.07 316.23,-278.07 310.23,-278.07"/>
+<text xml:space="preserve" text-anchor="middle" x="252.93" y="-260.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchenOnly</text>
+<text xml:space="preserve" text-anchor="middle" x="252.93" y="-247.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">checks the staff key</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M252.93,-320.69C252.93,-311 252.93,-298.88 252.93,-288.06"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="255.73,-288.11 252.93,-280.11 250.13,-288.11 255.73,-288.11"/>
+<text xml:space="preserve" text-anchor="middle" x="266.8" y="-294.87" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">next()</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M216.73,-197.74C216.73,-197.74 135.12,-197.74 135.12,-197.74 129.12,-197.74 123.13,-191.74 123.13,-185.74 123.13,-185.74 123.13,-172.66 123.13,-172.66 123.13,-166.66 129.12,-160.66 135.12,-160.66 135.12,-160.66 216.73,-160.66 216.73,-160.66 222.73,-160.66 228.73,-166.66 228.73,-172.66 228.73,-172.66 228.73,-185.74 228.73,-185.74 228.73,-191.74 222.73,-197.74 216.73,-197.74"/>
+<text xml:space="preserve" text-anchor="middle" x="175.93" y="-180.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">loadDish</text>
+<text xml:space="preserve" text-anchor="middle" x="175.93" y="-166.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">res.locals.dish</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M235.07,-240.36C224.67,-229.78 211.42,-216.3 200.09,-204.79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="202.35,-203.09 194.75,-199.35 198.36,-207.02 202.35,-203.09"/>
+<text xml:space="preserve" text-anchor="middle" x="232.91" y="-214.54" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">next()</text>
+</g>
+<g id="node8" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M392.23,-197.2C392.23,-197.2 265.62,-197.2 265.62,-197.2 259.62,-197.2 253.62,-191.2 253.62,-185.2 253.62,-185.2 253.62,-173.2 253.62,-173.2 253.62,-167.2 259.62,-161.2 265.62,-161.2 265.62,-161.2 392.23,-161.2 392.23,-161.2 398.23,-161.2 404.23,-167.2 404.23,-173.2 404.23,-173.2 404.23,-185.2 404.23,-185.2 404.23,-191.2 398.23,-197.2 392.23,-197.2"/>
+<text xml:space="preserve" text-anchor="middle" x="328.93" y="-173.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">401 Kitchen staff only</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#dc2626" d="M270.55,-240.36C280.96,-229.63 294.27,-215.92 305.55,-204.29"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="307.3,-206.51 310.86,-198.82 303.28,-202.61 307.3,-206.51"/>
+<text xml:space="preserve" text-anchor="middle" x="331.1" y="-214.54" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">answers, stops</text>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M148.72,-117.41C148.72,-117.41 49.13,-117.41 49.13,-117.41 43.13,-117.41 37.13,-111.41 37.13,-105.41 37.13,-105.41 37.13,-92.33 37.13,-92.33 37.13,-86.33 43.13,-80.33 49.13,-80.33 49.13,-80.33 148.72,-80.33 148.72,-80.33 154.72,-80.33 160.72,-86.33 160.72,-92.33 160.72,-92.33 160.72,-105.41 160.72,-105.41 160.72,-111.41 154.72,-117.41 148.72,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="98.93" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">handler</text>
+<text xml:space="preserve" text-anchor="middle" x="98.93" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">changes the dish</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M158.07,-160.03C147.67,-149.45 134.42,-135.97 123.09,-124.46"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="125.35,-122.76 117.75,-119.02 121.36,-126.69 125.35,-122.76"/>
+<text xml:space="preserve" text-anchor="middle" x="155.91" y="-134.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">next()</text>
+</g>
+<g id="node9" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M307.98,-116.87C307.98,-116.87 197.88,-116.87 197.88,-116.87 191.88,-116.87 185.88,-110.87 185.88,-104.87 185.88,-104.87 185.88,-92.87 185.88,-92.87 185.88,-86.87 191.88,-80.87 197.88,-80.87 197.88,-80.87 307.98,-80.87 307.98,-80.87 313.98,-80.87 319.98,-86.87 319.98,-92.87 319.98,-92.87 319.98,-104.87 319.98,-104.87 319.98,-110.87 313.98,-116.87 307.98,-116.87"/>
+<text xml:space="preserve" text-anchor="middle" x="252.93" y="-93.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">404 Dish not found</text>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="#dc2626" d="M193.78,-160.03C204.33,-149.3 217.81,-135.59 229.24,-123.96"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="231.02,-126.15 234.63,-118.48 227.03,-122.22 231.02,-126.15"/>
+<text xml:space="preserve" text-anchor="middle" x="254.66" y="-134.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">answers, stops</text>
+</g>
+<g id="node10" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M185.85,-37.08C185.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 185.85,0 185.85,0 191.85,0 197.85,-6 197.85,-12 197.85,-12 197.85,-25.08 197.85,-25.08 197.85,-31.08 191.85,-37.08 185.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="98.93" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">on finish: logger prints</text>
+<text xml:space="preserve" text-anchor="middle" x="98.93" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PATCH /menu/2 &#45;&gt; 200 (1 ms)</text>
+</g>
+<g id="edge9" class="edge">
+<path fill="none" stroke="#d97706" stroke-dasharray="5,2" d="M98.93,-79.7C98.93,-70.01 98.93,-57.89 98.93,-47.07"/>
+<polygon fill="#d97706" stroke="#d97706" points="101.73,-47.12 98.93,-39.12 96.13,-47.12 101.73,-47.12"/>
+<text xml:space="preserve" text-anchor="middle" x="133.8" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">on the way out</text>
+</g>
+</g>
+</svg>

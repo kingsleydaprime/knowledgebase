@@ -1,0 +1,68 @@
+<svg role="img" width="1101pt" height="87pt"
+ viewBox="0.00 0.00 1101.00 87.00" xmlns="http://www.w3.org/2000/svg">
+<title>One request, GET /menu, from curl to the answer in seven steps</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 68.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-68.58 1083.2,-68.58 1083.2,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M76.35,-43.83C76.35,-43.83 12,-43.83 12,-43.83 6,-43.83 0,-37.83 0,-31.83 0,-31.83 0,-18.75 0,-18.75 0,-12.75 6,-6.75 12,-6.75 12,-6.75 76.35,-6.75 76.35,-6.75 82.35,-6.75 88.35,-12.75 88.35,-18.75 88.35,-18.75 88.35,-31.83 88.35,-31.83 88.35,-37.83 82.35,-43.83 76.35,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="44.18" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. curl</text>
+<text xml:space="preserve" text-anchor="middle" x="44.18" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /menu</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M251.7,-43.83C251.7,-43.83 133.35,-43.83 133.35,-43.83 127.35,-43.83 121.35,-37.83 121.35,-31.83 121.35,-31.83 121.35,-18.75 121.35,-18.75 121.35,-12.75 127.35,-6.75 133.35,-6.75 133.35,-6.75 251.7,-6.75 251.7,-6.75 257.7,-6.75 263.7,-12.75 263.7,-18.75 263.7,-18.75 263.7,-31.83 263.7,-31.83 263.7,-37.83 257.7,-43.83 251.7,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="192.52" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. Node http server</text>
+<text xml:space="preserve" text-anchor="middle" x="192.52" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(made by app.listen)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M88.69,-25.29C95.88,-25.29 103.52,-25.29 111.28,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="111.25,-28.09 119.25,-25.29 111.25,-22.49 111.25,-28.09"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M409.05,-43.83C409.05,-43.83 308.7,-43.83 308.7,-43.83 302.7,-43.83 296.7,-37.83 296.7,-31.83 296.7,-31.83 296.7,-18.75 296.7,-18.75 296.7,-12.75 302.7,-6.75 308.7,-6.75 308.7,-6.75 409.05,-6.75 409.05,-6.75 415.05,-6.75 421.05,-12.75 421.05,-18.75 421.05,-18.75 421.05,-31.83 421.05,-31.83 421.05,-37.83 415.05,-43.83 409.05,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="358.87" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. Express builds</text>
+<text xml:space="preserve" text-anchor="middle" x="358.87" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">req and res</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M264.18,-25.29C271.64,-25.29 279.23,-25.29 286.7,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="286.56,-28.09 294.56,-25.29 286.56,-22.49 286.56,-28.09"/>
+</g>
+<g id="node4" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M517.65,-43.83C517.65,-43.83 466.05,-43.83 466.05,-43.83 460.05,-43.83 454.05,-37.83 454.05,-31.83 454.05,-31.83 454.05,-18.75 454.05,-18.75 454.05,-12.75 460.05,-6.75 466.05,-6.75 466.05,-6.75 517.65,-6.75 517.65,-6.75 523.65,-6.75 529.65,-12.75 529.65,-18.75 529.65,-18.75 529.65,-31.83 529.65,-31.83 529.65,-37.83 523.65,-43.83 517.65,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="491.85" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00" fill="#6b7280">4. GET /</text>
+<text xml:space="preserve" text-anchor="middle" x="491.85" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00" fill="#6b7280">no match</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M421.53,-25.29C429.27,-25.29 437.09,-25.29 444.54,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="444.24,-28.09 452.24,-25.29 444.24,-22.49 444.24,-28.09"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M713,-43.83C713,-43.83 633.65,-43.83 633.65,-43.83 627.65,-43.83 621.65,-37.83 621.65,-31.83 621.65,-31.83 621.65,-18.75 621.65,-18.75 621.65,-12.75 627.65,-6.75 633.65,-6.75 633.65,-6.75 713,-6.75 713,-6.75 719,-6.75 725,-12.75 725,-18.75 725,-18.75 725,-31.83 725,-31.83 725,-37.83 719,-43.83 713,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="673.32" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4. GET /menu</text>
+<text xml:space="preserve" text-anchor="middle" x="673.32" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">match</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M530.04,-25.29C553.64,-25.29 584.74,-25.29 611.83,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="611.72,-28.09 619.72,-25.29 611.72,-22.49 611.72,-28.09"/>
+<text xml:space="preserve" text-anchor="middle" x="575.65" y="-26.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">next in order</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M889.85,-50.58C889.85,-50.58 770,-50.58 770,-50.58 764,-50.58 758,-44.58 758,-38.58 758,-38.58 758,-12 758,-12 758,-6 764,0 770,0 770,0 889.85,0 889.85,0 895.85,0 901.85,-6 901.85,-12 901.85,-12 901.85,-38.58 901.85,-38.58 901.85,-44.58 895.85,-50.58 889.85,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="829.92" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5&#45;6. your handler</text>
+<text xml:space="preserve" text-anchor="middle" x="829.92" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">res.json([...])</text>
+<text xml:space="preserve" text-anchor="middle" x="829.92" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200, application/json</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M725.38,-25.29C732.69,-25.29 740.36,-25.29 748.08,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="747.99,-28.09 755.99,-25.29 747.99,-22.49 747.99,-28.09"/>
+</g>
+<g id="node7" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M1053.2,-43.83C1053.2,-43.83 946.85,-43.83 946.85,-43.83 940.85,-43.83 934.85,-37.83 934.85,-31.83 934.85,-31.83 934.85,-18.75 934.85,-18.75 934.85,-12.75 940.85,-6.75 946.85,-6.75 946.85,-6.75 1053.2,-6.75 1053.2,-6.75 1059.2,-6.75 1065.2,-12.75 1065.2,-18.75 1065.2,-18.75 1065.2,-31.83 1065.2,-31.83 1065.2,-37.83 1059.2,-43.83 1053.2,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="1000.02" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">7. the JSON menu</text>
+<text xml:space="preserve" text-anchor="middle" x="1000.02" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">back to curl</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M902.21,-25.29C909.7,-25.29 917.33,-25.29 924.85,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="924.78,-28.09 932.78,-25.29 924.78,-22.49 924.78,-28.09"/>
+</g>
+</g>
+</svg>

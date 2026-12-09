@@ -9,7 +9,7 @@ id: 48e7bf25-c673-4ae2-9b19-b29da607abe2
 ## Before you start
 <!-- bite: 6fae7de0-4a0a-43dc-9c6f-a7bf45d87bec -->
 
-You should have the app from [[backend/frameworks/express/07-errors|lesson 7]]: one response shape, `AppError`, and services that throw.
+You should have the app from [[backend/frameworks/express/07-errors-2|lesson 07]]: one response shape, `AppError`, and services that throw.
 
 You need **Docker** or **Podman** installed, to run Postgres without installing it on your laptop. (If you already have Postgres installed, that's fine too.) You should be able to read a simple SQL statement like `SELECT * FROM dishes WHERE id = 1`. If SQL is new, read the first lessons of [[databases/index|Databases]] alongside this one.
 

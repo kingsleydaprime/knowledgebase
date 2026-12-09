@@ -2,23 +2,30 @@
 id: f16430dc-8803-4126-8b8a-a3b7ba1689ab
 ---
 
-# What Express Is, and Your First App
+# Your First Express App
 
-**Express is a small library for Node.js that makes it easy to answer web requests: you say "when someone asks for this address, run this function", and Express does the rest.** If you have ever opened a website or an app that loaded a list of things from a server, a backend somewhere took that request and sent the list back. Express is one of the most common ways to write that backend in JavaScript.
+In lesson 00 we installed Node and made an empty project. So what does it take to make that project answer a request, and what does Express actually do when one arrives?
 
 ## Before you start
 <!-- bite: 903a8fbf-2d8d-42a9-b9b1-d8cb6507b221 -->
 
 You should be able to:
 
-1. Write and run a small JavaScript or TypeScript file with Node.js (`node hello.ts`).
+1. Have the `mama-put-api` project from [[backend/frameworks/express/00-installing-and-setting-up-express|lesson 00]], with `node src/check.ts` and `npm run check` working.
 2. Explain what a request and a response are, in a sentence. If you can't yet, read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]] first.
 
 After this lesson you will be able to:
 
-1. Create an Express project from an empty folder and start it.
+1. Write an Express app and start it.
 2. Say what happens, step by step, when a request reaches your app.
 3. Send back text, JSON and a status code.
+
+## What a first Express app is
+<!-- bite: 06079176-6b8e-4d2f-a388-da5f9f300140 -->
+
+**Express is a small library for Node.js that makes it easy to answer web requests: you say "when someone asks for this address, run this function", and Express does the rest.** If you have ever opened a website or an app that loaded a list of things from a server, a backend somewhere took that request and sent the list back.
+
+A first Express app is the smallest version of that: a file that creates an app, gives it two addresses to answer, and starts listening. In this lesson we write it, run it, and follow one request through it step by step.
 
 ## The app we will build in this subject
 <!-- bite: 528c8900-03d7-4fec-8c99-37f1309444cc -->
@@ -99,67 +106,10 @@ So Express is not doing magic. It is the same Node `http` server underneath, wit
 4. **Handler**: This is also called a **route handler**. It is the function a route runs. It receives the request and the response, and it must send something back.
 5. **Port**: This is a number that tells the computer which program a network message is for. Your app "listens" on a port, like 3000, so messages sent to that port reach it.
 
-## Setting up the project
-<!-- bite: 70f6ad1e-3a96-4189-b880-5b813922a4e6 -->
-
-We'll write TypeScript, which is JavaScript with types. Node.js 23.6 or later can run `.ts` files directly, so there's no build step to set up. Check your version first:
-
-```bash
-node --version   # needs v23.6.0 or later
-```
-
-Now make the project:
-
-```bash
-mkdir mama-put-api
-cd mama-put-api
-npm init -y
-npm install express
-npm install --save-dev @types/express @types/node typescript
-```
-
-`express` is the library. The `@types/...` packages only teach your editor what Express and Node look like, so it can catch mistakes. `typescript` gives us the `tsc` command for checking types.
-
-Open `package.json` and add two things: `"type": "module"`, so we can use `import`, and two scripts:
-
-```json
-{
-  "name": "mama-put-api",
-  "type": "module",
-  "scripts": {
-    "dev": "node --watch src/server.ts",
-    "check": "tsc --noEmit"
-  }
-}
-```
-
-(Keep the `dependencies` that `npm install` added; only add these lines.)
-
-`node --watch` restarts the app every time you save a file. `npm run check` asks TypeScript to look for type mistakes without producing any files.
-
-Last, a small `tsconfig.json` so TypeScript understands how Node is running our code:
-
-```json
-{
-  "compilerOptions": {
-    "target": "es2023",
-    "module": "nodenext",
-    "strict": true,
-    "noEmit": true,
-    "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
-    "erasableSyntaxOnly": true
-  },
-  "include": ["src"]
-}
-```
-
-You don't need to understand every line yet. The last three are there because Node runs TypeScript by simply **removing** the types. So we must write imports with the `.ts` ending, mark type-only imports with `import type`, and avoid the few TypeScript features (like `enum`) that can't be removed that simply.
-
 ## Your first app
 <!-- bite: 7a9d847c-897b-4f14-9dee-550dd00afdb0 -->
 
-Create `src/server.ts`:
+Open the `mama-put-api` folder from lesson 00. The `dev` script in `package.json` already runs `src/server.ts`, so that's the file to create. Create `src/server.ts`:
 
 ```ts
 import express from "express";
@@ -213,6 +163,8 @@ Okay!!!!! The pot is on the fire.
 
 Let's follow one request, `GET /menu`, from your terminal to the answer. This picture is the one to keep in your head for the whole subject.
 
+![One request, GET /menu, in seven steps: curl sends it, Node's http server receives it, Express builds req and res, skips GET / and matches GET /menu, your handler calls res.json, and the JSON goes back to curl](../../images/ex-request-path.svg)
+
 1. **`curl` sends a request** to port 3000: method GET, path `/menu`.
 2. **Node's `http` server receives it.** Express created that server for you inside `app.listen`.
 3. **Express builds two objects**: `req`, which describes the request, and `res`, which you use to answer.
@@ -248,6 +200,12 @@ If you haven't written much TypeScript, here is everything this lesson used, in 
 2. **`import http from "node:http"`**: The same thing, for a module built into Node. The `node:` part makes it clear it's built in, not something from npm.
 3. **`const app = express()`**: `const` makes a name that can't be pointed at something else later. Use `const` by default; you'll meet `let`, the changeable version, in the next lesson.
 4. **`(req, res) => { ... }`**: This is an **arrow function**, a short way to write a function. It's the same as `function (req, res) { ... }`. We pass it to `app.get`, and Express calls it later, when a request arrives. A function you hand over to be called later is called a **callback**.
+
+## The TypeScript in this lesson, continued
+<!-- bite: 1ff92d1c-f774-4130-a73e-7f68d02fce91 -->
+
+The rest of the TypeScript this lesson used.
+
 5. **`{ id: "1", name: "Jollof rice" }`**: This is an **object**, a bundle of named values. `[ ..., ... ]` is an **array**, a list. `res.json` turns them into JSON text for you.
 6. **`` `listening on http://localhost:${port}` ``**: The backticks make a **template string**. Anything inside `${ }` is worked out and dropped into the text, so this prints `listening on http://localhost:3000`.
 7. **Where are the types?** We didn't write any, and TypeScript still knew `req` and `res` are Express's request and response, because `app.get` says what its callback receives. TypeScript working types out by itself is called **type inference**. You only write types where it can't work them out, which is most of what the coming lessons show.
@@ -264,9 +222,33 @@ If you haven't written much TypeScript, here is everything this lesson used, in 
 ## Check your understanding
 <!-- bite: 773dc85e-fa07-4a1f-bac5-475fc665de09 -->
 
-1. In your own words, what does Express add on top of Node's `http` module?
-2. A request for `POST /menu` arrives, and you only wrote `app.get("/menu", ...)`. What does the client get back, and why?
-3. What's wrong with this handler?
+Try each one before you open the answer.
+
+1. <!-- q: open id="52c267ad" -->
+   In your own words, what does Express add on top of Node's built-in `http` module?
+
+   <details><summary>Answer</summary>
+
+   Matching the method and path to the right function, reading the request, setting headers, turning objects into JSON, and a default 404. It's the same Node server underneath.
+
+   </details>
+
+2. <!-- q: mcq id="c0454a2c" -->
+   An app has only `app.get("/menu", ...)`. A request for `POST /menu` arrives. What does the client get?
+
+   - [x] 404, "Cannot POST /menu"
+   - [ ] 200 with the menu
+   - [ ] 405 Method Not Allowed
+   - [ ] Nothing; the request hangs
+
+   <details><summary>Answer</summary>
+
+   Routes match on the method **and** the path together, and no route matches POST, so Express reaches the end of the list and sends its own 404.
+
+   </details>
+
+3. <!-- q: mcq id="2fa2cb0e" -->
+   What's wrong with this handler?
 
    ```ts
    app.get("/menu", (req, res) => {
@@ -274,14 +256,34 @@ If you haven't written much TypeScript, here is everything this lesson used, in 
    });
    ```
 
-<details>
-<summary>Answers, after your attempt</summary>
+   - [x] It sets the status but never sends a response, so the client waits
+   - [ ] 200 is the wrong status for a list
+   - [ ] `res.status` sends an empty body, which clients reject
+   - [ ] Nothing; Express sends the menu for you
 
-1. Matching the method and path to the right function, reading the request, setting headers, turning objects into JSON, and a default 404. It's the same Node server underneath.
-2. A 404, "Cannot POST /menu". Routes match on the method **and** the path together, and no route matches POST.
-3. It sets the status but never sends a response, so the client waits forever. It needs `res.status(200).json(...)`, or just `res.json(...)`.
+   <details><summary>Answer</summary>
 
-</details>
+   `res.status()` only *sets* the status. It needs `res.status(200).json(...)`, or just `res.json(...)`.
+
+   </details>
+
+4. <!-- q: gap id="33aad5b6" answers="one|1|exactly one" -->
+   The rule you must never break: every request gets exactly ___ response.
+
+   <details><summary>Answer</summary>
+
+   One. Send none and the client waits until it gives up; send two and Express throws "Cannot set headers after they are sent to the client".
+
+   </details>
+
+5. <!-- q: exact id="ef67ae8d" answer="2" -->
+   An app adds `app.get("/", ...)`, then `app.get("/menu", ...)`, then `app.get("/hours", ...)`. A request for `GET /menu` arrives. Counting from 1, which route runs?
+
+   <details><summary>Answer</summary>
+
+   Route 2. Express walks the routes in the order they were added and runs the first that matches; `GET /` doesn't match `/menu`, the second does.
+
+   </details>
 
 ## Practice
 <!-- bite: 1a48eb6b-08dd-4eed-b91f-fa3e96699569 -->
@@ -302,6 +304,7 @@ mama-put-api/
 ├── package.json         ← project name, "type": "module", scripts, dependencies
 ├── package-lock.json    ← the exact package versions installed (commit it)
 ├── tsconfig.json        ← how TypeScript checks the code
+├── .gitignore           ← node_modules/
 └── src/
     └── server.ts        ← the whole app: two routes and app.listen
 ```
@@ -311,22 +314,24 @@ mama-put-api/
 3. **`tsconfig.json`**: tells TypeScript and your editor how to check the code. Nothing runs from it.
 4. **`src/server.ts`**: creates the app, defines `GET /` and `GET /menu`, and starts listening on port 3000.
 
-Also add a `.gitignore` file with one line, `node_modules/`, so the installed packages never go into git.
+The `.gitignore` from lesson 00 keeps `node_modules/` out of git.
 
 ## Before moving on
 <!-- bite: 4f117284-465c-4fdf-bd14-13bf72054153 -->
 
 You can start an Express app, and you know the path a request takes: in through Node, matched against your routes in order, handled, and answered exactly once.
 
-Right now our menu is written straight into the route, and there's only one way to ask for it. A real menu needs to fetch one dish by its ID, add new dishes and remove old ones. That means different methods, IDs inside the path, and data in the body, and that's what routing is about. That's the next lesson.
+Right now our menu is written straight into the route, and there's only one way to ask for it. A real menu needs to fetch one dish by its ID, add new dishes and remove old ones.
+
+**Next:** [[backend/frameworks/express/02-routing|Routing]]. Different methods, IDs inside the path and data in the body are what routing is about.
 
 ## Related
 <!-- bite: a59e3d6b-5b41-48dc-b148-a26c21a947d6 -->
-- [[backend/frameworks/express/02-routing|Next: Routing]]
+- [[backend/frameworks/express/00-installing-and-setting-up-express|Previous: Installing and Setting Up Express]]
 - [[backend/01-foundations/02-http-servers/index|HTTP Servers]] — what's underneath every framework
 - [[backend/frameworks/node/index|Node.js]] — the runtime Express sits on
 
 ## About this lesson
 <!-- bite: 33c127ef-edf5-4a24-9304-5095dec59dc1 -->
 
-**Level:** Beginner. Lesson 1 of the [[backend/frameworks/express/index|Express]] subject, which teaches the whole backend course by building one app, Mama Put API. Written for Express 5 and Node.js 23.6 or later, which runs TypeScript directly.
+**Level:** Beginner. Lesson 01 of the [[backend/frameworks/express/index|Express]] subject, which teaches the whole backend course by building one app, Mama Put API. Written for Express 5 and Node.js 23.6 or later, which runs TypeScript directly. The project setup moved to lesson 00 on 2026-12-09.

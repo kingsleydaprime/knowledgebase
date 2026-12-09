@@ -1,0 +1,67 @@
+<svg role="img" width="795pt" height="329pt"
+ viewBox="0.00 0.00 795.00 329.00" xmlns="http://www.w3.org/2000/svg">
+<title>The composition root: buildDeps in server.ts builds the repositories, hands them to the services, and hands the services to createApp; a test hands the orders service a fake menu instead</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 311.45)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-311.45 777.17,-311.45 777.17,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#2563eb" points="8,-62.08 8,-285.45 537,-285.45 537,-62.08 8,-62.08"/>
+<text xml:space="preserve" text-anchor="middle" x="272.5" y="-269.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">server.ts: buildDeps()</text>
+</g>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M513.92,-255.95C513.92,-255.95 286.07,-255.95 286.07,-255.95 280.07,-255.95 274.07,-249.95 274.07,-243.95 274.07,-243.95 274.07,-231.95 274.07,-231.95 274.07,-225.95 280.07,-219.95 286.07,-219.95 286.07,-219.95 513.92,-219.95 513.92,-219.95 519.92,-219.95 525.92,-225.95 525.92,-231.95 525.92,-231.95 525.92,-243.95 525.92,-243.95 525.92,-249.95 519.92,-255.95 513.92,-255.95"/>
+<text xml:space="preserve" text-anchor="middle" x="400" y="-232.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">createInMemoryMenuRepository(seed)</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M517.3,-175.62C517.3,-175.62 282.7,-175.62 282.7,-175.62 276.7,-175.62 270.7,-169.62 270.7,-163.62 270.7,-163.62 270.7,-151.62 270.7,-151.62 270.7,-145.62 276.7,-139.62 282.7,-139.62 282.7,-139.62 517.3,-139.62 517.3,-139.62 523.3,-139.62 529.3,-145.62 529.3,-151.62 529.3,-151.62 529.3,-163.62 529.3,-163.62 529.3,-169.62 523.3,-175.62 517.3,-175.62"/>
+<text xml:space="preserve" text-anchor="middle" x="400" y="-152.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">createMenuService({ menuRepository })</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M400,-219.57C400,-209.6 400,-196.86 400,-185.62"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="402.8,-185.74 400,-177.74 397.2,-185.74 402.8,-185.74"/>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M234.05,-175.62C234.05,-175.62 27.95,-175.62 27.95,-175.62 21.95,-175.62 15.95,-169.62 15.95,-163.62 15.95,-163.62 15.95,-151.62 15.95,-151.62 15.95,-145.62 21.95,-139.62 27.95,-139.62 27.95,-139.62 234.05,-139.62 234.05,-139.62 240.05,-139.62 246.05,-145.62 246.05,-151.62 246.05,-151.62 246.05,-163.62 246.05,-163.62 246.05,-169.62 240.05,-175.62 234.05,-175.62"/>
+<text xml:space="preserve" text-anchor="middle" x="131" y="-152.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">createInMemoryOrdersRepository()</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M359.68,-106.08C359.68,-106.08 28.32,-106.08 28.32,-106.08 22.32,-106.08 16.32,-100.08 16.32,-94.08 16.32,-94.08 16.32,-82.08 16.32,-82.08 16.32,-76.08 22.32,-70.08 28.32,-70.08 28.32,-70.08 359.68,-70.08 359.68,-70.08 365.68,-70.08 371.68,-76.08 371.68,-82.08 371.68,-82.08 371.68,-94.08 371.68,-94.08 371.68,-100.08 365.68,-106.08 359.68,-106.08"/>
+<text xml:space="preserve" text-anchor="middle" x="194" y="-82.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">createOrdersService({ ordersRepository, menuService })</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M147.22,-139.23C154.52,-131.41 163.25,-122.05 171.18,-113.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="173.17,-115.52 176.58,-107.76 169.08,-111.7 173.17,-115.52"/>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M346.41,-139.05C318.86,-130.02 285.13,-118.96 256.42,-109.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="257.59,-106.98 249.11,-107.15 255.84,-112.3 257.59,-106.98"/>
+</g>
+<g id="node5" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M386.68,-37.08C386.68,-37.08 217.32,-37.08 217.32,-37.08 211.32,-37.08 205.32,-31.08 205.32,-25.08 205.32,-25.08 205.32,-12 205.32,-12 205.32,-6 211.32,0 217.32,0 217.32,0 386.68,0 386.68,0 392.68,0 398.68,-6 398.68,-12 398.68,-12 398.68,-25.08 398.68,-25.08 398.68,-31.08 392.68,-37.08 386.68,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="302" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">createApp(deps)</text>
+<text xml:space="preserve" text-anchor="middle" x="302" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">routers receive their services</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M401.45,-139.16C402.24,-118.73 400.57,-84.81 384,-62.08 378.27,-54.22 370.66,-47.7 362.37,-42.32"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="363.87,-39.96 355.57,-38.28 361.02,-44.78 363.87,-39.96"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M222.09,-69.51C235.16,-61.34 250.87,-51.52 264.89,-42.75"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="266.34,-45.15 271.63,-38.53 263.37,-40.4 266.34,-45.15"/>
+</g>
+<g id="node6" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M747.17,-256.49C747.17,-256.49 562.83,-256.49 562.83,-256.49 556.83,-256.49 550.83,-250.49 550.83,-244.49 550.83,-244.49 550.83,-231.41 550.83,-231.41 550.83,-225.41 556.83,-219.41 562.83,-219.41 562.83,-219.41 747.17,-219.41 747.17,-219.41 753.17,-219.41 759.17,-225.41 759.17,-231.41 759.17,-231.41 759.17,-244.49 759.17,-244.49 759.17,-250.49 753.17,-256.49 747.17,-256.49"/>
+<text xml:space="preserve" text-anchor="middle" x="655" y="-239.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">test: a fake menu</text>
+<text xml:space="preserve" text-anchor="middle" x="655" y="-225.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">{ get: async () =&gt; finished dish }</text>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M725.05,-176.16C725.05,-176.16 584.95,-176.16 584.95,-176.16 578.95,-176.16 572.95,-170.16 572.95,-164.16 572.95,-164.16 572.95,-151.08 572.95,-151.08 572.95,-145.08 578.95,-139.08 584.95,-139.08 584.95,-139.08 725.05,-139.08 725.05,-139.08 731.05,-139.08 737.05,-145.08 737.05,-151.08 737.05,-151.08 737.05,-164.16 737.05,-164.16 737.05,-170.16 731.05,-176.16 725.05,-176.16"/>
+<text xml:space="preserve" text-anchor="middle" x="655" y="-158.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">createOrdersService(...)</text>
+<text xml:space="preserve" text-anchor="middle" x="655" y="-145.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">in orders.service.test.ts</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#d97706" d="M655,-218.78C655,-209.09 655,-196.97 655,-186.15"/>
+<polygon fill="#d97706" stroke="#d97706" points="657.8,-186.2 655,-178.2 652.2,-186.2 657.8,-186.2"/>
+<text xml:space="preserve" text-anchor="middle" x="678.62" y="-192.96" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#d97706">handed in</text>
+</g>
+</g>
+</svg>
