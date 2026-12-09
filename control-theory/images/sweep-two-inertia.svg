@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" role="img">
+<title>The two-inertia system: torque T turns inertia J1, which has a damper B1 to ground; a shaft of stiffness K joins it to inertia J2, which has a damper B2 to ground. One equation per angle: theta1 and theta2. The shaft twists by theta1 minus theta2, so K is shared and appears off the diagonal</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="110.0" x2="150.0" y2="110.0" stroke="#1f2933" stroke-width="4"/>
+<path d="M 67.0 132.5 A 26 26 0 1 1 99.9 126.7" stroke="#dc2626" stroke-width="2" fill="none"/>
+<line x1="99.9" y1="126.7" x2="108.1" y2="123.0" stroke="#dc2626" stroke-width="2"/>
+<line x1="99.9" y1="126.7" x2="102.1" y2="118.0" stroke="#dc2626" stroke-width="2"/>
+<text x="80.0" y="72.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">T</text>
+<ellipse cx="175" cy="110" rx="25" ry="60" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.8"/>
+<text x="175.0" y="115.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">J₁</text>
+<g transform="translate(200.0 110.0) rotate(0.0)">
+<path d="M 0 0 L 85.0 0 L 88.9 -9 L 96.7 9 L 104.4 -9 L 112.2 9 L 120.0 -9 L 127.8 9 L 135.6 -9 L 143.3 9 L 151.1 -9 L 155.0 0 L 240.0 0" stroke="#059669" stroke-width="2" fill="none"/>
+</g>
+<text x="320.0" y="90.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">shaft K</text>
+<ellipse cx="465" cy="110" rx="25" ry="60" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.8"/>
+<text x="465.0" y="115.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">J₂</text>
+<line x1="490.0" y1="110.0" x2="540.0" y2="110.0" stroke="#1f2933" stroke-width="4"/>
+<g transform="translate(175.0 170.0) rotate(90.0)">
+<line x1="0.0" y1="0.0" x2="10.0" y2="0.0" stroke="#f59e0b" stroke-width="2"/>
+<path d="M 46.0 -11 L 10.0 -11 L 10.0 11 L 46.0 11" stroke="#f59e0b" stroke-width="2" fill="none"/>
+<line x1="32.0" y1="-8.0" x2="32.0" y2="8.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="32.0" y1="0.0" x2="60.0" y2="0.0" stroke="#f59e0b" stroke-width="2"/>
+</g>
+<line x1="155.0" y1="230.0" x2="195.0" y2="230.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="159.0" y1="230.0" x2="151.0" y2="239.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="169.0" y1="230.0" x2="161.0" y2="239.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="179.0" y1="230.0" x2="171.0" y2="239.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="189.0" y1="230.0" x2="181.0" y2="239.0" stroke="#6b7280" stroke-width="1.2"/>
+<text x="197.0" y="208.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">B₁</text>
+<g transform="translate(465.0 170.0) rotate(90.0)">
+<line x1="0.0" y1="0.0" x2="10.0" y2="0.0" stroke="#f59e0b" stroke-width="2"/>
+<path d="M 46.0 -11 L 10.0 -11 L 10.0 11 L 46.0 11" stroke="#f59e0b" stroke-width="2" fill="none"/>
+<line x1="32.0" y1="-8.0" x2="32.0" y2="8.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="32.0" y1="0.0" x2="60.0" y2="0.0" stroke="#f59e0b" stroke-width="2"/>
+</g>
+<line x1="445.0" y1="230.0" x2="485.0" y2="230.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="449.0" y1="230.0" x2="441.0" y2="239.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="459.0" y1="230.0" x2="451.0" y2="239.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="469.0" y1="230.0" x2="461.0" y2="239.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="479.0" y1="230.0" x2="471.0" y2="239.0" stroke="#6b7280" stroke-width="1.2"/>
+<text x="487.0" y="208.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">B₂</text>
+<path d="M 136.0 42.5 A 78 78 0 0 1 214.0 42.5" stroke="#7c3aed" stroke-width="1.8" fill="none"/>
+<line x1="214.0" y1="42.5" x2="208.9" y2="35.0" stroke="#7c3aed" stroke-width="1.8"/>
+<line x1="214.0" y1="42.5" x2="205.0" y2="41.8" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="175.0" y="24.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">θ₁</text>
+<path d="M 426.0 42.5 A 78 78 0 0 1 504.0 42.5" stroke="#7c3aed" stroke-width="1.8" fill="none"/>
+<line x1="504.0" y1="42.5" x2="498.9" y2="35.0" stroke="#7c3aed" stroke-width="1.8"/>
+<line x1="504.0" y1="42.5" x2="495.0" y2="41.8" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="465.0" y="24.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">θ₂</text>
+<text x="620.0" y="95.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">twist of the</text>
+<text x="620.0" y="113.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">shaft: θ₁ − θ₂</text>
+</svg>

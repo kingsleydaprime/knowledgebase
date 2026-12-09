@@ -29,6 +29,15 @@ $$m\dot{v} = u - bv \qquad\text{or}\qquad m\dot{v} + bv = u$$
 
 The dot means "rate of change with time", so $\dot{v}$ is the acceleration. With $m = 1000$ kg and $b = 50$ N per m/s, this one line describes everything the car's speed can do. It is a **differential equation**: it links a quantity to its own rate of change.
 
+## Seeing the car's equation
+<!-- bite: bbb62afe-619d-4dc7-be0d-1dd9f0cda5e7 -->
+
+![Left: the car with the engine push u = 1000 N forward and the drag b v backward, so m v-dot = u minus b v. Right: the speed from rest, starting at a slope of u/m = 1 m/s² and levelling off at u/b = 20 m/s; 12.64 m/s at 20 s](images/sweep-car-model.svg)
+
+Left: the two forces on the car. The engine pushes forward with $u = 1000$ N, drag pushes back with $bv$, and the difference is what speeds the mass up: $m\dot{v} = u - bv$.
+
+Right: what that one line does, starting from rest. At first the car is slow, so drag is tiny and it speeds up at $u/m = 1$ m/s² (the orange line). As it gets faster, drag grows, the push left over shrinks, and the curve bends over. It levels off at $u/b = 20$ m/s, where drag has grown to equal the push. At 20 s it is doing 12.64 m/s.
+
 ## Think of it like this
 <!-- bite: 86cdc388-0e7b-4823-b8c4-56ae2bf9fd79 -->
 
@@ -49,6 +58,15 @@ $$LC\ddot{v}_C + RC\dot{v}_C + v_C = v_{in}(t)$$
 
 Look closely: these are the same equation. Mass matches inductance, damping matches resistance, the spring matches one over capacitance. That's why control theory works across fields: the maths doesn't know whether it's describing a suspension or a filter. → [[hardware/01-electricity|Hardware: Electricity]]
 
+## Seeing the two equations behave the same
+<!-- bite: 1db7c97c-db96-4bdb-b8ff-1a3c6549728f -->
+
+![Left: a mass m = 1 on a spring k = 4 and damper c = 1, pushed by F. Right: an RLC circuit with R = 1, L = 1, C = 0.25. Mass matches inductance, damping matches resistance, the spring matches 1/C. Below: a 4 N push and a 1 V step give one and the same curve, peaking at 1.44 at 1.62 s and settling at 1](images/sweep-analogy.svg)
+
+Give the suspension $m = 1$ kg, $c = 1$ N·s/m and $k = 4$ N/m, and the circuit $L = 1$ H, $R = 1$ Ω and $C = 0.25$ F. The colours show the matches: mass with inductance (blue), damping with resistance (orange), and the spring with $1/C$ (green: $1/0.25 = 4$, the same as $k$).
+
+Now push the mass with a steady 4 N, and switch the circuit onto 1 V. The two responses are one curve: up to 1.44 at 1.62 s, then wobbling down to 1. Same equation, same numbers, same motion. Lesson 04 finds this circuit's transfer function, $4/(s^2 + s + 4)$.
+
 ## Why Laplace
 <!-- bite: 16045761-4e09-47bf-aae5-f7593c807388 -->
 
@@ -59,6 +77,13 @@ The **Laplace transform** fixes this. It changes a function of time $f(t)$ into 
 $$\mathcal{L}\{f(t)\} = F(s) = \int_0^\infty f(t)e^{-st}\,dt, \qquad \mathcal{L}\{\dot{f}\} = sF(s) - f(0)$$
 
 So a differential equation becomes an ordinary algebra equation, and chaining systems together becomes multiplying. That is the whole payoff.
+
+## Seeing what Laplace does
+<!-- bite: 50f31ebd-018e-449a-b8bc-f585162822f7 -->
+
+![The car equation in two worlds. In the time world, m v-dot + b v = u is a differential equation. Laplace swaps v-dot for s V, starting from rest, giving m s V + b V = U, which is algebra. Factor out V to get (m s + b) V = U, then divide to get G(s) = V/U = 1/(m s + b) = 1/(1000 s + 50) = 0.02/(20 s + 1)](images/sweep-laplace-map.svg)
+
+Read it left to right, then down. On the left, in the time world, the car's equation has a derivative in it. The arrow is the Laplace transform: starting from rest, $\dot{v}$ becomes $sV$, and the equation turns into algebra. From there it's two ordinary steps, factor out $V$ and divide by $U$, and out comes the transfer function $G(s) = 1/(ms + b)$. You'll build it again, slowly, in "The transfer function of the car" below.
 
 ## The transforms worth knowing
 <!-- bite: 1a9cd337-db5f-439d-b6ac-08b4c9e0c6f8 -->

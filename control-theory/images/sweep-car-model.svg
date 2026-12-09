@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img">
+<title>The car as a model. Left: the forces on the car, the engine push u = 1000 N forward and the drag b v = 50 v backward, so m v-dot = u minus b v. Right: the speed that equation gives from rest, starting at a slope of u/m = 1 m/s² and levelling off at u/b = 20 m/s; at 20 s it is 12.64 m/s, at 80 s 19.63 m/s</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="30.0" y1="200.0" x2="310.0" y2="200.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="34.0" y1="200.0" x2="26.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="44.0" y1="200.0" x2="36.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="54.0" y1="200.0" x2="46.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="64.0" y1="200.0" x2="56.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="74.0" y1="200.0" x2="66.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="84.0" y1="200.0" x2="76.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="94.0" y1="200.0" x2="86.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="104.0" y1="200.0" x2="96.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="114.0" y1="200.0" x2="106.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="124.0" y1="200.0" x2="116.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="134.0" y1="200.0" x2="126.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="144.0" y1="200.0" x2="136.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="154.0" y1="200.0" x2="146.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="164.0" y1="200.0" x2="156.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="174.0" y1="200.0" x2="166.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="184.0" y1="200.0" x2="176.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="194.0" y1="200.0" x2="186.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="204.0" y1="200.0" x2="196.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="214.0" y1="200.0" x2="206.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="224.0" y1="200.0" x2="216.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="234.0" y1="200.0" x2="226.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="244.0" y1="200.0" x2="236.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="254.0" y1="200.0" x2="246.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="264.0" y1="200.0" x2="256.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="274.0" y1="200.0" x2="266.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="284.0" y1="200.0" x2="276.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="294.0" y1="200.0" x2="286.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="304.0" y1="200.0" x2="296.0" y2="209.0" stroke="#6b7280" stroke-width="1.2"/>
+<rect x="95.0" y="130.0" width="150.0" height="55.0" fill="#2563eb" stroke="#2563eb" stroke-width="2" fill-opacity="0.18"/>
+<circle cx="130.0" cy="192.0" r="10" fill="#1f2933" stroke="none"/>
+<circle cx="210.0" cy="192.0" r="10" fill="#1f2933" stroke="none"/>
+<text x="170.0" y="163.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">m = 1000 kg</text>
+<line x1="245.0" y1="150.0" x2="330.0" y2="150.0" stroke="#059669" stroke-width="3"/>
+<line x1="330.0" y1="150.0" x2="321.9" y2="146.1" stroke="#059669" stroke-width="3"/>
+<line x1="330.0" y1="150.0" x2="321.9" y2="153.9" stroke="#059669" stroke-width="3"/>
+<text x="290.0" y="140.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">u = 1000 N</text>
+<line x1="95.0" y1="168.0" x2="25.0" y2="168.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="25.0" y1="168.0" x2="33.1" y2="171.9" stroke="#dc2626" stroke-width="3"/>
+<line x1="25.0" y1="168.0" x2="33.1" y2="164.1" stroke="#dc2626" stroke-width="3"/>
+<text x="60.0" y="158.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">drag b v</text>
+<text x="170.0" y="245.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">m v̇ = u − b v</text>
+<text x="170.0" y="268.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">b = 50 N per m/s</text>
+<line x1="420.0" y1="280.0" x2="730.0" y2="280.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="420.0" y1="280.0" x2="420.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="420.0" y1="280.0" x2="420.0" y2="285.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="420.0" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="482.0" y1="280.0" x2="482.0" y2="285.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="482.0" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="544.0" y1="280.0" x2="544.0" y2="285.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="544.0" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="606.0" y1="280.0" x2="606.0" y2="285.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="606.0" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<line x1="668.0" y1="280.0" x2="668.0" y2="285.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="668.0" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">80</text>
+<line x1="730.0" y1="280.0" x2="730.0" y2="285.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="730.0" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="415.0" y1="280.0" x2="420.0" y2="280.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="412.0" y="284.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="415.0" y1="230.0" x2="420.0" y2="230.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="412.0" y="234.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="415.0" y1="180.0" x2="420.0" y2="180.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="412.0" y="184.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="415.0" y1="130.0" x2="420.0" y2="130.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="412.0" y="134.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">15</text>
+<line x1="415.0" y1="80.0" x2="420.0" y2="80.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="412.0" y="84.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<text x="575.0" y="316.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">time t (s)</text>
+<text x="410.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">speed v (m/s)</text>
+<line x1="420.0" y1="80.0" x2="730.0" y2="80.0" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="420.0" y1="280.0" x2="482.0" y2="80.0" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="485.1" y="110.0" font-size="11" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">starts at slope u/m = 1 m/s²</text>
+<path d="M 420.0 280.0 L 421.6 275.1 L 423.1 270.2 L 424.6 265.5 L 426.2 261.0 L 427.8 256.5 L 429.3 252.1 L 430.9 247.9 L 432.4 243.7 L 433.9 239.7 L 435.5 235.8 L 437.1 231.9 L 438.6 228.2 L 440.1 224.5 L 441.7 220.9 L 443.2 217.5 L 444.8 214.1 L 446.4 210.8 L 447.9 207.5 L 449.4 204.4 L 451.0 201.3 L 452.6 198.3 L 454.1 195.4 L 455.6 192.5 L 457.2 189.8 L 458.8 187.1 L 460.3 184.4 L 461.9 181.8 L 463.4 179.3 L 464.9 176.9 L 466.5 174.5 L 468.1 172.1 L 469.6 169.9 L 471.1 167.6 L 472.7 165.5 L 474.2 163.4 L 475.8 161.3 L 477.4 159.3 L 478.9 157.3 L 480.4 155.4 L 482.0 153.6 L 483.6 151.8 L 485.1 150.0 L 486.6 148.3 L 488.2 146.6 L 489.8 144.9 L 491.3 143.3 L 492.9 141.8 L 494.4 140.2 L 495.9 138.8 L 497.5 137.3 L 499.1 135.9 L 500.6 134.5 L 502.1 133.2 L 503.7 131.8 L 505.2 130.6 L 506.8 129.3 L 508.4 128.1 L 509.9 126.9 L 511.4 125.8 L 513.0 124.6 L 514.5 123.5 L 516.1 122.4 L 517.6 121.4 L 519.2 120.4 L 520.8 119.4 L 522.3 118.4 L 523.9 117.5 L 525.4 116.5 L 527.0 115.6 L 528.5 114.8 L 530.0 113.9 L 531.6 113.1 L 533.1 112.2 L 534.7 111.4 L 536.2 110.7 L 537.8 109.9 L 539.4 109.2 L 540.9 108.5 L 542.5 107.8 L 544.0 107.1 L 545.5 106.4 L 547.1 105.7 L 548.6 105.1 L 550.2 104.5 L 551.8 103.9 L 553.3 103.3 L 554.9 102.7 L 556.4 102.2 L 558.0 101.6 L 559.5 101.1 L 561.0 100.6 L 562.6 100.1 L 564.1 99.6 L 565.7 99.1 L 567.2 98.6 L 568.8 98.1 L 570.4 97.7 L 571.9 97.3 L 573.5 96.8 L 575.0 96.4 L 576.5 96.0 L 578.1 95.6 L 579.6 95.2 L 581.2 94.9 L 582.8 94.5 L 584.3 94.1 L 585.9 93.8 L 587.4 93.4 L 589.0 93.1 L 590.5 92.8 L 592.0 92.5 L 593.6 92.2 L 595.1 91.9 L 596.7 91.6 L 598.2 91.3 L 599.8 91.0 L 601.4 90.7 L 602.9 90.5 L 604.5 90.2 L 606.0 90.0 L 607.5 89.7 L 609.1 89.5 L 610.6 89.2 L 612.2 89.0 L 613.8 88.8 L 615.3 88.6 L 616.9 88.4 L 618.4 88.2 L 620.0 88.0 L 621.5 87.8 L 623.0 87.6 L 624.6 87.4 L 626.1 87.2 L 627.7 87.0 L 629.2 86.8 L 630.8 86.7 L 632.4 86.5 L 633.9 86.3 L 635.5 86.2 L 637.0 86.0 L 638.5 85.9 L 640.1 85.7 L 641.6 85.6 L 643.2 85.5 L 644.8 85.3 L 646.3 85.2 L 647.9 85.1 L 649.4 84.9 L 651.0 84.8 L 652.5 84.7 L 654.0 84.6 L 655.6 84.5 L 657.1 84.4 L 658.7 84.3 L 660.2 84.2 L 661.8 84.0 L 663.4 83.9 L 664.9 83.9 L 666.5 83.8 L 668.0 83.7 L 669.5 83.6 L 671.1 83.5 L 672.6 83.4 L 674.2 83.3 L 675.8 83.2 L 677.3 83.2 L 678.8 83.1 L 680.4 83.0 L 682.0 82.9 L 683.5 82.9 L 685.0 82.8 L 686.6 82.7 L 688.1 82.6 L 689.7 82.6 L 691.2 82.5 L 692.8 82.5 L 694.4 82.4 L 695.9 82.3 L 697.5 82.3 L 699.0 82.2 L 700.5 82.2 L 702.1 82.1 L 703.7 82.1 L 705.2 82.0 L 706.8 82.0 L 708.3 81.9 L 709.9 81.9 L 711.4 81.8 L 713.0 81.8 L 714.5 81.7 L 716.0 81.7 L 717.6 81.6 L 719.1 81.6 L 720.7 81.6 L 722.2 81.5 L 723.8 81.5 L 725.4 81.5 L 726.9 81.4 L 728.5 81.4 L 730.0 81.3" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<circle cx="482.0" cy="153.6" r="5" fill="#2563eb" stroke="none"/>
+<text x="488.2" y="169.6" font-size="11" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">12.64 at 20 s</text>
+<text x="730.0" y="74.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">u/b = 20 m/s</text>
+</svg>

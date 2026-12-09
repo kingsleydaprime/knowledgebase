@@ -91,6 +91,20 @@ $$G(s) = \frac{K\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$$
 
 $\omega_n$ is the **natural frequency** and $\zeta$ (zeta) the **damping ratio**. Anything with mass and springiness, like the suspension, is second order. These two numbers decide the whole character of the response, which is the next lesson.
 
+## Seeing first order
+<!-- bite: 08a3330c-90cf-4281-8bd7-8c94e755169c -->
+
+![The car's speed after a step of 1000 newtons, rising towards 20 metres per second, reaching 63 percent at 20 seconds, 86 percent at 40, 95 percent at 60 and 98 percent at 80.](images/ct-first-order.svg)
+
+First order: the car, $K = 0.02$ and $\tau = 20$ s, after a 1000 N step. $K$ sets where it ends ($0.02 \times 1000 = 20$ m/s). $\tau$ sets how fast: 63% of the way after one $\tau$ (20 s), 95% after three.
+
+## Seeing second order
+<!-- bite: e5ad3e8a-073f-46b0-9932-0bba3f8ea254 -->
+
+![Step responses of a second-order system with the same natural frequency and damping ratios 0.2, 0.5, 0.7, 1 and 2: 0.2 rings for a long time, 0.5 overshoots by 16 percent, 0.7 overshoots by under 5 percent, 1 has no overshoot, and 2 is sluggish.](images/ct-second-order-zetas.svg)
+
+Second order: one $\omega_n$, five values of $\zeta$. Small $\zeta$ wobbles, $\zeta = 1$ just doesn't, and big $\zeta$ is slow. Lesson 14 reads these curves properly.
+
 ## Common pitfalls
 <!-- bite: 553476da-40a5-4dfc-8939-d65437f54d33 -->
 

@@ -73,6 +73,13 @@ By Cramer's rule:
 
 $$\frac{X_1}{F} = \frac{m_2s^2 + bs + k_2 + k_3}{(m_1s^2 + bs + k_1 + k_2)(m_2s^2 + bs + k_2 + k_3) - (bs + k_2)^2}$$
 
+## Seeing the two-mass system
+<!-- bite: d2ac1b2e-8ede-4372-b64c-f0ea1483f2c3 -->
+
+![The two-mass system: m1 tied to the left wall by spring k1, m2 tied to the right wall by spring k3, and between them spring k2 beside damper b. Force f pushes m1; x1 and x2 are the two displacements. Below, the two node equations](images/sweep-two-mass.svg)
+
+The picture is the textbook's example 3. Each mass has its own displacement, so there are two equations. Look at what touches each mass: $m_1$ touches $k_1$, $k_2$ and $b$, and its equation's diagonal term collects all of them ($m_1s^2 + bs + k_1 + k_2$). $k_2$ and $b$ touch both masses, so they are the only things that appear off the diagonal, as $-(bs + k_2)$.
+
 ## The two-mass system with numbers
 <!-- bite: 785cab20-9931-485b-b02c-afa15b78d1a2 -->
 
@@ -83,6 +90,17 @@ $$\frac{X_1}{F} = \frac{s^2 + s + 2}{(s^2 + 1)(s^2 + 2s + 3)}$$
 Predict before reading on: why is there an undamped pair of poles at $\pm j$, when the system has a damper?
 
 The poles at $\pm j$ are the mode where **both masses move together**, the same distance in the same direction. The spring and damper between them are never stretched, so the damper does nothing, and the masses bounce on the wall springs for ever. The other pair, $s^2 + 2s + 3$, is the mode where they move in opposite directions, which does work the damper, so it decays. A damper only damps the motions that move its two ends relative to each other.
+
+## Seeing the two motions
+<!-- bite: e8decc95-1feb-40e5-b85c-861f2f34ab59 -->
+
+![With every value 1. Left: both masses start 0.1 m to the right and move together; the middle spring and damper never stretch, so they swing for ever at 1 rad/s, the poles at plus and minus j. Right: the masses start 0.1 m apart in opposite directions; that works the damper, and the motion dies away within about 5 s, the poles of s² + 2s + 3](images/sweep-two-mass-modes.svg)
+
+These are the two ways the masses can move on their own, simulated with every value set to 1.
+
+Left: start both masses 0.1 m to the right. They move as one (the two curves lie on top of each other), the middle spring and damper never change length, and the swing at 1 rad/s never dies. That is $s^2 + 1$.
+
+Right: start them 0.1 m apart, one each way. Now they move in opposite directions, the damper is worked hard, and the motion is gone within about 5 s. That is $s^2 + 2s + 3$, with poles at $-1 \pm 1.41j$.
 
 ## The force-voltage analogy
 <!-- bite: 5fc5e3d8-89dc-4e98-98c5-dc8c6f33297d -->

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" width="700" height="330" role="img">
+<title>Gears with N1 = 25 teeth driving N2 = 100. Turning the small gear one full turn, 360 degrees, turns the big one a quarter turn, 90 degrees, the other way. A 1 N·m torque in becomes 4 N·m out. Work in equals work out: 1 × 360 = 4 × 90</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 185.0 165.0 L 177.0 172.2 L 180.3 182.5 L 169.8 184.8 L 167.5 195.3 L 157.2 192.0 L 150.0 200.0 L 142.8 192.0 L 132.5 195.3 L 130.2 184.8 L 119.7 182.5 L 123.0 172.2 L 115.0 165.0 L 123.0 157.8 L 119.7 147.5 L 130.2 145.2 L 132.5 134.7 L 142.8 138.0 L 150.0 130.0 L 157.2 138.0 L 167.5 134.7 L 169.8 145.2 L 180.3 147.5 L 177.0 157.8 Z" stroke="#f59e0b" stroke-width="1.5" fill="#f59e0b"/>
+<circle cx="150" cy="165" r="27" fill="white" fill-opacity="0.8"/>
+<circle cx="150.0" cy="165.0" r="4" fill="#1f2933" stroke="none"/>
+<path d="M 425.0 165.0 L 417.7 172.7 L 423.9 181.3 L 415.7 188.0 L 420.7 197.4 L 411.7 202.9 L 415.5 212.8 L 405.8 217.2 L 408.3 227.5 L 398.1 230.6 L 399.2 241.1 L 388.7 242.8 L 388.4 253.4 L 377.8 253.7 L 376.1 264.2 L 365.6 263.1 L 362.5 273.3 L 352.2 270.8 L 347.8 280.5 L 337.9 276.7 L 332.4 285.7 L 323.0 280.7 L 316.3 288.9 L 307.7 282.7 L 300.0 290.0 L 292.3 282.7 L 283.7 288.9 L 277.0 280.7 L 267.6 285.7 L 262.1 276.7 L 252.2 280.5 L 247.8 270.8 L 237.5 273.3 L 234.4 263.1 L 223.9 264.2 L 222.2 253.7 L 211.6 253.4 L 211.3 242.8 L 200.8 241.1 L 201.9 230.6 L 191.7 227.5 L 194.2 217.2 L 184.5 212.8 L 188.3 202.9 L 179.3 197.4 L 184.3 188.0 L 176.1 181.3 L 182.3 172.7 L 175.0 165.0 L 182.3 157.3 L 176.1 148.7 L 184.3 142.0 L 179.3 132.6 L 188.3 127.1 L 184.5 117.2 L 194.2 112.8 L 191.7 102.5 L 201.9 99.4 L 200.8 88.9 L 211.3 87.2 L 211.6 76.6 L 222.2 76.3 L 223.9 65.8 L 234.4 66.9 L 237.5 56.7 L 247.8 59.2 L 252.2 49.5 L 262.1 53.3 L 267.6 44.3 L 277.0 49.3 L 283.7 41.1 L 292.3 47.3 L 300.0 40.0 L 307.7 47.3 L 316.3 41.1 L 323.0 49.3 L 332.4 44.3 L 337.9 53.3 L 347.8 49.5 L 352.2 59.2 L 362.5 56.7 L 365.6 66.9 L 376.1 65.8 L 377.8 76.3 L 388.4 76.6 L 388.7 87.2 L 399.2 88.9 L 398.1 99.4 L 408.3 102.5 L 405.8 112.8 L 415.5 117.2 L 411.7 127.1 L 420.7 132.6 L 415.7 142.0 L 423.9 148.7 L 417.7 157.3 Z" stroke="#2563eb" stroke-width="1.5" fill="#2563eb"/>
+<circle cx="300" cy="165" r="117" fill="white" fill-opacity="0.8"/>
+<circle cx="300.0" cy="165.0" r="4" fill="#1f2933" stroke="none"/>
+<path d="M 132.9 212.0 A 50 50 0 1 1 188.3 197.1" stroke="#dc2626" stroke-width="2" fill="none"/>
+<line x1="188.3" y1="197.1" x2="196.5" y2="193.4" stroke="#dc2626" stroke-width="2"/>
+<line x1="188.3" y1="197.1" x2="190.5" y2="188.4" stroke="#dc2626" stroke-width="2"/>
+<path d="M 405.7 253.7 A 138 138 0 0 0 405.7 76.3" stroke="#7c3aed" stroke-width="2" fill="none"/>
+<line x1="405.7" y1="76.3" x2="407.9" y2="85.0" stroke="#7c3aed" stroke-width="2"/>
+<line x1="405.7" y1="76.3" x2="413.9" y2="80.0" stroke="#7c3aed" stroke-width="2"/>
+<text x="150.0" y="257.0" font-size="14" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">N₁ = 25</text>
+<text x="150.0" y="277.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">θ₁ = 360°,  T₁ = 1 N·m</text>
+<text x="300.0" y="22.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">N₂ = 100</text>
+<text x="480.0" y="120.0" font-size="15" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">θ₂ = 90°</text>
+<text x="480.0" y="145.0" font-size="15" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">T₂ = 4 N·m</text>
+<text x="480.0" y="195.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">θ₂/θ₁ = N₁/N₂ = 1/4</text>
+<text x="480.0" y="215.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">T₂/T₁ = N₂/N₁ = 4</text>
+<text x="480.0" y="250.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">slower, stronger,</text>
+<text x="480.0" y="268.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">turning the other way</text>
+</svg>

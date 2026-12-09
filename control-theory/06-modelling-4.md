@@ -56,6 +56,13 @@ $$\frac{\theta_2(s)}{T(s)} = \frac{K}{(J_1s^2 + B_1s + K)(J_2s^2 + B_2s + K) - K
 
 The same shape as the two-mass system: diagonal terms collect everything at a node, the shared shaft appears off the diagonal.
 
+## Seeing the two inertias
+<!-- bite: af5cde7a-2b0e-4daa-aafd-0cf369ea8d9c -->
+
+![The two-inertia system: torque T turns inertia J1, which has a damper B1 to ground; a shaft of stiffness K joins it to inertia J2, which has a damper B2 to ground. The angles are theta1 and theta2, and the shaft twists by theta1 minus theta2](images/sweep-two-inertia.svg)
+
+The same picture as the two masses in lesson 05, turned on its side. Each disk has its own angle, so there are two equations. The shaft is a torsional spring: it twists by $\theta_1 - \theta_2$, so $K$ touches both disks and is the one thing off the diagonal.
+
 ## Gears
 <!-- bite: e57f0855-89c6-47fb-bb56-00c9bb79b154 -->
 
@@ -64,6 +71,13 @@ A gear with $N_1$ teeth drives one with $N_2$ teeth. The teeth that pass each ot
 $$\frac{\theta_2}{\theta_1} = \frac{N_1}{N_2} = \frac{T_1}{T_2}$$
 
 A small gear driving a big one ($N_1 < N_2$) **slows the output and multiplies its torque**. Each meshing pair reverses the direction of rotation, so an even number of gears in a line reverses the output and an odd number doesn't.
+
+## Seeing the gears turn
+<!-- bite: 5bd76b4a-dbec-4684-a643-818cc9dda881 -->
+
+![A small gear with N1 = 25 teeth drives a big one with N2 = 100. One full turn of the small gear, 360 degrees, turns the big one 90 degrees the other way, and a 1 N·m torque in becomes 4 N·m out. Work in equals work out: 1 × 360 = 4 × 90](images/sweep-gears.svg)
+
+The small gear has 25 teeth, the big one 100. Turn the small gear once round (360°) and 25 teeth pass; on the big gear, 25 teeth is a quarter of the way round, so it turns 90°, and the other way. Put in 1 N·m and get out 4 N·m. Nothing is lost: $1 \times 360 = 4 \times 90$.
 
 ## Reflecting through gears
 <!-- bite: 4b81e5c8-e066-4223-a2df-df4e362108f8 -->
@@ -77,6 +91,13 @@ $$J_{at\ motor} = J_{load}\left(\frac{N_1}{N_2}\right)^2, \qquad B_{at\ motor} =
 $$J_{eq} = 0.5 + 8 \times (1/4)^2 = 1, \qquad B_{eq} = 4 \times (1/4)^2 = 0.25$$
 
 The heavy load looks like half a unit of inertia to the motor. That's why motors drive loads through big gear reductions.
+
+## Seeing the load folded in
+<!-- bite: ef0428e3-b0dc-464c-ada4-b1d520013c3c -->
+
+![Top: a motor with Jm = 0.5 drives, through 25:100 gears, a load of J = 8 and B = 4. Bottom: what the motor feels with the gears taken away: the load shrinks by (25/100)² = 1/16, so J_eq = 0.5 + 8/16 = 1 and B_eq = 4/16 = 0.25](images/sweep-gear-reflect.svg)
+
+Top: the real machine, motor, gears and load. Bottom: the same machine as the motor feels it, with the gears folded away. Every load number is divided by $4^2 = 16$ on the way through. So a load 16 times heavier than the motor ends up feeling the same as the motor's own $0.5$ kg·m², and the total is 1.
 
 ## The DC motor's equations
 <!-- bite: 43f8bcfb-0509-4445-b705-efa2f9654fee -->
@@ -94,6 +115,13 @@ $$\frac{\theta_m(s)}{E_a(s)} = \frac{K_t/(R_aJ)}{s\left(s + \dfrac{1}{J}\left(B 
 
 Notice $K_tK_b/R_a$ adds to $B$: **the back emf acts like extra damping.**
 
+## Seeing the motor's two halves
+<!-- bite: 2ac1ce9b-3474-4722-849e-6d27ca86b71b -->
+
+![Left, electrical: the armature voltage e_a drives current i_a through R_a and L_a against the back emf e_b = K_b omega. Right, mechanical: the current makes torque T_m = K_t i_a, which turns inertia J against damping B](images/sweep-dc-motor.svg)
+
+The motor is a circuit on the left and a spinning shaft on the right, joined by two constants. Current makes torque ($K_t$, left to right). Spinning makes a voltage that opposes the supply ($K_b$, right to left). Follow the loop round: faster spin, bigger $e_b$, less voltage left for $R_a$, less current, less torque. The motor brakes itself, which is why $K_tK_b/R_a$ shows up as extra damping.
+
 ## The motor's constants from its curve
 <!-- bite: ba6e9947-7b1f-415b-ba33-f85f2de02285 -->
 
@@ -103,6 +131,13 @@ At steady state, the motor's torque-speed curve is a straight line, and its two 
 2. **No load** (torque 0, speed $\omega_{nL}$): $e_a = K_b\omega_{nL}$, so $K_b = e_a/\omega_{nL}$.
 
 Worked: at $e_a = 100$ V a motor has no-load speed 50 rad/s and stall torque 100 N·m, with $R_a = 2$ Ω. Then $K_b = 100/50 = 2$ and $K_t = 2 \times 100/100 = 2$, equal, as they should be.
+
+## Seeing the torque-speed line
+<!-- bite: 8ff92427-e517-48c7-b0e1-e5946ceef7a7 -->
+
+![The torque-speed line at e_a = 100 V: stall torque 100 N·m at zero speed, no-load speed 50 rad/s at zero torque. The stall end gives K_t = 2 × 100/100 = 2, the no-load end K_b = 100/50 = 2. In between, T = 100 minus 2 omega](images/sweep-torque-speed.svg)
+
+The worked motor's line. The red end (stalled, not turning) has no back emf, so all 100 V drive current through $R_a$: that gives $K_t$. The green end (no load) makes no torque, so no current flows and the back emf equals the supply: that gives $K_b$. Every point in between is a load the motor can hold: at 25 rad/s it gives 50 N·m.
 
 ## Putting it together
 <!-- bite: 21bb2b60-58c0-44f2-b916-c746c7d5bc22 -->

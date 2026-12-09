@@ -54,6 +54,13 @@ That's the voltage divider rule, $V_{out}/V_{in} = Z_{out}/Z_{total}$, and it ma
 
 With $L = 1$ H, $C = 0.25$ F and $R = 1$ Ω: $\dfrac{1}{0.25s^2 + 0.25s + 1} = \dfrac{4}{s^2 + s + 4}$. So $\omega_n = 2$ rad/s and $\zeta = 1/(2 \times 2) = 0.25$: a wobbly circuit, 44% overshoot (lesson 14).
 
+## Seeing the RLC circuit ring
+<!-- bite: aaabe349-2693-4145-84d5-907f976e5606 -->
+
+![Left: the series RLC circuit with R = 1 ohm, L = 1 H and C = 0.25 F, output V_C across the capacitor, V_C/V = 4/(s² + s + 4). Right: after a 1 V step, V_C overshoots to 1.44 V at 1.62 s, 44 percent over, then rings down to 1 V](images/sweep-rlc-step.svg)
+
+Left: the circuit, with the output taken across the capacitor. Right: what $V_C$ does when the source jumps to 1 V. With $\zeta = 0.25$ there is little damping, so the voltage shoots up to 1.44 V at 1.62 s, 44% past where it ends up, and rings a few times before settling at 1 V. The final value is 1 V because, once the current stops, there is no voltage across $R$ or $L$, so the capacitor holds all of it: the transfer function at $s = 0$ is $4/4 = 1$.
+
 ## Mesh analysis: two loops
 <!-- bite: c4620982-786a-433b-8287-ad4aaf6e13d1 -->
 
@@ -77,6 +84,15 @@ $$\frac{I_2(s)}{V(s)} = \frac{s}{\Delta} = \frac{s^2}{2s^2 + 2s + 1}$$
 
 Two zeros at the origin: the capacitor blocks steady current, so $I_2$ settles to zero after a step.
 
+## Seeing the two loops
+<!-- bite: 434b32fb-08c5-400b-8e34-93aaa9934451 -->
+
+![Left: the two-loop circuit with every part equal to 1: loop 1 holds the source V, R1 and the shared inductor L; loop 2 holds L, R2 and C; mesh currents I1 and I2 go clockwise. Right: after a 1 V step, I2 jumps to 0.5 A, swings to -0.104 A at 3.14 s, and settles to zero](images/sweep-mesh-current.svg)
+
+Left: the circuit, with each loop's mesh current drawn as a clockwise arrow. The inductor sits in both loops, which is why $-Ls$ appears off the diagonal of the matrix.
+
+Right: $I_2$ after the source steps to 1 V. At the first instant the inductor blocks any sudden change in its current and the capacitor acts like a plain wire, so the 1 V sees $R_1$ and $R_2$ in series: $I_2$ jumps to $1/(1 + 1) = 0.5$ A. Then the capacitor charges up, $I_2$ swings a little negative (to $-0.104$ A at 3.14 s) and settles to zero. That is the two zeros at the origin from the bite above, seen in time: a capacitor in the loop means no steady current.
+
 ## Op-amps
 <!-- bite: bd51adc9-ad0f-4a36-b0b5-4baf096d0fbb -->
 
@@ -91,6 +107,15 @@ $$\frac{V_o}{V_i} = -\frac{R_2 + 1/(Cs)}{R_1} = -\left(\frac{R_2}{R_1} + \frac{1
 
 A **PI controller** (lesson 21), with $K_p = R_2/R_1$ and $K_i = 1/(R_1C)$, and a sign flip a second inverter removes.
 
+## Seeing the op-amp PI controller
+<!-- bite: 517fe0cf-4e0f-43b1-a7ab-6fa79f5c11ee -->
+
+![Left: an inverting op-amp with input resistor R1 = 10 kilohm and feedback R2 = 20 kilohm in series with C = 100 microfarad, so Kp = 2 and Ki = 1 per second. Right: for a 1 V step error, the output (sign flipped back) jumps to 2 V, then climbs by 1 V every second, reaching 6 V at 4 s](images/sweep-opamp-pi.svg)
+
+Take $R_1 = 10$ kΩ, $R_2 = 20$ kΩ and $C = 100$ μF. Then $K_p = R_2/R_1 = 2$ and $K_i = 1/(R_1C) = 1/(10\,000 \times 0.0001) = 1$ per second.
+
+Right: what the circuit puts out when its input jumps to 1 V and stays there (after a second inverter removes the minus sign). The resistor $R_2$ gives the jump: $K_p \times 1 = 2$ V at once. The capacitor keeps charging, which adds $K_i \times 1 = 1$ V every second: 6 V at 4 s. A jump plus a climb is exactly what a PI controller does, built from three parts.
+
 ## Loading: why stages don't just multiply
 <!-- bite: 87395b41-25f8-41c1-a2f0-5ddd6800af85 -->
 
@@ -101,6 +126,15 @@ No. The second stage draws current from the first, changing the first stage's ou
 $$\frac{V_o}{V_i} = \frac{1}{s^2 + 3s + 1}, \qquad \text{not} \quad \frac{1}{(s+1)^2} = \frac{1}{s^2 + 2s + 1}$$
 
 The poles move from $-1, -1$ to $-0.38$ and $-2.62$. Remember this one: **block diagrams multiply blocks in series only when each block's output isn't affected by what it feeds.** Put a buffer (a non-inverting op-amp with gain 1) between the stages and the product becomes exact.
+
+## Seeing loading slow the circuit
+<!-- bite: a0acf433-9974-4401-9625-381aa5db68ad -->
+
+![Left: two RC stages in a row, with the second stage drawing current from the first. Right: the real response 1/(s² + 3s + 1) reaches half way at 2.22 s; the product of two separate stages, 1/(s + 1)², would reach it at 1.68 s](images/sweep-loading.svg)
+
+Left: the two stages, $R = 1$ Ω and $C = 1$ F each. The purple arrow is the problem: the second stage pulls current through the first resistor, so the first capacitor charges more slowly than it would on its own.
+
+Right: both step responses. The dashed grey curve is the wrong answer, $1/(s+1)^2$, which gets half way at 1.68 s. The blue curve is the real circuit, $1/(s^2 + 3s + 1)$, which needs 2.22 s. The slow pole at $-0.38$ is the one that drags it out.
 
 ## Common pitfalls
 <!-- bite: 80a6e726-7fe8-4789-ab71-eb298c94c25f -->
