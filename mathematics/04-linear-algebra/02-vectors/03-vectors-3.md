@@ -119,6 +119,13 @@ To remember it: for the $x$ part, cover the $x$ column and cross-multiply what's
 
 Its length is $|a|\,|b|\sin\theta$, so two vectors pointing the same way have a cross product of zero.
 
+## Seeing the cover-and-cross trick
+<!-- bite: cad8c2e4-d8d3-4e53-927d-61b3c189399b -->
+
+![The cross product of a = (1, 2, 3) and b = (4, 5, 6), one part at a time. Cover x: 2 × 6 − 3 × 5 = −3. Cover y, going round from z to x: 3 × 4 − 1 × 6 = 6. Cover z: 1 × 5 − 2 × 4 = −3. So a × b = (−3, 6, −3), which has dot product 0 with a and with b](../../images/sweep-vec-cross-cover.svg)
+
+With $a = (1, 2, 3)$ and $b = (4, 5, 6)$. For each part, grey out that column and cross-multiply the two columns left, in the order $x \to y \to z \to x$. For the $y$ part that order is $z$ then $x$, so it is $3 \times 4 - 1 \times 6 = 6$. The answer, $(-3, 6, -3)$, has dot product $0$ with both $a$ and $b$, so it is at right angles to both.
+
 ## Worked: at right angles to a triangle
 <!-- bite: 8506d9d6-a41c-460c-a356-6ee5575a158d -->
 

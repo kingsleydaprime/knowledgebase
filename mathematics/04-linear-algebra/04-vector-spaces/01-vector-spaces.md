@@ -92,6 +92,13 @@ A **basis** is independent *and* spanning: enough vectors to reach everything, w
 
 The crucial fact, which needs proof but is intuitive: **every basis of a given space has the same number of vectors.** That number is the **dimension**, and it is well defined because of this.
 
+## Seeing independence
+<!-- bite: 6a366010-d8cc-4c56-8d86-9cf9e1415085 -->
+
+![Left: v1 = (1, 2) and v2 = (2, 1) point different ways; their whole-number combinations, drawn as dots, spread over the plane, and w = (4, 5) = 2v1 + 1v2. Right: v1 = (1, 2) and v2 = (2, 4) lie on one line, 2v1 − v2 = 0, and they only reach that line](../../images/sweep-vs-independence.svg)
+
+Left: $v_1 = (1, 2)$ and $v_2 = (2, 1)$ point different ways, so they are independent and form a basis. $w = (4, 5)$ is $2v_1 + 1v_2$, and that is its only recipe, so its coordinates in this basis are $(2, 1)$. Right: $v_2 = (2, 4)$ is just $2v_1$. So $2v_1 - v_2 = \mathbf{0}$ with coefficients that aren't both zero, and together they only reach one line.
+
 ## 4. The two spaces of a matrix
 <!-- bite: db52d253-6d16-4765-bb9c-09b8988716b7 -->
 
@@ -112,6 +119,13 @@ This is the [[03-systems-of-linear-equations/01-gaussian-elimination|three-outco
 
 > [!TIP]
 > **Predict before running the lab.** A $3\times4$ matrix has three rows and four columns. What is the largest its rank could possibly be? Therefore what is the **smallest** its nullity could be — and what does that tell you about whether $A\mathbf{x} = \mathbf{0}$ can have only the zero solution? Decide before opening the answers.
+
+## Seeing rank–nullity
+<!-- bite: 82125c4b-0a0c-4c8f-8488-429c49cd05c5 -->
+
+![The matrix with rows (1, 2) and (2, 4). Inputs on the left: the null space is the line through (2, −1), all sent to 0. Outputs on the right: the column space is the line through (1, 2). (1, 1) and (3, 0) differ by (2, −1) and both go to (3, 6). Rank 1 + nullity 1 = 2 columns](../../images/sweep-vs-rank-nullity.svg)
+
+Take $A = \begin{pmatrix}1 & 2\\ 2 & 4\end{pmatrix}$. Elimination leaves one pivot, so the rank is $1$; column 2 is free, so the nullity is $1$; $1 + 1 = 2$ columns. On the left, the red line through $(2, -1)$ is the null space: all of it goes to $\mathbf{0}$. On the right, every output lands on the blue line, the column space. $(1, 1)$ and $(3, 0)$ differ by $(2, -1)$, so they land on the same output, $(3, 6)$.
 
 ## 5. The abstraction earning its keep
 <!-- bite: 03c3d71a-8f2b-4207-86f2-518eda4a8d50 -->

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img">
+<title>P(t) = A + t(B − A) read piece by piece, with A = (1, 2), B = (4, 6) and t = 0.5. 1: A is where you begin. 2: B − A = (3, 4) is the whole journey from A to B. 3: t(B − A) = 0.5 × (3, 4) = (1.5, 2) is half of the journey. 4: A + t(B − A) = (2.5, 4) is where you end up, the point P</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="25.0" y1="250.0" x2="25.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="53.0" y1="250.0" x2="53.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="81.0" y1="250.0" x2="81.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="109.0" y1="250.0" x2="109.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="137.0" y1="250.0" x2="137.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="165.0" y1="250.0" x2="165.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="25.0" y1="250.0" x2="165.0" y2="250.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="25.0" y1="222.0" x2="165.0" y2="222.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="25.0" y1="194.0" x2="165.0" y2="194.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="25.0" y1="166.0" x2="165.0" y2="166.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="25.0" y1="138.0" x2="165.0" y2="138.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="25.0" y1="110.0" x2="165.0" y2="110.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="25.0" y1="82.0" x2="165.0" y2="82.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="25.0" y1="54.0" x2="165.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="25.0" y1="250.0" x2="165.0" y2="250.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="25.0" y1="250.0" x2="25.0" y2="54.0" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="53.0" cy="194.0" r="5" fill="#2563eb" stroke="none"/>
+<text x="45.0" y="198.0" font-size="12" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<circle cx="137.0" cy="82.0" r="4" fill="#6b7280" stroke="none"/>
+<text x="145.0" y="86.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<text x="95.0" y="278.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1. A</text>
+<text x="95.0" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">where you begin</text>
+<line x1="210.0" y1="250.0" x2="210.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="238.0" y1="250.0" x2="238.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="266.0" y1="250.0" x2="266.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="294.0" y1="250.0" x2="294.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="322.0" y1="250.0" x2="322.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="350.0" y1="250.0" x2="350.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="210.0" y1="250.0" x2="350.0" y2="250.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="210.0" y1="222.0" x2="350.0" y2="222.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="210.0" y1="194.0" x2="350.0" y2="194.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="210.0" y1="166.0" x2="350.0" y2="166.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="210.0" y1="138.0" x2="350.0" y2="138.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="210.0" y1="110.0" x2="350.0" y2="110.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="210.0" y1="82.0" x2="350.0" y2="82.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="210.0" y1="54.0" x2="350.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="210.0" y1="250.0" x2="350.0" y2="250.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="210.0" y1="250.0" x2="210.0" y2="54.0" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="238.0" cy="194.0" r="5" fill="#2563eb" stroke="none"/>
+<text x="230.0" y="198.0" font-size="12" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<circle cx="322.0" cy="82.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="330.0" y="86.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<line x1="238.0" y1="194.0" x2="322.0" y2="82.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="322.0" y1="82.0" x2="314.0" y2="86.1" stroke="#f59e0b" stroke-width="3"/>
+<line x1="322.0" y1="82.0" x2="320.3" y2="90.8" stroke="#f59e0b" stroke-width="3"/>
+<text x="280.0" y="278.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2. B − A = (3, 4)</text>
+<text x="280.0" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the whole journey</text>
+<line x1="395.0" y1="250.0" x2="395.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="423.0" y1="250.0" x2="423.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="451.0" y1="250.0" x2="451.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="479.0" y1="250.0" x2="479.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="507.0" y1="250.0" x2="507.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="535.0" y1="250.0" x2="535.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="395.0" y1="250.0" x2="535.0" y2="250.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="395.0" y1="222.0" x2="535.0" y2="222.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="395.0" y1="194.0" x2="535.0" y2="194.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="395.0" y1="166.0" x2="535.0" y2="166.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="395.0" y1="138.0" x2="535.0" y2="138.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="395.0" y1="110.0" x2="535.0" y2="110.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="395.0" y1="82.0" x2="535.0" y2="82.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="395.0" y1="54.0" x2="535.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="395.0" y1="250.0" x2="535.0" y2="250.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="395.0" y1="250.0" x2="395.0" y2="54.0" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="423.0" cy="194.0" r="5" fill="#2563eb" stroke="none"/>
+<text x="415.0" y="198.0" font-size="12" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<circle cx="507.0" cy="82.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="515.0" y="86.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<line x1="423.0" y1="194.0" x2="507.0" y2="82.0" stroke="#e5e7eb" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="423.0" y1="194.0" x2="465.0" y2="138.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="465.0" y1="138.0" x2="457.0" y2="142.1" stroke="#f59e0b" stroke-width="3"/>
+<line x1="465.0" y1="138.0" x2="463.3" y2="146.8" stroke="#f59e0b" stroke-width="3"/>
+<text x="465.0" y="278.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3. t(B − A) = (1.5, 2)</text>
+<text x="465.0" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">half of it, t = 0.5</text>
+<line x1="580.0" y1="250.0" x2="580.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="608.0" y1="250.0" x2="608.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="636.0" y1="250.0" x2="636.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="664.0" y1="250.0" x2="664.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="692.0" y1="250.0" x2="692.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="720.0" y1="250.0" x2="720.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="580.0" y1="250.0" x2="720.0" y2="250.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="580.0" y1="222.0" x2="720.0" y2="222.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="580.0" y1="194.0" x2="720.0" y2="194.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="580.0" y1="166.0" x2="720.0" y2="166.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="580.0" y1="138.0" x2="720.0" y2="138.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="580.0" y1="110.0" x2="720.0" y2="110.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="580.0" y1="82.0" x2="720.0" y2="82.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="580.0" y1="54.0" x2="720.0" y2="54.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="580.0" y1="250.0" x2="720.0" y2="250.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="580.0" y1="250.0" x2="580.0" y2="54.0" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="608.0" cy="194.0" r="5" fill="#2563eb" stroke="none"/>
+<text x="600.0" y="198.0" font-size="12" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<circle cx="692.0" cy="82.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="700.0" y="86.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<line x1="608.0" y1="194.0" x2="692.0" y2="82.0" stroke="#e5e7eb" stroke-width="2" stroke-dasharray="4 3"/>
+<line x1="608.0" y1="194.0" x2="650.0" y2="138.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="650.0" y1="138.0" x2="642.0" y2="142.1" stroke="#f59e0b" stroke-width="3"/>
+<line x1="650.0" y1="138.0" x2="648.3" y2="146.8" stroke="#f59e0b" stroke-width="3"/>
+<circle cx="650.0" cy="138.0" r="6" fill="#059669" stroke="none"/>
+<text x="640.0" y="138.0" font-size="13" fill="#059669" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">P</text>
+<text x="650.0" y="278.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4. A + t(B − A) = (2.5, 4)</text>
+<text x="650.0" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">where you end up: P</text>
+</svg>

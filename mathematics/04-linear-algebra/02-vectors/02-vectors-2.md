@@ -54,7 +54,14 @@ Read it as a sentence: "Start at A, then walk a fraction $t$ of the way toward B
 3. $t(B - A)$ is a fraction of that journey. If $t = 0.5$, you take half of it.
 4. $A + t(B - A)$ is start + partial journey = where you end up. That's the point $P$.
 
-The picture for it comes once we put numbers in, next.
+The next picture draws each piece.
+
+## Seeing the sentence piece by piece
+<!-- bite: 13b86882-ba0e-48c9-98cc-13e721e9c2b8 -->
+
+![P(t) = A + t(B − A) in four panels, with A = (1, 2), B = (4, 6) and t = 0.5. 1: A. 2: the journey B − A = (3, 4), an arrow from A to B. 3: half of the journey, (1.5, 2). 4: A plus that half journey lands on P = (2.5, 4)](../../images/sweep-vec-lerp-pieces.svg)
+
+The four pieces, one panel each, using the $A = (1, 2)$ and $B = (4, 6)$ of the next bite and $t = 0.5$. Start at $A$. The whole journey is $B - A = (3, 4)$. Half of it is $(1.5, 2)$. Walk that from $A$ and you reach $P = (2.5, 4)$, the midpoint.
 
 ## Putting in our numbers
 <!-- bite: 93f7142f-ffae-4935-8cc5-fe287ca397c2 -->
@@ -189,6 +196,13 @@ $$P = (1-t)P_1 + tP_2,\qquad (1 - t) + t = 1$$
 **A sum $\alpha_1P_1 + \alpha_2P_2 + \dots$ with $\alpha_1 + \alpha_2 + \dots = 1$ is an affine combination.** It always gives a point, whatever coordinate system you use. (The *weights* are $\alpha$; $t$ is the parameter. Write "$\alpha_1 + \alpha_2 = 1$", not "$t_1 + t_2 = 1$".)
 
 The picture is the line from earlier: every point on the red segment is an affine combination of A and B with weights between 0 and 1.
+
+## Seeing why the weights must add to 1
+<!-- bite: 88424eb0-4eea-4889-b0ef-24023ce7da0c -->
+
+![The line through A = (1, 2) and B = (4, 6). Weights 0.7 and 0.3 give (1.9, 3.2), 0.5 and 0.5 give (2.5, 4), −0.5 and 1.5 give (5.5, 8): all on the line, all adding to 1. Weights 0.7 and 0.7 add to 1.4 and give (3.5, 5.6), off the line](../../images/sweep-vec-affine.svg)
+
+Three pairs of weights that add to $1$ all land on the line through $A$ and $B$, even $-0.5$ and $1.5$, which lands past $B$. The pair $0.7$ and $0.7$ adds to $1.4$, and $0.7A + 0.7B = (3.5, 5.6)$ falls off the line. Adding to $1$ is what keeps the answer a point on the line.
 
 ## Affine combinations of three points
 <!-- bite: 02d13567-2854-4078-aa58-00a6a12e0a48 -->

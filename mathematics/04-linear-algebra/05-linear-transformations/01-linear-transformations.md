@@ -44,6 +44,13 @@ as "a grid of coefficients times a column of unknowns" and start reading it as "
 
 None of these are new facts. They are the same facts, in the language that explains them.
 
+## Seeing A x = b as a function
+<!-- bite: 3c0c88ee-c92a-4ca8-9d2f-8120552b5181 -->
+
+![The matrix with rows (2, 1) and (1, 1) as a function. On the left, inputs on a square grid with x = (1, 2). On the right, the grid carried to a slanted grid and x carried to b = (4, 3). The shaded unit square keeps area 1](../../images/sweep-lt-function.svg)
+
+Take $A = \begin{pmatrix}2 & 1\\ 1 & 1\end{pmatrix}$. Feed in $\mathbf{x} = (1, 2)$ and out comes $\mathbf{b} = (4, 3)$. The whole input grid goes along with it: straight lines stay straight and the origin stays put. Since $\det A = 1$, the shaded square keeps its area.
+
 ## 2. The definition
 <!-- bite: 9dc7204f-2405-4154-9990-8146b2244837 -->
 
@@ -70,6 +77,13 @@ Setting $k = 0$ gives $T(\mathbf{0}) = \mathbf{0}$ — a linear map always fixes
 - **Translation**, $T(\mathbf{v}) = \mathbf{v} + \mathbf{c}$ for fixed $\mathbf{c} \neq \mathbf{0}$. It moves the origin, so it fails immediately. This is why graphics uses **homogeneous coordinates**: adding a fourth coordinate lets translation be expressed as a $4\times4$ matrix multiplication, and the whole pipeline stays multiplicative.
 - **Squaring**, $T(x) = x^2$. $T(2x) = 4x^2 \neq 2T(x)$.
 - $T(x) = x + 1$, despite being called a "linear function" in school. Its graph is a straight line; it is not a linear *map*. The two uses of the word are genuinely different, and this one is affine.
+
+## Seeing what linear means
+<!-- bite: 50b75fb7-7200-4de5-b467-72d4b5120287 -->
+
+![Left: for the matrix with rows (2, 1), (1, 1), u = (1, 0) and v = (1, 1); A(u + v) and Au + Av are both (5, 3). Right: moving everything up by (0, 1); moving u + v gives (2, 2), but moving u and v first and adding gives (2, 3), and 0 moves to (0, 1)](../../images/sweep-lt-linearity.svg)
+
+Left, the same $A$ with $u = (1, 0)$ and $v = (1, 1)$. Add first, $u + v = (2, 1)$, then transform: $(5, 3)$. Transform first, $Au = (2, 1)$ and $Av = (3, 2)$, then add: $(5, 3)$ again. Right, "move everything up by 1". Add then move gives $(2, 2)$; move then add gives $(1, 1) + (1, 2) = (2, 3)$. They disagree, and the origin has moved, so it is not linear.
 
 ## 3. The columns are the images of the basis vectors
 <!-- bite: 6d281d80-e0ab-4797-9b50-8dd9e40707e7 -->
@@ -108,6 +122,13 @@ To find the matrix of any transformation, ask only: *where does $(1,0)$ go, and 
 | Shear by $s$ | $(1, 0)$ | $(s, 1)$ | $\begin{pmatrix}1&s\\0&1\end{pmatrix}$ |
 | Project onto the $x$-axis | $(1, 0)$ | $(0, 0)$ | $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ |
 
+## Seeing the columns at work
+<!-- bite: dcf35385-b2b6-46e4-aad9-28622db33c9d -->
+
+![The matrix with columns (2, 1) and (−1, 1). On the left x = (3, 2) drawn as 3 steps of e1 then 2 steps of e2. On the right the same recipe with the images: 3 steps of (2, 1) then 2 steps of (−1, 1), ending at (4, 5)](../../images/sweep-lt-columns.svg)
+
+Take $A = \begin{pmatrix}2 & -1\\ 1 & 1\end{pmatrix}$, so $A\mathbf{e}_1 = (2, 1)$ and $A\mathbf{e}_2 = (-1, 1)$, its columns. $\mathbf{x} = (3, 2)$ is 3 steps of $\mathbf{e}_1$ and 2 of $\mathbf{e}_2$. Keep the recipe and swap in the images: 3 steps of $(2, 1)$ and 2 of $(-1, 1)$, which is $(6, 3) + (-2, 2) = (4, 5) = A\mathbf{x}$.
+
 ## 4. Composition is multiplication
 <!-- bite: e9f00da6-3c1a-45ef-9dfb-fe688e77c5a1 -->
 
@@ -130,6 +151,13 @@ $$
 
 > [!TIP]
 > **Predict before section 5.** The matrix for rotating by $\theta$ is in the table above. Multiply the matrix for rotating by $\alpha$ by the matrix for rotating by $\beta$. Geometrically the result must be rotation by $\alpha + \beta$. What identity does that force on the entries — and where have you seen it before? Decide before opening the answers.
+
+## Seeing that order matters
+<!-- bite: 508334ed-765f-49f3-84a0-e3d2b81bfdb7 -->
+
+![An F-shape turned 90° then reflected in the x-axis, and the same shape reflected then turned. The two final shapes face different ways: turn-then-reflect is the matrix with rows (0, −1), (−1, 0), reflect-then-turn has rows (0, 1), (1, 0)](../../images/sweep-lt-composition.svg)
+
+$R$ turns the plane $90°$ anticlockwise and $F$ reflects it in the $x$-axis. Turn then reflect is $FR$; reflect then turn is $RF$. The F-shape ends up facing different ways, and the matrices differ too: $FR = \begin{pmatrix}0 & -1\\ -1 & 0\end{pmatrix}$, $RF = \begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix}$. Check a column: column 1 of $R$ is $(0, 1)$, and $F$ sends it to $(0, -1)$, column 1 of $FR$.
 
 ## 5. Kernel, image, and the determinant
 <!-- bite: 760db24f-bc00-4cc2-ad4d-e1e27d25e18d -->

@@ -99,6 +99,13 @@ $$
 
 Back substitute: $-z = 1$ so $z = -1$; then $0.5y + 0.5(-1) = 1$ so $y = 3$; then $2x + 3 + 1 = 8$ so $x = 2$.
 
+## Seeing elimination stage by stage
+<!-- bite: 5cb09fca-670e-4b9f-a450-15cea7c5c73c -->
+
+![The worked example as three augmented matrices. Start: first pivot 2. Row 2 minus (−3/2) × row 1 and row 3 minus (−1) × row 1 clear column 1. Then row 3 minus 4 × row 2 clears below the second pivot, 0.5. Back substitution from the bottom: z = −1, y = 3, x = 2](../../images/sweep-la-elimination.svg)
+
+The worked example again, one stage per matrix. Orange marks the pivot, green the zeros it makes. Each multiplier is the entry to clear divided by the pivot: $-3/2$ and $-2/2 = -1$ for column 1, then $2/0.5 = 4$ for column 2. Then read the staircase from the bottom up: $z = -1$, $y = 3$, $x = 2$.
+
 ## 4. The three outcomes
 <!-- bite: 0a1633ce-f02e-4037-8d04-504e27557959 -->
 
@@ -116,6 +123,13 @@ When the ranks agree but fall short of $n$, the missing pivots are **free variab
 
 > [!TIP]
 > **Predict before section 5.** The system $\;10^{-18}x + y = 1,\; x + y = 2\;$ has the obvious solution $x \approx 1$, $y \approx 1$. Run elimination in your head using the first row as the pivot row: the multiplier is $10^{18}$. What happens to the entry $1 - 10^{18}$ in double precision, and what answer will you get for $x$? Decide before opening the answers.
+
+## Seeing the three outcomes
+<!-- bite: 60010435-8dbe-4d5f-b33a-b4cac0c8b211 -->
+
+![The three outcomes with two unknowns, so each equation is a line. x + y = 3 and x − y = 1 cross at (2, 1): one solution. x + y = 3 and x + y = 1 are parallel: no solution, last row 0 0 | −2. x + y = 3 and 2x + 2y = 6 are the same line: infinitely many, last row 0 0 | 0](../../images/sweep-la-outcomes.svg)
+
+With two unknowns each equation is a line, which is easier to draw than planes; the same three cases happen. Lines that cross give one solution. Parallel lines never meet, and elimination leaves the row $[\,0\ 0 \mid -2\,]$, which says $0 = -2$. Two equations for the same line leave $[\,0\ 0 \mid 0\,]$: a free variable, and a whole line of solutions.
 
 ## 5. Partial pivoting
 <!-- bite: c5e82c84-5adf-4c00-a0f5-80defd355156 -->

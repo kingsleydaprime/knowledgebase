@@ -44,6 +44,13 @@ which looks exactly like $ax = b$, and can be manipulated with the same instinct
 
 The second reason is bigger, and it is why this lesson is in a course rather than a reference card: **a matrix is not really a table, it is a function.** It takes a vector in and gives a vector out. Every rotation, scaling and projection in a graphics engine is a matrix; so is every step of a neural network. The table is how the function is stored. [[05-linear-transformations/01-linear-transformations|Linear transformations]] develops that properly — but it is worth knowing from the start, because it is what makes the multiplication rule sensible instead of arbitrary.
 
+## Seeing the system as A x = b
+<!-- bite: 5a9e6c5b-7124-4c0e-9784-c11ba886fbb2 -->
+
+![The system 2x + 3y = 8 and x − y = −1 drawn as two lines crossing at (1, 2). Beside it the same system as a matrix: A holds the coefficients 2, 3 and 1, −1, x holds the unknowns x and y, b holds 8 and −1](../../images/sweep-la-system.svg)
+
+Each equation is a line, and the answer is where they cross: $(1, 2)$. The matrix form keeps only the numbers. Row 1 of $A$, dotted with $(x, y)$, gives $2x + 3y$, which must equal $8$. Row 2 gives $x - y$, which must equal $-1$. Same system, less writing.
+
 ## 2. Terminology
 <!-- bite: d197578d-8f9b-41e8-93f7-fb0de912aba4 -->
 
@@ -95,6 +102,13 @@ Two consequences follow immediately:
 - **It is not commutative.** $AB \neq BA$ in general — because "rotate then scale" is not "scale then rotate". The lab gives a two-line counterexample.
 - **It is associative.** $(AB)C = A(BC)$, because composing functions is associative.
 
+## Seeing row times column
+<!-- bite: 17ba8eff-a272-4994-b606-010314c4f538 -->
+
+![P is 2 × 3 with rows (1, 2, 3) and (4, 5, 6); Q is 3 × 2 with rows (1, 0), (0, 1), (1, 1). PQ is 2 × 2 with rows (4, 5) and (10, 11). Row 2 of P dotted with column 2 of Q: 4 × 0 + 5 × 1 + 6 × 1 = 11](../../images/sweep-la-row-col.svg)
+
+$P$ is $2 \times 3$ and $Q$ is $3 \times 2$. The inner $3$s match, so $PQ$ exists, and it is $2 \times 2$. Each entry is one row of $P$ dotted with one column of $Q$. The bottom-right entry is row 2 with column 2: $4 \times 0 + 5 \times 1 + 6 \times 1 = 11$.
+
 ## 4. The determinant
 <!-- bite: b2abf430-e429-4de1-8a74-6e55b541df29 -->
 
@@ -135,6 +149,27 @@ Swap the diagonal, negate the off-diagonal, divide by the determinant. The divis
 > [!TIP]
 > **Predict before running the lab.** $A$ scales everything by $3$ in both directions. $B$ rotates by $90°$. Before computing: what is $\det A$? What is $\det B$? And is $AB = BA$ for *these two particular* matrices, even though matrix multiplication is not commutative in general? Decide before opening the answers.
 
+## Seeing the determinant as area
+<!-- bite: dc29d435-e9da-498c-b522-e27a739e0e46 -->
+
+![Three matrices acting on the unit square. Rows (2, 1), (1, 3): det 5, the square becomes a parallelogram of area 5. Rows (2, 4), (1, 2): det 0, the square is squashed onto a line. Rows (0, 1), (2, 0): det −2, a rectangle of area 2, flipped over](../../images/sweep-la-det-area.svg)
+
+The dashed square has area $1$. The first matrix has $\det = 2 \times 3 - 1 \times 1 = 5$, and the square becomes a parallelogram of area $5$. The second has $\det = 0$: the square is squashed onto a line. The third has $\det = -2$: area $2$, and the minus sign is a flip, since the orange arrow (where $(1, 0)$ goes) and the green one have swapped sides.
+
+## Seeing a 3 × 3 determinant expanded
+<!-- bite: 9db0deb0-f349-4294-9139-8b8f8361fb55 -->
+
+![Cofactor expansion of the 3 × 3 matrix with rows (2, −1, 3), (1, 4, −2), (3, 0, 1) along its top row. For each top entry, its row and column are covered and the 2 × 2 left is its minor. +2 × 4 = 8, −(−1) × 7 = 7, +3 × (−12) = −36. Total −21](../../images/sweep-la-cofactor.svg)
+
+Take $M$ with rows $(2, -1, 3)$, $(1, 4, -2)$, $(3, 0, 1)$. For each entry in the top row, cover its row and its column; the $2 \times 2$ left over is its minor. Multiply the entry by its minor's determinant and use the signs $+, -, +$: $8 + 7 - 36 = -21$.
+
+## Seeing the 2 × 2 inverse made
+<!-- bite: 7c1aaace-dbd5-422a-a647-4ca0071f9719 -->
+
+![Inverting A with rows (2, 3) and (1, −1), whose determinant is −5. Swap the diagonal: rows (−1, 3), (1, 2). Negate the off-diagonal: rows (−1, −3), (−1, 2). Divide by −5: rows (0.2, 0.6), (0.2, −0.4). A times this is I](../../images/sweep-la-inverse.svg)
+
+The formula as three moves, on $A = \begin{pmatrix}2 & 3\\ 1 & -1\end{pmatrix}$ with $\det A = -2 - 3 = -5$. Swap the diagonal, negate the off-diagonal, divide every entry by $-5$. The result, $\begin{pmatrix}0.2 & 0.6\\ 0.2 & -0.4\end{pmatrix}$, times $A$ gives $I$.
+
 ## 5. Solving $A\mathbf{x} = \mathbf{b}$
 <!-- bite: 2aa6d30b-869f-43ed-9966-7b112df8fa2c -->
 
@@ -153,6 +188,13 @@ $$
 where $A_i$ is $A$ with column $i$ replaced by $\mathbf{b}$.
 
 Both are fine for $2\times2$ and $3\times3$, and both are **the wrong way to solve a real system**. Cramer's rule on an $n\times n$ system costs $O(n!)$ if determinants are computed by cofactor expansion — for $n = 20$ that is more operations than there are atoms in your body. Gaussian elimination costs $O(n^3)$, and is what every library actually does. That is the subject of [[03-systems-of-linear-equations/01-gaussian-elimination|systems of linear equations]].
+
+## Seeing both routes to the answer
+<!-- bite: ade2562c-bdf1-4f4f-96fe-f66c84a1bded -->
+
+![Solving 2x + 3y = 8, x − y = −1 two ways. Route 1: A inverse times b = (8, −1) gives (1, 2). Route 2, Cramer: replace column 1 of A by b and the determinant is −5, so x = −5 / −5 = 1; replace column 2 and it is −10, so y = −10 / −5 = 2](../../images/sweep-la-solve.svg)
+
+Back to the system from section 1. Route 1 multiplies $\mathbf{b} = (8, -1)$ by the inverse from the last picture and gets $(1, 2)$. Route 2 is Cramer's rule: put $\mathbf{b}$ in place of one column, take the determinant, divide by $\det A = -5$. Both land on $x = 1$, $y = 2$, the crossing point of the two lines.
 
 ## Worked example — runnable
 <!-- bite: ec8cf56f-4cd3-4708-a169-079aef52b9ea -->

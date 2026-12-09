@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" width="720" height="450" role="img">
+<title>Composition depends on order. R turns the plane 90° anticlockwise; F reflects it in the x-axis. Top row: turn, then reflect, which is the single matrix F R = [[0, −1], [−1, 0]]. Bottom row: reflect, then turn, R F = [[0, 1], [1, 0]]. The F-shape ends up in different places, so F R ≠ R F</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="360.0" y="30.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">turn, then reflect: F R = [[0, −1], [−1, 0]]</text>
+<line x1="62.8" y1="130.0" x2="197.2" y2="130.0" stroke="#e5e7eb" stroke-width="1.2"/>
+<line x1="130.0" y1="197.2" x2="130.0" y2="62.8" stroke="#e5e7eb" stroke-width="1.2"/>
+<path d="M 130.0 130.0 L 142.0 130.0 L 142.0 106.0 L 158.8 106.0 L 158.8 96.4 L 142.0 96.4 L 142.0 82.0 L 166.0 82.0 L 166.0 72.4 L 130.0 72.4 Z" stroke="#2563eb" stroke-width="1.5" fill="#2563eb" fill-opacity="0.35"/>
+<text x="130.0" y="215.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">start</text>
+<line x1="210.0" y1="130.0" x2="275.0" y2="130.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="275.0" y1="130.0" x2="266.9" y2="126.1" stroke="#6b7280" stroke-width="2"/>
+<line x1="275.0" y1="130.0" x2="266.9" y2="133.9" stroke="#6b7280" stroke-width="2"/>
+<line x1="292.8" y1="130.0" x2="427.2" y2="130.0" stroke="#e5e7eb" stroke-width="1.2"/>
+<line x1="360.0" y1="197.2" x2="360.0" y2="62.8" stroke="#e5e7eb" stroke-width="1.2"/>
+<path d="M 360.0 130.0 L 360.0 118.0 L 336.0 118.0 L 336.0 101.2 L 326.4 101.2 L 326.4 118.0 L 312.0 118.0 L 312.0 94.0 L 302.4 94.0 L 302.4 130.0 Z" stroke="#f59e0b" stroke-width="1.5" fill="#f59e0b" fill-opacity="0.35"/>
+<text x="360.0" y="215.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">turn 90°</text>
+<line x1="440.0" y1="130.0" x2="505.0" y2="130.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="505.0" y1="130.0" x2="496.9" y2="126.1" stroke="#6b7280" stroke-width="2"/>
+<line x1="505.0" y1="130.0" x2="496.9" y2="133.9" stroke="#6b7280" stroke-width="2"/>
+<line x1="522.8" y1="130.0" x2="657.2" y2="130.0" stroke="#e5e7eb" stroke-width="1.2"/>
+<line x1="590.0" y1="197.2" x2="590.0" y2="62.8" stroke="#e5e7eb" stroke-width="1.2"/>
+<path d="M 590.0 130.0 L 590.0 142.0 L 566.0 142.0 L 566.0 158.8 L 556.4 158.8 L 556.4 142.0 L 542.0 142.0 L 542.0 166.0 L 532.4 166.0 L 532.4 130.0 Z" stroke="#059669" stroke-width="1.5" fill="#059669" fill-opacity="0.35"/>
+<text x="590.0" y="215.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">then reflect</text>
+<text x="360.0" y="240.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">reflect, then turn: R F = [[0, 1], [1, 0]]</text>
+<line x1="62.8" y1="340.0" x2="197.2" y2="340.0" stroke="#e5e7eb" stroke-width="1.2"/>
+<line x1="130.0" y1="407.2" x2="130.0" y2="272.8" stroke="#e5e7eb" stroke-width="1.2"/>
+<path d="M 130.0 340.0 L 142.0 340.0 L 142.0 316.0 L 158.8 316.0 L 158.8 306.4 L 142.0 306.4 L 142.0 292.0 L 166.0 292.0 L 166.0 282.4 L 130.0 282.4 Z" stroke="#2563eb" stroke-width="1.5" fill="#2563eb" fill-opacity="0.35"/>
+<text x="130.0" y="425.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">start</text>
+<line x1="210.0" y1="340.0" x2="275.0" y2="340.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="275.0" y1="340.0" x2="266.9" y2="336.1" stroke="#6b7280" stroke-width="2"/>
+<line x1="275.0" y1="340.0" x2="266.9" y2="343.9" stroke="#6b7280" stroke-width="2"/>
+<line x1="292.8" y1="340.0" x2="427.2" y2="340.0" stroke="#e5e7eb" stroke-width="1.2"/>
+<line x1="360.0" y1="407.2" x2="360.0" y2="272.8" stroke="#e5e7eb" stroke-width="1.2"/>
+<path d="M 360.0 340.0 L 372.0 340.0 L 372.0 364.0 L 388.8 364.0 L 388.8 373.6 L 372.0 373.6 L 372.0 388.0 L 396.0 388.0 L 396.0 397.6 L 360.0 397.6 Z" stroke="#f59e0b" stroke-width="1.5" fill="#f59e0b" fill-opacity="0.35"/>
+<text x="360.0" y="425.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">reflect</text>
+<line x1="440.0" y1="340.0" x2="505.0" y2="340.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="505.0" y1="340.0" x2="496.9" y2="336.1" stroke="#6b7280" stroke-width="2"/>
+<line x1="505.0" y1="340.0" x2="496.9" y2="343.9" stroke="#6b7280" stroke-width="2"/>
+<line x1="522.8" y1="340.0" x2="657.2" y2="340.0" stroke="#e5e7eb" stroke-width="1.2"/>
+<line x1="590.0" y1="407.2" x2="590.0" y2="272.8" stroke="#e5e7eb" stroke-width="1.2"/>
+<path d="M 590.0 340.0 L 590.0 328.0 L 614.0 328.0 L 614.0 311.2 L 623.6 311.2 L 623.6 328.0 L 638.0 328.0 L 638.0 304.0 L 647.6 304.0 L 647.6 340.0 Z" stroke="#7c3aed" stroke-width="1.5" fill="#7c3aed" fill-opacity="0.35"/>
+<text x="590.0" y="425.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">then turn 90°</text>
+</svg>

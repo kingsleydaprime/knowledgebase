@@ -13,6 +13,8 @@ Batch 2 (2026-12-09): 02-discrete-math.
 Batch 3a (2026-12-09): 03-geometry-trigonometry, deductive, circle and coordinate geometry.
 Batch 3b (2026-12-09): 03-geometry-trigonometry, trigonometry, mensuration, latitude and longitude,
 3D analytic geometry.
+Batch 4 (2026-12-09): 04-linear-algebra, matrices, vectors 2–4, elimination, vector spaces, linear
+transformations, eigenvalues.
 """
 import math
 import os
@@ -2703,6 +2705,767 @@ def hyperboloid():
     s.save('sweep-3d-hyperboloid.svg', OUT)
 
 
+# ================= Batch 4: linear algebra =================
+
+def mm(A, B):
+    return [[sum(A[i][k] * B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]
+
+
+def mv(A, v):
+    return tuple(sum(A[i][k] * v[k] for k in range(len(v))) for i in range(len(A)))
+
+
+def det2(M):
+    return M[0][0] * M[1][1] - M[0][1] * M[1][0]
+
+
+def det3(M):
+    return sum((-1) ** j * M[0][j] * det2([r[:j] + r[j + 1:] for r in M[1:]]) for j in range(3))
+
+
+def area(pts):
+    n = len(pts)
+    return abs(sum(pts[i][0] * pts[(i + 1) % n][1] - pts[(i + 1) % n][0] * pts[i][1] for i in range(n))) / 2
+
+
+def fmt(v):
+    if isinstance(v, Fr):
+        return str(v.numerator) if v.denominator == 1 else f'{v.numerator}/{v.denominator}'
+    if isinstance(v, float):
+        return f'{v:g}'.replace('-', '−')
+    return str(v).replace('-', '−')
+
+
+def pn(v):
+    return f'({fmt(v)})' if v < 0 else fmt(v)
+
+
+def grid_mat(s, x, y, M, c=30, fill=None, dim=(), bar=None, size=13, col=BLUE):
+    """Draw matrix M at (x, y), cell size c. fill: {(i, j): colour}; dim: cells drawn grey; bar: column index
+    before which an augmented-matrix bar is drawn."""
+    fill = fill or {}
+    rows, cols = len(M), len(M[0])
+    for i, row in enumerate(M):
+        for j, v in enumerate(row):
+            f = fill.get((i, j))
+            s.rect(x + j * c, y + i * c, c, c, f if f else '#ffffff', stroke=LIGHT, opacity=0.25 if f else 1)
+            s.text(x + j * c + c / 2, y + i * c + c / 2 + size * 0.38, fmt(v), size, LIGHT if (i, j) in dim else INK,
+                   weight='bold' if f else 'normal')
+    for xx, d in ((x - 2, 6), (x + cols * c + 2, -6)):
+        s.path(f'M {xx + d:.1f} {y - 2:.1f} L {xx:.1f} {y - 2:.1f} L {xx:.1f} {y + rows * c + 2:.1f} '
+               f'L {xx + d:.1f} {y + rows * c + 2:.1f}', INK, 1.5)
+    if bar is not None:
+        s.line(x + bar * c, y + 2, x + bar * c, y + rows * c - 2, color=INK, width=1.5, dash='4 3')
+
+
+def farrow(f, p, q, col=INK, w=2.5):
+    a, b = f.P(p), f.P(q)
+    arrow(f.s, a[0], a[1], b[0], b[1], col, w)
+
+
+def fpoly(f, pts, col, op=0.2, w=2, dash=None):
+    d = 'M ' + ' L '.join(f'{f.P(p)[0]:.1f} {f.P(p)[1]:.1f}' for p in pts) + ' Z'
+    da = f' stroke-dasharray="{dash}"' if dash else ''
+    f.s.add(f'<path d="{d}" stroke="{col}" stroke-width="{w}" fill="{col}" fill-opacity="{op}"{da}/>')
+
+
+def axes2(f, xr, yr, labels=False):
+    grid(f, xr, yr, 1, labels)
+
+
+# ---------------- Matrices and determinants ----------------
+
+def la_system():
+    A, b = [[2, 3], [1, -1]], (8, -1)
+    assert mv(A, (1, 2)) == b
+    s = Svg(620, 300, 'The system 2x + 3y = 8 and x − y = −1 drawn as two lines. They cross at (1, 2), so x = 1, y = 2. '
+                      'Written as a matrix: the coefficients go in A, the unknowns in x, the right-hand sides in b, and the '
+                      'whole system is A x = b')
+    f = Frame(s, 70, 250, 40)
+    axes2(f, (-1, 5), (-1, 5), True)
+    f.seg((-1, 10 / 3), (5, -2 / 3), BLUE, 2.5)
+    f.seg((-1, 0), (4, 5), ORANGE, 2.5)
+    f.dot((1, 2), GREEN, 6)
+    f.label((1, 2), '(1, 2)', 14, 5, 13, GREEN, 'start')
+    f.label((-0.9, 3.75), '2x + 3y = 8', 0, 0, 12, BLUE, 'start')
+    f.label((3.6, 4.6), 'x − y = −1', -6, 0, 12, ORANGE, 'end')
+    s.text(470, 60, 'the same system as a matrix', 13, GREY, 'middle', 'bold')
+    grid_mat(s, 350, 90, A, 36, {(0, 0): BLUE, (0, 1): BLUE, (1, 0): ORANGE, (1, 1): ORANGE})
+    grid_mat(s, 450, 90, [['x'], ['y']], 36)
+    s.text(510, 132, '=', 18)
+    grid_mat(s, 530, 90, [[8], [-1]], 36)
+    s.text(386, 190, 'A', 15, INK, 'middle', 'bold')
+    s.text(468, 190, 'x', 15, INK, 'middle', 'bold')
+    s.text(548, 190, 'b', 15, INK, 'middle', 'bold')
+    s.text(470, 230, 'row 1 of A · (x, y) = 2x + 3y = 8', 12, BLUE)
+    s.text(470, 252, 'row 2 of A · (x, y) = x − y = −1', 12, ORANGE)
+    s.save('sweep-la-system.svg', OUT)
+
+
+def la_rowcol():
+    P, Q = [[1, 2, 3], [4, 5, 6]], [[1, 0], [0, 1], [1, 1]]
+    PQ = mm(P, Q)
+    assert PQ == [[4, 5], [10, 11]] and 4 * 0 + 5 * 1 + 6 * 1 == 11
+    s = Svg(640, 260, 'Row times column. P is 2 × 3 and Q is 3 × 2: the inner 3s match, so PQ exists and is 2 × 2. Each entry '
+                      'is one row of P dotted with one column of Q. Row 2 of P with column 2 of Q: 4 × 0 + 5 × 1 + 6 × 1 = 11, '
+                      'the bottom-right entry of PQ = [[4, 5], [10, 11]]')
+    c = 38
+    grid_mat(s, 40, 60, P, c, {(1, j): BLUE for j in range(3)})
+    s.text(200, 105, '×', 20)
+    grid_mat(s, 225, 40, Q, c, {(i, 1): ORANGE for i in range(3)})
+    s.text(330, 105, '=', 20)
+    grid_mat(s, 355, 60, PQ, c, {(1, 1): GREEN})
+    s.text(97, 160, 'P: 2 × 3', 13, BLUE, 'middle', 'bold')
+    s.text(263, 180, 'Q: 3 × 2', 13, ORANGE, 'middle', 'bold')
+    s.text(393, 160, 'PQ: 2 × 2', 13, GREEN, 'middle', 'bold')
+    s.text(470, 80, 'row 2 · column 2', 13, GREY, 'start', 'bold')
+    s.text(470, 104, '= 4 × 0 + 5 × 1 + 6 × 1', 13, INK, 'start', 'bold')
+    s.text(470, 128, '= 11', 13, GREEN, 'start', 'bold')
+    s.text(320, 222, '(2 × 3)(3 × 2) = (2 × 2): the inner 3s must match, and they vanish', 13, INK, 'middle', 'bold')
+    s.save('sweep-la-row-col.svg', OUT)
+
+
+def la_det_area():
+    sq = [(0, 0), (1, 0), (1, 1), (0, 1)]
+    cases = [([[2, 1], [1, 3]], 'det = 2 × 3 − 1 × 1 = 5', 'area 1 → 5', BLUE, 40, (40, 250)),
+             ([[2, 4], [1, 2]], 'det = 2 × 2 − 4 × 1 = 0', 'crushed onto a line', RED, 30, (230, 250)),
+             ([[0, 1], [2, 0]], 'det = 0 × 0 − 1 × 2 = −2', 'area 2, flipped', PURPLE, 50, (460, 250))]
+    dets = []
+    for M, *_ in cases:
+        img = [mv(M, p) for p in sq]
+        assert area(img) == abs(det2(M))
+        dets.append(det2(M))
+    assert dets == [5, 0, -2]
+    # orientation: e1 then e2 turns anticlockwise for det > 0, clockwise for det < 0
+    for M, *_ in cases:
+        e1, e2 = mv(M, (1, 0)), mv(M, (0, 1))
+        assert (e1[0] * e2[1] - e1[1] * e2[0]) == det2(M)
+    s = Svg(660, 320, 'The determinant is the area scale factor. The unit square (dashed, area 1) is sent to a parallelogram. '
+                      '[[2, 1], [1, 3]] has det 5 and the parallelogram has area 5. [[2, 4], [1, 2]] has det 0 and squashes the '
+                      'square onto a line, area 0. [[0, 1], [2, 0]] has det −2: area 2, and the square is flipped, since the '
+                      'image of (1, 0) (orange) now sits anticlockwise of the image of (0, 1) (green)')
+    for M, t1, t2, col, k, (ox, oy) in cases:
+        f = Frame(s, ox, oy, k)
+        img = [mv(M, p) for p in sq]
+        fpoly(f, sq, GREY, 0.08, 1.5, '4 3')
+        if det2(M):
+            fpoly(f, img, col, 0.22, 2)
+        else:
+            f.seg((0, 0), max(img), col, 4)
+        farrow(f, (0, 0), mv(M, (1, 0)), ORANGE, 2.5)
+        farrow(f, (0, 0), mv(M, (0, 1)), GREEN, 2.5)
+        s.text(ox + 70, 40, f'[[{M[0][0]}, {M[0][1]}], [{M[1][0]}, {M[1][1]}]]', 13, col, 'middle', 'bold')
+        s.text(ox + 70, 282, t1, 12, INK)
+        s.text(ox + 70, 302, t2, 12, col, 'middle', 'bold')
+    s.save('sweep-la-det-area.svg', OUT)
+
+
+def la_cofactor():
+    M = [[2, -1, 3], [1, 4, -2], [3, 0, 1]]
+    minors = [[r[:j] + r[j + 1:] for r in M[1:]] for j in range(3)]
+    md = [det2(m) for m in minors]
+    terms = [(-1) ** j * M[0][j] * md[j] for j in range(3)]
+    assert md == [4, 7, -12] and terms == [8, 7, -36] and sum(terms) == -21 == det3(M)
+    s = Svg(700, 300, 'Cofactor expansion of a 3 × 3 determinant along the top row, for M = [[2, −1, 3], [1, 4, −2], [3, 0, 1]]. '
+                      'For each top-row entry, cover its row and column; the 2 × 2 left over is its minor. Signs go +, −, +. '
+                      '+2 × det[[4, −2], [0, 1]] = 2 × 4 = 8; −(−1) × det[[1, −2], [3, 1]] = 1 × 7 = 7; +3 × det[[1, 4], [3, 0]] '
+                      '= 3 × (−12) = −36. Total 8 + 7 − 36 = −21')
+    cols = [BLUE, ORANGE, GREEN]
+    signs = ['+', '−', '+']
+    for j in range(3):
+        x0 = 30 + j * 225
+        fill = {(0, j): cols[j]}
+        fill.update({(i, jj): cols[j] for i in (1, 2) for jj in range(3) if jj != j})
+        dim = {(0, jj) for jj in range(3) if jj != j} | {(i, j) for i in (1, 2)}
+        grid_mat(s, x0 + 40, 50, M, 36, fill, dim)
+        s.text(x0 + 20, 110, signs[j], 24, cols[j], 'middle', 'bold')
+        m = minors[j]
+        s.text(x0 + 94, 180, f'minor det = {pn(m[0][0])}×{pn(m[1][1])} − {pn(m[0][1])}×{pn(m[1][0])} = {fmt(md[j])}',
+               12, INK)
+        s.text(x0 + 94, 206, f'{signs[j]}({fmt(M[0][j])}) × {pn(md[j])} = {fmt(terms[j])}', 14, cols[j], 'middle', 'bold')
+    s.text(350, 262, 'det M = 8 + 7 − 36 = −21', 16, INK, 'middle', 'bold')
+    s.save('sweep-la-cofactor.svg', OUT)
+
+
+def la_inverse():
+    A = [[2, 3], [1, -1]]
+    d = det2(A)
+    sw = [[A[1][1], A[0][1]], [A[1][0], A[0][0]]]
+    ng = [[sw[0][0], -sw[0][1]], [-sw[1][0], sw[1][1]]]
+    inv = [[Fr(v, d) for v in r] for r in ng]
+    assert d == -5 and sw == [[-1, 3], [1, 2]] and ng == [[-1, -3], [-1, 2]]
+    assert inv == [[Fr(1, 5), Fr(3, 5)], [Fr(1, 5), Fr(-2, 5)]] and mm(A, inv) == [[1, 0], [0, 1]]
+    s = Svg(700, 250, 'Inverting A = [[2, 3], [1, −1]] in three moves. det A = 2 × (−1) − 3 × 1 = −5. Swap the diagonal: '
+                      '[[−1, 3], [1, 2]]. Negate the off-diagonal: [[−1, −3], [−1, 2]]. Divide by −5: A⁻¹ = [[0.2, 0.6], '
+                      '[0.2, −0.4]]. Check: A A⁻¹ = I')
+    stages = [(A, 'A', {}), (sw, 'swap diagonal', {(0, 0): ORANGE, (1, 1): ORANGE}),
+              (ng, 'negate off-diagonal', {(0, 1): PURPLE, (1, 0): PURPLE}),
+              ([[0.2, 0.6], [0.2, -0.4]], '÷ det (−5) = A⁻¹', {(i, j): GREEN for i in range(2) for j in range(2)})]
+    for n, (M, lab, fill) in enumerate(stages):
+        x0 = 30 + n * 170
+        grid_mat(s, x0 + 20, 70, M, 44, fill)
+        s.text(x0 + 64, 180, lab, 13, INK, 'middle', 'bold')
+        if n < 3:
+            arrow(s, x0 + 118, 114, x0 + 178, 114, GREY, 2)
+    s.text(350, 40, 'det A = 2 × (−1) − 3 × 1 = −5', 14, INK, 'middle', 'bold')
+    s.text(350, 222, 'check: A × A⁻¹ = [[1, 0], [0, 1]] = I', 13, GREEN, 'middle', 'bold')
+    s.save('sweep-la-inverse.svg', OUT)
+
+
+def la_solve():
+    A, b = [[2, 3], [1, -1]], (8, -1)
+    inv = [[Fr(1, 5), Fr(3, 5)], [Fr(1, 5), Fr(-2, 5)]]
+    assert mv(inv, b) == (1, 2)
+    A1, A2 = [[8, 3], [-1, -1]], [[2, 8], [1, -1]]
+    assert (det2(A1), det2(A2), det2(A)) == (-5, -10, -5) and (Fr(-5, -5), Fr(-10, -5)) == (1, 2)
+    s = Svg(700, 330, 'Two ways to solve 2x + 3y = 8, x − y = −1. Top: multiply b = (8, −1) by the inverse: x = A⁻¹b = '
+                      '(0.2 × 8 + 0.6 × (−1), 0.2 × 8 − 0.4 × (−1)) = (1, 2). Bottom: Cramer\'s rule. Put b in place of '
+                      'column 1 and the determinant is −5, so x = −5 / −5 = 1; put b in place of column 2 and it is −10, so '
+                      'y = −10 / −5 = 2')
+    s.text(30, 40, 'route 1:  x = A⁻¹ b', 14, INK, 'start', 'bold')
+    grid_mat(s, 60, 60, [[0.2, 0.6], [0.2, -0.4]], 44, {(i, j): GREEN for i in range(2) for j in range(2)})
+    grid_mat(s, 175, 60, [[8], [-1]], 44, {(0, 0): ORANGE, (1, 0): ORANGE})
+    s.text(240, 110, '=', 18)
+    grid_mat(s, 260, 60, [[1], [2]], 44)
+    s.text(340, 92, '0.2 × 8 + 0.6 × (−1) = 1', 13, INK, 'start')
+    s.text(340, 128, '0.2 × 8 − 0.4 × (−1) = 2', 13, INK, 'start')
+    s.text(30, 190, 'route 2:  Cramer\'s rule', 14, INK, 'start', 'bold')
+    grid_mat(s, 60, 210, A1, 40, {(0, 0): ORANGE, (1, 0): ORANGE})
+    s.text(100, 310, 'det = −5 → x = −5 / −5 = 1', 13, INK)
+    grid_mat(s, 330, 210, A2, 40, {(0, 1): ORANGE, (1, 1): ORANGE})
+    s.text(370, 310, 'det = −10 → y = −10 / −5 = 2', 13, INK)
+    s.text(560, 240, 'det A = −5', 13, GREY, 'middle', 'bold')
+    s.text(560, 264, 'b replaces one column', 12, ORANGE)
+    s.save('sweep-la-solve.svg', OUT)
+
+
+# ---------------- Vectors 2–4 ----------------
+
+def vec_lerp_pieces():
+    A, B, t = (1, 2), (4, 6), 0.5
+    d = (B[0] - A[0], B[1] - A[1])
+    td = (t * d[0], t * d[1])
+    P = (A[0] + td[0], A[1] + td[1])
+    assert d == (3, 4) and td == (1.5, 2.0) and P == (2.5, 4.0)
+    s = Svg(760, 320, 'P(t) = A + t(B − A) read piece by piece, with A = (1, 2), B = (4, 6) and t = 0.5. 1: A is where you '
+                      'begin. 2: B − A = (3, 4) is the whole journey from A to B. 3: t(B − A) = 0.5 × (3, 4) = (1.5, 2) is half '
+                      'of the journey. 4: A + t(B − A) = (2.5, 4) is where you end up, the point P')
+    panels = [('1. A', 'where you begin'), ('2. B − A = (3, 4)', 'the whole journey'),
+              ('3. t(B − A) = (1.5, 2)', 'half of it, t = 0.5'), ('4. A + t(B − A) = (2.5, 4)', 'where you end up: P')]
+    for n, (t1, t2) in enumerate(panels):
+        ox = 25 + n * 185
+        f = Frame(s, ox, 250, 28)
+        axes2(f, (0, 5), (0, 7))
+        f.dot(A, BLUE, 5)
+        f.label(A, 'A', -8, 4, 12, BLUE, 'end')
+        f.dot(B, GREY if n < 1 else INK, 4)
+        f.label(B, 'B', 8, 4, 12, GREY, 'start')
+        if n == 1:
+            farrow(f, A, B, ORANGE, 3)
+        if n >= 2:
+            f.seg(A, B, LIGHT, 2, '4 3')
+            farrow(f, A, P, ORANGE, 3)
+        if n == 3:
+            f.dot(P, GREEN, 6)
+            f.label(P, 'P', -10, 0, 13, GREEN, 'end')
+        s.text(ox + 70, 278, t1, 12, INK, 'middle', 'bold')
+        s.text(ox + 70, 298, t2, 11, GREY)
+    s.save('sweep-vec-lerp-pieces.svg', OUT)
+
+
+def vec_affine():
+    A, B = (1, 2), (4, 6)
+
+    def comb(a, b):
+        return (a * A[0] + b * B[0], a * A[1] + b * B[1])
+
+    def on_line(p):
+        t = (p[0] - 1) / 3
+        return abs(2 + 4 * t - p[1]) < 1e-9
+    pts = [((0.7, 0.3), GREEN), ((0.5, 0.5), GREEN), ((-0.5, 1.5), GREEN), ((0.7, 0.7), RED)]
+    got = [comb(*w) for w, _ in pts]
+    assert [tuple(round(v, 9) for v in g) for g in got] == [(1.9, 3.2), (2.5, 4.0), (5.5, 8.0), (3.5, 5.6)]
+    assert [on_line(g) for g in got] == [True, True, True, False]
+    s = Svg(680, 360, 'Weights that add to 1 always land on the line through A = (1, 2) and B = (4, 6). 0.7A + 0.3B = (1.9, '
+                      '3.2), 0.5A + 0.5B = (2.5, 4) and −0.5A + 1.5B = (5.5, 8) are all on it. 0.7A + 0.7B has weights adding '
+                      'to 1.4, not 1, and lands at (3.5, 5.6), off the line')
+    f = Frame(s, 60, 320, 32)
+    axes2(f, (-1, 7), (-1, 9), True)
+    f.seg((-0.5, 0), (6, 26 / 3), BLUE, 2)
+    for p, lab in ((A, 'A'), (B, 'B')):
+        f.dot(p, BLUE, 5)
+        f.label(p, lab, 10, 14, 13, BLUE, 'start')
+    for (w, col), g in zip(pts, got):
+        f.dot(g, col, 6)
+    f.label(got[3], '(3.5, 5.6)', -10, 0, 12, RED, 'end')
+    rows = [('weights', 'sum', 'point', GREY), ('0.7, 0.3', '1', '(1.9, 3.2)', GREEN),
+            ('0.5, 0.5', '1', '(2.5, 4)', GREEN), ('−0.5, 1.5', '1', '(5.5, 8)', GREEN),
+            ('0.7, 0.7', '1.4', '(3.5, 5.6)', RED)]
+    for i, (w_, sm, pt, col) in enumerate(rows):
+        for xx, t in ((360, w_), (470, sm), (520, pt)):
+            s.text(xx, 90 + 30 * i, t, 13, col, 'start', 'bold')
+    s.text(360, 260, 'sum 1: on the line (affine)', 13, GREEN, 'start', 'bold')
+    s.text(360, 285, 'sum 1.4: off the line', 13, RED, 'start', 'bold')
+    s.save('sweep-vec-affine.svg', OUT)
+
+
+def vec_cross_cover():
+    a, b = (1, 2, 3), (4, 5, 6)
+    c = cross(a, b)
+    assert c == (-3, 6, -3) and dot3(c, a) == 0 and dot3(c, b) == 0
+    parts = [('x', 0, (1, 2), '2 × 6 − 3 × 5 = −3'), ('y', 1, (2, 0), '3 × 4 − 1 × 6 = 6'),
+             ('z', 2, (0, 1), '1 × 5 − 2 × 4 = −3')]
+    for name, j, (p, q), _ in parts:
+        assert a[p] * b[q] - a[q] * b[p] == c[j]
+    s = Svg(720, 290, 'The cross product of a = (1, 2, 3) and b = (4, 5, 6), one part at a time. For the x part, cover the x '
+                      'column and cross-multiply the rest: 2 × 6 − 3 × 5 = −3. For y, cover y and go round from z to x: '
+                      '3 × 4 − 1 × 6 = 6. For z, cover z: 1 × 5 − 2 × 4 = −3. So a × b = (−3, 6, −3), and its dot product '
+                      'with a and with b is 0')
+    cw = 44
+    for n, (name, j, (p, q), txt) in enumerate(parts):
+        x0, y0 = 40 + n * 230, 70
+        s.text(x0 + 66, 50, f'{name} part: cover {name}', 13, INK, 'middle', 'bold')
+        for jj, h in enumerate('xyz'):
+            s.text(x0 + jj * cw + cw / 2, y0 - 4, h, 11, GREY)
+        dim = {(0, j), (1, j)}
+        grid_mat(s, x0, y0, [list(a), list(b)], cw, {(0, p): BLUE, (1, q): BLUE, (0, q): ORANGE, (1, p): ORANGE}, dim)
+        s.rect(x0 + j * cw, y0, cw, 2 * cw, GREY, opacity=0.35)
+        s.line(x0 + p * cw + cw / 2, y0 + cw / 2 + 6, x0 + q * cw + cw / 2, y0 + 1.5 * cw - 12, BLUE, 2)
+        s.line(x0 + q * cw + cw / 2, y0 + cw / 2 + 6, x0 + p * cw + cw / 2, y0 + 1.5 * cw - 12, ORANGE, 2)
+        s.text(x0 + 66, 190, txt, 13, INK, 'middle', 'bold')
+    s.text(18, 92, 'a', 13, INK, 'middle', 'bold')
+    s.text(18, 136, 'b', 13, INK, 'middle', 'bold')
+    s.text(360, 235, 'a × b = (−3, 6, −3)', 16, PURPLE, 'middle', 'bold')
+    s.text(360, 262, 'check: (−3, 6, −3) · a = −3 + 12 − 9 = 0,   (−3, 6, −3) · b = −12 + 30 − 18 = 0', 12, GREY)
+    s.save('sweep-vec-cross-cover.svg', OUT)
+
+
+def vec_bars():
+    a, b = (1, 2, 2, 4), (2, 0, 1, 1)
+    ab = tuple(x + y for x, y in zip(a, b))
+    pr = tuple(x * y for x, y in zip(a, b))
+    sq = tuple(x * x for x in a)
+    assert ab == (3, 2, 3, 5) and pr == (2, 0, 2, 4) and sum(pr) == 8 and sq == (1, 4, 4, 16) and math.sqrt(sum(sq)) == 5
+    s = Svg(760, 310, 'A vector with four parts drawn as four bars. a = (1, 2, 2, 4) and b = (2, 0, 1, 1). Adding goes part by '
+                      'part: a + b = (3, 2, 3, 5). The dot product multiplies part by part, (2, 0, 2, 4), and adds: 8. The '
+                      'length squares each part, (1, 4, 4, 16), adds to 25, and takes the square root: 5')
+    charts = [('a', a, BLUE, ''), ('b', b, ORANGE, ''), ('a + b', ab, GREEN, 'part by part'),
+              ('a₁b₁, a₂b₂, …', pr, PURPLE, 'add: a · b = 8'), ('a₁², a₂², …', sq, RED, 'add 25, √25: ‖a‖ = 5')]
+    for n, (title, v, col, note) in enumerate(charts):
+        x0, base, unit = 25 + n * 148, 230, 9 if max(v) > 5 else 30
+        s.text(x0 + 60, 40, title, 13, col, 'middle', 'bold')
+        s.line(x0, base, x0 + 120, base, INK, 1.5)
+        for i, val in enumerate(v):
+            h = val * unit
+            s.rect(x0 + 8 + i * 28, base - h, 20, h, col, opacity=0.75)
+            s.text(x0 + 18 + i * 28, base - h - 6, fmt(val), 12, INK)
+            s.text(x0 + 18 + i * 28, base + 16, str(i + 1), 10, GREY)
+        s.text(x0 + 60, 275, note, 12, col, 'middle', 'bold')
+    s.text(380, 300, 'part number under each bar', 11, GREY)
+    s.save('sweep-vec-bars.svg', OUT)
+
+
+# ---------------- Gaussian elimination ----------------
+
+def ge_stages():
+    R = [[Fr(v) for v in r] for r in [[2, 1, -1, 8], [-3, -1, 2, -11], [-2, 1, 2, -3]]]
+
+    def op(M, i, k):
+        m = M[i][k] / M[k][k]
+        M = [r[:] for r in M]
+        M[i] = [a - m * b for a, b in zip(M[i], M[k])]
+        return M, m
+    S1, m21 = op(R, 1, 0)
+    S1, m31 = op(S1, 2, 0)
+    S2, m32 = op(S1, 2, 1)
+    assert (m21, m31, m32) == (Fr(-3, 2), -1, 4)
+    assert S1 == [[2, 1, -1, 8], [0, Fr(1, 2), Fr(1, 2), 1], [0, 2, 1, 5]]
+    assert S2 == [[2, 1, -1, 8], [0, Fr(1, 2), Fr(1, 2), 1], [0, 0, -1, 1]]
+    z = S2[2][3] / S2[2][2]
+    y = (S2[1][3] - S2[1][2] * z) / S2[1][1]
+    x = (S2[0][3] - S2[0][1] * y - S2[0][2] * z) / S2[0][0]
+    assert (x, y, z) == (2, 3, -1)
+    assert all(sum(r[j] * v for j, v in enumerate((x, y, z))) == r[3] for r in R)
+    s = Svg(760, 330, 'Gaussian elimination on 2x + y − z = 8, −3x − y + 2z = −11, −2x + y + 2z = −3, stage by stage. Stage '
+                      '1: the first pivot is 2; row 2 minus (−3/2) × row 1 and row 3 minus (−1) × row 1 clear the first '
+                      'column. Stage 2: the second pivot is 0.5; row 3 minus 4 × row 2 clears below it. Back substitution '
+                      'from the bottom: −z = 1 so z = −1, then 0.5y − 0.5 = 1 so y = 3, then 2x + 3 + 1 = 8 so x = 2')
+
+    def dec(M):
+        return [[float(v) if v.denominator != 1 else int(v) for v in r] for r in M]
+    c = 36
+    stages = [(R, 'start', {(0, 0): ORANGE}), (S1, 'column 1 cleared', {(1, 0): GREEN, (2, 0): GREEN, (1, 1): ORANGE}),
+              (S2, 'column 2 cleared', {(2, 1): GREEN, (2, 2): ORANGE})]
+    for n, (M, lab, fill) in enumerate(stages):
+        x0 = 15 + n * 294
+        grid_mat(s, x0, 50, dec(M), c, fill, bar=3)
+        s.text(x0 + 72, 175, lab, 13, INK, 'middle', 'bold')
+    notes = [['row 2 − (−3/2) × row 1', 'row 3 − (−1) × row 1'], ['row 3 − 4 × row 2']]
+    for n, ls in enumerate(notes):
+        xa = 15 + n * 294 + 4 * c + 10
+        arrow(s, xa, 104, xa + 125, 104, GREY, 2)
+        for i, t in enumerate(ls):
+            s.text(xa + 62, 128 + 16 * i, t, 11, GREY)
+    s.text(25, 205, 'orange = pivot, green = the zero it made', 12, GREY, 'start')
+    s.text(25, 240, 'back substitution, bottom row first:', 13, INK, 'start', 'bold')
+    lines_text(s, 25, 266, [('row 3:  −z = 1   →   z = −1', PURPLE), ('row 2:  0.5y + 0.5(−1) = 1   →   y = 3', PURPLE),
+                            ('row 1:  2x + 3 − (−1) = 8   →   x = 2', PURPLE)], 13, 22)
+    s.text(560, 290, '(x, y, z) = (2, 3, −1)', 16, GREEN, 'middle', 'bold')
+    s.save('sweep-la-elimination.svg', OUT)
+
+
+def ge_outcomes():
+    # one solution, none, infinitely many: two unknowns, so lines
+    def ech(M):
+        M = [[Fr(v) for v in r] for r in M]
+        m = M[1][0] / M[0][0]
+        M[1] = [a - m * b for a, b in zip(M[1], M[0])]
+        return M
+    E1 = ech([[1, 1, 3], [1, -1, 1]])
+    E2 = ech([[1, 1, 3], [1, 1, 1]])
+    E3 = ech([[1, 1, 3], [2, 2, 6]])
+    assert E1[1] == [0, -2, -2] and E2[1] == [0, 0, -2] and E3[1] == [0, 0, 0]
+    s = Svg(720, 330, 'The three outcomes, drawn with two unknowns so each equation is a line. Left: x + y = 3 and x − y = 1 '
+                      'cross at (2, 1), one solution; elimination leaves the row [0 −2 | −2]. Middle: x + y = 3 and x + y = 1 '
+                      'are parallel and never meet; elimination leaves [0 0 | −2], which reads 0 = −2. Right: x + y = 3 and '
+                      '2x + 2y = 6 are the same line, infinitely many solutions; elimination leaves [0 0 | 0]')
+    panels = [('one solution', [((-0.5, 3.5), (3.5, -0.5), BLUE), ((0, -1), (4, 3), ORANGE)], 'last row [0 −2 | −2]', GREEN),
+              ('no solution', [((-0.5, 3.5), (3.5, -0.5), BLUE), ((-0.5, 1.5), (1.5, -0.5), ORANGE)],
+               'last row [0 0 | −2]: 0 = −2', RED),
+              ('infinitely many', [((-0.5, 3.5), (3.5, -0.5), BLUE), ((-0.5, 3.5), (3.5, -0.5), ORANGE)],
+               'last row [0 0 | 0]', PURPLE)]
+    eqs = [('x + y = 3', 'x − y = 1'), ('x + y = 3', 'x + y = 1'), ('x + y = 3', '2x + 2y = 6')]
+    for n, (title, ls, note, col) in enumerate(panels):
+        ox = 50 + n * 235
+        f = Frame(s, ox, 240, 40)
+        axes2(f, (-1, 4), (-1, 4))
+        for i, (p, q, c) in enumerate(ls):
+            f.seg(p, q, c, 5 if (n == 2 and i == 0) else 2.5, '7 5' if (n == 2 and i == 1) else None)
+        if n == 0:
+            f.dot((2, 1), GREEN, 6)
+            f.label((2, 1), '(2, 1)', 12, 18, 12, GREEN, 'start')
+        s.text(ox + 70, 30, title, 14, col, 'middle', 'bold')
+        s.text(ox + 70, 50, f'{eqs[n][0]},  {eqs[n][1]}', 11, GREY)
+        s.text(ox + 70, 300, note, 12, col, 'middle', 'bold')
+    s.save('sweep-la-outcomes.svg', OUT)
+
+
+# ---------------- Vector spaces ----------------
+
+def vs_independence():
+    v1, v2, w = (1, 2), (2, 1), (4, 5)
+    assert (2 * v1[0] + v2[0], 2 * v1[1] + v2[1]) == w and det2([[1, 2], [2, 1]]) != 0
+    u2 = (2, 4)
+    assert (2 * v1[0] - u2[0], 2 * v1[1] - u2[1]) == (0, 0) and det2([[1, 2], [2, 4]]) == 0
+    s = Svg(700, 340, 'Left: v₁ = (1, 2) and v₂ = (2, 1) point different ways, so they are independent; their combinations '
+                      '(the light dots are the whole-number ones) reach the whole plane, and w = (4, 5) is 2v₁ + 1v₂, its only recipe, so its '
+                      'coordinates in this basis are (2, 1). Right: v₁ = (1, 2) and v₂ = (2, 4) lie on one line; 2v₁ − v₂ = 0 '
+                      'with coefficients not both zero, so they are dependent and only reach that line')
+    f = Frame(s, 60, 290, 40)
+    axes2(f, (-1, 6), (-1, 6))
+    for a_ in range(-4, 7):
+        for b_ in range(-4, 7):
+            p_ = (a_ + 2 * b_, 2 * a_ + b_)
+            if -1 <= p_[0] <= 6 and -1 <= p_[1] <= 6:
+                f.dot(p_, '#93c5fd', 3)
+    farrow(f, (0, 0), v1, BLUE, 3)
+    farrow(f, v1, (3, 4), BLUE, 3)
+    farrow(f, (3, 4), w, ORANGE, 3)
+    farrow(f, (0, 0), v2, ORANGE, 3)
+    f.dot(w, GREEN, 6)
+    f.label(v1, 'v₁', -10, 0, 13, BLUE, 'end')
+    f.label(v2, 'v₂', 6, 16, 13, ORANGE, 'start')
+    f.label(w, 'w = 2v₁ + 1v₂ = (4, 5)', -8, -12, 12, GREEN, 'end')
+    s.text(185, 30, 'independent: a basis', 14, GREEN, 'middle', 'bold')
+    g = Frame(s, 420, 290, 40)
+    axes2(g, (-1, 6), (-1, 6))
+    g.seg((-0.5, -1), (3, 6), RED, 1.5, '5 4')
+    farrow(g, (0, 0), u2, ORANGE, 5)
+    farrow(g, (0, 0), v1, BLUE, 3)
+    g.label(v1, 'v₁ = (1, 2)', 10, 6, 12, BLUE, 'start')
+    g.label(u2, 'v₂ = (2, 4)', 10, 6, 12, ORANGE, 'start')
+    s.text(540, 30, 'dependent: 2v₁ − v₂ = 0', 14, RED, 'middle', 'bold')
+    s.text(540, 325, 'their span is only this line', 12, RED)
+    s.save('sweep-vs-independence.svg', OUT)
+
+
+def vs_rank_nullity():
+    A = [[1, 2], [2, 4]]
+    assert det2(A) == 0 and mv(A, (2, -1)) == (0, 0)
+    assert mv(A, (1, 1)) == (3, 6) == mv(A, (3, 0))
+    s = Svg(720, 340, 'Rank–nullity for A = [[1, 2], [2, 4]]. Elimination gives [[1, 2], [0, 0]]: column 1 has a pivot, '
+                      'column 2 is free. Left, the inputs: the null space is the red line through (2, −1); every point on it '
+                      'is sent to 0. Right, the outputs: the column space is the blue line through (1, 2); every output lands '
+                      'on it. (1, 1) and (3, 0) differ by (2, −1), so both go to (3, 6). Rank 1 + nullity 1 = 2 columns')
+    f = Frame(s, 170, 200, 30)
+    axes2(f, (-4, 4), (-3, 4))
+    f.seg((-4, 2), (4, -2), RED, 3)
+    f.dot((2, -1), RED, 5)
+    f.label((2, -1), '(2, −1)', 0, 22, 12, RED)
+    for p in ((1, 1), (3, 0)):
+        f.dot(p, PURPLE, 5)
+    f.label((1, 1), '(1, 1)', -6, -8, 12, PURPLE, 'end')
+    f.label((3, 0), '(3, 0)', 6, -8, 12, PURPLE, 'start')
+    f.seg((1, 1), (3, 0), PURPLE, 1.5, '4 3')
+    s.text(170, 30, 'inputs: null space (nullity 1)', 13, RED, 'middle', 'bold')
+    g = Frame(s, 470, 280, 30)
+    axes2(g, (-1, 6), (-1, 7))
+    g.seg((-0.5, -1), (3.5, 7), BLUE, 3)
+    g.dot((3, 6), PURPLE, 6)
+    g.label((3, 6), '(3, 6)', 10, 4, 12, PURPLE, 'start')
+    g.dot((0, 0), RED, 6)
+    g.label((0, 0), 'null space lands here', 8, 16, 11, RED, 'start')
+    s.text(560, 30, 'outputs: column space (rank 1)', 13, BLUE, 'middle', 'bold')
+    arrow(s, 320, 150, 400, 150, GREY, 2)
+    s.text(360, 140, 'A', 14, INK, 'middle', 'bold')
+    s.text(360, 330, 'rank 1 + nullity 1 = 2 columns', 14, GREEN, 'middle', 'bold')
+    s.save('sweep-vs-rank-nullity.svg', OUT)
+
+
+# ---------------- Linear transformations ----------------
+
+def lt_function():
+    A = [[2, 1], [1, 1]]
+    assert mv(A, (1, 2)) == (4, 3) and det2(A) == 1
+    s = Svg(700, 330, 'A x = b read as a function. A = [[2, 1], [1, 1]] takes the input x = (1, 2) on the left to the output '
+                      'b = (4, 3) on the right. The whole square grid of inputs is carried to a slanted grid; straight lines '
+                      'stay straight, the origin stays put, and since det A = 1 each grid square keeps area 1')
+    f = Frame(s, 60, 270, 80)
+    g = Frame(s, 400, 270, 42)
+    for k in range(0, 3):
+        f.seg((k, 0), (k, 2), LIGHT, 1.5)
+        f.seg((0, k), (2, k), LIGHT, 1.5)
+        g.seg(mv(A, (k, 0)), mv(A, (k, 2)), '#bfdbfe', 1.5)
+        g.seg(mv(A, (0, k)), mv(A, (2, k)), '#bfdbfe', 1.5)
+    farrow(f, (0, 0), (1, 2), ORANGE, 3)
+    f.label((1, 2), 'x = (1, 2)', 8, -8, 13, ORANGE, 'start')
+    farrow(g, (0, 0), (4, 3), GREEN, 3)
+    g.label((4, 3), 'b = A x = (4, 3)', 8, -8, 13, GREEN, 'start')
+    fpoly(f, [(0, 0), (1, 0), (1, 1), (0, 1)], GREY, 0.2, 1)
+    fpoly(g, [mv(A, p) for p in ((0, 0), (1, 0), (1, 1), (0, 1))], BLUE, 0.25, 1)
+    s.text(140, 70, 'inputs x', 14, INK, 'middle', 'bold')
+    s.text(520, 70, 'outputs A x', 14, INK, 'middle', 'bold')
+    arrow(s, 260, 160, 350, 160, GREY, 2)
+    s.text(305, 150, 'A', 15, INK, 'middle', 'bold')
+    s.text(350, 315, 'shaded square: area 1 in, area |det A| = 1 out', 12, GREY)
+    s.save('sweep-lt-function.svg', OUT)
+
+
+def lt_linearity():
+    A = [[2, 1], [1, 1]]
+    u, v = (1, 0), (1, 1)
+    uv = (2, 1)
+    assert mv(A, uv) == (5, 3) and tuple(p + q for p, q in zip(mv(A, u), mv(A, v))) == (5, 3)
+    c = (0, 1)
+
+    def T(p):
+        return (p[0] + c[0], p[1] + c[1])
+    assert T(uv) == (2, 2) and tuple(p + q for p, q in zip(T(u), T(v))) == (2, 3) and T((0, 0)) == (0, 1)
+    assert T(u) == (1, 1) and T(v) == (1, 2)
+    s = Svg(720, 340, 'Left: A = [[2, 1], [1, 1]] is linear. Combine first, u + v = (1, 0) + (1, 1) = (2, 1), then transform: '
+                      '(5, 3). Transform first, A u = (2, 1) and A v = (3, 2), then combine: (5, 3). Same answer. Right: moving '
+                      'everything up by c = (0, 1) is not linear. Combine then move: (2, 2). Move then combine: (1, 1) + (1, 2) = '
+                      '(2, 3). Different, and the origin moves to (0, 1)')
+    f = Frame(s, 60, 290, 44)
+    axes2(f, (0, 6), (0, 5))
+    farrow(f, (0, 0), mv(A, u), BLUE, 3)
+    farrow(f, mv(A, u), (5, 3), ORANGE, 3)
+    farrow(f, (0, 0), (5, 3), GREEN, 3)
+    f.label(mv(A, u), 'A u = (2, 1)', 6, 18, 12, BLUE, 'start')
+    f.label((3.5, 2), 'A v = (3, 2)', -6, -10, 12, ORANGE, 'end')
+    f.label((5, 3), 'A(u + v) = (5, 3)', 0, -12, 12, GREEN, 'end')
+    s.text(190, 30, 'linear: both ways give (5, 3)', 14, GREEN, 'middle', 'bold')
+    g = Frame(s, 420, 290, 44)
+    axes2(g, (0, 6), (0, 5))
+    farrow(g, (0, 0), T(u), BLUE, 3)
+    farrow(g, T(u), (2, 3), ORANGE, 3)
+    g.dot((2, 3), RED, 6)
+    g.dot((2, 2), GREEN, 6)
+    g.label((2, 3), 'T(u) + T(v) = (2, 3)', 10, -6, 12, RED, 'start')
+    g.label((2, 2), 'T(u + v) = (2, 2)', 10, 16, 12, GREEN, 'start')
+    g.dot((0, 1), PURPLE, 5)
+    g.label((0, 1), 'T(0) = (0, 1)', 8, -16, 11, PURPLE, 'start')
+    g.label((1, 1), 'T(u) = (1, 1)', 8, 18, 11, BLUE, 'start')
+    s.text(560, 30, 'move up by (0, 1): not linear', 14, RED, 'middle', 'bold')
+    s.save('sweep-lt-linearity.svg', OUT)
+
+
+def lt_columns():
+    A = [[2, -1], [1, 1]]
+    Te1, Te2 = mv(A, (1, 0)), mv(A, (0, 1))
+    x = (3, 2)
+    assert (Te1, Te2) == ((2, 1), (-1, 1))
+    assert mv(A, x) == (3 * Te1[0] + 2 * Te2[0], 3 * Te1[1] + 2 * Te2[1]) == (4, 5)
+    s = Svg(720, 350, 'Where the basis goes decides everything. A = [[2, −1], [1, 1]] sends e₁ = (1, 0) to (2, 1), its first '
+                      'column, and e₂ = (0, 1) to (−1, 1), its second column. x = (3, 2) is 3 steps of e₁ and 2 of e₂, so A x '
+                      'is 3 steps of (2, 1) and 2 of (−1, 1): (6, 3) + (−2, 2) = (4, 5)')
+    f = Frame(s, 60, 290, 50)
+    axes2(f, (0, 4), (0, 4))
+    for k in range(3):
+        farrow(f, (k, 0), (k + 1, 0), BLUE, 3)
+    for k in range(2):
+        farrow(f, (3, k), (3, k + 1), ORANGE, 3)
+    f.dot(x, GREEN, 6)
+    f.label(x, 'x = (3, 2)', 8, -8, 13, GREEN, 'start')
+    f.label((0.5, 0), 'e₁', 0, 18, 12, BLUE)
+    f.label((3, 0.5), 'e₂', 10, 4, 12, ORANGE, 'start')
+    s.text(160, 40, 'x = 3e₁ + 2e₂', 14, INK, 'middle', 'bold')
+    g = Frame(s, 400, 300, 38)
+    axes2(g, (-1, 6), (0, 5))
+    p = (0, 0)
+    for k in range(3):
+        q = (p[0] + Te1[0], p[1] + Te1[1])
+        farrow(g, p, q, BLUE, 3)
+        p = q
+    for k in range(2):
+        q = (p[0] + Te2[0], p[1] + Te2[1])
+        farrow(g, p, q, ORANGE, 3)
+        p = q
+    assert p == (4, 5)
+    g.dot(p, GREEN, 6)
+    g.label(p, 'A x = (4, 5)', 8, 4, 13, GREEN, 'start')
+    g.label((2, 1), 'A e₁ = (2, 1)', 8, 16, 12, BLUE, 'start')
+    g.label((5, 4), 'A e₂ = (−1, 1)', 10, 10, 12, ORANGE, 'start')
+    s.text(530, 40, 'A x = 3(2, 1) + 2(−1, 1)', 14, INK, 'middle', 'bold')
+    s.text(360, 335, 'columns of A = [[2, −1], [1, 1]] are A e₁ = (2, 1) and A e₂ = (−1, 1)', 12, GREY)
+    s.save('sweep-lt-columns.svg', OUT)
+
+
+def lt_composition():
+    R, F = [[0, -1], [1, 0]], [[1, 0], [0, -1]]
+    FR, RF = mm(F, R), mm(R, F)
+    assert FR == [[0, -1], [-1, 0]] and RF == [[0, 1], [1, 0]] and FR != RF
+    assert [r[0] for r in FR] == list(mv(F, [r[0] for r in R]))
+    shape = [(0, 0), (0.5, 0), (0.5, 1), (1.2, 1), (1.2, 1.4), (0.5, 1.4), (0.5, 2), (1.5, 2), (1.5, 2.4), (0, 2.4)]
+    for p in shape:
+        assert mv(FR, p) == mv(F, mv(R, p)) and mv(RF, p) == mv(R, mv(F, p))
+    s = Svg(720, 450, 'Composition depends on order. R turns the plane 90° anticlockwise; F reflects it in the x-axis. Top row: '
+                      'turn, then reflect, which is the single matrix F R = [[0, −1], [−1, 0]]. Bottom row: reflect, then turn, '
+                      'R F = [[0, 1], [1, 0]]. The F-shape ends up in different places, so F R ≠ R F')
+    rows = [('turn, then reflect: F R = [[0, −1], [−1, 0]]', [(None, 'start'), (R, 'turn 90°'), (FR, 'then reflect')]),
+            ('reflect, then turn: R F = [[0, 1], [1, 0]]', [(None, 'start'), (F, 'reflect'), (RF, 'then turn 90°')])]
+    for r, (title, steps) in enumerate(rows):
+        y0 = 30 + r * 210
+        s.text(360, y0, title, 13, INK, 'middle', 'bold')
+        for n, (M, lab) in enumerate(steps):
+            ox = 130 + n * 230
+            f = Frame(s, ox, y0 + 100, 24)
+            f.seg((-2.8, 0), (2.8, 0), LIGHT, 1.2)
+            f.seg((0, -2.8), (0, 2.8), LIGHT, 1.2)
+            pts = shape if M is None else [mv(M, p) for p in shape]
+            fpoly(f, pts, [BLUE, ORANGE, GREEN if r == 0 else PURPLE][n], 0.35, 1.5)
+            s.text(ox, y0 + 185, lab, 12, GREY)
+            if n < 2:
+                arrow(s, ox + 80, y0 + 100, ox + 145, y0 + 100, GREY, 2)
+    s.save('sweep-lt-composition.svg', OUT)
+
+
+# ---------------- Eigenvalues ----------------
+
+def eig_definition():
+    A = [[3, 1], [0, 2]]
+    vs = [((1, 0), 3), ((1, 1), None), ((0, 1), None), ((-1, 1), 2)]
+    for v, lam in vs:
+        Av = mv(A, v)
+        par = Av[0] * v[1] - Av[1] * v[0] == 0
+        assert par == (lam is not None)
+        if lam:
+            assert Av == (lam * v[0], lam * v[1])
+    assert [mv(A, v) for v, _ in vs] == [(3, 0), (4, 2), (1, 2), (-2, 2)]
+    s = Svg(700, 330, 'A = [[3, 1], [0, 2]] applied to four vectors. (1, 1) goes to (4, 2) and (0, 1) goes to (1, 2): both '
+                      'turn. (1, 0) goes to (3, 0), the same direction stretched 3 times: an eigenvector with λ = 3. (−1, 1) '
+                      'goes to (−2, 2), stretched 2 times: an eigenvector with λ = 2')
+    f = Frame(s, 250, 270, 55)
+    axes2(f, (-3, 5), (-1, 4))
+    for v, lam in vs:
+        Av = mv(A, v)
+        col = GREEN if lam else GREY
+        farrow(f, (0, 0), Av, col if lam else '#9ca3af', 2.5)
+        farrow(f, (0, 0), v, ORANGE if lam else INK, 3)
+    f.label((3, 0), 'A(1, 0) = (3, 0)', 0, 22, 12, GREEN, 'end')
+    f.label((-2, 2), 'A(−1, 1) = (−2, 2)', -8, 4, 12, GREEN, 'end')
+    f.label((4, 2), 'A(1, 1) = (4, 2): turned', 6, 18, 12, GREY, 'start')
+    f.label((1, 2), 'A(0, 1) = (1, 2): turned', -8, -8, 12, GREY, 'end')
+    lines_text(s, 520, 230, [('dark: v', INK), ('grey: A v, turned', GREY), ('orange → green:', GREEN),
+                             ('same line, eigenvector', GREEN)], 12, 20)
+    s.save('sweep-eig-definition.svg', OUT)
+
+
+def eig_worked():
+    A = [[4, 1], [2, 3]]
+    tr, d = A[0][0] + A[1][1], det2(A)
+    assert (tr, d) == (7, 10) and mv(A, (1, 1)) == (5, 5) and mv(A, (1, -2)) == (2, -4)
+    for lam in (5, 2):
+        assert lam * lam - tr * lam + d == 0 and det2([[4 - lam, 1], [2, 3 - lam]]) == 0
+    assert 5 + 2 == tr and 5 * 2 == d
+    s = Svg(720, 380, 'The worked example A = [[4, 1], [2, 3]]. Left: (1, 1) goes to (5, 5), five times as long on the same '
+                      'line, so λ = 5; (1, −2) goes to (2, −4), twice as long, so λ = 2. Right: the characteristic polynomial '
+                      'λ² − 7λ + 10 crosses zero at λ = 2 and λ = 5; they add to 7, the trace, and multiply to 10, the '
+                      'determinant')
+    f = Frame(s, 110, 205, 24)
+    axes2(f, (-2, 6), (-5, 5))
+    f.seg((-2, -2), (5.5, 5.5), LIGHT, 1.5, '5 4')
+    f.seg((-1, 2), (2.5, -5), LIGHT, 1.5, '5 4')
+    farrow(f, (0, 0), (5, 5), GREEN, 3)
+    farrow(f, (0, 0), (1, 1), ORANGE, 4)
+    farrow(f, (0, 0), (2, -4), GREEN, 3)
+    farrow(f, (0, 0), (1, -2), ORANGE, 4)
+    f.label((5, 5), 'A(1, 1) = (5, 5)', -6, -6, 12, GREEN, 'end')
+    f.label((2, -4), 'A(1, −2) = (2, −4)', 8, 4, 12, GREEN, 'start')
+    s.text(150, 362, 'λ = 5 along (1, 1),  λ = 2 along (1, −2)', 12, INK, 'middle', 'bold')
+    pl = Plot(s, 420, 280, 260, 220, (0, 7), (-3, 10))
+    pl.axes((0, 2, 5, 7), (0, 10), 'λ', 'λ² − 7λ + 10')
+    pl.s.line(pl.X(0), pl.Y(0), pl.X(7), pl.Y(0), GREY, 1)
+    pl.curve(lambda L: L * L - 7 * L + 10, BLUE, 0, 7)
+    for L in (2, 5):
+        pl.dot(L, 0, RED, 6)
+    s.text(550, 45, 'roots 2 and 5', 13, RED, 'middle', 'bold')
+    s.text(550, 362, '2 + 5 = 7 = trace,   2 × 5 = 10 = det', 12, INK, 'middle', 'bold')
+    s.save('sweep-eig-worked.svg', OUT)
+
+
+def eig_diagonalise():
+    A = [[4, 1], [2, 3]]
+    P = [[1, 1], [1, -2]]
+    D = [[5, 0], [0, 2]]
+    Pinv = [[Fr(2, 3), Fr(1, 3)], [Fr(1, 3), Fr(-1, 3)]]
+    assert mm(P, Pinv) == [[1, 0], [0, 1]] and mm(mm(P, D), Pinv) == A
+    x = (2, -1)
+    co = mv(Pinv, x)
+    assert co == (1, 1)
+    sc = mv(D, co)
+    assert sc == (5, 2) and mv(P, sc) == (7, 1) == mv(A, x)
+    A3 = mm(A, mm(A, A))
+    assert mv(A3, x) == (133, 109) == (125 + 8, 125 - 16)
+    s = Svg(740, 360, 'A = P D P⁻¹ as a recipe, for A = [[4, 1], [2, 3]] and x = (2, −1). Step 1, P⁻¹: write x along the '
+                      'eigenvectors, x = 1 × (1, 1) + 1 × (1, −2). Step 2, D: stretch each piece by its eigenvalue, 5 × (1, 1) '
+                      'and 2 × (1, −2). Step 3, P: add them back, (5, 5) + (2, −4) = (7, 1), which is A x. Powers are easy: '
+                      'A³x = 125 × (1, 1) + 8 × (1, −2) = (133, 109)')
+    steps = [('1. P⁻¹: split x', [((0, 0), (1, 1), BLUE), ((1, 1), (2, -1), ORANGE)], (2, -1), 'x = 1(1, 1) + 1(1, −2)'),
+             ('2. D: stretch each piece', [((0, 0), (5, 5), BLUE), ((0, 0), (2, -4), ORANGE)], None, '5(1, 1) and 2(1, −2)'),
+             ('3. P: add back', [((0, 0), (5, 5), BLUE), ((5, 5), (7, 1), ORANGE)], (7, 1), '(5, 5) + (2, −4) = (7, 1)')]
+    for n, (title, arrows, dotp, note) in enumerate(steps):
+        ox = 45 + n * 240
+        f = Frame(s, ox, 180, 22)
+        axes2(f, (-1, 8), (-5, 6))
+        f.seg((-1, -1), (6, 6), LIGHT, 1.5, '5 4')
+        f.seg((-0.5, 1), (2.5, -5), LIGHT, 1.5, '5 4')
+        for p, q, c in arrows:
+            farrow(f, p, q, c, 3)
+        if dotp:
+            f.dot(dotp, GREEN, 6)
+            if n == 0:
+                farrow(f, (0, 0), dotp, GREEN, 2)
+                f.label(dotp, 'x', 8, 4, 13, GREEN, 'start')
+            else:
+                farrow(f, (0, 0), dotp, GREEN, 2)
+                f.label(dotp, 'A x', 8, 4, 13, GREEN, 'start')
+        s.text(ox + 80, 30, title, 13, INK, 'middle', 'bold')
+        s.text(ox + 80, 315, note, 12, INK)
+    s.text(370, 345, 'A³x = 5³(1, 1) + 2³(1, −2) = (133, 109): the λ = 5 piece takes over', 13, PURPLE, 'middle', 'bold')
+    s.save('sweep-eig-diagonalise.svg', OUT)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     number_systems()
@@ -2740,4 +3503,25 @@ if __name__ == '__main__':
     latitude_longitude()
     lines_planes()
     hyperboloid()
+    la_system()
+    la_rowcol()
+    la_det_area()
+    la_cofactor()
+    la_inverse()
+    la_solve()
+    vec_lerp_pieces()
+    vec_affine()
+    vec_cross_cover()
+    vec_bars()
+    ge_stages()
+    ge_outcomes()
+    vs_independence()
+    vs_rank_nullity()
+    lt_function()
+    lt_linearity()
+    lt_columns()
+    lt_composition()
+    eig_definition()
+    eig_worked()
+    eig_diagonalise()
     print('maths sweep: all numbers checked, pictures written')

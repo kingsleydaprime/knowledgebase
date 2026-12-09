@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250" width="700" height="250" role="img">
+<title>Inverting A = [[2, 3], [1, −1]] in three moves. det A = 2 × (−1) − 3 × 1 = −5. Swap the diagonal: [[−1, 3], [1, 2]]. Negate the off-diagonal: [[−1, −3], [−1, 2]]. Divide by −5: A⁻¹ = [[0.2, 0.6], [0.2, −0.4]]. Check: A A⁻¹ = I</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="50.0" y="70.0" width="44.0" height="44.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="72.0" y="96.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="94.0" y="70.0" width="44.0" height="44.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="116.0" y="96.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<rect x="50.0" y="114.0" width="44.0" height="44.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="72.0" y="140.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="94.0" y="114.0" width="44.0" height="44.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="116.0" y="140.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−1</text>
+<path d="M 54.0 68.0 L 48.0 68.0 L 48.0 160.0 L 54.0 160.0" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<path d="M 134.0 68.0 L 140.0 68.0 L 140.0 160.0 L 134.0 160.0" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<text x="94.0" y="180.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<line x1="148.0" y1="114.0" x2="208.0" y2="114.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="208.0" y1="114.0" x2="199.9" y2="110.1" stroke="#6b7280" stroke-width="2"/>
+<line x1="208.0" y1="114.0" x2="199.9" y2="117.9" stroke="#6b7280" stroke-width="2"/>
+<rect x="220.0" y="70.0" width="44.0" height="44.0" fill="#f59e0b" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.25"/>
+<text x="242.0" y="96.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−1</text>
+<rect x="264.0" y="70.0" width="44.0" height="44.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="286.0" y="96.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<rect x="220.0" y="114.0" width="44.0" height="44.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="242.0" y="140.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="264.0" y="114.0" width="44.0" height="44.0" fill="#f59e0b" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.25"/>
+<text x="286.0" y="140.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<path d="M 224.0 68.0 L 218.0 68.0 L 218.0 160.0 L 224.0 160.0" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<path d="M 304.0 68.0 L 310.0 68.0 L 310.0 160.0 L 304.0 160.0" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<text x="264.0" y="180.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">swap diagonal</text>
+<line x1="318.0" y1="114.0" x2="378.0" y2="114.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="378.0" y1="114.0" x2="369.9" y2="110.1" stroke="#6b7280" stroke-width="2"/>
+<line x1="378.0" y1="114.0" x2="369.9" y2="117.9" stroke="#6b7280" stroke-width="2"/>
+<rect x="390.0" y="70.0" width="44.0" height="44.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="412.0" y="96.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−1</text>
+<rect x="434.0" y="70.0" width="44.0" height="44.0" fill="#7c3aed" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.25"/>
+<text x="456.0" y="96.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−3</text>
+<rect x="390.0" y="114.0" width="44.0" height="44.0" fill="#7c3aed" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.25"/>
+<text x="412.0" y="140.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−1</text>
+<rect x="434.0" y="114.0" width="44.0" height="44.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="456.0" y="140.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<path d="M 394.0 68.0 L 388.0 68.0 L 388.0 160.0 L 394.0 160.0" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<path d="M 474.0 68.0 L 480.0 68.0 L 480.0 160.0 L 474.0 160.0" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<text x="434.0" y="180.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">negate off-diagonal</text>
+<line x1="488.0" y1="114.0" x2="548.0" y2="114.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="548.0" y1="114.0" x2="539.9" y2="110.1" stroke="#6b7280" stroke-width="2"/>
+<line x1="548.0" y1="114.0" x2="539.9" y2="117.9" stroke="#6b7280" stroke-width="2"/>
+<rect x="560.0" y="70.0" width="44.0" height="44.0" fill="#059669" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.25"/>
+<text x="582.0" y="96.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.2</text>
+<rect x="604.0" y="70.0" width="44.0" height="44.0" fill="#059669" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.25"/>
+<text x="626.0" y="96.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.6</text>
+<rect x="560.0" y="114.0" width="44.0" height="44.0" fill="#059669" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.25"/>
+<text x="582.0" y="140.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.2</text>
+<rect x="604.0" y="114.0" width="44.0" height="44.0" fill="#059669" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.25"/>
+<text x="626.0" y="140.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−0.4</text>
+<path d="M 564.0 68.0 L 558.0 68.0 L 558.0 160.0 L 564.0 160.0" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<path d="M 644.0 68.0 L 650.0 68.0 L 650.0 160.0 L 644.0 160.0" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<text x="604.0" y="180.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">÷ det (−5) = A⁻¹</text>
+<text x="350.0" y="40.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">det A = 2 × (−1) − 3 × 1 = −5</text>
+<text x="350.0" y="222.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">check: A × A⁻¹ = [[1, 0], [0, 1]] = I</text>
+</svg>

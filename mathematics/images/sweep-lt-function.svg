@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" width="700" height="330" role="img">
+<title>A x = b read as a function. A = [[2, 1], [1, 1]] takes the input x = (1, 2) on the left to the output b = (4, 3) on the right. The whole square grid of inputs is carried to a slanted grid; straight lines stay straight, the origin stays put, and since det A = 1 each grid square keeps area 1</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="270.0" x2="60.0" y2="110.0" stroke="#e5e7eb" stroke-width="1.5"/>
+<line x1="60.0" y1="270.0" x2="220.0" y2="270.0" stroke="#e5e7eb" stroke-width="1.5"/>
+<line x1="400.0" y1="270.0" x2="484.0" y2="186.0" stroke="#bfdbfe" stroke-width="1.5"/>
+<line x1="400.0" y1="270.0" x2="568.0" y2="186.0" stroke="#bfdbfe" stroke-width="1.5"/>
+<line x1="140.0" y1="270.0" x2="140.0" y2="110.0" stroke="#e5e7eb" stroke-width="1.5"/>
+<line x1="60.0" y1="190.0" x2="220.0" y2="190.0" stroke="#e5e7eb" stroke-width="1.5"/>
+<line x1="484.0" y1="228.0" x2="568.0" y2="144.0" stroke="#bfdbfe" stroke-width="1.5"/>
+<line x1="442.0" y1="228.0" x2="610.0" y2="144.0" stroke="#bfdbfe" stroke-width="1.5"/>
+<line x1="220.0" y1="270.0" x2="220.0" y2="110.0" stroke="#e5e7eb" stroke-width="1.5"/>
+<line x1="60.0" y1="110.0" x2="220.0" y2="110.0" stroke="#e5e7eb" stroke-width="1.5"/>
+<line x1="568.0" y1="186.0" x2="652.0" y2="102.0" stroke="#bfdbfe" stroke-width="1.5"/>
+<line x1="484.0" y1="186.0" x2="652.0" y2="102.0" stroke="#bfdbfe" stroke-width="1.5"/>
+<line x1="60.0" y1="270.0" x2="140.0" y2="110.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="140.0" y1="110.0" x2="132.9" y2="115.5" stroke="#f59e0b" stroke-width="3"/>
+<line x1="140.0" y1="110.0" x2="139.9" y2="119.0" stroke="#f59e0b" stroke-width="3"/>
+<text x="148.0" y="102.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">x = (1, 2)</text>
+<line x1="400.0" y1="270.0" x2="568.0" y2="144.0" stroke="#059669" stroke-width="3"/>
+<line x1="568.0" y1="144.0" x2="559.2" y2="145.7" stroke="#059669" stroke-width="3"/>
+<line x1="568.0" y1="144.0" x2="563.9" y2="152.0" stroke="#059669" stroke-width="3"/>
+<text x="576.0" y="136.0" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">b = A x = (4, 3)</text>
+<path d="M 60.0 270.0 L 140.0 270.0 L 140.0 190.0 L 60.0 190.0 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280" fill-opacity="0.2"/>
+<path d="M 400.0 270.0 L 484.0 228.0 L 526.0 186.0 L 442.0 228.0 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb" fill-opacity="0.25"/>
+<text x="140.0" y="70.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">inputs x</text>
+<text x="520.0" y="70.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">outputs A x</text>
+<line x1="260.0" y1="160.0" x2="350.0" y2="160.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="350.0" y1="160.0" x2="341.9" y2="156.1" stroke="#6b7280" stroke-width="2"/>
+<line x1="350.0" y1="160.0" x2="341.9" y2="163.9" stroke="#6b7280" stroke-width="2"/>
+<text x="305.0" y="150.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<text x="350.0" y="315.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">shaded square: area 1 in, area |det A| = 1 out</text>
+</svg>

@@ -45,9 +45,16 @@ $$a + b = (a_1+b_1, \dots, a_n+b_n), \qquad ka = (ka_1, \dots, ka_n)$$
 
 $$\lVert a \rVert = \sqrt{a_1^2 + a_2^2 + \cdots + a_n^2}, \qquad a \cdot b = a_1b_1 + a_2b_2 + \cdots + a_nb_n = \sum_{i=1}^{n} a_i b_i$$
 
-Worked, with four parts: $a = (1, 2, 2, 4)$ has length $\sqrt{1 + 4 + 4 + 16} = \sqrt{25} = 5$. And $(1, 2, 2, 4) \cdot (2, 0, 1, 1) = 2 + 0 + 2 + 4 = 8$. Nothing to draw, and nothing needed.
+Worked, with four parts: $a = (1, 2, 2, 4)$ has length $\sqrt{1 + 4 + 4 + 16} = \sqrt{25} = 5$. And $(1, 2, 2, 4) \cdot (2, 0, 1, 1) = 2 + 0 + 2 + 4 = 8$. No arrow to draw, but you can still draw the parts, as the next picture shows.
 
 **One thing does not carry over: the cross product.** It only exists with 3 parts. Anything built on it stays stuck in 3D.
+
+## Seeing four parts as bars
+<!-- bite: 529fef8f-636d-429b-94db-8a10b5bf5acf -->
+
+![Vectors with four parts drawn as bar charts, one bar per part. a = (1, 2, 2, 4), b = (2, 0, 1, 1), a + b = (3, 2, 3, 5). The part-by-part products (2, 0, 2, 4) add to 8, the dot product. The squares of a, (1, 4, 4, 16), add to 25, and the square root, 5, is the length](../../images/sweep-vec-bars.svg)
+
+With four parts there's no arrow, but each part can be a bar. Adding goes bar by bar. The dot product multiplies bar by bar, $(2, 0, 2, 4)$, and adds: $8$. The length squares each bar of $a$, $(1, 4, 4, 16)$, adds to $25$, and takes the square root: $5$.
 
 ## The angle, defined by the dot product
 <!-- bite: 1ad5f742-2d92-44e3-887e-7f73ee4846f4 -->

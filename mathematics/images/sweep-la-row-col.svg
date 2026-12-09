@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" role="img">
+<title>Row times column. P is 2 × 3 and Q is 3 × 2: the inner 3s match, so PQ exists and is 2 × 2. Each entry is one row of P dotted with one column of Q. Row 2 of P with column 2 of Q: 4 × 0 + 5 × 1 + 6 × 1 = 11, the bottom-right entry of PQ = [[4, 5], [10, 11]]</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="60.0" width="38.0" height="38.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="59.0" y="83.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="78.0" y="60.0" width="38.0" height="38.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="97.0" y="83.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="116.0" y="60.0" width="38.0" height="38.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="135.0" y="83.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<rect x="40.0" y="98.0" width="38.0" height="38.0" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.25"/>
+<text x="59.0" y="121.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<rect x="78.0" y="98.0" width="38.0" height="38.0" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.25"/>
+<text x="97.0" y="121.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5</text>
+<rect x="116.0" y="98.0" width="38.0" height="38.0" fill="#2563eb" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.25"/>
+<text x="135.0" y="121.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">6</text>
+<path d="M 44.0 58.0 L 38.0 58.0 L 38.0 138.0 L 44.0 138.0" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<path d="M 150.0 58.0 L 156.0 58.0 L 156.0 138.0 L 150.0 138.0" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<text x="200.0" y="105.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">×</text>
+<rect x="225.0" y="40.0" width="38.0" height="38.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="244.0" y="63.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="263.0" y="40.0" width="38.0" height="38.0" fill="#f59e0b" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.25"/>
+<text x="282.0" y="63.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<rect x="225.0" y="78.0" width="38.0" height="38.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="244.0" y="101.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<rect x="263.0" y="78.0" width="38.0" height="38.0" fill="#f59e0b" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.25"/>
+<text x="282.0" y="101.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="225.0" y="116.0" width="38.0" height="38.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="244.0" y="139.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="263.0" y="116.0" width="38.0" height="38.0" fill="#f59e0b" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.25"/>
+<text x="282.0" y="139.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<path d="M 229.0 38.0 L 223.0 38.0 L 223.0 156.0 L 229.0 156.0" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<path d="M 297.0 38.0 L 303.0 38.0 L 303.0 156.0 L 297.0 156.0" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<text x="330.0" y="105.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">=</text>
+<rect x="355.0" y="60.0" width="38.0" height="38.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="374.0" y="83.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<rect x="393.0" y="60.0" width="38.0" height="38.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="412.0" y="83.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<rect x="355.0" y="98.0" width="38.0" height="38.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="374.0" y="121.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<rect x="393.0" y="98.0" width="38.0" height="38.0" fill="#059669" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.25"/>
+<text x="412.0" y="121.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">11</text>
+<path d="M 359.0 58.0 L 353.0 58.0 L 353.0 138.0 L 359.0 138.0" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<path d="M 427.0 58.0 L 433.0 58.0 L 433.0 138.0 L 427.0 138.0" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<text x="97.0" y="160.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">P: 2 × 3</text>
+<text x="263.0" y="180.0" font-size="13" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Q: 3 × 2</text>
+<text x="393.0" y="160.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">PQ: 2 × 2</text>
+<text x="470.0" y="80.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">row 2 · column 2</text>
+<text x="470.0" y="104.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">= 4 × 0 + 5 × 1 + 6 × 1</text>
+<text x="470.0" y="128.0" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">= 11</text>
+<text x="320.0" y="222.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">(2 × 3)(3 × 2) = (2 × 2): the inner 3s must match, and they vanish</text>
+</svg>

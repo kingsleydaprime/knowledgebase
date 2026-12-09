@@ -62,6 +62,13 @@ The requirement $\mathbf{v} \neq \mathbf{0}$ matters: $A\mathbf{0} = \lambda\mat
 
 Eigenvectors are never unique either — if $\mathbf{v}$ is one, so is $5\mathbf{v}$ and $-\mathbf{v}$. What is really determined is a **direction**, or more precisely the **eigenspace**: the null space of $A - \lambda I$, which is a subspace.
 
+## Seeing eigenvectors
+<!-- bite: 6a009b1c-0549-40dd-bc42-b3168bdbff01 -->
+
+![The matrix with rows (3, 1) and (0, 2) applied to four vectors. (1, 1) goes to (4, 2) and (0, 1) goes to (1, 2): both turn. (1, 0) goes to (3, 0), the same direction three times as long. (−1, 1) goes to (−2, 2), twice as long](../../images/sweep-eig-definition.svg)
+
+Take $A = \begin{pmatrix}3 & 1\\ 0 & 2\end{pmatrix}$ and try four vectors. Two of them get turned: $(1, 1) \to (4, 2)$ and $(0, 1) \to (1, 2)$. Two stay on their own line: $(1, 0) \to (3, 0)$, stretched by $3$, and $(-1, 1) \to (-2, 2)$, stretched by $2$. Those two are the eigenvectors, with $\lambda = 3$ and $\lambda = 2$.
+
 ## 3. Finding them
 <!-- bite: e8013cc4-8081-4877-9ee5-73e397317769 -->
 
@@ -110,6 +117,13 @@ Check: $A(1,1) = (5,5) = 5(1,1)$. ✓ And $A(1,-2) = (2,-4) = 2(1,-2)$. ✓
 > [!TIP]
 > **Predict before section 4.** Consider the matrix that rotates the plane by $90°$: $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. Before computing anything — is there any direction a $90°$ rotation leaves pointing the same way? What does that tell you about its real eigenvalues, and what will the characteristic equation look like? Decide before opening the answers.
 
+## Seeing the worked example
+<!-- bite: a39c9149-fa37-44f6-83bd-7072ec0191a3 -->
+
+![Left: for the matrix with rows (4, 1) and (2, 3), (1, 1) goes to (5, 5) and (1, −2) goes to (2, −4), each staying on its own line. Right: the curve λ² − 7λ + 10 crosses zero at 2 and 5; 2 + 5 = 7 is the trace and 2 × 5 = 10 the determinant](../../images/sweep-eig-worked.svg)
+
+Left: $(1, 1)$ goes to $(5, 5)$ on the same line, five times as long, and $(1, -2)$ goes to $(2, -4)$, twice as long. Right: the characteristic polynomial $\lambda^2 - 7\lambda + 10$ crosses zero exactly at $\lambda = 2$ and $\lambda = 5$. They add to $7$, the trace, and multiply to $10$, the determinant.
+
 ## 4. Diagonalisation
 <!-- bite: bb8c07f5-6e45-4730-8bcf-4ab2b761837b -->
 
@@ -138,6 +152,13 @@ and $D^n$ is just each diagonal entry raised to the $n$th power. Computing $A^{1
 **Not every matrix is diagonalisable.** A shear $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ has $\lambda = 1$ twice but only one independent eigenvector, so no basis of eigenvectors exists. Such matrices are called *defective*, and the nearest available simplification is the Jordan form.
 
 **Symmetric matrices are always well behaved.** If $A = A^{T}$, then its eigenvalues are all **real**, and eigenvectors for different eigenvalues are **orthogonal**. This is the spectral theorem, and it is why covariance matrices — symmetric by construction — always yield the clean orthogonal axes that PCA uses.
+
+## Seeing A = PDP⁻¹ as a recipe
+<!-- bite: f6be3d04-3a9b-4cbd-800e-51d077f2a250 -->
+
+![Three panels for the matrix with rows (4, 1), (2, 3) and x = (2, −1). 1: split x into 1 × (1, 1) plus 1 × (1, −2). 2: stretch the pieces by 5 and 2. 3: add them back, (5, 5) + (2, −4) = (7, 1), which is Ax. A³x = 125 × (1, 1) + 8 × (1, −2) = (133, 109)](../../images/sweep-eig-diagonalise.svg)
+
+The same $A$, with $\mathbf{x} = (2, -1)$. Step 1 ($P^{-1}$): split $\mathbf{x}$ along the eigenvectors, $1 \times (1, 1) + 1 \times (1, -2)$. Step 2 ($D$): stretch each piece by its eigenvalue, $5$ and $2$. Step 3 ($P$): add back, $(5, 5) + (2, -4) = (7, 1)$, which is $A\mathbf{x}$. For $A^3$ the stretches are $5^3 = 125$ and $2^3 = 8$, giving $(133, 109)$: the $\lambda = 5$ piece takes over.
 
 ## 5. Markov chains and power iteration
 <!-- bite: 07d16a65-8f40-46b7-b800-ab4ad4b5bf28 -->
