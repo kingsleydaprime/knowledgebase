@@ -189,6 +189,13 @@ Read that as:
 
 ---
 
+## Seeing the number systems nest
+<!-- bite: a19c8c58-876b-4f9f-8054-d61e414c0f02 -->
+
+![The number systems nest inside each other: natural numbers N (0, 3) inside the integers Z, which add negatives (−5, −2), inside the rationals Q, which add fractions (1/2, 3/4, −7/2), inside the reals R, which add the irrationals (√2, π, e). N ⊂ Z ⊂ Q ⊂ R](../../images/sweep-number-systems-nest.svg)
+
+Each box sits inside the next one. Every natural number is also an integer, every integer is also a rational number ($7 = \frac{7}{1}$), and every rational number is also a real number. Each bigger box adds the numbers the smaller one could not hold: negatives, then fractions, then irrationals like $\sqrt{2}$ and $\pi$. That is what $\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R$ says.
+
 ## Something interesting happens with decimals
 <!-- bite: 92749476-ad36-4b23-9725-94f2d284dfd0 -->
 
@@ -340,6 +347,13 @@ The physical bits themselves don't inherently "mean" anything.
 And that is going to become one of the biggest ideas in our entire course.
 
 ---
+
+## Seeing which decimals stop, repeat or neither
+<!-- bite: 88054278-b63c-423a-a5ea-3c9d8e87f048 -->
+
+![Why a rational number terminates or repeats. 1/4 by long division: remainders 1, 2, then 0, so it stops at 0.25. 1/3: the remainder is 1 every time, so the digit 3 repeats forever, 0.333… An irrational number such as √2 = 1.41421356… neither stops nor repeats](../../images/sweep-number-systems-decimals.svg)
+
+Do the long division and watch the remainders. For $\frac14$ the remainder hits 0, so the decimal stops at 0.25. For $\frac13$ the remainder is 1 every time, so the same digit comes back forever. A fraction can only do one of those two things, because there are only so many remainders. $\sqrt2$ does neither, and that is how you know it is not a fraction.
 
 ## Practice — problems
 <!-- bite: 047e2726-b116-4d74-a1b6-8a170f56365f -->

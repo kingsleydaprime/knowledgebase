@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290" width="600" height="290" role="img">
+<title>The same digits 3407 read in two bases. In base 10 the places are worth 1000, 100, 10, 1, so 3000 + 400 + 0 + 7 = 3407. In base 8 the places are worth 512, 64, 8, 1, so 1536 + 256 + 0 + 7 = 1799. Same digits, different base, different quantity</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="75.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">base 10</text>
+<text x="150.0" y="39.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10³ = 1000</text>
+<rect x="110.0" y="45.0" width="80.0" height="44.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="150.0" y="72.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<text x="150.0" y="109.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3 × 1000 = 3000</text>
+<text x="245.0" y="39.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10² = 100</text>
+<rect x="205.0" y="45.0" width="80.0" height="44.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="245.0" y="72.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<text x="245.0" y="109.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4 × 100 = 400</text>
+<text x="340.0" y="39.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10¹ = 10</text>
+<rect x="300.0" y="45.0" width="80.0" height="44.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="340.0" y="72.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<text x="340.0" y="109.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0 × 10 = 0</text>
+<text x="435.0" y="39.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10⁰ = 1</text>
+<rect x="395.0" y="45.0" width="80.0" height="44.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="435.0" y="72.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">7</text>
+<text x="435.0" y="109.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7 × 1 = 7</text>
+<text x="500.0" y="75.0" font-size="18" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">= 3407</text>
+<text x="20.0" y="195.0" font-size="15" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">base 8</text>
+<text x="150.0" y="159.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8³ = 512</text>
+<rect x="110.0" y="165.0" width="80.0" height="44.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="150.0" y="192.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<text x="150.0" y="229.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3 × 512 = 1536</text>
+<text x="245.0" y="159.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8² = 64</text>
+<rect x="205.0" y="165.0" width="80.0" height="44.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="245.0" y="192.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<text x="245.0" y="229.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4 × 64 = 256</text>
+<text x="340.0" y="159.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8¹ = 8</text>
+<rect x="300.0" y="165.0" width="80.0" height="44.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="340.0" y="192.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<text x="340.0" y="229.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0 × 8 = 0</text>
+<text x="435.0" y="159.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8⁰ = 1</text>
+<rect x="395.0" y="165.0" width="80.0" height="44.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="435.0" y="192.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">7</text>
+<text x="435.0" y="229.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7 × 1 = 7</text>
+<text x="500.0" y="195.0" font-size="18" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">= 1799</text>
+<text x="300.0" y="282.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the digits only say how many of each place; the base sets what each place is worth</text>
+</svg>

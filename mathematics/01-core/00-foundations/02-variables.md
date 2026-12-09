@@ -76,6 +76,13 @@ The variable is therefore a **symbol representing a value**.
 
 ---
 
+## Seeing a variable as a slot
+<!-- bite: 5b752079-33b5-4385-bbfe-5005027bea34 -->
+
+![A variable as a slot in a machine: the expression x + 5 takes whatever value x stands for and adds 5. Put in x = 3 and out comes 8; put in x = 20 and out comes 25. The rule stays the same; only the value in the slot changes](../../images/sweep-variables-machine.svg)
+
+The rule $x + 5$ never changes. What changes is the value you put in the slot called $x$. Put in 3 and you get 8; put in 20 and you get 25. That is all a variable is: a name for a value that can change.
+
 ## Practice — problems
 <!-- bite: 066f9374-62f4-4ce7-8231-6a811c1bf0e5 -->
 

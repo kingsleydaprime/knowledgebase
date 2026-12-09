@@ -93,6 +93,13 @@ These rules become extremely important when we start dealing with:
 
 ---
 
+## Seeing the index laws
+<!-- bite: 6a14e928-4cd5-4c4f-a557-feabdf6a46e0 -->
+
+![The index laws as counting factors of 2. 2³ × 2⁴: three 2s then four 2s make seven 2s, 2⁷ = 128, so exponents add. 2⁵ ÷ 2²: two of the five 2s cancel, leaving 2³, so exponents subtract. (2²)³: three groups of two 2s make six 2s, 2⁶, so exponents multiply](../../../images/sweep-indices-laws.svg)
+
+Write each power out as its 2s and count them. Three 2s times four 2s is seven 2s, so exponents add. Cancelling two 2s out of five leaves three, so exponents subtract. Three groups of two 2s is six 2s, so exponents multiply. You never need to memorise the laws; you can always count.
+
 ## Practice — indices
 <!-- bite: b8a546e4-5196-42c8-ad08-39d1079a17b1 -->
 
@@ -154,6 +161,13 @@ $$\log_2 8 = 3 \quad\text{because}\quad 2^3 = 8$$
 
 **Three bases have names.** $\log_{10}$ is the *common* logarithm, often written $\log$. $\log_2$ is the *binary* logarithm, written $\lg$, and it is the one computing uses. $\log_e$ is the *natural* logarithm, written $\ln$, where $e \approx 2.71828$.
 
+## Seeing a logarithm as an exponent
+<!-- bite: 85d06274-f572-4267-a0b9-1ffccb95c6e3 -->
+
+![A logarithm is an exponent. The curve y = 2ˣ: go up from x = 3 to y = 8, so 2³ = 8. Go the other way, across from 8 to the curve and down to 3, so log₂ 8 = 3. Also marked: log₂ 16 = 4 and log₂ 0.5 = −1](../../../images/sweep-log-is-exponent.svg)
+
+Read the curve $y = 2^x$ two ways. Going up from $x = 3$ you reach 8: that is $2^3 = 8$. Going across from 8 and down you reach 3: that is $\log_2 8 = 3$. The logarithm is just the curve read backwards, from the answer to the exponent.
+
 ## 2. Why logarithms exist
 <!-- bite: 655ab5a2-d1cb-4348-b9a5-ed108c20de3a -->
 
@@ -166,6 +180,13 @@ $$\log(xy) = \log x + \log y$$
 Look up two logs in a table, add them, look up the answer backwards. That is what a slide rule does mechanically, and it is how engineering was done for three centuries.
 
 **The calculator made that use obsolete and the mathematics more important**, because logarithms turn out to describe how a great many real quantities behave.
+
+## Seeing multiplication become addition
+<!-- bite: 3e01ca0b-47f4-48c1-a3ee-0f409121fd04 -->
+
+![How logarithms turn multiplying into adding, as a slide rule does. On a log scale the distance to 2 is log 2 = 0.301 and the distance to 4 is log 4 = 0.602. Laid end to end they reach 0.903 = log 8, so 2 × 4 = 8 was found by adding two lengths](../../../images/sweep-log-slide-rule.svg)
+
+On a log scale, the distance from 1 to a number is its logarithm. Lay the length for 2 and the length for 4 end to end and you land on 8. Adding the lengths multiplied the numbers: $\log(2 \times 4) = \log 2 + \log 4$. A slide rule is two of these scales sliding past each other.
 
 ## 3. The laws, and where they come from
 <!-- bite: d03ecdaa-c7cf-4132-982a-caed018ae44d -->
@@ -192,6 +213,13 @@ so by definition $\log_b(xy) = m + n = \log_b x + \log_b y$. ∎
 
 $$\log(x + y) \neq \log x + \log y \qquad\qquad \frac{\log x}{\log y} \neq \log\frac{x}{y}$$
 
+## Seeing the laws read backwards
+<!-- bite: e9c7a14f-306e-4dfe-b37a-e7cc4f7247bc -->
+
+![The index laws as counting factors of 2. 2³ × 2⁴: three 2s then four 2s make seven 2s, 2⁷ = 128, so exponents add. 2⁵ ÷ 2²: two of the five 2s cancel, leaving 2³, so exponents subtract. (2²)³: three groups of two 2s make six 2s, 2⁶, so exponents multiply](../../../images/sweep-indices-laws.svg)
+
+This is the same picture as for the index laws. Read each row from the exponents instead of the powers: adding exponents is $\log(xy) = \log x + \log y$, subtracting them is $\log\frac{x}{y} = \log x - \log y$, and multiplying them is $\log(x^n) = n\log x$.
+
 ## 4. Changing the base
 <!-- bite: 442b2082-cbf4-4ade-a861-c9c87371f706 -->
 
@@ -205,6 +233,13 @@ So $\log_2 1000 = \dfrac{\log_{10} 1000}{\log_{10} 2} = \dfrac{3}{0.30103} \appr
 > **This is why complexity analysis never states the base.** Changing base only multiplies by a constant — $\log_2 n$ and $\log_{10} n$ differ by a factor of about 3.32, forever.
 >
 > Since Big-O discards constant factors, $O(\log_2 n)$ and $O(\log_{10} n)$ are **the same class**. That is why [[01-growth-and-asymptotic-notation|complexity analysis]] writes $O(\log n)$ with no base and means it.
+
+## Seeing a change of base
+<!-- bite: 5a2be839-a023-4520-b228-e4fecb5bd5a1 -->
+
+![Changing the base only multiplies by a constant. log₂ n and log₁₀ n plotted for n from 1 to 1000: at n = 1000, log₁₀ n = 3 and log₂ n = 9.97. At every n the ratio is 1 / log₁₀ 2 = 3.32, so the two curves have the same shape](../../../images/sweep-log-change-of-base.svg)
+
+The two curves have exactly the same shape; one is just 3.32 times taller than the other at every $n$. That 3.32 is $\frac{1}{\log_{10} 2}$. So changing the base only stretches the curve, which is why Big-O never bothers to say which base it means.
 
 ## 5. Where logarithms actually show up
 <!-- bite: 73e2c624-d422-4ce5-bea1-f9a3dccaaeae -->

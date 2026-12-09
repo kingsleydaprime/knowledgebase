@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" width="600" height="220" role="img">
+<title>Reading the byte 10110010 by its place values 128, 64, 32, 16, 8, 4, 2, 1. The 1s sit under 128, 32, 16 and 2, so the value is 128 + 32 + 16 + 2 = 178</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="68.0" y="40.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">128</text>
+<text x="68.0" y="58.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2⁷</text>
+<rect x="40.0" y="70.0" width="56.0" height="56.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="68.0" y="103.0" font-size="24" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="68.0" y="148.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+128</text>
+<text x="134.0" y="40.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">64</text>
+<text x="134.0" y="58.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2⁶</text>
+<rect x="106.0" y="70.0" width="56.0" height="56.0" fill="#e5e7eb" stroke="#e5e7eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="134.0" y="103.0" font-size="24" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<text x="200.0" y="40.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">32</text>
+<text x="200.0" y="58.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2⁵</text>
+<rect x="172.0" y="70.0" width="56.0" height="56.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="200.0" y="103.0" font-size="24" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="200.0" y="148.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+32</text>
+<text x="266.0" y="40.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">16</text>
+<text x="266.0" y="58.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2⁴</text>
+<rect x="238.0" y="70.0" width="56.0" height="56.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="266.0" y="103.0" font-size="24" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="266.0" y="148.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+16</text>
+<text x="332.0" y="40.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">8</text>
+<text x="332.0" y="58.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2³</text>
+<rect x="304.0" y="70.0" width="56.0" height="56.0" fill="#e5e7eb" stroke="#e5e7eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="332.0" y="103.0" font-size="24" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<text x="398.0" y="40.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<text x="398.0" y="58.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2²</text>
+<rect x="370.0" y="70.0" width="56.0" height="56.0" fill="#e5e7eb" stroke="#e5e7eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="398.0" y="103.0" font-size="24" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<text x="464.0" y="40.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<text x="464.0" y="58.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2¹</text>
+<rect x="436.0" y="70.0" width="56.0" height="56.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="464.0" y="103.0" font-size="24" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="464.0" y="148.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+2</text>
+<text x="530.0" y="40.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="530.0" y="58.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2⁰</text>
+<rect x="502.0" y="70.0" width="56.0" height="56.0" fill="#e5e7eb" stroke="#e5e7eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="530.0" y="103.0" font-size="24" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<text x="300.0" y="195.0" font-size="18" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">128 + 32 + 16 + 2 = 178</text>
+</svg>

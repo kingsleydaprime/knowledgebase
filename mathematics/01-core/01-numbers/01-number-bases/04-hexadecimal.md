@@ -67,6 +67,13 @@ You convert **digit by digit**, in either direction, with no arithmetic:
 >
 > In hex, changing one bit changes **exactly one hex digit**. That locality is why memory dumps, colour codes and bit masks are all written in hex — you can see which bits moved.
 
+## Seeing one hex digit as four bits
+<!-- bite: bce8e7b2-f454-4364-8369-cc72e0f394a9 -->
+
+![One hex digit is exactly four bits because 16 = 2⁴. The byte 1010 0101 splits into two nibbles: 1010 is A and 0101 is 5, so it is 0xA5 (165). Flip the top bit of 0111 1111: in hex only one digit changes (7F to FF), but in decimal every digit changes (127 to 255)](../../../images/sweep-hex-nibbles.svg)
+
+Cut the byte into two groups of four bits. Each group is one hex digit, with no arithmetic across the cut: 1010 is A and 0101 is 5. The bottom half shows why this helps: flip one bit and only one hex digit changes, while in decimal every digit can change.
+
 ## 3. A byte is two hex digits
 <!-- bite: e763182b-ddb4-471d-ab71-9da4ce2eda06 -->
 

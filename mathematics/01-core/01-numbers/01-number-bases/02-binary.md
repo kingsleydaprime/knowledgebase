@@ -48,6 +48,13 @@ Binary uses only `0` and `1`. Every place is worth twice the one to its right:
 
 **That last row is why 32-bit machines could not use more than 4 GB of RAM.** Not a design choice anyone made; just $2^{32}$.
 
+## Seeing a byte's place values
+<!-- bite: 635e1b0e-8aa1-4d8b-af14-0a45f6ac6da1 -->
+
+![Reading the byte 10110010 by its place values 128, 64, 32, 16, 8, 4, 2, 1. The 1s sit under 128, 32, 16 and 2, so the value is 128 + 32 + 16 + 2 = 178](../../../images/sweep-binary-place-values.svg)
+
+Each box is a place worth twice the one to its right. A 1 means "take this place", a 0 means "skip it". Add the places with a 1 under them: $128 + 32 + 16 + 2 = 178$.
+
 ## 2. The vocabulary
 <!-- bite: d41f850e-f35a-410d-b3ea-e734c941c51b -->
 

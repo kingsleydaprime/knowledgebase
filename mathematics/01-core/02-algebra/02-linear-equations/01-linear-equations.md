@@ -94,6 +94,13 @@ So mathematics isn't merely something sitting beside engineering.
 
 ---
 
+## Seeing equations as graphs
+<!-- bite: 6f47bccc-496d-482d-bb85-3f8972984977 -->
+
+![Two linear equations as graphs. Left: the line y = x + 5 meets the level y = 12 at x = 7, which is the solution of x + 5 = 12. Right: Ohm's law V = IR with R = 10 Ω is a straight line through the origin; at I = 2 A it gives V = 20 V](../../../images/sweep-linear-equations-graphs.svg)
+
+An equation with one unknown is a question about where two things are equal. On the left, the line $y = x + 5$ meets the level $y = 12$ at $x = 7$: that crossing is the answer to $x + 5 = 12$. On the right, Ohm's law with $R = 10\,\Omega$ is a straight line, and reading it at $I = 2$ A gives $V = 20$ V.
+
 ## Practice — problems
 <!-- bite: 3bcdb0ff-dd2d-40ff-9b9f-815aa1b8ec43 -->
 

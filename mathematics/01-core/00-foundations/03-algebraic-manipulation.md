@@ -74,6 +74,13 @@ And you're going to use it constantly in engineering.
 
 ---
 
+## Seeing the balance
+<!-- bite: 03f0a524-5a1b-4df7-964e-a9afe2cc5bbc -->
+
+![Algebraic manipulation keeps an equation balanced: 2x + 4 = 10. Take 4 from both sides: 2x = 6. Halve both sides: x = 3. Check: 2 × 3 + 4 = 10. The same move on both sides never changes the answer; the rearranged V = IR gives I = V/R and R = V/I the same way](../../images/sweep-algebra-balance.svg)
+
+Think of the equals sign as a balance. Whatever you do to one side, you do to the other, and it stays level. Take 4 off both sides of $2x + 4 = 10$ and you get $2x = 6$; halve both sides and you get $x = 3$. Putting 3 back in gives $2 \times 3 + 4 = 10$, so the answer checks. Rearranging $V = IR$ into $I = \frac{V}{R}$ is the same move: divide both sides by $R$.
+
 ## Practice — problems
 <!-- bite: 2b1cb9ea-7d04-4dfc-b141-1dbe6bebced3 -->
 

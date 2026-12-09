@@ -94,6 +94,13 @@ That's where our earlier transistor discussion starts connecting back to mathema
 
 ---
 
+## Seeing a Venn diagram
+<!-- bite: f04892a4-a07c-49d0-b55a-cc6e28ac9ef4 -->
+
+![A Venn diagram of A = {1, 2, 3, 4, 5} and B = {4, 5, 6, 7} inside U = {1, …, 10}. 4 and 5 are in both, the overlap A ∩ B. 1, 2, 3 are only in A; 6, 7 only in B; 8, 9, 10 are in neither. 3 ∈ A, but 7 ∉ A](../../../images/sweep-sets-venn.svg)
+
+Each circle is a set and the box is everything we are talking about, $U$. A number sits inside a circle when it belongs to that set, so $3 \in A$ but $7 \notin A$. Where the circles overlap are the members of both, $A \cap B = \{4, 5\}$. The numbers outside both circles, 8, 9 and 10, are in neither.
+
 ## Practice — problems
 <!-- bite: cfdeef53-d8a3-4401-9c49-7255e222adcc -->
 

@@ -67,6 +67,13 @@ $$x = 0.999\ldots,\quad 10x = 9.999\ldots,\quad 10x - x = 9,\quad x = 1$$
 
 **This is a fact about notation, not about numbers.** Decimal expansion is not a unique naming scheme — some numbers have two names. Nothing is wrong.
 
+## Seeing 0.999… close the gap
+<!-- bite: f24213ba-4d55-4234-a44e-5d862fcea6d5 -->
+
+![Why 0.999… = 1. The gap between 0.9 and 1 is 0.1; between 0.99 and 1 it is 0.01; then 0.001, 0.0001, 0.00001. Every extra 9 makes the gap ten times smaller, so with infinitely many 9s no gap is left: 0.999… and 1 are the same number](../../../images/sweep-decimal-nines.svg)
+
+Every 9 you add makes the gap to 1 ten times smaller: 0.1, then 0.01, then 0.001. With infinitely many 9s there is no gap left at all. If two numbers have no gap between them, they are the same number.
+
 ## 4. Practice — independent task
 <!-- bite: 4c465ea0-e94b-4ab6-9715-18f11024bcae -->
 

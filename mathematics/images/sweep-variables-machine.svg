@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 210" width="560" height="210" role="img">
+<title>A variable as a slot in a machine: the expression x + 5 takes whatever value x stands for and adds 5. Put in x = 3 and out comes 8; put in x = 20 and out comes 25. The rule stays the same; only the value in the slot changes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="40.0" width="90.0" height="50.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="75.0" y="70.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x = 3</text>
+<line x1="125.0" y1="65.0" x2="205.0" y2="65.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="205.0" y1="65.0" x2="196.9" y2="61.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="205.0" y1="65.0" x2="196.9" y2="68.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="210.0" y="40.0" width="150.0" height="50.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="285.0" y="62.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x + 5</text>
+<text x="285.0" y="80.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the rule</text>
+<line x1="365.0" y1="65.0" x2="445.0" y2="65.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="445.0" y1="65.0" x2="436.9" y2="61.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="445.0" y1="65.0" x2="436.9" y2="68.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="450.0" y="40.0" width="80.0" height="50.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="490.0" y="70.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">8</text>
+<rect x="30.0" y="125.0" width="90.0" height="50.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="75.0" y="155.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x = 20</text>
+<line x1="125.0" y1="150.0" x2="205.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="205.0" y1="150.0" x2="196.9" y2="146.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="205.0" y1="150.0" x2="196.9" y2="153.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="210.0" y="125.0" width="150.0" height="50.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="285.0" y="147.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x + 5</text>
+<text x="285.0" y="165.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the rule</text>
+<line x1="365.0" y1="150.0" x2="445.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="445.0" y1="150.0" x2="436.9" y2="146.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="445.0" y1="150.0" x2="436.9" y2="153.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="450.0" y="125.0" width="80.0" height="50.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="490.0" y="155.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">25</text>
+<text x="280.0" y="200.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x is a name for a value; the value can change, the rule does not</text>
+</svg>

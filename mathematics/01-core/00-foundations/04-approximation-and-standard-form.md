@@ -99,6 +99,13 @@ Modern semiconductor manufacturing deals with dimensions at scales like these.
 
 ---
 
+## Seeing the powers of ten
+<!-- bite: fe62624c-bf60-4316-9365-21638fa2ab03 -->
+
+![Scientific notation on a powers-of-ten line from 10⁻⁹ to 10¹¹: 1 nm = 1 × 10⁻⁹ m, 0.000004 = 4 × 10⁻⁶, 1 µm = 1 × 10⁻⁶ m, 3,000,000 = 3 × 10⁶, 50,000,000,000 = 5 × 10¹⁰. Each step right is ten times bigger; a negative exponent means smaller than 1, a positive one means bigger](../../images/sweep-standard-form-line.svg)
+
+Each mark on the line is ten times the one to its left. The exponent in $a \times 10^n$ tells you which mark a number sits near: a negative exponent puts it left of 1 (small, like $4 \times 10^{-6}$), and a positive exponent puts it right of 1 (big, like $5 \times 10^{10}$). The number in front, $a$, only says where it sits between two marks.
+
 ## Practice — problems
 <!-- bite: 8179ae88-c46b-4a7f-b47d-64b66fccd0f8 -->
 

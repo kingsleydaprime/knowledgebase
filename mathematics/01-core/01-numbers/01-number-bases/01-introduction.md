@@ -63,6 +63,13 @@ $$3 \times 8^3 + 4 \times 8^2 + 0 \times 8^1 + 7 \times 8^0 = 1536 + 256 + 0 + 7
 
 ---
 
+## Seeing what the digits are worth
+<!-- bite: 1a92eca3-2e66-44f5-851a-977fb61fdcf7 -->
+
+![The same digits 3407 read in two bases. In base 10 the places are worth 1000, 100, 10, 1, so 3000 + 400 + 0 + 7 = 3407. In base 8 the places are worth 512, 64, 8, 1, so 1536 + 256 + 0 + 7 = 1799. Same digits, different base, different quantity](../../../images/sweep-bases-place-value.svg)
+
+The digits 3, 4, 0, 7 are the same in both rows. Only the worth of each place changes. In base ten the places are worth 1000, 100, 10 and 1, giving 3407. In base eight they are worth 512, 64, 8 and 1, giving 1799. So a numeral means nothing until you know its base.
+
 ## 3. Converting to decimal
 <!-- bite: 45e3fdfb-e245-425f-bf05-bece0dc6a7b5 -->
 
@@ -101,6 +108,13 @@ This is **Horner's method**, and it is better than computing each power separate
 **Why it works:** dividing by the base strips off the last digit, exactly as dividing by ten strips the units digit in decimal. The remainder *is* that digit.
 
 ---
+
+## Seeing repeated division
+<!-- bite: 0013dfdf-ef53-4623-a7e4-0f752970fe9f -->
+
+![Converting 156 to base 2 by repeated division: 156, 78, 39, 19, 9, 4, 2, 1, each halved with remainders 0, 0, 1, 1, 1, 0, 0, 1. Read the remainders from bottom to top: 10011100, which is 156](../../../images/sweep-bases-repeated-division.svg)
+
+Each division by 2 strips off the last binary digit, and the remainder is that digit. The first remainder is the units digit, so the digits come out last-first. That is why you read the remainders from the bottom up: 10011100.
 
 ## 5. Arithmetic in any base
 <!-- bite: dd691b3b-0ed1-4766-8982-a98c0478b0f7 -->
