@@ -493,6 +493,9 @@ def core23():
 def core24():
     assert 200 * 200 == 40000 and 40000 // 24 == 1666
     assert 4096 * 4096 * 4 == 67108864
+    # shader: baseColour * (ambient + 0.75 * light), ambient 0.25
+    shade = lambda light: 0.25 + 0.75 * max(0.0, light)  # noqa: E731
+    assert close(lambert((0, 1, 0), (0.6, 0.8, 0)), 0.8) and close(shade(0.8), 0.85) and close(shade(-0.5), 0.25)
     s = Svg(720, 260, 'One cube 200 by 200 pixels on screen: the vertex shader runs 24 times, the fragment shader about 40,000 times')
     s.text(360, 24, 'Why the fragment shader is where the cost is', size=16, weight='bold')
     for i, (label, n, col) in enumerate((('vertex shader runs', 24, BLUE), ('fragment shader runs', 40000, ORANGE))):
@@ -570,6 +573,7 @@ def core25():
 def core26():
     pairs = lambda n: n * (n - 1) // 2
     assert pairs(10) == 45 and pairs(100) == 4950 and pairs(1000) == 499500 and pairs(10) * 100 == 4500
+    assert pairs(1000) // (pairs(10) * 100) == 111  # broad phase: 111 times fewer pairs
     assert 1.5 - 0 == 1.5 and 2 - 1.5 == 0.5
     v = math.sqrt(2 * 9.81 * 2)
     assert round(v, 3) == 6.264 and round(v * 0.5, 3) == 3.132 and round((v * 0.5) ** 2 / (2 * 9.81), 3) == 0.5
@@ -653,6 +657,8 @@ def core28():
     q2 = {'eat': 0.8 * 0.9, 'chase': 0.3 * 0.6, 'rest': 0.4}
     assert max(q2, key=q2.get) == 'eat' and close(q2['eat'], 0.72)
     assert 10 * 9 == 90
+    q3 = {'attack': 0.7 * 0.3, 'flee': 0.4 * 0.6, 'guard': 0.2}
+    assert max(q3, key=q3.get) == 'flee' and close(q3['attack'], 0.21) and close(q3['flee'], 0.24)
     src = '''digraph { rankdir=TB; bgcolor="white"; node [fontname="Helvetica", shape=box, style="rounded,filled", fillcolor="#dbeafe"]; edge [fontname="Helvetica", fontsize=11];
       root [label="Selector ?\\n(first child that succeeds)", fillcolor="#fef3c7"];
       flee [label="Sequence →\\nrun home"]; chase [label="Sequence →\\nchase Ada"]; wander [label="wander\\n(fallback)", fillcolor="#d1fae5"];
@@ -696,6 +702,7 @@ def core29():
 # ================================================================== core 30: tools
 def core30():
     assert 8 * 60 // 4 == 120 and 8 * 3600 // 4 == 7200
+    assert 8 * 60 // 2 == 240 and round(4 * 4 / 3, 2) == 5.33 and round(4 * 4 / 3, 1) == 5.3
     assert 4096 * 4096 * 4 / 2 ** 20 == 64 and 4096 * 4096 / 2 ** 20 == 16 and round(16 * 4 / 3, 1) == 21.3
     assert 2048 * 2048 * 4 / 2 ** 20 == 16
     stages = [('author files: .blend, .psd, .wav', 'data'), ('import', 'fixed'),
@@ -746,6 +753,14 @@ def threejs():
     # quiz numbers
     assert cell_to_world(4, 6) == (9, 0, 13) and world_to_cell(12.5, 0.4) == (6, 0) and round(0.5 * 1.8, 1) == 0.9
     assert round(damp_factor(10, 1 / 30), 4) == 0.2835 and 120 - 3 * 10 == 90
+    # Three.js lesson quizzes, 19-22
+    assert round(1600 / 900, 2) == 1.78 and (1280 * min(3, 2)) * (720 * min(3, 2)) == 3686400 and close(36 / 60 * 1.5, 0.9)
+    assert length((6, 0, 8)) == 10 and r(to_world((0, 1.8, 1), (3, 0, 9), 90), 3) == (4, 1.8, 9)
+    assert world_to_cell(15.2, 7.9) == (7, 3) and (15 * CELL) * (8 * CELL) == 480
+    shade = lambda n, l: 0.25 + 0.75 * lambert(n, l)  # noqa: E731
+    assert close(shade((0, 1, 0), (0, 0.6, 0.8)), 0.7) and close(shade((0, 0, -1), (0, 0.6, 0.8)), 0.25)
+    assert close(shade((0, 1, 0), (0.6, 0.8, 0)), 0.85) and close(shade((1, 0, 0), (0.6, 0.8, 0)), 0.7)
+    assert 1024 * 1024 * 4 / 2 ** 20 == 4
 
     with open(os.path.join(DATA, 'market.txt'), 'w') as f:
         f.write('\n'.join(MARKET) + '\n')

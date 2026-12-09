@@ -118,7 +118,7 @@ Market Maze follows that rule: Ada and the goats move by our own code (lesson 22
 ## Check your understanding
 <!-- bite: c989dc95-0bc3-4659-b802-58f4da9209c6 -->
 
-1. <!-- q: mcq id="@@" -->
+1. <!-- q: mcq id="c1349ba8" -->
    Which update keeps a spring's energy steady over time?
 
    - [ ] `x += v * dt; v += a * dt;`
@@ -132,7 +132,7 @@ Market Maze follows that rule: Ada and the goats move by our own code (lesson 22
 
    </details>
 
-2. <!-- q: exact id="@@" answer="6" -->
+2. <!-- q: exact id="47dc4e95" answer="6" -->
    A wall is 0.1 m thick and the game steps at 60 Hz. What's the fastest speed, in m/s, that can't skip it?
 
    <details><summary>Answer</summary>
@@ -141,7 +141,7 @@ Market Maze follows that rule: Ada and the goats move by our own code (lesson 22
 
    </details>
 
-3. <!-- q: open id="@@" -->
+3. <!-- q: open id="81147fa4" -->
    Why do most platformers move the player by hand instead of with the physics engine?
 
    <details><summary>Answer</summary>
@@ -153,7 +153,7 @@ Market Maze follows that rule: Ada and the goats move by our own code (lesson 22
 ## Check your understanding: worked problems
 <!-- bite: a5cf5d74-f246-47b5-b37c-cffffdfdc0a4 -->
 
-1. <!-- q: exact id="@@" answer="0.327" tolerance="0.001" -->
+1. <!-- q: exact id="c0daea1e" answer="0.327" tolerance="0.001" -->
    Gravity 9.81 m/s², step 1/30 s, starting at rest. What is the velocity after one semi-implicit step?
 
    <details><summary>Answer</summary>
@@ -162,7 +162,7 @@ Market Maze follows that rule: Ada and the goats move by our own code (lesson 22
 
    </details>
 
-2. <!-- q: exact id="@@" answer="7.5" -->
+2. <!-- q: exact id="6b8fc28d" answer="7.5" -->
    A ball at 900 m/s is stepped at 120 Hz. How far does it move each step, in metres?
 
    <details><summary>Answer</summary>
@@ -171,7 +171,7 @@ Market Maze follows that rule: Ada and the goats move by our own code (lesson 22
 
    </details>
 
-3. <!-- q: exact id="@@" answer="(0, 1, 0, 0)" accept="0,1,0,0|(0,1,0,0)|0, 1, 0, 0" -->
+3. <!-- q: exact id="8625cb59" answer="(0, 1, 0, 0)" accept="0,1,0,0|(0,1,0,0)|0, 1, 0, 0" -->
    Write the quaternion (x, y, z, w) for a 180° turn about the y axis.
 
    <details><summary>Answer</summary>

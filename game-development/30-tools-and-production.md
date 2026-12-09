@@ -109,7 +109,7 @@ So games use **file locking**: you check a file out and nobody else can edit it 
 ## Check your understanding
 <!-- bite: a5defb7f-2d36-41f4-bbda-aeb76dbcb226 -->
 
-1. <!-- q: exact id="@@" answer="16" -->
+1. <!-- q: exact id="35df8ae4" answer="16" -->
    A 2048 × 2048 texture at 4 bytes a pixel, uncompressed, is how many MiB? (1 MiB = 1,048,576 bytes.)
 
    <details><summary>Answer</summary>
@@ -118,7 +118,7 @@ So games use **file locking**: you check a file out and nobody else can edit it 
 
    </details>
 
-2. <!-- q: mcq id="@@" -->
+2. <!-- q: mcq id="f16a46c1" -->
    Two artists edit the same 3D model file at once. What does Git do with their work?
 
    - [ ] merges it line by line
@@ -132,7 +132,7 @@ So games use **file locking**: you check a file out and nobody else can edit it 
 
    </details>
 
-3. <!-- q: open id="@@" -->
+3. <!-- q: open id="cb27e674" -->
    Why build a vertical slice before making most of the content?
 
    <details><summary>Answer</summary>
@@ -144,7 +144,7 @@ So games use **file locking**: you check a file out and nobody else can edit it 
 ## Check your understanding: worked problems
 <!-- bite: 1c1ac59a-68ab-4253-b999-ff4bb495fc97 -->
 
-1. <!-- q: exact id="@@" answer="240" -->
+1. <!-- q: exact id="599c6cc4" answer="240" -->
    Each change takes 2 minutes to see. How many tries fit in an 8-hour day, at most?
 
    <details><summary>Answer</summary>
@@ -153,7 +153,7 @@ So games use **file locking**: you check a file out and nobody else can edit it 
 
    </details>
 
-2. <!-- q: exact id="@@" answer="5.3" tolerance="0.1" -->
+2. <!-- q: exact id="799a9afa" answer="5.3" tolerance="0.1" -->
    A compressed texture is 4 MiB. Mipmaps add a third. How many MiB is it with mipmaps, to one decimal place?
 
    <details><summary>Answer</summary>

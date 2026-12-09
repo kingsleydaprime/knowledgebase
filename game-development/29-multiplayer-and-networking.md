@@ -98,7 +98,7 @@ TCP waits for any lost packet before giving you the ones after it. In a game, a 
 ## Check your understanding
 <!-- bite: c0cf96cf-130a-4069-a87f-db2ded216152 -->
 
-1. <!-- q: exact id="@@" answer="160" -->
+1. <!-- q: exact id="f33b1dcc" answer="160" -->
    A message takes 80 ms each way. What is the round-trip time in ms?
 
    <details><summary>Answer</summary>
@@ -107,7 +107,7 @@ TCP waits for any lost packet before giving you the ones after it. In a game, a 
 
    </details>
 
-2. <!-- q: mcq id="@@" -->
+2. <!-- q: mcq id="1b388945" -->
    The client reports "I collected the rice". What should the server do?
 
    - [ ] accept it; the client knows best
@@ -121,7 +121,7 @@ TCP waits for any lost packet before giving you the ones after it. In a game, a 
 
    </details>
 
-3. <!-- q: open id="@@" -->
+3. <!-- q: open id="8e430334" -->
    Why are other players drawn about 100 ms in the past instead of at the latest snapshot?
 
    <details><summary>Answer</summary>
@@ -133,7 +133,7 @@ TCP waits for any lost packet before giving you the ones after it. In a game, a 
 ## Check your understanding: worked problems
 <!-- bite: d5029837-26bd-40c4-ba38-0e7c11b20cf8 -->
 
-1. <!-- q: exact id="@@" answer="100" -->
+1. <!-- q: exact id="a4a7868a" answer="100" -->
    The server sends 10 snapshots a second. How many ms apart are they?
 
    <details><summary>Answer</summary>
@@ -142,7 +142,7 @@ TCP waits for any lost packet before giving you the ones after it. In a game, a 
 
    </details>
 
-2. <!-- q: exact id="@@" answer="0.2" tolerance="0.001" -->
+2. <!-- q: exact id="2db39a5c" answer="0.2" tolerance="0.001" -->
    A snapshot says Ada was at x = 0 after input 7. The client has also sent inputs 8, 9 and 10, each moving 4/60 m along x. Where does it show Ada after replaying?
 
    <details><summary>Answer</summary>
@@ -151,7 +151,7 @@ TCP waits for any lost packet before giving you the ones after it. In a game, a 
 
    </details>
 
-3. <!-- q: exact id="@@" answer="2880" accept="2,880" -->
+3. <!-- q: exact id="5451880b" answer="2880" accept="2,880" -->
    8 players, 30 snapshots a second, each position 3 numbers of 4 bytes. How many bytes a second is that per client?
 
    <details><summary>Answer</summary>

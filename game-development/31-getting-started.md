@@ -101,7 +101,7 @@ The same maths runs robots, simulations and films, which is why time spent on ga
 ## Check your understanding
 <!-- bite: e29be80c-6993-4ef0-b6b7-4cee7d4a8a37 -->
 
-1. <!-- q: mcq id="@@" -->
+1. <!-- q: mcq id="7362b346" -->
    Which is the best first project for someone who has never finished a game?
 
    - [ ] an online role-playing game with crafting
@@ -115,7 +115,7 @@ The same maths runs robots, simulations and films, which is why time spent on ga
 
    </details>
 
-2. <!-- q: open id="@@" -->
+2. <!-- q: open id="cd95a55b" -->
    Why is a game jam a good test of whether you'll enjoy game development?
 
    <details><summary>Answer</summary>
@@ -124,7 +124,7 @@ The same maths runs robots, simulations and films, which is why time spent on ga
 
    </details>
 
-3. <!-- q: open id="@@" -->
+3. <!-- q: open id="92237644" -->
    Each step of the ladder adds one big new thing. Why not two or three at once?
 
    <details><summary>Answer</summary>

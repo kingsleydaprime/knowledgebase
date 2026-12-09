@@ -103,7 +103,7 @@ Some newer games ray-trace parts of the frame (reflections, shadows) on cards bu
 ## Check your understanding
 <!-- bite: 7636fe73-9019-4528-8666-c76d14811681 -->
 
-1. <!-- q: mcq id="@@" -->
+1. <!-- q: mcq id="4a55006a" -->
    A shader effect is too slow. Which move usually helps most?
 
    - [ ] move work from the vertex shader to the fragment shader
@@ -117,7 +117,7 @@ Some newer games ray-trace parts of the frame (reflections, shadows) on cards bu
 
    </details>
 
-2. <!-- q: exact id="@@" answer="0.85" tolerance="0.001" -->
+2. <!-- q: exact id="79e821cc" answer="0.85" tolerance="0.001" -->
    In the shader above, ambient is 0.25 and `light` is 0.8. What number is baseColour multiplied by?
 
    <details><summary>Answer</summary>
@@ -126,7 +126,7 @@ Some newer games ray-trace parts of the frame (reflections, shadows) on cards bu
 
    </details>
 
-3. <!-- q: open id="@@" -->
+3. <!-- q: open id="dd72ea0e" -->
    Why can't a game use baked lighting for a lamp the player carries?
 
    <details><summary>Answer</summary>
@@ -138,7 +138,7 @@ Some newer games ray-trace parts of the frame (reflections, shadows) on cards bu
 ## Check your understanding: worked problems
 <!-- bite: 1f011f51-0109-48a8-ba6c-7dad68b70ded -->
 
-1. <!-- q: exact id="@@" answer="1666" accept="1,666|1667|1,667" -->
+1. <!-- q: exact id="41eed2b5" answer="1666" accept="1,666|1667|1,667" -->
    A box with 24 vertices covers 200 × 200 pixels. How many times does the fragment shader run for each run of the vertex shader, to the nearest whole number (round down)?
 
    <details><summary>Answer</summary>
@@ -147,7 +147,7 @@ Some newer games ray-trace parts of the frame (reflections, shadows) on cards bu
 
    </details>
 
-2. <!-- q: exact id="@@" answer="0.25" -->
+2. <!-- q: exact id="12daf243" answer="0.25" -->
    Same shader: ambient 0.25. A wall faces exactly away from the sun. What number is its baseColour multiplied by?
 
    <details><summary>Answer</summary>

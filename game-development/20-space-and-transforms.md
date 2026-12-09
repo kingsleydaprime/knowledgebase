@@ -137,7 +137,7 @@ Each object stores only its **local** transform. Its world transform is its pare
 ## Check your understanding
 <!-- bite: cb706d4b-93d4-4c4a-9202-6e48bcc3035a -->
 
-1. <!-- q: exact id="@@" answer="(10, 1, 6)" accept="10,1,6|10, 1, 6" -->
+1. <!-- q: exact id="b4fdb9b4" answer="(10, 1, 6)" accept="10,1,6|10, 1, 6" -->
    A stall stands at (10, 0, 4) with no turn and scale 1. Its lamp's local position is (0, 1, 2). Where is the lamp in the world?
 
    <details><summary>Answer</summary>
@@ -146,7 +146,7 @@ Each object stores only its **local** transform. Its world transform is its pare
 
    </details>
 
-2. <!-- q: exact id="@@" answer="10" -->
+2. <!-- q: exact id="1be8e3f0" answer="10" -->
    How far apart are the points (2, 0, 1) and (8, 0, 9)?
 
    <details><summary>Answer</summary>
@@ -155,7 +155,7 @@ Each object stores only its **local** transform. Its world transform is its pare
 
    </details>
 
-3. <!-- q: mcq id="@@" -->
+3. <!-- q: mcq id="5a6cc876" -->
    A parent object at (5, 0, 5) is turned 90° about y. Its child's local position is (1, 0, 0). Where is the child in the world?
 
    - [ ] (6, 0, 5)
@@ -169,7 +169,7 @@ Each object stores only its **local** transform. Its world transform is its pare
 
    </details>
 
-4. <!-- q: open id="@@" -->
+4. <!-- q: open id="2f0b5259" -->
    Why does a game store a sign's position relative to its stall instead of in world coordinates?
 
    <details><summary>Answer</summary>
@@ -181,7 +181,7 @@ Each object stores only its **local** transform. Its world transform is its pare
 ## Check your understanding: worked problems
 <!-- bite: a3155f73-a43d-4672-a104-8f7db6d5ebc6 -->
 
-1. <!-- q: exact id="@@" answer="(3, 4, 5)" accept="3,4,5|3, 4, 5" -->
+1. <!-- q: exact id="683d61eb" answer="(3, 4, 5)" accept="3,4,5|3, 4, 5" -->
    A crate at (3, 0, 3) has scale 2 and no turn. A label on it has local position (0, 2, 1). Where is the label in the world?
 
    <details><summary>Answer</summary>
@@ -190,7 +190,7 @@ Each object stores only its **local** transform. Its world transform is its pare
 
    </details>
 
-2. <!-- q: exact id="@@" answer="0.7854" tolerance="0.0001" -->
+2. <!-- q: exact id="6f46f854" answer="0.7854" tolerance="0.0001" -->
    What is 45° in radians, to four decimal places?
 
    <details><summary>Answer</summary>
@@ -199,7 +199,7 @@ Each object stores only its **local** transform. Its world transform is its pare
 
    </details>
 
-3. <!-- q: exact id="@@" answer="(0, 0, -1)" accept="0,0,-1|0, 0, -1|(0,0,-1)" -->
+3. <!-- q: exact id="b1f13c6f" answer="(0, 0, -1)" accept="0,0,-1|0, 0, -1|(0,0,-1)" -->
    Normalise the vector (0, 0, −5).
 
    <details><summary>Answer</summary>

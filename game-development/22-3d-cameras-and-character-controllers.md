@@ -138,7 +138,7 @@ The stall covers x 4 to 6 and z 2 to 4.
 ## Check your understanding
 <!-- bite: 834df3e0-177e-4e0e-ac29-45e0415e632b -->
 
-1. <!-- q: exact id="@@" answer="(10, 4, 9.196)" accept="10,4,9.196|10, 4, 9.196" -->
+1. <!-- q: exact id="55825d19" answer="(10, 4, 9.196)" accept="10,4,9.196|10, 4, 9.196" -->
    Camera distance 6 m, pitch 30°, look point 1 m above Ada. Ada is at (10, 0, 4) and the yaw is 0. Where is the camera?
 
    <details><summary>Answer</summary>
@@ -147,7 +147,7 @@ The stall covers x 4 to 6 and z 2 to 4.
 
    </details>
 
-2. <!-- q: mcq id="@@" -->
+2. <!-- q: mcq id="6321a37f" -->
    The camera's yaw is 90°. The player presses S (back). Which way does the character move?
 
    - [ ] −x
@@ -161,7 +161,7 @@ The stall covers x 4 to 6 and z 2 to 4.
 
    </details>
 
-3. <!-- q: open id="@@" -->
+3. <!-- q: open id="f597ce2d" -->
    Why is the camera's smoothing share worked out as $1 - e^{-k\Delta t}$ instead of a fixed number like 0.15?
 
    <details><summary>Answer</summary>
@@ -173,7 +173,7 @@ The stall covers x 4 to 6 and z 2 to 4.
 ## Check your understanding: worked problems
 <!-- bite: 6ada88d4-dbeb-42fc-b866-c2c1f895f6d7 -->
 
-1. <!-- q: exact id="@@" answer="0.080" accept="0.08" tolerance="0.001" -->
+1. <!-- q: exact id="9c282b59" answer="0.080" accept="0.08" tolerance="0.001" -->
    $k = 5$ and $\Delta t = 1/60$. What share of the gap does the camera close in one step?
 
    <details><summary>Answer</summary>
@@ -182,7 +182,7 @@ The stall covers x 4 to 6 and z 2 to 4.
 
    </details>
 
-2. <!-- q: exact id="@@" answer="(6.4, 3)" accept="6.4,3|6.4, 3|(6.4, 3.0)" -->
+2. <!-- q: exact id="be144fbc" answer="(6.4, 3)" accept="6.4,3|6.4, 3|(6.4, 3.0)" -->
    A stall covers x 4 to 6 and z 2 to 4. A circle of radius 0.4 has its centre at (6.2, 3.0). Where is it pushed to?
 
    <details><summary>Answer</summary>
@@ -191,7 +191,7 @@ The stall covers x 4 to 6 and z 2 to 4.
 
    </details>
 
-3. <!-- q: exact id="@@" answer="0.0667" tolerance="0.0001" -->
+3. <!-- q: exact id="730370e3" answer="0.0667" tolerance="0.0001" -->
    Speed 4 m/s, one step of 1/60 s, holding W only. How far does Ada move in that step?
 
    <details><summary>Answer</summary>

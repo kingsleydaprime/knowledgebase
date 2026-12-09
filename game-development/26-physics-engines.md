@@ -104,7 +104,7 @@ The engine tests shapes, and simple shapes are fast: sphere against sphere is on
 ## Check your understanding
 <!-- bite: 9602bdc0-ac99-4014-bbee-fcbea2be0df9 -->
 
-1. <!-- q: mcq id="@@" -->
+1. <!-- q: mcq id="60414387" -->
    A moving platform follows a path your code sets, and crates on it must ride along. What kind of body is the platform?
 
    - [ ] static
@@ -118,7 +118,7 @@ The engine tests shapes, and simple shapes are fast: sphere against sphere is on
 
    </details>
 
-2. <!-- q: exact id="@@" answer="1225" accept="1,225" -->
+2. <!-- q: exact id="70a4cbc5" answer="1225" accept="1,225" -->
    How many possible pairs do 50 bodies have?
 
    <details><summary>Answer</summary>
@@ -127,7 +127,7 @@ The engine tests shapes, and simple shapes are fast: sphere against sphere is on
 
    </details>
 
-3. <!-- q: open id="@@" -->
+3. <!-- q: open id="db7b2050" -->
    Why does the solver stop before the contacts are perfectly resolved?
 
    <details><summary>Answer</summary>
@@ -139,7 +139,7 @@ The engine tests shapes, and simple shapes are fast: sphere against sphere is on
 ## Check your understanding: worked problems
 <!-- bite: a3eb4c5d-d2cc-4327-91b0-0d1de6b84ba6 -->
 
-1. <!-- q: exact id="@@" answer="1.92" tolerance="0.01" -->
+1. <!-- q: exact id="30d12e61" answer="1.92" tolerance="0.01" -->
    A ball dropped from 3 m has restitution 0.8. How high does it bounce?
 
    <details><summary>Answer</summary>
@@ -148,7 +148,7 @@ The engine tests shapes, and simple shapes are fast: sphere against sphere is on
 
    </details>
 
-2. <!-- q: exact id="@@" answer="1.8" -->
+2. <!-- q: exact id="32f29404" answer="1.8" -->
    A ray fired straight down from y = 3 hits a crate whose top is at y = 1.2. How far did the ray travel?
 
    <details><summary>Answer</summary>
@@ -157,7 +157,7 @@ The engine tests shapes, and simple shapes are fast: sphere against sphere is on
 
    </details>
 
-3. <!-- q: exact id="@@" answer="190" -->
+3. <!-- q: exact id="494a93a2" answer="190" -->
    A broad phase puts 20 bodies in the same grid cell. How many pairs does the narrow phase test in that cell?
 
    <details><summary>Answer</summary>

@@ -105,7 +105,7 @@ For crowds, don't run A* for every agent every frame. One search outwards from t
 ## Check your understanding
 <!-- bite: 0f618b1a-944b-4853-8835-e52ff358aba7 -->
 
-1. <!-- q: exact id="@@" answer="6" -->
+1. <!-- q: exact id="3757c4c0" answer="6" -->
    On a four-way grid, the goal is at (3, 4). What is the Manhattan $h$ for the cell (0, 1)?
 
    <details><summary>Answer</summary>
@@ -114,7 +114,7 @@ For crowds, don't run A* for every agent every frame. One search outwards from t
 
    </details>
 
-2. <!-- q: mcq id="@@" -->
+2. <!-- q: mcq id="14cb4b67" -->
    Which cell does A* open next?
 
    - [ ] $g = 3$, $h = 9$
@@ -128,7 +128,7 @@ For crowds, don't run A* for every agent every frame. One search outwards from t
 
    </details>
 
-3. <!-- q: open id="@@" -->
+3. <!-- q: open id="049baedb" -->
    What goes wrong if the heuristic sometimes guesses more than the real distance?
 
    <details><summary>Answer</summary>
@@ -140,7 +140,7 @@ For crowds, don't run A* for every agent every frame. One search outwards from t
 ## Check your understanding: worked problems
 <!-- bite: c243fc63-c1ae-4638-b69d-88bce6ef3541 -->
 
-1. <!-- q: exact id="@@" answer="11" -->
+1. <!-- q: exact id="940515e8" answer="11" -->
    A* has reached a cell 4 steps from the start. The goal is 7 cells away in Manhattan distance. What is the cell's $f$?
 
    <details><summary>Answer</summary>
@@ -149,7 +149,7 @@ For crowds, don't run A* for every agent every frame. One search outwards from t
 
    </details>
 
-2. <!-- q: exact id="@@" answer="11.2" tolerance="0.01" -->
+2. <!-- q: exact id="b17e5e60" answer="11.2" tolerance="0.01" -->
    A path is 14 cells long, each cell 2 m. A goat walks at 2.5 m/s. How many seconds does the path take?
 
    <details><summary>Answer</summary>

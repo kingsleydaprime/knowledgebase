@@ -129,7 +129,7 @@ In words: facing the light straight on, full brightness; tilted away, dimmer; fa
 ## Check your understanding
 <!-- bite: b3422148-8ea8-4508-8cd8-5dd2c3a96faa -->
 
-1. <!-- q: exact id="@@" answer="764.7" tolerance="0.1" -->
+1. <!-- q: exact id="4f4d4b19" answer="764.7" tolerance="0.1" -->
    FOV 60°, screen 1280 × 720. A point at camera-space (3, 0, −15) lands at what pixel x?
 
    <details><summary>Answer</summary>
@@ -138,7 +138,7 @@ In words: facing the light straight on, full brightness; tilted away, dimmer; fa
 
    </details>
 
-2. <!-- q: mcq id="@@" -->
+2. <!-- q: mcq id="8c2d54ce" -->
    Which stage decides which of two overlapping triangles you see at a pixel?
 
    - [ ] the vertex shader
@@ -152,7 +152,7 @@ In words: facing the light straight on, full brightness; tilted away, dimmer; fa
 
    </details>
 
-3. <!-- q: exact id="@@" answer="0" -->
+3. <!-- q: exact id="643e1dce" answer="0" -->
    A wall faces +x, normal (1, 0, 0). The light direction is (−1, 0, 0). What is its Lambert brightness?
 
    <details><summary>Answer</summary>
@@ -161,7 +161,7 @@ In words: facing the light straight on, full brightness; tilted away, dimmer; fa
 
    </details>
 
-4. <!-- q: open id="@@" -->
+4. <!-- q: open id="f6a0c5c0" -->
    A box has 8 corners. Why does its mesh store 24 vertices?
 
    <details><summary>Answer</summary>
@@ -173,7 +173,7 @@ In words: facing the light straight on, full brightness; tilted away, dimmer; fa
 ## Check your understanding: worked problems
 <!-- bite: 06bfe948-a854-47c5-8ccd-aca9f2353d08 -->
 
-1. <!-- q: exact id="@@" answer="484.7" tolerance="0.1" -->
+1. <!-- q: exact id="408b0761" answer="484.7" tolerance="0.1" -->
    FOV 60°, screen 1280 × 720. A point at camera-space (0, −1, −5) lands at what pixel y?
 
    <details><summary>Answer</summary>
@@ -182,7 +182,7 @@ In words: facing the light straight on, full brightness; tilted away, dimmer; fa
 
    </details>
 
-2. <!-- q: exact id="@@" answer="0.8" -->
+2. <!-- q: exact id="fd736e84" answer="0.8" -->
    A surface's normal is (0, 0, 1). The light direction is (0, 0.6, 0.8). How bright is it?
 
    <details><summary>Answer</summary>
@@ -191,7 +191,7 @@ In words: facing the light straight on, full brightness; tilted away, dimmer; fa
 
    </details>
 
-3. <!-- q: exact id="@@" answer="921600" accept="921,600" -->
+3. <!-- q: exact id="6d814883" answer="921600" accept="921,600" -->
    At 1280 × 720, how many pixels does the fragment shader colour when one quad covers the whole screen once?
 
    <details><summary>Answer</summary>

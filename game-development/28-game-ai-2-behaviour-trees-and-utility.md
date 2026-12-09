@@ -112,7 +112,7 @@ Rarely in the enemies you fight. Designers need to say "a bit more aggressive on
 ## Check your understanding
 <!-- bite: 97d55dcb-b8e9-49ab-a73c-3c4daf3adf93 -->
 
-1. <!-- q: mcq id="@@" -->
+1. <!-- q: mcq id="9a8d6750" -->
    A selector has three children. The first fails, the second succeeds. What happens?
 
    - [ ] it runs the third child too
@@ -126,7 +126,7 @@ Rarely in the enemies you fight. Designers need to say "a bit more aggressive on
 
    </details>
 
-2. <!-- q: exact id="@@" answer="90" -->
+2. <!-- q: exact id="0959f660" answer="90" -->
    A state machine has 10 states and any state may move to any other. How many transitions could there be?
 
    <details><summary>Answer</summary>
@@ -135,7 +135,7 @@ Rarely in the enemies you fight. Designers need to say "a bit more aggressive on
 
    </details>
 
-3. <!-- q: open id="@@" -->
+3. <!-- q: open id="1a543700" -->
    Why do many game enemies announce what they're about to do?
 
    <details><summary>Answer</summary>
@@ -147,7 +147,7 @@ Rarely in the enemies you fight. Designers need to say "a bit more aggressive on
 ## Check your understanding: worked problems
 <!-- bite: da5cd02f-287a-4f66-b4f0-4a2e777b7d78 -->
 
-1. <!-- q: exact id="@@" answer="0.72" tolerance="0.001" -->
+1. <!-- q: exact id="08daec08" answer="0.72" tolerance="0.001" -->
    Hunger is 0.8 and food nearby is 0.9. What is the score for eat = hunger × food nearby?
 
    <details><summary>Answer</summary>
@@ -156,7 +156,7 @@ Rarely in the enemies you fight. Designers need to say "a bit more aggressive on
 
    </details>
 
-2. <!-- q: mcq id="@@" -->
+2. <!-- q: mcq id="afae4ef9" -->
    Scores: attack = 0.7 × 0.3, flee = 0.4 × 0.6, guard = 0.2. Which action is chosen?
 
    - [ ] attack

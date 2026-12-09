@@ -113,7 +113,7 @@ The fragment shader runs once per pixel each surface covers. 1920 × 1080 is 2,0
 ## Check your understanding
 <!-- bite: f96ae3fb-12fe-4acf-80ff-cb3928b0b558 -->
 
-1. <!-- q: mcq id="@@" -->
+1. <!-- q: mcq id="9f52c182" -->
    A game runs at 45 fps. Halving the window's size makes no difference. What does that tell you?
 
    - [ ] it's GPU-bound
@@ -127,7 +127,7 @@ The fragment shader runs once per pixel each surface covers. 1920 × 1080 is 2,0
 
    </details>
 
-2. <!-- q: exact id="@@" answer="150" -->
+2. <!-- q: exact id="04f6cd23" answer="150" -->
    A market scene has 50 stalls, each made of 3 separate meshes (counter, roof, sign), each its own draw call. How many draw calls is that?
 
    <details><summary>Answer</summary>
@@ -136,7 +136,7 @@ The fragment shader runs once per pixel each surface covers. 1920 × 1080 is 2,0
 
    </details>
 
-3. <!-- q: open id="@@" -->
+3. <!-- q: open id="41af624d" -->
    Why does frustum culling test bounding boxes instead of triangles?
 
    <details><summary>Answer</summary>
@@ -148,7 +148,7 @@ The fragment shader runs once per pixel each surface covers. 1920 × 1080 is 2,0
 ## Check your understanding: worked problems
 <!-- bite: 39e25a44-9f45-40fb-9202-e04b6978b808 -->
 
-1. <!-- q: exact id="@@" answer="4" -->
+1. <!-- q: exact id="a3883054" answer="4" -->
    How many times as many pixels does 3840 × 2160 (4K) have as 1920 × 1080?
 
    <details><summary>Answer</summary>
@@ -157,7 +157,7 @@ The fragment shader runs once per pixel each surface covers. 1920 × 1080 is 2,0
 
    </details>
 
-2. <!-- q: mcq id="@@" -->
+2. <!-- q: mcq id="335a279a" -->
    LOD distances: high under 10 m, medium from 10 m to under 25 m, low from 25 m. Which mesh does a goat exactly 25 m away use?
 
    - [ ] high
@@ -171,7 +171,7 @@ The fragment shader runs once per pixel each surface covers. 1920 × 1080 is 2,0
 
    </details>
 
-3. <!-- q: exact id="@@" answer="6.94" tolerance="0.01" -->
+3. <!-- q: exact id="ba2443e4" answer="6.94" tolerance="0.01" -->
    What is the frame budget in milliseconds at 144 frames per second?
 
    <details><summary>Answer</summary>
