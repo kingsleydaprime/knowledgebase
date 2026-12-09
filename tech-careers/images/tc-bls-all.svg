@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 724" width="720" height="724" role="img">
-<title>Every US Bureau of Labor Statistics projection used in this subject, 2025 to 2035: data scientists 35%, computer and information research scientists 22%, information security analysts 21%, industrial engineers 12%, mechanical engineers 11%, software developers 10%, hardware engineers 9%, network architects 8%, web developers and designers 5%, database administrators and architects 4%, systems administrators minus 4%, computer programmers minus 7%</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 880" width="720" height="880" role="img">
+<title>Every US Bureau of Labor Statistics projection used in this subject, 2025 to 2035: data scientists 35%, computer and information research scientists 22%, information security analysts 21%, health information technologists 16%, industrial engineers 12%, mechanical engineers 11%, software developers 10%, hardware engineers 9%, network architects, aerospace engineers and biomedical engineers 8% each, web developers and designers 5%, database administrators and architects 4%, systems administrators minus 4%, computer programmers minus 7%</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
 <text x="360.0" y="26.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Projected US job change, 2025 to 2035: all the BLS figures in this subject</text>
 <text x="250.0" y="74.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">data scientists</text>
@@ -11,32 +11,41 @@
 <text x="250.0" y="178.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">information security</text>
 <rect x="262.0" y="160.0" width="189.0" height="28.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.45"/>
 <text x="459.0" y="179.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">21%</text>
-<text x="250.0" y="230.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">industrial engineers</text>
-<rect x="262.0" y="212.0" width="108.0" height="28.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.45"/>
-<text x="378.0" y="231.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">12%</text>
-<text x="250.0" y="282.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">mechanical engineers</text>
-<rect x="262.0" y="264.0" width="99.0" height="28.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.45"/>
-<text x="369.0" y="283.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">11%</text>
-<text x="250.0" y="334.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">software developers</text>
-<rect x="262.0" y="316.0" width="90.0" height="28.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.45"/>
-<text x="360.0" y="335.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">10%</text>
-<text x="250.0" y="386.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">hardware engineers</text>
-<rect x="262.0" y="368.0" width="81.0" height="28.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.45"/>
-<text x="351.0" y="387.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">9%</text>
-<text x="250.0" y="438.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">network architects</text>
-<rect x="262.0" y="420.0" width="72.0" height="28.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.45"/>
-<text x="342.0" y="439.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">8%</text>
-<text x="250.0" y="490.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">web developers, designers</text>
-<rect x="262.0" y="472.0" width="45.0" height="28.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.45"/>
-<text x="315.0" y="491.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">5%</text>
-<text x="250.0" y="542.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">database admins, architects</text>
-<rect x="262.0" y="524.0" width="36.0" height="28.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.45"/>
-<text x="306.0" y="543.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">4%</text>
-<text x="250.0" y="594.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">systems administrators</text>
-<rect x="262.0" y="576.0" width="36.0" height="28.0" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.45"/>
-<text x="306.0" y="595.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">-4%</text>
-<text x="250.0" y="646.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">computer programmers</text>
-<rect x="262.0" y="628.0" width="63.0" height="28.0" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.45"/>
-<text x="333.0" y="647.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">-7%</text>
-<text x="360.0" y="710.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">all jobs: 3%; all computer jobs: 6%; all engineers: 8%</text>
+<text x="250.0" y="230.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">health information technologists</text>
+<rect x="262.0" y="212.0" width="144.0" height="28.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.45"/>
+<text x="414.0" y="231.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">16%</text>
+<text x="250.0" y="282.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">industrial engineers</text>
+<rect x="262.0" y="264.0" width="108.0" height="28.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.45"/>
+<text x="378.0" y="283.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">12%</text>
+<text x="250.0" y="334.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">mechanical engineers</text>
+<rect x="262.0" y="316.0" width="99.0" height="28.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.45"/>
+<text x="369.0" y="335.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">11%</text>
+<text x="250.0" y="386.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">software developers</text>
+<rect x="262.0" y="368.0" width="90.0" height="28.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.45"/>
+<text x="360.0" y="387.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">10%</text>
+<text x="250.0" y="438.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">hardware engineers</text>
+<rect x="262.0" y="420.0" width="81.0" height="28.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.45"/>
+<text x="351.0" y="439.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">9%</text>
+<text x="250.0" y="490.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">network architects</text>
+<rect x="262.0" y="472.0" width="72.0" height="28.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.45"/>
+<text x="342.0" y="491.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">8%</text>
+<text x="250.0" y="542.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">aerospace engineers</text>
+<rect x="262.0" y="524.0" width="72.0" height="28.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.45"/>
+<text x="342.0" y="543.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">8%</text>
+<text x="250.0" y="594.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">biomedical engineers</text>
+<rect x="262.0" y="576.0" width="72.0" height="28.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.45"/>
+<text x="342.0" y="595.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">8%</text>
+<text x="250.0" y="646.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">web developers, designers</text>
+<rect x="262.0" y="628.0" width="45.0" height="28.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.45"/>
+<text x="315.0" y="647.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">5%</text>
+<text x="250.0" y="698.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">database admins, architects</text>
+<rect x="262.0" y="680.0" width="36.0" height="28.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.45"/>
+<text x="306.0" y="699.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">4%</text>
+<text x="250.0" y="750.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">systems administrators</text>
+<rect x="262.0" y="732.0" width="36.0" height="28.0" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.45"/>
+<text x="306.0" y="751.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">-4%</text>
+<text x="250.0" y="802.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">computer programmers</text>
+<rect x="262.0" y="784.0" width="63.0" height="28.0" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.45"/>
+<text x="333.0" y="803.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">-7%</text>
+<text x="360.0" y="866.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">all jobs: 3%; all computer jobs: 6%; all engineers: 8%</text>
 </svg>

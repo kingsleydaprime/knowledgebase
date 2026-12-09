@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img">
+<title>One normal day for a space systems engineer: stand-up, checking the satellite's health data, testing flight software on a model of the satellite, planning tomorrow's imaging passes, a design review</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="380.0" y="26.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A normal day for a space systems engineer</text>
+<rect x="30.0" y="60.0" width="40.0" height="110.0" fill="#6b7280" stroke="#6b7280" stroke-width="1" fill-opacity="0.2"/>
+<text x="34.0" y="54.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">9:00</text>
+<text x="50.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">stand-</text>
+<text x="50.0" y="126.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">up</text>
+<rect x="74.0" y="60.0" width="128.0" height="110.0" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.2"/>
+<text x="78.0" y="54.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">9:30</text>
+<text x="138.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">check the</text>
+<text x="138.0" y="126.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">satellite's health</text>
+<rect x="206.0" y="60.0" width="84.0" height="110.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.2"/>
+<text x="210.0" y="54.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">11:00</text>
+<text x="248.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">test flight</text>
+<text x="248.0" y="126.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">software</text>
+<rect x="294.0" y="60.0" width="84.0" height="110.0" fill="#6b7280" stroke="#6b7280" stroke-width="1" fill-opacity="0.2"/>
+<text x="298.0" y="54.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">12:00</text>
+<text x="336.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">lunch</text>
+<rect x="382.0" y="60.0" width="128.0" height="110.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.2"/>
+<text x="386.0" y="54.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">13:00</text>
+<text x="446.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">test flight software</text>
+<text x="446.0" y="126.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">on the test bench</text>
+<rect x="514.0" y="60.0" width="128.0" height="110.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.2"/>
+<text x="518.0" y="54.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">14:30</text>
+<text x="578.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">plan tomorrow's</text>
+<text x="578.0" y="126.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">imaging passes</text>
+<rect x="646.0" y="60.0" width="84.0" height="110.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.2"/>
+<text x="650.0" y="54.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">16:00</text>
+<text x="688.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">design</text>
+<text x="688.0" y="126.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">review</text>
+<text x="380.0" y="210.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">nobody can fix a satellite once it's up: everything is tested twice on the ground</text>
+</svg>

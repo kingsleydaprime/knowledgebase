@@ -1,0 +1,51 @@
+<svg role="img" width="333pt" height="287pt"
+ viewBox="0.00 0.00 333.00 287.00" xmlns="http://www.w3.org/2000/svg">
+<title>The areas of biomedical and health tech: medical devices (embedded systems and signals), medical imaging (image processing and ML), health software and data (software and privacy), and hospital equipment (clinical engineering)</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 272.15)">
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-272.15 318.65,-272.15 318.65,14.4 -14.4,14.4"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="black" d="M71.5,-146.38C71.5,-146.38 12,-146.38 12,-146.38 6,-146.38 0,-140.38 0,-134.38 0,-134.38 0,-122.38 0,-122.38 0,-116.38 6,-110.38 12,-110.38 12,-110.38 71.5,-110.38 71.5,-110.38 77.5,-110.38 83.5,-116.38 83.5,-122.38 83.5,-122.38 83.5,-134.38 83.5,-134.38 83.5,-140.38 77.5,-146.38 71.5,-146.38"/>
+<text xml:space="preserve" text-anchor="middle" x="41.75" y="-124.1" font-family="Helvetica,sans-Serif" font-size="12.00">health tech</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="black" d="M292.25,-257.75C292.25,-257.75 131.5,-257.75 131.5,-257.75 125.5,-257.75 119.5,-251.75 119.5,-245.75 119.5,-245.75 119.5,-219 119.5,-219 119.5,-213 125.5,-207 131.5,-207 131.5,-207 292.25,-207 292.25,-207 298.25,-207 304.25,-213 304.25,-219 304.25,-219 304.25,-245.75 304.25,-245.75 304.25,-251.75 298.25,-257.75 292.25,-257.75"/>
+<text xml:space="preserve" text-anchor="middle" x="211.88" y="-242.35" font-family="Helvetica,sans-Serif" font-size="12.00">medical devices</text>
+<text xml:space="preserve" text-anchor="middle" x="211.88" y="-228.1" font-family="Helvetica,sans-Serif" font-size="12.00">(monitors, pumps, implants)</text>
+<text xml:space="preserve" text-anchor="middle" x="211.88" y="-213.85" font-family="Helvetica,sans-Serif" font-size="12.00">embedded + signals</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#6b7280" d="M59.54,-146.85C74.16,-162.07 96.57,-183.35 119.5,-197.38 121.76,-198.76 124.09,-200.1 126.46,-201.41"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="124.61,-204.39 135.1,-205.86 127.82,-198.17 124.61,-204.39"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="black" d="M277.62,-188.75C277.62,-188.75 146.12,-188.75 146.12,-188.75 140.12,-188.75 134.12,-182.75 134.12,-176.75 134.12,-176.75 134.12,-150 134.12,-150 134.12,-144 140.12,-138 146.12,-138 146.12,-138 277.62,-138 277.62,-138 283.62,-138 289.62,-144 289.62,-150 289.62,-150 289.62,-176.75 289.62,-176.75 289.62,-182.75 283.62,-188.75 277.62,-188.75"/>
+<text xml:space="preserve" text-anchor="middle" x="211.88" y="-173.35" font-family="Helvetica,sans-Serif" font-size="12.00">medical imaging</text>
+<text xml:space="preserve" text-anchor="middle" x="211.88" y="-159.1" font-family="Helvetica,sans-Serif" font-size="12.00">(X&#45;ray, scans)</text>
+<text xml:space="preserve" text-anchor="middle" x="211.88" y="-144.85" font-family="Helvetica,sans-Serif" font-size="12.00">image processing + ML</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#6b7280" d="M83.88,-136.94C95.77,-139.41 109.22,-142.21 122.82,-145.04"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="121.74,-148.39 132.24,-147.01 123.17,-141.54 121.74,-148.39"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="black" d="M282.5,-119.75C282.5,-119.75 141.25,-119.75 141.25,-119.75 135.25,-119.75 129.25,-113.75 129.25,-107.75 129.25,-107.75 129.25,-81 129.25,-81 129.25,-75 135.25,-69 141.25,-69 141.25,-69 282.5,-69 282.5,-69 288.5,-69 294.5,-75 294.5,-81 294.5,-81 294.5,-107.75 294.5,-107.75 294.5,-113.75 288.5,-119.75 282.5,-119.75"/>
+<text xml:space="preserve" text-anchor="middle" x="211.88" y="-104.35" font-family="Helvetica,sans-Serif" font-size="12.00">health software and data</text>
+<text xml:space="preserve" text-anchor="middle" x="211.88" y="-90.1" font-family="Helvetica,sans-Serif" font-size="12.00">(records, telemedicine)</text>
+<text xml:space="preserve" text-anchor="middle" x="211.88" y="-75.85" font-family="Helvetica,sans-Serif" font-size="12.00">software + privacy</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#6b7280" d="M83.88,-120.06C94.37,-117.94 106.09,-115.57 118.04,-113.15"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="118.47,-116.63 127.58,-111.22 117.08,-109.77 118.47,-116.63"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="black" d="M281,-50.75C281,-50.75 142.75,-50.75 142.75,-50.75 136.75,-50.75 130.75,-44.75 130.75,-38.75 130.75,-38.75 130.75,-12 130.75,-12 130.75,-6 136.75,0 142.75,0 142.75,0 281,0 281,0 287,0 293,-6 293,-12 293,-12 293,-38.75 293,-38.75 293,-44.75 287,-50.75 281,-50.75"/>
+<text xml:space="preserve" text-anchor="middle" x="211.88" y="-35.35" font-family="Helvetica,sans-Serif" font-size="12.00">hospital equipment</text>
+<text xml:space="preserve" text-anchor="middle" x="211.88" y="-21.1" font-family="Helvetica,sans-Serif" font-size="12.00">(install, maintain, repair)</text>
+<text xml:space="preserve" text-anchor="middle" x="211.88" y="-6.85" font-family="Helvetica,sans-Serif" font-size="12.00">clinical engineering</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#6b7280" d="M59.88,-109.88C74.54,-94.91 96.82,-74.14 119.5,-60.38 121.77,-59 124.1,-57.66 126.47,-56.36"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="127.82,-59.6 135.13,-51.92 124.63,-53.37 127.82,-59.6"/>
+</g>
+</g>
+</svg>

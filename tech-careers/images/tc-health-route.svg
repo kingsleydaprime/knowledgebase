@@ -1,0 +1,51 @@
+<svg role="img" width="384pt" height="362pt"
+ viewBox="0.00 0.00 384.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>The route to biomedical and health tech: programming, maths and statistics, embedded systems and signal processing, image processing and computer vision, data privacy and security, risk and reliability, then biology, physiology and device rules (not in the vault yet)</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 365.5,-344 365.5,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M276.95,-326C276.95,-326 70.55,-326 70.55,-326 64.55,-326 58.55,-320 58.55,-314 58.55,-314 58.55,-302 58.55,-302 58.55,-296 64.55,-290 70.55,-290 70.55,-290 276.95,-290 276.95,-290 282.95,-290 288.95,-296 288.95,-302 288.95,-302 288.95,-314 288.95,-314 288.95,-320 282.95,-326 276.95,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="173.75" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Programming, maths, statistics</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M294.62,-268C294.62,-268 52.88,-268 52.88,-268 46.88,-268 40.88,-262 40.88,-256 40.88,-256 40.88,-244 40.88,-244 40.88,-238 46.88,-232 52.88,-232 52.88,-232 294.62,-232 294.62,-232 300.62,-232 306.62,-238 306.62,-244 306.62,-244 306.62,-256 306.62,-256 306.62,-262 300.62,-268 294.62,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="173.75" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Embedded systems and signal processing</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M173.75,-289.59C173.75,-286.56 173.75,-283.34 173.75,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="177.25,-280.11 173.75,-270.11 170.25,-280.11 177.25,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M284.5,-210C284.5,-210 63,-210 63,-210 57,-210 51,-204 51,-198 51,-198 51,-186 51,-186 51,-180 57,-174 63,-174 63,-174 284.5,-174 284.5,-174 290.5,-174 296.5,-180 296.5,-186 296.5,-186 296.5,-198 296.5,-198 296.5,-204 290.5,-210 284.5,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="173.75" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Image processing and computer vision</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M173.75,-231.59C173.75,-228.56 173.75,-225.34 173.75,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="177.25,-222.11 173.75,-212.11 170.25,-222.11 177.25,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M300.25,-152C300.25,-152 47.25,-152 47.25,-152 41.25,-152 35.25,-146 35.25,-140 35.25,-140 35.25,-128 35.25,-128 35.25,-122 41.25,-116 47.25,-116 47.25,-116 300.25,-116 300.25,-116 306.25,-116 312.25,-122 312.25,-128 312.25,-128 312.25,-140 312.25,-140 312.25,-146 306.25,-152 300.25,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="173.75" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Data, privacy and security for health records</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M173.75,-173.59C173.75,-170.56 173.75,-167.34 173.75,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="177.25,-164.11 173.75,-154.11 170.25,-164.11 177.25,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M276.95,-94C276.95,-94 70.55,-94 70.55,-94 64.55,-94 58.55,-88 58.55,-82 58.55,-82 58.55,-70 58.55,-70 58.55,-64 64.55,-58 70.55,-58 70.55,-58 276.95,-58 276.95,-58 282.95,-58 288.95,-64 288.95,-70 288.95,-70 288.95,-82 288.95,-82 288.95,-88 282.95,-94 276.95,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="173.75" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Risk, reliability and safety (FMEA)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M173.75,-115.59C173.75,-112.56 173.75,-109.34 173.75,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="177.25,-106.11 173.75,-96.11 170.25,-106.11 177.25,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M335.5,-36C335.5,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 335.5,0 335.5,0 341.5,0 347.5,-6 347.5,-12 347.5,-12 347.5,-24 347.5,-24 347.5,-30 341.5,-36 335.5,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="173.75" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Biology, physiology and device rules (not in the vault yet)</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M173.75,-57.59C173.75,-54.56 173.75,-51.34 173.75,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="177.25,-48.11 173.75,-38.11 170.25,-48.11 177.25,-48.11"/>
+</g>
+</g>
+</svg>

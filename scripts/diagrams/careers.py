@@ -617,12 +617,13 @@ def lesson23():
 
 def lesson24():
     rows = [('data scientists', 35, GREEN), ('research scientists (AI)', 22, GREEN), ('information security', 21, GREEN),
-            ('industrial engineers', 12, BLUE), ('mechanical engineers', 11, BLUE), ('software developers', 10, BLUE),
-            ('hardware engineers', 9, BLUE), ('network architects', 8, BLUE), ('web developers, designers', 5, ORANGE),
+            ('health information technologists', 16, GREEN), ('industrial engineers', 12, BLUE), ('mechanical engineers', 11, BLUE),
+            ('software developers', 10, BLUE), ('hardware engineers', 9, BLUE), ('network architects', 8, BLUE),
+            ('aerospace engineers', 8, BLUE), ('biomedical engineers', 8, BLUE), ('web developers, designers', 5, ORANGE),
             ('database admins, architects', 4, ORANGE), ('systems administrators', -4, RED), ('computer programmers', -7, RED)]
     assert [v for _, v, _ in rows] == sorted([v for _, v, _ in rows], reverse=True)
     bars('tc-bls-all.svg',
-         'Every US Bureau of Labor Statistics projection used in this subject, 2025 to 2035: data scientists 35%, computer and information research scientists 22%, information security analysts 21%, industrial engineers 12%, mechanical engineers 11%, software developers 10%, hardware engineers 9%, network architects 8%, web developers and designers 5%, database administrators and architects 4%, systems administrators minus 4%, computer programmers minus 7%',
+         'Every US Bureau of Labor Statistics projection used in this subject, 2025 to 2035: data scientists 35%, computer and information research scientists 22%, information security analysts 21%, health information technologists 16%, industrial engineers 12%, mechanical engineers 11%, software developers 10%, hardware engineers 9%, network architects, aerospace engineers and biomedical engineers 8% each, web developers and designers 5%, database administrators and architects 4%, systems administrators minus 4%, computer programmers minus 7%',
          'Projected US job change, 2025 to 2035: all the BLS figures in this subject',
          rows, unit='%', maxv=40, note='all jobs: 3%; all computer jobs: 6%; all engineers: 8%')
     from svgkit import flowchart
@@ -630,6 +631,63 @@ def lesson24():
                ('Follow its route through the vault, in order', 'prog'), ('Build its proof project, finished and public', 'prog'),
                ('Get the first job: often the software engineer door', 'prog'), ('Aim for senior: own work end to end', 'fixed')],
               'tc-plan.svg', 'Making your plan: try three areas with one small project each, pick the one that kept you curious, follow its route through the vault, build its proof project, get the first job, then aim for senior', OUT)
+
+
+def lesson25():
+    now, later, upside = 630, 1800, 2300         # WEF and McKinsey, April 2024: space economy, billion US dollars
+    assert later / now > 2.8 and upside > later
+    bars('tc-space-economy.svg',
+         'World Economic Forum and McKinsey, 2024: the global space economy was worth about 630 billion dollars in 2023 and could reach 1.8 trillion by 2035, or 2.3 trillion in an upside case',
+         'The space economy (WEF and McKinsey, billion US dollars)',
+         [('2023', now, BLUE), ('2035 forecast', later, GREEN), ('2035 upside case', upside, GREEN)], maxv=2500,
+         note='most of the growth is in what satellites make possible: communications, navigation, Earth observation')
+    src = DOT_HEAD + """
+      sat [label="satellite\\n(sensors, radio,\\nflight software)", fillcolor="#fef3c7"];
+      gs [label="ground station\\n(antennas, receivers)", fillcolor="#dbeafe"];
+      data [label="data processing\\n(images, signals)", fillcolor="#dbeafe"];
+      apps [label="services: maps, weather,\\nfarm and flood monitoring,\\ninternet, navigation", fillcolor="#d1fae5"];
+      sat -> gs [label=" radio"]; gs -> sat [label=" commands"]; gs -> data -> apps; }"""
+    save_dot(src, 'tc-space-chain.svg', 'A space system: the satellite talks by radio to a ground station, which sends it commands and passes its data on for processing into services like maps, weather, farm and flood monitoring, internet and navigation', OUT)
+    day('tc-space-day.svg',
+        'One normal day for a space systems engineer: stand-up, checking the satellite\'s health data, testing flight software on a model of the satellite, planning tomorrow\'s imaging passes, a design review',
+        'A normal day for a space systems engineer',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'check the\nsatellite\'s health', 1.5, RED), ('11:00', 'test flight\nsoftware', 1, BLUE),
+         ('12:00', 'lunch', 1, GREY), ('13:00', 'test flight software\non the test bench', 1.5, BLUE), ('14:30', 'plan tomorrow\'s\nimaging passes', 1.5, ORANGE), ('16:00', 'design\nreview', 1, GREEN)],
+        'nobody can fix a satellite once it\'s up: everything is tested twice on the ground')
+    from svgkit import flowchart
+    flowchart([('Maths and physics: vectors, calculus, gravity', 'data'), ('Astronomy: spaceflight, orbits, light', 'prog'),
+               ('Rigid body dynamics and control theory', 'prog'), ('Embedded systems, radio, signal processing', 'prog'),
+               ('Image processing and data: Earth observation', 'prog'), ('Systems engineering: the space industry\'s method', 'fixed')],
+              'tc-space-route.svg', 'The route through the vault for space systems: maths and physics, astronomy and spaceflight, rigid body dynamics and control, embedded systems, radio and signal processing, image processing and data, then systems engineering', OUT)
+
+
+def lesson26():
+    hit, bme, alljobs = 16, 8, 3                 # BLS 2025-35
+    assert hit > bme > alljobs
+    bars('tc-bls-health.svg',
+         'US Bureau of Labor Statistics projections for 2025 to 2035: health information technologists 16%, bioengineers and biomedical engineers 8%, all jobs 3%',
+         'Projected US job growth, 2025 to 2035 (BLS)',
+         [('health information technologists', hit, GREEN), ('biomedical engineers', bme, BLUE), ('all jobs', alljobs, GREY)],
+         unit='%', maxv=20, note='biomedical engineers: 23,800 jobs; health information technologists: 42,000')
+    src = DOT_HEAD + """
+      ht [label="health tech", fillcolor="#fef3c7"];
+      dev [label="medical devices\\n(monitors, pumps, implants)\\nembedded + signals"];
+      img [label="medical imaging\\n(X-ray, scans)\\nimage processing + ML"];
+      sw [label="health software and data\\n(records, telemedicine)\\nsoftware + privacy"];
+      eq [label="hospital equipment\\n(install, maintain, repair)\\nclinical engineering"];
+      ht -> dev; ht -> img; ht -> sw; ht -> eq; }"""
+    save_dot(src, 'tc-health-areas.svg', 'The areas of biomedical and health tech: medical devices (embedded systems and signals), medical imaging (image processing and ML), health software and data (software and privacy), and hospital equipment (clinical engineering)', OUT)
+    day('tc-health-day.svg',
+        'One normal day for a medical device software engineer: stand-up, writing firmware for a heart monitor, filtering a noisy ECG signal, writing up a risk analysis, a review with a clinician',
+        'A normal day for a medical device engineer',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'firmware for a\nheart monitor', 2.5, BLUE), ('12:00', 'lunch', 1, GREY),
+         ('13:00', 'filter a noisy\nECG signal', 1.5, ORANGE), ('14:30', 'risk analysis:\nwhat if it fails?', 1.5, RED), ('16:00', 'review with\na clinician', 1, GREEN)],
+        'a bug here can hurt a patient: everything is documented, tested and approved')
+    from svgkit import flowchart
+    flowchart([('Programming, maths, statistics', 'data'), ('Embedded systems and signal processing', 'prog'),
+               ('Image processing and computer vision', 'prog'), ('Data, privacy and security for health records', 'prog'),
+               ('Risk, reliability and safety (FMEA)', 'prog'), ('Biology, physiology and device rules (not in the vault yet)', 'fixed')],
+              'tc-health-route.svg', 'The route to biomedical and health tech: programming, maths and statistics, embedded systems and signal processing, image processing and computer vision, data privacy and security, risk and reliability, then biology, physiology and device rules (not in the vault yet)', OUT)
 
 
 if __name__ == '__main__':
@@ -657,3 +715,5 @@ if __name__ == '__main__':
     lesson22()
     lesson23()
     lesson24()
+    lesson25()
+    lesson26()

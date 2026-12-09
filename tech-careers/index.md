@@ -56,6 +56,7 @@ These lessons don't teach the skills themselves. Each skill is taught once, in i
 ## Where tech meets a business
 
 - [[tech-careers/13-fintech-engineer|13 — Fintech Engineer]]: building software that moves money.
+- [[tech-careers/26-biomedical-and-health-tech-engineer|26 — Biomedical and Health Tech Engineer]]: medical devices, imaging and health software.
 - [[tech-careers/14-forward-deployed-engineer|14 — Forward Deployed Engineer]]: making AI work inside a customer's company.
 - [[tech-careers/15-ai-product-manager|15 — AI Product Manager]]: deciding what gets built.
 
@@ -65,6 +66,7 @@ These lessons don't teach the skills themselves. Each skill is taught once, in i
 - [[tech-careers/17-embedded-and-mechatronics-engineer|17 — Embedded and Mechatronics Engineer]]: software that lives inside machines.
 - [[tech-careers/18-robotics-engineer|18 — Robotics Engineer]]: machines that move and act in the real world.
 - [[tech-careers/19-systems-engineer|19 — Systems Engineer]]: making all the parts of a big system work together.
+- [[tech-careers/25-space-systems-engineer|25 — Space Systems Engineer]]: satellites, ground stations and the data they produce.
 
 ## Bets on the future
 
@@ -86,7 +88,7 @@ These lessons don't teach the skills themselves. Each skill is taught once, in i
 
 ## About this course
 
-- **Status (2026-12-09):** all 24 lessons written, each with checked sources and pictures from `scripts/diagrams/careers.py` (every figure asserted before it's drawn). US Bureau of Labor Statistics figures are from its 2025–35 edition. Where a figure couldn't be checked, the lesson says so in its "Not checked" line instead of quoting it.
+- **Status (2026-12-09):** all 26 lessons written (25 and 26 were added after the rest, so they sit beside their nearest jobs in the list above rather than at the end), each with checked sources and pictures from `scripts/diagrams/careers.py` (every figure asserted before it's drawn). US Bureau of Labor Statistics figures are from its 2025–35 edition. Where a figure couldn't be checked, the lesson says so in its "Not checked" line instead of quoting it.
 - **Where it came from:** a YouTube video on which tech jobs will do well in the age of AI (the transcript is kept locally, not in the vault). The lessons cite the reports the video drew on, not the video: the World Economic Forum *Future of Jobs Report*, Indeed Hiring Lab, the US Bureau of Labor Statistics, McKinsey, Goldman Sachs, Deloitte, CompTIA and LinkedIn. Every figure gets checked against its report before it goes in a lesson.
-- **Extra roles:** mobile, game, embedded and mechatronics, and systems engineering were added to the video's list because the vault already teaches them.
+- **Extra roles:** mobile, game, embedded and mechatronics, and systems engineering were added to the video's list because the vault already teaches them; space systems and biomedical and health tech were added on 2026-12-09 at the author's request.
 - **Not lived experience:** the author is changing careers into tech, so the industry details are reported from sources, not from working in each job.

@@ -4,7 +4,7 @@ id: 00e55378-18ca-45e6-aaab-7a42974e54e0
 
 # Making Your Plan
 
-Twenty-three lessons, twenty-odd jobs. Now you choose, and write it down.
+Twenty-five lessons, more than twenty jobs. Now you choose, and write it down.
 
 ## Before you start
 <!-- bite: d39c87db-ab82-41a5-bdfa-6bcdaaff53cd -->
@@ -59,8 +59,8 @@ Every BLS figure from this subject, in one picture. Growth matters, but it isn't
 Group the jobs by how you get in (lesson 01):
 
 1. **Straight in** with a portfolio: software, frontend, mobile, game, data analyst, cloud and DevOps (junior), SOC analyst.
-2. **After two or three years of software engineering**: AI engineer, data engineer, fintech, security, AI infrastructure, forward deployed, AI product manager.
-3. **With an engineering degree**: embedded and mechatronics, robotics, systems engineer, climate tech hardware.
+2. **After two or three years of software engineering**: AI engineer, data engineer, fintech, health software, space data, security, AI infrastructure, forward deployed, AI product manager.
+3. **With an engineering degree**: embedded and mechatronics, robotics, systems engineer, space hardware, biomedical devices, climate tech hardware.
 4. **Usually with a master's or PhD**: machine learning research, chip design, quantum.
 
 If you're starting now, the first group is your door. The software engineer route (lesson 02) opens most of group 2 later.

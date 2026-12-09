@@ -167,7 +167,7 @@ Neither is used here as fact. When a number has no source you can read, treat it
 
 You can name the shrinking tech jobs, explain the pattern they share, read the BLS and advert numbers, say where each group can move, and spot claims that lack a source.
 
-**Next:** [[tech-careers/24-making-your-plan|Making Your Plan]]: putting all 23 lessons together into your own choice.
+**Next:** [[tech-careers/24-making-your-plan|Making Your Plan]]: putting the whole subject together into your own choice.
 
 ## About this lesson
 <!-- bite: 95cf4bce-80dd-4f34-8345-d4cfbd86e547 -->

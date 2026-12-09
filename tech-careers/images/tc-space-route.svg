@@ -1,0 +1,51 @@
+<svg role="img" width="349pt" height="362pt"
+ viewBox="0.00 0.00 349.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>The route through the vault for space systems: maths and physics, astronomy and spaceflight, rigid body dynamics and control, embedded systems, radio and signal processing, image processing and data, then systems engineering</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 331,-344 331,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M282.25,-326C282.25,-326 30.75,-326 30.75,-326 24.75,-326 18.75,-320 18.75,-314 18.75,-314 18.75,-302 18.75,-302 18.75,-296 24.75,-290 30.75,-290 30.75,-290 282.25,-290 282.25,-290 288.25,-290 294.25,-296 294.25,-302 294.25,-302 294.25,-314 294.25,-314 294.25,-320 288.25,-326 282.25,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="156.5" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Maths and physics: vectors, calculus, gravity</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M259.7,-268C259.7,-268 53.3,-268 53.3,-268 47.3,-268 41.3,-262 41.3,-256 41.3,-256 41.3,-244 41.3,-244 41.3,-238 47.3,-232 53.3,-232 53.3,-232 259.7,-232 259.7,-232 265.7,-232 271.7,-238 271.7,-244 271.7,-244 271.7,-256 271.7,-256 271.7,-262 265.7,-268 259.7,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="156.5" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Astronomy: spaceflight, orbits, light</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M156.5,-289.59C156.5,-286.56 156.5,-283.34 156.5,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="160,-280.11 156.5,-270.11 153,-280.11 160,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M270.25,-210C270.25,-210 42.75,-210 42.75,-210 36.75,-210 30.75,-204 30.75,-198 30.75,-198 30.75,-186 30.75,-186 30.75,-180 36.75,-174 42.75,-174 42.75,-174 270.25,-174 270.25,-174 276.25,-174 282.25,-180 282.25,-186 282.25,-186 282.25,-198 282.25,-198 282.25,-204 276.25,-210 270.25,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="156.5" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Rigid body dynamics and control theory</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M156.5,-231.59C156.5,-228.56 156.5,-225.34 156.5,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="160,-222.11 156.5,-212.11 153,-222.11 160,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M284.12,-152C284.12,-152 28.88,-152 28.88,-152 22.88,-152 16.88,-146 16.88,-140 16.88,-140 16.88,-128 16.88,-128 16.88,-122 22.88,-116 28.88,-116 28.88,-116 284.12,-116 284.12,-116 290.12,-116 296.12,-122 296.12,-128 296.12,-128 296.12,-140 296.12,-140 296.12,-146 290.12,-152 284.12,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="156.5" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Embedded systems, radio, signal processing</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M156.5,-173.59C156.5,-170.56 156.5,-167.34 156.5,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="160,-164.11 156.5,-154.11 153,-164.11 160,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M288.62,-94C288.62,-94 24.38,-94 24.38,-94 18.38,-94 12.38,-88 12.38,-82 12.38,-82 12.38,-70 12.38,-70 12.38,-64 18.38,-58 24.38,-58 24.38,-58 288.62,-58 288.62,-58 294.62,-58 300.62,-64 300.62,-70 300.62,-70 300.62,-82 300.62,-82 300.62,-88 294.62,-94 288.62,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="156.5" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Image processing and data: Earth observation</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M156.5,-115.59C156.5,-112.56 156.5,-109.34 156.5,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="160,-106.11 156.5,-96.11 153,-106.11 160,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M301,-36C301,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 301,0 301,0 307,0 313,-6 313,-12 313,-12 313,-24 313,-24 313,-30 307,-36 301,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="156.5" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Systems engineering: the space industry&#39;s method</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M156.5,-57.59C156.5,-54.56 156.5,-51.34 156.5,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="160,-48.11 156.5,-38.11 153,-48.11 160,-48.11"/>
+</g>
+</g>
+</svg>

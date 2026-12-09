@@ -209,7 +209,7 @@ We haven't found a reliable source for Nigerian systems engineering salaries, so
 
 You can explain what a systems engineer does and spot the IT use of the title, describe the loop and the day, read the demand numbers, list the route through the vault, and say where a Systems Engineering degree leads in tech.
 
-**Next:** [[tech-careers/20-xr-and-spatial-computing-engineer|XR and Spatial Computing Engineer]]: the first of the bets on the future.
+**Next:** [[tech-careers/25-space-systems-engineer|Space Systems Engineer]]: the industry systems engineering grew up in.
 
 ## About this lesson
 <!-- bite: 47e9300c-fbcb-46f0-b646-d3c552dbbb9d -->

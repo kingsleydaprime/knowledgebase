@@ -193,7 +193,7 @@ We haven't found a reliable, recent source for Nigerian fintech salaries, so thi
 
 You can describe a fintech engineer's work and day, explain why AI adds fintech work, describe how much Nigerian money now moves digitally, list the route through the vault, and describe a proof project.
 
-**Next:** [[tech-careers/14-forward-deployed-engineer|Forward Deployed Engineer]]: the engineer sent into a customer's company to make AI work there.
+**Next:** [[tech-careers/26-biomedical-and-health-tech-engineer|Biomedical and Health Tech Engineer]]: another industry where mistakes are costly and regulators check the work.
 
 ## About this lesson
 <!-- bite: 5d11a723-8a9c-4cf2-814d-edf176054471 -->
