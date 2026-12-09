@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" width="680" height="290" role="img">
+<title>Three rules on f(x) = x from 1 to 10 with nine strips of width 1. Left: each strip takes the height at its start, every strip sits under the line, total 45. Right: the height at its end, every strip pokes above, total 54. Trapezoid: the slanted top joins both ends and matches the line exactly, total 49.5, the true area</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="30.0" y1="240.0" x2="220.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="30.0" y1="240.0" x2="30.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="39.5" y1="240.0" x2="39.5" y2="245.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="39.5" y="258.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="210.5" y1="240.0" x2="210.5" y2="245.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="210.5" y="258.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="25.0" y1="240.0" x2="30.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="22.0" y="244.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="25.0" y1="76.4" x2="30.0" y2="76.4" stroke="#1f2933" stroke-width="1.5"/>
+<text x="22.0" y="80.4" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<path d="M 39.5 240.0 L 39.5 223.6 L 58.5 223.6 L 58.5 240.0 Z" fill="#2563eb" fill-opacity="0.22" stroke="#2563eb" stroke-width="1"/>
+<path d="M 58.5 240.0 L 58.5 207.3 L 77.5 207.3 L 77.5 240.0 Z" fill="#2563eb" fill-opacity="0.22" stroke="#2563eb" stroke-width="1"/>
+<path d="M 77.5 240.0 L 77.5 190.9 L 96.5 190.9 L 96.5 240.0 Z" fill="#2563eb" fill-opacity="0.22" stroke="#2563eb" stroke-width="1"/>
+<path d="M 96.5 240.0 L 96.5 174.5 L 115.5 174.5 L 115.5 240.0 Z" fill="#2563eb" fill-opacity="0.22" stroke="#2563eb" stroke-width="1"/>
+<path d="M 115.5 240.0 L 115.5 158.2 L 134.5 158.2 L 134.5 240.0 Z" fill="#2563eb" fill-opacity="0.22" stroke="#2563eb" stroke-width="1"/>
+<path d="M 134.5 240.0 L 134.5 141.8 L 153.5 141.8 L 153.5 240.0 Z" fill="#2563eb" fill-opacity="0.22" stroke="#2563eb" stroke-width="1"/>
+<path d="M 153.5 240.0 L 153.5 125.5 L 172.5 125.5 L 172.5 240.0 Z" fill="#2563eb" fill-opacity="0.22" stroke="#2563eb" stroke-width="1"/>
+<path d="M 172.5 240.0 L 172.5 109.1 L 191.5 109.1 L 191.5 240.0 Z" fill="#2563eb" fill-opacity="0.22" stroke="#2563eb" stroke-width="1"/>
+<path d="M 191.5 240.0 L 191.5 92.7 L 210.5 92.7 L 210.5 240.0 Z" fill="#2563eb" fill-opacity="0.22" stroke="#2563eb" stroke-width="1"/>
+<path d="M 39.5 223.6 L 125.0 150.0 L 210.5 76.4" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="125.0" y="40.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">left: 45 (under)</text>
+<line x1="250.0" y1="240.0" x2="440.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="250.0" y1="240.0" x2="250.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="259.5" y1="240.0" x2="259.5" y2="245.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="259.5" y="258.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="430.5" y1="240.0" x2="430.5" y2="245.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="430.5" y="258.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="245.0" y1="240.0" x2="250.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="242.0" y="244.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="245.0" y1="76.4" x2="250.0" y2="76.4" stroke="#1f2933" stroke-width="1.5"/>
+<text x="242.0" y="80.4" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<path d="M 259.5 240.0 L 259.5 207.3 L 278.5 207.3 L 278.5 240.0 Z" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1"/>
+<path d="M 278.5 240.0 L 278.5 190.9 L 297.5 190.9 L 297.5 240.0 Z" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1"/>
+<path d="M 297.5 240.0 L 297.5 174.5 L 316.5 174.5 L 316.5 240.0 Z" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1"/>
+<path d="M 316.5 240.0 L 316.5 158.2 L 335.5 158.2 L 335.5 240.0 Z" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1"/>
+<path d="M 335.5 240.0 L 335.5 141.8 L 354.5 141.8 L 354.5 240.0 Z" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1"/>
+<path d="M 354.5 240.0 L 354.5 125.5 L 373.5 125.5 L 373.5 240.0 Z" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1"/>
+<path d="M 373.5 240.0 L 373.5 109.1 L 392.5 109.1 L 392.5 240.0 Z" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1"/>
+<path d="M 392.5 240.0 L 392.5 92.7 L 411.5 92.7 L 411.5 240.0 Z" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1"/>
+<path d="M 411.5 240.0 L 411.5 76.4 L 430.5 76.4 L 430.5 240.0 Z" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1"/>
+<path d="M 259.5 223.6 L 345.0 150.0 L 430.5 76.4" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="345.0" y="40.0" font-size="13" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">right: 54 (over)</text>
+<line x1="470.0" y1="240.0" x2="660.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="470.0" y1="240.0" x2="470.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="479.5" y1="240.0" x2="479.5" y2="245.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="479.5" y="258.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="650.5" y1="240.0" x2="650.5" y2="245.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="650.5" y="258.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="465.0" y1="240.0" x2="470.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="462.0" y="244.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="465.0" y1="76.4" x2="470.0" y2="76.4" stroke="#1f2933" stroke-width="1.5"/>
+<text x="462.0" y="80.4" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<path d="M 479.5 240.0 L 479.5 223.6 L 498.5 207.3 L 498.5 240.0 Z" fill="#059669" fill-opacity="0.22" stroke="#059669" stroke-width="1"/>
+<path d="M 498.5 240.0 L 498.5 207.3 L 517.5 190.9 L 517.5 240.0 Z" fill="#059669" fill-opacity="0.22" stroke="#059669" stroke-width="1"/>
+<path d="M 517.5 240.0 L 517.5 190.9 L 536.5 174.5 L 536.5 240.0 Z" fill="#059669" fill-opacity="0.22" stroke="#059669" stroke-width="1"/>
+<path d="M 536.5 240.0 L 536.5 174.5 L 555.5 158.2 L 555.5 240.0 Z" fill="#059669" fill-opacity="0.22" stroke="#059669" stroke-width="1"/>
+<path d="M 555.5 240.0 L 555.5 158.2 L 574.5 141.8 L 574.5 240.0 Z" fill="#059669" fill-opacity="0.22" stroke="#059669" stroke-width="1"/>
+<path d="M 574.5 240.0 L 574.5 141.8 L 593.5 125.5 L 593.5 240.0 Z" fill="#059669" fill-opacity="0.22" stroke="#059669" stroke-width="1"/>
+<path d="M 593.5 240.0 L 593.5 125.5 L 612.5 109.1 L 612.5 240.0 Z" fill="#059669" fill-opacity="0.22" stroke="#059669" stroke-width="1"/>
+<path d="M 612.5 240.0 L 612.5 109.1 L 631.5 92.7 L 631.5 240.0 Z" fill="#059669" fill-opacity="0.22" stroke="#059669" stroke-width="1"/>
+<path d="M 631.5 240.0 L 631.5 92.7 L 650.5 76.4 L 650.5 240.0 Z" fill="#059669" fill-opacity="0.22" stroke="#059669" stroke-width="1"/>
+<path d="M 479.5 223.6 L 565.0 150.0 L 650.5 76.4" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="565.0" y="40.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">trapezoid: 49.5 (exact)</text>
+<text x="340.0" y="280.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">true area 49.5: f(x) = x is increasing, so left is under and right is over</text>
+</svg>

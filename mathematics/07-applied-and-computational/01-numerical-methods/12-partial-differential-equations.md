@@ -60,6 +60,20 @@ $$C = \frac{c\,\Delta t}{\Delta x} \leq 1$$
 
 **Crank–Nicolson** (average of forward and backward) is **second-order in time and unconditionally stable** — the standard choice for diffusion. Its one flaw: it can produce oscillations for very large steps with sharp initial data, since it's only *A*-stable, not *L*-stable.
 
+## Seeing the stencil
+<!-- bite: 264bb468-bd37-48da-8bd3-b9ca275a0e48 -->
+
+![Left: the second derivative of sin x at 1 from three points 0.5 apart with weights 1, −2, 1 gives −0.824 against −0.841. Right: one explicit heat step, old values 0.2, 1.0, 0.4 with weights r, 1 − 2r, r and r = 0.25 give the new value 0.65](../../images/sweep-pde-stencil.svg)
+
+Left: $u_{xx}$ for $u = \sin x$ at $x = 1$ with $\Delta x = 0.5$ is $\frac{\sin 1.5 - 2\sin 1 + \sin 0.5}{0.25} = -0.824$, against the true $-\sin 1 = -0.841$. Right: the heat update with $r = \frac{\alpha\Delta t}{\Delta x^2} = 0.25$ and old values $0.2, 1.0, 0.4$ gives $1.0 + 0.25\,(0.4 - 2 + 0.2) = 0.65$.
+
+## Seeing the CFL limit
+<!-- bite: 78d190f4-82fc-4a8b-81ca-9b135f6536e6 -->
+
+![Explicit heat equation on 21 points from a tent shape. At r = 0.4 the tent smooths, peak 0.77 after 10 steps and 0.50 after 50. At r = 0.6 a saw-tooth grows, largest value 19.5 after 25 steps and 60,730 after 50](../../images/sweep-pde-cfl.svg)
+
+The same update on a rod of 21 points, starting from a tent. At $r = 0.4$, inside the $\tfrac12$ limit, the tent smooths and sinks: its peak goes $1 \to 0.77 \to 0.50$ over 50 steps. At $r = 0.6$, just over, a saw-tooth grows: the largest value is $19.5$ after 25 steps and $60{,}730$ after 50. It doesn't grow gradually; it multiplies.
+
 ## Finite volume
 <!-- bite: a0087e7a-eb35-4d41-88af-d4642693fee4 -->
 
@@ -74,6 +88,13 @@ $$\frac{d}{dt}\int_{V}u\,dV + \oint_{\partial V}\mathbf{F}\cdot\mathbf{n}\,dS = 
 **Handles unstructured meshes and complex geometry naturally**, and shocks correctly (Rankine–Hugoniot conditions are satisfied automatically).
 
 **The difficulty is the flux function.** Upwinding, Riemann solvers (Godunov, Roe, HLLC), and flux limiters to avoid oscillations near discontinuities. **Godunov's theorem** says any linear scheme above first order will oscillate near a discontinuity — **so all practical high-resolution schemes are nonlinear**, which is what TVD and ENO/WENO schemes are for.
+
+## Seeing conservation
+<!-- bite: 88ff1383-dd8b-49f1-b278-bd0d9425d1f1 -->
+
+![Ten cells with closed ends, starting with 4 and 6 in cells 3 and 4; first fluxes 1.2 left and 1.8 right. After 5 steps the lump spreads; after 200 it is flat at 1 per cell; the total is 10.000000000000 every time](../../images/sweep-pde-finite-volume.svg)
+
+Ten cells with closed ends, $4$ and $6$ in cells 3 and 4. Each step, the flux across a face (here $0.3 \times$ the difference) is taken from one cell and added to the next: the first fluxes are $1.2$ out to the left and $1.8$ out to the right. The lump spreads and flattens to $1$ per cell, and the total stays $10$ to all 12 decimals.
 
 ## Finite elements
 <!-- bite: 95b9ef66-43ef-4897-b858-e5b286c97a9e -->

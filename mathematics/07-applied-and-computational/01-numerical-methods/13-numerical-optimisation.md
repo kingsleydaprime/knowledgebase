@@ -15,6 +15,13 @@ $$\min_{\mathbf{x}} f(\mathbf{x}) \qquad\text{possibly subject to } g(\mathbf{x}
 
 **The second-order condition distinguishes them:** the Hessian $H = \nabla^2 f$ is positive definite at a minimum, negative definite at a maximum, indefinite at a **saddle point.**
 
+## Seeing minima as roots of the gradient
+<!-- bite: 59fbfcf3-b00d-4880-a288-394d797104f7 -->
+
+![Top: f(x) = x⁴ − 4x² + x with a low minimum at −1.473, a local maximum at 0.126 and a higher minimum at 1.347. Bottom: f′(x) = 4x³ − 8x + 1 crosses zero at those three x; f″ is positive at the minima and negative at the maximum](../../images/sweep-opt-problem.svg)
+
+$f(x) = x^4 - 4x^2 + x$ (top) and its gradient $f'(x) = 4x^3 - 8x + 1$ (bottom). $f'$ has three roots, $-1.473$, $0.126$ and $1.347$, and $f$ is flat at each. The second derivative $f'' = 12x^2 - 8$ sorts them: positive at $-1.473$ and $1.347$ (minima, $f = -5.44$ and $-2.62$), negative at $0.126$ (a maximum).
+
 ## Gradient descent
 <!-- bite: 24f357e4-eafe-463b-8397-7244d3173d9d -->
 
@@ -48,6 +55,13 @@ $$\text{rate} \propto \left(\frac{\kappa - 1}{\kappa + 1}\right)^2, \qquad \kapp
 $$\mathbf{v}_{k+1} = \beta\mathbf{v}_k - \alpha\nabla f, \qquad \mathbf{x}_{k+1} = \mathbf{x}_k + \mathbf{v}_{k+1}$$
 
 **Nesterov's accelerated gradient** improves the rate from $O(1/k)$ to $O(1/k^2)$ for convex problems — **provably optimal** for first-order methods.
+
+## Seeing the zigzag
+<!-- bite: d9cc1bc1-e757-4022-bc26-b2d07a47b194 -->
+
+![Contours of ½(x² + 10y²), κ = 10, from (10, 1): plain gradient descent zigzags across the valley and needs 69 steps; momentum with β = 0.27 needs 26](../../images/sweep-opt-zigzag.svg)
+
+$f = \tfrac12(x^2 + 10y^2)$, so $\kappa = 10$, from $(10, 1)$ with the best fixed step $\alpha = \tfrac{2}{11}$. Plain descent (red) overshoots across the narrow direction and creeps along the long one: 69 steps to shrink the distance a millionfold. Momentum (green, $\beta = 0.27$) needs 26. On a round bowl, $\kappa = 1$, it takes 1.
 
 ## Line search and trust regions
 <!-- bite: 962fcba5-a807-477d-885e-835ba8cec484 -->
@@ -83,6 +97,13 @@ $$H\Delta\mathbf{x} = -\nabla f, \qquad \mathbf{x}_{k+1} = \mathbf{x}_k + \Delta
 
 > **L-BFGS is the default for medium-scale smooth optimisation** and it's what `scipy.optimize.minimize` uses when you don't specify. **It's also why it's *not* used for deep learning** — it needs accurate gradients, and stochastic minibatch gradients are too noisy for the curvature estimate to be meaningful.
 
+## Seeing Newton's step, and its trap
+<!-- bite: ccaba17f-f1dc-4b00-ab97-36ed6d3f2635 -->
+
+![Left: on ½(x² + 10y²) the Newton step from (10, 1) lands exactly on the minimum in one step while gradient descent zigzags. Right: on x⁴ − 4x² + x, Newton from 0.3, where f″ < 0, climbs to the local maximum at 0.126](../../images/sweep-opt-newton.svg)
+
+Left: for $\tfrac12(x^2 + 10y^2)$, $H = \begin{pmatrix} 1 & 0 \\ 0 & 10 \end{pmatrix}$ and $\nabla f = (10, 10)$ at $(10, 1)$, so $\Delta\mathbf x = -(10, 1)$: one step to the minimum. Right: on $x^4 - 4x^2 + x$ from $0.3$, where $f'' < 0$, Newton goes straight to the maximum at $0.126$. It finds where $\nabla f = 0$, not which kind.
+
 ## Stochastic methods
 <!-- bite: 18afc2c4-ab20-4edc-b9ef-8ee9ea6b9d88 -->
 
@@ -105,6 +126,13 @@ $$f(\mathbf{x}) = \frac{1}{N}\sum_{i=1}^N f_i(\mathbf{x}) \qquad\Longrightarrow\
 **The honest caveat:** Adam sometimes generalises worse than well-tuned SGD with momentum, and **AdamW** (decoupled weight decay) fixes a genuine bug in how Adam interacts with L2 regularisation. → [[machine-learning/08-deep-learning/index|Deep Learning]]
 
 **Learning rate schedules** — warmup, cosine decay, step decay. **Often worth more than the choice of optimiser**, and consistently underrated.
+
+## Seeing SGD win early and stall
+<!-- bite: e60c9dbe-54a8-4d12-8448-00b852bbbba3 -->
+
+![Extra loss against single-point gradients worked out, fitting a line to 1,000 points: after 1,000, full batch is at 0.60 and SGD with batches of 10 at 0.0007; later SGD stalls near 10⁻⁴ and full batch passes it](../../images/sweep-opt-sgd.svg)
+
+Fitting a line to 1,000 points, counting gradients of single points. One full-batch step costs 1,000 of them, and after that its extra loss is still $0.60$. SGD with $|B| = 10$ has taken 100 steps for the same cost and is at $0.0007$. Later SGD stalls at its noise floor, about $10^{-4}$, and full batch passes it. That is why schedules lower the learning rate.
 
 ## Constrained optimisation
 <!-- bite: 8a29ec4b-1ce4-44ea-b9de-ac9175eb7bf2 -->

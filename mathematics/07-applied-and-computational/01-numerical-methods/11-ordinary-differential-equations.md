@@ -28,6 +28,13 @@ $$\ddot{x} + c\dot{x} + kx = 0 \quad\Longrightarrow\quad \begin{cases}\dot{y}_1 
 
 **Which is exactly the [[control-theory/33-state-space-1|state-space form]]** — same conversion, and every solver assumes it.
 
+## Seeing a second-order ODE as a state
+<!-- bite: 9ebe89f6-c705-48cf-97dc-3dad07b7ec94 -->
+
+![x″ + 0.5x′ + 4x = 0 from x = 1 at rest as y₁ = x and y₂ = x′. Left: both against time, a decaying wobble. Right: the point (y₁, y₂) spirals in to (0, 0)](../../images/sweep-ode-system.svg)
+
+$\ddot x + 0.5\dot x + 4x = 0$ from $x = 1$ at rest, rewritten with $y_1 = x$ and $y_2 = \dot x$: $\dot y_1 = y_2$, $\dot y_2 = -0.5y_2 - 4y_1$. On the left, both are plotted against time. On the right, the same solution is one point $(y_1, y_2)$ spiralling in to rest. That point is the state every solver steps forward.
+
 ## Euler's method
 <!-- bite: 19bb60d5-6cc0-40e9-b8fe-757551929c33 -->
 
@@ -46,6 +53,13 @@ $$y_{n+1} = y_n + h\,f(t_n, y_n)$$
 $$y_{n+1} = y_n + h\,f(t_{n+1}, y_{n+1})$$
 
 **$y_{n+1}$ appears on both sides** — you must solve an equation each step, usually with [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding|Newton's method]]. **Much more expensive per step, and unconditionally stable**, which turns out to matter enormously.
+
+## Seeing Euler's two directions
+<!-- bite: 7183bc05-952c-4ca9-979d-186ffe04a748 -->
+
+![y′ = y, y(0) = 1, h = 0.25: forward Euler 1, 1.25, 1.5625, 1.953, 2.441 runs under eᵗ; backward Euler 1.333, 1.778, 2.370, 3.160 runs over; at t = 1 the true value is 2.718. Forward error 0.277 at h = 0.25, 0.152 at h = 0.125](../../images/sweep-ode-euler.svg)
+
+$y' = y$ from $y = 1$ with $h = 0.25$. Forward Euler multiplies by $1 + h = 1.25$ each step and ends at $2.441$, under $e = 2.718$. Backward Euler solves $y_{n+1} = y_n + h\,y_{n+1}$, so it divides by $1 - h$, and ends at $3.160$, over. Halving $h$ takes forward Euler's error from $0.277$ to $0.152$, about half: first order.
 
 ## Runge–Kutta
 <!-- bite: cdc8481a-d239-49b0-a6c0-7cfc9d3fb196 -->
@@ -68,6 +82,13 @@ y_{n+1} &= y_n + \tfrac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)
 
 **The weights $(1,2,2,1)/6$ are Simpson's rule.** RK4 is [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/index|Simpson's quadrature]] applied to the integral form of the ODE — the connection is exact, not an analogy.
 
+## Seeing RK4's four slopes
+<!-- bite: 57c37f66-f57e-4e9e-ac88-9e55bd057311 -->
+
+![One RK4 step on y′ = y from 1 with h = 0.5: slopes k₁ = 1 at the start, k₂ = 1.25 and k₃ = 1.3125 at the middle, k₄ = 1.65625 at the end; the weighted average lands at 1.6484 against the true 1.6487. Over [0, 1] at h = 0.1, Euler is off by 0.12 and RK4 by 2.1 × 10⁻⁶](../../images/sweep-ode-rk4.svg)
+
+One step of $y' = y$ from $1$ with $h = 0.5$: $k_1 = 1$, $k_2 = 1 + 0.25 \cdot 1 = 1.25$, $k_3 = 1 + 0.25 \cdot 1.25 = 1.3125$, $k_4 = 1 + 0.5 \cdot 1.3125 = 1.65625$. Then $y_1 = 1 + \tfrac{0.5}{6}(1 + 2.5 + 2.625 + 1.65625) = 1.6484$, against $e^{0.5} = 1.6487$. Over $[0, 1]$ at $h = 0.1$: Euler is off by $0.12$, RK4 by $2.1 \times 10^{-6}$.
+
 ## Adaptive step size
 <!-- bite: 118023d8-2b21-4f97-a4a6-50bcbe3f04ae -->
 
@@ -85,6 +106,13 @@ $$\text{err} = |y_{n+1}^{(p)} - y_{n+1}^{(p+1)}| \quad\Longrightarrow\quad h_{ne
 > **Adaptive stepping is not an optimisation, it's a correctness feature.** A fixed step small enough for the fastest transient wastes enormous effort during the smooth parts; a step sized for the smooth parts misses the transient entirely. **Let the solver choose.**
 
 **Always set both `rtol` and `atol`.** Relative tolerance handles large values, absolute handles components passing through zero — **a pure relative tolerance is meaningless when a state variable is 0.**
+
+## Seeing the steps adapt
+<!-- bite: 6fb15d8f-9f9c-4825-986a-9a6e2ebb238e -->
+
+![y′ = 50e^(−200(t − 1)²): the solution is flat, rises sharply near t = 1, then is flat again. The solver took 444 steps, 429 of them between 0.8 and 1.2; the step size drops from 0.4 to about 0.0005 at the pulse and grows back](../../images/sweep-ode-adaptive.svg)
+
+$y' = 50e^{-200(t-1)^2}$ is flat except for a sharp pulse at $t = 1$. An embedded first/second-order pair resizes $h$ with the formula above to keep each step's error under $10^{-4}$. It takes 444 steps, and 429 of them fall between $t = 0.8$ and $1.2$. $h$ shrinks from $0.4$ to $0.0005$ and grows back. A fixed $h$ of $0.0005$ would need 3,870 steps.
 
 ## Stiffness
 <!-- bite: 836b1c12-c290-4221-8248-ef93a6b5a2c3 -->
@@ -159,6 +187,13 @@ $$y'' = f(x,y,y'), \qquad y(a)=\alpha,\ y(b)=\beta$$
 **Shooting method** — guess $y'(a)$, integrate as an IVP, and root-find on the mismatch at $b$. **Simple, reuses your IVP solver**, and it can be unstable for sensitive problems.
 
 **Finite differences / collocation** — discretise the whole domain and solve the resulting system simultaneously. **More robust**, and it's what `scipy.integrate.solve_bvp` does. → [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|PDEs]]
+
+## Seeing the shooting method
+<!-- bite: f2801792-e7bd-481a-a710-b2659cc89eec -->
+
+![y″ = 6x, y(0) = 0, y(1) = 2: starting slope 0 ends at 1, slope 2 ends at 3, and the secant correction slope 1 ends exactly at 2, along y = x³ + x](../../images/sweep-ode-shooting.svg)
+
+$y'' = 6x$ with $y(0) = 0$ and $y(1) = 2$. Guess $y'(0) = 0$, integrate, and you land at $1$, too low. Guess $2$ and you land at $3$, too high. One secant step on the miss gives $2 - (3 - 2)\cdot\tfrac{2 - 0}{3 - 1} = 1$, which lands exactly on $2$. The path is $y = x^3 + x$.
 
 ## Practical notes
 <!-- bite: 83898ea7-31c7-413c-afba-66eeb5036b75 -->

@@ -88,6 +88,13 @@ $$
 
 **That limit is the definition of the integral**, and it is the line a computer cannot follow.
 
+## Seeing the strips
+<!-- bite: b06cfc2e-96a5-4eb2-9cc9-7ee613ea7224 -->
+
+![f(x) = 0.5x² + 1 from 0 to 3 cut into 6 strips of width Δx = 0.5, each as tall as f at its sample point x₁ = 0.5 to x₆ = 3. The strips add to 8.6875; with 60 strips 7.6131, with 600 strips 7.5113; the true area is 7.5](../../../images/sweep-riemann-general.svg)
+
+A fresh integral, $\int_0^3 (0.5x^2 + 1)\,dx$, with $n = 6$. The step is $\Delta x = \frac{3 - 0}{6} = 0.5$ and the sample points are $x_i = 0 + 0.5i$: $0.5, 1, \ldots, 3$. Each strip is $f(x_i)$ tall and $\Delta x$ wide, and the six add to $8.6875$. The true area is $7.5$. With $60$ strips the sum is $7.6131$, and with $600$ it is $7.5113$: that is the limit closing in.
+
 ## 3. A worked example, all the way through
 <!-- bite: 41a8b465-7913-48c9-a3a5-1143d392b497 -->
 
@@ -149,6 +156,13 @@ Exactly right, first time, with only nine strips. That happens because $f(x) = x
 
 > [!TIP]
 > **Predict before running the lab.** The left rule gave $45$ and the right rule gave $54$ on this increasing function. What would the **midpoint** rule give — taking the height at the centre of each strip? And would you expect it to be better or worse than the trapezoidal rule on a curve like $f(x) = x^2$? Decide both before opening the answers.
+
+## Seeing left, right and trapezoid
+<!-- bite: 35d67dbc-d1e1-4368-a0ce-09d74da43b75 -->
+
+![Three panels for f(x) = x from 1 to 10 with nine strips of width 1: left rectangles sit under the line (45), right rectangles poke above it (54), trapezoids match it exactly (49.5)](../../../images/sweep-riemann-three-rules.svg)
+
+The three sums from this section, drawn. Left rectangles (blue) each take the height at their start and sit under the line: $45$. Right rectangles (orange) take the height at their end and poke above it: $54$. The trapezoids (green) join both ends with a slanted top that lies exactly on the line: $49.5$.
 
 ## 4. Which rule, and how fast each one converges
 <!-- bite: 684f9ebe-759e-4c1f-89e4-84942d0a860e -->

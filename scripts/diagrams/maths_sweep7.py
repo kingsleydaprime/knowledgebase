@@ -10,9 +10,11 @@ Output: mathematics/images/sweep-num-*, sweep-root-*, sweep-ls-*, sweep-eig-*, s
 
 Batch 7a (2026-12-09): why numerical methods, floating point, root finding, linear systems,
 eigenvalues, interpolation.
+Batch 7b (2026-12-09): Riemann sums, quadrature, ODEs, PDEs, optimisation, practice exercises.
 """
 import math
 import os
+import random
 import sys
 from fractions import Fraction as Fr
 
@@ -1039,6 +1041,678 @@ def interp_least_squares():
     s.save('sweep-interp-least-squares.svg', OUT)
 
 
+
+# ---------------- 10 Numerical integration ----------------
+
+def riemann_general():
+    f = lambda x: 0.5 * x * x + 1                            # noqa: E731
+    a, b, n = 0.0, 3.0, 6
+    dx = (b - a) / n
+    xs = [a + i * dx for i in range(1, n + 1)]
+    total = sum(f(x) * dx for x in xs)
+    exact = 0.5 * b ** 3 / 3 + b
+    assert dx == 0.5 and xs == [0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+    assert close(total, 8.6875, 1e-12) and close(exact, 7.5, 1e-12)
+    more = {m: sum(f(a + i * (b - a) / m) * (b - a) / m for i in range(1, m + 1)) for m in (6, 60, 600)}
+    assert close(more[60], 7.6131, 1e-4) and close(more[600], 7.5113, 1e-4)
+    s = Svg(660, 320, 'The general discrete form on f(x) = 0.5x² + 1 from 0 to 3, with n = 6. Δx = (3 − 0)/6 = 0.5 and '
+                      'the sample points are xᵢ = 0 + 0.5i: 0.5, 1, 1.5, 2, 2.5, 3. Each strip has height f(xᵢ) and '
+                      'width Δx; the six areas add to 8.6875, against the true 7.5. With 60 strips the sum is 7.6131, '
+                      'with 600 it is 7.5113: closing in on 7.5 as n grows')
+    pl = Plot(s, 60, 270, 360, 220, (0, 3.3), (0, 6))
+    pl.axes([0, 1, 2, 3], [0, 2, 4, 6])
+    for x in xs:
+        s.rect(pl.X(x - dx), pl.Y(f(x)), pl.X(x) - pl.X(x - dx), pl.Y(0) - pl.Y(f(x)), BLUE, stroke=BLUE, opacity=0.18)
+        pl.dot(x, f(x), RED, 4)
+    pl.curve(f, INK, 0, 3.2)
+    for i, x in enumerate(xs):
+        s.text(pl.X(x), pl.Y(0) + 32, f'x{"₁₂₃₄₅₆"[i]}', 11, RED, 'middle', 'bold')
+    y = pl.Y(0) - 8
+    s.line(pl.X(1.0), y, pl.X(1.5), y, ORANGE, 2)
+    s.text(pl.X(1.25), y - 6, 'Δx', 12, ORANGE, 'middle', 'bold')
+    s.text(240, 30, 'height f(xᵢ) × width Δx, added up', 13, INK, 'middle', 'bold')
+    s.text(460, 90, 'Δx = (3 − 0)/6 = 0.5', 13, ORANGE, 'start', 'bold')
+    s.text(460, 115, 'xᵢ = 0 + 0.5i', 13, RED, 'start', 'bold')
+    s.text(460, 160, 'sum of the strips', 13, INK, 'start', 'bold')
+    for i, (m, v) in enumerate(more.items()):
+        s.text(470, 186 + i * 22, f'n = {m}:  {v:.4f}', 12, BLUE, 'start')
+    s.text(460, 262, 'true area 7.5', 13, GREEN, 'start', 'bold')
+    s.save('sweep-riemann-general.svg', OUT)
+
+
+def riemann_three_rules():
+    f = lambda x: x                                          # noqa: E731
+    left = sum(f(x) for x in range(1, 10))
+    right = sum(f(x) for x in range(2, 11))
+    trap = sum((f(x) + f(x + 1)) / 2 for x in range(1, 10))
+    assert (left, right, trap) == (45, 54, 49.5)
+    s = Svg(680, 290, 'Three rules on f(x) = x from 1 to 10 with nine strips of width 1. Left: each strip takes the '
+                      'height at its start, every strip sits under the line, total 45. Right: the height at its end, '
+                      'every strip pokes above, total 54. Trapezoid: the slanted top joins both ends and matches the '
+                      'line exactly, total 49.5, the true area')
+    rules = [('left: 45 (under)', BLUE, lambda x: [(x, f(x)), (x + 1, f(x))]),
+             ('right: 54 (over)', ORANGE, lambda x: [(x, f(x + 1)), (x + 1, f(x + 1))]),
+             ('trapezoid: 49.5 (exact)', GREEN, lambda x: [(x, f(x)), (x + 1, f(x + 1))])]
+    for k, (ttl, col, top) in enumerate(rules):
+        pl = Plot(s, 30 + k * 220, 240, 190, 180, (0.5, 10.5), (0, 11))
+        pl.axes([1, 10], [0, 10])
+        for x in range(1, 10):
+            (x0, y0), (x1, y1) = top(x)
+            d = (f'M {pl.X(x0):.1f} {pl.Y(0):.1f} L {pl.X(x0):.1f} {pl.Y(y0):.1f} '
+                 f'L {pl.X(x1):.1f} {pl.Y(y1):.1f} L {pl.X(x1):.1f} {pl.Y(0):.1f} Z')
+            s.add(f'<path d="{d}" fill="{col}" fill-opacity="0.22" stroke="{col}" stroke-width="1"/>')
+        pl.curve(f, INK, 1, 10, 2, 2)
+        s.text(125 + k * 220, 40, ttl, 13, col, 'middle', 'bold')
+    s.text(340, 280, 'true area 49.5: f(x) = x is increasing, so left is under and right is over', 12, GREY)
+    s.save('sweep-riemann-three-rules.svg', OUT)
+
+
+def quad_gauss():
+    f = lambda x: x ** 3 + x * x + 1                         # noqa: E731
+    exact = Fr(8, 3)                                         # 0 + 2/3 + 2
+    g = 1 / math.sqrt(3)
+    gauss = f(-g) + f(g)
+    trap = (f(-1) + f(1)) * 2 / 2
+    assert close(gauss, float(exact), 1e-12) and trap == 4
+    # 2 points are exact up to degree 3, not degree 4
+    assert close(2 * (1 / 9), 2 / 9, 1e-15) and abs(2 * g ** 4 - 2 / 5) > 0.1
+    s = Svg(640, 300, 'Two-point Gaussian quadrature on f(x) = x³ + x² + 1 from −1 to 1, true area 8/3 = 2.667. '
+                      'Gauss samples at x = ±1/√3 = ±0.577 with weights 1 and 1, giving f(−0.577) + f(0.577) = 2.667, '
+                      'exact. The trapezoid rule with the same two evaluations, at the ends −1 and 1, gives 4')
+    pl = Plot(s, 60, 250, 300, 200, (-1.2, 1.2), (0, 3.4))
+    pl.axes([-1, -0.577, 0, 0.577, 1], [0, 1, 2, 3], 'x')
+    for xi in (-g, g):
+        x0 = -1 if xi < 0 else 0
+        s.rect(pl.X(x0), pl.Y(f(xi)), pl.X(x0 + 1) - pl.X(x0), pl.Y(0) - pl.Y(f(xi)), GREEN, stroke=GREEN, opacity=0.2)
+        pl.dot(xi, f(xi), GREEN, 6)
+    poly(pl, [(-1, f(-1)), (1, f(1))], ORANGE, 2, '6 4')
+    pl.dot(-1, f(-1), ORANGE, 5)
+    pl.dot(1, f(1), ORANGE, 5)
+    pl.curve(f, INK, -1.1, 1.1)
+    s.text(210, 34, 'two evaluations each', 13, INK, 'middle', 'bold')
+    s.text(400, 90, 'true area: 8/3 = 2.667', 13, INK, 'start', 'bold')
+    s.text(400, 130, 'Gauss, x = ±1/√3, weights 1:', 12, GREEN, 'start', 'bold')
+    s.text(400, 150, f'{f(-g):.3f} + {f(g):.3f} = {gauss:.3f}  exact', 12, GREEN, 'start')
+    s.text(400, 190, 'Trapezoid, x = ±1:', 12, ORANGE, 'start', 'bold')
+    s.text(400, 210, f'(2/2)·({f(-1):g} + {f(1):g}) = {trap:g}', 12, ORANGE, 'start')
+    s.text(400, 250, 'n = 2 points: exact to degree 3', 12, GREY, 'start')
+    s.save('sweep-quad-gauss.svg', OUT)
+
+
+def quad_monte_carlo():
+    rng = random.Random(7)
+    pts = [(rng.random(), rng.random()) for _ in range(400)]
+    inside = sum(1 for x, y in pts if x * x + y * y < 1)
+    est = 4 * inside / len(pts)
+    rng = random.Random(7)
+    rms = {}
+    for N in (10, 100, 1000, 10000, 100000):
+        errs = []
+        for _ in range(20):
+            hit = sum(1 for _ in range(N) if rng.random() ** 2 + rng.random() ** 2 < 1)
+            errs.append((4 * hit / N - math.pi) ** 2)
+        rms[N] = math.sqrt(sum(errs) / 20)
+    slope = (math.log10(rms[100000]) - math.log10(rms[10])) / 4
+    assert close(slope, -0.5, 0.06) and close(rms[100000], 0.0032, 0.0002)
+    assert close(est, 3.14, 0.12)
+    s = Svg(660, 310, f'Monte Carlo estimate of π: drop random points in the unit square and count the share inside the '
+                      f'quarter circle; 4 × that share estimates π. With these 400 points it gives {est:.2f}. Right: the '
+                      f'typical error, measured over 20 runs, against the number of points on log scales: 0.55 at 10 '
+                      f'points, 0.0032 at 100,000. The line falls by 10× for every 100× more points, a slope of −1/2')
+    pl = Plot(s, 40, 270, 220, 220, (0, 1), (0, 1))
+    s.rect(pl.X(0), pl.Y(1), 220, 220, 'none', stroke=INK, width=1.5)
+    s.path(f'M {pl.X(0)} {pl.Y(1)} A 220 220 0 0 1 {pl.X(1)} {pl.Y(0)}', PURPLE, 2)
+    for x, y in pts:
+        s.circle(pl.X(x), pl.Y(y), 2.2, GREEN if x * x + y * y < 1 else ORANGE)
+    s.text(150, 36, f'{inside} of 400 inside: π ≈ 4 × {inside}/400 = {est:.2f}', 12, INK, 'middle', 'bold')
+    pr = Plot(s, 380, 260, 250, 200, (0.7, 5.3), (-3, 0))
+    pr.axes()
+    s.text(pr.x0 - 10, pr.y0 - pr.h - 14, 'typical error', 12, INK, 'start')
+    xticks(pr, [1, 2, 3, 4, 5], ['10', '10²', '10³', '10⁴', '10⁵'])
+    yticks(pr, [0, -1, -2, -3], ['1', '0.1', '0.01', '0.001'])
+    pts2 = [(math.log10(N), math.log10(e)) for N, e in rms.items()]
+    poly(pr, pts2, BLUE, 2.5)
+    for px, py in pts2:
+        pr.dot(px, py, BLUE, 5)
+    s.text(505, 300, 'points N', 12, INK)
+    s.text(505, 30, 'error ∝ N^(−1/2): 100× points, 10× better', 12, BLUE, 'middle', 'bold')
+    s.save('sweep-quad-monte-carlo.svg', OUT)
+
+
+def quad_central_diff():
+    x = 1.0
+    fe, ce = {}, {}
+    for k in range(1, 17):
+        h = 10.0 ** -k
+        fe[k] = abs((math.sin(x + h) - math.sin(x)) / h - math.cos(x))
+        ce[k] = abs((math.sin(x + h) - math.sin(x - h)) / (2 * h) - math.cos(x))
+    bf, bc = min(fe, key=fe.get), min(ce, key=ce.get)
+    assert bf == 8 and bc == 5 and close(ce[5], 1.1e-11, 0.1e-11)
+    assert close(EPS ** (1 / 3), 6.1e-6, 0.1e-6)
+    s = Svg(620, 330, 'Central against forward difference for the slope of sin x at x = 1, measured for h = 10⁻¹ to '
+                      '10⁻¹⁶. The central difference (f(x + h) − f(x − h))/2h falls twice as steeply, as O(h²), and '
+                      'is best at h = 10⁻⁵ with error 1.1 × 10⁻¹¹, near the cube root of ε. The forward difference is '
+                      'best at h = 10⁻⁸ with error 3 × 10⁻⁹. Below their best, rounding takes over for both')
+    pl = Plot(s, 80, 275, 500, 225, (0.5, 16.5), (-12, 0.5))
+    pl.axes(xl='h  (smaller to the right)', yl='error in the slope')
+    xticks(pl, [1, 4, 8, 12, 16], ['10⁻¹', '10⁻⁴', '10⁻⁸', '10⁻¹²', '10⁻¹⁶'])
+    yticks(pl, [0, -3, -6, -9, -12], ['1', '10⁻³', '10⁻⁶', '10⁻⁹', '10⁻¹²'])
+    for d, col, best, name in [(fe, GREY, bf, 'forward, O(h)'), (ce, GREEN, bc, 'central, O(h²)')]:
+        poly(pl, [(k, math.log10(d[k])) for k in range(1, 17)], col, 2)
+        for k in range(1, 17):
+            pl.dot(k, math.log10(d[k]), col, 6 if k == best else 3.5)
+    s.text(pl.X(5) + 12, pl.Y(math.log10(ce[5])) + 4, 'central best: h = 10⁻⁵, error 1.1 × 10⁻¹¹', 12, GREEN, 'start', 'bold')
+    s.text(pl.X(8) - 4, pl.Y(math.log10(fe[8])) - 16, 'forward best: h = 10⁻⁸', 12, GREY, 'end', 'bold')
+    s.text(310, 22, 'Measured: slope of sin x at x = 1', 13, INK, 'middle', 'bold')
+    s.save('sweep-quad-central-diff.svg', OUT)
+
+
+# ---------------- 11 Ordinary differential equations ----------------
+
+def rk4_step(f, t, y, h):
+    k1 = f(t, y)
+    k2 = f(t + h / 2, [a + h * b / 2 for a, b in zip(y, k1)])
+    k3 = f(t + h / 2, [a + h * b / 2 for a, b in zip(y, k2)])
+    k4 = f(t + h, [a + h * b for a, b in zip(y, k3)])
+    return [a + h / 6 * (p + 2 * q + 2 * r + w) for a, p, q, r, w in zip(y, k1, k2, k3, k4)]
+
+
+def ode_system():
+    c, k = 0.5, 4.0
+    f = lambda t, y: [y[1], -c * y[1] - k * y[0]]            # noqa: E731
+    h, y, traj = 0.01, [1.0, 0.0], [(0.0, 1.0, 0.0)]
+    for i in range(1000):
+        y = rk4_step(f, i * h, y, h)
+        traj.append(((i + 1) * h, y[0], y[1]))
+    wd = math.sqrt(k - c * c / 4)
+    exact = lambda t: math.exp(-c * t / 2) * (math.cos(wd * t) + c / 2 / wd * math.sin(wd * t))  # noqa: E731
+    assert close(wd, 1.9843, 1e-4) and close(traj[500][1], exact(5), 1e-8)
+    s = Svg(660, 300, 'The spring-damper x″ + 0.5x′ + 4x = 0 from x = 1 at rest, rewritten as two first-order '
+                      'equations: y₁ = x (position) and y₂ = x′ (velocity), with y₁′ = y₂ and y₂′ = −0.5y₂ − 4y₁. Left: '
+                      'both against time, a decaying wobble. Right: the same solution as one point (y₁, y₂) moving in '
+                      'the plane, spiralling in to rest at (0, 0). Every ODE solver steps a state like this')
+    pl = Plot(s, 50, 240, 300, 180, (0, 10), (-2.2, 1.2))
+    pl.axes([0, 5, 10], [-2, -1, 0, 1])
+    s.line(pl.X(0), pl.Y(0), pl.X(10), pl.Y(0), LIGHT, 1)
+    poly(pl, [(t, x) for t, x, _ in traj], BLUE, 2.2)
+    poly(pl, [(t, v) for t, _, v in traj], ORANGE, 2.2)
+    s.text(200, 36, 'y₁ = x (blue), y₂ = x′ (orange)', 13, INK, 'middle', 'bold')
+    pr = Plot(s, 420, 250, 200, 200, (-1.2, 1.2), (-2.2, 1.6))
+    s.line(pr.X(-1.2), pr.Y(0), pr.X(1.2), pr.Y(0), LIGHT, 1)
+    s.line(pr.X(0), pr.Y(-2.2), pr.X(0), pr.Y(1.6), LIGHT, 1)
+    poly(pr, [(x, v) for _, x, v in traj], PURPLE, 2)
+    pr.dot(1, 0, RED, 5)
+    s.text(pr.X(1) - 4, pr.Y(0) - 10, 'start (1, 0)', 11, RED, 'end', 'bold')
+    s.text(520, 36, 'the state (y₁, y₂) spirals in', 13, INK, 'middle', 'bold')
+    s.text(520, 280, 'y₁ across, y₂ up', 12, GREY)
+    s.text(200, 284, 'time t →     y₁′ = y₂,  y₂′ = −0.5y₂ − 4y₁', 12, GREY)
+    s.save('sweep-ode-system.svg', OUT)
+
+
+def ode_euler():
+    h, n = 0.25, 4
+    fwd = [(1 + h) ** i for i in range(n + 1)]
+    back = [(1 / (1 - h)) ** i for i in range(n + 1)]
+    assert fwd[1] == 1.25 and close(fwd[4], 2.4414, 1e-4) and close(back[4], 3.1605, 1e-4)
+    e1 = math.e - fwd[4]
+    e2 = math.e - (1 + 0.125) ** 8
+    assert close(e1, 0.2769, 1e-4) and close(e2, 0.1525, 1e-4) and close(e1 / e2, 1.82, 0.01)
+    s = Svg(640, 310, 'Euler\'s method on y′ = y, y(0) = 1, with step h = 0.25, against the true curve eᵗ. Forward Euler '
+                      'follows the slope at the start of each step: 1, 1.25, 1.5625, 1.953, 2.441, under the true '
+                      'e = 2.718 at t = 1. Backward Euler uses the slope at the end, y(n+1) = y(n)/(1 − h): 1.333, '
+                      '1.778, 2.370, 3.160, over it. Halving h cuts forward Euler\'s error from 0.277 to 0.152: first order')
+    pl = Plot(s, 60, 260, 330, 220, (0, 1.05), (0.8, 3.3))
+    pl.axes([0, 0.25, 0.5, 0.75, 1], [1, 2, 3], 't')
+    pl.curve(math.exp, INK, 0, 1.03)
+    ts = [i * h for i in range(n + 1)]
+    poly(pl, list(zip(ts, fwd)), BLUE, 2.2)
+    poly(pl, list(zip(ts, back)), ORANGE, 2.2)
+    for tt, a, b in zip(ts, fwd, back):
+        pl.dot(tt, a, BLUE, 4)
+        pl.dot(tt, b, ORANGE, 4)
+    s.text(pl.X(1) + 6, pl.Y(math.e) + 4, 'e = 2.718', 11, INK, 'start', 'bold')
+    s.text(pl.X(1) + 6, pl.Y(fwd[4]) + 8, '2.441', 11, BLUE, 'start', 'bold')
+    s.text(pl.X(1) + 6, pl.Y(back[4]) + 4, '3.160', 11, ORANGE, 'start', 'bold')
+    s.text(225, 30, 'y′ = y, h = 0.25', 13, INK, 'middle', 'bold')
+    s.text(440, 80, 'forward: slope at the start', 12, BLUE, 'start', 'bold')
+    s.text(440, 100, 'yₙ₊₁ = yₙ + h·yₙ  (under)', 12, BLUE, 'start')
+    s.text(440, 140, 'backward: slope at the end', 12, ORANGE, 'start', 'bold')
+    s.text(440, 160, 'yₙ₊₁ = yₙ/(1 − h)  (over)', 12, ORANGE, 'start')
+    s.text(440, 210, 'forward error at t = 1:', 12, INK, 'start', 'bold')
+    s.text(440, 230, f'h = 0.25: {e1:.3f}', 12, INK, 'start')
+    s.text(440, 250, f'h = 0.125: {e2:.3f}  (÷{e1 / e2:.1f})', 12, INK, 'start')
+    s.save('sweep-ode-euler.svg', OUT)
+
+
+def ode_rk4():
+    f = lambda t, y: [y[0]]                                  # noqa: E731
+    h = 0.5
+    k1, k2, k3, k4 = 1.0, 1 + h * 1.0 / 2, 1 + h * 1.25 / 2, 1 + h * 1.3125
+    assert (k1, k2, k3, k4) == (1.0, 1.25, 1.3125, 1.65625)
+    y1 = 1 + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+    assert close(y1, 1.6484375, 1e-12) and rk4_step(f, 0, [1.0], h)[0] == y1
+    assert close(math.exp(0.5) - y1, 0.00028, 0.00001)
+    errs = {}
+    for hh in (0.1, 0.05):
+        y = [1.0]
+        for i in range(round(1 / hh)):
+            y = rk4_step(f, i * hh, y, hh)
+        errs[hh] = math.e - y[0]
+    assert close(errs[0.1], 2.08e-6, 0.01e-6) and close(errs[0.1] / errs[0.05], 15.3, 0.1)
+    s = Svg(660, 320, 'One RK4 step on y′ = y from y = 1 with h = 0.5. It samples four slopes: k₁ = 1 at the start, '
+                      'k₂ = 1.25 and k₃ = 1.3125 at the middle, k₄ = 1.65625 at the end, and averages them with '
+                      'weights 1, 2, 2, 1. The step lands at 1.6484, against the true e^0.5 = 1.6487. Over t = 0 to 1 '
+                      'with h = 0.1, RK4\'s error is 2.1 × 10⁻⁶ where Euler\'s is 0.12; halving h divides it by about 16')
+    pl = Plot(s, 60, 270, 330, 220, (-0.05, 0.6), (0.9, 1.75))
+    pl.axes([0, 0.25, 0.5], [1, 1.25, 1.5], 't')
+    pl.curve(math.exp, INK, 0, 0.58)
+    probes = [(0, 1.0, k1, 'k₁ = 1'), (0.25, 1 + 0.25 * k1, k2, 'k₂ = 1.25'), (0.25, 1 + 0.25 * k2, k3, 'k₃ = 1.3125'),
+              (0.5, 1 + 0.5 * k3, k4, 'k₄ = 1.65625')]
+    cols = [BLUE, ORANGE, ORANGE, PURPLE]
+    for (tt, yy, kk, lab), col in zip(probes, cols):
+        poly(pl, [(tt - 0.06, yy - 0.06 * kk), (tt + 0.06, yy + 0.06 * kk)], col, 3)
+        pl.dot(tt, yy, col, 4)
+    s.text(pl.X(0) + 8, pl.Y(1.0) + 18, 'k₁ = 1', 11, BLUE, 'start', 'bold')
+    s.text(pl.X(0.25) + 10, pl.Y(1.125) + 16, 'k₂ = 1.25', 11, ORANGE, 'start', 'bold')
+    s.text(pl.X(0.25) - 10, pl.Y(1.3125) - 12, 'k₃ = 1.3125', 11, ORANGE, 'end', 'bold')
+    s.text(pl.X(0.5) - 10, pl.Y(1.65625) - 4, 'k₄ = 1.656', 11, PURPLE, 'end', 'bold')
+    pl.dot(0.5, y1, GREEN, 6)
+    s.text(pl.X(0.5) + 10, pl.Y(y1) + 18, 'lands at 1.6484', 11, GREEN, 'start', 'bold')
+    s.text(225, 30, 'four slopes, weights 1, 2, 2, 1', 13, INK, 'middle', 'bold')
+    s.text(440, 80, 'yₙ₊₁ = 1 + 0.5/6 × (1 + 2·1.25', 12, INK, 'start')
+    s.text(440, 100, '          + 2·1.3125 + 1.65625)', 12, INK, 'start')
+    s.text(440, 120, '     = 1.6484   (true 1.6487)', 12, GREEN, 'start', 'bold')
+    s.text(440, 170, 'error at t = 1, h = 0.1:', 12, INK, 'start', 'bold')
+    s.text(440, 192, 'Euler  0.12', 12, BLUE, 'start')
+    s.text(440, 212, f'RK4    {errs[0.1]:.1e}'.replace('e-06', ' × 10⁻⁶'), 12, GREEN, 'start')
+    s.text(440, 252, f'h = 0.05: RK4 error ÷ {errs[0.1] / errs[0.05]:.0f}', 12, GREY, 'start')
+    s.save('sweep-ode-rk4.svg', OUT)
+
+
+def ode_adaptive():
+    g = lambda t: 50 * math.exp(-200 * (t - 1) ** 2)         # noqa: E731
+    exact = lambda t: 25 * math.sqrt(math.pi / 200) * (math.erf(math.sqrt(200) * (t - 1)) + math.erf(math.sqrt(200)))  # noqa: E731,E501
+    t, y, h, tol = 0.0, 0.0, 0.1, 1e-4
+    st = [(0.0, 0.0, None)]
+    while t < 2 - 1e-12:
+        h = min(h, 2 - t)
+        k1, k2 = g(t), g(t + h)
+        err = abs(h / 2 * (k2 - k1))
+        if err <= tol:
+            t += h
+            y += h / 2 * (k1 + k2)
+            st.append((t, y, h))
+        h = min(0.5, h * min(4, max(0.2, 0.9 * (tol / max(err, 1e-16)) ** 0.5)))
+    steps = st[1:]
+    hmin, hmax = min(x[2] for x in steps), max(x[2] for x in steps)
+    near = sum(1 for x in steps if 0.8 < x[0] < 1.2)
+    assert len(steps) == 444 and near == 429
+    assert close(hmin, 0.00052, 0.00001) and close(hmax, 0.4, 1e-9)
+    assert math.ceil(2 / hmin) == 3870 and abs(y - exact(2)) < 2e-4
+    s = Svg(660, 330, 'Adaptive step size on y′ = 50e^(−200(t − 1)²), which is flat except for a sharp pulse at t = 1. '
+                      'The solver compares a first- and second-order step and resizes h to keep the difference under '
+                      '10⁻⁴. Of its 444 steps, 429 fall between t = 0.8 and 1.2; steps there are as small as 0.0005, '
+                      'and out on the flat parts they grow to 0.4. A fixed step of 0.0005 would need 3,870 steps')
+    pl = Plot(s, 70, 160, 540, 110, (0, 2), (0, 6.6))
+    pl.axes([0, 0.5, 1, 1.5, 2], [0, 3, 6], yl='y')
+    pl.curve(exact, INK, 0, 2, 400, 2)
+    for tt, yy, _ in st:
+        pl.dot(tt, yy, BLUE, 2.2)
+    s.text(340, 30, 'Steps bunch up where the solution changes fast', 13, INK, 'middle', 'bold')
+    pb = Plot(s, 70, 300, 540, 90, (0, 2), (-3.5, 0))
+    pb.axes(yl='step size h')
+    xticks(pb, [0, 0.5, 1, 1.5, 2], ['0', '0.5', '1', '1.5', 't = 2'])
+    yticks(pb, [0, -1, -2, -3], ['1', '0.1', '0.01', '0.001'])
+    poly(pb, [(tt, math.log10(hh)) for tt, _, hh in steps], ORANGE, 1.8)
+    s.text(pb.X(0.25), pb.Y(math.log10(0.4)) + 22, 'h = 0.4', 11, ORANGE, 'middle', 'bold')
+    s.text(pb.X(1.12), pb.Y(-2.9), 'h ≈ 0.0005', 11, ORANGE, 'start', 'bold')
+    s.save('sweep-ode-adaptive.svg', OUT)
+
+
+def ode_shooting():
+    f = lambda x, y: [y[1], 6 * x]                           # noqa: E731
+
+    def shoot(slope):
+        y, h, pts = [0.0, slope], 0.01, [(0.0, 0.0)]
+        for i in range(100):
+            y = rk4_step(f, i * h, y, h)
+            pts.append(((i + 1) * h, y[0]))
+        return pts
+    ends = {s_: shoot(s_)[-1][1] for s_ in (0.0, 2.0)}
+    assert close(ends[0.0], 1, 1e-12) and close(ends[2.0], 3, 1e-12)
+    s_new = 2.0 - (ends[2.0] - 2) * (2.0 - 0.0) / (ends[2.0] - ends[0.0])
+    assert close(s_new, 1.0, 1e-12)
+    hit = shoot(s_new)
+    assert close(hit[-1][1], 2, 1e-12) and all(close(yy, xx ** 3 + xx, 1e-12) for xx, yy in hit)
+    s = Svg(640, 310, 'The shooting method on y″ = 6x with y(0) = 0 and y(1) = 2. Guess the starting slope and '
+                      'integrate: slope 0 ends at y(1) = 1, too low; slope 2 ends at 3, too high. A secant step on the '
+                      'miss gives slope 2 − (3 − 2) × 2/(3 − 1) = 1, which ends exactly at 2. That path is y = x³ + x')
+    pl = Plot(s, 60, 260, 340, 220, (0, 1.1), (0, 3.3))
+    pl.axes([0, 0.5, 1], [0, 1, 2, 3], 'x', 'y')
+    for sl, col in [(0.0, ORANGE), (2.0, PURPLE), (1.0, GREEN)]:
+        pts = shoot(sl)
+        poly(pl, pts, col, 2.5 if sl == 1.0 else 2, None if sl == 1.0 else '6 4')
+        s.text(pl.X(1) + 8, pl.Y(pts[-1][1]) + 4, f'slope {sl:g} → {pts[-1][1]:g}', 12, col, 'start', 'bold')
+    pl.dot(1, 2, RED, 7)
+    pl.dot(0, 0, INK, 5)
+    s.text(pl.X(1) - 10, pl.Y(2) - 12, 'target y(1) = 2', 11, RED, 'end', 'bold')
+    s.text(230, 30, 'guess the slope, fire, correct', 13, INK, 'middle', 'bold')
+    s.text(470, 230, 'secant on the miss:', 12, INK, 'start', 'bold')
+    s.text(470, 250, '2 − 1 × 2/2 = 1', 12, GREEN, 'start')
+    s.text(470, 270, 'exact path y = x³ + x', 12, GREY, 'start')
+    s.save('sweep-ode-shooting.svg', OUT)
+
+
+# ---------------- 12 Partial differential equations ----------------
+
+def pde_stencil():
+    dx = 0.5
+    est = (math.sin(1.5) - 2 * math.sin(1) + math.sin(0.5)) / dx ** 2
+    assert close(est, -0.8241, 1e-4) and close(-math.sin(1), -0.8415, 1e-4)
+    r = 0.25
+    u = [0, 0.2, 1.0, 0.4, 0]
+    new = u[2] + r * (u[3] - 2 * u[2] + u[1])
+    assert close(new, 0.65, 1e-12)
+    s = Svg(660, 310, 'Finite differences. Left: the second derivative of sin x at x = 1 from three grid points 0.5 '
+                      'apart: (sin 1.5 − 2 sin 1 + sin 0.5)/0.5² = −0.824, against the true −sin 1 = −0.841. Right: one '
+                      'explicit heat-equation update on a space–time grid. The new value at i comes from three old '
+                      'values with weights r, 1 − 2r, r. With r = 0.25 and old values 0.2, 1.0, 0.4 it is 1.0 + 0.25 × '
+                      '(0.4 − 2 + 0.2) = 0.65')
+    pl = Plot(s, 50, 250, 260, 190, (0, 2), (0, 1.1))
+    pl.axes([0.5, 1, 1.5], [0, 0.5, 1])
+    pl.curve(math.sin, INK, 0, 2)
+    for x, w in [(0.5, '+1'), (1.0, '−2'), (1.5, '+1')]:
+        pl.dot(x, math.sin(x), BLUE, 6)
+        s.text(pl.X(x), pl.Y(math.sin(x)) - 12, w, 13, BLUE, 'middle', 'bold')
+    s.text(180, 36, 'weights 1, −2, 1, divided by Δx²', 13, INK, 'middle', 'bold')
+    s.text(180, 295, 'gives −0.824 (true −0.841)', 12, BLUE, 'middle', 'bold')
+    X = lambda i: 380 + i * 60                               # noqa: E731
+    for j, lab in [(0, 'time n'), (1, 'time n + 1')]:
+        yy = 210 - j * 100
+        s.line(X(0), yy, X(4), yy, GREY, 1)
+        s.text(X(4) + 14, yy + 4, lab, 12, GREY, 'start')
+        for i in range(5):
+            s.circle(X(i), yy, 4, LIGHT, GREY)
+    for i, w in [(1, 'r'), (2, '1 − 2r'), (3, 'r')]:
+        s.circle(X(i), 210, 7, ORANGE)
+        s.text(X(i), 236, f'{u[i]:g}', 12, ORANGE, 'middle', 'bold')
+        s.text(X(i), 254, w, 11, GREY)
+        arrow(s, X(i), 202, X(2), 120, ORANGE, 1.5)
+    s.circle(X(2), 110, 8, GREEN)
+    s.text(X(2), 92, f'{new:g}', 13, GREEN, 'middle', 'bold')
+    s.text(X(2), 36, 'one explicit heat step, r = 0.25', 13, INK, 'middle', 'bold')
+    s.text(X(2), 290, 'x →', 12, GREY)
+    s.save('sweep-pde-stencil.svg', OUT)
+
+
+def pde_cfl():
+    N = 21
+
+    def heat(r, steps):
+        u = [min(i, N - 1 - i) / ((N - 1) / 2) for i in range(N)]
+        out = {0: u}
+        for st in range(1, steps + 1):
+            u = [0] + [u[i] + r * (u[i + 1] - 2 * u[i] + u[i - 1]) for i in range(1, N - 1)] + [0]
+            out[st] = u
+        return out
+    ok, bad = heat(0.4, 50), heat(0.6, 50)
+    mx = lambda u: max(abs(v) for v in u)                    # noqa: E731
+    assert close(mx(ok[50]), 0.496, 0.001) and all(mx(ok[i + 1]) <= mx(ok[i]) + 1e-12 for i in range(50))
+    assert close(mx(bad[25]), 19.5, 0.1) and close(mx(bad[50]), 60730, 1)
+    s = Svg(660, 310, 'The explicit heat equation on a rod with 21 grid points, starting from a tent shape, at two '
+                      'values of r = αΔt/Δx². At r = 0.4, inside the limit of 1/2, the tent smooths and sinks: its '
+                      'peak is 0.77 after 10 steps and 0.50 after 50. At r = 0.6, just over the limit, a saw-tooth '
+                      'grows from the corner: the largest value is 19.5 after 25 steps and 60,730 after 50')
+    for k, (data, r, col, ttl) in enumerate([(ok, 0.4, GREEN, 'r = 0.4 ≤ 1/2: smooths'),
+                                              (bad, 0.6, RED, 'r = 0.6 > 1/2: blows up')]):
+        pl = Plot(s, 40 + k * 320, 230, 270, 160, (0, N - 1), (-1.2, 1.2))
+        s.line(pl.X(0), pl.Y(0), pl.X(N - 1), pl.Y(0), LIGHT, 1)
+        for st, op in [(0, GREY), (10, BLUE), (25 if k else 50, col)]:
+            u = data[st]
+            pts = [(i, max(-1.2, min(1.2, v))) for i, v in enumerate(u)]
+            poly(pl, pts, op, 2)
+        s.text(175 + k * 320, 40, ttl, 13, col, 'middle', 'bold')
+        if k == 0:
+            s.text(175, 270, 'grey: start · blue: 10 steps · green: 50 steps', 11, GREY)
+            s.text(175, 290, f'peak 1 → {mx(ok[10]):.2f} → {mx(ok[50]):.2f}', 12, GREEN, 'middle', 'bold')
+        else:
+            s.text(495, 270, 'grey: start · blue: 10 steps · red: 25 steps (clipped)', 11, GREY)
+            s.text(495, 290, f'largest |u|: 1 → {mx(bad[25]):.1f} (25) → {mx(bad[50]):,.0f} (50)', 12, RED, 'middle',
+                   'bold')
+    s.save('sweep-pde-cfl.svg', OUT)
+
+
+def pde_finite_volume():
+    n = 10
+    u = [0.0] * n
+    u[2], u[3] = 4.0, 6.0                                    # total 10
+    D = 0.3
+    snaps = {0: u[:]}
+    for st in range(1, 201):
+        flux = [D * (u[i] - u[i + 1]) for i in range(n - 1)]  # flow across inner face i | i+1
+        new = u[:]
+        for i, F in enumerate(flux):
+            new[i] -= F
+            new[i + 1] += F
+        u = new
+        if st in (5, 200):
+            snaps[st] = u[:]
+    assert all(abs(sum(v) - 10) < 1e-12 for v in snaps.values())
+    assert close(max(snaps[200]), 1.0, 0.05) and close(min(snaps[200]), 1.0, 0.05)
+    first = [D * (snaps[0][i] - snaps[0][i + 1]) for i in range(n - 1)]
+    assert close(first[1], -1.2, 1e-12) and close(first[3], 1.8, 1e-12)
+    s = Svg(680, 320, 'Finite volume on a row of 10 cells with closed ends. Each step, the flux across a face is taken '
+                      'from one cell and added to its neighbour, so what leaves one cell enters the next. Starting '
+                      'with 4 and 6 in cells 3 and 4, the first fluxes are 1.2 and 1.8 out across the outer faces. '
+                      'After 5 steps the lump has spread; after 200 it is flat at 1 per cell. The total is 10 at every '
+                      'step, to the last digit')
+    for k, (st, ttl) in enumerate([(0, 'start'), (5, 'after 5 steps'), (200, 'after 200 steps')]):
+        y0 = 90 + k * 80
+        s.text(30, y0 - 20, ttl, 12, INK, 'start', 'bold')
+        for i, v in enumerate(snaps[st]):
+            x = 190 + i * 48
+            hgt = v / 6 * 50
+            s.rect(x, y0 + 10 - hgt, 40, hgt, BLUE, stroke=BLUE, opacity=0.3)
+            s.rect(x, y0 - 40, 40, 50, 'none', stroke=GREY, width=1)
+        s.text(30, y0 + 2, f'total {sum(snaps[st]):.12f}', 10, GREEN, 'start', 'bold')
+    for i, F in [(1, first[1]), (3, first[3])]:
+        x = 190 + (i + 1) * 48 - 4
+        if F < 0:
+            arrow(s, x + 14, 30, x - 14, 30, ORANGE, 2)
+        else:
+            arrow(s, x - 14, 30, x + 14, 30, ORANGE, 2)
+        s.text(x, 22, f'{abs(F):g}', 11, ORANGE, 'middle', 'bold')
+    s.text(410, 306, 'each face: what one cell loses, its neighbour gains', 12, GREY)
+    s.save('sweep-pde-finite-volume.svg', OUT)
+
+
+# ---------------- 13 Numerical optimisation ----------------
+
+QF = lambda x: x ** 4 - 4 * x * x + x                        # noqa: E731
+QD = lambda x: 4 * x ** 3 - 8 * x + 1                        # noqa: E731
+QDD = lambda x: 12 * x * x - 8                               # noqa: E731
+
+
+def opt_problem():
+    roots = [bisect(QD, -2, -1), bisect(QD, 0, 0.5), bisect(QD, 1, 2)]
+    assert [round(r, 3) for r in roots] == [-1.473, 0.126, 1.347]
+    assert QDD(roots[0]) > 0 and QDD(roots[1]) < 0 and QDD(roots[2]) > 0
+    assert close(QF(roots[0]), -5.444, 0.001) and close(QF(roots[2]), -2.619, 0.001)
+    s = Svg(620, 340, 'Optimisation as root finding. Top: f(x) = x⁴ − 4x² + x has a low minimum at x = −1.473 (f = '
+                      '−5.44), a local maximum at 0.126 and a higher minimum at 1.347 (f = −2.62). Bottom: its '
+                      'derivative f′(x) = 4x³ − 8x + 1 crosses zero at exactly those three x. The second derivative '
+                      'sorts them: f″ is positive at the two minima and negative at the maximum')
+    top = Plot(s, 70, 150, 500, 120, (-2.2, 2.2), (-6, 3))
+    top.axes(yl='f(x)')
+    s.line(top.X(-2.2), top.Y(0), top.X(2.2), top.Y(0), LIGHT, 1)
+    top.curve(QF, INK, -2.1, 2.1)
+    bot = Plot(s, 70, 310, 500, 120, (-2.2, 2.2), (-12, 12))
+    bot.axes(yl="f′(x)")
+    s.line(bot.X(-2.2), bot.Y(0), bot.X(2.2), bot.Y(0), GREY, 1.2)
+    bot.curve(QD, PURPLE, -1.9, 1.9)
+    labs = ['min, f″ > 0', 'max, f″ < 0', 'min, f″ > 0']
+    cols = [GREEN, RED, GREEN]
+    for r, lab, col in zip(roots, labs, cols):
+        s.line(top.X(r), top.Y(QF(r)), bot.X(r), bot.Y(0), col, 1.2, '4 3')
+        top.dot(r, QF(r), col, 5)
+        bot.dot(r, 0, col, 5)
+        s.text(top.X(r), top.Y(QF(r)) + (20 if col == GREEN else -12), f'{r:.3f}: {lab}'.replace('-', '−'), 11, col, 'middle', 'bold')
+    s.text(310, 22, 'stationary points of f = roots of f′', 13, INK, 'middle', 'bold')
+    s.save('sweep-opt-problem.svg', OUT)
+
+
+def gd_path(k, p, alpha, beta=0.0, tol=1e-6):
+    x, y = p
+    vx = vy = 0.0
+    path = [(x, y)]
+    for i in range(1, 5000):
+        vx = beta * vx - alpha * x
+        vy = beta * vy - alpha * k * y
+        x, y = x + vx, y + vy
+        path.append((x, y))
+        if math.hypot(x, y) < tol * math.hypot(*p):
+            return i, path
+    raise AssertionError('no convergence')
+
+
+def opt_zigzag():
+    k = 10
+    n1, _ = gd_path(1, (10, 1), 1.0)
+    n10, p10 = gd_path(k, (10, 1), 2 / (k + 1))
+    beta = ((math.sqrt(k) - 1) / (math.sqrt(k) + 1)) ** 2
+    am = 4 / (math.sqrt(k) + 1) ** 2
+    nm, pm = gd_path(k, (10, 1), am, beta)
+    assert (n1, n10, nm) == (1, 69, 26)
+    assert close((k - 1) / (k + 1), 0.818, 0.001) and close(beta, 0.270, 0.001)
+    s = Svg(660, 330, 'Gradient descent on f = ½(x² + 10y²), a valley with κ = 10, from (10, 1), using the best fixed '
+                      'step α = 2/11. The path zigzags across the narrow direction while creeping along the long one, '
+                      'and takes 69 steps to shrink the distance to the minimum a millionfold. Momentum with β = 0.27 '
+                      'cuts that to 26 steps. On a round bowl, κ = 1, plain descent gets there in 1 step')
+    pl = Plot(s, 40, 300, 580, 240, (-3, 11), (-2.9, 2.9))
+    from maths_sweep import contour
+    for lev in (2, 8, 18, 32, 50):
+        contour(pl, lambda x, y: 0.5 * (x * x + k * y * y), lev, LIGHT, 1.2, 140, 80)
+    poly(pl, p10[:25], RED, 1.8)
+    for px, py in p10[:12]:
+        pl.dot(px, py, RED, 3)
+    poly(pl, pm[:20], GREEN, 2.2)
+    for px, py in pm[:10]:
+        pl.dot(px, py, GREEN, 3)
+    pl.dot(10, 1, INK, 5)
+    pl.dot(0, 0, INK, 5)
+    s.text(pl.X(10), pl.Y(1) - 10, 'start (10, 1)', 11, INK, 'middle', 'bold')
+    s.text(330, 30, 'κ = 10:  plain descent 69 steps (red)  ·  momentum 26 steps (green)', 13, INK, 'middle', 'bold')
+    s.text(330, 320, 'red: each step overshoots across the valley and barely moves along it', 11, GREY)
+    s.save('sweep-opt-zigzag.svg', OUT)
+
+
+def opt_newton():
+    k = 10
+    x0 = (10.0, 1.0)
+    newton = (x0[0] - x0[0] / 1, x0[1] - k * x0[1] / k)      # H = diag(1, 10), grad = (x, 10y)
+    assert newton == (0.0, 0.0)
+    xs = [0.3]
+    for _ in range(4):
+        xs.append(xs[-1] - QD(xs[-1]) / QDD(xs[-1]))
+    assert QDD(0.3) < 0 and close(xs[-1], 0.126, 0.001) and QDD(xs[-1]) < 0
+    _, p10 = gd_path(k, x0, 2 / (k + 1))
+    s = Svg(660, 300, 'Newton\'s method uses curvature. Left: on the κ = 10 valley ½(x² + 10y²), the Newton step '
+                      'H⁻¹∇f from (10, 1) lands exactly on the minimum in one step, where gradient descent zigzags. '
+                      'Right: on f(x) = x⁴ − 4x² + x, starting at x = 0.3 where f″ < 0, Newton heads uphill to the local '
+                      'maximum at 0.126, not a minimum. Without a positive-definite Hessian, a stationary point is all '
+                      'Newton promises')
+    pl = Plot(s, 30, 250, 330, 190, (-3, 11), (-2.9, 2.9))
+    from maths_sweep import contour
+    for lev in (2, 8, 18, 32, 50):
+        contour(pl, lambda x, y: 0.5 * (x * x + k * y * y), lev, LIGHT, 1.2, 120, 70)
+    poly(pl, p10[:10], RED, 1.5, '4 3')
+    poly(pl, [x0, newton], GREEN, 2.5)
+    pl.dot(*x0, INK, 5)
+    pl.dot(0, 0, GREEN, 6)
+    s.text(195, 40, 'one Newton step to the minimum', 13, GREEN, 'middle', 'bold')
+    s.text(195, 280, 'dashed red: gradient descent', 11, GREY)
+    pr = Plot(s, 420, 250, 220, 190, (-0.4, 0.8), (-0.45, 0.25))
+    pr.axes([-0.4, 0, 0.4, 0.8], [], 'x')
+    pr.curve(QF, INK, -0.4, 0.8)
+    pr.dot(0.3, QF(0.3), RED, 5)
+    pr.dot(xs[-1], QF(xs[-1]), RED, 6)
+    arrow(s, pr.X(0.3), pr.Y(QF(0.3)) - 8, pr.X(xs[-1]) + 6, pr.Y(QF(xs[-1])) + 8, RED, 2)
+    s.text(pr.X(0.3) + 6, pr.Y(QF(0.3)) + 18, 'start 0.3 (f″ < 0)', 11, RED, 'start', 'bold')
+    s.text(pr.X(xs[-1]), pr.Y(QF(xs[-1])) - 12, 'lands on the max, 0.126', 11, RED, 'middle', 'bold')
+    s.text(530, 40, 'f″ < 0: Newton climbs', 13, RED, 'middle', 'bold')
+    s.save('sweep-opt-newton.svg', OUT)
+
+
+def opt_sgd():
+    rng = random.Random(3)
+    X = [rng.random() * 2 - 1 for _ in range(1000)]
+    Y = [2 * x + 1 + rng.gauss(0, 0.3) for x in X]
+    n = len(X)
+    mx, my = sum(X) / n, sum(Y) / n
+    w0 = sum((x - mx) * (y - my) for x, y in zip(X, Y)) / sum((x - mx) ** 2 for x in X)
+    b0 = my - w0 * mx
+    L = lambda w, b: sum((w * x + b - y) ** 2 for x, y in zip(X, Y)) / n  # noqa: E731
+    Lmin = L(w0, b0)
+    checks = [100, 300, 1000, 3000, 10000, 20000]
+
+    def run(batch, lr):
+        W = B = 0.0
+        used, r, out = 0, random.Random(5), {}
+        while used < checks[-1]:
+            idx = range(n) if batch == n else [r.randrange(n) for _ in range(batch)]
+            gw = sum(2 * (W * X[i] + B - Y[i]) * X[i] for i in idx) / len(idx)
+            gb = sum(2 * (W * X[i] + B - Y[i]) for i in idx) / len(idx)
+            W, B = W - lr * gw, B - lr * gb
+            used += len(idx)
+            if used in checks:
+                out[used] = L(W, B) - Lmin
+        return out
+    full, sgd = run(n, 0.5), run(10, 0.1)
+    assert close(full[1000], 0.602, 0.001) and sgd[1000] < 0.001
+    assert full[20000] < 1e-6 < sgd[20000] < 2e-4
+    s = Svg(640, 320, 'Fitting a line to 1,000 points two ways, with progress measured per gradient worked out for '
+                      'one point. Full-batch descent spends 1,000 of them on every step; after 1,000 its extra loss is '
+                      'still 0.60. Minibatch SGD with 10 points a step has taken 100 noisy steps by then and its extra '
+                      'loss is 0.0007. Later SGD stalls at its noise floor, about 10⁻⁴, while full-batch descent keeps '
+                      'going and passes it')
+    pl = Plot(s, 90, 260, 480, 200, (2, 4.4), (-7.5, 0.5))
+    pl.axes(xl='single-point gradients worked out', yl='extra loss')
+    xticks(pl, [2, 3, 4], ['100', '1,000', '10,000'])
+    yticks(pl, [0, -2, -4, -6], ['1', '10⁻²', '10⁻⁴', '10⁻⁶'])
+    for data, col, name in [(full, BLUE, 'full batch'), (sgd, ORANGE, 'SGD, batches of 10')]:
+        pts = [(math.log10(c), math.log10(data[c])) for c in checks if c in data]
+        poly(pl, pts, col, 2.5)
+        for px, py in pts:
+            pl.dot(px, py, col, 4)
+        lx, ly = pts[0]
+        s.text(pl.X(lx) + 8, pl.Y(ly) + (-8 if col == BLUE else 18), name, 12, col, 'start', 'bold')
+    s.text(330, 26, 'SGD wins early, full batch wins late', 13, INK, 'middle', 'bold')
+    s.save('sweep-opt-sgd.svg', OUT)
+
+
+# ---------------- 14 Practice exercises ----------------
+
+def practice_rosenbrock():
+    f = lambda x, y: (1 - x) ** 2 + 100 * (y - x * x) ** 2   # noqa: E731
+    assert f(1, 1) == 0 and close(f(-1.2, 1), 24.2, 1e-9)
+    s = Svg(600, 320, 'The Rosenbrock function f = (1 − x)² + 100(y − x²)² for exercise 12, as a contour map. Its '
+                      'lowest point, f = 0, is at (1, 1), at the end of a long curved valley that follows y = x². The '
+                      'start (−1.2, 1), where f = 24.2, sits on the valley\'s far side. No paths are drawn: that is the '
+                      'exercise')
+    pl = Plot(s, 60, 280, 480, 240, (-2, 2), (-0.5, 2))
+    pl.axes([-2, -1, 0, 1, 2], [0, 1, 2], 'x', 'y')
+    from maths_sweep import contour
+    for lev in (0.5, 2, 8, 30, 100, 300):
+        contour(pl, f, lev, BLUE, 1.2, 160, 100)
+    pl.curve(lambda x: x * x, GREY, -1.4, 1.4, 100, 1.2)
+    pl.dot(1, 1, GREEN, 6)
+    pl.dot(-1.2, 1, RED, 6)
+    s.text(pl.X(1) + 8, pl.Y(1) + 18, 'minimum (1, 1), f = 0', 12, GREEN, 'start', 'bold')
+    s.text(pl.X(-1.2) - 8, pl.Y(1) - 10, 'start (−1.2, 1), f = 24.2', 12, RED, 'end', 'bold')
+    s.text(300, 26, 'Exercise 12: the curved valley (grey: y = x²)', 13, INK, 'middle', 'bold')
+    s.save('sweep-practice-rosenbrock.svg', OUT)
+
+
 if __name__ == '__main__':
     num_derivative_u()
     num_conditioning_lines()
@@ -1064,3 +1738,21 @@ if __name__ == '__main__':
     interp_lagrange()
     interp_runge()
     interp_least_squares()
+    riemann_general()
+    riemann_three_rules()
+    quad_gauss()
+    quad_monte_carlo()
+    quad_central_diff()
+    ode_system()
+    ode_euler()
+    ode_rk4()
+    ode_adaptive()
+    ode_shooting()
+    pde_stencil()
+    pde_cfl()
+    pde_finite_volume()
+    opt_problem()
+    opt_zigzag()
+    opt_newton()
+    opt_sgd()
+    practice_rosenbrock()

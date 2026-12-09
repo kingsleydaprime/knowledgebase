@@ -76,6 +76,13 @@ Integrate $y' = -1000(y - \cos t) - \sin t$ with explicit RK4 at fixed steps, an
 Minimise the Rosenbrock function from $(-1.2, 1)$ with plain gradient descent and with a quasi-Newton method (BFGS). Count iterations.
 **Done when:** you have both counts, and can explain the difference in terms of the Hessian's condition number rather than "BFGS is better" → [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation|note 13]] · [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues|note 05]].
 
+## Seeing exercise 12's valley
+<!-- bite: 08b58d5a-f7f4-4b73-84f5-868c918665de -->
+
+![Contour map of the Rosenbrock function (1 − x)² + 100(y − x²)²: a long curved valley along y = x², the start (−1.2, 1) with f = 24.2 and the minimum (1, 1) with f = 0. No paths drawn](../../images/sweep-practice-rosenbrock.svg)
+
+The Rosenbrock function $f = (1 - x)^2 + 100(y - x^2)^2$ for exercise 12. Its minimum, $f = 0$, is at $(1, 1)$, at the end of a long curved valley along $y = x^2$. You start at $(-1.2, 1)$, where $f = 24.2$. The paths are yours to draw.
+
 ---
 
 ## The habit worth keeping

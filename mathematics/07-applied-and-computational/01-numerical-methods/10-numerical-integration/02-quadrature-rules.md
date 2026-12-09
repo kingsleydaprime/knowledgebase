@@ -61,6 +61,13 @@ $$\int_{-1}^{1}f(x)dx \approx \sum_{i=1}^{n} w_i f(x_i)$$
 
 **Gauss–Kronrod** extends an $n$-point Gauss rule with $n+1$ more points, **reusing the originals**, giving a higher-order estimate and therefore an error estimate for free. **This is what adaptive quadrature routines are built on** — `scipy.integrate.quad` is QUADPACK, which is Gauss–Kronrod.
 
+## Seeing Gauss beat the trapezoid
+<!-- bite: 8071a823-0360-4d08-a6b7-d108638bcaa7 -->
+
+![f(x) = x³ + x² + 1 on [−1, 1], true area 8/3. Two Gauss points at ±0.577 with weight 1 each give 1.141 + 1.526 = 2.667, exact; the trapezoid through the ends −1 and 1 gives 4](../../../images/sweep-quad-gauss.svg)
+
+Two evaluations each on $\int_{-1}^{1}(x^3 + x^2 + 1)\,dx = \tfrac83$. The trapezoid uses the ends: $\tfrac22\,(1 + 3) = 4$. Gauss uses $x = \pm\tfrac{1}{\sqrt3} = \pm 0.577$ with weights $1$: $1.141 + 1.526 = 2.667$, exact. Two points are exact for this cubic, degree $2n - 1 = 3$.
+
 ## Adaptive quadrature
 <!-- bite: 22d8c125-64b7-4680-9d59-919303afa2b3 -->
 
@@ -119,6 +126,13 @@ $$\int_\Omega f \approx \frac{V}{N}\sum_{i=1}^{N} f(x_i), \qquad x_i \sim \text{
 
 **MCMC** for sampling from a distribution you can only evaluate up to a constant — Metropolis–Hastings, HMC, NUTS. **The foundation of practical Bayesian inference.** → [[machine-learning/04-probability-and-statistics/index|Probability]]
 
+## Seeing the N to the minus a half
+<!-- bite: d08dd3ae-ca1b-4b75-987c-c95ffbc5fe48 -->
+
+![Left: 400 random points in the unit square, 316 inside the quarter circle, so π ≈ 4 × 316/400 = 3.16. Right: the typical error over 20 runs falls from 0.55 at 10 points to 0.0032 at 100,000, a slope of −1/2 on log scales](../../../images/sweep-quad-monte-carlo.svg)
+
+Estimating $\pi$: here $V = 1$ and $f$ is $4$ inside the quarter circle, $0$ outside. These 400 points give $4 \times \tfrac{316}{400} = 3.16$. On the right, the typical error measured over 20 runs goes from $0.55$ at 10 points to $0.0032$ at 100,000: $100\times$ the points buys $10\times$ the accuracy, the $O(N^{-1/2})$.
+
 ## Numerical differentiation, briefly
 <!-- bite: e50389fd-bf6a-44c5-a034-42a34b4f465d -->
 
@@ -137,6 +151,13 @@ $$f'(x) \approx \frac{f(x+h)-f(x-h)}{2h} \qquad O(h^2)\text{, central difference
 **Complex-step differentiation** — $f'(x) \approx \text{Im}[f(x+ih)]/h$. **No subtraction, so no cancellation**, and you can take $h = 10^{-200}$. Requires $f$ to accept complex input, and it's a genuinely elegant trick worth knowing.
 
 **Symbolic differentiation** — SymPy, when the expression is manageable.
+
+## Seeing the central difference
+<!-- bite: 1a3ebb11-02b8-4e9d-b496-426d1afcaaf2 -->
+
+![Measured error of the slope of sin x at x = 1 for h = 10⁻¹ to 10⁻¹⁶: the central difference falls twice as steeply and is best at h = 10⁻⁵ with error 1.1 × 10⁻¹¹; the forward difference is best at h = 10⁻⁸; below their best, rounding takes over for both](../../../images/sweep-quad-central-diff.svg)
+
+The slope of $\sin x$ at $x = 1$ again, measured. The central difference (green) falls twice as steeply as the forward one (grey), $O(h^2)$ against $O(h)$, and bottoms out at $h = 10^{-5}$ with an error of $1.1 \times 10^{-11}$, close to $\sqrt[3]{\epsilon} = 6 \times 10^{-6}$. Below that, rounding takes over, just as this bite warns.
 
 ## Practical notes
 <!-- bite: 88399ef2-7a2c-4b59-a5ae-72d5f9261f1e -->
