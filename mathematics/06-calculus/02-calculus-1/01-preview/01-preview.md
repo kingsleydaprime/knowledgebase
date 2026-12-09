@@ -98,6 +98,13 @@ $$\frac{d}{dx}\int_a^x f(t)\,dt = f(x)$$
 
 ---
 
+## Seeing the Fundamental Theorem
+<!-- bite: 4cf745fa-9889-49a0-943e-e616488b9c45 -->
+
+![The area under f(t) = 1 + 0.3t² from 0 to 2 shaded blue, with a thin orange strip from 2 to 2.4 added on top. The strip is about f(2) = 2.2 tall, so the area grows at a rate close to 2.2: strip area divided by width is 2.456, 2.261, 2.206 for widths 0.4, 0.1, 0.01](../../../images/sweep-calc-ftc.svg)
+
+Take $f(t) = 1 + 0.3t^2$. The blue area runs from $0$ up to $x = 2$. Push $x$ on by a little $h$ and you add a thin strip, about $f(2) = 2.2$ tall and $h$ wide. So the area grows at about $f(2)$ per unit of $x$. Strip area $\div h$ is $2.456$, $2.261$, $2.206$ for $h = 0.4, 0.1, 0.01$, closing in on $2.2$. That is the theorem: the rate of growth of the accumulated area is $f$ itself.
+
 ## 5. Where you already rely on it
 <!-- bite: 60b436d7-3372-416f-be61-e7afaf9898ed -->
 

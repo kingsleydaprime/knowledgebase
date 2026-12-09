@@ -57,6 +57,13 @@ means:
 
 **And note $0 < |x-a|$** — the strict inequality excludes $x = a$ itself, which is the formal version of the exclusion from [[01-definition|the first limits lesson]].
 
+## Seeing one round of the game
+<!-- bite: 09b5e05f-f43c-4420-b1c2-aa07feaf54aa -->
+
+![The line f(x) = 2x + 1 near x = 3. An orange band from 6 to 8 (ε = 1) and a blue strip from 2.5 to 3.5 (δ = 0.5). The piece of line inside the strip, in green, stays inside the band](../../../images/sweep-calc-eps-game.svg)
+
+One round with $f(x) = 2x + 1$ and limit $7$ at $x = 3$. The challenger picks $\varepsilon = 1$: the orange band from $6$ to $8$. You answer $\delta = 0.5$: the blue strip from $2.5$ to $3.5$. Everywhere in the strip the line stays in the band, so you win this round.
+
 ## 3. What the symbols mean geometrically
 <!-- bite: 115b8739-a902-4f59-b511-bb879107cebf -->
 
@@ -97,6 +104,13 @@ $$|(2x+1) - 7| = |2x-6| = 2|x-3| < 2\delta = 2\cdot\frac{\varepsilon}{2} = \vare
 Since $\varepsilon$ was arbitrary, the limit is 7. ∎
 
 **Notice the shape:** the scratch work runs backwards from what you want; the written proof runs forwards from the choice of $\delta$. **Doing the algebra backwards and presenting it forwards is the standard technique**, and it is why these proofs look like they were pulled from nowhere.
+
+## Seeing the winning strategy
+<!-- bite: ee1e01fe-b6d4-4e45-b6fc-0ef0a497cc55 -->
+
+![Three panels for 2x + 1 near 3. ε = 2 answered by δ = 1, ε = 1 by δ = 0.5, ε = 0.5 by δ = 0.25. Each time the green piece of line stays inside the orange band](../../../images/sweep-calc-eps-strategy.svg)
+
+The proof's rule, $\delta = \frac{\varepsilon}{2}$, against three challenges: $\varepsilon = 2, 1, 0.5$ get $\delta = 1, 0.5, 0.25$. The band gets thinner, the strip gets thinner with it, and the line stays inside every time. One rule that answers every challenge is what "the limit is $7$" means.
 
 ## 5. Why anyone should care
 <!-- bite: 0cf6234c-d681-4520-aa86-060974db2f88 -->

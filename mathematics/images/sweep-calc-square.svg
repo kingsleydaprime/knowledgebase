@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340" width="660" height="340" role="img">
+<title>Why the derivative of x² is 2x, as areas. A square of side x = 3 grows by h = 0.5. The new area is the old square plus two strips of x × h = 1.5 each plus a small corner h² = 0.25: (x + h)² − x² = 2xh + h². Divide by h: 2x + h. As h shrinks the corner vanishes and 2x is left</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="50.0" y="90.0" width="210.0" height="210.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.18"/>
+<rect x="260.0" y="90.0" width="35.0" height="210.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.3"/>
+<rect x="50.0" y="55.0" width="210.0" height="35.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.3"/>
+<rect x="260.0" y="55.0" width="35.0" height="35.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.4"/>
+<text x="155.0" y="195.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x² = 9</text>
+<text x="277.5" y="195.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">xh</text>
+<text x="155.0" y="77.5" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">xh = 1.5</text>
+<text x="277.5" y="76.5" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">h²</text>
+<text x="155.0" y="318.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x = 3</text>
+<text x="277.5" y="318.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">h</text>
+<text x="340.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(x + h)² − x² = 2xh + h²</text>
+<text x="340.0" y="114.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">= 1.5 + 1.5 + 0.25 = 3.25</text>
+<text x="340.0" y="148.0" font-size="14" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">÷ h:  2x + h = 6.5</text>
+<text x="340.0" y="182.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">h → 0:  2x = 6</text>
+<text x="340.0" y="240.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">the two strips are the 2x;</text>
+<text x="340.0" y="260.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">the corner is the h that vanishes</text>
+</svg>

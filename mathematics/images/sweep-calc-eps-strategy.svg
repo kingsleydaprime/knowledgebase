@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 300" width="740" height="300" role="img">
+<title>The proof's strategy δ = ε/2 for 2x + 1 near 3, against three challenges. ε = 2: answer δ = 1. ε = 1: answer δ = 0.5. ε = 0.5: answer δ = 0.25. Each time the green piece of line stays inside the band. A smaller ε gets a smaller δ, and one rule answers them all</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="240.0" x2="230.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="40.0" y1="240.0" x2="40.0" y2="70.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="135.0" y1="240.0" x2="135.0" y2="245.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="135.0" y="258.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="35.0" y1="155.0" x2="40.0" y2="155.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="32.0" y="159.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<rect x="40.0" y="121.0" width="190.0" height="68.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.16"/>
+<rect x="87.5" y="70.0" width="95.0" height="170.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.14"/>
+<path d="M 40.0 223.0 L 135.0 155.0 L 230.0 87.0" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<path d="M 87.5 189.0 L 135.0 155.0 L 182.5 121.0" stroke="#059669" stroke-width="4" fill="none"/>
+<text x="135.0" y="40.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">ε = 2  →  δ = 1</text>
+<text x="135.0" y="280.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">band 7 ± 2, strip 3 ± 1</text>
+<line x1="275.0" y1="240.0" x2="465.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="275.0" y1="240.0" x2="275.0" y2="70.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="370.0" y1="240.0" x2="370.0" y2="245.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="370.0" y="258.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="270.0" y1="155.0" x2="275.0" y2="155.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="267.0" y="159.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<rect x="275.0" y="138.0" width="190.0" height="34.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.16"/>
+<rect x="346.2" y="70.0" width="47.5" height="170.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.14"/>
+<path d="M 275.0 223.0 L 370.0 155.0 L 465.0 87.0" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<path d="M 346.2 172.0 L 370.0 155.0 L 393.8 138.0" stroke="#059669" stroke-width="4" fill="none"/>
+<text x="370.0" y="40.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">ε = 1  →  δ = 0.5</text>
+<text x="370.0" y="280.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">band 7 ± 1, strip 3 ± 0.5</text>
+<line x1="510.0" y1="240.0" x2="700.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="510.0" y1="240.0" x2="510.0" y2="70.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="605.0" y1="240.0" x2="605.0" y2="245.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="605.0" y="258.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="505.0" y1="155.0" x2="510.0" y2="155.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="502.0" y="159.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<rect x="510.0" y="146.5" width="190.0" height="17.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.16"/>
+<rect x="593.1" y="70.0" width="23.8" height="170.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.14"/>
+<path d="M 510.0 223.0 L 605.0 155.0 L 700.0 87.0" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<path d="M 593.1 163.5 L 605.0 155.0 L 616.9 146.5" stroke="#059669" stroke-width="4" fill="none"/>
+<text x="605.0" y="40.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">ε = 0.5  →  δ = 0.25</text>
+<text x="605.0" y="280.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">band 7 ± 0.5, strip 3 ± 0.25</text>
+</svg>

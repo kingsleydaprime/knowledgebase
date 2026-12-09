@@ -46,6 +46,13 @@ That is the average rate of change over an interval of width $h$ — a perfectly
    as h -> 0, the secant pivots into the tangent
 ```
 
+## Seeing the secant turn into the tangent
+<!-- bite: 15948481-7310-4592-8c8c-45eea4eb2194 -->
+
+![The curve y = x² with secant lines from (1, 1): to x = 2 with gradient 3, to x = 1.5 with gradient 2.5, to x = 1.1 with gradient 2.1. The tangent at (1, 1) has gradient 2](../../../images/sweep-calc-secant.svg)
+
+On $y = x^2$ at $x = 1$. With $h = 1$ the secant has gradient $\frac{4 - 1}{1} = 3$; with $h = 0.5$, $2.5$; with $h = 0.1$, $2.1$. As $h$ shrinks the secant turns towards the tangent, whose gradient is $2$.
+
 ## 2. The definition
 <!-- bite: 64e67db3-1e73-4629-b595-9d2b43977f78 -->
 
@@ -79,6 +86,13 @@ $$= \lim_{h\to 0}\frac{h(2x + h)}{h} = \lim_{h\to 0}(2x+h) = 2x$$
 
 **The pattern is always the same:** expand, find the common factor of $h$, cancel it, then substitute $h = 0$ into what remains. **If the $h$ does not cancel, the function is not differentiable there.**
 
+## Seeing (x + h)² − x² as area
+<!-- bite: c89f2a77-1ed1-499b-89d1-907aeeae521c -->
+
+![A square of side 3 grown by 0.5 on two sides. The extra area is two strips of 3 × 0.5 = 1.5 and a small corner 0.25: total 3.25 = 2xh + h²](../../../images/sweep-calc-square.svg)
+
+The expansion as a picture, with $x = 3$ and $h = 0.5$. Growing the square adds two strips, each $x \times h = 1.5$, and a small corner $h^2 = 0.25$. Divide by $h$: $2x + h = 6.5$. As $h \to 0$ the corner term goes, and $2x = 6$ is left. The two strips are the $2x$.
+
 ## 4. Three readings of the same number
 <!-- bite: ec24e5ec-1f4c-49e5-867c-a8b819d558e1 -->
 
@@ -93,6 +107,13 @@ $f'(a)$ means three things at once, and the useful skill is switching between th
 $$f(x) \approx f(a) + f'(a)(x-a)$$
 
 **This third reading is the one that matters computationally.** It says the derivative tells you how the output responds to a small nudge in the input — which is exactly what gradient descent uses to decide which way to step, and why backpropagation is the chain rule ([[machine-learning/index|Machine Learning]]).
+
+## Seeing the best straight-line stand-in
+<!-- bite: 68119daf-c407-4d73-af0b-326168be3256 -->
+
+![The curve y = x² and its tangent y = 1 + 2(x − 1) at x = 1. At x = 1.1 the line gives 1.2 and the curve 1.21](../../../images/sweep-calc-linear-approx.svg)
+
+For $f(x) = x^2$ at $a = 1$, the tangent is $y = 1 + 2(x - 1)$. Close to $1$ it hugs the curve: at $x = 1.1$ the line gives $1.2$, the true value is $1.21$, an error of only $0.01$.
 
 ## 5. When the derivative does not exist
 <!-- bite: 57ce0d8e-a76e-4f3c-88fb-7aad85120648 -->

@@ -16,6 +16,7 @@ Batch 3b (2026-12-09): 03-geometry-trigonometry, trigonometry, mensuration, lati
 Batch 4 (2026-12-09): 04-linear-algebra, matrices, vectors 2–4, elimination, vector spaces, linear
 transformations, eigenvalues.
 Batch 5 (2026-12-09): 05-probability-statistics.
+Batch 6a (2026-12-09): 06-calculus, calculus 1.
 """
 import math
 import os
@@ -3907,6 +3908,520 @@ def mk_queue():
     s.save('sweep-markov-queue.svg', OUT)
 
 
+# ================= Batch 6a: calculus 1 =================
+
+def hole(pl, x, y, col, r=5):
+    pl.s.add(f'<circle cx="{pl.X(x):.1f}" cy="{pl.Y(y):.1f}" r="{r}" fill="#ffffff" stroke="{col}" stroke-width="2"/>')
+
+
+def segcurve(pl, f, a, b, col, w=2.5, n=200):
+    pl.curve(f, col, a, b, n, w)
+
+
+def frame_axes(pl, xt=(), yt=(), xl='', yl=''):
+    """Axes through the origin instead of along the bottom-left edge."""
+    s = pl.s
+    s.line(pl.X(pl.xr[0]), pl.Y(0), pl.X(pl.xr[1]), pl.Y(0), INK, 1.3)
+    s.line(pl.X(0), pl.Y(pl.yr[0]), pl.X(0), pl.Y(pl.yr[1]), INK, 1.3)
+    for t in xt:
+        s.line(pl.X(t), pl.Y(0) - 3, pl.X(t), pl.Y(0) + 3)
+        s.text(pl.X(t), pl.Y(0) + 15, fmt(t), 10, GREY)
+    for t in yt:
+        s.line(pl.X(0) - 3, pl.Y(t), pl.X(0) + 3, pl.Y(t))
+        s.text(pl.X(0) - 6, pl.Y(t) + 4, fmt(t), 10, GREY, 'end')
+    if xl:
+        s.text(pl.X(pl.xr[1]), pl.Y(0) - 6, xl, 11, GREY, 'end')
+    if yl:
+        s.text(pl.X(0) + 6, pl.Y(pl.yr[1]) + 10, yl, 11, GREY, 'start')
+
+
+def calc_ftc():
+    def f(t):
+        return 1 + 0.3 * t * t
+
+    def A(x):
+        return x + 0.1 * x ** 3
+    x, h = 2, 0.4
+    assert abs((A(x + 1e-6) - A(x)) / 1e-6 - f(x)) < 1e-5
+    rates = [(A(x + hh) - A(x)) / hh for hh in (0.4, 0.1, 0.01)]
+    assert [round(r, 3) for r in rates] == [2.456, 2.261, 2.206] and f(2) == 2.2
+    s = Svg(720, 340, 'The Fundamental Theorem in one picture, for f(t) = 1 + 0.3t². The area from 0 up to x = 2 is shaded '
+                      'blue. Moving x on by h = 0.4 adds a thin orange strip about f(2) = 2.2 tall and h wide. So the area '
+                      'grows at a rate close to f(2): the strip area divided by h is 2.456 for h = 0.4, 2.261 for h = 0.1, '
+                      '2.206 for h = 0.01, closing in on 2.2')
+    pl = Plot(s, 60, 280, 400, 230, (0, 3.2), (0, 4.4))
+    pl.axes((0, 1, 2, 2.4, 3), (0, 1, 2, 2.2, 3, 4), 't', 'f(t)')
+
+    def region(a, b, col, op):
+        pts = [a + (b - a) * i / 60 for i in range(61)]
+        d = f'M {pl.X(a):.1f} {pl.Y(0):.1f} ' + ' '.join(f'L {pl.X(t):.1f} {pl.Y(f(t)):.1f}' for t in pts) + \
+            f' L {pl.X(b):.1f} {pl.Y(0):.1f} Z'
+        s.add(f'<path d="{d}" fill="{col}" fill-opacity="{op}" stroke="none"/>')
+    region(0, 2, BLUE, 0.22)
+    region(2, 2.4, ORANGE, 0.55)
+    pl.curve(f, INK, 0, 3.2)
+    s.line(pl.X(2), pl.Y(f(2)), pl.X(0), pl.Y(f(2)), GREY, 1, '4 3')
+    s.text(pl.X(1), pl.Y(0.6), 'area A(2)', 13, BLUE, 'middle', 'bold')
+    s.text(pl.X(2.2), pl.Y(f(2.4)) - 10, 'strip', 12, ORANGE, 'middle', 'bold')
+    lines_text(s, 490, 70, [('strip ≈ f(2) × h', ORANGE), ('so (strip area) ÷ h → f(2)', INK), ('', INK),
+                            ('h = 0.4:   2.456', GREY), ('h = 0.1:   2.261', GREY), ('h = 0.01: 2.206', GREY),
+                            ('f(2) = 2.2', GREEN)], 13, 26)
+    s.save('sweep-calc-ftc.svg', OUT)
+
+
+def calc_closing_in():
+    def f(x):
+        return math.sin(x) / x
+    assert round(f(0.5), 4) == 0.9589 and round(f(0.1), 5) == 0.99833 and round(f(0.01), 6) == 0.999983
+    s = Svg(700, 330, 'Closing in on a limit, for f(x) = sin x / x near x = 0. At x = 0 it is 0/0, undefined: an open '
+                      'circle. As x gets close to 0 from either side, f(x) gets close to 1: f(0.5) = 0.9589, f(0.1) = 0.99833, '
+                      'f(0.01) = 0.999983. So the limit as x → 0 is 1, though f(0) does not exist')
+    pl = Plot(s, 60, 280, 400, 230, (-4, 4), (0, 1.2))
+    frame_axes(pl, (-4, -2, 2, 4), (0.5, 1), 'x', 'f(x)')
+    pl.curve(f, BLUE, -4, -0.001)
+    pl.curve(f, BLUE, 0.001, 4)
+    for xx in (-0.5, 0.5):
+        pl.dot(xx, f(xx), ORANGE, 4)
+    s.line(pl.X(-4), pl.Y(1), pl.X(4), pl.Y(1), GREEN, 1.2, '5 4')
+    hole(pl, 0, 1, BLUE)
+    s.text(pl.X(0) + 10, pl.Y(1) - 10, 'hole at x = 0', 12, BLUE, 'start', 'bold')
+    lines_text(s, 490, 80, [('x', GREY), ('0.5', INK), ('0.1', INK), ('0.01', INK), ('0', RED)], 13, 30)
+    lines_text(s, 560, 80, [('sin x / x', GREY), ('0.9589', INK), ('0.99833', INK), ('0.999983', INK),
+                            ('undefined', RED)], 13, 30)
+    s.text(580, 250, 'limit = 1', 15, GREEN, 'middle', 'bold')
+    s.save('sweep-calc-closing-in.svg', OUT)
+
+
+def calc_hole():
+    def f(x):
+        return (x * x - 1) / (x - 1)
+    vals = [round(f(x), 3) for x in (0.9, 0.99, 0.999, 1.001, 1.01, 1.1)]
+    assert vals == [1.9, 1.99, 1.999, 2.001, 2.01, 2.1]
+    s = Svg(640, 320, 'f(x) = (x² − 1)/(x − 1) is the line y = x + 1 with a hole at x = 1. The table values sit on the line '
+                      'either side: 1.9, 1.99, 1.999 from the left and 2.001, 2.01, 2.1 from the right, all closing in on 2. '
+                      'At x = 1 itself the function is 0/0, undefined, so there is an open circle at (1, 2)')
+    pl = Plot(s, 60, 280, 480, 240, (-1, 3), (-0.5, 4))
+    frame_axes(pl, (-1, 1, 2, 3), (1, 2, 3, 4), 'x', 'f(x)')
+    pl.curve(lambda x: x + 1, BLUE, -1, 3, 2)
+    for x in (0.5, 0.9, 1.1, 1.5):
+        pl.dot(x, x + 1, ORANGE, 4)
+    hole(pl, 1, 2, BLUE, 6)
+    s.line(pl.X(1), pl.Y(2), pl.X(1), pl.Y(0), GREY, 1, '4 3')
+    s.text(pl.X(1) + 10, pl.Y(2) + 22, '(1, 2): hole, f(1) undefined', 12, RED, 'start', 'bold')
+    s.text(pl.X(0.5) + 8, pl.Y(1.5) + 20, 'from the left: 1.9, 1.99, 1.999', 11, ORANGE, 'start', 'bold')
+    s.text(pl.X(1.5) - 8, pl.Y(2.5) - 12, 'from the right: 2.1, 2.01, 2.001', 11, ORANGE, 'end', 'bold')
+    s.save('sweep-calc-hole.svg', OUT)
+
+
+def calc_three_moves():
+    cases = [(lambda x: (x * x - 4) / (x - 2), 2, 4, (0, 4), (0, 7), 'factor: (x² − 4)/(x − 2) → 4', BLUE),
+             (lambda x: (math.sqrt(x + 4) - 2) / x, 0, 0.25, (-3, 3), (0, 0.5), 'rationalise: (√(x+4) − 2)/x → 1/4', GREEN),
+             (lambda x: (1 / (x + 1) - 1) / x, 0, -1, (-0.6, 2), (-3, 0), 'compound: (1/(x+1) − 1)/x → −1', PURPLE)]
+    for f, a, L, *_ in cases:
+        assert abs(f(a + 1e-5) - L) < 1e-4 and abs(f(a - 1e-5) - L) < 1e-4
+    s = Svg(740, 300, 'The three moves for a 0/0 limit, each as a graph with a hole. Factor: (x² − 4)/(x − 2) is x + 2 with '
+                      'a hole at (2, 4). Rationalise: (√(x + 4) − 2)/x has a hole at (0, 1/4). Compound fraction: '
+                      '(1/(x + 1) − 1)/x is −1/(x + 1) with a hole at (0, −1). In each, the curve closes in on the hole\'s '
+                      'height, which is the limit')
+    for n, (f, a, L, xr, yr, title, col) in enumerate(cases):
+        ox = 30 + n * 240
+        pl = Plot(s, ox, 240, 200, 170, xr, yr)
+        frame_axes(pl, (a,) if a else (), (L,), 'x')
+        lo, hi = xr
+        pl.curve(f, col, lo, a - 1e-4)
+        pl.curve(f, col, a + 1e-4, hi)
+        hole(pl, a, L, col, 6)
+        s.text(ox + 100, 40, title, 12, col, 'middle', 'bold')
+        s.text(ox + 100, 280, f'hole at ({fmt(a)}, {"1/4" if L == 0.25 else fmt(L)})', 12, INK)
+    s.save('sweep-calc-three-moves.svg', OUT)
+
+
+def calc_limit_fails():
+    assert abs(1 / 0.1 ** 2 - 100) < 1e-9 and abs(1 / 0.01 ** 2 - 10000) < 1e-6
+    s = Svg(740, 300, 'Three ways a limit at 0 fails. Jump: |x|/x is −1 for every x below 0 and +1 above, so the one-sided '
+                      'limits disagree. Unbounded: 1/x² grows without bound, 100 at x = 0.1 and 10,000 at x = 0.01. '
+                      'Oscillation: sin(1/x) swings between −1 and 1 faster and faster near 0 and settles on nothing')
+    pl = Plot(s, 30, 240, 200, 170, (-2, 2), (-1.5, 1.5))
+    frame_axes(pl, (), (-1, 1), 'x')
+    s.line(pl.X(-2), pl.Y(-1), pl.X(0), pl.Y(-1), BLUE, 3)
+    s.line(pl.X(0), pl.Y(1), pl.X(2), pl.Y(1), BLUE, 3)
+    hole(pl, 0, -1, BLUE)
+    hole(pl, 0, 1, BLUE)
+    s.text(130, 40, 'jump: |x|/x', 13, BLUE, 'middle', 'bold')
+    s.text(130, 280, 'left → −1, right → +1', 12, INK)
+    pl = Plot(s, 270, 240, 200, 170, (-2, 2), (0, 12))
+    frame_axes(pl, (), (4, 8), 'x')
+    pl.curve(lambda x: 1 / (x * x), ORANGE, -2, -0.29)
+    pl.curve(lambda x: 1 / (x * x), ORANGE, 0.29, 2)
+    s.text(370, 40, 'unbounded: 1/x²', 13, ORANGE, 'middle', 'bold')
+    s.text(370, 280, '100 at 0.1, 10,000 at 0.01', 12, INK)
+    pl = Plot(s, 510, 240, 200, 170, (-0.5, 0.5), (-1.5, 1.5))
+    frame_axes(pl, (), (-1, 1), 'x')
+    pl.curve(lambda x: math.sin(1 / x), PURPLE, -0.5, -0.004, 3000, 1.2)
+    pl.curve(lambda x: math.sin(1 / x), PURPLE, 0.004, 0.5, 3000, 1.2)
+    s.text(610, 40, 'oscillation: sin(1/x)', 13, PURPLE, 'middle', 'bold')
+    s.text(610, 280, 'swings faster and faster', 12, INK)
+    s.save('sweep-calc-limit-fails.svg', OUT)
+
+
+def calc_inf_minus_inf():
+    s = Svg(640, 300, 'Why the difference law can\'t be used on 1/x − 1/x. 1/x (blue) has no limit at 0: it shoots up on '
+                      'the right and down on the left. But 1/x − 1/x is 0 for every x except 0 (green line, with a hole at 0), '
+                      'so its limit is 0. The answer comes from simplifying first, not from ∞ − ∞')
+    pl = Plot(s, 60, 270, 500, 230, (-3, 3), (-5, 5))
+    frame_axes(pl, (-2, -1, 1, 2), (-4, 4), 'x')
+    pl.curve(lambda x: 1 / x, BLUE, -3, -0.2)
+    pl.curve(lambda x: 1 / x, BLUE, 0.2, 3)
+    s.line(pl.X(-3), pl.Y(0) - 1, pl.X(3), pl.Y(0) - 1, GREEN, 4)
+    hole(pl, 0, 0, GREEN, 6)
+    s.text(pl.X(0.3) + 6, pl.Y(4.5), '1/x: no limit at 0', 12, BLUE, 'start', 'bold')
+    s.text(pl.X(1.5), pl.Y(0) + 24, '1/x − 1/x = 0 (hole at 0): limit 0', 12, GREEN, 'middle', 'bold')
+    s.save('sweep-calc-inf-minus-inf.svg', OUT)
+
+
+def calc_indeterminate():
+    s = Svg(740, 300, 'Three limits that all start as 0/0 at x = 0 and end differently. x/x is 1 everywhere except 0: limit 1. '
+                      'x²/x is x except at 0: limit 0. x/x² is 1/x: no limit, it grows without bound. The form 0/0 alone '
+                      'decides nothing')
+    cases = [('x / x → 1', lambda x: 1.0, (0, 2), 1, BLUE), ('x² / x → 0', lambda x: x, (-2, 2), 0, GREEN),
+             ('x / x² → unbounded', lambda x: 1 / x, (-4, 4), None, RED)]
+    for n, (title, f, yr, L, col) in enumerate(cases):
+        ox = 30 + n * 240
+        pl = Plot(s, ox, 240, 200, 170, (-2, 2), yr)
+        frame_axes(pl, (), (), 'x')
+        if L is None:
+            pl.curve(f, col, -2, -0.25)
+            pl.curve(f, col, 0.25, 2)
+        else:
+            pl.curve(f, col, -2, 2)
+            hole(pl, 0, L, col, 6)
+        s.text(ox + 100, 40, title, 14, col, 'middle', 'bold')
+    s.text(370, 285, 'all three are 0/0 at x = 0', 13, INK, 'middle', 'bold')
+    s.save('sweep-calc-indeterminate.svg', OUT)
+
+
+def calc_squeeze():
+    xs = [i / 1000 for i in range(-500, 501) if i]
+    assert all(-x * x <= x * x * math.sin(1 / x) <= x * x for x in xs)
+    s = Svg(640, 320, 'The Squeeze Theorem on x² sin(1/x). The wiggly curve swings faster and faster near 0, but it is '
+                      'always trapped between −x² (below) and x² (above). Both of those go to 0, so the wiggle is squeezed to '
+                      '0 too')
+    pl = Plot(s, 60, 290, 500, 250, (-0.5, 0.5), (-0.26, 0.26))
+    frame_axes(pl, (-0.4, -0.2, 0.2, 0.4), (-0.2, 0.2), 'x')
+    pl.curve(lambda x: x * x, ORANGE, -0.5, 0.5)
+    pl.curve(lambda x: -x * x, ORANGE, -0.5, 0.5)
+    pl.curve(lambda x: x * x * math.sin(1 / x), BLUE, -0.5, -0.003, 4000, 1.3)
+    pl.curve(lambda x: x * x * math.sin(1 / x), BLUE, 0.003, 0.5, 4000, 1.3)
+    s.text(pl.X(0.42), pl.Y(0.42 ** 2) - 8, 'x²', 13, ORANGE, 'middle', 'bold')
+    s.text(pl.X(0.42), pl.Y(-0.42 ** 2) + 18, '−x²', 13, ORANGE, 'middle', 'bold')
+    s.text(pl.X(-0.3), pl.Y(0.2), 'x² sin(1/x)', 13, BLUE, 'middle', 'bold')
+    pl.dot(0, 0, GREEN, 5)
+    s.text(pl.X(0) + 8, pl.Y(0) + 20, 'squeezed to 0', 12, GREEN, 'start', 'bold')
+    s.save('sweep-calc-squeeze.svg', OUT)
+
+
+def calc_discontinuities():
+    s = Svg(740, 300, 'Three kinds of discontinuity. Removable: (x² − 1)/(x − 1) is the line x + 1 with one point missing at '
+                      '(1, 2); define f(1) = 2 and it is fixed. Jump: |x|/x steps from −1 to +1 at 0; no single value can '
+                      'fix it. Infinite: 1/x shoots off to ±∞ at 0')
+    pl = Plot(s, 30, 240, 200, 170, (-1, 3), (-0.5, 4))
+    frame_axes(pl, (1,), (2,), 'x')
+    pl.curve(lambda x: x + 1, BLUE, -1, 3, 2)
+    hole(pl, 1, 2, BLUE, 6)
+    s.text(130, 40, 'removable', 14, BLUE, 'middle', 'bold')
+    s.text(130, 280, 'one point missing: fill it with 2', 12, INK)
+    pl = Plot(s, 270, 240, 200, 170, (-2, 2), (-1.5, 1.5))
+    frame_axes(pl, (), (-1, 1), 'x')
+    s.line(pl.X(-2), pl.Y(-1), pl.X(0), pl.Y(-1), ORANGE, 3)
+    s.line(pl.X(0), pl.Y(1), pl.X(2), pl.Y(1), ORANGE, 3)
+    hole(pl, 0, -1, ORANGE)
+    hole(pl, 0, 1, ORANGE)
+    s.text(370, 40, 'jump', 14, ORANGE, 'middle', 'bold')
+    s.text(370, 280, 'a real step: no fix', 12, INK)
+    pl = Plot(s, 510, 240, 200, 170, (-2, 2), (-6, 6))
+    frame_axes(pl, (), (), 'x')
+    pl.curve(lambda x: 1 / x, RED, -2, -0.17)
+    pl.curve(lambda x: 1 / x, RED, 0.17, 2)
+    s.text(610, 40, 'infinite', 14, RED, 'middle', 'bold')
+    s.text(610, 280, 'unbounded at 0', 12, INK)
+    s.save('sweep-calc-discontinuities.svg', OUT)
+
+
+def calc_ivt():
+    def f(x):
+        return x ** 3 - x - 1
+    assert (f(1), f(2)) == (-1, 5)
+    a, b, steps = 1.0, 2.0, []
+    for _ in range(3):
+        m = (a + b) / 2
+        steps.append((a, b, m, f(m)))
+        if f(m) > 0:
+            b = m
+        else:
+            a = m
+    assert [(round(m, 3), round(v, 3)) for *_, m, v in steps] == [(1.5, 0.875), (1.25, -0.297), (1.375, 0.225)]
+    assert (a, b) == (1.25, 1.375)
+    s = Svg(720, 330, 'The Intermediate Value Theorem on f(x) = x³ − x − 1. f(1) = −1 is below 0 and f(2) = 5 is above, and '
+                      'the curve is unbroken, so it must cross 0 between 1 and 2. Bisection homes in: f(1.5) = 0.875 is above 0, so '
+                      'the root is in [1, 1.5]; f(1.25) = −0.297 is below 0, so [1.25, 1.5]; f(1.375) = 0.225 is above 0, so '
+                      '[1.25, 1.375]')
+    pl = Plot(s, 60, 280, 380, 240, (0.9, 2.1), (-1.5, 5.5))
+    pl.axes((1, 1.25, 1.5, 2), (-1, 0, 5), 'x', 'f(x)')
+    s.line(pl.X(0.9), pl.Y(0), pl.X(2.1), pl.Y(0), GREY, 1.2)
+    pl.curve(f, BLUE, 0.9, 2.1)
+    pl.dot(1, -1, RED, 6)
+    pl.dot(2, 5, GREEN, 6)
+    s.text(pl.X(1) + 8, pl.Y(-1) + 16, 'f(1) = −1', 12, RED, 'start', 'bold')
+    s.text(pl.X(2) - 8, pl.Y(5) + 4, 'f(2) = 5', 12, GREEN, 'end', 'bold')
+    for i, (a_, b_, m, v) in enumerate(steps):
+        pl.dot(m, v, ORANGE, 4)
+    rows = [('interval', 'midpoint', 'f(mid)'), ('[1, 2]', '1.5', '0.875 > 0'), ('[1, 1.5]', '1.25', '−0.297 < 0'),
+            ('[1.25, 1.5]', '1.375', '0.225 > 0'), ('[1.25, 1.375]', '', 'root in here')]
+    for i, r in enumerate(rows):
+        for xx, t in zip((470, 580, 640), r):
+            s.text(xx, 80 + 30 * i, t, 12, GREY if i == 0 else (GREEN if i == 4 else INK), 'start', 'bold')
+    s.save('sweep-calc-ivt.svg', OUT)
+
+
+def eps_band(s, pl, a, L, eps, dl, colb=ORANGE, cols=BLUE, labels=True):
+    s.rect(pl.X(pl.xr[0]), pl.Y(L + eps), pl.X(pl.xr[1]) - pl.X(pl.xr[0]), pl.Y(L - eps) - pl.Y(L + eps), colb,
+           opacity=0.16)
+    s.rect(pl.X(a - dl), pl.Y(pl.yr[1]), pl.X(a + dl) - pl.X(a - dl), pl.Y(pl.yr[0]) - pl.Y(pl.yr[1]), cols, opacity=0.14)
+
+
+def calc_eps_game():
+    def f(x):
+        return 2 * x + 1
+    eps, dl = 1, 0.5
+    xs = [3 - dl + 2 * dl * i / 100 for i in range(1, 100)]
+    assert all(abs(f(x) - 7) < eps for x in xs) and abs(f(3 + dl) - 7) == eps
+    s = Svg(700, 340, 'The ε–δ game for f(x) = 2x + 1 near x = 3, where the limit is 7. Step 1, the challenger picks ε = 1: an '
+                      'orange band from 6 to 8. Step 2, you answer δ = 0.5: a blue strip from x = 2.5 to 3.5. Step 3, check: '
+                      'throughout the strip the line stays inside the band, so this challenge is won')
+    pl = Plot(s, 60, 300, 380, 260, (1.5, 4.5), (3, 10))
+    pl.axes((2, 2.5, 3, 3.5, 4), (6, 7, 8), 'x', 'f(x)')
+    eps_band(s, pl, 3, 7, eps, dl)
+    pl.curve(f, INK, 1.5, 4.5, 2)
+    pl.curve(f, GREEN, 2.5, 3.5, 2, 4)
+    pl.dot(3, 7, INK, 4)
+    lines_text(s, 470, 90, [('1. challenger: ε = 1', ORANGE), ('   band 7 ± 1 = 6 to 8', GREY),
+                            ('2. you: δ = 0.5', BLUE), ('   strip 3 ± 0.5 = 2.5 to 3.5', GREY),
+                            ('3. inside the strip, the', GREEN), ('   graph stays in the band', GREEN)], 13, 28)
+    s.save('sweep-calc-eps-game.svg', OUT)
+
+
+def calc_eps_strategy():
+    def f(x):
+        return 2 * x + 1
+    for eps in (2, 1, 0.5):
+        dl = eps / 2
+        assert all(abs(f(3 - dl + 2 * dl * i / 50) - 7) < eps for i in range(1, 50))
+    s = Svg(740, 300, 'The proof\'s strategy δ = ε/2 for 2x + 1 near 3, against three challenges. ε = 2: answer δ = 1. '
+                      'ε = 1: answer δ = 0.5. ε = 0.5: answer δ = 0.25. Each time the green piece of line stays inside the '
+                      'band. A smaller ε gets a smaller δ, and one rule answers them all')
+    for n, eps in enumerate((2, 1, 0.5)):
+        ox = 40 + n * 235
+        dl = eps / 2
+        pl = Plot(s, ox, 240, 190, 170, (1, 5), (2, 12))
+        pl.axes((3,), (7,))
+        eps_band(s, pl, 3, 7, eps, dl)
+        pl.curve(f, INK, 1, 5, 2, 1.5)
+        pl.curve(f, GREEN, 3 - dl, 3 + dl, 2, 4)
+        s.text(ox + 95, 40, f'ε = {fmt(eps) if eps != 0.5 else "0.5"}  →  δ = {dl:g}', 14, INK, 'middle', 'bold')
+        s.text(ox + 95, 280, f'band 7 ± {eps:g}, strip 3 ± {dl:g}', 12, GREY)
+    s.save('sweep-calc-eps-strategy.svg', OUT)
+
+
+def calc_secant():
+    def f(x):
+        return x * x
+    slopes = [(f(1 + h) - f(1)) / h for h in (1, 0.5, 0.1)]
+    assert [round(v, 9) for v in slopes] == [3, 2.5, 2.1]
+    s = Svg(680, 340, 'Secants pivoting into the tangent on y = x² at x = 1. With h = 1 the secant through (1, 1) and (2, 4) '
+                      'has gradient 3. With h = 0.5 it has gradient 2.5, with h = 0.1 gradient 2.1. As h shrinks they turn '
+                      'towards the tangent, gradient 2')
+    pl = Plot(s, 60, 290, 400, 250, (0, 2.3), (0, 5))
+    pl.axes((0, 1, 1.5, 2), (0, 1, 2, 3, 4, 5), 'x', 'y')
+    pl.curve(f, INK, 0, 2.23)
+    for h, col in ((1, ORANGE), (0.5, PURPLE), (0.1, BLUE)):
+        m = (f(1 + h) - 1) / h
+        pl.curve(lambda x, m=m: 1 + m * (x - 1), col, 1 - 0.9 / m, 2.1, 2, 1.8)
+        pl.dot(1 + h, f(1 + h), col, 4)
+    pl.curve(lambda x: 1 + 2 * (x - 1), GREEN, 0.55, 2.3, 2, 3)
+    pl.dot(1, 1, INK, 5)
+    lines_text(s, 490, 90, [('h = 1:     gradient 3', ORANGE), ('h = 0.5:  gradient 2.5', PURPLE),
+                            ('h = 0.1:  gradient 2.1', BLUE), ('tangent:  gradient 2', GREEN)], 13, 30)
+    s.text(490, 230, 'gradient = (f(1 + h) − f(1)) / h', 12, GREY, 'start')
+    s.save('sweep-calc-secant.svg', OUT)
+
+
+def calc_square():
+    x, h = 3, 0.5
+    assert (x + h) ** 2 - x ** 2 == 2 * x * h + h * h == 3.25
+    s = Svg(660, 340, 'Why the derivative of x² is 2x, as areas. A square of side x = 3 grows by h = 0.5. The new area is the '
+                      'old square plus two strips of x × h = 1.5 each plus a small corner h² = 0.25: (x + h)² − x² = 2xh + h². '
+                      'Divide by h: 2x + h. As h shrinks the corner vanishes and 2x is left')
+    k = 70
+    ox, oy = 50, 300
+    s.rect(ox, oy - x * k, x * k, x * k, BLUE, stroke=BLUE, opacity=0.18, width=1.5)
+    s.rect(ox + x * k, oy - x * k, h * k, x * k, ORANGE, stroke=ORANGE, opacity=0.3, width=1.5)
+    s.rect(ox, oy - (x + h) * k, x * k, h * k, ORANGE, stroke=ORANGE, opacity=0.3, width=1.5)
+    s.rect(ox + x * k, oy - (x + h) * k, h * k, h * k, RED, stroke=RED, opacity=0.4, width=1.5)
+    s.text(ox + x * k / 2, oy - x * k / 2, 'x² = 9', 15, BLUE, 'middle', 'bold')
+    s.text(ox + x * k + h * k / 2, oy - x * k / 2, 'xh', 12, ORANGE, 'middle', 'bold')
+    s.text(ox + x * k / 2, oy - x * k - h * k / 2 + 5, 'xh = 1.5', 12, ORANGE, 'middle', 'bold')
+    s.text(ox + x * k + h * k / 2, oy - x * k - h * k / 2 + 4, 'h²', 10, RED, 'middle', 'bold')
+    s.text(ox + x * k / 2, oy + 18, 'x = 3', 12, INK)
+    s.text(ox + x * k + h * k / 2, oy + 18, 'h', 12, INK)
+    lines_text(s, 340, 80, [('(x + h)² − x² = 2xh + h²', INK), ('= 1.5 + 1.5 + 0.25 = 3.25', GREY),
+                            ('÷ h:  2x + h = 6.5', ORANGE), ('h → 0:  2x = 6', GREEN)], 14, 34)
+    s.text(340, 240, 'the two strips are the 2x;', 12, ORANGE, 'start', 'bold')
+    s.text(340, 260, 'the corner is the h that vanishes', 12, RED, 'start', 'bold')
+    s.save('sweep-calc-square.svg', OUT)
+
+
+def calc_linear_approx():
+    def f(x):
+        return x * x
+    est, true = 1 + 2 * 0.1, f(1.1)
+    assert round(est, 9) == 1.2 and round(true, 9) == 1.21 and round(true - est, 9) == 0.01
+    s = Svg(640, 320, 'The derivative as the best straight-line stand-in. For f(x) = x² at a = 1, the tangent line is '
+                      'y = 1 + 2(x − 1). Near x = 1 it hugs the curve: at x = 1.1 the line gives 1.2 and the true value is '
+                      '1.21, an error of only 0.01')
+    pl = Plot(s, 60, 280, 380, 230, (0.4, 1.6), (0, 2.5))
+    pl.axes((0.5, 1, 1.1, 1.5), (1, 2), 'x', 'y')
+    pl.curve(f, INK, 0.4, 1.58)
+    pl.curve(lambda x: 1 + 2 * (x - 1), GREEN, 0.5, 1.6, 2)
+    pl.dot(1, 1, INK, 5)
+    pl.dot(1.1, 1.2, GREEN, 5)
+    pl.dot(1.1, 1.21, BLUE, 5)
+    lines_text(s, 470, 90, [('f(x) ≈ f(1) + f\'(1)(x − 1)', INK), ('      = 1 + 2(x − 1)', GREEN), ('', INK),
+                            ('x = 1.1: line 1.2', GREEN), ('            true 1.21', BLUE), ('            error 0.01', RED)],
+               13, 26)
+    s.save('sweep-calc-linear-approx.svg', OUT)
+
+
+def calc_sin_slopes():
+    pts = [i * math.pi / 4 for i in range(0, 9)]
+    for t in pts:
+        assert abs((math.sin(t + 1e-6) - math.sin(t)) / 1e-6 - math.cos(t)) < 1e-5
+    assert abs((math.exp(1 + 1e-7) - math.exp(1)) / 1e-7 - math.e) < 1e-5
+    s = Svg(720, 360, 'Where d/dx sin x = cos x comes from. Top: sin x with short tangent lines at every quarter turn. Bottom: '
+                      'the gradient of each tangent plotted as a dot. The dots trace out cos x: gradient 1 at x = 0, 0 at the '
+                      'top (x = π/2), −1 at x = π')
+    top = Plot(s, 60, 160, 600, 110, (0, 2 * math.pi), (-1.2, 1.2))
+    frame_axes(top, (), (-1, 1), 'x', 'sin x')
+    top.curve(math.sin, BLUE, 0, 2 * math.pi)
+    for t in pts:
+        m, d = math.cos(t), 0.22
+        top.curve(lambda x, t=t, m=m: math.sin(t) + m * (x - t), ORANGE, t - d, t + d, 2, 2)
+    bot = Plot(s, 60, 320, 600, 110, (0, 2 * math.pi), (-1.2, 1.2))
+    frame_axes(bot, (), (-1, 1), 'x', 'gradient of sin')
+    bot.curve(math.cos, GREEN, 0, 2 * math.pi, 200, 1.5)
+    for t in pts:
+        bot.dot(t, math.cos(t), ORANGE, 5)
+    for t, lab in ((0, '0'), (math.pi / 2, 'π/2'), (math.pi, 'π'), (3 * math.pi / 2, '3π/2'), (2 * math.pi, '2π')):
+        s.text(bot.X(t), 345, lab, 11, GREY)
+    s.text(660, 280, 'cos x', 13, GREEN, 'end', 'bold')
+    s.save('sweep-calc-sin-slopes.svg', OUT)
+
+
+def calc_product_rect():
+    f, g, df, dg = 3, 2, 0.3, 0.2
+    assert abs((f + df) * (g + dg) - (f * g + df * g + f * dg + df * dg)) < 1e-12
+    assert abs(df * g - 0.6) < 1e-12 and abs(f * dg - 0.6) < 1e-12 and abs(df * dg - 0.06) < 1e-12
+    assert round((f + df) * (g + dg), 2) == 7.26
+    s = Svg(680, 320, 'The product rule as a growing rectangle. Width f = 3 grows by 0.3 and height g = 2 grows by 0.2. The '
+                      'area goes from 6 to 3.3 × 2.2 = 7.26. The gain is two strips, 0.3 × 2 = 0.6 (change in f times g) and '
+                      '3 × 0.2 = 0.6 (f times change in g), plus a corner 0.3 × 0.2 = 0.06 that shrinks much faster')
+    k = 80
+    ox, oy = 50, 280
+    s.rect(ox, oy - g * k, f * k, g * k, BLUE, stroke=BLUE, opacity=0.18, width=1.5)
+    s.rect(ox + f * k, oy - g * k, df * k, g * k, ORANGE, stroke=ORANGE, opacity=0.3, width=1.5)
+    s.rect(ox, oy - (g + dg) * k, f * k, dg * k, PURPLE, stroke=PURPLE, opacity=0.3, width=1.5)
+    s.rect(ox + f * k, oy - (g + dg) * k, df * k, dg * k, RED, stroke=RED, opacity=0.45, width=1.5)
+    s.text(ox + f * k / 2, oy - g * k / 2, 'f g = 6', 15, BLUE, 'middle', 'bold')
+    s.text(ox + f * k + df * k + 6, oy - g * k / 2, 'Δf · g = 0.6', 12, ORANGE, 'start', 'bold')
+    s.text(ox + f * k / 2, oy - g * k - dg * k / 2 + 5, 'f · Δg = 0.6', 12, PURPLE, 'middle', 'bold')
+    s.text(ox + f * k + df * k + 6, oy - (g + dg) * k + 8, 'corner 0.06', 11, RED, 'start', 'bold')
+    s.text(ox + f * k / 2, oy + 18, 'f = 3', 12, INK)
+    s.text(ox - 8, oy - g * k / 2, 'g = 2', 12, INK, 'end')
+    lines_text(s, 420, 110, [('3.3 × 2.2 = 7.26', INK), ('= 6 + 0.6 + 0.6 + 0.06', GREY), ('two strips: f′g + fg′', GREEN),
+                             ('corner: dies away', RED)], 14, 32)
+    s.save('sweep-calc-product-rect.svg', OUT)
+
+
+def calc_chain_nudge():
+    x, dx = 1, 0.001
+
+    def u(x):
+        return 3 * x * x + 1
+
+    def y(u):
+        return u ** 5
+    du = u(x + dx) - u(x)
+    dy = y(u(x + dx)) - y(u(x))
+    assert (u(1), y(4)) == (4, 1024)
+    assert round(du, 6) == 0.006003 and round(dy, 3) == 7.707 and round(dy / dx) == 7707
+    assert 6 * 5 * 4 ** 4 == 7680
+    assert abs((y(u(1 + 1e-6)) - 1024) / 1e-6 - 7680) < 0.1
+    s = Svg(740, 280, 'The chain rule as rates multiplying, for y = (3x² + 1)⁵ at x = 1. Inside: u = 3x² + 1 = 4, and u moves '
+                      '6 times as fast as x. Outside: y = u⁵ = 1024, and y moves 5u⁴ = 1280 times as fast as u. So y moves '
+                      '6 × 1280 = 7680 times as fast as x. Nudging x by 0.001 moves u by 0.006 and y by 7.707: 7707 times as much, closing in on 7680 as the nudge shrinks')
+    stages = [('x', '1', '+0.001', BLUE), ('u = 3x² + 1', '4', '+0.006', ORANGE), ('y = u⁵', '1024', '+7.7', GREEN)]
+    for i, (lab, v, nudge, col) in enumerate(stages):
+        x0 = 30 + i * 255
+        box(s, x0, 70, 170, 70, f'{lab} = {v}' if i else f'x = {v}', col, 14, sub=f'nudge {nudge}')
+        if i < 2:
+            arrow(s, x0 + 175, 105, x0 + 250, 105, GREY, 2)
+            s.text(x0 + 212, 95, ['× 6', '× 1280'][i], 14, INK, 'middle', 'bold')
+            s.text(x0 + 212, 128, ['du/dx = 6x', 'dy/du = 5u⁴'][i], 11, GREY)
+    s.text(370, 200, 'dy/dx = dy/du × du/dx = 1280 × 6 = 7680', 16, PURPLE, 'middle', 'bold')
+    s.text(370, 230, 'measured: 7.707 ÷ 0.001 = 7707; with a nudge of 0.000001 it is 7680.0', 12, GREY)
+    s.save('sweep-calc-chain-nudge.svg', OUT)
+
+
+def calc_ladder():
+    x, y, dx = 3, 4, 0.5
+    assert x * x + y * y == 25 and -x * dx / y == -0.375
+    s = Svg(620, 340, 'The 5 m ladder at the moment its base is 3 m from the wall: the top is √(25 − 9) = 4 m up. The base '
+                      'slides out at 0.5 m/s; from 2x dx/dt + 2y dy/dt = 0 the top slides down at 0.375 m/s')
+    k = 55
+    ox, oy = 90, 290
+    s.line(ox, oy, ox, oy - 5 * k, INK, 4)
+    s.line(ox, oy, ox + 5.5 * k, oy, INK, 3)
+    s.line(ox, oy - y * k, ox + x * k, oy, ORANGE, 6)
+    s.text(ox + x * k / 2 + 14, oy - y * k / 2, 'ladder 5 m', 13, ORANGE, 'start', 'bold')
+    s.text(ox + x * k / 2, oy + 20, 'x = 3 m', 12, INK)
+    s.text(ox - 8, oy - y * k / 2, 'y = 4 m', 12, INK, 'end')
+    arrow(s, ox + x * k + 6, oy - 12, ox + x * k + 60, oy - 12, BLUE, 3)
+    s.text(ox + x * k + 64, oy - 8, 'dx/dt = 0.5 m/s', 12, BLUE, 'start', 'bold')
+    arrow(s, ox - 14, oy - y * k - 20, ox - 14, oy - y * k + 26, RED, 3)
+    s.text(ox - 22, oy - y * k - 6, 'dy/dt =', 12, RED, 'end', 'bold')
+    s.text(ox - 22, oy - y * k + 10, '−0.375 m/s', 12, RED, 'end', 'bold')
+    lines_text(s, 360, 90, [('x² + y² = 25', INK), ('2x dx/dt + 2y dy/dt = 0', GREY),
+                            ('2(3)(0.5) + 2(4) dy/dt = 0', GREY), ('dy/dt = −3/8 = −0.375', RED)], 13, 30)
+    s.save('sweep-calc-ladder.svg', OUT)
+
+
+def calc_critical():
+    s = Svg(740, 300, 'Three curves with a flat tangent at x = 0, so f′(0) = 0 for each. x² has a minimum there, −x² a maximum. '
+                      'x³ flattens and keeps rising: f′(0) = 0 but neither a maximum nor a minimum')
+    cases = [('x²: minimum', lambda x: x * x, GREEN), ('−x²: maximum', lambda x: -x * x, BLUE),
+             ('x³: neither', lambda x: x ** 3, RED)]
+    for n, (title, f, col) in enumerate(cases):
+        assert abs((f(1e-6) - f(-1e-6)) / 2e-6) < 1e-9
+        ox = 30 + n * 240
+        pl = Plot(s, ox, 240, 200, 170, (-1.5, 1.5), (-2.2, 2.2))
+        frame_axes(pl, (), (), 'x')
+        pl.curve(f, col, -1.3, 1.3)
+        s.line(pl.X(-0.6), pl.Y(0), pl.X(0.6), pl.Y(0), ORANGE, 3)
+        pl.dot(0, 0, ORANGE, 5)
+        s.text(ox + 100, 40, title, 14, col, 'middle', 'bold')
+        s.text(ox + 100, 280, 'f′(0) = 0: flat tangent', 12, ORANGE)
+    s.save('sweep-calc-critical.svg', OUT)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     number_systems()
@@ -3979,4 +4494,24 @@ if __name__ == '__main__':
     mk_weather()
     mk_walks()
     mk_queue()
+    calc_ftc()
+    calc_closing_in()
+    calc_hole()
+    calc_three_moves()
+    calc_limit_fails()
+    calc_inf_minus_inf()
+    calc_indeterminate()
+    calc_squeeze()
+    calc_discontinuities()
+    calc_ivt()
+    calc_eps_game()
+    calc_eps_strategy()
+    calc_secant()
+    calc_square()
+    calc_linear_approx()
+    calc_sin_slopes()
+    calc_product_rect()
+    calc_chain_nudge()
+    calc_ladder()
+    calc_critical()
     print('maths sweep: all numbers checked, pictures written')

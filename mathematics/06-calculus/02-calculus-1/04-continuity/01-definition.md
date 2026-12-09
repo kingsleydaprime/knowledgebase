@@ -64,6 +64,13 @@ $$f(x) = \frac{1}{x} \quad\text{at } x=0$$
    one point wrong      a genuine step    unbounded
 ```
 
+## Seeing the three discontinuities
+<!-- bite: 81fd7cc8-0488-44bc-b399-ac5f84bbd603 -->
+
+![Three graphs. Removable: the line x + 1 with one point missing at (1, 2). Jump: a step from −1 to +1 at 0. Infinite: 1/x shooting off to plus and minus infinity at 0](../../../images/sweep-calc-discontinuities.svg)
+
+The three examples drawn. The removable one is a line with a single point missing; put $f(1) = 2$ in the hole and it is fixed. The jump is a real step: no single value could join $-1$ to $+1$. The infinite one has no height to fill in at all.
+
 ## 3. Which functions are continuous
 <!-- bite: de3fc11e-524e-4f76-b570-042204816b2e -->
 
@@ -99,6 +106,13 @@ $f$ is a polynomial, so continuous. It goes from $-1$ to $5$, so it must pass th
 > **This is bisection, and you have used it.** Halve the interval, check which side changes sign, repeat. It is exactly [[dsa/04-patterns/09-modified-binary-search|binary search]] over a continuous domain, and it is how numerical root-finders work — see [[mathematics/07-applied-and-computational/01-numerical-methods/index|numerical methods]].
 >
 > It is also `git bisect`: the "function" is *does the build pass*, the interval is your commit history, and you are finding where it changed sign.
+
+## Seeing the Intermediate Value Theorem
+<!-- bite: e2b4f6e3-5c83-42a5-a12a-68cae4eba433 -->
+
+![The curve x³ − x − 1 from x = 1, where it is −1, to x = 2, where it is 5, crossing zero in between. A table of bisection steps: midpoint 1.5 gives 0.875, 1.25 gives −0.297, 1.375 gives 0.225, leaving the root in [1.25, 1.375]](../../../images/sweep-calc-ivt.svg)
+
+The curve starts below $0$ at $x = 1$ and ends above at $x = 2$, and it has no breaks, so it must cross $0$ in between. Bisection uses that again and again: $f(1.5) = 0.875$ is above $0$, so the root is in $[1, 1.5]$; $f(1.25) = -0.297$ is below, so $[1.25, 1.5]$; $f(1.375) = 0.225$ is above, so $[1.25, 1.375]$.
 
 ## 5. The Extreme Value Theorem
 <!-- bite: 10630690-76a3-4f18-bacc-fcacf777418f -->

@@ -32,6 +32,13 @@ means: **as $x$ gets arbitrarily close to $a$, $f(x)$ gets arbitrarily close to 
 
 That exclusion is not a technicality — **it is the entire point**. The tangent problem needs the value that $\frac{f(x)-f(a)}{x-a}$ approaches as $x \to a$, and that expression is undefined *at* $x = a$. If limits required the function to be defined at the point, calculus would not exist.
 
+## Seeing a limit close in
+<!-- bite: a9bc3cf0-bf42-41c4-a63c-2de695a58303 -->
+
+![The graph of sin x / x from −4 to 4, with an open circle at x = 0 where it is undefined. The curve rises to the dashed line y = 1 from both sides. Table: 0.9589 at 0.5, 0.99833 at 0.1, 0.999983 at 0.01](../../../images/sweep-calc-closing-in.svg)
+
+A fresh example: $f(x) = \frac{\sin x}{x}$. At $x = 0$ it is $\frac{0}{0}$, so there is a hole. But walk $x$ towards $0$ and $f(x)$ walks towards $1$: $0.9589$, then $0.99833$, then $0.999983$. So $\lim_{x \to 0} \frac{\sin x}{x} = 1$, even though $f(0)$ does not exist.
+
 ## 2. A function whose limit and value disagree
 <!-- bite: 2fd83810-feed-4fe5-b733-ef6caa727e96 -->
 
@@ -54,6 +61,13 @@ $$\frac{x^2-1}{x-1} = \frac{(x-1)(x+1)}{x-1} = x + 1 \qquad \text{for } x \neq 1
 >
 > This is the standard technique: **an indeterminate $\frac{0}{0}$ usually means a common factor is hiding**. Cancel it and the limit becomes a substitution.
 
+## Seeing the hole
+<!-- bite: 9fae964f-fb0d-4fa2-9127-2c227a385ad1 -->
+
+![The line y = x + 1 with an open circle at (1, 2). Points either side sit on the line: 1.9, 1.99, 1.999 from the left and 2.1, 2.01, 2.001 from the right](../../../images/sweep-calc-hole.svg)
+
+After cancelling, $f$ is just the line $y = x + 1$, with one point punched out at $x = 1$. The table's values sit on the line either side of the hole and close in on its height, $2$. The limit is the height of the hole.
+
 ## 3. How to actually evaluate a limit
 <!-- bite: bd7c4ef1-f97c-4831-831f-80ffe6b659d7 -->
 
@@ -72,6 +86,13 @@ $$\lim_{x\to 0}\frac{\sqrt{x+4}-2}{x} = \lim_{x\to 0}\frac{(\sqrt{x+4}-2)(\sqrt{
 **Simplify a compound fraction:**
 $$\lim_{x\to 0}\frac{\frac{1}{x+1}-1}{x} = \lim_{x\to 0}\frac{\frac{-x}{x+1}}{x} = \lim_{x\to 0}\frac{-1}{x+1} = -1$$
 
+## Seeing the three moves
+<!-- bite: 90d8dc93-a699-4861-9bf7-fb96dbf319ea -->
+
+![Three graphs, each with a hole. (x² − 4)/(x − 2) is a line with a hole at (2, 4). (√(x + 4) − 2)/x has a hole at (0, 1/4). (1/(x + 1) − 1)/x has a hole at (0, −1)](../../../images/sweep-calc-three-moves.svg)
+
+The three worked limits as graphs. Each $\frac{0}{0}$ is a hole in an otherwise smooth curve, and each move (factor, rationalise, simplify) finds the height of that hole: $4$, $\frac14$ and $-1$.
+
 ## 4. One-sided limits, and when the limit fails
 <!-- bite: 238b2653-d412-448b-a1c5-03e27a10f236 -->
 
@@ -88,6 +109,13 @@ For $f(x) = \frac{|x|}{x}$: approaching 0 from the right gives $+1$; from the le
 1. **A jump** — the one-sided limits disagree, as above.
 2. **Unbounded growth** — $\lim_{x\to 0}\frac{1}{x^2}$ grows without bound. Writing $= \infty$ describes *how* it fails; it is not a value.
 3. **Oscillation** — $\lim_{x\to 0}\sin\frac{1}{x}$ oscillates infinitely fast and settles on nothing.
+
+## Seeing three ways a limit fails
+<!-- bite: f2ea75c5-e890-4b42-a344-243f53d35ec0 -->
+
+![Three graphs near x = 0. |x|/x jumps from −1 to +1. 1/x² shoots up on both sides. sin(1/x) swings between −1 and 1 faster and faster](../../../images/sweep-calc-limit-fails.svg)
+
+Left, the jump: $\frac{|x|}{x}$ is $-1$ on the left and $+1$ on the right, so the one-sided limits disagree. Middle, unbounded: $\frac{1}{x^2}$ is $100$ at $x = 0.1$ and $10{,}000$ at $x = 0.01$. Right, oscillation: $\sin\frac{1}{x}$ never settles on any one height.
 
 ## 5. Practice — problems
 <!-- bite: 9738f1f5-d091-4485-8734-5f9acf689e82 -->

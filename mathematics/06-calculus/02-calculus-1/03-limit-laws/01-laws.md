@@ -50,6 +50,13 @@ The expression is identically $0$ for every $x \neq 0$, so the limit is $0$. But
 
 **When a law's precondition fails, the law says nothing** — not that the limit fails to exist, but that this particular tool cannot decide. You need a different approach.
 
+## Seeing ∞ − ∞ go wrong
+<!-- bite: a5817f8e-1f13-4259-a533-c9d3d81a73b5 -->
+
+![The graph of 1/x, shooting up to the right of 0 and down to the left, so it has no limit at 0. On top, the flat line y = 0 with a hole at 0: that is 1/x − 1/x, whose limit is 0](../../../images/sweep-calc-inf-minus-inf.svg)
+
+Blue is $\frac{1}{x}$: no limit at $0$, so the difference law has nothing to work with. Green is $\frac{1}{x} - \frac{1}{x}$, which is $0$ for every $x$ except $0$: a flat line with a hole. Its limit is $0$, and you get that by simplifying first, not by writing $\infty - \infty$.
+
 ## 3. Polynomials and rational functions
 <!-- bite: 63abeb10-6edc-4568-ae64-bd1caed30b62 -->
 
@@ -79,6 +86,13 @@ $$\lim_{x\to 0}\frac{x}{x} = 1 \qquad \lim_{x\to 0}\frac{x^2}{x} = 0 \qquad \lim
 
 **Compare with $\frac{5}{0}$**, which is *not* indeterminate. It is definitely unbounded; there is nothing more to determine.
 
+## Seeing three 0/0 limits end differently
+<!-- bite: b423dd97-7883-47cb-b894-ba8278882165 -->
+
+![Three graphs, all 0/0 at x = 0. x/x is the flat line 1 with a hole. x²/x is the line y = x with a hole at the origin. x/x² is 1/x, which shoots off on both sides](../../../images/sweep-calc-indeterminate.svg)
+
+All three start as $\frac{0}{0}$ at $x = 0$. $\frac{x}{x}$ is flat at $1$; $\frac{x^2}{x}$ is the line $y = x$, heading to $0$; $\frac{x}{x^2} = \frac{1}{x}$ blows up. Same form, three different endings.
+
 ## 5. The Squeeze Theorem
 <!-- bite: 77044fa4-6c9f-4263-9c7a-dfa849cd9c02 -->
 
@@ -97,6 +111,13 @@ $$-x^2 \le x^2\sin\frac{1}{x} \le x^2$$
 Both outer functions go to 0, so the middle one is squeezed to **0**.
 
 **You never needed to understand the oscillation** — only to bound it. That is the technique: when a factor is uncontrollable but *bounded*, multiply it by something going to zero and the whole thing is forced to zero.
+
+## Seeing the squeeze
+<!-- bite: 2423b991-d633-49dd-ad8b-ffd64bee864e -->
+
+![x² sin(1/x) wiggling faster and faster near 0, trapped between the parabolas x² above and −x² below, which pinch together at the origin](../../../images/sweep-calc-squeeze.svg)
+
+The wiggly curve is $x^2\sin\frac{1}{x}$. However wildly it swings, it never escapes the two orange parabolas, $x^2$ and $-x^2$. They pinch to $0$ at the origin, so the wiggle has nowhere to go but $0$.
 
 ## 6. Practice — problems
 <!-- bite: 724587ff-ba74-4e46-9d6d-58c0445894bb -->

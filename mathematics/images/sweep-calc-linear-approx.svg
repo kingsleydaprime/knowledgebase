@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img">
+<title>The derivative as the best straight-line stand-in. For f(x) = x² at a = 1, the tangent line is y = 1 + 2(x − 1). Near x = 1 it hugs the curve: at x = 1.1 the line gives 1.2 and the true value is 1.21, an error of only 0.01</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="280.0" x2="440.0" y2="280.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="60.0" y1="280.0" x2="60.0" y2="50.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="91.7" y1="280.0" x2="91.7" y2="285.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="91.7" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="250.0" y1="280.0" x2="250.0" y2="285.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="250.0" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="281.7" y1="280.0" x2="281.7" y2="285.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="281.7" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.1</text>
+<line x1="408.3" y1="280.0" x2="408.3" y2="285.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="408.3" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.5</text>
+<line x1="55.0" y1="188.0" x2="60.0" y2="188.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="52.0" y="192.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="55.0" y1="96.0" x2="60.0" y2="96.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="52.0" y="100.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<text x="250.0" y="316.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x</text>
+<text x="50.0" y="40.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">y</text>
+<path d="M 60.0 265.3 L 61.9 264.8 L 63.7 264.4 L 65.6 263.9 L 67.5 263.5 L 69.3 263.0 L 71.2 262.6 L 73.1 262.1 L 74.9 261.6 L 76.8 261.1 L 78.7 260.6 L 80.6 260.1 L 82.4 259.6 L 84.3 259.1 L 86.2 258.6 L 88.0 258.0 L 89.9 257.5 L 91.8 257.0 L 93.6 256.4 L 95.5 255.9 L 97.4 255.3 L 99.2 254.7 L 101.1 254.2 L 103.0 253.6 L 104.8 253.0 L 106.7 252.4 L 108.6 251.8 L 110.4 251.2 L 112.3 250.6 L 114.2 250.0 L 116.1 249.4 L 117.9 248.7 L 119.8 248.1 L 121.7 247.5 L 123.5 246.8 L 125.4 246.2 L 127.3 245.5 L 129.1 244.8 L 131.0 244.2 L 132.9 243.5 L 134.7 242.8 L 136.6 242.1 L 138.5 241.4 L 140.3 240.7 L 142.2 240.0 L 144.1 239.3 L 145.9 238.5 L 147.8 237.8 L 149.7 237.1 L 151.5 236.3 L 153.4 235.6 L 155.3 234.8 L 157.2 234.0 L 159.0 233.3 L 160.9 232.5 L 162.8 231.7 L 164.6 230.9 L 166.5 230.1 L 168.4 229.3 L 170.2 228.5 L 172.1 227.7 L 174.0 226.9 L 175.8 226.0 L 177.7 225.2 L 179.6 224.4 L 181.4 223.5 L 183.3 222.7 L 185.2 221.8 L 187.0 220.9 L 188.9 220.1 L 190.8 219.2 L 192.7 218.3 L 194.5 217.4 L 196.4 216.5 L 198.3 215.6 L 200.1 214.7 L 202.0 213.8 L 203.9 212.9 L 205.7 211.9 L 207.6 211.0 L 209.5 210.0 L 211.3 209.1 L 213.2 208.1 L 215.1 207.2 L 216.9 206.2 L 218.8 205.2 L 220.7 204.2 L 222.5 203.3 L 224.4 202.3 L 226.3 201.3 L 228.2 200.3 L 230.0 199.2 L 231.9 198.2 L 233.8 197.2 L 235.6 196.2 L 237.5 195.1 L 239.4 194.1 L 241.2 193.0 L 243.1 192.0 L 245.0 190.9 L 246.8 189.8 L 248.7 188.8 L 250.6 187.7 L 252.4 186.6 L 254.3 185.5 L 256.2 184.4 L 258.0 183.3 L 259.9 182.2 L 261.8 181.0 L 263.6 179.9 L 265.5 178.8 L 267.4 177.6 L 269.3 176.5 L 271.1 175.3 L 273.0 174.2 L 274.9 173.0 L 276.7 171.8 L 278.6 170.6 L 280.5 169.4 L 282.3 168.3 L 284.2 167.1 L 286.1 165.8 L 287.9 164.6 L 289.8 163.4 L 291.7 162.2 L 293.5 161.0 L 295.4 159.7 L 297.3 158.5 L 299.1 157.2 L 301.0 156.0 L 302.9 154.7 L 304.8 153.4 L 306.6 152.2 L 308.5 150.9 L 310.4 149.6 L 312.2 148.3 L 314.1 147.0 L 316.0 145.7 L 317.8 144.4 L 319.7 143.0 L 321.6 141.7 L 323.4 140.4 L 325.3 139.0 L 327.2 137.7 L 329.0 136.3 L 330.9 135.0 L 332.8 133.6 L 334.6 132.2 L 336.5 130.9 L 338.4 129.5 L 340.2 128.1 L 342.1 126.7 L 344.0 125.3 L 345.9 123.9 L 347.7 122.5 L 349.6 121.0 L 351.5 119.6 L 353.3 118.2 L 355.2 116.7 L 357.1 115.3 L 358.9 113.8 L 360.8 112.4 L 362.7 110.9 L 364.5 109.4 L 366.4 107.9 L 368.3 106.4 L 370.1 104.9 L 372.0 103.4 L 373.9 101.9 L 375.7 100.4 L 377.6 98.9 L 379.5 97.4 L 381.4 95.8 L 383.2 94.3 L 385.1 92.8 L 387.0 91.2 L 388.8 89.7 L 390.7 88.1 L 392.6 86.5 L 394.4 84.9 L 396.3 83.4 L 398.2 81.8 L 400.0 80.2 L 401.9 78.6 L 403.8 77.0 L 405.6 75.3 L 407.5 73.7 L 409.4 72.1 L 411.2 70.5 L 413.1 68.8 L 415.0 67.2 L 416.9 65.5 L 418.7 63.8 L 420.6 62.2 L 422.5 60.5 L 424.3 58.8 L 426.2 57.1 L 428.1 55.4 L 429.9 53.7 L 431.8 52.0 L 433.7 50.3" stroke="#1f2933" stroke-width="2.5" fill="none"/>
+<path d="M 91.7 280.0 L 265.8 178.8 L 440.0 77.6" stroke="#059669" stroke-width="2.5" fill="none"/>
+<circle cx="250.0" cy="188.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="281.7" cy="169.6" r="5" fill="#059669" stroke="none"/>
+<circle cx="281.7" cy="168.7" r="5" fill="#2563eb" stroke="none"/>
+<text x="470.0" y="90.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">f(x) ≈ f(1) + f'(1)(x − 1)</text>
+<text x="470.0" y="116.0" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">      = 1 + 2(x − 1)</text>
+<text x="470.0" y="142.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif"></text>
+<text x="470.0" y="168.0" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">x = 1.1: line 1.2</text>
+<text x="470.0" y="194.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">            true 1.21</text>
+<text x="470.0" y="220.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">            error 0.01</text>
+</svg>

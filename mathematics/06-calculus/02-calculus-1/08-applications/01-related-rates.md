@@ -49,6 +49,13 @@ $$2(3)(0.5) + 2(4)\frac{dy}{dt} = 0 \quad\Rightarrow\quad \frac{dy}{dt} = -\frac
 >
 > **The relationship must hold for all $t$ when you differentiate it.** This is the single commonest error in related rates, and it is worth checking every time.
 
+## Seeing the sliding ladder
+<!-- bite: bd7ab6ee-3450-4d2f-b157-9287cd4434d7 -->
+
+![A 5 m ladder against a wall with its base 3 m out and its top 4 m up. An arrow at the base shows 0.5 m/s outwards; an arrow at the top shows 0.375 m/s downwards](../../../images/sweep-calc-ladder.svg)
+
+The moment in the worked example: base $3$ m out, top $4$ m up. The base moves out at $0.5$ m/s and the top slides down at $0.375$ m/s. The top moves slower than the base here because it is higher up than the base is far out: $\frac{3}{4} \times 0.5 = 0.375$.
+
 ## 2. Critical points
 <!-- bite: 6621a095-628d-47c7-ada1-b5903cc86f56 -->
 
@@ -61,6 +68,13 @@ $$f(x) = x^3 \quad\Rightarrow\quad f'(0) = 0$$
 yet $x=0$ is neither a maximum nor a minimum. The curve flattens and continues rising — an **inflection point**.
 
 **So finding critical points is step one, not the answer.**
+
+## Seeing flat tangents
+<!-- bite: 936fc06d-5ae8-4c19-bad4-a382f46aa382 -->
+
+![Three curves with a flat tangent at x = 0. x² has a minimum, −x² a maximum, and x³ flattens and keeps rising](../../../images/sweep-calc-critical.svg)
+
+All three have $f'(0) = 0$, a flat tangent. $x^2$ has a minimum there and $-x^2$ a maximum. $x^3$ flattens out for a moment and carries on rising, so $f' = 0$ alone doesn't tell you which kind of point you have.
 
 ## 3. Classifying them
 <!-- bite: 952b0982-197a-4e26-af43-81494998c1a6 -->
