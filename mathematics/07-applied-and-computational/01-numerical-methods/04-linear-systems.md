@@ -40,6 +40,13 @@ A linear system is a set of equations that must all be true at once, and this le
 
 **In code:** `numpy.linalg.solve(A, b)`, **not** `inv(A) @ b`. `scipy.linalg.solve_triangular`, `cho_solve`, `lu_solve`. MATLAB's `A\b`. **The only legitimate uses of an explicit inverse are when you genuinely need the entries** — a covariance matrix's inverse for a statistical quantity, for instance.
 
+## Seeing the inverse fill in
+<!-- bite: 95b29f07-b432-4f3e-b909-53d20c8047c7 -->
+
+![An 8 × 8 tridiagonal matrix with 2 on the diagonal and −1 beside it has 22 nonzero entries; its inverse has all 64 nonzero, first row 8/9, 7/9, 2/3, 5/9, 4/9, 1/3, 2/9, 1/9](../../images/sweep-ls-inverse-fill.svg)
+
+An $8 \times 8$ tridiagonal matrix, $2$ on the diagonal and $-1$ beside it: $22$ nonzeros. Its exact inverse has all $64$ nonzero (darker is bigger; first row $\tfrac89, \tfrac79, \ldots, \tfrac19$). At $10^6$ unknowns that is $3 \times 10^6$ numbers against $10^{12}$.
+
 ## LU decomposition
 <!-- bite: cc8dc3ad-fc6b-4626-a065-ceb8fcf6b3d4 -->
 
@@ -74,6 +81,20 @@ $$\begin{bmatrix}10^{-20} & 1\\ 1 & 1\end{bmatrix}$$
 
 **Complete pivoting** (rows and columns) is more stable and rarely worth the cost.
 
+## Seeing LU
+<!-- bite: d85f7b80-3437-4888-bd3c-2085ef495f95 -->
+
+![A = [2 1 1; 4 3 3; 8 7 9] = L × U with L = [1 0 0; 2 1 0; 4 3 1] holding the multipliers and U = [2 1 1; 0 1 1; 0 0 2]. For b = (4, 10, 24), Ly = b gives y = (4, 2, 2) and Ux = y gives x = (1, 1, 1)](../../images/sweep-ls-lu.svg)
+
+The multipliers $2, 4, 3$ from eliminating $A$ go under $L$'s diagonal (orange); $U$ is what elimination leaves. For $\mathbf b = (4, 10, 24)$: $L\mathbf y = \mathbf b$ top down gives $\mathbf y = (4, 2, 2)$, then $U\mathbf x = \mathbf y$ bottom up gives $\mathbf x = (1, 1, 1)$.
+
+## Seeing why pivoting matters
+<!-- bite: ff0dd8a7-f228-41c1-af44-972feb223a4e -->
+
+![For 10⁻²⁰x₁ + x₂ = 1 and x₁ + x₂ = 2: without pivoting the multiplier is 10²⁰, 1 − 10²⁰ and 2 − 10²⁰ both round to −10²⁰, and x = (0, 1), x₁ 100% wrong; with the rows swapped the multiplier is 10⁻²⁰ and x = (1, 1), correct](../../images/sweep-ls-pivot.svg)
+
+Right-hand side $(1, 2)$, true answer about $(1, 1)$, run in double. No pivoting: the multiplier is $10^{20}$, and $1 - 10^{20}$ and $2 - 10^{20}$ both round to $-10^{20}$, so $x = (0, 1)$. Rows swapped: the multiplier is $10^{-20}$, and $x = (1, 1)$.
+
 ## Specialised factorisations
 <!-- bite: 97843e91-518d-4346-98ee-e3439fd6da03 -->
 
@@ -94,6 +115,13 @@ $$A = LL^T$$
 **SVD** — $A = U\Sigma V^T$.
 
 **The most expensive and the most informative.** Gives you rank, condition number, null space, pseudoinverse, and the best low-rank approximation. **When a problem is rank-deficient or nearly so, SVD is what tells you and what handles it.** → [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear Algebra]]
+
+## Seeing Cholesky
+<!-- bite: 4e19c86b-a635-49ac-b05b-8e52639dc9c8 -->
+
+![A = [4 2 2; 2 5 3; 2 3 6] = L Lᵀ with L = [2 0 0; 1 2 0; 1 1 2]. On [1 2; 2 1] the step l₂₂ = √(1 − 2²) = √(−3) fails. Bars for n = 1000: Cholesky 0.33 billion operations, LU 0.67, QR 1.33](../../images/sweep-ls-cholesky.svg)
+
+Check one entry: row 2 of $L$ times column 2 of $L^T$ is $1 \cdot 1 + 2 \cdot 2 = 5$. On $\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ (eigenvalues $3$, $-1$), $l_{22} = \sqrt{1 - 2^2} = \sqrt{-3}$: the failure is the test. Bars: $\tfrac13 n^3$, $\tfrac23 n^3$, $\tfrac43 n^3$ for $n = 1000$.
 
 ## Conditioning
 <!-- bite: df490e11-94cc-4380-b000-c718a3ddeee2 -->
@@ -121,6 +149,13 @@ $$\frac{\|\delta x\|}{\|x\|} \leq \kappa(A)\frac{\|\delta b\|}{\|b\|}$$
 **Estimating it:** `numpy.linalg.cond(A)`, or `LAPACK`'s condition estimator which is $O(n^2)$ rather than requiring a full SVD.
 
 **A residual is not an error.** A small $\|Ax - b\|$ does **not** imply $x$ is close to the true solution when $\kappa$ is large. **Check the condition number, not just the residual.**
+
+## Seeing κ as a shape
+<!-- bite: 1eb73b6e-e501-4c4a-89a2-37386bfc6e6a -->
+
+![A = [1 0.9; 0.9 1] turns the unit circle into an ellipse stretched 1.9 along (1, 1) and squashed to 0.1 along (1, −1), so κ = 19. Nudging b = (1.9, 1.9) by (0.01, −0.01), 0.53%, moves x = (1, 1) by (0.1, −0.1), 10%: 19 times as much](../../images/sweep-ls-condition-ellipse.svg)
+
+$A$ stretches $(1, 1)$ by $1.9$ and squashes $(1, -1)$ to $0.1$: $\kappa = 19$. $A\mathbf x = (1.9, 1.9)$ has $\mathbf x = (1, 1)$. Nudge $\mathbf b$ by $(0.01, -0.01)$, $0.53\%$, along the squash, and $\mathbf x$ moves $(0.1, -0.1)$, $10\%$: $19$ times, the bound exactly.
 
 ## Sparse systems
 <!-- bite: d74bedb9-b084-48b8-8b7b-47f2fe4514c4 -->
@@ -166,6 +201,13 @@ $$\left(\frac{\sqrt{\kappa}-1}{\sqrt{\kappa}+1}\right)^k$$
 - **Domain decomposition** — parallel-friendly
 
 > **An unpreconditioned iterative solver on a real problem usually doesn't converge in useful time.** **The preconditioner is not an optimisation — it's the algorithm.** Most of the research effort in this area is about preconditioners, not the Krylov methods themselves.
+
+## Seeing the √κ
+<!-- bite: e34c029d-d733-4f3d-a2e6-2dc4691df765 -->
+
+![For κ = 100, the error bound per step: CG shrinks by (√κ − 1)/(√κ + 1) = 0.818 and reaches 10⁻⁶ in 69 steps; a rate of (κ − 1)/(κ + 1) = 0.980 needs 691 steps](../../images/sweep-ls-cg-rate.svg)
+
+At $\kappa = 100$, CG shrinks the bound by $\tfrac{10 - 1}{10 + 1} = 0.818$ a step and reaches $10^{-6}$ in $69$ steps. A rate built on $\kappa$ itself, $\tfrac{99}{101} = 0.980$ (steepest descent), needs $691$.
 
 ## Choosing
 <!-- bite: 0166ca7a-eb9d-4353-9387-1875aeb9c27d -->

@@ -83,6 +83,13 @@ $$\frac{f(x+h)-f(x)}{h} = f'(x) + \frac{h}{2}f''(\xi)$$
 >
 > **This is the first genuinely surprising result in the subject**, and it's a five-minute experiment: compute a numerical derivative at $h = 10^{-1}, 10^{-2}, \ldots, 10^{-16}$ and plot the error. **The U-shape is real and you should see it yourself once.**
 
+## Seeing the two errors fight
+<!-- bite: 9ab687af-c03f-4ce6-b078-51cbbbfc9907 -->
+
+![Measured error of the forward-difference slope of sin x at x = 1 for h from 10⁻¹ to 10⁻¹⁶ on log scales: it falls along the truncation line to 3 × 10⁻⁹ at h = 10⁻⁸, then climbs along the rounding line; at 10⁻¹⁶ the slope comes out 0](../../images/sweep-num-derivative-u.svg)
+
+The slope of $\sin x$ at $x = 1$ by $\dfrac{\sin(1+h) - \sin 1}{h}$, measured. As $h$ shrinks, the error first falls along the truncation line, then past $h = 10^{-8}$ (best error $3 \times 10^{-9}$) climbs along the rounding line. At $h = 10^{-16}$, $1 + h$ rounds to $1$, the slope comes out $0$, and the error is the whole answer.
+
 ## Conditioning and stability
 <!-- bite: 159db064-059e-4894-a7d5-1ca47e8ebe2d -->
 
@@ -115,6 +122,13 @@ $$p(x) = (x-1)(x-2)\cdots(x-20)$$
 - **Root finding:** ill-conditioned near a multiple root, where the function is flat
 - **Subtraction:** ill-conditioned when the operands are nearly equal — cancellation again
 
+## Seeing conditioning
+<!-- bite: e0ba75ed-d1a3-45c1-8f42-83d0a243c302 -->
+
+![Two panels. Left: y = x and y = −x + 2 cross at (1, 1); moving the second line up 0.1 moves the crossing 0.07. Right: y = x and y = 1.05x − 0.05 also cross at (1, 1); the same 0.1 nudge moves the crossing to (−1, −1), 2.83 away](../../images/sweep-num-conditioning-lines.svg)
+
+Where does the blue line meet the orange one? Both answers are $(1, 1)$. Nudge the orange line up $0.1$ (dashed): crossing steeply, the answer moves $0.07$; nearly parallel, it slides to $(-1, -1)$, $2.83$ away, 40 times as far. Same method, but the right-hand problem is ill-conditioned.
+
 ## Orders of convergence
 <!-- bite: 29a40794-c383-429e-bc30-716797ea5252 -->
 
@@ -137,6 +151,13 @@ $$|e_{k+1}| \approx C|e_k|^p$$
 $$\text{error} = O(h^p)$$
 
 **$p$ is the order of accuracy.** Halving $h$ reduces error by $2^p$ — so a fourth-order method gains 16× from a step-size halving that costs 2× the work. **This is why high-order methods win**, up to the point where rounding takes over.
+
+## Seeing the orders race
+<!-- bite: 2853d473-f0f8-4a1d-97fd-4ea23078433c -->
+
+![Error after each step for finding √2 on a log scale: bisection falls in a straight line from 0.5 to 0.008 after 7 steps; secant bends down to 3 × 10⁻¹⁰ at step 5; Newton falls fastest, 0.086, 0.0025, 2 × 10⁻⁶, 2 × 10⁻¹², then exact](../../images/sweep-num-convergence-race.svg)
+
+Finding $\sqrt 2$, measured. Bisection ($p = 1$) is a straight line on a log scale. Newton ($p = 2$) goes $0.086$, $0.00245$, $2.1 \times 10^{-6}$, $1.6 \times 10^{-12}$: check $0.00245^2 \times 0.354 \approx 2.1 \times 10^{-6}$, with $0.354 = \tfrac{|f''|}{2|f'|}$. The digits double. The secant ($p \approx 1.6$) sits between.
 
 ## The practical mindset
 <!-- bite: 4a09f3fb-a59b-47f1-80a1-de0d608e62ba -->

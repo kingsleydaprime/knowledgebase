@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 345" width="640" height="345" role="img">
+<title>Conditioning, as two lines meeting. Left: y = x and y = −x + 2 cross at (1, 1); moving the second line up by 0.1 moves the crossing to (1.05, 1.05), a shift of 0.07. Right: y = x and y = 1.05x − 0.05 also cross at (1, 1), but they are nearly parallel; the same 0.1 nudge moves the crossing to (−1, −1), a shift of 2.83, 40 times as far. The problem, not the method, decides how far the answer moves</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="180.0" x2="300.0" y2="180.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="162.9" y1="270.0" x2="162.9" y2="60.0" stroke="#e5e7eb" stroke-width="1"/>
+<path d="M 60.0 270.0 L 180.0 165.0 L 300.0 60.0" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<path d="M 162.9 60.0 L 300.0 180.0" stroke="#f59e0b" stroke-width="2.5" fill="none"/>
+<path d="M 169.7 60.0 L 300.0 174.0" stroke="#f59e0b" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<circle cx="231.4" cy="120.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="234.9" cy="117.0" r="6" fill="#059669" stroke="none"/>
+<text x="180.0" y="40.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">well-conditioned: lines cross steeply</text>
+<text x="180.0" y="300.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">same 0.1 nudge: crossing moves 0.07</text>
+<line x1="370.0" y1="180.0" x2="610.0" y2="180.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="472.9" y1="270.0" x2="472.9" y2="60.0" stroke="#e5e7eb" stroke-width="1"/>
+<path d="M 370.0 270.0 L 490.0 165.0 L 610.0 60.0" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<path d="M 378.2 269.9 L 606.6 60.1" stroke="#f59e0b" stroke-width="2.5" fill="none"/>
+<path d="M 371.7 269.9 L 600.1 60.1" stroke="#f59e0b" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<circle cx="541.4" cy="120.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="404.3" cy="240.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="490.0" y="40.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">ill-conditioned: lines nearly parallel</text>
+<text x="490.0" y="300.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">same 0.1 nudge: crossing moves 2.83</text>
+<text x="320.0" y="330.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">blue: y = x  ·  orange: the other line  ·  dashed orange: that line moved up 0.1</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 320" width="660" height="320" role="img">
+<title>Why pivoting matters, for 10⁻²⁰x₁ + x₂ = 1 and x₁ + x₂ = 2, whose answer is x₁ ≈ 1, x₂ ≈ 1. Without pivoting, the tiny 10⁻²⁰ is the pivot and row 2 loses 10²⁰ times row 1: 1 − 10²⁰ and 2 − 10²⁰ both round to −10²⁰, so x₂ = 1 and x₁ = (1 − 1)/10⁻²⁰ = 0, 100% wrong. With partial pivoting the rows swap, the pivot is 1, the multiplier is 10⁻²⁰, and x₁ = 1, x₂ = 1</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="330.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">10⁻²⁰x₁ + x₂ = 1,   x₁ + x₂ = 2   (true answer ≈ (1, 1))</text>
+<text x="30.0" y="66.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">No pivoting: pivot 10⁻²⁰</text>
+<text x="30.0" y="96.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">multiplier = 1/10⁻²⁰ = 10²⁰</text>
+<text x="30.0" y="124.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">row 2: (1 − 10²⁰) x₂ = 2 − 10²⁰</text>
+<text x="30.0" y="152.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">both round to −10²⁰ in double</text>
+<text x="30.0" y="180.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">x₂ = 1</text>
+<text x="30.0" y="208.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">x₁ = (1 − 1) / 10⁻²⁰ = 0</text>
+<rect x="30.0" y="245.0" width="280.0" height="44.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="170.0" y="272.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x = (0, 1): x₁ 100% wrong</text>
+<text x="350.0" y="66.0" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Partial pivoting: swap rows</text>
+<text x="350.0" y="96.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">pivot = 1, multiplier = 10⁻²⁰</text>
+<text x="350.0" y="124.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">row 2: (1 − 10⁻²⁰) x₂ = 1 − 2·10⁻²⁰</text>
+<text x="350.0" y="152.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">both round to 1, harmlessly</text>
+<text x="350.0" y="180.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">x₂ = 1</text>
+<text x="350.0" y="208.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">x₁ = 2 − 1 = 1</text>
+<rect x="350.0" y="245.0" width="280.0" height="44.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="490.0" y="272.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x = (1, 1): correct</text>
+</svg>

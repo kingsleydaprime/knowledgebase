@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 320" width="660" height="320" role="img">
+<title>Least squares as squares. Left: six readings and the line that makes the total area of the residual squares smallest, y = 1.97x + 1.07, total 0.17. Right: the same readings with one bad value at x = 4 (3.0 instead of 9.2). Its square is so big that the line tilts towards it: y = 1.44x + 1.37, and that one square, 17.0, is 70% of the total of 24.2</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="270.0" x2="310.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="60.0" y1="270.0" x2="60.0" y2="50.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.8" y1="270.0" x2="80.8" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="80.8" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="122.5" y1="270.0" x2="122.5" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="122.5" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="164.2" y1="270.0" x2="164.2" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="164.2" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="205.8" y1="270.0" x2="205.8" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="205.8" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="247.5" y1="270.0" x2="247.5" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="247.5" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="289.2" y1="270.0" x2="289.2" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="289.2" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="55.0" y1="270.0" x2="60.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="52.0" y="274.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="55.0" y1="196.7" x2="60.0" y2="196.7" stroke="#1f2933" stroke-width="1.5"/>
+<text x="52.0" y="200.7" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="55.0" y1="123.3" x2="60.0" y2="123.3" stroke="#1f2933" stroke-width="1.5"/>
+<text x="52.0" y="127.3" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="55.0" y1="50.0" x2="60.0" y2="50.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="52.0" y="54.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<rect x="80.8" y="248.0" width="2.4" height="2.4" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.25"/>
+<circle cx="80.8" cy="248.0" r="5" fill="#2563eb" stroke="none"/>
+<rect x="122.5" y="214.2" width="4.5" height="4.5" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.25"/>
+<circle cx="122.5" cy="218.7" r="5" fill="#2563eb" stroke="none"/>
+<rect x="164.2" y="176.5" width="1.6" height="1.6" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.25"/>
+<circle cx="164.2" cy="176.5" r="5" fill="#2563eb" stroke="none"/>
+<rect x="205.8" y="141.9" width="1.6" height="1.6" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.25"/>
+<circle cx="205.8" cy="143.5" r="5" fill="#2563eb" stroke="none"/>
+<rect x="247.5" y="101.3" width="4.5" height="4.5" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.25"/>
+<circle cx="247.5" cy="101.3" r="5" fill="#2563eb" stroke="none"/>
+<rect x="289.2" y="69.6" width="2.4" height="2.4" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.25"/>
+<circle cx="289.2" cy="72.0" r="5" fill="#2563eb" stroke="none"/>
+<path d="M 60.0 268.4 L 185.0 160.0 L 310.0 51.6" stroke="#059669" stroke-width="2.5" fill="none"/>
+<text x="185.0" y="32.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">y = 1.97x + 1.07</text>
+<text x="185.0" y="306.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">total squared residual 0.166</text>
+<line x1="380.0" y1="270.0" x2="630.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="380.0" y1="270.0" x2="380.0" y2="50.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="400.8" y1="270.0" x2="400.8" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="400.8" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="442.5" y1="270.0" x2="442.5" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="442.5" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="484.2" y1="270.0" x2="484.2" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="484.2" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="525.8" y1="270.0" x2="525.8" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="525.8" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="567.5" y1="270.0" x2="567.5" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="567.5" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="609.2" y1="270.0" x2="609.2" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="609.2" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="375.0" y1="270.0" x2="380.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="372.0" y="274.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="375.0" y1="196.7" x2="380.0" y2="196.7" stroke="#1f2933" stroke-width="1.5"/>
+<text x="372.0" y="200.7" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="375.0" y1="123.3" x2="380.0" y2="123.3" stroke="#1f2933" stroke-width="1.5"/>
+<text x="372.0" y="127.3" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="375.0" y1="50.0" x2="380.0" y2="50.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="372.0" y="54.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<rect x="400.8" y="244.9" width="3.1" height="3.1" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.25"/>
+<circle cx="400.8" cy="248.0" r="5" fill="#2563eb" stroke="none"/>
+<rect x="442.5" y="218.5" width="0.1" height="0.1" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.25"/>
+<circle cx="442.5" cy="218.7" r="5" fill="#2563eb" stroke="none"/>
+<rect x="484.2" y="176.5" width="15.6" height="15.6" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.25"/>
+<circle cx="484.2" cy="176.5" r="5" fill="#2563eb" stroke="none"/>
+<rect x="525.8" y="143.5" width="22.2" height="22.2" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.25"/>
+<circle cx="525.8" cy="143.5" r="5" fill="#2563eb" stroke="none"/>
+<rect x="567.5" y="139.3" width="75.7" height="75.7" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.25"/>
+<circle cx="567.5" cy="215.0" r="5" fill="#2563eb" stroke="none"/>
+<rect x="609.2" y="72.0" width="40.9" height="40.9" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.25"/>
+<circle cx="609.2" cy="72.0" r="5" fill="#2563eb" stroke="none"/>
+<path d="M 380.0 258.1 L 505.0 178.9 L 630.0 99.7" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+<text x="505.0" y="32.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">one outlier: y = 1.44x + 1.37</text>
+<text x="505.0" y="306.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">total squared residual 24.2</text>
+</svg>

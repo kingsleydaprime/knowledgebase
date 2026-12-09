@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img">
+<title>How far eigenvalues move when one entry changes by 10⁻⁶. Symmetric [2 1; 1 2] has eigenvalues 1 and 3; a symmetric change of size 10⁻⁶ moves them to 1 − 10⁻⁶ and 3 + 10⁻⁶, no further than the change. Nonsymmetric [1 1000; 0 1] has the eigenvalue 1 twice; putting 10⁻⁶ in the bottom-left corner splits it into 0.968 and 1.032, a move of 0.0316, 31,623 times the change</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="320.0" y="28.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Change one entry by 10⁻⁶: where do the eigenvalues go?</text>
+<text x="60.0" y="62.0" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">symmetric [2 1; 1 2]</text>
+<line x1="60.0" y1="100.0" x2="580.0" y2="100.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="60.0" y="118.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<text x="320.0" y="118.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<text x="580.0" y="118.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3.5</text>
+<circle cx="146.7" cy="100.0" r="7" fill="none" stroke="#6b7280"/>
+<circle cx="493.3" cy="100.0" r="7" fill="none" stroke="#6b7280"/>
+<circle cx="146.7" cy="100.0" r="4" fill="#059669" stroke="none"/>
+<circle cx="493.3" cy="100.0" r="4" fill="#059669" stroke="none"/>
+<text x="320.0" y="142.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">moved 10⁻⁶: exactly the size of the change</text>
+<text x="60.0" y="182.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">nonsymmetric [1 1000; 0 1]</text>
+<line x1="60.0" y1="220.0" x2="580.0" y2="220.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="60.0" y="238.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.9</text>
+<text x="320.0" y="238.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="580.0" y="238.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.1</text>
+<circle cx="320.0" cy="220.0" r="7" fill="none" stroke="#6b7280"/>
+<circle cx="320.0" cy="220.0" r="7" fill="none" stroke="#6b7280"/>
+<circle cx="237.8" cy="220.0" r="4" fill="#dc2626" stroke="none"/>
+<circle cx="402.2" cy="220.0" r="4" fill="#dc2626" stroke="none"/>
+<text x="320.0" y="262.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">moved 0.0316: 31,623 × the change</text>
+<text x="320.0" y="300.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">grey rings: before   dots: after   (note the zoomed scale in the second row)</text>
+</svg>

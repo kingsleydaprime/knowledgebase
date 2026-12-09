@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" width="640" height="330" role="img">
+<title>The power method on A = [2 1; 1 3], starting from v = (1, 0). Each step multiplies by A and rescales to length 1. The arrow turns 0°, 26.6°, 45°, 53.1°, 56.3°, 57.5°, closing in on the top eigenvector at 58.3°. The Rayleigh quotient gives 3.0, 3.5, 3.6, 3.6154, 3.6176, closing in on λ₁ = 3.618. The gap shrinks by about λ₂/λ₁ = 1.382/3.618 = 0.38 each step</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 360 250 A 190 190 0 0 0 170 60" stroke="#e5e7eb" stroke-width="1.5" fill="none"/>
+<line x1="170.0" y1="250.0" x2="275.1" y2="79.9" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="277.2" y="76.5" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">eigenvector 58.3°</text>
+<line x1="170.0" y1="250.0" x2="360.0" y2="250.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="360.0" y1="250.0" x2="351.9" y2="246.1" stroke="#6b7280" stroke-width="2"/>
+<line x1="360.0" y1="250.0" x2="351.9" y2="253.9" stroke="#6b7280" stroke-width="2"/>
+<text x="370.0" y="262.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">v₀</text>
+<line x1="170.0" y1="250.0" x2="339.9" y2="165.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="339.9" y1="165.0" x2="330.9" y2="165.2" stroke="#2563eb" stroke-width="2"/>
+<line x1="339.9" y1="165.0" x2="334.4" y2="172.2" stroke="#2563eb" stroke-width="2"/>
+<text x="349.3" y="166.3" font-size="11" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">v₁</text>
+<line x1="170.0" y1="250.0" x2="304.4" y2="115.6" stroke="#2563eb" stroke-width="2"/>
+<line x1="304.4" y1="115.6" x2="295.9" y2="118.6" stroke="#2563eb" stroke-width="2"/>
+<line x1="304.4" y1="115.6" x2="301.4" y2="124.1" stroke="#2563eb" stroke-width="2"/>
+<text x="312.6" y="115.4" font-size="11" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">v₂</text>
+<line x1="170.0" y1="250.0" x2="284.0" y2="98.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="284.0" y1="98.0" x2="276.0" y2="102.1" stroke="#2563eb" stroke-width="2"/>
+<line x1="284.0" y1="98.0" x2="282.3" y2="106.8" stroke="#2563eb" stroke-width="2"/>
+<line x1="170.0" y1="250.0" x2="275.4" y2="91.9" stroke="#2563eb" stroke-width="2"/>
+<line x1="275.4" y1="91.9" x2="267.6" y2="96.5" stroke="#2563eb" stroke-width="2"/>
+<line x1="275.4" y1="91.9" x2="274.2" y2="100.8" stroke="#2563eb" stroke-width="2"/>
+<line x1="170.0" y1="250.0" x2="272.0" y2="89.7" stroke="#2563eb" stroke-width="2"/>
+<line x1="272.0" y1="89.7" x2="264.4" y2="94.4" stroke="#2563eb" stroke-width="2"/>
+<line x1="272.0" y1="89.7" x2="271.0" y2="98.6" stroke="#2563eb" stroke-width="2"/>
+<text x="279.2" y="88.6" font-size="11" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">v₅</text>
+<text x="170.0" y="285.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">v₀ = (1, 0); each step: v ← Av / ‖Av‖</text>
+<text x="510.0" y="60.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Rayleigh quotient vᵀAv</text>
+<text x="470.0" y="92.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">step 1:</text>
+<text x="480.0" y="92.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<text x="470.0" y="118.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">step 2:</text>
+<text x="480.0" y="118.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">3.5</text>
+<text x="470.0" y="144.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">step 3:</text>
+<text x="480.0" y="144.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">3.6</text>
+<text x="470.0" y="170.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">step 4:</text>
+<text x="480.0" y="170.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">3.6154</text>
+<text x="470.0" y="196.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">step 5:</text>
+<text x="480.0" y="196.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">3.6176</text>
+<text x="510.0" y="240.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">λ₁ = (5 + √5)/2 = 3.6180</text>
+<text x="510.0" y="268.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">gap shrinks × λ₂/λ₁ = 0.38 per step</text>
+</svg>

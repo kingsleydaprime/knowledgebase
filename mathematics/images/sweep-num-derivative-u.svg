@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340" width="620" height="340" role="img">
+<title>The error in the slope of sin x at x = 1, worked out as (sin(1 + h) − sin 1)/h, measured for h = 10⁻¹ down to 10⁻¹⁶ on log scales. Going right, h shrinks. The error falls along the truncation line (h/2)·sin 1 until h is about 10⁻⁸, where it is 3 × 10⁻⁹, then climbs along the rounding line ε/h. At h = 10⁻¹⁶, 1 + h rounds to 1, the slope comes out 0 and the error is the whole answer, 0.54</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="280.0" x2="580.0" y2="280.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="280.0" x2="80.0" y2="50.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="330.0" y="316.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">h  (smaller to the right)</text>
+<text x="70.0" y="40.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">error in the slope</text>
+<line x1="95.6" y1="280.0" x2="95.6" y2="285.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="95.6" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10⁻¹</text>
+<line x1="189.4" y1="280.0" x2="189.4" y2="285.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="189.4" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10⁻⁴</text>
+<line x1="314.4" y1="280.0" x2="314.4" y2="285.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="314.4" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10⁻⁸</text>
+<line x1="439.4" y1="280.0" x2="439.4" y2="285.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="439.4" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10⁻¹²</text>
+<line x1="564.4" y1="280.0" x2="564.4" y2="285.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="564.4" y="298.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10⁻¹⁶</text>
+<line x1="75.0" y1="60.0" x2="80.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="72.0" y="64.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="75.0" y1="100.0" x2="80.0" y2="100.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="72.0" y="104.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10⁻²</text>
+<line x1="75.0" y1="140.0" x2="80.0" y2="140.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="72.0" y="144.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10⁻⁴</text>
+<line x1="75.0" y1="180.0" x2="80.0" y2="180.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="72.0" y="184.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10⁻⁶</text>
+<line x1="75.0" y1="220.0" x2="80.0" y2="220.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="72.0" y="224.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10⁻⁸</text>
+<line x1="75.0" y1="260.0" x2="80.0" y2="260.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="72.0" y="264.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10⁻¹⁰</text>
+<path d="M 95.6 87.5 L 408.1 287.5" stroke="#f59e0b" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+<path d="M 220.6 273.1 L 564.4 53.1" stroke="#7c3aed" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+<text x="208.1" y="212.0" font-size="12" fill="#f59e0b" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">truncation  (h/2)·sin 1</text>
+<text x="445.6" y="80.0" font-size="12" fill="#7c3aed" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">rounding  ε/h</text>
+<path d="M 95.6 87.3 L 126.9 107.5 L 158.1 127.5 L 189.4 147.5 L 220.6 167.5 L 251.9 187.5 L 283.1 207.6 L 314.4 230.5 L 345.6 205.6 L 376.9 204.7 L 408.1 178.6 L 439.4 147.3 L 470.6 122.7 L 501.9 108.6 L 533.1 96.6 L 564.4 65.3" stroke="#2563eb" stroke-width="2" fill="none"/>
+<circle cx="95.6" cy="87.3" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="126.9" cy="107.5" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="158.1" cy="127.5" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="189.4" cy="147.5" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="220.6" cy="167.5" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="251.9" cy="187.5" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="283.1" cy="207.6" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="314.4" cy="230.5" r="6" fill="#dc2626" stroke="none"/>
+<circle cx="345.6" cy="205.6" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="376.9" cy="204.7" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="408.1" cy="178.6" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="439.4" cy="147.3" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="470.6" cy="122.7" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="501.9" cy="108.6" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="533.1" cy="96.6" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="564.4" cy="65.3" r="4" fill="#2563eb" stroke="none"/>
+<text x="318.4" y="270.5" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">best: h = 10⁻⁸, error 3 × 10⁻⁹</text>
+<text x="558.4" y="55.3" font-size="11" fill="#2563eb" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">slope came out 0</text>
+<text x="310.0" y="22.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Measured: forward difference for the slope of sin x at x = 1</text>
+</svg>

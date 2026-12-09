@@ -21,6 +21,13 @@ $$\text{Find } x \text{ such that } f(x) = 0$$
 - **[[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|Optimisation]]** — minimising $f$ means finding a root of $f'$
 - Internal rate of return, equilibrium points, break-even analysis
 
+## Seeing a root
+<!-- bite: 8632ef98-69b6-4dc3-a4b6-fa95370589c8 -->
+
+![Left: the line y = x and the curve y = cos x cross at x = 0.739. Right: f(x) = x − cos x crosses zero at the same x = 0.739](../../images/sweep-root-problem.svg)
+
+$x = \cos x$ is where $y = x$ meets $y = \cos x$ (left). Rearranged, it is where $f(x) = x - \cos x$ crosses zero (right). Same answer, $x = 0.739$; every method here works on the right-hand picture.
+
 ## Bisection
 <!-- bite: f707f78f-58bf-442a-b1d0-b4f9ef15f49b -->
 
@@ -45,6 +52,13 @@ while (b - a) > tol:
 | **Bad** | **slow**; needs a bracket; can't find even-multiplicity roots (no sign change); doesn't generalise to higher dimensions |
 
 > **Use `c = a + (b-a)/2`, not `(a+b)/2`.** The second can overflow for large values and is less accurate. **Same bug as [[computer-architecture/02-data-representation|binary search]]** — and it's the same fix.
+
+## Seeing bisection close in
+<!-- bite: 3e886a34-4091-46c8-b046-476695d6c875 -->
+
+![Bisection on x − cos x from [0, 1]: five rows, the bracket halving each time (width 1, 1/2, 1/4, 1/8, 1/16), with midpoints 0.5, 0.75, 0.625, 0.6875, 0.71875 and the root 0.739 always inside](../../images/sweep-root-bisection.svg)
+
+$f(x) = x - \cos x$ on $[0, 1]$: $f(0) = -1$, $f(1) = 0.46$. The midpoints $0.5, 0.75, 0.625, 0.6875, 0.71875$ each keep the half where the sign changes. The width halves every time, $(b - a)/2^n$, and the root $0.739$ never leaves the bar.
 
 ## Newton's method
 <!-- bite: 8efd64fc-5f71-43ae-a263-6e14f439950f -->
@@ -86,6 +100,13 @@ $$|e_{n+1}| \approx \frac{|f''|}{2|f'|}|e_n|^2$$
 
 **Newton's fractal** is the vivid demonstration: colour each starting point in the complex plane by which root it converges to, and you get a fractal boundary. **Arbitrarily close starting points converge to different roots.** Sensitivity to the initial guess isn't a rough edge; it's structural.
 
+## Seeing Newton's tangents
+<!-- bite: 9f940228-3eb7-4b5a-959b-99e4d2c082f3 -->
+
+![Left: f(x) = x³ − 2x − 5 from x₀ = 3; the tangent at 3 meets the axis at 2.36, the next at 2.127; then 2.0951360 and 2.0945517 with errors 5.8 × 10⁻⁴ and 1.9 × 10⁻⁷. Right: x³ − 2x + 2 from 0; the tangent at 0 points to 1 and the tangent at 1 points back to 0](../../images/sweep-root-newton.svg)
+
+Left: $x^3 - 2x - 5$ from $3$: $f(3) = 16$, $f'(3) = 25$, so $x_1 = 3 - \tfrac{16}{25} = 2.36$. Then $2.127$, $2.0951$, $2.0945517$, errors $0.033$, $0.00058$, $0.00000019$. Right: $x^3 - 2x + 2$ from $0$: $x_1 = 0 - \tfrac{2}{-2} = 1$, then $x_2 = 1 - \tfrac11 = 0$, round for ever.
+
 ## Secant method
 <!-- bite: a9343aee-c09a-462b-8a8d-f5ee727902a7 -->
 
@@ -98,6 +119,13 @@ $$x_{n+1} = x_n - f(x_n)\frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}$$
 **One function evaluation per step instead of two** (Newton needs $f$ and $f'$), so **in evaluations-per-digit it often beats Newton** when derivatives are expensive.
 
 **Watch for cancellation** in the denominator as the points converge — $f(x_n) - f(x_{n-1})$ is exactly the near-equal subtraction from [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|note 02]].
+
+## Seeing the secant
+<!-- bite: b1b125bc-3c1a-4a77-9e21-1c093965a80d -->
+
+![Secant method on x³ − 2x − 5 from 2 and 3: the line through (2, −1) and (3, 16) meets the axis at 2.0588; the next line gives 2.0813, then 2.0948, 2.0945494, 2.0945515](../../images/sweep-root-secant.svg)
+
+$x^3 - 2x - 5$ from $2$ and $3$, where $f$ is $-1$ and $16$. The first line gives $x_2 = 3 - 16 \cdot \tfrac{3 - 2}{16 - (-1)} = 2.0588$, the next $2.0813$, then $2.0948$, $2.0945494$, $2.0945515$: one new $f$ per step, no $f'$.
 
 ## Hybrid methods — what to actually use
 <!-- bite: efd918f3-3fad-4cb2-867a-4cc6f9ef79e0 -->
@@ -136,6 +164,13 @@ $$J(\mathbf{x}_n)\,\Delta\mathbf{x} = -\mathbf{F}(\mathbf{x}_n), \qquad \mathbf{
 **Broyden's method** — the multidimensional secant: update an approximate Jacobian rather than recomputing it. **Much cheaper per step**, superlinear.
 
 **Continuation / homotopy** — solve an easy problem and deform it into the hard one, tracking the solution. **Genuinely useful when you have no good initial guess**, and it's how hard nonlinear systems in engineering get solved.
+
+## Seeing Newton in two dimensions
+<!-- bite: a01f2879-c0b6-400f-9863-ac4e53c7b545 -->
+
+![The circle x² + y² = 4 and the hyperbola xy = 1 cross at (1.932, 0.518) and (0.518, 1.932). From (2, 1), Newton steps to (2, 0.5), (1.93333, 0.51667), (1.93185, 0.51764)](../../images/sweep-root-newton-2d.svg)
+
+$x^2 + y^2 = 4$ and $xy = 1$ cross at $(1.932, 0.518)$ and $(0.518, 1.932)$. From $(2, 1)$: $\mathbf F = (1, 1)$, $J = \begin{pmatrix} 4 & 2 \\ 1 & 2 \end{pmatrix}$, and $J\,\Delta\mathbf x = -\mathbf F$ gives $\Delta\mathbf x = (0, -0.5)$. Then $(1.93333, 0.51667)$, $(1.93185, 0.51764)$.
 
 ## Practical notes
 <!-- bite: ac8d82f8-9967-4f42-83a6-3ec77b4766f2 -->

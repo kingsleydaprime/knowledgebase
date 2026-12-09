@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img">
+<title>Cholesky factorisation of the symmetric positive definite A = [4 2 2; 2 5 3; 2 3 6] as L Lᵀ with L = [2 0 0; 1 2 0; 1 1 2]. On [1 2; 2 1], which is not positive definite, the second step needs √(1 − 2²) = √(−3) and fails, which is the test. Cost for n = 1000 unknowns: Cholesky 0.33 billion operations, LU 0.67, QR 1.33</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="60.0" width="32.0" height="32.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.16"/>
+<text x="46.0" y="80.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<rect x="62.0" y="60.0" width="32.0" height="32.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.16"/>
+<text x="78.0" y="80.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="94.0" y="60.0" width="32.0" height="32.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.16"/>
+<text x="110.0" y="80.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="30.0" y="92.0" width="32.0" height="32.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.16"/>
+<text x="46.0" y="112.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="62.0" y="92.0" width="32.0" height="32.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.16"/>
+<text x="78.0" y="112.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<rect x="94.0" y="92.0" width="32.0" height="32.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.16"/>
+<text x="110.0" y="112.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<rect x="30.0" y="124.0" width="32.0" height="32.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.16"/>
+<text x="46.0" y="144.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="62.0" y="124.0" width="32.0" height="32.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.16"/>
+<text x="78.0" y="144.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<rect x="94.0" y="124.0" width="32.0" height="32.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.16"/>
+<text x="110.0" y="144.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<text x="78.0" y="48.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<text x="143.0" y="113.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">=</text>
+<rect x="160.0" y="60.0" width="32.0" height="32.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.16"/>
+<text x="176.0" y="80.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="192.0" y="60.0" width="32.0" height="32.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.06"/>
+<text x="208.0" y="80.3" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<rect x="224.0" y="60.0" width="32.0" height="32.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.06"/>
+<text x="240.0" y="80.3" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<rect x="160.0" y="92.0" width="32.0" height="32.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.16"/>
+<text x="176.0" y="112.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="192.0" y="92.0" width="32.0" height="32.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.16"/>
+<text x="208.0" y="112.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="224.0" y="92.0" width="32.0" height="32.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.06"/>
+<text x="240.0" y="112.3" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<rect x="160.0" y="124.0" width="32.0" height="32.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.16"/>
+<text x="176.0" y="144.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="192.0" y="124.0" width="32.0" height="32.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.16"/>
+<text x="208.0" y="144.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="224.0" y="124.0" width="32.0" height="32.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.16"/>
+<text x="240.0" y="144.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<text x="208.0" y="48.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">L</text>
+<text x="273.0" y="113.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">×</text>
+<rect x="290.0" y="60.0" width="32.0" height="32.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.16"/>
+<text x="306.0" y="80.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="322.0" y="60.0" width="32.0" height="32.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.16"/>
+<text x="338.0" y="80.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="354.0" y="60.0" width="32.0" height="32.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.16"/>
+<text x="370.0" y="80.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="290.0" y="92.0" width="32.0" height="32.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.06"/>
+<text x="306.0" y="112.3" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<rect x="322.0" y="92.0" width="32.0" height="32.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.16"/>
+<text x="338.0" y="112.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="354.0" y="92.0" width="32.0" height="32.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.16"/>
+<text x="370.0" y="112.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="290.0" y="124.0" width="32.0" height="32.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.06"/>
+<text x="306.0" y="144.3" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<rect x="322.0" y="124.0" width="32.0" height="32.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.06"/>
+<text x="338.0" y="144.3" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<rect x="354.0" y="124.0" width="32.0" height="32.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.16"/>
+<text x="370.0" y="144.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<text x="338.0" y="48.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Lᵀ</text>
+<text x="30.0" y="200.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Not positive definite?  [1 2; 2 1]:</text>
+<text x="30.0" y="222.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">l₁₁ = √1 = 1,  l₂₁ = 2,  l₂₂ = √(1 − 2²) = √(−3)  ✗</text>
+<text x="30.0" y="244.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the factorisation breaks: that is the test</text>
+<text x="570.0" y="48.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">operations, n = 1000</text>
+<rect x="480.0" y="72.0" width="42.9" height="30.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.25"/>
+<text x="474.0" y="92.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Cholesky</text>
+<text x="528.9" y="92.0" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.33 bn</text>
+<rect x="480.0" y="122.0" width="85.7" height="30.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.25"/>
+<text x="474.0" y="142.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">LU</text>
+<text x="571.7" y="142.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.67 bn</text>
+<rect x="480.0" y="172.0" width="171.4" height="30.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1" fill-opacity="0.25"/>
+<text x="474.0" y="192.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">QR</text>
+<text x="657.4" y="192.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1.33 bn</text>
+<text x="570.0" y="240.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Cholesky: half of LU</text>
+</svg>

@@ -63,6 +63,13 @@ $$\text{convergence rate} \propto \left|\frac{\lambda_2}{\lambda_1}\right|^k$$
 
 **Rayleigh quotient iteration** — update $\sigma$ to the current Rayleigh quotient each step. **Cubic convergence** — spectacularly fast, at the cost of a fresh factorisation per iteration.
 
+## Seeing the power method
+<!-- bite: b428283f-27e5-4ea5-8131-66b7a372484c -->
+
+![Power method on A = [2 1; 1 3] from v = (1, 0): the arrow turns 0°, 26.6°, 45°, 53.1°, 56.3°, 57.5° towards the eigenvector at 58.3°; the Rayleigh quotient goes 3, 3.5, 3.6, 3.6154, 3.6176 towards λ₁ = 3.6180](../../images/sweep-eig-power.svg)
+
+$A = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}$, $\lambda_1 = 3.618$, $\lambda_2 = 1.382$. From $(1, 0)$ the arrow turns $26.6°, 45°, 53.1°, 56.3°, 57.5°$ towards the eigenvector at $58.3°$, closing by about $\lambda_2/\lambda_1 = 0.38$ a step. The Rayleigh quotient goes $3, 3.5, 3.6, 3.6154, 3.6176$.
+
 ## The QR algorithm
 <!-- bite: 387bf8e0-2e85-428b-838a-06af36caed61 -->
 
@@ -108,6 +115,13 @@ $$A = A^T \implies \text{real eigenvalues, orthogonal eigenvectors}$$
 
 **Nonsymmetric eigenvalues can be badly conditioned.** The sensitivity is $1/|y^Tx|$ for left and right eigenvectors — **near-defective matrices (with nearly-parallel eigenvectors) have eigenvalues that move enormously under tiny perturbations.** This is a real hazard in control theory, where $A$ is generally nonsymmetric.
 
+## Seeing why symmetric is safer
+<!-- bite: 1d8fa9db-5f97-4034-ab0c-d6707b6b3ba8 -->
+
+![Changing one entry by 10⁻⁶: symmetric [2 1; 1 2] eigenvalues 1 and 3 move by 10⁻⁶. Nonsymmetric [1 1000; 0 1] has eigenvalue 1 twice; 10⁻⁶ in the corner splits it into 0.968 and 1.032, a move of 0.0316, 31,623 times the change](../../images/sweep-eig-sensitivity.svg)
+
+Symmetric $\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$: off-diagonals up by $10^{-6}$, eigenvalues $1$ and $3$ move $10^{-6}$. Nonsymmetric $\begin{pmatrix} 1 & 1000 \\ 0 & 1 \end{pmatrix}$: $10^{-6}$ in the corner gives $(1 - \lambda)^2 = 10^{-3}$, so $\lambda = 1 \pm 0.0316$, a move $31{,}623$ times the change.
+
 ## Large sparse problems
 <!-- bite: 3ed1de41-6088-4b0c-859b-ab2607a5e41a -->
 
@@ -145,6 +159,13 @@ $$A = U\Sigma V^T$$
 - You want the **best low-rank approximation** — truncating the SVD is provably optimal (Eckart–Young), which is the basis of PCA, latent semantic analysis, and image compression
 
 **Truncated/randomised SVD** — for a few components of a huge matrix, randomised methods (Halko–Martinsson–Tropp) are dramatically faster and come with probabilistic error bounds. **`sklearn`'s `TruncatedSVD` and `randomized_svd` use this**, and it's what makes PCA on large datasets feasible.
+
+## Seeing the SVD as three moves
+<!-- bite: 9773442d-c33a-404b-bf58-710413d28238 -->
+
+![Four panels for A = [3 0; 4 5]: the unit circle with v₁ = (1, 1)/√2 and v₂ = (1, −1)/√2; Vᵀ rotates them onto the axes; Σ stretches by σ₁ = 6.71 and σ₂ = 2.24; U rotates the ellipse into place, the same ellipse A makes. κ = 3](../../images/sweep-eig-svd-stages.svg)
+
+$A = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}$: $A^TA$ has eigenvalues $45$, $5$ along $(1, 1)$, $(1, -1)$, so $\sigma_1 = 6.71$, $\sigma_2 = 2.24$. $V^T$ turns, $\Sigma$ stretches, $U$ turns: the last panel is what $A$ does. Checks: $\sigma_1\sigma_2 = 15 = \det A$, $\kappa = 3$.
 
 ## Practical notes
 <!-- bite: 3a671803-9ad8-4706-a169-c39f5aa96fdd -->

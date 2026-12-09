@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" width="660" height="330" role="img">
+<title>Catastrophic cancellation in the quadratic formula, measured in double precision, for x² + 10⁸x + 1 = 0. The small root is −1.0 × 10⁻⁸. The textbook way: √(b² − 4ac) is stored as the double nearest 99,999,999.99999998, which is 1.49 × 10⁻⁸ below 10⁸; subtracting it from b leaves only that rounding, and the root comes out −7.45 × 10⁻⁹, 25% wrong. The stable way: q = −(b + √…)/2 = −10⁸ has no subtraction, and c/q = −1.0 × 10⁻⁸ exactly</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="330.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x² + 10⁸x + 1 = 0: the small root, two ways</text>
+<text x="30.0" y="62.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Textbook: (−b + √(b² − 4ac)) / 2a</text>
+<text x="150.0" y="92.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">b</text>
+<text x="165.0" y="92.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">100000000.000000000</text>
+<text x="410.0" y="92.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<text x="150.0" y="122.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">√(b² − 4)</text>
+<text x="165.0" y="122.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif"> 99999999.999999985</text>
+<text x="410.0" y="122.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">nearest double (true …98)</text>
+<text x="150.0" y="152.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">−b + √</text>
+<text x="165.0" y="152.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">        −0.000000015</text>
+<text x="410.0" y="152.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">only rounding is left</text>
+<line x1="160.0" y1="140.0" x2="400.0" y2="140.0" stroke="#1f2933" stroke-width="1"/>
+<rect x="30.0" y="180.0" width="290.0" height="50.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="175.0" y="202.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">root = −7.45 × 10⁻⁹</text>
+<text x="175.0" y="220.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">25.5% wrong: first digit already bad</text>
+<text x="360.0" y="172.0" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Stable: no subtraction</text>
+<text x="360.0" y="198.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">q = −(b + √(b² − 4ac)) / 2 = −10⁸</text>
+<rect x="360.0" y="212.0" width="270.0" height="50.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="495.0" y="234.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">root = c / q = −1.0 × 10⁻⁸</text>
+<text x="495.0" y="252.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">correct to every digit</text>
+<text x="330.0" y="300.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Same algebra, different arithmetic: the subtraction of two near-equal numbers lost the digits</text>
+</svg>

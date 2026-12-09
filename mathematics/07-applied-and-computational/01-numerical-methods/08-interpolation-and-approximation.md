@@ -57,6 +57,20 @@ $$x_k = \cos\left(\frac{k\pi}{n}\right)$$
 
 **Splines** — use many low-degree pieces instead of one high-degree polynomial. **The right answer when you don't control where the data sits.**
 
+## Seeing Lagrange's building blocks
+<!-- bite: 64ee34b4-1c75-4b88-8bca-453dfa6b54b2 -->
+
+![Left: three basis polynomials for the points x = 1, 2, 4, each 1 at its own point and 0 at the other two. Right: p = 2L₀ + 3L₁ + 1L₂ passes through (1, 2), (2, 3), (4, 1), with p(3) = 8/3](../../images/sweep-interp-lagrange.svg)
+
+Through $(1, 2)$, $(2, 3)$, $(4, 1)$: each basis polynomial is $1$ at its own point and $0$ at the others (left), so $p = 2L_0 + 3L_1 + 1L_2$ hits all three (right). At $x = 3$: $L_0 = -\tfrac13$, $L_1 = 1$, $L_2 = \tfrac13$, so $p(3) = \tfrac83$.
+
+## Seeing Runge, and the Chebyshev fix
+<!-- bite: 1317e95f-3f39-4bb9-9ce6-683fc7187aeb -->
+
+![1/(1 + 25x²) with two degree-10 interpolants: through equally spaced points the curve swings up to about 2 near the ends (worst error 1.92); through Chebyshev points it hugs the function (worst error 0.13). Equally spaced worst errors 0.43, 1.92, 60 at degrees 5, 10, 20; Chebyshev 0.64, 0.13, 0.018](../../images/sweep-interp-runge.svg)
+
+Degree 10 through 11 points. Equally spaced: worst error $1.92$, and $0.43$, $1.92$, $60$ at degrees 5, 10, 20. Chebyshev $x_k = \cos(k\pi/10)$: worst error $0.13$, falling to $0.018$ at degree 20 (at degree 5, $0.64$ is a little worse; the payoff comes with degree).
+
 ## Splines
 <!-- bite: 0b8e7792-3744-4067-b119-f9d16830d15b -->
 
@@ -104,6 +118,13 @@ $$\min_\beta \|A\beta - y\|^2$$
 $$\min_\beta \|A\beta - y\|^2 + \lambda\|\beta\|^2 \qquad\text{(ridge / Tikhonov)}$$
 
 **This is exactly the damping in [[robotics/07-jacobians-and-singularities|damped least squares]]** — adding $\lambda I$ bounds the solution near a singularity. Same mathematics, different field's vocabulary.
+
+## Seeing least squares as squares
+<!-- bite: b75915a3-2c82-4b0d-9bef-835c85d5d885 -->
+
+![Left: six readings and the line y = 1.97x + 1.07, whose residual squares total 0.17. Right: the same readings with x = 4 read as 3.0; the line tilts to y = 1.44x + 1.37 and that one square, 17.0, is 70% of the total of 24.2](../../images/sweep-interp-least-squares.svg)
+
+Each orange square's side is a residual; least squares makes the total area smallest. Left: $y = 1.97x + 1.07$, total $0.17$. Right: one reading misread as $3.0$ tilts the line to $y = 1.44x + 1.37$, and its square, $17.0$, is $70\%$ of the $24.2$ total.
 
 ## Choosing a fit
 <!-- bite: 910ad96f-c1d2-4171-8bac-fa208d75b933 -->
