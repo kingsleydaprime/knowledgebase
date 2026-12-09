@@ -87,6 +87,13 @@ The $\cos\phi$ factor is why longitude lines crowd together towards the poles, a
 
 **Nautical miles.** One minute of arc along a great circle is one nautical mile. That is why the unit exists: a degree of latitude is $60$ nautical miles anywhere on Earth, so latitude differences can be read directly off a chart as distances. Longitude differences cannot, because of the $\cos\phi$.
 
+## Seeing the radius of a parallel
+<!-- bite: 9002b089-808a-4906-bd13-8814cce81795 -->
+
+![The radius of a parallel. Cut the Earth (R = 6371 km) through the poles. A parallel at latitude φ is a horizontal circle whose radius is the horizontal leg R cos φ: 6371 km at the equator, 5517 km at 30°N, 3186 km at 60°N (half), 1106 km at 80°N, and 0 at the pole](../../images/sweep-latlong-parallel-radius.svg)
+
+Cut the Earth through both poles. Each parallel is a horizontal line here, and its radius is the horizontal side $R\cos\phi$ of the triangle at the centre. With $R = 6371$ km that is $6371$ km at the equator, $5517$ km at $30°$N, $3186$ km at $60°$N (exactly half) and $1106$ km at $80°$N.
+
 ## 4. Great-circle distance
 <!-- bite: 57535893-847a-4380-850a-5a7e6e81003c -->
 
@@ -116,6 +123,13 @@ Mathematically identical, numerically far better for short distances. Block 4 of
 > [!TIP]
 > **Predict before running the lab.** Two points both lie at $60°$N, one at $0°$ longitude and one at $180°$. Travelling along the parallel means going halfway round a circle of radius $R\cos 60° = R/2$. What is the alternative, and roughly how much shorter is it? Estimate before opening the answers.
 
+## Seeing a great-circle distance
+<!-- bite: ebcf9678-bc1f-4e3e-8ce9-ec48b8a23ecb -->
+
+![Great-circle distance, Lagos (6.45°N, 3.39°E) to London (51.51°N, 0.13°W). The plane through both cities and the Earth's centre cuts out a great circle. The spherical cosine rule (or haversine) gives the angle at the centre, c = 45.15°, and the distance is R × c in radians = 6371 × 0.788 = 5020 km](../../images/sweep-latlong-great-circle.svg)
+
+Lagos is at $(6.45°\text{N}, 3.39°\text{E})$ and London at $(51.51°\text{N}, 0.13°\text{W})$. The slice through both cities and the Earth's centre is a great circle. The formula gives the angle at the centre, $c = 45.15° = 0.788$ rad, and both the cosine rule and haversine agree. The distance is $Rc = 6371 \times 0.788 = 5020$ km.
+
 ## 5. Why the parallel is not the shortest route
 <!-- bite: 8795ba93-6bde-4323-a971-70add951d1de -->
 
@@ -136,6 +150,13 @@ $$
 The polar route is about **one third shorter**. With $R = 6371$ km that is roughly $10{,}008$ km against $6{,}672$ km — a saving of over $3{,}300$ km, which is why polar routes exist.
 
 The general principle: a great circle is the intersection of the sphere with a plane through the **centre**. Any other circle has a smaller radius, so covering the same angular span takes more distance.
+
+## Seeing the polar route
+<!-- bite: 2877dab4-f68d-4e49-bc17-8a4170f77710 -->
+
+![From (60°N, 0°) to (60°N, 180°). Left, from above the North Pole: along the parallel is half a circle of radius R cos 60° = R/2, a distance of 10,008 km. Right, side view: over the pole is 30° up plus 30° down a great circle, 60° of arc, 6,672 km, a third shorter](../../images/sweep-latlong-polar-route.svg)
+
+Left, looking down on the North Pole: going along the $60°$N parallel is half of a circle of radius $\frac{R}{2}$, which is $10{,}008$ km. Right, from the side: going over the pole is $30°$ up and $30°$ down one great circle, $60°$ of arc in total, $6{,}672$ km. That is a third shorter.
 
 ## Worked example — runnable
 <!-- bite: 2a423db9-fa6f-45a2-9945-e3ec472b94a1 -->
@@ -336,6 +357,13 @@ Implement `initial_bearing(lat1, lon1, lat2, lon2)` and `destination(lat, lon, b
 **Edge cases:** the two points are identical (bearing is undefined — say what you return and why); the points are exactly antipodal (infinitely many great circles connect them); a start or end exactly at a pole, where longitude is meaningless.
 
 **Done when:** your round-trip test passes for at least ten random pairs, your step-4 output shows the bearing genuinely changing, and you can state the rhumb-line penalty for London–Tokyo with a number you computed.
+
+## Seeing an initial bearing
+<!-- bite: d17498a7-5dd7-48cf-9f32-c8494f73b57a -->
+
+![Initial bearing on a great circle, Lagos to London. Δλ = −3.52°, φ₁ = 6.45°, φ₂ = 51.51°. The formula θ = atan2(sin Δλ cos φ₂, cos φ₁ sin φ₂ − sin φ₁ cos φ₂ cos Δλ) gives 356.9°: set off just west of due north](../../images/sweep-latlong-initial-bearing.svg)
+
+A worked case before you code it, Lagos to London (not the London–Tokyo pair the task uses). $\Delta\lambda = -3.52°$, $\phi_1 = 6.45°$, $\phi_2 = 51.51°$. Put them in the formula and $\theta = 356.9°$: set off $3.1°$ west of due north. Along a great circle that bearing keeps changing as you travel.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: b424ab04-4402-4a20-9603-26dba46f6c3b -->

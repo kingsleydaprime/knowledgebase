@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" width="560" height="340" role="img">
+<title>Signs by quadrant. The points at 30°, 150°, 210° and 330° on the unit circle. The sign of cos is the sign of x and the sign of sin is the sign of y: quadrant I (+, +) all positive, II (−, +) sine positive, III (−, −) tangent positive, IV (+, −) cosine positive. Read from IV round: CAST</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="124.0" y1="170.0" x2="436.0" y2="170.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="280.0" y1="326.0" x2="280.0" y2="14.0" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="280.0" cy="170.0" r="120.0" fill="none" stroke="#1f2933" stroke-width="2"/>
+<line x1="280.0" y1="170.0" x2="383.9" y2="110.0" stroke="#059669" stroke-width="2"/>
+<circle cx="383.9" cy="110.0" r="5" fill="#059669" stroke="none"/>
+<text x="393.9" y="102.0" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">30°: (cos +, sin +)</text>
+<text x="346.0" y="142.0" font-size="26" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<text x="346.0" y="160.0" font-size="11" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">all +</text>
+<line x1="280.0" y1="170.0" x2="176.1" y2="110.0" stroke="#2563eb" stroke-width="2"/>
+<circle cx="176.1" cy="110.0" r="5" fill="#2563eb" stroke="none"/>
+<text x="166.1" y="102.0" font-size="12" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">150°: (cos −, sin +)</text>
+<text x="214.0" y="142.0" font-size="26" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">S</text>
+<text x="214.0" y="160.0" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">sin +</text>
+<line x1="280.0" y1="170.0" x2="176.1" y2="230.0" stroke="#f59e0b" stroke-width="2"/>
+<circle cx="176.1" cy="230.0" r="5" fill="#f59e0b" stroke="none"/>
+<text x="166.1" y="248.0" font-size="12" fill="#f59e0b" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">210°: (cos −, sin −)</text>
+<text x="214.0" y="214.0" font-size="26" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">T</text>
+<text x="214.0" y="232.0" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">tan +</text>
+<line x1="280.0" y1="170.0" x2="383.9" y2="230.0" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="383.9" cy="230.0" r="5" fill="#7c3aed" stroke="none"/>
+<text x="393.9" y="248.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">330°: (cos +, sin −)</text>
+<text x="346.0" y="214.0" font-size="26" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<text x="346.0" y="232.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">cos +</text>
+</svg>

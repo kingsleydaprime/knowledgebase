@@ -81,6 +81,13 @@ $$
 
 Read it as "the average of the parallel sides, times the height" — which also explains why a trapezium with $a = b$ reduces to the parallelogram formula.
 
+## Seeing the areas by rearranging
+<!-- bite: afc431a2-54b5-44c5-94ae-6e35e66afd78 -->
+
+![Areas by rearranging. Left: a parallelogram with base 6 and height 3; cut the end triangle off and slide it across to get a 6 by 3 rectangle, area 18. Middle: two copies of a triangle with base 6 and height 3 make that parallelogram, so the triangle is 9. Right: two copies of a trapezium with parallel sides 3 and 5 and height 4 make a parallelogram with base 8, so the trapezium is ½ × 8 × 4 = 16](../../images/sweep-mens-rearrange.svg)
+
+Left: a parallelogram with base $6$ and height $3$. Cut the triangle off one end, slide it to the other, and you have a $6 \times 3$ rectangle: $18$. Middle: two copies of a triangle with base $6$ and height $3$ make that parallelogram, so one triangle is $9$. Right: two copies of a trapezium with parallel sides $3$ and $5$ and height $4$ make a parallelogram with base $3 + 5 = 8$, so one trapezium is $\tfrac12 \times 8 \times 4 = 16$.
+
 ## 4. The circle, by exhaustion
 <!-- bite: 197a85dc-df85-4e2c-a216-3e86ccc957c8 -->
 
@@ -120,6 +127,13 @@ The upper bounds coincide, because a circumscribed polygon's area is half its pe
 > [!TIP]
 > **Predict before running the lab.** The two bounds close in on $\pi$ from either side. If doubling $n$ from $6$ to $12$ roughly quarters the gap, how many doublings would you need to pin $\pi$ down to ten decimal places? Estimate before opening the answers.
 
+## Seeing the circle squeezed by polygons
+<!-- bite: a1764baf-6079-42b0-8c6f-fea019605ce2 -->
+
+![The circle by exhaustion, radius 1. An inscribed hexagon is 6 triangles with area 2.598. A circumscribed hexagon has area 3.464. π = 3.1416 sits between. With 12 sides the inscribed area is 3.000, and the gap keeps closing as n grows](../../images/sweep-mens-exhaustion.svg)
+
+With radius $1$, the inscribed hexagon is $6$ triangles with area $2.598$. The circumscribed hexagon is $3.464$. The circle, area $\pi = 3.1416$, sits between them. Double to $12$ sides and the inside polygon is already $3.000$. More sides close the gap from both sides.
+
 ## 5. Arcs, sectors and segments
 <!-- bite: 1472acc7-a406-4348-8e07-0bd51267facc -->
 
@@ -139,6 +153,13 @@ $$
 $$
 
 The triangle's area uses $\tfrac12 ab\sin C$ with both sides equal to $r$. And notice: the formula is positive exactly because $\theta > \sin\theta$ for $\theta > 0$ — the same inequality that made $\frac{\sin\theta}{\theta} \to 1$ approach from below.
+
+## Seeing arc, sector and segment
+<!-- bite: d20921c0-0281-45bd-bcde-4fe9b2b356e6 -->
+
+![Arc, sector and segment with r = 6 and θ = 60° = π/3. Arc = rθ = 6.283. Sector = ½r²θ = 18.850. The triangle inside is ½r² sin θ = 15.588, so the segment between the chord and the arc is 18.850 − 15.588 = 3.261](../../images/sweep-mens-sector-segment.svg)
+
+Take $r = 6$ and $\theta = 60° = \frac{\pi}{3}$. The arc is $r\theta = 6.283$. The sector is $\tfrac12 r^2\theta = 18.850$. The triangle inside it is $\tfrac12 r^2\sin\theta = 15.588$. Take the triangle away from the sector and the thin segment left between the chord and the arc is $3.261$.
 
 ## Worked example — runnable
 <!-- bite: dfe67183-c3da-457a-b5a6-7581ff311b82 -->
@@ -385,6 +406,13 @@ $$
 **Edge cases:** fewer than three vertices; three collinear vertices; a polygon listed clockwise versus anticlockwise; a repeated vertex.
 
 **Done when:** all four closed forms are reproduced, you can state what the sign means and why the figure-eight behaves as it does, and your $n$-gon check matches to `1e-9` for at least five values of $n$.
+
+## Seeing the shoelace formula
+<!-- bite: 5ccaa2cd-c4e7-4736-984c-6ea57d443b91 -->
+
+![The shoelace formula on the trapezium (0, 0), (5, 0), (4, 4), (1, 4), listed anticlockwise. The cross terms xᵢyᵢ₊₁ − xᵢ₊₁yᵢ are 0, 20, 12 and 0; half their sum is 16, the same as ½(3 + 5) × 4](../../images/sweep-mens-shoelace.svg)
+
+A worked case before you code it. List the corners of the trapezium in order, anticlockwise: $(0, 0)$, $(5, 0)$, $(4, 4)$, $(1, 4)$. For each corner and the next, work out $x_i y_{i+1} - x_{i+1} y_i$: you get $0$, $20$, $12$ and $0$. Half the total is $\frac{32}{2} = 16$, the same as $\tfrac12(3 + 5) \times 4$.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: 060bbe8d-dc53-43c2-b39c-f123902635c4 -->

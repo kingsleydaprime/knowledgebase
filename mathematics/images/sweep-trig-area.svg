@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img">
+<title>Area of the same triangle three ways. Base 7, height 5: ½ × 7 × 5 = 17.5. Two sides and the angle between them: ½ × 5.39 × 7 × sin 68.20° = 17.5. Three sides with Heron: s = 9.728 and √(s(s − a)(s − b)(s − c)) = 17.5</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 50.0 250.0 L 330.0 250.0 L 130.0 50.0 Z" fill="#059669" fill-opacity="0.08" stroke="#059669" stroke-width="2"/>
+<circle cx="50.0" cy="250.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="40.0" y="266.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<circle cx="330.0" cy="250.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="340.0" y="266.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<circle cx="130.0" cy="50.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="130.0" y="40.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<text x="240.0" y="148.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">a = 7.07</text>
+<text x="80.0" y="148.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">b = 5.39</text>
+<line x1="130.0" y1="50.0" x2="130.0" y2="250.0" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="136.0" y="150.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">h = 5</text>
+<text x="190.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">c = 7</text>
+<path d="M 50.0 250.0 L 76.0 250.0 A 26 26 0 0 0 59.7 225.9 Z" fill="#059669" fill-opacity="0.25" stroke="#059669" stroke-width="1.5"/>
+<text x="89.7" y="227.1" font-size="11" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">68.20°</text>
+<text x="380.0" y="100.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">½ × 7 × 5 = 17.5</text>
+<text x="380.0" y="128.0" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">½ bc sin A = 17.5</text>
+<text x="380.0" y="156.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Heron, s = 9.728:</text>
+<text x="380.0" y="184.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">√(s(s−a)(s−b)(s−c)) = 17.5</text>
+</svg>

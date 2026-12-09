@@ -111,6 +111,13 @@ The hyperbolic paraboloid is doubly ruled too, and more obviously: rotating $z =
 > [!TIP]
 > **Predict before section 5.** On the surface $z = x^2 - y^2$, walk away from the origin along the $x$-axis. Does $z$ rise or fall? Now walk along the $y$-axis. What does that make the origin — a maximum, a minimum, or neither? Decide before opening the answers.
 
+## Seeing a curved surface made of straight lines
+<!-- bite: c42655d8-fb7d-42e2-ad1f-a8eb057985bb -->
+
+![The hyperboloid x² + y² − z² = 1 is built from straight lines. Through each point (cos θ, sin θ, 0) on the waist circle run two straight lines, directions (−sin θ, cos θ, 1) in blue and (sin θ, −cos θ, 1) in orange, drawn here every 30°. Every point of every line satisfies the equation. The waist has radius 1; at z = ±1.5 the circles have radius √(1 + 1.5²) = 1.803](../../images/sweep-3d-hyperboloid.svg)
+
+Every line in the picture is straight. Through each point $(\cos\theta, \sin\theta, 0)$ on the waist circle run two of them: blue in direction $(-\sin\theta, \cos\theta, 1)$ and orange in direction $(\sin\theta, -\cos\theta, 1)$, drawn every $30°$. Every point on every line satisfies $x^2 + y^2 - z^2 = 1$. The waist has radius $1$, and at $z = \pm 1.5$ the rims have radius $\sqrt{1 + 1.5^2} = 1.803$.
+
 ## 5. The saddle, and why it matters
 <!-- bite: b38fe5a5-8f3b-495f-a637-0fd204edc537 -->
 

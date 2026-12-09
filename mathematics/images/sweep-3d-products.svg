@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320" role="img">
+<title>The two products for a = (2, 0, 0) and b = (1, 2, 0), both lying flat. The dot product is 2 × 1 + 0 + 0 = 2, so the angle between them is 63.43°. The cross product is (0, 0, 4): it stands straight up, perpendicular to both, and its length 4 is the area of the parallelogram they span. Check: 2² + 4² = 20 = |a|²|b|² = 4 × 5</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="200.0" y1="220.0" x2="110.0" y2="283.0" stroke="#6b7280" stroke-width="1.2"/>
+<text x="118.0" y="287.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">x</text>
+<line x1="200.0" y1="220.0" x2="380.0" y2="220.0" stroke="#6b7280" stroke-width="1.2"/>
+<text x="388.0" y="224.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">y</text>
+<line x1="200.0" y1="220.0" x2="200.0" y2="40.0" stroke="#6b7280" stroke-width="1.2"/>
+<text x="208.0" y="44.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">z</text>
+<path d="M 200.0 220.0 L 155.0 251.5 L 222.5 267.2 L 267.5 235.8 Z" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="200.0" y1="220.0" x2="155.0" y2="251.5" stroke="#f59e0b" stroke-width="3"/>
+<line x1="155.0" y1="251.5" x2="163.9" y2="250.1" stroke="#f59e0b" stroke-width="3"/>
+<line x1="155.0" y1="251.5" x2="159.4" y2="243.6" stroke="#f59e0b" stroke-width="3"/>
+<line x1="200.0" y1="220.0" x2="267.5" y2="235.8" stroke="#059669" stroke-width="3"/>
+<line x1="267.5" y1="235.8" x2="260.5" y2="230.1" stroke="#059669" stroke-width="3"/>
+<line x1="267.5" y1="235.8" x2="258.7" y2="237.7" stroke="#059669" stroke-width="3"/>
+<line x1="200.0" y1="220.0" x2="200.0" y2="40.0" stroke="#7c3aed" stroke-width="3"/>
+<line x1="200.0" y1="40.0" x2="196.1" y2="48.1" stroke="#7c3aed" stroke-width="3"/>
+<line x1="200.0" y1="40.0" x2="203.9" y2="48.1" stroke="#7c3aed" stroke-width="3"/>
+<text x="147.0" y="261.5" font-size="12" fill="#f59e0b" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">a = (2, 0, 0)</text>
+<text x="275.5" y="249.8" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">b = (1, 2, 0)</text>
+<text x="208.0" y="50.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">a × b = (0, 0, 4)</text>
+<text x="211.2" y="247.6" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">area 4</text>
+<text x="400.0" y="110.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">a · b = 2</text>
+<text x="400.0" y="138.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">angle = 63.43°</text>
+<text x="400.0" y="166.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">|a × b| = 4 = area</text>
+<text x="400.0" y="194.0" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">2² + 4² = 20 = 4 × 5</text>
+</svg>

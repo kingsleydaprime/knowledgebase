@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320" role="img">
+<title>Skew lines. Line 1 is the x-axis; line 2 runs along y one unit higher, through (0, 0, 1). They are not parallel (d₁ × d₂ = (0, 0, 1) is not zero) and they never meet: the triple product (a₂ − a₁) · (d₁ × d₂) = 1, not 0. Their shortest distance is 1 / 1 = 1, the vertical gap where line 2 passes over line 1, like a bridge over a road</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="250.0" y1="220.0" x2="175.0" y2="272.5" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="250.0" y1="220.0" x2="400.0" y2="220.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="250.0" y1="220.0" x2="250.0" y2="70.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="312.5" y1="176.2" x2="162.5" y2="281.2" stroke="#2563eb" stroke-width="3"/>
+<line x1="125.0" y1="170.0" x2="400.0" y2="170.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="250.0" y1="220.0" x2="250.0" y2="170.0" stroke="#059669" stroke-width="2.5" stroke-dasharray="4 3"/>
+<circle cx="250.0" cy="220.0" r="5" fill="#2563eb" stroke="none"/>
+<circle cx="250.0" cy="170.0" r="5" fill="#f59e0b" stroke="none"/>
+<text x="162.5" y="303.2" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">line 1: (0,0,0) + s(1,0,0)</text>
+<text x="392.0" y="160.0" font-size="12" fill="#f59e0b" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">line 2: (0,0,1) + t(0,1,0)</text>
+<text x="258.0" y="199.0" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">gap 1</text>
+<text x="400.0" y="200.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">d₁ × d₂ = (0, 0, 1)</text>
+<text x="400.0" y="226.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">triple product = 1 ≠ 0</text>
+<text x="400.0" y="252.0" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">→ skew, distance 1</text>
+</svg>

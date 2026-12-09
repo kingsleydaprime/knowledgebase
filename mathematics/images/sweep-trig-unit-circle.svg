@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320" role="img">
+<title>The unit circle definition. Turn from (1, 0) through θ and read off the point: cos θ is its x and sin θ its y. At 30° the point is (0.866, 0.5), the same as the right-triangle ratios with hypotenuse 1. At 135° there is no right triangle, but the point (−0.707, 0.707) still gives cos 135° = −0.707 and sin 135° = 0.707</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="170.0" x2="370.0" y2="170.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="220.0" y1="320.0" x2="220.0" y2="20.0" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="220.0" cy="170.0" r="120.0" fill="none" stroke="#1f2933" stroke-width="2"/>
+<path d="M 220.0 170.0 L 323.9 170.0 L 323.9 110.0 Z" fill="#2563eb" fill-opacity="0.15" stroke="#2563eb" stroke-width="2"/>
+<line x1="220.0" y1="170.0" x2="135.1" y2="85.1" stroke="#f59e0b" stroke-width="2.5"/>
+<line x1="135.1" y1="85.1" x2="135.1" y2="170.0" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M 220.0 170.0 L 250.0 170.0 A 30 30 0 0 0 246.0 155.0 Z" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb" stroke-width="1.5"/>
+<text x="262.5" y="162.6" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">30°</text>
+<path d="M 220.0 170.0 L 236.0 170.0 A 16 16 0 0 0 208.7 158.7 Z" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="195.6" y="123.6" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">135°</text>
+<circle cx="323.9" cy="110.0" r="5" fill="#2563eb" stroke="none"/>
+<circle cx="135.1" cy="85.1" r="5" fill="#f59e0b" stroke="none"/>
+<text x="331.9" y="102.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(0.866, 0.5)</text>
+<text x="127.1" y="77.1" font-size="12" fill="#f59e0b" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">(−0.707, 0.707)</text>
+<text x="272.0" y="186.0" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">cos 30°</text>
+<text x="329.9" y="144.0" font-size="11" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">sin 30°</text>
+<text x="400.0" y="120.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">cos θ = x</text>
+<text x="400.0" y="150.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">sin θ = y</text>
+<text x="400.0" y="180.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">radius 1 = hypotenuse</text>
+<text x="400.0" y="210.0" font-size="14" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">works past 90° too</text>
+</svg>

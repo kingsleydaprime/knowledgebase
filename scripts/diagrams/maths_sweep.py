@@ -11,6 +11,8 @@ Batch 1 (2026-12-09): 01-core foundations, number bases, indices and logarithms,
 equations.
 Batch 2 (2026-12-09): 02-discrete-math.
 Batch 3a (2026-12-09): 03-geometry-trigonometry, deductive, circle and coordinate geometry.
+Batch 3b (2026-12-09): 03-geometry-trigonometry, trigonometry, mensuration, latitude and longitude,
+3D analytic geometry.
 """
 import math
 import os
@@ -1678,6 +1680,1029 @@ def coordinate_geometry():
     s.save('sweep-coord-rhombus.svg', OUT)
 
 
+# ================= Batch 3b: trigonometry, mensuration, latitude/longitude, 3D =================
+
+def curve_pts(f, fx, fy, a, b, n=200):
+    """Path through (fx(t), fy(t)) for t in [a, b], drawn in Frame f."""
+    pts = [f.P((fx(a + (b - a) * i / n), fy(a + (b - a) * i / n))) for i in range(n + 1)]
+    return 'M ' + ' L '.join(f'{x:.1f} {y:.1f}' for x, y in pts)
+
+
+def lines_text(s, x, y, rows, size=13, gap=26, anchor='start'):
+    for i, (t, col) in enumerate(rows):
+        s.text(x, y + gap * i, t, size, col, anchor, 'bold')
+
+
+# ---------------- Trigonometry 1: ratios ----------------
+
+def trig_ratios():
+    th = math.degrees(math.atan2(3, 4))
+    for k in (1, 2, 3):
+        o, a = 3 * k, 4 * k
+        h = math.hypot(o, a)
+        assert abs(o / h - 0.6) < 1e-12 and abs(a / h - 0.8) < 1e-12 and abs(o / a - 0.75) < 1e-12
+    assert round(th, 2) == 36.87
+    s = Svg(600, 300, 'Three right triangles with the same angle θ = 36.87°: legs 4 and 3, then 8 and 6, then 12 and 9 '
+                      '(hypotenuses 5, 10, 15). Every one gives sin θ = 0.6, cos θ = 0.8 and tan θ = 0.75, so the ratio '
+                      'depends only on the angle, not on the size')
+    f = Frame(s, 40, 260, 26)
+    for k, col in ((3, GREEN), (2, ORANGE), (1, BLUE)):
+        f.poly([(0, 0), (4 * k, 0), (4 * k, 3 * k)], col, 0.10, 2)
+        f.label((4 * k, 3 * k), f'{4 * k}, {3 * k}, {5 * k}', 6, 0, 12, col, 'start')
+    f.wedge((0, 0), 0, th, 40, INK, 'θ', 54)
+    lines_text(s, 400, 90, [('sin θ = 3/5 = 6/10 = 9/15 = 0.6', INK), ('cos θ = 4/5 = 8/10 = 12/15 = 0.8', INK),
+                            ('tan θ = 3/4 = 6/8 = 9/12 = 0.75', INK), ('same angle → same ratios', GREEN)], 12, 30)
+    s.save('sweep-trig-scale.svg', OUT)
+
+    s = Svg(620, 300, 'Where the exact values come from. Left: half a unit square, legs 1 and 1, hypotenuse √2, angles '
+                      '45°: sin 45° = cos 45° = 1/√2, tan 45° = 1. Right: half an equilateral triangle of side 2, sides '
+                      '1, √3 and 2, angles 30° and 60°: sin 30° = 1/2, cos 30° = √3/2, sin 60° = √3/2, cos 60° = 1/2')
+    f = Frame(s, 60, 230, 150)
+    f.poly([(0, 0), (1, 0), (1, 1)], BLUE, 0.12)
+    f.seg((0, 0), (0, 1), GREY, 1.2, '4 3')
+    f.seg((0, 1), (1, 1), GREY, 1.2, '4 3')
+    f.wedge((0, 0), 0, 45, 34, BLUE, '45°', 52)
+    f.corner((1, 0), (0, 0), (1, 1), 10)
+    f.label((0.5, 0), '1', 0, 18, 13)
+    f.label((1, 0.5), '1', 10, 4, 13, INK, 'start')
+    f.label((0.5, 0.5), '√2', -10, -6, 13, BLUE, 'end')
+    s.text(135, 280, 'sin 45° = cos 45° = 1/√2', 12, BLUE)
+    r3 = math.sqrt(3)
+    g = Frame(s, 330, 230, 100)
+    g.poly([(0, 0), (r3, 0), (r3, 1)], ORANGE, 0.12)
+    g.wedge((0, 0), 0, 30, 40, ORANGE, '30°', 58)
+    g.wedge((r3, 1), 180 + 30, 270, 26, PURPLE, '60°', 40)
+    g.corner((r3, 0), (0, 0), (r3, 1), 10)
+    g.label((r3 / 2, 0), '√3', 0, 18, 13)
+    g.label((r3, 0.5), '1', 10, 4, 13, INK, 'start')
+    g.label((r3 / 2, 0.5), '2', -10, -6, 13, ORANGE, 'end')
+    assert abs(math.hypot(r3, 1) - 2) < 1e-12
+    s.text(450, 262, 'sin 30° = 1/2,  cos 30° = √3/2', 12, ORANGE)
+    s.text(450, 282, 'sin 60° = √3/2, cos 60° = 1/2', 12, PURPLE)
+    s.save('sweep-trig-exact-triangles.svg', OUT)
+
+    H, EYE, D, STEP = 18.0, 1.6, 25.0, 15.0
+    al = math.atan((H - EYE) / D)
+    be = math.atan((H - EYE) / (D + STEP))
+    h = STEP * math.tan(al) * math.tan(be) / (math.tan(al) - math.tan(be))
+    assert (round(math.degrees(al), 4), round(math.degrees(be), 4)) == (33.2649, 22.2936)
+    assert abs(h - 16.4) < 1e-9 and abs(h + EYE - H) < 1e-9
+    s = Svg(640, 300, 'Measuring a tree without reaching its base, from the lab: eye height 1.6 m. From the first spot '
+                      'the top is at 33.26° elevation; walk 15 m straight back and it is at 22.29°. Then h = 15 tan α '
+                      'tan β / (tan α − tan β) = 16.4 m above eye level, so the tree is 16.4 + 1.6 = 18 m, and the '
+                      'distance to the base (25 m) was never measured')
+    f = Frame(s, 40, 250, 12)
+    T = (40, 0)
+    f.seg((-1, 0), (44, 0), INK, 2)
+    f.seg(T, (40, H), GREEN, 5)
+    f.label((40, H), 'tree 18 m', 0, -8, 12, GREEN)
+    for x0, ang_, col, lab in ((15, al, BLUE, 'α = 33.26°'), (0, be, ORANGE, 'β = 22.29°')):
+        f.seg((x0, 0), (x0, EYE), GREY, 2)
+        f.seg((x0, EYE), (40, H), col, 2)
+        f.seg((x0, EYE), (40, EYE), GREY, 1, '4 3')
+        f.wedge((x0, EYE), 0, math.degrees(ang_), 46 if x0 else 60, col, lab, 84 if x0 else 100, 11)
+    f.label((7.5, 0), 'walk back 15 m', 0, 18, 12, ORANGE)
+    f.label((27.5, 0), '25 m (unknown)', 0, 18, 12, GREY)
+    f.label((40, (H + EYE) / 2), 'h = 16.4', 8, 0, 12, INK, 'start')
+    f.label((40, EYE / 2), 'eye 1.6', 8, 4, 11, GREY, 'start')
+    s.text(20, 36, 'h = 15 tan α tan β / (tan α − tan β)', 12, INK, 'start', 'bold')
+    s.text(20, 58, '= 16.4 m;  16.4 + 1.6 = 18 m', 12, GREEN, 'start', 'bold')
+    s.save('sweep-trig-two-observations.svg', OUT)
+
+
+# ---------------- Trigonometry 2: unit circle, graphs, identities ----------------
+
+def trig_unit_circle():
+    O = (0, 0)
+    P1, P2 = on_circle(30, 1), on_circle(135, 1)
+    assert (round(P1[0], 3), round(P1[1], 3), round(P2[0], 3), round(P2[1], 3)) == (0.866, 0.5, -0.707, 0.707)
+    s = Svg(600, 320, 'The unit circle definition. Turn from (1, 0) through θ and read off the point: cos θ is its x and '
+                      'sin θ its y. At 30° the point is (0.866, 0.5), the same as the right-triangle ratios with '
+                      'hypotenuse 1. At 135° there is no right triangle, but the point (−0.707, 0.707) still gives '
+                      'cos 135° = −0.707 and sin 135° = 0.707')
+    f = Frame(s, 220, 170, 120)
+    f.seg((-1.25, 0), (1.25, 0), GREY, 1.5)
+    f.seg((0, -1.25), (0, 1.25), GREY, 1.5)
+    f.circ(O, 1, INK, 2)
+    f.poly([O, (P1[0], 0), P1], BLUE, 0.15)
+    f.seg(O, P2, ORANGE, 2.5)
+    f.seg(P2, (P2[0], 0), ORANGE, 1.5, '4 3')
+    f.wedge(O, 0, 30, 30, BLUE, '30°', 44, 11)
+    f.wedge(O, 0, 135, 16, ORANGE)
+    f.label((P2[0] / 2, 0.42), '135°', 18, 4, 11, ORANGE)
+    f.dot(P1, BLUE, 5)
+    f.dot(P2, ORANGE, 5)
+    f.label(P1, '(0.866, 0.5)', 8, -8, 12, BLUE, 'start')
+    f.label(P2, '(−0.707, 0.707)', -8, -8, 12, ORANGE, 'end')
+    f.label((P1[0] / 2, 0), 'cos 30°', 0, 16, 11, BLUE)
+    f.label((P1[0], P1[1] / 2), 'sin 30°', 6, 4, 11, BLUE, 'start')
+    lines_text(s, 400, 120, [('cos θ = x', INK), ('sin θ = y', INK), ('radius 1 = hypotenuse', GREY),
+                             ('works past 90° too', ORANGE)], 14, 30)
+    s.save('sweep-trig-unit-circle.svg', OUT)
+
+    pts = {t: on_circle(t, 1) for t in (30, 150, 210, 330)}
+    signs = {t: ('+' if p[0] > 0 else '−', '+' if p[1] > 0 else '−') for t, p in pts.items()}
+    assert signs == {30: ('+', '+'), 150: ('−', '+'), 210: ('−', '−'), 330: ('+', '−')}
+    s = Svg(560, 340, 'Signs by quadrant. The points at 30°, 150°, 210° and 330° on the unit circle. The sign of cos is '
+                      'the sign of x and the sign of sin is the sign of y: quadrant I (+, +) all positive, II (−, +) '
+                      'sine positive, III (−, −) tangent positive, IV (+, −) cosine positive. Read from IV round: CAST')
+    f = Frame(s, 280, 170, 120)
+    f.seg((-1.3, 0), (1.3, 0), GREY, 1.5)
+    f.seg((0, -1.3), (0, 1.3), GREY, 1.5)
+    f.circ((0, 0), 1, INK, 2)
+    for (t, p), (letter, word, col) in zip(pts.items(), [('A', 'all', GREEN), ('S', 'sin', BLUE),
+                                                          ('T', 'tan', ORANGE), ('C', 'cos', PURPLE)]):
+        f.seg((0, 0), p, col, 2)
+        f.dot(p, col, 5)
+        cx, cy = signs[t]
+        f.label(p, f'{t}°: (cos {cx}, sin {cy})', 10 if p[0] > 0 else -10, -8 if p[1] > 0 else 18, 12, col,
+                'start' if p[0] > 0 else 'end')
+        f.label((0.55 * (1 if p[0] > 0 else -1), 0.3 * (1 if p[1] > 0 else -1)), letter, 0, 8, 26, col)
+        f.label((0.55 * (1 if p[0] > 0 else -1), 0.3 * (1 if p[1] > 0 else -1)), f'{word} +', 0, 26, 11, col)
+    s.save('sweep-trig-quadrant-signs.svg', OUT)
+
+    one = math.degrees(1)
+    assert round(one, 4) == 57.2958
+    s = Svg(560, 300, 'What one radian is. On a circle of radius r, mark off an arc as long as the radius. The angle at the '
+                      'centre is 1 radian, about 57.30°. A full turn is an arc of 2πr, so 360° = 2π radians and 180° = π')
+    f = Frame(s, 180, 160, 110)
+    f.circ((0, 0), 1, GREY, 1.5)
+    f.wedge((0, 0), 0, one, 110, BLUE)
+    f.arc((0, 0), 1, 0, one, ORANGE, 5)
+    f.seg((0, 0), (1, 0), INK, 2.5)
+    f.label((0.5, 0), 'r', 0, 18, 15)
+    f.label(on_circle(one / 2, 1), 'arc = r', 10, 0, 14, ORANGE, 'start')
+    f.label((0, 0), '1 rad', 46, -16, 13, BLUE, 'start')
+    lines_text(s, 360, 110, [('1 rad = 180°/π ≈ 57.30°', BLUE), ('full turn: arc 2πr', INK), ('360° = 2π rad', INK),
+                             ('180° = π rad', INK)], 14, 32)
+    s.save('sweep-trig-radian.svg', OUT)
+
+    s = Svg(680, 300, 'The graphs. Left: sin θ (blue) and cos θ (orange) from 0° to 360°, both between −1 and 1 with '
+                      'period 360°; cos is the sine curve shifted left by 90°. Right: tan θ has period 180° and shoots '
+                      'off to infinity at 90° and 270°, where cos θ = 0')
+    p = Plot(s, 50, 250, 340, 200, (0, 360), (-1.2, 1.2))
+    p.axes(xt=(0, 90, 180, 270, 360), yt=(-1, 0, 1), xl='θ (degrees)')
+    s.line(p.X(0), p.Y(0), p.X(360), p.Y(0), color=LIGHT)
+    p.curve(lambda t: math.sin(math.radians(t)), BLUE, 0, 360)
+    p.curve(lambda t: math.cos(math.radians(t)), ORANGE, 0, 360)
+    s.text(p.X(90), p.Y(1) - 8, 'sin', 12, BLUE, 'middle', 'bold')
+    s.text(p.X(0) + 18, p.Y(1) - 8, 'cos', 12, ORANGE, 'middle', 'bold')
+    q = Plot(s, 450, 250, 200, 200, (0, 360), (-4, 4))
+    q.axes(xt=(0, 90, 180, 270, 360), yt=(-4, 0, 4), xl='θ')
+    for a, b in ((0, 84), (96, 264), (276, 360)):
+        q.curve(lambda t: max(-4, min(4, math.tan(math.radians(t)))), GREEN, a, b)
+    for x in (90, 270):
+        s.line(q.X(x), q.Y(4), q.X(x), q.Y(-4), color=GREY, dash='4 3')
+    assert abs(math.cos(math.radians(90))) < 1e-15 and abs(math.sin(math.radians(30)) - math.cos(math.radians(30 - 90))) < 1e-15
+    s.text(q.X(180), 40, 'tan: period 180°', 12, GREEN, 'middle', 'bold')
+    s.save('sweep-trig-graphs.svg', OUT)
+
+    t = 40
+    P, Pm, Ps = on_circle(t, 1), on_circle(-t, 1), on_circle(180 - t, 1)
+    assert abs(Pm[1] + P[1]) < 1e-12 and abs(Pm[0] - P[0]) < 1e-12 and abs(Ps[1] - P[1]) < 1e-12 and abs(Ps[0] + P[0]) < 1e-12
+    assert (round(P[0], 3), round(P[1], 3)) == (0.766, 0.643)
+    s = Svg(680, 320, 'Symmetry of the unit circle with θ = 40°, P = (0.766, 0.643). Reflect in the x-axis to get −40°: '
+                      'same x, y flipped, so cos(−θ) = cos θ and sin(−θ) = −sin θ. Reflect in the y-axis to get 140°: '
+                      'same y, x flipped, so sin(180° − θ) = sin θ and cos(180° − θ) = −cos θ')
+    f = Frame(s, 220, 165, 120)
+    f.seg((-1.3, 0), (1.3, 0), GREY, 1.5)
+    f.seg((0, -1.3), (0, 1.3), GREY, 1.5)
+    f.circ((0, 0), 1, INK, 2)
+    f.seg(P, Pm, ORANGE, 1.5, '4 3')
+    f.seg(P, Ps, GREEN, 1.5, '4 3')
+    for p, lab, col, dx, anc in ((P, '40°: (0.766, 0.643)', BLUE, 8, 'start'), (Pm, '−40°: (0.766, −0.643)', ORANGE, 8, 'start'),
+                                 (Ps, '140°: (−0.766, 0.643)', GREEN, -8, 'end')):
+        f.seg((0, 0), p, col, 2)
+        f.dot(p, col, 5)
+        f.label(p, lab, dx, -8 if p[1] > 0 else 18, 12, col, anc)
+    lines_text(s, 480, 120, [('sin(−θ) = −sin θ', ORANGE), ('cos(−θ) = cos θ', ORANGE), ('sin(180° − θ) = sin θ', GREEN),
+                             ('cos(180° − θ) = −cos θ', GREEN)], 12, 24)
+    s.save('sweep-trig-symmetry.svg', OUT)
+
+    A, B = 75, 30
+    P, Q = on_circle(A, 1), on_circle(B, 1)
+    pq2 = dist(P, Q) ** 2
+    rhs = math.cos(math.radians(A)) * math.cos(math.radians(B)) + math.sin(math.radians(A)) * math.sin(math.radians(B))
+    assert abs(pq2 - (2 - 2 * math.cos(math.radians(A - B)))) < 1e-12 and abs(rhs - math.cos(math.radians(45))) < 1e-12
+    assert round(pq2, 4) == 0.5858 and round(rhs, 4) == 0.7071
+    s = Svg(620, 320, 'The addition formula from one chord. P at A = 75° and Q at B = 30° on the unit circle. By '
+                      'coordinates PQ² = 2 − 2(cos 75° cos 30° + sin 75° sin 30°); by the cosine rule with the 45° angle at '
+                      'O, PQ² = 2 − 2 cos 45° = 0.5858. So cos 45° = cos 75° cos 30° + sin 75° sin 30° = 0.7071')
+    f = Frame(s, 170, 170, 130)
+    f.seg((-0.3, 0), (1.2, 0), GREY, 1.5)
+    f.seg((0, -0.3), (0, 1.2), GREY, 1.5)
+    f.arc((0, 0), 1, -10, 100, INK, 2)
+    f.poly([(0, 0), P, Q], BLUE, 0.10)
+    f.seg(P, Q, ORANGE, 3.5)
+    f.wedge((0, 0), B, A, 50, PURPLE, 'A − B = 45°', 82, 11)
+    f.dot(P, INK, 5)
+    f.dot(Q, INK, 5)
+    f.label(P, 'P (cos 75°, sin 75°)', 8, -6, 12, INK, 'start')
+    f.label(Q, 'Q (cos 30°, sin 30°)', 8, 4, 12, INK, 'start')
+    lines_text(s, 360, 190, [('PQ² = 2 − 2 cos 45° = 0.5858', ORANGE),
+                             ('cos 75° cos 30° + sin 75° sin 30°', INK), ('= 0.2241 + 0.4830 = 0.7071 = cos 45°', GREEN)],
+               12, 26)
+    s.save('sweep-trig-addition.svg', OUT)
+
+
+# ---------------- Trigonometry 3: sine and cosine rules ----------------
+
+def trig_rules():
+    A, B, C = (0, 0), (7, 0), (2, 5)
+    a, b, c = dist(B, C), dist(A, C), dist(A, B)
+    Aa, Ba, Ca = angle_at(A, B, C), angle_at(B, A, C), angle_at(C, A, B)
+    assert (round(a, 4), round(b, 4), c, round(Aa, 2), round(Ba, 2), round(Ca, 2)) == (7.0711, 5.3852, 7, 68.2, 45.0, 66.8)
+    h = 5
+    assert abs(b * math.sin(math.radians(Aa)) - h) < 1e-9 and abs(a * math.sin(math.radians(Ba)) - h) < 1e-9
+    ratio = a / math.sin(math.radians(Aa))
+    assert round(ratio, 6) == 7.615773
+    for side, ang_ in ((b, Ba), (c, Ca)):
+        assert abs(side / math.sin(math.radians(ang_)) - ratio) < 1e-9
+
+    def tri(f, col=BLUE):
+        f.poly([A, B, C], col, 0.08)
+        for p, t, dx, dy in [(A, 'A', -10, 16), (B, 'B', 10, 16), (C, 'C', 0, -10)]:
+            f.dot(p)
+            f.label(p, t, dx, dy, 14)
+        f.label(((B[0] + C[0]) / 2, (B[1] + C[1]) / 2), 'a = 7.07', 10, -2, 12, INK, 'start')
+        f.label(((A[0] + C[0]) / 2, (A[1] + C[1]) / 2), 'b = 5.39', -10, -2, 12, INK, 'end')
+
+    s = Svg(620, 300, 'The sine rule on the lab\'s triangle A(0, 0), B(7, 0), C(2, 5): a = 7.07, b = 5.39, c = 7, A = 68.20°, '
+                      'B = 45°. The height from C is h = 5. From the left triangle h = b sin A = 5.39 × sin 68.20° = 5; from '
+                      'the right one h = a sin B = 7.07 × sin 45° = 5. Same h, so a / sin A = b / sin B = 7.616')
+    f = Frame(s, 50, 250, 40)
+    tri(f)
+    f.seg(C, (2, 0), ORANGE, 2.5, '5 4')
+    f.corner((2, 0), B, C, 9, ORANGE)
+    f.label((2, 2.5), 'h = 5', 6, 0, 13, ORANGE, 'start')
+    f.label((3.5, 0), 'c = 7', 0, 18, 12)
+    f.wedge(A, 0, Aa, 26, GREEN, '68.20°', 48, 11)
+    f.wedge(B, ang(B, C), 180, 26, PURPLE, '45°', 42, 11)
+    lines_text(s, 380, 100, [('h = b sin A = 5.39 × 0.928 = 5', GREEN), ('h = a sin B = 7.07 × 0.707 = 5', PURPLE),
+                             ('a / sin A = b / sin B', INK), ('= 7.616', INK)], 12, 28)
+    s.save('sweep-trig-sine-rule.svg', OUT)
+
+    O = (3.5, 1.5)
+    R = dist(O, A)
+    assert all(abs(dist(O, p) - R) < 1e-12 for p in (A, B, C)) and abs(2 * R - ratio) < 1e-9
+    s = Svg(600, 330, 'What the sine rule\'s common value means. The circle through A, B and C has centre (3.5, 1.5) and '
+                      'radius R = 3.808, so its diameter is 2R = 7.616: exactly a / sin A = b / sin B = c / sin C for this '
+                      'triangle')
+    f = Frame(s, 120, 250, 38)
+    f.circ(O, R, GREY, 2, '6 4')
+    tri(f)
+    f.dot(O, ORANGE, 5)
+    D1, D2 = (O[0] - R * 0.6, O[1] - R * 0.8), (O[0] + R * 0.6, O[1] + R * 0.8)
+    f.seg(D1, D2, ORANGE, 2.5)
+    f.label(D2, '2R = 7.616', 8, 0, 13, ORANGE, 'start')
+    lines_text(s, 420, 120, [('R = 3.808', ORANGE), ('a / sin A = 7.616', INK), ('b / sin B = 7.616', INK),
+                             ('c / sin C = 7.616', INK)], 13, 28)
+    s.save('sweep-trig-circumcircle.svg', OUT)
+
+    cases = []
+    for Adeg in (60, 90, 120):
+        a2 = 5 ** 2 + 6 ** 2 - 2 * 5 * 6 * math.cos(math.radians(Adeg))
+        cases.append(round(a2, 9))
+    assert cases == [31, 61, 91]
+    s = Svg(720, 300, 'The cosine rule as Pythagoras plus a correction. Sides b = 5 and c = 6 meet at angle A. a² = 25 + '
+                      '36 − 60 cos A. At A = 60° the correction takes 30 off: a² = 31, a = 5.57. At 90° it vanishes: '
+                      'a² = 61, a = 7.81 (Pythagoras). At 120° it adds 30: a² = 91, a = 9.54')
+    for k, (Adeg, a2, col) in enumerate(zip((60, 90, 120), cases, (BLUE, GREEN, ORANGE))):
+        f = Frame(s, 70 + 230 * k, 230, 24)
+        P = (6, 0)
+        Q = on_circle(Adeg, 5)
+        f.poly([(0, 0), P, Q], col, 0.10)
+        f.seg(P, Q, col, 3.5)
+        if Adeg == 90:
+            f.corner((0, 0), P, Q, 9)
+        else:
+            f.wedge((0, 0), 0, Adeg, 20, INK, f'{Adeg}°', 34, 11)
+        f.label((3, 0), 'c = 6', 0, 18, 11)
+        f.label((Q[0] / 2, Q[1] / 2), 'b = 5', -8, 0, 11, INK, 'end')
+        corr = -60 * math.cos(math.radians(Adeg))
+        s.text(f.P((3, 0))[0], 40, f'A = {Adeg}°', 14, col, 'middle', 'bold')
+        s.text(f.P((3, 0))[0], 270, f'a² = 61 {"−" if corr < -1e-9 else "+"} {abs(corr):.0f} = {a2:.0f}', 13, INK)
+        s.text(f.P((3, 0))[0], 290, f'a = {math.sqrt(a2):.2f}', 13, col, 'middle', 'bold')
+    s.save('sweep-trig-cosine-rule.svg', OUT)
+
+    sp = (a + b + c) / 2
+    heron = math.sqrt(sp * (sp - a) * (sp - b) * (sp - c))
+    half = 0.5 * b * c * math.sin(math.radians(Aa))
+    assert abs(heron - 17.5) < 1e-9 and abs(half - 17.5) < 1e-9 and round(sp, 3) == 9.728
+    s = Svg(600, 300, 'Area of the same triangle three ways. Base 7, height 5: ½ × 7 × 5 = 17.5. Two sides and the angle '
+                      'between them: ½ × 5.39 × 7 × sin 68.20° = 17.5. Three sides with Heron: s = 9.728 and '
+                      '√(s(s − a)(s − b)(s − c)) = 17.5')
+    f = Frame(s, 50, 250, 40)
+    tri(f, GREEN)
+    f.seg(C, (2, 0), GREY, 1.5, '5 4')
+    f.label((2, 2.5), 'h = 5', 6, 0, 12, GREY, 'start')
+    f.label((3.5, 0), 'c = 7', 0, 18, 12)
+    f.wedge(A, 0, Aa, 26, GREEN, '68.20°', 48, 11)
+    lines_text(s, 380, 100, [('½ × 7 × 5 = 17.5', INK), ('½ bc sin A = 17.5', GREEN), ('Heron, s = 9.728:', INK),
+                             ('√(s(s−a)(s−b)(s−c)) = 17.5', INK)], 12, 28)
+    s.save('sweep-trig-area.svg', OUT)
+
+    def ssa(Adeg, a_, b_):
+        sB = b_ * math.sin(math.radians(Adeg)) / a_
+        if sB > 1 + 1e-12:
+            return []
+        Bd = math.degrees(math.asin(min(1, sB)))
+        out = []
+        for Bx in ([Bd] if abs(sB - 1) < 1e-12 else [Bd, 180 - Bd]):
+            Cx = 180 - Adeg - Bx
+            if Cx > 1e-9:
+                out.append(a_ * math.sin(math.radians(Cx)) / math.sin(math.radians(Adeg)))
+        return out
+    res = {a_: ssa(30, a_, 8) for a_ in (5, 4, 3, 10)}
+    assert {k: [round(x, 4) for x in v] for k, v in res.items()} == {5: [9.9282, 3.9282], 4: [6.9282], 3: [], 10: [16.0934]}
+    s = Svg(800, 260, 'The ambiguous case, all four outcomes, with A = 30° and b = 8 fixed and side a swung from C. a = 5: '
+                      'the arc crosses the base twice, two triangles (c = 9.93 or 3.93). a = 4: it just touches, one right-'
+                      'angled triangle (c = 6.93). a = 3: too short, no triangle. a = 10 (a ≥ b): one triangle (c = 16.09)')
+    Cp = on_circle(30, 8)
+    for k, (a_, title, col) in enumerate([(5, 'a = 5: two', BLUE), (4, 'a = 4: one (right angle)', GREEN),
+                                          (3, 'a = 3: none', RED), (10, 'a = 10: one', ORANGE)]):
+        f = Frame(s, 20 + 195 * k, 190, 10)
+        f.seg((0, 0), (17, 0), INK, 1.5)
+        f.seg((0, 0), Cp, INK, 2)
+        f.arc(Cp, a_, 200, 340, GREY, 1.2, '4 3')
+        for cc in res[a_]:
+            f.seg(Cp, (cc, 0), col, 2.5)
+            f.dot((cc, 0), col, 4)
+            f.label((cc, 0), f'{cc:.2f}', 0, 16, 10, col)
+        f.dot(Cp)
+        s.text(f.P((8.5, 0))[0], 40, title, 13, col, 'middle', 'bold')
+    s.save('sweep-trig-ambiguous-four.svg', OUT)
+
+
+# ---------------- Trigonometry 4: bearings ----------------
+
+def compass(f, c, size=1.0, col=GREY):
+    f.seg(c, (c[0], c[1] + size), col, 1.5)
+    f.label((c[0], c[1] + size), 'N', 0, -6, 12, col)
+
+
+def bearing_vec(beta, d):
+    return (d * math.sin(math.radians(beta)), d * math.cos(math.radians(beta)))   # (east, north)
+
+
+def bearings():
+    beta, d = 60, 10
+    E, N = bearing_vec(beta, d)
+    theta = (90 - beta) % 360
+    assert theta == 30 and (round(N, 3), round(E, 3)) == (5, 8.66)
+    assert all((90 - ((90 - b) % 360)) % 360 == b for b in (0, 45, 90, 137, 180, 250, 315, 359))
+    s = Svg(600, 320, 'A bearing against a maths angle. Bearing 060° is measured clockwise from north; the same direction '
+                      'is 30° measured anticlockwise from east (θ = 90° − β). Going 10 km on 060°: northing = 10 cos 60° '
+                      '= 5 km, easting = 10 sin 60° = 8.66 km')
+    f = Frame(s, 120, 260, 22)
+    f.seg((0, 0), (0, 10.5), GREY, 1.5)
+    f.label((0, 10.5), 'N', 0, -6, 13, GREY)
+    f.seg((0, 0), (11, 0), GREY, 1.5)
+    f.label((11, 0), 'E', 10, 5, 13, GREY)
+    f.seg((0, 0), (E, N), BLUE, 3.5)
+    f.dot((E, N), BLUE, 5)
+    f.seg((E, N), (E, 0), ORANGE, 1.5, '4 3')
+    f.seg((E, N), (0, N), GREEN, 1.5, '4 3')
+    f.wedge((0, 0), 30, 90, 60, PURPLE, 'β = 060°', 86, 12)
+    f.wedge((0, 0), 0, 30, 36, ORANGE, 'θ = 30°', 56, 11)
+    f.label((E / 2, 0), 'easting 8.66', 0, 18, 12, ORANGE)
+    f.label((0, N / 2), 'northing 5', -6, 4, 12, GREEN, 'end')
+    f.label((E / 2, N / 2), '10 km', 10, -4, 13, BLUE, 'start')
+    lines_text(s, 400, 100, [('θ = 90° − β = 30°', PURPLE), ('northing = 10 cos 60° = 5', GREEN),
+                             ('easting = 10 sin 60° = 8.66', ORANGE)], 13, 30)
+    s.save('sweep-bearings-convert.svg', OUT)
+
+    b1 = 70
+    back = (b1 + 180) % 360
+    assert back == 250 and (250 + 180) % 360 == 70
+    s = Svg(560, 280, 'Back bearings. From A, B is on bearing 070°. At B, draw a new north line, parallel to A\'s. The way '
+                      'back to A points the opposite way: 070° + 180° = 250°. The two north lines are parallel, so the '
+                      'angles are co-interior')
+    f = Frame(s, 90, 200, 30)
+    A_, B_ = (0, 0), bearing_vec(70, 9)
+    for p in (A_, B_):
+        f.seg(p, (p[0], p[1] + 3.5), GREY, 1.5)
+        f.label((p[0], p[1] + 3.5), 'N', 0, -6, 12, GREY)
+    f.seg(A_, B_, INK, 2.5)
+    f.wedge(A_, 20, 90, 34, BLUE, '070°', 54, 12)
+    f.wedge(B_, 200, 90, 30, ORANGE)
+    f.label(B_, '250° (clockwise from N)', 24, 44, 12, ORANGE, 'start')
+    for p, t in ((A_, 'A'), (B_, 'B')):
+        f.dot(p)
+        f.label(p, t, 0, 18, 14)
+    lines_text(s, 400, 200, [('back = 070° + 180°', INK), ('= 250°', ORANGE)], 14, 26)
+    s.save('sweep-bearings-back.svg', OUT)
+
+    l1, l2 = bearing_vec(40, 6), bearing_vec(160, 8)
+    end = (l1[0] + l2[0], l1[1] + l2[1])
+    dist_ = math.hypot(*end)
+    brg = math.degrees(math.atan2(end[0], end[1])) % 360
+    inside = 180 - abs(160 - 40)
+    cosrule = math.sqrt(36 + 64 - 2 * 6 * 8 * math.cos(math.radians(inside)))
+    assert inside == 60 and abs(dist_ - cosrule) < 1e-9 and round(dist_, 3) == 7.211 and round(brg, 1) == 113.9
+    assert (round(end[1], 3), round(end[0], 3)) == (-2.921, 6.593)
+    s = Svg(620, 330, 'A two-leg journey: 6 km on bearing 040°, then 8 km on bearing 160°. The north lines at the start and '
+                      'at the turn are parallel, so the angle inside the triangle at the turn is 180° − (160° − 40°) = 60°. '
+                      'Components: northing 4.596 − 7.518 = −2.921, easting 3.857 + 2.736 = 6.593, so the finish is '
+                      '√52 = 7.211 km away on bearing 113.9°; the cosine rule with 60° gives the same 7.211')
+    f = Frame(s, 110, 190, 26)
+    S, T = (0, 0), l1
+    for p in (S, T):
+        f.seg(p, (p[0], p[1] + 3), GREY, 1.5)
+        f.label((p[0], p[1] + 3), 'N', 0, -6, 12, GREY)
+    f.seg(S, T, BLUE, 3)
+    f.seg(T, end, ORANGE, 3)
+    f.seg(S, end, GREEN, 2.5, '6 4')
+    f.wedge(S, 50, 90, 30, BLUE, '040°', 48, 11)
+    f.wedge(T, *interior(T, S, end), 26, PURPLE, '60°', 42, 12)
+    f.label((l1[0] / 2, l1[1] / 2), '6 km', -8, -4, 12, BLUE, 'end')
+    f.label(((T[0] + end[0]) / 2, (T[1] + end[1]) / 2), '8 km on 160°', 10, 0, 12, ORANGE, 'start')
+    f.label((end[0] / 2, end[1] / 2), '7.211 km on 113.9°', -10, 26, 12, GREEN)
+    for p, t in ((S, 'start'), (T, 'turn'), (end, 'finish')):
+        f.dot(p)
+    lines_text(s, 400, 90, [('inside angle = 180° − 120° = 60°', PURPLE), ('N: 4.596 − 7.518 = −2.921', INK),
+                            ('E: 3.857 + 2.736 = 6.593', INK), ('distance √52 = 7.211 km', GREEN),
+                            ('bearing 113.9°', GREEN)], 12, 26)
+    s.save('sweep-bearings-two-legs.svg', OUT)
+
+
+# ---------------- Trigonometry 5: hyperbolic functions ----------------
+
+def hyperbolic():
+    a = 1
+    sag = math.cosh(2) - 1
+    assert round(sag, 6) == 2.762196
+    s = Svg(560, 300, 'A hanging chain. With a = 1 and posts at x = −2 and x = 2, the chain takes the shape y = cosh x: '
+                      'lowest point 1 at the middle, 3.762 at the posts, a sag of 2.762')
+    f = Frame(s, 280, 260, 55)
+    for x in (-2, 2):
+        f.seg((x, 0), (x, math.cosh(2) + 0.2), INK, 4)
+    s.path(curve_pts(f, lambda t: t, math.cosh, -2, 2), BLUE, 3)
+    f.dot((0, 1), BLUE, 5)
+    f.label((0, 1), 'y = 1', 0, 20, 12, BLUE)
+    f.label((2, math.cosh(2)), '3.762', 10, 4, 12, INK, 'start')
+    f.seg((-1.2, 1), (-1.2, math.cosh(2)), ORANGE, 1.5, '4 3')
+    f.label((-1.2, 2.4), 'sag 2.762', 6, 0, 12, ORANGE, 'start')
+    s.text(280, 30, 'y = cosh x', 15, BLUE, 'middle', 'bold')
+    s.save('sweep-hyp-chain.svg', OUT)
+
+    for x in (-2, -0.5, 0, 1.3):
+        assert abs(math.cosh(x) - (math.exp(x) + math.exp(-x)) / 2) < 1e-12 and abs(math.cosh(x) + math.sinh(x) - math.exp(x)) < 1e-12
+    s = Svg(720, 300, 'cosh and sinh are the two halves of eˣ. Left: eˣ/2 (grey, rising) and e⁻ˣ/2 (grey, falling) add to '
+                      'cosh x (blue, symmetric, never below 1) and subtract to sinh x (orange, odd, through 0). Right: tanh '
+                      'x = sinh x / cosh x, an S-shape trapped between −1 and 1')
+    p = Plot(s, 50, 260, 340, 220, (-2.5, 2.5), (-4, 4))
+    p.axes(xt=(-2, -1, 0, 1, 2), yt=(-4, -2, 0, 2, 4), xl='x')
+    s.line(p.X(-2.5), p.Y(0), p.X(2.5), p.Y(0), color=LIGHT)
+    p.curve(lambda x: min(4.2, math.exp(x) / 2), GREY, -2.5, 2.08)
+    p.curve(lambda x: min(4.2, math.exp(-x) / 2), GREY, -2.08, 2.5)
+    p.curve(math.cosh, BLUE, -2.06, 2.06, w=3)
+    p.curve(math.sinh, ORANGE, -2.09, 2.09, w=3)
+    s.text(p.X(1.6), p.Y(3.5), 'cosh', 12, BLUE, 'end', 'bold')
+    s.text(p.X(2.2), p.Y(2.2), 'sinh', 12, ORANGE, 'start', 'bold')
+    s.text(p.X(-2.2), p.Y(3.2), 'e⁻ˣ/2', 11, GREY, 'start')
+    q = Plot(s, 460, 260, 220, 220, (-3, 3), (-1.3, 1.3))
+    q.axes(xt=(-3, 0, 3), yt=(-1, 0, 1), xl='x')
+    for y in (-1, 1):
+        s.line(q.X(-3), q.Y(y), q.X(3), q.Y(y), color=GREY, dash='4 3')
+    q.curve(math.tanh, GREEN, -3, 3, w=3)
+    s.text(q.X(0), 30, 'tanh x', 13, GREEN, 'middle', 'bold')
+    s.save('sweep-hyp-graphs.svg', OUT)
+
+    t = 1.0
+    P = (math.cosh(t), math.sinh(t))
+    assert abs(P[0] ** 2 - P[1] ** 2 - 1) < 1e-12 and (round(P[0], 3), round(P[1], 3)) == (1.543, 1.175)
+    pts = [(0, 0)] + [(math.cosh(u * t / 200), math.sinh(u * t / 200)) for u in range(201)]
+    area = 0.5 * abs(sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1]
+                         for i in range(len(pts))))
+    assert abs(area - t / 2) < 1e-4
+    s = Svg(600, 320, 'Circle against hyperbola. The point (cos t, sin t) runs round the unit circle x² + y² = 1; the point '
+                      '(cosh t, sinh t) runs along the hyperbola x² − y² = 1. At t = 1 the hyperbola point is (1.543, '
+                      '1.175). In both pictures the shaded sector has area t/2 = 0.5')
+    f = Frame(s, 160, 170, 90)
+    f.seg((-1.3, 0), (3.2, 0), GREY, 1.5)
+    f.seg((0, -1.6), (0, 1.6), GREY, 1.5)
+    f.circ((0, 0), 1, BLUE, 2)
+    f.wedge((0, 0), 0, math.degrees(1), 90, BLUE)
+    s.path(curve_pts(f, math.cosh, math.sinh, -1.25, 1.25), ORANGE, 3)
+    d = 'M ' + ' L '.join(f'{f.P(p)[0]:.1f} {f.P(p)[1]:.1f}' for p in pts) + ' Z'
+    s.add(f'<path d="{d}" fill="{ORANGE}" fill-opacity="0.25" stroke="none"/>')
+    f.dot(P, ORANGE, 5)
+    f.label(P, '(cosh 1, sinh 1) = (1.543, 1.175)', 8, -6, 12, ORANGE, 'start')
+    f.dot(on_circle(math.degrees(1), 1), BLUE, 5)
+    f.label(on_circle(math.degrees(1), 1), '(cos 1, sin 1)', -8, -8, 12, BLUE, 'end')
+    lines_text(s, 400, 220, [('x² + y² = 1: circle', BLUE), ('x² − y² = 1: hyperbola', ORANGE),
+                             ('both sectors: area t/2 = 0.5', INK)], 12, 24)
+    s.save('sweep-hyp-hyperbola.svg', OUT)
+
+    y = 1.0
+    x = math.log(y + math.sqrt(y * y + 1))
+    assert round(x, 6) == 0.881374 and abs(math.sinh(x) - y) < 1e-12
+    s = Svg(560, 320, 'The inverse of sinh is a logarithm. sinh x (orange) reflected in the line y = x gives arsinh y = '
+                      'ln(y + √(y² + 1)) (blue). sinh 0.881 = 1, so arsinh 1 = ln(1 + √2) = 0.881: the point (0.881, 1) '
+                      'on one curve is (1, 0.881) on the other')
+    p = Plot(s, 60, 290, 260, 260, (-2.5, 2.5), (-2.5, 2.5))
+    p.axes(xt=(-2, -1, 0, 1, 2), yt=(-2, -1, 0, 1, 2))
+    s.line(p.X(-2.5), p.Y(0), p.X(2.5), p.Y(0), color=LIGHT)
+    s.line(p.X(0), p.Y(-2.5), p.X(0), p.Y(2.5), color=LIGHT)
+    s.line(p.X(-2.5), p.Y(-2.5), p.X(2.5), p.Y(2.5), color=GREY, dash='4 3')
+    p.curve(math.sinh, ORANGE, -1.64, 1.64, w=3)
+    p.curve(math.asinh, BLUE, -2.5, 2.5, w=3)
+    p.dot(x, y, ORANGE)
+    p.dot(y, x, BLUE)
+    s.text(p.X(x) - 8, p.Y(y) - 6, '(0.881, 1)', 12, ORANGE, 'end', 'bold')
+    s.text(p.X(y) + 8, p.Y(x) + 16, '(1, 0.881)', 12, BLUE, 'start', 'bold')
+    lines_text(s, 360, 110, [('sinh', ORANGE), ('arsinh y = ln(y + √(y² + 1))', BLUE), ('arsinh 1 = ln(1 + √2)', INK),
+                             ('= 0.881', INK)], 12, 26)
+    s.save('sweep-hyp-arsinh.svg', OUT)
+
+    par = lambda x: sag * x * x / 4
+    cat = lambda x: math.cosh(x) - 1
+    assert (round(cat(0.5), 6), round(par(0.5), 6), round(cat(1), 6), round(par(1), 6)) == (0.127626, 0.172637, 0.543081, 0.690549)
+    xs = [i / 1000 for i in range(2001)]
+    worst = max(xs, key=lambda x: par(x) - cat(x))
+    assert 1.4 <= worst < 1.45   # the lab, on a 0.05 grid, reports x = 1.40
+    s = Svg(640, 320, 'Chain against parabola, both hung from posts at x = ±2 and sagging 2.762. They agree at the bottom '
+                      'and at the posts. In between the parabola (orange) hangs higher: 0.173 against the chain\'s 0.128 at '
+                      'x = 0.5, and 0.691 against 0.543 at x = 1; the gap is largest near x = 1.4')
+    p = Plot(s, 60, 270, 360, 220, (-2.2, 2.2), (0, 3))
+    p.axes(xt=(-2, -1, 0, 1, 2), yt=(0, 1, 2, 3), xl='x')
+    p.curve(cat, BLUE, -2, 2, w=3)
+    p.curve(par, ORANGE, -2, 2, w=2.5)
+    for xx in (0.5, 1):
+        s.line(p.X(xx), p.Y(cat(xx)), p.X(xx), p.Y(par(xx)), color=RED, width=2)
+    lines_text(s, 450, 100, [('chain: cosh x − 1', BLUE), ('parabola: 2.762 x² / 4', ORANGE),
+                             ('x = 0.5: 0.128 vs 0.173', INK), ('x = 1:   0.543 vs 0.691', INK),
+                             ('gap biggest near x ≈ 1.4', RED)], 12, 26)
+    s.save('sweep-hyp-catenary-parabola.svg', OUT)
+
+
+# ---------------- Mensuration: plane shapes ----------------
+
+def plane_shapes():
+    b, h, sl = 6, 3, 1.5
+    assert b * h == 18 and b * h / 2 == 9 and (3 + 5) * 4 / 2 == 16
+    s = Svg(780, 280, 'Areas by rearranging. Left: a parallelogram with base 6 and height 3; cut the end triangle off and '
+                      'slide it across to get a 6 by 3 rectangle, area 18. Middle: two copies of a triangle with base 6 '
+                      'and height 3 make that parallelogram, so the triangle is 9. Right: two copies of a trapezium with '
+                      'parallel sides 3 and 5 and height 4 make a parallelogram with base 8, so the trapezium is ½ × 8 × 4 = 16')
+    f = Frame(s, 30, 200, 26)
+    f.poly([(0, 0), (b, 0), (b + sl, h), (sl, h)], BLUE, 0.10)
+    f.poly([(0, 0), (sl, 0), (sl, h)], ORANGE, 0.35, 1.5)
+    f.poly([(b, 0), (b + sl, 0), (b + sl, h)], ORANGE, 0.12, 1.5)
+    f.seg((b, 0), (b + sl, 0), ORANGE, 1.5, '4 3')
+    arrow(s, *f.P((0.6, 1.3)), *f.P((b + 0.5, 1.3)), ORANGE, 1.5)
+    f.label((b / 2, 0), 'b = 6', 0, 18, 12)
+    f.label((sl, h / 2), 'h = 3', 4, 4, 11, INK, 'start')
+    s.text(f.P((3.7, 0))[0], 40, 'parallelogram = 6 × 3 = 18', 13, BLUE, 'middle', 'bold')
+    g = Frame(s, 290, 200, 26)
+    g.poly([(0, 0), (b, 0), (sl, h)], GREEN, 0.25)
+    g.poly([(b, 0), (b + sl, h), (sl, h)], GREEN, 0.06, 1.5)
+    g.label((b / 2, 0), 'b = 6', 0, 18, 12)
+    s.text(g.P((3.7, 0))[0], 40, 'triangle = ½ × 18 = 9', 13, GREEN, 'middle', 'bold')
+    t = Frame(s, 540, 220, 24)
+    tr = [(0, 0), (5, 0), (4, 4), (1, 4)]
+    t.poly(tr, PURPLE, 0.25)
+    t.poly([(5, 0), (8, 0), (9, 4), (4, 4)], PURPLE, 0.06, 1.5)
+    t.label((2.5, 0), '5', 0, 18, 12)
+    t.label((6.5, 0), '3', 0, 18, 12, GREY)
+    t.label((2.5, 4), '3', 0, -6, 12)
+    t.label((6.5, 4), '5', 0, -6, 12, GREY)
+    t.label((0.5, 2), 'h = 4', -6, 0, 11, INK, 'end')
+    s.text(t.P((4.5, 0))[0], 40, 'trapezium = ½ × 8 × 4 = 16', 13, PURPLE, 'middle', 'bold')
+    s.save('sweep-mens-rearrange.svg', OUT)
+
+    ins = lambda n: n * 0.5 * math.sin(2 * math.pi / n)
+    circ = lambda n: n * math.tan(math.pi / n)
+    assert (round(ins(6), 3), round(ins(12), 3), round(circ(6), 3), round(ins(96), 4)) == (2.598, 3.0, 3.464, 3.1394)
+    s = Svg(720, 300, 'The circle by exhaustion, radius 1. An inscribed hexagon is 6 triangles with area 2.598. A '
+                      'circumscribed hexagon has area 3.464. π = 3.1416 sits between. With 12 sides the inscribed area is '
+                      '3.000, and the gap keeps closing as n grows')
+    for k, (n, label, col, outer) in enumerate([(6, 'inscribed 6-gon: 2.598', BLUE, False),
+                                                (12, 'inscribed 12-gon: 3.000', GREEN, False),
+                                                (6, 'circumscribed 6-gon: 3.464', ORANGE, True)]):
+        f = Frame(s, 120 + 240 * k, 160, 85)
+        R = 1 / math.cos(math.pi / n) if outer else 1
+        pts = [on_circle(90 + 360 * i / n, R) for i in range(n)]
+        for i in range(n):
+            f.poly([(0, 0), pts[i], pts[(i + 1) % n]], col, 0.12 if i % 2 else 0.22, 1.2)
+        f.circ((0, 0), 1, RED, 2)
+        s.text(120 + 240 * k, 280, label, 13, col, 'middle', 'bold')
+    s.text(360, 30, 'π = 3.1416 (the red circle) is squeezed between', 13, RED, 'middle', 'bold')
+    s.save('sweep-mens-exhaustion.svg', OUT)
+
+    r, th = 6, math.pi / 3
+    arc_, sec, tri, seg = r * th, 0.5 * r * r * th, 0.5 * r * r * math.sin(th), 0.5 * r * r * (th - math.sin(th))
+    assert (round(arc_, 3), round(sec, 3), round(tri, 3), round(seg, 3)) == (6.283, 18.85, 15.588, 3.261)
+    s = Svg(600, 300, 'Arc, sector and segment with r = 6 and θ = 60° = π/3. Arc = rθ = 6.283. Sector = ½r²θ = 18.850. '
+                      'The triangle inside is ½r² sin θ = 15.588, so the segment between the chord and the arc is '
+                      '18.850 − 15.588 = 3.261')
+    f = Frame(s, 110, 250, 33)
+    f.wedge((0, 0), 30, 90, 6 * 33, BLUE)
+    A_, B_ = on_circle(30, r), on_circle(90, r)
+    f.poly([(0, 0), A_, B_], BLUE, 0.25)
+    f.arc((0, 0), r, 30, 90, ORANGE, 4)
+    f.wedge((0, 0), 30, 90, 30, INK, '60°', 46, 12)
+    f.label(on_circle(60, r), 'arc 6.283', 12, -6, 12, ORANGE, 'start')
+    f.label(on_circle(60, 5.55), 'segment', 0, 4, 10, BLUE)
+    f.label(on_circle(60, 3), 'triangle', 0, 4, 11, INK)
+    f.label(on_circle(30, 3), 'r = 6', 6, 14, 12, INK, 'start')
+    lines_text(s, 360, 100, [('sector = ½ × 36 × π/3 = 18.850', BLUE), ('triangle = ½ × 36 × sin 60° = 15.588', INK),
+                             ('segment = 3.261', BLUE), ('arc = 6 × π/3 = 6.283', ORANGE)], 12, 28)
+    s.save('sweep-mens-sector-segment.svg', OUT)
+
+    V = [(0, 0), (5, 0), (4, 4), (1, 4)]
+    terms = [V[i][0] * V[(i + 1) % 4][1] - V[(i + 1) % 4][0] * V[i][1] for i in range(4)]
+    assert terms == [0, 20, 12, 0] and sum(terms) / 2 == 16
+    s = Svg(620, 280, 'The shoelace formula on the trapezium (0, 0), (5, 0), (4, 4), (1, 4), listed anticlockwise. The '
+                      'cross terms xᵢyᵢ₊₁ − xᵢ₊₁yᵢ are 0, 20, 12 and 0; half their sum is 16, the same as ½(3 + 5) × 4')
+    f = Frame(s, 60, 230, 38)
+    grid(f, (0, 6), (0, 5))
+    f.poly(V, PURPLE, 0.18)
+    for i, p in enumerate(V):
+        f.dot(p, PURPLE, 5)
+        f.label(p, f'{i}: {p}', 6 if p[0] > 2 else -6, -8 if p[1] else 30, 12, PURPLE, 'start' if p[0] > 2 else 'end')
+    rows = [(f'{V[i][0]}·{V[(i + 1) % 4][1]} − {V[(i + 1) % 4][0]}·{V[i][1]} = {terms[i]}', INK) for i in range(4)]
+    lines_text(s, 360, 80, rows + [('sum 32, area = 32 / 2 = 16', GREEN)], 13, 28)
+    s.save('sweep-mens-shoelace.svg', OUT)
+
+
+# ---------------- Mensuration: solids ----------------
+
+def ellipse(s, cx, cy, rx, ry, col, w=2, dash=None, fill='none', op=0):
+    d = f' stroke-dasharray="{dash}"' if dash else ''
+    s.add(f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="{fill}" fill-opacity="{op}" '
+          f'stroke="{col}" stroke-width="{w}"{d}/>')
+
+
+def solids():
+    r, h = 3, 5
+    curved, vol = 2 * math.pi * r * h, math.pi * r * r * h
+    assert (round(2 * math.pi * r, 3), round(curved, 2), round(vol, 2)) == (18.85, 94.25, 141.37)
+    s = Svg(640, 300, 'Unrolling a cylinder of radius 3 and height 5. Cut down the side and flatten it: the curved surface '
+                      'becomes a rectangle 2π × 3 = 18.85 wide and 5 high, area 94.25. Volume is base × height = π × 3² × 5 '
+                      '= 141.37')
+    k = 22
+    cx, top, bot = 100, 60, 60 + h * k
+    ellipse(s, cx, top, r * k, 18, BLUE)
+    ellipse(s, cx, bot, r * k, 18, BLUE, 2, '5 4')
+    s.line(cx - r * k, top, cx - r * k, bot, color=BLUE, width=2)
+    s.line(cx + r * k, top, cx + r * k, bot, color=BLUE, width=2)
+    s.line(cx, top, cx + r * k, top, color=INK, width=1.5)
+    s.text(cx + r * k / 2, top - 6, 'r = 3', 12, INK)
+    s.text(cx + r * k + 8, (top + bot) / 2, 'h = 5', 12, INK, 'start')
+    arrow(s, 200, 170, 240, 170, GREY, 2)
+    W = 2 * math.pi * r * 18
+    s.rect(260, top, W, h * k, BLUE, BLUE, 2, 0.15)
+    s.text(260 + W / 2, top + h * k + 22, 'width = 2πr = 18.85', 13, BLUE, 'middle', 'bold')
+    s.text(260 + W + 6, (top + bot) / 2, '5', 12, INK, 'start')
+    s.text(260 + W / 2, (top + bot) / 2 + 5, '18.85 × 5 = 94.25', 14, INK, 'middle', 'bold')
+    s.text(320, 270, 'volume = π × 3² × 5 = 141.37', 13, GREEN, 'middle', 'bold')
+    s.save('sweep-mens-cylinder-unroll.svg', OUT)
+
+    r, h = 3, 4
+    l = math.hypot(r, h)
+    ang_ = 360 * r / l
+    assert l == 5 and ang_ == 216 and round(math.pi * r * l, 2) == 47.12 and round(math.pi * r * r * h / 3, 2) == 37.7
+    s = Svg(640, 320, 'Unrolling a cone with base radius 3 and height 4, so slant height √(3² + 4²) = 5. Cut along a slant '
+                      'line and flatten: a sector of radius 5 whose arc is the base circumference 6π, which is 216° of the '
+                      'circle. Its area is ½ × 6π × 5 = 15π = 47.12 = πrl. Volume ⅓π × 3² × 4 = 37.70')
+    f = Frame(s, 140, 250, 40)
+    f.poly([(-r, 0), (r, 0), (0, h)], ORANGE, 0.10)
+    ellipse(s, *f.P((0, 0)), r * 40, 16, ORANGE)
+    f.seg((0, 0), (0, h), GREY, 1.5, '4 3')
+    f.label((0, h / 2), 'h = 4', 6, 0, 12, INK, 'start')
+    f.label((r / 2, 0), 'r = 3', 0, 30, 12)
+    f.label((-r / 2, h / 2), 'l = 5', -8, 0, 12, ORANGE, 'end')
+    arrow(s, 260, 170, 300, 170, GREY, 2)
+    g = Frame(s, 450, 160, 26)
+    g.wedge((0, 0), 90 - 108, 90 + 108, 5 * 26, ORANGE)
+    g.label((0, 0), '216°', 0, 24, 13, INK)
+    g.label(on_circle(-18, 5), 'arc = 6π', 10, 10, 12, ORANGE, 'start')
+    g.label(on_circle(198, 2.5), 'l = 5', 0, -6, 12, INK)
+    s.text(450, 305, 'area = ½ × 6π × 5 = 15π = 47.12', 13, ORANGE, 'middle', 'bold')
+    s.save('sweep-mens-cone-unroll.svg', OUT)
+
+    R, y = 5, 3
+    hemi = math.pi * (R * R - y * y)
+    ring = math.pi * R * R - math.pi * y * y
+    assert abs(hemi - ring) < 1e-12 and round(hemi / math.pi) == 16 and math.sqrt(R * R - y * y) == 4
+    s = Svg(720, 330, 'Archimedes\' slice, radius 5, cut at height 3. Left: in the hemisphere the slice is a disc of radius '
+                      '√(25 − 9) = 4, area 16π. Right: a cylinder (radius 5, height 5) with a cone taken out; at height 3 '
+                      'the cone is 3 wide, so the slice is a ring of area 25π − 9π = 16π. Equal at every height, so equal '
+                      'volumes: ⅔πr³')
+    f = Frame(s, 150, 230, 26)
+    s.path(curve_pts(f, lambda t: R * math.cos(t), lambda t: R * math.sin(t), 0, math.pi), BLUE, 2.5)
+    f.seg((-R, 0), (R, 0), BLUE, 2.5)
+    f.seg((-4, y), (4, y), RED, 4)
+    f.seg((0, 0), (4, y), GREY, 1.5)
+    f.label((2, 1.5), '5', 6, 10, 11, GREY)
+    f.label((2, y), '4', 0, -8, 12, RED)
+    f.label((-6.2, y), 'y = 3', 0, 4, 12, RED, 'end')
+    s.text(150, 290, 'disc: π × 4² = 16π', 13, RED, 'middle', 'bold')
+    g = Frame(s, 460, 230, 26)
+    g.poly([(-R, 0), (R, 0), (R, R), (-R, R)], ORANGE, 0.10)
+    g.poly([(0, 0), (R, R), (-R, R)], GREY, 0.25, 1.5)
+    g.seg((-R, y), (-y, y), RED, 4)
+    g.seg((y, y), (R, y), RED, 4)
+    g.seg((-y, y), (y, y), GREY, 2, '3 3')
+    g.label((0, y), 'cone: 3', 0, -8, 11, INK)
+    g.label((4, y), '5', 0, -8, 11, RED)
+    s.text(460, 290, 'ring: 25π − 9π = 16π', 13, RED, 'middle', 'bold')
+    s.text(360, 320, 'same slice area at every height → same volume', 12, GREEN, 'middle', 'bold')
+    s.save('sweep-mens-archimedes.svg', OUT)
+
+
+# ---------------- Latitude and longitude ----------------
+
+EARTH = 6371.009
+
+
+def gc_angle(p1, l1, p2, l2):
+    p1, l1, p2, l2 = map(math.radians, (p1, l1, p2, l2))
+    a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin((l2 - l1) / 2) ** 2
+    return 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+
+
+def latitude_longitude():
+    rows = [(lat, EARTH * math.cos(math.radians(lat))) for lat in (0, 30, 60, 80)]
+    assert all(abs(r - v) < 1e-3 for (_, r), v in zip(rows, [6371.009, 5517.455, 3185.504, 1106.314]))
+    assert round(EARTH * math.cos(math.radians(60)) * math.pi / 180, 3) == 55.598
+    s = Svg(620, 350, 'The radius of a parallel. Cut the Earth (R = 6371 km) through the poles. A parallel at latitude φ '
+                      'is a horizontal circle whose radius is the horizontal leg R cos φ: 6371 km at the equator, 5517 km at '
+                      '30°N, 3186 km at 60°N (half), 1106 km at 80°N, and 0 at the pole')
+    f = Frame(s, 270, 320, 0.038)
+    s.path(curve_pts(f, lambda t: EARTH * math.cos(t), lambda t: EARTH * math.sin(t), -0.15, math.pi + 0.15), INK, 2)
+    f.seg((-EARTH * 1.05, 0), (EARTH * 1.05, 0), GREY, 1.5)
+    f.seg((0, 0), (0, EARTH * 1.08), GREY, 1.5)
+    f.label((0, EARTH * 1.08), 'N pole', 0, -6, 12, GREY)
+    for (lat, r), col in zip(rows, (GREY, BLUE, ORANGE, GREEN)):
+        yv = EARTH * math.sin(math.radians(lat))
+        if lat:
+            f.seg((-r, yv), (r, yv), col, 1.2, '4 3')
+        f.seg((0, yv), (r, yv), col, 3)
+        f.label((r, yv), f'{lat}°N: {r:.0f} km', 8, 4, 12, col, 'start')
+    P60 = on_circle(60, EARTH)
+    f.seg((0, 0), P60, ORANGE, 1.5)
+    f.wedge((0, 0), 0, 60, 34, ORANGE, 'φ = 60°', 54, 11)
+    f.label((P60[0] / 2, P60[1] / 2), 'R', -8, 0, 13, ORANGE, 'end')
+    s.text(20, 30, 'r = R cos φ', 15, INK, 'start', 'bold')
+    s.save('sweep-latlong-parallel-radius.svg', OUT)
+
+    lagos, london = (6.4541, 3.3947), (51.5074, -0.1278)
+    c = gc_angle(*lagos, *london)
+    p1, l1, p2, l2 = map(math.radians, (*lagos, *london))
+    cc = math.acos(math.sin(p1) * math.sin(p2) + math.cos(p1) * math.cos(p2) * math.cos(l2 - l1))
+    assert abs(c - cc) < 1e-9 and round(math.degrees(c), 2) == 45.15 and round(EARTH * c) == 5020
+    s = Svg(600, 320, 'Great-circle distance, Lagos (6.45°N, 3.39°E) to London (51.51°N, 0.13°W). The plane through both '
+                      'cities and the Earth\'s centre cuts out a great circle. The spherical cosine rule (or haversine) '
+                      'gives the angle at the centre, c = 45.15°, and the distance is R × c in radians = 6371 × 0.788 = '
+                      '5020 km')
+    f = Frame(s, 200, 175, 130)
+    f.circ((0, 0), 1, INK, 2)
+    A_, B_ = on_circle(-10, 1), on_circle(-10 + math.degrees(c), 1)
+    f.wedge((0, 0), -10, -10 + math.degrees(c), 130, BLUE)
+    f.arc((0, 0), 1, -10, -10 + math.degrees(c), ORANGE, 5)
+    f.seg((0, 0), A_, INK, 1.5)
+    f.seg((0, 0), B_, INK, 1.5)
+    f.wedge((0, 0), -10, -10 + math.degrees(c), 36, INK, 'c = 45.15°', 70, 12)
+    f.dot((0, 0))
+    f.label((0, 0), 'centre', 0, 18, 11, GREY)
+    f.dot(A_, GREEN, 6)
+    f.dot(B_, PURPLE, 6)
+    f.label(A_, 'Lagos', 10, 4, 13, GREEN, 'start')
+    f.label(B_, 'London', 10, -4, 13, PURPLE, 'start')
+    lines_text(s, 400, 220, [('c = 45.15° = 0.788 rad', INK), ('d = 6371 × 0.788', INK), ('= 5020 km', ORANGE)], 13, 26)
+    s.save('sweep-latlong-great-circle.svg', OUT)
+
+    par, gc = math.pi * EARTH / 2, EARTH * math.pi / 3
+    assert (round(par, 3), round(gc, 3), round(100 * (1 - gc / par), 1)) == (10007.558, 6671.705, 33.3)
+    s = Svg(720, 320, 'From (60°N, 0°) to (60°N, 180°). Left, from above the North Pole: along the parallel is half a circle '
+                      'of radius R cos 60° = R/2, a distance of 10,008 km. Right, side view: over the pole is 30° up plus '
+                      '30° down a great circle, 60° of arc, 6,672 km, a third shorter')
+    f = Frame(s, 180, 170, 110)
+    f.circ((0, 0), 1, GREY, 1.5, '4 3')
+    f.circ((0, 0), 0.5, GREY, 1)
+    s.path(curve_pts(f, lambda t: 0.5 * math.cos(t), lambda t: 0.5 * math.sin(t), 0, math.pi), ORANGE, 4)
+    f.seg((-0.5, 0), (0.5, 0), GREEN, 4)
+    f.dot((0, 0), INK, 4)
+    f.label((0, 0), 'pole', 0, 18, 11)
+    for p, t in (((0.5, 0), '0°'), ((-0.5, 0), '180°')):
+        f.dot(p, INK, 5)
+        f.label(p, t, 0, 20, 12)
+    f.label((0, 0.5), 'parallel 60°N: 10,008 km', 0, -10, 12, ORANGE)
+    f.label((0, 1), 'equator', 0, -6, 11, GREY)
+    s.text(180, 300, 'seen from above the pole', 12, GREY)
+    g = Frame(s, 520, 190, 110)
+    g.circ((0, 0), 1, INK, 2)
+    P1, P2 = on_circle(60, 1), on_circle(120, 1)
+    g.arc((0, 0), 1, 60, 120, GREEN, 5)
+    g.seg(P1, P2, ORANGE, 2, '5 4')
+    g.seg((0, 0), P1, GREY, 1.2)
+    g.seg((0, 0), P2, GREY, 1.2)
+    g.wedge((0, 0), 60, 120, 34, GREEN, '60°', 50, 12)
+    g.label((0, 1), 'over the pole: 6,672 km', 0, -12, 12, GREEN)
+    g.label((0, 0.866), '(the parallel, edge-on)', 0, 18, 10, ORANGE)
+    g.seg((-1.1, 0), (1.1, 0), GREY, 1)
+    s.text(520, 310, 'side view: 33.3% shorter', 12, GREEN, 'middle', 'bold')
+    s.save('sweep-latlong-polar-route.svg', OUT)
+
+    p1, l1, p2, l2 = map(math.radians, (*lagos, *london))
+    dl = l2 - l1
+    brg = math.degrees(math.atan2(math.sin(dl) * math.cos(p2),
+                                  math.cos(p1) * math.sin(p2) - math.sin(p1) * math.cos(p2) * math.cos(dl))) % 360
+    assert round(brg, 1) == 356.9
+    s = Svg(560, 300, 'Initial bearing on a great circle, Lagos to London. Δλ = −3.52°, φ₁ = 6.45°, φ₂ = 51.51°. The '
+                      'formula θ = atan2(sin Δλ cos φ₂, cos φ₁ sin φ₂ − sin φ₁ cos φ₂ cos Δλ) gives 356.9°: set off just '
+                      'west of due north')
+    f = Frame(s, 200, 250, 1)
+    f.seg((0, 0), (0, 200), GREY, 1.5)
+    f.label((0, 200), 'N', 0, -6, 13, GREY)
+    tip = on_circle(90 + (360 - brg), 190)
+    arrow(s, *f.P((0, 0)), *f.P(tip), BLUE, 3)
+    f.wedge((0, 0), 90, 90 + (360 - brg), 90, ORANGE)
+    f.label((0, 110), '3.1°', -16, 0, 13, ORANGE, 'end')
+    f.dot((0, 0), GREEN, 6)
+    f.label((0, 0), 'Lagos', 0, 22, 13, GREEN)
+    f.label(tip, 'towards London', -8, 0, 12, BLUE, 'end')
+    lines_text(s, 300, 110, [('θ = 356.9°', BLUE), ('(360° − 3.1°)', ORANGE), ('the bearing then changes', GREY),
+                             ('along the route', GREY)], 14, 28)
+    s.save('sweep-latlong-initial-bearing.svg', OUT)
+
+
+# ---------------- Analytic geometry in 3D ----------------
+
+class Proj3:
+    """Cabinet-style projection: x comes towards you (down-left), y goes right, z goes up."""
+
+    def __init__(self, s, ox, oy, k):
+        self.s, self.ox, self.oy, self.k = s, ox, oy, k
+
+    def P(self, p):
+        x, y, z = p
+        return (self.ox + self.k * (y - 0.5 * x), self.oy - self.k * (z - 0.35 * x))
+
+    def seg(self, p, q, col=INK, w=2, dash=None):
+        a, b = self.P(p), self.P(q)
+        self.s.line(a[0], a[1], b[0], b[1], color=col, width=w, dash=dash)
+
+    def arrow(self, p, q, col=INK, w=2.5):
+        arrow(self.s, *self.P(p), *self.P(q), col, w)
+
+    def dot(self, p, col=INK, r=4):
+        a = self.P(p)
+        self.s.circle(a[0], a[1], r, col)
+
+    def label(self, p, text, dx=0, dy=0, size=12, col=INK, anchor='middle', weight='bold'):
+        a = self.P(p)
+        self.s.text(a[0] + dx, a[1] + dy, text, size, col, anchor, weight)
+
+    def poly(self, pts, col, op=0.15, w=1.5):
+        d = 'M ' + ' L '.join(f'{self.P(p)[0]:.1f} {self.P(p)[1]:.1f}' for p in pts) + ' Z'
+        self.s.add(f'<path d="{d}" fill="{col}" fill-opacity="{op}" stroke="{col}" stroke-width="{w}"/>')
+
+    def axes(self, n=4, lab=True):
+        for v, t in (((n, 0, 0), 'x'), ((0, n, 0), 'y'), ((0, 0, n), 'z')):
+            self.seg((0, 0, 0), v, GREY, 1.2)
+            if lab:
+                self.label(v, t, 8, 4, 13, GREY, 'start')
+
+
+def cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def dot3(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def lines_planes():
+    a, b = (2, 0, 0), (1, 2, 0)
+    axb = cross(a, b)
+    ad = dot3(a, b)
+    nA, nB = math.sqrt(dot3(a, a)), math.sqrt(dot3(b, b))
+    assert axb == (0, 0, 4) and ad == 2 and abs(ad ** 2 + 16 - (nA * nB) ** 2) < 1e-9 and ad ** 2 + 16 == 20
+    assert round(math.degrees(math.acos(ad / (nA * nB))), 2) == 63.43
+    assert cross(b, a) == (0, 0, -4) and dot3(axb, a) == 0 and dot3(axb, b) == 0
+    assert cross((1, 2, 3), (4, 5, 6)) == (-3, 6, -3)
+    s = Svg(600, 320, 'The two products for a = (2, 0, 0) and b = (1, 2, 0), both lying flat. The dot product is 2 × 1 + 0 '
+                      '+ 0 = 2, so the angle between them is 63.43°. The cross product is (0, 0, 4): it stands straight up, '
+                      'perpendicular to both, and its length 4 is the area of the parallelogram they span. Check: 2² + 4² '
+                      '= 20 = |a|²|b|² = 4 × 5')
+    p = Proj3(s, 200, 220, 45)
+    p.axes(4)
+    p.poly([(0, 0, 0), a, (3, 2, 0), b], BLUE, 0.18)
+    p.arrow((0, 0, 0), a, ORANGE, 3)
+    p.arrow((0, 0, 0), b, GREEN, 3)
+    p.arrow((0, 0, 0), axb, PURPLE, 3)
+    p.label(a, 'a = (2, 0, 0)', -8, 10, 12, ORANGE, 'end')
+    p.label(b, 'b = (1, 2, 0)', 8, 14, 12, GREEN, 'start')
+    p.label(axb, 'a × b = (0, 0, 4)', 8, 10, 12, PURPLE, 'start')
+    p.label((1.5, 1, 0), 'area 4', 0, 4, 12, BLUE)
+    lines_text(s, 400, 110, [('a · b = 2', INK), ('angle = 63.43°', INK), ('|a × b| = 4 = area', PURPLE),
+                             ('2² + 4² = 20 = 4 × 5', GREEN)], 13, 28)
+    s.save('sweep-3d-products.svg', OUT)
+
+    A, D = (2, 0, 0), (1, 3, 2)
+    pts = [tuple(A[i] + t * D[i] for i in range(3)) for t in (0, 1, 2)]
+    assert pts == [(2, 0, 0), (3, 3, 2), (4, 6, 4)]
+    for P_ in pts:
+        assert len({(P_[i] - A[i]) / D[i] for i in range(3)}) == 1
+    s = Svg(600, 320, 'A line in space: r = (2, 0, 0) + t(1, 3, 2). t = 0 gives the start point (2, 0, 0), t = 1 gives '
+                      '(3, 3, 2), t = 2 gives (4, 6, 4). Each step of t moves 1 in x, 3 in y and 2 in z. Grey drop lines '
+                      'show where each point sits above the floor')
+    p = Proj3(s, 160, 250, 38)
+    p.axes(5)
+    p.seg((1.6, -1.2, -0.8), (4.6, 7.8, 5.2), BLUE, 2.5)
+    for t, P_ in zip((0, 1, 2), pts):
+        p.seg(P_, (P_[0], P_[1], 0), GREY, 1.2, '4 3')
+        p.dot(P_, BLUE, 5)
+        p.label(P_, f't = {t}: {P_}', -10, -4, 12, BLUE, 'end')
+    p.arrow(pts[0], pts[1], ORANGE, 3)
+    p.label(((pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2, 0.5), 'd = (1, 3, 2)', 12, 14, 12, ORANGE, 'start')
+    s.save('sweep-3d-line.svg', OUT)
+
+    n, dd = (2, -3, 6), 12
+    ints = [(6, 0, 0), (0, -4, 0), (0, 0, 2)]
+    assert all(dot3(n, q) == dd for q in ints)
+    foot = tuple(x * dd / 49 for x in n)
+    assert abs(dot3(n, foot) - dd) < 1e-12 and round(math.sqrt(dot3(foot, foot)), 6) == 1.714286
+    assert round(abs(dot3(n, (2, 2, 2)) - dd) / 7, 6) == 0.285714
+    s = Svg(600, 340, 'The plane 2x − 3y + 6z = 12. It cuts the axes at (6, 0, 0), (0, −4, 0) and (0, 0, 2). Its '
+                      'coefficients (2, −3, 6) are the normal, the direction straight out of the plane, of length 7. The '
+                      'origin is |0 − 12| / 7 = 1.714 from the plane, along that normal')
+    p = Proj3(s, 330, 210, 34)
+    p.axes(6)
+    p.seg((0, 0, 0), (0, -5, 0), GREY, 1.2)
+    p.poly(ints, GREEN, 0.20, 2)
+    for q, t, dx in zip(ints, ('(6, 0, 0)', '(0, −4, 0)', '(0, 0, 2)'), (-10, -10, 10)):
+        p.dot(q, GREEN, 5)
+        p.label(q, t, dx, -6, 12, GREEN, 'end' if dx < 0 else 'start')
+    p.seg((0, 0, 0), foot, ORANGE, 2.5, '5 3')
+    tipn = tuple(foot[i] + 0.25 * n[i] for i in range(3))
+    p.arrow(foot, tipn, PURPLE, 3)
+    p.label(tipn, 'n = (2, −3, 6)', 8, 0, 12, PURPLE, 'start')
+    p.label((foot[0] / 2, foot[1] / 2, foot[2] / 2), '1.714', 10, 10, 12, ORANGE, 'start')
+    p.dot((0, 0, 0), INK, 4)
+    s.text(470, 290, 'distance = |0 − 12| / 7 = 1.714', 13, ORANGE, 'middle', 'bold')
+    s.save('sweep-3d-plane.svg', OUT)
+
+    a1, d1, a2, d2 = (0, 0, 0), (1, 0, 0), (0, 0, 1), (0, 1, 0)
+    c12 = cross(d1, d2)
+    trip = dot3(tuple(a2[i] - a1[i] for i in range(3)), c12)
+    assert c12 == (0, 0, 1) and trip == 1 and abs(trip) / math.sqrt(dot3(c12, c12)) == 1
+    s = Svg(600, 320, 'Skew lines. Line 1 is the x-axis; line 2 runs along y one unit higher, through (0, 0, 1). They are '
+                      'not parallel (d₁ × d₂ = (0, 0, 1) is not zero) and they never meet: the triple product (a₂ − a₁) · '
+                      '(d₁ × d₂) = 1, not 0. Their shortest distance is 1 / 1 = 1, the vertical gap where line 2 passes '
+                      'over line 1, like a bridge over a road')
+    p = Proj3(s, 250, 220, 50)
+    p.axes(3, False)
+    p.seg((-2.5, 0, 0), (3.5, 0, 0), BLUE, 3)
+    p.seg((0, -2.5, 1), (0, 3, 1), ORANGE, 3)
+    p.seg((0, 0, 0), (0, 0, 1), GREEN, 2.5, '4 3')
+    p.dot((0, 0, 0), BLUE, 5)
+    p.dot((0, 0, 1), ORANGE, 5)
+    p.label((3.5, 0, 0), 'line 1: (0,0,0) + s(1,0,0)', 0, 22, 12, BLUE)
+    p.label((0, 3, 1), 'line 2: (0,0,1) + t(0,1,0)', -8, -10, 12, ORANGE, 'end')
+    p.label((0, 0, 0.5), 'gap 1', 8, 4, 12, GREEN, 'start')
+    lines_text(s, 400, 200, [('d₁ × d₂ = (0, 0, 1)', INK), ('triple product = 1 ≠ 0', INK), ('→ skew, distance 1', GREEN)],
+               13, 26)
+    s.save('sweep-3d-skew.svg', OUT)
+
+
+def hyperboloid():
+    for th in range(0, 360, 30):
+        T = math.radians(th)
+        for t in (-1.5, -0.3, 0.8, 1.5):
+            for sg in (1, -1):
+                x = math.cos(T) - sg * t * math.sin(T)
+                y = math.sin(T) + sg * t * math.cos(T)
+                assert abs(x * x + y * y - t * t - 1) < 1e-12
+    top = math.sqrt(1 + 1.5 ** 2)
+    assert round(top, 3) == 1.803
+    s = Svg(560, 360, 'The hyperboloid x² + y² − z² = 1 is built from straight lines. Through each point (cos θ, sin θ, 0) '
+                      'on the waist circle run two straight lines, directions (−sin θ, cos θ, 1) in blue and (sin θ, −cos θ, '
+                      '1) in orange, drawn here every 30°. Every point of every line satisfies the equation. The waist has '
+                      'radius 1; at z = ±1.5 the circles have radius √(1 + 1.5²) = 1.803')
+    p = Proj3(s, 280, 190, 70)
+
+    def ring(z, col, w, dash=None):
+        r = math.sqrt(1 + z * z)
+        pts = [p.P((r * math.cos(u), r * math.sin(u), z)) for u in [2 * math.pi * i / 120 for i in range(121)]]
+        s.path('M ' + ' L '.join(f'{a:.1f} {b:.1f}' for a, b in pts), col, w, dash=dash)
+    for z in (-1.5, 1.5):
+        ring(z, INK, 1.5)
+    ring(0, GREY, 2, '4 3')
+    for th in range(0, 360, 30):
+        T = math.radians(th)
+        for sg, col in ((1, BLUE), (-1, ORANGE)):
+            pts = [(math.cos(T) - sg * t * math.sin(T), math.sin(T) + sg * t * math.cos(T), t) for t in (-1.5, 1.5)]
+            p.seg(pts[0], pts[1], col, 1.6)
+    s.text(280, 30, 'x² + y² − z² = 1', 15, INK, 'middle', 'bold')
+    s.text(280, 345, 'waist radius 1 (dashed);  rims at z = ±1.5, radius 1.803', 12, GREY)
+    s.save('sweep-3d-hyperboloid.svg', OUT)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     number_systems()
@@ -1705,4 +2730,14 @@ if __name__ == '__main__':
     circle_theorems()
     tangents()
     coordinate_geometry()
+    trig_ratios()
+    trig_unit_circle()
+    trig_rules()
+    bearings()
+    hyperbolic()
+    plane_shapes()
+    solids()
+    latitude_longitude()
+    lines_planes()
+    hyperboloid()
     print('maths sweep: all numbers checked, pictures written')

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 320" width="620" height="320" role="img">
+<title>The addition formula from one chord. P at A = 75° and Q at B = 30° on the unit circle. By coordinates PQ² = 2 − 2(cos 75° cos 30° + sin 75° sin 30°); by the cosine rule with the 45° angle at O, PQ² = 2 − 2 cos 45° = 0.5858. So cos 45° = cos 75° cos 30° + sin 75° sin 30° = 0.7071</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="131.0" y1="170.0" x2="326.0" y2="170.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="170.0" y1="209.0" x2="170.0" y2="14.0" stroke="#6b7280" stroke-width="1.5"/>
+<path d="M 298.0 192.6 A 130.0 130.0 0 0 0 147.4 42.0" stroke="#1f2933" stroke-width="2" fill="none"/>
+<path d="M 170.0 170.0 L 203.6 44.4 L 282.6 105.0 Z" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-width="2"/>
+<line x1="203.6" y1="44.4" x2="282.6" y2="105.0" stroke="#f59e0b" stroke-width="3.5"/>
+<path d="M 170.0 170.0 L 213.3 145.0 A 50 50 0 0 0 182.9 121.7 Z" fill="#7c3aed" fill-opacity="0.25" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="219.9" y="108.9" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A − B = 45°</text>
+<circle cx="203.6" cy="44.4" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="282.6" cy="105.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="211.6" y="38.4" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">P (cos 75°, sin 75°)</text>
+<text x="290.6" y="109.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Q (cos 30°, sin 30°)</text>
+<text x="360.0" y="190.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">PQ² = 2 − 2 cos 45° = 0.5858</text>
+<text x="360.0" y="216.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">cos 75° cos 30° + sin 75° sin 30°</text>
+<text x="360.0" y="242.0" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">= 0.2241 + 0.4830 = 0.7071 = cos 45°</text>
+</svg>

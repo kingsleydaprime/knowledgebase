@@ -76,6 +76,13 @@ Its defining properties:
 
 The two products are complementary: the dot is largest when the vectors align and zero when perpendicular; the cross is zero when they align and largest when perpendicular. Between them, $(\mathbf{a}\cdot\mathbf{b})^2 + \lvert\mathbf{a}\times\mathbf{b}\rvert^2 = \lvert\mathbf{a}\rvert^2\lvert\mathbf{b}\rvert^2$, which is $\cos^2 + \sin^2 = 1$ in disguise. Block 1 checks it.
 
+## Seeing the two products
+<!-- bite: 96179290-ded4-4bfb-b852-2b6f6504a259 -->
+
+![The two products for a = (2, 0, 0) and b = (1, 2, 0), both lying flat. The dot product is 2 × 1 + 0 + 0 = 2, so the angle between them is 63.43°. The cross product is (0, 0, 4): it stands straight up, perpendicular to both, and its length 4 is the area of the parallelogram they span. Check: 2² + 4² = 20 = |a|²|b|² = 4 × 5](../../images/sweep-3d-products.svg)
+
+Take $\mathbf{a} = (2, 0, 0)$ and $\mathbf{b} = (1, 2, 0)$, both lying flat. The dot product is $2 \times 1 + 0 + 0 = 2$, which gives an angle of $63.43°$. The cross product is $(0, 0, 4)$: it stands straight up, at right angles to both, and its length $4$ is the area of the blue parallelogram. Check: $2^2 + 4^2 = 20 = |\mathbf{a}|^2|\mathbf{b}|^2 = 4 \times 5$.
+
 ## 4. Lines
 <!-- bite: c363d0bd-aa35-4c9a-b157-accc3677f8f9 -->
 
@@ -98,6 +105,13 @@ $$
 $$
 
 valid only when no component of $\mathbf{d}$ is zero — the same kind of exception vertical lines caused in two dimensions, and a reason to prefer the parametric form in code.
+
+## Seeing a line in space
+<!-- bite: e678c8a8-92f5-40c2-87cd-c6db1e0013ac -->
+
+![A line in space: r = (2, 0, 0) + t(1, 3, 2). t = 0 gives the start point (2, 0, 0), t = 1 gives (3, 3, 2), t = 2 gives (4, 6, 4). Each step of t moves 1 in x, 3 in y and 2 in z. Grey drop lines show where each point sits above the floor](../../images/sweep-3d-line.svg)
+
+The line $\mathbf{r} = (2, 0, 0) + t(1, 3, 2)$. At $t = 0$ you are at $(2, 0, 0)$. Each step of $t$ adds the direction $(1, 3, 2)$: $t = 1$ gives $(3, 3, 2)$ and $t = 2$ gives $(4, 6, 4)$. The grey drop lines show where each point sits above the floor.
 
 ## 5. Planes
 <!-- bite: 6cd3e276-7b52-4352-851c-6e85b297117b -->
@@ -141,6 +155,13 @@ A ray tracer performs this test billions of times, and the degenerate branches a
 > [!TIP]
 > **Predict before section 6.** Two lines in space are not parallel. In the plane that would guarantee they meet. Does it here? If not, what extra condition is needed for them to intersect? Decide before opening the answers.
 
+## Seeing a plane and its normal
+<!-- bite: c372e3dc-7517-4301-aebb-374074c13c52 -->
+
+![The plane 2x − 3y + 6z = 12. It cuts the axes at (6, 0, 0), (0, −4, 0) and (0, 0, 2). Its coefficients (2, −3, 6) are the normal, the direction straight out of the plane, of length 7. The origin is |0 − 12| / 7 = 1.714 from the plane, along that normal](../../images/sweep-3d-plane.svg)
+
+The plane $2x - 3y + 6z = 12$ cuts the axes at $(6, 0, 0)$, $(0, -4, 0)$ and $(0, 0, 2)$; check each one in the equation. The coefficients $(2, -3, 6)$ are the normal, the purple arrow pointing straight out of the plane, of length $7$. The origin is $\frac{|0 - 12|}{7} = 1.714$ away, measured along that normal.
+
 ## 6. Skew lines
 <!-- bite: 2c6a305b-9757-4d89-9d20-0c6c9aeabd11 -->
 
@@ -160,6 +181,13 @@ When the volume is non-zero, the lines are skew, and their shortest distance is 
 $$
 \text{distance} = \frac{\lvert (\mathbf{a}_2 - \mathbf{a}_1)\cdot(\mathbf{d}_1\times\mathbf{d}_2) \rvert}{\lvert \mathbf{d}_1\times\mathbf{d}_2 \rvert}
 $$
+
+## Seeing skew lines
+<!-- bite: cbf22ff5-7fd0-4ded-9138-e9a9a5f8293e -->
+
+![Skew lines. Line 1 is the x-axis; line 2 runs along y one unit higher, through (0, 0, 1). They are not parallel (d₁ × d₂ = (0, 0, 1) is not zero) and they never meet: the triple product (a₂ − a₁) · (d₁ × d₂) = 1, not 0. Their shortest distance is 1 / 1 = 1, the vertical gap where line 2 passes over line 1, like a bridge over a road](../../images/sweep-3d-skew.svg)
+
+The lab's skew pair. Line 1 is the $x$-axis. Line 2 runs along $y$, one unit higher, through $(0, 0, 1)$. $\mathbf{d}_1 \times \mathbf{d}_2 = (0, 0, 1)$ is not zero, so they are not parallel. The triple product $(\mathbf{a}_2 - \mathbf{a}_1) \cdot (\mathbf{d}_1 \times \mathbf{d}_2) = 1$ is not zero either, so they never meet. One passes over the other like a bridge over a road, and the gap is $\frac{1}{1} = 1$.
 
 ## Worked example — runnable
 <!-- bite: 2c3d0047-4041-46a4-9fcb-597780e4a489 -->

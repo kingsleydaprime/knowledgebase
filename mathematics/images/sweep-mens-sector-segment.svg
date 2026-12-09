@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img">
+<title>Arc, sector and segment with r = 6 and θ = 60° = π/3. Arc = rθ = 6.283. Sector = ½r²θ = 18.850. The triangle inside is ½r² sin θ = 15.588, so the segment between the chord and the arc is 18.850 − 15.588 = 3.261</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 110.0 250.0 L 281.5 151.0 A 198 198 0 0 0 110.0 52.0 Z" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb" stroke-width="1.5"/>
+<path d="M 110.0 250.0 L 281.5 151.0 L 110.0 52.0 Z" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb" stroke-width="2"/>
+<path d="M 281.5 151.0 A 198.0 198.0 0 0 0 110.0 52.0" stroke="#f59e0b" stroke-width="4" fill="none"/>
+<path d="M 110.0 250.0 L 136.0 235.0 A 30 30 0 0 0 110.0 220.0 Z" fill="#1f2933" fill-opacity="0.25" stroke="#1f2933" stroke-width="1.5"/>
+<text x="133.0" y="214.2" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">60°</text>
+<text x="221.0" y="72.5" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">arc 6.283</text>
+<text x="201.6" y="95.4" font-size="10" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">segment</text>
+<text x="159.5" y="168.3" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">triangle</text>
+<text x="201.7" y="214.5" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">r = 6</text>
+<text x="360.0" y="100.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">sector = ½ × 36 × π/3 = 18.850</text>
+<text x="360.0" y="128.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">triangle = ½ × 36 × sin 60° = 15.588</text>
+<text x="360.0" y="156.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">segment = 3.261</text>
+<text x="360.0" y="184.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">arc = 6 × π/3 = 6.283</text>
+</svg>

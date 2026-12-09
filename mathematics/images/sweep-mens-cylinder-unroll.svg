@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img">
+<title>Unrolling a cylinder of radius 3 and height 5. Cut down the side and flatten it: the curved surface becomes a rectangle 2π × 3 = 18.85 wide and 5 high, area 94.25. Volume is base × height = π × 3² × 5 = 141.37</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<ellipse cx="100.0" cy="60.0" rx="66.0" ry="18.0" fill="none" fill-opacity="0" stroke="#2563eb" stroke-width="2"/>
+<ellipse cx="100.0" cy="170.0" rx="66.0" ry="18.0" fill="none" fill-opacity="0" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="34.0" y1="60.0" x2="34.0" y2="170.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="166.0" y1="60.0" x2="166.0" y2="170.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="100.0" y1="60.0" x2="166.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="133.0" y="54.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">r = 3</text>
+<text x="174.0" y="115.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">h = 5</text>
+<line x1="200.0" y1="170.0" x2="240.0" y2="170.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="240.0" y1="170.0" x2="231.9" y2="166.1" stroke="#6b7280" stroke-width="2"/>
+<line x1="240.0" y1="170.0" x2="231.9" y2="173.9" stroke="#6b7280" stroke-width="2"/>
+<rect x="260.0" y="60.0" width="339.3" height="110.0" fill="#2563eb" stroke="#2563eb" stroke-width="2" fill-opacity="0.15"/>
+<text x="429.6" y="192.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">width = 2πr = 18.85</text>
+<text x="605.3" y="115.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<text x="429.6" y="120.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">18.85 × 5 = 94.25</text>
+<text x="320.0" y="270.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">volume = π × 3² × 5 = 141.37</text>
+</svg>

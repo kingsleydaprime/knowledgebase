@@ -66,6 +66,13 @@ Two facts now come for free:
 - **$\sin^2\theta + \cos^2\theta = 1$ for every angle**, because $(x, y)$ is on the unit circle and $x^2 + y^2 = 1$ is the circle's equation. The identity is no longer a consequence of Pythagoras in a triangle; it *is* the circle equation.
 - **Everything repeats every $360°$**, because rotating a full turn returns you to the same point.
 
+## Seeing the unit circle definition
+<!-- bite: 353322d8-7abe-4db0-b625-36b360d283fb -->
+
+![The unit circle definition. Turn from (1, 0) through θ and read off the point: cos θ is its x and sin θ its y. At 30° the point is (0.866, 0.5), the same as the right-triangle ratios with hypotenuse 1. At 135° there is no right triangle, but the point (−0.707, 0.707) still gives cos 135° = −0.707 and sin 135° = 0.707](../../images/sweep-trig-unit-circle.svg)
+
+Turn through $30°$ and you land on $(0.866, 0.5)$. The blue right triangle has hypotenuse $1$, so $\cos 30° = 0.866$ and $\sin 30° = 0.5$, the old ratios exactly. Now turn through $135°$. There is no right triangle with a $135°$ angle, but there is still a point, $(-0.707, 0.707)$, so $\cos 135° = -0.707$ and $\sin 135° = 0.707$.
+
 ## 3. Signs by quadrant
 <!-- bite: b1abec86-9181-47c1-a29d-7d8fb541c029 -->
 
@@ -96,6 +103,20 @@ $$
 
 Radians are not merely another scale. Arc length becomes $r\theta$ and sector area $\tfrac12 r^2\theta$ with no conversion constant, and — the reason they take over completely later — the derivative of $\sin$ is $\cos$ **only** in radians. In degrees an extra factor of $\pi/180$ appears and never leaves.
 
+## Seeing the signs in each quadrant
+<!-- bite: ac8ea52e-ebbc-4cd1-9171-d18cdb580411 -->
+
+![Signs by quadrant. The points at 30°, 150°, 210° and 330° on the unit circle. The sign of cos is the sign of x and the sign of sin is the sign of y: quadrant I (+, +) all positive, II (−, +) sine positive, III (−, −) tangent positive, IV (+, −) cosine positive. Read from IV round: CAST](../../images/sweep-trig-quadrant-signs.svg)
+
+Each point's $x$ is its cosine and its $y$ is its sine, so the sign is just which side of the axes the point is on. At $30°$ both are positive. At $150°$, $x$ is negative, so only sine is positive. At $210°$ both are negative, so their ratio, tangent, is positive. At $330°$ only cosine is positive. Going round from quadrant IV: C, A, S, T.
+
+## Seeing what one radian is
+<!-- bite: c6ba737a-ba20-4219-b700-e6ff78e5d3e0 -->
+
+![What one radian is. On a circle of radius r, mark off an arc as long as the radius. The angle at the centre is 1 radian, about 57.30°. A full turn is an arc of 2πr, so 360° = 2π radians and 180° = π](../../images/sweep-trig-radian.svg)
+
+Take the radius and bend it round the edge of the circle. The angle it covers at the centre is $1$ radian, about $57.30°$. A whole turn is $2\pi r$ of edge, so it is $2\pi$ radians: $360° = 2\pi$ and $180° = \pi$.
+
 ## 4. The graphs
 <!-- bite: 06497ef8-cbab-48c8-a8c5-a3cd91882df4 -->
 
@@ -121,6 +142,13 @@ For $y = a\sin\!\big(b(\theta - c)\big) + d$:
 | $d$ | Vertical translation | Centre line moves to $y = d$ |
 
 The most common error is reading the phase shift off $\sin(2\theta - 60°)$ as $60°$. Factorise first: $\sin\big(2(\theta - 30°)\big)$, so the shift is $30°$.
+
+## Seeing the graphs
+<!-- bite: 5a590848-2af6-4f01-b4af-5966945d8065 -->
+
+![The graphs. Left: sin θ (blue) and cos θ (orange) from 0° to 360°, both between −1 and 1 with period 360°; cos is the sine curve shifted left by 90°. Right: tan θ has period 180° and shoots off to infinity at 90° and 270°, where cos θ = 0](../../images/sweep-trig-graphs.svg)
+
+Left: $\sin$ (blue) and $\cos$ (orange) both stay between $-1$ and $1$ and repeat every $360°$. Slide the sine curve $90°$ to the left and it sits on the cosine curve. Right: $\tan$ repeats every $180°$ and shoots off at $90°$ and $270°$, the angles where $\cos\theta = 0$ and you would be dividing by zero.
 
 ## 5. The identities, derived
 <!-- bite: e338b4e8-d06d-4134-89a6-93cc7ab7594b -->
@@ -195,6 +223,20 @@ $$
 
 > [!TIP]
 > **Predict before section 6.** Solve $\sin\theta = 0.5$ for $0° \le \theta < 360°$. A calculator gives one answer. How many are there in that range, and how would you find the others from the symmetry relations above? Decide before opening the answers.
+
+## Seeing the symmetry relations
+<!-- bite: 9a0b8192-fcb3-42c2-9d68-124f0998640b -->
+
+![Symmetry of the unit circle with θ = 40°, P = (0.766, 0.643). Reflect in the x-axis to get −40°: same x, y flipped, so cos(−θ) = cos θ and sin(−θ) = −sin θ. Reflect in the y-axis to get 140°: same y, x flipped, so sin(180° − θ) = sin θ and cos(180° − θ) = −cos θ](../../images/sweep-trig-symmetry.svg)
+
+Start from $40°$, the point $(0.766, 0.643)$. Flip it over the $x$-axis and you reach $-40°$: same $x$, so $\cos(-40°) = \cos 40°$, and $y$ changes sign, so $\sin(-40°) = -\sin 40°$. Flip it over the $y$-axis instead and you reach $140°$: same $y$, so $\sin 140° = \sin 40°$, and $\cos 140° = -\cos 40°$.
+
+## Seeing the addition formula
+<!-- bite: ea1619f2-c6c6-4c30-becd-5fdc062ee0a4 -->
+
+![The addition formula from one chord. P at A = 75° and Q at B = 30° on the unit circle. By coordinates PQ² = 2 − 2(cos 75° cos 30° + sin 75° sin 30°); by the cosine rule with the 45° angle at O, PQ² = 2 − 2 cos 45° = 0.5858. So cos 45° = cos 75° cos 30° + sin 75° sin 30° = 0.7071](../../images/sweep-trig-addition.svg)
+
+Put $P$ at $75°$ and $Q$ at $30°$. The orange chord is measured two ways. By coordinates, $PQ^2 = 2 - 2(\cos 75° \cos 30° + \sin 75° \sin 30°)$. By the cosine rule with the $45°$ angle at the centre, $PQ^2 = 2 - 2\cos 45° = 0.5858$. So $\cos 75° \cos 30° + \sin 75° \sin 30° = 0.2241 + 0.4830 = 0.7071$, which is $\cos 45°$.
 
 ## 6. Solving trigonometric equations
 <!-- bite: 44c1ff2b-d526-48d6-b212-9471fbd4f56b -->

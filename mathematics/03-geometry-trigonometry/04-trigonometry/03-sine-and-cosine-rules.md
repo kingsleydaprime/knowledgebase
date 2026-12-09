@@ -75,6 +75,20 @@ This follows from the central angle theorem: the chord $a$ subtends angle $A$ at
 
 **Use it when you know:** two angles and any side (ASA, AAS), or two sides and a non-included angle (SSA — with care).
 
+## Seeing the sine rule
+<!-- bite: 2dc2abf1-e90d-4a82-ac4f-ccbc7387af79 -->
+
+![The sine rule on the lab's triangle A(0, 0), B(7, 0), C(2, 5): a = 7.07, b = 5.39, c = 7, A = 68.20°, B = 45°. The height from C is h = 5. From the left triangle h = b sin A = 5.39 × sin 68.20° = 5; from the right one h = a sin B = 7.07 × sin 45° = 5. Same h, so a / sin A = b / sin B = 7.616](../../images/sweep-trig-sine-rule.svg)
+
+The lab's first triangle: $A(0, 0)$, $B(7, 0)$, $C(2, 5)$, so $a = 7.07$, $b = 5.39$, $A = 68.20°$, $B = 45°$. The height from $C$ is $h = 5$. The left triangle gives $h = b\sin A = 5.39 \times 0.928 = 5$. The right one gives $h = a\sin B = 7.07 \times 0.707 = 5$. Same $h$ both ways, so $\frac{a}{\sin A} = \frac{b}{\sin B} = 7.616$.
+
+## Seeing what 2R means
+<!-- bite: ae5e3984-f1a5-4549-94a1-1d543502e47f -->
+
+![What the sine rule's common value means. The circle through A, B and C has centre (3.5, 1.5) and radius R = 3.808, so its diameter is 2R = 7.616: exactly a / sin A = b / sin B = c / sin C for this triangle](../../images/sweep-trig-circumcircle.svg)
+
+Draw the circle through $A$, $B$ and $C$. Its centre is $(3.5, 1.5)$ and its radius is $R = 3.808$, so its diameter is $2R = 7.616$. That is the same $7.616$ the sine rule gave for all three ratios.
+
 ## 3. The cosine rule
 <!-- bite: 99680a3f-92de-42c3-8ba7-242430acc232 -->
 
@@ -126,6 +140,13 @@ $$
 
 The sign of the numerator alone classifies the angle — positive means acute, zero right, negative obtuse. That is the classification test from the [[02-triangles-and-polygons|triangles]] practice task, and it needs no inverse cosine at all.
 
+## Seeing the cosine rule correction
+<!-- bite: 7713a832-1bbc-40c1-97a0-12957455e9d4 -->
+
+![The cosine rule as Pythagoras plus a correction. Sides b = 5 and c = 6 meet at angle A. a² = 25 + 36 − 60 cos A. At A = 60° the correction takes 30 off: a² = 31, a = 5.57. At 90° it vanishes: a² = 61, a = 7.81 (Pythagoras). At 120° it adds 30: a² = 91, a = 9.54](../../images/sweep-trig-cosine-rule.svg)
+
+Keep $b = 5$ and $c = 6$ and change only the angle between them. Pythagoras alone would say $a^2 = 25 + 36 = 61$. At $A = 60°$ the correction $-60\cos A$ takes $30$ off: $a^2 = 31$, $a = 5.57$. At $90°$ the correction is $0$: $a^2 = 61$, $a = 7.81$. At $120°$ it adds $30$: $a^2 = 91$, $a = 9.54$. Acute makes the far side shorter, obtuse makes it longer.
+
 ## 4. Which rule, and area
 <!-- bite: 983eeac1-52cb-4dee-917d-3e3e31648a35 -->
 
@@ -153,6 +174,13 @@ Heron's formula follows from the previous one by substituting $\sin A = \sqrt{1 
 > [!TIP]
 > **Predict before section 5.** You are given $A = 30°$, $a = 5$, $b = 8$. The sine rule gives $\sin B = \frac{b\sin A}{a} = 0.8$, so $B = 53.13°$. Is that the answer? What else satisfies $\sin B = 0.8$, and does it produce a valid triangle? Decide before opening the answers.
 
+## Seeing the area three ways
+<!-- bite: 9aa054bb-bd83-4495-b424-916978e44976 -->
+
+![Area of the same triangle three ways. Base 7, height 5: ½ × 7 × 5 = 17.5. Two sides and the angle between them: ½ × 5.39 × 7 × sin 68.20° = 17.5. Three sides with Heron: s = 9.728 and √(s(s − a)(s − b)(s − c)) = 17.5](../../images/sweep-trig-area.svg)
+
+The same triangle, three formulas, one answer. Base and height: $\tfrac12 \times 7 \times 5 = 17.5$. Two sides and the angle between them: $\tfrac12 \times 5.39 \times 7 \times \sin 68.20° = 17.5$. Three sides only (Heron): $s = 9.728$ and $\sqrt{s(s-a)(s-b)(s-c)} = 17.5$.
+
 ## 5. The ambiguous case, resolved
 <!-- bite: 8a9dd27e-afa7-43a8-a118-3cc7e1c0ae11 -->
 
@@ -174,6 +202,13 @@ Because $\sin(180° - B) = \sin B$, **two** angles satisfy this whenever $\sin B
 The deciding comparison is $a$ against $b$: the side **opposite** the known angle against the side **adjacent** to it. When the opposite side is the shorter one, the swinging arm crosses twice.
 
 This is not a defect of the sine rule. It is the data being genuinely insufficient, which is exactly why SSA is absent from the congruence criteria.
+
+## Seeing all four outcomes
+<!-- bite: 8c0c1e54-551f-428c-8c0d-62a570d6dcbc -->
+
+![The ambiguous case, all four outcomes, with A = 30° and b = 8 fixed and side a swung from C. a = 5: the arc crosses the base twice, two triangles (c = 9.93 or 3.93). a = 4: it just touches, one right-angled triangle (c = 6.93). a = 3: too short, no triangle. a = 10 (a ≥ b): one triangle (c = 16.09)](../../images/sweep-trig-ambiguous-four.svg)
+
+This is Block 4 of the lab. Fix $A = 30°$ and $b = 8$, then swing side $a$ from $C$ (the dashed arc). With $a = 5$ the arc crosses the base twice: two triangles. With $a = 4$ it just touches: one right-angled triangle. With $a = 3$ it never reaches: no triangle. With $a = 10$ it crosses once on the right side of $A$ (the other crossing is behind $A$): one triangle.
 
 ## Worked example — runnable
 <!-- bite: 0d341805-45f6-4af2-b95f-f46746677b8d -->

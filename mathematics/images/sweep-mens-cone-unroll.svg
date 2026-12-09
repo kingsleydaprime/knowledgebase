@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img">
+<title>Unrolling a cone with base radius 3 and height 4, so slant height √(3² + 4²) = 5. Cut along a slant line and flatten: a sector of radius 5 whose arc is the base circumference 6π, which is 216° of the circle. Its area is ½ × 6π × 5 = 15π = 47.12 = πrl. Volume ⅓π × 3² × 4 = 37.70</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 20.0 250.0 L 260.0 250.0 L 140.0 90.0 Z" fill="#f59e0b" fill-opacity="0.1" stroke="#f59e0b" stroke-width="2"/>
+<ellipse cx="140.0" cy="250.0" rx="120.0" ry="16.0" fill="none" fill-opacity="0" stroke="#f59e0b" stroke-width="2"/>
+<line x1="140.0" y1="250.0" x2="140.0" y2="90.0" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="146.0" y="170.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">h = 4</text>
+<text x="200.0" y="280.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">r = 3</text>
+<text x="72.0" y="170.0" font-size="12" fill="#f59e0b" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">l = 5</text>
+<line x1="260.0" y1="170.0" x2="300.0" y2="170.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="300.0" y1="170.0" x2="291.9" y2="166.1" stroke="#6b7280" stroke-width="2"/>
+<line x1="300.0" y1="170.0" x2="291.9" y2="173.9" stroke="#6b7280" stroke-width="2"/>
+<path d="M 450.0 160.0 L 573.6 200.2 A 130 130 0 1 0 326.4 200.2 Z" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="450.0" y="184.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">216°</text>
+<text x="583.6" y="210.2" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">arc = 6π</text>
+<text x="388.2" y="174.1" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">l = 5</text>
+<text x="450.0" y="305.0" font-size="13" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">area = ½ × 6π × 5 = 15π = 47.12</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img">
+<title>Three right triangles with the same angle θ = 36.87°: legs 4 and 3, then 8 and 6, then 12 and 9 (hypotenuses 5, 10, 15). Every one gives sin θ = 0.6, cos θ = 0.8 and tan θ = 0.75, so the ratio depends only on the angle, not on the size</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 40.0 260.0 L 352.0 260.0 L 352.0 26.0 Z" fill="#059669" fill-opacity="0.1" stroke="#059669" stroke-width="2"/>
+<text x="358.0" y="26.0" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">12, 9, 15</text>
+<path d="M 40.0 260.0 L 248.0 260.0 L 248.0 104.0 Z" fill="#f59e0b" fill-opacity="0.1" stroke="#f59e0b" stroke-width="2"/>
+<text x="254.0" y="104.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">8, 6, 10</text>
+<path d="M 40.0 260.0 L 144.0 260.0 L 144.0 182.0 Z" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-width="2"/>
+<text x="150.0" y="182.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">4, 3, 5</text>
+<path d="M 40.0 260.0 L 80.0 260.0 A 40 40 0 0 0 72.0 236.0 Z" fill="#1f2933" fill-opacity="0.25" stroke="#1f2933" stroke-width="1.5"/>
+<text x="91.2" y="246.9" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">θ</text>
+<text x="400.0" y="90.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">sin θ = 3/5 = 6/10 = 9/15 = 0.6</text>
+<text x="400.0" y="120.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">cos θ = 4/5 = 8/10 = 12/15 = 0.8</text>
+<text x="400.0" y="150.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">tan θ = 3/4 = 6/8 = 9/12 = 0.75</text>
+<text x="400.0" y="180.0" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">same angle → same ratios</text>
+</svg>

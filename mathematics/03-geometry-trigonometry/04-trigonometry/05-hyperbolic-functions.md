@@ -39,6 +39,13 @@ and $\cosh$ is not a circular function at all. The distinction is not academic: 
 
 The functions arise the same way in a second setting entirely. Rotation in the plane preserves $x^2 + y^2$ and is described by $\cos$ and $\sin$. The transformation in special relativity — a Lorentz boost — preserves $x^2 - c^2t^2$, and is described by $\cosh$ and $\sinh$. Same algebra, one sign changed.
 
+## Seeing a hanging chain
+<!-- bite: 3f21912f-0f4c-4c88-ac4f-e8e075b321c6 -->
+
+![A hanging chain. With a = 1 and posts at x = −2 and x = 2, the chain takes the shape y = cosh x: lowest point 1 at the middle, 3.762 at the posts, a sag of 2.762](../../images/sweep-hyp-chain.svg)
+
+Take $a = 1$ and posts at $x = -2$ and $x = 2$. The chain hangs as $y = \cosh x$: its lowest point is $1$, in the middle, and it reaches $\cosh 2 = 3.762$ at the posts, so it sags by $2.762$.
+
 ## 2. The definitions
 <!-- bite: c4cfc497-1e1e-4287-8279-d784082135dd -->
 
@@ -59,6 +66,13 @@ $$
 | **$\tanh$** | "tanch" — their ratio | S-shaped, asymptotes at $\pm 1$ |
 | **Catenary** | The curve of a hanging flexible chain | $y = a\cosh(x/a)$ |
 | **Osborn's rule** | The recipe converting circular identities to hyperbolic ones | See section 4 |
+
+## Seeing cosh and sinh as halves of eˣ
+<!-- bite: d5a1b836-683b-45eb-9901-7567417ef676 -->
+
+![cosh and sinh are the two halves of eˣ. Left: eˣ/2 (grey, rising) and e⁻ˣ/2 (grey, falling) add to cosh x (blue, symmetric, never below 1) and subtract to sinh x (orange, odd, through 0). Right: tanh x = sinh x / cosh x, an S-shape trapped between −1 and 1](../../images/sweep-hyp-graphs.svg)
+
+The two grey curves are $\frac{e^x}{2}$ and $\frac{e^{-x}}{2}$. Add them and you get $\cosh x$ (blue): symmetric, lowest value $1$ at $x = 0$. Subtract and you get $\sinh x$ (orange): it passes through $0$ and is odd. On the right, $\tanh x = \frac{\sinh x}{\cosh x}$ is an S-shape that never gets past $-1$ or $1$.
 
 ## 3. What is hyperbolic about them
 <!-- bite: 57cd7d1d-20ef-4518-8c0b-6562b7c10177 -->
@@ -104,6 +118,13 @@ The point $(\cosh t, \sinh t)$ can never reach the left branch, because $\cosh t
 | $\tanh x$ | $(-1, 1)$ | S-shaped, asymptotic to $\pm1$ | $\operatorname{sech}^2 x$ |
 
 The derivatives are worth noticing: $\frac{d}{dx}\cosh x = \sinh x$ with **no minus sign**, unlike $\frac{d}{dx}\cos x = -\sin x$. This is why $\cosh$ and $\sinh$ solve $y'' = y$ while $\cos$ and $\sin$ solve $y'' = -y$ — a restoring force gives oscillation, a repelling one gives exponential growth.
+
+## Seeing the circle and the hyperbola
+<!-- bite: f20abbe5-1eab-4585-a125-fd601fb268d7 -->
+
+![Circle against hyperbola. The point (cos t, sin t) runs round the unit circle x² + y² = 1; the point (cosh t, sinh t) runs along the hyperbola x² − y² = 1. At t = 1 the hyperbola point is (1.543, 1.175). In both pictures the shaded sector has area t/2 = 0.5](../../images/sweep-hyp-hyperbola.svg)
+
+The blue point $(\cos t, \sin t)$ runs round the circle $x^2 + y^2 = 1$. The orange point $(\cosh t, \sinh t)$ runs along the hyperbola $x^2 - y^2 = 1$. At $t = 1$ it is at $(1.543, 1.175)$, and $1.543^2 - 1.175^2 = 1$. Both shaded sectors have area $\frac{t}{2} = 0.5$: that is what $t$ means for both curves.
 
 ## 4. Osborn's rule
 <!-- bite: 3f606d8e-92f3-42af-b41f-ba1529ef0c9f -->
@@ -152,6 +173,13 @@ The circular inverses are nothing like this. Hyperbolic functions are built from
 > [!TIP]
 > **Predict before running the lab.** A chain and a parabola are hung between the same two posts, sagging by the same amount at the centre. Are they the same curve? If not, where do they differ most — near the posts, near the middle, or somewhere between? Decide before opening the answers.
 
+## Seeing the inverse as a logarithm
+<!-- bite: bbbf34a7-a335-46eb-866b-770d61004761 -->
+
+![The inverse of sinh is a logarithm. sinh x (orange) reflected in the line y = x gives arsinh y = ln(y + √(y² + 1)) (blue). sinh 0.881 = 1, so arsinh 1 = ln(1 + √2) = 0.881: the point (0.881, 1) on one curve is (1, 0.881) on the other](../../images/sweep-hyp-arsinh.svg)
+
+Reflect $\sinh$ in the dashed line $y = x$ and you get its inverse, $\operatorname{arsinh}$. Because $\sinh 0.881 = 1$, the point $(0.881, 1)$ on the orange curve becomes $(1, 0.881)$ on the blue one, and the formula agrees: $\operatorname{arsinh} 1 = \ln(1 + \sqrt2) = 0.881$.
+
 ## 5. The catenary, and why it is not a parabola
 <!-- bite: 6cb1f0ec-cc64-4353-9f8d-c4f5cd0fbf5d -->
 
@@ -168,6 +196,13 @@ $$
 The first two terms **are** a parabola. The catenary is a parabola plus an $x^4$ correction, so for a shallow sag — where $x/a$ is small — the two are nearly indistinguishable, and Galileo's guess was a good approximation for exactly that reason. As the sag deepens, the $x^4$ term takes over.
 
 Block 4 of the lab measures the gap.
+
+## Seeing chain against parabola
+<!-- bite: 16755fa0-e78a-4a09-b3da-583a21d7352e -->
+
+![Chain against parabola, both hung from posts at x = ±2 and sagging 2.762. They agree at the bottom and at the posts. In between the parabola (orange) hangs higher: 0.173 against the chain's 0.128 at x = 0.5, and 0.691 against 0.543 at x = 1; the gap is largest near x = 1.4](../../images/sweep-hyp-catenary-parabola.svg)
+
+If you haven't made the prediction in section 4, make it first. Both curves go through the posts at $x = \pm 2$ and sag $2.762$. The parabola (orange) hangs higher in between: $0.173$ against the chain's $0.128$ at $x = 0.5$, and $0.691$ against $0.543$ at $x = 1$. They agree at the bottom and at the posts, and the gap is largest near $x = 1.4$.
 
 ## Worked example — runnable
 <!-- bite: b4dcc9c3-4aa9-4ece-b7d8-17e653020af0 -->

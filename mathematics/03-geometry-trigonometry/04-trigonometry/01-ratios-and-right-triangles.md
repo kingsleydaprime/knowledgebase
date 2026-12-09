@@ -79,6 +79,13 @@ $$
 
 So $\sin 30°$ is a **number**, not a property of a particular triangle. That is what licenses writing $\sin$ as a function. Block 1 of the lab checks this over several scale factors.
 
+## Seeing why the ratio depends only on the angle
+<!-- bite: 592d8d1a-4043-48f2-9612-b10482dca8ea -->
+
+![Three right triangles with the same angle θ = 36.87°: legs 4 and 3, then 8 and 6, then 12 and 9 (hypotenuses 5, 10, 15). Every one gives sin θ = 0.6, cos θ = 0.8 and tan θ = 0.75, so the ratio depends only on the angle, not on the size](../../images/sweep-trig-scale.svg)
+
+Three right triangles share the same angle $\theta = 36.87°$: sides $4, 3, 5$, then $8, 6, 10$, then $12, 9, 15$. Divide opposite by hypotenuse in each and you get $\frac{3}{5} = \frac{6}{10} = \frac{9}{15} = 0.6$ every time. The size changed; the ratio did not. That is why $\sin\theta$ is a number that belongs to the angle.
+
 ## 4. Exact values, derived not memorised
 <!-- bite: 1d0a4acd-860a-4182-ba76-0f373c61c942 -->
 
@@ -129,6 +136,13 @@ $$
 
 Both are Pythagoras and division, nothing more. $\sin^2\theta$ means $(\sin\theta)^2$, a notation that exists only to avoid writing brackets everywhere.
 
+## Seeing the two exact-value triangles
+<!-- bite: 315ae81f-daba-4885-9697-a6cca4acca50 -->
+
+![Where the exact values come from. Left: half a unit square, legs 1 and 1, hypotenuse √2, angles 45°: sin 45° = cos 45° = 1/√2, tan 45° = 1. Right: half an equilateral triangle of side 2, sides 1, √3 and 2, angles 30° and 60°: sin 30° = 1/2, cos 30° = √3/2, sin 60° = √3/2, cos 60° = 1/2](../../images/sweep-trig-exact-triangles.svg)
+
+Left: half a unit square has legs $1$ and $1$ and hypotenuse $\sqrt{2}$, so $\sin 45° = \cos 45° = \frac{1}{\sqrt2}$ and $\tan 45° = 1$. Right: half an equilateral triangle of side $2$ has sides $1$, $\sqrt3$ and $2$. Read the $30°$ corner and the $60°$ corner and you get all six values in the table above. Draw these two triangles and you never need to memorise the table.
+
 ## 5. Elevation, depression, and the unknown-distance case
 <!-- bite: d3acace4-a084-4cee-b6a0-d4a99a0a6f17 -->
 
@@ -156,6 +170,13 @@ This is the workhorse of practical surveying, and it needs no access to the base
 
 > [!TIP]
 > **Predict before running the lab.** In that last formula, what happens as $\alpha$ and $\beta$ get closer together? What does that mean physically — and what does it tell you about how far apart your two observation points should be? Decide before opening the answers.
+
+## Seeing the two-observation method
+<!-- bite: 55e650a4-852b-4432-8ec7-3f2edeb81005 -->
+
+![Measuring a tree without reaching its base, from the lab: eye height 1.6 m. From the first spot the top is at 33.26° elevation; walk 15 m straight back and it is at 22.29°. Then h = 15 tan α tan β / (tan α − tan β) = 16.4 m above eye level, so the tree is 16.4 + 1.6 = 18 m, and the distance to the base (25 m) was never measured](../../images/sweep-trig-two-observations.svg)
+
+These are the lab's numbers. The tree is $18$ m and your eye is $1.6$ m up. From the first spot the top is at $\alpha = 33.26°$. Walk $15$ m straight back and it is at $\beta = 22.29°$. Then $h = \frac{15\tan\alpha\tan\beta}{\tan\alpha - \tan\beta} = 16.4$ m above your eye, and $16.4 + 1.6 = 18$ m. The $25$ m to the base never had to be measured.
 
 ## Worked example — runnable
 <!-- bite: 5c8a0e8c-d194-4405-b308-2378eb769b39 -->

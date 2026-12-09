@@ -93,6 +93,20 @@ $$
 
 The reduction matters. The back bearing of $250°$ is $070°$, not $430°$.
 
+## Seeing bearings and components
+<!-- bite: 8fb29d80-6aa6-4a84-9882-dc6b18b1d804 -->
+
+![A bearing against a maths angle. Bearing 060° is measured clockwise from north; the same direction is 30° measured anticlockwise from east (θ = 90° − β). Going 10 km on 060°: northing = 10 cos 60° = 5 km, easting = 10 sin 60° = 8.66 km](../../images/sweep-bearings-convert.svg)
+
+Bearing $060°$ is measured clockwise from north. The same direction is $30°$ anticlockwise from east, because $\theta = 90° - 60° = 30°$. Go $10$ km that way: northing $= 10\cos 60° = 5$ km and easting $= 10\sin 60° = 8.66$ km. North pairs with cosine because the bearing is measured from north.
+
+## Seeing a back bearing
+<!-- bite: 9d616728-b0ec-463a-8d1d-9cd63bb26f38 -->
+
+![Back bearings. From A, B is on bearing 070°. At B, draw a new north line, parallel to A's. The way back to A points the opposite way: 070° + 180° = 250°. The two north lines are parallel, so the angles are co-interior](../../images/sweep-bearings-back.svg)
+
+From $A$, $B$ is on bearing $070°$. At $B$, draw a fresh north line parallel to the one at $A$. The way back points exactly the opposite way, so turn another $180°$: $070° + 180° = 250°$.
+
 ## 4. Multi-leg journeys
 <!-- bite: db31fdbb-9826-4ff0-867d-a402ee698311 -->
 
@@ -115,6 +129,13 @@ when that difference is under $180°$. This is where errors creep in: the angle 
 
 > [!TIP]
 > **Predict before running the lab.** A ship sails $8$ km on bearing $060°$, then $5$ km on bearing $150°$. Before computing: is the turn to the right or the left, and is the angle between the two legs acute, right, or obtuse? Decide, then check against the lab's block 3.
+
+## Seeing a two-leg journey
+<!-- bite: 23be6a02-692b-453e-b6c9-1476620272fb -->
+
+![A two-leg journey: 6 km on bearing 040°, then 8 km on bearing 160°. The north lines at the start and at the turn are parallel, so the angle inside the triangle at the turn is 180° − (160° − 40°) = 60°. Components: northing 4.596 − 7.518 = −2.921, easting 3.857 + 2.736 = 6.593, so the finish is √52 = 7.211 km away on bearing 113.9°; the cosine rule with 60° gives the same 7.211](../../images/sweep-bearings-two-legs.svg)
+
+A fresh example (not the one in the prediction): $6$ km on $040°$, then $8$ km on $160°$. The two north lines are parallel, so the angle inside the triangle at the turn is $180° - (160° - 40°) = 60°$. Components: northing $4.596 - 7.518 = -2.921$, easting $3.857 + 2.736 = 6.593$. That gives $\sqrt{52} = 7.211$ km on bearing $113.9°$. The cosine rule with $60°$ gives the same $7.211$.
 
 ## 5. Bearings and the triangle rules
 <!-- bite: 48009ade-aa21-49de-a2a4-43be7b0f52e6 -->

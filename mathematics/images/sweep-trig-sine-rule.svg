@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" width="620" height="300" role="img">
+<title>The sine rule on the lab's triangle A(0, 0), B(7, 0), C(2, 5): a = 7.07, b = 5.39, c = 7, A = 68.20°, B = 45°. The height from C is h = 5. From the left triangle h = b sin A = 5.39 × sin 68.20° = 5; from the right one h = a sin B = 7.07 × sin 45° = 5. Same h, so a / sin A = b / sin B = 7.616</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 50.0 250.0 L 330.0 250.0 L 130.0 50.0 Z" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="2"/>
+<circle cx="50.0" cy="250.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="40.0" y="266.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<circle cx="330.0" cy="250.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="340.0" y="266.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<circle cx="130.0" cy="50.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="130.0" y="40.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<text x="240.0" y="148.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">a = 7.07</text>
+<text x="80.0" y="148.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">b = 5.39</text>
+<line x1="130.0" y1="50.0" x2="130.0" y2="250.0" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 4"/>
+<path d="M 139.0 250.0 L 139.0 241.0 L 130.0 241.0" stroke="#f59e0b" stroke-width="1.5" fill="none"/>
+<text x="136.0" y="150.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">h = 5</text>
+<text x="190.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">c = 7</text>
+<path d="M 50.0 250.0 L 76.0 250.0 A 26 26 0 0 0 59.7 225.9 Z" fill="#059669" fill-opacity="0.25" stroke="#059669" stroke-width="1.5"/>
+<text x="89.7" y="227.1" font-size="11" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">68.20°</text>
+<path d="M 330.0 250.0 L 311.6 231.6 A 26 26 0 0 0 304.0 250.0 Z" fill="#7c3aed" fill-opacity="0.25" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="291.2" y="237.9" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">45°</text>
+<text x="380.0" y="100.0" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">h = b sin A = 5.39 × 0.928 = 5</text>
+<text x="380.0" y="128.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">h = a sin B = 7.07 × 0.707 = 5</text>
+<text x="380.0" y="156.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">a / sin A = b / sin B</text>
+<text x="380.0" y="184.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">= 7.616</text>
+</svg>

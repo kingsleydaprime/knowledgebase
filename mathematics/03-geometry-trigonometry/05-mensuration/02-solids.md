@@ -63,6 +63,13 @@ $$
 
 Unrolling is the key move, and it works because a cylinder is *developable* — it can be flattened without stretching. Section 4 uses it again for the cone. A sphere is **not** developable, which is exactly why every flat map of the Earth distorts something.
 
+## Seeing a cylinder unrolled
+<!-- bite: 777f2e6f-e13c-449a-a816-f4525c72be1c -->
+
+![Unrolling a cylinder of radius 3 and height 5. Cut down the side and flatten it: the curved surface becomes a rectangle 2π × 3 = 18.85 wide and 5 high, area 94.25. Volume is base × height = π × 3² × 5 = 141.37](../../images/sweep-mens-cylinder-unroll.svg)
+
+A cylinder of radius $3$ and height $5$. Cut down the side and flatten it: you get a rectangle as wide as the base's edge, $2\pi \times 3 = 18.85$, and $5$ high. So the curved surface is $18.85 \times 5 = 94.25$. The volume is base times height, $\pi \times 3^2 \times 5 = 141.37$.
+
 ## 4. Cavalieri's principle, and the cone and sphere
 <!-- bite: b9b9843b-8f98-420e-a6a0-478719d0e1de -->
 
@@ -115,6 +122,20 @@ No calculus, and no measurement — just one principle and a Pythagorean slice. 
 
 > [!TIP]
 > **Predict before running the lab.** A sphere sits snugly inside a cylinder of the same radius and height $2r$. What fraction of the cylinder's volume does the sphere occupy? And what fraction of its **total** surface area? Work both out before opening the answers.
+
+## Seeing a cone unrolled
+<!-- bite: acc86ccb-c4cf-41cd-8351-35177640a246 -->
+
+![Unrolling a cone with base radius 3 and height 4, so slant height √(3² + 4²) = 5. Cut along a slant line and flatten: a sector of radius 5 whose arc is the base circumference 6π, which is 216° of the circle. Its area is ½ × 6π × 5 = 15π = 47.12 = πrl. Volume ⅓π × 3² × 4 = 37.70](../../images/sweep-mens-cone-unroll.svg)
+
+A cone with base radius $3$ and height $4$ has slant height $\sqrt{3^2 + 4^2} = 5$. Cut along a slant line and flatten it: you get a sector of radius $5$ whose arc is the base's edge, $6\pi$. That arc is $216°$ of a full circle of radius $5$. Its area is $\tfrac12 \times 6\pi \times 5 = 15\pi = 47.12$, which is $\pi r l$.
+
+## Seeing Archimedes' slice
+<!-- bite: 4438a416-18e3-433b-9b2f-e60dd063c60f -->
+
+![Archimedes' slice, radius 5, cut at height 3. Left: in the hemisphere the slice is a disc of radius √(25 − 9) = 4, area 16π. Right: a cylinder (radius 5, height 5) with a cone taken out; at height 3 the cone is 3 wide, so the slice is a ring of area 25π − 9π = 16π. Equal at every height, so equal volumes: ⅔πr³](../../images/sweep-mens-archimedes.svg)
+
+Radius $5$, sliced at height $3$. In the hemisphere the slice is a disc of radius $\sqrt{25 - 9} = 4$, area $16\pi$. In the cylinder-with-a-cone-removed, the slice is a ring: the full disc $25\pi$ minus the cone's disc, which at height $3$ has radius $3$, so $25\pi - 9\pi = 16\pi$. Same area at this height, and the same happens at every height, so the volumes are equal.
 
 ## 5. The scaling laws
 <!-- bite: fd16aff8-9ea6-48d0-861c-2e1f841cc6f7 -->
