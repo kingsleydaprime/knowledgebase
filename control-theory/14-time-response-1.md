@@ -80,6 +80,13 @@ Back to the suspension from lesson 03, $m\ddot{x} + c\dot{x} + kx = F$. Divide b
 
 $$\omega_n = \sqrt{16000/250} = 8 \text{ rad/s}, \qquad \zeta = \frac{2000}{2\sqrt{16000 \times 250}} = 0.5$$
 
+## Seeing the natural frequency set the speed
+<!-- bite: 3597f111-cb40-4ecc-98b4-5cd71758de58 -->
+
+![Three second-order step responses, all with damping ratio 0.5, so all overshoot by the same 16 percent; with natural frequency 4, 8 and 16 rad/s they peak at 0.91, 0.45 and 0.23 s. Doubling omega_n halves every time](images/sweep-wn-speed.svg)
+
+Three systems with the same $\zeta = 0.5$ and three values of $\omega_n$. Look at the shape first: every curve climbs to the same 1.163 and dips back the same way. That's $\zeta$'s job, and $\zeta$ hasn't changed. Now look at the times: the peaks come at 0.91 s, 0.45 s and 0.23 s. Each doubling of $\omega_n$ halves them. The blue curve, $\omega_n = 8$, is the suspension.
+
 ## Second-order systems: the four shapes
 <!-- bite: 8eb021ba-d27f-4e8c-8f32-5ab51b9489e6 -->
 

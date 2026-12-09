@@ -75,6 +75,13 @@ $s^5 + 7s^4 + 6s^3 + 42s^2 + 8s + 56 = 0$. The $s^4$ row is $7, 42, 56$, which d
 
 So the system is **marginally stable**, with oscillations at 1.414 and 2 rad/s. The fifth root is $-7$. That's exactly what happened at $K = 6$ in lesson 16.
 
+## Seeing where the roots sit
+<!-- bite: 7547e491-f2ff-4199-9825-960e67d96a6a -->
+
+![Left, case 1, s⁵ + 2s⁴ + 3s³ + 6s² + 5s + 3: two roots on the right at 0.34 plus or minus 1.51 j, matching the two sign changes. Right, case 2, s⁵ + 7s⁴ + 6s³ + 42s² + 8s + 56: four roots on the imaginary axis at plus or minus 1.41 j and plus or minus 2 j, mirror images about the origin, plus one at -7](images/sweep-routh-special-roots.svg)
+
+Both worked polynomials, with their roots found numerically. Left, case 1: the two sign changes were two roots on the right, at $0.34 \pm 1.51j$. Right, case 2: the row of zeros was the four roots on the imaginary axis. They come in mirror pairs about the origin, which is what made the row vanish, and they are exactly the roots of $P(s) = (s^2 + 2)(s^2 + 4)$.
+
 ## Stability design with a parameter
 <!-- bite: 89c0aca7-4624-452a-b14f-59a81a3b4584 -->
 
@@ -85,6 +92,13 @@ Back to Block Diagrams 2's nested-loop example, whose characteristic equation wa
 $$(17 + T)(17T + 9) > 153 \quad\Longleftrightarrow\quad 17T^2 + 298T > 0$$
 
 With the coefficients positive ($T > -9/17$), that means **$T > 0$**. At $T = 0$ the loop sits right on the edge: $(17)(9) = 153$. A quick numerical check agrees: at $T = -0.1$ the largest real part of a root is $+0.05$, at $T = 0.01$ it's $-0.005$.
+
+## Seeing T cross the edge
+<!-- bite: 650d8766-db78-4ab2-99c8-a72104c3ff93 -->
+
+![For s³ + (17 + T)s² + (17T + 9)s + 153, the largest real part of any root against T. Above zero, unstable, for T below 0; zero exactly at T = 0; below zero, stable, for T above 0: +0.05 at T = -0.1](images/sweep-param-t.svg)
+
+The numerical check, drawn for every $T$ from $-0.5$ to 1. The curve is the real part of the root furthest to the right. Above the dashed line a root is in the right half plane; below it, all are on the left. It crosses at exactly $T = 0$, the edge Routh found, where $17 \times 9 = 153$.
 
 ## Common pitfalls
 <!-- bite: 6dcc5342-85e8-42fd-b6e3-359a3145c0db -->

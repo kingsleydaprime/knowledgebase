@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img">
+<title>The same two loops, gains -2 and -3, in two graphs. Left: they share a node (red), so they touch: Delta = 1 - (-2 - 3) = 6 and the transfer function is 1/6. Right: they share no node, so their product is added back: Delta = 1 - (-2 - 3) + (-2)(-3) = 12, and the transfer function is 1/12. Both checked by solving the graph's equations directly</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="30.0" cy="140.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="30.0" y="130.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">R</text>
+<circle cx="95.0" cy="140.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="175.0" cy="140.0" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="255.0" cy="140.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="320.0" cy="140.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="320.0" y="130.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<line x1="30.0" y1="140.0" x2="95.0" y2="140.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="67.5" y1="140.0" x2="59.6" y2="135.7" stroke="#1f2933" stroke-width="2"/>
+<line x1="67.5" y1="140.0" x2="59.6" y2="144.3" stroke="#1f2933" stroke-width="2"/>
+<text x="62.5" y="132.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<line x1="95.0" y1="140.0" x2="175.0" y2="140.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="140.0" y1="140.0" x2="132.1" y2="135.7" stroke="#1f2933" stroke-width="2"/>
+<line x1="140.0" y1="140.0" x2="132.1" y2="144.3" stroke="#1f2933" stroke-width="2"/>
+<text x="135.0" y="132.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<line x1="175.0" y1="140.0" x2="255.0" y2="140.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="220.0" y1="140.0" x2="212.1" y2="135.7" stroke="#1f2933" stroke-width="2"/>
+<line x1="220.0" y1="140.0" x2="212.1" y2="144.3" stroke="#1f2933" stroke-width="2"/>
+<text x="215.0" y="132.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<line x1="255.0" y1="140.0" x2="320.0" y2="140.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="292.5" y1="140.0" x2="284.6" y2="135.7" stroke="#1f2933" stroke-width="2"/>
+<line x1="292.5" y1="140.0" x2="284.6" y2="144.3" stroke="#1f2933" stroke-width="2"/>
+<text x="287.5" y="132.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<path d="M 175 140 Q 135.0 60 95 140" stroke="#f59e0b" stroke-width="2" fill="none"/>
+<line x1="130.0" y1="100.0" x2="137.9" y2="104.3" stroke="#f59e0b" stroke-width="2"/>
+<line x1="130.0" y1="100.0" x2="137.9" y2="95.7" stroke="#f59e0b" stroke-width="2"/>
+<text x="135.0" y="92.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−2</text>
+<path d="M 255 140 Q 215.0 220 175 140" stroke="#7c3aed" stroke-width="2" fill="none"/>
+<line x1="210.0" y1="180.0" x2="217.9" y2="184.3" stroke="#7c3aed" stroke-width="2"/>
+<line x1="210.0" y1="180.0" x2="217.9" y2="175.7" stroke="#7c3aed" stroke-width="2"/>
+<text x="215.0" y="198.0" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−3</text>
+<text x="175.0" y="30.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">touching: they share a node</text>
+<text x="175.0" y="225.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Δ = 1 − (−2 − 3) = 6</text>
+<text x="175.0" y="250.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">T = 1/6</text>
+<line x1="380.0" y1="20.0" x2="380.0" y2="260.0" stroke="#6b7280" stroke-width="1" stroke-dasharray="5 4"/>
+<circle cx="410.0" cy="140.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="410.0" y="130.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">R</text>
+<circle cx="470.0" cy="140.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="545.0" cy="140.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="600.0" cy="140.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="675.0" cy="140.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="735.0" cy="140.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="735.0" y="130.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<line x1="410.0" y1="140.0" x2="470.0" y2="140.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="445.0" y1="140.0" x2="437.1" y2="135.7" stroke="#1f2933" stroke-width="2"/>
+<line x1="445.0" y1="140.0" x2="437.1" y2="144.3" stroke="#1f2933" stroke-width="2"/>
+<text x="440.0" y="132.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<line x1="470.0" y1="140.0" x2="545.0" y2="140.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="512.5" y1="140.0" x2="504.6" y2="135.7" stroke="#1f2933" stroke-width="2"/>
+<line x1="512.5" y1="140.0" x2="504.6" y2="144.3" stroke="#1f2933" stroke-width="2"/>
+<text x="507.5" y="132.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<line x1="545.0" y1="140.0" x2="600.0" y2="140.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="577.5" y1="140.0" x2="569.6" y2="135.7" stroke="#1f2933" stroke-width="2"/>
+<line x1="577.5" y1="140.0" x2="569.6" y2="144.3" stroke="#1f2933" stroke-width="2"/>
+<text x="572.5" y="132.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<line x1="600.0" y1="140.0" x2="675.0" y2="140.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="642.5" y1="140.0" x2="634.6" y2="135.7" stroke="#1f2933" stroke-width="2"/>
+<line x1="642.5" y1="140.0" x2="634.6" y2="144.3" stroke="#1f2933" stroke-width="2"/>
+<text x="637.5" y="132.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<line x1="675.0" y1="140.0" x2="735.0" y2="140.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="710.0" y1="140.0" x2="702.1" y2="135.7" stroke="#1f2933" stroke-width="2"/>
+<line x1="710.0" y1="140.0" x2="702.1" y2="144.3" stroke="#1f2933" stroke-width="2"/>
+<text x="705.0" y="132.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<path d="M 545 140 Q 507.5 60 470 140" stroke="#f59e0b" stroke-width="2" fill="none"/>
+<line x1="502.5" y1="100.0" x2="510.4" y2="104.3" stroke="#f59e0b" stroke-width="2"/>
+<line x1="502.5" y1="100.0" x2="510.4" y2="95.7" stroke="#f59e0b" stroke-width="2"/>
+<text x="507.5" y="92.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−2</text>
+<path d="M 675 140 Q 637.5 220 600 140" stroke="#7c3aed" stroke-width="2" fill="none"/>
+<line x1="632.5" y1="180.0" x2="640.4" y2="184.3" stroke="#7c3aed" stroke-width="2"/>
+<line x1="632.5" y1="180.0" x2="640.4" y2="175.7" stroke="#7c3aed" stroke-width="2"/>
+<text x="637.5" y="198.0" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−3</text>
+<text x="572.0" y="30.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">not touching</text>
+<text x="572.0" y="225.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Δ = 1 − (−2 − 3) + (−2)(−3) = 12</text>
+<text x="572.0" y="250.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">T = 1/12</text>
+</svg>

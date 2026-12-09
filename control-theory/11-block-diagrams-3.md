@@ -90,6 +90,15 @@ $$C_1 = T_{11}R_1 + T_{12}R_2, \qquad C_2 = T_{21}R_1 + T_{22}R_2$$
 
 where $T_{ij}$ is the transfer function from input $j$ to output $i$, found with every other input set to zero. Arranged in a matrix, $\mathbf{C} = T(s)\mathbf{R}$: the **transfer function matrix**. The off-diagonal terms are the **coupling** that makes MIMO hard (lesson 02), and state space (lesson 33) is the cleaner way to handle them.
 
+## Seeing coupling
+<!-- bite: 7d16b8c6-1d01-4c94-b2a7-600554e85fc2 -->
+
+![Two inputs, two outputs. R1 reaches C1 through T11 and C2 through T21; R2 reaches C1 through T12 and C2 through T22. Each output adds what arrives from both inputs. The crossing blocks T21 and T12, in red, are the coupling. Example: a shower's hot and cold taps both change the temperature and the flow](images/sweep-mimo.svg)
+
+Each of the four blocks is one $T_{ij}$, and each output is a summing point that adds what arrives from both inputs. The black blocks are the paths you'd hope for: input 1 to output 1, input 2 to output 2. The red ones are the coupling: input 1 leaking into output 2, and input 2 into output 1.
+
+A shower has all four. Open the hot tap and the water gets hotter and there's more of it. Open the cold tap and it gets colder and there's more of it. You can't change the temperature without also changing the flow, unless you move both taps together.
+
 ## Common pitfalls
 <!-- bite: e29f170f-d9b7-4aaa-889e-7df81ea514bf -->
 

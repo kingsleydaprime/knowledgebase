@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img">
+<title>Where the disturbance enters. The error R - C goes through the controller G1; the disturbance D is added between controller and plant; the sum goes through the plant G2 to C, which is fed back. The controller sees the error and pushes against D; how hard it can push in steady state is G1 at s = 0</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="90.0" x2="88.0" y2="90.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="88.0" y1="90.0" x2="79.9" y2="86.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="88.0" y1="90.0" x2="79.9" y2="93.9" stroke="#1f2933" stroke-width="2"/>
+<text x="40.0" y="80.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">R</text>
+<circle cx="100.0" cy="90.0" r="12" fill="white" stroke="#1f2933"/>
+<line x1="91.6" y1="81.6" x2="108.4" y2="98.4" stroke="#1f2933" stroke-width="1"/>
+<line x1="91.6" y1="98.4" x2="108.4" y2="81.6" stroke="#1f2933" stroke-width="1"/>
+<text x="82.0" y="82.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<text x="114.0" y="114.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">−</text>
+<line x1="112.0" y1="90.0" x2="158.0" y2="90.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="158.0" y1="90.0" x2="149.9" y2="86.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="158.0" y1="90.0" x2="149.9" y2="93.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="160.0" y="68.0" width="110.0" height="44.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="215.0" y="95.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">G₁ controller</text>
+<line x1="270.0" y1="90.0" x2="358.0" y2="90.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="358.0" y1="90.0" x2="349.9" y2="86.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="358.0" y1="90.0" x2="349.9" y2="93.9" stroke="#1f2933" stroke-width="2"/>
+<circle cx="370.0" cy="90.0" r="12" fill="white" stroke="#1f2933"/>
+<text x="370.0" y="95.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<line x1="370.0" y1="20.0" x2="370.0" y2="78.0" stroke="#dc2626" stroke-width="2"/>
+<line x1="370.0" y1="78.0" x2="373.9" y2="69.9" stroke="#dc2626" stroke-width="2"/>
+<line x1="370.0" y1="78.0" x2="366.1" y2="69.9" stroke="#dc2626" stroke-width="2"/>
+<text x="378.0" y="30.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">D disturbance</text>
+<line x1="382.0" y1="90.0" x2="448.0" y2="90.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="448.0" y1="90.0" x2="439.9" y2="86.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="448.0" y1="90.0" x2="439.9" y2="93.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="450.0" y="68.0" width="110.0" height="44.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="505.0" y="95.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">G₂ plant</text>
+<line x1="560.0" y1="90.0" x2="660.0" y2="90.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="660.0" y1="90.0" x2="651.9" y2="86.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="660.0" y1="90.0" x2="651.9" y2="93.9" stroke="#1f2933" stroke-width="2"/>
+<text x="668.0" y="95.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<circle cx="610.0" cy="90.0" r="3.5" fill="#1f2933" stroke="none"/>
+<path d="M 610 90 L 610 160 L 100 160" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="100.0" y1="160.0" x2="100.0" y2="104.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="100.0" y1="104.0" x2="96.1" y2="112.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="100.0" y1="104.0" x2="103.9" y2="112.1" stroke="#1f2933" stroke-width="2"/>
+<text x="380.0" y="215.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">E = R/(1 + G₁G₂) − G₂D/(1 + G₁G₂)</text>
+</svg>

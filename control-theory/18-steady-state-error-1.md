@@ -27,6 +27,13 @@ $$e_{ss} = \lim_{s\to 0} \frac{s\,R(s)}{1 + L(s)}$$
 
 The answer depends on the loop's **type**: the number of integrators ($1/s$ factors) in $L(s)$. For a step of size 1, $R(s) = 1/s$, and the formula becomes $e_{ss} = 1/(1 + L(0))$. With no integrator, $L(0)$ is a finite number called the **position constant** $K_p$, and some error is always left.
 
+## Seeing the gap
+<!-- bite: e9403bc9-f633-4f15-ba80-3340bb82bd76 -->
+
+![A unit step reference, dashed. With loop gain L = 2/(s + 1), no integrator, the output settles at 2/3, leaving an error of 1/3. With L = 2/(s(s + 1)), one integrator, the output wobbles but ends exactly at 1](images/sweep-sse-type0-type1.svg)
+
+Two loops given the same unit step. The orange one, $L = 2/(s + 1)$, has no integrator: $L(0) = 2$, so it stops $1/(1 + 2) = 1/3$ short, and stays there. The blue one, $L = 2/(s(s + 1))$, has an integrator: it wobbles on the way, but it ends exactly on the line. That one $1/s$ is the whole difference.
+
 ## Think of it like this
 <!-- bite: cabc3eaf-f586-40f5-97e4-c52159be61db -->
 
@@ -91,6 +98,13 @@ Put in each test input and one constant appears each time:
 
 The **type** of the system is the number of poles of $G$ at the origin, $n$ in $G = K\prod(s + z_i)/\big(s^n\prod(s + p_j)\big)$. A type-0 system has a finite $K_p$ and $K_v = K_a = 0$; type 1 has $K_p = \infty$ and a finite $K_v$; type 2 has $K_p = K_v = \infty$ and a finite $K_a$. That's the table above, derived.
 
+## Seeing one system under three inputs
+<!-- bite: 95ac4871-914b-4a65-a963-1638d3f055b4 -->
+
+![One type-1 system, G = 10/(s(s + 2)), K_v = 5, under the three test inputs: dashed red reference, blue output. Step: the error goes to 0. Ramp t: the output runs parallel, 0.2 behind. Parabola t²/2: the output falls further and further behind](images/sweep-sse-three-inputs.svg)
+
+One type-1 system, $G = 10/(s(s + 2))$, so $K_p = \infty$, $K_v = 10/2 = 5$ and $K_a = 0$. Under a step it ends exactly on the line. Under a ramp it settles into running parallel, a steady $1/K_v = 0.2$ behind. Under a parabola the gap keeps opening. That's the type-1 row of the table, one column per picture.
+
 ## Worked: three inputs, one system
 <!-- bite: 01240129-5261-403d-9e8a-787d0a866680 -->
 
@@ -112,6 +126,13 @@ Turn it round: choose the gain to meet a required error. For $G(s) = \dfrac{K(s 
 $$K_v = \lim_{s\to0}sG(s) = \frac{5K}{6 \times 7 \times 8} = \frac{5K}{336}, \qquad e_{ss} = \frac{1}{K_v} = 0.1 \;\Rightarrow\; K_v = 10 \;\Rightarrow\; K = 672$$
 
 Then check that $K = 672$ keeps the closed loop stable (Routh, lesson 16), since a high gain bought for accuracy may cost stability.
+
+## Seeing the designed gain
+<!-- bite: 62374be2-b39d-40d3-92de-2a351d332a5a -->
+
+![With K = 672, the error between a ramp and the output of G = K(s + 5)/(s(s + 6)(s + 7)(s + 8)) settles at 0.1. Routh first column 1, 21, 98, 288, 3360: all positive, so the high gain is still stable](images/sweep-sse-gain-design.svg)
+
+The design, simulated: ramp in, and the gap between ramp and output. It swings at first, then settles at exactly 0.1, the specification. And the stability check passes: the closed loop's Routh first column is 1, 21, 98, 288, 3360, all positive.
 
 ## Common pitfalls
 <!-- bite: 59ebc332-8334-4e3b-aae8-d80a063c320d -->

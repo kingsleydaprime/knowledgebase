@@ -27,6 +27,13 @@ $$C(s) = G(s)R(s)$$
 
 Unlike a pile of differential equations, a block diagram lets you combine parts by algebra. This lesson gives the three basic connections; the next two lessons reduce complicated diagrams and handle several inputs.
 
+## Seeing one block
+<!-- bite: a9588288-0fd5-42bd-8526-856921b544a1 -->
+
+![The input, a steady push of 1000 N from time 0, goes into the block holding the car, G(s) = 1/(1000 s + 50); the output is the speed, rising to 20 m/s, 12.64 m/s at 20 s. Output = block × input: V(s) = G(s) U(s)](images/sweep-one-block.svg)
+
+The car from the modelling lessons as one block. The push $u$ goes in on the left, the speed $v$ comes out on the right, and the block holds everything the car does to turn one into the other. In $s$ that is just a multiplication, $V(s) = G(s)U(s)$. In time it is the curve on the right: 20 m/s in the end, 12.64 m/s after 20 s.
+
 ## Think of it like this
 <!-- bite: 1b14faa9-cc3f-42e1-ae8e-39ae1625be33 -->
 
@@ -97,6 +104,15 @@ $$\frac{C}{R} = \frac{500/(1000s + 50)}{1 + 500/(1000s + 50)} = \frac{500}{1000s
 Before reading on, predict the steady speed for a 20 m/s reference, and the closed-loop pole.
 
 The DC gain is $500/550 = 0.909$, so the car settles at $0.909 \times 20 = 18.18$ m/s, the same as lesson 01's force balance. The pole has moved from $-0.05$ to $-0.55$: eleven times further from the axis, so eleven times faster. One formula gave us both lesson 01 results.
+
+## Seeing the cruise loop
+<!-- bite: 3e58e9f0-733a-4b09-95ab-b2204287d1ff -->
+
+![The cruise control loop: reference 20 minus the measured speed, times a gain of 500, into the car 1/(1000 s + 50). Bottom left: the speed settles at 18.18 m/s, 63 percent of the way at 1.82 s. Bottom right: feedback moved the pole from -0.05 to -0.55](images/sweep-cruise-loop.svg)
+
+Top: the loop the formula reduced. Bottom left: what $500/(1000s + 550)$ does with a 20 m/s reference. It settles at 18.18 m/s, short of the red line, and gets 63% of the way there in $1/0.55 = 1.82$ s. On its own the car took 20 s for the same 63%.
+
+Bottom right: why it got faster. Feedback moved the pole from $-0.05$ to $-0.55$, eleven times further from the imaginary axis.
 
 ## Common pitfalls
 <!-- bite: 2ad71ea7-9545-4988-bc8a-897c2d0845da -->

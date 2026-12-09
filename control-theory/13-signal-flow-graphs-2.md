@@ -29,6 +29,15 @@ $$T = \frac{1}{\Delta}\sum_{k=1}^{N}P_k\Delta_k$$
 2. $\Delta$ is the graph's **determinant**, built from its loops.
 3. $\Delta_k$ is the **cofactor** of path $k$: $\Delta$ with every loop that touches path $k$ removed.
 
+## Seeing the formula's parts
+<!-- bite: 9b8b64b7-c5ee-440e-a992-2b3e536132ec -->
+
+![A graph with two routes from R to C. Path 1, green, through gains 1, 2, 1, has P1 = 2; path 2, blue, through 1, 3, 1, has P2 = 3. Loop L1 = -2 sits on path 1 and loop L2 = -3 on path 2; they share no node. Delta = 1 - (-2 - 3) + (-2)(-3) = 12; Delta1 = 1 - L2 = 4; Delta2 = 1 - L1 = 3. T = (2 × 4 + 3 × 3)/12 = 17/12](images/sweep-mason-parts.svg)
+
+Here is every piece of the formula on one small graph with numbers. Two forward paths (green and blue), each with one feedback loop (orange) on it. The next bites explain $\Delta$ and $\Delta_k$ properly; for now, see where they come from. $\Delta$ uses both loops. Path 1's cofactor $\Delta_1$ uses only the loop path 1 doesn't touch, which is $L_2$; path 2's uses only $L_1$.
+
+Put together, $T = (2 \times 4 + 3 \times 3)/12 = 17/12$. Solving the graph's node equations directly gives the same $17/12$.
+
 ## Think of it like this
 <!-- bite: c9c6e188-7bef-4d40-bb1b-3742e78dc979 -->
 
@@ -46,6 +55,13 @@ $$\Delta = 1 - \sum L_i + \sum L_iL_j - \sum L_iL_jL_k + \cdots$$
 where the pairs, triples, and so on are only those whose loops don't touch each other.
 
 Two examples with numbers. Loops of gain $-2$ and $-3$ that **touch**: $\Delta = 1 - (-2 - 3) = 6$. The same two loops **not touching**: $\Delta = 1 - (-2 - 3) + (-2)(-3) = 12$.
+
+## Seeing touching loops
+<!-- bite: c033cda0-7482-4611-b5a2-7e6d3d637957 -->
+
+![The same two loops, gains -2 and -3, in two graphs. Left: they share a node, marked red, so they touch: Delta = 1 - (-2 - 3) = 6 and T = 1/6. Right: they share no node: Delta = 1 - (-2 - 3) + (-2)(-3) = 12 and T = 1/12](images/sweep-delta-touching.svg)
+
+The two examples above, drawn. On the left the loops share the red node, so they touch and only the single loops count: $\Delta = 6$. On the right there is a branch of gain 1 between them, they share nothing, and their product joins in: $\Delta = 12$. Each path here touches every loop, so $\Delta_1 = 1$ and $T = 1/\Delta$: $1/6$ and $1/12$, which is what solving each graph's equations by hand gives.
 
 ## The cofactor Δk
 <!-- bite: 89006864-5593-4f2c-8775-0f0522ea8221 -->

@@ -29,6 +29,17 @@ $$\boxed{\text{Stable} \iff \text{every closed-loop pole has a negative real par
 
 And remember **closed-loop**: the poles that matter are the roots of $1 + L(s) = 0$, not the plant's own poles. Feedback can steady an unstable plant (that's the point of it) and it can also shake a stable plant apart.
 
+## Seeing feedback move the poles
+<!-- bite: 897f89d0-07c6-451e-a0c6-c0b62ed5b136 -->
+
+![Left: the plant 1/(s - 1) has a pole at +1, unstable alone; with a gain of 3 in a loop the closed-loop pole is at -2, stable. Right: the plant 1/(s + 1)³ has three poles at -1, stable alone; with a gain of 10 in a loop, two closed-loop poles move to 0.08 plus or minus 1.87 j, unstable. Grey crosses are the plant, dots the closed loop](images/sweep-feedback-moves-poles.svg)
+
+The grey crosses are the plant's own poles; the dots are the closed loop's, the roots of $1 + L(s) = 0$.
+
+Left: $1/(s - 1)$ has its pole at $+1$ and runs away on its own. Close a loop with a gain of 3 and $s - 1 + 3 = 0$ puts the pole at $-2$: steadied.
+
+Right: $1/(s+1)^3$ is stable on its own, three poles at $-1$. Close a loop with a gain of 10 and $(s+1)^3 + 10 = 0$ sends two poles to $0.08 \pm 1.87j$, across the line: shaken apart. Same idea, feedback, both ways.
+
 ## Think of it like this
 <!-- bite: 14d10c91-a0c7-423c-ad4c-c068ecd4c06b -->
 
@@ -53,6 +64,13 @@ You can test stability **without finding the roots**, which matters because a po
 $$a_n s^n + a_{n-1}s^{n-1} + \cdots + a_1 s + a_0 = 0$$
 
 **The free check:** every coefficient must be present and have the same sign. A missing term or a sign change means unstable, and you can stop. It isn't enough on its own, though: from degree 3 up, all-positive coefficients can still hide a right-half-plane root.
+
+## Seeing the free check's limit
+<!-- bite: 5eccd532-a8f7-49bc-ba3e-7c4899541fb8 -->
+
+![Three cubics. s³ + 3s² + 2s + 1: every coefficient positive, and stable, all roots on the left. s³ - s² + 2s + 3: a sign change, unstable at a glance, two roots on the right. s³ + s² + 2s + 8: passes the free check, but two roots sit on the right](images/sweep-routh-free-check.svg)
+
+Three cubics and where their roots really are. The middle one fails the free check (a minus sign), and sure enough two roots are on the right. The left one passes, and is stable. The right one also passes, every coefficient there and positive, yet two of its roots are on the right. So the free check can only ever say "unstable". When it says nothing, you need the full array below. (For a cubic that array comes down to one test, which the labels already use: $a_2a_1 > a_0$.)
 
 ## The Routh array
 <!-- bite: 544aac77-2c9a-433e-b362-29c3c7b9ca29 -->
@@ -86,6 +104,13 @@ $$s^3 + 3s^2 + 2s + K = 0$$
 
 Before reading on, predict: for which $K$ are there no sign changes?
 
+## Seeing the first column change sign
+<!-- bite: 1a2f64c3-d3a2-4cca-b20b-004f8da5fce3 -->
+
+![The Routh first column for s³ + 3s² + 2s + K as K grows: 1 and 3 stay put, K rises, and (6 - K)/3 falls, crossing zero at K = 6. All four are positive only for 0 < K < 6, the green band. K = 6 is the ultimate gain](images/sweep-routh-column-k.svg)
+
+Here is the answer, drawn. Each line is one entry of the first column as $K$ grows. Two of them don't care about $K$. The $s^0$ entry, $K$ itself, needs $K > 0$. The $s^1$ entry, $(6 - K)/3$, starts at 2 and falls, and goes negative past $K = 6$. Every line is above zero only in the green band.
+
 ## The stable range and the ultimate gain
 <!-- bite: ba1b7d65-9fd8-431d-913e-d9b94e9ae9ad -->
 
@@ -96,6 +121,13 @@ $$0 < K < 6$$
 At $K = 6$ the $s^1$ row is all zero: the poles sit on the imaginary axis and the loop oscillates steadily. That gain is called the **ultimate gain** $K_u$. Remember it: Ziegler–Nichols tuning in lesson 22 starts from exactly this number. The row above gives the **auxiliary equation** $3s^2 + K = 0$, so $3s^2 + 6 = 0$ and $s = \pm j\sqrt{2}$. The loop oscillates at $\omega = 1.414$ rad/s, a period $T_u = 2\pi/1.414 = 4.44$ s.
 
 So Routh gives these numbers on paper, without having to drive a real plant into oscillation. In lesson 22 you'll see that this is exactly what a PID tuning recipe needs.
+
+## Seeing the three gains
+<!-- bite: 057ee994-4d9f-4193-8d03-6e4f79b22ee4 -->
+
+![The loop K/(s(s + 1)(s + 2)) after a unit step at three gains. K = 2: settles at 1. K = 6, the ultimate gain: rings for ever with a period of 4.44 s. K = 7: the swings grow](images/sweep-routh-k-responses.svg)
+
+The same loop at three gains, after a step. $K = 2$, inside the range, wobbles and settles at 1. $K = 6$, the ultimate gain, rings for ever: one swing every 4.44 s, the period Routh found on paper. $K = 7$, just past the edge, swings wider every time.
 
 ## Stability isn't yes or no
 <!-- bite: 29f90074-cf10-4207-a329-12dfe9963f45 -->
