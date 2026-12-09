@@ -1,0 +1,43 @@
+<svg role="img" width="363pt" height="304pt"
+ viewBox="0.00 0.00 363.00 304.00" xmlns="http://www.w3.org/2000/svg">
+<title>Setting up Unity: the Hub and an account, the editor with build modules, a code editor, a 2D project, and Play once</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 286)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-286 344.5,-286 344.5,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M266.45,-268C266.45,-268 60.05,-268 60.05,-268 54.05,-268 48.05,-262 48.05,-256 48.05,-256 48.05,-244 48.05,-244 48.05,-238 54.05,-232 60.05,-232 60.05,-232 266.45,-232 266.45,-232 272.45,-232 278.45,-238 278.45,-244 278.45,-244 278.45,-256 278.45,-256 278.45,-262 272.45,-268 266.45,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="163.25" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Unity Hub, and a Unity account</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M314.5,-210C314.5,-210 12,-210 12,-210 6,-210 0,-204 0,-198 0,-198 0,-186 0,-186 0,-180 6,-174 12,-174 12,-174 314.5,-174 314.5,-174 320.5,-174 326.5,-180 326.5,-186 326.5,-186 326.5,-198 326.5,-198 326.5,-204 320.5,-210 314.5,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="163.25" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Unity 6 LTS editor + Web and desktop build modules</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M163.25,-231.59C163.25,-228.56 163.25,-225.34 163.25,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="166.75,-222.11 163.25,-212.11 159.75,-222.11 166.75,-222.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M295.75,-152C295.75,-152 30.75,-152 30.75,-152 24.75,-152 18.75,-146 18.75,-140 18.75,-140 18.75,-128 18.75,-128 18.75,-122 24.75,-116 30.75,-116 30.75,-116 295.75,-116 295.75,-116 301.75,-116 307.75,-122 307.75,-128 307.75,-128 307.75,-140 307.75,-140 307.75,-146 301.75,-152 295.75,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="163.25" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a code editor: Visual Studio, VS Code or Rider</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M163.25,-173.59C163.25,-170.56 163.25,-167.34 163.25,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="166.75,-164.11 163.25,-154.11 159.75,-164.11 166.75,-164.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M302.5,-94C302.5,-94 24,-94 24,-94 18,-94 12,-88 12,-82 12,-82 12,-70 12,-70 12,-64 18,-58 24,-58 24,-58 302.5,-58 302.5,-58 308.5,-58 314.5,-64 314.5,-70 314.5,-70 314.5,-82 314.5,-82 314.5,-88 308.5,-94 302.5,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="163.25" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Hub: new project from the Universal 2D template</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M163.25,-115.59C163.25,-112.56 163.25,-109.34 163.25,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="166.75,-106.11 163.25,-96.11 159.75,-106.11 166.75,-106.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M266.45,-36C266.45,-36 60.05,-36 60.05,-36 54.05,-36 48.05,-30 48.05,-24 48.05,-24 48.05,-12 48.05,-12 48.05,-6 54.05,0 60.05,0 60.05,0 266.45,0 266.45,0 272.45,0 278.45,-6 278.45,-12 278.45,-12 278.45,-24 278.45,-24 278.45,-30 272.45,-36 266.45,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="163.25" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">check: Play runs the empty scene</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M163.25,-57.59C163.25,-54.56 163.25,-51.34 163.25,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="166.75,-48.11 163.25,-38.11 159.75,-48.11 166.75,-48.11"/>
+</g>
+</g>
+</svg>

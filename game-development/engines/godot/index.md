@@ -2,29 +2,38 @@
 
 ## What Godot is
 
-**Godot is a free, open-source game engine you program in GDScript, a language close to Python. This subject's lessons are coming soon.**
+**Godot is a free, open-source game engine you program in GDScript, a language close to Python.**
 
 > **[Beginner → Intermediate]** · MIT-licensed, small enough to understand, and the engine this vault recommends starting in.
 
-## This subject is coming soon
+## The lessons
 
-**More is coming.** This subject will teach the whole [[game-development/index|game development course]] the Godot way, in GDScript. The lessons aren't written yet; what's below is the plan, and the overview after it is what you can read today.
+This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the Godot way, in GDScript. Lesson 01 is written; the rest are planned and show as *coming soon* until they're written. The ideas behind each step are taught once in [[game-development/index|Game Development]].
 
-**The project:** one game, built step by step from the first lesson to the last: **a small 2D platformer** with a player who runs and jumps, enemies, sound, menus and saving, shipped on itch.io at the end. Every engine subject builds the same game, so you can compare how each engine does the same job.
+### Rooftop Runner (2D)
 
-### Lesson plan
+1. [[game-development/engines/godot/01-installing-and-setting-up-godot|01 — Installing and Setting Up Godot]]: Installing everything and checking it runs.
+2. [[game-development/engines/godot/02-your-first-scene|02 — Your First Scene]]: The sky and Ada built from nodes, and a first GDScript script.
+3. [[game-development/engines/godot/03-nodes-scenes-and-the-game-loop|03 — Nodes, Scenes and the Game Loop]]: Ada as a scene of her own, and `_process` vs `_physics_process`.
+4. [[game-development/engines/godot/04-input-and-running|04 — Input and Running]]: The Input Map, and a CharacterBody2D that runs.
+5. [[game-development/engines/godot/05-jumping-that-feels-good|05 — Jumping That Feels Good]]: Gravity, `move_and_slide`, coyote time, jump buffering and the jump cut.
+6. [[game-development/engines/godot/06-the-level-as-a-tilemap|06 — The Level as a TileMap]]: A tile set with collisions, and painting the level.
+7. [[game-development/engines/godot/07-the-camera|07 — The Camera]]: Camera2D with limits and drag margins.
+8. [[game-development/engines/godot/08-sprites-and-animation|08 — Sprites and Animation]]: AnimatedSprite2D from Ada's sprite sheet.
+9. [[game-development/engines/godot/09-goats|09 — Goats: Patrol, Chase and Stomp]]: An enemy scene, a state machine, and who wins a collision.
+10. [[game-development/engines/godot/10-sound-and-volume|10 — Sound and Volume]]: AudioStreamPlayer, and audio buses for music and effects.
+11. [[game-development/engines/godot/11-menus-the-hud-and-saving|11 — Menus, the HUD and Saving]]: Control nodes for menus and the HUD, and a save file in `user://`.
+12. [[game-development/engines/godot/12-shipping-rooftop-runner|12 — Shipping Rooftop Runner]]: Exporting for the web and desktop, and an itch.io page.
 
-1. **01 — Installing Godot and your first scene**: the editor, a project, and something on screen.
-2. **02 — The game loop and input**: `_process` and `_physics_process`, reading the keyboard and a controller.
-3. **03 — Movement and feel**: running and jumping, then the small tricks (coyote time, jump buffering) that make a platformer feel good.
-4. **04 — Collisions and the level**: solid ground, walls, platforms and a level built from tiles.
-5. **05 — Enemies**: an enemy that patrols, notices you and chases you.
-6. **06 — Animation**: idle, run and jump animations that follow what the player does.
-7. **07 — Sound**: music and sound effects, and mixing them so nothing drowns the rest.
-8. **08 — Menus and the HUD**: a title screen, a pause menu, health and score on screen.
-9. **09 — Saving**: saving progress and loading it back.
-10. **10 — Shipping it**: building the game for desktop and the web and putting it on itch.io.
+### Market Maze (3D)
 
+13. [[game-development/engines/godot/13-into-3d|13 — Into 3D]]: Node3D, a Camera3D, meshes and a sun.
+14. [[game-development/engines/godot/14-the-market-from-a-map|14 — The Market from a Map]]: Building the market from `market.txt` with a GridMap or a script.
+15. [[game-development/engines/godot/15-a-third-person-character-and-camera|15 — A Third-Person Character and Camera]]: CharacterBody3D, a SpringArm3D camera, and moving relative to it.
+16. [[game-development/engines/godot/16-crates-and-physics|16 — Crates and Physics]]: RigidBody3D crates, and the three kinds of body.
+17. [[game-development/engines/godot/17-goats-that-find-their-way|17 — Goats That Find Their Way]]: A navigation mesh and NavigationAgent3D.
+18. [[game-development/engines/godot/18-the-shopping-list-and-the-clock|18 — The Shopping List and the Clock]]: The round's rules, the goat's behaviour, and the HUD.
+19. [[game-development/engines/godot/19-performance-and-shipping-market-maze|19 — Performance and Shipping Market Maze]]: Godot's profiler, MultiMesh for the stalls, and exporting the game.
 
 ## Why it's the recommendation
 
@@ -54,7 +63,7 @@ extends CharacterBody2D
 func _physics_process(delta: float) -> void:
     var dir := Input.get_vector("left", "right", "up", "down")
     velocity = dir * speed
-    move_and_slide()
+    `move_and_slide`()
 ```
 
 **`_physics_process` is the fixed-timestep callback; `_process` is per-frame.** Movement and physics go in the first → [[game-development/02-engines-and-the-game-loop|note 02]].

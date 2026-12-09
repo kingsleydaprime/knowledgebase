@@ -1,0 +1,43 @@
+<svg role="img" width="431pt" height="304pt"
+ viewBox="0.00 0.00 431.00 304.00" xmlns="http://www.w3.org/2000/svg">
+<title>Setting up Unreal: an Epic account, the engine, a C++ toolchain, a blank project with Paper2D, and Play once</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 286)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-286 412.75,-286 412.75,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M300.57,-268C300.57,-268 94.18,-268 94.18,-268 88.18,-268 82.17,-262 82.17,-256 82.17,-256 82.17,-244 82.17,-244 82.17,-238 88.17,-232 94.17,-232 94.17,-232 300.57,-232 300.57,-232 306.57,-232 312.57,-238 312.57,-244 312.57,-244 312.57,-256 312.57,-256 312.57,-262 306.57,-268 300.57,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="197.38" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">an Epic Games account</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M382.75,-210C382.75,-210 12,-210 12,-210 6,-210 0,-204 0,-198 0,-198 0,-186 0,-186 0,-180 6,-174 12,-174 12,-174 382.75,-174 382.75,-174 388.75,-174 394.75,-180 394.75,-186 394.75,-186 394.75,-198 394.75,-198 394.75,-204 388.75,-210 382.75,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="197.38" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Unreal Engine 5 (Epic Games Launcher, or the Linux download)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M197.38,-231.59C197.38,-228.56 197.38,-225.34 197.38,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="200.88,-222.11 197.38,-212.11 193.88,-222.11 200.88,-222.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M348.25,-152C348.25,-152 46.5,-152 46.5,-152 40.5,-152 34.5,-146 34.5,-140 34.5,-140 34.5,-128 34.5,-128 34.5,-122 40.5,-116 46.5,-116 46.5,-116 348.25,-116 348.25,-116 354.25,-116 360.25,-122 360.25,-128 360.25,-128 360.25,-140 360.25,-140 360.25,-146 354.25,-152 348.25,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="197.38" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a C++ toolchain: Visual Studio 2022, Xcode or clang</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M197.38,-173.59C197.38,-170.56 197.38,-167.34 197.38,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="200.88,-164.11 197.38,-154.11 193.88,-164.11 200.88,-164.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M362.12,-94C362.12,-94 32.62,-94 32.62,-94 26.62,-94 20.62,-88 20.62,-82 20.62,-82 20.62,-70 20.62,-70 20.62,-64 26.62,-58 32.62,-58 32.62,-58 362.12,-58 362.12,-58 368.12,-58 374.12,-64 374.12,-70 374.12,-70 374.12,-82 374.12,-82 374.12,-88 368.12,-94 362.12,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="197.38" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">new project: Games → Blank; enable the Paper2D plugin</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M197.38,-115.59C197.38,-112.56 197.38,-109.34 197.38,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="200.88,-106.11 197.38,-96.11 193.88,-106.11 200.88,-106.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M300.57,-36C300.57,-36 94.18,-36 94.18,-36 88.18,-36 82.17,-30 82.17,-24 82.17,-24 82.17,-12 82.17,-12 82.17,-6 88.17,0 94.17,0 94.17,0 300.57,0 300.57,0 306.57,0 312.57,-6 312.57,-12 312.57,-12 312.57,-24 312.57,-24 312.57,-30 306.57,-36 300.57,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="197.38" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">check: Play in the editor</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M197.38,-57.59C197.38,-54.56 197.38,-51.34 197.38,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="200.88,-48.11 197.38,-38.11 193.88,-48.11 200.88,-48.11"/>
+</g>
+</g>
+</svg>

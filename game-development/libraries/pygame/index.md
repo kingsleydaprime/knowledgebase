@@ -4,29 +4,44 @@
 
 **Pygame is a Python library for making 2D games: it opens a window, draws pictures, plays sounds and reads the keyboard, and leaves the rest of the game to you.** It's been around since 2000, and a great many people wrote their first game in it.
 
-## This subject is coming soon
+## The lessons
 
-**More is coming.** This subject will build the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], step by step in Python. The lessons aren't written yet; this is the plan.
+This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the Pygame way, in Python. Lesson 01 is written; the rest are planned and show as *coming soon* until they're written. The ideas behind each step are taught once in [[game-development/index|Game Development]].
 
-**Rooftop Runner (2D):**
+### Rooftop Runner (2D)
 
-1. **01 — Your first window**: install with `pip`, open a 640 × 352 window and draw Ada as a box.
-2. **02 — The game loop 1**: `pygame.time.Clock` and the time each frame takes.
-3. **03 — The game loop 2**: a fixed timestep with an accumulator.
-4. **04 — Input and actions**: key events into actions, held and pressed.
-5. **05 — Running and gravity**: velocity, acceleration and the jump arc.
-6. **06 — The level as a grid**: reading `level1.txt` into tiles.
-7. **07 — Collisions 1**: `pygame.Rect` and boxes that overlap.
-8. **08 — Collisions 2**: pushing out of the tiles, one axis at a time.
-9. **09 — Jumping that feels good**: coyote time, jump buffering, the jump cut.
-10. **10 — The camera**: a dead zone and drawing the world offset.
-11. **11 — Sprites and animation**: cutting frames from the sprite sheet.
-12. **12 — Goats 1 and 2**: patrol, a state machine, chasing and stomping.
-13. **13 — Sound**: `pygame.mixer`, channels and volume.
-14. **14 — Screens, menus, the HUD and saving**: modes, text, and a JSON save.
-15. **15 — Performance and shipping**: profiling with `cProfile`, and packaging the game (pygbag for the web, PyInstaller for desktop).
+1. [[game-development/libraries/pygame/01-installing-python-and-pygame|01 — Installing Python and Pygame]]: Installing everything and checking it runs.
+2. [[game-development/libraries/pygame/02-your-first-window|02 — Your First Window]]: Opening a 640 × 352 window and drawing the sky and Ada as a box.
+3. [[game-development/libraries/pygame/03-the-game-loop-1|03 — The Game Loop 1: Frames and Delta Time]]: Timing each frame and moving in pixels per second, not per frame.
+4. [[game-development/libraries/pygame/04-the-game-loop-2|04 — The Game Loop 2: A Fixed Timestep]]: An accumulator, so the game always moves in steps of exactly 1/60 s.
+5. [[game-development/libraries/pygame/05-input-and-actions|05 — Input and Actions]]: Turning keys into actions, held and pressed.
+6. [[game-development/libraries/pygame/06-running-and-gravity|06 — Running and Gravity]]: Velocity, acceleration, and the jump arc.
+7. [[game-development/libraries/pygame/07-the-level-as-a-grid|07 — The Level as a Grid]]: Reading `level1.txt` into tiles, and pixel-to-tile maths.
+8. [[game-development/libraries/pygame/08-collisions-1|08 — Collisions 1: Boxes That Overlap]]: The box-overlap test every 2D game uses.
+9. [[game-development/libraries/pygame/09-collisions-2|09 — Collisions 2: Pushing Out of the Tiles]]: Moving one axis at a time, and landing.
+10. [[game-development/libraries/pygame/10-jumping-that-feels-good|10 — Jumping That Feels Good]]: Coyote time, jump buffering and the jump cut.
+11. [[game-development/libraries/pygame/11-the-camera|11 — The Camera]]: Following Ada with a dead zone, and clamping to the level.
+12. [[game-development/libraries/pygame/12-sprites-and-animation|12 — Sprites and Animation]]: Cutting frames from Ada's sprite sheet and picking the right one.
+13. [[game-development/libraries/pygame/13-goats-1|13 — Goats 1: Patrol]]: An enemy that walks and turns at edges and walls.
+14. [[game-development/libraries/pygame/14-goats-2|14 — Goats 2: Chasing and Stomping]]: A state machine, and who wins when Ada and a goat touch.
+15. [[game-development/libraries/pygame/15-sound-and-volume|15 — Sound and Volume]]: Sound effects, music, and volume in decibels.
+16. [[game-development/libraries/pygame/16-screens-menus-and-the-hud|16 — Screens, Menus and the HUD]]: The game's modes as a state machine, and text on screen.
+17. [[game-development/libraries/pygame/17-saving-progress|17 — Saving Progress]]: A versioned save file that survives updates and corruption.
+18. [[game-development/libraries/pygame/18-performance|18 — Performance]]: Measuring frames, and drawing only what is on screen.
+19. [[game-development/libraries/pygame/19-shipping-rooftop-runner|19 — Shipping Rooftop Runner]]: Packaging the game with pygbag for the web and PyInstaller for desktop, and an itch.io page.
 
-**Market Maze (3D):** Pygame has no 3D drawing of its own. The plan is a smaller 3D part: a raycaster (the technique behind the first 3D shooters) built in Pygame, or the same game using a Python 3D library such as Ursina. Decided when this part is written.
+### Market Maze (3D)
+
+Pygame has no 3D drawing of its own, so Market Maze here is a **raycaster**: a first-person 3D view drawn from the flat market map, the technique behind the first 3D shooters. Revisit when these lessons are written (a Python 3D library such as Ursina is the other option).
+
+20. [[game-development/libraries/pygame/20-into-3d-casting-rays|20 — Into 3D: Casting Rays]]: How a raycaster draws a 3D view from a flat grid, the trick behind the first 3D shooters.
+21. [[game-development/libraries/pygame/21-the-market-as-a-grid|21 — The Market as a Grid]]: Reading `market.txt` into a grid of stalls and walkways.
+22. [[game-development/libraries/pygame/22-walls-in-perspective|22 — Walls in Perspective]]: One ray per column of the screen, and wall height from distance.
+23. [[game-development/libraries/pygame/23-turning-and-walking|23 — Turning and Walking]]: Turning with the arrow keys and walking forward along the view.
+24. [[game-development/libraries/pygame/24-colliding-with-stalls|24 — Colliding with Stalls]]: Stopping at stalls and sliding along them.
+25. [[game-development/libraries/pygame/25-goats-that-find-their-way|25 — Goats That Find Their Way]]: A* on the market grid, and goats drawn as sprites in the 3D view.
+26. [[game-development/libraries/pygame/26-the-shopping-list-and-the-clock|26 — The Shopping List and the Clock]]: The round's rules, the goat's behaviour tree, and the HUD.
+27. [[game-development/libraries/pygame/27-shipping-market-maze|27 — Shipping Market Maze]]: Packaging the 3D game and putting it on itch.io.
 
 ## About this subject
 

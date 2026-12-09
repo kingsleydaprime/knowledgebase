@@ -1,0 +1,43 @@
+<svg role="img" width="421pt" height="304pt"
+ viewBox="0.00 0.00 421.00 304.00" xmlns="http://www.w3.org/2000/svg">
+<title>Setting up for raylib: a C compiler, raylib itself, pkg-config, a check program, and an editor</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 286)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-286 403,-286 403,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M324.62,-268C324.62,-268 60.38,-268 60.38,-268 54.38,-268 48.38,-262 48.38,-256 48.38,-256 48.38,-244 48.38,-244 48.38,-238 54.38,-232 60.38,-232 60.38,-232 324.62,-232 324.62,-232 330.62,-232 336.62,-238 336.62,-244 336.62,-244 336.62,-256 336.62,-256 336.62,-262 330.62,-268 324.62,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="192.5" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a C compiler (gcc, clang or the raylib installer)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M373,-210C373,-210 12,-210 12,-210 6,-210 0,-204 0,-198 0,-198 0,-186 0,-186 0,-180 6,-174 12,-174 12,-174 373,-174 373,-174 379,-174 385,-180 385,-186 385,-186 385,-198 385,-198 385,-204 379,-210 373,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="192.5" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">raylib: a package, Homebrew, the installer, or built from source</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M192.5,-231.59C192.5,-228.56 192.5,-225.34 192.5,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="196,-222.11 192.5,-212.11 189,-222.11 196,-222.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M295.7,-152C295.7,-152 89.3,-152 89.3,-152 83.3,-152 77.3,-146 77.3,-140 77.3,-140 77.3,-128 77.3,-128 77.3,-122 83.3,-116 89.3,-116 89.3,-116 295.7,-116 295.7,-116 301.7,-116 307.7,-122 307.7,-128 307.7,-128 307.7,-140 307.7,-140 307.7,-146 301.7,-152 295.7,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="192.5" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pkg&#45;config finds it</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M192.5,-173.59C192.5,-170.56 192.5,-167.34 192.5,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="196,-164.11 192.5,-154.11 189,-164.11 196,-164.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M347.12,-94C347.12,-94 37.88,-94 37.88,-94 31.88,-94 25.88,-88 25.88,-82 25.88,-82 25.88,-70 25.88,-70 25.88,-64 31.88,-58 37.88,-58 37.88,-58 347.12,-58 347.12,-58 353.12,-58 359.12,-64 359.12,-70 359.12,-70 359.12,-82 359.12,-82 359.12,-88 353.12,-94 347.12,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="192.5" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">check: compile version.c and print RAYLIB_VERSION</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M192.5,-115.59C192.5,-112.56 192.5,-109.34 192.5,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="196,-106.11 192.5,-96.11 189,-106.11 196,-106.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M329.88,-36C329.88,-36 55.12,-36 55.12,-36 49.12,-36 43.12,-30 43.12,-24 43.12,-24 43.12,-12 43.12,-12 43.12,-6 49.12,0 55.12,0 55.12,0 329.88,0 329.88,0 335.88,0 341.88,-6 341.88,-12 341.88,-12 341.88,-24 341.88,-24 341.88,-30 335.88,-36 329.88,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="192.5" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">VS Code + the C/C++ extension, and a Makefile</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M192.5,-57.59C192.5,-54.56 192.5,-51.34 192.5,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="196,-48.11 192.5,-38.11 189,-48.11 196,-48.11"/>
+</g>
+</g>
+</svg>

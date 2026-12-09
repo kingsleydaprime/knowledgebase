@@ -2,29 +2,38 @@
 
 ## What Unity is
 
-**Unity is a game engine you program in C#, used for most indie, mobile and VR games. This subject's lessons are coming soon.**
+**Unity is a game engine you program in C#, used for most indie, mobile and VR games.**
 
 > **[Intermediate]** · C#, the largest job market, the biggest asset ecosystem — and a fragmentation problem you should understand before committing.
 
-## This subject is coming soon
+## The lessons
 
-**More is coming.** This subject will teach the whole [[game-development/index|game development course]] the Unity way, in C#. The lessons aren't written yet; what's below is the plan, and the overview after it is what you can read today.
+This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the Unity way, in C#. Lesson 01 is written; the rest are planned and show as *coming soon* until they're written. The ideas behind each step are taught once in [[game-development/index|Game Development]].
 
-**The project:** one game, built step by step from the first lesson to the last: **a small 2D platformer** with a player who runs and jumps, enemies, sound, menus and saving, shipped on itch.io at the end. Every engine subject builds the same game, so you can compare how each engine does the same job.
+### Rooftop Runner (2D)
 
-### Lesson plan
+1. [[game-development/engines/unity/01-installing-and-setting-up-unity|01 — Installing and Setting Up Unity]]: Installing everything and checking it runs.
+2. [[game-development/engines/unity/02-your-first-scene|02 — Your First Scene]]: The sky and Ada as GameObjects, and a first C# script.
+3. [[game-development/engines/unity/03-gameobjects-components-and-the-game-loop|03 — GameObjects, Components and the Game Loop]]: Components, `Update` vs `FixedUpdate`, and `Time.deltaTime`.
+4. [[game-development/engines/unity/04-input-and-running|04 — Input and Running]]: The Input System, and a Rigidbody2D that runs.
+5. [[game-development/engines/unity/05-jumping-that-feels-good|05 — Jumping That Feels Good]]: Gravity scale, coyote time, jump buffering and the jump cut.
+6. [[game-development/engines/unity/06-the-level-as-a-tilemap|06 — The Level as a Tilemap]]: A Tilemap with a Tilemap Collider 2D, painted from the level.
+7. [[game-development/engines/unity/07-the-camera|07 — The Camera]]: Cinemachine following Ada, with a dead zone and confiner.
+8. [[game-development/engines/unity/08-sprites-and-animation|08 — Sprites and Animation]]: Slicing the sprite sheet, and an Animator.
+9. [[game-development/engines/unity/09-goats|09 — Goats: Patrol, Chase and Stomp]]: A goat prefab, a state machine, and who wins a collision.
+10. [[game-development/engines/unity/10-sound-and-volume|10 — Sound and Volume]]: AudioSource, and an AudioMixer for music and effects.
+11. [[game-development/engines/unity/11-menus-the-hud-and-saving|11 — Menus, the HUD and Saving]]: UI for menus and the HUD, scenes, and a JSON save file.
+12. [[game-development/engines/unity/12-shipping-rooftop-runner|12 — Shipping Rooftop Runner]]: A Web build, and an itch.io page.
 
-1. **01 — Installing Unity and your first scene**: the editor, a project, and something on screen.
-2. **02 — The game loop and input**: `Update` and `FixedUpdate`, reading the keyboard and a controller.
-3. **03 — Movement and feel**: running and jumping, then the small tricks (coyote time, jump buffering) that make a platformer feel good.
-4. **04 — Collisions and the level**: solid ground, walls, platforms and a level built from tiles.
-5. **05 — Enemies**: an enemy that patrols, notices you and chases you.
-6. **06 — Animation**: idle, run and jump animations that follow what the player does.
-7. **07 — Sound**: music and sound effects, and mixing them so nothing drowns the rest.
-8. **08 — Menus and the HUD**: a title screen, a pause menu, health and score on screen.
-9. **09 — Saving**: saving progress and loading it back.
-10. **10 — Shipping it**: building the game for desktop and the web and putting it on itch.io.
+### Market Maze (3D)
 
+13. [[game-development/engines/unity/13-into-3d|13 — Into 3D]]: A 3D scene, a camera, meshes and a directional light.
+14. [[game-development/engines/unity/14-the-market-from-a-map|14 — The Market from a Map]]: Building the market from `market.txt` with prefabs.
+15. [[game-development/engines/unity/15-a-third-person-character-and-camera|15 — A Third-Person Character and Camera]]: A CharacterController, a Cinemachine camera, and moving relative to it.
+16. [[game-development/engines/unity/16-crates-and-physics|16 — Crates and Physics]]: Rigidbody crates, colliders, and kinematic bodies.
+17. [[game-development/engines/unity/17-goats-that-find-their-way|17 — Goats That Find Their Way]]: A baked NavMesh and NavMeshAgent goats.
+18. [[game-development/engines/unity/18-the-shopping-list-and-the-clock|18 — The Shopping List and the Clock]]: The round's rules, the goat's behaviour, and the HUD.
+19. [[game-development/engines/unity/19-performance-and-shipping-market-maze|19 — Performance and Shipping Market Maze]]: The Profiler, GPU instancing, and a Web build.
 
 ## The model
 

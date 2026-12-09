@@ -1,0 +1,43 @@
+<svg role="img" width="374pt" height="304pt"
+ viewBox="0.00 0.00 374.00 304.00" xmlns="http://www.w3.org/2000/svg">
+<title>Setting up Godot: download it, make a project, set the window size, get export templates, and run once</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 286)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-286 355.75,-286 355.75,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M272.07,-268C272.07,-268 65.68,-268 65.68,-268 59.68,-268 53.67,-262 53.67,-256 53.67,-256 53.67,-244 53.67,-244 53.67,-238 59.67,-232 65.67,-232 65.67,-232 272.07,-232 272.07,-232 278.07,-232 284.07,-238 284.07,-244 284.07,-244 284.07,-256 284.07,-256 284.07,-262 278.07,-268 272.07,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="168.88" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">download Godot 4 (standard build)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M325.75,-210C325.75,-210 12,-210 12,-210 6,-210 0,-204 0,-198 0,-198 0,-186 0,-186 0,-180 6,-174 12,-174 12,-174 325.75,-174 325.75,-174 331.75,-174 337.75,-180 337.75,-186 337.75,-186 337.75,-198 337.75,-198 337.75,-204 331.75,-210 325.75,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="168.88" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Project Manager: a new project, Compatibility renderer</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M168.88,-231.59C168.88,-228.56 168.88,-225.34 168.88,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="172.38,-222.11 168.88,-212.11 165.38,-222.11 172.38,-222.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M310.75,-152C310.75,-152 27,-152 27,-152 21,-152 15,-146 15,-140 15,-140 15,-128 15,-128 15,-122 21,-116 27,-116 27,-116 310.75,-116 310.75,-116 316.75,-116 322.75,-122 322.75,-128 322.75,-128 322.75,-140 322.75,-140 322.75,-146 316.75,-152 310.75,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="168.88" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Project Settings: 640 × 352, stretch canvas_items</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M168.88,-173.59C168.88,-170.56 168.88,-167.34 168.88,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="172.38,-164.11 168.88,-154.11 165.38,-164.11 172.38,-164.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M272.07,-94C272.07,-94 65.68,-94 65.68,-94 59.68,-94 53.67,-88 53.67,-82 53.67,-82 53.67,-70 53.67,-70 53.67,-64 59.67,-58 65.67,-58 65.67,-58 272.07,-58 272.07,-58 278.07,-58 284.07,-64 284.07,-70 284.07,-70 284.07,-82 284.07,-82 284.07,-88 278.07,-94 272.07,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="168.88" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">export templates, for shipping later</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M168.88,-115.59C168.88,-112.56 168.88,-109.34 168.88,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="172.38,-106.11 168.88,-96.11 165.38,-106.11 172.38,-106.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M272.07,-36C272.07,-36 65.68,-36 65.68,-36 59.68,-36 53.67,-30 53.67,-24 53.67,-24 53.67,-12 53.67,-12 53.67,-6 59.67,0 65.67,0 65.67,0 272.07,0 272.07,0 278.07,0 284.07,-6 284.07,-12 284.07,-12 284.07,-24 284.07,-24 284.07,-30 278.07,-36 272.07,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="168.88" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">check: F5 runs an empty scene</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M168.88,-57.59C168.88,-54.56 168.88,-51.34 168.88,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="172.38,-48.11 168.88,-38.11 165.38,-48.11 172.38,-48.11"/>
+</g>
+</g>
+</svg>

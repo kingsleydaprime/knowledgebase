@@ -1,0 +1,43 @@
+<svg role="img" width="360pt" height="304pt"
+ viewBox="0.00 0.00 360.00 304.00" xmlns="http://www.w3.org/2000/svg">
+<title>Setting up for Pygame: Python, a virtual environment, pygame-ce, a check that it runs, and an editor</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 286)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-286 341.5,-286 341.5,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M311.5,-268C311.5,-268 12,-268 12,-268 6,-268 0,-262 0,-256 0,-256 0,-244 0,-244 0,-238 6,-232 12,-232 12,-232 311.5,-232 311.5,-232 317.5,-232 323.5,-238 323.5,-244 323.5,-244 323.5,-256 323.5,-256 323.5,-262 317.5,-268 311.5,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="161.75" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Python 3.10+ (python.org, Homebrew or your distro)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M293.5,-210C293.5,-210 30,-210 30,-210 24,-210 18,-204 18,-198 18,-198 18,-186 18,-186 18,-180 24,-174 30,-174 30,-174 293.5,-174 293.5,-174 299.5,-174 305.5,-180 305.5,-186 305.5,-186 305.5,-198 305.5,-198 305.5,-204 299.5,-210 293.5,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="161.75" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a project folder + a virtual environment (.venv)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M161.75,-231.59C161.75,-228.56 161.75,-225.34 161.75,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="165.25,-222.11 161.75,-212.11 158.25,-222.11 165.25,-222.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M264.95,-152C264.95,-152 58.55,-152 58.55,-152 52.55,-152 46.55,-146 46.55,-140 46.55,-140 46.55,-128 46.55,-128 46.55,-122 52.55,-116 58.55,-116 58.55,-116 264.95,-116 264.95,-116 270.95,-116 276.95,-122 276.95,-128 276.95,-128 276.95,-140 276.95,-140 276.95,-146 270.95,-152 264.95,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="161.75" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pip install pygame&#45;ce</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M161.75,-173.59C161.75,-170.56 161.75,-167.34 161.75,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="165.25,-164.11 161.75,-154.11 158.25,-164.11 165.25,-164.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M280.75,-94C280.75,-94 42.75,-94 42.75,-94 36.75,-94 30.75,-88 30.75,-82 30.75,-82 30.75,-70 30.75,-70 30.75,-64 36.75,-58 42.75,-58 42.75,-58 280.75,-58 280.75,-58 286.75,-58 292.75,-64 292.75,-70 292.75,-70 292.75,-82 292.75,-82 292.75,-88 286.75,-94 280.75,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="161.75" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">check: python &#45;m pygame.examples.aliens</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M161.75,-115.59C161.75,-112.56 161.75,-109.34 161.75,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="165.25,-106.11 161.75,-96.11 158.25,-106.11 165.25,-106.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M291.25,-36C291.25,-36 32.25,-36 32.25,-36 26.25,-36 20.25,-30 20.25,-24 20.25,-24 20.25,-12 20.25,-12 20.25,-6 26.25,0 32.25,0 32.25,0 291.25,0 291.25,0 297.25,0 303.25,-6 303.25,-12 303.25,-12 303.25,-24 303.25,-24 303.25,-30 297.25,-36 291.25,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="161.75" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">VS Code + the Python extension, using .venv</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M161.75,-57.59C161.75,-54.56 161.75,-51.34 161.75,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="165.25,-48.11 161.75,-38.11 158.25,-48.11 165.25,-48.11"/>
+</g>
+</g>
+</svg>

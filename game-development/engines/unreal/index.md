@@ -2,31 +2,40 @@
 
 ## What Unreal Engine is
 
-**Unreal Engine is a game engine you program in C++ and Blueprints (code drawn as boxes and wires), known for the best-looking 3D. This subject's lessons are coming soon.**
+**Unreal Engine is a game engine you program in C++ and Blueprints (code drawn as boxes and wires), known for the best-looking 3D.**
 
 > **[Advanced]** · C++ and Blueprints, AAA-grade rendering out of the box, and an engine with strong opinions you should not fight.
 
-## This subject is coming soon
+## The lessons
 
-**More is coming.** This subject will teach the whole [[game-development/index|game development course]] the Unreal Engine way, in C++ and Blueprints. The lessons aren't written yet; what's below is the plan, and the overview after it is what you can read today.
+This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the Unreal way, in Blueprints and C++. Lesson 01 is written; the rest are planned and show as *coming soon* until they're written. The ideas behind each step are taught once in [[game-development/index|Game Development]].
 
-**The project:** one game, built step by step from the first lesson to the last: **a small 2D platformer** with a player who runs and jumps, enemies, sound, menus and saving, shipped on itch.io at the end. Every engine subject builds the same game, so you can compare how each engine does the same job.
+### Rooftop Runner (2D)
 
-Unreal is strongest in 3D, so this subject adds one project of its own after the platformer: **a small 3D scene** you can walk around, lit and dressed, to see what the engine is known for.
+1. [[game-development/engines/unreal/01-installing-and-setting-up-unreal-engine|01 — Installing and Setting Up Unreal Engine]]: Installing everything and checking it runs.
+2. [[game-development/engines/unreal/02-your-first-level|02 — Your First Level]]: The sky and Ada placed in a level, and a first Blueprint.
+3. [[game-development/engines/unreal/03-actors-components-and-the-game-loop|03 — Actors, Components and the Game Loop]]: Actors and components, `BeginPlay` and `Tick`, and delta time.
+4. [[game-development/engines/unreal/04-blueprints-and-cpp|04 — Blueprints and C++]]: The same small behaviour written both ways, and when to use each.
+5. [[game-development/engines/unreal/05-input-and-running|05 — Input and Running]]: Enhanced Input, and a Paper2D character that runs.
+6. [[game-development/engines/unreal/06-jumping-that-feels-good|06 — Jumping That Feels Good]]: The Character Movement settings, coyote time and the jump cut.
+7. [[game-development/engines/unreal/07-the-level-as-a-tile-map|07 — The Level as a Tile Map]]: A Paper2D tile set and tile map with collision.
+8. [[game-development/engines/unreal/08-the-camera|08 — The Camera]]: A side-on orthographic camera that follows Ada.
+9. [[game-development/engines/unreal/09-flipbooks-and-animation|09 — Flipbooks and Animation]]: Paper2D flipbooks from Ada's sprite sheet.
+10. [[game-development/engines/unreal/10-goats|10 — Goats: Patrol, Chase and Stomp]]: A goat Blueprint, a state machine, and who wins a collision.
+11. [[game-development/engines/unreal/11-sound-and-volume|11 — Sound and Volume]]: Sound cues, sound classes and a mix.
+12. [[game-development/engines/unreal/12-menus-the-hud-and-saving|12 — Menus, the HUD and Saving]]: UMG widgets for menus and the HUD, and a SaveGame object.
+13. [[game-development/engines/unreal/13-shipping-rooftop-runner|13 — Shipping Rooftop Runner]]: Packaging for Windows or Linux, and an itch.io download page.
 
-### Lesson plan
+### Market Maze (3D)
 
-1. **01 — Installing Unreal Engine and your first scene**: the editor, a project, and something on screen.
-2. **02 — The game loop and input**: `Tick` and the fixed physics step, reading the keyboard and a controller.
-3. **03 — Movement and feel**: running and jumping, then the small tricks (coyote time, jump buffering) that make a platformer feel good.
-4. **04 — Collisions and the level**: solid ground, walls, platforms and a level built from tiles.
-5. **05 — Enemies**: an enemy that patrols, notices you and chases you.
-6. **06 — Animation**: idle, run and jump animations that follow what the player does.
-7. **07 — Sound**: music and sound effects, and mixing them so nothing drowns the rest.
-8. **08 — Menus and the HUD**: a title screen, a pause menu, health and score on screen.
-9. **09 — Saving**: saving progress and loading it back.
-10. **10 — Shipping it**: building the game for desktop and the web and putting it on itch.io.
-
+14. [[game-development/engines/unreal/14-into-3d-with-the-third-person-template|14 — Into 3D with the Third Person Template]]: Unreal's ready-made third-person character and camera.
+15. [[game-development/engines/unreal/15-the-market-from-a-map|15 — The Market from a Map]]: Spawning stalls from `market.txt` in a Blueprint or C++.
+16. [[game-development/engines/unreal/16-materials-and-lights|16 — Materials and Lights]]: Materials, a directional light, and Lumen.
+17. [[game-development/engines/unreal/17-crates-and-chaos-physics|17 — Crates and Chaos Physics]]: Simulated crates, and the three kinds of body.
+18. [[game-development/engines/unreal/18-goats-that-find-their-way|18 — Goats That Find Their Way]]: A Nav Mesh Bounds Volume and AI MoveTo.
+19. [[game-development/engines/unreal/19-behaviour-trees|19 — Behaviour Trees]]: The goat's behaviour in Unreal's own behaviour tree editor.
+20. [[game-development/engines/unreal/20-the-shopping-list-and-the-clock|20 — The Shopping List and the Clock]]: The round's rules and the HUD.
+21. [[game-development/engines/unreal/21-performance-and-shipping-market-maze|21 — Performance and Shipping Market Maze]]: Unreal Insights, instanced static meshes, and packaging.
 
 ## The model
 
