@@ -89,7 +89,7 @@ You could write all this as tangled `if`s. The state machine forces two good hab
 1. **One threshold for both directions.** The enemy flickers at the boundary. Use two.
 2. **Checking only distance.** An enemy that chases someone it can't reach looks broken. Add a "can reach" condition (same level here; line of sight or a path in bigger games).
 3. **Forgetting the drop check in chase.** The goat follows Ada straight off the roof.
-4. **Making it too good.** A goat that turns instantly and runs as fast as Ada can't be dodged, and that isn't fun. [[game-development/26-game-ai|Game AI]] has more on this.
+4. **Making it too good.** A goat that turns instantly and runs as fast as Ada can't be dodged, and that isn't fun. [[game-development/28-game-ai-2-behaviour-trees-and-utility|Game AI]] has more on this.
 
 ## Check your understanding
 <!-- bite: 73433d99-3da0-41a9-84fb-58a41ed88d17 -->
@@ -177,7 +177,7 @@ You can run a two-state machine by hand for any distance, and say why the two th
 ## Related
 <!-- bite: 2ba12b40-dd00-4151-b896-bd2056f90318 -->
 
-- [[game-development/26-game-ai|Game AI]]: behaviour trees, utility AI and pathfinding, for when two states aren't enough.
+- [[game-development/28-game-ai-2-behaviour-trees-and-utility|Game AI]]: behaviour trees, utility AI and pathfinding, for when two states aren't enough.
 - [[theory-of-computation/index|Theory of Computation]]: finite automata, the same idea in theory.
 
 ## About this lesson

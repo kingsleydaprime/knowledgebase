@@ -73,7 +73,7 @@ Physics runs at a fixed rate; rendering runs as fast as it can and **interpolate
 
 **This is the canonical article every game programmer reads** — Glenn Fiedler's *Fix Your Timestep!* Genuinely worth reading in full.
 
-**Determinism matters more than it looks.** It's what makes replays, lockstep multiplayer, and reproducible bug reports possible → [[game-development/28-multiplayer-and-networking|networking]]. Note the tension with floating point: the same code on different CPUs can differ in the last bit, which is why deterministic lockstep games sometimes use fixed-point arithmetic → [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|floating point]].
+**Determinism matters more than it looks.** It's what makes replays, lockstep multiplayer, and reproducible bug reports possible → [[game-development/29-multiplayer-and-networking|networking]]. Note the tension with floating point: the same code on different CPUs can differ in the last bit, which is why deterministic lockstep games sometimes use fixed-point arithmetic → [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|floating point]].
 
 ## Entity Component System
 <!-- bite: ab3812ce-70c9-40cd-be7f-10c35a98e412 -->
@@ -175,8 +175,8 @@ The loop, built by hand: [[game-development/libraries/canvas-threejs/index|Canva
 
 ## Related
 <!-- bite: 748303ca-0f70-4a7b-b00c-6756918981b5 -->
-- [[game-development/20-graphics-for-games|graphics for games]] — what `render()` does
-- [[game-development/24-game-physics|game physics]] — what `update()` does
+- [[game-development/23-graphics-for-games-1-the-3d-frame-budget|graphics for games]] — what `render()` does
+- [[game-development/25-game-physics|game physics]] — what `update()` does
 - [[computer-architecture/10-caches-in-depth|caches]] — why ECS is fast
 - [[programming-fundamentals/13-objects-and-classes|objects and classes]] — the inheritance failure ECS answers
 

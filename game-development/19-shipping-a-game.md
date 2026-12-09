@@ -78,7 +78,7 @@ The last one matters most. Watch someone play without helping; every question th
 ## 4. Scope: why shipping small matters
 <!-- bite: 63aa87d2-0dc6-455a-a324-2e3dc443b43b -->
 
-Most first games are never finished, because they keep growing. Rooftop Runner is one level on purpose. Shipping it teaches the parts nobody enjoys (builds, paths, store pages) on something small, so the next game ships too. [[game-development/29-tools-and-production|Tools and Production]] and [[game-development/30-getting-started|Getting Started]] say more about keeping scope small.
+Most first games are never finished, because they keep growing. Rooftop Runner is one level on purpose. Shipping it teaches the parts nobody enjoys (builds, paths, store pages) on something small, so the next game ships too. [[game-development/30-tools-and-production|Tools and Production]] and [[game-development/31-getting-started|Getting Started]] say more about keeping scope small.
 
 ## Common pitfalls
 <!-- bite: c9482d38-d715-48b5-a20f-d1294ad1e91f -->
@@ -132,7 +132,7 @@ Most first games are never finished, because they keep growing. Rooftop Runner i
 
 You can list the steps from project to itch.io page, name the three classic web-build bugs, and run the pre-release check.
 
-**Next:** [[game-development/20-graphics-for-games|Graphics for Games]]. Rooftop Runner is done. Before the 3D game, a look at what drawing costs and how games fake what they can't afford.
+**Next:** [[game-development/23-graphics-for-games-1-the-3d-frame-budget|Graphics for Games]]. Rooftop Runner is done. Before the 3D game, a look at what drawing costs and how games fake what they can't afford.
 
 ## Do it in your tool
 <!-- bite: e4965209-9f91-478d-9378-a20c6f71fc01 -->

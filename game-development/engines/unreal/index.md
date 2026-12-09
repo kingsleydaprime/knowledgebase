@@ -40,7 +40,7 @@ Unreal is strongest in 3D, so this subject adds one project of its own after the
 - **`AGameMode`** — the rules; server-authoritative
 - **`UGameInstance`** — persists across level loads
 
-**The pawn/controller split is the design worth understanding.** It exists so that a body can be driven by a player *or* by AI without changing the body — and because in multiplayer the controller is where authority lives → [[game-development/28-multiplayer-and-networking|networking]].
+**The pawn/controller split is the design worth understanding.** It exists so that a body can be driven by a player *or* by AI without changing the body — and because in multiplayer the controller is where authority lives → [[game-development/29-multiplayer-and-networking|networking]].
 
 ## The C++ is a dialect
 
@@ -74,9 +74,9 @@ A visual scripting graph, and **not a toy** — shipped AAA games use them heavi
 
 **The mature convention:** systems and performance-critical work in **C++**, then expose it (`BlueprintCallable`, `BlueprintImplementableEvent`) so designers compose gameplay in **Blueprints**.
 
-**Why that split:** it's the [[game-development/29-tools-and-production|iteration-time argument]] — designers change behaviour without a programmer and without a 10-minute compile.
+**Why that split:** it's the [[game-development/30-tools-and-production|iteration-time argument]] — designers change behaviour without a programmer and without a 10-minute compile.
 
-**Where Blueprints go wrong:** large graphs become unreadable ("blueprint spaghetti"), they diff badly in version control (binary assets → [[game-development/29-tools-and-production|why games broke git]]), and tight per-frame loops are meaningfully slower than C++.
+**Where Blueprints go wrong:** large graphs become unreadable ("blueprint spaghetti"), they diff badly in version control (binary assets → [[game-development/30-tools-and-production|why games broke git]]), and tight per-frame loops are meaningfully slower than C++.
 
 ## What you get for free
 
@@ -101,6 +101,6 @@ If the goal is photorealism, you would spend years reproducing that.
 ## Related
 - [[game-development/engines/index|engines/]] · [[game-development/engines/unity/index|Unity]]
 - [[languages/05-cpp/index|C++]] — the language it deviates from
-- [[game-development/20-graphics-for-games|graphics for games]] — what Lumen and Nanite are solving
+- [[game-development/23-graphics-for-games-1-the-3d-frame-budget|graphics for games]] — what Lumen and Nanite are solving
 
 *Source: [reference] — from the Unreal Engine documentation, Aug 2026.*

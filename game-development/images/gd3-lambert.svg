@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img">
+<title>Lambert lighting: a floor facing up, lit from 60 degrees off vertical, gets cos 60 = 0.5 of the full light</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="360.0" y="24.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Brightness = cos(angle between the surface's normal and the light)</text>
+<line x1="40.0" y1="230.0" x2="200.0" y2="230.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="120.0" y1="230.0" x2="120.0" y2="130.0" stroke="#059669" stroke-width="2"/>
+<line x1="120.0" y1="130.0" x2="115.8" y2="139.1" stroke="#059669" stroke-width="2"/>
+<line x1="120.0" y1="130.0" x2="124.2" y2="139.1" stroke="#059669" stroke-width="2"/>
+<text x="126.0" y="126.0" font-size="13" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">n</text>
+<line x1="120.0" y1="230.0" x2="120.0" y2="130.0" stroke="#f59e0b" stroke-width="2"/>
+<line x1="120.0" y1="130.0" x2="115.8" y2="139.1" stroke="#f59e0b" stroke-width="2"/>
+<line x1="120.0" y1="130.0" x2="124.2" y2="139.1" stroke="#f59e0b" stroke-width="2"/>
+<text x="120.0" y="114.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">light</text>
+<rect x="50.0" y="240.0" width="140.0" height="26.0" fill="#facc15" stroke="#6b7280" stroke-width="1" fill-opacity="0.9500000000000001"/>
+<text x="120.0" y="284.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0° → 1</text>
+<line x1="280.0" y1="230.0" x2="440.0" y2="230.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="360.0" y1="230.0" x2="360.0" y2="130.0" stroke="#059669" stroke-width="2"/>
+<line x1="360.0" y1="130.0" x2="355.8" y2="139.1" stroke="#059669" stroke-width="2"/>
+<line x1="360.0" y1="130.0" x2="364.2" y2="139.1" stroke="#059669" stroke-width="2"/>
+<text x="366.0" y="126.0" font-size="13" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">n</text>
+<line x1="360.0" y1="230.0" x2="446.6" y2="180.0" stroke="#f59e0b" stroke-width="2"/>
+<line x1="446.6" y1="180.0" x2="436.6" y2="180.9" stroke="#f59e0b" stroke-width="2"/>
+<line x1="446.6" y1="180.0" x2="440.8" y2="188.2" stroke="#f59e0b" stroke-width="2"/>
+<text x="455.3" y="169.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">light</text>
+<rect x="290.0" y="240.0" width="140.0" height="26.0" fill="#facc15" stroke="#6b7280" stroke-width="1" fill-opacity="0.5"/>
+<text x="360.0" y="284.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">60° → 0.5</text>
+<line x1="520.0" y1="230.0" x2="680.0" y2="230.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="600.0" y1="230.0" x2="600.0" y2="130.0" stroke="#059669" stroke-width="2"/>
+<line x1="600.0" y1="130.0" x2="595.8" y2="139.1" stroke="#059669" stroke-width="2"/>
+<line x1="600.0" y1="130.0" x2="604.2" y2="139.1" stroke="#059669" stroke-width="2"/>
+<text x="606.0" y="126.0" font-size="13" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">n</text>
+<line x1="600.0" y1="230.0" x2="686.6" y2="280.0" stroke="#f59e0b" stroke-width="2"/>
+<line x1="686.6" y1="280.0" x2="680.8" y2="271.8" stroke="#f59e0b" stroke-width="2"/>
+<line x1="686.6" y1="280.0" x2="676.6" y2="279.1" stroke="#f59e0b" stroke-width="2"/>
+<text x="695.3" y="279.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">light</text>
+<rect x="530.0" y="240.0" width="140.0" height="26.0" fill="#facc15" stroke="#6b7280" stroke-width="1" fill-opacity="0.05"/>
+<text x="600.0" y="284.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">120° → 0 (clamped)</text>
+</svg>

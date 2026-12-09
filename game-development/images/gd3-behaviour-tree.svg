@@ -1,0 +1,71 @@
+<svg role="img" width="680pt" height="201pt"
+ viewBox="0.00 0.00 680.00 201.00" xmlns="http://www.w3.org/2000/svg">
+<title>A goat's behaviour tree: a selector tries run home (if just hit), then chase Ada (if within 10 m), then wander</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 197)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-197 676.31,-197 676.31,4 -4,4"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="black" d="M529.06,-193C529.06,-193 360.06,-193 360.06,-193 354.06,-193 348.06,-187 348.06,-181 348.06,-181 348.06,-162.5 348.06,-162.5 348.06,-156.5 354.06,-150.5 360.06,-150.5 360.06,-150.5 529.06,-150.5 529.06,-150.5 535.06,-150.5 541.06,-156.5 541.06,-162.5 541.06,-162.5 541.06,-181 541.06,-181 541.06,-187 535.06,-193 529.06,-193"/>
+<text xml:space="preserve" text-anchor="middle" x="444.56" y="-175.7" font-family="Helvetica,sans-Serif" font-size="14.00">Selector ?</text>
+<text xml:space="preserve" text-anchor="middle" x="444.56" y="-158.45" font-family="Helvetica,sans-Serif" font-size="14.00">(first child that succeeds)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="black" d="M310.93,-114.5C310.93,-114.5 234.18,-114.5 234.18,-114.5 228.18,-114.5 222.18,-108.5 222.18,-102.5 222.18,-102.5 222.18,-84 222.18,-84 222.18,-78 228.18,-72 234.18,-72 234.18,-72 310.93,-72 310.93,-72 316.93,-72 322.93,-78 322.93,-84 322.93,-84 322.93,-102.5 322.93,-102.5 322.93,-108.5 316.93,-114.5 310.93,-114.5"/>
+<text xml:space="preserve" text-anchor="middle" x="272.56" y="-97.2" font-family="Helvetica,sans-Serif" font-size="14.00">Sequence →</text>
+<text xml:space="preserve" text-anchor="middle" x="272.56" y="-79.95" font-family="Helvetica,sans-Serif" font-size="14.00">run home</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="black" d="M398.01,-150.05C376.88,-140.65 351.7,-129.45 329.46,-119.56"/>
+<polygon fill="black" stroke="black" points="331.08,-116.45 320.52,-115.58 328.24,-122.85 331.08,-116.45"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="black" d="M482.93,-114.5C482.93,-114.5 406.18,-114.5 406.18,-114.5 400.18,-114.5 394.18,-108.5 394.18,-102.5 394.18,-102.5 394.18,-84 394.18,-84 394.18,-78 400.18,-72 406.18,-72 406.18,-72 482.93,-72 482.93,-72 488.93,-72 494.93,-78 494.93,-84 494.93,-84 494.93,-102.5 494.93,-102.5 494.93,-108.5 488.93,-114.5 482.93,-114.5"/>
+<text xml:space="preserve" text-anchor="middle" x="444.56" y="-97.2" font-family="Helvetica,sans-Serif" font-size="14.00">Sequence →</text>
+<text xml:space="preserve" text-anchor="middle" x="444.56" y="-79.95" font-family="Helvetica,sans-Serif" font-size="14.00">chase Ada</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="black" d="M444.56,-150.25C444.56,-142.87 444.56,-134.37 444.56,-126.25"/>
+<polygon fill="black" stroke="black" points="448.06,-126.32 444.56,-116.32 441.06,-126.32 448.06,-126.32"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="black" d="M581.81,-114.5C581.81,-114.5 525.31,-114.5 525.31,-114.5 519.31,-114.5 513.31,-108.5 513.31,-102.5 513.31,-102.5 513.31,-84 513.31,-84 513.31,-78 519.31,-72 525.31,-72 525.31,-72 581.81,-72 581.81,-72 587.81,-72 593.81,-78 593.81,-84 593.81,-84 593.81,-102.5 593.81,-102.5 593.81,-108.5 587.81,-114.5 581.81,-114.5"/>
+<text xml:space="preserve" text-anchor="middle" x="553.56" y="-97.2" font-family="Helvetica,sans-Serif" font-size="14.00">wander</text>
+<text xml:space="preserve" text-anchor="middle" x="553.56" y="-79.95" font-family="Helvetica,sans-Serif" font-size="14.00">(fallback)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="black" d="M474.05,-150.05C486.66,-141.2 501.54,-130.76 514.99,-121.32"/>
+<polygon fill="black" stroke="black" points="516.62,-124.45 522.8,-115.84 512.6,-118.72 516.62,-124.45"/>
+</g>
+<g id="node5" class="node">
+<ellipse fill="#e5e7eb" stroke="black" cx="98.56" cy="-18" rx="98.56" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="98.56" y="-13.32" font-family="Helvetica,sans-Serif" font-size="14.00">hit in the last 3 s?</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="black" d="M223.63,-71.65C199.74,-61.6 171.09,-49.53 147.24,-39.49"/>
+<polygon fill="black" stroke="black" points="148.62,-36.28 138.05,-35.62 145.91,-42.73 148.62,-36.28"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="black" d="M318.43,-36C318.43,-36 226.68,-36 226.68,-36 220.68,-36 214.68,-30 214.68,-24 214.68,-24 214.68,-12 214.68,-12 214.68,-6 220.68,0 226.68,0 226.68,0 318.43,0 318.43,0 324.43,0 330.43,-6 330.43,-12 330.43,-12 330.43,-24 330.43,-24 330.43,-30 324.43,-36 318.43,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="272.56" y="-13.32" font-family="Helvetica,sans-Serif" font-size="14.00">go to start cell</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="black" d="M272.56,-71.85C272.56,-64.34 272.56,-55.69 272.56,-47.59"/>
+<polygon fill="black" stroke="black" points="276.06,-47.83 272.56,-37.83 269.06,-47.83 276.06,-47.83"/>
+</g>
+<g id="node7" class="node">
+<ellipse fill="#e5e7eb" stroke="black" cx="444.56" cy="-18" rx="95.93" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="444.56" y="-13.32" font-family="Helvetica,sans-Serif" font-size="14.00">Ada within 10 m?</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="black" d="M444.56,-71.85C444.56,-64.34 444.56,-55.69 444.56,-47.59"/>
+<polygon fill="black" stroke="black" points="448.06,-47.83 444.56,-37.83 441.06,-47.83 448.06,-47.83"/>
+</g>
+<g id="node8" class="node">
+<path fill="#d1fae5" stroke="black" d="M660.31,-36C660.31,-36 570.81,-36 570.81,-36 564.81,-36 558.81,-30 558.81,-24 558.81,-24 558.81,-12 558.81,-12 558.81,-6 564.81,0 570.81,0 570.81,0 660.31,0 660.31,0 666.31,0 672.31,-6 672.31,-12 672.31,-12 672.31,-24 672.31,-24 672.31,-30 666.31,-36 660.31,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="615.56" y="-13.32" font-family="Helvetica,sans-Serif" font-size="14.00">follow A* path</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="black" d="M492.65,-71.65C514.99,-62.08 541.58,-50.69 564.3,-40.96"/>
+<polygon fill="black" stroke="black" points="565.57,-44.22 573.38,-37.07 562.81,-37.79 565.57,-44.22"/>
+</g>
+</g>
+</svg>

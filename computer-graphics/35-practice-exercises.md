@@ -111,7 +111,7 @@ Load an OBJ, compute face normals, then smooth vertex normals by averaging. Rend
 - [[computer-graphics/36-practice-exercises-solutions|Solutions]]
 - [[computer-graphics/37-ssg-511-question-bank|SSG 511 question bank]]
 - [[computer-graphics/index|the course]]
-- [[game-development/20-graphics-for-games|graphics for games]] — the same material under a frame budget
+- [[game-development/23-graphics-for-games-1-the-3d-frame-budget|graphics for games]] — the same material under a frame budget
 
 ## About this lesson
 <!-- bite: f2754ed1-1b95-4f67-829e-cbeeac027c07 -->

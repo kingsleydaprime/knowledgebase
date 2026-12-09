@@ -21,7 +21,7 @@ id: ef166b83-6cc5-48ef-9da3-30b04087647b
 - **Vectors** — add, scale, dot, cross (in 2D, a scalar) → [[game-development/01-what-game-development-actually-is|the maths you need]]
 - **Newton's laws**, and $F = ma$
 - **The fixed timestep**, and why → [[game-development/02-engines-and-the-game-loop|the game loop]]
-- **The theory this implements** → [[game-development/24-game-physics|game physics]]
+- **The theory this implements** → [[game-development/25-game-physics|game physics]]
 - Helpful: [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|ODEs]]
 
 **Any language with a simple drawing surface.** Python + pygame, JS + canvas, C++ + SDL, Rust + macroquad. **Rendering must be trivial or it becomes the project.**
@@ -63,7 +63,7 @@ A tangential impulse, bounded by the normal impulse times the friction coefficie
 
 **9. The iterative solver.**
 Multiple contacts must be resolved together. Collect all contacts, then loop over them applying corrections **4–10 times per step**.
-*Works when:* **a stack of five boxes stands still.** This is the hardest milestone and the most satisfying — and if it jitters, more iterations is the knob → [[game-development/24-game-physics|note 24]].
+*Works when:* **a stack of five boxes stands still.** This is the hardest milestone and the most satisfying — and if it jitters, more iterations is the knob → [[game-development/25-game-physics|note 24]].
 
 **10. Broad phase.**
 Pair testing is O(n²). Add a spatial grid or sweep-and-prune.
@@ -112,7 +112,7 @@ Bodies below a velocity threshold for N frames stop being simulated until touche
 
 ## Related
 <!-- bite: 7a3c60f9-37f7-4afc-ba1a-8804d060435f -->
-- [[game-development/24-game-physics|game physics]] — the theory this implements
+- [[game-development/25-game-physics|game physics]] — the theory this implements
 - [[game-development/engines/from-scratch|from scratch]] — where this fits in an engine
 - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|ODEs]] — integrators properly
 - [[continuum-mechanics/index|continuum mechanics]] — what real simulation looks like

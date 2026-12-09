@@ -67,7 +67,7 @@ public class PlayerController : MonoBehaviour
 
 **`Update` on 10,000 objects is 10,000 managed→native calls.** Past a certain count, one manager iterating a list beats per-object `Update`.
 
-**The general shape: Unity's convenience APIs are fine at small scale and are the thing you remove when profiling** → [[game-development/29-tools-and-production|profile on target hardware]].
+**The general shape: Unity's convenience APIs are fine at small scale and are the thing you remove when profiling** → [[game-development/30-tools-and-production|profile on target hardware]].
 
 ## The fragmentation problem
 

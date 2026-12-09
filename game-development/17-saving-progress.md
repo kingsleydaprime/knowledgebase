@@ -156,7 +156,7 @@ You can say what the loader does with each kind of save, and write the v1 → v2
 <!-- bite: 3a9dbb7a-0118-415a-abb3-546f7e951579 -->
 
 - [[databases/index|Databases]]: schema migrations, the same idea for a whole database.
-- [[game-development/28-multiplayer-and-networking|Multiplayer and Networking]]: why servers never trust the client.
+- [[game-development/29-multiplayer-and-networking|Multiplayer and Networking]]: why servers never trust the client.
 
 ## About this lesson
 <!-- bite: b17e9529-627d-42b4-9563-b0df16bbb74b -->

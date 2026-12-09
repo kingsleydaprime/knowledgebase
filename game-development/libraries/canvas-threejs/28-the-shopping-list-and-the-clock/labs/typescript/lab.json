@@ -1,0 +1,5 @@
+{
+  "lesson": "game-development/libraries/canvas-threejs/28-the-shopping-list-and-the-clock/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["round.ts"]
+}

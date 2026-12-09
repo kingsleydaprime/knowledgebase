@@ -42,7 +42,7 @@ This single constraint drives the differences:
 | Correctness | Must be right | **Must be plausible, at speed** |
 | Architecture driver | Maintainability | **Cache locality** |
 
-**"Must be plausible rather than right" is the one that surprises people.** A physics engine is not solving Newtonian mechanics; it's producing something that looks convincing within the budget. Interpenetrating objects are pushed apart by an approximation nobody would defend as physics. Being visibly wrong is a bug; being *actually* wrong is normal → [[game-development/24-game-physics|game physics]].
+**"Must be plausible rather than right" is the one that surprises people.** A physics engine is not solving Newtonian mechanics; it's producing something that looks convincing within the budget. Interpenetrating objects are pushed apart by an approximation nobody would defend as physics. Being visibly wrong is a bug; being *actually* wrong is normal → [[game-development/25-game-physics|game physics]].
 
 **And "worst case is the experience" reframes optimisation.** In web work you optimise the average and watch the tail. In games the tail *is* the product — a 99th-percentile frame is one bad frame every 1.6 seconds at 60 Hz.
 
@@ -61,7 +61,7 @@ The disciplines, and roughly how a team divides:
 
 **Production** — scheduling, scope, shipping.
 
-**Most of a game is not code.** On a large title, engineers are a minority, and much of their work is building the tools and systems that let designers and artists work without them. **That's the structural difference from most software teams, and it's why "content pipeline" is a first-class engineering concern** → [[game-development/29-tools-and-production|tools and production]].
+**Most of a game is not code.** On a large title, engineers are a minority, and much of their work is building the tools and systems that let designers and artists work without them. **That's the structural difference from most software teams, and it's why "content pipeline" is a first-class engineering concern** → [[game-development/30-tools-and-production|tools and production]].
 
 ## The two ways in
 <!-- bite: 2c05b866-c412-461f-9024-f42d37af4411 -->
@@ -162,7 +162,7 @@ You can explain the 16.67 ms budget and why the worst frame matters, and you kno
 ## Related
 <!-- bite: e156224b-9acb-4550-b5c3-c2e3132c58a1 -->
 - [[game-development/02-engines-and-the-game-loop|engines and the game loop]] — the technical starting point
-- [[game-development/30-getting-started|getting started]] — what to actually build first
+- [[game-development/31-getting-started|getting started]] — what to actually build first
 - [[computer-graphics/index|computer graphics]] — the rendering half, already here
 - [[programming-fundamentals/index|programming fundamentals]] — if this is where you're starting from
 

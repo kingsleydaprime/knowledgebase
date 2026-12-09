@@ -1,0 +1,35 @@
+<svg role="img" width="377pt" height="246pt"
+ viewBox="0.00 0.00 377.00 246.00" xmlns="http://www.w3.org/2000/svg">
+<title>Shadow mapping: draw depth from the light, then each pixel compares its distance to the light with the stored depth</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 228)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-228 358.75,-228 358.75,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M316.75,-210C316.75,-210 24,-210 24,-210 18,-210 12,-204 12,-198 12,-198 12,-186 12,-186 12,-180 18,-174 24,-174 24,-174 316.75,-174 316.75,-174 322.75,-174 328.75,-180 328.75,-186 328.75,-186 328.75,-198 328.75,-198 328.75,-204 322.75,-210 316.75,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="170.38" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">render depth from the light&#39;s view: the shadow map</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M273.57,-152C273.57,-152 67.18,-152 67.18,-152 61.18,-152 55.17,-146 55.17,-140 55.17,-140 55.17,-128 55.17,-128 55.17,-122 61.17,-116 67.17,-116 67.17,-116 273.57,-116 273.57,-116 279.57,-116 285.57,-122 285.57,-128 285.57,-128 285.57,-140 285.57,-140 285.57,-146 279.57,-152 273.57,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="170.38" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">render the scene from the camera</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M170.38,-173.59C170.38,-170.56 170.38,-167.34 170.38,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="173.88,-164.11 170.38,-154.11 166.88,-164.11 173.88,-164.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M287.88,-94C287.88,-94 52.88,-94 52.88,-94 46.88,-94 40.88,-88 40.88,-82 40.88,-82 40.88,-70 40.88,-70 40.88,-64 46.88,-58 52.88,-58 52.88,-58 287.88,-58 287.88,-58 293.88,-58 299.88,-64 299.88,-70 299.88,-70 299.88,-82 299.88,-82 299.88,-88 293.88,-94 287.88,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="170.38" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">for each pixel: how far is it from the light?</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M170.38,-115.59C170.38,-112.56 170.38,-109.34 170.38,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="173.88,-106.11 170.38,-96.11 166.88,-106.11 173.88,-106.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M328.75,-36C328.75,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 328.75,0 328.75,0 334.75,0 340.75,-6 340.75,-12 340.75,-12 340.75,-24 340.75,-24 340.75,-30 334.75,-36 328.75,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="170.38" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">farther than the shadow map says? then it is in shadow</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M170.38,-57.59C170.38,-54.56 170.38,-51.34 170.38,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="173.88,-48.11 170.38,-38.11 166.88,-48.11 173.88,-48.11"/>
+</g>
+</g>
+</svg>

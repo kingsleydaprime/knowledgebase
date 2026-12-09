@@ -1,0 +1,43 @@
+<svg role="img" width="443pt" height="304pt"
+ viewBox="0.00 0.00 443.00 304.00" xmlns="http://www.w3.org/2000/svg">
+<title>The content pipeline: author files are imported, processed and packed for each platform before they ship</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 286)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-286 424.75,-286 424.75,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M306.57,-268C306.57,-268 100.18,-268 100.18,-268 94.18,-268 88.17,-262 88.17,-256 88.17,-256 88.17,-244 88.17,-244 88.17,-238 94.17,-232 100.17,-232 100.17,-232 306.57,-232 306.57,-232 312.57,-232 318.57,-238 318.57,-244 318.57,-244 318.57,-256 318.57,-256 318.57,-262 312.57,-268 306.57,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="203.38" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">author files: .blend, .psd, .wav</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M306.57,-210C306.57,-210 100.18,-210 100.18,-210 94.18,-210 88.17,-204 88.17,-198 88.17,-198 88.17,-186 88.17,-186 88.17,-180 94.17,-174 100.17,-174 100.17,-174 306.57,-174 306.57,-174 312.57,-174 318.57,-180 318.57,-186 318.57,-186 318.57,-198 318.57,-198 318.57,-204 312.57,-210 306.57,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="203.38" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">import</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M203.38,-231.59C203.38,-228.56 203.38,-225.34 203.38,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="206.88,-222.11 203.38,-212.11 199.88,-222.11 206.88,-222.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M394.75,-152C394.75,-152 12,-152 12,-152 6,-152 0,-146 0,-140 0,-140 0,-128 0,-128 0,-122 6,-116 12,-116 12,-116 394.75,-116 394.75,-116 400.75,-116 406.75,-122 406.75,-128 406.75,-128 406.75,-140 406.75,-140 406.75,-146 400.75,-152 394.75,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="203.38" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">process: compress textures, make LODs, bake light, build colliders</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M203.38,-173.59C203.38,-170.56 203.38,-167.34 203.38,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="206.88,-164.11 203.38,-154.11 199.88,-164.11 206.88,-164.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M350.88,-94C350.88,-94 55.88,-94 55.88,-94 49.88,-94 43.88,-88 43.88,-82 43.88,-82 43.88,-70 43.88,-70 43.88,-64 49.88,-58 55.88,-58 55.88,-58 350.88,-58 350.88,-58 356.88,-58 362.88,-64 362.88,-70 362.88,-70 362.88,-82 362.88,-82 362.88,-88 356.88,-94 350.88,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="203.38" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">platform files: BC7 / ASTC textures, packed meshes</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M203.38,-115.59C203.38,-112.56 203.38,-109.34 203.38,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="206.88,-106.11 203.38,-96.11 199.88,-106.11 206.88,-106.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M307,-36C307,-36 99.75,-36 99.75,-36 93.75,-36 87.75,-30 87.75,-24 87.75,-24 87.75,-12 87.75,-12 87.75,-6 93.75,0 99.75,0 99.75,0 307,0 307,0 313,0 319,-6 319,-12 319,-12 319,-24 319,-24 319,-30 313,-36 307,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="203.38" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">package: the build players download</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M203.38,-57.59C203.38,-54.56 203.38,-51.34 203.38,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="206.88,-48.11 203.38,-38.11 199.88,-48.11 206.88,-48.11"/>
+</g>
+</g>
+</svg>

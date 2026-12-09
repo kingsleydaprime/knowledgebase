@@ -95,7 +95,7 @@ func take_damage(amount: int) -> void:
 
 ## Related
 - [[game-development/engines/index|engines/]] · [[game-development/engines/unity/index|Unity]]
-- [[game-development/30-getting-started|getting started]] — the project ladder
+- [[game-development/31-getting-started|getting started]] — the project ladder
 - [[languages/06-python/index|Python]] — the closest neighbour to GDScript
 
 *Source: [reference] — from the Godot documentation, Aug 2026.*

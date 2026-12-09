@@ -86,7 +86,7 @@ The method checks where the box **ends up**. A box that moves more than a whole 
 - Falling: at most 900 px/s, so 900 ÷ 60 = **15 px** a step.
 - Running: at most 220 px/s, so **3.67 px** a step.
 
-Both are well under 32 px, so nothing tunnels. That's the real reason Rooftop Runner caps the falling speed. A game with bullets or very thin walls needs other tools (smaller steps, or sweeping the box along its path), covered in [[game-development/24-game-physics|Game Physics]].
+Both are well under 32 px, so nothing tunnels. That's the real reason Rooftop Runner caps the falling speed. A game with bullets or very thin walls needs other tools (smaller steps, or sweeping the box along its path), covered in [[game-development/25-game-physics|Game Physics]].
 
 ## Common pitfalls
 <!-- bite: 32a55add-eae6-4614-820d-fcbcc88ee76e -->

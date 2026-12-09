@@ -1,0 +1,58 @@
+<svg role="img" width="1202pt" height="68pt"
+ viewBox="0.00 0.00 1202.00 68.00" xmlns="http://www.w3.org/2000/svg">
+<title>One physics step: 499,500 possible pairs are cut by the broad phase, tested exactly in the narrow phase, and the contacts go to the solver</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 63.75)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-63.75 1198,-63.75 1198,4 -4,4"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="black" d="M163,-51.12C163,-51.12 12,-51.12 12,-51.12 6,-51.12 0,-45.12 0,-39.12 0,-39.12 0,-20.62 0,-20.62 0,-14.62 6,-8.62 12,-8.62 12,-8.62 163,-8.62 163,-8.62 169,-8.62 175,-14.62 175,-20.62 175,-20.62 175,-39.12 175,-39.12 175,-45.12 169,-51.12 163,-51.12"/>
+<text xml:space="preserve" text-anchor="middle" x="87.5" y="-33.83" font-family="Helvetica,sans-Serif" font-size="14.00">1,000 bodies</text>
+<text xml:space="preserve" text-anchor="middle" x="87.5" y="-16.57" font-family="Helvetica,sans-Serif" font-size="14.00">499,500 possible pairs</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="black" d="M368,-59.75C368,-59.75 223,-59.75 223,-59.75 217,-59.75 211,-53.75 211,-47.75 211,-47.75 211,-12 211,-12 211,-6 217,0 223,0 223,0 368,0 368,0 374,0 380,-6 380,-12 380,-12 380,-47.75 380,-47.75 380,-53.75 374,-59.75 368,-59.75"/>
+<text xml:space="preserve" text-anchor="middle" x="295.5" y="-42.45" font-family="Helvetica,sans-Serif" font-size="14.00">broad phase</text>
+<text xml:space="preserve" text-anchor="middle" x="295.5" y="-25.2" font-family="Helvetica,sans-Serif" font-size="14.00">boxes in a grid or tree</text>
+<text xml:space="preserve" text-anchor="middle" x="295.5" y="-7.95" font-family="Helvetica,sans-Serif" font-size="14.00">(cheap)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="black" d="M175.27,-29.88C183.26,-29.88 191.39,-29.88 199.46,-29.88"/>
+<polygon fill="black" stroke="black" points="199.28,-33.38 209.28,-29.88 199.28,-26.38 199.28,-33.38"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="black" d="M559.5,-51.12C559.5,-51.12 428,-51.12 428,-51.12 422,-51.12 416,-45.12 416,-39.12 416,-39.12 416,-20.62 416,-20.62 416,-14.62 422,-8.62 428,-8.62 428,-8.62 559.5,-8.62 559.5,-8.62 565.5,-8.62 571.5,-14.62 571.5,-20.62 571.5,-20.62 571.5,-39.12 571.5,-39.12 571.5,-45.12 565.5,-51.12 559.5,-51.12"/>
+<text xml:space="preserve" text-anchor="middle" x="493.75" y="-33.83" font-family="Helvetica,sans-Serif" font-size="14.00">a few hundred pairs</text>
+<text xml:space="preserve" text-anchor="middle" x="493.75" y="-16.57" font-family="Helvetica,sans-Serif" font-size="14.00">that might touch</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="black" d="M380.3,-29.88C388.3,-29.88 396.43,-29.88 404.47,-29.88"/>
+<polygon fill="black" stroke="black" points="404.25,-33.38 414.25,-29.88 404.25,-26.38 404.25,-33.38"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="black" d="M733.75,-51.12C733.75,-51.12 619.5,-51.12 619.5,-51.12 613.5,-51.12 607.5,-45.12 607.5,-39.12 607.5,-39.12 607.5,-20.62 607.5,-20.62 607.5,-14.62 613.5,-8.62 619.5,-8.62 619.5,-8.62 733.75,-8.62 733.75,-8.62 739.75,-8.62 745.75,-14.62 745.75,-20.62 745.75,-20.62 745.75,-39.12 745.75,-39.12 745.75,-45.12 739.75,-51.12 733.75,-51.12"/>
+<text xml:space="preserve" text-anchor="middle" x="676.62" y="-33.83" font-family="Helvetica,sans-Serif" font-size="14.00">narrow phase</text>
+<text xml:space="preserve" text-anchor="middle" x="676.62" y="-16.57" font-family="Helvetica,sans-Serif" font-size="14.00">exact shape tests</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="black" d="M571.98,-29.88C579.85,-29.88 587.86,-29.88 595.76,-29.88"/>
+<polygon fill="black" stroke="black" points="595.71,-33.38 605.71,-29.88 595.71,-26.38 595.71,-33.38"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="black" d="M938,-51.12C938,-51.12 793.75,-51.12 793.75,-51.12 787.75,-51.12 781.75,-45.12 781.75,-39.12 781.75,-39.12 781.75,-20.62 781.75,-20.62 781.75,-14.62 787.75,-8.62 793.75,-8.62 793.75,-8.62 938,-8.62 938,-8.62 944,-8.62 950,-14.62 950,-20.62 950,-20.62 950,-39.12 950,-39.12 950,-45.12 944,-51.12 938,-51.12"/>
+<text xml:space="preserve" text-anchor="middle" x="865.88" y="-33.83" font-family="Helvetica,sans-Serif" font-size="14.00">contacts</text>
+<text xml:space="preserve" text-anchor="middle" x="865.88" y="-16.57" font-family="Helvetica,sans-Serif" font-size="14.00">(point, normal, depth)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="black" d="M746.02,-29.88C753.83,-29.88 761.9,-29.88 769.97,-29.88"/>
+<polygon fill="black" stroke="black" points="769.86,-33.38 779.86,-29.88 769.86,-26.38 769.86,-33.38"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="black" d="M1182,-51.12C1182,-51.12 998,-51.12 998,-51.12 992,-51.12 986,-45.12 986,-39.12 986,-39.12 986,-20.62 986,-20.62 986,-14.62 992,-8.62 998,-8.62 998,-8.62 1182,-8.62 1182,-8.62 1188,-8.62 1194,-14.62 1194,-20.62 1194,-20.62 1194,-39.12 1194,-39.12 1194,-45.12 1188,-51.12 1182,-51.12"/>
+<text xml:space="preserve" text-anchor="middle" x="1090" y="-33.83" font-family="Helvetica,sans-Serif" font-size="14.00">solver</text>
+<text xml:space="preserve" text-anchor="middle" x="1090" y="-16.57" font-family="Helvetica,sans-Serif" font-size="14.00">push apart, a few iterations</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="black" d="M950.22,-29.88C958.08,-29.88 966.15,-29.88 974.24,-29.88"/>
+<polygon fill="black" stroke="black" points="974.16,-33.38 984.16,-29.88 974.16,-26.38 974.16,-33.38"/>
+</g>
+</g>
+</svg>

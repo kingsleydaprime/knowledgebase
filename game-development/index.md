@@ -59,12 +59,12 @@ Every build subject makes the same two games, so you can compare tools: **Roofto
 
 ### Graphics, 3D and beyond
 
-20. [[game-development/20-graphics-for-games|20 — Graphics for Games]]: fitting drawing into the frame budget, skipping what can't be seen, and the tricks that look real but aren't.
-21. [[game-development/24-game-physics|24 — Game Physics]]: detecting collisions at scale, stable integration, fast objects and walls, and when not to use a physics engine.
-22. [[game-development/26-game-ai|26 — Game AI]]: ways to program enemy behaviour, finding paths around a level, and why a perfect opponent isn't fun.
-23. [[game-development/28-multiplayer-and-networking|28 — Multiplayer and Networking]]: hiding the delay between players by predicting, smoothing and correcting.
-24. [[game-development/29-tools-and-production|29 — Tools and Production]]: getting art and levels into the game, fast iteration, and keeping scope small.
-25. [[game-development/30-getting-started|30 — Getting Started]]: the ladder from Pong upward, game jams, and what to skip.
+20. [[game-development/23-graphics-for-games-1-the-3d-frame-budget|20 — Graphics for Games]]: fitting drawing into the frame budget, skipping what can't be seen, and the tricks that look real but aren't.
+21. [[game-development/25-game-physics|24 — Game Physics]]: detecting collisions at scale, stable integration, fast objects and walls, and when not to use a physics engine.
+22. [[game-development/28-game-ai-2-behaviour-trees-and-utility|26 — Game AI]]: ways to program enemy behaviour, finding paths around a level, and why a perfect opponent isn't fun.
+23. [[game-development/29-multiplayer-and-networking|28 — Multiplayer and Networking]]: hiding the delay between players by predicting, smoothing and correcting.
+24. [[game-development/30-tools-and-production|29 — Tools and Production]]: getting art and levels into the game, fast iteration, and keeping scope small.
+25. [[game-development/31-getting-started|30 — Getting Started]]: the ladder from Pong upward, game jams, and what to skip.
 
 **Coming next (lessons 21–30):** 3D space and transforms, the 3D rendering pipeline, 3D cameras and character controllers, physics engines in practice, and the 3D frame budget, written alongside Market Maze. The numbers 21–23, 25 and 27 are kept free for them.
 
@@ -81,13 +81,13 @@ Every build subject makes the same two games, so you can compare tools: **Roofto
 ## Key ideas to remember
 
 1. **The slowest frame is what players feel.** → [[game-development/01-what-game-development-actually-is|01]]
-2. **Believable at full speed beats correct.** Game physics fakes reality rather than simulating it. → [[game-development/24-game-physics|24]]
+2. **Believable at full speed beats correct.** Game physics fakes reality rather than simulating it. → [[game-development/25-game-physics|24]]
 3. **Building an engine while believing you're building a game** is the most common way an ambitious first project dies. → [[game-development/01-what-game-development-actually-is|01]]
 4. **Run the game's logic in fixed time steps,** separately from drawing, so it behaves the same on every computer. → [[game-development/02-engines-and-the-game-loop|02]]
-5. **Find out whether the processor or the graphics card is the bottleneck before optimising.** Guessing wrong wastes days. → [[game-development/20-graphics-for-games|20]]
-6. **Don't use realistic physics for the player character.** Good controls are designed, not simulated. → [[game-development/24-game-physics|24]]
-7. **Never trust the player's computer in multiplayer.** The server decides; each player's game predicts. → [[game-development/28-multiplayer-and-networking|28]]
-8. **Estimate your game, then cut it to a third.** A finished Pong online beats an unfinished RPG on your laptop. → [[game-development/30-getting-started|30]]
+5. **Find out whether the processor or the graphics card is the bottleneck before optimising.** Guessing wrong wastes days. → [[game-development/23-graphics-for-games-1-the-3d-frame-budget|20]]
+6. **Don't use realistic physics for the player character.** Good controls are designed, not simulated. → [[game-development/25-game-physics|24]]
+7. **Never trust the player's computer in multiplayer.** The server decides; each player's game predicts. → [[game-development/29-multiplayer-and-networking|28]]
+8. **Estimate your game, then cut it to a third.** A finished Pong online beats an unfinished RPG on your laptop. → [[game-development/31-getting-started|30]]
 
 ## Related
 

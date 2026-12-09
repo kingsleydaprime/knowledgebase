@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img">
+<title>Three kinds of body: static stalls never move, a kinematic goat is moved by code, a dynamic crate of oranges is moved by the engine</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="360.0" y="24.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Static, kinematic and dynamic bodies</text>
+<rect x="40.0" y="70.0" width="200.0" height="120.0" fill="#6b7280" stroke="#6b7280" stroke-width="2" fill-opacity="0.15"/>
+<text x="140.0" y="115.0" font-size="16" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">static</text>
+<text x="140.0" y="145.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a stall: never moves</text>
+<rect x="270.0" y="70.0" width="200.0" height="120.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="2" fill-opacity="0.15"/>
+<text x="370.0" y="115.0" font-size="16" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">kinematic</text>
+<text x="370.0" y="145.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a goat: your code moves it</text>
+<rect x="500.0" y="70.0" width="200.0" height="120.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="2" fill-opacity="0.15"/>
+<text x="600.0" y="115.0" font-size="16" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">dynamic</text>
+<text x="600.0" y="145.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a crate: gravity and hits move it</text>
+</svg>

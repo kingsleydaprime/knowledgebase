@@ -1,0 +1,5 @@
+{
+  "lesson": "game-development/libraries/canvas-threejs/21-the-market-as-a-grid/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["market.ts"]
+}

@@ -183,7 +183,7 @@ You can run the four comparisons by hand, work out dx and dy, and say why touchi
 <!-- bite: 493456d9-57c6-41f5-a9c1-c5c9ef26591e -->
 
 - [[computer-graphics/index|Computer Graphics]]: clipping uses the same edge comparisons.
-- [[game-development/24-game-physics|Game Physics]]: broad phase and narrow phase, for when there are thousands of boxes.
+- [[game-development/25-game-physics|Game Physics]]: broad phase and narrow phase, for when there are thousands of boxes.
 
 ## About this lesson
 <!-- bite: 7c57fb1d-9bea-48ba-a663-bb05adea980b -->

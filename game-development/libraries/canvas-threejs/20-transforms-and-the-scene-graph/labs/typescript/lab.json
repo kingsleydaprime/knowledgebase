@@ -1,0 +1,5 @@
+{
+  "lesson": "game-development/libraries/canvas-threejs/20-transforms-and-the-scene-graph/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["space.ts"]
+}

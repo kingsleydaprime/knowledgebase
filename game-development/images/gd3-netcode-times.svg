@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img">
+<title>Three clocks: your own character is drawn now (predicted), the server is 50 ms behind, and other players are drawn 100 ms in the past</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="380.0" y="24.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Everyone sees a different moment</text>
+<line x1="80.0" y1="230.0" x2="680.0" y2="230.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="225.0" x2="80.0" y2="235.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="80.0" y="252.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-200 ms</text>
+<line x1="230.0" y1="225.0" x2="230.0" y2="235.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="230.0" y="252.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-150 ms</text>
+<line x1="380.0" y1="225.0" x2="380.0" y2="235.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="380.0" y="252.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-100 ms</text>
+<line x1="530.0" y1="225.0" x2="530.0" y2="235.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="530.0" y="252.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-50 ms</text>
+<line x1="680.0" y1="225.0" x2="680.0" y2="235.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="680.0" y="252.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">now</text>
+<circle cx="680.0" cy="80.0" r="9" fill="#2563eb" stroke="none"/>
+<text x="666.0" y="84.0" font-size="12" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">you (client-side prediction)</text>
+<circle cx="530.0" cy="130.0" r="9" fill="#f59e0b" stroke="none"/>
+<text x="516.0" y="134.0" font-size="12" fill="#f59e0b" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">the server's latest state reaching you</text>
+<circle cx="380.0" cy="180.0" r="9" fill="#7c3aed" stroke="none"/>
+<text x="366.0" y="184.0" font-size="12" fill="#7c3aed" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">other players (interpolated)</text>
+</svg>

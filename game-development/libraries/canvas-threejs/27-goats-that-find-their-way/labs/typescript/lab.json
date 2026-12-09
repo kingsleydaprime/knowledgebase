@@ -1,0 +1,5 @@
+{
+  "lesson": "game-development/libraries/canvas-threejs/27-goats-that-find-their-way/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["astar.ts"]
+}

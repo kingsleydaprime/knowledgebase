@@ -320,7 +320,7 @@ That's a complete, shipped 2D game, every part of which you wrote.
 
 You're done when Rooftop Runner plays on its itch.io page. Send the link to someone.
 
-**Next:** Market Maze, the 3D game in Three.js, comes in the next set of lessons. Meanwhile, [[game-development/20-graphics-for-games|Graphics for Games]] in the core subject is the bridge: what drawing costs, and how games fake what they can't afford.
+**Next:** Market Maze, the 3D game in Three.js, comes in the next set of lessons. Meanwhile, [[game-development/23-graphics-for-games-1-the-3d-frame-budget|Graphics for Games]] in the core subject is the bridge: what drawing costs, and how games fake what they can't afford.
 
 ## Related
 <!-- bite: 66ef1e3f-b87c-483e-8ad9-0db77b35df44 -->

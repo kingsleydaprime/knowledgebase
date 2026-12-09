@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img">
+<title>Seen from above: at camera yaw 0, forward is -z and right is +x, so W and D together move along (0.7071, 0, -0.7071); at yaw 90, W moves along -x</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="380.0" y="24.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Keys move Ada relative to the camera, seen from above</text>
+<line x1="200.0" y1="180.0" x2="200.0" y2="80.0" stroke="#059669" stroke-width="2"/>
+<line x1="200.0" y1="80.0" x2="195.8" y2="89.1" stroke="#059669" stroke-width="2"/>
+<line x1="200.0" y1="80.0" x2="204.2" y2="89.1" stroke="#059669" stroke-width="2"/>
+<text x="200.0" y="70.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">W (forward)</text>
+<line x1="200.0" y1="180.0" x2="300.0" y2="180.0" stroke="#dc2626" stroke-width="2"/>
+<line x1="300.0" y1="180.0" x2="290.9" y2="175.8" stroke="#dc2626" stroke-width="2"/>
+<line x1="300.0" y1="180.0" x2="290.9" y2="184.2" stroke="#dc2626" stroke-width="2"/>
+<text x="300.0" y="168.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">D (right)</text>
+<line x1="200.0" y1="180.0" x2="270.7" y2="109.3" stroke="#7c3aed" stroke-width="3"/>
+<line x1="270.7" y1="109.3" x2="261.3" y2="112.7" stroke="#7c3aed" stroke-width="3"/>
+<line x1="270.7" y1="109.3" x2="267.3" y2="118.7" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="200.0" cy="180.0" r="9" fill="#2563eb" stroke="none"/>
+<text x="200.0" y="300.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">camera yaw 0°: W + D = (0.7071, 0, -0.7071)</text>
+<line x1="560.0" y1="180.0" x2="460.0" y2="180.0" stroke="#059669" stroke-width="2"/>
+<line x1="460.0" y1="180.0" x2="469.1" y2="184.2" stroke="#059669" stroke-width="2"/>
+<line x1="460.0" y1="180.0" x2="469.1" y2="175.8" stroke="#059669" stroke-width="2"/>
+<text x="460.0" y="168.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">W (forward)</text>
+<line x1="560.0" y1="180.0" x2="560.0" y2="80.0" stroke="#dc2626" stroke-width="2"/>
+<line x1="560.0" y1="80.0" x2="555.8" y2="89.1" stroke="#dc2626" stroke-width="2"/>
+<line x1="560.0" y1="80.0" x2="564.2" y2="89.1" stroke="#dc2626" stroke-width="2"/>
+<text x="560.0" y="70.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">D (right)</text>
+<line x1="560.0" y1="180.0" x2="489.3" y2="109.3" stroke="#7c3aed" stroke-width="3"/>
+<line x1="489.3" y1="109.3" x2="492.7" y2="118.7" stroke="#7c3aed" stroke-width="3"/>
+<line x1="489.3" y1="109.3" x2="498.7" y2="112.7" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="560.0" cy="180.0" r="9" fill="#2563eb" stroke="none"/>
+<text x="560.0" y="300.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">camera yaw 90°: W + D = (-0.7071, 0, -0.7071)</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg role="img" width="375pt" height="362pt"
+ viewBox="0.00 0.00 375.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>The 3D pipeline: vertices go through the vertex shader, the perspective divide, rasterising, the fragment shader and the depth test to become pixels</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 357.25,-344 357.25,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M327.25,-326C327.25,-326 12,-326 12,-326 6,-326 0,-320 0,-314 0,-314 0,-302 0,-302 0,-296 6,-290 12,-290 12,-290 327.25,-290 327.25,-290 333.25,-290 339.25,-296 339.25,-302 339.25,-302 339.25,-314 339.25,-314 339.25,-320 333.25,-326 327.25,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="169.62" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">vertices: corners of triangles, in the model&#39;s own space</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M305.5,-268C305.5,-268 33.75,-268 33.75,-268 27.75,-268 21.75,-262 21.75,-256 21.75,-256 21.75,-244 21.75,-244 21.75,-238 27.75,-232 33.75,-232 33.75,-232 305.5,-232 305.5,-232 311.5,-232 317.5,-238 317.5,-244 317.5,-244 317.5,-256 317.5,-256 317.5,-262 311.5,-268 305.5,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="169.62" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">vertex shader: model → world → camera → clip</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M169.62,-289.59C169.62,-286.56 169.62,-283.34 169.62,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="173.13,-280.11 169.63,-270.11 166.13,-280.11 173.13,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M272.82,-210C272.82,-210 66.43,-210 66.43,-210 60.43,-210 54.42,-204 54.42,-198 54.42,-198 54.42,-186 54.42,-186 54.42,-180 60.42,-174 66.42,-174 66.42,-174 272.82,-174 272.82,-174 278.82,-174 284.82,-180 284.82,-186 284.82,-186 284.82,-198 284.82,-198 284.82,-204 278.82,-210 272.82,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="169.62" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">perspective divide: x / −z, y / −z</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M169.62,-231.59C169.62,-228.56 169.62,-225.34 169.62,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="173.13,-222.11 169.63,-212.11 166.13,-222.11 173.13,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M292.38,-152C292.38,-152 46.88,-152 46.88,-152 40.88,-152 34.88,-146 34.88,-140 34.88,-140 34.88,-128 34.88,-128 34.88,-122 40.88,-116 46.88,-116 46.88,-116 292.38,-116 292.38,-116 298.38,-116 304.38,-122 304.38,-128 304.38,-128 304.38,-140 304.38,-140 304.38,-146 298.38,-152 292.38,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="169.62" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">rasterise: which pixels each triangle covers</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M169.62,-173.59C169.62,-170.56 169.62,-167.34 169.62,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="173.13,-164.11 169.63,-154.11 166.13,-164.11 173.13,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M314.5,-94C314.5,-94 24.75,-94 24.75,-94 18.75,-94 12.75,-88 12.75,-82 12.75,-82 12.75,-70 12.75,-70 12.75,-64 18.75,-58 24.75,-58 24.75,-58 314.5,-58 314.5,-58 320.5,-58 326.5,-64 326.5,-70 326.5,-70 326.5,-82 326.5,-82 326.5,-88 320.5,-94 314.5,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="169.62" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">fragment shader: the colour of each pixel (lighting)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M169.62,-115.59C169.62,-112.56 169.62,-109.34 169.62,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="173.13,-106.11 169.63,-96.11 166.13,-106.11 173.13,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M307.38,-36C307.38,-36 31.88,-36 31.88,-36 25.88,-36 19.88,-30 19.88,-24 19.88,-24 19.88,-12 19.88,-12 19.88,-6 25.88,0 31.88,0 31.88,0 307.38,0 307.38,0 313.38,0 319.38,-6 319.38,-12 319.38,-12 319.38,-24 319.38,-24 319.38,-30 313.38,-36 307.38,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="169.62" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">depth test: keep the nearest; write to the screen</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M169.62,-57.59C169.62,-54.56 169.62,-51.34 169.62,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="173.13,-48.11 169.63,-38.11 166.13,-48.11 173.13,-48.11"/>
+</g>
+</g>
+</svg>

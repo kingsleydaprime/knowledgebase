@@ -76,7 +76,7 @@ The game runs at 30 fps. Walk me through diagnosing it.
 
 **Detail worth adding:** Hitches. A 60 fps average with a 200 ms spike every two seconds is a broken game, and the average hides it. The worst frame is the experience, so read the frame-time graph, not the fps counter, and hunt the spikes: usually garbage collection, asset loading on the main thread, or shader compilation.
 
-**Revise:** [[game-development/20-graphics-for-games|Graphics for Games]], [[game-development/01-what-game-development-actually-is|What Game Development Actually Is]].
+**Revise:** [[game-development/23-graphics-for-games-1-the-3d-frame-budget|Graphics for Games]], [[game-development/01-what-game-development-actually-is|What Game Development Actually Is]].
 
 </details>
 
@@ -147,7 +147,7 @@ How do you detect collisions efficiently?
 
 **Detail worth adding:** Testing every pair of $n$ objects is $n(n-1)/2$ tests: 1,000 objects is about half a million tests every frame, far too many for 16 ms. The broad phase cuts that to the handful of pairs that are actually near each other. Fast objects also need continuous collision detection or a ray cast along their path, or they tunnel.
 
-**Revise:** [[game-development/24-game-physics|Game Physics]].
+**Revise:** [[game-development/25-game-physics|Game Physics]].
 
 </details>
 
@@ -170,7 +170,7 @@ Why do I sometimes die after I've already reached cover in an online shooter?
 
 **Detail worth adding:** Then shooting feels unresponsive: you aim straight at someone and miss, which players report as worse. Someone has to experience the inconsistency, and the design decision is who. Stating it as a choice rather than a defect is the answer. And never trust the client to report its own hits, or you've built an aimbot's API.
 
-**Revise:** [[game-development/28-multiplayer-and-networking|Multiplayer and Networking]].
+**Revise:** [[game-development/29-multiplayer-and-networking|Multiplayer and Networking]].
 
 </details>
 
@@ -195,7 +195,7 @@ Talk me through a game you shipped.
 
 **Detail worth adding:** Enter a game jam. A weekend produces a finished, playable game, public feedback and a real scope story ("we cut the second level on Saturday night"). It's the strongest single preparation for this question.
 
-**Revise:** [[game-development/29-tools-and-production|Tools and Production]], [[game-development/30-getting-started|Getting Started]].
+**Revise:** [[game-development/30-tools-and-production|Tools and Production]], [[game-development/31-getting-started|Getting Started]].
 
 </details>
 

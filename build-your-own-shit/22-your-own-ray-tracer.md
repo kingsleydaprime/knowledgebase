@@ -125,7 +125,7 @@ Rendering is embarrassingly parallel — one thread per row of pixels, with **it
 - [[computer-graphics/33-ray-tracing-and-path-tracing|Ray tracing and path tracing]] — the reference note for this guide
 - [[computer-graphics/index|computer-graphics/]] — the full course
 - [[build-your-own-shit/12-your-own-physics-engine|Your Own Physics Engine]] — the other half of a renderer's world, and the same vector maths
-- [[game-development/20-graphics-for-games|Graphics for games]] — where the real-time constraint changes every answer
+- [[game-development/23-graphics-for-games-1-the-3d-frame-budget|Graphics for games]] — where the real-time constraint changes every answer
 - [[build-your-own-shit/index|Build Your Own Shit index]]
 
 *Source: [reference] — build guide, Sep 2026.*

@@ -51,7 +51,7 @@ Worked: these twelve frame times average **12.5 ms**, comfortably under budget. 
 ## 2. Is it the CPU or the GPU?
 <!-- bite: 9b3993ce-a887-4361-bea6-aa2a3535df08 -->
 
-A frame has two workers: the processor (CPU) runs your code and sends drawing commands; the graphics chip (GPU) draws the pixels. Before speeding anything up, find which one is slow. Simple test: make the window tiny. If the frame gets faster, the GPU was the bottleneck (fewer pixels to fill); if not, it's your code on the CPU. [[game-development/20-graphics-for-games|Graphics for Games]] goes further.
+A frame has two workers: the processor (CPU) runs your code and sends drawing commands; the graphics chip (GPU) draws the pixels. Before speeding anything up, find which one is slow. Simple test: make the window tiny. If the frame gets faster, the GPU was the bottleneck (fewer pixels to fill); if not, it's your code on the CPU. [[game-development/23-graphics-for-games-1-the-3d-frame-budget|Graphics for Games]] goes further.
 
 ## 3. Culling: draw only what's on screen
 <!-- bite: 992bf44b-6257-49c9-9946-dca0fc277550 -->
@@ -170,7 +170,7 @@ You can say what to measure, read a frame-time chart by its worst frames, and wo
 ## Related
 <!-- bite: 8f9e69d4-f982-427c-9949-1cfaf6a6e39c -->
 
-- [[game-development/20-graphics-for-games|Graphics for Games]]: draw calls, overdraw and the GPU side of the budget.
+- [[game-development/23-graphics-for-games-1-the-3d-frame-budget|Graphics for Games]]: draw calls, overdraw and the GPU side of the budget.
 - [[computer-architecture/10-caches-in-depth|Caches in Depth]]: why data layout changes speed.
 
 ## About this lesson

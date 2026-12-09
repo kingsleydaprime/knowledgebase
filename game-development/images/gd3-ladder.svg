@@ -1,0 +1,51 @@
+<svg role="img" width="286pt" height="362pt"
+ viewBox="0.00 0.00 286.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>The ladder of first games: Pong, Breakout, a one-level platformer, a top-down game with AI, a small 3D game, then a direction</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 268,-344 268,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M228.2,-326C228.2,-326 21.8,-326 21.8,-326 15.8,-326 9.8,-320 9.8,-314 9.8,-314 9.8,-302 9.8,-302 9.8,-296 15.8,-290 21.8,-290 21.8,-290 228.2,-290 228.2,-290 234.2,-290 240.2,-296 240.2,-302 240.2,-302 240.2,-314 240.2,-314 240.2,-320 234.2,-326 228.2,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="125" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Pong: input, collision, score</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M228.2,-268C228.2,-268 21.8,-268 21.8,-268 15.8,-268 9.8,-262 9.8,-256 9.8,-256 9.8,-244 9.8,-244 9.8,-238 15.8,-232 21.8,-232 21.8,-232 228.2,-232 228.2,-232 234.2,-232 240.2,-238 240.2,-244 240.2,-244 240.2,-256 240.2,-256 240.2,-262 234.2,-268 228.2,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="125" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Breakout: many objects, juice</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M125,-289.59C125,-286.56 125,-283.34 125,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="128.5,-280.11 125,-270.11 121.5,-280.11 128.5,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M238,-210C238,-210 12,-210 12,-210 6,-210 0,-204 0,-198 0,-198 0,-186 0,-186 0,-180 6,-174 12,-174 12,-174 238,-174 238,-174 244,-174 250,-180 250,-186 250,-186 250,-198 250,-198 250,-204 244,-210 238,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="125" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a one&#45;level platformer (Rooftop Runner)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M125,-231.59C125,-228.56 125,-225.34 125,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="128.5,-222.11 125,-212.11 121.5,-222.11 128.5,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M228.2,-152C228.2,-152 21.8,-152 21.8,-152 15.8,-152 9.8,-146 9.8,-140 9.8,-140 9.8,-128 9.8,-128 9.8,-122 15.8,-116 21.8,-116 21.8,-116 228.2,-116 228.2,-116 234.2,-116 240.2,-122 240.2,-128 240.2,-128 240.2,-140 240.2,-140 240.2,-146 234.2,-152 228.2,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="125" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a top&#45;down game with AI</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M125,-173.59C125,-170.56 125,-167.34 125,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="128.5,-164.11 125,-154.11 121.5,-164.11 128.5,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M228.2,-94C228.2,-94 21.8,-94 21.8,-94 15.8,-94 9.8,-88 9.8,-82 9.8,-82 9.8,-70 9.8,-70 9.8,-64 15.8,-58 21.8,-58 21.8,-58 228.2,-58 228.2,-58 234.2,-58 240.2,-64 240.2,-70 240.2,-70 240.2,-82 240.2,-82 240.2,-88 234.2,-94 228.2,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="125" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a small 3D game (Market Maze)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M125,-115.59C125,-112.56 125,-109.34 125,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="128.5,-106.11 125,-96.11 121.5,-106.11 128.5,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M228.2,-36C228.2,-36 21.8,-36 21.8,-36 15.8,-36 9.8,-30 9.8,-24 9.8,-24 9.8,-12 9.8,-12 9.8,-6 15.8,0 21.8,0 21.8,0 228.2,0 228.2,0 234.2,0 240.2,-6 240.2,-12 240.2,-12 240.2,-24 240.2,-24 240.2,-30 234.2,-36 228.2,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="125" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pick a direction</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M125,-57.59C125,-54.56 125,-51.34 125,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="128.5,-48.11 125,-38.11 121.5,-48.11 128.5,-48.11"/>
+</g>
+</g>
+</svg>
