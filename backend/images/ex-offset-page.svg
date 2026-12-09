@@ -1,0 +1,46 @@
+<svg role="img" width="589pt" height="135pt"
+ viewBox="0.00 0.00 589.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>Offset pagination on 37 dishes, 20 per page: page 1 is OFFSET 0 LIMIT 20, page 2 is OFFSET 20 and holds the last 17, and meta says total 37, totalPages 2</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 571.3,-117.08 571.3,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M183.6,-98.54C183.6,-98.54 12,-98.54 12,-98.54 6,-98.54 0,-92.54 0,-86.54 0,-86.54 0,-74.54 0,-74.54 0,-68.54 6,-62.54 12,-62.54 12,-62.54 183.6,-62.54 183.6,-62.54 189.6,-62.54 195.6,-68.54 195.6,-74.54 195.6,-74.54 195.6,-86.54 195.6,-86.54 195.6,-92.54 189.6,-98.54 183.6,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="97.8" y="-74.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /menu?page=1&amp;limit=20</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M359.45,-99.08C359.45,-99.08 243.35,-99.08 243.35,-99.08 237.35,-99.08 231.35,-93.08 231.35,-87.08 231.35,-87.08 231.35,-74 231.35,-74 231.35,-68 237.35,-62 243.35,-62 243.35,-62 359.45,-62 359.45,-62 365.45,-62 371.45,-68 371.45,-74 371.45,-74 371.45,-87.08 371.45,-87.08 371.45,-93.08 365.45,-99.08 359.45,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="301.4" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">OFFSET 0 LIMIT 20</text>
+<text xml:space="preserve" text-anchor="middle" x="301.4" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">dishes 1&#45;20</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M196.06,-80.54C204.62,-80.54 213.21,-80.54 221.59,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="221.43,-83.34 229.43,-80.54 221.43,-77.74 221.43,-83.34"/>
+</g>
+<g id="node2" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M183.6,-36.54C183.6,-36.54 12,-36.54 12,-36.54 6,-36.54 0,-30.54 0,-24.54 0,-24.54 0,-12.54 0,-12.54 0,-6.54 6,-0.54 12,-0.54 12,-0.54 183.6,-0.54 183.6,-0.54 189.6,-0.54 195.6,-6.54 195.6,-12.54 195.6,-12.54 195.6,-24.54 195.6,-24.54 195.6,-30.54 189.6,-36.54 183.6,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="97.8" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /menu?page=2&amp;limit=20</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M363.2,-37.08C363.2,-37.08 239.6,-37.08 239.6,-37.08 233.6,-37.08 227.6,-31.08 227.6,-25.08 227.6,-25.08 227.6,-12 227.6,-12 227.6,-6 233.6,0 239.6,0 239.6,0 363.2,0 363.2,0 369.2,0 375.2,-6 375.2,-12 375.2,-12 375.2,-25.08 375.2,-25.08 375.2,-31.08 369.2,-37.08 363.2,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="301.4" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">OFFSET 20 LIMIT 20</text>
+<text xml:space="preserve" text-anchor="middle" x="301.4" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">dishes 21&#45;37 (17)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M196.06,-18.54C203.42,-18.54 210.81,-18.54 218.06,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="217.66,-21.34 225.66,-18.54 217.66,-15.74 217.66,-21.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M541.3,-68.08C541.3,-68.08 419.2,-68.08 419.2,-68.08 413.2,-68.08 407.2,-62.08 407.2,-56.08 407.2,-56.08 407.2,-43 407.2,-43 407.2,-37 413.2,-31 419.2,-31 419.2,-31 541.3,-31 541.3,-31 547.3,-31 553.3,-37 553.3,-43 553.3,-43 553.3,-56.08 553.3,-56.08 553.3,-62.08 547.3,-68.08 541.3,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="480.25" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">meta: page, limit 20,</text>
+<text xml:space="preserve" text-anchor="middle" x="480.25" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">total 37, totalPages 2</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M372.04,-68.33C380.42,-66.86 389.03,-65.35 397.56,-63.86"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="397.88,-66.65 405.27,-62.51 396.91,-61.13 397.88,-66.65"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M375.61,-31.37C382.82,-32.64 390.18,-33.93 397.47,-35.21"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="396.81,-37.93 405.18,-36.56 397.78,-32.42 396.81,-37.93"/>
+</g>
+</g>
+</svg>

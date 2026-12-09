@@ -1,0 +1,59 @@
+<svg role="img" width="452pt" height="264pt"
+ viewBox="0.00 0.00 452.00 264.00" xmlns="http://www.w3.org/2000/svg">
+<title>SQL injection: pasting the id 1;DROP TABLE orders into the SQL text makes two statements and deletes every order; with a placeholder, Postgres gets the SQL and the value separately and the value just matches no dish</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 245.66)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-245.66 434,-245.66 434,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="8,-8 8,-219.66 204,-219.66 204,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="106" y="-203.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Pasted into the text</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#059669" points="212,-8 212,-219.66 408,-219.66 408,-8 212,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="310" y="-203.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">A placeholder</text>
+</g>
+<g id="node1" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M161.8,-190.16C161.8,-190.16 50.2,-190.16 50.2,-190.16 44.2,-190.16 38.2,-184.16 38.2,-178.16 38.2,-178.16 38.2,-166.16 38.2,-166.16 38.2,-160.16 44.2,-154.16 50.2,-154.16 50.2,-154.16 161.8,-154.16 161.8,-154.16 167.8,-154.16 173.8,-160.16 173.8,-166.16 173.8,-166.16 173.8,-178.16 173.8,-178.16 173.8,-184.16 167.8,-190.16 161.8,-190.16"/>
+<text xml:space="preserve" text-anchor="middle" x="106" y="-166.56" font-family="Helvetica,Arial,sans-serif" font-size="13.00">`WHERE id = ${id}`</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M184.3,-122.16C184.3,-122.16 27.7,-122.16 27.7,-122.16 21.7,-122.16 15.7,-116.16 15.7,-110.16 15.7,-110.16 15.7,-97.08 15.7,-97.08 15.7,-91.08 21.7,-85.08 27.7,-85.08 27.7,-85.08 184.3,-85.08 184.3,-85.08 190.3,-85.08 196.3,-91.08 196.3,-97.08 196.3,-97.08 196.3,-110.16 196.3,-110.16 196.3,-116.16 190.3,-122.16 184.3,-122.16"/>
+<text xml:space="preserve" text-anchor="middle" x="106" y="-104.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SELECT ... WHERE id = 1;</text>
+<text xml:space="preserve" text-anchor="middle" x="106" y="-91.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">DROP TABLE orders</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M106,-153.68C106,-146.96 106,-139.13 106,-131.72"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="108.8,-132.2 106,-124.2 103.2,-132.2 108.8,-132.2"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M162.55,-53.08C162.55,-53.08 49.45,-53.08 49.45,-53.08 43.45,-53.08 37.45,-47.08 37.45,-41.08 37.45,-41.08 37.45,-28 37.45,-28 37.45,-22 43.45,-16 49.45,-16 49.45,-16 162.55,-16 162.55,-16 168.55,-16 174.55,-22 174.55,-28 174.55,-28 174.55,-41.08 174.55,-41.08 174.55,-47.08 168.55,-53.08 162.55,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="106" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">two statements run:</text>
+<text xml:space="preserve" text-anchor="middle" x="106" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">every order gone</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M106,-84.64C106,-77.88 106,-70.02 106,-62.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="108.8,-63.08 106,-55.08 103.2,-63.08 108.8,-63.08"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M387.55,-190.16C387.55,-190.16 232.45,-190.16 232.45,-190.16 226.45,-190.16 220.45,-184.16 220.45,-178.16 220.45,-178.16 220.45,-166.16 220.45,-166.16 220.45,-160.16 226.45,-154.16 232.45,-154.16 232.45,-154.16 387.55,-154.16 387.55,-154.16 393.55,-154.16 399.55,-160.16 399.55,-166.16 399.55,-166.16 399.55,-178.16 399.55,-178.16 399.55,-184.16 393.55,-190.16 387.55,-190.16"/>
+<text xml:space="preserve" text-anchor="middle" x="310" y="-166.56" font-family="Helvetica,Arial,sans-serif" font-size="13.00">WHERE id = $1 &#160;&#160;with &#160;&#160;[id]</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M354.18,-122.16C354.18,-122.16 265.82,-122.16 265.82,-122.16 259.82,-122.16 253.82,-116.16 253.82,-110.16 253.82,-110.16 253.82,-97.08 253.82,-97.08 253.82,-91.08 259.82,-85.08 265.82,-85.08 265.82,-85.08 354.18,-85.08 354.18,-85.08 360.18,-85.08 366.18,-91.08 366.18,-97.08 366.18,-97.08 366.18,-110.16 366.18,-110.16 366.18,-116.16 360.18,-122.16 354.18,-122.16"/>
+<text xml:space="preserve" text-anchor="middle" x="310" y="-104.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SQL and value</text>
+<text xml:space="preserve" text-anchor="middle" x="310" y="-91.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sent separately</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M310,-153.68C310,-146.96 310,-139.13 310,-131.72"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="312.8,-132.2 310,-124.2 307.2,-132.2 312.8,-132.2"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M357.18,-53.08C357.18,-53.08 262.82,-53.08 262.82,-53.08 256.82,-53.08 250.82,-47.08 250.82,-41.08 250.82,-41.08 250.82,-28 250.82,-28 250.82,-22 256.82,-16 262.82,-16 262.82,-16 357.18,-16 357.18,-16 363.18,-16 369.18,-22 369.18,-28 369.18,-28 369.18,-41.08 369.18,-41.08 369.18,-47.08 363.18,-53.08 357.18,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="310" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a strange id:</text>
+<text xml:space="preserve" text-anchor="middle" x="310" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">matches no dish</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M310,-84.64C310,-77.88 310,-70.02 310,-62.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="312.8,-63.08 310,-55.08 307.2,-63.08 312.8,-63.08"/>
+</g>
+</g>
+</svg>

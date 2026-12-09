@@ -55,7 +55,7 @@ But if Mama changes the jollof price in the pot and forgets the board, the board
 
 There are two ways to keep docs and code in step, and the language you use pushes you towards one.
 
-**Code-first** means the code is the truth and the spec is generated from it. The [[backend/frameworks/express/11-api-docs|Express]] subject does this, because its zod schemas exist while the program runs, and a library can read them and write the spec. Go's equivalents are weaker. The best-known Go tool, `swag`, reads specially formatted **comments** above each handler, and comments are exactly what people forget to update. Other tools read struct types by reflection, but they can't see `validate` tags, so limits like "at most 80 characters" go missing from the docs.
+**Code-first** means the code is the truth and the spec is generated from it. The [[backend/frameworks/express/11-api-docs-1|Express]] subject does this, because its zod schemas exist while the program runs, and a library can read them and write the spec. Go's equivalents are weaker. The best-known Go tool, `swag`, reads specially formatted **comments** above each handler, and comments are exactly what people forget to update. Other tools read struct types by reflection, but they can't see `validate` tags, so limits like "at most 80 characters" go missing from the docs.
 
 **Spec-first** means the spec is the truth and Go code is generated from it. The tool almost every Go team uses is **oapi-codegen**. You write `openapi/v2.yaml`, oapi-codegen writes Go structs for every schema in it, and your handlers use those structs. Now if the spec says `price` is required, the generated `Price` field is not a pointer; if the spec changes, you regenerate, and the compiler shows you every place in the code that no longer fits.
 
@@ -707,7 +707,7 @@ Look at the docs page, though, and something stands out. The only lock on anythi
 
 - [[backend/frameworks/net-http/12-authentication|Next: Authentication]]
 - [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] — what the spec describes
-- [[backend/frameworks/express/11-api-docs|The same lesson in Express]] — code-first, from zod schemas
+- [[backend/frameworks/express/11-api-docs-1|The same lesson in Express]] — code-first, from zod schemas
 
 ## About this lesson
 <!-- bite: 9bb945b8-0737-4ebc-8a59-c89cb41f5db9 -->

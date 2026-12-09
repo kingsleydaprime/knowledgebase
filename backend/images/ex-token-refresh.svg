@@ -1,0 +1,55 @@
+<svg role="img" width="485pt" height="317pt"
+ viewBox="0.00 0.00 485.00 317.00" xmlns="http://www.w3.org/2000/svg">
+<title>Access and refresh tokens: login gives a 15-minute signed access token and a 30-day refresh token stored as a hash; refreshing marks the old one used and gives a new pair; using an old one again revokes every refresh token for that user</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 299.32)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-299.32 467.1,-299.32 467.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M311.85,-281.32C311.85,-281.32 201.75,-281.32 201.75,-281.32 195.75,-281.32 189.75,-275.32 189.75,-269.32 189.75,-269.32 189.75,-256.24 189.75,-256.24 189.75,-250.24 195.75,-244.24 201.75,-244.24 201.75,-244.24 311.85,-244.24 311.85,-244.24 317.85,-244.24 323.85,-250.24 323.85,-256.24 323.85,-256.24 323.85,-269.32 323.85,-269.32 323.85,-275.32 317.85,-281.32 311.85,-281.32"/>
+<text xml:space="preserve" text-anchor="middle" x="256.8" y="-263.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">login</text>
+<text xml:space="preserve" text-anchor="middle" x="256.8" y="-250.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(email + password)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M381.6,-211.24C381.6,-211.24 132,-211.24 132,-211.24 126,-211.24 120,-205.24 120,-199.24 120,-199.24 120,-172.66 120,-172.66 120,-166.66 126,-160.66 132,-160.66 132,-160.66 381.6,-160.66 381.6,-160.66 387.6,-160.66 393.6,-166.66 393.6,-172.66 393.6,-172.66 393.6,-199.24 393.6,-199.24 393.6,-205.24 387.6,-211.24 381.6,-211.24"/>
+<text xml:space="preserve" text-anchor="middle" x="256.8" y="-193.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">access token: JWT, 15 min (expiresIn 900)</text>
+<text xml:space="preserve" text-anchor="middle" x="256.8" y="-180.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">refresh token: 32 random bytes, 30 days,</text>
+<text xml:space="preserve" text-anchor="middle" x="256.8" y="-166.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">stored as a SHA&#45;256 hash</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M256.8,-243.67C256.8,-236.84 256.8,-228.83 256.8,-221.02"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="259.6,-221.2 256.8,-213.2 254,-221.2 259.6,-221.2"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M195.6,-117.41C195.6,-117.41 12,-117.41 12,-117.41 6,-117.41 0,-111.41 0,-105.41 0,-105.41 0,-92.33 0,-92.33 0,-86.33 6,-80.33 12,-80.33 12,-80.33 195.6,-80.33 195.6,-80.33 201.6,-80.33 207.6,-86.33 207.6,-92.33 207.6,-92.33 207.6,-105.41 207.6,-105.41 207.6,-111.41 201.6,-117.41 195.6,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="103.8" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">every request:</text>
+<text xml:space="preserve" text-anchor="middle" x="103.8" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Authorization: Bearer &lt;access&gt;</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M212.13,-160.11C190.64,-148.16 165.07,-133.94 144.17,-122.32"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="145.79,-120.02 137.44,-118.58 143.07,-124.91 145.79,-120.02"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M419.1,-117.41C419.1,-117.41 244.5,-117.41 244.5,-117.41 238.5,-117.41 232.5,-111.41 232.5,-105.41 232.5,-105.41 232.5,-92.33 232.5,-92.33 232.5,-86.33 238.5,-80.33 244.5,-80.33 244.5,-80.33 419.1,-80.33 419.1,-80.33 425.1,-80.33 431.1,-86.33 431.1,-92.33 431.1,-92.33 431.1,-105.41 431.1,-105.41 431.1,-111.41 425.1,-117.41 419.1,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="331.8" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST /auth/refresh</text>
+<text xml:space="preserve" text-anchor="middle" x="331.8" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mark old token used, new pair</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M250.79,-160.26C249.93,-151.18 250.72,-141.21 255.8,-133.41 258.17,-129.78 261.03,-126.54 264.23,-123.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="265.91,-125.88 270.54,-118.78 262.49,-121.45 265.91,-125.88"/>
+<text xml:space="preserve" text-anchor="middle" x="284.3" y="-134.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">after 15 min</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M327.71,-117.7C325.06,-126.46 320.94,-136.79 314.8,-144.66 312.23,-147.96 309.31,-151.09 306.18,-154.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="304.41,-151.87 300.21,-159.23 308.09,-156.1 304.41,-151.87"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M437.1,-37.08C437.1,-37.08 226.5,-37.08 226.5,-37.08 220.5,-37.08 214.5,-31.08 214.5,-25.08 214.5,-25.08 214.5,-12 214.5,-12 214.5,-6 220.5,0 226.5,0 226.5,0 437.1,0 437.1,0 443.1,0 449.1,-6 449.1,-12 449.1,-12 449.1,-25.08 449.1,-25.08 449.1,-31.08 443.1,-37.08 437.1,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="331.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">old refresh token again:</text>
+<text xml:space="preserve" text-anchor="middle" x="331.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">revoke all, 401 refresh&#45;token&#45;reused</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M331.8,-79.7C331.8,-70.01 331.8,-57.89 331.8,-47.07"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="334.6,-47.12 331.8,-39.12 329,-47.12 334.6,-47.12"/>
+<text xml:space="preserve" text-anchor="middle" x="381.68" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">thief tries the old one</text>
+</g>
+</g>
+</svg>

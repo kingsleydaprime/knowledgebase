@@ -953,7 +953,7 @@ But think about six months from now. Thousands of orders. The kitchen screen ask
 - [[backend/05-database-internals/index|Database Internals]] — the ideas in any framework: indexes, plans, transactions, isolation, N+1, pools and migrations
 - [[databases/index|Databases]] — how Postgres works inside: indexes, transactions and locks
 - [[languages/02-go/08-context|Context]] — cancellation and deadlines in the Go course
-- [[backend/frameworks/express/08-data-with-postgres|The same lesson in Express]]
+- [[backend/frameworks/express/08-data-with-postgres-1|The same lesson in Express]]
 
 ## About this lesson
 <!-- bite: a15caaf6-d8e6-4d62-a138-3dd720fc5f5a -->

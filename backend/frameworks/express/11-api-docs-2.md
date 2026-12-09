@@ -1,148 +1,44 @@
 ---
-id: 75dd18e8-b769-4092-9da5-ad6103ff870e
+id: 9ef2bb3e-4ddd-4c1c-97b8-7cca5dc60445
 ---
 
-# API Docs with OpenAPI
+# API Docs with OpenAPI 2: Building, Serving and Checking the Document
 
-**API documentation tells the people who use your API what it can do: every route, what to send, what comes back, and what each error means. OpenAPI is the standard file format for that description, so tools can read it too: they can draw a docs website, let you try requests in the browser, and even write client code for you.** If you've ever used a "Try it out" button on a developer website, or seen a page with every endpoint listed in green and blue boxes, that was almost certainly drawn from an OpenAPI file.
+In part 1 the schemas learnt to describe themselves. So how do we put them together into one OpenAPI document per version, show it as a page, and make sure it never drifts from the code?
 
 ## Before you start
-<!-- bite: 9ac25ed8-5aa7-45a1-ba4d-485d2ec6d6ac -->
+<!-- bite: 362b44cd-e4ed-402f-8c9c-d4047ba2c428 -->
 
-You should have v1 and v2 running side by side from [[backend/frameworks/express/10-versioning|lesson 10]], including its first practice task, which stores prices in kobo (`priceKobo`). The code below uses it.
+You should have `.meta()` on the menu schemas and `DishV1Schema` and `DishV2Schema` from [[backend/frameworks/express/11-api-docs-1|API Docs with OpenAPI 1]].
 
 After this lesson you will be able to:
 
 1. Describe your API in an OpenAPI document: paths, parameters, bodies, responses and errors.
-2. Generate that document from the same zod schemas that validate requests, so the docs can't drift from the code.
-3. Serve interactive docs for both versions, and mark v1's routes as deprecated.
-4. Save the document as a file that other tools (linters, client generators, tests) can use.
+2. Serve interactive docs for both versions, and mark v1's routes as deprecated.
+3. Save the document as a file that other tools (linters, client generators, tests) can use, and review it in diffs.
+
+## What an OpenAPI document holds
+<!-- bite: 0e2394b9-96ba-433d-ab00-b88fe4ef83f5 -->
+
+An OpenAPI document is one JSON object: some information about the API, a list of **paths** (each with its operations, parameters, bodies and responses), and **components** that are written once and referred to everywhere.
+
+This is part 2 of 2. We build the document from the schemas plus a few lines written by hand, serve it with Swagger UI, and add the habits that keep it true.
 
 ## Where we stopped
-<!-- bite: bdcc8c05-e9d3-40c8-ac6f-c6d94b5a0ec0 -->
+<!-- bite: 948131de-17ab-4c27-a9ca-cfd8b4fd8a71 -->
 
-Lesson 10 ended with the phone app team asking us on WhatsApp what v2 looks like. Count what they'd have to know, just for the menu:
+Part 1 gave us schemas that carry descriptions and turn into JSON Schema. Nothing collects them into a document yet, and there's no `/docs` page.
 
-1. Six routes, in two versions.
-2. Eight query parameters on `GET /menu`, each with its own type, default and maximum.
-3. Two body shapes for creating a dish.
-4. The `{ data, meta }` envelope and the problem shape for errors.
-5. Which routes need `X-Staff-Key`.
-6. Every error `code` they might want to check.
+## Terms used in this lesson
+<!-- bite: ba0ff82c-5107-44bd-a157-3fa1f31cf9c8 -->
 
-All of that exists already, just scattered across `*.schemas.ts`, `*.versions.ts` and `*.routes.ts`. The danger with docs written by hand isn't writing them. It's that the code changes on Tuesday and the docs still say Monday's thing, and someone builds on Monday's thing.
+1. **Path**: In OpenAPI, this is one route pattern, like `/menu/{id}`. Under it go its **operations**: `get`, `post`, `patch`, `delete`.
+2. **Operation**: This is one method on one path, with its summary, parameters, request body and responses.
+3. **Component**: This is a reusable piece of the document, like the `Problem` schema, written once and referred to by `$ref` wherever it's needed.
+4. **Security scheme**: This is how the document describes authentication, like "send a key in the `X-Staff-Key` header".
+5. **Swagger UI**: This is a web page that reads an OpenAPI document and shows interactive docs, with a "Try it out" button for every operation.
 
-## Think of it like this
-<!-- bite: 75b81a06-3391-4b59-bbb9-9009a6b44162 -->
-
-Mama Put's new menu card is printed from her notebook. When she adds ofada rice to the notebook, the next card printed has ofada rice on it. She never writes the card by hand, so the card is never wrong.
-
-OpenAPI is the card. Our zod schemas are the notebook. We'll print the card from the notebook.
-
-**Where the picture stops working.** A schema says what the data *looks like*, but not what a route is *for*, or when to use it. So we still write a short sentence per route by hand. Only the shapes are printed automatically.
-
-## Terms used in API docs
-<!-- bite: e279d216-37f6-4ff6-906d-048045003754 -->
-
-1. **OpenAPI**: This is a standard way to describe an HTTP API in one JSON or YAML document. It was once called **Swagger**, and you'll still hear that name.
-2. **Path**: In OpenAPI, this is one route pattern, like `/menu/{id}`. Under it go its **operations**: `get`, `post`, `patch`, `delete`.
-3. **Operation**: This is one method on one path, with its summary, parameters, request body and responses.
-4. **JSON Schema**: This is a standard way to describe the shape of JSON data: "an object with a `name` that's a string of at most 80 characters". OpenAPI uses it for every body and parameter. zod can write JSON Schema for us.
-5. **Component**: This is a reusable piece of the document, like the `Problem` schema, written once and referred to by `$ref` wherever it's needed.
-6. **Security scheme**: This is how the document describes authentication, like "send a key in the `X-Staff-Key` header".
-7. **Swagger UI**: This is a web page that reads an OpenAPI document and shows interactive docs, with a "Try it out" button for every operation.
-
-## Step 1: let the schemas describe themselves
-<!-- bite: fafa850a-9c08-4e25-b949-14b2bd4f613c -->
-
-zod schemas can carry a description and examples, which go straight into the docs. In `menu.schemas.ts`:
-
-```ts
-export const NewDishSchema = z.object({
-  name: z.string().trim().min(1).max(80).meta({
-    description: "What the customer sees on the menu.",
-    examples: ["Jollof rice"],
-  }),
-  priceNaira: z.number().int().positive().max(100_000).meta({
-    description: "Price of one plate, in whole naira.",
-    examples: [1500],
-  }),
-  portionsLeft: z.number().int().min(0).max(500).meta({
-    description: "How many plates the kitchen has cooked and not yet sold.",
-    examples: [40],
-  }),
-});
-```
-
-`.meta()` changes nothing about validation. It's only extra information for anything that reads the schema.
-
-Our presenters from lesson 10 were plain functions, and plain functions can't describe themselves. So we give each version a **response schema** too, and type the presenter from it, so the two can't disagree. In `menu.versions.ts`:
-
-```ts
-export const DishV2Schema = z.object({
-  id: z.string().meta({ examples: ["1"] }),
-  name: z.string(),
-  price: z.object({
-    amount: z.number().int().meta({ description: "In kobo. 150000 is ₦1,500." }),
-    currency: z.literal("NGN"),
-  }),
-  available: z.boolean(),
-  portionsLeft: z.number().int(),
-});
-
-export type MenuVersion = {
-  DishSchema: z.ZodType;
-  presentDish(dish: Dish): Record<string, unknown>;
-  NewDishBody: z.ZodType<NewDish>;
-};
-
-export const menuV2 = {
-  DishSchema: DishV2Schema,
-  presentDish: (dish: Dish): z.infer<typeof DishV2Schema> => ({
-    id: dish.id,
-    name: dish.name,
-    price: { amount: dish.priceKobo, currency: "NGN" },
-    available: dish.available,
-    portionsLeft: dish.portionsLeft,
-  }),
-  NewDishBody: /* as in lesson 10 */,
-} satisfies MenuVersion;
-```
-
-Look at the presenter's return type, `z.infer<typeof DishV2Schema>`. If someone adds a field to the presenter but not the schema, or the other way round, TypeScript refuses to compile. The docs can't silently go stale, because the compiler checks them against the code. (`DishV1Schema` and `menuV1` follow the same pattern.)
-
-## Step 2: zod writes JSON Schema
-<!-- bite: 7efb65a5-170b-433b-9319-528dcc2b3636 -->
-
-zod 4 has a built-in converter:
-
-```ts
-import { z } from "zod";
-import { NewDishSchema } from "./src/menu/menu.schemas.ts";
-
-console.log(JSON.stringify(z.toJSONSchema(NewDishSchema), null, 2));
-```
-
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "type": "object",
-  "properties": {
-    "name": { "type": "string", "minLength": 1, "maxLength": 80,
-              "description": "What the customer sees on the menu.", "examples": ["Jollof rice"] },
-    "priceNaira": { "type": "integer", "exclusiveMinimum": 0, "maximum": 100000, "...": "..." },
-    "portionsLeft": { "type": "integer", "minimum": 0, "maximum": 500, "...": "..." }
-  },
-  "required": ["name", "priceNaira", "portionsLeft"],
-  "additionalProperties": false
-}
-```
-
-Every rule you wrote for validation is there: the limits, the required fields, the descriptions. OpenAPI 3.1 uses exactly this flavour of JSON Schema, so it drops straight in.
-
-One thing to know: some schemas look different going in and coming out. `ListMenuQuerySchema`'s `sort` goes in as text (`"priceNaira,-name"`) and comes out as a list. For docs about *requests*, we want the input side, and zod gives it with `{ io: "input" }`.
-
-## Step 3: build the document
+## Step 1: build the document
 <!-- bite: ffbe8342-f457-40de-aaf1-8d9e6400c2a0 -->
 
 `src/docs/openapi.ts`:
@@ -302,7 +198,7 @@ Yes, it's long. But read what's written by hand and what isn't:
 
 The `Problem` schema and `PageMeta` are **components**: written once, used everywhere with `ref(...)`. And `deprecated` comes from the same flag that decides the `Deprecation` header, so the docs and the headers always agree about v1.
 
-## Step 4: serve it
+## Step 2: serve it
 <!-- bite: 2ecbf12d-e110-4654-8635-b9dac392f15e -->
 
 ```bash
@@ -345,7 +241,7 @@ The documents are built **once**, when the app starts, not on every request. The
 
 (Why not mount the docs only in development? Because the phone team, Paystack's reviewers and future you all need them. For a private API you might put `/docs` behind the staff key. For a public one, open docs are a feature.)
 
-## Step 5: keep the document honest
+## Step 3: keep the document honest
 <!-- bite: 7e51b65a-bc8d-43cc-91e2-0c66f35fae09 -->
 
 Generating from schemas stops most drift. Three more habits stop the rest.
@@ -378,6 +274,13 @@ npx @redocly/cli lint openapi/v2.json
 
 **3. Test the real responses against it.** In [[backend/frameworks/express/16-testing|lesson 16]], our tests check that what the API actually sends matches the document. That's the final lock: the docs, the schemas and the running code all have to agree.
 
+## Seeing the document kept honest
+<!-- bite: 842aebb8-a2c4-4b64-8387-d161a986ab14 -->
+
+The document goes three places: served to people, written to files, and checked.
+
+![Keeping the document honest: buildOpenApi runs for v1 and v2, the documents are served at /v1/openapi.json, /v2/openapi.json and /docs, and npm run openapi writes committed files that show every change in git diff, are linted with Redocly and are checked against real responses in the tests](../../images/ex-docs-honest.svg)
+
 ## What the phone team gets for free
 <!-- bite: 865df3b8-ccfb-43eb-a140-4051b9a2ec5c -->
 
@@ -390,18 +293,21 @@ npx openapi-typescript http://localhost:3000/v2/openapi.json -o mama-put-api.d.t
 Now their code knows `price.amount` is a number and `priceNaira` doesn't exist in v2, without anyone sending a WhatsApp message. Tools exist for Kotlin, Swift and Dart too. Your API's shape has become something other people's compilers can check.
 
 ## The TypeScript in this lesson
-<!-- bite: 28c87d96-fdc0-48c6-b69d-cbc0eb5889ff -->
+<!-- bite: cdbc9ef8-c2e9-43e2-a69a-425c2ddafc1d -->
 
-1. **`.meta({ description, examples })`**: Attaches information to a schema for tools like docs generators. It never changes what passes or fails validation.
-2. **`satisfies MenuVersion`**: Checks that the object fits the `MenuVersion` type, **without** losing the more exact types inside it. With `const menuV2: MenuVersion = ...`, TypeScript would forget that `presentDish` returns exactly a v2 dish. With `satisfies`, it checks and remembers.
-3. **`(dish: Dish): z.infer<typeof DishV2Schema> => ({ ... })`**: An arrow function with its return type written after the brackets. TypeScript checks the object we build is exactly a v2 dish, no missing or extra fields.
-4. **`const { $schema, ...rest } = ...`**: Take the `$schema` field out (OpenAPI doesn't want it inside each schema) and keep everything else in `rest`.
-5. **`Record<string, any>`**: An object with any keys and values we won't check. We use it here because the OpenAPI document is a big free-form structure, and typing every corner of it would be more code than the document itself. It's a deliberate, local choice.
-6. **`s.properties ?? {}`**: If there are no properties, use an empty object, so `Object.entries` still works.
-7. **`(prop as JsonSchema).description`**: `Object.entries` gives each value as `any` here, and the assertion just makes our intention clear.
-8. **Object keys like `200:` and `"/menu/{id}":`**: Object keys can be numbers or any text in quotes. OpenAPI uses status codes and paths as keys.
-9. **`import swaggerUi from "swagger-ui-express"`**: A default import from a package written in older JavaScript. Node and TypeScript let you import it like a modern one.
-10. **`mkdir("openapi", { recursive: true })`**: Create the folder, and don't fail if it already exists.
+1. **`const { $schema, ...rest } = ...`**: Take the `$schema` field out (OpenAPI doesn't want it inside each schema) and keep everything else in `rest`.
+2. **`Record<string, any>`**: An object with any keys and values we won't check. We use it here because the OpenAPI document is a big free-form structure, and typing every corner of it would be more code than the document itself. It's a deliberate, local choice.
+3. **`s.properties ?? {}`**: If there are no properties, use an empty object, so `Object.entries` still works.
+4. **`(prop as JsonSchema).description`**: `Object.entries` gives each value as `any` here, and the assertion just makes our intention clear.
+
+## The TypeScript in this lesson, continued
+<!-- bite: ba600af6-7e03-4e1e-8276-32c07bd29be2 -->
+
+The rest of the TypeScript this lesson used.
+
+5. **Object keys like `200:` and `"/menu/{id}":`**: Object keys can be numbers or any text in quotes. OpenAPI uses status codes and paths as keys.
+6. **`import swaggerUi from "swagger-ui-express"`**: A default import from a package written in older JavaScript. Node and TypeScript let you import it like a modern one.
+7. **`mkdir("openapi", { recursive: true })`**: Create the folder, and don't fail if it already exists.
 
 ## Your project so far
 <!-- bite: 8a78b2ea-4895-49ab-ba9a-88d057c41164 -->
@@ -432,32 +338,73 @@ mama-put-api/
 ```
 
 ## Common mistakes
-<!-- bite: 949c04bc-caab-498e-8954-395ab2f304f9 -->
+<!-- bite: b6325b3c-6a45-4ffd-94c1-583916035bd5 -->
 
-1. **Docs written by hand, separate from the code.** They're right on the day you write them and wrong a month later. Generate the shapes.
-2. **Documenting only the happy path.** The errors are what client developers struggle with most. List every error each route can give, with its `code`.
-3. **Mounting `/docs` after the v1 alias or the 404 handler.** Something else answers first. Docs go before the routers.
-4. **Building the document on every request.** It only changes when the code does. Build it once.
-5. **One document for two versions.** Each version has its own shapes; each gets its own document.
-6. **Never looking at the diff.** The committed `openapi/*.json` is your early warning for breaking changes. Read it in reviews.
+1. **Documenting only the happy path.** The errors are what client developers struggle with most. List every error each route can give, with its `code`.
+2. **Mounting `/docs` after the v1 alias or the 404 handler.** Something else answers first. Docs go before the routers.
+3. **Building the document on every request.** It only changes when the code does. Build it once.
+4. **One document for two versions.** Each version has its own shapes; each gets its own document.
+5. **Never looking at the diff.** The committed `openapi/*.json` is your early warning for breaking changes. Read it in reviews.
 
 ## Check your understanding
-<!-- bite: 0c917d9d-63d2-4c4b-b0ad-33a819f9eb1f -->
+<!-- bite: 88261f15-c431-4c65-9539-378896fab603 -->
 
-1. Which parts of the OpenAPI document are written by hand, and which are generated? Why the split?
-2. You add `spiceLevel` to `DishV2Schema` but forget the presenter. What happens?
-3. Why does `queryParameters` use `{ io: "input" }`?
-4. How does committing `openapi/v2.json` help catch a breaking change?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: open id="cf3fd7c8" -->
+   Which parts of Mama Put's OpenAPI document are written by hand, and which are generated? Why the split?
 
-1. Summaries, which errors each route returns and what they mean, and security requirements are written by hand, because they're decisions only a person knows. Every data shape (bodies, responses, parameters) is generated from the zod schemas, because those already exist and must stay in step with the code.
-2. TypeScript refuses to compile: the presenter's return type is `z.infer<typeof DishV2Schema>`, which now requires `spiceLevel`. The mistake is caught before anything runs.
-3. Because the client sends the *input* form. `sort` goes in as text like `"priceNaira,-name"`; the output (a list of objects) is what our code sees after parsing, which the client never sends.
-4. Any change to the API changes the file, so it shows up in the pull request's diff. A reviewer sees a field removed or renamed and can stop it, or insist on a new version, before it reaches customers.
+   <details><summary>Answer</summary>
 
-</details>
+   Summaries, which errors each route returns and what they mean, and security requirements are written by hand, because they're decisions only a person knows. Every data shape (bodies, responses, parameters) is generated from the zod schemas, because those already exist and must stay in step with the code.
+
+   </details>
+
+2. <!-- q: mcq id="7b5b0e4d" -->
+   The query schema turns `sort=priceNaira,-name` into a list of objects. Which form should the docs describe for that parameter?
+
+   - [x] The input form: the text the client sends
+   - [ ] The output form: the parsed list
+   - [ ] Both, as two parameters
+   - [ ] Neither; query parameters aren't documented
+
+   <details><summary>Answer</summary>
+
+   The client sends the *input* form, text like `"priceNaira,-name"`; the parsed list is only what our code sees. That's why `queryParameters` uses `{ io: "input" }`.
+
+   </details>
+
+3. <!-- q: open id="ee9c4894" -->
+   How does committing `openapi/v2.json` help catch a breaking change?
+
+   <details><summary>Answer</summary>
+
+   Any change to the API changes the file, so it shows up in the pull request's diff. A reviewer sees a field removed or renamed and can stop it, or insist on a new version, before it reaches customers.
+
+   </details>
+
+4. <!-- q: mcq id="d2673d51" -->
+   `/docs` is mounted after the v1 alias router and the catch-all 404. What happens when you open `/docs`?
+
+   - [x] Another router or the 404 answers first, and the docs never show
+   - [ ] The docs show, because Express tries every route
+   - [ ] Express throws at startup
+   - [ ] The docs show only for v1
+
+   <details><summary>Answer</summary>
+
+   Something mounted earlier answers first, so the docs page is never reached. Docs go before the routers.
+
+   </details>
+
+5. <!-- q: gap id="146ac2ed" answers="ref" -->
+   The reusable `Problem` schema is written once under components and pointed at everywhere else with `$___`.
+
+   <details><summary>Answer</summary>
+
+   `$ref`.
+
+   </details>
 
 ## Practice
 <!-- bite: 128b5682-7442-41bf-a101-89401e342aee -->
@@ -473,16 +420,17 @@ mama-put-api/
 
 Mama Put API now describes itself. The docs come from the same schemas that guard the door, they're served for both versions, and every change shows up in review.
 
-Look at the `security` lines you just wrote, though: `X-Staff-Key`. One shared secret, the same for every cook, that never expires, written into the docs for anyone to see is in the header. And customers have no accounts at all: anyone can see any order by guessing its id. Real backends know *who* is calling. That's authentication, the next lesson.
+Look at the `security` lines you just wrote, though: `X-Staff-Key`. One shared secret, the same for every cook, that never expires, written into the docs for anyone to see is in the header. And customers have no accounts at all: anyone can see any order by guessing its id. Real backends know *who* is calling. That's authentication.
+
+**Next:** [[backend/frameworks/express/12-authentication-1|Authentication 1]]. Storing passwords so a stolen database gives nothing away, and choosing between sessions and tokens.
 
 ## Related
 <!-- bite: efe75c32-000e-4ed0-ac2b-af4a7000377d -->
 
-- [[backend/frameworks/express/12-authentication|Next: Authentication]]
-- [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] — what makes an API easy to document in the first place
+- [[backend/frameworks/express/11-api-docs-1|Previous: API Docs with OpenAPI 1]]
 - [[backend/frameworks/fastapi/index|FastAPI]] — generates OpenAPI from type hints automatically, for comparison
 
 ## About this lesson
 <!-- bite: ef89df85-da3b-4323-ae41-e0672851c750 -->
 
-**Level:** Intermediate. Lesson 11 of [[backend/frameworks/express/index|Express]]. Covers OpenAPI 3.1 and JSON Schema, `.meta()` on zod schemas, `z.toJSONSchema` with input and output forms, response schemas that type the presenters, `satisfies`, a hand-written document skeleton with generated shapes, components and `$ref`, security schemes, deprecated operations, Swagger UI for several versions, committed spec files, linting with Redocly, and client type generation with openapi-typescript.
+**Level:** Intermediate. Lesson 11, part 2 of 2 on API docs, in [[backend/frameworks/express/index|Express]]. Covers a hand-written document skeleton with generated shapes, input and output forms, components and `$ref`, security schemes, deprecated operations, Swagger UI for several versions, committed spec files, linting with Redocly, and client type generation with openapi-typescript. Split from the single "API Docs with OpenAPI" lesson on 2026-12-09.

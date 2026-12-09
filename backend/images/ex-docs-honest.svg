@@ -1,0 +1,55 @@
+<svg role="img" width="659pt" height="210pt"
+ viewBox="0.00 0.00 659.00 210.00" xmlns="http://www.w3.org/2000/svg">
+<title>Keeping the document honest: npm run openapi writes openapi/v1.json and v2.json, which are committed so every API change shows in the diff, linted with Redocly, and checked against real responses in the tests</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 192.16)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-192.16 641.47,-192.16 641.47,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M280.23,-174.16C280.23,-174.16 120.62,-174.16 120.62,-174.16 114.62,-174.16 108.63,-168.16 108.63,-162.16 108.63,-162.16 108.63,-150.16 108.63,-150.16 108.63,-144.16 114.63,-138.16 120.63,-138.16 120.63,-138.16 280.23,-138.16 280.23,-138.16 286.23,-138.16 292.23,-144.16 292.23,-150.16 292.23,-150.16 292.23,-162.16 292.23,-162.16 292.23,-168.16 286.23,-174.16 280.23,-174.16"/>
+<text xml:space="preserve" text-anchor="middle" x="200.43" y="-150.56" font-family="Helvetica,Arial,sans-serif" font-size="13.00">buildOpenApi for v1 and v2</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M158.85,-106.16C158.85,-106.16 12,-106.16 12,-106.16 6,-106.16 0,-100.16 0,-94.16 0,-94.16 0,-81.08 0,-81.08 0,-75.08 6,-69.08 12,-69.08 12,-69.08 158.85,-69.08 158.85,-69.08 164.85,-69.08 170.85,-75.08 170.85,-81.08 170.85,-81.08 170.85,-94.16 170.85,-94.16 170.85,-100.16 164.85,-106.16 158.85,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="85.43" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">served: /v1/openapi.json,</text>
+<text xml:space="preserve" text-anchor="middle" x="85.43" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">/v2/openapi.json, /docs</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M170.21,-137.68C156.28,-129.62 139.58,-119.95 124.69,-111.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="126.28,-109.02 117.95,-107.44 123.47,-113.87 126.28,-109.02"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M423.35,-106.16C423.35,-106.16 207.5,-106.16 207.5,-106.16 201.5,-106.16 195.5,-100.16 195.5,-94.16 195.5,-94.16 195.5,-81.08 195.5,-81.08 195.5,-75.08 201.5,-69.08 207.5,-69.08 207.5,-69.08 423.35,-69.08 423.35,-69.08 429.35,-69.08 435.35,-75.08 435.35,-81.08 435.35,-81.08 435.35,-94.16 435.35,-94.16 435.35,-100.16 429.35,-106.16 423.35,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="315.43" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">npm run openapi</text>
+<text xml:space="preserve" text-anchor="middle" x="315.43" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">openapi/v1.json, v2.json (committed)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M230.64,-137.68C244.57,-129.62 261.27,-119.95 276.16,-111.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="277.38,-113.87 282.9,-107.44 274.57,-109.02 277.38,-113.87"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M208.1,-37.08C208.1,-37.08 74.75,-37.08 74.75,-37.08 68.75,-37.08 62.75,-31.08 62.75,-25.08 62.75,-25.08 62.75,-12 62.75,-12 62.75,-6 68.75,0 74.75,0 74.75,0 208.1,0 208.1,0 214.1,0 220.1,-6 220.1,-12 220.1,-12 220.1,-25.08 220.1,-25.08 220.1,-31.08 214.1,-37.08 208.1,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="141.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">git diff shows every</text>
+<text xml:space="preserve" text-anchor="middle" x="141.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">field added or removed</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M268.34,-68.47C246.38,-60 220.1,-49.87 197.16,-41.03"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="198.43,-38.52 189.96,-38.25 196.42,-43.74 198.43,-38.52"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M374.23,-36.54C374.23,-36.54 256.62,-36.54 256.62,-36.54 250.62,-36.54 244.62,-30.54 244.62,-24.54 244.62,-24.54 244.62,-12.54 244.62,-12.54 244.62,-6.54 250.62,-0.54 256.62,-0.54 256.62,-0.54 374.23,-0.54 374.23,-0.54 380.23,-0.54 386.23,-6.54 386.23,-12.54 386.23,-12.54 386.23,-24.54 386.23,-24.54 386.23,-30.54 380.23,-36.54 374.23,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="315.43" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">npx @redocly/cli lint</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M315.43,-68.64C315.43,-61.84 315.43,-53.95 315.43,-46.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="318.23,-46.62 315.43,-38.62 312.63,-46.62 318.23,-46.62"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M611.47,-37.08C611.47,-37.08 423.37,-37.08 423.37,-37.08 417.37,-37.08 411.37,-31.08 411.37,-25.08 411.37,-25.08 411.37,-12 411.37,-12 411.37,-6 417.37,0 423.37,0 423.37,0 611.47,0 611.47,0 617.47,0 623.47,-6 623.47,-12 623.47,-12 623.47,-25.08 623.47,-25.08 623.47,-31.08 617.47,-37.08 611.47,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="517.42" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">tests: real responses</text>
+<text xml:space="preserve" text-anchor="middle" x="517.42" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">match the document (lesson 16)</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M370.09,-68.47C395.91,-59.89 426.9,-49.6 453.77,-40.68"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="454.57,-43.36 461.28,-38.18 452.81,-38.05 454.57,-43.36"/>
+</g>
+</g>
+</svg>

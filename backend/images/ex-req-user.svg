@@ -1,0 +1,58 @@
+<svg role="img" width="444pt" height="316pt"
+ viewBox="0.00 0.00 444.00 316.00" xmlns="http://www.w3.org/2000/svg">
+<title>req.user: authenticate reads Authorization Bearer, verifies the JWT and sets req.user, or answers 401 invalid-token; requireUser on routes that need a login answers 401 login-required when req.user is missing; then the handler reads req.user.id</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 298.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-298.24 426.35,-298.24 426.35,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M166.6,-280.24C166.6,-280.24 70.75,-280.24 70.75,-280.24 64.75,-280.24 58.75,-274.24 58.75,-268.24 58.75,-268.24 58.75,-256.24 58.75,-256.24 58.75,-250.24 64.75,-244.24 70.75,-244.24 70.75,-244.24 166.6,-244.24 166.6,-244.24 172.6,-244.24 178.6,-250.24 178.6,-256.24 178.6,-256.24 178.6,-268.24 178.6,-268.24 178.6,-274.24 172.6,-280.24 166.6,-280.24"/>
+<text xml:space="preserve" text-anchor="middle" x="118.68" y="-256.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST /v2/orders</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M224.35,-211.24C224.35,-211.24 13,-211.24 13,-211.24 7,-211.24 1,-205.24 1,-199.24 1,-199.24 1,-172.66 1,-172.66 1,-166.66 7,-160.66 13,-160.66 13,-160.66 224.35,-160.66 224.35,-160.66 230.35,-160.66 236.35,-166.66 236.35,-172.66 236.35,-172.66 236.35,-199.24 236.35,-199.24 236.35,-205.24 230.35,-211.24 224.35,-211.24"/>
+<text xml:space="preserve" text-anchor="middle" x="118.68" y="-193.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">authenticate (every request)</text>
+<text xml:space="preserve" text-anchor="middle" x="118.68" y="-180.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no header: req.user stays undefined</text>
+<text xml:space="preserve" text-anchor="middle" x="118.68" y="-166.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">valid JWT: req.user = { id, role }</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M118.68,-243.63C118.68,-236.86 118.68,-228.88 118.68,-221.07"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="121.48,-221.25 118.68,-213.25 115.88,-221.25 121.48,-221.25"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M109.35,-116.87C109.35,-116.87 12,-116.87 12,-116.87 6,-116.87 0,-110.87 0,-104.87 0,-104.87 0,-92.87 0,-92.87 0,-86.87 6,-80.87 12,-80.87 12,-80.87 109.35,-80.87 109.35,-80.87 115.35,-80.87 121.35,-86.87 121.35,-92.87 121.35,-92.87 121.35,-104.87 121.35,-104.87 121.35,-110.87 115.35,-116.87 109.35,-116.87"/>
+<text xml:space="preserve" text-anchor="middle" x="60.68" y="-93.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">401 invalid&#45;token</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M97.94,-160.26C93.97,-155.2 89.96,-149.84 86.43,-144.66 82.23,-138.51 78.05,-131.64 74.32,-125.17"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="76.97,-124.17 70.6,-118.58 72.09,-126.92 76.97,-124.17"/>
+<text xml:space="preserve" text-anchor="middle" x="135.55" y="-134.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">bad or expired token</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M305.1,-117.41C305.1,-117.41 158.25,-117.41 158.25,-117.41 152.25,-117.41 146.25,-111.41 146.25,-105.41 146.25,-105.41 146.25,-92.33 146.25,-92.33 146.25,-86.33 152.25,-80.33 158.25,-80.33 158.25,-80.33 305.1,-80.33 305.1,-80.33 311.1,-80.33 317.1,-86.33 317.1,-92.33 317.1,-92.33 317.1,-105.41 317.1,-105.41 317.1,-111.41 311.1,-117.41 305.1,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="231.68" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">requireUser</text>
+<text xml:space="preserve" text-anchor="middle" x="231.68" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(routes that need a login)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M164.33,-160.03C172.01,-155.24 179.73,-150.04 186.68,-144.66 194.39,-138.69 202.15,-131.49 209,-124.63"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="210.88,-126.71 214.45,-119.03 206.87,-122.8 210.88,-126.71"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M201.85,-37.08C201.85,-37.08 77.5,-37.08 77.5,-37.08 71.5,-37.08 65.5,-31.08 65.5,-25.08 65.5,-25.08 65.5,-12 65.5,-12 65.5,-6 71.5,0 77.5,0 77.5,0 201.85,0 201.85,0 207.85,0 213.85,-6 213.85,-12 213.85,-12 213.85,-25.08 213.85,-25.08 213.85,-31.08 207.85,-37.08 201.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="139.68" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">401 login&#45;required</text>
+<text xml:space="preserve" text-anchor="middle" x="139.68" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">+ WWW&#45;Authenticate</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M210.34,-79.7C197.68,-68.93 181.49,-55.14 167.8,-43.48"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="169.96,-41.64 162.05,-38.59 166.33,-45.91 169.96,-41.64"/>
+<text xml:space="preserve" text-anchor="middle" x="209.18" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no user</text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M396.35,-37.08C396.35,-37.08 251,-37.08 251,-37.08 245,-37.08 239,-31.08 239,-25.08 239,-25.08 239,-12 239,-12 239,-6 245,0 251,0 251,0 396.35,0 396.35,0 402.35,0 408.35,-6 408.35,-12 408.35,-12 408.35,-25.08 408.35,-25.08 408.35,-31.08 402.35,-37.08 396.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="323.68" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">handler</text>
+<text xml:space="preserve" text-anchor="middle" x="323.68" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">customerId = req.user!.id</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M253.01,-79.7C265.67,-68.93 281.86,-55.14 295.55,-43.48"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="297.02,-45.91 301.3,-38.59 293.39,-41.64 297.02,-45.91"/>
+</g>
+</g>
+</svg>

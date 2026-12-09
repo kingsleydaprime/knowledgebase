@@ -9,7 +9,7 @@ id: 63b60362-91cb-4260-86a3-9ad737b40698
 ## Before you start
 <!-- bite: 086edf79-6311-4b66-beb8-a457976e4f9d -->
 
-You should have tested, idempotent orders from [[backend/frameworks/express/16-testing|lesson 16]], with money in kobo (from the practice in [[backend/frameworks/express/10-versioning|lesson 10]]).
+You should have tested, idempotent orders from [[backend/frameworks/express/16-testing|lesson 16]], with money in kobo (from the practice in [[backend/frameworks/express/10-versioning-2|lesson 10]]).
 
 You also need a free Paystack account in **test mode**. Test mode uses pretend money and test cards, so nothing real is charged. Your test secret key starts with `sk_test_`.
 

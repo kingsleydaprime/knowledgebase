@@ -35,17 +35,24 @@ Every lesson ends with **your project so far** (the folder tree and what each fi
 7. [[backend/frameworks/express/06-validation-2|06 — Input Validation 2: Checking Every Request]]: a `validate` helper, a 400 that lists every problem, and the line between validation (400) and business rules (422).
 8. [[backend/frameworks/express/07-errors-1|07 — Errors and Structured Responses 1: One Shape, in Business Words]]: the `{ data, meta }` envelope, problem details, and services that throw `AppError`s with kinds instead of statuses.
 9. [[backend/frameworks/express/07-errors-2|07 — Errors and Structured Responses 2: One Error Handler]]: request IDs, one error handler with three doors, and `{ data }` on every success.
-10. [[backend/frameworks/express/08-data-with-postgres|08 — Data with PostgreSQL]]: `pg`, a connection pool, migrations, SQL injection, and a transaction so the last plate goes to one customer.
+10. [[backend/frameworks/express/08-data-with-postgres-1|08 — Data with PostgreSQL 1: Tables and Migrations]]: Postgres in a container, `.env`, tables with constraints, and a migration runner.
+11. [[backend/frameworks/express/08-data-with-postgres-2|08 — Data with PostgreSQL 2: The Pool and a Real Repository]]: `pg.Pool`, the menu repository on Postgres, row mapping, and why placeholders stop SQL injection.
+12. [[backend/frameworks/express/08-data-with-postgres-3|08 — Data with PostgreSQL 3: The Last Plate]]: a race condition, a conditional `UPDATE`, a transaction, and one line in the composition root.
 
 **Part 2: designing the API properly**
 
-9. [[backend/frameworks/express/09-listing|09 — Pagination, Filtering, Searching, Sorting and Field Selection]]: offset and cursor pagination, allow-lists, and turning query parameters into safe SQL.
-10. [[backend/frameworks/express/10-versioning|10 — Versioning]]: breaking changes, the path, header, media-type and query styles, v1 and v2 side by side, and deprecating a version.
-11. [[backend/frameworks/express/11-api-docs|11 — API Docs with OpenAPI]]: generating the spec from the zod schemas, interactive docs for both versions, and keeping it honest.
+13. [[backend/frameworks/express/09-listing-1|09 — Pagination, Filtering, Searching, Sorting and Field Selection 1: Filters, Sorting and Pages]]: the query contract, allow-lists, safe SQL, offset pages and field selection.
+14. [[backend/frameworks/express/09-listing-2|09 — Pagination, Filtering, Searching, Sorting and Field Selection 2: Cursors for the Kitchen]]: where page numbers skip orders, cursor pagination, and indexes.
+15. [[backend/frameworks/express/10-versioning-1|10 — Versioning 1: Breaking Changes and Presenters]]: what breaks clients, the four ways to ask for a version, and one dish shown two ways.
+16. [[backend/frameworks/express/10-versioning-2|10 — Versioning 2: Running Two Versions and Retiring One]]: a router per version, the header way with `Vary`, and deprecating v1 with a sunset date.
+17. [[backend/frameworks/express/11-api-docs-1|11 — API Docs with OpenAPI 1: Schemas That Describe Themselves]]: `.meta()`, response schemas that type the presenters, and zod writing JSON Schema.
+18. [[backend/frameworks/express/11-api-docs-2|11 — API Docs with OpenAPI 2: Building, Serving and Checking the Document]]: the document, Swagger UI for both versions, committed spec files, linting, and client types.
 
 **Part 3: who can do what**
 
-12. [[backend/frameworks/express/12-authentication|12 — Authentication]]: argon2 password hashing, sessions versus JWTs, rotating refresh tokens with reuse detection, and typing `req.user`.
+19. [[backend/frameworks/express/12-authentication-1|12 — Authentication 1: Passwords, Sessions and Tokens]]: argon2id password hashing, sessions versus tokens, and the tables.
+20. [[backend/frameworks/express/12-authentication-2|12 — Authentication 2: Access and Refresh Tokens]]: signed JWTs, refresh tokens with rotation and reuse detection, and the auth service.
+21. [[backend/frameworks/express/12-authentication-3|12 — Authentication 3: req.user and the Routes]]: `authenticate` and `requireUser`, a typed `req.user`, the routes, and attacking your own login.
 13. [[backend/frameworks/express/13-authorization|13 — Authorization]]: a policy written once, role and ownership checks, services that demand the actor, and 401 versus 403 versus 404.
 14. [[backend/frameworks/express/14-security|14 — Security]]: `helmet`, CORS, rate limiting, `trust proxy`, size limits and timeouts, and safe dish photo uploads.
 15. [[backend/frameworks/express/15-idempotency|15 — Idempotency]]: the `Idempotency-Key` header, replaying answers, retries in progress, and a database constraint so a retried order never happens twice.
@@ -93,4 +100,4 @@ Every lesson ends with **your project so far** (the folder tree and what each fi
 
 ## About this subject
 
-Written for Express 5 and Node.js 23.6 or later (24 LTS recommended), which runs TypeScript directly with no build step. All 29 lessons were written in November 2026. **Being brought to the vault standard (from 2026-12-09):** a set-up lesson 00, pictures from `scripts/diagrams/backend_express.py`, tagged quizzes and a Next hand-off in every lesson, long lessons split into parts, and the missing Mama Put steps added so the project touches every concept in [[backend/index|Backend]]. Done so far: 00–07 (06 and 07 split into two parts each). File numbers are temporary until the whole subject is done, then everything is renumbered once. Until November 2026 Express shared a subject with Node.js and NestJS, and it had only one note.
+Written for Express 5 and Node.js 23.6 or later (24 LTS recommended), which runs TypeScript directly with no build step. All 29 lessons were written in November 2026. **Being brought to the vault standard (from 2026-12-09):** a set-up lesson 00, pictures from `scripts/diagrams/backend_express.py`, tagged quizzes and a Next hand-off in every lesson, long lessons split into parts, and the missing Mama Put steps added so the project touches every concept in [[backend/index|Backend]]. Done so far: 00–12 (06, 07, 09, 10, 11 split into two parts each; 08 and 12 into three). File numbers are temporary until the whole subject is done, then everything is renumbered once. Until November 2026 Express shared a subject with Node.js and NestJS, and it had only one note.

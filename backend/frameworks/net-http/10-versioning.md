@@ -677,7 +677,7 @@ But how does the phone team **know** what v2 looks like? Right now they'd read o
 
 - [[backend/frameworks/net-http/11-api-docs|Next: API Docs with OpenAPI]]
 - [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] — resources and their shapes
-- [[backend/frameworks/express/10-versioning|The same lesson in Express]] — presenters as objects of functions
+- [[backend/frameworks/express/10-versioning-1|The same lesson in Express]] — presenters as objects of functions
 
 ## About this lesson
 <!-- bite: 3010e411-36d4-441d-a119-e15a826729c5 -->

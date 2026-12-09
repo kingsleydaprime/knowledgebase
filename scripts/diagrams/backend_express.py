@@ -255,6 +255,237 @@ def envelope():
       ok -> client; prob -> client;''', rankdir='LR')
 
 
+# ---------------------------------------------------------------- 08 data with PostgreSQL
+
+def migrations():
+    files = ['001_create_dishes.sql', '002_create_orders.sql', '003_add_dish_description.sql']
+    applied = {'001_create_dishes.sql', '002_create_orders.sql'}
+    to_run = [f for f in sorted(files) if f not in applied]
+    assert to_run == ['003_add_dish_description.sql']          # the runner applies only the new one
+    assert [f for f in sorted(files) if f not in applied | set(to_run)] == []   # a second run does nothing
+    graph('migrations', 'The migration runner: it lists migrations/ in order, skips the files recorded in the '
+          'schema_migrations table (001 and 002), runs only 003 inside a transaction and records it, so a second run '
+          'does nothing', f"""
+      folder [label="migrations/\\n001_create_dishes.sql\\n002_create_orders.sql\\n003_add_dish_description.sql", fillcolor="{FILL['client']}"];
+      table [label="schema_migrations\\n001, 002 already applied", fillcolor="{FILL['db']}"];
+      runner [label="npm run migrate\\nfor each file, in order", fillcolor="{FILL['lb']}"];
+      skip [label="001, 002: skip"];
+      run [label="003: BEGIN, run the SQL,\\nrecord it, COMMIT", fillcolor="{FILL['ok']}"];
+      again [label="run it again:\\nnothing to do", fillcolor="{FILL['client']}"];
+      folder -> runner; table -> runner; runner -> skip; runner -> run; run -> again [style=dashed];""", rankdir='TB')
+
+
+POOL_MAX = 10
+
+
+def pool():
+    requests = 11
+    borrowed, waiting = min(requests, POOL_MAX), max(0, requests - POOL_MAX)
+    assert (borrowed, waiting) == (10, 1)
+    graph('pool', 'A connection pool with max 10: eleven requests need the database at once, ten borrow a connection, '
+          'the eleventh waits a few milliseconds until one is given back', f"""
+      reqs [label="11 requests\\nat the same instant", fillcolor="{FILL['client']}"];
+      pool [label="pg.Pool, max {POOL_MAX}\\nopened once, reused", fillcolor="{FILL['lb']}"];
+      busy [label="{borrowed} borrow a connection\\nrun their queries, give it back"];
+      wait [label="{waiting} waits\\nfor the first one returned", fillcolor="{FILL['cache']}"];
+      pg [label="PostgreSQL\\nat most {POOL_MAX} connections from us", fillcolor="{FILL['db']}"];
+      reqs -> pool; pool -> busy; pool -> wait; busy -> pg; wait -> busy [style=dashed, label="then"];""", rankdir='TB')
+
+
+def injection():
+    bad = "SELECT * FROM dishes WHERE id = " + "1;DROP TABLE orders"
+    assert bad.count(';') == 1                                  # the pasted value turned one statement into two
+    graph('injection', 'SQL injection: pasting the id 1;DROP TABLE orders into the SQL text makes two statements and '
+          'deletes every order; with a placeholder, Postgres gets the SQL and the value separately and the value '
+          'just matches no dish', f"""
+      subgraph cluster_bad {{ label="Pasted into the text"; fontname="{FONT}"; fontsize=13; color="#dc2626";
+        b1 [label="`WHERE id = ${{id}}`", fillcolor="{FILL['bad']}"];
+        b2 [label="SELECT ... WHERE id = 1;\\nDROP TABLE orders", fillcolor="{FILL['bad']}"];
+        b3 [label="two statements run:\\nevery order gone", fillcolor="{FILL['bad']}"];
+        b1 -> b2 -> b3; }}
+      subgraph cluster_ok {{ label="A placeholder"; fontname="{FONT}"; fontsize=13; color="#059669";
+        g1 [label="WHERE id = $1   with   [id]", fillcolor="{FILL['ok']}"];
+        g2 [label="SQL and value\\nsent separately", fillcolor="{FILL['ok']}"];
+        g3 [label="a strange id:\\nmatches no dish", fillcolor="{FILL['ok']}"];
+        g1 -> g2 -> g3; }}""", rankdir='TB')
+
+
+def take_portions_naive(portions, orders):
+    """check, then act: every request reads before anyone writes."""
+    seen = [portions for _ in range(orders)]
+    return sum(1 for s in seen if s >= 1)
+
+
+def take_portions_atomic(portions, orders):
+    """UPDATE ... WHERE portions_left >= 1: the row lock makes them take turns."""
+    ok = 0
+    for _ in range(orders):
+        if portions >= 1:
+            portions -= 1
+            ok += 1
+    return ok
+
+
+def last_plate():
+    assert take_portions_naive(1, 2) == 2          # two orders for one plate
+    assert take_portions_atomic(1, 2) == 1         # exactly one 201, the other 422 not-enough-portions
+    assert take_portions_atomic(5, 20) == 5        # the practice: 20 parallel orders for 5 portions
+    graph('last-plate', 'The last plate: when Ada and Bayo both look and then take, both see 1 left and two orders are '
+          'made for one plate; with one conditional UPDATE, Ada takes it, Bayo waits on the row lock, finds 0 left, '
+          'updates nothing and gets 422', f"""
+      subgraph cluster_bad {{ label="Look, then take (a race)"; fontname="{FONT}"; fontsize=13; color="#dc2626";
+        a1 [label="Ada reads: 1 left"]; b1 [label="Bayo reads: 1 left"];
+        a2 [label="Ada sets 0,\\nwrites her order"]; b2 [label="Bayo sets 0,\\nwrites his order"];
+        bad [label="2 orders, 1 plate", fillcolor="{FILL['bad']}"];
+        a1 -> a2 -> bad; b1 -> b2 -> bad; }}
+      subgraph cluster_ok {{ label="One conditional UPDATE"; fontname="{FONT}"; fontsize=13; color="#059669";
+        u1 [label="Ada: UPDATE ... WHERE portions_left >= 1\\n1 -> 0, row comes back", fillcolor="{FILL['ok']}"];
+        u2 [label="Bayo: same UPDATE\\nwaits for Ada's row lock"];
+        u3 [label="re-checks: 0 >= 1 is false\\nno row comes back"];
+        r1 [label="Ada: 201", fillcolor="{FILL['ok']}"]; r2 [label="Bayo: 422\\nnot-enough-portions", fillcolor="{FILL['bad']}"];
+        u1 -> r1; u1 -> u2 [style=dashed, label="then"]; u2 -> u3 -> r2; }}""", rankdir='TB')
+
+
+# ---------------------------------------------------------------- 09 listing
+
+def offset_page():
+    total, limit = 37, 20
+    pages = -(-total // limit)
+    assert pages == 2
+    page2_offset, page2_count = (2 - 1) * limit, total - limit
+    assert (page2_offset, page2_count) == (20, 17)
+    graph('offset-page', 'Offset pagination on 37 dishes, 20 per page: page 1 is OFFSET 0 LIMIT 20, page 2 is OFFSET 20 '
+          'and holds the last 17, and meta says total 37, totalPages 2', f"""
+      q1 [label="GET /menu?page=1&limit=20", fillcolor="{FILL['client']}"];
+      q2 [label="GET /menu?page=2&limit=20", fillcolor="{FILL['client']}"];
+      s1 [label="OFFSET 0 LIMIT 20\\ndishes 1-20"]; s2 [label="OFFSET {page2_offset} LIMIT 20\\ndishes 21-37 ({page2_count})"];
+      m [label="meta: page, limit 20,\\ntotal {total}, totalPages {pages}", fillcolor="{FILL['cache']}"];
+      q1 -> s1 -> m; q2 -> s2 -> m;""", rankdir='LR')
+
+
+def kitchen_pages(use_cursor):
+    pending = list(range(1, 46))
+    page1 = pending[:20]
+    pending.remove(7)                          # order 7 is marked ready while the cook works
+    if use_cursor:
+        last = page1[-1]
+        return page1, [o for o in pending if o > last][:20]
+    return page1, pending[20:40]
+
+
+def offset_vs_cursor():
+    p1, p2 = kitchen_pages(False)
+    assert p1[-1] == 20 and p2[0] == 22        # offset skips order 21
+    _, c2 = kitchen_pages(True)
+    assert c2[0] == 21                         # the cursor carries on from the bookmark
+    graph('offset-vs-cursor', 'On a changing list offset skips: the cook sees pending orders 1 to 20, order 7 is marked '
+          'ready, and page 2 (skip 20) starts at order 22, so order 21 is never cooked; a cursor saying "after order 20" '
+          'starts at 21', f"""
+      p1 [label="page 1: pending orders 1-20", fillcolor="{FILL['client']}"];
+      ch [label="order 7 marked ready\\n(everything after it moves up one)", fillcolor="{FILL['cache']}"];
+      off [label="offset: skip 20, take 20\\nstarts at order {p2[0]}", fillcolor="{FILL['bad']}"];
+      lost [label="order 21 skipped:\\nnobody cooks it", fillcolor="{FILL['bad']}"];
+      cur [label="cursor: after (created_at, id) of order 20\\nstarts at order {c2[0]}", fillcolor="{FILL['ok']}"];
+      p1 -> ch; ch -> off -> lost; ch -> cur;""", rankdir='TB')
+
+
+# ---------------------------------------------------------------- 10 versioning
+
+def presenters():
+    price_naira = 1500
+    amount = price_naira * 100
+    assert amount == 150000
+    graph('presenters', 'One service, two presenters: the same Dish from menuService is shown by v1 as priceNaira 1500 and '
+          'by v2 as price amount 150000 kobo with currency NGN', f"""
+      svc [label="menuService.get(\\"1\\")\\none Dish, one set of rules", fillcolor="{FILL['db']}"];
+      v1 [label="menuV1.presentDish\\n{{ priceNaira: {price_naira} }}"];
+      v2 [label="menuV2.presentDish\\n{{ price: {{ amount: {amount}, currency: NGN }} }}"];
+      old [label="GET /v1/menu/1\\nlast month's app", fillcolor="{FILL['client']}"];
+      new [label="GET /v2/menu/1\\nthe new app", fillcolor="{FILL['client']}"];
+      svc -> v1 -> old; svc -> v2 -> new;""", rankdir='LR')
+
+
+def deprecation():
+    import datetime as dt
+    deprecated, sunset = dt.date(2026, 12, 1), dt.date(2027, 6, 1)
+    assert (sunset - deprecated).days == 182
+    graph('deprecation', 'Retiring v1: from 1 December 2026 every v1 answer carries Deprecation, Sunset and Link headers '
+          'and usage is counted; from 1 June 2027 v1 answers 410 Gone', f"""
+      a [label="before 1 Dec 2026\\nv1 works as normal", fillcolor="{FILL['client']}"];
+      b [label="1 Dec 2026 - 31 May 2027\\nv1 works, with Deprecation,\\nSunset and Link headers;\\nusage counted per version", fillcolor="{FILL['cache']}"];
+      c [label="from 1 Jun 2027\\n410 Gone + a problem\\npointing to the guide", fillcolor="{FILL['bad']}"];
+      a -> b [label="deprecate"]; b -> c [label="sunset ({(sunset - deprecated).days} days)"];""", rankdir='LR')
+
+
+# ---------------------------------------------------------------- 11 API docs
+
+def schema_to_docs():
+    graph('schema-to-docs', 'Docs printed from the notebook: the zod schemas that validate requests carry .meta '
+          'descriptions, z.toJSONSchema turns them into JSON Schema, buildOpenApi adds the hand-written summaries and '
+          'errors, and Swagger UI draws the page', f"""
+      z [label="zod schemas + .meta()\\n(they already guard the door)", fillcolor="{FILL['cache']}"];
+      js [label="z.toJSONSchema(...)\\nJSON Schema 2020-12"];
+      hand [label="by hand: summaries,\\nerrors, security", fillcolor="{FILL['client']}"];
+      doc [label="buildOpenApi(\\"v2\\", menuV2)\\nOpenAPI 3.1 document", fillcolor="{FILL['lb']}"];
+      ui [label="Swagger UI at /docs\\nTry it out", fillcolor="{FILL['ok']}"];
+      z -> js -> doc; hand -> doc; doc -> ui;""", rankdir='LR')
+
+
+def docs_honest():
+    graph('docs-honest', 'Keeping the document honest: npm run openapi writes openapi/v1.json and v2.json, which are '
+          'committed so every API change shows in the diff, linted with Redocly, and checked against real responses '
+          'in the tests', f"""
+      build [label="buildOpenApi for v1 and v2", fillcolor="{FILL['lb']}"];
+      serve [label="served: /v1/openapi.json,\\n/v2/openapi.json, /docs"];
+      files [label="npm run openapi\\nopenapi/v1.json, v2.json (committed)", fillcolor="{FILL['db']}"];
+      diff [label="git diff shows every\\nfield added or removed", fillcolor="{FILL['cache']}"];
+      lint [label="npx @redocly/cli lint"]; tests [label="tests: real responses\\nmatch the document (lesson 16)"];
+      build -> serve; build -> files; files -> diff; files -> lint; files -> tests;""", rankdir='TB')
+
+
+# ---------------------------------------------------------------- 12 authentication
+
+def password_hash():
+    graph('password-hash', 'Storing passwords: at sign-up argon2id mixes the password with a random salt into a slow, '
+          'one-way hash that is stored; at login argon2.verify checks a typed password against the hash; the password '
+          'itself is never stored', f"""
+      su [label="sign-up\\npassword: jollof-is-life", fillcolor="{FILL['client']}"];
+      h [label="argon2id(password, random salt)\\nslow on purpose", fillcolor="{FILL['cache']}"];
+      db [label="users.password_hash\\n$argon2id$v=19$...", fillcolor="{FILL['db']}"];
+      li [label="login\\ntyped password", fillcolor="{FILL['client']}"];
+      v [label="argon2.verify(hash, typed)\\ntrue or false"];
+      su -> h -> db; li -> v; db -> v;""", rankdir='LR')
+
+
+ACCESS_MIN, REFRESH_DAYS = 15, 30
+
+
+def token_refresh():
+    assert ACCESS_MIN * 60 == 900                  # expiresIn: 900 in the lesson's login answer
+    graph('token-refresh', 'Access and refresh tokens: login gives a 15-minute signed access token and a 30-day refresh '
+          'token stored as a hash; refreshing marks the old one used and gives a new pair; using an old one again '
+          'revokes every refresh token for that user', f"""
+      login [label="login\\n(email + password)", fillcolor="{FILL['client']}"];
+      pair [label="access token: JWT, {ACCESS_MIN} min (expiresIn 900)\\nrefresh token: 32 random bytes, {REFRESH_DAYS} days,\\nstored as a SHA-256 hash", fillcolor="{FILL['lb']}"];
+      use [label="every request:\\nAuthorization: Bearer <access>"];
+      ref [label="POST /auth/refresh\\nmark old token used, new pair", fillcolor="{FILL['ok']}"];
+      reuse [label="old refresh token again:\\nrevoke all, 401 refresh-token-reused", fillcolor="{FILL['bad']}"];
+      login -> pair -> use; pair -> ref [label="after 15 min"]; ref -> pair [style=dashed]; ref -> reuse [label="thief tries the old one"];""", rankdir='TB')
+
+
+def req_user():
+    graph('req-user', 'req.user: authenticate reads Authorization Bearer, verifies the JWT and sets req.user, or answers '
+          '401 invalid-token; requireUser on routes that need a login answers 401 login-required when req.user is '
+          'missing; then the handler reads req.user.id', f"""
+      req [label="POST /v2/orders", fillcolor="{FILL['client']}"];
+      auth [label="authenticate (every request)\\nno header: req.user stays undefined\\nvalid JWT: req.user = {{ id, role }}"];
+      bad [label="401 invalid-token", fillcolor="{FILL['bad']}"];
+      need [label="requireUser\\n(routes that need a login)"];
+      none [label="401 login-required\\n+ WWW-Authenticate", fillcolor="{FILL['bad']}"];
+      h [label="handler\\ncustomerId = req.user!.id", fillcolor="{FILL['ok']}"];
+      req -> auth; auth -> bad [label="bad or expired token"]; auth -> need; need -> none [label="no user"]; need -> h;""", rankdir='TB')
+
+
 if __name__ == '__main__':
     setup()
     request_path()
@@ -268,3 +499,6 @@ if __name__ == '__main__':
     error_kinds()
     error_doors()
     envelope()
+    for f in (migrations, pool, injection, last_plate, offset_page, offset_vs_cursor, presenters, deprecation,
+              schema_to_docs, docs_honest, password_hash, token_refresh, req_user):
+        f()

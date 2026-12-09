@@ -323,7 +323,7 @@ Try each one before you open the answer.
 2. Attach it to `POST`, `PATCH` and `DELETE` on the menu, but **not** to the two GETs, so customers can still read the menu.
 3. Write a `loadOrder` middleware for your orders router from the lesson 2 practice, and use it the same way as `loadDish`.
 
-(A secret header is not real security. It's a stand-in until we do proper logins in [[backend/frameworks/express/12-authentication|lesson 12]].)
+(A secret header is not real security. It's a stand-in until we do proper logins in [[backend/frameworks/express/12-authentication-1|lesson 12]].)
 
 **Done when** `curl -X DELETE /menu/1` without the header gets 401, the same with `-H "X-Staff-Key: jollof123"` gets 204, and `GET /menu` works with no header at all.
 

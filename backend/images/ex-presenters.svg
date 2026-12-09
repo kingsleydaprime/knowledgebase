@@ -1,0 +1,48 @@
+<svg role="img" width="674pt" height="135pt"
+ viewBox="0.00 0.00 674.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>One service, two presenters: the same Dish from menuService is shown by v1 as priceNaira 1500 and by v2 as price amount 150000 kobo with currency NGN</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 656.05,-117.08 656.05,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M161.85,-68.08C161.85,-68.08 12,-68.08 12,-68.08 6,-68.08 0,-62.08 0,-56.08 0,-56.08 0,-43 0,-43 0,-37 6,-31 12,-31 12,-31 161.85,-31 161.85,-31 167.85,-31 173.85,-37 173.85,-43 173.85,-43 173.85,-56.08 173.85,-56.08 173.85,-62.08 167.85,-68.08 161.85,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="86.92" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menuService.get(&quot;1&quot;)</text>
+<text xml:space="preserve" text-anchor="middle" x="86.92" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one Dish, one set of rules</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M408.2,-99.08C408.2,-99.08 285.35,-99.08 285.35,-99.08 279.35,-99.08 273.35,-93.08 273.35,-87.08 273.35,-87.08 273.35,-74 273.35,-74 273.35,-68 279.35,-62 285.35,-62 285.35,-62 408.2,-62 408.2,-62 414.2,-62 420.2,-68 420.2,-74 420.2,-74 420.2,-87.08 420.2,-87.08 420.2,-93.08 414.2,-99.08 408.2,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="346.77" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menuV1.presentDish</text>
+<text xml:space="preserve" text-anchor="middle" x="346.77" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">{ priceNaira: 1500 }</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M174.14,-59.91C203.08,-63.38 235.24,-67.25 263.84,-70.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="263.2,-73.43 271.48,-71.61 263.87,-67.87 263.2,-73.43"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M475.7,-37.08C475.7,-37.08 217.85,-37.08 217.85,-37.08 211.85,-37.08 205.85,-31.08 205.85,-25.08 205.85,-25.08 205.85,-12 205.85,-12 205.85,-6 211.85,0 217.85,0 217.85,0 475.7,0 475.7,0 481.7,0 487.7,-6 487.7,-12 487.7,-12 487.7,-25.08 487.7,-25.08 487.7,-31.08 481.7,-37.08 475.7,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="346.77" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menuV2.presentDish</text>
+<text xml:space="preserve" text-anchor="middle" x="346.77" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">{ price: { amount: 150000, currency: NGN } }</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M174.14,-39.17C181.25,-38.32 188.54,-37.44 195.94,-36.55"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="196.23,-39.34 203.84,-35.6 195.56,-33.78 196.23,-39.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M626.05,-99.08C626.05,-99.08 531.7,-99.08 531.7,-99.08 525.7,-99.08 519.7,-93.08 519.7,-87.08 519.7,-87.08 519.7,-74 519.7,-74 519.7,-68 525.7,-62 531.7,-62 531.7,-62 626.05,-62 626.05,-62 632.05,-62 638.05,-68 638.05,-74 638.05,-74 638.05,-87.08 638.05,-87.08 638.05,-93.08 632.05,-99.08 626.05,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="578.88" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /v1/menu/1</text>
+<text xml:space="preserve" text-anchor="middle" x="578.88" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">last month&#39;s app</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M420.58,-80.54C449.21,-80.54 481.89,-80.54 510.01,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="509.85,-83.34 517.85,-80.54 509.85,-77.74 509.85,-83.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M625.67,-37.08C625.67,-37.08 532.08,-37.08 532.08,-37.08 526.08,-37.08 520.08,-31.08 520.08,-25.08 520.08,-25.08 520.08,-12 520.08,-12 520.08,-6 526.08,0 532.08,0 532.08,0 625.67,0 625.67,0 631.67,0 637.67,-6 637.67,-12 637.67,-12 637.67,-25.08 637.67,-25.08 637.67,-31.08 631.67,-37.08 625.67,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="578.88" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /v2/menu/1</text>
+<text xml:space="preserve" text-anchor="middle" x="578.88" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the new app</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M488.25,-18.54C495.72,-18.54 503.03,-18.54 510.05,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="509.93,-21.34 517.93,-18.54 509.93,-15.74 509.93,-21.34"/>
+</g>
+</g>
+</svg>

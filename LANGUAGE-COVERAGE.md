@@ -10,9 +10,9 @@
 
 <!-- COVERAGE:START -->
 
-**41 of 682 single-language lessons have a companion.**
+**41 of 689 single-language lessons have a companion.**
 
-By area: backend 263 · dsa 67 · machine-learning 43 · game-development 41 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · programming-language-theory 2 · research 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1
+By area: backend 270 · dsa 67 · machine-learning 43 · game-development 41 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · programming-language-theory 2 · research 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1
 
 | Priority | Lesson | Written in | Companion |
 |---|---|---|---|
@@ -272,11 +272,18 @@ By area: backend 263 · dsa 67 · machine-learning 43 · game-development 41 · 
 | other | [[backend/frameworks/express/06-validation-2\|backend/frameworks/express/06-validation-2]] | TS/JS | — |
 | other | [[backend/frameworks/express/07-errors-1\|backend/frameworks/express/07-errors-1]] | TS/JS | — |
 | other | [[backend/frameworks/express/07-errors-2\|backend/frameworks/express/07-errors-2]] | TS/JS | — |
-| other | [[backend/frameworks/express/08-data-with-postgres\|backend/frameworks/express/08-data-with-postgres]] | TS/JS | — |
-| other | [[backend/frameworks/express/09-listing\|backend/frameworks/express/09-listing]] | TS/JS | — |
-| other | [[backend/frameworks/express/10-versioning\|backend/frameworks/express/10-versioning]] | TS/JS | — |
-| other | [[backend/frameworks/express/11-api-docs\|backend/frameworks/express/11-api-docs]] | TS/JS | — |
-| other | [[backend/frameworks/express/12-authentication\|backend/frameworks/express/12-authentication]] | TS/JS | — |
+| other | [[backend/frameworks/express/08-data-with-postgres-1\|backend/frameworks/express/08-data-with-postgres-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/08-data-with-postgres-2\|backend/frameworks/express/08-data-with-postgres-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/08-data-with-postgres-3\|backend/frameworks/express/08-data-with-postgres-3]] | TS/JS | — |
+| other | [[backend/frameworks/express/09-listing-1\|backend/frameworks/express/09-listing-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/09-listing-2\|backend/frameworks/express/09-listing-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/10-versioning-1\|backend/frameworks/express/10-versioning-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/10-versioning-2\|backend/frameworks/express/10-versioning-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/11-api-docs-1\|backend/frameworks/express/11-api-docs-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/11-api-docs-2\|backend/frameworks/express/11-api-docs-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/12-authentication-1\|backend/frameworks/express/12-authentication-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/12-authentication-2\|backend/frameworks/express/12-authentication-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/12-authentication-3\|backend/frameworks/express/12-authentication-3]] | TS/JS | — |
 | other | [[backend/frameworks/express/13-authorization\|backend/frameworks/express/13-authorization]] | TS/JS | — |
 | other | [[backend/frameworks/express/14-security\|backend/frameworks/express/14-security]] | TS/JS | — |
 | other | [[backend/frameworks/express/15-idempotency\|backend/frameworks/express/15-idempotency]] | TS/JS | — |

@@ -172,7 +172,7 @@ Then delete `src/check.ts`. Lesson 01 writes the real `src/server.ts`.
 ## Step 7: Docker and PostgreSQL
 <!-- bite: 65b72431-a4fe-4cd0-a379-5d61746f7787 -->
 
-Mama Put stores its menu and orders in **PostgreSQL** from [[backend/frameworks/express/08-data-with-postgres|lesson 08]], and later uses Redis too. Rather than install each one, we run them in Docker containers. Install it now, so the big downloads are done before you need them.
+Mama Put stores its menu and orders in **PostgreSQL** from [[backend/frameworks/express/08-data-with-postgres-1|lesson 08]], and later uses Redis too. Rather than install each one, we run them in Docker containers. Install it now, so the big downloads are done before you need them.
 
 - **Windows and macOS:** install **Docker Desktop** from docker.com and start it. On Windows it asks to turn on WSL 2; say yes.
 - **Linux:** install **Docker Engine** from your distribution's instructions on docs.docker.com, then add yourself to the `docker` group (`sudo usermod -aG docker $USER`) and log out and in again. **Podman** works too: write `podman` wherever the lessons say `docker`.

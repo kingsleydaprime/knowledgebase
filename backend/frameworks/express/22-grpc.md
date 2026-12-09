@@ -387,7 +387,7 @@ gRPC can stream in both directions too (`stream` on the request *and* the respon
 ## Step 7: changing a `.proto` safely
 <!-- bite: 70e3b959-3e80-420c-99f7-5e082ec8a0b6 -->
 
-Every service that talks to this one was built from the same `.proto`. When you change it, old and new versions run side by side for a while, because you can't redeploy every service at the same instant. Protobuf is designed for that, as long as you follow its rules, which are [[backend/frameworks/express/10-versioning|lesson 10]]'s rules, made precise:
+Every service that talks to this one was built from the same `.proto`. When you change it, old and new versions run side by side for a while, because you can't redeploy every service at the same instant. Protobuf is designed for that, as long as you follow its rules, which are [[backend/frameworks/express/10-versioning-1|lesson 10]]'s rules, made precise:
 
 **Safe:**
 
@@ -522,7 +522,7 @@ There's one more kind of client knocking, and it's very new. Customers are start
 
 - [[backend/frameworks/express/23-mcp-server|Next: Building an MCP Server]]
 - [[backend/frameworks/express/26-calling-services-safely|Calling Other Services Safely]] — deadlines, retries, circuit breakers and authentication for these calls
-- [[backend/frameworks/express/10-versioning|Versioning]] — the same "add, don't change" rules
+- [[backend/frameworks/express/10-versioning-1|Versioning]] — the same "add, don't change" rules
 - [[backend/03-api-engineering/index|API Design]] — REST, GraphQL and gRPC side by side
 
 ## About this lesson

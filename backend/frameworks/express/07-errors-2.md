@@ -333,7 +333,7 @@ Mama Put API now speaks one language. Every success is `{ data }`, every failure
 
 But all our data still lives in arrays that vanish on every restart. Mama added ofada rice yesterday, the app restarted, and it's gone. Customers' orders, gone. And two customers can both "buy" the last plate of jollof at the same time, because nothing stops them. A real backend needs a real database.
 
-**Next:** [[backend/frameworks/express/08-data-with-postgres|Data with PostgreSQL]]. The menu and orders move into Postgres, and a transaction makes sure the last plate goes to one customer.
+**Next:** [[backend/frameworks/express/08-data-with-postgres-1|Data with PostgreSQL]]. The menu and orders move into Postgres, and a transaction makes sure the last plate goes to one customer.
 
 ## Related
 <!-- bite: c678341d-96e4-458d-8075-2361866070e8 -->

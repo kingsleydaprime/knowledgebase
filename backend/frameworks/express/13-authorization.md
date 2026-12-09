@@ -9,7 +9,7 @@ id: ae6e523a-df4b-40c5-8433-b0aca9960551
 ## Before you start
 <!-- bite: 7eb09701-9762-4f27-bd81-b38d9b9aa647 -->
 
-You should have accounts, access tokens and `req.user` from [[backend/frameworks/express/12-authentication|lesson 12]], including its practice task that gave the kitchen a `"staff"` role.
+You should have accounts, access tokens and `req.user` from [[backend/frameworks/express/12-authentication-3|lesson 12]], including its practice task that gave the kitchen a `"staff"` role.
 
 After this lesson you will be able to:
 

@@ -1,0 +1,35 @@
+<svg role="img" width="709pt" height="100pt"
+ viewBox="0.00 0.00 709.00 100.00" xmlns="http://www.w3.org/2000/svg">
+<title>Retiring v1: from 1 December 2026 every v1 answer carries Deprecation, Sunset and Link headers and usage is counted; from 1 June 2027 v1 answers 410 Gone</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 82.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-82.08 690.55,-82.08 690.55,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M124.35,-50.58C124.35,-50.58 12,-50.58 12,-50.58 6,-50.58 0,-44.58 0,-38.58 0,-38.58 0,-25.5 0,-25.5 0,-19.5 6,-13.5 12,-13.5 12,-13.5 124.35,-13.5 124.35,-13.5 130.35,-13.5 136.35,-19.5 136.35,-25.5 136.35,-25.5 136.35,-38.58 136.35,-38.58 136.35,-44.58 130.35,-50.58 124.35,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="68.17" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">before 1 Dec 2026</text>
+<text xml:space="preserve" text-anchor="middle" x="68.17" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">v1 works as normal</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M387.95,-64.08C387.95,-64.08 228.35,-64.08 228.35,-64.08 222.35,-64.08 216.35,-58.08 216.35,-52.08 216.35,-52.08 216.35,-12 216.35,-12 216.35,-6 222.35,0 228.35,0 228.35,0 387.95,0 387.95,0 393.95,0 399.95,-6 399.95,-12 399.95,-12 399.95,-52.08 399.95,-52.08 399.95,-58.08 393.95,-64.08 387.95,-64.08"/>
+<text xml:space="preserve" text-anchor="middle" x="308.15" y="-46.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 Dec 2026 &#45; 31 May 2027</text>
+<text xml:space="preserve" text-anchor="middle" x="308.15" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">v1 works, with Deprecation,</text>
+<text xml:space="preserve" text-anchor="middle" x="308.15" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Sunset and Link headers;</text>
+<text xml:space="preserve" text-anchor="middle" x="308.15" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">usage counted per version</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M136.73,-32.04C158.45,-32.04 182.99,-32.04 206.55,-32.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="206.36,-34.84 214.36,-32.04 206.36,-29.24 206.36,-34.84"/>
+<text xml:space="preserve" text-anchor="middle" x="176.35" y="-32.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">deprecate</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M660.55,-57.33C660.55,-57.33 529.45,-57.33 529.45,-57.33 523.45,-57.33 517.45,-51.33 517.45,-45.33 517.45,-45.33 517.45,-18.75 517.45,-18.75 517.45,-12.75 523.45,-6.75 529.45,-6.75 529.45,-6.75 660.55,-6.75 660.55,-6.75 666.55,-6.75 672.55,-12.75 672.55,-18.75 672.55,-18.75 672.55,-45.33 672.55,-45.33 672.55,-51.33 666.55,-57.33 660.55,-57.33"/>
+<text xml:space="preserve" text-anchor="middle" x="595" y="-39.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">from 1 Jun 2027</text>
+<text xml:space="preserve" text-anchor="middle" x="595" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">410 Gone + a problem</text>
+<text xml:space="preserve" text-anchor="middle" x="595" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pointing to the guide</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M400.45,-32.04C434.81,-32.04 473.75,-32.04 507.65,-32.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="507.55,-34.84 515.55,-32.04 507.55,-29.24 507.55,-34.84"/>
+<text xml:space="preserve" text-anchor="middle" x="458.7" y="-32.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">sunset (182 days)</text>
+</g>
+</g>
+</svg>

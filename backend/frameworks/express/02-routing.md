@@ -73,7 +73,7 @@ Notice there's no `/addDish` or `/deleteDish`. The method already says "add" or 
 ## A place to keep the dishes
 <!-- bite: a1613334-f416-4ecc-9c49-08feef57b9b3 -->
 
-We don't have a database yet; that comes in [[backend/frameworks/express/08-data-with-postgres|lesson 8]]. For now, an array in memory will do. It resets every time the app restarts, which is fine while we're learning.
+We don't have a database yet; that comes in [[backend/frameworks/express/08-data-with-postgres-1|lesson 08]]. For now, an array in memory will do. It resets every time the app restarts, which is fine while we're learning.
 
 Replace `src/server.ts` with this start:
 
@@ -219,7 +219,7 @@ You've now used both, so here's the rule for choosing.
 
 So `GET /orders?customer=ada&status=pending` is the orders list, filtered. And `GET /customers/ada/orders` is "Ada's orders" as its own resource. Both are fine REST. Pick one and use it everywhere.
 
-Query parameters get a whole lesson later, [[backend/frameworks/express/09-listing|Pagination, Filtering, Searching, Sorting and Field Selection]], because once the menu has 500 dishes, "give me everything" stops working.
+Query parameters get a whole lesson later, [[backend/frameworks/express/09-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection]], because once the menu has 500 dishes, "give me everything" stops working.
 
 One more thing you may have noticed: we answer with a bare array here, a dish there, and `{ "error": "..." }` when it fails. Three different shapes. A client has to guess what it'll get. In [[backend/frameworks/express/07-errors-1|lesson 07]] every response, good or bad, gets one predictable shape.
 

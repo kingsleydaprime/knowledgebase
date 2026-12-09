@@ -575,8 +575,8 @@ Both are made for clients far away: phones, browsers, partners. But soon a diffe
 <!-- bite: 362c83ce-383e-4d11-9c52-4b2f7afe664e -->
 
 - [[backend/frameworks/express/22-grpc|Next: gRPC]]
-- [[backend/frameworks/express/09-listing|Pagination, Filtering, Searching, Sorting and Field Selection]] — the REST answer to "only the fields I need"
-- [[backend/frameworks/express/10-versioning|Versioning]] — "add, don't change", which GraphQL builds in
+- [[backend/frameworks/express/09-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection]] — the REST answer to "only the fields I need"
+- [[backend/frameworks/express/10-versioning-1|Versioning]] — "add, don't change", which GraphQL builds in
 - [[backend/03-api-engineering/index|API Design]] — REST, GraphQL and gRPC side by side
 
 ## About this lesson
