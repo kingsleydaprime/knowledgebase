@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400" role="img">
+<title>The 640 by 352 canvas: x grows to the right, y grows downwards, and Ada is a 20 by 28 box at (100, 200)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="30.0" width="640.0" height="352.0" fill="#e0f2fe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<line x1="30.0" y1="30.0" x2="30.0" y2="382.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="94.0" y1="30.0" x2="94.0" y2="382.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="158.0" y1="30.0" x2="158.0" y2="382.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="222.0" y1="30.0" x2="222.0" y2="382.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="286.0" y1="30.0" x2="286.0" y2="382.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="350.0" y1="30.0" x2="350.0" y2="382.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="414.0" y1="30.0" x2="414.0" y2="382.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="478.0" y1="30.0" x2="478.0" y2="382.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="542.0" y1="30.0" x2="542.0" y2="382.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="606.0" y1="30.0" x2="606.0" y2="382.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="670.0" y1="30.0" x2="670.0" y2="382.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="30.0" y1="30.0" x2="670.0" y2="30.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="30.0" y1="94.0" x2="670.0" y2="94.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="30.0" y1="158.0" x2="670.0" y2="158.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="30.0" y1="222.0" x2="670.0" y2="222.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="30.0" y1="286.0" x2="670.0" y2="286.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="30.0" y1="350.0" x2="670.0" y2="350.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="30.0" y1="30.0" x2="150.0" y2="30.0" stroke="#dc2626" stroke-width="2.5"/>
+<line x1="150.0" y1="30.0" x2="140.9" y2="25.8" stroke="#dc2626" stroke-width="2.5"/>
+<line x1="150.0" y1="30.0" x2="140.9" y2="34.2" stroke="#dc2626" stroke-width="2.5"/>
+<line x1="30.0" y1="30.0" x2="30.0" y2="150.0" stroke="#dc2626" stroke-width="2.5"/>
+<line x1="30.0" y1="150.0" x2="34.2" y2="140.9" stroke="#dc2626" stroke-width="2.5"/>
+<line x1="30.0" y1="150.0" x2="25.8" y2="140.9" stroke="#dc2626" stroke-width="2.5"/>
+<text x="158.0" y="48.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">x grows right</text>
+<text x="38.0" y="170.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">y grows DOWN</text>
+<text x="36.0" y="22.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">(0, 0)</text>
+<rect x="130.0" y="230.0" width="20.0" height="28.0" fill="#2563eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="30.0" y1="230.0" x2="130.0" y2="230.0" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="130.0" y1="30.0" x2="130.0" y2="230.0" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="156.0" y="228.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">fillRect(100, 200, 20, 28)</text>
+<text x="670.0" y="400.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">(640, 352)</text>
+</svg>

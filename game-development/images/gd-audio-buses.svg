@@ -1,0 +1,62 @@
+<svg role="img" width="566pt" height="158pt"
+ viewBox="0.00 0.00 566.00 158.00" xmlns="http://www.w3.org/2000/svg">
+<title>Sounds go into an sfx bus at 0 dB or a music bus at -12 dB, both into a master gain, then the speakers</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 154.25)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-154.25 561.53,-154.25 561.53,4 -4,4"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="black" d="M91,-150.25C91,-150.25 24.75,-150.25 24.75,-150.25 18.75,-150.25 12.75,-144.25 12.75,-138.25 12.75,-138.25 12.75,-126.25 12.75,-126.25 12.75,-120.25 18.75,-114.25 24.75,-114.25 24.75,-114.25 91,-114.25 91,-114.25 97,-114.25 103,-120.25 103,-126.25 103,-126.25 103,-138.25 103,-138.25 103,-144.25 97,-150.25 91,-150.25"/>
+<text xml:space="preserve" text-anchor="middle" x="57.88" y="-127.58" font-family="Helvetica,sans-Serif" font-size="14.00">jump beep</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="black" d="M252.88,-103.5C252.88,-103.5 209.88,-103.5 209.88,-103.5 203.88,-103.5 197.88,-97.5 197.88,-91.5 197.88,-91.5 197.88,-73 197.88,-73 197.88,-67 203.88,-61 209.88,-61 209.88,-61 252.88,-61 252.88,-61 258.88,-61 264.88,-67 264.88,-73 264.88,-73 264.88,-91.5 264.88,-91.5 264.88,-97.5 258.88,-103.5 252.88,-103.5"/>
+<text xml:space="preserve" text-anchor="middle" x="231.38" y="-86.2" font-family="Helvetica,sans-Serif" font-size="14.00">sfx bus</text>
+<text xml:space="preserve" text-anchor="middle" x="231.38" y="-68.95" font-family="Helvetica,sans-Serif" font-size="14.00">0 dB</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="black" d="M103.49,-119.24C129.16,-111.76 161.29,-102.39 186.79,-94.96"/>
+<polygon fill="black" stroke="black" points="187.56,-98.38 196.18,-92.22 185.6,-91.66 187.56,-98.38"/>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="black" d="M103.75,-96.25C103.75,-96.25 12,-96.25 12,-96.25 6,-96.25 0,-90.25 0,-84.25 0,-84.25 0,-72.25 0,-72.25 0,-66.25 6,-60.25 12,-60.25 12,-60.25 103.75,-60.25 103.75,-60.25 109.75,-60.25 115.75,-66.25 115.75,-72.25 115.75,-72.25 115.75,-84.25 115.75,-84.25 115.75,-90.25 109.75,-96.25 103.75,-96.25"/>
+<text xml:space="preserve" text-anchor="middle" x="57.88" y="-73.58" font-family="Helvetica,sans-Serif" font-size="14.00">puff&#45;puff beep</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="black" d="M115.98,-79.58C138.84,-80.12 164.76,-80.72 186.14,-81.22"/>
+<polygon fill="black" stroke="black" points="185.92,-84.71 195.99,-81.45 186.08,-77.72 185.92,-84.71"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="black" d="M74.5,-39.25C74.5,-39.25 41.25,-39.25 41.25,-39.25 35.25,-39.25 29.25,-33.25 29.25,-27.25 29.25,-27.25 29.25,-15.25 29.25,-15.25 29.25,-9.25 35.25,-3.25 41.25,-3.25 41.25,-3.25 74.5,-3.25 74.5,-3.25 80.5,-3.25 86.5,-9.25 86.5,-15.25 86.5,-15.25 86.5,-27.25 86.5,-27.25 86.5,-33.25 80.5,-39.25 74.5,-39.25"/>
+<text xml:space="preserve" text-anchor="middle" x="57.88" y="-16.57" font-family="Helvetica,sans-Serif" font-size="14.00">music</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="black" d="M299,-42.5C299,-42.5 163.75,-42.5 163.75,-42.5 157.75,-42.5 151.75,-36.5 151.75,-30.5 151.75,-30.5 151.75,-12 151.75,-12 151.75,-6 157.75,0 163.75,0 163.75,0 299,0 299,0 305,0 311,-6 311,-12 311,-12 311,-30.5 311,-30.5 311,-36.5 305,-42.5 299,-42.5"/>
+<text xml:space="preserve" text-anchor="middle" x="231.38" y="-25.2" font-family="Helvetica,sans-Serif" font-size="14.00">music bus</text>
+<text xml:space="preserve" text-anchor="middle" x="231.38" y="-7.95" font-family="Helvetica,sans-Serif" font-size="14.00">−12 dB (gain 0.251)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="black" d="M86.81,-21.25C101.57,-21.25 120.6,-21.25 139.96,-21.25"/>
+<polygon fill="black" stroke="black" points="139.84,-24.75 149.84,-21.25 139.84,-17.75 139.84,-24.75"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="black" d="M399.75,-72.5C399.75,-72.5 359,-72.5 359,-72.5 353,-72.5 347,-66.5 347,-60.5 347,-60.5 347,-42 347,-42 347,-36 353,-30 359,-30 359,-30 399.75,-30 399.75,-30 405.75,-30 411.75,-36 411.75,-42 411.75,-42 411.75,-60.5 411.75,-60.5 411.75,-66.5 405.75,-72.5 399.75,-72.5"/>
+<text xml:space="preserve" text-anchor="middle" x="379.38" y="-55.2" font-family="Helvetica,sans-Serif" font-size="14.00">master</text>
+<text xml:space="preserve" text-anchor="middle" x="379.38" y="-37.95" font-family="Helvetica,sans-Serif" font-size="14.00">0 dB</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="black" d="M265.14,-75.29C286,-70.86 313.23,-65.08 335.76,-60.3"/>
+<polygon fill="black" stroke="black" points="336.19,-63.79 345.24,-58.29 334.73,-56.94 336.19,-63.79"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="black" d="M311.36,-37.48C319.66,-39.18 327.85,-40.87 335.51,-42.44"/>
+<polygon fill="black" stroke="black" points="334.68,-45.85 345.18,-44.43 336.09,-38.99 334.68,-45.85"/>
+</g>
+<g id="node7" class="node">
+<ellipse fill="#e5e7eb" stroke="black" cx="502.64" cy="-51.25" rx="54.89" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="502.64" y="-46.58" font-family="Helvetica,sans-Serif" font-size="14.00">speakers</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="black" d="M412.24,-51.25C419.67,-51.25 427.85,-51.25 436.15,-51.25"/>
+<polygon fill="black" stroke="black" points="435.97,-54.75 445.97,-51.25 435.97,-47.75 435.97,-54.75"/>
+</g>
+</g>
+</svg>

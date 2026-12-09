@@ -53,7 +53,7 @@ Selector (first child that succeeds)
 
 Node types: **Selector** (try children until one succeeds — an OR), **Sequence** (all must succeed in order — an AND), **Decorator** (modify a child: invert, repeat, cooldown), **Leaf** (a condition or an action).
 
-**Why it beat FSMs:** behaviour is **compositional** rather than connective. Adding "flee when hurt" is one subtree at the top — no existing node changes, because priority is expressed by *position in the tree* rather than by editing transitions. And they're readable enough that designers can author them in a visual editor, which matters more than elegance → [[game-development/07-tools-and-production|tools]].
+**Why it beat FSMs:** behaviour is **compositional** rather than connective. Adding "flee when hurt" is one subtree at the top — no existing node changes, because priority is expressed by *position in the tree* rather than by editing transitions. And they're readable enough that designers can author them in a visual editor, which matters more than elegance → [[game-development/29-tools-and-production|tools]].
 
 **Watch for:** trees that grow to hundreds of nodes, per-tick cost when conditions are expensive (cache them), and the fact that a tree has no memory unless you give it a blackboard.
 

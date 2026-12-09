@@ -1,0 +1,5 @@
+{
+  "lesson": "game-development/libraries/canvas-threejs/11-sprites-and-animation/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["anim.ts"]
+}

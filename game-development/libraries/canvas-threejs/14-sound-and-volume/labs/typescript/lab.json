@@ -1,0 +1,5 @@
+{
+  "lesson": "game-development/libraries/canvas-threejs/14-sound-and-volume/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["mixer.ts"]
+}

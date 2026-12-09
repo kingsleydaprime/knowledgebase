@@ -1,0 +1,5 @@
+{
+  "lesson": "game-development/libraries/canvas-threejs/13-goats-2/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["enemy.ts", "combat.ts"]
+}

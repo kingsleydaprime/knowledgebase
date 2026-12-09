@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img">
+<title>Stomp or hurt: falling with feet at 234 last step, above the goat top at 236 plus 4, is a stomp; walking in from the side is hurt</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="360.0" y="24.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Same overlap, different story: where were her feet last step?</text>
+<text x="180.0" y="56.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">falling onto it</text>
+<rect x="160.0" y="170.0" width="48.0" height="40.0" fill="#6b7280" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="100.0" y1="178.0" x2="270.0" y2="178.0" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="272.0" y="182.0" font-size="11" fill="#f59e0b" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">goat top + 4 = 240</text>
+<rect x="164.0" y="118.0" width="40.0" height="56.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.35"/>
+<line x1="156.0" y1="166.0" x2="212.0" y2="166.0" stroke="#059669" stroke-width="2"/>
+<text x="152.0" y="170.0" font-size="11" fill="#059669" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">feet last step 234</text>
+<text x="180.0" y="250.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">→ stomp</text>
+<text x="520.0" y="56.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">walking into it</text>
+<rect x="500.0" y="170.0" width="48.0" height="40.0" fill="#6b7280" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="440.0" y1="178.0" x2="610.0" y2="178.0" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="612.0" y="182.0" font-size="11" fill="#f59e0b" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">goat top + 4 = 240</text>
+<rect x="464.0" y="154.0" width="40.0" height="56.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.35"/>
+<line x1="456.0" y1="210.0" x2="512.0" y2="210.0" stroke="#dc2626" stroke-width="2"/>
+<text x="452.0" y="214.0" font-size="11" fill="#dc2626" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">feet last step 256</text>
+<text x="520.0" y="250.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">→ hurt</text>
+</svg>

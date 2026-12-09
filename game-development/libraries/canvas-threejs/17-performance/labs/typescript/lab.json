@@ -1,0 +1,5 @@
+{
+  "lesson": "game-development/libraries/canvas-threejs/17-performance/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["perf.ts"]
+}

@@ -138,7 +138,7 @@ for n in range(1, 101):
 
 **Why this matters more than it looks:** version 1 needs a new branch *and* a new combined case for every rule added — 4 rules means 15 combinations. Version 2 needs one tuple. **The combinatorial explosion vanishes because the rules became data instead of control flow**, and `"".join(...)` handles combinations for free.
 
-This is the same instinct as configuration over code, [[programming-fundamentals/14-programming-paradigms|declarative over imperative]], and data-driven design in [[game-development/07-tools-and-production|games]].
+This is the same instinct as configuration over code, [[programming-fundamentals/14-programming-paradigms|declarative over imperative]], and data-driven design in [[game-development/29-tools-and-production|games]].
 
 ### 8. Earn the four orders of magnitude
 

@@ -159,6 +159,22 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[git/15-the-github-cli\|The GitHub CLI (`gh`)]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | GitHub account, `gh` |
 | [[git/16-power-tools\|Power Tools]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | GitHub account, `gh` |
 | [[git/17-hooks-and-signing\|Hooks and Signing]] | follow the Steps by hand in `~/git-practice`; outputs differ only in hashes and dates | GitHub account, `gh`, an SSH key |
+| [[game-development/libraries/canvas-threejs/03-the-game-loop-2/index\|The Game Loop 2 (Rooftop Runner)]] | `python3 labs/run.py the-game-loop-2/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/04-input-and-actions/index\|Input and Actions (Rooftop Runner)]] | `python3 labs/run.py input-and-actions/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/05-running-and-gravity/index\|Running and Gravity (Rooftop Runner)]] | `python3 labs/run.py running-and-gravity/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/06-the-level-as-a-grid/index\|The Level as a Grid (Rooftop Runner)]] | `python3 labs/run.py the-level-as-a-grid/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/07-collisions-1/index\|Collisions 1 (Rooftop Runner)]] | `python3 labs/run.py collisions-1/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/08-collisions-2/index\|Collisions 2 (Rooftop Runner)]] | `python3 labs/run.py collisions-2/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/09-jumping-that-feels-good/index\|Jumping That Feels Good (Rooftop Runner)]] | `python3 labs/run.py jumping-that-feels-good/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/10-the-camera/index\|The Camera (Rooftop Runner)]] | `python3 labs/run.py the-camera/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/11-sprites-and-animation/index\|Sprites and Animation (Rooftop Runner)]] | `python3 labs/run.py sprites-and-animation/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/12-goats-1/index\|Goats 1 (Rooftop Runner)]] | `python3 labs/run.py goats-1/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/13-goats-2/index\|Goats 2 (Rooftop Runner)]] | `python3 labs/run.py goats-2/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/14-sound-and-volume/index\|Sound and Volume (Rooftop Runner)]] | `python3 labs/run.py sound-and-volume/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/15-screens-menus-and-the-hud/index\|Screens, Menus and the HUD (Rooftop Runner)]] | `python3 labs/run.py screens-menus-and-the-hud/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/16-saving-progress/index\|Saving Progress (Rooftop Runner)]] | `python3 labs/run.py saving-progress/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/17-performance/index\|Performance (Rooftop Runner)]] | `python3 labs/run.py performance/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/18-shipping-rooftop-runner\|Rooftop Runner in the browser]] (lessons 01, 02, 18 and every "Done when" you play) | in `workspace/rooftop-runner/`: `npm create vite@latest` set-up as lesson 01, copy `src/`, `levels/`, `public/`, then `npm run dev`, then `npm run build && npm run preview` | a browser; the itch.io upload needs an account |
 
 ## Live runs still to do
 

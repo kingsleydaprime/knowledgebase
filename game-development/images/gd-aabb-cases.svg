@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" role="img">
+<title>Three pairs of boxes: overlapping by 20 by 20, touching at an edge (not overlapping), and overlapping on x but not on y</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="120.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">overlapping</text>
+<rect x="60.0" y="50.0" width="60.0" height="50.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.3"/>
+<rect x="100.0" y="80.0" width="60.0" height="50.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.3"/>
+<text x="120.0" y="210.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">overlaps: yes</text>
+<text x="120.0" y="230.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">dx = 20, dy = 20</text>
+<text x="355.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">touching edges only</text>
+<rect x="295.0" y="50.0" width="60.0" height="50.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.3"/>
+<rect x="355.0" y="70.0" width="60.0" height="50.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.3"/>
+<text x="355.0" y="210.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">overlaps: no</text>
+<text x="355.0" y="230.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">dx = 0, dy = 30</text>
+<text x="590.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">overlap on x, not on y</text>
+<rect x="530.0" y="50.0" width="60.0" height="50.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.3"/>
+<rect x="560.0" y="120.0" width="60.0" height="40.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.3"/>
+<text x="590.0" y="210.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">overlaps: no</text>
+<text x="590.0" y="230.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">dx = 30, dy = 0</text>
+</svg>

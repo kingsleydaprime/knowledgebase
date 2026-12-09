@@ -16,7 +16,7 @@ From the [[game-development/index|game development course]].
 
 That principle still holds, and this bank exists anyway — **added on request, and honestly labelled.** The material here is derived from the course, not from having sat these interviews. Treat it as **a map of what the round asks**, not as preparation you can substitute for reps.
 
-**What actually prepares you for this round is a finished game.** Games hiring weights the portfolio more heavily than most software hiring — a shipped jam entry with twenty ratings outperforms a perfect answer to Q1 → [[game-development/08-getting-started|getting started]].
+**What actually prepares you for this round is a finished game.** Games hiring weights the portfolio more heavily than most software hiring — a shipped jam entry with twenty ratings outperforms a perfect answer to Q1 → [[game-development/30-getting-started|getting started]].
 
 ## What this round is testing
 

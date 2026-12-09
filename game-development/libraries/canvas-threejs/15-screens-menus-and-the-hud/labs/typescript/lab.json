@@ -1,0 +1,5 @@
+{
+  "lesson": "game-development/libraries/canvas-threejs/15-screens-menus-and-the-hud/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["modes.ts"]
+}

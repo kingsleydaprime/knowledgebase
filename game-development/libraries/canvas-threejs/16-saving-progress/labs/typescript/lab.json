@@ -1,0 +1,5 @@
+{
+  "lesson": "game-development/libraries/canvas-threejs/16-saving-progress/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["save.ts"]
+}

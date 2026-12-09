@@ -24,9 +24,9 @@ Each step introduces exactly one new thing. **Finish each — including menus, s
 
 **2. Breakout.** Many objects, level layouts, particles, juice — screen shake, hit pauses, sounds. *Juice* is the difference between a mechanically correct game and one that feels good, and it's a real skill.
 
-**3. A platformer, one level.** Character controller feel — coyote time, jump buffering, variable jump height. **Hand-authored movement, not physics** → [[game-development/04-game-physics|physics]]. Tile maps, a camera that follows well, checkpoints.
+**3. A platformer, one level.** Character controller feel — coyote time, jump buffering, variable jump height. **Hand-authored movement, not physics** → [[game-development/24-game-physics|physics]]. Tile maps, a camera that follows well, checkpoints.
 
-**4. A top-down shooter or roguelike.** Enemy AI (state machines → [[game-development/05-game-ai|game AI]]), spawning, pathfinding, procedural levels, progression.
+**4. A top-down shooter or roguelike.** Enemy AI (state machines → [[game-development/26-game-ai|game AI]]), spawning, pathfinding, procedural levels, progression.
 
 **5. Something 3D and small.** Transforms and cameras in 3D → [[computer-graphics/28-the-transform-pipeline|transforms]], lighting, models and animation.
 

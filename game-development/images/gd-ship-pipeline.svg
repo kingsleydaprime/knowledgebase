@@ -1,0 +1,46 @@
+<svg role="img" width="854pt" height="51pt"
+ viewBox="0.00 0.00 854.00 51.00" xmlns="http://www.w3.org/2000/svg">
+<title>Shipping: the source is built by Vite into dist, zipped, and uploaded to an itch.io HTML page</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 46.5)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-46.5 849.75,-46.5 849.75,4 -4,4"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="black" d="M96.25,-39.25C96.25,-39.25 12,-39.25 12,-39.25 6,-39.25 0,-33.25 0,-27.25 0,-27.25 0,-15.25 0,-15.25 0,-9.25 6,-3.25 12,-3.25 12,-3.25 96.25,-3.25 96.25,-3.25 102.25,-3.25 108.25,-9.25 108.25,-15.25 108.25,-15.25 108.25,-27.25 108.25,-27.25 108.25,-33.25 102.25,-39.25 96.25,-39.25"/>
+<text xml:space="preserve" text-anchor="middle" x="54.12" y="-16.57" font-family="Helvetica,sans-Serif" font-size="14.00">src/ + public/</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="black" d="M247.25,-42.5C247.25,-42.5 156.25,-42.5 156.25,-42.5 150.25,-42.5 144.25,-36.5 144.25,-30.5 144.25,-30.5 144.25,-12 144.25,-12 144.25,-6 150.25,0 156.25,0 156.25,0 247.25,0 247.25,0 253.25,0 259.25,-6 259.25,-12 259.25,-12 259.25,-30.5 259.25,-30.5 259.25,-36.5 253.25,-42.5 247.25,-42.5"/>
+<text xml:space="preserve" text-anchor="middle" x="201.75" y="-25.2" font-family="Helvetica,sans-Serif" font-size="14.00">npm run build</text>
+<text xml:space="preserve" text-anchor="middle" x="201.75" y="-7.95" font-family="Helvetica,sans-Serif" font-size="14.00">(base: &quot;./&quot;)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="black" d="M108.52,-21.25C116.36,-21.25 124.52,-21.25 132.6,-21.25"/>
+<polygon fill="black" stroke="black" points="132.42,-24.75 142.42,-21.25 132.42,-17.75 132.42,-24.75"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="black" d="M443.25,-42.5C443.25,-42.5 307.25,-42.5 307.25,-42.5 301.25,-42.5 295.25,-36.5 295.25,-30.5 295.25,-30.5 295.25,-12 295.25,-12 295.25,-6 301.25,0 307.25,0 307.25,0 443.25,0 443.25,0 449.25,0 455.25,-6 455.25,-12 455.25,-12 455.25,-30.5 455.25,-30.5 455.25,-36.5 449.25,-42.5 443.25,-42.5"/>
+<text xml:space="preserve" text-anchor="middle" x="375.25" y="-25.2" font-family="Helvetica,sans-Serif" font-size="14.00">dist/</text>
+<text xml:space="preserve" text-anchor="middle" x="375.25" y="-7.95" font-family="Helvetica,sans-Serif" font-size="14.00">index.html + assets/</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="black" d="M259.38,-21.25C267.23,-21.25 275.45,-21.25 283.72,-21.25"/>
+<polygon fill="black" stroke="black" points="283.5,-24.75 293.5,-21.25 283.5,-17.75 283.5,-24.75"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="black" d="M619.75,-39.25C619.75,-39.25 503.25,-39.25 503.25,-39.25 497.25,-39.25 491.25,-33.25 491.25,-27.25 491.25,-27.25 491.25,-15.25 491.25,-15.25 491.25,-9.25 497.25,-3.25 503.25,-3.25 503.25,-3.25 619.75,-3.25 619.75,-3.25 625.75,-3.25 631.75,-9.25 631.75,-15.25 631.75,-15.25 631.75,-27.25 631.75,-27.25 631.75,-33.25 625.75,-39.25 619.75,-39.25"/>
+<text xml:space="preserve" text-anchor="middle" x="561.5" y="-16.57" font-family="Helvetica,sans-Serif" font-size="14.00">rooftop&#45;runner.zip</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="black" d="M455.73,-21.25C463.58,-21.25 471.56,-21.25 479.42,-21.25"/>
+<polygon fill="black" stroke="black" points="479.33,-24.75 489.33,-21.25 479.33,-17.75 479.33,-24.75"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="black" d="M833.75,-42.5C833.75,-42.5 679.75,-42.5 679.75,-42.5 673.75,-42.5 667.75,-36.5 667.75,-30.5 667.75,-30.5 667.75,-12 667.75,-12 667.75,-6 673.75,0 679.75,0 679.75,0 833.75,0 833.75,0 839.75,0 845.75,-6 845.75,-12 845.75,-12 845.75,-30.5 845.75,-30.5 845.75,-36.5 839.75,-42.5 833.75,-42.5"/>
+<text xml:space="preserve" text-anchor="middle" x="756.75" y="-25.2" font-family="Helvetica,sans-Serif" font-size="14.00">itch.io page</text>
+<text xml:space="preserve" text-anchor="middle" x="756.75" y="-7.95" font-family="Helvetica,sans-Serif" font-size="14.00">Kind: HTML, 640 × 352</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="black" d="M631.99,-21.25C639.79,-21.25 647.84,-21.25 655.93,-21.25"/>
+<polygon fill="black" stroke="black" points="655.84,-24.75 665.84,-21.25 655.84,-17.75 655.84,-24.75"/>
+</g>
+</g>
+</svg>

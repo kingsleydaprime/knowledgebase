@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" role="img">
+<title>Holding right from a stand: speed grows by 33.3 px/s each step and reaches 220 px/s on the 7th step</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="320.0" y="24.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Speeding up: +33.3 px/s per step, capped at 220</text>
+<line x1="70.0" y1="220.0" x2="610.0" y2="220.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="220.0" x2="70.0" y2="40.0" stroke="#1f2933" stroke-width="1.5"/>
+<rect x="90.0" y="196.0" width="40.0" height="24.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.35"/>
+<text x="110.0" y="190.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">33.3</text>
+<text x="110.0" y="236.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">step 1</text>
+<rect x="154.0" y="172.0" width="40.0" height="48.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.35"/>
+<text x="174.0" y="166.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">66.7</text>
+<text x="174.0" y="236.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">step 2</text>
+<rect x="218.0" y="148.0" width="40.0" height="72.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.35"/>
+<text x="238.0" y="142.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100.0</text>
+<text x="238.0" y="236.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">step 3</text>
+<rect x="282.0" y="124.0" width="40.0" height="96.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.35"/>
+<text x="302.0" y="118.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">133.3</text>
+<text x="302.0" y="236.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">step 4</text>
+<rect x="346.0" y="100.0" width="40.0" height="120.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.35"/>
+<text x="366.0" y="94.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">166.7</text>
+<text x="366.0" y="236.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">step 5</text>
+<rect x="410.0" y="76.0" width="40.0" height="144.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.35"/>
+<text x="430.0" y="70.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">200.0</text>
+<text x="430.0" y="236.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">step 6</text>
+<rect x="474.0" y="61.6" width="40.0" height="158.4" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.35"/>
+<text x="494.0" y="55.6" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">220.0</text>
+<text x="494.0" y="236.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">step 7</text>
+<rect x="538.0" y="61.6" width="40.0" height="158.4" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.35"/>
+<text x="558.0" y="55.6" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">220.0</text>
+<text x="558.0" y="236.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">step 8</text>
+<line x1="70.0" y1="61.6" x2="610.0" y2="61.6" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="76.0" y="55.6" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">RUN_SPEED 220</text>
+</svg>

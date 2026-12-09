@@ -11,34 +11,64 @@ Games pull together almost every other subject in this vault, from graphics and 
 ## What you'll be able to do
 
 By the end you will be able to:
-- explain what a game engine does, and choose between Unity, Unreal and Godot;
-- write a game loop that runs the same on fast and slow computers;
+- write a game loop that runs the same on fast and slow computers, with a fixed timestep;
+- make a character move, jump and land on tiles, and tune the jump until it feels fair;
+- give enemies behaviour with state machines, and decide what happens when characters touch;
+- add a camera, animation, sound, menus and saving;
 - find out what's slowing a game down, and fix it;
-- add physics and collisions that stay stable;
-- write enemy behaviour that feels smart and fun;
 - explain how online multiplayer hides the delay between players;
-- plan a game you can actually finish.
+- ship a game, and plan one you can actually finish.
+
+## How this subject works
+
+**This subject teaches every idea once, without any engine,** with pictures and worked numbers. Then you build real games in the tool you choose, and each of those subjects covers every idea here its own way, linking back for the why. It's the same model as [[backend/index|Backend]] and its frameworks.
+
+Every build subject makes the same two games, so you can compare tools: **Rooftop Runner**, a 2D platformer (Ada over Lagos rooftops, puff-puff, goats), and **Market Maze**, a 3D game.
+
+- **Libraries**, where you write the loop yourself: [[game-development/libraries/canvas-threejs/index|Canvas and Three.js (TypeScript)]], [[game-development/libraries/pygame/index|Pygame (Python)]], [[game-development/libraries/raylib/index|raylib (C)]]. See [[game-development/libraries/index|Game Libraries]].
+- **Engines**, with an editor and everything built in: [[game-development/engines/godot/index|Godot]], [[game-development/engines/unity/index|Unity]], [[game-development/engines/unreal/index|Unreal]]. See [[game-development/engines/index|Game Engines]].
 
 ## Where to start
 
-**Before you start:** basic programming ([[programming-fundamentals/index|Programming Fundamentals]]) and some [[mathematics/04-linear-algebra/index|vectors]].
+**Before you start:** basic programming ([[programming-fundamentals/index|Programming Fundamentals]]) and some [[mathematics/04-linear-algebra/index|vectors]]. Read in order: each lesson uses only what came before.
 
-Read 01 and 02 first. **New to making games?** Read 08 (Getting Started) straight after 01; it's the practical path from your first tiny game upward. Notes 03–06 are the technical areas and can be read in any order. Note 07 is about how games actually get made.
+### Foundations
 
-1. [[game-development/01-what-game-development-actually-is|What Game Development Actually Is]]: the 16 ms budget, the different jobs in game making, the maths you actually need, and an honest picture of the industry.
-2. [[game-development/02-engines-and-the-game-loop|Engines and the Game Loop]]: the loop every game runs, keeping the game the same speed on every computer, organising game objects for speed, and choosing an engine.
-3. [[game-development/03-graphics-for-games|Graphics for Games]]: fitting drawing into the frame budget, skipping what can't be seen, and the many tricks that look real but aren't.
-4. [[game-development/04-game-physics|Game Physics]]: detecting collisions, moving things so they stay stable, fast objects passing through walls, and when not to use a physics engine.
-5. [[game-development/05-game-ai|Game AI]]: ways to program enemy behaviour, finding paths around a level, and why a perfect opponent isn't fun.
-6. [[game-development/06-multiplayer-and-networking|Multiplayer and Networking]]: hiding the delay between players by predicting, smoothing and correcting, and why games use UDP.
-7. [[game-development/07-tools-and-production|Tools and Production]]: getting art and levels into the game, why fast iteration matters most, and keeping the scope small.
-8. [[game-development/08-getting-started|Getting Started]]: the ladder from Pong upward, game jams, and what to skip.
+1. [[game-development/01-what-game-development-actually-is|01 — What Game Development Actually Is]]: the 16 ms budget, the jobs in game making, the maths you need, and an honest picture of the industry.
+2. [[game-development/02-engines-and-the-game-loop|02 — Engines and the Game Loop]]: the loop every game runs, Entity Component System, and choosing an engine.
+3. [[game-development/03-frame-time-and-delta-time|03 — Frame Time and Delta Time]]: moving in units per second, so speed doesn't depend on the screen.
+4. [[game-development/04-the-fixed-timestep|04 — The Fixed Timestep]]: the accumulator, the spiral of death, and interpolation.
+
+### A 2D game, idea by idea
+
+5. [[game-development/05-input-and-actions|05 — Input and Actions]]: keys into actions; held, pressed and released.
+6. [[game-development/06-movement-and-gravity|06 — Movement and Gravity]]: velocity, acceleration, and the jump arc by formula and by step.
+7. [[game-development/07-tile-maps|07 — Tile Maps]]: a level as a grid, and pixel-to-tile maths.
+8. [[game-development/08-collision-detection|08 — Collision Detection]]: the box-overlap test.
+9. [[game-development/09-collision-response|09 — Collision Response]]: pushing out one axis at a time, landing, and tunnelling.
+10. [[game-development/10-game-feel|10 — Game Feel]]: coyote time, jump buffering and the jump cut.
+11. [[game-development/11-cameras|11 — Cameras]]: following with a dead zone, and clamping.
+12. [[game-development/12-sprites-and-animation|12 — Sprites and Animation]]: sprite sheets and picking the frame.
+13. [[game-development/13-enemy-state-machines|13 — Enemy State Machines]]: patrol, chase, and hysteresis.
+14. [[game-development/14-character-collisions|14 — Character Collisions]]: stomp or hurt, collectables and goals.
+15. [[game-development/15-game-audio|15 — Game Audio]]: buses, decibels and the autoplay rule.
+16. [[game-development/16-game-states-and-menus|16 — Game States and Menus]]: the game's screens as a state machine, and the HUD.
+17. [[game-development/17-saving-progress|17 — Saving Progress]]: versioned saves that survive updates and corruption.
+18. [[game-development/18-performance-and-the-frame-budget|18 — Performance and the Frame Budget]]: measuring frames, culling and garbage.
+19. [[game-development/19-shipping-a-game|19 — Shipping a Game]]: release builds, itch.io and a pre-release check.
+
+### Graphics, 3D and beyond
+
+20. [[game-development/20-graphics-for-games|20 — Graphics for Games]]: fitting drawing into the frame budget, skipping what can't be seen, and the tricks that look real but aren't.
+21. [[game-development/24-game-physics|24 — Game Physics]]: detecting collisions at scale, stable integration, fast objects and walls, and when not to use a physics engine.
+22. [[game-development/26-game-ai|26 — Game AI]]: ways to program enemy behaviour, finding paths around a level, and why a perfect opponent isn't fun.
+23. [[game-development/28-multiplayer-and-networking|28 — Multiplayer and Networking]]: hiding the delay between players by predicting, smoothing and correcting.
+24. [[game-development/29-tools-and-production|29 — Tools and Production]]: getting art and levels into the game, fast iteration, and keeping scope small.
+25. [[game-development/30-getting-started|30 — Getting Started]]: the ladder from Pong upward, game jams, and what to skip.
+
+**Coming next (lessons 21–30):** 3D space and transforms, the 3D rendering pipeline, 3D cameras and character controllers, physics engines in practice, and the 3D frame budget, written alongside Market Maze. The numbers 21–23, 25 and 27 are kept free for them.
 
 ## Engines
-
-The course teaches the ideas; these pages show how each engine names and does them. Start with the [[game-development/engines/index|engines overview]].
-
-Godot, Unity and Unreal are each becoming a subject of their own that builds the same small platformer (lessons coming soon): [[game-development/engines/godot/index|Godot]] is free and open source, small enough to understand, and the recommendation for learning; [[game-development/engines/unity/index|Unity]] uses C# and has the most job openings; [[game-development/engines/unreal/index|Unreal]] uses C++ and visual scripting, with top-quality graphics included.
 
 - [[game-development/engines/from-scratch|From scratch]]: building your own engine, layer by layer, and an honest look at whether that's really what you want to do.
 
@@ -51,13 +81,13 @@ Godot, Unity and Unreal are each becoming a subject of their own that builds the
 ## Key ideas to remember
 
 1. **The slowest frame is what players feel.** → [[game-development/01-what-game-development-actually-is|01]]
-2. **Believable at full speed beats correct.** Game physics fakes reality rather than simulating it. → [[game-development/04-game-physics|04]]
+2. **Believable at full speed beats correct.** Game physics fakes reality rather than simulating it. → [[game-development/24-game-physics|24]]
 3. **Building an engine while believing you're building a game** is the most common way an ambitious first project dies. → [[game-development/01-what-game-development-actually-is|01]]
 4. **Run the game's logic in fixed time steps,** separately from drawing, so it behaves the same on every computer. → [[game-development/02-engines-and-the-game-loop|02]]
-5. **Find out whether the processor or the graphics card is the bottleneck before optimising.** Guessing wrong wastes days. → [[game-development/03-graphics-for-games|03]]
-6. **Don't use realistic physics for the player character.** Good controls are designed, not simulated. → [[game-development/04-game-physics|04]]
-7. **Never trust the player's computer in multiplayer.** The server decides; each player's game predicts. → [[game-development/06-multiplayer-and-networking|06]]
-8. **Estimate your game, then cut it to a third.** A finished Pong online beats an unfinished RPG on your laptop. → [[game-development/08-getting-started|08]]
+5. **Find out whether the processor or the graphics card is the bottleneck before optimising.** Guessing wrong wastes days. → [[game-development/20-graphics-for-games|20]]
+6. **Don't use realistic physics for the player character.** Good controls are designed, not simulated. → [[game-development/24-game-physics|24]]
+7. **Never trust the player's computer in multiplayer.** The server decides; each player's game predicts. → [[game-development/28-multiplayer-and-networking|28]]
+8. **Estimate your game, then cut it to a third.** A finished Pong online beats an unfinished RPG on your laptop. → [[game-development/30-getting-started|30]]
 
 ## Related
 
@@ -74,6 +104,6 @@ These courses go deeper into what games use:
 
 ## About this course
 
-- **Size:** 8 notes, 4 engine pages and interview prep, about 12,550 words. Written in August 2026, checked against the [roadmap.sh game developer roadmap](https://roadmap.sh/game-developer).
-- **Why it's short:** most of what game developers need is already taught in other courses here, so this course points to them rather than repeating them.
-- **Where it came from:** reference sources. The author hasn't shipped a game or used these engines for real, so treat the industry section in note 01 as reported, not lived.
+- **Shape (2026-12-09):** the engine-free core of the game-development subjects, like [[backend/index|Backend]] for its frameworks. Lessons 03–19 were written on 2026-12-09 alongside Rooftop Runner; 01–02 were brought to the lesson standard the same day; 20, 24, 26, 28, 29 and 30 are the August 2026 notes (renumbered from 03–08), to be brought to the standard with the 3D lessons.
+- **Pictures:** `scripts/diagrams/gamedev.py` runs the game's rules (the loop, the jump, tiles, coyote time, the camera, the goat) and asserts every number the lessons and quizzes print before drawing.
+- **Where it came from:** the August notes are from reference sources, checked against the [roadmap.sh game developer roadmap](https://roadmap.sh/game-developer) and Glenn Fiedler's *Fix Your Timestep!*. The author hasn't shipped a commercial game, so treat the industry section in note 01 as reported, not lived.

@@ -1,0 +1,5 @@
+{
+  "lesson": "game-development/libraries/canvas-threejs/09-jumping-that-feels-good/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["player.ts"]
+}

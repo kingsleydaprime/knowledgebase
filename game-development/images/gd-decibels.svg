@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img">
+<title>Decibels against gain: 0 dB is 1, -6 dB is 0.501, -12 dB is 0.251, -20 dB is 0.1</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="350.0" y="24.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Gain = 10^(dB / 20): each −6 dB roughly halves it</text>
+<line x1="80.0" y1="260.0" x2="640.0" y2="260.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="260.0" x2="80.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M80.0,258.0 L85.6,257.9 L91.2,257.8 L96.8,257.7 L102.4,257.6 L108.0,257.5 L113.6,257.4 L119.2,257.2 L124.8,257.1 L130.4,257.0 L136.0,256.8 L141.6,256.7 L147.2,256.5 L152.8,256.4 L158.4,256.2 L164.0,256.0 L169.6,255.8 L175.2,255.6 L180.8,255.4 L186.4,255.2 L192.0,255.0 L197.6,254.7 L203.2,254.5 L208.8,254.2 L214.4,254.0 L220.0,253.7 L225.6,253.4 L231.2,253.1 L236.8,252.7 L242.4,252.4 L248.0,252.0 L253.6,251.7 L259.2,251.3 L264.8,250.9 L270.4,250.4 L276.0,250.0 L281.6,249.5 L287.2,249.0 L292.8,248.5 L298.4,247.9 L304.0,247.4 L309.6,246.8 L315.2,246.2 L320.8,245.5 L326.4,244.8 L332.0,244.1 L337.6,243.4 L343.2,242.6 L348.8,241.8 L354.4,240.9 L360.0,240.0 L365.6,239.1 L371.2,238.1 L376.8,237.0 L382.4,236.0 L388.0,234.8 L393.6,233.6 L399.2,232.4 L404.8,231.1 L410.4,229.7 L416.0,228.3 L421.6,226.8 L427.2,225.2 L432.8,223.6 L438.4,221.9 L444.0,220.1 L449.6,218.2 L455.2,216.2 L460.8,214.2 L466.4,212.0 L472.0,209.8 L477.6,207.4 L483.2,204.9 L488.8,202.3 L494.4,199.6 L500.0,196.8 L505.6,193.8 L511.2,190.7 L516.8,187.4 L522.4,184.0 L528.0,180.4 L533.6,176.6 L539.2,172.7 L544.8,168.6 L550.4,164.3 L556.0,159.8 L561.6,155.0 L567.2,150.1 L572.8,144.9 L578.4,139.5 L584.0,133.8 L589.6,127.9 L595.2,121.6 L600.8,115.1 L606.4,108.3 L612.0,101.1 L617.6,93.6 L623.2,85.8 L628.8,77.6 L634.4,69.0 L640.0,60.0" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<text x="640.0" y="278.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0 dB</text>
+<circle cx="640.0" cy="60.0" r="4" fill="#f59e0b" stroke="none"/>
+<text x="634.0" y="52.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="556.0" y="278.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-6 dB</text>
+<circle cx="556.0" cy="159.8" r="4" fill="#f59e0b" stroke="none"/>
+<text x="550.0" y="151.8" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.501</text>
+<text x="472.0" y="278.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-12 dB</text>
+<circle cx="472.0" cy="209.8" r="4" fill="#f59e0b" stroke="none"/>
+<text x="466.0" y="201.8" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.251</text>
+<text x="360.0" y="278.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-20 dB</text>
+<circle cx="360.0" cy="240.0" r="4" fill="#f59e0b" stroke="none"/>
+<text x="354.0" y="232.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.1</text>
+<text x="80.0" y="278.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-40 dB</text>
+<text x="72.0" y="64.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+</svg>

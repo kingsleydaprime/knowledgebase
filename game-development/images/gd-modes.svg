@@ -1,0 +1,72 @@
+<svg role="img" width="394pt" height="185pt"
+ viewBox="0.00 0.00 394.00 185.00" xmlns="http://www.w3.org/2000/svg">
+<title>The five game modes and the nine events that move between them; only playing moves the world</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 180.97)">
+<polygon fill="white" stroke="none" points="-4,4 -4,-180.97 390,-180.97 390,4 -4,4"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="black" d="M55,-99.99C55,-99.99 12,-99.99 12,-99.99 6,-99.99 0,-93.99 0,-87.99 0,-87.99 0,-75.99 0,-75.99 0,-69.99 6,-63.99 12,-63.99 12,-63.99 55,-63.99 55,-63.99 61,-63.99 67,-69.99 67,-75.99 67,-75.99 67,-87.99 67,-87.99 67,-93.99 61,-99.99 55,-99.99"/>
+<text xml:space="preserve" text-anchor="middle" x="33.5" y="-77.32" font-family="Helvetica,sans-Serif" font-size="14.00">playing</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="black" d="M223.25,-170.99C223.25,-170.99 180.25,-170.99 180.25,-170.99 174.25,-170.99 168.25,-164.99 168.25,-158.99 168.25,-158.99 168.25,-146.99 168.25,-146.99 168.25,-140.99 174.25,-134.99 180.25,-134.99 180.25,-134.99 223.25,-134.99 223.25,-134.99 229.25,-134.99 235.25,-140.99 235.25,-146.99 235.25,-146.99 235.25,-158.99 235.25,-158.99 235.25,-164.99 229.25,-170.99 223.25,-170.99"/>
+<text xml:space="preserve" text-anchor="middle" x="201.75" y="-148.32" font-family="Helvetica,sans-Serif" font-size="14.00">paused</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="black" d="M41.7,-100.43C49.5,-117.56 63.76,-142.04 85,-152.99 106.75,-164.21 134,-164.76 156.59,-162.25"/>
+<polygon fill="black" stroke="black" points="157,-165.72 166.43,-160.9 156.05,-158.79 157,-165.72"/>
+<text xml:space="preserve" text-anchor="middle" x="117.62" y="-166.52" font-family="Helvetica,sans-Serif" font-size="11.00">pause</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="black" d="M216.75,-116.99C216.75,-116.99 186.75,-116.99 186.75,-116.99 180.75,-116.99 174.75,-110.99 174.75,-104.99 174.75,-104.99 174.75,-92.99 174.75,-92.99 174.75,-86.99 180.75,-80.99 186.75,-80.99 186.75,-80.99 216.75,-80.99 216.75,-80.99 222.75,-80.99 228.75,-86.99 228.75,-92.99 228.75,-92.99 228.75,-104.99 228.75,-104.99 228.75,-110.99 222.75,-116.99 216.75,-116.99"/>
+<text xml:space="preserve" text-anchor="middle" x="201.75" y="-94.32" font-family="Helvetica,sans-Serif" font-size="14.00">won</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="black" d="M67.35,-85.35C94.88,-88.17 134.19,-92.19 163.01,-95.14"/>
+<polygon fill="black" stroke="black" points="162.46,-98.6 172.76,-96.13 163.17,-91.63 162.46,-98.6"/>
+<text xml:space="preserve" text-anchor="middle" x="117.62" y="-96.55" font-family="Helvetica,sans-Serif" font-size="11.00">reachFlag</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="black" d="M216.75,-62.99C216.75,-62.99 186.75,-62.99 186.75,-62.99 180.75,-62.99 174.75,-56.99 174.75,-50.99 174.75,-50.99 174.75,-38.99 174.75,-38.99 174.75,-32.99 180.75,-26.99 186.75,-26.99 186.75,-26.99 216.75,-26.99 216.75,-26.99 222.75,-26.99 228.75,-32.99 228.75,-38.99 228.75,-38.99 228.75,-50.99 228.75,-50.99 228.75,-56.99 222.75,-62.99 216.75,-62.99"/>
+<text xml:space="preserve" text-anchor="middle" x="201.75" y="-40.32" font-family="Helvetica,sans-Serif" font-size="14.00">over</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="black" d="M67.33,-73.7C73.21,-72.26 79.28,-70.81 85,-69.49 111.08,-63.51 140.6,-57.27 163.3,-52.58"/>
+<polygon fill="black" stroke="black" points="163.92,-56.03 173.01,-50.59 162.51,-49.17 163.92,-56.03"/>
+<text xml:space="preserve" text-anchor="middle" x="117.62" y="-72.54" font-family="Helvetica,sans-Serif" font-size="11.00">loseLastLife</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="black" d="M374,-84.99C374,-84.99 344,-84.99 344,-84.99 338,-84.99 332,-78.99 332,-72.99 332,-72.99 332,-60.99 332,-60.99 332,-54.99 338,-48.99 344,-48.99 344,-48.99 374,-48.99 374,-48.99 380,-48.99 386,-54.99 386,-60.99 386,-60.99 386,-72.99 386,-72.99 386,-78.99 380,-84.99 374,-84.99"/>
+<text xml:space="preserve" text-anchor="middle" x="359" y="-62.32" font-family="Helvetica,sans-Serif" font-size="14.00">title</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="black" d="M331.66,-48.93C307.73,-33.69 270.83,-13.03 235.25,-4.49 206.29,2.45 197.75,-0.41 168.25,-4.49 130.17,-9.77 117.84,-8 85,-27.99 73.58,-34.95 63.1,-45.18 54.68,-54.87"/>
+<polygon fill="black" stroke="black" points="52.18,-52.4 48.52,-62.34 57.58,-56.85 52.18,-52.4"/>
+<text xml:space="preserve" text-anchor="middle" x="201.75" y="-7.54" font-family="Helvetica,sans-Serif" font-size="11.00">start</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="black" d="M167.98,-141.43C136.57,-130.3 92.8,-114.62 85,-110.99 81.5,-109.37 77.92,-107.59 74.37,-105.72"/>
+<polygon fill="black" stroke="black" points="76.28,-102.78 65.82,-101.07 72.93,-108.93 76.28,-102.78"/>
+<text xml:space="preserve" text-anchor="middle" x="117.62" y="-137.21" font-family="Helvetica,sans-Serif" font-size="11.00">resume</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="black" d="M235.7,-141.81C258.56,-133.34 289.22,-120.52 314,-104.99 319.7,-101.42 325.41,-97.14 330.74,-92.75"/>
+<polygon fill="black" stroke="black" points="332.86,-95.55 338.15,-86.37 328.29,-90.25 332.86,-95.55"/>
+<text xml:space="preserve" text-anchor="middle" x="283.62" y="-137.29" font-family="Helvetica,sans-Serif" font-size="11.00">backToTitle</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="black" d="M229.09,-93.57C254.18,-88.39 292.21,-80.56 320.47,-74.73"/>
+<polygon fill="black" stroke="black" points="320.96,-78.2 330.05,-72.76 319.55,-71.35 320.96,-78.2"/>
+<text xml:space="preserve" text-anchor="middle" x="283.62" y="-90.78" font-family="Helvetica,sans-Serif" font-size="11.00">backToTitle</text>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="black" d="M174.57,-37.69C150.51,-32.31 114.25,-27.64 85,-38.49 75.07,-42.18 65.78,-48.79 57.95,-55.77"/>
+<polygon fill="black" stroke="black" points="55.63,-53.15 50.86,-62.61 60.48,-58.19 55.63,-53.15"/>
+<text xml:space="preserve" text-anchor="middle" x="117.62" y="-41.54" font-family="Helvetica,sans-Serif" font-size="11.00">start</text>
+</g>
+<g id="edge9" class="edge">
+<path fill="none" stroke="black" d="M228.9,-47.64C251.49,-50.06 284.98,-53.94 314,-58.49 316.04,-58.82 318.14,-59.16 320.25,-59.52"/>
+<polygon fill="black" stroke="black" points="319.57,-62.96 330.04,-61.3 320.82,-56.07 319.57,-62.96"/>
+<text xml:space="preserve" text-anchor="middle" x="283.62" y="-61.54" font-family="Helvetica,sans-Serif" font-size="11.00">backToTitle</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,5 @@
+{
+  "lesson": "game-development/libraries/canvas-threejs/04-input-and-actions/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["input.ts"]
+}

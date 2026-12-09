@@ -94,7 +94,7 @@ Tools: engine profilers, RenderDoc (frame capture), platform vendor tools (PIX, 
 
 ## Related
 <!-- bite: 7e6d1dbf-82c4-4ef0-afc8-498bf58d88cb -->
-- [[game-development/08-getting-started|getting started]] — scope, applied to you
+- [[game-development/30-getting-started|getting started]] — scope, applied to you
 - [[devops/12-sre-and-platform-engineering/03-platform-engineering|platform engineering]] — the same productivity argument
 - [[git/index|git]] — and where it doesn't fit
 - [[systems-engineering/09-verification-and-validation|V&V]] — playtesting as validation

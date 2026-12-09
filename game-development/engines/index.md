@@ -58,7 +58,7 @@ The course's vocabulary, translated. **This table is most of what "learning a ne
 
 **Understanding how any of it works** → **from scratch**, and be honest that it's a study project → [[game-development/engines/from-scratch|from-scratch]].
 
-**Don't agonise.** The transferable skills — the loop, vectors, state machines, and finishing something — are identical in all four → [[game-development/08-getting-started|getting started]].
+**Don't agonise.** The transferable skills — the loop, vectors, state machines, and finishing something — are identical in all four → [[game-development/30-getting-started|getting started]].
 
 ## How to add an engine here
 

@@ -19,10 +19,10 @@
 4. **Maths** — vectors, matrices, quaternions → [[robotics/05-rigid-body-transforms|transforms]]
 5. **A scene representation** — a hierarchy, or an ECS
 6. **Asset loading** — images, meshes (glTF), audio
-7. **Collision and physics** → [[game-development/04-game-physics|note 04]]
+7. **Collision and physics** → [[game-development/24-game-physics|note 24]]
 8. **Audio mixing**
 9. **A text renderer.** *(Everyone underestimates this. Font atlases, kerning, Unicode, and it's needed by every debug overlay)*
-10. **Tooling** — a level editor, hot reload. **This is where the person-years actually go** → [[game-development/07-tools-and-production|tools and production]]
+10. **Tooling** — a level editor, hot reload. **This is where the person-years actually go** → [[game-development/29-tools-and-production|tools and production]]
 
 **Steps 1–5 are a satisfying month. Steps 6–10 are where engine projects quietly stop.**
 
@@ -71,7 +71,7 @@ Even in a from-scratch engine, use libraries for the solved problems:
 **Three months** — a small 2D game with collision, audio and a level format.
 **A year+** — something you'd call an engine, with tooling, and it will do less than Godot does on day one.
 
-**The strongest version of this project:** build the engine *and* one small finished game with it. The game forces you to build the parts that engine projects skip, and it produces something you can show → [[game-development/08-getting-started|getting started]].
+**The strongest version of this project:** build the engine *and* one small finished game with it. The game forces you to build the parts that engine projects skip, and it produces something you can show → [[game-development/30-getting-started|getting started]].
 
 ## Related
 - [[build-your-own-shit/index|build your own shit]] — the same premise, other systems

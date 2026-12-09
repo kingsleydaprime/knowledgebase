@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" role="img">
+<title>One frame at 60 frames a second is 16.67 ms; an example split leaves 3.17 ms spare</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="360.0" y="28.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">One frame at 60 fps: 16.67 ms for everything</text>
+<rect x="40.0" y="60.0" width="134.4" height="56.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.25"/>
+<text x="107.2" y="84.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">input + game logic</text>
+<text x="107.2" y="102.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3.5 ms</text>
+<rect x="174.4" y="60.0" width="96.0" height="56.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.25"/>
+<text x="222.4" y="84.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">physics</text>
+<text x="222.4" y="102.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2.5 ms</text>
+<rect x="270.4" y="60.0" width="57.6" height="56.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.25"/>
+<text x="299.2" y="84.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">AI</text>
+<text x="299.2" y="102.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.5 ms</text>
+<rect x="328.0" y="60.0" width="230.4" height="56.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.25"/>
+<text x="443.2" y="84.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">drawing</text>
+<text x="443.2" y="102.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6.0 ms</text>
+<rect x="558.4" y="60.0" width="121.6" height="56.0" fill="#e5e7eb" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="619.2" y="92.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3.17 ms spare</text>
+<line x1="680.0" y1="50.0" x2="680.0" y2="140.0" stroke="#dc2626" stroke-width="2.5"/>
+<text x="680.0" y="156.0" font-size="12" fill="#dc2626" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">16.67 ms: the next frame is due</text>
+<text x="360.0" y="196.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Go past the red line and this frame is late: the player sees a stutter.</text>
+<text x="360.0" y="216.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">At 144 Hz the line moves in to 6.9 ms.</text>
+</svg>

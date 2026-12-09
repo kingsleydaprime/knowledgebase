@@ -1,0 +1,5 @@
+{
+  "lesson": "game-development/libraries/canvas-threejs/06-the-level-as-a-grid/index.md",
+  "run": [["node", "--test"]],
+  "embedded": ["level.ts"]
+}

@@ -4,7 +4,26 @@ id: eb5c15ca-84be-4bdb-8de3-27085459657d
 
 # Engines and the Game Loop
 
-A game engine is ready-made software, such as Unity or Godot, that handles the hard common parts of a game like drawing, sound and physics, so you can focus on the game itself. The game loop is the cycle every game repeats many times a second: read the player's input, update the world, draw the picture. Every game on your phone, from a puzzle game to FIFA, runs this loop.
+Every game has 16.67 ms to make each frame. But what does it actually do in that time, over and over? And who writes that part: you, or an engine?
+
+## Before you start
+<!-- bite: e35b42cc-ba59-4055-9c6d-1814d19c974d -->
+
+You've done [[game-development/01-what-game-development-actually-is|What Game Development Actually Is]].
+
+After this lesson you will be able to:
+
+- write the game loop in three lines and say what each does;
+- say why games run their physics in fixed steps (the next two lessons go deeper);
+- explain the Entity Component System and why games use it;
+- choose between Unity, Unreal and Godot, or a library.
+
+## What engines and the game loop are
+<!-- bite: a7699dd6-df4b-43d1-aebb-ad32c03b4c4b -->
+
+A **game engine** is ready-made software, such as Unity or Godot, that handles the hard common parts of a game like drawing, sound and physics, so you can focus on the game itself. The **game loop** is the cycle every game repeats many times a second: read the player's input, update the world, draw the picture. Every game on your phone, from a puzzle game to FIFA, runs this loop.
+
+![The game loop: read input, update the world, draw the picture, then round again about 60 times a second](images/gd-game-loop.svg)
 
 ## The loop
 <!-- bite: 47561010-7e71-45af-8a2d-01a4c1f419d9 -->
@@ -54,7 +73,7 @@ Physics runs at a fixed rate; rendering runs as fast as it can and **interpolate
 
 **This is the canonical article every game programmer reads** — Glenn Fiedler's *Fix Your Timestep!* Genuinely worth reading in full.
 
-**Determinism matters more than it looks.** It's what makes replays, lockstep multiplayer, and reproducible bug reports possible → [[game-development/06-multiplayer-and-networking|networking]]. Note the tension with floating point: the same code on different CPUs can differ in the last bit, which is why deterministic lockstep games sometimes use fixed-point arithmetic → [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|floating point]].
+**Determinism matters more than it looks.** It's what makes replays, lockstep multiplayer, and reproducible bug reports possible → [[game-development/28-multiplayer-and-networking|networking]]. Note the tension with floating point: the same code on different CPUs can differ in the last bit, which is why deterministic lockstep games sometimes use fixed-point arithmetic → [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|floating point]].
 
 ## Entity Component System
 <!-- bite: ab3812ce-70c9-40cd-be7f-10c35a98e412 -->
@@ -102,10 +121,62 @@ MovementSystem: for all entities with (Position, Velocity) → position += veloc
 
 **Don't agonise.** The transferable skills are the loop, vectors, state machines, and how to finish something. All three teach those.
 
+## Check your understanding
+<!-- bite: 21055fd5-06c8-4f96-9d4f-0bd59b6604d5 -->
+
+1. <!-- q: mcq id="3d4e5f6a" -->
+   What are the three things the game loop does every time round, in order?
+
+   - [x] read input, update the world, draw
+   - [ ] draw, read input, update the world
+   - [ ] update the world, save, draw
+   - [ ] wait for an event, handle it, sleep
+
+   <details><summary>Answer</summary>
+
+   Read input, update, draw. The last option is how a backend works: it waits for requests. A game runs whether or not anything happened.
+
+   </details>
+
+2. <!-- q: open id="7b8c9d0e" -->
+   In an Entity Component System, a rock that couldn't take damage now needs to. What do you change?
+
+   <details><summary>Answer</summary>
+
+   Give the rock's entity a Health component. The damage system already runs over everything with Health, so the rock now takes damage; no class hierarchy changes.
+
+   </details>
+
+3. <!-- q: mcq id="1f2a3b4c" -->
+   Why is ECS often much faster than a tree of game-object classes?
+
+   - [x] components of one type sit side by side in memory, so the CPU's caches are used well
+   - [ ] it uses fewer lines of code
+   - [ ] it runs on the GPU
+   - [ ] it skips the game loop
+
+   <details><summary>Answer</summary>
+
+   Data layout: a system walking a packed array of positions reads memory in order, while scattered objects cause cache misses that cost hundreds of cycles each.
+
+   </details>
+
+## Before moving on
+<!-- bite: 9765b63d-7195-42b5-96e4-70941c571fa1 -->
+
+You can write the loop, say why its update runs in fixed steps, and explain ECS in a sentence.
+
+**Next:** [[game-development/03-frame-time-and-delta-time|Frame Time and Delta Time]]. The loop runs as fast as the screen allows, which is different on every computer; that's the first problem to solve.
+
+## Do it in your tool
+<!-- bite: 6371f806-6b2f-46c8-8971-ce5fc623eb81 -->
+
+The loop, built by hand: [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]] (lessons 01–03). Every engine runs it for you: [[game-development/engines/index|Godot, Unity, Unreal]].
+
 ## Related
 <!-- bite: 748303ca-0f70-4a7b-b00c-6756918981b5 -->
-- [[game-development/03-graphics-for-games|graphics for games]] — what `render()` does
-- [[game-development/04-game-physics|game physics]] — what `update()` does
+- [[game-development/20-graphics-for-games|graphics for games]] — what `render()` does
+- [[game-development/24-game-physics|game physics]] — what `update()` does
 - [[computer-architecture/10-caches-in-depth|caches]] — why ECS is fast
 - [[programming-fundamentals/13-objects-and-classes|objects and classes]] — the inheritance failure ECS answers
 

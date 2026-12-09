@@ -70,7 +70,7 @@ The roughness/metalness grid should look like every PBR chart: metals coloured b
 
 **Energy conservation is what buys you consistency.** A material cannot reflect more light than it receives, so a rougher surface *must* have a dimmer highlight — the total is redistributed, not increased. Blinn–Phong has no such constraint, so artists tuned each material per-light and it broke under new lighting.
 
-**That's why PBR won: assets look right under any lighting**, which matters enormously for a production pipeline → [[game-development/03-graphics-for-games|graphics for games]].
+**That's why PBR won: assets look right under any lighting**, which matters enormously for a production pipeline → [[game-development/20-graphics-for-games|graphics for games]].
 
 ### 7. Alias, then fix it
 
@@ -118,7 +118,7 @@ Without acceleration, each ray tests **every** object: $O(n)$ per ray. A BVH giv
 
 On 500 spheres expect **roughly 20–50×**; the gap widens with scene size, which is the point — it's a complexity change, not a constant factor.
 
-**The same spatial-partitioning idea as [[game-development/03-graphics-for-games|game culling]] and collision broad-phase** — and the same trees as [[dsa/index|DSA]]. Build quality matters: the surface-area heuristic is the standard, and a naive median split is noticeably worse.
+**The same spatial-partitioning idea as [[game-development/20-graphics-for-games|game culling]] and collision broad-phase** — and the same trees as [[dsa/index|DSA]]. Build quality matters: the surface-area heuristic is the standard, and a naive median split is noticeably worse.
 
 ### 12. Mesh normals
 
