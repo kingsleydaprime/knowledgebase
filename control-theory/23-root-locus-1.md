@@ -29,6 +29,13 @@ $$\text{Magnitude: } |KGH| = 1 \qquad\qquad \text{Angle: } \angle GH = 180° \pm
 
 The angle condition alone decides the *shape* of the locus, because it doesn't involve $K$. The magnitude condition then says which gain puts a pole at a given point on it. That split is what makes drawing it by hand possible.
 
+## Seeing the two conditions
+<!-- bite: f30a7e0c-86c2-44dc-8744-34f5a04efbcf -->
+
+![For L = K/(s(s + 1)(s + 2)) at the point s = j1.414: arrows from the poles at 0, -1 and -2 have angles 90, 54.7 and 35.3 degrees, adding to 180, so the point is on the locus; their lengths 1.414, 1.732 and 2.449 multiply to 6, so K = 6 puts a pole there](images/sweep-rl-conditions.svg)
+
+Both conditions checked at one point, $s = j1.414$, where lesson 16 said the loop starts to oscillate. Each factor $s - p$ is an arrow from a pole to the point. The angle condition: the three angles add to exactly 180°, so the point is on the locus. The magnitude condition: the three lengths multiply to 6, so $K = 6$ puts a closed-loop pole there. That's the ultimate gain $K_u = 6$ from Routh, found a second way.
+
 ## Think of it like this
 <!-- bite: 3e85af48-495f-4220-b912-96b960a2a759 -->
 
@@ -46,6 +53,13 @@ Enough to sketch a locus by hand, which is still the fastest way to understand a
 3. **Asymptotes.** The $n - m$ branches going to infinity follow straight lines at angles $180°(2k+1)/(n-m)$, all starting from the **centroid** on the real axis:
 
 $$\sigma_a = \frac{\sum \text{poles} - \sum \text{zeros}}{n - m}$$
+
+## Seeing the first rules
+<!-- bite: f3438a2d-88e4-4c10-871f-6c0485044b16 -->
+
+![The first rules on K/(s(s + 1)(s + 2)): three poles, no zeros, three branches to infinity. The real axis is on the locus where an odd number of poles lie to the right: between 0 and -1, and left of -2, drawn thick. Asymptotes at 60, 180 and 300 degrees leave from the centroid at -1. Grey dots are the true locus](images/sweep-rl-rules.svg)
+
+Rules 1 to 3 on our loop. Three poles and no zeros, so three branches, all going to infinity. Rule 2 marks the real axis: count the poles to the right of a point; odd means on the locus (thick red), even means off. Rule 3 gives the dashed asymptotes from the centroid $(0 - 1 - 2)/3 = -1$, at 60°, 180° and 300°. The grey dots are the real locus, computed: the two upper and lower branches lean onto the asymptotes, just as the rules say.
 
 ## The six rules: special points
 <!-- bite: 6707d4f3-1f20-422e-b761-52f63dd21612 -->

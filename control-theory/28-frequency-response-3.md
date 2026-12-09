@@ -73,6 +73,13 @@ Our loop $K/(s(s+1)(s+2))$: what $K$ gives a phase margin of 45°? Predict: more
 
 For 60° the crossover moves down to 0.36 rad/s and $K = 0.78$. More margin, less gain, slower loop: the trade from lesson 27, now with numbers.
 
+## Seeing the gain set the margin
+<!-- bite: 59f3192a-ee4c-4a4d-8c8b-a5668ac77469 -->
+
+![Choosing K for a 45 degree phase margin. Bottom: the phase is -135 degrees at 0.562 rad/s, and gain never changes it. Top: with K = 1 the size there is 0.747, -2.5 dB; K = 1.34 lifts the whole curve so it crosses 0 dB at 0.562. Gain margin then 6/1.34 = 4.48, 13.0 dB](images/sweep-gain-for-pm.svg)
+
+Step 1 is on the bottom plot: follow the phase to $-135°$, which happens at 0.562 rad/s (orange line). Step 2 is on the top plot: with $K = 1$ (grey, dashed) the size there is 0.747, a little under 0 dB. Multiplying by $K = 1.34$ slides the whole size curve up (blue) until it crosses 0 dB exactly at 0.562. The phase plot doesn't move at all, which is why the trick works.
+
 ## The closed-loop frequency response
 <!-- bite: 5246b94e-ce03-46ee-ac3f-c73a538f425e -->
 
@@ -85,6 +92,13 @@ and its **bandwidth**, where it has fallen 3 dB below its zero-frequency value, 
 $$\omega_{BW} = \omega_n\sqrt{(1 - 2\zeta^2) + \sqrt{4\zeta^4 - 4\zeta^2 + 2}}$$
 
 These link straight back to the step response: $\zeta$ sets both overshoot and $M_p$, and $\omega_n$ scales both speed and bandwidth.
+
+## Seeing the closed-loop peak
+<!-- bite: 0b67119c-db53-4267-928a-14e313011cfc -->
+
+![The closed-loop size for zeta = 0.456 and omega_n = 4.39 rad/s, 20 percent overshoot and 2 s settling. It rises to M_p = 1.23 at 3.35 rad/s, then falls through 0.707 at the bandwidth, 5.79 rad/s](images/sweep-closed-loop-peak.svg)
+
+The closed loop from the worked example below, $\zeta = 0.456$ and $\omega_n = 4.39$ rad/s. Slow inputs come through at size 1. Near 3.35 rad/s they are boosted to 1.23, the peak $M_p$, the frequency-domain twin of the 20% overshoot. Past the peak it falls away, through 0.707 at 5.79 rad/s: the bandwidth.
 
 ## Worked: bandwidth from a step specification
 <!-- bite: 3a30a173-4794-46da-8531-1b33c95b563f -->

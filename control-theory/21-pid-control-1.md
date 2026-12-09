@@ -33,6 +33,15 @@ $$u(t) = K_p e(t) + K_i \int_0^t e(\tau)\,d\tau + K_d \frac{de(t)}{dt}$$
 
 A useful way to hold it: **P is the present, I is the past, D is the future.** In the Laplace domain the controller is $C(s) = K_p + K_i/s + K_d s$.
 
+## Seeing the three terms
+<!-- bite: 5e95fd90-2a53-4993-90f1-15e98933583a -->
+
+![One error curve, e(t) = 2 e^(-t/2), read at t = 2 s. P uses the error now, 0.736; I uses the area under the curve so far, 2.528, shaded; D uses the slope now, -0.368, the dashed tangent. With Kp = 1, Ki = 0.5 and Kd = 1 the bars add to a push of 1.632](images/sweep-pid-terms.svg)
+
+One error curve, $e(t) = 2e^{-t/2}$, and the three terms read off it at $t = 2$ s. P looks at the height now: 0.736. I looks at the shaded area, everything that has built up since the start: 2.528. D looks at the slope of the dashed tangent: $-0.368$, the error is shrinking.
+
+With $K_p = 1$, $K_i = 0.5$ and $K_d = 1$ the bars on the right are the three contributions: $0.736 + 1.264 - 0.368 = 1.632$. D is negative because the error is already falling, so it eases off the push before the error reaches zero.
+
 ## Think of it like this
 <!-- bite: 46fefe18-3578-4229-8d4a-1bd7edb109d7 -->
 
@@ -100,6 +109,13 @@ $$D(s) = \frac{K_d s}{1 + s/N}$$
 
 with $N$ typically 8 to 20 times the loop's speed. Every practical PID filters its D term.
 
+## Seeing why D is filtered
+<!-- bite: dd6e0310-db41-4330-a831-4765b9da66a4 -->
+
+![Top: a measurement, a slow 0.5 rad/s signal with 40 rad/s noise of size 0.02, barely visible. Middle: its plain derivative, where the noise grows to 0.8 and swamps the signal. Bottom: the filtered derivative with N = 4, where the signal comes through at 0.496 and the noise is cut to 0.08](images/sweep-d-noise.svg)
+
+Top: a measurement that looks clean. Riding on the slow wave is noise of size 0.02 at 40 rad/s, so small you can barely see it. Middle: its derivative. Differentiating multiplies each part by its frequency, so the slow wave becomes $0.5 \times 1 = 0.5$ but the noise becomes $40 \times 0.02 = 0.8$, bigger than the signal you wanted. Bottom: the filtered derivative with $N = 4$. The slow wave is almost untouched (0.496), and the noise is cut tenfold, to 0.08.
+
 ## Derivative: kick and dead time
 <!-- bite: f33343d9-653e-45b3-9a22-95862733fd7b -->
 
@@ -112,6 +128,13 @@ Note the minus sign. This is what you should write by default: it handles distur
 **Dead time.** If the plant has a long delay, the derivative reacts to old news. Most process-control loops run PI, with no D, for exactly this reason.
 
 So D earns its place on a clean sensor with a plant that wobbles, like the suspension. On the car, a first-order plant that can't wobble, it has nothing to do.
+
+## Seeing derivative kick
+<!-- bite: 8a02cfe1-535a-4d74-bd03-cfee2319029f -->
+
+![The setpoint steps from 0 to 1 at t = 1 s on the plant 1/(s + 1)², with Kp = 2, Ki = 1, Kd = 1, computed every 0.01 s. Differentiating the error, red, the push spikes to 102 for one step. Differentiating the measurement, blue, it starts at Kp = 2](images/sweep-d-kick.svg)
+
+The same controller twice, on the plant $1/(s+1)^2$, computed every 0.01 s like a real one. At $t = 1$ s the setpoint jumps from 0 to 1. Red differentiates the error: the error jumped by 1 in one 0.01 s step, so the D term fires $1/0.01 = 100$, and the push spikes to 102. That's the kick, a hammer blow to the actuator. Blue differentiates the measurement, which can't jump, so its push starts at a calm $K_p \times 1 = 2$.
 
 ## Common pitfalls
 <!-- bite: 66bf2081-307b-4a5f-b2e9-ce4fbd612b53 -->

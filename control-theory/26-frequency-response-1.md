@@ -27,6 +27,13 @@ $$u(t) = A\sin\omega t \quad\longrightarrow\quad y(t) = A|G(j\omega)|\sin\big(\o
 
 So to find out what happens at frequency $\omega$, put $s = j\omega$ into the transfer function. You get a complex number: its **size** $|G(j\omega)|$ is the gain, and its **angle** $\angle G(j\omega)$ is the phase shift, how far the output lags behind.
 
+## Seeing a sine go through
+<!-- bite: 6773dc81-563b-49bf-9af3-3b52e1db94a8 -->
+
+![A sine wave of size 1 at 1 rad/s, red, through G = 1/(s + 1). After a short start-up the output, blue, is a sine of the same frequency, size 0.707, shifted 45 degrees later, which is 0.785 s](images/sweep-sine-through.svg)
+
+$G = 1/(s+1)$ fed a sine of size 1 at $\omega = 1$ rad/s. At $s = j1$, $G = 1/(1 + j)$: size $1/\sqrt2 = 0.707$, angle $-45°$. That's exactly what the blue output does once the start-up has died away: same frequency, 0.707 tall, and each peak $45°$ late, an eighth of a cycle, 0.785 s.
+
 ## Think of it like this
 <!-- bite: 544117c8-d63e-41f9-bdc6-ace283e9ced2 -->
 

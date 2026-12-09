@@ -9,6 +9,7 @@ Output: control-theory/images/sweep-*.svg.
 
 Batch 1a (2026-12-09): modelling 1-5 (lessons 03-07).
 Batch 1b (2026-12-09): block diagrams to steady-state error (lessons 09-19).
+Batch 2 (2026-12-09): PID, root locus, frequency response, Nyquist 1 (lessons 21-29).
 """
 import cmath
 import math
@@ -1349,6 +1350,880 @@ def disturbance_response():
     s.save('sweep-disturbance-response.svg', OUT)
 
 
+# ---------------- helpers for batch 2 ----------------
+
+def deg(z):
+    return math.degrees(cmath.phase(z))
+
+
+def peval(c, s):
+    return sum(a * s ** (len(c) - 1 - i) for i, a in enumerate(c))
+
+
+def padd(a, b):
+    n = max(len(a), len(b))
+    a, b = [0] * (n - len(a)) + list(a), [0] * (n - len(b)) + list(b)
+    return [x + y for x, y in zip(a, b)]
+
+
+def locus_points(num, den, Ks):
+    pts = []
+    for K in Ks:
+        pts += roots(padd(den, [K * c for c in num]))
+    return pts
+
+
+def kgrid(a=1e-3, b=1e4, n=1500):
+    return [a * (b / a) ** (i / (n - 1)) for i in range(n)]
+
+
+def vec(s, pl, frm, to, col, w=2):
+    arrow(s, pl.X(frm.real), pl.Y(frm.imag), pl.X(to.real), pl.Y(to.imag), col, w)
+
+
+def fopdt_pid(Kp, Ti, Td=0.0, beta=1.0, t1=120.0, dt=0.01, r=lambda t: 1.0, d=lambda t: 0.0,
+              K=2.0, tau=10.0, theta=3.0):
+    """PID (derivative on the measurement) on K e^{-theta s}/(tau s + 1), by small Euler steps."""
+    n = int(round(theta / dt))
+    buf = [0.0] * n
+    y = yprev = I = 0.0
+    Ki = Kp / Ti if Ti else 0.0
+    Kd = Kp * Td
+    ts, ys, us = [], [], []
+    for k in range(int(round(t1 / dt)) + 1):
+        t = k * dt
+        e = r(t) - y
+        u = Kp * (beta * r(t) - y) + I - Kd * (y - yprev) / dt
+        I += Ki * e * dt
+        buf.append(u)
+        ud = buf.pop(0)
+        ts.append(t)
+        ys.append(y)
+        us.append(u)
+        yprev = y
+        y += dt * (-y + K * (ud + d(t))) / tau
+    return ts, ys, us
+
+
+def logplot(s, x0, y0, w, h, wr, yr):
+    return Plot(s, x0, y0, w, h, (math.log10(wr[0]), math.log10(wr[1])), yr)
+
+
+def logx_ticks(pl, vals):
+    for v in vals:
+        x = pl.X(math.log10(v))
+        pl.s.line(x, pl.y0, x, pl.y0 + 5)
+        pl.s.text(x, pl.y0 + 18, f'{v:g}', 11, GREY)
+
+
+def logcurve(pl, f, w0, w1, col, n=400, width=2.5, dash=None):
+    ws = [w0 * (w1 / w0) ** (i / n) for i in range(n + 1)]
+    poly(pl, [math.log10(w) for w in ws], [f(w) for w in ws], col, width, dash)
+
+
+def frame(pl, yt=(), xl='', yl=''):
+    s = pl.s
+    s.line(pl.x0, pl.y0, pl.x0 + pl.w, pl.y0, INK, 1.5)
+    s.line(pl.x0, pl.y0, pl.x0, pl.y0 - pl.h, INK, 1.5)
+    for t in yt:
+        s.line(pl.x0 - 5, pl.Y(t), pl.x0, pl.Y(t))
+        s.text(pl.x0 - 8, pl.Y(t) + 4, f'{t:g}', 11, GREY, 'end')
+    if xl:
+        s.text(pl.x0 + pl.w / 2, pl.y0 + 36, xl, 12, INK)
+    if yl:
+        s.text(pl.x0 - 10, pl.y0 - pl.h - 10, yl, 12, INK, 'start')
+
+
+# ================= 21 PID control 1 =================
+
+def pid_terms():
+    Kp, Ki, Kd, t0 = 1.0, 0.5, 1.0, 2.0
+    e = lambda t: 2 * math.exp(-0.5 * t)
+    now, area, slope = e(t0), 4 * (1 - math.exp(-1)), -math.exp(-1)
+    assert close(now, 0.736, 0.001) and close(area, 2.528, 0.001) and close(slope, -0.368, 0.001)
+    P, I, D = Kp * now, Ki * area, Kd * slope
+    u = P + I + D
+    assert close(u, 1.632, 0.001)
+    s = Svg(760, 320, 'The three terms read off one error curve, e(t) = 2 e^(-t/2), at t = 2 s. P uses the error now, '
+                      '0.736. I uses the area under the curve so far, 2.528 (shaded). D uses the slope now, -0.368 '
+                      '(the tangent). With Kp = 1, Ki = 0.5, Kd = 1 the push is 0.736 + 1.264 - 0.368 = 1.632')
+    pl = Plot(s, 70, 260, 400, 200, (0, 6), (0, 2.2))
+    pl.axes(xt=(0, 1, 2, 3, 4, 5, 6), yt=(0, 0.5, 1, 1.5, 2), xl='time t (s)', yl='error e(t)')
+    pts = [(t0 * i / 60, e(t0 * i / 60)) for i in range(61)]
+    d = f'M {pl.X(0):.1f} {pl.Y(0):.1f} ' + ' '.join(f'L {pl.X(t):.1f} {pl.Y(y):.1f}' for t, y in pts) + \
+        f' L {pl.X(t0):.1f} {pl.Y(0):.1f} Z'
+    s.add(f'<path d="{d}" fill="{GREEN}" fill-opacity="0.18" stroke="none"/>')
+    pl.curve(e, INK, 0, 6)
+    s.line(pl.X(t0), pl.Y(0), pl.X(t0), pl.Y(now), ORANGE, 3)
+    s.line(pl.X(0.8), pl.Y(now - 1.2 * slope), pl.X(3.6), pl.Y(now + 1.6 * slope), PURPLE, 2, '6 4')
+    pl.dot(t0, now, ORANGE)
+    label(s, pl.X(1), pl.Y(0.35), 'I: area 2.528', GREEN, 12)
+    label(s, pl.X(t0) + 8, pl.Y(0.08), 'P: e = 0.736', ORANGE, 12, 'start')
+    label(s, pl.X(2.6), pl.Y(1.25), 'D: slope −0.368 (dashed)', PURPLE, 12, 'start')
+    # bars
+    bx, base, sc = 560, 230, 70
+    for i, (nm, v, col) in enumerate((('P', P, ORANGE), ('I', I, GREEN), ('D', D, PURPLE), ('u', u, BLUE))):
+        x = bx + i * 45
+        top = base - sc * max(v, 0)
+        s.rect(x, min(base, top), 32, abs(sc * v), col, stroke=col, opacity=0.35)
+        label(s, x + 16, base + 18 if v >= 0 else base - 8 - 0 * v, nm, col, 13)
+        label(s, x + 16, (top - 6) if v >= 0 else base + sc * abs(v) + 14, f'{v:.3f}', col, 11)
+    s.line(bx - 10, base, bx + 180, base, INK, 1.2)
+    label(s, bx + 85, 60, 'K_p = 1, K_i = 0.5, K_d = 1', GREY, 11.5, weight='normal')
+    s.save('sweep-pid-terms.svg', OUT)
+
+
+def d_noise():
+    A, wsig, eps, wn, N = 1.0, 0.5, 0.02, 40.0, 4.0
+    g = lambda w: w / math.sqrt(1 + (w / N) ** 2)
+    assert close(eps * wn, 0.8, 1e-12) and close(eps * g(wn), 0.0796, 0.0001) and close(A * g(wsig), 0.496, 0.001)
+    ph = lambda w: math.pi / 2 - math.atan(w / N)
+    y = lambda t: A * math.sin(wsig * t) + eps * math.sin(wn * t)
+    dy = lambda t: A * wsig * math.cos(wsig * t) + eps * wn * math.cos(wn * t)
+    fy = lambda t: A * g(wsig) * math.sin(wsig * t + ph(wsig)) + eps * g(wn) * math.sin(wn * t + ph(wn))
+    s = Svg(760, 430, 'Why the D term is filtered. Top: a measurement, a slow 0.5 rad/s signal with tiny 40 rad/s noise of '
+                      'size 0.02, which you can barely see. Middle: its plain derivative; differentiating multiplies each '
+                      'part by its frequency, so the noise grows to 0.8 and swamps the 0.5 signal. Bottom: the filtered '
+                      'derivative with N = 4: the signal still comes through at 0.496, the noise is cut to 0.08')
+    rows = [(y, 'measurement y: noise 0.02, hard to see', BLUE, (-1.2, 1.2)),
+            (dy, 'plain derivative: noise 0.8, bigger than the signal', RED, (-1.4, 1.4)),
+            (fy, 'filtered derivative, N = 4: noise 0.08', GREEN, (-0.7, 0.7))]
+    for k, (f, title, col, yr) in enumerate(rows):
+        pl = Plot(s, 70, 130 + k * 135, 640, 95, (0, 25), yr)
+        s.line(pl.X(0), pl.Y(0), pl.X(25), pl.Y(0), GREY, 1, '4 3')
+        s.line(pl.x0, pl.y0, pl.x0, pl.y0 - pl.h, INK, 1.2)
+        pl.curve(f, col, 0, 25, n=3000, w=1.6)
+        label(s, 75, pl.y0 - pl.h - 6, title, col, 12.5, 'start')
+    label(s, 710, 422, 'time (s), 0 to 25', GREY, 11, 'end', 'normal')
+    s.save('sweep-d-noise.svg', OUT)
+
+
+def d_kick():
+    dt, Kp, Ki, Kd = 0.01, 2.0, 1.0, 1.0
+
+    def run(on_error):
+        y1 = y2 = 0.0                       # plant 1/(s+1)²: y1' = -y1 + u, y2' = -y2 + y1
+        I = 0.0
+        eprev, yprev = 0.0, 0.0
+        ts, us, ys = [], [], []
+        for k in range(int(8 / dt) + 1):
+            t = k * dt
+            r = 1.0 if t >= 1.0 else 0.0
+            e = r - y2
+            D = Kd * (e - eprev) / dt if on_error else -Kd * (y2 - yprev) / dt
+            u = Kp * e + I + D
+            I += Ki * e * dt
+            ts.append(t)
+            us.append(u)
+            ys.append(y2)
+            eprev, yprev = e, y2
+            y1, y2 = y1 + dt * (-y1 + u), y2 + dt * (-y2 + y1)
+        return ts, us, ys
+    ts, ue, ye = run(True)
+    _, um, ym = run(False)
+    k = ts.index(1.0) if 1.0 in ts else min(range(len(ts)), key=lambda i: abs(ts[i] - 1))
+    assert close(ue[k], Kp + Kd / dt, 1e-6) and close(um[k], Kp, 1e-6)
+    assert max(abs(u) for u in ue[k + 1:]) < 10
+    s = Svg(760, 330, 'Derivative kick. The setpoint steps from 0 to 1 at t = 1 s on the plant 1/(s + 1)², with Kp = 2, '
+                      'Ki = 1, Kd = 1, computed every 0.01 s. Differentiating the error (red), the push spikes to '
+                      '2 + 1/0.01 = 102 for one step. Differentiating the measurement (blue), it starts at Kp = 2: no kick')
+    pl = Plot(s, 70, 280, 460, 220, (0, 8), (-1, 8))
+    pl.axes(xt=(0, 1, 2, 4, 6, 8), yt=(0, 2, 4, 6, 8), xl='time (s)', yl='controller push u')
+    clip = lambda us: [min(u, 7.9) for u in us]
+    poly(pl, ts, clip(ue), RED, 2)
+    poly(pl, ts, um, BLUE, 2.5)
+    arrow(s, pl.X(1) + 30, pl.Y(7.2), pl.X(1) + 4, pl.Y(7.7), RED, 1.6)
+    label(s, pl.X(1) + 34, pl.Y(7.0), 'spike: 2 + 1/0.01 = 102 (off the chart)', RED, 11.5, 'start')
+    label(s, pl.X(1) + 8, pl.Y(2) + 18, 'starts at K_p = 2', BLUE, 11.5, 'start')
+    label(s, 560, 110, 'red: K_d de/dt', RED, 12.5, 'start')
+    label(s, 560, 135, 'blue: −K_d dy/dt', BLUE, 12.5, 'start')
+    label(s, 560, 180, 'same loop, same gains;', GREY, 12, 'start', 'normal')
+    label(s, 560, 198, 'only where D looks', GREY, 12, 'start', 'normal')
+    label(s, 560, 216, 'has changed', GREY, 12, 'start', 'normal')
+    s.save('sweep-d-kick.svg', OUT)
+
+
+# ================= 22 PID control 2 =================
+
+def lambda_vs_zn():
+    K, tau, theta = 2.0, 10.0, 3.0
+    zn = (1.2 * tau / (K * theta), 2 * theta, 0.5 * theta)
+    lam = (tau / (K * (6 + theta)), tau)
+    assert zn == (2.0, 6.0, 1.5) and close(lam[0], 0.556, 0.001) and lam[1] == 10
+    ts, yz, _ = fopdt_pid(*zn, t1=80)
+    _, yl, _ = fopdt_pid(lam[0], lam[1], 0.0, t1=80)
+    oz, ol = max(yz) - 1, max(yl) - 1
+    tz = settle(ts, yz)
+    tl = settle(ts, yl)
+    assert oz > 0.2 and ol < 0.01
+    s = Svg(720, 320, f'The same plant, 2 e^(-3s)/(10 s + 1), after a unit setpoint step, with two tunings. '
+                      f'Ziegler-Nichols PID (Kp = 2, Ti = 6 s, Td = 1.5 s) overshoots by {oz * 100:.0f} percent and rings. '
+                      f'Lambda PI with lambda = 6 s (Kp = 0.56, Ti = 10 s) rises smoothly with no overshoot and is '
+                      f'within 2 percent by {tl:.0f} s')
+    pl = Plot(s, 70, 270, 440, 210, (0, 80), (0, 1.6))
+    pl.axes(xt=(0, 20, 40, 60, 80), yt=(0, 0.5, 1, 1.5), xl='time (s)', yl='output')
+    s.line(pl.X(0), pl.Y(1), pl.X(80), pl.Y(1), GREY, 1, '4 3')
+    poly(pl, ts, yz, RED)
+    poly(pl, ts, yl, GREEN)
+    i = max(range(len(yz)), key=lambda k: yz[k])
+    pl.dot(ts[i], yz[i], RED, 4)
+    label(s, pl.X(ts[i]) + 8, pl.Y(yz[i]) - 4, f'{oz * 100:.0f}% over', RED, 11, 'start')
+    label(s, 530, 100, 'Ziegler–Nichols PID', RED, 12.5, 'start')
+    label(s, 530, 120, 'K_p = 2, T_i = 6, T_d = 1.5', RED, 11.5, 'start', 'normal')
+    label(s, 530, 165, 'lambda PI, λ = 6 s', GREEN, 12.5, 'start')
+    label(s, 530, 185, 'K_p = 0.56, T_i = 10', GREEN, 11.5, 'start', 'normal')
+    label(s, 530, 205, f'no overshoot, settled by {tl:.0f} s', GREEN, 11.5, 'start', 'normal')
+    s.save('sweep-lambda-vs-zn.svg', OUT)
+    return oz, tl, tz
+
+
+def settle(ts, ys, final=1.0, band=0.02):
+    last = 0.0
+    for t, y in zip(ts, ys):
+        if abs(y - final) > band * abs(final):
+            last = t
+    return last
+
+
+def setpoint_weighting():
+    Kp, Ti, Td = 2.0, 6.0, 1.5
+    dist = lambda t: -0.25 if t >= 60 else 0.0
+    runs = {}
+    for beta in (1.0, 0.5, 0.0):
+        runs[beta] = fopdt_pid(Kp, Ti, Td, beta=beta, t1=120, d=dist)
+    ts = runs[1.0][0]
+    over = {b: max(y for t, y in zip(ts, runs[b][1]) if t < 60) - 1 for b in runs}
+    assert over[1.0] > over[0.5] > over[0.0]
+    k60 = ts.index(next(t for t in ts if t >= 60))
+    # after the disturbance, every beta behaves the same (the loop has settled at 1 before t = 60)
+    a = [y for t, y in zip(ts, runs[1.0][1]) if t >= 60]
+    for b in (0.5, 0.0):
+        bb = [y for t, y in zip(ts, runs[b][1]) if t >= 60]
+        assert max(abs(x - y) for x, y in zip(a, bb)) < 0.01
+    dip = min(a) - 1
+    s = Svg(740, 320, f'Setpoint weighting on the Ziegler-Nichols PID. Setpoint step at 0 s, a load pushing the plant '
+                      f'down at 60 s. With beta = 1 the setpoint overshoot is {over[1.0] * 100:.0f} percent, with 0.5 '
+                      f'{over[0.5] * 100:.0f} percent, with 0 {over[0.0] * 100:.0f} percent. After 60 s the three curves '
+                      f'lie on top of each other: the disturbance response (a dip of {abs(dip):.2f}) is the same for every beta')
+    pl = Plot(s, 70, 270, 480, 210, (0, 120), (0, 1.5))
+    pl.axes(xt=(0, 20, 40, 60, 80, 100, 120), yt=(0, 0.5, 1, 1.5), xl='time (s)', yl='output')
+    s.line(pl.X(0), pl.Y(1), pl.X(120), pl.Y(1), GREY, 1, '4 3')
+    for b, col in ((1.0, RED), (0.5, ORANGE), (0.0, GREEN)):
+        poly(pl, ts, runs[b][1], col, 2.2)
+    arrow(s, pl.X(60), pl.Y(1.45), pl.X(60), pl.Y(1.12), PURPLE, 1.8)
+    label(s, pl.X(60), pl.Y(1.45) - 6, 'load hits', PURPLE, 11)
+    for i, (b, col) in enumerate(((1.0, RED), (0.5, ORANGE), (0.0, GREEN))):
+        label(s, 570, 100 + 24 * i, f'β = {b:g}: {over[b] * 100:.0f}% over', col, 12.5, 'start')
+    label(s, 570, 190, 'after the load:', GREY, 12, 'start', 'normal')
+    label(s, 570, 208, 'all three the same', GREY, 12, 'start', 'normal')
+    s.save('sweep-setpoint-weighting.svg', OUT)
+
+
+# ================= 23 Root locus 1 =================
+
+def rl_conditions():
+    p = [0, -1, -2]
+    s0 = complex(0, math.sqrt(2))
+    angs = [deg(s0 - q) for q in p]
+    lens = [abs(s0 - q) for q in p]
+    assert close(sum(angs), 180, 1e-9) and close(lens[0] * lens[1] * lens[2], 6, 1e-9)
+    assert [round(a, 1) for a in angs] == [90.0, 54.7, 35.3]
+    s = Svg(720, 330, 'The two conditions at one point. For L = K/(s(s + 1)(s + 2)), the point s = j1.414 on the '
+                      'imaginary axis: arrows from the three poles at 0, -1 and -2. Their angles, 90, 54.7 and 35.3 degrees, '
+                      'add to 180, so the point is on the locus. Their lengths, 1.414, 1.732 and 2.449, multiply to 6, '
+                      'so K = 6 puts a pole there: the ultimate gain from Routh')
+    pl = splane(s, 60, 290, 360, 240, (-2.6, 0.8), (-0.4, 2.0), xt=(-2, -1), yt=(1, 1.41))
+    for q, col in zip(p, (BLUE, ORANGE, PURPLE)):
+        xmark(s, pl.X(q), pl.Y(0), INK)
+        vec(s, pl, complex(q, 0), s0, col)
+    s.circle(pl.X(0), pl.Y(math.sqrt(2)), 6, RED)
+    label(s, pl.X(0) - 12, pl.Y(math.sqrt(2)) - 10, 's = j1.414', RED, 12, 'end')
+    rows = [('from 0:', 90.0, 1.414, BLUE), ('from −1:', 54.7, 1.732, ORANGE), ('from −2:', 35.3, 2.449, PURPLE)]
+    label(s, 450, 70, 'angle', INK, 12.5, 'start')
+    label(s, 560, 70, 'length', INK, 12.5, 'start')
+    for i, (nm, a, l, col) in enumerate(rows):
+        y = 100 + 28 * i
+        label(s, 445, y, nm, col, 12.5, 'end')
+        label(s, 450, y, f'{a:.1f}°', col, 12.5, 'start')
+        label(s, 560, y, f'{l:.3f}', col, 12.5, 'start')
+    s.line(450, 192, 680, 192, GREY, 1)
+    label(s, 450, 215, 'sum = 180°', GREEN, 13, 'start')
+    label(s, 560, 215, 'product = 6', GREEN, 13, 'start')
+    label(s, 450, 250, 'angle: on the locus', INK, 12, 'start', 'normal')
+    label(s, 450, 270, 'length: K = 6 puts a pole here', INK, 12, 'start', 'normal')
+    s.save('sweep-rl-conditions.svg', OUT)
+
+
+def rl_rules():
+    p = [0, -1, -2]
+    cen = sum(p) / 3
+    assert cen == -1 and [180 * (2 * k + 1) / 3 for k in range(3)] == [60, 180, 300]
+    pts = locus_points([1], [1, 3, 2, 0], kgrid(1e-3, 300, 1200))
+    s = Svg(720, 360, 'The first rules on K/(s(s + 1)(s + 2)): three poles, no zeros, so three branches, all going to '
+                      'infinity. Real axis: on the locus where an odd number of poles lie to the right, so between 0 and -1 '
+                      'and left of -2 (thick). Asymptotes at 60, 180 and 300 degrees from the centroid (0 - 1 - 2)/3 = -1 '
+                      '(dashed). The grey dots are the true locus, computed')
+    pl = splane(s, 60, 330, 420, 290, (-4, 1.5), (-3, 3), xt=(-3, -2, -1, 1), yt=(-2, -1, 1, 2))
+    for z in pts:
+        if -4 < z.real < 1.5 and abs(z.imag) < 3:
+            s.circle(pl.X(z.real), pl.Y(z.imag), 1.3, GREY)
+    s.line(pl.X(-1), pl.Y(0), pl.X(0), pl.Y(0), RED, 5)
+    s.line(pl.X(-4), pl.Y(0), pl.X(-2), pl.Y(0), RED, 5)
+    for a in (60, 300):
+        r = 3.4
+        s.line(pl.X(-1), pl.Y(0), pl.X(-1 + r * math.cos(math.radians(a))), pl.Y(r * math.sin(math.radians(a))),
+               PURPLE, 1.6, '6 4')
+    for q in p:
+        xmark(s, pl.X(q), pl.Y(0), INK)
+    s.circle(pl.X(-1), pl.Y(0), 4, PURPLE)
+    for x, n in ((-0.5, 1), (-1.5, 2), (-3, 3)):
+        label(s, pl.X(x), pl.Y(0) + 36, f'{n} right', RED if n % 2 else GREY, 10.5)
+    label(s, 500, 80, 'n = 3 poles, m = 0 zeros', INK, 12.5, 'start')
+    label(s, 500, 105, '3 branches to infinity', INK, 12.5, 'start')
+    label(s, 500, 145, 'real axis: odd count', RED, 12.5, 'start')
+    label(s, 500, 165, 'to the right (thick red)', RED, 12.5, 'start')
+    label(s, 500, 205, 'centroid (0 − 1 − 2)/3 = −1', PURPLE, 12.5, 'start')
+    label(s, 500, 225, 'asymptotes 60°, 180°, 300°', PURPLE, 12.5, 'start')
+    label(s, 500, 265, 'grey: the true locus', GREY, 12, 'start', 'normal')
+    s.save('sweep-rl-rules.svg', OUT)
+
+
+# ================= 24 Root locus 2 =================
+
+def rl_test_point():
+    s0 = complex(-3, 4)
+    z, p1, p2 = -1, 0, -2
+    a = [deg(s0 - z), deg(s0 - p1), deg(s0 - p2)]
+    assert [round(x, 2) for x in a] == [116.57, 126.87, 104.04]
+    tot = a[0] - a[1] - a[2]
+    assert close(tot, -114.34, 0.01)
+    s = Svg(720, 330, 'Testing s = -3 + 4j on the locus of K(s + 1)/(s(s + 2)). Arrows from the zero at -1 (angle '
+                      '116.57 degrees) and the poles at 0 (126.87) and -2 (104.04). Zero angles add, pole angles subtract: '
+                      '116.57 - 126.87 - 104.04 = -114.34 degrees, not 180, so the point is not on the locus')
+    pl = splane(s, 60, 300, 380, 260, (-4, 1), (-0.6, 4.6), xt=(-3, -2, -1), yt=(2, 4))
+    vec(s, pl, complex(z, 0), s0, GREEN)
+    vec(s, pl, complex(p1, 0), s0, BLUE)
+    vec(s, pl, complex(p2, 0), s0, ORANGE)
+    s.circle(pl.X(z), pl.Y(0), 6, 'white', GREEN)
+    xmark(s, pl.X(p1), pl.Y(0), BLUE)
+    xmark(s, pl.X(p2), pl.Y(0), ORANGE)
+    s.circle(pl.X(-3), pl.Y(4), 6, RED)
+    label(s, pl.X(-3) - 10, pl.Y(4) - 6, '−3 + 4j', RED, 12, 'end')
+    label(s, 470, 80, 'zero at −1:  +116.57°', GREEN, 12.5, 'start')
+    label(s, 470, 108, 'pole at 0:  −126.87°', BLUE, 12.5, 'start')
+    label(s, 470, 136, 'pole at −2:  −104.04°', ORANGE, 12.5, 'start')
+    s.line(470, 150, 700, 150, GREY, 1)
+    label(s, 470, 175, 'total: −114.34°', INK, 13, 'start')
+    label(s, 470, 200, 'not ±180°: not on the locus', RED, 12.5, 'start')
+    s.save('sweep-rl-test-point.svg', OUT)
+
+
+def rl_gain_at_point():
+    zeta = 0.358
+    s0 = complex(-1.006, 2.627)
+    dists = [abs(s0 - q) for q in (0, -4, -6)]
+    K = dists[0] * dists[1] * dists[2]
+    assert close(K, 63.2, 0.1)
+    assert close(-s0.real / abs(s0), zeta, 0.001)
+    rts = roots([1, 10, 24, K])
+    assert min(abs(r - s0) for r in rts) < 0.01
+    pts = locus_points([1], [1, 10, 24, 0], kgrid(1e-3, 2000, 1500))
+    s = Svg(720, 350, 'Finding the gain at a point on the locus of K/(s(s + 4)(s + 6)). The line of zeta = 0.358 '
+                      '(30 percent overshoot) crosses the locus at -1.006 + 2.627j. Its distances to the poles at 0, -4 '
+                      'and -6 are 2.81, 3.98 and 5.64; their product is K = 63.2')
+    pl = splane(s, 60, 320, 420, 280, (-7, 1), (-0.5, 4.5), xt=(-6, -4, -2), yt=(1, 2, 3, 4))
+    for z in pts:
+        if -7 < z.real < 1 and -0.5 < z.imag < 4.5:
+            s.circle(pl.X(z.real), pl.Y(z.imag), 1.3, GREY)
+    th = math.acos(zeta)
+    s.line(pl.X(0), pl.Y(0), pl.X(-4.5 * math.cos(th)), pl.Y(4.5 * math.sin(th)), PURPLE, 1.6, '6 4')
+    label(s, pl.X(-4.4 * math.cos(th)) - 6, pl.Y(4.4 * math.sin(th)), 'ζ = 0.358', PURPLE, 11.5, 'end')
+    for q, col, dd in zip((0, -4, -6), (BLUE, ORANGE, GREEN), dists):
+        xmark(s, pl.X(q), pl.Y(0), INK)
+        s.line(pl.X(q), pl.Y(0), pl.X(s0.real), pl.Y(s0.imag), col, 2)
+    s.circle(pl.X(s0.real), pl.Y(s0.imag), 6, RED)
+    for i, (q, col, dd) in enumerate(zip((0, -4, -6), (BLUE, ORANGE, GREEN), dists)):
+        label(s, 500, 90 + 26 * i, f'from {q:g}: {dd:.2f}', col, 12.5, 'start')
+    s.line(500, 160, 690, 160, GREY, 1)
+    label(s, 500, 185, f'K = 2.81 × 3.98 × 5.64', INK, 12.5, 'start')
+    label(s, 500, 207, f'= {K:.1f}', INK, 13, 'start')
+    label(s, 500, 245, 'grey: the locus', GREY, 12, 'start', 'normal')
+    assert [round(d, 2) for d in dists] == [2.81, 3.98, 5.64]
+    s.save('sweep-rl-gain-at-point.svg', OUT)
+
+
+def rl_departure():
+    pole = complex(-1, math.sqrt(2))
+    th = 180 + deg(pole - (-2)) - deg(pole - pole.conjugate())
+    assert close(th, 144.74, 0.01)
+    # numerically: a small K moves the pole in direction th
+    rts = roots([1, 2 + 1e-4, 3 + 2e-4])
+    r = min(rts, key=lambda z: abs(z - pole))
+    assert close(deg(r - pole), 144.74, 0.05)
+    pts = locus_points([1, 2], [1, 2, 3], kgrid(1e-3, 300, 1500))
+    # the branches lie on a circle about the zero, radius sqrt(3)
+    assert all(abs(abs(z + 2) - math.sqrt(3)) < 1e-6 for z in pts if abs(z.imag) > 1e-6)
+    s = Svg(720, 340, 'The departure angle for K(s + 2)/(s² + 2s + 3). Poles at -1 plus or minus 1.414j, zero at -2. '
+                      'From the zero to the upper pole the angle is 54.74 degrees; from the other pole it is 90. So the '
+                      'branch leaves at 180 + 54.74 - 90 = 144.74 degrees, up and to the left, and follows a circle of '
+                      'radius 1.73 round the zero (grey, computed)')
+    pl = splane(s, 60, 310, 380, 270, (-4.2, 0.6), (-2.2, 2.4), xt=(-3, -2, -1), yt=(-1.41, 1.41))
+    for z in pts:
+        if -4.2 < z.real < 0.6:
+            s.circle(pl.X(z.real), pl.Y(z.imag), 1.3, GREY)
+    vec(s, pl, complex(-2, 0), pole, GREEN)
+    vec(s, pl, pole.conjugate(), pole, BLUE)
+    d = complex(math.cos(math.radians(th)), math.sin(math.radians(th)))
+    vec(s, pl, pole, pole + 0.9 * d, RED, 2.8)
+    s.circle(pl.X(-2), pl.Y(0), 6, 'white', GREEN)
+    xmark(s, pl.X(-1), pl.Y(math.sqrt(2)), INK)
+    xmark(s, pl.X(-1), pl.Y(-math.sqrt(2)), INK)
+    label(s, pl.X((pole + 0.9 * d).real) - 4, pl.Y((pole + 0.9 * d).imag) - 8, '144.74°', RED, 12, 'end')
+    label(s, 470, 90, 'from the zero: +54.74°', GREEN, 12.5, 'start')
+    label(s, 470, 116, 'from the other pole: −90°', BLUE, 12.5, 'start')
+    s.line(470, 130, 700, 130, GREY, 1)
+    label(s, 470, 155, 'θ_D = 180 + 54.74 − 90', RED, 12.5, 'start')
+    label(s, 470, 177, '= 144.74°: up and left', RED, 12.5, 'start')
+    s.save('sweep-rl-departure.svg', OUT)
+
+
+# ================= 25 Root-locus design =================
+
+def lead_angle():
+    P, zc, pc = complex(-2, 4), -3, -12
+    tz, tp = deg(P - zc), deg(P - pc)
+    assert close(tz, 75.96, 0.01) and close(tp, 21.80, 0.01) and close(tz - tp, 54.16, 0.01)
+    s = Svg(720, 320, 'Why a lead compensator leads. Its zero (at -3) is nearer the origin than its pole (at -12). Seen '
+                      'from a point above the axis, here -2 + 4j, the arrow from the zero is steep (75.96 degrees) and the '
+                      'arrow from the pole is shallow (21.80). Zero angles add and pole angles subtract, so the compensator '
+                      'adds 54.16 degrees there')
+    pl = splane(s, 50, 290, 420, 250, (-13, 1), (-0.5, 4.8), xt=(-12, -9, -6, -3), yt=(2, 4))
+    vec(s, pl, complex(zc, 0), P, GREEN)
+    vec(s, pl, complex(pc, 0), P, ORANGE)
+    s.circle(pl.X(zc), pl.Y(0), 6, 'white', GREEN)
+    xmark(s, pl.X(pc), pl.Y(0), ORANGE)
+    s.circle(pl.X(P.real), pl.Y(P.imag), 6, RED)
+    label(s, pl.X(P.real) + 10, pl.Y(P.imag) - 6, '−2 + 4j', RED, 12, 'start')
+    label(s, pl.X(zc), pl.Y(0) + 22, 'zero −3', GREEN, 11)
+    label(s, pl.X(pc), pl.Y(0) + 22, 'pole −12', ORANGE, 11)
+    label(s, 500, 90, 'zero: +75.96°', GREEN, 13, 'start')
+    label(s, 500, 116, 'pole: −21.80°', ORANGE, 13, 'start')
+    s.line(500, 130, 700, 130, GREY, 1)
+    label(s, 500, 155, 'net: +54.16° of lead', INK, 13, 'start')
+    label(s, 500, 200, 'zero nearer the origin', GREY, 12, 'start', 'normal')
+    label(s, 500, 218, '→ steeper → positive net', GREY, 12, 'start', 'normal')
+    s.save('sweep-lead-angle.svg', OUT)
+
+
+def lead_design():
+    sd = complex(-2.014, 5.255)
+    ang = -(deg(sd) + deg(sd + 4) + deg(sd + 6))
+    assert close(ang, -233.08, 0.05)
+    thc = -180 - ang
+    assert close(thc, 53.08, 0.05)
+    assert close(deg(sd + 5), 60.4, 0.05)
+    pc = 42.97
+    assert close(deg(sd + pc), 60.4 - 53.08, 0.1)
+    Kc = abs(sd) * abs(sd + 4) * abs(sd + 6) * abs(sd + pc) / abs(sd + 5)
+    assert close(Kc, 1425, 2)
+    den_c = polymul(polymul([1, 0], [1, 4]), polymul([1, 6], [1, pc]))
+    cl = padd(den_c, [1425 * c for c in [1, 5]])
+    rts = sorted(roots(cl), key=lambda z: z.real)
+    assert close(rts[0].real, -43.8, 0.1) and close(rts[1].real, -5.13, 0.02)
+    assert close(rts[2].real, -2.01, 0.01) and close(abs(rts[2].imag), 5.26, 0.01)
+    pu = locus_points([1], [1, 10, 24, 0], kgrid(1e-3, 3000, 1500))
+    pc_pts = locus_points([1, 5], den_c, kgrid(1e-2, 2e4, 1800))
+    ts, yu = tf_step([63.2], [1, 10, 24, 63.2], 6, 6000)
+    tc, yc = tf_step([1425, 7125], cl, 6, 12000)
+    su, sc = settle(ts, yu), settle(tc, yc)
+    ou, oc = max(yu) - 1, max(yc) - 1
+    assert close(ou, 0.28, 0.01) and close(oc, 0.31, 0.01) and close(su, 3.98, 0.01) and close(sc, 1.96, 0.01)
+    s = Svg(780, 360, f'The lead design. Left: the uncompensated locus (grey) crosses the zeta = 0.358 line at '
+                      f'-1.006 + 2.627j; the target -2.014 + 5.255j (red) is off it. With the lead (s + 5)/(s + 42.97), the '
+                      f'new locus (blue) passes through the target. Right: step responses. Uncompensated K = 63.2: '
+                      f'{ou * 100:.0f} percent over, settled by {su:.1f} s. Compensated K = 1425: {oc * 100:.0f} percent '
+                      f'over, settled by {sc:.1f} s')
+    pl = splane(s, 50, 320, 330, 270, (-8, 1), (-0.5, 7), xt=(-6, -4, -2), yt=(2, 4, 6))
+    for z in pu:
+        if -8 < z.real < 1 and -0.5 < z.imag < 7:
+            s.circle(pl.X(z.real), pl.Y(z.imag), 1.2, GREY)
+    for z in pc_pts:
+        if -8 < z.real < 1 and -0.5 < z.imag < 7:
+            s.circle(pl.X(z.real), pl.Y(z.imag), 1.2, BLUE)
+    th = math.acos(0.358)
+    s.line(pl.X(0), pl.Y(0), pl.X(-7 * math.cos(th)), pl.Y(7 * math.sin(th)), PURPLE, 1.4, '6 4')
+    s.circle(pl.X(sd.real), pl.Y(sd.imag), 6, RED)
+    s.circle(pl.X(-1.006), pl.Y(2.627), 5, INK)
+    label(s, pl.X(sd.real) + 10, pl.Y(sd.imag) + 4, 'target', RED, 11.5, 'start')
+    label(s, pl.X(-1.006) + 10, pl.Y(2.627) + 4, 'before', INK, 11.5, 'start')
+    s.circle(pl.X(-5), pl.Y(0), 5, 'white', BLUE)
+    label(s, 215, 345, 'grey: before · blue: with the lead', INK, 11.5)
+    pr = Plot(s, 450, 300, 300, 230, (0, 6), (0, 1.5))
+    pr.axes(xt=(0, 1, 2, 3, 4, 5, 6), yt=(0, 0.5, 1, 1.3), xl='time (s)', yl='output')
+    s.line(pr.X(0), pr.Y(1), pr.X(6), pr.Y(1), GREY, 1, '4 3')
+    poly(pr, ts, yu, GREY)
+    poly(pr, tc, yc, BLUE)
+    label(s, pr.X(6), pr.Y(0.35), f'before: settled {su:.1f} s', GREY, 11.5, 'end')
+    label(s, pr.X(6), pr.Y(0.2), f'with lead: settled {sc:.1f} s', BLUE, 11.5, 'end')
+    s.save('sweep-lead-design.svg', OUT)
+    return su, sc, ou, oc
+
+
+def lag_pair():
+    sdom = complex(-0.331, 0.586)
+    z, p = 0.053, 0.0056
+    beta = 5 / 0.53
+    assert close(beta, 9.43, 0.01) and close(1 / 18.9, z, 0.001) and close(1 / (beta * 18.9), p, 0.0002)
+    a = deg(sdom + z) - deg(sdom + p)
+    assert close(a, -3.7, 0.15)
+    assert close(z / p, beta, 0.15)
+    s = Svg(720, 320, 'The lag pair, zoomed to the origin. The zero at -0.053 and pole at -0.0056 sit almost on top of '
+                      'each other next to the origin. Seen from the dominant pole at -0.331 + 0.586j, far away, their two '
+                      'arrows are nearly parallel: they add only -3.7 degrees, so the locus barely moves. But at s = 0 '
+                      'the pair multiplies the gain by 0.053/0.0056 = 9.4')
+    pl = splane(s, 50, 290, 420, 250, (-0.45, 0.06), (-0.05, 0.68), xt=(-0.4, -0.3, -0.2, -0.1), yt=(0.2, 0.4, 0.586))
+    vec(s, pl, complex(-z, 0), sdom, GREEN)
+    vec(s, pl, complex(-p, 0), sdom, ORANGE)
+    s.circle(pl.X(-z), pl.Y(0), 5, 'white', GREEN)
+    xmark(s, pl.X(-p), pl.Y(0), ORANGE, 5)
+    s.circle(pl.X(sdom.real), pl.Y(sdom.imag), 6, RED)
+    label(s, pl.X(sdom.real) - 8, pl.Y(sdom.imag) - 6, 'dominant pole', RED, 11.5, 'end')
+    label(s, pl.X(-z) - 4, pl.Y(0) + 26, '−0.053', GREEN, 10.5, 'end')
+    label(s, pl.X(-p) + 4, pl.Y(0) + 40, '−0.0056', ORANGE, 10.5, 'end')
+    label(s, 500, 90, 'angle added at the', INK, 12.5, 'start')
+    label(s, 500, 110, 'dominant pole: −3.7°', INK, 12.5, 'start')
+    label(s, 500, 150, 'gain added at s = 0:', INK, 12.5, 'start')
+    label(s, 500, 170, '0.053/0.0056 = 9.4', GREEN, 12.5, 'start')
+    label(s, 500, 215, 'hardly moves the poles,', GREY, 12, 'start', 'normal')
+    label(s, 500, 233, 'multiplies K_v', GREY, 12, 'start', 'normal')
+    s.save('sweep-lag-pair.svg', OUT)
+
+
+def lag_ramp():
+    K0 = 1.06
+    den0 = [1, 3, 2, 0]
+    cl0 = padd(den0, [K0])
+    Kc = 0.97 * K0
+    zc, pc = 0.053, 0.0056
+    den1 = polymul(den0, [1, pc])
+    num1 = [Kc, Kc * zc]
+    cl1 = padd(den1, num1)
+    assert max(r.real for r in roots(cl1)) < 0
+    Kv0, Kv1 = K0 / 2, Kc * zc / (2 * pc)
+    assert close(Kv0, 0.53, 1e-9) and close(Kv1, 4.87, 0.02)
+    ts, y0 = tf_step([K0], cl0, 300, 30000, u=lambda t: t)
+    _, y1 = tf_step(num1, cl1, 300, 30000, u=lambda t: t)
+    e0 = [t - y for t, y in zip(ts, y0)]
+    e1 = [t - y for t, y in zip(ts, y1)]
+    assert close(e0[-1], 1 / Kv0, 0.01) and close(e1[-1], 1 / Kv1, 0.02)
+    s = Svg(720, 310, f'The lag design following a ramp. The error without the lag (grey) settles at 1/K_v = 1/0.53 = '
+                      f'1.89. With the lag (blue), K_v = {Kv1:.2f} and the error ends near 1/{Kv1:.2f} = {1 / Kv1:.2f}, '
+                      f'about nine times smaller. The lag pole is slow, at -0.0056, so the last part of that drop takes a '
+                      f'few hundred seconds')
+    pl = Plot(s, 70, 260, 440, 200, (0, 300), (0, 2.2))
+    pl.axes(xt=(0, 50, 100, 150, 200, 250, 300), yt=(0, 0.2, 1, 1.89), xl='time (s)', yl='ramp error')
+    poly(pl, ts, e0, GREY)
+    poly(pl, ts, e1, BLUE)
+    label(s, pl.X(300), pl.Y(1.89) - 8, 'no lag: 1.89', GREY, 11.5, 'end')
+    label(s, pl.X(300), pl.Y(0.2) - 8, f'with lag: {e1[-1]:.2f}', BLUE, 11.5, 'end')
+    label(s, 530, 100, f'K_v: 0.53 → {Kv1:.2f}', INK, 12.5, 'start')
+    label(s, 530, 140, 'slow tail: the lag pole', GREY, 12, 'start', 'normal')
+    label(s, 530, 158, 'at −0.0056 takes its time', GREY, 12, 'start', 'normal')
+    s.save('sweep-lag-ramp.svg', OUT)
+    return e1[-1], Kv1
+
+
+# ================= 26-28 Frequency response =================
+
+def sine_through():
+    w = 1.0
+    G = 1 / complex(1, w)
+    assert close(abs(G), 0.707, 0.001) and close(deg(G), -45, 1e-9)
+    ts, ys = tf_step([1], [1, 1], 20, 8000, u=lambda t: math.sin(t))
+    ss = lambda t: abs(G) * math.sin(t + math.radians(deg(G)))
+    assert max(abs(y - ss(t)) for t, y in zip(ts, ys) if t > 10) < 1e-3
+    s = Svg(720, 300, 'A sine wave through G = 1/(s + 1) at omega = 1 rad/s. Input (red): size 1. Output (blue): '
+                      'after a short start-up it is a sine of the same frequency, size |G(j1)| = 0.707, shifted later by '
+                      '45 degrees, an eighth of a cycle (0.785 s). G(j1) = 1/(1 + j)')
+    pl = Plot(s, 70, 250, 600, 190, (0, 20), (-1.2, 1.2))
+    pl.axes(xt=(0, 5, 10, 15, 20), yt=(-1, -0.707, 0, 0.707, 1), xl='time (s)')
+    s.line(pl.X(0), pl.Y(0), pl.X(20), pl.Y(0), GREY, 1, '4 3')
+    pl.curve(math.sin, RED, 0, 20, 600, 2)
+    poly(pl, ts, ys, BLUE, 2.5)
+    tpk = 2 * math.pi * 2 + math.pi / 2
+    s.line(pl.X(tpk), pl.Y(1), pl.X(tpk + math.pi / 4), pl.Y(1), PURPLE, 2)
+    label(s, pl.X(tpk + 0.4), pl.Y(1) - 8, '0.785 s later', PURPLE, 11)
+    label(s, pl.X(20), pl.Y(1.12), 'input: size 1', RED, 11.5, 'end')
+    label(s, pl.X(20), pl.Y(-1.0), 'output: size 0.707, 45° behind', BLUE, 11.5, 'end')
+    s.save('sweep-sine-through.svg', OUT)
+
+
+def LL(w, K=1.0):
+    s_ = 1j * w
+    return K / (s_ * (s_ + 1) * (s_ + 2))
+
+
+def s_and_t():
+    ws = [10 ** (-2 + 4 * i / 4000) for i in range(4001)]
+    S = [abs(1 / (1 + LL(w))) for w in ws]
+    T = [abs(LL(w) / (1 + LL(w))) for w in ws]
+    Ms = max(S)
+    vm = min(abs(1 + LL(w)) for w in ws)
+    assert close(Ms, 1 / vm, 1e-9) and close(Ms, 1.57, 0.01) and close(vm, 0.64, 0.005)
+    w0 = 0.7
+    assert abs(1 / (1 + LL(w0)) + LL(w0) / (1 + LL(w0)) - 1) < 1e-12
+    wpk = ws[S.index(Ms)]
+    s = Svg(720, 320, f'S and T for our loop L = 1/(s(s + 1)(s + 2)), sizes against frequency. At low frequency |L| is '
+                      f'large: T is near 1 (tracking) and S near 0 (disturbances rejected). At high frequency it is the '
+                      f'other way round. In between S peaks at M_s = 1.57 near {wpk:.2f} rad/s: there disturbances are '
+                      f'made 57 percent bigger, the price of rejecting them lower down')
+    pl = logplot(s, 70, 260, 440, 200, (0.01, 100), (0, 1.8))
+    frame(pl, yt=(0, 0.5, 1, 1.57), xl='frequency ω (rad/s)', yl='size')
+    logx_ticks(pl, (0.01, 0.1, 1, 10, 100))
+    s.line(pl.X(-2), pl.Y(1), pl.X(2), pl.Y(1), GREY, 1, '4 3')
+    poly(pl, [math.log10(w) for w in ws], T, BLUE)
+    poly(pl, [math.log10(w) for w in ws], S, RED)
+    pl.dot(math.log10(wpk), Ms, RED, 4)
+    label(s, pl.X(math.log10(wpk)) + 6, pl.Y(Ms) - 8, 'M_s = 1.57', RED, 11.5, 'start')
+    label(s, pl.X(-1.6), pl.Y(1) - 8, '|T| ≈ 1', BLUE, 11.5, 'start')
+    label(s, pl.X(-1.6), pl.Y(0) - 8, '|S| ≈ 0', RED, 11.5, 'start')
+    label(s, pl.X(1.9), pl.Y(1) - 8, '|S| ≈ 1', RED, 11.5, 'end')
+    label(s, pl.X(1.9), pl.Y(0) - 8, '|T| ≈ 0', BLUE, 11.5, 'end')
+    label(s, 530, 100, 'blue: T = L/(1 + L)', BLUE, 12.5, 'start')
+    label(s, 530, 125, 'red: S = 1/(1 + L)', RED, 12.5, 'start')
+    label(s, 530, 165, 'S + T = 1 at every ω', INK, 12.5, 'start')
+    label(s, 530, 185, '(as complex numbers)', GREY, 11.5, 'start', 'normal')
+    s.save('sweep-s-and-t.svg', OUT)
+    return wpk
+
+
+def bandwidth():
+    out = {}
+    for K in (0.5, 1.0):
+        ws = [10 ** (-2 + 3 * i / 6000) for i in range(6001)]
+        Tm = [abs(LL(w, K) / (1 + LL(w, K))) for w in ws]
+        wb = next(w for w, t in zip(ws, Tm) if t < 1 / math.sqrt(2))
+        ts, ys = tf_step([K], [1, 3, 2, K], 30, 6000)
+        tr = first_cross(ts, ys, 0.9) - first_cross(ts, ys, 0.1)
+        out[K] = (wb, tr, ws, Tm, ts, ys)
+    wb1, tr1 = out[1.0][:2]
+    wb5, tr5 = out[0.5][:2]
+    assert wb1 > wb5 and tr1 < tr5
+    for K in out:
+        assert 2.1 < out[K][0] * out[K][1] < 2.2          # the rule of thumb says 1.8: only rough
+    s = Svg(780, 320, f'Bandwidth and speed for K/(s(s + 1)(s + 2)) at two gains. Left: the closed-loop size |T|; the '
+                      f'bandwidth is where it falls 3 dB, to 0.707: {wb5:.2f} rad/s for K = 0.5 and {wb1:.2f} rad/s for '
+                      f'K = 1. Right: the step responses; the wider loop rises (10 to 90 percent) in {tr1:.2f} s, the '
+                      f'narrower in {tr5:.2f} s')
+    pl = logplot(s, 60, 260, 300, 200, (0.01, 10), (0, 1.4))
+    frame(pl, yt=(0, 0.707, 1), xl='frequency ω (rad/s)', yl='|T|')
+    logx_ticks(pl, (0.01, 0.1, 1, 10))
+    s.line(pl.X(-2), pl.Y(0.707), pl.X(1), pl.Y(0.707), GREY, 1, '4 3')
+    pr = Plot(s, 450, 260, 300, 200, (0, 30), (0, 1.4))
+    pr.axes(xt=(0, 10, 20, 30), yt=(0, 0.1, 0.9, 1), xl='time (s)', yl='step response')
+    for K, col in ((0.5, ORANGE), (1.0, BLUE)):
+        wb, tr, ws, Tm, ts, ys = out[K]
+        poly(pl, [math.log10(w) for w in ws], Tm, col)
+        pl.dot(math.log10(wb), 0.707, col, 4)
+        poly(pr, ts, ys, col)
+    label(s, pl.X(math.log10(wb5)) - 6, pl.Y(0.707) + 18, f'{wb5:.2f}', ORANGE, 11, 'end')
+    label(s, pl.X(math.log10(wb1)) + 6, pl.Y(0.707) + 18, f'{wb1:.2f}', BLUE, 11, 'start')
+    label(s, pr.X(30), pr.Y(0.4), f'K = 1: rise {tr1:.2f} s', BLUE, 11.5, 'end')
+    label(s, pr.X(30), pr.Y(0.25), f'K = 0.5: rise {tr5:.2f} s', ORANGE, 11.5, 'end')
+    s.save('sweep-bandwidth.svg', OUT)
+    return wb1, tr1, wb5, tr5
+
+
+def closed_loop_peak():
+    zeta, wn = 0.456, 4.39
+    Mp = 1 / (2 * zeta * math.sqrt(1 - zeta ** 2))
+    wp = wn * math.sqrt(1 - 2 * zeta ** 2)
+    wbw = wn * math.sqrt((1 - 2 * zeta ** 2) + math.sqrt(4 * zeta ** 4 - 4 * zeta ** 2 + 2))
+    assert close(Mp, 1.23, 0.005) and close(wp, 3.35, 0.01) and close(wbw, 5.79, 0.01)
+    Tm = lambda w: abs(wn * wn / complex(wn * wn - w * w, 2 * zeta * wn * w))
+    ws = [0.01 * i for i in range(1, 2001)]
+    k = max(range(len(ws)), key=lambda i: Tm(ws[i]))
+    assert close(Tm(ws[k]), Mp, 0.001) and close(ws[k], wp, 0.01)
+    assert close(Tm(wbw), 1 / math.sqrt(2), 1e-3)
+    assert close(math.exp(-math.pi * zeta / math.sqrt(1 - zeta ** 2)), 0.20, 0.005)
+    s = Svg(720, 310, 'The closed-loop frequency response for zeta = 0.456, omega_n = 4.39 rad/s (20 percent overshoot, '
+                      '2 s settling). Its size rises to a peak M_p = 1.23 at omega_p = 3.35 rad/s, then falls through '
+                      '0.707, the -3 dB line, at the bandwidth 5.79 rad/s')
+    pl = Plot(s, 70, 260, 480, 200, (0, 12), (0, 1.4))
+    pl.axes(xt=(0, 2, 4, 6, 8, 10, 12), yt=(0, 0.707, 1, 1.23), xl='frequency ω (rad/s)', yl='|T(jω)|')
+    s.line(pl.X(0), pl.Y(0.707), pl.X(12), pl.Y(0.707), GREY, 1, '4 3')
+    pl.curve(Tm, BLUE, 0.001, 12, 600)
+    pl.dot(wp, Mp, RED)
+    pl.dot(wbw, 0.707, GREEN)
+    label(s, pl.X(wp) + 8, pl.Y(Mp) - 6, 'M_p = 1.23 at 3.35', RED, 11.5, 'start')
+    label(s, pl.X(wbw) + 8, pl.Y(0.707) - 8, 'bandwidth 5.79', GREEN, 11.5, 'start')
+    label(s, 570, 100, 'ζ = 0.456 → 20% over', INK, 12.5, 'start')
+    label(s, 570, 122, 'ω_n = 4.39 → 2 s settle', INK, 12.5, 'start')
+    label(s, 570, 165, 'ζ sets the peak,', GREY, 12, 'start', 'normal')
+    label(s, 570, 183, 'ω_n sets the width', GREY, 12, 'start', 'normal')
+    s.save('sweep-closed-loop-peak.svg', OUT)
+
+
+def gain_for_pm():
+    f = lambda w: -90 - math.degrees(math.atan(w)) - math.degrees(math.atan(w / 2)) + 135
+    lo, hi = 0.1, 2.0
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        if f(lo) * f(mid) <= 0:
+            hi = mid
+        else:
+            lo = mid
+    wc = lo
+    assert close(wc, 0.562, 0.001)
+    K = 1 / abs(LL(wc))
+    assert close(K, 1.34, 0.005) and close(6 / K, 4.48, 0.01) and close(20 * math.log10(6 / K), 13.0, 0.05)
+    s = Svg(720, 380, 'Choosing K for a 45 degree phase margin on K/(s(s + 1)(s + 2)). Bottom: the phase, which gain '
+                      'never changes, is -135 degrees at 0.562 rad/s, so that must become the crossover. Top: with K = 1 '
+                      'the size there is 0.747 (-2.5 dB); raising K to 1/0.747 = 1.34 lifts the whole curve by 2.5 dB so '
+                      'it crosses 0 dB at 0.562. Gain margin is then 6/1.34 = 4.48, 13.0 dB')
+    pm = logplot(s, 80, 170, 440, 130, (0.05, 5), (-40, 30))
+    frame(pm, yt=(-40, -20, 0, 20), yl='size (dB)')
+    logx_ticks(pm, (0.1, 0.562, 1, 5))
+    s.line(pm.X(math.log10(0.05)), pm.Y(0), pm.X(math.log10(5)), pm.Y(0), GREY, 1, '4 3')
+    logcurve(pm, lambda w: 20 * math.log10(abs(LL(w))), 0.05, 5, GREY, dash='6 4')
+    logcurve(pm, lambda w: 20 * math.log10(abs(LL(w, K))), 0.05, 5, BLUE)
+    pm.dot(math.log10(wc), 0, BLUE, 4)
+    pm.dot(math.log10(wc), 20 * math.log10(abs(LL(wc))), GREY, 4)
+    label(s, pm.X(math.log10(5)), pm.Y(22), 'grey: K = 1 · blue: K = 1.34', INK, 11.5, 'end')
+    pp = logplot(s, 80, 340, 440, 130, (0.05, 5), (-260, -80))
+    frame(pp, yt=(-90, -135, -180, -225), xl='frequency ω (rad/s)', yl='phase (°)')
+    logx_ticks(pp, (0.1, 0.562, 1, 5))
+    s.line(pp.X(math.log10(0.05)), pp.Y(-135), pp.X(math.log10(5)), pp.Y(-135), GREY, 1, '4 3')
+    s.line(pp.X(math.log10(0.05)), pp.Y(-180), pp.X(math.log10(5)), pp.Y(-180), RED, 1, '4 3')
+    logcurve(pp, lambda w: deg(LL(w)) - (360 if deg(LL(w)) > 0 else 0), 0.05, 5, PURPLE)
+    pp.dot(math.log10(wc), -135, PURPLE, 4)
+    s.line(pm.X(math.log10(wc)), pm.y0 - pm.h, pm.X(math.log10(wc)), pp.y0, ORANGE, 1, '3 3')
+    label(s, 545, 110, 'at 0.562 rad/s:', INK, 12.5, 'start')
+    label(s, 545, 132, 'phase −135° → PM 45°', PURPLE, 12.5, 'start')
+    label(s, 545, 154, 'K = 1 size 0.747', GREY, 12.5, 'start')
+    label(s, 545, 176, 'so K = 1/0.747 = 1.34', BLUE, 12.5, 'start')
+    label(s, 545, 230, 'GM = 6/1.34 = 4.48', INK, 12.5, 'start')
+    label(s, 545, 252, '= 13.0 dB', INK, 12.5, 'start')
+    s.save('sweep-gain-for-pm.svg', OUT)
+
+
+# ================= 29 Nyquist 1 =================
+
+def nyq_curve(f, w0=0.05, w1=50, n=1500):
+    ws = [w0 * (w1 / w0) ** (i / n) for i in range(n + 1)]
+    return [f(w) for w in ws]
+
+
+def nyquist_two_gains():
+    for K, Z in ((1, 0), (10, 2)):
+        rts = roots([1, 3, 2, K])
+        assert sum(1 for r in rts if r.real > 0) == Z
+    assert close(LL(math.sqrt(2), 10).real, -10 / 6, 1e-9)
+    s = Svg(780, 350, 'Counting encirclements. Our loop K/(s(s + 1)(s + 2)), with P = 0 open-loop poles on the right, '
+                      'drawn for positive (solid) and negative (dashed) frequency. Left, K = 1: the curve crosses the '
+                      'negative real axis at -0.167, to the right of -1, and never goes round it: N = 0, so Z = 0, stable. '
+                      'Right, K = 10: it crosses at -1.67, left of -1, and goes round -1 twice clockwise: N = 2, so '
+                      'Z = 2 poles on the right, unstable')
+    for k, (K, xr, yr, title, col) in enumerate(((1, (-1.6, 0.4), (-1, 1), 'K = 1: N = 0, Z = 0, stable', GREEN),
+                                                 (10, (-3, 0.6), (-1.8, 1.8), 'K = 10: N = 2, Z = 2, unstable', RED))):
+        x0 = 50 + k * 390
+        pl = Plot(s, x0, 310, 310, 250, xr, yr)
+        s.line(x0, pl.Y(0), x0 + 310, pl.Y(0), INK, 1.2)
+        s.line(pl.X(0), 310, pl.X(0), 60, INK, 1.2)
+        pts = nyq_curve(lambda w: LL(w, K))
+        inside = [z for z in pts if xr[0] <= z.real <= xr[1] and yr[0] <= z.imag <= yr[1]]
+        poly(pl, [z.real for z in inside], [z.imag for z in inside], col, 2.3)
+        poly(pl, [z.real for z in inside], [-z.imag for z in inside], col, 1.6, '6 4')
+        s.circle(pl.X(-1), pl.Y(0), 5, INK)
+        label(s, pl.X(-1), pl.Y(0) + 18, '−1', INK, 12)
+        cross = -K / 6
+        pl.dot(cross, 0, PURPLE, 4)
+        label(s, pl.X(cross), pl.Y(0) - 10, f'{cross:.3g}', PURPLE, 11)
+        label(s, x0 + 155, 45, title, col, 13)
+        label(s, x0 + 155, 335, '−1 outside the loop the curve makes' if K == 1 else '−1 inside the loop the curve makes',
+              col, 12)
+    s.save('sweep-nyquist-two-gains.svg', OUT)
+
+
+def margins_lie():
+    num, den = [0.3, 0.3], [1, 0.5, 1, 0]
+    Lf = lambda w: peval(num, 1j * w) / peval(den, 1j * w)
+    assert max(r.real for r in roots(padd(den, num))) < 0
+    ws = [10 ** (-2 + 4 * i / 40000) for i in range(40001)]
+    vals = [Lf(w) for w in ws]
+    gms = [1 / abs(a.real) for a, b in zip(vals, vals[1:]) if a.imag * b.imag < 0 and a.real < 0]
+    pms = [180 - abs(deg(a)) for a, b in zip(vals, vals[1:]) if (abs(a) - 1) * (abs(b) - 1) < 0]
+    k = min(range(len(vals)), key=lambda i: abs(1 + vals[i]))
+    vm = abs(1 + vals[k])
+    assert len(gms) == 1 and close(gms[0], 3.33, 0.01) and close(20 * math.log10(gms[0]), 10.5, 0.05)
+    assert len(pms) == 1 and close(pms[0], 98.1, 0.2)
+    assert close(vm, 0.48, 0.005) and close(1 / vm, 2.10, 0.01)
+    ours = min(abs(1 + LL(w)) for w in ws)
+    assert close(ours, 0.64, 0.005)
+    near = vals[k]
+    s = Svg(720, 360, 'Margins can lie. The loop 0.3(s + 1)/(s(s² + 0.5s + 1)) has a gain margin of 3.33 (10.5 dB) and '
+                      'a phase margin of 98 degrees, both well past the targets. Yet its curve swings in to 0.48 from -1, '
+                      'between the two places the margins measure, closer than our loop gets (0.64) with only 53 degrees '
+                      'of phase margin. M_s = 1/0.48 = 2.1')
+    pl = Plot(s, 60, 320, 380, 280, (-2.2, 0.8), (-2.2, 0.6))
+    s.line(60, pl.Y(0), 440, pl.Y(0), INK, 1.2)
+    s.line(pl.X(0), 320, pl.X(0), 40, INK, 1.2)
+    s.add(f'<circle cx="{pl.X(0):.1f}" cy="{pl.Y(0):.1f}" r="{pl.X(1) - pl.X(0):.1f}" fill="none" stroke="{GREY}" '
+          f'stroke-dasharray="4 3"/>')
+    inside = [z for z in vals if -2.2 <= z.real <= 0.8 and -2.2 <= z.imag <= 0.6]
+    poly(pl, [z.real for z in inside], [z.imag for z in inside], BLUE, 2.5)
+    s.circle(pl.X(-1), pl.Y(0), 5, INK)
+    label(s, pl.X(-1) - 4, pl.Y(0) - 8, '−1', INK, 12, 'end')
+    s.line(pl.X(-1), pl.Y(0), pl.X(near.real), pl.Y(near.imag), RED, 2.5)
+    label(s, pl.X((near.real - 1) / 2) - 4, pl.Y(near.imag / 2) + 18, '0.48', RED, 12.5, 'end')
+    pl.dot(-1 / gms[0], 0, PURPLE, 4)
+    label(s, pl.X(-1 / gms[0]) + 4, pl.Y(0) - 10, 'GM: crosses at −0.30', PURPLE, 11, 'start')
+    label(s, 470, 80, 'gain margin 10.5 dB ✓', GREEN, 12.5, 'start')
+    label(s, 470, 104, 'phase margin 98° ✓', GREEN, 12.5, 'start')
+    label(s, 470, 128, 'closest to −1: 0.48 ✗', RED, 12.5, 'start')
+    label(s, 470, 175, 'our loop, PM only 53°,', GREY, 12, 'start', 'normal')
+    label(s, 470, 193, 'stays 0.64 away', GREY, 12, 'start', 'normal')
+    label(s, 470, 240, 'M_s = 1/0.48 = 2.1', INK, 12.5, 'start')
+    label(s, 470, 262, 'dashed: the unit circle', GREY, 11.5, 'start', 'normal')
+    s.save('sweep-margins-lie.svg', OUT)
+
+
+def ms_circle():
+    Ms = 2.0
+    r = 1 / Ms
+    gm = Ms / (Ms - 1)
+    pm = math.degrees(2 * math.asin(1 / (2 * Ms)))
+    assert gm == 2 and close(pm, 28.96, 0.01)
+    # the circle of radius r about -1 meets the unit circle where the angle from the negative real axis is pm
+    pt = complex(-math.cos(math.radians(pm)), -math.sin(math.radians(pm)))
+    assert close(abs(pt + 1), r, 1e-9)
+    s = Svg(780, 360, 'What M_s = 2 guarantees. The curve must stay outside the red circle of radius 1/M_s = 0.5 around '
+                      '-1. So it cannot cross the negative real axis left of -0.5: gain margin at least 2 (6 dB). And it '
+                      'cannot cross the unit circle within 29 degrees of the negative real axis, where the red circle '
+                      'meets it: phase margin at least 2 asin(1/4) = 29 degrees')
+    pl = Plot(s, 60, 330, 380, 300, (-2.0, 0.6), (-1.4, 0.8))
+    s.line(60, pl.Y(0), 440, pl.Y(0), INK, 1.2)
+    s.line(pl.X(0), 330, pl.X(0), 30, INK, 1.2)
+    rr = pl.X(1) - pl.X(0)
+    s.add(f'<circle cx="{pl.X(0):.1f}" cy="{pl.Y(0):.1f}" r="{rr:.1f}" fill="none" stroke="{GREY}" stroke-dasharray="4 3"/>')
+    s.add(f'<circle cx="{pl.X(-1):.1f}" cy="{pl.Y(0):.1f}" r="{rr * r:.1f}" fill="{RED}" fill-opacity="0.12" '
+          f'stroke="{RED}" stroke-width="2"/>')
+    s.circle(pl.X(-1), pl.Y(0), 4, INK)
+    label(s, pl.X(-1), pl.Y(0) + 18, '−1', INK, 12)
+    pl.dot(-0.5, 0, PURPLE, 5)
+    label(s, pl.X(-0.5) + 4, pl.Y(0) - 10, '−0.5 → GM ≥ 2', PURPLE, 11.5, 'start')
+    pl.dot(pt.real, pt.imag, ORANGE, 5)
+    s.line(pl.X(0), pl.Y(0), pl.X(pt.real), pl.Y(pt.imag), ORANGE, 1.6)
+    label(s, pl.X(pt.real) + 8, pl.Y(pt.imag) + 18, '29° → PM ≥ 29°', ORANGE, 11.5, 'start')
+    label(s, pl.X(-1), pl.Y(0.62), 'radius 1/M_s = 0.5', RED, 12)
+    label(s, 530, 90, 'M_s = 2', INK, 13, 'start')
+    label(s, 530, 120, 'GM ≥ M_s/(M_s − 1) = 2', PURPLE, 12.5, 'start')
+    label(s, 530, 145, 'PM ≥ 2 asin(1/(2M_s)) = 29°', ORANGE, 12.5, 'start')
+    label(s, 530, 195, 'stay out of the red', GREY, 12, 'start', 'normal')
+    label(s, 530, 213, 'and both margins follow', GREY, 12, 'start', 'normal')
+    s.save('sweep-ms-circle.svg', OUT)
+
+
 if __name__ == '__main__':
     for fn in (car_model, analogy, laplace_map,
                rlc_step, mesh_current, opamp_pi, loading,
@@ -1358,6 +2233,11 @@ if __name__ == '__main__':
                feedback_moves_poles, routh_free_check, routh_column_K, routh_K_responses,
                routh_special_roots, param_T,
                type0_vs_type1, three_inputs, gain_design,
-               nonunity_equiv, negative_error, disturbance_loop, disturbance_response):
+               nonunity_equiv, negative_error, disturbance_loop, disturbance_response,
+               pid_terms, d_noise, d_kick, lambda_vs_zn, setpoint_weighting,
+               rl_conditions, rl_rules, rl_test_point, rl_gain_at_point, rl_departure,
+               lead_angle, lead_design, lag_pair, lag_ramp,
+               sine_through, s_and_t, bandwidth, closed_loop_peak, gain_for_pm,
+               nyquist_two_gains, margins_lie, ms_circle):
         fn()
     print('all numbers check out')

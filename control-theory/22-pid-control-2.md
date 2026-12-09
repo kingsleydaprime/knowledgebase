@@ -96,6 +96,13 @@ Same plant, asking for $\lambda = 6$ s: $K_p = 10/(2 \times 9) = 0.56$ and $T_i 
 
 The appeal is that $\lambda$ means something physical: "I want this loop to settle in about 30 seconds" instead of a bare number. A larger $\lambda$ is slower and more robust. When you have a model, this is the recommended default.
 
+## Seeing lambda against Ziegler–Nichols
+<!-- bite: f1ccfa35-4c45-4704-aadc-dc0d8404deaf -->
+
+![The plant 2e^(-3s)/(10s + 1) after a unit setpoint step. Ziegler-Nichols PID, Kp = 2, Ti = 6 s, Td = 1.5 s: 49 percent overshoot and ringing. Lambda PI with lambda = 6 s, Kp = 0.56, Ti = 10 s: a smooth rise with no overshoot, within 2 percent by 24 s](images/sweep-lambda-vs-zn.svg)
+
+Both tunings on the same plant, simulated. The Ziegler–Nichols gains (red) shoot up to 1.49 and ring before settling. That's even more than the "roughly 25%" warning: the recipe aims for swings that die quickly, and a setpoint step on this plant overshoots by more. The lambda PI (green) rises smoothly, never overshoots, and is within 2% by 24 s. Slower to start, calmer all the way.
+
 ## Setpoint weighting
 <!-- bite: c7119227-976e-4aa4-9bde-2d3cf4d932f3 -->
 
@@ -104,6 +111,13 @@ One more knob, because following the setpoint and rejecting disturbances want di
 $$u = K_p(\beta r - y) + K_i\int(r - y)\,dt - K_d\frac{dy}{dt}$$
 
 $\beta$ is between 0 and 1. With $\beta = 1$ this is the standard PID; with $\beta = 0$ the P term only sees the measurement. Tune the gains for disturbance rejection (usually what matters), then lower $\beta$ to soften the setpoint response, without retuning anything.
+
+## Seeing β at work
+<!-- bite: a7546286-cc3e-4235-a60d-b42e466e0763 -->
+
+![The Ziegler-Nichols PID with three values of beta. Setpoint step at 0 s, a load pushing the plant down at 60 s. Beta = 1: 49 percent overshoot; 0.5: 10 percent; 0: 5 percent. After 60 s the three curves lie on top of each other, a dip of 0.13 for every beta](images/sweep-setpoint-weighting.svg)
+
+The aggressive Ziegler–Nichols gains, kept as they are, with three values of $\beta$. Before 60 s, the setpoint step: $\beta = 1$ overshoots by 49%, $\beta = 0.5$ by 10%, $\beta = 0$ by 5%. At 60 s a load knocks the output down, and from there the three curves are one: the same dip of 0.13 and the same recovery. $\beta$ only softened the setpoint response, which is exactly what it's for.
 
 ## Implementation: the car as a program
 <!-- bite: 419176b0-550b-473c-8018-3805ca42bc1a -->

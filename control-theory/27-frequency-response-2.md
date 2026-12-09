@@ -44,6 +44,13 @@ Where $|L| \gg 1$: $T \approx 1$ and $S \approx 0$, so good tracking and good di
 
 And $S + T = 1$ is the trap you can't escape: **you cannot make both small at the same frequency.** Rejecting disturbances at a frequency means following sensor noise at that frequency too.
 
+## Seeing S and T
+<!-- bite: 296caacb-fd9d-4e3e-b7f0-207602882a80 -->
+
+![S and T for our loop L = 1/(s(s + 1)(s + 2)) against frequency. At low frequency T is near 1 and S near 0; at high frequency the other way round. In between S peaks at M_s = 1.57 near 0.73 rad/s](images/sweep-s-and-t.svg)
+
+Our loop's $|S|$ and $|T|$ across frequency. On the left, where $|L|$ is big, $T \approx 1$ and $S \approx 0$: references are followed, disturbances crushed. On the right it flips. In the middle is the price: $|S|$ climbs to 1.57 near 0.73 rad/s, so disturbances at that frequency come out 57% bigger than with no control at all. Lesson 29 meets this number again.
+
 ## The shape to aim for
 <!-- bite: 46fb3066-4dd0-422d-8fbd-d77005ca55ab -->
 
@@ -67,6 +74,13 @@ And higher bandwidth costs you:
 1. **More noise gets through**: you're following frequencies where the signal is mostly noise.
 2. **More actuator effort**, so the actuator saturates sooner.
 3. **Less robustness**, because high frequencies are exactly where your model is worst.
+
+## Seeing bandwidth buy speed
+<!-- bite: 49934786-3e0a-42f4-ada4-05c575d07952 -->
+
+![K/(s(s + 1)(s + 2)) at two gains. Left: the closed-loop size; the bandwidth, where it falls to 0.707, is 0.38 rad/s for K = 0.5 and 0.80 rad/s for K = 1. Right: step responses; the wider loop rises from 10 to 90 percent in 2.68 s, the narrower in 5.67 s](images/sweep-bandwidth.svg)
+
+Our loop at two gains. Left: where each closed loop's size falls to 0.707, its bandwidth: 0.38 rad/s at $K = 0.5$, 0.80 at $K = 1$. Right: the step responses. About twice the bandwidth gives about twice the speed: rise times of 5.67 s and 2.68 s. The rule $1.8/\omega_b$ is rough here: it gives 2.26 s for $K = 1$, against the real 2.68 s. Use it to guess, not to sign off.
 
 ## The hard limits on bandwidth
 <!-- bite: 6961aa41-c11d-4021-84d9-53e6bdd5a837 -->

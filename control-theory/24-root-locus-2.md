@@ -49,6 +49,13 @@ The course notes' example: is $s = -3 + 4j$ on the locus of $\dfrac{K(s + 1)}{s(
 
 Sum: $116.57 - 126.87 - 104.04 = -114.34°$. Not $\pm180°$, so the point is **not** on the locus, and no gain will put a closed-loop pole there.
 
+## Seeing the test
+<!-- bite: f9d2ed2d-cb09-4a3b-b4f0-d0ee5381a9fd -->
+
+![Testing s = -3 + 4j on the locus of K(s + 1)/(s(s + 2)): arrows from the zero at -1, angle 116.57 degrees, and from the poles at 0, 126.87, and -2, 104.04. 116.57 - 126.87 - 104.04 = -114.34 degrees, not 180, so the point is not on the locus](images/sweep-rl-test-point.svg)
+
+The three arrows of the worked test, drawn from the zero (circle) and the two poles (crosses) to the point. Zero angles count plus, pole angles minus, and the total is $-114.34°$. A point on the locus would give $\pm 180°$, so no gain puts a pole at $-3 + 4j$.
+
 ## Finding the gain at a point
 <!-- bite: 1fd24508-1afe-4c7a-a392-4530d1c9a6c4 -->
 
@@ -57,6 +64,13 @@ For a point that *is* on the locus, the magnitude condition gives the gain that 
 $$K = \frac{\prod|s + p_j|}{\prod|s + z_i|} = \frac{\text{product of distances to the poles}}{\text{product of distances to the zeros}}$$
 
 Worked: for $\dfrac{K}{s(s + 4)(s + 6)}$, the line of $\zeta = 0.358$ (30% overshoot) crosses the locus at $s = -1.006 + 2.627j$. The distances to the poles at $0$, $-4$ and $-6$ multiply to 63.2, so $K = 63.2$, with no zeros to divide by. This is the starting point of the lead design example in the next lesson.
+
+## Seeing the gain from the distances
+<!-- bite: 3e7c3785-0e3e-4043-b3fd-a7d868b2cc87 -->
+
+![The locus of K/(s(s + 4)(s + 6)), grey, and the zeta = 0.358 line, dashed, crossing it at -1.006 + 2.627j. Lines from the poles at 0, -4 and -6 to that point have lengths 2.81, 3.98 and 5.64, and their product is K = 63.2](images/sweep-rl-gain-at-point.svg)
+
+The worked example, drawn. The grey dots are the locus, computed, and the dashed line is $\zeta = 0.358$; where they cross is the pole the design wants. Measure the three coloured lines from the poles to that point and multiply: $2.81 \times 3.98 \times 5.64 = 63.2$. With no zeros there is nothing to divide by, so $K = 63.2$.
 
 ## Departure and arrival angles
 <!-- bite: f1bccfa0-75ff-4946-88bc-91e8b854548c -->
@@ -67,10 +81,17 @@ $$\theta_D = 180° + \sum\angle(\text{from zeros}) - \sum\angle(\text{from the o
 
 with the angles measured to the complex pole. The **angle of arrival** at a complex zero works the same way, with the roles of poles and zeros swapped and the sign flipped.
 
+## Seeing a departure angle
+<!-- bite: b989fee2-c6fe-43f9-8bb0-32730ecc378f -->
+
+![The departure angle for K(s + 2)/(s² + 2s + 3): poles at -1 plus or minus 1.414j, zero at -2. From the zero to the upper pole the angle is 54.74 degrees; from the other pole, 90. The branch leaves at 180 + 54.74 - 90 = 144.74 degrees, up and to the left, and follows a circle of radius 1.73 round the zero](images/sweep-rl-departure.svg)
+
+The worked example in the next bite, drawn. The green arrow comes from the zero, the blue one from the other pole; the red arrow is the direction the branch leaves in, 144.74°. The grey dots are the true locus, computed: it leaves up and to the left, then swings round in a circle about the zero and comes down to the real axis.
+
 ## Worked: a departure angle
 <!-- bite: 787f7080-fe8c-40da-ab98-8c8d576c0341 -->
 
-$G(s)H(s) = \dfrac{K(s + 2)}{s^2 + 2s + 3}$, with poles at $-1 \pm j\sqrt2$ and a zero at $-2$. Find the departure angle from the upper pole. Predict before reading on: will the branch leave going left or right?
+$G(s)H(s) = \dfrac{K(s + 2)}{s^2 + 2s + 3}$, with poles at $-1 \pm j\sqrt2$ and a zero at $-2$. Find the departure angle from the upper pole.
 
 1. From the zero at $-2$ to the pole: vector $1 + j\sqrt2$, angle 54.74°.
 2. From the other pole, $-1 - j\sqrt2$, to this one: vector $2j\sqrt2$, straight up, angle 90°.

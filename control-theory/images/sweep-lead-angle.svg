@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img">
+<title>Why a lead compensator leads. Its zero (at -3) is nearer the origin than its pole (at -12). Seen from a point above the axis, here -2 + 4j, the arrow from the zero is steep (75.96 degrees) and the arrow from the pole is shallow (21.80). Zero angles add and pole angles subtract, so the compensator adds 54.16 degrees there</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="440.0" y="40.0" width="30.0" height="250.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.06"/>
+<rect x="50.0" y="40.0" width="390.0" height="250.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.05"/>
+<line x1="50.0" y1="266.4" x2="470.0" y2="266.4" stroke="#1f2933" stroke-width="1.3"/>
+<line x1="440.0" y1="290.0" x2="440.0" y2="40.0" stroke="#1f2933" stroke-width="1.3"/>
+<line x1="80.0" y1="262.4" x2="80.0" y2="270.4" stroke="#1f2933" stroke-width="1"/>
+<text x="80.0" y="283.4" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-12</text>
+<line x1="170.0" y1="262.4" x2="170.0" y2="270.4" stroke="#1f2933" stroke-width="1"/>
+<text x="170.0" y="283.4" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-9</text>
+<line x1="260.0" y1="262.4" x2="260.0" y2="270.4" stroke="#1f2933" stroke-width="1"/>
+<text x="260.0" y="283.4" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-6</text>
+<line x1="350.0" y1="262.4" x2="350.0" y2="270.4" stroke="#1f2933" stroke-width="1"/>
+<text x="350.0" y="283.4" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-3</text>
+<line x1="436.0" y1="172.1" x2="444.0" y2="172.1" stroke="#1f2933" stroke-width="1"/>
+<text x="433.0" y="176.1" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2j</text>
+<line x1="436.0" y1="77.7" x2="444.0" y2="77.7" stroke="#1f2933" stroke-width="1"/>
+<text x="433.0" y="81.7" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4j</text>
+<text x="468.0" y="260.4" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Re</text>
+<text x="446.0" y="52.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Im</text>
+<line x1="350.0" y1="266.4" x2="380.0" y2="77.7" stroke="#059669" stroke-width="2"/>
+<line x1="380.0" y1="77.7" x2="374.9" y2="85.1" stroke="#059669" stroke-width="2"/>
+<line x1="380.0" y1="77.7" x2="382.6" y2="86.4" stroke="#059669" stroke-width="2"/>
+<line x1="80.0" y1="266.4" x2="380.0" y2="77.7" stroke="#f59e0b" stroke-width="2"/>
+<line x1="380.0" y1="77.7" x2="371.1" y2="78.7" stroke="#f59e0b" stroke-width="2"/>
+<line x1="380.0" y1="77.7" x2="375.2" y2="85.4" stroke="#f59e0b" stroke-width="2"/>
+<circle cx="350.0" cy="266.4" r="6" fill="white" stroke="#059669"/>
+<line x1="74.0" y1="260.4" x2="86.0" y2="272.4" stroke="#f59e0b" stroke-width="2.5"/>
+<line x1="74.0" y1="272.4" x2="86.0" y2="260.4" stroke="#f59e0b" stroke-width="2.5"/>
+<circle cx="380.0" cy="77.7" r="6" fill="#dc2626" stroke="none"/>
+<text x="390.0" y="71.7" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">−2 + 4j</text>
+<text x="350.0" y="288.4" font-size="11" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">zero −3</text>
+<text x="80.0" y="288.4" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">pole −12</text>
+<text x="500.0" y="90.0" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">zero: +75.96°</text>
+<text x="500.0" y="116.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">pole: −21.80°</text>
+<line x1="500.0" y1="130.0" x2="700.0" y2="130.0" stroke="#6b7280" stroke-width="1"/>
+<text x="500.0" y="155.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">net: +54.16° of lead</text>
+<text x="500.0" y="200.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">zero nearer the origin</text>
+<text x="500.0" y="218.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">→ steeper → positive net</text>
+</svg>

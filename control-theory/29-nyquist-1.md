@@ -54,6 +54,13 @@ $$\boxed{N = Z - P}$$
 
 You need $Z = 0$, so in words: **the closed loop is stable exactly when the curve goes around −1 anticlockwise $P$ times.**
 
+## Seeing encirclements
+<!-- bite: 2149e702-a0ea-407f-b936-29d7b597828d -->
+
+![Our loop K/(s(s + 1)(s + 2)), with P = 0, for positive frequency, solid, and negative frequency, dashed. Left, K = 1: it crosses the negative real axis at -0.167, right of -1, and -1 is outside the loop the curve makes: N = 0, Z = 0, stable. Right, K = 10: it crosses at -1.67, left of -1, and -1 is inside: N = 2, Z = 2, unstable](images/sweep-nyquist-two-gains.svg)
+
+Our loop has no unstable poles of its own, so $P = 0$ and stability needs $N = 0$. The solid curve is positive frequency, the dashed one its mirror image for negative frequency. Left, $K = 1$: the two halves meet at $-0.167$, and −1 is outside the loop they make: $N = 0$, stable. Right, $K = 10$: everything is ten times bigger, they meet at $-1.67$, and now −1 is inside: the curve goes round it twice clockwise, $N = 2$, so $Z = 2$ closed-loop poles on the right. Routh agrees: $K = 10$ is past $K_u = 6$.
+
 ## The two cases in practice
 <!-- bite: 89540c83-fe8e-4ed5-8be9-ef39b0b17cf9 -->
 
@@ -94,6 +101,13 @@ $$M_s = \max_\omega \left|\frac{1}{1 + L(j\omega)}\right| = \frac{1}{\text{short
 
 So $M_s$ is one over the vector margin, and one number captures the closest approach from any direction. Our loop has $M_s = 1/0.64 = 1.57$.
 
+## Seeing margins lie
+<!-- bite: 3b5510ab-e3a7-4e19-9f00-a55d7bb6176a -->
+
+![The loop 0.3(s + 1)/(s(s² + 0.5s + 1)) has a gain margin of 10.5 dB and a phase margin of 98 degrees, yet its curve swings in to 0.48 from -1, closer than our loop gets, 0.64, with only 53 degrees of phase margin. M_s = 1/0.48 = 2.1](images/sweep-margins-lie.svg)
+
+A real loop that does it: $0.3(s + 1)/\big(s(s^2 + 0.5s + 1)\big)$, with a lightly damped resonance. Its gain margin is 10.5 dB and its phase margin 98°, both well past the targets. But the resonance swings the curve in towards −1 between the two places the margins look, and the closest approach is 0.48 (red). Our running loop has only 53° of phase margin, yet stays 0.64 away. By $M_s$, the "better" loop is the worse one: 2.1 against 1.57.
+
 ## What a good $M_s$ guarantees
 <!-- bite: 9eb4205d-72a4-45f3-9a8b-222633872bc9 -->
 
@@ -102,6 +116,13 @@ So $M_s$ is one over the vector margin, and one number captures the closest appr
 $$GM \geq \frac{M_s}{M_s - 1}, \qquad PM \geq 2\sin^{-1}\frac{1}{2M_s}$$
 
 With $M_s = 2$ that's GM of at least 2 (6 dB) and PM of at least 29°. But it doesn't work the other way: **a good $M_s$ guarantees good classical margins; good classical margins don't guarantee a good $M_s$.** If you check only one robustness number, check this one.
+
+## Seeing the sensitivity circle
+<!-- bite: 77e7fdf2-20d0-4773-83d3-444068dd3787 -->
+
+![For M_s = 2 the curve must stay outside the red circle of radius 0.5 around -1. So it cannot cross the negative real axis left of -0.5, a gain margin of at least 2, and it cannot cross the unit circle within 29 degrees of the negative real axis, a phase margin of at least 29 degrees](images/sweep-ms-circle.svg)
+
+Why the guarantee only goes one way. $M_s = 2$ says the curve stays outside the red circle of radius 0.5 around −1. Then it can't cross the negative real axis left of −0.5, so the gain margin is at least 2. And it can't cross the dashed unit circle inside the red circle, which reaches 29° either side of the negative real axis, so the phase margin is at least 29°. The other way fails because the margins only guard those two crossing points, and the curve can sneak into the red circle anywhere else.
 
 ## Common pitfalls
 <!-- bite: 9bcfccba-4d17-4c5b-b18b-98746235008e -->

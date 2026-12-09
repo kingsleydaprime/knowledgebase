@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img">
+<title>The lag pair, zoomed to the origin. The zero at -0.053 and pole at -0.0056 sit almost on top of each other next to the origin. Seen from the dominant pole at -0.331 + 0.586j, far away, their two arrows are nearly parallel: they add only -3.7 degrees, so the locus barely moves. But at s = 0 the pair multiplies the gain by 0.053/0.0056 = 9.4</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="420.6" y="40.0" width="49.4" height="250.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.06"/>
+<rect x="50.0" y="40.0" width="370.6" height="250.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.05"/>
+<line x1="50.0" y1="272.9" x2="470.0" y2="272.9" stroke="#1f2933" stroke-width="1.3"/>
+<line x1="420.6" y1="290.0" x2="420.6" y2="40.0" stroke="#1f2933" stroke-width="1.3"/>
+<line x1="91.2" y1="268.9" x2="91.2" y2="276.9" stroke="#1f2933" stroke-width="1"/>
+<text x="91.2" y="289.9" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-0.4</text>
+<line x1="173.5" y1="268.9" x2="173.5" y2="276.9" stroke="#1f2933" stroke-width="1"/>
+<text x="173.5" y="289.9" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-0.3</text>
+<line x1="255.9" y1="268.9" x2="255.9" y2="276.9" stroke="#1f2933" stroke-width="1"/>
+<text x="255.9" y="289.9" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-0.2</text>
+<line x1="338.2" y1="268.9" x2="338.2" y2="276.9" stroke="#1f2933" stroke-width="1"/>
+<text x="338.2" y="289.9" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-0.1</text>
+<line x1="416.6" y1="204.4" x2="424.6" y2="204.4" stroke="#1f2933" stroke-width="1"/>
+<text x="413.6" y="208.4" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.2j</text>
+<line x1="416.6" y1="135.9" x2="424.6" y2="135.9" stroke="#1f2933" stroke-width="1"/>
+<text x="413.6" y="139.9" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.4j</text>
+<line x1="416.6" y1="72.2" x2="424.6" y2="72.2" stroke="#1f2933" stroke-width="1"/>
+<text x="413.6" y="76.2" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.586j</text>
+<text x="468.0" y="266.9" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Re</text>
+<text x="426.6" y="52.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Im</text>
+<line x1="376.9" y1="272.9" x2="148.0" y2="72.2" stroke="#059669" stroke-width="2"/>
+<line x1="148.0" y1="72.2" x2="151.5" y2="80.5" stroke="#059669" stroke-width="2"/>
+<line x1="148.0" y1="72.2" x2="156.7" y2="74.6" stroke="#059669" stroke-width="2"/>
+<line x1="416.0" y1="272.9" x2="148.0" y2="72.2" stroke="#f59e0b" stroke-width="2"/>
+<line x1="148.0" y1="72.2" x2="152.1" y2="80.2" stroke="#f59e0b" stroke-width="2"/>
+<line x1="148.0" y1="72.2" x2="156.8" y2="73.9" stroke="#f59e0b" stroke-width="2"/>
+<circle cx="376.9" cy="272.9" r="5" fill="white" stroke="#059669"/>
+<line x1="411.0" y1="267.9" x2="421.0" y2="277.9" stroke="#f59e0b" stroke-width="2.5"/>
+<line x1="411.0" y1="277.9" x2="421.0" y2="267.9" stroke="#f59e0b" stroke-width="2.5"/>
+<circle cx="148.0" cy="72.2" r="6" fill="#dc2626" stroke="none"/>
+<text x="140.0" y="66.2" font-size="11.5" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">dominant pole</text>
+<text x="372.9" y="298.9" font-size="10.5" fill="#059669" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">−0.053</text>
+<text x="420.0" y="312.9" font-size="10.5" fill="#f59e0b" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">−0.0056</text>
+<text x="500.0" y="90.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">angle added at the</text>
+<text x="500.0" y="110.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">dominant pole: −3.7°</text>
+<text x="500.0" y="150.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">gain added at s = 0:</text>
+<text x="500.0" y="170.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.053/0.0056 = 9.4</text>
+<text x="500.0" y="215.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">hardly moves the poles,</text>
+<text x="500.0" y="233.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">multiplies K_v</text>
+</svg>

@@ -58,6 +58,13 @@ The zero is nearer the origin than the pole: the zero "leads". Its net angle at 
 3. Choose the zero, and place the pole so that (zero's angle) $-$ (pole's angle) $= \theta_c$ at $s_d$.
 4. Find the gain from the magnitude condition, and check the other closed-loop poles.
 
+## Seeing why a lead leads
+<!-- bite: 9b9751fa-e5a8-43b5-aafc-0519523b23a9 -->
+
+![A lead compensator's zero at -3 and pole at -12. From the point -2 + 4j, the arrow from the zero is steep, 75.96 degrees, and the arrow from the pole is shallow, 21.80. Zero angles add and pole angles subtract, so the compensator adds 54.16 degrees there](images/sweep-lead-angle.svg)
+
+A lead with its zero at $-3$ and pole at $-12$, seen from a point above the axis. The zero is nearer, so its arrow is steep (75.96°); the pole is far, so its arrow is shallow (21.80°). Zero angles add and pole angles subtract, so the pair adds 54.16° at that point. That positive angle is what pulls the locus over to the left.
+
 ## Lead design worked: the setup
 <!-- bite: 9d1d06cb-0d19-4f2d-bc63-7b3ddfb09c16 -->
 
@@ -83,6 +90,15 @@ No: $s_d$ isn't on the locus; a 53° lead is needed.
 
 Step 4's check matters here. The closed loop now has four poles: the designed pair at $-2.01 \pm 5.26j$, one at $-43.8$ (far to the left, so negligible), and one at $-5.13$, which sits almost on the compensator's zero at $-5$, so the two nearly cancel. The dominant pair stays in charge, and the settling time halves at about the same overshoot; a simulation confirms the small differences.
 
+## Seeing the lead design
+<!-- bite: 9f15a422-6b35-41fb-99e7-f3ff02e1d33e -->
+
+![Left: the uncompensated locus, grey, crosses the zeta = 0.358 line at -1.006 + 2.627j; the target -2.014 + 5.255j is off it. With the lead (s + 5)/(s + 42.97) the new locus, blue, passes through the target. Right: step responses. Uncompensated, K = 63.2: 28 percent over, settled by 4.0 s. Compensated, K = 1425: 31 percent over, settled by 2.0 s](images/sweep-lead-design.svg)
+
+Left: both loci, computed. The grey one (no compensator) crosses the dashed $\zeta = 0.358$ line at "before", and never comes near the red target. Adding the zero at $-5$ and pole at $-42.97$ bends it into the blue one, which runs straight through the target.
+
+Right: the check the last step asked for, as step responses. Before: 28% over, settled (within 2%) by 4.0 s. With the lead: 31% over, settled by 2.0 s. The settling time halved, and the overshoot stayed close to the 30% asked for.
+
 ## The bisector method
 <!-- bite: f9133ede-4627-443b-b066-568dcafe17f5 -->
 
@@ -95,6 +111,13 @@ $$G_c(s) = K_c\frac{s + 1/T}{s + 1/(\beta T)}, \qquad \beta > 1$$
 
 Use it when the **transient is already fine but the steady-state error isn't**. Put the pole and zero close together and near the origin: their angle contribution at the dominant poles is tiny (aim for under about 5°), so the locus there barely moves, but at $s = 0$ the compensator multiplies the gain by $\beta$. So $K_v$ (or $K_p$) goes up by $\beta$.
 
+## Seeing the lag pair
+<!-- bite: 367eb497-dae3-4739-8c63-d668ecb0c038 -->
+
+![The lag pair from the worked example below, zoomed to the origin: zero at -0.053, pole at -0.0056. From the dominant pole at -0.331 + 0.586j the two arrows are nearly parallel and add only -3.7 degrees, so the locus barely moves. At s = 0 the pair multiplies the gain by 0.053/0.0056 = 9.4](images/sweep-lag-pair.svg)
+
+This uses the numbers from the worked example below. The pair sits right next to the origin, the zero at $-0.053$ and the pole at $-0.0056$. Seen from the dominant pole, far away, the two arrows are almost parallel, so their angles nearly cancel: only $-3.7°$ is left, and the locus there hardly moves. But at $s = 0$ the compensator is $0.053/0.0056 = 9.4$: the low-frequency gain, and with it $K_v$, goes up more than ninefold.
+
 ## Lag design worked
 <!-- bite: 66ae4d05-e8b5-412c-b668-e8967a0495b0 -->
 
@@ -106,6 +129,13 @@ The course notes' second example 2: $G(s) = \dfrac{K}{s(s + 1)(s + 2)}$. At $\ze
 4. **Retune the gain**: at the same $\zeta$, the gain comes out $K_c \approx 0.97$ of the original.
 
 The transient is almost unchanged, and the ramp error is nearly ten times smaller.
+
+## Seeing the lag on a ramp
+<!-- bite: ea524942-3f49-42a4-9514-ad472bfa90bb -->
+
+![The ramp error without the lag, grey, settles at 1/0.53 = 1.89. With the lag, blue, K_v = 4.87 and the error ends at 0.21, about nine times smaller; the slow lag pole at -0.0056 makes the last part of the drop take a few hundred seconds](images/sweep-lag-ramp.svg)
+
+Both loops following a ramp, and the gap between ramp and output. Without the lag (grey) the gap settles at $1/K_v = 1.89$. With the lag (blue), $K_v = 4.87$ and the gap ends at 0.21, about nine times smaller. One honest cost shows: the lag's pole at $-0.0056$ is very slow, so the last part of the drop creeps in over a couple of hundred seconds.
 
 ## Common pitfalls
 <!-- bite: e28c226a-83a5-4c57-9507-58a43f5831b8 -->
