@@ -33,6 +33,15 @@ $$\dot{\mathbf{x}} = (A - BK)\mathbf{x}$$
 
 So the closed-loop poles are the eigenvalues of $A - BK$. And the remarkable result: **if $(A, B)$ is controllable, you can put the eigenvalues of $A - BK$ anywhere you want.** Not "improve the response": place every pole exactly. Controllability is precisely the condition for it.
 
+## Seeing state feedback
+<!-- bite: c2c301da-ec36-44b6-8176-27e6d6647737 -->
+
+![State feedback. The plant is lesson 33's loop: u through B, the state moved by A. Each state is tapped and fed back through the gain -K to make the input, u = -Kx. Around the whole loop ẋ = Ax - BKx = (A - BK)x, so the closed-loop poles are the eigenvalues of A - BK](images/sweep-state-feedback.svg)
+
+Lesson 33's loop with one wire added. The whole state is tapped at $\mathbf{x}$, passed through $-K$, and used as the input. There's no reference yet: the controller only tries to bring every state back to zero.
+
+Follow the signal round and the input disappears: $B\mathbf{u}$ becomes $-BK\mathbf{x}$, which joins $A\mathbf{x}$ at the sum. So the loop behaves like a new $A$, equal to $A - BK$, and choosing $K$ means choosing that matrix's eigenvalues.
+
 ## Think of it like this
 <!-- bite: 2a2755d1-59ad-40af-ad8d-83343af8b9e3 -->
 
@@ -52,6 +61,15 @@ Now the closed loop. With $K = \begin{bmatrix}k_1 & k_2\end{bmatrix}$:
 $$A - BK = \begin{bmatrix}0 & 1 \\ -64 - 0.004k_1 & -8 - 0.004k_2\end{bmatrix}$$
 
 Its characteristic polynomial is $s^2 + (8 + 0.004k_2)s + (64 + 0.004k_1)$. Before reading on, match the coefficients and predict $K$.
+
+## Seeing where the poles go
+<!-- bite: 77624806-0c50-4bad-a976-b174626d835f -->
+
+![The s plane. Grey crosses: the passive poles -4 ± 6.93j on the dashed circle of radius 8. Green dots: the target -8 ± 8j, on the 45 degree lines where the damping ratio is 0.707 and on the line Re s = -8 that gives settling in 0.5 s. Purple arrows: the move](images/sweep-poles-move.svg)
+
+The move we're asking for. The grey crosses are the passive poles, on the dashed circle of radius 8. The green dots are the target, sitting where two lines cross. One line is the 45° line, which gives $\zeta = 0.707$. The other is the vertical line at $-8$, which gives settling in $4/8 = 0.5$ s.
+
+The target pair multiplies out to $s^2 + 16s + 128$. Matching that to the closed loop's polynomial is the next step.
 
 ## The gains, and what they mean
 <!-- bite: 32cff28e-ee29-4d0d-97e9-5c162d885069 -->
@@ -113,6 +131,15 @@ Stack it onto the system:
 $$\begin{bmatrix}\dot{\mathbf{x}} \\ \dot{x}_I\end{bmatrix} = \begin{bmatrix}A & 0 \\ -C & 0\end{bmatrix}\begin{bmatrix}\mathbf{x} \\ x_I\end{bmatrix} + \begin{bmatrix}B \\ 0\end{bmatrix}\mathbf{u} + \begin{bmatrix}0 \\ 1\end{bmatrix}r$$
 
 then place all $n + 1$ poles of this bigger system. The result has zero steady-state error and shrugs off constant disturbances and gain errors. And it needs anti-windup, for exactly the reason PID does (lesson 21).
+
+## Seeing integral action
+<!-- bite: f7bad27f-b0dd-41d4-847e-348372327958 -->
+
+![The active suspension takes an 800 N load at 0.2 s. Orange: state feedback alone, K = [16000 2000], sags and stays 2.5 cm low, which is 800/32000. Purple: with an integrator added and three poles placed at -8 ± 8j and -8, the body dips 1.0 cm and is pushed back to exactly 0](images/sweep-integral-action.svg)
+
+At 0.2 s an 800 N load (passengers) lands on the active suspension. In orange is the state feedback from before. It sags and then stays 2.5 cm low for ever: the motor's virtual spring and the real one together give $16000 + 16000 = 32000$ N/m, and $800/32000 = 2.5$ cm.
+
+In purple an integrator has been added, and all three poles placed: $-8 \pm 8j$ as before, plus one more at $-8$. Matching $s^3 + 24s^2 + 256s + 1024$ gives $u = -48000x_1 - 4000x_2 + 256000x_I$. The body dips 1.0 cm and is then pushed all the way back to zero, because the integrator keeps adding force for as long as any error is left.
 
 ## The catch: you need every state
 <!-- bite: 247c390d-1b3b-44b5-a1d9-ba89c34e7ef9 -->

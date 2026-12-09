@@ -29,6 +29,15 @@ $$\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}, \qquad \mathbf{y} = C\mathbf{x} 
 
 Bold letters are vectors, capital letters are matrices. The next sections say what each one is.
 
+## Seeing the state-space form
+<!-- bite: f865844b-0bba-489f-b9e4-77c901fb4313 -->
+
+![The state-space form as a loop: the input u goes through B into a sum, the sum is the state's rate of change, an integrator turns it into the state x, A feeds the state back into the sum, C turns the state into the output y, and D carries u straight across to y. For the suspension, B = [0, 0.004], A = [0 1; -64 -8], C = [1 0], D = 0](images/sweep-ss-block.svg)
+
+Read the loop from left to right. The input $\mathbf{u}$ goes through $B$ and lands on the state's rate of change, $\dot{\mathbf{x}}$. The integrator adds that rate up over time, which gives the state $\mathbf{x}$ itself. The state comes back round through $A$, because how fast it changes depends on where it is now. Finally $C$ picks out what the sensors read, and $D$ is a shortcut from input to output that almost every real plant leaves at zero.
+
+Every state-space model is this one picture. Only the numbers in the four boxes change.
+
 ## Think of it like this
 <!-- bite: 4bd55800-1ef1-4e47-a49f-65c55b1ee759 -->
 

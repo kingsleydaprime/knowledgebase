@@ -10,6 +10,7 @@ Output: control-theory/images/sweep-*.svg.
 Batch 1a (2026-12-09): modelling 1-5 (lessons 03-07).
 Batch 1b (2026-12-09): block diagrams to steady-state error (lessons 09-19).
 Batch 2 (2026-12-09): PID, root locus, frequency response, Nyquist 1 (lessons 21-29).
+Batch 3a (2026-12-09): state space, controllability and pole placement (lessons 33-39).
 """
 import cmath
 import math
@@ -2224,6 +2225,808 @@ def ms_circle():
     s.save('sweep-ms-circle.svg', OUT)
 
 
+# ================= 33-36 State space =================
+
+SA = [[0.0, 1.0], [-64.0, -8.0]]        # the suspension: m = 250, c = 2000, k = 16000
+SB = [0.0, 0.004]
+
+
+def mv(M, v):
+    return [sum(a * b for a, b in zip(r, v)) for r in M]
+
+
+def tr(M):
+    return [list(r) for r in zip(*M)]
+
+
+def lin_sim(A, B, x0, u, t1, n):
+    """x' = A x + B u(t) by RK4 from x0."""
+    f = lambda t, x: [a + b * u(t) for a, b in zip(mv(A, x), B)]
+    return rk4(f, x0, 0.0, t1, n)
+
+
+def charpoly(M):
+    """Characteristic polynomial of a 2x2 or 3x3 matrix, highest power first."""
+    if len(M) == 2:
+        return [1.0, -(M[0][0] + M[1][1]), M[0][0] * M[1][1] - M[0][1] * M[1][0]]
+    t = M[0][0] + M[1][1] + M[2][2]
+    m2 = sum(M[i][i] * M[j][j] - M[i][j] * M[j][i] for i, j in ((0, 1), (0, 2), (1, 2)))
+    det = (M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1])
+           - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0])
+           + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]))
+    return [1.0, -t, m2, -det]
+
+
+def ss_diagram(s, x, y, L=None, with_d=True, integ='∫', x0=False):
+    """The state-space loop: u -> B -> sum -> integrator -> x -> C -> sum -> y, with A fed back and D across."""
+    L = dict(dict(u='u', B='B', A='A', C='C', D='D', x='x', y='y', xd='ẋ'), **(L or {}))
+    label(s, x, y - 12, L['u'], RED, 14)
+    arrow(s, x + 12, y, x + 58, y)
+    blk(s, x + 60, y - 20, 56, 40, L['B'], BLUE)
+    s1 = x + 160
+    arrow(s, x + 116, y, s1 - 13, y)
+    sumj(s, s1, y, left='', bottom='+', top='')
+    label(s, s1 - 20, y - 8, '+', INK, 13)
+    arrow(s, s1 + 12, y, s1 + 40, y)
+    label(s, s1 + 26, y - 8, L['xd'], INK, 12)
+    blk(s, s1 + 42, y - 20, 54, 40, integ, PURPLE, 15)
+    tap = s1 + 130
+    s.line(s1 + 96, y, tap, y, INK, 2)
+    s.circle(tap, y, 3.5, INK)
+    label(s, tap, y - 12, L['x'], PURPLE, 14)
+    arrow(s, tap, y, tap + 28, y)
+    blk(s, tap + 30, y - 20, 56, 40, L['C'], GREEN)
+    s2 = tap + 130
+    if with_d:
+        arrow(s, tap + 86, y, s2 - 13, y)
+        sumj(s, s2, y, left='+', bottom='', top='+')
+        arrow(s, s2 + 12, y, s2 + 52, y)
+        label(s, s2 + 58, y + 5, L['y'], PURPLE, 14, 'start')
+    else:
+        arrow(s, tap + 86, y, tap + 140, y)
+        label(s, tap + 146, y + 5, L['y'], PURPLE, 14, 'start')
+    yb = y + 70                                       # A, fed back underneath
+    s.line(tap, y, tap, yb, INK, 2)
+    ax = (s1 + tap) / 2
+    arrow(s, tap, yb, ax + 30, yb)
+    blk(s, ax - 28, yb - 20, 56, 40, L['A'], ORANGE)
+    s.line(ax - 28, yb, s1, yb, INK, 2)
+    arrow(s, s1, yb, s1, y + 13)
+    if with_d:                                         # D, straight across the top
+        yt = y - 70
+        s.circle(x + 34, y, 3.5, INK)
+        s.line(x + 34, y, x + 34, yt, INK, 2)
+        dx = (x + 34 + s2) / 2
+        arrow(s, x + 34, yt, dx - 30, yt)
+        blk(s, dx - 28, yt - 20, 56, 40, L['D'], GREY)
+        s.line(dx + 28, yt, s2, yt, INK, 2)
+        arrow(s, s2, yt, s2, y - 13)
+    if x0:                                             # the starting state, dropped in at the integrator
+        arrow(s, s1, y - 60, s1, y - 13, RED)
+        label(s, s1, y - 66, x0 if isinstance(x0, str) else 'x(0)', RED, 13)
+    return dict(s1=s1, tap=tap, s2=s2)
+
+
+def ss_block():
+    assert charpoly(SA) == [1.0, 8.0, 64.0]
+    s = Svg(780, 300, 'The state-space form as a loop. The input u is pushed through B into the state; the state x '
+                      'moves by itself through A, fed back around the integrator; the sensors read the state through '
+                      'C, and D carries the input straight across to the output y. For the suspension: B = [0, 0.004], '
+                      'A = [0 1; -64 -8], C = [1 0], D = 0')
+    ss_diagram(s, 30, 150)
+    label(s, 30, 285, 'ẋ = Ax + Bu,   y = Cx + Du', INK, 14, 'start')
+    notes = [('B: where the input pushes', 'suspension: [0, 0.004]ᵀ', BLUE),
+             ('A: how the state moves itself', '[0 1; −64 −8]', ORANGE),
+             ('C: what the sensors read', '[1 0], position', GREEN),
+             ('D: input straight to output', '0 for almost every plant', GREY)]
+    for i, (a, b, col) in enumerate(notes):
+        label(s, 585, 70 + 52 * i, a, col, 12.5, 'start')
+        label(s, 585, 88 + 52 * i, b, GREY, 12, 'start', 'normal')
+    s.save('sweep-ss-block.svg', OUT)
+
+
+def ss_two_parts():
+    x0, F = [-0.05, 0.0], 400.0
+    ts, nat = lin_sim(SA, SB, x0, lambda t: 0.0, 2.0, 2000)
+    _, frc = lin_sim(SA, SB, [0.0, 0.0], lambda t: F, 2.0, 2000)
+    _, tot = lin_sim(SA, SB, x0, lambda t: F, 2.0, 2000)
+    assert all(close(a[0] + b[0], c[0], 1e-12) for a, b, c in zip(nat, frc, tot))
+    assert close(tot[-1][0], F / 16000, 1e-4) and close(F / 16000, 0.025, 1e-15)
+    cm = lambda xs: [100 * x[0] for x in xs]
+    s = Svg(760, 330, 'The solution in two parts, on the suspension released from 5 cm below rest while a steady '
+                      '400 N push is applied. Grey: the natural response, the starting state dying away by itself, from '
+                      '-5 cm to 0. Orange: the forced response, the push acting from rest, rising to 400/16000 = 2.5 cm. '
+                      'Purple: the actual motion, which is exactly their sum at every instant')
+    pl = Plot(s, 70, 280, 470, 230, (0, 2), (-6, 4))
+    pl.axes(xt=(0, 0.5, 1, 1.5, 2), yt=(-5, -2.5, 0, 2.5), xl='time (s)', yl='position x₁ (cm)')
+    s.line(pl.X(0), pl.Y(0), pl.X(2), pl.Y(0), GREY, 1, '4 3')
+    poly(pl, ts, cm(nat), GREY, 2.5, '6 4')
+    poly(pl, ts, cm(frc), ORANGE)
+    poly(pl, ts, cm(tot), PURPLE, 3)
+    label(s, 560, 90, 'natural: e^(At) x(0)', GREY, 12.5, 'start')
+    label(s, 560, 108, 'the start, dying away', GREY, 11.5, 'start', 'normal')
+    label(s, 560, 145, 'forced: the integral', ORANGE, 12.5, 'start')
+    label(s, 560, 163, '400 N from rest → 2.5 cm', ORANGE, 11.5, 'start', 'normal')
+    label(s, 560, 200, 'actual = natural + forced', PURPLE, 12.5, 'start')
+    label(s, 560, 218, 'equal at every instant', PURPLE, 11.5, 'start', 'normal')
+    s.save('sweep-ss-two-parts.svg', OUT)
+
+
+def eig_poles():
+    p = sorted(roots(charpoly(SA)), key=lambda z: z.imag)
+    assert close(p[1].real, -4, 1e-9) and close(p[1].imag, 6.928, 0.001)
+    wn, zeta = abs(p[1]), -p[1].real / abs(p[1])
+    assert close(wn, 8, 1e-9) and close(zeta, 0.5, 1e-9)
+    wd = p[1].imag
+    ts, xs = lin_sim(SA, SB, [-0.05, 0.0], lambda t: 0.0, 1.5, 1500)
+    ys = [100 * x[0] for x in xs]
+    ups = [ts[i] for i in range(1, len(ys)) if ys[i - 1] < 0 <= ys[i]]
+    downs = [ts[i] for i in range(1, len(ys)) if ys[i - 1] > 0 >= ys[i]]
+    assert close(downs[0] - ups[0], math.pi / wd, 0.002) and close(2 * math.pi / wd, 0.907, 0.001)
+    env = 5 / math.sqrt(1 - zeta ** 2)
+    assert all(abs(y) <= env * math.exp(-4 * t) + 1e-9 for t, y in zip(ts, ys))
+    s = Svg(780, 400, 'The eigenvalues of the suspension matrix A = [0 1; -64 -8] are -4 plus or minus 6.93j, the '
+                      'poles. Middle: on the s plane they sit 8 from the origin (natural frequency 8) at 60 degrees from '
+                      'the negative real axis (damping ratio cos 60 = 0.5). Right: the bounce after release from 5 cm; '
+                      'the real part -4 sets the dying envelope e^(-4t), the imaginary part 6.93 sets one swing every '
+                      '2 pi/6.93 = 0.91 s')
+    rows = [('A = [0 1; −64 −8]', INK), ('det(sI − A)', INK), ('= s² + 8s + 64', INK), ('eigenvalues = poles', INK),
+            ('−4 ± 6.93j', PURPLE)]
+    for i, (t, col) in enumerate(rows):
+        label(s, 20, 90 + 30 * i, t, col, 13.5, 'start')
+    label(s, 20, 270, 'ω_n = |pole| = 8', BLUE, 12.5, 'start')
+    label(s, 20, 295, 'ζ = cos 60° = 0.5', ORANGE, 12.5, 'start')
+    pl = splane(s, 230, 370, 220, 330, (-10, 2), (-9, 9), xt=(-8, -4), yt=(-6.93, 6.93))
+    rr = pl.X(8) - pl.X(0)
+    s.add(f'<path d="M {pl.X(0):.1f} {pl.Y(8):.1f} A {rr:.1f} {rr:.1f} 0 0 0 {pl.X(0):.1f} {pl.Y(-8):.1f}" '
+          f'fill="none" stroke="{BLUE}" stroke-dasharray="4 3"/>')
+    for z in p:
+        s.line(pl.X(0), pl.Y(0), pl.X(z.real), pl.Y(z.imag), BLUE, 1.5)
+        xmark(s, pl.X(z.real), pl.Y(z.imag), PURPLE, 7, 3)
+    s.path(f'M {pl.X(-1.6):.1f} {pl.Y(0):.1f} A {pl.X(0) - pl.X(-1.6):.1f} {pl.X(0) - pl.X(-1.6):.1f} 0 0 1 '
+           f'{pl.X(-0.8):.1f} {pl.Y(1.386):.1f}', ORANGE, 2)
+    label(s, pl.X(-2.1), pl.Y(0.9), '60°', ORANGE, 11)
+    label(s, pl.X(-2.2), pl.Y(4.6), '8', BLUE, 12)
+    tp = Plot(s, 520, 260, 240, 180, (0, 1.5), (-6, 6))
+    tp.axes(xt=(0, 0.5, 1, 1.5), yt=(-5, 0, 5), xl='time (s)', yl='position (cm)')
+    s.line(tp.X(0), tp.Y(0), tp.X(1.5), tp.Y(0), GREY, 1)
+    for sg in (1, -1):
+        tp.curve(lambda t, sg=sg: sg * env * math.exp(-4 * t), ORANGE, 0, 1.5, 150, 1.5)
+    poly(tp, ts, ys, PURPLE)
+    label(s, tp.X(0.42), tp.Y(4.4), 'e^(−4t)', ORANGE, 11.5, 'start')
+    s.line(tp.X(ups[0]), tp.Y(-4.6), tp.X(ups[0] + 2 * math.pi / wd), tp.Y(-4.6), BLUE, 1.5)
+    label(s, tp.X(ups[0] + math.pi / wd), tp.Y(-5.6), '0.91 s = 2π/6.93', BLUE, 11)
+    s.save('sweep-eig-poles.svg', OUT)
+
+
+def ss_to_tf():
+    F = 1000.0
+    ts, ys = tf_step([0.004], [1, 8, 64], 2.0, 2000, u=lambda t: F)
+    _, xs = lin_sim(SA, SB, [0.0, 0.0], lambda t: F, 2.0, 2000)
+    assert max(abs(a - b[0]) for a, b in zip(ys, xs)) < 1e-9
+    assert close(ys[-1], 0.0625, 1e-4) and close(0.004 / 64, 1 / 16000, 1e-15)
+    tp, yp = peak(ts, ys)
+    assert close(yp / 0.0625 - 1, 0.163, 0.002)
+    s = Svg(760, 310, 'Two routes to the same answer. The matrices A, B and C give the transfer function '
+                      'C(sI - A)^-1 B = 0.004/(s² + 8s + 64). Pushing the suspension with a steady 1000 N, the curve from '
+                      'that transfer function and the dots simulated from the matrices agree, settling at '
+                      '1000/16000 = 6.25 cm, the push over the spring stiffness')
+    box(s, 20, 70, 170, 46, 'A, B, C', ORANGE, 14, 'the state equations')
+    arrow(s, 105, 120, 105, 160)
+    label(s, 112, 146, 'C(sI − A)⁻¹B', INK, 12, 'start')
+    box(s, 20, 165, 170, 46, '0.004/(s² + 8s + 64)', BLUE, 12.5, 'the transfer function')
+    label(s, 105, 245, 'DC gain 0.004/64', GREY, 12, 'middle', 'normal')
+    label(s, 105, 263, '= 1/16000 m per N', GREY, 12, 'middle', 'normal')
+    pl = Plot(s, 280, 260, 440, 200, (0, 2), (0, 8))
+    pl.axes(xt=(0, 0.5, 1, 1.5, 2), yt=(0, 2, 4, 6.25), xl='time (s)', yl='position (cm), 1000 N push')
+    s.line(pl.X(0), pl.Y(6.25), pl.X(2), pl.Y(6.25), GREY, 1, '4 3')
+    poly(pl, ts, [100 * y for y in ys], BLUE)
+    for i in range(0, 2001, 80):
+        pl.dot(ts[i], 100 * xs[i][0], ORANGE, 3.5)
+    label(s, pl.X(1.95), pl.Y(3), 'line: from the transfer function', BLUE, 11.5, 'end')
+    label(s, pl.X(1.95), pl.Y(3) + 18, 'dots: simulated from the matrices', ORANGE, 11.5, 'end')
+    s.save('sweep-ss-to-tf.svg', OUT)
+
+
+def car_sampled():
+    a, b, T = -0.05, 0.001, 5.0
+    assert close(math.exp(a * 0.1), 0.99501, 1e-5) and close((math.exp(a * 0.1) - 1) / a * b, 9.98e-5, 1e-7)
+    Ad = math.exp(a * T)
+    Bd = (Ad - 1) / a * b
+    u = lambda t: 1000.0 if t < 40 else 400.0
+    ts, xs = lin_sim([[a]], [b], [0.0], lambda t: 1000.0, 40.0, 4000)    # two pieces, so the step at 40 s is exact
+    t2, x2 = lin_sim([[a]], [b], xs[-1], lambda t: 400.0, 40.0, 4000)
+    ts, xs = ts + [40 + t for t in t2[1:]], xs + x2[1:]
+    xk = [0.0]
+    for k in range(16):
+        xk.append(Ad * xk[-1] + Bd * u(T * k))
+    for k in range(17):
+        assert close(xk[k], xs[k * 500][0], 1e-6)
+    assert close(xk[8], 20 * (1 - math.exp(-2)), 1e-9)
+    s = Svg(760, 340, 'The car sampled every T = 5 s (spread out so the dots show; the lesson uses 0.1 s). Top: the '
+                      'push, held constant between samples, 1000 N then 400 N from 40 s. Bottom: the true speed, line, '
+                      'and the discrete model x[k+1] = 0.7788 x[k] + 0.004424 u[k], dots. Every dot lands exactly on '
+                      'the line: 17.29 m/s at 40 s, heading for 8 m/s after the drop')
+    pu = Plot(s, 80, 100, 520, 60, (0, 80), (0, 1200))
+    pu.axes(yt=(0, 1000), yl='push u (N)')
+    poly(pu, [0, 40, 40, 80], [1000, 1000, 400, 400], RED)
+    for k in range(16):
+        s.line(pu.X(5 * k), pu.Y(0), pu.X(5 * k), pu.Y(u(5 * k)), RED, 0.8, '2 3')
+    pl = Plot(s, 80, 300, 520, 160, (0, 80), (0, 22))
+    pl.axes(xt=(0, 10, 20, 30, 40, 50, 60, 70, 80), yt=(0, 8, 17.29), xl='time (s)', yl='speed v (m/s)')
+    poly(pl, ts, [x[0] for x in xs], BLUE)
+    for k in range(17):
+        pl.dot(5 * k, xk[k], ORANGE, 4.5)
+    label(s, 620, 200, 'A_d = e^(−0.05·5)', ORANGE, 12, 'start')
+    label(s, 620, 218, '= 0.7788', ORANGE, 12, 'start')
+    label(s, 620, 245, 'B_d = 0.004424', ORANGE, 12, 'start')
+    label(s, 620, 280, 'dots on the line:', INK, 11.5, 'start', 'normal')
+    label(s, 620, 296, 'exact, not approximate', INK, 11.5, 'start', 'normal')
+    s.save('sweep-car-sampled.svg', OUT)
+
+
+def phase_chain():
+    s = Svg(760, 330, 'Phase variables as a chain of three integrators. The input, scaled by b0, joins the sum; the '
+                      'sum is the third derivative of y. Each integrator turns one derivative into the next state down: '
+                      'x3 = y double dot, x2 = y dot, x1 = y. The states are tapped and fed back through a2, a1 and a0 '
+                      'with minus signs, which is the bottom row of A')
+    y = 90
+    label(s, 30, y - 12, 'u', RED, 14)
+    arrow(s, 38, y, 66, y)
+    blk(s, 68, y - 20, 46, 40, 'b₀', BLUE)
+    sx = 160
+    arrow(s, 114, y, sx - 13, y)
+    sumj(s, sx, y, left='+', bottom='−', top='')
+    xs = [sx]
+    names = ['x₃ = ÿ', 'x₂ = ẏ', 'x₁ = y']
+    xi = sx + 12
+    taps = []
+    for i in range(3):
+        arrow(s, xi, y, xi + 36, y)
+        blk(s, xi + 38, y - 20, 46, 40, '∫', PURPLE, 15)
+        tap = xi + 38 + 46 + 40
+        s.line(xi + 84, y, tap, y, INK, 2)
+        s.circle(tap, y, 3.5, INK)
+        label(s, tap - 20, y - 12, names[i], PURPLE, 12.5)
+        taps.append(tap)
+        xi = tap
+    label(s, sx + 32, y - 26, 'ẋ₃', INK, 12)
+    arrow(s, xi, y, xi + 60, y)
+    label(s, xi + 66, y + 5, 'y', PURPLE, 14, 'start')
+    gains = ['a₂', 'a₁', 'a₀']
+    for i, tap in enumerate(taps):
+        yy = y + 55 + 45 * i
+        s.line(tap, y, tap, yy, INK, 2)
+        bx = sx + 70 + 60 * i
+        arrow(s, tap, yy, bx + 46, yy)
+        blk(s, bx, yy - 16, 44, 32, gains[i], ORANGE)
+        s.line(bx, yy, sx, yy, INK, 2)
+    s.line(sx, y + 55 + 90, sx, y + 55, INK, 2)
+    arrow(s, sx, y + 55, sx, y + 13)
+    label(s, 30, 290, 'ẋ₁ = x₂,  ẋ₂ = x₃,  ẋ₃ = −a₀x₁ − a₁x₂ − a₂x₃ + b₀u', INK, 14, 'start')
+    label(s, 30, 315, 'each integrator turns a state\'s derivative into the state, so the chain is the top rows of A; '
+                      'the taps are the bottom row', GREY, 12, 'start', 'normal')
+    s.save('sweep-phase-chain.svg', OUT)
+
+
+def pv_worked():
+    A = [[0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [-24.0, -26.0, -9.0]]
+    B = [0.0, 0.0, 24.0]
+    assert charpoly(A) == [1.0, 9.0, 26.0, 24.0]
+    rr = sorted(z.real for z in roots(charpoly(A)))
+    assert all(close(a, b, 1e-6) for a, b in zip(rr, (-4, -3, -2)))
+    ts, xs = lin_sim(A, B, [0.0, 0.0, 0.0], lambda t: 1.0, 5.0, 5000)
+    x1, x2, x3 = ([x[i] for x in xs] for i in range(3))
+    h = ts[1] - ts[0]
+    for i in range(1, 4999, 250):
+        assert close((x1[i + 1] - x1[i - 1]) / (2 * h), x2[i], 1e-4)
+        assert close((x2[i + 1] - x2[i - 1]) / (2 * h), x3[i], 1e-4)
+    assert close(x1[-1], 1.0, 1e-3)
+    t2, p2 = peak(ts, x2)
+    t3, p3 = peak(ts, x3)
+    assert close(p2, 0.750, 0.001) and close(t2, math.log(2), 0.002) and close(p3, 1.859, 0.002)
+    s = Svg(760, 320, 'The three phase variables of 24/(s³ + 9s² + 26s + 24) after a unit step. x1 is the output, '
+                      'rising smoothly to 1 (the poles are -2, -3 and -4, all real, so no overshoot). x2 is its slope, '
+                      'peaking at 0.75; x3 is the slope of x2, peaking at 1.86 then going negative as the rise slows. Each '
+                      'state is the derivative of the one before')
+    pl = Plot(s, 70, 270, 500, 210, (0, 5), (-1, 3))
+    pl.axes(xt=(0, 1, 2, 3, 4, 5), yt=(-1, 0, 1, 2, 3), xl='time (s)', yl='state, unit step in')
+    s.line(pl.X(0), pl.Y(0), pl.X(5), pl.Y(0), GREY, 1)
+    s.line(pl.X(0), pl.Y(1), pl.X(5), pl.Y(1), GREY, 1, '4 3')
+    poly(pl, ts, x3, ORANGE, 2.2)
+    poly(pl, ts, x2, GREEN, 2.5)
+    poly(pl, ts, x1, PURPLE, 3)
+    pl.dot(t3, p3, ORANGE, 4)
+    label(s, pl.X(t3) + 8, pl.Y(p3) + 2, f'x₃ = ÿ, peak {p3:.2f}', ORANGE, 11.5, 'start')
+    pl.dot(t2, p2, GREEN, 4)
+    label(s, pl.X(t2) + 6, pl.Y(p2) - 12, f'x₂ = ẏ, peak {p2:.2f}', GREEN, 11.5, 'start')
+    label(s, pl.X(4.9), pl.Y(1) - 8, 'x₁ = y → 1', PURPLE, 12, 'end')
+    label(s, 595, 90, 'A bottom row:', INK, 12.5, 'start')
+    label(s, 595, 110, '−24, −26, −9', ORANGE, 13, 'start')
+    label(s, 595, 145, 'poles: −2, −3, −4', INK, 12.5, 'start')
+    label(s, 595, 180, 'x₂ peaks where', GREY, 11.5, 'start', 'normal')
+    label(s, 595, 196, 'x₁ climbs fastest;', GREY, 11.5, 'start', 'normal')
+    label(s, 595, 212, 'x₃ crosses 0 there', GREY, 11.5, 'start', 'normal')
+    s.save('sweep-pv-worked.svg', OUT)
+
+
+def rlc_states():
+    L, C, R = 1.0, 0.25, 1.0
+    A = [[0.0, 1 / C], [-1 / L, -R / L]]
+    B = [0.0, 1 / L]
+    assert charpoly(A) == [1.0, 1.0, 4.0]
+    ts, xs = lin_sim(A, B, [0.0, 0.0], lambda t: 1.0, 14.0, 2800)
+    vc, i = [x[0] for x in xs], [x[1] for x in xs]
+    _, ref = tf_step([4.0], [1.0, 1.0, 4.0], 14.0, 2800)
+    assert max(abs(a - b) for a, b in zip(vc, ref)) < 1e-9
+    tv, pv = peak(ts, vc)
+    ti, pi_ = peak(ts, i)
+    assert close(pv, 1.444, 0.002) and close(tv, 1.62, 0.01)
+    assert close(pi_, 0.356, 0.001) and close(ti, 0.68, 0.01) and abs(i[-1]) < 0.01
+    s = Svg(760, 300, 'The series RLC circuit of lesson 04 (R = 1 ohm, L = 1 H, C = 0.25 F) with its two energy '
+                      'stores as states: x1 = the capacitor voltage, x2 = the current. A 1 V step: the current surges '
+                      'to 0.36 A at 0.68 s and rings down to 0 as the capacitor fills; the capacitor voltage overshoots to '
+                      '1.44 V at 1.62 s and settles at 1 V')
+    x0, x1, yT, yB = 50, 300, 80, 230
+    source(s, x0, yT, yB, '', RED)
+    label(s, x0 + 22, 160, 'v', RED, 14, 'start')
+    resistor(s, x0, yT, 140, yT, ORANGE)
+    inductor(s, 140, yT, 230, yT, BLUE)
+    wire(s, 230, yT, x1, yT)
+    capacitor(s, x1, yT, x1, yB, GREEN)
+    wire(s, x0, yB, x1, yB)
+    label(s, 95, yT - 16, 'R = 1 Ω', ORANGE)
+    label(s, 185, yT - 16, 'L = 1 H', BLUE)
+    label(s, x1 - 16, 150, 'C = 0.25 F', GREEN, 13, 'end')
+    label(s, x1 + 16, 165, 'x₁ = v_C', PURPLE, 13, 'start')
+    arrow(s, 240, yT + 18, 285, yT + 18, ORANGE, 1.8)
+    label(s, 262, yT + 36, 'x₂ = i', ORANGE, 13)
+    label(s, 175, 262, 'ẋ₁ = 4x₂,  ẋ₂ = v − x₁ − x₂', INK, 13.5)
+    pl = Plot(s, 420, 250, 310, 190, (0, 14), (-0.4, 1.6))
+    pl.axes(xt=(0, 2, 4, 6, 8, 10, 12, 14), yt=(0, 0.5, 1, 1.5), xl='time (s)', yl='1 V step in')
+    s.line(pl.X(0), pl.Y(0), pl.X(14), pl.Y(0), GREY, 1)
+    s.line(pl.X(0), pl.Y(1), pl.X(14), pl.Y(1), GREY, 1, '4 3')
+    poly(pl, ts, i, ORANGE)
+    poly(pl, ts, vc, PURPLE)
+    pl.dot(tv, pv, PURPLE, 4)
+    label(s, pl.X(tv) + 8, pl.Y(pv) - 2, 'v_C 1.44 V at 1.62 s', PURPLE, 11, 'start')
+    pl.dot(ti, pi_, ORANGE, 4)
+    label(s, pl.X(2.2), pl.Y(0.42), 'i 0.36 A at 0.68 s', ORANGE, 11, 'start')
+    s.save('sweep-rlc-states.svg', OUT)
+
+
+SA2 = [[0.0, 1.0], [-2.0, -3.0]]          # lesson 36's matrix, eigenvalues -1 and -2
+
+
+def phi(t):
+    e1, e2 = math.exp(-t), math.exp(-2 * t)
+    return [[2 * e1 - e2, e1 - e2], [-2 * e1 + 2 * e2, -e1 + 2 * e2]]
+
+
+def s_block():
+    s = Svg(760, 300, 'The state equation in the s domain. Around the integrator 1/s: X = (1/s)(AX + BU + x(0)). '
+                      'The starting state x(0) enters at the same sum as the input, a sudden kick into the integrator. '
+                      'Solving the loop gives X = (sI - A)^-1 x(0) + (sI - A)^-1 B U: the same resolvent (sI - A)^-1 '
+                      'acts on both, the zero-input part and the zero-state part')
+    ss_diagram(s, 30, 120, L=dict(u='U(s)', x='X(s)', y='Y(s)', xd='sX'), with_d=False, integ='1/s', x0=True)
+    label(s, 590, 70, 'around the loop:', INK, 12.5, 'start')
+    label(s, 590, 92, 'sX = AX + BU + x(0)', INK, 12.5, 'start')
+    label(s, 590, 135, 'so', GREY, 12, 'start', 'normal')
+    label(s, 590, 158, '(sI − A)⁻¹ x(0)', RED, 13, 'start')
+    label(s, 590, 176, 'zero-input', RED, 11.5, 'start', 'normal')
+    label(s, 590, 205, '+ (sI − A)⁻¹ BU(s)', BLUE, 13, 'start')
+    label(s, 590, 223, 'zero-state', BLUE, 11.5, 'start', 'normal')
+    label(s, 30, 270, 'One loop, two sources: the start and the input go through the same (sI − A)⁻¹', GREY, 12.5,
+          'start', 'normal')
+    s.save('sweep-s-block.svg', OUT)
+
+
+def phi_entries():
+    assert phi(0) == [[1.0, 0.0], [0.0, 1.0]]
+    cols = []
+    for x0 in ([1.0, 0.0], [0.0, 1.0]):
+        ts, xs = lin_sim(SA2, [0.0, 0.0], x0, lambda t: 0.0, 5.0, 1000)
+        cols.append(xs)
+    for k in range(0, 1001, 50):
+        P = phi(ts[k])
+        for j in range(2):
+            for i in range(2):
+                assert close(cols[j][k][i], P[i][j], 1e-8)
+    s = Svg(780, 420, 'The four entries of the state transition matrix for A = [0 1; -2 -3], each a mix of e^-t and '
+                      'e^-2t. At t = 0 they read 1, 0, 0, 1: the identity. The dots are the state simulated from '
+                      'x(0) = [1, 0] (left column) and [0, 1] (right column): each column of Phi(t) is what one unit '
+                      'start becomes')
+    names = [['φ₁₁ = 2e⁻ᵗ − e⁻²ᵗ', 'φ₁₂ = e⁻ᵗ − e⁻²ᵗ'], ['φ₂₁ = −2e⁻ᵗ + 2e⁻²ᵗ', 'φ₂₂ = −e⁻ᵗ + 2e⁻²ᵗ']]
+    for i in range(2):
+        for j in range(2):
+            pl = Plot(s, 70 + 370 * j, 190 + 185 * i, 300, 120, (0, 5), (-0.6, 1.1))
+            pl.axes(xt=(0, 1, 2, 3, 4, 5) if i else (), yt=(-0.5, 0, 0.5, 1))
+            s.line(pl.X(0), pl.Y(0), pl.X(5), pl.Y(0), GREY, 1)
+            col = PURPLE if i == j else BLUE
+            pl.curve(lambda t, i=i, j=j: phi(t)[i][j], col, 0, 5, 200)
+            for k in range(0, 1001, 50):
+                pl.dot(ts[k], cols[j][k][i], ORANGE, 2.8)
+            pl.dot(0, phi(0)[i][j], RED, 5)
+            label(s, pl.X(5), pl.Y(1.1) + 2, names[i][j], col, 12.5, 'end')
+    label(s, 390, 410, 'time (s).  Line: Φ(t) from Laplace.  Dots: simulated.  Red: Φ(0) = I', INK, 12)
+    s.save('sweep-phi-entries.svg', OUT)
+
+
+def full_response():
+    zi = lambda t: 2 * math.exp(-t) - math.exp(-2 * t)
+    zs = lambda t: 0.5 - math.exp(-t) + 0.5 * math.exp(-2 * t)
+    tot = lambda t: 0.5 + math.exp(-t) - 0.5 * math.exp(-2 * t)
+    ts, xs = lin_sim(SA2, [0.0, 1.0], [1.0, 0.0], lambda t: 1.0, 6.0, 1200)
+    for t, x in zip(ts, xs):
+        assert close(zi(t) + zs(t), tot(t), 1e-12) and close(x[0], tot(t), 1e-8)
+        assert close(x[1], -math.exp(-t) + math.exp(-2 * t), 1e-8)
+    assert tot(0) == 1.0 and close(tot(6), 0.5, 0.003)
+    s = Svg(760, 320, 'The full response of x1 for A = [0 1; -2 -3], B = [0, 1], x(0) = [1, 0] and a unit step. '
+                      'Grey dashed: the zero-input part 2e^-t - e^-2t, the start dying away from 1. Orange: the '
+                      'zero-state part, the step acting from rest, rising to 1/2. Purple: their sum, starting at 1 and '
+                      'settling at 1/2. The dots are a simulation, on the line')
+    pl = Plot(s, 70, 270, 480, 210, (0, 6), (0, 1.1))
+    pl.axes(xt=(0, 1, 2, 3, 4, 5, 6), yt=(0, 0.5, 1), xl='time (s)', yl='x₁')
+    s.line(pl.X(0), pl.Y(0.5), pl.X(6), pl.Y(0.5), GREY, 1, '4 3')
+    ts2 = [6 * k / 300 for k in range(301)]
+    poly(pl, ts2, [zi(t) for t in ts2], GREY, 2.5, '6 4')
+    poly(pl, ts2, [zs(t) for t in ts2], ORANGE)
+    poly(pl, ts2, [tot(t) for t in ts2], PURPLE, 3)
+    for k in range(0, 1201, 60):
+        pl.dot(ts[k], xs[k][0], INK, 3)
+    label(s, 575, 85, 'zero-input', GREY, 12.5, 'start')
+    label(s, 575, 103, '2e⁻ᵗ − e⁻²ᵗ', GREY, 12, 'start', 'normal')
+    label(s, 575, 140, 'zero-state', ORANGE, 12.5, 'start')
+    label(s, 575, 158, '½ − e⁻ᵗ + ½e⁻²ᵗ', ORANGE, 12, 'start', 'normal')
+    label(s, 575, 195, 'total', PURPLE, 12.5, 'start')
+    label(s, 575, 213, '½ + e⁻ᵗ − ½e⁻²ᵗ', PURPLE, 12, 'start', 'normal')
+    label(s, 575, 245, 'starts at 1, settles at ½', INK, 11.5, 'start', 'normal')
+    s.save('sweep-full-response.svg', OUT)
+
+
+def modes_plane():
+    st = lambda x0, t: mv(phi(t), x0)
+    for t in (0.5, 1, 3):
+        a = st([1.0, -1.0], t)
+        b = st([-0.5, 1.0], t)
+        assert close(a[1] / a[0], -1, 1e-9) and close(a[0], math.exp(-t), 1e-9)
+        assert close(b[1] / b[0], -2, 1e-9) and close(b[0], -0.5 * math.exp(-2 * t), 1e-9)
+    late = st([1.0, 0.0], 5)
+    assert close(late[1] / late[0], -1, 0.01)
+    P = [[1.0, 1.0], [-1.0, -2.0]]
+    Pinv = [[2.0, 1.0], [-1.0, -1.0]]
+    AP = [[sum(SA2[i][k] * P[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+    Lam = [[sum(Pinv[i][k] * AP[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+    assert Lam == [[-1.0, 0.0], [0.0, -2.0]]
+    s = Svg(780, 400, 'The state plane of A = [0 1; -2 -3]. Blue line: the eigenvector [1, -1], eigenvalue -1, the '
+                      'slow mode. Orange line: the eigenvector [1, -2], eigenvalue -2, the fast mode. A start on either '
+                      'line stays on it and slides straight in. Every other start curves: its fast part dies first, so it '
+                      'comes into the origin along the slow blue line')
+    pl = Plot(s, 60, 370, 420, 330, (-1.3, 1.3), (-2.3, 2.3))
+    s.line(pl.X(-1.3), pl.Y(0), pl.X(1.3), pl.Y(0), INK, 1.2)
+    s.line(pl.X(0), pl.Y(-2.3), pl.X(0), pl.Y(2.3), INK, 1.2)
+    label(s, pl.X(1.3), pl.Y(0) - 8, 'x₁', GREY, 12, 'end')
+    label(s, pl.X(0) + 8, pl.Y(2.3) + 12, 'x₂', GREY, 12, 'start')
+    s.line(pl.X(-1.3), pl.Y(1.3), pl.X(1.3), pl.Y(-1.3), BLUE, 2, '7 4')
+    s.line(pl.X(-1.15), pl.Y(2.3), pl.X(1.15), pl.Y(-2.3), ORANGE, 2, '7 4')
+    starts = [([1.0, 0.0], PURPLE), ([-1.0, 0.0], PURPLE), ([0.0, 2.0], PURPLE), ([0.0, -2.0], PURPLE),
+              ([0.9, 1.2], PURPLE), ([-0.9, -1.2], PURPLE), ([1.0, -1.0], BLUE), ([-1.0, 1.0], BLUE),
+              ([-1.0, 2.0], ORANGE), ([1.0, -2.0], ORANGE)]
+    tt = [6 * k / 300 for k in range(301)]
+    for x0, col in starts:
+        pts = [st(x0, t) for t in tt]
+        d = 'M ' + ' L '.join(f'{pl.X(p[0]):.1f} {pl.Y(p[1]):.1f}' for p in pts)
+        s.path(d, col, 2.2)
+        k = 12
+        arrow(s, pl.X(pts[k][0]), pl.Y(pts[k][1]), pl.X(pts[k + 1][0]), pl.Y(pts[k + 1][1]), col, 2)
+        pl.dot(x0[0], x0[1], col, 3.5)
+    label(s, 510, 80, 'λ = −1, [1, −1]: slow', BLUE, 13, 'start')
+    label(s, 510, 100, 'dies as e⁻ᵗ', BLUE, 12, 'start', 'normal')
+    label(s, 510, 135, 'λ = −2, [1, −2]: fast', ORANGE, 13, 'start')
+    label(s, 510, 155, 'dies as e⁻²ᵗ', ORANGE, 12, 'start', 'normal')
+    label(s, 510, 195, 'on a line: stay on it', INK, 12.5, 'start')
+    label(s, 510, 225, 'off the lines: the fast part', PURPLE, 12.5, 'start')
+    label(s, 510, 243, 'goes first, so you arrive', PURPLE, 12.5, 'start')
+    label(s, 510, 261, 'along the slow blue line', PURPLE, 12.5, 'start')
+    label(s, 510, 305, 'in z = P⁻¹x the lines are', GREY, 12, 'start', 'normal')
+    label(s, 510, 323, 'the axes: Φ = diag(e⁻ᵗ, e⁻²ᵗ)', GREY, 12, 'start', 'normal')
+    s.save('sweep-modes-plane.svg', OUT)
+
+
+# ================= 38 Controllability and observability =================
+
+def ctrb(A, B):
+    return [B, mv(A, B)]                                 # the columns B, AB (2 states)
+
+
+def push_spread():
+    J = 100.0                                             # a short hammer blow, 100 N s
+    AB = mv(SA, SB)
+    assert close(AB[0], 0.004, 1e-12) and close(AB[1], -0.032, 1e-12)
+    xs0 = [J * b for b in SB]
+    assert close(xs0[1], 0.4, 1e-12)
+    ts, xs = lin_sim(SA, SB, xs0, lambda t: 0.0, 1.5, 3000)
+    p = [100 * x[0] for x in xs]
+    v = [x[1] for x in xs]
+    tm, pm = peak(ts, p)
+    assert close(pm, 2.73, 0.01) and close(tm, 0.151, 0.002)
+    s = Svg(760, 360, 'Where a push goes, on the suspension at rest. A 100 N s blow lands on the speed only: the blue '
+                      'arrow B, straight up to 0.4 m/s with no change of position. An instant later the speed has '
+                      'started to move the position and is itself falling: the orange arrow AB, pointing right and '
+                      'down. Between them B and AB cover both directions, so the input reaches every state. The '
+                      'purple path is the motion that follows, reaching 2.73 cm')
+    pl = Plot(s, 80, 320, 460, 270, (-1, 3), (-0.3, 0.5))
+    s.line(pl.X(-1), pl.Y(0), pl.X(3), pl.Y(0), INK, 1.2)
+    s.line(pl.X(0), pl.Y(-0.3), pl.X(0), pl.Y(0.5), INK, 1.2)
+    for t in (-1, 1, 2, 3):
+        s.text(pl.X(t), pl.Y(0) + 16, f'{t:g}', 10.5, GREY)
+    for t in (-0.2, 0.2, 0.4):
+        s.text(pl.X(0) - 7, pl.Y(t) + 4, f'{t:g}', 10.5, GREY, 'end')
+    label(s, pl.X(1.5), pl.Y(0) + 34, 'position x₁ (cm)', GREY, 11.5, 'middle', 'normal')
+    label(s, pl.X(0) + 8, pl.Y(0.5) + 12, 'speed x₂ (m/s)', GREY, 11.5, 'start', 'normal')
+    poly(pl, p, v, PURPLE, 2.2)
+    pl.dot(pm, v[ts.index(tm)], PURPLE, 4)
+    label(s, pl.X(pm) + 8, pl.Y(v[ts.index(tm)]) - 10, '2.73 cm', PURPLE, 11.5, 'start')
+    arrow(s, pl.X(0), pl.Y(0), pl.X(0), pl.Y(0.4), BLUE, 3)
+    label(s, pl.X(0) - 10, pl.Y(0.3), 'B: push → speed', BLUE, 12.5, 'end')
+    dt = 0.025
+    arrow(s, pl.X(0), pl.Y(0.4), pl.X(100 * J * AB[0] * dt), pl.Y(0.4 + J * AB[1] * dt), ORANGE, 3)
+    label(s, pl.X(100 * J * AB[0] * dt) + 8, pl.Y(0.4 + J * AB[1] * dt) - 6, 'AB: → position, speed falls', ORANGE,
+          12.5, 'start')
+    label(s, 575, 120, 'B = [0, 0.004]ᵀ', BLUE, 13, 'start')
+    label(s, 575, 140, 'speed only', BLUE, 11.5, 'start', 'normal')
+    label(s, 575, 175, 'AB = [0.004, −0.032]ᵀ', ORANGE, 13, 'start')
+    label(s, 575, 195, 'position too', ORANGE, 11.5, 'start', 'normal')
+    label(s, 575, 235, 'two different directions:', INK, 12, 'start', 'normal')
+    label(s, 575, 253, 'the push reaches both states', INK, 12, 'start', 'normal')
+    s.save('sweep-push-spread.svg', OUT)
+
+
+def ctrb_columns():
+    c1, c2 = ctrb(SA, SB)
+    det = c1[0] * c2[1] - c2[0] * c1[1]
+    assert close(det, -0.000016, 1e-12)
+    A2, B2 = [[-1.0, 0.0], [0.0, -3.0]], [1.0, 0.0]
+    d1, d2 = ctrb(A2, B2)
+    assert d1 == [1.0, 0.0] and d2 == [-1.0, 0.0] and d1[0] * d2[1] - d2[0] * d1[1] == 0
+    s = Svg(780, 340, 'The controllability test as a picture. Left, the suspension: the columns B = [0, 4] and '
+                      'AB = [4, -32] (in thousandths) point in different directions and span a parallelogram of area '
+                      '0.000016, not zero: rank 2, controllable. Right, A = diag(-1, -3) with B = [1, 0]: B and AB = [-1, 0] '
+                      'lie on the same line, area zero, rank 1. The second state is never pushed')
+    pa = Plot(s, 70, 300, 280, 230, (-2, 6), (-36, 8))
+    s.line(pa.X(-2), pa.Y(0), pa.X(6), pa.Y(0), INK, 1.2)
+    s.line(pa.X(0), pa.Y(-36), pa.X(0), pa.Y(8), INK, 1.2)
+    for t in (-32, -16):
+        s.text(pa.X(0) - 7, pa.Y(t) + 4, f'{t}', 10.5, GREY, 'end')
+    s.text(pa.X(4), pa.Y(0) + 16, '4', 10.5, GREY)
+    q = [(0, 0), (0, 4), (4, -28), (4, -32)]
+    s.path('M ' + ' L '.join(f'{pa.X(a):.1f} {pa.Y(b):.1f}' for a, b in q) + ' Z', GREEN, 1)
+    s.add(f'<path d="M {pa.X(0):.1f} {pa.Y(0):.1f} L {pa.X(0):.1f} {pa.Y(4):.1f} L {pa.X(4):.1f} {pa.Y(-28):.1f} '
+          f'L {pa.X(4):.1f} {pa.Y(-32):.1f} Z" fill="{GREEN}" fill-opacity="0.15" stroke="none"/>')
+    arrow(s, pa.X(0), pa.Y(0), pa.X(0), pa.Y(4), BLUE, 3)
+    arrow(s, pa.X(0), pa.Y(0), pa.X(4), pa.Y(-32), ORANGE, 3)
+    label(s, pa.X(0) - 8, pa.Y(4) - 2, 'B', BLUE, 13, 'end')
+    label(s, pa.X(4) + 8, pa.Y(-32) + 4, 'AB', ORANGE, 13, 'start')
+    label(s, pa.X(2.6), pa.Y(-10), 'area = |det| = 16', GREEN, 12, 'start')
+    label(s, 210, 50, 'suspension: area ≠ 0, rank 2', GREEN, 13)
+    label(s, 210, 330, 'units: thousandths', GREY, 11, 'middle', 'normal')
+    pb = Plot(s, 450, 300, 280, 230, (-2, 2), (-2, 2))
+    s.line(pb.X(-2), pb.Y(0), pb.X(2), pb.Y(0), INK, 1.2)
+    s.line(pb.X(0), pb.Y(-2), pb.X(0), pb.Y(2), INK, 1.2)
+    label(s, pb.X(2), pb.Y(0) - 8, 'x₁', GREY, 12, 'end')
+    label(s, pb.X(0) + 8, pb.Y(2) + 12, 'x₂', GREY, 12, 'start')
+    arrow(s, pb.X(0), pb.Y(0), pb.X(1), pb.Y(0), BLUE, 3)
+    arrow(s, pb.X(0), pb.Y(0), pb.X(-1), pb.Y(0), ORANGE, 3)
+    label(s, pb.X(1), pb.Y(0) - 10, 'B', BLUE, 13)
+    label(s, pb.X(-1), pb.Y(0) - 10, 'AB', ORANGE, 13)
+    s.line(pb.X(0), pb.Y(0.3), pb.X(0), pb.Y(1.7), RED, 2, '5 4')
+    label(s, pb.X(0) + 10, pb.Y(1.2), 'x₂: never reached', RED, 12, 'start')
+    label(s, 590, 50, 'diag(−1, −3), B = [1, 0]: one line, rank 1', RED, 13)
+    s.save('sweep-ctrb-columns.svg', OUT)
+
+
+def observe_pos():
+    C = [1.0, 0.0]
+    CA = [sum(C[k] * SA[k][j] for k in range(2)) for j in range(2)]
+    assert CA == [0.0, 1.0]
+    ts, xa = lin_sim(SA, SB, [-0.05, 0.0], lambda t: 0.0, 1.5, 1500)
+    _, xb = lin_sim(SA, SB, [-0.05, 0.3], lambda t: 0.0, 1.5, 1500)
+    ya, yb = [100 * x[0] for x in xa], [100 * x[0] for x in xb]
+    assert ya[0] == yb[0] == -5.0
+    k = ts.index(min(ts, key=lambda t: abs(t - 0.1)))
+    assert close(yb[k] - ya[k], 1.85, 0.01)
+    s = Svg(760, 320, 'The suspension seen through a position sensor only, C = [1 0]. Two starts with the same position, '
+                      '-5 cm, but different speeds, 0 and 0.3 m/s. At t = 0 the sensor reads the same, but the readings '
+                      'part at once (1.85 cm apart by 0.1 s), because speed shows up as the slope of the position: the row '
+                      'CA = [0 1]. The observability matrix [C; CA] is the identity, rank 2: nothing is hidden')
+    pl = Plot(s, 70, 270, 470, 210, (0, 1.5), (-6, 3))
+    pl.axes(xt=(0, 0.5, 1, 1.5), yt=(-5, -2.5, 0, 2.5), xl='time (s)', yl='sensor reading y = x₁ (cm)')
+    s.line(pl.X(0), pl.Y(0), pl.X(1.5), pl.Y(0), GREY, 1, '4 3')
+    poly(pl, ts, ya, PURPLE)
+    poly(pl, ts, yb, ORANGE)
+    pl.dot(0, -5, INK, 5)
+    label(s, pl.X(0) + 10, pl.Y(-5) + 16, 'same reading at t = 0', INK, 11.5, 'start')
+    label(s, pl.X(0.3), pl.Y(1.6), 'start speed 0.3 m/s', ORANGE, 12, 'start')
+    label(s, pl.X(0.55), pl.Y(-1.6), 'start speed 0', PURPLE, 12, 'start')
+    label(s, 565, 100, 'C = [1 0]: position', GREEN, 12.5, 'start')
+    label(s, 565, 125, 'CA = [0 1]: its slope,', GREEN, 12.5, 'start')
+    label(s, 565, 143, 'which is the speed', GREEN, 12.5, 'start')
+    label(s, 565, 180, '𝒪 = [C; CA] = I', INK, 13, 'start')
+    label(s, 565, 200, 'rank 2: observable', INK, 12, 'start', 'normal')
+    s.save('sweep-observe-pos.svg', OUT)
+
+
+def car_unobservable():
+    A, B = [[0.0, 1.0], [0.0, -0.05]], [0.0, 0.001]
+    C = [0.0, 1.0]
+    CA = [sum(C[k] * A[k][j] for k in range(2)) for j in range(2)]
+    assert CA == [0.0, -0.05]                            # first column of [C; CA] all zero: rank 1
+    u = lambda t: 1500.0 if t < 100 else 1000.0
+    ts, xa = lin_sim(A, B, [0.0, 20.0], u, 200.0, 4000)
+    _, xb = lin_sim(A, B, [10000.0, 20.0], u, 200.0, 4000)
+    assert all(a[1] == b[1] for a, b in zip(xa, xb))
+    assert all(close(b[0] - a[0], 10000, 1e-6) for a, b in zip(xa, xb))
+    vmax = max(x[1] for x in xa)
+    assert close(vmax, 20 + 10 * (1 - math.exp(-5)), 1e-3)
+    s = Svg(760, 320, 'Two cars with only a speedometer. Car A starts at 0, car B 10 km further down the road, both at '
+                      '20 m/s, with the same pushes: 1500 N for 100 s, then 1000 N. Left: their speeds are identical at '
+                      'every instant, one line on top of the other. Right: their positions stay exactly 10 km apart for '
+                      'ever. The speedometer cannot tell them apart: position is unobservable')
+    pv = Plot(s, 60, 260, 290, 190, (0, 200), (0, 35))
+    pv.axes(xt=(0, 100, 200), yt=(0, 20, 30), xl='time (s)', yl='speedometer (m/s)')
+    poly(pv, ts, [x[1] for x in xa], BLUE, 5)
+    poly(pv, ts, [x[1] for x in xb], ORANGE, 2, '6 4')
+    label(s, pv.X(100), pv.Y(32), 'A and B: the same line', INK, 12)
+    pp = Plot(s, 430, 260, 290, 190, (0, 200), (0, 18))
+    pp.axes(xt=(0, 100, 200), yt=(0, 5, 10, 15), xl='time (s)', yl='position (km), hidden')
+    poly(pp, ts, [x[0] / 1000 for x in xa], BLUE)
+    poly(pp, ts, [x[0] / 1000 for x in xb], ORANGE)
+    label(s, pp.X(150), pp.Y(xa[3000][0] / 1000) + 18, 'car A', BLUE, 12)
+    label(s, pp.X(150), pp.Y(xb[3000][0] / 1000) - 10, 'car B', ORANGE, 12)
+    arrow(s, pp.X(60), pp.Y(xa[1200][0] / 1000), pp.X(60), pp.Y(xb[1200][0] / 1000), RED, 1.6)
+    label(s, pp.X(60) + 6, pp.Y((xa[1200][0] + 5000) / 1000), '10 km, always', RED, 11.5, 'start')
+    s.save('sweep-car-unobservable.svg', OUT)
+
+
+def duality():
+    c1, c2 = ctrb(SA, SB)
+    At, Bt = tr(SA), SB                                   # the dual reads with B transposed as its C
+    O = [Bt, [sum(Bt[k] * At[k][j] for k in range(2)) for j in range(2)]]
+    Cm = tr([c1, c2])                                     # controllability matrix, columns B, AB
+    assert O == tr(Cm)
+    s = Svg(780, 420, 'Duality as two diagrams. Top: the system, input through B, state moved by A, read through C. '
+                      'Bottom: its dual, the same loop with every block transposed and B and C swapped: input through '
+                      'C transposed, state moved by A transposed, read through B transposed. The controllability matrix '
+                      'of the top is the transpose of the observability matrix of the bottom, so one test does both')
+    label(s, 30, 30, 'the system (A, B, C): ask "controllable?"', INK, 13, 'start')
+    ss_diagram(s, 30, 100, with_d=False)
+    label(s, 30, 230, 'its dual (Aᵀ, Cᵀ, Bᵀ): ask "observable?"', INK, 13, 'start')
+    ss_diagram(s, 30, 300, L=dict(B='Cᵀ', A='Aᵀ', C='Bᵀ'), with_d=False)
+    label(s, 590, 90, 'suspension:', INK, 12.5, 'start')
+    label(s, 590, 112, '𝒞 = [B, AB]', BLUE, 12.5, 'start')
+    label(s, 590, 132, '= [0 0.004; 0.004 −0.032]', BLUE, 12, 'start', 'normal')
+    label(s, 590, 290, 'dual:', INK, 12.5, 'start')
+    label(s, 590, 312, '𝒪 = [Bᵀ; BᵀAᵀ] = 𝒞ᵀ', GREEN, 12.5, 'start')
+    label(s, 590, 332, 'same rank, same answer', GREEN, 12, 'start', 'normal')
+    s.save('sweep-duality.svg', OUT)
+
+
+# ================= 39 Pole placement =================
+
+def state_feedback():
+    K = [16000.0, 2000.0]
+    Acl = [[SA[i][j] - SB[i] * K[j] for j in range(2)] for i in range(2)]
+    assert charpoly(Acl) == [1.0, 16.0, 128.0]
+    s = Svg(760, 330, 'State feedback. The plant is the state-space loop: u through B, the state moved by A. Every '
+                      'state is now tapped and fed back through the gain K, with a minus sign, to make the input: '
+                      'u = -Kx. Around the whole loop ẋ = Ax - BKx = (A - BK)x, so the closed-loop poles are the '
+                      'eigenvalues of A - BK, and K picks them')
+    y = 110
+    ss_diagram(s, 30, y, L=dict(u=''), with_d=False)
+    yk = y + 150
+    tap = 30 + 160 + 130
+    s.line(tap, y + 70, tap, yk, INK, 2)
+    s.circle(tap, y + 70, 3.5, INK)
+    arrow(s, tap, yk, 220, yk)
+    blk(s, 140, yk - 20, 80, 40, '−K', RED, 15)
+    s.line(140, yk, 42, yk, INK, 2)
+    arrow(s, 42, yk, 42, y + 4)
+    s.circle(42, y, 3.5, INK)
+    label(s, 30, y - 12, 'u', RED, 14)
+    label(s, 52, yk - 30, 'u = −Kx', RED, 13, 'start')
+    label(s, 590, 100, 'ẋ = Ax + Bu', INK, 13, 'start')
+    label(s, 590, 125, '   = Ax − BKx', INK, 13, 'start')
+    label(s, 590, 150, '   = (A − BK)x', PURPLE, 13.5, 'start')
+    label(s, 590, 195, 'closed-loop poles', INK, 12, 'start', 'normal')
+    label(s, 590, 213, '= eigenvalues of A − BK', INK, 12, 'start', 'normal')
+    label(s, 590, 245, 'one gain per state:', GREY, 12, 'start', 'normal')
+    label(s, 590, 263, 'K = [k₁ k₂ …]', GREY, 12, 'start', 'normal')
+    s.save('sweep-state-feedback.svg', OUT)
+
+
+def poles_move():
+    p0 = sorted(roots([1, 8, 64]), key=lambda z: z.imag)[1]
+    p1 = sorted(roots([1, 16, 128]), key=lambda z: z.imag)[1]
+    assert close(p0.real, -4, 1e-9) and close(p0.imag, 6.928, 0.001)
+    assert close(p1.real, -8, 1e-9) and close(p1.imag, 8, 1e-9)
+    z1 = -p1.real / abs(p1)
+    assert close(z1, 0.7071, 1e-4) and close(4 / 8, 0.5, 1e-12)
+    assert close(math.exp(-math.pi * z1 / math.sqrt(1 - z1 ** 2)), 0.0432, 0.0001)
+    assert close(abs(p0), 8, 1e-9)
+    s = Svg(780, 440, 'Where the suspension poles go. Grey crosses: the passive poles -4 plus or minus 6.93j, '
+                      'damping 0.5, 16 percent overshoot, on the dashed circle of radius 8. Green dots: the target, '
+                      '-8 plus or minus 8j, on the 45 degree lines (damping 0.707, 4.3 percent overshoot) and on the '
+                      'line Re s = -8 (settling in 4/8 = 0.5 s). Target polynomial: (s + 8)² + 64 = s² + 16s + 128')
+    pl = splane(s, 60, 410, 260, 400, (-11, 2), (-10, 10), xt=(-8, -4), yt=(-8, -6.93, 6.93, 8))
+    rr = pl.X(8) - pl.X(0)
+    s.add(f'<path d="M {pl.X(0):.1f} {pl.Y(8):.1f} A {rr:.1f} {rr:.1f} 0 0 0 {pl.X(0):.1f} {pl.Y(-8):.1f}" '
+          f'fill="none" stroke="{GREY}" stroke-dasharray="4 3"/>')
+    for sg in (1, -1):
+        s.line(pl.X(0), pl.Y(0), pl.X(-10), pl.Y(10 * sg), GREEN, 1.4, '6 4')
+    s.line(pl.X(-8), pl.Y(-10), pl.X(-8), pl.Y(10), BLUE, 1.4, '6 4')
+    for sg in (1, -1):
+        xmark(s, pl.X(p0.real), pl.Y(sg * p0.imag), GREY, 7, 3)
+        s.circle(pl.X(p1.real), pl.Y(sg * p1.imag), 7, GREEN)
+        arrow(s, pl.X(p0.real - 0.4), pl.Y(sg * (p0.imag + 0.15)), pl.X(p1.real + 0.5), pl.Y(sg * (p1.imag - 0.1)),
+              PURPLE, 2)
+    label(s, pl.X(-5.2), pl.Y(-2.2), '45° lines: ζ = 0.707', GREEN, 11)
+    label(s, pl.X(-8) + 6, pl.Y(-9.4), 'Re s = −8', BLUE, 11, 'start')
+    label(s, 380, 90, 'passive', GREY, 13.5, 'start')
+    label(s, 380, 112, '−4 ± 6.93j: ζ = 0.5, 16% over, about 1 s', GREY, 12.5, 'start', 'normal')
+    label(s, 380, 160, 'target', GREEN, 13.5, 'start')
+    label(s, 380, 182, '−8 ± 8j: ζ = 0.707, 4.3% over', GREEN, 12.5, 'start', 'normal')
+    label(s, 380, 200, 'settles in 4/8 = 0.5 s', GREEN, 12.5, 'start', 'normal')
+    label(s, 380, 250, '(s + 8)² + 64 = s² + 16s + 128', INK, 13.5, 'start')
+    label(s, 380, 290, 'match it to det(sI − A + BK)', INK, 12.5, 'start', 'normal')
+    label(s, 380, 308, '= s² + (8 + 0.004k₂)s + (64 + 0.004k₁)', INK, 12.5, 'start', 'normal')
+    s.save('sweep-poles-move.svg', OUT)
+
+
+def integral_action():
+    d = -800.0                                            # passengers' weight arrives at t = 0.2 s
+    load = lambda t: d if t >= 0.2 else 0.0
+    K = [16000.0, 2000.0]
+    Ka, kI = [48000.0, 4000.0], 256000.0                  # u = -48000 x1 - 4000 x2 + 256000 xI
+    Aaug = [[0.0, 1.0, 0.0], [-64 - 0.004 * Ka[0], -8 - 0.004 * Ka[1], 0.004 * kI], [-1.0, 0.0, 0.0]]
+    assert charpoly(Aaug) == [1.0, 24.0, 256.0, 1024.0]
+    assert polymul([1, 16, 128], [1, 8]) == [1, 24, 256, 1024]
+
+    def plain(t, x):
+        u = -K[0] * x[0] - K[1] * x[1]
+        return [x[1], -64 * x[0] - 8 * x[1] + 0.004 * (u + load(t))]
+
+    def integ(t, x):
+        u = -Ka[0] * x[0] - Ka[1] * x[1] + kI * x[2]
+        return [x[1], -64 * x[0] - 8 * x[1] + 0.004 * (u + load(t)), 0.0 - x[0]]
+    ts, xp = rk4(plain, [0.0, 0.0], 0.0, 2.0, 4000)
+    _, xi = rk4(integ, [0.0, 0.0, 0.0], 0.0, 2.0, 4000)
+    yp, yi = [100 * x[0] for x in xp], [100 * x[0] for x in xi]
+    assert close(yp[-1], -2.5, 0.01) and abs(yi[-1]) < 0.01
+    k = min(range(len(yi)), key=lambda i: yi[i])
+    assert close(yi[k], -1.02, 0.02)
+    s = Svg(760, 320, 'Integral action on the active suspension. At 0.2 s an 800 N load lands on the body. Orange: '
+                      'state feedback alone, K = [16000 2000], sags and stays 2.5 cm low, 800/32000. Purple: with an '
+                      'integrator added and three poles placed at -8 plus or minus 8j and -8, the body dips only 1.0 cm '
+                      'and is pushed back to exactly 0')
+    pl = Plot(s, 70, 270, 480, 210, (0, 2), (-3.2, 0.6))
+    pl.axes(xt=(0, 0.5, 1, 1.5, 2), yt=(-3, -2.5, -2, -1, 0), xl='time (s)', yl='body position (cm)')
+    s.line(pl.X(0), pl.Y(0), pl.X(2), pl.Y(0), GREY, 1, '4 3')
+    s.line(pl.X(0.2), pl.Y(-3.2), pl.X(0.2), pl.Y(0.6), RED, 1, '3 3')
+    label(s, pl.X(0.2) + 4, pl.Y(0.4), 'load on', RED, 11, 'start')
+    poly(pl, ts, yp, ORANGE)
+    poly(pl, ts, yi, PURPLE, 3)
+    label(s, pl.X(1.95), pl.Y(-2.5) - 8, 'state feedback: 2.5 cm low for ever', ORANGE, 12, 'end')
+    pl.dot(ts[k], yi[k], PURPLE, 4)
+    label(s, pl.X(ts[k]) + 8, pl.Y(yi[k]) + 16, f'{yi[k]:.1f} cm, then back to 0'.replace('-', '−'), PURPLE, 12, 'start')
+    label(s, 570, 95, 'with an integrator:', PURPLE, 12.5, 'start')
+    label(s, 570, 115, 'ẋ_I = r − y', PURPLE, 12.5, 'start')
+    label(s, 570, 145, 'u = −48000x₁ − 4000x₂', INK, 12, 'start', 'normal')
+    label(s, 570, 163, '     + 256000x_I', INK, 12, 'start', 'normal')
+    label(s, 570, 195, 'poles −8 ± 8j and −8:', INK, 12, 'start', 'normal')
+    label(s, 570, 213, 's³ + 24s² + 256s + 1024', INK, 12, 'start', 'normal')
+    s.save('sweep-integral-action.svg', OUT)
+
+
 if __name__ == '__main__':
     for fn in (car_model, analogy, laplace_map,
                rlc_step, mesh_current, opamp_pi, loading,
@@ -2238,6 +3041,10 @@ if __name__ == '__main__':
                rl_conditions, rl_rules, rl_test_point, rl_gain_at_point, rl_departure,
                lead_angle, lead_design, lag_pair, lag_ramp,
                sine_through, s_and_t, bandwidth, closed_loop_peak, gain_for_pm,
-               nyquist_two_gains, margins_lie, ms_circle):
+               nyquist_two_gains, margins_lie, ms_circle,
+               ss_block, ss_two_parts, eig_poles, ss_to_tf, car_sampled,
+               phase_chain, pv_worked, rlc_states, s_block, phi_entries, full_response, modes_plane,
+               push_spread, ctrb_columns, observe_pos, car_unobservable, duality,
+               state_feedback, poles_move, integral_action):
         fn()
     print('all numbers check out')

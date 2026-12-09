@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img">
+<title>The car sampled every T = 5 s (spread out so the dots show; the lesson uses 0.1 s). Top: the push, held constant between samples, 1000 N then 400 N from 40 s. Bottom: the true speed, line, and the discrete model x[k+1] = 0.7788 x[k] + 0.004424 u[k], dots. Every dot lands exactly on the line: 17.29 m/s at 40 s, heading for 8 m/s after the drop</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="100.0" x2="600.0" y2="100.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="100.0" x2="80.0" y2="40.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="75.0" y1="100.0" x2="80.0" y2="100.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="72.0" y="104.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="75.0" y1="50.0" x2="80.0" y2="50.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="72.0" y="54.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1000</text>
+<text x="70.0" y="30.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">push u (N)</text>
+<path d="M 80.0 50.0 L 340.0 50.0 L 340.0 80.0 L 600.0 80.0" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+<line x1="80.0" y1="100.0" x2="80.0" y2="50.0" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2 3"/>
+<line x1="112.5" y1="100.0" x2="112.5" y2="50.0" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2 3"/>
+<line x1="145.0" y1="100.0" x2="145.0" y2="50.0" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2 3"/>
+<line x1="177.5" y1="100.0" x2="177.5" y2="50.0" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2 3"/>
+<line x1="210.0" y1="100.0" x2="210.0" y2="50.0" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2 3"/>
+<line x1="242.5" y1="100.0" x2="242.5" y2="50.0" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2 3"/>
+<line x1="275.0" y1="100.0" x2="275.0" y2="50.0" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2 3"/>
+<line x1="307.5" y1="100.0" x2="307.5" y2="50.0" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2 3"/>
+<line x1="340.0" y1="100.0" x2="340.0" y2="80.0" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2 3"/>
+<line x1="372.5" y1="100.0" x2="372.5" y2="80.0" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2 3"/>
+<line x1="405.0" y1="100.0" x2="405.0" y2="80.0" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2 3"/>
+<line x1="437.5" y1="100.0" x2="437.5" y2="80.0" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2 3"/>
+<line x1="470.0" y1="100.0" x2="470.0" y2="80.0" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2 3"/>
+<line x1="502.5" y1="100.0" x2="502.5" y2="80.0" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2 3"/>
+<line x1="535.0" y1="100.0" x2="535.0" y2="80.0" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2 3"/>
+<line x1="567.5" y1="100.0" x2="567.5" y2="80.0" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="2 3"/>
+<line x1="80.0" y1="300.0" x2="600.0" y2="300.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="300.0" x2="80.0" y2="140.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="300.0" x2="80.0" y2="305.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="80.0" y="318.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="145.0" y1="300.0" x2="145.0" y2="305.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="145.0" y="318.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="210.0" y1="300.0" x2="210.0" y2="305.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="210.0" y="318.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="275.0" y1="300.0" x2="275.0" y2="305.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="275.0" y="318.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="340.0" y1="300.0" x2="340.0" y2="305.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="340.0" y="318.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="405.0" y1="300.0" x2="405.0" y2="305.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="405.0" y="318.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">50</text>
+<line x1="470.0" y1="300.0" x2="470.0" y2="305.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="470.0" y="318.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<line x1="535.0" y1="300.0" x2="535.0" y2="305.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="535.0" y="318.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">70</text>
+<line x1="600.0" y1="300.0" x2="600.0" y2="305.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="600.0" y="318.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">80</text>
+<line x1="75.0" y1="300.0" x2="80.0" y2="300.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="72.0" y="304.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="75.0" y1="241.8" x2="80.0" y2="241.8" stroke="#1f2933" stroke-width="1.5"/>
+<text x="72.0" y="245.8" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="75.0" y1="174.3" x2="80.0" y2="174.3" stroke="#1f2933" stroke-width="1.5"/>
+<text x="72.0" y="178.3" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">17.29</text>
+<text x="340.0" y="336.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">time (s)</text>
+<text x="70.0" y="130.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">speed v (m/s)</text>
+<path d="M 80.0 300.0 L 81.7 298.1 L 83.4 296.3 L 85.1 294.4 L 86.8 292.6 L 88.5 290.8 L 90.1 289.1 L 91.8 287.3 L 93.5 285.6 L 95.2 283.9 L 96.9 282.3 L 98.6 280.6 L 100.3 279.0 L 102.0 277.4 L 103.7 275.8 L 105.3 274.2 L 107.0 272.7 L 108.7 271.2 L 110.4 269.7 L 112.1 268.2 L 113.8 266.7 L 115.5 265.2 L 117.2 263.8 L 118.9 262.4 L 120.6 261.0 L 122.2 259.6 L 123.9 258.3 L 125.6 256.9 L 127.3 255.6 L 129.0 254.3 L 130.7 253.0 L 132.4 251.8 L 134.1 250.5 L 135.8 249.3 L 137.5 248.0 L 139.1 246.8 L 140.8 245.6 L 142.5 244.5 L 144.2 243.3 L 145.9 242.2 L 147.6 241.0 L 149.3 239.9 L 151.0 238.8 L 152.7 237.7 L 154.4 236.6 L 156.0 235.6 L 157.7 234.5 L 159.4 233.5 L 161.1 232.5 L 162.8 231.5 L 164.5 230.5 L 166.2 229.5 L 167.9 228.5 L 169.6 227.6 L 171.3 226.6 L 172.9 225.7 L 174.6 224.8 L 176.3 223.9 L 178.0 223.0 L 179.7 222.1 L 181.4 221.2 L 183.1 220.4 L 184.8 219.5 L 186.5 218.7 L 188.2 217.8 L 189.8 217.0 L 191.5 216.2 L 193.2 215.4 L 194.9 214.6 L 196.6 213.9 L 198.3 213.1 L 200.0 212.3 L 201.7 211.6 L 203.4 210.9 L 205.1 210.1 L 206.8 209.4 L 208.4 208.7 L 210.1 208.0 L 211.8 207.3 L 213.5 206.6 L 215.2 206.0 L 216.9 205.3 L 218.6 204.6 L 220.3 204.0 L 222.0 203.4 L 223.7 202.7 L 225.3 202.1 L 227.0 201.5 L 228.7 200.9 L 230.4 200.3 L 232.1 199.7 L 233.8 199.1 L 235.5 198.5 L 237.2 198.0 L 238.9 197.4 L 240.6 196.8 L 242.2 196.3 L 243.9 195.8 L 245.6 195.2 L 247.3 194.7 L 249.0 194.2 L 250.7 193.7 L 252.4 193.2 L 254.1 192.7 L 255.8 192.2 L 257.5 191.7 L 259.1 191.2 L 260.8 190.7 L 262.5 190.3 L 264.2 189.8 L 265.9 189.4 L 267.6 188.9 L 269.3 188.5 L 271.0 188.0 L 272.7 187.6 L 274.4 187.2 L 276.0 186.7 L 277.7 186.3 L 279.4 185.9 L 281.1 185.5 L 282.8 185.1 L 284.5 184.7 L 286.2 184.3 L 287.9 183.9 L 289.6 183.6 L 291.3 183.2 L 292.9 182.8 L 294.6 182.5 L 296.3 182.1 L 298.0 181.7 L 299.7 181.4 L 301.4 181.0 L 303.1 180.7 L 304.8 180.4 L 306.5 180.0 L 308.2 179.7 L 309.8 179.4 L 311.5 179.1 L 313.2 178.7 L 314.9 178.4 L 316.6 178.1 L 318.3 177.8 L 320.0 177.5 L 321.7 177.2 L 323.4 176.9 L 325.1 176.6 L 326.7 176.3 L 328.4 176.1 L 330.1 175.8 L 331.8 175.5 L 333.5 175.2 L 335.2 175.0 L 336.9 174.7 L 338.6 174.4 L 340.3 174.4 L 341.9 175.2 L 343.6 176.1 L 345.3 176.9 L 347.0 177.8 L 348.7 178.6 L 350.4 179.4 L 352.1 180.2 L 353.8 181.0 L 355.5 181.8 L 357.2 182.6 L 358.8 183.4 L 360.5 184.1 L 362.2 184.9 L 363.9 185.6 L 365.6 186.3 L 367.3 187.0 L 369.0 187.7 L 370.7 188.4 L 372.4 189.1 L 374.1 189.8 L 375.7 190.5 L 377.4 191.1 L 379.1 191.8 L 380.8 192.4 L 382.5 193.1 L 384.2 193.7 L 385.9 194.3 L 387.6 194.9 L 389.3 195.6 L 391.0 196.1 L 392.6 196.7 L 394.3 197.3 L 396.0 197.9 L 397.7 198.5 L 399.4 199.0 L 401.1 199.6 L 402.8 200.1 L 404.5 200.7 L 406.2 201.2 L 407.9 201.7 L 409.5 202.2 L 411.2 202.7 L 412.9 203.3 L 414.6 203.7 L 416.3 204.2 L 418.0 204.7 L 419.7 205.2 L 421.4 205.7 L 423.1 206.1 L 424.8 206.6 L 426.4 207.1 L 428.1 207.5 L 429.8 208.0 L 431.5 208.4 L 433.2 208.8 L 434.9 209.2 L 436.6 209.7 L 438.3 210.1 L 440.0 210.5 L 441.7 210.9 L 443.3 211.3 L 445.0 211.7 L 446.7 212.1 L 448.4 212.5 L 450.1 212.8 L 451.8 213.2 L 453.5 213.6 L 455.2 214.0 L 456.9 214.3 L 458.6 214.7 L 460.3 215.0 L 461.9 215.4 L 463.6 215.7 L 465.3 216.0 L 467.0 216.4 L 468.7 216.7 L 470.4 217.0 L 472.1 217.3 L 473.8 217.7 L 475.5 218.0 L 477.2 218.3 L 478.8 218.6 L 480.5 218.9 L 482.2 219.2 L 483.9 219.5 L 485.6 219.8 L 487.3 220.1 L 489.0 220.3 L 490.7 220.6 L 492.4 220.9 L 494.1 221.2 L 495.7 221.4 L 497.4 221.7 L 499.1 221.9 L 500.8 222.2 L 502.5 222.5 L 504.2 222.7 L 505.9 223.0 L 507.6 223.2 L 509.3 223.4 L 511.0 223.7 L 512.6 223.9 L 514.3 224.1 L 516.0 224.4 L 517.7 224.6 L 519.4 224.8 L 521.1 225.0 L 522.8 225.3 L 524.5 225.5 L 526.2 225.7 L 527.9 225.9 L 529.5 226.1 L 531.2 226.3 L 532.9 226.5 L 534.6 226.7 L 536.3 226.9 L 538.0 227.1 L 539.7 227.3 L 541.4 227.5 L 543.1 227.6 L 544.8 227.8 L 546.4 228.0 L 548.1 228.2 L 549.8 228.4 L 551.5 228.5 L 553.2 228.7 L 554.9 228.9 L 556.6 229.0 L 558.3 229.2 L 560.0 229.4 L 561.7 229.5 L 563.3 229.7 L 565.0 229.8 L 566.7 230.0 L 568.4 230.2 L 570.1 230.3 L 571.8 230.5 L 573.5 230.6 L 575.2 230.7 L 576.9 230.9 L 578.6 231.0 L 580.2 231.2 L 581.9 231.3 L 583.6 231.4 L 585.3 231.6 L 587.0 231.7 L 588.7 231.8 L 590.4 232.0 L 592.1 232.1 L 593.8 232.2 L 595.5 232.3 L 597.1 232.5 L 598.8 232.6 L 600.0 232.7" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<circle cx="80.0" cy="300.0" r="4.5" fill="#f59e0b" stroke="none"/>
+<circle cx="112.5" cy="267.8" r="4.5" fill="#f59e0b" stroke="none"/>
+<circle cx="145.0" cy="242.8" r="4.5" fill="#f59e0b" stroke="none"/>
+<circle cx="177.5" cy="223.3" r="4.5" fill="#f59e0b" stroke="none"/>
+<circle cx="210.0" cy="208.1" r="4.5" fill="#f59e0b" stroke="none"/>
+<circle cx="242.5" cy="196.2" r="4.5" fill="#f59e0b" stroke="none"/>
+<circle cx="275.0" cy="187.0" r="4.5" fill="#f59e0b" stroke="none"/>
+<circle cx="307.5" cy="179.8" r="4.5" fill="#f59e0b" stroke="none"/>
+<circle cx="340.0" cy="174.2" r="4.5" fill="#f59e0b" stroke="none"/>
+<circle cx="372.5" cy="189.2" r="4.5" fill="#f59e0b" stroke="none"/>
+<circle cx="405.0" cy="200.8" r="4.5" fill="#f59e0b" stroke="none"/>
+<circle cx="437.5" cy="209.9" r="4.5" fill="#f59e0b" stroke="none"/>
+<circle cx="470.0" cy="217.0" r="4.5" fill="#f59e0b" stroke="none"/>
+<circle cx="502.5" cy="222.5" r="4.5" fill="#f59e0b" stroke="none"/>
+<circle cx="535.0" cy="226.7" r="4.5" fill="#f59e0b" stroke="none"/>
+<circle cx="567.5" cy="230.1" r="4.5" fill="#f59e0b" stroke="none"/>
+<circle cx="600.0" cy="232.7" r="4.5" fill="#f59e0b" stroke="none"/>
+<text x="620.0" y="200.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">A_d = e^(−0.05·5)</text>
+<text x="620.0" y="218.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">= 0.7788</text>
+<text x="620.0" y="245.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">B_d = 0.004424</text>
+<text x="620.0" y="280.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">dots on the line:</text>
+<text x="620.0" y="296.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">exact, not approximate</text>
+</svg>

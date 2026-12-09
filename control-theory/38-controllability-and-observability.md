@@ -46,6 +46,15 @@ The system is **controllable exactly when $\mathcal{C}$ has rank $n$** (as many 
 
 Why that matrix: $B$ is where the input pushes directly. $AB$ is where that push has spread to an instant later, $A^2B$ the instant after that. Together the columns cover everything the input can ever reach. Full rank means it reaches every direction. (The list stops at $A^{n-1}$ because higher powers add nothing new.)
 
+## Seeing the push spread
+<!-- bite: 57a993cb-20e8-49af-9f1e-89d466ac7578 -->
+
+![The suspension at rest hit by a 100 N s blow. Blue arrow B: the blow lands on the speed only, straight up to 0.4 m/s. Orange arrow AB: an instant later the speed has started moving the position, and is itself falling. The purple path is the motion that follows, reaching 2.73 cm](images/sweep-push-spread.svg)
+
+The suspension at rest, hit with a short blow of 100 N s. At first, the blow only changes the speed: the blue arrow goes straight up, in the direction of $B = [0,\ 0.004]^T$, and position hasn't moved yet. An instant later the speed has started to change the position, and the damper has started to slow it down. That new direction is the orange arrow, $AB = [0.004,\ -0.032]^T$.
+
+$B$ and $AB$ point different ways, so between them they cover the whole plane. That is what full rank means. The purple path is the motion that follows: out to 2.73 cm, then back to rest.
+
 ## Controllability on the suspension
 <!-- bite: 6f7db6ce-06ed-4fb3-9e55-f850e631817b -->
 
@@ -54,6 +63,15 @@ With $A = \begin{bmatrix}0 & 1 \\ -64 & -8\end{bmatrix}$ and $B = \begin{bmatrix
 $$AB = \begin{bmatrix}0.004 \\ -0.032\end{bmatrix}, \qquad \mathcal{C} = \begin{bmatrix}0 & 0.004 \\ 0.004 & -0.032\end{bmatrix}$$
 
 Its determinant is $-0.000016 \ne 0$, so rank 2: controllable. The force pushes the speed directly, and the speed then moves the position, so between them every direction is reached.
+
+## Seeing the rank
+<!-- bite: ef7edcd0-a62d-4565-be5c-ed93931ade0d -->
+
+![Left: the suspension's columns B = [0, 4] and AB = [4, -32], in thousandths, point different ways and enclose a parallelogram of area 16 (thousandths squared), the size of the determinant: rank 2. Right: A = diag(-1, -3) with B = [1, 0]; B and AB = [-1, 0] lie on one line, area zero, rank 1, and the second state is never reached](images/sweep-ctrb-columns.svg)
+
+The determinant is the area between the two columns. On the left are the suspension's columns, drawn in thousandths. They point in different directions and enclose a real area, $0.000016$, so the rank is 2.
+
+On the right is a system that fails: $A = \begin{bmatrix}-1 & 0 \\ 0 & -3\end{bmatrix}$ with $B = [1,\ 0]^T$. Here $AB = [-1,\ 0]^T$ lies on the same line as $B$. The area is zero and the rank is 1. However long you push, nothing ever moves $x_2$.
 
 ## When controllability fails
 <!-- bite: 5bd28e1b-b1bc-4d48-9ad6-a6effc462f4a -->
@@ -87,6 +105,15 @@ The system is **observable exactly when $\mathcal{O}$ has rank $n$**. $C$ is wha
 
 **Detectable** is the weaker condition that matters: every *unstable* mode is observable. An unobservable stable mode decays harmlessly. **An unobservable unstable mode grows with no sign at the output** until something breaks. That's the formal version of lesson 23's warning: cancelling an unstable pole with a controller zero makes it unobservable.
 
+## Seeing a sensor tell starts apart
+<!-- bite: 973c7d1e-68be-4ff9-8c7e-246421dbfc34 -->
+
+![The suspension measured by position only, C = [1 0]. Two starts at the same position, -5 cm, with speeds 0 and 0.3 m/s. At t = 0 the sensor reads the same for both, but the readings separate at once, 1.85 cm apart by 0.1 s, because speed shows up as the slope of position, the row CA = [0 1]](images/sweep-observe-pos.svg)
+
+The suspension with only a position sensor, $C = [1\ \ 0]$. Two starts with the same position, $-5$ cm, but different speeds. At $t = 0$ the sensor reads the same for both. Within 0.1 s the readings are 1.85 cm apart.
+
+The second row explains it. $CA = [0\ \ 1]$ says the slope of the position reading is the speed. So watching the reading for even a moment reveals the speed as well. $\mathcal{O} = \begin{bmatrix}C \\ CA\end{bmatrix}$ is the identity, rank 2: nothing is hidden.
+
 ## Observability on the car
 <!-- bite: 121a9193-fac1-4e4b-81c6-58384b34562a -->
 
@@ -95,6 +122,15 @@ Give the car two states, position $p$ and speed $v$: $\dot{p} = v$ and $\dot{v} 
 $$A = \begin{bmatrix}0 & 1 \\ 0 & -0.05\end{bmatrix}, \quad CA = \begin{bmatrix}0 & -0.05\end{bmatrix}, \quad \mathcal{O} = \begin{bmatrix}0 & 1 \\ 0 & -0.05\end{bmatrix}$$
 
 The first column is all zeros: rank 1, not observable. Predict before reading: which state is hidden? Position. Start the car 10 km further down the road and every speedometer reading is identical, so no amount of watching tells you where you are. Swap the sensor for a GPS, $C = \begin{bmatrix}1 & 0\end{bmatrix}$, and $\mathcal{O}$ becomes the identity: observable.
+
+## Seeing position stay hidden
+<!-- bite: 6f645c0d-9a30-44e2-83fc-8671d89d662c -->
+
+![Two cars with only a speedometer. Car A starts at 0 and car B 10 km further on, both at 20 m/s, with the same pushes: 1500 N for 100 s, then 1000 N. Left: their speeds are identical at every instant. Right: their positions stay exactly 10 km apart for ever](images/sweep-car-unobservable.svg)
+
+Here is the 10 km thought experiment, simulated. Both cars get the same pushes: 1500 N for 100 s, then 1000 N. On the left, the speedometers trace one line, with no difference at any instant. On the right are the positions, which you can't see, staying exactly 10 km apart the whole time.
+
+No reading ever tells the two cars apart. That is an unobservable state.
 
 ## Duality
 <!-- bite: 13463ba3-1605-44aa-8468-eff25baed4e8 -->
@@ -112,6 +148,15 @@ Every controllability result has an observability twin. It's no coincidence: les
 | State-feedback gain $K$ | Observer gain $L$ |
 | LQR | Kalman filter |
 | Stabilisable | Detectable |
+
+## Seeing duality
+<!-- bite: 8be85afb-dd3d-4cdc-ab64-9794771609f4 -->
+
+![Top: a system with input through B, the state moved by A, read through C. Bottom: its dual, the same loop with every block transposed and B and C swapped, input through C transposed, state moved by A transposed, read through B transposed. The controllability matrix of the top is the transpose of the observability matrix of the bottom](images/sweep-duality.svg)
+
+The dual is the same loop with the blocks swapped round: where the system has $B$ at the input and $C$ at the output, the dual has $C^T$ at the input, $B^T$ at the output, and $A^T$ in the loop.
+
+Asking "is the top one controllable?" and asking "is the bottom one observable?" build the same matrix, one the transpose of the other. A matrix and its transpose always have the same rank, so the two questions always get the same answer.
 
 ## Minimal realisation
 <!-- bite: 6926326c-8e44-462d-b035-5dd8ab2fea40 -->

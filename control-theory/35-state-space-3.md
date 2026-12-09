@@ -45,6 +45,15 @@ $$A = \begin{bmatrix}0 & 1 & 0 \\ 0 & 0 & 1 \\ -a_0 & -a_1 & -a_2\end{bmatrix}, 
 
 Ones above the diagonal, the negated denominator coefficients along the bottom row (in reverse order), the input into the last state.
 
+## Seeing the integrator chain
+<!-- bite: 3abdfd60-ad9d-4645-8541-337145eb43d8 -->
+
+![Phase variables as a chain of three integrators. The input, scaled by b0, joins a sum whose output is the third derivative of y. The integrators turn it into x3 = y double dot, then x2 = y dot, then x1 = y. Each state is tapped and fed back through a2, a1 and a0 with a minus sign](images/sweep-phase-chain.svg)
+
+Phase variables as a picture: three integrators in a row. Whatever goes into an integrator is the derivative of what comes out. So the sum on the left makes $\dddot{y}$. One integration gives $x_3 = \ddot{y}$, the next gives $x_2 = \dot{y}$, and the last gives $x_1 = y$.
+
+The chain itself gives the plain rows, $\dot{x}_1 = x_2$ and $\dot{x}_2 = x_3$. The three feedback taps through $a_2$, $a_1$ and $a_0$, each with a minus sign, give the bottom row.
+
 ## Worked: a constant numerator
 <!-- bite: 416b2ce0-b88c-47ea-b008-7fba82e69316 -->
 
@@ -55,6 +64,15 @@ The differential equation is $\dddot{c} + 9\ddot{c} + 26\dot{c} + 24c = 24r$, so
 $$A = \begin{bmatrix}0 & 1 & 0 \\ 0 & 0 & 1 \\ -24 & -26 & -9\end{bmatrix}, \qquad B = \begin{bmatrix}0 \\ 0 \\ 24\end{bmatrix}, \qquad C = \begin{bmatrix}1 & 0 & 0\end{bmatrix}$$
 
 The bottom row is $-24, -26, -9$: the denominator, constant term first, with signs flipped.
+
+## Seeing the worked model
+<!-- bite: cac60780-c659-4db9-b07d-c38a591302a6 -->
+
+![The three phase variables of 24/(s³ + 9s² + 26s + 24) after a unit step. x1, the output, rises smoothly to 1 with no overshoot, since the poles -2, -3 and -4 are all real. x2, its slope, peaks at 0.75. x3, the slope of x2, peaks at 1.86, then goes negative as the rise slows](images/sweep-pv-worked.svg)
+
+The model you just built, given a unit step. Purple is $x_1 = y$: it climbs smoothly to 1 with no overshoot, because the poles $-2$, $-3$ and $-4$ (the roots of $s^3 + 9s^2 + 26s + 24$) are all real.
+
+Green is $x_2$, the slope of the purple curve. It peaks at 0.75, at the moment $y$ is climbing fastest. Orange is $x_3$, the slope of the green curve. It crosses zero right where green peaks, and goes negative as the climb slows. Each state really is the derivative of the one before.
 
 ## A numerator polynomial
 <!-- bite: 1763a0b0-055a-491b-8fd8-1640b13d34c1 -->
@@ -79,6 +97,15 @@ For a circuit, use the energy-storage variables (capacitor voltages, inductor cu
 Then use Kirchhoff's laws to write $v_L$ and $i_C$ in terms of the states and the input. For the series RLC circuit with states $x_1 = v_C$ and $x_2 = i$:
 
 $$\dot{x}_1 = \frac{1}{C}x_2, \qquad \dot{x}_2 = \frac{1}{L}\big(v - x_1 - Rx_2\big)$$
+
+## Seeing the circuit's states
+<!-- bite: df8d3a8b-698a-4512-ae78-1343e3ac9d52 -->
+
+![The series RLC circuit of lesson 04, R = 1 ohm, L = 1 H, C = 0.25 F, with states x1 = the capacitor voltage and x2 = the current. With a 1 V step the current surges to 0.36 A at 0.68 s and rings down to 0, while the capacitor voltage overshoots to 1.44 V at 1.62 s and settles at 1 V](images/sweep-rlc-states.svg)
+
+The series RLC circuit from lesson 04, with $R = 1$ Ω, $L = 1$ H and $C = 0.25$ F. The state equations become $\dot{x}_1 = 4x_2$ and $\dot{x}_2 = v - x_1 - x_2$.
+
+Switch on 1 V. The current (orange) surges first, to 0.36 A at 0.68 s, and then rings down to zero as the capacitor fills. The capacitor voltage (purple) follows behind, overshoots to 1.44 V, and settles at 1 V. Lesson 04 only showed the purple curve. State space gives you both energy stores at once.
 
 ## Characteristic equations agree
 <!-- bite: bc0a8796-96e8-406d-9bd3-46eb91fc0a18 -->

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" role="img">
+<title>The state-space form as a loop. The input u is pushed through B into the state; the state x moves by itself through A, fed back around the integrator; the sensors read the state through C, and D carries the input straight across to the output y. For the suspension: B = [0, 0.004], A = [0 1; -64 -8], C = [1 0], D = 0</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="30.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">u</text>
+<line x1="42.0" y1="150.0" x2="88.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="88.0" y1="150.0" x2="79.9" y2="146.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="88.0" y1="150.0" x2="79.9" y2="153.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="90.0" y="130.0" width="56.0" height="40.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="118.0" y="155.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<line x1="146.0" y1="150.0" x2="177.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="177.0" y1="150.0" x2="168.9" y2="146.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="177.0" y1="150.0" x2="168.9" y2="153.9" stroke="#1f2933" stroke-width="2"/>
+<circle cx="190.0" cy="150.0" r="12" fill="white" stroke="#1f2933"/>
+<line x1="181.6" y1="141.6" x2="198.4" y2="158.4" stroke="#1f2933" stroke-width="1"/>
+<line x1="181.6" y1="158.4" x2="198.4" y2="141.6" stroke="#1f2933" stroke-width="1"/>
+<text x="204.0" y="174.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<text x="170.0" y="142.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<line x1="202.0" y1="150.0" x2="230.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="230.0" y1="150.0" x2="221.9" y2="146.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="230.0" y1="150.0" x2="221.9" y2="153.9" stroke="#1f2933" stroke-width="2"/>
+<text x="216.0" y="142.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">ẋ</text>
+<rect x="232.0" y="130.0" width="54.0" height="40.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="259.0" y="155.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">∫</text>
+<line x1="286.0" y1="150.0" x2="320.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<circle cx="320.0" cy="150.0" r="3.5" fill="#1f2933" stroke="none"/>
+<text x="320.0" y="138.0" font-size="14" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x</text>
+<line x1="320.0" y1="150.0" x2="348.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="348.0" y1="150.0" x2="339.9" y2="146.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="348.0" y1="150.0" x2="339.9" y2="153.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="350.0" y="130.0" width="56.0" height="40.0" fill="#059669" stroke="#059669" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="378.0" y="155.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<line x1="406.0" y1="150.0" x2="437.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="437.0" y1="150.0" x2="428.9" y2="146.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="437.0" y1="150.0" x2="428.9" y2="153.9" stroke="#1f2933" stroke-width="2"/>
+<circle cx="450.0" cy="150.0" r="12" fill="white" stroke="#1f2933"/>
+<line x1="441.6" y1="141.6" x2="458.4" y2="158.4" stroke="#1f2933" stroke-width="1"/>
+<line x1="441.6" y1="158.4" x2="458.4" y2="141.6" stroke="#1f2933" stroke-width="1"/>
+<text x="432.0" y="142.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<text x="464.0" y="136.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<line x1="462.0" y1="150.0" x2="502.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="502.0" y1="150.0" x2="493.9" y2="146.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="502.0" y1="150.0" x2="493.9" y2="153.9" stroke="#1f2933" stroke-width="2"/>
+<text x="508.0" y="155.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">y</text>
+<line x1="320.0" y1="150.0" x2="320.0" y2="220.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="320.0" y1="220.0" x2="285.0" y2="220.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="285.0" y1="220.0" x2="293.1" y2="223.9" stroke="#1f2933" stroke-width="2"/>
+<line x1="285.0" y1="220.0" x2="293.1" y2="216.1" stroke="#1f2933" stroke-width="2"/>
+<rect x="227.0" y="200.0" width="56.0" height="40.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="255.0" y="225.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<line x1="227.0" y1="220.0" x2="190.0" y2="220.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="190.0" y1="220.0" x2="190.0" y2="163.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="190.0" y1="163.0" x2="186.1" y2="171.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="190.0" y1="163.0" x2="193.9" y2="171.1" stroke="#1f2933" stroke-width="2"/>
+<circle cx="64.0" cy="150.0" r="3.5" fill="#1f2933" stroke="none"/>
+<line x1="64.0" y1="150.0" x2="64.0" y2="80.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="64.0" y1="80.0" x2="227.0" y2="80.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="227.0" y1="80.0" x2="218.9" y2="76.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="227.0" y1="80.0" x2="218.9" y2="83.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="229.0" y="60.0" width="56.0" height="40.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="257.0" y="85.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">D</text>
+<line x1="285.0" y1="80.0" x2="450.0" y2="80.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="450.0" y1="80.0" x2="450.0" y2="137.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="450.0" y1="137.0" x2="453.9" y2="128.9" stroke="#1f2933" stroke-width="2"/>
+<line x1="450.0" y1="137.0" x2="446.1" y2="128.9" stroke="#1f2933" stroke-width="2"/>
+<text x="30.0" y="285.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">ẋ = Ax + Bu,   y = Cx + Du</text>
+<text x="585.0" y="70.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">B: where the input pushes</text>
+<text x="585.0" y="88.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">suspension: [0, 0.004]ᵀ</text>
+<text x="585.0" y="122.0" font-size="12.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">A: how the state moves itself</text>
+<text x="585.0" y="140.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">[0 1; −64 −8]</text>
+<text x="585.0" y="174.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">C: what the sensors read</text>
+<text x="585.0" y="192.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">[1 0], position</text>
+<text x="585.0" y="226.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">D: input straight to output</text>
+<text x="585.0" y="244.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0 for almost every plant</text>
+</svg>

@@ -45,6 +45,15 @@ $$e^{At} = I + At + \frac{A^2t^2}{2!} + \cdots$$
 
 But **don't compute it that way**; the series behaves badly. Software uses eigenvalues or a "scaling and squaring" method. It's a famously delicate problem: a classic paper on it is titled *"Nineteen Dubious Ways to Compute the Exponential of a Matrix"*.
 
+## Seeing the two parts
+<!-- bite: 70ee33bc-2183-43bd-af38-7eb4da717928 -->
+
+![The suspension released from 5 cm below rest while a steady 400 N push is applied. Grey dashed: the natural response, from -5 cm dying to 0. Orange: the forced response from rest, rising to 400/16000 = 2.5 cm. Purple: the actual motion, equal to the sum of the other two at every instant](images/sweep-ss-two-parts.svg)
+
+The suspension, let go from 5 cm below rest while a motor pushes up with a steady 400 N. The grey dashed curve is the natural response, $e^{At}\mathbf{x}(0)$: the starting 5 cm dying away by itself. The orange curve is the forced response: the 400 N acting from rest, settling at $400/16000 = 2.5$ cm. The purple curve is what really happens. Add grey and orange at any instant and you land exactly on purple.
+
+That is the whole formula: two separate jobs, done separately, then added.
+
 ## Eigenvalues are the poles
 <!-- bite: 78a8f812-0326-480c-ac8c-9620bb98033d -->
 
@@ -59,6 +68,15 @@ Check it on the suspension. With $A = \begin{bmatrix}0 & 1 \\ -64 & -8\end{bmatr
 $$\det(sI - A) = s(s + 8) + 64 = s^2 + 8s + 64 = 0 \quad\Rightarrow\quad s = -4 \pm 6.93j$$
 
 Compare with lesson 14: $\omega_n = \sqrt{64} = 8$, $\zeta = 8/16 = 0.5$, and poles at $-\zeta\omega_n \pm j\omega_d = -4 \pm 6.93j$. The same numbers, found with matrices.
+
+## Seeing eigenvalues as poles
+<!-- bite: 6887d28d-6184-42ca-92e5-3d0019b688c0 -->
+
+![Left: A = [0 1; -64 -8], det(sI - A) = s² + 8s + 64, eigenvalues -4 ± 6.93j. Middle: on the s plane the two poles sit 8 from the origin, at 60 degrees from the negative real axis, so the natural frequency is 8 and the damping ratio cos 60° = 0.5. Right: the bounce after release from 5 cm, inside the dying envelope e^(-4t), one swing every 2π/6.93 = 0.91 s](images/sweep-eig-poles.svg)
+
+The two eigenvalues of the suspension's $A$, $-4 \pm 6.93j$, plotted as poles. Their distance from the origin is $\omega_n = 8$, and the angle they make with the negative real axis is $60°$, so $\zeta = \cos 60° = 0.5$.
+
+On the right is what each part of the eigenvalue does to the bounce. The real part, $-4$, sets how fast it dies: the bounce stays inside the orange envelope $e^{-4t}$. The imaginary part, $6.93$, sets how fast it swings: one full swing every $2\pi/6.93 = 0.91$ s.
 
 ## Eigenvectors and modes
 <!-- bite: d530489e-86e6-4074-9c35-42fbd42276f8 -->
@@ -79,6 +97,15 @@ For the suspension, $(sI - A)^{-1}$ has $s^2 + 8s + 64$ underneath, and multiply
 $$G(s) = \frac{0.004}{s^2 + 8s + 64}$$
 
 Its DC gain is $0.004/64 = 1/16000$ m per newton: one over the spring stiffness, as it should be.
+
+## Seeing the conversion agree
+<!-- bite: 24088aeb-7134-4ea1-86b1-7f6b1e1aad04 -->
+
+![Left: A, B and C turn into the transfer function 0.004/(s² + 8s + 64) through C(sI - A)^-1 B. Right: the suspension pushed with a steady 1000 N. The line from the transfer function and the dots simulated from the matrices agree, settling at 6.25 cm, which is 1000/16000](images/sweep-ss-to-tf.svg)
+
+The same 1000 N push, worked out two ways. The blue line comes from the transfer function $0.004/(s^2 + 8s + 64)$. The orange dots come from stepping the state equations forward with $A$, $B$ and $C$. They agree at every point.
+
+Both settle at $1000/16000 = 6.25$ cm. That is the push divided by the spring stiffness, which is exactly what the DC gain $1/16000$ said.
 
 ## Converting back: many answers
 <!-- bite: 9531086f-dd78-4a6a-ae07-a8935c78fb00 -->
@@ -103,6 +130,15 @@ If the input is held constant between samples (a **zero-order hold**), the exact
 $$A_d = e^{AT}, \qquad B_d = A^{-1}(A_d - I)B \quad \text{(when } A \text{ is invertible)}$$
 
 The car makes it concrete. Its one-state model is $\dot{v} = -0.05v + 0.001u$. With $T = 0.1$ s: $A_d = e^{-0.005} = 0.99501$ and $B_d = (0.99501 - 1)/(-0.05) \times 0.001 = 9.98 \times 10^{-5}$.
+
+## Seeing the sampled car
+<!-- bite: 2b57daf7-b96b-4933-8af1-40bbf4918b8e -->
+
+![Top: the push, held constant between samples, 1000 N then 400 N from 40 s. Bottom: the car's true speed as a line, and the discrete model x[k+1] = 0.7788 x[k] + 0.004424 u[k] as dots every 5 s. Every dot lands exactly on the line, 17.29 m/s at 40 s, heading down towards 8 m/s after the drop](images/sweep-car-sampled.svg)
+
+The car again, but sampled every $T = 5$ s instead of 0.1 s so the dots are far enough apart to see. With $T = 5$: $A_d = e^{-0.05 \times 5} = 0.7788$ and $B_d = 0.004424$.
+
+The push is held flat between samples, 1000 N and then 400 N from 40 s, as a zero-order hold does. The blue line is the true continuous speed. The orange dots come from $x[k+1] = 0.7788\,x[k] + 0.004424\,u[k]$, one multiply and one add per step. Every dot sits on the line. That is what "exact" means here: as long as the input really is flat between samples, the discrete model loses nothing at the sample times.
 
 ## Discrete-time stability
 <!-- bite: 2bf586bb-707e-4459-a15b-7927a758531f -->

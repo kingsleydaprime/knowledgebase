@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" width="780" height="420" role="img">
+<title>Duality as two diagrams. Top: the system, input through B, state moved by A, read through C. Bottom: its dual, the same loop with every block transposed and B and C swapped: input through C transposed, state moved by A transposed, read through B transposed. The controllability matrix of the top is the transpose of the observability matrix of the bottom, so one test does both</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="30.0" y="30.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">the system (A, B, C): ask "controllable?"</text>
+<text x="30.0" y="88.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">u</text>
+<line x1="42.0" y1="100.0" x2="88.0" y2="100.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="88.0" y1="100.0" x2="79.9" y2="96.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="88.0" y1="100.0" x2="79.9" y2="103.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="90.0" y="80.0" width="56.0" height="40.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="118.0" y="105.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<line x1="146.0" y1="100.0" x2="177.0" y2="100.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="177.0" y1="100.0" x2="168.9" y2="96.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="177.0" y1="100.0" x2="168.9" y2="103.9" stroke="#1f2933" stroke-width="2"/>
+<circle cx="190.0" cy="100.0" r="12" fill="white" stroke="#1f2933"/>
+<line x1="181.6" y1="91.6" x2="198.4" y2="108.4" stroke="#1f2933" stroke-width="1"/>
+<line x1="181.6" y1="108.4" x2="198.4" y2="91.6" stroke="#1f2933" stroke-width="1"/>
+<text x="204.0" y="124.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<text x="170.0" y="92.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<line x1="202.0" y1="100.0" x2="230.0" y2="100.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="230.0" y1="100.0" x2="221.9" y2="96.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="230.0" y1="100.0" x2="221.9" y2="103.9" stroke="#1f2933" stroke-width="2"/>
+<text x="216.0" y="92.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">ẋ</text>
+<rect x="232.0" y="80.0" width="54.0" height="40.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="259.0" y="105.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">∫</text>
+<line x1="286.0" y1="100.0" x2="320.0" y2="100.0" stroke="#1f2933" stroke-width="2"/>
+<circle cx="320.0" cy="100.0" r="3.5" fill="#1f2933" stroke="none"/>
+<text x="320.0" y="88.0" font-size="14" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x</text>
+<line x1="320.0" y1="100.0" x2="348.0" y2="100.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="348.0" y1="100.0" x2="339.9" y2="96.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="348.0" y1="100.0" x2="339.9" y2="103.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="350.0" y="80.0" width="56.0" height="40.0" fill="#059669" stroke="#059669" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="378.0" y="105.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<line x1="406.0" y1="100.0" x2="460.0" y2="100.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="460.0" y1="100.0" x2="451.9" y2="96.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="460.0" y1="100.0" x2="451.9" y2="103.9" stroke="#1f2933" stroke-width="2"/>
+<text x="466.0" y="105.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">y</text>
+<line x1="320.0" y1="100.0" x2="320.0" y2="170.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="320.0" y1="170.0" x2="285.0" y2="170.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="285.0" y1="170.0" x2="293.1" y2="173.9" stroke="#1f2933" stroke-width="2"/>
+<line x1="285.0" y1="170.0" x2="293.1" y2="166.1" stroke="#1f2933" stroke-width="2"/>
+<rect x="227.0" y="150.0" width="56.0" height="40.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="255.0" y="175.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<line x1="227.0" y1="170.0" x2="190.0" y2="170.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="190.0" y1="170.0" x2="190.0" y2="113.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="190.0" y1="113.0" x2="186.1" y2="121.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="190.0" y1="113.0" x2="193.9" y2="121.1" stroke="#1f2933" stroke-width="2"/>
+<text x="30.0" y="230.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">its dual (Aᵀ, Cᵀ, Bᵀ): ask "observable?"</text>
+<text x="30.0" y="288.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">u</text>
+<line x1="42.0" y1="300.0" x2="88.0" y2="300.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="88.0" y1="300.0" x2="79.9" y2="296.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="88.0" y1="300.0" x2="79.9" y2="303.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="90.0" y="280.0" width="56.0" height="40.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="118.0" y="305.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Cᵀ</text>
+<line x1="146.0" y1="300.0" x2="177.0" y2="300.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="177.0" y1="300.0" x2="168.9" y2="296.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="177.0" y1="300.0" x2="168.9" y2="303.9" stroke="#1f2933" stroke-width="2"/>
+<circle cx="190.0" cy="300.0" r="12" fill="white" stroke="#1f2933"/>
+<line x1="181.6" y1="291.6" x2="198.4" y2="308.4" stroke="#1f2933" stroke-width="1"/>
+<line x1="181.6" y1="308.4" x2="198.4" y2="291.6" stroke="#1f2933" stroke-width="1"/>
+<text x="204.0" y="324.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<text x="170.0" y="292.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<line x1="202.0" y1="300.0" x2="230.0" y2="300.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="230.0" y1="300.0" x2="221.9" y2="296.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="230.0" y1="300.0" x2="221.9" y2="303.9" stroke="#1f2933" stroke-width="2"/>
+<text x="216.0" y="292.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">ẋ</text>
+<rect x="232.0" y="280.0" width="54.0" height="40.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="259.0" y="305.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">∫</text>
+<line x1="286.0" y1="300.0" x2="320.0" y2="300.0" stroke="#1f2933" stroke-width="2"/>
+<circle cx="320.0" cy="300.0" r="3.5" fill="#1f2933" stroke="none"/>
+<text x="320.0" y="288.0" font-size="14" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x</text>
+<line x1="320.0" y1="300.0" x2="348.0" y2="300.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="348.0" y1="300.0" x2="339.9" y2="296.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="348.0" y1="300.0" x2="339.9" y2="303.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="350.0" y="280.0" width="56.0" height="40.0" fill="#059669" stroke="#059669" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="378.0" y="305.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Bᵀ</text>
+<line x1="406.0" y1="300.0" x2="460.0" y2="300.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="460.0" y1="300.0" x2="451.9" y2="296.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="460.0" y1="300.0" x2="451.9" y2="303.9" stroke="#1f2933" stroke-width="2"/>
+<text x="466.0" y="305.0" font-size="14" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">y</text>
+<line x1="320.0" y1="300.0" x2="320.0" y2="370.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="320.0" y1="370.0" x2="285.0" y2="370.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="285.0" y1="370.0" x2="293.1" y2="373.9" stroke="#1f2933" stroke-width="2"/>
+<line x1="285.0" y1="370.0" x2="293.1" y2="366.1" stroke="#1f2933" stroke-width="2"/>
+<rect x="227.0" y="350.0" width="56.0" height="40.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="255.0" y="375.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Aᵀ</text>
+<line x1="227.0" y1="370.0" x2="190.0" y2="370.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="190.0" y1="370.0" x2="190.0" y2="313.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="190.0" y1="313.0" x2="186.1" y2="321.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="190.0" y1="313.0" x2="193.9" y2="321.1" stroke="#1f2933" stroke-width="2"/>
+<text x="590.0" y="90.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">suspension:</text>
+<text x="590.0" y="112.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">𝒞 = [B, AB]</text>
+<text x="590.0" y="132.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">= [0 0.004; 0.004 −0.032]</text>
+<text x="590.0" y="290.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">dual:</text>
+<text x="590.0" y="312.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">𝒪 = [Bᵀ; BᵀAᵀ] = 𝒞ᵀ</text>
+<text x="590.0" y="332.0" font-size="12" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">same rank, same answer</text>
+</svg>
