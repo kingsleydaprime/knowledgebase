@@ -84,6 +84,9 @@ In words: each factor is a number from 0 to 1 about the world, and multiplying m
 
 ![Utility scores for a goat: eat 0.4, chase 0.54, rest 0.4, so it chases](images/gd3-utility.svg)
 
+## Utility in numbers
+<!-- bite: 4a31d5ca-8854-4b08-b3b2-a2c2958ddb09 -->
+
 **Example 1.** hunger 0.8, food nearby 0.5, Ada near 0.9, energy 0.6.
 
 - eat = 0.8 × 0.5 = 0.4

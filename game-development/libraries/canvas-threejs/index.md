@@ -9,7 +9,7 @@ The browser is a good place to learn games: there's nothing to install but Node,
 ## What you'll build
 
 1. **Rooftop Runner** (lessons 01–18), a 2D platformer. Ada runs and jumps across Lagos rooftops, collects puff-puff, stomps the goats that guard the roofs, and reaches the green flag. One level, three lives, a timer, sound, menus, a save file, and a page on itch.io.
-2. **Market Maze** (lessons 19 onwards, coming next), a 3D game in Three.js. Find everything on the shopping list in a 3D market before it closes, while goats find their way to you.
+2. **Market Maze** (lessons 19–30), a 3D game in Three.js. Find everything on the shopping list in a 3D market before it closes, while goats find their way to you.
 
 By the end you'll be able to:
 
@@ -18,6 +18,8 @@ By the end you'll be able to:
 - tune a jump until it feels fair, with coyote time, jump buffering and a variable jump height;
 - give enemies simple behaviour with a state machine;
 - add a camera, animation, sound, menus and a save file;
+- place, light and move objects in 3D, with a camera that follows the player;
+- use a physics engine, and send enemies round a maze with A*;
 - measure a frame against its 16.67 ms budget, and ship the game to the web.
 
 ## Before you start
@@ -51,11 +53,22 @@ By the end you'll be able to:
 
 ### Market Maze (3D)
 
-Coming next: into 3D with Three.js, transforms and the scene graph, meshes and lights, models, a third-person controller, a physics engine, pathfinding goats, the 3D frame budget, and shipping.
+19. [[game-development/libraries/canvas-threejs/19-into-3d|19 — Into 3D with Three.js]]: a scene, a camera and a renderer; a box turning on the fixed loop.
+20. [[game-development/libraries/canvas-threejs/20-transforms-and-the-scene-graph/index|20 — Transforms and the Scene Graph]]: vectors, turning about y, and a stall that carries its sign.
+21. [[game-development/libraries/canvas-threejs/21-the-market-as-a-grid/index|21 — The Market as a Grid]]: the market built from a text map, cells to metres and back.
+22. [[game-development/libraries/canvas-threejs/22-meshes-materials-and-lights/index|22 — Meshes, Materials and Lights]]: Lambert lighting, a sun, ambient light and shadows.
+23. [[game-development/libraries/canvas-threejs/23-a-third-person-camera/index|23 — A Third-Person Camera]]: a follow camera eased into place, the same at any frame rate.
+24. [[game-development/libraries/canvas-threejs/24-moving-relative-to-the-camera/index|24 — Moving Relative to the Camera]]: WASD relative to the camera, and facing the way you walk.
+25. [[game-development/libraries/canvas-threejs/25-colliding-with-stalls/index|25 — Colliding with Stalls]]: a circle pushed out of boxes, and sliding round corners.
+26. [[game-development/libraries/canvas-threejs/26-crates-and-a-physics-engine|26 — Crates and a Physics Engine]]: Rapier, three kinds of body, and crates that tumble.
+27. [[game-development/libraries/canvas-threejs/27-goats-that-find-their-way/index|27 — Goats That Find Their Way]]: A* on the market grid, re-planned twice a second.
+28. [[game-development/libraries/canvas-threejs/28-the-shopping-list-and-the-clock/index|28 — The Shopping List and the Clock]]: the round's rules, the goat's behaviour tree, and the HUD.
+29. [[game-development/libraries/canvas-threejs/29-the-3d-frame-budget|29 — The 3D Frame Budget]]: measuring frames and draw calls, and 63 stalls in one draw.
+30. [[game-development/libraries/canvas-threejs/30-shipping-market-maze|30 — Shipping Market Maze]]: the whole main.ts, a build, and a page on itch.io.
 
 ## The project's files
 
-Each lesson that adds a module has a **lab**: its TypeScript file and a test, run with Node's test runner. The browser part (`main.ts`) is shown in pieces as it grows, and whole in lesson 18. The level and Ada's sprite sheet are in [`game-development/data/`](https://github.com/kingsleydaprime/knowledgebase/tree/main/game-development/data).
+Each lesson that adds a module has a **lab**: its TypeScript file and a test, run with Node's test runner. The browser part (`main.ts`) is shown in pieces as it grows, and whole in lessons 18 and 30. The level, the market map and Ada's sprite sheet are in [`game-development/data/`](https://github.com/kingsleydaprime/knowledgebase/tree/main/game-development/data).
 
 ## Related
 
@@ -65,4 +78,4 @@ Each lesson that adds a module has a **lab**: its TypeScript file and a test, ru
 
 ## About this subject
 
-Written 2026-12-09, lessons 01–18 (Rooftop Runner). The labs and the browser game haven't been run yet; each lesson says so under "About this lesson", and they're listed in `labs/README.md`. Pictures come from `scripts/diagrams/gamedev.py`, which runs the game's rules in Python and asserts every number the lessons print.
+Written 2026-12-09: lessons 01–18 (Rooftop Runner) and 19–30 (Market Maze). The labs and the browser game haven't been run yet; each lesson says so under "About this lesson", and they're listed in `labs/README.md`. Pictures come from `scripts/diagrams/gamedev.py` and `gamedev3d.py`, which run the games' rules in Python and assert every number the lessons print.

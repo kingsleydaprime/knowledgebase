@@ -51,6 +51,9 @@ explicit:         x ← x + v·Δt        then   v ← v + a·Δt
 semi-implicit:    v ← v + a·Δt        then   x ← x + v·Δt      (the new v)
 ```
 
+## The spring test
+<!-- bite: a14ad94c-9d10-400a-95c1-79445a019ed6 -->
+
 They look the same. They aren't. Take a spring pulling a weight back to 0 with acceleration $a = -kx$, $k = 10$, starting at $x = 1$, $v = 0$, with $\Delta t = 0.1$. Its energy, $\tfrac12 v^2 + \tfrac12 k x^2$, starts at 5 and, with no friction, should stay at 5 forever.
 
 ![A spring stepped 100 times with dt = 0.1: explicit Euler lets its energy grow from 5 to about 68,900; semi-implicit Euler keeps it near 5](images/gd3-euler-energy.svg)
@@ -74,6 +77,9 @@ Each step moves an object $v\,\Delta t$. If that's more than the thickness of a 
 
 ![Tunnelling: a ball at 30 m/s moves 0.5 m per 1/60 s step, so a 0.2 m wall can fall between two steps and never be touched](images/gd3-tunnelling.svg)
 
+## Tunnelling in numbers
+<!-- bite: 6126a74d-d56d-4489-b089-f0911bfea2eb -->
+
 **Example 1.** A goat at 2.5 m/s moves 2.5 / 60 = 0.0417 m a step. No risk.
 
 **Example 2.** A ball at 30 m/s moves 0.5 m a step. A 0.2 m wall can be missed.
@@ -81,6 +87,9 @@ Each step moves an object $v\,\Delta t$. If that's more than the thickness of a 
 **Example 3.** The fastest speed that can't skip a 0.2 m wall at 60 Hz: $0.2 \times 60 = 12$ m/s.
 
 **Example 4.** A bullet at 500 m/s moves 8.33 m a step: it skips almost anything.
+
+## Fixing tunnelling
+<!-- bite: b5cbd9ec-6715-47da-84be-8387852fcd17 -->
 
 The fixes, cheapest first: make walls thicker; take smaller steps for fast objects; **cast a ray** along the step's path instead of testing where it ends (the standard answer for bullets); or turn on the engine's **continuous collision detection** for that object only, which sweeps its shape along the path. It's expensive, so not for everything.
 
@@ -190,7 +199,7 @@ You can step motion with semi-implicit Euler and say why, spot a tunnelling risk
 ## Do it in your tool
 <!-- bite: 8668a90f-039c-4fa4-bfee-8720ec3dfebd -->
 
-- [[game-development/libraries/canvas-threejs/26-a-physics-engine|Canvas and Three.js: A Physics Engine]]
+- [[game-development/libraries/canvas-threejs/26-crates-and-a-physics-engine|Canvas and Three.js: Crates and a Physics Engine]]
 
 ## About this lesson
 <!-- bite: 49a69f07-05ef-4c6b-86c4-d55bbbdb35bb -->

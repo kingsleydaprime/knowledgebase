@@ -761,6 +761,19 @@ def threejs():
     assert close(shade((0, 1, 0), (0, 0.6, 0.8)), 0.7) and close(shade((0, 0, -1), (0, 0.6, 0.8)), 0.25)
     assert close(shade((0, 1, 0), (0.6, 0.8, 0)), 0.85) and close(shade((1, 0, 0), (0.6, 0.8, 0)), 0.7)
     assert 1024 * 1024 * 4 / 2 ** 20 == 4
+    # Three.js lesson quizzes, 23-26
+    assert r(camera_position((5, 0, 7), 0), 3) == (5, 4, 12.196) and round(4 * (1 - damp_factor(10, 1 / 60)), 3) == 3.386
+    assert r(forward(180), 4) == (0, 0, 1) and round(5 + 4 / 60, 4) == 5.0667 and round(facing_yaw((-1, 0, 0)), 6) == 90
+    assert r(push_out(5.8, 3.0, cell_box(3, 1)), 4) == (5.6, 3.0) and round(0.4 * 60) == 24 and round(4 / 60, 3) == 0.067
+    v = math.sqrt(2 * 9.81 * 1.25)
+    assert round(v, 3) == 4.952 and round((0.2 * v) ** 2 / (2 * 9.81), 3) == 0.05 and round(0.2 * v, 3) == 0.99
+    # Three.js lesson quizzes, 27-30
+    manh = lambda a, b: abs(a[0] - b[0]) + abs(a[1] - b[1])  # noqa: E731
+    assert manh((2, 3), (7, 1)) == 7 and 4 + manh((3, 5), (6, 1)) == 11 and 0.5 * 60 == 30 and 14 * CELL / 2.5 == 11.2
+    choice = lambda since, gap: 'home' if since < 3 else 'chase' if gap <= 10 else 'wander'  # noqa: E731
+    assert 120 - 50.5 - 2 * 10 == 49.5 and choice(4, 12) == 'wander' and choice(2, 5) == 'home'
+    assert 1 + 15 == 16 and 63 + 15 == 78 and round(1000 / 21, 1) == 47.6 and round(1000 / 144, 2) == 6.94
+    assert 120 * 60 == 7200 and 1280 * min(2.75, 2) == 2560
 
     with open(os.path.join(DATA, 'market.txt'), 'w') as f:
         f.write('\n'.join(MARKET) + '\n')

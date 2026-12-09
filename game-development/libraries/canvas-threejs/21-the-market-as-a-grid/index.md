@@ -114,12 +114,13 @@ for (const s of market.stalls) {
 
 ```ts
 const ITEM_COLOURS: Record<string, string> = { T: "#dc2626", Y: "#a16207", O: "#a855f7", R: "#f5f5f4", F: "#38bdf8" };
-for (const item of market.items) {
+const itemBalls = market.items.map((item) => {               // kept, so lesson 28 can pick them up
   const { x, z } = cellToWorld(item);
-  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.3), new THREE.MeshBasicMaterial({ color: ITEM_COLOURS[item.code] }));
-  ball.position.set(x, 0.5, z);
-  scene.add(ball);
-}
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.3), new THREE.MeshBasicMaterial({ color: ITEM_COLOURS[item.code] }));
+  mesh.position.set(x, 0.5, z);
+  scene.add(mesh);
+  return { code: item.code, mesh };
+});
 
 const ada = new THREE.Mesh(new THREE.CapsuleGeometry(0.4, 1), new THREE.MeshBasicMaterial({ color: "#2563eb" }));
 const start = cellToWorld(market.ada);
@@ -130,7 +131,7 @@ camera.position.set(12, 22, 26);                       // high above the market'
 camera.lookAt(12, 0, 10);                              // the middle of the 24 × 20 m floor
 ```
 
-Add the goat the same way, as a white box at `market.goats[0]`.
+Add the goat the same way, as a white 0.8 m box called `goatMesh` at `market.goats[0]`, 0.4 m up.
 
 **Done when** the whole market is on screen from above: the stalls match the map, the five coloured items are on their walkways, and Ada is the blue capsule in the top-left corner.
 

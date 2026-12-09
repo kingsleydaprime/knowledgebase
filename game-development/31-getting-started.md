@@ -47,8 +47,6 @@ Where the picture stops working: food gets eaten whether it's good or not. A gam
 ## 2. The ladder
 <!-- bite: 9673ae23-ed5d-4fd2-88e9-2923ca4d7bc1 -->
 
-![The ladder of first games: Pong, Breakout, a one-level platformer, a top-down game with AI, a small 3D game, then a direction](images/gd3-ladder.svg)
-
 Each step adds exactly one big new thing:
 
 1. **Pong**: input, movement, collision, a score, a winner. A weekend.
@@ -57,6 +55,11 @@ Each step adds exactly one big new thing:
 4. **A top-down game with enemies**: state machines, pathfinding, spawning, maybe random levels.
 5. **A small 3D game**: transforms, cameras, lighting. You built this too: Market Maze.
 6. **Then pick a direction**: graphics, gameplay, tools, engines or networking.
+
+## Seeing the ladder
+<!-- bite: ae307ac0-60f1-4659-a1fa-964653bb8e0f -->
+
+![The ladder of first games: Pong, Breakout, a one-level platformer, a top-down game with AI, a small 3D game, then a direction](images/gd3-ladder.svg)
 
 Ship each one on itch.io. A finished Pong online beats an unfinished epic on your laptop.
 

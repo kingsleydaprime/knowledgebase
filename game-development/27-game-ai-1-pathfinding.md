@@ -9,7 +9,7 @@ The goat in Rooftop Runner walked straight at Ada. In the market a stall is in t
 ## Before you start
 <!-- bite: 40bfc118-3972-45b7-985f-8eba14bf2024 -->
 
-You've done [[game-development/13-enemy-state-machines|Enemy State Machines]] and [[game-development/07-tile-maps|Tile Maps]]. [[02-breadth-first-search|Breadth-First Search]] helps: A* is a smarter version of it.
+You've done [[game-development/13-enemy-state-machines|Enemy State Machines]] and [[game-development/07-tile-maps|Tile Maps]]. [[dsa/02-data-structures/09-graphs/05-traversal/02-breadth-first-search|Breadth-First Search]] helps: A* is a smarter version of it.
 
 After this lesson you will be able to:
 
@@ -60,6 +60,9 @@ For $h$ on a grid where you move in four directions, use the **Manhattan distanc
 A 6 × 4 grid, a wall two cells tall in column 2, start S at (0, 1), goal G at (5, 1).
 
 ![A* on a 6 by 4 grid: from S to G round a wall in 7 steps; it opens 13 cells where breadth-first search opens 21](images/gd3-astar-small.svg)
+
+## A* on the small grid, step by step
+<!-- bite: fea82a1f-3728-403c-9dee-5cadd5e582f8 -->
 
 1. S: $g = 0$, $h = 5 + 0 = 5$, $f = 5$. Open it. Neighbours: (1, 1) gets $g = 1$, $h = 4$, $f = 5$; (0, 0) and (0, 2) get $f = 1 + 6 = 7$.
 2. Smallest $f$ is (1, 1) at 5. Its right neighbour is the wall. (1, 0) and (1, 2) get $f = 2 + 5 = 7$.
@@ -173,6 +176,6 @@ You can run A* by hand with $f = g + h$, explain why Manhattan distance is a saf
 ## About this lesson
 <!-- bite: 977810ec-e020-4a30-8c19-1084410a94f4 -->
 
-- **Level:** intermediate. Core lesson 27 of [[game-development/index|Game Development]]. A* is a graph search: [[02-dijkstra|Dijkstra]] is A* with $h = 0$ and costs on the edges.
+- **Level:** intermediate. Core lesson 27 of [[game-development/index|Game Development]]. A* is a graph search: [[dsa/02-data-structures/09-graphs/06-algorithms/02-dijkstra|Dijkstra]] is A* with $h = 0$ and costs on the edges.
 - **Checked:** the 7-step path with 13 cells opened against 21, and the market's 14 steps with 30 opened against 57, are asserted by `scripts/diagrams/gamedev3d.py`, which runs A* and breadth-first search on both grids.
 - **Written:** 2026-12-09, partly from the August 2026 note "Game AI".

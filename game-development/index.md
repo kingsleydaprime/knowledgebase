@@ -16,6 +16,7 @@ By the end you will be able to:
 - give enemies behaviour with state machines, and decide what happens when characters touch;
 - add a camera, animation, sound, menus and saving;
 - find out what's slowing a game down, and fix it;
+- build a 3D game with a follow camera, a physics engine and enemies that find their way;
 - explain how online multiplayer hides the delay between players;
 - ship a game, and plan one you can actually finish.
 
@@ -57,16 +58,23 @@ Every build subject makes the same two games, so you can compare tools: **Roofto
 18. [[game-development/18-performance-and-the-frame-budget|18 — Performance and the Frame Budget]]: measuring frames, culling and garbage.
 19. [[game-development/19-shipping-a-game|19 — Shipping a Game]]: release builds, itch.io and a pre-release check.
 
-### Graphics, 3D and beyond
+### A 3D game, idea by idea
 
-20. [[game-development/23-graphics-for-games-1-the-3d-frame-budget|20 — Graphics for Games]]: fitting drawing into the frame budget, skipping what can't be seen, and the tricks that look real but aren't.
-21. [[game-development/25-game-physics|24 — Game Physics]]: detecting collisions at scale, stable integration, fast objects and walls, and when not to use a physics engine.
-22. [[game-development/28-game-ai-2-behaviour-trees-and-utility|26 — Game AI]]: ways to program enemy behaviour, finding paths around a level, and why a perfect opponent isn't fun.
-23. [[game-development/29-multiplayer-and-networking|28 — Multiplayer and Networking]]: hiding the delay between players by predicting, smoothing and correcting.
-24. [[game-development/30-tools-and-production|29 — Tools and Production]]: getting art and levels into the game, fast iteration, and keeping scope small.
-25. [[game-development/31-getting-started|30 — Getting Started]]: the ladder from Pong upward, game jams, and what to skip.
+20. [[game-development/20-space-and-transforms|20 — Space and Transforms]]: three numbers and a turn; vectors, rotating about y, and parent and child objects.
+21. [[game-development/21-the-3d-rendering-pipeline|21 — The 3D Rendering Pipeline]]: from a corner in the world to a pixel on the screen, and Lambert lighting.
+22. [[game-development/22-3d-cameras-and-character-controllers|22 — 3D Cameras and Character Controllers]]: a follow camera with damping, and moving relative to the camera.
+23. [[game-development/23-graphics-for-games-1-the-3d-frame-budget|23 — Graphics for Games 1: The 3D Frame Budget]]: CPU or GPU, draw calls, culling and level of detail.
+24. [[game-development/24-graphics-for-games-2-shaders-and-tricks|24 — Graphics for Games 2: Shaders and Tricks]]: shaders, shadow maps, and the fakes that make a scene look lit.
+25. [[game-development/25-game-physics|25 — Game Physics]]: stable integration, push-out, and fast objects passing through walls.
+26. [[game-development/26-physics-engines|26 — Physics Engines]]: bodies and colliders, the physics step, and when to use an engine.
+27. [[game-development/27-game-ai-1-pathfinding|27 — Game AI 1: Pathfinding]]: breadth-first search and A* on a grid.
+28. [[game-development/28-game-ai-2-behaviour-trees-and-utility|28 — Game AI 2: Behaviour Trees and Utility]]: deciding what to do, and why a perfect opponent isn't fun.
 
-**Coming next (lessons 21–30):** 3D space and transforms, the 3D rendering pipeline, 3D cameras and character controllers, physics engines in practice, and the 3D frame budget, written alongside Market Maze. The numbers 21–23, 25 and 27 are kept free for them.
+### Beyond one player
+
+29. [[game-development/29-multiplayer-and-networking|29 — Multiplayer and Networking]]: hiding the delay between players by predicting, smoothing and correcting.
+30. [[game-development/30-tools-and-production|30 — Tools and Production]]: getting art and levels into the game, fast iteration, and keeping scope small.
+31. [[game-development/31-getting-started|31 — Getting Started]]: the ladder from Pong upward, game jams, and what to skip.
 
 ## Engines
 
@@ -81,13 +89,13 @@ Every build subject makes the same two games, so you can compare tools: **Roofto
 ## Key ideas to remember
 
 1. **The slowest frame is what players feel.** → [[game-development/01-what-game-development-actually-is|01]]
-2. **Believable at full speed beats correct.** Game physics fakes reality rather than simulating it. → [[game-development/25-game-physics|24]]
+2. **Believable at full speed beats correct.** Game physics fakes reality rather than simulating it. → [[game-development/25-game-physics|25]]
 3. **Building an engine while believing you're building a game** is the most common way an ambitious first project dies. → [[game-development/01-what-game-development-actually-is|01]]
 4. **Run the game's logic in fixed time steps,** separately from drawing, so it behaves the same on every computer. → [[game-development/02-engines-and-the-game-loop|02]]
-5. **Find out whether the processor or the graphics card is the bottleneck before optimising.** Guessing wrong wastes days. → [[game-development/23-graphics-for-games-1-the-3d-frame-budget|20]]
-6. **Don't use realistic physics for the player character.** Good controls are designed, not simulated. → [[game-development/25-game-physics|24]]
-7. **Never trust the player's computer in multiplayer.** The server decides; each player's game predicts. → [[game-development/29-multiplayer-and-networking|28]]
-8. **Estimate your game, then cut it to a third.** A finished Pong online beats an unfinished RPG on your laptop. → [[game-development/31-getting-started|30]]
+5. **Find out whether the processor or the graphics card is the bottleneck before optimising.** Guessing wrong wastes days. → [[game-development/23-graphics-for-games-1-the-3d-frame-budget|23]]
+6. **Don't use realistic physics for the player character.** Good controls are designed, not simulated. → [[game-development/25-game-physics|25]]
+7. **Never trust the player's computer in multiplayer.** The server decides; each player's game predicts. → [[game-development/29-multiplayer-and-networking|29]]
+8. **Estimate your game, then cut it to a third.** A finished Pong online beats an unfinished RPG on your laptop. → [[game-development/31-getting-started|31]]
 
 ## Related
 
@@ -104,6 +112,6 @@ These courses go deeper into what games use:
 
 ## About this course
 
-- **Shape (2026-12-09):** the engine-free core of the game-development subjects, like [[backend/index|Backend]] for its frameworks. Lessons 03–19 were written on 2026-12-09 alongside Rooftop Runner; 01–02 were brought to the lesson standard the same day; 20, 24, 26, 28, 29 and 30 are the August 2026 notes (renumbered from 03–08), to be brought to the standard with the 3D lessons.
-- **Pictures:** `scripts/diagrams/gamedev.py` runs the game's rules (the loop, the jump, tiles, coyote time, the camera, the goat) and asserts every number the lessons and quizzes print before drawing.
+- **Shape (2026-12-09):** the engine-free core of the game-development subjects, like [[backend/index|Backend]] for its frameworks. Lessons 03–19 were written on 2026-12-09 alongside Rooftop Runner and 20–31 alongside Market Maze; 01–02 were brought to the lesson standard the same day. The August 2026 notes (graphics, physics, AI, multiplayer, production, getting started) were rewritten into 23–25 and 28–31.
+- **Pictures:** `scripts/diagrams/gamedev.py` (2D) and `scripts/diagrams/gamedev3d.py` (3D) run the game's rules (the loop, the jump, tiles, coyote time, the camera, the goat, the market, A*) and assert every number the lessons and quizzes print before drawing.
 - **Where it came from:** the August notes are from reference sources, checked against the [roadmap.sh game developer roadmap](https://roadmap.sh/game-developer) and Glenn Fiedler's *Fix Your Timestep!*. The author hasn't shipped a commercial game, so treat the industry section in note 01 as reported, not lived.

@@ -175,6 +175,15 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[game-development/libraries/canvas-threejs/16-saving-progress/index\|Saving Progress (Rooftop Runner)]] | `python3 labs/run.py saving-progress/typescript` | nothing |
 | [[game-development/libraries/canvas-threejs/17-performance/index\|Performance (Rooftop Runner)]] | `python3 labs/run.py performance/typescript` | nothing |
 | [[game-development/libraries/canvas-threejs/18-shipping-rooftop-runner\|Rooftop Runner in the browser]] (lessons 01, 02, 18 and every "Done when" you play) | in `workspace/rooftop-runner/`: `npm create vite@latest` set-up as lesson 01, copy `src/`, `levels/`, `public/`, then `npm run dev`, then `npm run build && npm run preview` | a browser; the itch.io upload needs an account |
+| [[game-development/libraries/canvas-threejs/20-transforms-and-the-scene-graph/index\|Transforms and the Scene Graph (Market Maze)]] | `python3 labs/run.py transforms-and-the-scene-graph/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/21-the-market-as-a-grid/index\|The Market as a Grid (Market Maze)]] | `python3 labs/run.py the-market-as-a-grid/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/22-meshes-materials-and-lights/index\|Meshes, Materials and Lights (Market Maze)]] | `python3 labs/run.py meshes-materials-and-lights/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/23-a-third-person-camera/index\|A Third-Person Camera (Market Maze)]] | `python3 labs/run.py a-third-person-camera/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/24-moving-relative-to-the-camera/index\|Moving Relative to the Camera (Market Maze)]] | `python3 labs/run.py moving-relative-to-the-camera/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/25-colliding-with-stalls/index\|Colliding with Stalls (Market Maze)]] | `python3 labs/run.py colliding-with-stalls/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/27-goats-that-find-their-way/index\|Goats That Find Their Way (Market Maze)]] | `python3 labs/run.py goats-that-find-their-way/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/28-the-shopping-list-and-the-clock/index\|The Shopping List and the Clock (Market Maze)]] | `python3 labs/run.py the-shopping-list-and-the-clock/typescript` | nothing |
+| [[game-development/libraries/canvas-threejs/30-shipping-market-maze\|Market Maze in the browser]] (lessons 19, 26, 29, 30 and every "Done when" you play) | in `workspace/market-maze/`: `npm create vite@latest` set-up as lesson 19 with `three@0.170.0` and `@dimforge/rapier3d-compat@0.14.0`, copy `src/`, then `npm run dev`, then `npm run build && npm run preview`; check the whole `main.ts` in lesson 30 compiles | a browser, ideally a phone too; the itch.io upload needs an account |
 
 ## Live runs still to do
 

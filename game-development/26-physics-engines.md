@@ -68,6 +68,9 @@ $n$ bodies have $n(n-1)/2$ possible pairs. In words: each body against every oth
 
 Testing half a million shape pairs every 1/60 s isn't possible. The **broad phase** puts each body's bounding box into a grid or a tree, so it only compares bodies in the same area. **Example:** 1,000 bodies spread over 100 grid cells, 10 a cell, gives $100 \times 45 = 4{,}500$ pairs, 111 times fewer.
 
+## The narrow phase and the solver
+<!-- bite: ecb99115-3b6d-42cc-951e-9fe6c0fa2659 -->
+
 The **narrow phase** tests those pairs exactly and reports each contact: where, which direction, how deep. Then the **solver** pushes the bodies apart. It goes round all the contacts a few times (4 to 10 is common), getting closer each time, and stops before it's perfect. That's why tall stacks jitter and heavy things sink a little: more rounds fix it and cost time.
 
 ## 3. Raycasts
@@ -176,7 +179,7 @@ You can pick the body type for each object, explain broad phase, narrow phase an
 ## Do it in your tool
 <!-- bite: 7e8240ff-53bb-4ed2-9a6c-7501bf6214cd -->
 
-- [[game-development/libraries/canvas-threejs/26-a-physics-engine|Canvas and Three.js: A Physics Engine]]
+- [[game-development/libraries/canvas-threejs/26-crates-and-a-physics-engine|Canvas and Three.js: Crates and a Physics Engine]]
 
 ## About this lesson
 <!-- bite: 584f4ae9-6e0c-4510-84d1-722c7412ea47 -->
