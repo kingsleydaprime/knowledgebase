@@ -43,6 +43,13 @@ You'll also see "Gini Index". But is that the same thing as Gini impurity? Not q
 
 > **Note:** Gini Index selects the lowest weighted average of the Gini Impurity.
 
+## Seeing Gini beside entropy
+<!-- bite: 27f1832c-3d8d-4d57-b88c-c953344b7416 -->
+
+![Entropy and Gini impurity against the share of class 1: both are 0 at the ends, entropy peaks at 1 and Gini at 0.5 when the classes are evenly mixed.](../images/entropy-vs-gini.svg)
+
+Gini impurity has the same shape as entropy from lesson 09: 0 for a pure node, highest at half and half. For two classes its peak is 0.5, where entropy's is 1.
+
 Next: three short examples of the Gini impurity of one node, then a whole tree.
 
 ## Gini worked example 1: a pure node and an even node
@@ -138,6 +145,13 @@ $$
 \text{Gini Index} (S) = 1 - \left[\left(\frac{6}{10}\right)^2 + \left(\frac{2}{10}\right)^2 + \left(\frac{1}{10}\right)^2 + \left(\frac{1}{10}\right)^2\right] = 0.58
 $$
 
+## Seeing the Weekend data
+<!-- bite: bed4045a-8d19-4d7c-b243-d8496b776f8d -->
+
+![The whole set: 10 rows (6 Cinema, 2 Tennis, 1 Stay In, 1 Shopping), Gini 0.58. four classes, so Gini can go above 0.5](../images/sweep-dt-weekend-whole.svg)
+
+Ten weekends in four classes: 6 Cinema, 2 Tennis, 1 Stay In, 1 Shopping. Gini is 0.58; with four classes it can go above 0.5.
+
 ## Step 2: Choose the root node
 <!-- bite: 8cc5c9d4-8ab9-4f8f-87da-ff7bb5a6a140 -->
 
@@ -165,6 +179,13 @@ $$
 $$
 \text{Gini} (\text{Rainy}) = 1 - \left[\left(\frac{2}{3}\right)^2 + \left(\frac{1}{3}\right)^2\right] = 0.4444
 $$
+
+## Seeing the Weather split
+<!-- bite: d47093a9-ed98-4d6b-8105-f0d9ed5bef6c -->
+
+![Splitting 10 rows (6 Cinema, 2 Tennis, 1 Stay In, 1 Shopping), Gini 0.58 on Weather. Weather = Sunny: 1 Cinema, 2 Tennis, Gini 0.444, weight 3/10; Weather = Windy: 3 Cinema, 1 Shopping, Gini 0.375, weight 4/10; Weather = Rainy: 2 Cinema, 1 Stay In, Gini 0.444, weight 3/10. Weighted Gini after the split is 0.417](../images/sweep-dt-weekend-weather.svg)
+
+Each Weather group is still mixed (Gini 0.444, 0.375, 0.444). Weighted by size, Weather leaves a Gini of 0.417.
 
 ## Root node: Weather's weighted average
 <!-- bite: 69f3d195-8b61-49ba-af07-7b46e7eb0a0c -->
@@ -203,6 +224,13 @@ $$
 $$
 \text{Weighted Average} = \left(\frac{5}{10} \times 0\right) + \left(\frac{5}{10} \times 0.72\right) = 0.36
 $$
+
+## Seeing the Parent split
+<!-- bite: 5b104607-5739-4cf2-9c31-fc46924436e8 -->
+
+![Splitting 10 rows (6 Cinema, 2 Tennis, 1 Stay In, 1 Shopping), Gini 0.58 on Parent. Parent = Yes: 5 Cinema, Gini 0, weight 5/10; Parent = No: 1 Cinema, 2 Tennis, 1 Stay In, 1 Shopping, Gini 0.72, weight 5/10. Weighted Gini after the split is 0.36](../images/sweep-dt-weekend-parent.svg)
+
+Parent = Yes is pure: all 5 went to the cinema (Gini 0). Parent = No is mixed (0.72). Weighted: $\tfrac{5}{10} \times 0.72 = 0.36$, lower than Weather's 0.417.
 
 ## Root node: Money
 <!-- bite: 3a06658f-fc1e-44fa-a8f8-c1272a25d222 -->

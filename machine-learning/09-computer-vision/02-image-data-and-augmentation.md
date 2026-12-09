@@ -33,6 +33,13 @@ dataset = datasets.ImageFolder("data/train", transform=transform)
 
 The normalization step here is exactly the standardization technique from [[02-feature-engineering-and-scaling|feature-engineering-and-scaling]], applied per color channel instead of per tabular column — the underlying reason (putting values on a comparable scale for gradient-based training) is identical.
 
+## Seeing one pixel go through
+<!-- bite: 5f0c20f2-e33d-42ab-b358-faaff67ef0f6 -->
+
+![One pixel through the preprocessing, stage by stage. Resize makes every image 224 by 224. ToTensor divides each channel by 255: the orange pixel (200, 120, 40) becomes (0.784, 0.471, 0.157). Normalize subtracts each channel's mean and divides by its standard deviation: (1.31, 0.07, −1.11), so every channel is on the same scale, centred near 0](../images/sweep-cv-preprocess.svg)
+
+The three transforms as stages, followed for one orange pixel, (200, 120, 40). `ToTensor` divides by 255; `Normalize` subtracts each channel's mean and divides by its standard deviation, giving (1.31, 0.07, −1.11).
+
 ## Data augmentation — synthetically expanding a limited dataset
 <!-- bite: 3b225583-281d-4a16-85d7-decdc83537b4 -->
 
@@ -49,6 +56,13 @@ augment = transforms.Compose([
 ```
 
 This directly attacks [[machine-learning/05-model-evaluation/07-overfitting-and-regularization-2|overfitting]]: a model trained on the same exact 1,000 images repeatedly can memorize their specific quirks, but a model that sees a different random variation of those images every epoch has a much harder time doing so, since the "noise" it might otherwise memorize keeps changing.
+
+## Seeing augmentation
+<!-- bite: 8e1f0aa2-1ad7-4b2f-bf72-18ae33b48328 -->
+
+![Data augmentation on one tiny training image, a fish drawn in pixels. Each time the image is loaded it can come out flipped left to right, turned by up to 15 degrees, or brighter or darker. Every version is still a fish, so the label stays the same, and the model sees a slightly different image each epoch](../images/sweep-cv-augment.svg)
+
+One small training image and three random versions of it: flipped, turned by 15 degrees, and brightened. All are still a fish, so the label doesn't change.
 
 ## Why augmentation choices should match the real-world task
 <!-- bite: 579eb950-9625-4424-999d-65eb59644f45 -->

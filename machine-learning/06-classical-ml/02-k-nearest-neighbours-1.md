@@ -75,6 +75,13 @@ Take the difference on each feature, square it, add the squares, then take the s
 
 This straight-line distance is called the **Euclidean distance**. It is not the only way to measure closeness, and [[machine-learning/06-classical-ml/06-distance-measures|Distance Measures]] shows the others. For now, Euclidean is all we need.
 
+## Seeing the straight-line distance
+<!-- bite: aa4678c3-f1fe-4ab2-b9ba-7064eb8fb622 -->
+
+![The straight-line distance from the new point q (3, 3) to a training point p (6, 5). Across, the difference is 3; up, it is 2. Square them, 9 and 4, add, 13, and take the square root: 3.61. It is Pythagoras on the two features](../images/sweep-knn-euclid-triangle.svg)
+
+From the new point $(3, 3)$ to the training point $(6, 5)$: 3 across and 2 up. Square them, add, take the root: $\sqrt{9 + 4} = 3.61$. That is Pythagoras on the two features.
+
 Next: four worked examples, each one a different case.
 
 ## Worked example 1: K = 1

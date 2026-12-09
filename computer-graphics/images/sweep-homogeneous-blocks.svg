@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img">
+<title>The four blocks of a 4 by 4 transformation matrix: the top-left 3 by 3 does rotation, scaling, shear and reflection; the right-hand column is translation; the bottom row is perspective; the bottom-right number is overall scale. To return from homogeneous coordinates, divide by the last one: (4, 6, 8, 2) is the point (2, 3, 4). With a last coordinate of 0, (1, 0, 0, 0) is a direction, not a point</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="60.0" width="52.0" height="52.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="86.0" y="91.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a11</text>
+<rect x="116.0" y="60.0" width="52.0" height="52.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="142.0" y="91.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a12</text>
+<rect x="172.0" y="60.0" width="52.0" height="52.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="198.0" y="91.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a13</text>
+<rect x="228.0" y="60.0" width="52.0" height="52.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="254.0" y="91.0" font-size="13" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">b1</text>
+<rect x="60.0" y="116.0" width="52.0" height="52.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="86.0" y="147.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a21</text>
+<rect x="116.0" y="116.0" width="52.0" height="52.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="142.0" y="147.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a22</text>
+<rect x="172.0" y="116.0" width="52.0" height="52.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="198.0" y="147.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a23</text>
+<rect x="228.0" y="116.0" width="52.0" height="52.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="254.0" y="147.0" font-size="13" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">b2</text>
+<rect x="60.0" y="172.0" width="52.0" height="52.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="86.0" y="203.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a31</text>
+<rect x="116.0" y="172.0" width="52.0" height="52.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="142.0" y="203.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a32</text>
+<rect x="172.0" y="172.0" width="52.0" height="52.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="198.0" y="203.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a33</text>
+<rect x="228.0" y="172.0" width="52.0" height="52.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="254.0" y="203.0" font-size="13" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">b3</text>
+<rect x="60.0" y="228.0" width="52.0" height="52.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="86.0" y="259.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">c1</text>
+<rect x="116.0" y="228.0" width="52.0" height="52.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="142.0" y="259.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">c2</text>
+<rect x="172.0" y="228.0" width="52.0" height="52.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="198.0" y="259.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">c3</text>
+<rect x="228.0" y="228.0" width="52.0" height="52.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="254.0" y="259.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">d</text>
+<rect x="304.0" y="70.0" width="14.0" height="14.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.5"/>
+<text x="326.0" y="82.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">top-left 3 × 3: rotate, scale, shear, reflect</text>
+<rect x="304.0" y="100.0" width="14.0" height="14.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.5"/>
+<text x="326.0" y="112.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">right column: translate</text>
+<rect x="304.0" y="130.0" width="14.0" height="14.0" fill="#7c3aed" stroke="none" stroke-width="1" fill-opacity="0.5"/>
+<text x="326.0" y="142.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">bottom row: perspective (0, 0, 0 if none)</text>
+<rect x="304.0" y="160.0" width="14.0" height="14.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.5"/>
+<text x="326.0" y="172.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">bottom-right: overall scale (1 if none)</text>
+<text x="304.0" y="230.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">back to ordinary coordinates: divide by the last number</text>
+<text x="304.0" y="256.0" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(4, 6, 8, 2) → (4/2, 6/2, 8/2) = (2, 3, 4)</text>
+<text x="304.0" y="282.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">(1, 0, 0, 0): last number 0, so a direction (the x axis)</text>
+<text x="304.0" y="308.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">a point is (x, y, z, 1); a direction is (x, y, z, 0)</text>
+</svg>

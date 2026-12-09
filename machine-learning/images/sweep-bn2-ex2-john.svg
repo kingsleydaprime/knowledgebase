@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img">
+<title>Worked example 2 with the numbers in. Alarm: 0.00251644 times 0.90 is 0.002265. No alarm: 0.99748 times 0.05 is 0.049874. Added, P(J) = 0.05214: almost all of John's calls come from the no-alarm path, because the alarm so rarely rings</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="120.0" width="110.0" height="50.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="75.0" y="150.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">start</text>
+<line x1="132.0" y1="145.0" x2="236.0" y2="85.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="236.0" y1="85.0" x2="226.0" y2="85.7" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="236.0" y1="85.0" x2="230.4" y2="93.3" stroke="#6b7280" stroke-width="1.6"/>
+<text x="176.0" y="108.0" font-size="12.5" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">0.00251644</text>
+<rect x="240.0" y="60.0" width="110.0" height="50.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="295.0" y="90.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">alarm</text>
+<line x1="352.0" y1="85.0" x2="440.0" y2="85.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="440.0" y1="85.0" x2="431.0" y2="80.7" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="440.0" y1="85.0" x2="431.0" y2="89.3" stroke="#6b7280" stroke-width="1.6"/>
+<text x="396.0" y="76.0" font-size="12.5" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">× 0.90</text>
+<text x="450.0" y="90.0" font-size="13.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">= 0.002265</text>
+<line x1="132.0" y1="145.0" x2="236.0" y2="235.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="236.0" y1="235.0" x2="232.0" y2="225.8" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="236.0" y1="235.0" x2="226.3" y2="232.4" stroke="#6b7280" stroke-width="1.6"/>
+<text x="176.0" y="208.0" font-size="12.5" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">0.99748</text>
+<rect x="240.0" y="210.0" width="110.0" height="50.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="295.0" y="240.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">no alarm</text>
+<line x1="352.0" y1="235.0" x2="440.0" y2="235.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="440.0" y1="235.0" x2="431.0" y2="230.7" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="440.0" y1="235.0" x2="431.0" y2="239.3" stroke="#6b7280" stroke-width="1.6"/>
+<text x="396.0" y="226.0" font-size="12.5" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">× 0.05</text>
+<text x="450.0" y="240.0" font-size="13.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">= 0.049874</text>
+<text x="450.0" y="160.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">P(J) = 0.05214</text>
+<text x="380.0" y="288.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the no-alarm path is 22 times bigger: John mostly calls by mistake</text>
+</svg>

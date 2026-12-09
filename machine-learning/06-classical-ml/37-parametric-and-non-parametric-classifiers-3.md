@@ -76,6 +76,13 @@ $$\kappa = \frac{p_o - p_e}{1 - p_e}$$
 
 where $p_o$ is the fraction of predictions that are correct and $p_e$ is the fraction you'd expect to be correct by chance.
 
+## Seeing kappa as two gaps
+<!-- bite: dd8598f8-25f2-43aa-b246-64b18e934ec8 -->
+
+![Kappa as two gaps on the accuracy scale from 0 to 1, for a classifier with observed agreement 0.70 and chance agreement 0.50. The gain over chance is 0.70 − 0.50 = 0.20. The most it could have gained is 1 − 0.50 = 0.50. Kappa is the first gap over the second: 0.20 / 0.50 = 0.40](../images/sweep-pnp-kappa-line.svg)
+
+For the classifier in the next section: chance alone gets 0.50 right and it gets 0.70 right. It gained 0.20 out of the 0.50 it could have gained, so $\kappa = 0.40$.
+
 ## Computing kappa
 <!-- bite: 2cba1b37-0f87-43d5-a71c-1f529e5e2bd1 -->
 

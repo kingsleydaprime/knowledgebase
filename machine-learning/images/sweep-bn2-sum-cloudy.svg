@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img">
+<title>Worked example 4, step 1: summing out Cloudy for each of the four Sprinkler and Rain cases. Each bar is the cloudy part plus the clear part. Both on: 0.04 + 0.05 = 0.09. Sprinkler only: 0.01 + 0.20 = 0.21. Rain only: 0.36 + 0.05 = 0.41. Neither: 0.09 + 0.20 = 0.29. The four add to 1</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="260.0" x2="520.0" y2="260.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="80.0" y1="260.0" x2="80.0" y2="60.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="73.0" y="264.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="80.0" y1="260.0" x2="520.0" y2="260.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="73.0" y="219.6" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.1</text>
+<line x1="80.0" y1="215.6" x2="520.0" y2="215.6" stroke="#eef2f6" stroke-width="1"/>
+<text x="73.0" y="175.1" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.2</text>
+<line x1="80.0" y1="171.1" x2="520.0" y2="171.1" stroke="#eef2f6" stroke-width="1"/>
+<text x="73.0" y="130.7" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.3</text>
+<line x1="80.0" y1="126.7" x2="520.0" y2="126.7" stroke="#eef2f6" stroke-width="1"/>
+<text x="73.0" y="86.2" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.4</text>
+<line x1="80.0" y1="82.2" x2="520.0" y2="82.2" stroke="#eef2f6" stroke-width="1"/>
+<text x="70.0" y="48.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">P(S, R)</text>
+<rect x="102.0" y="242.2" width="66.0" height="17.8" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="102.0" y="220.0" width="66.0" height="22.2" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="135.0" y="212.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.04 + 0.05 = 0.09</text>
+<text x="135.0" y="280.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">S = T, R = T</text>
+<rect x="212.0" y="255.6" width="66.0" height="4.4" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="212.0" y="166.7" width="66.0" height="88.9" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="245.0" y="158.7" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.01 + 0.2 = 0.21</text>
+<text x="245.0" y="280.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">S = T, R = F</text>
+<rect x="322.0" y="100.0" width="66.0" height="160.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="322.0" y="77.8" width="66.0" height="22.2" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="355.0" y="69.8" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.36 + 0.05 = 0.41</text>
+<text x="355.0" y="280.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">S = F, R = T</text>
+<rect x="432.0" y="220.0" width="66.0" height="40.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="432.0" y="131.1" width="66.0" height="88.9" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="465.0" y="123.1" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.09 + 0.2 = 0.29</text>
+<text x="465.0" y="280.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">S = F, R = F</text>
+<rect x="560.0" y="90.0" width="16.0" height="16.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="584.0" y="103.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">cloudy: 0.5 × P(S | C) × P(R | C)</text>
+<rect x="560.0" y="116.0" width="16.0" height="16.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="584.0" y="129.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">clear: 0.5 × P(S | ¬C) × P(R | ¬C)</text>
+<text x="560.0" y="180.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the four bars add to 1:</text>
+<text x="560.0" y="198.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">one of the four cases</text>
+<text x="560.0" y="216.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">always happens</text>
+</svg>

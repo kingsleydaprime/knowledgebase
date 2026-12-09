@@ -61,6 +61,13 @@ $$
 E (Y) = - \left[(\frac{9}{14} \log_2 \left(\frac{9}{14}\right)) + (\frac{5}{14} \log_2 \left(\frac{5}{14}\right))\right] = 0.94029
 $$
 
+## Seeing the whole dataset
+<!-- bite: 8d11f953-8fe5-48ab-a488-44b49aae4706 -->
+
+![The whole set: 14 rows (9 Yes, 5 No), entropy 0.94. 14 days: the entropy every root split is measured against](../images/sweep-dt-tennis-whole.svg)
+
+14 days, 9 Yes and 5 No: entropy 0.940. Every candidate split at the root is measured against this number.
+
 ## Root node: Outlook
 <!-- bite: eae2933e-5d7e-4554-91ae-98de886a8b92 -->
 
@@ -107,6 +114,13 @@ $$
 \text{IG} (\text{Outlook}) = 0.94029 - 0.69354 = 0.2468
 $$
 
+## Seeing the Outlook split
+<!-- bite: 6b1d6809-df4e-4874-9ab6-3ad79584acca -->
+
+![Splitting 14 rows (9 Yes, 5 No), entropy 0.94 on Outlook. Outlook = Sunny: 2 Yes, 3 No, entropy 0.971, weight 5/14; Outlook = Overcast: 4 Yes, entropy 0, weight 4/14; Outlook = Rain: 3 Yes, 2 No, entropy 0.971, weight 5/14. Weighted entropy after the split is 0.694, so the information gain is 0.94 - 0.694 = 0.247](../images/sweep-dt-tennis-outlook.svg)
+
+Outlook makes three groups. Overcast is pure (4 Yes), so it adds nothing to the entropy after: $0.694$ in all, and a gain of 0.247.
+
 ## Root node: Temperature
 <!-- bite: 04250028-14fc-409e-903f-579321eb8a6e -->
 
@@ -141,6 +155,13 @@ $$
 \text{IG} (\text{Temperature}) = 0.94029 - 0.91107 = 0.02922
 $$
 
+## Seeing the Temperature split
+<!-- bite: f11bcd7d-305d-419b-9e26-e976bc85813c -->
+
+![Splitting 14 rows (9 Yes, 5 No), entropy 0.94 on Temp. Temp = Hot: 2 Yes, 2 No, entropy 1, weight 4/14; Temp = Mild: 4 Yes, 2 No, entropy 0.918, weight 6/14; Temp = Cool: 3 Yes, 1 No, entropy 0.811, weight 4/14. Weighted entropy after the split is 0.911, so the information gain is 0.94 - 0.911 = 0.029](../images/sweep-dt-tennis-temp.svg)
+
+Every Temperature group is still well mixed, so the entropy after (0.911) is barely below 0.940: a gain of only 0.029.
+
 ## Root node: Humidity
 <!-- bite: fa26a4e5-a3e1-45a3-8729-9d732972de1c -->
 
@@ -166,6 +187,13 @@ $$
 \text{IG} (\text{Humidity}) = 0.94029 - 0.78845 = 0.15184
 $$
 
+## Seeing the Humidity split
+<!-- bite: ecb7ffda-1123-41d6-a616-ce1f37fc1c49 -->
+
+![Splitting 14 rows (9 Yes, 5 No), entropy 0.94 on Humidity. Humidity = High: 3 Yes, 4 No, entropy 0.985, weight 7/14; Humidity = Normal: 6 Yes, 1 No, entropy 0.592, weight 7/14. Weighted entropy after the split is 0.788, so the information gain is 0.94 - 0.788 = 0.152](../images/sweep-dt-tennis-humidity.svg)
+
+Normal humidity is nearly pure (6 Yes, 1 No), High is mixed: 0.788 after, a gain of 0.152.
+
 ## Root node: Wind
 <!-- bite: ddc1c7e0-6a47-4589-b9da-3453d2117945 -->
 
@@ -190,6 +218,13 @@ $$
 $$
 \text{IG} (\text{Wind}) = 0.94029 - 0.89217 = 0.04812
 $$
+
+## Seeing the Wind split
+<!-- bite: 53e220b1-3019-47be-854c-475f40e65c98 -->
+
+![Splitting 14 rows (9 Yes, 5 No), entropy 0.94 on Wind. Wind = Weak: 6 Yes, 2 No, entropy 0.811, weight 8/14; Wind = Strong: 3 Yes, 3 No, entropy 1, weight 6/14. Weighted entropy after the split is 0.892, so the information gain is 0.94 - 0.892 = 0.048](../images/sweep-dt-tennis-wind.svg)
+
+Strong wind is half and half (entropy 1), Weak is 6 to 2: 0.892 after, a gain of 0.048.
 
 ## Root node: picking the winner
 <!-- bite: 42de5507-12b1-406d-a688-9107808faf7e -->

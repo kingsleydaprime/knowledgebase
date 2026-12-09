@@ -32,6 +32,13 @@ with mlflow.start_run():
 
 The payoff: every result is reproducible and comparable, and the best model is registered with a clear lineage back to its params.
 
+## Seeing runs become a registered model
+<!-- bite: 2f8400d1-a80b-4c51-95ec-f5e4de140f37 -->
+
+![Experiment tracking. Four logged runs of the same model with different max_depth: 3 gives a validation AUC of 0.86, 5 gives 0.91, 8 gives 0.89 and 12 gives 0.84. Because every run is logged, the best one, max_depth 5, can be found, registered, and moved from staging to production, with a record of exactly how it was made. Example numbers](../images/sweep-mlops-tracking.svg)
+
+Example numbers: four logged runs with different `max_depth`. Because every run is logged, the best one (0.91) can be found, registered, and moved from staging to production.
+
 ## Versioning data and models
 <!-- bite: 80a476a5-9463-4ca5-a381-5a20e0aa8256 -->
 
@@ -59,6 +66,13 @@ Models need a reliable flow of data — ingested, cleaned, transformed, and deli
 - **Lineage** — tracking where data came from and how it was transformed, for debugging and compliance.
 
 These are the same data-engineering concerns as any pipeline — the [[languages/01-java/06-applied-systems/03-batch-processing-and-performance|batch-processing]] and [[languages/01-java/06-applied-systems/01-messaging-with-rabbitmq|messaging]] notes cover the same ideas (throughput, backpressure, idempotency) in another domain — and the orchestration/scheduling overlaps [[devops/05-ci-cd/index|CI/CD]].
+
+## Seeing a pipeline as a DAG
+<!-- bite: 81bad811-8437-4072-9543-cc3f8fa06ac6 -->
+
+![A retraining pipeline as a DAG, the way an orchestrator such as Airflow runs it. Ingest new data, validate it, build features, train, then evaluate. If the new model beats the current one it is registered; if not, someone is alerted. A failed step is retried before the run is marked failed, and each step starts only when the steps before it have finished](../images/sweep-mlops-dag.svg)
+
+A retraining pipeline as an orchestrator runs it: each step starts when the steps before it finish, a failed step is retried, and the run ends by registering the new model or raising an alert.
 
 ## Check your understanding
 <!-- bite: 7b8a9880-b0b3-48b0-90e3-b3e76379f726 -->

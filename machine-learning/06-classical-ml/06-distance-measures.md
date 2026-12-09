@@ -41,6 +41,13 @@ $$
 d(p, q) = \sum_{i=1}^{n} |p_i - q_i|
 $$
 
+## Seeing Euclidean and Manhattan
+<!-- bite: 9c7f452c-76c4-4255-9f90-e80bfdbc4206 -->
+
+![Euclidean and Manhattan distance between (1, 1) and (4, 5). Euclidean goes straight across: √(3² + 4²) = 5. Manhattan walks along the grid, like streets between blocks: 3 across plus 4 up = 7. Every grid path that only goes right and up has the same length, 7](../images/sweep-dist-euclid-manhattan.svg)
+
+From $(1, 1)$ to $(4, 5)$: straight across is $\sqrt{3^2 + 4^2} = 5$; along the grid, like walking between blocks, it is $3 + 4 = 7$. Every path that only goes right and up is 7.
+
 ## Two more distance measures
 <!-- bite: a968b642-2207-4046-8a63-9d02be10f1ec -->
 
@@ -55,6 +62,13 @@ $$
 And what if the features aren't numbers at all, but categories like city or food?
 
 **Hamming distance** is for categories. It counts the number of features where the two points are different.
+
+## Seeing what $r$ does
+<!-- bite: 994a2fc4-6151-49ca-bb7d-5c9d7b0aadac -->
+
+![Every point at Minkowski distance 1 from the centre, for three values of r. With r = 1, Manhattan, they form a diamond: (1, 0) and (0.5, 0.5) are both at distance 1. With r = 2, Euclidean, a circle. As r grows very large the shape becomes a square, where only the largest single difference counts: (1, 1) is at distance 1](../images/sweep-dist-minkowski-shapes.svg)
+
+Every point at Minkowski distance 1 from the centre. With $r = 1$ (Manhattan) they make a diamond, with $r = 2$ (Euclidean) a circle, and as $r$ grows very large a square, where only the biggest single difference counts.
 
 ## Worked example 1: two features
 <!-- bite: 0d004b99-0d89-4b84-a613-5fd5f4f863ca -->

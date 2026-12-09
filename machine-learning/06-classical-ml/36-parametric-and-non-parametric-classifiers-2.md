@@ -51,6 +51,13 @@ Class A's density is higher, so the parametric classifier says **A**.
 
 Now look at the data again. The nearest A value to 7.5 is 9, which is 1.5 away. The nearest B value is 7, only 0.5 away. Does "A" look right to you?
 
+## Seeing the Gaussian's verdict
+<!-- bite: 66eadd5e-a17f-450f-9790-b5c4d29b412d -->
+
+![The Gaussian's verdict at x = 7.5. Class A's points, 1, 2, 2, 9 and 10, give a wide bell with mean 4.8 and variance 14.96; class B's points, 5, 5, 6, 6 and 7, a narrow one with mean 5.8 and variance 0.56. At 7.5 the A curve is 0.081 high and the B curve 0.040, so the parametric classifier says A, even though the nearest point, 7, is a B](../images/sweep-pnp-gaussian-verdict.svg)
+
+Each class's fitted bell, with its training points as dots. At 7.5 the wide A curve (0.081) stands above the narrow B curve (0.040), so the verdict is A, though the nearest point, 7, is a B.
+
 ## Non-parametric in action: a Parzen window
 <!-- bite: 0cc01e2d-1ceb-4e4a-bed0-629fe7307b0e -->
 

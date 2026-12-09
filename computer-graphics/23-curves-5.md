@@ -41,6 +41,13 @@ $$C(t) = \sum_{i=0}^{n} P_i\,N_{i,k}(t),\qquad t_{k-1} \le t \le t_{n+1},\qquad 
 
 - There are $n + 1$ control points. **$k$ is the order, and the degree is $k - 1$.**
 - **The knot vector** $t_0 \le t_1 \le \dots \le t_{n+k}$ marks where the pieces join.
+
+## Seeing a B-spline as pieces
+<!-- bite: 4eae9b11-f3f2-4d97-87b5-d6867f55ba3a -->
+
+![A quadratic B-spline (order 3) with five control points (0, 0), (2, 4), (5, 5), (7, 1), (10, 3) and knots 0 to 7. The curve is three separate quadratic pieces, for t from 2 to 3, 3 to 4 and 4 to 5, joined smoothly at t = 3, the point (3.5, 4.5), and t = 4, the point (6, 3). Adding a sixth control point would add a fourth piece, still quadratic: the degree does not grow with the number of points](images/sweep-bspline-pieces.svg)
+
+Five control points, order $k = 3$ (degree 2), so the curve is three quadratic pieces, for $t$ from $t_2 = 2$ to $t_5 = 5$, joined smoothly at $t = 3$ and $t = 4$. A sixth point would add a fourth quadratic piece; the degree stays 2.
 ## The B-spline basis functions (Cox–de Boor)
 <!-- bite: 3709572f-2787-4858-8c4d-2d676629765c -->
 
@@ -51,6 +58,13 @@ $$N_{i,1}(t) = \begin{cases} 1 & t_i \le t < t_{i+1} \\ 0 & \text{otherwise}\end
 $$N_{i,k}(t) = \frac{t - t_i}{t_{i+k-1} - t_i}\,N_{i,k-1}(t) + \frac{t_{i+k} - t}{t_{i+k} - t_{i+1}}\,N_{i+1,k-1}(t)$$
 
 (A term with a zero denominator is taken as 0.)
+
+## Seeing the basis functions
+<!-- bite: fb8f0b78-e2b8-4786-98b1-c07c1e28f91b -->
+
+![B-spline basis functions on the knots 0, 1, 2, ..., 7. Top: one function at each order, built by the Cox-de Boor recursion: order 1 is a box, 1 on its own interval; order 2 is a tent that peaks at 1; order 3 is a smooth bump that peaks at 0.75. Bottom: the five order-3 functions for five control points; between t = 2 and t = 5 they always add up to 1, and each is non-zero over only three intervals, which is why moving one control point changes only part of the curve](images/sweep-bspline-basis.svg)
+
+Top: one function at each order, a box, a tent and a smooth bump, each built from two of the order below. Bottom: the five order-3 functions on the knots $0, 1, \dots, 7$. They add to exactly 1 from $t = 2$ to $t = 5$ ($t_{k-1}$ to $t_{n+1}$ with $k = 3$, $n = 4$), and each is non-zero over only three intervals.
 ## Properties of B-splines
 <!-- bite: 5f47c619-e8cc-4c38-aa74-07ab9da287d1 -->
 

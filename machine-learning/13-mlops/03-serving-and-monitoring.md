@@ -45,6 +45,13 @@ A production ML system must record which exact **model version** served which pr
 
 Don't swap the whole production model at once. Route a small % of real traffic to the new version and compare *real-world* performance before full rollout — the same canary/blue-green ideas as [[devops/05-ci-cd/01-ci-cd-concepts|CI/CD deployment strategies]]. This matters more in ML than in ordinary software because offline metrics ([[machine-learning/05-model-evaluation/01-evaluation-metrics-1|evaluation]]) don't perfectly predict live performance, and a model's decisions change user behavior in ways only visible on live traffic ([[machine-learning/11-other-architectures/02-recommendation-systems|feedback loops]]).
 
+## Seeing a gradual rollout
+<!-- bite: 4d50ff1e-818d-4769-ae2f-d64db99d4c5a -->
+
+![A gradual rollout. The new model first gets 5% of real traffic while the old model keeps 95%. If its live numbers hold up, its share rises to 25%, then 50%, then 100%. If they drop at any stage, traffic goes back to the old model](../images/sweep-mlops-rollout.svg)
+
+The new model's share of traffic grows in stages, 5%, 25%, 50%, 100%, and only while its live numbers hold up. If they drop, traffic goes back to the old model.
+
 ## Retraining pipelines
 <!-- bite: 2de2a59f-d940-4df4-82ef-0457d8ca5ea3 -->
 
@@ -54,6 +61,13 @@ Models decay under [[machine-learning/13-mlops/04-monitoring-and-edge|drift]], s
 <!-- bite: bdd0d860-b317-4457-b6fc-f9c88323ede6 -->
 
 The classic silent killer — if serving-time preprocessing doesn't *exactly* match training-time (a different scaling formula, a feature computed slightly differently), the model receives different-looking inputs than it trained on and degrades in a way that's easy to miss. The standard defense is a [[machine-learning/13-mlops/02-experiment-tracking-and-pipelines|feature store]] computing features once for both paths. And deploying with no [[machine-learning/13-mlops/04-monitoring-and-edge|monitoring]] at all means the first sign of a problem is a business outcome (missed fraud, bad recommendations), not a metric you caught early.
+
+## Seeing skew, measured
+<!-- bite: 9197dee0-7e49-4fb5-b8d0-13b064d0b99b -->
+
+![Training-serving skew, measured. A one-feature model learned its threshold on z-scores, (x − mean) ÷ std. On 1000 test rows prepared the same way it is right 95% of the time. If the serving code scales the same feature with min-max scaling instead, every input lands between 0 and 1, the model sees numbers unlike its training data, and accuracy drops to 48%, with no error raised](../images/sweep-mlops-skew.svg)
+
+Measured on synthetic data: a model trained on z-scores is right 95% of the time when serving prepares the feature the same way. When serving uses min-max scaling instead, accuracy falls to 48%, and nothing raises an error.
 
 ## Check your understanding
 <!-- bite: d960e253-73ae-4df7-9427-45722aa97471 -->

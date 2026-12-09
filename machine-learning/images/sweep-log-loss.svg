@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img">
+<title>The log loss for one sample is minus the log of the probability the model gave the correct class. Confident and right, p = 0.9, costs 0.105. Unsure, p = 0.5, costs 0.693. Confident and wrong, giving the true class only 0.1, costs 2.303, and the cost grows without limit as p goes to 0</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="310.0" x2="490.0" y2="310.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="70.0" y1="310.0" x2="70.0" y2="60.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="70.0" y="326.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="310.0" x2="70.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="112.0" y="326.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.1</text>
+<line x1="112.0" y1="310.0" x2="112.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="175.0" y="326.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.25</text>
+<line x1="175.0" y1="310.0" x2="175.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="280.0" y="326.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="280.0" y1="310.0" x2="280.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="385.0" y="326.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.75</text>
+<line x1="385.0" y1="310.0" x2="385.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="448.0" y="326.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.9</text>
+<line x1="448.0" y1="310.0" x2="448.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="490.0" y="326.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="490.0" y1="310.0" x2="490.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="314.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="310.0" x2="490.0" y2="310.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="251.5" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="70.0" y1="247.5" x2="490.0" y2="247.5" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="189.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="70.0" y1="185.0" x2="490.0" y2="185.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="126.5" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="70.0" y1="122.5" x2="490.0" y2="122.5" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="64.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="70.0" y1="60.0" x2="490.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="280.0" y="346.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">probability given to the true class, p</text>
+<text x="60.0" y="48.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">loss</text>
+<path d="M 78.4 65.5 L 80.5 79.2 L 82.5 90.4 L 84.6 99.9 L 86.6 108.2 L 88.7 115.5 L 90.7 122.0 L 92.8 127.9 L 94.9 133.3 L 96.9 138.3 L 99.0 142.9 L 101.0 147.2 L 103.1 151.2 L 105.2 155.0 L 107.2 158.5 L 109.3 161.9 L 111.3 165.1 L 113.4 168.1 L 115.4 171.0 L 117.5 173.8 L 119.6 176.4 L 121.6 179.0 L 123.7 181.4 L 125.7 183.8 L 127.8 186.0 L 129.8 188.2 L 131.9 190.3 L 134.0 192.4 L 136.0 194.4 L 138.1 196.3 L 140.1 198.1 L 142.2 199.9 L 144.3 201.7 L 146.3 203.4 L 148.4 205.1 L 150.4 206.7 L 152.5 208.3 L 154.5 209.8 L 156.6 211.3 L 158.7 212.8 L 160.7 214.2 L 162.8 215.6 L 164.8 217.0 L 166.9 218.3 L 169.0 219.6 L 171.0 220.9 L 173.1 222.2 L 175.1 223.4 L 177.2 224.6 L 179.2 225.8 L 181.3 227.0 L 183.4 228.1 L 185.4 229.3 L 187.5 230.4 L 189.5 231.5 L 191.6 232.5 L 193.6 233.6 L 195.7 234.6 L 197.8 235.6 L 199.8 236.6 L 201.9 237.6 L 203.9 238.6 L 206.0 239.5 L 208.1 240.5 L 210.1 241.4 L 212.2 242.3 L 214.2 243.2 L 216.3 244.1 L 218.3 245.0 L 220.4 245.8 L 222.5 246.7 L 224.5 247.5 L 226.6 248.3 L 228.6 249.1 L 230.7 250.0 L 232.8 250.7 L 234.8 251.5 L 236.9 252.3 L 238.9 253.1 L 241.0 253.8 L 243.0 254.6 L 245.1 255.3 L 247.2 256.0 L 249.2 256.8 L 251.3 257.5 L 253.3 258.2 L 255.4 258.9 L 257.4 259.6 L 259.5 260.3 L 261.6 260.9 L 263.6 261.6 L 265.7 262.3 L 267.7 262.9 L 269.8 263.6 L 271.9 264.2 L 273.9 264.8 L 276.0 265.5 L 278.0 266.1 L 280.1 266.7 L 282.1 267.3 L 284.2 267.9 L 286.3 268.5 L 288.3 269.1 L 290.4 269.7 L 292.4 270.3 L 294.5 270.8 L 296.5 271.4 L 298.6 272.0 L 300.7 272.5 L 302.7 273.1 L 304.8 273.6 L 306.8 274.2 L 308.9 274.7 L 311.0 275.3 L 313.0 275.8 L 315.1 276.3 L 317.1 276.9 L 319.2 277.4 L 321.2 277.9 L 323.3 278.4 L 325.4 278.9 L 327.4 279.4 L 329.5 279.9 L 331.5 280.4 L 333.6 280.9 L 335.7 281.4 L 337.7 281.9 L 339.8 282.3 L 341.8 282.8 L 343.9 283.3 L 345.9 283.7 L 348.0 284.2 L 350.1 284.7 L 352.1 285.1 L 354.2 285.6 L 356.2 286.0 L 358.3 286.5 L 360.3 286.9 L 362.4 287.4 L 364.5 287.8 L 366.5 288.2 L 368.6 288.7 L 370.6 289.1 L 372.7 289.5 L 374.8 290.0 L 376.8 290.4 L 378.9 290.8 L 380.9 291.2 L 383.0 291.6 L 385.0 292.0 L 387.1 292.4 L 389.2 292.8 L 391.2 293.2 L 393.3 293.6 L 395.3 294.0 L 397.4 294.4 L 399.4 294.8 L 401.5 295.2 L 403.6 295.6 L 405.6 296.0 L 407.7 296.4 L 409.7 296.7 L 411.8 297.1 L 413.9 297.5 L 415.9 297.9 L 418.0 298.2 L 420.0 298.6 L 422.1 299.0 L 424.1 299.3 L 426.2 299.7 L 428.3 300.1 L 430.3 300.4 L 432.4 300.8 L 434.4 301.1 L 436.5 301.5 L 438.6 301.8 L 440.6 302.2 L 442.7 302.5 L 444.7 302.9 L 446.8 303.2 L 448.8 303.6 L 450.9 303.9 L 453.0 304.2 L 455.0 304.6 L 457.1 304.9 L 459.1 305.2 L 461.2 305.6 L 463.2 305.9 L 465.3 306.2 L 467.4 306.5 L 469.4 306.9 L 471.5 307.2 L 473.5 307.5 L 475.6 307.8 L 477.7 308.1 L 479.7 308.4 L 481.8 308.8 L 483.8 309.1 L 485.9 309.4 L 487.9 309.7 L 490.0 310.0" stroke="#dc2626" stroke-width="3" fill="none"/>
+<circle cx="448.0" cy="303.4" r="6" fill="#2563eb" stroke="none"/>
+<text x="458.0" y="295.4" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">p = 0.9: 0.105</text>
+<circle cx="280.0" cy="266.7" r="6" fill="#2563eb" stroke="none"/>
+<text x="290.0" y="258.7" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">p = 0.5: 0.693</text>
+<circle cx="112.0" cy="166.1" r="6" fill="#2563eb" stroke="none"/>
+<text x="122.0" y="158.1" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">p = 0.1: 2.303</text>
+<text x="610.0" y="90.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">loss = −log(p)</text>
+<text x="610.0" y="130.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">right and sure: small</text>
+<text x="610.0" y="154.0" font-size="12.5" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">wrong and sure: huge</text>
+<text x="610.0" y="194.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">log loss = the average</text>
+<text x="610.0" y="212.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">over all samples</text>
+</svg>

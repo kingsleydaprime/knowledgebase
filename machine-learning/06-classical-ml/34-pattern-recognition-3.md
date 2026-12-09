@@ -31,6 +31,13 @@ Your notes describe structural models, also called **syntactic** models, as repr
 
 Instead of numbers, a structural model breaks a pattern into simple parts, called **primitives**, and describes how they fit together. A house in a drawing might be: *a triangle above a square, sharing its top edge*. A handwritten letter A: *two slanted strokes meeting at the top, joined by a horizontal stroke in the middle*. Recognising a pattern means checking whether the parts and their relationships match the rule, much as a grammar checks whether a sentence is well formed.
 
+## Seeing a pattern as parts
+<!-- bite: 5138af55-7617-490e-9856-beb435a83d6c -->
+
+![A structural model sees a pattern as parts and how they fit. The letter A is three primitives, two slanted strokes and one flat stroke, with rules: the slanted strokes meet at the top, and the flat stroke joins them in the middle. A house is a triangle above a square, sharing its top edge. Recognising means finding the parts and checking the rules](../images/sweep-pr-structural.svg)
+
+The letter A as three strokes and two rules, and the house as a triangle on a square. A structural model recognises the pattern by finding the parts and checking the rules.
+
 ## Structural models: advantages and disadvantages
 <!-- bite: ad85724c-4607-4b00-b1d8-7d2921b7b4f2 -->
 
@@ -73,6 +80,13 @@ Put the three side by side:
 | Main weakness | wrong assumptions hurt it | rules are hard to write | needs lots of data; hard to explain |
 
 So: sorting mangoes by a few measured features, start statistical. Reading circuit diagrams, structural. Recognising faces in photos, neural.
+
+## Seeing the three models side by side
+<!-- bite: 188edc56-e4e6-4d87-aa5f-126f896a8e31 -->
+
+![One handwritten letter A, described three ways. Statistical: a few measured numbers, such as height, width and number of strokes, compared with each class's typical values. Structural: parts and rules, two slanted strokes meeting at the top joined by a flat one. Neural: the raw pixels go into a network whose learned weights output A; nobody writes the rules](../images/sweep-pr-three-models.svg)
+
+One handwritten A, described three ways: measured numbers (statistical), parts and rules (structural), and pixels through learned weights (neural).
 
 ## Terms used in this lesson
 <!-- bite: 28a17c81-2c00-4f41-ae4f-6adb04245c1d -->

@@ -64,6 +64,13 @@ $$
 \text{Weighted Average} = \left(\frac{2}{5} \times 0\right) + \left(\frac{1}{5} \times 0\right) + \left(\frac{2}{5} \times 0.5\right) = 0.2
 $$
 
+## Seeing Weather on the Parent = No branch
+<!-- bite: 47d7bddd-b97f-462e-b9fb-456a7ff0c8f4 -->
+
+![Splitting 5 rows (1 Cinema, 2 Tennis, 1 Stay In, 1 Shopping), Gini 0.72 on Weather. Weather = Sunny: 2 Tennis, Gini 0, weight 2/5; Weather = Rainy: 1 Stay In, Gini 0, weight 1/5; Weather = Windy: 1 Cinema, 1 Shopping, Gini 0.5, weight 2/5. Weighted Gini after the split is 0.2](../images/sweep-dt-parent-no-weather.svg)
+
+The 5 weekends without parents. Sunny (both Tennis) and Rainy (Stay In) are pure; only Windy is still mixed, so the weighted Gini is $\tfrac25 \times 0.5 = 0.2$.
+
 ## Parent = No branch: Money
 <!-- bite: 70a611e8-596d-4739-bebe-8b8f9a209f44 -->
 

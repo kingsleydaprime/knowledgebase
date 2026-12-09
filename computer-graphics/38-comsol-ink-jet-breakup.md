@@ -59,6 +59,13 @@ Turn a tap on gently and the thin stream of water breaks into drops a little way
      $$\frac{\partial\phi}{\partial t} + \mathbf u\cdot\nabla\phi = \gamma\,\nabla\cdot\left[\varepsilon_{ls}\nabla\phi - \phi(1-\phi)\frac{\nabla\phi}{|\nabla\phi|}\right]$$
    - **Properties are blended across the interface:** $\rho = \rho_{air} + (\rho_{ink} - \rho_{air})\phi$, $\mu = \mu_{air} + (\mu_{ink} - \mu_{air})\phi$.
    - **Level-set parameters:** $\gamma$ sets the amount of reinitialisation (COMSOL suggests the maximum velocity magnitude); $\varepsilon_{ls}$ sets the interface thickness and should match the mesh size. The 2023 paper uses **$\gamma = 20$ m/s** (the jet velocity) and **$\varepsilon_{ls} = 2$ µm**.
+
+## Seeing the level set
+<!-- bite: b4fbaccc-213c-47ec-b4b0-ced5d3c68ffb -->
+
+![The level-set picture of the ink jet. Left: a sketch of the jet leaving the nozzle at about 20 m/s and pinching into drops; phi is 1 in the ink, 0 in the air, and the surface is the contour phi = 0.5. Right: phi across the surface changes smoothly over a few micrometres, set by epsilon = 2 micrometres, from 0.99 at 10 micrometres inside the ink to 0.01 at 10 micrometres out. The density follows phi: with water-like ink at 1000 and air at 1.2 kilograms per cubic metre, it is 500.6 on the surface](images/sweep-level-set.svg)
+
+$\phi$ is 1 in the ink and 0 in the air (as in COMSOL's tutorials), and the surface is where $\phi = 0.5$. Across the surface it changes smoothly over a few micrometres, set by $\varepsilon_{ls} = 2$ µm, and the blended density follows it: with water-like ink at 1000 kg/m³ (for illustration) and air at 1.2 kg/m³, $\rho = 500.6$ on the surface.
 ## The model build, steps 5–6: materials and boundary conditions
 <!-- bite: e50c6ea1-ebfd-45e6-8412-3ae7a2a8dc1f -->
 
@@ -148,6 +155,11 @@ Try each one before you open the answer.
    $\varepsilon_{\text{ls}}$ is the interface thickness; thinner than the elements and the interface cannot be resolved, much thicker and the interface is smeared and pinch-off timing is wrong.
 
    </details>
+
+## Before moving on
+<!-- bite: e461af05-f200-4437-903e-7de06762ba90 -->
+
+**Next:** [[computer-graphics/41-ssg-511-formula-sheet|SSG 511 Formula Sheet]], every Part 1 formula on one page.
 
 ## Related
 <!-- bite: 094748b3-f4d2-45a4-801d-991c4b42863d -->

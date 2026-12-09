@@ -31,7 +31,14 @@ It also does something the formula can't: as a side effect, it **splits** the cu
 $$P_i^{\,r} = (1-t)P_i^{\,r-1} + tP_{i+1}^{\,r-1},\qquad P_i^{\,0} = P_i,\qquad B(t) = P_0^{\,n}$$
 
 It forms a triangle of points; the one at the bottom is $B(t)$. **It is numerically stable and needs only interpolation** — no powers of $t$.
-The pictures for this come with the worked example below: the triangle of points is the orange and green levels there.
+The split picture just below shows this triangle at $t = \tfrac12$; the worked example further down builds it level by level, in orange and green.
+
+## Seeing a split at $t = \tfrac12$
+<!-- bite: d605227a-d6fc-460f-89d1-48b3055eee16 -->
+
+![Splitting the cubic P0 (1, 2), P1 (3, 8), P2 (8, 9), P3 (7, 3) at t = 1/2 with de Casteljau. The first half has control points (1, 2), (2, 5), (3.75, 6.75), (5.125, 7): the left edge of the triangle of points. The second half has (5.125, 7), (6.5, 7.25), (7.5, 6), (7, 3): the right edge. Together the two halves are exactly the original curve](images/sweep-bezier-split.svg)
+
+The triangle of points at $t = \tfrac12$ for $P_0(1, 2)$, $P_1(3, 8)$, $P_2(8, 9)$, $P_3(7, 3)$. Its left edge, $(1, 2), (2, 5), (3.75, 6.75), (5.125, 7)$, is the first half's control polygon (blue); its right edge, read from the bottom up, is the second half's (orange).
 
 ## Splitting a Bézier curve with de Casteljau
 <!-- bite: b89c208f-a6a3-44d2-9b37-4c187b9f8113 -->
@@ -106,6 +113,13 @@ A screen can draw straight lines fast ([[computer-graphics/05-line-drawing-and-a
 $$t = \frac{(P - A)\cdot(B - A)}{(B - A)\cdot(B - A)},\qquad C = A + \operatorname{clamp}(t, 0, 1)\,(B - A),\qquad d = \lVert P - C\rVert$$
 
 Three cases: nearest to $A$ ($t \le 0$), nearest to $B$ ($t \ge 1$), or the perpendicular foot in between.
+
+## Seeing the three cases
+<!-- bite: a8d86b1d-f23a-41e3-90ec-4d27621dfee2 -->
+
+![Segment A(1,1) to B(9,5) with three points: (3,7) is nearest to (5,3) in the middle; (12,2) is nearest to the end B; (0,0) is nearest to the end A.](images/point-segment-distance.svg)
+
+All three cases for the segment $A(1, 1)$ to $B(9, 5)$: $(3, 7)$ projects inside, with $t = 0.5$, onto $(5, 3)$; $(12, 2)$ projects past $B$, so $t$ is clamped to 1; $(0, 0)$ projects before $A$, so $t$ is clamped to 0.
 ## Worked: distance to the segment A(1,1) to B(9,5)
 <!-- bite: ee94b334-705a-4536-b8f2-b16e469e9870 -->
 
@@ -150,6 +164,13 @@ $$\delta = \frac{|P_1 - 2P_2 + P_3|}{4}$$
 and **each split in half divides it by 4**, so the recursion always stops. (Equivalently, it is half the distance of $P_2$ from the chord's line — another common flatness test.)
 
 **Worked:** $P_1(0,0)$, $P_2(4,8)$, $P_3(8,0)$. $P_1 - 2P_2 + P_3 = (0,-16)$, so $\delta = 16/4 = 4$ (indeed $P(\tfrac12) = (4,4)$ and the chord midpoint is $(4,0)$). For $\sigma = 0.25$: $4 \to 1 \to 0.25$, **two levels of splitting, giving 4 straight segments.**
+
+## Seeing the flattening
+<!-- bite: 3ac05ee3-f63e-4135-ae36-5195ea6f2e37 -->
+
+![Flatness of the curve with P1 (0, 0), P2 (4, 8), P3 (8, 0). The curve's middle point (4, 4) is 4 above the chord's midpoint (4, 0), and the formula |P1 - 2P2 + P3| / 4 = 16 / 4 = 4 agrees. Each split in half divides the flatness by 4: 4, then 1, then 0.25. With a tolerance of 0.25 that takes two levels of splitting, and the curve is drawn as 4 straight segments through (0, 0), (2, 3), (4, 4), (6, 3), (8, 0)](images/sweep-bezier-flatness.svg)
+
+The worked example drawn: the curve's middle point $(4, 4)$ sits $\delta = 4$ above the chord. Two levels of splitting bring the flatness down to $0.25$, and four straight segments through $(0, 0)$, $(2, 3)$, $(4, 4)$, $(6, 3)$ and $(8, 0)$ follow the curve closely.
 ## Seeing a flattening
 <!-- bite: 1d699486-8335-49e8-b995-0fab355d2715 -->
 

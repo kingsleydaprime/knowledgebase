@@ -76,6 +76,13 @@ The class with the bigger score wins. To get a real probability back, divide eac
 
 For yes/no features (the BernoulliNB kind), a feature that is **present** uses $P(\text{feature} \mid \text{class})$, and a feature that is **absent** uses $1 - P(\text{feature} \mid \text{class})$.
 
+## Seeing a score being built
+<!-- bite: afeab60c-7c88-42e5-8582-cfad9a3115fb -->
+
+![A naive Bayes score built stage by stage, with small made-up numbers. Both classes start at their prior, 0.5. Class A is multiplied by 0.8 for feature 1 and 0.5 for feature 2, giving 0.4 then 0.2. Class B is multiplied by 0.2 and 0.5, giving 0.1 then 0.05. The bigger score wins; dividing each by the total, 0.25, turns them into probabilities 0.8 and 0.2](../images/sweep-nb-score-chain.svg)
+
+Small made-up numbers, one stage at a time. Each class starts at its prior and is multiplied by one factor per feature, so its bar shrinks: class A to 0.2, class B to 0.05. The bigger score wins, and dividing by the total, 0.25, gives probabilities 0.8 and 0.2.
+
 Next: four worked examples on the same small spam dataset.
 
 ## The training counts

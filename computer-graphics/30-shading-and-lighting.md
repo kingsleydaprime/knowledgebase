@@ -24,6 +24,13 @@ $$L_o = \sum_{\text{lights}} f_r(\omega_i, \omega_o)\, L_i\,(\omega_i\cdot\mathb
 
 **Everything below is a choice of $f_r$** — the BRDF. → [[computer-graphics/25-how-rendering-works|The Rendering Equation]]
 
+## Seeing the $\mathbf{n} \cdot \mathbf{l}$ term
+<!-- bite: 1046ed96-e230-4152-89ba-edfaca1c5cf4 -->
+
+![Diffuse lighting with N pointing straight up. Light overhead: N dot L = 1, brightness 1. Light 60 degrees up: 0.866. Light 30 degrees up: 0.5. Light below the surface: N dot L is negative, about minus 0.342, so the brightness is 0.](images/vec-lambert.svg)
+
+The cosine every model below shares. Light straight overhead counts fully, light 30° above the surface counts 0.5, and light from below the surface counts 0: that is the $\max(0, \cdot)$.
+
 ## The classical models
 <!-- bite: cffeacd0-e0a7-4de0-8eed-fabe19b3e74a -->
 
@@ -93,6 +100,13 @@ All the vectors the formulas use, at one surface point. Diffuse light only needs
 $$f_r = \underbrace{\frac{k_d\,c}{\pi}}_{\text{diffuse}} + \underbrace{\frac{D\,F\,G}{4(\mathbf{n}\cdot\mathbf{l})(\mathbf{n}\cdot\mathbf{v})}}_{\text{specular}}$$
 
 **$D$ — normal distribution.** How many microfacets point toward $\mathbf{h}$. **GGX/Trowbridge–Reitz is the standard**, chosen over Beckmann for its longer tails — which match measured materials better and give the characteristic soft highlight falloff.
+
+## Seeing microfacets
+<!-- bite: bae1681f-e2de-49ef-859b-cd94c408810e -->
+
+![The microfacet idea behind Cook-Torrance. Light comes in at 45 degrees from the left and the viewer is at 45 degrees on the right, so the half vector h points straight up. Only tiny facets whose normal lies near h reflect light to the viewer. On a smooth surface all 8 facets do, giving a small bright highlight; on a rough surface only 1 of 8 does, and the rest send light elsewhere, giving a wide dim highlight](images/sweep-microfacets.svg)
+
+Light from the left at 45° and the viewer on the right at 45°, so $\mathbf{h}$ points straight up. Only facets whose normals point along $\mathbf{h}$ send light to the viewer: all 8 on the smooth surface, 1 of 8 on the rough one. $D$ measures that share.
 
 ## Cook–Torrance: the Fresnel and geometry terms
 <!-- bite: 86688a6f-5760-4677-b98a-3ee15058e690 -->

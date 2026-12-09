@@ -87,6 +87,13 @@ Expected output:
 
 The probability columns are in alphabetical order, Normal then Spam, so 0.941 and 0.889 are the same numbers we got by hand. The original slide's version trained on only four emails, but the steps are the same.
 
+## Seeing the code, stage by stage
+<!-- bite: 992cf7a2-6fe7-44ed-ad2f-6e30aa634b25 -->
+
+![The scikit-learn code, stage by stage. Six labelled emails go into CountVectorizer, which turns them into a table of 6 rows by 27 word counts. MultinomialNB.fit counts each word per class and adds 1. For new emails, transform makes their counts with the same 27 columns, and predict gives Spam for Free cash bonus with probability 0.941 and Normal for Tomorrow project meeting with probability 0.889, the same as by hand](../images/sweep-nb4-pipeline.svg)
+
+The four steps of the code as four stages. `CountVectorizer` turns the six emails into a 6 × 27 table of counts, `fit` counts each word per class and adds 1, and `predict` gives the same answers as the hand working: Spam with 0.941 and Normal with 0.889.
+
 ## A layman's guide to the code
 <!-- bite: 8bbbdb3b-11b8-48f5-b70b-6fd2938898e8 -->
 

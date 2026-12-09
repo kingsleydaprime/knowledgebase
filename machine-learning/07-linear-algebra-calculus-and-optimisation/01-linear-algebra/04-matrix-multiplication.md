@@ -35,6 +35,13 @@ x = np.array([2, 3])                       # shape 2
 W @ x                                        # shape 3 -> [2, -3, 7]
 ```
 
+## Seeing each entry as a dot product
+<!-- bite: 3eebd944-ed65-4b23-b1f9-8c37a4003df8 -->
+
+![X times Y, one entry at a time. Each entry of the result is the dot product of one row of X with one column of Y. Row 0 with column 0: 1 × 5 + 2 × 7 = 19. Row 0 with column 1: 1 × 6 + 2 × 8 = 22. Row 1 with column 0: 3 × 5 + 4 × 7 = 43. Row 1 with column 1: 3 × 6 + 4 × 8 = 50](../../images/sweep-mm-stages.svg)
+
+The four comment lines above, one at a time: the highlighted row of X meets the highlighted column of Y, and their dot product fills one entry of the result: 19, 22, 43 and 50.
+
 ## Why this is what "running a neural network" actually is
 <!-- bite: 2d4dcf43-9804-4c5d-9cf6-acd75c6ac41f -->
 

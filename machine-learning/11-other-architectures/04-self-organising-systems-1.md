@@ -60,6 +60,13 @@ Every self-organising system is built from the same three pieces, and the flock 
 
 So local interactions and feedback loops are the **mechanisms**, the way it happens. Emergence is the **result**, what you see. Remember this one: simple local rules plus feedback give emergent order.
 
+## Seeing order emerge
+<!-- bite: 0bbe6b8a-30c1-4497-8045-9f4eefb2f145 -->
+
+![Self-organisation, measured: 70 simulated birds, each turning only towards the average heading of the birds within 1.5 units, plus a little random wobble. No bird sees the whole flock. Alignment, from 0 for random headings to 1 for all the same, starts at 0.08, is 0.35 after 15 steps and 0.99 after 150: order emerges from local rules](../images/sweep-sos-flock.svg)
+
+Measured: 70 simulated birds, each turning towards the average heading of its neighbours within a small radius, with a little random wobble. That is the local interaction; copying neighbours is the feedback. Alignment (0 random, 1 all the same) goes from 0.08 to 0.35 after 15 steps and 0.99 after 150: a flock emerges.
+
 ## Examples from nature and people
 <!-- bite: 6a85fed8-8b87-4e48-a165-3bb0bf2618b4 -->
 
@@ -80,6 +87,13 @@ The examples above are found in nature. AI borrows the same idea and builds four
 
 1. **Self-organising maps (SOMs).** These are neural networks that learn to map high-dimensional data (data with many columns) onto a low-dimensional space, usually a flat grid. Similar data points end up on nearby spots of the grid. They are used for data visualisation, pattern recognition and clustering.
 2. **Cellular automata.** These are discrete models made of a grid of cells, where each cell has a finite number of states and changes state according to rules about its neighbours. They are used to simulate complex systems and for artificial life.
+
+## Seeing a cellular automaton
+<!-- bite: a8b27447-e284-4d87-8b4b-5155a8c80eb9 -->
+
+![A cellular automaton, rule 90, run in the script. Each row is one time step. A cell is on next step when exactly one of its two neighbours is on now. Starting from a single cell, this local rule grows a large triangle pattern made of smaller copies of itself. The count of cells on in row n is always 2 to the power of the number of ones in n written in binary](../images/sweep-sos-rule90.svg)
+
+Rule 90, run from a single cell: each row is one step, and a cell is on when exactly one of its two neighbours was on. That one local rule draws a triangle made of smaller copies of itself.
 
 ## Types of self-organising system in AI, part 2
 <!-- bite: 0ddfccdb-8d66-4ffd-8c4d-508f2a4c0e96 -->

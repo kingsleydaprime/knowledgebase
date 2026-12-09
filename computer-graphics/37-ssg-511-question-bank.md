@@ -154,6 +154,10 @@ All in the line drawing notes, [[computer-graphics/03-line-drawing-and-antialias
 - The lecturer's version of Chaikin's algorithm ([[computer-graphics/18-chaikins-algorithm|note 18]]).
 - The figures and matrices flagged ⚠️ above.
 
+## Before moving on
+
+**Next:** [[computer-graphics/38-comsol-ink-jet-breakup|COMSOL: Modelling Ink Jet Breakup]], the model answer to exam question 3. It's about fluids, not graphics, so if you don't need it, go straight to [[computer-graphics/41-ssg-511-formula-sheet|the formula sheet]].
+
 ## Related
 - [[computer-graphics/41-ssg-511-formula-sheet|Formula sheet]] — everything you need to memorise, on one page
 - [[computer-graphics/35-practice-exercises|Part 2 practice exercises]] — the modern-pipeline exercises

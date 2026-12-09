@@ -67,12 +67,26 @@ $$T(t_x, t_y) = \begin{pmatrix} 1 & 0 & t_x \\ 0 & 1 & t_y \\ 0 & 0 & 1 \end{pma
 
 $$S(s_x, s_y) = \begin{pmatrix} s_x & 0 & 0 \\ 0 & s_y & 0 \\ 0 & 0 & 1 \end{pmatrix}$$
 
+## Seeing translation and scaling
+<!-- bite: 3c7cf021-39fa-43b0-9112-71512ec6f85d -->
+
+![Translation and scaling on the square (1, 1), (2, 1), (2, 2), (1, 2). Left: T(3, 1) adds 3 to every x and 1 to every y, so the square moves to (4, 2) to (5, 3) without changing shape. Right: S(2, 0.5) multiplies every x by 2 and every y by 0.5. The square becomes a 2 by 0.5 rectangle from (2, 0.5) to (4, 1), and because scaling is about the origin, it also moves](images/sweep-translate-scale.svg)
+
+$T(3, 1)$ adds the same $(3, 1)$ to every corner, so the square moves without changing shape. $S(2, 0.5)$ multiplies each coordinate by its own factor, so the square becomes a $2 \times 0.5$ rectangle, and because scaling is about the origin, it moves too.
+
 ## The 2D rotation matrix
 <!-- bite: b8f49475-7070-44c0-badd-0c11009fea5f -->
 
 **Rotation by $\theta$ anticlockwise about the origin.** In words: the new $x$ is $x\cos\theta - y\sin\theta$ and the new $y$ is $x\sin\theta + y\cos\theta$; anticlockwise is positive.
 
 $$R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix}$$
+
+## Seeing where the rotation matrix comes from
+<!-- bite: c47108aa-588f-46b6-824d-ee638360e4fd -->
+
+![Where the rotation matrix comes from, for 30 degrees. The x direction (1, 0) turns to (cos 30, sin 30) = (0.87, 0.5), the first column. The y direction (0, 1) turns to (-sin 30, cos 30) = (-0.5, 0.87), the second column. The point (2, 1) is 2 of the first plus 1 of the second, so it lands at (1.23, 1.87)](images/sweep-rotation-columns.svg)
+
+Read the matrix by its columns: the first column is where $(1, 0)$ lands, the second is where $(0, 1)$ lands. Every point is a mix of those two, so $(2, 1)$ lands at $2 \times$ column 1 $+ 1 \times$ column 2 $= (1.23, 1.87)$.
 
 ## Shear, reflection and the row-vector form
 <!-- bite: cfd87fa4-a4d7-4a1f-a568-3697bdf4c6aa -->
@@ -115,6 +129,13 @@ Each panel applies one matrix from the last two bites to the same little house. 
 **To rotate (or scale) about a point $(p_x, p_y)$ other than the origin: translate it to the origin, rotate, translate back.** With column vectors:
 
 $$M = T(p_x, p_y)\; R(\theta)\; T(-p_x, -p_y)$$
+
+## Seeing the three steps of $M$
+<!-- bite: 529c04f0-7b3f-483e-b2b6-ee4b1354e962 -->
+
+![Rotating the triangle (3, 2), (5, 2), (3, 5) by 60 degrees about the pivot (3, 2), one matrix at a time, reading M = T(3, 2) R(60) T(-3, -2) from right to left. Step 1, T(-3, -2): the pivot moves to the origin, giving (0, 0), (2, 0), (0, 3). Step 2, R(60): rotate about the origin, giving (0, 0), (1, 1.73), (-2.6, 1.5). Step 3, T(3, 2): move back, giving (3, 2), (4, 3.73), (0.4, 3.5). The pivot never moves](images/sweep-compose-steps.svg)
+
+$M$ is read from right to left. The pivot $(3, 2)$ (red) goes to the origin, the triangle turns 60° there, and then everything moves back, so the pivot ends where it started.
 
 ## Worked: a composite 2D transform (row vectors)
 <!-- bite: 384b9dee-2648-4385-b033-5201315020c3 -->

@@ -145,6 +145,13 @@ $$
 P(A|B) = \frac{P(B|A)\,P(A)}{P(B)}
 $$
 
+## Seeing Bayes theorem as counting
+<!-- bite: 75d3fe82-9560-4419-ba89-efb1a198d26e -->
+
+![Bayes theorem as counting, on 100 days from the sprinkler tables. 50 days are cloudy (blue, left) and 50 clear (orange, right). The sprinkler is on (filled dots) on 5 of the cloudy days and 25 of the clear ones, 30 in all. P(S given C) reads within the cloudy days: 5 of 50 = 0.1. P(C given S) reads within the sprinkler days: 5 of 30 = 0.167. Same 5 days, different total: Bayes theorem flips one into the other](../images/sweep-bn-bayes-grid.svg)
+
+One hundred days from the Cloudy and Sprinkler tables. The sprinkler is on for 5 of the 50 cloudy days, so $P(S \mid C) = 0.1$. Turn it round: of the 30 sprinkler days, 5 are cloudy, so $P(C \mid S) = 5/30 = 0.167$. Same 5 days, a different total.
+
 ## Where Bayes theorem comes from
 <!-- bite: f8251161-3bd2-42cd-ae46-4adbd3224641 -->
 
@@ -178,6 +185,13 @@ $$
 P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}
 $$
 
+## Seeing the overlap counted two ways
+<!-- bite: 778c68e5-a655-4c37-adb9-88b7890e654f -->
+
+![Where Bayes theorem comes from, on the same 100 days. The cloudy-and-sprinkler days are the same 5 days whichever way you count them. Starting from cloudy: 50 of 100 days, and 5 of those 50 have the sprinkler, so P(C and S) = P(S given C) P(C) = 0.1 × 0.5 = 0.05. Starting from the sprinkler: 30 of 100 days, and 5 of those 30 are cloudy, so P(C and S) = P(C given S) P(S) = 0.167 × 0.3 = 0.05. Setting the two equal and dividing by P(S) gives Bayes theorem](../images/sweep-bn-bayes-overlap.svg)
+
+The 5 days that are cloudy with the sprinkler on, reached from either side. From cloudy: $\tfrac{5}{50} \times \tfrac{50}{100}$. From the sprinkler: $\tfrac{5}{30} \times \tfrac{30}{100}$. Both are $P(C \cap S) = 0.05$; set them equal and divide by $P(S)$.
+
 Next: four worked examples on the Cloudy, Sprinkler, Rain and WetGrass network, using the tables above.
 
 ## Worked example 1: two nodes on one arrow
@@ -200,6 +214,13 @@ $$
 $$
 P(S = T \cap C = F) = P(S = T \mid C = F) \times P(C = F)
 $$
+
+## Seeing the rearranged formula
+<!-- bite: ddc7c30b-f83e-41da-8df6-dd63cd11a253 -->
+
+![Worked example 1 as an area. The square is every day, area 1. Its right half is the clear days, P(C = F) = 0.5. Inside that half, the sprinkler is on in the lower half, P(S = T given C = F) = 0.5. The shaded block is clear and sprinkler on: 0.5 wide times 0.5 tall, an area of 0.25](../images/sweep-bn1-ex1-area.svg)
+
+The square is every day. $P(C = F)$ is the width of the clear half; $P(S = T \mid C = F)$ is the height inside it. Width times height is the shaded area, $P(S = T \cap C = F)$, which step 2 works out.
 
 ## Worked example 1, step 2: put in the values
 <!-- bite: 4620c160-69ef-4d05-bde8-5d4ad3232b37 -->
@@ -273,6 +294,13 @@ P(C \cap S \cap R \cap W) = P(C)\,P(S \mid C)\,P(R \mid C)\,P(W \mid S, R)
 $$
 
 Each node given only its parents: exactly the four tables.
+
+## Seeing one factor per node
+<!-- bite: cf0e660f-8cd0-44c9-b9ef-51021e7e6d2a -->
+
+![The sprinkler network with each node labelled by its own table: P(C) for Cloudy, which has no parents; P(S given C) for Sprinkler and P(R given C) for Rain, whose parent is Cloudy; and P(W given S, R) for WetGrass, whose parents are Sprinkler and Rain. The joint probability of all four is these four multiplied together](../images/sweep-bn-factorised.svg)
+
+Each node brings exactly one factor, its own table: the node given only its parents. Cloudy has no parents, so it brings plain $P(C)$.
 
 ## Above, beside and below
 <!-- bite: a16348c0-8ef3-499a-a5b7-e18df9296ee2 -->

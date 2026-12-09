@@ -46,6 +46,13 @@ for param in model.layer4.parameters():   # unfreeze just the last block, for in
 optimizer = torch.optim.Adam(filter(lambda p: p.requires_grad, model.parameters()), lr=1e-5)
 ```
 
+## Seeing the two strategies
+<!-- bite: f3adf94d-f12a-4dc1-aa73-98eeb8f9392e -->
+
+![Transfer learning with ResNet-18, whose early layers detect edges and textures and whose later layers detect object parts. Strategy 1, feature extraction: freeze all 11,176,512 pretrained weights and train only a new final layer, 1,539 weights for 3 new classes. Strategy 2, fine-tuning: also unfreeze the last block, layer4, and train it with a low learning rate](../images/sweep-tl-freeze.svg)
+
+ResNet-18 as a stack of blocks, early (generic) at the bottom. Strategy 1 freezes all 11,176,512 pretrained weights and trains only a new final layer: 1,539 weights for 3 classes. Strategy 2 also unfreezes `layer4` and trains it at a low learning rate.
+
 ## Choosing between the two
 <!-- bite: 6ebb459f-071d-4627-b5b9-9d750b08aad1 -->
 

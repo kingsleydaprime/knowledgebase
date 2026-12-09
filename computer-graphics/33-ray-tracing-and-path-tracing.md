@@ -22,6 +22,13 @@ $$\mathbf{p}(t) = \mathbf{o} + t\mathbf{d}, \qquad t > 0$$
 
 **Ray–AABB** is the slab method: intersect against three pairs of parallel planes, keep the overlap. **Branch-free and fast**, which matters because it's the inner loop of every BVH traversal.
 
+## Seeing a ray hit a sphere
+<!-- bite: 94431f84-a4b6-48f9-89a3-4d55b83ac7ba -->
+
+![A ray p(t) = o + t d from o (0, 1) in direction d (1, 0), with marks at t = 1, 2, 3 and so on. It meets a circle of radius 2 centred at (6, 2) where (t - 6) squared + 1 = 4, a quadratic with two roots: t = 6 - √3 = 4.27, where it enters, and t = 6 + √3 = 7.73, where it leaves. The nearer positive root is the hit. Points with t below 0 are behind the ray's origin and never count](images/sweep-ray-cast.svg)
+
+The ray from $\mathbf{o} = (0, 1)$ along $\mathbf{d} = (1, 0)$, against a circle (a slice through a sphere) of radius 2 at $(6, 2)$: $(t - 6)^2 + 1 = 4$, so $t = 6 \pm \sqrt3$. The smaller positive root, 4.27, is the hit; at 7.73 the ray leaves.
+
 ## Acceleration structures
 <!-- bite: efb43d15-264f-4e86-8bac-012f3e8b5b84 -->
 
@@ -103,6 +110,13 @@ $$\text{error} \propto \frac{1}{\sqrt{N}}$$
 **4× the samples for 2× less noise.** → [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/index|Monte Carlo]]
 
 **Which is why film renders take hours per frame at thousands of samples**, and why the noise-reduction techniques below are not optional extras.
+
+## Seeing the noise fall
+<!-- bite: fc1a1686-0136-4884-bd57-0c56934631ad -->
+
+![Measured noise of a Monte Carlo estimate against the number of samples per pixel, on log scales. Each dot is the root-mean-square error over 400 runs of estimating how much of a pixel a quarter disc covers. Every 4 times more samples roughly halves the error, following the 1 over √N line: from about 0.42 at 1 sample to about 0.013 at 1024](images/sweep-mc-noise.svg)
+
+Measured, not assumed: 400 runs at each sample count, each estimating how much of a pixel a quarter disc covers. Every 4× more samples roughly halves the error, from 0.42 at 1 sample to 0.013 at 1024, along the $1/\sqrt{N}$ line.
 
 ## Variance reduction
 <!-- bite: 29295203-f517-4af4-a086-b6b4630c59de -->

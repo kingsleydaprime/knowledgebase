@@ -31,6 +31,13 @@ The classic steps that prepare text (still relevant, though modern LLMs subsume 
 
 For classical NLP (e.g. [[machine-learning/06-classical-ml/17-naive-bayes-1|Naive Bayes]] spam filtering), text was then turned into **bag-of-words** or **TF-IDF** vectors — counts weighted by how distinctive a word is. These ignore word order and meaning, which embeddings fixed.
 
+## Seeing the steps on one sentence
+<!-- bite: e20f07df-2f53-43d4-bfb1-fbcd0d2e9649 -->
+
+![Text preprocessing, stage by stage, on "The studies are running better". Normalising lowercases it; tokenizing splits it into 5 tokens. Stemming chops by rule: studies becomes studi and running becomes run. Lemmatizing uses the dictionary: studies becomes study, are becomes be, better becomes good. Removing stop words drops the and be, leaving study, run, good](../images/sweep-nlp-preprocess.svg)
+
+One sentence through each step. Stemming chops by rule, so *studies* becomes *studi*; lemmatizing uses the dictionary, so it becomes *study*, and *better* becomes *good*. Stop-word removal then drops *the* and *be*.
+
 ## Embeddings — representing meaning
 <!-- bite: 6ceb18ee-f474-405f-8dc1-5deabbc25f63 -->
 
@@ -40,6 +47,13 @@ An **embedding** maps a token (or sentence, or document) to a dense [[machine-le
 - **Contextual embeddings** (from [[machine-learning/10-sequence-models-and-nlp/03-transformers-and-attention|transformers]] like BERT) — a word's vector depends on its sentence, so "bank" differs by context. This is what modern embedding models produce.
 
 Embeddings are learned as a byproduct of training (the input layer of any language model is an embedding table) or from dedicated embedding models.
+
+## Seeing similar words land near each other
+<!-- bite: 7c87c02d-881c-4e40-a0fd-2c92f7dfe57b -->
+
+![Word embeddings as points, with made-up 2-number vectors so they can be drawn. Food words, jollof, rice and amala, land near each other; football words, football, goal and match, land near each other. Nearness is measured by cosine similarity: jollof and rice 0.98, jollof and goal 0.61. Real embeddings have hundreds of numbers, but nearness means the same thing](../images/sweep-nlp-embeddings.svg)
+
+Made-up two-number embeddings, so they can be drawn. Food words sit together and football words sit together. Cosine similarity, the angle between the arrows, measures it: jollof and rice 0.98, jollof and goal 0.61.
 
 ## Why embeddings matter downstream
 <!-- bite: 7c10702c-2b9e-4ebd-9b7b-892e1347ab1f -->

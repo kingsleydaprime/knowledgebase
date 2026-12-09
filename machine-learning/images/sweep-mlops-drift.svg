@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img">
+<title>Data drift, measured. A feature's distribution in training (blue) and in live traffic (orange), where users have shifted upward. The population stability index compares the two histograms: 0.63 here, above the usual alarm level of 0.25. A fresh sample from the training distribution scores 0.01, well under 0.1. No right answers are needed to compute it</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="260.0" x2="500.0" y2="260.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="60.0" y1="260.0" x2="60.0" y2="60.0" stroke="#1f2933" stroke-width="1.4"/>
+<rect x="63.7" y="258.9" width="13.9" height="1.1" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="78.3" y="259.6" width="13.9" height="0.4" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="100.3" y="254.6" width="13.9" height="5.4" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="115.0" y="258.9" width="13.9" height="1.1" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="137.0" y="236.0" width="13.9" height="24.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="151.7" y="253.5" width="13.9" height="6.5" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="173.7" y="202.3" width="13.9" height="57.7" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="188.3" y="236.3" width="13.9" height="23.7" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="210.3" y="138.9" width="13.9" height="121.1" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="225.0" y="200.0" width="13.9" height="60.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="247.0" y="86.1" width="13.9" height="173.9" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="261.7" y="162.5" width="13.9" height="97.5" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="283.7" y="88.8" width="13.9" height="171.2" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="298.3" y="120.8" width="13.9" height="139.2" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="320.3" y="139.0" width="13.9" height="121.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="335.0" y="105.1" width="13.9" height="154.9" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="357.0" y="195.1" width="13.9" height="64.9" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="371.7" y="123.5" width="13.9" height="136.5" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="393.7" y="240.0" width="13.9" height="20.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="408.3" y="179.3" width="13.9" height="80.7" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="430.3" y="255.9" width="13.9" height="4.1" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="445.0" y="222.9" width="13.9" height="37.1" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="467.0" y="259.5" width="13.9" height="0.5" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<rect x="481.7" y="232.8" width="13.9" height="27.2" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="78.3" y="280.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">&lt; 20</text>
+<text x="481.7" y="280.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">≥ 80</text>
+<text x="280.0" y="300.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">feature value, in bins of 6</text>
+<rect x="530.0" y="70.0" width="14.0" height="14.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="552.0" y="82.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">training data</text>
+<rect x="530.0" y="94.0" width="14.0" height="14.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="552.0" y="106.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">live traffic</text>
+<text x="530.0" y="150.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">PSI, live vs training: 0.63</text>
+<text x="530.0" y="174.0" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">PSI, fresh training-like: 0.01</text>
+<text x="530.0" y="210.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">rule of thumb: under 0.1 fine,</text>
+<text x="530.0" y="228.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">over 0.25 a real shift</text>
+</svg>

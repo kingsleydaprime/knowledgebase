@@ -70,6 +70,13 @@ $$p_k = f\!\left(x_k + 1,\; y_k - \tfrac12\right) = (x_k + 1)^2 + \left(y_k - \t
 - **$p_k < 0$**: the midpoint is inside the circle, so E is closer. Plot $(x_k + 1, y_k)$.
 - **$p_k \ge 0$**: $\mathrm{SE}$ is closer. Plot $(x_k + 1, y_k - 1)$.
 
+## Seeing the midpoint test on a circle
+<!-- bite: 12313063-3981-4bc0-89ec-283ede5b38ae -->
+
+![Midpoint circle algorithm for radius 10, after plotting (3, 10). The two candidates are E (4, 10) and SE (4, 9); the midpoint between them is (4, 9.5). The circle function there is 16 + 90.25 - 100 = 6.25, which is not negative, so the midpoint is outside the circle and SE is plotted. The integer version of the same decision value is p = 6](images/sweep-circle-midpoint.svg)
+
+Radius 10, just after plotting $(3, 10)$. The midpoint $(4, 9.5)$ gives $f = 16 + 90.25 - 100 = 6.25 \ge 0$, so it lies outside the circle and SE is plotted. The integer decision value here is $p = 6$, which the update rule in the next section reaches as $-9 \to -6 \to -1 \to 6$.
+
 ## Midpoint circle: the start value and updates
 <!-- bite: c34a71b1-18d1-4bf2-8a98-65e3e1e05dad -->
 
@@ -169,6 +176,13 @@ When $d < 0$, E is closer. Simplifying, with $(x, y)$ the pixel just plotted (be
 - **$d \ge 0$:** next pixel $(x + 1, y - 1)$, and $d \mathrel{+}= 4(x - y) + 10$.
 
 For $r = 10$ it gives the same octant as the midpoint algorithm — and it does so for $r = 5, 10, 13, 17, 40$ (re-run). **Both use only integer additions.**
+
+## Seeing Bresenham's circle decision
+<!-- bite: 1eb5386d-8731-45a6-b4b5-d3dc51986ef3 -->
+
+![Bresenham's circle algorithm for radius 10, after plotting (3, 10). For E (4, 10), x squared plus y squared minus r squared is +16: E is outside the circle. For SE (4, 9) it is -3: SE is just inside. Their sum d = 13 is not negative, so SE is nearer and is plotted, and d becomes 13 + 4(3 - 10) + 10 = -5](images/sweep-circle-bresenham.svg)
+
+The same step with Bresenham's decision. E is outside the circle by 16 and SE is inside by 3, so $d = 16 + (-3) = 13 \ge 0$ and SE is plotted: the same pixel the midpoint test chose. From $d_0 = 3 - 20 = -17$ the values run $-17, -11, -1, 13$.
 
 ## 5. Ellipses
 <!-- bite: b669d4c4-4538-47a3-9e89-ab9d09aaf8de -->

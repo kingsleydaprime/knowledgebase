@@ -30,6 +30,13 @@ Drift is when the world moves away from what the model was trained on. There are
 - **Concept drift** — the input→output _relationship_ itself changes (fraud tactics evolve specifically to evade the model). What the model learned is no longer true.
 - **Prediction drift** — the distribution of the model's _outputs_ shifts, an early warning even before you know outcomes.
 
+## Seeing data drift, measured
+<!-- bite: 695f0b4a-47c0-4170-a3ff-44d5abe16ca6 -->
+
+![Data drift, measured. A feature's distribution in training (blue) and in live traffic (orange), where users have shifted upward. The population stability index compares the two histograms: 0.63 here, above the usual alarm level of 0.25. A fresh sample from the training distribution scores 0.01, well under 0.1. No right answers are needed to compute it](../images/sweep-mlops-drift.svg)
+
+One feature in training (blue) and in live traffic (orange) after users shifted. The population stability index compares the two histograms: 0.63, well above the usual alarm level of 0.25. A fresh sample like the training data scores 0.01. No right answers are needed to compute it.
+
 ## Catching drift without the right answers
 <!-- bite: 5ac13be9-4efb-40c8-8867-87fcac168368 -->
 
@@ -47,6 +54,13 @@ Getting a model small and fast enough:
 - **Quantization** — drop weight precision (32-bit float → 8-bit int), shrinking size and speeding inference at a small accuracy cost (the same idea as [[ai-engineering/03-the-model-landscape|LLM quantization]]).
 - **Pruning** — remove weights/neurons that contribute little.
 - **Distillation** — train a small "student" model to mimic a big "teacher," capturing much of its ability at a fraction of the size.
+
+## Seeing quantization, measured
+<!-- bite: b89830c8-d856-461b-bf3f-7d06314b2260 -->
+
+![Quantization, measured on 10,000 random weights. Each 32-bit weight is replaced by a whole number from −127 to 127 times one shared scale, 0.00155. Every weight moves at most half a step; the average error is 0.00039, about 1.0% of an average weight's size. Storage falls from 4 bytes to 1 per weight: a 100-million-weight model goes from 400 MB to 100 MB](../images/sweep-edge-quantization.svg)
+
+Measured on 10,000 random weights: each weight snaps to the nearest of 255 evenly spaced steps, so it moves at most half a step; the average error is about 1% of a typical weight. Storage falls from 4 bytes to 1 per weight: 400 MB to 100 MB for 100 million weights.
 
 ## Edge AI runtimes and hardware
 <!-- bite: 42fc1c67-2f26-41a1-be41-55a2741daee0 -->

@@ -37,10 +37,24 @@ As a whole vector, the gradient points in the direction that increases the loss 
 params = params - learning_rate * gradient   # step opposite the gradient
 ```
 
+## Seeing the gradient on a loss surface
+<!-- bite: fc3273d6-2326-432f-8ad3-30d8f98509a5 -->
+
+![A loss with two parameters, loss = w1 squared + 3 w2 squared, drawn as contour lines, rings of equal loss around the lowest point at the centre. At w = (2, 1) the loss is 7 and the gradient is (4, 6): it points straight uphill, across the rings. A step of 0.1 times the gradient in the opposite direction moves w to (1.6, 0.4), where the loss is 3.04](../../images/sweep-grad-contour.svg)
+
+A loss with two parameters, drawn as rings of equal loss. At $w = (2, 1)$ the gradient is $(4, 6)$, pointing straight uphill across the rings (red). One step of $0.1$ times the gradient the other way (blue) lands at $(1.6, 0.4)$, and the loss falls from 7 to 3.04.
+
 ## Why "the gradient" is really "a gradient at this specific point"
 <!-- bite: 1ffe9eba-be5a-43a4-bf5d-3200a415645c -->
 
 The gradient is recomputed at every single training step, because it depends on the current parameter values — as parameters change, the slope of the loss with respect to each of them changes too. This is why training is iterative rather than a single computation: compute the gradient here, take a small step, recompute the gradient at the new position, repeat.
+
+## Seeing the gradient change at each step
+<!-- bite: a339d972-61e9-4575-a0db-c259a547c648 -->
+
+![Gradient descent, step by step, on the same loss. The gradient is recomputed at every point, and its direction changes: at first it points mostly along w2, where the bowl is steep, later mostly along w1. The loss falls 7, 3.04, 1.72, 1.06, 0.67, 0.43](../../images/sweep-grad-steps.svg)
+
+Six steps on the same loss. The red tick at each point is the gradient there, and its direction changes as $w$ moves, which is why it has to be worked out again every step. The loss falls 7, 3.04, 1.72, 1.06, 0.67, 0.43.
 
 ## Gotchas
 <!-- bite: 42b7a85b-a297-4370-9e84-bace12154aeb -->

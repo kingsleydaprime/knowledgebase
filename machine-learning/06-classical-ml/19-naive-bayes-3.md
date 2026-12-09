@@ -40,6 +40,13 @@ There are just two kinds of number in it:
 
 Multiplying the word probabilities together is exactly the naive assumption at work. We can only multiply them like this because we pretend each word is independent of the others.
 
+## Seeing the formula at work
+<!-- bite: 9fdc5e28-fb68-4ba8-b7be-1b1271da245b -->
+
+![A naive Bayes score built stage by stage, with small made-up numbers. Both classes start at their prior, 0.5. Class A is multiplied by 0.8 for feature 1 and 0.5 for feature 2, giving 0.4 then 0.2. Class B is multiplied by 0.2 and 0.5, giving 0.1 then 0.05. The bigger score wins; dividing each by the total, 0.25, turns them into probabilities 0.8 and 0.2](../images/sweep-nb-score-chain.svg)
+
+The picture from Naive Bayes 1, with small made-up numbers: start at the prior, multiply by one factor per word, and the class with the bigger score wins. Here the factors will be word likelihoods.
+
 ## Step 1: how common each class is
 <!-- bite: c9ab1233-c6f7-4e7b-b30e-8de88aea5c6f -->
 
@@ -50,6 +57,13 @@ P(\text{Spam}) = \frac{3}{6} = 0.5 \qquad P(\text{Normal}) = \frac{3}{6} = 0.5
 $$
 
 The two classes are equally common, so the prior won't push the decision either way. The words will decide it.
+
+## Seeing the priors
+<!-- bite: da356024-33ef-4b0f-aa17-fd3f9807a8c4 -->
+
+![Step 1, the priors. Of the six training emails, 3 are spam and 3 are normal, so P(Spam) = 3/6 = 0.5 and P(Normal) = 3/6 = 0.5. Equal priors, so the words alone decide](../images/sweep-nb3-priors.svg)
+
+Three spam emails and three normal ones: each prior is $3/6 = 0.5$.
 
 ## Step 2: how likely each word is in each class
 <!-- bite: 6bebc2ff-be9f-4592-bbce-92f55a9bd735 -->
@@ -67,6 +81,13 @@ For both classes the bottom is 15 + 27 = **42**. Now the counts we need for a ne
 | free | 3 | (3 + 1)/42 = 4/42 | 0 | (0 + 1)/42 = 1/42 |
 | cash | 1 | (1 + 1)/42 = 2/42 | 0 | 1/42 |
 | bonus | 1 | (1 + 1)/42 = 2/42 | 0 | 1/42 |
+
+## Seeing add-one smoothing
+<!-- bite: 33af0c99-f9f9-4df0-bc54-2bd0b8b15d14 -->
+
+![Step 2, add-one smoothing, for the words of Free cash bonus. Each bar is a word count plus 1, out of 15 + 27 = 42. In Spam: free 3 + 1 = 4, cash 1 + 1 = 2, bonus 1 + 1 = 2. In Normal all three counts are 0, so each is 0 + 1 = 1. Without the added 1, P(free given Normal) would be 0/15 = 0 and the whole Normal score would be 0](../images/sweep-nb3-smoothing.svg)
+
+Each bar is a word's count in the class plus the added 1, out of 42. In Spam, "free" is $3 + 1 = 4$; in Normal every one of the three words is $0 + 1 = 1$. Without the 1, those Normal bars would be 0.
 
 ## Why we add one
 <!-- bite: 9ddeb4e5-fa90-4b49-a2df-abe4ce70e7e6 -->

@@ -17,6 +17,13 @@ Graphics is the subject where you can see whether you are right. That's its adva
 
 Solutions in [[computer-graphics/36-practice-exercises-solutions|note 36]].
 
+## Seeing where each exercise sits
+<!-- bite: f53f157d-3781-4686-817e-eb0fcd025f56 -->
+
+![Where the twelve practice exercises sit. Along the real-time pipeline: exercise 2 builds the transforms, 3 and 4 rasterise, 1, 5 and 6 shade, 7 handles textures and aliasing, and 8 fixes gamma on the output. Along the ray-tracing route: 9 and 10 trace rays and bounces, 11 speeds them up with a BVH, and 12 builds mesh normals. Part D points to the classical raster question bank](images/sweep-exercise-map.svg)
+
+Parts A and B follow the real-time pipeline from transforms to the finished pixel; Part C takes the ray-tracing route instead. Part D is the hand-worked classical set.
+
 Next: Part A, the pipeline.
 
 ## Part A — The pipeline (notes 28–29)
@@ -93,6 +100,11 @@ Load an OBJ, compute face normals, then smooth vertex normals by averaging. Rend
 <!-- bite: 07f9400c-e2d0-49e2-8eab-b06342df503e -->
 
 **The SSG 511 exam and assignment questions are the practice set for Part 1** — Bresenham tables, Cohen–Sutherland clipping, transforming shapes, Bézier control points and de Casteljau splits. They are in the [[computer-graphics/37-ssg-511-question-bank|question bank]], deliberately unsolved; each teaching note ends with its own independent task, and the runnable scripts in notes 03, 06, 16 and 22 check your hand work.
+
+## Before moving on
+<!-- bite: c84ea2d6-0796-47cd-bc3b-56e14db9e2f0 -->
+
+**Next:** [[computer-graphics/36-practice-exercises-solutions|Solutions]]. Check your answers there only after you've tried each exercise.
 
 ## Related
 <!-- bite: 3b4fc421-c9ab-4375-8ba3-8eb10ec5d19c -->

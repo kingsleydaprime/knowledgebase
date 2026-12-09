@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img">
+<title>RMSE and R squared for the same four flats. RMSE is the square root of the MSE, √375 = 19.4 thousand naira, back in the rent's own units. R squared compares the model with always guessing the average rent, 287.5: the model's squared misses add to 1500, the average-guess misses to 21875, so R squared = 1 - 1500 / 21875 = 0.931</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="290.0" x2="360.0" y2="290.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="70.0" y1="290.0" x2="70.0" y2="70.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="63.0" y="257.3" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">200</text>
+<line x1="70.0" y1="253.3" x2="360.0" y2="253.3" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="184.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">300</text>
+<line x1="70.0" y1="180.0" x2="360.0" y2="180.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="110.7" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">400</text>
+<line x1="70.0" y1="106.7" x2="360.0" y2="106.7" stroke="#eef2f6" stroke-width="1"/>
+<circle cx="128.0" cy="253.3" r="6" fill="#1f2933" stroke="none"/>
+<line x1="113.5" y1="246.0" x2="142.5" y2="246.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="128.0" y1="246.0" x2="128.0" y2="253.3" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="186.0" cy="216.7" r="6" fill="#1f2933" stroke="none"/>
+<line x1="171.5" y1="224.0" x2="200.5" y2="224.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="186.0" y1="224.0" x2="186.0" y2="216.7" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="244.0" cy="180.0" r="6" fill="#1f2933" stroke="none"/>
+<line x1="229.5" y1="158.0" x2="258.5" y2="158.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="244.0" y1="158.0" x2="244.0" y2="180.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="302.0" cy="106.7" r="6" fill="#1f2933" stroke="none"/>
+<line x1="287.5" y1="121.3" x2="316.5" y2="121.3" stroke="#2563eb" stroke-width="3"/>
+<line x1="302.0" y1="121.3" x2="302.0" y2="106.7" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="215.0" y="44.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the model: squared misses add to 1500</text>
+<line x1="440.0" y1="290.0" x2="730.0" y2="290.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="440.0" y1="290.0" x2="440.0" y2="70.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="433.0" y="257.3" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">200</text>
+<line x1="440.0" y1="253.3" x2="730.0" y2="253.3" stroke="#eef2f6" stroke-width="1"/>
+<text x="433.0" y="184.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">300</text>
+<line x1="440.0" y1="180.0" x2="730.0" y2="180.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="433.0" y="110.7" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">400</text>
+<line x1="440.0" y1="106.7" x2="730.0" y2="106.7" stroke="#eef2f6" stroke-width="1"/>
+<circle cx="498.0" cy="253.3" r="6" fill="#1f2933" stroke="none"/>
+<line x1="483.5" y1="189.2" x2="512.5" y2="189.2" stroke="#6b7280" stroke-width="3"/>
+<line x1="498.0" y1="189.2" x2="498.0" y2="253.3" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="556.0" cy="216.7" r="6" fill="#1f2933" stroke="none"/>
+<line x1="541.5" y1="189.2" x2="570.5" y2="189.2" stroke="#6b7280" stroke-width="3"/>
+<line x1="556.0" y1="189.2" x2="556.0" y2="216.7" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="614.0" cy="180.0" r="6" fill="#1f2933" stroke="none"/>
+<line x1="599.5" y1="189.2" x2="628.5" y2="189.2" stroke="#6b7280" stroke-width="3"/>
+<line x1="614.0" y1="189.2" x2="614.0" y2="180.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="672.0" cy="106.7" r="6" fill="#1f2933" stroke="none"/>
+<line x1="657.5" y1="189.2" x2="686.5" y2="189.2" stroke="#6b7280" stroke-width="3"/>
+<line x1="672.0" y1="189.2" x2="672.0" y2="106.7" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="585.0" y="44.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">guess the average, 287.5: they add to 21875</text>
+<text x="220.0" y="326.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">RMSE = √375 = 19.4</text>
+<text x="560.0" y="326.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">R² = 1 − 1500 / 21875 = 0.931</text>
+</svg>

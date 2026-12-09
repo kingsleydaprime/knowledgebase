@@ -33,6 +33,13 @@ Next: keyframe animation.
 
 **Easing** — `smoothstep` and its relatives shape the timing. **Linear interpolation looks mechanical**; the ease-in/ease-out that animators use is a perceptual necessity, not decoration.
 
+## Seeing SLERP against lerp
+<!-- bite: 882e5819-0ff2-42d2-8bd9-e81527f930c5 -->
+
+![Interpolating between two unit directions 90 degrees apart, a flat analogue of rotations. Straight-line interpolation (orange) cuts across the inside: its halfway point has length 0.71, not 1, and after renormalising its angles are 0, 18.4, 45, 71.6 and 90 degrees: uneven, so the turn speeds up and slows down. SLERP (blue) moves along the arc in even steps of 22.5 degrees](images/sweep-slerp.svg)
+
+Two unit directions 90° apart, a flat stand-in for two rotations. Straight-line interpolation cuts inside the arc (length 0.71 halfway), and its angles bunch up: 18.4° after a quarter, 71.6° after three quarters. SLERP takes even 22.5° steps along the arc.
+
 ## Skeletal animation
 <!-- bite: 2a7776dc-0a06-4fd7-a9bb-7eea91fccf02 -->
 
@@ -45,6 +52,13 @@ $$\mathbf{v}' = \sum_i w_i\,M_i\,B_i^{-1}\,\mathbf{v}$$
 **$B_i^{-1}$ is the inverse bind pose** — it moves the vertex into bone-local space, then $M_i$ places it by the current pose.
 
 **The classic artefact — the candy wrapper:** twist a joint 180° and the mesh collapses at the twist, because **you're averaging *matrices*, and the average of two opposite rotations is a degenerate transform.**
+
+## Seeing skinning at an elbow
+<!-- bite: c31626b3-4a40-419d-9d58-f9a1e8b93955 -->
+
+![Linear blend skinning at an elbow. Bone 1 runs from (0, 0) to the elbow at (4, 0); bone 2 from the elbow to (8, 0), then bends up 90 degrees. Vertices near bone 1 follow it fully, vertices on bone 2 follow bone 2, and the vertices right at the elbow have weights 0.5 and 0.5: (4, 1) goes to the average of (4, 1) and (3, 0), which is (3.5, 0.5), pulled inside the bend. That averaging is why joints thin out when they bend](images/sweep-skinning.svg)
+
+At the elbow a vertex has weights 0.5 and 0.5. Bend bone 2 by 90° and $(4, 1)$ goes to the average of where each bone puts it, $(4, 1)$ and $(3, 0)$: that is $(3.5, 0.5)$, pulled into the bend. The same averaging, at a 180° twist, collapses the joint: the candy wrapper.
 
 ## Dual quaternion skinning
 <!-- bite: f26556b7-eaef-4bdc-82aa-c57bd1e6cb89 -->
@@ -71,6 +85,13 @@ $$\dot{\mathbf{q}} = \tfrac{1}{2}\boldsymbol\omega\,q, \qquad I\dot{\boldsymbol\
 **Rotation is the awkward half** — the inertia tensor is configuration-dependent and the gyroscopic term is nonlinear. **Same equations as [[robotics/09-dynamics|robot dynamics]]**, different application.
 
 **The integrator matters:**
+
+## Seeing the motion equations stepped
+<!-- bite: 4cbdd768-deb0-4d0b-a2cf-ac517839d0c9 -->
+
+![A thrown ball integrated in steps of 0.2 seconds, using x' = v and v' = F/m with gravity 9.81 m/s². It starts at (0, 0) with velocity (4, 6). Each step first changes the velocity by gravity times the step, -1.962 in y, then moves the position by the new velocity times the step. After one step the velocity is (4, 4.04) and the position (0.8, 0.81); after three steps the ball is near the top at (2.4, 1.25), moving almost flat at (4, 0.11)](images/sweep-rigid-body-steps.svg)
+
+$\dot{\mathbf{x}} = \mathbf{v}$ and $\dot{\mathbf{v}} = \mathbf{F}/m$ in steps of 0.2 s, for a ball thrown at $(4, 6)$ m/s. Each step takes $9.81 \times 0.2 = 1.962$ off the upward velocity, then moves the ball by the new velocity (semi-implicit Euler, compared with the others in the next section). After three steps it is near the top, at $(2.4, 1.25)$.
 
 ## Integrators: which to use
 <!-- bite: 2dc5f2d4-e0d3-4ec0-89b0-552fada1c2c0 -->

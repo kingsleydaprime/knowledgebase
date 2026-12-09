@@ -191,6 +191,10 @@ $$z = \frac{-Ax - By - D}{C},\qquad z(x+1, y) = z - \frac AC,\qquad z(x, y-1) = 
 
 **Depth-buffer memory:** $W \times H \times$ bytes per depth (1080p at 4 bytes ≈ 8.3 MB).
 
+## Before moving on
+
+**Next:** this is the last note of the subject. Test yourself under exam conditions with [[computer-graphics/mock-exam-1|Mock Exam 1]].
+
 ## Related
 - [[computer-graphics/37-ssg-511-question-bank|Question bank]]
 - [[computer-graphics/index|Computer graphics map]]

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310" role="img">
+<title>Text preprocessing, stage by stage, on "The studies are running better". Normalising lowercases it; tokenizing splits it into 5 tokens. Stemming chops by rule: studies becomes studi and running becomes run. Lemmatizing uses the dictionary: studies becomes study, are becomes be, better becomes good. Removing stop words drops the and be, leaving study, run, good</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="200.0" y="48.0" font-size="15" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">"The studies are running better"</text>
+<text x="30.0" y="48.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">text</text>
+<text x="30.0" y="94.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">normalise + tokenize</text>
+<rect x="200.0" y="76.0" width="40.6" height="26.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="220.3" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the</text>
+<rect x="248.6" y="76.0" width="73.4" height="26.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="285.3" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">studies</text>
+<rect x="330.0" y="76.0" width="40.6" height="26.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="350.3" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">are</text>
+<rect x="378.6" y="76.0" width="73.4" height="26.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="415.3" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">running</text>
+<rect x="460.0" y="76.0" width="65.2" height="26.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="492.6" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">better</text>
+<text x="30.0" y="144.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">stemming (rules)</text>
+<rect x="200.0" y="126.0" width="40.6" height="26.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="220.3" y="144.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the</text>
+<rect x="248.6" y="126.0" width="57.0" height="26.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="277.1" y="144.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">studi</text>
+<rect x="313.6" y="126.0" width="40.6" height="26.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="333.9" y="144.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">are</text>
+<rect x="362.2" y="126.0" width="40.6" height="26.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="382.5" y="144.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">run</text>
+<rect x="410.8" y="126.0" width="65.2" height="26.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="443.4" y="144.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">better</text>
+<text x="30.0" y="194.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">lemmatizing (dictionary)</text>
+<rect x="200.0" y="176.0" width="40.6" height="26.0" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="220.3" y="194.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the</text>
+<rect x="248.6" y="176.0" width="57.0" height="26.0" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="277.1" y="194.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">study</text>
+<rect x="313.6" y="176.0" width="32.4" height="26.0" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="329.8" y="194.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">be</text>
+<rect x="354.0" y="176.0" width="40.6" height="26.0" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="374.3" y="194.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">run</text>
+<rect x="402.6" y="176.0" width="48.8" height="26.0" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="427.0" y="194.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">good</text>
+<text x="30.0" y="244.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">stop-word removal</text>
+<rect x="200.0" y="226.0" width="40.6" height="26.0" fill="#ffffff" stroke="#059669" stroke-width="1.2" fill-opacity="1"/>
+<text x="220.3" y="244.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the</text>
+<line x1="204.0" y1="239.0" x2="236.6" y2="239.0" stroke="#dc2626" stroke-width="1.4"/>
+<rect x="248.6" y="226.0" width="57.0" height="26.0" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="277.1" y="244.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">study</text>
+<rect x="313.6" y="226.0" width="32.4" height="26.0" fill="#ffffff" stroke="#059669" stroke-width="1.2" fill-opacity="1"/>
+<text x="329.8" y="244.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">be</text>
+<line x1="317.6" y1="239.0" x2="342.0" y2="239.0" stroke="#dc2626" stroke-width="1.4"/>
+<rect x="354.0" y="226.0" width="40.6" height="26.0" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="374.3" y="244.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">run</text>
+<rect x="402.6" y="226.0" width="48.8" height="26.0" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.18"/>
+<text x="427.0" y="244.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">good</text>
+<text x="380.0" y="300.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">stemming is fast but crude (studi); lemmatizing gives real words (study, good)</text>
+</svg>

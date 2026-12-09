@@ -48,6 +48,13 @@ $$R_x = \begin{pmatrix} 1&0&0&0 \\ 0&c&-s&0 \\ 0&s&c&0 \\ 0&0&0&1 \end{pmatrix}\
 
 **A rotation about one axis leaves that axis's row and column as the identity** and puts cos and sin in the other two. (Note $R_y$'s signs are swapped relative to the others — because going $z \to x$ is the positive direction about $y$.)
 
+## Seeing the three rotations
+<!-- bite: 00d00d41-7900-43a1-bf9a-eed30cb0ec27 -->
+
+![The three 3D rotations, each by 90 degrees. Rotating about z turns the x direction into y. Rotating about x turns y into z. Rotating about y turns z into x. The positive direction always follows the cycle x, y, z, x, which is why the y-rotation matrix has its sine signs swapped compared with the other two](images/sweep-3d-rotations.svg)
+
+Each rotation turns one axis into the next in the cycle $x \to y \to z \to x$ and leaves its own axis fixed. For $R_y$ the turn is $z \to x$, which is why its $\sin$ signs sit the other way round.
+
 ## Homogeneous coordinates in 3D
 <!-- bite: 68b6db4c-a775-4ac2-9e9a-e38af83b4f1e -->
 
@@ -65,6 +72,13 @@ $$\begin{pmatrix} a_{11} & a_{12} & a_{13} & b_1 \\ a_{21} & a_{22} & a_{23} & b
 | Bottom-right | $d$ | **Overall uniform scaling** via $W$; 1 for an ordinary matrix |
 
 **A projection shows up as a bottom row that is not $(0, 0, 0, 1)$** — exactly the $-1$ in [[computer-graphics/28-the-transform-pipeline|note 28]]'s perspective matrix.
+
+## Seeing the four blocks
+<!-- bite: 25c6ebd3-daca-4fed-932e-ddb6e60b3b09 -->
+
+![The four blocks of a 4 by 4 transformation matrix: the top-left 3 by 3 does rotation, scaling, shear and reflection; the right-hand column is translation; the bottom row is perspective; the bottom-right number is overall scale. To return from homogeneous coordinates, divide by the last one: (4, 6, 8, 2) is the point (2, 3, 4). With a last coordinate of 0, (1, 0, 0, 0) is a direction, not a point](images/sweep-homogeneous-blocks.svg)
+
+The colours match the table: blue for the linear part, orange for translation, purple for perspective, green for overall scale. Dividing by the last coordinate turns $(4, 6, 8, 2)$ back into the point $(2, 3, 4)$.
 
 ## Worked: rotation about an arbitrary axis
 <!-- bite: 1b568cae-073b-4bba-a44c-7d142e64ffac -->

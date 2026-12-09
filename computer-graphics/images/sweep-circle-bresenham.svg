@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img">
+<title>Bresenham's circle algorithm for radius 10, after plotting (3, 10). For E (4, 10), x squared plus y squared minus r squared is +16: E is outside the circle. For SE (4, 9) it is -3: SE is just inside. Their sum d = 13 is not negative, so SE is nearer and is plotted, and d becomes 13 + 4(3 - 10) + 10 = -5</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="350.0" x2="70.0" y2="50.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="70.0" y="365.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="130.0" y1="350.0" x2="130.0" y2="50.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="130.0" y="365.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="190.0" y1="350.0" x2="190.0" y2="50.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="190.0" y="365.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="250.0" y1="350.0" x2="250.0" y2="50.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="250.0" y="365.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="310.0" y1="350.0" x2="310.0" y2="50.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="310.0" y="365.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="370.0" y1="350.0" x2="370.0" y2="50.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="370.0" y="365.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="430.0" y1="350.0" x2="430.0" y2="50.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="430.0" y="365.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="70.0" y1="350.0" x2="430.0" y2="350.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="354.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="70.0" y1="290.0" x2="430.0" y2="290.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="294.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="70.0" y1="230.0" x2="430.0" y2="230.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="234.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="70.0" y1="170.0" x2="430.0" y2="170.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="174.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<line x1="70.0" y1="110.0" x2="430.0" y2="110.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="114.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="70.0" y1="50.0" x2="430.0" y2="50.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="54.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">11</text>
+<path d="M 70.0 110.0 L 74.8 110.0 L 79.7 110.1 L 84.5 110.2 L 89.3 110.3 L 94.1 110.5 L 98.9 110.7 L 103.8 111.0 L 108.6 111.2 L 113.4 111.6 L 118.2 111.9 L 123.0 112.3 L 127.8 112.8 L 132.6 113.3 L 137.4 113.8 L 142.2 114.4 L 147.0 115.0 L 151.8 115.6 L 156.6 116.3 L 161.3 117.0 L 166.1 117.7 L 170.9 118.5 L 175.6 119.4 L 180.4 120.2 L 185.1 121.1 L 189.8 122.1 L 194.6 123.1 L 199.3 124.1 L 204.0 125.2 L 208.7 126.3 L 213.4 127.4 L 218.1 128.6 L 222.7 129.8 L 227.4 131.0 L 232.1 132.3 L 236.7 133.6 L 241.3 135.0 L 245.9 136.4 L 250.6 137.8 L 255.2 139.3 L 259.7 140.8 L 264.3 142.3 L 268.9 143.9 L 273.4 145.5 L 277.9 147.2 L 282.5 148.9 L 287.0 150.6 L 291.5 152.4 L 295.9 154.2 L 300.4 156.0 L 304.9 157.9 L 309.3 159.8 L 313.7 161.7 L 318.1 163.7 L 322.5 165.7 L 326.9 167.8 L 331.2 169.8 L 335.6 172.0 L 339.9 174.1 L 344.2 176.3 L 348.5 178.5 L 352.7 180.8 L 357.0 183.1 L 361.2 185.4 L 365.4 187.8 L 369.6 190.2 L 373.8 192.6 L 377.9 195.0 L 382.1 197.5 L 386.2 200.1 L 390.3 202.6 L 394.3 205.2 L 398.4 207.8 L 402.4 210.5 L 406.4 213.2 L 410.4 215.9 L 414.4 218.7 L 418.3 221.5 L 422.2 224.3 L 426.1 227.1 L 430.0 230.0" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+<rect x="40.0" y="80.0" width="60.0" height="60.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.55"/>
+<rect x="100.0" y="80.0" width="60.0" height="60.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.55"/>
+<rect x="160.0" y="80.0" width="60.0" height="60.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.55"/>
+<rect x="220.0" y="80.0" width="60.0" height="60.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.55"/>
+<rect x="280.0" y="80.0" width="60.0" height="60.0" fill="#6b7280" stroke="#6b7280" stroke-width="1" fill-opacity="0.18"/>
+<rect x="280.0" y="140.0" width="60.0" height="60.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.55"/>
+<text x="348.0" y="115.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">E: 4² + 10² − 100 = +16</text>
+<text x="348.0" y="175.0" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">SE: 4² + 9² − 100 = −3</text>
+<text x="490.0" y="40.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">d = (+16) + (−3) = 13</text>
+<text x="490.0" y="62.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">d ≥ 0: E is further out than SE is in, so plot SE</text>
+<text x="490.0" y="84.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">next d = 13 + 4(3 − 10) + 10 = −5</text>
+<text x="240.0" y="395.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">same pixels as the midpoint algorithm, all with integer additions</text>
+</svg>

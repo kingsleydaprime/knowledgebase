@@ -45,6 +45,13 @@ $$
 
 Now we find the IG for each attribute.
 
+## Seeing the Sunny branch's data
+<!-- bite: 264bc1cc-4466-4b76-b661-039c7649c6e7 -->
+
+![The whole set: 5 rows (2 Yes, 3 No), entropy 0.971. the 5 Sunny days: the set the Sunny branch has to sort](../images/sweep-dt-sunny-branch.svg)
+
+Only the 5 Sunny days come down this branch: 2 Yes and 3 No, entropy 0.971. Each attribute below is measured against this, not the 0.940 of the whole set.
+
 ## Sunny branch: Temp
 <!-- bite: 738714a2-288a-483e-bd57-a9a4dfd92bf9 -->
 
@@ -69,6 +76,13 @@ $$
 $$
 \text{IG} (\text{Temp}) = 0.97095 - \left[\left(\frac{2}{5} \times 0\right) + \left(\frac{2}{5} \times 1\right) + \left(\frac{1}{5} \times 0\right)\right] = 0.97095 - 0.4 = 0.57095
 $$
+
+## Seeing Temp on the Sunny branch
+<!-- bite: 675cbda8-0dde-4c91-8ccc-347b15025d4f -->
+
+![Splitting 5 rows (2 Yes, 3 No), entropy 0.971 on Temp. Temp = Hot: 2 No, entropy 0, weight 2/5; Temp = Mild: 1 Yes, 1 No, entropy 1, weight 2/5; Temp = Cool: 1 Yes, entropy 0, weight 1/5. Weighted entropy after the split is 0.4, so the information gain is 0.971 - 0.4 = 0.571](../images/sweep-dt-sunny-temp.svg)
+
+Hot and Cool are pure, Mild is half and half: $\tfrac25 \times 1 = 0.4$ after, a gain of 0.571.
 
 ## Sunny branch: Humidity
 <!-- bite: 241c5cf5-3919-460e-ad37-a746b0daf297 -->
@@ -164,6 +178,13 @@ $$
 $$
 \text{IG} (\text{Temp}) = 0.97095 - \left[\left(\frac{3}{5} \times 0.9183\right) + \left(\frac{2}{5} \times 1\right)\right] = 0.97095 - 0.95098 = 0.01997
 $$
+
+## Seeing Temperature on the Rain branch
+<!-- bite: 0fed2e60-11a4-4e86-a5ab-24a22daa7999 -->
+
+![Splitting 5 rows (3 Yes, 2 No), entropy 0.971 on Temp. Temp = Mild: 2 Yes, 1 No, entropy 0.918, weight 3/5; Temp = Cool: 1 Yes, 1 No, entropy 1, weight 2/5. Weighted entropy after the split is 0.951, so the information gain is 0.971 - 0.951 = 0.02](../images/sweep-dt-rain-temp.svg)
+
+On the 5 Rain days Temperature leaves both groups mixed: 0.951 after, a gain of only 0.020.
 
 ## Rain branch: Humidity
 <!-- bite: d61f63be-a28c-4b5e-881c-1e742ba659d4 -->

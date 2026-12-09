@@ -45,6 +45,13 @@ $$E(\mathbf{p}) = (\mathbf{b}_x - \mathbf{a}_x)(\mathbf{p}_y - \mathbf{a}_y) - (
 >
 > **And it's incremental:** $E$ is linear, so stepping one pixel right adds a constant. **The inner loop is three additions and three sign tests** — which is why this maps so beautifully to hardware, and why Pineda's 1988 formulation replaced scanline algorithms ([[computer-graphics/10-polygon-filling|note 10]] works the scan-line polygon fill by hand, and [[computer-graphics/03-line-drawing-and-antialiasing-1|notes 03–08]] the line algorithms that came before).
 
+## Seeing the edge functions
+<!-- bite: 43de87b0-f36b-43bc-bb28-e7c49742b340 -->
+
+![Rasterising the triangle (1, 1), (9, 3), (4, 8) with edge functions. A pixel is covered when its centre gives a positive or zero value for all three edges. The pixel centred at (4.5, 4.5) gives 21, 15 and 14, all positive, so it is inside. The centre (7.5, 6.5) gives 31, -10 and 29: the second edge is negative, so it is outside. 28 pixel centres are inside, close to the triangle's area of 25](images/sweep-edge-functions.svg)
+
+The three edge functions at two pixel centres. $(4.5, 4.5)$ gives 21, 15 and 14, all positive, so it is covered. $(7.5, 6.5)$ gives $-10$ on the edge from $(9, 3)$ to $(4, 8)$, so it is not. 28 pixel centres pass, close to the triangle's area of 25.
+
 ## How real hardware finds covered pixels
 <!-- bite: 02af848c-7d24-4834-a679-cc1bea7242e0 -->
 
@@ -131,6 +138,13 @@ $$C = \alpha_{\text{src}}C_{\text{src}} + (1-\alpha_{\text{src}})C_{\text{dst}}$
 **So you must sort back-to-front** — reintroducing exactly the problem the z-buffer solved, and it fails on intersecting transparent geometry for the same reason the painter's algorithm did.
 
 **The practical approaches:**
+
+## Seeing why blending order matters
+<!-- bite: 03c8a41a-cb5d-4af5-8a7b-93ab0088118d -->
+
+![Blending two half-transparent layers over white, in both orders. Red first, then blue on top: white becomes (1, 0.5, 0.5), then (0.5, 0.25, 0.75), a blue-purple. Blue first, then red on top: (0.5, 0.5, 1), then (0.75, 0.25, 0.5), a red-purple. Same two layers, different colour, so transparent surfaces must be drawn in order, back to front](images/sweep-blend-order.svg)
+
+The same two half-transparent layers over white, in both orders. Red then blue gives $(0.5, 0.25, 0.75)$; blue then red gives $(0.75, 0.25, 0.5)$. Swap the order and the colour changes, so transparent surfaces must be sorted.
 
 ## Transparency: what most games do
 <!-- bite: 6a2f3c12-bf56-4917-a1ea-f9c5bd6c8b51 -->

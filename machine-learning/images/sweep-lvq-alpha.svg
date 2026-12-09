@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img">
+<title>How the learning rate alpha sizes an LVQ move. The prototype w (2, 2) and a training point x (4, 3). Same class: w moves the fraction alpha of the way towards x: to (2.2, 2.1) with alpha 0.1, to (3, 2.5) with alpha 0.5, and all the way to x with alpha 1. Different class: it moves the same fraction away; with alpha 0.5, to (1, 1.5)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="290.0" x2="450.0" y2="290.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="70.0" y1="290.0" x2="70.0" y2="50.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="70.0" y="306.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="290.0" x2="70.0" y2="50.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="146.0" y="306.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="146.0" y1="290.0" x2="146.0" y2="50.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="222.0" y="306.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="222.0" y1="290.0" x2="222.0" y2="50.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="298.0" y="306.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="298.0" y1="290.0" x2="298.0" y2="50.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="374.0" y="306.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="374.0" y1="290.0" x2="374.0" y2="50.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="450.0" y="306.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="450.0" y1="290.0" x2="450.0" y2="50.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="294.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="290.0" x2="450.0" y2="290.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="234.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="70.0" y1="230.0" x2="450.0" y2="230.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="174.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="70.0" y1="170.0" x2="450.0" y2="170.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="114.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="70.0" y1="110.0" x2="450.0" y2="110.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="54.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="70.0" y1="50.0" x2="450.0" y2="50.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="146.0" y1="200.0" x2="374.0" y2="110.0" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="374.0" cy="110.0" r="7" fill="#1f2933" stroke="none"/>
+<text x="384.0" y="102.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">x (4, 3)</text>
+<circle cx="222.0" cy="170.0" r="7" fill="#2563eb" stroke="none"/>
+<text x="212.0" y="160.0" font-size="12.5" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">w (2, 2)</text>
+<circle cx="237.2" cy="164.0" r="5" fill="#059669" stroke="none"/>
+<text x="245.2" y="184.0" font-size="11.5" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">α 0.1: (2.2, 2.1)</text>
+<circle cx="298.0" cy="140.0" r="5" fill="#059669" stroke="none"/>
+<text x="298.0" y="128.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">α 0.5: (3, 2.5)</text>
+<circle cx="146.0" cy="200.0" r="5" fill="#dc2626" stroke="none"/>
+<text x="146.0" y="220.0" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">away, α 0.5: (1, 1.5)</text>
+<text x="590.0" y="90.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">same class:</text>
+<text x="590.0" y="112.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">w ← w + α(x − w)</text>
+<text x="590.0" y="152.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">different class:</text>
+<text x="590.0" y="174.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">w ← w − α(x − w)</text>
+<text x="590.0" y="214.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">α = how far along the line</text>
+</svg>

@@ -54,6 +54,13 @@ shap_values = explainer.shap_values(X)     # per-feature contribution to each pr
 shap.summary_plot(shap_values, X)          # global view; force_plot for a single prediction
 ```
 
+## Seeing a SHAP explanation
+<!-- bite: 9f3bb1b4-fa77-4213-b2e7-e6a4fc68499d -->
+
+![SHAP for one prediction, computed exactly from Shapley values. A made-up rent model predicts 300 thousand naira for an average flat. For a 3-bedroom flat 2 km from campus with a generator it predicts 485. SHAP shares the extra 185 out fairly: bedrooms +90, distance +45, generator +50. Bedrooms and the generator also work together (+20), and that shared part is split equally between them](../images/sweep-xai-shap.svg)
+
+One prediction from a made-up rent model, with exact Shapley values worked out in the diagram script. The average flat is predicted 300 thousand naira; this flat 485. SHAP splits the extra 185 fairly: bedrooms +90, distance +45, generator +50.
+
 ## The honest caveats
 <!-- bite: 0b455ad2-03f2-4553-90f6-cc9d34c52069 -->
 

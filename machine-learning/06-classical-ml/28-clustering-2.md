@@ -42,6 +42,13 @@ Density-based clustering defines clusters as contiguous regions of high data den
 | Effective on noisy datasets | Less effective for varying density clusters (except OPTICS) |
 | Does not require cluster count upfront |  |
 
+## Seeing density-based clustering
+<!-- bite: 2519fb45-8851-491e-b0da-29b3ead032f6 -->
+
+![Density-based clustering, measured with DBSCAN written out in the script (radius 0.9, at least 3 neighbours). A ring of 46 points around a blob of 22, plus 4 scattered points. DBSCAN finds 2 clusters, the ring and the blob, without being told how many, and labels the 4 lonely points as noise. K-means could not find a ring: it always makes round groups around a centre](../images/sweep-cl-density.svg)
+
+Measured, with DBSCAN written out in the diagram script: a ring around a blob, plus 4 scattered points. DBSCAN finds the 2 clusters by how crowded the points are, without being told how many, and marks the 4 lonely points as noise.
+
 ## Clustering type 3: connectivity-based (hierarchical)
 <!-- bite: 960869c8-6f19-4ec0-853a-bbc8759699b1 -->
 
@@ -58,6 +65,13 @@ A dendrogram is a visualization tool for hierarchical clustering that can handle
 | --- | --- |
 | It provides a full hierarchy, easy to visualize | It is computationally intensive for large datasets |
 | No need to specify number of clusters upfront | Merging/splitting decisions are irreversible |
+
+## Seeing a dendrogram
+<!-- bite: cd2e1a3f-9d4b-4ea3-860e-234248ffe93a -->
+
+![Hierarchical clustering, bottom-up, on five values: 1, 2, 4, 9 and 10. Each step joins the two closest groups. First 1 and 2 (distance 1) and 9 and 10 (distance 1), then 4 joins 1 and 2 (distance 2), last the two big groups join (distance 5). The dendrogram records every join at its height; cutting it at height 3 gives two clusters](../images/sweep-cl-dendrogram.svg)
+
+Five values, joined bottom-up, closest groups first. Each join is drawn at the distance it happened. Cut the tree at height 3 and you get two clusters, {1, 2, 4} and {9, 10}.
 
 ## Clustering type 4: distribution-based
 <!-- bite: 7dc00dcd-c28b-4be3-aa9c-1c53fca3055e -->
@@ -76,6 +90,13 @@ It assumes data is generated from a mixture of probability distributions such as
 | Provides probabilistic membership | Computationally more expensive |
 | Suitable for overlapping clusters | Sensitive to initialization |
 
+## Seeing a mixture of two bells
+<!-- bite: 737d19d5-9651-412e-8669-cf6bb946a562 -->
+
+![Distribution-based clustering on one feature. The data is modelled as two bell curves, cluster A centred on 2 and cluster B centred on 5, both with variance 1. A point at 3 lies under both curves: A's curve is 0.242 high there and B's 0.054, so the point belongs to A with probability 0.818 and to B with 0.182. Membership is a probability, not a hard yes or no](../images/sweep-cl-gmm.svg)
+
+Two bell curves, one per cluster. A point at 3 lies under both, so it belongs to each with a probability: 0.818 to A, whose curve is higher there, and 0.182 to B.
+
 ## Clustering type 5: fuzzy
 <!-- bite: 7b6c6d92-027b-4c94-ae9d-e4c4608e1999 -->
 
@@ -91,6 +112,13 @@ Fuzzy clustering extends traditional methods by allowing each data point to belo
 | --- | --- |
 | Models data ambiguity explicitly | Choosing fuzziness parameter can be tricky |
 | Useful for complex or imprecise data | Computational overhead compared to hard clustering |
+
+## Seeing fuzzy membership
+<!-- bite: c0ccaf47-00c9-4a76-b32d-8c4121e09e9b -->
+
+![Fuzzy clustering, as fuzzy c-means scores it, with centres at 2 and 8. A point at 3 belongs 0.96 to the left cluster and 0.04 to the right; a point at 5, exactly between, belongs 0.5 to each; a point at 7 belongs 0.04 to the left and 0.96 to the right. Each point's memberships add to 1](../images/sweep-cl-fuzzy.svg)
+
+Two centres, at 2 and 8. A point near one centre belongs almost fully to it (0.96); a point exactly between belongs half to each. Each point's memberships add to 1.
 
 ## Applications of Clustering
 <!-- bite: 62de6ce1-77ce-4328-b898-c4f0649a184a -->

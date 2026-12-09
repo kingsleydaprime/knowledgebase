@@ -93,6 +93,13 @@ where:
 - **C** – represents the classes in set S
 - **P\_c** – The proportion of data points that belong to class C to the number of total data in set, S
 
+## Seeing entropy
+<!-- bite: 799077b0-657d-459e-81a0-9ae09481dda3 -->
+
+![Entropy of a two-class set against the share of Yes. It is 0 when every row is the same class, rises to its highest, 1, when the classes are half and half, and is 0.811 for a 3 to 1 split. The curve is the same either side: 1 Yes to 3 No is as mixed as 3 Yes to 1 No](../images/sweep-dt-entropy-curve.svg)
+
+Entropy of a two-class set against the share of Yes. It is 0 for a pure set, rises to 1 when the classes are half and half, and is 0.811 for a 3 to 1 split.
+
 ## What entropy values mean
 <!-- bite: ed27cf31-8a6d-4bf5-99bc-b51b7b67358f -->
 
@@ -124,6 +131,13 @@ Put in the values. $\log_2 1 = 0$, and a class with no members adds nothing (we 
 $$
 Entropy(S) = -\left(1 \times 0 + 0\right) = \mathbf{0}
 $$
+
+## Seeing a pure set
+<!-- bite: 77d3c972-a109-41be-bb31-648f14e7bd73 -->
+
+![The whole set: 5 rows (5 Yes), entropy 0. only one class: nothing left to sort, so entropy is 0](../images/sweep-dt-pure-set.svg)
+
+All 5 rows are Yes, so there is nothing left to sort: the entropy is 0.
 
 ## Worked example 2: an even set
 <!-- bite: 3dda6bfd-37ba-4d43-84d3-6bc15f1b6431 -->

@@ -26,6 +26,13 @@ $$C(t) = (1 - t)^2P_0 + 2(1 - t)t\,P_1 + t^2P_2$$
 
 This lesson derives it, step by step, and then finds the pattern that gives the formula for any number of control points.
 
+## Seeing the three steps the formula joins
+<!-- bite: ebb1200b-ea57-4859-99a3-5c689f047fe7 -->
+
+![Lerp of lerps at t = 0.5 for P0 (0, 0), P1 (2, 4), P2 (4, 0): Q is halfway along P0 to P1 at (1, 2), R is halfway along P1 to P2 at (3, 2), and halfway along Q to R is (2, 2), on the red curve and below P1.](images/curve-lerp-of-lerps.svg)
+
+These are the three steps the formula squashes into one line. With $P_0(0, 0)$, $P_1(2, 4)$, $P_2(4, 0)$ at $t = 0.5$: $Q = (1, 2)$, $R = (3, 2)$, and the curve point is $(2, 2)$. The formula gives the same: $0.25(0, 0) + 0.5(2, 4) + 0.25(4, 0) = (2, 2)$.
+
 ## Step 1: write the three line steps
 <!-- bite: f803729e-f3bd-4c9e-b84a-9520ae24d619 -->
 
@@ -45,6 +52,13 @@ Replace Q and R in the third line with what they equal:
 $$C = (1 - t)\big[(1 - t)P_0 + tP_1\big] + t\big[(1 - t)P_1 + tP_2\big]$$
 
 Nothing new has happened yet. It's the same three steps, written as one line.
+
+## Seeing the weights add up
+<!-- bite: 4157144c-1bc2-4be2-b67c-9c8cc0922a34 -->
+
+![At t = 0.25, step 4 has four weights: (1 - t) squared = 0.5625 on P0, (1 - t)t = 0.1875 on P1, t(1 - t) = 0.1875 on P1 again, and t squared = 0.0625 on P2. Step 5 joins the two P1 pieces into 2(1 - t)t = 0.375. The weights add up to 1, and for P0 (0, 0), P1 (2, 4), P2 (4, 0) they give the curve point (1, 1.5), the same point the three lerp steps give](images/sweep-bezier-two-p1-pieces.svg)
+
+The weights from steps 4 and 5 at $t = 0.25$: four pieces, two of them on $P_1$, which join into $2(1 - t)t = 0.375$. They add to 1, and they give $(1, 1.5)$, the same point the three lerp steps give.
 
 ## Steps 3 to 5: multiply out and combine
 <!-- bite: 03764d46-dbc5-4603-85d4-78054aeada33 -->
@@ -130,6 +144,13 @@ Putting it together, **a Bézier curve is the weighted sum of its control points
 $$P(t) = \sum_{i=0}^{n} P_i\,B_i^n(t),\qquad B_i^n(t) = \binom{n}{i}t^i(1-t)^{n-i} = \frac{n!}{i!\,(n-i)!}\,t^i(1-t)^{n-i},\qquad 0 \le t \le 1$$
 
 (Use one index throughout — summing over $k$ while the terms use $i$ is a common slip.)
+
+## Seeing the cubic weights
+<!-- bite: b9f51a70-9966-46ba-a971-6d2df22d42c8 -->
+
+![The four cubic Bernstein weights B03 to B33 plotted for t from 0 to 1. B03 = (1 - t) cubed starts at 1; B33 = t cubed ends at 1; B13 and B23 peak at t = 1/3 and 2/3. At t = 0.5 they are 1/8, 3/8, 3/8 and 1/8, and at every t the four add up to 1](images/sweep-bernstein-cubic.svg)
+
+For $n = 3$ the four weights are $B_0^3$ to $B_3^3$. Each peaks where its control point pulls hardest ($t = i/3$), and at $t = 0.5$ they are $\binom{3}{i}/8$: $\tfrac18, \tfrac38, \tfrac38, \tfrac18$.
 
 ## Bézier curves: what the formula tells you
 <!-- bite: 655b665e-88a4-4b92-8f5f-549b4cb5ce15 -->

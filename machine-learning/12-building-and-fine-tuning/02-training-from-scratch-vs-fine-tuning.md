@@ -18,6 +18,13 @@ Next: why it is expensive and rare, then when it is worth it.
 
 Training from scratch means the model has to learn everything — including the broadly useful low-level patterns (edges, grammar, general world structure) that a pretrained model already has — using only your own dataset and compute budget. For almost any task where a relevant pretrained model exists, starting from scratch is strictly more expensive for typically worse results than fine-tuning or transfer learning, which is exactly why those are the default reach in [[ai-engineering/01-the-ai-engineer-role|choosing-the-right-ai-tool]] and throughout the rest of this vault's practical notes.
 
+## Seeing the two starting points
+<!-- bite: d8c90737-286a-4ac9-a983-b1240320cc12 -->
+
+![Training from scratch against fine-tuning. From scratch, every layer starts as random numbers and must learn everything, from edges and grammar up to the task, so it needs a very large dataset and a lot of compute. Fine-tuning starts from a pretrained model whose layers already hold the general patterns, and only adapts them to the task with a small dataset](../images/sweep-scratch-vs-ft.svg)
+
+From scratch, every layer starts random and has to learn everything, so it needs a huge dataset. Fine-tuning keeps the general layers a pretrained model already learned and adapts the top, so a small dataset is enough.
+
 ## When training from scratch is actually justified
 <!-- bite: 9e965d6e-75be-425d-ba03-c4b148fe42db -->
 

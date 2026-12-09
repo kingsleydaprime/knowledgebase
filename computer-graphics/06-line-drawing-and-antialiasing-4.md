@@ -91,6 +91,13 @@ $c'$ is the same number at every step. The rule:
 - **If $p_k < 0$, plot the left pixel $(x_k, y_k + 1)$**: $x$ stays.
 - **If $p_k \ge 0$, plot the right pixel $(x_k + 1, y_k + 1)$**: $x$ goes up by 1.
 
+## Seeing what $p_k$ compares
+<!-- bite: 082f862a-dc8e-491c-a3d3-8d782921f2d6 -->
+
+![For a steep line the pixel at row y_k is plotted; at row y_k + 1 the true line sits at x between the left candidate x_k and the right candidate x_k + 1; d_left is the gap back to x_k and d_right the gap on to x_k + 1.](images/bresenham-two-distances-steep.svg)
+
+For a steep line $p_k$ is $dy$ times the difference of these two gaps. When the true line sits nearer the left pixel, $d_{left} < d_{right}$, so $p_k$ is negative and the left pixel wins.
+
 ## Step 5: the update
 <!-- bite: 41135f05-5502-4bb0-9a56-7117f1bdd9dc -->
 

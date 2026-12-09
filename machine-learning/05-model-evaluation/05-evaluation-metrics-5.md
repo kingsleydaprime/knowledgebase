@@ -41,6 +41,13 @@ $$
 
 where y\_j = Actual value and ŷ\_j = Predicted value.
 
+## Seeing MAE and MSE
+<!-- bite: aca15d84-39be-42f8-a780-e95257396233 -->
+
+![Four flats with yearly rents 200, 250, 300 and 400 thousand naira, predicted as 210, 240, 330 and 380. The misses are 10, 10, 30 and 20. MAE averages them as they are: 70 / 4 = 17.5. MSE squares them first, 100, 100, 900 and 400, and averages those: 1500 / 4 = 375. Squaring makes the one 30 miss count for 60 percent of the MSE](../images/sweep-mae-mse.svg)
+
+Four flats, rents 200, 250, 300 and 400 thousand naira, predicted 210, 240, 330 and 380. MAE averages the misses as they are: $70 / 4 = 17.5$. MSE squares them first: $1500 / 4 = 375$. Squaring makes the one big miss, 30, count for 900 of the 1500.
+
 ## 2. Mean Squared Error (MSE)
 <!-- bite: a48d246a-5714-4561-ab84-53ef97080dd5 -->
 
@@ -62,6 +69,13 @@ This is the square root of MSE, bringing the metric back to the original scale o
 $$
 RMSE = \sqrt{\frac{\sum_{j=1}^{N} (y_j - \hat{y}_j)^2}{N}}
 $$
+
+## Seeing RMSE and R²
+<!-- bite: 566f6ef6-de42-4f62-91e9-c60f2500e70f -->
+
+![RMSE and R squared for the same four flats. RMSE is the square root of the MSE, √375 = 19.4 thousand naira, back in the rent's own units. R squared compares the model with always guessing the average rent, 287.5: the model's squared misses add to 1500, the average-guess misses to 21875, so R squared = 1 - 1500 / 21875 = 0.931](../images/sweep-rmse-r2.svg)
+
+RMSE brings the MSE back to naira: $\sqrt{375} = 19.4$ thousand. R² compares the model (left) with always guessing the average rent, 287.5 (right): squared misses of 1500 against 21875, so $R^2 = 1 - 1500/21875 = 0.931$.
 
 ## 4. R² (R-squared)
 <!-- bite: d5fd5163-2eba-4158-ac33-5351289b7bd8 -->
@@ -88,6 +102,13 @@ The formula is below, where N = number of observations, A\_i is the actual value
 $$
 \text{MAPE} = \frac{1}{N} \sum_{i=1}^{N} \left| \frac{A_i - P_i}{A_i} \right| \times 100\%
 $$
+
+## Seeing MAPE
+<!-- bite: 7641f67a-df5b-4b59-9b0f-3bcc2ecf33b6 -->
+
+![MAPE for the same four flats: each miss as a percentage of the actual rent. 10 of 200 is 5 percent, 10 of 250 is 4 percent, 30 of 300 is 10 percent and 20 of 400 is 5 percent. Their average, the MAPE, is 6 percent. A 10 thousand miss counts for more on a cheap flat than on a dear one](../images/sweep-mape.svg)
+
+The same four misses as percentages of the actual rent: 5%, 4%, 10% and 5%, which average to a MAPE of 6%. A miss of 10 thousand is 5% of a 200 thousand flat but only 2.5% of a 400 thousand one.
 
 ## Worked example 1: all five on one table
 <!-- bite: e9bbc7b2-136f-48c2-8cf4-2005433ef958 -->

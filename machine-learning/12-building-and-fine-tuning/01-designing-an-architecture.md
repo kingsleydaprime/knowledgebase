@@ -22,6 +22,13 @@ The type of data almost always dictates the broad architecture family, echoing [
 - Unordered, tabular data → plain fully-connected layers are often sufficient, or classic ML entirely (see [[ai-engineering/03-the-model-landscape|other-model-types]]) — a custom deep architecture is frequently the wrong tool here.
 - Graph-structured data (molecules, social networks) → graph neural networks, a more specialized architecture family not covered elsewhere in this vault yet.
 
+## Seeing data shape lead to architecture
+<!-- bite: 8102f588-7fa1-4b42-8cec-646a96d74d67 -->
+
+![Start from the shape of the data. Images are grids of pixels: convolutional layers or vision transformers. Text, time series and audio are sequences: transformers, or recurrent layers for small tasks. Tables have unordered columns: plain fully-connected layers, or classic ML. Molecules and social networks are graphs: graph neural networks](../images/sweep-arch-families.svg)
+
+The four shapes of data in the list above, each with the family of layers that fits it.
+
 ## Depth and width — the basic levers
 <!-- bite: d5c9e7bc-78ab-4643-986f-52ffdb62014f -->
 
@@ -29,6 +36,13 @@ The type of data almost always dictates the broad architecture family, echoing [
 - **Width** (size of each layer) — more width increases a layer's capacity to represent patterns at that stage, at a direct parameter-count and compute cost (see [[02-matrices|matrices]] for why layer shape determines parameter count).
 
 There's no formula that hands you the right depth/width for a new problem — the practical approach is starting from an existing, well-tested architecture in the same general family and adjusting from there, rather than designing from first principles.
+
+## Seeing what depth and width cost
+<!-- bite: 9bf5cf68-b1ea-43ac-a076-afa81997f51b -->
+
+![Depth and width cost parameters, counted for a network that reads a 28 by 28 image (784 numbers) and outputs 10 classes. Two hidden layers, widening from 64 to 512: 55,050, 118,282, 269,322, 669,706 parameters; doubling the width roughly doubles to quadruples the count. Width 256, deepening from 1 to 4 layers: 203,530, 269,322, 335,114, 400,906; each extra layer adds 256 × 256 + 256 = 65,792](../images/sweep-arch-params.svg)
+
+Parameter counts for a network that reads a 28 × 28 image and outputs 10 classes. Widening two hidden layers from 64 to 512 takes it from 55k to 670k parameters. Each extra layer of width 256 adds 65,792.
 
 ## Building blocks worth knowing by name
 <!-- bite: 28608575-75a7-47e5-86a9-39b85ceb50bb -->

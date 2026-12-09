@@ -75,6 +75,13 @@ $$L_o(\mathbf{x}, \omega_o) = L_e(\mathbf{x},\omega_o) + \int_\Omega f_r(\mathbf
 | $L_i$ | incoming radiance **from everywhere** |
 | $(\omega_i\cdot\mathbf{n})$ | Lambert's cosine — glancing light contributes less |
 
+## Seeing the rendering equation
+<!-- bite: 590e7b68-2e9a-4e1f-a807-b762834c2d47 -->
+
+![The rendering equation at one point x on a surface. Light leaving x towards the eye, L_o, is the light x emits, L_e, plus the light arriving from every direction over the hemisphere above it, L_i, each weighted by the material's BRDF and by the cosine of its angle to the normal n. Light straight down the normal counts fully (cos 0 = 1); light 45 degrees off counts 0.71; light 75 degrees off, almost grazing, counts 0.26](images/sweep-rendering-equation.svg)
+
+Every term in one picture: light arrives at $\mathbf{x}$ from all over the hemisphere $\Omega$, each direction weighted by $\omega_i \cdot \mathbf{n} = \cos\theta$ (1 straight down, 0.71 at 45°, 0.26 at 75°) and by the BRDF, and the total leaves towards the eye as $L_o$.
+
 ## Why the rendering equation is hard
 <!-- bite: 2c4f82e3-d540-4686-b73c-fb1cf3a117bf -->
 

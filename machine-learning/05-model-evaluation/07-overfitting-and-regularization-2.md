@@ -46,6 +46,13 @@ The data loss is the usual loss on the training data, such as the MSE. $\lambda$
 optimizer = torch.optim.Adam(model.parameters(), lr=0.001, weight_decay=1e-4)  # PyTorch's built-in L2 penalty
 ```
 
+## Seeing the penalty pull a weight down
+<!-- bite: 15688d39-3117-4297-a1b6-bfe99f61565f -->
+
+![The L2 penalty for one weight w, with a data loss of (w - 3) squared, lowest at w = 3. Adding lambda times w squared pulls the lowest point of the total loss towards 0: with lambda 0 it stays at w = 3, with lambda 0.5 it moves to w = 2, and with lambda 2 to w = 1. A bigger lambda means a smaller weight](../images/sweep-l2-pull.svg)
+
+One weight, with a data loss of $(w - 3)^2$ that is lowest at $w = 3$. Adding $\lambda w^2$ moves the lowest point of the total towards 0: to $w = 2$ with $\lambda = 0.5$, and to $w = 1$ with $\lambda = 2$.
+
 ## Worked example 1: the L2 penalty picks a model
 <!-- bite: 661f8688-32d3-4815-96c0-8e6c617d6546 -->
 

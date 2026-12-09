@@ -88,6 +88,13 @@ $$Ax + By + Cz + D = 0 \quad\Rightarrow\quad z = \frac{-Ax - By - D}{C}$$
 
 $$z(x + 1, y) = z(x, y) - \frac{A}{C}\qquad z(x, y - 1) = z(x, y) + \frac{B}{C}$$
 
+## Seeing depth step across a polygon
+<!-- bite: d519e870-ae47-4963-a545-bbf61c7f68c9 -->
+
+![Depth across a polygon on the plane x + 2y + 4z - 40 = 0, so z = (40 - x - 2y) / 4. Each pixel to the right subtracts A/C = 0.25 from z; each scan line down adds B/C = 0.5. The grid shows z at x from 0 to 4 and y from 3 down to 0, every value one addition from its neighbour: from 8.5 at (0, 3) to 9 at (4, 0)](images/sweep-plane-depth.svg)
+
+The plane $x + 2y + 4z - 40 = 0$, so $A/C = 0.25$ and $B/C = 0.5$. Each pixel to the right takes 0.25 off $z$, and each line down adds 0.5, so every value in the grid is one addition from its neighbour.
+
 ## Worked: two polygons at one pixel
 <!-- bite: 21ba605e-c371-4fab-b87f-be6868432b37 -->
 

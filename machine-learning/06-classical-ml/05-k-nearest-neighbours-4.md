@@ -63,6 +63,13 @@ So KNN is simple. But what does that simplicity cost, and where does K come in?
 
 The *idea* — "similar inputs have similar outputs, measured by distance" — is exactly the intuition behind [[ai-engineering/06-rag-and-embeddings/index|semantic search over embeddings]], which is essentially KNN in a learned vector space.
 
+## Seeing the curse of dimensionality
+<!-- bite: 08afadb2-b378-4bfb-b9ec-a3023486c394 -->
+
+![Why too many features hurt KNN, measured. For 300 random points and a random query, the ratio of the nearest distance to the farthest, averaged over 20 queries. With 2 features the nearest point is about 0.03 of the way to the farthest: near really means near. With 1000 features the ratio is about 0.91: every point is almost equally far, so "nearest" stops meaning much](../images/sweep-knn-curse-of-dimensionality.svg)
+
+Measured, not assumed: 300 random points and a random query, the nearest distance divided by the farthest. With 2 features the nearest point is far nearer than the farthest (0.03). With 1000 features the ratio is 0.91: every point is about equally far, so "nearest" stops meaning much.
+
 ## Check your understanding
 <!-- bite: 6128aa88-bb26-46ec-b286-2454307e2079 -->
 

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img">
+<title>Two ways to learn. An eager learner, such as a line fitted to the data, does its work at training time: it squeezes the examples into a model, keeps the model and can throw the data away. An instance-based (lazy) learner does nothing at training time but store the examples; when a question arrives it finds the stored examples most like it and answers from them</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="70.0" width="300.0" height="190.0" fill="#f8fafc" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="190.0" y="40.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">eager: learn a model, keep the model</text>
+<text x="190.0" y="290.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">training: fit the line; prediction: which side?</text>
+<circle cx="126.7" cy="221.5" r="5" fill="#d1d5db" stroke="none"/>
+<circle cx="165.1" cy="214.2" r="5" fill="#d1d5db" stroke="none"/>
+<circle cx="86.0" cy="179.0" r="5" fill="#d1d5db" stroke="none"/>
+<circle cx="290.3" cy="122.2" r="5" fill="#d1d5db" stroke="none"/>
+<circle cx="253.6" cy="204.6" r="5" fill="#d1d5db" stroke="none"/>
+<circle cx="198.8" cy="196.8" r="5" fill="#d1d5db" stroke="none"/>
+<circle cx="111.4" cy="221.1" r="5" fill="#d1d5db" stroke="none"/>
+<circle cx="121.5" cy="104.1" r="5" fill="#d1d5db" stroke="none"/>
+<circle cx="268.9" cy="121.3" r="5" fill="#d1d5db" stroke="none"/>
+<circle cx="262.1" cy="208.7" r="5" fill="#d1d5db" stroke="none"/>
+<circle cx="144.4" cy="146.9" r="5" fill="#d1d5db" stroke="none"/>
+<circle cx="245.7" cy="114.5" r="5" fill="#d1d5db" stroke="none"/>
+<circle cx="281.2" cy="223.9" r="5" fill="#d1d5db" stroke="none"/>
+<circle cx="215.4" cy="140.5" r="5" fill="#d1d5db" stroke="none"/>
+<line x1="40.0" y1="231.5" x2="340.0" y2="100.9" stroke="#2563eb" stroke-width="3"/>
+<circle cx="196.0" cy="146.0" r="6" fill="#1f2933" stroke="none"/>
+<text x="204.0" y="140.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">?</text>
+<rect x="420.0" y="70.0" width="300.0" height="190.0" fill="#f8fafc" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="570.0" y="40.0" font-size="13.5" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">lazy: keep every example</text>
+<text x="570.0" y="290.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">training: store; prediction: compare with the nearest</text>
+<circle cx="506.7" cy="221.5" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="545.1" cy="214.2" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="466.0" cy="179.0" r="5" fill="#059669" stroke="none"/>
+<circle cx="670.3" cy="122.2" r="5" fill="#059669" stroke="none"/>
+<circle cx="633.6" cy="204.6" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="578.8" cy="196.8" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="491.4" cy="221.1" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="501.5" cy="104.1" r="5" fill="#059669" stroke="none"/>
+<circle cx="648.9" cy="121.3" r="5" fill="#059669" stroke="none"/>
+<circle cx="642.1" cy="208.7" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="524.4" cy="146.9" r="5" fill="#059669" stroke="none"/>
+<circle cx="625.7" cy="114.5" r="5" fill="#059669" stroke="none"/>
+<circle cx="661.2" cy="223.9" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="595.4" cy="140.5" r="5" fill="#059669" stroke="none"/>
+<circle cx="576.0" cy="146.0" r="6" fill="#1f2933" stroke="none"/>
+<text x="584.0" y="140.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">?</text>
+<line x1="576.0" y1="146.0" x2="595.4" y2="140.5" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="576.0" y1="146.0" x2="524.4" y2="146.9" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="576.0" y1="146.0" x2="625.7" y2="114.5" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4 3"/>
+</svg>

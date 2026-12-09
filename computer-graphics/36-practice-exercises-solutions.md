@@ -129,6 +129,10 @@ On 500 spheres expect **roughly 20–50×**; the gap widens with scene size, whi
 
 **This is what "smoothing groups" / "hard edges" exist for**: an edge that should stay sharp needs *duplicated vertices* with different normals, because a vertex can carry only one normal. **That's why exported meshes often have more vertices than the model appears to have** — a cube needs 24, not 8 → [[computer-graphics/26-geometry-and-meshes|note 26]].
 
+## Before moving on
+
+**Next:** [[computer-graphics/37-ssg-511-question-bank|SSG 511 Question Bank]], the exam and assignment questions for Part 1.
+
 ## Related
 - [[computer-graphics/35-practice-exercises|the exercises]]
 - [[computer-graphics/index|the course]]

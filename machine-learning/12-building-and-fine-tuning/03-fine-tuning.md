@@ -35,6 +35,13 @@ lora_layers = attach_lora_adapters(base_model, rank=8)   # small additional trai
 train(lora_layers, custom_dataset)                        # only these get updated
 ```
 
+## Seeing how small LoRA is
+<!-- bite: dfe3d870-e662-4310-8f17-cfc6b24b06b1 -->
+
+![LoRA, counted for one 4096 by 4096 weight matrix. Full fine-tuning trains all 16,777,216 weights. LoRA freezes them and trains two thin matrices beside them: B, 4096 by 8, and A, 8 by 4096, 65,536 weights in all, 0.39% of the full count. At inference the frozen matrix plus B times A is used](../images/sweep-lora-params.svg)
+
+One 4096 × 4096 weight matrix. Full fine-tuning trains all 16,777,216 weights. LoRA with rank 8 freezes them and trains two thin matrices beside them, 65,536 weights in all: 0.39% of the full count.
+
 ## Preparing data for fine-tuning
 <!-- bite: 77ecb5cf-5a21-4013-8c95-2418defdfea4 -->
 

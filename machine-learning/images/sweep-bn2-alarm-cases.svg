@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img">
+<title>Worked example 2, step 2: the four ways the alarm can ring. Burglary and earthquake: 0.0000019, too small to see. Earthquake only: 0.00057942. Burglary only: 0.00093812. Neither, a false alarm: 0.00099700, the biggest. Added: P(A) = 0.00251644</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="90.0" y1="260.0" x2="510.0" y2="260.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="90.0" y1="260.0" x2="90.0" y2="60.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="83.0" y="264.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="90.0" y1="260.0" x2="510.0" y2="260.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="83.0" y="173.1" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.0005</text>
+<line x1="90.0" y1="169.1" x2="510.0" y2="169.1" stroke="#eef2f6" stroke-width="1"/>
+<text x="83.0" y="82.2" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.001</text>
+<line x1="90.0" y1="78.2" x2="510.0" y2="78.2" stroke="#eef2f6" stroke-width="1"/>
+<rect x="111.0" y="259.7" width="63.0" height="1.0" fill="#7c3aed" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<text x="142.5" y="251.7" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.0000019</text>
+<text x="142.5" y="280.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B, E</text>
+<text x="142.5" y="298.0" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.95 × 0.001 × 0.002</text>
+<rect x="216.0" y="154.7" width="63.0" height="105.3" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<text x="247.5" y="146.7" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.00057942</text>
+<text x="247.5" y="280.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">¬B, E</text>
+<text x="247.5" y="298.0" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.29 × 0.999 × 0.002</text>
+<rect x="321.0" y="89.4" width="63.0" height="170.6" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<text x="352.5" y="81.4" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.00093812</text>
+<text x="352.5" y="280.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B, ¬E</text>
+<text x="352.5" y="298.0" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.94 × 0.001 × 0.998</text>
+<rect x="426.0" y="78.7" width="63.0" height="181.3" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<text x="457.5" y="70.7" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.000997</text>
+<text x="457.5" y="280.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">¬B, ¬E</text>
+<text x="457.5" y="298.0" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.001 × 0.999 × 0.998</text>
+<text x="530.0" y="100.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">P(A) = sum of the four</text>
+<text x="530.0" y="124.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">= 0.00251644</text>
+<text x="530.0" y="170.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the false alarm (¬B, ¬E) is</text>
+<text x="530.0" y="188.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the biggest single case</text>
+</svg>

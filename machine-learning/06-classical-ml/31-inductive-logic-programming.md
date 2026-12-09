@@ -43,6 +43,13 @@ Every ILP problem has four parts. But what are they?
 - **Negative Examples (E−):** Facts that the learned rules must not cover (e.g. A dog is a parent).
 - **Hypothesis (H):** The resulting logic program, a set of rules that, combined with the background knowledge, entails the positive examples but not the negative ones.
 
+## Seeing the four parts
+<!-- bite: 8528efb6-734c-4457-90a0-2e04e88c5a9a -->
+
+![The four parts of an ILP problem on a small family. Background knowledge B: parent facts, Ada is parent of Bola and Ngozi, Bola of Chidi, Ngozi of Emeka. Positive examples: Ada is grandparent of Chidi and of Emeka. Negative examples: Bola is not grandparent of Emeka, Chidi is not grandparent of Ada. The learned hypothesis H, grandparent(X, Y) if parent(X, Z) and parent(Z, Y), covers both positives and neither negative](../images/sweep-ilp-family.svg)
+
+A small family. The background knowledge is the parent facts; the positive examples are two grandparent facts, the negative examples two that are false. The rule on the right covers both positives and neither negative, so it is a good hypothesis.
+
 ## Popular Systems
 <!-- bite: d71fd4ba-4bff-4f47-ab45-64539bb93c04 -->
 

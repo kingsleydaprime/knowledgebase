@@ -88,6 +88,13 @@ $$
 P(J \cap M \cap A \cap \neg B \cap \neg E) = P(J \mid A)\,P(M \mid A)\,P(A \mid \neg B, \neg E)\,P(\neg B)\,P(\neg E)
 $$
 
+## Seeing the formula on the network
+<!-- bite: 67f20e48-c0d9-424c-a9c7-05fd74fb11ef -->
+
+![Worked example 1, the formula on the burglary network: one factor from each node. P(not B) and P(not E) from the two root nodes, P(A given not B, not E) from the alarm, and P(J given A) and P(M given A) from John and Mary. Step 2 looks up each number](../images/sweep-bn2-ex1-symbols.svg)
+
+One factor per node: each node given its parents. Step 2 looks each one up in its table.
+
 ## Worked example 1, step 2: put in the values
 <!-- bite: b9397b10-8462-4e66-a196-ed8706fe3234 -->
 
@@ -106,6 +113,13 @@ $$
 $$
 P(J \cap M \cap A \cap \neg B \cap \neg E) = 0.90 \times 0.70 \times 0.001 \times 0.999 \times 0.998 = \mathbf{0.000628}
 $$
+
+## Seeing example 1
+<!-- bite: 333f031c-e2b0-4980-80fe-cdcbf405f1dd -->
+
+![Worked example 1 on the burglary network: each node gives one factor. John calls given the alarm, 0.90; Mary calls given the alarm, 0.70; the alarm given no burglary and no earthquake, 0.001; no burglary, 0.999; no earthquake, 0.998. Multiplied together: 0.000628](../images/sweep-bn2-ex1-factors.svg)
+
+Each of the five nodes gives one number from its table, and the five multiply to 0.000628. The false alarm, 0.001, is what makes it so small.
 
 ## Does the order matter?
 <!-- bite: 91c31afd-af1d-479c-83e6-fe84b4d0cf73 -->
@@ -133,6 +147,13 @@ $$
 
 The John table gives $P(J \mid A)$ and $P(J \mid \neg A)$. But we don't have $P(A)$ directly either, so step 2 finds it.
 
+## Seeing the two cases
+<!-- bite: b25ed9ba-b426-468e-917d-c8e405f47cec -->
+
+![Worked example 2 as two cases. John can call when the alarm has rung, with probability P(J given A) times P(A), or when it has not, P(J given not A) times P(not A). The two cases cannot both happen, so P(J) is their sum. P(A) is not in any table yet; step 2 finds it](../images/sweep-bn2-ex2-cases.svg)
+
+Two paths lead to John calling: through the alarm ringing, or through it not ringing. Multiply along each path, then add the two.
+
 ## Worked example 2, step 2: how likely the alarm is
 <!-- bite: d9c17dad-752b-4e37-bbaf-11c204ed05c9 -->
 
@@ -153,6 +174,13 @@ $$
 
 Add the last column: $P(A) = 0.00251644$.
 
+## Seeing the four ways the alarm rings
+<!-- bite: 7ed73ea8-4acd-4f3b-9ae8-4d4e50136374 -->
+
+![Worked example 2, step 2: the four ways the alarm can ring. Burglary and earthquake: 0.0000019, too small to see. Earthquake only: 0.00057942. Burglary only: 0.00093812. Neither, a false alarm: 0.00099700, the biggest. Added: P(A) = 0.00251644](../images/sweep-bn2-alarm-cases.svg)
+
+The four rows of the table above as bars. Burglary with an earthquake is too small to see. The false alarm is the biggest single case; the four add to $P(A) = 0.00251644$.
+
 ## Worked example 2, step 3: put in the values
 <!-- bite: 38421364-68e3-4975-b09a-497b37839628 -->
 
@@ -168,10 +196,17 @@ Add the last column: $P(A) = 0.00251644$.
 **Put in the values:**
 
 $$
-P(J) = 0.90 \times 0.00251644 + 0.05 \times 0.99748 = 0.00226 + 0.04987 = \mathbf{0.05213}
+P(J) = 0.90 \times 0.00251644 + 0.05 \times 0.99748 = 0.002265 + 0.049874 = \mathbf{0.05214}
 $$
 
 The notes get $P(\neg A)$ by adding the four not-ringing cases, with 1 minus each Alarm row: $0.05, 0.71, 0.06, 0.999$. That gives the same 0.99748; $1 - P(A)$ is the short way.
+
+## Seeing example 2 with the numbers in
+<!-- bite: d65296fe-e99d-4033-b1e7-bc1f01c59385 -->
+
+![Worked example 2 with the numbers in. Alarm: 0.00251644 times 0.90 is 0.002265. No alarm: 0.99748 times 0.05 is 0.049874. Added, P(J) = 0.05214: almost all of John's calls come from the no-alarm path, because the alarm so rarely rings](../images/sweep-bn2-ex2-john.svg)
+
+The two paths with their numbers. The no-alarm path gives 0.049874, about 22 times the alarm path's 0.002265, so John's calls are mostly mistakes.
 
 Next: the same network, used backwards.
 
@@ -210,6 +245,13 @@ $$
 $$
 P(A \mid B) = 0.95 \times 0.002 + 0.94 \times 0.998 = 0.0019 + 0.93812 = 0.94002
 $$
+
+## Seeing the alarm given a burglary
+<!-- bite: 4f3b579b-3e82-4279-933d-ea1006a0dcfc -->
+
+![Worked example 3, step 2: the alarm given a burglary, as two cases. With a burglary there may also be an earthquake: 0.002 times 0.95 is 0.0019. Or not: 0.998 times 0.94 is 0.93812. Added, P(A given B) = 0.94002](../images/sweep-bn2-ex3-alarm-given-b.svg)
+
+Given a burglary, two cases: with an earthquake ($0.002 \times 0.95$) or without ($0.998 \times 0.94$). They add to 0.94002.
 
 ## Worked example 3, step 3: put in the values
 <!-- bite: dcbe3bd7-6a82-406a-be9c-5860ad6e96aa -->
@@ -257,6 +299,13 @@ $$
 
 This factorization is what allows Bayesian networks to efficiently represent the probabilistic relationships in a system.
 
+## Seeing the product on a network
+<!-- bite: 7167fbfc-de66-4515-8e10-fcf2f885c5fc -->
+
+![The sprinkler network with each node labelled by its own table: P(C) for Cloudy, which has no parents; P(S given C) for Sprinkler and P(R given C) for Rain, whose parent is Cloudy; and P(W given S, R) for WetGrass, whose parents are Sprinkler and Rain. The joint probability of all four is these four multiplied together](../images/sweep-bn-factorised.svg)
+
+The sprinkler network from Bayesian Networks 1. Each node is one factor of the product: $P(X_i \mid Parents(X_i))$ is that node's own table.
+
 ## The sprinkler network's joint distribution
 <!-- bite: e4342878-fe5d-4083-a897-060ff04c4d70 -->
 
@@ -273,6 +322,13 @@ To find P(W), we sum over all the other variables. We can pull each sum inside, 
 $$
 P(W) = \sum_{C}\sum_{S}\sum_{R} P(C,S,R,W) = \sum_{C} P(C) \sum_{S} P(S|C) \sum_{R} P(R|C)\,P(W|S,R)
 $$
+
+## Seeing every path to wet grass
+<!-- bite: 42df58fe-a047-4bc1-9a5e-1995bc14933e -->
+
+![P(W = T) by summing over every value of Cloudy, Sprinkler and Rain: a tree with 8 paths. Each path multiplies P(C), P(S given C), P(R given C) and P(W = T given S, R). The paths give 0.0396, 0.009, 0.324, 0, 0.0495, 0.18, 0.045 and 0; their sum is 0.6471. Two paths are 0 because with neither sprinkler nor rain the grass cannot be wet](../images/sweep-bn2-joint-tree.svg)
+
+The triple sum written out as a tree: 2 values of Cloudy, then 2 of Sprinkler, then 2 of Rain, 8 paths. Multiply along each path and by $P(W = T \mid S, R)$, then add the 8. Worked example 4 below gets the same 0.6471 a shorter way.
 
 ## Inference in Bayesian Networks
 <!-- bite: ba9c888f-6185-482b-a8d7-a0df1a42d7d1 -->
@@ -310,6 +366,13 @@ With more than one variable to sum out, we sum over each one:
 $$
 P(X) = \sum_{y} \sum_{z} P(X, y, z)
 $$
+
+## Seeing a variable summed out
+<!-- bite: f357ddff-4f74-40e0-9c74-66af031c67dc -->
+
+![Summing out, on the joint table of Cloudy and Sprinkler from Bayesian Networks 1. The four cells are P(C, S): cloudy and on 0.05, cloudy and off 0.45, clear and on 0.25, clear and off 0.25. Adding down the S = T column sums out Cloudy: P(S = T) = 0.05 + 0.25 = 0.30. Adding along a row sums out Sprinkler: P(C = T) = 0.05 + 0.45 = 0.5](../images/sweep-bn2-marginal-table.svg)
+
+The joint table of Cloudy and Sprinkler. Adding down the $S = T$ column sums Cloudy out: $P(S = T) = 0.05 + 0.25 = 0.30$. Adding along a row sums Sprinkler out: $P(C = T) = 0.5$.
 
 Next: the sum for P(W) set up earlier, worked all the way through.
 
@@ -355,6 +418,13 @@ The same way for the other three cases:
 | F | F | $0.09 + 0.20 = 0.29$ |
 
 They add to 1, which is a good check.
+
+## Seeing Cloudy summed out
+<!-- bite: e6988a24-53dd-4dd3-87c9-905f5af96aff -->
+
+![Worked example 4, step 1: summing out Cloudy for each of the four Sprinkler and Rain cases. Each bar is the cloudy part plus the clear part. Both on: 0.04 + 0.05 = 0.09. Sprinkler only: 0.01 + 0.20 = 0.21. Rain only: 0.36 + 0.05 = 0.41. Neither: 0.09 + 0.20 = 0.29. The four add to 1](../images/sweep-bn2-sum-cloudy.svg)
+
+Each bar is the cloudy part plus the clear part, for one mix of Sprinkler and Rain. The four bars are the table above, and they add to 1.
 
 ## Worked example 4, step 2: sum out Sprinkler and Rain
 <!-- bite: 6f83d927-aacd-43bb-8839-7ea1f69effa7 -->

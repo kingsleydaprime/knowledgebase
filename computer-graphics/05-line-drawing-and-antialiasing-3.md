@@ -114,6 +114,13 @@ $c$ is made of $dx$, $dy$ and $b$ only, so it is **the same number at every step
 - **If $p_k < 0$, plot the lower pixel $(x_k + 1, y_k)$**: $y$ stays.
 - **If $p_k \ge 0$, plot the upper pixel $(x_k + 1, y_k + 1)$**: $y$ goes up by 1.
 
+## Seeing what $p_k$ compares
+<!-- bite: c24d8b9c-8004-45c1-8490-8b0d5da6285d -->
+
+![The pixel at column x_k is plotted; at column x_k + 1 the true red line sits at height y between the lower candidate y_k and the upper candidate y_k + 1; d_lower is the gap from y down to y_k and d_upper the gap from y up to y_k + 1.](images/bresenham-two-distances.svg)
+
+$p_k$ is $dx$ times the difference of these two gaps. When the true line sits nearer the lower pixel, $d_{lower} < d_{upper}$, so $p_k$ is negative and the lower pixel wins; multiplying by $dx$ only removes the fraction, not the sign.
+
 ## Step 5: the update
 <!-- bite: 1c8fb45b-fd7e-42ad-94d5-aea79dd8c120 -->
 

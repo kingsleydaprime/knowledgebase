@@ -42,7 +42,8 @@ SKIPPED = {"related", "about this course", "about this lesson", "before moving o
            "before you start", "further reading", "sources", "references", "see also",
            "next", "flashcards", "check your understanding", "end-of-lesson questions"}
 
-PICTURE = re.compile(r"!\[[^\]]*\]\([^)]+\)|<img\b|<svg\b|^\s*```mermaid", re.M)
+# alt text may hold balanced brackets, e.g. df["plates_sold"]
+PICTURE = re.compile(r"!\[(?:[^\[\]]|\[[^\]]*\])*\]\([^)]+\)|<img\b|<svg\b|^\s*```mermaid", re.M)
 FENCE = re.compile(r"^\s*(```|~~~)")
 
 

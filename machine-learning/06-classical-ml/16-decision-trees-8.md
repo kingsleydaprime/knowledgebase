@@ -170,6 +170,13 @@ $$
 
 The new errors are $-20, 0, 0, 20$.
 
+## Seeing round 1
+<!-- bite: b8e1daa1-9492-4bda-8e28-b62106baff97 -->
+
+![Round 1 of boosting on four houses priced 100, 120, 140 and 160 thousand. Round 0 predicts the mean, 130, for all four, leaving errors of -30, -10, 10 and 30. A tiny tree fitted to those errors predicts -20 for the two small houses and +20 for the two big ones. Adding half of that moves the predictions to 120 and 140, and the errors shrink to -20, 0, 0 and 20](../images/sweep-dt-boosting-round1.svg)
+
+Round 0 predicts 130 for every house (grey). The tiny tree fitted to the errors says small $-20$, big $+20$; half of that moves the predictions to 120 and 140 (blue), and two of the four errors drop to 0.
+
 Next: one more round, on what is still wrong.
 
 ## Example 4: round 2

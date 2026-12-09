@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img">
+<title>Why too many features hurt KNN, measured. For 300 random points and a random query, the ratio of the nearest distance to the farthest, averaged over 20 queries. With 2 features the nearest point is about 0.03 of the way to the farthest: near really means near. With 1000 features the ratio is about 0.91: every point is almost equally far, so "nearest" stops meaning much</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="280.0" x2="480.0" y2="280.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="80.0" y1="280.0" x2="80.0" y2="60.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="73.0" y="284.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="80.0" y1="280.0" x2="480.0" y2="280.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="73.0" y="229.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.25</text>
+<line x1="80.0" y1="225.0" x2="480.0" y2="225.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="73.0" y="174.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="80.0" y1="170.0" x2="480.0" y2="170.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="73.0" y="119.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.75</text>
+<line x1="80.0" y1="115.0" x2="480.0" y2="115.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="73.0" y="64.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="80.0" y1="60.0" x2="480.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="280.0" y="316.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">number of features</text>
+<text x="70.0" y="48.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">nearest ÷ farthest</text>
+<rect x="100.0" y="274.2" width="60.0" height="5.8" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="130.0" y="268.2" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.03</text>
+<text x="130.0" y="298.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="200.0" y="214.0" width="60.0" height="66.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="230.0" y="208.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.30</text>
+<text x="230.0" y="298.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<rect x="300.0" y="121.6" width="60.0" height="158.4" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="330.0" y="115.6" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.72</text>
+<text x="330.0" y="298.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<rect x="400.0" y="80.5" width="60.0" height="199.5" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="430.0" y="74.5" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.91</text>
+<text x="430.0" y="298.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1000</text>
+<text x="600.0" y="100.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">close to 0: a clear nearest</text>
+<text x="600.0" y="124.0" font-size="12.5" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">close to 1: all about equal</text>
+<text x="600.0" y="164.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">measured: 300 random points,</text>
+<text x="600.0" y="180.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20 queries per bar</text>
+</svg>

@@ -49,6 +49,13 @@ $$xw_{min} \le x \le xw_{max} \qquad\text{and}\qquad yw_{min} \le y \le yw_{max}
 
 Other kinds of clipping exist too: line, polygon, curve and text clipping.
 
+## Seeing point clipping
+<!-- bite: 25acd98d-02fb-487a-8793-976af17c2a3d -->
+
+![Point clipping against the window x from 10 to 50, y from 10 to 40. A (20, 30) is inside and kept. D (50, 40) is on the corner and kept, because the tests use less-than-or-equal. B (60, 20) fails x ≤ 50, C (30, 5) fails y ≥ 10, and E (5, 45) fails both, so all three are removed](images/sweep-point-clipping.svg)
+
+Both tests must pass. A and D are kept (D sits on the corner, and the tests use $\le$); B, C and E each fail at least one, so they are removed.
+
 ## 2. The three classes of line
 <!-- bite: 77af227a-cb0f-47ee-b28c-de67753ccd65 -->
 

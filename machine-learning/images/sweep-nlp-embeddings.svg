@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img">
+<title>Word embeddings as points, with made-up 2-number vectors so they can be drawn. Food words, jollof, rice and amala, land near each other; football words, football, goal and match, land near each other. Nearness is measured by cosine similarity: jollof and rice 0.98, jollof and goal 0.61. Real embeddings have hundreds of numbers, but nearness means the same thing</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="290.0" x2="320.0" y2="290.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="60.0" y1="290.0" x2="60.0" y2="40.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="60.0" y="306.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="190.0" y="306.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<text x="320.0" y="306.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="53.0" y="294.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="53.0" y="169.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<text x="53.0" y="44.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="60.0" y1="290.0" x2="294.0" y2="215.0" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="294.0" cy="215.0" r="5" fill="#f59e0b" stroke="none"/>
+<text x="302.0" y="219.0" font-size="12.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">jollof</text>
+<line x1="60.0" y1="290.0" x2="268.0" y2="177.5" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="268.0" cy="177.5" r="5" fill="#f59e0b" stroke="none"/>
+<text x="276.0" y="181.5" font-size="12.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">rice</text>
+<line x1="60.0" y1="290.0" x2="255.0" y2="240.0" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="255.0" cy="240.0" r="5" fill="#f59e0b" stroke="none"/>
+<text x="263.0" y="244.0" font-size="12.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">amala</text>
+<line x1="60.0" y1="290.0" x2="112.0" y2="65.0" stroke="#2563eb" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="112.0" cy="65.0" r="5" fill="#2563eb" stroke="none"/>
+<text x="120.0" y="69.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">football</text>
+<line x1="60.0" y1="290.0" x2="138.0" y2="77.5" stroke="#2563eb" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="138.0" cy="77.5" r="5" fill="#2563eb" stroke="none"/>
+<text x="146.0" y="81.5" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">goal</text>
+<line x1="60.0" y1="290.0" x2="99.0" y2="102.5" stroke="#2563eb" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="99.0" cy="102.5" r="5" fill="#2563eb" stroke="none"/>
+<text x="107.0" y="106.5" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">match</text>
+<text x="380.0" y="70.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">cosine similarity: the angle between arrows</text>
+<text x="380.0" y="100.0" font-size="12.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">jollof · rice: 0.98  (small angle, similar)</text>
+<text x="380.0" y="124.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">jollof · goal: 0.61  (wide angle, different)</text>
+<text x="380.0" y="170.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">made-up 2-number vectors,</text>
+<text x="380.0" y="188.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">so they fit on a page; real ones</text>
+<text x="380.0" y="206.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">have hundreds of numbers</text>
+</svg>

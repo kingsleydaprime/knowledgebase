@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img">
+<title>Four flats with yearly rents 200, 250, 300 and 400 thousand naira, predicted as 210, 240, 330 and 380. The misses are 10, 10, 30 and 20. MAE averages them as they are: 70 / 4 = 17.5. MSE squares them first, 100, 100, 900 and 400, and averages those: 1500 / 4 = 375. Squaring makes the one 30 miss count for 60 percent of the MSE</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="300.0" x2="370.0" y2="300.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="70.0" y1="300.0" x2="70.0" y2="60.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="63.0" y="264.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">200</text>
+<line x1="70.0" y1="260.0" x2="370.0" y2="260.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="224.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">250</text>
+<line x1="70.0" y1="220.0" x2="370.0" y2="220.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="184.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">300</text>
+<line x1="70.0" y1="180.0" x2="370.0" y2="180.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="144.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">350</text>
+<line x1="70.0" y1="140.0" x2="370.0" y2="140.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="104.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">400</text>
+<line x1="70.0" y1="100.0" x2="370.0" y2="100.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="60.0" y="48.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">rent (₦ thousand)</text>
+<circle cx="130.0" cy="260.0" r="6" fill="#1f2933" stroke="none"/>
+<line x1="115.0" y1="252.0" x2="145.0" y2="252.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="130.0" y1="252.0" x2="130.0" y2="260.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="190.0" cy="220.0" r="6" fill="#1f2933" stroke="none"/>
+<line x1="175.0" y1="228.0" x2="205.0" y2="228.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="190.0" y1="228.0" x2="190.0" y2="220.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="250.0" cy="180.0" r="6" fill="#1f2933" stroke="none"/>
+<line x1="235.0" y1="156.0" x2="265.0" y2="156.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="250.0" y1="156.0" x2="250.0" y2="180.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="310.0" cy="100.0" r="6" fill="#1f2933" stroke="none"/>
+<line x1="295.0" y1="116.0" x2="325.0" y2="116.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="310.0" y1="116.0" x2="310.0" y2="100.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="130.0" y="240.0" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">miss 10</text>
+<text x="190.0" y="208.0" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">miss 10</text>
+<text x="250.0" y="144.0" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">miss 30</text>
+<text x="310.0" y="88.0" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">miss 20</text>
+<text x="220.0" y="340.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">black: actual   blue: predicted</text>
+<text x="430.0" y="60.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">the misses as squares (area = miss²):</text>
+<rect x="430.0" y="160.0" width="30.0" height="30.0" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.25"/>
+<text x="445.0" y="210.0" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">10² = 100</text>
+<rect x="482.0" y="160.0" width="30.0" height="30.0" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.25"/>
+<text x="497.0" y="210.0" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">10² = 100</text>
+<rect x="534.0" y="100.0" width="90.0" height="90.0" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.25"/>
+<text x="579.0" y="210.0" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">30² = 900</text>
+<rect x="646.0" y="130.0" width="60.0" height="60.0" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.25"/>
+<text x="676.0" y="210.0" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">20² = 400</text>
+<text x="430.0" y="250.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">MAE = (10 + 10 + 30 + 20) / 4 = 17.5</text>
+<text x="430.0" y="276.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">MSE = (100 + 100 + 900 + 400) / 4 = 375</text>
+<text x="430.0" y="302.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the 30 miss: 30/70 of the MAE, 900/1500 of the MSE</text>
+</svg>

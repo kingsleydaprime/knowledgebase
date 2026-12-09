@@ -44,6 +44,13 @@ Notice both are just the line formula $(1 - t)P_i + tP_{i+1}$ from [[mathematics
 
 Replace the old vertices with the new sequence $Q_0, R_0, Q_1, R_1, \dots$ and repeat. **Each round cuts the corners off, doubles the number of edges on a closed polygon, and converges to a smooth curve.**
 
+## Seeing one corner cut
+<!-- bite: aee906de-1acf-4b71-ac3a-8f4a0540e5d2 -->
+
+![One round of Chaikin's algorithm on the corner P0 (0, 0), P1 (4, 4), P2 (8, 0). On each edge, Q sits a quarter of the way along and R three quarters: Q0 (1, 1), R0 (3, 3), Q1 (5, 3), R1 (7, 1). Joining Q0, R0, Q1, R1 cuts the sharp corner at P1 off with the short edge from (3, 3) to (5, 3)](images/sweep-chaikin-corner.svg)
+
+One corner, one round: $Q_0 = \tfrac34(0, 0) + \tfrac14(4, 4) = (1, 1)$ and $R_0 = (3, 3)$ on the first edge, $Q_1 = (5, 3)$ and $R_1 = (7, 1)$ on the second. The new path skips $P_1$ and takes the short edge from $(3, 3)$ to $(5, 3)$ instead.
+
 ## Worked example: one round on a square
 <!-- bite: 66a355e6-bb7f-4a68-ba38-2f2a0edb4ec8 -->
 

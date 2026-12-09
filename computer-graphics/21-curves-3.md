@@ -50,6 +50,13 @@ $$B(t) = \begin{pmatrix} 1 & t & t^2 & t^3 \end{pmatrix}\begin{pmatrix} 1 & 0 & 
 
 (A cubic has four weights, so the column must hold four points.)
 
+## Seeing the cubic position
+<!-- bite: bd31bc72-4091-45db-ad72-88e555698d0e -->
+
+![A cubic built in layers at t = 0.5 from P0 (0, 0), P1 (1, 4), P2 (5, 4), P3 (6, 0). Layer 1 in orange: Q (0.5, 2), R (3, 4), S (5.5, 2). Layer 2 in green: T (1.75, 3), U (4.25, 3). Layer 3: the red curve point (3, 3).](images/curve-cubic-layers.svg)
+
+The position formula is these layers multiplied out. At $t = 0.5$ the weights are $\tfrac18, \tfrac38, \tfrac38, \tfrac18$, and $\tfrac18(0, 0) + \tfrac38(1, 4) + \tfrac38(5, 4) + \tfrac18(6, 0) = (3, 3)$, the same point the layers give.
+
 ## The cubic's velocity
 <!-- bite: fce09d6e-ca33-49bd-9777-872714f01863 -->
 
@@ -57,7 +64,14 @@ $$B(t) = \begin{pmatrix} 1 & t & t^2 & t^3 \end{pmatrix}\begin{pmatrix} 1 & 0 & 
 
 $$B'(t) = 3\left[(1-t)^2(P_1 - P_0) + 2(1-t)t\,(P_2 - P_1) + t^2(P_3 - P_2)\right]$$
 
-The picture for position and velocity together is under "Seeing the end conditions" below.
+The picture just below draws these velocity arrows on a curve; "Seeing the end conditions" further down shows position and velocity together.
+
+## Seeing the velocity
+<!-- bite: 3534503d-321f-4150-83a1-a39a75c83beb -->
+
+![A cubic Bezier from P0 (0, 0) through control points P1 (1, 3) and P2 (4, 3) to P3 (5, 0), with velocity arrows drawn at a third of their length. At t = 0 the velocity is 3(P1 - P0) = (3, 9), so the third-length arrow ends exactly on P1. At t = 1 it is 3(P3 - P2) = (3, -9), pointing away from P2. At t = 0.5 the point is (2.5, 2.25) and the velocity is (6, 0), straight across](images/sweep-cubic-velocity.svg)
+
+Velocity arrows drawn at a third of their length. At $t = 0$ the velocity is $3(P_1 - P_0) = (3, 9)$, so a third of it lands exactly on $P_1$. At $t = 1$ it is $3(P_3 - P_2) = (3, -9)$. At the top, $t = 0.5$, the point is $(2.5, 2.25)$ and the velocity is $(6, 0)$, straight across.
 
 ## Bézier derivatives and end conditions
 <!-- bite: 0dfee0fc-06f0-4b35-b930-d8b7eb0c19c8 -->

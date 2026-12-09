@@ -52,6 +52,13 @@ $$
 \text{Entropy} (S) = - \left[(\frac{4}{9} \log_2 \left(\frac{4}{9}\right)) + (\frac{5}{9} \log_2 \left(\frac{5}{9}\right))\right] = 0.9911
 $$
 
+## Seeing a1 split by entropy
+<!-- bite: 12323a9c-12e9-4d8f-b66e-2fd3d6297c75 -->
+
+![Splitting 9 rows (4 +, 5 −), entropy 0.991 on a1. a1 = T: 3 +, 1 −, entropy 0.811, weight 4/9; a1 = F: 1 +, 4 −, entropy 0.722, weight 5/9. Weighted entropy after the split is 0.762, so the information gain is 0.991 - 0.762 = 0.229](../images/sweep-dt-a1-entropy.svg)
+
+a1 sorts the 9 rows well: True is 3 to 1 and False is 1 to 4. The entropy falls from 0.991 to 0.762, a gain of 0.2295.
+
 ## Information gain of a1
 <!-- bite: d28a6ea5-2ec0-4b1c-bce3-ffae60382a6d -->
 
@@ -101,6 +108,13 @@ $$
 
 So a1 has an information gain of 0.2295, which is the highest information gain.
 
+## Seeing a2 split by entropy
+<!-- bite: 8853692c-6329-43d8-8431-f8ed82277ef2 -->
+
+![Splitting 9 rows (4 +, 5 −), entropy 0.991 on a2. a2 = T: 2 +, 3 −, entropy 0.971, weight 5/9; a2 = F: 2 +, 2 −, entropy 1, weight 4/9. Weighted entropy after the split is 0.984, so the information gain is 0.991 - 0.984 = 0.007](../images/sweep-dt-a2-entropy.svg)
+
+a2 barely sorts anything: both groups are about as mixed as the set before, so the gain is only 0.007.
+
 ## The Gini Index on a1 and a2
 <!-- bite: 3631e796-b9e9-480d-a90c-4b21063bf3cf -->
 
@@ -122,6 +136,13 @@ $$
 $$
 \text{Weighted Average of a1} = \left(\frac{4}{9} \times 0.375\right) + \left(\frac{5}{9} \times 0.32\right) = 0.3444
 $$
+
+## Seeing a1 split by Gini
+<!-- bite: f067ef5e-52e2-4687-ac81-91f8bd906bd7 -->
+
+![Splitting 9 rows (4 +, 5 −), Gini 0.494 on a1. a1 = T: 3 +, 1 −, Gini 0.375, weight 4/9; a1 = F: 1 +, 4 −, Gini 0.32, weight 5/9. Weighted Gini after the split is 0.344](../images/sweep-dt-a1-gini.svg)
+
+The same a1 split measured with Gini: 0.375 and 0.32 in the groups, a weighted 0.344. Lower is better for Gini, and a1 wins again.
 
 ## Gini Index of a2
 <!-- bite: af2d089f-3936-4cc3-83ad-29d1e47b6797 -->

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 330" width="740" height="330" role="img">
+<title>Translation and scaling on the square (1, 1), (2, 1), (2, 2), (1, 2). Left: T(3, 1) adds 3 to every x and 1 to every y, so the square moves to (4, 2) to (5, 3) without changing shape. Right: S(2, 0.5) multiplies every x by 2 and every y by 0.5. The square becomes a 2 by 0.5 rectangle from (2, 0.5) to (4, 1), and because scaling is about the origin, it also moves</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="50.0" y1="290.0" x2="50.0" y2="90.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="50.0" y="305.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="100.0" y1="290.0" x2="100.0" y2="90.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="100.0" y="305.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="150.0" y1="290.0" x2="150.0" y2="90.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="150.0" y="305.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="200.0" y1="290.0" x2="200.0" y2="90.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="200.0" y="305.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="250.0" y1="290.0" x2="250.0" y2="90.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="250.0" y="305.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="300.0" y1="290.0" x2="300.0" y2="90.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="300.0" y="305.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="350.0" y1="290.0" x2="350.0" y2="90.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="350.0" y="305.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="50.0" y1="290.0" x2="350.0" y2="290.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="43.0" y="294.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="50.0" y1="240.0" x2="350.0" y2="240.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="43.0" y="244.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="50.0" y1="190.0" x2="350.0" y2="190.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="43.0" y="194.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="50.0" y1="140.0" x2="350.0" y2="140.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="43.0" y="144.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="50.0" y1="90.0" x2="350.0" y2="90.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="43.0" y="94.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<text x="200.0" y="30.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">T(3, 1): every point + (3, 1)</text>
+<path d="M 100.0 240.0 L 150.0 240.0 L 150.0 190.0 L 100.0 190.0 Z" stroke="#6b7280" stroke-width="2" fill="#e5e7eb"/>
+<path d="M 250.0 190.0 L 300.0 190.0 L 300.0 140.0 L 250.0 140.0 Z" stroke="#2563eb" stroke-width="2.5" fill="#2563eb33"/>
+<circle cx="50.0" cy="290.0" r="4" fill="#1f2933" stroke="none"/>
+<line x1="100.0" y1="240.0" x2="250.0" y2="190.0" stroke="#2563eb" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="150.0" y1="240.0" x2="300.0" y2="190.0" stroke="#2563eb" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="150.0" y1="190.0" x2="300.0" y2="140.0" stroke="#2563eb" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="100.0" y1="190.0" x2="250.0" y2="140.0" stroke="#2563eb" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="250.0" y="208.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">(4, 2)</text>
+<text x="306.0" y="134.0" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(5, 3)</text>
+<text x="100.0" y="182.0" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">before</text>
+<line x1="420.0" y1="290.0" x2="420.0" y2="90.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="420.0" y="305.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="470.0" y1="290.0" x2="470.0" y2="90.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="470.0" y="305.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="520.0" y1="290.0" x2="520.0" y2="90.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="520.0" y="305.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="570.0" y1="290.0" x2="570.0" y2="90.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="570.0" y="305.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="620.0" y1="290.0" x2="620.0" y2="90.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="620.0" y="305.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="670.0" y1="290.0" x2="670.0" y2="90.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="670.0" y="305.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="720.0" y1="290.0" x2="720.0" y2="90.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="720.0" y="305.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="420.0" y1="290.0" x2="720.0" y2="290.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="413.0" y="294.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="420.0" y1="240.0" x2="720.0" y2="240.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="413.0" y="244.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="420.0" y1="190.0" x2="720.0" y2="190.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="413.0" y="194.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="420.0" y1="140.0" x2="720.0" y2="140.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="413.0" y="144.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="420.0" y1="90.0" x2="720.0" y2="90.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="413.0" y="94.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<text x="570.0" y="30.0" font-size="14" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">S(2, 0.5): x × 2, y × 0.5</text>
+<path d="M 470.0 240.0 L 520.0 240.0 L 520.0 190.0 L 470.0 190.0 Z" stroke="#6b7280" stroke-width="2" fill="#e5e7eb"/>
+<path d="M 520.0 265.0 L 620.0 265.0 L 620.0 240.0 L 520.0 240.0 Z" stroke="#f59e0b" stroke-width="2.5" fill="#f59e0b33"/>
+<circle cx="420.0" cy="290.0" r="4" fill="#1f2933" stroke="none"/>
+<line x1="470.0" y1="240.0" x2="520.0" y2="265.0" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="520.0" y1="240.0" x2="620.0" y2="265.0" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="520.0" y1="190.0" x2="620.0" y2="240.0" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="470.0" y1="190.0" x2="520.0" y2="240.0" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="520.0" y="283.0" font-size="11.5" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">(2, 0.5)</text>
+<text x="626.0" y="234.0" font-size="11.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(4, 1)</text>
+<text x="470.0" y="182.0" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">before</text>
+</svg>

@@ -43,6 +43,13 @@ And what is an inner product? It's also called a dot product: multiply two lists
 
 Kernel methods are especially useful in classification and regression problems where traditional linear models fail. They enable algorithms like Support Vector Machines (SVMs) and Kernel Ridge Regression to capture nonlinear relationships without explicitly performing complex transformations.
 
+## Seeing what a kernel computes
+<!-- bite: ddf22596-5cda-4020-9bf0-0ead392a7c34 -->
+
+![What a kernel computes. The long way: map x and y with phi into more numbers, then take the dot product of the two long lists. The kernel K(x, y) jumps straight to that same number. A dot product itself, on x = (1, 2) and y = (3, 1): multiply position by position, 1 × 3 = 3 and 2 × 1 = 2, then add: 5](../images/sweep-km-kernel-dot.svg)
+
+Top: the long way builds $\phi(x)$ and $\phi(y)$ and then takes their dot product; the kernel gives the same number directly. Bottom: a dot product, position by position, on $(1, 2) \cdot (3, 1) = 5$.
+
 ## Kernel Trick
 <!-- bite: 6512906a-6165-44cb-a310-806055f651e0 -->
 

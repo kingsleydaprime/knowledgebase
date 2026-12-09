@@ -64,6 +64,13 @@ where:
 - **S\_v** – the part of S that has value v for attribute a
 - **|S\_v|/|S|** – The proportion of values in S\_v, to the number of values in the data set S
 
+## Seeing what the formula does
+<!-- bite: 63353bc6-2355-4e83-9aaf-95b59ebb3613 -->
+
+![What the information gain formula does. Start with the entropy of the whole set S. Split it on attribute a into groups S_v, one for each value v. Work out each group's entropy, weight it by the group's share of the rows, |S_v| / |S|, and add them up. The gain is the entropy before minus that weighted entropy after: how much the split reduced the mix](../images/sweep-dt-ig-schematic.svg)
+
+Entropy before, minus the groups' entropies after, each weighted by its share of the rows. The worked examples below fill in every box with numbers.
+
 ## Worked example 1: the gain of Windy
 <!-- bite: ad17d7d5-8489-46f6-afcb-8c28ff6b04fc -->
 
@@ -109,6 +116,13 @@ $$
 Entropy(S_1) = -\left(\tfrac{3}{4}(-0.415) + \tfrac{1}{4}(-2)\right) = 0.311 + 0.5 = 0.811
 $$
 
+## Seeing the two Windy groups
+<!-- bite: e7e1d79e-985d-45d0-95c0-8156a8999f45 -->
+
+![Splitting 8 rows (4 Yes, 4 No), entropy 1 on Windy. Windy = Yes: 3 Yes, 1 No, entropy 0.811, weight 4/8; Windy = No: 1 Yes, 3 No, entropy 0.811, weight 4/8.](../images/sweep-dt-windy-groups.svg)
+
+Step 1 drawn: Windy = Yes holds 3 Yes and 1 No, Windy = No holds 1 Yes and 3 No. Same shares the other way round, so both have entropy 0.811.
+
 ## Worked example 1, step 1: the group Windy = No
 <!-- bite: 3dedb511-0c4a-423d-8cd9-4d17b36b6f18 -->
 
@@ -147,6 +161,13 @@ IG(S, Windy) = Entropy(S) - \left(\tfrac{|S_1|}{|S|} Entropy(S_1) + \tfrac{|S_2|
 $$
 
 Put in the values: $IG(S, Windy) = 1 - \left(\frac{4}{8} \times 0.811 + \frac{4}{8} \times 0.811\right) = 1 - 0.811 = \mathbf{0.189}$
+
+## Seeing the gain of Windy
+<!-- bite: fd96d13f-22e3-42fc-83a0-3a73cbb991d1 -->
+
+![Splitting 8 rows (4 Yes, 4 No), entropy 1 on Windy. Windy = Yes: 3 Yes, 1 No, entropy 0.811, weight 4/8; Windy = No: 1 Yes, 3 No, entropy 0.811, weight 4/8. Weighted entropy after the split is 0.811, so the information gain is 1 - 0.811 = 0.189](../images/sweep-dt-windy-gain.svg)
+
+The whole example: entropy 1 before, $\tfrac48 \times 0.811 + \tfrac48 \times 0.811 = 0.811$ after, so the gain is $1 - 0.811 = 0.189$.
 
 ## Worked example 2: the gain of Sunny
 <!-- bite: cbfb5fe9-c821-4087-adb0-6233c17b351b -->
@@ -192,6 +213,13 @@ The formula is $Entropy(S_v) = -\left(P_{Yes} \log_2 P_{Yes} + P_{No} \log_2 P_{
 $$
 Entropy(S_1) = -\left(\tfrac{1}{2}(-1) + \tfrac{1}{2}(-1)\right) = 1
 $$
+
+## Seeing the two Sunny groups
+<!-- bite: 87f58ec4-8dbe-44fe-8d6e-adaae117c14e -->
+
+![Splitting 8 rows (4 Yes, 4 No), entropy 1 on Sunny. Sunny = Yes: 2 Yes, 2 No, entropy 1, weight 4/8; Sunny = No: 2 Yes, 2 No, entropy 1, weight 4/8.](../images/sweep-dt-sunny-groups.svg)
+
+Both Sunny groups are 2 Yes and 2 No: as mixed as the set before. Each has entropy 1.
 
 ## Worked example 2, step 1: the group Sunny = No
 <!-- bite: 0b8c753d-fd70-4041-90f5-12a1beba7196 -->
@@ -277,6 +305,13 @@ $$
 Entropy(S) = -\left(0.6(-0.737) + 0.4(-1.322)\right) = 0.442 + 0.529 = 0.971
 $$
 
+## Seeing the set before the split
+<!-- bite: aa5c4517-abfa-436e-955d-b9c9c22206c1 -->
+
+![The whole set: 10 rows (6 Yes, 4 No), entropy 0.971. 6 of 10 Yes: mixed, but not half and half](../images/sweep-dt-humid-before.svg)
+
+6 Yes and 4 No: mixed, but not half and half, so the entropy is 0.971, a little under 1.
+
 ## Worked example 3, step 2: the group Humid = No
 <!-- bite: 581bdfee-ecb6-4ae0-8010-444549469b98 -->
 
@@ -314,6 +349,13 @@ The rows left, where Humid = Yes, make $S_2$:
 $$
 Entropy(S_2) = -\left(\tfrac{1}{3}(-1.585) + \tfrac{2}{3}(-0.585)\right) = 0.528 + 0.390 = 0.918
 $$
+
+## Seeing the gain of Humid
+<!-- bite: 49eec93f-6033-46f6-9136-ee5efb262043 -->
+
+![Splitting 10 rows (6 Yes, 4 No), entropy 0.971 on Humid. Humid = No: 4 Yes, entropy 0, weight 4/10; Humid = Yes: 2 Yes, 4 No, entropy 0.918, weight 6/10. Weighted entropy after the split is 0.551, so the information gain is 0.971 - 0.551 = 0.42](../images/sweep-dt-humid-gain.svg)
+
+Groups of different sizes: Humid = No is 4 rows, all Yes (entropy 0); Humid = Yes is 6 rows, 2 Yes and 4 No (entropy 0.918). Weighted, $\tfrac{6}{10} \times 0.918 = 0.551$, so the gain is $0.971 - 0.551 = 0.420$.
 
 ## Worked example 3, step 3: the gain
 <!-- bite: bb2a703b-c9e9-479a-8f63-e749e7ecf5c6 -->

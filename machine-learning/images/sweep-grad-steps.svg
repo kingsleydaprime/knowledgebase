@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img">
+<title>Gradient descent, step by step, on the same loss. The gradient is recomputed at every point, and its direction changes: at first it points mostly along w2, where the bowl is steep, later mostly along w1. The loss falls 7, 3.04, 1.72, 1.06, 0.67, 0.43</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<ellipse cx="106.7" cy="210.0" rx="94.3" ry="54.4" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+<ellipse cx="106.7" cy="210.0" rx="174.6" ry="100.8" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+<ellipse cx="106.7" cy="210.0" rx="232.5" ry="134.2" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+<circle cx="106.7" cy="210.0" r="4" fill="#059669" stroke="none"/>
+<line x1="373.3" y1="76.7" x2="320.0" y2="156.7" stroke="#2563eb" stroke-width="2"/>
+<line x1="320.0" y1="156.7" x2="328.6" y2="151.6" stroke="#2563eb" stroke-width="2"/>
+<line x1="320.0" y1="156.7" x2="321.4" y2="146.8" stroke="#2563eb" stroke-width="2"/>
+<line x1="373.3" y1="76.7" x2="391.8" y2="48.9" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="373.3" cy="76.7" r="4" fill="#1f2933" stroke="none"/>
+<line x1="320.0" y1="156.7" x2="277.3" y2="188.7" stroke="#2563eb" stroke-width="2"/>
+<line x1="277.3" y1="188.7" x2="287.1" y2="186.7" stroke="#2563eb" stroke-width="2"/>
+<line x1="277.3" y1="188.7" x2="281.9" y2="179.8" stroke="#2563eb" stroke-width="2"/>
+<line x1="320.0" y1="156.7" x2="346.7" y2="136.7" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="320.0" cy="156.7" r="4" fill="#1f2933" stroke="none"/>
+<line x1="277.3" y1="188.7" x2="243.2" y2="201.5" stroke="#2563eb" stroke-width="2"/>
+<line x1="243.2" y1="201.5" x2="253.2" y2="202.4" stroke="#2563eb" stroke-width="2"/>
+<line x1="243.2" y1="201.5" x2="250.1" y2="194.2" stroke="#2563eb" stroke-width="2"/>
+<line x1="277.3" y1="188.7" x2="308.5" y2="177.0" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="277.3" cy="188.7" r="4" fill="#1f2933" stroke="none"/>
+<line x1="243.2" y1="201.5" x2="215.9" y2="206.6" stroke="#2563eb" stroke-width="2"/>
+<line x1="215.9" y1="206.6" x2="225.5" y2="209.2" stroke="#2563eb" stroke-width="2"/>
+<line x1="215.9" y1="206.6" x2="223.9" y2="200.7" stroke="#2563eb" stroke-width="2"/>
+<line x1="243.2" y1="201.5" x2="276.0" y2="195.3" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="243.2" cy="201.5" r="4" fill="#1f2933" stroke="none"/>
+<line x1="215.9" y1="206.6" x2="194.0" y2="208.6" stroke="#2563eb" stroke-width="2"/>
+<line x1="194.0" y1="208.6" x2="203.4" y2="212.1" stroke="#2563eb" stroke-width="2"/>
+<line x1="194.0" y1="208.6" x2="202.6" y2="203.5" stroke="#2563eb" stroke-width="2"/>
+<line x1="215.9" y1="206.6" x2="249.1" y2="203.5" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="215.9" cy="206.6" r="4" fill="#1f2933" stroke="none"/>
+<line x1="194.0" y1="208.6" x2="227.3" y2="207.1" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="194.0" cy="208.6" r="4" fill="#1f2933" stroke="none"/>
+<line x1="500.0" y1="280.0" x2="720.0" y2="280.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="500.0" y1="280.0" x2="500.0" y2="90.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="493.0" y="284.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="493.0" y="233.3" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<text x="493.0" y="182.7" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<text x="493.0" y="132.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<text x="610.0" y="70.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">loss at each step</text>
+<rect x="505.5" y="102.7" width="25.7" height="177.3" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="518.3" y="97.7" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7.00</text>
+<text x="518.3" y="296.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<rect x="542.2" y="203.0" width="25.7" height="77.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="555.0" y="198.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3.04</text>
+<text x="555.0" y="296.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="578.8" y="236.5" width="25.7" height="43.5" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="591.7" y="231.5" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.72</text>
+<text x="591.7" y="296.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="615.5" y="253.1" width="25.7" height="26.9" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="628.3" y="248.1" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.06</text>
+<text x="628.3" y="296.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<rect x="652.2" y="262.9" width="25.7" height="17.1" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="665.0" y="257.9" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.67</text>
+<text x="665.0" y="296.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<rect x="688.8" y="269.1" width="25.7" height="10.9" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="701.7" y="264.1" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.43</text>
+<text x="701.7" y="296.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<text x="610.0" y="318.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">step</text>
+<text x="230.0" y="320.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">red ticks: the gradient's direction at each point</text>
+</svg>

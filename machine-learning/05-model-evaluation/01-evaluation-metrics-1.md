@@ -121,6 +121,13 @@ where TP = True Positives and FP = False Positives.
 
 Precision helps ensure that when the model predicts a positive outcome, it is likely to be correct.
 
+## Seeing precision and recall
+<!-- bite: 50d739be-3b95-48da-b847-487973e01581 -->
+
+![Precision and recall read different parts of the same confusion matrix of 165 predictions (TN 50, FP 10, FN 5, TP 100). Precision looks down the predicted-Yes column: of the 110 predicted Yes, 100 were right, 0.909. Recall looks along the actual-Yes row: of the 105 real Yes cases, 100 were found, 0.952](../images/sweep-precision-recall.svg)
+
+The same confusion matrix, read two ways. Precision reads down the predicted-Yes column: 100 right out of 110 predicted Yes, 0.909. Recall reads along the actual-Yes row: 100 found out of 105 real Yes cases, 0.952.
+
 ## 3. Recall
 <!-- bite: 2a59c97b-97b4-4018-9f73-bd67bebe987c -->
 
@@ -146,6 +153,13 @@ The F1 score is the harmonic mean of precision and recall. It is useful when we 
 $$
 F1\ Score = 2 \times \frac{Precision \times Recall}{Precision + Recall}
 $$
+
+## Seeing why F1 is a harmonic mean
+<!-- bite: 2a73cfc7-0051-4eaf-b735-ae1f54e4fa0f -->
+
+![F1 is the harmonic mean of precision and recall, so it stays near the smaller of the two. With precision 0.909 and recall 0.952, F1 is 0.930, close to their plain average. A lopsided model with precision 1.0 and recall 0.1 has a plain average of 0.55, but an F1 of only 0.18: one bad number drags F1 down](../images/sweep-f1-harmonic.svg)
+
+When precision and recall are close, F1 is close to their plain average: 0.930. When one is poor, F1 stays near the poor one: precision 1.0 and recall 0.1 average 0.55, but give an F1 of only 0.18.
 
 ## Worked example 1: all four metrics from one matrix
 <!-- bite: a854baee-0236-4885-a36e-2cd39617ccbe -->

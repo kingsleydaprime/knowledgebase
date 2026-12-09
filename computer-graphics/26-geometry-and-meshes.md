@@ -69,6 +69,13 @@ $$\mathbf{B}(t) = \sum_{i=0}^{n}\binom{n}{i}(1-t)^{n-i}t^i\,\mathbf{P}_i$$
 
 **Every vector graphics tool and font format is cubic Béziers** — SVG, PostScript, TrueType (quadratic), OpenType.
 
+## Seeing a cubic Bézier
+<!-- bite: 21fc7445-a323-4c66-a0dc-d5e1e5d40b25 -->
+
+![Cubic Bezier curve in red with its dashed control polygon P0 to P3, the orange and green de Casteljau midpoint levels, and the point B one half where they meet the curve.](images/bezier-de-casteljau.svg)
+
+A cubic with four control points. It starts at $P_0$ and ends at $P_3$, leaving along $P_0P_1$ and arriving along $P_2P_3$, and repeated interpolation at $t = \tfrac12$ finds the point $(5.125, 7)$.
+
 ## De Casteljau, and B-splines
 <!-- bite: 2b412bfb-4aea-41b9-bc4f-006de04f8ee5 -->
 

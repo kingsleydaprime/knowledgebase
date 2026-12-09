@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 300" width="740" height="300" role="img">
+<title>Where the twelve practice exercises sit. Along the real-time pipeline: exercise 2 builds the transforms, 3 and 4 rasterise, 1, 5 and 6 shade, 7 handles textures and aliasing, and 8 fixes gamma on the output. Along the ray-tracing route: 9 and 10 trace rays and bounces, 11 speeds them up with a BVH, and 12 builds mesh normals. Part D points to the classical raster question bank</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="30.0" y="54.0" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Parts A and B: the real-time pipeline</text>
+<rect x="30.0" y="70.0" width="120.0" height="54.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="90.0" y="94.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">transforms</text>
+<text x="90.0" y="112.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">exercise 2</text>
+<line x1="152.0" y1="97.0" x2="170.0" y2="97.0" stroke="#6b7280" stroke-width="1.8"/>
+<line x1="170.0" y1="97.0" x2="161.0" y2="92.7" stroke="#6b7280" stroke-width="1.8"/>
+<line x1="170.0" y1="97.0" x2="161.0" y2="101.3" stroke="#6b7280" stroke-width="1.8"/>
+<rect x="172.0" y="70.0" width="120.0" height="54.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="232.0" y="94.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">rasterise</text>
+<text x="232.0" y="112.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">exercise 3, 4</text>
+<line x1="294.0" y1="97.0" x2="312.0" y2="97.0" stroke="#6b7280" stroke-width="1.8"/>
+<line x1="312.0" y1="97.0" x2="303.0" y2="92.7" stroke="#6b7280" stroke-width="1.8"/>
+<line x1="312.0" y1="97.0" x2="303.0" y2="101.3" stroke="#6b7280" stroke-width="1.8"/>
+<rect x="314.0" y="70.0" width="120.0" height="54.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="374.0" y="94.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">shade</text>
+<text x="374.0" y="112.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">exercise 1, 5, 6</text>
+<line x1="436.0" y1="97.0" x2="454.0" y2="97.0" stroke="#6b7280" stroke-width="1.8"/>
+<line x1="454.0" y1="97.0" x2="445.0" y2="92.7" stroke="#6b7280" stroke-width="1.8"/>
+<line x1="454.0" y1="97.0" x2="445.0" y2="101.3" stroke="#6b7280" stroke-width="1.8"/>
+<rect x="456.0" y="70.0" width="120.0" height="54.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="516.0" y="94.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">textures</text>
+<text x="516.0" y="112.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">exercise 7</text>
+<line x1="578.0" y1="97.0" x2="596.0" y2="97.0" stroke="#6b7280" stroke-width="1.8"/>
+<line x1="596.0" y1="97.0" x2="587.0" y2="92.7" stroke="#6b7280" stroke-width="1.8"/>
+<line x1="596.0" y1="97.0" x2="587.0" y2="101.3" stroke="#6b7280" stroke-width="1.8"/>
+<rect x="598.0" y="70.0" width="120.0" height="54.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="658.0" y="94.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">output</text>
+<text x="658.0" y="112.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">exercise 8</text>
+<text x="30.0" y="164.0" font-size="13.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Part C: ray tracing and geometry</text>
+<rect x="30.0" y="180.0" width="120.0" height="54.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="90.0" y="204.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">ray trace</text>
+<text x="90.0" y="222.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">exercise 9, 10</text>
+<line x1="152.0" y1="207.0" x2="170.0" y2="207.0" stroke="#6b7280" stroke-width="1.8"/>
+<line x1="170.0" y1="207.0" x2="161.0" y2="202.7" stroke="#6b7280" stroke-width="1.8"/>
+<line x1="170.0" y1="207.0" x2="161.0" y2="211.3" stroke="#6b7280" stroke-width="1.8"/>
+<rect x="172.0" y="180.0" width="120.0" height="54.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="232.0" y="204.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">speed up</text>
+<text x="232.0" y="222.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">exercise 11</text>
+<line x1="294.0" y1="207.0" x2="312.0" y2="207.0" stroke="#6b7280" stroke-width="1.8"/>
+<line x1="312.0" y1="207.0" x2="303.0" y2="202.7" stroke="#6b7280" stroke-width="1.8"/>
+<line x1="312.0" y1="207.0" x2="303.0" y2="211.3" stroke="#6b7280" stroke-width="1.8"/>
+<rect x="314.0" y="180.0" width="120.0" height="54.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="374.0" y="204.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">meshes</text>
+<text x="374.0" y="222.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">exercise 12</text>
+<text x="30.0" y="280.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Part D: classical raster graphics (Bresenham, clipping, transforms, curves) is the SSG 511 question bank</text>
+</svg>

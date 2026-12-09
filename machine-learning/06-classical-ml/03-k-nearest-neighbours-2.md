@@ -93,6 +93,13 @@ The score is the fraction of test flowers it got right. With this split it shoul
 
 **Predict before you run it:** change `n_neighbors=1` to `n_neighbors=3`. Will every prediction stay the same? Write your guess down, then run it and compare.
 
+## Seeing the first model, stage by stage
+<!-- bite: 0e467c27-08e4-4aca-87eb-15bd068f62d0 -->
+
+![The first KNN model, stage by stage. load_iris gives 150 flowers, each with 4 measurements and one of 3 species. train_test_split keeps a quarter aside: 112 flowers to train on and 38 to test with. fit with K = 1 only stores the 112. score predicts the 38 test flowers and reports the fraction right: about 0.97, which is 37 of the 38](../images/sweep-knn-iris-pipeline.svg)
+
+The four lines of code as four stages. `train_test_split` keeps a quarter of the 150 flowers aside, so 112 are stored by `fit` and 38 are kept for `score`. A score of about 0.97 means 37 of the 38 test flowers were classified correctly.
+
 ## Check your understanding
 <!-- bite: cc92c726-f367-4457-8687-468d40277eb7 -->
 

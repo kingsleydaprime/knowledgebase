@@ -25,8 +25,15 @@ Variance measures how far outcomes typically fall from the mean. Low variance me
 
 ```text
 low variance:   outcomes near mean: 48, 51, 49, 50, 52
-high variance:  outcomes near mean: 10, 90, 45, 5, 95     (same mean, wildly different spread)
+high variance:  outcomes near mean: 10, 90, 50, 5, 95     (same mean, wildly different spread)
 ```
+
+## Seeing two spreads with one mean
+<!-- bite: f0b65a04-1d7a-46b4-a2eb-3aa647f9f084 -->
+
+![Two sets with the same mean, 50, and very different spread. Set A, 48, 51, 49, 50 and 52, sits tight round the mean: variance 2, standard deviation 1.41. Set B, 10, 90, 50, 5 and 95, is scattered: variance 1450, standard deviation 38.1. The shaded band is one standard deviation either side of the mean](../images/sweep-ev-spread.svg)
+
+The two sets above on a number line. Both have mean 50. Set A has variance 2 (standard deviation 1.41); set B has variance 1450 (standard deviation 38.1). The shaded band is one standard deviation either side of the mean.
 
 ## Why both numbers matter together for evaluating a model
 <!-- bite: a70cdc36-f30f-4ae8-8681-4f4634807443 -->

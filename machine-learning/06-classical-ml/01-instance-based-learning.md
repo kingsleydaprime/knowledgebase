@@ -51,6 +51,13 @@ Euclidean, Manhattan, cosine: what are those? Each is a way of putting a number 
    - select the nearest neighbours
 3. Predict output using the neighbours (vote or average)
 
+## Seeing eager and lazy learning
+<!-- bite: 328322a3-948d-4cee-84b0-92f0b30ea8f0 -->
+
+![Two ways to learn. An eager learner, such as a line fitted to the data, does its work at training time: it squeezes the examples into a model, keeps the model and can throw the data away. An instance-based (lazy) learner does nothing at training time but store the examples; when a question arrives it finds the stored examples most like it and answers from them](../images/sweep-instance-eager-lazy.svg)
+
+Left, an eager learner: it fits a line at training time and answers a new question (?) by checking which side of the line it falls on. Right, a lazy learner: it stores every example and answers by looking at the nearest few, the dashed lines.
+
 ## Advantages of instance-based learning
 <!-- bite: d8cdec6c-0502-4a52-ba27-dab1ddc40447 -->
 

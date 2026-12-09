@@ -49,6 +49,13 @@ Write the line as $P(t) = P_0 + tD$, with $D = P_1 - P_0$ and $t \in [0, 1]$. **
 
 $$t_i = \frac{N_i \cdot (P_{E_i} - P_0)}{N_i \cdot D} \;=\; \frac{-N_i\cdot(P_0 - P_{E_i})}{N_i \cdot D}$$
 
+## Seeing Cyrus–Beck on a diamond window
+<!-- bite: afbee786-4266-4137-80ee-af0e5fbc9f65 -->
+
+![Cyrus-Beck on a diamond-shaped window with corners (4, 0), (8, 4), (4, 8) and (0, 4). The line runs from (1, 1) to (7, 6). Each edge has an outward normal; the line enters across the lower-left edge at t = 2/11, the point (2.09, 1.91), and leaves across the upper-right edge at t = 10/11, the point (6.45, 5.55). The kept part is between them](images/sweep-cyrus-beck.svg)
+
+Each edge gives one $t$ from the formula. The line enters across the edges where $N_i \cdot D < 0$, and the largest of those, $t = 2/11$, is where it really enters; it leaves across the others, and the smallest of those, $t = 10/11$, is where it really leaves.
+
 ## Cyrus–Beck: classifying each edge
 <!-- bite: a84bbb8f-d6dc-4ca3-8374-0f7ba683566f -->
 
@@ -77,6 +84,13 @@ $$xw_{min} \le x_0 + t\,dx \le xw_{max}\qquad\text{and}\qquad yw_{min} \le y_0 +
 | 2 | Right | $dx$ | $xw_{max} - x_0$ |
 | 3 | Bottom | $-dy$ | $y_0 - yw_{min}$ |
 | 4 | Top | $dy$ | $yw_{max} - y_0$ |
+
+## Seeing Liang–Barsky
+<!-- bite: e1a11c47-38e0-4b3d-ad85-24f3a99c30f5 -->
+
+![Liang-Barsky on the line from (-1,7) to (11,1) against the window x 0 to 8, y 2 to 6: it enters at t = 1/6, the point (1, 6) on the top edge, and leaves at t = 3/4, the point (8, 2.5) on the right edge](images/paper-m2-q5-liang-barsky.svg)
+
+The line from $(-1, 7)$ to $(11, 1)$ against the window $x$ from 0 to 8, $y$ from 2 to 6. The four limits leave $t$ from $1/6$ to $3/4$, so the kept part runs from $(1, 6)$ on the top edge to $(8, 2.5)$ on the right edge.
 
 ## Liang–Barsky: what $p_k$ tells you
 <!-- bite: ca5d6b89-3ed6-41b9-b6bb-df92a6259e7f -->

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" role="img">
+<title>Kappa as two gaps on the accuracy scale from 0 to 1, for a classifier with observed agreement 0.70 and chance agreement 0.50. The gain over chance is 0.70 − 0.50 = 0.20. The most it could have gained is 1 − 0.50 = 0.50. Kappa is the first gap over the second: 0.20 / 0.50 = 0.40</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="140.0" x2="660.0" y2="140.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="60.0" y1="134.0" x2="60.0" y2="146.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="60.0" y="166.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="210.0" y1="134.0" x2="210.0" y2="146.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="210.0" y="166.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.25</text>
+<line x1="360.0" y1="134.0" x2="360.0" y2="146.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="360.0" y="166.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="510.0" y1="134.0" x2="510.0" y2="146.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="510.0" y="166.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.75</text>
+<line x1="660.0" y1="134.0" x2="660.0" y2="146.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="660.0" y="166.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="360.0" y="100.0" width="300.0" height="18.0" fill="#e5e7eb" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="510.0" y="92.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the most it could gain: 1 − 0.5 = 0.5</text>
+<rect x="360.0" y="100.0" width="120.0" height="18.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<text x="420.0" y="132.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.2</text>
+<circle cx="360.0" cy="140.0" r="6" fill="#f59e0b" stroke="none"/>
+<text x="360.0" y="190.0" font-size="12.5" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">p_e = 0.5: chance</text>
+<circle cx="480.0" cy="140.0" r="6" fill="#2563eb" stroke="none"/>
+<text x="486.0" y="190.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">p_o = 0.7: observed</text>
+<text x="360.0" y="232.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">κ = gain ÷ possible gain = 0.2 / 0.5 = 0.4</text>
+</svg>

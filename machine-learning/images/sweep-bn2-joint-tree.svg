@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" role="img">
+<title>P(W = T) by summing over every value of Cloudy, Sprinkler and Rain: a tree with 8 paths. Each path multiplies P(C), P(S given C), P(R given C) and P(W = T given S, R). The paths give 0.0396, 0.009, 0.324, 0, 0.0495, 0.18, 0.045 and 0; their sum is 0.6471. Two paths are 0 because with neither sprinkler nor rain the grass cannot be wet</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="60.0" y="30.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Cloudy</text>
+<text x="230.0" y="30.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Sprinkler</text>
+<text x="420.0" y="30.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Rain</text>
+<text x="670.0" y="30.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">× P(W = T | S, R)</text>
+<text x="440.0" y="56.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">R = T  0.8</text>
+<text x="630.0" y="56.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">× 0.99 = 0.0396</text>
+<text x="440.0" y="96.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">R = F  0.2</text>
+<text x="630.0" y="96.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">× 0.9 = 0.009</text>
+<text x="440.0" y="136.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">R = T  0.8</text>
+<text x="630.0" y="136.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">× 0.9 = 0.324</text>
+<text x="440.0" y="176.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">R = F  0.2</text>
+<text x="630.0" y="176.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">× 0 = 0</text>
+<text x="440.0" y="216.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">R = T  0.2</text>
+<text x="630.0" y="216.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">× 0.99 = 0.0495</text>
+<text x="440.0" y="256.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">R = F  0.8</text>
+<text x="630.0" y="256.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">× 0.9 = 0.18</text>
+<text x="440.0" y="296.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">R = T  0.2</text>
+<text x="630.0" y="296.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">× 0.9 = 0.045</text>
+<text x="440.0" y="336.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">R = F  0.8</text>
+<text x="630.0" y="336.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">× 0 = 0</text>
+<text x="240.0" y="76.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">S = T  0.1</text>
+<line x1="330.0" y1="72.0" x2="434.0" y2="52.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="330.0" y1="72.0" x2="434.0" y2="92.0" stroke="#6b7280" stroke-width="1"/>
+<text x="240.0" y="156.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">S = F  0.9</text>
+<line x1="330.0" y1="152.0" x2="434.0" y2="132.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="330.0" y1="152.0" x2="434.0" y2="172.0" stroke="#6b7280" stroke-width="1"/>
+<text x="240.0" y="236.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">S = T  0.5</text>
+<line x1="330.0" y1="232.0" x2="434.0" y2="212.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="330.0" y1="232.0" x2="434.0" y2="252.0" stroke="#6b7280" stroke-width="1"/>
+<text x="240.0" y="316.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">S = F  0.5</text>
+<line x1="330.0" y1="312.0" x2="434.0" y2="292.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="330.0" y1="312.0" x2="434.0" y2="332.0" stroke="#6b7280" stroke-width="1"/>
+<text x="60.0" y="116.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">C = T  0.5</text>
+<line x1="140.0" y1="112.0" x2="234.0" y2="72.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="140.0" y1="112.0" x2="234.0" y2="152.0" stroke="#6b7280" stroke-width="1"/>
+<text x="60.0" y="276.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">C = F  0.5</text>
+<line x1="140.0" y1="272.0" x2="234.0" y2="232.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="140.0" y1="272.0" x2="234.0" y2="312.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="630.0" y1="340.0" x2="780.0" y2="340.0" stroke="#1f2933" stroke-width="1"/>
+<text x="630.0" y="362.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">sum: P(W = T) = 0.6471</text>
+<text x="260.0" y="362.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">each path: multiply along it; then add all 8</text>
+</svg>

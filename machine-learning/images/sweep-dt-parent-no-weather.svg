@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img">
+<title>Splitting 5 rows (1 Cinema, 2 Tennis, 1 Stay In, 1 Shopping), Gini 0.72 on Weather. Weather = Sunny: 2 Tennis, Gini 0, weight 2/5; Weather = Rainy: 1 Stay In, Gini 0, weight 1/5; Weather = Windy: 1 Cinema, 1 Shopping, Gini 0.5, weight 2/5. Weighted Gini after the split is 0.2</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="230.0" y="40.0" width="59.0" height="34.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="260.0" y="62.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="290.0" y="40.0" width="119.0" height="34.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="350.0" y="62.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<rect x="410.0" y="40.0" width="59.0" height="34.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="440.0" y="62.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="470.0" y="40.0" width="59.0" height="34.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="500.0" y="62.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="380.0" y="32.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">before: 5 rows</text>
+<text x="380.0" y="94.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Gini = 0.72</text>
+<rect x="20.0" y="336.0" width="14.0" height="14.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="40.0" y="348.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Cinema</text>
+<rect x="98.0" y="336.0" width="14.0" height="14.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="118.0" y="348.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Tennis</text>
+<rect x="176.0" y="336.0" width="14.0" height="14.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="196.0" y="348.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Stay In</text>
+<rect x="262.0" y="336.0" width="14.0" height="14.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="282.0" y="348.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Shopping</text>
+<line x1="380.0" y1="102.0" x2="126.7" y2="144.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="126.7" y1="144.0" x2="136.3" y2="146.8" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="126.7" y1="144.0" x2="134.8" y2="138.2" stroke="#6b7280" stroke-width="1.5"/>
+<text x="126.7" y="162.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Weather = Sunny</text>
+<rect x="66.7" y="190.0" width="119.0" height="34.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="126.7" y="212.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<text x="126.7" y="182.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2 rows, weight 2/5</text>
+<text x="126.7" y="244.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Gini = 0</text>
+<line x1="380.0" y1="102.0" x2="380.0" y2="144.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="380.0" y1="144.0" x2="384.3" y2="135.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="380.0" y1="144.0" x2="375.7" y2="135.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="380.0" y="162.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Weather = Rainy</text>
+<rect x="350.0" y="190.0" width="59.0" height="34.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="380.0" y="212.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="380.0" y="182.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1 rows, weight 1/5</text>
+<text x="380.0" y="244.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Gini = 0</text>
+<line x1="380.0" y1="102.0" x2="633.3" y2="144.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="633.3" y1="144.0" x2="625.2" y2="138.2" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="633.3" y1="144.0" x2="623.7" y2="146.8" stroke="#6b7280" stroke-width="1.5"/>
+<text x="633.3" y="162.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Weather = Windy</text>
+<rect x="573.3" y="190.0" width="59.0" height="34.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="603.3" y="212.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="633.3" y="190.0" width="59.0" height="34.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.75"/>
+<text x="663.3" y="212.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="633.3" y="182.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2 rows, weight 2/5</text>
+<text x="633.3" y="244.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Gini = 0.5</text>
+<text x="380.0" y="296.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">weighted Gini after = 2/5 × 0 + 1/5 × 0 + 2/5 × 0.5 = 0.2</text>
+<text x="380.0" y="318.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">only the Windy group is still mixed</text>
+</svg>

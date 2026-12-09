@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 260" width="780" height="260" role="img">
+<title>A retraining pipeline as a DAG, the way an orchestrator such as Airflow runs it. Ingest new data, validate it, build features, train, then evaluate. If the new model beats the current one it is registered; if not, someone is alerted. A failed step is retried before the run is marked failed, and each step starts only when the steps before it have finished</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="100.0" width="100.0" height="44.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="70.0" y="127.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">ingest</text>
+<line x1="122.0" y1="122.0" x2="140.0" y2="122.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="140.0" y1="122.0" x2="131.0" y2="117.7" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="140.0" y1="122.0" x2="131.0" y2="126.3" stroke="#6b7280" stroke-width="1.6"/>
+<rect x="142.0" y="100.0" width="100.0" height="44.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="192.0" y="127.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">validate</text>
+<line x1="244.0" y1="122.0" x2="262.0" y2="122.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="262.0" y1="122.0" x2="253.0" y2="117.7" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="262.0" y1="122.0" x2="253.0" y2="126.3" stroke="#6b7280" stroke-width="1.6"/>
+<rect x="264.0" y="100.0" width="100.0" height="44.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="314.0" y="127.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">features</text>
+<line x1="366.0" y1="122.0" x2="384.0" y2="122.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="384.0" y1="122.0" x2="375.0" y2="117.7" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="384.0" y1="122.0" x2="375.0" y2="126.3" stroke="#6b7280" stroke-width="1.6"/>
+<rect x="386.0" y="100.0" width="100.0" height="44.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="436.0" y="127.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">train</text>
+<line x1="488.0" y1="122.0" x2="506.0" y2="122.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="506.0" y1="122.0" x2="497.0" y2="117.7" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="506.0" y1="122.0" x2="497.0" y2="126.3" stroke="#6b7280" stroke-width="1.6"/>
+<rect x="508.0" y="100.0" width="100.0" height="44.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="558.0" y="127.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">evaluate</text>
+<rect x="660.0" y="50.0" width="105.0" height="40.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="712.5" y="75.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">register</text>
+<rect x="660.0" y="150.0" width="105.0" height="40.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="712.5" y="175.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">alert</text>
+<line x1="610.0" y1="115.0" x2="658.0" y2="75.0" stroke="#059669" stroke-width="1.6"/>
+<line x1="658.0" y1="75.0" x2="648.3" y2="77.4" stroke="#059669" stroke-width="1.6"/>
+<line x1="658.0" y1="75.0" x2="653.9" y2="84.1" stroke="#059669" stroke-width="1.6"/>
+<line x1="610.0" y1="130.0" x2="658.0" y2="168.0" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="658.0" y1="168.0" x2="653.6" y2="159.0" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="658.0" y1="168.0" x2="648.2" y2="165.8" stroke="#dc2626" stroke-width="1.6"/>
+<text x="628.0" y="70.0" font-size="11.5" fill="#059669" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">better</text>
+<text x="628.0" y="182.0" font-size="11.5" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">worse</text>
+<path d="M 400 100 C 400 60 440 60 440 98" stroke="#6b7280" stroke-width="1.4" fill="none" stroke-dasharray="4 3"/>
+<text x="420.0" y="56.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">retry</text>
+<text x="390.0" y="232.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">scheduled (say, every night); each arrow is a dependency, so steps run in order</text>
+</svg>

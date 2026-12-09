@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" role="img">
+<title>One handwritten letter A, described three ways. Statistical: a few measured numbers, such as height, width and number of strokes, compared with each class's typical values. Structural: parts and rules, two slanted strokes meeting at the top joined by a flat one. Neural: the raw pixels go into a network whose learned weights output A; nobody writes the rules</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="30.0" width="235.0" height="240.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.06"/>
+<text x="137.0" y="56.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">statistical</text>
+<text x="137.0" y="76.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">numbers and probabilities</text>
+<rect x="275.0" y="30.0" width="235.0" height="240.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.06"/>
+<text x="392.0" y="56.0" font-size="15" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">structural</text>
+<text x="392.0" y="76.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">parts and rules</text>
+<rect x="530.0" y="30.0" width="235.0" height="240.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.06"/>
+<text x="647.0" y="56.0" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">neural</text>
+<text x="647.0" y="76.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">learned weights</text>
+<text x="45.0" y="116.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">height</text>
+<text x="230.0" y="116.0" font-size="13" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">5.1 cm</text>
+<text x="45.0" y="142.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">width</text>
+<text x="230.0" y="142.0" font-size="13" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">4.2 cm</text>
+<text x="45.0" y="168.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">strokes</text>
+<text x="230.0" y="168.0" font-size="13" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<text x="45.0" y="194.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">closed loops</text>
+<text x="230.0" y="194.0" font-size="13" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="137.0" y="240.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">closest to class A's averages</text>
+<path d="M 320 200 L 352 110 L 384 200" stroke="#f59e0b" stroke-width="4" fill="none"/>
+<line x1="334.0" y1="160.0" x2="370.0" y2="160.0" stroke="#f59e0b" stroke-width="4"/>
+<text x="448.0" y="130.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">/ and \ meet</text>
+<text x="448.0" y="148.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">at the top;</text>
+<text x="448.0" y="166.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">— in the middle</text>
+<text x="392.0" y="240.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the parts fit the rule for A</text>
+<rect x="545.0" y="110.0" width="10.0" height="10.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<rect x="556.0" y="110.0" width="10.0" height="10.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<rect x="567.0" y="110.0" width="10.0" height="10.0" fill="#7c3aed" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.8"/>
+<rect x="578.0" y="110.0" width="10.0" height="10.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<rect x="589.0" y="110.0" width="10.0" height="10.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<rect x="545.0" y="121.0" width="10.0" height="10.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<rect x="556.0" y="121.0" width="10.0" height="10.0" fill="#7c3aed" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.8"/>
+<rect x="567.0" y="121.0" width="10.0" height="10.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<rect x="578.0" y="121.0" width="10.0" height="10.0" fill="#7c3aed" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.8"/>
+<rect x="589.0" y="121.0" width="10.0" height="10.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<rect x="545.0" y="132.0" width="10.0" height="10.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<rect x="556.0" y="132.0" width="10.0" height="10.0" fill="#7c3aed" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.8"/>
+<rect x="567.0" y="132.0" width="10.0" height="10.0" fill="#7c3aed" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.8"/>
+<rect x="578.0" y="132.0" width="10.0" height="10.0" fill="#7c3aed" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.8"/>
+<rect x="589.0" y="132.0" width="10.0" height="10.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<rect x="545.0" y="143.0" width="10.0" height="10.0" fill="#7c3aed" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.8"/>
+<rect x="556.0" y="143.0" width="10.0" height="10.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<rect x="567.0" y="143.0" width="10.0" height="10.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<rect x="578.0" y="143.0" width="10.0" height="10.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<rect x="589.0" y="143.0" width="10.0" height="10.0" fill="#7c3aed" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.8"/>
+<rect x="545.0" y="154.0" width="10.0" height="10.0" fill="#7c3aed" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.8"/>
+<rect x="556.0" y="154.0" width="10.0" height="10.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<rect x="567.0" y="154.0" width="10.0" height="10.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<rect x="578.0" y="154.0" width="10.0" height="10.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<rect x="589.0" y="154.0" width="10.0" height="10.0" fill="#7c3aed" stroke="#e5e7eb" stroke-width="1" fill-opacity="0.8"/>
+<circle cx="640.0" cy="115.0" r="7" fill="#ede9fe" stroke="#7c3aed"/>
+<line x1="602.0" y1="138.0" x2="633.0" y2="115.0" stroke="#6b7280" stroke-width="0.8"/>
+<line x1="647.0" y1="115.0" x2="690.0" y2="137.0" stroke="#6b7280" stroke-width="0.8"/>
+<circle cx="640.0" cy="137.0" r="7" fill="#ede9fe" stroke="#7c3aed"/>
+<line x1="602.0" y1="138.0" x2="633.0" y2="137.0" stroke="#6b7280" stroke-width="0.8"/>
+<line x1="647.0" y1="137.0" x2="690.0" y2="137.0" stroke="#6b7280" stroke-width="0.8"/>
+<circle cx="640.0" cy="159.0" r="7" fill="#ede9fe" stroke="#7c3aed"/>
+<line x1="602.0" y1="138.0" x2="633.0" y2="159.0" stroke="#6b7280" stroke-width="0.8"/>
+<line x1="647.0" y1="159.0" x2="690.0" y2="137.0" stroke="#6b7280" stroke-width="0.8"/>
+<circle cx="697.0" cy="137.0" r="9" fill="#ede9fe" stroke="#7c3aed"/>
+<text x="728.0" y="142.0" font-size="16" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<text x="647.0" y="240.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">pixels in, A out; no rules</text>
+</svg>

@@ -35,6 +35,13 @@ Next: the two famous swarm methods.
 
 Notice the two feedback loops from part 1 doing exactly the jobs we gave them.
 
+## Seeing ants find the short path
+<!-- bite: 70fe8ddf-229d-45f5-87ab-1a2b2bdcaf9b -->
+
+![Ant colony optimisation, measured: 20 ants a step choose between a short path and one twice as long, in proportion to the pheromone on each. Each ant leaves pheromone, more on the short path because it gets back sooner, and 10% of all pheromone evaporates each step. The share choosing the short path starts at 0.50 and reaches 0.99 after 60 steps: positive feedback builds the short path, evaporation clears the long one](../images/sweep-sos-aco.svg)
+
+Measured: 20 ants a step choose between a short path and one twice as long, in proportion to the pheromone on each, and 10% of the pheromone evaporates each step. The share taking the short path starts at 0.5 and reaches 0.99. No ant ever compared the two paths.
+
 ## Applications in AI
 <!-- bite: 0f716b7b-5812-4a81-9a59-38c19cfe88e1 -->
 

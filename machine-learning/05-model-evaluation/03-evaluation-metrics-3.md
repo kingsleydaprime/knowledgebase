@@ -39,6 +39,13 @@ where:
 
 The goal is to minimize Log Loss, as a lower Log Loss shows higher prediction accuracy.
 
+## Seeing what log loss punishes
+<!-- bite: ff69c4a0-5dbc-4f55-82ea-a04a6857d12d -->
+
+![The log loss for one sample is minus the log of the probability the model gave the correct class. Confident and right, p = 0.9, costs 0.105. Unsure, p = 0.5, costs 0.693. Confident and wrong, giving the true class only 0.1, costs 2.303, and the cost grows without limit as p goes to 0](../images/sweep-log-loss.svg)
+
+Each sample costs $-\log(p)$, where $p$ is the probability the model gave the true class. Confident and right ($p = 0.9$) costs 0.105; unsure ($p = 0.5$) costs 0.693; confident and wrong ($p = 0.1$) costs 2.303, and the cost keeps climbing as $p$ falls towards 0.
+
 ## Worked example 1: log loss for three predictions
 <!-- bite: eb3edb56-41f5-445b-a59c-41429af4062d -->
 

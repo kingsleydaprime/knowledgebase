@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img">
+<title>Interpolating between two unit directions 90 degrees apart, a flat analogue of rotations. Straight-line interpolation (orange) cuts across the inside: its halfway point has length 0.71, not 1, and after renormalising its angles are 0, 18.4, 45, 71.6 and 90 degrees: uneven, so the turn speeds up and slows down. SLERP (blue) moves along the arc in even steps of 22.5 degrees</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="330.0" x2="80.0" y2="70.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="340.0" y1="330.0" x2="340.0" y2="70.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="80.0" y1="330.0" x2="340.0" y2="330.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="80.0" y1="70.0" x2="340.0" y2="70.0" stroke="#eef2f6" stroke-width="1"/>
+<path d="M 340.0 330.0 L 340.0 326.6 L 339.9 323.2 L 339.8 319.8 L 339.6 316.4 L 339.4 313.0 L 339.2 309.6 L 338.9 306.2 L 338.6 302.8 L 338.2 299.4 L 337.8 296.1 L 337.3 292.7 L 336.8 289.3 L 336.2 286.0 L 335.6 282.6 L 335.0 279.3 L 334.3 275.9 L 333.6 272.6 L 332.8 269.3 L 332.0 266.0 L 331.1 262.7 L 330.2 259.4 L 329.3 256.2 L 328.3 252.9 L 327.3 249.7 L 326.2 246.4 L 325.1 243.2 L 323.9 240.0 L 322.7 236.8 L 321.5 233.7 L 320.2 230.5 L 318.9 227.4 L 317.5 224.2 L 316.1 221.1 L 314.7 218.1 L 313.2 215.0 L 311.7 212.0 L 310.1 208.9 L 308.5 205.9 L 306.8 203.0 L 305.2 200.0 L 303.4 197.1 L 301.7 194.2 L 299.9 191.3 L 298.1 188.4 L 296.2 185.6 L 294.3 182.7 L 292.3 179.9 L 290.3 177.2 L 288.3 174.4 L 286.3 171.7 L 284.2 169.0 L 282.1 166.4 L 279.9 163.7 L 277.7 161.1 L 275.5 158.6 L 273.2 156.0 L 270.9 153.5 L 268.6 151.0 L 266.2 148.6 L 263.8 146.2 L 261.4 143.8 L 259.0 141.4 L 256.5 139.1 L 254.0 136.8 L 251.4 134.5 L 248.9 132.3 L 246.3 130.1 L 243.6 127.9 L 241.0 125.8 L 238.3 123.7 L 235.6 121.7 L 232.8 119.7 L 230.1 117.7 L 227.3 115.7 L 224.4 113.8 L 221.6 111.9 L 218.7 110.1 L 215.8 108.3 L 212.9 106.6 L 210.0 104.8 L 207.0 103.2 L 204.1 101.5 L 201.1 99.9 L 198.0 98.3 L 195.0 96.8 L 191.9 95.3 L 188.9 93.9 L 185.8 92.5 L 182.6 91.1 L 179.5 89.8 L 176.3 88.5 L 173.2 87.3 L 170.0 86.1 L 166.8 84.9 L 163.6 83.8 L 160.3 82.7 L 157.1 81.7 L 153.8 80.7 L 150.6 79.8 L 147.3 78.9 L 144.0 78.0 L 140.7 77.2 L 137.4 76.4 L 134.1 75.7 L 130.7 75.0 L 127.4 74.4 L 124.0 73.8 L 120.7 73.2 L 117.3 72.7 L 113.9 72.2 L 110.6 71.8 L 107.2 71.4 L 103.8 71.1 L 100.4 70.8 L 97.0 70.6 L 93.6 70.4 L 90.2 70.2 L 86.8 70.1 L 83.4 70.0 L 80.0 70.0" stroke="#e5e7eb" stroke-width="2" fill="none"/>
+<line x1="340.0" y1="330.0" x2="80.0" y2="70.0" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="340.0" cy="330.0" r="5" fill="#f59e0b" stroke="none"/>
+<line x1="80.0" y1="330.0" x2="340.0" y2="330.0" stroke="#f59e0b" stroke-width="1" stroke-dasharray="2 3"/>
+<circle cx="275.0" cy="265.0" r="5" fill="#f59e0b" stroke="none"/>
+<line x1="80.0" y1="330.0" x2="326.7" y2="247.9" stroke="#f59e0b" stroke-width="1" stroke-dasharray="2 3"/>
+<circle cx="210.0" cy="200.0" r="5" fill="#f59e0b" stroke="none"/>
+<line x1="80.0" y1="330.0" x2="263.8" y2="146.2" stroke="#f59e0b" stroke-width="1" stroke-dasharray="2 3"/>
+<circle cx="145.0" cy="135.0" r="5" fill="#f59e0b" stroke="none"/>
+<line x1="80.0" y1="330.0" x2="162.1" y2="83.3" stroke="#f59e0b" stroke-width="1" stroke-dasharray="2 3"/>
+<circle cx="80.0" cy="70.0" r="5" fill="#f59e0b" stroke="none"/>
+<line x1="80.0" y1="330.0" x2="80.0" y2="70.0" stroke="#f59e0b" stroke-width="1" stroke-dasharray="2 3"/>
+<circle cx="340.0" cy="330.0" r="6" fill="#2563eb" stroke="none"/>
+<text x="348.0" y="326.0" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0°</text>
+<circle cx="320.2" cy="230.5" r="6" fill="#2563eb" stroke="none"/>
+<text x="328.2" y="226.5" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">22.5°</text>
+<circle cx="263.8" cy="146.2" r="6" fill="#2563eb" stroke="none"/>
+<text x="271.8" y="142.2" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">45°</text>
+<circle cx="179.5" cy="89.8" r="6" fill="#2563eb" stroke="none"/>
+<text x="187.5" y="85.8" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">67.5°</text>
+<circle cx="80.0" cy="70.0" r="6" fill="#2563eb" stroke="none"/>
+<text x="88.0" y="66.0" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">90°</text>
+<circle cx="80.0" cy="330.0" r="4.5" fill="#1f2933" stroke="none"/>
+<text x="200.0" y="204.0" font-size="12" fill="#f59e0b" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">lerp halfway: length 0.71</text>
+<text x="348.0" y="346.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">q₀</text>
+<text x="70.0" y="74.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">q₁</text>
+<text x="470.0" y="70.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">SLERP angles: 0, 22.5, 45, 67.5, 90</text>
+<text x="470.0" y="92.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">even steps: constant turning speed</text>
+<text x="470.0" y="132.0" font-size="12.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">lerp angles: 0, 18.4, 45, 71.6, 90</text>
+<text x="470.0" y="154.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">uneven, and shorter than 1 in the middle</text>
+<text x="470.0" y="200.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">for real quaternions: check q₀·q₁ first;</text>
+<text x="470.0" y="218.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">if negative, negate one, or it goes</text>
+<text x="470.0" y="236.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the long way round</text>
+</svg>

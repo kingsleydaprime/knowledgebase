@@ -172,6 +172,13 @@ But what is α in these two formulas?
 
 Here α (alpha) is the **learning rate**, a small number such as 0.1 that controls how big each move is.
 
+## Seeing what α does
+<!-- bite: d584d978-6f4b-476a-b891-7d1add5d5207 -->
+
+![How the learning rate alpha sizes an LVQ move. The prototype w (2, 2) and a training point x (4, 3). Same class: w moves the fraction alpha of the way towards x: to (2.2, 2.1) with alpha 0.1, to (3, 2.5) with alpha 0.5, and all the way to x with alpha 1. Different class: it moves the same fraction away; with alpha 0.5, to (1, 1.5)](../images/sweep-lvq-alpha.svg)
+
+The prototype $w = (2, 2)$ and a training point $x = (4, 3)$. Same class: $w$ moves the fraction $\alpha$ of the way to $x$, to $(2.2, 2.1)$ with $\alpha = 0.1$ and to $(3, 2.5)$ with $\alpha = 0.5$. Different class: the same fraction away, to $(1, 1.5)$ with $\alpha = 0.5$.
+
 ## Worked example 1: the winner moves closer
 <!-- bite: 0ac82ca5-2f2b-4b6d-aa3b-3fba4d7c2631 -->
 

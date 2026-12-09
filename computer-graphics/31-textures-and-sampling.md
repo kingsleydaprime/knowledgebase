@@ -145,6 +145,13 @@ $$\text{fBm}(x) = \sum_{i} \frac{1}{2^i}\,\text{noise}(2^i x)$$
 
 **This single construction produces convincing terrain, clouds and turbulence**, and it's why it's ubiquitous.
 
+## Seeing fBm built from octaves
+<!-- bite: 8e647dd0-20f2-4dc0-a82a-6ab214bb96fe -->
+
+![Fractal Brownian motion from four octaves of one noise function. Octave 0 has amplitude 1 and slow wiggles; each next octave doubles the frequency and halves the amplitude: 0.5, 0.25, 0.125. Added together they make a rough, natural-looking profile, like a hillside: big shapes from the first octave, fine detail from the last. The sum can never exceed 1 + 0.5 + 0.25 + 0.125 = 1.875](images/sweep-fbm-octaves.svg)
+
+Four octaves of one noise function, each with double the frequency and half the amplitude. The sum keeps the big shapes of octave 0 and the fine detail of octave 3, and can never go beyond $1 + 0.5 + 0.25 + 0.125 = 1.875$.
+
 ## Procedural textures: advantages and costs
 <!-- bite: 4aee50b4-cac8-4add-b9ed-dd35faff3c8b -->
 

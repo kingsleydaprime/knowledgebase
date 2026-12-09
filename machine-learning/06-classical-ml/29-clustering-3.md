@@ -111,6 +111,13 @@ km = KMeans(n_clusters=3, n_init=10, random_state=0).fit(X)
 print(silhouette_score(X, km.labels_))
 ```
 
+## Seeing the two silhouettes
+<!-- bite: b031fba9-cd87-4f5b-beae-545168a9a67a -->
+
+![Silhouette, worked by hand. For each point, a is the average distance to its own cluster and b the average distance to the nearest other cluster. Point 1: a = 2, b = 5, so s = (5 − 2) / 5 = 0.6: much closer to its own cluster. Point 2: a = 4, b = 3, so s = (3 − 4) / 4 = −0.25: closer to the other cluster, probably in the wrong one. The scale runs from −1 (wrong cluster) through 0 (on the border) to 1](../images/sweep-km-silhouette-cases.svg)
+
+The two points above. Point 1 is far nearer its own cluster ($a = 2$) than the other ($b = 5$): 0.6. Point 2 is nearer the other cluster: $-0.25$, so it is probably in the wrong one.
+
 ## Silhouette from raw points
 <!-- bite: 0f76e52e-fb55-4268-84fd-35d92441a38f -->
 

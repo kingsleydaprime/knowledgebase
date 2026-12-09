@@ -73,6 +73,13 @@ Look at the word "free". It appears in all three spam emails and in none of the 
 
 But a computer can't count clues in a sentence until the sentence is numbers. That is the next step.
 
+## Seeing the six emails
+<!-- bite: d920f774-dffe-4cdd-8a03-9311fea65810 -->
+
+![The six training emails sorted by class. The three spam emails each contain the word free; none of the three normal emails does. Each email has 5 words, so each class holds 15 words, and the six emails use 27 different words between them](../images/sweep-nb2-dataset.svg)
+
+The same six emails, sorted by class. "Free" is in every spam email and in no normal one. Each class has 15 words, and the six emails use 27 different words between them.
+
 ## Bag of words: turning text into numbers
 <!-- bite: 8ea80bbe-aeee-4f8a-8b08-d926d349756c -->
 
@@ -86,6 +93,13 @@ To turn text into numbers, we list the vocabulary as columns and count how many 
 Each message becomes one row of counts. "Win" is also in the vocabulary; it just isn't shown here.
 
 For our six emails, the vocabulary has **27 different words**, so every email becomes a row of 27 counts. Every email has 5 words, so the three spam emails hold **15 words** in total, and so do the three normal ones. Remember these three numbers, 27, 15 and 15. We'll use them in every probability we work out.
+
+## Seeing a bag of words
+<!-- bite: a9706d46-f7fd-4b12-8bbc-1b695fce3ff6 -->
+
+![Bag of words, stage by stage. The phrase Win free cash is split into its words, then each word adds 1 to its own column, giving the row 1, 1, 1, 0, 0 for win, free, cash, meeting, tomorrow. The phrase Meeting tomorrow gives 0, 0, 0, 1, 1. With the full vocabulary every email becomes a row of 27 counts](../images/sweep-nb2-bag-of-words.svg)
+
+One phrase at a time: split it into words, then add 1 to each word's column. "Win free cash" becomes 1, 1, 1, 0, 0 and "Meeting tomorrow" becomes 0, 0, 0, 1, 1. The order of the words is lost; only the counts stay.
 
 ## Check your understanding
 <!-- bite: 14edf27e-f10a-4548-8d7c-64c236190cd4 -->

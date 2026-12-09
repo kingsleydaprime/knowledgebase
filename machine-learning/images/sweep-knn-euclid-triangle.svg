@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img">
+<title>The straight-line distance from the new point q (3, 3) to a training point p (6, 5). Across, the difference is 3; up, it is 2. Square them, 9 and 4, add, 13, and take the square root: 3.61. It is Pythagoras on the two features</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="300.0" x2="430.0" y2="300.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="70.0" y1="300.0" x2="70.0" y2="60.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="70.0" y="316.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="300.0" x2="70.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="115.0" y="316.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="115.0" y1="300.0" x2="115.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="160.0" y="316.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="160.0" y1="300.0" x2="160.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="205.0" y="316.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="205.0" y1="300.0" x2="205.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="250.0" y="316.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="250.0" y1="300.0" x2="250.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="295.0" y="316.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="295.0" y1="300.0" x2="295.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="340.0" y="316.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="340.0" y1="300.0" x2="340.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="385.0" y="316.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="385.0" y1="300.0" x2="385.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="430.0" y="316.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="430.0" y1="300.0" x2="430.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="304.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="300.0" x2="430.0" y2="300.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="264.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="70.0" y1="260.0" x2="430.0" y2="260.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="224.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="70.0" y1="220.0" x2="430.0" y2="220.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="184.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="70.0" y1="180.0" x2="430.0" y2="180.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="144.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="70.0" y1="140.0" x2="430.0" y2="140.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="104.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="70.0" y1="100.0" x2="430.0" y2="100.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="64.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="70.0" y1="60.0" x2="430.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="205.0" y1="180.0" x2="340.0" y2="180.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="340.0" y1="180.0" x2="340.0" y2="100.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="205.0" y1="180.0" x2="340.0" y2="100.0" stroke="#059669" stroke-width="3.5"/>
+<circle cx="205.0" cy="180.0" r="6" fill="#1f2933" stroke="none"/>
+<text x="197.0" y="198.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">q (3, 3), new</text>
+<circle cx="340.0" cy="100.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="348.0" y="92.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">p (6, 5)</text>
+<text x="272.5" y="198.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">6 − 3 = 3</text>
+<text x="348.0" y="144.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">5 − 3 = 2</text>
+<text x="262.5" y="134.0" font-size="13" fill="#059669" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">d = 3.61</text>
+<text x="580.0" y="100.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">d = √((6 − 3)² + (5 − 3)²)</text>
+<text x="580.0" y="126.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">= √(9 + 4) = √13 = 3.61</text>
+</svg>

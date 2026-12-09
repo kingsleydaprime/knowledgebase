@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 280" width="780" height="280" role="img">
+<title>Bag of words, stage by stage. The phrase Win free cash is split into its words, then each word adds 1 to its own column, giving the row 1, 1, 1, 0, 0 for win, free, cash, meeting, tomorrow. The phrase Meeting tomorrow gives 0, 0, 0, 1, 1. With the full vocabulary every email becomes a row of 27 counts</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="90.0" y="45.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the phrase</text>
+<text x="270.0" y="45.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">its words</text>
+<text x="560.0" y="45.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">one count per vocabulary word</text>
+<text x="433.0" y="75.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">win</text>
+<text x="489.0" y="75.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">free</text>
+<text x="545.0" y="75.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">cash</text>
+<text x="601.0" y="75.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">meeting</text>
+<text x="657.0" y="75.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">tomorrow</text>
+<text x="696.0" y="75.0" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">+22 more</text>
+<rect x="20.0" y="95.0" width="150.0" height="44.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="95.0" y="122.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">"Win free cash"</text>
+<line x1="174.0" y1="117.0" x2="200.0" y2="117.0" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="200.0" y1="117.0" x2="191.0" y2="112.7" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="200.0" y1="117.0" x2="191.0" y2="121.3" stroke="#6b7280" stroke-width="1.4"/>
+<rect x="206.0" y="104.0" width="37.0" height="26.0" fill="#e5e7eb" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="224.5" y="122.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">win</text>
+<rect x="249.0" y="104.0" width="46.0" height="26.0" fill="#e5e7eb" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="272.0" y="122.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">free</text>
+<rect x="301.0" y="104.0" width="46.0" height="26.0" fill="#e5e7eb" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="324.0" y="122.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cash</text>
+<line x1="380.0" y1="117.0" x2="404.0" y2="117.0" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="404.0" y1="117.0" x2="395.0" y2="112.7" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="404.0" y1="117.0" x2="395.0" y2="121.3" stroke="#6b7280" stroke-width="1.4"/>
+<rect x="410.0" y="99.0" width="46.0" height="36.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.25"/>
+<text x="433.0" y="123.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="466.0" y="99.0" width="46.0" height="36.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.25"/>
+<text x="489.0" y="123.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="522.0" y="99.0" width="46.0" height="36.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.25"/>
+<text x="545.0" y="123.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="578.0" y="99.0" width="46.0" height="36.0" fill="#ffffff" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<text x="601.0" y="123.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<rect x="634.0" y="99.0" width="46.0" height="36.0" fill="#ffffff" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<text x="657.0" y="123.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<text x="696.0" y="123.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0 … 0</text>
+<rect x="20.0" y="175.0" width="150.0" height="44.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="95.0" y="202.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">"Meeting tomorrow"</text>
+<line x1="174.0" y1="197.0" x2="200.0" y2="197.0" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="200.0" y1="197.0" x2="191.0" y2="192.7" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="200.0" y1="197.0" x2="191.0" y2="201.3" stroke="#6b7280" stroke-width="1.4"/>
+<rect x="206.0" y="184.0" width="73.0" height="26.0" fill="#e5e7eb" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="242.5" y="202.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">meeting</text>
+<rect x="285.0" y="184.0" width="82.0" height="26.0" fill="#e5e7eb" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="326.0" y="202.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">tomorrow</text>
+<line x1="380.0" y1="197.0" x2="404.0" y2="197.0" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="404.0" y1="197.0" x2="395.0" y2="192.7" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="404.0" y1="197.0" x2="395.0" y2="201.3" stroke="#6b7280" stroke-width="1.4"/>
+<rect x="410.0" y="179.0" width="46.0" height="36.0" fill="#ffffff" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<text x="433.0" y="203.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<rect x="466.0" y="179.0" width="46.0" height="36.0" fill="#ffffff" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<text x="489.0" y="203.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<rect x="522.0" y="179.0" width="46.0" height="36.0" fill="#ffffff" stroke="#2563eb" stroke-width="1.2" fill-opacity="1"/>
+<text x="545.0" y="203.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<rect x="578.0" y="179.0" width="46.0" height="36.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.25"/>
+<text x="601.0" y="203.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="634.0" y="179.0" width="46.0" height="36.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.25"/>
+<text x="657.0" y="203.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="696.0" y="203.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0 … 0</text>
+<text x="390.0" y="262.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">six emails become 6 rows × 27 columns of counts: the word order is thrown away, only the counts stay</text>
+</svg>

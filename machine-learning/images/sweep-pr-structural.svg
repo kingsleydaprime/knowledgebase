@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img">
+<title>A structural model sees a pattern as parts and how they fit. The letter A is three primitives, two slanted strokes and one flat stroke, with rules: the slanted strokes meet at the top, and the flat stroke joins them in the middle. A house is a triangle above a square, sharing its top edge. Recognising means finding the parts and checking the rules</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 60 230 L 110 60 L 160 230" stroke="#1f2933" stroke-width="6" fill="none"/>
+<line x1="82.0" y1="160.0" x2="138.0" y2="160.0" stroke="#1f2933" stroke-width="6"/>
+<text x="110.0" y="262.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the letter A</text>
+<line x1="180.0" y1="150.0" x2="220.0" y2="150.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="220.0" y1="150.0" x2="211.0" y2="145.7" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="220.0" y1="150.0" x2="211.0" y2="154.3" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="240.0" y1="120.0" x2="262.0" y2="60.0" stroke="#2563eb" stroke-width="5"/>
+<text x="251.0" y="140.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">stroke /</text>
+<line x1="300.0" y1="60.0" x2="322.0" y2="120.0" stroke="#f59e0b" stroke-width="5"/>
+<text x="311.0" y="140.0" font-size="11.5" fill="#f59e0b" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">stroke \</text>
+<line x1="350.0" y1="90.0" x2="390.0" y2="90.0" stroke="#059669" stroke-width="5"/>
+<text x="370.0" y="112.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">stroke —</text>
+<text x="320.0" y="180.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">/ and \ meet at the top</text>
+<text x="320.0" y="198.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">— joins them in the middle</text>
+<text x="320.0" y="236.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">parts + rules = A</text>
+<path d="M 520 130 L 590 70 L 660 130 Z" stroke="#f59e0b" stroke-width="3" fill="#fef3c7"/>
+<rect x="530.0" y="130.0" width="120.0" height="90.0" fill="#dbeafe" stroke="#2563eb" stroke-width="3" fill-opacity="1"/>
+<text x="590.0" y="252.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a house: a triangle above</text>
+<text x="590.0" y="270.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a square, sharing its top edge</text>
+<line x1="450.0" y1="40.0" x2="450.0" y2="280.0" stroke="#e5e7eb" stroke-width="1.5"/>
+</svg>

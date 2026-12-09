@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img">
+<title>Rotating the triangle (3, 2), (5, 2), (3, 5) by 60 degrees about the pivot (3, 2), one matrix at a time, reading M = T(3, 2) R(60) T(-3, -2) from right to left. Step 1, T(-3, -2): the pivot moves to the origin, giving (0, 0), (2, 0), (0, 3). Step 2, R(60): rotate about the origin, giving (0, 0), (1, 1.73), (-2.6, 1.5). Step 3, T(3, 2): move back, giving (3, 2), (4, 3.73), (0.4, 3.5). The pivot never moves</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="30.0" y1="290.0" x2="30.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="58.0" y1="290.0" x2="58.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="86.0" y1="290.0" x2="86.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="114.0" y1="290.0" x2="114.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="142.0" y1="290.0" x2="142.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="170.0" y1="290.0" x2="170.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="198.0" y1="290.0" x2="198.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="226.0" y1="290.0" x2="226.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="254.0" y1="290.0" x2="254.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="30.0" y1="290.0" x2="254.0" y2="290.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="30.0" y1="262.0" x2="254.0" y2="262.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="30.0" y1="234.0" x2="254.0" y2="234.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="30.0" y1="206.0" x2="254.0" y2="206.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="30.0" y1="178.0" x2="254.0" y2="178.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="30.0" y1="150.0" x2="254.0" y2="150.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="30.0" y1="122.0" x2="254.0" y2="122.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="30.0" y1="94.0" x2="254.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="30.0" y1="262.0" x2="254.0" y2="262.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="114.0" y1="290.0" x2="114.0" y2="94.0" stroke="#6b7280" stroke-width="1.2"/>
+<text x="135.0" y="30.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1. T(−3, −2): pivot to origin</text>
+<path d="M 198.0 206.0 L 254.0 206.0 L 198.0 122.0 Z" stroke="#6b7280" stroke-width="1.5" fill="#e5e7eb" stroke-dasharray="4 3"/>
+<path d="M 114.0 262.0 L 170.0 262.0 L 114.0 178.0 Z" stroke="#2563eb" stroke-width="2.5" fill="#2563eb33"/>
+<circle cx="114.0" cy="262.0" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="170.0" cy="262.0" r="3.5" fill="#2563eb" stroke="none"/>
+<circle cx="114.0" cy="178.0" r="3.5" fill="#2563eb" stroke="none"/>
+<text x="170.0" y="252.0" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">(2, 0)</text>
+<text x="110.0" y="170.0" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">(0, 3)</text>
+<line x1="280.0" y1="290.0" x2="280.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="308.0" y1="290.0" x2="308.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="336.0" y1="290.0" x2="336.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="364.0" y1="290.0" x2="364.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="392.0" y1="290.0" x2="392.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="420.0" y1="290.0" x2="420.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="448.0" y1="290.0" x2="448.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="476.0" y1="290.0" x2="476.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="504.0" y1="290.0" x2="504.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="280.0" y1="290.0" x2="504.0" y2="290.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="280.0" y1="262.0" x2="504.0" y2="262.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="280.0" y1="234.0" x2="504.0" y2="234.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="280.0" y1="206.0" x2="504.0" y2="206.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="280.0" y1="178.0" x2="504.0" y2="178.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="280.0" y1="150.0" x2="504.0" y2="150.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="280.0" y1="122.0" x2="504.0" y2="122.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="280.0" y1="94.0" x2="504.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="280.0" y1="262.0" x2="504.0" y2="262.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="364.0" y1="290.0" x2="364.0" y2="94.0" stroke="#6b7280" stroke-width="1.2"/>
+<text x="385.0" y="30.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2. R(60°) about the origin</text>
+<path d="M 364.0 262.0 L 420.0 262.0 L 364.0 178.0 Z" stroke="#6b7280" stroke-width="1.5" fill="#e5e7eb" stroke-dasharray="4 3"/>
+<path d="M 364.0 262.0 L 392.0 213.5 L 291.3 220.0 Z" stroke="#2563eb" stroke-width="2.5" fill="#2563eb33"/>
+<circle cx="364.0" cy="262.0" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="392.0" cy="213.5" r="3.5" fill="#2563eb" stroke="none"/>
+<circle cx="291.3" cy="220.0" r="3.5" fill="#2563eb" stroke="none"/>
+<text x="392.0" y="203.5" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">(1, 1.73)</text>
+<text x="287.3" y="212.0" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">(-2.6, 1.5)</text>
+<line x1="530.0" y1="290.0" x2="530.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="558.0" y1="290.0" x2="558.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="586.0" y1="290.0" x2="586.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="614.0" y1="290.0" x2="614.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="642.0" y1="290.0" x2="642.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="670.0" y1="290.0" x2="670.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="698.0" y1="290.0" x2="698.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="726.0" y1="290.0" x2="726.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="754.0" y1="290.0" x2="754.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="530.0" y1="290.0" x2="754.0" y2="290.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="530.0" y1="262.0" x2="754.0" y2="262.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="530.0" y1="234.0" x2="754.0" y2="234.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="530.0" y1="206.0" x2="754.0" y2="206.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="530.0" y1="178.0" x2="754.0" y2="178.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="530.0" y1="150.0" x2="754.0" y2="150.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="530.0" y1="122.0" x2="754.0" y2="122.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="530.0" y1="94.0" x2="754.0" y2="94.0" stroke="#eef2f6" stroke-width="1"/>
+<line x1="530.0" y1="262.0" x2="754.0" y2="262.0" stroke="#6b7280" stroke-width="1.2"/>
+<line x1="614.0" y1="290.0" x2="614.0" y2="94.0" stroke="#6b7280" stroke-width="1.2"/>
+<text x="635.0" y="30.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3. T(3, 2): move back</text>
+<path d="M 614.0 262.0 L 642.0 213.5 L 541.3 220.0 Z" stroke="#6b7280" stroke-width="1.5" fill="#e5e7eb" stroke-dasharray="4 3"/>
+<path d="M 698.0 206.0 L 726.0 157.5 L 625.3 164.0 Z" stroke="#2563eb" stroke-width="2.5" fill="#2563eb33"/>
+<circle cx="698.0" cy="206.0" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="726.0" cy="157.5" r="3.5" fill="#2563eb" stroke="none"/>
+<circle cx="625.3" cy="164.0" r="3.5" fill="#2563eb" stroke="none"/>
+<text x="726.0" y="147.5" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">(4, 3.73)</text>
+<text x="621.3" y="156.0" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">(0.4, 3.5)</text>
+<text x="380.0" y="318.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">M = T(3, 2) · R(60°) · T(−3, −2): applied right to left</text>
+</svg>

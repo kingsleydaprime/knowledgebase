@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img">
+<title>Entropy of a two-class set against the share of Yes. It is 0 when every row is the same class, rises to its highest, 1, when the classes are half and half, and is 0.811 for a 3 to 1 split. The curve is the same either side: 1 Yes to 3 No is as mixed as 3 Yes to 1 No</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="310.0" x2="470.0" y2="310.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="70.0" y1="310.0" x2="70.0" y2="60.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="70.0" y="326.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="310.0" x2="70.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="170.0" y="326.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.25</text>
+<line x1="170.0" y1="310.0" x2="170.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="270.0" y="326.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="270.0" y1="310.0" x2="270.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="370.0" y="326.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.75</text>
+<line x1="370.0" y1="310.0" x2="370.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="470.0" y="326.0" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="470.0" y1="310.0" x2="470.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="314.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="310.0" x2="470.0" y2="310.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="195.0" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="70.0" y1="191.0" x2="470.0" y2="191.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="75.9" font-size="10.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="70.0" y1="71.9" x2="470.0" y2="71.9" stroke="#eef2f6" stroke-width="1"/>
+<text x="270.0" y="346.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">share of Yes</text>
+<text x="60.0" y="48.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">entropy</text>
+<path d="M 70.0 310.0 L 72.0 299.2 L 74.0 290.8 L 76.0 283.2 L 78.0 276.3 L 80.0 269.8 L 82.0 263.7 L 84.0 257.9 L 86.0 252.3 L 88.0 247.0 L 90.0 241.8 L 92.0 236.8 L 94.0 232.0 L 96.0 227.4 L 98.0 222.9 L 100.0 218.5 L 102.0 214.2 L 104.0 210.1 L 106.0 206.1 L 108.0 202.2 L 110.0 198.3 L 112.0 194.6 L 114.0 191.0 L 116.0 187.4 L 118.0 184.0 L 120.0 180.6 L 122.0 177.3 L 124.0 174.0 L 126.0 170.9 L 128.0 167.8 L 130.0 164.8 L 132.0 161.9 L 134.0 159.0 L 136.0 156.2 L 138.0 153.4 L 140.0 150.7 L 142.0 148.1 L 144.0 145.5 L 146.0 143.0 L 148.0 140.5 L 150.0 138.1 L 152.0 135.8 L 154.0 133.5 L 156.0 131.2 L 158.0 129.0 L 160.0 126.9 L 162.0 124.8 L 164.0 122.7 L 166.0 120.7 L 168.0 118.7 L 170.0 116.8 L 172.0 115.0 L 174.0 113.2 L 176.0 111.4 L 178.0 109.7 L 180.0 108.0 L 182.0 106.3 L 184.0 104.7 L 186.0 103.2 L 188.0 101.6 L 190.0 100.2 L 192.0 98.7 L 194.0 97.3 L 196.0 96.0 L 198.0 94.7 L 200.0 93.4 L 202.0 92.2 L 204.0 91.0 L 206.0 89.8 L 208.0 88.7 L 210.0 87.6 L 212.0 86.6 L 214.0 85.6 L 216.0 84.6 L 218.0 83.6 L 220.0 82.8 L 222.0 81.9 L 224.0 81.1 L 226.0 80.3 L 228.0 79.5 L 230.0 78.8 L 232.0 78.1 L 234.0 77.5 L 236.0 76.9 L 238.0 76.3 L 240.0 75.8 L 242.0 75.3 L 244.0 74.8 L 246.0 74.4 L 248.0 74.0 L 250.0 73.6 L 252.0 73.3 L 254.0 73.0 L 256.0 72.7 L 258.0 72.5 L 260.0 72.3 L 262.0 72.2 L 264.0 72.1 L 266.0 72.0 L 268.0 71.9 L 270.0 71.9 L 272.0 71.9 L 274.0 72.0 L 276.0 72.1 L 278.0 72.2 L 280.0 72.3 L 282.0 72.5 L 284.0 72.7 L 286.0 73.0 L 288.0 73.3 L 290.0 73.6 L 292.0 74.0 L 294.0 74.4 L 296.0 74.8 L 298.0 75.3 L 300.0 75.8 L 302.0 76.3 L 304.0 76.9 L 306.0 77.5 L 308.0 78.1 L 310.0 78.8 L 312.0 79.5 L 314.0 80.3 L 316.0 81.1 L 318.0 81.9 L 320.0 82.8 L 322.0 83.6 L 324.0 84.6 L 326.0 85.6 L 328.0 86.6 L 330.0 87.6 L 332.0 88.7 L 334.0 89.8 L 336.0 91.0 L 338.0 92.2 L 340.0 93.4 L 342.0 94.7 L 344.0 96.0 L 346.0 97.3 L 348.0 98.7 L 350.0 100.2 L 352.0 101.6 L 354.0 103.2 L 356.0 104.7 L 358.0 106.3 L 360.0 108.0 L 362.0 109.7 L 364.0 111.4 L 366.0 113.2 L 368.0 115.0 L 370.0 116.8 L 372.0 118.7 L 374.0 120.7 L 376.0 122.7 L 378.0 124.8 L 380.0 126.9 L 382.0 129.0 L 384.0 131.2 L 386.0 133.5 L 388.0 135.8 L 390.0 138.1 L 392.0 140.5 L 394.0 143.0 L 396.0 145.5 L 398.0 148.1 L 400.0 150.7 L 402.0 153.4 L 404.0 156.2 L 406.0 159.0 L 408.0 161.9 L 410.0 164.8 L 412.0 167.8 L 414.0 170.9 L 416.0 174.0 L 418.0 177.3 L 420.0 180.6 L 422.0 184.0 L 424.0 187.4 L 426.0 191.0 L 428.0 194.6 L 430.0 198.3 L 432.0 202.2 L 434.0 206.1 L 436.0 210.1 L 438.0 214.2 L 440.0 218.5 L 442.0 222.9 L 444.0 227.4 L 446.0 232.0 L 448.0 236.8 L 450.0 241.8 L 452.0 247.0 L 454.0 252.3 L 456.0 257.9 L 458.0 263.7 L 460.0 269.8 L 462.0 276.3 L 464.0 283.2 L 466.0 290.8 L 468.0 299.2 L 470.0 310.0" stroke="#2563eb" stroke-width="3" fill="none"/>
+<circle cx="470.0" cy="310.0" r="6" fill="#f59e0b" stroke="none"/>
+<text x="462.0" y="300.0" font-size="12.5" fill="#f59e0b" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">pure: 0</text>
+<circle cx="370.0" cy="116.9" r="6" fill="#f59e0b" stroke="none"/>
+<text x="378.0" y="106.9" font-size="12.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">3 to 1: 0.811</text>
+<circle cx="270.0" cy="71.9" r="6" fill="#f59e0b" stroke="none"/>
+<text x="278.0" y="61.9" font-size="12.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">half and half: 1</text>
+<text x="600.0" y="90.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Entropy(S) = −Σ P_c log₂ P_c</text>
+<text x="600.0" y="130.0" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0: pure, nothing to sort</text>
+<text x="600.0" y="154.0" font-size="12.5" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1: as mixed as two classes get</text>
+</svg>
