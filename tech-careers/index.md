@@ -86,7 +86,7 @@ These lessons don't teach the skills themselves. Each skill is taught once, in i
 
 ## About this course
 
-- **Status (2026-12-09):** planned. All 24 lessons are stubs ("Coming soon" on EruditeMe) and get written one by one.
+- **Status (2026-12-09):** lessons 01 and 02 written as the pilot, with checked sources and pictures from `scripts/diagrams/careers.py`; 03–24 are stubs ("Coming soon" on EruditeMe) and get written once the pilot's shape is agreed.
 - **Where it came from:** a YouTube video on which tech jobs will do well in the age of AI (the transcript is kept locally, not in the vault). The lessons cite the reports the video drew on, not the video: the World Economic Forum *Future of Jobs Report*, Indeed Hiring Lab, the US Bureau of Labor Statistics, McKinsey, Goldman Sachs, Deloitte, CompTIA and LinkedIn. Every figure gets checked against its report before it goes in a lesson.
 - **Extra roles:** mobile, game, embedded and mechatronics, and systems engineering were added to the video's list because the vault already teaches them.
 - **Not lived experience:** the author is changing careers into tech, so the industry details are reported from sources, not from working in each job.

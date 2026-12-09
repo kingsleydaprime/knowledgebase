@@ -1,0 +1,123 @@
+<svg role="img" width="607pt" height="416pt"
+ viewBox="0.00 0.00 607.00 416.00" xmlns="http://www.w3.org/2000/svg">
+<title>Three ways in: straight into a starter job, through two or three years as a software engineer (the route to most jobs), or through a master's or PhD</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 401.4)">
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-401.4 592.15,-401.4 592.15,14.4 -14.4,14.4"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="black" d="M58,-198C58,-198 12,-198 12,-198 6,-198 0,-192 0,-186 0,-186 0,-174 0,-174 0,-168 6,-162 12,-162 12,-162 58,-162 58,-162 64,-162 70,-168 70,-174 70,-174 70,-186 70,-186 70,-192 64,-198 58,-198"/>
+<text xml:space="preserve" text-anchor="middle" x="35" y="-175.72" font-family="Helvetica,sans-Serif" font-size="12.00">you, now</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="black" d="M407.25,-252.25C407.25,-252.25 307.25,-252.25 307.25,-252.25 301.25,-252.25 295.25,-246.25 295.25,-240.25 295.25,-240.25 295.25,-227.75 295.25,-227.75 295.25,-221.75 301.25,-215.75 307.25,-215.75 307.25,-215.75 407.25,-215.75 407.25,-215.75 413.25,-215.75 419.25,-221.75 419.25,-227.75 419.25,-227.75 419.25,-240.25 419.25,-240.25 419.25,-246.25 413.25,-252.25 407.25,-252.25"/>
+<text xml:space="preserve" text-anchor="middle" x="357.25" y="-236.85" font-family="Helvetica,sans-Serif" font-size="12.00">software engineer</text>
+<text xml:space="preserve" text-anchor="middle" x="357.25" y="-222.6" font-family="Helvetica,sans-Serif" font-size="12.00">(2&#45;3 years)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#6b7280" d="M67.43,-198.35C79.16,-204.36 92.83,-210.41 106,-214 164.33,-229.89 232.91,-234.43 283.51,-235.26"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="283.44,-238.76 293.48,-235.37 283.52,-231.76 283.44,-238.76"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="black" d="M245.75,-205.38C245.75,-205.38 118,-205.38 118,-205.38 112,-205.38 106,-199.38 106,-193.38 106,-193.38 106,-166.62 106,-166.62 106,-160.62 112,-154.62 118,-154.62 118,-154.62 245.75,-154.62 245.75,-154.62 251.75,-154.62 257.75,-160.62 257.75,-166.62 257.75,-166.62 257.75,-193.38 257.75,-193.38 257.75,-199.38 251.75,-205.38 245.75,-205.38"/>
+<text xml:space="preserve" text-anchor="middle" x="181.88" y="-189.97" font-family="Helvetica,sans-Serif" font-size="12.00">straight in:</text>
+<text xml:space="preserve" text-anchor="middle" x="181.88" y="-175.72" font-family="Helvetica,sans-Serif" font-size="12.00">data analyst, frontend,</text>
+<text xml:space="preserve" text-anchor="middle" x="181.88" y="-161.47" font-family="Helvetica,sans-Serif" font-size="12.00">mobile, cloud support</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#6b7280" d="M70.33,-180C77.78,-180 85.98,-180 94.44,-180"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="94.17,-183.5 104.17,-180 94.17,-176.5 94.17,-183.5"/>
+</g>
+<g id="node4" class="node">
+<path fill="#e5e7eb" stroke="black" d="M225.88,-114C225.88,-114 137.88,-114 137.88,-114 131.88,-114 125.88,-108 125.88,-102 125.88,-102 125.88,-90 125.88,-90 125.88,-84 131.88,-78 137.88,-78 137.88,-78 225.88,-78 225.88,-78 231.88,-78 237.88,-84 237.88,-90 237.88,-90 237.88,-102 237.88,-102 237.88,-108 231.88,-114 225.88,-114"/>
+<text xml:space="preserve" text-anchor="middle" x="181.88" y="-91.72" font-family="Helvetica,sans-Serif" font-size="12.00">master&#39;s or PhD</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#6b7280" d="M67.79,-161.57C88.83,-149.37 116.64,-133.24 139.41,-120.04"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="140.95,-123.19 147.85,-115.15 137.44,-117.14 140.95,-123.19"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="black" d="M547.75,-387C547.75,-387 486.75,-387 486.75,-387 480.75,-387 474.75,-381 474.75,-375 474.75,-375 474.75,-363 474.75,-363 474.75,-357 480.75,-351 486.75,-351 486.75,-351 547.75,-351 547.75,-351 553.75,-351 559.75,-357 559.75,-363 559.75,-363 559.75,-375 559.75,-375 559.75,-381 553.75,-387 547.75,-387"/>
+<text xml:space="preserve" text-anchor="middle" x="517.25" y="-364.73" font-family="Helvetica,sans-Serif" font-size="12.00">AI engineer</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#6b7280" d="M371.4,-252.55C388.74,-275.94 421.24,-316.18 456.75,-342 459.2,-343.78 461.79,-345.49 464.46,-347.11"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="462.63,-350.1 473.07,-351.9 466.03,-343.98 462.63,-350.1"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="black" d="M555.25,-333C555.25,-333 479.25,-333 479.25,-333 473.25,-333 467.25,-327 467.25,-321 467.25,-321 467.25,-309 467.25,-309 467.25,-303 473.25,-297 479.25,-297 479.25,-297 555.25,-297 555.25,-297 561.25,-297 567.25,-303 567.25,-309 567.25,-309 567.25,-321 567.25,-321 567.25,-327 561.25,-333 555.25,-333"/>
+<text xml:space="preserve" text-anchor="middle" x="517.25" y="-310.73" font-family="Helvetica,sans-Serif" font-size="12.00">data engineer</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#6b7280" d="M390.76,-252.63C409.8,-263.33 434.42,-276.83 456.75,-288 459.15,-289.2 461.61,-290.41 464.1,-291.61"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="462.55,-294.75 473.08,-295.87 465.54,-288.42 462.55,-294.75"/>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="black" d="M553.75,-279C553.75,-279 480.75,-279 480.75,-279 474.75,-279 468.75,-273 468.75,-267 468.75,-267 468.75,-255 468.75,-255 468.75,-249 474.75,-243 480.75,-243 480.75,-243 553.75,-243 553.75,-243 559.75,-243 565.75,-249 565.75,-255 565.75,-255 565.75,-267 565.75,-267 565.75,-273 559.75,-279 553.75,-279"/>
+<text xml:space="preserve" text-anchor="middle" x="517.25" y="-256.73" font-family="Helvetica,sans-Serif" font-size="12.00">DevOps / SRE</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#6b7280" d="M419.34,-244.44C431.84,-246.57 444.97,-248.82 457.39,-250.94"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="456.61,-254.36 467.06,-252.59 457.79,-247.46 456.61,-254.36"/>
+</g>
+<g id="node8" class="node">
+<path fill="#dbeafe" stroke="black" d="M565.75,-225.25C565.75,-225.25 468.75,-225.25 468.75,-225.25 462.75,-225.25 456.75,-219.25 456.75,-213.25 456.75,-213.25 456.75,-200.75 456.75,-200.75 456.75,-194.75 462.75,-188.75 468.75,-188.75 468.75,-188.75 565.75,-188.75 565.75,-188.75 571.75,-188.75 577.75,-194.75 577.75,-200.75 577.75,-200.75 577.75,-213.25 577.75,-213.25 577.75,-219.25 571.75,-225.25 565.75,-225.25"/>
+<text xml:space="preserve" text-anchor="middle" x="517.25" y="-209.85" font-family="Helvetica,sans-Serif" font-size="12.00">forward deployed</text>
+<text xml:space="preserve" text-anchor="middle" x="517.25" y="-195.6" font-family="Helvetica,sans-Serif" font-size="12.00">engineer</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#6b7280" d="M419.34,-223.56C427.79,-222.12 436.53,-220.62 445.15,-219.15"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="445.61,-222.62 454.87,-217.49 444.43,-215.72 445.61,-222.62"/>
+</g>
+<g id="node9" class="node">
+<path fill="#dbeafe" stroke="black" d="M565.38,-171C565.38,-171 469.12,-171 469.12,-171 463.12,-171 457.12,-165 457.12,-159 457.12,-159 457.12,-147 457.12,-147 457.12,-141 463.12,-135 469.12,-135 469.12,-135 565.38,-135 565.38,-135 571.38,-135 577.38,-141 577.38,-147 577.38,-147 577.38,-159 577.38,-159 577.38,-165 571.38,-171 565.38,-171"/>
+<text xml:space="preserve" text-anchor="middle" x="517.25" y="-148.72" font-family="Helvetica,sans-Serif" font-size="12.00">security engineer</text>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="#6b7280" d="M404.93,-215.29C410.36,-212.69 415.74,-209.91 420.75,-207 438.05,-196.96 439.54,-190.19 456.75,-180 458.65,-178.87 460.61,-177.76 462.61,-176.67"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="464.18,-179.79 471.44,-172.08 460.95,-173.58 464.18,-179.79"/>
+</g>
+<g id="node10" class="node">
+<path fill="#dbeafe" stroke="black" d="M562.38,-117C562.38,-117 472.12,-117 472.12,-117 466.12,-117 460.12,-111 460.12,-105 460.12,-105 460.12,-93 460.12,-93 460.12,-87 466.12,-81 472.12,-81 472.12,-81 562.38,-81 562.38,-81 568.38,-81 574.38,-87 574.38,-93 574.38,-93 574.38,-105 574.38,-105 574.38,-111 568.38,-117 562.38,-117"/>
+<text xml:space="preserve" text-anchor="middle" x="517.25" y="-94.72" font-family="Helvetica,sans-Serif" font-size="12.00">fintech engineer</text>
+</g>
+<g id="edge9" class="edge">
+<path fill="none" stroke="#6b7280" d="M410.39,-215.28C414.13,-212.83 417.64,-210.08 420.75,-207 448.75,-179.29 429,-153.96 456.75,-126 457.35,-125.4 457.96,-124.8 458.59,-124.22"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="460.52,-127.16 466.28,-118.28 456.23,-121.63 460.52,-127.16"/>
+</g>
+<g id="edge10" class="edge">
+<path fill="none" stroke="#6b7280" d="M258.16,-203.45C267.19,-206.26 276.39,-209.13 285.36,-211.92"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="284.12,-215.2 294.71,-214.83 286.2,-208.52 284.12,-215.2"/>
+</g>
+<g id="node11" class="node">
+<path fill="#dbeafe" stroke="black" d="M393,-198C393,-198 321.5,-198 321.5,-198 315.5,-198 309.5,-192 309.5,-186 309.5,-186 309.5,-174 309.5,-174 309.5,-168 315.5,-162 321.5,-162 321.5,-162 393,-162 393,-162 399,-162 405,-168 405,-174 405,-174 405,-186 405,-186 405,-192 399,-198 393,-198"/>
+<text xml:space="preserve" text-anchor="middle" x="357.25" y="-175.72" font-family="Helvetica,sans-Serif" font-size="12.00">data scientist</text>
+</g>
+<g id="edge11" class="edge">
+<path fill="none" stroke="#6b7280" d="M258.16,-180C271.46,-180 285.11,-180 297.86,-180"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="297.75,-183.5 307.75,-180 297.75,-176.5 297.75,-183.5"/>
+</g>
+<g id="node12" class="node">
+<path fill="#dbeafe" stroke="black" d="M390.38,-144C390.38,-144 324.12,-144 324.12,-144 318.12,-144 312.12,-138 312.12,-132 312.12,-132 312.12,-120 312.12,-120 312.12,-114 318.12,-108 324.12,-108 324.12,-108 390.38,-108 390.38,-108 396.38,-108 402.38,-114 402.38,-120 402.38,-120 402.38,-132 402.38,-132 402.38,-138 396.38,-144 390.38,-144"/>
+<text xml:space="preserve" text-anchor="middle" x="357.25" y="-121.72" font-family="Helvetica,sans-Serif" font-size="12.00">ML engineer</text>
+</g>
+<g id="edge12" class="edge">
+<path fill="none" stroke="#6b7280" d="M238.21,-105.57C258.18,-109.03 280.73,-112.93 300.72,-116.39"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="299.9,-119.8 310.35,-118.06 301.09,-112.9 299.9,-119.8"/>
+</g>
+<g id="node13" class="node">
+<path fill="#dbeafe" stroke="black" d="M394.12,-90C394.12,-90 320.38,-90 320.38,-90 314.38,-90 308.38,-84 308.38,-78 308.38,-78 308.38,-66 308.38,-66 308.38,-60 314.38,-54 320.38,-54 320.38,-54 394.12,-54 394.12,-54 400.12,-54 406.12,-60 406.12,-66 406.12,-66 406.12,-78 406.12,-78 406.12,-84 400.12,-90 394.12,-90"/>
+<text xml:space="preserve" text-anchor="middle" x="357.25" y="-67.72" font-family="Helvetica,sans-Serif" font-size="12.00">chip engineer</text>
+</g>
+<g id="edge13" class="edge">
+<path fill="none" stroke="#6b7280" d="M238.21,-88.34C256.93,-85.75 277.9,-82.85 296.91,-80.21"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="297.23,-83.7 306.65,-78.87 296.27,-76.77 297.23,-83.7"/>
+</g>
+<g id="node14" class="node">
+<path fill="#dbeafe" stroke="black" d="M408.75,-36C408.75,-36 305.75,-36 305.75,-36 299.75,-36 293.75,-30 293.75,-24 293.75,-24 293.75,-12 293.75,-12 293.75,-6 299.75,0 305.75,0 305.75,0 408.75,0 408.75,0 414.75,0 420.75,-6 420.75,-12 420.75,-12 420.75,-24 420.75,-24 420.75,-30 414.75,-36 408.75,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="357.25" y="-13.72" font-family="Helvetica,sans-Serif" font-size="12.00">quantum engineer</text>
+</g>
+<g id="edge14" class="edge">
+<path fill="none" stroke="#6b7280" d="M222.29,-77.6C243.42,-67.8 269.95,-55.61 293.75,-45 296.68,-43.69 299.7,-42.36 302.75,-41.01"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="304.01,-44.28 311.77,-37.07 301.21,-37.87 304.01,-44.28"/>
+</g>
+</g>
+</svg>

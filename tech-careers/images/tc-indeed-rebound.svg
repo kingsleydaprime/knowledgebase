@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 174" width="720" height="174" role="img">
+<title>Indeed Hiring Lab: US software development postings rose about 15% after Claude Code launched in February 2025 while all postings fell about 7%; senior roles were 71% of the rise and AI titles 37%</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="360.0" y="26.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">US job postings after February 2025 (Indeed Hiring Lab)</text>
+<text x="250.0" y="74.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">software development</text>
+<rect x="262.0" y="56.0" width="337.5" height="28.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.45"/>
+<text x="607.5" y="75.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">15%</text>
+<text x="250.0" y="126.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">all jobs</text>
+<rect x="262.0" y="108.0" width="157.5" height="28.0" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.45"/>
+<text x="427.5" y="127.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">-7%</text>
+</svg>

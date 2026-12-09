@@ -1,0 +1,51 @@
+<svg role="img" width="368pt" height="362pt"
+ viewBox="0.00 0.00 368.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>The route through the vault to a software engineering job: fundamentals and Git, data structures, one of frontend or backend with databases, software engineering, DevOps and AI, then architecture</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 349.75,-344 349.75,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M269.07,-326C269.07,-326 62.68,-326 62.68,-326 56.68,-326 50.67,-320 50.67,-314 50.67,-314 50.67,-302 50.67,-302 50.67,-296 56.67,-290 62.67,-290 62.67,-290 269.07,-290 269.07,-290 275.07,-290 281.07,-296 281.07,-302 281.07,-302 281.07,-314 281.07,-314 281.07,-320 275.07,-326 269.07,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="165.88" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Programming Fundamentals, Git</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M269.07,-268C269.07,-268 62.68,-268 62.68,-268 56.68,-268 50.67,-262 50.67,-256 50.67,-256 50.67,-244 50.67,-244 50.67,-238 56.67,-232 62.67,-232 62.67,-232 269.07,-232 269.07,-232 275.07,-232 281.07,-238 281.07,-244 281.07,-244 281.07,-256 281.07,-256 281.07,-262 275.07,-268 269.07,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="165.88" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Data Structures and Algorithms</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M165.88,-289.59C165.88,-286.56 165.88,-283.34 165.88,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="169.38,-280.11 165.88,-270.11 162.38,-280.11 169.38,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M289.75,-210C289.75,-210 42,-210 42,-210 36,-210 30,-204 30,-198 30,-198 30,-186 30,-186 30,-180 36,-174 42,-174 42,-174 289.75,-174 289.75,-174 295.75,-174 301.75,-180 301.75,-186 301.75,-186 301.75,-198 301.75,-198 301.75,-204 295.75,-210 289.75,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="165.88" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Frontend or Backend (one first), Databases</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M165.88,-231.59C165.88,-228.56 165.88,-225.34 165.88,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="169.38,-222.11 165.88,-212.11 162.38,-222.11 169.38,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M319.75,-152C319.75,-152 12,-152 12,-152 6,-152 0,-146 0,-140 0,-140 0,-128 0,-128 0,-122 6,-116 12,-116 12,-116 319.75,-116 319.75,-116 325.75,-116 331.75,-122 331.75,-128 331.75,-128 331.75,-140 331.75,-140 331.75,-146 325.75,-152 319.75,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="165.88" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Software Engineering, Concepts (clean code, testing)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M165.88,-173.59C165.88,-170.56 165.88,-167.34 165.88,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="169.38,-164.11 165.88,-154.11 162.38,-164.11 169.38,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M269.07,-94C269.07,-94 62.68,-94 62.68,-94 56.68,-94 50.67,-88 50.67,-82 50.67,-82 50.67,-70 50.67,-70 50.67,-64 56.67,-58 62.67,-58 62.67,-58 269.07,-58 269.07,-58 275.07,-58 281.07,-64 281.07,-70 281.07,-70 281.07,-82 281.07,-82 281.07,-88 275.07,-94 269.07,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="165.88" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">DevOps basics, Using AI</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M165.88,-115.59C165.88,-112.56 165.88,-109.34 165.88,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="169.38,-106.11 165.88,-96.11 162.38,-106.11 169.38,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M305.5,-36C305.5,-36 26.25,-36 26.25,-36 20.25,-36 14.25,-30 14.25,-24 14.25,-24 14.25,-12 14.25,-12 14.25,-6 20.25,0 26.25,0 26.25,0 305.5,0 305.5,0 311.5,0 317.5,-6 317.5,-12 317.5,-12 317.5,-24 317.5,-24 317.5,-30 311.5,-36 305.5,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="165.88" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Architecture and system design (the senior step)</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M165.88,-57.59C165.88,-54.56 165.88,-51.34 165.88,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="169.38,-48.11 165.88,-38.11 162.38,-48.11 169.38,-48.11"/>
+</g>
+</g>
+</svg>
