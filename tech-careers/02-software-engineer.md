@@ -61,7 +61,7 @@ Most of the day is reading, deciding and checking. Typing code is the smaller pa
 ## 2. Where it's heading: growing, but for seniors
 <!-- bite: e3f1c77e-c0e5-47cc-8d14-585b5c60431f -->
 
-**The demand is still there.** The US Bureau of Labor Statistics projects software developer jobs to grow about **15%** from 2024 to 2034, which it calls much faster than average.
+**The demand is still there.** The US Bureau of Labor Statistics projects software developer jobs to grow about **10%** from 2025 to 2035, which it calls much faster than average.
 
 **But who gets hired has changed.** Indeed Hiring Lab tracks job adverts in the United States:
 
@@ -181,16 +181,16 @@ We haven't found a reliable, recent source for Nigerian software salaries, so th
    </details>
 
 2. <!-- q: mcq id="f05d2b73" -->
-   The BLS projects US software developer jobs from 2024 to 2034 to:
+   The BLS projects US software developer jobs from 2025 to 2035 to:
 
-   - [ ] shrink by about 15%
+   - [ ] shrink by about 10%
    - [ ] stay about the same
-   - [x] grow by about 15%
+   - [x] grow by about 10%
    - [ ] double
 
    <details><summary>Answer</summary>
 
-   Grow by about 15%, much faster than the average job.
+   Grow by about 10%, much faster than the average job.
 
    </details>
 
@@ -205,7 +205,7 @@ You can describe the job's day, explain why hiring now favours seniors and AI sk
 <!-- bite: 9456e26d-ffb5-4660-9b60-e9f79841602c -->
 
 - **Level:** beginner. Lesson 02 of [[tech-careers/index|Tech Careers]].
-- **Sources:** US Bureau of Labor Statistics, [*Occupational Outlook Handbook*: Software Developers](https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm) (15% growth, 2024–34). Indeed Hiring Lab, [software development postings](https://www.hiringlab.org/?p=20708) (about 15% rise after Claude Code's late-February 2025 launch against about 7% fall overall; still about 27.5% below pre-pandemic; 71% senior and 37% AI-titled shares of the rise, May 2025 to May 2026). [3MTT](https://3mtt.nitda.gov.ng/) programme pages (run by the Federal Ministry of Communications, Innovation and Digital Economy with NITDA). Checked 2026-12-09.
+- **Sources:** US Bureau of Labor Statistics, [*Occupational Outlook Handbook*: Software Developers](https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm) (10% growth for software developers, 2025–35, in the edition updated 30 November 2026; the earlier 2024–34 edition said 15%). Indeed Hiring Lab, [software development postings](https://www.hiringlab.org/?p=20708) (about 15% rise after Claude Code's late-February 2025 launch against about 7% fall overall; still about 27.5% below pre-pandemic; 71% senior and 37% AI-titled shares of the rise, May 2025 to May 2026). [3MTT](https://3mtt.nitda.gov.ng/) programme pages (run by the Federal Ministry of Communications, Innovation and Digital Economy with NITDA). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.
 - **Written:** 2026-12-09 (pilot lesson). Reported, not lived.

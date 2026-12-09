@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 308" width="720" height="308" role="img">
+<title>US Bureau of Labor Statistics projections for 2025 to 2035: data scientists 35%, software developers 10%, web developers and digital designers 5%, database administrators and architects 4%</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="360.0" y="26.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Projected US job growth, 2025 to 2035 (BLS)</text>
+<text x="250.0" y="74.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">data scientists</text>
+<rect x="262.0" y="56.0" width="315.0" height="28.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.45"/>
+<text x="585.0" y="75.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">35%</text>
+<text x="250.0" y="126.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">software developers</text>
+<rect x="262.0" y="108.0" width="90.0" height="28.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.45"/>
+<text x="360.0" y="127.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">10%</text>
+<text x="250.0" y="178.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">web developers, designers</text>
+<rect x="262.0" y="160.0" width="45.0" height="28.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.45"/>
+<text x="315.0" y="179.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">5%</text>
+<text x="250.0" y="230.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">database admins, architects</text>
+<rect x="262.0" y="212.0" width="36.0" height="28.0" fill="#6b7280" stroke="#6b7280" stroke-width="1" fill-opacity="0.45"/>
+<text x="306.0" y="231.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">4%</text>
+<text x="360.0" y="294.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">projections from the 2025-35 edition, updated 30 November 2026</text>
+</svg>

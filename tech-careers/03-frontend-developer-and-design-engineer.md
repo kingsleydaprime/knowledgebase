@@ -76,7 +76,7 @@ Indeed Hiring Lab compared US job adverts in early 2025 with early 2020, before 
 
 **Why it fell so hard.** Some of it is the end of the 2021 hiring boom: Indeed found almost half the fall happened before ChatGPT came out. Some of it is AI: a well-described screen is exactly the kind of code AI tools write well, so teams need fewer people who only do that. And employers now prefer people who can work across the whole system (lesson 02's **full-stack** point).
 
-**But the work hasn't gone.** The US Bureau of Labor Statistics still projects jobs for **web developers and digital designers** to grow about **7%** from 2024 to 2034, faster than average. People still need screens; fewer people are hired *only* to type them.
+**But the work hasn't gone.** The US Bureau of Labor Statistics still projects jobs for **web developers and digital designers** to grow about **5%** from 2025 to 2035, faster than average. People still need screens; fewer people are hired *only* to type them.
 
 ## 3. The two ways forward
 <!-- bite: 39e800e1-d5f5-4adf-ba69-919f0943d6e1 -->
@@ -180,12 +180,12 @@ We haven't found a reliable, recent source for Nigerian frontend salaries, so th
 ## Check your understanding: more questions
 <!-- bite: 63820237-83ae-4e47-89f2-15d564381214 -->
 
-1. <!-- q: exact id="49758546" answer="7" accept="7%" -->
-   The US Bureau of Labor Statistics projects jobs for web developers and digital designers to grow by how many percent from 2024 to 2034? (Type the number.)
+1. <!-- q: exact id="49758546" answer="5" accept="5%" -->
+   The US Bureau of Labor Statistics projects jobs for web developers and digital designers to grow by how many percent from 2025 to 2035? (Type the number.)
 
    <details><summary>Answer</summary>
 
-   About 7%, faster than the average job.
+   About 5%, faster than the average job.
 
    </details>
 
@@ -227,7 +227,7 @@ You can describe the day of a design engineer, explain why pure frontend jobs fe
 <!-- bite: 0ac8fcbe-d3c8-4906-835b-d2f96de51768 -->
 
 - **Level:** beginner. Lesson 03 of [[tech-careers/index|Tech Careers]].
-- **Sources:** Indeed Hiring Lab, Brendon Bernard, [*The US Tech Hiring Freeze Continues*](https://www.hiringlab.org/2025/07/30/the-us-tech-hiring-freeze-continues/), 30 July 2025 (software engineer postings −49%; web, iOS, Android, Java and .NET developers "all down by over 60%"; machine learning engineers +59%; all early 2020 to early 2025; almost half the fall from the peak came before ChatGPT). The article gives no separate figure for the title "front-end developer". US Bureau of Labor Statistics, [*Occupational Outlook Handbook*: Web Developers and Digital Designers](https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm) (7% growth, 2024–34). Checked 2026-12-09.
+- **Sources:** Indeed Hiring Lab, Brendon Bernard, [*The US Tech Hiring Freeze Continues*](https://www.hiringlab.org/2025/07/30/the-us-tech-hiring-freeze-continues/), 30 July 2025 (software engineer postings −49%; web, iOS, Android, Java and .NET developers "all down by over 60%"; machine learning engineers +59%; all early 2020 to early 2025; almost half the fall from the peak came before ChatGPT). The article gives no separate figure for the title "front-end developer". US Bureau of Labor Statistics, [*Occupational Outlook Handbook*: Web Developers and Digital Designers](https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm) (5% growth, 2025–35, in the edition updated 30 November 2026). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted. A widely shared "front-end developer −67%" figure comes from press coverage that doesn't give its time window, so it isn't used.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.
 - **Written:** 2026-12-09. Reported, not lived.

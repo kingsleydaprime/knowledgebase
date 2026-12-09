@@ -188,9 +188,123 @@ def lesson05():
               'tc-game-route.svg', 'The route through the vault for game development: fundamentals, the core 2D lessons, Rooftop Runner in one library, the 3D lessons, one engine deeply, then shipping small finished games', OUT)
 
 
+DOT_HEAD = 'digraph { rankdir=LR; bgcolor="white"; pad=0.2; node [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", fillcolor="#dbeafe"]; edge [color="#6b7280", fontname="Helvetica", fontsize=11];'
+
+
+def lesson06():
+    # BLS Occupational Outlook Handbook, 2025-35 edition (pages modified 30 Nov 2026)
+    ds, swe, web, db = 35, 10, 5, 4
+    assert ds > 3 * swe and swe > web > db
+    bars('tc-bls-growth.svg',
+         'US Bureau of Labor Statistics projections for 2025 to 2035: data scientists 35%, software developers 10%, web developers and digital designers 5%, database administrators and architects 4%',
+         'Projected US job growth, 2025 to 2035 (BLS)',
+         [('data scientists', ds, GREEN), ('software developers', swe, BLUE), ('web developers, designers', web, ORANGE),
+          ('database admins, architects', db, GREY)], unit='%', maxv=40, note='projections from the 2025-35 edition, updated 30 November 2026')
+    day('tc-ds-day.svg',
+        'One normal day for a data scientist: stand-up, a question from the product team, cleaning and exploring data, checking an A/B test, presenting a finding',
+        'A normal day for a data scientist',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'pin down the\nreal question', 1, GREEN), ('10:30', 'pull, clean and\nexplore the data', 1.5, BLUE),
+         ('12:00', 'lunch', 1, GREY), ('13:00', 'check an\nA/B test', 2, ORANGE), ('15:00', 'present it\nto deciders', 2, GREEN)],
+        'the job ends in a decision someone makes, not in a notebook')
+    from svgkit import flowchart
+    flowchart([('Programming Fundamentals (Python), Git', 'data'), ('Data Analysis: SQL, metrics, dashboards', 'prog'),
+               ('Statistics: descriptive, inferential', 'prog'), ('Data Science: EDA, A/B tests, causal inference', 'prog'),
+               ('Machine Learning: classical models, evaluation', 'prog'), ('Communicating findings to people who decide', 'fixed')],
+              'tc-ds-route.svg', 'The route through the vault for data science: Python and Git, data analysis with SQL, statistics, the data science subject, classical machine learning, then communicating findings', OUT)
+
+
+def lesson07():
+    src = DOT_HEAD + """
+      app [label="the bank app's\\ndatabase", fillcolor="#fef3c7"]; pay [label="payment\\nevents", fillcolor="#fef3c7"]; files [label="partner\\nCSV files", fillcolor="#fef3c7"];
+      ingest [label="ingest\\n(copy it in)"]; wh [label="warehouse\\n(one clean store)", fillcolor="#d1fae5"]; tr [label="transform\\n(clean, join, check)"];
+      dash [label="dashboards\\nfor managers", fillcolor="#e5e7eb"]; ml [label="models and\\nAI features", fillcolor="#e5e7eb"];
+      app -> ingest; pay -> ingest; files -> ingest; ingest -> wh; wh -> tr; tr -> wh [label=" tidy tables"]; wh -> dash; wh -> ml; }"""
+    save_dot(src, 'tc-de-pipeline.svg', 'A data pipeline: data from the app database, payment events and partner files is ingested into a warehouse, transformed into tidy tables, and used by dashboards and AI models', OUT)
+    day('tc-de-day.svg',
+        'One normal day for a data engineer: stand-up, a pipeline that failed overnight, building a new pipeline, a data quality check, a meeting with the data scientists',
+        'A normal day for a data engineer',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'fix last night\'s\nfailed load', 1.5, RED), ('11:00', 'start a new\npipeline', 1, BLUE),
+         ('12:00', 'lunch', 1, GREY), ('13:00', 'finish it,\nwith tests', 2, BLUE), ('15:00', 'quality\nchecks', 1, ORANGE), ('16:00', 'meet the data\nscientists', 1, GREEN)],
+        'good data engineering is invisible: the numbers are just there, correct, every morning')
+    from svgkit import flowchart
+    flowchart([('Programming Fundamentals (Python), Git', 'data'), ('Databases and SQL, data modelling', 'prog'),
+               ('Data Engineering: warehouses, batch and streaming', 'prog'), ('Ingestion, Kafka, transformation with dbt', 'prog'),
+               ('Orchestration, data quality, the cloud', 'prog'), ('Feeding AI: embeddings and retrieval data', 'fixed')],
+              'tc-de-route.svg', 'The route through the vault for data engineering: Python and Git, databases and SQL, warehouses and streaming, ingestion and dbt, orchestration and quality, then feeding AI systems', OUT)
+
+
+def lesson08():
+    # Indeed Hiring Lab, 30 July 2025: machine learning engineer postings
+    vs2020, vs_peak = 59, -47
+    assert vs2020 > 0 > vs_peak
+    bars('tc-ml-indeed.svg',
+         'Indeed Hiring Lab: US machine learning engineer postings in early 2025 were 59% above early 2020 but 47% below their early 2022 peak',
+         'US machine learning engineer postings, early 2025 (Indeed)',
+         [('compared with early 2020', vs2020, GREEN), ('compared with the 2022 peak', vs_peak, RED)], unit='%', maxv=65,
+         note='still far above before the pandemic, while most tech titles are below it')
+    day('tc-ml-day.svg',
+        'One normal day for a machine learning engineer: stand-up, preparing training data, launching and watching a training run, evaluating the model, shipping it behind an API',
+        'A normal day for a machine learning engineer',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'prepare the\ntraining data', 1.5, BLUE), ('11:00', 'launch a\ntraining run', 1, ORANGE),
+         ('12:00', 'lunch', 1, GREY), ('13:00', 'evaluate: is it\nreally better?', 2, GREEN), ('15:00', 'ship it\nbehind an API', 2, BLUE)],
+        'the model is one part; data, evaluation and serving are the rest')
+    from svgkit import flowchart
+    flowchart([('Python, maths: linear algebra, calculus, probability', 'data'), ('ML foundations, data tools, working with data', 'prog'),
+               ('Model evaluation, classical ML', 'prog'), ('Deep learning: vision, sequences, NLP', 'prog'),
+               ('Building and fine-tuning models', 'prog'), ('MLOps: serving and monitoring', 'fixed')],
+              'tc-ml-route.svg', 'The route through the vault for machine learning engineering: Python and the maths, ML foundations and data, evaluation and classical ML, deep learning, building and fine-tuning, then MLOps', OUT)
+
+
+def lesson09():
+    src = DOT_HEAD + """
+      swe [label="software engineer\\nbackend, APIs, tests,\\nproduction", fillcolor="#d1fae5"];
+      llm [label="language model skills\\nprompts, RAG, tools,\\nagents, evals, cost", fillcolor="#fef3c7"];
+      ai [label="AI engineer", fillcolor="#dbeafe"];
+      swe -> ai [label=" most of the job"]; llm -> ai [label=" what's new"]; }"""
+    save_dot(src, 'tc-ai-eng-mix.svg', 'An AI engineer is a software engineer who adds language model skills: prompts, retrieval, tools, agents, evaluation and cost control', OUT)
+    day('tc-ai-eng-day.svg',
+        'One normal day for an AI engineer: stand-up, improving a support assistant, running the evaluation set, cutting cost and latency, reviewing failures with the product team',
+        'A normal day for an AI engineer',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'improve the\nsupport assistant', 2.5, BLUE), ('12:00', 'lunch', 1, GREY),
+         ('13:00', 'run the\neval set', 1, GREEN), ('14:00', 'cut cost\nand delay', 1.5, ORANGE), ('15:30', 'review failures\nwith product', 1.5, RED)],
+        'the model is bought, not built; the work is making it reliable inside a real product')
+    from svgkit import flowchart
+    flowchart([('Software engineer basics: lesson 02 route', 'data'), ('How LLMs work, the model landscape, calling models', 'prog'),
+               ('Prompts, structured output, RAG and embeddings', 'prog'), ('Tools, MCP and agents', 'prog'),
+               ('Evals, safety, reliability, cost and latency', 'prog'), ('Fine-tuning and local models (when needed)', 'fixed')],
+              'tc-ai-eng-route.svg', 'The route through the vault for AI engineering: software engineering first, then how LLMs work and calling them, prompts and RAG, tools and agents, evals and production, then fine-tuning and local models', OUT)
+
+
+def lesson10():
+    # ITJobsWatch, UK permanent jobs citing MLOps, six months to 9 December of each year (page updated 9 Dec 2026)
+    perm = [(2024, 106), (2025, 202), (2026, 443)]
+    assert perm[-1][1] / perm[0][1] > 4
+    bars('tc-mlops-uk.svg',
+         'ITJobsWatch: UK permanent job adverts mentioning MLOps in the six months to early December rose from 106 in 2024 to 202 in 2025 and 443 in 2026',
+         'UK permanent job adverts mentioning MLOps (ITJobsWatch)',
+         [(f'6 months to Dec {y}', v, GREEN) for y, v in perm], maxv=480,
+         note='more than four times as many in two years; still a small share (0.36%) of all UK adverts')
+    day('tc-mlops-day.svg',
+        'One normal day for an AI infrastructure engineer: stand-up, an alert about slow answers, scaling GPU servers, rolling out a new model version safely, a cost review',
+        'A normal day for an AI infrastructure engineer',
+        [('9:00', 'stand-\nup', 0.5, GREY), ('9:30', 'alert: answers\nare slow', 1.5, RED), ('11:00', 'add GPU\nservers', 1, ORANGE),
+         ('12:00', 'lunch', 1, GREY), ('13:00', 'roll out the new\nmodel safely', 2, BLUE), ('15:00', 'GPU cost\nreview', 2, GREEN)],
+        'the DevOps of AI: models are big, GPUs are scarce and expensive, and users notice every slow answer')
+    from svgkit import flowchart
+    flowchart([('Linux, networking, Docker (DevOps 01-03)', 'data'), ('CI/CD, observability, the cloud', 'prog'),
+               ('Infrastructure as code, Kubernetes, SRE', 'prog'), ('ML basics and MLOps: tracking, serving, monitoring', 'prog'),
+               ('GPUs: how they work, multi-GPU', 'prog'), ('Serving LLMs: local and open models, cost and latency', 'fixed')],
+              'tc-mlops-route.svg', 'The route through the vault for AI infrastructure: Linux, networking and Docker, CI/CD and the cloud, infrastructure as code and SRE, MLOps, GPUs, then serving language models', OUT)
+
+
 if __name__ == '__main__':
     lesson01()
     lesson02()
     lesson03()
     lesson04()
     lesson05()
+    lesson06()
+    lesson07()
+    lesson08()
+    lesson09()
+    lesson10()

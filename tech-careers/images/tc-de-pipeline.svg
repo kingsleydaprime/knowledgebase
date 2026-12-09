@@ -1,0 +1,80 @@
+<svg role="img" width="630pt" height="191pt"
+ viewBox="0.00 0.00 630.00 191.00" xmlns="http://www.w3.org/2000/svg">
+<title>A data pipeline: data from the app database, payment events and partner files is ingested into a warehouse, transformed into tidy tables, and used by dashboards and AI models</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 176.9)">
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-176.9 615.15,-176.9 615.15,14.4 -14.4,14.4"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="black" d="M91.75,-162.5C91.75,-162.5 12,-162.5 12,-162.5 6,-162.5 0,-156.5 0,-150.5 0,-150.5 0,-138 0,-138 0,-132 6,-126 12,-126 12,-126 91.75,-126 91.75,-126 97.75,-126 103.75,-132 103.75,-138 103.75,-138 103.75,-150.5 103.75,-150.5 103.75,-156.5 97.75,-162.5 91.75,-162.5"/>
+<text xml:space="preserve" text-anchor="middle" x="51.88" y="-147.1" font-family="Helvetica,sans-Serif" font-size="12.00">the bank app&#39;s</text>
+<text xml:space="preserve" text-anchor="middle" x="51.88" y="-132.85" font-family="Helvetica,sans-Serif" font-size="12.00">database</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="black" d="M207.75,-107.5C207.75,-107.5 152.75,-107.5 152.75,-107.5 146.75,-107.5 140.75,-101.5 140.75,-95.5 140.75,-95.5 140.75,-83 140.75,-83 140.75,-77 146.75,-71 152.75,-71 152.75,-71 207.75,-71 207.75,-71 213.75,-71 219.75,-77 219.75,-83 219.75,-83 219.75,-95.5 219.75,-95.5 219.75,-101.5 213.75,-107.5 207.75,-107.5"/>
+<text xml:space="preserve" text-anchor="middle" x="180.25" y="-92.1" font-family="Helvetica,sans-Serif" font-size="12.00">ingest</text>
+<text xml:space="preserve" text-anchor="middle" x="180.25" y="-77.85" font-family="Helvetica,sans-Serif" font-size="12.00">(copy it in)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#6b7280" d="M95.66,-125.63C106.73,-120.81 118.75,-115.58 130.12,-110.63"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="131.17,-113.99 138.95,-106.79 128.38,-107.57 131.17,-113.99"/>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="black" d="M74.5,-107.5C74.5,-107.5 29.25,-107.5 29.25,-107.5 23.25,-107.5 17.25,-101.5 17.25,-95.5 17.25,-95.5 17.25,-83 17.25,-83 17.25,-77 23.25,-71 29.25,-71 29.25,-71 74.5,-71 74.5,-71 80.5,-71 86.5,-77 86.5,-83 86.5,-83 86.5,-95.5 86.5,-95.5 86.5,-101.5 80.5,-107.5 74.5,-107.5"/>
+<text xml:space="preserve" text-anchor="middle" x="51.88" y="-92.1" font-family="Helvetica,sans-Serif" font-size="12.00">payment</text>
+<text xml:space="preserve" text-anchor="middle" x="51.88" y="-77.85" font-family="Helvetica,sans-Serif" font-size="12.00">events</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#6b7280" d="M86.74,-89.25C99.78,-89.25 114.96,-89.25 129.2,-89.25"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="128.86,-92.75 138.86,-89.25 128.86,-85.75 128.86,-92.75"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="black" d="M73.75,-52.5C73.75,-52.5 30,-52.5 30,-52.5 24,-52.5 18,-46.5 18,-40.5 18,-40.5 18,-28 18,-28 18,-22 24,-16 30,-16 30,-16 73.75,-16 73.75,-16 79.75,-16 85.75,-22 85.75,-28 85.75,-28 85.75,-40.5 85.75,-40.5 85.75,-46.5 79.75,-52.5 73.75,-52.5"/>
+<text xml:space="preserve" text-anchor="middle" x="51.88" y="-37.1" font-family="Helvetica,sans-Serif" font-size="12.00">partner</text>
+<text xml:space="preserve" text-anchor="middle" x="51.88" y="-22.85" font-family="Helvetica,sans-Serif" font-size="12.00">CSV files</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#6b7280" d="M86.08,-48.7C99.5,-54.54 115.26,-61.4 129.97,-67.8"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="128.49,-70.97 139.05,-71.76 131.28,-64.56 128.49,-70.97"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="black" d="M362,-107.5C362,-107.5 268.75,-107.5 268.75,-107.5 262.75,-107.5 256.75,-101.5 256.75,-95.5 256.75,-95.5 256.75,-83 256.75,-83 256.75,-77 262.75,-71 268.75,-71 268.75,-71 362,-71 362,-71 368,-71 374,-77 374,-83 374,-83 374,-95.5 374,-95.5 374,-101.5 368,-107.5 362,-107.5"/>
+<text xml:space="preserve" text-anchor="middle" x="315.38" y="-92.1" font-family="Helvetica,sans-Serif" font-size="12.00">warehouse</text>
+<text xml:space="preserve" text-anchor="middle" x="315.38" y="-77.85" font-family="Helvetica,sans-Serif" font-size="12.00">(one clean store)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#6b7280" d="M220.11,-89.25C228.01,-89.25 236.54,-89.25 245.13,-89.25"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="244.9,-92.75 254.9,-89.25 244.9,-85.75 244.9,-92.75"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="black" d="M588.75,-150.5C588.75,-150.5 484.25,-150.5 484.25,-150.5 478.25,-150.5 472.25,-144.5 472.25,-138.5 472.25,-138.5 472.25,-126 472.25,-126 472.25,-120 478.25,-114 484.25,-114 484.25,-114 588.75,-114 588.75,-114 594.75,-114 600.75,-120 600.75,-126 600.75,-126 600.75,-138.5 600.75,-138.5 600.75,-144.5 594.75,-150.5 588.75,-150.5"/>
+<text xml:space="preserve" text-anchor="middle" x="536.5" y="-135.1" font-family="Helvetica,sans-Serif" font-size="12.00">transform</text>
+<text xml:space="preserve" text-anchor="middle" x="536.5" y="-120.85" font-family="Helvetica,sans-Serif" font-size="12.00">(clean, join, check)</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#6b7280" d="M353.64,-107.84C365.61,-113.04 379.12,-118.12 392,-121.25 413.92,-126.58 438.22,-129.51 460.5,-131.09"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="460.24,-134.58 470.43,-131.7 460.66,-127.59 460.24,-134.58"/>
+</g>
+<g id="node7" class="node">
+<path fill="#e5e7eb" stroke="black" d="M573.38,-91.5C573.38,-91.5 499.62,-91.5 499.62,-91.5 493.62,-91.5 487.62,-85.5 487.62,-79.5 487.62,-79.5 487.62,-67 487.62,-67 487.62,-61 493.62,-55 499.62,-55 499.62,-55 573.38,-55 573.38,-55 579.38,-55 585.38,-61 585.38,-67 585.38,-67 585.38,-79.5 585.38,-79.5 585.38,-85.5 579.38,-91.5 573.38,-91.5"/>
+<text xml:space="preserve" text-anchor="middle" x="536.5" y="-76.1" font-family="Helvetica,sans-Serif" font-size="12.00">dashboards</text>
+<text xml:space="preserve" text-anchor="middle" x="536.5" y="-61.85" font-family="Helvetica,sans-Serif" font-size="12.00">for managers</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#6b7280" d="M374.23,-85.03C405.63,-82.73 444.37,-79.9 476.01,-77.59"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="476.1,-81.1 485.81,-76.88 475.59,-74.12 476.1,-81.1"/>
+</g>
+<g id="node8" class="node">
+<path fill="#e5e7eb" stroke="black" d="M567.38,-36.5C567.38,-36.5 505.62,-36.5 505.62,-36.5 499.62,-36.5 493.62,-30.5 493.62,-24.5 493.62,-24.5 493.62,-12 493.62,-12 493.62,-6 499.62,0 505.62,0 505.62,0 567.38,0 567.38,0 573.38,0 579.38,-6 579.38,-12 579.38,-12 579.38,-24.5 579.38,-24.5 579.38,-30.5 573.38,-36.5 567.38,-36.5"/>
+<text xml:space="preserve" text-anchor="middle" x="536.5" y="-21.1" font-family="Helvetica,sans-Serif" font-size="12.00">models and</text>
+<text xml:space="preserve" text-anchor="middle" x="536.5" y="-6.85" font-family="Helvetica,sans-Serif" font-size="12.00">AI features</text>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="#6b7280" d="M374.23,-70.5C407.84,-59.61 449.87,-46 482.59,-35.39"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="483.43,-38.8 491.87,-32.39 481.28,-32.14 483.43,-38.8"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#6b7280" d="M488.35,-113.64C477.31,-109.86 465.48,-106.27 454.25,-103.75 432.15,-98.78 407.67,-95.51 385.55,-93.35"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="386,-89.88 375.72,-92.46 385.37,-96.85 386,-89.88"/>
+<text xml:space="preserve" text-anchor="middle" x="423.12" y="-106.8" font-family="Helvetica,sans-Serif" font-size="11.00"> tidy tables</text>
+</g>
+</g>
+</svg>

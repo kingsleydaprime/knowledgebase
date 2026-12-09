@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img">
+<title>One normal day for a machine learning engineer: stand-up, preparing training data, launching and watching a training run, evaluating the model, shipping it behind an API</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="380.0" y="26.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A normal day for a machine learning engineer</text>
+<rect x="30.0" y="60.0" width="40.0" height="110.0" fill="#6b7280" stroke="#6b7280" stroke-width="1" fill-opacity="0.2"/>
+<text x="34.0" y="54.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">9:00</text>
+<text x="50.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">stand-</text>
+<text x="50.0" y="126.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">up</text>
+<rect x="74.0" y="60.0" width="128.0" height="110.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.2"/>
+<text x="78.0" y="54.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">9:30</text>
+<text x="138.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">prepare the</text>
+<text x="138.0" y="126.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">training data</text>
+<rect x="206.0" y="60.0" width="84.0" height="110.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.2"/>
+<text x="210.0" y="54.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">11:00</text>
+<text x="248.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">launch a</text>
+<text x="248.0" y="126.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">training run</text>
+<rect x="294.0" y="60.0" width="84.0" height="110.0" fill="#6b7280" stroke="#6b7280" stroke-width="1" fill-opacity="0.2"/>
+<text x="298.0" y="54.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">12:00</text>
+<text x="336.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">lunch</text>
+<rect x="382.0" y="60.0" width="172.0" height="110.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.2"/>
+<text x="386.0" y="54.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">13:00</text>
+<text x="468.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">evaluate: is it</text>
+<text x="468.0" y="126.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">really better?</text>
+<rect x="558.0" y="60.0" width="172.0" height="110.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.2"/>
+<text x="562.0" y="54.0" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">15:00</text>
+<text x="644.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">ship it</text>
+<text x="644.0" y="126.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">behind an API</text>
+<text x="380.0" y="210.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the model is one part; data, evaluation and serving are the rest</text>
+</svg>

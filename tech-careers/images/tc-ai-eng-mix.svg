@@ -1,0 +1,33 @@
+<svg role="img" width="382pt" height="149pt"
+ viewBox="0.00 0.00 382.00 149.00" xmlns="http://www.w3.org/2000/svg">
+<title>An AI engineer is a software engineer who adds language model skills: prompts, retrieval, tools, agents, evaluation and cost control</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 134.15)">
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-134.15 367.4,-134.15 367.4,14.4 -14.4,14.4"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="black" d="M130,-119.75C130,-119.75 14.25,-119.75 14.25,-119.75 8.25,-119.75 2.25,-113.75 2.25,-107.75 2.25,-107.75 2.25,-81 2.25,-81 2.25,-75 8.25,-69 14.25,-69 14.25,-69 130,-69 130,-69 136,-69 142,-75 142,-81 142,-81 142,-107.75 142,-107.75 142,-113.75 136,-119.75 130,-119.75"/>
+<text xml:space="preserve" text-anchor="middle" x="72.12" y="-104.35" font-family="Helvetica,sans-Serif" font-size="12.00">software engineer</text>
+<text xml:space="preserve" text-anchor="middle" x="72.12" y="-90.1" font-family="Helvetica,sans-Serif" font-size="12.00">backend, APIs, tests,</text>
+<text xml:space="preserve" text-anchor="middle" x="72.12" y="-75.85" font-family="Helvetica,sans-Serif" font-size="12.00">production</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="black" d="M341,-77.38C341,-77.38 280,-77.38 280,-77.38 274,-77.38 268,-71.38 268,-65.38 268,-65.38 268,-53.38 268,-53.38 268,-47.38 274,-41.38 280,-41.38 280,-41.38 341,-41.38 341,-41.38 347,-41.38 353,-47.38 353,-53.38 353,-53.38 353,-65.38 353,-65.38 353,-71.38 347,-77.38 341,-77.38"/>
+<text xml:space="preserve" text-anchor="middle" x="310.5" y="-55.1" font-family="Helvetica,sans-Serif" font-size="12.00">AI engineer</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#6b7280" d="M142.45,-84.11C178.92,-78.71 222.93,-72.19 256.62,-67.21"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="256.74,-70.72 266.12,-65.8 255.72,-63.8 256.74,-70.72"/>
+<text xml:space="preserve" text-anchor="middle" x="206.12" y="-84.09" font-family="Helvetica,sans-Serif" font-size="11.00"> most of the job</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="black" d="M132.25,-50.75C132.25,-50.75 12,-50.75 12,-50.75 6,-50.75 0,-44.75 0,-38.75 0,-38.75 0,-12 0,-12 0,-6 6,0 12,0 12,0 132.25,0 132.25,0 138.25,0 144.25,-6 144.25,-12 144.25,-12 144.25,-38.75 144.25,-38.75 144.25,-44.75 138.25,-50.75 132.25,-50.75"/>
+<text xml:space="preserve" text-anchor="middle" x="72.12" y="-35.35" font-family="Helvetica,sans-Serif" font-size="12.00">language model skills</text>
+<text xml:space="preserve" text-anchor="middle" x="72.12" y="-21.1" font-family="Helvetica,sans-Serif" font-size="12.00">prompts, RAG, tools,</text>
+<text xml:space="preserve" text-anchor="middle" x="72.12" y="-6.85" font-family="Helvetica,sans-Serif" font-size="12.00">agents, evals, cost</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#6b7280" d="M144.69,-35.67C180.67,-40.84 223.51,-47.01 256.5,-51.75"/>
+<polygon fill="#6b7280" stroke="#6b7280" points="255.83,-55.19 266.23,-53.15 256.83,-48.26 255.83,-55.19"/>
+<text xml:space="preserve" text-anchor="middle" x="206.12" y="-53.31" font-family="Helvetica,sans-Serif" font-size="11.00"> what&#39;s new</text>
+</g>
+</g>
+</svg>

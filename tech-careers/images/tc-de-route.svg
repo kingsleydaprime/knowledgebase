@@ -1,0 +1,51 @@
+<svg role="img" width="362pt" height="362pt"
+ viewBox="0.00 0.00 362.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>The route through the vault for data engineering: Python and Git, databases and SQL, warehouses and streaming, ingestion and dbt, orchestration and quality, then feeding AI systems</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 343.75,-344 343.75,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M281.88,-326C281.88,-326 43.88,-326 43.88,-326 37.88,-326 31.88,-320 31.88,-314 31.88,-314 31.88,-302 31.88,-302 31.88,-296 37.88,-290 43.88,-290 43.88,-290 281.88,-290 281.88,-290 287.88,-290 293.88,-296 293.88,-302 293.88,-302 293.88,-314 293.88,-314 293.88,-320 287.88,-326 281.88,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="162.88" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Programming Fundamentals (Python), Git</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M266.07,-268C266.07,-268 59.68,-268 59.68,-268 53.68,-268 47.67,-262 47.67,-256 47.67,-256 47.67,-244 47.67,-244 47.67,-238 53.67,-232 59.67,-232 59.67,-232 266.07,-232 266.07,-232 272.07,-232 278.07,-238 278.07,-244 278.07,-244 278.07,-256 278.07,-256 278.07,-262 272.07,-268 266.07,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="162.88" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Databases and SQL, data modelling</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M162.88,-289.59C162.88,-286.56 162.88,-283.34 162.88,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="166.38,-280.11 162.88,-270.11 159.38,-280.11 166.38,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M313.75,-210C313.75,-210 12,-210 12,-210 6,-210 0,-204 0,-198 0,-198 0,-186 0,-186 0,-180 6,-174 12,-174 12,-174 313.75,-174 313.75,-174 319.75,-174 325.75,-180 325.75,-186 325.75,-186 325.75,-198 325.75,-198 325.75,-204 319.75,-210 313.75,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="162.88" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Data Engineering: warehouses, batch and streaming</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M162.88,-231.59C162.88,-228.56 162.88,-225.34 162.88,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="166.38,-222.11 162.88,-212.11 159.38,-222.11 166.38,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M277.75,-152C277.75,-152 48,-152 48,-152 42,-152 36,-146 36,-140 36,-140 36,-128 36,-128 36,-122 42,-116 48,-116 48,-116 277.75,-116 277.75,-116 283.75,-116 289.75,-122 289.75,-128 289.75,-128 289.75,-140 289.75,-140 289.75,-146 283.75,-152 277.75,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="162.88" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ingestion, Kafka, transformation with dbt</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M162.88,-173.59C162.88,-170.56 162.88,-167.34 162.88,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="166.38,-164.11 162.88,-154.11 159.38,-164.11 166.38,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M266.88,-94C266.88,-94 58.88,-94 58.88,-94 52.88,-94 46.88,-88 46.88,-82 46.88,-82 46.88,-70 46.88,-70 46.88,-64 52.88,-58 58.88,-58 58.88,-58 266.88,-58 266.88,-58 272.88,-58 278.88,-64 278.88,-70 278.88,-70 278.88,-82 278.88,-82 278.88,-88 272.88,-94 266.88,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="162.88" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Orchestration, data quality, the cloud</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M162.88,-115.59C162.88,-112.56 162.88,-109.34 162.88,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="166.38,-106.11 162.88,-96.11 159.38,-106.11 166.38,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M283.75,-36C283.75,-36 42,-36 42,-36 36,-36 30,-30 30,-24 30,-24 30,-12 30,-12 30,-6 36,0 42,0 42,0 283.75,0 283.75,0 289.75,0 295.75,-6 295.75,-12 295.75,-12 295.75,-24 295.75,-24 295.75,-30 289.75,-36 283.75,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="162.88" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Feeding AI: embeddings and retrieval data</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M162.88,-57.59C162.88,-54.56 162.88,-51.34 162.88,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="166.38,-48.11 162.88,-38.11 159.38,-48.11 166.38,-48.11"/>
+</g>
+</g>
+</svg>

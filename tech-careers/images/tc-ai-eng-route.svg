@@ -1,0 +1,51 @@
+<svg role="img" width="368pt" height="362pt"
+ viewBox="0.00 0.00 368.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>The route through the vault for AI engineering: software engineering first, then how LLMs work and calling them, prompts and RAG, tools and agents, evals and production, then fine-tuning and local models</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344 349.75,-344 349.75,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M286.75,-326C286.75,-326 45,-326 45,-326 39,-326 33,-320 33,-314 33,-314 33,-302 33,-302 33,-296 39,-290 45,-290 45,-290 286.75,-290 286.75,-290 292.75,-290 298.75,-296 298.75,-302 298.75,-302 298.75,-314 298.75,-314 298.75,-320 292.75,-326 286.75,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="165.88" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Software engineer basics: lesson 02 route</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M319.75,-268C319.75,-268 12,-268 12,-268 6,-268 0,-262 0,-256 0,-256 0,-244 0,-244 0,-238 6,-232 12,-232 12,-232 319.75,-232 319.75,-232 325.75,-232 331.75,-238 331.75,-244 331.75,-244 331.75,-256 331.75,-256 331.75,-262 325.75,-268 319.75,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="165.88" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">How LLMs work, the model landscape, calling models</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M165.88,-289.59C165.88,-286.56 165.88,-283.34 165.88,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="169.38,-280.11 165.88,-270.11 162.38,-280.11 169.38,-280.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M309.62,-210C309.62,-210 22.12,-210 22.12,-210 16.12,-210 10.12,-204 10.12,-198 10.12,-198 10.12,-186 10.12,-186 10.12,-180 16.12,-174 22.12,-174 22.12,-174 309.62,-174 309.62,-174 315.62,-174 321.62,-180 321.62,-186 321.62,-186 321.62,-198 321.62,-198 321.62,-204 315.62,-210 309.62,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="165.88" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Prompts, structured output, RAG and embeddings</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M165.88,-231.59C165.88,-228.56 165.88,-225.34 165.88,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="169.38,-222.11 165.88,-212.11 162.38,-222.11 169.38,-222.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M269.07,-152C269.07,-152 62.68,-152 62.68,-152 56.68,-152 50.67,-146 50.67,-140 50.67,-140 50.67,-128 50.67,-128 50.67,-122 56.67,-116 62.67,-116 62.67,-116 269.07,-116 269.07,-116 275.07,-116 281.07,-122 281.07,-128 281.07,-128 281.07,-140 281.07,-140 281.07,-146 275.07,-152 269.07,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="165.88" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Tools, MCP and agents</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M165.88,-173.59C165.88,-170.56 165.88,-167.34 165.88,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="169.38,-164.11 165.88,-154.11 162.38,-164.11 169.38,-164.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M279.25,-94C279.25,-94 52.5,-94 52.5,-94 46.5,-94 40.5,-88 40.5,-82 40.5,-82 40.5,-70 40.5,-70 40.5,-64 46.5,-58 52.5,-58 52.5,-58 279.25,-58 279.25,-58 285.25,-58 291.25,-64 291.25,-70 291.25,-70 291.25,-82 291.25,-82 291.25,-88 285.25,-94 279.25,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="165.88" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Evals, safety, reliability, cost and latency</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M165.88,-115.59C165.88,-112.56 165.88,-109.34 165.88,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="169.38,-106.11 165.88,-96.11 162.38,-106.11 169.38,-106.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M294.25,-36C294.25,-36 37.5,-36 37.5,-36 31.5,-36 25.5,-30 25.5,-24 25.5,-24 25.5,-12 25.5,-12 25.5,-6 31.5,0 37.5,0 37.5,0 294.25,0 294.25,0 300.25,0 306.25,-6 306.25,-12 306.25,-12 306.25,-24 306.25,-24 306.25,-30 300.25,-36 294.25,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="165.88" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Fine&#45;tuning and local models (when needed)</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M165.88,-57.59C165.88,-54.56 165.88,-51.34 165.88,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="169.38,-48.11 165.88,-38.11 162.38,-48.11 169.38,-48.11"/>
+</g>
+</g>
+</svg>
