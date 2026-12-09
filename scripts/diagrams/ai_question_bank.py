@@ -506,7 +506,40 @@ def draw_new():
              '501 and 505 on Monday, 503 on Tuesday, 511 on Wednesday', OUT)
 
 
+# ---------- SSG 518 class test (2026) Q2c: the housing decision with new weights ----------
+
+def housing_2026():
+    """Ranks 1 (best) to 4 (worst), as in the class notes; lowest weighted total wins."""
+    from svgkit import Svg, PIX, ACCENT
+    ranks = {'BH': (1, 4, 4), 'S': (4, 1, 1), 'IS': (2, 3, 2), 'R': (3, 2, 3)}
+    w = (0.9, 0.6, 0.3)
+    t = {k: round(sum(a * b for a, b in zip(v, w)), 6) for k, v in ranks.items()}
+    assert t == {'BH': 4.5, 'S': 4.5, 'IS': 4.2, 'R': 4.8} and min(t, key=t.get) == 'IS'
+    # if the table were scores (higher better), the answer would flip to R: say which reading you use
+    assert max(t, key=t.get) == 'R'
+    names = {'BH': 'Bigger home', 'S': 'Storage', 'IS': 'Increase size', 'R': 'Reduce family'}
+    s = Svg(560, 250, 'Class test 2026 Q2c: weighted totals with LST 0.9, time 0.6 and cost 0.3, ranks 1 best. '
+                      'Bigger home 0.9 + 2.4 + 1.2 = 4.5; storage 3.6 + 0.6 + 0.3 = 4.5; increase size 1.8 + 1.8 + 0.6 = 4.2; '
+                      'reduce family size 2.7 + 1.2 + 0.9 = 4.8. The lowest, increase size of existing home, wins')
+    cols = (PIX, ORANGE, '#8b5cf6')
+    for k, key in enumerate(('BH', 'S', 'IS', 'R')):
+        y = 40 + k * 40
+        s.text(120, y + 17, names[key], 12, ACCENT if key == 'IS' else INK, 'end', 'bold')
+        x = 130
+        for j, (rk, wt) in enumerate(zip(ranks[key], w)):
+            s.rect(x, y, rk * wt * 60, 26, cols[j])
+            x += rk * wt * 60
+        s.text(x + 8, y + 18, f'{t[key]:g}' + ('  ← lowest wins' if key == 'IS' else ''), 11,
+               ACCENT if key == 'IS' else INK, 'start', 'bold')
+    for j, (lab, wt) in enumerate(zip(('LST', 'Time', 'Cost'), w)):
+        s.rect(130 + j * 130, 214, 12, 12, cols[j])
+        s.text(148 + j * 130, 224, f'{lab} rank × {wt:g}', 10, INK, 'start')
+    s.save('qb-test26-housing.svg', OUT)
+    return t
+
+
 if __name__ == '__main__':
+    housing_2026()
     vals = check()
     check_new()
     draw_new()

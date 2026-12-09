@@ -9,7 +9,7 @@ Extra practice questions for the Artificial Intelligence subject, grouped by sec
 
 **How to use this:** when you finish a section, try its questions closed-book, on paper, with a calculator. Open the solution only after you have an answer, then compare step by step. For timed practice on the real SSG 518 paper, sit [[artificial-intelligence/mock-exam-1|SSG 518 Mock Exam 1]].
 
-**Where the questions come from:** the older SSG 503 (Artificial Intelligence) papers, 2012/13, 2014/15, 2015/16, 2016/17, 2017/18 and 2019/20, marked "SSG 503" with their year. SSG 503 was the course before SSG 518, with the same lecturers' topics. Questions it asked that aren't on the SSG 518 outline (speech recognition, speech feature vectors, morphemes and parsing) are left out. Questions marked **(from the lessons)** were written from the lessons, with fresh numbers, so every written section has practice beyond the past papers. Sections 06 to 08 (logic, planning, uncertainty) get questions once their lessons are written.
+**Where the questions come from:** the older SSG 503 (Artificial Intelligence) papers, 2012/13, 2014/15, 2015/16, 2016/17, 2017/18 and 2019/20, marked "SSG 503" with their year. SSG 503 was the course before SSG 518, with the same lecturers' topics. Questions it asked that aren't on the SSG 518 outline (speech recognition, speech feature vectors, morphemes and parsing) are left out. The **2026 SSG 518 class test** has its own section. Questions marked **(from the lessons)** were written from the lessons, with fresh numbers, so every written section has practice beyond the past papers. Sections 06 to 08 (logic, planning, uncertainty) get questions once their lessons are written.
 
 **One of the papers' tables is broken**, and the solution shows what to do: the 2019/20 entropy table adds up to 2. In an exam, say so in one line, state the fix you're using, and carry on.
 
@@ -502,6 +502,182 @@ Say in your answer that the two methods agree here because the classes are well 
 <details><summary>Solution</summary>
 
 A self-organising system is one in which overall order arises from local interactions between the parts of an initially disordered system, with no central control or external guidance. Examples: **an ant colony** (ants follow simple local rules and pheromone trails, and efficient paths to food emerge with no leader); **a flock of birds or school of fish** (each animal keeps a distance from its neighbours and the flock moves as one); **a self-organising map** (neurons compete for each input and the map arranges itself so similar inputs land near each other). Each is self-organising because the order isn't designed or imposed; it emerges from many local interactions. See [[machine-learning/11-other-architectures/04-self-organising-systems-1|Self-Organising Systems 1]].
+
+</details>
+
+## SSG 518 class test (2026)
+
+The questions from the 2026 SSG 518 class test, in the order they were set. Question 1 is information theory and self-organising systems; question 2 is rational decision making and pattern classifiers.
+
+### Question 1(a): entropy in information theory (SSG 518 class test, 2026)
+
+→ [[information-theory/01-what-information-is|What Information Is]]
+
+**What is entropy as applied to information theory?**
+
+<details><summary>Solution</summary>
+
+Entropy is the average amount of information, or surprise, in the outcome of a random variable. It measures how uncertain you are before you see the outcome. For a variable $X$ whose outcomes have probabilities $p(x)$:
+
+$$H(X) = -\sum_x p(x) \log_2 p(x) \text{ bits}$$
+
+It is 0 when one outcome is certain, and largest when every outcome is equally likely (1 bit for a fair coin).
+
+**It is the same formula as decision-tree entropy.** A decision tree applies it to the class labels in a group of rows; information theory applies it to any random variable, or to two variables together (joint entropy). If you know one, you know the other.
+
+</details>
+
+### Question 1(b): entropy of a joint table (SSG 518 class test, 2026)
+
+→ [[information-theory/02-entropy-joint-conditional-and-mutual|Entropy, Joint, Conditional and Mutual Information]]
+
+**Find the entropy of the following:**
+
+| X | Y | P(X, Y) |
+|---|---|---|
+| \* | \* | 1/8 |
+| 1 | a | 1/16 |
+| 0 | b | 1/8 |
+| 1 | c | 1/2 |
+| 0 | d | 1/16 |
+| 0 | a | 1/4 |
+| 1 | b | 1/8 |
+| 0 | c | 1/4 |
+| 1 | d | 1/2 |
+
+<details><summary>Solution</summary>
+
+This is the same table as the 2019/20 SSG 503 paper, worked in full under [[artificial-intelligence/question-bank#Entropy from a joint table (SSG 503, 2019/20)|Entropy from a joint table]].
+
+1. **Check the table first.** The probabilities add up to 2, not 1. Write one line saying so: "The table sums to 2, so I divide every entry by 2."
+2. **Joint entropy** of the halved table: $H(X,Y) = -\sum p \log_2 p = 2.8125$ bits.
+3. If the question wants more, the marginals give $H(X) = 1.2261$ bits and $H(Y) = 2.0888$ bits, and the mutual information is $I = H(X) + H(Y) - H(X,Y) = 0.5024$ bits.
+
+</details>
+
+### Question 1(c): three self-organising systems (SSG 518 class test, 2026)
+
+→ [[machine-learning/11-other-architectures/04-self-organising-systems-1|Self-Organising Systems 1]]
+
+**Give three examples of self-organising systems and explain why each can be said to be a self-organising system.**
+
+<details><summary>Solution</summary>
+
+A system is self-organising when order across the whole system emerges from its parts acting on local information, through feedback, with no central control. Each example must show those three things.
+
+1. **A flock of birds.** Each bird only follows its nearest neighbours' speed and direction (local interaction). A turn by a few birds spreads through the flock (feedback). The whole flock moves as one shape, but no bird leads it or knows its shape (emergence, no central control).
+2. **A magnet forming (spontaneous magnetism).** The tiny magnetic units start pointing in random directions. Each lines up with its neighbours (local interaction), and the alignments reinforce each other (positive feedback). The whole piece ends up with one magnetic direction that nothing outside imposed.
+3. **An ant colony finding food.** Each ant follows the pheromone trail nearest to it and lays more pheromone on the way back (local interaction and positive feedback). Short paths get more pheromone, so the colony settles on the shortest route, though no ant plans it.
+
+Other accepted examples: cellular automata, herds of animals, groupthink, a self-organising map.
+
+</details>
+
+### Question 2(a): decision making and its goal (SSG 518 class test, 2026)
+
+→ [[machine-learning/11-other-architectures/07-rational-decision-making-1|Rational Decision Making 1]]
+
+**Define decision making and state its goals.**
+
+<details><summary>Solution</summary>
+
+**Decision making** is the process of choosing a course of action out of a number of different alternatives.
+
+**Its goal** is to pick the course of action that brings the most benefit to the decision maker (in an organisation, to the organisation). Rational decision making reaches that goal by comparing the costs and benefits of every option with logic and a systematic process, instead of feeling, so that it gets the most benefit for the least cost.
+
+</details>
+
+### Question 2(b): the two types of decision (SSG 518 class test, 2026)
+
+→ [[machine-learning/11-other-architectures/07-rational-decision-making-1|Rational Decision Making 1]]
+
+**Explain two types of decision you know.**
+
+<details><summary>Solution</summary>
+
+1. **Deciding "which one".** You pick one option from a list, for example which of three used cars to buy, or whether to go to class or to church. You decide it with **net benefit**.
+2. **Deciding "how many".** You choose an amount, for example how many hours to study or how many tyres to replace. You decide it with **marginal analysis**.
+
+</details>
+
+### Question 2(c): the housing decision with new weights (SSG 518 class test, 2026)
+
+→ [[machine-learning/11-other-architectures/08-rational-decision-making-2|Rational Decision Making 2]]
+
+**Solve the following problem using the rational decision making technique. Long-term solution (LST) has the weight 0.9, time 0.6 and cost 0.3.**
+
+| Alternative | LST | Time | Cost |
+|---|---|---|---|
+| Bigger home | 1 | 4 | 4 |
+| Storage | 4 | 1 | 1 |
+| Increase size of existing home | 2 | 3 | 2 |
+| Reduce family size | 3 | 2 | 3 |
+
+<details><summary>Solution</summary>
+
+**Say how you read the table.** These are ranks, as in the class notes: 1 is the best and 4 the worst on each criterion. So the **lowest** weighted total wins. Write that line in your answer; it is where the marks for method start.
+
+**Formula:** total = (LST rank × 0.9) + (time rank × 0.6) + (cost rank × 0.3).
+
+| Alternative | LST × 0.9 | Time × 0.6 | Cost × 0.3 | Total |
+|---|---|---|---|---|
+| Bigger home | 1 × 0.9 = 0.9 | 4 × 0.6 = 2.4 | 4 × 0.3 = 1.2 | 4.5 |
+| Storage | 4 × 0.9 = 3.6 | 1 × 0.6 = 0.6 | 1 × 0.3 = 0.3 | 4.5 |
+| Increase size of existing home | 2 × 0.9 = 1.8 | 3 × 0.6 = 1.8 | 2 × 0.3 = 0.6 | **4.2** |
+| Reduce family size | 3 × 0.9 = 2.7 | 2 × 0.6 = 1.2 | 3 × 0.3 = 0.9 | 4.8 |
+
+![Weighted totals with LST 0.9, time 0.6 and cost 0.3, ranks 1 best: bigger home 4.5, storage 4.5, increase size 4.2, reduce family size 4.8. The shortest bar, increase size of existing home, wins.](images/qb-test26-housing.svg)
+
+**Answer: increase the size of the existing home (4.2).** It is never the best on any one criterion, but it is second best on the one that matters most and never the worst, so it has the lowest total.
+
+**Worth one more line:** in the class notes the weights were 0.6, 0.3 and 0.1 and the bigger home won (2.2). Here time and cost carry much more weight next to LST (0.6 and 0.3 against 0.9), so the bigger home's bad time and cost ranks pull it down to a tie with storage.
+
+</details>
+
+### Question 2(d): marginal benefit and marginal cost (SSG 518 class test, 2026)
+
+→ [[machine-learning/11-other-architectures/07-rational-decision-making-1|Rational Decision Making 1]]
+
+**Differentiate between marginal benefit and marginal cost.**
+
+<details><summary>Solution</summary>
+
+1. **Marginal benefit** is the extra benefit you get from taking one more step: one more tyre, one more hour of study.
+2. **Marginal cost** is the extra cost of taking that same one more step.
+
+You compare the two for every step: take the step only when its marginal benefit is bigger than its marginal cost. For example, if a third new tyre adds ₦9,000 to the car's value but costs ₦10,000, its marginal benefit is below its marginal cost, so you stop at two tyres. Marginal benefit usually falls with each step, which is why there is a stopping point.
+
+</details>
+
+### Question 2(e): the option each type of decision chooses (SSG 518 class test, 2026)
+
+→ [[machine-learning/11-other-architectures/07-rational-decision-making-1|Rational Decision Making 1]]
+
+**What option do you consider in the two types of decision making methods?**
+
+<details><summary>Solution</summary>
+
+1. **"Which one" (net benefit).** Work out net benefit = benefit − cost for each option. Never choose an option with a negative net benefit; among the rest, choose the one with the **highest positive net benefit**. If every option is negative, choose none.
+2. **"How many" (marginal analysis).** Take each extra unit only while its **marginal benefit is bigger than its marginal cost**, and stop at the first unit where it isn't.
+
+</details>
+
+### Question 2(f): parametric and non-parametric models (SSG 518 class test, 2026)
+
+→ [[machine-learning/06-classical-ml/35-parametric-and-non-parametric-classifiers-1|Parametric and Non-Parametric Classifiers 1]]
+
+**Differentiate parametric and non-parametric models.**
+
+<details><summary>Solution</summary>
+
+| | Parametric | Non-parametric |
+|---|---|---|
+| Form | Assumes a fixed shape for the data, such as a Gaussian bell | Assumes no fixed shape; the data decides it |
+| Number of parameters | Fixed before training, whatever the amount of data (a Gaussian has a mean and a variance per feature) | Grows with the data (KNN keeps every training point) |
+| Training data after training | Can be thrown away; only the parameters are kept | Must be kept, because predictions use it |
+| Speed and memory | Fast and small | Slower and larger as the data grows |
+| When it does well | When the assumed shape is right, even with little data | When the shape is unknown or odd, given enough data |
+| Examples | Naive Bayes with Gaussians, the minimum-distance (nearest-mean) classifier, linear and logistic regression | KNN, Parzen windows, kernel density estimation, decision trees |
 
 </details>
 

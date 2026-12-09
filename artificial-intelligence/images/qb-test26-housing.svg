@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" role="img">
+<title>Class test 2026 Q2c: weighted totals with LST 0.9, time 0.6 and cost 0.3, ranks 1 best. Bigger home 0.9 + 2.4 + 1.2 = 4.5; storage 3.6 + 0.6 + 0.3 = 4.5; increase size 1.8 + 1.8 + 0.6 = 4.2; reduce family size 2.7 + 1.2 + 0.9 = 4.8. The lowest, increase size of existing home, wins</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="120.0" y="57.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">Bigger home</text>
+<rect x="130.0" y="40.0" width="54.0" height="26.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="184.0" y="40.0" width="144.0" height="26.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="328.0" y="40.0" width="72.0" height="26.0" fill="#8b5cf6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="408.0" y="58.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">4.5</text>
+<text x="120.0" y="97.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">Storage</text>
+<rect x="130.0" y="80.0" width="216.0" height="26.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="346.0" y="80.0" width="36.0" height="26.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="382.0" y="80.0" width="18.0" height="26.0" fill="#8b5cf6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="408.0" y="98.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">4.5</text>
+<text x="120.0" y="137.0" font-size="12" fill="#059669" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">Increase size</text>
+<rect x="130.0" y="120.0" width="108.0" height="26.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="238.0" y="120.0" width="108.0" height="26.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="346.0" y="120.0" width="36.0" height="26.0" fill="#8b5cf6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="390.0" y="138.0" font-size="11" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">4.2  ← lowest wins</text>
+<text x="120.0" y="177.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">Reduce family</text>
+<rect x="130.0" y="160.0" width="162.0" height="26.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="292.0" y="160.0" width="72.0" height="26.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="364.0" y="160.0" width="54.0" height="26.0" fill="#8b5cf6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="426.0" y="178.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">4.8</text>
+<rect x="130.0" y="214.0" width="12.0" height="12.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="148.0" y="224.0" font-size="10" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">LST rank × 0.9</text>
+<rect x="260.0" y="214.0" width="12.0" height="12.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="278.0" y="224.0" font-size="10" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Time rank × 0.6</text>
+<rect x="390.0" y="214.0" width="12.0" height="12.0" fill="#8b5cf6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="408.0" y="224.0" font-size="10" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Cost rank × 0.3</text>
+</svg>
