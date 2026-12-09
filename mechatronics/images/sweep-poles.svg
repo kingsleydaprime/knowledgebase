@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="680" height="390" role="img">
+<title>Poles of the mass-spring-damper characteristic equation M s squared plus f s plus K = 0, on the s-plane, for three example values. With M = 1, f = 4, K = 3 the poles are -1 and -3 on the real axis: the mass settles without oscillating. With M = 1, f = 2, K = 5 they are -1 plus and minus 2j: it oscillates while settling. With no damper, f = 0 and K = 4, they are plus and minus 2j on the imaginary axis: it oscillates for ever, like the tapped mass</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="220.0" y1="165.0" x2="487.5" y2="165.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="420.0" y1="30.0" x2="420.0" y2="300.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="491.5" y="169.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">real</text>
+<text x="426.0" y="34.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">imaginary</text>
+<line x1="285.0" y1="161.0" x2="285.0" y2="169.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="285.0" y="185.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-3</text>
+<line x1="330.0" y1="161.0" x2="330.0" y2="169.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="330.0" y="185.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-2</text>
+<line x1="375.0" y1="161.0" x2="375.0" y2="169.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="375.0" y="185.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="416.0" y1="255.0" x2="424.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="410.0" y="259.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-2j</text>
+<line x1="416.0" y1="75.0" x2="424.0" y2="75.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="410.0" y="79.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2j</text>
+<rect x="220.0" y="30.0" width="200.0" height="270.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.06"/>
+<text x="330.0" y="46.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">left half: stable</text>
+<line x1="368.0" y1="158.0" x2="382.0" y2="172.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="368.0" y1="172.0" x2="382.0" y2="158.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="278.0" y1="158.0" x2="292.0" y2="172.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="278.0" y1="172.0" x2="292.0" y2="158.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="368.0" y1="68.0" x2="382.0" y2="82.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="368.0" y1="82.0" x2="382.0" y2="68.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="368.0" y1="248.0" x2="382.0" y2="262.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="368.0" y1="262.0" x2="382.0" y2="248.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="413.0" y1="68.0" x2="427.0" y2="82.0" stroke="#7c3aed" stroke-width="3"/>
+<line x1="413.0" y1="82.0" x2="427.0" y2="68.0" stroke="#7c3aed" stroke-width="3"/>
+<line x1="413.0" y1="248.0" x2="427.0" y2="262.0" stroke="#7c3aed" stroke-width="3"/>
+<line x1="413.0" y1="262.0" x2="427.0" y2="248.0" stroke="#7c3aed" stroke-width="3"/>
+<text x="20.0" y="318.0" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">× M=1, f=4, K=3: −1, −3 (settles, no swing)</text>
+<text x="20.0" y="340.0" font-size="12.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">× M=1, f=2, K=5: −1 ± 2j (swings, then settles)</text>
+<text x="20.0" y="362.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">× M=1, f=0, K=4: ± 2j (swings for ever)</text>
+<text x="340.0" y="28.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the roots of M s² + f s + K = 0 decide how the mass moves</text>
+</svg>

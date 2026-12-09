@@ -28,6 +28,13 @@ $$F(A,B,C,D) = \sum m(1,3,4,6,8,9,11,13,15) + \sum d(0,2,14)$$
 
 and the job is to find the **simplest** sum-of-products expression that gives the same output. Simplest means fewest terms, then fewest literals (variables in the terms) — because each term is an AND gate and each literal is a gate input.
 
+## Seeing the function on a map
+<!-- bite: 338dc8c9-7774-41bf-a803-61b6e7df017f -->
+
+The function's nine minterms are the 1s and its three don't-cares the Xs. The lesson groups them to find the simplest expression.
+
+![Karnaugh map of F = sum of minterms 1, 3, 4, 6, 8, 9, 11, 13, 15 with don't-cares 0, 2 and 14: ones in those nine cells, X in the three don't-care cells, zeros elsewhere](images/logic-f2-cells.svg)
+
 ## The running example
 <!-- bite: d51d0b5b-83d3-474b-8d81-8c7b56480fa3 -->
 
@@ -50,6 +57,13 @@ So Σm(1, 3, 4, …) means: F is 1 for combinations 1, 3, 4, … and the **canon
 $$F = A'B'C'D + A'B'CD + A'BC'D' + \cdots$$
 
 Nine minterms, each needing a four-input AND gate. That is the unminimised controller.
+
+## Seeing where each minterm lives
+<!-- bite: b8bb1477-e2f9-45e9-a840-e98b20d1abfb -->
+
+Each cell holds one minterm number: the canonical form lists exactly the cells that hold a 1.
+
+![An empty four-variable Karnaugh map: rows labelled by A and B and columns by C and D, each in Gray-code order 00, 01, 11, 10, with each cell showing its minterm number](images/logic-kmap-layout.svg)
 
 ## Don't-care conditions
 <!-- bite: bbb91d1f-3e25-4b51-8a43-248d1596e7e2 -->
@@ -312,7 +326,9 @@ You are done when you can fill and group a four-variable map with wrap-arounds a
 
 Recap: Gray-coded map; group 1s in rectangles of powers of two, as big and as few as possible, wrapping round; use Xs only when they help; keep the variables that do not change.
 
-That closes section E and the SSG 415 core. Section F is the robotics follow-on course: [[mechatronics/29-serial-and-parallel-manipulators|Serial and Parallel Manipulators]].
+That closes section E and the SSG 415 core.
+
+**Next:** [[mechatronics/29-serial-and-parallel-manipulators|Serial and Parallel Manipulators]], which starts section F, the robotics follow-on course. (Lessons 21–28 are planned but not written yet, and nothing in section F depends on them.)
 
 ## Related
 <!-- bite: 4dc46cc3-e9e1-4912-aba9-52b907035ea8 -->

@@ -1,0 +1,59 @@
+<svg role="img" width="310pt" height="420pt"
+ viewBox="0.00 0.00 310.00 420.00" xmlns="http://www.w3.org/2000/svg">
+<title>Editing a whole piece in seven passes, from big to small: structure, then paragraphs, then sentences, then words, then grammar, then punctuation, capitals and numbers, and last, a slow proofread aloud. Fixing big things first means you never polish a sentence you later delete</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 402)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-402 292,-402 292,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M240.2,-384C240.2,-384 33.8,-384 33.8,-384 27.8,-384 21.8,-378 21.8,-372 21.8,-372 21.8,-360 21.8,-360 21.8,-354 27.8,-348 33.8,-348 33.8,-348 240.2,-348 240.2,-348 246.2,-348 252.2,-354 252.2,-360 252.2,-360 252.2,-372 252.2,-372 252.2,-378 246.2,-384 240.2,-384"/>
+<text xml:space="preserve" text-anchor="middle" x="137" y="-360.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. Structure: is the order right?</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M240.2,-326C240.2,-326 33.8,-326 33.8,-326 27.8,-326 21.8,-320 21.8,-314 21.8,-314 21.8,-302 21.8,-302 21.8,-296 27.8,-290 33.8,-290 33.8,-290 240.2,-290 240.2,-290 246.2,-290 252.2,-296 252.2,-302 252.2,-302 252.2,-314 252.2,-314 252.2,-320 246.2,-326 240.2,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="137" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. Paragraphs: one idea each?</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M137,-347.59C137,-344.56 137,-341.34 137,-338.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="140.5,-338.11 137,-328.11 133.5,-338.11 140.5,-338.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M262,-268C262,-268 12,-268 12,-268 6,-268 0,-262 0,-256 0,-256 0,-244 0,-244 0,-238 6,-232 12,-232 12,-232 262,-232 262,-232 268,-232 274,-238 274,-244 274,-244 274,-256 274,-256 274,-262 268,-268 262,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="137" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. Sentences: clear, complete, not too long?</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M137,-289.59C137,-286.56 137,-283.34 137,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="140.5,-280.11 137,-270.11 133.5,-280.11 140.5,-280.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M240.2,-210C240.2,-210 33.8,-210 33.8,-210 27.8,-210 21.8,-204 21.8,-198 21.8,-198 21.8,-186 21.8,-186 21.8,-180 27.8,-174 33.8,-174 33.8,-174 240.2,-174 240.2,-174 246.2,-174 252.2,-180 252.2,-186 252.2,-186 252.2,-198 252.2,-198 252.2,-204 246.2,-210 240.2,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="137" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4. Words: plain, precise, cut?</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M137,-231.59C137,-228.56 137,-225.34 137,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="140.5,-222.11 137,-212.11 133.5,-222.11 140.5,-222.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M240.2,-152C240.2,-152 33.8,-152 33.8,-152 27.8,-152 21.8,-146 21.8,-140 21.8,-140 21.8,-128 21.8,-128 21.8,-122 27.8,-116 33.8,-116 33.8,-116 240.2,-116 240.2,-116 246.2,-116 252.2,-122 252.2,-128 252.2,-128 252.2,-140 252.2,-140 252.2,-146 246.2,-152 240.2,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="137" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5. Grammar: concord and tense?</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M137,-173.59C137,-170.56 137,-167.34 137,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="140.5,-164.11 137,-154.11 133.5,-164.11 140.5,-164.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M240.2,-94C240.2,-94 33.8,-94 33.8,-94 27.8,-94 21.8,-88 21.8,-82 21.8,-82 21.8,-70 21.8,-70 21.8,-64 27.8,-58 33.8,-58 33.8,-58 240.2,-58 240.2,-58 246.2,-58 252.2,-64 252.2,-70 252.2,-70 252.2,-82 252.2,-82 252.2,-88 246.2,-94 240.2,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="137" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">6. Punctuation, capitals, numbers</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M137,-115.59C137,-112.56 137,-109.34 137,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="140.5,-106.11 137,-96.11 133.5,-106.11 140.5,-106.11"/>
+</g>
+<g id="node7" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M240.2,-36C240.2,-36 33.8,-36 33.8,-36 27.8,-36 21.8,-30 21.8,-24 21.8,-24 21.8,-12 21.8,-12 21.8,-6 27.8,0 33.8,0 33.8,0 240.2,0 240.2,0 246.2,0 252.2,-6 252.2,-12 252.2,-12 252.2,-24 252.2,-24 252.2,-30 246.2,-36 240.2,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="137" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">7. Proofread aloud, slowly</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M137,-57.59C137,-54.56 137,-51.34 137,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="140.5,-48.11 137,-38.11 133.5,-48.11 140.5,-48.11"/>
+</g>
+</g>
+</svg>

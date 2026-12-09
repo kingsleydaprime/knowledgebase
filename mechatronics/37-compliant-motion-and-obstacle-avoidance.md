@@ -42,6 +42,13 @@ $$d = \sqrt{(x_d - x_0)^2 + (y_d - y_0)^2} = \sqrt{(5 - 1)^2 + (6 - 2)^2} = \sqr
 
 At the top speed of 1.0 m/s, no path can take less than 5.66 s. But check the line itself: it runs along y = x + 1, and the obstacle's centre (3, 4) is **on it**. The straight path drives straight through the obstacle, so a detour is unavoidable.
 
+## Seeing the path and the field
+<!-- bite: b39c19e5-32b2-4d13-8372-26da3674ce55 -->
+
+The straight line from (1, 2) to (5, 6) is the 5.66 m distance; the potential field below bends the path round the obstacle.
+
+![Potential-field path planning from (1, 2) to (5, 6) around a circular obstacle of radius 1 m at (3, 4). The straight line passes through the obstacle centre; gradient descent started exactly on that line stalls in front of the obstacle, while a start just off the line slides round it and reaches the target](images/robot-potential-field.svg)
+
 ## Step 2: potential fields
 <!-- bite: 741fce6c-d890-47c8-a93f-fcc8c569a3f0 -->
 
@@ -107,6 +114,13 @@ $$R_{max} = 1.0 + 1.5 + 1.0 = 3.5\ \text{m} \qquad d = \sqrt{3^2 + 2^2} = 3.61\ 
 
 $d > R_{\max}$: **the target is out of reach**, whatever the joint limits. So no joint angles solve part (a). The best the arm can do is stretch straight towards it: θ₁ = atan2(2, 3) = 33.7°, θ₂ = θ₃ = 0 — which is within all three limits, but is also an arm singularity, so it can do nothing in that direction once there.
 
+## Seeing the reach check
+<!-- bite: 4ea3af41-0567-43e8-b125-f90d6ad0527f -->
+
+The target lies just outside the circle the arm can reach, so no joint angles solve it; the best pose is stretched straight towards it.
+
+![Reach check for tutorial T_6 Q2: a three-link arm with links 1.0, 1.5 and 1.0 m can reach at most 3.5 m from its base, shown as a circle. The target (3.0, 2.0) is 3.61 m away, just outside the circle, so it cannot be reached; the best the arm can do is stretch straight towards it at 33.7 degrees](images/sweep-t6-reach.svg)
+
 ## Constrained optimisation for joint and workspace limits
 <!-- bite: 9e0d781a-e2e0-485a-bc18-33a08026a06b -->
 
@@ -128,6 +142,13 @@ When a robot touches something, a pure position controller is dangerous: if the 
 $$F = K\,(x_d - x) + B\,(\dot{x}_d - \dot{x})$$
 
 Remember the mass–spring–damper of lesson 14? This is the same element laws, now programmed into the controller. Small K makes the hand soft (good for contact); large K makes it stiff (good for accuracy in free space). **Hybrid position/force control** goes further: control force in the direction you touch (pressing on the table) and position in the directions you move (sliding across it).
+
+## Seeing compliance
+<!-- bite: 861672a8-00cf-4289-872c-78724ec01f4b -->
+
+The controller joins the hand to its desired position by a virtual spring K and damper B. Touching a higher table compresses the spring, so the force stays limited.
+
+![Compliant control: the robot hand is joined to its desired position x_d by a virtual spring K and damper B, programmed into the controller. When the hand meets a table that is higher than expected, the spring is compressed and pushes with a limited force F = K (x_d minus x) plus B times the velocity difference, instead of driving harder and harder. Small K is soft, large K is stiff](images/sweep-compliance.svg)
 
 ## Terms used in constrained motion
 <!-- bite: ab5108fe-3e6e-49d9-a94c-5b6a89808f87 -->
@@ -226,7 +247,7 @@ You are done when you can compute distances and repulsive potentials (stating wh
 
 Recap: $d = \sqrt{\Delta x^2 + \Delta y^2}$ gives the minimum path and time; $U_{\text{rep}} = \frac{k_r}{2}\left(\frac{1}{r} - \frac{1}{r_0}\right)^2$ inside $r_0$, zero outside; follow $-\nabla U$, watch for local minima; handle limits by clamping, null-space motion or barriers; compliance $F = K(x_d - x) + B(\dot{x}_d - \dot{x})$.
 
-That is the end of the course. Go back to the [[mechatronics/index|Mechatronics]] index for the full map, or revisit the exam topics through the end-of-lesson quizzes.
+**Next:** this is the last lesson of the subject. Go back to the [[mechatronics/index|Mechatronics]] index for the full map, or revisit the exam topics through the end-of-lesson quizzes.
 
 ## Related
 <!-- bite: 94b592d0-c396-4e60-b871-4e8cc863231e -->

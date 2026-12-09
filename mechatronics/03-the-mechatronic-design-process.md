@@ -163,7 +163,7 @@ You are done when you can draw the design process with its feedback loops, name 
 
 Recap: modelling-and-simulation phase (need → concept/spec → first-principle model → select sensors/actuators → detailed model → control design → optimise, looping back), then prototyping with hardware-in-the-loop, then deployment and life-cycle optimisation.
 
-Next, [[mechatronics/04-examples-of-mechatronic-systems|Examples of Mechatronic Systems]] grounds all of this in real products — including the four systems that make a modern car mechatronic.
+**Next:** [[mechatronics/04-examples-of-mechatronic-systems|Examples of Mechatronic Systems]] grounds all of this in real products — including the four systems that make a modern car mechatronic.
 
 ## Related
 <!-- bite: cabaa4ba-cdee-4cef-8958-77a983a43386 -->

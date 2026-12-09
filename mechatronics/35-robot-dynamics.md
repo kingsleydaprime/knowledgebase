@@ -28,6 +28,13 @@ $$\boldsymbol{\tau} = M(q)\ddot{q} + C(q, \dot{q})\dot{q} + g(q)$$
 
 — torques equal **inertia** (mass matrix times acceleration), plus **coupling** (Coriolis and centrifugal terms), plus **gravity**. Both methods in this lesson produce exactly this; they just get there differently.
 
+## Seeing the running example
+<!-- bite: 7d6617db-0b8b-4409-94dc-36524180f534 -->
+
+The one-link arm: its $M(q)$ is the rod's inertia about the pivot, and its $g(q)$ the turning effect of its weight at the centre of mass.
+
+![The one-link arm: a uniform rod of mass m and length a hangs from a pivot, at angle theta from the hanging-down position; its weight mg acts at its centre of mass, a/2 from the pivot, which sits a height (a/2) cos theta below the pivot; the joint torque tau turns it; its moment of inertia about the pivot is one third m a squared](images/robot-one-link.svg)
+
 ## The running example: a one-link arm
 <!-- bite: 400c3f2d-841d-4364-97de-eefa14cc0e5a -->
 
@@ -96,6 +103,13 @@ The exam asks you to set x₁ = θ and x₂ = θ̇. Then the one second-order eq
 $$\dot{x}_1 = x_2, \qquad \dot{x}_2 = \frac{3}{ma^2}\,\tau - \frac{3g}{2a}\sin x_1$$
 
 (The second comes from solving the model for θ̈.) This is still **nonlinear**, because of sin x₁.
+
+## Seeing the state equations run
+<!-- bite: b0b14c50-492e-49c4-89d6-c5d9c8cffbff -->
+
+These are the two state equations integrated step by step: $x_1$ is the angle plotted here, and $x_2$ its rate of change.
+
+![Swinging one-link arm (a = 1 m) released from rest: the nonlinear model and the linearised model agree closely when released from 10 degrees, but drift apart in period when released from 60 degrees](images/robot-linearisation.svg)
 
 ## Linearising about the hanging position
 <!-- bite: 59f0193a-da83-4eb6-8002-a3ee6a2ccc91 -->
@@ -305,7 +319,7 @@ You are done when you can describe both methods, derive the one-link equation fr
 
 Recap: τ = M(q)q̈ + C(q, q̇)q̇ + g(q); Newton–Euler is recursive (forward velocities, backward forces); Lagrange uses L = K − P and d/dt(∂L/∂q̇) − ∂L/∂q = τ; one-link arm: A = [0, 1; −3g/2a, 0], B = [0; 3/(ma²)].
 
-Next, [[mechatronics/36-multi-fingered-grasping|Multi-Fingered Grasping]] looks at the other end of the arm: the hand, and how several fingers hold an object without it slipping.
+**Next:** [[mechatronics/36-multi-fingered-grasping|Multi-Fingered Grasping]] looks at the other end of the arm: the hand, and how several fingers hold an object without it slipping.
 
 ## Related
 <!-- bite: ed528611-771e-4c3e-bd12-6c1bb3015563 -->

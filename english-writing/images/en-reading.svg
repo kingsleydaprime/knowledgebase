@@ -1,0 +1,43 @@
+<svg role="img" width="300pt" height="304pt"
+ viewBox="0.00 0.00 300.00 304.00" xmlns="http://www.w3.org/2000/svg">
+<title>Reading for meaning in five steps: skim the title and first and last paragraphs; find the main idea in one sentence; separate facts from opinions; work out what is implied but not said; then check you can say it back in your own words</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 286)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-286 281.5,-286 281.5,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M234.95,-268C234.95,-268 28.55,-268 28.55,-268 22.55,-268 16.55,-262 16.55,-256 16.55,-256 16.55,-244 16.55,-244 16.55,-238 22.55,-232 28.55,-232 28.55,-232 234.95,-232 234.95,-232 240.95,-232 246.95,-238 246.95,-244 246.95,-244 246.95,-256 246.95,-256 246.95,-262 240.95,-268 234.95,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="131.75" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Skim: title, first and last paragraphs</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M234.95,-210C234.95,-210 28.55,-210 28.55,-210 22.55,-210 16.55,-204 16.55,-198 16.55,-198 16.55,-186 16.55,-186 16.55,-180 22.55,-174 28.55,-174 28.55,-174 234.95,-174 234.95,-174 240.95,-174 246.95,-180 246.95,-186 246.95,-186 246.95,-198 246.95,-198 246.95,-204 240.95,-210 234.95,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="131.75" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Find the main idea in one sentence</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M131.75,-231.59C131.75,-228.56 131.75,-225.34 131.75,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="135.25,-222.11 131.75,-212.11 128.25,-222.11 135.25,-222.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M234.95,-152C234.95,-152 28.55,-152 28.55,-152 22.55,-152 16.55,-146 16.55,-140 16.55,-140 16.55,-128 16.55,-128 16.55,-122 22.55,-116 28.55,-116 28.55,-116 234.95,-116 234.95,-116 240.95,-116 246.95,-122 246.95,-128 246.95,-128 246.95,-140 246.95,-140 246.95,-146 240.95,-152 234.95,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="131.75" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Separate fact from opinion</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M131.75,-173.59C131.75,-170.56 131.75,-167.34 131.75,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="135.25,-164.11 131.75,-154.11 128.25,-164.11 135.25,-164.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M247.75,-94C247.75,-94 15.75,-94 15.75,-94 9.75,-94 3.75,-88 3.75,-82 3.75,-82 3.75,-70 3.75,-70 3.75,-64 9.75,-58 15.75,-58 15.75,-58 247.75,-58 247.75,-58 253.75,-58 259.75,-64 259.75,-70 259.75,-70 259.75,-82 259.75,-82 259.75,-88 253.75,-94 247.75,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="131.75" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Read between the lines: what is implied?</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M131.75,-115.59C131.75,-112.56 131.75,-109.34 131.75,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="135.25,-106.11 131.75,-96.11 128.25,-106.11 135.25,-106.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M251.5,-36C251.5,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 251.5,0 251.5,0 257.5,0 263.5,-6 263.5,-12 263.5,-12 263.5,-24 263.5,-24 263.5,-30 257.5,-36 251.5,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="131.75" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Check: can you say it back in your words?</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M131.75,-57.59C131.75,-54.56 131.75,-51.34 131.75,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="135.25,-48.11 131.75,-38.11 128.25,-48.11 135.25,-48.11"/>
+</g>
+</g>
+</svg>

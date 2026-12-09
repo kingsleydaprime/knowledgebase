@@ -44,6 +44,13 @@ $$x = \sum_{i=1}^{n} l_i\cos q_i, \qquad y = \sum_{i=1}^{n} l_i\sin q_i$$
 
 with each qᵢ the **absolute** angle of link i, not a relative joint angle. That differs from lesson 30's cumulative angles, so in these tutorials take each qᵢ as the link's direction. It also makes the Jacobian column for link i simply (−lᵢ sin qᵢ, lᵢ cos qᵢ), like the parallel manipulator's.
 
+## Seeing absolute angles
+<!-- bite: ab7d1c15-c578-40d6-9f64-57acfc06e169 -->
+
+Each $q_i$ is measured from the horizontal at the start of its own link, so link $i$ adds $l_i\cos q_i$ across and $l_i\sin q_i$ up.
+
+![The tutorial's absolute angles: each link's angle q is measured from the horizontal x direction, not from the link before. Link 1 points at q1 = 45 degrees; link 2, starting where link 1 ends, points at q2 = 60 degrees, measured from its own dashed horizontal line. So link i's tip moves by l_i cos q_i across and l_i sin q_i up](images/sweep-absolute-angles.svg)
+
 ## Workspace bounds
 <!-- bite: 075ee1cb-9548-405f-af00-ece2243a15b1 -->
 
@@ -64,6 +71,13 @@ $$x = 0.5\cos 45° + 0.7\cos 60° + 0.8\cos 90° + 0.6\cos 120° + 0.9\cos 150°
 $$y = 0.5\sin 45° + 0.7\sin 60° + 0.8\sin 90° + 0.6\sin 120° + 0.9\sin 150° + 0 = 2.729\ \text{m}$$
 
 The workspace is the set of *all* such points as the joints sweep their ranges — so to get an area (in 3-D, a volume), you must consider every pose, which is a job for a numerical method.
+
+## Seeing the pose
+<!-- bite: 5b995286-0a3f-47b9-aaea-4614c9916de7 -->
+
+The six links at the tutorial's angles, ending at the one point the sums give: $(-1.076, 2.729)$ m.
+
+![The six-link arm of tutorial T_4 at q = 45, 60, 90, 120, 150 and 180 degrees, with links 0.5, 0.7, 0.8, 0.6, 0.9 and 0.7 m. The links climb up and curl back to the left, and the hand ends at x = -1.076 m, y = 2.729 m: one point, not an area](images/sweep-t4-pose.svg)
 
 ## Estimating the workspace numerically
 <!-- bite: ff69da18-127c-4879-8c14-35e8e94b7516 -->
@@ -106,6 +120,13 @@ $$w = \sqrt{\det(JJ^{T})}$$
 With the tutorial's convention, the columns of J are (−lᵢ sin qᵢ, lᵢ cos qᵢ). Working it through, det(JJᵀ) = 5.35, so **w = 2.31**.
 
 **Q3(b)** — its significance: w measures how freely the hand can move and push in every direction at this pose. Large w means the arm can move quickly and precisely in any direction; w near zero means it is close to a singularity, with some directions almost lost and joint speeds blowing up. So a task should be planned in poses with high w.
+
+## Seeing manipulability
+<!-- bite: ba4e87ea-be8b-451c-ae08-190dee90cd38 -->
+
+For a two-link arm, $w = \sqrt{\det(JJ^T)} = |\sin\theta_2|$: zero when the arm is straight or folded, largest at right angles. The six-link index works the same way.
+
+![Manipulability w = |sin theta2| of a two-link arm with unit links, plotted for theta2 from -180 to 180 degrees: it is zero at 0 and plus or minus 180 degrees, the singular poses, and largest at plus or minus 90 degrees](images/robot-manipulability.svg)
 
 ## A task-based index and error propagation
 <!-- bite: e9c86dd8-1cdf-4c57-99b2-646dce045f2a -->
@@ -229,7 +250,7 @@ You are done when you can bound and estimate a workspace, compute and rank joint
 
 Recap: workspace bound ½πR_max² (planar, half-plane links); one pose is one point; JPI = range/length; w = √det(JJᵀ); δx ≈ Jδq, combined by root-sum-square; use the indices to choose link lengths, joint limits, encoders and task poses.
 
-Next, [[mechatronics/34-parallel-manipulators|Parallel Manipulators]] — then dynamics, grasping, and finally motion around obstacles.
+**Next:** [[mechatronics/34-parallel-manipulators|Parallel Manipulators]] — then dynamics, grasping, and finally motion around obstacles.
 
 ## Related
 <!-- bite: 5b3abaac-a024-48a9-bef0-33fbd9214cc8 -->

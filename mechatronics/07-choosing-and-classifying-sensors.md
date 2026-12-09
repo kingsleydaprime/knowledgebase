@@ -26,6 +26,13 @@ There are thousands of sensors. **Classifying** them puts them into groups so yo
 
 We keep the **drone** from lesson 5 as the running example, and add the exam's other case, a **wearable health monitor** (a smartwatch reading heart rate and temperature).
 
+## Seeing the four classifications
+<!-- bite: 10553bdb-73d1-421c-a96a-5ec2b9cd4d27 -->
+
+Each row is one question you can ask about any sensor, with the lesson's examples. A full description answers all four: "a passive, analogue, deflection-type thermal sensor".
+
+![Four ways to classify a sensor, each with the lesson's examples. Signal character: analogue, like a thermistor, or digital, like an encoder. Power supply: active, like a strain gauge that needs a supply, or passive, like a thermocouple that makes its own voltage. Mode of operation: deflection, like a spring pressure gauge, or null, like a beam balance. Subject measured: for example optical, like a heart-rate sensor, or thermal, like a skin-temperature sensor](images/sweep-sensor-classes.svg)
+
 ## Think of it like this
 <!-- bite: 8cb31ed0-f163-4c05-b596-011d85fcf6de -->
 
@@ -215,7 +222,7 @@ You are done when you can classify any sensor four ways, list the six selection 
 
 Recap: classify by signal (analogue/digital), power (active/passive), mode (deflection/null) and subject; select on variable and application, precision and sensitivity, dynamic range, primary transducer, control complexity, and cost/size/maintenance; the datasheet is where you check every one.
 
-Next, [[mechatronics/08-measurement-uncertainty|Measurement Uncertainty and Error Propagation]] asks what happens when you calculate a result from several imperfect sensor readings: how big is the uncertainty in the answer?
+**Next:** [[mechatronics/08-measurement-uncertainty|Measurement Uncertainty and Error Propagation]] asks what happens when you calculate a result from several imperfect sensor readings: how big is the uncertainty in the answer?
 
 ## Related
 <!-- bite: 488b2d4f-9bd5-44c6-8511-3d375a81a1fa -->

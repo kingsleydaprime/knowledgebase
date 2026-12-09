@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" role="img">
+<title>Reach check for tutorial T_6 Q2: a three-link arm with links 1.0, 1.5 and 1.0 m can reach at most 3.5 m from its base, shown as a circle. The target (3.0, 2.0) is 3.61 m away, just outside the circle, so it cannot be reached; the best the arm can do is stretch straight towards it at 33.7 degrees</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 357.5 340 A 297.5 297.5 0 0 0 60.0 42.5" stroke="#059669" stroke-width="2.5" fill="none" stroke-dasharray="6 4"/>
+<line x1="60.0" y1="340.0" x2="366.0" y2="340.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="60.0" y1="340.0" x2="60.0" y2="34.0" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="60.0" y1="340.0" x2="307.5" y2="175.0" stroke="#2563eb" stroke-width="7"/>
+<circle cx="60.0" cy="340.0" r="7" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="315.0" cy="170.0" r="7" fill="#dc2626" stroke="none"/>
+<text x="325.0" y="160.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">target (3.0, 2.0): d = 3.61 m</text>
+<text x="162.0" y="89.2" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">reach limit: 3.5 m</text>
+<text x="196.0" y="293.2" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">stretched at 33.7°</text>
+<text x="280.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">d = 3.61 m &gt; 3.5 m: out of reach</text>
+</svg>

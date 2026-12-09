@@ -258,7 +258,7 @@ You are done when you can draw the free-body diagram and network for a hanging o
 
 Recap: list the forces on each mass (free-body diagram) or draw the network (node per displacement, masses to the reference); at each node, the sum of element forces equals the applied force, using differences for elements between nodes.
 
-Next, [[mechatronics/15-transfer-functions|Transfer Functions]] turns these differential equations into simple fractions in s, which is what the exam's "find X(s)/F(s)" questions are asking for.
+**Next:** [[mechatronics/15-transfer-functions|Transfer Functions]] turns these differential equations into simple fractions in s, which is what the exam's "find X(s)/F(s)" questions are asking for.
 
 ## Related
 <!-- bite: 44f4f4aa-fa0b-41b4-830f-8ca47bf9def7 -->

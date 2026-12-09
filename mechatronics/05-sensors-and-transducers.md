@@ -46,6 +46,13 @@ So the spring converts **force** (hard to see) into **displacement** (easy to me
 
 This is exactly how a kitchen scale or a load cell works: the force bends something springy, and a second transducer reads the bend. Many sensors are a **chain** of transducers like that — force to bend, bend to resistance, resistance to voltage.
 
+## Seeing the spring as a transducer
+<!-- bite: bfea2d13-02ef-4d22-9b56-47a0f5fe60f1 -->
+
+The force you can't see goes in at the bottom; the stretch you can measure comes out. The numbers are the worked example's: 400 N/m and 0.05 m give 20 N.
+
+![A spring as a transducer: a spring of stiffness K = 400 N/m hangs from a support; a force F pulls its end down and it stretches by y = 0.05 m. Force in, displacement out: F = K y = 400 times 0.05 = 20 N](images/sweep-spring-transducer.svg)
+
 ## Sensor or transducer?
 <!-- bite: 84e82bf5-8a84-4413-8644-8e4466d8ad05 -->
 
@@ -171,7 +178,7 @@ You are done when you can describe a sensor in exam language, draw the measureme
 
 Recap: a transducer converts a signal from one physical form to a corresponding signal in another; a sensor is the transducer that detects the measurand; it sits in a loop of sensor, signal conditioning, display, feedback and controller.
 
-Next, [[mechatronics/06-sensor-performance-characteristics|Sensor Performance Characteristics]] answers the question you will ask the moment you have two sensors to choose from: which one is *better*, and by which numbers?
+**Next:** [[mechatronics/06-sensor-performance-characteristics|Sensor Performance Characteristics]] answers the question you will ask the moment you have two sensors to choose from: which one is *better*, and by which numbers?
 
 ## Related
 <!-- bite: 9a9d37df-43b5-4995-a978-3df2176b59f8 -->

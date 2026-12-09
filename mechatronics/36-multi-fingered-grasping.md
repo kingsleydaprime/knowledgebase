@@ -52,6 +52,13 @@ $$2\mu N \ge W \quad\Longrightarrow\quad N \ge \frac{4.905}{2 \times 0.4} = 6.13
 
 Each finger must press with at least 6.13 N. Any less and it slides down; in practice the hand presses harder, for a safety margin against bumps.
 
+## Seeing the squeeze
+<!-- bite: bc4da6b0-009c-4bac-b471-846f7b5e7e74 -->
+
+The fingers press sideways with N; friction at each contact pushes up with at most $\mu N$. Two of those must hold the weight W.
+
+![Two fingers holding a 0.5 kg block from opposite sides: each presses inward with a normal force N, and friction at each contact can push up by at most mu N with mu = 0.4. The two friction forces must hold up the weight W = 4.905 N, so 2 times 0.4 times N must be at least 4.905, giving N at least 6.13 N](images/sweep-two-finger-friction.svg)
+
 ## Equilibrium of the grasped object
 <!-- bite: 38a5139d-6509-4fe5-a9fe-64560e4d4e5e -->
 
@@ -114,6 +121,13 @@ $$Q = 12(0.224) + 10(0.316) + 15(0.224) = 9.20\ \text{N·m}$$
 $$Q = 2.24 + 3.79 + 3.25 + 4.92 = 14.20\ \text{N·m}$$
 
 Against Q_threshold = 50 N·m, Q = 14.2 is **far from sufficient** to prevent slipping by that test — the fingers would need to press roughly 3.5 times harder, or sit further out.
+
+## Seeing the three-fingered grasp
+<!-- bite: e7da9500-eed5-4a53-9344-a321736e8640 -->
+
+The finger forces and their distances from the centre are the ones the quality sums multiply.
+
+![Three fingers acting on an object around the hand centre O: contact points at 30, 120 and 240 degrees and 5, 6 and 4 centimetres from O, each finger pushing at right angles to its radius with 10, 12 and 8 newtons, so each turns the object the same way about O](images/robot-grasp-three-fingers.svg)
 
 ## Dexterity: finger placement and force distribution
 <!-- bite: fc43fb81-dc34-455b-8d49-2c513841275c -->
@@ -220,7 +234,7 @@ You are done when you can find the squeeze force from friction, explain equilibr
 
 Recap: friction holds if 2μN ≥ W; a still object needs zero net force and torque; force closure resists any disturbance using friction, form closure by geometry alone; tutorials: τᵢ = rᵢFᵢ, ΣFᵢ, Q = Σ|Pᵢ|Fᵢ against thresholds.
 
-Next, [[mechatronics/37-compliant-motion-and-obstacle-avoidance|Compliant Motion and Obstacle Avoidance]] — the last lesson — moves the robot through the world: around obstacles, within joint limits, and gently against surfaces.
+**Next:** [[mechatronics/37-compliant-motion-and-obstacle-avoidance|Compliant Motion and Obstacle Avoidance]] — the last lesson — moves the robot through the world: around obstacles, within joint limits, and gently against surfaces.
 
 ## Related
 <!-- bite: bb964255-e0b1-47bd-aa9a-97582cc2907b -->

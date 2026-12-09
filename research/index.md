@@ -8,7 +8,7 @@ You meet research everywhere at university: a final-year project, a seminar pape
 
 **And you'll have done it.** This subject is hands-on: every lesson moves one real study forward, and by the end you'll have finished a small piece of research and written it up as a short paper. The lessons follow a default study you can do with just a phone, "How accurate are free weather apps for Lagos?", or you can bring your own question.
 
-**Where to start:** lesson 01, What Research Is. Then read the course in order: part A is doing the research, part B is writing it, part C is getting it out.
+**Where to start:** lesson 01, What Research Is. Then read the course in order: part A is doing the research, part B is writing it, part C is getting it out, and part D is the reports you'll write at university and at work.
 
 ## Part A: Doing the research
 
@@ -35,6 +35,14 @@ You meet research everywhere at university: a final-year project, a seminar pape
 15. [[research/15-peer-review-and-rebuttals|15 — Peer Review and Rebuttals]]: how review works, reading your reviews, writing a rebuttal, being a reviewer.
 16. [[research/16-presenting-and-defending|16 — Presenting and Defending]]: talks, posters, and defending your work.
 
+## Part D: Reports
+
+17. [[research/17-what-reports-are|17 — What Reports Are]]: reports against papers, writing for a known reader, front matter and page numbering, executive summaries, and one reusable template.
+18. [[research/18-lab-reports|18 — Lab Reports]]: aim to conclusion, a worked calibration of the rain gauge, uncertainty, and how lab reports are marked.
+19. [[research/19-technical-reports|19 — Technical Reports]]: answer first, recommendations people can act on, and a weighted decision matrix with a sensitivity check.
+20. [[research/20-siwes-and-internship-reports|20 — SIWES and Internship Reports]]: the logbook, chapters by theme, the organisation, recommendations and the seminar.
+21. [[research/21-project-and-final-year-reports|21 — Project and Final-Year Reports]]: the five chapters, aim and objectives, a page budget, the timeline, the supervisor and the defence.
+
 ## How to actually learn this
 
 Reading this subject won't make you a researcher; doing research will. The path that works: read part A, then pick a tiny question and actually investigate it (even a small reproduction of a paper you like). Read part B as you write it up, and part C when you're ready to share it; a preprint or a workshop paper is a good first target. One real, finished, imperfect paper teaches more than ten lessons.
@@ -51,4 +59,4 @@ Reading this subject won't make you a researcher; doing research will. The path 
 
 **Sources:** distilled from the standard guidance on doing research and writing papers: *The Craft of Research* (Booth, Colomb and Williams), Simon Peyton Jones's "How to Write a Great Research Paper", Keshav's three-pass method for reading papers, *Writing for Computer Science* (Zobel), and standard scientific-method and peer-review practice.
 
-**Status:** all 16 lessons are full lessons (10–16 written 2026-12-08), and the weather study runs from the first question to a presented, shared paper. Added to EruditeMe on 2026-11-26 (before that, `scripts/lesson-ids.py` left this folder out). Lessons are being brought up to the course standard one at a time: plain opening, everyday picture, pictures, a quiz, and this "About" section at the end.
+**Status:** all 21 lessons are full lessons (10–21 written 2026-12-08). The weather study runs from the first question to a presented, shared paper (parts A–C), and part D turns it into a lab report, a technical report, and plans for a SIWES and a final-year report. Added to EruditeMe on 2026-11-26 (before that, `scripts/lesson-ids.py` left this folder out). Lessons are being brought up to the course standard one at a time: plain opening, everyday picture, pictures, a quiz, and this "About" section at the end.

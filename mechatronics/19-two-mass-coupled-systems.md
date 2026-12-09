@@ -278,7 +278,9 @@ You are done when you can do the whole question unaided: network, both pairs of 
 
 Recap: two nodes; the coupler acts on relative motion and appears in both equations with opposite signs; force–current copies the network, force–voltage puts the coupler in the shared branch; Y₁/F = A₂/(A₁A₂ − B²) is fourth order with two modes.
 
-That closes section D. Next, section E switches from analogue to digital: [[mechatronics/20-karnaugh-maps|Karnaugh Maps and Boolean Minimisation]] simplifies the logic a mechatronic controller runs.
+That closes section D.
+
+**Next:** section E switches from analogue to digital: [[mechatronics/20-karnaugh-maps|Karnaugh Maps and Boolean Minimisation]] simplifies the logic a mechatronic controller runs.
 
 ## Related
 <!-- bite: 65212fea-31e0-4ddc-ab09-a32c6703f8ec -->

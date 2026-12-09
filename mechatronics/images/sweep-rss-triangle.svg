@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 360" width="660" height="360" role="img">
+<title>Root-sum-square as a right-angled triangle. The force term, 5 parts in ten thousand, is drawn along the bottom; the radius term, 2 parts in ten thousand, is drawn at right angles to it; the mass term, 0.25, is too small to see. The combined uncertainty is the long side, 5.39 parts in ten thousand, which is less than the 7.25 you would get by simply adding them, because independent errors partly cancel</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="90.0" y1="290.0" x2="440.0" y2="290.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="440.0" y1="290.0" x2="430.9" y2="285.8" stroke="#2563eb" stroke-width="3"/>
+<line x1="440.0" y1="290.0" x2="430.9" y2="294.2" stroke="#2563eb" stroke-width="3"/>
+<line x1="440.0" y1="290.0" x2="440.0" y2="150.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="440.0" y1="150.0" x2="435.8" y2="159.1" stroke="#f59e0b" stroke-width="3"/>
+<line x1="440.0" y1="150.0" x2="444.2" y2="159.1" stroke="#f59e0b" stroke-width="3"/>
+<line x1="90.0" y1="290.0" x2="440.0" y2="150.0" stroke="#059669" stroke-width="3"/>
+<line x1="440.0" y1="150.0" x2="430.0" y2="149.5" stroke="#059669" stroke-width="3"/>
+<line x1="440.0" y1="150.0" x2="433.1" y2="157.3" stroke="#059669" stroke-width="3"/>
+<text x="265.0" y="314.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">force term: 5.0</text>
+<text x="452.0" y="220.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">radius term: 2.0</text>
+<text x="245.0" y="202.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">combined: √(5² + 2² + 0.25²) = 5.39</text>
+<text x="330.0" y="30.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">independent errors add like the sides of a right-angled triangle</text>
+<text x="330.0" y="52.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">units: parts in 10,000 (relative uncertainty × 10⁴); the mass term, 0.25, is too small to draw</text>
+<text x="330.0" y="340.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">simply adding gives 5 + 2 + 0.25 = 7.25: the worst case, when every error pushes the same way</text>
+</svg>

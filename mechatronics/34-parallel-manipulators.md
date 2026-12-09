@@ -133,6 +133,13 @@ $$JJ^{T} = \begin{bmatrix} 1.5624 & -1.3619 \\ -1.3619 & 1.4575 \end{bmatrix}, \
 
 So the manipulability is w = √0.4225 = **0.650** — non-zero, so not singular, and JJᵀ can be inverted.
 
+## Seeing the Jacobian columns
+<!-- bite: af383a70-5930-4a71-9abf-0e23b21f9030 -->
+
+Each column of $J$ above is one arrow here: the velocity of one leg tip for 1 rad/s at its joint.
+
+![What the Jacobian columns mean, for the exam Q4 pose: at each leg tip an arrow shows column i of J, the velocity of that tip for 1 rad/s at joint i alone; each arrow is at right angles to its leg and as long as the leg: (-0.50, 0.87), (-0.64, 0.64) and (-0.95, 0.55)](images/robot-parallel-jacobian-columns.svg)
+
 ## Exam Q4: the joint velocities
 <!-- bite: b584c8dd-a959-4041-bd5f-032056c1c541 -->
 
@@ -292,7 +299,7 @@ You are done when you can write each leg's FK and IK, build the 2 × 3 Jacobian,
 
 Recap: legs are independent (no cumulative angles); FK per leg $x_i = B_i + l_i(\cos q_i, \sin q_i)$, platform ≈ centroid; IK $q_i = \operatorname{atan2}(y_d - B_{iy},\ x_d - B_{ix})$; $J$ columns $(-l_i \sin q_i,\ l_i \cos q_i)$; $\dot{q} = J^T (JJ^T)^{-1} \dot{x}$; Type 1 legs parallel, Type 2 lines concurrent.
 
-Next, [[mechatronics/35-robot-dynamics|Robot Dynamics]] adds the forces: how much torque the joints need, by the Newton–Euler and Lagrangian methods.
+**Next:** [[mechatronics/35-robot-dynamics|Robot Dynamics]] adds the forces: how much torque the joints need, by the Newton–Euler and Lagrangian methods.
 
 ## Related
 <!-- bite: c792244b-87c6-4d5f-841a-7d9d014732f6 -->

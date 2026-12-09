@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 254" width="700" height="254" role="img">
+<title>Sentence length. One draft sentence of 28 words carries three ideas, the buckets, the walk and the missed lectures. Split into three sentences of 9, 6 and 11 words, each carries one idea</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="350.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">one 28-word sentence, or three short ones</text>
+<text x="200.0" y="74.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">one long sentence</text>
+<rect x="212.0" y="52.0" width="370.0" height="32.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="590.0" y="74.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">28 words</text>
+<text x="200.0" y="120.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">sentence 1</text>
+<rect x="212.0" y="98.0" width="118.9" height="32.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="338.9" y="120.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">9 words</text>
+<text x="200.0" y="166.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">sentence 2</text>
+<rect x="212.0" y="144.0" width="79.3" height="32.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="299.3" y="166.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">6 words</text>
+<text x="200.0" y="212.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">sentence 3</text>
+<rect x="212.0" y="190.0" width="145.4" height="32.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="365.4" y="212.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">11 words</text>
+</svg>

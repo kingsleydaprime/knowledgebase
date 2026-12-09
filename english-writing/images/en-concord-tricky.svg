@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 306" width="760" height="306" role="img">
+<title>Two tricky subjects. Each of the students contributes: each is the subject and means one, so the verb is singular. Neither the warden nor the porters have keys: with neither and nor, the verb agrees with the nearer subject, the porters, which is plural</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="380.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">tricky subjects</text>
+<rect x="222.5" y="78.0" width="48.4" height="34.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="246.7" y="101.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Each</text>
+<text x="246.7" y="132.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">subject: one</text>
+<rect x="278.9" y="78.0" width="137.5" height="34.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="347.6" y="101.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">of the students</text>
+<text x="347.6" y="132.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">extra detail</text>
+<rect x="424.4" y="78.0" width="113.2" height="34.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="481.0" y="101.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">contributes.</text>
+<text x="481.0" y="132.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">singular verb</text>
+<path d="M 246.7 78 C 246.7 56, 481.0 56, 481.0 78" stroke="#059669" stroke-width="2" fill="none"/>
+<circle cx="481.0" cy="78.0" r="3.5" fill="#059669" stroke="none"/>
+<text x="363.8" y="58.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">each = one</text>
+<rect x="165.9" y="196.0" width="161.8" height="34.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="246.8" y="219.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Neither the warden</text>
+<rect x="335.7" y="196.0" width="137.5" height="34.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="404.4" y="219.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">nor the porters</text>
+<text x="404.4" y="250.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">nearest: plural</text>
+<rect x="481.2" y="196.0" width="48.4" height="34.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="505.4" y="219.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">have</text>
+<text x="505.4" y="250.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">plural verb</text>
+<rect x="537.6" y="196.0" width="56.5" height="34.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="565.9" y="219.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">keys.</text>
+<path d="M 404.4 196 C 404.4 174, 505.4 174, 505.4 196" stroke="#059669" stroke-width="2" fill="none"/>
+<circle cx="505.4" cy="196.0" r="3.5" fill="#059669" stroke="none"/>
+<text x="454.9" y="176.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">nearest decides</text>
+</svg>

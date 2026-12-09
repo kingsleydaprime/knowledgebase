@@ -148,6 +148,13 @@ $$a_0s^n + a_1s^{n-1} + \cdots + a_n = 0$$
 
 Its roots are the **poles**, and they decide how the system behaves: how fast it settles, whether it oscillates, whether it is stable. For the mass–spring–damper, Ms² + fs + K = 0.
 
+## Seeing the poles
+<!-- bite: 1bd52434-2420-4eec-b9f0-1aee140226b1 -->
+
+Three mass–spring–dampers with different values, and the roots of $Ms^2 + fs + K = 0$ for each. Where the poles sit tells you how the mass moves.
+
+![Poles of the mass-spring-damper characteristic equation M s squared plus f s plus K = 0, on the s-plane, for three example values. With M = 1, f = 4, K = 3 the poles are -1 and -3 on the real axis: the mass settles without oscillating. With M = 1, f = 2, K = 5 they are -1 plus and minus 2j: it oscillates while settling. With no damper, f = 0 and K = 4, they are plus and minus 2j on the imaginary axis: it oscillates for ever, like the tapped mass](images/sweep-poles.svg)
+
 ## Systems with several inputs and outputs
 <!-- bite: d9a7787c-b215-4fde-82ab-cac170679a80 -->
 
@@ -372,7 +379,7 @@ You are done when you can turn a mass–spring–damper equation into its transf
 
 Recap: G(s) = C(s)/R(s) with zero initial conditions, and G(s) = L[g(t)]; d/dt → s; X/F = 1/(Ms² + fs + K); the characteristic equation is the denominator set to zero, and its roots are the poles; follow the nine steps.
 
-Next, [[mechatronics/16-rotational-systems|Rotational Systems]] does all of this for discs and shafts — the exam's torque equations and θ(s)/T(s) questions.
+**Next:** [[mechatronics/16-rotational-systems|Rotational Systems]] does all of this for discs and shafts — the exam's torque equations and θ(s)/T(s) questions.
 
 ## Related
 <!-- bite: 838b4161-44dc-4372-b7d5-60fde2802167 -->

@@ -46,6 +46,13 @@ A modern car is the example worth knowing in detail, because it bundles several 
 
 **The role of integration:** a purely mechanical brake can only press harder. The mechatronic version *senses* each wheel slowing too fast, *decides* it is about to lock, and *releases* that wheel's pressure for a fraction of a second, many times a second. No single discipline does this — the sensor, the control law and the hydraulic actuator are useless apart and powerful together.
 
+## Seeing ABS as a loop
+<!-- bite: 60b69772-7c4f-4a4b-bbd3-cd222dc62f95 -->
+
+Follow the arrows round: the brake's own result, the wheel speeding up again, is measured and fed back. That loop is what makes ABS mechatronic rather than just mechanical.
+
+![Anti-lock braking as a closed loop: wheel-speed sensors measure each wheel; the engine control unit spots a wheel about to lock; the valve modulator cuts that brake's pressure; the brake eases and the wheel speeds up again, which the sensors measure, many times a second](images/sweep-abs-loop.svg)
+
 ## The car, 2: electronic engine management
 <!-- bite: c896aee6-596a-424b-867e-b89e9c139f62 -->
 
@@ -162,7 +169,9 @@ You are done when you can list several mechatronic examples and, for the car, ex
 
 Recap: classic examples are robots, digitally controlled engines, self-adaptive machine tools, magnetic bearings, AGVs and welding robots; the car bundles ABS, engine management, electronic power steering and stability control, each a sense–decide–act loop where integration beats the mechanical predecessor.
 
-That closes section A. Next, section B begins with [[mechatronics/05-sensors-and-transducers|Sensors and Transducers]] — the devices every one of these examples relies on to feel the world.
+That closes section A.
+
+**Next:** section B begins with [[mechatronics/05-sensors-and-transducers|Sensors and Transducers]] — the devices every one of these examples relies on to feel the world.
 
 ## Related
 <!-- bite: a88cfdf7-e7f7-4cff-a423-b69fc59b6d45 -->

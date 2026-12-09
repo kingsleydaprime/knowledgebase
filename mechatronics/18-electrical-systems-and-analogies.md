@@ -26,6 +26,13 @@ Look at the mass–spring–damper's equation again:
 
 $$M\frac{d^2x}{dt^2} + f\frac{dx}{dt} + Kx = F$$
 
+## Seeing the mass–spring–damper
+<!-- bite: 97b5c138-a494-4acf-a3eb-1097866a228d -->
+
+This is the system the equation describes: mass M, spring K, damper f, force F and displacement x. The next bites find two circuits that obey the same equation.
+
+![A mass M hanging from a fixed ceiling by a spring K and a damper f side by side, with a force F(t) pulling the mass down and its displacement x(t) measured downward](images/model-msd-system.svg)
+
 ## Same shape, different system
 <!-- bite: 626f64a1-708b-41cd-b848-b82c5beeae03 -->
 
@@ -301,7 +308,7 @@ You are done when you can write both RLC equations, reproduce both analogy table
 
 Recap: series RLC ↔ force–voltage (L = M, R = f, C = 1/K, velocity ↔ current); parallel RLC ↔ force–current (C = M, R = 1/f, L = 1/K, velocity ↔ voltage); force–current copies the network, force–voltage is its dual.
 
-Next, [[mechatronics/19-two-mass-coupled-systems|Two-Mass Coupled Systems and Analogies]] puts all of section C and D together on the exam's two-train-car system.
+**Next:** [[mechatronics/19-two-mass-coupled-systems|Two-Mass Coupled Systems and Analogies]] puts all of section C and D together on the exam's two-train-car system.
 
 ## Related
 <!-- bite: 3bf28500-ccb4-4cf5-9e10-6ffa470db59e -->

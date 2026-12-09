@@ -73,6 +73,13 @@ $$\text{error} = \text{measured value} - \text{true value}$$
 
 It is often quoted as a percentage. If an oven is truly at 200 °C and the sensor reads 203 °C, the error is 3 °C, which is 3/200 = 1.5 % of the true value. A smaller error means a more accurate sensor.
 
+## Seeing accuracy
+<!-- bite: 7e1877c3-63e1-458e-bddf-64c62d245667 -->
+
+The error is how far a reading lands from the true value, the centre of each target. Accuracy is about that distance; how tightly the readings cluster is precision, a separate thing.
+
+![Four dartboard targets showing low and high accuracy against low and high precision: scattered-and-off-centre, scattered-around-centre, tight-but-off-centre, and tight-and-on-centre](images/mecha-accuracy-precision.svg)
+
 ## Precision
 <!-- bite: 9737ce60-0808-4466-bad4-7f5dbf74c394 -->
 
@@ -210,7 +217,7 @@ You are done when you can calculate a sensitivity with units, define six charact
 
 Recap: sensitivity S = Δoutput/Δinput; resolution = smallest detectable change; accuracy = closeness to the truth; precision = reproducing readings; plus repeatability, linearity, backlash and range.
 
-Next, [[mechatronics/07-choosing-and-classifying-sensors|Choosing and Classifying Sensors]] puts these numbers to work: how sensors are grouped, what you select on, and how the datasheet tells you all of it.
+**Next:** [[mechatronics/07-choosing-and-classifying-sensors|Choosing and Classifying Sensors]] puts these numbers to work: how sensors are grouped, what you select on, and how the datasheet tells you all of it.
 
 ## Related
 <!-- bite: 8ccfdf64-ad3e-49ce-9170-c03656426193 -->

@@ -111,6 +111,13 @@ $$\Delta\boldsymbol{\theta} = \alpha\,J^{T}\Delta\mathbf{x}$$
 
 Jᵀ always exists — no inversion — so this is **stable**, even at a singularity. But it is **slow**: linear convergence, the error shrinking by roughly a fixed fraction each step. It is a gradient-descent step on ½‖Δx‖². Stop when **‖Δx‖ < ε**.
 
+## Seeing a Jacobian-transpose step
+<!-- bite: 3c5395f1-097f-40e7-9ed4-c7740ba93302 -->
+
+Each iteration moves the joints by $\alpha J^T \Delta x$, nudging the hand towards the target, as here on the exam arm.
+
+![Jacobian-transpose solution of the 3-link arm (1.8, 1.3, 1.0 m) reaching (2.8, 2.0): the start pose lies straight along the x-axis, the pose after one iteration has joint angles 0.41, 0.23 and 0.10 rad and ends near (3.43, 2.17), and the converged pose reaches the target](images/robot-jt-iterations.svg)
+
 ## Method 3: Jacobian pseudoinverse
 <!-- bite: abe84b51-6065-4978-96e1-c15bf91c43e2 -->
 
@@ -128,6 +135,13 @@ Add a small damping λ² to the diagonal before inverting:
 $$\Delta\boldsymbol{\theta} = J^{T}\left(JJ^{T} + \lambda^2 I\right)^{-1}\Delta\mathbf{x}$$
 
 JJᵀ + λ²I is **always invertible**, so DLS has the **best stability** and works straight through singular poses, at **medium** speed — the damping trades a little accuracy per step for never blowing up. Stop when **‖Δx‖ < ε**.
+
+## Seeing the methods converge
+<!-- bite: 3d5a28c5-2dd1-4424-beec-516b544ac5b4 -->
+
+The error after each iteration for the exam arm: damped least squares and the pseudoinverse finish in a few steps; the transpose creeps.
+
+![Position error against iteration for the 3-link exam problem: damped least squares and the pseudoinverse converge in a handful of iterations, while the Jacobian transpose with alpha = 0.05 creeps down slowly](images/robot-convergence-3dof.svg)
 
 ## The four methods side by side
 <!-- bite: 59de8642-2bac-429f-84e6-f91ca03dba41 -->
@@ -363,7 +377,7 @@ You are done when you can build a planar Jacobian, explain why q = 0 is singular
 
 Recap: Δx ≈ JΔθ; J row 1 = −Σ l sin φ, row 2 = +Σ l cos φ; NR J⁻¹Δx (fast, fragile), JT αJᵀΔx (slow, safe), JPI Jᵀ(JJᵀ)⁻¹Δx (redundant arms), DLS Jᵀ(JJᵀ + λ²I)⁻¹Δx (safest); check reachability first and perturb away from singular starts.
 
-Next, [[mechatronics/32-redundancy-and-singularities|Redundancy and Singularities]] looks properly at the two things this lesson kept running into: extra joints, and the poses where the Jacobian collapses.
+**Next:** [[mechatronics/32-redundancy-and-singularities|Redundancy and Singularities]] looks properly at the two things this lesson kept running into: extra joints, and the poses where the Jacobian collapses.
 
 ## Related
 <!-- bite: 1befd765-c760-47fd-9429-31515b3275f1 -->

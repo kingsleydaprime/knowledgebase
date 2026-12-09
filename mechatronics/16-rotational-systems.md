@@ -107,6 +107,13 @@ Expanding, the K² terms cancel: (Js² + K)(fs + K) − K² = Jfs³ + JKs² + Kf
 
 $$\frac{\theta_1(s)}{T(s)} = \frac{fs + K}{s\,(Jfs^2 + JKs + Kf)}$$
 
+## Seeing the system behind θ₁(s)/T(s)
+<!-- bite: a9ee92de-d664-46dc-80d5-537aa0773d38 -->
+
+$\theta_1$ is the inertia's angle and $\theta_2$ the point between the shaft and the damper: the two unknowns the equations above eliminate down to one.
+
+![Rotational system: a torque T(t) turns an inertia J through angle theta1; a flexible shaft of torsional stiffness K joins J to a point at angle theta2, where a rotational damper f connects it to a fixed wall](images/model-rot-jkf-system.svg)
+
 ## What the s in the denominator means
 <!-- bite: a727b0c9-1cf1-4650-a09d-39d0746d4ca5 -->
 
@@ -174,6 +181,13 @@ $$\left[J_1s^2 + K_1\right]\theta_1 = K_1\theta_m \;\;\Rightarrow\;\; \theta_m =
 Equating the two expressions for θₘ in (5) and (6) gives θ₂ in terms of θ₁:
 
 $$\theta_2 = \frac{J_1s^2 + K_1}{J_2s^2 + K_2}\cdot\frac{K_2}{K_1}\,\theta_1$$
+
+## Seeing the three inertias
+<!-- bite: 198cf202-8e4e-4fc8-984e-a9ddca52f2cf -->
+
+The motor $J_m$ in the middle, joined by $K_2$ to $J_2$ and by $K_1$ to $J_1$: the three equations above are one per inertia, and the next bite eliminates $\theta_m$ and $\theta_2$.
+
+![Three-inertia rotational system: a motor of inertia Jm, driven by torque T(t) and turning through theta_m, is joined on the left by torsional spring K2 to inertia J2 (angle theta2) and on the right by torsional spring K1 to inertia J1 (angle theta1)](images/model-three-inertia.svg)
 
 ## Three-inertia: substituting and simplifying
 <!-- bite: e8298d7c-b942-4ab5-a704-7f387fdc3b18 -->
@@ -310,7 +324,7 @@ You are done when you can write the torque equations and network of a rotational
 
 Recap: torque, angle and inertia replace force, displacement and mass; one node per angle; J–K–f gives θ₁/T = (fs + K)/[s(Jfs² + JKs + Kf)]; the three-inertia answer has an s² factor because nothing holds the assembly to ground.
 
-Next, [[mechatronics/17-block-diagram-reduction|Block Diagram Reduction]] shows how a control system built from many transfer functions collapses to one — the skill tested in Quiz 1.
+**Next:** [[mechatronics/17-block-diagram-reduction|Block Diagram Reduction]] shows how a control system built from many transfer functions collapses to one — the skill tested in Quiz 1.
 
 ## Related
 <!-- bite: 9e95b575-b7ab-4e03-afd6-98fa1b02b548 -->

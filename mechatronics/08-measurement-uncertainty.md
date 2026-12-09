@@ -30,6 +30,13 @@ $$\omega = \sqrt{\frac{F}{m\,r}}$$
 
 Each of F, m and r has an uncertainty. How sure can we be of ω?
 
+## Seeing error propagation
+<!-- bite: be53942d-f79f-48bb-a30e-bda935685d36 -->
+
+Three measured inputs, each with its own uncertainty, flow into one calculated result. Error propagation is working out how big the result's uncertainty is.
+
+![Error propagation for the robot's speed, omega = square root of F over m r. Three measured inputs flow into one result: the force F = 500 N plus or minus 0.1 percent, the mass m = 200 g plus or minus 0.005 percent and the radius r = 25 mm plus or minus 0.04 percent. Each one's uncertainty, multiplied by its power of one half, flows into omega = 316.23 rad/s, whose combined uncertainty is 0.054 percent, plus or minus 0.17 rad/s](images/sweep-error-flow.svg)
+
 ## Think of it like this
 <!-- bite: 7b43ea7d-8494-4882-8d84-c0a27f251f5a -->
 
@@ -47,6 +54,13 @@ For a result R calculated from measurements x₁, x₂, …, xₙ with uncertain
 $$\delta R = \sqrt{\left(\frac{\partial R}{\partial x_1}\delta x_1\right)^2 + \left(\frac{\partial R}{\partial x_2}\delta x_2\right)^2 + \cdots + \left(\frac{\partial R}{\partial x_n}\delta x_n\right)^2}$$
 
 This is often called the Kline–McClintock equation.
+
+## Seeing root-sum-square
+<!-- bite: 7ffa23d0-02e8-49d9-bfed-6cc86c33666f -->
+
+The rule adds independent contributions like the sides of a right-angled triangle, using worked example 1's numbers: the combined side is shorter than the plain sum, because the errors partly cancel.
+
+![Root-sum-square as a right-angled triangle. The force term, 5 parts in ten thousand, is drawn along the bottom; the radius term, 2 parts in ten thousand, is drawn at right angles to it; the mass term, 0.25, is too small to see. The combined uncertainty is the long side, 5.39 parts in ten thousand, which is less than the 7.25 you would get by simply adding them, because independent errors partly cancel](images/sweep-rss-triangle.svg)
 
 ## The power rule shortcut
 <!-- bite: d632c455-8812-4d0d-a6af-916e3238c62b -->
@@ -75,6 +89,13 @@ $$\omega = \sqrt{\frac{500}{0.200 \times 0.025}} = \sqrt{100\,000} = 316.23\ \te
 3. Radius: δr/r = 0.01 / 25 = 0.0004.
 
 Notice the units cancel inside each ratio, so you can use grams and millimetres there.
+
+## Seeing the three contributions
+<!-- bite: 26b5f266-771c-41fe-aa0f-a157fead0fa9 -->
+
+Each bar is one measurement's term, its relative uncertainty times its power of ½. The force dominates; the next bite combines them into 0.054%.
+
+![Each measurement's contribution to the uncertainty in omega, as a percentage: the force 0.05 percent, the radius 0.02 percent, the mass 0.0025 percent, and combined by root-sum-square 0.054 percent. The force dominates; the mass hardly matters](images/sweep-omega-contributions.svg)
 
 ## Worked example 1: combining the terms
 <!-- bite: 58eb3cb0-4fe7-4369-9a6d-df39ad1d7224 -->
@@ -112,6 +133,13 @@ with $W = 200 \pm 0.23$ kg, $t = 500 \pm 2$ s, $\rho = 1000$ kg/m³ (exact), $d 
 $$C_q = \frac{200}{500 \times 1000 \times 1.2272 \times 8.474} = 3.85\times10^{-5}$$
 
 **The powers.** Substituting $A$, $C_q \propto W^1 t^{-1} \rho^{-1} d^{-2} g^{-1/2} h^{-1/2}$. The diameter is **squared**, because area goes as $d^2$.
+
+## Seeing the dosing-valve experiment
+<!-- bite: dec0babe-c2f2-4675-a19b-d260b1c187e1 -->
+
+Every symbol in the formula is on the picture: the head h drives water through the orifice of diameter d, and W kilograms are collected in t seconds.
+
+![The dosing-valve experiment: a tank holds water at a head h = 3.66 m above an orifice of diameter d = 1.25 m; water leaves through the orifice at about the square root of 2 g h, 8.47 m/s, and a mass W = 200 kg is collected in a time t = 500 s. The discharge coefficient compares the flow measured with the ideal flow, rho A times root 2 g h](images/sweep-dosing-setup.svg)
 
 ## Worked example 2: the component errors
 <!-- bite: 3f3de8df-fe84-4395-8b74-2a42ca6b7935 -->
@@ -154,6 +182,13 @@ Use the general formula. With $D = X_L - X_C$, the sensitivities are $\partial Z
 $$\delta Z = \sqrt{(0.982 \times 100)^2 + (0.189 \times 12.57)^2 + (0.189 \times 31.83)^2} = 98.4\ \Omega$$
 
 So **Z = 2037 ± 98 Ω**, about 4.8 %. The resistance dominates, because R is far bigger than the net reactance.
+
+## Seeing the impedance triangle
+<!-- bite: b6305a24-a97b-4342-aa8f-ea2256dae2f1 -->
+
+Z is the long side of a triangle whose other sides are R and the net reactance. R is nearly as long as Z, which is why its sensitivity, R/Z = 0.982, is close to 1 and its uncertainty dominates.
+
+![The RLC impedance as a right-angled triangle at 50 hertz: the resistance R = 2000 ohms along the bottom, the net reactance X_L minus X_C = minus 385.3 ohms at right angles, and the impedance Z = 2036.8 ohms as the long side. Because R is so much longer than the reactance, Z is nearly equal to R, which is why the resistance dominates the uncertainty](images/sweep-impedance-triangle.svg)
 
 ## Terms used in error propagation
 <!-- bite: b462a05a-8034-47e5-bad2-3265ae01e724 -->
@@ -267,7 +302,9 @@ You are done when you can state the propagation rule in words, apply the power r
 
 Recap: $\delta R = \sqrt{\sum (\partial R/\partial x_i \cdot \delta x_i)^2}$; for $R = k x^a y^b z^c$, $\delta R/R = \sqrt{(a\,\delta x/x)^2 + (b\,\delta y/y)^2 + (c\,\delta z/z)^2}$; powers multiply a measurement's share, so squared quantities dominate.
 
-This closes section B. Next, section C starts modelling the machines themselves: [[mechatronics/13-mechanical-system-elements|Mechanical System Elements]] introduces the mass, spring and damper that every mechanical model is built from.
+This closes section B.
+
+**Next:** section C starts modelling the machines themselves: [[mechatronics/13-mechanical-system-elements|Mechanical System Elements]] introduces the mass, spring and damper that every mechanical model is built from.
 
 ## Related
 <!-- bite: b0cf99ba-50cf-4e83-89e1-25662ab49414 -->

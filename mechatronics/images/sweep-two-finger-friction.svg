@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 330" width="620" height="330" role="img">
+<title>Two fingers holding a 0.5 kg block from opposite sides: each presses inward with a normal force N, and friction at each contact can push up by at most mu N with mu = 0.4. The two friction forces must hold up the weight W = 4.905 N, so 2 times 0.4 times N must be at least 4.905, giving N at least 6.13 N</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="250.0" y="110.0" width="120.0" height="120.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="2" fill-opacity="0.25"/>
+<text x="310.0" y="175.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.5 kg</text>
+<rect x="110.0" y="140.0" width="40.0" height="60.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="0.5"/>
+<rect x="470.0" y="140.0" width="40.0" height="60.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="0.5"/>
+<line x1="150.0" y1="170.0" x2="246.0" y2="170.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="246.0" y1="170.0" x2="236.9" y2="165.8" stroke="#2563eb" stroke-width="3"/>
+<line x1="246.0" y1="170.0" x2="236.9" y2="174.2" stroke="#2563eb" stroke-width="3"/>
+<line x1="470.0" y1="170.0" x2="374.0" y2="170.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="374.0" y1="170.0" x2="383.1" y2="174.2" stroke="#2563eb" stroke-width="3"/>
+<line x1="374.0" y1="170.0" x2="383.1" y2="165.8" stroke="#2563eb" stroke-width="3"/>
+<text x="195.0" y="160.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">N</text>
+<text x="425.0" y="160.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">N</text>
+<line x1="262.0" y1="200.0" x2="262.0" y2="128.0" stroke="#059669" stroke-width="3"/>
+<line x1="262.0" y1="128.0" x2="257.8" y2="137.1" stroke="#059669" stroke-width="3"/>
+<line x1="262.0" y1="128.0" x2="266.2" y2="137.1" stroke="#059669" stroke-width="3"/>
+<line x1="358.0" y1="200.0" x2="358.0" y2="128.0" stroke="#059669" stroke-width="3"/>
+<line x1="358.0" y1="128.0" x2="353.8" y2="137.1" stroke="#059669" stroke-width="3"/>
+<line x1="358.0" y1="128.0" x2="362.2" y2="137.1" stroke="#059669" stroke-width="3"/>
+<text x="240.0" y="120.0" font-size="14" fill="#059669" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">μN</text>
+<text x="380.0" y="120.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">μN</text>
+<line x1="310.0" y1="230.0" x2="310.0" y2="300.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="310.0" y1="300.0" x2="314.2" y2="290.9" stroke="#dc2626" stroke-width="3"/>
+<line x1="310.0" y1="300.0" x2="305.8" y2="290.9" stroke="#dc2626" stroke-width="3"/>
+<text x="322.0" y="290.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">W = 4.905 N</text>
+<text x="310.0" y="30.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">friction holds it up: 2 μ N ≥ W</text>
+<text x="310.0" y="54.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">N ≥ 4.905 / (2 × 0.4) = 6.13 N per finger</text>
+</svg>

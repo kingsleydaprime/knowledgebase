@@ -319,7 +319,7 @@ You are done when you can write planar FK for any number of links, check reachab
 
 Recap: FK x = Σ lᵢ cos φᵢ, y = Σ lᵢ sin φᵢ with cumulative angles; IK for two links: cos θ₂ = (x² + y² − l₁² − l₂²)/(2l₁l₂), θ₁ = atan2(y, x) − atan2(l₂ sin θ₂, l₁ + l₂ cos θ₂); two solutions, and none outside |l₁ − l₂| ≤ d ≤ l₁ + l₂.
 
-Next, [[mechatronics/31-numerical-inverse-kinematics|Numerical Methods for Inverse Kinematics]] handles arms with three or more links, where no neat formula exists — the four iterative methods the exam tests.
+**Next:** [[mechatronics/31-numerical-inverse-kinematics|Numerical Methods for Inverse Kinematics]] handles arms with three or more links, where no neat formula exists — the four iterative methods the exam tests.
 
 ## Related
 <!-- bite: 74050962-bde4-455f-8498-7c51b7db8ac3 -->

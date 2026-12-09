@@ -304,11 +304,11 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: f5595082-6e76-47ba-8f35-f1a50757bd4b -->
 
-You're done with the subject when you can say your work in one sentence and in 30 seconds, plan and deliver a short talk on time with one idea per slide, make a poster that starts conversations, and handle hard questions honestly. You've presented your study to a real audience, and the paper is public.
+You're done when you can say your work in one sentence and in 30 seconds, plan and deliver a short talk on time with one idea per slide, make a poster that starts conversations, and handle hard questions honestly. You've presented your study to a real audience, and the paper is public.
 
 Recap: a talk is not the paper; it carries one idea. Shape it hook, problem, what we did, key result, limits, takeaway, with the key result getting the most time. Titles state points, pictures beat bullets, and you rehearse out loud until it fits. Listen fully to questions, answer briefly and honestly, and know your limits before anyone asks.
 
-**Next:** this is the last lesson of the subject. Start your next study with [[research/01-what-research-is|What Research Is]] again: this time with a bigger question, a longer study, or a co-author. For a project report, a SIWES report or a final-year project, the same steps apply, from question to defence.
+**Next:** [[research/17-what-reports-are|What Reports Are]]. The paper is done. Part D turns the same skills to the reports you'll write far more often: lab reports, technical reports, SIWES reports and the final-year project report.
 
 ## Related
 <!-- bite: c69b2c45-2508-4b1c-a7cb-f628ad3ebb25 -->
@@ -321,6 +321,6 @@ Recap: a talk is not the paper; it carries one idea. Shape it hook, problem, wha
 ## About this lesson
 <!-- bite: 47b65b32-c698-4634-9311-6061b7932779 -->
 
-**Level:** beginner to intermediate. Lesson 16 of the research subject, the last of part C (getting it out) and of the subject. It covers how a talk differs from a paper, the shape of a research talk with a worked 5-minute time budget, slides, delivery, posters, Q&A, defences and explaining to anyone. It finishes the running study: a pitch, a 6-slide talk, ten prepared questions, a real presentation, and the paper shared publicly.
+**Level:** beginner to intermediate. Lesson 16 of the research subject, the last of part C (getting it out). It covers how a talk differs from a paper, the shape of a research talk with a worked 5-minute time budget, slides, delivery, posters, Q&A, defences and explaining to anyone. It finishes the running study: a pitch, a 6-slide talk, ten prepared questions, a real presentation, and the paper shared publicly.
 
 **Sources:** Simon Peyton Jones, "How to Give a Great Research Talk"; Jean-luc Doumont's *Trees, Maps, and Theorems* (slides that state their point); standard conference poster and thesis-defence guidance. Written to the course standard on 2026-12-08; the picture comes from `scripts/diagrams/research.py`, which asserts the time budget adds up to 300 seconds.

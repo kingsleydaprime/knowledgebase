@@ -164,7 +164,7 @@ You can finish this lesson when you can define mechatronics without looking, nam
 
 Recap: mechatronics = *mecha*nism + elec*tronics*, meaning the synergistic integration of mechanical, electronic/electrical, control and computer engineering; machines reached it in stages, and the field exists because cheap embedded computers made integrating cleverness into software the economical choice.
 
-Next, [[mechatronics/02-the-five-elements-of-mechatronics|The Five Elements of Mechatronics]] breaks that integration down into the five concrete building blocks every mechatronic system is made of — so "integration" stops being a slogan and becomes a parts list.
+**Next:** [[mechatronics/02-the-five-elements-of-mechatronics|The Five Elements of Mechatronics]] breaks that integration down into the five concrete building blocks every mechatronic system is made of — so "integration" stops being a slogan and becomes a parts list.
 
 ## Related
 <!-- bite: 6d16b119-0f65-44f9-99be-7924f047120a -->

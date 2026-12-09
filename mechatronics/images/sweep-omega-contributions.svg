@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" width="680" height="260" role="img">
+<title>Each measurement's contribution to the uncertainty in omega, as a percentage: the force 0.05 percent, the radius 0.02 percent, the mass 0.0025 percent, and combined by root-sum-square 0.054 percent. The force dominates; the mass hardly matters</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="150.0" y="72.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">force F</text>
+<rect x="165.0" y="50.0" width="389.5" height="32.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="561.5" y="72.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.05 %</text>
+<text x="150.0" y="120.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">radius r</text>
+<rect x="165.0" y="98.0" width="155.8" height="32.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="327.8" y="120.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.02 %</text>
+<text x="150.0" y="168.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">mass m</text>
+<rect x="165.0" y="146.0" width="19.5" height="32.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="191.5" y="168.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.0025 %</text>
+<text x="150.0" y="216.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">combined</text>
+<rect x="165.0" y="194.0" width="420.0" height="32.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="592.0" y="216.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.054 %</text>
+<text x="340.0" y="28.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">which measurement matters for ω?</text>
+</svg>

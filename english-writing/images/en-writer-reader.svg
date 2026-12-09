@@ -1,0 +1,27 @@
+<svg role="img" width="780pt" height="72pt"
+ viewBox="0.00 0.00 780.00 72.00" xmlns="http://www.w3.org/2000/svg">
+<title>Writing as a one-way line: what you mean goes onto the page, and the page alone reaches the reader, who is busy and cannot ask you what you meant. Everything the reader needs has to be in the words</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 54)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-54 762.4,-54 762.4,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M218.4,-36C218.4,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 218.4,0 218.4,0 224.4,0 230.4,-6 230.4,-12 230.4,-12 230.4,-24 230.4,-24 230.4,-30 224.4,-36 218.4,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="115.2" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">You: what you mean</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M470.9,-36C470.9,-36 264.4,-36 264.4,-36 258.4,-36 252.4,-30 252.4,-24 252.4,-24 252.4,-12 252.4,-12 252.4,-6 258.4,0 264.4,0 264.4,0 470.9,0 470.9,0 476.9,0 482.9,-6 482.9,-12 482.9,-12 482.9,-24 482.9,-24 482.9,-30 476.9,-36 470.9,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="367.65" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">The page: only the words you chose</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M230.8,-18C234.12,-18 237.45,-18 240.78,-18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="240.58,-21.5 250.58,-18 240.58,-14.5 240.58,-21.5"/>
+</g>
+<g id="node3" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M732.4,-36C732.4,-36 516.9,-36 516.9,-36 510.9,-36 504.9,-30 504.9,-24 504.9,-24 504.9,-12 504.9,-12 504.9,-6 510.9,0 516.9,0 516.9,0 732.4,0 732.4,0 738.4,0 744.4,-6 744.4,-12 744.4,-12 744.4,-24 744.4,-24 744.4,-30 738.4,-36 732.4,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="624.65" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">The reader: alone, busy, can&#39;t ask you</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M483.47,-18C486.75,-18 490.05,-18 493.35,-18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="493.04,-21.5 503.04,-18 493.04,-14.5 493.04,-21.5"/>
+</g>
+</g>
+</svg>

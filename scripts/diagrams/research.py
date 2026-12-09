@@ -982,6 +982,10 @@ def gauge_calibration():
     assert round(100 * 0.5 / 12.5, 1) == 4.0 and round(100 * 0.5 / 62.5, 1) == 0.8
     d_implied = TIN_D_CM / math.sqrt(ratio)
     assert round(d_implied, 2) == 10.09
+    assert round(200 * 0.1 / TIN_D_CM, 1) == 2.0          # ±0.1 cm on the diameter is ±2% on the area
+    assert abs(d_implied - TIN_D_CM) <= 0.1               # the 1.8% gap fits inside that
+    assert round(100 * 5 / 100) == 5 and round(100 * 5 / 500) == 1   # jug ±5 mL
+    assert round(10 * 80 / (math.pi * 4.0 ** 2), 2) == 15.92 and round(200 * 0.16 / 8.0) == 4   # lesson 18 quiz
     s = Svg(660, 360, 'Calibrating the tin rain gauge: water depth against volume poured. The straight line is the theory for a '
                       'tin 10.0 cm across, whose base is 78.54 square centimetres: 100 mL should stand 12.73 mm deep, 500 mL 63.66 '
                       'mm. The five measured depths, 12.5, 25.0, 37.5, 50.0 and 62.5 mm, sit just below the line, all about 1.8 '
@@ -1094,6 +1098,23 @@ def paper_to_chapters():
     s.save('rs-paper-to-chapters.svg', OUT)
 
 
+MATRIX = {'app A': {'rain': 3, 'temp': 3, 'data': 4, 'ads': 3},
+          'app B': {'rain': 5, 'temp': 5, 'data': 3, 'ads': 2},
+          'app C': {'rain': 1, 'temp': 1, 'data': 5, 'ads': 4}}
+WEIGHTS = {'rain': 0.5, 'temp': 0.2, 'data': 0.15, 'ads': 0.15}
+WEIGHTS_ALT = {'rain': 0.3, 'temp': 0.2, 'data': 0.35, 'ads': 0.15}
+
+
+def decision_matrix():
+    for w in (WEIGHTS, WEIGHTS_ALT):
+        assert round(sum(w.values()), 2) == 1.0
+    tot = {a: round(sum(WEIGHTS[k] * v for k, v in sc.items()), 2) for a, sc in MATRIX.items()}
+    alt = {a: round(sum(WEIGHTS_ALT[k] * v for k, v in sc.items()), 2) for a, sc in MATRIX.items()}
+    assert tot == {'app A': 3.15, 'app B': 4.25, 'app C': 2.05}
+    assert alt == {'app A': 3.35, 'app B': 3.85, 'app C': 2.85}
+    assert max(tot, key=tot.get) == max(alt, key=alt.get) == 'app B'
+
+
 if __name__ == '__main__':
     knowledge_edge()
     lifecycle()
@@ -1133,4 +1154,5 @@ if __name__ == '__main__':
     report_vs_paper()
     logbook_to_report()
     paper_to_chapters()
+    decision_matrix()
     print('research diagrams: done')

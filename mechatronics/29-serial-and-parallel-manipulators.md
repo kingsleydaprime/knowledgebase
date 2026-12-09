@@ -195,7 +195,7 @@ You are done when you can define both builds with an example each, list four adv
 
 Recap: serial = one chain, wide workspace and easy modelling, but singularities, low stiffness and cumulative error; parallel = several legs sharing a platform, stiff, precise and fast, but small workspace and complex control.
 
-Next, [[mechatronics/30-forward-and-inverse-kinematics|Forward and Inverse Kinematics]] starts the maths: how to work out where a serial arm's hand is from its joint angles — and the much harder reverse.
+**Next:** [[mechatronics/30-forward-and-inverse-kinematics|Forward and Inverse Kinematics]] starts the maths: how to work out where a serial arm's hand is from its joint angles — and the much harder reverse.
 
 ## Related
 <!-- bite: 8dcbbe87-3427-4314-8bd8-54d5d9c565b5 -->

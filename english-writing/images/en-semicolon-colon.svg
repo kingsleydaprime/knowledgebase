@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 424" width="760" height="424" role="img">
+<title>Three marks. A semicolon joins two full sentences that are closely linked: The tap is broken; the borehole is far. A colon after a full sentence points ahead to what explains or lists it: We need one thing: a tank. A dash sets off an aside with emphasis: The borehole is far, fifteen minutes each way</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="380.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">semicolon joins equals; colon points ahead</text>
+<rect x="206.1" y="78.0" width="161.8" height="34.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="287.0" y="101.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">The tap is broken;</text>
+<text x="287.0" y="132.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">full sentence</text>
+<rect x="375.9" y="78.0" width="178.0" height="34.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="464.9" y="101.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the borehole is far.</text>
+<text x="464.9" y="132.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">full sentence</text>
+<path d="M 287.0 78 C 287.0 56, 464.9 56, 464.9 78" stroke="#2563eb" stroke-width="2" fill="none"/>
+<circle cx="464.9" cy="78.0" r="3.5" fill="#2563eb" stroke="none"/>
+<text x="375.9" y="58.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">equal partners</text>
+<rect x="258.8" y="196.0" width="161.8" height="34.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="339.6" y="219.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">We need one thing:</text>
+<text x="339.6" y="250.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">full sentence</text>
+<rect x="428.5" y="196.0" width="72.7" height="34.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="464.9" y="219.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a tank.</text>
+<text x="464.9" y="250.0" font-size="11.5" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">what it points to</text>
+<path d="M 339.6 196 C 339.6 174, 464.9 174, 464.9 196" stroke="#f59e0b" stroke-width="2" fill="none"/>
+<circle cx="464.9" cy="196.0" r="3.5" fill="#f59e0b" stroke="none"/>
+<text x="402.3" y="176.0" font-size="11.5" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">points ahead</text>
+<rect x="173.7" y="314.0" width="186.1" height="34.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="266.8" y="337.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">The borehole is far —</text>
+<text x="266.8" y="368.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">main sentence</text>
+<rect x="367.8" y="314.0" width="218.5" height="34.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="477.0" y="337.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">fifteen minutes each way.</text>
+<text x="477.0" y="368.0" font-size="11.5" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">an aside, stressed</text>
+</svg>

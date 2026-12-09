@@ -81,6 +81,13 @@ What it means physically, from the notes:
 2. **Infinite joint velocities** — the joint speeds needed are q̇ = J⁻¹ẋ, and as det(J) → 0, J⁻¹ blows up: a modest hand speed demands enormous joint speeds.
 3. **High wear and failure** — motors driven to their limits, jerky motion, damaged gearboxes.
 
+## Seeing a singular pose
+<!-- bite: 6d1f2b0b-1718-4081-9885-2f24f373440c -->
+
+On the right the links line up, the Jacobian's columns become parallel, and $\det(JJ^T) = 0$: the hand can't move along the arm.
+
+![A three-link planar arm in a normal pose (left) and in the arm singularity (right), where theta2 = theta3 = 0 and all links lie on one line, so the hand cannot move along that line](images/robot-singular-poses.svg)
+
 ## The four types of singularity
 <!-- bite: 86f5f185-fe62-4f0f-82d2-971ab69ae22d -->
 
@@ -294,7 +301,7 @@ You are done when you can compute $d_r$, list the benefits and types of redundan
 
 Recap: $d_r = n - m$; singular when $\det(J)$ or $\det(JJ^T) = 0$, causing lost DOF and infinite joint speeds; $w = \sqrt{\det(JJ^T)}$; $\dot{q} = J^+ \dot{x}_d + (I - J^+ J) z$ uses the spare joints without moving the hand.
 
-Next, [[mechatronics/33-manipulator-performance-evaluation|Manipulator Performance Evaluation]] uses manipulability and the Jacobian to score a whole arm: its workspace, its joints, and how its errors reach the hand. After that, [[mechatronics/34-parallel-manipulators|Parallel Manipulators]] turns to the other build from lesson 29.
+**Next:** [[mechatronics/33-manipulator-performance-evaluation|Manipulator Performance Evaluation]] uses manipulability and the Jacobian to score a whole arm: its workspace, its joints, and how its errors reach the hand. After that, [[mechatronics/34-parallel-manipulators|Parallel Manipulators]] turns to the other build from lesson 29.
 
 ## Related
 <!-- bite: 2f654045-1e2a-4cd2-aeaa-a21855632f02 -->

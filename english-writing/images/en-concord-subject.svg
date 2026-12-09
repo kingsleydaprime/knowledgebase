@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 306" width="760" height="306" role="img">
+<title>The tap in the hostel have not worked, corrected to has not worked. The subject is the tap, one tap, so the verb is has. The words in the hostel sit between them and are extra detail; the verb agrees with the tap, not with the hostel</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="380.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">find the real subject, then match the verb</text>
+<rect x="194.2" y="78.0" width="72.7" height="34.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="230.6" y="101.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">The tap</text>
+<text x="230.6" y="132.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">subject: one tap</text>
+<rect x="274.9" y="78.0" width="121.3" height="34.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="335.6" y="101.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">in the hostel</text>
+<text x="335.6" y="132.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">extra detail</text>
+<rect x="404.2" y="78.0" width="48.4" height="34.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="428.4" y="101.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">have</text>
+<text x="428.4" y="132.0" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">verb: wrong</text>
+<rect x="460.6" y="78.0" width="105.1" height="34.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="513.2" y="101.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">not worked.</text>
+<path d="M 230.6 78 C 230.6 56, 428.4 56, 428.4 78" stroke="#dc2626" stroke-width="2" fill="none"/>
+<circle cx="428.4" cy="78.0" r="3.5" fill="#dc2626" stroke="none"/>
+<text x="329.5" y="58.0" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">one tap ≠ have</text>
+<rect x="198.3" y="196.0" width="72.7" height="34.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="234.7" y="219.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">The tap</text>
+<text x="234.7" y="250.0" font-size="11.5" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">subject: one tap</text>
+<rect x="279.0" y="196.0" width="121.3" height="34.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="339.6" y="219.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">in the hostel</text>
+<text x="339.6" y="250.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">extra detail</text>
+<rect x="408.3" y="196.0" width="40.3" height="34.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="428.4" y="219.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">has</text>
+<text x="428.4" y="250.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">verb: right</text>
+<rect x="456.6" y="196.0" width="105.1" height="34.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="509.2" y="219.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">not worked.</text>
+<path d="M 234.7 196 C 234.7 174, 428.4 174, 428.4 196" stroke="#059669" stroke-width="2" fill="none"/>
+<circle cx="428.4" cy="196.0" r="3.5" fill="#059669" stroke="none"/>
+<text x="331.6" y="176.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">one tap → has</text>
+</svg>

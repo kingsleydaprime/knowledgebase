@@ -64,6 +64,13 @@ If one end is fixed, x₂ = 0 and F = Kx. K is the **stiffness**, in N/m. A spri
 
 The integral form says the same thing in velocities: displacement is velocity added up over time. You will need it when we turn mechanical systems into electrical circuits.
 
+## Seeing the spring and the damper
+<!-- bite: 0a854d06-3005-4237-8f89-f030da21ab11 -->
+
+The spring's two ends, at $x_1$ and $x_2$, and the damper's two ends, at $v_1$ and $v_2$, are labelled as in the equations. Both depend on the *difference* between the ends.
+
+![The three translational elements: a mass M with force F and displacement x, a spring K between ends x1 and x2, and a damper f between ends with velocities v1 and v2, each with its force equation underneath](images/model-elements.svg)
+
 ## The damper, f
 <!-- bite: e871917e-0892-4d6c-a2fa-b97bd2a0d51c -->
 
@@ -101,6 +108,13 @@ The **rotational damper** is a disc turning in viscous fluid. Its torque is prop
 $$T = f(\omega_1 - \omega_2) = f\left(\frac{d\theta_1}{dt} - \frac{d\theta_2}{dt}\right)$$
 
 Here f is in N·m·s/rad. Look at the pattern across both sets: the mass and inertia use the **second** derivative, the dampers use the **first**, and the springs use the variable **itself**. That pattern is the whole of the next lesson in disguise.
+
+## Seeing the rotational elements again
+<!-- bite: c0412802-07bd-4f13-b31a-41c9fd55c93e -->
+
+The rotational damper sits between $\omega_1$ and $\omega_2$, just as the translational one sits between $v_1$ and $v_2$. The D operator below is shorthand for the $d/dt$ in these element laws.
+
+![The three rotational elements: an inertia J turned by torque T, a torsional spring K twisted between angles theta1 and theta2, and a rotational damper f between angular velocities omega1 and omega2, each with its torque equation](images/model-rot-elements.svg)
 
 ## The D operator: a shorthand
 <!-- bite: 348993fb-af83-454e-94c8-d5ea0f8ba0e7 -->
@@ -211,7 +225,7 @@ You are done when you can draw and name all six elements, write each one's equat
 
 Recap: mass F = M d²x/dt² (kinetic energy); spring F = K(x₁ − x₂) (potential energy); damper F = f(v₁ − v₂) (dissipates); and the rotational twins T = J d²θ/dt², T = K(θ₁ − θ₂), T = f(ω₁ − ω₂). D = d/dt.
 
-Next, [[mechatronics/14-translational-systems|Translational Systems]] connects these elements into a machine: you will draw a free-body diagram and a mechanical network and write the system's differential equation.
+**Next:** [[mechatronics/14-translational-systems|Translational Systems]] connects these elements into a machine: you will draw a free-body diagram and a mechanical network and write the system's differential equation.
 
 ## Related
 <!-- bite: c5bd0f7f-1c56-4134-a4ee-55cab2bb5cb4 -->

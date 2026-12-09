@@ -26,6 +26,13 @@ A mechatronic system always needs five things: a way to **model the physical par
 
 We will use one running example the whole way through: **a robotic arm on an assembly line**, because the 2024/25 exam asks you to place the five elements in exactly that design. Keep the arm in mind for each element.
 
+## Seeing the five elements together
+<!-- bite: 07b569a8-ecb5-4e88-a2e8-52b399f71d95 -->
+
+The five elements sit around one system: each lesson in this section takes one of them, and a real product needs all five at once.
+
+![The five elements of mechatronics arranged around one mechatronic system: physical systems modelling, sensors and actuators, signals and systems, computers and logic systems, and software and data acquisition. Each feeds the system in the centre, and the system needs all five](images/sweep-five-elements.svg)
+
 ## 1. Physical systems modelling
 <!-- bite: 863ffb91-43f0-4381-aa28-6e1e87245a6e -->
 
@@ -158,7 +165,7 @@ You are done when you can list the five elements from memory, give each a one-li
 
 Recap: (1) physical-systems modelling, (2) sensors and actuators, (3) signals and systems, (4) computers and logic systems, (5) software and data acquisition. They are categories of engineering, not components, and they overlap — which is the synergy of lesson 1 made concrete.
 
-Next, [[mechatronics/03-the-mechatronic-design-process|The Mechatronic Design Process]] shows how these five elements are actually brought together to design a product, step by step from a need to a tested prototype.
+**Next:** [[mechatronics/03-the-mechatronic-design-process|The Mechatronic Design Process]] shows how these five elements are actually brought together to design a product, step by step from a need to a tested prototype.
 
 ## Related
 <!-- bite: b9f7b9f4-bb06-42ef-a914-c1d8da5f9a85 -->

@@ -261,7 +261,9 @@ You are done when you can reduce series, parallel and feedback blocks on sight, 
 
 Recap: series multiply; parallel add; negative feedback gives G/(1 + G·H); for anything harder, name each junction's output, write one equation per junction, and eliminate.
 
-That closes section C. Next, section D: [[mechatronics/18-electrical-systems-and-analogies|Electrical Systems and the Two Analogies]] shows that every mechanical system you have modelled has an electrical twin.
+That closes section C.
+
+**Next:** section D: [[mechatronics/18-electrical-systems-and-analogies|Electrical Systems and the Two Analogies]] shows that every mechanical system you have modelled has an electrical twin.
 
 ## Related
 <!-- bite: fd0c0b59-bb91-476f-8e83-12e717ef7bce -->
