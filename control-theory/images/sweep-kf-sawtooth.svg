@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img">
+<title>The error variance P of a one-state Kalman filter with Q = 0.5 and R = 1, starting unsure at P = 4. Each step, predicting adds Q (orange, up) and measuring cuts P by the factor 1 - K (green, down). The first measurement cuts 4.5 to 0.82 with a gain of 0.82. Within a few steps the saw settles: up to 1, down to 0.5, with a steady gain of 0.5</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="270.0" x2="570.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="270.0" x2="70.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="270.0" x2="70.0" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="70.0" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="132.5" y1="270.0" x2="132.5" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="132.5" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="195.0" y1="270.0" x2="195.0" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="195.0" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="257.5" y1="270.0" x2="257.5" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="257.5" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="320.0" y1="270.0" x2="320.0" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="320.0" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="382.5" y1="270.0" x2="382.5" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="382.5" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="445.0" y1="270.0" x2="445.0" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="445.0" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="507.5" y1="270.0" x2="507.5" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="507.5" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="570.0" y1="270.0" x2="570.0" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="570.0" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="65.0" y1="270.0" x2="70.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="274.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="65.0" y1="249.0" x2="70.0" y2="249.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="253.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="65.0" y1="228.0" x2="70.0" y2="228.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="232.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="65.0" y1="186.0" x2="70.0" y2="186.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="190.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="65.0" y1="144.0" x2="70.0" y2="144.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="148.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="65.0" y1="102.0" x2="70.0" y2="102.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="106.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="65.0" y1="60.0" x2="70.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="64.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<text x="320.0" y="306.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">step k</text>
+<text x="60.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">variance P</text>
+<line x1="70.0" y1="228.0" x2="570.0" y2="228.0" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="70.0" y1="249.0" x2="570.0" y2="249.0" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="70.0" y1="102.0" x2="132.5" y2="81.0" stroke="#f59e0b" stroke-width="2.5"/>
+<line x1="132.5" y1="81.0" x2="132.5" y2="235.6" stroke="#059669" stroke-width="2.5"/>
+<circle cx="132.5" cy="235.6" r="3.5" fill="#059669" stroke="none"/>
+<line x1="132.5" y1="235.6" x2="195.0" y2="214.6" stroke="#f59e0b" stroke-width="2.5"/>
+<line x1="195.0" y1="214.6" x2="195.0" y2="246.1" stroke="#059669" stroke-width="2.5"/>
+<circle cx="195.0" cy="246.1" r="3.5" fill="#059669" stroke="none"/>
+<line x1="195.0" y1="246.1" x2="257.5" y2="225.1" stroke="#f59e0b" stroke-width="2.5"/>
+<line x1="257.5" y1="225.1" x2="257.5" y2="248.3" stroke="#059669" stroke-width="2.5"/>
+<circle cx="257.5" cy="248.3" r="3.5" fill="#059669" stroke="none"/>
+<line x1="257.5" y1="248.3" x2="320.0" y2="227.3" stroke="#f59e0b" stroke-width="2.5"/>
+<line x1="320.0" y1="227.3" x2="320.0" y2="248.8" stroke="#059669" stroke-width="2.5"/>
+<circle cx="320.0" cy="248.8" r="3.5" fill="#059669" stroke="none"/>
+<line x1="320.0" y1="248.8" x2="382.5" y2="227.8" stroke="#f59e0b" stroke-width="2.5"/>
+<line x1="382.5" y1="227.8" x2="382.5" y2="249.0" stroke="#059669" stroke-width="2.5"/>
+<circle cx="382.5" cy="249.0" r="3.5" fill="#059669" stroke="none"/>
+<line x1="382.5" y1="249.0" x2="445.0" y2="228.0" stroke="#f59e0b" stroke-width="2.5"/>
+<line x1="445.0" y1="228.0" x2="445.0" y2="249.0" stroke="#059669" stroke-width="2.5"/>
+<circle cx="445.0" cy="249.0" r="3.5" fill="#059669" stroke="none"/>
+<line x1="445.0" y1="249.0" x2="507.5" y2="228.0" stroke="#f59e0b" stroke-width="2.5"/>
+<line x1="507.5" y1="228.0" x2="507.5" y2="249.0" stroke="#059669" stroke-width="2.5"/>
+<circle cx="507.5" cy="249.0" r="3.5" fill="#059669" stroke="none"/>
+<line x1="507.5" y1="249.0" x2="570.0" y2="228.0" stroke="#f59e0b" stroke-width="2.5"/>
+<line x1="570.0" y1="228.0" x2="570.0" y2="249.0" stroke="#059669" stroke-width="2.5"/>
+<circle cx="570.0" cy="249.0" r="3.5" fill="#059669" stroke="none"/>
+<circle cx="70.0" cy="102.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="138.5" y="85.0" font-size="11.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">predict: 4 + 0.5 = 4.5</text>
+<text x="140.5" y="160.8" font-size="11.5" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">update: 4.5 × (1 − 0.82) = 0.82</text>
+<text x="590.0" y="100.0" font-size="12.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">predict: P⁻ = P + Q</text>
+<text x="590.0" y="118.0" font-size="11.5" fill="#f59e0b" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the model drifts: P grows</text>
+<text x="590.0" y="158.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">update: P = (1 − K)P⁻</text>
+<text x="590.0" y="176.0" font-size="11.5" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">a reading arrives: P shrinks</text>
+<text x="590.0" y="216.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">settles: 1 ↔ 0.5, K = 0.5</text>
+</svg>

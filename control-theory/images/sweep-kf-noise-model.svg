@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img">
+<title>The two noises in the Kalman filter model, simulated. The model says the speed stays at 20 m/s (grey dashed). The true speed (purple) wanders away from it a little every step: that is process noise w, size 0.2 per step, and here it has drifted +0.26 by step 60. The GPS readings (orange dots) scatter about 1 m/s either side of the truth: that is measurement noise v</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="270.0" x2="570.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="270.0" x2="70.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="270.0" x2="70.0" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="70.0" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="236.7" y1="270.0" x2="236.7" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="236.7" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="403.3" y1="270.0" x2="403.3" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="403.3" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="570.0" y1="270.0" x2="570.0" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="570.0" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<line x1="65.0" y1="270.0" x2="70.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="274.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">16</text>
+<line x1="65.0" y1="217.5" x2="70.0" y2="217.5" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="221.5" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">18</text>
+<line x1="65.0" y1="165.0" x2="70.0" y2="165.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="169.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="65.0" y1="112.5" x2="70.0" y2="112.5" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="116.5" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">22</text>
+<line x1="65.0" y1="60.0" x2="70.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="64.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">24</text>
+<text x="320.0" y="306.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">step k</text>
+<text x="60.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">speed (m/s)</text>
+<line x1="70.0" y1="165.0" x2="570.0" y2="165.0" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="70.0" cy="163.9" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="78.3" cy="174.7" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="86.7" cy="136.4" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="95.0" cy="117.5" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="103.3" cy="161.4" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="111.7" cy="187.5" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="120.0" cy="162.1" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="128.3" cy="152.3" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="136.7" cy="131.3" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="145.0" cy="156.9" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="153.3" cy="179.1" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="161.7" cy="164.6" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="170.0" cy="160.8" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="178.3" cy="201.3" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="186.7" cy="191.7" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="195.0" cy="186.7" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="203.3" cy="126.9" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="211.7" cy="200.5" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="220.0" cy="151.8" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="228.3" cy="146.6" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="236.7" cy="218.3" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="245.0" cy="214.1" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="253.3" cy="182.9" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="261.7" cy="187.9" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="270.0" cy="157.1" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="278.3" cy="196.4" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="286.7" cy="207.5" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="295.0" cy="165.7" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="303.3" cy="198.1" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="311.7" cy="195.4" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="320.0" cy="211.2" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="328.3" cy="191.9" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="336.7" cy="161.4" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="345.0" cy="155.3" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="353.3" cy="167.9" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="361.7" cy="176.7" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="370.0" cy="161.1" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="378.3" cy="129.5" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="386.7" cy="114.7" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="395.0" cy="180.8" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="403.3" cy="166.2" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="411.7" cy="142.9" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="420.0" cy="242.3" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="428.3" cy="217.6" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="436.7" cy="193.7" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="445.0" cy="199.1" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="453.3" cy="234.2" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="461.7" cy="177.5" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="470.0" cy="159.7" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="478.3" cy="169.0" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="486.7" cy="182.0" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="495.0" cy="149.4" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="503.3" cy="175.0" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="511.7" cy="160.6" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="520.0" cy="181.2" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="528.3" cy="147.7" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="536.7" cy="175.1" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="545.0" cy="134.2" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="553.3" cy="148.9" r="3" fill="#f59e0b" stroke="none"/>
+<circle cx="561.7" cy="128.4" r="3" fill="#f59e0b" stroke="none"/>
+<path d="M 70.0 165.0 L 78.3 162.6 L 86.7 160.7 L 95.0 158.5 L 103.3 163.2 L 111.7 166.9 L 120.0 167.9 L 128.3 165.7 L 136.7 153.9 L 145.0 162.3 L 153.3 165.6 L 161.7 158.7 L 170.0 169.0 L 178.3 170.5 L 186.7 175.3 L 195.0 175.5 L 203.3 175.1 L 211.7 179.3 L 220.0 180.6 L 228.3 184.3 L 236.7 191.2 L 245.0 191.4 L 253.3 194.7 L 261.7 190.9 L 270.0 192.3 L 278.3 190.2 L 286.7 183.8 L 295.0 183.0 L 303.3 183.0 L 311.7 181.2 L 320.0 184.3 L 328.3 177.5 L 336.7 171.4 L 345.0 172.8 L 353.3 171.4 L 361.7 178.6 L 370.0 173.9 L 378.3 168.7 L 386.7 166.5 L 395.0 174.4 L 403.3 187.7 L 411.7 187.2 L 420.0 189.1 L 428.3 182.4 L 436.7 189.1 L 445.0 185.8 L 453.3 184.8 L 461.7 175.7 L 470.0 175.1 L 478.3 174.2 L 486.7 179.1 L 495.0 176.8 L 503.3 177.4 L 511.7 175.6 L 520.0 174.5 L 528.3 177.2 L 536.7 175.7 L 545.0 157.4 L 553.3 152.9 L 561.7 158.3" stroke="#7c3aed" stroke-width="3" fill="none"/>
+<text x="590.0" y="90.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">model: stays at 20</text>
+<text x="590.0" y="130.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">truth drifts from it:</text>
+<text x="590.0" y="148.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">process noise w, Q</text>
+<text x="590.0" y="166.0" font-size="11.5" fill="#7c3aed" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">about 0.2 per step</text>
+<text x="590.0" y="206.0" font-size="12.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">readings scatter:</text>
+<text x="590.0" y="224.0" font-size="12.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">measurement noise v, R</text>
+<text x="590.0" y="242.0" font-size="11.5" fill="#f59e0b" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">about 1 m/s</text>
+</svg>

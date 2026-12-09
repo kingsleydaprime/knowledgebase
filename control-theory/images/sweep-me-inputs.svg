@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img">
+<title>The minimum-energy plan for x(k+1) = 2x(k) + u(k) from 3 to 0 in 5 steps. Orange bars: the inputs -4.504, -2.252, -1.126, -0.563, -0.282, each half the one before. Purple: the state, 3, 1.496, 0.739, 0.352, 0.141 and exactly 0 at step 5. Total cost 13.51</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="270.0" x2="570.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="270.0" x2="70.0" y2="30.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="65.0" y1="241.0" x2="70.0" y2="241.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="245.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-4.5</text>
+<line x1="65.0" y1="175.1" x2="70.0" y2="175.1" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="179.1" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-2</text>
+<line x1="65.0" y1="122.3" x2="70.0" y2="122.3" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="126.3" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="65.0" y1="82.7" x2="70.0" y2="82.7" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="86.7" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1.5</text>
+<line x1="65.0" y1="43.2" x2="70.0" y2="43.2" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="47.2" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<text x="111.7" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="195.0" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="278.3" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<text x="361.7" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<text x="445.0" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<text x="528.3" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<text x="320.0" y="306.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">step k</text>
+<line x1="70.0" y1="122.3" x2="570.0" y2="122.3" stroke="#1f2933" stroke-width="1.2"/>
+<rect x="90.8" y="122.3" width="41.7" height="118.8" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.6"/>
+<text x="111.7" y="257.1" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−4.504</text>
+<rect x="174.2" y="122.3" width="41.7" height="59.4" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.6"/>
+<text x="195.0" y="197.7" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−2.252</text>
+<rect x="257.5" y="122.3" width="41.7" height="29.7" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.6"/>
+<text x="278.3" y="168.0" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−1.126</text>
+<rect x="340.8" y="122.3" width="41.7" height="14.8" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.6"/>
+<text x="361.7" y="153.2" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−0.563</text>
+<rect x="424.2" y="122.3" width="41.7" height="7.4" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.6"/>
+<text x="445.0" y="145.7" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−0.282</text>
+<path d="M 111.7 43.2 L 195.0 82.9 L 278.3 102.8 L 361.7 113.0 L 445.0 118.6 L 528.3 122.3" stroke="#7c3aed" stroke-width="3" fill="none"/>
+<circle cx="111.7" cy="43.2" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="195.0" cy="82.9" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="278.3" cy="102.8" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="361.7" cy="113.0" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="445.0" cy="118.6" r="4.5" fill="#7c3aed" stroke="none"/>
+<circle cx="528.3" cy="122.3" r="4.5" fill="#7c3aed" stroke="none"/>
+<text x="121.7" y="47.2" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">x₀ = 3</text>
+<text x="528.3" y="110.3" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x₅ = 0</text>
+<text x="595.0" y="110.0" font-size="12.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">u(k) = −0.2815 × 2⁴⁻ᵏ</text>
+<text x="595.0" y="130.0" font-size="11.5" fill="#f59e0b" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">halving each step</text>
+<text x="595.0" y="170.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">λ₅ = 96/341</text>
+<text x="595.0" y="190.0" font-size="11.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">341 = 1 + 4 + 16 + 64 + 256</text>
+<text x="595.0" y="230.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">J = ½ × 96²/341 = 13.51</text>
+</svg>

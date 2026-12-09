@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img">
+<title>A plan against feedback on x(k+1) = 2x(k) + u(k) from 3, with a gust adding 1 to the state at step 3. Grey: the undisturbed plan, reaching 0. Red: the same list of inputs played back after the gust: the error doubles twice and the state ends at 4. Green: feedback, the best input worked out from wherever the state actually is: it absorbs the gust and still ends at exactly 0</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="270.0" x2="550.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="270.0" x2="70.0" y2="50.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="270.0" x2="70.0" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="70.0" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="166.0" y1="270.0" x2="166.0" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="166.0" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="262.0" y1="270.0" x2="262.0" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="262.0" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="358.0" y1="270.0" x2="358.0" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="358.0" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="454.0" y1="270.0" x2="454.0" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="454.0" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="550.0" y1="270.0" x2="550.0" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="550.0" y="288.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="65.0" y1="248.0" x2="70.0" y2="248.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="252.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="65.0" y1="204.0" x2="70.0" y2="204.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="208.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="65.0" y1="160.0" x2="70.0" y2="160.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="164.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="65.0" y1="116.0" x2="70.0" y2="116.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="120.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="65.0" y1="72.0" x2="70.0" y2="72.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="76.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<text x="310.0" y="306.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">step k</text>
+<text x="60.0" y="40.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">state x(k)</text>
+<line x1="70.0" y1="248.0" x2="550.0" y2="248.0" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 3"/>
+<path d="M 70.0 116.0 L 166.0 182.2 L 262.0 215.5 L 358.0 232.5 L 454.0 241.8 L 550.0 248.0" stroke="#6b7280" stroke-width="2.5" fill="none" stroke-dasharray="6 4"/>
+<path d="M 70.0 116.0 L 166.0 182.2 L 262.0 215.5 L 358.0 188.5 L 454.0 153.8 L 550.0 72.0" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+<path d="M 70.0 116.0 L 166.0 182.2 L 262.0 215.5 L 358.0 188.5 L 454.0 224.2 L 550.0 248.0" stroke="#059669" stroke-width="3" fill="none"/>
+<circle cx="70.0" cy="116.0" r="4" fill="#dc2626" stroke="none"/>
+<circle cx="166.0" cy="182.2" r="4" fill="#dc2626" stroke="none"/>
+<circle cx="262.0" cy="215.5" r="4" fill="#dc2626" stroke="none"/>
+<circle cx="358.0" cy="188.5" r="4" fill="#dc2626" stroke="none"/>
+<circle cx="454.0" cy="153.8" r="4" fill="#dc2626" stroke="none"/>
+<circle cx="550.0" cy="72.0" r="4" fill="#dc2626" stroke="none"/>
+<circle cx="70.0" cy="116.0" r="4" fill="#059669" stroke="none"/>
+<circle cx="166.0" cy="182.2" r="4" fill="#059669" stroke="none"/>
+<circle cx="262.0" cy="215.5" r="4" fill="#059669" stroke="none"/>
+<circle cx="358.0" cy="188.5" r="4" fill="#059669" stroke="none"/>
+<circle cx="454.0" cy="224.2" r="4" fill="#059669" stroke="none"/>
+<circle cx="550.0" cy="248.0" r="4" fill="#059669" stroke="none"/>
+<line x1="344.0" y1="234.5" x2="344.0" y2="194.5" stroke="#f59e0b" stroke-width="2"/>
+<line x1="344.0" y1="194.5" x2="340.1" y2="202.6" stroke="#f59e0b" stroke-width="2"/>
+<line x1="344.0" y1="194.5" x2="347.9" y2="202.6" stroke="#f59e0b" stroke-width="2"/>
+<text x="338.0" y="214.5" font-size="12" fill="#f59e0b" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">gust +1</text>
+<text x="542.0" y="76.0" font-size="12" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">plan replayed: ends at 4</text>
+<text x="575.0" y="110.0" font-size="12.5" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">plan: inputs fixed</text>
+<text x="575.0" y="128.0" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">in advance, blind</text>
+<text x="575.0" y="168.0" font-size="12.5" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">feedback: input from</text>
+<text x="575.0" y="186.0" font-size="11.5" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the state as it is now:</text>
+<text x="575.0" y="204.0" font-size="11.5" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">ends at exactly 0</text>
+<text x="575.0" y="244.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">no gust: same inputs</text>
+</svg>

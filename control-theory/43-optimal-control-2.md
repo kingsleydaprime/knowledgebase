@@ -27,6 +27,15 @@ The problem, in words: **get from where you are to exactly where you want to be 
 
 $$x_{k+1} = Ax_k + Bu_k, \qquad J = \tfrac12\sum_{k=0}^{N-1}u_k^TRu_k, \qquad x_N = r_N \text{ fixed}$$
 
+## Seeing why effort spreads
+<!-- bite: 60df1ef9-2e08-4269-a12b-a852ec92e5df -->
+
+![A cart at 0 must reach 5 in 5 steps, x(k+1) = x(k) + u(k), with cost J = sum of u²/2. One shove of 5 costs 12.5; two pushes of 2.5 cost 6.25; five equal pushes of 1 cost 2.5. Same total push, a fifth of the cost](images/sweep-me-effort-spread.svg)
+
+The cart from the everyday picture, as a plant that just adds the push: $x_{k+1} = x_k + u_k$, from 0 to 5 in 5 steps. Every plan pushes 5 in total. Because the cost squares each push, one shove of 5 costs $\tfrac12 \times 25 = 12.5$, but five pushes of 1 cost only $5 \times \tfrac12 = 2.5$.
+
+Spreading is always cheaper under a squared cost. A cart that only adds the push spreads it evenly. The runaway plant below doesn't, and the next pictures show why.
+
 ## Think of it like this
 <!-- bite: 0aad5784-01e6-4ec7-8d48-11bfbdc96b98 -->
 
@@ -48,6 +57,15 @@ Part a: the **homogeneous solution**, with no input. Each step doubles the state
 | $x_k$ | 3 | 6 | 12 | 24 | 48 | 96 |
 
 The plant is unstable (its pole is at 2, outside the unit circle). Left alone, it reaches 96 by step 5. We want $x_5 = 0$.
+
+## Seeing early pushes count more
+<!-- bite: d84cf42c-8bc7-410c-871c-87c6a664d42e -->
+
+![Left: x(k+1) = 2x(k) left alone from 3, doubling to 96 by step 5. Right: how much a push of 1 at step k moves x5: 16 at step 0, then 8, 4, 2 and 1 at step 4](images/sweep-runaway-push.svg)
+
+On the left is the runaway, 3 doubling to 96. On the right is the same doubling seen from the input's side. A push of 1 at step 0 gets doubled four times before step 5, so it moves $x_5$ by 16. The same push at step 4 moves it by only 1.
+
+So an early push is worth sixteen late ones. A plan that wants the least effort should lean on the early steps, and that's what the recipe will find.
 
 ## The recipe on this plant
 <!-- bite: 4effa588-e3b1-4c34-b11f-6298db56a699 -->
@@ -77,6 +95,13 @@ $$u_k = -0.2815 \times 2^{4-k}$$
 
 The check the problem asks for: the trajectory really does end at zero. The cost is $J = \tfrac12 \times 96^2/341 = 13.51$.
 
+## Seeing the plan
+<!-- bite: df326628-7f32-4114-bf2d-3b738002e1ad -->
+
+![The minimum-energy plan from 3 to 0 in 5 steps. Orange bars: the inputs -4.504, -2.252, -1.126, -0.563, -0.282, each half the one before. Purple: the state, 3, 1.496, 0.739, 0.352, 0.141 and exactly 0 at step 5. Total cost 13.51](images/sweep-me-inputs.svg)
+
+The table as a picture. Each orange bar is half the one before, $u_k = -0.2815 \times 2^{4-k}$. The state, in purple, roughly halves too, and lands on exactly 0 at step 5. The halving matches the doubling on the right of the last picture: each input is weighted by how much it can move the end.
+
 ## The general formula
 <!-- bite: 31fd7a92-a535-49f4-ab5a-ec2aaff6a779 -->
 
@@ -87,6 +112,15 @@ $$u_k = R^{-1}B^T(A^T)^{N-k-1}G^{-1}(r_N - A^Nx_0), \qquad G = \sum_{i=0}^{N-1}A
 $G$ is the **reachability Gramian**. In words, it measures how easily the inputs can move the state, summed over the horizon. For our plant $G = 1 + 4 + 16 + 64 + 256 = 341$, and $r_N - A^Nx_0 = 0 - 96$.
 
 $G$ must be invertible, which is exactly controllability (lesson 38). And the minimum cost is $\tfrac12(r_N - A^Nx_0)^TG^{-1}(r_N - A^Nx_0)$: directions that are hard to reach (small $G$) are expensive.
+
+## Seeing the cost against the horizon
+<!-- bite: e0307ee5-f39a-415b-8f92-a70aade4c222 -->
+
+![The minimum cost to reach 0 from 3 on x(k+1) = 2x(k) + u(k), against the number of steps N: 18 for one step, 14.4 for two, then 13.71, 13.55, 13.51, 13.50. The cost never falls below 13.5](images/sweep-me-cost-vs-n.svg)
+
+The formula lets you ask a new question: how does the cost change if you allow more steps? With $N$ steps the start has grown to $3 \times 2^N$ and $G = 1 + 4 + \cdots + 4^{N-1}$. The cost $\tfrac12(3 \times 2^N)^2/G$ falls from 18 for one step to 13.51 for five.
+
+It levels off at 13.5 and never goes below. Extra steps come at the end, where pushes are worth almost nothing, so they barely help. The one-step cost, 18, will come back below as deadbeat control.
 
 ## Deadbeat control
 <!-- bite: 556ee4ad-fd6a-4436-803d-946bb8b740d9 -->

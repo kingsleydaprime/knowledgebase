@@ -29,6 +29,15 @@ $$x_{k+1} = Ax_k + Bu_k, \qquad J = \tfrac12x_N^TS_Nx_N + \tfrac12\sum_{k=0}^{N-
 
 The final state is free, but penalised by $S_N$. The recipe gives the costate equation $\lambda_k = Qx_k + A^T\lambda_{k+1}$, stationarity $u_k = -R^{-1}B^T\lambda_{k+1}$, and the end condition $\lambda_N = S_Nx_N$.
 
+## Seeing plan against feedback
+<!-- bite: f8d43899-8d87-449a-aa87-f8b954ac823c -->
+
+![The runaway plant from 3, with a gust adding 1 to the state at step 3. Grey dashed: the undisturbed plan reaching 0. Red: lesson 43's list of inputs played back after the gust, ending at 4. Green: the best input worked out from wherever the state actually is, absorbing the gust and ending at exactly 0](images/sweep-plan-vs-feedback.svg)
+
+Lesson 43's plant and plan, with a gust that adds 1 to the state at step 3. In red, the original list of inputs is played back as planned. They don't know about the gust, so the extra 1 doubles twice and the state ends at 4 instead of 0.
+
+In green, the input is worked out fresh at each step from where the state really is. With no gust it gives exactly the same inputs as the plan. With the gust it absorbs the extra 1 and still finishes at 0. That's what feedback buys, and the Riccati equation is how to get it cheaply.
+
 ## Think of it like this
 <!-- bite: 675b745b-317a-441d-9efe-e582a5634b19 -->
 
@@ -53,6 +62,15 @@ $$S_k = A^T\big[S_{k+1} - S_{k+1}B(B^TS_{k+1}B + R)^{-1}B^TS_{k+1}\big]A + Q$$
 
 That's the **discrete Riccati equation**. It starts at $S_N$ and runs **backwards**, using no state at all. So the two-point problem splits in two one-way jobs: sweep $S$ and $K$ backwards once, offline; then run the plant forwards with $u_k = -K_kx_k$.
 
+## Seeing the two one-way jobs
+<!-- bite: 643ed593-0858-4b55-b2ea-e6437fcb311c -->
+
+![Two rows. Top, offline and backwards: S_N, then S4 down to S0, from the Riccati equation, giving a gain K_k at every step and needing no state. Bottom, live and forwards: x0 to x_N, each step using u_k = -K_k x_k](images/sweep-riccati-sweep.svg)
+
+The trick, drawn as two rows. Before the guess, $x$ ran forwards and $\lambda$ ran backwards, and each needed the other. After it, the backward job (top row) needs no state at all. Start at $S_N$, step the Riccati equation back to $S_0$, and keep the gain $K_k$ from each step.
+
+The forward job (bottom row) then just runs the plant, using the stored gain at each step. The hard two-way problem has become two easy one-way passes.
+
 ## The cost-to-go
 <!-- bite: 4d047548-63f8-4c46-93f0-cf0673004211 -->
 
@@ -61,6 +79,15 @@ The matrix $S_k$ has a meaning of its own: the best cost still to pay, from step
 $$J_k^* = \tfrac12x_k^TS_kx_k$$
 
 So $S_k$ is the price of being at a given state with $N - k$ steps left. The everyday picture's price tags, made exact.
+
+## Seeing the cost-to-go
+<!-- bite: 778c59ba-2df8-4742-a4cf-66fae998523f -->
+
+![For x(k+1) = x(k) + u(k) with Q = R = 1 and no end weight, each parabola is S x²/2, the best cost still to pay from state x. With 0 steps left it is 0, then S = 1, 1.5, 1.6 and 1.615 as more steps remain. Dots: the cost actually paid from x = 2 using the gains, landing on the parabolas](images/sweep-cost-to-go.svg)
+
+A simple plant, $x_{k+1} = x_k + u_k$ with $Q = R = 1$ and no end weight, to show what $S_k$ means. Each parabola is $\tfrac12S_kx^2$, the best cost still to pay from state $x$. With no steps left there's nothing more to pay. With one step left $S = 1$, then 1.5, 1.6 and 1.615.
+
+The dots check it. Start at $x = 2$, play the gains to the end and add up what you actually pay: the total lands on the parabola every time. Far from the end the parabolas stop changing, which the worked problem below shows too.
 
 ## The worked problem: the setup
 <!-- bite: ca31efa4-e57b-4ab6-9d10-8eaaf40dfde1 -->
@@ -73,7 +100,12 @@ Match the form: $A = 2$, $B = 1$, $Q = 1$, $R = 1$, and $\tfrac12S_5x_5^2 = 5x_5
 
 $$S_k = \frac{4S_{k+1}}{S_{k+1} + 1} + 1, \qquad K_k = \frac{2S_{k+1}}{S_{k+1} + 1}$$
 
-Predict before reading on: as you sweep backwards, does $S$ grow or shrink?
+## Seeing the sweep settle
+<!-- bite: 88172efa-ed24-4429-b3c1-270725545364 -->
+
+![The Riccati step S -> 4S/(S + 1) + 1 as a curve, with the line S(k) = S(k+1). Starting at S5 = 10, the orange staircase goes to the curve, across to the line and up again: 4.636, 4.290, closing in on the crossing at 2 + sqrt 5 = 4.236](images/sweep-riccati-cobweb.svg)
+
+The scalar Riccati step drawn as a curve, $S_k$ against $S_{k+1}$, with the line $S_k = S_{k+1}$. Start at $S_5 = 10$. Go up to the curve to get $S_4 = 4.636$, across to the line to reuse it, then up again for $S_3 = 4.290$. The staircase closes in on the crossing at 4.236, where the step gives back the same $S$.
 
 ## The worked problem: the backward sweep
 <!-- bite: 37133d70-99c8-42ac-ace3-0185d938890f -->
@@ -127,6 +159,15 @@ $$S_k = A_c^TS_{k+1}A_c + Q + K^TRK$$
 That's the discrete **Lyapunov equation**: the Riccati equation with no optimisation in it. Its steady version, $S = A_c^TSA_c + Q'$, has a unique solution exactly when $A_c$ is stable. Lesson 60 meets its continuous-time twin as a stability test. Lewis problem 2.2-2 asks you to solve one by hand; see the [[control-theory/optimal-control-problem-bank|problem bank]].
 
 The Riccati update can also be written in the **Joseph-stabilised** form, which keeps $S$ symmetric and positive despite rounding (Lewis problem 2.2-3). The same trick appears in the Kalman filter (lesson 41), because the filter's covariance obeys the dual Riccati equation.
+
+## Seeing fixed gains priced
+<!-- bite: 8e5d1cea-037e-41f8-b863-954ca0ff58e6 -->
+
+![For x(k+1) = 2x(k) + u(k) with Q = R = 1, the cost of each constant gain K between 1 and 3, S = (1 + K²)/(1 - (2 - K)²) from the Lyapunov equation. Deadbeat, K = 2, costs 5; K = 1.5 costs 4.33; the lowest point is K = 1.618, S = 4.236, the Riccati answer](images/sweep-lyap-price.svg)
+
+The Lyapunov equation applied to every constant gain on the worked plant. For one state, the steady equation solves to $S = (1 + K^2)/\big(1 - (2 - K)^2\big)$. It only makes sense for $1 < K < 3$, where the closed-loop pole $2 - K$ is inside the unit circle.
+
+Deadbeat, $K = 2$, costs 5. $K = 1.5$ costs 4.33. The bottom of the curve is at $K = 1.618$ with $S = 4.236$, exactly what the Riccati equation found. Riccati gives you the lowest point directly; Lyapunov prices any other gain.
 
 ## Common pitfalls
 <!-- bite: 0a2d4fea-3e34-40de-beb2-3dcde8df629b -->

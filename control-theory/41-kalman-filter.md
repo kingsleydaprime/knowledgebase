@@ -30,6 +30,15 @@ $$\mathbf{x}_{k+1} = A\mathbf{x}_k + B\mathbf{u}_k + \mathbf{w}_k, \qquad \mathb
 
 Both are assumed zero on average, unrelated from one step to the next, and Gaussian. Under those assumptions, **the Kalman filter is the best possible estimator**: no other gives a smaller error variance. That's a theorem, not a tuning claim. It guided Apollo to the moon, and versions of it run in every phone and drone.
 
+## Seeing the two noises
+<!-- bite: d1120f3a-818a-481b-9fc8-a25f3d4b4216 -->
+
+![A simulated speed over 60 steps. The model says it stays at 20 m/s, grey dashed. The true speed, purple, wanders slowly away from it, about 0.2 per step, which is process noise w. The GPS readings, orange dots, scatter about 1 m/s either side of the truth, which is measurement noise v](images/sweep-kf-noise-model.svg)
+
+Both noises in one picture. The model says the speed stays at 20 m/s (grey dashed). The true speed, in purple, wanders off it slowly, about 0.2 per step. That wandering is the process noise $\mathbf{w}$, and $Q$ says how big it is. The readings, the orange dots, jump about 1 m/s either side of the truth. That scatter is the measurement noise $\mathbf{v}$, and $R$ says how big it is.
+
+Neither source alone gives you the purple line. The filter's job is to rebuild it from both.
+
 ## Think of it like this
 <!-- bite: 07272bf9-e631-470b-a78b-b1de29527cc4 -->
 
@@ -62,6 +71,15 @@ $$K_k = P^-_kC^T\left(CP^-_kC^T + R\right)^{-1}$$
 $$\hat{\mathbf{x}}_k = \hat{\mathbf{x}}^-_k + K_k\left(\mathbf{y}_k - C\hat{\mathbf{x}}^-_k\right), \qquad P_k = (I - K_kC)P^-_k$$
 
 $P$ is the **error covariance**, the filter's own statement of how unsure it is. **Predicting increases it** (the model drifts); **measuring decreases it**. With one state and $C = 1$, the gain is exactly the hand calculation above: $P^-/(P^- + R)$.
+
+## Seeing P go up and down
+<!-- bite: 5eb08eed-f99a-433f-bf2b-31fc200a0405 -->
+
+![The error variance P of a one-state filter with Q = 0.5 and R = 1, starting at 4. Each step, predicting adds 0.5 (orange, up) and the measurement cuts it by 1 - K (green, down). The first update cuts 4.5 to 0.82 with gain 0.82. Within a few steps the saw settles between 1 and 0.5, with a steady gain of 0.5](images/sweep-kf-sawtooth.svg)
+
+A one-state filter with $A = 1$, $C = 1$, $Q = 0.5$ and $R = 1$, starting unsure at $P = 4$. Every step has two moves. Predicting adds $Q$ (orange, up). Measuring multiplies by $1 - K$ (green, down).
+
+The first measurement does most of the work. $P^- = 4.5$, so $K = 4.5/5.5 = 0.82$, and $P$ drops to 0.82. After that the saw quickly settles: up to 1, down to 0.5, with $K = 0.5$ every step. That steady gain is what a fixed-gain filter uses, later in this lesson.
 
 ## The gain is a trust ratio
 <!-- bite: a3489820-aa69-46be-b774-bea9793be385 -->

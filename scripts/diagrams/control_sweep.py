@@ -11,6 +11,7 @@ Batch 1a (2026-12-09): modelling 1-5 (lessons 03-07).
 Batch 1b (2026-12-09): block diagrams to steady-state error (lessons 09-19).
 Batch 2 (2026-12-09): PID, root locus, frequency response, Nyquist 1 (lessons 21-29).
 Batch 3a (2026-12-09): state space, controllability and pole placement (lessons 33-39).
+Batch 3b (2026-12-09): Kalman filter, optimal control 1-4, LQR, LQG and MPC (lessons 41-47).
 """
 import cmath
 import math
@@ -3027,6 +3028,704 @@ def integral_action():
     s.save('sweep-integral-action.svg', OUT)
 
 
+# ================= 41 Kalman filter =================
+
+def kf_noise_model():
+    import random
+    rng = random.Random(4)
+    n, q, r = 60, 0.2, 1.0                                # standard deviations of w and v
+    x, xs, ys, ws, vs = 20.0, [], [], [], []
+    for _ in range(n):
+        xs.append(x)
+        v = rng.gauss(0, r)
+        vs.append(v)
+        ys.append(x + v)
+        w = rng.gauss(0, q)
+        ws.append(w)
+        x += w
+    sd = lambda a: math.sqrt(sum((t - sum(a) / len(a)) ** 2 for t in a) / (len(a) - 1))
+    assert 0.15 < sd(ws) < 0.25 and 0.8 < sd(vs) < 1.2
+    drift = xs[-1] - 20
+    assert close(drift, round(drift, 2), 0.006)
+    s = Svg(760, 320, 'The two noises in the Kalman filter model, simulated. The model says the speed stays at 20 m/s '
+                      '(grey dashed). The true speed (purple) wanders away from it a little every step: that is process '
+                      f'noise w, size 0.2 per step, and here it has drifted {drift:+.2f} by step 60. The GPS readings '
+                      '(orange dots) scatter about 1 m/s either side of the truth: that is measurement noise v')
+    pl = Plot(s, 70, 270, 500, 210, (0, 60), (16, 24))
+    pl.axes(xt=(0, 20, 40, 60), yt=(16, 18, 20, 22, 24), xl='step k', yl='speed (m/s)')
+    s.line(pl.X(0), pl.Y(20), pl.X(60), pl.Y(20), GREY, 2, '6 4')
+    for k, y in enumerate(ys):
+        pl.dot(k, y, ORANGE, 3)
+    poly(pl, list(range(n)), xs, PURPLE, 3)
+    label(s, 590, 90, 'model: stays at 20', GREY, 12.5, 'start')
+    label(s, 590, 130, 'truth drifts from it:', PURPLE, 12.5, 'start')
+    label(s, 590, 148, 'process noise w, Q', PURPLE, 12.5, 'start')
+    label(s, 590, 166, 'about 0.2 per step', PURPLE, 11.5, 'start', 'normal')
+    label(s, 590, 206, 'readings scatter:', ORANGE, 12.5, 'start')
+    label(s, 590, 224, 'measurement noise v, R', ORANGE, 12.5, 'start')
+    label(s, 590, 242, 'about 1 m/s', ORANGE, 11.5, 'start', 'normal')
+    s.save('sweep-kf-noise-model.svg', OUT)
+
+
+def kf_sawtooth():
+    Q, R, P = 0.5, 1.0, 4.0
+    pts, Ks = [(0, P)], []
+    for k in range(1, 9):
+        Pm = P + Q
+        K = Pm / (Pm + R)
+        P = (1 - K) * Pm
+        pts += [(k, Pm), (k, P)]
+        Ks.append(K)
+    assert close(pts[1][1], 4.5, 1e-12) and close(Ks[0], 0.818, 0.001) and close(pts[2][1], 0.818, 0.001)
+    Pm_ss = (Q + math.sqrt(Q * Q + 4 * Q * R)) / 2
+    assert Pm_ss == 1.0 and close(pts[-2][1], 1.0, 0.002) and close(pts[-1][1], 0.5, 0.002) and close(Ks[-1], 0.5, 0.002)
+    s = Svg(760, 320, 'The error variance P of a one-state Kalman filter with Q = 0.5 and R = 1, starting unsure at '
+                      'P = 4. Each step, predicting adds Q (orange, up) and measuring cuts P by the factor 1 - K (green, '
+                      'down). The first measurement cuts 4.5 to 0.82 with a gain of 0.82. Within a few steps the saw '
+                      'settles: up to 1, down to 0.5, with a steady gain of 0.5')
+    pl = Plot(s, 70, 270, 500, 210, (0, 8), (0, 5))
+    pl.axes(xt=range(9), yt=(0, 0.5, 1, 2, 3, 4, 5), xl='step k', yl='variance P')
+    s.line(pl.X(0), pl.Y(1), pl.X(8), pl.Y(1), GREY, 1, '4 3')
+    s.line(pl.X(0), pl.Y(0.5), pl.X(8), pl.Y(0.5), GREY, 1, '4 3')
+    for i in range(0, len(pts) - 1, 2):
+        (k0, p0), (k1, pm), (_, p1) = pts[i], pts[i + 1], pts[i + 2]
+        s.line(pl.X(k0), pl.Y(p0), pl.X(k1), pl.Y(pm), ORANGE, 2.5)
+        s.line(pl.X(k1), pl.Y(pm), pl.X(k1), pl.Y(p1), GREEN, 2.5)
+        pl.dot(k1, p1, GREEN, 3.5)
+    pl.dot(0, 4, INK, 4)
+    label(s, pl.X(1) + 6, pl.Y(4.5) + 4, 'predict: 4 + 0.5 = 4.5', ORANGE, 11.5, 'start')
+    label(s, pl.X(1) + 8, pl.Y(2.6), 'update: 4.5 × (1 − 0.82) = 0.82', GREEN, 11.5, 'start')
+    label(s, 590, 100, 'predict: P⁻ = P + Q', ORANGE, 12.5, 'start')
+    label(s, 590, 118, 'the model drifts: P grows', ORANGE, 11.5, 'start', 'normal')
+    label(s, 590, 158, 'update: P = (1 − K)P⁻', GREEN, 12.5, 'start')
+    label(s, 590, 176, 'a reading arrives: P shrinks', GREEN, 11.5, 'start', 'normal')
+    label(s, 590, 216, 'settles: 1 ↔ 0.5, K = 0.5', INK, 12.5, 'start')
+    s.save('sweep-kf-sawtooth.svg', OUT)
+
+
+# ================= 42-45 Optimal control =================
+
+def oc_cost_parts():
+    x0 = 4.0
+    c = -120 / 93                                         # best equal push: d/dc [1.5 c² + 5 (4 + 3c)²] = 0
+    plans = [('gentle: −1, −1, −1', [-1.0] * 3, BLUE), ('all the way: −4/3 each', [-4 / 3] * 3, ORANGE),
+             ('best: −1.29 each', [c] * 3, GREEN)]
+    J = lambda us: 0.5 * sum(u * u for u in us) + 5 * (x0 + sum(us)) ** 2
+    Js = [J(us) for _, us, _ in plans]
+    assert close(Js[0], 6.5, 1e-12) and close(Js[1], 2.667, 0.001) and close(Js[2], 2.581, 0.001)
+    for i in range(3):
+        for d in (-0.01, 0.01):
+            us = [c] * 3
+            us[i] += d
+            assert J(us) > Js[2]
+    s = Svg(780, 330, 'One cost, three plans, for x(k+1) = x(k) + u(k) from 4 over 3 steps, with J = sum of u²/2 '
+                      '(effort, blue) plus 5 x(3)² (ending away from 0, orange). Gentle pushes of -1 leave x(3) = 1: '
+                      'J = 1.5 + 5 = 6.5. Pushing -4/3 each step reaches 0 exactly: J = 2.67, all effort. The best, '
+                      '-1.29 each, stops just short at 0.13: J = 2.50 + 0.08 = 2.58')
+    pl = Plot(s, 60, 270, 300, 200, (0, 3), (-0.3, 4.3))
+    pl.axes(xt=(0, 1, 2, 3), yt=(0, 1, 2, 3, 4), xl='step k', yl='state x(k)')
+    for name, us, col in plans:
+        xs = [x0]
+        for u in us:
+            xs.append(xs[-1] + u)
+        poly(pl, [0, 1, 2, 3], xs, col, 2.5)
+        for k, x in enumerate(xs):
+            pl.dot(k, x, col, 4)
+    s.line(pl.X(0), pl.Y(0), pl.X(3), pl.Y(0), GREY, 1, '4 3')
+    bx = 430
+    pb = Plot(s, bx, 270, 320, 200, (0, 3), (0, 7))
+    pb.axes(yt=(0, 2, 4, 6), yl='cost J')
+    for i, (name, us, col) in enumerate(plans):
+        eff = 0.5 * sum(u * u for u in us)
+        term = 5 * (x0 + sum(us)) ** 2
+        x = pb.X(i + 0.2)
+        w = pb.X(0.6) - pb.X(0)
+        s.rect(x, pb.Y(eff), w, pb.Y(0) - pb.Y(eff), BLUE, opacity=0.5)
+        s.rect(x, pb.Y(eff + term), w, pb.Y(eff) - pb.Y(eff + term), ORANGE, opacity=0.6)
+        label(s, x + w / 2, pb.Y(eff + term) - 6, f'{eff + term:.2f}', col, 12.5)
+        label(s, x + w / 2, 290, name.split(':')[0], col, 12)
+    label(s, bx + 200, 80, 'blue: effort, Σ u²/2', BLUE, 11.5, 'start')
+    label(s, bx + 200, 98, 'orange: 5 x(3)²', ORANGE, 11.5, 'start')
+    s.save('sweep-oc-cost-parts.svg', OUT)
+
+
+def oc_lagrange():
+    r = 2.0
+    J = lambda u0, u1: 0.5 * (u0 * u0 + u1 * u1)
+    assert J(1, 1) == 1.0 and close(J(1.1, 1.1) - J(1, 1), 0.21, 1e-12)
+    for d in (-0.05, 0.05):
+        assert J(1 + d, 1 - d) > J(1, 1)                  # along the constraint, (1, 1) is lowest
+    s = Svg(760, 360, 'A Lagrange multiplier in a picture. Minimise J = (u0² + u1²)/2, circles of equal cost, '
+                      'subject to u0 + u1 = 2, the line. The best point (1, 1) is where a circle just touches the line: '
+                      'there the cost gradient (1, 1) points straight across the line, a multiple of the constraint\'s '
+                      'own direction. The multiplier is the price: moving the line out to 2.2 raises the best cost from '
+                      '1 to 1.21, about 1 per unit')
+    pl = Plot(s, 40, 340, 320, 320, (-1.6, 2.5), (-1.6, 2.5))
+    s.line(pl.X(-1.6), pl.Y(0), pl.X(2.5), pl.Y(0), INK, 1.2)
+    s.line(pl.X(0), pl.Y(-1.6), pl.X(0), pl.Y(2.5), INK, 1.2)
+    label(s, pl.X(2.5), pl.Y(0) - 8, 'u₀', GREY, 12, 'end')
+    label(s, pl.X(0) + 8, pl.Y(2.5) + 12, 'u₁', GREY, 12, 'start')
+    sc = pl.X(1) - pl.X(0)
+    for Jv in (0.25, 0.5, 1.0):
+        rad = math.sqrt(2 * Jv) * sc
+        s.add(f'<circle cx="{pl.X(0):.1f}" cy="{pl.Y(0):.1f}" r="{rad:.1f}" fill="none" stroke="{BLUE}" '
+              f'stroke-width="{2.5 if Jv == 1 else 1.2}"/>')
+    s.line(pl.X(-0.3), pl.Y(2.3), pl.X(2.3), pl.Y(-0.3), RED, 2.5)
+    s.line(pl.X(-0.1), pl.Y(2.3), pl.X(2.3), pl.Y(-0.1), RED, 1.5, '6 4')
+    pl.dot(1, 1, GREEN, 6)
+    arrow(s, pl.X(1), pl.Y(1), pl.X(1.45), pl.Y(1.45), GREEN, 2.5)
+    label(s, pl.X(1.45) + 4, pl.Y(1.45) - 4, 'cost gradient', GREEN, 11.5, 'start')
+    label(s, pl.X(-0.4), pl.Y(2.1), 'u₀ + u₁ = 2', RED, 12, 'end')
+    label(s, 400, 80, 'circles: equal cost J', BLUE, 12.5, 'start')
+    label(s, 400, 104, 'line: the constraint (dynamics)', RED, 12.5, 'start')
+    label(s, 400, 140, 'best point: a circle just touches', GREEN, 12.5, 'start')
+    label(s, 400, 158, 'the line; the gradient crosses it', GREEN, 12.5, 'start')
+    label(s, 400, 176, 'square on: (1, 1), J = 1', GREEN, 12.5, 'start')
+    label(s, 400, 220, 'dashed: target moved to 2.2', RED, 12, 'start', 'normal')
+    label(s, 400, 238, 'best cost 1 → 1.21', INK, 12, 'start', 'normal')
+    label(s, 400, 256, 'price ≈ 0.21/0.2 ≈ 1 per unit:', INK, 12, 'start', 'normal')
+    label(s, 400, 274, 'that price is the multiplier', INK, 12, 'start', 'normal')
+    s.save('sweep-oc-lagrange.svg', OUT)
+
+
+def oc_bilinear_plant():
+    need = lambda u0: -1 / (u0 + 1)
+    assert need(0) == -1 and need(1) == -0.5 and need(-2) == 1
+    s = Svg(760, 320, 'The plant of problem 2.1-1 from x0 = 1. Left: the chain, x1 = x0 u0 + 1 = u0 + 1, then '
+                      'x2 = x1 u1 + 1, which must be 0. Right: the second input needed to land on 0, u1 = -1/(u0 + 1). '
+                      'With u0 = 0 it is -1; as u0 approaches -1, x1 approaches 0 and the needed u1 shoots off to '
+                      'infinity, because nothing times 0 plus 1 is 0')
+    y = 120
+    for i, (x, t) in enumerate([(40, 'x₀ = 1'), (190, 'x₁ = u₀ + 1'), (340, 'x₂ = 0')]):
+        box(s, x, y - 24, 110 if i != 1 else 120, 48, t, PURPLE if i < 2 else GREEN, 13)
+    arrow(s, 150, y, 188, y)
+    label(s, 169, y - 32, '× u₀, + 1', ORANGE, 12)
+    arrow(s, 310, y, 338, y)
+    label(s, 324, y - 32, '× u₁, + 1', ORANGE, 12)
+    label(s, 40, 205, 'cost: ½(u₀² + u₁²)', BLUE, 13, 'start')
+    label(s, 40, 230, 'u₁ is forced: u₁ = −1/x₁', INK, 12.5, 'start', 'normal')
+    pl = Plot(s, 490, 270, 240, 200, (-3, 2), (-3, 3))
+    pl.axes(xt=(-3, -2, -1, 0, 1, 2), yt=(-3, -2, -1, 0, 1, 2, 3), xl='first input u₀', yl='u₁ needed')
+    s.line(pl.X(-3), pl.Y(0), pl.X(2), pl.Y(0), GREY, 1)
+    s.line(pl.X(-1), pl.Y(-3), pl.X(-1), pl.Y(3), RED, 1.2, '4 3')
+    a = [-3 + i * 0.002 for i in range(800) if -1 / (-3 + i * 0.002 + 1) <= 3]
+    poly(pl, a, [need(u) for u in a], BLUE)
+    b = [u for u in (-0.999 + i * 0.003 for i in range(1000)) if u <= 2 and need(u) >= -3]
+    poly(pl, b, [need(u) for u in b], BLUE)
+    pl.dot(0, -1, BLUE, 4)
+    label(s, pl.X(0) + 6, pl.Y(-1) + 16, '(0, −1)', BLUE, 11, 'start')
+    label(s, pl.X(-1) + 4, pl.Y(2.6), 'u₀ = −1: x₁ = 0', RED, 11, 'start')
+    s.save('sweep-oc-bilinear-plant.svg', OUT)
+
+
+def oc_quartic():
+    f = lambda l: l ** 4 - 2 * l * l - l + 1
+    rr = sorted(z.real for z in roots([1, 0, -2, -1, 1]) if abs(z.imag) < 1e-9)
+    assert len(rr) == 2 and close(rr[0], 0.5249, 1e-4) and close(rr[1], 1.4902, 1e-4)
+    s = Svg(760, 300, 'The quartic lambda2⁴ - 2 lambda2² - lambda2 + 1 for x0 = 1, plotted. It crosses zero twice, '
+                      'at 0.5249 and 1.4902, so there are two real candidates, not four (the other two roots are '
+                      'complex). The first gives the cheaper plan, J = 0.335; the second gives J = 2.40')
+    pl = Plot(s, 70, 260, 480, 210, (-1.5, 2), (-1.5, 3))
+    pl.axes(xt=(-1, 0, 0.5249, 1, 1.4902, 2), yt=(-1, 0, 1, 2, 3), xl='λ₂', yl='λ₂⁴ − 2λ₂² − λ₂ + 1')
+    s.line(pl.X(-1.5), pl.Y(0), pl.X(2), pl.Y(0), GREY, 1)
+    pl.curve(f, PURPLE, -1.48, 1.78, 300)
+    pl.dot(rr[0], 0, GREEN, 6)
+    pl.dot(rr[1], 0, ORANGE, 6)
+    label(s, pl.X(rr[0]) - 8, pl.Y(0) + 20, 'J = 0.335', GREEN, 12, 'end')
+    label(s, pl.X(rr[1]) + 8, pl.Y(0) + 20, 'J = 2.40', ORANGE, 12, 'start')
+    label(s, 575, 110, 'two real roots:', INK, 12.5, 'start')
+    label(s, 575, 130, 'two candidates', INK, 12.5, 'start')
+    label(s, 575, 165, 'the other two roots', GREY, 12, 'start', 'normal')
+    label(s, 575, 183, 'are complex: no plan', GREY, 12, 'start', 'normal')
+    s.save('sweep-oc-quartic.svg', OUT)
+
+
+def me_effort_spread():
+    plans = [('one shove', [5, 0, 0, 0, 0], RED), ('two pushes', [2.5, 2.5, 0, 0, 0], ORANGE),
+             ('five equal', [1, 1, 1, 1, 1], GREEN)]
+    Js = [0.5 * sum(u * u for u in us) for _, us, _ in plans]
+    assert all(sum(us) == 5 for _, us, _ in plans) and Js == [12.5, 6.25, 2.5]
+    s = Svg(760, 300, 'Why squared effort spreads the pushes. A cart at 0 must reach 5 in 5 steps, x(k+1) = x(k) + u(k), '
+                      'with cost J = sum of u²/2. One shove of 5 costs 12.5; two pushes of 2.5 cost 6.25; five equal '
+                      'pushes of 1 cost 2.5. Same total push, a fifth of the cost')
+    for i, (name, us, col) in enumerate(plans):
+        x0 = 50 + 240 * i
+        pl = Plot(s, x0, 230, 190, 150, (-0.5, 4.5), (0, 5.5))
+        pl.axes(xt=range(5), yt=(0, 1, 2.5, 5) if i == 0 else (), xl='step k', yl='push u(k)' if i == 0 else '')
+        for k, u in enumerate(us):
+            if u:
+                s.rect(pl.X(k - 0.3), pl.Y(u), pl.X(0.6) - pl.X(0), pl.Y(0) - pl.Y(u), col, opacity=0.6)
+        label(s, x0 + 95, 55, name, col, 13.5)
+        label(s, x0 + 95, 285, f'J = {Js[i]:g}', col, 14)
+    s.save('sweep-me-effort-spread.svg', OUT)
+
+
+def runaway_push():
+    xs = [3 * 2 ** k for k in range(6)]
+    gain = [2 ** (4 - k) for k in range(5)]
+    assert xs[-1] == 96 and gain == [16, 8, 4, 2, 1]
+    s = Svg(760, 310, 'Left: the plant x(k+1) = 2x(k) left alone from 3, doubling to 96 by step 5. Right: how much a '
+                      'push of 1 at step k moves the final state x5: 16 at step 0, then 8, 4, 2 and 1 at step 4. An early '
+                      'push is doubled four times before the end, so it is worth sixteen late ones')
+    pl = Plot(s, 60, 250, 300, 190, (-0.5, 5.5), (0, 100))
+    pl.axes(xt=range(6), yt=(0, 24, 48, 96), xl='step k', yl='x(k), no input')
+    for k, x in enumerate(xs):
+        s.rect(pl.X(k - 0.3), pl.Y(x), pl.X(0.6) - pl.X(0), pl.Y(0) - pl.Y(x), RED, opacity=0.55)
+        label(s, pl.X(k), pl.Y(x) - 6, str(x), RED, 11.5)
+    pr = Plot(s, 440, 250, 280, 190, (-0.5, 4.5), (0, 18))
+    pr.axes(xt=range(5), yt=(0, 4, 8, 16), xl='step k of the push', yl='effect of a push of 1 on x₅')
+    for k, g in enumerate(gain):
+        s.rect(pr.X(k - 0.3), pr.Y(g), pr.X(0.6) - pr.X(0), pr.Y(0) - pr.Y(g), BLUE, opacity=0.55)
+        label(s, pr.X(k), pr.Y(g) - 6, f'×{g}', BLUE, 11.5)
+    s.save('sweep-runaway-push.svg', OUT)
+
+
+def me_inputs():
+    lam = 96 / 341
+    us = [-lam * 2 ** (4 - k) for k in range(5)]
+    xs = [3.0]
+    for u in us:
+        xs.append(2 * xs[-1] + u)
+    assert close(lam, 0.2815, 1e-4) and close(us[0], -4.504, 0.001) and close(xs[1], 1.496, 0.001)
+    assert abs(xs[5]) < 1e-12 and close(0.5 * sum(u * u for u in us), 13.51, 0.005)
+    assert close(sum(4 ** i for i in range(5)), 341, 0)
+    s = Svg(760, 320, 'The minimum-energy plan for x(k+1) = 2x(k) + u(k) from 3 to 0 in 5 steps. Orange bars: the '
+                      'inputs -4.504, -2.252, -1.126, -0.563, -0.282, each half the one before. Purple: the state, '
+                      '3, 1.496, 0.739, 0.352, 0.141 and exactly 0 at step 5. Total cost 13.51')
+    pl = Plot(s, 70, 270, 500, 240, (-0.5, 5.5), (-5.6, 3.5))
+    pl.axes(yt=(-4.5, -2, 0, 1.5, 3), yl='')
+    for k in range(6):
+        s.text(pl.X(k), pl.Y(-5.6) + 18, str(k), 11, GREY)
+    label(s, pl.X(2.5), pl.Y(-5.6) + 36, 'step k', INK, 12, 'middle', 'normal')
+    s.line(pl.X(-0.5), pl.Y(0), pl.X(5.5), pl.Y(0), INK, 1.2)
+    for k, u in enumerate(us):
+        s.rect(pl.X(k - 0.25), pl.Y(0), pl.X(0.5) - pl.X(0), pl.Y(u) - pl.Y(0), ORANGE, opacity=0.6)
+        label(s, pl.X(k), pl.Y(u) + 16, f'{u:.3f}'.replace('-', '−'), ORANGE, 11)
+    poly(pl, list(range(6)), xs, PURPLE, 3)
+    for k, x in enumerate(xs):
+        pl.dot(k, x, PURPLE, 4.5)
+    label(s, pl.X(0) + 10, pl.Y(3) + 4, 'x₀ = 3', PURPLE, 12, 'start')
+    label(s, pl.X(5), pl.Y(0) - 12, 'x₅ = 0', PURPLE, 12)
+    label(s, 595, 110, 'u(k) = −0.2815 × 2⁴⁻ᵏ', ORANGE, 12.5, 'start')
+    label(s, 595, 130, 'halving each step', ORANGE, 11.5, 'start', 'normal')
+    label(s, 595, 170, 'λ₅ = 96/341', INK, 12.5, 'start')
+    label(s, 595, 190, '341 = 1 + 4 + 16 + 64 + 256', INK, 11.5, 'start', 'normal')
+    label(s, 595, 230, 'J = ½ × 96²/341 = 13.51', INK, 12.5, 'start')
+    s.save('sweep-me-inputs.svg', OUT)
+
+
+def me_cost_vs_N():
+    def Jn(N):
+        G = sum(4 ** i for i in range(N))
+        return 0.5 * (3 * 2 ** N) ** 2 / G
+    vals = [Jn(N) for N in range(1, 7)]
+    assert vals[0] == 18 and close(vals[1], 14.4, 1e-9) and close(vals[4], 13.51, 0.005)
+    assert all(close(Jn(N), 13.5 * 4 ** N / (4 ** N - 1), 1e-9) for N in range(1, 7))
+    s = Svg(760, 300, 'The minimum cost to reach 0 from 3 on x(k+1) = 2x(k) + u(k), against the number of steps N, '
+                      'from the Gramian formula: 18 for one step, 14.4 for two, 13.71, 13.55, 13.51 for five. More steps '
+                      'give more room to spread the effort, but the cost never falls below 13.5, because an early push '
+                      'is already worth so much more than a late one')
+    pl = Plot(s, 70, 250, 480, 190, (0.3, 6.7), (0, 20))
+    pl.axes(xt=range(1, 7), yt=(0, 5, 10, 13.5, 18), xl='number of steps N', yl='minimum cost J*')
+    s.line(pl.X(0.3), pl.Y(13.5), pl.X(6.7), pl.Y(13.5), GREY, 1, '4 3')
+    for N, v in enumerate(vals, start=1):
+        s.rect(pl.X(N - 0.3), pl.Y(v), pl.X(0.6) - pl.X(0), pl.Y(0) - pl.Y(v), BLUE, opacity=0.55)
+        label(s, pl.X(N), pl.Y(v) - 6, f'{v:.2f}', BLUE, 11.5)
+    label(s, 575, 100, 'J* = ½ × 96²/G for N = 5', INK, 12, 'start')
+    label(s, 575, 120, 'G = 1 + 4 + … + 4ᴺ⁻¹', INK, 12, 'start')
+    label(s, 575, 160, 'N = 1: 18', RED, 12, 'start')
+    label(s, 575, 178, '(one push, all at once)', RED, 11.5, 'start', 'normal')
+    label(s, 575, 215, 'floor: 13.5', GREY, 12, 'start')
+    s.save('sweep-me-cost-vs-n.svg', OUT)
+
+
+def plan_vs_feedback():
+    N = 5
+    G = lambda M: (4 ** M - 1) / 3
+    plan = [-96 / 341 * 2 ** (4 - k) for k in range(N)]
+
+    def run(feedback, gust):
+        x, xs = 3.0, [3.0]
+        for k in range(N):
+            M = N - k
+            u = -2 ** (M - 1) * 2 ** M * x / G(M) if feedback else plan[k]
+            x = 2 * x + u + (gust if k == 2 else 0)
+            xs.append(x)
+        return xs
+    a, b = run(False, 0), run(True, 0)
+    assert all(close(p, q, 1e-12) for p, q in zip(a, b))
+    ol, fb = run(False, 1.0), run(True, 1.0)
+    assert close(ol[5], 4.0, 1e-12) and abs(fb[5]) < 1e-12
+    s = Svg(760, 320, 'A plan against feedback on x(k+1) = 2x(k) + u(k) from 3, with a gust adding 1 to the state at '
+                      'step 3. Grey: the undisturbed plan, reaching 0. Red: the same list of inputs played back after the '
+                      'gust: the error doubles twice and the state ends at 4. Green: feedback, the best input worked out '
+                      'from wherever the state actually is: it absorbs the gust and still ends at exactly 0')
+    pl = Plot(s, 70, 270, 480, 220, (0, 5), (-0.5, 4.5))
+    pl.axes(xt=range(6), yt=(0, 1, 2, 3, 4), xl='step k', yl='state x(k)')
+    s.line(pl.X(0), pl.Y(0), pl.X(5), pl.Y(0), GREY, 1, '4 3')
+    poly(pl, list(range(6)), a, GREY, 2.5, '6 4')
+    poly(pl, list(range(6)), ol, RED, 2.5)
+    poly(pl, list(range(6)), fb, GREEN, 3)
+    for xs, col in ((ol, RED), (fb, GREEN)):
+        for k, x in enumerate(xs):
+            pl.dot(k, x, col, 4)
+    arrow(s, pl.X(3) - 14, pl.Y(a[3]) + 2, pl.X(3) - 14, pl.Y(ol[3]) + 6, ORANGE, 2)
+    label(s, pl.X(3) - 20, pl.Y((a[3] + ol[3]) / 2) + 4, 'gust +1', ORANGE, 12, 'end')
+    label(s, pl.X(5) - 8, pl.Y(4) + 4, 'plan replayed: ends at 4', RED, 12, 'end')
+    label(s, 575, 110, 'plan: inputs fixed', RED, 12.5, 'start')
+    label(s, 575, 128, 'in advance, blind', RED, 11.5, 'start', 'normal')
+    label(s, 575, 168, 'feedback: input from', GREEN, 12.5, 'start')
+    label(s, 575, 186, 'the state as it is now:', GREEN, 11.5, 'start', 'normal')
+    label(s, 575, 204, 'ends at exactly 0', GREEN, 11.5, 'start', 'normal')
+    label(s, 575, 244, 'no gust: same inputs', INK, 12, 'start', 'normal')
+    s.save('sweep-plan-vs-feedback.svg', OUT)
+
+
+def sweep_diagram():
+    s = Svg(760, 280, 'The sweep splits the two-point problem into two one-way jobs. Top, done once and offline: start '
+                      'from the end weight S_N and run the Riccati equation backwards, S_N, S_(N-1), down to S_0, '
+                      'producing a gain K_k at every step. Bottom, done live: start from the measured x_0 and run '
+                      'forwards, each step using u_k = -K_k x_k')
+    xs = [90 + 120 * i for i in range(6)]
+    yt, yb = 90, 210
+    label(s, 30, 40, 'offline, backwards: the Riccati sweep, needs no state', ORANGE, 13, 'start')
+    label(s, 30, yb + 50, 'live, forwards: the plant with u_k = −K_k x_k', PURPLE, 13, 'start')
+    for i, x in enumerate(xs):
+        box(s, x - 30, yt - 20, 60, 40, f'S{"₀₁₂₃₄₅"[i]}' if i < 5 else 'S_N', ORANGE, 14)
+        box(s, x - 30, yb - 20, 60, 40, f'x{"₀₁₂₃₄₅"[i]}' if i < 5 else 'x_N', PURPLE, 14)
+        if i < 5:
+            arrow(s, xs[i + 1] - 32, yt, x + 32, yt, ORANGE, 2.2)
+            arrow(s, x + 32, yb, xs[i + 1] - 32, yb, PURPLE, 2.2)
+            s.line((x + xs[i + 1]) / 2, yt + 6, (x + xs[i + 1]) / 2, yb - 26, GREY, 1.2, '3 3')
+            arrow(s, (x + xs[i + 1]) / 2, yb - 40, (x + xs[i + 1]) / 2, yb - 8, GREY, 1.4)
+            label(s, (x + xs[i + 1]) / 2 + 4, yt + 40, f'K{"₀₁₂₃₄"[i]}', GREY, 12, 'start')
+    label(s, xs[5], yt - 30, 'start here', ORANGE, 11.5)
+    label(s, xs[0], yb - 28, 'start here', PURPLE, 11.5)
+    s.save('sweep-riccati-sweep.svg', OUT)
+
+
+def cost_to_go():
+    S = [0.0]                                             # x(k+1) = x(k) + u(k), Q = R = 1, S_N = 0: steps left 0..4
+    for _ in range(4):
+        S.append(S[-1] / (S[-1] + 1) + 1)
+    assert S[1] == 1 and S[2] == 1.5 and close(S[3], 1.6, 1e-12) and close(S[4], 1.6154, 1e-4)
+    for m in range(1, 5):                                 # play the gains from x = 2 with m steps left, add the cost
+        x, cost = 2.0, 0.0
+        for j in range(m, 0, -1):
+            Sn = S[j - 1]
+            K = Sn / (Sn + 1)
+            u = -K * x
+            cost += 0.5 * (x * x + u * u)
+            x = x + u
+        cost += 0.5 * S[0] * x * x
+        assert close(cost, 0.5 * S[m] * 4, 1e-12)
+    s = Svg(760, 320, 'The cost-to-go for x(k+1) = x(k) + u(k), Q = R = 1 and no end weight. Each parabola is '
+                      'S x²/2: the best cost still to pay from state x with that many steps left. With 0 steps left it is '
+                      '0; with 1 step S = 1, then 1.5, 1.6, 1.615. The dots are the cost actually paid from x = 2 '
+                      'playing the gains, and they land on the parabolas')
+    pl = Plot(s, 70, 270, 460, 220, (-2.5, 2.5), (0, 4))
+    pl.axes(xt=(-2, -1, 0, 1, 2), yt=(0, 1, 2, 3, 4), xl='state x', yl='best cost still to pay')
+    cols = [GREY, BLUE, GREEN, ORANGE, PURPLE]
+    for m in range(5):
+        xx = [-2.5 + 5 * i / 300 for i in range(301)]
+        pts = [(x, 0.5 * S[m] * x * x) for x in xx if 0.5 * S[m] * x * x <= 4]
+        poly(pl, [p[0] for p in pts], [p[1] for p in pts], cols[m], 2.4)
+        pl.dot(2, 0.5 * S[m] * 4, cols[m], 4.5)
+        label(s, 560, 85 + 30 * m, f'{m} step{"s" if m != 1 else ""} left: S = {S[m]:.3g}', cols[m], 12.5, 'start')
+    label(s, 560, 250, 'dots: cost paid from x = 2', INK, 11.5, 'start', 'normal')
+    s.save('sweep-cost-to-go.svg', OUT)
+
+
+def riccati_cobweb():
+    f = lambda S: 4 * S / (S + 1) + 1
+    seq = [10.0]
+    for _ in range(5):
+        seq.append(f(seq[-1]))
+    assert close(seq[1], 4.636, 0.001) and close(seq[2], 4.290, 0.001) and close(seq[5], 4.236, 0.001)
+    fix = 2 + math.sqrt(5)
+    assert close(f(fix), fix, 1e-12)
+    s = Svg(760, 340, 'The scalar Riccati step S -> 4S/(S + 1) + 1 as a curve, with the line S_k = S_(k+1). Starting '
+                      'at S5 = 10, go up to the curve (4.636), across to the line, up again (4.290) and so on: the staircase '
+                      'closes in on the crossing at 2 + sqrt 5 = 4.236 within a few steps')
+    pl = Plot(s, 70, 300, 360, 260, (3, 10.5), (3, 6))
+    pl.axes(xt=(4.236, 6, 8, 10), yt=(3, 4.236, 5, 6), xl='S(k+1)', yl='S(k)')
+    pl.curve(f, PURPLE, 3, 10.5, 200)
+    s.line(pl.X(3), pl.Y(3), pl.X(6), pl.Y(6), GREY, 1.4, '5 4')
+    d = f'M {pl.X(seq[0]):.1f} {pl.Y(3):.1f}'
+    for a, b in zip(seq, seq[1:]):
+        d += f' L {pl.X(a):.1f} {pl.Y(b):.1f} L {pl.X(b):.1f} {pl.Y(b):.1f}'
+    s.path(d, ORANGE, 2)
+    pl.dot(fix, fix, GREEN, 6)
+    label(s, pl.X(10), pl.Y(seq[1]) - 10, 'S₄ = 4.636', ORANGE, 11.5, 'end')
+    label(s, pl.X(fix) + 10, pl.Y(fix) + 18, '4.236', GREEN, 12, 'start')
+    label(s, 470, 90, 'S shrinks: 10 → 4.636 → 4.290', ORANGE, 12.5, 'start')
+    label(s, 470, 110, '→ 4.244 → 4.237 → 4.236', ORANGE, 12.5, 'start')
+    label(s, 470, 150, 'it stops where the curve', GREEN, 12.5, 'start')
+    label(s, 470, 168, 'meets the line: S = f(S)', GREEN, 12.5, 'start')
+    label(s, 470, 186, 'S = 2 + √5', GREEN, 12.5, 'start')
+    s.save('sweep-riccati-cobweb.svg', OUT)
+
+
+def lyap_price():
+    Sk = lambda K: (1 + K * K) / (1 - (2 - K) ** 2)
+    g = (1 + math.sqrt(5)) / 2
+    assert close(Sk(g), 2 + math.sqrt(5), 1e-12) and Sk(2) == 5 and close(Sk(1.5), 4.333, 0.001)
+    best = min((1.01 + i * 0.0001 for i in range(19800)), key=Sk)
+    assert close(best, g, 2e-4)
+    s = Svg(760, 320, 'Pricing fixed gains on x(k+1) = 2x(k) + u(k) with Q = R = 1. For each constant gain K between '
+                      '1 and 3 (where the loop is stable), the Lyapunov equation gives the cost matrix '
+                      'S = (1 + K²)/(1 - (2 - K)²). Deadbeat, K = 2, costs 5; K = 1.5 costs 4.33. The lowest point is '
+                      'K = 1.618, S = 4.236: the Riccati answer')
+    pl = Plot(s, 70, 270, 480, 220, (1, 3), (3, 9))
+    pl.axes(xt=(1, 1.5, 1.618, 2, 2.5, 3), yt=(3, 4.236, 5, 7, 9), xl='fixed gain K', yl='cost matrix S')
+    kk = [k for k in (1.01 + i * 0.002 for i in range(990)) if Sk(k) <= 9]
+    poly(pl, kk, [Sk(k) for k in kk], PURPLE)
+    for K, col, t in ((g, GREEN, 'K = 1.618: 4.236, the lowest'), (2, ORANGE, 'deadbeat K = 2: 5'),
+                      (1.5, BLUE, 'K = 1.5: 4.33')):
+        pl.dot(K, Sk(K), col, 5)
+    label(s, pl.X(1.75), pl.Y(3.55), 'K = 1.618: 4.236, the lowest', GREEN, 11.5, 'start')
+    label(s, pl.X(2) + 10, pl.Y(5) + 16, 'deadbeat K = 2: 5', ORANGE, 11.5, 'start')
+    label(s, pl.X(1.3), pl.Y(3.55), 'K = 1.5: 4.33', BLUE, 11.5)
+    label(s, 575, 100, 'S = A_cᵀSA_c + Q + KᵀRK', INK, 12.5, 'start')
+    label(s, 575, 120, 'with A_c = 2 − K:', INK, 12, 'start', 'normal')
+    label(s, 575, 140, 'S = (1 + K²)/(1 − (2 − K)²)', INK, 12, 'start', 'normal')
+    label(s, 575, 185, 'outside 1 < K < 3', RED, 12, 'start')
+    label(s, 575, 203, 'the loop is unstable:', RED, 12, 'start', 'normal')
+    label(s, 575, 221, 'no finite price', RED, 12, 'start', 'normal')
+    s.save('sweep-lyap-price.svg', OUT)
+
+
+def sum_to_integral():
+    L = lambda t: math.exp(-2 * t)
+    exact = (1 - math.exp(-4)) / 2
+    s05 = sum(0.5 * L(0.5 * i) for i in range(4))
+    s01 = sum(0.1 * L(0.1 * i) for i in range(20))
+    assert close(exact, 0.4908, 1e-4) and close(s05, 0.7765, 1e-4) and close(s01, 0.5416, 1e-4)
+    s = Svg(760, 300, 'From a sum to an integral. The running cost L(t) = e^(-2t) over 2 seconds. Left: charged every '
+                      '0.5 s, the sum of the bars is 0.777. Middle: every 0.1 s, 0.542. Right: charged at every instant, '
+                      'the area under the curve, 0.491. Discrete time adds bars; continuous time takes the area')
+    for i, (dt, val, t) in enumerate(((0.5, s05, 'step 0.5: Σ = 0.777'), (0.1, s01, 'step 0.1: Σ = 0.542'),
+                                      (None, exact, 'every instant: ∫ = 0.491'))):
+        x0 = 55 + 240 * i
+        pl = Plot(s, x0, 240, 190, 170, (0, 2), (0, 1.1))
+        pl.axes(xt=(0, 1, 2), yt=(0, 0.5, 1) if i == 0 else (), xl='time (s)', yl='L(t)' if i == 0 else '')
+        if dt:
+            for k in range(int(round(2 / dt))):
+                tt = k * dt
+                s.rect(pl.X(tt), pl.Y(L(tt)), pl.X(dt) - pl.X(0), pl.Y(0) - pl.Y(L(tt)), BLUE, stroke=BLUE,
+                       width=0.8, opacity=0.35)
+        else:
+            xx = [2 * j / 200 for j in range(201)]
+            d = f'M {pl.X(0):.1f} {pl.Y(0):.1f} ' + ' '.join(f'L {pl.X(t):.1f} {pl.Y(L(t)):.1f}' for t in xx)
+            s.add(f'<path d="{d} L {pl.X(2):.1f} {pl.Y(0):.1f} Z" fill="{GREEN}" fill-opacity="0.3" stroke="none"/>')
+        pl.curve(L, PURPLE, 0, 2, 200)
+        label(s, x0 + 95, 45, t, GREEN if not dt else BLUE, 13)
+    s.save('sweep-sum-to-integral.svg', OUT)
+
+
+def inductor_leak():
+    leak = lambda t: 2 * math.exp(-t)
+    assert close(leak(1), 0.736, 0.001) and close(math.exp(1), 2.718, 0.001)
+    s = Svg(760, 300, 'The inductor problem. Left: a source u drives a 1 ohm resistor and a 1 H inductor in series, '
+                      'current x, so x dot = -x + u. Right: what the resistor does on its own: a current of 2 A left alone '
+                      'leaks away to 0.74 A in 1 second. Current pushed in early has longer to leak, which is why the '
+                      'best voltage, of the form c e^t, rises: it ends 2.72 times higher than it starts')
+    x0, x1, yT, yB = 50, 290, 80, 220
+    source(s, x0, yT, yB, '', RED)
+    label(s, x0 + 22, 155, 'u', RED, 14, 'start')
+    resistor(s, x0, yT, 170, yT, ORANGE)
+    wire(s, 170, yT, x1, yT)
+    inductor(s, x1, yT, x1, yB, BLUE)
+    wire(s, x0, yB, x1, yB)
+    label(s, 110, yT - 16, 'R = 1 Ω', ORANGE)
+    label(s, x1 - 14, 155, 'L = 1 H', BLUE, 13, 'end')
+    arrow(s, 190, yT + 18, 250, yT + 18, PURPLE, 1.8)
+    label(s, 220, yT + 36, 'current x', PURPLE, 13)
+    label(s, 170, 262, 'ẋ = −x + u', INK, 14)
+    pl = Plot(s, 410, 240, 320, 180, (0, 1), (0, 3))
+    pl.axes(xt=(0, 0.5, 1), yt=(0, 0.736, 1, 2, 2.718), xl='time (s)', yl='')
+    pl.curve(leak, PURPLE, 0, 1, 100)
+    pl.curve(math.exp, RED, 0, 1, 100)
+    label(s, pl.X(0.5), pl.Y(0.5), 'left alone: 2 A leaks to 0.74', PURPLE, 11.5, 'start')
+    label(s, pl.X(0.55), pl.Y(2.4), 'best voltage shape eᵗ: ×2.72', RED, 11.5, 'end')
+    s.save('sweep-inductor-leak.svg', OUT)
+
+
+# ================= 46-47 LQR, LQG and MPC =================
+
+def car_lqr(R, A=-0.05, B=0.001, Q=1.0):
+    K = (A + math.sqrt(A * A + B * B * Q / R)) / B
+    return K, A - B * K
+
+
+def lqr_areas():
+    K, p = car_lqr(1e-6)
+    P = 0.951246
+    assert close(K, 951.25, 0.01) and close(p, -1.00125, 1e-5)
+    xq = 1 / (2 * -p)                                     # integral of x² with x = e^(pt)
+    uq = 1e-6 * K * K / (2 * -p)
+    assert close(xq, 0.4994, 1e-4) and close(uq, 0.4519, 1e-4) and close(xq + uq, P, 1e-5)
+    s = Svg(760, 300, 'What the LQR cost adds up, on the car starting 1 m/s off target, with the gain found below. '
+                      'Left: the speed error dies as e^-t, and Q x² summed over all time is the shaded area, 0.499. '
+                      'Right: the force starts at 951 N and dies the same way, and R u² summed over time is 0.452. '
+                      'The total, 0.951, is the cost J')
+    pa = Plot(s, 70, 240, 260, 170, (0, 5), (0, 1.1))
+    pa.axes(xt=(0, 1, 2, 3, 4, 5), yt=(0, 0.5, 1), xl='time (s)', yl='Q x²: error²')
+    xx = [5 * i / 200 for i in range(201)]
+    d = f'M {pa.X(0):.1f} {pa.Y(0):.1f} ' + ' '.join(f'L {pa.X(t):.1f} {pa.Y(math.exp(2 * p * t)):.1f}' for t in xx)
+    s.add(f'<path d="{d} L {pa.X(5):.1f} {pa.Y(0):.1f} Z" fill="{PURPLE}" fill-opacity="0.3" stroke="none"/>')
+    pa.curve(lambda t: math.exp(2 * p * t), PURPLE, 0, 5, 200)
+    label(s, pa.X(1.4), pa.Y(0.55), 'area 0.499', PURPLE, 13, 'start')
+    pb = Plot(s, 430, 240, 260, 170, (0, 5), (0, 1.1))
+    pb.axes(xt=(0, 1, 2, 3, 4, 5), yt=(0, 0.5, 0.905), xl='time (s)', yl='R u²: (force/1000)²')
+    d = f'M {pb.X(0):.1f} {pb.Y(0):.1f} ' + ' '.join(
+        f'L {pb.X(t):.1f} {pb.Y(1e-6 * K * K * math.exp(2 * p * t)):.1f}' for t in xx)
+    s.add(f'<path d="{d} L {pb.X(5):.1f} {pb.Y(0):.1f} Z" fill="{ORANGE}" fill-opacity="0.35" stroke="none"/>')
+    pb.curve(lambda t: 1e-6 * K * K * math.exp(2 * p * t), ORANGE, 0, 5, 200)
+    label(s, pb.X(1.4), pb.Y(0.55), 'area 0.452', ORANGE, 13, 'start')
+    label(s, pb.X(0) + 8, pb.Y(0.905) - 6, 'u = 951 N at t = 0', ORANGE, 11, 'start')
+    label(s, 380, 285, 'J = 0.499 + 0.452 = 0.951', INK, 14)
+    s.save('sweep-lqr-areas.svg', OUT)
+
+
+def lqr_sweep():
+    A, B, Q, R = -0.05, 0.001, 1.0, 1e-6
+    T = 10.0
+    f = lambda tau, P: [2 * A * P[0] - P[0] ** 2 * B * B / R + Q]     # backwards time tau = T - t
+    taus, Ps = rk4(f, [0.0], 0.0, T, 4000)
+    P = [p[0] for p in Ps]
+    assert close(P[-1], 0.951246, 1e-5)
+    t_half = next(tau for tau, p in zip(taus, P) if p > 0.5 * 0.951246)
+    assert close(t_half, 0.54, 0.02)
+    ts = [T - tau for tau in taus]
+    s = Svg(760, 300, 'Where the algebraic Riccati equation comes from, on the car. Run the continuous Riccati '
+                      'equation backwards from the end of a 10 s horizon, P = 0 at t = 10. Within about 2 s of the end it '
+                      'has settled at 0.951, and stays flat all the way back to the start. The flat value is the '
+                      'solution of the algebraic equation, and the gain K = 1000 P = 951')
+    pl = Plot(s, 70, 250, 480, 200, (0, 10), (0, 1.1))
+    pl.axes(xt=(0, 2, 4, 6, 8, 10), yt=(0, 0.5, 0.951), xl='time t (s), horizon ends at 10', yl='P(t)')
+    s.line(pl.X(0), pl.Y(0.951), pl.X(10), pl.Y(0.951), GREY, 1, '4 3')
+    poly(pl, ts, P, PURPLE, 3)
+    arrow(s, pl.X(9.4), pl.Y(0.4), pl.X(7.4), pl.Y(0.4), ORANGE, 2)
+    label(s, pl.X(8.4), pl.Y(0.4) - 8, 'swept backwards', ORANGE, 11.5)
+    pl.dot(10, 0, RED, 5)
+    label(s, pl.X(10) - 10, pl.Y(0.1), 'P(10) = 0', RED, 11.5, 'end')
+    label(s, pl.X(3), pl.Y(0.951) - 10, 'settled: P = 0.951', PURPLE, 12)
+    label(s, 575, 100, 'forever = flat:', INK, 12.5, 'start')
+    label(s, 575, 120, 'Ṗ = 0 gives', INK, 12.5, 'start')
+    label(s, 575, 140, 'AᵀP + PA − PBR⁻¹BᵀP', INK, 12, 'start', 'normal')
+    label(s, 575, 158, '+ Q = 0', INK, 12, 'start', 'normal')
+    label(s, 575, 200, 'K = R⁻¹BᵀP = 951', GREEN, 12.5, 'start')
+    s.save('sweep-lqr-sweep.svg', OUT)
+
+
+def lqr_car_response():
+    K, p = car_lqr(1e-6)
+    ol = lambda t: math.exp(-0.05 * t)
+    cl = lambda t: math.exp(p * t)
+    assert close(-math.log(0.02) / 0.05, 78.2, 0.1) and close(-math.log(0.02) / -p, 3.91, 0.01)
+    s = Svg(760, 300, 'The scalar LQR on the car, starting 1 m/s off target. Left: on its own (grey) the error decays '
+                      'with time constant 20 s and is still 0.61 m/s after 10 s, within 2 percent only after 78 s; with '
+                      'LQR (purple), pole at -1.00, it is within 2 percent in 3.9 s. Right: the cost, a force that starts '
+                      'at 951 N and fades with the error')
+    pa = Plot(s, 70, 240, 320, 180, (0, 10), (0, 1.1))
+    pa.axes(xt=(0, 2, 4, 6, 8, 10), yt=(0, 0.5, 1), xl='time (s)', yl='speed error (m/s)')
+    pa.curve(ol, GREY, 0, 10, 100)
+    pa.curve(cl, PURPLE, 0, 10, 200)
+    label(s, pa.X(9.8), pa.Y(ol(10)) + 18, 'no control: 0.61 at 10 s', GREY, 11.5, 'end')
+    label(s, pa.X(2.0), pa.Y(0.3), 'LQR: 2% in 3.9 s', PURPLE, 12, 'start')
+    pb = Plot(s, 470, 240, 260, 180, (0, 10), (0, 1100))
+    pb.axes(xt=(0, 2, 4, 6, 8, 10), yt=(0, 500, 951), xl='time (s)', yl='force u (N)')
+    pb.curve(lambda t: K * cl(t), ORANGE, 0, 10, 200)
+    label(s, pb.X(1.2), pb.Y(800), 'u = −951 × error', ORANGE, 12, 'start')
+    s.save('sweep-lqr-car-response.svg', OUT)
+
+
+def lqr_tradeoff():
+    cases = [(1e-5, BLUE), (1e-6, PURPLE), (1e-7, RED)]
+    res = [(R, *car_lqr(R), col) for R, col in cases]
+    assert close(res[0][1], 270.2, 0.1) and close(res[1][1], 951.2, 0.1) and close(res[2][1], 3112.7, 0.1)
+    assert close(res[0][2], -0.320, 0.001) and close(res[2][2], -3.163, 0.001)
+    s = Svg(780, 320, 'Turning the Q/R knob on the car, starting 1 m/s off. R = 10^-5 (blue): gain 270, pole -0.32, '
+                      'slow and gentle, peak force 270 N. R = 10^-6 (purple, Bryson): gain 951, pole -1.00. R = 10^-7 '
+                      '(red): gain 3113, pole -3.16, fast but asking for 3113 N at once. Each tenfold cut in R buys about '
+                      '3 times the speed for about 3 times the force')
+    pa = Plot(s, 70, 250, 300, 180, (0, 8), (0, 1.1))
+    pa.axes(xt=(0, 2, 4, 6, 8), yt=(0, 0.5, 1), xl='time (s)', yl='speed error (m/s)')
+    pb = Plot(s, 450, 250, 300, 180, (0, 8), (0, 3400))
+    pb.axes(xt=(0, 2, 4, 6, 8), yt=(0, 270, 951, 2000, 3113), xl='time (s)', yl='force (N)')
+    for i, (R, K, p, col) in enumerate(res):
+        pa.curve(lambda t, p=p: math.exp(p * t), col, 0, 8, 200)
+        pb.curve(lambda t, p=p, K=K: K * math.exp(p * t), col, 0, 8, 300)
+        label(s, pa.X(8), pa.Y(1.05) + 16 * i, f'R = 10⁻{5 + i}: K = {K:.0f}, pole {p:.2f}'.replace('-', '−')
+              .replace('10−', '10⁻'), col, 11, 'end')
+    s.save('sweep-lqr-tradeoff.svg', OUT)
+
+
+def mpc_receding():
+    N, umax, r, x0 = 5, 2.0, 0.1, 10.0
+
+    def solve(x):
+        u = [0.0] * N
+        for _ in range(6000):
+            xs = [x]
+            for v in u:
+                xs.append(xs[-1] + v)
+            g = [2 * r * u[i] + sum(2 * xs[k] for k in range(i + 1, N + 1)) for i in range(N)]
+            u = [max(-umax, min(umax, ui - 0.015 * gi)) for ui, gi in zip(u, g)]
+        return u
+    cost = lambda x, u: sum((x + sum(u[:k])) ** 2 + r * u[k] ** 2 for k in range(N)) + (x + sum(u)) ** 2
+    x, xs, us, plans = x0, [x0], [], {}
+    for k in range(10):
+        u = solve(x)
+        for i in range(N):                                # nothing nearby in the box does better
+            for d in (-0.01, 0.01):
+                w = list(u)
+                w[i] = max(-umax, min(umax, w[i] + d))
+                assert cost(x, w) >= cost(x, u) - 1e-9
+        if k in (0, 2, 4):
+            pts = [x]
+            for v in u:
+                pts.append(pts[-1] + v)
+            plans[k] = pts
+        us.append(u[0])
+        x = x + u[0] + 0.3                                # the real plant drifts 0.3 a step; the model doesn't know
+        xs.append(x)
+    assert all(abs(v) <= umax + 1e-12 for v in us)
+    assert us[:5] == [-2.0] * 5 and close(xs[5], 1.5, 1e-9) and close(us[-1], -0.3, 0.002)
+    assert close(xs[-1], 0.327, 0.002) and close(plans[0][5], 0.18, 0.005)
+    s = Svg(760, 380, 'Receding-horizon control on a model x(k+1) = x(k) + u(k) from 10, with the push limited to '
+                      '|u| <= 2 and a 5-step plan; the real plant also drifts up 0.3 a step, which the model does not know. '
+                      'Top: at steps 0, 2 and 4 the controller plans 5 steps ahead (dashed), applies only the first move, '
+                      'and plans again from the measured state; the solid line is what really happens. Bottom: the pushes '
+                      'sit on the limit of -2 for 5 steps, then ease off to -0.3, holding the state at 0.33')
+    pl = Plot(s, 70, 210, 520, 160, (0, 10), (-1, 11))
+    pl.axes(xt=range(11), yt=(0, 2, 4, 6, 8, 10), yl='state x(k)')
+    s.line(pl.X(0), pl.Y(0), pl.X(10), pl.Y(0), GREY, 1, '4 3')
+    for k, col in ((0, BLUE), (2, GREEN), (4, ORANGE)):
+        poly(pl, [k + i for i in range(N + 1)], plans[k], col, 2, '6 4')
+        if k == 0:
+            label(s, pl.X(N) - 6, pl.Y(-0.55), 'plan at 0', col, 11, 'end')
+        else:
+            label(s, pl.X(k + N), pl.Y(plans[k][-1]) - 16 - 12 * (k // 2), f'plan at {k}', col, 11)
+    poly(pl, list(range(11)), xs, PURPLE, 3)
+    for k, v in enumerate(xs):
+        pl.dot(k, v, PURPLE, 4)
+    pu = Plot(s, 70, 340, 520, 90, (0, 10), (-2.5, 0.5))
+    pu.axes(xt=range(11), yt=(-2, 0), xl='step k', yl='applied push u(k)')
+    s.line(pu.X(0), pu.Y(-2), pu.X(10), pu.Y(-2), RED, 1.5, '5 4')
+    label(s, pu.X(10), pu.Y(-2) - 6, 'limit −2', RED, 11, 'end')
+    for k, v in enumerate(us):
+        s.rect(pu.X(k + 0.15), pu.Y(0), pu.X(0.7) - pu.X(0), pu.Y(v) - pu.Y(0), ORANGE, opacity=0.6)
+    label(s, 610, 80, 'each step:', INK, 12.5, 'start')
+    label(s, 610, 100, '1. measure x', INK, 12, 'start', 'normal')
+    label(s, 610, 118, '2. plan 5 steps,', INK, 12, 'start', 'normal')
+    label(s, 610, 136, '   inside the limits', INK, 12, 'start', 'normal')
+    label(s, 610, 154, '3. apply the first', INK, 12, 'start', 'normal')
+    label(s, 610, 172, '4. repeat', INK, 12, 'start', 'normal')
+    s.save('sweep-mpc-receding.svg', OUT)
+
+
 if __name__ == '__main__':
     for fn in (car_model, analogy, laplace_map,
                rlc_step, mesh_current, opamp_pi, loading,
@@ -3045,6 +3744,11 @@ if __name__ == '__main__':
                ss_block, ss_two_parts, eig_poles, ss_to_tf, car_sampled,
                phase_chain, pv_worked, rlc_states, s_block, phi_entries, full_response, modes_plane,
                push_spread, ctrb_columns, observe_pos, car_unobservable, duality,
-               state_feedback, poles_move, integral_action):
+               state_feedback, poles_move, integral_action,
+               kf_noise_model, kf_sawtooth, oc_cost_parts, oc_lagrange, oc_bilinear_plant, oc_quartic,
+               me_effort_spread, runaway_push, me_inputs, me_cost_vs_N,
+               plan_vs_feedback, sweep_diagram, cost_to_go, riccati_cobweb, lyap_price,
+               sum_to_integral, inductor_leak,
+               lqr_areas, lqr_sweep, lqr_car_response, lqr_tradeoff, mpc_receding):
         fn()
     print('all numbers check out')

@@ -73,6 +73,15 @@ subject to the dynamics **and the constraints**:
 
 $$\mathbf{u}_{min} \le \mathbf{u}_k \le \mathbf{u}_{max}, \qquad \mathbf{x}_{min} \le \mathbf{x}_k \le \mathbf{x}_{max}$$
 
+## Seeing receding horizon
+<!-- bite: 3f8ade18-4f42-4891-ad2e-46af8347511a -->
+
+![A model x(k+1) = x(k) + u(k) from 10, pushes limited to |u| ≤ 2, 5-step plans; the real plant also drifts up 0.3 a step, which the model doesn't know. Top: plans at steps 0, 2 and 4 (dashed) and the real path (solid). Bottom: the applied pushes sit on the -2 limit for 5 steps, then ease off to -0.3, holding the state at 0.33](images/sweep-mpc-receding.svg)
+
+A small MPC: the model is $x_{k+1} = x_k + u_k$ from 10, pushes are limited to $|u| \le 2$, and each plan looks 5 steps ahead. The real plant also drifts up 0.3 a step, which the model doesn't know.
+
+Each dashed plan stays inside the limit and expects to reach about 0, but only its first push is used. The real state (solid) falls more slowly than planned, and re-planning from each measurement absorbs the difference. The pushes sit on $-2$ for five steps, then ease to $-0.3$, cancelling the drift. The state settles at 0.33, not 0: with no integral state, an unknown constant leaves an offset, as in lesson 39.
+
 ## Constraints are the whole point
 <!-- bite: 9daabf90-98cd-44e7-b4a5-5b846683c28b -->
 

@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What LQR is
 <!-- bite: 2c590a14-b012-4626-ba2f-a57392e90cd4 -->
 
-Lessons 42 to 41 built optimal control from the ground up, over a fixed horizon. Now let the horizon go to infinity, keep the plant linear and the cost quadratic, and the answer becomes the most-used modern controller:
+Lessons 42 to 45 built optimal control from the ground up, over a fixed horizon. Now let the horizon go to infinity, keep the plant linear and the cost quadratic, and the answer becomes the most-used modern controller:
 
 $$J = \int_0^\infty \left(\mathbf{x}^TQ\mathbf{x} + \mathbf{u}^TR\mathbf{u}\right)dt$$
 
@@ -29,6 +29,15 @@ $$J = \int_0^\infty \left(\mathbf{x}^TQ\mathbf{x} + \mathbf{u}^TR\mathbf{u}\righ
 2. $\mathbf{u}^TR\mathbf{u}$ is a **penalty on effort**: "actuation costs fuel, wear and heat".
 
 Pole placement asked "where do I want the poles?", which on a 12-state drone is twelve numbers to guess. LQR asks "what do I care about, and what will I pay?", and **$Q$ and $R$ mean something physical** in a way pole locations don't. "Position error matters ten times more than speed error, and I have limited torque" is a sentence an engineer can say with confidence.
+
+## Seeing the two penalties
+<!-- bite: cd24f3ec-dd5f-43b6-84ef-9ea9afc78e38 -->
+
+![The car starting 1 m/s off target, controlled with the gain found below. Left: the speed error dies as e^-t, and Q x² summed over time is the shaded area, 0.499. Right: the force starts at 951 N and dies the same way, and R u² summed over time is 0.452. The total, 0.951, is the cost J](images/sweep-lqr-areas.svg)
+
+The two parts of $J$ as areas, for the car starting 1 m/s off target with the gain found below. On the left is the error penalty: $Qx^2$ over time, with area 0.499. On the right is the effort penalty: $Ru^2$ over time, with area 0.452. The force starts at 951 N.
+
+$J$ is the two areas added, 0.951. A stronger controller would shrink the left area and grow the right one. LQR finds the split that makes the total smallest.
 
 ## Think of it like this
 <!-- bite: 7f9fe591-334f-4a16-a045-848284ddcb71 -->
@@ -52,6 +61,15 @@ This is the continuous, steady-state version of lesson 44's backward sweep: with
 
 In code it's one line, `K = lqr(A, B, Q, R)`, and the solver is reliable. **You don't solve it by hand** beyond one or two states; the effort goes into choosing the weights.
 
+## Seeing where the algebraic equation comes from
+<!-- bite: f425e258-9691-4fe8-87c6-43e567ef8d99 -->
+
+![The continuous Riccati equation for the car run backwards from the end of a 10 s horizon, P = 0 at t = 10. Within about 2 s of the end it settles at 0.951 and stays flat back to the start. The flat value solves the algebraic equation, and the gain is K = 1000 P = 951](images/sweep-lqr-sweep.svg)
+
+Lesson 44's backward sweep, in continuous time, for the car. Give it a 10 s horizon with no end weight, so $P = 0$ at $t = 10$, and run the Riccati equation backwards. Within about 2 s of the end, $P$ has settled at 0.951, and it stays flat all the way back to the start.
+
+An infinite horizon just means you're always on the flat part. There $\dot{P} = 0$, and the differential equation becomes the algebraic one above.
+
 ## A scalar LQR on the car
 <!-- bite: 7ada4924-1b35-4e4d-a896-781cb5dd7e35 -->
 
@@ -62,6 +80,15 @@ The Riccati equation becomes $2AP - P^2B^2/R + Q = 0$:
 $$-0.1P - P^2 + 1 = 0 \quad\Rightarrow\quad P = \frac{-0.1 + \sqrt{0.01 + 4}}{2} = 0.951$$
 
 (taking the positive root, since $P$ must be positive). Then $K = R^{-1}BP = 10^6 \times 0.001 \times 0.951 = 951$ N per m/s. The closed-loop pole is $A - BK = -0.05 - 0.951 = -1.00$ rad/s: the car now settles in about 4 s instead of 80, and a 1 m/s error asks for 951 N, right at the "acceptable" level we chose.
+
+## Seeing the car under LQR
+<!-- bite: 06a770df-a551-48ad-a987-a6b7aebeef45 -->
+
+![The car starting 1 m/s off target. Left: on its own the error decays slowly, still 0.61 m/s after 10 s and within 2 percent only after 78 s; with LQR, pole at -1.00, it is within 2 percent in 3.9 s. Right: the force starts at 951 N and fades with the error](images/sweep-lqr-car-response.svg)
+
+The design on the car, starting 1 m/s off. On its own (grey), the error fades with a 20 s time constant: still 0.61 m/s after 10 s, and within 2% only after 78 s. With LQR (purple), the pole at $-1.00$ gets it within 2% in 3.9 s.
+
+On the right is the price: 951 N at the start, fading as the error does. That's the "1000 N is acceptable" from Bryson's rule, spent where it was budgeted.
 
 ## Choosing Q and R
 <!-- bite: 51d877bb-ebc6-4e87-b5d4-ff4990781d65 -->
@@ -78,6 +105,15 @@ Each term then contributes about 1 when its variable is at its acceptable limit,
 
 1. **$Q$ up relative to $R$**: tighter, faster, more effort, more noise passed to the actuator.
 2. **$R$ up relative to $Q$**: gentler, slower, less effort, more robust.
+
+## Seeing the ratio knob
+<!-- bite: 47d2539d-0bdf-474c-8a4d-458875a2627d -->
+
+![The car starting 1 m/s off, with Q = 1 and three values of R. R = 10^-5: gain 270, pole -0.32, slow and gentle. R = 10^-6, Bryson: gain 951, pole -1.00. R = 10^-7: gain 3113, pole -3.16, fast but asking for 3113 N at once](images/sweep-lqr-tradeoff.svg)
+
+Keep $Q = 1$ and turn $R$. At $R = 10^{-5}$ (blue) effort is expensive: the gain is 270 and the error takes about 12 s to settle. At $R = 10^{-7}$ (red) effort is cheap: the gain is 3113, the error is gone in about 1.3 s, and the motor is asked for 3113 N at once.
+
+Each tenfold cut in $R$ buys about three times the speed, for about three times the force. Bryson's rule ($R = 10^{-6}$, purple) is just a sensible place to start.
 
 ## The tuning loop
 <!-- bite: f8179454-3f5c-4d56-bd2e-2832928f95b2 -->

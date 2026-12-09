@@ -21,11 +21,20 @@ After this lesson you will be able to:
 ## What changes in continuous time
 <!-- bite: 398c4cea-302a-47cf-a2d2-25faf1c09a4f -->
 
-Lessons 42 to 40 stepped from $k$ to $k+1$. Most physical plants are continuous: the suspension, the circuit, the car. The problem becomes
+Lessons 42 to 44 stepped from $k$ to $k+1$. Most physical plants are continuous: the suspension, the circuit, the car. The problem becomes
 
 $$\dot{x} = f(x, u, t), \qquad J = \phi(x(T), T) + \int_0^T L(x, u, t)\,dt$$
 
 The idea is identical: attach a multiplier $\lambda(t)$ to the dynamics at every instant, and set every variation of the cost to zero. What changes is only the form: sums become integrals, and the backward costate *step* becomes a backward costate *differential equation*.
+
+## Seeing a sum become an integral
+<!-- bite: 6de6e58b-4f7f-45e6-8c7e-544b92bee99a -->
+
+![The running cost L(t) = e^(-2t) over 2 seconds. Charged every 0.5 s, the bars sum to 0.777; every 0.1 s, 0.542; charged at every instant, the area under the curve is 0.491](images/sweep-sum-to-integral.svg)
+
+One running cost, $L(t) = e^{-2t}$ over 2 seconds, charged three ways. Every 0.5 s, the bars add to 0.777. Every 0.1 s, they add to 0.542. Charged at every instant, the total is the area under the curve, $\int_0^2 e^{-2t}\,dt = 0.491$.
+
+That's the whole change from lesson 42: the $\sum$ of bars becomes the $\int$ of an area. Everything else in the recipe carries over.
 
 ## Think of it like this
 <!-- bite: f95aa0b5-8fd4-4b85-a005-0d874d42d7dc -->
@@ -66,6 +75,15 @@ Form the Hamiltonian, $H = u^2 + \lambda(-x + u)$:
 2. **Stationarity**: $0 = 2u + \lambda$, so $u = -\lambda/2$.
 
 So the optimal voltage has the shape $u(t) = ce^{t}$, rising exponentially, with one number $c = -\lambda(0)/2$ still unknown.
+
+## Seeing the circuit and its leak
+<!-- bite: 6a93f781-249b-4b9b-9b97-d4864288fbec -->
+
+![Left: a source u drives a 1 ohm resistor and a 1 H inductor in series, with current x, so x dot = -x + u. Right: a current of 2 A left alone leaks away to 0.74 A in 1 second; the best voltage has the shape e^t, which ends 2.72 times higher than it starts](images/sweep-inductor-leak.svg)
+
+The circuit, and the reason for the answer's shape. Left alone, the resistor drains the current: 2 A falls to 0.74 A in one second (purple). Current pushed in early has the whole second to leak away. Current pushed in late barely leaks at all.
+
+So the cheapest voltage saves its effort for the end. The recipe says its shape is $e^t$ (red), which finishes 2.72 times higher than it starts. The next step finds how big it is.
 
 ## The worked problem: finding c
 <!-- bite: ae00b767-a683-4476-8353-160d08abb674 -->

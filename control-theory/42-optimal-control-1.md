@@ -29,6 +29,15 @@ $$x_{k+1} = f^k(x_k, u_k), \qquad J = \phi(x_N) + \sum_{k=0}^{N-1} L^k(x_k, u_k)
 
 $J$ is the **performance index**. $L^k$ is the cost charged at every step, and $\phi$ is an extra cost on where you end up. This lesson and the next three work through the problem sheets from the author's optimal-control course (Lewis's *Optimal Control*, sections 2.1, 2.2 and 3.2).
 
+## Seeing one cost, three plans
+<!-- bite: 061817b7-2c2b-4936-9e92-cfc10d0d381b -->
+
+![Three plans for x(k+1) = x(k) + u(k) from 4 over 3 steps, with J = sum of u²/2 plus 5 x(3)². Gentle pushes of -1 leave x(3) = 1: J = 1.5 + 5 = 6.5. Pushing -4/3 each step reaches 0: J = 2.67, all effort. The best, -1.29 each, stops just short at 0.13: J = 2.50 + 0.08 = 2.58](images/sweep-oc-cost-parts.svg)
+
+A small example: $x_{k+1} = x_k + u_k$ from $x_0 = 4$ over $N = 3$ steps, with running cost $L^k = \tfrac12u_k^2$ and terminal cost $\phi = 5x_3^2$. Each bar on the right is one plan's $J$, split into effort (blue) and the end penalty (orange).
+
+Gentle pushes are cheap but finish at 1, so the end penalty is 5. Pushing all the way to 0 has no end penalty but costs 2.67 in effort. The best plan, $-1.29$ each step, stops just short of 0 and costs 2.58. That's the point of a cost: it lets the maths weigh effort against the end penalty for you.
+
 ## Think of it like this
 <!-- bite: 01abe48c-5a6c-481b-adf9-4de704f6c3df -->
 
@@ -66,6 +75,15 @@ We want the smallest $J$, but the $x_k$ aren't free: each one is tied to the las
 $$J' = \phi(x_N) + \sum_{k=0}^{N-1}\Big[L^k + \lambda_{k+1}^T\big(f^k - x_{k+1}\big)\Big]$$
 
 When the dynamics hold, the bracket adds nothing, so $J' = J$. But now every $x_k$ and $u_k$ can be varied freely, and at the minimum the derivative of $J'$ with respect to each must be zero. Grouping the terms with the Hamiltonian $H^k = L^k + \lambda_{k+1}^Tf^k$ gives the recipe.
+
+## Seeing a multiplier
+<!-- bite: 5fa3e3d4-dba5-4793-b738-d456b7ca03d0 -->
+
+![Minimise (u0² + u1²)/2, circles of equal cost, subject to u0 + u1 = 2, the line. The best point (1, 1) is where a circle just touches the line, and there the cost gradient points straight across it. Moving the line out to 2.2 raises the best cost from 1 to 1.21, about 1 per unit: that rate is the multiplier](images/sweep-oc-lagrange.svg)
+
+A two-input version you can see. Minimise $\tfrac12(u_0^2 + u_1^2)$, drawn as circles of equal cost, subject to the constraint $u_0 + u_1 = 2$, the red line. The best point is $(1, 1)$, where the smallest circle just touches the line. At that point the cost's gradient points straight across the line. That is the "derivative is zero" condition once the constraint is added in with its multiplier.
+
+The multiplier also has a meaning. Move the line out to $u_0 + u_1 = 2.2$ and the best cost rises from 1 to 1.21: about 1 per unit of target. The multiplier is that rate, the price of the constraint. The costate is the same price, paid on the dynamics at every step.
 
 ## The recipe: three equations
 <!-- bite: 5453111d-4363-44f3-8d75-9983b1a66150 -->
@@ -105,6 +123,15 @@ Eliminate $u_k$ from both (part a):
 
 $$x_{k+1} = 1 - \lambda_{k+1}x_k^2, \qquad \lambda_k = -\lambda_{k+1}^2x_k$$
 
+## Seeing the plant
+<!-- bite: 34bf70e4-2ca9-48f4-932e-1850c2400bec -->
+
+![Problem 2.1-1 from x0 = 1. Left: the chain x1 = u0 + 1, then x2 = x1 u1 + 1, which must be 0. Right: the second input needed to land on 0, u1 = -1/(u0 + 1): -1 when u0 = 0, and shooting off to infinity as u0 approaches -1, where x1 = 0](images/sweep-oc-bilinear-plant.svg)
+
+Start from $x_0 = 1$. The first step gives $x_1 = u_0 + 1$. The second gives $x_2 = x_1u_1 + 1$, and that must be 0, so once $u_0$ is chosen, $u_1 = -1/x_1$ has no freedom left. The right-hand plot shows that forced $u_1$.
+
+Choose $u_0 = 0$ and you need $u_1 = -1$. Choose $u_0$ near $-1$ and $x_1$ is near 0. Then no sensible $u_1$ can rescue it, because nothing times 0, plus 1, is 0. That break in the middle is why this plant is harder than a linear one.
+
 ## A worked problem: solving it
 <!-- bite: a70224b1-5eee-4055-8585-fb4fbb0fcb4d -->
 
@@ -116,7 +143,14 @@ The final condition $x_2 = 1 - \lambda_2x_1^2 = 0$ means $\lambda_2x_1^2 = 1$, a
 
 $$\lambda_2 = (1 - \lambda_2^2x_0^2)^2 \quad\Longleftrightarrow\quad x_0^4\lambda_2^4 - 2x_0^2\lambda_2^2 - \lambda_2 + 1 = 0$$
 
-A quartic in $\lambda_2$. Part c sets $x_0 = 1$: $\lambda_2^4 - 2\lambda_2^2 - \lambda_2 + 1 = 0$. Before reading on: how many answers do you expect?
+A quartic in $\lambda_2$. Part c sets $x_0 = 1$: $\lambda_2^4 - 2\lambda_2^2 - \lambda_2 + 1 = 0$.
+
+## Seeing the quartic
+<!-- bite: 44629846-d5d8-4dea-8562-8fda7f0dd22a -->
+
+![The quartic λ2⁴ - 2λ2² - λ2 + 1, plotted. It crosses zero only twice, at 0.5249 and 1.4902, so there are two real candidates; the other two roots are complex. The first gives J = 0.335, the second J = 2.40](images/sweep-oc-quartic.svg)
+
+The quartic drawn out. It crosses zero only twice, at 0.5249 and 1.4902. A quartic has four roots, but the other two are complex, so only two real plans come out of it. The next table works both of them through.
 
 ## A worked problem: two candidates
 <!-- bite: b1bb323c-a68b-4b78-91d9-2ce5b56aa6d9 -->
