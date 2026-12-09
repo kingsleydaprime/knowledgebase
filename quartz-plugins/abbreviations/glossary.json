@@ -1064,5 +1064,13 @@
   "SSG 315": "SSG 315: the code the course outline gives SSG 326, Engineering Materials and the Environment",
   "SSG 512": "SSG 512: the code the course outline gives SSG 542, Image Processing",
   "SSG 519": "SSG 519: Mechanics and Robotic Systems II, taught with SSG 515",
-  "BBN": "Bayesian belief network: another name for a Bayesian network"
+  "BBN": "Bayesian belief network: another name for a Bayesian network",
+  "AAA": "triple-A: a big-budget game from a large studio",
+  "AABB": "axis-aligned bounding box: a rectangle (or box) whose sides run straight across and up and down, never tilted, used for cheap collision tests",
+  "ECS": "Entity Component System: a game architecture where entities are just ids, components are plain data, and systems run over every entity with a given set of components",
+  "HUD": "heads-up display: the information drawn over a game, such as lives, score and time",
+  "HMI": "human–machine interface: the screens and controls people use to operate a machine, such as a car dashboard",
+  "VFX": "visual effects: explosions, smoke, sparks and the like, added on top of a scene",
+  "FIFA": "Fédération Internationale de Football Association, football's world body; also the name of a long-running football video game series",
+  "XR": "extended reality: the umbrella word for virtual reality (VR), augmented reality (AR) and mixed reality"
 }
