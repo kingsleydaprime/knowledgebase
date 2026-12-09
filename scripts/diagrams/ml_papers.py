@@ -427,12 +427,12 @@ def mock3():
     assert round(abs(11 - x), 1) == 2.2
 
     # Q4: polynomial kernel K(x, y) = (x . y)^2 with phi(v) = (v1^2, sqrt2 v1 v2, v2^2)
-    xv, yv = (1, 2), (3, 1)
+    xv, yv = (2, 1), (3, 2)
     phi = lambda v: (v[0] ** 2, math.sqrt(2) * v[0] * v[1], v[1] ** 2)  # noqa: E731
-    assert (xv[0] * yv[0] + xv[1] * yv[1]) ** 2 == 25
-    assert near(sum(a * b for a, b in zip(phi(xv), phi(yv))), 25, 1e-9)
-    assert [round(c, 3) for c in phi(xv)] == [1, 2.828, 4] and [round(c, 3) for c in phi(yv)] == [9, 4.243, 1]
-    assert near(math.sqrt(2) * 2 * math.sqrt(2) * 3, 12, 1e-9)
+    assert (xv[0] * yv[0] + xv[1] * yv[1]) ** 2 == 64
+    assert near(sum(a * b for a, b in zip(phi(xv), phi(yv))), 64, 1e-9)
+    assert [round(c, 3) for c in phi(xv)] == [4, 2.828, 1] and [round(c, 3) for c in phi(yv)] == [9, 8.485, 4]
+    assert near(math.sqrt(2) * 2 * math.sqrt(2) * 6, 24, 1e-9)
     # linear SVM boundary x1 + x2 - 6 = 0
     assert [1 * a + 1 * b - 6 for a, b in ((2, 3), (5, 4), (3, 3))] == [-1, 3, 0]
 

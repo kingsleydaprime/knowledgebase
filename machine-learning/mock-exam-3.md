@@ -231,15 +231,15 @@ With the aid of a diagram, explain the margin and the support vectors of a suppo
 ### (b) A kernel by hand
 <!-- q: open id="d7253dc5" marks="6" -->
 
-The polynomial kernel $K(x, y) = (x \cdot y)^2$ on 2D points equals $\phi(x) \cdot \phi(y)$ with $\phi(v) = (v_1^2,\ \sqrt2\,v_1 v_2,\ v_2^2)$. For $x = (1, 2)$ and $y = (3, 1)$, compute $K(x, y)$ both ways and show they agree. A linear SVM has the boundary $x_1 + x_2 - 6 = 0$, with positive values on the class "Yes" side. Classify the points $(2, 3)$ and $(5, 4)$, and say what is special about $(3, 3)$. (6 marks)
+Take the degree-2 polynomial kernel $K(x, y) = (x \cdot y)^2$ on 2D points, with $x = (2, 1)$ and $y = (3, 2)$. Compute $K(x, y)$ directly. Then write down the 3D mapping $\phi$ that goes with this kernel, map both points, take $\phi(x) \cdot \phi(y)$, and show the two answers agree. A linear SVM has the boundary $x_1 + x_2 - 6 = 0$, with positive values on the class "Yes" side. Classify the points $(2, 3)$ and $(5, 4)$, and say what is special about $(3, 3)$. (6 marks)
 
 <details><summary>Solution</summary>
 
-**The kernel way (1 mark).** $x \cdot y = 1 \times 3 + 2 \times 1 = 5$, so $K(x, y) = 5^2 = 25$.
+**The kernel way (1 mark).** $x \cdot y = 2 \times 3 + 1 \times 2 = 8$, so $K(x, y) = 8^2 = 64$.
 
-**The long way (3 marks).** $\phi(x) = (1,\ 2\sqrt2,\ 4) \approx (1, 2.828, 4)$ and $\phi(y) = (9,\ 3\sqrt2,\ 1) \approx (9, 4.243, 1)$.
+**The long way (3 marks).** The mapping is $\phi(v) = (v_1^2,\ \sqrt2\,v_1 v_2,\ v_2^2)$ (1 mark). So $\phi(x) = (4,\ 2\sqrt2,\ 1) \approx (4, 2.828, 1)$ and $\phi(y) = (9,\ 6\sqrt2,\ 4) \approx (9, 8.485, 4)$.
 
-$$\phi(x) \cdot \phi(y) = 1 \times 9 + 2\sqrt2 \times 3\sqrt2 + 4 \times 1 = 9 + 12 + 4 = 25$$
+$$\phi(x) \cdot \phi(y) = 4 \times 9 + 2\sqrt2 \times 6\sqrt2 + 1 \times 4 = 36 + 24 + 4 = 64$$
 
 They agree. The kernel needed one dot product in 2D and a square; the long way needed a trip to 3D. With more features and higher degrees the gap grows enormously, which is the whole point of the trick.
 
@@ -310,7 +310,7 @@ Final prototypes: $w_1 = (2.2, 1.8)$ and $w_2 = (6.4, 5.2)$. The Unripe prototyp
 ### (c) PCA
 <!-- q: open id="1aa2033a" marks="6" -->
 
-Explain what principal component analysis (PCA) does and give two reasons to use it. A dataset with 4 features has covariance eigenvalues 4.2, 1.5, 0.2 and 0.1. Each eigenvalue is the variance along its principal component, so a component's share of the variance is its eigenvalue divided by their sum. Find each component's share, and how many components keep at least 95% of the variance. (6 marks)
+Explain what principal component analysis (PCA) does and give two reasons to use it. A dataset with 4 features has covariance eigenvalues 4.2, 1.5, 0.2 and 0.1. Find each component's share, and how many components keep at least 95% of the variance. (6 marks)
 
 <details><summary>Solution</summary>
 
@@ -386,4 +386,4 @@ A logistic regression model predicts whether a student passes from $x_1$, hours 
 
 ## About this paper
 
-New questions in the exact format of the SSG 535 exam: six 15-mark questions, any four, in 2 hours. It covers the topics Mocks 1 and 2 left out. The PCA and kernel questions give their formulas in the question, because the lessons only describe those two methods; they'll be asked without the formulas once those lessons work them by hand. Every number in the worked answers, and the network picture, is computed and checked by `scripts/diagrams/ml_papers.py` (its `mock3()` function).
+New questions in the exact format of the SSG 535 exam: six 15-mark questions, any four, in 2 hours. It covers the topics Mocks 1 and 2 left out. The PCA and kernel questions no longer give their formulas: [[machine-learning/06-classical-ml/25-kernel-machines-1|Kernel Machines 1]] and [[machine-learning/06-classical-ml/30-dimensionality-reduction-pca|PCA]] now work both by hand, so you're expected to know them. Every number in the worked answers, and the network picture, is computed and checked by `scripts/diagrams/ml_papers.py` (its `mock3()` function).
