@@ -5,7 +5,7 @@ kind: guide
 
 # GEG 126: Engineering Algebra II
 
-**This page lists every topic in GEG 126's course outline, and each topic links to the lesson that teaches it.**
+**This page is the contents of GEG 126: every topic in the course outline, the lessons that teach it, and every part of each lesson you read.**
 
 - **Level:** 100 Level, second semester
 - **Units:** 2
@@ -13,22 +13,53 @@ kind: guide
 
 ## Topics
 
-1. [[mathematics/01-core/00-foundations/01-number-systems|The real number system]]
-2. [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers|The complex number system]]
-3. [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers|Complex numbers: representation and algebra]]
-4. [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity|Roots of unity]]
-5. [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity|De Moivre's theorem and its applications]]
-6. [[mathematics/01-core/02-algebra/06-inequalities/01-systems-of-inequalities|Systems of inequalities]]
-7. [[mathematics/02-discrete-math/05-induction-and-recursion|Mathematical induction]]
-8. [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|Matrices and determinants]]
-9. [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|Basic matrix theory and algebra]]
-10. [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|Systems of linear equations: row reduction and echelon form]]
-11. [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|Applications of matrices]]
-12. [[mathematics/06-calculus/09-complex-analysis/01-complex-functions|Complex functions]]
-13. [[operations-research/03-the-geometry-of-linear-programs|An introduction to linear programming]]
+Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
+
+1. **[[mathematics/01-core/00-foundations/01-number-systems|The real number system]]**
+   - [[mathematics/01-core/00-foundations/01-number-systems#1.1 Natural Numbers|1.1 Natural Numbers]]
+   - [[mathematics/01-core/00-foundations/01-number-systems#Something interesting happens with decimals|Something interesting happens with decimals]]
+2. **[[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers|The complex number system]]** *(Coming soon)*
+3. **[[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers|Complex numbers: representation and algebra]]** *(Coming soon)*
+4. **[[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity|Roots of unity]]** *(Coming soon)*
+5. **[[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity|De Moivre's theorem and its applications]]** *(Coming soon)*
+6. **[[mathematics/01-core/02-algebra/06-inequalities/01-systems-of-inequalities|Systems of inequalities]]** *(Coming soon)*
+7. **[[mathematics/02-discrete-math/05-induction-and-recursion|Mathematical induction]]**
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#The idea|The idea]]
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#Weak induction|Weak induction]]
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#Strong induction|Strong induction]]
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#Structural induction|Structural induction]]
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#Recurrence relations|Recurrence relations]]
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#Recursion in practice|Recursion in practice]]
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#Well-founded recursion|Well-founded recursion]]
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#Where induction shows up|Where induction shows up]]
+8. **[[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|Matrices and determinants]]**
+   - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#1. Why this exists|1. Why this exists]]
+   - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#2. Terminology|2. Terminology]]
+   - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#3. Operations|3. Operations]]
+   - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#4. The determinant|4. The determinant]]
+   - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#5. Solving $A\mathbf{x} = \mathbf{b}$|5. Solving $A\mathbf{x} = \mathbf{b}$]]
+   - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#Worked example — runnable|Worked example — runnable]]
+9. **[[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|Basic matrix theory and algebra]]**
+   - Taught together with Matrices and determinants: [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|read the same lesson]]
+10. **[[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|Systems of linear equations: row reduction and echelon form]]**
+   - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#1. Why this exists|1. Why this exists]]
+   - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#2. Terminology|2. Terminology]]
+   - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#3. The algorithm|3. The algorithm]]
+   - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#4. The three outcomes|4. The three outcomes]]
+   - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#5. Partial pivoting|5. Partial pivoting]]
+   - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#Worked example — runnable|Worked example — runnable]]
+11. **[[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|Applications of matrices]]**
+   - Taught together with Systems of linear equations: row reduction and echelon form above: [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|read the same lesson]]
+12. **[[mathematics/06-calculus/09-complex-analysis/01-complex-functions|Complex functions]]** *(Coming soon)*
+13. **[[operations-research/03-the-geometry-of-linear-programs|An introduction to linear programming]]**
+   - [[operations-research/03-the-geometry-of-linear-programs#1. Why this exists|1. Why this exists]]
+   - [[operations-research/03-the-geometry-of-linear-programs#2. Solving the workshop graphically|2. Solving the workshop graphically]]
+   - [[operations-research/03-the-geometry-of-linear-programs#3. Why the answer is always at a corner|3. Why the answer is always at a corner]]
+   - [[operations-research/03-the-geometry-of-linear-programs#4. The four possible outcomes|4. The four possible outcomes]]
+   - [[operations-research/03-the-geometry-of-linear-programs#5. The algebra of corners|5. The algebra of corners]]
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet. A topic whose lesson is still *Coming soon* gets its parts listed once the lesson is written.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

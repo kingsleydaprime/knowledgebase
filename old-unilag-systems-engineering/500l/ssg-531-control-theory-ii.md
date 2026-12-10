@@ -17,7 +17,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 1. **[[control-theory/51-phase-plane-1|The phase plane portrait]]**
    - [[control-theory/51-phase-plane-1#Why use the phase plane|Why use the phase plane]]
-   - [[control-theory/51-phase-plane-1#Terms used in the phase plane|Terms used in the phase plane]]
    - [[control-theory/51-phase-plane-1#The vector field|The vector field]]
    - [[control-theory/51-phase-plane-1#The pendulum's vector field|The pendulum's vector field]]
    - [[control-theory/51-phase-plane-1#The isocline method|The isocline method]]

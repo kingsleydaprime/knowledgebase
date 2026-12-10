@@ -41,7 +41,7 @@ From the 2025/26 SSG 518 exam:
 
 The exam asks you to formulate it as a state space search problem and find the sequence of actions.
 
-## Formulating it
+## The goat, the yam and the lion: formulating it
 <!-- bite: af3cebbd-0602-411e-bb62-ada669413a11 -->
 
 1. **State**: where each of the man, goat, yam and lion is: start side or far side. Write a state as *start side | far side*, for example "goat, yam, lion, man | nothing".
@@ -87,7 +87,7 @@ From the 2019/20 SSG 503 exam:
 
 > On one bank of a river are three missionaries and three cannibals. There is one boat that can hold up to two people. If the cannibals ever outnumber the missionaries on either bank, the missionaries will get eaten. How can the boat be used to safely carry everyone across?
 
-## Formulating it
+## Missionaries and cannibals: formulating it
 <!-- bite: ee1696b2-8b50-4819-aee2-fb0de2d6911f -->
 
 1. **State**: (missionaries on the start bank, cannibals on the start bank, which bank the boat is on). You don't need to name people: any missionary is as good as any other.

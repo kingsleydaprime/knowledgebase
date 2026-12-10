@@ -5,7 +5,7 @@ kind: guide
 
 # SSG 321: Introduction to Continuum Mechanics
 
-**This page lists every topic in SSG 321's course outline, and each topic links to the lesson that teaches it.**
+**This page is the contents of SSG 321: every topic in the course outline, the lessons that teach it, and every part of each lesson you read.**
 
 - **Level:** 300 Level, second semester
 - **Units:** 2
@@ -13,24 +13,87 @@ kind: guide
 
 ## Topics
 
-1. [[continuum-mechanics/02-index-notation-and-tensors|Vectors and tensors]]
-2. [[continuum-mechanics/03-kinematics-of-deformation|Kinematics: describing motion and deformation]]
-3. [[continuum-mechanics/05-stress|Internal forces, surface tractions and body forces]]
-4. [[continuum-mechanics/05-stress|Cauchy stress]]
-5. [[continuum-mechanics/05-stress|Principal stresses and stress invariants]]
-6. [[continuum-mechanics/05-stress|Stresses near a surface]]
-7. [[continuum-mechanics/05-stress|Piola–Kirchhoff stresses]]
-8. [[continuum-mechanics/05-stress|Static equilibrium]]
-9. [[continuum-mechanics/06-conservation-laws|Conservation of mass]]
-10. [[continuum-mechanics/06-conservation-laws|Linear and angular momentum]]
-11. [[continuum-mechanics/06-conservation-laws|The first and second laws of thermodynamics for continua]]
-12. [[continuum-mechanics/07-constitutive-models|Transforming field quantities under a change of reference frame]]
-13. [[continuum-mechanics/08-linear-elasticity|Work done by stresses]]
-14. [[continuum-mechanics/08-linear-elasticity|The principle of virtual work]]
-15. [[continuum-mechanics/14-conservation-laws-for-a-control-volume|Conservation laws for a control volume]]
+Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
+
+1. **[[continuum-mechanics/02-index-notation-and-tensors|Vectors and tensors]]**
+   - [[continuum-mechanics/02-index-notation-and-tensors#Why index notation|Why index notation]]
+   - [[continuum-mechanics/02-index-notation-and-tensors#Vectors, bases and linear independence|Vectors, bases and linear independence]]
+   - [[continuum-mechanics/02-index-notation-and-tensors#The summation convention|The summation convention]]
+   - [[continuum-mechanics/02-index-notation-and-tensors#The Kronecker delta|The Kronecker delta]]
+   - [[continuum-mechanics/02-index-notation-and-tensors#The Levi-Civita (alternating) symbol|The Levi-Civita (alternating) symbol]]
+   - [[continuum-mechanics/02-index-notation-and-tensors#Three ways to multiply two vectors|Three ways to multiply two vectors]]
+   - [[continuum-mechanics/02-index-notation-and-tensors#Dyads and matrices|Dyads and matrices]]
+   - [[continuum-mechanics/02-index-notation-and-tensors#Changing basis: coordinate transformations|Changing basis: coordinate transformations]]
+   - [[continuum-mechanics/02-index-notation-and-tensors#Vectors are not matrices|Vectors are not matrices]]
+   - [[continuum-mechanics/02-index-notation-and-tensors#What a tensor actually is|What a tensor actually is]]
+   - [[continuum-mechanics/02-index-notation-and-tensors#Operations|Operations]]
+   - [[continuum-mechanics/02-index-notation-and-tensors#Eigenvalues, principal values, invariants|Eigenvalues, principal values, invariants]]
+   - [[continuum-mechanics/02-index-notation-and-tensors#Tensor calculus|Tensor calculus]]
+   - [[continuum-mechanics/02-index-notation-and-tensors#Practical advice|Practical advice]]
+   - [[continuum-mechanics/02-index-notation-and-tensors#Words used in this note|Words used in this note]]
+   - [[continuum-mechanics/02-index-notation-and-tensors#Check yourself|Check yourself]]
+2. **[[continuum-mechanics/03-kinematics-of-deformation|Kinematics: describing motion and deformation]]**
+   - [[continuum-mechanics/03-kinematics-of-deformation#The two configurations|The two configurations]]
+   - [[continuum-mechanics/03-kinematics-of-deformation#Lagrangian vs Eulerian|Lagrangian vs Eulerian]]
+   - [[continuum-mechanics/03-kinematics-of-deformation#The material derivative|The material derivative]]
+   - [[continuum-mechanics/03-kinematics-of-deformation#The deformation gradient|The deformation gradient]]
+   - [[continuum-mechanics/03-kinematics-of-deformation#Polar decomposition|Polar decomposition]]
+   - [[continuum-mechanics/03-kinematics-of-deformation#The velocity gradient|The velocity gradient]]
+   - [[continuum-mechanics/03-kinematics-of-deformation#Compatibility|Compatibility]]
+   - [[continuum-mechanics/03-kinematics-of-deformation#The small-strain simplification|The small-strain simplification]]
+3. **[[continuum-mechanics/05-stress|Internal forces, surface tractions and body forces]]**
+   - [[continuum-mechanics/05-stress#Traction|Traction]]
+4. **[[continuum-mechanics/05-stress|Cauchy stress]]**
+   - [[continuum-mechanics/05-stress#Cauchy's theorem|Cauchy's theorem]]
+   - [[continuum-mechanics/05-stress#Reading the components|Reading the components]]
+   - [[continuum-mechanics/05-stress#Symmetry|Symmetry]]
+5. **[[continuum-mechanics/05-stress|Principal stresses and stress invariants]]**
+   - [[continuum-mechanics/05-stress#Principal stresses|Principal stresses]]
+   - [[continuum-mechanics/05-stress#The volumetric/deviatoric split|The volumetric/deviatoric split]]
+   - [[continuum-mechanics/05-stress#Three stress tensors|Three stress tensors]]
+   - [[continuum-mechanics/05-stress#You cannot measure stress|You cannot measure stress]]
+6. **[[continuum-mechanics/05-stress|Stresses near a surface]]**
+   - Taught together with Principal stresses and stress invariants above: the same parts
+7. **[[continuum-mechanics/05-stress|Piola–Kirchhoff stresses]]**
+   - Taught together with Principal stresses and stress invariants above: the same parts
+8. **[[continuum-mechanics/05-stress|Static equilibrium]]**
+   - [[continuum-mechanics/05-stress#Equilibrium|Equilibrium]]
+9. **[[continuum-mechanics/06-conservation-laws|Conservation of mass]]**
+   - [[continuum-mechanics/06-conservation-laws#The pattern|The pattern]]
+   - [[continuum-mechanics/06-conservation-laws#1. Conservation of mass|1. Conservation of mass]]
+10. **[[continuum-mechanics/06-conservation-laws|Linear and angular momentum]]**
+   - [[continuum-mechanics/06-conservation-laws#2. Balance of linear momentum|2. Balance of linear momentum]]
+   - [[continuum-mechanics/06-conservation-laws#3. Balance of angular momentum|3. Balance of angular momentum]]
+   - [[continuum-mechanics/06-conservation-laws#4. Conservation of energy|4. Conservation of energy]]
+11. **[[continuum-mechanics/06-conservation-laws|The first and second laws of thermodynamics for continua]]**
+   - [[continuum-mechanics/06-conservation-laws#The second law|The second law]]
+   - [[continuum-mechanics/06-conservation-laws#Counting: why the system is underdetermined|Counting: why the system is underdetermined]]
+   - [[continuum-mechanics/06-conservation-laws#Boundary and initial conditions|Boundary and initial conditions]]
+12. **[[continuum-mechanics/07-constitutive-models|Transforming field quantities under a change of reference frame]]**
+   - [[continuum-mechanics/07-constitutive-models#The closure problem|The closure problem]]
+   - [[continuum-mechanics/07-constitutive-models#The rules a model must obey|The rules a model must obey]]
+   - [[continuum-mechanics/07-constitutive-models#The classification|The classification]]
+   - [[continuum-mechanics/07-constitutive-models#Elasticity|Elasticity]]
+   - [[continuum-mechanics/07-constitutive-models#Viscosity|Viscosity]]
+   - [[continuum-mechanics/07-constitutive-models#Plasticity|Plasticity]]
+   - [[continuum-mechanics/07-constitutive-models#Viscoelasticity|Viscoelasticity]]
+   - [[continuum-mechanics/07-constitutive-models#Getting the parameters|Getting the parameters]]
+   - [[continuum-mechanics/07-constitutive-models#The practical advice|The practical advice]]
+13. **[[continuum-mechanics/08-linear-elasticity|Work done by stresses]]**
+   - [[continuum-mechanics/08-linear-elasticity#Stress concentration|Stress concentration]]
+   - [[continuum-mechanics/08-linear-elasticity#Strain energy|Strain energy]]
+   - [[continuum-mechanics/08-linear-elasticity#Uniqueness|Uniqueness]]
+14. **[[continuum-mechanics/08-linear-elasticity|The principle of virtual work]]**
+   - [[continuum-mechanics/08-linear-elasticity#The assumptions|The assumptions]]
+   - [[continuum-mechanics/08-linear-elasticity#Hooke's law|Hooke's law]]
+   - [[continuum-mechanics/08-linear-elasticity#The engineering constants|The engineering constants]]
+   - [[continuum-mechanics/08-linear-elasticity#Navier's equations|Navier's equations]]
+   - [[continuum-mechanics/08-linear-elasticity#The two-dimensional simplifications|The two-dimensional simplifications]]
+   - [[continuum-mechanics/08-linear-elasticity#Saint-Venant's principle|Saint-Venant's principle]]
+15. **[[continuum-mechanics/14-conservation-laws-for-a-control-volume|Conservation laws for a control volume]]** *(Coming soon)*
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet. A topic whose lesson is still *Coming soon* gets its parts listed once the lesson is written.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

@@ -32,8 +32,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[information-theory/01-what-information-is#Where this goes|Where this goes]]
 4. **[[control-theory/01-what-control-theory-is-1|Feedback]]**
    - [[control-theory/01-what-control-theory-is-1#Closed loop: measure, compare, correct|Open loop and closed loop]]
-   - [[control-theory/01-what-control-theory-is-1#Terms used in a feedback loop|Terms used in a feedback loop]]
-   - [[control-theory/01-what-control-theory-is-1#Terms used in a feedback loop: the rest|Terms used in a feedback loop: the rest]]
    - [[control-theory/01-what-control-theory-is-1#The cruise control on a hill: the setup|The cruise control on a hill: the setup]]
    - [[control-theory/01-what-control-theory-is-1#The cruise control on a hill: what happens|The cruise control on a hill: what happens]]
    - [[control-theory/01-what-control-theory-is-1#What feedback buys you: disturbances and a wrong model|What feedback buys you]]
@@ -50,7 +48,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/03-modelling-1#The same equation in different clothes|The same equation in different clothes]]
    - [[control-theory/03-modelling-1#Why Laplace|Why Laplace]]
    - [[control-theory/03-modelling-1#The transforms worth knowing|The transforms worth knowing]]
-   - [[control-theory/03-modelling-1#Terms used in transfer functions|Terms used in transfer functions]]
    - [[control-theory/03-modelling-1#The transfer function of the car|The transfer function]]
    - [[control-theory/03-modelling-1#What poles mean|What poles mean]]
    - [[control-theory/03-modelling-1#The five kinds of pole|The five kinds of pole]]
@@ -87,7 +84,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/13-mechanical-system-elements#The inertia, J, and the torsional spring, K|The inertia, J, and the torsional spring, K]]
    - [[mechatronics/13-mechanical-system-elements#The rotational damper, f|The rotational damper, f]]
    - [[mechatronics/13-mechanical-system-elements#The D operator: a shorthand|The D operator]]
-   - [[mechatronics/13-mechanical-system-elements#Terms used for mechanical elements|Terms used for mechanical elements]]
 7. **[[mechatronics/14-translational-systems|Writing the equations of a dynamic model network]]**
    - [[mechatronics/14-translational-systems#Step 1: the free-body diagram|The free-body diagram]]
    - [[mechatronics/14-translational-systems#Step 2: the equation of motion|Step 2: the equation of motion]]
@@ -97,10 +93,8 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/14-translational-systems#The three-mass network|The three-mass network]]
    - [[mechatronics/14-translational-systems#The three-mass equations|A three-mass system]]
    - [[mechatronics/14-translational-systems#Checking the equations|Checking the equations]]
-   - [[mechatronics/14-translational-systems#Terms used in translational modelling|Terms used in translational modelling]]
 8. **[[control-theory/09-block-diagrams-1|Representing a system model]]**
    - [[control-theory/09-block-diagrams-1#The elements of a block diagram|Block diagram elements]]
-   - [[control-theory/09-block-diagrams-1#Terms used in feedback systems|Terms used in feedback systems]]
    - [[control-theory/09-block-diagrams-1#Series and parallel|Series and parallel]]
    - [[control-theory/09-block-diagrams-1#The feedback rule|Series, parallel and feedback]]
    - [[control-theory/09-block-diagrams-1#The loop gain and the characteristic equation|The loop gain and the characteristic equation]]

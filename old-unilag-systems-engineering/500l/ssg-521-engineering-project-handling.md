@@ -97,7 +97,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/21-cost-estimation-3#Best practices|Best practices]]
 9. **[[planning-and-scheduling/22-crashing-1|Reducing project lead time]]**
    - [[planning-and-scheduling/22-crashing-1#What crashing is|What crashing is]] *(asked in past papers)*
-   - [[planning-and-scheduling/22-crashing-1#Terms used in crashing|Terms used in crashing]]
    - [[planning-and-scheduling/22-crashing-1#The cost slope|The cost slope]] *(asked in past papers)*
    - [[planning-and-scheduling/22-crashing-1#Why total cost is U-shaped|Why total cost is U-shaped]] *(asked in past papers)*
    - [[planning-and-scheduling/22-crashing-1#The time-cost curve|The time-cost curve]]

@@ -5,7 +5,7 @@ kind: guide
 
 # SSG 141: Engineering Mathematics for Non-Engineers II
 
-**This page lists every topic in SSG 141's course outline, and each topic links to the lesson that teaches it.**
+**This page is the contents of SSG 141: every topic in the course outline, the lessons that teach it, and every part of each lesson you read.**
 
 - **Level:** 100 Level, second semester (a service course for non-engineering departments)
 - **Units:** 2
@@ -13,25 +13,79 @@ kind: guide
 
 ## Topics
 
-1. [[mathematics/01-core/02-algebra/06-inequalities/01-systems-of-inequalities|Systems of inequalities]]
-2. [[mathematics/02-discrete-math/05-induction-and-recursion|Mathematical induction]]
-3. [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|Matrices and determinants]]
-4. [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|Systems of linear equations: row reduction and echelon form]]
-5. [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|Applications of matrices]]
-6. [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts|The definite integral]]
-7. [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts|The fundamental theorems of integral calculus]]
-8. [[mathematics/06-calculus/03-calculus-2/02-partial-fractions|Techniques of integration]]
-9. [[mathematics/06-calculus/03-calculus-2/03-applications|Areas, volumes and arc lengths]]
-10. [[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods|Change of variables and special methods of integration]]
-11. [[mathematics/06-calculus/03-calculus-2/05-improper-integrals|Improper integrals]]
-12. [[mathematics/06-calculus/03-calculus-2/06-reduction-formulae|Reduction formulae]]
-13. [[mathematics/06-calculus/03-calculus-2/07-mean-value-theorems-for-integrals|Mean value theorems for integrals]]
-14. [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules|Numerical techniques for definite integrals]]
-15. [[operations-research/03-the-geometry-of-linear-programs|An introduction to linear programming]]
-16. [[statics/07-moments-of-inertia|Radius of gyration and moment of inertia]]
+Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
+
+1. **[[mathematics/01-core/02-algebra/06-inequalities/01-systems-of-inequalities|Systems of inequalities]]** *(Coming soon)*
+2. **[[mathematics/02-discrete-math/05-induction-and-recursion|Mathematical induction]]**
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#The idea|The idea]]
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#Weak induction|Weak induction]]
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#Strong induction|Strong induction]]
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#Structural induction|Structural induction]]
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#Recurrence relations|Recurrence relations]]
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#Recursion in practice|Recursion in practice]]
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#Well-founded recursion|Well-founded recursion]]
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#Where induction shows up|Where induction shows up]]
+3. **[[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|Matrices and determinants]]**
+   - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#1. Why this exists|1. Why this exists]]
+   - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#2. Terminology|2. Terminology]]
+   - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#3. Operations|3. Operations]]
+   - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#4. The determinant|4. The determinant]]
+   - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#5. Solving $A\mathbf{x} = \mathbf{b}$|5. Solving $A\mathbf{x} = \mathbf{b}$]]
+   - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#Worked example — runnable|Worked example — runnable]]
+4. **[[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|Systems of linear equations: row reduction and echelon form]]**
+   - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#1. Why this exists|1. Why this exists]]
+   - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#2. Terminology|2. Terminology]]
+   - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#3. The algorithm|3. The algorithm]]
+   - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#4. The three outcomes|4. The three outcomes]]
+   - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#5. Partial pivoting|5. Partial pivoting]]
+   - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#Worked example — runnable|Worked example — runnable]]
+5. **[[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|Applications of matrices]]**
+   - Taught together with Systems of linear equations: row reduction and echelon form above: [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|read the same lesson]]
+6. **[[mathematics/06-calculus/03-calculus-2/01-integration-by-parts|The definite integral]]**
+   - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#1. Two definitions that turn out to agree|1. Two definitions that turn out to agree]]
+7. **[[mathematics/06-calculus/03-calculus-2/01-integration-by-parts|The fundamental theorems of integral calculus]]**
+   - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#2. The Fundamental Theorem|2. The Fundamental Theorem]]
+   - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#3. The basic antiderivatives|3. The basic antiderivatives]]
+   - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#4. Why integration is harder than differentiation|4. Why integration is harder than differentiation]]
+   - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#5. Integration by parts|5. Integration by parts]]
+   - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#6. Practice — problems|6. Practice — problems]]
+8. **[[mathematics/06-calculus/03-calculus-2/02-partial-fractions|Techniques of integration]]**
+   - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#1. The problem|1. The problem]]
+   - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#2. Distinct linear factors|2. Distinct linear factors]]
+   - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#3. The three cases|3. The three cases]]
+   - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#4. Improper fractions must be divided first|4. Improper fractions must be divided first]]
+   - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#5. Practice — problems|5. Practice — problems]]
+9. **[[mathematics/06-calculus/03-calculus-2/03-applications|Areas, volumes and arc lengths]]**
+   - [[mathematics/06-calculus/03-calculus-2/03-applications#1. The pattern behind every application|1. The pattern behind every application]]
+   - [[mathematics/06-calculus/03-calculus-2/03-applications#2. Area between curves|2. Area between curves]]
+   - [[mathematics/06-calculus/03-calculus-2/03-applications#3. Volumes of revolution|3. Volumes of revolution]]
+   - [[mathematics/06-calculus/03-calculus-2/03-applications#4. Arc length|4. Arc length]]
+   - [[mathematics/06-calculus/03-calculus-2/03-applications#5. Average value|5. Average value]]
+   - [[mathematics/06-calculus/03-calculus-2/03-applications#6. Probability|6. Probability]]
+   - [[mathematics/06-calculus/03-calculus-2/03-applications#7. Practice — problems|7. Practice — problems]]
+10. **[[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods|Change of variables and special methods of integration]]** *(Coming soon)*
+11. **[[mathematics/06-calculus/03-calculus-2/05-improper-integrals|Improper integrals]]** *(Coming soon)*
+12. **[[mathematics/06-calculus/03-calculus-2/06-reduction-formulae|Reduction formulae]]** *(Coming soon)*
+13. **[[mathematics/06-calculus/03-calculus-2/07-mean-value-theorems-for-integrals|Mean value theorems for integrals]]** *(Coming soon)*
+14. **[[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules|Numerical techniques for definite integrals]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Why|Why]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Newton–Cotes rules|Newton–Cotes rules]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Gaussian quadrature|Gaussian quadrature]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Adaptive quadrature|Adaptive quadrature]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Special cases|Special cases]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Monte Carlo|Monte Carlo]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Numerical differentiation, briefly|Numerical differentiation, briefly]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Practical notes|Practical notes]]
+15. **[[operations-research/03-the-geometry-of-linear-programs|An introduction to linear programming]]**
+   - [[operations-research/03-the-geometry-of-linear-programs#1. Why this exists|1. Why this exists]]
+   - [[operations-research/03-the-geometry-of-linear-programs#2. Solving the workshop graphically|2. Solving the workshop graphically]]
+   - [[operations-research/03-the-geometry-of-linear-programs#3. Why the answer is always at a corner|3. Why the answer is always at a corner]]
+   - [[operations-research/03-the-geometry-of-linear-programs#4. The four possible outcomes|4. The four possible outcomes]]
+   - [[operations-research/03-the-geometry-of-linear-programs#5. The algebra of corners|5. The algebra of corners]]
+16. **[[statics/07-moments-of-inertia|Radius of gyration and moment of inertia]]** *(Coming soon)*
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet. A topic whose lesson is still *Coming soon* gets its parts listed once the lesson is written.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

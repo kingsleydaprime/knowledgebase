@@ -46,8 +46,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Computational fluid dynamics|Computational fluid dynamics]]
 5. **[[computer-graphics/38-comsol-ink-jet-breakup|Using finite element software]]**
    - [[computer-graphics/38-comsol-ink-jet-breakup#What this model is|What the ink-jet model is]] *(asked in past papers)*
-   - [[computer-graphics/38-comsol-ink-jet-breakup#Terms used in the model|Terms used in the model]]
-   - [[computer-graphics/38-comsol-ink-jet-breakup#More terms used in the model|More terms used in the model]]
    - [[computer-graphics/38-comsol-ink-jet-breakup#1. Background to state first|1. Background to state first]]
    - [[computer-graphics/38-comsol-ink-jet-breakup#2. The step-by-step model build (the answer to write)|The step-by-step model build]] *(asked in past papers)*
    - [[computer-graphics/38-comsol-ink-jet-breakup#The model build, step 4: the governing equations|The governing equations]] *(asked in past papers)*

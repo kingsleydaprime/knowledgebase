@@ -25,7 +25,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[artificial-intelligence/01-foundations/06-history-of-ai-2#2016 to today: search and learning together|2016 to today: search and learning together]]
    - [[artificial-intelligence/01-foundations/06-history-of-ai-2#The pattern: each era fixed the last one's wall|The pattern: each era fixed the last one's wall]]
    - [[artificial-intelligence/01-foundations/06-history-of-ai-2#The course's four periods|The course's four periods]]
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#Terms used in this lesson|Terms used in this lesson]]
 2. **[[artificial-intelligence/06-logic-and-knowledge/01-representing-knowledge|Representing knowledge]]** *(Coming soon)*
 3. **[[artificial-intelligence/06-logic-and-knowledge/02-the-case-for-logic|The case for logic]]** *(Coming soon)*
 4. **[[artificial-intelligence/06-logic-and-knowledge/03-reasoning-with-knowledge|Reasoning with knowledge]]** *(Coming soon)*

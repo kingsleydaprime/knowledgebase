@@ -33,8 +33,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/31-numerical-inverse-kinematics#Newton–Raphson when it behaves|Newton–Raphson when it behaves]]
    - [[mechatronics/31-numerical-inverse-kinematics#Redundant arms and the pseudoinverse|Redundant arms and the pseudoinverse]]
    - [[mechatronics/31-numerical-inverse-kinematics#The Newton–Raphson loop in MATLAB|The Newton–Raphson loop in MATLAB]]
-   - [[mechatronics/31-numerical-inverse-kinematics#Terms used in numerical IK|Terms used in numerical IK]]
-   - [[mechatronics/31-numerical-inverse-kinematics#Terms used in numerical IK: stopping and limits|Terms used in numerical IK: stopping and limits]]
 2. **[[mechatronics/32-redundancy-and-singularities|Handling redundancy]]**
    - [[mechatronics/32-redundancy-and-singularities#Redundancy and its degree|Redundancy and its degree]]
    - [[mechatronics/32-redundancy-and-singularities#The six benefits of redundancy|The benefits of redundancy]]
@@ -54,7 +52,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/32-redundancy-and-singularities#What goes in the null space|What goes in the null space]]
    - [[mechatronics/32-redundancy-and-singularities#Strategy 3: singularity avoidance|Singularity avoidance]]
    - [[mechatronics/32-redundancy-and-singularities#The tutorial questions|The tutorial questions]]
-   - [[mechatronics/32-redundancy-and-singularities#Terms used for redundancy and singularity|Terms used for redundancy and singularity]]
 4. **[[mechatronics/33-manipulator-performance-evaluation|Manipulator performance evaluation]]**
    - [[mechatronics/33-manipulator-performance-evaluation#Workspace bounds|Workspace bounds]]
    - [[mechatronics/33-manipulator-performance-evaluation#A single pose is a point, not a volume|A single pose is a point, not a volume]]
@@ -65,7 +62,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
 5. **[[mechatronics/33-manipulator-performance-evaluation|Manipulator optimisation]]**
    - [[mechatronics/33-manipulator-performance-evaluation#A task-based index and error propagation|A task-based index]]
    - [[mechatronics/33-manipulator-performance-evaluation#Using the indices to improve a design|Using the indices to improve a design]]
-   - [[mechatronics/33-manipulator-performance-evaluation#Terms used in performance evaluation|Terms used in performance evaluation]]
 6. **[[mechatronics/34-parallel-manipulators|Kinematics of parallel manipulators]]**
    - [[mechatronics/34-parallel-manipulators#What changes from serial to parallel|Serial against parallel]]
    - [[mechatronics/34-parallel-manipulators#The course's three-legged model|The course's three-legged model]]
@@ -79,7 +75,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/34-parallel-manipulators#Exam Q4: the joint velocities|Exam Q4: the joint velocities]]
    - [[mechatronics/34-parallel-manipulators#Tutorial Q3: moving to a new target|Tutorial Q3: moving to a new target]]
    - [[mechatronics/34-parallel-manipulators#The two types of singularity|The two types of singularity]]
-   - [[mechatronics/34-parallel-manipulators#Terms used for parallel manipulators|Terms used for parallel manipulators]]
 7. **[[mechatronics/35-robot-dynamics|Dynamics of parallel manipulators]]**
    - [[mechatronics/35-robot-dynamics#The Newton–Euler method|The Newton–Euler method]]
    - [[mechatronics/35-robot-dynamics#The Lagrangian method|The Lagrangian method]]
@@ -94,7 +89,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/35-robot-dynamics#Torques to hold a load: τ = JᵀF|Torques to hold a load]]
    - [[mechatronics/35-robot-dynamics#The appendix code|The appendix code]]
    - [[mechatronics/35-robot-dynamics#Why dynamics is hard in practice|Why dynamics is hard in practice]]
-   - [[mechatronics/35-robot-dynamics#Terms used in dynamics|Terms used in dynamics]]
 8. **[[mechatronics/36-multi-fingered-grasping|Multi-fingered hand grasping]]**
    - [[mechatronics/36-multi-fingered-grasping#Friction: why squeezing holds things up|Friction]]
    - [[mechatronics/36-multi-fingered-grasping#Equilibrium of the grasped object|Equilibrium of the grasped object]]
@@ -105,7 +99,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
 9. **[[mechatronics/36-multi-fingered-grasping|Multi-fingered manipulation]]**
    - [[mechatronics/36-multi-fingered-grasping#Tutorials Q4 and Q5: grasp quality|Grasp quality]]
    - [[mechatronics/36-multi-fingered-grasping#Dexterity: finger placement and force distribution|Dexterity]]
-   - [[mechatronics/36-multi-fingered-grasping#Terms used in grasping|Terms used in grasping]]
 10. **[[mechatronics/37-compliant-motion-and-obstacle-avoidance|Obstacle avoidance]]**
    - [[mechatronics/37-compliant-motion-and-obstacle-avoidance#Step 2: potential fields|Potential fields]]
    - [[mechatronics/37-compliant-motion-and-obstacle-avoidance#Step 3: the potential at a point|Step 3: the potential at a point]]
@@ -116,7 +109,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/37-compliant-motion-and-obstacle-avoidance#Constrained optimisation for joint and workspace limits|Constrained optimisation]]
 12. **[[mechatronics/37-compliant-motion-and-obstacle-avoidance|Robot compliant motion]]**
    - [[mechatronics/37-compliant-motion-and-obstacle-avoidance#Compliance: a robot that gives|Compliance]]
-   - [[mechatronics/37-compliant-motion-and-obstacle-avoidance#Terms used in constrained motion|Terms used in constrained motion]]
 
 ## About this page
 

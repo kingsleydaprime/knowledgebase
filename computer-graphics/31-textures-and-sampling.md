@@ -81,7 +81,7 @@ A real 16 × 16 checker, averaged down level by level. By level 2 the fine check
 
 **Generate them with a proper filter.** A box filter is standard; a Kaiser or Lanczos filter is better. **And generate mipmaps in the correct colour space** — averaging sRGB values directly is wrong, and produces mips that are too dark.
 
-### Anisotropic filtering
+### Mipmaps assume a square footprint
 
 **Mipmaps assume the pixel footprint is square. It usually isn't.**
 

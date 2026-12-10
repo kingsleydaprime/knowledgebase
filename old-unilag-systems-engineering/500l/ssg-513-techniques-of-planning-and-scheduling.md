@@ -41,7 +41,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/06-work-breakdown-structure#What a work breakdown structure is|What a WBS is]] *(asked in past papers)*
    - [[planning-and-scheduling/06-work-breakdown-structure#The fence and gate, broken down|The fence and gate, broken down]]
    - [[planning-and-scheduling/06-work-breakdown-structure#What each level of the tree does|What each level does]] *(asked in past papers)*
-   - [[planning-and-scheduling/06-work-breakdown-structure#Terms used in the WBS|Terms used in the WBS]]
    - [[planning-and-scheduling/06-work-breakdown-structure#The WBS dictionary|The WBS dictionary]]
    - [[planning-and-scheduling/06-work-breakdown-structure#Why estimating at the bottom works|Why estimating at the bottom works]]
 3. **[[planning-and-scheduling/08-network-diagrams-1|Scheduling and control models]]**
@@ -104,7 +103,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/13-critical-path-method-1#The forward pass on the diagram|CPM on a node diagram]] *(asked in past papers)*
 6. **[[planning-and-scheduling/22-crashing-1|Optimal schedules]]**
    - [[planning-and-scheduling/22-crashing-1#What crashing is|What crashing is]] *(asked in past papers)*
-   - [[planning-and-scheduling/22-crashing-1#Terms used in crashing|Terms used in crashing]]
    - [[planning-and-scheduling/22-crashing-1#The cost slope|The cost slope]] *(asked in past papers)*
    - [[planning-and-scheduling/22-crashing-1#Why total cost is U-shaped|Why total cost is U-shaped]] *(asked in past papers)*
    - [[planning-and-scheduling/22-crashing-1#The time-cost curve|The time-cost curve]]

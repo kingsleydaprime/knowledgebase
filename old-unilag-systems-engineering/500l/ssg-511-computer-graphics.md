@@ -98,7 +98,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-graphics/15-clipping-1#Cohen–Sutherland step 1: region codes|Cohen–Sutherland step 1: region codes]]
    - [[computer-graphics/15-clipping-1#Cohen–Sutherland step 2: the loop|Cohen–Sutherland step 2: the loop]]
    - [[computer-graphics/15-clipping-1#Cohen–Sutherland: intersection formulas|Cohen–Sutherland: intersection formulas]]
-   - [[computer-graphics/15-clipping-1#Cohen–Sutherland worked: window x in 2, 8, y in 2, 6|Cohen–Sutherland worked examples]] (3): start at the first and work through all 3
+   - [[computer-graphics/15-clipping-1#Cohen–Sutherland worked: window x from 2 to 8, y from 2 to 6|Cohen–Sutherland worked examples]] (3): start at the first and work through all 3
    - [[computer-graphics/16-clipping-2#2. Liang–Barsky|Clipping: Liang–Barsky]] *(asked in past papers)*
    - [[computer-graphics/16-clipping-2#Liang–Barsky: what $p_k$ tells you|Liang–Barsky: what $p_k$ tells you]]
    - [[computer-graphics/16-clipping-2#Liang–Barsky: the steps|Liang–Barsky: the steps]]
@@ -151,7 +151,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
 8. **[[computer-graphics/19-curves-1|Surface modelling]]**
    - [[computer-graphics/19-curves-1#What Bézier curves are|Bézier curves]] *(asked in past papers)*
    - [[computer-graphics/19-curves-1#The five parts of curves|The five parts of curves]]
-   - [[computer-graphics/19-curves-1#Terms used in curves|Terms used in curves]]
    - [[computer-graphics/19-curves-1#From a line to a curve|From a line to a curve]]
    - [[computer-graphics/19-curves-1#A nice way to see it: three line steps|A nice way to see it: three line steps]]
    - [[computer-graphics/19-curves-1#The three steps, with numbers|The three steps, with numbers]]

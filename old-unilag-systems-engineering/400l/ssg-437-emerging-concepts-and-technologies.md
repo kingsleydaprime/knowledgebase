@@ -5,7 +5,7 @@ kind: guide
 
 # SSG 437: Emerging Concepts and Technologies
 
-**This page lists every topic in SSG 437's course outline, and each topic links to the lesson that teaches it.**
+**This page is the contents of SSG 437: every topic in the course outline, the lessons that teach it, and every part of each lesson you read.**
 
 - **Level:** 400 Level, first semester
 - **Units:** 1
@@ -13,13 +13,15 @@ kind: guide
 
 ## Topics
 
-1. [[emerging-concepts-and-technologies/01-the-history-of-technology|The history of technology]]
-2. [[emerging-concepts-and-technologies/02-lean-manufacturing|The founding concepts of lean manufacturing]]
-3. [[emerging-concepts-and-technologies/03-space-technology|Space technology fundamentals]]
-4. [[emerging-concepts-and-technologies/04-nanotechnology|Nanotechnology fundamentals]]
+Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
+
+1. **[[emerging-concepts-and-technologies/01-the-history-of-technology|The history of technology]]** *(Coming soon)*
+2. **[[emerging-concepts-and-technologies/02-lean-manufacturing|The founding concepts of lean manufacturing]]** *(Coming soon)*
+3. **[[emerging-concepts-and-technologies/03-space-technology|Space technology fundamentals]]** *(Coming soon)*
+4. **[[emerging-concepts-and-technologies/04-nanotechnology|Nanotechnology fundamentals]]** *(Coming soon)*
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet. A topic whose lesson is still *Coming soon* gets its parts listed once the lesson is written.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

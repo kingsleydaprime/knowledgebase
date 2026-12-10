@@ -108,7 +108,7 @@ With slope $m = \frac{y_1 - y_0}{x_1 - x_0}$, taking an outside end point:
 | Right | $x = x_{max}$ | $y = y_1 + m(x_{max} - x_1)$ |
 | Left | $x = x_{min}$ | $y = y_1 + m(x_{min} - x_1)$ |
 
-## Cohen–Sutherland worked: window x in [2, 8], y in [2, 6]
+## Cohen–Sutherland worked: window x from 2 to 8, y from 2 to 6
 <!-- bite: 05f0e785-01b7-4921-8bdf-de8dd9aa08ad -->
 
 | Line | Start code | End code | Test | Result |

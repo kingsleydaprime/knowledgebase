@@ -5,7 +5,7 @@ kind: guide
 
 # GEG 128: Engineering Calculus II
 
-**This page lists every topic in GEG 128's course outline, and each topic links to the lesson that teaches it.**
+**This page is the contents of GEG 128: every topic in the course outline, the lessons that teach it, and every part of each lesson you read.**
 
 - **Level:** 100 Level, second semester
 - **Units:** 2
@@ -13,19 +13,47 @@ kind: guide
 
 ## Topics
 
-1. [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts|The definite integral]]
-2. [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts|The fundamental theorems of integral calculus]]
-3. [[mathematics/06-calculus/03-calculus-2/02-partial-fractions|Techniques of integration]]
-4. [[mathematics/06-calculus/03-calculus-2/03-applications|Areas, volumes and arc lengths]]
-5. [[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods|Change of variables and special methods of integration]]
-6. [[mathematics/06-calculus/03-calculus-2/05-improper-integrals|Improper integrals]]
-7. [[mathematics/06-calculus/03-calculus-2/06-reduction-formulae|Reduction formulae]]
-8. [[mathematics/06-calculus/03-calculus-2/07-mean-value-theorems-for-integrals|Mean value theorems for integrals]]
-9. [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules|Numerical techniques for definite integrals]]
-10. [[statics/07-moments-of-inertia|Radius of gyration and moment of inertia]]
+Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
+
+1. **[[mathematics/06-calculus/03-calculus-2/01-integration-by-parts|The definite integral]]**
+   - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#1. Two definitions that turn out to agree|1. Two definitions that turn out to agree]]
+2. **[[mathematics/06-calculus/03-calculus-2/01-integration-by-parts|The fundamental theorems of integral calculus]]**
+   - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#2. The Fundamental Theorem|2. The Fundamental Theorem]]
+   - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#3. The basic antiderivatives|3. The basic antiderivatives]]
+   - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#4. Why integration is harder than differentiation|4. Why integration is harder than differentiation]]
+   - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#5. Integration by parts|5. Integration by parts]]
+   - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#6. Practice — problems|6. Practice — problems]]
+3. **[[mathematics/06-calculus/03-calculus-2/02-partial-fractions|Techniques of integration]]**
+   - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#1. The problem|1. The problem]]
+   - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#2. Distinct linear factors|2. Distinct linear factors]]
+   - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#3. The three cases|3. The three cases]]
+   - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#4. Improper fractions must be divided first|4. Improper fractions must be divided first]]
+   - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#5. Practice — problems|5. Practice — problems]]
+4. **[[mathematics/06-calculus/03-calculus-2/03-applications|Areas, volumes and arc lengths]]**
+   - [[mathematics/06-calculus/03-calculus-2/03-applications#1. The pattern behind every application|1. The pattern behind every application]]
+   - [[mathematics/06-calculus/03-calculus-2/03-applications#2. Area between curves|2. Area between curves]]
+   - [[mathematics/06-calculus/03-calculus-2/03-applications#3. Volumes of revolution|3. Volumes of revolution]]
+   - [[mathematics/06-calculus/03-calculus-2/03-applications#4. Arc length|4. Arc length]]
+   - [[mathematics/06-calculus/03-calculus-2/03-applications#5. Average value|5. Average value]]
+   - [[mathematics/06-calculus/03-calculus-2/03-applications#6. Probability|6. Probability]]
+   - [[mathematics/06-calculus/03-calculus-2/03-applications#7. Practice — problems|7. Practice — problems]]
+5. **[[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods|Change of variables and special methods of integration]]** *(Coming soon)*
+6. **[[mathematics/06-calculus/03-calculus-2/05-improper-integrals|Improper integrals]]** *(Coming soon)*
+7. **[[mathematics/06-calculus/03-calculus-2/06-reduction-formulae|Reduction formulae]]** *(Coming soon)*
+8. **[[mathematics/06-calculus/03-calculus-2/07-mean-value-theorems-for-integrals|Mean value theorems for integrals]]** *(Coming soon)*
+9. **[[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules|Numerical techniques for definite integrals]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Why|Why]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Newton–Cotes rules|Newton–Cotes rules]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Gaussian quadrature|Gaussian quadrature]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Adaptive quadrature|Adaptive quadrature]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Special cases|Special cases]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Monte Carlo|Monte Carlo]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Numerical differentiation, briefly|Numerical differentiation, briefly]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Practical notes|Practical notes]]
+10. **[[statics/07-moments-of-inertia|Radius of gyration and moment of inertia]]** *(Coming soon)*
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet. A topic whose lesson is still *Coming soon* gets its parts listed once the lesson is written.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

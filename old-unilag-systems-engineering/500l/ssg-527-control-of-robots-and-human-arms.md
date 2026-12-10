@@ -22,7 +22,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/29-serial-and-parallel-manipulators#Parallel manipulators: strengths|Parallel manipulators]]
    - [[mechatronics/29-serial-and-parallel-manipulators#Parallel manipulators: challenges|Parallel manipulators: challenges]]
    - [[mechatronics/29-serial-and-parallel-manipulators#Choosing between them|Choosing between them]]
-   - [[mechatronics/29-serial-and-parallel-manipulators#Terms used for manipulators|Terms used for manipulators]]
 2. **[[robotics/03-actuators-and-motion|Robot actuation]]**
    - [[robotics/03-actuators-and-motion#Brushless|Brushed and brushless DC motors]]
    - [[robotics/03-actuators-and-motion#Steppers|Steppers]]
