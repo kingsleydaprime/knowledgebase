@@ -1,0 +1,58 @@
+<svg role="img" width="473pt" height="373pt"
+ viewBox="0.00 0.00 473.00 373.00" xmlns="http://www.w3.org/2000/svg">
+<title>One call to GetDish from the outside in: the 10-minute name cache, then the breaker, then up to 3 attempts, each with a 300 ms deadline; if all fail, the name is null and the text is worded without it; retries inside the breaker count as one failure, outside they would count as three</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 354.82)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-354.82 455.1,-354.82 455.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M379.1,-336.82C379.1,-336.82 216.5,-336.82 216.5,-336.82 210.5,-336.82 204.5,-330.82 204.5,-324.82 204.5,-324.82 204.5,-311.74 204.5,-311.74 204.5,-305.74 210.5,-299.74 216.5,-299.74 216.5,-299.74 379.1,-299.74 379.1,-299.74 385.1,-299.74 391.1,-305.74 391.1,-311.74 391.1,-311.74 391.1,-324.82 391.1,-324.82 391.1,-330.82 385.1,-336.82 379.1,-336.82"/>
+<text xml:space="preserve" text-anchor="middle" x="297.8" y="-319.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">10&#45;minute dish&#45;name cache</text>
+<text xml:space="preserve" text-anchor="middle" x="297.8" y="-305.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">hit: no call at all</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M386.23,-256.49C386.23,-256.49 209.38,-256.49 209.38,-256.49 203.38,-256.49 197.38,-250.49 197.38,-244.49 197.38,-244.49 197.38,-231.41 197.38,-231.41 197.38,-225.41 203.38,-219.41 209.38,-219.41 209.38,-219.41 386.23,-219.41 386.23,-219.41 392.23,-219.41 398.23,-225.41 398.23,-231.41 398.23,-231.41 398.23,-244.49 398.23,-244.49 398.23,-250.49 392.23,-256.49 386.23,-256.49"/>
+<text xml:space="preserve" text-anchor="middle" x="297.8" y="-239.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">breaker.run(...)</text>
+<text xml:space="preserve" text-anchor="middle" x="297.8" y="-225.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one failed message = 1 failure</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M297.8,-299.11C297.8,-289.42 297.8,-277.3 297.8,-266.48"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="300.6,-266.53 297.8,-258.53 295,-266.53 300.6,-266.53"/>
+<text xml:space="preserve" text-anchor="middle" x="308.68" y="-273.29" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">miss</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M237.6,-176.16C237.6,-176.16 12,-176.16 12,-176.16 6,-176.16 0,-170.16 0,-164.16 0,-164.16 0,-151.08 0,-151.08 0,-145.08 6,-139.08 12,-139.08 12,-139.08 237.6,-139.08 237.6,-139.08 243.6,-139.08 249.6,-145.08 249.6,-151.08 249.6,-151.08 249.6,-164.16 249.6,-164.16 249.6,-170.16 243.6,-176.16 237.6,-176.16"/>
+<text xml:space="preserve" text-anchor="middle" x="124.8" y="-158.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">withRetry: up to 3 attempts</text>
+<text xml:space="preserve" text-anchor="middle" x="124.8" y="-145.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(outside the breaker they&#39;d count as 3)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M257.68,-218.78C232.46,-207.36 199.77,-192.56 173.13,-180.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="174.53,-178.06 166.09,-177.31 172.22,-183.16 174.53,-178.06"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M425.1,-176.16C425.1,-176.16 286.5,-176.16 286.5,-176.16 280.5,-176.16 274.5,-170.16 274.5,-164.16 274.5,-164.16 274.5,-151.08 274.5,-151.08 274.5,-145.08 280.5,-139.08 286.5,-139.08 286.5,-139.08 425.1,-139.08 425.1,-139.08 431.1,-139.08 437.1,-145.08 437.1,-151.08 437.1,-151.08 437.1,-164.16 437.1,-164.16 437.1,-170.16 431.1,-176.16 425.1,-176.16"/>
+<text xml:space="preserve" text-anchor="middle" x="355.8" y="-158.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">all failed: name = null</text>
+<text xml:space="preserve" text-anchor="middle" x="355.8" y="-145.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">&quot;Your order 42 is ready&quot;</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M311.25,-218.78C318.87,-208.5 328.51,-195.48 336.87,-184.18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="339.01,-186 341.52,-177.91 334.51,-182.67 339.01,-186"/>
+<text xml:space="preserve" text-anchor="middle" x="339.65" y="-192.96" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">fails</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M220.72,-106.08C220.72,-106.08 28.88,-106.08 28.88,-106.08 22.88,-106.08 16.88,-100.08 16.88,-94.08 16.88,-94.08 16.88,-81 16.88,-81 16.88,-75 22.88,-69 28.88,-69 28.88,-69 220.72,-69 220.72,-69 226.72,-69 232.72,-75 232.72,-81 232.72,-81 232.72,-94.08 232.72,-94.08 232.72,-100.08 226.72,-106.08 220.72,-106.08"/>
+<text xml:space="preserve" text-anchor="middle" x="124.8" y="-88.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">unary(GetDish, 300 ms deadline,</text>
+<text xml:space="preserve" text-anchor="middle" x="124.8" y="-75.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">service token)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M124.8,-138.73C124.8,-131.75 124.8,-123.59 124.8,-115.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="127.6,-116.06 124.8,-108.06 122,-116.06 127.6,-116.06"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M145.35,-36C145.35,-36 104.25,-36 104.25,-36 98.25,-36 92.25,-30 92.25,-24 92.25,-24 92.25,-12 92.25,-12 92.25,-6 98.25,0 104.25,0 104.25,0 145.35,0 145.35,0 151.35,0 157.35,-6 157.35,-12 157.35,-12 157.35,-24 157.35,-24 157.35,-30 151.35,-36 145.35,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="124.8" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the API</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M124.8,-68.44C124.8,-61.41 124.8,-53.21 124.8,-45.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="127.6,-45.73 124.8,-37.73 122,-45.73 127.6,-45.73"/>
+</g>
+</g>
+</svg>

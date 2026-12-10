@@ -1,0 +1,40 @@
+<svg role="img" width="363pt" height="294pt"
+ viewBox="0.00 0.00 363.00 294.00" xmlns="http://www.w3.org/2000/svg">
+<title>A log call with an order id, a result, an authorization header, a password and an email; the line that comes out is JSON with level, time, service and reqId added, the id and result kept, and the three secrets and personal details replaced with [hidden]</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 275.82)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-275.82 344.85,-275.82 344.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M272.48,-257.82C272.48,-257.82 54.38,-257.82 54.38,-257.82 48.38,-257.82 42.38,-251.82 42.38,-245.82 42.38,-245.82 42.38,-232.74 42.38,-232.74 42.38,-226.74 48.38,-220.74 54.38,-220.74 54.38,-220.74 272.48,-220.74 272.48,-220.74 278.48,-220.74 284.48,-226.74 284.48,-232.74 284.48,-232.74 284.48,-245.82 284.48,-245.82 284.48,-251.82 278.48,-257.82 272.48,-257.82"/>
+<text xml:space="preserve" text-anchor="middle" x="163.43" y="-240.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">req.log.info({ orderId: 42, result: paid,</text>
+<text xml:space="preserve" text-anchor="middle" x="163.43" y="-226.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">authorization, password, email })</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M249.6,-188.74C249.6,-188.74 77.25,-188.74 77.25,-188.74 71.25,-188.74 65.25,-182.74 65.25,-176.74 65.25,-176.74 65.25,-163.66 65.25,-163.66 65.25,-157.66 71.25,-151.66 77.25,-151.66 77.25,-151.66 249.6,-151.66 249.6,-151.66 255.6,-151.66 261.6,-157.66 261.6,-163.66 261.6,-163.66 261.6,-176.74 261.6,-176.74 261.6,-182.74 255.6,-188.74 249.6,-188.74"/>
+<text xml:space="preserve" text-anchor="middle" x="163.43" y="-171.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">createLogger(&quot;api&quot;)</text>
+<text xml:space="preserve" text-anchor="middle" x="163.43" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">base: service, isoTime, redact</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M163.43,-220.3C163.43,-213.54 163.43,-205.68 163.43,-198.27"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="166.23,-198.74 163.43,-190.74 160.63,-198.74 166.23,-198.74"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M314.85,-119.66C314.85,-119.66 12,-119.66 12,-119.66 6,-119.66 0,-113.66 0,-107.66 0,-107.66 0,-81.08 0,-81.08 0,-75.08 6,-69.08 12,-69.08 12,-69.08 314.85,-69.08 314.85,-69.08 320.85,-69.08 326.85,-75.08 326.85,-81.08 326.85,-81.08 326.85,-107.66 326.85,-107.66 326.85,-113.66 320.85,-119.66 314.85,-119.66"/>
+<text xml:space="preserve" text-anchor="middle" x="163.43" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">{&quot;level&quot;:30, &quot;time&quot;:..., &quot;service&quot;:&quot;api&quot;, &quot;reqId&quot;:&quot;9f1c...&quot;,</text>
+<text xml:space="preserve" text-anchor="middle" x="163.43" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">&quot;orderId&quot;:&quot;42&quot;, &quot;result&quot;:&quot;paid&quot;,</text>
+<text xml:space="preserve" text-anchor="middle" x="163.43" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">authorization, password, email: &quot;[hidden]&quot;}</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M163.43,-151.33C163.43,-144.73 163.43,-137.01 163.43,-129.45"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="166.23,-129.56 163.43,-121.56 160.63,-129.56 166.23,-129.56"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M231.23,-37.08C231.23,-37.08 95.62,-37.08 95.62,-37.08 89.62,-37.08 83.63,-31.08 83.63,-25.08 83.63,-25.08 83.63,-12 83.63,-12 83.63,-6 89.63,0 95.63,0 95.63,0 231.23,0 231.23,0 237.23,0 243.23,-6 243.23,-12 243.23,-12 243.23,-25.08 243.23,-25.08 243.23,-31.08 237.23,-37.08 231.23,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="163.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">standard output</text>
+<text xml:space="preserve" text-anchor="middle" x="163.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(the platform collects it)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M163.43,-68.79C163.43,-61.75 163.43,-54.04 163.43,-46.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="166.23,-46.99 163.43,-38.99 160.63,-46.99 166.23,-46.99"/>
+</g>
+</g>
+</svg>

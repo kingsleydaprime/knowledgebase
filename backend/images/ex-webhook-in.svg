@@ -1,0 +1,76 @@
+<svg role="img" width="546pt" height="455pt"
+ viewBox="0.00 0.00 546.00 455.00" xmlns="http://www.w3.org/2000/svg">
+<title>Receiving a Paystack webhook: read the raw bytes, check the HMAC-SHA512 signature (else 401), parse it, skip an event already recorded, settle the payment (amount and currency checked, conditional UPDATE), record the event, answer 200</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 437.32)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-437.32 527.6,-437.32 527.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M175.35,-419.32C175.35,-419.32 12,-419.32 12,-419.32 6,-419.32 0,-413.32 0,-407.32 0,-407.32 0,-394.24 0,-394.24 0,-388.24 6,-382.24 12,-382.24 12,-382.24 175.35,-382.24 175.35,-382.24 181.35,-382.24 187.35,-388.24 187.35,-394.24 187.35,-394.24 187.35,-407.32 187.35,-407.32 187.35,-413.32 181.35,-419.32 175.35,-419.32"/>
+<text xml:space="preserve" text-anchor="middle" x="93.68" y="-401.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST /webhooks/paystack</text>
+<text xml:space="preserve" text-anchor="middle" x="93.68" y="-388.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">express.raw: the exact bytes</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M175.35,-349.24C175.35,-349.24 12,-349.24 12,-349.24 6,-349.24 0,-343.24 0,-337.24 0,-337.24 0,-324.16 0,-324.16 0,-318.16 6,-312.16 12,-312.16 12,-312.16 175.35,-312.16 175.35,-312.16 181.35,-312.16 187.35,-318.16 187.35,-324.16 187.35,-324.16 187.35,-337.24 187.35,-337.24 187.35,-343.24 181.35,-349.24 175.35,-349.24"/>
+<text xml:space="preserve" text-anchor="middle" x="93.68" y="-331.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">HMAC&#45;SHA512(secret, raw)</text>
+<text xml:space="preserve" text-anchor="middle" x="93.68" y="-318.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">== x&#45;paystack&#45;signature?</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M93.68,-381.89C93.68,-374.91 93.68,-366.75 93.68,-359.06"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="96.48,-359.22 93.68,-351.22 90.88,-359.22 96.48,-359.22"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M125.1,-268.91C125.1,-268.91 20.25,-268.91 20.25,-268.91 14.25,-268.91 8.25,-262.91 8.25,-256.91 8.25,-256.91 8.25,-244.91 8.25,-244.91 8.25,-238.91 14.25,-232.91 20.25,-232.91 20.25,-232.91 125.1,-232.91 125.1,-232.91 131.1,-232.91 137.1,-238.91 137.1,-244.91 137.1,-244.91 137.1,-256.91 137.1,-256.91 137.1,-262.91 131.1,-268.91 125.1,-268.91"/>
+<text xml:space="preserve" text-anchor="middle" x="72.68" y="-245.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">401 bad signature</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M88.8,-311.66C86.14,-301.8 82.8,-289.4 79.84,-278.46"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="82.56,-277.77 77.77,-270.78 77.15,-279.23 82.56,-277.77"/>
+<text xml:space="preserve" text-anchor="middle" x="90.43" y="-285.71" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M315.48,-268.91C315.48,-268.91 173.88,-268.91 173.88,-268.91 167.88,-268.91 161.88,-262.91 161.88,-256.91 161.88,-256.91 161.88,-244.91 161.88,-244.91 161.88,-238.91 167.88,-232.91 173.88,-232.91 173.88,-232.91 315.48,-232.91 315.48,-232.91 321.48,-232.91 327.48,-238.91 327.48,-244.91 327.48,-244.91 327.48,-256.91 327.48,-256.91 327.48,-262.91 321.48,-268.91 315.48,-268.91"/>
+<text xml:space="preserve" text-anchor="middle" x="244.68" y="-245.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">event already recorded?</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M128.7,-311.66C150.66,-300.35 179.1,-285.69 202.32,-273.73"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="203.45,-276.3 209.28,-270.15 200.88,-271.32 203.45,-276.3"/>
+<text xml:space="preserve" text-anchor="middle" x="186.47" y="-285.71" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node5" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M233.1,-182.37C233.1,-182.37 128.25,-182.37 128.25,-182.37 122.25,-182.37 116.25,-176.37 116.25,-170.37 116.25,-170.37 116.25,-158.37 116.25,-158.37 116.25,-152.37 122.25,-146.37 128.25,-146.37 128.25,-146.37 233.1,-146.37 233.1,-146.37 239.1,-146.37 245.1,-152.37 245.1,-158.37 245.1,-158.37 245.1,-170.37 245.1,-170.37 245.1,-176.37 239.1,-182.37 233.1,-182.37"/>
+<text xml:space="preserve" text-anchor="middle" x="180.68" y="-158.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200, nothing to do</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M231.41,-232.39C222.23,-220.26 209.87,-203.94 199.65,-190.44"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="201.89,-188.76 194.83,-184.07 197.43,-192.14 201.89,-188.76"/>
+<text xml:space="preserve" text-anchor="middle" x="226.66" y="-206.46" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M497.6,-189.66C497.6,-189.66 281.75,-189.66 281.75,-189.66 275.75,-189.66 269.75,-183.66 269.75,-177.66 269.75,-177.66 269.75,-151.08 269.75,-151.08 269.75,-145.08 275.75,-139.08 281.75,-139.08 281.75,-139.08 497.6,-139.08 497.6,-139.08 503.6,-139.08 509.6,-145.08 509.6,-151.08 509.6,-151.08 509.6,-177.66 509.6,-177.66 509.6,-183.66 503.6,-189.66 497.6,-189.66"/>
+<text xml:space="preserve" text-anchor="middle" x="389.68" y="-172.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">settle(reference)</text>
+<text xml:space="preserve" text-anchor="middle" x="389.68" y="-158.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">amount + currency checked</text>
+<text xml:space="preserve" text-anchor="middle" x="389.68" y="-145.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UPDATE ... WHERE status = &#39;started&#39;</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M274.72,-232.39C293.25,-221.59 317.51,-207.45 338.96,-194.94"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="340.21,-197.45 345.71,-191 337.39,-192.61 340.21,-197.45"/>
+<text xml:space="preserve" text-anchor="middle" x="323.18" y="-206.46" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M436.48,-106.08C436.48,-106.08 342.88,-106.08 342.88,-106.08 336.88,-106.08 330.88,-100.08 330.88,-94.08 330.88,-94.08 330.88,-81 330.88,-81 330.88,-75 336.88,-69 342.88,-69 342.88,-69 436.48,-69 436.48,-69 442.48,-69 448.48,-75 448.48,-81 448.48,-81 448.48,-94.08 448.48,-94.08 448.48,-100.08 442.48,-106.08 436.48,-106.08"/>
+<text xml:space="preserve" text-anchor="middle" x="389.68" y="-88.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">record the event</text>
+<text xml:space="preserve" text-anchor="middle" x="389.68" y="-75.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(after the work)</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M389.68,-138.45C389.68,-131.32 389.68,-123.5 389.68,-116.22"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="392.48,-116.24 389.68,-108.24 386.88,-116.24 392.48,-116.24"/>
+</g>
+<g id="node8" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M404.68,-36C404.68,-36 374.68,-36 374.68,-36 368.68,-36 362.68,-30 362.68,-24 362.68,-24 362.68,-12 362.68,-12 362.68,-6 368.68,0 374.68,0 374.68,0 404.68,0 404.68,0 410.68,0 416.68,-6 416.68,-12 416.68,-12 416.68,-24 416.68,-24 416.68,-30 410.68,-36 404.68,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="389.68" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M389.68,-68.44C389.68,-61.41 389.68,-53.21 389.68,-45.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="392.48,-45.73 389.68,-37.73 386.88,-45.73 392.48,-45.73"/>
+</g>
+</g>
+</svg>

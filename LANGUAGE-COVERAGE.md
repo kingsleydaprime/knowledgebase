@@ -10,9 +10,9 @@
 
 <!-- COVERAGE:START -->
 
-**41 of 693 single-language lessons have a companion.**
+**41 of 709 single-language lessons have a companion.**
 
-By area: backend 274 · dsa 67 · machine-learning 43 · game-development 41 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · programming-language-theory 2 · research 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1
+By area: backend 290 · dsa 67 · machine-learning 43 · game-development 41 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · programming-language-theory 2 · research 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1
 
 | Priority | Lesson | Written in | Companion |
 |---|---|---|---|
@@ -292,18 +292,34 @@ By area: backend 274 · dsa 67 · machine-learning 43 · game-development 41 · 
 | other | [[backend/frameworks/express/15-idempotency-2\|backend/frameworks/express/15-idempotency-2]] | TS/JS | — |
 | other | [[backend/frameworks/express/16-testing-1\|backend/frameworks/express/16-testing-1]] | TS/JS | — |
 | other | [[backend/frameworks/express/16-testing-2\|backend/frameworks/express/16-testing-2]] | TS/JS | — |
-| other | [[backend/frameworks/express/17-payments-and-webhooks\|backend/frameworks/express/17-payments-and-webhooks]] | TS/JS | — |
-| other | [[backend/frameworks/express/18-background-jobs\|backend/frameworks/express/18-background-jobs]] | TS/JS | — |
-| other | [[backend/frameworks/express/19-caching\|backend/frameworks/express/19-caching]] | TS/JS | — |
-| other | [[backend/frameworks/express/20-real-time\|backend/frameworks/express/20-real-time]] | TS/JS | — |
-| other | [[backend/frameworks/express/21-graphql\|backend/frameworks/express/21-graphql]] | TS/JS | — |
-| other | [[backend/frameworks/express/22-grpc\|backend/frameworks/express/22-grpc]] | TS/JS | — |
-| other | [[backend/frameworks/express/23-mcp-server\|backend/frameworks/express/23-mcp-server]] | TS/JS | — |
-| other | [[backend/frameworks/express/24-mcp-in-production\|backend/frameworks/express/24-mcp-in-production]] | TS/JS | — |
-| other | [[backend/frameworks/express/25-splitting-out-a-microservice\|backend/frameworks/express/25-splitting-out-a-microservice]] | TS/JS | — |
-| other | [[backend/frameworks/express/26-calling-services-safely\|backend/frameworks/express/26-calling-services-safely]] | TS/JS | — |
-| other | [[backend/frameworks/express/27-observability\|backend/frameworks/express/27-observability]] | TS/JS | — |
-| other | [[backend/frameworks/express/28-production-config-and-docker\|backend/frameworks/express/28-production-config-and-docker]] | TS/JS | — |
+| other | [[backend/frameworks/express/17-payments-and-webhooks-1\|backend/frameworks/express/17-payments-and-webhooks-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/17-payments-and-webhooks-2\|backend/frameworks/express/17-payments-and-webhooks-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/17-payments-and-webhooks-3\|backend/frameworks/express/17-payments-and-webhooks-3]] | TS/JS | — |
+| other | [[backend/frameworks/express/18-background-jobs-1\|backend/frameworks/express/18-background-jobs-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/18-background-jobs-2\|backend/frameworks/express/18-background-jobs-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/19-caching-1\|backend/frameworks/express/19-caching-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/19-caching-2\|backend/frameworks/express/19-caching-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/20-real-time-1\|backend/frameworks/express/20-real-time-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/20-real-time-2\|backend/frameworks/express/20-real-time-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/21-graphql-1\|backend/frameworks/express/21-graphql-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/21-graphql-2\|backend/frameworks/express/21-graphql-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/22-grpc-1\|backend/frameworks/express/22-grpc-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/22-grpc-2\|backend/frameworks/express/22-grpc-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/23-mcp-server-1\|backend/frameworks/express/23-mcp-server-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/23-mcp-server-2\|backend/frameworks/express/23-mcp-server-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/24-mcp-in-production-1\|backend/frameworks/express/24-mcp-in-production-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/24-mcp-in-production-2\|backend/frameworks/express/24-mcp-in-production-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/24-mcp-in-production-3\|backend/frameworks/express/24-mcp-in-production-3]] | TS/JS | — |
+| other | [[backend/frameworks/express/25-splitting-out-a-microservice-1\|backend/frameworks/express/25-splitting-out-a-microservice-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/25-splitting-out-a-microservice-2\|backend/frameworks/express/25-splitting-out-a-microservice-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/25-splitting-out-a-microservice-3\|backend/frameworks/express/25-splitting-out-a-microservice-3]] | TS/JS | — |
+| other | [[backend/frameworks/express/26-calling-services-safely-1\|backend/frameworks/express/26-calling-services-safely-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/26-calling-services-safely-2\|backend/frameworks/express/26-calling-services-safely-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/26-calling-services-safely-3\|backend/frameworks/express/26-calling-services-safely-3]] | TS/JS | — |
+| other | [[backend/frameworks/express/27-observability-1\|backend/frameworks/express/27-observability-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/27-observability-2\|backend/frameworks/express/27-observability-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/27-observability-3\|backend/frameworks/express/27-observability-3]] | TS/JS | — |
+| other | [[backend/frameworks/express/28-production-config-and-docker-1\|backend/frameworks/express/28-production-config-and-docker-1]] | TS/JS | — |
 | other | [[backend/frameworks/fastapi/01-fastapi\|backend/frameworks/fastapi/01-fastapi]] | Python | — |
 | other | [[backend/frameworks/flask/01-flask\|backend/frameworks/flask/01-flask]] | Python | — |
 | other | [[backend/frameworks/gin/01-gin\|backend/frameworks/gin/01-gin]] | Go | — |

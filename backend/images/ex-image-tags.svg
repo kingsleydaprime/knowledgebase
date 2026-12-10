@@ -1,0 +1,44 @@
+<svg role="img" width="709pt" height="77pt"
+ viewBox="0.00 0.00 709.00 77.00" xmlns="http://www.w3.org/2000/svg">
+<title>Three merges, three images tagged a1f, b2c and c3d, all kept; rolling back from c3d means deploying b2c, which still exists; latest only ever points at the newest, so the previous latest is gone</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 58.97)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-58.97 690.65,-58.97 690.65,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M69.6,-40.97C69.6,-40.97 12,-40.97 12,-40.97 6,-40.97 0,-34.97 0,-28.97 0,-28.97 0,-15.89 0,-15.89 0,-9.89 6,-3.89 12,-3.89 12,-3.89 69.6,-3.89 69.6,-3.89 75.6,-3.89 81.6,-9.89 81.6,-15.89 81.6,-15.89 81.6,-28.97 81.6,-28.97 81.6,-34.97 75.6,-40.97 69.6,-40.97"/>
+<text xml:space="preserve" text-anchor="middle" x="40.8" y="-23.58" font-family="Helvetica,Arial,sans-serif" font-size="13.00">merge a1f</text>
+<text xml:space="preserve" text-anchor="middle" x="40.8" y="-10.08" font-family="Helvetica,Arial,sans-serif" font-size="13.00">api:a1f</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M187.2,-40.97C187.2,-40.97 126.6,-40.97 126.6,-40.97 120.6,-40.97 114.6,-34.97 114.6,-28.97 114.6,-28.97 114.6,-15.89 114.6,-15.89 114.6,-9.89 120.6,-3.89 126.6,-3.89 126.6,-3.89 187.2,-3.89 187.2,-3.89 193.2,-3.89 199.2,-9.89 199.2,-15.89 199.2,-15.89 199.2,-28.97 199.2,-28.97 199.2,-34.97 193.2,-40.97 187.2,-40.97"/>
+<text xml:space="preserve" text-anchor="middle" x="156.9" y="-23.58" font-family="Helvetica,Arial,sans-serif" font-size="13.00">merge b2c</text>
+<text xml:space="preserve" text-anchor="middle" x="156.9" y="-10.08" font-family="Helvetica,Arial,sans-serif" font-size="13.00">api:b2c</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M82.03,-22.43C89.34,-22.43 97.05,-22.43 104.62,-22.43"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="104.59,-25.23 112.59,-22.43 104.59,-19.63 104.59,-25.23"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M430.55,-40.97C430.55,-40.97 354.2,-40.97 354.2,-40.97 348.2,-40.97 342.2,-34.97 342.2,-28.97 342.2,-28.97 342.2,-15.89 342.2,-15.89 342.2,-9.89 348.2,-3.89 354.2,-3.89 354.2,-3.89 430.55,-3.89 430.55,-3.89 436.55,-3.89 442.55,-9.89 442.55,-15.89 442.55,-15.89 442.55,-28.97 442.55,-28.97 442.55,-34.97 436.55,-40.97 430.55,-40.97"/>
+<text xml:space="preserve" text-anchor="middle" x="392.37" y="-23.58" font-family="Helvetica,Arial,sans-serif" font-size="13.00">merge c3d</text>
+<text xml:space="preserve" text-anchor="middle" x="392.37" y="-10.08" font-family="Helvetica,Arial,sans-serif" font-size="13.00">api:c3d (bad)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M199.64,-22.43C236.63,-22.43 291.05,-22.43 332.47,-22.43"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="332.38,-25.23 340.38,-22.43 332.38,-19.63 332.38,-25.23"/>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M341.82,-7.91C336.58,-6.79 331.31,-5.85 326.2,-5.18 277.28,1.18 264.01,2 215.2,-5.18 213.15,-5.49 211.08,-5.84 208.99,-6.25"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="208.5,-3.49 201.3,-7.96 209.72,-8.96 208.5,-3.49"/>
+<text xml:space="preserve" text-anchor="middle" x="270.7" y="-5.98" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">roll back: deploy.sh b2c</text>
+</g>
+<g id="node4" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M660.65,-40.97C660.65,-40.97 487.55,-40.97 487.55,-40.97 481.55,-40.97 475.55,-34.97 475.55,-28.97 475.55,-28.97 475.55,-15.89 475.55,-15.89 475.55,-9.89 481.55,-3.89 487.55,-3.89 487.55,-3.89 660.65,-3.89 660.65,-3.89 666.65,-3.89 672.65,-9.89 672.65,-15.89 672.65,-15.89 672.65,-28.97 672.65,-28.97 672.65,-34.97 666.65,-40.97 660.65,-40.97"/>
+<text xml:space="preserve" text-anchor="middle" x="574.1" y="-23.58" font-family="Helvetica,Arial,sans-serif" font-size="13.00">latest: a1f, then b2c, then c3d</text>
+<text xml:space="preserve" text-anchor="middle" x="574.1" y="-10.08" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the previous latest is gone</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="1,5" d="M442.96,-22.43C450.21,-22.43 457.89,-22.43 465.76,-22.43"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="465.56,-25.23 473.56,-22.43 465.56,-19.63 465.56,-25.23"/>
+</g>
+</g>
+</svg>

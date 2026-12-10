@@ -1,0 +1,50 @@
+<svg role="img" width="489pt" height="306pt"
+ viewBox="0.00 0.00 489.00 306.00" xmlns="http://www.w3.org/2000/svg">
+<title>deploy.sh: pull the new tag, up -d so migrate runs first, then check the public /health/ready up to 30 times, 2 s apart; ready within 60 s saves the tag; otherwise start the old tag again and fail the job</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 287.99)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-287.99 471.35,-287.99 471.35,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M295.1,-269.99C295.1,-269.99 144.5,-269.99 144.5,-269.99 138.5,-269.99 132.5,-263.99 132.5,-257.99 132.5,-257.99 132.5,-245.99 132.5,-245.99 132.5,-239.99 138.5,-233.99 144.5,-233.99 144.5,-233.99 295.1,-233.99 295.1,-233.99 301.1,-233.99 307.1,-239.99 307.1,-245.99 307.1,-245.99 307.1,-257.99 307.1,-257.99 307.1,-263.99 301.1,-269.99 295.1,-269.99"/>
+<text xml:space="preserve" text-anchor="middle" x="219.8" y="-246.39" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pull images for NEW_TAG</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M307.48,-200.99C307.48,-200.99 132.12,-200.99 132.12,-200.99 126.12,-200.99 120.12,-194.99 120.12,-188.99 120.12,-188.99 120.12,-162.41 120.12,-162.41 120.12,-156.41 126.12,-150.41 132.12,-150.41 132.12,-150.41 307.48,-150.41 307.48,-150.41 313.48,-150.41 319.48,-156.41 319.48,-162.41 319.48,-162.41 319.48,-188.99 319.48,-188.99 319.48,-194.99 313.48,-200.99 307.48,-200.99"/>
+<text xml:space="preserve" text-anchor="middle" x="219.8" y="-183.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">compose up &#45;d</text>
+<text xml:space="preserve" text-anchor="middle" x="219.8" y="-170.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">migrate first; a failed migration</text>
+<text xml:space="preserve" text-anchor="middle" x="219.8" y="-156.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">stops the new version starting</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M219.8,-233.38C219.8,-226.61 219.8,-218.63 219.8,-210.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="222.6,-211 219.8,-203 217,-211 222.6,-211"/>
+</g>
+<g id="node3" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M295.85,-117.41C295.85,-117.41 143.75,-117.41 143.75,-117.41 137.75,-117.41 131.75,-111.41 131.75,-105.41 131.75,-105.41 131.75,-92.33 131.75,-92.33 131.75,-86.33 137.75,-80.33 143.75,-80.33 143.75,-80.33 295.85,-80.33 295.85,-80.33 301.85,-80.33 307.85,-86.33 307.85,-92.33 307.85,-92.33 307.85,-105.41 307.85,-105.41 307.85,-111.41 301.85,-117.41 295.85,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="219.8" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">curl https://.../health/ready</text>
+<text xml:space="preserve" text-anchor="middle" x="219.8" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">up to 30 times, 2 s apart</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M219.8,-149.78C219.8,-142.65 219.8,-134.83 219.8,-127.55"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="222.6,-127.57 219.8,-119.57 217,-127.57 222.6,-127.57"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M189.6,-37.08C189.6,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 189.6,0 189.6,0 195.6,0 201.6,-6 201.6,-12 201.6,-12 201.6,-25.08 201.6,-25.08 201.6,-31.08 195.6,-37.08 189.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ready within 60 s:</text>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">save NEW_TAG in .current&#45;tag</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M192.2,-79.7C175.38,-68.63 153.73,-54.38 135.72,-42.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="137.74,-40.5 129.51,-38.44 134.66,-45.18 137.74,-40.5"/>
+<text xml:space="preserve" text-anchor="middle" x="175.67" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M441.35,-37.08C441.35,-37.08 238.25,-37.08 238.25,-37.08 232.25,-37.08 226.25,-31.08 226.25,-25.08 226.25,-25.08 226.25,-12 226.25,-12 226.25,-6 232.25,0 238.25,0 238.25,0 441.35,0 441.35,0 447.35,0 453.35,-6 453.35,-12 453.35,-12 453.35,-25.08 453.35,-25.08 453.35,-31.08 447.35,-37.08 441.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="339.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">never ready: start OLD_TAG again,</text>
+<text xml:space="preserve" text-anchor="middle" x="339.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">exit 1 so the job fails</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M247.63,-79.7C264.6,-68.63 286.43,-54.38 304.59,-42.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="305.68,-45.15 310.85,-38.44 302.62,-40.46 305.68,-45.15"/>
+<text xml:space="preserve" text-anchor="middle" x="292.98" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+</g>
+</g>
+</svg>

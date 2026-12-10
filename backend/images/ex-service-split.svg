@@ -1,0 +1,71 @@
+<svg role="img" width="825pt" height="243pt"
+ viewBox="0.00 0.00 825.00 243.00" xmlns="http://www.w3.org/2000/svg">
+<title>After the split: the API owns orders, payments, customers and the menu in mama_put; notifications owns sent_notifications and preferences in mama_put_notifications; events go one way through a stream, details come back over gRPC, and neither reads the other's database</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 224.82)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-224.82 807.15,-224.82 807.15,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#9ca3af" points="8,-109.82 8,-198.82 341.07,-198.82 341.07,-109.82 8,-109.82"/>
+<text xml:space="preserve" text-anchor="middle" x="174.54" y="-181.52" font-family="Helvetica,Arial,sans-serif" font-size="14.00">api</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#9ca3af" points="427.2,-33.82 427.2,-122.82 781.15,-122.82 781.15,-33.82 427.2,-33.82"/>
+<text xml:space="preserve" text-anchor="middle" x="604.17" y="-105.52" font-family="Helvetica,Arial,sans-serif" font-size="14.00">notifications</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M130.6,-168.11C130.6,-168.11 28,-168.11 28,-168.11 22,-168.11 16,-162.11 16,-156.11 16,-156.11 16,-129.53 16,-129.53 16,-123.53 22,-117.53 28,-117.53 28,-117.53 130.6,-117.53 130.6,-117.53 136.6,-117.53 142.6,-123.53 142.6,-129.53 142.6,-129.53 142.6,-156.11 142.6,-156.11 142.6,-162.11 136.6,-168.11 130.6,-168.11"/>
+<text xml:space="preserve" text-anchor="middle" x="79.3" y="-150.72" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the API</text>
+<text xml:space="preserve" text-anchor="middle" x="79.3" y="-137.22" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders, payments,</text>
+<text xml:space="preserve" text-anchor="middle" x="79.3" y="-123.72" font-family="Helvetica,Arial,sans-serif" font-size="13.00">customers, menu</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M333.07,-163.68C333.07,-166.24 314.28,-168.32 291.15,-168.32 268.02,-168.32 249.22,-166.24 249.22,-163.68 249.22,-163.68 249.22,-121.97 249.22,-121.97 249.22,-119.41 268.02,-117.33 291.15,-117.33 314.28,-117.33 333.07,-119.41 333.07,-121.97 333.07,-121.97 333.07,-163.68 333.07,-163.68"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M333.07,-163.68C333.07,-161.12 314.28,-159.05 291.15,-159.05 268.02,-159.05 249.22,-161.12 249.22,-163.68"/>
+<text xml:space="preserve" text-anchor="middle" x="291.15" y="-143.97" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mama_put</text>
+<text xml:space="preserve" text-anchor="middle" x="291.15" y="-130.47" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(private)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M142.98,-142.82C173.82,-142.82 210.51,-142.82 239.54,-142.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="239.16,-145.62 247.16,-142.82 239.16,-140.02 239.16,-145.62"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M364.2,-92.11C364.2,-92.11 218.1,-92.11 218.1,-92.11 212.1,-92.11 206.1,-86.11 206.1,-80.11 206.1,-80.11 206.1,-53.53 206.1,-53.53 206.1,-47.53 212.1,-41.53 218.1,-41.53 218.1,-41.53 364.2,-41.53 364.2,-41.53 370.2,-41.53 376.2,-47.53 376.2,-53.53 376.2,-53.53 376.2,-80.11 376.2,-80.11 376.2,-86.11 370.2,-92.11 364.2,-92.11"/>
+<text xml:space="preserve" text-anchor="middle" x="291.15" y="-74.72" font-family="Helvetica,Arial,sans-serif" font-size="13.00">events:orders</text>
+<text xml:space="preserve" text-anchor="middle" x="291.15" y="-61.22" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order.paid, order.ready</text>
+<text xml:space="preserve" text-anchor="middle" x="291.15" y="-47.72" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(ids and facts, no emails)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M142.98,-120.12C163.98,-112.52 187.7,-103.93 209.86,-95.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="210.6,-98.61 217.17,-93.25 208.69,-93.35 210.6,-98.61"/>
+<text xml:space="preserve" text-anchor="middle" x="174.35" y="-114.66" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">events</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M526.55,-85.36C526.55,-85.36 447.2,-85.36 447.2,-85.36 441.2,-85.36 435.2,-79.36 435.2,-73.36 435.2,-73.36 435.2,-60.28 435.2,-60.28 435.2,-54.28 441.2,-48.28 447.2,-48.28 447.2,-48.28 526.55,-48.28 526.55,-48.28 532.55,-48.28 538.55,-54.28 538.55,-60.28 538.55,-60.28 538.55,-73.36 538.55,-73.36 538.55,-79.36 532.55,-85.36 526.55,-85.36"/>
+<text xml:space="preserve" text-anchor="middle" x="486.87" y="-67.97" font-family="Helvetica,Arial,sans-serif" font-size="13.00">notifications</text>
+<text xml:space="preserve" text-anchor="middle" x="486.87" y="-54.47" font-family="Helvetica,Arial,sans-serif" font-size="13.00">receipts, texts</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M376.84,-66.82C393.2,-66.82 410.02,-66.82 425.42,-66.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="425.28,-69.62 433.28,-66.82 425.28,-64.02 425.28,-69.62"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M453.05,-47.67C431.89,-36.45 403.34,-23.39 376.2,-17.57 302.28,-1.74 275.98,11.28 206.1,-17.57 161.33,-36.06 124.11,-79.06 102.05,-109.51"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="99.99,-107.57 97.65,-115.72 104.56,-110.81 99.99,-107.57"/>
+<text xml:space="preserve" text-anchor="middle" x="291.15" y="-18.37" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">gRPC: GetContact, GetDish</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#dc2626" stroke-dasharray="1,5" d="M437.2,-85.92C408.3,-97.26 371.71,-111.61 342.52,-123.06"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="341.54,-120.44 335.12,-125.97 343.59,-125.65 341.54,-120.44"/>
+<text xml:space="preserve" text-anchor="middle" x="405.7" y="-103.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">never</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M773.15,-87.68C773.15,-90.24 727.97,-92.32 672.35,-92.32 616.73,-92.32 571.55,-90.24 571.55,-87.68 571.55,-87.68 571.55,-45.97 571.55,-45.97 571.55,-43.41 616.73,-41.33 672.35,-41.33 727.97,-41.33 773.15,-43.41 773.15,-45.97 773.15,-45.97 773.15,-87.68 773.15,-87.68"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M773.15,-87.68C773.15,-85.12 727.97,-83.05 672.35,-83.05 616.73,-83.05 571.55,-85.12 571.55,-87.68"/>
+<text xml:space="preserve" text-anchor="middle" x="672.35" y="-67.97" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mama_put_notifications</text>
+<text xml:space="preserve" text-anchor="middle" x="672.35" y="-54.47" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sent_notifications, preferences</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M538.98,-66.82C546.22,-66.82 553.89,-66.82 561.73,-66.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="561.5,-69.62 569.5,-66.82 561.5,-64.02 561.5,-69.62"/>
+</g>
+</g>
+</svg>

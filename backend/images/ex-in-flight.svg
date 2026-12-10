@@ -1,0 +1,39 @@
+<svg role="img" width="672pt" height="149pt"
+ viewBox="0.00 0.00 672.00 149.00" xmlns="http://www.w3.org/2000/svg">
+<title>The same 100 calls a second: at 5 ms each about half a call is in progress at once; at 4 s each, 400 are, each holding its resources: 800 times as much, from slowness alone</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 130.83)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-130.83 653.8,-130.83 653.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M121.35,-77.29C121.35,-77.29 12,-77.29 12,-77.29 6,-77.29 0,-71.29 0,-65.29 0,-65.29 0,-53.29 0,-53.29 0,-47.29 6,-41.29 12,-41.29 12,-41.29 121.35,-41.29 121.35,-41.29 127.35,-41.29 133.35,-47.29 133.35,-53.29 133.35,-53.29 133.35,-65.29 133.35,-65.29 133.35,-71.29 127.35,-77.29 121.35,-77.29"/>
+<text xml:space="preserve" text-anchor="middle" x="66.67" y="-53.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">100 calls a second</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M392.07,-112.83C392.07,-112.83 209.22,-112.83 209.22,-112.83 203.22,-112.83 197.22,-106.83 197.22,-100.83 197.22,-100.83 197.22,-87.75 197.22,-87.75 197.22,-81.75 203.22,-75.75 209.22,-75.75 209.22,-75.75 392.07,-75.75 392.07,-75.75 398.07,-75.75 404.07,-81.75 404.07,-87.75 404.07,-87.75 404.07,-100.83 404.07,-100.83 404.07,-106.83 398.07,-112.83 392.07,-112.83"/>
+<text xml:space="preserve" text-anchor="middle" x="300.65" y="-95.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5 ms each</text>
+<text xml:space="preserve" text-anchor="middle" x="300.65" y="-81.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">100 x 0.005 s = 0.5 in progress</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M133.84,-69.27C150.68,-71.81 169.25,-74.62 187.69,-77.4"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="187.18,-80.15 195.51,-78.58 188.02,-74.62 187.18,-80.15"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M423.95,-50.58C423.95,-50.58 177.35,-50.58 177.35,-50.58 171.35,-50.58 165.35,-44.58 165.35,-38.58 165.35,-38.58 165.35,-12 165.35,-12 165.35,-6 171.35,0 177.35,0 177.35,0 423.95,0 423.95,0 429.95,0 435.95,-6 435.95,-12 435.95,-12 435.95,-38.58 435.95,-38.58 435.95,-44.58 429.95,-50.58 423.95,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="300.65" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4 s each</text>
+<text xml:space="preserve" text-anchor="middle" x="300.65" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">100 x 4 s = 400 in progress</text>
+<text xml:space="preserve" text-anchor="middle" x="300.65" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">each holding a slot, memory, a connection</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M133.84,-49.59C140.96,-48.55 148.39,-47.46 155.99,-46.35"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="155.98,-49.18 163.49,-45.25 155.17,-43.64 155.98,-49.18"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M623.8,-43.83C623.8,-43.83 479.95,-43.83 479.95,-43.83 473.95,-43.83 467.95,-37.83 467.95,-31.83 467.95,-31.83 467.95,-18.75 467.95,-18.75 467.95,-12.75 473.95,-6.75 479.95,-6.75 479.95,-6.75 623.8,-6.75 623.8,-6.75 629.8,-6.75 635.8,-12.75 635.8,-18.75 635.8,-18.75 635.8,-31.83 635.8,-31.83 635.8,-37.83 629.8,-43.83 623.8,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="551.88" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">800 times the resources,</text>
+<text xml:space="preserve" text-anchor="middle" x="551.88" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">same traffic</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M436.47,-25.29C443.89,-25.29 451.26,-25.29 458.48,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="458.02,-28.09 466.02,-25.29 458.02,-22.49 458.02,-28.09"/>
+</g>
+</g>
+</svg>

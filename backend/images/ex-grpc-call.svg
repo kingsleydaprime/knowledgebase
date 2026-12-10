@@ -1,0 +1,55 @@
+<svg role="img" width="409pt" height="317pt"
+ viewBox="0.00 0.00 409.00 317.00" xmlns="http://www.w3.org/2000/svg">
+<title>One gRPC call: both sides load menu.proto; the notifications service calls GetDish(id 1) with a deadline over 127.0.0.1:50051, the message travels as small binary with field numbers, and the main API's thin handler calls the same menu service</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 299.32)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-299.32 390.6,-299.32 390.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M360.6,-281.32C360.6,-281.32 12,-281.32 12,-281.32 6,-281.32 0,-275.32 0,-269.32 0,-269.32 0,-256.24 0,-256.24 0,-250.24 6,-244.24 12,-244.24 12,-244.24 360.6,-244.24 360.6,-244.24 366.6,-244.24 372.6,-250.24 372.6,-256.24 372.6,-256.24 372.6,-269.32 372.6,-269.32 372.6,-275.32 366.6,-281.32 360.6,-281.32"/>
+<text xml:space="preserve" text-anchor="middle" x="186.3" y="-263.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">proto/mamaput/menu/v1/menu.proto</text>
+<text xml:space="preserve" text-anchor="middle" x="186.3" y="-250.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">service MenuService, message Dish { id = 1; name = 2; ... }</text>
+</g>
+<g id="node2" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M208.98,-200.99C208.98,-200.99 15.62,-200.99 15.62,-200.99 9.62,-200.99 3.63,-194.99 3.63,-188.99 3.63,-188.99 3.63,-162.41 3.63,-162.41 3.63,-156.41 9.63,-150.41 15.63,-150.41 15.63,-150.41 208.98,-150.41 208.98,-150.41 214.98,-150.41 220.98,-156.41 220.98,-162.41 220.98,-162.41 220.98,-188.99 220.98,-188.99 220.98,-194.99 214.98,-200.99 208.98,-200.99"/>
+<text xml:space="preserve" text-anchor="middle" x="112.3" y="-183.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">notifications service</text>
+<text xml:space="preserve" text-anchor="middle" x="112.3" y="-170.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu.client.ts: GetDish({ id: &quot;1&quot; })</text>
+<text xml:space="preserve" text-anchor="middle" x="112.3" y="-156.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">deadline: now + 500 ms</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M170.61,-243.74C161.67,-233.46 150.22,-220.29 139.83,-208.35"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="142.22,-206.84 134.86,-202.64 138,-210.51 142.22,-206.84"/>
+<text xml:space="preserve" text-anchor="middle" x="190.05" y="-217.79" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">loaded at start</text>
+</g>
+<g id="node3" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M325.73,-107.16C325.73,-107.16 112.88,-107.16 112.88,-107.16 106.88,-107.16 100.88,-101.16 100.88,-95.16 100.88,-95.16 100.88,-82.08 100.88,-82.08 100.88,-76.08 106.88,-70.08 112.88,-70.08 112.88,-70.08 325.73,-70.08 325.73,-70.08 331.73,-70.08 337.73,-76.08 337.73,-82.08 337.73,-82.08 337.73,-95.16 337.73,-95.16 337.73,-101.16 331.73,-107.16 325.73,-107.16"/>
+<text xml:space="preserve" text-anchor="middle" x="219.3" y="-89.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">main API: gRPC on 127.0.0.1:50051</text>
+<text xml:space="preserve" text-anchor="middle" x="219.3" y="-76.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu.server.ts handler</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M216.99,-243.66C222.2,-239.25 226.99,-234.09 230.3,-228.24 249.92,-193.54 239.65,-145.93 229.89,-116.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="232.57,-115.68 227.28,-109.05 227.28,-117.53 232.57,-115.68"/>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M90.7,-149.76C85.59,-140.85 83.18,-131.06 89.3,-123.16 92.85,-118.58 99.94,-114.51 109.04,-110.92"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="109.9,-113.59 116.51,-108.28 108.03,-108.31 109.9,-113.59"/>
+<text xml:space="preserve" text-anchor="middle" x="138.8" y="-123.96" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">binary, field numbers</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M210.42,-107.79C205.42,-116.63 198.54,-126.94 190.3,-134.41 186.25,-138.08 181.8,-141.52 177.15,-144.71"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="175.64,-142.35 170.43,-149.03 178.67,-147.06 175.64,-142.35"/>
+<text xml:space="preserve" text-anchor="middle" x="210.94" y="-123.96" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">Dish</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M294.23,-37.08C294.23,-37.08 144.38,-37.08 144.38,-37.08 138.38,-37.08 132.38,-31.08 132.38,-25.08 132.38,-25.08 132.38,-12 132.38,-12 132.38,-6 138.38,0 144.38,0 144.38,0 294.23,0 294.23,0 300.23,0 306.23,-6 306.23,-12 306.23,-12 306.23,-25.08 306.23,-25.08 306.23,-31.08 300.23,-37.08 294.23,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="219.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menuService.get(&quot;1&quot;)</text>
+<text xml:space="preserve" text-anchor="middle" x="219.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(the same rules as REST)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M210.93,-69.73C209.99,-62.75 209.71,-54.59 210.09,-46.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="212.87,-47.27 210.78,-39.05 207.29,-46.77 212.87,-47.27"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M227.68,-37.54C228.62,-44.54 228.89,-52.7 228.51,-60.38"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="225.73,-60.01 227.8,-68.23 231.31,-60.51 225.73,-60.01"/>
+</g>
+</g>
+</svg>

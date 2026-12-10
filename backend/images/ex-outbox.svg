@@ -1,0 +1,67 @@
+<svg role="img" width="515pt" height="432pt"
+ viewBox="0.00 0.00 515.00 432.00" xmlns="http://www.w3.org/2000/svg">
+<title>The outbox: the payment, the order and the outbox row commit together; the relay adds each row to events:orders and marks it published; a crash after XADD but before the commit means the next run adds it again with the same id, and the consumer skips the second copy</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 413.98)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-413.98 497.1,-413.98 497.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M344.48,-395.98C344.48,-395.98 132.38,-395.98 132.38,-395.98 126.38,-395.98 120.38,-389.98 120.38,-383.98 120.38,-383.98 120.38,-357.4 120.38,-357.4 120.38,-351.4 126.38,-345.4 132.38,-345.4 132.38,-345.4 344.48,-345.4 344.48,-345.4 350.48,-345.4 356.48,-351.4 356.48,-357.4 356.48,-357.4 356.48,-383.98 356.48,-383.98 356.48,-389.98 350.48,-395.98 344.48,-395.98"/>
+<text xml:space="preserve" text-anchor="middle" x="238.43" y="-378.59" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one transaction:</text>
+<text xml:space="preserve" text-anchor="middle" x="238.43" y="-365.09" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UPDATE payments, UPDATE orders,</text>
+<text xml:space="preserve" text-anchor="middle" x="238.43" y="-351.59" font-family="Helvetica,Arial,sans-serif" font-size="13.00">INSERT INTO outbox (order.paid)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M323.1,-313.4C323.1,-313.4 153.75,-313.4 153.75,-313.4 147.75,-313.4 141.75,-307.4 141.75,-301.4 141.75,-301.4 141.75,-288.32 141.75,-288.32 141.75,-282.32 147.75,-276.32 153.75,-276.32 153.75,-276.32 323.1,-276.32 323.1,-276.32 329.1,-276.32 335.1,-282.32 335.1,-288.32 335.1,-288.32 335.1,-301.4 335.1,-301.4 335.1,-307.4 329.1,-313.4 323.1,-313.4"/>
+<text xml:space="preserve" text-anchor="middle" x="238.43" y="-296.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">relay: SELECT unpublished</text>
+<text xml:space="preserve" text-anchor="middle" x="238.43" y="-282.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">FOR UPDATE SKIP LOCKED</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M238.43,-345.11C238.43,-338.07 238.43,-330.36 238.43,-323.17"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="241.23,-323.31 238.43,-315.31 235.63,-323.31 241.23,-323.31"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M297.6,-244.32C297.6,-244.32 179.25,-244.32 179.25,-244.32 173.25,-244.32 167.25,-238.32 167.25,-232.32 167.25,-232.32 167.25,-219.24 167.25,-219.24 167.25,-213.24 173.25,-207.24 179.25,-207.24 179.25,-207.24 297.6,-207.24 297.6,-207.24 303.6,-207.24 309.6,-213.24 309.6,-219.24 309.6,-219.24 309.6,-232.32 309.6,-232.32 309.6,-238.32 303.6,-244.32 297.6,-244.32"/>
+<text xml:space="preserve" text-anchor="middle" x="238.43" y="-226.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">XADD events:orders</text>
+<text xml:space="preserve" text-anchor="middle" x="238.43" y="-213.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">MAXLEN ~ 100000</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M238.43,-275.88C238.43,-269.12 238.43,-261.26 238.43,-253.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="241.23,-254.32 238.43,-246.32 235.63,-254.32 241.23,-254.32"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M212.85,-175.24C212.85,-175.24 12,-175.24 12,-175.24 6,-175.24 0,-169.24 0,-163.24 0,-163.24 0,-150.16 0,-150.16 0,-144.16 6,-138.16 12,-138.16 12,-138.16 212.85,-138.16 212.85,-138.16 218.85,-138.16 224.85,-144.16 224.85,-150.16 224.85,-150.16 224.85,-163.24 224.85,-163.24 224.85,-169.24 218.85,-175.24 212.85,-175.24"/>
+<text xml:space="preserve" text-anchor="middle" x="112.43" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UPDATE outbox SET published_at</text>
+<text xml:space="preserve" text-anchor="middle" x="112.43" y="-144.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">then COMMIT</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M204.33,-206.63C189.06,-198.5 170.9,-188.83 154.77,-180.25"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="156.26,-177.87 147.89,-176.58 153.63,-182.81 156.26,-177.87"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M467.1,-175.24C467.1,-175.24 261.75,-175.24 261.75,-175.24 255.75,-175.24 249.75,-169.24 249.75,-163.24 249.75,-163.24 249.75,-150.16 249.75,-150.16 249.75,-144.16 255.75,-138.16 261.75,-138.16 261.75,-138.16 467.1,-138.16 467.1,-138.16 473.1,-138.16 479.1,-144.16 479.1,-150.16 479.1,-150.16 479.1,-163.24 479.1,-163.24 479.1,-169.24 473.1,-175.24 467.1,-175.24"/>
+<text xml:space="preserve" text-anchor="middle" x="364.43" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">crash after XADD, before COMMIT:</text>
+<text xml:space="preserve" text-anchor="middle" x="364.43" y="-144.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">row still unpublished</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M272.52,-206.63C287.79,-198.5 305.95,-188.83 322.08,-180.25"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="323.22,-182.81 328.96,-176.58 320.59,-177.87 323.22,-182.81"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M463.35,-106.16C463.35,-106.16 265.5,-106.16 265.5,-106.16 259.5,-106.16 253.5,-100.16 253.5,-94.16 253.5,-94.16 253.5,-81.08 253.5,-81.08 253.5,-75.08 259.5,-69.08 265.5,-69.08 265.5,-69.08 463.35,-69.08 463.35,-69.08 469.35,-69.08 475.35,-75.08 475.35,-81.08 475.35,-81.08 475.35,-94.16 475.35,-94.16 475.35,-100.16 469.35,-106.16 463.35,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="364.43" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">next run adds it again:</text>
+<text xml:space="preserve" text-anchor="middle" x="364.43" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">same event id, twice in the stream</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M364.43,-137.72C364.43,-130.96 364.43,-123.1 364.43,-115.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="367.23,-116.16 364.43,-108.16 361.63,-116.16 367.23,-116.16"/>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M461.1,-37.08C461.1,-37.08 267.75,-37.08 267.75,-37.08 261.75,-37.08 255.75,-31.08 255.75,-25.08 255.75,-25.08 255.75,-12 255.75,-12 255.75,-6 261.75,0 267.75,0 267.75,0 461.1,0 461.1,0 467.1,0 473.1,-6 473.1,-12 473.1,-12 473.1,-25.08 473.1,-25.08 473.1,-31.08 467.1,-37.08 461.1,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="364.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">consumer skips the id it handled:</text>
+<text xml:space="preserve" text-anchor="middle" x="364.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one receipt</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M364.43,-68.64C364.43,-61.88 364.43,-54.02 364.43,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="367.23,-47.08 364.43,-39.08 361.63,-47.08 367.23,-47.08"/>
+</g>
+</g>
+</svg>

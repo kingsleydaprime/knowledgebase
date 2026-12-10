@@ -271,7 +271,7 @@ export function pick<T extends { id: string }, K extends keyof T>(item: T, field
 
 `GET /menu?fields=name,priceNaira` now answers `{ "id": "1", "name": "Jollof rice", "priceNaira": 1500 }` for each dish. We always keep `id`, because a client can't do much with an item it can't point back to.
 
-Is this saving the database any work? No, we still read whole rows and drop fields at the end. For a dish with five small fields that's fine. The saving is in what travels over the network to a slow phone. If one field were huge (a long description, a photo), you'd also leave it out of the `SELECT`. And if clients choosing exactly the fields they want is the *main* thing your API does, that's GraphQL's whole idea, which we meet in [[backend/frameworks/express/21-graphql|lesson 21]].
+Is this saving the database any work? No, we still read whole rows and drop fields at the end. For a dish with five small fields that's fine. The saving is in what travels over the network to a slow phone. If one field were huge (a long description, a photo), you'd also leave it out of the `SELECT`. And if clients choosing exactly the fields they want is the *main* thing your API does, that's GraphQL's whole idea, which we meet in [[backend/frameworks/express/21-graphql-1|lesson 21]].
 
 ## The TypeScript in this lesson
 <!-- bite: 8c818588-4e45-4874-a7dd-33df303d5950 -->

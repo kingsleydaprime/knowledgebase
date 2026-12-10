@@ -125,7 +125,7 @@ app.use(
 3. **`exposedHeaders`**: by default, browser code can only read a few response headers. We let the dashboard read the request ID and the deprecation headers.
 4. **`maxAge: 600`**: before a "non-simple" request (one with `Authorization`, say), the browser sends an `OPTIONS` **preflight** asking "may I?". `maxAge` lets it remember the answer for 10 minutes instead of asking every time.
 
-Never write `origin: "*"` together with credentials. And move the origin list to config in [[backend/frameworks/express/28-production-config-and-docker|lesson 28]], since staging and production have different websites.
+Never write `origin: "*"` together with credentials. And move the origin list to config in [[backend/frameworks/express/28-production-config-and-docker-1|lesson 28]], since staging and production have different websites.
 
 ## Seeing what CORS does
 <!-- bite: 8c1eb7f3-e296-4779-939c-dda312fb48b0 -->
@@ -198,7 +198,7 @@ These limits count per **IP address** by default. Two things about that:
 
    Exactly one, the number of proxies you really have. Set `true` and an attacker can send their own `X-Forwarded-For` with a fake address, giving them a fresh limit on every request.
 
-2. **The counts live in this app's memory.** Run two copies of the app and each counts separately, so the real limit is double. Restart, and the counts reset. In [[backend/frameworks/express/19-caching|lesson 19]], with Redis running, the limiter gets a shared store.
+2. **The counts live in this app's memory.** Run two copies of the app and each counts separately, so the real limit is double. Restart, and the counts reset. In [[backend/frameworks/express/19-caching-2|lesson 19]], with Redis running, the limiter gets a shared store.
 
 For login, attackers spread guesses across many addresses, so per-address limits aren't enough by themselves. A good next step is a second limit keyed on the **email** being tried, so one account can't get 5 guesses from each of a thousand addresses. (The library's docs show how to write a key that combines both; newer versions warn if you use `req.ip` directly in a custom key, and offer a helper that handles IPv6 addresses correctly.)
 

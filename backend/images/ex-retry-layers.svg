@@ -1,0 +1,66 @@
+<svg role="img" width="476pt" height="334pt"
+ viewBox="0.00 0.00 476.00 334.00" xmlns="http://www.w3.org/2000/svg">
+<title>Three layers that each try three times turn one failure into 27 calls at the bottom; notifications makes at most 3 quick attempts, waiting about 50 ms then 100 ms plus jitter, and leaves the rest to the stream, minutes later</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 316.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-316.24 458,-316.24 458,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="8,-77.62 8,-290.24 204,-290.24 204,-77.62 8,-77.62"/>
+<text xml:space="preserve" text-anchor="middle" x="106" y="-272.94" font-family="Helvetica,Arial,sans-serif" font-size="14.00">every layer retries 3 times</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#16a34a" points="212,-8 212,-290.24 432,-290.24 432,-8 212,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="322" y="-272.94" font-family="Helvetica,Arial,sans-serif" font-size="14.00">notifications</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M158.8,-259.24C158.8,-259.24 53.2,-259.24 53.2,-259.24 47.2,-259.24 41.2,-253.24 41.2,-247.24 41.2,-247.24 41.2,-235.24 41.2,-235.24 41.2,-229.24 47.2,-223.24 53.2,-223.24 53.2,-223.24 158.8,-223.24 158.8,-223.24 164.8,-223.24 170.8,-229.24 170.8,-235.24 170.8,-235.24 170.8,-247.24 170.8,-247.24 170.8,-253.24 164.8,-259.24 158.8,-259.24"/>
+<text xml:space="preserve" text-anchor="middle" x="106" y="-235.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">layer 1: 3 attempts</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M153.93,-190.7C153.93,-190.7 58.08,-190.7 58.08,-190.7 52.08,-190.7 46.08,-184.7 46.08,-178.7 46.08,-178.7 46.08,-166.7 46.08,-166.7 46.08,-160.7 52.08,-154.7 58.08,-154.7 58.08,-154.7 153.93,-154.7 153.93,-154.7 159.93,-154.7 165.93,-160.7 165.93,-166.7 165.93,-166.7 165.93,-178.7 165.93,-178.7 165.93,-184.7 159.93,-190.7 153.93,-190.7"/>
+<text xml:space="preserve" text-anchor="middle" x="106" y="-167.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">layer 2: 3 x 3 = 9</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M106,-222.76C106,-216.01 106,-208.14 106,-200.7"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="108.8,-200.81 106,-192.81 103.2,-200.81 108.8,-200.81"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M184.3,-121.62C184.3,-121.62 27.7,-121.62 27.7,-121.62 21.7,-121.62 15.7,-115.62 15.7,-109.62 15.7,-109.62 15.7,-97.62 15.7,-97.62 15.7,-91.62 21.7,-85.62 27.7,-85.62 27.7,-85.62 184.3,-85.62 184.3,-85.62 190.3,-85.62 196.3,-91.62 196.3,-97.62 196.3,-97.62 196.3,-109.62 196.3,-109.62 196.3,-115.62 190.3,-121.62 184.3,-121.62"/>
+<text xml:space="preserve" text-anchor="middle" x="106" y="-98.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">bottom: 3 x 3 x 3 = 27 calls</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M106,-154.08C106,-147.09 106,-138.9 106,-131.22"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="108.8,-131.41 106,-123.41 103.2,-131.41 108.8,-131.41"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M348.18,-259.24C348.18,-259.24 295.82,-259.24 295.82,-259.24 289.82,-259.24 283.82,-253.24 283.82,-247.24 283.82,-247.24 283.82,-235.24 283.82,-235.24 283.82,-229.24 289.82,-223.24 295.82,-223.24 295.82,-223.24 348.18,-223.24 348.18,-223.24 354.18,-223.24 360.18,-229.24 360.18,-235.24 360.18,-235.24 360.18,-247.24 360.18,-247.24 360.18,-253.24 354.18,-259.24 348.18,-259.24"/>
+<text xml:space="preserve" text-anchor="middle" x="322" y="-235.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">attempt 1</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M374.43,-191.24C374.43,-191.24 269.57,-191.24 269.57,-191.24 263.57,-191.24 257.57,-185.24 257.57,-179.24 257.57,-179.24 257.57,-166.16 257.57,-166.16 257.57,-160.16 263.57,-154.16 269.57,-154.16 269.57,-154.16 374.43,-154.16 374.43,-154.16 380.43,-154.16 386.43,-160.16 386.43,-166.16 386.43,-166.16 386.43,-179.24 386.43,-179.24 386.43,-185.24 380.43,-191.24 374.43,-191.24"/>
+<text xml:space="preserve" text-anchor="middle" x="322" y="-173.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">attempt 2</text>
+<text xml:space="preserve" text-anchor="middle" x="322" y="-160.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">after 50 ms + jitter</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M322,-222.76C322,-216.04 322,-208.21 322,-200.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="324.8,-201.28 322,-193.28 319.2,-201.28 324.8,-201.28"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M378.18,-122.16C378.18,-122.16 265.82,-122.16 265.82,-122.16 259.82,-122.16 253.82,-116.16 253.82,-110.16 253.82,-110.16 253.82,-97.08 253.82,-97.08 253.82,-91.08 259.82,-85.08 265.82,-85.08 265.82,-85.08 378.18,-85.08 378.18,-85.08 384.18,-85.08 390.18,-91.08 390.18,-97.08 390.18,-97.08 390.18,-110.16 390.18,-110.16 390.18,-116.16 384.18,-122.16 378.18,-122.16"/>
+<text xml:space="preserve" text-anchor="middle" x="322" y="-104.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">attempt 3</text>
+<text xml:space="preserve" text-anchor="middle" x="322" y="-91.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">after 100 ms + jitter</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M322,-153.72C322,-146.96 322,-139.1 322,-131.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="324.8,-132.16 322,-124.16 319.2,-132.16 324.8,-132.16"/>
+</g>
+<g id="node7" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M412.3,-53.08C412.3,-53.08 231.7,-53.08 231.7,-53.08 225.7,-53.08 219.7,-47.08 219.7,-41.08 219.7,-41.08 219.7,-28 219.7,-28 219.7,-22 225.7,-16 231.7,-16 231.7,-16 412.3,-16 412.3,-16 418.3,-16 424.3,-22 424.3,-28 424.3,-28 424.3,-41.08 424.3,-41.08 424.3,-47.08 418.3,-53.08 412.3,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="322" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">still failing: not acked,</text>
+<text xml:space="preserve" text-anchor="middle" x="322" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the stream retries minutes later</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M322,-84.64C322,-77.88 322,-70.02 322,-62.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="324.8,-63.08 322,-55.08 319.2,-63.08 324.8,-63.08"/>
+</g>
+</g>
+</svg>

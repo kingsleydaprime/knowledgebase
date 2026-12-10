@@ -203,7 +203,7 @@ Notice what's **not** there: "no more than 20 plates". That rule lives in `order
 1. **Validation asks: is this a sensible request?** Is `quantity` a whole number? Is `dishId` there? Anyone could answer that by looking at the request alone.
 2. **Business rules ask: can we do this, right now?** Is the dish available? Is 20 plates our limit? Answering needs knowledge of the business, and sometimes the database.
 
-Rules change for business reasons. When Mama says "for owambe season, 50 plates", that's one line in the service, not a hunt through schemas. And the rule still holds if orders ever come from somewhere other than this route, like a background job or the GraphQL API in [[backend/frameworks/express/21-graphql|lesson 21]].
+Rules change for business reasons. When Mama says "for owambe season, 50 plates", that's one line in the service, not a hunt through schemas. And the rule still holds if orders ever come from somewhere other than this route, like a background job or the GraphQL API in [[backend/frameworks/express/21-graphql-1|lesson 21]].
 
 That's also why the answers differ:
 

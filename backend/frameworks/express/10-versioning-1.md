@@ -27,7 +27,7 @@ This is part 1 of 2. Here we decide when a new version is needed, choose how cli
 ## Where we stopped
 <!-- bite: 0ea710b0-c25e-4264-b407-07717b5f2312 -->
 
-Lesson 09 ended with a happy problem. Paystack, which we use for payments in [[backend/frameworks/express/17-payments-and-webhooks|lesson 17]], counts money in **kobo** (₦1 = 100 kobo), and the phone app team wants prices like this:
+Lesson 09 ended with a happy problem. Paystack, which we use for payments in [[backend/frameworks/express/17-payments-and-webhooks-1|lesson 17]], counts money in **kobo** (₦1 = 100 kobo), and the phone app team wants prices like this:
 
 ```json
 { "price": { "amount": 150000, "currency": "NGN" } }

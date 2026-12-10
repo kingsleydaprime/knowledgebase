@@ -1,0 +1,40 @@
+<svg role="img" width="695pt" height="142pt"
+ viewBox="0.00 0.00 695.00 142.00" xmlns="http://www.w3.org/2000/svg">
+<title>A stateless MCP endpoint: every POST /mcp builds a brand-new McpServer and transport, handles the one JSON-RPC message, and throws both away, so any copy of the API can answer any request; GET and DELETE on /mcp answer 405</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 124.16)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-124.16 677.35,-124.16 677.35,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M156.97,-106.16C156.97,-106.16 44.62,-106.16 44.62,-106.16 38.62,-106.16 32.62,-100.16 32.62,-94.16 32.62,-94.16 32.62,-81.08 32.62,-81.08 32.62,-75.08 38.62,-69.08 44.62,-69.08 44.62,-69.08 156.97,-69.08 156.97,-69.08 162.97,-69.08 168.97,-75.08 168.97,-81.08 168.97,-81.08 168.97,-94.16 168.97,-94.16 168.97,-100.16 162.97,-106.16 156.97,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST /mcp</text>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">{ method: initialize }</text>
+</g>
+<g id="node3" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M189.6,-37.08C189.6,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 189.6,0 189.6,0 195.6,0 201.6,-6 201.6,-12 201.6,-12 201.6,-25.08 201.6,-25.08 201.6,-31.08 195.6,-37.08 189.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">server copy A: new McpServer</text>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">+ transport, answer, discard</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M100.8,-68.64C100.8,-61.88 100.8,-54.02 100.8,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="103.6,-47.08 100.8,-39.08 98,-47.08 103.6,-47.08"/>
+</g>
+<g id="node2" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M430.85,-106.16C430.85,-106.16 224.75,-106.16 224.75,-106.16 218.75,-106.16 212.75,-100.16 212.75,-94.16 212.75,-94.16 212.75,-81.08 212.75,-81.08 212.75,-75.08 218.75,-69.08 224.75,-69.08 224.75,-69.08 430.85,-69.08 430.85,-69.08 436.85,-69.08 442.85,-75.08 442.85,-81.08 442.85,-81.08 442.85,-94.16 442.85,-94.16 442.85,-100.16 436.85,-106.16 430.85,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="327.8" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST /mcp</text>
+<text xml:space="preserve" text-anchor="middle" x="327.8" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">{ method: tools/call, search_menu }</text>
+</g>
+<g id="node4" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M416.6,-37.08C416.6,-37.08 239,-37.08 239,-37.08 233,-37.08 227,-31.08 227,-25.08 227,-25.08 227,-12 227,-12 227,-6 233,0 239,0 239,0 416.6,0 416.6,0 422.6,0 428.6,-6 428.6,-12 428.6,-12 428.6,-25.08 428.6,-25.08 428.6,-31.08 422.6,-37.08 416.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="327.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">server copy B: new McpServer</text>
+<text xml:space="preserve" text-anchor="middle" x="327.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">+ transport, answer, discard</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M327.8,-68.64C327.8,-61.88 327.8,-54.02 327.8,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="330.6,-47.08 327.8,-39.08 325,-47.08 330.6,-47.08"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M647.35,-106.16C647.35,-106.16 480.25,-106.16 480.25,-106.16 474.25,-106.16 468.25,-100.16 468.25,-94.16 468.25,-94.16 468.25,-81.08 468.25,-81.08 468.25,-75.08 474.25,-69.08 480.25,-69.08 480.25,-69.08 647.35,-69.08 647.35,-69.08 653.35,-69.08 659.35,-75.08 659.35,-81.08 659.35,-81.08 659.35,-94.16 659.35,-94.16 659.35,-100.16 653.35,-106.16 647.35,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="563.8" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /mcp, DELETE /mcp</text>
+<text xml:space="preserve" text-anchor="middle" x="563.8" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">405 (no sessions to resume)</text>
+</g>
+</g>
+</svg>

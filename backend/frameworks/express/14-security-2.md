@@ -128,7 +128,7 @@ if (err instanceof multer.MulterError) {
 
 Serve the photos as plain files from their own folder: `app.use("/photos", express.static("uploads/photos"))`. Because of `nosniff`, a browser treats each one as exactly the image type the server says.
 
-Two steps further, for later. Real systems **re-encode** every uploaded image (with a library like `sharp`), which throws away anything hidden inside it and strips the location data phones put in photos. And they store files in **object storage** (Amazon S3, Cloudflare R2, Google Cloud Storage), not on the server's own disk, so every copy of the app sees every photo. When we put the app in containers in [[backend/frameworks/express/28-production-config-and-docker|lesson 28]], the local disk stops being a safe place for anything that must last.
+Two steps further, for later. Real systems **re-encode** every uploaded image (with a library like `sharp`), which throws away anything hidden inside it and strips the location data phones put in photos. And they store files in **object storage** (Amazon S3, Cloudflare R2, Google Cloud Storage), not on the server's own disk, so every copy of the app sees every photo. When we put the app in containers in [[backend/frameworks/express/28-production-config-and-docker-3|lesson 28]], the local disk stops being a safe place for anything that must last.
 
 ## Seeing a photo checked
 <!-- bite: 1dbae075-0950-4165-9fc7-5c5191a504a8 -->

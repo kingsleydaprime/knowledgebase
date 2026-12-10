@@ -1,0 +1,98 @@
+<svg role="img" width="628pt" height="362pt"
+ viewBox="0.00 0.00 628.00 362.00" xmlns="http://www.w3.org/2000/svg">
+<title>Mama Put in Compose: postgres healthy, then migrate runs and exits 0, then api and worker; notifications waits for the queue Redis and calls api:50051; only port 3000 and the two dashboards are published, on 127.0.0.1</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 343.94)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-343.94 609.92,-343.94 609.92,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#9ca3af" points="8,-8 8,-317.94 416,-317.94 416,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="212" y="-300.63" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Compose&#39;s internal network</text>
+</g>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M89.67,-282.3C89.67,-284.86 73.24,-286.94 53,-286.94 32.76,-286.94 16.33,-284.86 16.33,-282.3 16.33,-282.3 16.33,-240.58 16.33,-240.58 16.33,-238.03 32.76,-235.95 53,-235.95 73.24,-235.95 89.67,-238.03 89.67,-240.58 89.67,-240.58 89.67,-282.3 89.67,-282.3"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M89.67,-282.3C89.67,-279.74 73.24,-277.67 53,-277.67 32.76,-277.67 16.33,-279.74 16.33,-282.3"/>
+<text xml:space="preserve" text-anchor="middle" x="53" y="-262.59" font-family="Helvetica,Arial,sans-serif" font-size="13.00">postgres</text>
+<text xml:space="preserve" text-anchor="middle" x="53" y="-249.09" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(healthy)</text>
+</g>
+<g id="node4" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M136.3,-202.95C136.3,-202.95 27.7,-202.95 27.7,-202.95 21.7,-202.95 15.7,-196.95 15.7,-190.95 15.7,-190.95 15.7,-177.87 15.7,-177.87 15.7,-171.87 21.7,-165.87 27.7,-165.87 27.7,-165.87 136.3,-165.87 136.3,-165.87 142.3,-165.87 148.3,-171.87 148.3,-177.87 148.3,-177.87 148.3,-190.95 148.3,-190.95 148.3,-196.95 142.3,-202.95 136.3,-202.95"/>
+<text xml:space="preserve" text-anchor="middle" x="82" y="-185.56" font-family="Helvetica,Arial,sans-serif" font-size="13.00">migrate</text>
+<text xml:space="preserve" text-anchor="middle" x="82" y="-172.06" font-family="Helvetica,Arial,sans-serif" font-size="13.00">as migrator, exits 0</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M62.66,-235.46C65.56,-227.94 68.76,-219.67 71.7,-212.05"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="74.32,-213.06 74.59,-204.59 69.09,-211.04 74.32,-213.06"/>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M195.43,-279.44C195.43,-279.44 126.58,-279.44 126.58,-279.44 120.58,-279.44 114.58,-273.44 114.58,-267.44 114.58,-267.44 114.58,-255.44 114.58,-255.44 114.58,-249.44 120.58,-243.44 126.58,-243.44 126.58,-243.44 195.43,-243.44 195.43,-243.44 201.43,-243.44 207.43,-249.44 207.43,-255.44 207.43,-255.44 207.43,-267.44 207.43,-267.44 207.43,-273.44 201.43,-279.44 195.43,-279.44"/>
+<text xml:space="preserve" text-anchor="middle" x="161" y="-255.84" font-family="Helvetica,Arial,sans-serif" font-size="13.00">queue&#45;redis</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M368.05,-122.62C368.05,-122.62 173.95,-122.62 173.95,-122.62 167.95,-122.62 161.95,-116.62 161.95,-110.62 161.95,-110.62 161.95,-97.54 161.95,-97.54 161.95,-91.54 167.95,-85.54 173.95,-85.54 173.95,-85.54 368.05,-85.54 368.05,-85.54 374.05,-85.54 380.05,-91.54 380.05,-97.54 380.05,-97.54 380.05,-110.62 380.05,-110.62 380.05,-116.62 374.05,-122.62 368.05,-122.62"/>
+<text xml:space="preserve" text-anchor="middle" x="271" y="-105.23" font-family="Helvetica,Arial,sans-serif" font-size="13.00">api</text>
+<text xml:space="preserve" text-anchor="middle" x="271" y="-91.73" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3000, gRPC 50051, metrics 9464</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M203.04,-242.91C236.17,-228.73 277.66,-209.99 283,-202.95 300.45,-179.95 299.97,-166.37 292,-138.62 291.27,-136.08 290.29,-133.55 289.14,-131.08"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="291.76,-130.03 285.48,-124.33 286.83,-132.69 291.76,-130.03"/>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M258.68,-202.95C258.68,-202.95 185.32,-202.95 185.32,-202.95 179.32,-202.95 173.32,-196.95 173.32,-190.95 173.32,-190.95 173.32,-177.87 173.32,-177.87 173.32,-171.87 179.32,-165.87 185.32,-165.87 185.32,-165.87 258.68,-165.87 258.68,-165.87 264.68,-165.87 270.68,-171.87 270.68,-177.87 270.68,-177.87 270.68,-190.95 270.68,-190.95 270.68,-196.95 264.68,-202.95 258.68,-202.95"/>
+<text xml:space="preserve" text-anchor="middle" x="222" y="-185.56" font-family="Helvetica,Arial,sans-serif" font-size="13.00">notifications</text>
+<text xml:space="preserve" text-anchor="middle" x="222" y="-172.06" font-family="Helvetica,Arial,sans-serif" font-size="13.00">metrics 9465</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M175.15,-243.04C182.98,-233.4 192.86,-221.25 201.53,-210.59"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="203.46,-212.65 206.34,-204.68 199.12,-209.12 203.46,-212.65"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M304.68,-52C304.68,-52 237.32,-52 237.32,-52 231.32,-52 225.32,-46 225.32,-40 225.32,-40 225.32,-28 225.32,-28 225.32,-22 231.32,-16 237.32,-16 237.32,-16 304.68,-16 304.68,-16 310.68,-16 316.68,-22 316.68,-28 316.68,-28 316.68,-40 316.68,-40 316.68,-46 310.68,-52 304.68,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="271" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cache&#45;redis</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M125.84,-165.24C153.63,-153.73 189.72,-138.77 218.96,-126.65"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="219.69,-129.38 226,-123.73 217.54,-124.2 219.69,-129.38"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M100.3,-122.08C100.3,-122.08 63.7,-122.08 63.7,-122.08 57.7,-122.08 51.7,-116.08 51.7,-110.08 51.7,-110.08 51.7,-98.08 51.7,-98.08 51.7,-92.08 57.7,-86.08 63.7,-86.08 63.7,-86.08 100.3,-86.08 100.3,-86.08 106.3,-86.08 112.3,-92.08 112.3,-98.08 112.3,-98.08 112.3,-110.08 112.3,-110.08 112.3,-116.08 106.3,-122.08 100.3,-122.08"/>
+<text xml:space="preserve" text-anchor="middle" x="82" y="-98.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">worker</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M82,-165.24C82,-155.32 82,-142.83 82,-131.81"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="84.8,-132.12 82,-124.12 79.2,-132.12 84.8,-132.12"/>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="1,5" d="M271,-85.19C271,-78.1 271,-69.79 271,-62"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="273.8,-62.05 271,-54.05 268.2,-62.05 273.8,-62.05"/>
+</g>
+<g id="node10" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M579.92,-52.54C579.92,-52.54 436.07,-52.54 436.07,-52.54 430.07,-52.54 424.07,-46.54 424.07,-40.54 424.07,-40.54 424.07,-27.46 424.07,-27.46 424.07,-21.46 430.07,-15.46 436.07,-15.46 436.07,-15.46 579.92,-15.46 579.92,-15.46 585.92,-15.46 591.92,-21.46 591.92,-27.46 591.92,-27.46 591.92,-40.54 591.92,-40.54 591.92,-46.54 585.92,-52.54 579.92,-52.54"/>
+<text xml:space="preserve" text-anchor="middle" x="508" y="-35.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">published on 127.0.0.1:</text>
+<text xml:space="preserve" text-anchor="middle" x="508" y="-21.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3000 (API), 16686, 9090</text>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="#1f2933" d="M334.2,-84.93C365.54,-75.92 403.52,-65.01 435.98,-55.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="436.61,-58.42 443.52,-53.52 435.06,-53.04 436.61,-58.42"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M229.04,-165.4C232.65,-156.99 237.41,-147.01 242.75,-138.62 244.53,-135.82 246.52,-133.01 248.61,-130.26"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="250.49,-132.38 253.29,-124.39 246.11,-128.89 250.49,-132.38"/>
+<text xml:space="preserve" text-anchor="middle" x="266.38" y="-139.42" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">api:50051</text>
+</g>
+<g id="node8" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M279.55,-279.44C279.55,-279.44 244.45,-279.44 244.45,-279.44 238.45,-279.44 232.45,-273.44 232.45,-267.44 232.45,-267.44 232.45,-255.44 232.45,-255.44 232.45,-249.44 238.45,-243.44 244.45,-243.44 244.45,-243.44 279.55,-243.44 279.55,-243.44 285.55,-243.44 291.55,-249.44 291.55,-255.44 291.55,-255.44 291.55,-267.44 291.55,-267.44 291.55,-273.44 285.55,-279.44 279.55,-279.44"/>
+<text xml:space="preserve" text-anchor="middle" x="262" y="-255.84" font-family="Helvetica,Arial,sans-serif" font-size="13.00">jaeger</text>
+</g>
+<g id="edge9" class="edge">
+<path fill="none" stroke="#1f2933" d="M280.89,-243.13C324.32,-203.33 431.36,-105.24 481.4,-59.37"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="483.24,-61.49 487.24,-54.02 479.45,-57.36 483.24,-61.49"/>
+</g>
+<g id="node9" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M395.68,-279.44C395.68,-279.44 328.32,-279.44 328.32,-279.44 322.32,-279.44 316.32,-273.44 316.32,-267.44 316.32,-267.44 316.32,-255.44 316.32,-255.44 316.32,-249.44 322.32,-243.44 328.32,-243.44 328.32,-243.44 395.68,-243.44 395.68,-243.44 401.68,-243.44 407.68,-249.44 407.68,-255.44 407.68,-255.44 407.68,-267.44 407.68,-267.44 407.68,-273.44 401.68,-279.44 395.68,-279.44"/>
+<text xml:space="preserve" text-anchor="middle" x="362" y="-255.84" font-family="Helvetica,Arial,sans-serif" font-size="13.00">prometheus</text>
+</g>
+<g id="edge10" class="edge">
+<path fill="none" stroke="#1f2933" d="M408.22,-249.62C425.35,-243.5 443.59,-234.12 456,-219.95 495.49,-174.84 505.16,-101.88 507.42,-62.43"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="510.21,-62.8 507.78,-54.67 504.61,-62.54 510.21,-62.8"/>
+</g>
+</g>
+</svg>

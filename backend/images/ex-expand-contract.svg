@@ -1,0 +1,53 @@
+<svg role="img" width="759pt" height="163pt"
+ viewBox="0.00 0.00 759.00 163.00" xmlns="http://www.w3.org/2000/svg">
+<title>Renaming dishes.name to title in three deploys: expand adds title and the new code writes both and reads title while old code still uses name; move over stops writing name; contract drops name; every running version finds its columns at every step</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 144.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-144.58 741.15,-144.58 741.15,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M100.35,-81.83C100.35,-81.83 12,-81.83 12,-81.83 6,-81.83 0,-75.83 0,-69.83 0,-69.83 0,-43.25 0,-43.25 0,-37.25 6,-31.25 12,-31.25 12,-31.25 100.35,-31.25 100.35,-31.25 106.35,-31.25 112.35,-37.25 112.35,-43.25 112.35,-43.25 112.35,-69.83 112.35,-69.83 112.35,-75.83 106.35,-81.83 100.35,-81.83"/>
+<text xml:space="preserve" text-anchor="middle" x="56.17" y="-64.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">before</text>
+<text xml:space="preserve" text-anchor="middle" x="56.17" y="-50.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">columns: name</text>
+<text xml:space="preserve" text-anchor="middle" x="56.17" y="-37.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">old code: name</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M347.45,-126.58C347.45,-126.58 156.35,-126.58 156.35,-126.58 150.35,-126.58 144.35,-120.58 144.35,-114.58 144.35,-114.58 144.35,-74.5 144.35,-74.5 144.35,-68.5 150.35,-62.5 156.35,-62.5 156.35,-62.5 347.45,-62.5 347.45,-62.5 353.45,-62.5 359.45,-68.5 359.45,-74.5 359.45,-74.5 359.45,-114.58 359.45,-114.58 359.45,-120.58 353.45,-126.58 347.45,-126.58"/>
+<text xml:space="preserve" text-anchor="middle" x="251.9" y="-109.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. expand</text>
+<text xml:space="preserve" text-anchor="middle" x="251.9" y="-95.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">columns: name, title</text>
+<text xml:space="preserve" text-anchor="middle" x="251.9" y="-82.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">old code: name</text>
+<text xml:space="preserve" text-anchor="middle" x="251.9" y="-68.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">new code: writes both, reads title</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M112.95,-67.48C120.02,-68.87 127.45,-70.32 135.04,-71.81"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="134.14,-74.49 142.53,-73.28 135.21,-68.99 134.14,-74.49"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M337.7,-37.08C337.7,-37.08 166.1,-37.08 166.1,-37.08 160.1,-37.08 154.1,-31.08 154.1,-25.08 154.1,-25.08 154.1,-12 154.1,-12 154.1,-6 160.1,0 166.1,0 166.1,0 337.7,0 337.7,0 343.7,0 349.7,-6 349.7,-12 349.7,-12 349.7,-25.08 349.7,-25.08 349.7,-31.08 343.7,-37.08 337.7,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="251.9" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one step: RENAME COLUMN</text>
+<text xml:space="preserve" text-anchor="middle" x="251.9" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">old code and rollbacks break</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M112.95,-45.6C122.9,-43.65 133.57,-41.55 144.4,-39.43"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="144.72,-42.22 152.03,-37.93 143.65,-36.73 144.72,-42.22"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M545.05,-119.83C545.05,-119.83 403.45,-119.83 403.45,-119.83 397.45,-119.83 391.45,-113.83 391.45,-107.83 391.45,-107.83 391.45,-81.25 391.45,-81.25 391.45,-75.25 397.45,-69.25 403.45,-69.25 403.45,-69.25 545.05,-69.25 545.05,-69.25 551.05,-69.25 557.05,-75.25 557.05,-81.25 557.05,-81.25 557.05,-107.83 557.05,-107.83 557.05,-113.83 551.05,-119.83 545.05,-119.83"/>
+<text xml:space="preserve" text-anchor="middle" x="474.25" y="-102.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. move over</text>
+<text xml:space="preserve" text-anchor="middle" x="474.25" y="-88.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">columns: name, title</text>
+<text xml:space="preserve" text-anchor="middle" x="474.25" y="-75.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">code stops writing name</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M359.85,-94.54C367.17,-94.54 374.52,-94.54 381.75,-94.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="381.33,-97.34 389.33,-94.54 381.33,-91.74 381.33,-97.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M711.15,-119.83C711.15,-119.83 601.05,-119.83 601.05,-119.83 595.05,-119.83 589.05,-113.83 589.05,-107.83 589.05,-107.83 589.05,-81.25 589.05,-81.25 589.05,-75.25 595.05,-69.25 601.05,-69.25 601.05,-69.25 711.15,-69.25 711.15,-69.25 717.15,-69.25 723.15,-75.25 723.15,-81.25 723.15,-81.25 723.15,-107.83 723.15,-107.83 723.15,-113.83 717.15,-119.83 711.15,-119.83"/>
+<text xml:space="preserve" text-anchor="middle" x="656.1" y="-102.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. contract</text>
+<text xml:space="preserve" text-anchor="middle" x="656.1" y="-88.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">columns: title</text>
+<text xml:space="preserve" text-anchor="middle" x="656.1" y="-75.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">nothing uses name</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M557.54,-94.54C564.83,-94.54 572.18,-94.54 579.4,-94.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="578.96,-97.34 586.96,-94.54 578.96,-91.74 578.96,-97.34"/>
+</g>
+</g>
+</svg>

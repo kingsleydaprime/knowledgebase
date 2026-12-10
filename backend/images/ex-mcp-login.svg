@@ -1,0 +1,66 @@
+<svg role="img" width="330pt" height="488pt"
+ viewBox="0.00 0.00 330.00 488.00" xmlns="http://www.w3.org/2000/svg">
+<title>How an assistant logs in as Bayo: a call with no token gets 401 pointing to the protected resource metadata, which names the authorization server; Bayo logs in and approves scopes there; the token's signature, issuer, audience and algorithm are checked, and it becomes an actor that is always a customer, with scopes on top</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 469.56)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-469.56 311.85,-469.56 311.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M209.48,-451.56C209.48,-451.56 84.38,-451.56 84.38,-451.56 78.38,-451.56 72.38,-445.56 72.38,-439.56 72.38,-439.56 72.38,-426.48 72.38,-426.48 72.38,-420.48 78.38,-414.48 84.38,-414.48 84.38,-414.48 209.48,-414.48 209.48,-414.48 215.48,-414.48 221.48,-420.48 221.48,-426.48 221.48,-426.48 221.48,-439.56 221.48,-439.56 221.48,-445.56 215.48,-451.56 209.48,-451.56"/>
+<text xml:space="preserve" text-anchor="middle" x="146.93" y="-434.17" font-family="Helvetica,Arial,sans-serif" font-size="13.00">assistant: POST /mcp</text>
+<text xml:space="preserve" text-anchor="middle" x="146.93" y="-420.67" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(no token)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M223.73,-382.48C223.73,-382.48 70.12,-382.48 70.12,-382.48 64.12,-382.48 58.13,-376.48 58.13,-370.48 58.13,-370.48 58.13,-357.4 58.13,-357.4 58.13,-351.4 64.13,-345.4 70.13,-345.4 70.13,-345.4 223.73,-345.4 223.73,-345.4 229.73,-345.4 235.73,-351.4 235.73,-357.4 235.73,-357.4 235.73,-370.48 235.73,-370.48 235.73,-376.48 229.73,-382.48 223.73,-382.48"/>
+<text xml:space="preserve" text-anchor="middle" x="146.93" y="-365.09" font-family="Helvetica,Arial,sans-serif" font-size="13.00">401 + WWW&#45;Authenticate:</text>
+<text xml:space="preserve" text-anchor="middle" x="146.93" y="-351.59" font-family="Helvetica,Arial,sans-serif" font-size="13.00">resource_metadata=...</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M146.93,-414.04C146.93,-407.28 146.93,-399.42 146.93,-392.01"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="149.73,-392.48 146.93,-384.48 144.13,-392.48 149.73,-392.48"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M259.35,-313.4C259.35,-313.4 34.5,-313.4 34.5,-313.4 28.5,-313.4 22.5,-307.4 22.5,-301.4 22.5,-301.4 22.5,-288.32 22.5,-288.32 22.5,-282.32 28.5,-276.32 34.5,-276.32 34.5,-276.32 259.35,-276.32 259.35,-276.32 265.35,-276.32 271.35,-282.32 271.35,-288.32 271.35,-288.32 271.35,-301.4 271.35,-301.4 271.35,-307.4 265.35,-313.4 259.35,-313.4"/>
+<text xml:space="preserve" text-anchor="middle" x="146.93" y="-296.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">/.well&#45;known/oauth&#45;protected&#45;resource</text>
+<text xml:space="preserve" text-anchor="middle" x="146.93" y="-282.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">names the authorization server</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M146.93,-344.96C146.93,-338.2 146.93,-330.34 146.93,-322.93"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="149.73,-323.4 146.93,-315.4 144.13,-323.4 149.73,-323.4"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M235.73,-244.32C235.73,-244.32 58.12,-244.32 58.12,-244.32 52.12,-244.32 46.13,-238.32 46.13,-232.32 46.13,-232.32 46.13,-219.24 46.13,-219.24 46.13,-213.24 52.13,-207.24 58.13,-207.24 58.13,-207.24 235.73,-207.24 235.73,-207.24 241.73,-207.24 247.73,-213.24 247.73,-219.24 247.73,-219.24 247.73,-232.32 247.73,-232.32 247.73,-238.32 241.73,-244.32 235.73,-244.32"/>
+<text xml:space="preserve" text-anchor="middle" x="146.93" y="-226.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">authorization server</text>
+<text xml:space="preserve" text-anchor="middle" x="146.93" y="-213.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo logs in, approves scopes</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M146.93,-275.88C146.93,-269.12 146.93,-261.26 146.93,-253.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="149.73,-254.32 146.93,-246.32 144.13,-254.32 149.73,-254.32"/>
+</g>
+<g id="node5" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M281.85,-175.24C281.85,-175.24 12,-175.24 12,-175.24 6,-175.24 0,-169.24 0,-163.24 0,-163.24 0,-150.16 0,-150.16 0,-144.16 6,-138.16 12,-138.16 12,-138.16 281.85,-138.16 281.85,-138.16 287.85,-138.16 293.85,-144.16 293.85,-150.16 293.85,-150.16 293.85,-163.24 293.85,-163.24 293.85,-169.24 287.85,-175.24 281.85,-175.24"/>
+<text xml:space="preserve" text-anchor="middle" x="146.93" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">access token</text>
+<text xml:space="preserve" text-anchor="middle" x="146.93" y="-144.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">aud = .../mcp, scope = menu:read orders:write</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M146.93,-206.8C146.93,-200.04 146.93,-192.18 146.93,-184.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="149.73,-185.24 146.93,-177.24 144.13,-185.24 149.73,-185.24"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M246.98,-106.16C246.98,-106.16 46.88,-106.16 46.88,-106.16 40.88,-106.16 34.88,-100.16 34.88,-94.16 34.88,-94.16 34.88,-81.08 34.88,-81.08 34.88,-75.08 40.88,-69.08 46.88,-69.08 46.88,-69.08 246.98,-69.08 246.98,-69.08 252.98,-69.08 258.98,-75.08 258.98,-81.08 258.98,-81.08 258.98,-94.16 258.98,-94.16 258.98,-100.16 252.98,-106.16 246.98,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="146.93" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">requireMcpUser: signature, issuer,</text>
+<text xml:space="preserve" text-anchor="middle" x="146.93" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">audience, algorithm, known user</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M146.93,-137.72C146.93,-130.96 146.93,-123.1 146.93,-115.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="149.73,-116.16 146.93,-108.16 144.13,-116.16 149.73,-116.16"/>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M235.35,-37.08C235.35,-37.08 58.5,-37.08 58.5,-37.08 52.5,-37.08 46.5,-31.08 46.5,-25.08 46.5,-25.08 46.5,-12 46.5,-12 46.5,-6 52.5,0 58.5,0 58.5,0 235.35,0 235.35,0 241.35,0 247.35,-6 247.35,-12 247.35,-12 247.35,-25.08 247.35,-25.08 247.35,-31.08 241.35,-37.08 235.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="146.93" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">McpActor: Bayo, role customer</text>
+<text xml:space="preserve" text-anchor="middle" x="146.93" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">+ scopes</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M146.93,-68.64C146.93,-61.88 146.93,-54.02 146.93,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="149.73,-47.08 146.93,-39.08 144.13,-47.08 149.73,-47.08"/>
+</g>
+</g>
+</svg>

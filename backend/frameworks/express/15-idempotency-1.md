@@ -219,7 +219,7 @@ Only the new files are shown. No route uses the store yet; part 2 writes the mid
 1. **A new key per retry.** Then every retry looks new, and you're back to duplicates. One key per *action*.
 2. **Keys that aren't scoped to the user.** One customer could replay another's response. Key on `(user_id, key)`.
 3. **Check-then-insert for claiming keys.** Two retries at the same instant both see "no key" and both run. Let the primary key decide.
-4. **Keeping keys forever.** The table grows without end. Keep them for a day or so; we add a cleanup job in [[backend/frameworks/express/18-background-jobs|lesson 18]].
+4. **Keeping keys forever.** The table grows without end. Keep them for a day or so; we add a cleanup job in [[backend/frameworks/express/18-background-jobs-1|lesson 18]].
 
 ## Check your understanding
 <!-- bite: 8471dde3-6b2e-467e-9f7e-ed5603834434 -->

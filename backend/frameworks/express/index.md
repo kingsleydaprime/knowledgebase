@@ -64,28 +64,48 @@ Every lesson ends with **your project so far** (the folder tree and what each fi
 
 **Part 4: what real products need**
 
-17. [[backend/frameworks/express/17-payments-and-webhooks|17 — Payments and Webhooks]]: Paystack checkout, receiving and verifying webhooks, and sending signed webhooks to a delivery partner.
-18. [[backend/frameworks/express/18-background-jobs|18 — Background Jobs and Queues]]: BullMQ on Redis for work that shouldn't make the customer wait.
-19. [[backend/frameworks/express/19-caching|19 — Caching with Redis]]: caching the menu, and keeping the cache honest when it changes.
-20. [[backend/frameworks/express/20-real-time|20 — Real-time Updates]]: a live kitchen screen with server-sent events.
+1. [[backend/frameworks/express/17-payments-and-webhooks-1|17 — Payments and Webhooks 1: Starting a Checkout]]: why paying spans requests, the payments table, a Paystack client, and starting a checkout.
+1. [[backend/frameworks/express/17-payments-and-webhooks-2|17 — Payments and Webhooks 2: Receiving Paystack's Webhook]]: raw body, signature, settling exactly once, testing through a tunnel, and the verify call.
+1. [[backend/frameworks/express/17-payments-and-webhooks-3|17 — Payments and Webhooks 3: Sending Our Own Webhooks]]: signed webhooks to Okada Riders with retries, backoff and jitter, and tests.
+1. [[backend/frameworks/express/18-background-jobs-1|18 — Background Jobs and Queues 1: Queues and a Worker]]: what belongs in a job, BullMQ on Redis, and the worker as a second program.
+1. [[backend/frameworks/express/18-background-jobs-2|18 — Background Jobs and Queues 2: Using Jobs Safely]]: job ids, delayed and scheduled jobs, a sweeper, polite shutdown, and tests.
+1. [[backend/frameworks/express/19-caching-1|19 — Caching with Redis 1: Cache-Aside, at the Right Layer]]: what to cache, a second Redis, a cache-aside helper, and caching below the presenter.
+1. [[backend/frameworks/express/19-caching-2|19 — Caching with Redis 2: Staying Honest, HTTP Caching and Shared Limits]]: generations, `Cache-Control` and `ETag`, and rate limits in Redis.
+1. [[backend/frameworks/express/20-real-time-1|20 — Real-time Updates 1: A Stream for the Kitchen]]: polling, SSE and WebSockets, an SSE stream with heartbeats, and snapshot then changes.
+1. [[backend/frameworks/express/20-real-time-2|20 — Real-time Updates 2: Logins, Many Servers and Customers]]: stream tickets, Redis pub/sub across servers, and a customer stream.
 
 **Part 5: other ways to talk**
 
-21. [[backend/frameworks/express/21-graphql|21 — GraphQL]]: the same menu and orders as a GraphQL API, and when it beats REST.
-22. [[backend/frameworks/express/22-grpc|22 — gRPC]]: Protocol Buffers, a gRPC service in Node, and why services use it to talk to each other.
-23. [[backend/frameworks/express/23-mcp-server|23 — Building an MCP Server]]: the menu and orders as tools and resources an AI assistant can use, mounted in the same Express app over Streamable HTTP.
-24. [[backend/frameworks/express/24-mcp-in-production|24 — MCP in Production]]: logging in as the customer (OAuth for MCP), the same permissions as every other route, prompt injection, confirming before an AI spends money, and rate limits.
+1. [[backend/frameworks/express/21-graphql-1|21 — GraphQL 1: A Schema on the Same Services]]: the schema, GraphQL Yoga in Express, and resolvers over the same services.
+1. [[backend/frameworks/express/21-graphql-2|21 — GraphQL 2: N+1, Errors and Limits]]: DataLoader, errors with REST's codes, depth and cost limits, and when GraphQL wins.
+1. [[backend/frameworks/express/22-grpc-1|22 — gRPC 1: A .proto and a Server]]: what gRPC is for, the `.proto` file, and a gRPC server next to Express.
+1. [[backend/frameworks/express/22-grpc-2|22 — gRPC 2: Errors, Deadlines, Streams and Safe Changes]]: status codes, a client with deadlines, streaming, and changing a `.proto` safely.
+1. [[backend/frameworks/express/23-mcp-server-1|23 — Building an MCP Server 1: Tools an AI Can Use]]: what MCP is, tools designed for a model, and errors it can recover from.
+1. [[backend/frameworks/express/23-mcp-server-2|23 — Building an MCP Server 2: Resources, Prompts and Streamable HTTP]]: a resource and a prompt, a stateless `/mcp` endpoint, trying it, and tests.
+1. [[backend/frameworks/express/24-mcp-in-production-1|24 — MCP in Production 1: Logging In as the Person]]: OAuth for MCP, token checks, a customer-only actor, and scopes.
+1. [[backend/frameworks/express/24-mcp-in-production-2|24 — MCP in Production 2: No Spending on a Guess]]: quotes, confirmation through elicitation, and payment kept with the person.
+1. [[backend/frameworks/express/24-mcp-in-production-3|24 — MCP in Production 3: Prompt Injection, Limits and an Audit Trail]]: blast radius, per-user limits, a daily cap, and a record of what the AI did.
 
 **Part 6: more than one service**
 
-25. [[backend/frameworks/express/25-splitting-out-a-microservice|25 — Splitting Out a Microservice]]: a separate notifications service, events like `order.placed`, and the outbox pattern.
-26. [[backend/frameworks/express/26-calling-services-safely|26 — Calling Other Services Safely]]: gRPC calls with timeouts, retries, circuit breakers, and service-to-service auth.
+1. [[backend/frameworks/express/25-splitting-out-a-microservice-1|25 — Splitting Out a Microservice 1: Where to Cut]]: when to split at all, a good first service, a monorepo, private databases, and designing events.
+1. [[backend/frameworks/express/25-splitting-out-a-microservice-2|25 — Splitting Out a Microservice 2: The Outbox and the Relay]]: events written in the same transaction as the change, and a relay that publishes them at least once.
+1. [[backend/frameworks/express/25-splitting-out-a-microservice-3|25 — Splitting Out a Microservice 3: Consumers and the Notifications Service]]: Redis Streams consumer groups, acks and stuck messages, and the notifications service itself.
+1. [[backend/frameworks/express/26-calling-services-safely-1|26 — Calling Other Services Safely 1: Deadlines and Retries]]: why slow is worse than down, a deadline on every call, and retries that back off.
+1. [[backend/frameworks/express/26-calling-services-safely-2|26 — Calling Other Services Safely 2: Circuit Breakers and Fallbacks]]: a breaker with three states, fallbacks, bulkheads, and the same habits for Paystack.
+1. [[backend/frameworks/express/26-calling-services-safely-3|26 — Calling Other Services Safely 3: Who's Calling?]]: short-lived service tokens, scopes per call, TLS, and testing failure on purpose.
 
 **Part 7: production**
 
-27. [[backend/frameworks/express/27-observability|27 — Observability]]: structured logs with pino, request IDs across services, metrics and tracing.
-28. [[backend/frameworks/express/28-production-config-and-docker|28 — Production Config and Docker]]: validated config, health checks, graceful shutdown, a Dockerfile, and Docker Compose for the whole system.
-29. [[backend/frameworks/express/29-ci-and-deployment|29 — CI and Deployment]]: GitHub Actions running the tests, migrations on deploy, deploying to a real server, and rolling back.
+1. [[backend/frameworks/express/27-observability-1|27 — Observability 1: Logs You Can Search]]: structured logs with pino, redaction, and one id across HTTP, gRPC and events.
+1. [[backend/frameworks/express/27-observability-2|27 — Observability 2: Metrics]]: prom-client, labels and cardinality, Prometheus, RED, and percentiles instead of averages.
+1. [[backend/frameworks/express/27-observability-3|27 — Observability 3: Traces and Alerts]]: OpenTelemetry and Jaeger, traces through the stream, and alerts on what customers feel.
+1. [[backend/frameworks/express/28-production-config-and-docker-1|28 — Production Config and Docker 1: Config, Health and Shutdown]]: every setting checked at start-up, liveness and readiness, and a polite shutdown.
+1. [[backend/frameworks/express/28-production-config-and-docker-2|28 — Production Config and Docker 2: Least Power and the Dockerfile]]: a database user that can't drop tables, migrations as their own step, and a small, safe image.
+1. [[backend/frameworks/express/28-production-config-and-docker-3|28 — Production Config and Docker 3: The Whole System in Compose]]: one file and one command for everything, in order, with one door open.
+1. [[backend/frameworks/express/29-ci-and-deployment-1|29 — CI and Deployment 1: A Pipeline That Checks Every Change]]: GitHub Actions with type-checks and real-database tests, a protected `main`, and images tagged by commit.
+1. [[backend/frameworks/express/29-ci-and-deployment-2|29 — CI and Deployment 2: A Server and a Deploy]]: Caddy for HTTPS, a production Compose file, and a deploy that checks itself and rolls back.
+1. [[backend/frameworks/express/29-ci-and-deployment-3|29 — CI and Deployment 3: Safe Changes, Rollbacks and Upkeep]]: expand and contract, rolling back by hand, Dependabot, and a safe pipeline.
 
 ## What to know
 
@@ -104,4 +124,4 @@ Every lesson ends with **your project so far** (the folder tree and what each fi
 
 ## About this subject
 
-Written for Express 5 and Node.js 23.6 or later (24 LTS recommended), which runs TypeScript directly with no build step. All 29 lessons were written in November 2026. **Being brought to the vault standard (from 2026-12-09):** a set-up lesson 00, pictures from `scripts/diagrams/backend_express.py`, tagged quizzes and a Next hand-off in every lesson, long lessons split into parts, and the missing Mama Put steps added so the project touches every concept in [[backend/index|Backend]]. Done so far: 00–16 (06, 07, 09, 10, 11, 13, 14, 15, 16 split into two parts each; 08 and 12 into three). File numbers are temporary until the whole subject is done, then everything is renumbered once. Until November 2026 Express shared a subject with Node.js and NestJS, and it had only one note.
+Written for Express 5 and Node.js 23.6 or later (24 LTS recommended), which runs TypeScript directly with no build step. All 29 lessons were written in November 2026. **Being brought to the vault standard (from 2026-12-09):** a set-up lesson 00, pictures from `scripts/diagrams/backend_express.py`, tagged quizzes and a Next hand-off in every lesson, long lessons split into parts, and the missing Mama Put steps added so the project touches every concept in [[backend/index|Backend]]. Done so far: 00–29, every lesson (06, 07, 09, 10, 11, 13, 14, 15, 16, 18–23 split into two parts each; 08, 12, 17, 24 and 25–29 into three). File numbers are temporary until the whole subject is done, then everything is renumbered once. Until November 2026 Express shared a subject with Node.js and NestJS, and it had only one note.

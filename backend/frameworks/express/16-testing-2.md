@@ -314,7 +314,7 @@ Mama Put API is now tested at every level: the rules, every route through the re
 
 Which means we can finally build the scary things with confidence. And the scariest is money. So far, "placing an order" just writes a row. Mama wants to be *paid*. That means talking to Paystack: sending customers to pay, and then believing Paystack, and only Paystack, when it calls *us* back to say "Ada paid ₦3,000". That's payments and webhooks.
 
-**Next:** [[backend/frameworks/express/17-payments-and-webhooks|Payments and Webhooks]]. Paystack checkout, receiving and verifying webhooks, and sending signed webhooks to a delivery partner.
+**Next:** [[backend/frameworks/express/17-payments-and-webhooks-1|Payments and Webhooks]]. Paystack checkout, receiving and verifying webhooks, and sending signed webhooks to a delivery partner.
 
 ## Related
 <!-- bite: 07fca867-5dc1-49a2-b59f-49e97dd6c800 -->

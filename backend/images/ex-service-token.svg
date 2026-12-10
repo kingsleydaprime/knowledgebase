@@ -1,0 +1,72 @@
+<svg role="img" width="557pt" height="421pt"
+ viewBox="0.00 0.00 557.00 421.00" xmlns="http://www.w3.org/2000/svg">
+<title>A service token checked: notifications signs a 2-minute ES256 token with its private key; the API picks the public key by issuer, verifies, then checks the scope; no token, a wrong key or an expired one gives UNAUTHENTICATED, a missing scope PERMISSION_DENIED, and a good token gets the contact</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 403.4)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-403.4 539.1,-403.4 539.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M238.35,-385.4C238.35,-385.4 12,-385.4 12,-385.4 6,-385.4 0,-379.4 0,-373.4 0,-373.4 0,-333.32 0,-333.32 0,-327.32 6,-321.32 12,-321.32 12,-321.32 238.35,-321.32 238.35,-321.32 244.35,-321.32 250.35,-327.32 250.35,-333.32 250.35,-333.32 250.35,-373.4 250.35,-373.4 250.35,-379.4 244.35,-385.4 238.35,-385.4"/>
+<text xml:space="preserve" text-anchor="middle" x="125.18" y="-368.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">notifications signs with its PRIVATE key</text>
+<text xml:space="preserve" text-anchor="middle" x="125.18" y="-354.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">iss notifications, aud mama&#45;put&#45;api</text>
+<text xml:space="preserve" text-anchor="middle" x="125.18" y="-341.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">scope customers:read&#45;contact, 2 min</text>
+<text xml:space="preserve" text-anchor="middle" x="125.18" y="-327.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(reused for 90 s)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M197.48,-278.07C197.48,-278.07 52.88,-278.07 52.88,-278.07 46.88,-278.07 40.88,-272.07 40.88,-266.07 40.88,-266.07 40.88,-252.99 40.88,-252.99 40.88,-246.99 46.88,-240.99 52.88,-240.99 52.88,-240.99 197.48,-240.99 197.48,-240.99 203.48,-240.99 209.48,-246.99 209.48,-252.99 209.48,-252.99 209.48,-266.07 209.48,-266.07 209.48,-272.07 203.48,-278.07 197.48,-278.07"/>
+<text xml:space="preserve" text-anchor="middle" x="125.18" y="-260.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">API: read iss only to pick</text>
+<text xml:space="preserve" text-anchor="middle" x="125.18" y="-247.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">notifications&#39; PUBLIC key</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M125.18,-320.76C125.18,-310.06 125.18,-298.22 125.18,-287.88"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="127.98,-288.04 125.18,-280.04 122.38,-288.04 127.98,-288.04"/>
+<text xml:space="preserve" text-anchor="middle" x="133.43" y="-294.87" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M210.98,-197.74C210.98,-197.74 39.38,-197.74 39.38,-197.74 33.38,-197.74 27.38,-191.74 27.38,-185.74 27.38,-185.74 27.38,-172.66 27.38,-172.66 27.38,-166.66 33.38,-160.66 39.38,-160.66 39.38,-160.66 210.98,-160.66 210.98,-160.66 216.98,-160.66 222.98,-166.66 222.98,-172.66 222.98,-172.66 222.98,-185.74 222.98,-185.74 222.98,-191.74 216.98,-197.74 210.98,-197.74"/>
+<text xml:space="preserve" text-anchor="middle" x="125.18" y="-180.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">jwtVerify: signature, issuer,</text>
+<text xml:space="preserve" text-anchor="middle" x="125.18" y="-166.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">audience, ES256, not expired</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M125.18,-240.36C125.18,-230.67 125.18,-218.55 125.18,-207.73"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="127.98,-207.78 125.18,-199.78 122.38,-207.78 127.98,-207.78"/>
+<text xml:space="preserve" text-anchor="middle" x="133.43" y="-214.54" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M183.6,-117.41C183.6,-117.41 18.75,-117.41 18.75,-117.41 12.75,-117.41 6.75,-111.41 6.75,-105.41 6.75,-105.41 6.75,-92.33 6.75,-92.33 6.75,-86.33 12.75,-80.33 18.75,-80.33 18.75,-80.33 183.6,-80.33 183.6,-80.33 189.6,-80.33 195.6,-86.33 195.6,-92.33 195.6,-92.33 195.6,-105.41 195.6,-105.41 195.6,-111.41 189.6,-117.41 183.6,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="101.18" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UNAUTHENTICATED</text>
+<text xml:space="preserve" text-anchor="middle" x="101.18" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no token, wrong key, expired</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M119.61,-160.03C116.58,-150.15 112.77,-137.73 109.41,-126.74"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="112.18,-126.21 107.15,-119.39 106.82,-127.86 112.18,-126.21"/>
+<text xml:space="preserve" text-anchor="middle" x="123.99" y="-134.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">fails</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M417.35,-116.87C417.35,-116.87 233,-116.87 233,-116.87 227,-116.87 221,-110.87 221,-104.87 221,-104.87 221,-92.87 221,-92.87 221,-86.87 227,-80.87 233,-80.87 233,-80.87 417.35,-80.87 417.35,-80.87 423.35,-80.87 429.35,-86.87 429.35,-92.87 429.35,-92.87 429.35,-104.87 429.35,-104.87 429.35,-110.87 423.35,-116.87 417.35,-116.87"/>
+<text xml:space="preserve" text-anchor="middle" x="325.18" y="-93.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">scope customers:read&#45;contact?</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M171.56,-160.03C201.52,-148.3 240.59,-133 271.83,-120.76"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="272.58,-123.48 279.01,-117.95 270.54,-118.26 272.58,-123.48"/>
+<text xml:space="preserve" text-anchor="middle" x="245.4" y="-134.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M292.35,-36.54C292.35,-36.54 156,-36.54 156,-36.54 150,-36.54 144,-30.54 144,-24.54 144,-24.54 144,-12.54 144,-12.54 144,-6.54 150,-0.54 156,-0.54 156,-0.54 292.35,-0.54 292.35,-0.54 298.35,-0.54 304.35,-6.54 304.35,-12.54 304.35,-12.54 304.35,-24.54 304.35,-24.54 304.35,-30.54 298.35,-36.54 292.35,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="224.18" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PERMISSION_DENIED</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M302.51,-80.29C288.21,-69.21 269.59,-54.76 254.09,-42.74"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="256,-40.68 247.96,-37.99 252.57,-45.1 256,-40.68"/>
+<text xml:space="preserve" text-anchor="middle" x="286.72" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M509.1,-37.08C509.1,-37.08 341.25,-37.08 341.25,-37.08 335.25,-37.08 329.25,-31.08 329.25,-25.08 329.25,-25.08 329.25,-12 329.25,-12 329.25,-6 335.25,0 341.25,0 341.25,0 509.1,0 509.1,0 515.1,0 521.1,-6 521.1,-12 521.1,-12 521.1,-25.08 521.1,-25.08 521.1,-31.08 515.1,-37.08 509.1,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="425.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the contact; logged:</text>
+<text xml:space="preserve" text-anchor="middle" x="425.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">notifications read customer 7</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M347.37,-80.49C361.31,-69.56 379.49,-55.33 394.77,-43.36"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="396.24,-45.76 400.81,-38.63 392.79,-41.35 396.24,-45.76"/>
+<text xml:space="preserve" text-anchor="middle" x="389.41" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+</g>
+</svg>

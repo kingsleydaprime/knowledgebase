@@ -694,7 +694,7 @@ Everything here is safe because it only reads a public menu. Bayo's next questio
 <!-- bite: cf1c981e-acf4-4915-ba72-9a4e9d07e954 -->
 
 - [[backend/frameworks/net-http/24-mcp-in-production|Next: MCP in Production]]
-- [[backend/frameworks/express/23-mcp-server|The same lesson in Express]] — the TypeScript SDK with zod schemas and a fresh server per request
+- [[backend/frameworks/express/23-mcp-server-1|The same lesson in Express]] — the TypeScript SDK with zod schemas and a fresh server per request
 - [[backend/frameworks/net-http/07-errors|Errors and Structured Responses]] — the split between our errors and everything else
 - [[backend/frameworks/net-http/06-validation|Input Validation]] — why a schema is the start of checking, not the end
 

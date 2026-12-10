@@ -1,0 +1,50 @@
+<svg role="img" width="324pt" height="377pt"
+ viewBox="0.00 0.00 324.00 377.00" xmlns="http://www.w3.org/2000/svg">
+<title>Who's who in MCP: Bayo talks to the host, an AI app; its MCP client sends JSON-RPC to Mama Put's MCP server at POST /mcp; the server offers two tools (search_menu, get_dish), a resource and a prompt, and every tool calls the same menu service as REST</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 359.15)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-359.15 306.3,-359.15 306.3,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M215.1,-341.15C215.1,-341.15 66,-341.15 66,-341.15 60,-341.15 54,-335.15 54,-329.15 54,-329.15 54,-316.07 54,-316.07 54,-310.07 60,-304.07 66,-304.07 66,-304.07 215.1,-304.07 215.1,-304.07 221.1,-304.07 227.1,-310.07 227.1,-316.07 227.1,-316.07 227.1,-329.15 227.1,-329.15 227.1,-335.15 221.1,-341.15 215.1,-341.15"/>
+<text xml:space="preserve" text-anchor="middle" x="140.55" y="-323.76" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo: what&#39;s cheap today,</text>
+<text xml:space="preserve" text-anchor="middle" x="140.55" y="-310.26" font-family="Helvetica,Arial,sans-serif" font-size="13.00">something with rice?</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M216.23,-271.07C216.23,-271.07 64.88,-271.07 64.88,-271.07 58.88,-271.07 52.88,-265.07 52.88,-259.07 52.88,-259.07 52.88,-245.99 52.88,-245.99 52.88,-239.99 58.88,-233.99 64.88,-233.99 64.88,-233.99 216.23,-233.99 216.23,-233.99 222.23,-233.99 228.23,-239.99 228.23,-245.99 228.23,-245.99 228.23,-259.07 228.23,-259.07 228.23,-265.07 222.23,-271.07 216.23,-271.07"/>
+<text xml:space="preserve" text-anchor="middle" x="140.55" y="-253.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">host: an AI app</text>
+<text xml:space="preserve" text-anchor="middle" x="140.55" y="-240.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(the model chooses tools)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M140.55,-303.72C140.55,-296.74 140.55,-288.58 140.55,-280.89"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="143.35,-281.05 140.55,-273.05 137.75,-281.05 143.35,-281.05"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M186.98,-200.99C186.98,-200.99 94.13,-200.99 94.13,-200.99 88.13,-200.99 82.13,-194.99 82.13,-188.99 82.13,-188.99 82.13,-175.91 82.13,-175.91 82.13,-169.91 88.13,-163.91 94.13,-163.91 94.13,-163.91 186.98,-163.91 186.98,-163.91 192.98,-163.91 198.98,-169.91 198.98,-175.91 198.98,-175.91 198.98,-188.99 198.98,-188.99 198.98,-194.99 192.98,-200.99 186.98,-200.99"/>
+<text xml:space="preserve" text-anchor="middle" x="140.55" y="-183.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">MCP client</text>
+<text xml:space="preserve" text-anchor="middle" x="140.55" y="-170.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(one per server)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M140.55,-233.64C140.55,-226.66 140.55,-218.5 140.55,-210.81"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="143.35,-210.97 140.55,-202.97 137.75,-210.97 143.35,-210.97"/>
+</g>
+<g id="node4" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M269.1,-120.66C269.1,-120.66 12,-120.66 12,-120.66 6,-120.66 0,-114.66 0,-108.66 0,-108.66 0,-82.08 0,-82.08 0,-76.08 6,-70.08 12,-70.08 12,-70.08 269.1,-70.08 269.1,-70.08 275.1,-70.08 281.1,-76.08 281.1,-82.08 281.1,-82.08 281.1,-108.66 281.1,-108.66 281.1,-114.66 275.1,-120.66 269.1,-120.66"/>
+<text xml:space="preserve" text-anchor="middle" x="140.55" y="-103.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Mama Put MCP server, POST /mcp</text>
+<text xml:space="preserve" text-anchor="middle" x="140.55" y="-89.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">tools: search_menu, get_dish</text>
+<text xml:space="preserve" text-anchor="middle" x="140.55" y="-76.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">resource: todays&#45;menu · prompt: plan_lunch</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M140.55,-163.41C140.55,-153.8 140.55,-141.67 140.55,-130.38"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="143.35,-130.68 140.55,-122.68 137.75,-130.68 143.35,-130.68"/>
+<text xml:space="preserve" text-anchor="middle" x="214.43" y="-137.46" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">JSON&#45;RPC: tools/list, tools/call</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M215.48,-37.08C215.48,-37.08 65.62,-37.08 65.62,-37.08 59.62,-37.08 53.63,-31.08 53.63,-25.08 53.63,-25.08 53.63,-12 53.63,-12 53.63,-6 59.63,0 65.63,0 65.63,0 215.48,0 215.48,0 221.48,0 227.48,-6 227.48,-12 227.48,-12 227.48,-25.08 227.48,-25.08 227.48,-31.08 221.48,-37.08 215.48,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="140.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menuService</text>
+<text xml:space="preserve" text-anchor="middle" x="140.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(the same rules as REST)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M140.55,-69.45C140.55,-62.32 140.55,-54.5 140.55,-47.22"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="143.35,-47.24 140.55,-39.24 137.75,-47.24 143.35,-47.24"/>
+</g>
+</g>
+</svg>

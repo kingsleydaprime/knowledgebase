@@ -1,0 +1,61 @@
+<svg role="img" width="1031pt" height="87pt"
+ viewBox="0.00 0.00 1031.00 87.00" xmlns="http://www.w3.org/2000/svg">
+<title>A breaker over a minute: closed while calls work; the fifth failure within 10 s opens it at 5 s; calls fail at once until 20 s; the trial at 21 s fails, so open again; the trial at 36 s works and it closes</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 68.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-68.58 1013.35,-68.58 1013.35,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M101.1,-50.58C101.1,-50.58 12,-50.58 12,-50.58 6,-50.58 0,-44.58 0,-38.58 0,-38.58 0,-12 0,-12 0,-6 6,0 12,0 12,0 101.1,0 101.1,0 107.1,0 113.1,-6 113.1,-12 113.1,-12 113.1,-38.58 113.1,-38.58 113.1,-44.58 107.1,-50.58 101.1,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="56.55" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">closed</text>
+<text xml:space="preserve" text-anchor="middle" x="56.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">0 s: ok</text>
+<text xml:space="preserve" text-anchor="middle" x="56.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1&#45;5 s: 5 failures</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M319.7,-50.58C319.7,-50.58 197.6,-50.58 197.6,-50.58 191.6,-50.58 185.6,-44.58 185.6,-38.58 185.6,-38.58 185.6,-12 185.6,-12 185.6,-6 191.6,0 197.6,0 197.6,0 319.7,0 319.7,0 325.7,0 331.7,-6 331.7,-12 331.7,-12 331.7,-38.58 331.7,-38.58 331.7,-44.58 325.7,-50.58 319.7,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="258.65" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">open at 5 s</text>
+<text xml:space="preserve" text-anchor="middle" x="258.65" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">8 s, 19 s: fail at once,</text>
+<text xml:space="preserve" text-anchor="middle" x="258.65" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no network</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M113.56,-25.29C132.81,-25.29 154.77,-25.29 175.66,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="175.65,-28.09 183.65,-25.29 175.65,-22.49 175.65,-28.09"/>
+<text xml:space="preserve" text-anchor="middle" x="149.35" y="-26.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">5 in 10 s</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M549.55,-43.83C549.55,-43.83 448.45,-43.83 448.45,-43.83 442.45,-43.83 436.45,-37.83 436.45,-31.83 436.45,-31.83 436.45,-18.75 436.45,-18.75 436.45,-12.75 442.45,-6.75 448.45,-6.75 448.45,-6.75 549.55,-6.75 549.55,-6.75 555.55,-6.75 561.55,-12.75 561.55,-18.75 561.55,-18.75 561.55,-31.83 561.55,-31.83 561.55,-37.83 555.55,-43.83 549.55,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="499" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">half&#45;open at 21 s</text>
+<text xml:space="preserve" text-anchor="middle" x="499" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one trial call: fails</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M332.13,-25.29C362.04,-25.29 396.61,-25.29 426.42,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="426.41,-28.09 434.41,-25.29 426.41,-22.49 426.41,-28.09"/>
+<text xml:space="preserve" text-anchor="middle" x="384.07" y="-26.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">15 s cool&#45;down</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M713.65,-43.83C713.65,-43.83 606.55,-43.83 606.55,-43.83 600.55,-43.83 594.55,-37.83 594.55,-31.83 594.55,-31.83 594.55,-18.75 594.55,-18.75 594.55,-12.75 600.55,-6.75 606.55,-6.75 606.55,-6.75 713.65,-6.75 713.65,-6.75 719.65,-6.75 725.65,-12.75 725.65,-18.75 725.65,-18.75 725.65,-31.83 725.65,-31.83 725.65,-37.83 719.65,-43.83 713.65,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="660.1" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">open again at 21 s</text>
+<text xml:space="preserve" text-anchor="middle" x="660.1" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">for 15 s</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M561.97,-25.29C569.47,-25.29 577.2,-25.29 584.86,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="584.64,-28.09 592.64,-25.29 584.64,-22.49 584.64,-28.09"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M882.25,-43.83C882.25,-43.83 770.65,-43.83 770.65,-43.83 764.65,-43.83 758.65,-37.83 758.65,-31.83 758.65,-31.83 758.65,-18.75 758.65,-18.75 758.65,-12.75 764.65,-6.75 770.65,-6.75 770.65,-6.75 882.25,-6.75 882.25,-6.75 888.25,-6.75 894.25,-12.75 894.25,-18.75 894.25,-18.75 894.25,-31.83 894.25,-31.83 894.25,-37.83 888.25,-43.83 882.25,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="826.45" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">half&#45;open at 36 s</text>
+<text xml:space="preserve" text-anchor="middle" x="826.45" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one trial call: works</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M726.06,-25.29C733.58,-25.29 741.31,-25.29 748.97,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="748.76,-28.09 756.76,-25.29 748.76,-22.49 748.76,-28.09"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M983.35,-43.83C983.35,-43.83 939.25,-43.83 939.25,-43.83 933.25,-43.83 927.25,-37.83 927.25,-31.83 927.25,-31.83 927.25,-18.75 927.25,-18.75 927.25,-12.75 933.25,-6.75 939.25,-6.75 939.25,-6.75 983.35,-6.75 983.35,-6.75 989.35,-6.75 995.35,-12.75 995.35,-18.75 995.35,-18.75 995.35,-31.83 995.35,-31.83 995.35,-37.83 989.35,-43.83 983.35,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="961.3" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">closed</text>
+<text xml:space="preserve" text-anchor="middle" x="961.3" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">37 s: ok</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M894.65,-25.29C902.53,-25.29 910.39,-25.29 917.79,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="917.37,-28.09 925.37,-25.29 917.37,-22.49 917.37,-28.09"/>
+</g>
+</g>
+</svg>

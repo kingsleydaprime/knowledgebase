@@ -1,0 +1,68 @@
+<svg role="img" width="600pt" height="359pt"
+ viewBox="0.00 0.00 600.00 359.00" xmlns="http://www.w3.org/2000/svg">
+<title>Cache-aside for the menu: look in the cache Redis; a hit returns at once; on a miss, one load per server reads Postgres while the others wait for it, then stores the answer for 10 seconds plus jitter; if Redis is down the read falls straight through to Postgres</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 341.33)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-341.33 581.6,-341.33 581.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M324.6,-323.33C324.6,-323.33 186.75,-323.33 186.75,-323.33 180.75,-323.33 174.75,-317.33 174.75,-311.33 174.75,-311.33 174.75,-299.33 174.75,-299.33 174.75,-293.33 180.75,-287.33 186.75,-287.33 186.75,-287.33 324.6,-287.33 324.6,-287.33 330.6,-287.33 336.6,-293.33 336.6,-299.33 336.6,-299.33 336.6,-311.33 336.6,-311.33 336.6,-317.33 330.6,-323.33 324.6,-323.33"/>
+<text xml:space="preserve" text-anchor="middle" x="255.68" y="-299.73" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menuService.list(query)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M334.73,-254.33C334.73,-254.33 176.62,-254.33 176.62,-254.33 170.62,-254.33 164.62,-248.33 164.62,-242.33 164.62,-242.33 164.62,-230.33 164.62,-230.33 164.62,-224.33 170.62,-218.33 176.62,-218.33 176.62,-218.33 334.73,-218.33 334.73,-218.33 340.73,-218.33 346.73,-224.33 346.73,-230.33 346.73,-230.33 346.73,-242.33 346.73,-242.33 346.73,-248.33 340.73,-254.33 334.73,-254.33"/>
+<text xml:space="preserve" text-anchor="middle" x="255.68" y="-230.73" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cache.getOrLoad(key, 10 s)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M255.68,-286.73C255.68,-279.75 255.68,-271.57 255.68,-263.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="258.48,-264.1 255.68,-256.1 252.88,-264.1 258.48,-264.1"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M133.35,-175.08C133.35,-175.08 12,-175.08 12,-175.08 6,-175.08 0,-169.08 0,-163.08 0,-163.08 0,-150 0,-150 0,-144 6,-138 12,-138 12,-138 133.35,-138 133.35,-138 139.35,-138 145.35,-144 145.35,-150 145.35,-150 145.35,-163.08 145.35,-163.08 145.35,-169.08 139.35,-175.08 133.35,-175.08"/>
+<text xml:space="preserve" text-anchor="middle" x="72.68" y="-157.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">hit: return the copy</text>
+<text xml:space="preserve" text-anchor="middle" x="72.68" y="-144.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(about a millisecond)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M214.61,-217.87C187.77,-206.47 152.52,-191.48 123.86,-179.3"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="125.05,-176.76 116.59,-176.21 122.86,-181.91 125.05,-176.76"/>
+<text xml:space="preserve" text-anchor="middle" x="188.63" y="-191.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">found</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M329.1,-175.08C329.1,-175.08 182.25,-175.08 182.25,-175.08 176.25,-175.08 170.25,-169.08 170.25,-163.08 170.25,-163.08 170.25,-150 170.25,-150 170.25,-144 176.25,-138 182.25,-138 182.25,-138 329.1,-138 329.1,-138 335.1,-138 341.1,-144 341.1,-150 341.1,-150 341.1,-163.08 341.1,-163.08 341.1,-169.08 335.1,-175.08 329.1,-175.08"/>
+<text xml:space="preserve" text-anchor="middle" x="255.68" y="-157.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">miss: one load per server</text>
+<text xml:space="preserve" text-anchor="middle" x="255.68" y="-144.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(the others wait for it)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M255.68,-218.07C255.68,-208.3 255.68,-195.87 255.68,-184.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="258.48,-185.08 255.68,-177.08 252.88,-185.08 258.48,-185.08"/>
+<text xml:space="preserve" text-anchor="middle" x="278.18" y="-191.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">not found</text>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M551.6,-175.08C551.6,-175.08 377.75,-175.08 377.75,-175.08 371.75,-175.08 365.75,-169.08 365.75,-163.08 365.75,-163.08 365.75,-150 365.75,-150 365.75,-144 371.75,-138 377.75,-138 377.75,-138 551.6,-138 551.6,-138 557.6,-138 563.6,-144 563.6,-150 563.6,-150 563.6,-163.08 563.6,-163.08 563.6,-169.08 557.6,-175.08 551.6,-175.08"/>
+<text xml:space="preserve" text-anchor="middle" x="464.68" y="-157.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Redis down (200 ms timeout):</text>
+<text xml:space="preserve" text-anchor="middle" x="464.68" y="-144.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">fall through to Postgres</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M302.84,-217.78C333.78,-206.26 374.45,-191.12 407.27,-178.91"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="407.93,-181.65 414.45,-176.23 405.97,-176.4 407.93,-181.65"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M384.73,-105C384.73,-105 334.62,-105 334.62,-105 328.62,-105 322.62,-99 322.62,-93 322.62,-93 322.62,-81 322.62,-81 322.62,-75 328.62,-69 334.62,-69 334.62,-69 384.73,-69 384.73,-69 390.73,-69 396.73,-75 396.73,-81 396.73,-81 396.73,-93 396.73,-93 396.73,-99 390.73,-105 384.73,-105"/>
+<text xml:space="preserve" text-anchor="middle" x="359.68" y="-81.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Postgres</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M283.55,-137.44C296.32,-129.14 311.59,-119.23 325.09,-110.46"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="326.35,-112.98 331.54,-106.27 323.3,-108.28 326.35,-112.98"/>
+</g>
+<g id="node6" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M445.48,-36C445.48,-36 273.88,-36 273.88,-36 267.88,-36 261.88,-30 261.88,-24 261.88,-24 261.88,-12 261.88,-12 261.88,-6 267.88,0 273.88,0 273.88,0 445.48,0 445.48,0 451.48,0 457.48,-6 457.48,-12 457.48,-12 457.48,-24 457.48,-24 457.48,-30 451.48,-36 445.48,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="359.68" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SET key value EX 10 (+ jitter)</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M359.68,-68.4C359.68,-61.42 359.68,-53.24 359.68,-45.57"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="362.48,-45.77 359.68,-37.77 356.88,-45.77 362.48,-45.77"/>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M436.54,-137.44C423.64,-129.14 408.22,-119.23 394.59,-110.46"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="396.32,-108.24 388.08,-106.27 393.29,-112.95 396.32,-108.24"/>
+</g>
+</g>
+</svg>

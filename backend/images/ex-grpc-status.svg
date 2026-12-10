@@ -1,0 +1,98 @@
+<svg role="img" width="434pt" height="501pt"
+ viewBox="0.00 0.00 434.00 501.00" xmlns="http://www.w3.org/2000/svg">
+<title>AppError kinds as gRPC status codes: invalid INVALID_ARGUMENT, unauthenticated UNAUTHENTICATED, forbidden PERMISSION_DENIED, not_found NOT_FOUND, conflict ABORTED, rule_broken FAILED_PRECONDITION, upstream UNAVAILABLE; our own code travels in the error-code metadata, anything else is INTERNAL</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 482.54)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-482.54 415.7,-482.54 415.7,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M113.48,-36C113.48,-36 79.13,-36 79.13,-36 73.13,-36 67.13,-30 67.13,-24 67.13,-24 67.13,-12 67.13,-12 67.13,-6 73.13,0 79.13,0 79.13,0 113.48,0 113.48,0 119.48,0 125.48,-6 125.48,-12 125.48,-12 125.48,-24 125.48,-24 125.48,-30 119.48,-36 113.48,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="96.3" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">invalid</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M376.33,-36C376.33,-36 245.98,-36 245.98,-36 239.98,-36 233.98,-30 233.98,-24 233.98,-24 233.98,-12 233.98,-12 233.98,-6 239.98,0 245.98,0 245.98,0 376.33,0 376.33,0 382.33,0 388.33,-6 388.33,-12 388.33,-12 388.33,-24 388.33,-24 388.33,-30 382.33,-36 376.33,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="311.15" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">INVALID_ARGUMENT</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M126.01,-18C151.21,-18 189.21,-18 224.16,-18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="223.93,-20.8 231.93,-18 223.93,-15.2 223.93,-20.8"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M142.73,-97C142.73,-97 49.88,-97 49.88,-97 43.88,-97 37.88,-91 37.88,-85 37.88,-85 37.88,-73 37.88,-73 37.88,-67 43.88,-61 49.88,-61 49.88,-61 142.73,-61 142.73,-61 148.73,-61 154.73,-67 154.73,-73 154.73,-73 154.73,-85 154.73,-85 154.73,-91 148.73,-97 142.73,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="96.3" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">unauthenticated</text>
+</g>
+<g id="node4" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M372.58,-97C372.58,-97 249.73,-97 249.73,-97 243.73,-97 237.73,-91 237.73,-85 237.73,-85 237.73,-73 237.73,-73 237.73,-67 243.73,-61 249.73,-61 249.73,-61 372.58,-61 372.58,-61 378.58,-61 384.58,-67 384.58,-73 384.58,-73 384.58,-85 384.58,-85 384.58,-91 378.58,-97 372.58,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="311.15" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UNAUTHENTICATED</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M155.18,-79C177.67,-79 203.83,-79 228.19,-79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="227.91,-81.8 235.91,-79 227.91,-76.2 227.91,-81.8"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M123.23,-158C123.23,-158 69.38,-158 69.38,-158 63.38,-158 57.38,-152 57.38,-146 57.38,-146 57.38,-134 57.38,-134 57.38,-128 63.38,-122 69.38,-122 69.38,-122 123.23,-122 123.23,-122 129.23,-122 135.23,-128 135.23,-134 135.23,-134 135.23,-146 135.23,-146 135.23,-152 129.23,-158 123.23,-158"/>
+<text xml:space="preserve" text-anchor="middle" x="96.3" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">forbidden</text>
+</g>
+<g id="node6" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M379.33,-158C379.33,-158 242.98,-158 242.98,-158 236.98,-158 230.98,-152 230.98,-146 230.98,-146 230.98,-134 230.98,-134 230.98,-128 236.98,-122 242.98,-122 242.98,-122 379.33,-122 379.33,-122 385.33,-122 391.33,-128 391.33,-134 391.33,-134 391.33,-146 391.33,-146 391.33,-152 385.33,-158 379.33,-158"/>
+<text xml:space="preserve" text-anchor="middle" x="311.15" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PERMISSION_DENIED</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M135.85,-140C159.73,-140 191.44,-140 221.27,-140"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="220.94,-142.8 228.94,-140 220.94,-137.2 220.94,-142.8"/>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M124.73,-219C124.73,-219 67.88,-219 67.88,-219 61.88,-219 55.88,-213 55.88,-207 55.88,-207 55.88,-195 55.88,-195 55.88,-189 61.88,-183 67.88,-183 67.88,-183 124.73,-183 124.73,-183 130.73,-183 136.73,-189 136.73,-195 136.73,-195 136.73,-207 136.73,-207 136.73,-213 130.73,-219 124.73,-219"/>
+<text xml:space="preserve" text-anchor="middle" x="96.3" y="-195.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">not_found</text>
+</g>
+<g id="node8" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M350.83,-219C350.83,-219 271.48,-219 271.48,-219 265.48,-219 259.48,-213 259.48,-207 259.48,-207 259.48,-195 259.48,-195 259.48,-189 265.48,-183 271.48,-183 271.48,-183 350.83,-183 350.83,-183 356.83,-183 362.83,-189 362.83,-195 362.83,-195 362.83,-207 362.83,-207 362.83,-213 356.83,-219 350.83,-219"/>
+<text xml:space="preserve" text-anchor="middle" x="311.15" y="-195.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">NOT_FOUND</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M137.34,-201C168.95,-201 213.58,-201 249.57,-201"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="249.48,-203.8 257.48,-201 249.48,-198.2 249.48,-203.8"/>
+</g>
+<g id="node9" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M116.1,-280C116.1,-280 76.5,-280 76.5,-280 70.5,-280 64.5,-274 64.5,-268 64.5,-268 64.5,-256 64.5,-256 64.5,-250 70.5,-244 76.5,-244 76.5,-244 116.1,-244 116.1,-244 122.1,-244 128.1,-250 128.1,-256 128.1,-256 128.1,-268 128.1,-268 128.1,-274 122.1,-280 116.1,-280"/>
+<text xml:space="preserve" text-anchor="middle" x="96.3" y="-256.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">conflict</text>
+</g>
+<g id="node10" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M340.7,-280C340.7,-280 281.6,-280 281.6,-280 275.6,-280 269.6,-274 269.6,-268 269.6,-268 269.6,-256 269.6,-256 269.6,-250 275.6,-244 281.6,-244 281.6,-244 340.7,-244 340.7,-244 346.7,-244 352.7,-250 352.7,-256 352.7,-256 352.7,-268 352.7,-268 352.7,-274 346.7,-280 340.7,-280"/>
+<text xml:space="preserve" text-anchor="middle" x="311.15" y="-256.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ABORTED</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M128.71,-262C163.18,-262 219.02,-262 259.66,-262"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="259.6,-264.8 267.6,-262 259.6,-259.2 259.6,-264.8"/>
+</g>
+<g id="node11" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M130.35,-341C130.35,-341 62.25,-341 62.25,-341 56.25,-341 50.25,-335 50.25,-329 50.25,-329 50.25,-317 50.25,-317 50.25,-311 56.25,-305 62.25,-305 62.25,-305 130.35,-305 130.35,-305 136.35,-305 142.35,-311 142.35,-317 142.35,-317 142.35,-329 142.35,-329 142.35,-335 136.35,-341 130.35,-341"/>
+<text xml:space="preserve" text-anchor="middle" x="96.3" y="-317.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">rule_broken</text>
+</g>
+<g id="node12" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M385.7,-341C385.7,-341 236.6,-341 236.6,-341 230.6,-341 224.6,-335 224.6,-329 224.6,-329 224.6,-317 224.6,-317 224.6,-311 230.6,-305 236.6,-305 236.6,-305 385.7,-305 385.7,-305 391.7,-305 397.7,-311 397.7,-317 397.7,-317 397.7,-329 397.7,-329 397.7,-335 391.7,-341 385.7,-341"/>
+<text xml:space="preserve" text-anchor="middle" x="311.15" y="-317.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">FAILED_PRECONDITION</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M142.96,-323C163.97,-323 189.74,-323 214.69,-323"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="214.69,-325.8 222.69,-323 214.69,-320.2 214.69,-325.8"/>
+</g>
+<g id="node13" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M122.85,-402C122.85,-402 69.75,-402 69.75,-402 63.75,-402 57.75,-396 57.75,-390 57.75,-390 57.75,-378 57.75,-378 57.75,-372 63.75,-366 69.75,-366 69.75,-366 122.85,-366 122.85,-366 128.85,-366 134.85,-372 134.85,-378 134.85,-378 134.85,-390 134.85,-390 134.85,-396 128.85,-402 122.85,-402"/>
+<text xml:space="preserve" text-anchor="middle" x="96.3" y="-378.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">upstream</text>
+</g>
+<g id="node14" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M353.83,-402C353.83,-402 268.48,-402 268.48,-402 262.48,-402 256.48,-396 256.48,-390 256.48,-390 256.48,-378 256.48,-378 256.48,-372 262.48,-366 268.48,-366 268.48,-366 353.83,-366 353.83,-366 359.83,-366 365.83,-372 365.83,-378 365.83,-378 365.83,-390 365.83,-390 365.83,-396 359.83,-402 353.83,-402"/>
+<text xml:space="preserve" text-anchor="middle" x="311.15" y="-378.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UNAVAILABLE</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M135.35,-384C166.2,-384 210.33,-384 246.53,-384"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="246.52,-386.8 254.52,-384 246.52,-381.2 246.52,-386.8"/>
+</g>
+<g id="node15" class="node">
+<polygon fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" points="186.6,-464.54 0,-464.54 0,-427.46 192.6,-427.46 192.6,-458.54 186.6,-464.54"/>
+<polyline fill="none" stroke="#1f2933" stroke-width="1.3" points="186.6,-464.54 186.6,-458.54"/>
+<polyline fill="none" stroke="#1f2933" stroke-width="1.3" points="192.6,-458.54 186.6,-458.54"/>
+<text xml:space="preserve" text-anchor="middle" x="96.3" y="-447.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">our code, like dish&#45;not&#45;found,</text>
+<text xml:space="preserve" text-anchor="middle" x="96.3" y="-433.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">goes in metadata error&#45;code</text>
+</g>
+</g>
+</svg>

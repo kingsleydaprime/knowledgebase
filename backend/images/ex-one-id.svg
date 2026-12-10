@@ -1,0 +1,57 @@
+<svg role="img" width="980pt" height="73pt"
+ viewBox="0.00 0.00 980.00 73.00" xmlns="http://www.w3.org/2000/svg">
+<title>One request id, 9f1c, crosses every hop of a payment: a header on the webhook, correlationId in the outbox and the event envelope, notifications' logs, and gRPC metadata back to the API; one search finds every line</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 961.6,-55.08 961.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M133.35,-37.08C133.35,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 133.35,0 133.35,0 139.35,0 145.35,-6 145.35,-12 145.35,-12 145.35,-25.08 145.35,-25.08 145.35,-31.08 139.35,-37.08 133.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="72.67" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">webhook</text>
+<text xml:space="preserve" text-anchor="middle" x="72.67" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">X&#45;Request&#45;Id header</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M260.45,-37.08C260.45,-37.08 189.35,-37.08 189.35,-37.08 183.35,-37.08 177.35,-31.08 177.35,-25.08 177.35,-25.08 177.35,-12 177.35,-12 177.35,-6 183.35,0 189.35,0 189.35,0 260.45,0 260.45,0 266.45,0 272.45,-6 272.45,-12 272.45,-12 272.45,-25.08 272.45,-25.08 272.45,-31.08 266.45,-37.08 260.45,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="224.9" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">outbox row</text>
+<text xml:space="preserve" text-anchor="middle" x="224.9" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">correlationId</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M145.71,-18.54C152.96,-18.54 160.24,-18.54 167.3,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="167.23,-21.34 175.23,-18.54 167.23,-15.74 167.23,-21.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M393.55,-37.08C393.55,-37.08 316.45,-37.08 316.45,-37.08 310.45,-37.08 304.45,-31.08 304.45,-25.08 304.45,-25.08 304.45,-12 304.45,-12 304.45,-6 310.45,0 316.45,0 316.45,0 393.55,0 393.55,0 399.55,0 405.55,-6 405.55,-12 405.55,-12 405.55,-25.08 405.55,-25.08 405.55,-31.08 399.55,-37.08 393.55,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="355" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">events:orders</text>
+<text xml:space="preserve" text-anchor="middle" x="355" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">envelope</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M272.87,-18.54C280,-18.54 287.44,-18.54 294.78,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="294.5,-21.34 302.5,-18.54 294.5,-15.74 294.5,-21.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M516.9,-37.08C516.9,-37.08 449.55,-37.08 449.55,-37.08 443.55,-37.08 437.55,-31.08 437.55,-25.08 437.55,-25.08 437.55,-12 437.55,-12 437.55,-6 443.55,0 449.55,0 449.55,0 516.9,0 516.9,0 522.9,0 528.9,-6 528.9,-12 528.9,-12 528.9,-25.08 528.9,-25.08 528.9,-31.08 522.9,-37.08 516.9,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="483.23" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">notifications</text>
+<text xml:space="preserve" text-anchor="middle" x="483.23" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">logs with it</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M405.89,-18.54C413.16,-18.54 420.67,-18.54 428.02,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="427.69,-21.34 435.69,-18.54 427.69,-15.74 427.69,-21.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M737,-37.08C737,-37.08 572.9,-37.08 572.9,-37.08 566.9,-37.08 560.9,-31.08 560.9,-25.08 560.9,-25.08 560.9,-12 560.9,-12 560.9,-6 566.9,0 572.9,0 572.9,0 737,0 737,0 743,0 749,-6 749,-12 749,-12 749,-25.08 749,-25.08 749,-31.08 743,-37.08 737,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="654.95" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GetContact</text>
+<text xml:space="preserve" text-anchor="middle" x="654.95" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">gRPC metadata x&#45;request&#45;id</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M529.26,-18.54C536.25,-18.54 543.7,-18.54 551.36,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="550.91,-21.34 558.91,-18.54 550.91,-15.74 550.91,-21.34"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M931.6,-37.08C931.6,-37.08 793,-37.08 793,-37.08 787,-37.08 781,-31.08 781,-25.08 781,-25.08 781,-12 781,-12 781,-6 787,0 793,0 793,0 931.6,0 931.6,0 937.6,0 943.6,-6 943.6,-12 943.6,-12 943.6,-25.08 943.6,-25.08 943.6,-31.08 937.6,-37.08 931.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="862.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">search reqId = 9f1c</text>
+<text xml:space="preserve" text-anchor="middle" x="862.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">every line, every service</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M749.61,-18.54C756.9,-18.54 764.25,-18.54 771.51,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="771.14,-21.34 779.14,-18.54 771.14,-15.74 771.14,-21.34"/>
+</g>
+</g>
+</svg>
