@@ -16,24 +16,24 @@ Below the list, each topic has its own section: the sub-topics it is made of, ea
 ## Topics
 
 1. [[computer-graphics/01-introduction-to-computer-graphics|The graphics process]]
-2. [[computer-graphics/14-2d-and-3d-transformations-1|Projective geometry]]
+2. [[computer-graphics/03-line-drawing-and-antialiasing-1|Line drawing]]
 3. [[computer-graphics/11-vectors-in-graphics-1|Homogeneous coordinates]]
-4. [[computer-graphics/28-the-transform-pipeline|Projective transformations]]
-5. [[computer-graphics/03-line-drawing-and-antialiasing-1|Line drawing]]
-6. [[computer-graphics/26-geometry-and-meshes|Surface modelling]]
-7. [[computer-graphics/26-geometry-and-meshes|Object modelling]]
-8. [[computer-graphics/30-shading-and-lighting|Reflectance models]]
-9. [[computer-graphics/25-how-rendering-works|Rendering]]
-10. [[computer-graphics/31-textures-and-sampling|Texture mapping]]
-11. [[computer-graphics/26-geometry-and-meshes|Polyhedral representations]]
-12. [[computer-graphics/27-procedural-modelling|Procedural modelling]]
-13. [[engineering-design-and-prototyping/20-cad-and-simulation|3D solid modelling and design]]
-14. [[engineering-design-and-prototyping/20-cad-and-simulation|Numerical simulation in engineering design]]
-15. [[computer-graphics/38-comsol-ink-jet-breakup|Visualisation and simulation of engineering systems]]
-16. [[engineering-design-and-prototyping/21-cad-packages|Autodesk packages]]
-17. [[computer-graphics/39-adobe-graphics-packages|Adobe packages]]
-18. [[finite-element-method/09-nastran|NASTRAN]]
-19. [[computer-graphics/38-comsol-ink-jet-breakup|COMSOL Multiphysics]]
+4. [[computer-graphics/14-2d-and-3d-transformations-1|Projective geometry]]
+5. [[computer-graphics/25-how-rendering-works|Rendering]]
+6. [[computer-graphics/26-geometry-and-meshes|Object modelling]]
+7. [[computer-graphics/26-geometry-and-meshes|Polyhedral representations]]
+8. [[computer-graphics/26-geometry-and-meshes|Surface modelling]]
+9. [[computer-graphics/27-procedural-modelling|Procedural modelling]]
+10. [[computer-graphics/28-the-transform-pipeline|Projective transformations]]
+11. [[computer-graphics/30-shading-and-lighting|Reflectance models]]
+12. [[computer-graphics/31-textures-and-sampling|Texture mapping]]
+13. [[computer-graphics/38-comsol-ink-jet-breakup|Visualisation and simulation of engineering systems]]
+14. [[computer-graphics/38-comsol-ink-jet-breakup|COMSOL Multiphysics]]
+15. [[computer-graphics/39-adobe-graphics-packages|Adobe packages]]
+16. [[engineering-design-and-prototyping/20-cad-and-simulation|3D solid modelling and design]]
+17. [[engineering-design-and-prototyping/20-cad-and-simulation|Numerical simulation in engineering design]]
+18. [[engineering-design-and-prototyping/21-cad-packages|Autodesk packages]]
+19. [[finite-element-method/09-nastran|NASTRAN]]
 
 ## The graphics process
 
@@ -55,65 +55,6 @@ Practice questions written from the lessons, with worked answers:
 - [[computer-graphics/question-bank#A frame buffer at full HD|A frame buffer at full HD]]
 
 Quick checks at the end of each lesson: [[computer-graphics/01-introduction-to-computer-graphics#Check your understanding|Introduction to Computer Graphics]], [[computer-graphics/02-graphics-systems-and-display-hardware#Check your understanding|Graphics Systems and Display Hardware]].
-
-## Projective geometry
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[computer-graphics/14-2d-and-3d-transformations-1#2. The 2D matrices (column-vector convention)|The 2D transformation matrices]]** *(asked in past papers)*: Translation, scaling, rotation, shear and reflection are each one 3 × 3 matrix.
-- **[[computer-graphics/14-2d-and-3d-transformations-1#Shear, reflection and the row-vector form|Row-vector and column-vector forms]]** *(asked in past papers)*: The same transformation is written transposed when points are rows instead of columns, so decide the convention first.
-- **[[computer-graphics/14-2d-and-3d-transformations-1#3. Recognising a matrix by its pattern|Recognising a matrix by its pattern]]** *(asked in past papers)*: Where the numbers sit in a matrix tells you whether it rotates, scales, shears or translates.
-- **[[computer-graphics/14-2d-and-3d-transformations-1#4. Composing transformations|Composing transformations]]** *(asked in past papers)*: Several transformations are joined by multiplying their matrices, and the order matters.
-- **[[computer-graphics/17-2d-and-3d-transformations-2#1. 3D transformations (4 × 4)|3D transformations]]** *(asked in past papers)*: In 3D every transformation is a 4 × 4 matrix.
-- **[[computer-graphics/17-2d-and-3d-transformations-2#Worked: rotation about an arbitrary axis|Rotation about an arbitrary axis]]**: Move the axis to the origin, line it up with a main axis, rotate, then undo the first moves.
-- **[[computer-graphics/17-2d-and-3d-transformations-2#2. The "make these features end up there" method|Making features end up where you want]]** *(asked in past papers)*: To move a shape so given points land in given places, build the matrix from where each feature must go.
-
-Past questions, with worked answers:
-
-- [[computer-graphics/mock-exam-1#(a) The first matrix|2025/26 exam Q2(a): the first matrix]]
-- [[computer-graphics/mock-exam-1#(b) The second matrix|2025/26 exam Q2(b): the second matrix]]
-- [[computer-graphics/mock-exam-1#(c) The third matrix|2025/26 exam Q2(c): the third matrix]]
-- [[computer-graphics/mock-exam-1#Question 4|2025/26 exam Q4: moving and resizing a cone]]
-- [[computer-graphics/question-bank#A square under two matrices (SSG 511 Assignment B-1)|Assignment B-1: a square under two matrices]]
-- [[computer-graphics/question-bank#A triangle under column-vector matrices (SSG 511 Assignment B-3)|Assignment B-3: a triangle under column-vector matrices]]
-
-Quick checks at the end of each lesson: [[computer-graphics/14-2d-and-3d-transformations-1#Check your understanding|2D and 3D Transformations 1: Matrices in 2D]], [[computer-graphics/17-2d-and-3d-transformations-2#Check your understanding|2D and 3D Transformations 2: Matrices in 3D]].
-
-## Homogeneous coordinates
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[computer-graphics/14-2d-and-3d-transformations-1#1. Why homogeneous coordinates|Why homogeneous coordinates]]** *(asked in past papers)*: Adding one extra coordinate lets translation be a matrix multiplication like the others.
-- **[[computer-graphics/11-vectors-in-graphics-1#Points and directions in the computer: w|Points and directions: w]]** *(asked in past papers)*: A point has w = 1 and moves when translated; a direction has w = 0 and does not.
-- **[[computer-graphics/17-2d-and-3d-transformations-2#Homogeneous coordinates in 3D|Homogeneous coordinates in 3D]]** *(asked in past papers)*: A 3D point (x, y, z) becomes (x, y, z, 1), so 4 × 4 matrices can move it.
-- **[[computer-graphics/12-vectors-in-graphics-2#Rays: the line formula, aimed|Lerp and rays]]**: A ray is a start point plus a direction times t, the same line formula used for blending.
-- **[[computer-graphics/13-vectors-in-graphics-3#Back-face culling|Normals, lighting and back-face culling]]**: The cross product gives a surface's normal, which says how lit it is and whether it faces the camera.
-
-Past questions, with worked answers:
-
-- [[computer-graphics/question-bank#Homogeneous coordinates in 3D (SSG 511 Assignment B-4, parts (i) and (ii))|Assignment B-4: homogeneous coordinates in 3D]]
-
-Practice questions written from the lessons, with worked answers:
-
-- [[computer-graphics/question-bank#A triangle's normal and its lighting|A triangle's normal and its lighting]]
-
-Quick checks at the end of each lesson: [[computer-graphics/14-2d-and-3d-transformations-1#Check your understanding|2D and 3D Transformations 1: Matrices in 2D]], [[computer-graphics/11-vectors-in-graphics-1#Check your understanding|Vectors in Graphics 1: Points, Directions and w]], [[computer-graphics/17-2d-and-3d-transformations-2#Check your understanding|2D and 3D Transformations 2: Matrices in 3D]], [[computer-graphics/12-vectors-in-graphics-2#Check your understanding|Vectors in Graphics 2: Lerp, Rays and Triangles]], [[computer-graphics/13-vectors-in-graphics-3#Check your understanding|Vectors in Graphics 3: Lighting, Normals and the Camera]].
-
-## Projective transformations
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[computer-graphics/28-the-transform-pipeline#The chain|The transform chain]]**: A vertex goes from model space to world, camera, clip space and finally screen pixels, one matrix at a time.
-- **[[computer-graphics/28-the-transform-pipeline#Projection|Projection]]**: Perspective projection makes far things smaller by dividing by depth; orthographic projection does not.
-- **[[computer-graphics/28-the-transform-pipeline#Clip space and NDC|Clip space and NDC]]**: After projection, points inside the view sit in a fixed box, and anything outside it is clipped.
-- **[[computer-graphics/28-the-transform-pipeline#Depth precision|Depth precision]]**: Depth values are packed close together far from the camera, which causes flickering surfaces.
-- **[[computer-graphics/28-the-transform-pipeline#Normals need a different matrix|Normals need a different matrix]]**: Normals are transformed by the inverse transpose of the model matrix, or they stop being perpendicular.
-
-Practice questions written from the lessons, with worked answers:
-
-- [[computer-graphics/question-bank#A point outside the view volume|A point outside the view volume]]
-
-Quick checks at the end of each lesson: [[computer-graphics/28-the-transform-pipeline#Check your understanding|The Transform Pipeline]].
 
 ## Line drawing
 
@@ -159,6 +100,87 @@ Practice questions written from the lessons, with worked answers:
 
 Quick checks at the end of each lesson: [[computer-graphics/03-line-drawing-and-antialiasing-1#Check your understanding|Line Drawing and Antialiasing 1: Slopes and the DDA Algorithm]], [[computer-graphics/04-line-drawing-and-antialiasing-2#Check your understanding|Line Drawing and Antialiasing 2: Where DDA Goes Wrong]], [[computer-graphics/05-line-drawing-and-antialiasing-3#Check your understanding|Line Drawing and Antialiasing 3: Bresenham for Gentle Slopes]], [[computer-graphics/06-line-drawing-and-antialiasing-4#Check your understanding|Line Drawing and Antialiasing 4: Bresenham for Steep Slopes and Every Direction]], [[computer-graphics/07-line-drawing-and-antialiasing-5#Check your understanding|Line Drawing and Antialiasing 5: The Midpoint View and Drawing Shapes]], [[computer-graphics/08-line-drawing-and-antialiasing-6#Check your understanding|Line Drawing and Antialiasing 6: Antialiasing]], [[computer-graphics/09-circle-drawing#Check your understanding|Circle Drawing]], [[computer-graphics/10-polygon-filling#Check your understanding|Polygon Filling]], [[computer-graphics/15-clipping-1#Check your understanding|Clipping 1: Region Codes and Cohen–Sutherland]], [[computer-graphics/16-clipping-2#Check your understanding|Clipping 2: Cyrus–Beck and Liang–Barsky]].
 
+## Homogeneous coordinates
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[computer-graphics/14-2d-and-3d-transformations-1#1. Why homogeneous coordinates|Why homogeneous coordinates]]** *(asked in past papers)*: Adding one extra coordinate lets translation be a matrix multiplication like the others.
+- **[[computer-graphics/11-vectors-in-graphics-1#Points and directions in the computer: w|Points and directions: w]]** *(asked in past papers)*: A point has w = 1 and moves when translated; a direction has w = 0 and does not.
+- **[[computer-graphics/17-2d-and-3d-transformations-2#Homogeneous coordinates in 3D|Homogeneous coordinates in 3D]]** *(asked in past papers)*: A 3D point (x, y, z) becomes (x, y, z, 1), so 4 × 4 matrices can move it.
+- **[[computer-graphics/12-vectors-in-graphics-2#Rays: the line formula, aimed|Lerp and rays]]**: A ray is a start point plus a direction times t, the same line formula used for blending.
+- **[[computer-graphics/13-vectors-in-graphics-3#Back-face culling|Normals, lighting and back-face culling]]**: The cross product gives a surface's normal, which says how lit it is and whether it faces the camera.
+
+Past questions, with worked answers:
+
+- [[computer-graphics/question-bank#Homogeneous coordinates in 3D (SSG 511 Assignment B-4, parts (i) and (ii))|Assignment B-4: homogeneous coordinates in 3D]]
+
+Practice questions written from the lessons, with worked answers:
+
+- [[computer-graphics/question-bank#A triangle's normal and its lighting|A triangle's normal and its lighting]]
+
+Quick checks at the end of each lesson: [[computer-graphics/14-2d-and-3d-transformations-1#Check your understanding|2D and 3D Transformations 1: Matrices in 2D]], [[computer-graphics/11-vectors-in-graphics-1#Check your understanding|Vectors in Graphics 1: Points, Directions and w]], [[computer-graphics/17-2d-and-3d-transformations-2#Check your understanding|2D and 3D Transformations 2: Matrices in 3D]], [[computer-graphics/12-vectors-in-graphics-2#Check your understanding|Vectors in Graphics 2: Lerp, Rays and Triangles]], [[computer-graphics/13-vectors-in-graphics-3#Check your understanding|Vectors in Graphics 3: Lighting, Normals and the Camera]].
+
+## Projective geometry
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[computer-graphics/14-2d-and-3d-transformations-1#2. The 2D matrices (column-vector convention)|The 2D transformation matrices]]** *(asked in past papers)*: Translation, scaling, rotation, shear and reflection are each one 3 × 3 matrix.
+- **[[computer-graphics/14-2d-and-3d-transformations-1#Shear, reflection and the row-vector form|Row-vector and column-vector forms]]** *(asked in past papers)*: The same transformation is written transposed when points are rows instead of columns, so decide the convention first.
+- **[[computer-graphics/14-2d-and-3d-transformations-1#3. Recognising a matrix by its pattern|Recognising a matrix by its pattern]]** *(asked in past papers)*: Where the numbers sit in a matrix tells you whether it rotates, scales, shears or translates.
+- **[[computer-graphics/14-2d-and-3d-transformations-1#4. Composing transformations|Composing transformations]]** *(asked in past papers)*: Several transformations are joined by multiplying their matrices, and the order matters.
+- **[[computer-graphics/17-2d-and-3d-transformations-2#1. 3D transformations (4 × 4)|3D transformations]]** *(asked in past papers)*: In 3D every transformation is a 4 × 4 matrix.
+- **[[computer-graphics/17-2d-and-3d-transformations-2#Worked: rotation about an arbitrary axis|Rotation about an arbitrary axis]]**: Move the axis to the origin, line it up with a main axis, rotate, then undo the first moves.
+- **[[computer-graphics/17-2d-and-3d-transformations-2#2. The "make these features end up there" method|Making features end up where you want]]** *(asked in past papers)*: To move a shape so given points land in given places, build the matrix from where each feature must go.
+
+Past questions, with worked answers:
+
+- [[computer-graphics/mock-exam-1#(a) The first matrix|2025/26 exam Q2(a): the first matrix]]
+- [[computer-graphics/mock-exam-1#(b) The second matrix|2025/26 exam Q2(b): the second matrix]]
+- [[computer-graphics/mock-exam-1#(c) The third matrix|2025/26 exam Q2(c): the third matrix]]
+- [[computer-graphics/mock-exam-1#Question 4|2025/26 exam Q4: moving and resizing a cone]]
+- [[computer-graphics/question-bank#A square under two matrices (SSG 511 Assignment B-1)|Assignment B-1: a square under two matrices]]
+- [[computer-graphics/question-bank#A triangle under column-vector matrices (SSG 511 Assignment B-3)|Assignment B-3: a triangle under column-vector matrices]]
+
+Quick checks at the end of each lesson: [[computer-graphics/14-2d-and-3d-transformations-1#Check your understanding|2D and 3D Transformations 1: Matrices in 2D]], [[computer-graphics/17-2d-and-3d-transformations-2#Check your understanding|2D and 3D Transformations 2: Matrices in 3D]].
+
+## Rendering
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[computer-graphics/25-how-rendering-works#Rasterisation — loop over geometry|Rasterisation]]**: Rasterisation goes through each triangle and fills the pixels it covers.
+- **[[computer-graphics/25-how-rendering-works#Ray tracing — loop over pixels|Ray tracing]]**: Ray tracing sends a ray through each pixel and finds what it hits.
+- **[[computer-graphics/25-how-rendering-works#The rendering equation|The rendering equation]]**: The light leaving a point is the light it gives off plus all the light it reflects from every direction.
+- **[[computer-graphics/25-how-rendering-works#The real-time pipeline|The real-time pipeline]]**: Games run vertex processing, rasterisation and pixel shading on the GPU many times a second.
+- **[[computer-graphics/24-visible-surface-detection#2. The depth-buffer (z-buffer) method|The depth buffer (z-buffer)]]** *(asked in past papers)*: The depth buffer keeps the nearest depth at each pixel, so only the closest surface is drawn.
+- **[[computer-graphics/24-visible-surface-detection#3. Back-face detection|Back-face detection]]**: Faces pointing away from the camera are skipped before drawing.
+
+Practice questions written from the lessons, with worked answers:
+
+- [[computer-graphics/question-bank#A depth buffer in the OpenGL convention|A depth buffer in the OpenGL convention]]
+
+Quick checks at the end of each lesson: [[computer-graphics/25-how-rendering-works#Check your understanding|How Rendering Works]], [[computer-graphics/24-visible-surface-detection#Check your understanding|Visible Surface Detection]].
+
+## Object modelling
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[computer-graphics/26-geometry-and-meshes#Meshes|Meshes]]**: Most 3D objects are stored as a mesh: vertices joined into triangles.
+- **[[computer-graphics/26-geometry-and-meshes#A vertex is a bundle of attributes|A vertex is a bundle of attributes]]**: Each vertex carries its position plus a normal, texture coordinates and sometimes a colour.
+- **[[computer-graphics/26-geometry-and-meshes#Point clouds and volumes|Point clouds and volumes]]**: Scanned objects often come as loose points or as a 3D grid of values instead of a mesh.
+- **[[computer-graphics/26-geometry-and-meshes#Level of detail and simplification|Level of detail]]**: Far-away objects are drawn with simpler meshes to save work.
+
+Quick checks at the end of each lesson: [[computer-graphics/26-geometry-and-meshes#Check your understanding|Geometry and Meshes]].
+
+## Polyhedral representations
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[computer-graphics/26-geometry-and-meshes#Meshes|Polygon meshes]]**: A polyhedron is stored as vertices, edges and faces.
+- **[[computer-graphics/26-geometry-and-meshes#Querying topology: half-edge structures|Half-edge structures]]**: A half-edge structure stores each edge twice, once per face, so neighbours can be found quickly.
+- **[[computer-graphics/26-geometry-and-meshes#Mesh processing|Mesh processing]]**: Meshes are smoothed, simplified and repaired before use.
+
+Quick checks at the end of each lesson: [[computer-graphics/26-geometry-and-meshes#Check your understanding|Geometry and Meshes]].
+
 ## Surface modelling
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
@@ -186,16 +208,21 @@ Past questions, with worked answers:
 
 Quick checks at the end of each lesson: [[computer-graphics/19-curves-1#Check your understanding|Curves 1: Bézier Curves from Straight Lines]], [[computer-graphics/20-curves-2#Check your understanding|Curves 2: The Bézier Formula and Pascal's Triangle]], [[computer-graphics/21-curves-3#Check your understanding|Curves 3: The Cubic Bézier: Velocity and End Conditions]], [[computer-graphics/22-curves-4#Check your understanding|Curves 4: de Casteljau, Splitting and Drawing with Lines]], [[computer-graphics/23-curves-5#Check your understanding|Curves 5: B-splines and Other Curve Families]], [[computer-graphics/26-geometry-and-meshes#Check your understanding|Geometry and Meshes]].
 
-## Object modelling
+## Projective transformations
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
-- **[[computer-graphics/26-geometry-and-meshes#Meshes|Meshes]]**: Most 3D objects are stored as a mesh: vertices joined into triangles.
-- **[[computer-graphics/26-geometry-and-meshes#A vertex is a bundle of attributes|A vertex is a bundle of attributes]]**: Each vertex carries its position plus a normal, texture coordinates and sometimes a colour.
-- **[[computer-graphics/26-geometry-and-meshes#Point clouds and volumes|Point clouds and volumes]]**: Scanned objects often come as loose points or as a 3D grid of values instead of a mesh.
-- **[[computer-graphics/26-geometry-and-meshes#Level of detail and simplification|Level of detail]]**: Far-away objects are drawn with simpler meshes to save work.
+- **[[computer-graphics/28-the-transform-pipeline#The chain|The transform chain]]**: A vertex goes from model space to world, camera, clip space and finally screen pixels, one matrix at a time.
+- **[[computer-graphics/28-the-transform-pipeline#Projection|Projection]]**: Perspective projection makes far things smaller by dividing by depth; orthographic projection does not.
+- **[[computer-graphics/28-the-transform-pipeline#Clip space and NDC|Clip space and NDC]]**: After projection, points inside the view sit in a fixed box, and anything outside it is clipped.
+- **[[computer-graphics/28-the-transform-pipeline#Depth precision|Depth precision]]**: Depth values are packed close together far from the camera, which causes flickering surfaces.
+- **[[computer-graphics/28-the-transform-pipeline#Normals need a different matrix|Normals need a different matrix]]**: Normals are transformed by the inverse transpose of the model matrix, or they stop being perpendicular.
 
-Quick checks at the end of each lesson: [[computer-graphics/26-geometry-and-meshes#Check your understanding|Geometry and Meshes]].
+Practice questions written from the lessons, with worked answers:
+
+- [[computer-graphics/question-bank#A point outside the view volume|A point outside the view volume]]
+
+Quick checks at the end of each lesson: [[computer-graphics/28-the-transform-pipeline#Check your understanding|The Transform Pipeline]].
 
 ## Reflectance models
 
@@ -213,23 +240,6 @@ Practice questions written from the lessons, with worked answers:
 
 Quick checks at the end of each lesson: [[computer-graphics/30-shading-and-lighting#Check your understanding|Shading and Lighting]].
 
-## Rendering
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[computer-graphics/25-how-rendering-works#Rasterisation — loop over geometry|Rasterisation]]**: Rasterisation goes through each triangle and fills the pixels it covers.
-- **[[computer-graphics/25-how-rendering-works#Ray tracing — loop over pixels|Ray tracing]]**: Ray tracing sends a ray through each pixel and finds what it hits.
-- **[[computer-graphics/25-how-rendering-works#The rendering equation|The rendering equation]]**: The light leaving a point is the light it gives off plus all the light it reflects from every direction.
-- **[[computer-graphics/25-how-rendering-works#The real-time pipeline|The real-time pipeline]]**: Games run vertex processing, rasterisation and pixel shading on the GPU many times a second.
-- **[[computer-graphics/24-visible-surface-detection#2. The depth-buffer (z-buffer) method|The depth buffer (z-buffer)]]** *(asked in past papers)*: The depth buffer keeps the nearest depth at each pixel, so only the closest surface is drawn.
-- **[[computer-graphics/24-visible-surface-detection#3. Back-face detection|Back-face detection]]**: Faces pointing away from the camera are skipped before drawing.
-
-Practice questions written from the lessons, with worked answers:
-
-- [[computer-graphics/question-bank#A depth buffer in the OpenGL convention|A depth buffer in the OpenGL convention]]
-
-Quick checks at the end of each lesson: [[computer-graphics/25-how-rendering-works#Check your understanding|How Rendering Works]], [[computer-graphics/24-visible-surface-detection#Check your understanding|Visible Surface Detection]].
-
 ## Texture mapping
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
@@ -245,36 +255,6 @@ Practice questions written from the lessons, with worked answers:
 - [[computer-graphics/question-bank#Mipmap levels|Mipmap levels]]
 
 Quick checks at the end of each lesson: [[computer-graphics/31-textures-and-sampling#Check your understanding|Textures and Sampling]].
-
-## Polyhedral representations
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[computer-graphics/26-geometry-and-meshes#Meshes|Polygon meshes]]**: A polyhedron is stored as vertices, edges and faces.
-- **[[computer-graphics/26-geometry-and-meshes#Querying topology: half-edge structures|Half-edge structures]]**: A half-edge structure stores each edge twice, once per face, so neighbours can be found quickly.
-- **[[computer-graphics/26-geometry-and-meshes#Mesh processing|Mesh processing]]**: Meshes are smoothed, simplified and repaired before use.
-
-Quick checks at the end of each lesson: [[computer-graphics/26-geometry-and-meshes#Check your understanding|Geometry and Meshes]].
-
-## 3D solid modelling and design
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[engineering-design-and-prototyping/20-cad-and-simulation#Parametric, feature-based modelling|Parametric, feature-based modelling]]**: A part is built from features such as extrudes and holes, each driven by dimensions you can change later.
-- **[[engineering-design-and-prototyping/20-cad-and-simulation#Assemblies and outputs|Assemblies and outputs]]**: Parts are joined into assemblies, and the model gives drawings, files for making the part and inputs for simulation.
-
-Quick checks at the end of each lesson: [[engineering-design-and-prototyping/20-cad-and-simulation#Check your understanding|CAD and Simulation]].
-
-## Numerical simulation in engineering design
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[engineering-design-and-prototyping/20-cad-and-simulation#Simulation: which tool for which question|Which simulation tool for which question]]**: Stress, heat, flow and motion each need a different kind of simulation.
-- **[[engineering-design-and-prototyping/20-cad-and-simulation#How finite element analysis works|How finite element analysis works]]**: FEA cuts the part into small elements, solves simple equations on each and joins the answers.
-- **[[engineering-design-and-prototyping/20-cad-and-simulation#From stress to a factor of safety|From stress to a factor of safety]]**: The factor of safety is the material's strength divided by the highest stress the simulation finds.
-- **[[engineering-design-and-prototyping/20-cad-and-simulation#Trusting a simulation|Trusting a simulation]]**: A simulation is only believed after its mesh, loads and results are checked against hand calculations or tests.
-
-Quick checks at the end of each lesson: [[engineering-design-and-prototyping/20-cad-and-simulation#Check your understanding|CAD and Simulation]].
 
 ## Visualisation and simulation of engineering systems
 
@@ -306,6 +286,26 @@ Past questions, with worked answers:
 
 Quick checks at the end of each lesson: [[computer-graphics/38-comsol-ink-jet-breakup#Check your understanding|COMSOL: Modelling Ink Jet Breakup]].
 
+## 3D solid modelling and design
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[engineering-design-and-prototyping/20-cad-and-simulation#Parametric, feature-based modelling|Parametric, feature-based modelling]]**: A part is built from features such as extrudes and holes, each driven by dimensions you can change later.
+- **[[engineering-design-and-prototyping/20-cad-and-simulation#Assemblies and outputs|Assemblies and outputs]]**: Parts are joined into assemblies, and the model gives drawings, files for making the part and inputs for simulation.
+
+Quick checks at the end of each lesson: [[engineering-design-and-prototyping/20-cad-and-simulation#Check your understanding|CAD and Simulation]].
+
+## Numerical simulation in engineering design
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[engineering-design-and-prototyping/20-cad-and-simulation#Simulation: which tool for which question|Which simulation tool for which question]]**: Stress, heat, flow and motion each need a different kind of simulation.
+- **[[engineering-design-and-prototyping/20-cad-and-simulation#How finite element analysis works|How finite element analysis works]]**: FEA cuts the part into small elements, solves simple equations on each and joins the answers.
+- **[[engineering-design-and-prototyping/20-cad-and-simulation#From stress to a factor of safety|From stress to a factor of safety]]**: The factor of safety is the material's strength divided by the highest stress the simulation finds.
+- **[[engineering-design-and-prototyping/20-cad-and-simulation#Trusting a simulation|Trusting a simulation]]**: A simulation is only believed after its mesh, loads and results are checked against hand calculations or tests.
+
+Quick checks at the end of each lesson: [[engineering-design-and-prototyping/20-cad-and-simulation#Check your understanding|CAD and Simulation]].
+
 ## Whole papers and mock exams
 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
@@ -320,6 +320,6 @@ For timed practice, sit a whole paper closed-book, then mark it with the worked 
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

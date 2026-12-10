@@ -17,17 +17,17 @@ Below the list, each topic has its own section: the sub-topics it is made of, ea
 ## Topics
 
 1. [[systems-simulation/09-discrete-event-simulation|Discrete event simulation]]
-2. [[systems-simulation/25-model-building-1|Simulating production systems]]
-3. [[systems-simulation/10-queueing-systems-1|Simulating service systems]]
-4. [[systems-simulation/23-gpss-1|Principles of simulation languages]]
-5. [[systems-simulation/23-gpss-1|GPSS/H]]
-6. [[systems-simulation/39-slx|SLX]]
-7. [[systems-simulation/35-arena-1|Arena]]
-8. [[systems-simulation/40-promodel|ProModel]]
-9. [[systems-simulation/41-extend|Extend]]
-10. [[systems-simulation/31-verification-and-validation-1|Model validation]]
-11. [[systems-simulation/27-input-analysis-1|Analysis of simulation input data]]
-12. [[systems-simulation/34-output-analysis|Analysis of simulation output data]]
+2. [[systems-simulation/10-queueing-systems-1|Simulating service systems]]
+3. [[systems-simulation/23-gpss-1|Principles of simulation languages]]
+4. [[systems-simulation/23-gpss-1|GPSS/H]]
+5. [[systems-simulation/25-model-building-1|Simulating production systems]]
+6. [[systems-simulation/27-input-analysis-1|Analysis of simulation input data]]
+7. [[systems-simulation/31-verification-and-validation-1|Model validation]]
+8. [[systems-simulation/34-output-analysis|Analysis of simulation output data]]
+9. [[systems-simulation/35-arena-1|Arena]]
+10. [[systems-simulation/39-slx|SLX]]
+11. [[systems-simulation/40-promodel|ProModel]]
+12. [[systems-simulation/41-extend|Extend]]
 
 ## Discrete event simulation
 
@@ -38,25 +38,6 @@ What this topic is made of, in the order the lessons teach it. *(Asked in past p
 - **[[systems-simulation/09-discrete-event-simulation#Example: a one-teller bank, by hand|A one-teller bank by hand]]**: Arrivals and service times stepped through in a table, event by event.
 
 Quick checks at the end of each lesson: [[systems-simulation/09-discrete-event-simulation#Check your understanding|Discrete-Event Simulation]].
-
-## Simulating production systems
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[systems-simulation/25-model-building-1#The eight steps|The eight steps of model building]]** *(asked in past papers)*: From defining the problem through building, checking and using the model.
-- **[[systems-simulation/26-model-building-2#The case|The production control case]]** *(asked in past papers)*: A worked factory model: its data, logic and the questions it answers.
-- **[[systems-simulation/26-model-building-2#Collecting data well|Collecting data well]]** *(asked in past papers)*: Data for the model comes from records, timing studies and the people who do the work.
-
-Past questions, with worked answers:
-
-- [[systems-simulation/ssg-517-question-bank#Question 1: a manufacturing system|2025/26 Q1: a manufacturing system]]
-- [[systems-simulation/ssg-517-question-bank#Question 5: developing a smart microgrid model|2025/26 Q5: developing a smart microgrid model]]
-
-Practice questions written from the lessons, with worked answers:
-
-- [[systems-simulation/ssg-517-question-bank#Q1 (repeated as Q8): a car assembly line|SSG 418 Q1: a car assembly line]]
-
-Quick checks at the end of each lesson: [[systems-simulation/25-model-building-1#Check your understanding|Model Building 1: The Eight Steps and the Questions to Ask]], [[systems-simulation/26-model-building-2#Check your understanding|Model Building 2: The Production Control Case]].
 
 ## Simulating service systems
 
@@ -95,36 +76,24 @@ What this topic is made of, in the order the lessons teach it. *(Asked in past p
 
 Quick checks at the end of each lesson: [[systems-simulation/23-gpss-1#Check your understanding|GPSS/H 1: Transactions, Resources and Blocks]], [[systems-simulation/24-gpss-2#Check your understanding|GPSS/H 2: Two Complete Models]].
 
-## Arena
+## Simulating production systems
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
-- **[[systems-simulation/35-arena-1#Flowchart modules and data modules|Flowchart and data modules]]**: Arena models are drawn from flowchart modules and filled in with data modules.
-- **[[systems-simulation/36-arena-2#The five entity states|The event calendar and entity states]]**: Arena tracks each entity as active, ready, time-delayed, condition-delayed or dormant.
-- **[[systems-simulation/37-arena-3#Building it, step by step|The bank model]]** *(asked in past papers)*: A bank queue built in Arena, then checked against queueing theory.
-- **[[systems-simulation/38-arena-4#Modelling balking|Branching and balking]]**: Customers who see a long queue and leave are modelled with a decide module.
+- **[[systems-simulation/25-model-building-1#The eight steps|The eight steps of model building]]** *(asked in past papers)*: From defining the problem through building, checking and using the model.
+- **[[systems-simulation/26-model-building-2#The case|The production control case]]** *(asked in past papers)*: A worked factory model: its data, logic and the questions it answers.
+- **[[systems-simulation/26-model-building-2#Collecting data well|Collecting data well]]** *(asked in past papers)*: Data for the model comes from records, timing studies and the people who do the work.
 
 Past questions, with worked answers:
 
-- [[systems-simulation/ssg-517-question-bank#Question 6: a bank queue in Arena|2025/26 Q6: a bank queue in Arena]]
+- [[systems-simulation/ssg-517-question-bank#Question 1: a manufacturing system|2025/26 Q1: a manufacturing system]]
+- [[systems-simulation/ssg-517-question-bank#Question 5: developing a smart microgrid model|2025/26 Q5: developing a smart microgrid model]]
 
-Quick checks at the end of each lesson: [[systems-simulation/35-arena-1#Check your understanding|Arena 1: The Environment, Modules and Functions]], [[systems-simulation/36-arena-2#Check your understanding|Arena 2: How Time Works and the Activity Diagram]], [[systems-simulation/37-arena-3#Check your understanding|Arena 3: Building and Running a Single-Server Queue]], [[systems-simulation/38-arena-4#Check your understanding|Arena 4: Branching, Balking and Arena's Other Tools]].
+Practice questions written from the lessons, with worked answers:
 
-## Model validation
+- [[systems-simulation/ssg-517-question-bank#Q1 (repeated as Q8): a car assembly line|SSG 418 Q1: a car assembly line]]
 
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[systems-simulation/31-verification-and-validation-1#Verification and validation compared|Verification and validation]]** *(asked in past papers)*: Verification asks if the model was built right; validation asks if the right model was built.
-- **[[systems-simulation/31-verification-and-validation-1#Verification techniques|Verification techniques]]** *(asked in past papers)*: Tracing, stepping through and checking against hand calculations.
-- **[[systems-simulation/32-verification-and-validation-2#The validation methods|The validation methods]]** *(asked in past papers)*: Face validity, testing assumptions and comparing outputs with the real system.
-- **[[systems-simulation/32-verification-and-validation-2#Calibration|Calibration]]** *(asked in past papers)*: Adjusting the model until its outputs match the real system's.
-- **[[systems-simulation/33-verification-and-validation-3#Credibility costs money|The limits of validation]]** *(asked in past papers)*: No model is fully valid; more confidence costs more time and money.
-
-Past questions, with worked answers:
-
-- [[systems-simulation/ssg-517-question-bank#Question 2: credibility of a logistics model|2025/26 Q2: credibility of a logistics model]]
-
-Quick checks at the end of each lesson: [[systems-simulation/31-verification-and-validation-1#Check your understanding|Verification and Validation 1: Built Right, and the Right Model]], [[systems-simulation/32-verification-and-validation-2#Check your understanding|Verification and Validation 2: Validation Methods and Calibration]], [[systems-simulation/33-verification-and-validation-3#Check your understanding|Verification and Validation 3: Errors, Bounds of Validity and Credibility]].
+Quick checks at the end of each lesson: [[systems-simulation/25-model-building-1#Check your understanding|Model Building 1: The Eight Steps and the Questions to Ask]], [[systems-simulation/26-model-building-2#Check your understanding|Model Building 2: The Production Control Case]].
 
 ## Analysis of simulation input data
 
@@ -147,6 +116,22 @@ Practice questions written from the lessons, with worked answers:
 
 Quick checks at the end of each lesson: [[systems-simulation/27-input-analysis-1#Check your understanding|Input Analysis 1: Garbage In, Garbage Out, and the Four Steps]], [[systems-simulation/28-input-analysis-2#Check your understanding|Input Analysis 2: Choosing a Distribution]], [[systems-simulation/29-input-analysis-3#Check your understanding|Input Analysis 3: Four Common Data Challenges]], [[systems-simulation/30-collecting-and-preparing-data#Check your understanding|Collecting and Preparing Data]].
 
+## Model validation
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[systems-simulation/31-verification-and-validation-1#Verification and validation compared|Verification and validation]]** *(asked in past papers)*: Verification asks if the model was built right; validation asks if the right model was built.
+- **[[systems-simulation/31-verification-and-validation-1#Verification techniques|Verification techniques]]** *(asked in past papers)*: Tracing, stepping through and checking against hand calculations.
+- **[[systems-simulation/32-verification-and-validation-2#The validation methods|The validation methods]]** *(asked in past papers)*: Face validity, testing assumptions and comparing outputs with the real system.
+- **[[systems-simulation/32-verification-and-validation-2#Calibration|Calibration]]** *(asked in past papers)*: Adjusting the model until its outputs match the real system's.
+- **[[systems-simulation/33-verification-and-validation-3#Credibility costs money|The limits of validation]]** *(asked in past papers)*: No model is fully valid; more confidence costs more time and money.
+
+Past questions, with worked answers:
+
+- [[systems-simulation/ssg-517-question-bank#Question 2: credibility of a logistics model|2025/26 Q2: credibility of a logistics model]]
+
+Quick checks at the end of each lesson: [[systems-simulation/31-verification-and-validation-1#Check your understanding|Verification and Validation 1: Built Right, and the Right Model]], [[systems-simulation/32-verification-and-validation-2#Check your understanding|Verification and Validation 2: Validation Methods and Calibration]], [[systems-simulation/33-verification-and-validation-3#Check your understanding|Verification and Validation 3: Errors, Bounds of Validity and Credibility]].
+
 ## Analysis of simulation output data
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
@@ -161,6 +146,21 @@ Practice questions written from the lessons, with worked answers:
 
 Quick checks at the end of each lesson: [[systems-simulation/34-output-analysis#Check your understanding|Output Analysis]].
 
+## Arena
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[systems-simulation/35-arena-1#Flowchart modules and data modules|Flowchart and data modules]]**: Arena models are drawn from flowchart modules and filled in with data modules.
+- **[[systems-simulation/36-arena-2#The five entity states|The event calendar and entity states]]**: Arena tracks each entity as active, ready, time-delayed, condition-delayed or dormant.
+- **[[systems-simulation/37-arena-3#Building it, step by step|The bank model]]** *(asked in past papers)*: A bank queue built in Arena, then checked against queueing theory.
+- **[[systems-simulation/38-arena-4#Modelling balking|Branching and balking]]**: Customers who see a long queue and leave are modelled with a decide module.
+
+Past questions, with worked answers:
+
+- [[systems-simulation/ssg-517-question-bank#Question 6: a bank queue in Arena|2025/26 Q6: a bank queue in Arena]]
+
+Quick checks at the end of each lesson: [[systems-simulation/35-arena-1#Check your understanding|Arena 1: The Environment, Modules and Functions]], [[systems-simulation/36-arena-2#Check your understanding|Arena 2: How Time Works and the Activity Diagram]], [[systems-simulation/37-arena-3#Check your understanding|Arena 3: Building and Running a Single-Server Queue]], [[systems-simulation/38-arena-4#Check your understanding|Arena 4: Branching, Balking and Arena's Other Tools]].
+
 ## Whole papers and mock exams
 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
@@ -172,6 +172,6 @@ For timed practice, sit a whole paper closed-book, then mark it with the worked 
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

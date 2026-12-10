@@ -17,9 +17,9 @@ Below the list, each topic has its own section: the sub-topics it is made of, ea
 
 1. [[computer-graphics/27-procedural-modelling|Procedural modelling]]
 2. [[computer-graphics/34-animation-and-simulation|Animation]]
-3. [[systems-simulation/43-animation-software|Using animation software]]
-4. [[systems-simulation/44-proof-animation|Proof Animation]]
-5. [[systems-simulation/42-animating-simulation-models|Animating systems models]]
+3. [[systems-simulation/42-animating-simulation-models|Animating systems models]]
+4. [[systems-simulation/43-animation-software|Using animation software]]
+5. [[systems-simulation/44-proof-animation|Proof Animation]]
 
 ## Animation
 
@@ -36,6 +36,6 @@ Quick checks at the end of each lesson: [[computer-graphics/34-animation-and-sim
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

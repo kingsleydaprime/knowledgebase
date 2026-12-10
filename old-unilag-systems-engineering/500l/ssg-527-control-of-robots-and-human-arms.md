@@ -15,25 +15,16 @@ Below the list, each topic has its own section: the sub-topics it is made of, ea
 
 ## Topics
 
-1. [[robotics/03-actuators-and-motion|Robot actuation]]
-2. [[mechatronics/29-serial-and-parallel-manipulators|Robot arm design]]
+1. [[mechatronics/29-serial-and-parallel-manipulators|Robot arm design]]
+2. [[robotics/03-actuators-and-motion|Robot actuation]]
 3. [[robotics/09-dynamics|Identifying actuator dynamics]]
 4. [[robotics/09-dynamics|Identifying joint dynamics]]
-5. [[robotics/10-kinematic-calibration|Kinematic calibration]]
-6. [[robotics/09-dynamics|Inertial parameter estimation]]
-7. [[robotics/09-dynamics|Model-based position control]]
-8. [[robotics/09-dynamics|Model-based force control]]
-9. [[robotics/12-human-operator-dynamics|Human operator dynamics]]
-10. [[robotics/11-robot-control|Teleoperation]]
-
-## Robot actuation
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[robotics/03-actuators-and-motion#Brushless|Brushed and brushless DC motors]]**: Brushed motors are simple and cheap; brushless ones last longer and give more power for their size.
-- **[[robotics/03-actuators-and-motion#Servos|Steppers and servos]]**: Steppers move in fixed steps without feedback; servos use feedback to hold a commanded position.
-- **[[robotics/03-actuators-and-motion#Gearing|Gearing]]**: Gears trade speed for torque.
-- **[[robotics/03-actuators-and-motion#From command to motion|From command to motion]]**: A command goes through the driver and power supply to the motor and out to the joint.
+5. [[robotics/09-dynamics|Inertial parameter estimation]]
+6. [[robotics/09-dynamics|Model-based position control]]
+7. [[robotics/09-dynamics|Model-based force control]]
+8. [[robotics/10-kinematic-calibration|Kinematic calibration]]
+9. [[robotics/11-robot-control|Teleoperation]]
+10. [[robotics/12-human-operator-dynamics|Human operator dynamics]]
 
 ## Robot arm design
 
@@ -44,6 +35,15 @@ What this topic is made of, in the order the lessons teach it. *(Asked in past p
 - **[[mechatronics/29-serial-and-parallel-manipulators#Choosing between them|Choosing between them]]**: The task's reach, load and accuracy decide which build fits.
 
 Quick checks at the end of each lesson: [[mechatronics/29-serial-and-parallel-manipulators#Check your understanding|Serial and Parallel Manipulators]].
+
+## Robot actuation
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[robotics/03-actuators-and-motion#Brushless|Brushed and brushless DC motors]]**: Brushed motors are simple and cheap; brushless ones last longer and give more power for their size.
+- **[[robotics/03-actuators-and-motion#Servos|Steppers and servos]]**: Steppers move in fixed steps without feedback; servos use feedback to hold a commanded position.
+- **[[robotics/03-actuators-and-motion#Gearing|Gearing]]**: Gears trade speed for torque.
+- **[[robotics/03-actuators-and-motion#From command to motion|From command to motion]]**: A command goes through the driver and power supply to the motor and out to the joint.
 
 ## Identifying actuator dynamics
 
@@ -100,6 +100,6 @@ What this topic is made of, in the order the lessons teach it. *(Asked in past p
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

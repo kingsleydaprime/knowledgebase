@@ -13,11 +13,11 @@ kind: guide
 
 ## Topics
 
-1. [[mathematics/02-discrete-math/04-sets-relations-and-functions|Axiomatic set theory]]
-2. [[mathematics/01-core/01-numbers/04-sets/01-sets|Operations on sets]]
-3. [[mathematics/02-discrete-math/02-logic|Boolean algebra]]
+1. [[mathematics/01-core/01-numbers/04-sets/01-sets|Operations on sets]]
+2. [[mathematics/02-discrete-math/02-logic|Boolean algebra]]
+3. [[mathematics/02-discrete-math/02-logic|Propositional logic]]
 4. [[how-computers-work/04-logic/01-gates-from-transistors|Switching circuits and logic circuits]]
-5. [[mathematics/02-discrete-math/02-logic|Propositional logic]]
+5. [[mathematics/02-discrete-math/04-sets-relations-and-functions|Axiomatic set theory]]
 6. [[mathematics/02-discrete-math/05-induction-and-recursion|Transfinite induction and recursion]]
 7. [[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence|Sequences]]
 8. [[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence|Monotonic sequences and convergence]]
@@ -29,6 +29,6 @@ kind: guide
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

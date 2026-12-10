@@ -21,15 +21,15 @@ Below the list, each topic has its own section: the sub-topics it is made of, ea
 3. [[planning-and-scheduling/08-network-diagrams-1|Scheduling and control models]]
 4. [[planning-and-scheduling/08-network-diagrams-1|Activity on arrow (AOA)]]
 5. [[planning-and-scheduling/08-network-diagrams-1|Activity on node (AON)]]
-6. [[planning-and-scheduling/33-bar-charts-line-of-balance-and-time-location-charts|Bar charts]]
-7. [[planning-and-scheduling/33-bar-charts-line-of-balance-and-time-location-charts|Line of balance]]
-8. [[planning-and-scheduling/33-bar-charts-line-of-balance-and-time-location-charts|Time and location charts]]
-9. [[planning-and-scheduling/25-resources-1|Allocation of resources]]
-10. [[planning-and-scheduling/22-crashing-1|Optimal schedules]]
+6. [[planning-and-scheduling/22-crashing-1|Optimal schedules]]
+7. [[planning-and-scheduling/25-resources-1|Allocation of resources]]
+8. [[planning-and-scheduling/33-bar-charts-line-of-balance-and-time-location-charts|Bar charts]]
+9. [[planning-and-scheduling/33-bar-charts-line-of-balance-and-time-location-charts|Line of balance]]
+10. [[planning-and-scheduling/33-bar-charts-line-of-balance-and-time-location-charts|Time and location charts]]
 11. [[planning-and-scheduling/34-the-master-schedule|Documentation and reporting]]
-12. [[planning-and-scheduling/37-earned-value|Time and cost control]]
-13. [[planning-and-scheduling/37-earned-value|Progress monitoring and evaluation]]
-14. [[planning-and-scheduling/34-the-master-schedule|Computer applications]]
+12. [[planning-and-scheduling/34-the-master-schedule|Computer applications]]
+13. [[planning-and-scheduling/37-earned-value|Time and cost control]]
+14. [[planning-and-scheduling/37-earned-value|Progress monitoring and evaluation]]
 
 ## Project definition
 
@@ -117,6 +117,44 @@ Past questions, with worked answers:
 
 Quick checks at the end of each lesson: [[planning-and-scheduling/08-network-diagrams-1#Check your understanding|Network Diagrams 1: Activities, Events and Two Ways to Draw]], [[planning-and-scheduling/09-network-diagrams-2#Check your understanding|Network Diagrams 2: Dummy Activities]], [[planning-and-scheduling/13-critical-path-method-1#Check your understanding|Critical Path Method 1: The Forward Pass]].
 
+## Optimal schedules
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[planning-and-scheduling/22-crashing-1#What crashing is|What crashing is]]** *(asked in past papers)*: Crashing spends extra money to shorten activities so the project finishes sooner.
+- **[[planning-and-scheduling/22-crashing-1#The cost slope|The cost slope]]** *(asked in past papers)*: The cost slope is the extra cost per day saved: crash cost minus normal cost, over time saved.
+- **[[planning-and-scheduling/22-crashing-1#Why total cost is U-shaped|Why total cost is U-shaped]]** *(asked in past papers)*: Direct costs rise as you crash while indirect costs fall, so there is a cheapest duration.
+- **[[planning-and-scheduling/23-crashing-2#The six steps|The crashing steps]]** *(asked in past papers)*: Crash the cheapest critical activity one day at a time, checking the critical path after each day.
+
+Past questions, with worked answers:
+
+- [[planning-and-scheduling/ssg-513-question-bank#Question 1: CPM and crashing|2020/21 Q1: CPM and crashing]]
+- [[planning-and-scheduling/ssg-513-question-bank#2023/24 paper|2023/24 Q1(b): crashing a software project]]
+
+Quick checks at the end of each lesson: [[planning-and-scheduling/22-crashing-1#Check your understanding|Crashing 1: Cost Slope and the Time-Cost Curve]], [[planning-and-scheduling/23-crashing-2#Check your understanding|Crashing 2: The Crashing Algorithm]].
+
+## Allocation of resources
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[planning-and-scheduling/25-resources-1#Four short notes|Resource allocation, loading and scheduling]]** *(asked in past papers)*: Short notes on the resource terms the papers ask for again and again.
+- **[[planning-and-scheduling/25-resources-1#Workload: a worked example|Workload]]** *(asked in past papers)*: Workload is the hours each person or machine is busy, added up day by day.
+- **[[planning-and-scheduling/26-resources-2#Time-constrained or resource-constrained?|Time-constrained or resource-constrained]]** *(asked in past papers)*: Either the finish date is fixed and resources flex, or the resources are fixed and the finish date moves.
+- **[[planning-and-scheduling/27-smoothing-and-levelling#What smoothing and levelling are|Smoothing and levelling]]**: Smoothing evens out resource use within the float; levelling delays work when there isn't enough.
+- **[[planning-and-scheduling/28-priority-rules-1#RAF: the resource allocation factor|Priority rules: RAF and SAF]]** *(asked in past papers)*: Priority rules decide which waiting activity gets scarce resources first.
+- **[[planning-and-scheduling/29-priority-rules-2#The scaling formulas|Scaled factors and CAF]]** *(asked in past papers)*: Scaling puts RAF and SAF on the same range so they can be combined into CAF.
+- **[[planning-and-scheduling/30-brooks-algorithm-1#The five steps|Brooks' algorithm]]** *(asked in past papers)*: Brooks' algorithm schedules day by day, starting the highest-priority activities that resources allow.
+
+Past questions, with worked answers:
+
+- [[planning-and-scheduling/ssg-513-question-bank#Question 1 (40 marks): resource-constrained scheduling|2019/20 Q1: resource-constrained scheduling]]
+- [[planning-and-scheduling/ssg-513-question-bank#Question 4: resource-constrained scheduling|2020/21 Q4: resource-constrained scheduling]]
+- [[planning-and-scheduling/ssg-513-question-bank#2019/20 paper|2019/20 Q2(a): resource short notes]]
+- [[planning-and-scheduling/ssg-513-question-bank#2023/24 paper|2023/24 Q1(a): resource-constraining; Q2(a): resource short notes]]
+- [[planning-and-scheduling/ssg-513-question-bank#2024/25 paper|2024/25 Q5: resource short notes and workload]]
+
+Quick checks at the end of each lesson: [[planning-and-scheduling/25-resources-1#Check your understanding|Resources 1: Allocation, Loading, Scheduling and Workload]], [[planning-and-scheduling/26-resources-2#Check your understanding|Resources 2: Kinds of Resource and Why They Constrain the Schedule]], [[planning-and-scheduling/27-smoothing-and-levelling#Check your understanding|Resource Smoothing and Levelling]], [[planning-and-scheduling/28-priority-rules-1#Check your understanding|Priority Rules 1: ACTRES, ROT, TIMRES, GENRES, RAF and SAF]], [[planning-and-scheduling/29-priority-rules-2#Check your understanding|Priority Rules 2: Scaling and the Composite Allocation Factor]], [[planning-and-scheduling/30-brooks-algorithm-1#Check your understanding|Brooks' Algorithm 1: Serial Priority Scheduling]].
+
 ## Bar charts
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
@@ -153,45 +191,17 @@ What this topic is made of, in the order the lessons teach it. *(Asked in past p
 
 Quick checks at the end of each lesson: [[planning-and-scheduling/33-bar-charts-line-of-balance-and-time-location-charts#Check your understanding|Bar Charts, Line of Balance and Time-Location Charts]].
 
-## Allocation of resources
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[planning-and-scheduling/25-resources-1#Four short notes|Resource allocation, loading and scheduling]]** *(asked in past papers)*: Short notes on the resource terms the papers ask for again and again.
-- **[[planning-and-scheduling/25-resources-1#Workload: a worked example|Workload]]** *(asked in past papers)*: Workload is the hours each person or machine is busy, added up day by day.
-- **[[planning-and-scheduling/26-resources-2#Time-constrained or resource-constrained?|Time-constrained or resource-constrained]]** *(asked in past papers)*: Either the finish date is fixed and resources flex, or the resources are fixed and the finish date moves.
-- **[[planning-and-scheduling/27-smoothing-and-levelling#What smoothing and levelling are|Smoothing and levelling]]**: Smoothing evens out resource use within the float; levelling delays work when there isn't enough.
-- **[[planning-and-scheduling/28-priority-rules-1#RAF: the resource allocation factor|Priority rules: RAF and SAF]]** *(asked in past papers)*: Priority rules decide which waiting activity gets scarce resources first.
-- **[[planning-and-scheduling/29-priority-rules-2#The scaling formulas|Scaled factors and CAF]]** *(asked in past papers)*: Scaling puts RAF and SAF on the same range so they can be combined into CAF.
-- **[[planning-and-scheduling/30-brooks-algorithm-1#The five steps|Brooks' algorithm]]** *(asked in past papers)*: Brooks' algorithm schedules day by day, starting the highest-priority activities that resources allow.
-
-Past questions, with worked answers:
-
-- [[planning-and-scheduling/ssg-513-question-bank#Question 1 (40 marks): resource-constrained scheduling|2019/20 Q1: resource-constrained scheduling]]
-- [[planning-and-scheduling/ssg-513-question-bank#Question 4: resource-constrained scheduling|2020/21 Q4: resource-constrained scheduling]]
-- [[planning-and-scheduling/ssg-513-question-bank#2019/20 paper|2019/20 Q2(a): resource short notes]]
-- [[planning-and-scheduling/ssg-513-question-bank#2023/24 paper|2023/24 Q1(a): resource-constraining; Q2(a): resource short notes]]
-- [[planning-and-scheduling/ssg-513-question-bank#2024/25 paper|2024/25 Q5: resource short notes and workload]]
-
-Quick checks at the end of each lesson: [[planning-and-scheduling/25-resources-1#Check your understanding|Resources 1: Allocation, Loading, Scheduling and Workload]], [[planning-and-scheduling/26-resources-2#Check your understanding|Resources 2: Kinds of Resource and Why They Constrain the Schedule]], [[planning-and-scheduling/27-smoothing-and-levelling#Check your understanding|Resource Smoothing and Levelling]], [[planning-and-scheduling/28-priority-rules-1#Check your understanding|Priority Rules 1: ACTRES, ROT, TIMRES, GENRES, RAF and SAF]], [[planning-and-scheduling/29-priority-rules-2#Check your understanding|Priority Rules 2: Scaling and the Composite Allocation Factor]], [[planning-and-scheduling/30-brooks-algorithm-1#Check your understanding|Brooks' Algorithm 1: Serial Priority Scheduling]].
-
-## Optimal schedules
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[planning-and-scheduling/22-crashing-1#What crashing is|What crashing is]]** *(asked in past papers)*: Crashing spends extra money to shorten activities so the project finishes sooner.
-- **[[planning-and-scheduling/22-crashing-1#The cost slope|The cost slope]]** *(asked in past papers)*: The cost slope is the extra cost per day saved: crash cost minus normal cost, over time saved.
-- **[[planning-and-scheduling/22-crashing-1#Why total cost is U-shaped|Why total cost is U-shaped]]** *(asked in past papers)*: Direct costs rise as you crash while indirect costs fall, so there is a cheapest duration.
-- **[[planning-and-scheduling/23-crashing-2#The six steps|The crashing steps]]** *(asked in past papers)*: Crash the cheapest critical activity one day at a time, checking the critical path after each day.
-
-Past questions, with worked answers:
-
-- [[planning-and-scheduling/ssg-513-question-bank#Question 1: CPM and crashing|2020/21 Q1: CPM and crashing]]
-- [[planning-and-scheduling/ssg-513-question-bank#2023/24 paper|2023/24 Q1(b): crashing a software project]]
-
-Quick checks at the end of each lesson: [[planning-and-scheduling/22-crashing-1#Check your understanding|Crashing 1: Cost Slope and the Time-Cost Curve]], [[planning-and-scheduling/23-crashing-2#Check your understanding|Crashing 2: The Crashing Algorithm]].
-
 ## Documentation and reporting
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[planning-and-scheduling/34-the-master-schedule#What the master schedule is|The master schedule]]**: The master schedule is the main plan every other schedule and report is drawn from.
+- **[[planning-and-scheduling/34-the-master-schedule#The schedules that come out of it|The schedules that come out of it]]**: Resource, cost and procurement schedules are all produced from the master schedule.
+- **[[planning-and-scheduling/34-the-master-schedule#Scheduling software|Scheduling software]]**: Tools like MS Project draw the network, compute the critical path and print the reports.
+
+Quick checks at the end of each lesson: [[planning-and-scheduling/34-the-master-schedule#Check your understanding|The Master Schedule]].
+
+## Computer applications
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
@@ -223,16 +233,6 @@ What this topic is made of, in the order the lessons teach it. *(Asked in past p
 
 Quick checks at the end of each lesson: [[planning-and-scheduling/37-earned-value#Check your understanding|Earned Value]].
 
-## Computer applications
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[planning-and-scheduling/34-the-master-schedule#What the master schedule is|The master schedule]]**: The master schedule is the main plan every other schedule and report is drawn from.
-- **[[planning-and-scheduling/34-the-master-schedule#The schedules that come out of it|The schedules that come out of it]]**: Resource, cost and procurement schedules are all produced from the master schedule.
-- **[[planning-and-scheduling/34-the-master-schedule#Scheduling software|Scheduling software]]**: Tools like MS Project draw the network, compute the critical path and print the reports.
-
-Quick checks at the end of each lesson: [[planning-and-scheduling/34-the-master-schedule#Check your understanding|The Master Schedule]].
-
 ## Whole papers and mock exams
 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
@@ -245,6 +245,6 @@ For timed practice, sit a whole paper closed-book, then mark it with the worked 
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

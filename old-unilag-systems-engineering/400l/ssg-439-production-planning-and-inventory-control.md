@@ -18,11 +18,11 @@ kind: guide
 3. [[production-planning-and-inventory-control/02-objectives-and-planning-levels|Planning levels]]
 4. [[production-planning-and-inventory-control/03-demand-types|Demand types]]
 5. [[production-planning-and-inventory-control/04-forecasting|Forecasting]]
-6. [[operations-research/18-inventory-models|Order point systems]]
-7. [[production-planning-and-inventory-control/05-material-requirements-planning|Material requirements planning (MRP)]]
-8. [[production-planning-and-inventory-control/06-inventory-costs|Costing types]]
-9. [[production-planning-and-inventory-control/07-abc-analysis|ABC analysis]]
-10. [[operations-research/18-inventory-models|Order quantities]]
+6. [[production-planning-and-inventory-control/05-material-requirements-planning|Material requirements planning (MRP)]]
+7. [[production-planning-and-inventory-control/06-inventory-costs|Costing types]]
+8. [[operations-research/18-inventory-models|Order point systems]]
+9. [[operations-research/18-inventory-models|Order quantities]]
+10. [[production-planning-and-inventory-control/07-abc-analysis|ABC analysis]]
 11. [[production-planning-and-inventory-control/08-purchasing|Purchasing]]
 12. [[production-planning-and-inventory-control/09-capacity-planning|Capacity planning]]
 13. [[production-planning-and-inventory-control/10-distribution-requirements-planning|Distribution requirements planning (DRP)]]
@@ -30,6 +30,6 @@ kind: guide
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

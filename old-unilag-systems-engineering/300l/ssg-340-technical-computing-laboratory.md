@@ -13,17 +13,17 @@ kind: guide
 
 ## Topics
 
-1. [[languages/11-matlab/01-the-matlab-environment|The MATLAB environment]]
-2. [[languages/11-matlab/02-m-files|M-files]]
-3. [[languages/11-matlab/03-programming-in-matlab|Programming in MATLAB]]
-4. [[languages/11-matlab/04-visualisation|Visualisation in MATLAB]]
-5. [[languages/11-matlab/05-toolboxes|MATLAB toolboxes]]
-6. [[languages/11-matlab/06-connecting-to-external-applications|Connecting MATLAB to external applications]]
-7. [[languages/11-matlab/07-symbolic-maths|Symbolic mathematics]]
-8. [[research/13-authoring-tools|Office software such as OpenOffice]]
-9. [[os/01-what-an-os-is|Open-source operating systems]]
-10. [[devops/01-linux/01-file-system|Linux fundamentals]]
-11. [[devops/01-linux/02-navigating-file-system|Linux commands]]
+1. [[os/01-what-an-os-is|Open-source operating systems]]
+2. [[devops/01-linux/01-file-system|Linux fundamentals]]
+3. [[devops/01-linux/02-navigating-file-system|Linux commands]]
+4. [[research/13-authoring-tools|Office software such as OpenOffice]]
+5. [[languages/11-matlab/01-the-matlab-environment|The MATLAB environment]]
+6. [[languages/11-matlab/02-m-files|M-files]]
+7. [[languages/11-matlab/03-programming-in-matlab|Programming in MATLAB]]
+8. [[languages/11-matlab/04-visualisation|Visualisation in MATLAB]]
+9. [[languages/11-matlab/05-toolboxes|MATLAB toolboxes]]
+10. [[languages/11-matlab/06-connecting-to-external-applications|Connecting MATLAB to external applications]]
+11. [[languages/11-matlab/07-symbolic-maths|Symbolic mathematics]]
 12. [[frontend/01-foundations/00-your-first-web-page|HTML]]
 13. [[frontend/01-foundations/03-javascript-basics|JavaScript]]
 

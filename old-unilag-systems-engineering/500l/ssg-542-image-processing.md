@@ -17,21 +17,21 @@ Below the list, each topic has its own section: the sub-topics it is made of, ea
 
 1. [[image-processing/02-the-psychophysics-of-vision|The psychophysics of vision]]
 2. [[image-processing/03-properties-of-images|Properties of images]]
-3. [[digital-signal-processing/02-sampling-and-aliasing|Sampling images]]
-4. [[image-processing/04-digitising-images|Digitising images]]
+3. [[image-processing/04-digitising-images|Digitising images]]
+4. [[digital-signal-processing/02-sampling-and-aliasing|Sampling images]]
 5. [[computer-graphics/02-graphics-systems-and-display-hardware|Displaying images]]
 6. [[image-processing/05-geometric-processing|Geometric processing]]
 7. [[image-processing/06-algebraic-processing|Algebraic processing]]
 8. [[image-processing/07-spatial-filtering|Spatial filtering]]
-9. [[information-theory/03-source-coding-and-compression|Image coding]]
-10. [[information-theory/05-channel-capacity-and-noise|Image transmission]]
-11. [[image-processing/08-binary-image-analysis|Binary image analysis]]
-12. [[image-processing/09-segmentation|Segmentation]]
-13. [[image-processing/10-describing-lines-and-shapes|Describing lines and shapes]]
-14. [[image-processing/11-representation|Representation]]
-15. [[image-processing/13-image-processing-software-and-hardware|Software and hardware systems]]
-16. [[machine-learning/09-computer-vision/01-cnns|Applications]]
-17. [[image-processing/12-scene-analysis|Scene analysis]]
+9. [[image-processing/08-binary-image-analysis|Binary image analysis]]
+10. [[image-processing/09-segmentation|Segmentation]]
+11. [[image-processing/10-describing-lines-and-shapes|Describing lines and shapes]]
+12. [[image-processing/11-representation|Representation]]
+13. [[information-theory/03-source-coding-and-compression|Image coding]]
+14. [[information-theory/05-channel-capacity-and-noise|Image transmission]]
+15. [[image-processing/12-scene-analysis|Scene analysis]]
+16. [[image-processing/13-image-processing-software-and-hardware|Software and hardware systems]]
+17. [[machine-learning/09-computer-vision/01-cnns|Applications]]
 
 ## Sampling images
 
@@ -83,6 +83,6 @@ Quick checks at the end of each lesson: [[machine-learning/09-computer-vision/01
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

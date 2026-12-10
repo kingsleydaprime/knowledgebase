@@ -19,15 +19,15 @@ Below the list, each topic has its own section: the sub-topics it is made of, ea
 1. [[mechatronics/31-numerical-inverse-kinematics|Numerical methods for inverse kinematics of manipulators]]
 2. [[mechatronics/32-redundancy-and-singularities|Handling redundancy]]
 3. [[mechatronics/32-redundancy-and-singularities|Handling singularities]]
-4. [[mechatronics/34-parallel-manipulators|Kinematics of parallel manipulators]]
-5. [[mechatronics/35-robot-dynamics|Dynamics of parallel manipulators]]
-6. [[mechatronics/33-manipulator-performance-evaluation|Manipulator performance evaluation]]
-7. [[mechatronics/33-manipulator-performance-evaluation|Manipulator optimisation]]
+4. [[mechatronics/33-manipulator-performance-evaluation|Manipulator performance evaluation]]
+5. [[mechatronics/33-manipulator-performance-evaluation|Manipulator optimisation]]
+6. [[mechatronics/34-parallel-manipulators|Kinematics of parallel manipulators]]
+7. [[mechatronics/35-robot-dynamics|Dynamics of parallel manipulators]]
 8. [[mechatronics/36-multi-fingered-grasping|Multi-fingered hand grasping]]
 9. [[mechatronics/36-multi-fingered-grasping|Multi-fingered manipulation]]
-10. [[mechatronics/37-compliant-motion-and-obstacle-avoidance|Robot compliant motion]]
+10. [[mechatronics/37-compliant-motion-and-obstacle-avoidance|Obstacle avoidance]]
 11. [[mechatronics/37-compliant-motion-and-obstacle-avoidance|Robot constrained motion]]
-12. [[mechatronics/37-compliant-motion-and-obstacle-avoidance|Obstacle avoidance]]
+12. [[mechatronics/37-compliant-motion-and-obstacle-avoidance|Robot compliant motion]]
 
 ## Numerical methods for inverse kinematics of manipulators
 
@@ -74,6 +74,25 @@ Past questions, with worked answers:
 
 Quick checks at the end of each lesson: [[mechatronics/32-redundancy-and-singularities#Check your understanding|Redundancy and Singularities]].
 
+## Manipulator performance evaluation
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[mechatronics/33-manipulator-performance-evaluation#Workspace bounds|Workspace bounds]]**: The workspace is every point the hand can reach.
+- **[[mechatronics/33-manipulator-performance-evaluation#Joint performance index|Joint performance index]]**: A number that says how far the joints are from their limits.
+- **[[mechatronics/33-manipulator-performance-evaluation#Manipulability at a pose|Manipulability at a pose]]**: How freely the hand can move in every direction at one pose.
+
+Quick checks at the end of each lesson: [[mechatronics/33-manipulator-performance-evaluation#Check your understanding|Manipulator Performance Evaluation]].
+
+## Manipulator optimisation
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[mechatronics/33-manipulator-performance-evaluation#Using the indices to improve a design|Using the indices to improve a design]]**: Link lengths and joint limits are changed to raise the performance indices.
+- **[[mechatronics/33-manipulator-performance-evaluation#A task-based index and error propagation|A task-based index]]**: Scoring a design on the poses a real task needs, and how joint errors spread to the hand.
+
+Quick checks at the end of each lesson: [[mechatronics/33-manipulator-performance-evaluation#Check your understanding|Manipulator Performance Evaluation]].
+
 ## Kinematics of parallel manipulators
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
@@ -101,25 +120,6 @@ What this topic is made of, in the order the lessons teach it. *(Asked in past p
 
 Quick checks at the end of each lesson: [[mechatronics/35-robot-dynamics#Check your understanding|Robot Dynamics: Newton–Euler and Lagrangian]].
 
-## Manipulator performance evaluation
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[mechatronics/33-manipulator-performance-evaluation#Workspace bounds|Workspace bounds]]**: The workspace is every point the hand can reach.
-- **[[mechatronics/33-manipulator-performance-evaluation#Joint performance index|Joint performance index]]**: A number that says how far the joints are from their limits.
-- **[[mechatronics/33-manipulator-performance-evaluation#Manipulability at a pose|Manipulability at a pose]]**: How freely the hand can move in every direction at one pose.
-
-Quick checks at the end of each lesson: [[mechatronics/33-manipulator-performance-evaluation#Check your understanding|Manipulator Performance Evaluation]].
-
-## Manipulator optimisation
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[mechatronics/33-manipulator-performance-evaluation#Using the indices to improve a design|Using the indices to improve a design]]**: Link lengths and joint limits are changed to raise the performance indices.
-- **[[mechatronics/33-manipulator-performance-evaluation#A task-based index and error propagation|A task-based index]]**: Scoring a design on the poses a real task needs, and how joint errors spread to the hand.
-
-Quick checks at the end of each lesson: [[mechatronics/33-manipulator-performance-evaluation#Check your understanding|Manipulator Performance Evaluation]].
-
 ## Multi-fingered hand grasping
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
@@ -143,23 +143,6 @@ What this topic is made of, in the order the lessons teach it. *(Asked in past p
 
 Quick checks at the end of each lesson: [[mechatronics/36-multi-fingered-grasping#Check your understanding|Multi-Fingered Grasping]].
 
-## Robot compliant motion
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[mechatronics/37-compliant-motion-and-obstacle-avoidance#Compliance: a robot that gives|Compliance]]**: A compliant robot gives a little when it touches something, instead of pushing at full force.
-
-Quick checks at the end of each lesson: [[mechatronics/37-compliant-motion-and-obstacle-avoidance#Check your understanding|Compliant Motion and Obstacle Avoidance]].
-
-## Robot constrained motion
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[mechatronics/37-compliant-motion-and-obstacle-avoidance#Constrained motion: check the reach first|Check the reach first]]**: Before planning, check the target is reachable within the joint limits.
-- **[[mechatronics/37-compliant-motion-and-obstacle-avoidance#Constrained optimisation for joint and workspace limits|Constrained optimisation]]**: The motion is chosen as the best one that keeps every joint and position within its limits.
-
-Quick checks at the end of each lesson: [[mechatronics/37-compliant-motion-and-obstacle-avoidance#Check your understanding|Compliant Motion and Obstacle Avoidance]].
-
 ## Obstacle avoidance
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
@@ -173,8 +156,25 @@ Past questions, with worked answers:
 
 Quick checks at the end of each lesson: [[mechatronics/37-compliant-motion-and-obstacle-avoidance#Check your understanding|Compliant Motion and Obstacle Avoidance]].
 
+## Robot constrained motion
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[mechatronics/37-compliant-motion-and-obstacle-avoidance#Constrained motion: check the reach first|Check the reach first]]**: Before planning, check the target is reachable within the joint limits.
+- **[[mechatronics/37-compliant-motion-and-obstacle-avoidance#Constrained optimisation for joint and workspace limits|Constrained optimisation]]**: The motion is chosen as the best one that keeps every joint and position within its limits.
+
+Quick checks at the end of each lesson: [[mechatronics/37-compliant-motion-and-obstacle-avoidance#Check your understanding|Compliant Motion and Obstacle Avoidance]].
+
+## Robot compliant motion
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[mechatronics/37-compliant-motion-and-obstacle-avoidance#Compliance: a robot that gives|Compliance]]**: A compliant robot gives a little when it touches something, instead of pushing at full force.
+
+Quick checks at the end of each lesson: [[mechatronics/37-compliant-motion-and-obstacle-avoidance#Check your understanding|Compliant Motion and Obstacle Avoidance]].
+
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

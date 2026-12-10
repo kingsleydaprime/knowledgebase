@@ -18,8 +18,8 @@ Below the list, each topic has its own section: the sub-topics it is made of, ea
 1. [[manufacturing-systems-automation/02-numerical-control|Numerical control (NC)]]
 2. [[engineering-design-and-prototyping/28-rapid-prototyping|Computer numerical control (CNC)]]
 3. [[manufacturing-systems-automation/03-direct-numerical-control|Direct numerical control (DNC)]]
-4. [[robotics/01-what-robotics-actually-is|Robotics in manufacturing]]
-5. [[manufacturing-systems-automation/04-materials-handling|Materials handling]]
+4. [[manufacturing-systems-automation/04-materials-handling|Materials handling]]
+5. [[robotics/01-what-robotics-actually-is|Robotics in manufacturing]]
 6. [[manufacturing-systems-automation/05-group-technology|Group technology]]
 7. [[manufacturing-systems-automation/06-flexible-manufacturing-systems|Flexible manufacturing systems]]
 8. [[manufacturing-systems-automation/07-process-planning-and-control|Process planning and control]]
@@ -44,6 +44,6 @@ What this topic is made of, in the order the lessons teach it. *(Asked in past p
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

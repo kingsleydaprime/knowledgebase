@@ -13,17 +13,17 @@ kind: guide
 
 ## Topics
 
-1. [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|Representing vectors]]
-2. [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|The resultant of several vectors]]
-3. [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes|Lines and planes in space]]
-4. [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces|Spheres]]
+1. [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes|Lines and planes in space]]
+2. [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces|Spheres]]
+3. [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|Representing vectors]]
+4. [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|The resultant of several vectors]]
 5. [[mathematics/04-linear-algebra/02-vectors/03-vectors-3|The dot and cross products]]
 6. [[mathematics/04-linear-algebra/02-vectors/05-direction-cosines|Direction cosines]]
 7. [[mathematics/06-calculus/07-vector-calculus/01-vector-functions|Differentiating vector functions]]
-8. [[statics/03-lamis-theorem-and-the-polygon-of-forces|Lami's theorem]]
-9. [[statics/03-lamis-theorem-and-the-polygon-of-forces|The polygon of forces]]
-10. [[statics/02-equilibrium-of-coplanar-forces|Conditions for equilibrium of coplanar forces]]
-11. [[statics/01-forces-and-newtons-laws|Newton's laws of motion]]
+8. [[statics/01-forces-and-newtons-laws|Newton's laws of motion]]
+9. [[statics/02-equilibrium-of-coplanar-forces|Conditions for equilibrium of coplanar forces]]
+10. [[statics/03-lamis-theorem-and-the-polygon-of-forces|Lami's theorem]]
+11. [[statics/03-lamis-theorem-and-the-polygon-of-forces|The polygon of forces]]
 12. [[statics/04-equilibrium-of-rigid-bodies|Static equilibrium of particles and rigid bodies]]
 13. [[statics/05-distributed-forces|Distributed forces]]
 14. [[statics/06-centroids-and-centres-of-gravity|Centroids and centres of gravity]]
@@ -34,6 +34,6 @@ kind: guide
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

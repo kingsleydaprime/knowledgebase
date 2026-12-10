@@ -17,13 +17,13 @@ Below the list, each topic has its own section: the sub-topics it is made of, ea
 
 1. [[control-theory/51-phase-plane-1|The phase plane portrait]]
 2. [[control-theory/53-phase-plane-3|Linearisation of non-linear second-order systems (Lyapunov's first method)]]
-3. [[control-theory/63-envelope-methods|Envelope methods]]
-4. [[control-theory/62-absolute-stability-2|The Popov criterion]]
-5. [[control-theory/61-absolute-stability-1|The circle criterion]]
-6. [[control-theory/54-limit-cycles-1|Limit cycles]]
-7. [[control-theory/56-lienards-equation-and-relaxation-oscillations|Relaxation oscillations]]
-8. [[control-theory/56-lienards-equation-and-relaxation-oscillations|Liénard's equation]]
-9. [[control-theory/60-lyapunov-stability-4|Gradient system decomposition]]
+3. [[control-theory/54-limit-cycles-1|Limit cycles]]
+4. [[control-theory/56-lienards-equation-and-relaxation-oscillations|Relaxation oscillations]]
+5. [[control-theory/56-lienards-equation-and-relaxation-oscillations|Liénard's equation]]
+6. [[control-theory/60-lyapunov-stability-4|Gradient system decomposition]]
+7. [[control-theory/61-absolute-stability-1|The circle criterion]]
+8. [[control-theory/62-absolute-stability-2|The Popov criterion]]
+9. [[control-theory/63-envelope-methods|Envelope methods]]
 
 ## The phase plane portrait
 
@@ -75,6 +75,6 @@ Quick checks at the end of each lesson: [[control-theory/60-lyapunov-stability-4
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

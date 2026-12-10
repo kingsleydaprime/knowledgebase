@@ -16,22 +16,22 @@ Below the list, each topic has its own section: the sub-topics it is made of, ea
 ## Topics
 
 1. [[planning-and-scheduling/01-what-a-project-is|Introduction to project management]]
-2. [[planning-and-scheduling/02-the-project-environment|Organisation strategy]]
-3. [[planning-and-scheduling/32-project-scoring-models|Project selection]]
-4. [[planning-and-scheduling/36-the-pmt-tool|The PMT tool]]
-5. [[planning-and-scheduling/35-ms-project|MS Project]]
-6. [[planning-and-scheduling/02-the-project-environment|Project management organisation]]
-7. [[planning-and-scheduling/01-what-a-project-is|Project definition]]
-8. [[planning-and-scheduling/17-pert-1|Project time estimation]]
-9. [[engineering-economics/19-cost-estimation-1|Project cost estimation]]
-10. [[planning-and-scheduling/04-pmbok-1|Developing a project plan]]
-11. [[planning-and-scheduling/07-rolling-wave-planning-and-reserves|Risk management]]
-12. [[planning-and-scheduling/25-resources-1|Resource scheduling]]
-13. [[planning-and-scheduling/22-crashing-1|Reducing project lead time]]
-14. [[planning-and-scheduling/38-leadership-and-project-management|Leadership and project management]]
-15. [[planning-and-scheduling/39-managing-project-teams|Managing project teams]]
-16. [[planning-and-scheduling/40-partnering|Partnering]]
-17. [[planning-and-scheduling/37-earned-value|Monitoring progress]]
+2. [[planning-and-scheduling/01-what-a-project-is|Project definition]]
+3. [[planning-and-scheduling/02-the-project-environment|Organisation strategy]]
+4. [[planning-and-scheduling/02-the-project-environment|Project management organisation]]
+5. [[planning-and-scheduling/04-pmbok-1|Developing a project plan]]
+6. [[planning-and-scheduling/07-rolling-wave-planning-and-reserves|Risk management]]
+7. [[planning-and-scheduling/17-pert-1|Project time estimation]]
+8. [[engineering-economics/19-cost-estimation-1|Project cost estimation]]
+9. [[planning-and-scheduling/22-crashing-1|Reducing project lead time]]
+10. [[planning-and-scheduling/25-resources-1|Resource scheduling]]
+11. [[planning-and-scheduling/32-project-scoring-models|Project selection]]
+12. [[planning-and-scheduling/35-ms-project|MS Project]]
+13. [[planning-and-scheduling/36-the-pmt-tool|The PMT tool]]
+14. [[planning-and-scheduling/37-earned-value|Monitoring progress]]
+15. [[planning-and-scheduling/38-leadership-and-project-management|Leadership and project management]]
+16. [[planning-and-scheduling/39-managing-project-teams|Managing project teams]]
+17. [[planning-and-scheduling/40-partnering|Partnering]]
 18. [[planning-and-scheduling/41-project-closure|Project closure]]
 
 ## Introduction to project management
@@ -43,36 +43,6 @@ What this topic is made of, in the order the lessons teach it. *(Asked in past p
 - **[[planning-and-scheduling/01-what-a-project-is#Project or operation?|Project or operation?]]**: A project ends; an operation goes on repeating the same work.
 
 Quick checks at the end of each lesson: [[planning-and-scheduling/01-what-a-project-is#Check your understanding|What a Project Is]].
-
-## Organisation strategy
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[planning-and-scheduling/02-the-project-environment#What the project environment is|The project environment]]**: Everything inside and outside the organisation that affects the project.
-- **[[planning-and-scheduling/02-the-project-environment#Outside the organisation|Inside and outside the organisation]]**: Culture, structure and strategy inside; laws, markets and the economy outside.
-
-Quick checks at the end of each lesson: [[planning-and-scheduling/02-the-project-environment#Check your understanding|The Project Environment and Key Terms]].
-
-## Project selection
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[planning-and-scheduling/32-project-scoring-models#What a scoring model is|Scoring models]]** *(asked in past papers)*: A scoring model rates each candidate project on weighted criteria and picks the highest.
-- **[[planning-and-scheduling/32-project-scoring-models#A worked example|A worked example]]** *(asked in past papers)*: Projects scored and ranked with the formula from the paper.
-
-Past questions, with worked answers:
-
-- [[planning-and-scheduling/32-project-scoring-models#The 2024/25 answer|The 2024/25 answer (worked in the lesson)]]
-
-Quick checks at the end of each lesson: [[planning-and-scheduling/32-project-scoring-models#Check your understanding|Project Scoring Models]].
-
-## Project management organisation
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[planning-and-scheduling/02-the-project-environment#Project management and the project manager|Project management and the project manager]]**: What project management covers and what the project manager is responsible for.
-
-Quick checks at the end of each lesson: [[planning-and-scheduling/02-the-project-environment#Check your understanding|The Project Environment and Key Terms]].
 
 ## Project definition
 
@@ -86,6 +56,41 @@ What this topic is made of, in the order the lessons teach it. *(Asked in past p
 - **[[planning-and-scheduling/07-rolling-wave-planning-and-reserves#What rolling wave planning is|Rolling wave planning and reserves]]** *(asked in past papers)*: Plan the near work in detail and the far work roughly; keep contingency and management reserves for surprises.
 
 Quick checks at the end of each lesson: [[planning-and-scheduling/01-what-a-project-is#Check your understanding|What a Project Is]], [[planning-and-scheduling/03-the-triple-constraint#Check your understanding|The Triple Constraint]], [[planning-and-scheduling/04-pmbok-1#Check your understanding|PMBOK 1: Editions, Process Groups and the Level of Activity]], [[planning-and-scheduling/05-pmbok-2#Check your understanding|PMBOK 2: The Ten Knowledge Areas, Methods and Certifications]], [[planning-and-scheduling/07-rolling-wave-planning-and-reserves#Check your understanding|Rolling Wave Planning and Reserves]].
+
+## Organisation strategy
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[planning-and-scheduling/02-the-project-environment#What the project environment is|The project environment]]**: Everything inside and outside the organisation that affects the project.
+- **[[planning-and-scheduling/02-the-project-environment#Outside the organisation|Inside and outside the organisation]]**: Culture, structure and strategy inside; laws, markets and the economy outside.
+
+Quick checks at the end of each lesson: [[planning-and-scheduling/02-the-project-environment#Check your understanding|The Project Environment and Key Terms]].
+
+## Project management organisation
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[planning-and-scheduling/02-the-project-environment#Project management and the project manager|Project management and the project manager]]**: What project management covers and what the project manager is responsible for.
+
+Quick checks at the end of each lesson: [[planning-and-scheduling/02-the-project-environment#Check your understanding|The Project Environment and Key Terms]].
+
+## Developing a project plan
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[planning-and-scheduling/04-pmbok-1#The five process groups|The five process groups]]** *(asked in past papers)*: Initiating, planning, executing, monitoring and controlling, and closing.
+- **[[planning-and-scheduling/05-pmbok-2#The ten knowledge areas, 1 to 5|The ten knowledge areas]]** *(asked in past papers)*: PMBOK splits project management into ten areas, such as scope, schedule, cost and risk.
+
+Quick checks at the end of each lesson: [[planning-and-scheduling/04-pmbok-1#Check your understanding|PMBOK 1: Editions, Process Groups and the Level of Activity]], [[planning-and-scheduling/05-pmbok-2#Check your understanding|PMBOK 2: The Ten Knowledge Areas, Methods and Certifications]].
+
+## Risk management
+
+What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
+
+- **[[planning-and-scheduling/07-rolling-wave-planning-and-reserves#What reserves are|What reserves are]]** *(asked in past papers)*: Contingency reserve covers known risks; management reserve covers the unknown.
+- **[[planning-and-scheduling/07-rolling-wave-planning-and-reserves#The three differences|The three differences]]** *(asked in past papers)*: Who controls each reserve, what it covers and whether it is in the baseline.
+
+Quick checks at the end of each lesson: [[planning-and-scheduling/07-rolling-wave-planning-and-reserves#Check your understanding|Rolling Wave Planning and Reserves]].
 
 ## Project time estimation
 
@@ -111,23 +116,16 @@ What this topic is made of, in the order the lessons teach it. *(Asked in past p
 
 Quick checks at the end of each lesson: [[engineering-economics/19-cost-estimation-1#Check your understanding|Cost Estimation 1: Why Estimate, and Judgement-Based Methods]], [[engineering-economics/20-cost-estimation-2#Check your understanding|Cost Estimation 2: Parametric, Capacity and Detailed Estimates]], [[engineering-economics/21-cost-estimation-3#Check your understanding|Cost Estimation 3: The Learning Curve, Errors and Best Practices]].
 
-## Developing a project plan
+## Reducing project lead time
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
-- **[[planning-and-scheduling/04-pmbok-1#The five process groups|The five process groups]]** *(asked in past papers)*: Initiating, planning, executing, monitoring and controlling, and closing.
-- **[[planning-and-scheduling/05-pmbok-2#The ten knowledge areas, 1 to 5|The ten knowledge areas]]** *(asked in past papers)*: PMBOK splits project management into ten areas, such as scope, schedule, cost and risk.
+- **[[planning-and-scheduling/22-crashing-1#What crashing is|What crashing is]]** *(asked in past papers)*: Crashing spends extra money to shorten activities so the project finishes sooner.
+- **[[planning-and-scheduling/22-crashing-1#The cost slope|The cost slope]]** *(asked in past papers)*: The cost slope is the extra cost per day saved: crash cost minus normal cost, over time saved.
+- **[[planning-and-scheduling/22-crashing-1#Why total cost is U-shaped|Why total cost is U-shaped]]** *(asked in past papers)*: Direct costs rise as you crash while indirect costs fall, so there is a cheapest duration.
+- **[[planning-and-scheduling/23-crashing-2#The six steps|The crashing steps]]** *(asked in past papers)*: Crash the cheapest critical activity one day at a time, checking the critical path after each day.
 
-Quick checks at the end of each lesson: [[planning-and-scheduling/04-pmbok-1#Check your understanding|PMBOK 1: Editions, Process Groups and the Level of Activity]], [[planning-and-scheduling/05-pmbok-2#Check your understanding|PMBOK 2: The Ten Knowledge Areas, Methods and Certifications]].
-
-## Risk management
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[planning-and-scheduling/07-rolling-wave-planning-and-reserves#What reserves are|What reserves are]]** *(asked in past papers)*: Contingency reserve covers known risks; management reserve covers the unknown.
-- **[[planning-and-scheduling/07-rolling-wave-planning-and-reserves#The three differences|The three differences]]** *(asked in past papers)*: Who controls each reserve, what it covers and whether it is in the baseline.
-
-Quick checks at the end of each lesson: [[planning-and-scheduling/07-rolling-wave-planning-and-reserves#Check your understanding|Rolling Wave Planning and Reserves]].
+Quick checks at the end of each lesson: [[planning-and-scheduling/22-crashing-1#Check your understanding|Crashing 1: Cost Slope and the Time-Cost Curve]], [[planning-and-scheduling/23-crashing-2#Check your understanding|Crashing 2: The Crashing Algorithm]].
 
 ## Resource scheduling
 
@@ -143,16 +141,18 @@ What this topic is made of, in the order the lessons teach it. *(Asked in past p
 
 Quick checks at the end of each lesson: [[planning-and-scheduling/25-resources-1#Check your understanding|Resources 1: Allocation, Loading, Scheduling and Workload]], [[planning-and-scheduling/26-resources-2#Check your understanding|Resources 2: Kinds of Resource and Why They Constrain the Schedule]], [[planning-and-scheduling/27-smoothing-and-levelling#Check your understanding|Resource Smoothing and Levelling]], [[planning-and-scheduling/28-priority-rules-1#Check your understanding|Priority Rules 1: ACTRES, ROT, TIMRES, GENRES, RAF and SAF]], [[planning-and-scheduling/29-priority-rules-2#Check your understanding|Priority Rules 2: Scaling and the Composite Allocation Factor]], [[planning-and-scheduling/30-brooks-algorithm-1#Check your understanding|Brooks' Algorithm 1: Serial Priority Scheduling]].
 
-## Reducing project lead time
+## Project selection
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
-- **[[planning-and-scheduling/22-crashing-1#What crashing is|What crashing is]]** *(asked in past papers)*: Crashing spends extra money to shorten activities so the project finishes sooner.
-- **[[planning-and-scheduling/22-crashing-1#The cost slope|The cost slope]]** *(asked in past papers)*: The cost slope is the extra cost per day saved: crash cost minus normal cost, over time saved.
-- **[[planning-and-scheduling/22-crashing-1#Why total cost is U-shaped|Why total cost is U-shaped]]** *(asked in past papers)*: Direct costs rise as you crash while indirect costs fall, so there is a cheapest duration.
-- **[[planning-and-scheduling/23-crashing-2#The six steps|The crashing steps]]** *(asked in past papers)*: Crash the cheapest critical activity one day at a time, checking the critical path after each day.
+- **[[planning-and-scheduling/32-project-scoring-models#What a scoring model is|Scoring models]]** *(asked in past papers)*: A scoring model rates each candidate project on weighted criteria and picks the highest.
+- **[[planning-and-scheduling/32-project-scoring-models#A worked example|A worked example]]** *(asked in past papers)*: Projects scored and ranked with the formula from the paper.
 
-Quick checks at the end of each lesson: [[planning-and-scheduling/22-crashing-1#Check your understanding|Crashing 1: Cost Slope and the Time-Cost Curve]], [[planning-and-scheduling/23-crashing-2#Check your understanding|Crashing 2: The Crashing Algorithm]].
+Past questions, with worked answers:
+
+- [[planning-and-scheduling/32-project-scoring-models#The 2024/25 answer|The 2024/25 answer (worked in the lesson)]]
+
+Quick checks at the end of each lesson: [[planning-and-scheduling/32-project-scoring-models#Check your understanding|Project Scoring Models]].
 
 ## Monitoring progress
 
@@ -173,6 +173,6 @@ For timed practice, sit a whole paper closed-book, then mark it with the worked 
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].
