@@ -276,8 +276,8 @@ Every style so far is "the client asks, the server answers". The kitchen screen 
 ## Related
 <!-- bite: 2e11747c-450a-41a8-87ef-0281ec2fe456 -->
 
-- [[backend/frameworks/express/51-graphql-1|Express: GraphQL]]: a full GraphQL API for Mama Put, with DataLoader.
-- [[backend/frameworks/express/53-grpc-1|Express: gRPC]]: the kitchen service over gRPC.
+- [[backend/frameworks/express/06-other-ways-to-talk/051-graphql-1|Express: GraphQL]]: a full GraphQL API for Mama Put, with DataLoader.
+- [[backend/frameworks/express/06-other-ways-to-talk/053-grpc-1|Express: gRPC]]: the kitchen service over gRPC.
 - [[backend/interview/01-production-debugging|Production Debugging]]: finding N+1 queries in a live system.
 
 ## About this lesson

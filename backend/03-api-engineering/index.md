@@ -46,4 +46,4 @@ Meanwhile, the material exists in interview form: [[concepts/interview/01-apis-a
 
 - [[cybersecurity/14-api-security/index|API security]]: the attacking-and-defending side of what you're building here.
 - [[backend/index|Backend course]] · [[networking/11-http-evolution/index|HTTP evolution]]: what your API rides on.
-- [[backend/frameworks/spring-boot/25-api-design-and-documentation|API design and docs (Java)]]
+- [[backend/frameworks/spring-boot/03-designing-the-api-properly/025-api-design-and-documentation|API design and docs (Java)]]

@@ -142,7 +142,7 @@ How do you handle errors properly in a Node service?
 
 **Detail worth adding:** Use `AsyncLocalStorage`. Set the trace ID at the start of the request, and any code running later in that request (across every `await`) can read it, so the logger adds it to each line on its own.
 
-**Revise:** [[backend/08-cross-cutting/04-error-handling/index|Error handling]], [[backend/frameworks/node/11-error-handling|Node: error handling]].
+**Revise:** [[backend/08-cross-cutting/04-error-handling/index|Error handling]], [[backend/frameworks/node/02-the-core-backend/011-error-handling|Node: error handling]].
 
 </details>
 

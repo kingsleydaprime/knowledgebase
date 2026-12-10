@@ -47,8 +47,8 @@ REGISTRY = pathlib.Path("lesson-ids.json")
 NOT_SUBJECTS = {"learning", "projects", "sources", "tools", "journals", "kanban",
                 "notes", "templates", "labs", "blog-drafts",
                 "quartz", "quartz-plugins"}
-NUMBERED = re.compile(r"^\d{2}-")
-NOT_LESSON = re.compile(r"(question-bank|-qb|solutions|formula-sheet)", re.I)
+NUMBERED = re.compile(r"^\d{2,3}-")
+NOT_LESSON = re.compile(r"(question-bank|-qb|solutions|formula-sheet|neetcode-150/questions)", re.I)  # the NeetCode pages are a question list, not lessons
 OPT_OUT = re.compile(r"^lesson:\s*false\s*$", re.M)
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 ID_LINE = re.compile(r"^id:\s*(\S+)\s*$", re.M)

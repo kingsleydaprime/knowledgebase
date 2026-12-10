@@ -291,7 +291,7 @@ Step 3 showed `orders.ts` falling over on a bad body and storing nonsense withou
 <!-- bite: 552a4359-a7f6-4775-b159-80ec703cf024 -->
 
 - [[backend/02-networking-and-protocols/08-rest-graphql-and-grpc-1/index|REST, GraphQL and gRPC 1]]: REST next to the other two styles.
-- [[backend/frameworks/express/03-routing|Express: routing]] · [[backend/frameworks/net-http/03-routing|net/http: routing]]: the same resource built in a framework.
+- [[backend/frameworks/express/02-the-core-backend/003-routing|Express: routing]] · [[backend/frameworks/net-http/02-the-core-backend/003-routing|net/http: routing]]: the same resource built in a framework.
 - [[concepts/interview/01-apis-auth-and-practices|APIs, Auth and Practices]]: interview questions on REST semantics and safe and idempotent methods.
 
 ## About this lesson

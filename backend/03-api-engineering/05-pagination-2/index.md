@@ -281,7 +281,7 @@ The orders list is now correct and fast. But one client can still ask for it a t
 ## Related
 <!-- bite: c581010e-03da-4292-acc6-5ad1b9b7d168 -->
 
-- [[backend/frameworks/express/17-listing-2|Express: listing]] · [[backend/frameworks/net-http/16-listing-1|net/http: listing]]: cursor pagination and its index on the full Mama Put API.
+- [[backend/frameworks/express/03-designing-the-api-properly/017-listing-2|Express: listing]] · [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|net/http: listing]]: cursor pagination and its index on the full Mama Put API.
 - [[databases/04-b-trees-and-indexes/index|B-trees and indexes]]: why an index lets the database jump to the cursor.
 - [[backend/02-networking-and-protocols/10-real-time-1/index|Real-time 1]]: telling a screen about new orders instead of making it reload page 1.
 

@@ -96,7 +96,7 @@ for (;;) {
 }
 ```
 
-Miss that and the remaining bytes sit in the buffer forever with no further notification — a hung connection that looks like a bug in your protocol handling. Edge-triggered is fewer syscalls and less forgiving. **Start level-triggered.** → [[backend/frameworks/c-sockets/02-the-accept-loop-and-event-loops|The Accept Loop]]
+Miss that and the remaining bytes sit in the buffer forever with no further notification — a hung connection that looks like a bug in your protocol handling. Edge-triggered is fewer syscalls and less forgiving. **Start level-triggered.** → [[backend/frameworks/c-sockets/02-the-core-backend/002-the-accept-loop-and-event-loops|The Accept Loop]]
 
 ### The thundering herd
 
@@ -264,7 +264,7 @@ Try each one before you open the answer.
 <!-- bite: a527b640-dc6d-40f0-813c-113cd685e038 -->
 - [[os/07-filesystems-and-storage|Filesystems and Storage]] — the page cache and `fsync`
 - [[networking/09-sockets-and-the-network-api|Sockets and the Network API]] — the same material, network-side
-- [[backend/frameworks/c-sockets/02-the-accept-loop-and-event-loops|Building an Event Loop]] — writing one
+- [[backend/frameworks/c-sockets/02-the-core-backend/002-the-accept-loop-and-event-loops|Building an Event Loop]] — writing one
 - [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|Runtime & Concurrency Models]] — how frameworks expose this
 - [[os/index|OS course map]]
 

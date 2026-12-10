@@ -8,9 +8,9 @@ For one subject: list lessons in path order, and flag
  (C) lessons without a **Next:** hand-off."""
 import re,sys,pathlib
 root=pathlib.Path(sys.argv[1]); subj=sys.argv[2]
-files=sorted(p for p in (root/subj).rglob("*.md") if re.match(r"\d\d-",p.parent.name if p.name=="index.md" else p.name) and not any(x in p.parts for x in ("labs","interview","data")))
+files=sorted(p for p in (root/subj).rglob("*.md") if re.match(r"\d{2,3}-",p.parent.name if p.name=="index.md" else p.name) and not any(x in p.parts for x in ("labs","interview","data")))
 # leaf lessons only
-lessons=[p for p in files if not (p.name=="index.md" and any(re.match(r"\d\d-",c.name) for c in p.parent.iterdir() if c!=p))]
+lessons=[p for p in files if not (p.name=="index.md" and any(re.match(r"\d{2,3}-",c.name) for c in p.parent.iterdir() if c!=p))]
 key=lambda p: str(p.relative_to(root)).removesuffix("/index.md").removesuffix(".md")
 pos={key(p):i for i,p in enumerate(lessons)}
 link=re.compile(r"\[\[("+re.escape(subj)+r"/[^\]|#\\]+)")

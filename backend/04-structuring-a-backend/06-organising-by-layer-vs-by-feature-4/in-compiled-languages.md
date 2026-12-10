@@ -203,7 +203,7 @@ grep -q "use of internal package shop/internal/orders/internal/store not allowed
 echo "ok: the compiler refused the cross-feature import"
 ```
 
-It does, with `use of internal package shop/internal/orders/internal/store not allowed`. No lint rule, no configuration — the boundary is part of the language. More on wiring Go services: [[backend/frameworks/net-http/05-structuring-a-go-service|structuring a Go service]].
+It does, with `use of internal package shop/internal/orders/internal/store not allowed`. No lint rule, no configuration — the boundary is part of the language. More on wiring Go services: [[backend/frameworks/net-http/02-the-core-backend/005-structuring-a-go-service|structuring a Go service]].
 
 ---
 
@@ -359,7 +359,7 @@ void modulesRespectTheirBoundaries() {
 }
 ```
 
-Java's module system (`module-info.java`, with `exports` listing the packages others may use) is the strictest option, but it's rarely used in Spring applications. Spring itself: [[backend/frameworks/spring-boot/02-spring-boot|Spring Boot]].
+Java's module system (`module-info.java`, with `exports` listing the packages others may use) is the strictest option, but it's rarely used in Spring applications. Spring itself: [[backend/frameworks/spring-boot/02-the-core-backend/002-spring-boot|Spring Boot]].
 
 ---
 
@@ -525,7 +525,7 @@ let app = Router::new()
     .nest("/users", users::router(state));
 ```
 
-For a hard boundary between teams, make each feature its own **crate** in a Cargo workspace (`crates/orders`, `crates/users`). A crate can only use another crate listed in its `Cargo.toml`, so the dependency graph is written down and checked by Cargo. More: [[backend/frameworks/axum/02-what-axum-is-and-a-first-server|Axum and the Tower stack]].
+For a hard boundary between teams, make each feature its own **crate** in a Cargo workspace (`crates/orders`, `crates/users`). A crate can only use another crate listed in its `Cargo.toml`, so the dependency graph is written down and checked by Cargo. More: [[backend/frameworks/axum/02-the-core-backend/002-what-axum-is-and-a-first-server|Axum and the Tower stack]].
 
 ---
 
@@ -965,4 +965,4 @@ You can name each language's hiding mechanism, explain why by-layer switches it 
 ## Related
 <!-- bite: bd9b40e3-8113-4cd9-ad04-635ef412e6f7 -->
 - [[backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index|Organising by layer vs by feature]] — the main lesson
-- [[backend/frameworks/net-http/05-structuring-a-go-service|Structuring a Go service]] · [[backend/frameworks/spring-boot/02-spring-boot|Spring Boot]] · [[backend/frameworks/axum/02-what-axum-is-and-a-first-server|Axum]] · [[backend/frameworks/c-sockets/index|C]] · [[backend/frameworks/drogon/index|C++]] · [[backend/frameworks/aspnet-core/index|C#]]
+- [[backend/frameworks/net-http/02-the-core-backend/005-structuring-a-go-service|Structuring a Go service]] · [[backend/frameworks/spring-boot/02-the-core-backend/002-spring-boot|Spring Boot]] · [[backend/frameworks/axum/02-the-core-backend/002-what-axum-is-and-a-first-server|Axum]] · [[backend/frameworks/c-sockets/index|C]] · [[backend/frameworks/drogon/index|C++]] · [[backend/frameworks/aspnet-core/index|C#]]

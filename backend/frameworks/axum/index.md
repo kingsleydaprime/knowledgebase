@@ -8,133 +8,125 @@
 
 Assumes [[languages/03-rust/index|the Rust course]] and the [[backend/index|backend course]]; these cover only what those don't.
 
-> **The thing Rust does that no other stack here structurally can:** a handler taking `AuthUser` as a parameter **cannot be called unauthenticated.** Not "shouldn't" — there is no path into the function body that skips the extractor. Authorisation bugs are a top-3 cause of real breaches and they're usually "this endpoint forgot the check". Here, forgetting it is a compile error. → [[backend/frameworks/axum/03-routing-and-extractors|note 02]]
+> **The thing Rust does that no other stack here structurally can:** a handler taking `AuthUser` as a parameter **cannot be called unauthenticated.** Not "shouldn't" — there is no path into the function body that skips the extractor. Authorisation bugs are a top-3 cause of real breaches and they're usually "this endpoint forgot the check". Here, forgetting it is a compile error. → [[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|note 02]]
 
 ## Lessons
 
 This subject builds **one production backend** from the first lesson to the last, the Axum way: a food-ordering API with a well-designed REST interface, GraphQL, an MCP server for AI assistants, payments and webhooks, background jobs, a live kitchen screen and a second, separate service for notifications reached over gRPC and events, then tested, observed and deployed. Every lesson ends with the project's folder structure so far, and explains the language features it used. Each stop below is one lesson, or a few numbered parts when a topic is too big for one sitting. A link means a lesson already covers it, at least in part; the rest are still to write.
 
-**Getting set up**
+### Getting set up
+- [[backend/frameworks/axum/01-getting-set-up/001-installing-and-setting-up-axum|001 — Installing and Setting Up Axum]]: the language toolchain, an editor and curl, the `mama-put-api` project with Axum, and Docker with the PostgreSQL image, each with a check that it works. *Coming soon.*
 
-- [[backend/frameworks/axum/01-installing-and-setting-up-axum|01 — Installing and Setting Up Axum]]: the language toolchain, an editor and curl, the `mama-put-api` project with Axum, and Docker with the PostgreSQL image, each with a check that it works. *Coming soon.*
+### Part 1: the core backend
+- [[backend/frameworks/axum/02-the-core-backend/002-what-axum-is-and-a-first-server|002 — What Axum Is, and Your First Server]]: the Tokio, hyper, Tower and Axum layers, handlers as plain async functions, graceful shutdown, and why `axum::serve` has no timeout for slow clients.
+- [[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|003 — Routing and Extractors]]: the menu as REST routes, `Path`, `Query`, `Json` and `State`, a menu behind `Arc<Mutex<>>`, and the two compile errors everyone meets.
+- [[backend/frameworks/axum/02-the-core-backend/004-middleware|004 — Middleware]]: `from_fn` middleware, logging with `tracing`, `CatchPanicLayer`, a staff key with `route_layer`, and why the last layer added is the outermost.
+- [[backend/frameworks/axum/02-the-core-backend/005-structuring-an-axum-service|005 — Structuring an Axum Service]]: a library crate beside `main`, a module per feature with a model, store, service and handlers, `pub use` as each feature's front counter, error enums that become status codes in one place, orders, and why Rust allows cycles between modules.
+- [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|006 — State and Dependency Injection]]: stores as traits behind `Arc<dyn>`, the "not dyn compatible" error, the clock as a dependency and a shop-hours rule, one `AppState` with `FromRef`, `main` as the composition root, first unit tests, and locking decisions.
+- [[backend/frameworks/axum/02-the-core-backend/007-validation-1|007 — Input Validation 1: Describing Good Input]]: describing good input, stripping unknown fields, coercing URL text, and one schema giving one type.
+- [[backend/frameworks/axum/02-the-core-backend/008-validation-2|008 — Input Validation 2: Checking Every Request]]: one validation helper, a 400 that lists every problem, and the line between validation (400) and business rules (422).
+- [[backend/frameworks/axum/02-the-core-backend/009-errors-1|009 — Errors and Structured Responses 1: One Shape, in Business Words]]: the `{ data, meta }` envelope, problem details, and services that raise app errors with kinds instead of statuses.
+- [[backend/frameworks/axum/02-the-core-backend/010-errors-2|010 — Errors and Structured Responses 2: One Error Handler]]: request IDs, one error handler with three doors, and `{ data }` on every success.
+- [[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|011 — Data with PostgreSQL 1: Tables and Migrations]]: Postgres in a container, `.env`, tables with constraints, and a migration runner.
+- [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|012 — Data with PostgreSQL 2: The Pool and a Real Repository]]: a connection pool, the menu repository on Postgres, row mapping, and why placeholders stop SQL injection.
+- [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|013 — Data with PostgreSQL 3: The Last Plate]]: a race condition, a conditional `UPDATE`, a transaction, and one line in the composition root.
+- [[backend/frameworks/axum/02-the-core-backend/014-transactions-and-isolation-1|014 — Transactions and Isolation 1: Lost Updates and Consistent Reads]]: restocks sent as changes, `SELECT ... FOR UPDATE` before deciding, and a summary from one snapshot. *Coming soon.*
+- [[backend/frameworks/axum/02-the-core-backend/015-transactions-and-isolation-2|015 — Transactions and Isolation 2: Write Skew, Serializable and Deadlocks]]: the 30-plate kitchen limit, Serializable with a retry, and locking in a fixed order. *Coming soon.*
 
-**Part 1: the core backend**
+### Part 2: designing the API properly
+- [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|016 — Pagination, Filtering, Searching, Sorting and Field Selection 1: Filters, Sorting and Pages]]: the query contract, allow-lists, safe SQL, offset pages and field selection.
+- [[backend/frameworks/axum/03-designing-the-api-properly/017-listing-2|017 — Pagination, Filtering, Searching, Sorting and Field Selection 2: Cursors for the Kitchen]]: where page numbers skip orders, cursor pagination, and indexes.
+- [[backend/frameworks/axum/03-designing-the-api-properly/018-indexes-and-query-plans-1|018 — Indexes and Query Plans 1: Reading Mama Put's Plans]]: 500,000 test orders, `EXPLAIN ANALYZE` read from the bottom, and the rule for column order. *Coming soon.*
+- [[backend/frameworks/axum/03-designing-the-api-properly/019-indexes-and-query-plans-2|019 — Indexes and Query Plans 2: Live Tables, Unused Indexes and Search]]: `CREATE INDEX CONCURRENTLY` through the runner, what every index costs, and trigram search. *Coming soon.*
+- [[backend/frameworks/axum/03-designing-the-api-properly/020-versioning-1|020 — Versioning 1: Breaking Changes and Presenters]]: what breaks clients, the four ways to ask for a version, and one dish shown two ways.
+- [[backend/frameworks/axum/03-designing-the-api-properly/021-versioning-2|021 — Versioning 2: Running Two Versions and Retiring One]]: a router per version, the header way with `Vary`, and deprecating v1 with a sunset date.
+- [[backend/frameworks/axum/03-designing-the-api-properly/022-api-docs-1|022 — API Docs with OpenAPI 1: Schemas That Describe Themselves]]: schemas that describe themselves, response schemas that type the presenters, and JSON Schema from the code.
+- [[backend/frameworks/axum/03-designing-the-api-properly/023-api-docs-2|023 — API Docs with OpenAPI 2: Building, Serving and Checking the Document]]: the document, Swagger UI for both versions, committed spec files, linting, and client types.
 
-- [[backend/frameworks/axum/02-what-axum-is-and-a-first-server|02 — What Axum Is, and Your First Server]]: the Tokio, hyper, Tower and Axum layers, handlers as plain async functions, graceful shutdown, and why `axum::serve` has no timeout for slow clients.
-- [[backend/frameworks/axum/03-routing-and-extractors|03 — Routing and Extractors]]: the menu as REST routes, `Path`, `Query`, `Json` and `State`, a menu behind `Arc<Mutex<>>`, and the two compile errors everyone meets.
-- [[backend/frameworks/axum/04-middleware|04 — Middleware]]: `from_fn` middleware, logging with `tracing`, `CatchPanicLayer`, a staff key with `route_layer`, and why the last layer added is the outermost.
-- [[backend/frameworks/axum/05-structuring-an-axum-service|05 — Structuring an Axum Service]]: a library crate beside `main`, a module per feature with a model, store, service and handlers, `pub use` as each feature's front counter, error enums that become status codes in one place, orders, and why Rust allows cycles between modules.
-- [[backend/frameworks/axum/06-state-and-dependency-injection|06 — State and Dependency Injection]]: stores as traits behind `Arc<dyn>`, the "not dyn compatible" error, the clock as a dependency and a shop-hours rule, one `AppState` with `FromRef`, `main` as the composition root, first unit tests, and locking decisions.
-- [[backend/frameworks/axum/07-validation-1|07 — Input Validation 1: Describing Good Input]]: describing good input, stripping unknown fields, coercing URL text, and one schema giving one type.
-- [[backend/frameworks/axum/08-validation-2|08 — Input Validation 2: Checking Every Request]]: one validation helper, a 400 that lists every problem, and the line between validation (400) and business rules (422).
-- [[backend/frameworks/axum/09-errors-1|09 — Errors and Structured Responses 1: One Shape, in Business Words]]: the `{ data, meta }` envelope, problem details, and services that raise app errors with kinds instead of statuses.
-- [[backend/frameworks/axum/10-errors-2|10 — Errors and Structured Responses 2: One Error Handler]]: request IDs, one error handler with three doors, and `{ data }` on every success.
-- [[backend/frameworks/axum/11-data-with-postgres-1|11 — Data with PostgreSQL 1: Tables and Migrations]]: Postgres in a container, `.env`, tables with constraints, and a migration runner.
-- [[backend/frameworks/axum/12-data-with-postgres-2|12 — Data with PostgreSQL 2: The Pool and a Real Repository]]: a connection pool, the menu repository on Postgres, row mapping, and why placeholders stop SQL injection.
-- [[backend/frameworks/axum/13-data-with-postgres-3|13 — Data with PostgreSQL 3: The Last Plate]]: a race condition, a conditional `UPDATE`, a transaction, and one line in the composition root.
-- [[backend/frameworks/axum/14-transactions-and-isolation-1|14 — Transactions and Isolation 1: Lost Updates and Consistent Reads]]: restocks sent as changes, `SELECT ... FOR UPDATE` before deciding, and a summary from one snapshot. *Coming soon.*
-- [[backend/frameworks/axum/15-transactions-and-isolation-2|15 — Transactions and Isolation 2: Write Skew, Serializable and Deadlocks]]: the 30-plate kitchen limit, Serializable with a retry, and locking in a fixed order. *Coming soon.*
+### Part 3: who can do what
+- [[backend/frameworks/axum/04-who-can-do-what/024-authentication-1|024 — Authentication 1: Passwords, Sessions and Tokens]]: argon2id password hashing, sessions versus tokens, and the tables.
+- [[backend/frameworks/axum/04-who-can-do-what/025-authentication-2|025 — Authentication 2: Access and Refresh Tokens]]: signed JWTs, refresh tokens with rotation and reuse detection, and the auth service.
+- [[backend/frameworks/axum/04-who-can-do-what/026-authentication-3|026 — Authentication 3: The Current User and the Routes]]: finding the current user on every request, the routes that need one, and attacking your own login.
+- [[backend/frameworks/axum/04-who-can-do-what/027-authorization-1|027 — Authorization 1: One Policy, Checked at the Door]]: roles and permissions, a typed policy with no gaps, and permission checks on routes.
+- [[backend/frameworks/axum/04-who-can-do-what/028-authorization-2|028 — Authorization 2: Whose Order Is It?]]: ownership checks in services that demand the actor, scoped lists, 401 versus 403 versus 404, and safe role changes.
+- [[backend/frameworks/axum/04-who-can-do-what/029-security-1|029 — Security 1: Headers, CORS and Rate Limits]]: security headers, what CORS is and isn't, general and login rate limits, and trusting the proxy.
+- [[backend/frameworks/axum/04-who-can-do-what/030-security-2|030 — Security 2: Limits, Uploads and the Boring Things]]: size limits and timeouts, safe dish photo uploads, and the everyday habits.
+- [[backend/frameworks/axum/04-who-can-do-what/031-idempotency-1|031 — Idempotency 1: Keys and the Store]]: which methods are already safe, the `Idempotency-Key` header, and a store that claims each key once.
+- [[backend/frameworks/axum/04-who-can-do-what/032-idempotency-2|032 — Idempotency 2: Replays, Races and a Database Backstop]]: the four cases, replays, releasing on 5xx, and a unique constraint in the order's transaction.
+- [[backend/frameworks/axum/04-who-can-do-what/033-testing-1|033 — Testing 1: Unit and HTTP Tests]]: which tests to write, the test runner, unit tests for the rules, and HTTP tests through the whole app with no port.
+- [[backend/frameworks/axum/04-who-can-do-what/034-testing-2|034 — Testing 2: Permissions, Contracts and a Real Database]]: a permissions table, contract tests, and integration tests that race real transactions.
 
-**Part 2: designing the API properly**
+### Part 4: what real products need
+- [[backend/frameworks/axum/05-what-real-products-need/035-payments-and-webhooks-1|035 — Payments and Webhooks 1: Starting a Checkout]]: why paying spans requests, the payments table, a Paystack client, and starting a checkout.
+- [[backend/frameworks/axum/05-what-real-products-need/036-payments-and-webhooks-2|036 — Payments and Webhooks 2: Receiving Paystack's Webhook]]: raw body, signature, settling exactly once, testing through a tunnel, and the verify call.
+- [[backend/frameworks/axum/05-what-real-products-need/037-payments-and-webhooks-3|037 — Payments and Webhooks 3: Sending Our Own Webhooks]]: signed webhooks to Okada Riders with retries, backoff and jitter, and tests.
+- [[backend/frameworks/axum/05-what-real-products-need/038-background-jobs-1|038 — Background Jobs and Queues 1: Queues and a Worker]]: what belongs in a job, a queue, and the worker as a second program.
+- [[backend/frameworks/axum/05-what-real-products-need/039-background-jobs-2|039 — Background Jobs and Queues 2: Using Jobs Safely]]: job ids, delayed and scheduled jobs, a sweeper, polite shutdown, and tests.
+- [[backend/frameworks/axum/05-what-real-products-need/040-background-jobs-3|040 — Background Jobs and Queues 3: A Scheduler You Can Trust]]: Lagos time, one run per slot claimed in Postgres, and catching up on missed days.
+- [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-4|041 — Payments and Webhooks 4: Refunds and a Ledger That Balances]]: double-entry movements, Paystack's fees, and refunds that never go out twice. *Coming soon.*
+- [[backend/frameworks/axum/05-what-real-products-need/042-payments-and-webhooks-5|042 — Payments and Webhooks 5: Reconciling with Paystack Every Morning]]: one Lagos day of Paystack's payments against ours, fixing what's safe and reporting the rest. *Coming soon.*
+- [[backend/frameworks/axum/05-what-real-products-need/043-caching-1|043 — Caching with Redis 1: Cache-Aside, at the Right Layer]]: what to cache, a second Redis, a cache-aside helper, and caching below the presenter.
+- [[backend/frameworks/axum/05-what-real-products-need/044-caching-2|044 — Caching with Redis 2: Staying Honest, HTTP Caching and Shared Limits]]: generations, `Cache-Control` and `ETag`, and rate limits in Redis.
+- [[backend/frameworks/axum/05-what-real-products-need/045-short-links-1|045 — Short Links 1: Codes, Redirects and Safe Destinations]]: base-62 codes from a sequence, allow-listed destinations, and 302, 404 or 410. *Coming soon.*
+- [[backend/frameworks/axum/05-what-real-products-need/046-short-links-2|046 — Short Links 2: Hot Links, Click Counts and Many Servers]]: a local cache in front of Redis, caching "not found", and clicks written once a second. *Coming soon.*
+- [[backend/frameworks/axum/05-what-real-products-need/047-real-time-1|047 — Real-time Updates 1: A Stream for the Kitchen]]: polling, SSE and WebSockets, an SSE stream with heartbeats, and snapshot then changes.
+- [[backend/frameworks/axum/05-what-real-products-need/048-real-time-2|048 — Real-time Updates 2: Logins, Many Servers and Customers]]: stream tickets, Redis pub/sub across servers, and a customer stream.
+- [[backend/frameworks/axum/05-what-real-products-need/049-websockets-1|049 — WebSockets 1: A Chat Between Ada and Her Rider]]: checks before the upgrade, a typed message protocol, messages numbered once, and heartbeats. *Coming soon.*
+- [[backend/frameworks/axum/05-what-real-products-need/050-websockets-2|050 — WebSockets 2: Many Servers, Slow Phones and Missed Messages]]: a Redis channel per chat, filling gaps, backpressure, limits and polite closing. *Coming soon.*
 
-- [[backend/frameworks/axum/16-listing-1|16 — Pagination, Filtering, Searching, Sorting and Field Selection 1: Filters, Sorting and Pages]]: the query contract, allow-lists, safe SQL, offset pages and field selection.
-- [[backend/frameworks/axum/17-listing-2|17 — Pagination, Filtering, Searching, Sorting and Field Selection 2: Cursors for the Kitchen]]: where page numbers skip orders, cursor pagination, and indexes.
-- [[backend/frameworks/axum/18-indexes-and-query-plans-1|18 — Indexes and Query Plans 1: Reading Mama Put's Plans]]: 500,000 test orders, `EXPLAIN ANALYZE` read from the bottom, and the rule for column order. *Coming soon.*
-- [[backend/frameworks/axum/19-indexes-and-query-plans-2|19 — Indexes and Query Plans 2: Live Tables, Unused Indexes and Search]]: `CREATE INDEX CONCURRENTLY` through the runner, what every index costs, and trigram search. *Coming soon.*
-- [[backend/frameworks/axum/20-versioning-1|20 — Versioning 1: Breaking Changes and Presenters]]: what breaks clients, the four ways to ask for a version, and one dish shown two ways.
-- [[backend/frameworks/axum/21-versioning-2|21 — Versioning 2: Running Two Versions and Retiring One]]: a router per version, the header way with `Vary`, and deprecating v1 with a sunset date.
-- [[backend/frameworks/axum/22-api-docs-1|22 — API Docs with OpenAPI 1: Schemas That Describe Themselves]]: schemas that describe themselves, response schemas that type the presenters, and JSON Schema from the code.
-- [[backend/frameworks/axum/23-api-docs-2|23 — API Docs with OpenAPI 2: Building, Serving and Checking the Document]]: the document, Swagger UI for both versions, committed spec files, linting, and client types.
+### Part 5: other ways to talk
+- [[backend/frameworks/axum/06-other-ways-to-talk/051-graphql-1|051 — GraphQL 1: A Schema on the Same Services]]: the schema, a GraphQL server in the app, and resolvers over the same services.
+- [[backend/frameworks/axum/06-other-ways-to-talk/052-graphql-2|052 — GraphQL 2: N+1, Errors and Limits]]: DataLoader, errors with REST's codes, depth and cost limits, and when GraphQL wins.
+- [[backend/frameworks/axum/06-other-ways-to-talk/053-grpc-1|053 — gRPC 1: A .proto and a Server]]: what gRPC is for, the `.proto` file, and a gRPC server next to the HTTP API.
+- [[backend/frameworks/axum/06-other-ways-to-talk/054-grpc-2|054 — gRPC 2: Errors, Deadlines, Streams and Safe Changes]]: status codes, a client with deadlines, streaming, and changing a `.proto` safely.
+- [[backend/frameworks/axum/06-other-ways-to-talk/055-mcp-server-1|055 — Building an MCP Server 1: Tools an AI Can Use]]: what MCP is, tools designed for a model, and errors it can recover from.
+- [[backend/frameworks/axum/06-other-ways-to-talk/056-mcp-server-2|056 — Building an MCP Server 2: Resources, Prompts and Streamable HTTP]]: a resource and a prompt, a stateless `/mcp` endpoint, trying it, and tests.
+- [[backend/frameworks/axum/06-other-ways-to-talk/057-mcp-in-production-1|057 — MCP in Production 1: Logging In]]: the MCP OAuth flow and the metadata clients read, fetching the authorization server's keys safely, checking access tokens to the last claim, and always acting as a customer.
+- [[backend/frameworks/axum/06-other-ways-to-talk/058-mcp-in-production-2|058 — MCP in Production 2: The Door and the Person's Permissions]]: a token check in front of rmcp, the 401 clients expect, the person handed to tools by an extractor of our own, and scopes on top of the services' own policy.
+- [[backend/frameworks/axum/06-other-ways-to-talk/059-mcp-in-production-3|059 — MCP in Production 3: Quotes and Asking the Person]]: three layers so a model can't spend money on a guess: no payment by the AI, one-use quotes, and a question the person answers, even on a server with no sessions.
+- [[backend/frameworks/axum/06-other-ways-to-talk/060-mcp-in-production-4|060 — MCP in Production 4: Prompt Injection and Limits]]: keeping power out of text, a per-person call limit, a fail-closed daily cap, and a record of where every order came from.
+- [[backend/frameworks/axum/06-other-ways-to-talk/061-mcp-in-production-5|061 — MCP in Production 5: Trying It and Testing]]: a pretend authorization server, a real order by hand over the 2026-07-28 protocol, and tests with signed tokens and hosts that confirm, decline or can't ask.
 
-**Part 3: who can do what**
+### Part 6: more than one service
+- [[backend/frameworks/axum/07-more-than-one-service/062-splitting-out-a-microservice-1|062 — Splitting Out a Microservice 1: Should You, and Where the Line Goes]]: when a second service is worth it, a Cargo workspace with the API as its root package, a boundary the compiler enforces and a test that guards it, and a database of its own.
+- [[backend/frameworks/axum/07-more-than-one-service/063-splitting-out-a-microservice-2|063 — Splitting Out a Microservice 2: Events and the Outbox]]: events as a versioned contract in a shared crate, the outbox written in the same transaction as the change, and a relay that never loses an event or doubles one in the stream.
+- [[backend/frameworks/axum/07-more-than-one-service/064-splitting-out-a-microservice-3|064 — Splitting Out a Microservice 3: Streams and Readers]]: a JetStream stream, durable readers shared by copies of a service, done, try-again-later and never-again answers, and Okada's webhooks fed from the stream once per event.
+- [[backend/frameworks/axum/07-more-than-one-service/065-splitting-out-a-microservice-4|065 — Splitting Out a Microservice 4: The Notifications Service]]: the second program with its own database and settings, idempotent handlers, a gRPC call to the API for contact details, and the whole system running with one service stopped and started.
+- [[backend/frameworks/axum/07-more-than-one-service/066-message-brokers-1|066 — Message Brokers 1: RabbitMQ, Retries and Dead Letters]]: one interface for the bus, publisher confirms, retries that wait, and dead letters. *Coming soon.*
+- [[backend/frameworks/axum/07-more-than-one-service/067-message-brokers-2|067 — Message Brokers 2: Kafka, Order and Choosing]]: partitions keyed by order id, what keeping order costs, Azure Service Bus compared, and what Mama Put runs. *Coming soon.*
+- [[backend/frameworks/axum/07-more-than-one-service/068-calling-services-safely-1|068 — Calling Other Services Safely 1: Deadlines and Retries]]: why slow is worse than down, a deadline on every call, and retries that back off.
+- [[backend/frameworks/axum/07-more-than-one-service/069-calling-services-safely-2|069 — Calling Other Services Safely 2: Circuit Breakers and Fallbacks]]: a breaker with three states, fallbacks, bulkheads, and the same habits for Paystack.
+- [[backend/frameworks/axum/07-more-than-one-service/070-calling-services-safely-3|070 — Calling Other Services Safely 3: Who's Calling?]]: short-lived service tokens signed with each service's own key, checked per method in a Tower layer with default deny and a test that every method has a rule, and TLS.
+- [[backend/frameworks/axum/07-more-than-one-service/071-api-gateway|071 — API Gateway: One Front Door]]: one gateway for both services, the edge jobs done once, and a login check with the API's public keys. *Coming soon.*
+- [[backend/frameworks/axum/07-more-than-one-service/072-sagas-1|072 — Sagas 1: Booking a Rider, Step by Step]]: delivery orders, orchestration, a pure state machine, and commands that survive crashes. *Coming soon.*
+- [[backend/frameworks/axum/07-more-than-one-service/073-sagas-2|073 — Sagas 2: When No Rider Comes]]: a second attempt, deadlines, compensations that always finish, late answers, and the point of no return. *Coming soon.*
+- [[backend/frameworks/axum/07-more-than-one-service/074-cqrs-1|074 — CQRS 1: A Board Shaped for the Kitchen]]: a read model for the kitchen screen, filled from events, where newer versions win. *Coming soon.*
+- [[backend/frameworks/axum/07-more-than-one-service/075-cqrs-2|075 — CQRS 2: Rebuilding the Board from History]]: replays from the outbox, a new read model with no gap, a blue-green swap, and a drift check. *Coming soon.*
 
-- [[backend/frameworks/axum/24-authentication-1|24 — Authentication 1: Passwords, Sessions and Tokens]]: argon2id password hashing, sessions versus tokens, and the tables.
-- [[backend/frameworks/axum/25-authentication-2|25 — Authentication 2: Access and Refresh Tokens]]: signed JWTs, refresh tokens with rotation and reuse detection, and the auth service.
-- [[backend/frameworks/axum/26-authentication-3|26 — Authentication 3: The Current User and the Routes]]: finding the current user on every request, the routes that need one, and attacking your own login.
-- [[backend/frameworks/axum/27-authorization-1|27 — Authorization 1: One Policy, Checked at the Door]]: roles and permissions, a typed policy with no gaps, and permission checks on routes.
-- [[backend/frameworks/axum/28-authorization-2|28 — Authorization 2: Whose Order Is It?]]: ownership checks in services that demand the actor, scoped lists, 401 versus 403 versus 404, and safe role changes.
-- [[backend/frameworks/axum/29-security-1|29 — Security 1: Headers, CORS and Rate Limits]]: security headers, what CORS is and isn't, general and login rate limits, and trusting the proxy.
-- [[backend/frameworks/axum/30-security-2|30 — Security 2: Limits, Uploads and the Boring Things]]: size limits and timeouts, safe dish photo uploads, and the everyday habits.
-- [[backend/frameworks/axum/31-idempotency-1|31 — Idempotency 1: Keys and the Store]]: which methods are already safe, the `Idempotency-Key` header, and a store that claims each key once.
-- [[backend/frameworks/axum/32-idempotency-2|32 — Idempotency 2: Replays, Races and a Database Backstop]]: the four cases, replays, releasing on 5xx, and a unique constraint in the order's transaction.
-- [[backend/frameworks/axum/33-testing-1|33 — Testing 1: Unit and HTTP Tests]]: which tests to write, the test runner, unit tests for the rules, and HTTP tests through the whole app with no port.
-- [[backend/frameworks/axum/34-testing-2|34 — Testing 2: Permissions, Contracts and a Real Database]]: a permissions table, contract tests, and integration tests that race real transactions.
-
-**Part 4: what real products need**
-
-- [[backend/frameworks/axum/35-payments-and-webhooks-1|35 — Payments and Webhooks 1: Starting a Checkout]]: why paying spans requests, the payments table, a Paystack client, and starting a checkout.
-- [[backend/frameworks/axum/36-payments-and-webhooks-2|36 — Payments and Webhooks 2: Receiving Paystack's Webhook]]: raw body, signature, settling exactly once, testing through a tunnel, and the verify call.
-- [[backend/frameworks/axum/37-payments-and-webhooks-3|37 — Payments and Webhooks 3: Sending Our Own Webhooks]]: signed webhooks to Okada Riders with retries, backoff and jitter, and tests.
-- [[backend/frameworks/axum/38-background-jobs-1|38 — Background Jobs and Queues 1: Queues and a Worker]]: what belongs in a job, a queue, and the worker as a second program.
-- [[backend/frameworks/axum/39-background-jobs-2|39 — Background Jobs and Queues 2: Using Jobs Safely]]: job ids, delayed and scheduled jobs, a sweeper, polite shutdown, and tests.
-- [[backend/frameworks/axum/40-background-jobs-3|40 — Background Jobs and Queues 3: A Scheduler You Can Trust]]: Lagos time, one run per slot claimed in Postgres, and catching up on missed days.
-- [[backend/frameworks/axum/41-payments-and-webhooks-4|41 — Payments and Webhooks 4: Refunds and a Ledger That Balances]]: double-entry movements, Paystack's fees, and refunds that never go out twice. *Coming soon.*
-- [[backend/frameworks/axum/42-payments-and-webhooks-5|42 — Payments and Webhooks 5: Reconciling with Paystack Every Morning]]: one Lagos day of Paystack's payments against ours, fixing what's safe and reporting the rest. *Coming soon.*
-- [[backend/frameworks/axum/43-caching-1|43 — Caching with Redis 1: Cache-Aside, at the Right Layer]]: what to cache, a second Redis, a cache-aside helper, and caching below the presenter.
-- [[backend/frameworks/axum/44-caching-2|44 — Caching with Redis 2: Staying Honest, HTTP Caching and Shared Limits]]: generations, `Cache-Control` and `ETag`, and rate limits in Redis.
-- [[backend/frameworks/axum/45-short-links-1|45 — Short Links 1: Codes, Redirects and Safe Destinations]]: base-62 codes from a sequence, allow-listed destinations, and 302, 404 or 410. *Coming soon.*
-- [[backend/frameworks/axum/46-short-links-2|46 — Short Links 2: Hot Links, Click Counts and Many Servers]]: a local cache in front of Redis, caching "not found", and clicks written once a second. *Coming soon.*
-- [[backend/frameworks/axum/47-real-time-1|47 — Real-time Updates 1: A Stream for the Kitchen]]: polling, SSE and WebSockets, an SSE stream with heartbeats, and snapshot then changes.
-- [[backend/frameworks/axum/48-real-time-2|48 — Real-time Updates 2: Logins, Many Servers and Customers]]: stream tickets, Redis pub/sub across servers, and a customer stream.
-- [[backend/frameworks/axum/49-websockets-1|49 — WebSockets 1: A Chat Between Ada and Her Rider]]: checks before the upgrade, a typed message protocol, messages numbered once, and heartbeats. *Coming soon.*
-- [[backend/frameworks/axum/50-websockets-2|50 — WebSockets 2: Many Servers, Slow Phones and Missed Messages]]: a Redis channel per chat, filling gaps, backpressure, limits and polite closing. *Coming soon.*
-
-**Part 5: other ways to talk**
-
-- [[backend/frameworks/axum/51-graphql-1|51 — GraphQL 1: A Schema on the Same Services]]: the schema, a GraphQL server in the app, and resolvers over the same services.
-- [[backend/frameworks/axum/52-graphql-2|52 — GraphQL 2: N+1, Errors and Limits]]: DataLoader, errors with REST's codes, depth and cost limits, and when GraphQL wins.
-- [[backend/frameworks/axum/53-grpc-1|53 — gRPC 1: A .proto and a Server]]: what gRPC is for, the `.proto` file, and a gRPC server next to the HTTP API.
-- [[backend/frameworks/axum/54-grpc-2|54 — gRPC 2: Errors, Deadlines, Streams and Safe Changes]]: status codes, a client with deadlines, streaming, and changing a `.proto` safely.
-- [[backend/frameworks/axum/55-mcp-server-1|55 — Building an MCP Server 1: Tools an AI Can Use]]: what MCP is, tools designed for a model, and errors it can recover from.
-- [[backend/frameworks/axum/56-mcp-server-2|56 — Building an MCP Server 2: Resources, Prompts and Streamable HTTP]]: a resource and a prompt, a stateless `/mcp` endpoint, trying it, and tests.
-- [[backend/frameworks/axum/57-mcp-in-production-1|57 — MCP in Production 1: Logging In]]: the MCP OAuth flow and the metadata clients read, fetching the authorization server's keys safely, checking access tokens to the last claim, and always acting as a customer.
-- [[backend/frameworks/axum/58-mcp-in-production-2|58 — MCP in Production 2: The Door and the Person's Permissions]]: a token check in front of rmcp, the 401 clients expect, the person handed to tools by an extractor of our own, and scopes on top of the services' own policy.
-- [[backend/frameworks/axum/59-mcp-in-production-3|59 — MCP in Production 3: Quotes and Asking the Person]]: three layers so a model can't spend money on a guess: no payment by the AI, one-use quotes, and a question the person answers, even on a server with no sessions.
-- [[backend/frameworks/axum/60-mcp-in-production-4|60 — MCP in Production 4: Prompt Injection and Limits]]: keeping power out of text, a per-person call limit, a fail-closed daily cap, and a record of where every order came from.
-- [[backend/frameworks/axum/61-mcp-in-production-5|61 — MCP in Production 5: Trying It and Testing]]: a pretend authorization server, a real order by hand over the 2026-07-28 protocol, and tests with signed tokens and hosts that confirm, decline or can't ask.
-
-**Part 6: more than one service**
-
-- [[backend/frameworks/axum/62-splitting-out-a-microservice-1|62 — Splitting Out a Microservice 1: Should You, and Where the Line Goes]]: when a second service is worth it, a Cargo workspace with the API as its root package, a boundary the compiler enforces and a test that guards it, and a database of its own.
-- [[backend/frameworks/axum/63-splitting-out-a-microservice-2|63 — Splitting Out a Microservice 2: Events and the Outbox]]: events as a versioned contract in a shared crate, the outbox written in the same transaction as the change, and a relay that never loses an event or doubles one in the stream.
-- [[backend/frameworks/axum/64-splitting-out-a-microservice-3|64 — Splitting Out a Microservice 3: Streams and Readers]]: a JetStream stream, durable readers shared by copies of a service, done, try-again-later and never-again answers, and Okada's webhooks fed from the stream once per event.
-- [[backend/frameworks/axum/65-splitting-out-a-microservice-4|65 — Splitting Out a Microservice 4: The Notifications Service]]: the second program with its own database and settings, idempotent handlers, a gRPC call to the API for contact details, and the whole system running with one service stopped and started.
-- [[backend/frameworks/axum/66-message-brokers-1|66 — Message Brokers 1: RabbitMQ, Retries and Dead Letters]]: one interface for the bus, publisher confirms, retries that wait, and dead letters. *Coming soon.*
-- [[backend/frameworks/axum/67-message-brokers-2|67 — Message Brokers 2: Kafka, Order and Choosing]]: partitions keyed by order id, what keeping order costs, Azure Service Bus compared, and what Mama Put runs. *Coming soon.*
-- [[backend/frameworks/axum/68-calling-services-safely-1|68 — Calling Other Services Safely 1: Deadlines and Retries]]: why slow is worse than down, a deadline on every call, and retries that back off.
-- [[backend/frameworks/axum/69-calling-services-safely-2|69 — Calling Other Services Safely 2: Circuit Breakers and Fallbacks]]: a breaker with three states, fallbacks, bulkheads, and the same habits for Paystack.
-- [[backend/frameworks/axum/70-calling-services-safely-3|70 — Calling Other Services Safely 3: Who's Calling?]]: short-lived service tokens signed with each service's own key, checked per method in a Tower layer with default deny and a test that every method has a rule, and TLS.
-- [[backend/frameworks/axum/71-api-gateway|71 — API Gateway: One Front Door]]: one gateway for both services, the edge jobs done once, and a login check with the API's public keys. *Coming soon.*
-- [[backend/frameworks/axum/72-sagas-1|72 — Sagas 1: Booking a Rider, Step by Step]]: delivery orders, orchestration, a pure state machine, and commands that survive crashes. *Coming soon.*
-- [[backend/frameworks/axum/73-sagas-2|73 — Sagas 2: When No Rider Comes]]: a second attempt, deadlines, compensations that always finish, late answers, and the point of no return. *Coming soon.*
-- [[backend/frameworks/axum/74-cqrs-1|74 — CQRS 1: A Board Shaped for the Kitchen]]: a read model for the kitchen screen, filled from events, where newer versions win. *Coming soon.*
-- [[backend/frameworks/axum/75-cqrs-2|75 — CQRS 2: Rebuilding the Board from History]]: replays from the outbox, a new read model with no gap, a blue-green swap, and a drift check. *Coming soon.*
-
-**Part 7: production**
-
-- [[backend/frameworks/axum/76-observability-1|76 — Observability 1: Logs]]: one shared crate setting up logging for every program, JSON lines with the spans they happened in, levels, what never to log, and a `Debug` that can't leak personal details.
-- [[backend/frameworks/axum/77-observability-2|77 — Observability 2: Following One Action]]: the trace id carried by `traceparent` through HTTP, gRPC, the outbox and NATS, so one payment shows as one trace across three programs, in the logs and in Jaeger.
-- [[backend/frameworks/axum/78-observability-3|78 — Observability 3: Metrics and Alerts]]: the golden signals and business numbers with the `metrics` crate, HTTP metrics by route never by path, Prometheus reading all three programs, and alerts on what customers feel, checked by promtool.
-- [[backend/frameworks/axum/79-async-pitfalls-in-production|79 — Async Pitfalls in Production]]: blocking the runtime, locks and awaits, waits that should run together, cancellation, `Send`, background tasks that die silently, compile times, and when async is the wrong choice, all in Mama Put's own code.
-- [[backend/frameworks/axum/80-load-testing-1|80 — Load Testing 1: k6 and the Lunch Rush]]: a smoke test and a realistic lunch rush, with pass and fail written down first. *Coming soon.*
-- [[backend/frameworks/axum/81-load-testing-2|81 — Load Testing 2: Stress, Spikes, Soaks and WebSockets]]: finding the limit, surviving the spike, and running long enough to see leaks. *Coming soon.*
-- [[backend/frameworks/axum/82-slos-and-chaos-1|82 — SLOs and Chaos 1: How Reliable Is Reliable Enough]]: targets in customers' terms, an error budget, and burn-rate alerts. *Coming soon.*
-- [[backend/frameworks/axum/83-slos-and-chaos-2|83 — SLOs and Chaos 2: Breaking Things on Purpose]]: Toxiproxy between the API and its dependencies, and experiments that find what the defences missed. *Coming soon.*
-- [[backend/frameworks/axum/84-breaking-it-on-purpose-1|84 — Breaking It on Purpose 1: Accounts and Sessions]]: your scenarios as tests, password reset, and sessions that end at once. *Coming soon.*
-- [[backend/frameworks/axum/85-breaking-it-on-purpose-2|85 — Breaking It on Purpose 2: Input, Money, Networks and Operations]]: every route checked from the OpenAPI document, double taps, slow connections, and a restored backup. *Coming soon.*
-- [[backend/frameworks/axum/86-production-config-and-docker-1|86 — Production Config and Docker 1: Config, Health and Shutdown]]: every setting read once with all problems reported together, a `Secret` type and `_FILE`, liveness and readiness, draining, stopping on SIGTERM, a self-checking health command, and whether Rust was the right choice.
-- [[backend/frameworks/axum/87-production-config-and-docker-2|87 — Production Config and Docker 2: Least Power and the Dockerfile]]: a database user that can't drop tables, migrations as their own step, and a small, safe image.
-- [[backend/frameworks/axum/88-production-config-and-docker-3|88 — Production Config and Docker 3: The Whole System in Compose]]: one file and one command for everything, in order, with one door open.
-- [[backend/frameworks/axum/89-scaling-out-1|89 — Scaling Out 1: Three Copies Behind the Gateway]]: three API copies under one name, a gateway that finds, checks and picks the least busy, and deploys one copy at a time. *Coming soon.*
-- [[backend/frameworks/axum/90-scaling-out-2|90 — Scaling Out 2: Everything That Assumed One Copy]]: metrics from every copy, a connection budget, photos in object storage, and what's fine to keep per copy. *Coming soon.*
-- [[backend/frameworks/axum/91-read-replicas-and-partitioning-1|91 — Read Replicas and Partitioning 1: A Second Database for Reads]]: a streaming replica, which reads may use it, read-your-own-writes, lag, and promoting it. *Coming soon.*
-- [[backend/frameworks/axum/92-read-replicas-and-partitioning-2|92 — Read Replicas and Partitioning 2: One Table a Month]]: a partitioned outbox, months moved by detaching them, and when not to partition. *Coming soon.*
-- [[backend/frameworks/axum/93-ci-and-deployment-1|93 — CI and Deployment 1: A Pipeline That Checks Every Change]]: a GitHub Actions pipeline that checks, tests against real Postgres and NATS, builds images by commit and deploys over a single-command SSH key, rolling deploys, rollback, and expand-and-contract migrations.
-- [[backend/frameworks/axum/94-dns-and-tls|94 — DNS and TLS: A Name and a Padlock]]: records for the API and for email, moving servers safely, and a certificate that renews itself. *Coming soon.*
-- [[backend/frameworks/axum/95-ci-and-deployment-2|95 — CI and Deployment 2: A Server and a Deploy]]: Caddy for HTTPS, a production Compose file, and a deploy that checks itself and rolls back. *Coming soon.*
-- [[backend/frameworks/axum/96-ci-and-deployment-3|96 — CI and Deployment 3: Safe Changes, Rollbacks and Upkeep]]: expand and contract, rolling back by hand, Dependabot, and a safe pipeline. *Coming soon.*
-- [[backend/frameworks/axum/97-kubernetes-and-terraform-1|97 — Kubernetes and Terraform 1: Servers from Files]]: Terraform for servers, network, firewalls, load balancer and DNS, with a three-node k3s cluster. *Coming soon.*
-- [[backend/frameworks/axum/98-kubernetes-and-terraform-2|98 — Kubernetes and Terraform 2: Mama Put on Kubernetes]]: Deployments spread across nodes, a headless Service, cert-manager, rolling updates and CI deploys with kubectl. *Coming soon.*
+### Part 7: production
+- [[backend/frameworks/axum/08-production/076-observability-1|076 — Observability 1: Logs]]: one shared crate setting up logging for every program, JSON lines with the spans they happened in, levels, what never to log, and a `Debug` that can't leak personal details.
+- [[backend/frameworks/axum/08-production/077-observability-2|077 — Observability 2: Following One Action]]: the trace id carried by `traceparent` through HTTP, gRPC, the outbox and NATS, so one payment shows as one trace across three programs, in the logs and in Jaeger.
+- [[backend/frameworks/axum/08-production/078-observability-3|078 — Observability 3: Metrics and Alerts]]: the golden signals and business numbers with the `metrics` crate, HTTP metrics by route never by path, Prometheus reading all three programs, and alerts on what customers feel, checked by promtool.
+- [[backend/frameworks/axum/08-production/079-async-pitfalls-in-production|079 — Async Pitfalls in Production]]: blocking the runtime, locks and awaits, waits that should run together, cancellation, `Send`, background tasks that die silently, compile times, and when async is the wrong choice, all in Mama Put's own code.
+- [[backend/frameworks/axum/08-production/080-load-testing-1|080 — Load Testing 1: k6 and the Lunch Rush]]: a smoke test and a realistic lunch rush, with pass and fail written down first. *Coming soon.*
+- [[backend/frameworks/axum/08-production/081-load-testing-2|081 — Load Testing 2: Stress, Spikes, Soaks and WebSockets]]: finding the limit, surviving the spike, and running long enough to see leaks. *Coming soon.*
+- [[backend/frameworks/axum/08-production/082-slos-and-chaos-1|082 — SLOs and Chaos 1: How Reliable Is Reliable Enough]]: targets in customers' terms, an error budget, and burn-rate alerts. *Coming soon.*
+- [[backend/frameworks/axum/08-production/083-slos-and-chaos-2|083 — SLOs and Chaos 2: Breaking Things on Purpose]]: Toxiproxy between the API and its dependencies, and experiments that find what the defences missed. *Coming soon.*
+- [[backend/frameworks/axum/08-production/084-breaking-it-on-purpose-1|084 — Breaking It on Purpose 1: Accounts and Sessions]]: your scenarios as tests, password reset, and sessions that end at once. *Coming soon.*
+- [[backend/frameworks/axum/08-production/085-breaking-it-on-purpose-2|085 — Breaking It on Purpose 2: Input, Money, Networks and Operations]]: every route checked from the OpenAPI document, double taps, slow connections, and a restored backup. *Coming soon.*
+- [[backend/frameworks/axum/08-production/086-production-config-and-docker-1|086 — Production Config and Docker 1: Config, Health and Shutdown]]: every setting read once with all problems reported together, a `Secret` type and `_FILE`, liveness and readiness, draining, stopping on SIGTERM, a self-checking health command, and whether Rust was the right choice.
+- [[backend/frameworks/axum/08-production/087-production-config-and-docker-2|087 — Production Config and Docker 2: Least Power and the Dockerfile]]: a database user that can't drop tables, migrations as their own step, and a small, safe image.
+- [[backend/frameworks/axum/08-production/088-production-config-and-docker-3|088 — Production Config and Docker 3: The Whole System in Compose]]: one file and one command for everything, in order, with one door open.
+- [[backend/frameworks/axum/08-production/089-scaling-out-1|089 — Scaling Out 1: Three Copies Behind the Gateway]]: three API copies under one name, a gateway that finds, checks and picks the least busy, and deploys one copy at a time. *Coming soon.*
+- [[backend/frameworks/axum/08-production/090-scaling-out-2|090 — Scaling Out 2: Everything That Assumed One Copy]]: metrics from every copy, a connection budget, photos in object storage, and what's fine to keep per copy. *Coming soon.*
+- [[backend/frameworks/axum/08-production/091-read-replicas-and-partitioning-1|091 — Read Replicas and Partitioning 1: A Second Database for Reads]]: a streaming replica, which reads may use it, read-your-own-writes, lag, and promoting it. *Coming soon.*
+- [[backend/frameworks/axum/08-production/092-read-replicas-and-partitioning-2|092 — Read Replicas and Partitioning 2: One Table a Month]]: a partitioned outbox, months moved by detaching them, and when not to partition. *Coming soon.*
+- [[backend/frameworks/axum/08-production/093-ci-and-deployment-1|093 — CI and Deployment 1: A Pipeline That Checks Every Change]]: a GitHub Actions pipeline that checks, tests against real Postgres and NATS, builds images by commit and deploys over a single-command SSH key, rolling deploys, rollback, and expand-and-contract migrations.
+- [[backend/frameworks/axum/08-production/094-dns-and-tls|094 — DNS and TLS: A Name and a Padlock]]: records for the API and for email, moving servers safely, and a certificate that renews itself. *Coming soon.*
+- [[backend/frameworks/axum/08-production/095-ci-and-deployment-2|095 — CI and Deployment 2: A Server and a Deploy]]: Caddy for HTTPS, a production Compose file, and a deploy that checks itself and rolls back. *Coming soon.*
+- [[backend/frameworks/axum/08-production/096-ci-and-deployment-3|096 — CI and Deployment 3: Safe Changes, Rollbacks and Upkeep]]: expand and contract, rolling back by hand, Dependabot, and a safe pipeline. *Coming soon.*
+- [[backend/frameworks/axum/08-production/097-kubernetes-and-terraform-1|097 — Kubernetes and Terraform 1: Servers from Files]]: Terraform for servers, network, firewalls, load balancer and DNS, with a three-node k3s cluster. *Coming soon.*
+- [[backend/frameworks/axum/08-production/098-kubernetes-and-terraform-2|098 — Kubernetes and Terraform 2: Mama Put on Kubernetes]]: Deployments spread across nodes, a headless Service, cert-manager, rolling updates and CI deploys with kubectl. *Coming soon.*
 
 ## What's genuinely different here
 

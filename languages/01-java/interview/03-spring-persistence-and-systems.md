@@ -50,7 +50,7 @@ How does `@Transactional` work, and what are the two ways it silently doesn't?
 
 **Detail worth adding:** Write it in a method marked `propagation = REQUIRES_NEW`, which suspends the outer transaction and commits its own. The others to know: `REQUIRED` (the default: join one or create one), `MANDATORY` (fail if there isn't one), `NEVER` (fail if there is one). And the self-invocation trap applies here too: the audit method must be called through another bean.
 
-**Revise:** [[backend/frameworks/spring-boot/02-spring-boot|Spring Boot]], [[languages/01-java/04-persistence/02-orm-jpa-hibernate|ORM: JPA & Hibernate]].
+**Revise:** [[backend/frameworks/spring-boot/02-the-core-backend/002-spring-boot|Spring Boot]], [[languages/01-java/04-persistence/02-orm-jpa-hibernate|ORM: JPA & Hibernate]].
 
 </details>
 

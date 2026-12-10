@@ -278,7 +278,7 @@ Try each one before you open the answer.
 ## Related
 <!-- bite: 8bd333d0-4d30-4241-9870-51c3f9d77bf9 -->
 
-- [[backend/frameworks/express/20-versioning-1|Express: versioning]] · [[backend/frameworks/net-http/20-versioning-1|net/http: versioning]]: versioning the full Mama Put API in a framework.
+- [[backend/frameworks/express/03-designing-the-api-properly/020-versioning-1|Express: versioning]] · [[backend/frameworks/net-http/03-designing-the-api-properly/020-versioning-1|net/http: versioning]]: versioning the full Mama Put API in a framework.
 - [[backend/02-networking-and-protocols/09-rest-graphql-and-grpc-2/index|REST, GraphQL and gRPC 2]]: how GraphQL and gRPC change an API without versions.
 - [[concepts/01-best-practices/08-data-migrations|Data migrations]]: the same "old and new side by side" idea for your database.
 

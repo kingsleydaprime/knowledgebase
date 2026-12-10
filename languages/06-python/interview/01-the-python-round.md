@@ -171,7 +171,7 @@ What do type hints actually do?
 
 - Nothing at runtime: calling a function with `"100"` for an `int` parameter runs happily.
 - They exist for static checkers, editors and human readers.
-- So data crossing a boundary (an API response, a form, a file) is unchecked, whatever you annotated; validate it at the boundary with Pydantic, as [[backend/frameworks/fastapi/02-fastapi|FastAPI]] does.
+- So data crossing a boundary (an API response, a form, a file) is unchecked, whatever you annotated; validate it at the boundary with Pydantic, as [[backend/frameworks/fastapi/02-the-core-backend/002-fastapi|FastAPI]] does.
 - Use the modern spellings (`list[str]`, `X | None`) and `Protocol` for structural typing, which fits duck-typed code better than an abstract base class.
 - `Any` turns checking off and spreads; prefer `object` and narrow it.
 

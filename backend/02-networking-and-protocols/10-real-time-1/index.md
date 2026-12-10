@@ -237,7 +237,7 @@ SSE was easy because it's still HTTP. A WebSocket isn't: it starts as HTTP and t
 ## Related
 <!-- bite: 10757937-cfce-40fc-9fa3-ae5cc9cf07a2 -->
 
-- [[backend/frameworks/express/47-real-time-1|Express: Real-time Updates]]: SSE for the Mama Put kitchen screen, with Redis.
+- [[backend/frameworks/express/05-what-real-products-need/047-real-time-1|Express: Real-time Updates]]: SSE for the Mama Put kitchen screen, with Redis.
 - [[architecture/index|Architecture]]: real-time systems at the scale of whole designs.
 
 ## About this lesson
