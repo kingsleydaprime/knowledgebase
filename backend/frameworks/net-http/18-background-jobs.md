@@ -884,7 +884,7 @@ With Redis in the house, a different question comes up. Every phone that opens t
 
 - [[backend/frameworks/net-http/19-caching|Next: Caching with Redis]]
 - [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and Retries]] — why "at least once" needs work that's safe twice
-- [[backend/frameworks/express/18-background-jobs-1|The same lesson in Express]] — BullMQ and job schedulers
+- [[backend/frameworks/express/38-background-jobs-1|The same lesson in Express]] — BullMQ and job schedulers
 - [[backend/frameworks/net-http/17-payments-and-webhooks|Payments and Webhooks]] — the hand-made queue this replaces
 
 ## About this lesson

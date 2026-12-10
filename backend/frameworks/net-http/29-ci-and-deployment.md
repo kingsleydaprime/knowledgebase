@@ -601,7 +601,7 @@ What next? The same Mama Put API is built in [[backend/frameworks/chi/index|Chi]
 <!-- bite: 11a75083-4a81-49da-8b2f-a3a0ca8b846f -->
 
 - [[backend/frameworks/net-http/index|net/http: all the lessons]]
-- [[backend/frameworks/express/29-ci-and-deployment-1|The same lesson in Express]] — the same pipeline for a Node monorepo
+- [[backend/frameworks/express/91-ci-and-deployment-1|The same lesson in Express]] — the same pipeline for a Node monorepo
 - [[backend/frameworks/net-http/16-testing|Testing]] — the tests the pipeline runs
 - [[backend/frameworks/net-http/28-production-config-and-docker|Production Config and Docker]] — the images and Compose file being deployed
 - [[backend/frameworks/chi/index|Chi]] — the same app with a router on top

@@ -943,7 +943,7 @@ But look at `Customers.Contact`: notifications calls the API, and the API might 
 <!-- bite: 0a2071b7-913a-46e4-85db-bf173a4cde2b -->
 
 - [[backend/frameworks/net-http/26-calling-services-safely|Next: Calling Other Services Safely]]
-- [[backend/frameworks/express/25-splitting-out-a-microservice-1|The same lesson in Express]] — npm workspaces, and Redis Streams with consumer groups instead of JetStream
+- [[backend/frameworks/express/60-splitting-out-a-microservice-1|The same lesson in Express]] — npm workspaces, and Redis Streams with consumer groups instead of JetStream
 - [[backend/frameworks/net-http/17-payments-and-webhooks|Payments and Webhooks]] — the transaction the outbox joins
 - [[backend/frameworks/net-http/18-background-jobs|Background Jobs and Queues]] — the gap the outbox closes, and "safe to run twice"
 - [[backend/frameworks/net-http/22-grpc|gRPC]] — the contract notifications calls the API through

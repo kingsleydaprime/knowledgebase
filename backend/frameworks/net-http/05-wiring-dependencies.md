@@ -526,7 +526,7 @@ Now look at what the handlers accept. `POST /menu` with `{"name": "Moi moi", "pr
 - [[backend/04-structuring-a-backend/07-dependency-injection-1/index|Dependency Injection and Wiring]] — the idea, across languages
 - [[languages/02-go/04-methods-and-interfaces|Methods and Interfaces]] — interfaces in the Go course
 - [[languages/02-go/11-testing-and-benchmarking|Testing and Benchmarking]] — `go test` in depth
-- [[backend/frameworks/express/05-wiring-dependencies|The same lesson in Express]]
+- [[backend/frameworks/express/06-wiring-dependencies|The same lesson in Express]]
 
 ## About this lesson
 <!-- bite: 354c063d-270c-4339-95b7-2aafff6abac0 -->

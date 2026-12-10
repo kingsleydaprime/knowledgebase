@@ -739,7 +739,7 @@ That's the end of Part 6. We now have two services, a worker, a stream, two Redi
 <!-- bite: 165dbe3b-eaf6-439d-9e53-39b01a9b3910 -->
 
 - [[backend/frameworks/net-http/27-observability|Next: Observability]]
-- [[backend/frameworks/express/26-calling-services-safely-1|The same lesson in Express]] — a hand-written breaker, and deadlines passed on by hand
+- [[backend/frameworks/express/66-calling-services-safely-1|The same lesson in Express]] — a hand-written breaker, and deadlines passed on by hand
 - [[backend/frameworks/net-http/22-grpc|gRPC]] — deadlines and the status codes retries depend on
 - [[backend/frameworks/net-http/13-authorization|Authorization]] — default deny and the completeness test, first for people
 - [[backend/frameworks/net-http/17-payments-and-webhooks|Payments and Webhooks]] — the HTTP calls that get the same habits

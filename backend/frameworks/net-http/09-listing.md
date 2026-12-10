@@ -808,7 +808,7 @@ Now Mama has a new problem, and it's a happy one. Paystack works in **kobo**, no
 - [[backend/frameworks/net-http/10-versioning|Next: Versioning]]
 - [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] — query parameters as "how you want it"
 - [[databases/index|Databases]] — indexes and `EXPLAIN`, in depth
-- [[backend/frameworks/express/09-listing-1|The same lesson in Express]] — the same design with zod
+- [[backend/frameworks/express/16-listing-1|The same lesson in Express]] — the same design with zod
 
 ## About this lesson
 <!-- bite: ec6c346c-4535-43b9-8e4b-d72745ed7f12 -->

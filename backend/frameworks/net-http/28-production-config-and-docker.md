@@ -1055,7 +1055,7 @@ One step left: getting it from your laptop to a real server, safely, every time.
 <!-- bite: 5e88509d-6fb7-4d07-b2fe-7c8882a1e0ec -->
 
 - [[backend/frameworks/net-http/29-ci-and-deployment|Next: CI and Deployment]]
-- [[backend/frameworks/express/28-production-config-and-docker-1|The same lesson in Express]] — zod-checked config and a Node image
+- [[backend/frameworks/express/84-production-config-and-docker-1|The same lesson in Express]] — zod-checked config and a Node image
 - [[backend/frameworks/net-http/01-what-net-http-is-and-a-first-server|What net/http Is]] — the server timeouts that started this
 - [[backend/frameworks/net-http/20-real-time|Real-time Updates]] — the streams that shutdown must end
 - [[backend/frameworks/net-http/27-observability|Observability]] — the admin port the health checks share

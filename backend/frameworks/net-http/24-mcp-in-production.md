@@ -844,7 +844,7 @@ That's the end of Part 5: REST, GraphQL, gRPC and MCP, four doors onto one set o
 <!-- bite: e089dde1-4053-40ce-afa0-6cb5127e0d53 -->
 
 - [[backend/frameworks/net-http/25-splitting-out-a-microservice|Next: Splitting Out a Microservice]]
-- [[backend/frameworks/express/24-mcp-in-production-1|The same lesson in Express]] — jose's remote JWKS, and the same three layers
+- [[backend/frameworks/express/57-mcp-in-production-1|The same lesson in Express]] — jose's remote JWKS, and the same three layers
 - [[backend/frameworks/net-http/12-authentication|Authentication]] — golang-jwt with every option pinned
 - [[backend/frameworks/net-http/13-authorization|Authorization]] — the policy that still applies under every scope
 - [[backend/frameworks/net-http/17-payments-and-webhooks|Payments and Webhooks]] — the checkout link the assistant hands over instead of paying

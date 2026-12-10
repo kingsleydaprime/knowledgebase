@@ -721,7 +721,7 @@ All of it, so far, runs on your laptop as separate `go run` commands and `docker
 <!-- bite: a29019c8-29cf-4159-bff4-843a7a7eb677 -->
 
 - [[backend/frameworks/net-http/28-production-config-and-docker|Next: Production Config and Docker]]
-- [[backend/frameworks/express/27-observability-1|The same lesson in Express]] — pino, prom-client and the Node OpenTelemetry SDK
+- [[backend/frameworks/express/74-observability-1|The same lesson in Express]] — pino, prom-client and the Node OpenTelemetry SDK
 - [[backend/frameworks/net-http/03-middleware|Middleware]] — the first logger and the status recorder
 - [[backend/frameworks/net-http/07-errors|Errors and Structured Responses]] — request IDs in the context
 - [[backend/frameworks/net-http/25-splitting-out-a-microservice|Splitting Out a Microservice]] — the outbox the trace now passes through

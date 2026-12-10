@@ -802,7 +802,7 @@ One danger is left from the real world, and it's not an attacker at all. Ada tap
 <!-- bite: b0cd39df-160b-49db-89f7-b7d0624c3734 -->
 
 - [[backend/frameworks/net-http/15-idempotency|Next: Idempotency]]
-- [[backend/frameworks/express/14-security-1|The same lesson in Express]] — helmet, cors, express-rate-limit and multer
+- [[backend/frameworks/express/29-security-1|The same lesson in Express]] — helmet, cors, express-rate-limit and multer
 - [[cybersecurity/index|Cybersecurity]] — the attacks behind each defence
 - [[backend/frameworks/net-http/06-validation|Lesson 6]] — where the body limit started
 

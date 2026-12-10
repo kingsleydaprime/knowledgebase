@@ -631,7 +631,7 @@ That's the end of Part 4: payments, jobs, caching and real-time updates, the thi
 <!-- bite: 43e797f9-1c6d-4aca-9e94-7e7f19933641 -->
 
 - [[backend/frameworks/net-http/21-graphql|Next: GraphQL]]
-- [[backend/frameworks/express/20-real-time-1|The same lesson in Express]] — `res.write`, ioredis pub/sub, and `req.on("close")`
+- [[backend/frameworks/express/47-real-time-1|The same lesson in Express]] — `res.write`, ioredis pub/sub, and `req.on("close")`
 - [[backend/frameworks/net-http/03-middleware|Middleware]] — where the status recorder got its `Unwrap`
 
 ## About this lesson

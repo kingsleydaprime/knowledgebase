@@ -377,7 +377,7 @@ Right now our menu is written straight into the code, and there's only one way t
 - [[backend/frameworks/net-http/02-routing|Next: Routing]]
 - [[backend/01-foundations/02-http-servers/index|HTTP Servers]] — what's underneath every framework
 - [[languages/02-go/06-goroutines-and-channels|Goroutines and Channels]] — the workers that serve each request
-- [[backend/frameworks/express/01-what-express-is-and-a-first-app|The same lesson in Express]] — compare how much Go gives you built in
+- [[backend/frameworks/express/02-what-express-is-and-a-first-app|The same lesson in Express]] — compare how much Go gives you built in
 
 ## About this lesson
 <!-- bite: e1990d5f-9e7d-474e-9618-f47f5261eb04 -->

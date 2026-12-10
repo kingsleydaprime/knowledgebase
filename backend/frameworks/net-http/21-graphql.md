@@ -1000,7 +1000,7 @@ Both APIs are made for clients far away: phones, browsers, partners. But soon a 
 <!-- bite: 7967255b-441a-4af6-980e-7a7eb01f25bb -->
 
 - [[backend/frameworks/net-http/22-grpc|Next: gRPC]]
-- [[backend/frameworks/express/21-graphql-1|The same lesson in Express]] — GraphQL Yoga and DataLoader, schema first without code generation
+- [[backend/frameworks/express/51-graphql-1|The same lesson in Express]] — GraphQL Yoga and DataLoader, schema first without code generation
 - [[backend/frameworks/net-http/11-api-docs|API Docs with OpenAPI]] — the other code generator, run the same way
 - [[backend/frameworks/net-http/09-listing|Pagination, Filtering, Searching, Sorting and Field Selection]] — the REST answer to "only the fields I need"
 - [[backend/03-api-engineering/index|API Design]] — REST, GraphQL and gRPC side by side

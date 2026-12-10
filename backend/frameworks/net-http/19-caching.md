@@ -620,7 +620,7 @@ There's one screen this doesn't help: the kitchen's. Right now it asks `GET /v2/
 <!-- bite: 9a1b9e2d-52a9-470d-92bd-8d336981948d -->
 
 - [[backend/frameworks/net-http/20-real-time|Next: Real-time Updates]]
-- [[backend/frameworks/express/19-caching-1|The same lesson in Express]] — ioredis, an in-flight map, and Express's own ETags
+- [[backend/frameworks/express/43-caching-1|The same lesson in Express]] — ioredis, an in-flight map, and Express's own ETags
 - [[backend/frameworks/net-http/08-data-with-postgres|Data with PostgreSQL]] — the guarded `UPDATE` that makes stale counts safe
 
 ## About this lesson

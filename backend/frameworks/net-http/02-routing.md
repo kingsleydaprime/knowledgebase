@@ -521,7 +521,7 @@ But look at what's missing. Anyone can `DELETE /menu/1`, not just the kitchen. N
 - [[backend/frameworks/net-http/03-middleware|Next: Middleware]]
 - [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] — the design behind these routes
 - [[languages/02-go/07-concurrency-patterns|Concurrency Patterns]] — mutexes, and when a channel fits better
-- [[backend/frameworks/express/02-routing|The same lesson in Express]] — where route order decides instead
+- [[backend/frameworks/express/03-routing|The same lesson in Express]] — where route order decides instead
 
 ## About this lesson
 <!-- bite: c93567ed-858f-4390-97c5-b368fafa41a4 -->

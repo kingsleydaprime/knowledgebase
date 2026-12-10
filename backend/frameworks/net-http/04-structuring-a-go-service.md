@@ -742,7 +742,7 @@ But try writing a test for the shop-hours rule from the practice. You can't, not
 - [[backend/04-structuring-a-backend/01-layers-1/index|Layers: Controllers, Services and Repositories]] — the idea this lesson builds
 - [[backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index|Organising by Layer vs by Feature]] — why the folders are features
 - [[languages/02-go/12-modules-and-project-layout|Modules and Project Layout]] — modules, `internal/` and `cmd/` in the Go course
-- [[backend/frameworks/express/04-structuring-an-express-app|The same lesson in Express]]
+- [[backend/frameworks/express/05-structuring-an-express-app|The same lesson in Express]]
 
 ## About this lesson
 <!-- bite: 24563108-f087-4024-9415-ee7afa1d18f6 -->
