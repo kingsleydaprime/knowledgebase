@@ -1,0 +1,40 @@
+<svg role="img" width="837pt" height="87pt"
+ viewBox="0.00 0.00 837.00 87.00" xmlns="http://www.w3.org/2000/svg">
+<title>30 days, about 60,000 orders, SLO 99.5% placed successfully: the budget is 300 failed orders; 5% failing is a burn rate of 10 and spends the whole month in 3 days</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 68.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-68.58 819.15,-68.58 819.15,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M140.85,-43.83C140.85,-43.83 12,-43.83 12,-43.83 6,-43.83 0,-37.83 0,-31.83 0,-31.83 0,-18.75 0,-18.75 0,-12.75 6,-6.75 12,-6.75 12,-6.75 140.85,-6.75 140.85,-6.75 146.85,-6.75 152.85,-12.75 152.85,-18.75 152.85,-18.75 152.85,-31.83 152.85,-31.83 152.85,-37.83 146.85,-43.83 140.85,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="76.43" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">30 days: about 60,000</text>
+<text xml:space="preserve" text-anchor="middle" x="76.43" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order attempts</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M334.7,-43.83C334.7,-43.83 196.85,-43.83 196.85,-43.83 190.85,-43.83 184.85,-37.83 184.85,-31.83 184.85,-31.83 184.85,-18.75 184.85,-18.75 184.85,-12.75 190.85,-6.75 196.85,-6.75 196.85,-6.75 334.7,-6.75 334.7,-6.75 340.7,-6.75 346.7,-12.75 346.7,-18.75 346.7,-18.75 346.7,-31.83 346.7,-31.83 346.7,-37.83 340.7,-43.83 334.7,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="265.78" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SLO: 99.5% succeed</text>
+<text xml:space="preserve" text-anchor="middle" x="265.78" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(not 5xx, under 800 ms)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M153.36,-25.29C160.56,-25.29 167.91,-25.29 175.22,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="174.94,-28.09 182.94,-25.29 174.94,-22.49 174.94,-28.09"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M553.3,-43.83C553.3,-43.83 390.7,-43.83 390.7,-43.83 384.7,-43.83 378.7,-37.83 378.7,-31.83 378.7,-31.83 378.7,-18.75 378.7,-18.75 378.7,-12.75 384.7,-6.75 390.7,-6.75 390.7,-6.75 553.3,-6.75 553.3,-6.75 559.3,-6.75 565.3,-12.75 565.3,-18.75 565.3,-18.75 565.3,-31.83 565.3,-31.83 565.3,-37.83 559.3,-43.83 553.3,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="472" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">error budget:</text>
+<text xml:space="preserve" text-anchor="middle" x="472" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">0.5% x 60,000 = 300 orders</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M347.2,-25.29C354.34,-25.29 361.63,-25.29 368.92,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="368.63,-28.09 376.63,-25.29 368.63,-22.49 368.63,-28.09"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M789.15,-50.58C789.15,-50.58 609.3,-50.58 609.3,-50.58 603.3,-50.58 597.3,-44.58 597.3,-38.58 597.3,-38.58 597.3,-12 597.3,-12 597.3,-6 603.3,0 609.3,0 609.3,0 789.15,0 789.15,0 795.15,0 801.15,-6 801.15,-12 801.15,-12 801.15,-38.58 801.15,-38.58 801.15,-44.58 795.15,-50.58 789.15,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="699.23" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5% failing right now:</text>
+<text xml:space="preserve" text-anchor="middle" x="699.23" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">burn rate 0.05 / 0.005 = 10</text>
+<text xml:space="preserve" text-anchor="middle" x="699.23" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">budget gone in 720 / 10 = 72 h</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M565.91,-25.29C573.06,-25.29 580.33,-25.29 587.59,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="587.25,-28.09 595.25,-25.29 587.25,-22.49 587.25,-28.09"/>
+</g>
+</g>
+</svg>

@@ -408,7 +408,7 @@ But it still connects to Postgres as `postgres`, which can drop every table, and
 
 - [[devops/06-secret-management/index|Secret Management]]: where `.env` values should really come from
 - [[backend/frameworks/express/18-background-jobs-2|Background Jobs and Queues 2]]: the worker's polite shutdown, the first time
-- [[backend/frameworks/express/27-observability-3|Previous: Observability 3]]
+- [[backend/frameworks/express/27-breaking-it-on-purpose-2|Previous: Breaking It on Purpose 2]]
 
 ## About this lesson
 <!-- bite: 35deaaf6-cf03-4c75-b139-a35424c26de1 -->

@@ -119,6 +119,13 @@ Every lesson ends with **your project so far** (the folder tree and what each fi
 1. [[backend/frameworks/express/27-observability-1|27 — Observability 1: Logs You Can Search]]: structured logs with pino, redaction, and one id across HTTP, gRPC and events.
 1. [[backend/frameworks/express/27-observability-2|27 — Observability 2: Metrics]]: prom-client, labels and cardinality, Prometheus, RED, and percentiles instead of averages.
 1. [[backend/frameworks/express/27-observability-3|27 — Observability 3: Traces and Alerts]]: OpenTelemetry and Jaeger, traces through the stream, and alerts on what customers feel.
+1. [[backend/frameworks/express/27-profiling-and-the-event-loop|27 — Profiling and the Event Loop: Where Lunchtime's Time Goes]]: event-loop delay, flame graphs, heap snapshots, and why one slow function slows every customer.
+1. [[backend/frameworks/express/27-load-testing-1|27 — Load Testing 1: k6 and the Lunch Rush]]: a smoke test and a realistic lunch rush, with pass and fail written down first.
+1. [[backend/frameworks/express/27-load-testing-2|27 — Load Testing 2: Stress, Spikes, Soaks and WebSockets]]: finding the limit, surviving the spike, and running long enough to see leaks.
+1. [[backend/frameworks/express/27-slos-and-chaos-1|27 — SLOs and Chaos 1: How Reliable Is Reliable Enough]]: targets in customers' terms, an error budget, and burn-rate alerts.
+1. [[backend/frameworks/express/27-slos-and-chaos-2|27 — SLOs and Chaos 2: Breaking Things on Purpose]]: Toxiproxy between the API and its dependencies, and experiments that find what the defences missed.
+1. [[backend/frameworks/express/27-breaking-it-on-purpose-1|27 — Breaking It on Purpose 1: Accounts and Sessions]]: your scenarios as tests, password reset, and sessions that end at once.
+1. [[backend/frameworks/express/27-breaking-it-on-purpose-2|27 — Breaking It on Purpose 2: Input, Money, Networks and Operations]]: every route checked from the OpenAPI document, double taps, slow connections, and a restored backup.
 1. [[backend/frameworks/express/28-production-config-and-docker-1|28 — Production Config and Docker 1: Config, Health and Shutdown]]: every setting checked at start-up, liveness and readiness, and a polite shutdown.
 1. [[backend/frameworks/express/28-production-config-and-docker-2|28 — Production Config and Docker 2: Least Power and the Dockerfile]]: a database user that can't drop tables, migrations as their own step, and a small, safe image.
 1. [[backend/frameworks/express/28-production-config-and-docker-3|28 — Production Config and Docker 3: The Whole System in Compose]]: one file and one command for everything, in order, with one door open.

@@ -307,7 +307,7 @@ When Bayo phones now, you search one trace id and see his payment's whole journe
 
 Now look at how all of this runs: four terminals, Postgres, two Redis servers, Jaeger and Prometheus in separate `docker run` commands, settings scattered across `.env` files, and nothing that checks a setting is missing until something fails at lunchtime. That's fine on a laptop. It can't go to a real server.
 
-**Next:** [[backend/frameworks/express/28-production-config-and-docker-1|Production Config and Docker 1: Config, Health and Shutdown]]. Every setting checked at start-up, health checks, polite shutdowns, and a database user that can't drop tables.
+**Next:** [[backend/frameworks/express/27-profiling-and-the-event-loop|Profiling and the Event Loop: Where Lunchtime's Time Goes]]. When the traces say "slow inside the API", find out exactly which function, and why one slow function slows everyone.
 
 ## Related
 <!-- bite: bd6f3448-c269-43e2-b4c1-ce1b3ff77054 -->

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" role="img">
+<title>Used heap over 8 hours: a healthy API saws between 90 and 130 MB as garbage is collected and always comes back down; with 300 kitchen reconnects an hour each leaking about 50 KB, the floor climbs 15 MB an hour, 120 MB in 8 hours, and a 512 MB container dies about 25 hours after starting</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="220.0" x2="618.0" y2="220.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="52.0" y="224.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0 MB</text>
+<line x1="60.0" y1="146.9" x2="618.0" y2="146.9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="52.0" y="150.9" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">100 MB</text>
+<line x1="60.0" y1="73.8" x2="618.0" y2="73.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="52.0" y="77.8" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">200 MB</text>
+<path d="M60.0,154.2 L71.6,125.0 L83.2,154.2 L94.9,125.0 L106.5,154.2 L118.1,125.0 L129.8,154.2 L141.4,125.0 L153.0,154.2 L164.6,125.0 L176.2,154.2 L187.9,125.0 L199.5,154.2 L211.1,125.0 L222.8,154.2 L234.4,125.0 L246.0,154.2 L257.6,125.0 L269.2,154.2 L280.9,125.0 L292.5,154.2 L304.1,125.0 L315.8,154.2 L327.4,125.0 L339.0,154.2 L350.6,125.0 L362.2,154.2 L373.9,125.0 L385.5,154.2 L397.1,125.0 L408.8,154.2 L420.4,125.0 L432.0,154.2 L443.6,125.0 L455.2,154.2 L466.9,125.0 L478.5,154.2 L490.1,125.0 L501.8,154.2 L513.4,125.0 L525.0,154.2 L536.6,125.0 L548.2,154.2 L559.9,125.0 L571.5,154.2 L583.1,125.0 L594.8,154.2 L606.4,125.0 L618.0,154.2" stroke="#059669" stroke-width="2" fill="none"/>
+<text x="624.0" y="158.2" font-size="12" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">healthy: comes back down</text>
+<path d="M60.0,154.2 L71.6,123.2 L83.2,150.6 L94.9,119.5 L106.5,146.9 L118.1,115.9 L129.8,143.3 L141.4,112.2 L153.0,139.6 L164.6,108.6 L176.2,136.0 L187.9,104.9 L199.5,132.3 L211.1,101.2 L222.8,128.7 L234.4,97.6 L246.0,125.0 L257.6,93.9 L269.2,121.3 L280.9,90.3 L292.5,117.7 L304.1,86.6 L315.8,114.0 L327.4,83.0 L339.0,110.4 L350.6,79.3 L362.2,106.7 L373.9,75.7 L385.5,103.1 L397.1,72.0 L408.8,99.4 L420.4,68.4 L432.0,95.8 L443.6,64.7 L455.2,92.1 L466.9,61.1 L478.5,88.5 L490.1,57.4 L501.8,84.8 L513.4,53.8 L525.0,81.2 L536.6,50.1 L548.2,77.5 L559.9,46.4 L571.5,73.8 L583.1,42.8 L594.8,70.2 L606.4,39.1 L618.0,66.5" stroke="#dc2626" stroke-width="2" fill="none"/>
+<text x="624.0" y="70.5" font-size="12" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">leaking: the floor climbs</text>
+<text x="60.0" y="238.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0 h</text>
+<text x="199.5" y="238.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2 h</text>
+<text x="339.0" y="238.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4 h</text>
+<text x="478.5" y="238.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6 h</text>
+<text x="618.0" y="238.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8 h</text>
+</svg>

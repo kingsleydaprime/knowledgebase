@@ -11,7 +11,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from svgkit import INK, FONT, save_dot, flowchart  # noqa: E402
+from svgkit import INK, FONT, PIX, ACCENT, Svg, save_dot, flowchart  # noqa: E402
 from backend_networking import FILL  # noqa: E402
 
 OUT = os.path.join('backend', 'images')
@@ -1392,28 +1392,31 @@ def docker_cache():
       s3 -> code [style=dashed]; s1 -> pkg [style=dashed];""", rankdir='TB')
 
 
-COMPOSE_PORTS = {'api': ['127.0.0.1:3000:3000'], 'jaeger': ['127.0.0.1:16686:16686'], 'prometheus': ['127.0.0.1:9090:9090']}
+COMPOSE_PORTS = {'gateway': ['127.0.0.1:8080:8080'], 'jaeger': ['127.0.0.1:16686:16686'],
+                 'prometheus': ['127.0.0.1:9090:9090']}
 COMPOSE_DEPENDS = {'migrate': ['postgres'], 'api': ['migrate', 'queue-redis'], 'worker': ['migrate'],
-                   'notifications': ['queue-redis']}
+                   'notifications': ['queue-redis'], 'gateway': ['api', 'notifications', 'queue-redis']}
 
 
 def compose():
     assert all(p.startswith('127.0.0.1:') for ps in COMPOSE_PORTS.values() for p in ps)
-    for internal in ('postgres', 'queue-redis', 'cache-redis', 'notifications', 'worker', 'migrate'):
-        assert internal not in COMPOSE_PORTS
-    assert all(not p.endswith((':50051', ':9464', ':9465')) for ps in COMPOSE_PORTS.values() for p in ps)
+    for internal in ('postgres', 'queue-redis', 'cache-redis', 'api', 'notifications', 'worker', 'migrate'):
+        assert internal not in COMPOSE_PORTS                       # since the gateway lesson, only the gateway is a door
+    assert all(not p.endswith((':3000', ':50051', ':9464', ':9465')) for ps in COMPOSE_PORTS.values() for p in ps)
     graph('compose', 'Mama Put in Compose: postgres healthy, then migrate runs and exits 0, then api and worker; '
-          'notifications waits for the queue Redis and calls api:50051; only port 3000 and the two dashboards are '
-          'published, on 127.0.0.1', f"""
+          'notifications waits for the queue Redis and calls api:50051; the gateway sends requests to api:3000 and '
+          'notifications:3100; only the gateway\'s 8080 and the two dashboards are published, on 127.0.0.1', f"""
       subgraph cluster_net {{ label="Compose's internal network"; fontname="{FONT}"; color="#9ca3af";
         pg [label="postgres\\n(healthy)", shape=cylinder, fillcolor="{FILL['db']}"];
         qr [label="queue-redis", fillcolor="{FILL['cache']}"]; cr [label="cache-redis", fillcolor="{FILL['cache']}"];
         mg [label="migrate\\nas migrator, exits 0", fillcolor="{FILL['client']}"];
         api [label="api\\n3000, gRPC 50051, metrics 9464"]; wk [label="worker"];
-        nt [label="notifications\\nmetrics 9465"]; jg [label="jaeger"]; pr [label="prometheus"];
-        pg -> mg -> api; mg -> wk; qr -> api; qr -> nt; nt -> api [label="api:50051"]; api -> cr [style=dotted]; }}
-      out [label="published on 127.0.0.1:\\n3000 (API), 16686, 9090", fillcolor="{FILL['ok']}"];
-      api -> out; jg -> out; pr -> out;""", rankdir='TB')
+        nt [label="notifications\\n3100, metrics 9465"]; jg [label="jaeger"]; pr [label="prometheus"];
+        gw [label="gateway :8080\\nthe one front door", fillcolor="{FILL['lb']}"];
+        pg -> mg -> api; mg -> wk; qr -> api; qr -> nt; nt -> api [label="api:50051"]; api -> cr [style=dotted];
+        gw -> api [label="api:3000"]; gw -> nt [label="notifications:3100"]; }}
+      out [label="published on 127.0.0.1:\\n8080 (gateway), 16686, 9090", fillcolor="{FILL['ok']}"];
+      gw -> out; jg -> out; pr -> out;""", rankdir='TB')
 
 
 # ---------------------------------------------------------------- 29 CI and deployment
@@ -1453,19 +1456,23 @@ def image_tags():
 
 FIREWALL = {22, 80, 443}
 PUBLISHED_PROD = {'caddy': {80, 443}}
+TRUST_PROXY_HOPS = {'gateway': 1, 'api': 2}          # Caddy in front of the gateway; Caddy and the gateway in front of the API
 
 
 def production():
     assert set().union(*PUBLISHED_PROD.values()) | {22} == FIREWALL
+    assert TRUST_PROXY_HOPS['api'] == TRUST_PROXY_HOPS['gateway'] + 1
     graph('production', 'On the server: the firewall lets in 22, 80 and 443; Caddy takes 80 and 443, gets the certificate and '
-          'passes requests to api:3000, checking /health/ready every 5 s; nothing else has a published port', f"""
+          'passes requests to gateway:8080, checking /health/ready every 5 s; the gateway passes them to api:3000 and '
+          'notifications:3100; nothing else has a published port', f"""
       net [label="the internet", fillcolor="{FILL['client']}"];
       fw [label="firewall: 22, 80, 443 only", fillcolor="{FILL['bad']}"];
       subgraph cluster_srv {{ label="the VPS"; fontname="{FONT}"; color="#9ca3af";
         caddy [label="Caddy :80 :443\\nHTTPS certificate, renewals", fillcolor="{FILL['lb']}"];
-        api [label="api:3000\\n(not published)"];
-        rest [label="worker, notifications, Postgres,\\nboth Redis, Jaeger, Prometheus\\n(no published ports)", fillcolor="{FILL['db']}"];
-        caddy -> api [label="reverse_proxy\\nhealth_uri /health/ready, 5 s"]; api -> rest; }}
+        gw [label="gateway:8080\\n(not published)\\ntrust proxy 1", fillcolor="{FILL['lb']}"];
+        api [label="api:3000\\n(not published)\\ntrust proxy 2"]; nt [label="notifications:3100\\n(not published)"];
+        rest [label="worker, Postgres, both Redis,\\nJaeger, Prometheus\\n(no published ports)", fillcolor="{FILL['db']}"];
+        caddy -> gw [label="reverse_proxy\\nhealth_uri /health/ready, 5 s"]; gw -> api; gw -> nt; api -> rest; }}
       net -> fw -> caddy;""", rankdir='TB')
 
 
@@ -2785,6 +2792,471 @@ def board_swap():
       old -> v2 [style=dashed, label="kitchen keeps using it"]; v2 -> lv -> rp -> ck -> sw -> tb -> gone;""", rankdir='TB')
 
 
+# ---------------------------------------------------------------- 27 profiling and the event loop (added 2026-12-10)
+
+def minute_waits(block_s, runs_per_min, rate=50, service_s=0.002):
+    """One minute of GET /v2/menu at `rate` a second; the sales report blocks the loop for `block_s`, `runs_per_min` times.
+    A request that arrives during a block waits for the rest of it, then takes its own 2 ms."""
+    gap = 60 / runs_per_min
+    waits = []
+    for k in range(rate * 60):
+        t = k / rate
+        into = t % gap
+        waits.append((block_s - into if into < block_s else 0) + service_s)
+    return waits
+
+
+def loop_block():
+    w = minute_waits(3, 3)
+    assert len(w) == 3000
+    delayed = sum(1 for x in w if x > 0.002 + 1e-9)
+    assert delayed == 450                                   # 3 blocks x 3 s x 50 a second
+    assert round(p95_of(w, 0.5), 3) == 0.002                # half the customers: fine
+    assert round(p95_of(w), 2) == 2.0                       # the p95: 2 s, so lesson 27's "p95 over 1 s" alert fires
+    assert round(p95_of(w, 0.99), 1) == 2.8
+    once = minute_waits(3, 1)
+    assert round(p95_of(once), 3) == 0.002                  # one run a minute: 150 of 3,000 = 5%, the p95 just escapes
+    graph('loop-block', 'One minute of menu requests at 50 a second while the sales report runs three times, 3 s each: '
+          '450 of 3,000 requests arrive during a run and wait for the rest of it; the median stays 2 ms, the p95 becomes '
+          '2 s and the p99 2.8 s', f"""
+      a [label="12:40:00\\nreport runs 3 s\\n150 menu requests wait", fillcolor="{FILL['bad']}"];
+      b [label="17 s free:\\nmenu answers in 2 ms", fillcolor="{FILL['ok']}"];
+      c [label="12:40:20\\nreport again: 150 wait", fillcolor="{FILL['bad']}"];
+      d [label="17 s free", fillcolor="{FILL['ok']}"];
+      e [label="12:40:40\\nreport again: 150 wait", fillcolor="{FILL['bad']}"];
+      r [label="the minute: 3,000 requests\\n450 waited (15%)\\nmedian 2 ms, p95 2 s, p99 2.8 s", fillcolor="{FILL['cache']}"];
+      a -> b -> c -> d -> e -> r;""")
+
+
+FLAME = {('handler',): 0, ('handler', 'pg query'): 0, ('handler', 'group in JS'): 0,
+         ('handler', 'group in JS', 'toLocaleDateString'): 0, ('handler', 'group in JS', 'Array.filter'): 0,
+         ('handler', 'JSON'): 0}
+SAMPLES = ([('handler', 'group in JS', 'toLocaleDateString')] * 2100 + [('handler', 'group in JS', 'Array.filter')] * 600 +
+           [('handler', 'group in JS')] * 60 + [('handler', 'JSON')] * 150 + [('handler',)] * 90)
+
+
+def flame():
+    total = {}
+    for stack in SAMPLES:                                   # a sample counts for its function and every caller below it
+        for i in range(1, len(stack) + 1):
+            total[stack[:i]] = total.get(stack[:i], 0) + 1
+    n = len(SAMPLES)
+    assert n == 3000                                        # 3 s of CPU sampled every 1 ms
+    pct = {k[-1]: round(100 * v / n) for k, v in total.items()}
+    assert pct == {'handler': 100, 'group in JS': 92, 'toLocaleDateString': 70, 'Array.filter': 20, 'JSON': 5}
+    W, X0, ROW = 560, 20, 34
+    sv = Svg(W + 130, 3 * ROW + 90, 'A CPU profile of the sales report as a flame graph: the handler is 100% of 3,000 samples; '
+             'grouping in JavaScript is 92%; toLocaleDateString inside it is 70%, the widest box at the top, and Array.filter '
+             '20%; JSON is 5%; the database query is too small to see')
+    rows = [[('handler', 0, 100)], [('group in JS', 0, 92), ('JSON', 92, 5)],
+            [('toLocaleDateString', 0, 70), ('Array.filter', 70, 20)]]
+    colors = ['#fde68a', '#fdba74', '#f87171']
+    for depth, row in enumerate(rows):
+        y = 40 + (2 - depth) * ROW
+        for name, start, width in row:
+            assert pct[name] == width
+            x, w = X0 + W * start / 100, W * width / 100 - 2
+            sv.rect(x, y, w, ROW - 4, colors[depth], stroke=INK, width=0.6)
+            if w > 90:
+                sv.text(x + 6, y + 21, f'{name} {width}%', 12.5, anchor='start')
+            else:
+                sv.text(x + w + 6, y + 21, f'{name} {width}%', 12.5, anchor='start')
+    sv.text(X0, 24, 'wider = more of the CPU time; read the widest box at the top', 12.5, color='#6b7280', anchor='start')
+    sv.text(X0, 3 * ROW + 70, 'bottom row: who called it; top row: what was actually running', 12, color='#6b7280', anchor='start')
+    sv.save('ex-flame.svg', OUT)
+
+
+def heap_series(hours, leak_mb_per_hour, base=90, saw=40):
+    """Used heap sampled each 10 minutes: garbage collection makes a saw of `saw` MB; a leak lifts the floor."""
+    pts = []
+    for i in range(hours * 6 + 1):
+        h = i / 6
+        pts.append((h, base + leak_mb_per_hour * h + (saw if i % 2 else 0)))
+    return pts
+
+
+def heap_leak():
+    reconnects_per_hour, kb_each = 300, 50
+    leak = reconnects_per_hour * kb_each / 1000             # 15 MB an hour
+    assert leak == 15
+    assert round((512 - 90 - 40) / leak, 1) == 25.5         # a 512 MB container dies about a day after starting
+    ok, bad = heap_series(8, 0), heap_series(8, leak)
+    assert min(v for _, v in ok[1:]) == 90 and max(v for _, v in ok) == 130
+    floors = [v for i, (_, v) in enumerate(bad) if i % 2 == 0]
+    assert floors[-1] - floors[0] == 120                    # 8 hours x 15 MB
+    W, H, X0, Y0 = 620, 260, 60, 220
+    sv = Svg(W + 200, H + 40, 'Used heap over 8 hours: a healthy API saws between 90 and 130 MB as garbage is collected and '
+             'always comes back down; with 300 kitchen reconnects an hour each leaking about 50 KB, the floor climbs 15 MB '
+             'an hour, 120 MB in 8 hours, and a 512 MB container dies about 25 hours after starting')
+    def xy(h, v):
+        return X0 + h / 8 * W * 0.9, Y0 - v / 260 * 190
+    for v in (0, 100, 200):
+        x1, y = xy(0, v)
+        sv.line(x1, y, X0 + W * 0.9, y, '#e5e7eb', 1)
+        sv.text(X0 - 8, y + 4, f'{v} MB', 11, anchor='end', color='#6b7280')
+    for series, color, label in ((ok, ACCENT, 'healthy: comes back down'), (bad, '#dc2626', 'leaking: the floor climbs')):
+        d = 'M' + ' L'.join(f'{xy(h, v)[0]:.1f},{xy(h, v)[1]:.1f}' for h, v in series)
+        sv.path(d, color, 2)
+        hx, hy = xy(*series[-1])
+        sv.text(hx + 6, hy + 4, label, 12, color=color, anchor='start')
+    for h in range(0, 9, 2):
+        x, _ = xy(h, 0)
+        sv.text(x, Y0 + 18, f'{h} h', 11, color='#6b7280')
+    sv.save('ex-heap-leak.svg', OUT)
+
+
+# ---------------------------------------------------------------- 27 load testing (added 2026-12-10)
+
+def lunch_total(stages, rate0=0):
+    """Visits in a ramping-arrival-rate test: each stage moves linearly to its target, so its visits are the trapezium."""
+    total, r = 0, rate0
+    for seconds, target in stages:
+        total += (r + target) / 2 * seconds
+        r = target
+    return total
+
+
+LUNCH = [(600, 40), (1200, 40), (300, 0)]                   # 10 min up to 40 visits/s, 20 min at 40, 5 min down
+
+
+def lunch_shape():
+    assert lunch_total(LUNCH) == 66_000
+    assert 40 / 4 == 10                                     # 1 visit in 4 orders: 10 orders a second at the peak
+    W, H, X0, Y0 = 600, 230, 60, 190
+    sv = Svg(W + 100, H + 30, "The lunch-rush test: visits a second rise from 0 to 40 over 10 minutes, stay at 40 for 20 "
+             "minutes, and fall to 0 over 5; 66,000 visits in all, and at the peak 10 orders a second")
+    pts, t, r = [(0, 0)], 0, 0
+    for sec, target in LUNCH:
+        t += sec
+        pts.append((t, target))
+    def xy(t, v):
+        return X0 + t / 2100 * W, Y0 - v / 50 * 150
+    sv.path('M' + ' L'.join(f'{xy(*p)[0]:.1f},{xy(*p)[1]:.1f}' for p in pts), PIX, 2.5, fill='#dbeafe')
+    for v in (0, 20, 40):
+        x, y = xy(0, v)
+        sv.text(x - 8, y + 4, f'{v}/s', 11, anchor='end', color='#6b7280')
+    for t, lab in ((0, '12:00'), (600, '12:10'), (1800, '12:30'), (2100, '12:35')):
+        x, _ = xy(t, 0)
+        sv.text(x, Y0 + 18, lab, 11, color='#6b7280')
+    sv.text(X0 + W / 2, 40, '66,000 visits; at 40 visits/s, 1 in 4 orders = 10 orders/s', 12.5)
+    sv.save('ex-lunch-shape.svg', OUT)
+
+
+def closed_rate(users, response_s, think_s=0):
+    return users / (response_s + think_s)
+
+
+def open_closed():
+    assert closed_rate(10, 0.25) == 40                      # fast server: 10 looping users send 40 a second
+    assert closed_rate(10, 2) == 5                          # slow server: the same users send only 5
+    graph('open-closed', 'Ten looping users (closed model) send 40 requests a second while answers take 250 ms, but only 5 '
+          'a second when answers take 2 s, so the test eases off just when the server struggles; an arrival rate (open '
+          'model) keeps sending 40 a second, like real customers who don\'t know the server is slow', f"""
+      c [label="closed: 10 users,\\neach waits for its answer", fillcolor="{FILL['client']}"];
+      c1 [label="answers in 250 ms:\\n10 / 0.25 = 40 a second", fillcolor="{FILL['ok']}"];
+      c2 [label="answers in 2 s:\\n10 / 2 = 5 a second\\nthe test backs off", fillcolor="{FILL['bad']}"];
+      o [label="open: 40 arrivals a second,\\nwhatever the answers do", fillcolor="{FILL['client']}"];
+      o1 [label="answers in 2 s:\\nstill 40 a second\\nthe queue shows", fillcolor="{FILL['ok']}"];
+      c -> c1; c -> c2; o -> o1;""")
+
+
+def queue_after(arrive, capacity, seconds):
+    return max(0, (arrive - capacity) * seconds)
+
+
+def stress_steps():
+    cap = 4 / 0.05                                          # 4 pool threads, 50 ms a hash: 80 logins a second
+    assert cap == 80
+    steps = [20, 40, 60, 80, 100, 120]
+    q, waiting = [], 0
+    for a in steps:                                         # a stepped test: each step starts with the last one's queue
+        waiting += queue_after(a, cap, 120)
+        q.append(waiting)
+    assert q == [0, 0, 0, 0, 2400, 7200]
+    assert q[-1] / cap == 90                                # the newest login waits 90 s
+    bars_ex('stress-steps', 'Stress test on logins, 2 minutes per step: with 4 threads and 50 ms a hash the server does 80 '
+            'a second; up to 80 nothing queues; at 100 a second 2,400 are waiting after the step; at 120 the queue carries '
+            'on growing to 7,200, and the newest login waits 90 s', [f'{a}/s' for a in steps], [max(x, 1) for x in q],
+            ' waiting at the end of the step', highlight=[4, 5], labels_override=[f'{int(x):,}' for x in q])
+
+
+def bars_ex(name, title, labels, values, unit, highlight=(), labels_override=None, width=640):
+    h = 70 + 40 * len(values)
+    sv = Svg(width, h, title)
+    vmax = max(values)
+    x0, w = 120, width - 330
+    for i, (lab, v) in enumerate(zip(labels, values)):
+        y = 30 + i * 40
+        sv.text(x0 - 10, y + 19, lab, 13, anchor='end')
+        sv.rect(x0, y + 4, max(2, w * v / vmax), 22, '#f59e0b' if i in highlight else PIX)
+        shown = labels_override[i] if labels_override else f'{v:,}'
+        sv.text(x0 + w * v / vmax + 8, y + 20, shown + unit, 12.5, anchor='start', color='#6b7280')
+    sv.save(f'ex-{name}.svg', OUT)
+
+
+def spike(capacity, normal, peak, peak_s, shed_at=None):
+    """Return (backlog at end of spike, refused, seconds to drain afterwards, worst wait in s)."""
+    backlog, refused = 0, 0
+    for _ in range(peak_s):
+        backlog += peak - capacity
+        if shed_at is not None and backlog > shed_at:
+            refused += backlog - shed_at
+            backlog = shed_at
+    return backlog, refused, backlog / (capacity - normal), backlog / capacity
+
+
+def spike_pic():
+    q = spike(200, 40, 400, 30)
+    assert q == (6000, 0, 37.5, 30.0)
+    s = spike(200, 40, 400, 30, shed_at=200)               # refuse when the wait would pass 1 s
+    assert s == (200, 5800, 1.25, 1.0)
+    graph('spike', 'A promotion brings 400 requests a second for 30 s to a server that does 200: queued, 6,000 are waiting '
+          'at the end, the last waited 30 s, and it takes 37.5 s more to recover at 40 a second; shedding at 1 s of queue '
+          'keeps 200 waiting, refuses 5,800 at once with 503 and Retry-After, and recovers in 1.25 s', f"""
+      sp [label="spike: 400/s for 30 s\\ncapacity 200/s, normal 40/s", fillcolor="{FILL['client']}"];
+      qd [label="queue everything:\\n6,000 waiting, last waits 30 s\\n37.5 s to recover", fillcolor="{FILL['bad']}"];
+      sh [label="shed past 1 s of queue:\\n200 waiting, worst wait 1 s\\n5,800 told 503 + Retry-After\\n1.25 s to recover", fillcolor="{FILL['ok']}"];
+      sp -> qd; sp -> sh;""")
+
+
+def soak_pool():
+    rate, leak_one_in, pool = 20, 50_000, 10
+    per_hour = rate * 3600 / leak_one_in
+    assert per_hour == 1.44
+    assert round(pool / per_hour, 2) == 6.94                # a 10-minute test never sees it; an 8-hour soak does
+    assert rate * 600 / leak_one_in == 0.24
+    bars_ex('soak-pool', 'One connection lost in every 50,000 requests, at 20 requests a second: a 10-minute test loses '
+            '0.24 of a connection and passes; an 8-hour soak empties the pool of 10 after about 6.9 hours',
+            ['10 minutes', '1 hour', '4 hours', '6.9 hours', '8 hours'],
+            [0.24, 1.44, 5.76, 10, 10], '', highlight=[3, 4],
+            labels_override=['0.24 of 10 lost: passes', '1.44 of 10 lost', '5.76 of 10 lost', 'all 10 lost: pool empty',
+                             'all 10 lost: pool empty'])
+
+
+# ---------------------------------------------------------------- 27 SLOs and chaos (added 2026-12-10)
+
+PERIOD_H = 30 * 24
+
+
+def budget_used(burn, hours):
+    return burn * hours / PERIOD_H
+
+
+def error_budget():
+    orders, slo = 60_000, 0.995
+    budget = round(orders * (1 - slo))
+    assert budget == 300
+    assert round(0.05 / (1 - slo), 6) == 10                 # 5% failing burns 10 times too fast
+    assert PERIOD_H / 10 == 72                              # and empties the month in 3 days
+    graph('error-budget', '30 days, about 60,000 orders, SLO 99.5% placed successfully: the budget is 300 failed orders; '
+          '5% failing is a burn rate of 10 and spends the whole month in 3 days', f"""
+      o [label="30 days: about 60,000\\norder attempts", fillcolor="{FILL['client']}"];
+      s [label="SLO: 99.5% succeed\\n(not 5xx, under 800 ms)"];
+      b [label="error budget:\\n0.5% x 60,000 = 300 orders", fillcolor="{FILL['cache']}"];
+      r [label="5% failing right now:\\nburn rate 0.05 / 0.005 = 10\\nbudget gone in 720 / 10 = 72 h", fillcolor="{FILL['bad']}"];
+      o -> s -> b -> r;""")
+
+
+def burn_alerts():
+    rules = [(14.4, 1, 'page'), (6, 6, 'page'), (1, 72, 'ticket')]
+    used = [round(budget_used(b, h), 3) for b, h, _ in rules]
+    assert used == [0.02, 0.05, 0.1]
+    assert PERIOD_H / 14.4 == 50                            # at 14.4 the month's budget lasts 50 hours
+    night_orders, failed = 5, 1
+    assert (failed / night_orders) / 0.005 == 40            # one failure at night is a burn of 40: why we need a minimum count
+    graph('burn-alerts', 'Three burn-rate alerts: 14.4 times too fast for 1 hour spends 2% of the month and pages; 6 times '
+          'for 6 hours spends 5% and pages; once for 3 days spends 10% and opens a ticket; each also needs the short window '
+          'still burning, and at least 50 orders in the hour, because 1 failure in 5 night orders is a burn of 40', f"""
+      a [label="burn 14.4 over 1 h\\n(and over 5 min)\\n= 2% of the month", fillcolor="{FILL['bad']}"];
+      b [label="burn 6 over 6 h\\n(and over 30 min)\\n= 5% of the month", fillcolor="{FILL['bad']}"];
+      c [label="burn 1 over 3 days\\n(and over 6 h)\\n= 10% of the month", fillcolor="{FILL['cache']}"];
+      p [label="page someone now", fillcolor="{FILL['lb']}"]; t [label="ticket for working hours", fillcolor="{FILL['client']}"];
+      m [label="and only with 50+ orders\\nin the hour: 1 bad of 5\\nat night = burn 40", fillcolor="{FILL['client']}"];
+      a -> p; b -> p; c -> t; m -> p [style=dashed];""", rankdir='LR')
+
+
+def toxi_setup():
+    graph('toxiproxy', 'Toxiproxy sits between the API and what it depends on: the API reaches Postgres at localhost:25432, '
+          'the cache Redis at localhost:26379 and the fake Paystack at localhost:24010; a chaos script adds a toxic, '
+          'latency, timeout or cut, through Toxiproxy\'s own API on 8474, while k6 sends the lunch rush', f"""
+      k6 [label="k6: lunch rush", fillcolor="{FILL['client']}"];
+      gw [label="gateway", fillcolor="{FILL['lb']}"]; api [label="api"];
+      tx [label="toxiproxy\\n25432, 26379, 24010\\ncontrol API :8474", fillcolor="{FILL['cache']}"];
+      ch [label="chaos/experiments.ts\\nadds and removes toxics", fillcolor="{FILL['client']}"];
+      pg [label="postgres :5432", shape=cylinder, fillcolor="{FILL['db']}"]; cr [label="cache-redis :6380", fillcolor="{FILL['cache']}"];
+      ps [label="fake Paystack :4010"];
+      k6 -> gw -> api -> tx; tx -> pg; tx -> cr; tx -> ps; ch -> tx [style=dashed, label=":8474"];""")
+
+
+def chaos_pool():
+    trips, normal_ms, pool, orders_per_s = 5, 10, 10, 10
+    hold = lambda extra_ms: trips * (normal_ms + extra_ms) / 1000
+    cap = lambda extra_ms: pool / hold(extra_ms)
+    assert hold(0) == 0.05 and cap(0) == 200
+    assert hold(100) == 0.55 and round(cap(100), 1) == 18.2   # +100 ms: slower, still keeps up
+    assert hold(200) == 1.05 and round(cap(200), 2) == 9.52   # +200 ms: 9.52 < 10 orders a second, the queue grows
+    assert cap(200) < orders_per_s < cap(100)
+    bars_ex('chaos-pool', 'Each order makes 5 trips to Postgres while holding one of 10 pool connections; with 10 ms a trip '
+            'the pool can do 200 orders a second; with 100 ms added, 18.2; with 200 ms added, 9.52, below the lunch rush\'s '
+            '10, so orders queue without limit', ['normal', '+100 ms', '+200 ms'], [200, 18.2, 9.52],
+            ' orders/s the pool can do', highlight=[2], labels_override=['200', '18.2', '9.52'])
+
+
+def backlog_drain():
+    events_per_s, down_s, handle_per_s = 2, 300, 50
+    backlog = events_per_s * down_s
+    assert backlog == 600
+    assert backlog / (handle_per_s - events_per_s) == 12.5
+    graph('chaos-backlog', 'Notifications stopped for 5 minutes at 2 order events a second: 600 events wait in the stream, '
+          'nothing is lost, and when it comes back it handles 50 a second while 2 more arrive, so it catches up in 12.5 s; '
+          'receipts arrive late, not never', f"""
+      d [label="notifications down 5 min\\n2 events/s keep arriving", fillcolor="{FILL['bad']}"];
+      b [label="600 events wait\\nin events:orders\\n(pending, not lost)", fillcolor="{FILL['cache']}"];
+      u [label="back up: handles 50/s,\\n2/s still arriving\\n600 / 48 = 12.5 s to catch up", fillcolor="{FILL['ok']}"];
+      d -> b -> u;""")
+
+
+# ---------------------------------------------------------------- 27 breaking it on purpose (added 2026-12-10)
+
+RESET_MAX_PER_HOUR, RESET_LIFE_MIN = 3, 30
+
+
+def reset_model(requests, clicks):
+    """requests: minutes when a link was asked for; clicks: (link index, minute). Returns what each click gets."""
+    sent, out = [], []
+    for m in requests:
+        recent = [x for x in sent if m - x < 60]
+        if len(recent) >= RESET_MAX_PER_HOUR:
+            sent.append(None)                               # same 202 to the caller, but nothing is sent
+            continue
+        sent.append(m)
+    real = [m for m in sent if m is not None]
+    for idx, at in clicks:
+        m = sent[idx]
+        if m is None:
+            out.append('never sent')
+        elif m != max(x for x in real if x <= at):
+            out.append('replaced')
+        elif at - m > RESET_LIFE_MIN:
+            out.append('expired')
+        else:
+            out.append('works')
+    return out
+
+
+def reset_rules():
+    got = reset_model([0, 5, 10, 15], [(0, 12), (2, 45), (2, 20), (3, 16)])
+    assert got == ['replaced', 'expired', 'works', 'never sent']
+    graph('reset-rules', 'Ada asks for reset links at 12:00, 12:05, 12:10 and 12:15: the 12:00 link clicked at 12:12 is '
+          'replaced; the 12:10 link works at 12:20 and has expired at 12:45; the fourth request in an hour gets the same '
+          'answer but sends nothing', f"""
+      r [label="links asked for:\\n12:00, 12:05, 12:10, 12:15", fillcolor="{FILL['client']}"];
+      a [label="12:00 link, clicked 12:12:\\nreplaced by a newer one", fillcolor="{FILL['bad']}"];
+      b [label="12:10 link, clicked 12:20:\\nworks, once", fillcolor="{FILL['ok']}"];
+      c [label="12:10 link, clicked 12:45:\\nexpired (30 min)", fillcolor="{FILL['bad']}"];
+      d [label="12:15 request: 4th in an hour\\nsame 202, nothing sent", fillcolor="{FILL['cache']}"];
+      r -> a; r -> b; r -> c; r -> d;""", rankdir='TB')
+
+
+def token_ok(token_tv, current_tv, expired):
+    return not expired and token_tv == current_tv
+
+
+def session_end():
+    # 11:58 login, token tv 3, lives until 12:13; 12:00 logout bumps tv to 4
+    assert token_ok(3, 3, False)                            # 11:59: fine
+    assert not token_ok(3, 4, False)                        # 12:01 with the check: refused
+    without_check_minutes = 13
+    assert without_check_minutes == 15 - 2
+    assert token_ok(4, 4, False)                            # 12:05 new login gets tv 4 and works
+    graph('session-end', 'Ada logs in at 11:58 and gets an access token with token version 3 that lives until 12:13; she logs '
+          'out at 12:00, which bumps her version to 4; without a check the copied token works for 13 more minutes; with '
+          'the version check it is refused at once, and a new login gets version 4', f"""
+      l [label="11:58 login\\naccess token: tv 3, until 12:13", fillcolor="{FILL['client']}"];
+      o [label="12:00 logout (or new password,\\nor account deleted): tv becomes 4", fillcolor="{FILL['lb']}"];
+      w [label="without the check:\\nthe copied token works\\nuntil 12:13 (13 min)", fillcolor="{FILL['bad']}"];
+      c [label="with the check:\\ntoken says 3, Ada is at 4\\n401 at once", fillcolor="{FILL['ok']}"];
+      n [label="12:05 new login:\\ntv 4, works", fillcolor="{FILL['ok']}"];
+      l -> o; o -> w; o -> c; o -> n;""", rankdir='TB')
+
+
+SCENARIOS = {
+    'part 1': ['sign up with an email already registered', 'wrong password many times', 'several reset links',
+               'expired reset link', 'protected pages signed out', 'log out then the back button',
+               'revoked after logout or deletion'],
+    'part 2': ['every form empty', 'wrong file type', 'file too large', 'very long text', 'missing or invalid URLs',
+               'every empty state', 'double tap pay and submit', 'refresh during a payment', 'slow connection',
+               'disconnect halfway', 'signup, payment and reset emails', 'errors recorded', 'private data never sent',
+               'restore a backup'],
+    'frontend': ['small phone', 'keyboard only', 'images off', 'other browsers'],
+}
+
+
+def scenario_map():
+    assert [len(v) for v in SCENARIOS.values()] == [7, 14, 4]
+    assert sum(len(v) for v in SCENARIOS.values()) == 25
+    p1 = '\\n'.join(SCENARIOS['part 1'])
+    p2a = '\\n'.join(SCENARIOS['part 2'][:7])
+    p2b = '\\n'.join(SCENARIOS['part 2'][7:])
+    fe = '\\n'.join(SCENARIOS['frontend'])
+    graph('scenario-map', 'The 25 scenarios: 7 about accounts and sessions in Breaking It 1, 14 about input, money, networks '
+          'and operations in Breaking It 2, and 4 that need a browser, taught in the frontend subject', f"""
+      all [label="25 scenarios", fillcolor="{FILL['client']}"];
+      a [label="Breaking It 1: accounts (7)\\n{p1}", fillcolor="{FILL['svc']}"];
+      b [label="Breaking It 2: input and money (7)\\n{p2a}", fillcolor="{FILL['svc']}"];
+      c [label="Breaking It 2: networks and operations (7)\\n{p2b}", fillcolor="{FILL['svc']}"];
+      f [label="frontend subject (4)\\n{fe}", fillcolor="{FILL['cache']}"];
+      all -> a; all -> b; all -> c; all -> f;""", rankdir='TB')
+
+
+OPS = [  # (operation, has body, secured, string fields without a max)
+    ('POST /v2/orders', True, True, 0), ('PATCH /v2/orders/{id}', True, True, 0), ('POST /v2/menu', True, True, 0),
+    ('PATCH /v2/menu/{id}', True, True, 0), ('POST /v2/auth/signup', True, False, 0), ('GET /v2/menu', False, False, 0),
+    ('GET /v2/orders', False, True, 0), ('POST /v2/links', True, True, 0),
+]
+
+
+def openapi_walk():
+    empty = [o for o, body, _, _ in OPS if body]
+    secured = [o for o, _, sec, _ in OPS if sec]
+    no_max = [o for o, *_, n in OPS if n]
+    assert (len(empty), len(secured), len(no_max)) == (6, 6, 0)   # lesson 06 gave every text field a max
+    graph('openapi-walk', 'One test file walks the committed openapi/v2.json: every operation with a body gets an empty body '
+          'and must answer 400 (or 401 first); every operation marked secured gets no token and must answer 401; every '
+          'string field must have a maxLength; in this sample of 8 operations that is 6 empty-body checks, 6 no-token checks, '
+          'and every text field already has a maximum, from lesson 06', f"""
+      doc [label="openapi/v2.json\\n(lesson 11, committed)", fillcolor="{FILL['db']}"];
+      e [label="has a body?\\nsend {{}}: expect 400\\n(6 here)"];
+      s [label="secured?\\nno token: expect 401\\n(6 here)"];
+      m [label="string field?\\nmust have maxLength\\n(all have one: lesson 06)", fillcolor="{FILL['ok']}"];
+      doc -> e; doc -> s; doc -> m;""")
+
+
+RESULTS_2 = {  # scenario -> the gap it found, or None when the defence held on the first run
+    'every form empty': None, 'wrong file type': None, 'file too large': None,
+    'very long text': None, 'missing or invalid URLs': '20-digit id: a 500 from Postgres',
+    'every empty state': None, 'double tap pay and submit': None,
+    'refresh during a payment': None, 'slow connection': 'gateway kept Node\'s 300 s default',
+    'disconnect halfway': None, 'signup, payment and reset emails': 'no signup email at all',
+    'errors recorded': None, 'private data never sent': None, 'restore a backup': None,
+}
+
+
+def scenario_results():
+    assert set(RESULTS_2) == set(SCENARIOS['part 2'])
+    gaps = {k: v for k, v in RESULTS_2.items() if v}
+    held = [k for k, v in RESULTS_2.items() if not v]
+    assert (len(gaps), len(held)) == (3, 11)
+    g = '\\n'.join(f'{k}: {v}' for k, v in gaps.items())
+    h = '\\n'.join(held)
+    graph('scenario-results', 'Breaking It 2\'s 14 scenarios on their first run: 11 defences held (empty forms, file type and '
+          'size, long text, empty states, double taps, refresh mid-payment, disconnects, error records, private data, the backup '
+          'restore) and 3 found a gap: a 20-digit id giving a 500, the gateway\'s default timeouts, and no signup email', f"""
+      a [label="held on the first run (11)\\n{h}", fillcolor="{FILL['ok']}"];
+      b [label="found a gap (3)\\n{g}", fillcolor="{FILL['bad']}"];
+      a -> b [style=invis];""")
+
+
 if __name__ == '__main__':
     setup()
     request_path()
@@ -2817,5 +3289,8 @@ if __name__ == '__main__':
               quiet_hours, marketing_limit, channel_fallback, rabbit_layout, rabbit_retries,
               kafka_partitions, kafka_blocking, gateway_routes, gateway_request,
               saga_styles, saga_states, saga_happy, saga_timeout, saga_late, saga_simulation,
-              cqrs_sides, board_versions, board_gap, board_swap):
+              cqrs_sides, board_versions, board_gap, board_swap,
+              loop_block, flame, heap_leak, lunch_shape, open_closed, stress_steps, spike_pic, soak_pool,
+              error_budget, burn_alerts, toxi_setup, chaos_pool, backlog_drain,
+              reset_rules, session_end, scenario_map, openapi_walk, scenario_results):
         f()

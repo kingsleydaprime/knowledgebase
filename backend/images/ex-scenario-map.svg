@@ -1,0 +1,68 @@
+<svg role="img" width="1001pt" height="222pt"
+ viewBox="0.00 0.00 1001.00 222.00" xmlns="http://www.w3.org/2000/svg">
+<title>The 25 scenarios: 7 about accounts and sessions in Breaking It 1, 14 about input, money, networks and operations in Breaking It 2, and 4 that need a browser, taught in the frontend subject</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 204.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-204.08 983.22,-204.08 983.22,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M568.35,-186.08C568.35,-186.08 494.25,-186.08 494.25,-186.08 488.25,-186.08 482.25,-180.08 482.25,-174.08 482.25,-174.08 482.25,-162.08 482.25,-162.08 482.25,-156.08 488.25,-150.08 494.25,-150.08 494.25,-150.08 568.35,-150.08 568.35,-150.08 574.35,-150.08 580.35,-156.08 580.35,-162.08 580.35,-162.08 580.35,-174.08 580.35,-174.08 580.35,-180.08 574.35,-186.08 568.35,-186.08"/>
+<text xml:space="preserve" text-anchor="middle" x="531.3" y="-162.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">25 scenarios</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M246.6,-118.08C246.6,-118.08 12,-118.08 12,-118.08 6,-118.08 0,-112.08 0,-106.08 0,-106.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 246.6,0 246.6,0 252.6,0 258.6,-6 258.6,-12 258.6,-12 258.6,-106.08 258.6,-106.08 258.6,-112.08 252.6,-118.08 246.6,-118.08"/>
+<text xml:space="preserve" text-anchor="middle" x="129.3" y="-100.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Breaking It 1: accounts (7)</text>
+<text xml:space="preserve" text-anchor="middle" x="129.3" y="-87.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sign up with an email already registered</text>
+<text xml:space="preserve" text-anchor="middle" x="129.3" y="-73.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">wrong password many times</text>
+<text xml:space="preserve" text-anchor="middle" x="129.3" y="-60.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">several reset links</text>
+<text xml:space="preserve" text-anchor="middle" x="129.3" y="-46.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">expired reset link</text>
+<text xml:space="preserve" text-anchor="middle" x="129.3" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">protected pages signed out</text>
+<text xml:space="preserve" text-anchor="middle" x="129.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">log out then the back button</text>
+<text xml:space="preserve" text-anchor="middle" x="129.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">revoked after logout or deletion</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M481.72,-160.77C428.88,-153.35 343.11,-139.28 271.3,-118.08 270.15,-117.74 269,-117.4 267.84,-117.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="268.85,-114.42 260.37,-114.7 267.17,-119.77 268.85,-114.42"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M494.97,-118.08C494.97,-118.08 295.62,-118.08 295.62,-118.08 289.62,-118.08 283.62,-112.08 283.62,-106.08 283.62,-106.08 283.62,-12 283.62,-12 283.62,-6 289.62,0 295.62,0 295.62,0 494.97,0 494.97,0 500.97,0 506.97,-6 506.97,-12 506.97,-12 506.97,-106.08 506.97,-106.08 506.97,-112.08 500.97,-118.08 494.97,-118.08"/>
+<text xml:space="preserve" text-anchor="middle" x="395.3" y="-100.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Breaking It 2: input and money (7)</text>
+<text xml:space="preserve" text-anchor="middle" x="395.3" y="-87.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">every form empty</text>
+<text xml:space="preserve" text-anchor="middle" x="395.3" y="-73.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">wrong file type</text>
+<text xml:space="preserve" text-anchor="middle" x="395.3" y="-60.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">file too large</text>
+<text xml:space="preserve" text-anchor="middle" x="395.3" y="-46.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">very long text</text>
+<text xml:space="preserve" text-anchor="middle" x="395.3" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">missing or invalid URLs</text>
+<text xml:space="preserve" text-anchor="middle" x="395.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">every empty state</text>
+<text xml:space="preserve" text-anchor="middle" x="395.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">double tap pay and submit</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M509.15,-149.64C500.05,-142.48 488.9,-133.7 477.17,-124.48"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="479.02,-122.37 471,-119.62 475.55,-126.77 479.02,-122.37"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M790.22,-118.08C790.22,-118.08 544.38,-118.08 544.38,-118.08 538.38,-118.08 532.38,-112.08 532.38,-106.08 532.38,-106.08 532.38,-12 532.38,-12 532.38,-6 538.38,0 544.38,0 544.38,0 790.22,0 790.22,0 796.22,0 802.22,-6 802.22,-12 802.22,-12 802.22,-106.08 802.22,-106.08 802.22,-112.08 796.22,-118.08 790.22,-118.08"/>
+<text xml:space="preserve" text-anchor="middle" x="667.3" y="-100.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Breaking It 2: networks and operations (7)</text>
+<text xml:space="preserve" text-anchor="middle" x="667.3" y="-87.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">refresh during a payment</text>
+<text xml:space="preserve" text-anchor="middle" x="667.3" y="-73.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">slow connection</text>
+<text xml:space="preserve" text-anchor="middle" x="667.3" y="-60.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">disconnect halfway</text>
+<text xml:space="preserve" text-anchor="middle" x="667.3" y="-46.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">signup, payment and reset emails</text>
+<text xml:space="preserve" text-anchor="middle" x="667.3" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">errors recorded</text>
+<text xml:space="preserve" text-anchor="middle" x="667.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">private data never sent</text>
+<text xml:space="preserve" text-anchor="middle" x="667.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">restore a backup</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M553.45,-149.64C562.55,-142.48 573.7,-133.7 585.43,-124.48"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="587.05,-126.77 591.6,-119.62 583.58,-122.37 587.05,-126.77"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M953.22,-97.83C953.22,-97.83 839.38,-97.83 839.38,-97.83 833.38,-97.83 827.38,-91.83 827.38,-85.83 827.38,-85.83 827.38,-32.25 827.38,-32.25 827.38,-26.25 833.38,-20.25 839.38,-20.25 839.38,-20.25 953.22,-20.25 953.22,-20.25 959.22,-20.25 965.22,-26.25 965.22,-32.25 965.22,-32.25 965.22,-85.83 965.22,-85.83 965.22,-91.83 959.22,-97.83 953.22,-97.83"/>
+<text xml:space="preserve" text-anchor="middle" x="896.3" y="-80.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">frontend subject (4)</text>
+<text xml:space="preserve" text-anchor="middle" x="896.3" y="-66.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">small phone</text>
+<text xml:space="preserve" text-anchor="middle" x="896.3" y="-53.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">keyboard only</text>
+<text xml:space="preserve" text-anchor="middle" x="896.3" y="-39.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">images off</text>
+<text xml:space="preserve" text-anchor="middle" x="896.3" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">other browsers</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M580.95,-165.1C638.95,-161.31 736.82,-150.26 814.3,-118.08 823.77,-114.15 833.21,-108.96 842.14,-103.3"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="843.44,-105.8 848.58,-99.06 840.36,-101.12 843.44,-105.8"/>
+</g>
+</g>
+</svg>
