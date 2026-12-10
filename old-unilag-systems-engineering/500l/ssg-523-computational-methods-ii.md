@@ -5,9 +5,7 @@ kind: guide
 
 # SSG 523: Computational Methods II
 
-**This page lists every topic in SSG 523's course outline, and each topic links to the lesson that teaches it.**
-
-Below the list, each topic has its own section: the sub-topics it is made of, each linked straight to the part of the lesson that teaches it, and the past exam questions on it with worked answers.
+**This page is the contents of SSG 523: every topic in the course outline, the lessons that teach it, and every part of each lesson you read.**
 
 - **Level:** 500 Level, second semester
 - **Units:** 3 (The level table gives 3 units; the course outline gives 2.)
@@ -15,57 +13,52 @@ Below the list, each topic has its own section: the sub-topics it is made of, ea
 
 ## Topics
 
-1. [[engineering-design-and-prototyping/20-cad-and-simulation|Solid modelling]]
-2. [[continuum-mechanics/13-computational-methods-and-fem|Finite element analysis of 1D, 2D and 3D structures]]
-3. [[finite-element-method/08-fea-of-heat-transfer|Finite element analysis of heat transfer]]
-4. [[continuum-mechanics/11-viscous-fluids-and-navier-stokes|Finite element analysis of fluids]]
-5. [[computer-graphics/38-comsol-ink-jet-breakup|Using finite element software]]
+Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
-## Solid modelling
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[engineering-design-and-prototyping/20-cad-and-simulation#Parametric, feature-based modelling|Parametric, feature-based modelling]]**: A part is built from features such as extrudes and holes, each driven by dimensions you can change later.
-- **[[engineering-design-and-prototyping/20-cad-and-simulation#Assemblies and outputs|Assemblies and outputs]]**: Parts are joined into assemblies, and the model gives drawings, files for making the part and inputs for simulation.
-
-Quick checks at the end of each lesson: [[engineering-design-and-prototyping/20-cad-and-simulation#Check your understanding|CAD and Simulation]].
-
-## Finite element analysis of 1D, 2D and 3D structures
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[continuum-mechanics/13-computational-methods-and-fem#Why numerical methods|Why numerical methods]]**: Real shapes and loads are too complicated to solve by hand, so the equations are solved approximately on a computer.
-- **[[continuum-mechanics/13-computational-methods-and-fem#The finite element method|The finite element method]]**: FEM splits a body into small elements, writes simple equations for each and solves them all together.
-- **[[continuum-mechanics/13-computational-methods-and-fem#Elements|Elements]]**: Bars, beams, shells and solids are element types, each suited to a different shape.
-- **[[continuum-mechanics/13-computational-methods-and-fem#Verification and validation|Verification and validation]]**: Verification checks the equations are solved right; validation checks they are the right equations.
-- **[[continuum-mechanics/13-computational-methods-and-fem#Where results go wrong|Where results go wrong]]**: Bad meshes, wrong boundary conditions and singular corners are the usual causes of wrong answers.
-
-## Finite element analysis of fluids
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The Navier–Stokes equations|The Navier–Stokes equations]]**: The Navier–Stokes equations are Newton's second law for a flowing fluid.
-- **[[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The Reynolds number|The Reynolds number]]**: The Reynolds number compares inertia with viscosity and tells you whether flow is smooth or turbulent.
-- **[[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Boundary layers|Boundary layers]]**: Near a wall the fluid slows to zero, in a thin layer where most of the friction happens.
-- **[[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Computational fluid dynamics|Computational fluid dynamics]]**: CFD solves the flow equations on a mesh, the fluid version of finite element analysis.
-
-## Using finite element software
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[computer-graphics/38-comsol-ink-jet-breakup#What this model is|What the ink-jet model is]]** *(asked in past papers)*: A COMSOL model of a liquid jet breaking into droplets, the worked example for multiphysics software.
-- **[[computer-graphics/38-comsol-ink-jet-breakup#2. The step-by-step model build (the answer to write)|The step-by-step model build]]** *(asked in past papers)*: Geometry, physics, equations, materials, boundary and initial conditions, mesh, study, then checking the results.
-- **[[computer-graphics/38-comsol-ink-jet-breakup#The model build, step 4: the governing equations|The governing equations]]** *(asked in past papers)*: The flow is described by the Navier–Stokes equations plus an equation that tracks where the liquid ends and the air begins.
-- **[[computer-graphics/38-comsol-ink-jet-breakup#The model build, steps 10–12: calibrate, post-process and validate|Mesh, study and validation]]** *(asked in past papers)*: The model is calibrated, its results plotted, and then compared with real measurements.
-
-Past questions, with worked answers:
-
-- [[computer-graphics/mock-exam-1#Question 3|2025/26 exam Q3: numerical modelling of ink-jet printing]]
-
-Quick checks at the end of each lesson: [[computer-graphics/38-comsol-ink-jet-breakup#Check your understanding|COMSOL: Modelling Ink Jet Breakup]].
+1. **[[engineering-design-and-prototyping/20-cad-and-simulation|Solid modelling]]**
+   - [[engineering-design-and-prototyping/20-cad-and-simulation#Parametric, feature-based modelling|Parametric, feature-based modelling]]
+   - [[engineering-design-and-prototyping/20-cad-and-simulation#Assemblies and outputs|Assemblies and outputs]]
+   - [[engineering-design-and-prototyping/20-cad-and-simulation#Simulation: which tool for which question|Simulation: which tool for which question]]
+   - [[engineering-design-and-prototyping/20-cad-and-simulation#How finite element analysis works|How finite element analysis works]]
+   - [[engineering-design-and-prototyping/20-cad-and-simulation#From stress to a factor of safety|From stress to a factor of safety]]
+   - [[engineering-design-and-prototyping/20-cad-and-simulation#Trusting a simulation|Trusting a simulation]]
+2. **[[continuum-mechanics/13-computational-methods-and-fem|Finite element analysis of 1D, 2D and 3D structures]]**
+   - [[continuum-mechanics/13-computational-methods-and-fem#Why numerical methods|Why numerical methods]]
+   - [[continuum-mechanics/13-computational-methods-and-fem#The finite element method|The finite element method]]
+   - [[continuum-mechanics/13-computational-methods-and-fem#Elements|Elements]]
+   - [[continuum-mechanics/13-computational-methods-and-fem#The locking family|The locking family]]
+   - [[continuum-mechanics/13-computational-methods-and-fem#Verification and validation|Verification and validation]]
+   - [[continuum-mechanics/13-computational-methods-and-fem#The other methods|The other methods]]
+   - [[continuum-mechanics/13-computational-methods-and-fem#Nonlinear and dynamic solution|Nonlinear and dynamic solution]]
+   - [[continuum-mechanics/13-computational-methods-and-fem#Where results go wrong|Where results go wrong]]
+   - [[continuum-mechanics/13-computational-methods-and-fem#Tools|Tools]]
+   - [[continuum-mechanics/13-computational-methods-and-fem#The honest note|The honest note]]
+3. **[[finite-element-method/08-fea-of-heat-transfer|Finite element analysis of heat transfer]]** *(Coming soon)*
+4. **[[continuum-mechanics/11-viscous-fluids-and-navier-stokes|Finite element analysis of fluids]]**
+   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The Navier–Stokes equations|The Navier–Stokes equations]]
+   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The convective term|The convective term]]
+   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The Reynolds number|The Reynolds number]]
+   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Boundary conditions|Boundary conditions]]
+   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Boundary layers|Boundary layers]]
+   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Exact solutions|Exact solutions]]
+   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Turbulence|Turbulence]]
+   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Compressible flow|Compressible flow]]
+   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Computational fluid dynamics|Computational fluid dynamics]]
+5. **[[computer-graphics/38-comsol-ink-jet-breakup|Using finite element software]]**
+   - [[computer-graphics/38-comsol-ink-jet-breakup#What this model is|What the ink-jet model is]] *(asked in past papers)*
+   - [[computer-graphics/38-comsol-ink-jet-breakup#Terms used in the model|Terms used in the model]]
+   - [[computer-graphics/38-comsol-ink-jet-breakup#More terms used in the model|More terms used in the model]]
+   - [[computer-graphics/38-comsol-ink-jet-breakup#1. Background to state first|1. Background to state first]]
+   - [[computer-graphics/38-comsol-ink-jet-breakup#2. The step-by-step model build (the answer to write)|The step-by-step model build]] *(asked in past papers)*
+   - [[computer-graphics/38-comsol-ink-jet-breakup#The model build, step 4: the governing equations|The governing equations]] *(asked in past papers)*
+   - [[computer-graphics/38-comsol-ink-jet-breakup#The model build, steps 5–6: materials and boundary conditions|The model build, steps 5–6: materials and boundary conditions]]
+   - [[computer-graphics/38-comsol-ink-jet-breakup#The model build, steps 7–9: initial conditions, mesh and study|The model build, steps 7–9: initial conditions, mesh and study]]
+   - [[computer-graphics/38-comsol-ink-jet-breakup#The model build, steps 10–12: calibrate, post-process and validate|Mesh, study and validation]] *(asked in past papers)*
+   - [[computer-graphics/38-comsol-ink-jet-breakup#3. Extension: charging the droplets|3. Extension: charging the droplets]]
+   - [[computer-graphics/38-comsol-ink-jet-breakup#4. A short model answer for 10 marks|4. A short model answer for 10 marks]]
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet. A topic whose lesson is still *Coming soon* gets its parts listed once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

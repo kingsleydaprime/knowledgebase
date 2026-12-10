@@ -5,9 +5,7 @@ kind: guide
 
 # SSG 529: Systems Animation
 
-**This page lists every topic in SSG 529's course outline, and each topic links to the lesson that teaches it.**
-
-Below the list, each topic has its own section: the sub-topics it is made of, each linked straight to the part of the lesson that teaches it, and the past exam questions on it with worked answers.
+**This page is the contents of SSG 529: every topic in the course outline, the lessons that teach it, and every part of each lesson you read.**
 
 - **Level:** 500 Level, second semester
 - **Units:** 3
@@ -15,27 +13,29 @@ Below the list, each topic has its own section: the sub-topics it is made of, ea
 
 ## Topics
 
-1. [[computer-graphics/27-procedural-modelling|Procedural modelling]]
-2. [[computer-graphics/34-animation-and-simulation|Animation]]
-3. [[systems-simulation/42-animating-simulation-models|Animating systems models]]
-4. [[systems-simulation/43-animation-software|Using animation software]]
-5. [[systems-simulation/44-proof-animation|Proof Animation]]
+Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
-## Animation
-
-What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
-
-- **[[computer-graphics/34-animation-and-simulation#Keyframe animation|Keyframe animation]]**: The animator sets key poses and the computer fills in the frames between them.
-- **[[computer-graphics/34-animation-and-simulation#Skeletal animation|Skeletal animation]]**: A character's mesh is attached to a skeleton of bones, and moving the bones moves the skin.
-- **[[computer-graphics/34-animation-and-simulation#Blend trees, state machines and IK|Blend trees, state machines and IK]]**: Games mix animations and use inverse kinematics to place hands and feet exactly.
-- **[[computer-graphics/34-animation-and-simulation#Rigid body physics|Rigid body physics]]**: Objects that don't bend are moved by forces each frame, using Newton's laws.
-- **[[computer-graphics/34-animation-and-simulation#Collision detection|Collision detection]]**: The simulation finds which objects touch, quickly ruling out pairs that are far apart.
-- **[[computer-graphics/34-animation-and-simulation#Particles|Particles]]**: Smoke, fire and sparks are many small points moved by simple rules.
-
-Quick checks at the end of each lesson: [[computer-graphics/34-animation-and-simulation#Check your understanding|Animation and Simulation]].
+1. **[[computer-graphics/27-procedural-modelling|Procedural modelling]]** *(Coming soon)*
+2. **[[computer-graphics/34-animation-and-simulation|Animation]]**
+   - [[computer-graphics/34-animation-and-simulation#Keyframe animation|Keyframe animation]]
+   - [[computer-graphics/34-animation-and-simulation#Skeletal animation|Skeletal animation]]
+   - [[computer-graphics/34-animation-and-simulation#Dual quaternion skinning|Dual quaternion skinning]]
+   - [[computer-graphics/34-animation-and-simulation#Blend trees, state machines and IK|Blend trees, state machines and IK]]
+   - [[computer-graphics/34-animation-and-simulation#Rigid body physics|Rigid body physics]]
+   - [[computer-graphics/34-animation-and-simulation#Integrators: which to use|Integrators: which to use]]
+   - [[computer-graphics/34-animation-and-simulation#Collision detection|Collision detection]]
+   - [[computer-graphics/34-animation-and-simulation#Constraint solving|Constraint solving]]
+   - [[computer-graphics/34-animation-and-simulation#Deformable simulation|Deformable simulation]]
+   - [[computer-graphics/34-animation-and-simulation#Particles|Particles]]
+   - [[computer-graphics/34-animation-and-simulation#Simulation for robotics and ML|Simulation for robotics and ML]]
+   - [[computer-graphics/34-animation-and-simulation#Practical notes|Practical notes]]
+   - [[computer-graphics/34-animation-and-simulation#More practical notes on animation|More practical notes on animation]]
+3. **[[systems-simulation/42-animating-simulation-models|Animating systems models]]** *(Coming soon)*
+4. **[[systems-simulation/43-animation-software|Using animation software]]** *(Coming soon)*
+5. **[[systems-simulation/44-proof-animation|Proof Animation]]** *(Coming soon)*
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet. The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic marked *not written yet* has no lesson in the vault yet. A topic whose lesson is still *Coming soon* gets its parts listed once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].
