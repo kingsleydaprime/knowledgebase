@@ -70,7 +70,7 @@ Three rules come with partitioning in Postgres, and each changes something:
 
 You can't turn an existing table into a partitioned one in place. But you can make a **new** partitioned table and attach the old one as its first partition, holding everything up to a date, with no copying. The date must be after every row now in the table and every row written until the switch: in December 2026, that's **1 January 2027**.
 
-`api/migrations/016j_outbox_partition_prep.sql`:
+`api/migrations/032_outbox_partition_prep.sql`:
 
 ```sql
 -- migrate: no-transaction
@@ -87,7 +87,7 @@ ALTER TABLE outbox VALIDATE CONSTRAINT outbox_before_2027;
 ## Step 4: the switch, in one short transaction
 <!-- bite: 9ded93cf-5864-4a75-adc5-e0fe5323397e -->
 
-`api/migrations/016k_outbox_partitioned.sql`:
+`api/migrations/033_outbox_partitioned.sql`:
 
 ```sql
 SET lock_timeout = '2s';
@@ -118,7 +118,7 @@ Seeing the moves in order:
 
 Why it's quick: the attach finds the validated check and skips the scan, and it finds indexes on the old table matching the new table's (Splitting Out a Microservice 2's partial index, CQRS 2's history index, and step 3's unique one) and reuses them instead of building new ones. The renames need a brief exclusive lock. **`lock_timeout`** is the safety: if the relay is holding a lock, the migration gives up after 2 seconds instead of queueing every new order behind it. Run it again a moment later.
 
-Every piece of code says `outbox`, and after the renames `outbox` is the partitioned table, so nothing else changes. `016l_event_archive_partitioned.sql` gives `event_archive` the same columns, the same unique `(id, occurred_at)` and `PARTITION BY RANGE (occurred_at)`. If yours already holds rows, convert it with the same three moves.
+Every piece of code says `outbox`, and after the renames `outbox` is the partitioned table, so nothing else changes. `034_event_archive_partitioned.sql` gives `event_archive` the same columns, the same unique `(id, occurred_at)` and `PARTITION BY RANGE (occurred_at)`. If yours already holds rows, convert it with the same three moves.
 
 ## Step 5: months made ahead, months moved on
 <!-- bite: e5b457c8-47f3-4ce6-886b-059597451667 -->
@@ -172,9 +172,9 @@ mama-put/
 ├── DECISIONS.md                         ← partitioned by month in UTC; move after 90 days; archive kept 2 years
 └── api/
     ├── migrations/
-    │   ├── 016j_outbox_partition_prep.sql        ← NEW: unique (id, occurred_at), CHECK before 2027 (no transaction)
-    │   ├── 016k_outbox_partitioned.sql           ← NEW: partitioned outbox, old table attached, Jan and Feb
-    │   └── 016l_event_archive_partitioned.sql    ← NEW: event_archive matches
+    │   ├── 032_outbox_partition_prep.sql        ← NEW: unique (id, occurred_at), CHECK before 2027 (no transaction)
+    │   ├── 033_outbox_partitioned.sql           ← NEW: partitioned outbox, old table attached, Jan and Feb
+    │   └── 034_event_archive_partitioned.sql    ← NEW: event_archive matches
     └── src/jobs/
         └── outbox-months.ts             ← NEW: replaces the monthly copy; makes months ahead, moves old ones
 ```
@@ -224,7 +224,7 @@ Try each one before you open the answer.
    </details>
 
 3. <!-- q: open id="709bac9f" -->
-   Why does migration `016j` add the check `occurred_at < '2027-01-01 00:00+00'` and validate it, before `016k` attaches the old table?
+   Why does migration `032` add the check `occurred_at < '2027-01-01 00:00+00'` and validate it, before `033` attaches the old table?
 
    <details><summary>Answer</summary>
 
@@ -258,7 +258,7 @@ Try each one before you open the answer.
 ## Practice
 <!-- bite: ad01bd2a-af6f-4fec-a213-9dc70ebebd41 -->
 
-1. Write `016j`, `016k` and `016l`, and run them against a copy of your database with the 500,000-order seed (Indexes and Query Plans 1) while k6's smoke test writes orders.
+1. Write `032`, `033` and `034`, and run them against a copy of your database with the 500,000-order seed (Indexes and Query Plans 1) while k6's smoke test writes orders.
 2. Check with `\d+ outbox` in `psql` that the partitions and their ranges are as expected.
 3. Write `outbox-months.ts` with its `Month` helper and a unit test for the month and date arithmetic, including the year changing.
 4. Make a fake old month to move: a partition for March 2026, with a few published events, then run the task and check they're in `event_archive`.

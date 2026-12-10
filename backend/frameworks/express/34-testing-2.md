@@ -209,7 +209,7 @@ mama-put-api/
 ├── .env · .env.example · .gitignore · tsconfig.json
 ├── .env.test                     ← NEW: points at mama_put_test (never your real database)
 ├── package.json                  ← supertest; test, test:integration, test:watch scripts
-├── migrations/   001 … 010
+├── migrations/   001 … 012
 ├── uploads/photos/ · openapi/
 ├── test/
 │   └── integration/

@@ -77,7 +77,7 @@ It goes after `requireMcpUser`, so `res.locals.mcpActor` is set.
 
 **A daily cap on AI orders.** `checkDailyCap` adds up the person's MCP orders today and refuses if a new one would pass 5 orders or ₦20,000. Stored as a counter in the queue Redis, with a key per user per day that expires at midnight. Bayo can raise his own cap in the app's settings, not through the assistant.
 
-**Where each order came from.** `migrations/014_mcp.sql` also adds `orders.placed_via` (`'app'`, `'graphql'`, `'mcp'`) and `orders.placed_by_client` (the OAuth client id). The orders service takes it from the actor. Now support can answer "did I order this?" with "your assistant *Bayo's Assistant* did, at 12:41, after you confirmed".
+**Where each order came from.** `migrations/021_mcp.sql` also adds `orders.placed_via` (`'app'`, `'graphql'`, `'mcp'`) and `orders.placed_by_client` (the OAuth client id). The orders service takes it from the actor. Now support can answer "did I order this?" with "your assistant *Bayo's Assistant* did, at 12:41, after you confirmed".
 
 **Log every tool call**: who, which client, which tool, how long, and the result (`ok`, or the error code). Not the full arguments and results: they may hold personal data, and Observability 1's logs are read by many people. Ids and codes are enough to trace what happened.
 
@@ -115,8 +115,8 @@ The in-memory client from Building an MCP Server 2 still works, with a fake acto
 mama-put-api/
 ├── .env.example                  ← NEW: AUTH_ISSUER, AUTH_JWKS_URL, MCP_RESOURCE_URL
 ├── migrations/
-│   ├── 001 … 013
-│   └── 014_mcp.sql               ← NEW: users.external_subject; orders.placed_via, orders.placed_by_client
+│   ├── 001 … 020
+│   └── 021_mcp.sql               ← NEW: users.external_subject; orders.placed_via, orders.placed_by_client
 └── src/
     ├── app.ts                    ← /.well-known/oauth-protected-resource; /mcp behind requireMcpUser and two limits
     ├── mcp/

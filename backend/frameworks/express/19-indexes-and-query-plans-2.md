@@ -104,7 +104,7 @@ Two rules for those files:
 1. **One statement per file.** When `pg` sends text with several statements and no parameters, Postgres runs them all inside one hidden transaction, and `CONCURRENTLY` refuses that too.
 2. **If it fails, check for an invalid index before running it again.** The name isn't recorded, so the runner will try again, and `CREATE INDEX` will complain that the name already exists. Find leftovers with `SELECT indexrelid::regclass FROM pg_index WHERE NOT indisvalid;`, drop them with `DROP INDEX CONCURRENTLY`, then rerun.
 
-Now the migration itself, `migrations/004a_orders_created_index.sql`. The `a` makes it sort after Pagination, Filtering, Searching, Sorting and Field Selection 2's `004_` and before the `005_` that comes in Versioning 1:
+Now the migration itself, `migrations/005_orders_created_index.sql`, the next number after Pagination, Filtering, Searching, Sorting and Field Selection 2's `004_`:
 
 ```sql
 -- migrate: no-transaction
@@ -137,7 +137,7 @@ Before dropping an index that looks unused, three checks:
 2. **Does it enforce a rule?** A primary key or `UNIQUE` index stops bad data even if no query ever reads it. Never drop those for being "unused".
 3. **Will the table grow?** Mama's menu won't reach thousands of dishes. If it did, the planner would start using the index, and you'd add it back.
 
-`dishes_price_idx` passes all three. `migrations/004b_drop_dishes_price_index.sql`:
+`dishes_price_idx` passes all three. `migrations/006_drop_dishes_price_index.sql`:
 
 ```sql
 -- migrate: no-transaction
@@ -207,8 +207,8 @@ How `%egusi%` finds "Pounded yam and egusi" through trigrams.
 ```text
 mama-put-api/
 ├── migrations/
-│   ├── 004a_orders_created_index.sql       ← NEW: CREATE INDEX CONCURRENTLY (created_at, id)
-│   └── 004b_drop_dishes_price_index.sql    ← NEW: DROP INDEX CONCURRENTLY, unused on 50 dishes
+│   ├── 005_orders_created_index.sql       ← NEW: CREATE INDEX CONCURRENTLY (created_at, id)
+│   └── 006_drop_dishes_price_index.sql    ← NEW: DROP INDEX CONCURRENTLY, unused on 50 dishes
 ├── scripts/
 │   └── seed-orders.sql
 └── src/
@@ -243,7 +243,7 @@ Try each one before you open the answer.
    </details>
 
 2. <!-- q: mcq id="c57f1953" -->
-   Why does the runner need the `-- migrate: no-transaction` marker for `004a_orders_created_index.sql`?
+   Why does the runner need the `-- migrate: no-transaction` marker for `005_orders_created_index.sql`?
 
    - [x] `CREATE INDEX CONCURRENTLY` can't run inside a transaction, and the runner wraps every other file in one
    - [ ] Indexes are never part of migrations
@@ -300,8 +300,8 @@ Try each one before you open the answer.
 ## Practice
 <!-- bite: c85773c4-1257-48b4-b55e-85a764fb9e06 -->
 
-1. Change the runner, and run `004a` and `004b`. Check with `\d orders` and `\d dishes` that the right indexes are there and none is invalid.
-2. While `004a` runs on the seeded table, insert orders straight into the table from a second `psql` (the app would answer `kitchen-full` while the seed is in): `INSERT INTO orders (dish_id, quantity, total_naira) VALUES (1, 1, 1500);` a few times. Then do the same during a plain `CREATE INDEX` inside `BEGIN ... ROLLBACK`, and watch them wait.
+1. Change the runner, and run `005` and `006`. Check with `\d orders` and `\d dishes` that the right indexes are there and none is invalid.
+2. While `005` runs on the seeded table, insert orders straight into the table from a second `psql` (the app would answer `kitchen-full` while the seed is in): `INSERT INTO orders (dish_id, quantity, total_naira) VALUES (1, 1, 1500);` a few times. Then do the same during a plain `CREATE INDEX` inside `BEGIN ... ROLLBACK`, and watch them wait.
 3. Look at `pg_stat_user_indexes` after browsing the menu and the kitchen pages, and write down which indexes were used.
 4. Try the trigram index inside `BEGIN ... ROLLBACK` with `enable_seqscan = off`, and read its plan.
 

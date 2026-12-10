@@ -149,7 +149,7 @@ Scenarios: **ask for several password-reset links**, and **open an expired reset
 
 ![Ada asks for reset links at 12:00, 12:05, 12:10 and 12:15: the 12:00 link clicked at 12:12 is replaced; the 12:10 link works at 12:20 and has expired at 12:45; the fourth request in an hour gets the same answer but sends nothing](../../images/ex-reset-rules.svg)
 
-`api/migrations/016h_password_resets.sql`:
+`api/migrations/030_password_resets.sql`:
 
 ```sql
 CREATE TABLE password_resets (
@@ -228,7 +228,7 @@ The token version, and what it changes about a copied token.
 ## Step 8: the token version
 <!-- bite: 016e1726-1180-49b4-9fdf-481a4ca01342 -->
 
-`016i_token_version_and_deletion.sql` adds `users.token_version integer NOT NULL DEFAULT 1` and `users.deleted_at timestamptz`. Then:
+`031_token_version_and_deletion.sql` adds `users.token_version integer NOT NULL DEFAULT 1` and `users.deleted_at timestamptz`. Then:
 
 1. **Access tokens carry it**: `new SignJWT({ role: user.role, tv: user.tokenVersion })`.
 2. **Logout, a password reset, a password change, a role change and deletion** all run `UPDATE users SET token_version = token_version + 1` in their transaction, and after commit set the cached copy: `SET tv:<userId> <new version> EX 900` in the queue Redis.
@@ -284,7 +284,7 @@ mama-put/
 ├── proto/                               ← IssueResetLink
 ├── contracts/events.ts                  ← password.reset-requested (id only), customer.deleted
 ├── api/
-│   ├── migrations/016h_password_resets.sql · 016i_token_version_and_deletion.sql   ← NEW
+│   ├── migrations/030_password_resets.sql · 031_token_version_and_deletion.sql   ← NEW
 │   └── src/
 │       ├── auth/                        ← per-email login count, reset routes and job, tv in tokens and checked
 │       ├── me/me.routes.ts              ← NEW: DELETE /v2/me
@@ -376,8 +376,8 @@ Try each one before you open the answer.
 
 1. Create the `scenarios/` workspace, `newCustomer`, the `expect` helpers and the `file` email channel.
 2. Write the signup race and the guessing scenario, then the per-email count in the auth service.
-3. Build password reset: `016h`, the routes, the job, `IssueResetLink` with its scope, the urgent template. Then its two scenarios.
-4. Add the token version (`016i`, the claim, the Redis check in the API and the gateway), `no-store`, `DELETE /v2/me`, and the OpenAPI walk for signed-out access.
+3. Build password reset: `030`, the routes, the job, `IssueResetLink` with its scope, the urgent template. Then its two scenarios.
+4. Add the token version (`031`, the claim, the Redis check in the API and the gateway), `no-store`, `DELETE /v2/me`, and the OpenAPI walk for signed-out access.
 
 **Done when** `npm test -w scenarios` runs all seven account scenarios against the running system and they pass; reading the message file shows reset links only for real accounts, never more than 3 an hour; grepping the outbox, the stream and every log for a token from a delivered link finds nothing; and a token copied before logout gets `401 session-ended` straight after.
 

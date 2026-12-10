@@ -228,10 +228,10 @@ mama-put-api/
 ├── .env                          ← now also JWT_SECRET
 ├── .env.example  ·  .gitignore  ·  package.json (argon2, jose)  ·  tsconfig.json
 ├── migrations/
-│   ├── 001 … 005
-│   ├── 006_create_users.sql            ← NEW: users, roles, unique lower(email)
-│   ├── 007_create_refresh_tokens.sql   ← NEW: hashed, expiring, single-use refresh tokens
-│   └── 008_orders_belong_to_customers.sql ← NEW: orders.customer_id
+│   ├── 001 … 007
+│   ├── 008_create_users.sql            ← NEW: users, roles, unique lower(email)
+│   ├── 009_create_refresh_tokens.sql   ← NEW: hashed, expiring, single-use refresh tokens
+│   └── 010_orders_belong_to_customers.sql ← NEW: orders.customer_id
 ├── openapi/      v1.json · v2.json (regenerate: auth routes and bearer security added)
 └── src/
     ├── server.ts                 ← builds tokens, hasher, dummy hash, auth service, authenticate

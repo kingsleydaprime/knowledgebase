@@ -223,8 +223,8 @@ The rest of the TypeScript this lesson used.
 mama-put-api/
 ├── .env · .env.example · .gitignore · package.json · tsconfig.json
 ├── migrations/
-│   ├── 001 … 009
-│   └── 010_idempotency.sql       ← NEW: idempotency_keys; orders.idempotency_key, unique per customer
+│   ├── 001 … 011
+│   └── 012_idempotency.sql       ← NEW: idempotency_keys; orders.idempotency_key, unique per customer
 ├── uploads/photos/
 ├── openapi/      v1.json · v2.json (Idempotency-Key header on POST /orders; 409 and 422 documented)
 └── src/

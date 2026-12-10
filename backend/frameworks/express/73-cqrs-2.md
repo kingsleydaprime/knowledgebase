@@ -61,7 +61,7 @@ Back to the kitchen whiteboard and the order book.
 
 Splitting Out a Microservice 2's outbox marks rows published; it never deletes them. So every event Mama Put has ever published is a row in Postgres, with its type, version, data and `occurred_at`. That's the history, and Message Brokers 2 said so when it chose to stay on Redis Streams: we don't need Kafka's retention because we already have this.
 
-Two changes make it a proper history. `api/migrations/016e_event_history.sql`:
+Two changes make it a proper history. `api/migrations/027_event_history.sql`:
 
 ```sql
 CREATE INDEX outbox_history_idx ON outbox (occurred_at, id);
@@ -214,9 +214,9 @@ mama-put/
 ├── DECISIONS.md                          ← outbox keeps 90 days, then event_archive
 └── api/
     ├── migrations/
-    │   ├── 016e_event_history.sql        ← NEW: history index, event_archive
-    │   ├── 016f_kitchen_dish_orders.sql  ← NEW: one row per order's contribution
-    │   └── 016g_kitchen_board_v2.sql     ← NEW: split to-cook columns; the kitchen_board_live view
+    │   ├── 027_event_history.sql        ← NEW: history index, event_archive
+    │   ├── 028_kitchen_dish_orders.sql  ← NEW: one row per order's contribution
+    │   └── 029_kitchen_board_v2.sql     ← NEW: split to-cook columns; the kitchen_board_live view
     ├── scripts/
     │   └── replay-board.ts               ← NEW: replay(pool, project, since), cursor pages of 500
     └── src/
@@ -307,7 +307,7 @@ Try each one before you open the answer.
 ## Practice
 <!-- bite: 2f44fe06-fdba-492e-8bcd-97718c36f430 -->
 
-1. Add `016e`, and the monthly job that moves outbox rows older than 90 days into `event_archive`.
+1. Add `027`, and the monthly job that moves outbox rows older than 90 days into `event_archive`.
 2. Write `replay`, break the projector on purpose (drop `order.cancelled` from `factsOf`), cancel three delivery orders, fix it, and replay.
 3. Build `kitchen_dish_orders`, its projector and the panel route, starting live first and then replaying today.
 4. Do the blue-green change to split "to cook", with the view, the drift check before the swap, and the old group destroyed after.

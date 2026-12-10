@@ -102,7 +102,7 @@ router.post("/:id/photo", requirePermission("menu:write"), photoUpload, async (r
 });
 ```
 
-(`photosFolder` is `new URL("../../uploads/photos/", import.meta.url)`, built in `server.ts` and passed to the router through `deps` like everything else. `menuService.setPhoto` stores the file name in a new `photo` column on `dishes`, from migration 009.)
+(`photosFolder` is `new URL("../../uploads/photos/", import.meta.url)`, built in `server.ts` and passed to the router through `deps` like everything else. `menuService.setPhoto` stores the file name in a new `photo` column on `dishes`, from migration 011.)
 
 Each line stops a real attack:
 
@@ -164,8 +164,8 @@ mama-put-api/
 ├── .env · .env.example · .gitignore · tsconfig.json
 ├── package.json                  ← helmet, cors, express-rate-limit, multer, file-type
 ├── migrations/
-│   ├── 001 … 008
-│   └── 009_dish_photos.sql       ← NEW: dishes.photo text (the file name)
+│   ├── 001 … 010
+│   └── 011_dish_photos.sql       ← NEW: dishes.photo text (the file name)
 ├── uploads/
 │   └── photos/                   ← NEW: uploaded photos (git-ignored; object storage later)
 ├── openapi/      v1.json · v2.json (429, 413 and the photo upload documented)

@@ -51,7 +51,7 @@ Crash between the two lines, and the order is paid but nobody ever hears about i
 
 The **outbox** fixes it by writing the event to **Postgres**, in the **same transaction** as the change:
 
-`api/migrations/015_outbox.sql`:
+`api/migrations/022_outbox.sql`:
 
 ```sql
 CREATE TABLE outbox (
@@ -182,8 +182,8 @@ One reliable source of "what happened", many readers.
 ```text
 mama-put/
 └── api/
-    ├── migrations/   001 … 014
-    │   └── 015_outbox.sql                ← NEW
+    ├── migrations/   001 … 021
+    │   └── 022_outbox.sql                ← NEW
     └── src/
         ├── events/
         │   ├── outbox.ts                 ← NEW: addToOutbox(tx, ...)
@@ -273,7 +273,7 @@ Try each one before you open the answer.
 ## Practice
 <!-- bite: 806e63b6-5c9b-4fcd-9188-bb2c01b13577 -->
 
-1. Add the `015_outbox.sql` migration and `addToOutbox`, and write `order.paid` from `markSucceeded` inside its transaction.
+1. Add the `022_outbox.sql` migration and `addToOutbox`, and write `order.paid` from `markSucceeded` inside its transaction.
 2. Add `addToOutbox` to `updateStatus` (`order.ready`, `order.collected`) and `place` (`order.placed`), each inside its transaction.
 3. Start the relay in the worker, and watch events arrive with `redis-cli XRANGE events:orders - +`.
 

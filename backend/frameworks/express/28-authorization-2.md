@@ -197,7 +197,7 @@ Same route, same data, different view. It's the policy again, deciding at the ed
 ```text
 mama-put-api/
 ├── .env · .env.example · .gitignore · package.json · tsconfig.json
-├── migrations/   001 … 008
+├── migrations/   001 … 010
 ├── openapi/      v1.json · v2.json (403s and 404s documented per route)
 └── src/
     ├── server.ts · app.ts

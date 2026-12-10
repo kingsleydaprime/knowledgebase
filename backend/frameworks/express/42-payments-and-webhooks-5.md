@@ -186,7 +186,7 @@ const stuck = await refunds.sendingOlderThan("1 hour");         // refunds with 
 ## Step 5: the report
 <!-- bite: a315e903-c36d-4685-ad68-3cf082792155 -->
 
-`migrations/013c_reconciliation_reports.sql`:
+`migrations/018_reconciliation_reports.sql`:
 
 ```sql
 CREATE TABLE reconciliation_reports (
@@ -264,7 +264,7 @@ Add one admin route, `GET /v2/admin/reconciliations/:day`, that returns the save
 ```text
 mama-put-api/
 ├── migrations/
-│   └── 013c_reconciliation_reports.sql ← NEW: one report per Lagos day
+│   └── 018_reconciliation_reports.sql ← NEW: one report per Lagos day
 └── src/
     ├── payments/
     │   ├── paystack.ts           ← listSuccessful: an async generator over pages

@@ -107,7 +107,7 @@ A few ids from the sequence, and the codes they become.
 ## Step 3: the table
 <!-- bite: 252ff367-b3aa-4ebc-b111-6ff10cdbb995 -->
 
-`migrations/013d_links.sql`:
+`migrations/019_links.sql`:
 
 ```sql
 -- Start at 62^3, so every code has at least 4 characters and the first links don't say "we have made 3".
@@ -265,7 +265,7 @@ Every answer `GET /l/:code` can give.
 mama-put-api/
 ├── .env · .env.example           ← NEW: LINK_HOSTS
 ├── migrations/
-│   └── 013d_links.sql            ← NEW: link_ids sequence from 238328, links
+│   └── 019_links.sql            ← NEW: link_ids sequence from 238328, links
 └── src/
     ├── app.ts                    ← GET /l/:code, outside the versions
     ├── links/

@@ -179,7 +179,7 @@ Every check here stops a real attack:
 5. **Expiry** is checked by `jwtVerify` automatically.
 6. **The user still exists and isn't disabled.** A valid token for a deleted account must not work.
 
-`findByExternalSubject` looks up the user by the authorization server's id for them (`sub`), stored in a new column, `users.external_subject`, from `migrations/014_mcp.sql`. The link is made when the user first logs in through the authorization server. If you link by email instead, only do it when the token says the email is **verified**; otherwise anyone who signs up there with Bayo's email address becomes Bayo here.
+`findByExternalSubject` looks up the user by the authorization server's id for them (`sub`), stored in a new column, `users.external_subject`, from `migrations/021_mcp.sql`. The link is made when the user first logs in through the authorization server. If you link by email instead, only do it when the token says the email is **verified**; otherwise anyone who signs up there with Bayo's email address becomes Bayo here.
 
 **And one rule the MCP spec states outright: never pass this token on.** If a tool needs to call another API (say, the notifications service in Splitting Out a Microservice 3), it uses *our* credentials for that service (Calling Other Services Safely 3), never Bayo's MCP token. A token passed along lets every service it touches act as Bayo anywhere the token works, and loses the "who is this for" check.
 

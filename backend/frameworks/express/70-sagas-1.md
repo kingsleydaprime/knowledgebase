@@ -96,7 +96,7 @@ The same delivery flow, run two ways.
 ## Step 3: delivery orders
 <!-- bite: 10f7e19d-da43-464e-9775-ed5c2ca1e564 -->
 
-First, the data. `api/migrations/016a_delivery.sql`:
+First, the data. `api/migrations/023_delivery.sql`:
 
 ```sql
 ALTER TABLE orders ADD COLUMN fulfilment text NOT NULL DEFAULT 'pickup'
@@ -110,14 +110,14 @@ ALTER TABLE orders ADD CONSTRAINT orders_status_check
   CHECK (status IN ('awaiting-rider', 'pending', 'ready', 'collected', 'cancelled'));
 ```
 
-Two new statuses. **`awaiting-rider`**: paid, plates counted against the kitchen's 30-plate limit, but not to be cooked yet. **`cancelled`**: undone by part 2's compensations. (The `016a_` name sits after Splitting Out a Microservice 2's `015`, like Batch A's `004a`; the subject is renumbered once at the end.)
+Two new statuses. **`awaiting-rider`**: paid, plates counted against the kitchen's 30-plate limit, but not to be cooked yet. **`cancelled`**: undone by part 2's compensations.
 
 `POST /v2/orders` takes `{ "fulfilment": "delivery", "deliveryAddress": "..." }`. The address is personal data: it stays in the API's database, goes to Okada Riders in the booking (they need it), and never goes into an event.
 
 ## Step 3: the saga's notebook
 <!-- bite: 22020c30-a8ef-433e-b18c-1de5209bb24c -->
 
-`016b_delivery_sagas.sql`:
+`024_delivery_sagas.sql`:
 
 ```sql
 CREATE TABLE delivery_sagas (
@@ -342,8 +342,8 @@ Ada's delivery order, all the way.
 mama-put/
 └── api/
     ├── migrations/
-    │   ├── 016a_delivery.sql             ← NEW: fulfilment, delivery_address, awaiting-rider and cancelled
-    │   └── 016b_delivery_sagas.sql       ← NEW: delivery_sagas, delivery_saga_log, saga_commands
+    │   ├── 023_delivery.sql             ← NEW: fulfilment, delivery_address, awaiting-rider and cancelled
+    │   └── 024_delivery_sagas.sql       ← NEW: delivery_sagas, delivery_saga_log, saga_commands
     └── src/
         ├── delivery/
         │   ├── decide.ts                 ← NEW: the pure state machine
@@ -435,7 +435,7 @@ Try each one before you open the answer.
 ## Practice
 <!-- bite: 13f0c461-8055-4f45-90cc-ba37dcd2c269 -->
 
-1. Add `016a` and `016b`, and `fulfilment` and `deliveryAddress` to `POST /v2/orders`.
+1. Add `023` and `024`, and `fulfilment` and `deliveryAddress` to `POST /v2/orders`.
 2. Write `decide` for the happy path, with a table test of at least 8 cases, including ignored ones.
 3. Write `applyEvent`, the command runner, and the four happy-path commands.
 4. Write a fake Okada Riders (a small Express app on another port) that accepts a booking and, a few seconds later, sends signed `booking.confirmed`, `booking.picked_up` and `booking.delivered` webhooks.

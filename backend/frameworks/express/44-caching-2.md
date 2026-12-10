@@ -163,7 +163,7 @@ it("shows the new price straight after staff change it", async () => {
 mama-put-api/
 ├── .env · .env.example           ← NEW: CACHE_REDIS_URL (port 6380)
 ├── package.json                  ← NEW: rate-limit-redis
-├── migrations/   001 … 013
+├── migrations/   001 … 018
 ├── uploads/photos/ · openapi/ · test/integration/
 └── src/
     ├── server.ts                 ← builds the cache and passes the queue Redis to the rate limits

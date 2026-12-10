@@ -299,7 +299,7 @@ if (status === "ready" && !order.paidAt) {
 ```text
 mama-put-api/
 ├── migrations/
-│   └── 012_webhooks.sql          ← NEW: webhook_events_received (and webhook_deliveries, for part 3)
+│   └── 014_webhooks.sql          ← NEW: webhook_events_received (and webhook_deliveries, for part 3)
 ├── test/integration/             ← + two webhooks at once settle one payment
 └── src/
     ├── app.ts                    ← /webhooks/paystack mounted BEFORE express.json and the rate limit

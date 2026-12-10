@@ -85,7 +85,7 @@ The whole journey of one payment, numbered. This part builds steps 1 to 3; part 
 ## Step 2: the tables
 <!-- bite: 37fe285f-fb76-4b7f-b270-71bb7fd09512 -->
 
-`migrations/011_payments.sql`:
+`migrations/013_payments.sql`:
 
 ```sql
 CREATE TABLE payments (
@@ -108,7 +108,7 @@ Why a separate `payments` table, instead of a `paid` column on the order? Becaus
 
 `amount_kobo` is copied onto the payment when it starts. That's the amount we *asked* for, and later we'll check Paystack collected exactly that.
 
-`migrations/012_webhooks.sql`:
+`migrations/014_webhooks.sql`:
 
 ```sql
 -- Webhooks we've received and finished handling.
@@ -435,7 +435,7 @@ The rest of the TypeScript this lesson used.
 mama-put-api/
 ├── .env · .env.example           ← NEW settings: PAYSTACK_SECRET_KEY, PUBLIC_URL
 ├── migrations/
-│   └── 011_payments.sql          ← NEW: payments (one row per attempt), orders.paid_at
+│   └── 013_payments.sql          ← NEW: payments (one row per attempt), orders.paid_at
 └── src/
     ├── api.ts                    ← mounts the payments routes in each version
     ├── payments/

@@ -56,7 +56,7 @@ At the end of the day she adds every line. Money that went in has to equal money
 ## Step 1: the tables
 <!-- bite: dcb04425-0753-4aba-9726-662e261f91e6 -->
 
-`migrations/013b_ledger_and_refunds.sql`:
+`migrations/017_ledger_and_refunds.sql`:
 
 ```sql
 CREATE TABLE ledger_movements (
@@ -387,7 +387,7 @@ If that ever returns a row, money was created or lost by a bug. Stop and look. P
 ```text
 mama-put-api/
 ├── migrations/
-│   └── 013b_ledger_and_refunds.sql ← NEW: ledger_movements, ledger_entries, refunds, payments.fees_kobo
+│   └── 017_ledger_and_refunds.sql ← NEW: ledger_movements, ledger_entries, refunds, payments.fees_kobo
 └── src/
     ├── ledger/
     │   └── ledger.ts             ← NEW: post(): refuses unbalanced movements, posts each reference once

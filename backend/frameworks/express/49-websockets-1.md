@@ -52,7 +52,7 @@ A WebSocket is the phone call itself. Once Tunde answers, either of them can spe
 ## Step 1: riders and chats
 <!-- bite: a29ff4f9-a1fb-40aa-991d-eec4e5517073 -->
 
-`migrations/013e_riders_and_chat.sql`:
+`migrations/020_riders_and_chat.sql`:
 
 ```sql
 ALTER TABLE users DROP CONSTRAINT users_role_check;
@@ -315,7 +315,7 @@ wss.on("close", () => clearInterval(timer));
 mama-put-api/
 ├── package.json                  ← NEW: ws, @types/ws
 ├── migrations/
-│   └── 013e_riders_and_chat.sql  ← NEW: rider role, orders.rider_id, chats, chat_messages
+│   └── 020_riders_and_chat.sql  ← NEW: rider role, orders.rider_id, chats, chat_messages
 └── src/
     ├── server.ts                 ← attachChat(server, ...)
     ├── chat/

@@ -65,7 +65,7 @@ The whiteboard is always a few seconds behind the book. Nobody minds. And if the
 ## Step 1: the board's table
 <!-- bite: 434dd80a-688e-4031-bfd8-d282d160ce6b -->
 
-The read model is a table in the API's own database. CQRS doesn't need a separate database; it needs a separate **shape**, written by one thing only. `api/migrations/016d_kitchen_board.sql`:
+The read model is a table in the API's own database. CQRS doesn't need a separate database; it needs a separate **shape**, written by one thing only. `api/migrations/026_kitchen_board.sql`:
 
 ```sql
 CREATE TABLE kitchen_board (
@@ -103,7 +103,7 @@ Commands on one side, the board on the other, and events in between.
 
 The projector has only events to go on. So every event about an order must carry what the board needs, and the order's **version**.
 
-The version is new: `016d` also adds `ALTER TABLE orders ADD COLUMN version integer NOT NULL DEFAULT 1, ADD COLUMN updated_at timestamptz NOT NULL DEFAULT now()`, and every statement that changes an order now says `version = version + 1, updated_at = now()` and `RETURNING version`. Every event about the order is written in the same transaction (the outbox rule from Splitting Out a Microservice 2) and carries the version from that `RETURNING`.
+The version is new: `026` also adds `ALTER TABLE orders ADD COLUMN version integer NOT NULL DEFAULT 1, ADD COLUMN updated_at timestamptz NOT NULL DEFAULT now()`, and every statement that changes an order now says `version = version + 1, updated_at = now()` and `RETURNING version`. Every event about the order is written in the same transaction (the outbox rule from Splitting Out a Microservice 2) and carries the version from that `RETURNING`.
 
 In `contracts/events.ts`, the order events share one part, added to each as optional fields (adding fields is a safe change, Splitting Out a Microservice 1):
 
@@ -238,7 +238,7 @@ mama-put/
 ├── contracts/events.ts                   ← OrderFacts in every order event; DeliveryBookedV1 with rider and ETA
 └── api/
     ├── migrations/
-    │   └── 016d_kitchen_board.sql        ← NEW: kitchen_board, orders.version and updated_at
+    │   └── 026_kitchen_board.sql        ← NEW: kitchen_board, orders.version and updated_at
     └── src/
         ├── orders/                       ← every change bumps version; answers carry it
         ├── delivery/commands.ts          ← start-cooking writes delivery.booked with the version
@@ -327,7 +327,7 @@ Try each one before you open the answer.
 ## Practice
 <!-- bite: c35815d9-ac5d-46f3-abc4-2f5f82e7854d -->
 
-1. Add `016d`, make every change to an order bump `version`, and put `OrderFacts` on every order event.
+1. Add `026`, make every change to an order bump `version`, and put `OrderFacts` on every order event.
 2. Move `delivery.booked` into `start-cooking`'s transaction, with the rider's first name and ETA.
 3. Write the projector, the upsert, and Real-time Updates 1's stream reading from `kitchen_board`.
 4. Make `POST /v2/orders/:id/ready` answer with the version, and the tablet ignore older announcements for that card.

@@ -316,7 +316,7 @@ The rest of the TypeScript this lesson used.
 mama-put-api/
 ├── .env  ·  .env.example  ·  .gitignore  ·  tsconfig.json
 ├── package.json                  ← swagger-ui-express added; new "openapi" script
-├── migrations/   001 … 005
+├── migrations/   001 … 007
 ├── openapi/
 │   ├── v1.json                   ← NEW: generated, committed, reviewed in diffs
 │   └── v2.json                   ← NEW

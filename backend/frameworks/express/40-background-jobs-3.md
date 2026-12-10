@@ -110,7 +110,7 @@ The same pattern in three places.
 
 BullMQ's job id stops the same job being *queued* twice. It can't stop a job being *run* twice, after a stall or a crash. So the run itself must be claimed somewhere that never forgets: Postgres.
 
-`migrations/013a_scheduled_runs.sql`:
+`migrations/016_scheduled_runs.sql`:
 
 ```sql
 CREATE TABLE scheduled_runs (
@@ -127,7 +127,6 @@ CREATE TABLE scheduled_runs (
 
 The primary key is `(task, slot)`, so a slot can only ever have one row. That row is Mama's page in the book: started, by whom, until when, and whether it's finished. It's also the history: "did the 7 December summary go out, and when?" is now a query.
 
-(The `013a_` name sits between lessons 18 and 24's `014`, like Batch A's `004a`. The whole subject is renumbered once at the end.)
 
 ## Step 3: claiming a slot
 <!-- bite: 5f3d9c61-edc4-450d-91f5-a491b1f09d9f -->
@@ -330,7 +329,7 @@ If `daily-summary`'s last finished slot is two days old, something is wrong. [[b
 ```text
 mama-put-api/
 ├── migrations/
-│   └── 013a_scheduled_runs.sql   ← NEW: one row per (task, slot), with a lease
+│   └── 016_scheduled_runs.sql   ← NEW: one row per (task, slot), with a lease
 └── src/
     ├── worker.ts                 ← applySchedules, then plans once at start-up
     ├── jobs/
@@ -431,7 +430,7 @@ Try each one before you open the answer.
 ## Practice
 <!-- bite: 6c64bbd0-a009-425f-b32d-2b3d0f273450 -->
 
-1. Add `013a_scheduled_runs.sql`, `runs.ts` and `schedules.ts`, and give every clock schedule `tz: "Africa/Lagos"`.
+1. Add `016_scheduled_runs.sql`, `runs.ts` and `schedules.ts`, and give every clock schedule `tz: "Africa/Lagos"`.
 2. Write `sendDailySummary` and the planner, and call the planner once at worker start-up.
 3. Stop the worker, insert finished rows for every day except two of the last seven, then start it again.
 

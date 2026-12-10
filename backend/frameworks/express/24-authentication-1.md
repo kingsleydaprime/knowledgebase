@@ -131,7 +131,7 @@ Mama Put's main client is a **phone app**, and we'll soon have more than one ser
 ## Step 3: the tables
 <!-- bite: 43e445cd-4969-408a-acba-63336b946204 -->
 
-`migrations/006_create_users.sql`:
+`migrations/008_create_users.sql`:
 
 ```sql
 CREATE TABLE users (
@@ -148,7 +148,7 @@ CREATE UNIQUE INDEX users_email_idx ON users (lower(email));
 
 The unique index is on `lower(email)`, so `Ada@Example.com` and `ada@example.com` can't be two accounts.
 
-`migrations/007_create_refresh_tokens.sql`:
+`migrations/009_create_refresh_tokens.sql`:
 
 ```sql
 CREATE TABLE refresh_tokens (
@@ -162,7 +162,7 @@ CREATE TABLE refresh_tokens (
 );
 ```
 
-`migrations/008_orders_belong_to_customers.sql`:
+`migrations/010_orders_belong_to_customers.sql`:
 
 ```sql
 ALTER TABLE orders ADD COLUMN customer_id bigint REFERENCES users (id);
@@ -180,10 +180,10 @@ Notice `refresh_tokens` stores a **hash** of the token too, not the token. If th
 mama-put-api/
 ├── package.json                  ← argon2 and jose added
 ├── migrations/
-│   ├── 001 … 005
-│   ├── 006_create_users.sql            ← NEW: users, roles, unique lower(email)
-│   ├── 007_create_refresh_tokens.sql   ← NEW: hashed, expiring, single-use refresh tokens
-│   └── 008_orders_belong_to_customers.sql ← NEW: orders.customer_id
+│   ├── 001 … 007
+│   ├── 008_create_users.sql            ← NEW: users, roles, unique lower(email)
+│   ├── 009_create_refresh_tokens.sql   ← NEW: hashed, expiring, single-use refresh tokens
+│   └── 010_orders_belong_to_customers.sql ← NEW: orders.customer_id
 └── src/
     └── auth/
         └── password.ts           ← NEW: argon2id hasher

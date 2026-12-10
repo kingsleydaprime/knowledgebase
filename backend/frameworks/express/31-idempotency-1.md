@@ -103,7 +103,7 @@ Here is Ada's tunnel again, with a key. The second request does no work at all.
 ## Step 3: the table
 <!-- bite: a2a5fd64-c95c-4384-b113-422a01704de3 -->
 
-`migrations/010_idempotency.sql`:
+`migrations/012_idempotency.sql`:
 
 ```sql
 CREATE TABLE idempotency_keys (
@@ -205,7 +205,7 @@ The heart of it is `claim`, and it's the same trick you've now seen twice (the l
 ```text
 mama-put-api/
 ├── migrations/
-│   └── 010_idempotency.sql       ← NEW: idempotency_keys; orders.idempotency_key, unique per customer
+│   └── 012_idempotency.sql       ← NEW: idempotency_keys; orders.idempotency_key, unique per customer
 └── src/
     └── shared/
         └── idempotency.store.ts  ← NEW: claim (INSERT … ON CONFLICT DO NOTHING), complete, release
@@ -284,7 +284,7 @@ Try each one before you open the answer.
 ## Practice
 <!-- bite: 58bd4b46-42b3-453c-9bfd-152151074ce4 -->
 
-1. Run `npm run migrate` to apply `010`.
+1. Run `npm run migrate` to apply `012`.
 2. In a scratch file, call the store's `claim` twice in a row with the same user and key, then once with a different user and the same key, and print each result.
 
 **Done when** the first claim says `claimed`, the second says `existing` (in progress), and the different user's claim says `claimed` too.

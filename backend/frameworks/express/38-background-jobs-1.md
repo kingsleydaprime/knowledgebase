@@ -242,7 +242,7 @@ export async function sendReceipt(
 }
 ```
 
-(`receiptDetails` joins payments, orders and users to get what the email needs. `markReceiptSent` sets a new column, `payments.receipt_sent_at`, from `migrations/013_job_bookkeeping.sql`, which also adds `dishes.thumbnail`. The `Mailer` is a type with one method, `send`; in development it just prints the email to the terminal, and in production it calls whichever email service Mama picks.)
+(`receiptDetails` joins payments, orders and users to get what the email needs. `markReceiptSent` sets a new column, `payments.receipt_sent_at`, from `migrations/015_job_bookkeeping.sql`, which also adds `dishes.thumbnail`. The `Mailer` is a type with one method, `send`; in development it just prints the email to the terminal, and in production it calls whichever email service Mama picks.)
 
 Now the question you must ask of **every** job: *what if it runs twice?*
 

@@ -171,7 +171,7 @@ The layers from this step, from the first call to the money.
 ```text
 mama-put-api/
 ├── migrations/
-│   └── 014_mcp.sql               ← NEW: users.external_subject; orders.placed_via, orders.placed_by_client
+│   └── 021_mcp.sql               ← NEW: users.external_subject; orders.placed_via, orders.placed_by_client
 └── src/
     ├── mcp/
     │   ├── quotes.ts             ← NEW: save (5 min) and take (GETDEL, per user) in the queue Redis
@@ -249,7 +249,7 @@ Try each one before you open the answer.
 ## Practice
 <!-- bite: 7dce5399-18b7-423d-b127-ab9e8c5272f7 -->
 
-1. Write `014_mcp.sql` and `quotes.ts`, and the cancel-unpaid-orders maintenance job (every 5 minutes, cancel orders unpaid after 30, return their portions in the same transaction).
+1. Write `021_mcp.sql` and `quotes.ts`, and the cancel-unpaid-orders maintenance job (every 5 minutes, cancel orders unpaid after 30, return their portions in the same transaction).
 2. Add a `cancel_order` tool for an unpaid order of the person's own, with a confirmation. Decide its annotations.
 
 **Done when** placing an order needs a quote and a confirmation and creates an unpaid order with a payment link, a used quote can't be used again, and an unpaid order disappears after 30 minutes with its portions back on the menu.

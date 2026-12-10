@@ -279,8 +279,8 @@ mama-put-api/
 ├── .env.test · .gitignore · tsconfig.json
 ├── package.json                  ← bullmq, ioredis, sharp; NEW "worker" script
 ├── migrations/
-│   ├── 001 … 012
-│   └── 013_job_bookkeeping.sql   ← NEW: payments.receipt_sent_at, dishes.thumbnail
+│   ├── 001 … 014
+│   └── 015_job_bookkeeping.sql   ← NEW: payments.receipt_sent_at, dishes.thumbnail
 ├── uploads/photos/               ← originals, plus -large.webp and -thumb.webp made by the worker
 ├── openapi/ · test/integration/  ← + a real-Redis test of retries
 └── src/
@@ -372,7 +372,7 @@ Try each one before you open the answer.
 ## Practice
 <!-- bite: dad5e69a-410d-4ff2-88c5-cb195f815ea6 -->
 
-1. Write `migrations/013_job_bookkeeping.sql` and the repository queries the jobs use: `receiptDetails`, `markReceiptSent`, `paidWithoutReceipt`, `startedBetween`, and `undeliveredOlderThan`.
+1. Write `migrations/015_job_bookkeeping.sql` and the repository queries the jobs use: `receiptDetails`, `markReceiptSent`, `paidWithoutReceipt`, `startedBetween`, and `undeliveredOlderThan`.
 2. In the `failed` handler, when a webhook job fails for good, mark its delivery row as given up (set `next_attempt_at` to `'infinity'` like Payments and Webhooks 3), so the sweeper skips it.
 3. Add `thumbnailUrl` to the v2 dish presenter (and to `DishV2Schema`, so the contract test from Testing 2 still passes). It's `null` until the worker has made the thumbnail. `photoUrl` needs no change: it shows the original until the job swaps in the large WebP.
 4. Add `GET /v2/admin/queues` (admin only) that returns the waiting, active, delayed and failed counts for each queue.

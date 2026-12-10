@@ -272,7 +272,7 @@ mama-put/
 ├── contracts/events.ts                   ← OrderCancelledV1 { orderId, customerId, reason }
 ├── api/
 │   ├── migrations/
-│   │   └── 016c_saga_refunds.sql         ← NEW: one automatic refund per payment for no-rider or a cancel
+│   │   └── 025_saga_refunds.sql         ← NEW: one automatic refund per payment for no-rider or a cancel
 │   └── src/
 │       ├── delivery/
 │       │   ├── decide.ts                 ← failures, compensate, afterTheEnd
@@ -381,7 +381,7 @@ Try each one before you open the answer.
 
 1. Write `failures`, `compensate` and `afterTheEnd`, and extend the table test to every arrow in the state machine.
 2. Write the deadline sweep, the three compensation commands, and "retry forever, alert after an hour" for compensations.
-3. Add `016c`, the cancel route with its 409, and the `order-cancelled` template in notifications.
+3. Add `025`, the cancel route with its 409, and the `order-cancelled` template in notifications.
 4. Teach the fake Okada Riders to reject, to stay silent, and to confirm late.
 5. Write the simulation test with the four rules.
 
