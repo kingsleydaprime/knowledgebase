@@ -1,0 +1,41 @@
+<svg role="img" width="641pt" height="73pt"
+ viewBox="0.00 0.00 641.00 73.00" xmlns="http://www.w3.org/2000/svg">
+<title>Today's promo at 300 redirects a second for a minute: 18,000 redirects; each of 3 servers keeps the code in its own memory for 30 seconds, so Redis is asked 6 times; Redis keeps it for an hour, so Postgres is asked once; Redis alone would have had all 18,000 on one key</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 622.9,-55.08 622.9,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M131.85,-37.08C131.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 131.85,0 131.85,0 137.85,0 143.85,-6 143.85,-12 143.85,-12 143.85,-25.08 143.85,-25.08 143.85,-31.08 137.85,-37.08 131.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="71.92" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">18,000 redirects</text>
+<text xml:space="preserve" text-anchor="middle" x="71.92" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(300 a second, 60 s)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M304.95,-37.08C304.95,-37.08 188.85,-37.08 188.85,-37.08 182.85,-37.08 176.85,-31.08 176.85,-25.08 176.85,-25.08 176.85,-12 176.85,-12 176.85,-6 182.85,0 188.85,0 188.85,0 304.95,0 304.95,0 310.95,0 316.95,-6 316.95,-12 316.95,-12 316.95,-25.08 316.95,-25.08 316.95,-31.08 310.95,-37.08 304.95,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="246.9" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 servers, each with</text>
+<text xml:space="preserve" text-anchor="middle" x="246.9" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a local cache (30 s)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M144.28,-18.54C151.74,-18.54 159.35,-18.54 166.89,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="166.87,-21.34 174.87,-18.54 166.87,-15.74 166.87,-21.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M465.05,-37.08C465.05,-37.08 382.7,-37.08 382.7,-37.08 376.7,-37.08 370.7,-31.08 370.7,-25.08 370.7,-25.08 370.7,-12 370.7,-12 370.7,-6 376.7,0 382.7,0 382.7,0 465.05,0 465.05,0 471.05,0 477.05,-6 477.05,-12 477.05,-12 477.05,-25.08 477.05,-25.08 477.05,-31.08 471.05,-37.08 465.05,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="423.88" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Redis (1 hour)</text>
+<text xml:space="preserve" text-anchor="middle" x="423.88" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">6 reads</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M317.56,-18.54C331.81,-18.54 346.71,-18.54 360.68,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="360.66,-21.34 368.66,-18.54 360.66,-15.74 360.66,-21.34"/>
+<text xml:space="preserve" text-anchor="middle" x="343.82" y="-19.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">miss</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M592.9,-37.08C592.9,-37.08 542.8,-37.08 542.8,-37.08 536.8,-37.08 530.8,-31.08 530.8,-25.08 530.8,-25.08 530.8,-12 530.8,-12 530.8,-6 536.8,0 542.8,0 542.8,0 592.9,0 592.9,0 598.9,0 604.9,-6 604.9,-12 604.9,-12 604.9,-25.08 604.9,-25.08 604.9,-31.08 598.9,-37.08 592.9,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="567.85" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Postgres</text>
+<text xml:space="preserve" text-anchor="middle" x="567.85" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 read</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M477.34,-18.54C491.71,-18.54 507.18,-18.54 521.15,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="521.03,-21.34 529.03,-18.54 521.03,-15.74 521.03,-21.34"/>
+<text xml:space="preserve" text-anchor="middle" x="503.92" y="-19.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">miss</text>
+</g>
+</g>
+</svg>

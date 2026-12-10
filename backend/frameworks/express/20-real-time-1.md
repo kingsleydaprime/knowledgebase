@@ -66,7 +66,7 @@ Asking every minute is polling. "I'll shout your name" is a server-sent event: B
 
 The kitchen screen only *listens*. When a cook taps "ready", that's a normal `PATCH` request, which we already have. So the stream is one-way: server to screen. That's exactly what SSE is for.
 
-SSE is also just HTTP. Our middleware, auth, logging, proxies and HTTPS all work on it unchanged. A WebSocket switches away from HTTP after the first request, so middleware stops applying, and proxies need extra setup. Choose WebSockets when you really need both directions at high speed (Ada chatting with her rider, say). The `ws` package is the usual choice in Node then.
+SSE is also just HTTP. Our middleware, auth, logging, proxies and HTTPS all work on it unchanged. A WebSocket switches away from HTTP after the first request, so middleware stops applying, and proxies need extra setup. Choose WebSockets when you really need both directions at high speed (Ada chatting with her rider, say). The `ws` package is the usual choice in Node then, and [[backend/frameworks/express/20-websockets-1|WebSockets 1]] builds exactly that chat.
 
 ## Step 2: what an SSE response looks like
 <!-- bite: 529c14a1-d91d-4ac7-888f-5bb39f055d87 -->
@@ -294,7 +294,7 @@ But three things are missing: a browser's `EventSource` can't send our `Authoriz
 <!-- bite: 2a7f7e0b-296d-45a0-b948-af4299ff863d -->
 
 - [[backend/02-networking-and-protocols/index|Networking and Protocols]]: long-lived connections, SSE and WebSockets in any framework
-- [[backend/frameworks/express/19-caching-2|Previous: Caching with Redis 2]]
+- [[backend/frameworks/express/19-short-links-2|Previous: Short Links 2]]
 
 ## About this lesson
 <!-- bite: bd374208-4432-43a2-bc5e-8ffa17d3a5ce -->

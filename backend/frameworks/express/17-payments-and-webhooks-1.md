@@ -351,7 +351,7 @@ Now `settle`, the most important function in this lesson. It checks three things
 2. **The currency and amount are exactly what we asked for.** If someone found a way to pay ₦30 for a ₦3,000 order, this is where it stops. A mismatch is logged loudly, because it should never happen and someone must look.
 3. **It hasn't already been counted.** That's inside `markSucceeded`, next.
 
-And at the end, one awkward case. Ada opens checkout in two tabs and pays in both. Both succeed at Paystack; she's paid twice. Our database can't undo that, so we log "refund needed" and someone refunds the second payment from the Paystack dashboard. (Automating refunds is a good practice task once background jobs exist.)
+And at the end, one awkward case. Ada opens checkout in two tabs and pays in both. Both succeed at Paystack; she's paid twice. Our database can't undo that, so we log "refund needed" and someone refunds the second payment from the Paystack dashboard. ([[backend/frameworks/express/18-payments-and-webhooks-4|Payments and Webhooks 4]] turns that log line into an automatic refund.)
 
 `src/payments/payments.pg-repository.ts`, the important method:
 

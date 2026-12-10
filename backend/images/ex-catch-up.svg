@@ -1,0 +1,57 @@
+<svg role="img" width="610pt" height="224pt"
+ viewBox="0.00 0.00 610.00 224.00" xmlns="http://www.w3.org/2000/svg">
+<title>Every worker down from Monday 05:00 to Wednesday 10:00: BullMQ alone runs the 06:00 schedule once, late, at 10:00; the planner finds three days with no finished summary (6, 7 and 8 December) and queues one job each; the hourly check needs one run, and a lunch reminder that is hours late is skipped</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 205.66)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-205.66 592.48,-205.66 592.48,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M312.6,-187.66C312.6,-187.66 53.25,-187.66 53.25,-187.66 47.25,-187.66 41.25,-181.66 41.25,-175.66 41.25,-175.66 41.25,-163.66 41.25,-163.66 41.25,-157.66 47.25,-151.66 53.25,-151.66 53.25,-151.66 312.6,-151.66 312.6,-151.66 318.6,-151.66 324.6,-157.66 324.6,-163.66 324.6,-163.66 324.6,-175.66 324.6,-175.66 324.6,-181.66 318.6,-187.66 312.6,-187.66"/>
+<text xml:space="preserve" text-anchor="middle" x="182.93" y="-164.06" font-family="Helvetica,Arial,sans-serif" font-size="13.00">down: Mon 7 Dec 05:00 to Wed 9 Dec 10:00</text>
+</g>
+<g id="node2" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M131.85,-119.66C131.85,-119.66 12,-119.66 12,-119.66 6,-119.66 0,-113.66 0,-107.66 0,-107.66 0,-94.58 0,-94.58 0,-88.58 6,-82.58 12,-82.58 12,-82.58 131.85,-82.58 131.85,-82.58 137.85,-82.58 143.85,-88.58 143.85,-94.58 143.85,-94.58 143.85,-107.66 143.85,-107.66 143.85,-113.66 137.85,-119.66 131.85,-119.66"/>
+<text xml:space="preserve" text-anchor="middle" x="71.92" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">BullMQ alone:</text>
+<text xml:space="preserve" text-anchor="middle" x="71.92" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one late run at 10:00</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M153.76,-151.18C140.32,-143.12 124.2,-133.45 109.83,-124.84"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="111.65,-122.67 103.35,-120.96 108.77,-127.47 111.65,-122.67"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M408.85,-119.66C408.85,-119.66 181,-119.66 181,-119.66 175,-119.66 169,-113.66 169,-107.66 169,-107.66 169,-94.58 169,-94.58 169,-88.58 175,-82.58 181,-82.58 181,-82.58 408.85,-82.58 408.85,-82.58 414.85,-82.58 420.85,-88.58 420.85,-94.58 420.85,-94.58 420.85,-107.66 420.85,-107.66 420.85,-113.66 414.85,-119.66 408.85,-119.66"/>
+<text xml:space="preserve" text-anchor="middle" x="294.93" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">planner on start&#45;up:</text>
+<text xml:space="preserve" text-anchor="middle" x="294.93" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">which days have no finished summary?</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M212.35,-151.18C225.91,-143.12 242.18,-133.45 256.68,-124.84"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="257.78,-127.45 263.22,-120.95 254.91,-122.63 257.78,-127.45"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M182.85,-50.58C182.85,-50.58 63,-50.58 63,-50.58 57,-50.58 51,-44.58 51,-38.58 51,-38.58 51,-12 51,-12 51,-6 57,0 63,0 63,0 182.85,0 182.85,0 188.85,0 194.85,-6 194.85,-12 194.85,-12 194.85,-38.58 194.85,-38.58 194.85,-44.58 188.85,-50.58 182.85,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="122.92" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">every: summaries for</text>
+<text xml:space="preserve" text-anchor="middle" x="122.92" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">12&#45;06, 12&#45;07, 12&#45;08</text>
+<text xml:space="preserve" text-anchor="middle" x="122.92" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(3 jobs, oldest first)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M252.85,-82.06C233.79,-73.88 210.81,-64.01 189.5,-54.87"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="190.65,-52.31 182.19,-51.73 188.44,-57.46 190.65,-52.31"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M358.23,-43.83C358.23,-43.83 231.62,-43.83 231.62,-43.83 225.62,-43.83 219.62,-37.83 219.62,-31.83 219.62,-31.83 219.62,-18.75 219.62,-18.75 219.62,-12.75 225.62,-6.75 231.62,-6.75 231.62,-6.75 358.23,-6.75 358.23,-6.75 364.23,-6.75 370.23,-12.75 370.23,-18.75 370.23,-18.75 370.23,-31.83 370.23,-31.83 370.23,-37.83 364.23,-43.83 358.23,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="294.93" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">once: check unsettled</text>
+<text xml:space="preserve" text-anchor="middle" x="294.93" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payments, 1 run</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M294.93,-82.25C294.93,-73.7 294.93,-63.27 294.93,-53.74"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="297.73,-53.77 294.93,-45.77 292.13,-53.77 297.73,-53.77"/>
+</g>
+<g id="node6" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M562.48,-43.83C562.48,-43.83 407.38,-43.83 407.38,-43.83 401.38,-43.83 395.38,-37.83 395.38,-31.83 395.38,-31.83 395.38,-18.75 395.38,-18.75 395.38,-12.75 401.38,-6.75 407.38,-6.75 407.38,-6.75 562.48,-6.75 562.48,-6.75 568.48,-6.75 574.48,-12.75 574.48,-18.75 574.48,-18.75 574.48,-31.83 574.48,-31.83 574.48,-37.83 568.48,-43.83 562.48,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="484.93" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">skip: 11:30 lunch reminder</text>
+<text xml:space="preserve" text-anchor="middle" x="484.93" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">too late, 0 runs</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M341.4,-82.06C367.97,-71.74 401.46,-58.72 429.4,-47.86"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="430.41,-50.48 436.86,-44.97 428.39,-45.26 430.41,-50.48"/>
+</g>
+</g>
+</svg>

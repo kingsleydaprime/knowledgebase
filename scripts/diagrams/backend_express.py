@@ -1778,6 +1778,409 @@ def trigram():
       p -> ix; n -> ix [style=dashed, label="indexed"]; ix -> rc;""", rankdir='TB')
 
 
+# ---------------------------------------------------------------- 18 background jobs 3: a scheduler you can trust (added 2026-12-10)
+
+from datetime import datetime, timedelta, timezone  # noqa: E402
+from zoneinfo import ZoneInfo  # noqa: E402
+
+LAGOS = ZoneInfo('Africa/Lagos')
+
+
+def cron_fires_at(hour, zone):
+    """'0 <hour> * * *' evaluated in `zone`, returned as Lagos wall-clock hour on 10 Dec 2026."""
+    local = datetime(2026, 12, 10, hour, 0, tzinfo=zone)
+    return local.astimezone(LAGOS).hour
+
+
+def cron_tz():
+    assert cron_fires_at(6, LAGOS) == 6                       # laptop in Lagos
+    assert cron_fires_at(6, timezone.utc) == 7                # container on UTC: an hour late
+    assert LAGOS.utcoffset(datetime(2026, 6, 1)) == LAGOS.utcoffset(datetime(2026, 12, 1)) == timedelta(hours=1)
+    graph('cron-tz', 'The same pattern 0 6 * * * in three places: a laptop set to Lagos time runs it at 06:00 Lagos; a '
+          'container on UTC runs it at 06:00 UTC, which is 07:00 in Lagos; with tz: Africa/Lagos it runs at 06:00 Lagos '
+          'everywhere', f"""
+      p [label="pattern: 0 6 * * *\\n(minute 0, hour 6, every day)", fillcolor="{FILL['client']}"];
+      a [label="your laptop (Lagos time)\\nruns 06:00 Lagos", fillcolor="{FILL['ok']}"];
+      b [label="Docker container (UTC)\\nruns 06:00 UTC = {cron_fires_at(6, timezone.utc):02d}:00 Lagos", fillcolor="{FILL['bad']}"];
+      c [label="tz: \\"Africa/Lagos\\"\\nruns 06:00 Lagos on any machine", fillcolor="{FILL['ok']}"];
+      p -> a; p -> b; p -> c [label="say the zone"];""", rankdir='TB')
+
+
+def claim(runs, task, slot, worker, now, lease_min=30):
+    """INSERT ... ON CONFLICT (task, slot) DO UPDATE ... WHERE finished IS NULL AND lease ended. True if claimed."""
+    row = runs.get((task, slot))
+    if row is None:
+        runs[(task, slot)] = {'worker': worker, 'lease_until': now + lease_min, 'finished': False, 'attempts': 1}
+        return True
+    if not row['finished'] and row['lease_until'] < now:
+        row.update(worker=worker, lease_until=now + lease_min, attempts=row['attempts'] + 1)
+        return True
+    return False
+
+
+def slot_claim():
+    runs = {}
+    s = ('daily-summary', '2026-12-09')
+    assert claim(runs, *s, 'A', now=0)                     # 06:00 worker A claims
+    assert not claim(runs, *s, 'B', now=1)                 # BullMQ re-runs it on B: lease held, skip
+    assert claim(runs, *s, 'B', now=31)                    # A died; lease ended at 30 min: B takes over
+    assert runs[s]['attempts'] == 2 and runs[s]['worker'] == 'B'
+    runs[s]['finished'] = True
+    assert not claim(runs, *s, 'C', now=500)               # done is done
+    graph('slot-claim', 'One summary per day, whatever BullMQ does: worker A claims the 9 December slot at 06:00; the '
+          'same job run again on B a minute later finds the lease held and skips; A dies, the 30-minute lease ends, '
+          'B takes over as attempt 2 and finishes; a claim after that finds the slot finished and does nothing', f"""
+      a [label="06:00 worker A claims\\ndaily-summary / 2026-12-09\\nlease until 06:30", fillcolor="{FILL['ok']}"];
+      b [label="06:01 same job on worker B\\nlease held: skip", fillcolor="{FILL['client']}"];
+      d [label="A dies at 06:10", fillcolor="{FILL['bad']}"];
+      e [label="06:31 B claims again\\nlease had ended: attempts = 2", fillcolor="{FILL['ok']}"];
+      f [label="B finishes:\\nfinished_at set"];
+      g [label="any later claim:\\nfinished, nothing to do", fillcolor="{FILL['client']}"];
+      a -> b -> d -> e -> f -> g;""", rankdir='TB')
+
+
+def summary_slots_missed(down_from, down_to, at_hour=6, keep_days=7):
+    """Daily summaries due at `at_hour` Lagos for the day before. Which days' summaries fell in the outage?"""
+    days, t = [], down_from.replace(hour=at_hour, minute=0)
+    if t < down_from:
+        t += timedelta(days=1)
+    while t <= down_to:
+        days.append((t - timedelta(days=1)).date().isoformat())
+        t += timedelta(days=1)
+    return days[-keep_days:]
+
+
+def catch_up():
+    down_from = datetime(2026, 12, 7, 5, 0, tzinfo=LAGOS)      # Monday 05:00
+    down_to = datetime(2026, 12, 9, 10, 0, tzinfo=LAGOS)       # Wednesday 10:00
+    assert down_from.strftime('%A') == 'Monday' and down_to.strftime('%A') == 'Wednesday'
+    missed = summary_slots_missed(down_from, down_to)
+    assert missed == ['2026-12-06', '2026-12-07', '2026-12-08']
+    graph('catch-up', 'Every worker down from Monday 05:00 to Wednesday 10:00: BullMQ alone runs the 06:00 schedule once, '
+          'late, at 10:00; the planner finds three days with no finished summary (6, 7 and 8 December) and queues one '
+          'job each; the hourly check needs one run, and a lunch reminder that is hours late is skipped', f"""
+      o [label="down: Mon 7 Dec 05:00 to Wed 9 Dec 10:00", fillcolor="{FILL['bad']}"];
+      b [label="BullMQ alone:\\none late run at 10:00", fillcolor="{FILL['client']}"];
+      p [label="planner on start-up:\\nwhich days have no finished summary?"];
+      e [label="every: summaries for\\n{', '.join(d[5:] for d in missed)}\\n(3 jobs, oldest first)", fillcolor="{FILL['ok']}"];
+      n [label="once: check unsettled\\npayments, 1 run", fillcolor="{FILL['ok']}"];
+      s [label="skip: 11:30 lunch reminder\\ntoo late, 0 runs", fillcolor="{FILL['cache']}"];
+      o -> b; o -> p; p -> e; p -> n; p -> s;""", rankdir='TB')
+
+
+# ---------------------------------------------------------------- 18 payments 4: refunds and a ledger (added 2026-12-10)
+
+def paystack_fee_kobo(amount_kobo):
+    """Paystack's local-card fee when written: 1.5% + N100, the N100 waived under N2,500, capped at N2,000."""
+    fee = amount_kobo * 15 // 1000 + (10_000 if amount_kobo >= 250_000 else 0)
+    return min(fee, 200_000)
+
+
+def capture_entries(amount, fee):
+    return [('customers', -amount), ('mama_put', amount - fee), ('paystack_fees', fee)]
+
+
+def refund_entries(amount):
+    return [('customers', amount), ('mama_put', -amount)]
+
+
+def ledger_pic():
+    fee = paystack_fee_kobo(300_000)
+    assert fee == 14_500 and paystack_fee_kobo(200_000) == 3_000 and paystack_fee_kobo(20_000_000) == 200_000
+    cap, ref = capture_entries(300_000, fee), refund_entries(300_000)
+    assert sum(a for _, a in cap) == 0 and sum(a for _, a in ref) == 0
+    mama = sum(a for acc, a in cap + ref if acc == 'mama_put')
+    assert mama == -14_500                                       # a refunded order still cost N145
+    rows = lambda es: '\\n'.join(f'{acc}: {a:+,}' for acc, a in es)
+    graph('ledger', 'Order 42, N3,000, paid then refunded, in the ledger: the capture moves -300,000 kobo from customers, '
+          '+285,500 to mama_put and +14,500 to paystack_fees; the refund moves +300,000 back to customers and -300,000 '
+          'from mama_put; each movement adds up to zero, and mama_put ends at -14,500: the refund cost N145', f"""
+      c [label="capture:mp-42-...\\n{rows(cap)}\\nsum: 0", fillcolor="{FILL['db']}"];
+      r [label="refund:7\\n{rows(ref)}\\nsum: 0", fillcolor="{FILL['db']}"];
+      t [label="mama_put balance = sum of its entries\\n285,500 - 300,000 = {mama:,} kobo (N145 lost)", fillcolor="{FILL['cache']}"];
+      c -> r [label="later"]; r -> t;""", rankdir='TB')
+
+
+def refund_allowed(paid, earlier, asked):
+    return sum(earlier) + asked <= paid
+
+
+def refund_states():
+    assert refund_allowed(300_000, [], 100_000)
+    assert not refund_allowed(300_000, [100_000], 250_000)        # 350,000 > 300,000: refused
+    assert refund_allowed(300_000, [100_000], 200_000)
+    graph('refund-states', 'A refund\'s life: requested in the same transaction as the decision; a job moves it to sending '
+          'BEFORE calling Paystack; Paystack accepts (pending) or refuses (failed); a timeout leaves it in sending for a '
+          'person; refund.processed marks it processed and posts the ledger movement', f"""
+      q [label="requested\\n(same transaction as the decision)", fillcolor="{FILL['client']}"];
+      s [label="sending\\n(marked BEFORE the call)"];
+      p [label="pending\\n(Paystack accepted)"];
+      d [label="processed\\nledger: refund movement", fillcolor="{FILL['ok']}"];
+      f [label="failed\\n(Paystack said no)", fillcolor="{FILL['bad']}"];
+      u [label="still sending after a timeout:\\na person checks Paystack", fillcolor="{FILL['cache']}"];
+      q -> s [label="job"]; s -> p [label="200"]; s -> f [label="4xx"]; s -> u [label="no answer", style=dashed];
+      p -> d [label="refund.processed"]; p -> f [label="refund.failed"];""", rankdir='TB')
+
+
+# ---------------------------------------------------------------- 18 payments 5: reconciliation (added 2026-12-10)
+
+def lagos_day(utc_iso):
+    return datetime.fromisoformat(utc_iso.replace('Z', '+00:00')).astimezone(LAGOS).date().isoformat()
+
+
+def day_window():
+    assert lagos_day('2026-12-09T23:30:00Z') == '2026-12-10'
+    assert lagos_day('2026-12-08T23:15:00Z') == '2026-12-09'
+    assert lagos_day('2026-12-09T12:00:00Z') == '2026-12-09'
+    graph('day-window', 'Which day is a payment in? Paystack\'s paid_at is in UTC: 23:15 UTC on 8 December is 00:15 on 9 '
+          'December in Lagos, so it belongs to the 9th; 23:30 UTC on 9 December is 00:30 on the 10th; fetch a day either '
+          'side and keep the ones whose Lagos date is the day', f"""
+      a [label="paid_at 2026-12-08T23:15Z\\n= 9 Dec 00:15 Lagos", fillcolor="{FILL['ok']}"];
+      b [label="paid_at 2026-12-09T12:00Z\\n= 9 Dec 13:00 Lagos", fillcolor="{FILL['ok']}"];
+      c [label="paid_at 2026-12-09T23:30Z\\n= 10 Dec 00:30 Lagos", fillcolor="{FILL['bad']}"];
+      d [label="report for 9 December\\n(Lagos)", fillcolor="{FILL['cache']}"];
+      a -> d; b -> d; c -> d [style=dashed, label="not this day"];""")
+
+
+def reconcile(theirs, ours):
+    """theirs: ref -> amount Paystack collected; ours: ref -> (status, amount we asked)."""
+    out = {'matched': [], 'missed-webhook': [], 'amount-mismatch': [], 'ours-only': []}
+    for ref, amount in theirs.items():
+        status, asked = ours.get(ref, (None, None))
+        if asked is not None and asked != amount:
+            out['amount-mismatch'].append(ref)
+        elif status == 'succeeded':
+            out['matched'].append(ref)
+        else:
+            out['missed-webhook'].append(ref)
+    out['ours-only'] = [r for r, (s, _) in ours.items() if s == 'succeeded' and r not in theirs]
+    return out
+
+
+RECON_THEIRS = {'mp-41': 300_000, 'mp-42': 150_000, 'mp-43': 450_000, 'mp-44': 200_000}
+RECON_OURS = {'mp-41': ('succeeded', 300_000), 'mp-42': ('succeeded', 150_000), 'mp-43': ('started', 450_000),
+              'mp-44': ('started', 250_000), 'mp-45': ('succeeded', 120_000)}
+
+
+def reconcile_pic():
+    r = reconcile(RECON_THEIRS, RECON_OURS)
+    assert r == {'matched': ['mp-41', 'mp-42'], 'missed-webhook': ['mp-43'], 'amount-mismatch': ['mp-44'],
+                 'ours-only': ['mp-45']}
+    graph('reconcile', 'Reconciling 9 December: Paystack lists mp-41 to mp-44; mp-41 and mp-42 match; mp-43 was paid but '
+          'is still started here, a lost webhook, so it is settled now; mp-44 collected 200,000 kobo where we asked '
+          '250,000, so a person is told; mp-45 is paid here but Paystack has no record, the most serious line', f"""
+      t [label="Paystack, 9 Dec (Lagos)\\nmp-41 300,000 · mp-42 150,000\\nmp-43 450,000 · mp-44 200,000", fillcolor="{FILL['lb']}"];
+      o [label="Mama Put, 9 Dec\\nmp-41, mp-42 succeeded · mp-43 started\\nmp-44 started (asked 250,000) · mp-45 succeeded", fillcolor="{FILL['db']}"];
+      m [label="matched: mp-41, mp-42", fillcolor="{FILL['ok']}"];
+      w [label="missed webhook: mp-43\\nsettle() now, automatically", fillcolor="{FILL['cache']}"];
+      x [label="amount mismatch: mp-44\\na person looks", fillcolor="{FILL['bad']}"];
+      y [label="ours only: mp-45\\nalert at once", fillcolor="{FILL['bad']}"];
+      t -> m; o -> m; t -> w; o -> w; t -> x; o -> x; o -> y;""", rankdir='TB')
+
+
+# ---------------------------------------------------------------- 19 short links (added 2026-12-10)
+
+B62 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
+
+
+def b62(n):
+    s = ''
+    while True:
+        s = B62[n % 62] + s
+        n //= 62
+        if n == 0:
+            return s
+
+
+def unb62(s):
+    n = 0
+    for ch in s:
+        n = n * 62 + B62.index(ch)
+    return n
+
+
+def base62_pic():
+    assert 62 ** 3 == 238_328 and b62(238_328) == '1000' and b62(238_329) == '1001'
+    assert b62(62 ** 4 - 1) == 'ZZZZ' and 62 ** 4 == 14_776_336 and 62 ** 5 == 916_132_832
+    assert b62(1_000_000) == '4c92' and unb62('4c92') == 1_000_000
+    years = (62 ** 4 - 238_328) / 10_000 / 12
+    assert 121 < years < 122
+    graph('base62', 'Codes from a sequence: id 238,328 (62 cubed) is 1000 in base 62, 238,329 is 1001 and 1,000,000 is '
+          '4c92; four characters last until 14,776,335 (ZZZZ), about 121 years at 10,000 links a month; no two ids give '
+          'the same code', f"""
+      s [label="nextval('link_ids')", fillcolor="{FILL['db']}"];
+      a [label="238,328 -> {b62(238_328)}"]; b [label="238,329 -> {b62(238_329)}"]; c [label="1,000,000 -> {b62(1_000_000)}"];
+      z [label="14,776,335 -> {b62(62 ** 4 - 1)}\\nlast 4-character code\\n(~{int(years)} years at 10,000 a month)", fillcolor="{FILL['cache']}"];
+      s -> a; s -> b; s -> c; c -> z [style=dashed];""")
+
+
+def redirect_answer(link, code_ok, now):
+    if not code_ok or link is None:
+        return 404
+    if link.get('disabled') or (link.get('expires') is not None and link['expires'] <= now):
+        return 410
+    return 302
+
+
+def redirect_pic():
+    assert redirect_answer(None, False, 0) == 404
+    assert redirect_answer(None, True, 0) == 404
+    assert redirect_answer({'disabled': True}, True, 0) == 410
+    assert redirect_answer({'expires': 5}, True, 10) == 410
+    assert redirect_answer({'expires': 50}, True, 10) == 302
+    graph('redirect-codes', 'GET /l/:code: a code of the wrong shape or one we never made is 404; a disabled link or a '
+          'promo past its end date is 410 Gone; anything else is 302 Found with Location, so the next click comes back to '
+          'us; 301 would let the browser remember it and skip us', f"""
+      r [label="GET /l/4c92", fillcolor="{FILL['client']}"];
+      a [label="wrong shape,\\nor no such code\\n404"]; b [label="disabled, or expired\\n410 Gone", fillcolor="{FILL['cache']}"];
+      c [label="302 Found\\nLocation: https://mamaput.ng/...\\ncount the click", fillcolor="{FILL['ok']}"];
+      d [label="301 would be cached by the browser:\\nlater clicks never reach us", fillcolor="{FILL['bad']}"];
+      r -> a; r -> b; r -> c; c -> d [style=dotted, label="not 301"];""", rankdir='TB')
+
+
+def hot_link_reads(servers, per_sec, seconds, local_ttl, redis_ttl):
+    """Reads that reach Redis and Postgres for ONE hot code, with a local cache in each server."""
+    redis = servers * -(-seconds // local_ttl)            # one per server per local window
+    pg = -(-seconds // redis_ttl)
+    return per_sec * seconds, redis, pg
+
+
+def hot_link():
+    total, redis, pg = hot_link_reads(3, 300, 60, 30, 3600)
+    assert (total, redis, pg) == (18_000, 6, 1)
+    graph('hot-link', 'Today\'s promo at 300 redirects a second for a minute: 18,000 redirects; each of 3 servers keeps the '
+          'code in its own memory for 30 seconds, so Redis is asked 6 times; Redis keeps it for an hour, so Postgres is '
+          'asked once; Redis alone would have had all 18,000 on one key', f"""
+      u [label="{total:,} redirects\\n(300 a second, 60 s)", fillcolor="{FILL['client']}"];
+      l [label="3 servers, each with\\na local cache (30 s)", fillcolor="{FILL['ok']}"];
+      r [label="Redis (1 hour)\\n{redis} reads", fillcolor="{FILL['cache']}"];
+      p [label="Postgres\\n{pg} read", fillcolor="{FILL['db']}"];
+      u -> l; l -> r [label="miss"]; r -> p [label="miss"];""")
+
+
+def flush_counts(servers, per_sec):
+    per_server = per_sec // servers
+    return servers, per_server                  # UPDATE statements a second, clicks a crash can lose
+
+
+def click_flush():
+    statements, lost = flush_counts(3, 300)
+    assert (statements, lost) == (3, 100)
+    graph('click-flush', '300 clicks a second over 3 servers: each server adds clicks in memory and writes them once a '
+          'second in one UPDATE, so Postgres gets 3 statements a second instead of 300; a server that crashes loses at '
+          'most its last second, about 100 clicks; one stopped politely flushes first and loses none', f"""
+      c [label="300 clicks a second", fillcolor="{FILL['client']}"];
+      s [label="each of 3 servers:\\npending.set(code, n + 1)", fillcolor="{FILL['ok']}"];
+      f [label="every second: one\\nUPDATE ... FROM unnest(...)"];
+      p [label="Postgres: {statements} statements\\na second (not 300)", fillcolor="{FILL['db']}"];
+      x [label="crash: up to ~{lost} clicks lost\\nSIGTERM: flush first, 0 lost", fillcolor="{FILL['cache']}"];
+      c -> s -> f -> p; s -> x [style=dashed];""")
+
+
+# ---------------------------------------------------------------- 20 websockets (added 2026-12-10)
+
+def ws_upgrade():
+    graph('ws-upgrade', 'A chat connection: the phone sends GET /v2/chat with Upgrade: websocket and a one-use ticket; '
+          'the server checks the Origin, then the ticket, then that this person is in this order\'s chat, and answers 101 '
+          'Switching Protocols, or writes 401 or 403 on the raw socket and closes it; after 101, frames flow both ways and '
+          'Express middleware no longer runs', f"""
+      a [label="GET /v2/chat?ticket=...\\nUpgrade: websocket", fillcolor="{FILL['client']}"];
+      o [label="1. Origin on the allow-list?"]; t [label="2. ticket: GETDEL, 30 s, once"];
+      m [label="3. customer who owns it,\\nor its assigned rider?"];
+      ok [label="101 Switching Protocols\\nframes both ways", fillcolor="{FILL['ok']}"];
+      no [label="HTTP/1.1 401 or 403\\nwritten on the socket, then destroy", fillcolor="{FILL['bad']}"];
+      a -> o -> t -> m -> ok; o -> no [style=dashed]; t -> no [style=dashed]; m -> no [style=dashed];""", rankdir='TB')
+
+
+def store_chat(chat, sender, client_id, body):
+    """Next number per chat; a resend (same sender and client id) gets its first number back."""
+    for m in chat['messages']:
+        if m['sender'] == sender and m['client_id'] == client_id:
+            return m['seq']
+    chat['last_seq'] += 1
+    chat['messages'].append({'seq': chat['last_seq'], 'sender': sender, 'client_id': client_id, 'body': body})
+    return chat['last_seq']
+
+
+def chat_seq():
+    chat = {'last_seq': 6, 'messages': []}
+    a = store_chat(chat, 'ada', 'c1', 'the gate is on the left')
+    again = store_chat(chat, 'ada', 'c1', 'the gate is on the left')        # the phone didn't hear the ack
+    t = store_chat(chat, 'tunde', 'c1', "I'm outside")                       # same client id, other sender: new
+    assert (a, again, t) == (7, 7, 8) and len(chat['messages']) == 2
+    graph('chat-seq', 'Ada sends "the gate is on the left" with her phone\'s id c1; it is stored as message 7 and the ack '
+          'is lost, so the phone sends it again; the second try finds (ada, c1) already stored and gets 7 back, so it is '
+          'stored once; Tunde\'s "I\'m outside" is message 8', f"""
+      a [label="Ada: send c1\\n\\"the gate is on the left\\"", fillcolor="{FILL['client']}"];
+      s [label="stored as 7\\nack lost on the way back", fillcolor="{FILL['db']}"];
+      r [label="Ada's phone resends c1"];
+      k [label="(order, ada, c1) exists:\\nack 7 again, nothing stored", fillcolor="{FILL['ok']}"];
+      t [label="Tunde: \\"I'm outside\\"\\nstored as 8", fillcolor="{FILL['db']}"];
+      a -> s -> r -> k -> t;""", rankdir='TB')
+
+
+def ws_servers():
+    subs = {1: set(), 2: set()}
+
+    def join(server, order):
+        first = not any(order == o for o in subs[server])
+        subs[server].add(order)
+        return first                                       # SUBSCRIBE only for the first member on this server
+
+    assert join(1, 42) and join(2, 42) and not join(1, 42)
+    graph('ws-servers', 'Ada is connected to server 1 and her rider Tunde to server 2: server 2 stores Tunde\'s message, '
+          'then publishes it on the Redis channel chat:42; each server subscribed to chat:42 when its first member of '
+          'that chat joined, and passes the message to its own sockets in room 42', f"""
+      t [label="Tunde's phone", fillcolor="{FILL['client']}"]; a [label="Ada's phone", fillcolor="{FILL['client']}"];
+      s2 [label="server 2\\nstore 8, then PUBLISH chat:42"]; s1 [label="server 1\\nroom 42: Ada's socket"];
+      r [label="Redis channel chat:42", fillcolor="{FILL['cache']}"];
+      d [label="Postgres\\nchat_messages", fillcolor="{FILL['db']}"];
+      t -> s2; s2 -> d; s2 -> r; r -> s1 [label="message"]; r -> s2 [label="(and back to 2)", style=dashed]; s1 -> a;""")
+
+
+def backpressure():
+    per_sec, cap = 10 * 200, 1024 * 1024
+    assert cap / per_sec == 524.288                        # about 8.7 minutes
+    graph('backpressure', 'A phone that stops reading: the server keeps sending 10 small updates a second, 200 bytes each, '
+          'and they pile up in that socket\'s buffer at 2,000 bytes a second; at the 1 MiB cap, after about 8.7 minutes, '
+          'the server closes it with 1013 so memory can\'t grow without end; the phone reconnects and catches up', f"""
+      s [label="server: 10 updates a second\\n200 bytes each", fillcolor="{FILL['svc']}"];
+      b [label="ws.bufferedAmount grows\\n2,000 bytes a second"];
+      c [label="> 1 MiB after ~{cap / per_sec / 60:.1f} min:\\nclose(1013, \\"too slow\\")", fillcolor="{FILL['bad']}"];
+      p [label="phone reconnects\\n?after=last seq it showed", fillcolor="{FILL['ok']}"];
+      s -> b -> c -> p;""")
+
+
+def phone_gap():
+    last, shown, early = 9, [], {}
+
+    def receive(seq):
+        nonlocal last
+        if seq <= last:
+            return
+        early[seq] = True
+        while last + 1 in early:
+            last += 1
+            shown.append(last)
+            del early[last]
+
+    receive(12)
+    assert shown == [] and last == 9                       # gap: 10 and 11 missing, ask ?after=9
+    for s in (10, 11):
+        receive(s)
+    assert shown == [10, 11, 12] and last == 12
+    receive(11)
+    assert shown == [10, 11, 12]                           # a repeat is ignored
+    graph('chat-gap', 'Tunde\'s phone has shown up to message 9 when message 12 arrives: 10 and 11 are missing, so it holds '
+          '12 and asks for history after 9; 10 and 11 come back, and the phone shows 10, 11, 12 in order; a repeat of 11 '
+          'later is ignored', f"""
+      a [label="last shown: 9\\nreceives 12", fillcolor="{FILL['client']}"];
+      g [label="gap: 10, 11 missing\\nhold 12, ask ?after=9", fillcolor="{FILL['cache']}"];
+      h [label="history: 10, 11"]; s [label="shows 10, 11, 12\\nlast = 12", fillcolor="{FILL['ok']}"];
+      r [label="11 again: <= last,\\nignored"];
+      a -> g -> h -> s -> r;""")
+
+
 if __name__ == '__main__':
     setup()
     request_path()
@@ -1803,5 +2206,8 @@ if __name__ == '__main__':
               config_check, health, shutdown, db_users, docker_cache, compose,
               ci_pipeline, image_tags, production, deploy_script, expand_contract,
               lost_restock, order_edit_lock, snapshot, write_skew, deadlock,
-              kitchen_plan, index_order, concurrently, index_cost, trigram):
+              kitchen_plan, index_order, concurrently, index_cost, trigram,
+              cron_tz, slot_claim, catch_up, ledger_pic, refund_states, day_window, reconcile_pic,
+              base62_pic, redirect_pic, hot_link, click_flush, ws_upgrade, chat_seq, ws_servers, backpressure,
+              phone_gap):
         f()

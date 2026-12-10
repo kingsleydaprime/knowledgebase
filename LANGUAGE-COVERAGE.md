@@ -10,9 +10,9 @@
 
 <!-- COVERAGE:START -->
 
-**41 of 712 single-language lessons have a companion.**
+**41 of 719 single-language lessons have a companion.**
 
-By area: backend 293 · dsa 67 · machine-learning 43 · game-development 41 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · programming-language-theory 2 · research 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1
+By area: backend 300 · dsa 67 · machine-learning 43 · game-development 41 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · programming-language-theory 2 · research 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1
 
 | Priority | Lesson | Written in | Companion |
 |---|---|---|---|
@@ -300,10 +300,17 @@ By area: backend 293 · dsa 67 · machine-learning 43 · game-development 41 · 
 | other | [[backend/frameworks/express/17-payments-and-webhooks-3\|backend/frameworks/express/17-payments-and-webhooks-3]] | TS/JS | — |
 | other | [[backend/frameworks/express/18-background-jobs-1\|backend/frameworks/express/18-background-jobs-1]] | TS/JS | — |
 | other | [[backend/frameworks/express/18-background-jobs-2\|backend/frameworks/express/18-background-jobs-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/18-background-jobs-3\|backend/frameworks/express/18-background-jobs-3]] | TS/JS | — |
+| other | [[backend/frameworks/express/18-payments-and-webhooks-4\|backend/frameworks/express/18-payments-and-webhooks-4]] | TS/JS | — |
+| other | [[backend/frameworks/express/18-payments-and-webhooks-5\|backend/frameworks/express/18-payments-and-webhooks-5]] | TS/JS | — |
 | other | [[backend/frameworks/express/19-caching-1\|backend/frameworks/express/19-caching-1]] | TS/JS | — |
 | other | [[backend/frameworks/express/19-caching-2\|backend/frameworks/express/19-caching-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/19-short-links-1\|backend/frameworks/express/19-short-links-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/19-short-links-2\|backend/frameworks/express/19-short-links-2]] | TS/JS | — |
 | other | [[backend/frameworks/express/20-real-time-1\|backend/frameworks/express/20-real-time-1]] | TS/JS | — |
 | other | [[backend/frameworks/express/20-real-time-2\|backend/frameworks/express/20-real-time-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/20-websockets-1\|backend/frameworks/express/20-websockets-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/20-websockets-2\|backend/frameworks/express/20-websockets-2]] | TS/JS | — |
 | other | [[backend/frameworks/express/21-graphql-1\|backend/frameworks/express/21-graphql-1]] | TS/JS | — |
 | other | [[backend/frameworks/express/21-graphql-2\|backend/frameworks/express/21-graphql-2]] | TS/JS | — |
 | other | [[backend/frameworks/express/22-grpc-1\|backend/frameworks/express/22-grpc-1]] | TS/JS | — |

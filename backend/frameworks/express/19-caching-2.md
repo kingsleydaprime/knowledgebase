@@ -263,9 +263,9 @@ Try each one before you open the answer.
 
 The menu now comes from memory in a millisecond, stays honest when Mama edits it, survives the cache dying, and doesn't stampede at lunch. The rate limits are finally shared between servers.
 
-But look at the kitchen. The cooks still have to *refresh* their screen to see new orders. In a lunch rush, a paid order can sit unseen for a minute because nobody pressed refresh. Caching made reads faster. The kitchen doesn't want faster reads; it wants to be **told** the moment something changes. That's real-time updates.
+Mama has a new use for all this. She's printing flyers and sending SMS for the December promo, and the link to the promo page is far too long for either. A short link is a tiny feature with a big problem inside it: when the SMS goes out, one link gets hundreds of clicks a second, which is exactly the kind of load a cache is for.
 
-**Next:** [[backend/frameworks/express/20-real-time-1|Real-time Updates 1]]. Polling, SSE and WebSockets compared, and a stream that tells the kitchen the moment an order is paid.
+**Next:** [[backend/frameworks/express/19-short-links-1|Short Links 1: Codes, Redirects and Safe Destinations]]. Codes that can't collide, links that can only go where Mama trusts, and the right redirect.
 
 ## Related
 <!-- bite: c9fdb0e9-314f-432c-9081-acf97a70efd1 -->

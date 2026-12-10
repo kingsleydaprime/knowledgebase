@@ -1,0 +1,47 @@
+<svg role="img" width="786pt" height="135pt"
+ viewBox="0.00 0.00 786.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>300 clicks a second over 3 servers: each server adds clicks in memory and writes them once a second in one UPDATE, so Postgres gets 3 statements a second instead of 300; a server that crashes loses at most its last second, about 100 clicks; one stopped politely flushes first and loses none</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 768.15,-117.08 768.15,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M127.35,-67.54C127.35,-67.54 12,-67.54 12,-67.54 6,-67.54 0,-61.54 0,-55.54 0,-55.54 0,-43.54 0,-43.54 0,-37.54 6,-31.54 12,-31.54 12,-31.54 127.35,-31.54 127.35,-31.54 133.35,-31.54 139.35,-37.54 139.35,-43.54 139.35,-43.54 139.35,-55.54 139.35,-55.54 139.35,-61.54 133.35,-67.54 127.35,-67.54"/>
+<text xml:space="preserve" text-anchor="middle" x="69.67" y="-43.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">300 clicks a second</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M324.2,-68.08C324.2,-68.08 183.35,-68.08 183.35,-68.08 177.35,-68.08 171.35,-62.08 171.35,-56.08 171.35,-56.08 171.35,-43 171.35,-43 171.35,-37 177.35,-31 183.35,-31 183.35,-31 324.2,-31 324.2,-31 330.2,-31 336.2,-37 336.2,-43 336.2,-43 336.2,-56.08 336.2,-56.08 336.2,-62.08 330.2,-68.08 324.2,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="253.77" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">each of 3 servers:</text>
+<text xml:space="preserve" text-anchor="middle" x="253.77" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pending.set(code, n + 1)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M139.78,-49.54C146.92,-49.54 154.26,-49.54 161.6,-49.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="161.37,-52.34 169.37,-49.54 161.37,-46.74 161.37,-52.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M549.55,-99.08C549.55,-99.08 380.2,-99.08 380.2,-99.08 374.2,-99.08 368.2,-93.08 368.2,-87.08 368.2,-87.08 368.2,-74 368.2,-74 368.2,-68 374.2,-62 380.2,-62 380.2,-62 549.55,-62 549.55,-62 555.55,-62 561.55,-68 561.55,-74 561.55,-74 561.55,-87.08 561.55,-87.08 561.55,-93.08 555.55,-99.08 549.55,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="464.87" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">every second: one</text>
+<text xml:space="preserve" text-anchor="middle" x="464.87" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UPDATE ... FROM unnest(...)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M336.82,-61.7C343.98,-62.76 351.28,-63.85 358.6,-64.93"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="358.03,-67.68 366.35,-66.08 358.85,-62.14 358.03,-67.68"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M546.55,-37.08C546.55,-37.08 383.2,-37.08 383.2,-37.08 377.2,-37.08 371.2,-31.08 371.2,-25.08 371.2,-25.08 371.2,-12 371.2,-12 371.2,-6 377.2,0 383.2,0 383.2,0 546.55,0 546.55,0 552.55,0 558.55,-6 558.55,-12 558.55,-12 558.55,-25.08 558.55,-25.08 558.55,-31.08 552.55,-37.08 546.55,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="464.87" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">crash: up to ~100 clicks lost</text>
+<text xml:space="preserve" text-anchor="middle" x="464.87" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SIGTERM: flush first, 0 lost</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M336.82,-37.38C344.88,-36.18 353.13,-34.96 361.37,-33.74"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="361.64,-36.53 369.15,-32.58 360.82,-30.99 361.64,-36.53"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M738.15,-99.08C738.15,-99.08 605.55,-99.08 605.55,-99.08 599.55,-99.08 593.55,-93.08 593.55,-87.08 593.55,-87.08 593.55,-74 593.55,-74 593.55,-68 599.55,-62 605.55,-62 605.55,-62 738.15,-62 738.15,-62 744.15,-62 750.15,-68 750.15,-74 750.15,-74 750.15,-87.08 750.15,-87.08 750.15,-93.08 744.15,-99.08 738.15,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="671.85" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Postgres: 3 statements</text>
+<text xml:space="preserve" text-anchor="middle" x="671.85" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a second (not 300)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M562.06,-80.54C569.37,-80.54 576.73,-80.54 583.98,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="583.58,-83.34 591.58,-80.54 583.58,-77.74 583.58,-83.34"/>
+</g>
+</g>
+</svg>

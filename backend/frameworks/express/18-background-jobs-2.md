@@ -386,9 +386,9 @@ Try each one before you open the answer.
 
 Mama Put API now has two programs: the web server, which answers quickly, and the worker, which does the slow and unreliable things in the background, with retries, schedules, and a sweeper that catches anything that slipped through.
 
-And now Redis is running. It's very good at one more thing. Every time someone opens the app, we ask Postgres for the menu, the same menu, hundreds of times a minute at lunch. Mama changes the menu maybe twice a day. Asking the database the same question again and again, when the answer barely changes, is the job a **cache** is made for. The hard part isn't storing the answer; it's knowing when the stored answer has gone stale.
+But one kind of job is still fragile: the ones that run on a clock. Mama now wants a summary email at 6 every morning, one per day. In a container on UTC it arrives at 7, a stalled run can send it twice, and if every worker is down for two days, two summaries are simply never sent.
 
-**Next:** [[backend/frameworks/express/19-caching-1|Caching with Redis 1]]. What to cache and how stale is fine, a cache-aside helper, and caching at the right layer.
+**Next:** [[backend/frameworks/express/18-background-jobs-3|Background Jobs and Queues 3: A Scheduler You Can Trust]]. Lagos time, one run per slot claimed in Postgres, and catching up on missed runs.
 
 ## Related
 <!-- bite: 8e621751-bae3-4d78-abac-3da4a9bd0387 -->

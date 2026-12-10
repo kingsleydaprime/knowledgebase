@@ -1,0 +1,39 @@
+<svg role="img" width="822pt" height="73pt"
+ viewBox="0.00 0.00 822.00 73.00" xmlns="http://www.w3.org/2000/svg">
+<title>A phone that stops reading: the server keeps sending 10 small updates a second, 200 bytes each, and they pile up in that socket's buffer at 2,000 bytes a second; at the 1 MiB cap, after about 8.7 minutes, the server closes it with 1013 so memory can't grow without end; the phone reconnects and catches up</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 804.15,-55.08 804.15,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M177.6,-37.08C177.6,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 177.6,0 177.6,0 183.6,0 189.6,-6 189.6,-12 189.6,-12 189.6,-25.08 189.6,-25.08 189.6,-31.08 183.6,-37.08 177.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="94.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">server: 10 updates a second</text>
+<text xml:space="preserve" text-anchor="middle" x="94.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200 bytes each</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M383.45,-37.08C383.45,-37.08 233.6,-37.08 233.6,-37.08 227.6,-37.08 221.6,-31.08 221.6,-25.08 221.6,-25.08 221.6,-12 221.6,-12 221.6,-6 227.6,0 233.6,0 233.6,0 383.45,0 383.45,0 389.45,0 395.45,-6 395.45,-12 395.45,-12 395.45,-25.08 395.45,-25.08 395.45,-31.08 389.45,-37.08 383.45,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="308.52" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ws.bufferedAmount grows</text>
+<text xml:space="preserve" text-anchor="middle" x="308.52" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2,000 bytes a second</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M190.21,-18.54C197.42,-18.54 204.7,-18.54 211.92,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="211.5,-21.34 219.5,-18.54 211.5,-15.74 211.5,-21.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M572.8,-37.08C572.8,-37.08 439.45,-37.08 439.45,-37.08 433.45,-37.08 427.45,-31.08 427.45,-25.08 427.45,-25.08 427.45,-12 427.45,-12 427.45,-6 433.45,0 439.45,0 439.45,0 572.8,0 572.8,0 578.8,0 584.8,-6 584.8,-12 584.8,-12 584.8,-25.08 584.8,-25.08 584.8,-31.08 578.8,-37.08 572.8,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="506.12" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">&gt; 1 MiB after ~8.7 min:</text>
+<text xml:space="preserve" text-anchor="middle" x="506.12" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">close(1013, &quot;too slow&quot;)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M395.89,-18.54C403.16,-18.54 410.51,-18.54 417.78,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="417.43,-21.34 425.43,-18.54 417.43,-15.74 417.43,-21.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M774.15,-37.08C774.15,-37.08 628.8,-37.08 628.8,-37.08 622.8,-37.08 616.8,-31.08 616.8,-25.08 616.8,-25.08 616.8,-12 616.8,-12 616.8,-6 622.8,0 628.8,0 628.8,0 774.15,0 774.15,0 780.15,0 786.15,-6 786.15,-12 786.15,-12 786.15,-25.08 786.15,-25.08 786.15,-31.08 780.15,-37.08 774.15,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="701.48" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">phone reconnects</text>
+<text xml:space="preserve" text-anchor="middle" x="701.48" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">?after=last seq it showed</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M585.21,-18.54C592.43,-18.54 599.8,-18.54 607.14,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="606.9,-21.34 614.9,-18.54 606.9,-15.74 606.9,-21.34"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,67 @@
+<svg role="img" width="536pt" height="314pt"
+ viewBox="0.00 0.00 536.00 314.00" xmlns="http://www.w3.org/2000/svg">
+<title>A refund's life: requested in the same transaction as the decision; a job moves it to sending BEFORE calling Paystack; Paystack accepts (pending) or refuses (failed); a timeout leaves it in sending for a person; refund.processed marks it processed and posts the ledger movement</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 296.07)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-296.07 518.1,-296.07 518.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M374.73,-278.07C374.73,-278.07 172.38,-278.07 172.38,-278.07 166.38,-278.07 160.38,-272.07 160.38,-266.07 160.38,-266.07 160.38,-252.99 160.38,-252.99 160.38,-246.99 166.38,-240.99 172.38,-240.99 172.38,-240.99 374.73,-240.99 374.73,-240.99 380.73,-240.99 386.73,-246.99 386.73,-252.99 386.73,-252.99 386.73,-266.07 386.73,-266.07 386.73,-272.07 380.73,-278.07 374.73,-278.07"/>
+<text xml:space="preserve" text-anchor="middle" x="273.55" y="-260.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">requested</text>
+<text xml:space="preserve" text-anchor="middle" x="273.55" y="-247.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(same transaction as the decision)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M349.98,-197.74C349.98,-197.74 197.12,-197.74 197.12,-197.74 191.12,-197.74 185.12,-191.74 185.12,-185.74 185.12,-185.74 185.12,-172.66 185.12,-172.66 185.12,-166.66 191.12,-160.66 197.12,-160.66 197.12,-160.66 349.98,-160.66 349.98,-160.66 355.98,-160.66 361.98,-166.66 361.98,-172.66 361.98,-172.66 361.98,-185.74 361.98,-185.74 361.98,-191.74 355.98,-197.74 349.98,-197.74"/>
+<text xml:space="preserve" text-anchor="middle" x="273.55" y="-180.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sending</text>
+<text xml:space="preserve" text-anchor="middle" x="273.55" y="-166.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(marked BEFORE the call)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M273.55,-240.36C273.55,-230.67 273.55,-218.55 273.55,-207.73"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="276.35,-207.78 273.55,-199.78 270.75,-207.78 276.35,-207.78"/>
+<text xml:space="preserve" text-anchor="middle" x="280.68" y="-214.54" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">job</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M211.35,-117.41C211.35,-117.41 93.75,-117.41 93.75,-117.41 87.75,-117.41 81.75,-111.41 81.75,-105.41 81.75,-105.41 81.75,-92.33 81.75,-92.33 81.75,-86.33 87.75,-80.33 93.75,-80.33 93.75,-80.33 211.35,-80.33 211.35,-80.33 217.35,-80.33 223.35,-86.33 223.35,-92.33 223.35,-92.33 223.35,-105.41 223.35,-105.41 223.35,-111.41 217.35,-117.41 211.35,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="152.55" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pending</text>
+<text xml:space="preserve" text-anchor="middle" x="152.55" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(Paystack accepted)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M245.49,-160.03C228.38,-148.96 206.37,-134.71 188.06,-122.86"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="189.97,-120.76 181.73,-118.76 186.93,-125.46 189.97,-120.76"/>
+<text xml:space="preserve" text-anchor="middle" x="229.29" y="-134.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">200</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M318.73,-37.08C318.73,-37.08 212.38,-37.08 212.38,-37.08 206.38,-37.08 200.38,-31.08 200.38,-25.08 200.38,-25.08 200.38,-12 200.38,-12 200.38,-6 206.38,0 212.38,0 212.38,0 318.73,0 318.73,0 324.73,0 330.73,-6 330.73,-12 330.73,-12 330.73,-25.08 330.73,-25.08 330.73,-31.08 324.73,-37.08 318.73,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="265.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">failed</text>
+<text xml:space="preserve" text-anchor="middle" x="265.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(Paystack said no)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M272.65,-160.31C271.26,-132.69 268.57,-79.49 266.93,-46.98"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="269.74,-46.97 266.54,-39.12 264.14,-47.25 269.74,-46.97"/>
+<text xml:space="preserve" text-anchor="middle" x="278.73" y="-94.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">4xx</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M488.1,-117.41C488.1,-117.41 327,-117.41 327,-117.41 321,-117.41 315,-111.41 315,-105.41 315,-105.41 315,-92.33 315,-92.33 315,-86.33 321,-80.33 327,-80.33 327,-80.33 488.1,-80.33 488.1,-80.33 494.1,-80.33 500.1,-86.33 500.1,-92.33 500.1,-92.33 500.1,-105.41 500.1,-105.41 500.1,-111.41 494.1,-117.41 488.1,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="407.55" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">still sending after a timeout:</text>
+<text xml:space="preserve" text-anchor="middle" x="407.55" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a person checks Paystack</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M304.63,-160.03C323.66,-148.91 348.17,-134.58 368.5,-122.7"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="369.84,-125.16 375.33,-118.7 367.01,-120.32 369.84,-125.16"/>
+<text xml:space="preserve" text-anchor="middle" x="373.32" y="-134.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no answer</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M155.1,-37.08C155.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 155.1,0 155.1,0 161.1,0 167.1,-6 167.1,-12 167.1,-12 167.1,-25.08 167.1,-25.08 167.1,-31.08 161.1,-37.08 155.1,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="83.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">processed</text>
+<text xml:space="preserve" text-anchor="middle" x="83.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ledger: refund movement</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M97.63,-79.71C91.57,-75.56 86.19,-70.5 82.3,-64.33 79.03,-59.15 77.89,-52.92 77.88,-46.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="80.67,-47.06 78.53,-38.86 75.09,-46.6 80.67,-47.06"/>
+<text xml:space="preserve" text-anchor="middle" x="123.93" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">refund.processed</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M167.08,-79.79C174.81,-70.96 184.85,-60.65 195.3,-53.08 200.92,-49.01 207.11,-45.22 213.41,-41.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="214.29,-44.47 220.08,-38.28 211.7,-39.51 214.29,-44.47"/>
+<text xml:space="preserve" text-anchor="middle" x="224.93" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">refund.failed</text>
+</g>
+</g>
+</svg>

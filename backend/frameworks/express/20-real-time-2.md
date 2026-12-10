@@ -312,6 +312,7 @@ Try each one before you open the answer.
 2. Count open streams, and show the number in `GET /v2/admin/queues`.
 3. On shutdown (`SIGTERM`), end every open stream before the server stops, so screens reconnect elsewhere.
 4. Write the tests from step 5, including the leak test.
+5. Close the gap [[backend/frameworks/express/19-short-links-2|Short Links 2]] left open: when staff disable a link, publish its code on a `links` channel, and have every server delete it from its local cache at once instead of within 30 seconds.
 
 **Done when** a test payment makes a card appear on the kitchen screen within a second without anyone refreshing, it still works with two servers on different ports (screen on one, webhook sent to the other), turning the Wi-Fi off and on shows every order paid in between, a used ticket gets 401, and the open-streams count goes back to zero after closing every tab.
 
@@ -320,9 +321,9 @@ Try each one before you open the answer.
 
 The kitchen now hears about every paid order the moment it happens, across any number of servers, and never misses one, because each connection starts from the truth.
 
-That's the end of Part 4. Mama Put API is a full product: accounts, payments, webhooks, jobs, caching, live updates, all over one style of API, REST. But not every client wants REST. The new phone app team says: "the order screen needs the order, its dish, the dish's photo and the customer's last three orders, and that's four REST calls on a slow network". They want to ask for exactly what they need, in one request. That's GraphQL, and it starts Part 5: other ways to talk.
+Mama now has riders of her own, and customers want to talk to them: "the gate is on the left", "I'm outside". A stream only talks one way. A conversation needs both directions on one connection.
 
-**Next:** [[backend/frameworks/express/21-graphql-1|GraphQL 1]]. The same menu and orders as a GraphQL schema, served from the same Express app by the same services.
+**Next:** [[backend/frameworks/express/20-websockets-1|WebSockets 1: A Chat Between Ada and Her Rider]]. Logging in before the upgrade, a checked message protocol, and messages stored once, in order.
 
 ## Related
 <!-- bite: b89170ce-9eae-4fd0-a916-32988011fe0e -->

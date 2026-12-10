@@ -12,7 +12,7 @@ Lesson 00 installs everything. From lesson 01 the app starts as a server that an
 
 1. A main API with a menu, orders, customer accounts and kitchen-staff roles, stored in PostgreSQL.
 2. A well-designed API: one response shape everywhere, pagination, filtering, searching, sorting and field selection, two versions running side by side, and OpenAPI docs.
-3. Payments through Paystack, webhooks in and out, idempotency so nothing happens twice, background jobs, Redis caching, and a kitchen screen that shows new orders live.
+3. Payments through Paystack with refunds, a ledger and daily reconciliation, webhooks in and out, idempotency so nothing happens twice, background jobs on a schedule you can trust, Redis caching, short links for flyers, a kitchen screen that shows new orders live, and a chat between customers and riders.
 4. The same data offered over **GraphQL**, and as an **MCP server** so AI assistants can browse the menu and place orders for a customer, and a **second service** for notifications that the main API talks to over events and **gRPC**, so you learn how microservices talk and how they fail.
 5. Tests at every level, logs, metrics and tracing across both services, Docker for the whole system, and automatic deployment when you push.
 
@@ -73,10 +73,17 @@ Every lesson ends with **your project so far** (the folder tree and what each fi
 1. [[backend/frameworks/express/17-payments-and-webhooks-3|17 — Payments and Webhooks 3: Sending Our Own Webhooks]]: signed webhooks to Okada Riders with retries, backoff and jitter, and tests.
 1. [[backend/frameworks/express/18-background-jobs-1|18 — Background Jobs and Queues 1: Queues and a Worker]]: what belongs in a job, BullMQ on Redis, and the worker as a second program.
 1. [[backend/frameworks/express/18-background-jobs-2|18 — Background Jobs and Queues 2: Using Jobs Safely]]: job ids, delayed and scheduled jobs, a sweeper, polite shutdown, and tests.
+1. [[backend/frameworks/express/18-background-jobs-3|18 — Background Jobs and Queues 3: A Scheduler You Can Trust]]: Lagos time, one run per slot claimed in Postgres, and catching up on missed days.
+1. [[backend/frameworks/express/18-payments-and-webhooks-4|18 — Payments and Webhooks 4: Refunds and a Ledger That Balances]]: double-entry movements, Paystack's fees, and refunds that never go out twice.
+1. [[backend/frameworks/express/18-payments-and-webhooks-5|18 — Payments and Webhooks 5: Reconciling with Paystack Every Morning]]: one Lagos day of Paystack's payments against ours, fixing what's safe and reporting the rest.
 1. [[backend/frameworks/express/19-caching-1|19 — Caching with Redis 1: Cache-Aside, at the Right Layer]]: what to cache, a second Redis, a cache-aside helper, and caching below the presenter.
 1. [[backend/frameworks/express/19-caching-2|19 — Caching with Redis 2: Staying Honest, HTTP Caching and Shared Limits]]: generations, `Cache-Control` and `ETag`, and rate limits in Redis.
+1. [[backend/frameworks/express/19-short-links-1|19 — Short Links 1: Codes, Redirects and Safe Destinations]]: base-62 codes from a sequence, allow-listed destinations, and 302, 404 or 410.
+1. [[backend/frameworks/express/19-short-links-2|19 — Short Links 2: Hot Links, Click Counts and Many Servers]]: a local cache in front of Redis, caching "not found", and clicks written once a second.
 1. [[backend/frameworks/express/20-real-time-1|20 — Real-time Updates 1: A Stream for the Kitchen]]: polling, SSE and WebSockets, an SSE stream with heartbeats, and snapshot then changes.
 1. [[backend/frameworks/express/20-real-time-2|20 — Real-time Updates 2: Logins, Many Servers and Customers]]: stream tickets, Redis pub/sub across servers, and a customer stream.
+1. [[backend/frameworks/express/20-websockets-1|20 — WebSockets 1: A Chat Between Ada and Her Rider]]: checks before the upgrade, a zod message protocol, messages numbered once, and heartbeats.
+1. [[backend/frameworks/express/20-websockets-2|20 — WebSockets 2: Many Servers, Slow Phones and Missed Messages]]: a Redis channel per chat, filling gaps, backpressure, limits and polite closing.
 
 **Part 5: other ways to talk**
 

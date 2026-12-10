@@ -1,0 +1,47 @@
+<svg role="img" width="763pt" height="73pt"
+ viewBox="0.00 0.00 763.00 73.00" xmlns="http://www.w3.org/2000/svg">
+<title>Tunde's phone has shown up to message 9 when message 12 arrives: 10 and 11 are missing, so it holds 12 and asks for history after 9; 10 and 11 come back, and the phone shows 10, 11, 12 in order; a repeat of 11 later is ignored</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 744.5,-55.08 744.5,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M87.6,-37.08C87.6,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 87.6,0 87.6,0 93.6,0 99.6,-6 99.6,-12 99.6,-12 99.6,-25.08 99.6,-25.08 99.6,-31.08 93.6,-37.08 87.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="49.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">last shown: 9</text>
+<text xml:space="preserve" text-anchor="middle" x="49.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">receives 12</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M267.2,-37.08C267.2,-37.08 143.6,-37.08 143.6,-37.08 137.6,-37.08 131.6,-31.08 131.6,-25.08 131.6,-25.08 131.6,-12 131.6,-12 131.6,-6 137.6,0 143.6,0 143.6,0 267.2,0 267.2,0 273.2,0 279.2,-6 279.2,-12 279.2,-12 279.2,-25.08 279.2,-25.08 279.2,-31.08 273.2,-37.08 267.2,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="205.4" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">gap: 10, 11 missing</text>
+<text xml:space="preserve" text-anchor="middle" x="205.4" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">hold 12, ask ?after=9</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M100.25,-18.54C107.15,-18.54 114.4,-18.54 121.72,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="121.49,-21.34 129.49,-18.54 121.49,-15.74 121.49,-21.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M404.8,-36.54C404.8,-36.54 323.2,-36.54 323.2,-36.54 317.2,-36.54 311.2,-30.54 311.2,-24.54 311.2,-24.54 311.2,-12.54 311.2,-12.54 311.2,-6.54 317.2,-0.54 323.2,-0.54 323.2,-0.54 404.8,-0.54 404.8,-0.54 410.8,-0.54 416.8,-6.54 416.8,-12.54 416.8,-12.54 416.8,-24.54 416.8,-24.54 416.8,-30.54 410.8,-36.54 404.8,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="364" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">history: 10, 11</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M279.66,-18.54C287.04,-18.54 294.49,-18.54 301.74,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="301.27,-21.34 309.27,-18.54 301.27,-15.74 301.27,-21.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M558.9,-37.08C558.9,-37.08 460.8,-37.08 460.8,-37.08 454.8,-37.08 448.8,-31.08 448.8,-25.08 448.8,-25.08 448.8,-12 448.8,-12 448.8,-6 454.8,0 460.8,0 460.8,0 558.9,0 558.9,0 564.9,0 570.9,-6 570.9,-12 570.9,-12 570.9,-25.08 570.9,-25.08 570.9,-31.08 564.9,-37.08 558.9,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="509.85" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">shows 10, 11, 12</text>
+<text xml:space="preserve" text-anchor="middle" x="509.85" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">last = 12</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M417.34,-18.54C424.46,-18.54 431.85,-18.54 439.21,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="438.98,-21.34 446.98,-18.54 438.98,-15.74 438.98,-21.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M714.5,-37.08C714.5,-37.08 614.9,-37.08 614.9,-37.08 608.9,-37.08 602.9,-31.08 602.9,-25.08 602.9,-25.08 602.9,-12 602.9,-12 602.9,-6 608.9,0 614.9,0 614.9,0 714.5,0 714.5,0 720.5,0 726.5,-6 726.5,-12 726.5,-12 726.5,-25.08 726.5,-25.08 726.5,-31.08 720.5,-37.08 714.5,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="664.7" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">11 again: &lt;= last,</text>
+<text xml:space="preserve" text-anchor="middle" x="664.7" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ignored</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M571.26,-18.54C578.48,-18.54 585.89,-18.54 593.24,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="592.96,-21.34 600.96,-18.54 592.96,-15.74 592.96,-21.34"/>
+</g>
+</g>
+</svg>

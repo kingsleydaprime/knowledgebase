@@ -1,0 +1,57 @@
+<svg role="img" width="238pt" height="431pt"
+ viewBox="0.00 0.00 238.00 431.00" xmlns="http://www.w3.org/2000/svg">
+<title>One summary per day, whatever BullMQ does: worker A claims the 9 December slot at 06:00; the same job run again on B a minute later finds the lease held and skips; A dies, the 30-minute lease ends, B takes over as attempt 2 and finishes; a claim after that finds the slot finished and does nothing</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 412.9)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-412.9 219.6,-412.9 219.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M182.47,-394.9C182.47,-394.9 19.12,-394.9 19.12,-394.9 13.12,-394.9 7.12,-388.9 7.12,-382.9 7.12,-382.9 7.12,-356.32 7.12,-356.32 7.12,-350.32 13.12,-344.32 19.12,-344.32 19.12,-344.32 182.47,-344.32 182.47,-344.32 188.47,-344.32 194.47,-350.32 194.47,-356.32 194.47,-356.32 194.47,-382.9 194.47,-382.9 194.47,-388.9 188.47,-394.9 182.47,-394.9"/>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-377.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">06:00 worker A claims</text>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-364.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">daily&#45;summary / 2026&#45;12&#45;09</text>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-350.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">lease until 06:30</text>
+</g>
+<g id="node2" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M182.47,-312.32C182.47,-312.32 19.12,-312.32 19.12,-312.32 13.12,-312.32 7.12,-306.32 7.12,-300.32 7.12,-300.32 7.12,-287.24 7.12,-287.24 7.12,-281.24 13.12,-275.24 19.12,-275.24 19.12,-275.24 182.47,-275.24 182.47,-275.24 188.47,-275.24 194.47,-281.24 194.47,-287.24 194.47,-287.24 194.47,-300.32 194.47,-300.32 194.47,-306.32 188.47,-312.32 182.47,-312.32"/>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-294.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">06:01 same job on worker B</text>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-281.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">lease held: skip</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M100.8,-344.03C100.8,-336.99 100.8,-329.28 100.8,-322.09"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="103.6,-322.23 100.8,-314.23 98,-322.23 103.6,-322.23"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M144.22,-243.24C144.22,-243.24 57.38,-243.24 57.38,-243.24 51.38,-243.24 45.37,-237.24 45.37,-231.24 45.37,-231.24 45.37,-219.24 45.37,-219.24 45.37,-213.24 51.37,-207.24 57.37,-207.24 57.37,-207.24 144.22,-207.24 144.22,-207.24 150.22,-207.24 156.22,-213.24 156.22,-219.24 156.22,-219.24 156.22,-231.24 156.22,-231.24 156.22,-237.24 150.22,-243.24 144.22,-243.24"/>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-219.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">A dies at 06:10</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M100.8,-274.6C100.8,-267.93 100.8,-260.24 100.8,-252.98"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="103.6,-253 100.8,-245 98,-253 103.6,-253"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M189.6,-175.24C189.6,-175.24 12,-175.24 12,-175.24 6,-175.24 0,-169.24 0,-163.24 0,-163.24 0,-150.16 0,-150.16 0,-144.16 6,-138.16 12,-138.16 12,-138.16 189.6,-138.16 189.6,-138.16 195.6,-138.16 201.6,-144.16 201.6,-150.16 201.6,-150.16 201.6,-163.24 201.6,-163.24 201.6,-169.24 195.6,-175.24 189.6,-175.24"/>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">06:31 B claims again</text>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-144.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">lease had ended: attempts = 2</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M100.8,-206.76C100.8,-200.04 100.8,-192.21 100.8,-184.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="103.6,-185.28 100.8,-177.28 98,-185.28 103.6,-185.28"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M142.35,-106.16C142.35,-106.16 59.25,-106.16 59.25,-106.16 53.25,-106.16 47.25,-100.16 47.25,-94.16 47.25,-94.16 47.25,-81.08 47.25,-81.08 47.25,-75.08 53.25,-69.08 59.25,-69.08 59.25,-69.08 142.35,-69.08 142.35,-69.08 148.35,-69.08 154.35,-75.08 154.35,-81.08 154.35,-81.08 154.35,-94.16 154.35,-94.16 154.35,-100.16 148.35,-106.16 142.35,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">B finishes:</text>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">finished_at set</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M100.8,-137.72C100.8,-130.96 100.8,-123.1 100.8,-115.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="103.6,-116.16 100.8,-108.16 98,-116.16 103.6,-116.16"/>
+</g>
+<g id="node6" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M164.85,-37.08C164.85,-37.08 36.75,-37.08 36.75,-37.08 30.75,-37.08 24.75,-31.08 24.75,-25.08 24.75,-25.08 24.75,-12 24.75,-12 24.75,-6 30.75,0 36.75,0 36.75,0 164.85,0 164.85,0 170.85,0 176.85,-6 176.85,-12 176.85,-12 176.85,-25.08 176.85,-25.08 176.85,-31.08 170.85,-37.08 164.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">any later claim:</text>
+<text xml:space="preserve" text-anchor="middle" x="100.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">finished, nothing to do</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M100.8,-68.64C100.8,-61.88 100.8,-54.02 100.8,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="103.6,-47.08 100.8,-39.08 98,-47.08 103.6,-47.08"/>
+</g>
+</g>
+</svg>

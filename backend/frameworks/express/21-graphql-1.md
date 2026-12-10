@@ -409,7 +409,7 @@ But one innocent query, 20 orders with their dishes, runs 21 SQL queries. And a 
 <!-- bite: 1288298b-9841-4c64-99e9-ef5e871b8804 -->
 
 - [[backend/03-api-engineering/index|API Design]]: REST, GraphQL and gRPC side by side
-- [[backend/frameworks/express/20-real-time-2|Previous: Real-time Updates 2]]
+- [[backend/frameworks/express/20-websockets-2|Previous: WebSockets 2]]
 
 ## About this lesson
 <!-- bite: bace5ea3-bf43-44aa-9c4a-3ba73a7f94bc -->
