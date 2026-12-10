@@ -430,8 +430,8 @@ By area: backend 308 · dsa 67 · machine-learning 43 · game-development 41 · 
 | other | [[data-science/05-data-visualization\|data-science/05-data-visualization]] | Python | — |
 | other | [[databases/03-storage-and-page-layout\|databases/03-storage-and-page-layout]] | Python | — |
 | other | [[databases/database-design-reference\|databases/database-design-reference]] | TS/JS | — |
-| other | [[desktop/frameworks/electron\|desktop/frameworks/electron]] | TS/JS | — |
-| other | [[desktop/frameworks/qt\|desktop/frameworks/qt]] | Python | — |
+| other | [[desktop/frameworks/electron/index\|desktop/frameworks/electron/index]] | TS/JS | — |
+| other | [[desktop/frameworks/qt/index\|desktop/frameworks/qt/index]] | Python | — |
 | other | [[devops/01-linux/12-bash-scripting\|devops/01-linux/12-bash-scripting]] | TS/JS | — |
 | other | [[devops/03-docker/01-new-docker\|devops/03-docker/01-new-docker]] | TS/JS | — |
 | other | [[devops/04-vps/vps-deployment-reference\|devops/04-vps/vps-deployment-reference]] | TS/JS | — |

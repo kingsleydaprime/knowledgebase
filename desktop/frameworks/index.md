@@ -1,3 +1,7 @@
+---
+subject_group: true
+---
+
 # desktop/frameworks/ — Ways of Building a Desktop App
 
 **Same convention as [[backend/frameworks/index|backend/frameworks/]]:** the concepts live in [[desktop/01-what-desktop-development-is|the course note]]; this is "how *this* stack does it."
@@ -8,13 +12,13 @@
 
 | Framework | Language | Approach | Binary size | Status |
 |---|---|---|---|---|
-| **[[desktop/frameworks/tauri\|Tauri]]** | **Rust** + any web frontend | OS webview | **~5–15 MB** | scaffold |
-| **[[desktop/frameworks/electron\|Electron]]** | **JS/TS** + Node | Bundled Chromium | ~120–200 MB | scaffold |
-| **[[desktop/frameworks/qt\|Qt]]** | **C++** or Python (PySide/PyQt) | Native widgets | ~15–40 MB | scaffold |
-| **[[desktop/frameworks/dotnet\|.NET]]** | **C#** | Native (WinUI/MAUI/Avalonia) | ~20–80 MB | scaffold |
-| **[[desktop/frameworks/native\|Native]]** | Swift / C# / C++ | Platform SDKs | Smallest | scaffold |
+| **[[desktop/frameworks/tauri/index\|Tauri]]** | **Rust** + any web frontend | OS webview | **~5–15 MB** | 29 lessons planned |
+| **[[desktop/frameworks/electron/index\|Electron]]** | **JS/TS** + Node | Bundled Chromium | ~120–200 MB | 29 lessons planned |
+| **[[desktop/frameworks/qt/index\|Qt]]** | **C++** or Python (PySide/PyQt) | Native widgets | ~15–40 MB | 29 lessons planned |
+| **[[desktop/frameworks/dotnet/index\|.NET]]** | **C#** | Native (WinUI/MAUI/Avalonia) | ~20–80 MB | 29 lessons planned |
+| **[[desktop/frameworks/native/index\|Native]]** | Swift / C# / C++ | Platform SDKs | Smallest | 29 lessons planned |
 
-**Scaffold means scaffold** — a page with the shape and the things worth knowing, no written course. The vault's convention is to say so rather than imply depth that isn't there.
+**Planned means planned:** each framework is now a subject with 29 lessons set up as Coming soon (2026-12-10), and its index keeps the shape and the things worth knowing. The vault's convention is to say so rather than imply depth that isn't there.
 
 ## The axis they differ on
 
