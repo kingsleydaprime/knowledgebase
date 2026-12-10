@@ -142,23 +142,35 @@ Our running example is the line from $(1, 1)$ to $(8, 5)$:
 
 $$\Delta x = 8 - 1 = 7 \qquad \Delta y = 5 - 1 = 4$$
 
-The first question is how many steps to take. We could step 7 times (one per column) or 4 times (one per row). Which one?
+The first question is how many steps to take. We could step 7 times (one per column) or 4 times (one per row). Which one? First, what a step is.
+
+## What a step is
+<!-- bite: 05b884d2-7dc7-4227-ace2-d115e497e715 -->
+
+A **step** is one move along the line: $x$ moves a bit, $y$ moves a bit, and one pixel is lit. The number of steps is how many moves it takes to get from the start to the end.
+
+To land exactly on the end, the whole $\Delta x$ and the whole $\Delta y$ are shared equally between the steps. So on every step:
+
+1. $x$ moves by $\Delta x / \text{steps}$.
+2. $y$ moves by $\Delta y / \text{steps}$.
+
+For our line, take 4 steps and each step moves $x$ by $7/4 = 1.75$ and $y$ by $4/4 = 1$. Take 7 steps and each step moves $x$ by $7/7 = 1$ and $y$ by $4/7 \approx 0.57$. Whichever change you count steps by moves exactly 1 each time; the other moves by a fraction.
 
 ## Why the bigger change is our steps
 <!-- bite: 8544eafa-4c81-4492-a6b0-a7e278949e66 -->
 
 In DDA, the bigger change will be our steps to use. The reason is that if you use the smaller steps, your line on the screen won't draw well: there'll be dotted pixels with gaps between them. But if the steps are the bigger one, you know it covers up, because every column (or row) gets a pixel.
 
-Here is our line both ways. On the left, steps $= \Delta y = 4$, so $x$ jumps 1.75 at a time and columns 2, 4 and 7 are skipped. On the right, steps $= \Delta x = 7$, and every column gets one pixel.
+Here is our line both ways. The red dots are where each step lands, before rounding to a pixel. On the left, steps $= \Delta y = 4$, so $y$ moves 1 but $x$ jumps 1.75 each step: 1, 2.75, 4.5, 6.25, 8. Rounded, that lights columns 1, 3, 5, 6 and 8, so columns 2, 4 and 7 are skipped. On the right, steps $= \Delta x = 7$, so $x$ moves 1 and $y$ moves 0.57, and every column gets one pixel.
 
-![The line (1,1) to (8,5) drawn twice. Left: steps = delta y = 4 lights only 5 orange pixels, with gaps at columns 2, 4 and 7. Right: steps = delta x = 7 lights 8 blue pixels in a solid line.](images/dda-steps-short-vs-long.svg)
+![The line (1,1) to (8,5) drawn twice, with red dots where each step lands. Left: steps = delta y = 4, each step moves x by 1.75 and y by 1, so x lands on 1, 2.75, 4.5, 6.25 and 8 and only 5 orange pixels light, with gaps at columns 2, 4 and 7. Right: steps = delta x = 7, each step moves x by 1 and y by about 0.57, lighting 8 blue pixels in a solid line.](images/dda-steps-short-vs-long.svg)
 
 So for our line, $\text{steps} = \Delta x = 7$.
 
 ## DDA: the increments
 <!-- bite: 5ed4fc3a-2d9a-4a15-afe9-a5a531b94556 -->
 
-Now share each change equally over the steps. That gives how much to add to $x$ and to $y$ at every step:
+These per-step moves have a name: the **increments**. With steps $= 7$, they are:
 
 $$x_{inc} = \frac{\Delta x}{\text{steps}} = \frac{7}{7} = 1 \qquad y_{inc} = \frac{\Delta y}{\text{steps}} = \frac{4}{7} = 0.57$$
 

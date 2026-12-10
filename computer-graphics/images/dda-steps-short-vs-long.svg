@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" width="620" height="300" role="img">
-<title>The line (1,1) to (8,5) drawn with steps = delta y = 4 leaves columns 2, 4 and 7 empty; with steps = delta x = 7 every column gets a pixel</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 330" width="620" height="330" role="img">
+<title>The line (1,1) to (8,5) drawn with steps = delta y = 4: each step moves x by 7/4 = 1.75 and y by 1, so columns 2, 4 and 7 are empty. With steps = delta x = 7: each step moves x by 1 and y by 4/7, about 0.57, so every column gets a pixel</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
 <line x1="35.0" y1="30.0" x2="35.0" y2="212.0" stroke="#cbd2d9" stroke-width="1"/>
 <line x1="61.0" y1="30.0" x2="61.0" y2="212.0" stroke="#cbd2d9" stroke-width="1"/>
@@ -43,10 +43,17 @@
 <rect x="192.5" y="83.5" width="23.0" height="23.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
 <rect x="244.5" y="57.5" width="23.0" height="23.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
 <line x1="74.0" y1="173.0" x2="256.0" y2="69.0" stroke="#dc2626" stroke-width="2"/>
+<circle cx="74.0" cy="173.0" r="3.5" fill="#dc2626" stroke="none"/>
+<circle cx="119.5" cy="147.0" r="3.5" fill="#dc2626" stroke="none"/>
+<circle cx="165.0" cy="121.0" r="3.5" fill="#dc2626" stroke="none"/>
+<circle cx="210.5" cy="95.0" r="3.5" fill="#dc2626" stroke="none"/>
+<circle cx="256.0" cy="69.0" r="3.5" fill="#dc2626" stroke="none"/>
 <text x="100.0" y="24.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">gap</text>
 <text x="152.0" y="24.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">gap</text>
 <text x="230.0" y="24.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">gap</text>
 <text x="165.0" y="250.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">steps = Δy = 4: 5 pixels, gaps</text>
+<text x="165.0" y="268.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">each step: x + 7/4 = 1.75, y + 4/4 = 1</text>
+<text x="165.0" y="284.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x lands on 1, 2.75, 4.5, 6.25, 8</text>
 <line x1="340.0" y1="30.0" x2="340.0" y2="212.0" stroke="#cbd2d9" stroke-width="1"/>
 <line x1="366.0" y1="30.0" x2="366.0" y2="212.0" stroke="#cbd2d9" stroke-width="1"/>
 <line x1="392.0" y1="30.0" x2="392.0" y2="212.0" stroke="#cbd2d9" stroke-width="1"/>
@@ -92,6 +99,16 @@
 <rect x="523.5" y="83.5" width="23.0" height="23.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
 <rect x="549.5" y="57.5" width="23.0" height="23.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
 <line x1="379.0" y1="173.0" x2="561.0" y2="69.0" stroke="#dc2626" stroke-width="2"/>
+<circle cx="379.0" cy="173.0" r="3.5" fill="#dc2626" stroke="none"/>
+<circle cx="405.0" cy="158.1" r="3.5" fill="#dc2626" stroke="none"/>
+<circle cx="431.0" cy="143.3" r="3.5" fill="#dc2626" stroke="none"/>
+<circle cx="457.0" cy="128.4" r="3.5" fill="#dc2626" stroke="none"/>
+<circle cx="483.0" cy="113.6" r="3.5" fill="#dc2626" stroke="none"/>
+<circle cx="509.0" cy="98.7" r="3.5" fill="#dc2626" stroke="none"/>
+<circle cx="535.0" cy="83.9" r="3.5" fill="#dc2626" stroke="none"/>
+<circle cx="561.0" cy="69.0" r="3.5" fill="#dc2626" stroke="none"/>
 <text x="470.0" y="250.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">steps = Δx = 7: 8 pixels, solid</text>
-<text x="310.0" y="285.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Step by the bigger change, so no column (or row) is skipped.</text>
+<text x="470.0" y="268.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">each step: x + 7/7 = 1, y + 4/7 ≈ 0.57</text>
+<text x="470.0" y="284.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x lands on 1, 2, 3, 4, 5, 6, 7, 8</text>
+<text x="310.0" y="315.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Red dots: where each step lands, before rounding. Step by the bigger change, so none is skipped.</text>
 </svg>

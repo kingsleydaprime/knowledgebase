@@ -942,24 +942,35 @@ def line_slope_types():
 
 
 def dda_steps_short_vs_long():
-    short, _ = dda_points(1, 1, 8, 5, steps=4)
-    full, _ = dda_points(1, 1, 8, 5)
+    short, short_exact = dda_points(1, 1, 8, 5, steps=4)
+    full, full_exact = dda_points(1, 1, 8, 5)
     assert short == [(1, 1), (3, 2), (5, 3), (6, 4), (8, 5)]
     assert full == [(1, 1), (2, 2), (3, 2), (4, 3), (5, 3), (6, 4), (7, 4), (8, 5)]
-    s = Svg(620, 300, 'The line (1,1) to (8,5) drawn with steps = delta y = 4 leaves columns 2, 4 and 7 empty; '
-                      'with steps = delta x = 7 every column gets a pixel')
-    for k, (pts, title, col) in enumerate(((short, 'steps = Δy = 4: 5 pixels, gaps', ORANGE),
-                                           (full, 'steps = Δx = 7: 8 pixels, solid', PIX))):
+    assert [float(x) for x, _ in short_exact] == [1, 2.75, 4.5, 6.25, 8]
+    assert [round(float(y), 2) for _, y in full_exact] == [1, 1.57, 2.14, 2.71, 3.29, 3.86, 4.43, 5]
+    s = Svg(620, 330, 'The line (1,1) to (8,5) drawn with steps = delta y = 4: each step moves x by 7/4 = 1.75 and '
+                      'y by 1, so columns 2, 4 and 7 are empty. With steps = delta x = 7: each step moves x by 1 and '
+                      'y by 4/7, about 0.57, so every column gets a pixel')
+    panels = ((short, short_exact, 'steps = Δy = 4: 5 pixels, gaps', ORANGE,
+               'each step: x + 7/4 = 1.75, y + 4/4 = 1', 'x lands on 1, 2.75, 4.5, 6.25, 8'),
+              (full, full_exact, 'steps = Δx = 7: 8 pixels, solid', PIX,
+               'each step: x + 7/7 = 1, y + 4/7 ≈ 0.57', 'x lands on 1, 2, 3, 4, 5, 6, 7, 8'))
+    for k, (pts, exact, title, col, moves, lands) in enumerate(panels):
         g = PixelGrid(s, 10, 7, 26, left=35 + k * 305, top=30)
         g.draw()
         for x, y in pts:
             g.pixel(x, y, col)
         g.true_line(1, 1, 8, 5)
+        for x, y in exact:      # where each step lands, before rounding
+            s.circle(g.px(float(x)), g.py(float(y)), 3.5, TRUE)
         if k == 0:
             for x in (2, 4, 7):
                 s.text(g.px(x), g.top - 6, 'gap', 10, TRUE, weight='bold')
-        s.text(g.left + 130, 250, title, 12, weight='bold')
-    s.text(310, 285, 'Step by the bigger change, so no column (or row) is skipped.', 12)
+        cx = g.left + 130
+        s.text(cx, 250, title, 12, weight='bold')
+        s.text(cx, 268, moves, 11)
+        s.text(cx, 284, lands, 11)
+    s.text(310, 315, 'Red dots: where each step lands, before rounding. Step by the bigger change, so none is skipped.', 11)
     s.save('dda-steps-short-vs-long.svg', OUT)
 
 
