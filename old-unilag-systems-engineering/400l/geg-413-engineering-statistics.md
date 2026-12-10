@@ -16,13 +16,14 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics|Frequency analysis]]**
-   - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#5. What summaries hide|5. What summaries hide]]
-   - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#Worked example — runnable|Worked example — runnable]]
+   - Taught together with Data reduction techniques: [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics|read the same lesson]]
 2. **[[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics|Data reduction techniques]]**
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#3. The three averages|3. The three averages]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#4. Grouped data|4. Grouped data]]
+   - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#5. What summaries hide|5. What summaries hide]]
+   - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#Worked example — runnable|Worked example — runnable]]
 3. **[[mathematics/05-probability-statistics/03-probability/01-probability|Random events]]**
    - [[mathematics/05-probability-statistics/03-probability/01-probability#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/03-probability/01-probability#2. Terminology|2. Terminology]]

@@ -21,9 +21,9 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/01-what-control-theory-is-1#What control theory is|What control theory is]]
    - [[control-theory/01-what-control-theory-is-1#Open loop: decide, apply, hope|Open loop: decide, apply, hope]]
    - [[control-theory/01-what-control-theory-is-1#Closed loop: measure, compare, correct|Closed loop: measure, compare, correct]]
-3. **[[control-theory/01-what-control-theory-is-1|Feedback]]**
    - [[control-theory/01-what-control-theory-is-1#The cruise control on a hill: the setup|The cruise control on a hill: the setup]]
    - [[control-theory/01-what-control-theory-is-1#The cruise control on a hill: what happens|The cruise control on a hill: what happens]]
+3. **[[control-theory/01-what-control-theory-is-1|Feedback]]**
    - [[control-theory/01-what-control-theory-is-1#What feedback buys you: disturbances and a wrong model|What feedback buys you: disturbances and a wrong model]]
    - [[control-theory/01-what-control-theory-is-1#What feedback buys you: unstable plants and faster ones|What feedback buys you: unstable plants and faster ones]]
 4. **[[control-theory/03-modelling-1|Transfer functions]]**

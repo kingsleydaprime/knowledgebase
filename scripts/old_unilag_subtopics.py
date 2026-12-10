@@ -2,16 +2,12 @@
 
 Imported by scripts/old-unilag-guide.py, which renders them; run that script, not this one.
 
-THE STANDARD for every course page (his call, 2026-12-09): each topic with a written lesson
-gets its own section listing
-  1. its sub-topics, each linked to the exact heading that teaches it, with one plain
-     sentence saying what it is, and "(asked in past papers)" only when a past or practice
-     question in a bank really asks about it;
-  2. past questions (course question banks, the real papers in mock-exam-1, class tests);
-  3. practice questions written from the lessons;
-  4. the "Check your understanding" quiz of every lesson it draws on (found automatically).
-Each course page ends with "Whole papers and mock exams" when the course has any (PAPERS).
-Topics whose lesson is still a status: stub get no section until the lesson is written.
+How the guide uses this (his call, 2026-12-10; the per-topic sections were removed):
+  - each sub-topic heading marks where a topic sits in a lesson, so the course page can list
+    every part of the lesson from there to where the next topic starts;
+  - the sub-topic name becomes the part's label, and asked=True shows "(asked in past papers)".
+The one-line descriptions, past and practice questions are kept here as reference but are no
+longer shown on the pages. PAPERS still gives each page its "Whole papers and mock exams".
 """
 
 # SUBTOPICS[code][topic] = dict(subs=[...], past=[...]) gives a topic its own section on

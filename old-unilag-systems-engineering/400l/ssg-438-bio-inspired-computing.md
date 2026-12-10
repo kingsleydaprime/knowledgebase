@@ -35,6 +35,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/11-other-architectures/04-self-organising-systems-1#Types of self-organising system in AI, part 1|Types of self-organising system in AI, part 1]]
    - [[machine-learning/11-other-architectures/04-self-organising-systems-1#Types of self-organising system in AI, part 2|Types of self-organising system in AI, part 2]]
 5. **[[machine-learning/11-other-architectures/04-self-organising-systems-1|Emergence]]**
+   - Taught together with Self-organisation: [[machine-learning/11-other-architectures/04-self-organising-systems-1|read the same lesson]]
 6. **[[machine-learning/11-other-architectures/04-self-organising-systems-1|Self-organisation]]**
    - [[machine-learning/11-other-architectures/04-self-organising-systems-1#What a self-organising system is|What a self-organising system is]]
    - [[machine-learning/11-other-architectures/04-self-organising-systems-1#Why AI cares about self-organisation|Why AI cares about self-organisation]]

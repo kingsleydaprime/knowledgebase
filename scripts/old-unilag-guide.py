@@ -8,8 +8,14 @@ COURSES below is the source of truth for the guide. To add a level, add its cour
 (level=400, sem=1 or 2) in reading order, then run this and
 `python3 scripts/lesson-ids.py --assign` to give the new pages ids. Existing ids are kept.
 
-Sub-topics, past and practice questions per topic live in scripts/old_unilag_subtopics.py,
-which also states the page standard every course follows.
+Every page follows SSG 511's contents layout (his call, 2026-12-10): under each topic, every part
+(lesson `##` heading) you read, in order, each linked straight to it; see "the contents layout"
+below for how the parts are picked. Sub-topic data in scripts/old_unilag_subtopics.py (where each
+topic sits in its lessons, and what past papers ask) sharpens the lists for the courses that have
+it. Courses in MANUAL keep the hand-made list already on their page.
+
+The pages are generated: edit this file (or the sub-topic data) and rerun, never the pages. Topic
+order in COURSES is learning order, not always the outline's order.
 
 Each topic is ("Topic", ["subject/lesson-path"]) or ("Topic", NW) for "not written yet".
 Link the first part when a topic is split across lessons. Split lumped outline lines so
@@ -33,17 +39,17 @@ IME = "Industrial and Management Engineering"
 COURSES = [
   # ---------------- 100 Level, first semester ----------------
   dict(level=100, sem=1, code="GEG 113", title="Engineering Applied Mathematics I", units="3", status="Compulsory", topics=[
-    ("Representing vectors", ["mathematics/04-linear-algebra/02-vectors/01-vectors-1"]),
-    ("The resultant of several vectors", ["mathematics/04-linear-algebra/02-vectors/01-vectors-1"]),
     ("Lines and planes in space", ["mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes"]),
     ("Spheres", ["mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces"]),
+    ("Representing vectors", ["mathematics/04-linear-algebra/02-vectors/01-vectors-1"]),
+    ("The resultant of several vectors", ["mathematics/04-linear-algebra/02-vectors/01-vectors-1"]),
     ("The dot and cross products", ["mathematics/04-linear-algebra/02-vectors/03-vectors-3"]),
     ("Direction cosines", ["mathematics/04-linear-algebra/02-vectors/05-direction-cosines"]),
     ("Differentiating vector functions", ["mathematics/06-calculus/07-vector-calculus/01-vector-functions"]),
+    ("Newton's laws of motion", ["statics/01-forces-and-newtons-laws"]),
+    ("Conditions for equilibrium of coplanar forces", ["statics/02-equilibrium-of-coplanar-forces"]),
     ("Lami's theorem", ["statics/03-lamis-theorem-and-the-polygon-of-forces"]),
     ("The polygon of forces", ["statics/03-lamis-theorem-and-the-polygon-of-forces"]),
-    ("Conditions for equilibrium of coplanar forces", ["statics/02-equilibrium-of-coplanar-forces"]),
-    ("Newton's laws of motion", ["statics/01-forces-and-newtons-laws"]),
     ("Static equilibrium of particles and rigid bodies", ["statics/04-equilibrium-of-rigid-bodies"]),
     ("Distributed forces", ["statics/05-distributed-forces"]),
     ("Centroids and centres of gravity", ["statics/06-centroids-and-centres-of-gravity"]),
@@ -53,11 +59,11 @@ COURSES = [
     ("Friction", ["statics/10-friction"]),
   ]),
   dict(level=100, sem=1, code="GEG 115", title="Engineering Algebra I", units="2", status="Compulsory", topics=[
-    ("Axiomatic set theory", ["mathematics/02-discrete-math/04-sets-relations-and-functions"]),
     ("Operations on sets", ["mathematics/01-core/01-numbers/04-sets/01-sets"]),
     ("Boolean algebra", ["mathematics/02-discrete-math/02-logic"]),
-    ("Switching circuits and logic circuits", ["how-computers-work/04-logic/01-gates-from-transistors"]),
     ("Propositional logic", ["mathematics/02-discrete-math/02-logic"]),
+    ("Switching circuits and logic circuits", ["how-computers-work/04-logic/01-gates-from-transistors"]),
+    ("Axiomatic set theory", ["mathematics/02-discrete-math/04-sets-relations-and-functions"]),
     ("Transfinite induction and recursion", ["mathematics/02-discrete-math/05-induction-and-recursion"]),
     ("Sequences", ["mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence"]),
     ("Monotonic sequences and convergence", ["mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence"]),
@@ -71,13 +77,13 @@ COURSES = [
     ("Functions and limits", ["mathematics/06-calculus/02-calculus-1/02-limit-of-function/01-definition"]),
     ("Continuity", ["mathematics/06-calculus/02-calculus-1/04-continuity/01-definition"]),
     ("Differentiability", ["mathematics/06-calculus/02-calculus-1/06-defining-derivative/01-definition"]),
-    ("The mean value theorems", ["mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems"]),
     ("Differentiating algebraic, trigonometric, exponential and logarithmic functions", ["mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules"]),
+    ("Rates of change", ["mathematics/06-calculus/02-calculus-1/08-applications/01-related-rates"]),
+    ("Maximum and minimum problems", ["mathematics/06-calculus/02-calculus-1/08-applications/01-related-rates"]),
+    ("The mean value theorems", ["mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems"]),
     ("Curve sketching", ["mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching"]),
     ("L'Hôpital's rule", ["mathematics/06-calculus/02-calculus-1/11-lhopitals-rule/01-lhopitals-rule"]),
     ("Maclaurin and Taylor series", ["mathematics/06-calculus/08-real-analysis/04-taylor-and-maclaurin-series"]),
-    ("Rates of change", ["mathematics/06-calculus/02-calculus-1/08-applications/01-related-rates"]),
-    ("Maximum and minimum problems", ["mathematics/06-calculus/02-calculus-1/08-applications/01-related-rates"]),
     ("Rectilinear motion", ["rigid-body-dynamics/01-kinematics-of-a-particle"]),
   ]),
   dict(level=100, sem=1, code="MEG 111", title="Workshop Practice I", units="1", status="Compulsory", outline=False),
@@ -89,38 +95,38 @@ COURSES = [
   dict(level=100, sem=2, code="GEG 124", title="Engineering Applied Mathematics II", units="3", status="Compulsory", topics=[
     ("Kinematics of a particle", ["rigid-body-dynamics/01-kinematics-of-a-particle"]),
     ("Kinetics of a particle", ["rigid-body-dynamics/02-kinetics-of-a-particle"]),
-    ("Systems of particles and rigid bodies", ["rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies"]),
+    ("Equations of motion", ["rigid-body-dynamics/02-kinetics-of-a-particle"]),
     ("Energy and momentum methods", ["rigid-body-dynamics/03-energy-and-momentum-methods"]),
     ("Impulsive motion", ["rigid-body-dynamics/04-impulsive-motion"]),
+    ("Systems of particles and rigid bodies", ["rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies"]),
     ("Rotation of a rigid body about a fixed axis", ["rigid-body-dynamics/12-rotation-about-a-fixed-axis-and-plane-motion"]),
     ("Plane motion of a rigid body", ["rigid-body-dynamics/12-rotation-about-a-fixed-axis-and-plane-motion"]),
-    ("Equations of motion", ["rigid-body-dynamics/02-kinetics-of-a-particle"]),
   ], note="Each topic is taught with applications."),
   dict(level=100, sem=2, code="GEG 126", title="Engineering Algebra II", units="2", status="Compulsory", topics=[
     ("The real number system", ["mathematics/01-core/00-foundations/01-number-systems"]),
     ("The complex number system", ["mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers"]),
-    ("Mathematical induction", ["mathematics/02-discrete-math/05-induction-and-recursion"]),
-    ("Matrices and determinants", ["mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants"]),
     ("Complex numbers: representation and algebra", ["mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers"]),
-    ("Complex functions", ["mathematics/06-calculus/09-complex-analysis/01-complex-functions"]),
     ("Roots of unity", ["mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity"]),
     ("De Moivre's theorem and its applications", ["mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity"]),
+    ("Systems of inequalities", ["mathematics/01-core/02-algebra/06-inequalities/01-systems-of-inequalities"]),
+    ("Mathematical induction", ["mathematics/02-discrete-math/05-induction-and-recursion"]),
+    ("Matrices and determinants", ["mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants"]),
     ("Basic matrix theory and algebra", ["mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants"]),
     ("Systems of linear equations: row reduction and echelon form", ["mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination"]),
     ("Applications of matrices", ["mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination"]),
-    ("Systems of inequalities", ["mathematics/01-core/02-algebra/06-inequalities/01-systems-of-inequalities"]),
+    ("Complex functions", ["mathematics/06-calculus/09-complex-analysis/01-complex-functions"]),
     ("An introduction to linear programming", ["operations-research/03-the-geometry-of-linear-programs"]),
   ]),
   dict(level=100, sem=2, code="GEG 128", title="Engineering Calculus II", units="2", status="Compulsory", topics=[
     ("The definite integral", ["mathematics/06-calculus/03-calculus-2/01-integration-by-parts"]),
-    ("Mean value theorems for integrals", ["mathematics/06-calculus/03-calculus-2/07-mean-value-theorems-for-integrals"]),
     ("The fundamental theorems of integral calculus", ["mathematics/06-calculus/03-calculus-2/01-integration-by-parts"]),
     ("Techniques of integration", ["mathematics/06-calculus/03-calculus-2/02-partial-fractions"]),
-    ("Improper integrals", ["mathematics/06-calculus/03-calculus-2/05-improper-integrals"]),
-    ("Change of variables and special methods of integration", ["mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods"]),
-    ("Reduction formulae", ["mathematics/06-calculus/03-calculus-2/06-reduction-formulae"]),
-    ("Numerical techniques for definite integrals", ["mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules"]),
     ("Areas, volumes and arc lengths", ["mathematics/06-calculus/03-calculus-2/03-applications"]),
+    ("Change of variables and special methods of integration", ["mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods"]),
+    ("Improper integrals", ["mathematics/06-calculus/03-calculus-2/05-improper-integrals"]),
+    ("Reduction formulae", ["mathematics/06-calculus/03-calculus-2/06-reduction-formulae"]),
+    ("Mean value theorems for integrals", ["mathematics/06-calculus/03-calculus-2/07-mean-value-theorems-for-integrals"]),
+    ("Numerical techniques for definite integrals", ["mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules"]),
     ("Radius of gyration and moment of inertia", ["statics/07-moments-of-inertia"]),
   ]),
   dict(level=100, sem=2, code="MEG 121", title="Workshop Practice II", units="1", status="Compulsory", outline=False),
@@ -130,45 +136,45 @@ COURSES = [
   dict(level=100, sem=2, code="GST 103", title="Nigerian Peoples and Cultures I", units="2", status="Compulsory", outline=False),
   # ---------------- service courses ----------------
   dict(level=100, sem=1, service=True, code="SSG 132", title="Engineering Mathematics for Non-Engineers I", units="2", status="Service course", topics=[
+    ("Operations on sets", ["mathematics/01-core/01-numbers/04-sets/01-sets"]),
+    ("Axiomatic set theory", ["mathematics/02-discrete-math/04-sets-relations-and-functions"]),
     ("Representing vectors", ["mathematics/04-linear-algebra/02-vectors/01-vectors-1"]),
     ("The resultant of several vectors", ["mathematics/04-linear-algebra/02-vectors/01-vectors-1"]),
     ("Direction cosines", ["mathematics/04-linear-algebra/02-vectors/05-direction-cosines"]),
-    ("Differentiating vector functions", ["mathematics/06-calculus/07-vector-calculus/01-vector-functions"]),
-    ("Lami's theorem", ["statics/03-lamis-theorem-and-the-polygon-of-forces"]),
-    ("The polygon of forces", ["statics/03-lamis-theorem-and-the-polygon-of-forces"]),
-    ("Conditions for equilibrium of coplanar forces", ["statics/02-equilibrium-of-coplanar-forces"]),
-    ("Distributed forces", ["statics/05-distributed-forces"]),
-    ("Centroids and centres of gravity", ["statics/06-centroids-and-centres-of-gravity"]),
-    ("Axiomatic set theory", ["mathematics/02-discrete-math/04-sets-relations-and-functions"]),
-    ("Operations on sets", ["mathematics/01-core/01-numbers/04-sets/01-sets"]),
     ("Functions and limits", ["mathematics/06-calculus/02-calculus-1/02-limit-of-function/01-definition"]),
     ("Continuity", ["mathematics/06-calculus/02-calculus-1/04-continuity/01-definition"]),
     ("Differentiability", ["mathematics/06-calculus/02-calculus-1/06-defining-derivative/01-definition"]),
-    ("The mean value theorems", ["mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems"]),
     ("Differentiating algebraic, trigonometric, exponential and logarithmic functions", ["mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules"]),
-    ("Curve sketching", ["mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching"]),
-    ("L'Hôpital's rule", ["mathematics/06-calculus/02-calculus-1/11-lhopitals-rule/01-lhopitals-rule"]),
-    ("Maclaurin and Taylor series", ["mathematics/06-calculus/08-real-analysis/04-taylor-and-maclaurin-series"]),
     ("Rates of change", ["mathematics/06-calculus/02-calculus-1/08-applications/01-related-rates"]),
     ("Maximum and minimum problems", ["mathematics/06-calculus/02-calculus-1/08-applications/01-related-rates"]),
+    ("The mean value theorems", ["mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems"]),
+    ("Curve sketching", ["mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching"]),
+    ("L'Hôpital's rule", ["mathematics/06-calculus/02-calculus-1/11-lhopitals-rule/01-lhopitals-rule"]),
+    ("Differentiating vector functions", ["mathematics/06-calculus/07-vector-calculus/01-vector-functions"]),
+    ("Maclaurin and Taylor series", ["mathematics/06-calculus/08-real-analysis/04-taylor-and-maclaurin-series"]),
+    ("Conditions for equilibrium of coplanar forces", ["statics/02-equilibrium-of-coplanar-forces"]),
+    ("Lami's theorem", ["statics/03-lamis-theorem-and-the-polygon-of-forces"]),
+    ("The polygon of forces", ["statics/03-lamis-theorem-and-the-polygon-of-forces"]),
+    ("Distributed forces", ["statics/05-distributed-forces"]),
+    ("Centroids and centres of gravity", ["statics/06-centroids-and-centres-of-gravity"]),
     ("Rectilinear motion", ["rigid-body-dynamics/01-kinematics-of-a-particle"]),
   ]),
   dict(level=100, sem=2, service=True, code="SSG 141", title="Engineering Mathematics for Non-Engineers II", units="2", status="Service course", topics=[
+    ("Systems of inequalities", ["mathematics/01-core/02-algebra/06-inequalities/01-systems-of-inequalities"]),
     ("Mathematical induction", ["mathematics/02-discrete-math/05-induction-and-recursion"]),
     ("Matrices and determinants", ["mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants"]),
     ("Systems of linear equations: row reduction and echelon form", ["mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination"]),
     ("Applications of matrices", ["mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination"]),
-    ("Systems of inequalities", ["mathematics/01-core/02-algebra/06-inequalities/01-systems-of-inequalities"]),
-    ("An introduction to linear programming", ["operations-research/03-the-geometry-of-linear-programs"]),
     ("The definite integral", ["mathematics/06-calculus/03-calculus-2/01-integration-by-parts"]),
-    ("Mean value theorems for integrals", ["mathematics/06-calculus/03-calculus-2/07-mean-value-theorems-for-integrals"]),
     ("The fundamental theorems of integral calculus", ["mathematics/06-calculus/03-calculus-2/01-integration-by-parts"]),
     ("Techniques of integration", ["mathematics/06-calculus/03-calculus-2/02-partial-fractions"]),
-    ("Improper integrals", ["mathematics/06-calculus/03-calculus-2/05-improper-integrals"]),
-    ("Change of variables and special methods of integration", ["mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods"]),
-    ("Reduction formulae", ["mathematics/06-calculus/03-calculus-2/06-reduction-formulae"]),
-    ("Numerical techniques for definite integrals", ["mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules"]),
     ("Areas, volumes and arc lengths", ["mathematics/06-calculus/03-calculus-2/03-applications"]),
+    ("Change of variables and special methods of integration", ["mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods"]),
+    ("Improper integrals", ["mathematics/06-calculus/03-calculus-2/05-improper-integrals"]),
+    ("Reduction formulae", ["mathematics/06-calculus/03-calculus-2/06-reduction-formulae"]),
+    ("Mean value theorems for integrals", ["mathematics/06-calculus/03-calculus-2/07-mean-value-theorems-for-integrals"]),
+    ("Numerical techniques for definite integrals", ["mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules"]),
+    ("An introduction to linear programming", ["operations-research/03-the-geometry-of-linear-programs"]),
     ("Radius of gyration and moment of inertia", ["statics/07-moments-of-inertia"]),
   ]),
   # ---------------- 200 Level, first semester ----------------
@@ -178,51 +184,51 @@ COURSES = [
     ("Complex logarithmic functions", ["mathematics/06-calculus/09-complex-analysis/01-complex-functions"]),
     ("Complex exponential functions", ["mathematics/06-calculus/09-complex-analysis/01-complex-functions"]),
     ("Complex circular functions", ["mathematics/06-calculus/09-complex-analysis/01-complex-functions"]),
-    ("Mapping by elementary complex functions", ["mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions"]),
-    ("Conformal mapping", ["mathematics/06-calculus/09-complex-analysis/05-conformal-mapping"]),
     ("Limits, continuity and differentiability of complex functions", ["mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations"]),
     ("The Cauchy–Riemann equations", ["mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations"]),
+    ("Mapping by elementary complex functions", ["mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions"]),
+    ("Conformal mapping", ["mathematics/06-calculus/09-complex-analysis/05-conformal-mapping"]),
     ("Complex line integrals", ["mathematics/06-calculus/09-complex-analysis/06-complex-integration"]),
     ("Integrating functions of a complex variable", ["mathematics/06-calculus/09-complex-analysis/06-complex-integration"]),
     ("Cauchy's integral theorem", ["mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula"]),
     ("Cauchy's integral formula", ["mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula"]),
-    ("The residue theorem", ["mathematics/06-calculus/09-complex-analysis/09-residue-calculus"]),
     ("Laurent series", ["mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series"]),
+    ("The residue theorem", ["mathematics/06-calculus/09-complex-analysis/09-residue-calculus"]),
   ]),
   dict(level=200, sem=1, code="GEG 219", title="Ordinary Differential Equations", units="2", status="Compulsory", topics=[
     ("What differential equations are", ["mathematics/06-calculus/05-ode/01-what-differential-equations-are"]),
-    ("Linear dependence", ["mathematics/06-calculus/05-ode/04-higher-order-linear-equations"]),
     ("Classifying ordinary differential equations", ["mathematics/06-calculus/05-ode/01-what-differential-equations-are"]),
     ("Order, degree and linearity", ["mathematics/06-calculus/05-ode/01-what-differential-equations-are"]),
     ("Types of first-order ODE and how to solve them", ["mathematics/06-calculus/05-ode/02-first-order-odes-1"]),
     ("Picard's iterative method", ["mathematics/06-calculus/05-ode/03-first-order-odes-2"]),
     ("Physical applications of first-order ODEs", ["mathematics/06-calculus/05-ode/03-first-order-odes-2"]),
+    ("Linear dependence", ["mathematics/06-calculus/05-ode/04-higher-order-linear-equations"]),
     ("Theory and solutions of higher-order linear equations", ["mathematics/06-calculus/05-ode/04-higher-order-linear-equations"]),
-    ("Physical applications of higher-order equations", ["mathematics/06-calculus/05-ode/07-applications-of-higher-order-equations"]),
+    ("Properties of linear operators", ["mathematics/06-calculus/05-ode/04-higher-order-linear-equations"]),
     ("Constant coefficients: the method of undetermined coefficients", ["mathematics/06-calculus/05-ode/05-constant-coefficients-1"]),
     ("Constant coefficients: variation of parameters", ["mathematics/06-calculus/05-ode/06-constant-coefficients-2"]),
     ("Constant coefficients: the D-operator", ["mathematics/06-calculus/05-ode/06-constant-coefficients-2"]),
+    ("Physical applications of higher-order equations", ["mathematics/06-calculus/05-ode/07-applications-of-higher-order-equations"]),
     ("Linear equations with variable coefficients", ["mathematics/06-calculus/05-ode/08-variable-coefficients-and-cauchy-euler-equations"]),
     ("Cauchy–Euler equations", ["mathematics/06-calculus/05-ode/08-variable-coefficients-and-cauchy-euler-equations"]),
     ("Systems of linear differential equations", ["mathematics/06-calculus/05-ode/09-systems-of-linear-odes"]),
-    ("Properties of linear operators", ["mathematics/06-calculus/05-ode/04-higher-order-linear-equations"]),
     ("Series solutions", ["mathematics/06-calculus/05-ode/10-power-series-methods"]),
     ("First-order non-linear equations: autonomous, equidimensional and scale-invariant", ["mathematics/06-calculus/05-ode/11-first-order-non-linear-equations"]),
   ]),
   dict(level=200, sem=1, code="SSG 215", title="Introduction to Engineering Computing", units="2", status="Compulsory", topics=[
     ("Computer systems", ["computer-architecture/01-what-architecture-is"]),
-    ("Data types", ["programming-fundamentals/05-variables-and-types"]),
-    ("Classes", ["programming-fundamentals/13-objects-and-classes"]),
-    ("Variables and constants", ["programming-fundamentals/05-variables-and-types"]),
-    ("Program statements", ["programming-fundamentals/04-syntax-and-the-shape-of-a-statement"]),
-    ("Control structures", ["programming-fundamentals/06-control-flow"]),
     ("Memory organisation", ["computer-architecture/09-the-memory-hierarchy"]),
-    ("Methods", ["programming-fundamentals/08-functions"]),
+    ("Program statements", ["programming-fundamentals/04-syntax-and-the-shape-of-a-statement"]),
+    ("Data types", ["programming-fundamentals/05-variables-and-types"]),
+    ("Variables and constants", ["programming-fundamentals/05-variables-and-types"]),
+    ("Control structures", ["programming-fundamentals/06-control-flow"]),
     ("Arrays", ["programming-fundamentals/07-collections"]),
-    ("Enumerations", ["languages/07-csharp/02-the-type-system"]),
-    ("Namespaces", ["languages/07-csharp/01-why-csharp-and-the-toolchain"]),
-    ("Software libraries: Windows DLLs and the .NET Framework", ["languages/07-csharp/11-the-standard-library-and-ecosystem"]),
+    ("Methods", ["programming-fundamentals/08-functions"]),
+    ("Classes", ["programming-fundamentals/13-objects-and-classes"]),
     ("Programming practice in C++, C# or VB.NET", ["languages/07-csharp/index"]),
+    ("Namespaces", ["languages/07-csharp/01-why-csharp-and-the-toolchain"]),
+    ("Enumerations", ["languages/07-csharp/02-the-type-system"]),
+    ("Software libraries: Windows DLLs and the .NET Framework", ["languages/07-csharp/11-the-standard-library-and-ecosystem"]),
   ]),
   dict(level=200, sem=1, code="EEG 213", title="Signals and Systems Theory", units="2", status="Compulsory", outline=False,
        subject=("digital-signal-processing/index", "Digital Signal Processing")),
@@ -237,69 +243,68 @@ COURSES = [
   dict(level=200, sem=1, code="GST 201", title="General African Studies I", units="2", status="Compulsory", outline=False),
   # ---------------- 200 Level, second semester ----------------
   dict(level=200, sem=2, code="GEG 222", title="Introduction to Engineering Statistics", units="3", status="Compulsory", topics=[
+    ("Frequency analysis", ["mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics"]),
+    ("Data reduction techniques", ["mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics"]),
     ("Fundamentals of probability theory", ["mathematics/05-probability-statistics/03-probability/01-probability"]),
-    ("Random variables and expectations", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
-    ("Discrete and continuous distributions", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
     ("Probability and relative frequency", ["mathematics/05-probability-statistics/03-probability/01-probability"]),
     ("Independent trials", ["mathematics/05-probability-statistics/03-probability/01-probability"]),
-    ("The De Moivre–Laplace limit theorem", ["mathematics/05-probability-statistics/05-inference-and-estimation/01-inference"]),
+    ("Random events", ["mathematics/05-probability-statistics/03-probability/01-probability"]),
+    ("Random variables and expectations", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
+    ("Discrete and continuous distributions", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
     ("Poisson's law", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
     ("The expectation of a sum", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
     ("Variance", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
-    ("Covariance and correlation", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation"]),
-    ("The theory of errors", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/05-the-theory-of-errors"]),
-    ("Estimating variance and correlation", ["mathematics/05-probability-statistics/05-inference-and-estimation/01-inference"]),
-    ("Linear regression", ["mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis"]),
-    ("Random events", ["mathematics/05-probability-statistics/03-probability/01-probability"]),
-    ("Frequency analysis", ["mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics"]),
-    ("Data reduction techniques", ["mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics"]),
     ("Distribution and density functions", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
     ("Expectation and other moments", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
+    ("Covariance and correlation", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation"]),
+    ("The theory of errors", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/05-the-theory-of-errors"]),
+    ("The De Moivre–Laplace limit theorem", ["mathematics/05-probability-statistics/05-inference-and-estimation/01-inference"]),
+    ("Estimating variance and correlation", ["mathematics/05-probability-statistics/05-inference-and-estimation/01-inference"]),
+    ("Linear regression", ["mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis"]),
     ("Lab: introduction to R", ["languages/12-r/01-introduction-to-r"]),
     ("Lab: exploratory data analysis, visualisation and summary statistics", ["data-science/04-exploratory-data-analysis"]),
     ("Lab: sampling from standard distributions (Bernoulli, geometric, Poisson, Gaussian, gamma)", ["languages/12-r/02-sampling-from-distributions"]),
-    ("Lab: generic methods for sampling from univariate distributions", ["systems-simulation/21-generating-random-variates"]),
     ("Lab: conditioning, convolutions and the law of large numbers in R", ["languages/12-r/03-probability-ideas-in-r"]),
     ("Lab: modelling real data and checking the fit with plots", ["languages/12-r/04-modelling-real-data"]),
+    ("Lab: generic methods for sampling from univariate distributions", ["systems-simulation/21-generating-random-variates"]),
   ]),
   dict(level=200, sem=2, code="GEG 228", title="Engineers in Society", units="1", status="Compulsory", topics=[
     ("The philosophy of science", ["engineers-in-society/01-the-philosophy-of-science"]),
     ("The history of engineering and technology", ["emerging-concepts-and-technologies/01-the-history-of-technology"]),
-    ("Safety in engineering and an introduction to risk analysis", ["engineering-design-and-prototyping/32-safety-and-risk"]),
     ("The role of engineers in nation building", ["engineers-in-society/02-engineers-in-nation-building"]),
+    ("Safety in engineering and an introduction to risk analysis", ["engineering-design-and-prototyping/32-safety-and-risk"]),
   ], note="The course also has invited lectures from practising professionals."),
   dict(level=200, sem=2, code="SSG 222", title="Introduction to Systems Methodology", units="1", status="Compulsory", topics=[
     ("Systems thinking and the systems viewpoint", ["systems-engineering/01-what-systems-engineering-is"]),
-    ("Systems in nature: the solar system and the body's systems", ["systems-engineering/03-systems-in-nature"]),
-    ("Systems modelling: transport, education and telecoms", ["systems-engineering/10-mbse-and-modelling"]),
     ("The role of the systems engineer", ["systems-engineering/01-what-systems-engineering-is"]),
-    ("A case study of an operational system", ["systems-engineering/12-case-study-of-an-operational-system"]),
+    ("Systems in nature: the solar system and the body's systems", ["systems-engineering/03-systems-in-nature"]),
     ("System dynamics", ["systems-engineering/04-system-dynamics"]),
+    ("Systems modelling: transport, education and telecoms", ["systems-engineering/10-mbse-and-modelling"]),
+    ("A case study of an operational system", ["systems-engineering/12-case-study-of-an-operational-system"]),
     ("Optimality", ["operations-research/01-what-operations-research-is"]),
   ]),
   dict(level=200, sem=2, code="SSG 226", title="Introductory Numerical Methods", units="2", status="Compulsory", topics=[
     ("Solving algebraic and transcendental equations by iteration", ["mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding"]),
-    ("Finite differences", ["mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators"]),
-    ("Difference equations", ["mathematics/07-applied-and-computational/01-numerical-methods/07-difference-equations"]),
-    ("Interpolation", ["mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation"]),
-    ("Splines", ["mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation"]),
     ("Solving systems of linear equations", ["mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems"]),
     ("Iterative methods", ["mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems"]),
     ("Ill-conditioning", ["mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems"]),
     ("Methods of matrix inversion", ["mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems"]),
     ("Finding eigenvalues numerically", ["mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues"]),
-    ("Numerical integration of the error function and elliptic integrals",
-     ["mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules"]),
+    ("Finite differences", ["mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators"]),
+    ("Difference equations", ["mathematics/07-applied-and-computational/01-numerical-methods/07-difference-equations"]),
+    ("Interpolation", ["mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation"]),
+    ("Splines", ["mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation"]),
+    ("Numerical integration of the error function and elliptic integrals", ["mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules"]),
   ]),
   dict(level=200, sem=2, code="SSG 227", title="Engineering Computer Graphics", units="2", status="Compulsory", topics=[
-    ("Sketching", ["engineering-design-and-prototyping/09-concept-generation-2"]),
     ("Visualisation", ["computer-graphics/01-introduction-to-computer-graphics"]),
-    ("Modelling techniques", ["computer-graphics/26-geometry-and-meshes"]),
+    ("Sketching", ["engineering-design-and-prototyping/09-concept-generation-2"]),
     ("CAD and 3D modelling", ["engineering-design-and-prototyping/20-cad-and-simulation"]),
     ("Part design", ["engineering-design-and-prototyping/20-cad-and-simulation"]),
     ("Assembly design", ["engineering-design-and-prototyping/20-cad-and-simulation"]),
     ("AutoCAD", ["engineering-design-and-prototyping/21-cad-packages"]),
     ("Solid Edge", ["engineering-design-and-prototyping/21-cad-packages"]),
+    ("Modelling techniques", ["computer-graphics/26-geometry-and-meshes"]),
     ("Maya", ["computer-graphics/40-maya"]),
   ]),
   dict(level=200, sem=2, code="CEG 221", title="Mechanics of Materials II", units="2", status="Compulsory", outline=False,
@@ -315,16 +320,16 @@ COURSES = [
   dict(level=300, sem=1, code="GEG 311", title="Calculus of Several Variables", units="3", status="Compulsory", prereq="GEG 217", topics=[
     ("Limits and continuity in several variables", ["mathematics/06-calculus/04-calculus-3/01-partial-derivatives"]),
     ("Partial derivatives of first and higher orders", ["mathematics/06-calculus/04-calculus-3/01-partial-derivatives"]),
-    ("The total differential of a function", ["mathematics/06-calculus/04-calculus-3/04-total-differentials"]),
-    ("Jacobians", ["mathematics/06-calculus/04-calculus-3/05-jacobians"]),
     ("Higher-order total derivatives and the gradient", ["mathematics/06-calculus/04-calculus-3/01-partial-derivatives"]),
-    ("Integrating total differentials, with applications to mechanics", ["mathematics/06-calculus/04-calculus-3/04-total-differentials"]),
-    ("Vector fields", ["mathematics/06-calculus/07-vector-calculus/02-vector-fields-divergence-and-curl"]),
-    ("Divergence and curl", ["mathematics/06-calculus/07-vector-calculus/02-vector-fields-divergence-and-curl"]),
-    ("Taylor series in several variables", ["mathematics/06-calculus/04-calculus-3/06-taylor-series-in-several-variables"]),
     ("Extrema of functions of several variables", ["mathematics/06-calculus/04-calculus-3/03-optimization"]),
+    ("The total differential of a function", ["mathematics/06-calculus/04-calculus-3/04-total-differentials"]),
+    ("Integrating total differentials, with applications to mechanics", ["mathematics/06-calculus/04-calculus-3/04-total-differentials"]),
+    ("Jacobians", ["mathematics/06-calculus/04-calculus-3/05-jacobians"]),
+    ("Taylor series in several variables", ["mathematics/06-calculus/04-calculus-3/06-taylor-series-in-several-variables"]),
     ("Differentiation under the integral sign", ["mathematics/06-calculus/04-calculus-3/07-differentiation-under-the-integral-sign"]),
     ("The calculus of variations", ["mathematics/06-calculus/04-calculus-3/08-calculus-of-variations"]),
+    ("Vector fields", ["mathematics/06-calculus/07-vector-calculus/02-vector-fields-divergence-and-curl"]),
+    ("Divergence and curl", ["mathematics/06-calculus/07-vector-calculus/02-vector-fields-divergence-and-curl"]),
     ("Line integrals, with areas and volumes", ["mathematics/06-calculus/07-vector-calculus/03-line-integrals"]),
     ("Functions of a complex variable", ["mathematics/06-calculus/09-complex-analysis/01-complex-functions"]),
     ("The Cauchy–Riemann equations", ["mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations"]),
@@ -334,20 +339,17 @@ COURSES = [
   dict(level=300, sem=1, code="SSG 311", title="Mathematical Modelling for Artificial Intelligence Systems", units="3", status="Compulsory",
        units_note="The course outline lists this course as SSG 313.", topics=[
     ("Mathematical models", ["systems-simulation/04-modelling-1"]),
-    ("What artificial intelligence is", ["artificial-intelligence/01-foundations/01-what-ai-is"]),
-    ("The analytic hierarchy process", ["operations-research/15-the-analytic-hierarchy-process"]),
-    ("Reasoning under uncertainty", ["artificial-intelligence/08-reasoning-under-uncertainty/01-reasoning-under-uncertainty"]),
-    ("Fuzzy sets", ["artificial-intelligence/08-reasoning-under-uncertainty/03-fuzzy-sets"]),
-    ("Certainty factors", ["artificial-intelligence/08-reasoning-under-uncertainty/02-certainty-factors"]),
-    ("Expert systems", ["artificial-intelligence/01-foundations/06-history-of-ai-2"]),
-    ("Neural networks", ["machine-learning/08-deep-learning/01-neural-network-fundamentals-1"]),
     ("Graph theory", ["mathematics/02-discrete-math/07-graph-theory"]),
+    ("What artificial intelligence is", ["artificial-intelligence/01-foundations/01-what-ai-is"]),
+    ("Expert systems", ["artificial-intelligence/01-foundations/06-history-of-ai-2"]),
     ("Conventional search techniques", ["artificial-intelligence/02-uninformed-search/01-what-search-is"]),
     ("Heuristic search", ["artificial-intelligence/03-heuristic-search/01-heuristics-and-heuristic-search"]),
-    ("Tabu search", ["operations-research/13-heuristics-and-metaheuristics"]),
     ("Simulated annealing", ["artificial-intelligence/03-heuristic-search/10-simulated-annealing"]),
     ("Genetic algorithms", ["artificial-intelligence/03-heuristic-search/11-genetic-algorithms"]),
-    ("Ant colony algorithms", ["machine-learning/11-other-architectures/06-self-organising-systems-3"]),
+    ("Tabu search", ["operations-research/13-heuristics-and-metaheuristics"]),
+    ("Reasoning under uncertainty", ["artificial-intelligence/08-reasoning-under-uncertainty/01-reasoning-under-uncertainty"]),
+    ("Certainty factors", ["artificial-intelligence/08-reasoning-under-uncertainty/02-certainty-factors"]),
+    ("Fuzzy sets", ["artificial-intelligence/08-reasoning-under-uncertainty/03-fuzzy-sets"]),
     ("Games, strategy and saddle points", ["operations-research/14-decision-analysis-and-game-theory"]),
     ("The minimax theorem", ["operations-research/14-decision-analysis-and-game-theory"]),
     ("Methods of solving games", ["operations-research/14-decision-analysis-and-game-theory"]),
@@ -355,13 +357,16 @@ COURSES = [
     ("Utility theory", ["operations-research/14-decision-analysis-and-game-theory"]),
     ("Non-cooperative two-person games", ["operations-research/14-decision-analysis-and-game-theory"]),
     ("Nash's axioms", ["operations-research/14-decision-analysis-and-game-theory"]),
+    ("The analytic hierarchy process", ["operations-research/15-the-analytic-hierarchy-process"]),
+    ("Neural networks", ["machine-learning/08-deep-learning/01-neural-network-fundamentals-1"]),
+    ("Ant colony algorithms", ["machine-learning/11-other-architectures/06-self-organising-systems-3"]),
   ]),
   dict(level=300, sem=1, code="SSG 317", title="Operations Research I", units="2", status="Compulsory", topics=[
     ("What operations research is", ["operations-research/01-what-operations-research-is"]),
     ("Linear programming models", ["operations-research/02-formulating-linear-programs"]),
-    ("Primal and dual problems", ["operations-research/05-duality-and-sensitivity"]),
     ("Graphical solutions", ["operations-research/03-the-geometry-of-linear-programs"]),
     ("The simplex method", ["operations-research/04-the-simplex-method"]),
+    ("Primal and dual problems", ["operations-research/05-duality-and-sensitivity"]),
     ("Post-optimality analysis", ["operations-research/05-duality-and-sensitivity"]),
     ("Special algorithms", ["operations-research/06-network-models"]),
     ("Trans-shipment problems", ["operations-research/06-network-models"]),
@@ -376,14 +381,14 @@ COURSES = [
     ("What a robot is", ["robotics/01-what-robotics-actually-is"]),
     ("Types and classification of robots", ["robotics/01-what-robotics-actually-is"]),
     ("Uses of robots", ["robotics/01-what-robotics-actually-is"]),
-    ("The workspace", ["robotics/06-forward-kinematics-and-dh-parameters"]),
-    ("Coordinates and transformations", ["robotics/05-rigid-body-transforms"]),
-    ("Robot drive systems", ["robotics/03-actuators-and-motion"]),
     ("Robot sensors", ["robotics/02-sensors-and-perception"]),
-    ("The robot–computer interface", ["robotics/16-ros-and-robot-software"]),
-    ("Robot programming", ["robotics/16-ros-and-robot-software"]),
+    ("Robot drive systems", ["robotics/03-actuators-and-motion"]),
     ("Robot manufacturers", ["robotics/04-robot-manufacturers-and-kits"]),
     ("Robot assembly kits", ["robotics/04-robot-manufacturers-and-kits"]),
+    ("Coordinates and transformations", ["robotics/05-rigid-body-transforms"]),
+    ("The workspace", ["robotics/06-forward-kinematics-and-dh-parameters"]),
+    ("The robot–computer interface", ["robotics/16-ros-and-robot-software"]),
+    ("Robot programming", ["robotics/16-ros-and-robot-software"]),
   ]),
   dict(level=300, sem=1, code="SSG 336", title="Robotics Laboratory I", units="1", status="Compulsory",
        note="There are no topics to study. The lab introduces the equipment and lab safety, then runs set robotics experiments. "
@@ -397,21 +402,20 @@ COURSES = [
   dict(level=300, sem=1, code="GST 307", title="Entrepreneurship and Corporate Governance I", units="2", status="Compulsory", outline=False),
   # ---------------- 300 Level, second semester ----------------
   dict(level=300, sem=2, code="GEG 322", title="Operational Methods I", units="3", status="Compulsory", prereq="GEG 219", topics=[
+    ("Boundary value problems", ["mathematics/06-calculus/06-pde/01-boundary-value-problems"]),
+    ("Methods of solving partial differential equations", ["mathematics/06-calculus/06-pde/02-separation-of-variables"]),
+    ("Separation of variables", ["mathematics/06-calculus/06-pde/02-separation-of-variables"]),
+    ("Laplace's equation in rectangular, cylindrical and spherical coordinates", ["mathematics/06-calculus/06-pde/03-laplaces-equation"]),
+    ("Maxwell's equations of electromagnetism", ["mathematics/06-calculus/06-pde/04-maxwells-equations"]),
     ("Periodic functions and Fourier series", ["mathematics/06-calculus/10-fourier-and-transforms/01-fourier-series-1"]),
     ("Dirichlet conditions", ["mathematics/06-calculus/10-fourier-and-transforms/01-fourier-series-1"]),
     ("Odd and even functions", ["mathematics/06-calculus/10-fourier-and-transforms/02-fourier-series-2"]),
     ("Half-range Fourier sine and cosine series", ["mathematics/06-calculus/10-fourier-and-transforms/02-fourier-series-2"]),
     ("Parseval's identity", ["mathematics/06-calculus/10-fourier-and-transforms/03-fourier-series-3"]),
     ("Differentiating and integrating Fourier series", ["mathematics/06-calculus/10-fourier-and-transforms/03-fourier-series-3"]),
-    ("Boundary value problems", ["mathematics/06-calculus/06-pde/01-boundary-value-problems"]),
     ("The Laplace transform and its applications", ["mathematics/06-calculus/10-fourier-and-transforms/04-the-laplace-transform"]),
-    ("Classifying partial differential equations: elliptic, parabolic and hyperbolic",
-     ["mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations"]),
-    ("Methods of solving partial differential equations", ["mathematics/06-calculus/06-pde/02-separation-of-variables"]),
-    ("Separation of variables", ["mathematics/06-calculus/06-pde/02-separation-of-variables"]),
-    ("Laplace's equation in rectangular, cylindrical and spherical coordinates", ["mathematics/06-calculus/06-pde/03-laplaces-equation"]),
+    ("Classifying partial differential equations: elliptic, parabolic and hyperbolic", ["mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations"]),
     ("The Navier–Stokes equations", ["continuum-mechanics/11-viscous-fluids-and-navier-stokes"]),
-    ("Maxwell's equations of electromagnetism", ["mathematics/06-calculus/06-pde/04-maxwells-equations"]),
   ]),
   dict(level=300, sem=2, code="SSG 320", title="Rigid Body Dynamics", units="2", status="Compulsory", topics=[
     ("Particle dynamics: the three-dimensional projectile and moving axes", ["rigid-body-dynamics/05-particle-dynamics-and-moving-axes"]),
@@ -436,74 +440,74 @@ COURSES = [
     ("Principal stresses and stress invariants", ["continuum-mechanics/05-stress"]),
     ("Stresses near a surface", ["continuum-mechanics/05-stress"]),
     ("Piola–Kirchhoff stresses", ["continuum-mechanics/05-stress"]),
+    ("Static equilibrium", ["continuum-mechanics/05-stress"]),
     ("Conservation of mass", ["continuum-mechanics/06-conservation-laws"]),
     ("Linear and angular momentum", ["continuum-mechanics/06-conservation-laws"]),
-    ("Static equilibrium", ["continuum-mechanics/05-stress"]),
+    ("The first and second laws of thermodynamics for continua", ["continuum-mechanics/06-conservation-laws"]),
+    ("Transforming field quantities under a change of reference frame", ["continuum-mechanics/07-constitutive-models"]),
     ("Work done by stresses", ["continuum-mechanics/08-linear-elasticity"]),
     ("The principle of virtual work", ["continuum-mechanics/08-linear-elasticity"]),
-    ("The first and second laws of thermodynamics for continua", ["continuum-mechanics/06-conservation-laws"]),
     ("Conservation laws for a control volume", ["continuum-mechanics/14-conservation-laws-for-a-control-volume"]),
-    ("Transforming field quantities under a change of reference frame", ["continuum-mechanics/07-constitutive-models"]),
   ]),
   dict(level=300, sem=2, code="SSG 322", title="Control Theory I", units="2", status="Compulsory", topics=[
     ("Dynamic systems", ["control-theory/01-what-control-theory-is-1"]),
-    ("Time-domain analysis", ["control-theory/14-time-response-1"]),
-    ("Frequency-domain analysis", ["control-theory/26-frequency-response-1"]),
-    ("The matrix exponential", ["control-theory/34-state-space-2"]),
-    ("Transfer functions", ["control-theory/03-modelling-1"]),
-    ("Discrete-time systems", ["control-theory/48-digital-control-1"]),
     ("Linear control systems", ["control-theory/01-what-control-theory-is-1"]),
     ("Feedback", ["control-theory/01-what-control-theory-is-1"]),
-    ("Stability of linear systems", ["control-theory/16-stability-1"]),
+    ("Transfer functions", ["control-theory/03-modelling-1"]),
+    ("Time-domain analysis", ["control-theory/14-time-response-1"]),
     ("Response of linear systems", ["control-theory/14-time-response-1"]),
-    ("Lyapunov methods for non-linear stability", ["control-theory/57-lyapunov-stability-1"]),
+    ("Stability of linear systems", ["control-theory/16-stability-1"]),
+    ("Frequency-domain analysis", ["control-theory/26-frequency-response-1"]),
+    ("The matrix exponential", ["control-theory/34-state-space-2"]),
     ("The Pontryagin maximum principle", ["control-theory/42-optimal-control-1"]),
+    ("Discrete-time systems", ["control-theory/48-digital-control-1"]),
+    ("Lyapunov methods for non-linear stability", ["control-theory/57-lyapunov-stability-1"]),
   ]),
   dict(level=300, sem=2, code="SSG 324", title="Algorithms and Data Structures", units="2", status="Compulsory", prereq="SSG 215", topics=[
-    ("Elementary algorithms", ["dsa/01-loops-and-what-they-cost"]),
     ("Flowcharts", ["programming-fundamentals/11-planning-before-you-type"]),
-    ("Implementing data structures with objects", ["programming-fundamentals/13-objects-and-classes"]),
+    ("Elementary algorithms", ["dsa/01-loops-and-what-they-cost"]),
     ("Ordered lists", ["dsa/02-data-structures/01-arrays"]),
-    ("Sparse matrices", ["dsa/02-data-structures/11-sparse-matrices"]),
     ("Stacks", ["dsa/02-data-structures/05-stacks-and-queues"]),
     ("Queues and deques", ["dsa/02-data-structures/05-stacks-and-queues"]),
     ("Trees", ["dsa/02-data-structures/06-trees/01-trees"]),
     ("Graphs", ["dsa/02-data-structures/09-graphs/01-what-a-graph-is"]),
+    ("Sparse matrices", ["dsa/02-data-structures/11-sparse-matrices"]),
     ("Sorting", ["dsa/03-algorithms/05-sorting/02-elementary-sorts"]),
-    ("File I/O", ["languages/06-python/15-files-and-io"]),
+    ("Implementing data structures with objects", ["programming-fundamentals/13-objects-and-classes"]),
     ("Polymorphism", ["programming-fundamentals/13-objects-and-classes"]),
     ("Late binding", ["languages/05-cpp/06-inheritance-and-virtual-dispatch"]),
     ("Generics and templates", ["languages/05-cpp/08-templates-and-concepts"]),
-    ("Iterators and enumerators", ["languages/05-cpp/10-iterators-and-algorithms"]),
-    ("Applications to AI", ["artificial-intelligence/02-uninformed-search/01-what-search-is"]),
-    ("Applications to databases", ["databases/index"]),
-    ("Record formats, blocking and deblocking", ["os/09-record-formats-and-blocking"]),
     ("Code reuse and standard libraries", ["languages/05-cpp/09-the-stl-containers"]),
+    ("Iterators and enumerators", ["languages/05-cpp/10-iterators-and-algorithms"]),
+    ("File I/O", ["languages/06-python/15-files-and-io"]),
+    ("Record formats, blocking and deblocking", ["os/09-record-formats-and-blocking"]),
+    ("Applications to databases", ["databases/index"]),
+    ("Applications to AI", ["artificial-intelligence/02-uninformed-search/01-what-search-is"]),
   ]),
   dict(level=300, sem=2, code="SSG 326", title="Engineering Materials and the Environment", units="2", status="Compulsory",
        units_note="The course outline lists this course as SSG 315.", topics=[
     ("The science and structure of engineering materials", ["engineering-materials-and-the-environment/01-what-engineering-materials-are"]),
+    ("Uses and applications of each material", ["engineering-materials-and-the-environment/01-what-engineering-materials-are"]),
     ("Metals and alloys", ["engineering-materials-and-the-environment/02-metals-and-alloys"]),
-    ("Polymers and rubber", ["engineering-design-and-prototyping/24-materials-polymers-and-frames"]),
     ("Ceramics and glasses", ["engineering-materials-and-the-environment/03-ceramics-and-glasses"]),
+    ("Polymers and rubber", ["engineering-design-and-prototyping/24-materials-polymers-and-frames"]),
     ("Composites", ["engineering-materials-and-the-environment/04-composites"]),
     ("Mechanical properties: strength, toughness and stiffness", ["engineering-materials-and-the-environment/05-mechanical-properties"]),
+    ("Failure analysis", ["continuum-mechanics/12-failure-and-yield"]),
     ("Chemical properties: oxidation and corrosion", ["engineering-materials-and-the-environment/06-chemical-properties-and-corrosion"]),
     ("Physical properties: density, conductivity and magnetism", ["engineering-materials-and-the-environment/07-physical-properties"]),
     ("Manufacturing methods for each material", ["engineering-design-and-prototyping/34-manufacturing-processes"]),
-    ("Uses and applications of each material", ["engineering-materials-and-the-environment/01-what-engineering-materials-are"]),
     ("Why and how materials are selected", ["engineering-materials-and-the-environment/08-materials-selection-1"]),
     ("Cost as a basis for selection", ["engineering-materials-and-the-environment/08-materials-selection-1"]),
     ("Setting the service requirements", ["engineering-materials-and-the-environment/08-materials-selection-1"]),
-    ("Failure analysis", ["continuum-mechanics/12-failure-and-yield"]),
     ("Selecting for static strength, toughness and stiffness", ["engineering-materials-and-the-environment/09-materials-selection-2"]),
     ("Selecting for fatigue, creep and temperature resistance", ["engineering-materials-and-the-environment/09-materials-selection-2"]),
     ("Selecting for corrosion and wear resistance", ["engineering-materials-and-the-environment/10-materials-selection-3"]),
     ("Case studies in materials selection", ["engineering-materials-and-the-environment/11-materials-selection-case-studies"]),
     ("How the environment affects materials", ["engineering-materials-and-the-environment/12-materials-and-the-environment"]),
     ("How degrading materials affect the environment", ["engineering-materials-and-the-environment/12-materials-and-the-environment"]),
-    ("ISO 14000 environmental standards", ["engineering-materials-and-the-environment/13-iso-14000"]),
     ("Environmental safety and engineering materials", ["engineering-materials-and-the-environment/12-materials-and-the-environment"]),
+    ("ISO 14000 environmental standards", ["engineering-materials-and-the-environment/13-iso-14000"]),
     ("Waste generation and handling", ["engineering-materials-and-the-environment/14-waste-management-and-recycling"]),
     ("Waste management and recycling", ["engineering-materials-and-the-environment/14-waste-management-and-recycling"]),
     ("Recycling technology and its economics", ["engineering-materials-and-the-environment/15-recycling-technology-and-its-economics"]),
@@ -515,13 +519,17 @@ COURSES = [
   dict(level=300, sem=2, code="SSG 328", title="Operations Research II", units="2", status="Compulsory", topics=[
     ("Integer programming", ["operations-research/07-integer-programming"]),
     ("Dynamic programming", ["operations-research/08-dynamic-programming"]),
-    ("Non-linear programming: direct search", ["operations-research/10-direct-search-and-the-complex-method"]),
     ("Non-linear programming: the gradient method", ["mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation"]),
-    ("Separable programming", ["operations-research/11-separable-programming"]),
+    ("Non-linear programming: direct search", ["operations-research/10-direct-search-and-the-complex-method"]),
     ("The complex optimisation method", ["operations-research/10-direct-search-and-the-complex-method"]),
+    ("Separable programming", ["operations-research/11-separable-programming"]),
     ("The sequential unconstrained minimisation technique (SUMT)", ["operations-research/12-sumt"]),
   ]),
   dict(level=300, sem=2, code="SSG 340", title="Technical Computing Laboratory", units="1", status="Compulsory", topics=[
+    ("Open-source operating systems", ["os/01-what-an-os-is"]),
+    ("Linux fundamentals", ["devops/01-linux/01-file-system"]),
+    ("Linux commands", ["devops/01-linux/02-navigating-file-system"]),
+    ("Office software such as OpenOffice", ["research/13-authoring-tools"]),
     ("The MATLAB environment", ["languages/11-matlab/01-the-matlab-environment"]),
     ("M-files", ["languages/11-matlab/02-m-files"]),
     ("Programming in MATLAB", ["languages/11-matlab/03-programming-in-matlab"]),
@@ -529,10 +537,6 @@ COURSES = [
     ("MATLAB toolboxes", ["languages/11-matlab/05-toolboxes"]),
     ("Connecting MATLAB to external applications", ["languages/11-matlab/06-connecting-to-external-applications"]),
     ("Symbolic mathematics", ["languages/11-matlab/07-symbolic-maths"]),
-    ("Office software such as OpenOffice", ["research/13-authoring-tools"]),
-    ("Open-source operating systems", ["os/01-what-an-os-is"]),
-    ("Linux fundamentals", ["devops/01-linux/01-file-system"]),
-    ("Linux commands", ["devops/01-linux/02-navigating-file-system"]),
     ("HTML", ["frontend/01-foundations/00-your-first-web-page"]),
     ("JavaScript", ["frontend/01-foundations/03-javascript-basics"]),
   ]),
@@ -540,77 +544,74 @@ COURSES = [
        note="There are no topics to study. The lab introduces the equipment and lab safety, then runs set control-systems experiments. "
             "The [[control-theory/projects|Control Theory projects]] are good practice alongside it."),
   dict(level=300, sem=2, code="SSG 348", title="Industrial Engineering", units="2", status="Compulsory", topics=[
-    ("Basic concepts of economic analysis", ["engineering-economics/01-introduction-to-engineering-economics"]),
-    ("Cost concepts", ["engineering-economics/02-cost-concepts-1"]),
-    ("Interest equations", ["engineering-economics/06-interest-factors-1"]),
-    ("The time value of money", ["engineering-economics/04-time-value-of-money-1"]),
-    ("Salvage value", ["engineering-economics/15-depreciation-1"]),
-    ("Capitalised cost", ["engineering-economics/08-nominal-and-effective-interest"]),
-    ("Present worth", ["engineering-economics/11-comparing-alternatives-1"]),
-    ("Amortisation", ["engineering-economics/06-interest-factors-1"]),
-    ("Depreciation", ["engineering-economics/15-depreciation-1"]),
-    ("Discounted cash flow analysis", ["engineering-economics/11-comparing-alternatives-1"]),
-    ("Measures of profitability", ["engineering-economics/14-comparing-alternatives-4"]),
-    ("Evaluating alternatives", ["engineering-economics/11-comparing-alternatives-1"]),
-    ("Annual cost comparisons", ["engineering-economics/12-comparing-alternatives-2"]),
-    ("Internal rate of return", ["engineering-economics/13-comparing-alternatives-3"]),
-    ("Present worth comparisons", ["engineering-economics/11-comparing-alternatives-1"]),
-    ("Human factors and ergonomics", ["human-factors-and-ergonomics/01-what-ergonomics-is"]),
     ("Production systems", ["manufacturing-systems-automation/01-what-manufacturing-systems-automation-is"]),
+    ("Human factors and ergonomics", ["human-factors-and-ergonomics/01-what-ergonomics-is"]),
     ("Design for manufacturing", ["engineering-design-and-prototyping/23-engineering-drawings-and-dfma"]),
     ("Lean manufacturing cells", ["emerging-concepts-and-technologies/02-lean-manufacturing"]),
-    ("Project management", ["planning-and-scheduling/01-what-a-project-is"]),
     ("Maintenance management", ["reliability-engineering/08-maintenance-management"]),
+    ("Basic concepts of economic analysis", ["engineering-economics/01-introduction-to-engineering-economics"]),
+    ("Cost concepts", ["engineering-economics/02-cost-concepts-1"]),
+    ("The time value of money", ["engineering-economics/04-time-value-of-money-1"]),
+    ("Interest equations", ["engineering-economics/06-interest-factors-1"]),
+    ("Amortisation", ["engineering-economics/06-interest-factors-1"]),
+    ("Capitalised cost", ["engineering-economics/08-nominal-and-effective-interest"]),
+    ("Present worth", ["engineering-economics/11-comparing-alternatives-1"]),
+    ("Discounted cash flow analysis", ["engineering-economics/11-comparing-alternatives-1"]),
+    ("Evaluating alternatives", ["engineering-economics/11-comparing-alternatives-1"]),
+    ("Present worth comparisons", ["engineering-economics/11-comparing-alternatives-1"]),
+    ("Annual cost comparisons", ["engineering-economics/12-comparing-alternatives-2"]),
+    ("Internal rate of return", ["engineering-economics/13-comparing-alternatives-3"]),
+    ("Measures of profitability", ["engineering-economics/14-comparing-alternatives-4"]),
+    ("Salvage value", ["engineering-economics/15-depreciation-1"]),
+    ("Depreciation", ["engineering-economics/15-depreciation-1"]),
+    ("Project management", ["planning-and-scheduling/01-what-a-project-is"]),
     ("Decision support systems", ["operations-research/16-decision-support-systems"]),
   ], note="The course ends with an industrial visit."),
   # ---------------- 400 Level, first semester ----------------
   dict(level=400, sem=1, code="GEG 411", title="Technical Communications", units="1", status="Compulsory", topics=[
+    ("Article review", ["research/02-reading-papers"]),
     ("Library search", ["research/03-finding-a-problem-and-literature-review"]),
     ("Using web search engines (wikis, Google Scholar and others)", ["research/03-finding-a-problem-and-literature-review"]),
+    ("Ethical issues in writing", ["research/07-research-ethics-and-integrity"]),
     ("Publication types", ["research/11-paper-types-and-writing-styles"]),
     ("Essays", ["research/11-paper-types-and-writing-styles"]),
-    ("Reports", ["engineering-design-and-prototyping/36-technical-communication"]),
     ("Books", ["research/11-paper-types-and-writing-styles"]),
-    ("Technical report writing", ["engineering-design-and-prototyping/36-technical-communication"]),
     ("Referencing styles", ["research/12-citations-referencing-and-tools"]),
-    ("Ethical issues in writing", ["research/07-research-ethics-and-integrity"]),
     ("Modern authoring tools (OpenOffice, MS Office)", ["research/13-authoring-tools"]),
+    ("Reports", ["engineering-design-and-prototyping/36-technical-communication"]),
+    ("Technical report writing", ["engineering-design-and-prototyping/36-technical-communication"]),
     ("Adobe Acrobat", ["computer-graphics/39-adobe-graphics-packages"]),
     ("Adobe Illustrator", ["computer-graphics/39-adobe-graphics-packages"]),
     ("Macromedia", ["computer-graphics/39-adobe-graphics-packages"]),
-    ("Article review", ["research/02-reading-papers"]),
     ("Feasibility studies", ["engineering-economics/36-capital-budgeting-2"]),
   ]),
   dict(level=400, sem=1, code="GEG 412", title="Numerical Methods in Engineering", units="3", status="Compulsory", topics=[
-    ("Multi-variable Newton–Raphson for simultaneous non-linear equations",
-     ["mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding"]),
+    ("Multi-variable Newton–Raphson for simultaneous non-linear equations", ["mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding"]),
+    ("Applications to non-linear equations", ["mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding"]),
     ("Finite difference operators", ["mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators"]),
-    ("Newton's divided-difference interpolation", ["mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation"]),
     ("Lagrange interpolation", ["mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation"]),
-    ("Numerical solution of ordinary differential equations",
-     ["mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations"]),
-    ("Numerical solution of partial differential equations",
-     ["mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations"]),
+    ("Newton's divided-difference interpolation", ["mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation"]),
+    ("Numerical solution of ordinary differential equations", ["mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations"]),
+    ("Numerical solution of partial differential equations", ["mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations"]),
     ("The finite difference method", ["mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations"]),
     ("The finite element method", ["mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations"]),
-    ("Applications to non-linear equations", ["mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding"]),
   ]),
   dict(level=400, sem=1, code="GEG 413", title="Engineering Statistics", units="3", status="Compulsory", topics=[
-    ("Random events", ["mathematics/05-probability-statistics/03-probability/01-probability"]),
     ("Frequency analysis", ["mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics"]),
     ("Data reduction techniques", ["mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics"]),
+    ("Random events", ["mathematics/05-probability-statistics/03-probability/01-probability"]),
     ("Random variables", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
     ("Distribution and density functions", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
     ("Expectation and other moments", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
     ("Discrete distributions", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
     ("The binomial distribution", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
     ("The Poisson distribution", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
-    ("The multinomial distribution", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/02-the-multinomial-distribution"]),
     ("Continuous distributions", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
     ("The normal distribution", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
     ("The chi-square distribution", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
     ("The t-distribution", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
     ("The F-distribution", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions"]),
+    ("The multinomial distribution", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/02-the-multinomial-distribution"]),
     ("The gamma distribution", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/03-the-gamma-distribution"]),
     ("Sampling theory", ["mathematics/05-probability-statistics/05-inference-and-estimation/01-inference"]),
     ("Estimating population parameters", ["mathematics/05-probability-statistics/05-inference-and-estimation/01-inference"]),
@@ -622,60 +623,60 @@ COURSES = [
     ("Markov chains", ["mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains"]),
     ("The Poisson process", ["mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes"]),
     ("Memoryless random variables", ["mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes"]),
-    ("Replacement models", ["mathematics/05-probability-statistics/06-stochastic-processes/04-replacement-models"]),
     ("Continuous-time stochastic processes", ["mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes"]),
-    ("General queueing systems", ["operations-research/17-queueing-theory"]),
     ("Renewal processes", ["mathematics/05-probability-statistics/06-stochastic-processes/03-renewal-processes"]),
+    ("Replacement models", ["mathematics/05-probability-statistics/06-stochastic-processes/04-replacement-models"]),
+    ("General queueing systems", ["operations-research/17-queueing-theory"]),
   ]),
   dict(level=400, sem=1, code="SSG 415", title="Mechatronics and Robotic Systems", units="2",
        status=f"Elective ({IME}; {AIM})", topics=[
     ("What mechatronics is", ["mechatronics/01-what-mechatronics-is"]),
-    ("What robotics is", ["robotics/01-what-robotics-actually-is"]),
-    ("Measurement systems", ["mechatronics/05-sensors-and-transducers"]),
-    ("Industrial robots", ["robotics/01-what-robotics-actually-is"]),
-    ("Mobile robots", ["robotics/01-what-robotics-actually-is"]),
-    ("Analogue signal processing with amplifiers", ["mechatronics/21-analogue-signal-processing"]),
-    ("Operational amplifiers and their applications", ["control-theory/04-modelling-2"]),
+    ("Computers in system control", ["mechatronics/02-the-five-elements-of-mechatronics"]),
+    ("Open-loop and closed-loop control", ["control-theory/01-what-control-theory-is-1"]),
     ("Designing and developing a simple mechatronic system", ["mechatronics/03-the-mechatronic-design-process"]),
-    ("LabVIEW for prototyping mechatronic systems", ["mechatronics/23-labview-for-prototyping"]),
     ("Case studies of measurement and control systems", ["mechatronics/04-examples-of-mechatronic-systems"]),
-    ("Quantisation", ["digital-signal-processing/02-sampling-and-aliasing"]),
-    ("Analogue-to-digital conversion", ["hardware/02-digital-and-analog"]),
-    ("Digital-to-analogue conversion", ["hardware/02-digital-and-analog"]),
-    ("Sampling rate", ["digital-signal-processing/02-sampling-and-aliasing"]),
-    ("Aliasing", ["digital-signal-processing/02-sampling-and-aliasing"]),
-    ("Counter operations", ["mechatronics/22-counters-and-timers"]),
+    ("Case studies of mechatronic, robotic and measurement systems", ["mechatronics/04-examples-of-mechatronic-systems"]),
+    ("Measurement systems", ["mechatronics/05-sensors-and-transducers"]),
     ("Position and speed measurement", ["mechatronics/07-choosing-and-classifying-sensors"]),
-    ("Stress and strain measurement", ["continuum-mechanics/04-strain-measures"]),
     ("Temperature measurement", ["mechatronics/09-measuring-temperature"]),
     ("Vibration and acceleration measurement", ["mechatronics/10-measuring-vibration-and-acceleration"]),
     ("Pressure and flow measurement", ["mechatronics/11-measuring-pressure-and-flow"]),
+    ("Stress and strain measurement", ["continuum-mechanics/04-strain-measures"]),
     ("Analysis and design of a typical sensor system", ["mechatronics/12-designing-a-sensor-system"]),
+    ("Operational amplifiers and their applications", ["control-theory/04-modelling-2"]),
+    ("Analogue signal processing with amplifiers", ["mechatronics/21-analogue-signal-processing"]),
+    ("Sampling rate", ["digital-signal-processing/02-sampling-and-aliasing"]),
+    ("Aliasing", ["digital-signal-processing/02-sampling-and-aliasing"]),
+    ("Quantisation", ["digital-signal-processing/02-sampling-and-aliasing"]),
+    ("Analogue-to-digital conversion", ["hardware/02-digital-and-analog"]),
+    ("Digital-to-analogue conversion", ["hardware/02-digital-and-analog"]),
+    ("Counter operations", ["mechatronics/22-counters-and-timers"]),
+    ("Microprocessors and microcontrollers in system control", ["hardware/04-microcontrollers"]),
+    ("LabVIEW for prototyping mechatronic systems", ["mechatronics/23-labview-for-prototyping"]),
     ("Solenoids", ["mechatronics/24-solenoids-and-relays"]),
     ("Relays", ["mechatronics/24-solenoids-and-relays"]),
-    ("Motors", ["robotics/03-actuators-and-motion"]),
     ("Hydraulics", ["mechatronics/25-hydraulic-and-pneumatic-actuators"]),
     ("Pneumatics", ["mechatronics/25-hydraulic-and-pneumatic-actuators"]),
+    ("Motors", ["robotics/03-actuators-and-motion"]),
     ("Smart actuators", ["mechatronics/26-smart-actuators"]),
     ("Analysis and design of a typical actuator system", ["mechatronics/27-designing-an-actuator-system"]),
-    ("Open-loop and closed-loop control", ["control-theory/01-what-control-theory-is-1"]),
     ("Supervisory control", ["mechatronics/28-supervisory-and-sequential-control"]),
     ("Sequential control", ["mechatronics/28-supervisory-and-sequential-control"]),
-    ("Computers in system control", ["mechatronics/02-the-five-elements-of-mechatronics"]),
-    ("Microprocessors and microcontrollers in system control", ["hardware/04-microcontrollers"]),
-    ("Case studies of mechatronic, robotic and measurement systems", ["mechatronics/04-examples-of-mechatronic-systems"]),
+    ("What robotics is", ["robotics/01-what-robotics-actually-is"]),
+    ("Industrial robots", ["robotics/01-what-robotics-actually-is"]),
+    ("Mobile robots", ["robotics/01-what-robotics-actually-is"]),
   ]),
   dict(level=400, sem=1, code="SSG 418", title="Systems Simulation I", units="2", status="Compulsory", topics=[
     ("The scope of simulation", ["systems-simulation/01-what-simulation-is"]),
-    ("Random number generation", ["systems-simulation/16-random-numbers-1"]),
-    ("Building simulation models", ["systems-simulation/25-model-building-1"]),
     ("Models and simulation", ["systems-simulation/04-modelling-1"]),
-    ("Computer languages for simulation", ["systems-simulation/23-gpss-1"]),
-    ("Constructing and executing simulation models", ["systems-simulation/09-discrete-event-simulation"]),
     ("Design of simulation experiments", ["systems-simulation/07-the-simulation-study-1"]),
+    ("Constructing and executing simulation models", ["systems-simulation/09-discrete-event-simulation"]),
+    ("Simulating queueing systems", ["systems-simulation/10-queueing-systems-1"]),
+    ("Random number generation", ["systems-simulation/16-random-numbers-1"]),
     ("Monte Carlo simulation of discrete systems", ["systems-simulation/22-monte-carlo-simulation"]),
     ("Monte Carlo simulation of continuous systems", ["systems-simulation/22-monte-carlo-simulation"]),
-    ("Simulating queueing systems", ["systems-simulation/10-queueing-systems-1"]),
+    ("Computer languages for simulation", ["systems-simulation/23-gpss-1"]),
+    ("Building simulation models", ["systems-simulation/25-model-building-1"]),
     ("Simulating continuous systems", ["systems-simulation/45-simulating-continuous-systems"]),
     ("Continuous system simulation languages", ["systems-simulation/46-continuous-system-simulation-languages"]),
   ]),
@@ -683,12 +684,12 @@ COURSES = [
     ("General considerations for constitutive models", ["continuum-mechanics/07-constitutive-models"]),
     ("Thermodynamics and the dissipation inequality", ["continuum-mechanics/07-constitutive-models"]),
     ("Frame indifference", ["continuum-mechanics/07-constitutive-models"]),
-    ("Constitutive models for fluids", ["continuum-mechanics/11-viscous-fluids-and-navier-stokes"]),
-    ("Solving simple fluid problems", ["continuum-mechanics/11-viscous-fluids-and-navier-stokes"]),
-    ("Constitutive models for hyperelastic materials", ["continuum-mechanics/10-finite-deformation"]),
-    ("Simple boundary value problems for hyperelastic materials", ["continuum-mechanics/10-finite-deformation"]),
     ("Linearised field equations", ["continuum-mechanics/08-linear-elasticity"]),
     ("Linear elastic solutions", ["continuum-mechanics/08-linear-elasticity"]),
+    ("Constitutive models for hyperelastic materials", ["continuum-mechanics/10-finite-deformation"]),
+    ("Simple boundary value problems for hyperelastic materials", ["continuum-mechanics/10-finite-deformation"]),
+    ("Constitutive models for fluids", ["continuum-mechanics/11-viscous-fluids-and-navier-stokes"]),
+    ("Solving simple fluid problems", ["continuum-mechanics/11-viscous-fluids-and-navier-stokes"]),
     ("Advanced techniques", ["continuum-mechanics/13-computational-methods-and-fem"]),
   ]),
   dict(level=400, sem=1, code="SSG 432", title="Statistical Quality Control", units="2", status=f"Elective ({AEMC}; {IME})", topics=[
@@ -710,40 +711,40 @@ COURSES = [
     ("Taylor series", ["mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series"]),
     ("Laurent series", ["mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series"]),
     ("Residue calculus and its applications", ["mathematics/06-calculus/09-complex-analysis/09-residue-calculus"]),
+    ("Properties and applications of transforms", ["mathematics/06-calculus/10-fourier-and-transforms/04-the-laplace-transform"]),
     ("The convolution theorem", ["mathematics/06-calculus/10-fourier-and-transforms/05-the-convolution-theorem"]),
     ("The Bromwich integral", ["mathematics/06-calculus/10-fourier-and-transforms/06-inverse-transforms-and-the-bromwich-integral"]),
-    ("The multiplication theorem", ["mathematics/06-calculus/10-fourier-and-transforms/07-the-multiplication-theorem"]),
     ("Inverse transforms", ["mathematics/06-calculus/10-fourier-and-transforms/06-inverse-transforms-and-the-bromwich-integral"]),
-    ("Properties and applications of transforms", ["mathematics/06-calculus/10-fourier-and-transforms/04-the-laplace-transform"]),
+    ("The multiplication theorem", ["mathematics/06-calculus/10-fourier-and-transforms/07-the-multiplication-theorem"]),
     ("Multiple Fourier transforms", ["mathematics/06-calculus/10-fourier-and-transforms/08-multiple-fourier-transforms"]),
   ]),
   dict(level=400, sem=1, code="SSG 434", title="Embedded Systems Programming", units="2", status="Compulsory", topics=[
     ("Macro-assemblers", ["computer-architecture/05-macro-assemblers-and-conditional-assembly"]),
     ("Conditional assembly", ["computer-architecture/05-macro-assemblers-and-conditional-assembly"]),
-    ("Access methods for I/O devices", ["os/10-io-models"]),
-    ("Job control languages", ["os/08-job-control-languages"]),
+    ("Linkers and loaders in creating load modules", ["compilers/09-linking-and-loading"]),
     ("File structures", ["os/07-filesystems-and-storage"]),
     ("File and storage management", ["os/07-filesystems-and-storage"]),
-    ("Linkers and loaders in creating load modules", ["compilers/09-linking-and-loading"]),
+    ("Job control languages", ["os/08-job-control-languages"]),
+    ("Access methods for I/O devices", ["os/10-io-models"]),
     ("Programming microcontrollers", ["hardware/04-microcontrollers"]),
   ]),
   dict(level=400, sem=1, code="SSG 435", title="Control Systems Analysis", units="2", status=f"Elective ({AEMC}; {AIM})", topics=[
     ("Modelling physical systems", ["control-theory/03-modelling-1"]),
-    ("Mechanical systems", ["control-theory/05-modelling-3"]),
+    ("Roots in the s-plane", ["control-theory/03-modelling-1"]),
     ("Electrical systems", ["control-theory/04-modelling-2"]),
+    ("Mechanical systems", ["control-theory/05-modelling-3"]),
+    ("Transfer functions of mechanical, electrical and electromechanical components", ["control-theory/06-modelling-4"]),
     ("Thermal systems", ["control-theory/08-modelling-6"]),
     ("Fluid flow systems", ["control-theory/08-modelling-6"]),
-    ("Transfer functions of mechanical, electrical and electromechanical components", ["control-theory/06-modelling-4"]),
     ("Block diagrams", ["control-theory/09-block-diagrams-1"]),
-    ("Signal flow graphs", ["control-theory/12-signal-flow-graphs-1"]),
     ("Characteristic equations", ["control-theory/09-block-diagrams-1"]),
-    ("Roots in the s-plane", ["control-theory/03-modelling-1"]),
-    ("Stability", ["control-theory/16-stability-1"]),
+    ("Signal flow graphs", ["control-theory/12-signal-flow-graphs-1"]),
     ("Performance criteria", ["control-theory/14-time-response-1"]),
+    ("Stability", ["control-theory/16-stability-1"]),
     ("Root locus", ["control-theory/23-root-locus-1"]),
-    ("Polar plots", ["control-theory/30-nyquist-2"]),
     ("Bode plots", ["control-theory/26-frequency-response-1"]),
     ("Nyquist diagrams", ["control-theory/29-nyquist-1"]),
+    ("Polar plots", ["control-theory/30-nyquist-2"]),
     ("Inverse Nyquist plots", ["control-theory/32-inverse-nyquist-plots"]),
     ("State-space description of control systems", ["control-theory/33-state-space-1"]),
     ("Analogue computer simulation of control systems", ["control-theory/37-analogue-computer-simulation"]),
@@ -755,16 +756,16 @@ COURSES = [
     ("Nanotechnology fundamentals", ["emerging-concepts-and-technologies/04-nanotechnology"]),
   ]),
   dict(level=400, sem=1, code="SSG 438", title="Bio-Inspired Computing", units="2", status=f"Elective ({AIM})", topics=[
+    ("Biological neural networks", ["bio-inspired-computing/03-biological-neural-networks"]),
+    ("Artificial neural networks", ["machine-learning/08-deep-learning/01-neural-network-fundamentals-1"]),
+    ("Neural networks for dimensionality reduction", ["machine-learning/11-other-architectures/01-autoencoders-and-gans"]),
     ("Cooperative phenomena in nature", ["machine-learning/11-other-architectures/04-self-organising-systems-1"]),
     ("Emergence", ["machine-learning/11-other-architectures/04-self-organising-systems-1"]),
     ("Self-organisation", ["machine-learning/11-other-architectures/04-self-organising-systems-1"]),
-    ("Embodiment", ["bio-inspired-computing/02-embodiment"]),
-    ("Genetic algorithms", ["artificial-intelligence/03-heuristic-search/11-genetic-algorithms"]),
-    ("Swarm intelligence algorithms", ["machine-learning/11-other-architectures/06-self-organising-systems-3"]),
-    ("Biological neural networks", ["bio-inspired-computing/03-biological-neural-networks"]),
-    ("Artificial neural networks", ["machine-learning/08-deep-learning/01-neural-network-fundamentals-1"]),
     ("Neural networks for clustering", ["machine-learning/11-other-architectures/05-self-organising-systems-2"]),
-    ("Neural networks for dimensionality reduction", ["machine-learning/11-other-architectures/01-autoencoders-and-gans"]),
+    ("Swarm intelligence algorithms", ["machine-learning/11-other-architectures/06-self-organising-systems-3"]),
+    ("Genetic algorithms", ["artificial-intelligence/03-heuristic-search/11-genetic-algorithms"]),
+    ("Embodiment", ["bio-inspired-computing/02-embodiment"]),
     ("Models in computational neuroscience", ["bio-inspired-computing/04-models-in-computational-neuroscience"]),
     ("Models in cognitive neuroscience", ["bio-inspired-computing/05-models-in-cognitive-neuroscience"]),
     ("Models of biological computation in bioinformatics", ["bio-inspired-computing/06-biological-computation-in-bioinformatics"]),
@@ -775,11 +776,11 @@ COURSES = [
     ("Planning levels", ["production-planning-and-inventory-control/02-objectives-and-planning-levels"]),
     ("Demand types", ["production-planning-and-inventory-control/03-demand-types"]),
     ("Forecasting", ["production-planning-and-inventory-control/04-forecasting"]),
-    ("Order point systems", ["operations-research/18-inventory-models"]),
     ("Material requirements planning (MRP)", ["production-planning-and-inventory-control/05-material-requirements-planning"]),
     ("Costing types", ["production-planning-and-inventory-control/06-inventory-costs"]),
-    ("ABC analysis", ["production-planning-and-inventory-control/07-abc-analysis"]),
+    ("Order point systems", ["operations-research/18-inventory-models"]),
     ("Order quantities", ["operations-research/18-inventory-models"]),
+    ("ABC analysis", ["production-planning-and-inventory-control/07-abc-analysis"]),
     ("Purchasing", ["production-planning-and-inventory-control/08-purchasing"]),
     ("Capacity planning", ["production-planning-and-inventory-control/09-capacity-planning"]),
     ("Distribution requirements planning (DRP)", ["production-planning-and-inventory-control/10-distribution-requirements-planning"]),
@@ -793,24 +794,24 @@ COURSES = [
        outline=False, subject=("engineering-economics/index", "Engineering Economics")),
   dict(level=500, sem=1, code="SSG 511", title="Computer Graphics", units="2", status="Compulsory", topics=[
     ("The graphics process", ["computer-graphics/01-introduction-to-computer-graphics"]),
-    ("Projective geometry", ["computer-graphics/14-2d-and-3d-transformations-1"]),
-    ("Homogeneous coordinates", ["computer-graphics/11-vectors-in-graphics-1"]),
-    ("Projective transformations", ["computer-graphics/28-the-transform-pipeline"]),
     ("Line drawing", ["computer-graphics/03-line-drawing-and-antialiasing-1"]),
-    ("Surface modelling", ["computer-graphics/26-geometry-and-meshes"]),
-    ("Object modelling", ["computer-graphics/26-geometry-and-meshes"]),
-    ("Reflectance models", ["computer-graphics/30-shading-and-lighting"]),
+    ("Homogeneous coordinates", ["computer-graphics/11-vectors-in-graphics-1"]),
+    ("Projective geometry", ["computer-graphics/14-2d-and-3d-transformations-1"]),
     ("Rendering", ["computer-graphics/25-how-rendering-works"]),
-    ("Texture mapping", ["computer-graphics/31-textures-and-sampling"]),
+    ("Object modelling", ["computer-graphics/26-geometry-and-meshes"]),
     ("Polyhedral representations", ["computer-graphics/26-geometry-and-meshes"]),
+    ("Surface modelling", ["computer-graphics/26-geometry-and-meshes"]),
     ("Procedural modelling", ["computer-graphics/27-procedural-modelling"]),
+    ("Projective transformations", ["computer-graphics/28-the-transform-pipeline"]),
+    ("Reflectance models", ["computer-graphics/30-shading-and-lighting"]),
+    ("Texture mapping", ["computer-graphics/31-textures-and-sampling"]),
+    ("Visualisation and simulation of engineering systems", ["computer-graphics/38-comsol-ink-jet-breakup"]),
+    ("COMSOL Multiphysics", ["computer-graphics/38-comsol-ink-jet-breakup"]),
+    ("Adobe packages", ["computer-graphics/39-adobe-graphics-packages"]),
     ("3D solid modelling and design", ["engineering-design-and-prototyping/20-cad-and-simulation"]),
     ("Numerical simulation in engineering design", ["engineering-design-and-prototyping/20-cad-and-simulation"]),
-    ("Visualisation and simulation of engineering systems", ["computer-graphics/38-comsol-ink-jet-breakup"]),
     ("Autodesk packages", ["engineering-design-and-prototyping/21-cad-packages"]),
-    ("Adobe packages", ["computer-graphics/39-adobe-graphics-packages"]),
     ("NASTRAN", ["finite-element-method/09-nastran"]),
-    ("COMSOL Multiphysics", ["computer-graphics/38-comsol-ink-jet-breakup"]),
   ]),
   dict(level=500, sem=1, code="SSG 513", title="Techniques of Planning and Scheduling", units="2",
        status=f"Elective ({IME})", prereq="SSG 317", topics=[
@@ -819,59 +820,58 @@ COURSES = [
     ("Scheduling and control models", ["planning-and-scheduling/08-network-diagrams-1"]),
     ("Activity on arrow (AOA)", ["planning-and-scheduling/08-network-diagrams-1"]),
     ("Activity on node (AON)", ["planning-and-scheduling/08-network-diagrams-1"]),
+    ("Optimal schedules", ["planning-and-scheduling/22-crashing-1"]),
+    ("Allocation of resources", ["planning-and-scheduling/25-resources-1"]),
     ("Bar charts", ["planning-and-scheduling/33-bar-charts-line-of-balance-and-time-location-charts"]),
     ("Line of balance", ["planning-and-scheduling/33-bar-charts-line-of-balance-and-time-location-charts"]),
     ("Time and location charts", ["planning-and-scheduling/33-bar-charts-line-of-balance-and-time-location-charts"]),
-    ("Allocation of resources", ["planning-and-scheduling/25-resources-1"]),
-    ("Optimal schedules", ["planning-and-scheduling/22-crashing-1"]),
     ("Documentation and reporting", ["planning-and-scheduling/34-the-master-schedule"]),
+    ("Computer applications", ["planning-and-scheduling/34-the-master-schedule"]),
     ("Time and cost control", ["planning-and-scheduling/37-earned-value"]),
     ("Progress monitoring and evaluation", ["planning-and-scheduling/37-earned-value"]),
-    ("Computer applications", ["planning-and-scheduling/34-the-master-schedule"]),
   ]),
   dict(level=500, sem=1, code="SSG 515", title="Mechanics and Robotic Systems II", units="3",
        status=f"Elective ({AIM})", prereq="SSG 437", topics=[
     ("Numerical methods for inverse kinematics of manipulators", ["mechatronics/31-numerical-inverse-kinematics"]),
     ("Handling redundancy", ["mechatronics/32-redundancy-and-singularities"]),
     ("Handling singularities", ["mechatronics/32-redundancy-and-singularities"]),
-    ("Kinematics of parallel manipulators", ["mechatronics/34-parallel-manipulators"]),
-    ("Dynamics of parallel manipulators", ["mechatronics/35-robot-dynamics"]),
     ("Manipulator performance evaluation", ["mechatronics/33-manipulator-performance-evaluation"]),
     ("Manipulator optimisation", ["mechatronics/33-manipulator-performance-evaluation"]),
+    ("Kinematics of parallel manipulators", ["mechatronics/34-parallel-manipulators"]),
+    ("Dynamics of parallel manipulators", ["mechatronics/35-robot-dynamics"]),
     ("Multi-fingered hand grasping", ["mechatronics/36-multi-fingered-grasping"]),
     ("Multi-fingered manipulation", ["mechatronics/36-multi-fingered-grasping"]),
-    ("Robot compliant motion", ["mechatronics/37-compliant-motion-and-obstacle-avoidance"]),
-    ("Robot constrained motion", ["mechatronics/37-compliant-motion-and-obstacle-avoidance"]),
     ("Obstacle avoidance", ["mechatronics/37-compliant-motion-and-obstacle-avoidance"]),
+    ("Robot constrained motion", ["mechatronics/37-compliant-motion-and-obstacle-avoidance"]),
+    ("Robot compliant motion", ["mechatronics/37-compliant-motion-and-obstacle-avoidance"]),
   ]),
   dict(level=500, sem=1, code="SSG 517", title="Systems Simulation II", units="3", status="Compulsory",
        prereq="SSG 437", topics=[
     ("Discrete event simulation", ["systems-simulation/09-discrete-event-simulation"]),
-    ("Simulating production systems", ["systems-simulation/25-model-building-1"]),
     ("Simulating service systems", ["systems-simulation/10-queueing-systems-1"]),
     ("Principles of simulation languages", ["systems-simulation/23-gpss-1"]),
     ("GPSS/H", ["systems-simulation/23-gpss-1"]),
-    ("SLX", ["systems-simulation/39-slx"]),
+    ("Simulating production systems", ["systems-simulation/25-model-building-1"]),
+    ("Analysis of simulation input data", ["systems-simulation/27-input-analysis-1"]),
+    ("Model validation", ["systems-simulation/31-verification-and-validation-1"]),
+    ("Analysis of simulation output data", ["systems-simulation/34-output-analysis"]),
     ("Arena", ["systems-simulation/35-arena-1"]),
+    ("SLX", ["systems-simulation/39-slx"]),
     ("ProModel", ["systems-simulation/40-promodel"]),
     ("Extend", ["systems-simulation/41-extend"]),
-    ("Model validation", ["systems-simulation/31-verification-and-validation-1"]),
-    ("Analysis of simulation input data", ["systems-simulation/27-input-analysis-1"]),
-    ("Analysis of simulation output data", ["systems-simulation/34-output-analysis"]),
   ]),
   dict(level=500, sem=1, code="SSG 518", title="Artificial Intelligence II", units="2",
        status=f"Elective ({AIM}, with SSG 535 as the alternative)", prereq="SSG 311", topics=[
-    ("Search methods in AI problems", ["artificial-intelligence/02-uninformed-search/01-what-search-is"]),
-    ("Self-organising systems", ["machine-learning/11-other-architectures/04-self-organising-systems-1"]),
-    ("Information theory", ["information-theory/01-what-information-is"]),
-    ("Rational decision making", ["machine-learning/11-other-architectures/07-rational-decision-making-1"]),
-    ("Pattern recognition", ["machine-learning/06-classical-ml/32-pattern-recognition-1"]),
-    ("Parametric and non-parametric training of pattern classifiers",
-     ["machine-learning/06-classical-ml/35-parametric-and-non-parametric-classifiers-1"]),
     ("Problem solving", ["artificial-intelligence/01-foundations/08-problem-solving-in-ai"]),
+    ("Search methods in AI problems", ["artificial-intelligence/02-uninformed-search/01-what-search-is"]),
+    ("Heuristic approaches to state space search", ["artificial-intelligence/03-heuristic-search/01-heuristics-and-heuristic-search"]),
     ("The minimax algorithm", ["artificial-intelligence/04-adversarial-search/02-minimax-1"]),
     ("Alpha-beta pruning", ["artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-1"]),
-    ("Heuristic approaches to state space search", ["artificial-intelligence/03-heuristic-search/01-heuristics-and-heuristic-search"]),
+    ("Pattern recognition", ["machine-learning/06-classical-ml/32-pattern-recognition-1"]),
+    ("Parametric and non-parametric training of pattern classifiers", ["machine-learning/06-classical-ml/35-parametric-and-non-parametric-classifiers-1"]),
+    ("Self-organising systems", ["machine-learning/11-other-architectures/04-self-organising-systems-1"]),
+    ("Rational decision making", ["machine-learning/11-other-architectures/07-rational-decision-making-1"]),
+    ("Information theory", ["information-theory/01-what-information-is"]),
   ]),
   dict(level=500, sem=1, code="SSG 530", title="Final Year Project I", units="3", status="Compulsory",
        note="There are no topics to study. Students, in groups of two to five, carry out a project that "
@@ -880,30 +880,30 @@ COURSES = [
   dict(level=500, sem=1, code="SSG 531", title="Control Theory II", units="2", status=f"Elective ({AEMC})", topics=[
     ("The phase plane portrait", ["control-theory/51-phase-plane-1"]),
     ("Linearisation of non-linear second-order systems (Lyapunov's first method)", ["control-theory/53-phase-plane-3"]),
-    ("Envelope methods", ["control-theory/63-envelope-methods"]),
-    ("The Popov criterion", ["control-theory/62-absolute-stability-2"]),
-    ("The circle criterion", ["control-theory/61-absolute-stability-1"]),
     ("Limit cycles", ["control-theory/54-limit-cycles-1"]),
     ("Relaxation oscillations", ["control-theory/56-lienards-equation-and-relaxation-oscillations"]),
     ("Liénard's equation", ["control-theory/56-lienards-equation-and-relaxation-oscillations"]),
     ("Gradient system decomposition", ["control-theory/60-lyapunov-stability-4"]),
+    ("The circle criterion", ["control-theory/61-absolute-stability-1"]),
+    ("The Popov criterion", ["control-theory/62-absolute-stability-2"]),
+    ("Envelope methods", ["control-theory/63-envelope-methods"]),
   ]),
   dict(level=500, sem=1, code="SSG 532", title="Engineering Design and Prototyping", units="2", status="Compulsory", topics=[
     ("A holistic view of engineering design", ["engineering-design-and-prototyping/01-introduction-to-engineering-design-and-prototyping"]),
-    ("Conceiving a design", ["engineering-design-and-prototyping/08-concept-generation-1"]),
     ("Designing a system component", ["engineering-design-and-prototyping/02-the-design-process"]),
-    ("Manufacturing", ["engineering-design-and-prototyping/34-manufacturing-processes"]),
-    ("Testing", ["engineering-design-and-prototyping/27-prototyping-and-testing-protocols"]),
-    ("Rapid prototyping", ["engineering-design-and-prototyping/28-rapid-prototyping"]),
+    ("Design requirements and constraints", ["engineering-design-and-prototyping/06-requirements-and-requirement-writing"]),
+    ("Conceiving a design", ["engineering-design-and-prototyping/08-concept-generation-1"]),
     ("Hand sketching", ["engineering-design-and-prototyping/09-concept-generation-2"]),
+    ("Design iteration", ["engineering-design-and-prototyping/14-concept-refinement"]),
     ("CAD modelling", ["engineering-design-and-prototyping/20-cad-and-simulation"]),
     ("CAE analysis", ["engineering-design-and-prototyping/20-cad-and-simulation"]),
-    ("CAM programming", ["engineering-design-and-prototyping/29-cam-programming"]),
-    ("CNC machining", ["engineering-design-and-prototyping/28-rapid-prototyping"]),
-    ("Design requirements and constraints", ["engineering-design-and-prototyping/06-requirements-and-requirement-writing"]),
-    ("Verifying requirements by structural testing", ["engineering-design-and-prototyping/33-verification-validation-and-testing"]),
-    ("Design iteration", ["engineering-design-and-prototyping/14-concept-refinement"]),
     ("Multi-objective design optimisation", ["engineering-design-and-prototyping/22-multi-objective-design-optimisation"]),
+    ("Testing", ["engineering-design-and-prototyping/27-prototyping-and-testing-protocols"]),
+    ("Rapid prototyping", ["engineering-design-and-prototyping/28-rapid-prototyping"]),
+    ("CNC machining", ["engineering-design-and-prototyping/28-rapid-prototyping"]),
+    ("CAM programming", ["engineering-design-and-prototyping/29-cam-programming"]),
+    ("Verifying requirements by structural testing", ["engineering-design-and-prototyping/33-verification-validation-and-testing"]),
+    ("Manufacturing", ["engineering-design-and-prototyping/34-manufacturing-processes"]),
     ("Human creativity in design", ["engineering-design-and-prototyping/39-design-thinking"]),
   ],
        note="Students work in teams of two to three. In phase one each team designs, builds and tests a "
@@ -912,43 +912,62 @@ COURSES = [
   dict(level=500, sem=1, code="SSG 533", title="Computational Methods I", units="3", status=f"Elective ({AEMC})",
        units_note="The level table gives 3 units; the course outline gives 2.", topics=[
     ("The finite element method", ["continuum-mechanics/13-computational-methods-and-fem"]),
-    ("Beam elements", ["finite-element-method/03-beam-elements"]),
     ("Truss elements", ["finite-element-method/02-truss-elements"]),
-    ("Systems of ordinary differential equations in a finite element formulation", ["finite-element-method/06-odes-in-a-finite-element-formulation"]),
-    ("Static analysis of complex structures", ["finite-element-method/05-static-analysis-of-complex-structures"]),
-    ("Dynamic analysis of complex structures", ["finite-element-method/07-dynamic-analysis-of-complex-structures"]),
+    ("Beam elements", ["finite-element-method/03-beam-elements"]),
     ("Rigid elements in an elastic environment", ["finite-element-method/04-rigid-elements-in-an-elastic-environment"]),
+    ("Static analysis of complex structures", ["finite-element-method/05-static-analysis-of-complex-structures"]),
+    ("Systems of ordinary differential equations in a finite element formulation", ["finite-element-method/06-odes-in-a-finite-element-formulation"]),
+    ("Dynamic analysis of complex structures", ["finite-element-method/07-dynamic-analysis-of-complex-structures"]),
   ]),
   dict(level=500, sem=1, code="SSG 535", title="Introduction to Machine Learning", units="2",
        status=f"Elective ({AIM}, with SSG 518 as the alternative)", topics=[
+    ("Evaluation", ["machine-learning/05-model-evaluation/01-evaluation-metrics-1"]),
+    ("Instance-based learning", ["machine-learning/06-classical-ml/01-instance-based-learning"]),
     ("Decision trees", ["machine-learning/06-classical-ml/09-decision-trees-1"]),
     ("Bayesian networks", ["machine-learning/06-classical-ml/21-bayesian-networks-1"]),
-    ("Instance-based learning", ["machine-learning/06-classical-ml/01-instance-based-learning"]),
     ("Kernel machines", ["machine-learning/06-classical-ml/25-kernel-machines-1"]),
     ("Clustering", ["machine-learning/06-classical-ml/27-clustering-1"]),
     ("Inductive logic programming", ["machine-learning/06-classical-ml/31-inductive-logic-programming"]),
-    ("Evaluation", ["machine-learning/05-model-evaluation/01-evaluation-metrics-1"]),
-    ("Examples from language understanding", ["machine-learning/10-sequence-models-and-nlp/01-nlp-and-embeddings"]),
     ("Examples from vision", ["machine-learning/09-computer-vision/01-cnns"]),
+    ("Examples from language understanding", ["machine-learning/10-sequence-models-and-nlp/01-nlp-and-embeddings"]),
   ]),
   dict(level=500, sem=1, code="SSG 537", title="Human Factors Engineering and Ergonomics", units="3",
        status=f"Elective ({IME})",
        units_note="The level table gives 3 units; the course outline gives 2.", topics=[
-    ("What ergonomics is", ["human-factors-and-ergonomics/01-what-ergonomics-is"]), ("The history of ergonomics", ["human-factors-and-ergonomics/01-what-ergonomics-is"]), ("The benefits of ergonomics", ["human-factors-and-ergonomics/01-what-ergonomics-is"]),
-    ("The scientific foundation of ergonomics", ["human-factors-and-ergonomics/02-the-science-behind-ergonomics"]), ("The principles of ergonomics", ["human-factors-and-ergonomics/02-the-science-behind-ergonomics"]),
-    ("Designing human-work systems", ["human-factors-and-ergonomics/03-designing-human-work-and-human-technology-systems"]), ("Designing human-technology systems", ["human-factors-and-ergonomics/03-designing-human-work-and-human-technology-systems"]),
-    ("Work method analysis", ["human-factors-and-ergonomics/04-work-method-analysis"]), ("Developing time standards", ["human-factors-and-ergonomics/06-time-standards"]),
-    ("Manual work design", ["human-factors-and-ergonomics/07-designing-manual-work"]), ("Workstation design", ["human-factors-and-ergonomics/08-workstation-design"]), ("Equipment design", ["human-factors-and-ergonomics/09-equipment-tool-and-control-design"]),
-    ("Tool design", ["human-factors-and-ergonomics/09-equipment-tool-and-control-design"]), ("Control design", ["human-factors-and-ergonomics/09-equipment-tool-and-control-design"]),
-    ("Noise", ["human-factors-and-ergonomics/10-work-environment-1"]), ("Illumination", ["human-factors-and-ergonomics/11-work-environment-2"]), ("Climate", ["human-factors-and-ergonomics/12-work-environment-3"]), ("Ventilation", ["human-factors-and-ergonomics/12-work-environment-3"]),
-    ("Vibration", ["human-factors-and-ergonomics/10-work-environment-1"]), ("Radiation", ["human-factors-and-ergonomics/13-work-environment-4"]), ("Chemical substances", ["human-factors-and-ergonomics/13-work-environment-4"]),
+    ("What ergonomics is", ["human-factors-and-ergonomics/01-what-ergonomics-is"]),
+    ("The history of ergonomics", ["human-factors-and-ergonomics/01-what-ergonomics-is"]),
+    ("The benefits of ergonomics", ["human-factors-and-ergonomics/01-what-ergonomics-is"]),
+    ("The scientific foundation of ergonomics", ["human-factors-and-ergonomics/02-the-science-behind-ergonomics"]),
+    ("The principles of ergonomics", ["human-factors-and-ergonomics/02-the-science-behind-ergonomics"]),
+    ("Designing human-work systems", ["human-factors-and-ergonomics/03-designing-human-work-and-human-technology-systems"]),
+    ("Designing human-technology systems", ["human-factors-and-ergonomics/03-designing-human-work-and-human-technology-systems"]),
+    ("Work method analysis", ["human-factors-and-ergonomics/04-work-method-analysis"]),
+    ("Time and motion studies", ["human-factors-and-ergonomics/05-time-and-motion-studies"]),
+    ("Developing time standards", ["human-factors-and-ergonomics/06-time-standards"]),
+    ("Manual work design", ["human-factors-and-ergonomics/07-designing-manual-work"]),
+    ("Workstation design", ["human-factors-and-ergonomics/08-workstation-design"]),
+    ("Equipment design", ["human-factors-and-ergonomics/09-equipment-tool-and-control-design"]),
+    ("Tool design", ["human-factors-and-ergonomics/09-equipment-tool-and-control-design"]),
+    ("Control design", ["human-factors-and-ergonomics/09-equipment-tool-and-control-design"]),
+    ("Noise", ["human-factors-and-ergonomics/10-work-environment-1"]),
+    ("Vibration", ["human-factors-and-ergonomics/10-work-environment-1"]),
+    ("Illumination", ["human-factors-and-ergonomics/11-work-environment-2"]),
+    ("Climate", ["human-factors-and-ergonomics/12-work-environment-3"]),
+    ("Ventilation", ["human-factors-and-ergonomics/12-work-environment-3"]),
+    ("Radiation", ["human-factors-and-ergonomics/13-work-environment-4"]),
+    ("Chemical substances", ["human-factors-and-ergonomics/13-work-environment-4"]),
     ("Occupational health and safety", ["human-factors-and-ergonomics/14-occupational-health-and-safety"]),
-    ("Information coding", ["human-factors-and-ergonomics/15-cognitive-work-design-1"]), ("Display design", ["human-factors-and-ergonomics/15-cognitive-work-design-1"]), ("Human-computer interaction", ["human-factors-and-ergonomics/16-cognitive-work-design-2"]),
+    ("Information coding", ["human-factors-and-ergonomics/15-cognitive-work-design-1"]),
+    ("Display design", ["human-factors-and-ergonomics/15-cognitive-work-design-1"]),
+    ("Human-computer interaction", ["human-factors-and-ergonomics/16-cognitive-work-design-2"]),
     ("User experience", ["human-factors-and-ergonomics/16-cognitive-work-design-2"]),
-    ("Time and motion studies", ["human-factors-and-ergonomics/05-time-and-motion-studies"]), ("Shiftwork", ["human-factors-and-ergonomics/17-shiftwork-and-working-hours"]), ("Working hours", ["human-factors-and-ergonomics/17-shiftwork-and-working-hours"]),
-    ("Problem-solving tools", ["human-factors-and-ergonomics/18-ergonomics-problem-solving-tools"]), ("Consumer product design for a global market", ["human-factors-and-ergonomics/19-designing-products-for-a-global-market"]),
+    ("Shiftwork", ["human-factors-and-ergonomics/17-shiftwork-and-working-hours"]),
+    ("Working hours", ["human-factors-and-ergonomics/17-shiftwork-and-working-hours"]),
+    ("Problem-solving tools", ["human-factors-and-ergonomics/18-ergonomics-problem-solving-tools"]),
+    ("Consumer product design for a global market", ["human-factors-and-ergonomics/19-designing-products-for-a-global-market"]),
     ("Human factors and user desires across cultures", ["human-factors-and-ergonomics/19-designing-products-for-a-global-market"]),
-    ("Visual inspection", ["human-factors-and-ergonomics/20-visual-inspection-and-industrial-applications"]), ("Other industrial applications", ["human-factors-and-ergonomics/20-visual-inspection-and-industrial-applications"]),
+    ("Visual inspection", ["human-factors-and-ergonomics/20-visual-inspection-and-industrial-applications"]),
+    ("Other industrial applications", ["human-factors-and-ergonomics/20-visual-inspection-and-industrial-applications"]),
   ]),
   # ---------------- 500 Level, second semester ----------------
   dict(level=500, sem=2, code="CIL 524", title="Introduction to Engineering Contract", units="1", status="Compulsory",
@@ -957,33 +976,33 @@ COURSES = [
        outline=False),
   dict(level=500, sem=2, code="SSG 521", title="Engineering Project Handling", units="1", status="Elective", topics=[
     ("Introduction to project management", ["planning-and-scheduling/01-what-a-project-is"]),
-    ("Organisation strategy", ["planning-and-scheduling/02-the-project-environment"]),
-    ("Project selection", ["planning-and-scheduling/32-project-scoring-models"]),
-    ("The PMT tool", ["planning-and-scheduling/36-the-pmt-tool"]),
-    ("MS Project", ["planning-and-scheduling/35-ms-project"]),
-    ("Project management organisation", ["planning-and-scheduling/02-the-project-environment"]),
     ("Project definition", ["planning-and-scheduling/01-what-a-project-is"]),
-    ("Project time estimation", ["planning-and-scheduling/17-pert-1"]),
-    ("Project cost estimation", ["engineering-economics/19-cost-estimation-1"]),
+    ("Organisation strategy", ["planning-and-scheduling/02-the-project-environment"]),
+    ("Project management organisation", ["planning-and-scheduling/02-the-project-environment"]),
     ("Developing a project plan", ["planning-and-scheduling/04-pmbok-1"]),
     ("Risk management", ["planning-and-scheduling/07-rolling-wave-planning-and-reserves"]),
-    ("Resource scheduling", ["planning-and-scheduling/25-resources-1"]),
+    ("Project time estimation", ["planning-and-scheduling/17-pert-1"]),
+    ("Project cost estimation", ["engineering-economics/19-cost-estimation-1"]),
     ("Reducing project lead time", ["planning-and-scheduling/22-crashing-1"]),
+    ("Resource scheduling", ["planning-and-scheduling/25-resources-1"]),
+    ("Project selection", ["planning-and-scheduling/32-project-scoring-models"]),
+    ("MS Project", ["planning-and-scheduling/35-ms-project"]),
+    ("The PMT tool", ["planning-and-scheduling/36-the-pmt-tool"]),
+    ("Monitoring progress", ["planning-and-scheduling/37-earned-value"]),
     ("Leadership and project management", ["planning-and-scheduling/38-leadership-and-project-management"]),
     ("Managing project teams", ["planning-and-scheduling/39-managing-project-teams"]),
     ("Partnering", ["planning-and-scheduling/40-partnering"]),
-    ("Monitoring progress", ["planning-and-scheduling/37-earned-value"]),
     ("Project closure", ["planning-and-scheduling/41-project-closure"]),
   ]),
   dict(level=500, sem=2, code="SSG 522", title="Systems Analysis and Dynamics", units="2", status="Compulsory", topics=[
-    ("Dynamic system variables", ["control-theory/03-modelling-1"]),
     ("The fundamental postulates of systems analysis", ["systems-engineering/02-the-postulates-of-systems-analysis"]),
-    ("Information", ["information-theory/01-what-information-is"]),
     ("Signals", ["digital-signal-processing/01-signals-and-systems"]),
+    ("Information", ["information-theory/01-what-information-is"]),
     ("Feedback", ["control-theory/01-what-control-theory-is-1"]),
-    ("Representing a system model", ["control-theory/09-block-diagrams-1"]),
+    ("Dynamic system variables", ["control-theory/03-modelling-1"]),
     ("Relationships between a model's variables", ["mechatronics/13-mechanical-system-elements"]),
     ("Writing the equations of a dynamic model network", ["mechatronics/14-translational-systems"]),
+    ("Representing a system model", ["control-theory/09-block-diagrams-1"]),
     ("Solving system equations analytically", ["control-theory/14-time-response-1"]),
     ("Free response of linear systems", ["control-theory/14-time-response-1"]),
     ("Forced response of linear systems", ["control-theory/14-time-response-1"]),
@@ -993,23 +1012,23 @@ COURSES = [
        units_note="The level table gives 3 units; the course outline gives 2.", topics=[
     ("Solid modelling", ["engineering-design-and-prototyping/20-cad-and-simulation"]),
     ("Finite element analysis of 1D, 2D and 3D structures", ["continuum-mechanics/13-computational-methods-and-fem"]),
-    ("Finite element analysis of fluids", ["continuum-mechanics/11-viscous-fluids-and-navier-stokes"]),
     ("Finite element analysis of heat transfer", ["finite-element-method/08-fea-of-heat-transfer"]),
+    ("Finite element analysis of fluids", ["continuum-mechanics/11-viscous-fluids-and-navier-stokes"]),
     ("Using finite element software", ["computer-graphics/38-comsol-ink-jet-breakup"]),
   ]),
   dict(level=500, sem=2, code="SSG 524", title="Automated Reasoning", units="2", status=f"Elective ({AIM})", topics=[
+    ("Expert systems", ["artificial-intelligence/01-foundations/06-history-of-ai-2"]),
     ("Representing knowledge", ["artificial-intelligence/06-logic-and-knowledge/01-representing-knowledge"]),
-    ("Reasoning with knowledge", ["artificial-intelligence/06-logic-and-knowledge/03-reasoning-with-knowledge"]),
     ("The case for logic", ["artificial-intelligence/06-logic-and-knowledge/02-the-case-for-logic"]),
+    ("Reasoning with knowledge", ["artificial-intelligence/06-logic-and-knowledge/03-reasoning-with-knowledge"]),
     ("Logic programming", ["artificial-intelligence/06-logic-and-knowledge/04-logic-programming"]),
     ("Prolog", ["artificial-intelligence/06-logic-and-knowledge/05-prolog"]),
-    ("Lisp", ["artificial-intelligence/06-logic-and-knowledge/07-lisp"]),
     ("AI applications of logic programming", ["artificial-intelligence/06-logic-and-knowledge/06-ai-applications-of-logic-programming"]),
-    ("Expert systems", ["artificial-intelligence/01-foundations/06-history-of-ai-2"]),
+    ("Lisp", ["artificial-intelligence/06-logic-and-knowledge/07-lisp"]),
     ("Implementing an expert system", ["artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems"]),
     ("Planning", ["artificial-intelligence/07-planning/01-planning"]),
-    ("Natural language processing", ["machine-learning/10-sequence-models-and-nlp/01-nlp-and-embeddings"]),
     ("Machine learning", ["machine-learning/01-foundations-of-ml/01-what-is-ai"]),
+    ("Natural language processing", ["machine-learning/10-sequence-models-and-nlp/01-nlp-and-embeddings"]),
   ]),
   dict(level=500, sem=2, code="SSG 525", title="Facility Planning", units="2", status=f"Elective ({IME})", topics=[
     ("Facility location", ["operations-research/07-integer-programming"]),
@@ -1020,31 +1039,31 @@ COURSES = [
   ]),
   dict(level=500, sem=2, code="SSG 526", title="Mechanics of the Continua", units="2", status=f"Elective ({AEMC})", topics=[
     ("Tensors in different coordinate systems", ["continuum-mechanics/02-index-notation-and-tensors"]),
-    ("Analysis of stress", ["continuum-mechanics/05-stress"]),
-    ("Analysis of deformation", ["continuum-mechanics/03-kinematics-of-deformation"]),
     ("Eulerian and Lagrangian descriptions", ["continuum-mechanics/03-kinematics-of-deformation"]),
+    ("Analysis of deformation", ["continuum-mechanics/03-kinematics-of-deformation"]),
+    ("Analysis of stress", ["continuum-mechanics/05-stress"]),
     ("The basic physical laws of a moving continuum", ["continuum-mechanics/06-conservation-laws"]),
   ]),
   dict(level=500, sem=2, code="SSG 527", title="Control of Robots and Human Arms", units="2",
        status=f"Elective ({AIM}, with SSG 528 as the alternative)", topics=[
-    ("Robot actuation", ["robotics/03-actuators-and-motion"]),
     ("Robot arm design", ["mechatronics/29-serial-and-parallel-manipulators"]),
+    ("Robot actuation", ["robotics/03-actuators-and-motion"]),
     ("Identifying actuator dynamics", ["robotics/09-dynamics"]),
     ("Identifying joint dynamics", ["robotics/09-dynamics"]),
-    ("Kinematic calibration", ["robotics/10-kinematic-calibration"]),
     ("Inertial parameter estimation", ["robotics/09-dynamics"]),
     ("Model-based position control", ["robotics/09-dynamics"]),
     ("Model-based force control", ["robotics/09-dynamics"]),
-    ("Human operator dynamics", ["robotics/12-human-operator-dynamics"]),
+    ("Kinematic calibration", ["robotics/10-kinematic-calibration"]),
     ("Teleoperation", ["robotics/11-robot-control"]),
+    ("Human operator dynamics", ["robotics/12-human-operator-dynamics"]),
   ]),
   dict(level=500, sem=2, code="SSG 528", title="Manufacturing Systems Automation", units="2",
        status=f"Elective ({AEMC}; {IME}; {AIM}, with SSG 527 as the alternative)", topics=[
     ("Numerical control (NC)", ["manufacturing-systems-automation/02-numerical-control"]),
     ("Computer numerical control (CNC)", ["engineering-design-and-prototyping/28-rapid-prototyping"]),
     ("Direct numerical control (DNC)", ["manufacturing-systems-automation/03-direct-numerical-control"]),
-    ("Robotics in manufacturing", ["robotics/01-what-robotics-actually-is"]),
     ("Materials handling", ["manufacturing-systems-automation/04-materials-handling"]),
+    ("Robotics in manufacturing", ["robotics/01-what-robotics-actually-is"]),
     ("Group technology", ["manufacturing-systems-automation/05-group-technology"]),
     ("Flexible manufacturing systems", ["manufacturing-systems-automation/06-flexible-manufacturing-systems"]),
     ("Process planning and control", ["manufacturing-systems-automation/07-process-planning-and-control"]),
@@ -1053,37 +1072,36 @@ COURSES = [
   dict(level=500, sem=2, code="SSG 529", title="Systems Animation", units="3", status=f"Elective ({IME})", topics=[
     ("Procedural modelling", ["computer-graphics/27-procedural-modelling"]),
     ("Animation", ["computer-graphics/34-animation-and-simulation"]),
+    ("Animating systems models", ["systems-simulation/42-animating-simulation-models"]),
     ("Using animation software", ["systems-simulation/43-animation-software"]),
     ("Proof Animation", ["systems-simulation/44-proof-animation"]),
-    ("Animating systems models", ["systems-simulation/42-animating-simulation-models"]),
   ]),
   dict(level=500, sem=2, code="SSG 542", title="Image Processing", units="3", status=f"Elective ({AIM})",
        units_note="The course outline lists this course as SSG 512.", topics=[
     ("The psychophysics of vision", ["image-processing/02-the-psychophysics-of-vision"]),
     ("Properties of images", ["image-processing/03-properties-of-images"]),
-    ("Sampling images", ["digital-signal-processing/02-sampling-and-aliasing"]),
     ("Digitising images", ["image-processing/04-digitising-images"]),
+    ("Sampling images", ["digital-signal-processing/02-sampling-and-aliasing"]),
     ("Displaying images", ["computer-graphics/02-graphics-systems-and-display-hardware"]),
     ("Geometric processing", ["image-processing/05-geometric-processing"]),
     ("Algebraic processing", ["image-processing/06-algebraic-processing"]),
     ("Spatial filtering", ["image-processing/07-spatial-filtering"]),
-    ("Image coding", ["information-theory/03-source-coding-and-compression"]),
-    ("Image transmission", ["information-theory/05-channel-capacity-and-noise"]),
     ("Binary image analysis", ["image-processing/08-binary-image-analysis"]),
     ("Segmentation", ["image-processing/09-segmentation"]),
     ("Describing lines and shapes", ["image-processing/10-describing-lines-and-shapes"]),
     ("Representation", ["image-processing/11-representation"]),
+    ("Image coding", ["information-theory/03-source-coding-and-compression"]),
+    ("Image transmission", ["information-theory/05-channel-capacity-and-noise"]),
+    ("Scene analysis", ["image-processing/12-scene-analysis"]),
     ("Software and hardware systems", ["image-processing/13-image-processing-software-and-hardware"]),
     ("Applications", ["machine-learning/09-computer-vision/01-cnns"]),
-    ("Scene analysis", ["image-processing/12-scene-analysis"]),
   ]),
   dict(level=500, sem=2, code="SSG 549", title="Systems Reliability and Maintainability", units="2", status="Compulsory", topics=[
     ("Deterministic reliability", ["reliability-engineering/02-deterministic-reliability"]),
-    ("The Arrhenius model", ["reliability-engineering/03-the-arrhenius-model"]),
     ("Failure mechanisms", ["continuum-mechanics/12-failure-and-yield"]),
+    ("The Arrhenius model", ["reliability-engineering/03-the-arrhenius-model"]),
     ("Screening", ["reliability-engineering/04-screening"]),
     ("Statistical reliability", ["engineering-design-and-prototyping/31-reliability"]),
-    ("Operational reliability", ["engineering-design-and-prototyping/31-reliability"]),
     ("Reliability quantities and derived quantities", ["engineering-design-and-prototyping/31-reliability"]),
     ("The negative exponential distribution", ["systems-simulation/28-input-analysis-2"]),
     ("The normal distribution", ["systems-simulation/28-input-analysis-2"]),
@@ -1094,6 +1112,7 @@ COURSES = [
     ("Reliability models", ["engineering-design-and-prototyping/31-reliability"]),
     ("Non-maintained systems", ["reliability-engineering/06-non-maintained-systems"]),
     ("Maintained systems", ["reliability-engineering/07-maintained-systems"]),
+    ("Operational reliability", ["engineering-design-and-prototyping/31-reliability"]),
     ("Evaluation methods", ["reliability-engineering/09-reliability-evaluation-methods"]),
   ]),
   dict(level=500, sem=2, code="SSG 560", title="Final Year Project II", units="3", status="Compulsory",
@@ -1133,6 +1152,152 @@ SEM = {1: "first semester", 2: "second semester"}
 def page(c):
     return f"{c['level']}l/{slug(c)}"
 
+# ---- the contents layout (his call, 2026-12-10: SSG 511's layout on every page) ----
+# Under each topic: every part (lesson `##` heading) you read, in the order the lessons
+# teach it, each linked straight to it; runs of worked examples grouped into one line.
+# Courses with SUBTOPICS data: the parts start at the topic's first sub-topic heading; a lesson
+#   in the same folder as the topic's own lesson runs on to where another topic's sub-topic
+#   starts (or the end of the teaching), a lesson borrowed from another folder gives only the
+#   named sub-topics and the worked examples after them. Sub-topic names are the labels, and
+#   "(asked in past papers)" comes from them.
+# Courses without it: every part of the topic's lesson; a lesson shared by several topics is
+#   split where each topic's name best matches a heading.
+# MANUAL courses keep the hand-made list already on their page (read back from the file).
+MANUAL = {"SSG 511"}
+INTRO = ("Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, "
+         "and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.")
+END_SUB = re.compile(r"^(Check your understanding|Practice|Before moving on|Related|About this lesson|Flashcards|Quiz|Next|Exercises|Questions)", re.I)
+SKIP_SUB = re.compile(r"^(Seeing |Common (pitfalls|mistakes)|Think of it like this|Before you start|In words|The kid version|Picture it)", re.I)
+END_ALL = re.compile(r"^(Check your understanding|Practice|Before moving on|Related|About this lesson|Flashcards|Quiz|Next|Exercises|Questions|Key ideas|Summary|Common (pitfalls|mistakes))", re.I)
+SKIP_ALL = re.compile(r"^(Seeing |Think of it like this|Before you start|In words|The kid version|Picture it|Terms|More terms)", re.I)
+TERMS = re.compile(r"^(Terms|More terms)", re.I)
+EXAMPLE = re.compile(r"\bexamples?\b|^worked\b", re.I)
+STOP = set("the and of a an in to for with its their on by from as at or is are into using about how what why two three one".split())
+
+def lfile(p):
+    f = ROOT / (p + ".md")
+    return f if f.exists() else ROOT / p / "index.md"
+
+def is_stub(p):
+    return "status: stub" in lfile(p).read_text().split("\n---", 1)[0]
+
+def all_headings(p):
+    return [h.strip() for h in re.findall(r"^## (.+)$", lfile(p).read_text(), re.M)]
+
+def grouped(items, labels):
+    """items: [(heading, target)] -> list lines; runs of worked examples become one line."""
+    out, k = [], 0
+    while k < len(items):
+        h, tgt = items[k]; run = [items[k]]
+        while (EXAMPLE.search(h) and k + len(run) < len(items)
+               and EXAMPLE.search(items[k + len(run)][0]) and items[k + len(run)][1] not in labels):
+            run.append(items[k + len(run)])
+        if len(run) >= 2:
+            pre = h.split(":")[0].strip() if ":" in h else ""
+            lab = (pre + " worked examples") if pre and not EXAMPLE.search(pre) else "Worked examples"
+            out.append(f"   - {anchor(tgt, lab)} ({len(run)}): start at the first and work through all {len(run)}")
+        else:
+            name, asked = labels.get(tgt, (h, False))
+            out.append(f"   - {anchor(tgt, name)}" + (" *(asked in past papers)*" if asked else ""))
+        k += len(run)
+    return out
+
+def parts_from_subtopics(t, paths, d, owner):
+    labels = {}
+    for name, target, _, asked in d["subs"]:
+        labels.setdefault(target, (name, asked))
+    lessons = []
+    for _, target, _, _ in d["subs"]:
+        lp = target.split("#")[0]
+        if lp not in lessons: lessons.append(lp)
+    out = []
+    for lp in lessons:
+        hs = all_headings(lp)
+        mine = [hs.index(target.split("#", 1)[1]) for _, target, _, _ in d["subs"]
+                if target.split("#")[0] == lp and target.split("#", 1)[1] in hs]
+        if not mine:
+            missing.append(f"{lp} (no sub-topic heading of '{t}' found)"); continue
+        start, last = min(mine), max(mine)
+        borrowed = lp.rsplit("/", 1)[0] != paths[0].rsplit("/", 1)[0]
+        items = []
+        for j in range(start, len(hs)):
+            h = hs[j]; tgt = f"{lp}#{h}"
+            if END_SUB.match(h): break
+            if j > last and owner.get(tgt, t) != t: break           # the next topic starts here
+            if borrowed and j > last and not (EXAMPLE.search(h) or SKIP_SUB.match(h)): break
+            if j > start and owner.get(tgt, t) != t and tgt not in labels: continue
+            if SKIP_SUB.match(h) and tgt not in labels: continue
+            if TERMS.match(h) and tgt not in labels: continue
+            items.append((h, tgt))
+        out += grouped(items, labels)
+    return out
+
+def words(s):
+    return {w[:6] for w in re.findall(r"[a-z0-9]+", s.lower().replace("'", "")) if w not in STOP and len(w) > 2}
+
+def teaching(p):
+    hs = []
+    for h in all_headings(p):
+        if END_ALL.match(h): break
+        if not SKIP_ALL.match(h): hs.append(h)
+    return hs
+
+def plain(p, hs):
+    return grouped([(h, f"{p}#{h}") for h in hs], {})
+
+def contents(c):
+    topics = c["topics"]
+    subs = SUBTOPICS.get(c["code"], {})
+    owner = {}
+    for t, d in subs.items():
+        for _, target, _, _ in d["subs"]:
+            owner.setdefault(target, t)
+    body, note = {}, {}
+    users = {}                                   # lessons of topics with no sub-topic data
+    for i, (t, ps) in enumerate(topics):
+        if ps is None:
+            continue
+        if all(is_stub(p) for p in ps):
+            note[i] = " *(Coming soon)*"; body[i] = []
+        elif t in subs:
+            body[i] = parts_from_subtopics(t, ps, subs[t], owner)
+        elif len(ps) > 1:
+            body[i] = [l for p in ps for l in plain(p, teaching(p))]
+        else:
+            users.setdefault(ps[0], []).append(i)
+    for p, idx in users.items():
+        hs = teaching(p)
+        if len(idx) == 1:
+            body[idx[0]] = plain(p, hs); continue
+        best = {}
+        for i in idx:
+            tw = words(topics[i][0])
+            s, negj = max((len(tw & words(h)), -j) for j, h in enumerate(hs)) if hs else (0, 0)
+            if s > 0: best[i] = -negj
+        if not best:
+            body[idx[0]] = plain(p, hs)
+            for i in idx[1:]:
+                body[i] = [f"   - Taught together with {topics[idx[0]][0]} above: {link(p, 'read the same lesson')}"]
+            continue
+        starts = sorted(set(best.values())); starts[0] = 0
+        for i in idx:
+            if i not in best:
+                o = min(best, key=lambda x: best[x])
+                body[i] = [f"   - Taught together with {topics[o][0]}: {link(p, 'read the same lesson')}"]; continue
+            st = best[i] if best[i] != min(best.values()) else 0
+            later = [x for x in starts if x > st]
+            same = [x for x in best if best[x] == best[i] and x != i]
+            if same and min(same) < i:
+                body[i] = [f"   - Taught together with {topics[min(same)][0]} above: the same parts"]; continue
+            body[i] = plain(p, hs[st:later[0] if later else len(hs)])
+    L = []
+    for i, (t, ps) in enumerate(topics, 1):
+        if ps is None:
+            L.append(f"{i}. {t} (not written yet)"); continue
+        L.append(f"{i}. **{link(ps[0], t)}**" + note.get(i - 1, ""))
+        L += body.get(i - 1, [])
+    return L
+
 for c in COURSES:
     path = ROOT / SUBJ / (page(c) + ".md")
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -1143,10 +1308,7 @@ for c in COURSES:
     if c.get("outline", True) and not c.get("topics"):
         L += [f"**{c['code']} has no list of topics to study, so this page gives its details and how it runs.**", ""]
     elif c.get("outline", True):
-        L += [f"**This page lists every topic in {c['code']}'s course outline, and each topic links to the lesson that teaches it.**", ""]
-        if c["code"] in SUBTOPICS:
-            L += ["Below the list, each topic has its own section: the sub-topics it is made of, each linked straight to "
-                  "the part of the lesson that teaches it, and the past exam questions on it with worked answers.", ""]
+        L += [f"**This page is the contents of {c['code']}: every topic in the course outline, the lessons that teach it, and every part of each lesson you read.**", ""]
     else:
         L += [f"**{c['code']} has no course outline in the departmental document, so this page only gives its details.**", ""]
     L += [f"- **Level:** {c['level']} Level, {SEM[c['sem']]}" + (" (a service course for non-engineering departments)" if c.get("service") else ""),
@@ -1159,38 +1321,15 @@ for c in COURSES:
         L.append(f"- **Where to study it:** the {link(p, t)} subject")
     L.append("")
     if c.get("topics"):
-        L += ["## Topics", ""]
-        for i, (t, ps) in enumerate(c["topics"], 1):
-            if ps is None:
-                L.append(f"{i}. {t} (not written yet)")
-            elif len(ps) == 1:
-                L.append(f"{i}. {link(ps[0], t)}")
-            else:
-                L.append(f"{i}. {t}: " + ", ".join(link(p, f'part {j}') for j, p in enumerate(ps, 1)))
-        L.append("")
-    subs = SUBTOPICS.get(c["code"], {})
-    for t, _ in c.get("topics", []):
-        if t not in subs:
-            continue
-        L += [f"## {t}", "", "What this topic is made of, in the order the lessons teach it. "
-              "*(Asked in past papers)* marks the parts the question bank has questions on.", ""]
-        for name, target, what, asked in subs[t]["subs"]:
-            L.append(f"- **{anchor(target, name)}**" + (" *(asked in past papers)*" if asked else "") + f": {what}")
-        if subs[t].get("past"):
-            L += ["", "Past questions, with worked answers:", ""]
-            L += [f"- {anchor(target, label)}" for label, target in subs[t]["past"]]
-        if subs[t].get("practice"):
-            L += ["", "Practice questions written from the lessons, with worked answers:", ""]
-            L += [f"- {anchor(target, label)}" for label, target in subs[t]["practice"]]
-        checks = []
-        for _, target, _, _ in subs[t]["subs"]:
-            lp = target.split("#")[0]
-            if lp not in checks and re.search(r"^## Check your understanding\s*$", (ROOT / (lp + ".md")).read_text(), re.M):
-                checks.append(lp)
-        if checks:
-            L += ["", "Quick checks at the end of each lesson: " + ", ".join(
-                anchor(lp + "#Check your understanding", lesson_title(lp)) for lp in checks) + "."]
-        L.append("")
+        if c["code"] in MANUAL:
+            block = re.search(r"^## Topics\n.*?(?=^## )", old, re.M | re.S)
+            if not block:
+                sys.exit(f"{c['code']} is MANUAL but its page has no Topics list to keep")
+            for target in re.findall(r"\[\[([^|\]]+)\|", block.group(0)):
+                (anchor(target, "") if "#" in target else link(target, ""))   # still check every link
+            L += block.group(0).rstrip("\n").split("\n") + [""]
+        else:
+            L += ["## Topics", "", INTRO, ""] + contents(c) + [""]
     if c["code"] in PAPERS:
         L += ["## Whole papers and mock exams", "", "For timed practice, sit a whole paper closed-book, then mark it with the worked answers.", ""]
         L += [f"- {link(pp, label) if '#' not in pp else anchor(pp, label)}" for label, pp in PAPERS[c["code"]]]
@@ -1201,10 +1340,13 @@ for c in COURSES:
                 missing.append(p)
         L += ["## How the course runs" if c.get("topics") else "## What the course is", "", c["note"], ""]
     L += ["## About this page", "",
-          "The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet."
-          + (" The sub-topics under each topic come from its lessons; a topic whose lesson is still *Coming soon* gets its sub-topics once the lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it." if c["code"] in SUBTOPICS else ""),
+          "The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own."
+          + (" The topics are listed in the order you learn them, which is not always the order of the official outline." if c.get("topics") else "")
+          + " A topic marked *not written yet* has no lesson in the vault yet."
+          + (" A topic whose lesson is still *Coming soon* gets its parts listed once the lesson is written." if c.get("topics") else "")
+          + (" *(Asked in past papers)* is only shown where a question bank has a question on it." if c["code"] in SUBTOPICS else ""),
           "", f"Back to [[{SUBJ}/index|all courses]].", ""]
-    path.write_text("\n".join(L))
+    path.write_text(re.sub(r"\n{3,}", "\n\n", "\n".join(L)))
 
 # the subject index: one `## <Level> · <Semester>` heading per group (EruditeMe uses the
 # last heading above a link as its section), every course a full-path wikilink list item
