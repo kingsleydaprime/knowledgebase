@@ -508,6 +508,46 @@ def double_buffering():
     s.save('double-buffering.svg', OUT)
 
 
+def tearing():
+    # A post moves right between frames. The display reads the buffer top to bottom; the program
+    # overwrites the buffer when the display has read 4 of the 8 rows, so the screen shows
+    # the old top and the new bottom.
+    rows, cell, w = 8, 18, 150
+    old_x, new_x, post_w, tear_row = 30, 90, 30, 4
+    s = Svg(580, 262, 'Tearing: frame 1 has a post on the left, frame 2 has it on the right; the program wrote '
+                      'frame 2 while the display was halfway down, so the screen shows the top of frame 1 and the '
+                      'bottom of frame 2, split at the tear line')
+    arrow_defs(s)
+    top = 50
+
+    def panel(x0, title, sub, post_rows):
+        s.text(x0 + w / 2, top - 22, title, 13, weight='bold')
+        s.text(x0 + w / 2, top - 8, sub, 10)
+        s.rect(x0, top, w, rows * cell, '#f3f4f6', INK, 1.3)
+        for r in range(1, rows):
+            s.line(x0, top + r * cell, x0 + w, top + r * cell, GRID, 0.8)
+        for r, px in post_rows:
+            s.rect(x0 + px, top + r * cell, post_w, cell, PIX, 'none')
+
+    panel(20, 'Frame 1 (old)', 'post on the left', [(r, old_x) for r in range(rows)])
+    panel(205, 'Frame 2 (new)', 'post moved right', [(r, new_x) for r in range(rows)])
+    sx = 390
+    panel(sx, 'What the screen shows', 'program wrote mid-scan',
+          [(r, old_x if r < tear_row else new_x) for r in range(rows)])
+
+    ty = top + tear_row * cell
+    s.line(sx - 6, ty, sx + w + 6, ty, TRUE, 2.2, dash='6,4')
+    s.text(sx + w / 2, top + rows * cell + 18, 'red line = the tear', 11, TRUE, 'middle', 'bold')
+    # display read direction
+    arrow(s, sx + w + 14, top + 4, sx + w + 14, top + rows * cell - 4)
+    s.text(sx + w + 4, top + rows * cell + 34, 'display reads top → bottom', 10, INK, 'end')
+    # which frame each half came from
+    s.text(sx + w - 6, top + 2 * cell + 5, 'from 1', 10, INK, 'end', 'bold')
+    s.text(sx + w - 6, top + 6 * cell + 5, 'from 2', 10, INK, 'end', 'bold')
+    s.text(290, 250, 'The top half was read before the new frame arrived; the bottom half after.', 11)
+    s.save('tearing.svg', OUT)
+
+
 def scanline_triangle():
     tri = [(2, 2), (10, 2), (6, 8)]
     xl = 2 + (3 - 2) * (6 - 2) / (8 - 2)
@@ -1453,6 +1493,7 @@ if __name__ == '__main__':
     antialiasing_compare()
     raster_vs_random_scan()
     double_buffering()
+    tearing()
     scanline_triangle()
     connected_fill()
     clip_worked_example()

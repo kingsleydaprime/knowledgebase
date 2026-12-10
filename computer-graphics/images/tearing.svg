@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 262" width="580" height="262" role="img">
+<title>Tearing: frame 1 has a post on the left, frame 2 has it on the right; the program wrote frame 2 while the display was halfway down, so the screen shows the top of frame 1 and the bottom of frame 2, split at the tear line</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker></defs>
+<text x="95.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Frame 1 (old)</text>
+<text x="95.0" y="42.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">post on the left</text>
+<rect x="20.0" y="50.0" width="150.0" height="144.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" fill-opacity="1"/>
+<line x1="20.0" y1="68.0" x2="170.0" y2="68.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="20.0" y1="86.0" x2="170.0" y2="86.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="20.0" y1="104.0" x2="170.0" y2="104.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="20.0" y1="122.0" x2="170.0" y2="122.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="20.0" y1="140.0" x2="170.0" y2="140.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="20.0" y1="158.0" x2="170.0" y2="158.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="20.0" y1="176.0" x2="170.0" y2="176.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<rect x="50.0" y="50.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="50.0" y="68.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="50.0" y="86.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="50.0" y="104.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="50.0" y="122.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="50.0" y="140.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="50.0" y="158.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="50.0" y="176.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="280.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Frame 2 (new)</text>
+<text x="280.0" y="42.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">post moved right</text>
+<rect x="205.0" y="50.0" width="150.0" height="144.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" fill-opacity="1"/>
+<line x1="205.0" y1="68.0" x2="355.0" y2="68.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="205.0" y1="86.0" x2="355.0" y2="86.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="205.0" y1="104.0" x2="355.0" y2="104.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="205.0" y1="122.0" x2="355.0" y2="122.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="205.0" y1="140.0" x2="355.0" y2="140.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="205.0" y1="158.0" x2="355.0" y2="158.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="205.0" y1="176.0" x2="355.0" y2="176.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<rect x="295.0" y="50.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="295.0" y="68.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="295.0" y="86.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="295.0" y="104.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="295.0" y="122.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="295.0" y="140.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="295.0" y="158.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="295.0" y="176.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="465.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">What the screen shows</text>
+<text x="465.0" y="42.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">program wrote mid-scan</text>
+<rect x="390.0" y="50.0" width="150.0" height="144.0" fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" fill-opacity="1"/>
+<line x1="390.0" y1="68.0" x2="540.0" y2="68.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="390.0" y1="86.0" x2="540.0" y2="86.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="390.0" y1="104.0" x2="540.0" y2="104.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="390.0" y1="122.0" x2="540.0" y2="122.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="390.0" y1="140.0" x2="540.0" y2="140.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="390.0" y1="158.0" x2="540.0" y2="158.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<line x1="390.0" y1="176.0" x2="540.0" y2="176.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<rect x="420.0" y="50.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="420.0" y="68.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="420.0" y="86.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="420.0" y="104.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="480.0" y="122.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="480.0" y="140.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="480.0" y="158.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="480.0" y="176.0" width="30.0" height="18.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="384.0" y1="122.0" x2="546.0" y2="122.0" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4"/>
+<text x="465.0" y="212.0" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">red line = the tear</text>
+<line x1="554.0" y1="54.0" x2="554.0" y2="190.0" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="544.0" y="228.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">display reads top → bottom</text>
+<text x="534.0" y="91.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">from 1</text>
+<text x="534.0" y="163.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">from 2</text>
+<text x="290.0" y="250.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">The top half was read before the new frame arrived; the bottom half after.</text>
+</svg>

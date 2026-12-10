@@ -14841,6 +14841,7 @@
     "eb12105e-d0a4-40e4-85f4-a9cfc48b3bf9": "computer-graphics/02-graphics-systems-and-display-hardware.md#Seeing inside a CRT",
     "021c393a-d8d4-46c2-baf7-6143cf27bd7e": "computer-graphics/02-graphics-systems-and-display-hardware.md#Seeing interlaced scan",
     "3f3f5973-5c2e-4b31-8e83-b913e336224c": "computer-graphics/02-graphics-systems-and-display-hardware.md#Seeing one scan line as the beam's on and off",
+    "fcedc7f8-404c-42d4-b0e7-022f1711dd9d": "computer-graphics/02-graphics-systems-and-display-hardware.md#Seeing tearing",
     "c630142e-3d0f-4402-9784-2f1a396c59c6": "computer-graphics/02-graphics-systems-and-display-hardware.md#Seeing the display file",
     "53c69bca-4b8e-4ec9-9a1d-536272766763": "computer-graphics/02-graphics-systems-and-display-hardware.md#Seeing the frame buffer drive the screen",
     "15251ae5-6371-4bbb-a2e7-6b86004203e8": "computer-graphics/02-graphics-systems-and-display-hardware.md#Seeing the raster beam's path",

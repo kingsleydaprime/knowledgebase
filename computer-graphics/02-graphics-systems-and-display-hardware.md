@@ -177,6 +177,13 @@ If the program writes into the frame buffer *while* the display is reading it, t
 
 > **Back to interactive computing.** The delay between your action and the picture changing (latency) depends partly on refresh rate: at most one new picture every 16.7 ms at 60 Hz, every 6.9 ms at 144 Hz. **A low refresh rate makes dragging and drawing feel laggy, which breaks the feedback loop.**
 
+## Seeing tearing
+<!-- bite: fcedc7f8-404c-42d4-b0e7-022f1711dd9d -->
+
+In frame 1 the post is on the left; in frame 2 it has moved right. The display reads the buffer from top to bottom. The program wrote frame 2 when the display was halfway down, so the top half on screen still comes from frame 1 and the bottom half from frame 2. The post looks cut in two along the red line: that cut is the tear.
+
+![Tearing: frame 1 has a post on the left, frame 2 has it on the right. The program wrote frame 2 while the display was halfway down, so the screen shows the top of frame 1 and the bottom of frame 2, split at a red tear line.](images/tearing.svg)
+
 ## Seeing double buffering
 <!-- bite: dcbb639c-db28-4f7d-9e17-ab71d3f6af0a -->
 
