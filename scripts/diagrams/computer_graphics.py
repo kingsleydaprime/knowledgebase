@@ -988,6 +988,67 @@ def dda_running_example():
     s.save('dda-1-1-to-8-5.svg', OUT)
 
 
+def dda_equal_rises():
+    """Every step of 1 across lifts the line by the same m = 4/7, so y can be built by adding."""
+    m = Fraction(4, 7)
+    ys = [1 + m * i for i in range(8)]
+    assert ys[-1] == 5 and all(b - a == m for a, b in zip(ys, ys[1:]))
+    s = Svg(560, 380, 'The line from (1,1) to (8,5) as a staircase: every step of 1 across lifts the line by the '
+                      'same amount, m = 4/7, about 0.57, seven times')
+    a = Axes(s, 60, 320, 52, (0, 9), (0, 5))
+    a.seg((1, 1), (8, 5), TRUE, 2.2)
+    for i in range(7):
+        x, y0, y1 = 1 + i, float(ys[i]), float(ys[i + 1])
+        a.seg((x, y0), (x + 1, y0), GREY, 1.6, '4,3')
+        a.seg((x + 1, y0), (x + 1, y1), ACCENT, 3)
+        a.label((x + 1, (y0 + y1) / 2), '+0.57', 5, 4, ACCENT, 'start', 10, 'bold')
+    for x, y in zip(range(1, 9), ys):
+        a.dot((x, float(y)), TRUE, 4)
+    a.label((1, 1), '1 across', 32, 16, GREY, 'middle', 10, 'bold')
+    s.text(60, 26, 'Each grey step is 1 across. Each green step is the rise: 4/7 ≈ 0.57, the same every time.', 11,
+           INK, 'start')
+    s.text(280, 362, 'A straight line never changes steepness, so every rise is the same m.', 11)
+    s.save('dda-equal-rises.svg', OUT)
+
+
+def dda_multiply_vs_add():
+    """The straight way multiplies from the start every time; DDA adds m to the last y. Same answers."""
+    m = Fraction(4, 7)
+    mult = [m * (x - 1) + 1 for x in range(1, 6)]
+    add = [Fraction(1)]
+    for _ in range(4):
+        add.append(add[-1] + m)
+    assert mult == add
+    vals = [f'{float(v):.2f}' for v in add]
+    assert vals == ['1.00', '1.57', '2.14', '2.71', '3.29']
+    s = Svg(620, 330, 'Two ways to get y on the line from (1,1) to (8,5) with m = 4/7. Multiply: y = m times '
+                      '(x minus 1) plus 1, worked out from the start for each x. Add: start at 1 and add m each '
+                      'step. Both give 1, 1.57, 2.14, 2.71, 3.29')
+    arrow_defs(s)
+    bw, bh, gap, x0 = 96, 50, 18, 40
+    xs = [x0 + i * (bw + gap) for i in range(5)]
+    # row 1: multiply
+    s.text(20, 40, 'Multiply (the straight way): each y worked out from the start', 13, INK, 'start', 'bold')
+    for i, X in enumerate(xs):
+        s.rect(X, 55, bw, bh, '#fef3c7', INK, 1.2)
+        s.text(X + bw / 2, 75, 'start' if i == 0 else f'm × {i} + 1', 11)
+        s.text(X + bw / 2, 95, 'y = 1' if i == 0 else f'y = {vals[i]}', 12, INK, 'middle', 'bold')
+        s.text(X + bw / 2, 122, f'x = {i + 1}', 10, GREY)
+    s.text(20, 145, 'one multiplication per pixel', 10, TRUE, 'start', 'bold')
+    # row 2: add
+    s.text(20, 190, 'Add (DDA): each y is the last y plus m', 13, INK, 'start', 'bold')
+    for i, X in enumerate(xs):
+        s.rect(X, 205, bw, bh, '#dbeafe', INK, 1.2)
+        s.text(X + bw / 2, 225, 'start' if i == 0 else f"{vals[i - 1].replace('1.00', '1')} + 0.57", 11)
+        s.text(X + bw / 2, 245, f'y = {vals[i]}' if i else 'y = 1', 12, INK, 'middle', 'bold')
+        s.text(X + bw / 2, 272, f'x = {i + 1}', 10, GREY)
+        if i:
+            arrow(s, xs[i - 1] + bw + 1, 230, X - 1, 230, ACCENT, 1.6)
+    s.text(20, 295, 'one addition per pixel', 10, ACCENT, 'start', 'bold')
+    s.text(310, 320, 'Same y values both ways (m = 4/7 ≈ 0.57, kept exact, shown to 2 decimals). Adding is cheaper.', 11)
+    s.save('dda-multiply-vs-add.svg', OUT)
+
+
 def dda_drift_chart():
     per_step = Fraction(4, 7) - Fraction(57, 100)
     assert per_step * 7 == Fraction(1, 100) and per_step * 350 == Fraction(1, 2) and per_step * 700 == 1
@@ -1274,6 +1335,8 @@ def line_drawing_parts():
     line_slope_types()
     dda_steps_short_vs_long()
     dda_running_example()
+    dda_equal_rises()
+    dda_multiply_vs_add()
     dda_drift_chart()
     dda_drift_4k_end()
     dda_drift_table()

@@ -115,6 +115,24 @@ for (x = x1; x <= x2; ++x) {
 
 This works, but every pixel costs a multiplication, and it breaks on steep lines (you'll see the gaps in a moment). DDA keeps the idea and removes the multiplication: since $y$ goes up by the same $m$ at every step, you can just **add** $m$ each time instead of multiplying.
 
+## Seeing why every step rises by m
+<!-- bite: 0db6c396-b728-44f4-b2ad-9d9f7af62ab9 -->
+
+A straight line never changes how steep it is. So every time you move 1 across, the line goes up by the same amount, and that amount is the slope $m$. For our line from $(1, 1)$ to $(8, 5)$, $m = \frac{4}{7} \approx 0.57$.
+
+Think of stairs where every step is the same height. Each grey step below is 1 across, and each green step is the rise, 0.57 every time.
+
+![The line from (1,1) to (8,5) drawn as a staircase: each grey dashed step is 1 across and each green step is a rise of 4/7, about 0.57, the same seven times.](images/dda-equal-rises.svg)
+
+## Seeing multiply versus add
+<!-- bite: b49a6fe8-cbe1-4017-935a-b96935e7236c -->
+
+To know your height on those stairs after 4 steps, you can work it out from the bottom (4 × the step height), or keep a running total and add one step height each time you climb. Both give the same height.
+
+The straight way does the first: for every $x$ it starts again from the beginning and multiplies. DDA does the second: it takes the $y$ it just had and adds $m$. Same answers, but an addition is cheaper than a multiplication, and DDA does one for every pixel.
+
+![Two rows for the line (1,1) to (8,5). Multiply: y = m × (x − 1) + 1, worked out fresh for x = 1 to 5. Add: start at y = 1 and add 0.57 each step. Both rows give 1, 1.57, 2.14, 2.71, 3.29.](images/dda-multiply-vs-add.svg)
+
 ## DDA: the basis is approximation
 <!-- bite: 1619c39d-9d1f-43b0-a68c-6a7fff4f635b -->
 
