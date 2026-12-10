@@ -5,7 +5,7 @@ kind: guide
 
 # SSG 511: Computer Graphics
 
-**This page lists every topic in SSG 511's course outline, and each topic links to the lesson that teaches it.**
+**This page is the contents of SSG 511: every topic in the course outline, the lessons that teach it, and where in each lesson to start and stop.**
 
 Below the list, each topic has its own section: the sub-topics it is made of, each linked straight to the part of the lesson that teaches it, and the past exam questions on it with worked answers.
 
@@ -15,27 +15,74 @@ Below the list, each topic has its own section: the sub-topics it is made of, ea
 
 ## Topics
 
-1. [[computer-graphics/01-introduction-to-computer-graphics|The graphics process]]
-2. [[computer-graphics/03-line-drawing-and-antialiasing-1|Line drawing]]
-3. [[computer-graphics/11-vectors-in-graphics-1|Homogeneous coordinates]]
-4. [[computer-graphics/14-2d-and-3d-transformations-1|Projective geometry]]
-5. [[computer-graphics/25-how-rendering-works|Rendering]]
-6. [[computer-graphics/26-geometry-and-meshes|Object modelling]]
-7. [[computer-graphics/26-geometry-and-meshes|Polyhedral representations]]
-8. [[computer-graphics/26-geometry-and-meshes|Surface modelling]]
-9. [[computer-graphics/27-procedural-modelling|Procedural modelling]]
-10. [[computer-graphics/28-the-transform-pipeline|Projective transformations]]
-11. [[computer-graphics/30-shading-and-lighting|Reflectance models]]
-12. [[computer-graphics/31-textures-and-sampling|Texture mapping]]
-13. [[computer-graphics/38-comsol-ink-jet-breakup|Visualisation and simulation of engineering systems]]
-14. [[computer-graphics/38-comsol-ink-jet-breakup|COMSOL Multiphysics]]
-15. [[computer-graphics/39-adobe-graphics-packages|Adobe packages]]
-16. [[engineering-design-and-prototyping/20-cad-and-simulation|3D solid modelling and design]]
-17. [[engineering-design-and-prototyping/20-cad-and-simulation|Numerical simulation in engineering design]]
-18. [[engineering-design-and-prototyping/21-cad-packages|Autodesk packages]]
-19. [[finite-element-method/09-nastran|NASTRAN]]
+Read the topics in order. Under each topic are the lessons to read and which part of each: *up to* a heading means stop when you reach it and move on to the next line.
+
+1. **[[#The graphics process|The graphics process]]**
+   1. [[computer-graphics/01-introduction-to-computer-graphics|Introduction to Computer Graphics]]: all of it
+   2. [[computer-graphics/02-graphics-systems-and-display-hardware|Graphics Systems and Display Hardware]]: from [[computer-graphics/02-graphics-systems-and-display-hardware#Raster scan vs random scan|Raster scan vs random scan]] up to [[computer-graphics/02-graphics-systems-and-display-hardware#Bitmap and vector graphics|Bitmap and vector graphics]]
+2. **[[#Line drawing|Line drawing]]**
+   1. [[computer-graphics/03-line-drawing-and-antialiasing-1|Line Drawing and Antialiasing 1: Slopes and the DDA Algorithm]]: from [[computer-graphics/03-line-drawing-and-antialiasing-1#Why line and curve algorithms matter|Why line and curve algorithms matter]] to the end
+   2. [[computer-graphics/04-line-drawing-and-antialiasing-2|Line Drawing and Antialiasing 2: Where DDA Goes Wrong]]: from [[computer-graphics/04-line-drawing-and-antialiasing-2#Disadvantage 1: cumulative rounding error|Disadvantage 1: cumulative rounding error]] to the end
+   3. [[computer-graphics/05-line-drawing-and-antialiasing-3|Line Drawing and Antialiasing 3: Bresenham for Gentle Slopes]]: from [[computer-graphics/05-line-drawing-and-antialiasing-3#Deriving Bresenham for 0 < m < 1: the six steps|Deriving Bresenham for 0 < m < 1: the six steps]] to the end
+   4. [[computer-graphics/06-line-drawing-and-antialiasing-4|Line Drawing and Antialiasing 4: Bresenham for Steep Slopes and Every Direction]]: from [[computer-graphics/06-line-drawing-and-antialiasing-4#Deriving Bresenham for m > 1: the same six steps|Deriving Bresenham for m > 1: the same six steps]] to the end
+   5. [[computer-graphics/07-line-drawing-and-antialiasing-5|Line Drawing and Antialiasing 5: The Midpoint View and Drawing Shapes]]: from [[computer-graphics/07-line-drawing-and-antialiasing-5#DDA vs Bresenham vs midpoint|DDA vs Bresenham vs midpoint]] to the end
+   6. [[computer-graphics/08-line-drawing-and-antialiasing-6|Line Drawing and Antialiasing 6: Antialiasing]]: from [[computer-graphics/08-line-drawing-and-antialiasing-6#Antialiasing|Antialiasing]] to the end
+   7. [[computer-graphics/09-circle-drawing|Circle Drawing]]: from [[computer-graphics/09-circle-drawing#3. The midpoint circle algorithm|3. The midpoint circle algorithm]] up to [[computer-graphics/09-circle-drawing#4. Bresenham's circle algorithm|4. Bresenham's circle algorithm]]
+   8. [[computer-graphics/10-polygon-filling|Polygon Filling]]: from [[computer-graphics/10-polygon-filling#2. The scan-line algorithm|2. The scan-line algorithm]] up to [[computer-graphics/10-polygon-filling#3. Flood fill|3. Flood fill]]
+   9. [[computer-graphics/15-clipping-1|Clipping 1: Region Codes and Cohen–Sutherland]]: from [[computer-graphics/15-clipping-1#3. Cohen–Sutherland|3. Cohen–Sutherland]] up to [[computer-graphics/15-clipping-1#4. Midpoint subdivision|4. Midpoint subdivision]]
+   10. [[computer-graphics/16-clipping-2|Clipping 2: Cyrus–Beck and Liang–Barsky]]: from [[computer-graphics/16-clipping-2#2. Liang–Barsky|2. Liang–Barsky]] up to [[computer-graphics/16-clipping-2#3. Clipping against a 3D view frustum|3. Clipping against a 3D view frustum]]
+3. **[[#Homogeneous coordinates|Homogeneous coordinates]]**
+   1. [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1: Matrices in 2D]]: from [[computer-graphics/14-2d-and-3d-transformations-1#1. Why homogeneous coordinates|1. Why homogeneous coordinates]] up to [[computer-graphics/14-2d-and-3d-transformations-1#2. The 2D matrices (column-vector convention)|2. The 2D matrices (column-vector convention)]]
+   2. [[computer-graphics/11-vectors-in-graphics-1|Vectors in Graphics 1: Points, Directions and w]]: from [[computer-graphics/11-vectors-in-graphics-1#Points and directions in the computer: w|Points and directions in the computer: w]] up to [[computer-graphics/11-vectors-in-graphics-1#"Vector graphics" means something else|"Vector graphics" means something else]]
+   3. [[computer-graphics/17-2d-and-3d-transformations-2|2D and 3D Transformations 2: Matrices in 3D]]: from [[computer-graphics/17-2d-and-3d-transformations-2#Homogeneous coordinates in 3D|Homogeneous coordinates in 3D]] up to [[computer-graphics/17-2d-and-3d-transformations-2#Worked: rotation about an arbitrary axis|Worked: rotation about an arbitrary axis]]
+   4. [[computer-graphics/12-vectors-in-graphics-2|Vectors in Graphics 2: Lerp, Rays and Triangles]]: from [[computer-graphics/12-vectors-in-graphics-2#Rays: the line formula, aimed|Rays: the line formula, aimed]] up to [[computer-graphics/12-vectors-in-graphics-2#Which hit the camera sees|Which hit the camera sees]]
+   5. [[computer-graphics/13-vectors-in-graphics-3|Vectors in Graphics 3: Lighting, Normals and the Camera]]: from [[computer-graphics/13-vectors-in-graphics-3#Back-face culling|Back-face culling]] up to [[computer-graphics/13-vectors-in-graphics-3#The cross product builds a camera|The cross product builds a camera]]
+4. **[[#Projective geometry|Projective geometry]]**
+   1. [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1: Matrices in 2D]]: from [[computer-graphics/14-2d-and-3d-transformations-1#2. The 2D matrices (column-vector convention)|2. The 2D matrices (column-vector convention)]] to the end
+   2. [[computer-graphics/17-2d-and-3d-transformations-2|2D and 3D Transformations 2: Matrices in 3D]]: from [[computer-graphics/17-2d-and-3d-transformations-2#1. 3D transformations (4 × 4)|1. 3D transformations (4 × 4)]] to the end
+5. **[[#Rendering|Rendering]]**
+   1. [[computer-graphics/25-how-rendering-works|How Rendering Works]]: from [[computer-graphics/25-how-rendering-works#Rasterisation — loop over geometry|Rasterisation — loop over geometry]] up to [[computer-graphics/25-how-rendering-works#Rendering as sampling|Rendering as sampling]]
+   2. [[computer-graphics/24-visible-surface-detection|Visible Surface Detection]]: from [[computer-graphics/24-visible-surface-detection#2. The depth-buffer (z-buffer) method|2. The depth-buffer (z-buffer) method]] up to [[computer-graphics/24-visible-surface-detection#4. The other methods|4. The other methods]]
+6. **[[#Object modelling|Object modelling]]**
+   1. [[computer-graphics/26-geometry-and-meshes|Geometry and Meshes]]: from [[computer-graphics/26-geometry-and-meshes#Meshes|Meshes]] up to [[computer-graphics/26-geometry-and-meshes#Mesh processing|Mesh processing]]
+7. **[[#Polyhedral representations|Polyhedral representations]]**
+   1. [[computer-graphics/26-geometry-and-meshes|Geometry and Meshes]]: from [[computer-graphics/26-geometry-and-meshes#Meshes|Meshes]] up to [[computer-graphics/26-geometry-and-meshes#Curves and surfaces|Curves and surfaces]], then [[computer-graphics/26-geometry-and-meshes#Mesh processing|Mesh processing]] up to [[computer-graphics/26-geometry-and-meshes#Practical notes|Practical notes]]
+8. **[[#Surface modelling|Surface modelling]]**
+   1. [[computer-graphics/19-curves-1|Curves 1: Bézier Curves from Straight Lines]]: all of it
+   2. [[computer-graphics/20-curves-2|Curves 2: The Bézier Formula and Pascal's Triangle]]: from [[computer-graphics/20-curves-2#4. Bézier curves|4. Bézier curves]] to the end
+   3. [[computer-graphics/21-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]]: from [[computer-graphics/21-curves-3#The cubic Bézier in detail|The cubic Bézier in detail]] to the end
+   4. [[computer-graphics/22-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]]: from [[computer-graphics/22-curves-4#Splitting a Bézier curve with de Casteljau|Splitting a Bézier curve with de Casteljau]] to the end
+   5. [[computer-graphics/23-curves-5|Curves 5: B-splines and Other Curve Families]]: from [[computer-graphics/23-curves-5#6. B-spline curves|6. B-spline curves]] up to [[computer-graphics/23-curves-5#Curves that pass through their points|Curves that pass through their points]]
+   6. [[computer-graphics/26-geometry-and-meshes|Geometry and Meshes]]: from [[computer-graphics/26-geometry-and-meshes#Curves and surfaces|Curves and surfaces]] up to [[computer-graphics/26-geometry-and-meshes#Point clouds and volumes|Point clouds and volumes]]
+9. **Procedural modelling**
+   1. [[computer-graphics/27-procedural-modelling|Procedural Modelling]]: all of it
+10. **[[#Projective transformations|Projective transformations]]**
+    1. [[computer-graphics/28-the-transform-pipeline|The Transform Pipeline]]: from [[computer-graphics/28-the-transform-pipeline#The chain|The chain]] up to [[computer-graphics/28-the-transform-pipeline#The scene graph|The scene graph]]
+11. **[[#Reflectance models|Reflectance models]]**
+    1. [[computer-graphics/30-shading-and-lighting|Shading and Lighting]]: from [[computer-graphics/30-shading-and-lighting#The classical models|The classical models]] up to [[computer-graphics/30-shading-and-lighting#Tone mapping and colour|Tone mapping and colour]]
+12. **[[#Texture mapping|Texture mapping]]**
+    1. [[computer-graphics/31-textures-and-sampling|Textures and Sampling]]: from [[computer-graphics/31-textures-and-sampling#Texture mapping|Texture mapping]] up to [[computer-graphics/31-textures-and-sampling#Sampling beyond textures|Sampling beyond textures]]
+13. **[[#Visualisation and simulation of engineering systems|Visualisation and simulation of engineering systems]]**
+    1. [[computer-graphics/38-comsol-ink-jet-breakup|COMSOL: Modelling Ink Jet Breakup]]: from [[computer-graphics/38-comsol-ink-jet-breakup#What this model is|What this model is]] up to [[computer-graphics/38-comsol-ink-jet-breakup#3. Extension: charging the droplets|3. Extension: charging the droplets]]
+14. **[[#COMSOL Multiphysics|COMSOL Multiphysics]]**
+    1. [[computer-graphics/38-comsol-ink-jet-breakup|COMSOL: Modelling Ink Jet Breakup]]: from [[computer-graphics/38-comsol-ink-jet-breakup#What this model is|What this model is]] up to [[computer-graphics/38-comsol-ink-jet-breakup#3. Extension: charging the droplets|3. Extension: charging the droplets]]
+15. **Adobe packages**
+    1. [[computer-graphics/39-adobe-graphics-packages|Adobe Graphics Packages]]: all of it
+16. **[[#3D solid modelling and design|3D solid modelling and design]]**
+    1. [[engineering-design-and-prototyping/20-cad-and-simulation|CAD and Simulation]]: from [[engineering-design-and-prototyping/20-cad-and-simulation#Parametric, feature-based modelling|Parametric, feature-based modelling]] up to [[engineering-design-and-prototyping/20-cad-and-simulation#Simulation: which tool for which question|Simulation: which tool for which question]]
+17. **[[#Numerical simulation in engineering design|Numerical simulation in engineering design]]**
+    1. [[engineering-design-and-prototyping/20-cad-and-simulation|CAD and Simulation]]: from [[engineering-design-and-prototyping/20-cad-and-simulation#Simulation: which tool for which question|Simulation: which tool for which question]] to the end
+18. **Autodesk packages**
+    1. [[engineering-design-and-prototyping/21-cad-packages|CAD Packages]]: all of it
+19. **NASTRAN**
+    1. [[finite-element-method/09-nastran|NASTRAN]]: all of it
 
 ## The graphics process
+
+**Where to start and stop:**
+
+1. [[computer-graphics/01-introduction-to-computer-graphics|Introduction to Computer Graphics]]: read all of it.
+2. [[computer-graphics/02-graphics-systems-and-display-hardware|Graphics Systems and Display Hardware]]: start at [[computer-graphics/02-graphics-systems-and-display-hardware#Raster scan vs random scan|Raster scan vs random scan]] and stop when you reach [[computer-graphics/02-graphics-systems-and-display-hardware#Bitmap and vector graphics|Bitmap and vector graphics]].
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
@@ -57,6 +104,19 @@ Practice questions written from the lessons, with worked answers:
 Quick checks at the end of each lesson: [[computer-graphics/01-introduction-to-computer-graphics#Check your understanding|Introduction to Computer Graphics]], [[computer-graphics/02-graphics-systems-and-display-hardware#Check your understanding|Graphics Systems and Display Hardware]].
 
 ## Line drawing
+
+**Where to start and stop:**
+
+1. [[computer-graphics/03-line-drawing-and-antialiasing-1|Line Drawing and Antialiasing 1: Slopes and the DDA Algorithm]]: start at [[computer-graphics/03-line-drawing-and-antialiasing-1#Why line and curve algorithms matter|Why line and curve algorithms matter]] and read to the end of the lesson.
+2. [[computer-graphics/04-line-drawing-and-antialiasing-2|Line Drawing and Antialiasing 2: Where DDA Goes Wrong]]: start at [[computer-graphics/04-line-drawing-and-antialiasing-2#Disadvantage 1: cumulative rounding error|Disadvantage 1: cumulative rounding error]] and read to the end of the lesson.
+3. [[computer-graphics/05-line-drawing-and-antialiasing-3|Line Drawing and Antialiasing 3: Bresenham for Gentle Slopes]]: start at [[computer-graphics/05-line-drawing-and-antialiasing-3#Deriving Bresenham for 0 < m < 1: the six steps|Deriving Bresenham for 0 < m < 1: the six steps]] and read to the end of the lesson.
+4. [[computer-graphics/06-line-drawing-and-antialiasing-4|Line Drawing and Antialiasing 4: Bresenham for Steep Slopes and Every Direction]]: start at [[computer-graphics/06-line-drawing-and-antialiasing-4#Deriving Bresenham for m > 1: the same six steps|Deriving Bresenham for m > 1: the same six steps]] and read to the end of the lesson.
+5. [[computer-graphics/07-line-drawing-and-antialiasing-5|Line Drawing and Antialiasing 5: The Midpoint View and Drawing Shapes]]: start at [[computer-graphics/07-line-drawing-and-antialiasing-5#DDA vs Bresenham vs midpoint|DDA vs Bresenham vs midpoint]] and read to the end of the lesson.
+6. [[computer-graphics/08-line-drawing-and-antialiasing-6|Line Drawing and Antialiasing 6: Antialiasing]]: start at [[computer-graphics/08-line-drawing-and-antialiasing-6#Antialiasing|Antialiasing]] and read to the end of the lesson.
+7. [[computer-graphics/09-circle-drawing|Circle Drawing]]: start at [[computer-graphics/09-circle-drawing#3. The midpoint circle algorithm|3. The midpoint circle algorithm]] and stop when you reach [[computer-graphics/09-circle-drawing#4. Bresenham's circle algorithm|4. Bresenham's circle algorithm]].
+8. [[computer-graphics/10-polygon-filling|Polygon Filling]]: start at [[computer-graphics/10-polygon-filling#2. The scan-line algorithm|2. The scan-line algorithm]] and stop when you reach [[computer-graphics/10-polygon-filling#3. Flood fill|3. Flood fill]].
+9. [[computer-graphics/15-clipping-1|Clipping 1: Region Codes and Cohen–Sutherland]]: start at [[computer-graphics/15-clipping-1#3. Cohen–Sutherland|3. Cohen–Sutherland]] and stop when you reach [[computer-graphics/15-clipping-1#4. Midpoint subdivision|4. Midpoint subdivision]].
+10. [[computer-graphics/16-clipping-2|Clipping 2: Cyrus–Beck and Liang–Barsky]]: start at [[computer-graphics/16-clipping-2#2. Liang–Barsky|2. Liang–Barsky]] and stop when you reach [[computer-graphics/16-clipping-2#3. Clipping against a 3D view frustum|3. Clipping against a 3D view frustum]].
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
@@ -102,6 +162,14 @@ Quick checks at the end of each lesson: [[computer-graphics/03-line-drawing-and-
 
 ## Homogeneous coordinates
 
+**Where to start and stop:**
+
+1. [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1: Matrices in 2D]]: start at [[computer-graphics/14-2d-and-3d-transformations-1#1. Why homogeneous coordinates|1. Why homogeneous coordinates]] and stop when you reach [[computer-graphics/14-2d-and-3d-transformations-1#2. The 2D matrices (column-vector convention)|2. The 2D matrices (column-vector convention)]].
+2. [[computer-graphics/11-vectors-in-graphics-1|Vectors in Graphics 1: Points, Directions and w]]: start at [[computer-graphics/11-vectors-in-graphics-1#Points and directions in the computer: w|Points and directions in the computer: w]] and stop when you reach [[computer-graphics/11-vectors-in-graphics-1#"Vector graphics" means something else|"Vector graphics" means something else]].
+3. [[computer-graphics/17-2d-and-3d-transformations-2|2D and 3D Transformations 2: Matrices in 3D]]: start at [[computer-graphics/17-2d-and-3d-transformations-2#Homogeneous coordinates in 3D|Homogeneous coordinates in 3D]] and stop when you reach [[computer-graphics/17-2d-and-3d-transformations-2#Worked: rotation about an arbitrary axis|Worked: rotation about an arbitrary axis]].
+4. [[computer-graphics/12-vectors-in-graphics-2|Vectors in Graphics 2: Lerp, Rays and Triangles]]: start at [[computer-graphics/12-vectors-in-graphics-2#Rays: the line formula, aimed|Rays: the line formula, aimed]] and stop when you reach [[computer-graphics/12-vectors-in-graphics-2#Which hit the camera sees|Which hit the camera sees]].
+5. [[computer-graphics/13-vectors-in-graphics-3|Vectors in Graphics 3: Lighting, Normals and the Camera]]: start at [[computer-graphics/13-vectors-in-graphics-3#Back-face culling|Back-face culling]] and stop when you reach [[computer-graphics/13-vectors-in-graphics-3#The cross product builds a camera|The cross product builds a camera]].
+
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
 - **[[computer-graphics/14-2d-and-3d-transformations-1#1. Why homogeneous coordinates|Why homogeneous coordinates]]** *(asked in past papers)*: Adding one extra coordinate lets translation be a matrix multiplication like the others.
@@ -121,6 +189,11 @@ Practice questions written from the lessons, with worked answers:
 Quick checks at the end of each lesson: [[computer-graphics/14-2d-and-3d-transformations-1#Check your understanding|2D and 3D Transformations 1: Matrices in 2D]], [[computer-graphics/11-vectors-in-graphics-1#Check your understanding|Vectors in Graphics 1: Points, Directions and w]], [[computer-graphics/17-2d-and-3d-transformations-2#Check your understanding|2D and 3D Transformations 2: Matrices in 3D]], [[computer-graphics/12-vectors-in-graphics-2#Check your understanding|Vectors in Graphics 2: Lerp, Rays and Triangles]], [[computer-graphics/13-vectors-in-graphics-3#Check your understanding|Vectors in Graphics 3: Lighting, Normals and the Camera]].
 
 ## Projective geometry
+
+**Where to start and stop:**
+
+1. [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1: Matrices in 2D]]: start at [[computer-graphics/14-2d-and-3d-transformations-1#2. The 2D matrices (column-vector convention)|2. The 2D matrices (column-vector convention)]] and read to the end of the lesson.
+2. [[computer-graphics/17-2d-and-3d-transformations-2|2D and 3D Transformations 2: Matrices in 3D]]: start at [[computer-graphics/17-2d-and-3d-transformations-2#1. 3D transformations (4 × 4)|1. 3D transformations (4 × 4)]] and read to the end of the lesson.
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
@@ -145,6 +218,11 @@ Quick checks at the end of each lesson: [[computer-graphics/14-2d-and-3d-transfo
 
 ## Rendering
 
+**Where to start and stop:**
+
+1. [[computer-graphics/25-how-rendering-works|How Rendering Works]]: start at [[computer-graphics/25-how-rendering-works#Rasterisation — loop over geometry|Rasterisation — loop over geometry]] and stop when you reach [[computer-graphics/25-how-rendering-works#Rendering as sampling|Rendering as sampling]].
+2. [[computer-graphics/24-visible-surface-detection|Visible Surface Detection]]: start at [[computer-graphics/24-visible-surface-detection#2. The depth-buffer (z-buffer) method|2. The depth-buffer (z-buffer) method]] and stop when you reach [[computer-graphics/24-visible-surface-detection#4. The other methods|4. The other methods]].
+
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
 - **[[computer-graphics/25-how-rendering-works#Rasterisation — loop over geometry|Rasterisation]]**: Rasterisation goes through each triangle and fills the pixels it covers.
@@ -162,6 +240,10 @@ Quick checks at the end of each lesson: [[computer-graphics/25-how-rendering-wor
 
 ## Object modelling
 
+**Where to start and stop:**
+
+1. [[computer-graphics/26-geometry-and-meshes|Geometry and Meshes]]: start at [[computer-graphics/26-geometry-and-meshes#Meshes|Meshes]] and stop when you reach [[computer-graphics/26-geometry-and-meshes#Mesh processing|Mesh processing]].
+
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
 - **[[computer-graphics/26-geometry-and-meshes#Meshes|Meshes]]**: Most 3D objects are stored as a mesh: vertices joined into triangles.
@@ -173,6 +255,10 @@ Quick checks at the end of each lesson: [[computer-graphics/26-geometry-and-mesh
 
 ## Polyhedral representations
 
+**Where to start and stop:**
+
+1. [[computer-graphics/26-geometry-and-meshes|Geometry and Meshes]]: start at [[computer-graphics/26-geometry-and-meshes#Meshes|Meshes]] and stop when you reach [[computer-graphics/26-geometry-and-meshes#Curves and surfaces|Curves and surfaces]], then start again at [[computer-graphics/26-geometry-and-meshes#Mesh processing|Mesh processing]] and stop when you reach [[computer-graphics/26-geometry-and-meshes#Practical notes|Practical notes]].
+
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
 - **[[computer-graphics/26-geometry-and-meshes#Meshes|Polygon meshes]]**: A polyhedron is stored as vertices, edges and faces.
@@ -182,6 +268,15 @@ What this topic is made of, in the order the lessons teach it. *(Asked in past p
 Quick checks at the end of each lesson: [[computer-graphics/26-geometry-and-meshes#Check your understanding|Geometry and Meshes]].
 
 ## Surface modelling
+
+**Where to start and stop:**
+
+1. [[computer-graphics/19-curves-1|Curves 1: Bézier Curves from Straight Lines]]: read all of it.
+2. [[computer-graphics/20-curves-2|Curves 2: The Bézier Formula and Pascal's Triangle]]: start at [[computer-graphics/20-curves-2#4. Bézier curves|4. Bézier curves]] and read to the end of the lesson.
+3. [[computer-graphics/21-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]]: start at [[computer-graphics/21-curves-3#The cubic Bézier in detail|The cubic Bézier in detail]] and read to the end of the lesson.
+4. [[computer-graphics/22-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]]: start at [[computer-graphics/22-curves-4#Splitting a Bézier curve with de Casteljau|Splitting a Bézier curve with de Casteljau]] and read to the end of the lesson.
+5. [[computer-graphics/23-curves-5|Curves 5: B-splines and Other Curve Families]]: start at [[computer-graphics/23-curves-5#6. B-spline curves|6. B-spline curves]] and stop when you reach [[computer-graphics/23-curves-5#Curves that pass through their points|Curves that pass through their points]].
+6. [[computer-graphics/26-geometry-and-meshes|Geometry and Meshes]]: start at [[computer-graphics/26-geometry-and-meshes#Curves and surfaces|Curves and surfaces]] and stop when you reach [[computer-graphics/26-geometry-and-meshes#Point clouds and volumes|Point clouds and volumes]].
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
@@ -210,6 +305,10 @@ Quick checks at the end of each lesson: [[computer-graphics/19-curves-1#Check yo
 
 ## Projective transformations
 
+**Where to start and stop:**
+
+1. [[computer-graphics/28-the-transform-pipeline|The Transform Pipeline]]: start at [[computer-graphics/28-the-transform-pipeline#The chain|The chain]] and stop when you reach [[computer-graphics/28-the-transform-pipeline#The scene graph|The scene graph]].
+
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
 - **[[computer-graphics/28-the-transform-pipeline#The chain|The transform chain]]**: A vertex goes from model space to world, camera, clip space and finally screen pixels, one matrix at a time.
@@ -225,6 +324,10 @@ Practice questions written from the lessons, with worked answers:
 Quick checks at the end of each lesson: [[computer-graphics/28-the-transform-pipeline#Check your understanding|The Transform Pipeline]].
 
 ## Reflectance models
+
+**Where to start and stop:**
+
+1. [[computer-graphics/30-shading-and-lighting|Shading and Lighting]]: start at [[computer-graphics/30-shading-and-lighting#The classical models|The classical models]] and stop when you reach [[computer-graphics/30-shading-and-lighting#Tone mapping and colour|Tone mapping and colour]].
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
@@ -242,6 +345,10 @@ Quick checks at the end of each lesson: [[computer-graphics/30-shading-and-light
 
 ## Texture mapping
 
+**Where to start and stop:**
+
+1. [[computer-graphics/31-textures-and-sampling|Textures and Sampling]]: start at [[computer-graphics/31-textures-and-sampling#Texture mapping|Texture mapping]] and stop when you reach [[computer-graphics/31-textures-and-sampling#Sampling beyond textures|Sampling beyond textures]].
+
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
 - **[[computer-graphics/31-textures-and-sampling#Texture mapping|Texture mapping]]**: Texture coordinates on each vertex say which part of an image is painted onto the surface.
@@ -258,6 +365,10 @@ Quick checks at the end of each lesson: [[computer-graphics/31-textures-and-samp
 
 ## Visualisation and simulation of engineering systems
 
+**Where to start and stop:**
+
+1. [[computer-graphics/38-comsol-ink-jet-breakup|COMSOL: Modelling Ink Jet Breakup]]: start at [[computer-graphics/38-comsol-ink-jet-breakup#What this model is|What this model is]] and stop when you reach [[computer-graphics/38-comsol-ink-jet-breakup#3. Extension: charging the droplets|3. Extension: charging the droplets]].
+
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
 - **[[computer-graphics/38-comsol-ink-jet-breakup#What this model is|What the ink-jet model is]]** *(asked in past papers)*: A COMSOL model of a liquid jet breaking into droplets, the worked example for multiphysics software.
@@ -272,6 +383,10 @@ Past questions, with worked answers:
 Quick checks at the end of each lesson: [[computer-graphics/38-comsol-ink-jet-breakup#Check your understanding|COMSOL: Modelling Ink Jet Breakup]].
 
 ## COMSOL Multiphysics
+
+**Where to start and stop:**
+
+1. [[computer-graphics/38-comsol-ink-jet-breakup|COMSOL: Modelling Ink Jet Breakup]]: start at [[computer-graphics/38-comsol-ink-jet-breakup#What this model is|What this model is]] and stop when you reach [[computer-graphics/38-comsol-ink-jet-breakup#3. Extension: charging the droplets|3. Extension: charging the droplets]].
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
@@ -288,6 +403,10 @@ Quick checks at the end of each lesson: [[computer-graphics/38-comsol-ink-jet-br
 
 ## 3D solid modelling and design
 
+**Where to start and stop:**
+
+1. [[engineering-design-and-prototyping/20-cad-and-simulation|CAD and Simulation]]: start at [[engineering-design-and-prototyping/20-cad-and-simulation#Parametric, feature-based modelling|Parametric, feature-based modelling]] and stop when you reach [[engineering-design-and-prototyping/20-cad-and-simulation#Simulation: which tool for which question|Simulation: which tool for which question]].
+
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
 - **[[engineering-design-and-prototyping/20-cad-and-simulation#Parametric, feature-based modelling|Parametric, feature-based modelling]]**: A part is built from features such as extrudes and holes, each driven by dimensions you can change later.
@@ -296,6 +415,10 @@ What this topic is made of, in the order the lessons teach it. *(Asked in past p
 Quick checks at the end of each lesson: [[engineering-design-and-prototyping/20-cad-and-simulation#Check your understanding|CAD and Simulation]].
 
 ## Numerical simulation in engineering design
+
+**Where to start and stop:**
+
+1. [[engineering-design-and-prototyping/20-cad-and-simulation|CAD and Simulation]]: start at [[engineering-design-and-prototyping/20-cad-and-simulation#Simulation: which tool for which question|Simulation: which tool for which question]] and read to the end of the lesson.
 
 What this topic is made of, in the order the lessons teach it. *(Asked in past papers)* marks the parts the question bank has questions on.
 
