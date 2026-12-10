@@ -1,0 +1,60 @@
+<svg role="img" width="499pt" height="266pt"
+ viewBox="0.00 0.00 499.00 266.00" xmlns="http://www.w3.org/2000/svg">
+<title>Jollof has 3 portions; Tunde adds 10 and Kemi adds 5. Sent as totals, both read 3 and the last write wins: 8 (or 13). Sent as changes, the second update waits for the row lock and adds to 13: 18</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 248.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-248.24 481,-248.24 481,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="8,-8 8,-222.24 236,-222.24 236,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="122" y="-204.94" font-family="Helvetica,Arial,sans-serif" font-size="14.00">sent as totals (PATCH portionsLeft)</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#16a34a" points="244,-8.54 244,-222.24 455,-222.24 455,-8.54 244,-8.54"/>
+<text xml:space="preserve" text-anchor="middle" x="349.5" y="-204.94" font-family="Helvetica,Arial,sans-serif" font-size="14.00">sent as changes (POST restock)</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M162.55,-191.24C162.55,-191.24 79.45,-191.24 79.45,-191.24 73.45,-191.24 67.45,-185.24 67.45,-179.24 67.45,-179.24 67.45,-166.16 67.45,-166.16 67.45,-160.16 73.45,-154.16 79.45,-154.16 79.45,-154.16 162.55,-154.16 162.55,-154.16 168.55,-154.16 174.55,-160.16 174.55,-166.16 174.55,-166.16 174.55,-179.24 174.55,-179.24 174.55,-185.24 168.55,-191.24 162.55,-191.24"/>
+<text xml:space="preserve" text-anchor="middle" x="121" y="-173.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Tunde reads 3</text>
+<text xml:space="preserve" text-anchor="middle" x="121" y="-160.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sends 13</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M158.8,-122.16C158.8,-122.16 83.2,-122.16 83.2,-122.16 77.2,-122.16 71.2,-116.16 71.2,-110.16 71.2,-110.16 71.2,-97.08 71.2,-97.08 71.2,-91.08 77.2,-85.08 83.2,-85.08 83.2,-85.08 158.8,-85.08 158.8,-85.08 164.8,-85.08 170.8,-91.08 170.8,-97.08 170.8,-97.08 170.8,-110.16 170.8,-110.16 170.8,-116.16 164.8,-122.16 158.8,-122.16"/>
+<text xml:space="preserve" text-anchor="middle" x="121" y="-104.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Kemi reads 3</text>
+<text xml:space="preserve" text-anchor="middle" x="121" y="-91.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sends 8</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M121,-153.72C121,-146.96 121,-139.1 121,-131.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="123.8,-132.16 121,-124.16 118.2,-132.16 123.8,-132.16"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M154.68,-53.08C154.68,-53.08 87.33,-53.08 87.33,-53.08 81.33,-53.08 75.33,-47.08 75.33,-41.08 75.33,-41.08 75.33,-28 75.33,-28 75.33,-22 81.33,-16 87.33,-16 87.33,-16 154.68,-16 154.68,-16 160.68,-16 166.68,-22 166.68,-28 166.68,-28 166.68,-41.08 166.68,-41.08 166.68,-47.08 160.68,-53.08 154.68,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="121" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pot shows 8</text>
+<text xml:space="preserve" text-anchor="middle" x="121" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(really 18)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M121,-84.64C121,-77.88 121,-70.02 121,-62.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="123.8,-63.08 121,-55.08 118.2,-63.08 123.8,-63.08"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M426.18,-191.24C426.18,-191.24 271.82,-191.24 271.82,-191.24 265.82,-191.24 259.82,-185.24 259.82,-179.24 259.82,-179.24 259.82,-166.16 259.82,-166.16 259.82,-160.16 265.82,-154.16 271.82,-154.16 271.82,-154.16 426.18,-154.16 426.18,-154.16 432.18,-154.16 438.18,-160.16 438.18,-166.16 438.18,-166.16 438.18,-179.24 438.18,-179.24 438.18,-185.24 432.18,-191.24 426.18,-191.24"/>
+<text xml:space="preserve" text-anchor="middle" x="349" y="-173.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Tunde: + 10</text>
+<text xml:space="preserve" text-anchor="middle" x="349" y="-160.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 &#45;&gt; 13, holds the row lock</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M405.93,-122.16C405.93,-122.16 292.07,-122.16 292.07,-122.16 286.07,-122.16 280.07,-116.16 280.07,-110.16 280.07,-110.16 280.07,-97.08 280.07,-97.08 280.07,-91.08 286.07,-85.08 292.07,-85.08 292.07,-85.08 405.93,-85.08 405.93,-85.08 411.93,-85.08 417.93,-91.08 417.93,-97.08 417.93,-97.08 417.93,-110.16 417.93,-110.16 417.93,-116.16 411.93,-122.16 405.93,-122.16"/>
+<text xml:space="preserve" text-anchor="middle" x="349" y="-104.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Kemi: + 5</text>
+<text xml:space="preserve" text-anchor="middle" x="349" y="-91.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">waits, then 13 &#45;&gt; 18</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M349,-153.72C349,-146.96 349,-139.1 349,-131.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="351.8,-132.16 349,-124.16 346.2,-132.16 351.8,-132.16"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M386.43,-52.54C386.43,-52.54 311.57,-52.54 311.57,-52.54 305.57,-52.54 299.57,-46.54 299.57,-40.54 299.57,-40.54 299.57,-28.54 299.57,-28.54 299.57,-22.54 305.57,-16.54 311.57,-16.54 311.57,-16.54 386.43,-16.54 386.43,-16.54 392.43,-16.54 398.43,-22.54 398.43,-28.54 398.43,-28.54 398.43,-40.54 398.43,-40.54 398.43,-46.54 392.43,-52.54 386.43,-52.54"/>
+<text xml:space="preserve" text-anchor="middle" x="349" y="-28.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pot shows 18</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M349,-84.64C349,-77.84 349,-69.95 349,-62.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="351.8,-62.62 349,-54.62 346.2,-62.62 351.8,-62.62"/>
+</g>
+</g>
+</svg>

@@ -10,9 +10,9 @@
 
 <!-- COVERAGE:START -->
 
-**41 of 709 single-language lessons have a companion.**
+**41 of 712 single-language lessons have a companion.**
 
-By area: backend 290 · dsa 67 · machine-learning 43 · game-development 41 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · programming-language-theory 2 · research 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1
+By area: backend 293 · dsa 67 · machine-learning 43 · game-development 41 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · programming-language-theory 2 · research 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1
 
 | Priority | Lesson | Written in | Companion |
 |---|---|---|---|
@@ -275,6 +275,9 @@ By area: backend 290 · dsa 67 · machine-learning 43 · game-development 41 · 
 | other | [[backend/frameworks/express/08-data-with-postgres-1\|backend/frameworks/express/08-data-with-postgres-1]] | TS/JS | — |
 | other | [[backend/frameworks/express/08-data-with-postgres-2\|backend/frameworks/express/08-data-with-postgres-2]] | TS/JS | — |
 | other | [[backend/frameworks/express/08-data-with-postgres-3\|backend/frameworks/express/08-data-with-postgres-3]] | TS/JS | — |
+| other | [[backend/frameworks/express/08-transactions-and-isolation-1\|backend/frameworks/express/08-transactions-and-isolation-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/08-transactions-and-isolation-2\|backend/frameworks/express/08-transactions-and-isolation-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/09-indexes-and-query-plans-2\|backend/frameworks/express/09-indexes-and-query-plans-2]] | TS/JS | — |
 | other | [[backend/frameworks/express/09-listing-1\|backend/frameworks/express/09-listing-1]] | TS/JS | — |
 | other | [[backend/frameworks/express/09-listing-2\|backend/frameworks/express/09-listing-2]] | TS/JS | — |
 | other | [[backend/frameworks/express/10-versioning-1\|backend/frameworks/express/10-versioning-1]] | TS/JS | — |

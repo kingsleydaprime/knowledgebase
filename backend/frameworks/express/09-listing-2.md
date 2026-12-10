@@ -306,9 +306,9 @@ Try each one before you open the answer.
 
 Mama Put's lists are now fast, safe and predictable: pages for the menu, bookmarks for the kitchen, and filters, search, sorting and field selection that the client controls but can never turn into SQL.
 
-Now Mama has a new problem, and it's a happy one. Paystack works in **kobo**, not naira, and the phone app team wants prices as `{ amount, currency }` so they can show "₦1,500.00" properly. That changes the shape of every dish in every response. But last month's app, still on thousands of customers' phones, expects `priceNaira`. Change it, and their app breaks. Don't change it, and the new app can't move forward. That's what API versioning is for.
+But "fast with the right index" is a promise made at 40 orders. Nobody has seen the index work, or what happens without it.
 
-**Next:** [[backend/frameworks/express/10-versioning-1|Versioning 1]]. What counts as a breaking change, the ways to say which version you want, and one service shown two ways.
+**Next:** [[backend/frameworks/express/09-indexes-and-query-plans-1|Indexes and Query Plans 1: Reading Mama Put's Plans]]. Half a million test orders, and Postgres's own account of how it answers the kitchen.
 
 ## Related
 <!-- bite: 42c417b5-1cfe-4ab3-9b90-9f514eb45eb4 -->

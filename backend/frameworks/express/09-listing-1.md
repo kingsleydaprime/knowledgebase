@@ -405,7 +405,7 @@ But the kitchen screen has a harder list. Orders arrive and get marked ready all
 <!-- bite: d40310ba-ab6a-40a5-b3ae-444559850a2a -->
 
 - [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]]: designing resources and their query parameters
-- [[backend/frameworks/express/08-data-with-postgres-3|Previous: Data with PostgreSQL 3]]
+- [[backend/frameworks/express/08-transactions-and-isolation-2|Previous: Transactions and Isolation 2]]
 
 ## About this lesson
 <!-- bite: e55df494-a00d-4cd3-9511-9e06c19ae1c2 -->

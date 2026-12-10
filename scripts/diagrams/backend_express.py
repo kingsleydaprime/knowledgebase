@@ -1517,6 +1517,267 @@ def expand_contract():
       b -> e -> m -> c; b -> x [style=dashed];""")
 
 
+# ---------------------------------------------------------------- 08 transactions and isolation (added 2026-12-10)
+
+def restock_totals(start, adds):
+    """Each tablet reads `start` and writes start + add; the last write wins."""
+    return start + adds[-1]
+
+
+def restock_changes(start, adds):
+    """Each UPDATE adds to whatever is there when it gets the row lock."""
+    for a in adds:
+        start += a
+    return start
+
+
+def lost_restock():
+    assert restock_totals(3, [10, 5]) == 8 and restock_totals(3, [5, 10]) == 13
+    assert restock_changes(3, [10, 5]) == 18
+    graph('lost-restock', 'Jollof has 3 portions; Tunde adds 10 and Kemi adds 5. Sent as totals, both read 3 and the last '
+          'write wins: 8 (or 13). Sent as changes, the second update waits for the row lock and adds to 13: 18', f"""
+      subgraph cluster_a {{ label="sent as totals (PATCH portionsLeft)"; fontname="{FONT}"; color="#dc2626";
+        t1 [label="Tunde reads 3\\nsends 13"]; k1 [label="Kemi reads 3\\nsends 8"];
+        r1 [label="pot shows {restock_totals(3, [10, 5])}\\n(really 18)", fillcolor="{FILL['bad']}"]; t1 -> k1 -> r1; }}
+      subgraph cluster_b {{ label="sent as changes (POST restock)"; fontname="{FONT}"; color="#16a34a";
+        t2 [label="Tunde: + 10\\n3 -> 13, holds the row lock"]; k2 [label="Kemi: + 5\\nwaits, then 13 -> 18"];
+        r2 [label="pot shows {restock_changes(3, [10, 5])}", fillcolor="{FILL['ok']}"]; t2 -> k2 -> r2; }}""", rankdir='TB')
+
+
+def edit_portions(original, edits, locked):
+    """Portions taken by edits of one order. Without a lock every edit works from `original`."""
+    taken, current = 0, original
+    for q in edits:
+        base = current if locked else original
+        taken += q - base
+        current = q
+    return taken, current
+
+
+def order_edit_lock():
+    assert edit_portions(2, [3, 4], locked=False) == (3, 4)      # 1 + 2 taken, order ends at 4
+    assert edit_portions(2, [3, 4], locked=True) == (2, 4)       # 1 + 1: matches 4 - 2
+    graph('order-edit-lock', 'An order for 2 plates edited to 3 and to 4 at once: without a lock both read 2 and take 1 and 2, '
+          '3 portions, though the order ends at 4 and needed 2; with FOR UPDATE the second waits, reads 3, takes 1: 2 in all',
+          f"""
+      subgraph cluster_a {{ label="no lock"; fontname="{FONT}"; color="#dc2626";
+        a1 [label="edit to 3: reads 2, takes 1"]; a2 [label="edit to 4: reads 2, takes 2"];
+        a3 [label="3 portions taken,\\norder ends at 4 (needed 2)", fillcolor="{FILL['bad']}"]; a1 -> a2 -> a3; }}
+      subgraph cluster_b {{ label="SELECT ... FOR UPDATE"; fontname="{FONT}"; color="#16a34a";
+        b1 [label="edit to 3: locks, reads 2, takes 1"]; b2 [label="edit to 4: waits, reads 3, takes 1"];
+        b3 [label="2 portions taken,\\norder at 4: the books match", fillcolor="{FILL['ok']}"]; b1 -> b2 -> b3; }}""", rankdir='TB')
+
+
+def summary_reads(level):
+    """Three queries; order 13 commits after the first. Returns what each query sees of order 13."""
+    committed_after_first = True
+    seen = []
+    for i in range(3):
+        if level == 'read committed':
+            seen.append(i > 0 and committed_after_first)    # each statement: latest committed
+        else:
+            seen.append(False)                               # one snapshot, from the first query
+    return seen
+
+
+def snapshot():
+    assert summary_reads('read committed') == [False, True, True]       # the numbers disagree
+    assert summary_reads('repeatable read') == [False, False, False]    # one moment
+    graph('snapshot', 'The summary\'s three queries with order 13 committed after the first: at Read Committed the count '
+          'misses it but takings and portions include it; at Repeatable Read all three see the first query\'s snapshot',
+          f"""
+      o [label="order 13 commits\\nafter query 1", fillcolor="{FILL['client']}"];
+      subgraph cluster_rc {{ label="Read Committed"; fontname="{FONT}"; color="#dc2626";
+        r1 [label="1. 12 orders waiting"]; r2 [label="2. takings include order 13"]; r3 [label="3. pot one plate lower"];
+        r1 -> r2 -> r3; }}
+      subgraph cluster_rr {{ label="Repeatable Read, read only"; fontname="{FONT}"; color="#16a34a";
+        s1 [label="1. 12 orders waiting", fillcolor="{FILL['ok']}"]; s2 [label="2. takings without 13", fillcolor="{FILL['ok']}"];
+        s3 [label="3. pot as at query 1", fillcolor="{FILL['ok']}"]; s1 -> s2 -> s3; }}
+      o -> r2 [style=dashed]; o -> s2 [style=dotted, label="next summary"];""")
+
+
+KITCHEN_LIMIT = 30
+
+
+def place_both(waiting, orders, serializable):
+    """Two orders that each read the load before either commits."""
+    if not serializable:
+        return waiting + sum(q for q in orders if waiting + q <= KITCHEN_LIMIT), ['placed', 'placed']
+    first = orders[0]
+    waiting += first                                     # Ada commits
+    retry = 'placed' if waiting + orders[1] <= KITCHEN_LIMIT else 'kitchen-full'
+    if retry == 'placed':
+        waiting += orders[1]
+    return waiting, ['placed', retry]
+
+
+def write_skew():
+    assert place_both(28, [2, 2], serializable=False) == (32, ['placed', 'placed'])
+    assert place_both(28, [2, 2], serializable=True) == (30, ['placed', 'kitchen-full'])
+    graph('write-skew', '28 plates waiting, limit 30: at Read Committed Ada and Bayo each count 28, add 2 to different rows, '
+          'and 32 are waiting; at Serializable Bayo is refused with 40001, his retry counts 30, and he gets kitchen-full',
+          f"""
+      w [label="28 plates waiting, limit {KITCHEN_LIMIT}", fillcolor="{FILL['client']}"];
+      subgraph cluster_rc {{ label="Read Committed"; fontname="{FONT}"; color="#dc2626";
+        a [label="Ada counts 28, adds 2 jollof"]; b [label="Bayo counts 28, adds 2 rice"];
+        bad [label="both commit: 32 waiting", fillcolor="{FILL['bad']}"]; a -> bad; b -> bad; }}
+      subgraph cluster_s {{ label="Serializable"; fontname="{FONT}"; color="#16a34a";
+        a2 [label="Ada counts 28, adds 2, commits"]; b2 [label="Bayo refused: 40001"];
+        r [label="retry counts 30:\\nkitchen-full, 30 waiting", fillcolor="{FILL['ok']}"]; a2 -> b2 -> r; }}
+      w -> a; w -> b; w -> a2;""", rankdir='TB')
+
+
+def deadlocks(orders_a, orders_b):
+    """Two transactions each lock their first row, then want their second. A cycle is a deadlock."""
+    held = {orders_a[0]: 'A', orders_b[0]: 'B'} if orders_a[0] != orders_b[0] else {orders_a[0]: 'A'}
+    if orders_a[0] == orders_b[0]:
+        return False                                     # B waits before holding anything
+    return held.get(orders_a[1]) == 'B' and held.get(orders_b[1]) == 'A'
+
+
+def deadlock():
+    assert deadlocks(['jollof', 'rice'], ['rice', 'jollof'])
+    sort = lambda xs: sorted(xs, key={'jollof': 1, 'rice': 2}.get)
+    assert not deadlocks(sort(['jollof', 'rice']), sort(['rice', 'jollof']))
+    graph('deadlock', 'Opposite orders: Tunde holds jollof and wants rice, Kemi holds rice and wants jollof, a circle that '
+          'Postgres breaks with 40P01 after a second; sorted by id, both want jollof first, so Kemi waits holding nothing',
+          f"""
+      subgraph cluster_a {{ label="opposite orders"; fontname="{FONT}"; color="#dc2626";
+        T [label="Tunde's batch"]; K [label="Kemi's batch"];
+        J [label="jollof row", fillcolor="{FILL['db']}"]; R [label="rice row", fillcolor="{FILL['db']}"];
+        T -> J [label="holds"]; K -> R [label="holds"];
+        T -> R [label="waits", color="#dc2626", fontcolor="#dc2626"]; K -> J [label="waits", color="#dc2626", fontcolor="#dc2626"]; }}
+      subgraph cluster_b {{ label="sorted by dish id"; fontname="{FONT}"; color="#16a34a";
+        T2 [label="Tunde: jollof, then rice"]; K2 [label="Kemi: waits at jollof,\\nholding nothing"];
+        J2 [label="jollof row (id 1)", fillcolor="{FILL['db']}"];
+        T2 -> J2 [label="holds"]; K2 -> J2 [label="waits"]; }}""")
+
+
+# ---------------------------------------------------------------- 09 indexes and query plans (added 2026-12-10)
+
+SEED_ROWS = 500_000
+
+
+def seed_status(g):
+    return {0: 'pending', 1: 'ready'}.get(g % 1000, 'collected')
+
+
+def seeded():
+    """(status, created_at as seconds ago -> stored as -g*30, id) for the seed script."""
+    return [(seed_status(g), -g * 30, g) for g in range(1, SEED_ROWS + 1)]
+
+
+def rows_read(rows, status, use_index, limit=21):
+    """Rows the plan touches. An index on (status, created_at, id) jumps to one status, already in order."""
+    if use_index:
+        return min(limit, sum(1 for r in rows if r[0] == status)) if status else limit
+    return len(rows)
+
+
+def kitchen_plan():
+    rows = seeded()
+    pending = sum(1 for r in rows if r[0] == 'pending')
+    assert pending == 500 and len(rows) - pending == 499_500
+    assert rows_read(rows, 'pending', True) == 21 and rows_read(rows, 'pending', False) == SEED_ROWS
+    graph('kitchen-plan', 'The kitchen\'s first page over 500,000 orders: with (status, created_at, id) an Index Scan reads '
+          '21 entries and Limit takes them; without it a Seq Scan reads 500,000, removes 499,500, Sort waits for all 500 '
+          'pending, and Limit takes 21', f"""
+      subgraph cluster_a {{ label="with orders_status_created_id_idx"; fontname="{FONT}"; color="#16a34a";
+        i1 [label="Index Scan\\nstatus = 'pending', in time order\\nactual rows=21", fillcolor="{FILL['ok']}"];
+        l1 [label="Limit 21"]; i1 -> l1; }}
+      subgraph cluster_b {{ label="without it"; fontname="{FONT}"; color="#dc2626";
+        s2 [label="Seq Scan on orders\\nreads {SEED_ROWS:,}\\nRows Removed by Filter: {SEED_ROWS - pending:,}", fillcolor="{FILL['bad']}"];
+        o2 [label="Sort (top-N heapsort)\\nwaits for all {pending}"]; l2 [label="Limit 21"]; s2 -> o2 -> l2; }}""",
+          rankdir='TB')
+
+
+def index_order():
+    rows = seeded()
+    by_status_then_time = sorted(rows)                        # (status, created_at, id)
+    oldest_any = min(rows, key=lambda r: (r[1], r[2]))
+    # the oldest overall is not at the front of the (status, ...) index: the front is the oldest *collected*
+    assert by_status_then_time[0][0] == 'collected'
+    sections = sorted({r[0] for r in rows})
+    assert sections == ['collected', 'pending', 'ready']
+    assert rows_read(rows, None, False) == SEED_ROWS and rows_read(rows, None, True) == 21
+    graph('index-order', 'The (status, created_at, id) index holds three sections in time order: "pending, oldest first" '
+          'reads 21 from one section; "any status, oldest first" needs the oldest of all three, so Postgres reads all '
+          '500,000 and sorts; a (created_at, id) index is one list in time order and reads 21', f"""
+      subgraph cluster_a {{ label="(status, created_at, id)"; fontname="{FONT}"; color="#9ca3af";
+        c [label="collected ... (time order)"]; p [label="pending ... (time order)", fillcolor="{FILL['ok']}"];
+        r [label="ready ... (time order)"]; c -> p -> r [style=invis]; }}
+      q1 [label="pending, oldest first:\\nread 21 from one section", fillcolor="{FILL['ok']}"];
+      q2 [label="any status, oldest first:\\nread {SEED_ROWS:,} and sort", fillcolor="{FILL['bad']}"];
+      n [label="(created_at, id):\\none list in time order, read 21", fillcolor="{FILL['ok']}"];
+      q1 -> p; q2 -> c; q2 -> p; q2 -> r; q2 -> n [style=dashed, label="fix"];""")
+
+
+def concurrently():
+    plain = {'writes_wait': True, 'in_transaction_ok': True, 'table_passes': 1}
+    conc = {'writes_wait': False, 'in_transaction_ok': False, 'table_passes': 2}
+    assert plain['writes_wait'] and not conc['writes_wait'] and not conc['in_transaction_ok']
+    graph('concurrently', 'A plain CREATE INDEX blocks writes for the whole build, so three orders wait; CREATE INDEX '
+          'CONCURRENTLY reads the table twice and waits for older transactions while the same orders go straight in',
+          f"""
+      subgraph cluster_a {{ label="CREATE INDEX"; fontname="{FONT}"; color="#dc2626";
+        b1 [label="build: one pass, table locked against writes"]; w1 [label="3 orders wait\\nuntil it ends", fillcolor="{FILL['bad']}"];
+        b1 -> w1; }}
+      subgraph cluster_b {{ label="CREATE INDEX CONCURRENTLY"; fontname="{FONT}"; color="#16a34a";
+        c1 [label="pass 1: build from the table"]; c2 [label="pass 2: add rows written meanwhile"];
+        c3 [label="wait for older transactions,\\nmark the index valid"]; w2 [label="3 orders go straight in", fillcolor="{FILL['ok']}"];
+        c1 -> c2 -> c3; c1 -> w2 [style=dashed]; }}
+      note [label="no BEGIN, one statement per file:\\n-- migrate: no-transaction", fillcolor="{FILL['cache']}"];
+      c3 -> note [style=dotted];""", rankdir='TB')
+
+
+ORDER_INDEXES = ['orders_pkey', 'orders_dish_id_idx', 'orders_status_created_id_idx', 'orders_created_id_idx']
+
+
+def index_cost():
+    writes = 1 + len(ORDER_INDEXES)
+    assert writes == 5
+    nodes = '\n'.join(f'i{k} [label="{n}", fillcolor="{FILL["cache"]}"];' for k, n in enumerate(ORDER_INDEXES))
+    graph('index-cost', 'One order writes the row and one entry in each of the four indexes on orders: five writes; '
+          'dishes_price_idx was used 0 times, because the 50-dish table\'s one page is cheaper to read than the index '
+          'and then the table', nodes + f"""
+      ins [label="INSERT one order", fillcolor="{FILL['client']}"];
+      row [label="the row in orders", fillcolor="{FILL['db']}"];
+      ins -> row; """ + ' '.join(f'ins -> i{k};' for k in range(len(ORDER_INDEXES))) + f"""
+      tot [label="{writes} writes for 1 order"]; row -> tot [style=invis];
+      d [label="dishes_price_idx: times_used = 0\\n50 dishes fit in one page:\\nSeq Scan is cheaper", fillcolor="{FILL['bad']}"];""",
+          rankdir='TB')
+
+
+def trigrams(word):
+    """pg_trgm: lower case, two spaces before each word, one after, then every run of three."""
+    w = '  ' + word.lower() + ' '
+    return [w[i:i + 3] for i in range(len(w) - 2)]
+
+
+def pattern_trigrams(inner):
+    """For LIKE '%inner%', only the trigrams fully inside the literal text."""
+    t = inner.lower()
+    return [t[i:i + 3] for i in range(len(t) - 2)]
+
+
+def trigram():
+    assert trigrams('egusi') == ['  e', ' eg', 'egu', 'gus', 'usi', 'si ']
+    q = pattern_trigrams('egusi')
+    assert q == ['egu', 'gus', 'usi']
+    name = 'Pounded yam and egusi'
+    have = {t for w in name.split() for t in trigrams(w)}
+    assert set(q) <= have and 'egusi' in name.lower()
+    tri = ', '.join(f"'{t}'" for t in trigrams('egusi')).replace(' ', '␣').replace(',␣', ', ')
+    graph('trigram', 'Searching %egusi% with a trigram index: the pattern gives egu, gus and usi; the word egusi in "Pounded '
+          'yam and egusi" gives six trigrams including those three; the index finds names holding all three, then each '
+          'is rechecked against the real pattern', f"""
+      p [label="ILIKE '%egusi%'\\npattern trigrams: {', '.join(q)}", fillcolor="{FILL['client']}"];
+      n [label="\\"Pounded yam and egusi\\"\\negusi -> {tri}"];
+      ix [label="GIN trigram index:\\nnames holding egu AND gus AND usi", fillcolor="{FILL['cache']}"];
+      rc [label="recheck each candidate\\nagainst '%egusi%'", fillcolor="{FILL['ok']}"];
+      p -> ix; n -> ix [style=dashed, label="indexed"]; ix -> rc;""", rankdir='TB')
+
+
 if __name__ == '__main__':
     setup()
     request_path()
@@ -1540,5 +1801,7 @@ if __name__ == '__main__':
               in_flight_pic, retry_layers, breaker, call_layers, service_token,
               redact, one_id, cardinality, p95, trace_pic,
               config_check, health, shutdown, db_users, docker_cache, compose,
-              ci_pipeline, image_tags, production, deploy_script, expand_contract):
+              ci_pipeline, image_tags, production, deploy_script, expand_contract,
+              lost_restock, order_edit_lock, snapshot, write_skew, deadlock,
+              kitchen_plan, index_order, concurrently, index_cost, trigram):
         f()

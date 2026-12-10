@@ -1,0 +1,74 @@
+<svg role="img" width="385pt" height="396pt"
+ viewBox="0.00 0.00 385.00 396.00" xmlns="http://www.w3.org/2000/svg">
+<title>Opposite orders: Tunde holds jollof and wants rice, Kemi holds rice and wants jollof, a circle that Postgres breaks with 40P01 after a second; sorted by id, both want jollof first, so Kemi waits holding nothing</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 378)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-378 367.45,-378 367.45,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="32,-8 32,-206 324.2,-206 324.2,-8 32,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="178.1" y="-188.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">opposite orders</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#16a34a" points="8,-214 8,-352 341.45,-352 341.45,-214 8,-214"/>
+<text xml:space="preserve" text-anchor="middle" x="174.72" y="-334.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">sorted by dish id</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M131.35,-78C131.35,-78 52,-78 52,-78 46,-78 40,-72 40,-66 40,-66 40,-54 40,-54 40,-48 46,-42 52,-42 52,-42 131.35,-42 131.35,-42 137.35,-42 143.35,-48 143.35,-54 143.35,-54 143.35,-66 143.35,-66 143.35,-72 137.35,-78 131.35,-78"/>
+<text xml:space="preserve" text-anchor="middle" x="91.68" y="-54.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Tunde&#39;s batch</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M304.2,-73C304.2,-73 254.1,-73 254.1,-73 248.1,-73 242.1,-67 242.1,-61 242.1,-61 242.1,-49 242.1,-49 242.1,-43 248.1,-37 254.1,-37 254.1,-37 304.2,-37 304.2,-37 310.2,-37 316.2,-43 316.2,-49 316.2,-49 316.2,-61 316.2,-61 316.2,-67 310.2,-73 304.2,-73"/>
+<text xml:space="preserve" text-anchor="middle" x="279.15" y="-49.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">jollof row</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M143.94,-44.75C164.09,-40.42 187.48,-37.43 208.85,-39.75 216.6,-40.59 224.75,-41.95 232.62,-43.52"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="231.82,-46.21 240.23,-45.12 232.98,-40.73 231.82,-46.21"/>
+<text xml:space="preserve" text-anchor="middle" x="196.1" y="-40.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">holds</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M301.2,-161C301.2,-161 257.1,-161 257.1,-161 251.1,-161 245.1,-155 245.1,-149 245.1,-149 245.1,-137 245.1,-137 245.1,-131 251.1,-125 257.1,-125 257.1,-125 301.2,-125 301.2,-125 307.2,-125 313.2,-131 313.2,-137 313.2,-137 313.2,-149 313.2,-149 313.2,-155 307.2,-161 301.2,-161"/>
+<text xml:space="preserve" text-anchor="middle" x="279.15" y="-137.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">rice row</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#dc2626" d="M143.75,-62.97C164.74,-65.73 188.78,-70.95 208.85,-80.75 227.04,-89.63 244.01,-104.71 256.61,-117.81"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="254.24,-119.38 261.74,-123.32 258.34,-115.56 254.24,-119.38"/>
+<text xml:space="preserve" text-anchor="middle" x="196.1" y="-81.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">waits</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M127.6,-158C127.6,-158 55.75,-158 55.75,-158 49.75,-158 43.75,-152 43.75,-146 43.75,-146 43.75,-134 43.75,-134 43.75,-128 49.75,-122 55.75,-122 55.75,-122 127.6,-122 127.6,-122 133.6,-122 139.6,-128 139.6,-134 139.6,-134 139.6,-146 139.6,-146 139.6,-152 133.6,-158 127.6,-158"/>
+<text xml:space="preserve" text-anchor="middle" x="91.68" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Kemi&#39;s batch</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#dc2626" d="M140.21,-122.85C161.49,-114.75 186.72,-104.55 208.85,-94 218.88,-89.22 229.45,-83.59 239.23,-78.12"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="240.34,-80.71 245.92,-74.33 237.58,-75.84 240.34,-80.71"/>
+<text xml:space="preserve" text-anchor="middle" x="196.1" y="-106.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">waits</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M139.96,-140.76C169.37,-141.24 206.88,-141.85 235.4,-142.31"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="235.14,-145.1 243.19,-142.43 235.24,-139.51 235.14,-145.1"/>
+<text xml:space="preserve" text-anchor="middle" x="196.1" y="-142.66" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">holds</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M155.35,-258C155.35,-258 28,-258 28,-258 22,-258 16,-252 16,-246 16,-246 16,-234 16,-234 16,-228 22,-222 28,-222 28,-222 155.35,-222 155.35,-222 161.35,-222 167.35,-228 167.35,-234 167.35,-234 167.35,-246 167.35,-246 167.35,-252 161.35,-258 155.35,-258"/>
+<text xml:space="preserve" text-anchor="middle" x="91.68" y="-234.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Tunde: jollof, then rice</text>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M321.45,-294C321.45,-294 236.85,-294 236.85,-294 230.85,-294 224.85,-288 224.85,-282 224.85,-282 224.85,-270 224.85,-270 224.85,-264 230.85,-258 236.85,-258 236.85,-258 321.45,-258 321.45,-258 327.45,-258 333.45,-264 333.45,-270 333.45,-270 333.45,-282 333.45,-282 333.45,-288 327.45,-294 321.45,-294"/>
+<text xml:space="preserve" text-anchor="middle" x="279.15" y="-270.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">jollof row (id 1)</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M167.85,-254.59C183.48,-257.63 199.81,-260.79 214.96,-263.73"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="214.35,-266.47 222.73,-265.24 215.41,-260.97 214.35,-266.47"/>
+<text xml:space="preserve" text-anchor="middle" x="196.1" y="-263.08" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">holds</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M148.23,-320.54C148.23,-320.54 35.12,-320.54 35.12,-320.54 29.12,-320.54 23.13,-314.54 23.13,-308.54 23.13,-308.54 23.13,-295.46 23.13,-295.46 23.13,-289.46 29.13,-283.46 35.13,-283.46 35.13,-283.46 148.23,-283.46 148.23,-283.46 154.23,-283.46 160.23,-289.46 160.23,-295.46 160.23,-295.46 160.23,-308.54 160.23,-308.54 160.23,-314.54 154.23,-320.54 148.23,-320.54"/>
+<text xml:space="preserve" text-anchor="middle" x="91.68" y="-303.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Kemi: waits at jollof,</text>
+<text xml:space="preserve" text-anchor="middle" x="91.68" y="-289.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">holding nothing</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M160.69,-292.47C178.56,-289.96 197.75,-287.27 215.34,-284.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="215.34,-287.63 222.87,-283.75 214.56,-282.09 215.34,-287.63"/>
+<text xml:space="preserve" text-anchor="middle" x="196.1" y="-289.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">waits</text>
+</g>
+</g>
+</svg>

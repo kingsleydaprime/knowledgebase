@@ -1,0 +1,72 @@
+<svg role="img" width="703pt" height="300pt"
+ viewBox="0.00 0.00 703.00 300.00" xmlns="http://www.w3.org/2000/svg">
+<title>28 plates waiting, limit 30: at Read Committed Ada and Bayo each count 28, add 2 to different rows, and 32 are waiting; at Serializable Bayo is refused with 40001, his retry counts 30, and he gets kitchen-full</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 282.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-282.08 685,-282.08 685,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="8,-77.08 8,-220.08 422,-220.08 422,-77.08 8,-77.08"/>
+<text xml:space="preserve" text-anchor="middle" x="215" y="-202.78" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Read Committed</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#16a34a" points="431,-8 431,-220.08 659,-220.08 659,-8 431,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="545" y="-202.78" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Serializable</text>
+</g>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M393.68,-264.08C393.68,-264.08 248.32,-264.08 248.32,-264.08 242.32,-264.08 236.32,-258.08 236.32,-252.08 236.32,-252.08 236.32,-240.08 236.32,-240.08 236.32,-234.08 242.32,-228.08 248.32,-228.08 248.32,-228.08 393.68,-228.08 393.68,-228.08 399.68,-228.08 405.68,-234.08 405.68,-240.08 405.68,-240.08 405.68,-252.08 405.68,-252.08 405.68,-258.08 399.68,-264.08 393.68,-264.08"/>
+<text xml:space="preserve" text-anchor="middle" x="321" y="-240.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">28 plates waiting, limit 30</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M190.3,-189.08C190.3,-189.08 27.7,-189.08 27.7,-189.08 21.7,-189.08 15.7,-183.08 15.7,-177.08 15.7,-177.08 15.7,-165.08 15.7,-165.08 15.7,-159.08 21.7,-153.08 27.7,-153.08 27.7,-153.08 190.3,-153.08 190.3,-153.08 196.3,-153.08 202.3,-159.08 202.3,-165.08 202.3,-165.08 202.3,-177.08 202.3,-177.08 202.3,-183.08 196.3,-189.08 190.3,-189.08"/>
+<text xml:space="preserve" text-anchor="middle" x="109" y="-165.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada counts 28, adds 2 jollof</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M239.23,-227.48C230.99,-225.21 222.79,-222.73 215,-220.08 193.61,-212.79 170.67,-202.71 151.62,-193.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="152.95,-191.19 144.53,-190.25 150.53,-196.24 152.95,-191.19"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M402.3,-189.08C402.3,-189.08 239.7,-189.08 239.7,-189.08 233.7,-189.08 227.7,-183.08 227.7,-177.08 227.7,-177.08 227.7,-165.08 227.7,-165.08 227.7,-159.08 233.7,-153.08 239.7,-153.08 239.7,-153.08 402.3,-153.08 402.3,-153.08 408.3,-153.08 414.3,-159.08 414.3,-165.08 414.3,-165.08 414.3,-177.08 414.3,-177.08 414.3,-183.08 408.3,-189.08 402.3,-189.08"/>
+<text xml:space="preserve" text-anchor="middle" x="321" y="-165.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo counts 28, adds 2 rice</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M321,-227.78C321,-219.12 321,-208.43 321,-198.75"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="323.8,-199.02 321,-191.02 318.2,-199.02 323.8,-199.02"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M638.67,-189.08C638.67,-189.08 451.32,-189.08 451.32,-189.08 445.32,-189.08 439.32,-183.08 439.32,-177.08 439.32,-177.08 439.32,-165.08 439.32,-165.08 439.32,-159.08 445.32,-153.08 451.32,-153.08 451.32,-153.08 638.67,-153.08 638.67,-153.08 644.67,-153.08 650.67,-159.08 650.67,-165.08 650.67,-165.08 650.67,-177.08 650.67,-177.08 650.67,-183.08 644.67,-189.08 638.67,-189.08"/>
+<text xml:space="preserve" text-anchor="middle" x="545" y="-165.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada counts 28, adds 2, commits</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M402.58,-227.45C411.21,-225.16 419.82,-222.69 428,-220.08 451.53,-212.56 476.97,-202.38 498.1,-193.33"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="498.96,-196.01 505.19,-190.26 496.73,-190.87 498.96,-196.01"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M283.18,-121.08C283.18,-121.08 146.82,-121.08 146.82,-121.08 140.82,-121.08 134.82,-115.08 134.82,-109.08 134.82,-109.08 134.82,-97.08 134.82,-97.08 134.82,-91.08 140.82,-85.08 146.82,-85.08 146.82,-85.08 283.18,-85.08 283.18,-85.08 289.18,-85.08 295.18,-91.08 295.18,-97.08 295.18,-97.08 295.18,-109.08 295.18,-109.08 295.18,-115.08 289.18,-121.08 283.18,-121.08"/>
+<text xml:space="preserve" text-anchor="middle" x="215" y="-97.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">both commit: 32 waiting</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M137.13,-152.57C149.95,-144.59 165.27,-135.04 178.93,-126.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="180.14,-129.08 185.46,-122.48 177.18,-124.33 180.14,-129.08"/>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M292.87,-152.57C280.05,-144.59 264.73,-135.04 251.07,-126.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="252.82,-124.33 244.54,-122.48 249.86,-129.08 252.82,-124.33"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M604.92,-121.08C604.92,-121.08 485.07,-121.08 485.07,-121.08 479.07,-121.08 473.07,-115.08 473.07,-109.08 473.07,-109.08 473.07,-97.08 473.07,-97.08 473.07,-91.08 479.07,-85.08 485.07,-85.08 485.07,-85.08 604.92,-85.08 604.92,-85.08 610.92,-85.08 616.92,-91.08 616.92,-97.08 616.92,-97.08 616.92,-109.08 616.92,-109.08 616.92,-115.08 610.92,-121.08 604.92,-121.08"/>
+<text xml:space="preserve" text-anchor="middle" x="545" y="-97.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo refused: 40001</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M545,-152.74C545,-145.97 545,-138.06 545,-130.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="547.8,-131.05 545,-123.05 542.2,-131.05 547.8,-131.05"/>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M609.8,-53.08C609.8,-53.08 480.2,-53.08 480.2,-53.08 474.2,-53.08 468.2,-47.08 468.2,-41.08 468.2,-41.08 468.2,-28 468.2,-28 468.2,-22 474.2,-16 480.2,-16 480.2,-16 609.8,-16 609.8,-16 615.8,-16 621.8,-22 621.8,-28 621.8,-28 621.8,-41.08 621.8,-41.08 621.8,-47.08 615.8,-53.08 609.8,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="545" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">retry counts 30:</text>
+<text xml:space="preserve" text-anchor="middle" x="545" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchen&#45;full, 30 waiting</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M545,-84.6C545,-77.88 545,-70.05 545,-62.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="547.8,-63.12 545,-55.12 542.2,-63.12 547.8,-63.12"/>
+</g>
+</g>
+</svg>

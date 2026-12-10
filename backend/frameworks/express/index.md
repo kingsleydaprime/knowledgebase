@@ -38,11 +38,15 @@ Every lesson ends with **your project so far** (the folder tree and what each fi
 10. [[backend/frameworks/express/08-data-with-postgres-1|08 — Data with PostgreSQL 1: Tables and Migrations]]: Postgres in a container, `.env`, tables with constraints, and a migration runner.
 11. [[backend/frameworks/express/08-data-with-postgres-2|08 — Data with PostgreSQL 2: The Pool and a Real Repository]]: `pg.Pool`, the menu repository on Postgres, row mapping, and why placeholders stop SQL injection.
 12. [[backend/frameworks/express/08-data-with-postgres-3|08 — Data with PostgreSQL 3: The Last Plate]]: a race condition, a conditional `UPDATE`, a transaction, and one line in the composition root.
+12. [[backend/frameworks/express/08-transactions-and-isolation-1|08 — Transactions and Isolation 1: Lost Updates and Consistent Reads]]: restocks sent as changes, `SELECT ... FOR UPDATE` before deciding, and a summary from one snapshot.
+12. [[backend/frameworks/express/08-transactions-and-isolation-2|08 — Transactions and Isolation 2: Write Skew, Serializable and Deadlocks]]: the 30-plate kitchen limit, Serializable with a retry, and locking in a fixed order.
 
 **Part 2: designing the API properly**
 
 13. [[backend/frameworks/express/09-listing-1|09 — Pagination, Filtering, Searching, Sorting and Field Selection 1: Filters, Sorting and Pages]]: the query contract, allow-lists, safe SQL, offset pages and field selection.
 14. [[backend/frameworks/express/09-listing-2|09 — Pagination, Filtering, Searching, Sorting and Field Selection 2: Cursors for the Kitchen]]: where page numbers skip orders, cursor pagination, and indexes.
+14. [[backend/frameworks/express/09-indexes-and-query-plans-1|09 — Indexes and Query Plans 1: Reading Mama Put's Plans]]: 500,000 test orders, `EXPLAIN ANALYZE` read from the bottom, and the rule for column order.
+14. [[backend/frameworks/express/09-indexes-and-query-plans-2|09 — Indexes and Query Plans 2: Live Tables, Unused Indexes and Search]]: `CREATE INDEX CONCURRENTLY` through the runner, what every index costs, and trigram search.
 15. [[backend/frameworks/express/10-versioning-1|10 — Versioning 1: Breaking Changes and Presenters]]: what breaks clients, the four ways to ask for a version, and one dish shown two ways.
 16. [[backend/frameworks/express/10-versioning-2|10 — Versioning 2: Running Two Versions and Retiring One]]: a router per version, the header way with `Vary`, and deprecating v1 with a sunset date.
 17. [[backend/frameworks/express/11-api-docs-1|11 — API Docs with OpenAPI 1: Schemas That Describe Themselves]]: `.meta()`, response schemas that type the presenters, and zod writing JSON Schema.

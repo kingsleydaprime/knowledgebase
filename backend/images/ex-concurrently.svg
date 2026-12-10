@@ -1,0 +1,66 @@
+<svg role="img" width="777pt" height="318pt"
+ viewBox="0.00 0.00 777.00 318.00" xmlns="http://www.w3.org/2000/svg">
+<title>A plain CREATE INDEX blocks writes for the whole build, so three orders wait; CREATE INDEX CONCURRENTLY reads the table twice and waits for older transactions while the same orders go straight in</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 300.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-300.24 759,-300.24 759,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="8,-130.16 8,-274.24 300,-274.24 300,-130.16 8,-130.16"/>
+<text xml:space="preserve" text-anchor="middle" x="154" y="-256.94" font-family="Helvetica,Arial,sans-serif" font-size="14.00">CREATE INDEX</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#16a34a" points="308,-61.08 308,-274.24 733,-274.24 733,-61.08 308,-61.08"/>
+<text xml:space="preserve" text-anchor="middle" x="520.5" y="-256.94" font-family="Helvetica,Arial,sans-serif" font-size="14.00">CREATE INDEX CONCURRENTLY</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M279.55,-243.24C279.55,-243.24 28.45,-243.24 28.45,-243.24 22.45,-243.24 16.45,-237.24 16.45,-231.24 16.45,-231.24 16.45,-219.24 16.45,-219.24 16.45,-213.24 22.45,-207.24 28.45,-207.24 28.45,-207.24 279.55,-207.24 279.55,-207.24 285.55,-207.24 291.55,-213.24 291.55,-219.24 291.55,-219.24 291.55,-231.24 291.55,-231.24 291.55,-237.24 285.55,-243.24 279.55,-243.24"/>
+<text xml:space="preserve" text-anchor="middle" x="154" y="-219.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">build: one pass, table locked against writes</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M191.05,-175.24C191.05,-175.24 116.95,-175.24 116.95,-175.24 110.95,-175.24 104.95,-169.24 104.95,-163.24 104.95,-163.24 104.95,-150.16 104.95,-150.16 104.95,-144.16 110.95,-138.16 116.95,-138.16 116.95,-138.16 191.05,-138.16 191.05,-138.16 197.05,-138.16 203.05,-144.16 203.05,-150.16 203.05,-150.16 203.05,-163.24 203.05,-163.24 203.05,-169.24 197.05,-175.24 191.05,-175.24"/>
+<text xml:space="preserve" text-anchor="middle" x="154" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 orders wait</text>
+<text xml:space="preserve" text-anchor="middle" x="154" y="-144.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">until it ends</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M154,-206.76C154,-200.04 154,-192.21 154,-184.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="156.8,-185.28 154,-177.28 151.2,-185.28 156.8,-185.28"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M612.42,-243.24C612.42,-243.24 453.57,-243.24 453.57,-243.24 447.57,-243.24 441.57,-237.24 441.57,-231.24 441.57,-231.24 441.57,-219.24 441.57,-219.24 441.57,-213.24 447.57,-207.24 453.57,-207.24 453.57,-207.24 612.42,-207.24 612.42,-207.24 618.42,-207.24 624.42,-213.24 624.42,-219.24 624.42,-219.24 624.42,-231.24 624.42,-231.24 624.42,-237.24 618.42,-243.24 612.42,-243.24"/>
+<text xml:space="preserve" text-anchor="middle" x="533" y="-219.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pass 1: build from the table</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M535.8,-174.7C535.8,-174.7 328.2,-174.7 328.2,-174.7 322.2,-174.7 316.2,-168.7 316.2,-162.7 316.2,-162.7 316.2,-150.7 316.2,-150.7 316.2,-144.7 322.2,-138.7 328.2,-138.7 328.2,-138.7 535.8,-138.7 535.8,-138.7 541.8,-138.7 547.8,-144.7 547.8,-150.7 547.8,-150.7 547.8,-162.7 547.8,-162.7 547.8,-168.7 541.8,-174.7 535.8,-174.7"/>
+<text xml:space="preserve" text-anchor="middle" x="432" y="-151.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pass 2: add rows written meanwhile</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M506.46,-206.76C494.27,-198.72 479.64,-189.09 466.59,-180.49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="468.19,-178.19 459.97,-176.13 465.11,-182.87 468.19,-178.19"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M713.05,-174.7C713.05,-174.7 584.95,-174.7 584.95,-174.7 578.95,-174.7 572.95,-168.7 572.95,-162.7 572.95,-162.7 572.95,-150.7 572.95,-150.7 572.95,-144.7 578.95,-138.7 584.95,-138.7 584.95,-138.7 713.05,-138.7 713.05,-138.7 719.05,-138.7 725.05,-144.7 725.05,-150.7 725.05,-150.7 725.05,-162.7 725.05,-162.7 725.05,-168.7 719.05,-174.7 713.05,-174.7"/>
+<text xml:space="preserve" text-anchor="middle" x="649" y="-151.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 orders go straight in</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M563.48,-206.76C577.75,-198.57 594.92,-188.72 610.11,-180.01"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="611.46,-182.46 617.01,-176.05 608.68,-177.6 611.46,-182.46"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M508.8,-106.16C508.8,-106.16 355.2,-106.16 355.2,-106.16 349.2,-106.16 343.2,-100.16 343.2,-94.16 343.2,-94.16 343.2,-81.08 343.2,-81.08 343.2,-75.08 349.2,-69.08 355.2,-69.08 355.2,-69.08 508.8,-69.08 508.8,-69.08 514.8,-69.08 520.8,-75.08 520.8,-81.08 520.8,-81.08 520.8,-94.16 520.8,-94.16 520.8,-100.16 514.8,-106.16 508.8,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="432" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">wait for older transactions,</text>
+<text xml:space="preserve" text-anchor="middle" x="432" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mark the index valid</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M432,-138.08C432,-131.27 432,-123.34 432,-115.84"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="434.8,-115.87 432,-107.87 429.2,-115.87 434.8,-115.87"/>
+</g>
+<g id="node7" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M529.8,-37.08C529.8,-37.08 334.2,-37.08 334.2,-37.08 328.2,-37.08 322.2,-31.08 322.2,-25.08 322.2,-25.08 322.2,-12 322.2,-12 322.2,-6 328.2,0 334.2,0 334.2,0 529.8,0 529.8,0 535.8,0 541.8,-6 541.8,-12 541.8,-12 541.8,-25.08 541.8,-25.08 541.8,-31.08 535.8,-37.08 529.8,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="432" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no BEGIN, one statement per file:</text>
+<text xml:space="preserve" text-anchor="middle" x="432" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">&#45;&#45; migrate: no&#45;transaction</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="1,5" d="M432,-68.64C432,-61.88 432,-54.02 432,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="434.8,-47.08 432,-39.08 429.2,-47.08 434.8,-47.08"/>
+</g>
+</g>
+</svg>

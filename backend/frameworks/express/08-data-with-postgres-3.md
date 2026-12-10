@@ -388,9 +388,9 @@ Try each one before you open the answer.
 
 Mama Put API now keeps everything in Postgres. Data survives restarts, two copies of the app agree, and the last plate goes to exactly one customer.
 
-But think about what happens in six months. Thousands of orders. The kitchen screen asks for `GET /orders` and gets **all of them** in one response: slow for us, slow for the phone, and mostly useless. The kitchen wants "pending orders, newest first, 20 at a time". Customers want "rice dishes under ₦2,000". That's pagination, filtering, searching and sorting.
+But the last plate was one race, on one row, fixed by one `UPDATE`. Staff restocking the same pot, customers changing an order, and the kitchen reading several numbers at once are races too, and they need more than one statement.
 
-**Next:** [[backend/frameworks/express/09-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection 1]]. Filters, search, sort, field selection and page numbers, built safely on top of SQL.
+**Next:** [[backend/frameworks/express/08-transactions-and-isolation-1|Transactions and Isolation 1: Lost Updates and Consistent Reads]]. Restocks that never get lost, a lock before deciding, and a summary whose numbers agree.
 
 ## Related
 <!-- bite: eabce692-a667-4de6-b0e7-b3128a87b309 -->

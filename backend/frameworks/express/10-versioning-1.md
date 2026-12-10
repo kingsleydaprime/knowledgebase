@@ -274,7 +274,7 @@ But nothing serves v2 yet, and nothing tells v1's users it's going away.
 <!-- bite: 3f52570b-0809-4c8b-b476-b365d3c20306 -->
 
 - [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]]: designing an API that needs fewer versions
-- [[backend/frameworks/express/09-listing-2|Previous: Pagination, Filtering, Searching, Sorting and Field Selection 2]]
+- [[backend/frameworks/express/09-indexes-and-query-plans-2|Previous: Indexes and Query Plans 2]]
 
 ## About this lesson
 <!-- bite: af961de5-3697-4596-bc3a-6290aa5145c7 -->

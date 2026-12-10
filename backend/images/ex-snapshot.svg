@@ -1,0 +1,69 @@
+<svg role="img" width="667pt" height="265pt"
+ viewBox="0.00 0.00 667.00 265.00" xmlns="http://www.w3.org/2000/svg">
+<title>The summary's three queries with order 13 committed after the first: at Read Committed the count misses it but takings and portions include it; at Repeatable Read all three see the first query's snapshot</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 247)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-247 648.55,-247 648.55,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="8,-146 8,-221 622.55,-221 622.55,-146 8,-146"/>
+<text xml:space="preserve" text-anchor="middle" x="315.27" y="-203.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Read Committed</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#16a34a" points="8,-8 8,-83 616.55,-83 616.55,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="312.27" y="-65.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Repeatable Read, read only</text>
+</g>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M135.47,-128.54C135.47,-128.54 35.12,-128.54 35.12,-128.54 29.12,-128.54 23.12,-122.54 23.12,-116.54 23.12,-116.54 23.12,-103.46 23.12,-103.46 23.12,-97.46 29.12,-91.46 35.12,-91.46 35.12,-91.46 135.47,-91.46 135.47,-91.46 141.47,-91.46 147.47,-97.46 147.47,-103.46 147.47,-103.46 147.47,-116.54 147.47,-116.54 147.47,-122.54 141.47,-128.54 135.47,-128.54"/>
+<text xml:space="preserve" text-anchor="middle" x="85.3" y="-111.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order 13 commits</text>
+<text xml:space="preserve" text-anchor="middle" x="85.3" y="-97.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">after query 1</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M421.95,-190C421.95,-190 266.1,-190 266.1,-190 260.1,-190 254.1,-184 254.1,-178 254.1,-178 254.1,-166 254.1,-166 254.1,-160 260.1,-154 266.1,-154 266.1,-154 421.95,-154 421.95,-154 427.95,-154 433.95,-160 433.95,-166 433.95,-166 433.95,-178 433.95,-178 433.95,-184 427.95,-190 421.95,-190"/>
+<text xml:space="preserve" text-anchor="middle" x="344.02" y="-166.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. takings include order 13</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M148.12,-124.93C180.81,-132.82 221.46,-142.64 257.16,-151.26"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="256.22,-153.92 264.65,-153.07 257.53,-148.47 256.22,-153.92"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M404.32,-52C404.32,-52 283.72,-52 283.72,-52 277.72,-52 271.72,-46 271.72,-40 271.72,-40 271.72,-28 271.72,-28 271.72,-22 277.72,-16 283.72,-16 283.72,-16 404.32,-16 404.32,-16 410.32,-16 416.32,-22 416.32,-28 416.32,-28 416.32,-40 416.32,-40 416.32,-46 410.32,-52 404.32,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="344.02" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. takings without 13</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="1,5" d="M148.12,-91.7C185.36,-80.67 232.93,-66.59 271.76,-55.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="272.08,-57.92 278.96,-52.97 270.49,-52.55 272.08,-57.92"/>
+<text xml:space="preserve" text-anchor="middle" x="204.35" y="-84.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">next summary</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M142.6,-190C142.6,-190 28,-190 28,-190 22,-190 16,-184 16,-178 16,-178 16,-166 16,-166 16,-160 22,-154 28,-154 28,-154 142.6,-154 142.6,-154 148.6,-154 154.6,-160 154.6,-166 154.6,-166 154.6,-178 154.6,-178 154.6,-184 148.6,-190 142.6,-190"/>
+<text xml:space="preserve" text-anchor="middle" x="85.3" y="-166.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. 12 orders waiting</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M155.1,-172C182.56,-172 214.69,-172 244.54,-172"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="244.21,-174.8 252.21,-172 244.21,-169.2 244.21,-174.8"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M602.55,-190C602.55,-190 478.95,-190 478.95,-190 472.95,-190 466.95,-184 466.95,-178 466.95,-178 466.95,-166 466.95,-166 466.95,-160 472.95,-154 478.95,-154 478.95,-154 602.55,-154 602.55,-154 608.55,-154 614.55,-160 614.55,-166 614.55,-166 614.55,-178 614.55,-178 614.55,-184 608.55,-190 602.55,-190"/>
+<text xml:space="preserve" text-anchor="middle" x="540.75" y="-166.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. pot one plate lower</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M434.41,-172C441.93,-172 449.52,-172 456.99,-172"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="456.86,-174.8 464.86,-172 456.86,-169.2 456.86,-174.8"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M142.6,-52C142.6,-52 28,-52 28,-52 22,-52 16,-46 16,-40 16,-40 16,-28 16,-28 16,-22 22,-16 28,-16 28,-16 142.6,-16 142.6,-16 148.6,-16 154.6,-22 154.6,-28 154.6,-28 154.6,-40 154.6,-40 154.6,-46 148.6,-52 142.6,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="85.3" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. 12 orders waiting</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M155.1,-34C188.09,-34 227.83,-34 262.26,-34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="261.83,-36.8 269.83,-34 261.83,-31.2 261.83,-36.8"/>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M596.55,-52C596.55,-52 484.95,-52 484.95,-52 478.95,-52 472.95,-46 472.95,-40 472.95,-40 472.95,-28 472.95,-28 472.95,-22 478.95,-16 484.95,-16 484.95,-16 596.55,-16 596.55,-16 602.55,-16 608.55,-22 608.55,-28 608.55,-28 608.55,-40 608.55,-40 608.55,-46 602.55,-52 596.55,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="540.75" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. pot as at query 1</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M416.7,-34C431.79,-34 447.76,-34 463.03,-34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="462.91,-36.8 470.91,-34 462.91,-31.2 462.91,-36.8"/>
+</g>
+</g>
+</svg>
