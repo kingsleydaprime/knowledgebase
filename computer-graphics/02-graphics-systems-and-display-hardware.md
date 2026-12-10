@@ -225,6 +225,7 @@ The program only ever draws into the hidden back buffer. The display only ever r
 1. **Mixing up refresh rate and frame rate.** One is the display, the other the program.
 2. **Forgetting bits versus bytes** in frame-buffer sums. 24 bits per pixel is 3 bytes.
 3. **Calling a bitmap a drawing or clipping algorithm.** It is a data representation.
+4. **Mixing up KB and KiB.** A kilobyte (KB) is 1000 bytes; a kibibyte (KiB) is 1024 bytes, because computers count in powers of 2 and $2^{10} = 1024$. So 6,220,800 bytes is 6.2 MB (dividing by 1000 twice) or 5.93 MiB (dividing by 1024 twice): the same memory, two units. This lesson uses 1 MB = 1,000,000 bytes.
 
 ## Check your understanding
 <!-- bite: f25a22c9-33e9-483f-85a7-3a9a47771140 -->
@@ -322,6 +323,24 @@ Work each one out on paper first, then type your answer.
    <details><summary>Answer</summary>
 
    55,296,000, about 55 million. Pixels per frame × refresh rate = 921,600 × 60.
+
+   </details>
+
+4. <!-- q: exact id="337182b3" answer="2359296" accept="2,359,296" -->
+   A 1024 × 768 black-and-white bitmap (1 bit per pixel) takes 98,304 bytes. How many bytes does the same image take as a 24-bit colour pixmap?
+
+   <details><summary>Answer</summary>
+
+   2,359,296 bytes. Each pixel goes from 1 bit to 24 bits (8 each for red, green and blue), so the image is exactly 24 times bigger: 98,304 × 24 = 2,359,296.
+
+   </details>
+
+5. <!-- q: exact id="a8beca38" answer="1024" -->
+   A frame buffer takes 1,048,576 bytes. That is 1048.576 KB. How many KiB is it? (1 KiB = 1024 bytes.)
+
+   <details><summary>Answer</summary>
+
+   1024 KiB. 1,048,576 ÷ 1024 = 1024. It is exactly 1 MiB, but about 1.05 MB: the KiB number is smaller because each KiB holds 24 more bytes than a KB.
 
    </details>
 
