@@ -1,0 +1,76 @@
+<svg role="img" width="263pt" height="586pt"
+ viewBox="0.00 0.00 263.00 586.00" xmlns="http://www.w3.org/2000/svg">
+<title>Blue-green: the old board serves through the view kitchen_board_live; v2 is created, its group starts live, two days are replayed, the drift check passes, one transaction points the view at v2, the tablets reconnect, and the old group and table go a day later</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 568.31)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-568.31 245.1,-568.31 245.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M194.1,-550.31C194.1,-550.31 33,-550.31 33,-550.31 27,-550.31 21,-544.31 21,-538.31 21,-538.31 21,-511.73 21,-511.73 21,-505.73 27,-499.73 33,-499.73 33,-499.73 194.1,-499.73 194.1,-499.73 200.1,-499.73 206.1,-505.73 206.1,-511.73 206.1,-511.73 206.1,-538.31 206.1,-538.31 206.1,-544.31 200.1,-550.31 194.1,-550.31"/>
+<text xml:space="preserve" text-anchor="middle" x="113.55" y="-532.92" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchen_board (old)</text>
+<text xml:space="preserve" text-anchor="middle" x="113.55" y="-519.42" font-family="Helvetica,Arial,sans-serif" font-size="13.00">filled by kitchen&#45;board</text>
+<text xml:space="preserve" text-anchor="middle" x="113.55" y="-505.92" font-family="Helvetica,Arial,sans-serif" font-size="13.00">read via kitchen_board_live</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M200.85,-456.48C200.85,-456.48 26.25,-456.48 26.25,-456.48 20.25,-456.48 14.25,-450.48 14.25,-444.48 14.25,-444.48 14.25,-432.48 14.25,-432.48 14.25,-426.48 20.25,-420.48 26.25,-420.48 26.25,-420.48 200.85,-420.48 200.85,-420.48 206.85,-420.48 212.85,-426.48 212.85,-432.48 212.85,-432.48 212.85,-444.48 212.85,-444.48 212.85,-450.48 206.85,-456.48 200.85,-456.48"/>
+<text xml:space="preserve" text-anchor="middle" x="113.55" y="-432.88" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. CREATE kitchen_board_v2</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M113.55,-499.11C113.55,-488.85 113.55,-476.94 113.55,-466.47"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="116.35,-466.49 113.55,-458.49 110.75,-466.49 116.35,-466.49"/>
+<text xml:space="preserve" text-anchor="middle" x="164.55" y="-473.28" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">kitchen keeps using it</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M189.23,-387.48C189.23,-387.48 37.88,-387.48 37.88,-387.48 31.88,-387.48 25.88,-381.48 25.88,-375.48 25.88,-375.48 25.88,-362.4 25.88,-362.4 25.88,-356.4 31.88,-350.4 37.88,-350.4 37.88,-350.4 189.23,-350.4 189.23,-350.4 195.23,-350.4 201.23,-356.4 201.23,-362.4 201.23,-362.4 201.23,-375.48 201.23,-375.48 201.23,-381.48 195.23,-387.48 189.23,-387.48"/>
+<text xml:space="preserve" text-anchor="middle" x="113.55" y="-370.09" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. group kitchen&#45;board&#45;v2</text>
+<text xml:space="preserve" text-anchor="middle" x="113.55" y="-356.59" font-family="Helvetica,Arial,sans-serif" font-size="13.00">starts live at $</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M113.55,-420.09C113.55,-413.16 113.55,-405.02 113.55,-397.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="116.35,-397.49 113.55,-389.49 110.75,-397.49 116.35,-397.49"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M158.85,-317.4C158.85,-317.4 68.25,-317.4 68.25,-317.4 62.25,-317.4 56.25,-311.4 56.25,-305.4 56.25,-305.4 56.25,-292.32 56.25,-292.32 56.25,-286.32 62.25,-280.32 68.25,-280.32 68.25,-280.32 158.85,-280.32 158.85,-280.32 164.85,-280.32 170.85,-286.32 170.85,-292.32 170.85,-292.32 170.85,-305.4 170.85,-305.4 170.85,-311.4 164.85,-317.4 158.85,-317.4"/>
+<text xml:space="preserve" text-anchor="middle" x="113.55" y="-300.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. replay 2 days</text>
+<text xml:space="preserve" text-anchor="middle" x="113.55" y="-286.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">into v2</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M113.55,-350.05C113.55,-343.07 113.55,-334.91 113.55,-327.22"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="116.35,-327.38 113.55,-319.38 110.75,-327.38 116.35,-327.38"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M152.1,-247.32C152.1,-247.32 75,-247.32 75,-247.32 69,-247.32 63,-241.32 63,-235.32 63,-235.32 63,-222.24 63,-222.24 63,-216.24 69,-210.24 75,-210.24 75,-210.24 152.1,-210.24 152.1,-210.24 158.1,-210.24 164.1,-216.24 164.1,-222.24 164.1,-222.24 164.1,-235.32 164.1,-235.32 164.1,-241.32 158.1,-247.32 152.1,-247.32"/>
+<text xml:space="preserve" text-anchor="middle" x="113.55" y="-229.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4. drift check:</text>
+<text xml:space="preserve" text-anchor="middle" x="113.55" y="-216.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">0 rows</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M113.55,-279.97C113.55,-272.99 113.55,-264.83 113.55,-257.14"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="116.35,-257.3 113.55,-249.3 110.75,-257.3 116.35,-257.3"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M202.35,-177.24C202.35,-177.24 24.75,-177.24 24.75,-177.24 18.75,-177.24 12.75,-171.24 12.75,-165.24 12.75,-165.24 12.75,-152.16 12.75,-152.16 12.75,-146.16 18.75,-140.16 24.75,-140.16 24.75,-140.16 202.35,-140.16 202.35,-140.16 208.35,-140.16 214.35,-146.16 214.35,-152.16 214.35,-152.16 214.35,-165.24 214.35,-165.24 214.35,-171.24 208.35,-177.24 202.35,-177.24"/>
+<text xml:space="preserve" text-anchor="middle" x="113.55" y="-159.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5. BEGIN; DROP VIEW;</text>
+<text xml:space="preserve" text-anchor="middle" x="113.55" y="-146.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">CREATE VIEW ... v2; COMMIT</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M113.55,-209.89C113.55,-202.91 113.55,-194.75 113.55,-187.06"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="116.35,-187.22 113.55,-179.22 110.75,-187.22 116.35,-187.22"/>
+</g>
+<g id="node7" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M174.98,-107.16C174.98,-107.16 52.12,-107.16 52.12,-107.16 46.12,-107.16 40.13,-101.16 40.13,-95.16 40.13,-95.16 40.13,-82.08 40.13,-82.08 40.13,-76.08 46.13,-70.08 52.13,-70.08 52.13,-70.08 174.98,-70.08 174.98,-70.08 180.98,-70.08 186.98,-76.08 186.98,-82.08 186.98,-82.08 186.98,-95.16 186.98,-95.16 186.98,-101.16 180.98,-107.16 174.98,-107.16"/>
+<text xml:space="preserve" text-anchor="middle" x="113.55" y="-89.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">tablets reconnect:</text>
+<text xml:space="preserve" text-anchor="middle" x="113.55" y="-76.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">split to&#45;cook columns</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M113.55,-139.81C113.55,-132.83 113.55,-124.67 113.55,-116.98"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="116.35,-117.14 113.55,-109.14 110.75,-117.14 116.35,-117.14"/>
+</g>
+<g id="node8" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M215.1,-37.08C215.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 215.1,0 215.1,0 221.1,0 227.1,-6 227.1,-12 227.1,-12 227.1,-25.08 227.1,-25.08 227.1,-31.08 221.1,-37.08 215.1,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="113.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">6. a day later: XGROUP DESTROY,</text>
+<text xml:space="preserve" text-anchor="middle" x="113.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">DROP old table</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M113.55,-69.73C113.55,-62.75 113.55,-54.59 113.55,-46.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="116.35,-47.06 113.55,-39.06 110.75,-47.06 116.35,-47.06"/>
+</g>
+</g>
+</svg>

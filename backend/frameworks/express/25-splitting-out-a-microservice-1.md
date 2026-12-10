@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 **A microservice is a separate program, with its own code, its own data and its own deploys, that does one part of a bigger system's job and talks to the other parts only through the network. Splitting one out means taking a job your main app does today and giving it to a new service of its own.** This lesson makes Mama Put two services, and the hard part isn't writing the second one. It's how they talk without becoming one program again, tangled across a network.
 
-This is part 1 of 3. Here we decide whether to split at all, what to split out first, who owns which data, and what the events between the services look like. Part 2 publishes those events reliably with an outbox. Part 3 builds the notifications service that reads them.
+This is part 1 of 4. Here we decide whether to split at all, what to split out first, who owns which data, and what the events between the services look like. Part 2 publishes those events reliably with an outbox. Part 3 builds the notifications service that reads them, and part 4 grows it into a platform for every message.
 
 ## Where we stopped
 <!-- bite: e34e3a71-0f18-415d-9d16-91c0f6a600eb -->
@@ -335,4 +335,4 @@ But nothing publishes those events yet. And the obvious way, save the payment an
 ## About this lesson
 <!-- bite: 5c0a7e6a-2a88-4122-8d97-aa50c092a24d -->
 
-**Level:** Advanced. Lesson 25, part 1 of 3 on splitting out a microservice, in [[backend/frameworks/express/index|Express]]. Covers the real reasons to split a service and the costs, "monolith first", choosing a good first service, a monorepo with npm workspaces, private databases per service, events versus commands, event envelopes, versions and how much data to carry, and keeping personal data out of events. Split from the single "Splitting Out a Microservice" lesson on 2026-12-10.
+**Level:** Advanced. Lesson 25, part 1 of 4 on splitting out a microservice, in [[backend/frameworks/express/index|Express]]. Covers the real reasons to split a service and the costs, "monolith first", choosing a good first service, a monorepo with npm workspaces, private databases per service, events versus commands, event envelopes, versions and how much data to carry, and keeping personal data out of events. Split from the single "Splitting Out a Microservice" lesson on 2026-12-10.

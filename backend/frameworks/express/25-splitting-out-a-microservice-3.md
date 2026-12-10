@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 **A consumer group is a named group of readers sharing one stream. Each message goes to one member of the group, and the group remembers how far it has read, so a reader that was away picks up where it left off.** That's the "events must wait for him" from part 1's picture of the boy who calls names.
 
-This is part 3 of 3. We read the stream with a consumer group, build the notifications service on top of it, see what leaves the API, and test it all.
+This is part 3 of 4. We read the stream with a consumer group, build the notifications service on top of it, see what leaves the API, and test it all.
 
 ## Where we stopped
 <!-- bite: 08731187-c8d6-4563-9755-f59ecc92524a -->
@@ -393,9 +393,9 @@ Try each one before you open the answer.
 
 Mama Put is now two services: the API, which owns orders, payments and customers, and notifications, which owns how and when customers hear from us. They share no tables. The API says what happened, reliably, through the outbox and a stream; notifications listens, at its own pace, and asks the API for details over gRPC.
 
-That gRPC call is the new weak spot. Notifications calls `GetContact` and `GetDish` for every message. What happens when the API is slow, or restarting, or overloaded? Right now, notifications waits, retries in a tight loop, and piles more load onto an API that's already struggling. And anything on the internal network can call `GetContact` and read customers' details. Calling other services *safely* is a skill of its own: deadlines, careful retries, circuit breakers, and proving who's calling.
+But look at what notifications actually does: two messages, worded inside `handlers.ts`, sent by whichever channel the code picked. Mama's new helper wants to change the wording herself, add WhatsApp, stop texts at midnight, cap the lunch specials, and know whether a text really arrived. Each of those is a job the handler shouldn't be doing in code.
 
-**Next:** [[backend/frameworks/express/26-calling-services-safely-1|Calling Other Services Safely 1: Deadlines and Retries]]. Deadlines on every call, retries that back off, and a budget so retries can't pile up.
+**Next:** [[backend/frameworks/express/25-splitting-out-a-microservice-4|Splitting Out a Microservice 4: A Notification Platform]]. Versioned templates, channels per customer, quiet hours, limits, and delivery receipts.
 
 ## Related
 <!-- bite: 23120b5e-915d-4307-8b4a-3e6d8507f97a -->
@@ -407,4 +407,4 @@ That gRPC call is the new weak spot. Notifications calls `GetContact` and `GetDi
 ## About this lesson
 <!-- bite: 729f32f4-8ae4-4a6a-9ee5-391b8d2cd5d0 -->
 
-**Level:** Advanced. Lesson 25, part 3 of 3 on splitting out a microservice, in [[backend/frameworks/express/index|Express]]. Covers Redis Streams consumer groups with `XGROUP`, `XREADGROUP`, `XACK` and `XAUTOCLAIM`, pending messages and dead letters, ignoring unknown events, idempotent handlers, the notifications service fetching fresh details over gRPC, what moved out of the API, and testing handlers, the outbox, the relay, the consumer and the shared contract. Split from the single "Splitting Out a Microservice" lesson on 2026-12-10.
+**Level:** Advanced. Lesson 25, part 3 of 4 on splitting out a microservice, in [[backend/frameworks/express/index|Express]]. Covers Redis Streams consumer groups with `XGROUP`, `XREADGROUP`, `XACK` and `XAUTOCLAIM`, pending messages and dead letters, ignoring unknown events, idempotent handlers, the notifications service fetching fresh details over gRPC, what moved out of the API, and testing handlers, the outbox, the relay, the consumer and the shared contract. Split from the single "Splitting Out a Microservice" lesson on 2026-12-10.

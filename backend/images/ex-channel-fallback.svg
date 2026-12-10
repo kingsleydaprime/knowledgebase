@@ -1,0 +1,48 @@
+<svg role="img" width="672pt" height="149pt"
+ viewBox="0.00 0.00 672.00 149.00" xmlns="http://www.w3.org/2000/svg">
+<title>Ada's urgent order-ready message: sent on WhatsApp, its receipt says failed, so one SMS row is planned; the SMS receipt says delivered; a second failed receipt for WhatsApp plans nothing new</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 130.83)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-130.83 654.15,-130.83 654.15,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M70.35,-77.83C70.35,-77.83 12,-77.83 12,-77.83 6,-77.83 0,-71.83 0,-65.83 0,-65.83 0,-52.75 0,-52.75 0,-46.75 6,-40.75 12,-40.75 12,-40.75 70.35,-40.75 70.35,-40.75 76.35,-40.75 82.35,-46.75 82.35,-52.75 82.35,-52.75 82.35,-65.83 82.35,-65.83 82.35,-71.83 76.35,-77.83 70.35,-77.83"/>
+<text xml:space="preserve" text-anchor="middle" x="41.17" y="-60.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">WhatsApp</text>
+<text xml:space="preserve" text-anchor="middle" x="41.17" y="-46.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sent</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M246.2,-77.83C246.2,-77.83 126.35,-77.83 126.35,-77.83 120.35,-77.83 114.35,-71.83 114.35,-65.83 114.35,-65.83 114.35,-52.75 114.35,-52.75 114.35,-46.75 120.35,-40.75 126.35,-40.75 126.35,-40.75 246.2,-40.75 246.2,-40.75 252.2,-40.75 258.2,-46.75 258.2,-52.75 258.2,-52.75 258.2,-65.83 258.2,-65.83 258.2,-71.83 252.2,-77.83 246.2,-77.83"/>
+<text xml:space="preserve" text-anchor="middle" x="186.27" y="-60.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">receipt: failed</text>
+<text xml:space="preserve" text-anchor="middle" x="186.27" y="-46.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(urgent, so fall back)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M82.8,-59.29C89.65,-59.29 96.98,-59.29 104.44,-59.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="104.43,-62.09 112.43,-59.29 104.43,-56.49 104.43,-62.09"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M448.68,-112.83C448.68,-112.83 322.07,-112.83 322.07,-112.83 316.07,-112.83 310.07,-106.83 310.07,-100.83 310.07,-100.83 310.07,-87.75 310.07,-87.75 310.07,-81.75 316.07,-75.75 322.07,-75.75 322.07,-75.75 448.68,-75.75 448.68,-75.75 454.68,-75.75 460.68,-81.75 460.68,-87.75 460.68,-87.75 460.68,-100.83 460.68,-100.83 460.68,-106.83 454.68,-112.83 448.68,-112.83"/>
+<text xml:space="preserve" text-anchor="middle" x="385.38" y="-95.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SMS row planned</text>
+<text xml:space="preserve" text-anchor="middle" x="385.38" y="-81.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(event, template, sms)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M258.71,-71.98C272.27,-74.38 286.57,-76.92 300.47,-79.39"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="299.68,-82.09 308.04,-80.74 300.65,-76.58 299.68,-82.09"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M468.55,-50.58C468.55,-50.58 302.2,-50.58 302.2,-50.58 296.2,-50.58 290.2,-44.58 290.2,-38.58 290.2,-38.58 290.2,-12 290.2,-12 290.2,-6 296.2,0 302.2,0 302.2,0 468.55,0 468.55,0 474.55,0 480.55,-6 480.55,-12 480.55,-12 480.55,-38.58 480.55,-38.58 480.55,-44.58 474.55,-50.58 468.55,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="385.38" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">second failed receipt</text>
+<text xml:space="preserve" text-anchor="middle" x="385.38" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">for WhatsApp:</text>
+<text xml:space="preserve" text-anchor="middle" x="385.38" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SMS row exists, nothing new</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M258.71,-46.97C265.84,-45.74 273.17,-44.47 280.54,-43.2"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="280.99,-45.97 288.39,-41.85 280.04,-40.45 280.99,-45.97"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M624.15,-112.29C624.15,-112.29 524.55,-112.29 524.55,-112.29 518.55,-112.29 512.55,-106.29 512.55,-100.29 512.55,-100.29 512.55,-88.29 512.55,-88.29 512.55,-82.29 518.55,-76.29 524.55,-76.29 524.55,-76.29 624.15,-76.29 624.15,-76.29 630.15,-76.29 636.15,-82.29 636.15,-88.29 636.15,-88.29 636.15,-100.29 636.15,-100.29 636.15,-106.29 630.15,-112.29 624.15,-112.29"/>
+<text xml:space="preserve" text-anchor="middle" x="574.35" y="-88.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">receipt: delivered</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M461.08,-94.29C474.8,-94.29 489.08,-94.29 502.68,-94.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="502.45,-97.09 510.45,-94.29 502.45,-91.49 502.45,-97.09"/>
+</g>
+</g>
+</svg>

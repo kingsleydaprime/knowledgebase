@@ -1,0 +1,58 @@
+<svg role="img" width="1045pt" height="142pt"
+ viewBox="0.00 0.00 1045.00 142.00" xmlns="http://www.w3.org/2000/svg">
+<title>Partition 2 holds order 42 paid, order 48 paid, order 42 ready; 42's paid event fails; retrying in place keeps order but makes 48 wait; after 5 tries in about 15 s it is dead-lettered and 48 and 42 ready go through; the other 5 partitions never waited</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 123.83)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-123.83 1027.25,-123.83 1027.25,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M173.1,-68.08C173.1,-68.08 12,-68.08 12,-68.08 6,-68.08 0,-62.08 0,-56.08 0,-56.08 0,-43 0,-43 0,-37 6,-31 12,-31 12,-31 173.1,-31 173.1,-31 179.1,-31 185.1,-37 185.1,-43 185.1,-43 185.1,-56.08 185.1,-56.08 185.1,-62.08 179.1,-68.08 173.1,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="92.55" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">partition 2:</text>
+<text xml:space="preserve" text-anchor="middle" x="92.55" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">42 paid | 48 paid | 42 ready</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M381.95,-99.08C381.95,-99.08 229.1,-99.08 229.1,-99.08 223.1,-99.08 217.1,-93.08 217.1,-87.08 217.1,-87.08 217.1,-74 217.1,-74 217.1,-68 223.1,-62 229.1,-62 229.1,-62 381.95,-62 381.95,-62 387.95,-62 393.95,-68 393.95,-74 393.95,-74 393.95,-87.08 393.95,-87.08 393.95,-93.08 387.95,-99.08 381.95,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="305.52" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">42 paid fails</text>
+<text xml:space="preserve" text-anchor="middle" x="305.52" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(retry in place: 1, 2, 4, 8 s)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M185.47,-63.05C192.73,-64.11 200.08,-65.19 207.38,-66.27"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="206.76,-69 215.08,-67.4 207.57,-63.46 206.76,-69"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M367.32,-37.08C367.32,-37.08 243.72,-37.08 243.72,-37.08 237.72,-37.08 231.72,-31.08 231.72,-25.08 231.72,-25.08 231.72,-12 231.72,-12 231.72,-6 237.72,0 243.72,0 243.72,0 367.32,0 367.32,0 373.32,0 379.32,-6 379.32,-12 379.32,-12 379.32,-25.08 379.32,-25.08 379.32,-31.08 373.32,-37.08 367.32,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="305.52" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">partitions 0, 1, 3, 4, 5</text>
+<text xml:space="preserve" text-anchor="middle" x="305.52" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">never waited</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M185.47,-36.03C197.68,-34.24 210.14,-32.41 222.18,-30.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="222.28,-33.45 229.79,-29.52 221.47,-27.91 222.28,-33.45"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M589.3,-99.08C589.3,-99.08 437.95,-99.08 437.95,-99.08 431.95,-99.08 425.95,-93.08 425.95,-87.08 425.95,-87.08 425.95,-74 425.95,-74 425.95,-68 431.95,-62 437.95,-62 437.95,-62 589.3,-62 589.3,-62 595.3,-62 601.3,-68 601.3,-74 601.3,-74 601.3,-87.08 601.3,-87.08 601.3,-93.08 595.3,-99.08 589.3,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="513.62" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">48 paid and 42 ready wait</text>
+<text xml:space="preserve" text-anchor="middle" x="513.62" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(head&#45;of&#45;line blocking)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M394.53,-80.54C401.76,-80.54 409.09,-80.54 416.38,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="416.06,-83.34 424.06,-80.54 416.06,-77.74 416.06,-83.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M840.15,-105.83C840.15,-105.83 645.3,-105.83 645.3,-105.83 639.3,-105.83 633.3,-99.83 633.3,-93.83 633.3,-93.83 633.3,-67.25 633.3,-67.25 633.3,-61.25 639.3,-55.25 645.3,-55.25 645.3,-55.25 840.15,-55.25 840.15,-55.25 846.15,-55.25 852.15,-61.25 852.15,-67.25 852.15,-67.25 852.15,-93.83 852.15,-93.83 852.15,-99.83 846.15,-105.83 840.15,-105.83"/>
+<text xml:space="preserve" text-anchor="middle" x="742.73" y="-88.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5th failure, ~15 s:</text>
+<text xml:space="preserve" text-anchor="middle" x="742.73" y="-74.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">42 paid to mama&#45;put.orders.dead</text>
+<text xml:space="preserve" text-anchor="middle" x="742.73" y="-61.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">alert names order 42</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M601.78,-80.54C608.9,-80.54 616.17,-80.54 623.47,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="623.2,-83.34 631.2,-80.54 623.2,-77.74 623.2,-83.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M997.25,-99.08C997.25,-99.08 896.15,-99.08 896.15,-99.08 890.15,-99.08 884.15,-93.08 884.15,-87.08 884.15,-87.08 884.15,-74 884.15,-74 884.15,-68 890.15,-62 896.15,-62 896.15,-62 997.25,-62 997.25,-62 1003.25,-62 1009.25,-68 1009.25,-74 1009.25,-74 1009.25,-87.08 1009.25,-87.08 1009.25,-93.08 1003.25,-99.08 997.25,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="946.7" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">48 paid, 42 ready</text>
+<text xml:space="preserve" text-anchor="middle" x="946.7" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">handled</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M852.69,-80.54C859.99,-80.54 867.24,-80.54 874.28,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="874.21,-83.34 882.21,-80.54 874.21,-77.74 874.21,-83.34"/>
+</g>
+</g>
+</svg>

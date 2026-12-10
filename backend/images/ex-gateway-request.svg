@@ -1,0 +1,61 @@
+<svg role="img" width="279pt" height="472pt"
+ viewBox="0.00 0.00 279.00 472.00" xmlns="http://www.w3.org/2000/svg">
+<title>Ada's PUT /notifications/preferences: the gateway gives it a request id, deletes the spoofed X-Mama-Put-Service header, applies helmet, CORS, the per-IP limit and the size check, verifies her ES256 token, strips /notifications and proxies with the token unchanged; notifications verifies the token again</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 454.48)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-454.48 260.85,-454.48 260.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M217.73,-436.48C217.73,-436.48 25.12,-436.48 25.12,-436.48 19.12,-436.48 13.13,-430.48 13.13,-424.48 13.13,-424.48 13.13,-397.9 13.13,-397.9 13.13,-391.9 19.13,-385.9 25.13,-385.9 25.13,-385.9 217.73,-385.9 217.73,-385.9 223.73,-385.9 229.73,-391.9 229.73,-397.9 229.73,-397.9 229.73,-424.48 229.73,-424.48 229.73,-430.48 223.73,-436.48 217.73,-436.48"/>
+<text xml:space="preserve" text-anchor="middle" x="121.43" y="-419.09" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada&#39;s phone</text>
+<text xml:space="preserve" text-anchor="middle" x="121.43" y="-405.59" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PUT /notifications/preferences</text>
+<text xml:space="preserve" text-anchor="middle" x="121.43" y="-392.09" font-family="Helvetica,Arial,sans-serif" font-size="13.00">+ X&#45;Mama&#45;Put&#45;Service (spoofed)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M223.35,-353.9C223.35,-353.9 19.5,-353.9 19.5,-353.9 13.5,-353.9 7.5,-347.9 7.5,-341.9 7.5,-341.9 7.5,-328.82 7.5,-328.82 7.5,-322.82 13.5,-316.82 19.5,-316.82 19.5,-316.82 223.35,-316.82 223.35,-316.82 229.35,-316.82 235.35,-322.82 235.35,-328.82 235.35,-328.82 235.35,-341.9 235.35,-341.9 235.35,-347.9 229.35,-353.9 223.35,-353.9"/>
+<text xml:space="preserve" text-anchor="middle" x="121.43" y="-336.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">request id</text>
+<text xml:space="preserve" text-anchor="middle" x="121.43" y="-323.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">delete x&#45;mama&#45;put&#45;*, x&#45;forwarded&#45;*</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M121.43,-385.61C121.43,-378.57 121.43,-370.86 121.43,-363.67"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="124.23,-363.81 121.43,-355.81 118.63,-363.81 124.23,-363.81"/>
+</g>
+<g id="node3" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M230.85,-284.82C230.85,-284.82 12,-284.82 12,-284.82 6,-284.82 0,-278.82 0,-272.82 0,-272.82 0,-259.74 0,-259.74 0,-253.74 6,-247.74 12,-247.74 12,-247.74 230.85,-247.74 230.85,-247.74 236.85,-247.74 242.85,-253.74 242.85,-259.74 242.85,-259.74 242.85,-272.82 242.85,-272.82 242.85,-278.82 236.85,-284.82 230.85,-284.82"/>
+<text xml:space="preserve" text-anchor="middle" x="121.43" y="-267.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">helmet, CORS, 600 per 15 min per IP,</text>
+<text xml:space="preserve" text-anchor="middle" x="121.43" y="-253.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Content&#45;Length &lt;= 2 MB</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M121.43,-316.38C121.43,-309.62 121.43,-301.76 121.43,-294.35"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="124.23,-294.82 121.43,-286.82 118.63,-294.82 124.23,-294.82"/>
+</g>
+<g id="node4" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M186.98,-215.74C186.98,-215.74 55.88,-215.74 55.88,-215.74 49.88,-215.74 43.88,-209.74 43.88,-203.74 43.88,-203.74 43.88,-177.16 43.88,-177.16 43.88,-171.16 49.88,-165.16 55.88,-165.16 55.88,-165.16 186.98,-165.16 186.98,-165.16 192.98,-165.16 198.98,-171.16 198.98,-177.16 198.98,-177.16 198.98,-203.74 198.98,-203.74 198.98,-209.74 192.98,-215.74 186.98,-215.74"/>
+<text xml:space="preserve" text-anchor="middle" x="121.43" y="-198.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">verify ES256 token</text>
+<text xml:space="preserve" text-anchor="middle" x="121.43" y="-184.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">with the API&#39;s JWKS</text>
+<text xml:space="preserve" text-anchor="middle" x="121.43" y="-171.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(can check, can&#39;t sign)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M121.43,-247.41C121.43,-240.81 121.43,-233.09 121.43,-225.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="124.23,-225.64 121.43,-217.64 118.63,-225.64 124.23,-225.64"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M196.73,-133.16C196.73,-133.16 46.12,-133.16 46.12,-133.16 40.12,-133.16 34.13,-127.16 34.13,-121.16 34.13,-121.16 34.13,-94.58 34.13,-94.58 34.13,-88.58 40.13,-82.58 46.13,-82.58 46.13,-82.58 196.73,-82.58 196.73,-82.58 202.73,-82.58 208.73,-88.58 208.73,-94.58 208.73,-94.58 208.73,-121.16 208.73,-121.16 208.73,-127.16 202.73,-133.16 196.73,-133.16"/>
+<text xml:space="preserve" text-anchor="middle" x="121.43" y="-115.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">proxy PUT /preferences</text>
+<text xml:space="preserve" text-anchor="middle" x="121.43" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">token passed unchanged,</text>
+<text xml:space="preserve" text-anchor="middle" x="121.43" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">nothing added</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M121.43,-164.84C121.43,-157.87 121.43,-150.17 121.43,-142.76"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="124.23,-143.12 121.43,-135.12 118.63,-143.13 124.23,-143.12"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M185.48,-50.58C185.48,-50.58 57.38,-50.58 57.38,-50.58 51.38,-50.58 45.38,-44.58 45.38,-38.58 45.38,-38.58 45.38,-12 45.38,-12 45.38,-6 51.38,0 57.38,0 57.38,0 185.48,0 185.48,0 191.48,0 197.48,-6 197.48,-12 197.48,-12 197.48,-38.58 197.48,-38.58 197.48,-44.58 191.48,-50.58 185.48,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="121.43" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">notifications verifies</text>
+<text xml:space="preserve" text-anchor="middle" x="121.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the same token again,</text>
+<text xml:space="preserve" text-anchor="middle" x="121.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">reads Ada&#39;s id from it</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M121.43,-82.26C121.43,-75.29 121.43,-67.59 121.43,-60.18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="124.23,-60.54 121.43,-52.54 118.63,-60.55 124.23,-60.54"/>
+</g>
+</g>
+</svg>

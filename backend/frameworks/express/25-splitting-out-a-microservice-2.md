@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 **An outbox is a table where a service writes the events it wants to publish, in the same database transaction as the change itself. A separate loop, the relay, then publishes them.** Because the change and its event are saved together, they can never disagree.
 
-This is part 2 of 3. We see the gap a crash falls through, close it with an outbox, write the relay, and look back at the gaps from earlier lessons it closes. Part 3 builds the service that reads the events.
+This is part 2 of 4. We see the gap a crash falls through, close it with an outbox, write the relay, and look back at the gaps from earlier lessons it closes. Part 3 builds the service that reads the events.
 
 ## Where we stopped
 <!-- bite: 6fb56e0e-b3dc-4f29-bb04-8d22ac45da55 -->
@@ -298,4 +298,4 @@ But nobody is listening yet. And whoever listens must cope with the same event t
 ## About this lesson
 <!-- bite: 14d16073-3b5a-4dcb-8853-d645db699218 -->
 
-**Level:** Advanced. Lesson 25, part 2 of 3 on splitting out a microservice, in [[backend/frameworks/express/index|Express]]. Covers why save-then-publish loses events, the outbox pattern written in the same transaction as the change, a relay with `FOR UPDATE SKIP LOCKED` and `XADD` with trimming, at-least-once delivery and event ids, and the gaps from lessons 17, 18 and 20 it closes. Split from the single "Splitting Out a Microservice" lesson on 2026-12-10.
+**Level:** Advanced. Lesson 25, part 2 of 4 on splitting out a microservice, in [[backend/frameworks/express/index|Express]]. Covers why save-then-publish loses events, the outbox pattern written in the same transaction as the change, a relay with `FOR UPDATE SKIP LOCKED` and `XADD` with trimming, at-least-once delivery and event ids, and the gaps from lessons 17, 18 and 20 it closes. Split from the single "Splitting Out a Microservice" lesson on 2026-12-10.

@@ -1,0 +1,57 @@
+<svg role="img" width="252pt" height="433pt"
+ viewBox="0.00 0.00 252.00 433.00" xmlns="http://www.w3.org/2000/svg">
+<title>Ada's bad Friday: attempt 1 accepted as ok-881 and rejected at 12:03; attempt 2 accepted as ok-905 with a deadline of 12:13; nothing comes; the sweep finds the last attempt past its deadline, so the saga compensates: cancel ok-905, release the order, refund, publish order.cancelled; then it is cancelled</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 415.15)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-415.15 233.85,-415.15 233.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M158.1,-397.15C158.1,-397.15 57.75,-397.15 57.75,-397.15 51.75,-397.15 45.75,-391.15 45.75,-385.15 45.75,-385.15 45.75,-372.07 45.75,-372.07 45.75,-366.07 51.75,-360.07 57.75,-360.07 57.75,-360.07 158.1,-360.07 158.1,-360.07 164.1,-360.07 170.1,-366.07 170.1,-372.07 170.1,-372.07 170.1,-385.15 170.1,-385.15 170.1,-391.15 164.1,-397.15 158.1,-397.15"/>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-379.76" font-family="Helvetica,Arial,sans-serif" font-size="13.00">12:00 attempt 1</text>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-366.26" font-family="Helvetica,Arial,sans-serif" font-size="13.00">accepted: ok&#45;881</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M203.85,-328.07C203.85,-328.07 12,-328.07 12,-328.07 6,-328.07 0,-322.07 0,-316.07 0,-316.07 0,-302.99 0,-302.99 0,-296.99 6,-290.99 12,-290.99 12,-290.99 203.85,-290.99 203.85,-290.99 209.85,-290.99 215.85,-296.99 215.85,-302.99 215.85,-302.99 215.85,-316.07 215.85,-316.07 215.85,-322.07 209.85,-328.07 203.85,-328.07"/>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-310.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">12:03 rejected: no riders</text>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-297.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cancel ok&#45;881, request attempt 2</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M107.93,-359.63C107.93,-352.87 107.93,-345.01 107.93,-337.6"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="110.73,-338.07 107.93,-330.07 105.13,-338.07 110.73,-338.07"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M187.35,-258.99C187.35,-258.99 28.5,-258.99 28.5,-258.99 22.5,-258.99 16.5,-252.99 16.5,-246.99 16.5,-246.99 16.5,-233.91 16.5,-233.91 16.5,-227.91 22.5,-221.91 28.5,-221.91 28.5,-221.91 187.35,-221.91 187.35,-221.91 193.35,-221.91 199.35,-227.91 199.35,-233.91 199.35,-233.91 199.35,-246.99 199.35,-246.99 199.35,-252.99 193.35,-258.99 187.35,-258.99"/>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-241.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">attempt 2 accepted: ok&#45;905</text>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-228.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">deadline 12:13</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M107.93,-290.55C107.93,-283.79 107.93,-275.93 107.93,-268.52"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="110.73,-268.99 107.93,-260.99 105.13,-268.99 110.73,-268.99"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M201.22,-189.91C201.22,-189.91 14.63,-189.91 14.63,-189.91 8.63,-189.91 2.63,-183.91 2.63,-177.91 2.63,-177.91 2.63,-164.83 2.63,-164.83 2.63,-158.83 8.63,-152.83 14.63,-152.83 14.63,-152.83 201.22,-152.83 201.22,-152.83 207.22,-152.83 213.22,-158.83 213.22,-164.83 213.22,-164.83 213.22,-177.91 213.22,-177.91 213.22,-183.91 207.22,-189.91 201.22,-189.91"/>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-172.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">~12:13 sweep: deadline passed</text>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-159.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">on the last attempt</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M107.93,-221.47C107.93,-214.71 107.93,-206.85 107.93,-199.44"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="110.73,-199.91 107.93,-191.91 105.13,-199.91 110.73,-199.91"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M198.6,-120.83C198.6,-120.83 17.25,-120.83 17.25,-120.83 11.25,-120.83 5.25,-114.83 5.25,-108.83 5.25,-108.83 5.25,-80 5.25,-80 5.25,-74 11.25,-68 17.25,-68 17.25,-68 198.6,-68 198.6,-68 204.6,-68 210.6,-74 210.6,-80 210.6,-80 210.6,-108.83 210.6,-108.83 210.6,-114.83 204.6,-120.83 198.6,-120.83"/>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-103.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">compensating:</text>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-89.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cancel ok&#45;905, release order,</text>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-76.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">refund ₦4,500, order.cancelled</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M107.93,-152.23C107.93,-145.71 107.93,-138.11 107.93,-130.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="110.73,-130.84 107.93,-122.84 105.13,-130.84 110.73,-130.84"/>
+</g>
+<g id="node6" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M162.23,-36C162.23,-36 53.62,-36 53.62,-36 47.62,-36 41.63,-30 41.63,-24 41.63,-24 41.63,-12 41.63,-12 41.63,-6 47.63,0 53.63,0 53.63,0 162.23,0 162.23,0 168.23,0 174.23,-6 174.23,-12 174.23,-12 174.23,-24 174.23,-24 174.23,-30 168.23,-36 162.23,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">all done: cancelled</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M107.93,-67.39C107.93,-60.36 107.93,-52.74 107.93,-45.67"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="110.73,-46 107.93,-38 105.13,-46 110.73,-46"/>
+</g>
+</g>
+</svg>

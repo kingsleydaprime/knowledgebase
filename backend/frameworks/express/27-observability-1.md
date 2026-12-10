@@ -9,7 +9,7 @@ Mama Put is now three processes, two Redis servers and a stream. When Bayo phone
 ## Before you start
 <!-- bite: 6ac7397c-648e-41bc-9070-da542ec37dc2 -->
 
-You should have both services and the safe calls between them from [[backend/frameworks/express/26-calling-services-safely-3|Calling Other Services Safely 3]].
+You should have both services and the safe calls between them from [[backend/frameworks/express/26-calling-services-safely-3|Calling Other Services Safely 3]], and the gateway, the delivery saga and the kitchen board up to [[backend/frameworks/express/26-cqrs-2|CQRS 2]].
 
 After this lesson you will be able to:
 
@@ -332,7 +332,7 @@ But logs answer questions about one event. "How many payments failed in the last
 
 - [[backend/frameworks/express/07-errors-2|Errors and Structured Responses 2]]: where the request id started
 - [[backend/08-cross-cutting/index|Cross-cutting Concerns]]: logging, metrics and tracing in any framework
-- [[backend/frameworks/express/26-calling-services-safely-3|Previous: Calling Other Services Safely 3]]
+- [[backend/frameworks/express/26-cqrs-2|Previous: CQRS 2]]
 
 ## About this lesson
 <!-- bite: 332b2ba9-8abc-478a-bd82-3d9909d16611 -->

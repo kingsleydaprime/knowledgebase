@@ -316,9 +316,9 @@ Try each one before you open the answer.
 
 Mama Put's services now call each other the way good neighbours borrow sugar: they ask briefly, don't keep knocking when nobody answers, manage without when they can, and always say who they are.
 
-But look at the last few lessons' "Done when" lines: "watch the logs", "the logs show", "check the breaker opened". Right now, the logs are `console.log` lines in three terminals, each service's separate, with no way to follow one customer's order from the webhook, through the outbox and the stream, into notifications and back to the API over gRPC. When something goes wrong at lunch, how would you even find out, let alone find *where*? That's observability: logs you can search, metrics you can graph and alert on, and traces that follow one request across every service.
+Inside, that is. From the outside, Mama Put now has two front doors: the API, and notifications, whose new preference, receipt and template routes the outside world has to reach. Two hosts for the phone app, CORS set up twice, rate limits counted twice, and a service written for the internal network suddenly facing the internet.
 
-**Next:** [[backend/frameworks/express/27-observability-1|Observability 1: Logs You Can Search]]. Structured logs in every service, with one id that follows a request across all of them.
+**Next:** [[backend/frameworks/express/26-api-gateway|API Gateway: One Front Door]]. One gateway in front of both services, the jobs every request needs done once, and a login check that can't make logins.
 
 ## Related
 <!-- bite: e61edf82-7399-45fa-96c7-e07eebdff5e1 -->

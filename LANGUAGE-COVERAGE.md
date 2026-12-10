@@ -10,9 +10,9 @@
 
 <!-- COVERAGE:START -->
 
-**41 of 719 single-language lessons have a companion.**
+**41 of 727 single-language lessons have a companion.**
 
-By area: backend 300 · dsa 67 · machine-learning 43 · game-development 41 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · programming-language-theory 2 · research 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1
+By area: backend 308 · dsa 67 · machine-learning 43 · game-development 41 · frontend 37 · mathematics 34 · how-computers-work 33 · cybersecurity 15 · ai-engineering 15 · build-your-own-shit 13 · operations-research 12 · architecture 9 · os 9 · computer-architecture 9 · computer-graphics 9 · concepts 8 · devops 7 · databases 7 · programming-fundamentals 7 · artificial-intelligence 6 · web3 5 · data-science 4 · mobile 4 · tools 4 · networking 3 · compilers 3 · digital-signal-processing 3 · desktop 2 · programming-language-theory 2 · research 2 · ai-automation 1 · control-theory 1 · data-engineering 1 · hardware 1 · how computers work.md 1 · information-theory 1
 
 | Priority | Lesson | Written in | Companion |
 |---|---|---|---|
@@ -320,12 +320,20 @@ By area: backend 300 · dsa 67 · machine-learning 43 · game-development 41 · 
 | other | [[backend/frameworks/express/24-mcp-in-production-1\|backend/frameworks/express/24-mcp-in-production-1]] | TS/JS | — |
 | other | [[backend/frameworks/express/24-mcp-in-production-2\|backend/frameworks/express/24-mcp-in-production-2]] | TS/JS | — |
 | other | [[backend/frameworks/express/24-mcp-in-production-3\|backend/frameworks/express/24-mcp-in-production-3]] | TS/JS | — |
+| other | [[backend/frameworks/express/25-message-brokers-1\|backend/frameworks/express/25-message-brokers-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/25-message-brokers-2\|backend/frameworks/express/25-message-brokers-2]] | TS/JS | — |
 | other | [[backend/frameworks/express/25-splitting-out-a-microservice-1\|backend/frameworks/express/25-splitting-out-a-microservice-1]] | TS/JS | — |
 | other | [[backend/frameworks/express/25-splitting-out-a-microservice-2\|backend/frameworks/express/25-splitting-out-a-microservice-2]] | TS/JS | — |
 | other | [[backend/frameworks/express/25-splitting-out-a-microservice-3\|backend/frameworks/express/25-splitting-out-a-microservice-3]] | TS/JS | — |
+| other | [[backend/frameworks/express/25-splitting-out-a-microservice-4\|backend/frameworks/express/25-splitting-out-a-microservice-4]] | TS/JS | — |
+| other | [[backend/frameworks/express/26-api-gateway\|backend/frameworks/express/26-api-gateway]] | TS/JS | — |
 | other | [[backend/frameworks/express/26-calling-services-safely-1\|backend/frameworks/express/26-calling-services-safely-1]] | TS/JS | — |
 | other | [[backend/frameworks/express/26-calling-services-safely-2\|backend/frameworks/express/26-calling-services-safely-2]] | TS/JS | — |
 | other | [[backend/frameworks/express/26-calling-services-safely-3\|backend/frameworks/express/26-calling-services-safely-3]] | TS/JS | — |
+| other | [[backend/frameworks/express/26-cqrs-1\|backend/frameworks/express/26-cqrs-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/26-cqrs-2\|backend/frameworks/express/26-cqrs-2]] | TS/JS | — |
+| other | [[backend/frameworks/express/26-sagas-1\|backend/frameworks/express/26-sagas-1]] | TS/JS | — |
+| other | [[backend/frameworks/express/26-sagas-2\|backend/frameworks/express/26-sagas-2]] | TS/JS | — |
 | other | [[backend/frameworks/express/27-observability-1\|backend/frameworks/express/27-observability-1]] | TS/JS | — |
 | other | [[backend/frameworks/express/27-observability-2\|backend/frameworks/express/27-observability-2]] | TS/JS | — |
 | other | [[backend/frameworks/express/27-observability-3\|backend/frameworks/express/27-observability-3]] | TS/JS | — |

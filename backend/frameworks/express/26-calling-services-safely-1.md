@@ -9,7 +9,7 @@ Notifications now calls the API for every message it sends. So what happens to n
 ## Before you start
 <!-- bite: 10f525b5-03d4-4f64-a336-8c85f49478ab -->
 
-You should have the two services from [[backend/frameworks/express/25-splitting-out-a-microservice-3|Splitting Out a Microservice 3]], with notifications calling the API's `GetContact` and `GetDish` over gRPC.
+You should have the two services from [[backend/frameworks/express/25-splitting-out-a-microservice-3|Splitting Out a Microservice 3]] and [[backend/frameworks/express/25-splitting-out-a-microservice-4|4]], with notifications calling the API's `GetContact` and `GetDish` over gRPC, and the `bus/` interface from [[backend/frameworks/express/25-message-brokers-2|Message Brokers 2]].
 
 After this lesson you will be able to:
 
@@ -276,7 +276,7 @@ But when the API is down for minutes, not milliseconds, every call still waits i
 
 - [[backend/frameworks/express/22-grpc-2|gRPC 2]]: deadlines and status codes, where they started
 - [[backend/frameworks/express/15-idempotency-1|Idempotency 1]]: what makes a retry of a write safe
-- [[backend/frameworks/express/25-splitting-out-a-microservice-3|Previous: Splitting Out a Microservice 3]]
+- [[backend/frameworks/express/25-message-brokers-2|Previous: Message Brokers 2]]
 
 ## About this lesson
 <!-- bite: d156d301-3284-47f1-8556-97cd2ee84f81 -->

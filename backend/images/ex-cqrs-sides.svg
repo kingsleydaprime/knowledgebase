@@ -1,0 +1,65 @@
+<svg role="img" width="354pt" height="493pt"
+ viewBox="0.00 0.00 354.00 493.00" xmlns="http://www.w3.org/2000/svg">
+<title>Write side: orders, Paystack, the ready button and the saga change orders, payments and delivery_sagas and write events to the outbox; the relay puts them on events:orders; read side: the projector fills kitchen_board, and the tablets read only that, one indexed query, no joins</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 474.9)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-474.9 336,-474.9 336,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#9ca3af" points="31,-290.24 31,-448.9 287,-448.9 287,-290.24 31,-290.24"/>
+<text xml:space="preserve" text-anchor="middle" x="159" y="-431.6" font-family="Helvetica,Arial,sans-serif" font-size="14.00">write side: keeps the rules</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#9ca3af" points="8,-8 8,-222.24 310,-222.24 310,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="159" y="-204.94" font-family="Helvetica,Arial,sans-serif" font-size="14.00">read side: shaped for one screen</text>
+</g>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M266.93,-417.9C266.93,-417.9 51.07,-417.9 51.07,-417.9 45.07,-417.9 39.08,-411.9 39.08,-405.9 39.08,-405.9 39.08,-392.82 39.08,-392.82 39.08,-386.82 45.08,-380.82 51.08,-380.82 51.08,-380.82 266.93,-380.82 266.93,-380.82 272.93,-380.82 278.93,-386.82 278.93,-392.82 278.93,-392.82 278.93,-405.9 278.93,-405.9 278.93,-411.9 272.93,-417.9 266.93,-417.9"/>
+<text xml:space="preserve" text-anchor="middle" x="159" y="-400.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST /v2/orders, Paystack webhook,</text>
+<text xml:space="preserve" text-anchor="middle" x="159" y="-387.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ready button, delivery saga</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M229.43,-348.82C229.43,-348.82 88.57,-348.82 88.57,-348.82 82.57,-348.82 76.58,-342.82 76.58,-336.82 76.58,-336.82 76.58,-310.24 76.58,-310.24 76.58,-304.24 82.58,-298.24 88.58,-298.24 88.58,-298.24 229.43,-298.24 229.43,-298.24 235.43,-298.24 241.43,-304.24 241.43,-310.24 241.43,-310.24 241.43,-336.82 241.43,-336.82 241.43,-342.82 235.43,-348.82 229.43,-348.82"/>
+<text xml:space="preserve" text-anchor="middle" x="159" y="-331.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders, payments,</text>
+<text xml:space="preserve" text-anchor="middle" x="159" y="-317.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">delivery_sagas + outbox</text>
+<text xml:space="preserve" text-anchor="middle" x="159" y="-304.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(one transaction)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M159,-380.49C159,-373.89 159,-366.17 159,-358.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="161.8,-358.72 159,-350.72 156.2,-358.72 161.8,-358.72"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M221.93,-266.24C221.93,-266.24 96.07,-266.24 96.07,-266.24 90.07,-266.24 84.08,-260.24 84.08,-254.24 84.08,-254.24 84.08,-242.24 84.08,-242.24 84.08,-236.24 90.08,-230.24 96.08,-230.24 96.08,-230.24 221.93,-230.24 221.93,-230.24 227.93,-230.24 233.93,-236.24 233.93,-242.24 233.93,-242.24 233.93,-254.24 233.93,-254.24 233.93,-260.24 227.93,-266.24 221.93,-266.24"/>
+<text xml:space="preserve" text-anchor="middle" x="159" y="-242.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">relay → events:orders</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M159,-297.72C159,-290.75 159,-283.15 159,-276.07"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="161.8,-276.37 159,-268.37 156.2,-276.37 161.8,-276.37"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M226.8,-191.24C226.8,-191.24 91.2,-191.24 91.2,-191.24 85.2,-191.24 79.2,-185.24 79.2,-179.24 79.2,-179.24 79.2,-166.16 79.2,-166.16 79.2,-160.16 85.2,-154.16 91.2,-154.16 91.2,-154.16 226.8,-154.16 226.8,-154.16 232.8,-154.16 238.8,-160.16 238.8,-166.16 238.8,-166.16 238.8,-179.24 238.8,-179.24 238.8,-185.24 232.8,-191.24 226.8,-191.24"/>
+<text xml:space="preserve" text-anchor="middle" x="159" y="-173.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchen&#45;board projector</text>
+<text xml:space="preserve" text-anchor="middle" x="159" y="-160.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">newer version wins</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M159,-229.81C159,-221.21 159,-210.64 159,-200.99"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="161.8,-201.28 159,-193.28 156.2,-201.28 161.8,-201.28"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M208.05,-122.16C208.05,-122.16 109.95,-122.16 109.95,-122.16 103.95,-122.16 97.95,-116.16 97.95,-110.16 97.95,-110.16 97.95,-97.08 97.95,-97.08 97.95,-91.08 103.95,-85.08 109.95,-85.08 109.95,-85.08 208.05,-85.08 208.05,-85.08 214.05,-85.08 220.05,-91.08 220.05,-97.08 220.05,-97.08 220.05,-110.16 220.05,-110.16 220.05,-116.16 214.05,-122.16 208.05,-122.16"/>
+<text xml:space="preserve" text-anchor="middle" x="159" y="-104.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchen_board</text>
+<text xml:space="preserve" text-anchor="middle" x="159" y="-91.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one row per card</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M159,-153.72C159,-146.96 159,-139.1 159,-131.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="161.8,-132.16 159,-124.16 156.2,-132.16 161.8,-132.16"/>
+</g>
+<g id="node6" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M289.8,-53.08C289.8,-53.08 28.2,-53.08 28.2,-53.08 22.2,-53.08 16.2,-47.08 16.2,-41.08 16.2,-41.08 16.2,-28 16.2,-28 16.2,-22 22.2,-16 28.2,-16 28.2,-16 289.8,-16 289.8,-16 295.8,-16 301.8,-22 301.8,-28 301.8,-28 301.8,-41.08 301.8,-41.08 301.8,-47.08 295.8,-53.08 289.8,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="159" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchen tablets</text>
+<text xml:space="preserve" text-anchor="middle" x="159" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SELECT ... WHERE board_column &lt;&gt; &#39;gone&#39;</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M159,-84.64C159,-77.88 159,-70.02 159,-62.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="161.8,-63.08 159,-55.08 156.2,-63.08 161.8,-63.08"/>
+</g>
+</g>
+</svg>

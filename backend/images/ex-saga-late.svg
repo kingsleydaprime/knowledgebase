@@ -1,0 +1,43 @@
+<svg role="img" width="718pt" height="169pt"
+ viewBox="0.00 0.00 718.00 169.00" xmlns="http://www.w3.org/2000/svg">
+<title>Three late answers: ok-881, abandoned at its timeout, confirms during attempt 2, but its cancel was queued then, so nothing new; ok-905 confirms after cancellation, and its cancel was queued at 12:13, so nothing new; ok-990 is accepted for attempt 1 after the saga moved on with no booking to abandon, so its cancel is queued now</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 151.16)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-151.16 699.73,-151.16 699.73,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M424.23,-133.16C424.23,-133.16 245.88,-133.16 245.88,-133.16 239.88,-133.16 233.88,-127.16 233.88,-121.16 233.88,-121.16 233.88,-94.58 233.88,-94.58 233.88,-88.58 239.88,-82.58 245.88,-82.58 245.88,-82.58 424.23,-82.58 424.23,-82.58 430.23,-82.58 436.23,-88.58 436.23,-94.58 436.23,-94.58 436.23,-121.16 436.23,-121.16 436.23,-127.16 430.23,-133.16 424.23,-133.16"/>
+<text xml:space="preserve" text-anchor="middle" x="335.05" y="-115.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">rule: a booking we aren&#39;t using</text>
+<text xml:space="preserve" text-anchor="middle" x="335.05" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">is accepted or confirmed →</text>
+<text xml:space="preserve" text-anchor="middle" x="335.05" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">make sure it&#39;s cancelled</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M182.1,-50.58C182.1,-50.58 12,-50.58 12,-50.58 6,-50.58 0,-44.58 0,-38.58 0,-38.58 0,-12 0,-12 0,-6 6,0 12,0 12,0 182.1,0 182.1,0 188.1,0 194.1,-6 194.1,-12 194.1,-12 194.1,-38.58 194.1,-38.58 194.1,-44.58 188.1,-50.58 182.1,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="97.05" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ok&#45;881 confirms in attempt 2</text>
+<text xml:space="preserve" text-anchor="middle" x="97.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cancel&#45;booking:ok&#45;881 exists</text>
+<text xml:space="preserve" text-anchor="middle" x="97.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">nothing new</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M261.7,-82.04C235.69,-73.23 206.24,-63.26 179.52,-54.21"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="180.48,-51.58 172,-51.67 178.68,-56.88 180.48,-51.58"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M439.23,-50.58C439.23,-50.58 230.88,-50.58 230.88,-50.58 224.88,-50.58 218.88,-44.58 218.88,-38.58 218.88,-38.58 218.88,-12 218.88,-12 218.88,-6 224.88,0 230.88,0 230.88,0 439.23,0 439.23,0 445.23,0 451.23,-6 451.23,-12 451.23,-12 451.23,-38.58 451.23,-38.58 451.23,-44.58 445.23,-50.58 439.23,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="335.05" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ok&#45;905 confirms at 12:15, cancelled</text>
+<text xml:space="preserve" text-anchor="middle" x="335.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cancel&#45;booking:ok&#45;905 exists</text>
+<text xml:space="preserve" text-anchor="middle" x="335.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">nothing new, logged</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M335.05,-82.26C335.05,-75.29 335.05,-67.59 335.05,-60.18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="337.85,-60.54 335.05,-52.54 332.25,-60.55 337.85,-60.54"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M669.72,-50.58C669.72,-50.58 488.37,-50.58 488.37,-50.58 482.37,-50.58 476.37,-44.58 476.37,-38.58 476.37,-38.58 476.37,-12 476.37,-12 476.37,-6 482.37,0 488.37,0 488.37,0 669.72,0 669.72,0 675.72,0 681.72,-6 681.72,-12 681.72,-12 681.72,-38.58 681.72,-38.58 681.72,-44.58 675.72,-50.58 669.72,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="579.05" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ok&#45;990 accepted for attempt 1</text>
+<text xml:space="preserve" text-anchor="middle" x="579.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">never cancelled</text>
+<text xml:space="preserve" text-anchor="middle" x="579.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cancel&#45;booking:ok&#45;990 queued</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M410.25,-82.04C437.04,-73.19 467.37,-63.17 494.86,-54.09"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="495.52,-56.82 502.24,-51.66 493.77,-51.51 495.52,-56.82"/>
+</g>
+</g>
+</svg>

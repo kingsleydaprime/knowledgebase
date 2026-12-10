@@ -2181,6 +2181,610 @@ def phone_gap():
       a -> g -> h -> s -> r;""")
 
 
+
+# ---------------------------------------------------------------- 25 splitting out 4: notification platform (added 2026-12-10)
+
+QUIET_START, QUIET_END = 21, 7
+
+
+def send_after(category, day, hour, minute=0):
+    """Lagos day number and time in; (day, hour, minute) the message may go out. Mirrors sendAfter()."""
+    if category == 'urgent':
+        return (day, hour, minute)
+    if hour >= QUIET_START:
+        return (day + 1, QUIET_END, 0)
+    if hour < QUIET_END:
+        return (day, QUIET_END, 0)
+    return (day, hour, minute)
+
+
+def quiet_hours():
+    assert send_after('normal', 1, 22, 30) == (2, 7, 0)       # held until 07:00 next day
+    assert send_after('normal', 1, 6, 59) == (1, 7, 0)        # one minute
+    assert send_after('normal', 1, 7, 0) == (1, 7, 0)         # 07:00 is not quiet
+    assert send_after('urgent', 1, 23, 0) == (1, 23, 0)       # urgent goes
+    assert send_after('marketing', 1, 20, 50) == (1, 20, 50)  # quiet starts at 21:00
+    assert send_after('normal', 2, 23, 15) == (3, 7, 0)       # quiz 1
+    graph('quiet-hours', 'Quiet hours from 21:00 to 07:00 Lagos: normal at 22:30 is held until 07:00 the next day; at 06:59 '
+          'it waits until 07:00; at 07:00 it goes; urgent at 23:00 goes; marketing at 20:50 goes', f"""
+      rule [label="quiet hours\\n21:00 to 07:00 Lagos\\nonly urgent messages go", fillcolor="{FILL['cache']}"];
+      a [label="normal, 22:30\\nheld until 07:00 next day", fillcolor="{FILL['bad']}"];
+      b [label="normal, 06:59\\nwaits until 07:00"];
+      c [label="normal, 07:00\\ngoes now", fillcolor="{FILL['ok']}"];
+      d [label="urgent (ready), 23:00\\ngoes now", fillcolor="{FILL['ok']}"];
+      e [label="marketing, 20:50\\ngoes now (before 21:00)", fillcolor="{FILL['ok']}"];
+      rule -> a; rule -> b; rule -> c; rule -> d; rule -> e;""", rankdir='TB')
+
+
+def marketing_ok(sent_days, day):
+    """sent_days: December dates already sent. 1 a day, 3 in the 7 days before `day` (rolling)."""
+    today = sum(1 for d in sent_days if d == day)
+    week = sum(1 for d in sent_days if day - 7 < d <= day)
+    return today < 1 and week < 3
+
+
+def marketing_limit():
+    bayo = []
+    for d in (7, 9, 10):
+        assert marketing_ok(bayo, d)
+        bayo.append(d)
+    assert not marketing_ok(bayo, 11)                 # Mon 7, Wed 9, Thu 10 inside: 3
+    assert marketing_ok(bayo, 15)                     # window starts Tue 8: Wed 9, Thu 10 = 2
+    kemi = [3, 5, 6]                                  # quiz 3
+    assert marketing_ok(kemi, 11) and not marketing_ok(kemi, 6) and not marketing_ok(kemi, 7) \
+        and not marketing_ok(kemi, 8)
+    graph('marketing-limit', "Bayo's marketing week, 1 a day and 3 in any 7 days: Monday 7, Wednesday 9 and Thursday 10 "
+          'December are sent; Friday 11 is refused with 3 in the window; Tuesday 15 is sent, with only 2 in the window', f"""
+      m7 [label="Mon 7\\nsent", fillcolor="{FILL['ok']}"]; w9 [label="Wed 9\\nsent", fillcolor="{FILL['ok']}"];
+      t10 [label="Thu 10\\nsent", fillcolor="{FILL['ok']}"];
+      f11 [label="Fri 11\\nlast 7 days: 7, 9, 10 = 3\\nrefused: marketing-limit", fillcolor="{FILL['bad']}"];
+      t15 [label="Tue 15\\nlast 7 days: 9, 10 = 2\\nsent", fillcolor="{FILL['ok']}"];
+      m7 -> w9 -> t10 -> f11 -> t15;""")
+
+
+def fallback_run(channels, category, receipts):
+    """receipts: list of (channel, status). Returns rows planned, by channel, in order."""
+    rows = {channels[0]: 'sent'}
+    order = [channels[0]]
+    for ch, status in receipts:
+        if rows.get(ch) != 'sent':
+            continue                                   # forward only
+        rows[ch] = status
+        if status == 'failed' and category == 'urgent':
+            i = channels.index(ch)
+            if i + 1 < len(channels) and channels[i + 1] not in rows:
+                rows[channels[i + 1]] = 'sent'
+                order.append(channels[i + 1])
+    return order, rows
+
+
+def channel_fallback():
+    order, rows = fallback_run(['whatsapp', 'sms'], 'urgent',
+                               [('whatsapp', 'failed'), ('sms', 'delivered'), ('whatsapp', 'failed')])
+    assert order == ['whatsapp', 'sms'] and rows == {'whatsapp': 'failed', 'sms': 'delivered'}
+    order, _ = fallback_run(['whatsapp', 'sms'], 'normal', [('whatsapp', 'failed')])
+    assert order == ['whatsapp']                       # normal messages don't fall back
+    graph('channel-fallback', "Ada's urgent order-ready message: sent on WhatsApp, its receipt says failed, so one SMS row "
+          'is planned; the SMS receipt says delivered; a second failed receipt for WhatsApp plans nothing new', f"""
+      w [label="WhatsApp\\nsent", fillcolor="{FILL['svc']}"];
+      wf [label="receipt: failed\\n(urgent, so fall back)", fillcolor="{FILL['bad']}"];
+      s [label="SMS row planned\\n(event, template, sms)"]; sd [label="receipt: delivered", fillcolor="{FILL['ok']}"];
+      again [label="second failed receipt\\nfor WhatsApp:\\nSMS row exists, nothing new"];
+      w -> wf -> s -> sd; wf -> again [style=dashed];""")
+
+
+# ---------------------------------------------------------------- 25 message brokers 1: RabbitMQ (added 2026-12-10)
+
+def topic_match(pattern, key):
+    """RabbitMQ topic binding with * only (one word)."""
+    p, k = pattern.split('.'), key.split('.')
+    return len(p) == len(k) and all(a == '*' or a == b for a, b in zip(p, k))
+
+
+BINDINGS = {'notifications.events': ['order.*', 'promotion.*'], 'api.partner-webhooks': ['order.ready']}
+
+
+def route(key):
+    return sorted(q for q, pats in BINDINGS.items() if any(topic_match(pt, key) for pt in pats))
+
+
+RETRY_DELAYS = [10, 60, 300]
+
+
+def retry_times(fail_until, permanent=False):
+    """Attempt times (s) and where the message ends. fail_until: attempts that fail (all fail if None)."""
+    t, times = 0, []
+    for attempt in range(1, len(RETRY_DELAYS) + 2):
+        times.append(t)
+        failed = fail_until is None or attempt <= fail_until
+        if not failed:
+            return times, 'handled'
+        if permanent:
+            return times, 'dead'
+        if attempt == len(RETRY_DELAYS) + 1:
+            return times, 'dead'
+        t += RETRY_DELAYS[attempt - 1]
+
+
+def rabbit_layout():
+    assert route('order.ready') == ['api.partner-webhooks', 'notifications.events']
+    assert route('order.paid') == ['notifications.events'] and route('promotion.published') == ['notifications.events']
+    # retrying through the exchange would hand order.ready to partner-webhooks again; sendToQueue doesn't
+    assert len(route('order.ready')) == 2
+    graph('rabbit-layout', 'Mama Put on RabbitMQ: the relay publishes to the topic exchange; notifications.events gets order.* '
+          'and promotion.*, api.partner-webhooks only order.ready; a failed message goes to retry.10s, .60s, .300s and back '
+          'to its own queue, and after the last try, or at once if permanent, to .dead', f"""
+      relay [label="outbox relay\\n(confirm channel)", fillcolor="{FILL['db']}"];
+      ex [label="exchange mama-put.events\\n(topic, key = event type)", fillcolor="{FILL['lb']}"];
+      nq [label="notifications.events\\norder.*, promotion.*"]; pq [label="api.partner-webhooks\\norder.ready only"];
+      r1 [label="retry.10s", fillcolor="{FILL['cache']}"]; r2 [label="retry.60s", fillcolor="{FILL['cache']}"];
+      r3 [label="retry.300s", fillcolor="{FILL['cache']}"];
+      dead [label="notifications.events.dead\\nfor a person", fillcolor="{FILL['bad']}"];
+      relay -> ex; ex -> nq; ex -> pq;
+      nq -> r1 [label="fail 1"]; nq -> r2 [label="fail 2"]; nq -> r3 [label="fail 3"];
+      r1 -> nq [style=dashed, label="TTL"]; r2 -> nq [style=dashed]; r3 -> nq [style=dashed];
+      nq -> dead [label="fail 4, or permanent"];""", rankdir='TB')
+
+
+def rabbit_retries():
+    times, end = retry_times(None)
+    assert times == [0, 10, 70, 370] and end == 'dead'       # quiz 1
+    times, end = retry_times(3)
+    assert times == [0, 10, 70, 370] and end == 'handled'    # API back by ~370 s
+    times, end = retry_times(None, permanent=True)
+    assert times == [0] and end == 'dead'
+    graph('rabbit-retries', "Order 42's receipt while the API is down: fails at 0 s, about 10 s and about 70 s; handled at "
+          'about 370 s; a fourth failure would have gone to dead; a NOT_FOUND customer goes to dead at once', f"""
+      a1 [label="attempt 1, 0 s\\nAPI down: fails", fillcolor="{FILL['bad']}"];
+      a2 [label="attempt 2, ~10 s\\nfails", fillcolor="{FILL['bad']}"];
+      a3 [label="attempt 3, ~70 s\\nfails", fillcolor="{FILL['bad']}"];
+      a4 [label="attempt 4, ~370 s\\nAPI back: receipt planned", fillcolor="{FILL['ok']}"];
+      d [label="had it failed:\\n.dead", fillcolor="{FILL['client']}"];
+      nf [label="NOT_FOUND customer:\\n.dead on attempt 1", fillcolor="{FILL['bad']}"];
+      a1 -> a2 [label="10 s"]; a2 -> a3 [label="60 s"]; a3 -> a4 [label="300 s"]; a4 -> d [style=dashed];""")
+
+
+# ---------------------------------------------------------------- 25 message brokers 2: Kafka (added 2026-12-10)
+
+def assign(partitions, members):
+    """Kafka-style range assignment: every partition to one member, as evenly as possible."""
+    base, extra = divmod(partitions, members)
+    return [base + (1 if i < extra else 0) for i in range(members)]
+
+
+def toy_partition(key, n=6):
+    return sum(key.encode()) % n                       # a stand-in hash: same key, same partition
+
+
+def kafka_partitions():
+    assert assign(6, 2) == [3, 3] and assign(6, 4) == [2, 2, 1, 1]
+    assert assign(6, 7).count(0) == 1 and assign(6, 8).count(0) == 2      # quiz 2
+    assert len({toy_partition('42') for _ in range(5)}) == 1
+    graph('kafka-partitions', 'mama-put.orders has 6 partitions; every event of order 42 goes to the same one; 2 copies get 3 '
+          'each, 4 copies get 2, 2, 1 and 1, and with 7 copies one is idle', f"""
+      t [label="topic mama-put.orders\\n6 partitions, key = order id", fillcolor="{FILL['lb']}"];
+      k [label="order 42: paid, ready, collected\\nall in the same partition, in order", fillcolor="{FILL['cache']}"];
+      c2 [label="2 copies\\n3 + 3"]; c4 [label="4 copies\\n2 + 2 + 1 + 1"];
+      c7 [label="7 copies\\n1 each, 1 copy idle", fillcolor="{FILL['bad']}"];
+      t -> k; t -> c2; t -> c4; t -> c7;""", rankdir='TB')
+
+
+def drain_partition(msgs, failing, max_tries):
+    """msgs: order ids in partition order; failing: id whose first message fails every try.
+    Returns (handled order, dead) with retry in place up to max_tries."""
+    handled, dead = [], []
+    for i, m in enumerate(msgs):
+        if m == failing and i == msgs.index(failing):
+            if max_tries is None:
+                return handled, dead                    # stuck forever: nothing behind it moves
+            dead.append(m)
+            continue
+        handled.append(m)
+    return handled, dead
+
+
+def kafka_blocking():
+    part2 = ['42 paid', '48 paid', '42 ready']
+    h, d = drain_partition(part2, '42 paid', None)
+    assert h == [] and d == []                         # retry forever: 48 waits
+    h, d = drain_partition(part2, '42 paid', 5)
+    assert d == ['42 paid'] and h == ['48 paid', '42 ready']
+    graph('kafka-blocking', "Partition 2 holds order 42 paid, order 48 paid, order 42 ready; 42's paid event fails; retrying in "
+          'place keeps order but makes 48 wait; after 5 tries in about 15 s it is dead-lettered and 48 and 42 ready go '
+          'through; the other 5 partitions never waited', f"""
+      p [label="partition 2:\\n42 paid | 48 paid | 42 ready", fillcolor="{FILL['lb']}"];
+      f [label="42 paid fails\\n(retry in place: 1, 2, 4, 8 s)", fillcolor="{FILL['bad']}"];
+      w [label="48 paid and 42 ready wait\\n(head-of-line blocking)", fillcolor="{FILL['cache']}"];
+      dl [label="5th failure, ~15 s:\\n42 paid to mama-put.orders.dead\\nalert names order 42"];
+      go [label="48 paid, 42 ready\\nhandled", fillcolor="{FILL['ok']}"];
+      o [label="partitions 0, 1, 3, 4, 5\\nnever waited", fillcolor="{FILL['ok']}"];
+      p -> f -> w -> dl -> go; p -> o [style=dashed];""")
+
+
+# ---------------------------------------------------------------- 26 API gateway (added 2026-12-10)
+
+GW_ROUTES = [('/notifications', 'notifications', 'strip', 'user'),
+             ('/admin/notifications', 'notifications', ('rewrite', '/admin'), 'staff'),
+             ('/providers', 'notifications', 'keep', 'none'),
+             ('/', 'api', 'keep', 'none')]
+
+
+def gw_route(path):
+    for prefix, target, how, auth in GW_ROUTES:
+        if prefix == '/' or path == prefix or path.startswith(prefix + '/'):
+            rest = path[len(prefix):] if prefix != '/' else path
+            if how == 'strip':
+                out = rest or '/'
+            elif how == 'keep':
+                out = path
+            else:
+                out = how[1] + rest
+            return target, out, auth
+    return None
+
+
+def strip_headers(headers):
+    return {k: v for k, v in headers.items()
+            if not k.lower().startswith('x-mama-put-') and not k.lower().startswith('x-forwarded-')}
+
+
+def gateway_routes():
+    assert gw_route('/notifications/preferences') == ('notifications', '/preferences', 'user')
+    assert gw_route('/admin/notifications/templates/receipt/email') == \
+        ('notifications', '/admin/templates/receipt/email', 'staff')
+    assert gw_route('/admin/notifications/templates/receipt/sms')[1] == '/admin/templates/receipt/sms'   # quiz 1
+    assert gw_route('/providers/sms/receipts') == ('notifications', '/providers/sms/receipts', 'none')
+    assert gw_route('/v2/menu') == ('api', '/v2/menu', 'none') and gw_route('/l/4c92')[0] == 'api'
+    assert gw_route('/metrics') == ('api', '/metrics', 'none')     # the API's public port has no /metrics: 404
+    graph('gateway-routes', "The gateway's route table, first match wins: /notifications to notifications with the prefix "
+          'stripped after a user check; /admin/notifications rewritten to /admin after a staff check; /providers kept with no '
+          'check; everything else to the API unchanged, which answers 404 for /metrics', f"""
+      gw [label="gateway :8080\\nfirst match wins", fillcolor="{FILL['lb']}"];
+      a [label="GET /notifications/preferences\\n→ notifications /preferences\\nuser login checked"];
+      b [label="PUT /admin/notifications/templates/receipt/email\\n→ notifications /admin/templates/receipt/email\\nstaff checked"];
+      c [label="POST /providers/sms/receipts\\n→ notifications, unchanged\\n(signed by the provider)"];
+      d [label="GET /v2/menu, GET /l/4c92\\n→ API, unchanged", fillcolor="{FILL['ok']}"];
+      e [label="GET /metrics\\n→ API's public port: 404\\n(metrics are internal)", fillcolor="{FILL['bad']}"];
+      gw -> a; gw -> b; gw -> c; gw -> d; gw -> e;""", rankdir='LR')
+
+
+def gateway_request():
+    h = strip_headers({'Authorization': 'Bearer t', 'X-Mama-Put-Service': 'notifications', 'X-Forwarded-For': '1.2.3.4',
+                       'Content-Type': 'application/json'})
+    assert h == {'Authorization': 'Bearer t', 'Content-Type': 'application/json'}
+    assert gw_route('/notifications/preferences')[1] == '/preferences'
+    graph('gateway-request', "Ada's PUT /notifications/preferences: the gateway gives it a request id, deletes the spoofed "
+          'X-Mama-Put-Service header, applies helmet, CORS, the per-IP limit and the size check, verifies her ES256 token, '
+          'strips /notifications and proxies with the token unchanged; notifications verifies the token again', f"""
+      ph [label="Ada's phone\\nPUT /notifications/preferences\\n+ X-Mama-Put-Service (spoofed)", fillcolor="{FILL['client']}"];
+      rid [label="request id\\ndelete x-mama-put-*, x-forwarded-*", fillcolor="{FILL['lb']}"];
+      ed [label="helmet, CORS, 600 per 15 min per IP,\\nContent-Length <= 2 MB", fillcolor="{FILL['lb']}"];
+      tok [label="verify ES256 token\\nwith the API's JWKS\\n(can check, can't sign)", fillcolor="{FILL['lb']}"];
+      px [label="proxy PUT /preferences\\ntoken passed unchanged,\\nnothing added"];
+      n [label="notifications verifies\\nthe same token again,\\nreads Ada's id from it", fillcolor="{FILL['ok']}"];
+      ph -> rid -> ed -> tok -> px -> n;""", rankdir='TB')
+
+
+# ---------------------------------------------------------------- 26 sagas (added 2026-12-10)
+
+MAX_ATTEMPTS = 2
+
+
+def saga_decide(s, e):
+    """Python mirror of decide() in Sagas 1 and 2. s: dict(state, attempt, booking). e: dict(type, attempt, booking).
+    Returns (new saga, commands, ignored)."""
+    s = dict(s)
+    st, t = s['state'], e['type']
+
+    def ours():
+        return e.get('attempt') == s['attempt'] and (s['booking'] is None or s['booking'] == e.get('booking'))
+
+    # Sagas 2: one rule above every state: a booking we aren't using is accepted or confirmed -> cancel it
+    if t in ('booking-accepted', 'booking-confirmed') and not (
+            st in ('booking', 'booked', 'picked-up', 'delivered') and ours()):
+        return s, [('cancel-booking', e['booking'])], False
+
+    def comp(failure):
+        cmds = ([('cancel-booking', s['booking'])] if s['booking'] else []) + \
+            [('release-order',), ('refund-payment',), ('publish', 'order.cancelled')]
+        s.update(state='compensating', failure=failure, booking=None)
+        return s, cmds, False
+
+    if st == 'booking':
+        if t == 'booking-accepted':
+            s['booking'] = e['booking']
+            return s, [], False
+        if t == 'booking-confirmed':
+            s.update(state='booked', booking=e['booking'])
+            return s, [('start-cooking',), ('publish', 'delivery.booked')], False
+        failed = (t == 'booking-rejected' and e.get('attempt') == s['attempt']) or \
+                 (t == 'deadline-passed' and e['attempt'] == s['attempt'])
+        if failed:
+            abandon = [('cancel-booking', s['booking'])] if s['booking'] else []
+            if s['attempt'] < MAX_ATTEMPTS:
+                s.update(attempt=s['attempt'] + 1, booking=None)
+                return s, abandon + [('request-booking', s['attempt'])], False
+            return comp('no-answer' if t == 'deadline-passed' else 'no-rider')
+        if t == 'customer-cancelled':
+            return comp('customer-cancelled')
+        return s, [], True
+    if st == 'booked' and t == 'picked-up' and e['booking'] == s['booking']:
+        s['state'] = 'picked-up'
+        return s, [('mark-collected',), ('publish', 'delivery.picked-up')], False
+    if st == 'picked-up' and t == 'delivered' and e['booking'] == s['booking']:
+        s['state'] = 'delivered'
+        return s, [], False
+    if st == 'compensating' and t == 'compensated':
+        s['state'] = 'cancelled'
+        return s, [], False
+    return s, [], True
+
+
+def run_saga(events):
+    """Apply events; commands are kept once per step key, like saga_commands' UNIQUE (saga_id, step_key)."""
+    s = {'state': 'booking', 'attempt': 1, 'booking': None}
+    queued, keys = [('request-booking', 1)], {'request-booking:1'}
+    for e in events:
+        s, cmds, _ = saga_decide(s, e)
+        for c in cmds:
+            key = f'{c[0]}:{c[1]}' if c[0] in ('request-booking', 'cancel-booking') else c[0] + (':' + c[1] if len(c) > 1 else '')
+            if key not in keys:
+                keys.add(key)
+                queued.append(c)
+    return s, queued
+
+
+def saga_styles():
+    graph('saga-styles', 'The delivery flow two ways: in choreography each service reacts to the last one\'s event and no '
+          'one place holds the flow; in orchestration the orchestrator reads the saga row, sends each step and the '
+          'compensations itself', f"""
+      subgraph cluster_c {{ label="choreography"; fontname="{FONT}"; color="#9ca3af";
+        cp [label="payments:\\norder.paid"]; cd [label="delivery consumer:\\nbooks a rider,\\nrider.booked"];
+        ck [label="kitchen:\\nstarts cooking"]; cf [label="rider.unavailable:\\npayments refunds,\\norders cancels", fillcolor="{FILL['bad']}"];
+        cp -> cd -> ck; cd -> cf [style=dashed]; }}
+      subgraph cluster_o {{ label="orchestration (Mama Put)"; fontname="{FONT}"; color="#9ca3af";
+        o [label="orchestrator\\n(API worker)\\nreads delivery_sagas", fillcolor="{FILL['lb']}"];
+        ok [label="Okada Riders\\nrequest-booking"]; kt [label="kitchen\\nstart-cooking"];
+        cm [label="compensations:\\ncancel, release,\\nrefund, tell Ada", fillcolor="{FILL['bad']}"];
+        o -> ok; ok -> o [label="webhook", style=dashed]; o -> kt; o -> cm [style=dashed]; }}""", rankdir='TB')
+
+
+def saga_states():
+    s, q = run_saga([{'type': 'booking-accepted', 'attempt': 1, 'booking': 'ok-881'},
+                     {'type': 'booking-confirmed', 'attempt': 1, 'booking': 'ok-881'},
+                     {'type': 'picked-up', 'booking': 'ok-881'}, {'type': 'delivered', 'booking': 'ok-881'}])
+    assert s['state'] == 'delivered'
+    graph('saga-states', 'The delivery saga: booking (attempt 1 or 2) to booked on confirmation, to picked-up, to delivered; '
+          'a rejection or deadline on attempt 1 stays in booking as attempt 2; on attempt 2, or a customer cancel, it '
+          'compensates, then is cancelled', f"""
+      b [label="booking\\n(attempt 1 or 2)", fillcolor="{FILL['ok']}"]; bk [label="booked", fillcolor="{FILL['ok']}"];
+      p [label="picked-up\\n(the pivot)", fillcolor="{FILL['ok']}"]; d [label="delivered", fillcolor="{FILL['ok']}"];
+      c [label="compensating", fillcolor="{FILL['bad']}"]; x [label="cancelled", fillcolor="{FILL['client']}"];
+      b -> b [label="accepted; or rejected /\\ndeadline on attempt 1"];
+      b -> bk [label="confirmed", color="#15803d", penwidth=2]; bk -> p [label="picked-up", color="#15803d", penwidth=2];
+      p -> d [label="delivered", color="#15803d", penwidth=2];
+      b -> c [label="attempt 2 fails,\\nor customer cancels"]; c -> x [label="compensated"];""")
+
+
+def saga_happy():
+    s, q = run_saga([{'type': 'booking-accepted', 'attempt': 1, 'booking': 'ok-881'},
+                     {'type': 'booking-confirmed', 'attempt': 1, 'booking': 'ok-881'},
+                     {'type': 'booking-confirmed', 'attempt': 1, 'booking': 'ok-881'},   # sent twice: one start-cooking
+                     {'type': 'picked-up', 'booking': 'ok-881'}, {'type': 'delivered', 'booking': 'ok-881'}])
+    assert s['state'] == 'delivered' and q.count(('start-cooking',)) == 1
+    s1, cmds, _ = saga_decide({'state': 'booking', 'attempt': 2, 'booking': 'ok-905'},
+                              {'type': 'booking-confirmed', 'attempt': 1, 'booking': 'ok-881'})
+    assert s1['state'] == 'booking' and cmds == [('cancel-booking', 'ok-881')]   # Sagas 1 quiz 3; part 2 cancels it
+    graph('saga-happy', "Ada's delivery, all the way: paying starts the saga and queues request-booking:1; Okada Riders "
+          'accepts ok-881; at 12:02 booking-confirmed moves it to booked, queuing start-cooking and delivery.booked; the '
+          'order becomes pending; at 12:31 picked-up marks it collected; at 12:48 delivered ends it', f"""
+      pay [label="12:00 paid: one transaction\\npayment, order awaiting-rider,\\nsaga booking, request-booking:1", fillcolor="{FILL['db']}"];
+      rb [label="runner: Okada book\\nIdempotency-Key saga:1\\n→ ok-881"];
+      cf [label="12:02 booking.confirmed\\n→ booked", fillcolor="{FILL['ok']}"];
+      ck [label="start-cooking: order pending\\npublish delivery.booked"];
+      pu [label="12:31 picked-up\\norder collected"]; dl [label="12:48 delivered", fillcolor="{FILL['ok']}"];
+      pay -> rb -> cf -> ck -> pu -> dl;""", rankdir='TB')
+
+
+def saga_timeout():
+    s, q = run_saga([{'type': 'booking-accepted', 'attempt': 1, 'booking': 'ok-881'},
+                     {'type': 'booking-rejected', 'attempt': 1, 'booking': 'ok-881'},       # 12:03
+                     {'type': 'booking-accepted', 'attempt': 2, 'booking': 'ok-905'},
+                     {'type': 'deadline-passed', 'attempt': 1},                           # late sweep: ignored
+                     {'type': 'deadline-passed', 'attempt': 2},                           # ~12:13
+                     {'type': 'compensated'}])
+    assert s['state'] == 'cancelled' and s['failure'] == 'no-answer'
+    assert q == [('request-booking', 1), ('cancel-booking', 'ok-881'), ('request-booking', 2),
+                 ('cancel-booking', 'ok-905'), ('release-order',), ('refund-payment',), ('publish', 'order.cancelled')]
+    rejected_at, window = 3, 10
+    assert rejected_at + window == 13                  # Sagas 2 quiz 1: ~13 minutes, plus up to 30 s
+    graph('saga-timeout', "Ada's bad Friday: attempt 1 accepted as ok-881 and rejected at 12:03; attempt 2 accepted as ok-905 "
+          'with a deadline of 12:13; nothing comes; the sweep finds the last attempt past its deadline, so the saga '
+          'compensates: cancel ok-905, release the order, refund, publish order.cancelled; then it is cancelled', f"""
+      a1 [label="12:00 attempt 1\\naccepted: ok-881"]; r [label="12:03 rejected: no riders\\ncancel ok-881, request attempt 2", fillcolor="{FILL['bad']}"];
+      a2 [label="attempt 2 accepted: ok-905\\ndeadline 12:13"];
+      dp [label="~12:13 sweep: deadline passed\\non the last attempt", fillcolor="{FILL['bad']}"];
+      cp [label="compensating:\\ncancel ok-905, release order,\\nrefund ₦4,500, order.cancelled", fillcolor="{FILL['cache']}"];
+      x [label="all done: cancelled", fillcolor="{FILL['client']}"];
+      a1 -> r -> a2 -> dp -> cp -> x;""", rankdir='TB')
+
+
+def saga_late():
+    # ok-881 timed out on attempt 1 (cancel queued then), confirms during attempt 2: nothing new
+    s, q = run_saga([{'type': 'booking-accepted', 'attempt': 1, 'booking': 'ok-881'},
+                     {'type': 'deadline-passed', 'attempt': 1},
+                     {'type': 'booking-confirmed', 'attempt': 1, 'booking': 'ok-881'}])
+    assert q.count(('cancel-booking', 'ok-881')) == 1 and s['attempt'] == 2
+    # ok-905's cancel was queued at 12:13; a confirm after cancellation queues nothing new
+    s, q = run_saga([{'type': 'booking-accepted', 'attempt': 1, 'booking': 'ok-881'},
+                     {'type': 'booking-rejected', 'attempt': 1, 'booking': 'ok-881'},
+                     {'type': 'booking-accepted', 'attempt': 2, 'booking': 'ok-905'},
+                     {'type': 'deadline-passed', 'attempt': 2}, {'type': 'compensated'},
+                     {'type': 'booking-confirmed', 'attempt': 2, 'booking': 'ok-905'}])
+    assert s['state'] == 'cancelled' and q.count(('cancel-booking', 'ok-905')) == 1
+    # ok-990: attempt 1's slow call; the deadline moved on with no booking to abandon; its accept arrives late
+    s, q = run_saga([{'type': 'deadline-passed', 'attempt': 1},
+                     {'type': 'booking-accepted', 'attempt': 1, 'booking': 'ok-990'}])
+    assert ('cancel-booking', 'ok-990') in q and s['attempt'] == 2
+    # the hole the simulation found: a stray yes while the saga is already booked
+    s, q = run_saga([{'type': 'deadline-passed', 'attempt': 1},
+                     {'type': 'booking-accepted', 'attempt': 2, 'booking': 'ok-905'},
+                     {'type': 'booking-confirmed', 'attempt': 2, 'booking': 'ok-905'},
+                     {'type': 'booking-confirmed', 'attempt': 1, 'booking': 'ok-990'}])
+    assert s['state'] == 'booked' and ('cancel-booking', 'ok-990') in q
+    graph('saga-late', 'Three late answers: ok-881, abandoned at its timeout, confirms during attempt 2, but its cancel was '
+          'queued then, so nothing new; ok-905 confirms after cancellation, and its cancel was queued at 12:13, so nothing '
+          'new; ok-990 is accepted for attempt 1 after the saga moved on with no booking to abandon, so its cancel is queued '
+          'now', f"""
+      r [label="rule: a booking we aren't using\\nis accepted or confirmed →\\nmake sure it's cancelled", fillcolor="{FILL['lb']}"];
+      a [label="ok-881 confirms in attempt 2\\ncancel-booking:ok-881 exists\\nnothing new"];
+      b [label="ok-905 confirms at 12:15, cancelled\\ncancel-booking:ok-905 exists\\nnothing new, logged"];
+      c [label="ok-990 accepted for attempt 1\\nnever cancelled\\ncancel-booking:ok-990 queued", fillcolor="{FILL['cache']}"];
+      r -> a; r -> b; r -> c;""", rankdir='TB')
+
+
+def saga_simulation(n=4000, seed=7):
+    """Sagas 2 step 6: random event sequences keep the four rules."""
+    import random
+    rnd = random.Random(seed)
+    for _ in range(n):
+        evs, bookings = [], ['b1', 'b2', 'b3']
+        for _ in range(rnd.randint(1, 12)):
+            t = rnd.choice(['booking-accepted', 'booking-confirmed', 'booking-rejected', 'deadline-passed',
+                            'customer-cancelled', 'picked-up', 'delivered', 'compensated'])
+            e = {'type': t, 'booking': rnd.choice(bookings), 'attempt': rnd.randint(1, 2)}
+            evs.append(e)
+        # compensated only comes from the runner once compensating; drop it otherwise
+        s = {'state': 'booking', 'attempt': 1, 'booking': None}
+        queued, keys, confirmed, picked = [('request-booking', 1)], {'request-booking:1'}, set(), None
+        for e in evs:
+            if e['type'] == 'compensated' and s['state'] != 'compensating':
+                continue
+            before = s['booking']
+            s, cmds, ign = saga_decide(s, e)
+            if e['type'] == 'booking-confirmed':
+                confirmed.add(e['booking'])
+            if e['type'] == 'picked-up' and not ign:
+                picked = before
+            for c in cmds:
+                key = c[0] + ''.join(':' + str(x) for x in c[1:])
+                if key not in keys:
+                    keys.add(key)
+                    queued.append(c)
+        kinds = [c[0] for c in queued]
+        assert not ('start-cooking' in kinds and 'release-order' in kinds)
+        assert kinds.count('refund-payment') <= 1
+        cancelled = {c[1] for c in queued if c[0] == 'cancel-booking'}
+        active = s['booking'] if s['state'] in ('booking', 'booked', 'picked-up', 'delivered') else None
+        for b in confirmed:
+            assert b in cancelled or b == active or b == picked, (evs, b)
+
+
+# ---------------------------------------------------------------- 26 CQRS (added 2026-12-10)
+
+BOARD_COL = {'awaiting-rider': 'waiting-for-rider', 'pending': 'to-cook', 'ready': 'ready', 'collected': 'gone',
+             'cancelled': 'gone'}
+
+
+def board_apply(board, ev):
+    """The upsert: changing fields only from a higher version; rider set once, in any order."""
+    oid, v = ev['order'], ev['v']
+    card = board.get(oid)
+    if card is None:
+        board[oid] = {'v': v, 'col': BOARD_COL[ev['status']], 'rider': ev.get('rider')}
+        return
+    if v > card['v']:
+        card['col'] = BOARD_COL[ev['status']]
+    card['v'] = max(card['v'], v)
+    card['rider'] = card['rider'] or ev.get('rider')
+
+
+def naive_apply(board, ev):
+    board[ev['order']] = {'v': ev['v'], 'col': BOARD_COL[ev['status']], 'rider': ev.get('rider')}
+
+
+PAID = {'order': 42, 'v': 2, 'status': 'awaiting-rider'}
+BOOKED = {'order': 42, 'v': 3, 'status': 'pending', 'rider': 'Tunde'}
+READY = {'order': 42, 'v': 4, 'status': 'ready'}
+
+
+def cqrs_sides():
+    graph('cqrs-sides', 'Write side: orders, Paystack, the ready button and the saga change orders, payments and '
+          'delivery_sagas and write events to the outbox; the relay puts them on events:orders; read side: the projector '
+          'fills kitchen_board, and the tablets read only that, one indexed query, no joins', f"""
+      subgraph cluster_w {{ label="write side: keeps the rules"; fontname="{FONT}"; color="#9ca3af";
+        cmd [label="POST /v2/orders, Paystack webhook,\\nready button, delivery saga", fillcolor="{FILL['client']}"];
+        wt [label="orders, payments,\\ndelivery_sagas + outbox\\n(one transaction)", fillcolor="{FILL['db']}"]; cmd -> wt; }}
+      st [label="relay → events:orders", fillcolor="{FILL['cache']}"];
+      subgraph cluster_r {{ label="read side: shaped for one screen"; fontname="{FONT}"; color="#9ca3af";
+        pj [label="kitchen-board projector\\nnewer version wins"]; kb [label="kitchen_board\\none row per card", fillcolor="{FILL['db']}"];
+        tab [label="kitchen tablets\\nSELECT ... WHERE board_column <> 'gone'", fillcolor="{FILL['client']}"];
+        pj -> kb -> tab; }}
+      wt -> st -> pj;""", rankdir='TB')
+
+
+def board_versions():
+    good, naive = {}, {}
+    for ev in (PAID, READY, BOOKED):                   # arrive out of order
+        board_apply(good, ev)
+        naive_apply(naive, ev)
+    assert good[42] == {'v': 4, 'col': 'ready', 'rider': 'Tunde'}
+    assert naive[42]['col'] == 'to-cook'               # cooked food shown as still to cook
+    board_apply(good, READY)
+    assert good[42] == {'v': 4, 'col': 'ready', 'rider': 'Tunde'}      # a repeat changes nothing
+    # CQRS 1 quiz 1: v3 to-cook, then v5 ready, then v4 ready
+    b = {7: {'v': 3, 'col': 'to-cook', 'rider': None}}
+    board_apply(b, {'order': 7, 'v': 5, 'status': 'ready'})
+    board_apply(b, {'order': 7, 'v': 4, 'status': 'ready'})
+    assert b[7]['v'] == 5 and b[7]['col'] == 'ready'
+    graph('board-versions', "Order 42's events arrive as paid v2, ready v4, booked v3: last-one-wins ends on to-cook; with the "
+          'version rule ready v4 sets the column, booked v3 is too old for the column but fills in Tunde, and a repeat of '
+          'ready changes nothing', f"""
+      e [label="arrive: paid v2 (waiting-for-rider)\\nready v4 | booked v3 (rider Tunde)", fillcolor="{FILL['cache']}"];
+      n [label="last one wins:\\nto-cook, v3\\ncooked food shown as to cook", fillcolor="{FILL['bad']}"];
+      g [label="newer version wins:\\nready v4 sets the column;\\nbooked v3 too old for it,\\nbut rider set once: Tunde", fillcolor="{FILL['ok']}"];
+      r [label="ready v4 again:\\nnot higher, nothing changes"];
+      e -> n; e -> g -> r;""")
+
+
+def replay_gap(order_paid_at, replay_reads_until, live_starts_at):
+    in_replay = order_paid_at <= replay_reads_until
+    in_live = order_paid_at >= live_starts_at
+    return in_replay, in_live
+
+
+def board_gap():
+    assert replay_gap(10, 0, 20) == (False, False)     # replay first: in neither
+    assert replay_gap(10, 20, 0) == (True, True)       # live first: in both
+    b = {}
+    for ev in (PAID, PAID):                            # applied twice: one row
+        board_apply(b, ev)
+    assert len(b) == 1 and b[42]['v'] == 2
+    graph('board-gap', 'Replay first: history read up to 15:00:00, live group from 15:00:20, so an order paid at 15:00:10 is in '
+          'neither; live first: live group from 15:00:00, history read up to 15:00:20, so it is in both and the version '
+          'rule makes it one row', f"""
+      subgraph cluster_a {{ label="replay first, then live"; fontname="{FONT}"; color="#9ca3af";
+        a1 [label="replay reads\\nup to 15:00:00"]; a2 [label="order paid\\n15:00:10", fillcolor="{FILL['bad']}"];
+        a3 [label="live group from\\n15:00:20"]; a1 -> a2 -> a3; ax [label="in neither:\\nnever counted", fillcolor="{FILL['bad']}"]; a2 -> ax; }}
+      subgraph cluster_b {{ label="live first, then replay"; fontname="{FONT}"; color="#9ca3af";
+        b1 [label="live group from\\n15:00:00"]; b2 [label="order paid\\n15:00:10", fillcolor="{FILL['ok']}"];
+        b3 [label="replay reads\\nup to 15:00:20"]; b1 -> b2 -> b3; bx [label="in both: applied twice,\\none row", fillcolor="{FILL['ok']}"]; b2 -> bx; }}""",
+          rankdir='TB')
+
+
+def board_swap():
+    graph('board-swap', 'Blue-green: the old board serves through the view kitchen_board_live; v2 is created, its group starts '
+          'live, two days are replayed, the drift check passes, one transaction points the view at v2, the tablets '
+          'reconnect, and the old group and table go a day later', f"""
+      old [label="kitchen_board (old)\\nfilled by kitchen-board\\nread via kitchen_board_live", fillcolor="{FILL['db']}"];
+      v2 [label="1. CREATE kitchen_board_v2"]; lv [label="2. group kitchen-board-v2\\nstarts live at $"];
+      rp [label="3. replay 2 days\\ninto v2"]; ck [label="4. drift check:\\n0 rows", fillcolor="{FILL['ok']}"];
+      sw [label="5. BEGIN; DROP VIEW;\\nCREATE VIEW ... v2; COMMIT", fillcolor="{FILL['lb']}"];
+      tb [label="tablets reconnect:\\nsplit to-cook columns", fillcolor="{FILL['client']}"];
+      gone [label="6. a day later: XGROUP DESTROY,\\nDROP old table"];
+      old -> v2 [style=dashed, label="kitchen keeps using it"]; v2 -> lv -> rp -> ck -> sw -> tb -> gone;""", rankdir='TB')
+
+
 if __name__ == '__main__':
     setup()
     request_path()
@@ -2209,5 +2813,9 @@ if __name__ == '__main__':
               kitchen_plan, index_order, concurrently, index_cost, trigram,
               cron_tz, slot_claim, catch_up, ledger_pic, refund_states, day_window, reconcile_pic,
               base62_pic, redirect_pic, hot_link, click_flush, ws_upgrade, chat_seq, ws_servers, backpressure,
-              phone_gap):
+              phone_gap,
+              quiet_hours, marketing_limit, channel_fallback, rabbit_layout, rabbit_retries,
+              kafka_partitions, kafka_blocking, gateway_routes, gateway_request,
+              saga_styles, saga_states, saga_happy, saga_timeout, saga_late, saga_simulation,
+              cqrs_sides, board_versions, board_gap, board_swap):
         f()

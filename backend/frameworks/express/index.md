@@ -13,7 +13,7 @@ Lesson 00 installs everything. From lesson 01 the app starts as a server that an
 1. A main API with a menu, orders, customer accounts and kitchen-staff roles, stored in PostgreSQL.
 2. A well-designed API: one response shape everywhere, pagination, filtering, searching, sorting and field selection, two versions running side by side, and OpenAPI docs.
 3. Payments through Paystack with refunds, a ledger and daily reconciliation, webhooks in and out, idempotency so nothing happens twice, background jobs on a schedule you can trust, Redis caching, short links for flyers, a kitchen screen that shows new orders live, and a chat between customers and riders.
-4. The same data offered over **GraphQL**, and as an **MCP server** so AI assistants can browse the menu and place orders for a customer, and a **second service** for notifications that the main API talks to over events and **gRPC**, so you learn how microservices talk and how they fail.
+4. The same data offered over **GraphQL**, and as an **MCP server** so AI assistants can browse the menu and place orders for a customer, and a **second service**, a notification platform with templates, channels, quiet hours and delivery receipts, that the main API talks to over events and **gRPC**, behind one **gateway**, with deliveries booked by a **saga** and a kitchen board kept by **CQRS**, so you learn how microservices talk and how they fail.
 5. Tests at every level, logs, metrics and tracing across both services, Docker for the whole system, and automatic deployment when you push.
 
 Every lesson ends with **your project so far** (the folder tree and what each file holds) and explains **the TypeScript it used**, so you don't need to know the language well before you start.
@@ -102,9 +102,17 @@ Every lesson ends with **your project so far** (the folder tree and what each fi
 1. [[backend/frameworks/express/25-splitting-out-a-microservice-1|25 — Splitting Out a Microservice 1: Where to Cut]]: when to split at all, a good first service, a monorepo, private databases, and designing events.
 1. [[backend/frameworks/express/25-splitting-out-a-microservice-2|25 — Splitting Out a Microservice 2: The Outbox and the Relay]]: events written in the same transaction as the change, and a relay that publishes them at least once.
 1. [[backend/frameworks/express/25-splitting-out-a-microservice-3|25 — Splitting Out a Microservice 3: Consumers and the Notifications Service]]: Redis Streams consumer groups, acks and stuck messages, and the notifications service itself.
+1. [[backend/frameworks/express/25-splitting-out-a-microservice-4|25 — Splitting Out a Microservice 4: A Notification Platform]]: versioned templates, channels per customer, quiet hours, marketing limits, and delivery receipts with fallback.
+1. [[backend/frameworks/express/25-message-brokers-1|25 — Message Brokers 1: RabbitMQ, Retries and Dead Letters]]: one interface for the bus, publisher confirms, retries that wait, and dead letters.
+1. [[backend/frameworks/express/25-message-brokers-2|25 — Message Brokers 2: Kafka, Order and Choosing]]: partitions keyed by order id, what keeping order costs, Azure Service Bus compared, and what Mama Put runs.
 1. [[backend/frameworks/express/26-calling-services-safely-1|26 — Calling Other Services Safely 1: Deadlines and Retries]]: why slow is worse than down, a deadline on every call, and retries that back off.
 1. [[backend/frameworks/express/26-calling-services-safely-2|26 — Calling Other Services Safely 2: Circuit Breakers and Fallbacks]]: a breaker with three states, fallbacks, bulkheads, and the same habits for Paystack.
 1. [[backend/frameworks/express/26-calling-services-safely-3|26 — Calling Other Services Safely 3: Who's Calling?]]: short-lived service tokens, scopes per call, TLS, and testing failure on purpose.
+1. [[backend/frameworks/express/26-api-gateway|26 — API Gateway: One Front Door]]: one gateway for both services, the edge jobs done once, and a login check with the API's public keys.
+1. [[backend/frameworks/express/26-sagas-1|26 — Sagas 1: Booking a Rider, Step by Step]]: delivery orders, orchestration, a pure state machine, and commands that survive crashes.
+1. [[backend/frameworks/express/26-sagas-2|26 — Sagas 2: When No Rider Comes]]: a second attempt, deadlines, compensations that always finish, late answers, and the point of no return.
+1. [[backend/frameworks/express/26-cqrs-1|26 — CQRS 1: A Board Shaped for the Kitchen]]: a read model for the kitchen screen, filled from events, where newer versions win.
+1. [[backend/frameworks/express/26-cqrs-2|26 — CQRS 2: Rebuilding the Board from History]]: replays from the outbox, a new read model with no gap, a blue-green swap, and a drift check.
 
 **Part 7: production**
 

@@ -1,0 +1,79 @@
+<svg role="img" width="616pt" height="266pt"
+ viewBox="0.00 0.00 616.00 266.00" xmlns="http://www.w3.org/2000/svg">
+<title>Replay first: history read up to 15:00:00, live group from 15:00:20, so an order paid at 15:00:10 is in neither; live first: live group from 15:00:00, history read up to 15:00:20, so it is in both and the version rule makes it one row</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 248.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-248.24 598,-248.24 598,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#9ca3af" points="8,-8 8,-222.24 264,-222.24 264,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="136" y="-204.94" font-family="Helvetica,Arial,sans-serif" font-size="14.00">replay first, then live</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#9ca3af" points="273,-8 273,-222.24 572,-222.24 572,-8 273,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="422.5" y="-204.94" font-family="Helvetica,Arial,sans-serif" font-size="14.00">live first, then replay</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M177.93,-191.24C177.93,-191.24 94.08,-191.24 94.08,-191.24 88.08,-191.24 82.08,-185.24 82.08,-179.24 82.08,-179.24 82.08,-166.16 82.08,-166.16 82.08,-160.16 88.08,-154.16 94.08,-154.16 94.08,-154.16 177.93,-154.16 177.93,-154.16 183.93,-154.16 189.93,-160.16 189.93,-166.16 189.93,-166.16 189.93,-179.24 189.93,-179.24 189.93,-185.24 183.93,-191.24 177.93,-191.24"/>
+<text xml:space="preserve" text-anchor="middle" x="136" y="-173.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">replay reads</text>
+<text xml:space="preserve" text-anchor="middle" x="136" y="-160.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">up to 15:00:00</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M165.18,-122.16C165.18,-122.16 106.83,-122.16 106.83,-122.16 100.83,-122.16 94.83,-116.16 94.83,-110.16 94.83,-110.16 94.83,-97.08 94.83,-97.08 94.83,-91.08 100.83,-85.08 106.83,-85.08 106.83,-85.08 165.18,-85.08 165.18,-85.08 171.18,-85.08 177.18,-91.08 177.18,-97.08 177.18,-97.08 177.18,-110.16 177.18,-110.16 177.18,-116.16 171.18,-122.16 165.18,-122.16"/>
+<text xml:space="preserve" text-anchor="middle" x="136" y="-104.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order paid</text>
+<text xml:space="preserve" text-anchor="middle" x="136" y="-91.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">15:00:10</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M136,-153.72C136,-146.96 136,-139.1 136,-131.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="138.8,-132.16 136,-124.16 133.2,-132.16 138.8,-132.16"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M113.67,-53.08C113.67,-53.08 28.33,-53.08 28.33,-53.08 22.33,-53.08 16.33,-47.08 16.33,-41.08 16.33,-41.08 16.33,-28 16.33,-28 16.33,-22 22.33,-16 28.33,-16 28.33,-16 113.67,-16 113.67,-16 119.67,-16 125.67,-22 125.67,-28 125.67,-28 125.67,-41.08 125.67,-41.08 125.67,-47.08 119.67,-53.08 113.67,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="71" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">live group from</text>
+<text xml:space="preserve" text-anchor="middle" x="71" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">15:00:20</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M118.58,-84.64C111.3,-77.12 102.71,-68.26 94.85,-60.16"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="97.1,-58.45 89.52,-54.65 93.08,-62.35 97.1,-58.45"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M243.8,-53.08C243.8,-53.08 162.2,-53.08 162.2,-53.08 156.2,-53.08 150.2,-47.08 150.2,-41.08 150.2,-41.08 150.2,-28 150.2,-28 150.2,-22 156.2,-16 162.2,-16 162.2,-16 243.8,-16 243.8,-16 249.8,-16 255.8,-22 255.8,-28 255.8,-28 255.8,-41.08 255.8,-41.08 255.8,-47.08 249.8,-53.08 243.8,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="203" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">in neither:</text>
+<text xml:space="preserve" text-anchor="middle" x="203" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">never counted</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M153.95,-84.64C161.46,-77.12 170.31,-68.26 178.41,-60.16"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="180.25,-62.28 183.93,-54.64 176.29,-58.32 180.25,-62.28"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M454.68,-191.24C454.68,-191.24 369.32,-191.24 369.32,-191.24 363.32,-191.24 357.32,-185.24 357.32,-179.24 357.32,-179.24 357.32,-166.16 357.32,-166.16 357.32,-160.16 363.32,-154.16 369.32,-154.16 369.32,-154.16 454.68,-154.16 454.68,-154.16 460.68,-154.16 466.68,-160.16 466.68,-166.16 466.68,-166.16 466.68,-179.24 466.68,-179.24 466.68,-185.24 460.68,-191.24 454.68,-191.24"/>
+<text xml:space="preserve" text-anchor="middle" x="412" y="-173.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">live group from</text>
+<text xml:space="preserve" text-anchor="middle" x="412" y="-160.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">15:00:00</text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M441.18,-122.16C441.18,-122.16 382.82,-122.16 382.82,-122.16 376.82,-122.16 370.82,-116.16 370.82,-110.16 370.82,-110.16 370.82,-97.08 370.82,-97.08 370.82,-91.08 376.82,-85.08 382.82,-85.08 382.82,-85.08 441.18,-85.08 441.18,-85.08 447.18,-85.08 453.18,-91.08 453.18,-97.08 453.18,-97.08 453.18,-110.16 453.18,-110.16 453.18,-116.16 447.18,-122.16 441.18,-122.16"/>
+<text xml:space="preserve" text-anchor="middle" x="412" y="-104.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order paid</text>
+<text xml:space="preserve" text-anchor="middle" x="412" y="-91.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">15:00:10</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M412,-153.72C412,-146.96 412,-139.1 412,-131.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="414.8,-132.16 412,-124.16 409.2,-132.16 414.8,-132.16"/>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M376.93,-53.08C376.93,-53.08 293.07,-53.08 293.07,-53.08 287.07,-53.08 281.07,-47.08 281.07,-41.08 281.07,-41.08 281.07,-28 281.07,-28 281.07,-22 287.07,-16 293.07,-16 293.07,-16 376.93,-16 376.93,-16 382.93,-16 388.93,-22 388.93,-28 388.93,-28 388.93,-41.08 388.93,-41.08 388.93,-47.08 382.93,-53.08 376.93,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="335" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">replay reads</text>
+<text xml:space="preserve" text-anchor="middle" x="335" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">up to 15:00:20</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M391.37,-84.64C382.56,-76.97 372.16,-67.91 362.7,-59.67"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="364.7,-57.7 356.83,-54.56 361.03,-61.93 364.7,-57.7"/>
+</g>
+<g id="node8" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M551.92,-53.08C551.92,-53.08 426.07,-53.08 426.07,-53.08 420.07,-53.08 414.07,-47.08 414.07,-41.08 414.07,-41.08 414.07,-28 414.07,-28 414.07,-22 420.07,-16 426.07,-16 426.07,-16 551.92,-16 551.92,-16 557.92,-16 563.92,-22 563.92,-28 563.92,-28 563.92,-41.08 563.92,-41.08 563.92,-47.08 557.92,-53.08 551.92,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="489" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">in both: applied twice,</text>
+<text xml:space="preserve" text-anchor="middle" x="489" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one row</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M432.63,-84.64C441.44,-76.97 451.84,-67.91 461.3,-59.67"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="462.97,-61.93 467.17,-54.56 459.3,-57.7 462.97,-61.93"/>
+</g>
+</g>
+</svg>
