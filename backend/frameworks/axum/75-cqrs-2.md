@@ -1,0 +1,13 @@
+---
+id: 1005bd57-27d6-4bb4-8daa-85596b23e3c6
+status: stub
+---
+
+# CQRS 2: Rebuilding the Board from History
+
+**Not written yet. This lesson will cover replays from the outbox, a new read model with no gap, a blue-green swap, and a drift check.**
+
+## About this lesson
+<!-- bite: ef937ed3-055c-4227-8cee-80d3d58088b3 -->
+
+Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/73-cqrs-2|CQRS 2: Rebuilding the Board from History]].

@@ -266,7 +266,7 @@ Mama Put's own logins and rules are done. But many customers would rather tap "C
 <!-- bite: 4e9c3c7e-b778-47a2-aeb1-d774ad2f2004 -->
 
 - [[backend/07-auth/05-authorization-1/index|Authorization 1]]: roles, ownership and 401, 403 and 404.
-- [[backend/frameworks/express/28-authorization-2|Express: authorization]] and [[backend/frameworks/net-http/13-authorization|net/http: authorization]]: the same guard in a framework.
+- [[backend/frameworks/express/28-authorization-2|Express: authorization]] and [[backend/frameworks/net-http/27-authorization-1|net/http: authorization]]: the same guard in a framework.
 - [[backend/05-database-internals/index|05. Database Internals]]: Postgres, where row-level security lives.
 
 ## About this lesson
