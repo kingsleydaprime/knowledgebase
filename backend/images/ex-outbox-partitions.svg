@@ -1,0 +1,76 @@
+<svg role="img" width="1016pt" height="260pt"
+ viewBox="0.00 0.00 1016.00 260.00" xmlns="http://www.w3.org/2000/svg">
+<title>The outbox split by month, as it looks in June 2027: on 30 June March's newest event is 91 days old, so the whole partition is detached from outbox and attached to event_archive, with no rows copied; April, May and June stay; July was made ahead of time on 20 June; the old table, attached as everything before January 2027, moved the same way on 1 April</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 242.06)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-242.06 998.1,-242.06 998.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M502.22,-224.06C502.22,-224.06 297.62,-224.06 297.62,-224.06 291.62,-224.06 285.62,-218.06 285.62,-212.06 285.62,-212.06 285.62,-200.06 285.62,-200.06 285.62,-194.06 291.62,-188.06 297.62,-188.06 297.62,-188.06 502.22,-188.06 502.22,-188.06 508.22,-188.06 514.22,-194.06 514.22,-200.06 514.22,-200.06 514.22,-212.06 514.22,-212.06 514.22,-218.06 508.22,-224.06 502.22,-224.06"/>
+<text xml:space="preserve" text-anchor="middle" x="399.92" y="-200.47" font-family="Helvetica,Arial,sans-serif" font-size="13.00">outbox (partitioned by occurred_at)</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M155.85,-144.81C155.85,-144.81 12,-144.81 12,-144.81 6,-144.81 0,-138.81 0,-132.81 0,-132.81 0,-106.24 0,-106.24 0,-100.24 6,-94.24 12,-94.24 12,-94.24 155.85,-94.24 155.85,-94.24 161.85,-94.24 167.85,-100.24 167.85,-106.24 167.85,-106.24 167.85,-132.81 167.85,-132.81 167.85,-138.81 161.85,-144.81 155.85,-144.81"/>
+<text xml:space="preserve" text-anchor="middle" x="83.92" y="-127.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">outbox_2027_03</text>
+<text xml:space="preserve" text-anchor="middle" x="83.92" y="-113.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">moved 30 Jun</text>
+<text xml:space="preserve" text-anchor="middle" x="83.92" y="-100.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(newest row 91 days old)</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M334.07,-187.45C288.68,-175.3 227.69,-158.99 177.31,-145.51"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="178.26,-142.87 169.81,-143.5 176.82,-148.27 178.26,-142.87"/>
+<text xml:space="preserve" text-anchor="middle" x="291.98" y="-161.62" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">DETACH</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M302.6,-137.53C302.6,-137.53 205.25,-137.53 205.25,-137.53 199.25,-137.53 193.25,-131.53 193.25,-125.53 193.25,-125.53 193.25,-113.53 193.25,-113.53 193.25,-107.53 199.25,-101.53 205.25,-101.53 205.25,-101.53 302.6,-101.53 302.6,-101.53 308.6,-101.53 314.6,-107.53 314.6,-113.53 314.6,-113.53 314.6,-125.53 314.6,-125.53 314.6,-131.53 308.6,-137.53 302.6,-137.53"/>
+<text xml:space="preserve" text-anchor="middle" x="253.92" y="-113.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">outbox_2027_04</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M369.67,-187.55C347.24,-174.56 316.48,-156.75 292.31,-142.75"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="294.02,-140.51 285.7,-138.92 291.22,-145.35 294.02,-140.51"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M448.6,-137.53C448.6,-137.53 351.25,-137.53 351.25,-137.53 345.25,-137.53 339.25,-131.53 339.25,-125.53 339.25,-125.53 339.25,-113.53 339.25,-113.53 339.25,-107.53 345.25,-101.53 351.25,-101.53 351.25,-101.53 448.6,-101.53 448.6,-101.53 454.6,-101.53 460.6,-107.53 460.6,-113.53 460.6,-113.53 460.6,-125.53 460.6,-125.53 460.6,-131.53 454.6,-137.53 448.6,-137.53"/>
+<text xml:space="preserve" text-anchor="middle" x="399.92" y="-113.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">outbox_2027_05</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M399.92,-187.55C399.92,-175.99 399.92,-160.61 399.92,-147.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="402.73,-147.53 399.93,-139.53 397.13,-147.53 402.73,-147.53"/>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M630.22,-138.06C630.22,-138.06 497.62,-138.06 497.62,-138.06 491.62,-138.06 485.62,-132.06 485.62,-126.06 485.62,-126.06 485.62,-112.99 485.62,-112.99 485.62,-106.99 491.62,-100.99 497.62,-100.99 497.62,-100.99 630.22,-100.99 630.22,-100.99 636.22,-100.99 642.22,-106.99 642.22,-112.99 642.22,-112.99 642.22,-126.06 642.22,-126.06 642.22,-132.06 636.22,-138.06 630.22,-138.06"/>
+<text xml:space="preserve" text-anchor="middle" x="563.92" y="-120.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">outbox_2027_06</text>
+<text xml:space="preserve" text-anchor="middle" x="563.92" y="-107.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(new events land here)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M433.91,-187.55C459.07,-174.57 493.56,-156.8 520.69,-142.81"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="521.68,-145.45 527.51,-139.3 519.12,-140.47 521.68,-145.45"/>
+</g>
+<g id="node8" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M776.6,-138.06C776.6,-138.06 679.25,-138.06 679.25,-138.06 673.25,-138.06 667.25,-132.06 667.25,-126.06 667.25,-126.06 667.25,-112.99 667.25,-112.99 667.25,-106.99 673.25,-100.99 679.25,-100.99 679.25,-100.99 776.6,-100.99 776.6,-100.99 782.6,-100.99 788.6,-106.99 788.6,-112.99 788.6,-112.99 788.6,-126.06 788.6,-126.06 788.6,-132.06 782.6,-138.06 776.6,-138.06"/>
+<text xml:space="preserve" text-anchor="middle" x="727.92" y="-120.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">outbox_2027_07</text>
+<text xml:space="preserve" text-anchor="middle" x="727.92" y="-107.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">made on 20 Jun</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M482.8,-187.45C532.92,-176.31 597.93,-161 654.92,-144.81 658.68,-143.75 662.54,-142.61 666.41,-141.42"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="667.22,-144.11 674.02,-139.05 665.55,-138.76 667.22,-144.11"/>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M578.35,-46.35C578.35,-48.91 538.72,-50.98 489.92,-50.98 441.13,-50.98 401.5,-48.91 401.5,-46.35 401.5,-46.35 401.5,-4.63 401.5,-4.63 401.5,-2.08 441.13,0 489.92,0 538.72,0 578.35,-2.08 578.35,-4.63 578.35,-4.63 578.35,-46.35 578.35,-46.35"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M578.35,-46.35C578.35,-43.79 538.72,-41.72 489.92,-41.72 441.13,-41.72 401.5,-43.79 401.5,-46.35"/>
+<text xml:space="preserve" text-anchor="middle" x="489.92" y="-26.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">event_archive</text>
+<text xml:space="preserve" text-anchor="middle" x="489.92" y="-13.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(same columns, by month)</text>
+</g>
+<g id="node3" class="node">
+<path fill="none" stroke="#1f2933" stroke-width="1.3" stroke-dasharray="5,2" d="M968.1,-138.06C968.1,-138.06 825.75,-138.06 825.75,-138.06 819.75,-138.06 813.75,-132.06 813.75,-126.06 813.75,-126.06 813.75,-112.99 813.75,-112.99 813.75,-106.99 819.75,-100.99 825.75,-100.99 825.75,-100.99 968.1,-100.99 968.1,-100.99 974.1,-100.99 980.1,-106.99 980.1,-112.99 980.1,-112.99 980.1,-126.06 980.1,-126.06 980.1,-132.06 974.1,-138.06 968.1,-138.06"/>
+<text xml:space="preserve" text-anchor="middle" x="896.92" y="-120.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">outbox_before_2027_01</text>
+<text xml:space="preserve" text-anchor="middle" x="896.92" y="-107.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">moved 1 Apr 2027</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M826.21,-100.35C817.7,-98.25 809.12,-96.16 800.92,-94.24 729.94,-77.53 649.49,-60.04 588.2,-47.02"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="588.8,-44.29 580.39,-45.37 587.64,-49.77 588.8,-44.29"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M168.27,-97.24C172.55,-96.22 176.78,-95.21 180.92,-94.24 251.23,-77.73 330.84,-60.31 391.65,-47.26"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="392.14,-50.02 399.38,-45.61 390.97,-44.54 392.14,-50.02"/>
+<text xml:space="preserve" text-anchor="middle" x="320.26" y="-67.78" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">ATTACH</text>
+</g>
+</g>
+</svg>

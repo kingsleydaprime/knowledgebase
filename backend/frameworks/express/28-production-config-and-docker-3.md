@@ -93,7 +93,6 @@ services:
       CACHE_REDIS_URL: redis://cache-redis:6379
       OTEL_SERVICE_NAME: api
       OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
-    ports: ["127.0.0.1:3000:3000"]
     volumes: [photos:/app/api/uploads/photos]
     depends_on:
       migrate: { condition: service_completed_successfully }
@@ -129,6 +128,22 @@ services:
     depends_on:
       queue-redis: { condition: service_healthy }
 
+  gateway:
+    <<: *app
+    build: { context: ., dockerfile: gateway/Dockerfile }
+    environment:
+      API_URL: http://api:3000
+      NOTIFICATIONS_URL: http://notifications:3100
+      QUEUE_REDIS_URL: redis://queue-redis:6379
+      TRUST_PROXY_HOPS: "0"
+      OTEL_SERVICE_NAME: gateway
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      api: { condition: service_healthy }
+      notifications: { condition: service_started }
+      queue-redis: { condition: service_healthy }
+
   jaeger:
     image: jaegertracing/jaeger
     ports: ["127.0.0.1:16686:16686"]
@@ -149,9 +164,9 @@ volumes:
 
 That file is long, but it does six things.
 
-1. **Every service finds the others by name.** Inside Compose's network, `postgres`, `queue-redis` and `api` are host names. Notifications reaches the API's gRPC server at `api:50051`. (`ops/prometheus.yml` now scrapes `api:9464` and `notifications:9465` instead of `host.docker.internal`.)
-2. **Only what must be reachable is published**, and only on `127.0.0.1` for now: the API's port 3000, and the dashboards for you. Postgres, both Redis servers, gRPC (50051) and the metrics ports (9464, 9465) aren't published at all; only other containers can reach them. That's lesson 22's "never expose gRPC" and lesson 27's "metrics are internal", done by the network. In lesson 29, a proxy in front takes over port 443 and even 3000 stops being published.
-3. **The start-up order is written down.** `migrate` waits for Postgres to be healthy, runs, and exits. `api` and `worker` wait for `migrate` to *finish successfully*. A failed migration means the new version never starts, which is exactly what you want.
+1. **Every service finds the others by name.** Inside Compose's network, `postgres`, `queue-redis` and `api` are host names. Notifications reaches the API's gRPC server at `api:50051`, and the gateway reaches the API at `api:3000` and notifications at `notifications:3100`. (`ops/prometheus.yml` now scrapes `api:9464` and `notifications:9465` instead of `host.docker.internal`.)
+2. **Only what must be reachable is published**, and only on `127.0.0.1` for now: the gateway's port 8080 (lesson 26's one front door), and the dashboards for you. The API's 3000, notifications' 3100, Postgres, both Redis servers, gRPC (50051) and the metrics ports (9464, 9465) aren't published at all; only other containers can reach them. That's lesson 22's "never expose gRPC" and lesson 27's "metrics are internal", done by the network. In lesson 29, Caddy takes over port 443 in front of the gateway.
+3. **The start-up order is written down.** `migrate` waits for Postgres to be healthy, runs, and exits. `api` and `worker` wait for `migrate` to *finish successfully*, and the gateway waits for the API to be healthy. A failed migration means the new version never starts, which is exactly what you want.
 4. **Passwords come from `.env`**, which is never committed. `${POSTGRES_PASSWORD:?...}` makes Compose refuse to start if it's missing: the same "fail fast" as `loadConfig`, one level up.
 5. **`x-app: &app`** is a block of shared settings, merged into each app service with `<<: *app`: `init: true` (a tiny init process that passes signals on and cleans up), `restart: unless-stopped`, the 30-second grace period, and the shared `.env`.
 6. **Volumes** keep data when containers are replaced: the databases, the queue, and the photos.
@@ -161,7 +176,7 @@ That file is long, but it does six things.
 
 Every container, the order they start in, and the only ports reachable from the machine.
 
-![postgres becomes healthy, then migrate runs as migrator and exits successfully, then api and worker start; notifications waits for the queue Redis and reaches the API at api:50051; only the API's port 3000 and the Jaeger and Prometheus dashboards are published, all on 127.0.0.1; Postgres, both Redis servers, gRPC and the metrics ports stay on the internal network](../../images/ex-compose.svg)
+![postgres becomes healthy, then migrate runs as migrator and exits successfully, then api and worker start; notifications waits for the queue Redis and reaches the API at api:50051; the gateway sends requests to api:3000 and notifications:3100; only the gateway's 8080 and the Jaeger and Prometheus dashboards are published, all on 127.0.0.1; the API, Postgres, both Redis servers, gRPC and the metrics ports stay on the internal network](../../images/ex-compose.svg)
 
 ## Step 2: photos and certificates
 <!-- bite: 203b7dc6-6323-4cfe-b8f9-4bcf5725e3f8 -->
@@ -201,7 +216,8 @@ Now test the shutdown: send some requests in a loop, run `docker compose restart
 ```text
 mama-put/
 ├── compose.yaml                         ← NEW: the whole system: databases, Redis ×2, migrate, api, worker,
-│                                          notifications, Jaeger, Prometheus
+│                                          notifications, gateway, Jaeger, Prometheus
+├── gateway/Dockerfile                   ← NEW: same pattern as api/Dockerfile (copies bus/ and contracts/ too)
 ├── .env.example                         ← NEW: every Compose-level setting, no real values
 ├── ops/
 │   └── prometheus.yml                   ← scrapes api:9464 and notifications:9465
@@ -249,14 +265,14 @@ Try each one before you open the answer.
 3. <!-- q: mcq id="7ec463a2" -->
    Which of these is published on the machine by our `compose.yaml`?
 
-   - [x] The API's port 3000
+   - [x] The gateway's port 8080
    - [ ] Postgres's port 5432
    - [ ] The gRPC port 50051
    - [ ] The metrics port 9464
 
    <details><summary>Answer</summary>
 
-   Only the API's port 3000 (plus the Jaeger and Prometheus dashboards), and only on `127.0.0.1`. Postgres, both Redis servers, gRPC and the metrics ports stay inside Compose's network.
+   Only the gateway's port 8080 (plus the Jaeger and Prometheus dashboards), and only on `127.0.0.1`. The API's 3000, Postgres, both Redis servers, gRPC and the metrics ports stay inside Compose's network; customers reach the API only through the gateway.
 
    </details>
 
@@ -306,9 +322,9 @@ Try each one before you open the answer.
 
 Mama Put is now a set of images and one `compose.yaml`. Anyone with Docker can start the whole system, the same way every time, with settings checked, health reported, shutdowns clean, and only one door open.
 
-But it still only runs where *you* type `docker compose up`. Nothing checks that tests pass before something is built. Nothing builds images automatically, keeps old versions to go back to, or puts the new one on a real server with HTTPS. And when a change goes wrong in production, "how do I undo this, right now?" needs an answer you've practised.
+But it runs one copy of the API. Load Testing 2 found that copy's ceiling, and when it crashes or is replaced, every customer waits. Before it goes onto a real server, it should be able to run as several copies, and Postgres should be able to share out its reads.
 
-**Next:** [[backend/frameworks/express/29-ci-and-deployment-1|CI and Deployment 1: A Pipeline That Checks Every Change]]. A GitHub Actions pipeline that checks every change before anything is built.
+**Next:** [[backend/frameworks/express/28-scaling-out-1|Scaling Out 1: Three Copies Behind the Gateway]]. Three API copies under one name, and a gateway that finds them, checks them and sends each request to the least busy.
 
 ## Related
 <!-- bite: f515daee-f895-49f1-9c63-fa89b868624b -->

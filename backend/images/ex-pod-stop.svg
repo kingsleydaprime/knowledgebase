@@ -1,0 +1,47 @@
+<svg role="img" width="964pt" height="73pt"
+ viewBox="0.00 0.00 964.00 73.00" xmlns="http://www.w3.org/2000/svg">
+<title>When Kubernetes stops an API pod: it leaves the headless Service at once; the preStop hook sleeps 5 s, long enough for the gateway's next 5-second lookup; then SIGTERM starts lesson 28's shutdown with its own 20-s deadline; 5 + 20 = 25 s fits inside the 30-s grace period, after which Kubernetes would kill it</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 946.25,-55.08 946.25,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M170.85,-37.08C170.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 170.85,0 170.85,0 176.85,0 182.85,-6 182.85,-12 182.85,-12 182.85,-25.08 182.85,-25.08 182.85,-31.08 176.85,-37.08 170.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="91.42" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">0 s: pod terminating</text>
+<text xml:space="preserve" text-anchor="middle" x="91.42" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">removed from Service DNS</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M360.95,-37.08C360.95,-37.08 226.85,-37.08 226.85,-37.08 220.85,-37.08 214.85,-31.08 214.85,-25.08 214.85,-25.08 214.85,-12 214.85,-12 214.85,-6 220.85,0 226.85,0 226.85,0 360.95,0 360.95,0 366.95,0 372.95,-6 372.95,-12 372.95,-12 372.95,-25.08 372.95,-25.08 372.95,-31.08 366.95,-37.08 360.95,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="293.9" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">preStop: sleep 5 s</text>
+<text xml:space="preserve" text-anchor="middle" x="293.9" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(gateway&#39;s next lookup)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M183.28,-18.54C190.56,-18.54 197.91,-18.54 205.17,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="204.8,-21.34 212.8,-18.54 204.8,-15.74 204.8,-21.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M630.55,-37.08C630.55,-37.08 416.95,-37.08 416.95,-37.08 410.95,-37.08 404.95,-31.08 404.95,-25.08 404.95,-25.08 404.95,-12 404.95,-12 404.95,-6 410.95,0 416.95,0 416.95,0 630.55,0 630.55,0 636.55,0 642.55,-6 642.55,-12 642.55,-12 642.55,-25.08 642.55,-25.08 642.55,-31.08 636.55,-37.08 630.55,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="523.75" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5 s: SIGTERM</text>
+<text xml:space="preserve" text-anchor="middle" x="523.75" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">lesson 28&#39;s shutdown, 20&#45;s deadline</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M373.31,-18.54C380.37,-18.54 387.64,-18.54 394.98,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="394.79,-21.34 402.79,-18.54 394.79,-15.74 394.79,-21.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M768.9,-36.54C768.9,-36.54 686.55,-36.54 686.55,-36.54 680.55,-36.54 674.55,-30.54 674.55,-24.54 674.55,-24.54 674.55,-12.54 674.55,-12.54 674.55,-6.54 680.55,-0.54 686.55,-0.54 686.55,-0.54 768.9,-0.54 768.9,-0.54 774.9,-0.54 780.9,-6.54 780.9,-12.54 780.9,-12.54 780.9,-24.54 780.9,-24.54 780.9,-30.54 774.9,-36.54 768.9,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="727.73" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">by 25 s: exited</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M643.12,-18.54C650.57,-18.54 657.9,-18.54 664.93,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="664.8,-21.34 672.8,-18.54 664.8,-15.74 664.8,-21.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M916.25,-37.08C916.25,-37.08 824.9,-37.08 824.9,-37.08 818.9,-37.08 812.9,-31.08 812.9,-25.08 812.9,-25.08 812.9,-12 812.9,-12 812.9,-6 818.9,0 824.9,0 824.9,0 916.25,0 916.25,0 922.25,0 928.25,-6 928.25,-12 928.25,-12 928.25,-25.08 928.25,-25.08 928.25,-31.08 922.25,-37.08 916.25,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="870.58" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">30 s: SIGKILL</text>
+<text xml:space="preserve" text-anchor="middle" x="870.58" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(never reached)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M781.17,-18.54C788.32,-18.54 795.74,-18.54 803.09,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="802.84,-21.34 810.84,-18.54 802.84,-15.74 802.84,-21.34"/>
+</g>
+</g>
+</svg>

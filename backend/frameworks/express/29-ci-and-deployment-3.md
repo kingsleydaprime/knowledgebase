@@ -238,16 +238,14 @@ Try each one before you open the answer.
 
 **Done when** the rename went through three deploys with the API answering throughout; you've rolled back by hand once, on purpose; and the first Dependabot update was merged only after CI passed.
 
-## The end of the road, and the start of the next
-<!-- bite: 26c9a1c6-7131-4d5a-9ca9-429f7a6816bb -->
+## Before moving on
+<!-- bite: b610a8b1-5278-4314-b0dd-85fcc76ce4d6 -->
 
-Look at where Mama Put API started, in lesson 1: one file, one route, "Mama Put is open!".
+Database changes are now safe to deploy (expand, move over, contract), mistakes roll forward, any tag can be rolled back to, dependencies stay fresh, and the pipeline itself is locked down.
 
-It's now a production system. A REST API with one response shape, validation, problem details, pagination, filtering, search, sorting, field selection, two versions side by side, and OpenAPI docs. Accounts with hashed passwords, rotating refresh tokens and a written permission policy. Security headers, CORS, rate limits and safe uploads. Idempotent orders that can't happen twice, and a last plate that goes to exactly one customer. Payments through Paystack, verified webhooks in and signed webhooks out. Background jobs, a cache that stays honest, a live kitchen screen. GraphQL for the phone app, gRPC between services, and an MCP server that lets AI assistants order safely for real people. A second service listening to events through an outbox, calling back with deadlines, retries, circuit breakers and its own identity. Logs, metrics and traces across all of it. Containers, health checks, polite shutdowns, and a pipeline that tests, builds, deploys and rolls back by itself.
+One limit is left, and 29-2 named it: everything runs on one server. Three copies protect you from a crashed process and from deploys, not from losing the machine. What does it take to run Mama Put on several servers, and to create those servers from files instead of by hand?
 
-None of the ideas in those 29 lessons belong to Express. Validation at the door, rules in services, one error shape, conditional updates for races, idempotency keys, the outbox, deadlines, readiness: they're the same in every framework and every language. Express was just the place we built them first. The other framework subjects build the **same** Mama Put API, in their own style, so you can see which parts are the framework and which parts are simply good backend engineering.
-
-**Next:** [[backend/frameworks/index|All frameworks]]. Pick another framework and build the same Mama Put API again, in its own style.
+**Next:** [[backend/frameworks/express/29-kubernetes-and-terraform-1|Kubernetes and Terraform 1: Servers from Files]]. Terraform for the servers, network, firewalls, load balancer and DNS, and a three-node k3s cluster started as they boot.
 
 ## Related
 <!-- bite: 5520fdc9-ac7e-4b11-a3a3-a4f7f68d262b -->
@@ -259,4 +257,4 @@ None of the ideas in those 29 lessons belong to Express. Validation at the door,
 ## About this lesson
 <!-- bite: c510dc25-080f-46a5-a21f-b89cb1d91534 -->
 
-**Level:** Advanced. Lesson 29, part 3 of 3 on CI and deployment, and the last lesson of [[backend/frameworks/express/index|Express]]. Covers expand-and-contract migrations, rolling forward, backups, rolling back by tag, small deploys and feature flags, Dependabot for npm, base images and Actions, and keeping the pipeline itself secure. Split from the single "CI and Deployment" lesson on 2026-12-10.
+**Level:** Advanced. Lesson 29, part 3 of 3 on CI and deployment, in [[backend/frameworks/express/index|Express]]. Covers expand-and-contract migrations, rolling forward, backups, rolling back by tag, small deploys and feature flags, Dependabot for npm, base images and Actions, and keeping the pipeline itself secure. Split from the single "CI and Deployment" lesson on 2026-12-10; its closing section moved to Kubernetes and Terraform 2 the same day.

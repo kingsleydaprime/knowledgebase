@@ -336,16 +336,16 @@ Try each one before you open the answer.
 
 Every change to Mama Put is now type-checked and tested against real Postgres and Redis before it can reach `main`, and every merge produces two images tagged with its commit.
 
-But the images just sit in the registry. Nothing puts them on a server, behind HTTPS, and checks that they work.
+But the images just sit in the registry. Before anything can put them on a server, the server needs a name customers can type, a certificate their phones trust, and email records so receipts don't land in spam.
 
-**Next:** [[backend/frameworks/express/29-ci-and-deployment-2|CI and Deployment 2: A Server and a Deploy]]. Caddy for HTTPS, a production Compose file, and a deploy that checks itself and rolls back.
+**Next:** [[backend/frameworks/express/29-dns-and-tls|DNS and TLS: A Name and a Padlock]]. DNS records for the API and for email, moving servers safely, and a certificate that renews itself.
 
 ## Related
 <!-- bite: 62494c5a-0304-4764-a5da-c0a6d90c3119 -->
 
 - [[devops/05-ci-cd/index|CI/CD]]: pipelines in much more depth
 - [[backend/frameworks/express/11-api-docs-2|API Docs 2]]: the generated docs this pipeline keeps honest
-- [[backend/frameworks/express/28-production-config-and-docker-3|Previous: Production Config and Docker 3]]
+- [[backend/frameworks/express/28-read-replicas-and-partitioning-2|Previous: Read Replicas and Partitioning 2]]
 
 ## About this lesson
 <!-- bite: 72a43c3d-b59b-43f9-b7a5-524559d611da -->

@@ -1462,17 +1462,17 @@ TRUST_PROXY_HOPS = {'gateway': 1, 'api': 2}          # Caddy in front of the gat
 def production():
     assert set().union(*PUBLISHED_PROD.values()) | {22} == FIREWALL
     assert TRUST_PROXY_HOPS['api'] == TRUST_PROXY_HOPS['gateway'] + 1
-    graph('production', 'On the server: the firewall lets in 22, 80 and 443; Caddy takes 80 and 443, gets the certificate and '
-          'passes requests to gateway:8080, checking /health/ready every 5 s; the gateway passes them to api:3000 and '
-          'notifications:3100; nothing else has a published port', f"""
+    graph('production', 'On the server: the firewall lets in 22, 80 and 443; Caddy takes 80 and 443, gets the certificate, and '
+          'shares requests between two gateway copies, checking /health/ready every 2 s; the gateways send API requests to '
+          'three API copies and the rest to notifications; nothing else has a published port', f"""
       net [label="the internet", fillcolor="{FILL['client']}"];
       fw [label="firewall: 22, 80, 443 only", fillcolor="{FILL['bad']}"];
       subgraph cluster_srv {{ label="the VPS"; fontname="{FONT}"; color="#9ca3af";
         caddy [label="Caddy :80 :443\\nHTTPS certificate, renewals", fillcolor="{FILL['lb']}"];
-        gw [label="gateway:8080\\n(not published)\\ntrust proxy 1", fillcolor="{FILL['lb']}"];
-        api [label="api:3000\\n(not published)\\ntrust proxy 2"]; nt [label="notifications:3100\\n(not published)"];
-        rest [label="worker, Postgres, both Redis,\\nJaeger, Prometheus\\n(no published ports)", fillcolor="{FILL['db']}"];
-        caddy -> gw [label="reverse_proxy\\nhealth_uri /health/ready, 5 s"]; gw -> api; gw -> nt; api -> rest; }}
+        gw [label="gateway, gateway-2 :8080\\n(not published)\\ntrust proxy 1", fillcolor="{FILL['lb']}"];
+        api [label="api-1, api-2, api-3 :3000\\n(not published)\\ntrust proxy 2"]; nt [label="notifications:3100\\n(not published)"];
+        rest [label="worker, Postgres + replica, both Redis,\\nMinIO, Jaeger, Prometheus\\n(no published ports)", fillcolor="{FILL['db']}"];
+        caddy -> gw [label="least_conn\\nhealth_uri /health/ready, 2 s"]; gw -> api [label="fewest in flight"]; gw -> nt; api -> rest; }}
       net -> fw -> caddy;""", rankdir='TB')
 
 
@@ -1490,13 +1490,15 @@ def deploy_outcome(ready_after_s):
 def deploy_script():
     assert DEPLOY_TRIES * DEPLOY_SLEEP_S == 60
     assert deploy_outcome(8) == 'deployed' and deploy_outcome(None) == 'rolled back' and deploy_outcome(90) == 'rolled back'
-    graph('deploy-script', 'deploy.sh: pull the new tag, up -d so migrate runs first, then check the public /health/ready up '
-          'to 30 times, 2 s apart; ready within 60 s saves the tag; otherwise start the old tag again and fail the job', f"""
-      pull [label="pull images for NEW_TAG", fillcolor="{FILL['client']}"];
-      up [label="compose up -d\\nmigrate first; a failed migration\\nstops the new version starting"];
+    graph('deploy-script', 'deploy.sh: pull the new tag and run the migrations, stopping if they fail; replace api-1, api-2, '
+          'api-3, then both gateways, one at a time, each waiting to be healthy; check the public /health/ready up to 30 '
+          'times, 2 s apart; ready within 60 s replaces the worker and notifications and saves the tag; otherwise roll the '
+          'old tag back the same way and fail the job', f"""
+      pull [label="pull images for NEW_TAG\\nrun migrate (stop if it fails)", fillcolor="{FILL['client']}"];
+      up [label="roll.sh: api-1, api-2, api-3,\\ngateway, gateway-2, one at a time"];
       chk [label="curl https://.../health/ready\\nup to {DEPLOY_TRIES} times, {DEPLOY_SLEEP_S} s apart", fillcolor="{FILL['lb']}"];
-      ok [label="ready within {DEPLOY_TRIES * DEPLOY_SLEEP_S} s:\\nsave NEW_TAG in .current-tag", fillcolor="{FILL['ok']}"];
-      bad [label="never ready: start OLD_TAG again,\\nexit 1 so the job fails", fillcolor="{FILL['bad']}"];
+      ok [label="ready within {DEPLOY_TRIES * DEPLOY_SLEEP_S} s: worker, notifications,\\nsave NEW_TAG in .current-tag", fillcolor="{FILL['ok']}"];
+      bad [label="never ready: roll OLD_TAG back\\nthe same way, exit 1", fillcolor="{FILL['bad']}"];
       pull -> up -> chk; chk -> ok [label="yes"]; chk -> bad [label="no"];""", rankdir='TB')
 
 
@@ -3257,6 +3259,403 @@ def scenario_results():
       a -> b [style=invis];""")
 
 
+# ---------------------------------------------------------------- 28 scaling out (added 2026-12-10)
+def lb_pick(policy, n=1000, gap_ms=10, dur_ms=(20, 2000, 20)):
+    """Three API copies, copy 2 sick (2 s an answer). Return how many requests each copy got."""
+    fins, per = [[], [], []], [0, 0, 0]
+    for i in range(n):
+        t = i * gap_ms
+        if policy == 'round robin':
+            c = i % 3
+        else:                                                # least in-flight, ties to the first copy
+            inflight = [sum(1 for f in fins[k] if f > t) for k in range(3)]
+            c = min(range(3), key=lambda k: (inflight[k], k))
+        fins[c].append(t + dur_ms[c])
+        per[c] += 1
+    return per
+
+
+def scale_copies():
+    graph('scale-copies', 'Three API copies in Compose: the gateway looks up the name api every 5 s and gets three addresses, '
+          'checks /health/ready on each every 2 s, and sends each request to the healthy copy with the fewest requests in '
+          'flight; workers, notifications and the databases are shared', f"""
+      gw [label="gateway :8080\\nlooks up api every 5 s\\nchecks each copy every 2 s", fillcolor="{FILL['lb']}"];
+      dns [label="Docker's DNS\\napi → 3 addresses", fillcolor="{FILL['client']}"];
+      a1 [label="api copy 1"]; a2 [label="api copy 2"]; a3 [label="api copy 3"];
+      sh [label="shared: Postgres, both Redis,\\nworker, notifications", fillcolor="{FILL['db']}"];
+      gw -> dns [style=dashed, label="every 5 s"];
+      gw -> a1 [label="fewest\\nin flight"]; gw -> a2; gw -> a3; a1 -> sh; a2 -> sh; a3 -> sh;""")
+
+
+def lb_sick():
+    rr, lif = lb_pick('round robin'), lb_pick('least in-flight')
+    assert rr == [334, 333, 333] and lif == [500, 5, 495]
+    assert lb_pick('round robin', n=600)[1] == 200                 # Scaling Out 1, quiz 2
+    bars_ex('lb-sick', '1,000 requests in 10 s to three copies, copy 2 sick and taking 2 s per answer: round robin sends 333 '
+            'customers to the sick copy, least in-flight sends 5',
+            ['round robin', 'least in-flight'], [rr[1], lif[1]], ' customers waited 2 s', highlight=(0,))
+
+
+GATEWAY_CHECK_S, GATEWAY_FAILS_TO_DROP, API_DRAIN_WAIT_S = 2, 1, 5
+
+
+def rolling_drain():
+    noticed = GATEWAY_CHECK_S * GATEWAY_FAILS_TO_DROP
+    assert noticed < API_DRAIN_WAIT_S                           # the gateway stops sending before the copy stops listening
+    steps = [(3, 0), (2, 1), (1, 2), (0, 3)]                     # (old, new) serving after each copy is replaced
+    assert all(o + n == 3 for o, n in steps)
+    serving_during = [o + n - 1 for o, n in steps[:-1]]          # while one copy is being replaced
+    assert min(serving_during) == 2
+    graph('rolling-drain', 'Replacing three copies one at a time: copy 1 gets SIGTERM and answers not ready; the gateway, checking '
+          'every 2 s, stops sending to it within 2 s, before the copy stops listening at 5 s; the new copy 1 starts and '
+          'becomes ready; then copy 2, then copy 3; at least two copies serve throughout', f"""
+      s0 [label="3 old copies serving", fillcolor="{FILL['client']}"];
+      t [label="copy 1: SIGTERM\\nreadiness → 503", fillcolor="{FILL['cache']}"];
+      g [label="gateway notices\\nwithin 2 s, stops sending", fillcolor="{FILL['lb']}"];
+      c [label="copy 1 stops listening at 5 s,\\nfinishes what it has", fillcolor="{FILL['cache']}"];
+      n [label="new copy 1 ready\\n(2 old, 1 new)", fillcolor="{FILL['ok']}"];
+      r [label="then copy 2, then copy 3\\n(never fewer than 2 serving)", fillcolor="{FILL['ok']}"];
+      s0 -> t -> g -> c -> n -> r;""", rankdir='TB')
+
+
+ONE_COPY = {   # what assumed one copy, and what happened with three
+    'changed': ['metrics: scraping the name api hit a random copy', 'connections: 3 pools of 10, counted against Postgres',
+                'photos: a volume works on one server only (MinIO next)', 'the gateway: now one door for three copies'],
+    'fine as it is': ['caches: each copy\'s LocalCache, 30 s at most', 'breakers: each copy decides for itself',
+                      'rate limits: in Redis since lesson 19', 'kitchen stream and chat: Redis pub/sub since lesson 20',
+                      'idempotency, schedules, outbox: in Postgres'],
+}
+
+
+def one_copy():
+    assert len(ONE_COPY['changed']) == 4 and len(ONE_COPY['fine as it is']) == 5
+    a = '\\n'.join(ONE_COPY['changed'])
+    b = '\\n'.join(ONE_COPY['fine as it is'])
+    graph('one-copy', 'Going through Mama Put for things that assume one copy: four needed changing (metrics scraping, the '
+          'Postgres connection count, photos on a local volume, the gateway as the one door) and five were already fine '
+          '(per-copy caches and breakers, rate limits in Redis, streams through Redis pub/sub, idempotency, schedules and '
+          'the outbox in Postgres)', f"""
+      c [label="needed changing (4)\\n{a}", fillcolor="{FILL['bad']}"];
+      f [label="already fine (5)\\n{b}", fillcolor="{FILL['ok']}"];
+      c -> f [style=invis];""")
+
+
+def prom_rate(samples):
+    """Prometheus treats any drop in a counter as a restart: the new value is all new."""
+    inc = 0
+    for a, b in zip(samples, samples[1:]):
+        inc += b - a if b >= a else b
+    return inc
+
+
+def scrape_random():
+    # copies' real request counters at three scrapes 15 s apart: each copy gets +30 per 15 s
+    copies = {1: [1000, 1030, 1060], 2: [400, 430, 460], 3: [700, 730, 760]}
+    true_inc = sum(v[-1] - v[0] for v in copies.values())
+    assert true_inc == 180
+    seen = [copies[1][0], copies[2][1], copies[3][2]]           # "api" answered by copy 1, then 2, then 3
+    assert seen == [1000, 430, 760] and prom_rate(seen) == 430 + 330
+    per_copy = sum(prom_rate(v) for v in copies.values())
+    assert per_copy == true_inc
+    graph('scrape-random', 'Scraping the name api reaches a random copy each time: three scrapes see 1,000, then 430, then 760, '
+          'which looks like a restart and an increase of 760 when the real increase was 180; scraping each copy separately '
+          'gives three series whose increases add up to exactly 180', f"""
+      bad [label="scrape api:9464\\nsees 1,000 → 430 → 760\\n\\"a restart\\", +760", fillcolor="{FILL['bad']}"];
+      good [label="scrape each copy (dns_sd)\\n1,000→1,060 · 400→460 · 700→760\\n+60 +60 +60 = +180", fillcolor="{FILL['ok']}"];
+      bad -> good [label="fix"];""")
+
+
+PG_MAX, PG_RESERVED, POOL = 100, 3, 10
+OTHER_POOLS = {'worker': 10, 'notifications': 10}
+
+
+def pg_budget(copies):
+    return copies * POOL + sum(OTHER_POOLS.values())
+
+
+def pg_budget_pic():
+    usable = PG_MAX - PG_RESERVED
+    assert pg_budget(3) == 50 and pg_budget(3) <= usable
+    max_copies = (usable - sum(OTHER_POOLS.values())) // POOL
+    assert max_copies == 7 and pg_budget(8) == 100 > usable
+    assert (usable - sum(OTHER_POOLS.values())) // 8 == 9        # Scaling Out 2, quiz 2: pools of 8
+    bars_ex('pg-budget', 'Postgres allows 100 connections and keeps 3 for its superuser: three API copies with pools of 10 plus '
+            'the worker and notifications use 50; seven copies use 90; an eighth would need 100, three more than there are',
+            ['1 copy', '3 copies', '7 copies', '8 copies'], [pg_budget(1), pg_budget(3), pg_budget(7), pg_budget(8)],
+            ' of 97 connections', highlight=(3,))
+
+
+# ---------------------------------------------------------------- 28 read replicas and partitioning (added 2026-12-10)
+FRESH_S, LAG_LIMIT_S = 5, 5
+
+
+def read_from(user_wrote_s_ago, replica_lag_s, route_ok_for_replica=True):
+    if not route_ok_for_replica:
+        return 'primary'
+    if user_wrote_s_ago is not None and user_wrote_s_ago < FRESH_S:
+        return 'primary'
+    if replica_lag_s >= LAG_LIMIT_S:
+        return 'primary'
+    return 'replica'
+
+
+def replica_setup():
+    graph('replica-setup', 'A read replica: the primary takes every write and streams its write-ahead log to the replica, which '
+          'replays it and answers reads; the replica was started from a pg_basebackup copy and connects as the replicator '
+          'user; the API has two pools, one for each', f"""
+      api [label="API copy\\nwritePool · readPool"];
+      p [label="postgres (primary)\\nevery write", shape=cylinder, fillcolor="{FILL['db']}"];
+      r [label="postgres-replica\\nread only, replays the WAL", shape=cylinder, fillcolor="{FILL['db']}"];
+      api -> p [label="writes, fresh reads"]; api -> r [label="reads that can be\\na moment old"];
+      p -> r [label="WAL stream\\n(replicator user)"];""")
+
+
+def replica_route():
+    assert read_from(None, 0.3) == 'replica'
+    assert read_from(0.1, 0.3) == 'primary'                     # Ada just ordered
+    assert read_from(6, 0.3) == 'replica'
+    assert read_from(None, 7) == 'primary'                      # replica too far behind
+    assert read_from(None, 0.1, route_ok_for_replica=False) == 'primary'
+    assert LAG_LIMIT_S <= FRESH_S                               # a replica allowed to serve is never further behind than the window
+    graph('replica-route', 'Where a read goes: writes and the routes marked primary-only always go to the primary; a customer '
+          'who wrote in the last 5 s reads from the primary; otherwise the replica answers, unless it is 5 s or more behind', f"""
+      q [label="a read", fillcolor="{FILL['client']}"];
+      a [label="route marked\\nprimary-only?"]; b [label="this customer wrote\\nin the last 5 s?"];
+      c [label="replica 5 s or\\nmore behind?"];
+      P [label="primary", shape=cylinder, fillcolor="{FILL['db']}"]; R [label="replica", shape=cylinder, fillcolor="{FILL['db']}"];
+      q -> a; a -> P [label="yes"]; a -> b [label="no"]; b -> P [label="yes"]; b -> c [label="no"];
+      c -> P [label="yes"]; c -> R [label="no"];""", rankdir='TB')
+
+
+def read_your_writes():
+    order_at, lag, read_at = 0.000, 0.300, 0.100
+    assert read_at < order_at + lag                             # the replica hasn't got the order yet
+    assert read_from(read_at - order_at, lag) == 'primary'
+    graph('read-your-writes', 'Ada places an order at 12:00:00.000; the replica is 300 ms behind and has it at 12:00:00.300; her '
+          'app reloads her orders at 12:00:00.100; from the replica the new order is missing; with the 5-second rule her '
+          'read goes to the primary and the order is there', f"""
+      w [label="12:00:00.000\\nAda's order written\\n(primary)", fillcolor="{FILL['client']}"];
+      r [label="12:00:00.100\\nher app reloads My orders"];
+      bad [label="from the replica:\\nno order yet (it arrives at .300)", fillcolor="{FILL['bad']}"];
+      good [label="wrote 0.1 s ago < 5 s:\\nprimary, order there", fillcolor="{FILL['ok']}"];
+      w -> r; r -> bad [label="without the rule"]; r -> good [label="with it"];""")
+
+
+from datetime import date  # noqa: E402
+
+RETENTION_DAYS = 90
+
+
+def month_end(y, m):
+    nxt = date(y + (m == 12), m % 12 + 1, 1)
+    return nxt - timedelta(days=1)
+
+
+def droppable(y, m, today):
+    return (today - month_end(y, m)).days > RETENTION_DAYS
+
+
+def outbox_partitions():
+    before_last = date(2026, 12, 31)                             # the old table, attached as "everything before 2027"
+    assert before_last + timedelta(days=90) == date(2027, 3, 31)  # so it is dropped on 1 April
+    mar_last = month_end(2027, 3)
+    assert mar_last + timedelta(days=90) == date(2027, 6, 29)
+    assert not droppable(2027, 3, date(2027, 6, 29)) and droppable(2027, 3, date(2027, 6, 30))
+    assert not droppable(2027, 4, date(2027, 6, 30))
+    assert not droppable(2027, 4, date(2027, 7, 29)) and droppable(2027, 4, date(2027, 7, 30))   # Partitioning, quiz 1
+    assert months_touched(date(2027, 6, 10), 26) == ['2027_05', '2027_06']                       # quiz 2: since 15 May
+    graph('outbox-partitions', 'The outbox split by month, as it looks in June 2027: on 30 June March\'s newest event is 91 '
+          'days old, so the whole partition is detached from outbox and attached to event_archive, with no rows copied; '
+          'April, May and June stay; July was made ahead of time on 20 June; the old table, attached as everything before '
+          'January 2027, moved the same way on 1 April', f"""
+      t [label="outbox (partitioned by occurred_at)", fillcolor="{FILL['client']}"];
+      ar [label="event_archive\\n(same columns, by month)", fillcolor="{FILL['db']}", shape=cylinder];
+      b [label="outbox_before_2027_01\\nmoved 1 Apr 2027", fillcolor="{FILL['client']}", style="rounded,dashed"];
+      s [label="outbox_2027_03\\nmoved 30 Jun\\n(newest row 91 days old)", fillcolor="{FILL['cache']}"];
+      o [label="outbox_2027_04"]; n [label="outbox_2027_05"]; d [label="outbox_2027_06\\n(new events land here)", fillcolor="{FILL['ok']}"];
+      j [label="outbox_2027_07\\nmade on 20 Jun", fillcolor="{FILL['cache']}"];
+      t -> o; t -> n; t -> d; t -> j;
+      t -> s [style=dashed, label="DETACH"]; s -> ar [label="ATTACH"]; b -> ar [style=dashed];""", rankdir='TB')
+
+
+def months_touched(today, days):
+    start = today - timedelta(days=days)
+    out, y, m = [], start.year, start.month
+    while (y, m) <= (today.year, today.month):
+        out.append(f'{y}_{m:02d}')
+        y, m = y + (m == 12), m % 12 + 1
+    return out
+
+
+def partition_prune():
+    today = date(2027, 6, 10)
+    assert months_touched(today, 7) == ['2027_06']
+    assert months_touched(today, 30) == ['2027_05', '2027_06']
+    assert months_touched(today, 90) == ['2027_03', '2027_04', '2027_05', '2027_06']
+    graph('partition-prune', 'On 10 June 2027, a replay of the last 7 days reads only June\'s partition; the last 30 days '
+          'read May and June; a query with no occurred_at condition must read every partition', f"""
+      a [label="last 7 days\\n(from 3 Jun)", fillcolor="{FILL['client']}"]; b [label="last 30 days\\n(from 11 May)", fillcolor="{FILL['client']}"];
+      c [label="no date at all\\n(by id only)", fillcolor="{FILL['bad']}"];
+      d [label="outbox_2027_06", fillcolor="{FILL['ok']}"]; n [label="outbox_2027_05", fillcolor="{FILL['ok']}"];
+      all [label="every partition", fillcolor="{FILL['bad']}"];
+      a -> d; b -> n; b -> d; c -> all;""")
+
+
+def attach_old():
+    graph('attach-old', 'Turning the outbox into a partitioned table in December without copying it: add a CHECK that every '
+          'row is before 1 January 2027 (checked once, while writes continue), make a new partitioned table, attach the old '
+          'table as the partition for everything before January (no scan, thanks to the CHECK), add the January and '
+          'February partitions, then swap the names in one short transaction', f"""
+      a [label="1. CHECK (occurred_at < '2027-01-01')\\nNOT VALID, then VALIDATE", fillcolor="{FILL['client']}"];
+      b [label="2. outbox_new\\nPARTITION BY RANGE (occurred_at)"];
+      c [label="3. ATTACH old outbox\\nFOR VALUES FROM (MINVALUE)\\nTO ('2027-01-01'): no scan"];
+      d [label="4. January, February\\npartitions made"];
+      e [label="5. rename in one\\nshort transaction", fillcolor="{FILL['ok']}"];
+      a -> b -> c -> d -> e;""", rankdir='TB')
+
+
+# ---------------------------------------------------------------- 29 DNS and TLS (added 2026-12-10)
+DNS_RECORDS = [('A', 'api', '203.0.113.10'), ('AAAA', 'api', '2001:db8::10'), ('CAA', '@', '0 issue "letsencrypt.org"'),
+               ('TXT', '@', 'v=spf1 include:<email provider> -all'), ('TXT', '<selector>._domainkey', 'DKIM public key'),
+               ('TXT', '_dmarc', 'v=DMARC1; p=quarantine')]
+
+
+def dns_records():
+    assert sum(1 for t, *_ in DNS_RECORDS if t == 'TXT') == 3
+    rows = '\\l'.join(f'{t:5} {n:22} {v}'.replace('"', '\\"') for t, n, v in DNS_RECORDS) + '\\l'
+    graph('dns-records', 'Mama Put\'s DNS records: A and AAAA send api.mamaput.example to the server\'s addresses; CAA lets only '
+          'Let\'s Encrypt issue certificates; three TXT records (SPF, DKIM, DMARC) let mail servers trust the receipts '
+          'notifications sends', f"""
+      z [label="mamaput.example\\l{rows}", fillcolor="{FILL['client']}", fontname="monospace"];
+      w [label="web: A, AAAA, CAA", fillcolor="{FILL['lb']}"]; m [label="email: SPF, DKIM, DMARC", fillcolor="{FILL['cache']}"];
+      z -> w; z -> m;""")
+
+
+def ttl_move():
+    old_ttl, new_ttl = 3600, 300
+    lower_at = -26 * 3600                                       # a day and a bit before the move
+    assert -lower_at >= old_ttl                                  # every cached copy of the old TTL has expired by the move
+    quiz_ttl, quiz_move_h = 7200, 10                             # quiz 1: lower by 08:00 for a 10:00 move
+    assert quiz_move_h - quiz_ttl / 3600 == 8
+    worst_stale_after_move = new_ttl
+    assert worst_stale_after_move == 300
+    graph('ttl-move', 'Moving api to a new server: lower the TTL from 3,600 s to 300 s a day before, so every resolver\'s copy '
+          'of the long TTL has expired; change the address; for at most 300 s some phones still use the old server, which '
+          'keeps running until the old address stops getting traffic', f"""
+      a [label="a day before:\\nTTL 3,600 → 300", fillcolor="{FILL['client']}"];
+      b [label="move: A record →\\nthe new address"];
+      c [label="up to 300 s:\\nsome phones still on the old one", fillcolor="{FILL['cache']}"];
+      d [label="old server idle:\\nturn it off; TTL back to 3,600", fillcolor="{FILL['ok']}"];
+      a -> b -> c -> d;""")
+
+
+def cert_renewal():
+    issued = date(2026, 12, 14)
+    life = 90
+    expires = issued + timedelta(days=life)
+    renew = expires - timedelta(days=life // 3)
+    assert expires == date(2027, 3, 14) and renew == date(2027, 2, 12)
+    q = date(2027, 3, 16) + timedelta(days=90)                   # the lesson's quiz 3
+    assert q == date(2027, 6, 14) and q - timedelta(days=30) == date(2027, 5, 15)
+    graph('cert-renewal', 'Caddy\'s certificate for api.mamaput.example: issued 14 December 2026, valid 90 days to 14 March '
+          '2027; Caddy renews when a third of its life is left, on 12 February, so a failed renewal has 30 days of retries '
+          'before anything expires', f"""
+      i [label="14 Dec 2026\\nissued (HTTP-01 on port 80)", fillcolor="{FILL['ok']}"];
+      r [label="12 Feb 2027\\nrenewal starts (30 days left)", fillcolor="{FILL['cache']}"];
+      e [label="14 Mar 2027\\nwould expire", fillcolor="{FILL['bad']}"];
+      i -> r [label="60 days"]; r -> e [label="30 days of retries"];""")
+
+
+# ---------------------------------------------------------------- 29 Kubernetes and Terraform (added 2026-12-10)
+def k8s_objects():
+    graph('k8s-objects', 'Mama Put on Kubernetes: the Ingress (Traefik, with cert-manager\'s certificate) sends traffic to the '
+          'gateway Service; the gateway finds API pods through a headless Service; each Deployment keeps its pods running; '
+          'migrations run as a Job before each rollout; settings come from a ConfigMap and a Secret; Postgres and Redis stay '
+          'on their own servers', f"""
+      ing [label="Ingress (Traefik)\\nTLS from cert-manager", fillcolor="{FILL['lb']}"];
+      gws [label="Service gateway"]; gw [label="Deployment gateway\\n2 pods"];
+      apis [label="headless Service api\\n(DNS → ready pod IPs)"]; api [label="Deployment api\\n3 pods"];
+      wk [label="Deployment worker · notifications"]; job [label="Job migrate\\n(before each rollout)", fillcolor="{FILL['client']}"];
+      cfg [label="ConfigMap + Secret", fillcolor="{FILL['cache']}"];
+      data [label="data servers:\\nPostgres primary + replica, Redis ×2", shape=cylinder, fillcolor="{FILL['db']}"];
+      ing -> gws -> gw -> apis -> api; api -> data; wk -> data; job -> data; cfg -> api [style=dashed]; cfg -> gw [style=dashed];""",
+          rankdir='TB')
+
+
+def rolling_steps(replicas, surge, unavailable):
+    """Kubernetes rolling update, one pod at a time; returns (old ready, new ready) after each step."""
+    old, new, steps = replicas, 0, [(replicas, 0)]
+    while new < replicas:
+        new += 1                                                 # surge: a new pod becomes ready
+        steps.append((old, new))
+        if old > 0 and old + new > replicas + surge - 1:
+            old -= 1                                             # then an old pod is removed
+            steps.append((old, new))
+    return steps
+
+
+def k8s_rolling():
+    steps = rolling_steps(3, 1, 0)
+    assert steps == [(3, 0), (3, 1), (2, 1), (2, 2), (1, 2), (1, 3), (0, 3)]
+    assert min(o + n for o, n in steps) == 3 and max(o + n for o, n in steps) == 4
+    q = rolling_steps(4, 1, 0)                                        # quiz: 4 replicas
+    assert min(o + n for o, n in q) == 4 and max(o + n for o, n in q) == 5
+    label = '\\n'.join(f'old {o} · new {n}  ({o + n} ready)' for o, n in steps)
+    graph('k8s-rolling', 'A rolling update with 3 replicas, maxSurge 1 and maxUnavailable 0: a new pod must be ready before an '
+          'old one goes; there are never fewer than 3 ready pods and never more than 4 pods in all', f"""
+      s [label="{label}", fillcolor="{FILL['client']}", fontname="monospace"];
+      r [label="maxSurge 1: at most 4 pods\\nmaxUnavailable 0: never under 3 ready", fillcolor="{FILL['ok']}"];
+      s -> r;""")
+
+
+PRESTOP_S, APP_DEADLINE_S, K8S_GRACE_S = 5, 20, 30
+
+
+def pod_stop():
+    assert PRESTOP_S + APP_DEADLINE_S < K8S_GRACE_S
+    assert 10 + 25 > K8S_GRACE_S                                     # quiz: preStop 10 s + 25 s deadline is killed at 30 s
+    assert PRESTOP_S >= 5                                       # the gateway re-reads the headless Service every 5 s
+    graph('pod-stop', 'When Kubernetes stops an API pod: it leaves the headless Service at once; the preStop hook sleeps 5 s, '
+          'long enough for the gateway\'s next 5-second lookup; then SIGTERM starts lesson 28\'s shutdown with its own 20-s '
+          'deadline; 5 + 20 = 25 s fits inside the 30-s grace period, after which Kubernetes would kill it', f"""
+      a [label="0 s: pod terminating\\nremoved from Service DNS", fillcolor="{FILL['cache']}"];
+      b [label="preStop: sleep 5 s\\n(gateway's next lookup)"];
+      c [label="5 s: SIGTERM\\nlesson 28's shutdown, 20-s deadline"];
+      d [label="by 25 s: exited", fillcolor="{FILL['ok']}"]; e [label="30 s: SIGKILL\\n(never reached)", fillcolor="{FILL['bad']}"];
+      a -> b -> c -> d; d -> e [style=dashed];""")
+
+
+TF_RESOURCES = {'hcloud_ssh_key': 1, 'hcloud_network': 1, 'hcloud_network_subnet': 1, 'hcloud_firewall': 2,
+                'hcloud_server': 5, 'hcloud_load_balancer': 1, 'hcloud_load_balancer_network': 1,
+                'hcloud_load_balancer_service': 2, 'hcloud_load_balancer_target': 1, 'cloudflare_dns_record': 2}
+
+
+def tf_plan():
+    total = sum(TF_RESOURCES.values())
+    assert total == 17 and TF_RESOURCES['hcloud_server'] == 3 + 2   # 3 cluster nodes, 2 data servers
+    assert total + 1 == 18                                           # quiz: a fourth node adds exactly one resource
+    graph('tf-plan', 'What the Terraform files describe: an SSH key, one private network, two firewalls (SSH and the Kubernetes '
+          'API from your address only), five servers (three cluster nodes, two data servers), a load balancer on the private '
+          'network sending ports 80 and 443 to the nodes, and DNS A and AAAA records for api: 17 resources, with the state '
+          'in a locked bucket', f"""
+      dns [label="DNS: api A + AAAA\\n→ the load balancer", fillcolor="{FILL['client']}"];
+      lb [label="load balancer\\n:80 :443 → nodes, privately\\n(PROXY protocol)", fillcolor="{FILL['lb']}"];
+      k [label="3 cluster nodes (k3s servers)\\npublic: only 22 and 6443, from you"];
+      d [label="2 data servers\\nPostgres + replica, Redis, MinIO\\npublic: only 22, from you", shape=cylinder, fillcolor="{FILL['db']}"];
+      st [label="state: a private bucket,\\nlocked while in use", fillcolor="{FILL['cache']}"];
+      dns -> lb -> k -> d [label="private network\\n10.0.1.0/24"]; st -> k [style=dashed, label="remembers ids"];""")
+
+
+def tf_flow():
+    graph('tf-flow', 'Changing infrastructure: a pull request runs terraform plan and posts what would change; merging to main '
+          'waits for a person\'s approval, then applies exactly the plan that was reviewed; every night a plan with '
+          '-detailed-exitcode reports drift (exit code 2) if someone changed something by hand', f"""
+      pr [label="pull request:\\nfmt, validate, plan\\nplan posted for review", fillcolor="{FILL['client']}"];
+      ap [label="merge to main:\\napproval, then apply\\nthe reviewed plan", fillcolor="{FILL['ok']}"];
+      dr [label="nightly:\\nplan -detailed-exitcode\\n2 = drift, alert", fillcolor="{FILL['cache']}"];
+      pr -> ap; ap -> dr [style=dashed];""")
+
+
 if __name__ == '__main__':
     setup()
     request_path()
@@ -3292,5 +3691,8 @@ if __name__ == '__main__':
               cqrs_sides, board_versions, board_gap, board_swap,
               loop_block, flame, heap_leak, lunch_shape, open_closed, stress_steps, spike_pic, soak_pool,
               error_budget, burn_alerts, toxi_setup, chaos_pool, backlog_drain,
-              reset_rules, session_end, scenario_map, openapi_walk, scenario_results):
+              reset_rules, session_end, scenario_map, openapi_walk, scenario_results,
+              scale_copies, lb_sick, rolling_drain, one_copy, scrape_random, pg_budget_pic,
+              replica_setup, replica_route, read_your_writes, outbox_partitions, partition_prune, attach_old,
+              dns_records, ttl_move, cert_renewal, k8s_objects, k8s_rolling, pod_stop, tf_plan, tf_flow):
         f()

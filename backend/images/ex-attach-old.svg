@@ -1,0 +1,49 @@
+<svg role="img" width="289pt" height="363pt"
+ viewBox="0.00 0.00 289.00 363.00" xmlns="http://www.w3.org/2000/svg">
+<title>Turning the outbox into a partitioned table in December without copying it: add a CHECK that every row is before 1 January 2027 (checked once, while writes continue), make a new partitioned table, attach the old table as the partition for everything before January (no scan, thanks to the CHECK), add the January and February partitions, then swap the names in one short transaction</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 344.9)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-344.9 271.35,-344.9 271.35,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M241.35,-326.9C241.35,-326.9 12,-326.9 12,-326.9 6,-326.9 0,-320.9 0,-314.9 0,-314.9 0,-301.82 0,-301.82 0,-295.82 6,-289.82 12,-289.82 12,-289.82 241.35,-289.82 241.35,-289.82 247.35,-289.82 253.35,-295.82 253.35,-301.82 253.35,-301.82 253.35,-314.9 253.35,-314.9 253.35,-320.9 247.35,-326.9 241.35,-326.9"/>
+<text xml:space="preserve" text-anchor="middle" x="126.67" y="-309.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. CHECK (occurred_at &lt; &#39;2027&#45;01&#45;01&#39;)</text>
+<text xml:space="preserve" text-anchor="middle" x="126.67" y="-296.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">NOT VALID, then VALIDATE</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M236.47,-257.82C236.47,-257.82 16.88,-257.82 16.88,-257.82 10.88,-257.82 4.88,-251.82 4.88,-245.82 4.88,-245.82 4.88,-232.74 4.88,-232.74 4.88,-226.74 10.88,-220.74 16.88,-220.74 16.88,-220.74 236.47,-220.74 236.47,-220.74 242.47,-220.74 248.47,-226.74 248.47,-232.74 248.47,-232.74 248.47,-245.82 248.47,-245.82 248.47,-251.82 242.47,-257.82 236.47,-257.82"/>
+<text xml:space="preserve" text-anchor="middle" x="126.67" y="-240.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. outbox_new</text>
+<text xml:space="preserve" text-anchor="middle" x="126.67" y="-226.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PARTITION BY RANGE (occurred_at)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M126.67,-289.38C126.67,-282.62 126.67,-274.76 126.67,-267.35"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="129.48,-267.82 126.68,-259.82 123.88,-267.82 129.48,-267.82"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M225.97,-188.74C225.97,-188.74 27.38,-188.74 27.38,-188.74 21.38,-188.74 15.38,-182.74 15.38,-176.74 15.38,-176.74 15.38,-150.16 15.38,-150.16 15.38,-144.16 21.38,-138.16 27.38,-138.16 27.38,-138.16 225.97,-138.16 225.97,-138.16 231.97,-138.16 237.97,-144.16 237.97,-150.16 237.97,-150.16 237.97,-176.74 237.97,-176.74 237.97,-182.74 231.97,-188.74 225.97,-188.74"/>
+<text xml:space="preserve" text-anchor="middle" x="126.67" y="-171.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. ATTACH old outbox</text>
+<text xml:space="preserve" text-anchor="middle" x="126.67" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">FOR VALUES FROM (MINVALUE)</text>
+<text xml:space="preserve" text-anchor="middle" x="126.67" y="-144.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">TO (&#39;2027&#45;01&#45;01&#39;): no scan</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M126.67,-220.41C126.67,-213.81 126.67,-206.09 126.67,-198.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="129.48,-198.64 126.68,-190.64 123.88,-198.64 129.48,-198.64"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M186.6,-106.16C186.6,-106.16 66.75,-106.16 66.75,-106.16 60.75,-106.16 54.75,-100.16 54.75,-94.16 54.75,-94.16 54.75,-81.08 54.75,-81.08 54.75,-75.08 60.75,-69.08 66.75,-69.08 66.75,-69.08 186.6,-69.08 186.6,-69.08 192.6,-69.08 198.6,-75.08 198.6,-81.08 198.6,-81.08 198.6,-94.16 198.6,-94.16 198.6,-100.16 192.6,-106.16 186.6,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="126.67" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4. January, February</text>
+<text xml:space="preserve" text-anchor="middle" x="126.67" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">partitions made</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M126.67,-137.87C126.67,-130.83 126.67,-123.12 126.67,-115.93"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="129.48,-116.07 126.68,-108.07 123.88,-116.07 129.48,-116.07"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M175.72,-37.08C175.72,-37.08 77.62,-37.08 77.62,-37.08 71.62,-37.08 65.62,-31.08 65.62,-25.08 65.62,-25.08 65.62,-12 65.62,-12 65.62,-6 71.62,0 77.62,0 77.62,0 175.72,0 175.72,0 181.72,0 187.72,-6 187.72,-12 187.72,-12 187.72,-25.08 187.72,-25.08 187.72,-31.08 181.72,-37.08 175.72,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="126.67" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5. rename in one</text>
+<text xml:space="preserve" text-anchor="middle" x="126.67" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">short transaction</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M126.67,-68.64C126.67,-61.88 126.67,-54.02 126.67,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="129.48,-47.08 126.68,-39.08 123.88,-47.08 129.48,-47.08"/>
+</g>
+</g>
+</svg>

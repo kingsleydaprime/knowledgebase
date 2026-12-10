@@ -9,7 +9,7 @@ Part 1 left two tested images in the registry for every merge. Now they need a h
 ## Before you start
 <!-- bite: 94bdb5a1-8937-4fde-9070-9ba8ebafeb17 -->
 
-You should have the CI pipeline and tagged images from [[backend/frameworks/express/29-ci-and-deployment-1|CI and Deployment 1]]. You'll also need a small Linux server (a VPS) with Docker installed and a domain name pointing at it. [[devops/04-vps/vps-setup|VPS Setup]] covers getting one ready. If you don't have one yet, read this part now and come back to the practice later.
+You should have the CI pipeline and tagged images from [[backend/frameworks/express/29-ci-and-deployment-1|CI and Deployment 1]], the API copies and `ops/roll.sh` from [[backend/frameworks/express/28-scaling-out-1|Scaling Out 1]], and the DNS records and Caddyfile from [[backend/frameworks/express/29-dns-and-tls|DNS and TLS]]. You'll also need a small Linux server (a VPS) with Docker installed and a domain name pointing at it. [[devops/04-vps/vps-setup|VPS Setup]] covers getting one ready. If you don't have one yet, read this part now and come back to the practice later.
 
 After this lesson you will be able to:
 
@@ -41,22 +41,45 @@ Part 1 made every pull request pass type-checks and tests on real databases, and
 On the VPS, the system runs from the same `compose.yaml`, with a second file, `compose.prod.yaml`, that changes only what's different in production:
 
 ```yaml
+x-api-image: &api-image
+  image: ghcr.io/you/mama-put/api:${IMAGE_TAG:?}
+  build: !reset null
+
+x-behind-two-proxies: &behind-two
+  TRUST_PROXY_HOPS: "2"
+
 services:
-  migrate:
-    image: ghcr.io/you/mama-put/api:${IMAGE_TAG:?}
+  migrate: { <<: *api-image }
+  api-1: { <<: *api-image, environment: *behind-two }
+  api-2: { <<: *api-image, environment: *behind-two }
+  api-3: { <<: *api-image, environment: *behind-two }
+  worker: { <<: *api-image }
+  notifications:
+    image: ghcr.io/you/mama-put/notifications:${IMAGE_TAG:?}
     build: !reset null
-  api:
-    image: ghcr.io/you/mama-put/api:${IMAGE_TAG:?}
+
+  gateway:
+    image: ghcr.io/you/mama-put/gateway:${IMAGE_TAG:?}
     build: !reset null
     ports: !reset []
     environment:
       TRUST_PROXY_HOPS: "1"
-  worker:
-    image: ghcr.io/you/mama-put/api:${IMAGE_TAG:?}
-    build: !reset null
-  notifications:
-    image: ghcr.io/you/mama-put/notifications:${IMAGE_TAG:?}
-    build: !reset null
+  gateway-2:                             # a whole service: YAML anchors can't reach into compose.yaml
+    image: ghcr.io/you/mama-put/gateway:${IMAGE_TAG:?}
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    env_file: [.env]
+    environment:
+      API_URL: http://api:3000
+      NOTIFICATIONS_URL: http://notifications:3100
+      QUEUE_REDIS_URL: redis://queue-redis:6379
+      TRUST_PROXY_HOPS: "1"
+      OTEL_SERVICE_NAME: gateway
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health/ready').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
 
   caddy:
     image: caddy:2
@@ -65,34 +88,22 @@ services:
     volumes:
       - ./ops/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
-    depends_on: [api]
+    depends_on: [gateway, gateway-2]
 
 volumes:
   caddy_data:
 ```
 
-1. **`image: ...:${IMAGE_TAG}` and `build: !reset null`**: in production, don't build; pull the exact image CI built. `IMAGE_TAG` must be set, or Compose refuses.
-2. **`ports: !reset []` on the API**: port 3000 isn't published at all any more. The only doors to the internet are Caddy's 80 and 443.
-3. **`TRUST_PROXY_HOPS: 1`**: there's exactly one proxy in front now, so lesson 14's `trust proxy` is 1, and rate limits see real customer addresses.
+1. **`image: ...:${IMAGE_TAG}` and `build: !reset null`**: in production, don't build; pull the exact image CI built, for every API copy, the worker, notifications and both gateways. `IMAGE_TAG` must be set, or Compose refuses.
+2. **Two gateways, and nothing else published.** `ports: !reset []` takes the gateway's `127.0.0.1:8080` away; the only doors to the internet are Caddy's 80 and 443. The second gateway exists only here, because in development one is enough.
+3. **`TRUST_PROXY_HOPS`**: the gateway has one proxy in front (Caddy), so 1; the API has two (Caddy, then a gateway), so 2. Lesson 14's rate limits then see the real customer's address.
 
 ## Step 2: Caddy, and the server
 <!-- bite: 13c4499a-e5a2-499f-bdc5-2aa66959b71f -->
 
 One more container sits in front of everything, and the server needs a little setting up once.
 
-`ops/Caddyfile`:
-
-```text
-api.mamaput.example {
-	reverse_proxy api:3000 {
-		health_uri /health/ready
-		health_interval 5s
-	}
-	encode zstd gzip
-}
-```
-
-That's all Caddy needs. It gets a free HTTPS certificate for `api.mamaput.example` by itself, renews it by itself, redirects HTTP to HTTPS, and sends requests to the API. It checks `/health/ready` every 5 seconds, which is the readiness check lesson 28 built, doing its job. (`encode` compresses responses; Caddy knows not to buffer the SSE stream from lesson 20.)
+`ops/Caddyfile` is the one from [[backend/frameworks/express/29-dns-and-tls|DNS and TLS]]: Caddy answers for `api.mamaput.example`, gets and renews its certificate by itself, redirects HTTP to HTTPS, and shares requests between `gateway:8080` and `gateway-2:8080`, checking each one's `/health/ready` every 2 seconds. (`encode` compresses responses; Caddy knows not to buffer the SSE stream from lesson 20.)
 
 On the server, once:
 
@@ -107,7 +118,7 @@ Paystack's webhook URL becomes `https://api.mamaput.example/webhooks/paystack`, 
 
 What the internet can reach on the server, and what it can't.
 
-![The firewall lets in only ports 22, 80 and 443; Caddy takes 80 and 443, gets the HTTPS certificate, and passes requests to api:3000 on the internal network, checking /health/ready every 5 seconds; the API, the worker, notifications, Postgres and both Redis servers have no published ports at all](../../images/ex-production.svg)
+![On the server: the firewall lets in 22, 80 and 443; Caddy takes 80 and 443, gets the certificate, and shares requests between two gateway copies, checking /health/ready every 2 s; the gateways send API requests to three API copies and the rest to notifications; nothing else has a published port](../../images/ex-production.svg)
 
 ## Step 3: deploying from CI
 <!-- bite: 3821b157-d595-4183-85b4-72696e4924c1 -->
@@ -145,46 +156,52 @@ The steps themselves live in a script on the server, `deploy.sh`, so you can run
 #!/bin/bash
 set -euo pipefail
 NEW_TAG="$1"
+export COMPOSE_PROD=1
 COMPOSE="docker compose -f compose.yaml -f compose.prod.yaml"
 OLD_TAG="$(cat .current-tag 2>/dev/null || true)"
+ROLL="api-1 api-2 api-3 gateway gateway-2"
+
+ready() {                                  # is the public URL answering?
+  for i in $(seq 1 30); do
+    curl -fsS https://api.mamaput.example/health/ready > /dev/null && return 0
+    sleep 2
+  done
+  return 1
+}
 
 export IMAGE_TAG="$NEW_TAG"
-$COMPOSE pull migrate api worker notifications
-$COMPOSE up -d --remove-orphans     # migrate runs first; api and worker wait for it to succeed
+$COMPOSE pull
+$COMPOSE run --rm migrate                  # migrations first; a failure stops everything here
+if ./ops/roll.sh $ROLL && ready; then
+  $COMPOSE up -d --no-deps worker notifications
+  echo "$NEW_TAG" > .current-tag
+  echo "deployed $NEW_TAG"
+  exit 0
+fi
 
-# Is the new version really serving?
-for i in $(seq 1 30); do
-  if curl -fsS https://api.mamaput.example/health/ready > /dev/null; then
-    echo "$NEW_TAG" > .current-tag
-    echo "deployed $NEW_TAG"
-    exit 0
-  fi
-  sleep 2
-done
-
-echo "new version not ready after 60 s, rolling back to $OLD_TAG"
+echo "new version not ready, rolling back to $OLD_TAG"
 if [ -n "$OLD_TAG" ]; then
   export IMAGE_TAG="$OLD_TAG"
-  $COMPOSE up -d api worker notifications
+  ./ops/roll.sh $ROLL
 fi
 exit 1
 ```
 
-In words: pull the new images; start them (Compose runs `migrate` first, and lesson 28's `depends_on` means a failed migration stops the new version from starting at all); check the public health URL for a minute; if it's healthy, remember this tag; if not, put the previous tag back and fail the job, so you hear about it.
+In words: pull the new images; run the migrations and stop if they fail; replace the API copies and then the gateways **one at a time** with Scaling Out 1's `roll.sh`, each waiting for the last to be healthy; check the public health URL for up to a minute; if it's healthy, replace the worker and notifications and remember this tag; if not, roll the old tag back the same way and fail the job, so you hear about it.
 
 ## Seeing a deploy check itself
 <!-- bite: 83cd68d2-d140-4f98-91d6-1efd0285cf9f -->
 
 What `deploy.sh` does, and the two ways it ends.
 
-![deploy.sh pulls the images for the new tag and runs up -d, so migrate runs first and a failed migration stops the new version from starting; then it checks the public /health/ready up to 30 times, 2 seconds apart; if it answers within 60 seconds, the new tag is saved in .current-tag; if not, the old tag is started again and the job fails so someone hears about it](../../images/ex-deploy-script.svg)
+![deploy.sh pulls the new tag and runs the migrations, stopping if they fail; replaces api-1, api-2, api-3, then both gateways, one at a time, each waiting to be healthy; checks the public /health/ready up to 30 times, 2 seconds apart; ready within 60 seconds replaces the worker and notifications and saves the tag; otherwise it rolls the old tag back the same way and fails the job](../../images/ex-deploy-script.svg)
 
 ## Step 4: an honest limit
 <!-- bite: 42e79202-1ac6-4d78-80ee-b01434e77da3 -->
 
-The deploy works, but on one server it isn't perfect, and it's worth knowing why.
+The deploy now replaces one copy at a time, so customers don't notice it. But everything still runs on **one server**, and it's worth knowing what that means.
 
-On one server, `up -d` replaces the API container, and for a few seconds while the new one starts, Caddy has nothing healthy to send requests to. Lesson 28's polite shutdown means no request is *dropped*, but some will wait or get an error in that window. For Mama Put at 3 p.m., that's acceptable. For true zero-downtime, run two copies of the API and replace them one at a time (a "rolling" deploy), which Caddy can balance between; or move to a platform that does this for you (most container platforms and Kubernetes do). The pipeline doesn't change: build, tag, migrate, roll out, check, roll back.
+If the VPS itself dies (a disk, the host, the data centre's network), every copy dies with it: three API copies, both gateways, and the replica too, which sits on the same machine. Three copies protect you from one crashed process and from deploys, not from losing the machine. Fixing that needs several servers, a way to place copies across them, and a way to create the servers themselves from files. That's [[backend/frameworks/express/29-kubernetes-and-terraform-1|Kubernetes and Terraform]], after part 3. The pipeline doesn't change: build, tag, migrate, roll out, check, roll back.
 
 ## Your project so far
 <!-- bite: 7657dd26-fba7-4a15-9cf1-764f9b6aa9de -->
@@ -192,10 +209,10 @@ On one server, `up -d` replaces the API container, and for a few seconds while t
 ```text
 mama-put/
 ├── .github/workflows/ci.yml             ← check → images → deploy (approval, SSH)
-├── compose.prod.yaml                    ← NEW: pulls ${IMAGE_TAG} images, no published API port, Caddy on 80/443
-├── deploy.sh                            ← NEW: pull, up (migrate first), health check, roll back on failure
+├── compose.prod.yaml                    ← NEW: pulls ${IMAGE_TAG} images, two gateways, no published app ports, Caddy on 80/443
+├── deploy.sh                            ← NEW: pull, migrate, roll one copy at a time, health check, roll back on failure
 └── ops/
-    └── Caddyfile                        ← NEW: HTTPS, reverse proxy with readiness checks, compression
+    └── Caddyfile                        ← from DNS and TLS: HTTPS, two gateways with readiness checks, compression
 ```
 
 Only the new and changed files are shown.
@@ -267,16 +284,16 @@ Try each one before you open the answer.
    </details>
 
 6. <!-- q: mcq id="4d3c8bb2" -->
-   Why is `TRUST_PROXY_HOPS` set to 1 in production?
+   In production, why is `TRUST_PROXY_HOPS` 1 for the gateways and 2 for the API copies?
 
-   - [x] There is exactly one proxy (Caddy) in front, so rate limits see real customer addresses
+   - [x] Each counts the proxies in front of it (Caddy; then Caddy and a gateway), so rate limits see real customer addresses
    - [ ] To allow one retry per request
    - [ ] To let one server deploy at a time
    - [ ] To publish port 3000 once
 
    <details><summary>Answer</summary>
 
-   There's exactly one proxy, Caddy, in front of the API. Trusting one hop lets the API see the customer's real address in `X-Forwarded-For`, so rate limits work per customer, not per Caddy.
+   A request reaches a gateway through one proxy (Caddy) and the API through two (Caddy, then a gateway). Trusting exactly that many hops lets each one find the customer's real address in `X-Forwarded-For`, so rate limits work per customer, not per proxy. Trusting more would let a customer fake their address by sending the header themselves.
 
    </details>
 
@@ -303,9 +320,9 @@ But two things can still hurt: a migration the old code can't live with, and a b
 
 - [[devops/04-vps/vps-setup|VPS Setup]]: preparing the server
 - [[backend/frameworks/express/28-production-config-and-docker-1|Production Config and Docker 1]]: the readiness check Caddy and `deploy.sh` rely on
-- [[backend/frameworks/express/29-ci-and-deployment-1|Previous: CI and Deployment 1]]
+- [[backend/frameworks/express/29-dns-and-tls|Previous: DNS and TLS]]
 
 ## About this lesson
 <!-- bite: ae77a8db-6b58-431d-abf4-57907324f217 -->
 
-**Level:** Advanced. Lesson 29, part 2 of 3 on CI and deployment, in [[backend/frameworks/express/index|Express]]. Covers a production Compose override that pulls exact images and puts Caddy in front for automatic HTTPS and readiness checks, preparing the server, deploying through a GitHub environment with approval and a script on the server, migrations first and a public health check with automatic rollback, and the limits of single-server deploys. Split from the single "CI and Deployment" lesson on 2026-12-10.
+**Level:** Advanced. Lesson 29, part 2 of 3 on CI and deployment, in [[backend/frameworks/express/index|Express]]. Covers a production Compose override that pulls exact images and puts Caddy in front for automatic HTTPS and readiness checks, preparing the server, deploying through a GitHub environment with approval and a script on the server, migrations first, API copies and gateways replaced one at a time with `roll.sh`, a public health check with automatic rollback, and the limit of one server. Updated on 2026-12-10 for the gateway, Scaling Out and DNS and TLS. Split from the single "CI and Deployment" lesson on 2026-12-10.
