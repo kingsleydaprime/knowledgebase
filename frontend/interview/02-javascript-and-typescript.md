@@ -98,7 +98,7 @@ What's a closure, and where have you actually used one?
 
 **Detail worth adding:** In `useEffect(() => { const id = setInterval(() => setCount(count + 1), 1000); return () => clearInterval(id); }, [])`, the callback captured `count` from the first render, so it sets 0 + 1 forever. Fix it with the updater form `setCount(c => c + 1)`, or by adding `count` to the dependencies. It's the most common React bug caused by a language feature, and the same late-binding trap as Python closures in a loop.
 
-**Revise:** [[programming-fundamentals/08-functions|Functions]], [[frontend/frameworks/react/01-the-react-model|The React Model]].
+**Revise:** [[programming-fundamentals/08-functions|Functions]], [[frontend/frameworks/react/02-the-browser/002-the-react-model|The React Model]].
 
 </details>
 

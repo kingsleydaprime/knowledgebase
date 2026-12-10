@@ -8,11 +8,14 @@
 
 Sanity is the **implementation**; the framework-agnostic half — what a headless CMS is for, and how to model content — lives in [[frontend/03-state-and-data/03-content-modeling-and-headless-cms|04 — content modelling and headless CMS]]. Read that first if you've never modelled content before.
 
-## The notes
+## Lessons
 
-1. [[frontend/frameworks/sanity/01-the-sanity-model|01 — The Sanity Model]] — **[Beginner → Intermediate]** — projects, datasets and **the API version that's a date**, schemas as JS, `useCdn` and when it must be `false`, singletons as convention, **`required()` is a form check, not a constraint**, the embedded Studio
-2. [[frontend/frameworks/sanity/02-groq|02 — GROQ]] ⭐ — **[Beginner → Intermediate]** — the three parts of every query, `->` as the entire join story, **the projection is the optimisation**, parameters vs. injection, conditional filters, `count()` and pagination
-3. [[frontend/frameworks/sanity/03-portable-text-and-images|03 — Portable Text and Images]] — **[Intermediate]** — why rich text isn't HTML, blocks/spans/marks/**`markDefs` indirection**, the four renderer buckets, asset references, hotspots, the URL builder, stacking two CDNs
+1. [[frontend/frameworks/sanity/01-installing-and-setting-up-sanity|01 — Installing and Setting Up Sanity]]: creating a project and a dataset, running the Studio locally, an API token kept out of the browser, and a first document fetched from a script. *Coming soon.*
+2. [[frontend/frameworks/sanity/02-the-sanity-model|02 — The Sanity Model]]: projects, datasets and the API version that's a date, schemas as JS, `useCdn` and when it must be `false`, singletons as convention, `required()` is a form check, not a constraint, the embedded Studio
+3. [[frontend/frameworks/sanity/03-groq|03 — GROQ]]: the three parts of every query, `->` as the entire join story, the projection is the optimisation, parameters vs. injection, conditional filters, `count()` and pagination
+4. [[frontend/frameworks/sanity/04-portable-text-and-images|04 — Portable Text and Images]]: why rich text isn't HTML, blocks/spans/marks/`markDefs` indirection, the four renderer buckets, asset references, hotspots, the URL builder, stacking two CDNs
+5. [[frontend/frameworks/sanity/05-sanity-in-a-next-app|05 — Sanity in a Next.js App]]: fetching with `next-sanity`, caching by tag, a webhook that revalidates the page when an editor publishes, and TypeGen types in the components. *Coming soon.*
+6. [[frontend/frameworks/sanity/06-previews-and-visual-editing|06 — Previews and Visual Editing]]: draft mode, the Presentation tool, editing a page while seeing it, and keeping drafts out of the public site. *Coming soon.*
 
 ## The one idea
 

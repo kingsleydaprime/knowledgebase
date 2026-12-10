@@ -73,7 +73,7 @@ Read in the order below; the section numbers follow it.
 
 - [[frontend/frameworks/react/index|React]]: the most popular library for building interfaces from components.
 - [[frontend/frameworks/next/index|Next.js]]: a framework built on React that adds pages, routing and server rendering.
-- [[frontend/frameworks/css/index|CSS tools]]: [[frontend/frameworks/css/tailwind|Tailwind]] and [[frontend/frameworks/css/sass|Sass]].
+- [[frontend/frameworks/css/index|CSS tools]]: [[frontend/frameworks/css/03-tailwind|Tailwind]] and [[frontend/frameworks/css/04-sass|Sass]].
 - [[frontend/frameworks/sanity/index|Sanity]]: a content management system for editing site content.
 - [[frontend/frameworks/gsap/index|GSAP]] and [[frontend/frameworks/framer-motion/index|Framer Motion]]: animation.
 - [[frontend/frameworks/threejs/index|Three.js]]: 3D graphics in the browser.

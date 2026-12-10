@@ -20,7 +20,7 @@ id: 4f6b733c-b4bb-40d9-af13-6f6ff704daf5
 
 - **JavaScript, comfortably** — closures especially → [[frontend/interview/02-javascript-and-typescript|JS & TS]]
 - **The DOM** — `createElement`, `appendChild`, `removeChild` → [[frontend/01-foundations/02-the-browser-and-the-dom|the browser and the DOM]]
-- **The React model** — what you're reimplementing → [[frontend/frameworks/react/01-the-react-model|the React model]]
+- **The React model** — what you're reimplementing → [[frontend/frameworks/react/02-the-browser/002-the-react-model|the React model]]
 
 **JavaScript, in the browser.** No build tooling beyond something that transpiles JSX — or skip JSX entirely and call `createElement` directly for the first few steps.
 
@@ -60,7 +60,7 @@ Mutating the DOM as you go means a user can see a **half-built tree** if you yie
 So: build the whole fiber tree first (**render phase**, interruptible), then apply every DOM change at once (**commit phase**, uninterruptible).
 *Works when:* nothing partial ever appears on screen.
 
-**This is why render must be pure** → [[frontend/frameworks/react/01-the-react-model|the React model]]. The render phase can be paused, restarted, or thrown away — so a side effect there might run twice or never. **StrictMode's double-invocation exists to surface exactly this**, and now you know why.
+**This is why render must be pure** → [[frontend/frameworks/react/02-the-browser/002-the-react-model|the React model]]. The render phase can be paused, restarted, or thrown away — so a side effect there might run twice or never. **StrictMode's double-invocation exists to surface exactly this**, and now you know why.
 
 **6. Reconciliation — diffing and keys.**
 Compare the new tree to the previous one, fiber by fiber:
@@ -96,7 +96,7 @@ function useState(initial) {
 
 *Works when:* a counter increments and re-renders.
 
-**Now put a hook inside an `if` and watch state attach to the wrong hook.** The cursor shifts, slot 1 becomes slot 0, and the values swap. **"Only call hooks at the top level" is not a style rule — it's the only thing keeping that array aligned** → [[frontend/frameworks/react/01-the-react-model|the hook rules]].
+**Now put a hook inside an `if` and watch state attach to the wrong hook.** The cursor shifts, slot 1 becomes slot 0, and the values swap. **"Only call hooks at the top level" is not a style rule — it's the only thing keeping that array aligned** → [[frontend/frameworks/react/02-the-browser/002-the-react-model|the hook rules]].
 
 **9. `useEffect`.**
 Collect effects during render, run them **after commit**, and run the previous cleanup first. Compare dependency arrays to decide whether to re-run.
@@ -144,7 +144,7 @@ Rebuild the same app with **fine-grained reactivity** — a `signal()` that trac
 
 ## Related
 <!-- bite: 15201797-6abf-47e0-9bc4-ed4a3bed00a0 -->
-- [[frontend/frameworks/react/01-the-react-model|the React model]] — what you're reimplementing
+- [[frontend/frameworks/react/02-the-browser/002-the-react-model|the React model]] — what you're reimplementing
 - [[frontend/frameworks/index|frameworks/]] — the reactivity-model comparison step 10 illuminates
 - [[build-your-own-shit/04-your-own-language|your own language]] — the same premise, other end of the stack
 - [[compilers/index|compilers]] — JSX transpilation

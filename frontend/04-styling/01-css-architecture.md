@@ -40,7 +40,7 @@ inline style  >  #id  >  .class / [attr] / :pseudo  >  element  >  *
 
 **CSS-in-JS** — colocation and full access to props. **The runtime cost is real** — generating and injecting styles during render — and it fits Server Components poorly, which is why the ecosystem has moved toward zero-runtime alternatives.
 
-**Utility-first** — → [[frontend/frameworks/css/tailwind|Tailwind]]. The genuine insight: **most CSS problems are naming problems**, and utilities remove naming.
+**Utility-first** — → [[frontend/frameworks/css/03-tailwind|Tailwind]]. The genuine insight: **most CSS problems are naming problems**, and utilities remove naming.
 
 ## Modern CSS you may not be using
 <!-- bite: a3f25608-5273-4edc-b4ba-ac7fade925f1 -->

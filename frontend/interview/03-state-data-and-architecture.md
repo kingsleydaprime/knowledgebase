@@ -51,7 +51,7 @@ People say React context re-renders everything. Is that true, and what do you do
 
 **Detail worth adding:** It's dependency injection, not a state manager: a way to hand things down the tree without threading props. It's excellent for values that rarely change (theme, locale, the signed-in user, an API client) and a poor fit for anything updating many times a second.
 
-**Revise:** [[frontend/03-state-and-data/01-state-management|State Management]], [[frontend/frameworks/react/01-the-react-model|The React Model]].
+**Revise:** [[frontend/03-state-and-data/01-state-management|State Management]], [[frontend/frameworks/react/02-the-browser/002-the-react-model|The React Model]].
 
 </details>
 

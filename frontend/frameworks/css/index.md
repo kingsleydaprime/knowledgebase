@@ -1,16 +1,15 @@
----
-subject: false
----
-
 # Styling Approaches
 
-**~1,250 words across 2 notes.** `[reference]`.
+**Four lessons: setting up, CSS Modules, Tailwind and Sass.** `[reference]`.
 
 The concepts — cascade, specificity, tokens, modern CSS — are in [[frontend/04-styling/index|04-styling]]. **This is how specific tools do it.**
 
-## Files
-- [[frontend/frameworks/css/tailwind|Tailwind CSS]] — **[Intermediate]** — the utility-first argument and the honest objection, v4's move into CSS, `cn()`, **and the dynamic-class-name bug that fails silently**
-- [[frontend/frameworks/css/sass|Sass]] — **[Intermediate]** — what it gave CSS, **how much is now native**, what it still does better, and whether to start a new project with it
+## Lessons
+
+1. [[frontend/frameworks/css/01-setting-up-styling|01 — Setting Up Styling]]: PostCSS, Tailwind v4 and Sass added to a Vite and a Next.js project, editor support, and a page that proves each one works. *Coming soon.*
+2. [[frontend/frameworks/css/02-css-modules|02 — CSS Modules]]: `.module.css` files, class names scoped by the build, composing classes, and why they are the plain default in Next.js. *Coming soon.*
+3. [[frontend/frameworks/css/03-tailwind|03 — Tailwind CSS]]: the utility-first argument and the honest objection, v4's move into CSS, `cn()`, and the dynamic-class-name bug that fails silently
+4. [[frontend/frameworks/css/04-sass|04 — Sass]]: what it gave CSS, how much is now native, what it still does better, and whether to start a new project with it
 
 ## Choosing
 

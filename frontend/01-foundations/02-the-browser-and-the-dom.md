@@ -54,7 +54,7 @@ DNS → TCP → TLS → HTTP request → HTML arrives
 .fast { transform: translateX(100px); }  /* composite only */
 ```
 
-**`transform` and `opacity` can be animated on the compositor**, off the main thread. Everything else cannot. That single fact is most of web animation performance → [[frontend/frameworks/gsap/07-performance-and-gotchas|GSAP performance]].
+**`transform` and `opacity` can be animated on the compositor**, off the main thread. Everything else cannot. That single fact is most of web animation performance → [[frontend/frameworks/gsap/09-performance-and-gotchas|GSAP performance]].
 
 **Layout thrashing** is the classic bug: reading a layout property forces the browser to flush pending changes.
 
