@@ -1,0 +1,13 @@
+---
+id: 3cf154ca-4af2-40e2-a317-9b215b9a955a
+status: stub
+---
+
+# API Docs with OpenAPI 2: Building, Serving and Checking the Document
+
+**Not written yet. This lesson will cover the document, Swagger UI for both versions, committed spec files, linting, and client types.**
+
+## About this lesson
+<!-- bite: e891cf52-37aa-467b-925d-0302ec589c09 -->
+
+Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/23-api-docs-2|API Docs with OpenAPI 2: Building, Serving and Checking the Document]].

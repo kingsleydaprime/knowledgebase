@@ -1,0 +1,13 @@
+---
+id: 43cf1878-0e9f-49f9-ba62-057e671ec796
+status: stub
+---
+
+# Production Config and Docker 2: Least Power and the Dockerfile
+
+**Not written yet. This lesson will cover a database user that can't drop tables, migrations as their own step, and a small, safe image.**
+
+## About this lesson
+<!-- bite: 9ab989cc-11af-4476-b93f-d27f498f80d3 -->
+
+Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/85-production-config-and-docker-2|Production Config and Docker 2: Least Power and the Dockerfile]].

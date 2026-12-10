@@ -359,7 +359,7 @@ void modulesRespectTheirBoundaries() {
 }
 ```
 
-Java's module system (`module-info.java`, with `exports` listing the packages others may use) is the strictest option, but it's rarely used in Spring applications. Spring itself: [[backend/frameworks/spring-boot/01-spring-boot|Spring Boot]].
+Java's module system (`module-info.java`, with `exports` listing the packages others may use) is the strictest option, but it's rarely used in Spring applications. Spring itself: [[backend/frameworks/spring-boot/02-spring-boot|Spring Boot]].
 
 ---
 
@@ -965,4 +965,4 @@ You can name each language's hiding mechanism, explain why by-layer switches it 
 ## Related
 <!-- bite: bd9b40e3-8113-4cd9-ad04-635ef412e6f7 -->
 - [[backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index|Organising by layer vs by feature]] — the main lesson
-- [[backend/frameworks/net-http/05-structuring-a-go-service|Structuring a Go service]] · [[backend/frameworks/spring-boot/01-spring-boot|Spring Boot]] · [[backend/frameworks/axum/02-what-axum-is-and-a-first-server|Axum]] · [[backend/frameworks/c-sockets/index|C]] · [[backend/frameworks/drogon/index|C++]] · [[backend/frameworks/aspnet-core/index|C#]]
+- [[backend/frameworks/net-http/05-structuring-a-go-service|Structuring a Go service]] · [[backend/frameworks/spring-boot/02-spring-boot|Spring Boot]] · [[backend/frameworks/axum/02-what-axum-is-and-a-first-server|Axum]] · [[backend/frameworks/c-sockets/index|C]] · [[backend/frameworks/drogon/index|C++]] · [[backend/frameworks/aspnet-core/index|C#]]

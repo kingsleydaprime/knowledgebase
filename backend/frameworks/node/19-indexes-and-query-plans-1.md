@@ -1,0 +1,13 @@
+---
+id: c75dfad2-57b2-4d83-a828-542797e7f051
+status: stub
+---
+
+# Indexes and Query Plans 1: Reading Mama Put's Plans
+
+**Not written yet. This lesson will cover 500,000 test orders, `EXPLAIN ANALYZE` read from the bottom, and the rule for column order.**
+
+## About this lesson
+<!-- bite: 3a46d098-aa74-45c4-b708-d4bdea099f47 -->
+
+Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/18-indexes-and-query-plans-1|Indexes and Query Plans 1: Reading Mama Put's Plans]].

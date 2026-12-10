@@ -1,0 +1,13 @@
+---
+id: 21a98099-df8f-4b7a-b0b2-e62f4b9ba1bb
+status: stub
+---
+
+# Calling Other Services Safely 2: Circuit Breakers and Fallbacks
+
+**Not written yet. This lesson will cover a breaker with three states, fallbacks, bulkheads, and the same habits for Paystack.**
+
+## About this lesson
+<!-- bite: ebee9f16-bdf1-45ac-9b1c-b803a3dc936a -->
+
+Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/67-calling-services-safely-2|Calling Other Services Safely 2: Circuit Breakers and Fallbacks]].

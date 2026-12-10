@@ -54,7 +54,7 @@ The JSON gap is the one that bites hardest. Turning a struct into JSON is ~5 lin
 <!-- bite: a69e16b3-c797-4156-865d-357d125ef14b -->
 
 1. **Use a real HTTP parser** — llhttp or picohttpparser
-2. **Bound every buffer, cap every limit** → [[backend/frameworks/c-sockets/02-parsing-http-safely|Parsing HTTP Safely]]
+2. **Bound every buffer, cap every limit** → [[backend/frameworks/c-sockets/06-parsing-http-safely|Parsing HTTP Safely]]
 3. **Compile hardened**: `-D_FORTIFY_SOURCE=2 -fstack-protector-strong -fPIE -pie -Wl,-z,relro,-z,now`
 4. **Fuzz the parser** with libFuzzer or AFL++
 5. **Run the test suite under ASan and UBSan**, in CI
@@ -68,8 +68,8 @@ That last one is worth emphasising: **a hardened reverse proxy in front of your 
 
 ## Related
 <!-- bite: 64218fb5-151d-4e69-8d8f-00d1c46c034f -->
-- [[backend/frameworks/c-sockets/01-the-accept-loop-and-event-loops|The Accept Loop and Event Loops]] — what these wrap
-- [[backend/frameworks/c-sockets/02-parsing-http-safely|Parsing HTTP Safely]] — the part they solve for you
+- [[backend/frameworks/c-sockets/02-the-accept-loop-and-event-loops|The Accept Loop and Event Loops]] — what these wrap
+- [[backend/frameworks/c-sockets/06-parsing-http-safely|Parsing HTTP Safely]] — the part they solve for you
 - [[backend/frameworks/c-sockets/04-when-not-to-use-c|When Not to Use C]] — the decision, in full
 - [[backend/frameworks/drogon/index|Drogon]] — usually the better answer for an existing native codebase
 - [[backend/frameworks/c-sockets/index|Sockets and epoll]]

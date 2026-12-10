@@ -1,0 +1,13 @@
+---
+id: 5c9d3060-e6d4-45fc-bf37-0a896778665a
+status: stub
+---
+
+# CQRS 1: A Board Shaped for the Kitchen
+
+**Not written yet. This lesson will cover a read model for the kitchen screen, filled from events, where newer versions win.**
+
+## About this lesson
+<!-- bite: 11635e65-bd95-4472-be27-c0700977eb1f -->
+
+Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/72-cqrs-1|CQRS 1: A Board Shaped for the Kitchen]].

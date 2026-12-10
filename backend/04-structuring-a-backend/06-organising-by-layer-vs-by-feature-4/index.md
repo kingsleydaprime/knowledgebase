@@ -371,7 +371,7 @@ You can lay out a Flask app by feature, say why a by-layer layout disarms the co
 <!-- bite: e81e7f61-91b6-4136-91bc-257470fd61da -->
 
 - [[backend/04-structuring-a-backend/06-organising-by-layer-vs-by-feature-4/in-compiled-languages|Organising by feature in compiled languages]]: Go, Java, Rust, C, C++ and C#, each with a lab.
-- [[backend/frameworks/flask/01-flask|Flask]] · [[backend/frameworks/net-http/index|Go]] · [[backend/frameworks/spring-boot/index|Java]] · [[backend/frameworks/axum/index|Rust]] · [[backend/frameworks/c-sockets/index|C]] · [[backend/frameworks/drogon/index|C++]] · [[backend/frameworks/aspnet-core/index|C#]]: the framework subjects.
+- [[backend/frameworks/flask/02-flask|Flask]] · [[backend/frameworks/net-http/index|Go]] · [[backend/frameworks/spring-boot/index|Java]] · [[backend/frameworks/axum/index|Rust]] · [[backend/frameworks/c-sockets/index|C]] · [[backend/frameworks/drogon/index|C++]] · [[backend/frameworks/aspnet-core/index|C#]]: the framework subjects.
 
 ## About this lesson
 <!-- bite: 7e4dfaa1-cf37-433d-8aff-8e005c82dd03 -->

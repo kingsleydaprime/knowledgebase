@@ -49,9 +49,9 @@ Building, wiring, testing, and observing.
 
 ### 05 — Web & API → [[backend/frameworks/spring-boot/index|moved to backend/frameworks/spring-boot/]]
 These three notes were **moved, not duplicated** — `languages/` teaches the language, `backend/frameworks/` teaches the frameworks built on it. [[languages/01-java/05-web-and-api|Signpost page]].
-1. [[backend/frameworks/spring-boot/01-spring-boot|Spring Boot]] — DI, the controller/service layering, validation, `@Async`, `@Scheduled`
-2. [[backend/frameworks/spring-boot/02-web-frameworks|Web Frameworks]] — the Spring/Quarkus/Javalin/Play landscape
-3. [[backend/frameworks/spring-boot/03-api-design-and-documentation|API Design & Documentation]] — RestTemplate, config-resolution patterns, OpenAPI/springdoc
+1. [[backend/frameworks/spring-boot/02-spring-boot|Spring Boot]] — DI, the controller/service layering, validation, `@Async`, `@Scheduled`
+2. [[backend/frameworks/spring-boot/03-web-frameworks|Web Frameworks]] — the Spring/Quarkus/Javalin/Play landscape
+3. [[backend/frameworks/spring-boot/25-api-design-and-documentation|API Design & Documentation]] — RestTemplate, config-resolution patterns, OpenAPI/springdoc
 
 ### [[languages/01-java/06-applied-systems/index|06 — Applied Systems]]
 The project-grounded high-throughput work — the strongest "real engineering" signal in the domain.

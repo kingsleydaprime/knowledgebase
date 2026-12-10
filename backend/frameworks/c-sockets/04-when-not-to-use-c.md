@@ -83,7 +83,7 @@ Sub-millisecond p99 with a memory budget in single-digit megabytes. This is rare
 
 The most common real scenario, and there are three good options before "write it in C":
 
-**1. Use [[backend/frameworks/drogon/index|C++]] instead.** If the codebase compiles as C++ or can link against it, Drogon or Crow give you RAII, `std::string`, real containers, a JSON layer, and coroutines. Most of [[backend/frameworks/c-sockets/02-parsing-http-safely|the parsing dangers]] become non-issues because `std::string` carries its length and destructors run on every path. **This is usually the right answer.**
+**1. Use [[backend/frameworks/drogon/index|C++]] instead.** If the codebase compiles as C++ or can link against it, Drogon or Crow give you RAII, `std::string`, real containers, a JSON layer, and coroutines. Most of [[backend/frameworks/c-sockets/06-parsing-http-safely|the parsing dangers]] become non-issues because `std::string` carries its length and destructors run on every path. **This is usually the right answer.**
 
 **2. Put the network layer in another language and call C via FFI.** Rust or Go handles HTTP; your C library does the domain work behind a narrow, audited interface:
 
@@ -139,7 +139,7 @@ Steps 1 and 2 are cheap and remove most of the exposure. Do those first regardle
 ## Related
 <!-- bite: 73a6c744-cf5f-4377-a3cd-e52c2cc3d025 -->
 - [[backend/frameworks/c-sockets/03-choosing-a-c-framework|The C Frameworks]] — the options, if the answer is yes
-- [[backend/frameworks/c-sockets/02-parsing-http-safely|Parsing HTTP Safely]] — the risk, concretely
+- [[backend/frameworks/c-sockets/06-parsing-http-safely|Parsing HTTP Safely]] — the risk, concretely
 - [[backend/frameworks/axum/index|Axum]] — the direct replacement
 - [[backend/frameworks/drogon/index|Drogon]] — the answer for an existing native codebase
 - [[cybersecurity/06-attacks-and-threats/04-password-malware-and-exploits|Exploits]] — where the CVE numbers come from

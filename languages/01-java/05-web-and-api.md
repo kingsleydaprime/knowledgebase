@@ -9,9 +9,9 @@ id: 3495907b-5d29-46cc-b2e5-e71bbe130598
 
 ### → **[[backend/frameworks/spring-boot/index|backend/frameworks/spring-boot/]]**
 
-- [[backend/frameworks/spring-boot/01-spring-boot|Spring Boot & Scheduling]] — DI, the controller/service/store layering, validation, `@Async`, `@Scheduled`, retry state machines
-- [[backend/frameworks/spring-boot/02-web-frameworks|The Java Web Landscape]] — Quarkus, Micronaut, Javalin, Play **[reference]**
-- [[backend/frameworks/spring-boot/03-api-design-and-documentation|API Design & Documentation]] — `RestTemplate`, config-resolution patterns, business codes, OpenAPI/springdoc
+- [[backend/frameworks/spring-boot/02-spring-boot|Spring Boot & Scheduling]] — DI, the controller/service/store layering, validation, `@Async`, `@Scheduled`, retry state machines
+- [[backend/frameworks/spring-boot/03-web-frameworks|The Java Web Landscape]] — Quarkus, Micronaut, Javalin, Play **[reference]**
+- [[backend/frameworks/spring-boot/25-api-design-and-documentation|API Design & Documentation]] — `RestTemplate`, config-resolution patterns, business codes, OpenAPI/springdoc
 
 There is **one copy** of that material and it's the one linked above. Nothing was left behind here and nothing was cloned — this page is a signpost, not a stub.
 

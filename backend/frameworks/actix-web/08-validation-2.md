@@ -1,0 +1,13 @@
+---
+id: b99ad528-1801-4023-957a-9f33379b2bea
+status: stub
+---
+
+# Input Validation 2: Checking Every Request
+
+**Not written yet. This lesson will cover one validation helper, a 400 that lists every problem, and the line between validation (400) and business rules (422).**
+
+## About this lesson
+<!-- bite: 7bbf7ea5-1254-4779-8c77-432fb3857391 -->
+
+Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/08-validation-2|Input Validation 2: Checking Every Request]].

@@ -71,11 +71,11 @@ FastAPI for a new JSON API, especially I/O-heavy or ML-serving. Django for a ful
 
 **JavaScript.** Node.js on its own if you want to see what the frameworks do for you. Express when you want a router and freedom. NestJS when many people touch the code and you want the structure decided.
 
-**Go.** Start with net/http, add Chi when route groups start hurting (nothing else changes), and pick Gin when you want binding and validation built in and accept the lock-in → [[backend/frameworks/chi/01-chi|Chi]].
+**Go.** Start with net/http, add Chi when route groups start hurting (nothing else changes), and pick Gin when you want binding and validation built in and accept the lock-in → [[backend/frameworks/chi/02-chi|Chi]].
 
 **Rust.** Axum is the default because of the `tower` ecosystem. Actix Web is just as mature → [[backend/frameworks/actix-web/index|Actix Web]].
 
-**C++ and C.** Drogon for a real application, Crow or civetweb for embedding something small, Beast or libmicrohttpd when you want control → [[backend/frameworks/drogon/01-drogon|Drogon and the C++ Landscape]] · [[backend/frameworks/c-sockets/03-choosing-a-c-framework|Choosing a C Framework]].
+**C++ and C.** Drogon for a real application, Crow or civetweb for embedding something small, Beast or libmicrohttpd when you want control → [[backend/frameworks/drogon/02-drogon|Drogon and the C++ Landscape]] · [[backend/frameworks/c-sockets/03-choosing-a-c-framework|Choosing a C Framework]].
 
 ## How to add a framework here
 

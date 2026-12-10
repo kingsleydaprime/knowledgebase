@@ -1,0 +1,13 @@
+---
+id: 396974a4-161a-42db-9eb0-e4b2a4c316c2
+status: stub
+---
+
+# Load Testing 1: k6 and the Lunch Rush
+
+**Not written yet. This lesson will cover a smoke test and a realistic lunch rush, with pass and fail written down first.**
+
+## About this lesson
+<!-- bite: 5838adea-e4cf-4dce-bd56-7f1f811691a1 -->
+
+Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/78-load-testing-1|Load Testing 1: k6 and the Lunch Rush]].

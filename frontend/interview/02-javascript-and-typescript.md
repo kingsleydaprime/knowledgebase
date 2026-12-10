@@ -166,7 +166,7 @@ What does TypeScript actually give you, and what doesn't it?
 
 **Detail worth adding:** It's a lie: `res.json()` returns `any`, so nothing checked the shape. If the API changes you have a `User`-shaped hole that crashes somewhere unrelated. Validate at the boundary with a schema library such as zod or valibot, so the type is earned, not asserted. A codebase full of `any` and `as` casts pays TypeScript's build cost and gets none of its benefit.
 
-**Revise:** [[programming-fundamentals/15-how-types-actually-work|How Types Actually Work]], [[backend/frameworks/node/01-env-validation|Env validation]].
+**Revise:** [[programming-fundamentals/15-how-types-actually-work|How Types Actually Work]], [[backend/frameworks/node/86-env-validation|Env validation]].
 
 </details>
 

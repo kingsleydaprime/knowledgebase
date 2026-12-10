@@ -1,0 +1,13 @@
+---
+id: db236e03-9e7f-4f40-ada5-0e7abc901cd6
+status: stub
+---
+
+# CI and Deployment 1: A Pipeline That Checks Every Change
+
+**Not written yet. This lesson will cover GitHub Actions with type-checks and real-database tests, a protected `main`, and images tagged by commit.**
+
+## About this lesson
+<!-- bite: 6ea5b77b-61b9-4023-a99e-e70d1bccd386 -->
+
+Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/91-ci-and-deployment-1|CI and Deployment 1: A Pipeline That Checks Every Change]].

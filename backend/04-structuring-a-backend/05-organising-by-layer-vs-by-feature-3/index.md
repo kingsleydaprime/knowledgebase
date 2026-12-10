@@ -500,7 +500,7 @@ You can say what a Nest module hides and what it doesn't, set up Django apps by 
 ## Related
 <!-- bite: 21b421c1-4d5c-441e-9fbe-e24ac4396c1d -->
 
-- [[backend/frameworks/nestjs/index|NestJS]] · [[backend/frameworks/django/01-django|Django]]: the framework subjects.
+- [[backend/frameworks/nestjs/index|NestJS]] · [[backend/frameworks/django/02-django|Django]]: the framework subjects.
 - [[backend/04-structuring-a-backend/07-dependency-injection-1/index|Dependency Injection 1]]: what Nest's container is doing when it "resolves dependencies".
 
 ## About this lesson

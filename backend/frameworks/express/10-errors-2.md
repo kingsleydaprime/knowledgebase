@@ -340,7 +340,7 @@ But all our data still lives in arrays that vanish on every restart. Mama added 
 
 - [[backend/frameworks/express/09-errors-1|Previous: Errors and Structured Responses 1]]
 - [[backend/08-cross-cutting/04-error-handling/index|Error Handling]] — the idea in any framework
-- [[backend/frameworks/node/02-error-handling|Error Handling in Node.js]] — the errors Express never sees (process-level)
+- [[backend/frameworks/node/11-error-handling|Error Handling in Node.js]] — the errors Express never sees (process-level)
 
 ## About this lesson
 <!-- bite: b597f451-f806-4fac-b062-b2a7bdda8ab5 -->

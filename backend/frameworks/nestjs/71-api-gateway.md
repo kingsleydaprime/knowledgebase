@@ -1,0 +1,13 @@
+---
+id: fe493259-d677-4663-8a01-bcba335bd4f0
+status: stub
+---
+
+# API Gateway: One Front Door
+
+**Not written yet. This lesson will cover one gateway for both services, the edge jobs done once, and a login check with the API's public keys.**
+
+## About this lesson
+<!-- bite: 9272e403-1440-47a3-b04e-6cda41325b34 -->
+
+Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/69-api-gateway|API Gateway: One Front Door]].

@@ -302,7 +302,7 @@ class AuditService {
 }
 ```
 
-Spring beans are **singletons by default** — so the scope bug is the classic Spring mistake. A `@RequestScope` bean injected into a singleton works only because Spring injects a *proxy* that looks up the current request's instance on each call. The safer habit is the same as everywhere: pass request data as an argument. Spring itself: [[backend/frameworks/spring-boot/01-spring-boot|Spring Boot]].
+Spring beans are **singletons by default** — so the scope bug is the classic Spring mistake. A `@RequestScope` bean injected into a singleton works only because Spring injects a *proxy* that looks up the current request's instance on each call. The safer habit is the same as everywhere: pass request data as an argument. Spring itself: [[backend/frameworks/spring-boot/02-spring-boot|Spring Boot]].
 
 The lab forces the bad interleaving with two latches, so it happens every run instead of occasionally:
 

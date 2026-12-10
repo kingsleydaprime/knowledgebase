@@ -1,0 +1,13 @@
+---
+id: e150c1c7-54da-4611-87c5-6eae0469dfa7
+status: stub
+---
+
+# SLOs and Chaos 2: Breaking Things on Purpose
+
+**Not written yet. This lesson will cover Toxiproxy between the API and its dependencies, and experiments that find what the defences missed.**
+
+## About this lesson
+<!-- bite: 47246baa-9461-4ec2-9fc4-27cbd928c5b7 -->
+
+Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/81-slos-and-chaos-2|SLOs and Chaos 2: Breaking Things on Purpose]].

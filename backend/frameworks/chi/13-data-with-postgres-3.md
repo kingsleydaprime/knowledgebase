@@ -1,0 +1,13 @@
+---
+id: 198c7408-ec3b-4faa-b8eb-20081b34d57f
+status: stub
+---
+
+# Data with PostgreSQL 3: The Last Plate
+
+**Not written yet. This lesson will cover a race condition, a conditional `UPDATE`, a transaction, and one line in the composition root.**
+
+## About this lesson
+<!-- bite: e4d0e6dc-28e7-44f8-bc99-538072e56de9 -->
+
+Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/13-data-with-postgres-3|Data with PostgreSQL 3: The Last Plate]].

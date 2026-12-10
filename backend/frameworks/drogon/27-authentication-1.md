@@ -1,0 +1,13 @@
+---
+id: 9029e885-622c-471f-ad45-6cf73a992cd6
+status: stub
+---
+
+# Authentication 1: Passwords, Sessions and Tokens
+
+**Not written yet. This lesson will cover argon2id password hashing, sessions versus tokens, and the tables.**
+
+## About this lesson
+<!-- bite: cb027752-b46b-4277-ac4b-cb9c8bc42436 -->
+
+Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/24-authentication-1|Authentication 1: Passwords, Sessions and Tokens]].
