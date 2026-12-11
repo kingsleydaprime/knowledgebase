@@ -660,8 +660,263 @@ def last_plate_picture():
         ga -> ra; ga -> gb [label=" lock released"]; gb -> rb; }}''', rankdir='TB')
 
 
+# ---------------------------------------------------------------- 014–015 transactions and isolation
+# The race models are shared with the Express pictures, so both subjects make the same claims.
+
+from backend_express import (restock_totals, restock_changes, edit_portions, summary_reads,  # noqa: E402
+                             place_both, deadlocks, KITCHEN_LIMIT)
+
+
+def lost_restock_picture():
+    assert restock_totals(3, [10, 5]) == 8 and restock_totals(3, [5, 10]) == 13
+    assert restock_changes(3, [10, 5]) == 18
+    graph('lost-restock', 'Jollof has 3 portions; Tunde adds 10 and Kemi adds 5. Sent as totals with PATCH, both read 3 and '
+          'the last write wins: 8 (or 13). Sent as changes with POST restock, the second UPDATE waits for the row lock and '
+          'adds to 13: 18', f"""
+      subgraph cluster_a {{ label="sent as totals: PATCH /menu/{{id}}"; fontname="{FONT}"; color="{RED}";
+        t1 [label="Tunde reads 3\\nsends portionsLeft 13"]; k1 [label="Kemi reads 3\\nsends portionsLeft 8"];
+        r1 [label="pot shows {restock_totals(3, [10, 5])}\\n(really 18)", fillcolor="{FILL['bad']}"]; t1 -> k1 -> r1; }}
+      subgraph cluster_b {{ label="sent as changes: POST /menu/{{id}}/restock"; fontname="{FONT}"; color="#16a34a";
+        t2 [label="Tunde: add 10\\n3 -> 13, holds the row lock"]; k2 [label="Kemi: add 5\\nwaits, then 13 -> 18"];
+        r2 [label="pot shows {restock_changes(3, [10, 5])}", fillcolor="{FILL['ok']}"]; t2 -> k2 -> r2; }}""", rankdir='TB')
+
+
+def order_edit_lock_picture():
+    assert edit_portions(2, [3, 4], locked=False) == (3, 4)
+    assert edit_portions(2, [3, 4], locked=True) == (2, 4)
+    assert edit_portions(1, [3, 4], locked=False) == (5, 4)          # 014 quiz 4: five taken
+    graph('order-edit-lock', 'An order for 2 plates edited to 3 and to 4 at once: without a lock both read 2 and take 1 and 2, '
+          '3 portions, though the order ends at 4 and needed 2; with SELECT ... FOR UPDATE through tx the second waits, '
+          'reads 3, takes 1: 2 in all', f"""
+      subgraph cluster_a {{ label="no lock"; fontname="{FONT}"; color="{RED}";
+        a1 [label="edit to 3: reads 2, takes 1"]; a2 [label="edit to 4: reads 2, takes 2"];
+        a3 [label="3 portions taken,\\norder ends at 4 (needed 2)", fillcolor="{FILL['bad']}"]; a1 -> a2 -> a3; }}
+      subgraph cluster_b {{ label="SELECT ... FOR UPDATE, inside pgx.BeginFunc"; fontname="{FONT}"; color="#16a34a";
+        b1 [label="edit to 3: locks, reads 2, takes 1"]; b2 [label="edit to 4: waits, reads 3, takes 1"];
+        b3 [label="2 portions taken,\\norder at 4: the books match", fillcolor="{FILL['ok']}"]; b1 -> b2 -> b3; }}""",
+          rankdir='TB')
+
+
+def snapshot_picture():
+    assert summary_reads('read committed') == [False, True, True]
+    assert summary_reads('repeatable read') == [False, False, False]
+    graph('snapshot', "The summary's three queries with order 13 committed after the first: at Read Committed the count "
+          "misses it but takings and portions include it; at Repeatable Read, read only, all three see the first "
+          "query's snapshot", f"""
+      o [label="order 13 commits\\nafter query 1", fillcolor="{FILL['client']}"];
+      subgraph cluster_rc {{ label="pgx.BeginFunc (Read Committed)"; fontname="{FONT}"; color="{RED}";
+        r1 [label="1. 12 orders waiting"]; r2 [label="2. takings include order 13"]; r3 [label="3. pot one plate lower"];
+        r1 -> r2 -> r3; }}
+      subgraph cluster_rr {{ label="pgx.BeginTxFunc: RepeatableRead, ReadOnly"; fontname="{FONT}"; color="#16a34a";
+        s1 [label="1. 12 orders waiting", fillcolor="{FILL['ok']}"]; s2 [label="2. takings without 13", fillcolor="{FILL['ok']}"];
+        s3 [label="3. pot as at query 1", fillcolor="{FILL['ok']}"]; s1 -> s2 -> s3; }}
+      o -> r2 [style=dashed]; o -> s2 [style=dotted, label="next summary"];""")
+
+
+def write_skew_picture():
+    assert place_both(28, [2, 2], serializable=False) == (32, ['placed', 'placed'])
+    assert place_both(28, [2, 2], serializable=True) == (30, ['placed', 'kitchen-full'])
+    assert place_both(27, [3, 2], serializable=False)[0] == 32                     # 015 quiz 1
+    graph('write-skew', '28 plates waiting, limit 30: at Read Committed Ada and Bayo each count 28, add 2 to different rows, '
+          'and 32 are waiting; at Serializable Bayo is refused with 40001, his retry counts 30, and he gets kitchen-full',
+          f"""
+      w [label="28 plates waiting, limit {KITCHEN_LIMIT}", fillcolor="{FILL['client']}"];
+      subgraph cluster_rc {{ label="Read Committed"; fontname="{FONT}"; color="{RED}";
+        a [label="Ada counts 28, adds 2 jollof"]; b [label="Bayo counts 28, adds 2 rice"];
+        bad [label="both commit: 32 waiting", fillcolor="{FILL['bad']}"]; a -> bad; b -> bad; }}
+      subgraph cluster_s {{ label="db.InSerializableTx"; fontname="{FONT}"; color="#16a34a";
+        a2 [label="Ada counts 28, adds 2, commits"]; b2 [label="Bayo refused: 40001"];
+        r [label="retry counts 30:\\nErrKitchenFull, 30 waiting", fillcolor="{FILL['ok']}"]; a2 -> b2 -> r; }}
+      w -> a; w -> b; w -> a2;""", rankdir='TB')
+
+
+def retry_waits(attempt):
+    """InSerializableTx: wait = 20<<attempt ms; the sleep is wait/2 + rand.N(wait), so in [wait/2, 3*wait/2)."""
+    wait = 20 << attempt
+    return wait, wait // 2, wait // 2 + wait
+
+
+def run_tries(refusals, tries=3):
+    """refusals: what each try ends with ('40001', 'kitchen-full', 'ok'). Returns (tries used, what the client gets)."""
+    for attempt, outcome in enumerate(refusals[:tries], start=1):
+        if outcome == 'ok':
+            return attempt, '201'
+        if outcome not in ('40001', '40P01'):
+            return attempt, '422 kitchen-full'
+        if attempt == tries:
+            return attempt, '409 busy-try-again'
+    raise AssertionError('ran out of outcomes')
+
+
+def serializable_retry_picture():
+    assert retry_waits(1) == (40, 20, 60) and retry_waits(2) == (80, 40, 120)       # 015 quiz 5
+    assert run_tries(['40001', 'kitchen-full']) == (2, '422 kitchen-full')
+    assert run_tries(['40001', 'ok']) == (2, '201')
+    assert run_tries(['40001', '40001', '40001', 'ok']) == (3, '409 busy-try-again')
+    assert run_tries(['kitchen-full']) == (1, '422 kitchen-full')                   # not retryable: no second try
+    lo1, hi1 = retry_waits(1)[1:]
+    graph('serializable-retry', f'InSerializableTx for Bayo: try 1 is refused with 40001, it waits {lo1} to {hi1} ms and runs '
+          'the whole function again; try 2 reads the sum again, 30, and returns ErrKitchenFull, which is not retryable, '
+          'so the client gets 422; only three refusals in a row give ErrBusy, a 409', f"""
+      t1 [label="try 1: BEGIN SERIALIZABLE\\nsum 28, take, insert"];
+      x1 [label="refused: 40001\\nnothing saved", fillcolor="{FILL['bad']}"];
+      w1 [label="Retryable? yes\\nwait {lo1}-{hi1} ms", fillcolor="{FILL['cache']}"];
+      t2 [label="try 2: BEGIN again\\nsum is now 30"];
+      k [label="ErrKitchenFull\\nnot retryable: 422", fillcolor="{FILL['ok']}"];
+      busy [label="3 refusals in a row:\\nErrBusy, 409 busy-try-again", fillcolor="{FILL['cache']}"];
+      t1 -> x1 -> w1 -> t2 -> k; w1 -> busy [style=dashed, label=" if try 3 is refused too"];""")
+
+
+def deadlock_picture():
+    assert deadlocks(['jollof', 'rice'], ['rice', 'jollof'])
+    by_id = lambda xs: sorted(xs, key={'jollof': 1, 'rice': 2}.get)  # noqa: E731
+    assert not deadlocks(by_id(['jollof', 'rice']), by_id(['rice', 'jollof']))
+    graph('deadlock', 'Opposite orders: Tunde holds jollof and wants rice, Kemi holds rice and wants jollof, a circle that '
+          'Postgres breaks with 40P01 after a second; with slices.SortFunc by dish id both want jollof first, so Kemi waits '
+          'holding nothing', f"""
+      subgraph cluster_a {{ label="in the order sent"; fontname="{FONT}"; color="{RED}";
+        T [label="Tunde's batch"]; K [label="Kemi's batch"];
+        J [label="jollof row", fillcolor="{FILL['db']}"]; R [label="rice row", fillcolor="{FILL['db']}"];
+        T -> J [label="holds"]; K -> R [label="holds"];
+        T -> R [label="waits", color="{RED}", fontcolor="{RED}"]; K -> J [label="waits", color="{RED}", fontcolor="{RED}"]; }}
+      subgraph cluster_b {{ label="sorted by dish id"; fontname="{FONT}"; color="#16a34a";
+        T2 [label="Tunde: jollof, then rice"]; K2 [label="Kemi: waits at jollof,\\nholding nothing"];
+        J2 [label="jollof row (id 1)", fillcolor="{FILL['db']}"];
+        T2 -> J2 [label="holds"]; K2 -> J2 [label="waits"]; }}""")
+
+
+# ---------------------------------------------------------------- 016–017 lists
+
+SORTABLE = {'id': 'id', 'name': 'name', 'priceNaira': 'price_naira', 'createdAt': 'created_at'}
+
+
+def read_sort(raw):
+    """httpx.Query.Sort plus the store's ORDER BY: client text only ever looks up SQL text."""
+    order = []
+    for part in raw.split(','):
+        desc = part.startswith('-')
+        name = part[1:] if desc else part
+        if name not in SORTABLE:
+            return 400, f'{name} is not a field you can sort by'
+        order.append(SORTABLE[name] + (' DESC' if desc else ''))
+    return 200, 'ORDER BY ' + ', '.join(order + ['id'])
+
+
+def sort_allow_list_picture():
+    assert read_sort('-priceNaira') == (200, 'ORDER BY price_naira DESC, id')
+    assert read_sort('-price_naira') == (400, 'price_naira is not a field you can sort by')       # 016 quiz 1
+    assert read_sort('1;DROP TABLE dishes')[0] == 400
+    ok = read_sort('-priceNaira')[1]
+    graph('sort-allow-list', 'Sort requests go through the SortableFields map: -priceNaira is found and becomes '
+          f'{ok}; price_naira and 1;DROP TABLE dishes are not keys in the map, so they never reach SQL and get a 400', f"""
+      a [label="sort=-priceNaira", fillcolor="{FILL['client']}"];
+      b [label="sort=price_naira", fillcolor="{FILL['client']}"];
+      c [label="sort=1;DROP TABLE dishes", fillcolor="{FILL['client']}"];
+      m [label="SortableFields\\nid → id\\nname → name\\npriceNaira → price_naira\\ncreatedAt → created_at", fillcolor="{FILL['cache']}"];
+      ok [label="{ok}", fillcolor="{FILL['ok']}"];
+      no [label="400: not a field\\nyou can sort by", fillcolor="{FILL['bad']}"];
+      a -> m [label=" found"]; b -> m; c -> m; m -> ok [label=" only map values"]; m -> no [label=" not a key"];""")
+
+
+MENU = [  # (id, name, price): five dishes for the offset picture
+    (2, 'Beans and plantain', 1200), (1, 'Jollof rice', 1500), (3, 'Fried rice', 1500),
+    (5, 'Pepper soup', 2000), (4, 'Egusi', 2500)]
+
+
+def menu_page(max_price, limit, offset):
+    rows = sorted([d for d in MENU if d[2] <= max_price], key=lambda d: (d[2], d[0]))   # price, then id
+    return rows[offset:offset + limit], len(rows)
+
+
+def offset_pages_picture():
+    pages = [menu_page(3000, 2, o) for o in (0, 2, 4)]
+    assert [len(p) for p, _ in pages] == [2, 2, 1] and all(t == 5 for _, t in pages)
+    assert [d[0] for d in pages[0][0] + pages[1][0]] == [2, 1, 3, 5]                     # ties settled by id
+    assert len(range(0, 7, 3)) == 3                                                       # 016 quiz 4
+    cells = []
+    for i, (rows, total) in enumerate(pages):
+        label = '\\n'.join(f'{n} ₦{p:,} (id {d})' for d, n, p in rows)
+        cells.append(f'p{i} [label="offset={i * 2}\\n{label}\\nmeta.total {total}", fillcolor="{FILL["ok"]}"];')
+    graph('offset-pages', 'GET /menu?maxPrice=3000&sort=priceNaira&limit=2 over five dishes, sorted by price then id: '
+          'offset 0, 2 and 4 give pages of 2, 2 and 1, each with meta.total 5; the two 1500 dishes always come in id order',
+          f"""
+      q [label="GET /menu?maxPrice=3000\\n&sort=priceNaira&limit=2", fillcolor="{FILL['client']}"];
+      {' '.join(cells)}
+      q -> p0; p0 -> p1 [label=" offset+2"]; p1 -> p2 [label=" offset+2"];""")
+
+
+def offset_page(pending, limit, offset):
+    return pending[offset:offset + limit]
+
+
+def after_cursor(pending, limit, bookmark):
+    return [o for o in pending if o > bookmark][:limit]
+
+
+def offset_skip_picture():
+    start = list(range(1, 41))
+    page1 = offset_page(start, 20, 0)
+    later = [o for o in start if o not in (3, 7)]
+    assert page1 == list(range(1, 21))
+    assert offset_page(later, 20, 20)[0] == 23                                            # 21 and 22 never shown
+    assert after_cursor(later, 20, page1[-1])[0] == 21
+    q1 = [o for o in start if o not in (5, 9, 12)]                                        # 017 quiz 1
+    assert offset_page(q1, 20, 20)[0] == 24
+    graph('offset-skip', 'Pending orders 1 to 40, 20 to a page; after page 1, orders 3 and 7 are marked ready. With '
+          'offset=20, page 2 starts at order 23 and orders 21 and 22 are never shown; with a cursor at order 20, page 2 '
+          'starts at 21', f"""
+      p1 [label="page 1: orders 1-20"];
+      r [label="orders 3 and 7\\nmarked ready", fillcolor="{FILL['client']}"];
+      subgraph cluster_o {{ label="offset=20"; fontname="{FONT}"; color="{RED}";
+        o2 [label="list moved up by 2\\npage 2 starts at 23"]; ob [label="21 and 22 never shown", fillcolor="{FILL['bad']}"]; o2 -> ob; }}
+      subgraph cluster_c {{ label="cursor = order 20"; fontname="{FONT}"; color="#16a34a";
+        c2 [label="(created_at, id) > order 20's"]; cb [label="page 2 starts at 21", fillcolor="{FILL['ok']}"]; c2 -> cb; }}
+      p1 -> r; r -> o2; r -> c2;""", rankdir='TB')
+
+
+def page_with_extra(available, limit):
+    rows = available[:limit + 1]
+    if len(rows) > limit:
+        return rows[:limit], rows[limit - 1]
+    return rows, None
+
+
+def limit_plus_one_picture():
+    assert page_with_extra([21, 22, 23, 24], 2) == ([21, 22], 22)
+    assert page_with_extra([39, 40], 2) == ([39, 40], None)
+    graph('limit-plus-one', 'With limit=2 the store asks for 3 rows: three come back, so the handler keeps 2 and sends '
+          'nextCursor at the second; on the last page only 2 come back, so there is no nextCursor', f"""
+      q [label="limit=2\\nLIMIT 3", fillcolor="{FILL['client']}"];
+      subgraph cluster_a {{ label="a middle page"; fontname="{FONT}"; color="#16a34a";
+        a1 [label="3 rows: 21, 22, 23"]; a2 [label="keep 21, 22; drop 23\\nnextCursor → order 22", fillcolor="{FILL['ok']}"]; a1 -> a2; }}
+      subgraph cluster_b {{ label="the last page"; fontname="{FONT}"; color="{INK}";
+        b1 [label="2 rows: 39, 40"]; b2 [label="keep both\\nno nextCursor", fillcolor="{FILL['cache']}"]; b1 -> b2; }}
+      q -> a1; q -> b1;""")
+
+
+def status_index_picture():
+    from backend_express import seeded, rows_read
+    rows = seeded()
+    pending = sum(1 for st, _, _ in rows if st == 'pending')
+    assert len(rows) == 500_000 and pending == 500
+    without, with_ = rows_read(rows, 'pending', False), rows_read(rows, 'pending', True)
+    assert without == 500_000 and with_ == 21
+    graph('status-index', f"WHERE status = 'pending' ORDER BY created_at, id LIMIT 21 on {len(rows):,} orders: without an "
+          f'index Postgres reads all {without:,} rows and sorts the {pending} pending ones; with the index on '
+          f'(status, created_at, id) it reads {with_}', f"""
+      q [label="WHERE status = 'pending'\\nORDER BY created_at, id LIMIT 21", fillcolor="{FILL['client']}"];
+      subgraph cluster_a {{ label="no index"; fontname="{FONT}"; color="{RED}";
+        a1 [label="read all {without:,} rows"]; a2 [label="keep {pending} pending, sort them,\\nsend 21: every refresh", fillcolor="{FILL['bad']}"]; a1 -> a2; }}
+      subgraph cluster_b {{ label="index (status, created_at, id)"; fontname="{FONT}"; color="#16a34a";
+        b1 [label="jump to 'pending',\\nalready in order, from the cursor"]; b2 [label="read {with_} rows, stop", fillcolor="{FILL['ok']}"]; b1 -> b2; }}
+      q -> a1; q -> b1;""", rankdir='TB')
+
+
 if __name__ == '__main__':
     for f in (setup, request_path, write_order, pattern_wins, race, middleware_chain, middleware_order,
               packages, layers, wiring, strict_decoder, door_vs_service, error_chain,
-              write_error_picture, request_id_chain, migrations_picture, placeholders_picture, last_plate_picture):
+              write_error_picture, request_id_chain, migrations_picture, placeholders_picture, last_plate_picture,
+              lost_restock_picture, order_edit_lock_picture, snapshot_picture, write_skew_picture,
+              serializable_retry_picture, deadlock_picture, sort_allow_list_picture, offset_pages_picture,
+              offset_skip_picture, limit_plus_one_picture, status_index_picture):
         f()

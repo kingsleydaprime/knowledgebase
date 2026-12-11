@@ -1,0 +1,46 @@
+<svg role="img" width="940pt" height="105pt"
+ viewBox="0.00 0.00 940.00 105.00" xmlns="http://www.w3.org/2000/svg">
+<title>GET /menu?maxPrice=3000&amp;sort=priceNaira&amp;limit=2 over five dishes, sorted by price then id: offset 0, 2 and 4 give pages of 2, 2 and 1, each with meta.total 5; the two 1500 dishes always come in id order</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 86.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-86.58 922.15,-86.58 922.15,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M176.85,-52.83C176.85,-52.83 12,-52.83 12,-52.83 6,-52.83 0,-46.83 0,-40.83 0,-40.83 0,-27.75 0,-27.75 0,-21.75 6,-15.75 12,-15.75 12,-15.75 176.85,-15.75 176.85,-15.75 182.85,-15.75 188.85,-21.75 188.85,-27.75 188.85,-27.75 188.85,-40.83 188.85,-40.83 188.85,-46.83 182.85,-52.83 176.85,-52.83"/>
+<text xml:space="preserve" text-anchor="middle" x="94.42" y="-35.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /menu?maxPrice=3000</text>
+<text xml:space="preserve" text-anchor="middle" x="94.42" y="-21.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">&amp;sort=priceNaira&amp;limit=2</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M428.7,-68.58C428.7,-68.58 233.85,-68.58 233.85,-68.58 227.85,-68.58 221.85,-62.58 221.85,-56.58 221.85,-56.58 221.85,-12 221.85,-12 221.85,-6 227.85,0 233.85,0 233.85,0 428.7,0 428.7,0 434.7,0 440.7,-6 440.7,-12 440.7,-12 440.7,-56.58 440.7,-56.58 440.7,-62.58 434.7,-68.58 428.7,-68.58"/>
+<text xml:space="preserve" text-anchor="middle" x="331.27" y="-51.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">offset=0</text>
+<text xml:space="preserve" text-anchor="middle" x="331.27" y="-37.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Beans and plantain ₦1,200 (id 2)</text>
+<text xml:space="preserve" text-anchor="middle" x="331.27" y="-21.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Jollof rice ₦1,500 (id 1)</text>
+<text xml:space="preserve" text-anchor="middle" x="331.27" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">meta.total 5</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M189.26,-34.29C196.8,-34.29 204.47,-34.29 212.15,-34.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="211.99,-37.09 219.99,-34.29 211.99,-31.49 211.99,-37.09"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M681.8,-68.58C681.8,-68.58 526.7,-68.58 526.7,-68.58 520.7,-68.58 514.7,-62.58 514.7,-56.58 514.7,-56.58 514.7,-12 514.7,-12 514.7,-6 520.7,0 526.7,0 526.7,0 681.8,0 681.8,0 687.8,0 693.8,-6 693.8,-12 693.8,-12 693.8,-56.58 693.8,-56.58 693.8,-62.58 687.8,-68.58 681.8,-68.58"/>
+<text xml:space="preserve" text-anchor="middle" x="604.25" y="-51.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">offset=2</text>
+<text xml:space="preserve" text-anchor="middle" x="604.25" y="-37.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Fried rice ₦1,500 (id 3)</text>
+<text xml:space="preserve" text-anchor="middle" x="604.25" y="-21.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Pepper soup ₦2,000 (id 5)</text>
+<text xml:space="preserve" text-anchor="middle" x="604.25" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">meta.total 5</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M441.32,-34.29C462.36,-34.29 484.29,-34.29 504.97,-34.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="504.86,-37.09 512.86,-34.29 504.86,-31.49 504.86,-37.09"/>
+<text xml:space="preserve" text-anchor="middle" x="477.7" y="-35.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> offset+2</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M892.15,-60.7C892.15,-60.7 779.8,-60.7 779.8,-60.7 773.8,-60.7 767.8,-54.7 767.8,-48.7 767.8,-48.7 767.8,-19.88 767.8,-19.88 767.8,-13.88 773.8,-7.88 779.8,-7.88 779.8,-7.88 892.15,-7.88 892.15,-7.88 898.15,-7.88 904.15,-13.88 904.15,-19.88 904.15,-19.88 904.15,-48.7 904.15,-48.7 904.15,-54.7 898.15,-60.7 892.15,-60.7"/>
+<text xml:space="preserve" text-anchor="middle" x="835.97" y="-43.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">offset=4</text>
+<text xml:space="preserve" text-anchor="middle" x="835.97" y="-29.81" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Egusi ₦2,500 (id 4)</text>
+<text xml:space="preserve" text-anchor="middle" x="835.97" y="-14.06" font-family="Helvetica,Arial,sans-serif" font-size="13.00">meta.total 5</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M694.4,-34.29C715.4,-34.29 737.6,-34.29 758.01,-34.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="757.74,-37.09 765.74,-34.29 757.74,-31.49 757.74,-37.09"/>
+<text xml:space="preserve" text-anchor="middle" x="730.8" y="-35.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> offset+2</text>
+</g>
+</g>
+</svg>

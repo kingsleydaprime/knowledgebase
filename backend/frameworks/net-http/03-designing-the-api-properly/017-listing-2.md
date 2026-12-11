@@ -4,9 +4,42 @@ id: fb687dd8-b850-477d-86db-8b37e40b51c1
 
 # Pagination, Filtering, Searching, Sorting and Field Selection 2: Cursors for the Kitchen
 
-**This lesson carries on from [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection 1: Filters, Sorting and Pages]].**
+The menu pages nicely with page numbers. But the kitchen's list of pending orders changes every minute. So what happens to "page 2" when the list moves under it, and what should the kitchen use instead?
 
-## Step 7: where offset pagination breaks
+## Before you start
+<!-- bite: d56b03c9-a9d4-45df-988a-c4f871940b7f -->
+
+You should have the `httpx.Query` reader, `WriteList` and the `internal/listing` package from [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection 1]].
+
+After this lesson you will be able to:
+
+1. Explain why offset pagination skips or repeats items on a list that keeps changing.
+2. Page through the kitchen's orders with a cursor, built from `(created_at, id)`.
+3. Keep a cursor exact to the microsecond.
+4. Add the indexes that keep the order list and the menu search fast at any size.
+
+## What cursor pagination is
+<!-- bite: 48e7bacc-0a3c-49ba-96c5-02c1a89270e1 -->
+
+**Cursor pagination is paging by bookmark instead of by count. Each page comes with a cursor, a short piece of text that means "the last item you saw", and the client sends it back to ask for the items after it.** It's also called keyset pagination, because the bookmark holds the values of the sort columns (the "key") of the last item.
+
+This is part 2 of 2. We watch page numbers lose an order, give the kitchen a cursor instead, and add the indexes that keep both lists fast.
+
+## Where we stopped
+<!-- bite: dcf9180a-0358-4568-8c9f-f352f4c94bfd -->
+
+Part 1 gave the menu filters, search, sorting, field selection and page numbers. The kitchen still has no list of its own: `GET /orders` doesn't exist yet, and it's about to be the busiest list in the app.
+
+## Terms used in this lesson
+<!-- bite: 71289686-fd54-40d8-8000-a9d95892ecac -->
+
+1. **Cursor**: This is a bookmark for "the last item you saw", sent to the client with a page and sent back for the next one.
+2. **Opaque**: This means the client isn't meant to read or build the value, only to pass it back as it came.
+3. **Base64url**: This is a way of writing any bytes with only letters, digits, `-` and `_`, so the result is safe in a URL.
+4. **Index**: This is a structure the database keeps beside a table, like the index at the back of a book, so it can find rows without reading every one.
+5. **Trigram**: This is a three-letter piece of a word. "egusi" has the trigrams "egu", "gus" and "usi" (plus a few for its start and end), and a trigram index finds names by those pieces.
+
+## Step 1: where offset pagination breaks
 <!-- bite: ab81f2d7-9e0c-43eb-9f50-1fc74e2e5569 -->
 
 Offset pagination is fine for the menu, which changes a few times a day. For the kitchen's order list, it's broken, and it's worth seeing why.
@@ -17,7 +50,14 @@ New orders arriving cause the opposite bug when sorting newest first: items slid
 
 The cause is that "skip 20" is counted from the top of a list that keeps moving. The fix is to stop counting, and put a finger on the last order actually seen: "orders after **this one**". That's a cursor.
 
-## Step 8: cursor pagination for orders
+## Seeing the skipped order
+<!-- bite: 52fcc2e1-1a6f-4c67-862b-a72579ebc00d -->
+
+The kitchen's pending orders, 20 to a page, with orders 3 and 7 marked ready between page 1 and page 2.
+
+![Pending orders 1 to 40, 20 to a page: page 1 shows orders 1 to 20; orders 3 and 7 are then marked ready; with offset=20 page 2 starts at order 23, because the list moved up by two, so orders 21 and 22 are never shown; with a cursor pointing at order 20, page 2 starts at the first pending order after it, order 21, and nothing is skipped](../../../images/nh-offset-skip.svg)
+
+## Step 2: cursor pagination for orders
 <!-- bite: c6118577-019d-43de-af36-e95c231ad5f5 -->
 
 The kitchen's list is sorted by `created_at`, then `id` (two orders can share a time). So "after this one" means: after this `(created_at, id)` pair. Postgres can compare pairs directly:
@@ -27,7 +67,7 @@ WHERE (created_at, id) > ($1, $2)
 ORDER BY created_at, id
 ```
 
-That reads "rows whose time is later, or the same time with a bigger id". It's exact, it doesn't care what happened to the rows before the finger, and with the right index (step 9) it's fast at any depth: Postgres jumps straight to the bookmark instead of counting.
+That reads "rows whose time is later, or the same time with a bigger id". It's exact, it doesn't care what happened to the rows before the finger, and with the right index (step 3) it's fast at any depth: Postgres jumps straight to the bookmark instead of counting.
 
 The client shouldn't need to know what's inside the bookmark, so we pack it into one piece of text. Make `internal/listing/cursor.go`:
 
@@ -63,9 +103,18 @@ func DecodeCursor(s string) (Cursor, bool) {
 }
 ```
 
+## Step 2: what's inside the cursor
+<!-- bite: f07ed912-ec86-4d6c-ab24-1b8b239d5c83 -->
+
 A cursor is the JSON `{"t":"2026-11-21T12:00:00.123456Z","id":482}` in **base64url**, a way of writing any data with only letters, digits, `-` and `_`, so it's safe in a URL. It isn't secret (anyone can decode it), but it's **opaque**: clients just pass it back. A cursor that's been tampered with fails to decode or fails the checks, and becomes a 400.
 
+## Step 2: a cursor must be exact
+<!-- bite: 6ea83f81-c36e-44d4-8091-a35d7a6c5939 -->
+
 Look at the time in that cursor: six digits after the seconds. Postgres stores time to the **microsecond**, and a bookmark must be exact, or `(created_at, id) > (bookmark)` might be true for the very order the bookmark points at, and every page would start by repeating it. Go's `time.Time` holds nanoseconds, and `encoding/json` writes times in the **RFC 3339 with nanoseconds** format, so the full value survives the trip. Here's the trap: if you ever format a cursor time yourself with `time.RFC3339` instead of `time.RFC3339Nano`, the fraction of a second is **dropped**, and you get exactly that repeating bug. Let `encoding/json` do it, or use `RFC3339Nano`.
+
+## Step 2: the orders store
+<!-- bite: 45a5aaa9-eacf-4fe0-9a47-42b37b4130bb -->
 
 The orders store gets a list method, in `internal/orders/postgres.go`:
 
@@ -119,6 +168,9 @@ func (s *PostgresStore) List(ctx context.Context, q ListQuery) ([]Order, error) 
 
 Notice `LIMIT q.Limit+1`. We ask for **one more** than the page size. If it comes back, there's a next page, and we drop it before sending; if it doesn't, this is the last page. That's how we know whether to send a cursor, without a second query to count.
 
+## Step 2: the orders handler
+<!-- bite: 032de961-c749-4bc1-aaa0-64756e932358 -->
+
 Add `List(ctx, ListQuery) ([]Order, error)` to the `orders.Store` interface, a pass-through `List` on the service, and the handler, in `internal/orders/handlers.go`:
 
 ```go
@@ -161,6 +213,9 @@ func (h *Handler) list(w http.ResponseWriter, r *http.Request) error {
 
 And register it for the kitchen only: `mux.Handle("GET /orders", staff(httpx.HandlerFunc(h.list)))`.
 
+## Step 2: trying the cursor
+<!-- bite: 5750c479-2b9b-4972-9165-0c28bc82ccc6 -->
+
 ```bash
 curl -s -H "X-Staff-Key: mama-secret" "localhost:8080/orders?status=pending&limit=2"
 # {"data":[{...},{...}],"meta":{"limit":2,"nextCursor":"eyJ0IjoiMjAyNi0xMS0yMVQ..."}}
@@ -170,12 +225,23 @@ curl -s -H "X-Staff-Key: mama-secret" "localhost:8080/orders?status=pending&limi
 
 The client keeps the same filters, adds the cursor, and repeats until there's no `nextCursor`.
 
+## Seeing limit + 1
+<!-- bite: 74c0f325-024c-4dfb-8221-018879cadaf9 -->
+
+How the handler knows there's a next page without counting.
+
+![With limit=2 the store asks Postgres for 3 rows. Three come back, orders 21, 22 and 23, so there is a next page: the handler keeps 21 and 22, drops 23, and sends nextCursor pointing at order 22. On the last page only 2 rows come back for a LIMIT of 3, so there is no next page and no nextCursor](../../../images/nh-limit-plus-one.svg)
+
+## Offset or cursor?
+<!-- bite: f21ef611-c02a-43ba-87a0-11206389379f -->
+
+
 There's no `total` and no "jump to page 9". That's the trade: cursors give you correct, fast "next, next, next", which is exactly what a kitchen screen or an infinite-scroll feed needs. Offset gives you "page 9 of 12", which suits a menu that rarely changes. Use each where it fits.
 
-## Step 9: indexes, so it stays fast
+## Step 3: indexes, so it stays fast
 <!-- bite: 245242c8-2c3c-4e83-b324-af04819a74b1 -->
 
-With 40 dishes, none of this needs an index. With 500,000 orders, `WHERE status = 'pending' ORDER BY created_at, id` makes Postgres read the whole table and sort it, for every refresh of every kitchen screen. Indexes fix that. `migrations/004_list_indexes.sql` (lesson 8's practice used `003`):
+With 40 dishes, none of this needs an index. With 500,000 orders, `WHERE status = 'pending' ORDER BY created_at, id` makes Postgres read the whole table and sort it, for every refresh of every kitchen screen. Indexes fix that. `migrations/004_list_indexes.sql` ([[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]]'s practice used `003`):
 
 ```sql
 -- The kitchen's list: filter by status, then walk in (created_at, id) order.
@@ -186,146 +252,150 @@ CREATE EXTENSION IF NOT EXISTS pg_trgm;
 CREATE INDEX dishes_name_trgm_idx ON dishes USING gin (name gin_trgm_ops);
 ```
 
+## Step 3: why those columns, in that order
+<!-- bite: 9bd069b6-dc56-4044-87b1-0dbc19b26e1f -->
+
 1. **The orders index** has the columns in the same order as the query uses them: first the `status` filter, then the sort. Postgres can jump to "pending", then read in order, starting right at the cursor, and stop after 21 rows. The cost of the query no longer depends on how many orders exist.
 2. **The trigram index** helps `ILIKE '%egusi%'`. A normal index can only help searches that start at the beginning of the text; a **trigram** index breaks names into three-letter pieces, so "contains" searches can use it too. `pg_trgm` is an extension that comes with Postgres; `CREATE EXTENSION` switches it on.
+
+## Seeing the index
+<!-- bite: faab3463-113c-4214-885e-dce318ec130f -->
+
+The kitchen's query on 500,000 orders, without and with `orders_status_created_idx`.
+
+![WHERE status = 'pending' ORDER BY created_at, id LIMIT 21 on 500,000 orders: without an index Postgres reads all 500,000 rows, keeps the 500 pending ones and sorts them, on every refresh; with the index on (status, created_at, id) it jumps to the pending entries, already in order, starts at the cursor and stops after 21 rows](../../../images/nh-status-index.svg)
+
+## Step 3: checking Postgres uses them
+<!-- bite: acf4a5b2-64ec-433a-a4b8-970e7c7b6eed -->
 
 Run `make migrate`. To see whether Postgres uses an index, put `EXPLAIN` before a query in `psql` (`docker exec -it mama-put-db psql -U postgres mama_put`) and look for `Index Scan` instead of `Seq Scan`. With a tiny table, Postgres may still choose to read it all, because that's faster for 40 rows; it switches as the table grows.
 
 ## The Go in this lesson
 <!-- bite: afc6b020-4ebd-426b-b730-df273bf551d6 -->
 
-1. **`url.Values`**: The type `r.URL.Query()` returns: a `map[string][]string`, since a name can appear more than once (`?a=1&a=2`). `.Get` gives the first value.
-2. **A struct that collects errors** (`Query` with `errs` and `Err()`): Errors are ordinary values, so you can keep them in a slice and report them later. `bufio.Scanner` in the standard library does the same.
-3. **`map[string]bool{}`** used as a **set**: The key is what matters; reading a missing key gives `false`, so `q.used[name]` is "has this been read?".
-4. **`strconv.Atoi`**: Text to `int` ("ASCII to integer"), with an error if it isn't one.
-5. **`*int` for "maybe a number"**: `OptionalInt` returns `nil` when the parameter wasn't sent, the same trick as PATCH's pointer fields.
-6. **`allowed ...string`** and **`slices.Contains`**: A variadic parameter, then the standard check "is this value in the slice?".
-7. **`for name := range q.values`**: `range` over a map gives each key (in a random order; never rely on it).
-8. **`add := func(condition string, value any) { ... }`**: A function stored in a variable, inside another function. It's a closure, so it can append to `where` and `args`.
-9. **`fmt.Sprintf("price_naira >= $%d", len(args))`** and **`%%`**: `%d` drops a number into the text; `%%` writes a single `%`.
-10. **`args...`**: Passing a slice to a variadic parameter. `Query(ctx, sql, args...)` spreads the slice out as separate arguments.
-11. **`strings.NewReplacer(old1, new1, old2, new2, ...)`**: Builds a replacer that swaps all those pairs in one pass. Safe to share between goroutines.
-12. **`json.RawMessage`**: A `[]byte` holding JSON exactly as it was. Decoding into `map[string]json.RawMessage` splits an object into its keys without touching the values.
-13. **`delete(all, key)`**: Removes a key from a map. Deleting while ranging over the same map is allowed in Go.
-14. **`base64.RawURLEncoding`**: Base64 with the URL-safe alphabet (`-` and `_`) and no `=` padding at the end.
-15. **`orders[:lq.Limit]`** and **`orders[len(orders)-1]`**: A slice of the first `Limit` items, and the last item. Slicing doesn't copy; it's a view of the same items.
-16. **`Status(q.OneOf(...))`**: Converts a `string` to the `Status` type, which is allowed because `Status` is built on `string`.
+1. **`base64.RawURLEncoding`**: Base64 with the URL-safe alphabet (`-` and `_`) and no `=` padding at the end.
+2. **`func DecodeCursor(s string) (Cursor, bool)`**: The "comma ok" shape: a value and a `bool` saying whether it worked. Used when the only failure is "not valid", so an error would say nothing more.
+3. **`add := func(condition string, value ...any)`**: A variadic closure, so the cursor's condition can append two values at once.
+4. **`orders[:lq.Limit]`** and **`orders[len(orders)-1]`**: A slice of the first `Limit` items, and the last item. Slicing doesn't copy; it's a view of the same items.
+5. **`Status(q.OneOf(...))`**: Converts a `string` to the `Status` type, which is allowed because `Status` is built on `string`.
+6. **`time.RFC3339Nano`**: The layout for times with up to nine digits after the seconds. `encoding/json` uses it for `time.Time`; `time.RFC3339` drops the fraction.
 
 ## Your project so far
 <!-- bite: 0d996b8e-4a8a-45a0-b48f-d6a6817a2c60 -->
 
 ```text
 mama-put/
-├── .env
-├── .env.example
-├── .gitignore
-├── Makefile
-├── go.mod
-├── go.sum
 ├── migrations/
-│   ├── migrations.go
-│   ├── 001_create_dishes.sql
-│   ├── 002_create_orders.sql
-│   ├── 003_add_dish_description.sql   ← from lesson 8's practice
-│   └── 004_list_indexes.sql           ← NEW: (status, created_at, id) and a trigram index
-├── cmd/
-│   ├── api/
-│   │   └── main.go
-│   └── migrate/
-│       └── main.go
+│   └── 004_list_indexes.sql     ← NEW: (status, created_at, id) and a trigram index
 └── internal/
-    ├── apperr/
-    │   └── apperr.go
-    ├── app/
-    │   └── app.go
-    ├── db/
-    │   ├── db.go
-    │   └── migrate.go
-    ├── httpx/
-    │   ├── errors.go
-    │   ├── json.go                    ← WriteList (data + meta), Pick[T] for field selection
-    │   ├── middleware.go
-    │   ├── query.go                   ← NEW: Query: Int, OptionalInt, Bool, String, OneOf, Sort, Fields, Err
-    │   └── requestid.go
     ├── listing/
-    │   ├── listing.go                 ← NEW: SortField
-    │   └── cursor.go                  ← NEW: Cursor, Encode, DecodeCursor
-    ├── menu/
-    │   ├── menu.go                    ← ListQuery, SortableFields, dishFieldNames
-    │   ├── store.go
-    │   ├── postgres.go                ← List builds WHERE, ORDER BY, LIMIT and OFFSET safely
-    │   ├── service.go
-    │   ├── service_test.go
-    │   └── handlers.go                ← list reads ten parameters, answers with meta
+    │   └── cursor.go            ← NEW: Cursor, Encode, DecodeCursor
     └── orders/
-        ├── orders.go
-        ├── postgres.go                ← ListQuery, List with a cursor and LIMIT n+1
-        ├── service.go
-        ├── service_test.go
-        └── handlers.go                ← GET /orders for the kitchen, nextCursor in meta
+        ├── postgres.go          ← ListQuery, List with a cursor and LIMIT n+1
+        ├── service.go           ← Store.List, and a pass-through List
+        └── handlers.go          ← GET /orders for the kitchen, nextCursor in meta
 ```
+
+Only the new and changed files are shown.
 
 ## Common mistakes
 <!-- bite: d698099c-62b9-4004-8493-bf7408a75142 -->
 
-1. **Client text in SQL.** `"ORDER BY " + r.URL.Query().Get("sort")` is SQL injection. Look the text up in an allow-list, and use what the list gives back.
-2. **No maximum `limit`.** `limit=1000000` is "send everything" again.
-3. **Ignoring unknown parameters.** A misspelled filter that silently does nothing looks like a broken app. Answer 400.
-4. **Sorting without a unique last column.** Ties come back in any order, and items repeat or vanish between pages. End with `id`.
-5. **Offset pagination on a list that changes all the time.** Items get skipped or repeated. Use a cursor.
-6. **A cursor less precise than the column.** `time.RFC3339` drops fractions of a second, and every page repeats its last item. Use `RFC3339Nano`, or let `encoding/json` format it.
-7. **Counting with different filters than the page.** The count and the page must use the same `WHERE` and the same values.
-8. **Forgetting `%` and `_` in search.** They're wildcards in `LIKE`. Escape them.
-9. **An index in the wrong column order.** `(created_at, status)` can't help "pending, by time" nearly as well as `(status, created_at, id)`.
+1. **Offset pagination on a list that changes all the time.** Items get skipped or repeated. Use a cursor.
+2. **A cursor less precise than the column.** `time.RFC3339` drops fractions of a second, and every page repeats its last item. Use `RFC3339Nano`, or let `encoding/json` format it.
+3. **A cursor that isn't the whole sort key.** `created_at` alone isn't unique; two orders in the same microsecond and one is skipped. Put `id` in the cursor and in the `ORDER BY`.
+4. **Trusting a cursor from the client.** It's opaque, not secret. Decode it, check it, and answer 400 if it's wrong.
+5. **An index in the wrong column order.** `(created_at, status)` can't help "pending, by time" nearly as well as `(status, created_at, id)`.
 
 ## Check your understanding
 <!-- bite: 12f94314-6f6b-4e25-b038-2f20e6c86920 -->
 
-1. A client sends `GET /menu?sort=-price_naira`. What happens, and why is that the right answer even though the column really is called `price_naira`?
-2. Why does the orders query ask for `limit + 1` rows?
-3. The kitchen loads page 1 of pending orders with a cursor, then three of those orders are marked ready, then it loads page 2 with the cursor. Is anything skipped? Why?
-4. `q=50%`. What SQL value does Postgres receive, and what does it match?
-5. Why does `Pick` always keep `id`?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: open id="025b784d" -->
+   The kitchen shows pending orders 20 to a page, oldest first, using `offset`. After it loads page 1 (orders 1 to 20), orders 5, 9 and 12 are marked ready. Which orders does page 2 (`offset=20`) never show?
 
-1. A 400: `price_naira is not a field you can sort by`. The allow-list is keyed by the API's names (`priceNaira`). Clients should never need to know, or be able to use, the database's names, so we can rename a column without breaking anyone.
-2. To find out whether there's a next page without a second query. If the extra row comes back, there's more, so we drop it and send a cursor pointing at the last row we kept. If not, this is the last page.
-3. No. The cursor says "after this `(created_at, id)`", and it doesn't matter what happened to rows before it. Page 2 starts with the first pending order after the bookmark, whatever happened above it.
-4. The value `50\%`, inside `'%' || $1 || '%'`, so the pattern is `%50\%%`. It matches names containing the literal text "50%", not "50 followed by anything".
-5. Because a client needs it to do anything with an item: open it, change it, order it. A list of names with no IDs is a dead end.
+   <details><summary>Answer</summary>
 
-</details>
+   Orders 21, 22 and 23. Three orders left the list, so everything moved up by three: 21, 22 and 23 now sit in positions 18 to 20, which page 1 already covered. Page 2 starts at order 24.
+
+   </details>
+
+2. <!-- q: mcq id="6ea3b3d4" -->
+   With `limit=20`, why does the orders store ask Postgres for 21 rows?
+
+   - [x] If the 21st comes back there's a next page, without a second query to count
+   - [ ] Because `LIMIT` in Postgres counts from 0
+   - [ ] So the cursor can point at the 21st order
+   - [ ] To fill the page if one order is cancelled
+
+   <details><summary>Answer</summary>
+
+   The extra row is only a test. If it comes back, there's more, so the handler drops it and sends a cursor pointing at the 20th. If it doesn't, this is the last page and there's no `nextCursor`.
+
+   </details>
+
+3. <!-- q: open id="125ddb5d" -->
+   The kitchen loads page 1 of pending orders with a cursor, then three of those orders are marked ready, then it loads page 2 with the cursor. Is anything skipped? Why?
+
+   <details><summary>Answer</summary>
+
+   No. The cursor says "after this `(created_at, id)`", and it doesn't matter what happened to rows before it. Page 2 starts with the first pending order after the bookmark, whatever happened above it.
+
+   </details>
+
+4. <!-- q: mcq id="2f4e2c40" -->
+   An order was created at `12:00:00.123456`. Its cursor time is formatted with `time.RFC3339`, giving `12:00:00`. What goes wrong on the next page?
+
+   - [x] The same order comes back first, because its real time is after the bookmark's
+   - [ ] The next order is skipped
+   - [ ] Postgres refuses the query
+   - [ ] Nothing: Postgres rounds both times the same way
+
+   <details><summary>Answer</summary>
+
+   `(12:00:00.123456, id) > (12:00:00, id)` is true, so the bookmarked order is "after" its own bookmark and repeats at the top of every page. `time.RFC3339Nano`, which `encoding/json` uses, keeps the microseconds.
+
+   </details>
+
+5. <!-- q: gap id="158c315a" answers="(status, created_at, id)|status, created_at, id" -->
+   For `WHERE status = 'pending' ORDER BY created_at, id`, the index columns should be, in order: ___.
+
+   <details><summary>Answer</summary>
+
+   `(status, created_at, id)`: first the column the `WHERE` matches exactly, then the sort columns in the same order as the `ORDER BY`. Postgres jumps to "pending" and reads already in order.
+
+   </details>
 
 ## Practice
 <!-- bite: 6d6f79da-7ca7-4476-9d7d-886b0db787fd -->
 
-1. Change `GET /menu/specials` to call the same `list` code with `OnlySpecials: true`, so it gets paging and sorting too. Then check it still answers exactly as before when called with no parameters.
-2. Add a `createdAfter` filter to `GET /orders`, an RFC 3339 time, so the kitchen can ask for "today's orders". Add a `Time` method to `httpx.Query` that uses `time.Parse(time.RFC3339Nano, ...)`.
-3. Write `internal/httpx/query_test.go`: a table of URLs and the field errors you expect. Include an unknown parameter, `limit=0`, `limit=abc`, `sort=-name,password`, and a URL with no problems.
-4. Write a test for `listing.Cursor`: encode a cursor with a time that has microseconds (`time.Date(2026, 11, 21, 12, 0, 0, 123456000, time.UTC)`), decode it, and check the time is **equal** (`Equal`, not `==`) to the original. Then try it with `time.RFC3339` formatting in place of `encoding/json`, and watch it fail.
+1. Add a `createdAfter` filter to `GET /orders`, an RFC 3339 time, so the kitchen can ask for "today's orders". Add a `Time` method to `httpx.Query` that uses `time.Parse(time.RFC3339Nano, ...)`.
+2. Write a test for `listing.Cursor`: encode a cursor with a time that has microseconds (`time.Date(2026, 11, 21, 12, 0, 0, 123456000, time.UTC)`), decode it, and check the time is **equal** (`Equal`, not `==`) to the original. Then try it with `time.RFC3339` formatting in place of `encoding/json`, and watch it fail.
+3. Run `EXPLAIN` on the kitchen's query in `psql` before and after `make migrate`.
 
-**Done when** `make test` passes, `GET /menu?maxPrice=2000&sort=-priceNaira&fields=name,priceNaira&limit=2` gives two small objects with `meta.total`, and paging through 50 pending orders with `limit=7` shows each exactly once, even if you mark some ready halfway.
+**Done when** `make test` passes, and paging through 50 pending orders with `limit=7` shows each exactly once, even if you mark some ready halfway.
 
 ## Before moving on
 <!-- bite: 20faa415-bf63-48a5-976f-5c1f16b7a8c1 -->
 
-Mama Put API's lists now do what each client actually needs: filtered, searched, sorted, paged and trimmed, with every parameter checked and every value safely in a placeholder. The menu pages by offset, the busy kitchen list by cursor, and the indexes keep both fast at any size.
+Mama Put's lists now do what each client actually needs. The menu pages by number, with a total; the busy kitchen list pages by cursor and never skips a customer; and two indexes are in place.
 
-Now Mama has a new problem, and it's a happy one. Paystack works in **kobo**, not naira, and the phone app team wants prices as `{ "amount": 150000, "currency": "NGN" }` so they can show "₦1,500.00" properly. That changes the shape of every dish in every response. But last month's app, still on thousands of customers' phones, expects `priceNaira`. Change it, and their app breaks. Don't change it, and the new app can't move forward. That's what API versioning is for, and it's the next lesson.
+But are they being used? With 40 dishes and a few hundred orders, Postgres may still read every row, and you can't tell from the outside. It's time to give the database half a million orders and read its own account of what it does.
+
+**Next:** [[backend/frameworks/net-http/03-designing-the-api-properly/018-indexes-and-query-plans-1|Indexes and Query Plans 1: Reading Mama Put's Plans]]. Half a million test orders, and Postgres's own account of how it answers the kitchen.
 
 ## Related
 <!-- bite: e5cc5585-3015-4e92-847d-ad53f052996a -->
 
-- [[backend/frameworks/net-http/03-designing-the-api-properly/020-versioning-1|Next: Versioning]]
-- [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] — query parameters as "how you want it"
+- [[backend/05-database-internals/01-indexes-1/index|Indexes 1]] — what an index is, in any framework
 - [[databases/index|Databases]] — indexes and `EXPLAIN`, in depth
-- [[backend/frameworks/express/03-designing-the-api-properly/016-listing-1|The same lesson in Express]] — the same design with zod
+- [[backend/frameworks/express/03-designing-the-api-properly/017-listing-2|The same lesson in Express]]
+- [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|Previous: Pagination, Filtering, Searching, Sorting and Field Selection 1]]
 
 ## About this lesson
 <!-- bite: ec6c346c-4535-43b9-8e4b-d72745ed7f12 -->
 
-**Level:** Intermediate. Lesson 9 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later, pgx v5 and PostgreSQL 17.
-
-Split from the old lesson *Pagination, Filtering, Searching, Sorting and Field Selection* on 2026-12-10 into 2 parts, without re-checking the content; this is part 2. Earlier parts: [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection 1: Filters, Sorting and Pages]].
+- **Not run yet:** brought to the standard on 2026-12-11 (question line, pictures, quiz) without running the code again.
+- **Level:** Intermediate. Lesson 17, part 2 of 2 on lists, in [[backend/frameworks/net-http/index|net/http]]. Covers why offset pagination skips orders on a changing list, cursor pagination on `(created_at, id)`, an opaque base64url cursor kept exact to the microsecond, `LIMIT n+1`, and the `(status, created_at, id)` and trigram indexes. Written for Go 1.24 or later, pgx v5 and PostgreSQL 17.
+- **History:** split from the old lesson *Pagination, Filtering, Searching, Sorting and Field Selection* on 2026-12-10; brought to the standard on 2026-12-11.

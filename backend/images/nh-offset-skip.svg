@@ -1,0 +1,61 @@
+<svg role="img" width="438pt" height="301pt"
+ viewBox="0.00 0.00 438.00 301.00" xmlns="http://www.w3.org/2000/svg">
+<title>Pending orders 1 to 40, 20 to a page; after page 1, orders 3 and 7 are marked ready. With offset=20, page 2 starts at order 23 and orders 21 and 22 are never shown; with a cursor at order 20, page 2 starts at 21</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 283.16)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-283.16 420,-283.16 420,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="8,-8 8,-152.08 184,-152.08 184,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="96" y="-134.78" font-family="Helvetica,Arial,sans-serif" font-size="14.00">offset=20</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#16a34a" points="192,-8 192,-151.54 394,-151.54 394,-8 192,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="293" y="-134.24" font-family="Helvetica,Arial,sans-serif" font-size="14.00">cursor = order 20</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M257.68,-265.16C257.68,-265.16 142.32,-265.16 142.32,-265.16 136.32,-265.16 130.32,-259.16 130.32,-253.16 130.32,-253.16 130.32,-241.16 130.32,-241.16 130.32,-235.16 136.32,-229.16 142.32,-229.16 142.32,-229.16 257.68,-229.16 257.68,-229.16 263.68,-229.16 269.68,-235.16 269.68,-241.16 269.68,-241.16 269.68,-253.16 269.68,-253.16 269.68,-259.16 263.68,-265.16 257.68,-265.16"/>
+<text xml:space="preserve" text-anchor="middle" x="200" y="-241.56" font-family="Helvetica,Arial,sans-serif" font-size="13.00">page 1: orders 1&#45;20</text>
+</g>
+<g id="node2" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M242.3,-197.16C242.3,-197.16 157.7,-197.16 157.7,-197.16 151.7,-197.16 145.7,-191.16 145.7,-185.16 145.7,-185.16 145.7,-172.08 145.7,-172.08 145.7,-166.08 151.7,-160.08 157.7,-160.08 157.7,-160.08 242.3,-160.08 242.3,-160.08 248.3,-160.08 254.3,-166.08 254.3,-172.08 254.3,-172.08 254.3,-185.16 254.3,-185.16 254.3,-191.16 248.3,-197.16 242.3,-197.16"/>
+<text xml:space="preserve" text-anchor="middle" x="200" y="-179.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders 3 and 7</text>
+<text xml:space="preserve" text-anchor="middle" x="200" y="-166.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">marked ready</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M200,-228.68C200,-221.96 200,-214.13 200,-206.72"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="202.8,-207.2 200,-199.2 197.2,-207.2 202.8,-207.2"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M156.3,-121.08C156.3,-121.08 47.7,-121.08 47.7,-121.08 41.7,-121.08 35.7,-115.08 35.7,-109.08 35.7,-109.08 35.7,-96 35.7,-96 35.7,-90 41.7,-84 47.7,-84 47.7,-84 156.3,-84 156.3,-84 162.3,-84 168.3,-90 168.3,-96 168.3,-96 168.3,-109.08 168.3,-109.08 168.3,-115.08 162.3,-121.08 156.3,-121.08"/>
+<text xml:space="preserve" text-anchor="middle" x="102" y="-103.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">list moved up by 2</text>
+<text xml:space="preserve" text-anchor="middle" x="102" y="-90.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">page 2 starts at 23</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M176.03,-159.5C163.12,-149.74 147.04,-137.59 133.17,-127.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="135,-124.98 126.93,-122.39 131.63,-129.45 135,-124.98"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M373.55,-120.54C373.55,-120.54 212.45,-120.54 212.45,-120.54 206.45,-120.54 200.45,-114.54 200.45,-108.54 200.45,-108.54 200.45,-96.54 200.45,-96.54 200.45,-90.54 206.45,-84.54 212.45,-84.54 212.45,-84.54 373.55,-84.54 373.55,-84.54 379.55,-84.54 385.55,-90.54 385.55,-96.54 385.55,-96.54 385.55,-108.54 385.55,-108.54 385.55,-114.54 379.55,-120.54 373.55,-120.54"/>
+<text xml:space="preserve" text-anchor="middle" x="293" y="-96.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(created_at, id) &gt; order 20&#39;s</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M222.51,-159.69C234.94,-149.79 250.52,-137.38 263.86,-126.75"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="265.32,-129.17 269.83,-121.99 261.83,-124.79 265.32,-129.17"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M163.8,-52C163.8,-52 28.2,-52 28.2,-52 22.2,-52 16.2,-46 16.2,-40 16.2,-40 16.2,-28 16.2,-28 16.2,-22 22.2,-16 28.2,-16 28.2,-16 163.8,-16 163.8,-16 169.8,-16 175.8,-22 175.8,-28 175.8,-28 175.8,-40 175.8,-40 175.8,-46 169.8,-52 163.8,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="96" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">21 and 22 never shown</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M100.36,-83.36C99.75,-76.54 99.03,-68.65 98.37,-61.25"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="101.2,-61.47 97.69,-53.75 95.62,-61.97 101.2,-61.47"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M347.3,-52C347.3,-52 238.7,-52 238.7,-52 232.7,-52 226.7,-46 226.7,-40 226.7,-40 226.7,-28 226.7,-28 226.7,-22 232.7,-16 238.7,-16 238.7,-16 347.3,-16 347.3,-16 353.3,-16 359.3,-22 359.3,-28 359.3,-28 359.3,-40 359.3,-40 359.3,-46 353.3,-52 347.3,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="293" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">page 2 starts at 21</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M293,-84.06C293,-77.31 293,-69.44 293,-62"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="295.8,-62.11 293,-54.11 290.2,-62.11 295.8,-62.11"/>
+</g>
+</g>
+</svg>

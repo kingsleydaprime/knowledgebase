@@ -1,0 +1,57 @@
+<svg role="img" width="568pt" height="264pt"
+ viewBox="0.00 0.00 568.00 264.00" xmlns="http://www.w3.org/2000/svg">
+<title>An order for 2 plates edited to 3 and to 4 at once: without a lock both read 2 and take 1 and 2, 3 portions, though the order ends at 4 and needed 2; with SELECT ... FOR UPDATE through tx the second waits, reads 3, takes 1: 2 in all</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 246.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-246.08 550,-246.08 550,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="8,-8 8,-220.08 204,-220.08 204,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="106" y="-202.78" font-family="Helvetica,Arial,sans-serif" font-size="14.00">no lock</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#16a34a" points="212,-8 212,-220.08 524,-220.08 524,-8 212,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="368" y="-202.78" font-family="Helvetica,Arial,sans-serif" font-size="14.00">SELECT ... FOR UPDATE, inside pgx.BeginFunc</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M180.18,-189.08C180.18,-189.08 31.82,-189.08 31.82,-189.08 25.82,-189.08 19.83,-183.08 19.83,-177.08 19.83,-177.08 19.83,-165.08 19.83,-165.08 19.83,-159.08 25.83,-153.08 31.83,-153.08 31.83,-153.08 180.18,-153.08 180.18,-153.08 186.18,-153.08 192.18,-159.08 192.18,-165.08 192.18,-165.08 192.18,-177.08 192.18,-177.08 192.18,-183.08 186.18,-189.08 180.18,-189.08"/>
+<text xml:space="preserve" text-anchor="middle" x="106" y="-165.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">edit to 3: reads 2, takes 1</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M180.18,-121.08C180.18,-121.08 31.82,-121.08 31.82,-121.08 25.82,-121.08 19.83,-115.08 19.83,-109.08 19.83,-109.08 19.83,-97.08 19.83,-97.08 19.83,-91.08 25.83,-85.08 31.83,-85.08 31.83,-85.08 180.18,-85.08 180.18,-85.08 186.18,-85.08 192.18,-91.08 192.18,-97.08 192.18,-97.08 192.18,-109.08 192.18,-109.08 192.18,-115.08 186.18,-121.08 180.18,-121.08"/>
+<text xml:space="preserve" text-anchor="middle" x="106" y="-97.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">edit to 4: reads 2, takes 2</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M106,-152.74C106,-145.97 106,-138.06 106,-130.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="108.8,-131.05 106,-123.05 103.2,-131.05 108.8,-131.05"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M184.3,-53.08C184.3,-53.08 27.7,-53.08 27.7,-53.08 21.7,-53.08 15.7,-47.08 15.7,-41.08 15.7,-41.08 15.7,-28 15.7,-28 15.7,-22 21.7,-16 27.7,-16 27.7,-16 184.3,-16 184.3,-16 190.3,-16 196.3,-22 196.3,-28 196.3,-28 196.3,-41.08 196.3,-41.08 196.3,-47.08 190.3,-53.08 184.3,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="106" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 portions taken,</text>
+<text xml:space="preserve" text-anchor="middle" x="106" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order ends at 4 (needed 2)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M106,-84.6C106,-77.88 106,-70.05 106,-62.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="108.8,-63.12 106,-55.12 103.2,-63.12 108.8,-63.12"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M460.93,-189.08C460.93,-189.08 275.07,-189.08 275.07,-189.08 269.07,-189.08 263.07,-183.08 263.07,-177.08 263.07,-177.08 263.07,-165.08 263.07,-165.08 263.07,-159.08 269.07,-153.08 275.07,-153.08 275.07,-153.08 460.93,-153.08 460.93,-153.08 466.93,-153.08 472.93,-159.08 472.93,-165.08 472.93,-165.08 472.93,-177.08 472.93,-177.08 472.93,-183.08 466.93,-189.08 460.93,-189.08"/>
+<text xml:space="preserve" text-anchor="middle" x="368" y="-165.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">edit to 3: locks, reads 2, takes 1</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M460.55,-121.08C460.55,-121.08 275.45,-121.08 275.45,-121.08 269.45,-121.08 263.45,-115.08 263.45,-109.08 263.45,-109.08 263.45,-97.08 263.45,-97.08 263.45,-91.08 269.45,-85.08 275.45,-85.08 275.45,-85.08 460.55,-85.08 460.55,-85.08 466.55,-85.08 472.55,-91.08 472.55,-97.08 472.55,-97.08 472.55,-109.08 472.55,-109.08 472.55,-115.08 466.55,-121.08 460.55,-121.08"/>
+<text xml:space="preserve" text-anchor="middle" x="368" y="-97.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">edit to 4: waits, reads 3, takes 1</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M368,-152.74C368,-145.97 368,-138.06 368,-130.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="370.8,-131.05 368,-123.05 365.2,-131.05 370.8,-131.05"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M447.8,-53.08C447.8,-53.08 288.2,-53.08 288.2,-53.08 282.2,-53.08 276.2,-47.08 276.2,-41.08 276.2,-41.08 276.2,-28 276.2,-28 276.2,-22 282.2,-16 288.2,-16 288.2,-16 447.8,-16 447.8,-16 453.8,-16 459.8,-22 459.8,-28 459.8,-28 459.8,-41.08 459.8,-41.08 459.8,-47.08 453.8,-53.08 447.8,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="368" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2 portions taken,</text>
+<text xml:space="preserve" text-anchor="middle" x="368" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order at 4: the books match</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M368,-84.6C368,-77.88 368,-70.05 368,-62.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="370.8,-63.12 368,-55.12 365.2,-63.12 370.8,-63.12"/>
+</g>
+</g>
+</svg>

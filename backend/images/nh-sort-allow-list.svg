@@ -1,0 +1,59 @@
+<svg role="img" width="783pt" height="194pt"
+ viewBox="0.00 0.00 783.00 194.00" xmlns="http://www.w3.org/2000/svg">
+<title>Sort requests go through the SortableFields map: -priceNaira is found and becomes ORDER BY price_naira DESC, id; price_naira and 1;DROP TABLE dishes are not keys in the map, so they never reach SQL and get a 400</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 176)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-176 764.8,-176 764.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M140.1,-158C140.1,-158 47.25,-158 47.25,-158 41.25,-158 35.25,-152 35.25,-146 35.25,-146 35.25,-134 35.25,-134 35.25,-128 41.25,-122 47.25,-122 47.25,-122 140.1,-122 140.1,-122 146.1,-122 152.1,-128 152.1,-134 152.1,-134 152.1,-146 152.1,-146 152.1,-152 146.1,-158 140.1,-158"/>
+<text xml:space="preserve" text-anchor="middle" x="93.67" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sort=&#45;priceNaira</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M406.7,-117.79C406.7,-117.79 261.35,-117.79 261.35,-117.79 255.35,-117.79 249.35,-111.79 249.35,-105.79 249.35,-105.79 249.35,-52.21 249.35,-52.21 249.35,-46.21 255.35,-40.21 261.35,-40.21 261.35,-40.21 406.7,-40.21 406.7,-40.21 412.7,-40.21 418.7,-46.21 418.7,-52.21 418.7,-52.21 418.7,-105.79 418.7,-105.79 418.7,-111.79 412.7,-117.79 406.7,-117.79"/>
+<text xml:space="preserve" text-anchor="middle" x="334.02" y="-100.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SortableFields</text>
+<text xml:space="preserve" text-anchor="middle" x="334.02" y="-86.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">id → id</text>
+<text xml:space="preserve" text-anchor="middle" x="334.02" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">name → name</text>
+<text xml:space="preserve" text-anchor="middle" x="334.02" y="-59.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">priceNaira → price_naira</text>
+<text xml:space="preserve" text-anchor="middle" x="334.02" y="-46.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">createdAt → created_at</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M152.68,-125.16C178.9,-118.44 210.55,-110.34 239.96,-102.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="240.49,-105.57 247.55,-100.88 239.1,-100.15 240.49,-105.57"/>
+<text xml:space="preserve" text-anchor="middle" x="218.35" y="-112.13" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> found</text>
+</g>
+<g id="node2" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M140.85,-97C140.85,-97 46.5,-97 46.5,-97 40.5,-97 34.5,-91 34.5,-85 34.5,-85 34.5,-73 34.5,-73 34.5,-67 40.5,-61 46.5,-61 46.5,-61 140.85,-61 140.85,-61 146.85,-61 152.85,-67 152.85,-73 152.85,-73 152.85,-85 152.85,-85 152.85,-91 146.85,-97 140.85,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="93.67" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sort=price_naira</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M153.29,-79C179.28,-79 210.51,-79 239.6,-79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="239.44,-81.8 247.44,-79 239.44,-76.2 239.44,-81.8"/>
+</g>
+<g id="node3" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M175.35,-36C175.35,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 175.35,0 175.35,0 181.35,0 187.35,-6 187.35,-12 187.35,-12 187.35,-24 187.35,-24 187.35,-30 181.35,-36 175.35,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="93.67" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sort=1;DROP TABLE dishes</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M167.48,-36.63C190.31,-42.47 215.82,-49 239.84,-55.15"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="239.06,-57.84 247.5,-57.11 240.45,-52.42 239.06,-57.84"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M734.8,-128C734.8,-128 542.95,-128 542.95,-128 536.95,-128 530.95,-122 530.95,-116 530.95,-116 530.95,-104 530.95,-104 530.95,-98 536.95,-92 542.95,-92 542.95,-92 734.8,-92 734.8,-92 740.8,-92 746.8,-98 746.8,-104 746.8,-104 746.8,-116 746.8,-116 746.8,-122 740.8,-128 734.8,-128"/>
+<text xml:space="preserve" text-anchor="middle" x="638.88" y="-104.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ORDER BY price_naira DESC, id</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M418.98,-87.59C450.64,-90.83 487.24,-94.58 521.35,-98.07"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="520.67,-100.82 528.92,-98.85 521.24,-95.25 520.67,-100.82"/>
+<text xml:space="preserve" text-anchor="middle" x="474.82" y="-98.08" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> only map values</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M682.67,-66.54C682.67,-66.54 595.08,-66.54 595.08,-66.54 589.08,-66.54 583.08,-60.54 583.08,-54.54 583.08,-54.54 583.08,-41.46 583.08,-41.46 583.08,-35.46 589.08,-29.46 595.08,-29.46 595.08,-29.46 682.67,-29.46 682.67,-29.46 688.67,-29.46 694.67,-35.46 694.67,-41.46 694.67,-41.46 694.67,-54.54 694.67,-54.54 694.67,-60.54 688.67,-66.54 682.67,-66.54"/>
+<text xml:space="preserve" text-anchor="middle" x="638.88" y="-49.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">400: not a field</text>
+<text xml:space="preserve" text-anchor="middle" x="638.88" y="-35.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you can sort by</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M418.98,-70.41C467.68,-65.42 528.09,-59.24 573.1,-54.63"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="573.28,-57.43 580.96,-53.83 572.71,-51.86 573.28,-57.43"/>
+<text xml:space="preserve" text-anchor="middle" x="474.82" y="-68.89" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> not a key</text>
+</g>
+</g>
+</svg>

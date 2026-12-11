@@ -1,0 +1,54 @@
+<svg role="img" width="498pt" height="234pt"
+ viewBox="0.00 0.00 498.00 234.00" xmlns="http://www.w3.org/2000/svg">
+<title>WHERE status = 'pending' ORDER BY created_at, id LIMIT 21 on 500,000 orders: without an index Postgres reads all 500,000 rows and sorts the 500 pending ones; with the index on (status, created_at, id) it reads 21</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 216.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-216.24 480,-216.24 480,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="8,-8 8,-152.62 218,-152.62 218,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="113" y="-135.32" font-family="Helvetica,Arial,sans-serif" font-size="14.00">no index</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#16a34a" points="226,-8.54 226,-153.16 454,-153.16 454,-8.54 226,-8.54"/>
+<text xml:space="preserve" text-anchor="middle" x="340" y="-135.86" font-family="Helvetica,Arial,sans-serif" font-size="14.00">index (status, created_at, id)</text>
+</g>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M338.68,-198.24C338.68,-198.24 133.32,-198.24 133.32,-198.24 127.32,-198.24 121.33,-192.24 121.33,-186.24 121.33,-186.24 121.33,-173.16 121.33,-173.16 121.33,-167.16 127.33,-161.16 133.32,-161.16 133.32,-161.16 338.68,-161.16 338.68,-161.16 344.68,-161.16 350.68,-167.16 350.68,-173.16 350.68,-173.16 350.68,-186.24 350.68,-186.24 350.68,-192.24 344.68,-198.24 338.68,-198.24"/>
+<text xml:space="preserve" text-anchor="middle" x="236" y="-180.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">WHERE status = &#39;pending&#39;</text>
+<text xml:space="preserve" text-anchor="middle" x="236" y="-167.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ORDER BY created_at, id LIMIT 21</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M185.55,-121.62C185.55,-121.62 60.45,-121.62 60.45,-121.62 54.45,-121.62 48.45,-115.62 48.45,-109.62 48.45,-109.62 48.45,-97.62 48.45,-97.62 48.45,-91.62 54.45,-85.62 60.45,-85.62 60.45,-85.62 185.55,-85.62 185.55,-85.62 191.55,-85.62 197.55,-91.62 197.55,-97.62 197.55,-97.62 197.55,-109.62 197.55,-109.62 197.55,-115.62 191.55,-121.62 185.55,-121.62"/>
+<text xml:space="preserve" text-anchor="middle" x="123" y="-98.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">read all 500,000 rows</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M208.36,-160.58C192.97,-150.49 173.68,-137.85 157.34,-127.13"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="159.07,-124.92 150.85,-122.87 156,-129.6 159.07,-124.92"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M434.05,-122.16C434.05,-122.16 245.95,-122.16 245.95,-122.16 239.95,-122.16 233.95,-116.16 233.95,-110.16 233.95,-110.16 233.95,-97.08 233.95,-97.08 233.95,-91.08 239.95,-85.08 245.95,-85.08 245.95,-85.08 434.05,-85.08 434.05,-85.08 440.05,-85.08 446.05,-91.08 446.05,-97.08 446.05,-97.08 446.05,-110.16 446.05,-110.16 446.05,-116.16 440.05,-122.16 434.05,-122.16"/>
+<text xml:space="preserve" text-anchor="middle" x="340" y="-104.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">jump to &#39;pending&#39;,</text>
+<text xml:space="preserve" text-anchor="middle" x="340" y="-91.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">already in order, from the cursor</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M261.44,-160.58C275.27,-150.73 292.52,-138.44 307.33,-127.89"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="308.7,-130.36 313.59,-123.43 305.45,-125.79 308.7,-130.36"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M198.05,-53.08C198.05,-53.08 27.95,-53.08 27.95,-53.08 21.95,-53.08 15.95,-47.08 15.95,-41.08 15.95,-41.08 15.95,-28 15.95,-28 15.95,-22 21.95,-16 27.95,-16 27.95,-16 198.05,-16 198.05,-16 204.05,-16 210.05,-22 210.05,-28 210.05,-28 210.05,-41.08 210.05,-41.08 210.05,-47.08 204.05,-53.08 198.05,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="113" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">keep 500 pending, sort them,</text>
+<text xml:space="preserve" text-anchor="middle" x="113" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">send 21: every refresh</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M120.37,-85C119.35,-78.12 118.15,-70.08 117.02,-62.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="119.82,-62.28 115.87,-54.78 114.28,-63.1 119.82,-62.28"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M393.18,-52.54C393.18,-52.54 286.82,-52.54 286.82,-52.54 280.82,-52.54 274.82,-46.54 274.82,-40.54 274.82,-40.54 274.82,-28.54 274.82,-28.54 274.82,-22.54 280.82,-16.54 286.82,-16.54 286.82,-16.54 393.18,-16.54 393.18,-16.54 399.18,-16.54 405.18,-22.54 405.18,-28.54 405.18,-28.54 405.18,-40.54 405.18,-40.54 405.18,-46.54 399.18,-52.54 393.18,-52.54"/>
+<text xml:space="preserve" text-anchor="middle" x="340" y="-28.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">read 21 rows, stop</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M340,-84.64C340,-77.84 340,-69.95 340,-62.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="342.8,-62.62 340,-54.62 337.2,-62.62 342.8,-62.62"/>
+</g>
+</g>
+</svg>
