@@ -1,0 +1,66 @@
+<svg role="img" width="444pt" height="333pt"
+ viewBox="0.00 0.00 444.00 333.00" xmlns="http://www.w3.org/2000/svg">
+<title>w is a pipe: headers, then status, then body; once the body starts, a later WriteHeader is ignored (superfluous WriteHeader in the log) and a later header is dropped</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 314.74)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-314.74 426,-314.74 426,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#059669" points="8,-8 8,-288.2 180,-288.2 180,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="94" y="-271.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Right order</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="188,-77.08 188,-288.74 400,-288.74 400,-77.08 188,-77.08"/>
+<text xml:space="preserve" text-anchor="middle" x="294" y="-272.39" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Body first</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M155.05,-258.7C155.05,-258.7 32.95,-258.7 32.95,-258.7 26.95,-258.7 20.95,-252.7 20.95,-246.7 20.95,-246.7 20.95,-234.7 20.95,-234.7 20.95,-228.7 26.95,-222.7 32.95,-222.7 32.95,-222.7 155.05,-222.7 155.05,-222.7 161.05,-222.7 167.05,-228.7 167.05,-234.7 167.05,-234.7 167.05,-246.7 167.05,-246.7 167.05,-252.7 161.05,-258.7 155.05,-258.7"/>
+<text xml:space="preserve" text-anchor="middle" x="94" y="-235.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. w.Header().Set(...)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M159.93,-190.16C159.93,-190.16 28.07,-190.16 28.07,-190.16 22.07,-190.16 16.08,-184.16 16.08,-178.16 16.08,-178.16 16.08,-166.16 16.08,-166.16 16.08,-160.16 22.08,-154.16 28.08,-154.16 28.08,-154.16 159.93,-154.16 159.93,-154.16 165.93,-154.16 171.93,-160.16 171.93,-166.16 171.93,-166.16 171.93,-178.16 171.93,-178.16 171.93,-184.16 165.93,-190.16 159.93,-190.16"/>
+<text xml:space="preserve" text-anchor="middle" x="94" y="-166.56" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. w.WriteHeader(201)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M94,-222.22C94,-215.47 94,-207.6 94,-200.16"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="96.8,-200.27 94,-192.27 91.2,-200.27 96.8,-200.27"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M141.18,-121.62C141.18,-121.62 46.82,-121.62 46.82,-121.62 40.82,-121.62 34.82,-115.62 34.82,-109.62 34.82,-109.62 34.82,-97.62 34.82,-97.62 34.82,-91.62 40.82,-85.62 46.82,-85.62 46.82,-85.62 141.18,-85.62 141.18,-85.62 147.18,-85.62 153.18,-91.62 153.18,-97.62 153.18,-97.62 153.18,-109.62 153.18,-109.62 153.18,-115.62 147.18,-121.62 141.18,-121.62"/>
+<text xml:space="preserve" text-anchor="middle" x="94" y="-98.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. w.Write(body)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M94,-153.68C94,-146.93 94,-139.06 94,-131.62"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="96.8,-131.73 94,-123.73 91.2,-131.73 96.8,-131.73"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M159.18,-53.08C159.18,-53.08 28.82,-53.08 28.82,-53.08 22.82,-53.08 16.83,-47.08 16.83,-41.08 16.83,-41.08 16.83,-28 16.83,-28 16.83,-22 22.83,-16 28.83,-16 28.83,-16 159.18,-16 159.18,-16 165.18,-16 171.18,-22 171.18,-28 171.18,-28 171.18,-41.08 171.18,-41.08 171.18,-47.08 165.18,-53.08 159.18,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="94" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">201, Content&#45;Type set,</text>
+<text xml:space="preserve" text-anchor="middle" x="94" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the body</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M94,-85C94,-78.19 94,-70.26 94,-62.76"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="96.8,-62.79 94,-54.79 91.2,-62.79 96.8,-62.79"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M369.68,-259.24C369.68,-259.24 218.32,-259.24 218.32,-259.24 212.32,-259.24 206.32,-253.24 206.32,-247.24 206.32,-247.24 206.32,-234.16 206.32,-234.16 206.32,-228.16 212.32,-222.16 218.32,-222.16 218.32,-222.16 369.68,-222.16 369.68,-222.16 375.68,-222.16 381.68,-228.16 381.68,-234.16 381.68,-234.16 381.68,-247.24 381.68,-247.24 381.68,-253.24 375.68,-259.24 369.68,-259.24"/>
+<text xml:space="preserve" text-anchor="middle" x="294" y="-241.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. Encode(dishes)</text>
+<text xml:space="preserve" text-anchor="middle" x="294" y="-228.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sends 200 + headers now</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M359.93,-190.16C359.93,-190.16 228.07,-190.16 228.07,-190.16 222.07,-190.16 216.07,-184.16 216.07,-178.16 216.07,-178.16 216.07,-166.16 216.07,-166.16 216.07,-160.16 222.07,-154.16 228.07,-154.16 228.07,-154.16 359.93,-154.16 359.93,-154.16 365.93,-154.16 371.93,-160.16 371.93,-166.16 371.93,-166.16 371.93,-178.16 371.93,-178.16 371.93,-184.16 365.93,-190.16 359.93,-190.16"/>
+<text xml:space="preserve" text-anchor="middle" x="294" y="-166.56" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. w.WriteHeader(201)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M294,-221.52C294,-214.85 294,-207.16 294,-199.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="296.8,-199.92 294,-191.92 291.2,-199.92 296.8,-199.92"/>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M379.8,-122.16C379.8,-122.16 208.2,-122.16 208.2,-122.16 202.2,-122.16 196.2,-116.16 196.2,-110.16 196.2,-110.16 196.2,-97.08 196.2,-97.08 196.2,-91.08 202.2,-85.08 208.2,-85.08 208.2,-85.08 379.8,-85.08 379.8,-85.08 385.8,-85.08 391.8,-91.08 391.8,-97.08 391.8,-97.08 391.8,-110.16 391.8,-110.16 391.8,-116.16 385.8,-122.16 379.8,-122.16"/>
+<text xml:space="preserve" text-anchor="middle" x="294" y="-104.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the client gets 200</text>
+<text xml:space="preserve" text-anchor="middle" x="294" y="-91.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">log: superfluous WriteHeader</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M294,-153.68C294,-146.96 294,-139.13 294,-131.72"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="296.8,-132.2 294,-124.2 291.2,-132.2 296.8,-132.2"/>
+</g>
+</g>
+</svg>

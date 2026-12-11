@@ -21,10 +21,10 @@ Every lesson ends with **your project so far** (the folder tree and what each fi
 ## Lessons
 
 ### Getting set up
-- [[backend/frameworks/net-http/01-getting-set-up/001-installing-and-setting-up-net-http|001 — Installing and Setting Up net/http]]: the language toolchain, an editor and curl, the `mama-put-api` project with net/http, and Docker with the PostgreSQL image, each with a check that it works. *Coming soon.*
+- [[backend/frameworks/net-http/01-getting-set-up/001-installing-and-setting-up-net-http|001 — Installing and Setting Up net/http]]: Go 1.24, VS Code with the Go extension and curl, the `mama-put` module, and Docker with the PostgreSQL image, each with a check that it works.
 
 ### Part 1: the core backend
-- [[backend/frameworks/net-http/02-the-core-backend/002-what-net-http-is-and-a-first-server|002 — What net/http Is, and Your First Server]]: a Go module, the `Handler` interface, writing status, headers and body in order, and why `ListenAndServe` has no timeouts.
+- [[backend/frameworks/net-http/02-the-core-backend/002-what-net-http-is-and-a-first-server|002 — Your First net/http Server]]: a Go module, the `Handler` interface, writing status, headers and body in order, and why `ListenAndServe` has no timeouts.
 - [[backend/frameworks/net-http/02-the-core-backend/003-routing|003 — Routing]]: Go 1.22 patterns, path values, query values, bodies, status codes, which pattern wins, and a mutex proved with the race detector.
 - [[backend/frameworks/net-http/02-the-core-backend/004-middleware|004 — Middleware]]: `func(Handler) Handler`, logging with a status recorder, catching panics, a staff key, and why order is behaviour.
 - [[backend/frameworks/net-http/02-the-core-backend/005-structuring-a-go-service|005 — Structuring a Go Service]]: `cmd/` and `internal/`, feature packages, handlers as methods, sentinel errors, and the one-way import rule.

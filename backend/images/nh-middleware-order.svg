@@ -1,0 +1,74 @@
+<svg role="img" width="553pt" height="344pt"
+ viewBox="0.00 0.00 553.00 344.00" xmlns="http://www.w3.org/2000/svg">
+<title>Order is behaviour: with the logger outside the panic catcher, a panic becomes a 500 and is logged; swapped, the panic flies out past the logger and the request is never logged</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 325.83)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-325.83 535,-325.83 535,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#059669" points="8,-8.54 8,-299.83 254,-299.83 254,-8.54 8,-8.54"/>
+<text xml:space="preserve" text-anchor="middle" x="131" y="-283.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">chain(mux, logRequests, recoverPanic)</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="262,-8 262,-299.83 509,-299.83 509,-8 262,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="385.5" y="-283.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">chain(mux, recoverPanic, logRequests)</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M152.93,-270.33C152.93,-270.33 81.08,-270.33 81.08,-270.33 75.08,-270.33 69.08,-264.33 69.08,-258.33 69.08,-258.33 69.08,-246.33 69.08,-246.33 69.08,-240.33 75.08,-234.33 81.08,-234.33 81.08,-234.33 152.93,-234.33 152.93,-234.33 158.93,-234.33 164.93,-240.33 164.93,-246.33 164.93,-246.33 164.93,-258.33 164.93,-258.33 164.93,-264.33 158.93,-270.33 152.93,-270.33"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-246.73" font-family="Helvetica,Arial,sans-serif" font-size="13.00">logRequests</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M154.05,-201.33C154.05,-201.33 79.95,-201.33 79.95,-201.33 73.95,-201.33 67.95,-195.33 67.95,-189.33 67.95,-189.33 67.95,-177.33 67.95,-177.33 67.95,-171.33 73.95,-165.33 79.95,-165.33 79.95,-165.33 154.05,-165.33 154.05,-165.33 160.05,-165.33 166.05,-171.33 166.05,-177.33 166.05,-177.33 166.05,-189.33 166.05,-189.33 166.05,-195.33 160.05,-201.33 154.05,-201.33"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-177.73" font-family="Helvetica,Arial,sans-serif" font-size="13.00">recoverPanic</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M117,-233.73C117,-226.75 117,-218.57 117,-210.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="119.8,-211.1 117,-203.1 114.2,-211.1 119.8,-211.1"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M159.68,-132.33C159.68,-132.33 74.33,-132.33 74.33,-132.33 68.33,-132.33 62.33,-126.33 62.33,-120.33 62.33,-120.33 62.33,-108.33 62.33,-108.33 62.33,-102.33 68.33,-96.33 74.33,-96.33 74.33,-96.33 159.68,-96.33 159.68,-96.33 165.68,-96.33 171.68,-102.33 171.68,-108.33 171.68,-108.33 171.68,-120.33 171.68,-120.33 171.68,-126.33 165.68,-132.33 159.68,-132.33"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-108.73" font-family="Helvetica,Arial,sans-serif" font-size="13.00">handler panics</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M117,-164.73C117,-157.75 117,-149.57 117,-141.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="119.8,-142.1 117,-134.1 114.2,-142.1 119.8,-142.1"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M190.8,-52.54C190.8,-52.54 43.2,-52.54 43.2,-52.54 37.2,-52.54 31.2,-46.54 31.2,-40.54 31.2,-40.54 31.2,-28.54 31.2,-28.54 31.2,-22.54 37.2,-16.54 43.2,-16.54 43.2,-16.54 190.8,-16.54 190.8,-16.54 196.8,-16.54 202.8,-22.54 202.8,-28.54 202.8,-28.54 202.8,-40.54 202.8,-40.54 202.8,-46.54 196.8,-52.54 190.8,-52.54"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-28.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">500 sent, log: status=500</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M117,-96.07C117,-86.16 117,-73.52 117,-62.35"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="119.8,-62.54 117,-54.54 114.2,-62.54 119.8,-62.54"/>
+<text xml:space="preserve" text-anchor="middle" x="174" y="-69.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">caught inside the logger</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M421.05,-270.33C421.05,-270.33 346.95,-270.33 346.95,-270.33 340.95,-270.33 334.95,-264.33 334.95,-258.33 334.95,-258.33 334.95,-246.33 334.95,-246.33 334.95,-240.33 340.95,-234.33 346.95,-234.33 346.95,-234.33 421.05,-234.33 421.05,-234.33 427.05,-234.33 433.05,-240.33 433.05,-246.33 433.05,-246.33 433.05,-258.33 433.05,-258.33 433.05,-264.33 427.05,-270.33 421.05,-270.33"/>
+<text xml:space="preserve" text-anchor="middle" x="384" y="-246.73" font-family="Helvetica,Arial,sans-serif" font-size="13.00">recoverPanic</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M419.93,-201.33C419.93,-201.33 348.07,-201.33 348.07,-201.33 342.07,-201.33 336.07,-195.33 336.07,-189.33 336.07,-189.33 336.07,-177.33 336.07,-177.33 336.07,-171.33 342.07,-165.33 348.07,-165.33 348.07,-165.33 419.93,-165.33 419.93,-165.33 425.93,-165.33 431.93,-171.33 431.93,-177.33 431.93,-177.33 431.93,-189.33 431.93,-189.33 431.93,-195.33 425.93,-201.33 419.93,-201.33"/>
+<text xml:space="preserve" text-anchor="middle" x="384" y="-177.73" font-family="Helvetica,Arial,sans-serif" font-size="13.00">logRequests</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M384,-233.73C384,-226.75 384,-218.57 384,-210.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="386.8,-211.1 384,-203.1 381.2,-211.1 386.8,-211.1"/>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M426.68,-132.33C426.68,-132.33 341.32,-132.33 341.32,-132.33 335.32,-132.33 329.32,-126.33 329.32,-120.33 329.32,-120.33 329.32,-108.33 329.32,-108.33 329.32,-102.33 335.32,-96.33 341.32,-96.33 341.32,-96.33 426.68,-96.33 426.68,-96.33 432.68,-96.33 438.68,-102.33 438.68,-108.33 438.68,-108.33 438.68,-120.33 438.68,-120.33 438.68,-126.33 432.68,-132.33 426.68,-132.33"/>
+<text xml:space="preserve" text-anchor="middle" x="384" y="-108.73" font-family="Helvetica,Arial,sans-serif" font-size="13.00">handler panics</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M384,-164.73C384,-157.75 384,-149.57 384,-141.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="386.8,-142.1 384,-134.1 381.2,-142.1 386.8,-142.1"/>
+</g>
+<g id="node8" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M463.05,-53.08C463.05,-53.08 304.95,-53.08 304.95,-53.08 298.95,-53.08 292.95,-47.08 292.95,-41.08 292.95,-41.08 292.95,-28 292.95,-28 292.95,-22 298.95,-16 304.95,-16 304.95,-16 463.05,-16 463.05,-16 469.05,-16 475.05,-22 475.05,-28 475.05,-28 475.05,-41.08 475.05,-41.08 475.05,-47.08 469.05,-53.08 463.05,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="384" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">logger&#39;s after&#45;code skipped</text>
+<text xml:space="preserve" text-anchor="middle" x="384" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no log line at all</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M384,-96.07C384,-86.3 384,-73.87 384,-62.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="386.8,-63.08 384,-55.08 381.2,-63.08 386.8,-63.08"/>
+<text xml:space="preserve" text-anchor="middle" x="430.5" y="-69.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">flies past the logger</text>
+</g>
+</g>
+</svg>

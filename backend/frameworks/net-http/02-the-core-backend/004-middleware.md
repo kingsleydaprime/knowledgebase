@@ -4,15 +4,15 @@ id: e5808543-ba85-4c12-a67a-ee1255553d33
 
 # Middleware
 
-**Middleware is code that runs around your handlers, for every request or for a group of them: logging, checking who's calling, catching crashes.** In Go it has one shape, a function that takes a handler and returns a new handler that does something extra before or after calling the first one. That's the whole idea, and it's built only from what you learned in lesson 1.
+Anyone can delete a dish from Mama Put API, nothing is logged, and a handler that crashes just cuts the customer off. So how do you add logging, a staff check and crash protection to many routes without copying the same code into every handler?
 
 ## Before you start
 <!-- bite: 2f7d00d2-75bf-43ab-bfd4-eb5786e2a0f2 -->
 
 You should have:
 
-1. Finished [[backend/frameworks/net-http/02-the-core-backend/003-routing|lesson 2]], so Mama Put API has its six menu routes and a locked store.
-2. Done the lesson 2 practice, so there are order routes too. If you skipped it, the lesson still works; just leave the order lines out.
+1. Finished [[backend/frameworks/net-http/02-the-core-backend/003-routing|Routing]], so Mama Put API has its six menu routes and a locked store.
+2. Done the Routing practice, so there are order routes too. If you skipped it, the lesson still works; just leave the order lines out.
 
 After this lesson you will be able to:
 
@@ -21,6 +21,13 @@ After this lesson you will be able to:
 3. Catch a panicking handler and answer 500 instead of dropping the connection.
 4. Protect only some routes with a staff-key check.
 5. Explain why the order you wrap middleware in changes how the app behaves.
+
+## What middleware is
+<!-- bite: d36e0f1c-26df-48a0-af14-5d9672c8ee2e -->
+
+**Middleware is code that runs around your handlers, for every request or for a group of them: logging, checking who's calling, catching crashes.** In Go it has one shape, a function that takes a handler and returns a new handler that does something extra before or after calling the first one.
+
+That's the whole idea, and it's built only from the `Handler` interface you met in Your First net/http Server. In this lesson we write three of them and learn why the order you wrap them in changes what the app does.
 
 ## Where we stopped
 <!-- bite: f462c547-50a2-4f8d-9d5d-6e7a67b4a8a0 -->
@@ -65,7 +72,7 @@ func doNothing(next http.Handler) http.Handler {
 Read it slowly:
 
 1. It takes `next`, the handler it's wrapping.
-2. It returns a new handler, made from a function with `http.HandlerFunc`, from lesson 1.
+2. It returns a new handler, made from a function with `http.HandlerFunc`, from Your First net/http Server.
 3. When a request comes, the new handler can do something, then call `next.ServeHTTP(w, r)` to pass the request on, then do something else after.
 4. If it decides the request shouldn't go on (wrong staff key), it writes a response itself and **doesn't** call `next`. The inner handler never runs.
 
@@ -126,7 +133,7 @@ Three things are happening.
 
 **The recorder.** `statusRecorder` has the real `ResponseWriter` inside it as an **embedded field** (a field with a type but no name). Embedding means all of the real writer's methods (`Header`, `Write`) become the recorder's methods too, for free. We only replace `WriteHeader`, to note the code before passing it on. We start `status` at 200, because a handler that calls `Write` without `WriteHeader` sends a 200.
 
-**`Unwrap`.** This one line saves you a real headache later. Some handlers need things the plain `ResponseWriter` interface doesn't list, like **flushing** (pushing data to the client right now, which the live kitchen screen in lesson 20 needs). Our recorder hides those. Go's `http.ResponseController` looks for an `Unwrap` method to find the real writer underneath, so with it, flushing still works through the recorder. Every `ResponseWriter` wrapper you write should have it.
+**`Unwrap`.** This one line saves you a real headache later. Some handlers need things the plain `ResponseWriter` interface doesn't list, like **flushing** (pushing data to the client right now, which the live kitchen screen in [[backend/frameworks/net-http/05-what-real-products-need/047-real-time-1|Real-time Updates 1]] needs). Our recorder hides those. Go's `http.ResponseController` looks for an `Unwrap` method to find the real writer underneath, so with it, flushing still works through the recorder. Every `ResponseWriter` wrapper you write should have it.
 
 **The logger.** `log/slog` is Go's built-in structured logger. `logger.Info("request", "method", r.Method, ...)` takes a message and then pairs of name and value. Notice `logRequests` doesn't take `next` directly: it takes the logger and **returns** a middleware. That's the usual way to give a middleware settings it needs.
 
@@ -176,7 +183,7 @@ But it only works if it's outside the panicking handler and the response hasn't 
 ## Middleware 3: kitchen staff only
 <!-- bite: 5b23328a-7d6c-4d4b-9f54-3cf10105f4d8 -->
 
-Only the kitchen may change the menu. Proper logins come in lesson 12. For now, the kitchen has a secret **staff key**, and every request that changes the menu must send it in a header, `X-Staff-Key`.
+Only the kitchen may change the menu. Proper logins come in [[backend/frameworks/net-http/04-who-can-do-what/024-authentication-1|Authentication 1]]. For now, the kitchen has a secret **staff key**, and every request that changes the menu must send it in a header, `X-Staff-Key`.
 
 The key must not be written in the code, where anyone who sees the code sees the key. It comes from an **environment variable**, a named setting the operating system gives your program when it starts. Add to `middleware.go`:
 
@@ -228,7 +235,7 @@ func registerMenuRoutes(mux *http.ServeMux, store *menuStore, staffKey string) {
 
 Notice it's now `mux.Handle`, not `mux.HandleFunc`. `HandleFunc` takes a plain function. `Handle` takes an `http.Handler`, and `staff(...)` returns one. To give `staff` a handler, we turn our function into one with `http.HandlerFunc(...)`.
 
-That's a lot of brackets, and with twenty protected routes it gets old fast. The standard mux has no **route groups** ("these ten routes share this middleware"). It's the main thing [[backend/frameworks/chi/index|Chi]] adds. With the standard library, wrapping each route like this is the honest answer, and lesson 4 makes it tidier by giving each handler a name.
+That's a lot of brackets, and with twenty protected routes it gets old fast. The standard mux has no **route groups** ("these ten routes share this middleware"). It's the main thing [[backend/frameworks/chi/index|Chi]] adds. With the standard library, wrapping each route like this is the honest answer, and [[backend/frameworks/net-http/02-the-core-backend/005-structuring-a-go-service|Structuring a Go Service]] makes it tidier by giving each handler a name.
 
 ## Using middleware on every route
 <!-- bite: 4c1dcfa6-f464-4186-beed-3b6ab3b4781a -->
@@ -313,7 +320,9 @@ time=... level=INFO msg=request method=DELETE path=/menu/2 status=401 duration=2
 time=... level=INFO msg=request method=DELETE path=/menu/2 status=204 duration=30.1µs
 ```
 
-Every request, with its real status, including the 401 that the handler never even saw.
+Every request, with its real status, including the 401 that the handler never even saw. Here is that second request's trip through the chain:
+
+![DELETE /menu/2 passes logRequests, recoverPanic and the mux to kitchenOnly; with the right key it reaches the delete handler and gets 204, with a wrong key kitchenOnly answers 401 and the handler never runs; on the way back out the logger writes one line with method, path, status and duration](../../../images/nh-middleware-chain.svg)
 
 ## Order is behaviour
 <!-- bite: 4c4f4ed5-d9d8-4293-a4d6-80b760b317ad -->
@@ -323,6 +332,8 @@ The order in `chain` isn't a style choice. Each middleware only sees what happen
 With `chain(mux, logRequests(logger), recoverPanic(logger))`, a request goes: logger in, panic catcher in, mux, handler, then back out through the panic catcher and the logger. If the handler panics, the panic catcher writes a 500 through the recorder, and the logger logs `status=500`. 
 
 Swap them, `chain(mux, recoverPanic(logger), logRequests(logger))`, and a panic now flies straight out through the logger before anything catches it. The logger's "after" code never runs, so **the one request you most needed to see isn't logged**.
+
+![Logger outside the panic catcher: the panic is caught inside the logger, a 500 is sent and logged as status=500; panic catcher outside the logger: the panic flies past the logger, its after-code is skipped and there is no log line at all](../../../images/nh-middleware-order.svg)
 
 Try it. Add a route that panics on purpose:
 
@@ -352,6 +363,11 @@ A few rules that hold in almost every app:
 6. **`time.Now()` and `time.Since(start)`**: The current time, and how long since then, as a `time.Duration`, which prints nicely, like `94.3µs`.
 7. **`defer func() { ... }()`**: Defers a call to a function written in place. The `()` at the end matters: you're deferring a *call*, so the function must be called.
 8. **`recover()`**: Returns what `panic` was called with, or `nil` if there's no panic. It only works directly inside a deferred function.
+## The Go in this lesson, continued
+<!-- bite: 40733a18-ed93-4ad9-946e-1002edc4e7f4 -->
+
+The rest of the Go this lesson used.
+
 9. **`string(debug.Stack())`**: `debug.Stack()` returns the stack trace as bytes; `string(...)` converts them to text.
 10. **`subtle.ConstantTimeCompare(a, b) != 1`**: It returns 1 when the two byte slices are equal, 0 when they're not. It's in `crypto/subtle`, Go's home for these careful helpers.
 11. **`os.Getenv("STAFF_KEY")`**: Reads an environment variable, or `""` if it's not set. **`os.Exit(1)`** stops the program at once with exit code 1, which means "failed". Deferred functions don't run when you `os.Exit`.
@@ -388,20 +404,67 @@ mama-put/
 ## Check your understanding
 <!-- bite: 64344510-c7e9-4d3a-8828-2d803a33f31e -->
 
-1. In your own words, what does a middleware get, and what does it give back?
-2. Why can't the logger just ask `w` what status was sent? How does it find out instead?
-3. A request comes for `DELETE /menu/1` with the wrong key. List, in order, what runs and what doesn't: the logger, the panic catcher, `kitchenOnly`, the delete handler.
-4. What does `chain(mux, a, b, c)` build, written out by hand?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: open id="110d1057" -->
+   In your own words, what does a middleware get, and what does it give back?
 
-1. It gets the next handler, and gives back a new handler that does something extra before and/or after calling that next handler, or answers by itself without calling it.
-2. Because `http.ResponseWriter` has no method for reading the status back; it only sends. The logger passes the handler a `statusRecorder` that wraps the real writer and remembers the code whenever `WriteHeader` is called.
-3. The logger starts (notes the time, wraps `w`), the panic catcher sets up its deferred function, the mux finds `DELETE /menu/{id}`, which is `kitchenOnly` wrapping the handler. `kitchenOnly` sees the wrong key, answers 401 and returns. The delete handler never runs. Then the panic catcher's deferred function runs and finds no panic, and the logger logs `status=401`.
-4. `a(b(c(mux)))`. `a` is outermost, so it runs first on the way in and last on the way out.
+   <details><summary>Answer</summary>
 
-</details>
+   It gets the next handler, and gives back a new handler that does something extra before and/or after calling that next handler, or answers by itself without calling it.
+
+   </details>
+
+2. <!-- q: mcq id="638f5e1a" -->
+   How does `logRequests` find out which status the handler sent?
+
+   - [x] It hands the handler a `statusRecorder` that wraps the real writer and notes the code when `WriteHeader` is called
+   - [ ] It calls `w.Status()` after the handler returns
+   - [ ] It reads the status from `r.Response`
+   - [ ] It can't; it logs 200 for every request
+
+   <details><summary>Answer</summary>
+
+   `http.ResponseWriter` only sends; it has no method for reading the status back. So the logger passes down a wrapper that remembers the code on the way through. It starts at 200, because a handler that only calls `Write` sends a 200.
+
+   </details>
+
+3. <!-- q: mcq id="9f664903" -->
+   The chain is `chain(mux, logRequests(logger), recoverPanic(logger))`, and `DELETE /menu/1` is wrapped in `kitchenOnly`. A request arrives with the wrong key. What does the log line say?
+
+   - [x] `status=401`, and the delete handler never ran
+   - [ ] `status=204`, because the handler still ran after the 401
+   - [ ] Nothing; requests that fail a check aren't logged
+   - [ ] `status=500`, because `kitchenOnly` panicked
+
+   <details><summary>Answer</summary>
+
+   The logger and panic catcher run first, then the mux finds `kitchenOnly`, which answers 401 and returns without calling `next`. On the way out the panic catcher finds no panic and the logger logs the 401 it recorded.
+
+   </details>
+
+4. <!-- q: gap id="1fdd903b" answers="a(b(c(mux)))" -->
+   Written out by hand, `chain(mux, a, b, c)` builds ___.
+
+   <details><summary>Answer</summary>
+
+   `a(b(c(mux)))`. `chain` wraps from the last one to the first, so `a` ends up outermost: it runs first on the way in and last on the way out.
+
+   </details>
+
+5. <!-- q: mcq id="121cbbdb" -->
+   Why does `kitchenOnly` compare keys with `subtle.ConstantTimeCompare` instead of `==`?
+
+   - [x] `==` stops at the first wrong character, so timing wrong guesses can leak the key a character at a time
+   - [ ] `==` can't compare strings from headers
+   - [ ] `ConstantTimeCompare` is faster
+   - [ ] `==` ignores upper and lower case
+
+   <details><summary>Answer</summary>
+
+   A guess with the right first letter fails a tiny bit later than one with the wrong first letter. Over thousands of tries an attacker can measure that. `ConstantTimeCompare` looks at every byte every time.
+
+   </details>
 
 ## Practice
 <!-- bite: bf60d647-296e-4580-9376-f81afe9068d4 -->
@@ -417,12 +480,14 @@ mama-put/
 
 You can write middleware, use it on every route or just some, and you know why the order matters: each one only sees what happens inside it.
 
-Now look at `main.go`. It's getting long: types, a store, routes, helpers and `main`, all in one file. Adding orders made it worse, and lesson 8 will add a database. Before it becomes a mess, we need to give each part of the app its own place: packages for the menu and orders, and a clear line between the code that speaks HTTP and the code that knows Mama's rules. That's the next lesson.
+Now look at `main.go`. It's getting long: types, a store, routes, helpers and `main`, all in one file. Adding orders made it worse, and [[backend/frameworks/net-http/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1]] will add a database. Before it becomes a mess, we need to give each part of the app its own place: packages for the menu and orders, and a clear line between the code that speaks HTTP and the code that knows Mama's rules.
+
+**Next:** [[backend/frameworks/net-http/02-the-core-backend/005-structuring-a-go-service|Structuring a Go Service]]. `cmd/` and `internal/`, a package per feature, and handlers that only speak HTTP.
 
 ## Related
 <!-- bite: ed6b0ef3-8c29-459b-886f-0ae39129877d -->
 
-- [[backend/frameworks/net-http/02-the-core-backend/005-structuring-a-go-service|Next: Structuring a Go Service]]
+- [[backend/frameworks/net-http/02-the-core-backend/003-routing|Previous: Routing]]
 - [[backend/01-foundations/03-the-request-lifecycle-1/index|The Request Lifecycle]] — where middleware sits in the journey of a request
 - [[concepts/02-design-patterns/02-structural-patterns/index|Structural Patterns]] — middleware is the decorator pattern
 - [[backend/frameworks/express/02-the-core-backend/004-middleware|The same lesson in Express]] — `(req, res, next)` instead of wrapping
@@ -430,4 +495,6 @@ Now look at `main.go`. It's getting long: types, a store, routes, helpers and `m
 ## About this lesson
 <!-- bite: d7ab3c85-ce04-400c-801d-420bb5fb1771 -->
 
-**Level:** Beginner to Intermediate. Lesson 3 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later. Rewritten in November 2026 from an older reference note, "Middleware as Composition".
+- **Not run yet:** brought to the standard on 2026-12-11 (question line, pictures, quiz) without running the code again.
+- **Level:** Beginner to Intermediate. Lesson 04 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later.
+- **History:** rewritten in November 2026 from an older reference note, "Middleware as Composition".

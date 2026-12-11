@@ -1,0 +1,67 @@
+<svg role="img" width="1243pt" height="135pt"
+ viewBox="0.00 0.00 1243.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>One request, GET /menu, in seven steps: curl connects, the server starts a goroutine, builds w and r, the mux matches GET /menu, your handler writes header, status, body, and the connection stays open for the next request</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 1225.1,-117.08 1225.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M76.35,-51.08C76.35,-51.08 12,-51.08 12,-51.08 6,-51.08 0,-45.08 0,-39.08 0,-39.08 0,-26 0,-26 0,-20 6,-14 12,-14 12,-14 76.35,-14 76.35,-14 82.35,-14 88.35,-20 88.35,-26 88.35,-26 88.35,-39.08 88.35,-39.08 88.35,-45.08 82.35,-51.08 76.35,-51.08"/>
+<text xml:space="preserve" text-anchor="middle" x="44.17" y="-33.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. curl</text>
+<text xml:space="preserve" text-anchor="middle" x="44.17" y="-20.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /menu</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M261.45,-51.08C261.45,-51.08 133.35,-51.08 133.35,-51.08 127.35,-51.08 121.35,-45.08 121.35,-39.08 121.35,-39.08 121.35,-26 121.35,-26 121.35,-20 127.35,-14 133.35,-14 133.35,-14 261.45,-14 261.45,-14 267.45,-14 273.45,-20 273.45,-26 273.45,-26 273.45,-39.08 273.45,-39.08 273.45,-45.08 267.45,-51.08 261.45,-51.08"/>
+<text xml:space="preserve" text-anchor="middle" x="197.4" y="-33.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. http.Server accepts</text>
+<text xml:space="preserve" text-anchor="middle" x="197.4" y="-20.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">starts a goroutine</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M88.92,-32.54C96.05,-32.54 103.64,-32.54 111.37,-32.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="111.33,-35.34 119.33,-32.54 111.33,-29.74 111.33,-35.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M468.3,-51.08C468.3,-51.08 318.45,-51.08 318.45,-51.08 312.45,-51.08 306.45,-45.08 306.45,-39.08 306.45,-39.08 306.45,-26 306.45,-26 306.45,-20 312.45,-14 318.45,-14 318.45,-14 468.3,-14 468.3,-14 474.3,-14 480.3,-20 480.3,-26 480.3,-26 480.3,-39.08 480.3,-39.08 480.3,-45.08 474.3,-51.08 468.3,-51.08"/>
+<text xml:space="preserve" text-anchor="middle" x="393.37" y="-33.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. builds r (*http.Request)</text>
+<text xml:space="preserve" text-anchor="middle" x="393.37" y="-20.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">and w (ResponseWriter)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M273.95,-32.54C281.44,-32.54 289.1,-32.54 296.76,-32.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="296.57,-35.34 304.57,-32.54 296.57,-29.74 296.57,-35.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M663.9,-51.08C663.9,-51.08 525.3,-51.08 525.3,-51.08 519.3,-51.08 513.3,-45.08 513.3,-39.08 513.3,-39.08 513.3,-26 513.3,-26 513.3,-20 519.3,-14 525.3,-14 525.3,-14 663.9,-14 663.9,-14 669.9,-14 675.9,-20 675.9,-26 675.9,-26 675.9,-39.08 675.9,-39.08 675.9,-45.08 669.9,-51.08 663.9,-51.08"/>
+<text xml:space="preserve" text-anchor="middle" x="594.6" y="-33.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4. mux.ServeHTTP(w, r)</text>
+<text xml:space="preserve" text-anchor="middle" x="594.6" y="-20.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /menu matches</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M480.89,-32.54C488.35,-32.54 495.9,-32.54 503.39,-32.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="503.31,-35.34 511.31,-32.54 503.31,-29.74 503.31,-35.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M980,-99.08C980,-99.08 802.4,-99.08 802.4,-99.08 796.4,-99.08 790.4,-93.08 790.4,-87.08 790.4,-87.08 790.4,-74 790.4,-74 790.4,-68 796.4,-62 802.4,-62 802.4,-62 980,-62 980,-62 986,-62 992,-68 992,-74 992,-74 992,-87.08 992,-87.08 992,-93.08 986,-99.08 980,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="891.2" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5&#45;6. your function</text>
+<text xml:space="preserve" text-anchor="middle" x="891.2" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">header, then status, then body</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M676.49,-45.72C708.62,-50.96 746.09,-57.06 780.6,-62.68"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="779.93,-65.41 788.28,-63.93 780.83,-59.88 779.93,-65.41"/>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M1016,-37.08C1016,-37.08 766.4,-37.08 766.4,-37.08 760.4,-37.08 754.4,-31.08 754.4,-25.08 754.4,-25.08 754.4,-12 754.4,-12 754.4,-6 760.4,0 766.4,0 766.4,0 1016,0 1016,0 1022,0 1028,-6 1028,-12 1028,-12 1028,-25.08 1028,-25.08 1028,-31.08 1022,-37.08 1016,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="891.2" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no path matches: 404</text>
+<text xml:space="preserve" text-anchor="middle" x="891.2" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">path matches, method doesn&#39;t: 405 + Allow</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#dc2626" stroke-dasharray="5,2" d="M676.49,-28.7C697.69,-27.69 721.22,-26.57 744.68,-25.46"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="744.65,-28.26 752.51,-25.08 744.38,-22.67 744.65,-28.26"/>
+<text xml:space="preserve" text-anchor="middle" x="715.15" y="-28.41" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">otherwise</text>
+</g>
+<g id="node6" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M1195.1,-99.08C1195.1,-99.08 1073,-99.08 1073,-99.08 1067,-99.08 1061,-93.08 1061,-87.08 1061,-87.08 1061,-74 1061,-74 1061,-68 1067,-62 1073,-62 1073,-62 1195.1,-62 1195.1,-62 1201.1,-62 1207.1,-68 1207.1,-74 1207.1,-74 1207.1,-87.08 1207.1,-87.08 1207.1,-93.08 1201.1,-99.08 1195.1,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="1134.05" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">7. JSON back to curl</text>
+<text xml:space="preserve" text-anchor="middle" x="1134.05" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">connection kept alive</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M992.6,-80.54C1012.14,-80.54 1032.41,-80.54 1051.27,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="1051.18,-83.34 1059.18,-80.54 1051.18,-77.74 1051.18,-83.34"/>
+</g>
+</g>
+</svg>

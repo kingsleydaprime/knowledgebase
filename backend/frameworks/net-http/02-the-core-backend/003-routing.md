@@ -4,14 +4,14 @@ id: 268fba07-dc55-4870-b304-f08b71bb6f29
 
 # Routing
 
-**Routing is choosing which function answers a request, using its method and its path.** `GET /menu` goes to the function that lists the menu, `DELETE /menu/7` goes to the one that removes dish 7. In Go, the built-in `http.ServeMux` does this, and since Go 1.22 it understands methods and IDs in the path by itself.
+Mama Put API can show a menu, but nobody can ask for one dish, add a dish or remove one. So how does a server send `GET /menu/7` and `DELETE /menu/7` to different functions, and what happens when two requests change the menu at the same moment?
 
 ## Before you start
 <!-- bite: eb864305-7961-4424-a43f-3d8536556f7d -->
 
 You should have:
 
-1. Finished [[backend/frameworks/net-http/02-the-core-backend/002-what-net-http-is-and-a-first-server|lesson 1]], so Mama Put API starts and answers `GET /menu`.
+1. Finished [[backend/frameworks/net-http/02-the-core-backend/002-what-net-http-is-and-a-first-server|Your First net/http Server]], so Mama Put API starts and answers `GET /menu`.
 2. A rough idea of what REST means. [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] explains it from the start.
 
 After this lesson you will be able to:
@@ -21,6 +21,13 @@ After this lesson you will be able to:
 3. Pick the right status code for each answer.
 4. Explain how the mux chooses between two patterns that both match.
 5. Protect shared data from two requests changing it at once, and prove it with the race detector.
+
+## What routing is
+<!-- bite: 2d39dc4d-c13f-4229-aff2-9649b2d4c532 -->
+
+**Routing is choosing which function answers a request, using its method and its path.** `GET /menu` goes to the function that lists the menu, `DELETE /menu/7` goes to the one that removes dish 7. In Go, the built-in `http.ServeMux` does this, and since Go 1.22 it understands methods and IDs in the path by itself.
+
+In this lesson the menu becomes a full resource with six routes, and because Go serves requests at the same time, it also gets a lock.
 
 ## Where we stopped
 <!-- bite: 283b207d-9a6d-4d92-8245-d28a6d4fd18d -->
@@ -67,9 +74,11 @@ Notice there's no `/getDish` or `/deleteDish`. The verb is already in the method
 ## A store that's safe with many goroutines
 <!-- bite: 8be01b93-5391-47c8-9423-d0dd57c0ae1b -->
 
-Before the routes, the menu needs somewhere to live that can change. We'll keep it in memory for now (lesson 8 moves it into PostgreSQL), but there's a catch that Express never had.
+Before the routes, the menu needs somewhere to live that can change. We'll keep it in memory for now ([[backend/frameworks/net-http/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1]] moves it into PostgreSQL), but there's a catch that Express never had.
 
 Node runs your JavaScript on one thread, so two requests never touch the `dishes` array at exactly the same moment. Go starts a goroutine per request, and goroutines really do run at the same time, on different CPU cores. Two `POST /menu` requests arriving together would both read `nextID`, both get 3, and both write dish 3. Worse, Go's slices and maps aren't safe to change from two goroutines at once: a map changed by two goroutines can crash the whole program with `fatal error: concurrent map writes`.
+
+![Two POST /menu requests at once: with no lock, goroutines A and B both read nextID 4 and two dishes get id 4, which the race detector reports; with the mutex, B waits until A unlocks, so the ids are 4 and 5](../../../images/nh-race.svg)
 
 So the store gets a mutex. Replace the `Dish` type and the `dishes` slice in `main.go` with:
 
@@ -170,7 +179,7 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 }
 ```
 
-It does the three steps from lesson 1 in the right order: header, status, body. Every route uses it from now on.
+It does the three steps from Your First net/http Server in the right order: header, status, body. Every route uses it from now on.
 
 The routes go in their own function, so `main` stays short. Add this:
 
@@ -191,7 +200,7 @@ func registerMenuRoutes(mux *http.ServeMux, store *menuStore) {
 }
 ```
 
-`{id}` in the pattern matches one path segment, and `r.PathValue("id")` gives you what it matched, always as a string. `GET /menu/7` gives `"7"`, and `GET /menu/jollof` gives `"jollof"`; it's your job to decide whether that's a valid ID. (Lesson 6 does that properly.)
+`{id}` in the pattern matches one path segment, and `r.PathValue("id")` gives you what it matched, always as a string. `GET /menu/7` gives `"7"`, and `GET /menu/jollof` gives `"jollof"`; it's your job to decide whether that's a valid ID. ([[backend/frameworks/net-http/02-the-core-backend/007-validation-1|Input Validation 1]] does that properly.)
 
 `http.Error` sends a plain-text error with the status you give it. And see the `return` after it. Go doesn't stop your function when you send a response. Without that `return`, it would carry on and also call `writeJSON`, sending a second, broken response.
 
@@ -231,7 +240,7 @@ mux.HandleFunc("GET /menu", func(w http.ResponseWriter, r *http.Request) {
 })
 ```
 
-`r.URL.Query()` reads everything after the `?` into a map of names to values, and `.Get` gives you the first value for a name, or `""` if it isn't there. Like path values, query values are always strings. `?available=yes` is simply not `"true"`, so the filter is off. Lesson 6 makes bad values a 400 instead of quietly ignoring them, and lesson 9 builds full filtering, sorting and pages.
+`r.URL.Query()` reads everything after the `?` into a map of names to values, and `.Get` gives you the first value for a name, or `""` if it isn't there. Like path values, query values are always strings. `?available=yes` is simply not `"true"`, so the filter is off. Input Validation 1 makes bad values a 400 instead of quietly ignoring them, and [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection 1]] builds full filtering, sorting and pages.
 
 We could filter like this because `list` returned a copy. `slices.DeleteFunc` changes the slice it's given, and changing the store's own slice would have deleted dishes from the menu for everyone.
 
@@ -251,13 +260,15 @@ Here's the puzzle. `GET /menu/specials` matches the pattern `GET /menu/specials`
 
 In Express, the answer is "whichever you wrote first", and writing them in the wrong order is a famous bug. Go's answer is different: **the most specific pattern wins, whatever order you registered them in.** `/menu/specials` only matches one path; `/menu/{id}` matches many. So `/menu/specials` is more specific, and it wins.
 
+![GET /menu/specials fits both GET /menu/{id} and GET /menu/specials; the narrower one, specials, runs whether it was registered first or second; GET /menu/{id}/photo and GET /menu/specials/{size} both fit /menu/specials/photo with neither narrower, so Go panics when the second is registered](../../../images/nh-pattern-wins.svg)
+
 The rule, in plain words: if every request one pattern matches is also matched by the other, but not the other way round, the narrower one wins. A method counts too: `GET /menu` beats a pattern with no method, `/menu`.
 
 And if two patterns overlap and **neither** is narrower, like `GET /menu/{id}/photo` and `GET /menu/specials/{size}` (which both match `/menu/specials/photo`), Go refuses to start: registering the second one **panics** with a message naming both patterns. That's a gift. The conflict shows up the moment you run the server, not months later as a strange bug.
 
 Two more pattern tools you'll want:
 
-1. **`{$}` at the end** matches only that exact path, with nothing after it. You used it in lesson 1 for `GET /{$}`.
+1. **`{$}` at the end** matches only that exact path, with nothing after it. You used it in Your First net/http Server for `GET /{$}`.
 2. **`{name...}` at the end** matches the rest of the path, slashes and all. `GET /files/{path...}` matches `/files/photos/jollof.jpg` with `path` = `"photos/jollof.jpg"`.
 
 ## Reading the body: adding a dish
@@ -310,7 +321,7 @@ curl -i -X POST http://localhost:8080/menu \
 # {"id":"4","name":"Moi moi","priceNaira":800,"available":true,"special":false}
 ```
 
-Those two `if` checks are the bare minimum. A body like `{"name":"Moi moi","priceNaira":800,"pricenaira":-5}` or a 2 GB body would still get through. Lesson 6 closes those holes.
+Those two `if` checks are the bare minimum. A body like `{"name":"Moi moi","priceNaira":800,"pricenaira":-5}` or a 2 GB body would still get through. Input Validation 1 and 2 close those holes.
 
 ## Changing part of a dish
 <!-- bite: cfc03e4e-12c0-42d8-acd2-0565d0c6ce2d -->
@@ -389,7 +400,7 @@ These are the ones Mama Put API uses so far:
 5. **404 Not Found**: there's no such thing at that address.
 6. **405 Method Not Allowed**: the path exists but not with that method. The mux sends this for you.
 
-There are many more, and lesson 7 adds 401, 403, 409 and 422 when we design the error responses. The rule behind all of them: the status is for programs. A phone app, a proxy or a monitoring tool reads the number, not your message.
+There are many more, and [[backend/frameworks/net-http/02-the-core-backend/009-errors-1|Errors and Structured Responses 1]] adds 401, 403, 409 and 422 when we design the error responses. The rule behind all of them: the status is for programs. A phone app, a proxy or a monitoring tool reads the number, not your message.
 
 ## Proving the lock works
 <!-- bite: abce9797-bbc5-4a6c-b39c-2e68b064d1b3 -->
@@ -437,6 +448,11 @@ Make `go run -race .` a habit while developing. The race detector only reports r
 6. **`for _, d := range s.dishes`**: `range` walks a slice, giving the index and a **copy** of each element. `_` throws away a value you don't need. In `update` we loop with `for i := range` and use `s.dishes[i]`, because changing `d` would only change the copy.
 7. **`strconv.Itoa(s.nextID)`** and **`s.nextID++`**: `strconv` converts between strings and numbers (`Itoa` is "integer to ASCII"). `++` adds one; in Go it's a statement on its own, never part of an expression.
 8. **`append(s.dishes, d)`**: adds to the end of a slice and returns the new slice. You must store the result, because `append` may have moved the slice to a bigger space.
+## The Go in this lesson, continued
+<!-- bite: d272f30c-8456-49b4-be4b-a1fcf72db2fb -->
+
+The rest of the Go this lesson used.
+
 9. **`slices.Clone`, `slices.Delete`, `slices.DeleteFunc`**: helpers from the standard `slices` package. `Clone` copies, `Delete` removes the elements from index `i` up to (not including) `i+1`, and `DeleteFunc` removes every element the function says yes to.
 10. **`func(d Dish) bool { return !d.Available }`**: a function passed as a value. `!` means "not".
 11. **`change func(*Dish)`**: a parameter whose type is a function that takes a pointer to a `Dish`. Functions are ordinary values in Go.
@@ -457,7 +473,7 @@ mama-put/
                    registerMenuRoutes, writeJSON, and main
 ```
 
-1. **`main.go`**: still the only file, on purpose. It now holds the `Dish` type, the `menuStore` with its lock and five methods, the two input types `newDish` and `dishChanges`, `registerMenuRoutes` with all six menu routes, the `writeJSON` helper, and `main`, which builds the store, registers the routes and starts the server with its timeouts. In lesson 4 it gets split into packages.
+1. **`main.go`**: still the only file, on purpose. It now holds the `Dish` type, the `menuStore` with its lock and five methods, the two input types `newDish` and `dishChanges`, `registerMenuRoutes` with all six menu routes, the `writeJSON` helper, and `main`, which builds the store, registers the routes and starts the server with its timeouts. In [[backend/frameworks/net-http/02-the-core-backend/005-structuring-a-go-service|Structuring a Go Service]] it gets split into packages.
 
 ## Common mistakes
 <!-- bite: aa06e0e6-63c0-47f6-87cf-04ba054e87fb -->
@@ -473,10 +489,42 @@ mama-put/
 ## Check your understanding
 <!-- bite: 0824c442-0480-41e9-9567-d649eab9fd73 -->
 
-1. You register `GET /menu/{id}` first and `GET /menu/specials` second. A request comes for `GET /menu/specials`. Which handler runs, and why?
-2. Why does `PATCH` decode into `dishChanges` with pointer fields, and not into `Dish`?
-3. Without the mutex, two `POST /menu` requests arrive at the same moment. Describe one thing that could go wrong.
-4. What's wrong with this?
+Try each one before you open the answer.
+
+1. <!-- q: mcq id="c928ccee" -->
+   You register `GET /menu/{id}` first and `GET /menu/specials` second. A request comes for `GET /menu/specials`. Which handler runs?
+
+   - [x] The specials handler, because the most specific pattern wins whatever the order
+   - [ ] The one-dish handler, with `id` = `"specials"`, because it was registered first
+   - [ ] Neither; Go panics because the two patterns conflict
+   - [ ] Both, one after the other
+
+   <details><summary>Answer</summary>
+
+   Go picks the most specific pattern, not the first registered. `/menu/specials` matches exactly one path, which `/menu/{id}` also matches, so it's narrower and wins. (In Express the order decides, and this is a famous bug.)
+
+   </details>
+
+2. <!-- q: open id="3ac64637" -->
+   Why does `PATCH` decode into `dishChanges` with pointer fields, and not into `Dish`?
+
+   <details><summary>Answer</summary>
+
+   With plain fields you can't tell a field the client left out from one they set to its zero value. `{"name":"Fried rice"}` would decode `Available` as `false` and take the dish off the menu. A pointer field is `nil` when the field wasn't sent.
+
+   </details>
+
+3. <!-- q: exact id="18e75927" answer="2" -->
+   The store has no lock and `nextID` is 7. Two `POST /menu` requests arrive together, and both goroutines read `nextID` before either adds one. How many dishes end up with ID 7?
+
+   <details><summary>Answer</summary>
+
+   Two. Both read 7, so both dishes get ID 7, and `GET /menu/7` can only ever find the first. With the mutex, the second goroutine waits, and the dishes get 7 and 8. The race detector reports the unlocked version as a data race.
+
+   </details>
+
+4. <!-- q: mcq id="664c7a08" -->
+   What's wrong with this?
 
    ```go
    func (s menuStore) add(d Dish) Dish {
@@ -486,15 +534,30 @@ mama-put/
    }
    ```
 
-<details>
-<summary>Answers, after your attempt</summary>
+   - [x] The value receiver copies the store and its mutex, so the lock protects nothing and the dish is added to the copy
+   - [ ] `defer` runs the unlock straight away, before the dish is added
+   - [ ] A struct can't hold a `sync.Mutex`
+   - [ ] Nothing; value and pointer receivers behave the same
 
-1. The specials handler. Go picks the most specific pattern, not the first registered. `/menu/specials` matches exactly one path, which `/menu/{id}` also matches, so it's narrower and wins.
-2. Because with plain fields you can't tell a field the client left out from one they set to its zero value. `{"name":"Fried rice"}` would decode `Available` as `false` and take the dish off the menu. A pointer field is `nil` when the field wasn't sent.
-3. Both read `nextID` before either adds one, so both dishes get the same ID. Or both `append` at once and one dish is lost. The race detector reports it as a data race.
-4. The receiver is a value, so `s` is a **copy** of the store, including a copy of the mutex. Each call locks its own copy, which protects nothing, and the dish is appended to the copy's slice, so it's lost when the method returns. It should be `func (s *menuStore)`.
+   <details><summary>Answer</summary>
 
-</details>
+   `s` is a **copy** of the store, including a copy of the mutex. Each call locks its own copy, and the dish is appended to the copy's slice, so it's lost when the method returns. It should be `func (s *menuStore)`. `go vet` warns about copied locks.
+
+   </details>
+
+5. <!-- q: mcq id="e4b73dcb" -->
+   A successful `POST /menu` adds dish 4. What should the response be?
+
+   - [x] 201 Created, a `Location: /menu/4` header, and the new dish as JSON
+   - [ ] 200 OK and the new dish as JSON
+   - [ ] 204 No Content
+   - [ ] 302 Found, pointing at `/menu/4`
+
+   <details><summary>Answer</summary>
+
+   201 says a new thing was made, and `Location` says where it lives, so a client can follow it without guessing. 204 is for success with nothing to send, like a delete.
+
+   </details>
 
 ## Practice
 <!-- bite: 1c9c7462-feb0-4217-9eb5-36ada6606036 -->
@@ -513,12 +576,14 @@ Give Mama Put API its first orders:
 
 Mama Put API now has a full menu resource: six routes, three ways of reading input (path, query, body), honest status codes, and a store two goroutines can't corrupt.
 
-But look at what's missing. Anyone can `DELETE /menu/1`, not just the kitchen. Nothing is logged, so when something goes wrong you won't know which request did it. And if a handler panics, you'd like one place to catch it. Each of those is something every request should go through, before or after its handler. In Go that's a function that wraps a handler, called **middleware**, and it's the next lesson.
+But look at what's missing. Anyone can `DELETE /menu/1`, not just the kitchen. Nothing is logged, so when something goes wrong you won't know which request did it. And if a handler panics, you'd like one place to catch it. Each of those is something every request should go through, before or after its handler. In Go that's a function that wraps a handler, called **middleware**.
+
+**Next:** [[backend/frameworks/net-http/02-the-core-backend/004-middleware|Middleware]]. Logging, catching panics and a staff key, each written once and wrapped around the handlers that need it.
 
 ## Related
 <!-- bite: 7a46c9f0-97e5-4c2a-9a2e-e7520a672e7e -->
 
-- [[backend/frameworks/net-http/02-the-core-backend/004-middleware|Next: Middleware]]
+- [[backend/frameworks/net-http/02-the-core-backend/002-what-net-http-is-and-a-first-server|Previous: Your First net/http Server]]
 - [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] — the design behind these routes
 - [[languages/02-go/07-concurrency-patterns|Concurrency Patterns]] — mutexes, and when a channel fits better
 - [[backend/frameworks/express/02-the-core-backend/003-routing|The same lesson in Express]] — where route order decides instead
@@ -526,4 +591,5 @@ But look at what's missing. Anyone can `DELETE /menu/1`, not just the kitchen. N
 ## About this lesson
 <!-- bite: c93567ed-858f-4390-97c5-b368fafa41a4 -->
 
-**Level:** Beginner. Lesson 2 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later; method and wildcard patterns need Go 1.22.
+- **Not run yet:** brought to the standard on 2026-12-11 (question line, pictures, quiz) without running the code again.
+- **Level:** Beginner. Lesson 03 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later; method and wildcard patterns need Go 1.22.

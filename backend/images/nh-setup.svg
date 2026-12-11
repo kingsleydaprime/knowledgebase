@@ -1,0 +1,59 @@
+<svg role="img" width="591pt" height="420pt"
+ viewBox="0.00 0.00 591.00 420.00" xmlns="http://www.w3.org/2000/svg">
+<title>Setting up for net/http: Go and a check that it runs, an editor and curl, the mama-put module, a check that it builds, then Docker and PostgreSQL with a check of their own</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 402)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-402 572.5,-402 572.5,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M437.5,-384C437.5,-384 117,-384 117,-384 111,-384 105,-378 105,-372 105,-372 105,-360 105,-360 105,-354 111,-348 117,-348 117,-348 437.5,-348 437.5,-348 443.5,-348 449.5,-354 449.5,-360 449.5,-360 449.5,-372 449.5,-372 449.5,-378 443.5,-384 437.5,-384"/>
+<text xml:space="preserve" text-anchor="middle" x="277.25" y="-360.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Go 1.24 or newer (go.dev/dl, or your package manager)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M388.38,-326C388.38,-326 166.12,-326 166.12,-326 160.12,-326 154.12,-320 154.12,-314 154.12,-314 154.12,-302 154.12,-302 154.12,-296 160.12,-290 166.12,-290 166.12,-290 388.38,-290 388.38,-290 394.38,-290 400.38,-296 400.38,-302 400.38,-302 400.38,-314 400.38,-314 400.38,-320 394.38,-326 388.38,-326"/>
+<text xml:space="preserve" text-anchor="middle" x="277.25" y="-302.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">check: go version prints go1.24 or later</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M277.25,-347.59C277.25,-344.56 277.25,-341.34 277.25,-338.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="280.75,-338.11 277.25,-328.11 273.75,-338.11 280.75,-338.11"/>
+</g>
+<g id="node3" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M431.88,-268C431.88,-268 122.62,-268 122.62,-268 116.62,-268 110.62,-262 110.62,-256 110.62,-256 110.62,-244 110.62,-244 110.62,-238 116.62,-232 122.62,-232 122.62,-232 431.88,-232 431.88,-232 437.88,-232 443.88,-238 443.88,-244 443.88,-244 443.88,-256 443.88,-256 443.88,-262 437.88,-268 431.88,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="277.25" y="-244.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">VS Code with the Go extension, and curl in a terminal</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M277.25,-289.59C277.25,-286.56 277.25,-283.34 277.25,-280.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="280.75,-280.11 277.25,-270.11 273.75,-280.11 280.75,-280.11"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M461.5,-210C461.5,-210 93,-210 93,-210 87,-210 81,-204 81,-198 81,-198 81,-186 81,-186 81,-180 87,-174 93,-174 93,-174 461.5,-174 461.5,-174 467.5,-174 473.5,-180 473.5,-186 473.5,-186 473.5,-198 473.5,-198 473.5,-204 467.5,-210 461.5,-210"/>
+<text xml:space="preserve" text-anchor="middle" x="277.25" y="-186.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mama&#45;put/: go mod init mamaput (go.mod, nothing to download)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M277.25,-231.59C277.25,-228.56 277.25,-225.34 277.25,-222.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="280.75,-222.11 277.25,-212.11 273.75,-222.11 280.75,-222.11"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M425.5,-152C425.5,-152 129,-152 129,-152 123,-152 117,-146 117,-140 117,-140 117,-128 117,-128 117,-122 123,-116 129,-116 129,-116 425.5,-116 425.5,-116 431.5,-116 437.5,-122 437.5,-128 437.5,-128 437.5,-140 437.5,-140 437.5,-146 431.5,-152 425.5,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="277.25" y="-128.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">check: go run check.go prints its line, go vet is quiet</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M277.25,-173.59C277.25,-170.56 277.25,-167.34 277.25,-164.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="280.75,-164.11 277.25,-154.11 273.75,-164.11 280.75,-164.11"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M542.5,-94C542.5,-94 12,-94 12,-94 6,-94 0,-88 0,-82 0,-82 0,-70 0,-70 0,-64 6,-58 12,-58 12,-58 542.5,-58 542.5,-58 548.5,-58 554.5,-64 554.5,-70 554.5,-70 554.5,-82 554.5,-82 554.5,-88 548.5,-94 542.5,-94"/>
+<text xml:space="preserve" text-anchor="middle" x="277.25" y="-70.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Docker (or Podman), and the PostgreSQL 17 image (needed from Data with PostgreSQL 1)</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M277.25,-115.59C277.25,-112.56 277.25,-109.34 277.25,-106.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="280.75,-106.11 277.25,-96.11 273.75,-106.11 280.75,-106.11"/>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M418.38,-36C418.38,-36 136.12,-36 136.12,-36 130.12,-36 124.12,-30 124.12,-24 124.12,-24 124.12,-12 124.12,-12 124.12,-6 130.12,0 136.12,0 136.12,0 418.38,0 418.38,0 424.38,0 430.38,-6 430.38,-12 430.38,-12 430.38,-24 430.38,-24 430.38,-30 424.38,-36 418.38,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="277.25" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">check: docker run hello&#45;world, then psql &#45;&#45;version</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M277.25,-57.59C277.25,-54.56 277.25,-51.34 277.25,-48.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="280.75,-48.11 277.25,-38.11 273.75,-48.11 280.75,-48.11"/>
+</g>
+</g>
+</svg>

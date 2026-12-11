@@ -1,0 +1,81 @@
+<svg role="img" width="360pt" height="554pt"
+ viewBox="0.00 0.00 360.00 554.00" xmlns="http://www.w3.org/2000/svg">
+<title>The chain for DELETE /menu/2: logRequests, recoverPanic, the mux, kitchenOnly, then the handler; kitchenOnly answers 401 and stops on a wrong key; the logger writes its line on the way out</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 535.98)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-535.98 341.6,-535.98 341.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M244.23,-517.98C244.23,-517.98 144.62,-517.98 144.62,-517.98 138.63,-517.98 132.63,-511.98 132.63,-505.98 132.63,-505.98 132.63,-493.98 132.63,-493.98 132.63,-487.98 138.63,-481.98 144.62,-481.98 144.62,-481.98 244.23,-481.98 244.23,-481.98 250.23,-481.98 256.23,-487.98 256.23,-493.98 256.23,-493.98 256.23,-505.98 256.23,-505.98 256.23,-511.98 250.23,-517.98 244.23,-517.98"/>
+<text xml:space="preserve" text-anchor="middle" x="194.43" y="-494.38" font-family="Helvetica,Arial,sans-serif" font-size="13.00">DELETE /menu/2</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M266.35,-438.73C266.35,-438.73 122.5,-438.73 122.5,-438.73 116.5,-438.73 110.5,-432.73 110.5,-426.73 110.5,-426.73 110.5,-413.65 110.5,-413.65 110.5,-407.65 116.5,-401.65 122.5,-401.65 122.5,-401.65 266.35,-401.65 266.35,-401.65 272.35,-401.65 278.35,-407.65 278.35,-413.65 278.35,-413.65 278.35,-426.73 278.35,-426.73 278.35,-432.73 272.35,-438.73 266.35,-438.73"/>
+<text xml:space="preserve" text-anchor="middle" x="194.43" y="-421.34" font-family="Helvetica,Arial,sans-serif" font-size="13.00">logRequests</text>
+<text xml:space="preserve" text-anchor="middle" x="194.43" y="-407.84" font-family="Helvetica,Arial,sans-serif" font-size="13.00">starts the clock, wraps w</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M194.43,-481.72C194.43,-471.95 194.43,-459.52 194.43,-448.47"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="197.23,-448.73 194.43,-440.73 191.63,-448.73 197.23,-448.73"/>
+<text xml:space="preserve" text-anchor="middle" x="234.55" y="-455.53" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">next.ServeHTTP</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M239.73,-358.4C239.73,-358.4 149.12,-358.4 149.12,-358.4 143.12,-358.4 137.12,-352.4 137.12,-346.4 137.12,-346.4 137.12,-333.32 137.12,-333.32 137.12,-327.32 143.12,-321.32 149.12,-321.32 149.12,-321.32 239.73,-321.32 239.73,-321.32 245.73,-321.32 251.73,-327.32 251.73,-333.32 251.73,-333.32 251.73,-346.4 251.73,-346.4 251.73,-352.4 245.73,-358.4 239.73,-358.4"/>
+<text xml:space="preserve" text-anchor="middle" x="194.43" y="-341.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">recoverPanic</text>
+<text xml:space="preserve" text-anchor="middle" x="194.43" y="-327.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">defers recover()</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M194.43,-401.02C194.43,-391.33 194.43,-379.21 194.43,-368.39"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="197.23,-368.44 194.43,-360.44 191.63,-368.44 197.23,-368.44"/>
+<text xml:space="preserve" text-anchor="middle" x="234.55" y="-375.2" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">next.ServeHTTP</text>
+</g>
+<g id="node4" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M250.23,-278.07C250.23,-278.07 138.62,-278.07 138.62,-278.07 132.62,-278.07 126.63,-272.07 126.63,-266.07 126.63,-266.07 126.63,-252.99 126.63,-252.99 126.63,-246.99 132.62,-240.99 138.62,-240.99 138.62,-240.99 250.23,-240.99 250.23,-240.99 256.23,-240.99 262.23,-246.99 262.23,-252.99 262.23,-252.99 262.23,-266.07 262.23,-266.07 262.23,-272.07 256.23,-278.07 250.23,-278.07"/>
+<text xml:space="preserve" text-anchor="middle" x="194.43" y="-260.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mux</text>
+<text xml:space="preserve" text-anchor="middle" x="194.43" y="-247.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">DELETE /menu/{id}</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M194.43,-320.69C194.43,-311 194.43,-298.88 194.43,-288.06"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="197.23,-288.11 194.43,-280.11 191.63,-288.11 197.23,-288.11"/>
+<text xml:space="preserve" text-anchor="middle" x="234.55" y="-294.87" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">next.ServeHTTP</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M249.1,-197.74C249.1,-197.74 139.75,-197.74 139.75,-197.74 133.75,-197.74 127.75,-191.74 127.75,-185.74 127.75,-185.74 127.75,-172.66 127.75,-172.66 127.75,-166.66 133.75,-160.66 139.75,-160.66 139.75,-160.66 249.1,-160.66 249.1,-160.66 255.1,-160.66 261.1,-166.66 261.1,-172.66 261.1,-172.66 261.1,-185.74 261.1,-185.74 261.1,-191.74 255.1,-197.74 249.1,-197.74"/>
+<text xml:space="preserve" text-anchor="middle" x="194.43" y="-180.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchenOnly</text>
+<text xml:space="preserve" text-anchor="middle" x="194.43" y="-166.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">checks X&#45;Staff&#45;Key</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M194.43,-240.36C194.43,-230.67 194.43,-218.55 194.43,-207.73"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="197.23,-207.78 194.43,-199.78 191.63,-207.78 197.23,-207.78"/>
+<text xml:space="preserve" text-anchor="middle" x="234.55" y="-214.54" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">next.ServeHTTP</text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M138.6,-117.41C138.6,-117.41 56.25,-117.41 56.25,-117.41 50.25,-117.41 44.25,-111.41 44.25,-105.41 44.25,-105.41 44.25,-92.33 44.25,-92.33 44.25,-86.33 50.25,-80.33 56.25,-80.33 56.25,-80.33 138.6,-80.33 138.6,-80.33 144.6,-80.33 150.6,-86.33 150.6,-92.33 150.6,-92.33 150.6,-105.41 150.6,-105.41 150.6,-111.41 144.6,-117.41 138.6,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="97.43" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">delete handler</text>
+<text xml:space="preserve" text-anchor="middle" x="97.43" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">204</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M154.96,-160.16C147.01,-155.67 139.01,-150.45 132.18,-144.66 125.56,-139.06 119.38,-132 114.12,-125.16"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="116.68,-123.92 109.69,-119.12 112.16,-127.23 116.68,-123.92"/>
+<text xml:space="preserve" text-anchor="middle" x="172.3" y="-134.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">next.ServeHTTP</text>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M311.6,-117.41C311.6,-117.41 187.25,-117.41 187.25,-117.41 181.25,-117.41 175.25,-111.41 175.25,-105.41 175.25,-105.41 175.25,-92.33 175.25,-92.33 175.25,-86.33 181.25,-80.33 187.25,-80.33 187.25,-80.33 311.6,-80.33 311.6,-80.33 317.6,-80.33 323.6,-86.33 323.6,-92.33 323.6,-92.33 323.6,-105.41 323.6,-105.41 323.6,-111.41 317.6,-117.41 311.6,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="249.43" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">401 kitchen staff only</text>
+<text xml:space="preserve" text-anchor="middle" x="249.43" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(handler never runs)</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#dc2626" d="M207.18,-160.03C214.4,-149.75 223.54,-136.73 231.48,-125.43"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="233.56,-127.33 235.87,-119.18 228.98,-124.12 233.56,-127.33"/>
+<text xml:space="preserve" text-anchor="middle" x="249.97" y="-134.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">wrong key</text>
+</g>
+<g id="node8" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M182.85,-37.08C182.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 182.85,0 182.85,0 188.85,0 194.85,-6 194.85,-12 194.85,-12 194.85,-25.08 194.85,-25.08 194.85,-31.08 188.85,-37.08 182.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="97.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">on the way out: one log line</text>
+<text xml:space="preserve" text-anchor="middle" x="97.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">method, path, status, duration</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#d97706" stroke-dasharray="5,2" d="M97.43,-79.7C97.43,-70.01 97.43,-57.89 97.43,-47.07"/>
+<polygon fill="#d97706" stroke="#d97706" points="100.23,-47.12 97.43,-39.12 94.63,-47.12 100.23,-47.12"/>
+<text xml:space="preserve" text-anchor="middle" x="165.3" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">back out through every layer</text>
+</g>
+</g>
+</svg>

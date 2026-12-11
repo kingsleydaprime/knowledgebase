@@ -1,0 +1,57 @@
+<svg role="img" width="486pt" height="294pt"
+ viewBox="0.00 0.00 486.00 294.00" xmlns="http://www.w3.org/2000/svg">
+<title>Imports point one way: cmd/api imports every package, orders imports menu, every feature imports httpx, httpx imports nothing of ours; menu importing orders would be an import cycle and fails to build</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 275.57)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-275.57 467.98,-275.57 467.98,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M437.98,-257.57C437.98,-257.57 285.12,-257.57 285.12,-257.57 279.12,-257.57 273.12,-251.57 273.12,-245.57 273.12,-245.57 273.12,-232.49 273.12,-232.49 273.12,-226.49 279.12,-220.49 285.12,-220.49 285.12,-220.49 437.98,-220.49 437.98,-220.49 443.98,-220.49 449.98,-226.49 449.98,-232.49 449.98,-232.49 449.98,-245.57 449.98,-245.57 449.98,-251.57 443.98,-257.57 437.98,-257.57"/>
+<text xml:space="preserve" text-anchor="middle" x="361.55" y="-240.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cmd/api</text>
+<text xml:space="preserve" text-anchor="middle" x="361.55" y="-226.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">main: builds and connects</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M173.1,-187.49C173.1,-187.49 12,-187.49 12,-187.49 6,-187.49 0,-181.49 0,-175.49 0,-175.49 0,-162.41 0,-162.41 0,-156.41 6,-150.41 12,-150.41 12,-150.41 173.1,-150.41 173.1,-150.41 179.1,-150.41 185.1,-156.41 185.1,-162.41 185.1,-162.41 185.1,-175.49 185.1,-175.49 185.1,-181.49 179.1,-187.49 173.1,-187.49"/>
+<text xml:space="preserve" text-anchor="middle" x="92.55" y="-170.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">internal/orders</text>
+<text xml:space="preserve" text-anchor="middle" x="92.55" y="-156.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">handlers &#45;&gt; service &#45;&gt; store</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M289.82,-219.88C253.79,-210.76 210.03,-199.68 172.88,-190.28"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="173.99,-187.67 165.55,-188.43 172.62,-193.1 173.99,-187.67"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M285.1,-107.16C285.1,-107.16 124,-107.16 124,-107.16 118,-107.16 112,-101.16 112,-95.16 112,-95.16 112,-82.08 112,-82.08 112,-76.08 118,-70.08 124,-70.08 124,-70.08 285.1,-70.08 285.1,-70.08 291.1,-70.08 297.1,-76.08 297.1,-82.08 297.1,-82.08 297.1,-95.16 297.1,-95.16 297.1,-101.16 291.1,-107.16 285.1,-107.16"/>
+<text xml:space="preserve" text-anchor="middle" x="204.55" y="-89.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">internal/menu</text>
+<text xml:space="preserve" text-anchor="middle" x="204.55" y="-76.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">handlers &#45;&gt; service &#45;&gt; store</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M361.04,-220.16C359.33,-194.97 352.44,-149.17 325.55,-123.16 319.81,-117.6 313.23,-112.95 306.17,-109.06"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="307.45,-106.57 299.04,-105.5 304.95,-111.58 307.45,-106.57"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M309.1,-37.08C309.1,-37.08 100,-37.08 100,-37.08 94,-37.08 88,-31.08 88,-25.08 88,-25.08 88,-12 88,-12 88,-6 94,0 100,0 100,0 309.1,0 309.1,0 315.1,0 321.1,-6 321.1,-12 321.1,-12 321.1,-25.08 321.1,-25.08 321.1,-31.08 315.1,-37.08 309.1,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="204.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">internal/httpx</text>
+<text xml:space="preserve" text-anchor="middle" x="204.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">WriteJSON, ReadJSON, middleware</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M372.53,-220.18C375.01,-215.27 377.28,-209.82 378.55,-204.49 384.21,-180.79 379.05,-172.85 369.55,-150.41 364.45,-138.36 323.94,-81.88 309.55,-70.08 295.7,-58.72 278.86,-49.17 262.76,-41.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="264.25,-39.14 255.81,-38.35 261.92,-44.23 264.25,-39.14"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M87.55,-149.79C86.23,-140.95 86.47,-130.64 92.05,-123.16 95.41,-118.66 99.34,-114.74 103.69,-111.32"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="105.12,-113.74 110.14,-106.9 101.95,-109.12 105.12,-113.74"/>
+<text xml:space="preserve" text-anchor="middle" x="145.3" y="-123.96" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">Place needs the menu</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M85.54,-150.11C83.9,-145.11 82.38,-139.61 81.55,-134.41 76.87,-105.09 79.87,-92.31 99.55,-70.08 110.03,-58.24 123.9,-48.92 138.11,-41.68"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="139.13,-44.3 145.13,-38.31 136.71,-39.25 139.13,-44.3"/>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#dc2626" stroke-dasharray="5,2" d="M207.33,-107.5C207.72,-116.48 206.53,-127 200.55,-134.41 197.51,-138.18 194.04,-141.53 190.28,-144.52"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="188.88,-142.08 183.92,-148.95 192.08,-146.67 188.88,-142.08"/>
+<text xml:space="preserve" text-anchor="middle" x="262.79" y="-123.96" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">import cycle not allowed</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M204.55,-69.73C204.55,-62.75 204.55,-54.59 204.55,-46.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="207.35,-47.06 204.55,-39.06 201.75,-47.06 207.35,-47.06"/>
+</g>
+</g>
+</svg>

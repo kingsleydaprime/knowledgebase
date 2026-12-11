@@ -4,14 +4,14 @@ id: bbfa9adf-1c18-4ec6-83c0-43062aa4c2c6
 
 # Wiring Dependencies
 
-**Wiring dependencies means every part of the app is handed the things it needs, instead of building or finding them itself, and one place at the top builds them all and connects them.** In Go you do it with plain code: constructors that take their dependencies as arguments, small interfaces declared by the code that uses them, and a `main` that wires everything up. No container, no annotations, no magic.
+The orders service builds on a real menu, a real store and the real clock, so the shop-hours rule can only be tested at night. So how does each part get what it needs from outside, so a test can hand it a fake menu and a clock stuck at 06:30?
 
 ## Before you start
 <!-- bite: e1360711-d6c9-4b8a-a93e-6890b2a5e07c -->
 
 You should have:
 
-1. Finished [[backend/frameworks/net-http/02-the-core-backend/005-structuring-a-go-service|lesson 4]], so Mama Put API is split into `cmd/api` and `internal/` packages, including the shop-hours rule from its practice.
+1. Finished [[backend/frameworks/net-http/02-the-core-backend/005-structuring-a-go-service|Structuring a Go Service]], so Mama Put API is split into `cmd/api` and `internal/` packages, including the shop-hours rule from its practice.
 2. Read [[languages/02-go/04-methods-and-interfaces|Methods and Interfaces]] in the Go course, or be ready to come back to it. This lesson leans on interfaces.
 
 After this lesson you will be able to:
@@ -21,10 +21,17 @@ After this lesson you will be able to:
 3. Build the whole app in one place, a `run` function, and keep `main` to three lines.
 4. Write your first Go tests, using a fake menu and a fake clock.
 
+## What wiring dependencies is
+<!-- bite: 92ce5ef8-d433-4982-9262-7da387d4a56b -->
+
+**Wiring dependencies means every part of the app is handed the things it needs, instead of building or finding them itself, and one place at the top builds them all and connects them.** In Go you do it with plain code: constructors that take their dependencies as arguments, small interfaces declared by the code that uses them, and a `main` that wires everything up. No container, no annotations, no magic.
+
+In this lesson the services start asking for what they need, `run` becomes the one place that builds the real things, and the first tests use a fake menu and a fake clock.
+
 ## Where we stopped
 <!-- bite: 0a683b11-2e4c-4032-bfbb-aa9369a573c3 -->
 
-`orders.Service` needs a `*menu.Service` and a `*MemoryStore`, and it calls `time.Now()` itself to check the shop is open. That works when the app runs. But to test the shop-hours rule you'd have to run the test at 22:00. To test "a finished dish can't be ordered" you need a real menu service with a real store holding a finished dish. And when lesson 8 swaps the memory store for PostgreSQL, the orders service would have to change too, even though its rules didn't.
+`orders.Service` needs a `*menu.Service` and a `*MemoryStore`, and it calls `time.Now()` itself to check the shop is open. That works when the app runs. But to test the shop-hours rule you'd have to run the test at 22:00. To test "a finished dish can't be ordered" you need a real menu service with a real store holding a finished dish. And when [[backend/frameworks/net-http/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1]] swaps the memory store for PostgreSQL, the orders service would have to change too, even though its rules didn't.
 
 ## Think of it like this
 <!-- bite: f97c3790-ad0d-4d71-a89e-d6500cefcb85 -->
@@ -94,7 +101,7 @@ Why put the interface in `orders` and not `menu`? Three reasons, and they're the
 
 1. **Each user asks only for what it needs.** Orders needs `Get`. Something else might need `List`. Small interfaces are easy to fake, and they say exactly what a part depends on. The Go proverb is: "the bigger the interface, the weaker the abstraction".
 2. **The provider stays free.** The menu package can add, rename or remove other methods without breaking orders, as long as `Get` stays.
-3. **It breaks import cycles.** Remember the teammate from lesson 4 who wanted the menu to count orders? With an interface declared in `menu` ("something that can count orders for a dish"), the menu package doesn't import `orders` at all. `main`, which imports both, hands one to the other.
+3. **It breaks import cycles.** Remember the teammate from Structuring a Go Service who wanted the menu to count orders? With an interface declared in `menu` ("something that can count orders for a dish"), the menu package doesn't import `orders` at all. `main`, which imports both, hands one to the other.
 
 A saying you'll hear: **accept interfaces, return structs.** `NewService` accepts the interfaces `Store` and `Menu`, and returns a concrete `*Service`. The caller gets the real thing with all its methods; the service only demands the little it uses.
 
@@ -138,7 +145,7 @@ Put `ErrShopClosed` with the other errors in `orders.go`, and add `"errors"`, `"
 
 Why `.In(s.lagos)`? Because the server might not be in Lagos. Most cloud servers run on **UTC**, an hour behind Lagos. Without it, Mama's shop would open at 8am Lagos time and close at 10pm. Time zones are a dependency of your rules too.
 
-`time.LoadLocation` reads the time zone rules from the operating system. Tiny Docker images (lesson 28) don't have them, so it would fail there. Adding one import anywhere in the program puts a copy of the rules inside your program instead:
+`time.LoadLocation` reads the time zone rules from the operating system. Tiny Docker images ([[backend/frameworks/net-http/08-production/085-production-config-and-docker-2|Production Config and Docker 2]]) don't have them, so it would fail there. Adding one import anywhere in the program puts a copy of the rules inside your program instead:
 
 ```go
 import _ "time/tzdata"
@@ -169,14 +176,14 @@ func NewService(store Store) *Service {
 }
 ```
 
-Nothing else in the service changes. `*MemoryStore` already has those five methods, so it satisfies `Store`. In lesson 8, a `PostgresStore` with the same five methods will slot straight in, and `menu.Service` won't change by one line.
+Nothing else in the service changes. `*MemoryStore` already has those five methods, so it satisfies `Store`. In Data with PostgreSQL 2, a `PostgresStore` with the same five methods will slot straight in, and `menu.Service` won't change by one line.
 
 ## One place builds the whole app
 <!-- bite: 1910e6ea-6d65-4d01-b2de-cc8d237dc2aa -->
 
 Now the composition root. Two steps.
 
-**First, the app itself becomes a function.** Tests in lesson 16 will want to build the whole HTTP app, with fakes, without starting a real server. So the mux and middleware move into `internal/app/app.go`:
+**First, the app itself becomes a function.** Tests in [[backend/frameworks/net-http/04-who-can-do-what/033-testing-1|Testing 1]] will want to build the whole HTTP app, with fakes, without starting a real server. So the mux and middleware move into `internal/app/app.go`:
 
 ```go
 package app
@@ -278,6 +285,8 @@ var startingMenu = []menu.Dish{
 	{ID: "3", Name: "Egusi and pounded yam", PriceNaira: 2500},
 }
 ```
+
+![The composition root: run in cmd/api builds the menu service on a memory store and takes time.Now, hands both to orders.NewService, and hands both services to app.New, which builds the mux, routes and middleware; in service_test.go a fakeMenu and clockAt(6) are handed to the same orders.NewService, and Place returns ErrShopClosed](../../../images/nh-wiring.svg)
 
 Look at the shape. `main` does only three things: call `run`, print the error if there is one, and exit with 1. Everything else is in `run`, which **returns an error instead of exiting**. That gives you two things:
 
@@ -410,7 +419,7 @@ Look at what made this easy:
 2. **`clockAt(6)` is a clock stuck at 06:30.** The "before opening" test passes at any time of day, on any computer, in any time zone.
 3. **The table.** Six cases, one loop. Adding a seventh is one line. `t.Run` gives each case its own name, so a failure says exactly which one: `--- FAIL: TestPlaceRefuses/finished_dish`.
 
-Go testing needs no framework. `testing` is in the standard library, `go test` is built into the `go` command, and there's no assertion library: you write an `if`, and call `t.Errorf` when it's wrong. It feels bare at first. It also means every Go test you ever read looks like this one. Lesson 16 is the whole testing story.
+Go testing needs no framework. `testing` is in the standard library, `go test` is built into the `go` command, and there's no assertion library: you write an `if`, and call `t.Errorf` when it's wrong. It feels bare at first. It also means every Go test you ever read looks like this one. Testing 1 and 2 are the whole testing story.
 
 ## Making the compiler check a promise
 <!-- bite: 4714c6ef-0550-431f-bf5e-0803e4961934 -->
@@ -429,11 +438,16 @@ It reads: "declare a throwaway variable of type `orders.Menu`, and put a nil `*m
 1. **`type Menu interface { Get(id string) (menu.Dish, error) }`**: An interface with one method. Any type with exactly that method satisfies it, with no `implements` anywhere.
 2. **`now func() time.Time`**: A struct field whose type is a function that takes nothing and returns a time. `time.Now` itself (no brackets) is such a function, so `main` passes `time.Now`.
 3. **`(*Service, error)`** from a constructor: `NewService` can fail now (the time zone might not load), so it returns an error too, and `nil` for the service when it fails.
-4. **`fmt.Errorf("load Lagos time zone: %w", err)`**: Makes a new error with a message that adds context, and **wraps** the original with `%w`. `errors.Is` can still find the original inside. Lesson 7 is about this.
+4. **`fmt.Errorf("load Lagos time zone: %w", err)`**: Makes a new error with a message that adds context, and **wraps** the original with `%w`. `errors.Is` can still find the original inside. [[backend/frameworks/net-http/02-the-core-backend/009-errors-1|Errors and Structured Responses 1]] is about this.
 5. **`s.now().In(s.lagos).Hour()`**: Call the clock, convert the time to Lagos, take the hour (0 to 23). Each method returns a value the next one is called on.
 6. **`import _ "time/tzdata"`**: A **blank import**: the package's start-up code runs (here, it embeds the time zone database), but you use nothing from it by name.
 7. **`func run(getenv func(string) string, stdout io.Writer) error`**: `io.Writer` is the standard library's interface for "something you can write bytes to", with one method, `Write`. `os.Stdout`, a file, a buffer in a test and an `http.ResponseWriter` all satisfy it.
 8. **`fmt.Fprintln(os.Stderr, "mama-put:", err)`**: Prints its arguments, separated by spaces, to standard error, the stream for error messages.
+## The Go in this lesson, continued
+<!-- bite: 30699903-9d1a-496b-8ac0-bb6fc18871de -->
+
+The rest of the Go this lesson used.
+
 9. **`app.Deps{ Logger: logger, ... }`**: A struct used to pass many dependencies at once, by name. Easier to read than a function with seven arguments, and the order doesn't matter.
 10. **`package orders` in `service_test.go`**: A test file in the same package can see unexported names, like the `statusOrder` map. Test files only build during `go test`.
 11. **`type fakeMenu map[string]menu.Dish`** with a method: You can give methods to any type you declare, even a map. That's why the fake is so short.
@@ -472,7 +486,7 @@ mama-put/
         └── handlers.go          ← ErrShopClosed → 422
 ```
 
-What changed since lesson 4: services depend on interfaces they declare themselves, the clock is passed in, `internal/app` builds the HTTP app from what it's given, and `run` in `cmd/api` is the only code that builds the real things.
+What changed since Structuring a Go Service: services depend on interfaces they declare themselves, the clock is passed in, `internal/app` builds the HTTP app from what it's given, and `run` in `cmd/api` is the only code that builds the real things.
 
 ## Common mistakes
 <!-- bite: 3a71f6f8-7fb4-4ff7-809d-f0e7836d30a8 -->
@@ -488,20 +502,62 @@ What changed since lesson 4: services depend on interfaces they declare themselv
 ## Check your understanding
 <!-- bite: bdc720bd-b16a-4cd9-ab86-d9bf3bc69a07 -->
 
-1. `orders.Menu` has one method. `menu.Service` has six. Does `*menu.Service` satisfy `orders.Menu`? What would stop it?
-2. Why does the "before opening" test pass even when you run it at noon?
-3. `run` returns an error instead of calling `os.Exit(1)` itself. Give two reasons that's better.
-4. In lesson 8 we'll write `menu.PostgresStore`. Which files have to change to start using it?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: mcq id="bbafaecb" -->
+   `orders.Menu` has one method, `Get(id string) (menu.Dish, error)`. `*menu.Service` has six methods, including that `Get`. Does `*menu.Service` satisfy `orders.Menu`?
 
-1. Yes. A type satisfies an interface when it has all the interface's methods; extra methods don't matter. It would stop satisfying it if `Get` were renamed, removed, or changed shape (for example, returning `(Dish, bool)` instead of `(Dish, error)`).
-2. The service doesn't ask the computer for the time. It calls the clock it was given, and the test gave it `clockAt(6)`, which always says 06:30 in Lagos.
-3. Any two of: every failure leaves through one place and is printed the same way; deferred clean-up inside `run` still happens; `run` can be called from a test, which can check the error; `main` stays tiny and has nothing in it to go wrong.
-4. Only `cmd/api/main.go`, where `run` builds the store. `menu.Service` depends on the `menu.Store` interface, so it doesn't change. (Plus the new file that holds `PostgresStore`, of course.)
+   - [x] Yes; having all the interface's methods is enough, and extra methods don't matter
+   - [ ] No; it would have to say `implements orders.Menu`
+   - [ ] No; it has too many methods
+   - [ ] Only if `orders.Menu` is declared in the `menu` package
 
-</details>
+   <details><summary>Answer</summary>
+
+   Yes. In Go a type satisfies an interface by having its methods, with no `implements` anywhere. It would stop if `Get` were renamed, removed or changed shape, for example to return `(Dish, bool)`.
+
+   </details>
+
+2. <!-- q: open id="7daf3d1c" -->
+   Why does the "before opening" test pass even when you run it at noon?
+
+   <details><summary>Answer</summary>
+
+   The service doesn't ask the computer for the time. It calls the clock it was given, and the test gave it `clockAt(6)`, which always says 06:30 in Lagos.
+
+   </details>
+
+3. <!-- q: mcq id="e01f84d3" -->
+   The server's clock runs on UTC, an hour behind Lagos. Without `.In(s.lagos)`, when would Mama's shop open, in Lagos time?
+
+   - [x] 8am, and it would close at 10pm
+   - [ ] 6am, and it would close at 8pm
+   - [ ] 7am, as written; time zones don't affect `Hour()`
+   - [ ] It would never open
+
+   <details><summary>Answer</summary>
+
+   `Hour()` would read UTC. When it's 07:00 UTC it's already 08:00 in Lagos, so the shop opens at 8am and closes at 10pm Lagos time. Converting to Lagos first fixes it, wherever the server is.
+
+   </details>
+
+4. <!-- q: exact id="4906f056" answer="1" -->
+   `menu.Service` depends on the `menu.Store` interface, and `run` in `cmd/api/main.go` is the only code that builds the real store. To switch to a new `PostgresStore` (already written in its own file), how many existing files must change?
+
+   <details><summary>Answer</summary>
+
+   One: `cmd/api/main.go`, where `run` builds the store. `menu.Service` only knows the interface, so it doesn't change by one line.
+
+   </details>
+
+5. <!-- q: open id="a34d3baa" -->
+   `run` returns an error instead of calling `os.Exit(1)` itself. Give two reasons that's better.
+
+   <details><summary>Answer</summary>
+
+   Any two of: every failure leaves through one place and is printed the same way; deferred clean-up inside `run` still happens; `run` can be called from a test, which can check the error; `main` stays tiny and has nothing in it to go wrong.
+
+   </details>
 
 ## Practice
 <!-- bite: c9962aa0-4fd5-488f-9a1f-df631bbe1853 -->
@@ -517,12 +573,14 @@ What changed since lesson 4: services depend on interfaces they declare themselv
 
 Every part of Mama Put API now receives what it needs. Services depend on small interfaces they declare themselves, the clock is a dependency, `run` is the one place that builds the real things, and you have your first table-driven tests, using a fake menu and a fake clock.
 
-Now look at what the handlers accept. `POST /menu` with `{"name": "Moi moi", "priceNaira": "800"}` (a string, not a number) gets a confusing error. `{"name":"Moi moi","priceNaira":800,"isFree":true}` gets accepted, and `isFree` is silently ignored. A body of 2 GB is read until the server runs out of memory. And `GET /menu/abc` is treated as a real ID. The service rules can't fix these, because they're about the **shape** of the input, not Mama's rules. Checking input at the door is the next lesson.
+Now look at what the handlers accept. `POST /menu` with `{"name": "Moi moi", "priceNaira": "800"}` (a string, not a number) gets a confusing error. `{"name":"Moi moi","priceNaira":800,"isFree":true}` gets accepted, and `isFree` is silently ignored. A body of 2 GB is read until the server runs out of memory. And `GET /menu/abc` is treated as a real ID. The service rules can't fix these, because they're about the **shape** of the input, not Mama's rules.
+
+**Next:** [[backend/frameworks/net-http/02-the-core-backend/007-validation-1|Input Validation 1]]. Describing good input, refusing unknown fields and checking every request at the door.
 
 ## Related
 <!-- bite: 7be75a9a-a6de-4b9a-9971-6fa1d00ca96b -->
 
-- [[backend/frameworks/net-http/02-the-core-backend/007-validation-1|Next: Input Validation]]
+- [[backend/frameworks/net-http/02-the-core-backend/005-structuring-a-go-service|Previous: Structuring a Go Service]]
 - [[backend/04-structuring-a-backend/07-dependency-injection-1/index|Dependency Injection and Wiring]] — the idea, across languages
 - [[languages/02-go/04-methods-and-interfaces|Methods and Interfaces]] — interfaces in the Go course
 - [[languages/02-go/11-testing-and-benchmarking|Testing and Benchmarking]] — `go test` in depth
@@ -531,4 +589,5 @@ Now look at what the handlers accept. `POST /menu` with `{"name": "Moi moi", "pr
 ## About this lesson
 <!-- bite: 354c063d-270c-4339-95b7-2aafff6abac0 -->
 
-**Level:** Intermediate. Lesson 5 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later.
+- **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, quiz) without running the code again.
+- **Level:** Intermediate. Lesson 06 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later.

@@ -1,0 +1,61 @@
+<svg role="img" width="558pt" height="276pt"
+ viewBox="0.00 0.00 558.00 276.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two POST /menu at once: without the lock both goroutines read nextID 4 and both dishes get id 4; with the mutex the second waits, so the ids are 4 and 5</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 257.91)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-257.91 540,-257.91 540,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="8,-77 8,-231.91 289,-231.91 289,-77 8,-77"/>
+<text xml:space="preserve" text-anchor="middle" x="148.5" y="-215.56" font-family="Helvetica,Arial,sans-serif" font-size="13.00">No lock</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#059669" points="298,-8 298,-231.91 514,-231.91 514,-8 298,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="406" y="-215.56" font-family="Helvetica,Arial,sans-serif" font-size="13.00">s.mu.Lock() ... defer s.mu.Unlock()</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M123.93,-202.41C123.93,-202.41 28.08,-202.41 28.08,-202.41 22.08,-202.41 16.08,-196.41 16.08,-190.41 16.08,-190.41 16.08,-177.33 16.08,-177.33 16.08,-171.33 22.08,-165.33 28.08,-165.33 28.08,-165.33 123.93,-165.33 123.93,-165.33 129.93,-165.33 135.93,-171.33 135.93,-177.33 135.93,-177.33 135.93,-190.41 135.93,-190.41 135.93,-196.41 129.93,-202.41 123.93,-202.41"/>
+<text xml:space="preserve" text-anchor="middle" x="76" y="-185.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">goroutine A</text>
+<text xml:space="preserve" text-anchor="middle" x="76" y="-171.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">reads nextID = 4</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M225.55,-122.08C225.55,-122.08 70.45,-122.08 70.45,-122.08 64.45,-122.08 58.45,-116.08 58.45,-110.08 58.45,-110.08 58.45,-97 58.45,-97 58.45,-91 64.45,-85 70.45,-85 70.45,-85 225.55,-85 225.55,-85 231.55,-85 237.55,-91 237.55,-97 237.55,-97 237.55,-110.08 237.55,-110.08 237.55,-116.08 231.55,-122.08 225.55,-122.08"/>
+<text xml:space="preserve" text-anchor="middle" x="148" y="-104.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">two dishes with id 4</text>
+<text xml:space="preserve" text-anchor="middle" x="148" y="-91.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">race detector: DATA RACE</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M92.7,-164.7C102.33,-154.22 114.58,-140.9 125.1,-129.45"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="127.01,-131.51 130.37,-123.72 122.89,-127.72 127.01,-131.51"/>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M268.93,-202.41C268.93,-202.41 173.07,-202.41 173.07,-202.41 167.07,-202.41 161.07,-196.41 161.07,-190.41 161.07,-190.41 161.07,-177.33 161.07,-177.33 161.07,-171.33 167.07,-165.33 173.07,-165.33 173.07,-165.33 268.93,-165.33 268.93,-165.33 274.93,-165.33 280.93,-171.33 280.93,-177.33 280.93,-177.33 280.93,-190.41 280.93,-190.41 280.93,-196.41 274.93,-202.41 268.93,-202.41"/>
+<text xml:space="preserve" text-anchor="middle" x="221" y="-185.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">goroutine B</text>
+<text xml:space="preserve" text-anchor="middle" x="221" y="-171.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">reads nextID = 4</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M204.07,-164.7C194.3,-154.22 181.88,-140.9 171.22,-129.45"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="173.37,-127.66 165.87,-123.72 169.28,-131.48 173.37,-127.66"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M434.05,-202.41C434.05,-202.41 317.95,-202.41 317.95,-202.41 311.95,-202.41 305.95,-196.41 305.95,-190.41 305.95,-190.41 305.95,-177.33 305.95,-177.33 305.95,-171.33 311.95,-165.33 317.95,-165.33 317.95,-165.33 434.05,-165.33 434.05,-165.33 440.05,-165.33 446.05,-171.33 446.05,-177.33 446.05,-177.33 446.05,-190.41 446.05,-190.41 446.05,-196.41 440.05,-202.41 434.05,-202.41"/>
+<text xml:space="preserve" text-anchor="middle" x="376" y="-185.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">goroutine A</text>
+<text xml:space="preserve" text-anchor="middle" x="376" y="-171.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">gets id 4, nextID = 5</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M427.68,-122.08C427.68,-122.08 324.32,-122.08 324.32,-122.08 318.32,-122.08 312.32,-116.08 312.32,-110.08 312.32,-110.08 312.32,-97 312.32,-97 312.32,-91 318.32,-85 324.32,-85 324.32,-85 427.68,-85 427.68,-85 433.68,-85 439.68,-91 439.68,-97 439.68,-97 439.68,-110.08 439.68,-110.08 439.68,-116.08 433.68,-122.08 427.68,-122.08"/>
+<text xml:space="preserve" text-anchor="middle" x="376" y="-104.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">goroutine B waits,</text>
+<text xml:space="preserve" text-anchor="middle" x="376" y="-91.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">then gets id 5</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M376,-164.7C376,-155.01 376,-142.89 376,-132.07"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="378.8,-132.12 376,-124.12 373.2,-132.12 378.8,-132.12"/>
+<text xml:space="preserve" text-anchor="middle" x="391.38" y="-138.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">unlock</text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M407.8,-52C407.8,-52 344.2,-52 344.2,-52 338.2,-52 332.2,-46 332.2,-40 332.2,-40 332.2,-28 332.2,-28 332.2,-22 338.2,-16 344.2,-16 344.2,-16 407.8,-16 407.8,-16 413.8,-16 419.8,-22 419.8,-28 419.8,-28 419.8,-40 419.8,-40 419.8,-46 413.8,-52 407.8,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="376" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ids 4 and 5</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M376,-84.44C376,-77.41 376,-69.21 376,-61.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="378.8,-61.73 376,-53.73 373.2,-61.73 378.8,-61.73"/>
+</g>
+</g>
+</svg>
