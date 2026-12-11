@@ -105,7 +105,7 @@ make seed
 
 Before writing the store, one change to every store method, service method and interface: they all take a `context.Context` first, and they all return an `error`.
 
-Why the context? Look at what happens without it. A customer opens the menu on a bad connection and gives up after 3 seconds. Your handler is still waiting on the database, and will be for as long as the query takes, holding a connection the next customer needs. With the context, the moment the client goes away, `r.Context()` is **cancelled**, pgx notices, tells Postgres to stop the query, and the connection goes back to the pool. [[backend/frameworks/net-http/04-who-can-do-what/030-security-2|Security 2]] adds a deadline to every request, and the same context carries it into every query, with no extra code.
+Why the context? Look at what happens without it. A customer opens the menu on a bad connection and gives up after 3 seconds. Your handler is still waiting on the database, and will be for as long as the query takes, holding a connection the next customer needs. With the context, the moment the client goes away, `r.Context()` is **cancelled**, pgx notices, tells Postgres to stop the query, and the connection goes back to the pool. [[backend/frameworks/net-http/04-who-can-do-what/031-security-2|Security 2]] adds a deadline to every request, and the same context carries it into every query, with no extra code.
 
 Why the error? Because a database can fail in ways memory couldn't: the network drops, Postgres restarts, a query times out. Every call to it can fail, so every call returns an error.
 

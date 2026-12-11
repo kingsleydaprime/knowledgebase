@@ -489,7 +489,7 @@ Each program now reads its settings safely, says honestly whether it's ready, an
 <!-- bite: 9252b5b1-b4d0-468f-8012-a418a0c097fa -->
 
 - [[backend/frameworks/axum/08-production/087-production-config-and-docker-2|Next: Docker]]
-- [[backend/frameworks/net-http/08-production/084-production-config-and-docker-1|The same lesson in net/http]] — `errors.Join` for settings, and a `Secret` type with `LogValue`
+- [[backend/frameworks/net-http/08-production/085-production-config-and-docker-1|The same lesson in net/http]] — `errors.Join` for settings, and a `Secret` type with `LogValue`
 - [[backend/frameworks/axum/04-who-can-do-what/029-security-1|Security]] — the settings this lesson now reads in one place
 
 ## About this lesson

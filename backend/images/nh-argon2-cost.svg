@@ -1,0 +1,25 @@
+<svg role="img" width="524pt" height="133pt"
+ viewBox="0.00 0.00 524.00 133.00" xmlns="http://www.w3.org/2000/svg">
+<title>Why OWASP's 19 MiB and not the paper's 64 MiB: twenty customers logging in at once use 380 MiB at 19 MiB each, but 1,280 MiB (about 1.3 GB) at 64 MiB each — the whole of a small server, spent on logins alone. Both are far too slow and memory-hungry for an attacker guessing at scale</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 114.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-114.58 506,-114.58 506,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#16a34a" points="8,-8 8,-88.58 228,-88.58 228,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="118" y="-71.28" font-family="{FONT}" font-size="14.00">19 MiB per login (OWASP floor)</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="236,-8 236,-88.58 480,-88.58 480,-8 236,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="358" y="-71.28" font-family="{FONT}" font-size="14.00">64 MiB per login (the paper)</text>
+</g>
+<g id="node1" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M169.8,-53.08C169.8,-53.08 64.2,-53.08 64.2,-53.08 58.2,-53.08 52.2,-47.08 52.2,-41.08 52.2,-41.08 52.2,-28 52.2,-28 52.2,-22 58.2,-16 64.2,-16 64.2,-16 169.8,-16 169.8,-16 175.8,-16 181.8,-22 181.8,-28 181.8,-28 181.8,-41.08 181.8,-41.08 181.8,-47.08 175.8,-53.08 169.8,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">20 logins at once</text>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">19 x 20 = 380 MiB</text>
+</g>
+<g id="node2" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M460.3,-53.08C460.3,-53.08 255.7,-53.08 255.7,-53.08 249.7,-53.08 243.7,-47.08 243.7,-41.08 243.7,-41.08 243.7,-28 243.7,-28 243.7,-22 249.7,-16 255.7,-16 255.7,-16 460.3,-16 460.3,-16 466.3,-16 472.3,-22 472.3,-28 472.3,-28 472.3,-41.08 472.3,-41.08 472.3,-47.08 466.3,-53.08 460.3,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="358" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">20 logins at once</text>
+<text xml:space="preserve" text-anchor="middle" x="358" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">64 x 20 = 1280 MiB (about 1.3 GB)</text>
+</g>
+</g>
+</svg>

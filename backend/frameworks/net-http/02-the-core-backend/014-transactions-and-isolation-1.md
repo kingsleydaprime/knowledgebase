@@ -244,7 +244,7 @@ type QuantityChange struct {
 mux.Handle("PATCH /orders/{id}", httpx.HandlerFunc(h.change))
 ```
 
-`h.change` is the same shape as `restock`: `PathID`, `Decode[QuantityChange]`, the service, `WriteData` with 200. `WriteError` already maps the kinds: `ErrOrderNotFound` is 404, `ErrOrderNotPending` is 409, and `ErrNotEnoughPortions` is 422. Who may edit which order comes in [[backend/frameworks/net-http/04-who-can-do-what/027-authorization-1|Authorization 1]]; for now anyone with the order's id can.
+`h.change` is the same shape as `restock`: `PathID`, `Decode[QuantityChange]`, the service, `WriteData` with 200. `WriteError` already maps the kinds: `ErrOrderNotFound` is 404, `ErrOrderNotPending` is 409, and `ErrNotEnoughPortions` is 422. Who may edit which order comes in [[backend/frameworks/net-http/04-who-can-do-what/028-authorization-1|Authorization 1]]; for now anyone with the order's id can.
 
 ## Seeing the order edit with a lock
 <!-- bite: 17521e07-75ec-483f-a99b-6dad8036dbec -->

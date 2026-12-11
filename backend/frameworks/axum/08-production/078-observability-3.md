@@ -459,7 +459,7 @@ Mama Put can be seen from outside now: lines to search, a trace for each action 
 <!-- bite: 9ba18155-38df-461f-9353-aa688eff8cf3 -->
 
 - [[backend/frameworks/axum/08-production/079-async-pitfalls-in-production|Next: Async Pitfalls in Production]]
-- [[backend/frameworks/net-http/08-production/074-observability-1|The same topic in net/http]] — `client_golang`, and `testutil` for metrics tests
+- [[backend/frameworks/net-http/08-production/075-observability-1|The same topic in net/http]] — `client_golang`, and `testutil` for metrics tests
 - [[backend/frameworks/axum/03-designing-the-api-properly/020-versioning-1|Versioning]] — the v1 counter this makes real
 
 ## About this lesson

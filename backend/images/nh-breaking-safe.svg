@@ -1,0 +1,55 @@
+<svg role="img" width="2046pt" height="132pt"
+ viewBox="0.00 0.00 2046.00 132.00" xmlns="http://www.w3.org/2000/svg">
+<title>Safe changes stay in the same version; breaking changes need a new version. Adding optional things is safe because tolerant clients ignore what they do not know</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 113.5)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-113.5 2028,-113.5 2028,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#16a34a" points="8,-8 8,-87.5 727,-87.5 727,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="367.5" y="-70.2" font-family="{FONT}" font-size="14.00">safe, same version</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="736,-8 736,-87.5 2002,-87.5 2002,-8 736,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="1369" y="-70.2" font-family="{FONT}" font-size="14.00">breaking, new version</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M93.92,-52C93.92,-52 28.08,-52 28.08,-52 22.08,-52 16.08,-46 16.08,-40 16.08,-40 16.08,-28 16.08,-28 16.08,-22 22.08,-16 28.08,-16 28.08,-16 93.92,-16 93.92,-16 99.92,-16 105.92,-22 105.92,-28 105.92,-28 105.92,-40 105.92,-40 105.92,-46 99.92,-52 93.92,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="61" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">add a route</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M320.8,-52C320.8,-52 143.2,-52 143.2,-52 137.2,-52 131.2,-46 131.2,-40 131.2,-40 131.2,-28 131.2,-28 131.2,-22 137.2,-16 143.2,-16 143.2,-16 320.8,-16 320.8,-16 326.8,-16 332.8,-22 332.8,-28 332.8,-28 332.8,-40 332.8,-40 332.8,-46 326.8,-52 320.8,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="232" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">add an optional response field</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M523.8,-52C523.8,-52 370.2,-52 370.2,-52 364.2,-52 358.2,-46 358.2,-40 358.2,-40 358.2,-28 358.2,-28 358.2,-22 364.2,-16 370.2,-16 370.2,-16 523.8,-16 523.8,-16 529.8,-16 535.8,-22 535.8,-28 535.8,-28 535.8,-40 535.8,-40 535.8,-46 529.8,-52 523.8,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="447" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">add an optional parameter</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M707.05,-52C707.05,-52 572.95,-52 572.95,-52 566.95,-52 560.95,-46 560.95,-40 560.95,-40 560.95,-28 560.95,-28 560.95,-22 566.95,-16 572.95,-16 572.95,-16 707.05,-16 707.05,-16 713.05,-16 719.05,-22 719.05,-28 719.05,-28 719.05,-40 719.05,-40 719.05,-46 713.05,-52 707.05,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="640" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">loosen a validation rule</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M900.3,-52C900.3,-52 755.7,-52 755.7,-52 749.7,-52 743.7,-46 743.7,-40 743.7,-40 743.7,-28 743.7,-28 743.7,-22 749.7,-16 755.7,-16 755.7,-16 900.3,-16 900.3,-16 906.3,-16 912.3,-22 912.3,-28 912.3,-28 912.3,-40 912.3,-40 912.3,-46 906.3,-52 900.3,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="828" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">remove or rename a field</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1102.42,-52C1102.42,-52 949.58,-52 949.58,-52 943.58,-52 937.58,-46 937.58,-40 937.58,-40 937.58,-28 937.58,-28 937.58,-22 943.58,-16 949.58,-16 949.58,-16 1102.42,-16 1102.42,-16 1108.42,-16 1114.42,-22 1114.42,-28 1114.42,-28 1114.42,-40 1114.42,-40 1114.42,-46 1108.42,-52 1102.42,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="1026" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">change a type or meaning</text>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1306.92,-52C1306.92,-52 1151.08,-52 1151.08,-52 1145.08,-52 1139.08,-46 1139.08,-40 1139.08,-40 1139.08,-28 1139.08,-28 1139.08,-22 1145.08,-16 1151.08,-16 1151.08,-16 1306.92,-16 1306.92,-16 1312.92,-16 1318.92,-22 1318.92,-28 1318.92,-28 1318.92,-40 1318.92,-40 1318.92,-46 1312.92,-52 1306.92,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="1229" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">optional becomes required</text>
+</g>
+<g id="node8" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1453.67,-52C1453.67,-52 1356.33,-52 1356.33,-52 1350.33,-52 1344.33,-46 1344.33,-40 1344.33,-40 1344.33,-28 1344.33,-28 1344.33,-22 1350.33,-16 1356.33,-16 1356.33,-16 1453.67,-16 1453.67,-16 1459.67,-16 1465.67,-22 1465.67,-28 1465.67,-28 1465.67,-40 1465.67,-40 1465.67,-46 1459.67,-52 1453.67,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="1405" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">tighten validation</text>
+</g>
+<g id="node9" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1753.55,-52C1753.55,-52 1502.45,-52 1502.45,-52 1496.45,-52 1490.45,-46 1490.45,-40 1490.45,-40 1490.45,-28 1490.45,-28 1490.45,-22 1496.45,-16 1502.45,-16 1502.45,-16 1753.55,-16 1753.55,-16 1759.55,-16 1765.55,-22 1765.55,-28 1765.55,-28 1765.55,-40 1765.55,-40 1765.55,-46 1759.55,-52 1753.55,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="1628" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">change status, error codes or the envelope</text>
+</g>
+<g id="node10" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1981.55,-52C1981.55,-52 1802.45,-52 1802.45,-52 1796.45,-52 1790.45,-46 1790.45,-40 1790.45,-40 1790.45,-28 1790.45,-28 1790.45,-22 1796.45,-16 1802.45,-16 1802.45,-16 1981.55,-16 1981.55,-16 1987.55,-16 1993.55,-22 1993.55,-28 1993.55,-28 1993.55,-40 1993.55,-40 1993.55,-46 1987.55,-52 1981.55,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="1892" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">change a filter or sort meaning</text>
+</g>
+</g>
+</svg>

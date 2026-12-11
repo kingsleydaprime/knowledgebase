@@ -1,0 +1,41 @@
+<svg role="img" width="407pt" height="238pt"
+ viewBox="0.00 0.00 407.00 238.00" xmlns="http://www.w3.org/2000/svg">
+<title>One set of store tests, run twice: against the fake in-memory store (every HTTP test uses it) and against real Postgres (integration). A fake kinder than the real store — say email comparison with == instead of lower(email) — fails the same test the real store passes, so tests cannot describe an app that does not exist</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 220.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-220.24 388.73,-220.24 388.73,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M299.1,-202.24C299.1,-202.24 129.75,-202.24 129.75,-202.24 123.75,-202.24 117.75,-196.24 117.75,-190.24 117.75,-190.24 117.75,-163.66 117.75,-163.66 117.75,-157.66 123.75,-151.66 129.75,-151.66 129.75,-151.66 299.1,-151.66 299.1,-151.66 305.1,-151.66 311.1,-157.66 311.1,-163.66 311.1,-163.66 311.1,-190.24 311.1,-190.24 311.1,-196.24 305.1,-202.24 299.1,-202.24"/>
+<text xml:space="preserve" text-anchor="middle" x="214.43" y="-184.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">authtest store tests</text>
+<text xml:space="preserve" text-anchor="middle" x="214.43" y="-171.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">create, find, duplicate email...</text>
+<text xml:space="preserve" text-anchor="middle" x="214.43" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">20 goroutines, one winner</text>
+</g>
+<g id="node2" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M189.23,-119.66C189.23,-119.66 71.62,-119.66 71.62,-119.66 65.62,-119.66 59.63,-113.66 59.63,-107.66 59.63,-107.66 59.63,-94.58 59.63,-94.58 59.63,-88.58 65.63,-82.58 71.63,-82.58 71.63,-82.58 189.23,-82.58 189.23,-82.58 195.23,-82.58 201.23,-88.58 201.23,-94.58 201.23,-94.58 201.23,-107.66 201.23,-107.66 201.23,-113.66 195.23,-119.66 189.23,-119.66"/>
+<text xml:space="preserve" text-anchor="middle" x="130.43" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">MemoryUsers (fake)</text>
+<text xml:space="preserve" text-anchor="middle" x="130.43" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">map + mutex</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M186.45,-151.37C177.34,-143.36 167.23,-134.47 158.14,-126.48"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="160.09,-124.47 152.24,-121.29 156.4,-128.68 160.09,-124.47"/>
+</g>
+<g id="node3" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M358.73,-119.66C358.73,-119.66 238.12,-119.66 238.12,-119.66 232.12,-119.66 226.12,-113.66 226.12,-107.66 226.12,-107.66 226.12,-94.58 226.12,-94.58 226.12,-88.58 232.12,-82.58 238.12,-82.58 238.12,-82.58 358.73,-82.58 358.73,-82.58 364.73,-82.58 370.73,-88.58 370.73,-94.58 370.73,-94.58 370.73,-107.66 370.73,-107.66 370.73,-113.66 364.73,-119.66 358.73,-119.66"/>
+<text xml:space="preserve" text-anchor="middle" x="298.43" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PostgresUsers (real)</text>
+<text xml:space="preserve" text-anchor="middle" x="298.43" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">integration build tag</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M242.4,-151.37C251.51,-143.36 261.62,-134.47 270.71,-126.48"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="272.45,-128.68 276.61,-121.29 268.76,-124.47 272.45,-128.68"/>
+</g>
+<g id="node4" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M248.85,-50.58C248.85,-50.58 12,-50.58 12,-50.58 6,-50.58 0,-44.58 0,-38.58 0,-38.58 0,-12 0,-12 0,-6 6,0 12,0 12,0 248.85,0 248.85,0 254.85,0 260.85,-6 260.85,-12 260.85,-12 260.85,-38.58 260.85,-38.58 260.85,-44.58 254.85,-50.58 248.85,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="130.43" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">fake compares email with ==</text>
+<text xml:space="preserve" text-anchor="middle" x="130.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">&#39;email taken whatever its case&#39; fails here,</text>
+<text xml:space="preserve" text-anchor="middle" x="130.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">passes on Postgres</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#dc2626" stroke-dasharray="5,2" d="M130.43,-82.25C130.43,-75.65 130.43,-67.93 130.43,-60.37"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="133.23,-60.48 130.43,-52.48 127.63,-60.48 133.23,-60.48"/>
+</g>
+</g>
+</svg>

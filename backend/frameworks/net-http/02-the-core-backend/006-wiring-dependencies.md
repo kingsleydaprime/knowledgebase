@@ -145,7 +145,7 @@ Put `ErrShopClosed` with the other errors in `orders.go`, and add `"errors"`, `"
 
 Why `.In(s.lagos)`? Because the server might not be in Lagos. Most cloud servers run on **UTC**, an hour behind Lagos. Without it, Mama's shop would open at 8am Lagos time and close at 10pm. Time zones are a dependency of your rules too.
 
-`time.LoadLocation` reads the time zone rules from the operating system. Tiny Docker images ([[backend/frameworks/net-http/08-production/085-production-config-and-docker-2|Production Config and Docker 2]]) don't have them, so it would fail there. Adding one import anywhere in the program puts a copy of the rules inside your program instead:
+`time.LoadLocation` reads the time zone rules from the operating system. Tiny Docker images ([[backend/frameworks/net-http/08-production/086-production-config-and-docker-2|Production Config and Docker 2]]) don't have them, so it would fail there. Adding one import anywhere in the program puts a copy of the rules inside your program instead:
 
 ```go
 import _ "time/tzdata"
@@ -183,7 +183,7 @@ Nothing else in the service changes. `*MemoryStore` already has those five metho
 
 Now the composition root. Two steps.
 
-**First, the app itself becomes a function.** Tests in [[backend/frameworks/net-http/04-who-can-do-what/033-testing-1|Testing 1]] will want to build the whole HTTP app, with fakes, without starting a real server. So the mux and middleware move into `internal/app/app.go`:
+**First, the app itself becomes a function.** Tests in [[backend/frameworks/net-http/04-who-can-do-what/034-testing-1|Testing 1]] will want to build the whole HTTP app, with fakes, without starting a real server. So the mux and middleware move into `internal/app/app.go`:
 
 ```go
 package app

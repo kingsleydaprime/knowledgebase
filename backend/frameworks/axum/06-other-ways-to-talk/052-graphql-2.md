@@ -325,7 +325,7 @@ Both are for clients on the other side of the internet. Next, a different kind o
 <!-- bite: 09f7d063-d561-4a30-9043-b88f160e99a5 -->
 
 - [[backend/frameworks/axum/06-other-ways-to-talk/053-grpc-1|Next: gRPC]]
-- [[backend/frameworks/net-http/06-other-ways-to-talk/051-graphql-1|The same lesson in net/http]] — schema-first with gqlgen, and the binding traps that brings
+- [[backend/frameworks/net-http/06-other-ways-to-talk/052-graphql-1|The same lesson in net/http]] — schema-first with gqlgen, and the binding traps that brings
 - [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|State and Dependency Injection]] — why a counting store slots straight in
 - [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Listing]] — the cursors GraphQL's connections build on
 

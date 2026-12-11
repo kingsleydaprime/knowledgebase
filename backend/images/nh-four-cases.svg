@@ -1,0 +1,50 @@
+<svg role="img" width="739pt" height="156pt"
+ viewBox="0.00 0.00 739.00 156.00" xmlns="http://www.w3.org/2000/svg">
+<title>The middleware's four cases for a key: new (claim, run, store, send), done (replay the stored answer), still in progress (409 request-in-progress with Retry-After), and seen with a different body (422, a client bug — never guess). A key stuck in progress for over a minute with the same body can be taken over, because nothing legitimate runs that long (WriteTimeout is 30 seconds)</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 137.66)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-137.66 720.98,-137.66 720.98,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M409.48,-119.66C409.48,-119.66 268.62,-119.66 268.62,-119.66 262.62,-119.66 256.62,-113.66 256.62,-107.66 256.62,-107.66 256.62,-94.58 256.62,-94.58 256.62,-88.58 262.62,-82.58 268.62,-82.58 268.62,-82.58 409.48,-82.58 409.48,-82.58 415.48,-82.58 421.48,-88.58 421.48,-94.58 421.48,-94.58 421.48,-107.66 421.48,-107.66 421.48,-113.66 415.48,-119.66 409.48,-119.66"/>
+<text xml:space="preserve" text-anchor="middle" x="339.05" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">request with</text>
+<text xml:space="preserve" text-anchor="middle" x="339.05" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(user, Idempotency&#45;Key)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M122.1,-50.58C122.1,-50.58 12,-50.58 12,-50.58 6,-50.58 0,-44.58 0,-38.58 0,-38.58 0,-12 0,-12 0,-6 6,0 12,0 12,0 122.1,0 122.1,0 128.1,0 134.1,-6 134.1,-12 134.1,-12 134.1,-38.58 134.1,-38.58 134.1,-44.58 128.1,-50.58 122.1,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="67.05" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">new key</text>
+<text xml:space="preserve" text-anchor="middle" x="67.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">claim, run handler,</text>
+<text xml:space="preserve" text-anchor="middle" x="67.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">store answer, send</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M265.92,-82.02C230.01,-72.94 186.16,-61.56 147.05,-50.58 145.91,-50.26 144.76,-49.94 143.61,-49.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="144.56,-46.97 136.1,-47.45 143.01,-52.35 144.56,-46.97"/>
+</g>
+<g id="node3" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M324.85,-50.58C324.85,-50.58 171.25,-50.58 171.25,-50.58 165.25,-50.58 159.25,-44.58 159.25,-38.58 159.25,-38.58 159.25,-12 159.25,-12 159.25,-6 165.25,0 171.25,0 171.25,0 324.85,0 324.85,0 330.85,0 336.85,-6 336.85,-12 336.85,-12 336.85,-38.58 336.85,-38.58 336.85,-44.58 330.85,-50.58 324.85,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="248.05" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">done</text>
+<text xml:space="preserve" text-anchor="middle" x="248.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">replay stored answer</text>
+<text xml:space="preserve" text-anchor="middle" x="248.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Idempotent&#45;Replayed: true</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M317.02,-82.25C307.62,-74.62 296.38,-65.5 285.72,-56.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="287.62,-54.79 279.65,-51.92 284.09,-59.14 287.62,-54.79"/>
+</g>
+<g id="node4" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M486.23,-43.83C486.23,-43.83 373.88,-43.83 373.88,-43.83 367.88,-43.83 361.88,-37.83 361.88,-31.83 361.88,-31.83 361.88,-18.75 361.88,-18.75 361.88,-12.75 367.88,-6.75 373.88,-6.75 373.88,-6.75 486.23,-6.75 486.23,-6.75 492.23,-6.75 498.23,-12.75 498.23,-18.75 498.23,-18.75 498.23,-31.83 498.23,-31.83 498.23,-37.83 492.23,-43.83 486.23,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="430.05" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">in progress</text>
+<text xml:space="preserve" text-anchor="middle" x="430.05" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">409 + Retry&#45;After: 2</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M361.08,-82.25C372.95,-72.62 387.76,-60.6 400.61,-50.18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="402.29,-52.42 406.73,-45.21 398.76,-48.07 402.29,-52.42"/>
+</g>
+<g id="node5" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M690.97,-43.83C690.97,-43.83 535.12,-43.83 535.12,-43.83 529.12,-43.83 523.12,-37.83 523.12,-31.83 523.12,-31.83 523.12,-18.75 523.12,-18.75 523.12,-12.75 529.12,-6.75 535.12,-6.75 535.12,-6.75 690.97,-6.75 690.97,-6.75 696.97,-6.75 702.97,-12.75 702.97,-18.75 702.97,-18.75 702.97,-31.83 702.97,-31.83 702.97,-37.83 696.97,-43.83 690.97,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="613.05" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">same key, different body</text>
+<text xml:space="preserve" text-anchor="middle" x="613.05" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">422 — refuse, never guess</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M406.43,-81.96C445.91,-71.33 495.89,-57.86 536.81,-46.83"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="537.47,-49.55 544.47,-44.77 536.02,-44.15 537.47,-49.55"/>
+</g>
+</g>
+</svg>

@@ -384,7 +384,7 @@ Notifications now calls the API like a good neighbour: it never waits long, retr
 <!-- bite: 7e42e5f9-0f41-4f8e-94cd-d668aef223b4 -->
 
 - [[backend/frameworks/axum/07-more-than-one-service/070-calling-services-safely-3|Next: Calling Services Safely 2: Who's Calling?]]
-- [[backend/frameworks/net-http/07-more-than-one-service/066-calling-services-safely-1|The same topic in net/http]] — gobreaker, and a deadline that travels in `context.Context`
+- [[backend/frameworks/net-http/07-more-than-one-service/067-calling-services-safely-1|The same topic in net/http]] — gobreaker, and a deadline that travels in `context.Context`
 - [[backend/frameworks/axum/06-other-ways-to-talk/053-grpc-1|gRPC]] — deadlines sent with the call, and tonic's `Cancelled`
 - [[backend/frameworks/axum/05-what-real-products-need/043-caching-1|Caching]] — the `Drop` guard trick, first time round
 

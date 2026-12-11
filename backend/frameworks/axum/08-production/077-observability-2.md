@@ -422,7 +422,7 @@ Ada's question now has an answer in seconds: one id, every program, every step. 
 <!-- bite: 7124425d-c152-4359-a7f9-b27828fde7d0 -->
 
 - [[backend/frameworks/axum/08-production/078-observability-3|Next: Observability 3: Metrics and Alerts]]
-- [[backend/frameworks/net-http/08-production/074-observability-1|The same topic in net/http]] — `otelhttp` and `otelgrpc` do the HTTP and gRPC ends by themselves
+- [[backend/frameworks/net-http/08-production/075-observability-1|The same topic in net/http]] — `otelhttp` and `otelgrpc` do the HTTP and gRPC ends by themselves
 - [[backend/frameworks/axum/07-more-than-one-service/063-splitting-out-a-microservice-2|Splitting Out a Microservice 2]] — the outbox the trace now travels through
 
 ## About this lesson

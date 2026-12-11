@@ -295,7 +295,7 @@ But everything so far has trusted the network. Any website can make a visitor's 
 <!-- bite: 42758f59-2e9f-4140-b07f-6339739c97ec -->
 
 - [[backend/frameworks/axum/04-who-can-do-what/029-security-1|Next: Security]]
-- [[backend/frameworks/net-http/04-who-can-do-what/027-authorization-1|The same lesson in net/http]] — a policy map, middleware for routes, and checks in the service
+- [[backend/frameworks/net-http/04-who-can-do-what/028-authorization-1|The same lesson in net/http]] — a policy map, middleware for routes, and checks in the service
 - [[backend/07-auth/index|Authentication and Authorization]] — roles, ownership and the 401/403/404 question
 - [[backend/frameworks/axum/03-designing-the-api-properly/020-versioning-1|Versioning]] — the version traits this lesson extends
 

@@ -32,7 +32,7 @@ Get the packages right and the rest of the app has somewhere obvious to go. In t
 ## Where we stopped
 <!-- bite: d46f07c4-b859-4d3a-a3df-c1365eef2658 -->
 
-Everything is in package `main`, in two files. `main.go` holds types, the store, the routes, the rules (like "a dish must be available to order") and the start-up code. It works. But try to answer "where is the rule about order quantities?" and you're scrolling. And there's no line between HTTP code and Mama's rules: the check that a dish is available sits inside a handler, so the background jobs in [[backend/frameworks/net-http/05-what-real-products-need/038-background-jobs-1|Background Jobs and Queues 1]], which have no HTTP request, can't use it.
+Everything is in package `main`, in two files. `main.go` holds types, the store, the routes, the rules (like "a dish must be available to order") and the start-up code. It works. But try to answer "where is the rule about order quantities?" and you're scrolling. And there's no line between HTTP code and Mama's rules: the check that a dish is available sits inside a handler, so the background jobs in [[backend/frameworks/net-http/05-what-real-products-need/039-background-jobs-1|Background Jobs and Queues 1]], which have no HTTP request, can't use it.
 
 ## Think of it like this
 <!-- bite: 0954199d-396c-42b5-951e-dd98100c0efa -->
@@ -85,7 +85,7 @@ Each folder in it is there for a reason, and every arrow between them points one
 
 ![Imports point one way: cmd/api imports orders, menu and httpx; orders imports menu because placing an order needs the menu; both features import httpx; httpx imports nothing of ours; menu importing orders would be an import cycle and fails to build](../../../images/nh-packages.svg)
 
-**`cmd/api/`** holds the program. In Go, every folder with `package main` builds into its own program, and by habit those folders sit under `cmd/`. Right now there's one, the API. Data with PostgreSQL 1 adds `cmd/migrate`, and [[backend/frameworks/net-http/07-more-than-one-service/060-splitting-out-a-microservice-1|Splitting Out a Microservice 1]] adds `cmd/notifications`, the second service. They'll all live in this one module and share the code in `internal/`.
+**`cmd/api/`** holds the program. In Go, every folder with `package main` builds into its own program, and by habit those folders sit under `cmd/`. Right now there's one, the API. Data with PostgreSQL 1 adds `cmd/migrate`, and [[backend/frameworks/net-http/07-more-than-one-service/061-splitting-out-a-microservice-1|Splitting Out a Microservice 1]] adds `cmd/notifications`, the second service. They'll all live in this one module and share the code in `internal/`.
 
 **`internal/`** is special to the Go compiler. A package inside a folder called `internal` can only be imported by code in the folder that contains `internal`, here the whole `mama-put` module. Someone else's project can't import `mamaput/internal/menu`, even if they wanted to. That means you can change anything in there without breaking anyone outside. Almost all of an app's code belongs in `internal/`.
 
@@ -305,7 +305,7 @@ func (s *Service) Remove(id string) error {
 
 Add `import "slices"` at the top.
 
-Read through it and look for anything about HTTP. There's none: no `http.ResponseWriter`, no status codes, no JSON. The service takes plain Go values and returns plain Go values and errors. That's the point. A background job, a test, a command-line tool or the GraphQL API in [[backend/frameworks/net-http/06-other-ways-to-talk/051-graphql-1|GraphQL 1]] can all call `Service.Add`, and the rule "a dish needs a positive price" holds for all of them.
+Read through it and look for anything about HTTP. There's none: no `http.ResponseWriter`, no status codes, no JSON. The service takes plain Go values and returns plain Go values and errors. That's the point. A background job, a test, a command-line tool or the GraphQL API in [[backend/frameworks/net-http/06-other-ways-to-talk/052-graphql-1|GraphQL 1]] can all call `Service.Add`, and the rule "a dish needs a positive price" holds for all of them.
 
 The functions follow the Go pattern for anything that can fail: return the result **and** an `error`. When it worked, the error is `nil`. When it didn't, the result is an empty value you mustn't use, and the error says why.
 

@@ -491,7 +491,7 @@ That finishes the fifth stretch of this subject: REST, GraphQL, gRPC and MCP, fo
 <!-- bite: af0af45a-4e4e-425b-a8a2-94f97ea64bd9 -->
 
 - [[backend/frameworks/axum/07-more-than-one-service/062-splitting-out-a-microservice-1|Next: Splitting Out a Microservice 1: Should You, and Where the Line Goes]]
-- [[backend/frameworks/net-http/06-other-ways-to-talk/057-mcp-in-production-1|The same topic in net/http]] — keyfunc for the keys, the SDK's bearer middleware, and quotes in Redis
+- [[backend/frameworks/net-http/06-other-ways-to-talk/058-mcp-in-production-1|The same topic in net/http]] — keyfunc for the keys, the SDK's bearer middleware, and quotes in Redis
 - [[backend/frameworks/axum/06-other-ways-to-talk/057-mcp-in-production-1|MCP in Production 1: Logging In]] — where the topic starts
 - [[backend/frameworks/axum/04-who-can-do-what/033-testing-1|Testing]] — `TestApp` and `#[sqlx::test]`
 

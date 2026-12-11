@@ -291,7 +291,7 @@ There's a line now: two crates that can't reach into each other, and two databas
 <!-- bite: c911581a-8af7-4832-8c46-2599789c8aeb -->
 
 - [[backend/frameworks/axum/07-more-than-one-service/063-splitting-out-a-microservice-2|Next: Splitting Out a Microservice 2: Events and the Outbox]]
-- [[backend/frameworks/net-http/07-more-than-one-service/060-splitting-out-a-microservice-1|The same topic in net/http]] — one Go module, and an import test with `go list -deps`
+- [[backend/frameworks/net-http/07-more-than-one-service/061-splitting-out-a-microservice-1|The same topic in net/http]] — one Go module, and an import test with `go list -deps`
 - [[backend/frameworks/axum/02-the-core-backend/005-structuring-an-axum-service|Structuring an Axum Service]] — the one-way rule this makes into a crate boundary
 
 ## About this lesson

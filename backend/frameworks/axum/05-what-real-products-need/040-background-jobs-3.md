@@ -328,7 +328,7 @@ One worry is left at lunchtime: the menu. Every phone opens the app and asks for
 <!-- bite: f127566a-8118-4873-9683-e1c1677606dd -->
 
 - [[backend/frameworks/axum/05-what-real-products-need/043-caching-1|Next: Caching]]
-- [[backend/frameworks/net-http/05-what-real-products-need/038-background-jobs-1|The same lesson in net/http]] — jobs in Redis with asynq, and the sweeper that needs
+- [[backend/frameworks/net-http/05-what-real-products-need/039-background-jobs-1|The same lesson in net/http]] — jobs in Redis with asynq, and the sweeper that needs
 - [[backend/frameworks/axum/05-what-real-products-need/035-payments-and-webhooks-1|Payments and Webhooks]] — the hand-made queue this lesson starts from
 - [[backend/frameworks/axum/02-the-core-backend/004-middleware|Middleware]] — Tower layers, and why their order matters
 

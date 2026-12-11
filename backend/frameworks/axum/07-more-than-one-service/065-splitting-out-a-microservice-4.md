@@ -596,7 +596,7 @@ But look at `GrpcApi::contact`: notifications calls the API, and the API might b
 <!-- bite: c43eb9e8-bb2e-4660-8c4f-c6142c4e51ab -->
 
 - [[backend/frameworks/axum/07-more-than-one-service/068-calling-services-safely-1|Next: Calling Services Safely 1: Deadlines, Retries and the Breaker]]
-- [[backend/frameworks/net-http/07-more-than-one-service/060-splitting-out-a-microservice-1|The same topic in net/http]] — one Go module, and a hand-written consumer
+- [[backend/frameworks/net-http/07-more-than-one-service/061-splitting-out-a-microservice-1|The same topic in net/http]] — one Go module, and a hand-written consumer
 - [[backend/frameworks/axum/06-other-ways-to-talk/053-grpc-1|gRPC]] — the contract notifications calls the API through
 - [[backend/frameworks/axum/04-who-can-do-what/033-testing-1|Testing]] — fakes behind traits, and `#[sqlx::test]`
 

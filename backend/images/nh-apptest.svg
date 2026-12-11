@@ -1,0 +1,41 @@
+<svg role="img" width="379pt" height="237pt"
+ viewBox="0.00 0.00 379.00 237.00" xmlns="http://www.w3.org/2000/svg">
+<title>An HTTP test through the whole app with no port: apptest.New builds the real app (same app.New(Deps) as run) with in-memory stores behind the same interfaces, a test sends requests with httptest.NewRequest, and the recorder collects status, headers and body — routing, middleware order and guards all under test, nothing listening</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 218.99)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-218.99 360.85,-218.99 360.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M96.6,-194.24C96.6,-194.24 12,-194.24 12,-194.24 6,-194.24 0,-188.24 0,-182.24 0,-182.24 0,-169.16 0,-169.16 0,-163.16 6,-157.16 12,-157.16 12,-157.16 96.6,-157.16 96.6,-157.16 102.6,-157.16 108.6,-163.16 108.6,-169.16 108.6,-169.16 108.6,-182.24 108.6,-182.24 108.6,-188.24 102.6,-194.24 96.6,-194.24"/>
+<text xml:space="preserve" text-anchor="middle" x="54.3" y="-176.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">test</text>
+<text xml:space="preserve" text-anchor="middle" x="54.3" y="-163.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">apptest.New(t)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M251.98,-107.16C251.98,-107.16 40.62,-107.16 40.62,-107.16 34.62,-107.16 28.62,-101.16 28.62,-95.16 28.62,-95.16 28.62,-82.08 28.62,-82.08 28.62,-76.08 34.62,-70.08 40.62,-70.08 40.62,-70.08 251.98,-70.08 251.98,-70.08 257.98,-70.08 263.98,-76.08 263.98,-82.08 263.98,-82.08 263.98,-95.16 263.98,-95.16 263.98,-101.16 257.98,-107.16 251.98,-107.16"/>
+<text xml:space="preserve" text-anchor="middle" x="146.3" y="-89.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the real app: app.New(Deps)</text>
+<text xml:space="preserve" text-anchor="middle" x="146.3" y="-76.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Authenticate, RequireUser, handlers</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M73.81,-156.66C87.23,-144.25 105.21,-127.62 119.9,-114.03"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="121.73,-116.15 125.71,-108.66 117.93,-112.04 121.73,-116.15"/>
+</g>
+<g id="node4" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M208.48,-37.08C208.48,-37.08 84.12,-37.08 84.12,-37.08 78.12,-37.08 72.13,-31.08 72.13,-25.08 72.13,-25.08 72.13,-12 72.13,-12 72.13,-6 78.13,0 84.13,0 84.13,0 208.48,0 208.48,0 214.48,0 220.48,-6 220.48,-12 220.48,-12 220.48,-25.08 220.48,-25.08 220.48,-31.08 214.48,-37.08 208.48,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="146.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">httptest.Recorder</text>
+<text xml:space="preserve" text-anchor="middle" x="146.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">status, headers, body</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M146.3,-69.73C146.3,-62.75 146.3,-54.59 146.3,-46.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="149.1,-47.06 146.3,-39.06 143.5,-47.06 149.1,-47.06"/>
+</g>
+<g id="node3" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M330.85,-200.99C330.85,-200.99 145.75,-200.99 145.75,-200.99 139.75,-200.99 133.75,-194.99 133.75,-188.99 133.75,-188.99 133.75,-162.41 133.75,-162.41 133.75,-156.41 139.75,-150.41 145.75,-150.41 145.75,-150.41 330.85,-150.41 330.85,-150.41 336.85,-150.41 342.85,-156.41 342.85,-162.41 342.85,-162.41 342.85,-188.99 342.85,-188.99 342.85,-194.99 336.85,-200.99 330.85,-200.99"/>
+<text xml:space="preserve" text-anchor="middle" x="238.3" y="-183.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">in&#45;memory stores</text>
+<text xml:space="preserve" text-anchor="middle" x="238.3" y="-170.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">MemoryUsers, MemoryOrders...</text>
+<text xml:space="preserve" text-anchor="middle" x="238.3" y="-156.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">map + mutex, same interfaces</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M211.69,-150.09C199.45,-138.77 184.96,-125.37 172.74,-114.07"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="174.72,-112.09 166.95,-108.71 170.92,-116.2 174.72,-112.09"/>
+<text xml:space="preserve" text-anchor="middle" x="242.18" y="-123.96" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">behind the interfaces</text>
+</g>
+</g>
+</svg>

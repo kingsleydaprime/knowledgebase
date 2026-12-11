@@ -485,7 +485,7 @@ But every answer is still something a phone has to *ask* for. The kitchen screen
 <!-- bite: f0ba6487-23e9-4539-abeb-cafc30c69273 -->
 
 - [[backend/frameworks/axum/05-what-real-products-need/047-real-time-1|Next: Real-time Updates]]
-- [[backend/frameworks/net-http/05-what-real-products-need/043-caching-1|The same lesson in net/http]] — `singleflight`, and the cancelled-load trap Rust doesn't have
+- [[backend/frameworks/net-http/05-what-real-products-need/044-caching-1|The same lesson in net/http]] — `singleflight`, and the cancelled-load trap Rust doesn't have
 - [[backend/frameworks/axum/04-who-can-do-what/029-security-1|Security]] — the rate limit this lesson shares
 - [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Listing]] — the filters the cache keys are made from
 

@@ -277,7 +277,7 @@ That's the whole of Mama Put in Axum, from "Mama Put is open!" in lesson 1 to a 
 <!-- bite: 474988a8-a178-46ae-967e-199ebcd41539 -->
 
 - [[backend/frameworks/axum/index|Axum]] — the whole subject
-- [[backend/frameworks/net-http/08-production/091-ci-and-deployment-1|The same lesson in net/http]] — the same pipeline, for a Go module
+- [[backend/frameworks/net-http/08-production/092-ci-and-deployment-1|The same lesson in net/http]] — the same pipeline, for a Go module
 - [[backend/frameworks/axum/08-production/087-production-config-and-docker-2|Docker]] — the images this pipeline builds
 
 ## About this lesson

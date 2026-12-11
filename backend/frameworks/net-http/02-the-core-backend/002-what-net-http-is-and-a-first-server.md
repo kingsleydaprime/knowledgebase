@@ -260,7 +260,7 @@ And add `"time"` to the imports. Here is what each limit means, in the order the
 3. **`WriteTimeout`**: how long your handler and the response together may take. It must be longer than your slowest honest handler, or slow requests get cut off halfway.
 4. **`IdleTimeout`**: how long a keep-alive connection may sit doing nothing before the server closes it.
 
-`http.ListenAndServe(":8080", mux)` is a shortcut that builds an `http.Server` with all of these set to zero, which means "no limit". So from today, Mama Put API never uses the shortcut. [[backend/frameworks/net-http/04-who-can-do-what/030-security-2|Security 2]] tightens these further, and [[backend/frameworks/net-http/08-production/084-production-config-and-docker-1|Production Config and Docker 1]] adds a clean shutdown.
+`http.ListenAndServe(":8080", mux)` is a shortcut that builds an `http.Server` with all of these set to zero, which means "no limit". So from today, Mama Put API never uses the shortcut. [[backend/frameworks/net-http/04-who-can-do-what/031-security-2|Security 2]] tightens these further, and [[backend/frameworks/net-http/08-production/085-production-config-and-docker-1|Production Config and Docker 1]] adds a clean shutdown.
 
 ## The Go in this lesson
 <!-- bite: c320cd39-b873-4218-b182-a3ebe617bd9e -->

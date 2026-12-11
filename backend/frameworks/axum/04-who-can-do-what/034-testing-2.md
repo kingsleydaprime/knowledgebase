@@ -284,7 +284,7 @@ Next is Part 4, what real products need, starting with the money. Next lesson: p
 <!-- bite: 8023687a-96ca-417b-b4c5-1678305d05f0 -->
 
 - [[backend/frameworks/axum/05-what-real-products-need/035-payments-and-webhooks-1|Next: Payments and Webhooks]]
-- [[backend/frameworks/net-http/04-who-can-do-what/033-testing-1|The same lesson in net/http]] — `httptest`, a fake store, and integration tests on a real database
+- [[backend/frameworks/net-http/04-who-can-do-what/034-testing-1|The same lesson in net/http]] — `httptest`, a fake store, and integration tests on a real database
 - [[backend/15-testing-and-hardening/index|Practices]] — testing, and other habits of working software
 - [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|State and Dependency Injection]] — why the clock could be stopped at all
 

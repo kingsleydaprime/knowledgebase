@@ -74,7 +74,7 @@ func RequestIDFrom(ctx context.Context) string {
 
 What each part does:
 
-1. **It keeps an ID the caller sent, if it's safe.** When the phone app or another service already has an ID for this request, using it means one ID follows the request across every system ([[backend/frameworks/net-http/08-production/074-observability-1|Observability 1]] builds on this). "Safe" means short and plain: a client could otherwise send a 10 MB header, or text with newlines that forges extra lines in your logs.
+1. **It keeps an ID the caller sent, if it's safe.** When the phone app or another service already has an ID for this request, using it means one ID follows the request across every system ([[backend/frameworks/net-http/08-production/075-observability-1|Observability 1]] builds on this). "Safe" means short and plain: a client could otherwise send a 10 MB header, or text with newlines that forges extra lines in your logs.
 2. **Otherwise it makes one.** `crypto/rand.Text()` gives 26 random characters, like `GQ7XKZ5V2M4NA6PBRWH3JCTYDE`. Random enough that two requests never share one.
 3. **It sends it back** in the `X-Request-ID` response header, so the client can show it or log it.
 4. **It puts it in the context**, under a key whose type is `ctxKey`, which is unexported. No other package can make a key of that type, so no other package can accidentally overwrite or read our value except through `RequestIDFrom`. Always use your own unexported key type for context values.
@@ -582,7 +582,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   `ServeHTTP` only calls `WriteError` when the error isn't `nil`. With nothing written, the server finishes the response as a 200 with no body. It's a bug in the handler, and a test for every route ([[backend/frameworks/net-http/04-who-can-do-what/033-testing-1|Testing 1]]) catches it.
+   `ServeHTTP` only calls `WriteError` when the error isn't `nil`. With nothing written, the server finishes the response as a 200 with no body. It's a bug in the handler, and a test for every route ([[backend/frameworks/net-http/04-who-can-do-what/034-testing-1|Testing 1]]) catches it.
 
    </details>
 

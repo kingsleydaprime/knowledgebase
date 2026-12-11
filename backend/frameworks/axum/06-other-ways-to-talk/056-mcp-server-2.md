@@ -294,7 +294,7 @@ But everything here is public and read-only. Bayo wants to say "order me the jol
 <!-- bite: 13b20785-27de-44bf-a93c-738bba1a39e7 -->
 
 - [[backend/frameworks/axum/06-other-ways-to-talk/057-mcp-in-production-1|Next: MCP in Production 1: Logging In]]
-- [[backend/frameworks/net-http/06-other-ways-to-talk/055-mcp-server-1|The same lesson in net/http]] — the official Go SDK, and its schema checks
+- [[backend/frameworks/net-http/06-other-ways-to-talk/056-mcp-server-1|The same lesson in net/http]] — the official Go SDK, and its schema checks
 - [[backend/frameworks/axum/06-other-ways-to-talk/051-graphql-1|GraphQL]] — the same lesson about doc comments being public
 - [[backend/frameworks/axum/02-the-core-backend/009-errors-1|Errors]] — the one place errors become words for a reader
 

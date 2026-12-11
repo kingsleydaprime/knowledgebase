@@ -327,7 +327,7 @@ But knowing *who* someone is doesn't say what they *may do*. Ada is logged in, s
 <!-- bite: 04c206fd-b455-47f8-b6f8-5b1fd5a2f616 -->
 
 - [[backend/frameworks/axum/04-who-can-do-what/027-authorization-1|Next: Authorization]]
-- [[backend/frameworks/net-http/04-who-can-do-what/024-authentication-1|The same lesson in net/http]] — argon2 by hand, golang-jwt, and a user in the context
+- [[backend/frameworks/net-http/04-who-can-do-what/025-authentication-1|The same lesson in net/http]] — argon2 by hand, golang-jwt, and a user in the context
 - [[backend/07-auth/index|Authentication and Authorization]] — the ideas, across languages
 - [[backend/frameworks/axum/08-production/079-async-pitfalls-in-production|Async Pitfalls]] — why slow work goes on `spawn_blocking`
 

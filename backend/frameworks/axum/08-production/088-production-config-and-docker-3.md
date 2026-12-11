@@ -272,7 +272,7 @@ Mama Put now runs anywhere Docker runs, the same way every time, with the inside
 <!-- bite: e383b77e-83ed-451c-8ef0-5d9b3e377fa6 -->
 
 - [[backend/frameworks/axum/08-production/093-ci-and-deployment-1|Next: CI and Deployment]]
-- [[backend/frameworks/net-http/08-production/084-production-config-and-docker-1|The same lesson in net/http]] — a static Go binary on distroless, and the same Compose layout
+- [[backend/frameworks/net-http/08-production/085-production-config-and-docker-1|The same lesson in net/http]] — a static Go binary on distroless, and the same Compose layout
 - [[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL]] — the checked queries the cache keeps working
 
 ## About this lesson

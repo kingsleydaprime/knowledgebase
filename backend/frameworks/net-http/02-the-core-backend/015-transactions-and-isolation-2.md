@@ -176,9 +176,9 @@ A 409 the app can retry. The service never sees a pgx error.
 The retry is simple, but it has rules, and breaking them brings the races back.
 
 1. **The whole transaction runs again, from `BEGIN`.** Not just the last statement. The sum must be read again, or the retry decides from the old 28. That's why the helper takes the whole function.
-2. **Nothing outside the database happens inside `work`.** No email, no call to Paystack, no message to a queue. A retried transaction would do it twice. Do those after the commit ([[backend/frameworks/net-http/05-what-real-products-need/038-background-jobs-1|Background Jobs 1]] and [[backend/frameworks/net-http/07-more-than-one-service/061-splitting-out-a-microservice-2|Splitting Out a Microservice 2]] show the safe ways).
+2. **Nothing outside the database happens inside `work`.** No email, no call to Paystack, no message to a queue. A retried transaction would do it twice. Do those after the commit ([[backend/frameworks/net-http/05-what-real-products-need/039-background-jobs-1|Background Jobs 1]] and [[backend/frameworks/net-http/07-more-than-one-service/062-splitting-out-a-microservice-2|Splitting Out a Microservice 2]] show the safe ways).
 3. **Anything `work` sets outside itself is set again on each try.** Here, the outer `order` variable. That's fine, because only the last try's value is used. Don't append to a slice from inside `work`, or a retry appends twice.
-4. **Few tries, with a growing, random wait.** Like the retries in [[backend/frameworks/net-http/07-more-than-one-service/066-calling-services-safely-1|Calling Services Safely 1]] later.
+4. **Few tries, with a growing, random wait.** Like the retries in [[backend/frameworks/net-http/07-more-than-one-service/067-calling-services-safely-1|Calling Services Safely 1]] later.
 5. **Every transaction that can break the rule must be Serializable.** Postgres only checks transactions running at Serializable against each other. Part 1's `ChangeQuantity`, which can add plates, gets the kitchen check (`plates + difference > KitchenLimit`) and `db.InSerializableTx` too. The kitchen marking orders ready only *lowers* the load, so it can stay at Read Committed.
 
 ## Step 2: another way, and why not here
@@ -268,7 +268,7 @@ Two batch restocks, in opposite orders and in the same order.
 ## Step 4: testing a race
 <!-- bite: 09335c28-dbda-42db-9d29-21786432a4e5 -->
 
-A race needs two connections and a pause in the middle, or it passes by luck. [[backend/frameworks/net-http/04-who-can-do-what/034-testing-2|Testing 2]] sets up the database tests properly; for now, a test that runs against your local database, `internal/orders/race_test.go`. The start opens two connections, one per customer:
+A race needs two connections and a pause in the middle, or it passes by luck. [[backend/frameworks/net-http/04-who-can-do-what/035-testing-2|Testing 2]] sets up the database tests properly; for now, a test that runs against your local database, `internal/orders/race_test.go`. The start opens two connections, one per customer:
 
 ```go
 package orders_test
@@ -475,7 +475,7 @@ Mama Put now keeps rules that span many rows: the kitchen never has more than 30
 
 Meanwhile the orders keep coming. Soon there are thousands, and the kitchen screen still asks for `GET /orders`, all of them at once.
 
-**Next:** [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection 1]]. Filters, search, sort, field selection and page numbers, built safely on top of SQL.
+**Next:** [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection 1: Designing the Query and Checking It]]. Filters, search, sort, field selection and page numbers, built safely on top of SQL.
 
 ## Related
 <!-- bite: b2ff832f-3ec5-4b7d-91f5-fd6f896097e0 -->

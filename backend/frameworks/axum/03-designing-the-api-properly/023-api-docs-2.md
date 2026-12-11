@@ -290,7 +290,7 @@ But the security it describes is a shared password. Every kitchen worker has the
 <!-- bite: d35d08d9-5e78-496b-ba0e-d2cd2e75ba4e -->
 
 - [[backend/frameworks/axum/04-who-can-do-what/024-authentication-1|Next: Authentication]]
-- [[backend/frameworks/net-http/03-designing-the-api-properly/022-api-docs-1|The same lesson in net/http]] — spec-first: YAML, generated types, and a contract test
+- [[backend/frameworks/net-http/03-designing-the-api-properly/023-api-docs-1|The same lesson in net/http]] — spec-first: YAML, generated types, and a contract test
 - [[backend/03-api-engineering/index|API Design]] — what makes an API pleasant to build against
 - [[backend/frameworks/axum/03-designing-the-api-properly/020-versioning-1|Versioning]] — the v2 wire types these schemas come from
 

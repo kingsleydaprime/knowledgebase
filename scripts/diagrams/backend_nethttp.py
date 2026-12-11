@@ -912,11 +912,473 @@ def status_index_picture():
       q -> a1; q -> b1;""", rankdir='TB')
 
 
+def kitchen_plan_picture():
+    from backend_express import seeded, rows_read, SEED_ROWS
+    rows = seeded()
+    pending = sum(1 for r in rows if r[0] == 'pending')
+    assert pending == 500 and len(rows) - pending == 499_500
+    assert rows_read(rows, 'pending', True) == 21 and rows_read(rows, 'pending', False) == SEED_ROWS
+    graph('kitchen-plan', 'The kitchen\'s first page over 500,000 orders: with orders_status_created_idx an Index Scan '
+          'reads 21 entries and Limit takes them; without it a Seq Scan reads 500,000, removes 499,500, Sort waits '
+          'for all 500 pending, and Limit takes 21', f"""
+      subgraph cluster_a {{ label="with orders_status_created_idx"; fontname="{{FONT}}"; color="#16a34a";
+        i1 [label="Index Scan\\nstatus = 'pending', in time order\\nactual rows=21", fillcolor="{{FILL['ok']}}"];
+        l1 [label="Limit 21"]; i1 -> l1; }}
+      subgraph cluster_b {{ label="without it"; fontname="{{FONT}}"; color="#dc2626";
+        s2 [label="Seq Scan on orders\\nreads {{SEED_ROWS:,}}\\nRows Removed by Filter: {{SEED_ROWS - pending:,}}", fillcolor="{{FILL['bad']}}"];
+        o2 [label="Sort (top-N heapsort)\\nwaits for all {{pending}}"]; l2 [label="Limit 21"]; s2 -> o2 -> l2; }}""",
+          rankdir='TB')
+
+
+def index_order_picture():
+    from backend_express import seeded, rows_read, SEED_ROWS
+    rows = seeded()
+    by_status_then_time = sorted(rows)
+    assert by_status_then_time[0][0] == 'collected'
+    assert sorted({r[0] for r in rows}) == ['collected', 'pending', 'ready']
+    assert rows_read(rows, None, False) == SEED_ROWS and rows_read(rows, None, True) == 21
+    graph('index-order', 'The (status, created_at, id) index holds three sections in time order: "pending, oldest '
+          'first" reads 21 from one section; "any status, oldest first" needs the oldest of all three, so Postgres '
+          'reads all 500,000 and sorts; a (created_at, id) index is one list in time order and reads 21', f"""
+      subgraph cluster_a {{ label="(status, created_at, id)"; fontname="{{FONT}}"; color="#9ca3af";
+        c [label="collected ... (time order)"]; p [label="pending ... (time order)", fillcolor="{{FILL['ok']}}"];
+        r [label="ready ... (time order)"]; c -> p -> r [style=invis]; }}
+      q1 [label="pending, oldest first:\\nread 21 from one section", fillcolor="{{FILL['ok']}}"];
+      q2 [label="any status, oldest first:\\nread {{SEED_ROWS:,}} and sort", fillcolor="{{FILL['bad']}}"];
+      n [label="(created_at, id):\\none list in time order, read 21", fillcolor="{{FILL['ok']}}"];
+      q1 -> p; q2 -> c; q2 -> p; q2 -> r; q2 -> n [style=dashed, label="fix"];""")
+
+
+def concurrently_picture():
+    plain = {'writes_wait': True, 'in_transaction_ok': True, 'table_passes': 1}
+    conc = {'writes_wait': False, 'in_transaction_ok': False, 'table_passes': 2}
+    assert plain['writes_wait'] and not conc['writes_wait'] and not conc['in_transaction_ok']
+    assert plain['table_passes'] == 1 and conc['table_passes'] == 2
+    graph('concurrently', 'A plain CREATE INDEX blocks writes for the whole build, so three orders wait; CREATE INDEX '
+          'CONCURRENTLY reads the table twice and waits for older transactions while the same orders go straight in',
+          f"""
+      subgraph cluster_a {{ label="CREATE INDEX"; fontname="{{FONT}}"; color="#dc2626";
+        b1 [label="build: one pass, table locked against writes"]; w1 [label="3 orders wait\\nuntil it ends", fillcolor="{{FILL['bad']}}"];
+        b1 -> w1; }}
+      subgraph cluster_b {{ label="CREATE INDEX CONCURRENTLY"; fontname="{{FONT}}"; color="#16a34a";
+        c1 [label="pass 1: build from the table"]; c2 [label="pass 2: add rows written meanwhile"];
+        c3 [label="wait for older transactions,\\nmark the index valid"]; w2 [label="3 orders go straight in", fillcolor="{{FILL['ok']}}"];
+        c1 -> c2 -> c3; c1 -> w2 [style=dashed]; }}
+      note [label="no BEGIN, one statement per file:\\n-- migrate: no-transaction", fillcolor="{{FILL['cache']}}"];
+      c3 -> note [style=dotted];""", rankdir='TB')
+
+
+NH_ORDER_INDEXES = ['orders_pkey', 'orders_dish_id_idx', 'orders_status_created_idx', 'orders_created_id_idx']
+
+
+def index_cost_picture():
+    writes = 1 + len(NH_ORDER_INDEXES)
+    assert writes == 5 and len(NH_ORDER_INDEXES) == 4
+    nodes = '\n'.join(f'i{k} [label="{n}", fillcolor="{FILL["cache"]}"];' for k, n in enumerate(NH_ORDER_INDEXES))
+    graph('index-cost', 'One order writes the row and one entry in each of the four indexes on orders: five writes; '
+          'dishes_name_trgm_idx was used 0 times, because the 50-dish table\'s one page is cheaper to read than the '
+          'index and then the table', nodes + f"""
+      ins [label="INSERT one order", fillcolor="{{FILL['client']}}"];
+      row [label="the row in orders", fillcolor="{{FILL['db']}}"];
+      ins -> row; """ + ' '.join(f'ins -> i{k};' for k in range(len(NH_ORDER_INDEXES))) + f"""
+      tot [label="{writes} writes for 1 order"]; row -> tot [style=invis];
+      d [label="dishes_name_trgm_idx: times_used = 0\\n50 dishes fit in one page:\\nSeq Scan is cheaper", fillcolor="{{FILL['bad']}}"];""",
+          rankdir='TB')
+
+
+def trigrams_of(word):
+    w = '  ' + word.lower() + ' '
+    return [w[i:i + 3] for i in range(len(w) - 2)]
+
+
+def pattern_trigrams_of(inner):
+    t = inner.lower()
+    return [t[i:i + 3] for i in range(len(t) - 2)]
+
+
+def trigram_picture():
+    assert trigrams_of('egusi') == ['  e', ' eg', 'egu', 'gus', 'usi', 'si ']
+    q = pattern_trigrams_of('egusi')
+    assert q == ['egu', 'gus', 'usi']
+    name = 'Pounded yam and egusi'
+    have = {t for w in name.split() for t in trigrams_of(w)}
+    assert set(q) <= have and 'egusi' in name.lower()
+    tri = ', '.join(f"'{t}'" for t in trigrams_of('egusi')).replace(' ', '␣').replace(',␣', ', ')
+    graph('trigram-search', 'Searching %egusi% with a trigram index: the pattern gives egu, gus and usi; the word '
+          'egusi in "Pounded yam and egusi" gives six trigrams including those three; the index finds names holding '
+          'all three, then each is rechecked against the real pattern', f"""
+      p [label="ILIKE '%egusi%'\\npattern trigrams: {{', '.join(q)}}", fillcolor="{{FILL['client']}}"];
+      n [label="\\"Pounded yam and egusi\\"\\negusi -> {tri}"];
+      ix [label="GIN trigram index:\\nnames holding egu AND gus AND usi", fillcolor="{{FILL['cache']}}"];
+      rc [label="recheck each candidate\\nagainst '%egusi%'", fillcolor="{{FILL['ok']}}"];
+      p -> ix; n -> ix [style=dashed, label="indexed"]; ix -> rc;""", rankdir='TB')
+
+
+def breaking_safe_picture():
+    safe = ['add a route', 'add an optional response field', 'add an optional parameter',
+            'loosen a validation rule']
+    breaking = ['remove or rename a field', 'change a type or meaning', 'optional becomes required',
+                'tighten validation', 'change status, error codes or the envelope', 'change a filter or sort meaning']
+    assert len(safe) == 4 and len(breaking) == 6
+    sn = '\n'.join(f's{k} [label="{s}"];' for k, s in enumerate(safe))
+    bn = '\n'.join(f'b{k} [label="{s}"];' for k, s in enumerate(breaking))
+    graph('breaking-safe', 'Safe changes stay in the same version; breaking changes need a new version. Adding '
+          'optional things is safe because tolerant clients ignore what they do not know', f"""
+      subgraph cluster_a {{ label="safe, same version"; fontname="{{FONT}}"; color="#16a34a";
+        {{sn}} }}
+      subgraph cluster_b {{ label="breaking, new version"; fontname="{{FONT}}"; color="#dc2626";
+        {{bn}} }}""".replace('{sn}', sn).replace('{bn}', bn), rankdir='TB')
+
+
+def two_shapes_picture():
+    # v1 shows whole naira (kobo // 100); v2 shows the kobo amount with its currency
+    def v1(kobo):
+        return kobo // 100
+    assert v1(150_000) == 1500 and v1(20_050) == 200 and v1(75_050) == 750
+    graph('two-shapes', 'One dish, stored once in kobo, shown two ways: v1 sends priceNaira 1500 (whole naira, so a '
+          '₦200.50 dish shows as 200), v2 sends price {amount 150000, currency NGN}. The service and store never change',
+          f"""
+      d [label="menu.Dish (domain)\\nprice = 150000 kobo", fillcolor="{{FILL['db']}}"];
+      subgraph cluster_a {{ label="v1 presenter"; fontname="{{FONT}}"; color="#16a34a";
+        a [label="priceNaira: 1500"]; }}
+      subgraph cluster_b {{ label="v2 presenter"; fontname="{{FONT}}"; color="#16a34a";
+        b [label="price: {{amount: 150000, currency: NGN}}"]; }}
+      d -> a; d -> b;""", rankdir='TB')
+
+
+def version_routing_picture():
+    graph('version-routing', 'Both versions in one app: v2 handlers register on the main mux under /v2, v1 handlers '
+          'register on a mux of their own which the main mux mounts at /v1/ behind Deprecated, so every /v1 request '
+          'carries the deprecation headers and is still answered by the same service',
+          f"""
+      req [label="request", fillcolor="{{FILL['client']}}"];
+      mux [label="main mux"];
+      v2 [label="menu + orders handlers\\nregister under /v2", fillcolor="{{FILL['ok']}}"];
+      dep [label="Deprecated middleware\\nDeprecation, Sunset, Link headers", fillcolor="{{FILL['cache']}}"];
+      v1 [label="v1 mux (its own)\\nmenu + orders handlers under /v1", fillcolor="{{FILL['ok']}}"];
+      svc [label="one menu.Service, one orders.Service\\none database", fillcolor="{{FILL['svc']}}"];
+      req -> mux; mux -> v2; mux -> dep -> v1; v2 -> svc; v1 -> svc;""")
+
+
+def deprecation_picture():
+    from datetime import datetime, timezone
+    dep = datetime(2026, 12, 1, tzinfo=timezone.utc)
+    sun = datetime(2027, 6, 1, tzinfo=timezone.utc)
+    assert int(dep.timestamp()) == 1796083200 and (sun - dep).days == 182
+    graph('deprecation-sunset', 'Retiring v1 kindly: from 1 December 2026 every v1 response carries Deprecation '
+          '@1796083200, Sunset and a Link to the guide, for 182 days; after 1 June 2027 the middleware answers '
+          '410 Gone with a problem naming the guide, instead of a confusing 404',
+          f"""
+      subgraph cluster_a {{ label="before 2027-06-01: still served"; fontname="{{FONT}}"; color="#16a34a";
+        a1 [label="Deprecation: @1796083200"]; a2 [label="Sunset: Tue, 01 Jun 2027 00:00:00 GMT"];
+        a3 [label="Link: <.../moving-to-v2>; rel=\\"deprecation\\""];
+        a1 -> a2 -> a3; }}
+      b [label="at/after the sunset (182 days later)\\n410 Gone: version-retired", fillcolor="{{FILL['bad']}}"];
+      a3 -> b;""", rankdir='TB')
+
+
+def spec_first_picture():
+    graph('spec-first', 'Spec-first: openapi/v2.yaml is the truth, oapi-codegen generates the v2 wire types from it, '
+          'the handlers use those types, and a contract test checks real responses back against the spec — so a spec '
+          'change that breaks the code fails the build instead of drifting quietly',
+          f"""
+      yaml [label="openapi/v2.yaml\\nthe spec (written first)", fillcolor="{{FILL['client']}}"];
+      gen [label="go generate\\noapi-codegen (a pinned tool)"];
+      types [label="internal/apiv2/models.gen.go\\nDish, NewDish, Money (DO NOT EDIT)", fillcolor="{{FILL['ok']}}"];
+      h [label="v2 handlers\\nPresent and ReadNew use apiv2 types"];
+      test [label="contract test\\nreal responses vs the spec", fillcolor="{{FILL['cache']}}"];
+      yaml -> gen -> types -> h; h -> test [style=dashed]; test -> yaml [style=dashed, label="checked against"];""")
+
+
+def required_pointer_picture():
+    dish_required = ['id', 'name', 'price', 'available', 'special', 'portionsLeft', 'createdAt']
+    dish_optional = ['description']
+    new_required = ['name', 'price']
+    new_optional = ['special', 'portionsLeft', 'description']
+    assert len(dish_required) == 7 and len(dish_optional) == 1
+    assert len(new_required) == 2 and len(new_optional) == 3
+    graph('required-pointer', 'oapi-codegen turns the spec\'s required lists into Go: required fields are plain values '
+          '(Dish has 7), optional fields are pointers with omitempty (Dish.description; NewDish\'s special, '
+          'portionsLeft and description) — so "not sent" (nil) can be told from "sent empty"',
+          f"""
+      subgraph cluster_a {{ label="Dish: 7 required, 1 optional"; fontname="{{FONT}}"; color="#16a34a";
+        a1 [label="id, name, price, available,\\nspecial, portionsLeft, createdAt\\nplain values"];
+        a2 [label="description\\n*string, omitempty", fillcolor="{{FILL['cache']}}"]; }}
+      subgraph cluster_b {{ label="NewDish: 2 required, 3 optional"; fontname="{{FONT}}"; color="#16a34a";
+        b1 [label="name, price\\nplain values"];
+        b2 [label="special, portionsLeft, description\\npointers, omitempty", fillcolor="{{FILL['cache']}}"]; }}
+      a1 -> a2 [style=invis]; b1 -> b2 [style=invis];""", rankdir='TB')
+
+
+def contract_picture():
+    requests = [("GET /v2/menu", 200), ("GET /v2/menu?maxPrice=200000&sort=-price&limit=2", 200),
+                ("GET /v2/menu/1", 200), ("GET /v2/menu/999", 404), ("GET /v2/menu?limit=500", 400)]
+    assert len(requests) == 5 and [s for _, s in requests] == [200, 200, 200, 404, 400]
+    graph('contract-test', 'The contract test sends five real requests (the 404 and the bad limit on purpose, since '
+          'errors are part of the contract), finds each spec operation, and validates the app\'s actual status, '
+          'headers and body against it — a presenter that forgets a required field fails here, not in production',
+          f"""
+      t [label="contract test\\n5 requests, in-memory app", fillcolor="{{FILL['client']}}"];
+      app [label="the real app\\nhttptest.NewRequest"];
+      val [label="ValidateResponse\\nstatus, headers, body vs the spec", fillcolor="{{FILL['ok']}}"];
+      bad [label="forget price in Present\\ncompiles fine, test fails:\\nprice.amount is required", fillcolor="{{FILL['bad']}}"];
+      t -> app -> val; val -> bad [style=dashed, label="catches"];""", rankdir='TB')
+
+
+def argon2_cost_picture():
+    owasp_mib, paper_mib, logins = 19, 64, 20
+    assert owasp_mib * logins == 380 and paper_mib * logins == 1280  # MiB for 20 simultaneous logins
+    graph('argon2-cost', 'Why OWASP\'s 19 MiB and not the paper\'s 64 MiB: twenty customers logging in at once use '
+          '380 MiB at 19 MiB each, but 1,280 MiB (about 1.3 GB) at 64 MiB each — the whole of a small server, spent '
+          'on logins alone. Both are far too slow and memory-hungry for an attacker guessing at scale',
+          f"""
+      subgraph cluster_a {{ label="19 MiB per login (OWASP floor)"; fontname="{{FONT}}"; color="#16a34a";
+        a [label="20 logins at once\\n{owasp_mib} x 20 = {owasp_mib * logins} MiB", fillcolor="{{FILL['ok']}}"]; }}
+      subgraph cluster_b {{ label="64 MiB per login (the paper)"; fontname="{{FONT}}"; color="#dc2626";
+        b [label="20 logins at once\\n{paper_mib} x 20 = {paper_mib * logins} MiB (about 1.3 GB)", fillcolor="{{FILL['bad']}}"]; }}""",
+          rankdir='TB')
+
+
+def session_token_picture():
+    assert 15 * 60 == 900  # access token TTL in seconds, as sent in expiresIn
+    graph('session-token', 'Two ways to prove who is calling: a session is a server record looked up on every '
+          'request (easy to end at once, needs the lookup); a token is checked by its signature with no lookup '
+          '(any service with the key can check it, but it stays valid until its 15-minute expiry) — so Mama Put '
+          'pairs the short token with a stored, cancellable refresh token',
+          f"""
+      subgraph cluster_a {{ label="session"; fontname="{{FONT}}"; color="#9ca3af";
+        a1 [label="server stores: session -> user 42"];
+        a2 [label="every request: lookup the record", fillcolor="{{FILL['cache']}}"];
+        a3 [label="end it: delete the record"]; a1 -> a2 -> a3; }}
+      subgraph cluster_b {{ label="token (JWT)"; fontname="{{FONT}}"; color="#16a34a";
+        b1 [label="client sends the signed token"];
+        b2 [label="every request: check signature, no lookup", fillcolor="{{FILL['ok']}}"];
+        b3 [label="cannot end early: valid for 15 minutes (900s)"]; b1 -> b2 -> b3; }}""",
+          rankdir='TB')
+
+
+def jwt_parts_picture():
+    graph('jwt-parts', 'A JWT is header.payload.signature, base64url pieces joined by dots. The payload is readable '
+          'by anyone — signed, not encrypted, so never put secrets in it. Changing "role":"customer" to "staff" in '
+          'the payload breaks the signature, and verification answers 401 invalid-token',
+          f"""
+      h [label="header\\nalg: HS256", fillcolor="{{FILL['svc']}}"];
+      p [label="payload (claims)\\n{{sub, role, exp}}", fillcolor="{{FILL['cache']}}"];
+      s [label="signature\\nfirst two pieces + our secret", fillcolor="{{FILL['ok']}}"];
+      h -> p -> s;
+      bad [label="change role to staff\\nsignature no longer matches -> 401", fillcolor="{{FILL['bad']}}"];
+      p -> bad [style=dashed, color="{RED}"];""", rankdir='TB')
+
+
+def refresh_rotation_picture():
+    assert 15 * 60 == 900 and 30 * 24 * 3600 == 30 * 86400
+    graph('refresh-rotation', 'Login gives a 15-minute access token plus a 30-day refresh token (only its hash is '
+          'stored). Each refresh marks the old token used and issues a new pair. If a used token comes back, two '
+          'parties hold it — the app and a thief — so every refresh token for that user is revoked',
+          f"""
+      login [label="log in\\naccess (900s) + refresh (30 days)\\nonly the hash is stored", fillcolor="{{FILL['ok']}}"];
+      use [label="refresh\\nmark old used (one UPDATE wins)\\nissue a new pair"];
+      theft [label="used token presented again\\nrevoke ALL of this user's tokens\\n401 refresh-token-reused", fillcolor="{{FILL['bad']}}"];
+      login -> use -> theft [style=dashed, color="{RED}"];""", rankdir='TB')
+
+
+def _can(role, uid, action, owner):
+    staff = role in ('staff', 'admin')
+    owns = uid > 0 and owner is not None and owner == uid
+    rules = {
+        'menu:write': lambda: staff,
+        'order:read': lambda: staff or owns,
+        'order:list-all': lambda: staff,
+        'order:update-status': lambda: staff,
+        'user:change-role': lambda: role == 'admin',
+    }
+    return rules[action]() if action in rules else False
+
+
+def policy_table_picture():
+    rows = [
+        ('customer', 1, 'order:read', 1, True), ('customer', 1, 'order:read', 9, False),
+        ('customer', 1, 'order:read', None, False), ('', 0, 'order:read', None, False),
+        ('staff', 2, 'order:read', 9, True), ('customer', 1, 'menu:write', None, False),
+        ('staff', 2, 'menu:write', None, True), ('staff', 2, 'user:change-role', None, False),
+        ('admin', 3, 'user:change-role', None, True), ('admin', 3, 'menu:eat', None, False),
+    ]
+    assert all(_can(r, u, a, o) == w for r, u, a, o, w in rows) and len(rows) == 10
+    graph('policy-table', 'The policy as a table: customers write no menu, read only their own orders, list no '
+          'everyone-list and change no roles; staff do all of the first four; only admin changes roles — and an '
+          'action with no rule (menu:eat) is refused even for admin, because Can defaults to deny',
+          f"""
+      subgraph cluster_a {{ label="customer"; fontname="{{FONT}}"; color="#9ca3af";
+        a [label="menu:write NO\\norder:read OWN only\\nlist-all / update-status / change-role NO"]; }}
+      subgraph cluster_b {{ label="staff"; fontname="{{FONT}}"; color="#16a34a";
+        b [label="menu:write YES\\norder:read ANY\\nlist-all, update-status YES\\nchange-role NO", fillcolor="{{FILL['ok']}}"]; }}
+      subgraph cluster_c {{ label="admin"; fontname="{{FONT}}"; color="#16a34a";
+        d [label="everything staff can, plus\\nuser:change-role YES", fillcolor="{{FILL['ok']}}"]; }}
+      none [label="no rule for an action:\\nCan says no (default deny)", fillcolor="{{FILL['bad']}}"];
+      a -> b -> d; d -> none [style=dashed, color="{RED}"];""", rankdir='TB')
+
+
+def bola_hole_picture():
+    graph('bola-hole', 'Broken object level authorization: Ada is logged in, so every check passes — until the '
+          'service asks whose order 7 is. Counting /orders/1, /orders/2, /orders/3 walks through everyone\'s data '
+          'when only login is checked; the ownership check in the service answers the same 404 as a missing order',
+          f"""
+      ada [label="Ada, logged in (customer)", fillcolor="{{FILL['client']}}"];
+      hole [label="before: login checked, ownership not\\nGET /v2/orders/7 -> Bayo's order", fillcolor="{{FILL['bad']}}"];
+      count [label="counting ids 1, 2, 3...\\nwalks through everyone's orders", fillcolor="{{FILL['bad']}}"];
+      fix [label="after: Get(ctx, actor, id) checks Can\\nnot yours -> 404 order-not-found", fillcolor="{{FILL['ok']}}"];
+      ada -> hole -> count; ada -> fix [style=dashed, color="#16a34a"];""")
+
+
+def three_nos_picture():
+    def status_for(case):
+        return {'nobody': 401, 'wrong_role_public': 403, 'not_yours': 404, 'missing': 404}[case]
+    assert status_for('nobody') == 401 and status_for('wrong_role_public') == 403
+    assert status_for('not_yours') == status_for('missing') == 404
+    graph('three-nos', 'Three different noes: 401 when nobody is logged in (login-required), 403 when logged in but '
+          'the role may not do it (not-allowed, on things whose existence is public), and one identical 404 for '
+          '"not yours" and "does not exist" (order-not-found) so existence stays secret',
+          f"""
+      q [label="who is calling,\\nand may they do this?", fillcolor="{{FILL['client']}}"];
+      n401 [label="401 login-required\\nnobody logged in", fillcolor="{{FILL['cache']}}"];
+      n403 [label="403 not-allowed\\nknown, but not this role\\n(menu delete is public)", fillcolor="{{FILL['bad']}}"];
+      n404 [label="404 order-not-found\\nnot yours == does not exist\\nidentical, on purpose", fillcolor="{{FILL['bad']}}"];
+      q -> n401; q -> n403; q -> n404;""", rankdir='TB')
+
+
+def login_limit_picture():
+    burst, per_min = 5, 3
+    per_day = (24 * 60) // per_min
+    assert per_day == 480
+    graph('login-limit', 'The login limit, per email and per address: 5 wrong tries straight away, then one more '
+          'every 3 minutes — about 480 guesses a day on one account, however many addresses they come from. Only '
+          'failures spend a token, so Ada\'s own good logins never count',
+          f"""
+      atk [label="attacker guesses Ada's password", fillcolor="{{FILL['bad']}}"];
+      bucket [label="bucket of 5, refills\\none token every 3 minutes", fillcolor="{{FILL['cache']}}"];
+      day [label="about {per_day} guesses a day\\nper account, per address", fillcolor="{{FILL['ok']}}"];
+      ok [label="right password\\nspends nothing, still logs in", fillcolor="{{FILL['ok']}}"];
+      atk -> bucket -> day; ok -> bucket [style=dashed];""")
+
+
+def client_ip_picture():
+    # One proxy in front of the app. The client may pre-write X-Forwarded-For entries;
+    # our proxy appends the real client address it actually saw at the end.
+    chain = ['198.51.100.99 (written by the client, fake)', '203.0.113.7 (added by our proxy: the real client)']
+    trusted1 = chain[len(chain) - 1]
+    wrong2 = chain[len(chain) - 2]
+    assert 'fake' in chain[0] and 'real client' in trusted1 and 'fake' in wrong2
+    graph('client-ip', 'Trusting exactly the proxies we run: each appends the address it actually saw to the end '
+          'of X-Forwarded-For. With one proxy (hops=1) we take the last entry — the real client. Asking for '
+          'hops=2 takes the entry before it, which the client wrote, and every fake address gets a fresh '
+          'rate-limit bucket',
+          f"""
+      chain [label="X-Forwarded-For, left to right:\\n{chain[0]}\\n{chain[1]}", fillcolor="{{FILL['cache']}}"];
+      one [label="hops=1: take the last\\n{trusted1}", fillcolor="{{FILL['ok']}}"];
+      two [label="hops=2 (wrong here): take\\n{wrong2} — client-written!", fillcolor="{{FILL['bad']}}"];
+      chain -> one; chain -> two;""", rankdir='TB')
+
+
+def upload_checks_picture():
+    pixels = 60_000 * 60_000
+    assert pixels == 3_600_000_000 and pixels * 4 // 1_000_000_000 == 14  # ~14 GB decoded at 4 bytes/pixel
+    graph('upload-checks', 'Every part of an upload is client-chosen, so every part is checked: size first '
+          '(streamed, capped), then magic bytes (the type it really is), then dimensions from the header only '
+          '(60,000 x 60,000 pixels would decode to about 14 GB) — and the file is stored under a random name we '
+          'choose, inside an os.Root it cannot escape',
+          f"""
+      up [label="client sends 'menu.png'", fillcolor="{{FILL['client']}}"];
+      size [label="1. size while streaming\\nLimitReader at the cap + 1"];
+      magic [label="2. magic bytes\\nDetectContentType, not the name"];
+      dims [label="3. DecodeConfig dimensions\\n60,000 x 60,000 = 3.6B pixels\\nabout 14 GB decoded: refused", fillcolor="{{FILL['bad']}}"];
+      save [label="4. random name, os.Root\\npath traversal impossible", fillcolor="{{FILL['ok']}}"];
+      up -> size -> magic -> dims -> save;""", rankdir='TB')
+
+
+def four_cases_picture():
+    assert 60 > 30  # takeover after 1 minute, past the server's 30s WriteTimeout
+    graph('four-cases', 'The middleware\'s four cases for a key: new (claim, run, store, send), done (replay the '
+          'stored answer), still in progress (409 request-in-progress with Retry-After), and seen with a different '
+          'body (422, a client bug — never guess). A key stuck in progress for over a minute with the same body '
+          'can be taken over, because nothing legitimate runs that long (WriteTimeout is 30 seconds)',
+          f"""
+      k [label="request with\\n(user, Idempotency-Key)", fillcolor="{{FILL['client']}}"];
+      n [label="new key\\nclaim, run handler,\\nstore answer, send", fillcolor="{{FILL['ok']}}"];
+      d [label="done\\nreplay stored answer\\nIdempotent-Replayed: true", fillcolor="{{FILL['ok']}}"];
+      p [label="in progress\\n409 + Retry-After: 2", fillcolor="{{FILL['cache']}}"];
+      x [label="same key, different body\\n422 — refuse, never guess", fillcolor="{{FILL['bad']}}"];
+      k -> n; k -> d; k -> p; k -> x;""", rankdir='TB')
+
+
+def crash_backstop_picture():
+    graph('crash-backstop', 'The crash gap the second layer closes: the order commits, then the server dies before '
+          'the answer is saved done. A retry over a minute later takes the key over and runs again — but the insert '
+          'hits the unique (customer_id, idempotency_key) index, inserts nothing, rolls the portions back, and '
+          'returns the original order. One plate, paid once',
+          f"""
+      a [label="order commits\\nthen crash, before Complete\\nkey stays in_progress", fillcolor="{{FILL['bad']}}"];
+      b [label="retry, same key + body\\ntakeover after 1 minute\\nrun place again"];
+      c1 [label="take portions, insert\\nhits unique index: DO NOTHING", fillcolor="{{FILL['cache']}}"];
+      c2 [label="error rolls back\\nportions given back"];
+      c3 [label="find and return\\nthe original order: 201", fillcolor="{{FILL['ok']}}"];
+      a -> b -> c1 -> c2 -> c3;""", rankdir='TB')
+
+
+def test_pyramid_picture():
+    graph('test-pyramid', 'Which tests to write many of, and which few: many unit tests (microseconds, business '
+          'rules) and HTTP tests (under a millisecond, routes and guards), fewer contract tests (a millisecond, '
+          'spec drift), and fewest integration tests (tens of milliseconds, real SQL and races) — fast at the '
+          'bottom of the pyramid, slow and rare at the top',
+          f"""
+      subgraph cluster_a {{ label="fewest, slowest"; fontname="{{FONT}}"; color="#dc2626";
+        i [label="integration\\ntens of ms: SQL, races"]; }}
+      subgraph cluster_b {{ label="some"; fontname="{{FONT}}"; color="#d97706";
+        c [label="contract\\na ms: spec drift"]; }}
+      subgraph cluster_c {{ label="many, fast"; fontname="{{FONT}}"; color="#16a34a";
+        u [label="unit: microseconds, rules"];
+        h [label="HTTP: under a ms, routes + guards"]; u -> h [style=invis]; }}
+      u -> c -> i [style=invis];""", rankdir='TB')
+
+
+def apptest_picture():
+    graph('apptest', 'An HTTP test through the whole app with no port: apptest.New builds the real app (same '
+          'app.New(Deps) as run) with in-memory stores behind the same interfaces, a test sends requests with '
+          'httptest.NewRequest, and the recorder collects status, headers and body — routing, middleware order '
+          'and guards all under test, nothing listening',
+          f"""
+      t [label="test\\napptest.New(t)", fillcolor="{{FILL['client']}}"];
+      app [label="the real app: app.New(Deps)\\nAuthenticate, RequireUser, handlers", fillcolor="{{FILL['svc']}}"];
+      mem [label="in-memory stores\\nMemoryUsers, MemoryOrders...\\nmap + mutex, same interfaces", fillcolor="{{FILL['cache']}}"];
+      rec [label="httptest.Recorder\\nstatus, headers, body", fillcolor="{{FILL['ok']}}"];
+      t -> app; mem -> app [style=dashed, label="behind the interfaces"]; app -> rec;""", rankdir='TB')
+
+
+def store_contract_picture():
+    graph('store-contract', 'One set of store tests, run twice: against the fake in-memory store (every HTTP test '
+          'uses it) and against real Postgres (integration). A fake kinder than the real store — say email '
+          'comparison with == instead of lower(email) — fails the same test the real store passes, so tests '
+          'cannot describe an app that does not exist',
+          f"""
+      tests [label="authtest store tests\\ncreate, find, duplicate email...\\n20 goroutines, one winner", fillcolor="{{FILL['client']}}"];
+      fake [label="MemoryUsers (fake)\\nmap + mutex", fillcolor="{{FILL['cache']}}"];
+      real [label="PostgresUsers (real)\\nintegration build tag", fillcolor="{{FILL['db']}}"];
+      bad [label="fake compares email with ==\\n'email taken whatever its case' fails here,\\npasses on Postgres", fillcolor="{{FILL['bad']}}"];
+      tests -> fake; tests -> real; fake -> bad [style=dashed, color="{RED}"];""", rankdir='TB')
+
+
 if __name__ == '__main__':
     for f in (setup, request_path, write_order, pattern_wins, race, middleware_chain, middleware_order,
               packages, layers, wiring, strict_decoder, door_vs_service, error_chain,
               write_error_picture, request_id_chain, migrations_picture, placeholders_picture, last_plate_picture,
               lost_restock_picture, order_edit_lock_picture, snapshot_picture, write_skew_picture,
               serializable_retry_picture, deadlock_picture, sort_allow_list_picture, offset_pages_picture,
-              offset_skip_picture, limit_plus_one_picture, status_index_picture):
+              offset_skip_picture, limit_plus_one_picture, status_index_picture,
+              kitchen_plan_picture, index_order_picture, concurrently_picture, index_cost_picture, trigram_picture,
+              breaking_safe_picture, two_shapes_picture, version_routing_picture, deprecation_picture,
+              spec_first_picture, required_pointer_picture, contract_picture,
+              argon2_cost_picture, session_token_picture, jwt_parts_picture, refresh_rotation_picture,
+              policy_table_picture, bola_hole_picture, three_nos_picture,
+              login_limit_picture, client_ip_picture, upload_checks_picture,
+              four_cases_picture, crash_backstop_picture,
+              test_pyramid_picture, apptest_picture, store_contract_picture):
         f()

@@ -1,0 +1,41 @@
+<svg role="img" width="555pt" height="156pt"
+ viewBox="0.00 0.00 555.00 156.00" xmlns="http://www.w3.org/2000/svg">
+<title>Three different noes: 401 when nobody is logged in (login-required), 403 when logged in but the role may not do it (not-allowed, on things whose existence is public), and one identical 404 for "not yours" and "does not exist" (order-not-found) so existence stays secret</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 137.66)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-137.66 537.1,-137.66 537.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M298.48,-119.66C298.48,-119.66 171.88,-119.66 171.88,-119.66 165.88,-119.66 159.88,-113.66 159.88,-107.66 159.88,-107.66 159.88,-94.58 159.88,-94.58 159.88,-88.58 165.88,-82.58 171.88,-82.58 171.88,-82.58 298.48,-82.58 298.48,-82.58 304.48,-82.58 310.48,-88.58 310.48,-94.58 310.48,-94.58 310.48,-107.66 310.48,-107.66 310.48,-113.66 304.48,-119.66 298.48,-119.66"/>
+<text xml:space="preserve" text-anchor="middle" x="235.18" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">who is calling,</text>
+<text xml:space="preserve" text-anchor="middle" x="235.18" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">and may they do this?</text>
+</g>
+<g id="node2" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M118.35,-43.83C118.35,-43.83 12,-43.83 12,-43.83 6,-43.83 0,-37.83 0,-31.83 0,-31.83 0,-18.75 0,-18.75 0,-12.75 6,-6.75 12,-6.75 12,-6.75 118.35,-6.75 118.35,-6.75 124.35,-6.75 130.35,-12.75 130.35,-18.75 130.35,-18.75 130.35,-31.83 130.35,-31.83 130.35,-37.83 124.35,-43.83 118.35,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="65.18" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">401 login&#45;required</text>
+<text xml:space="preserve" text-anchor="middle" x="65.18" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">nobody logged in</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M193.59,-82.06C170.02,-71.82 140.37,-58.95 115.5,-48.15"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="116.76,-45.64 108.31,-45.02 114.53,-50.78 116.76,-45.64"/>
+</g>
+<g id="node3" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M302.6,-50.58C302.6,-50.58 167.75,-50.58 167.75,-50.58 161.75,-50.58 155.75,-44.58 155.75,-38.58 155.75,-38.58 155.75,-12 155.75,-12 155.75,-6 161.75,0 167.75,0 167.75,0 302.6,0 302.6,0 308.6,0 314.6,-6 314.6,-12 314.6,-12 314.6,-38.58 314.6,-38.58 314.6,-44.58 308.6,-50.58 302.6,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="235.18" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">403 not&#45;allowed</text>
+<text xml:space="preserve" text-anchor="middle" x="235.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">known, but not this role</text>
+<text xml:space="preserve" text-anchor="middle" x="235.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(menu delete is public)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M235.18,-82.25C235.18,-75.65 235.18,-67.93 235.18,-60.37"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="237.98,-60.48 235.18,-52.48 232.38,-60.48 237.98,-60.48"/>
+</g>
+<g id="node4" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M507.1,-50.58C507.1,-50.58 351.25,-50.58 351.25,-50.58 345.25,-50.58 339.25,-44.58 339.25,-38.58 339.25,-38.58 339.25,-12 339.25,-12 339.25,-6 345.25,0 351.25,0 351.25,0 507.1,0 507.1,0 513.1,0 519.1,-6 519.1,-12 519.1,-12 519.1,-38.58 519.1,-38.58 519.1,-44.58 513.1,-50.58 507.1,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="429.18" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">404 order&#45;not&#45;found</text>
+<text xml:space="preserve" text-anchor="middle" x="429.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">not yours == does not exist</text>
+<text xml:space="preserve" text-anchor="middle" x="429.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">identical, on purpose</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M282.63,-82.06C304.41,-73.77 330.75,-63.75 355.05,-54.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="356,-57.13 362.48,-51.67 354.01,-51.9 356,-57.13"/>
+</g>
+</g>
+</svg>

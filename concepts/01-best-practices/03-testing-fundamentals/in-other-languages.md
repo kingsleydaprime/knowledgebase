@@ -598,4 +598,4 @@ You know your language's testing tools and can write the main lesson's tests idi
 ## Related
 - [[concepts/01-best-practices/03-testing-fundamentals/index|Testing fundamentals]] — the main lesson
 - [[backend/15-testing-and-hardening/02-testing-a-backend/index|Testing a backend]] — Testcontainers, test data, time
-- [[backend/frameworks/net-http/04-who-can-do-what/033-testing-1|Go: testing with net/http]] · [[backend/frameworks/aspnet-core/04-who-can-do-what/037-testing-and-production|C#: testing and production]]
+- [[backend/frameworks/net-http/04-who-can-do-what/034-testing-1|Go: testing with net/http]] · [[backend/frameworks/aspnet-core/04-who-can-do-what/037-testing-and-production|C#: testing and production]]

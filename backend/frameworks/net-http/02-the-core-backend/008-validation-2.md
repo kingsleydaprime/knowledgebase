@@ -165,7 +165,7 @@ Now there are two layers of checks, and it matters which check goes where.
 
 **In the service:** anything that needs to know the state of the world. Does dish 7 exist? Is it available? Is the shop open? Is this status change going forwards? These give 404, 409 or **422 Unprocessable Content** ("I understood you, and the answer is no").
 
-Should the service still check that a price is positive, when `Decode` already did? **Yes.** The service will be called from other places that don't go through `Decode`: a background job, the GraphQL API in [[backend/frameworks/net-http/06-other-ways-to-talk/051-graphql-1|GraphQL 1]], the MCP server in [[backend/frameworks/net-http/06-other-ways-to-talk/055-mcp-server-1|MCP Server 1]], a test. The rule "a dish's price is positive" is Mama's rule, and the service must hold it no matter who calls. The door check is there to give a clear, early, field-by-field answer to HTTP clients. It's a kindness, and an early defence, not the only line.
+Should the service still check that a price is positive, when `Decode` already did? **Yes.** The service will be called from other places that don't go through `Decode`: a background job, the GraphQL API in [[backend/frameworks/net-http/06-other-ways-to-talk/052-graphql-1|GraphQL 1]], the MCP server in [[backend/frameworks/net-http/06-other-ways-to-talk/056-mcp-server-1|MCP Server 1]], a test. The rule "a dish's price is positive" is Mama's rule, and the service must hold it no matter who calls. The door check is there to give a clear, early, field-by-field answer to HTTP clients. It's a kindness, and an early defence, not the only line.
 
 Two small extras that belong in the service too, because every caller needs them:
 

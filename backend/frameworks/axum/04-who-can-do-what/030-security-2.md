@@ -257,7 +257,7 @@ One problem left, and it isn't an attacker. A customer on a bus taps "order". Th
 <!-- bite: e11e1315-a72c-45ae-a529-d4d4cbfd83a9 -->
 
 - [[backend/frameworks/axum/04-who-can-do-what/031-idempotency-1|Next: Idempotency]]
-- [[backend/frameworks/net-http/04-who-can-do-what/029-security-1|The same lesson in net/http]] — headers by hand, x/time/rate, and uploads
+- [[backend/frameworks/net-http/04-who-can-do-what/030-security-1|The same lesson in net/http]] — headers by hand, x/time/rate, and uploads
 - [[backend/08-cross-cutting/05-security-headers-and-cors-1/index|Security Headers and CORS]] — the ideas, across languages
 - [[backend/03-api-engineering/06-rate-limiting-1/index|Rate Limiting]] — token buckets, windows, and shared limits
 - [[backend/08-cross-cutting/07-file-uploads-1/index|File Uploads]] — the upload rules in depth

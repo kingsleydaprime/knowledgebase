@@ -303,7 +303,7 @@ Every program now writes the same kind of line, searchable, and safe to read. Bu
 <!-- bite: a15cedce-601a-4442-853e-95fed39ae767 -->
 
 - [[backend/frameworks/axum/08-production/077-observability-2|Next: Observability 2: Following One Action]]
-- [[backend/frameworks/net-http/08-production/074-observability-1|The same topic in net/http]] — `log/slog`, and `LogValue` instead of `Debug`
+- [[backend/frameworks/net-http/08-production/075-observability-1|The same topic in net/http]] — `log/slog`, and `LogValue` instead of `Debug`
 - [[backend/frameworks/axum/02-the-core-backend/004-middleware|Middleware]] — where the request log line began
 
 ## About this lesson

@@ -611,7 +611,7 @@ The phone team has a new question, though: "what exactly does v2 send and accept
 <!-- bite: b565f012-37a5-466b-8d43-82ef0099282d -->
 
 - [[backend/frameworks/axum/03-designing-the-api-properly/022-api-docs-1|Next: API Docs]]
-- [[backend/frameworks/net-http/03-designing-the-api-properly/020-versioning-1|The same lesson in net/http]] — a `Version` value passed to handlers, and a mux inside a mux
+- [[backend/frameworks/net-http/03-designing-the-api-properly/021-versioning-1|The same lesson in net/http]] — a `Version` value passed to handlers, and a mux inside a mux
 - [[backend/03-api-engineering/index|API Design]] — resources, and what makes a change breaking
 - [[languages/03-rust/09-traits|Traits]] — associated types, constants and default methods
 

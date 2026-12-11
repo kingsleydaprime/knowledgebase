@@ -489,7 +489,7 @@ Two services now call each other the way strangers who trust each other should: 
 <!-- bite: e0052e10-a4e2-4e2a-9a09-59ceab72b764 -->
 
 - [[backend/frameworks/axum/08-production/076-observability-1|Next: Observability 1: Logs]]
-- [[backend/frameworks/net-http/07-more-than-one-service/066-calling-services-safely-1|The same topic in net/http]] — `PerRPCCredentials` and interceptors that can see the method
+- [[backend/frameworks/net-http/07-more-than-one-service/067-calling-services-safely-1|The same topic in net/http]] — `PerRPCCredentials` and interceptors that can see the method
 - [[backend/frameworks/axum/04-who-can-do-what/027-authorization-1|Authorization]] — default deny, and a test that every action has a rule
 - [[backend/frameworks/axum/06-other-ways-to-talk/057-mcp-in-production-1|MCP in Production 1]] — checking tokens from someone else's keys
 

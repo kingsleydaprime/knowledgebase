@@ -1,0 +1,38 @@
+<svg role="img" width="723pt" height="135pt"
+ viewBox="0.00 0.00 723.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>Broken object level authorization: Ada is logged in, so every check passes — until the service asks whose order 7 is. Counting /orders/1, /orders/2, /orders/3 walks through everyone's data when only login is checked; the ownership check in the service answers the same 404 as a missing order</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 704.8,-117.08 704.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M161.85,-67.54C161.85,-67.54 12,-67.54 12,-67.54 6,-67.54 0,-61.54 0,-55.54 0,-55.54 0,-43.54 0,-43.54 0,-37.54 6,-31.54 12,-31.54 12,-31.54 161.85,-31.54 161.85,-31.54 167.85,-31.54 173.85,-37.54 173.85,-43.54 173.85,-43.54 173.85,-55.54 173.85,-55.54 173.85,-61.54 167.85,-67.54 161.85,-67.54"/>
+<text xml:space="preserve" text-anchor="middle" x="86.92" y="-43.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada, logged in (customer)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M430.7,-99.08C430.7,-99.08 217.85,-99.08 217.85,-99.08 211.85,-99.08 205.85,-93.08 205.85,-87.08 205.85,-87.08 205.85,-74 205.85,-74 205.85,-68 211.85,-62 217.85,-62 217.85,-62 430.7,-62 430.7,-62 436.7,-62 442.7,-68 442.7,-74 442.7,-74 442.7,-87.08 442.7,-87.08 442.7,-93.08 436.7,-99.08 430.7,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="324.27" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">before: login checked, ownership not</text>
+<text xml:space="preserve" text-anchor="middle" x="324.27" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /v2/orders/7 &#45;&gt; Bayo&#39;s order</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M174.22,-60.91C181.42,-61.85 188.78,-62.82 196.2,-63.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="195.81,-66.57 204.1,-64.84 196.54,-61.02 195.81,-66.57"/>
+</g>
+<g id="node4" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M426.95,-37.08C426.95,-37.08 221.6,-37.08 221.6,-37.08 215.6,-37.08 209.6,-31.08 209.6,-25.08 209.6,-25.08 209.6,-12 209.6,-12 209.6,-6 215.6,0 221.6,0 221.6,0 426.95,0 426.95,0 432.95,0 438.95,-6 438.95,-12 438.95,-12 438.95,-25.08 438.95,-25.08 438.95,-31.08 432.95,-37.08 426.95,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="324.27" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">after: Get(ctx, actor, id) checks Can</text>
+<text xml:space="preserve" text-anchor="middle" x="324.27" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">not yours &#45;&gt; 404 order&#45;not&#45;found</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#16a34a" stroke-dasharray="5,2" d="M174.22,-38.17C182.61,-37.07 191.22,-35.93 199.87,-34.79"/>
+<polygon fill="#16a34a" stroke="#16a34a" points="200.2,-37.58 207.76,-33.75 199.47,-32.02 200.2,-37.58"/>
+</g>
+<g id="node3" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M674.8,-99.08C674.8,-99.08 486.7,-99.08 486.7,-99.08 480.7,-99.08 474.7,-93.08 474.7,-87.08 474.7,-87.08 474.7,-74 474.7,-74 474.7,-68 480.7,-62 486.7,-62 486.7,-62 674.8,-62 674.8,-62 680.8,-62 686.8,-68 686.8,-74 686.8,-74 686.8,-87.08 686.8,-87.08 686.8,-93.08 680.8,-99.08 674.8,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="580.75" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">counting ids 1, 2, 3...</text>
+<text xml:space="preserve" text-anchor="middle" x="580.75" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">walks through everyone&#39;s orders</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M443.2,-80.54C450.51,-80.54 457.87,-80.54 465.17,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="464.86,-83.34 472.86,-80.54 464.86,-77.74 464.86,-83.34"/>
+</g>
+</g>
+</svg>

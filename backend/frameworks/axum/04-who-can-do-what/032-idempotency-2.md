@@ -348,7 +348,7 @@ There are 25 tests now, but they grew one lesson at a time: some test services, 
 <!-- bite: 48a3d7b3-0595-43e6-bb40-fcfe3cc745c0 -->
 
 - [[backend/frameworks/axum/04-who-can-do-what/033-testing-1|Next: Testing]]
-- [[backend/frameworks/net-http/04-who-can-do-what/031-idempotency-1|The same lesson in net/http]] — a response recorder, and the same two layers
+- [[backend/frameworks/net-http/04-who-can-do-what/032-idempotency-1|The same lesson in net/http]] — a response recorder, and the same two layers
 - [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and Retries]] — the idea, and how clients should retry
 - [[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL]] — the guarded update and rollback on `Drop` this lesson leans on
 

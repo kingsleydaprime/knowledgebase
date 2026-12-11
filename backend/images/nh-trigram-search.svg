@@ -1,0 +1,40 @@
+<svg role="img" width="509pt" height="226pt"
+ viewBox="0.00 0.00 509.00 226.00" xmlns="http://www.w3.org/2000/svg">
+<title>Searching %egusi% with a trigram index: the pattern gives egu, gus and usi; the word egusi in "Pounded yam and egusi" gives six trigrams including those three; the index finds names holding all three, then each is rechecked against the real pattern</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 208.49)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-208.49 491.1,-208.49 491.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M171.6,-188.99C171.6,-188.99 12,-188.99 12,-188.99 6,-188.99 0,-182.99 0,-176.99 0,-176.99 0,-163.91 0,-163.91 0,-157.91 6,-151.91 12,-151.91 12,-151.91 171.6,-151.91 171.6,-151.91 177.6,-151.91 183.6,-157.91 183.6,-163.91 183.6,-163.91 183.6,-176.99 183.6,-176.99 183.6,-182.99 177.6,-188.99 171.6,-188.99"/>
+<text xml:space="preserve" text-anchor="middle" x="91.8" y="-171.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ILIKE &#39;%egusi%&#39;</text>
+<text xml:space="preserve" text-anchor="middle" x="91.8" y="-158.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pattern trigrams: {&#39;, &#39;.join(q)}</text>
+</g>
+<g id="node3" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M326.73,-107.16C326.73,-107.16 104.88,-107.16 104.88,-107.16 98.88,-107.16 92.88,-101.16 92.88,-95.16 92.88,-95.16 92.88,-82.08 92.88,-82.08 92.88,-76.08 98.88,-70.08 104.88,-70.08 104.88,-70.08 326.73,-70.08 326.73,-70.08 332.73,-70.08 338.73,-76.08 338.73,-82.08 338.73,-82.08 338.73,-95.16 338.73,-95.16 338.73,-101.16 332.73,-107.16 326.73,-107.16"/>
+<text xml:space="preserve" text-anchor="middle" x="215.8" y="-89.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GIN trigram index:</text>
+<text xml:space="preserve" text-anchor="middle" x="215.8" y="-76.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">names holding egu AND gus AND usi</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M119.94,-151.34C137.69,-139.9 160.8,-125.03 179.87,-112.75"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="181.29,-115.17 186.5,-108.48 178.26,-110.46 181.29,-115.17"/>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M461.1,-190.49C461.1,-190.49 220.5,-190.49 220.5,-190.49 214.5,-190.49 208.5,-184.49 208.5,-178.49 208.5,-178.49 208.5,-162.41 208.5,-162.41 208.5,-156.41 214.5,-150.41 220.5,-150.41 220.5,-150.41 461.1,-150.41 461.1,-150.41 467.1,-150.41 473.1,-156.41 473.1,-162.41 473.1,-162.41 473.1,-178.49 473.1,-178.49 473.1,-184.49 467.1,-190.49 461.1,-190.49"/>
+<text xml:space="preserve" text-anchor="middle" x="340.8" y="-173.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">&quot;Pounded yam and egusi&quot;</text>
+<text xml:space="preserve" text-anchor="middle" x="340.8" y="-159.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">egusi &#45;&gt; &#39;␣␣e&#39;, &#39;␣eg&#39;, &#39;egu&#39;, &#39;gus&#39;, &#39;usi&#39;, &#39;si␣&#39;</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M310.22,-149.92C292.51,-138.61 270.13,-124.32 251.6,-112.49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="253.45,-110.34 245.2,-108.4 250.44,-115.06 253.45,-110.34"/>
+<text xml:space="preserve" text-anchor="middle" x="304.53" y="-123.96" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">indexed</text>
+</g>
+<g id="node4" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M285.48,-37.08C285.48,-37.08 146.12,-37.08 146.12,-37.08 140.12,-37.08 134.12,-31.08 134.12,-25.08 134.12,-25.08 134.12,-12 134.12,-12 134.12,-6 140.12,0 146.12,0 146.12,0 285.48,0 285.48,0 291.48,0 297.48,-6 297.48,-12 297.48,-12 297.48,-25.08 297.48,-25.08 297.48,-31.08 291.48,-37.08 285.48,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="215.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">recheck each candidate</text>
+<text xml:space="preserve" text-anchor="middle" x="215.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">against &#39;%egusi%&#39;</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M215.8,-69.73C215.8,-62.75 215.8,-54.59 215.8,-46.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="218.6,-47.06 215.8,-39.06 213,-47.06 218.6,-47.06"/>
+</g>
+</g>
+</svg>

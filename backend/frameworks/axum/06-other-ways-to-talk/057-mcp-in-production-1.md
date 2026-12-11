@@ -436,7 +436,7 @@ We can now tell a real token from everything else, and turn it into Bayo, as a c
 <!-- bite: 89513fdb-0f68-4632-ac65-91e0e4650a7a -->
 
 - [[backend/frameworks/axum/06-other-ways-to-talk/058-mcp-in-production-2|Next: MCP in Production 2: The Door and the Person's Permissions]]
-- [[backend/frameworks/net-http/06-other-ways-to-talk/057-mcp-in-production-1|The same topic in net/http]] — keyfunc for the keys, and the SDK's bearer middleware
+- [[backend/frameworks/net-http/06-other-ways-to-talk/058-mcp-in-production-1|The same topic in net/http]] — keyfunc for the keys, and the SDK's bearer middleware
 - [[backend/frameworks/axum/04-who-can-do-what/024-authentication-1|Authentication]] — jsonwebtoken with the algorithm pinned
 - [[backend/frameworks/axum/04-who-can-do-what/027-authorization-1|Authorization]] — the `Identity` the services take
 

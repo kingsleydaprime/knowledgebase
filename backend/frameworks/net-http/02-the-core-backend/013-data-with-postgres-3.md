@@ -162,7 +162,7 @@ Inside `BeginFunc`, every query uses `tx`, **not** `s.pool`. That's the trap. A 
 
 The total is worked out from `price_naira` as the database returned it, inside the transaction, so even if the kitchen changes the price at that exact moment, the order is charged the price the plate was taken at.
 
-You may notice the orders store writes to the `dishes` table, which "belongs" to the menu. That's a deliberate trade-off: one transaction can only span one database, and taking the plate and writing the order must be one transaction. Inside one service sharing one database, that's fine. [[backend/frameworks/net-http/07-more-than-one-service/060-splitting-out-a-microservice-1|Splitting Out a Microservice 1]], where the app becomes two services, is where table ownership gets strict.
+You may notice the orders store writes to the `dishes` table, which "belongs" to the menu. That's a deliberate trade-off: one transaction can only span one database, and taking the plate and writing the order must be one transaction. Inside one service sharing one database, that's fine. [[backend/frameworks/net-http/07-more-than-one-service/061-splitting-out-a-microservice-1|Splitting Out a Microservice 1]], where the app becomes two services, is where table ownership gets strict.
 
 ## `Place` keeps its friendly checks
 <!-- bite: e6636e33-9b60-4816-bfcf-6f2cde33f926 -->
@@ -311,7 +311,7 @@ mama-put/
         └── handlers.go
 ```
 
-The orders `MemoryStore` is gone. A store that takes portions from a menu it can't see wasn't worth keeping; the service tests use a small fake store in the test file instead (see the practice), and [[backend/frameworks/net-http/04-who-can-do-what/033-testing-1|Testing 1]] tests the real transaction against a real Postgres.
+The orders `MemoryStore` is gone. A store that takes portions from a menu it can't see wasn't worth keeping; the service tests use a small fake store in the test file instead (see the practice), and [[backend/frameworks/net-http/04-who-can-do-what/034-testing-1|Testing 1]] tests the real transaction against a real Postgres.
 
 ## Common mistakes
 <!-- bite: 27e76dc5-5805-4add-9c9c-ea8a575c95a1 -->

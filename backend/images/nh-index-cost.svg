@@ -1,0 +1,61 @@
+<svg role="img" width="827pt" height="223pt"
+ viewBox="0.00 0.00 827.00 223.00" xmlns="http://www.w3.org/2000/svg">
+<title>One order writes the row and one entry in each of the four indexes on orders: five writes; dishes_name_trgm_idx was used 0 times, because the 50-dish table's one page is cheaper to read than the index and then the table</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 204.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-204.58 808.85,-204.58 808.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M82.35,-104C82.35,-104 12,-104 12,-104 6,-104 0,-98 0,-92 0,-92 0,-80 0,-80 0,-74 6,-68 12,-68 12,-68 82.35,-68 82.35,-68 88.35,-68 94.35,-74 94.35,-80 94.35,-80 94.35,-92 94.35,-92 94.35,-98 88.35,-104 82.35,-104"/>
+<text xml:space="preserve" text-anchor="middle" x="47.17" y="-80.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders_pkey</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M242.6,-104C242.6,-104 131.75,-104 131.75,-104 125.75,-104 119.75,-98 119.75,-92 119.75,-92 119.75,-80 119.75,-80 119.75,-74 125.75,-68 131.75,-68 131.75,-68 242.6,-68 242.6,-68 248.6,-68 254.6,-74 254.6,-80 254.6,-80 254.6,-92 254.6,-92 254.6,-98 248.6,-104 242.6,-104"/>
+<text xml:space="preserve" text-anchor="middle" x="187.18" y="-80.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders_dish_id_idx</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M446.73,-104C446.73,-104 291.62,-104 291.62,-104 285.62,-104 279.62,-98 279.62,-92 279.62,-92 279.62,-80 279.62,-80 279.62,-74 285.62,-68 291.62,-68 291.62,-68 446.73,-68 446.73,-68 452.73,-68 458.73,-74 458.73,-80 458.73,-80 458.73,-92 458.73,-92 458.73,-98 452.73,-104 446.73,-104"/>
+<text xml:space="preserve" text-anchor="middle" x="369.18" y="-80.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders_status_created_idx</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M626.35,-104C626.35,-104 496,-104 496,-104 490,-104 484,-98 484,-92 484,-92 484,-80 484,-80 484,-74 490,-68 496,-68 496,-68 626.35,-68 626.35,-68 632.35,-68 638.35,-74 638.35,-80 638.35,-80 638.35,-92 638.35,-92 638.35,-98 632.35,-104 626.35,-104"/>
+<text xml:space="preserve" text-anchor="middle" x="561.17" y="-80.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders_created_id_idx</text>
+</g>
+<g id="node5" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M423.1,-179.29C423.1,-179.29 315.25,-179.29 315.25,-179.29 309.25,-179.29 303.25,-173.29 303.25,-167.29 303.25,-167.29 303.25,-155.29 303.25,-155.29 303.25,-149.29 309.25,-143.29 315.25,-143.29 315.25,-143.29 423.1,-143.29 423.1,-143.29 429.1,-143.29 435.1,-149.29 435.1,-155.29 435.1,-155.29 435.1,-167.29 435.1,-167.29 435.1,-173.29 429.1,-179.29 423.1,-179.29"/>
+<text xml:space="preserve" text-anchor="middle" x="369.18" y="-155.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">INSERT one order</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M302.68,-147.24C249.56,-136.51 173.32,-120.46 107.17,-104 106.05,-103.72 104.92,-103.43 103.78,-103.14"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="104.83,-100.52 96.38,-101.21 103.41,-105.94 104.83,-100.52"/>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M325.58,-142.74C299.68,-132.3 266.66,-119.01 239.37,-108.02"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="240.6,-105.49 232.13,-105.1 238.51,-110.69 240.6,-105.49"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M369.18,-142.92C369.18,-134.22 369.18,-123.5 369.18,-113.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="371.98,-114.01 369.18,-106.01 366.38,-114.01 371.98,-114.01"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M415.16,-142.74C442.61,-132.26 477.63,-118.89 506.49,-107.88"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="507.34,-110.55 513.82,-105.08 505.34,-105.32 507.34,-110.55"/>
+</g>
+<g id="node6" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M772.85,-104C772.85,-104 675.5,-104 675.5,-104 669.5,-104 663.5,-98 663.5,-92 663.5,-92 663.5,-80 663.5,-80 663.5,-74 669.5,-68 675.5,-68 675.5,-68 772.85,-68 772.85,-68 778.85,-68 784.85,-74 784.85,-80 784.85,-80 784.85,-92 784.85,-92 784.85,-98 778.85,-104 772.85,-104"/>
+<text xml:space="preserve" text-anchor="middle" x="724.17" y="-80.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the row in orders</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M422.18,-142.65C430.49,-140.21 439.02,-137.9 447.18,-136 536.56,-115.19 561.09,-121.53 651.17,-104 652.01,-103.84 652.86,-103.67 653.7,-103.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="654.15,-106.27 661.42,-101.92 653.02,-100.78 654.15,-106.27"/>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M778.85,-36C778.85,-36 669.5,-36 669.5,-36 663.5,-36 657.5,-30 657.5,-24 657.5,-24 657.5,-12 657.5,-12 657.5,-6 663.5,0 669.5,0 669.5,0 778.85,0 778.85,0 784.85,0 790.85,-6 790.85,-12 790.85,-12 790.85,-24 790.85,-24 790.85,-30 784.85,-36 778.85,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="724.17" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5 writes for 1 order</text>
+</g>
+<g id="node8" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M704.72,-186.58C704.72,-186.58 471.62,-186.58 471.62,-186.58 465.62,-186.58 459.62,-180.58 459.62,-174.58 459.62,-174.58 459.62,-148 459.62,-148 459.62,-142 465.62,-136 471.62,-136 471.62,-136 704.72,-136 704.72,-136 710.72,-136 716.72,-142 716.72,-148 716.72,-148 716.72,-174.58 716.72,-174.58 716.72,-180.58 710.72,-186.58 704.72,-186.58"/>
+<text xml:space="preserve" text-anchor="middle" x="588.17" y="-169.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">dishes_name_trgm_idx: times_used = 0</text>
+<text xml:space="preserve" text-anchor="middle" x="588.17" y="-155.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">50 dishes fit in one page:</text>
+<text xml:space="preserve" text-anchor="middle" x="588.17" y="-142.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Seq Scan is cheaper</text>
+</g>
+</g>
+</svg>

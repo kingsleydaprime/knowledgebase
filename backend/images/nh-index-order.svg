@@ -1,0 +1,59 @@
+<svg role="img" width="861pt" height="293pt"
+ viewBox="0.00 0.00 861.00 293.00" xmlns="http://www.w3.org/2000/svg">
+<title>The (status, created_at, id) index holds three sections in time order: "pending, oldest first" reads 21 from one section; "any status, oldest first" needs the oldest of all three, so Postgres reads all 500,000 and sorts; a (created_at, id) index is one list in time order and reads 21</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 275.32)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-275.32 843.15,-275.32 843.15,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#9ca3af" points="255.97,-131.78 255.97,-211.78 817.15,-211.78 817.15,-131.78 255.97,-131.78"/>
+<text xml:space="preserve" text-anchor="middle" x="536.56" y="-194.48" font-family="{FONT}" font-size="14.00">(status, created_at, id)</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M414.57,-175.78C414.57,-175.78 275.97,-175.78 275.97,-175.78 269.97,-175.78 263.97,-169.78 263.97,-163.78 263.97,-163.78 263.97,-151.78 263.97,-151.78 263.97,-145.78 269.97,-139.78 275.97,-139.78 275.97,-139.78 414.57,-139.78 414.57,-139.78 420.57,-139.78 426.57,-145.78 426.57,-151.78 426.57,-151.78 426.57,-163.78 426.57,-163.78 426.57,-169.78 420.57,-175.78 414.57,-175.78"/>
+<text xml:space="preserve" text-anchor="middle" x="345.27" y="-152.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">collected ... (time order)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M621.05,-175.78C621.05,-175.78 487.7,-175.78 487.7,-175.78 481.7,-175.78 475.7,-169.78 475.7,-163.78 475.7,-163.78 475.7,-151.78 475.7,-151.78 475.7,-145.78 481.7,-139.78 487.7,-139.78 487.7,-139.78 621.05,-139.78 621.05,-139.78 627.05,-139.78 633.05,-145.78 633.05,-151.78 633.05,-151.78 633.05,-163.78 633.05,-163.78 633.05,-169.78 627.05,-175.78 621.05,-175.78"/>
+<text xml:space="preserve" text-anchor="middle" x="554.37" y="-152.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pending ... (time order)</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M797.15,-175.78C797.15,-175.78 678.05,-175.78 678.05,-175.78 672.05,-175.78 666.05,-169.78 666.05,-163.78 666.05,-163.78 666.05,-151.78 666.05,-151.78 666.05,-145.78 672.05,-139.78 678.05,-139.78 678.05,-139.78 797.15,-139.78 797.15,-139.78 803.15,-139.78 809.15,-145.78 809.15,-151.78 809.15,-151.78 809.15,-163.78 809.15,-163.78 809.15,-169.78 803.15,-175.78 797.15,-175.78"/>
+<text xml:space="preserve" text-anchor="middle" x="737.6" y="-152.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ready ... (time order)</text>
+</g>
+<g id="node4" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M418.32,-257.32C418.32,-257.32 272.22,-257.32 272.22,-257.32 266.22,-257.32 260.22,-251.32 260.22,-245.32 260.22,-245.32 260.22,-232.24 260.22,-232.24 260.22,-226.24 266.22,-220.24 272.22,-220.24 272.22,-220.24 418.32,-220.24 418.32,-220.24 424.32,-220.24 430.32,-226.24 430.32,-232.24 430.32,-232.24 430.32,-245.32 430.32,-245.32 430.32,-251.32 424.32,-257.32 418.32,-257.32"/>
+<text xml:space="preserve" text-anchor="middle" x="345.27" y="-239.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pending, oldest first:</text>
+<text xml:space="preserve" text-anchor="middle" x="345.27" y="-226.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">read 21 from one section</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M430.79,-219.92C434.84,-218.61 438.83,-217.23 442.7,-215.78 467.52,-206.48 493.85,-192.85 514.61,-181.14"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="515.98,-183.58 521.53,-177.17 513.2,-178.72 515.98,-183.58"/>
+</g>
+<g id="node5" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M193.35,-91.32C193.35,-91.32 12,-91.32 12,-91.32 6,-91.32 0,-85.32 0,-79.32 0,-79.32 0,-66.24 0,-66.24 0,-60.24 6,-54.24 12,-54.24 12,-54.24 193.35,-54.24 193.35,-54.24 199.35,-54.24 205.35,-60.24 205.35,-66.24 205.35,-66.24 205.35,-79.32 205.35,-79.32 205.35,-85.32 199.35,-91.32 193.35,-91.32"/>
+<text xml:space="preserve" text-anchor="middle" x="102.67" y="-73.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">any status, oldest first:</text>
+<text xml:space="preserve" text-anchor="middle" x="102.67" y="-60.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">read {SEED_ROWS:,} and sort</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M147.72,-91.9C169.66,-101.13 196.7,-112.06 221.35,-120.78 236.77,-126.23 253.46,-131.6 269.42,-136.48"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="268.28,-139.06 276.74,-138.71 269.9,-133.7 268.28,-139.06"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M205.81,-86.52C273.37,-96.31 363.73,-110.72 442.7,-127.78 454.91,-130.42 467.79,-133.57 480.27,-136.81"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="479.36,-139.47 487.81,-138.81 480.79,-134.06 479.36,-139.47"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M139.2,-53.68C167.66,-39.52 209.11,-21.4 247.85,-13.78 332.82,2.93 358.34,5.78 442.7,-13.78 543.26,-37.09 649.11,-99.84 702.09,-134.31"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="700.34,-136.5 708.56,-138.55 703.41,-131.82 700.34,-136.5"/>
+</g>
+<g id="node6" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M430.7,-63.32C430.7,-63.32 259.85,-63.32 259.85,-63.32 253.85,-63.32 247.85,-57.32 247.85,-51.32 247.85,-51.32 247.85,-38.24 247.85,-38.24 247.85,-32.24 253.85,-26.24 259.85,-26.24 259.85,-26.24 430.7,-26.24 430.7,-26.24 436.7,-26.24 442.7,-32.24 442.7,-38.24 442.7,-38.24 442.7,-51.32 442.7,-51.32 442.7,-57.32 436.7,-63.32 430.7,-63.32"/>
+<text xml:space="preserve" text-anchor="middle" x="345.27" y="-45.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(created_at, id):</text>
+<text xml:space="preserve" text-anchor="middle" x="345.27" y="-32.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one list in time order, read 21</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M205.71,-60.9C216.41,-59.66 227.31,-58.39 238.05,-57.14"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="238.32,-59.93 245.94,-56.22 237.67,-54.37 238.32,-59.93"/>
+<text xml:space="preserve" text-anchor="middle" x="226.6" y="-59.58" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">fix</text>
+</g>
+</g>
+</svg>

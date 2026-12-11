@@ -1,0 +1,41 @@
+<svg role="img" width="256pt" height="307pt"
+ viewBox="0.00 0.00 256.00 307.00" xmlns="http://www.w3.org/2000/svg">
+<title>The contract test sends five real requests (the 404 and the bad limit on purpose, since errors are part of the contract), finds each spec operation, and validates the app's actual status, headers and body against it — a presenter that forgets a required field fails here, not in production</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 289.07)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-289.07 238.35,-289.07 238.35,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M188.1,-271.07C188.1,-271.07 32.25,-271.07 32.25,-271.07 26.25,-271.07 20.25,-265.07 20.25,-259.07 20.25,-259.07 20.25,-245.99 20.25,-245.99 20.25,-239.99 26.25,-233.99 32.25,-233.99 32.25,-233.99 188.1,-233.99 188.1,-233.99 194.1,-233.99 200.1,-239.99 200.1,-245.99 200.1,-245.99 200.1,-259.07 200.1,-259.07 200.1,-265.07 194.1,-271.07 188.1,-271.07"/>
+<text xml:space="preserve" text-anchor="middle" x="110.18" y="-253.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">contract test</text>
+<text xml:space="preserve" text-anchor="middle" x="110.18" y="-240.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5 requests, in&#45;memory app</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M170.85,-200.99C170.85,-200.99 49.5,-200.99 49.5,-200.99 43.5,-200.99 37.5,-194.99 37.5,-188.99 37.5,-188.99 37.5,-175.91 37.5,-175.91 37.5,-169.91 43.5,-163.91 49.5,-163.91 49.5,-163.91 170.85,-163.91 170.85,-163.91 176.85,-163.91 182.85,-169.91 182.85,-175.91 182.85,-175.91 182.85,-188.99 182.85,-188.99 182.85,-194.99 176.85,-200.99 170.85,-200.99"/>
+<text xml:space="preserve" text-anchor="middle" x="110.18" y="-183.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the real app</text>
+<text xml:space="preserve" text-anchor="middle" x="110.18" y="-170.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">httptest.NewRequest</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M110.18,-233.64C110.18,-226.66 110.18,-218.5 110.18,-210.81"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="112.98,-210.97 110.18,-202.97 107.38,-210.97 112.98,-210.97"/>
+</g>
+<g id="node3" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M208.35,-130.91C208.35,-130.91 12,-130.91 12,-130.91 6,-130.91 0,-124.91 0,-118.91 0,-118.91 0,-105.83 0,-105.83 0,-99.83 6,-93.83 12,-93.83 12,-93.83 208.35,-93.83 208.35,-93.83 214.35,-93.83 220.35,-99.83 220.35,-105.83 220.35,-105.83 220.35,-118.91 220.35,-118.91 220.35,-124.91 214.35,-130.91 208.35,-130.91"/>
+<text xml:space="preserve" text-anchor="middle" x="110.18" y="-113.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ValidateResponse</text>
+<text xml:space="preserve" text-anchor="middle" x="110.18" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">status, headers, body vs the spec</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M110.18,-163.56C110.18,-156.58 110.18,-148.42 110.18,-140.73"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="112.98,-140.89 110.18,-132.89 107.38,-140.89 112.98,-140.89"/>
+</g>
+<g id="node4" class="node">
+<path fill="#000000" stroke="#1f2933" stroke-width="1.3" d="M180.6,-50.58C180.6,-50.58 39.75,-50.58 39.75,-50.58 33.75,-50.58 27.75,-44.58 27.75,-38.58 27.75,-38.58 27.75,-12 27.75,-12 27.75,-6 33.75,0 39.75,0 39.75,0 180.6,0 180.6,0 186.6,0 192.6,-6 192.6,-12 192.6,-12 192.6,-38.58 192.6,-38.58 192.6,-44.58 186.6,-50.58 180.6,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="110.18" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">forget price in Present</text>
+<text xml:space="preserve" text-anchor="middle" x="110.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">compiles fine, test fails:</text>
+<text xml:space="preserve" text-anchor="middle" x="110.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">price.amount is required</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M110.18,-93.33C110.18,-83.72 110.18,-71.59 110.18,-60.3"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="112.98,-60.6 110.18,-52.6 107.38,-60.6 112.98,-60.6"/>
+<text xml:space="preserve" text-anchor="middle" x="128.55" y="-67.38" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">catches</text>
+</g>
+</g>
+</svg>

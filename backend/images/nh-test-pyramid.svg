@@ -1,0 +1,37 @@
+<svg role="img" width="457pt" height="301pt"
+ viewBox="0.00 0.00 457.00 301.00" xmlns="http://www.w3.org/2000/svg">
+<title>Which tests to write many of, and which few: many unit tests (microseconds, business rules) and HTTP tests (under a millisecond, routes and guards), fewer contract tests (a millisecond, spec drift), and fewest integration tests (tens of milliseconds, real SQL and races) — fast at the bottom of the pyramid, slow and rare at the top</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 282.66)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-282.66 439,-282.66 439,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="241,-8 241,-88.58 413,-88.58 413,-8 241,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="327" y="-71.28" font-family="{FONT}" font-size="14.00">fewest, slowest</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#d97706" points="263,-96.58 263,-177.16 391,-177.16 391,-96.58 263,-96.58"/>
+<text xml:space="preserve" text-anchor="middle" x="327" y="-159.86" font-family="{FONT}" font-size="14.00">some</text>
+</g>
+<g id="clust3" class="cluster">
+<polygon fill="white" stroke="#16a34a" points="8,-97.12 8,-256.66 254,-256.66 254,-97.12 8,-97.12"/>
+<text xml:space="preserve" text-anchor="middle" x="131" y="-239.36" font-family="{FONT}" font-size="14.00">many, fast</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M393.3,-53.08C393.3,-53.08 260.7,-53.08 260.7,-53.08 254.7,-53.08 248.7,-47.08 248.7,-41.08 248.7,-41.08 248.7,-28 248.7,-28 248.7,-22 254.7,-16 260.7,-16 260.7,-16 393.3,-16 393.3,-16 399.3,-16 405.3,-22 405.3,-28 405.3,-28 405.3,-41.08 405.3,-41.08 405.3,-47.08 399.3,-53.08 393.3,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="327" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">integration</text>
+<text xml:space="preserve" text-anchor="middle" x="327" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">tens of ms: SQL, races</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M370.8,-141.66C370.8,-141.66 283.2,-141.66 283.2,-141.66 277.2,-141.66 271.2,-135.66 271.2,-129.66 271.2,-129.66 271.2,-116.58 271.2,-116.58 271.2,-110.58 277.2,-104.58 283.2,-104.58 283.2,-104.58 370.8,-104.58 370.8,-104.58 376.8,-104.58 382.8,-110.58 382.8,-116.58 382.8,-116.58 382.8,-129.66 382.8,-129.66 382.8,-135.66 376.8,-141.66 370.8,-141.66"/>
+<text xml:space="preserve" text-anchor="middle" x="327" y="-124.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">contract</text>
+<text xml:space="preserve" text-anchor="middle" x="327" y="-110.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a ms: spec drift</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M218.68,-221.16C218.68,-221.16 73.32,-221.16 73.32,-221.16 67.32,-221.16 61.33,-215.16 61.33,-209.16 61.33,-209.16 61.33,-197.16 61.33,-197.16 61.33,-191.16 67.33,-185.16 73.33,-185.16 73.33,-185.16 218.68,-185.16 218.68,-185.16 224.68,-185.16 230.68,-191.16 230.68,-197.16 230.68,-197.16 230.68,-209.16 230.68,-209.16 230.68,-215.16 224.68,-221.16 218.68,-221.16"/>
+<text xml:space="preserve" text-anchor="middle" x="146" y="-197.56" font-family="Helvetica,Arial,sans-serif" font-size="13.00">unit: microseconds, rules</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M234.05,-141.12C234.05,-141.12 27.95,-141.12 27.95,-141.12 21.95,-141.12 15.95,-135.12 15.95,-129.12 15.95,-129.12 15.95,-117.12 15.95,-117.12 15.95,-111.12 21.95,-105.12 27.95,-105.12 27.95,-105.12 234.05,-105.12 234.05,-105.12 240.05,-105.12 246.05,-111.12 246.05,-117.12 246.05,-117.12 246.05,-129.12 246.05,-129.12 246.05,-135.12 240.05,-141.12 234.05,-141.12"/>
+<text xml:space="preserve" text-anchor="middle" x="131" y="-117.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">HTTP: under a ms, routes + guards</text>
+</g>
+</g>
+</svg>

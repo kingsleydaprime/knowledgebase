@@ -551,7 +551,7 @@ So far every client has spoken REST. Part 5 looks at other ways to talk to the s
 <!-- bite: a3c34873-4736-42f9-9299-8d87462e0456 -->
 
 - [[backend/frameworks/axum/06-other-ways-to-talk/051-graphql-1|Next: GraphQL]]
-- [[backend/frameworks/net-http/05-what-real-products-need/047-real-time-1|The same lesson in net/http]] — Redis pub/sub, and a hand-written select loop
+- [[backend/frameworks/net-http/05-what-real-products-need/048-real-time-1|The same lesson in net/http]] — Redis pub/sub, and a hand-written select loop
 - [[backend/frameworks/axum/05-what-real-products-need/038-background-jobs-1|Background Jobs]] — the other place `LISTEN`/`NOTIFY` works for us
 - [[backend/frameworks/axum/04-who-can-do-what/024-authentication-1|Authentication]] — tokens, and why they stay out of URLs
 

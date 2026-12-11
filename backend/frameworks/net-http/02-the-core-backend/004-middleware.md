@@ -133,7 +133,7 @@ Three things are happening.
 
 **The recorder.** `statusRecorder` has the real `ResponseWriter` inside it as an **embedded field** (a field with a type but no name). Embedding means all of the real writer's methods (`Header`, `Write`) become the recorder's methods too, for free. We only replace `WriteHeader`, to note the code before passing it on. We start `status` at 200, because a handler that calls `Write` without `WriteHeader` sends a 200.
 
-**`Unwrap`.** This one line saves you a real headache later. Some handlers need things the plain `ResponseWriter` interface doesn't list, like **flushing** (pushing data to the client right now, which the live kitchen screen in [[backend/frameworks/net-http/05-what-real-products-need/047-real-time-1|Real-time Updates 1]] needs). Our recorder hides those. Go's `http.ResponseController` looks for an `Unwrap` method to find the real writer underneath, so with it, flushing still works through the recorder. Every `ResponseWriter` wrapper you write should have it.
+**`Unwrap`.** This one line saves you a real headache later. Some handlers need things the plain `ResponseWriter` interface doesn't list, like **flushing** (pushing data to the client right now, which the live kitchen screen in [[backend/frameworks/net-http/05-what-real-products-need/048-real-time-1|Real-time Updates 1]] needs). Our recorder hides those. Go's `http.ResponseController` looks for an `Unwrap` method to find the real writer underneath, so with it, flushing still works through the recorder. Every `ResponseWriter` wrapper you write should have it.
 
 **The logger.** `log/slog` is Go's built-in structured logger. `logger.Info("request", "method", r.Method, ...)` takes a message and then pairs of name and value. Notice `logRequests` doesn't take `next` directly: it takes the logger and **returns** a middleware. That's the usual way to give a middleware settings it needs.
 
@@ -183,7 +183,7 @@ But it only works if it's outside the panicking handler and the response hasn't 
 ## Middleware 3: kitchen staff only
 <!-- bite: 5b23328a-7d6c-4d4b-9f54-3cf10105f4d8 -->
 
-Only the kitchen may change the menu. Proper logins come in [[backend/frameworks/net-http/04-who-can-do-what/024-authentication-1|Authentication 1]]. For now, the kitchen has a secret **staff key**, and every request that changes the menu must send it in a header, `X-Staff-Key`.
+Only the kitchen may change the menu. Proper logins come in [[backend/frameworks/net-http/04-who-can-do-what/025-authentication-1|Authentication 1]]. For now, the kitchen has a secret **staff key**, and every request that changes the menu must send it in a header, `X-Staff-Key`.
 
 The key must not be written in the code, where anyone who sees the code sees the key. It comes from an **environment variable**, a named setting the operating system gives your program when it starts. Add to `middleware.go`:
 
