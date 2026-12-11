@@ -348,7 +348,320 @@ def wiring():
         fm -> ts; fc -> ts; }}''', rankdir='TB')
 
 
+# ---------------------------------------------------------------- 007 validation 1
+
+def decode(body, ctype='application/json', size=None):
+    """The four door checks of httpx.decodeJSON, in the order the lesson runs them (bodies as Python lists of objects)."""
+    if ctype.split(';')[0].strip() != 'application/json':
+        return 'send the body as JSON'
+    if size is not None and size > 1 << 20:
+        return 'the body is larger than 1048576 bytes'
+    if not body:
+        return 'the body is empty'
+    known = {'name', 'pricenaira', 'special'}          # Go matches names without caring about case
+    for k in body[0]:
+        if k.lower() not in known:
+            return f'"{k}" is not a field we accept'
+    if len(body) > 1:
+        return 'the body must hold one JSON object'
+    return 'ok'
+
+
+def rules(d):
+    """validate:"required,max=80" on name and "required,gt=0,lte=1000000" on priceNaira; every bad field reported."""
+    bad = []
+    if not d.get('name'):
+        bad.append(('name', 'is required'))
+    elif len(d['name']) > 80:
+        bad.append(('name', 'must be at most 80 long'))
+    p = d.get('priceNaira', 0)
+    if p == 0:
+        bad.append(('priceNaira', 'is required'))
+    elif p <= 0:
+        bad.append(('priceNaira', 'must be more than 0'))
+    elif p > 1_000_000:
+        bad.append(('priceNaira', 'must be at most 1000000'))
+    return bad
+
+
+def strict_decoder():
+    assert 1 << 20 == 1_048_576
+    assert decode([{'name': 'Moi moi'}], 'text/plain') == 'send the body as JSON'
+    assert decode([{'name': 'Moi moi'}], 'application/json; charset=utf-8') == 'ok'
+    assert decode([{'name': 'Moi moi'}], size=2 << 30).startswith('the body is larger')
+    assert decode([{'name': 'Moi moi', 'priceNiara': 800}]) == '"priceNiara" is not a field we accept'
+    assert decode([{'name': 'Moi moi', 'pricenaira': 800}]) == 'ok'            # case alone is not a typo to Go
+    assert decode([{'name': 'Moi moi'}, {'name': 'Akara'}]) == 'the body must hold one JSON object'
+    assert rules({'name': '', 'priceNaira': -5}) == [('name', 'is required'), ('priceNaira', 'must be more than 0')]
+    assert rules({'name': 'Moi moi', 'priceNaira': 800}) == []
+    graph('strict-decoder', 'Every body passes four checks in order, content type, a 1 MB cap, no unknown fields, '
+          'one object only, and then the validate tags, which report every bad field at once; the first check that '
+          'fails sends a 400 with a message a phone developer can act on', f'''
+      req [label="POST /menu\\nbody + Content-Type", fillcolor="{FILL['client']}"];
+      c1 [label="1. Content-Type is application/json?"];
+      c2 [label="2. under 1 MB? (MaxBytesReader)"];
+      c3 [label="3. only known fields?\\n(DisallowUnknownFields)"];
+      c4 [label="4. one object, then nothing?"];
+      c5 [label="5. validate tags\\nname required, max=80; priceNaira gt=0"];
+      ok [label="a clean menu.NewDish\\ngoes to the service", fillcolor="{FILL['ok']}"];
+      b1 [label="400 send the body as JSON", fillcolor="{FILL['bad']}"];
+      b3 [label="400 \\"priceNiara\\" is not a field we accept", fillcolor="{FILL['bad']}"];
+      b5 [label="400 some fields are not valid\\nname: is required\\npriceNaira: must be more than 0", fillcolor="{FILL['bad']}"];
+      req -> c1 -> c2 -> c3 -> c4 -> c5 -> ok;
+      c1 -> b1 [style=dashed, color="{RED}", fontcolor="{RED}", label="text/plain"];
+      c3 -> b3 [style=dashed, color="{RED}", fontcolor="{RED}", label="a typo"];
+      c5 -> b5 [style=dashed, color="{RED}", fontcolor="{RED}", label="name \\"\\", price -5"];''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 008 validation 2
+
+def door_then_service(hour, qty, dish, menu):
+    """POST /orders: the door (tags: quantity 1 to 20, dishId numeric) gives 400; then the service's Place rule."""
+    if not (1 <= qty <= 20) or not dish.isdigit():
+        return 400
+    result = place(hour, qty, menu.get(dish))
+    return {'ErrShopClosed': 422, 'ErrDishNotFound': 404, 'ErrDishUnavailable': 422}.get(result, 201)
+
+
+def door_vs_service():
+    menu = {'2': {'price': 1200, 'available': True}, '9': {'price': 3000, 'available': False}}
+    assert door_then_service(12, 21, '2', menu) == 400 and door_then_service(12, 1, 'abc', menu) == 400
+    assert door_then_service(6, 1, '2', menu) == 422 and door_then_service(12, 1, '99', menu) == 404
+    assert door_then_service(12, 1, '9', menu) == 422 and door_then_service(12, 3, '2', menu) == 201
+    graph('door-vs-service', 'POST /orders checked in the order the code runs: the door refuses anything you can see '
+          'is wrong from the request alone with 400; the service then refuses what needs the state of the shop: '
+          'closed or a finished dish 422, a dish that does not exist 404; otherwise 201', f'''
+      req [label="POST /orders", fillcolor="{FILL['client']}"];
+      door [label="the door: httpx.Decode[NewOrder]\\nJSON, known fields, quantity 1 to 20, dishId digits", fillcolor="{FILL['lb']}"];
+      svc [label="the service: orders.Service.Place\\nopen? dish exists? still available?"];
+      ok [label="201 Created", fillcolor="{FILL['ok']}"];
+      b400 [label="400 Bad Request\\nquantity 21, dishId \\"abc\\"", fillcolor="{FILL['bad']}"];
+      b404 [label="404 dish 99 not found", fillcolor="{FILL['bad']}"];
+      b422 [label="422 shop closed at 06:00\\n422 dish 9 has finished", fillcolor="{FILL['bad']}"];
+      req -> door -> svc -> ok;
+      door -> b400 [style=dashed, color="{RED}", fontcolor="{RED}", label="shape"];
+      svc -> b404 [style=dashed, color="{RED}", fontcolor="{RED}"];
+      svc -> b422 [style=dashed, color="{RED}", fontcolor="{RED}", label="rules"];''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 009 errors 1
+
+class GoErr:
+    def __init__(self, msg, inner=None, kind=None):
+        self.msg, self.inner, self.kind = msg, inner, kind
+
+
+def errorf(fmt_, inner, verb='%w'):
+    """fmt.Errorf with %w keeps the inner error; %v only copies its text."""
+    return GoErr(fmt_ + inner_text(inner), inner if verb == '%w' else None)
+
+
+def inner_text(e):
+    return e.msg if e.inner is None else e.msg
+
+
+def is_(err, target):
+    while err is not None:
+        if err is target:
+            return True
+        err = err.inner
+    return False
+
+
+def as_kind(err):
+    while err is not None:
+        if err.kind is not None:
+            return err.kind
+        err = err.inner
+    return None
+
+
+def error_chain():
+    not_found = GoErr('dish not found', kind='NotFound')
+    wrapped = errorf('place order for dish 7: ', not_found)
+    twice = errorf('handler: ', wrapped)
+    copied = errorf('place order for dish 7: ', not_found, verb='%v')
+    assert is_(twice, not_found) and as_kind(twice) == 'NotFound'
+    assert wrapped is not not_found                       # == fails, a new value
+    assert not is_(copied, not_found) and as_kind(copied) is None
+    assert ['Internal', 'Invalid', 'Unauthenticated', 'Forbidden', 'NotFound'].index('NotFound') == 4
+    graph('error-chain', 'fmt.Errorf with %w wraps: errors.Is and errors.As walk the chain from the outside in and '
+          'find menu.ErrDishNotFound, an *apperr.Error of kind NotFound, however many layers sit on top; with %v the '
+          'text is copied but the chain is cut, so neither finds it', f'''
+      subgraph cluster_w {{ label="%w: the chain is kept"; fontname="{FONT}"; fontsize=13; color="#059669";
+        o [label="\\"handler: place order for dish 7: dish not found\\""];
+        m [label="\\"place order for dish 7: dish not found\\""];
+        s [label="menu.ErrDishNotFound\\n*apperr.Error, Kind NotFound", fillcolor="{FILL['ok']}"];
+        o -> m [label=" Unwrap"]; m -> s [label=" Unwrap"]; }}
+      subgraph cluster_v {{ label="%v: only the text"; fontname="{FONT}"; fontsize=13; color="{RED}";
+        v [label="\\"place order for dish 7: dish not found\\"\\nUnwrap gives nil", fillcolor="{FILL['bad']}"];
+        lost [label="errors.Is(err, ErrDishNotFound) is false\\nthe client gets a 500, not a 404", fillcolor="{FILL['bad']}"];
+        v -> lost; }}''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 010 errors 2
+
+STATUS_FOR = {'Internal': 500, 'Invalid': 400, 'Unauthenticated': 401, 'Forbidden': 403, 'NotFound': 404,
+              'Conflict': 409, 'RuleBroken': 422, 'TooManyRequests': 429}
+
+
+def write_error(kind, code=None, cause=False):
+    """httpx.WriteError: what the client sees and what the log gets. kind None means 'not an *apperr.Error'."""
+    if kind is None or kind == 'Internal':
+        return 500, 'internal', 'error'
+    return STATUS_FOR[kind], code, 'warn' if cause else None
+
+
+def write_error_picture():
+    assert write_error(None) == (500, 'internal', 'error')                       # a database error
+    assert write_error('NotFound', 'dish-not-found') == (404, 'dish-not-found', None)
+    assert write_error('RuleBroken', 'not-enough-portions', cause=True) == (422, 'not-enough-portions', 'warn')
+    assert write_error('Conflict', 'bad-status-change')[0] == 409
+    assert STATUS_FOR['Internal'] == 500 and len(STATUS_FOR) == 8
+    graph('write-error', 'httpx.WriteError: an error that is not an *apperr.Error, or one of kind Internal, is logged in '
+          'full and the client gets only a generic 500 with the request ID; any other kind is sent with its own status, '
+          'code and message, and a cause inside it is logged as a warning, never sent', f'''
+      e [label="a handler returns err", fillcolor="{FILL['client']}"];
+      q [label="errors.As(err, &appErr)?\\nand Kind is not Internal?", fillcolor="{FILL['lb']}"];
+      gen [label="log Error: the full error + requestId\\nclient: 500, code internal,\\n\\"Something went wrong on our side\\"", fillcolor="{FILL['bad']}"];
+      k [label="statusFor[Kind]\\nNotFound 404, Invalid 400,\\nConflict 409, RuleBroken 422"];
+      cause [label="appErr.Err set?\\nlog Warn with the cause", fillcolor="{FILL['cache']}"];
+      out [label="application/problem+json\\ntype, title, status, detail, code, requestId", fillcolor="{FILL['ok']}"];
+      e -> q;
+      q -> gen [label=" no", color="{RED}", fontcolor="{RED}"];
+      q -> k [label=" yes"]; k -> cause -> out;''', rankdir='TB')
+
+
+def request_id_chain():
+    order = ['RequestID', 'LogRequests', 'RecoverPanic', 'MuxProblems']
+    built = chain('mux', *[(lambda n: (lambda h: f'{n}({h})'))(n) for n in order])
+    assert built == 'RequestID(LogRequests(RecoverPanic(MuxProblems(mux))))'
+    assert order.index('RequestID') < order.index('LogRequests')     # the ID exists when the logger is made
+    graph('request-id-chain', 'The chain after Errors 2: RequestID runs first so the ID exists, LogRequests makes a '
+          'logger carrying it, RecoverPanic turns a panic into a 500 problem, MuxProblems turns the mux\'s own '
+          'plain-text 404 and 405 into problems, and the handler returns an error for WriteError', f'''
+      req [label="GET /menu/99\\nX-Request-ID: from-the-app-123", fillcolor="{FILL['client']}"];
+      a [label="RequestID\\nkeeps a safe ID, or rand.Text()\\nsets X-Request-ID, puts it in ctx", fillcolor="{FILL['lb']}"];
+      b [label="LogRequests\\nlogger.With(\\"requestId\\", id) into ctx"];
+      c [label="RecoverPanic\\npanic -> 500 problem"];
+      d [label="MuxProblems(mux)\\nunknown path -> 404 problem\\nwrong method -> 405 problem + Allow"];
+      h [label="httpx.HandlerFunc\\nreturns ErrDishNotFound"];
+      we [label="WriteError -> 404\\n\\"requestId\\":\\"from-the-app-123\\"", fillcolor="{FILL['ok']}"];
+      req -> a -> b -> c -> d -> h -> we;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 011 postgres 1
+
+def migrate_runs(files, applied):
+    """One run of db.Migrate: files sorted by name, each one not yet in schema_migrations is applied and recorded."""
+    done = []
+    for name in sorted(files):
+        if name.endswith('.sql') and name not in applied:
+            applied.add(name)
+            done.append(name)
+    return done
+
+
+def migrations_picture():
+    assert sorted(['10_x.sql', '9_y.sql']) == ['10_x.sql', '9_y.sql']          # why two digits go wrong
+    assert sorted(['010_x.sql', '009_y.sql']) == ['009_y.sql', '010_x.sql']    # three digits sort right
+    applied = set()
+    files = ['001_create_dishes.sql', '002_create_orders.sql', 'migrations.go']
+    assert migrate_runs(files, applied) == ['001_create_dishes.sql', '002_create_orders.sql']
+    assert migrate_runs(files, applied) == []
+    files.append('003_add_dish_description.sql')
+    assert migrate_runs(files, applied) == ['003_add_dish_description.sql']
+    graph('migrations', 'make migrate three times: the runner takes an advisory lock, makes schema_migrations, lists the '
+          'files sorted by name and runs each one not yet recorded in its own transaction; the first run applies 001 '
+          'and 002, the second applies nothing, and after 003 is added only 003 runs', f'''
+      lock [label="pg_advisory_lock(7212026)\\na second copy of the app waits here", fillcolor="{FILL['lb']}"];
+      tbl [label="CREATE TABLE IF NOT EXISTS schema_migrations"];
+      list [label="fs.ReadDir: sorted by name\\n001_..., 002_..., 003_...", fillcolor="{FILL['db']}"];
+      each [label="for each .sql not in schema_migrations:\\nBEGIN; run it; record its name; COMMIT"];
+      lock -> tbl -> list -> each;
+      r1 [label="run 1: applied 001, 002", fillcolor="{FILL['ok']}"];
+      r2 [label="run 2: nothing to do", fillcolor="{FILL['client']}"];
+      r3 [label="add 003, run 3: applied 003 only", fillcolor="{FILL['ok']}"];
+      each -> r1; each -> r2; each -> r3;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 012 postgres 2
+
+SEED = [('Jollof rice', 1500), ('Beans and plantain', 1200), ('Egusi and pounded yam', 2500)]
+
+
+def pasted(name):
+    """WHERE name = '<pasted>' : the SQL the database reads when the value is glued in."""
+    sql = f"WHERE name = '{name}'"
+    if "' OR '1'='1" in name:
+        return sql, [d for d, _ in SEED]          # the OR '1'='1' part is true for every row
+    return sql, [d for d, _ in SEED if d == name]
+
+
+def placeholder(name):
+    return 'WHERE name = $1', [d for d, _ in SEED if d == name]   # the value is only ever compared
+
+
+def placeholders_picture():
+    evil = "x' OR '1'='1"
+    sql, rows = pasted(evil)
+    assert sql == "WHERE name = 'x' OR '1'='1'" and len(rows) == 3
+    assert placeholder(evil) == ('WHERE name = $1', [])
+    assert placeholder('Jollof rice')[1] == ['Jollof rice'] == pasted('Jollof rice')[1]
+    graph('placeholders', "The same search for the name x' OR '1'='1: glued into the SQL text it becomes part of "
+          'the query and every dish comes back; sent as $1 the SQL and the value travel apart, Postgres looks for a '
+          'dish literally called that and finds none', f'''
+      inp [label="name from the client:\\nx' OR '1'='1", fillcolor="{FILL['client']}"];
+      subgraph cluster_p {{ label="fmt.Sprintf: glued in (never do this)"; fontname="{FONT}"; fontsize=13; color="{RED}";
+        p1 [label="WHERE name = 'x' OR '1'='1'"];
+        p2 [label="true for every row\\nall 3 dishes come back", fillcolor="{FILL['bad']}"];
+        p1 -> p2; }}
+      subgraph cluster_s {{ label="placeholder: sent apart"; fontname="{FONT}"; fontsize=13; color="#059669";
+        s1 [label="SQL: WHERE name = $1\\nvalue: x' OR '1'='1"];
+        s2 [label="no dish has that name\\n0 rows", fillcolor="{FILL['ok']}"];
+        s1 -> s2; }}
+      inp -> p1; inp -> s1;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 013 postgres 3
+
+def last_plate(guarded, portions, customers):
+    """Every customer orders 1 plate at the same moment. Check-then-act: all read first, then all write.
+    Guarded UPDATE: Postgres runs them one at a time and re-checks portions_left >= 1 each time."""
+    if guarded:
+        won = 0
+        for _ in range(customers):
+            if portions >= 1:
+                portions -= 1
+                won += 1
+        return won, portions
+    seen = [portions] * customers                 # everyone looks before anyone takes
+    won = sum(1 for s in seen if s >= 1)
+    return won, max(portions - 1, 0) if won else portions
+
+
+def last_plate_picture():
+    assert last_plate(False, 1, 2) == (2, 0)      # two orders, one plate
+    assert last_plate(True, 1, 2) == (1, 0)       # one 201, one 422
+    assert last_plate(True, 5, 20) == (5, 0)      # the practice: exactly five 201s
+    graph('last-plate', 'One plate of jollof left, Ada and Bayo order at the same moment: with look-then-take both read 1 '
+          'and both get an order for the one plate; with the guarded UPDATE inside a transaction Postgres runs them one '
+          "after the other, Bayo's UPDATE re-checks portions_left >= 1, finds 0, matches no row, and he gets 422", f'''
+      subgraph cluster_bad {{ label="Look, then take (in Go)"; fontname="{FONT}"; fontsize=13; color="{RED}";
+        a1 [label="Ada: Get -> 1 left"]; b1 [label="Bayo: Get -> 1 left"];
+        a2 [label="Ada: set 0, insert order"]; b2 [label="Bayo: set 0, insert order"];
+        bad [label="2 orders, 1 plate", fillcolor="{FILL['bad']}"];
+        a1 -> a2 -> bad; b1 -> b2 -> bad; }}
+      subgraph cluster_ok {{ label="UPDATE ... WHERE portions_left >= $2, in a transaction"; fontname="{FONT}"; fontsize=13; color="#059669";
+        ga [label="Ada: UPDATE matches, 1 -> 0\\nINSERT order, COMMIT"];
+        gb [label="Bayo: waits for the row lock,\\nre-checks: 0 >= 1 is false"];
+        ra [label="Ada: 201", fillcolor="{FILL['ok']}"];
+        rb [label="Bayo: no row back\\n422 not-enough-portions", fillcolor="{FILL['cache']}"];
+        ga -> ra; ga -> gb [label=" lock released"]; gb -> rb; }}''', rankdir='TB')
+
+
 if __name__ == '__main__':
     for f in (setup, request_path, write_order, pattern_wins, race, middleware_chain, middleware_order,
-              packages, layers, wiring):
+              packages, layers, wiring, strict_decoder, door_vs_service, error_chain,
+              write_error_picture, request_id_chain, migrations_picture, placeholders_picture, last_plate_picture):
         f()

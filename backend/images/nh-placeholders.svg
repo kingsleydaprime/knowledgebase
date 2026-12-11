@@ -1,0 +1,55 @@
+<svg role="img" width="466pt" height="233pt"
+ viewBox="0.00 0.00 466.00 233.00" xmlns="http://www.w3.org/2000/svg">
+<title>The same search for the name x' OR '1'='1: glued into the SQL text it becomes part of the query and every dish comes back; sent as $1 the SQL and the value travel apart, Postgres looks for a dish literally called that and finds none</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 214.74)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-214.74 448,-214.74 448,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="8,-8 8,-151.12 228,-151.12 228,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="118" y="-134.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">fmt.Sprintf: glued in (never do this)</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#059669" points="236,-8 236,-151.66 422,-151.66 422,-8 236,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="329" y="-135.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">placeholder: sent apart</text>
+</g>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M287.05,-196.74C287.05,-196.74 164.95,-196.74 164.95,-196.74 158.95,-196.74 152.95,-190.74 152.95,-184.74 152.95,-184.74 152.95,-171.66 152.95,-171.66 152.95,-165.66 158.95,-159.66 164.95,-159.66 164.95,-159.66 287.05,-159.66 287.05,-159.66 293.05,-159.66 299.05,-165.66 299.05,-171.66 299.05,-171.66 299.05,-184.74 299.05,-184.74 299.05,-190.74 293.05,-196.74 287.05,-196.74"/>
+<text xml:space="preserve" text-anchor="middle" x="226" y="-179.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">name from the client:</text>
+<text xml:space="preserve" text-anchor="middle" x="226" y="-165.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">x&#39; OR &#39;1&#39;=&#39;1</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M206.93,-121.62C206.93,-121.62 39.07,-121.62 39.07,-121.62 33.07,-121.62 27.08,-115.62 27.08,-109.62 27.08,-109.62 27.08,-97.62 27.08,-97.62 27.08,-91.62 33.08,-85.62 39.08,-85.62 39.08,-85.62 206.93,-85.62 206.93,-85.62 212.93,-85.62 218.93,-91.62 218.93,-97.62 218.93,-97.62 218.93,-109.62 218.93,-109.62 218.93,-115.62 212.93,-121.62 206.93,-121.62"/>
+<text xml:space="preserve" text-anchor="middle" x="123" y="-98.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">WHERE name = &#39;x&#39; OR &#39;1&#39;=&#39;1&#39;</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M200.27,-159.07C186.8,-149.58 170.16,-137.85 155.77,-127.71"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="157.43,-125.46 149.28,-123.14 154.21,-130.04 157.43,-125.46"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M402.43,-122.16C402.43,-122.16 255.57,-122.16 255.57,-122.16 249.57,-122.16 243.57,-116.16 243.57,-110.16 243.57,-110.16 243.57,-97.08 243.57,-97.08 243.57,-91.08 249.57,-85.08 255.57,-85.08 255.57,-85.08 402.43,-85.08 402.43,-85.08 408.43,-85.08 414.43,-91.08 414.43,-97.08 414.43,-97.08 414.43,-110.16 414.43,-110.16 414.43,-116.16 408.43,-122.16 402.43,-122.16"/>
+<text xml:space="preserve" text-anchor="middle" x="329" y="-104.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SQL: WHERE name = $1</text>
+<text xml:space="preserve" text-anchor="middle" x="329" y="-91.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">value: x&#39; OR &#39;1&#39;=&#39;1</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M251.73,-159.07C265,-149.72 281.35,-138.2 295.59,-128.17"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="297.08,-130.54 302.01,-123.64 293.86,-125.96 297.08,-130.54"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M189.68,-53.08C189.68,-53.08 56.32,-53.08 56.32,-53.08 50.32,-53.08 44.33,-47.08 44.33,-41.08 44.33,-41.08 44.33,-28 44.33,-28 44.33,-22 50.33,-16 56.33,-16 56.33,-16 189.68,-16 189.68,-16 195.68,-16 201.68,-22 201.68,-28 201.68,-28 201.68,-41.08 201.68,-41.08 201.68,-47.08 195.68,-53.08 189.68,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="123" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">true for every row</text>
+<text xml:space="preserve" text-anchor="middle" x="123" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">all 3 dishes come back</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M123,-85C123,-78.19 123,-70.26 123,-62.76"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="125.8,-62.79 123,-54.79 120.2,-62.79 125.8,-62.79"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M393.43,-53.08C393.43,-53.08 264.57,-53.08 264.57,-53.08 258.57,-53.08 252.57,-47.08 252.57,-41.08 252.57,-41.08 252.57,-28 252.57,-28 252.57,-22 258.57,-16 264.57,-16 264.57,-16 393.43,-16 393.43,-16 399.43,-16 405.43,-22 405.43,-28 405.43,-28 405.43,-41.08 405.43,-41.08 405.43,-47.08 399.43,-53.08 393.43,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="329" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no dish has that name</text>
+<text xml:space="preserve" text-anchor="middle" x="329" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">0 rows</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M329,-84.64C329,-77.88 329,-70.02 329,-62.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="331.8,-63.08 329,-55.08 326.2,-63.08 331.8,-63.08"/>
+</g>
+</g>
+</svg>

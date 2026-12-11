@@ -4,25 +4,32 @@ id: 8590a402-0e39-429f-a2c1-d9d0a256cbb3
 
 # Data with PostgreSQL 1: Tables and Migrations
 
-**A database keeps your app's data safe on disk, outside the program, so it survives restarts and crashes and can be shared by every copy of the app at once.** PostgreSQL ("Postgres") is the one we use. In Go you talk to it through a **driver**, here `pgx`, using a **pool** of open connections, plain SQL with placeholders, and transactions for anything that must happen all together or not at all.
+Stop Mama Put API and start it again, and every dish and every order is gone, because everything lives in memory. So where should the data live so it survives restarts and every copy of the app sees the same menu, and how do we create its tables the same way on every computer?
 
 ## Before you start
 <!-- bite: f897a4eb-fc0d-4af9-bf0e-68068c1563f4 -->
 
 You should have:
 
-1. Finished [[backend/frameworks/net-http/02-the-core-backend/009-errors-1|lesson 7]], so every handler returns an error and every answer is `{ data }` or a problem.
-2. Docker or Podman installed, so you can run Postgres without installing it on your computer.
+1. Finished [[backend/frameworks/net-http/02-the-core-backend/010-errors-2|Errors and Structured Responses 2]], so every handler returns an error and every answer is `{ data }` or a problem.
+2. Docker or Podman and the PostgreSQL 17 image from [[backend/frameworks/net-http/01-getting-set-up/001-installing-and-setting-up-net-http|Installing and Setting Up net/http]], so you can run Postgres without installing it on your computer.
 3. Written a `SELECT`, an `INSERT` and an `UPDATE` before. If you haven't, [[databases/index|Databases]] starts from zero.
 
 After this lesson you will be able to:
 
-1. Run Postgres in a container and connect to it from Go with a properly sized pool.
+1. Run Postgres in a container.
 2. Keep the connection string out of the code, and load it for local runs.
-3. Write migrations as SQL files, embed them in the program, and run them once each.
-4. Query with placeholders, and explain exactly why pasting values into SQL is dangerous.
-5. Pass the request's context to every query, and say what that buys you.
-6. Use a transaction and a guarded `UPDATE` so the last plate goes to one customer, however many order at once.
+3. Write migrations as SQL files, embed them in the program, and run them once each, in order.
+4. Add a starting menu in a way that's safe to run twice.
+
+The pool and real queries are [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]]; the last plate is [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]].
+
+## What a database is
+<!-- bite: 66c5dd4d-0cc6-435f-b8cc-048a5dadd48d -->
+
+**A database keeps your app's data safe on disk, outside the program, so it survives restarts and crashes and can be shared by every copy of the app at once.**
+
+PostgreSQL ("Postgres") is the one we use. In Go you talk to it through a **driver**, here `pgx`, using a **pool** of open connections, plain SQL with placeholders, and transactions for anything that must happen all together or not at all. This is part 1 of 3: Postgres running, its password kept safe, and the tables written as migrations.
 
 ## Where we stopped
 <!-- bite: 696f6b11-5ea7-45b0-9144-5d13131e1e25 -->
@@ -63,7 +70,7 @@ docker run --name mama-put-db -d \
   -p 5432:5432 postgres:17
 ```
 
-(With Podman, write `podman` instead of `docker`.) That starts Postgres in the background with a database called `mama_put` on port 5432. Lesson 28 starts the whole system with one Docker Compose command; for now one container is enough. Next time, start it again with `docker start mama-put-db`.
+(With Podman, write `podman` instead of `docker`.) That starts Postgres in the background with a database called `mama_put` on port 5432. [[backend/frameworks/net-http/08-production/084-production-config-and-docker-1|Production Config and Docker 1]] starts the whole system with one Docker Compose command; for now one container is enough. Next time, start it again with `docker start mama-put-db`.
 
 **The driver**, from the project folder:
 
@@ -94,7 +101,7 @@ DATABASE_URL=postgres://user:password@localhost:5432/mama_put
 STAFF_KEY=change-me
 ```
 
-Go doesn't read `.env` files by itself, and the app shouldn't: in production, settings come from the real environment (lesson 28). For running on your laptop, a **Makefile** loads the file and runs the commands. Create `Makefile` in the project root:
+Go doesn't read `.env` files by itself, and the app shouldn't: in production, settings come from the real environment ([[backend/frameworks/net-http/08-production/084-production-config-and-docker-1|Production Config and Docker 1]]). For running on your laptop, a **Makefile** loads the file and runs the commands. Create `Makefile` in the project root:
 
 ```makefile
 -include .env
@@ -154,13 +161,19 @@ CREATE TABLE orders (
 CREATE INDEX orders_dish_id_idx ON orders (dish_id);
 ```
 
+## Choices worth seeing in the tables
+<!-- bite: 85ff3a27-4a85-41b6-a8b4-118da2352926 -->
+
 A few choices worth seeing:
 
 1. **`GENERATED ALWAYS AS IDENTITY`** makes Postgres choose each new `id`, counting up. No more `nextID` and mutex.
 2. **`CHECK` constraints** repeat Mama's rules in the database itself: a price above 0, no negative portions, only three statuses. If a bug in our Go code ever tries to break them, Postgres refuses. The database is the last line of defence, and the only one that holds for every program that ever touches it.
-3. **`REFERENCES dishes (id)`** is a **foreign key**: an order can't point at a dish that doesn't exist, and a dish with orders can't be deleted. (Lesson 9's practice deals with what "removing" a dish should then mean.)
+3. **`REFERENCES dishes (id)`** is a **foreign key**: an order can't point at a dish that doesn't exist, and a dish with orders can't be deleted. (The practice in [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|Listing 1]] deals with what "removing" a dish should then mean.)
 4. **`timestamptz`** stores a moment in time, with the time zone handled properly. Always use it, not `timestamp`.
 5. **The index on `dish_id`** makes "orders for this dish" fast. Postgres doesn't create indexes for foreign keys by itself.
+
+## Embedding the migrations in the program
+<!-- bite: 2675bcea-91fd-4901-bdc5-13fb40e65331 -->
 
 Now the Go part. We want the migrations **inside** the program, so the program can never be run against the wrong files. Go can do that with `embed`. Create `migrations/migrations.go`, in the same folder as the SQL files:
 
@@ -259,6 +272,9 @@ func Migrate(ctx context.Context, pool *pgxpool.Pool, files fs.FS) error {
 }
 ```
 
+## What the runner does
+<!-- bite: 72fbdbc3-8578-4767-81c5-57b8543713db -->
+
 Read it top to bottom:
 
 1. **It borrows one connection** from the pool and keeps it for the whole run, because the lock belongs to a connection.
@@ -267,7 +283,12 @@ Read it top to bottom:
 4. **It lists the files.** `fs.ReadDir` returns them sorted by name, which is why the files start with `001_`, `002_`. Use three digits, so `010` sorts after `009`.
 5. **For each file not yet run**, it runs the SQL and records the name, **in one transaction**. If the SQL fails halfway, nothing is recorded and nothing is changed. Fix the file, run again.
 
-The function takes the files as an `fs.FS`, an interface, not the embedded `migrations.FS` directly. A test can pass in a folder of test migrations instead. Lesson 5's habit again.
+![make migrate three times: the runner takes advisory lock 7212026 (a second copy of the app waits there), creates schema_migrations if needed, lists the files sorted by name, and runs each .sql file not yet recorded in its own transaction; run 1 applies 001 and 002, run 2 does nothing, and after 003 is added, run 3 applies only 003](../../../images/nh-migrations.svg)
+
+The function takes the files as an `fs.FS`, an interface, not the embedded `migrations.FS` directly. A test can pass in a folder of test migrations instead. The habit from [[backend/frameworks/net-http/02-the-core-backend/006-wiring-dependencies|Wiring Dependencies]] again.
+
+## A command to run it
+<!-- bite: d76aa428-3cda-4058-b81f-69cdb98745a1 -->
 
 Now a tiny program to run it, `cmd/migrate/main.go`:
 
@@ -318,6 +339,11 @@ func run(ctx context.Context, seed bool) error {
 
 `flag.Bool` declares a command-line option, `-seed`, and `flag.Parse()` reads the ones given. `make seed` runs `go run ./cmd/migrate -seed`.
 
+`db.Open` makes the pool. It's the first thing [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]] writes, so `make migrate` runs from there; until then the program won't build.
+
+## The starting menu
+<!-- bite: e79eca30-9087-4e90-b2e4-19fa8befa402 -->
+
 The seed, at the bottom of `internal/db/migrate.go`:
 
 ```go
@@ -335,11 +361,103 @@ func Seed(ctx context.Context, pool *pgxpool.Pool) error {
 }
 ```
 
-The `WHERE NOT EXISTS` makes it safe to run twice: the second time, the menu isn't empty, so nothing is added. Something you can run again without harm is called **idempotent**, a word that gets a whole lesson in lesson 15.
+The `WHERE NOT EXISTS` makes it safe to run twice: the second time, the menu isn't empty, so nothing is added. Something you can run again without harm is called **idempotent**, a word that gets a whole lesson in [[backend/frameworks/net-http/04-who-can-do-what/031-idempotency-1|Idempotency 1]].
 
-**Next:** [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2: The Pool and a Real Repository]].
+## The Go in this lesson
+<!-- bite: 99afdb98-ff8e-4bb6-a714-c947d8f296c1 -->
+
+1. **`//go:embed *.sql`** above **`var FS embed.FS`**: A directive that copies matching files into the program when it's built. The comment must sit right above the variable, with no space after `//`.
+2. **`fs.FS`, `fs.ReadDir`, `fs.ReadFile`**: `fs.FS` is the standard interface for "a set of files", whether on disk, embedded, or made up in a test. `ReadDir` lists a folder (sorted by name); `ReadFile` reads one file.
+3. **`7_212_026`**: Underscores in a number literal are allowed and ignored, just to make long numbers readable.
+4. **`defer conn.Exec(context.Background(), ...)`**: You can defer any call. We use `context.Background()` (a context that's never cancelled) for the unlock, so it still runs even if `ctx` was cancelled.
+5. **`flag.Bool("seed", false, "...")`** and **`*seed`**: Declares a command-line option and returns a **pointer** to its value, which is filled in by `flag.Parse()`. You read it with `*seed`.
+6. **`pgx.BeginFunc(ctx, conn, func(tx pgx.Tx) error { ... })`**: Starts a transaction, runs your function, and commits if it returns `nil` or rolls back if it returns an error. Data with PostgreSQL 3 leans on it.
+
+## Check your understanding
+<!-- bite: 6c942721-c84d-43dc-87eb-43445c73d1d7 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: mcq id="8b7a5231" -->
+   A team names its migrations `9_add_notes.sql` and `10_add_prices.sql`. `fs.ReadDir` sorts by name. Which runs first?
+
+   - [x] `10_add_prices.sql`, because names sort character by character and `1` comes before `9`
+   - [ ] `9_add_notes.sql`, because 9 is less than 10
+   - [ ] Whichever file was created first
+   - [ ] Both at once
+
+   <details><summary>Answer</summary>
+
+   Names are text, not numbers, so `10_` sorts before `9_`. With three digits, `009_` sorts before `010_`, which is why the lesson's files start `001_`, `002_`.
+
+   </details>
+
+2. <!-- q: mcq id="74e2a964" -->
+   `001_create_dishes.sql` has already run on your laptop and in production. You notice a column is missing and add it to that same file. What happens on the next `make migrate`?
+
+   - [x] Nothing: `001` is already in `schema_migrations`, so it's skipped and the column is never added
+   - [ ] Postgres adds the missing column
+   - [ ] The runner runs `001` again from the start
+   - [ ] The runner fails with "migration changed"
+
+   <details><summary>Answer</summary>
+
+   The runner only checks names. A file that has run is never read again, so the change happens nowhere that already ran it. Write a new migration, `003_...`, instead.
+
+   </details>
+
+3. <!-- q: open id="51a5874c" -->
+   Two copies of Mama Put API start at the same moment during a deploy, and both run `Migrate`. Why does `Migrate` take an advisory lock first?
+
+   <details><summary>Answer</summary>
+
+   So they don't both run the same migration. The second waits on the lock until the first has finished, then finds nothing left to do.
+
+   </details>
+
+4. <!-- q: exact id="3b061864" answer="3" -->
+   The menu is empty. You run `make seed`, which adds three dishes only `WHERE NOT EXISTS (SELECT 1 FROM dishes)`, and then run `make seed` again. How many dishes are in the menu?
+
+   <details><summary>Answer</summary>
+
+   3. The second time the menu isn't empty, so the `WHERE NOT EXISTS` stops the insert. Something you can run again without harm is **idempotent**.
+
+   </details>
+
+5. <!-- q: mcq id="41cb8261" -->
+   A bug in the Go code tries `INSERT INTO dishes (name, price_naira) VALUES ('Akara', 0)`. The table was made by `001_create_dishes.sql`. What happens?
+
+   - [x] Postgres refuses the row, because `CHECK (price_naira > 0)` fails
+   - [ ] The row is added with a price of 0
+   - [ ] Postgres changes the price to the default
+   - [ ] The row is added and a warning is logged
+
+   <details><summary>Answer</summary>
+
+   `CHECK` constraints repeat Mama's rules in the database itself, so they hold for every program that ever touches it, even a buggy one.
+
+   </details>
+
+## Before moving on
+<!-- bite: d8221de2-8430-4f1b-847d-2eec33080b3d -->
+
+Postgres is running, its password is out of the code, the tables are migrations that run once each in order, and the starting menu is safe to add twice.
+
+But the app can't reach the database yet: `db.Open` doesn't exist, and every store is still in memory.
+
+**Next:** [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2: The Pool and a Real Repository]]. A sized pool, a context on every query, and the menu store in SQL, with placeholders.
+
+## Related
+<!-- bite: 57d2929e-099b-4246-bc5e-2e8c6a9d755e -->
+
+- [[backend/frameworks/net-http/02-the-core-backend/010-errors-2|Previous: Errors and Structured Responses 2]]
+- [[databases/index|Databases]] — tables, keys and constraints from zero
+- [[backend/05-database-internals/index|Database Internals]] — migrations, pools and transactions in any framework
+- [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|The same lesson in Express]]
 
 ## About this lesson
 <!-- bite: d435f72a-6b90-4677-9efe-dea70dac6a51 -->
 
-Part 1 of 3 of the old lesson *Data with PostgreSQL*, split on 2026-12-10 without re-checking the content. Its quiz, practice and project tree are in [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3: The Last Plate]] until it is brought to the standard.
+- **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, quiz) without running the code again.
+- **Level:** Intermediate. Lesson 11, part 1 of 3 on data with PostgreSQL, in [[backend/frameworks/net-http/index|net/http]]. Covers Postgres in a container, `.env` and a Makefile, migrations as embedded SQL files, a migration runner with an advisory lock, and an idempotent seed. Written for Go 1.24 or later, pgx v5 and PostgreSQL 17.
+- **History:** split from the single "Data with PostgreSQL" lesson on 2026-12-10.

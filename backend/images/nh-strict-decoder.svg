@@ -1,0 +1,92 @@
+<svg role="img" width="670pt" height="535pt"
+ viewBox="0.00 0.00 670.00 535.00" xmlns="http://www.w3.org/2000/svg">
+<title>Every body passes four checks in order, content type, a 1 MB cap, no unknown fields, one object only, and then the validate tags, which report every bad field at once; the first check that fails sends a 400 with a message a phone developer can act on</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 516.57)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-516.57 652.48,-516.57 652.48,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M482.98,-498.57C482.98,-498.57 363.12,-498.57 363.12,-498.57 357.12,-498.57 351.12,-492.57 351.12,-486.57 351.12,-486.57 351.12,-473.49 351.12,-473.49 351.12,-467.49 357.12,-461.49 363.12,-461.49 363.12,-461.49 482.98,-461.49 482.98,-461.49 488.98,-461.49 494.98,-467.49 494.98,-473.49 494.98,-473.49 494.98,-486.57 494.98,-486.57 494.98,-492.57 488.98,-498.57 482.98,-498.57"/>
+<text xml:space="preserve" text-anchor="middle" x="423.05" y="-481.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST /menu</text>
+<text xml:space="preserve" text-anchor="middle" x="423.05" y="-467.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">body + Content&#45;Type</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M526.85,-428.49C526.85,-428.49 319.25,-428.49 319.25,-428.49 313.25,-428.49 307.25,-422.49 307.25,-416.49 307.25,-416.49 307.25,-404.49 307.25,-404.49 307.25,-398.49 313.25,-392.49 319.25,-392.49 319.25,-392.49 526.85,-392.49 526.85,-392.49 532.85,-392.49 538.85,-398.49 538.85,-404.49 538.85,-404.49 538.85,-416.49 538.85,-416.49 538.85,-422.49 532.85,-428.49 526.85,-428.49"/>
+<text xml:space="preserve" text-anchor="middle" x="423.05" y="-404.89" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. Content&#45;Type is application/json?</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M423.05,-460.93C423.05,-453.9 423.05,-445.7 423.05,-438.02"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="425.85,-438.22 423.05,-430.22 420.25,-438.22 425.85,-438.22"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M408.6,-349.24C408.6,-349.24 205.5,-349.24 205.5,-349.24 199.5,-349.24 193.5,-343.24 193.5,-337.24 193.5,-337.24 193.5,-325.24 193.5,-325.24 193.5,-319.24 199.5,-313.24 205.5,-313.24 205.5,-313.24 408.6,-313.24 408.6,-313.24 414.6,-313.24 420.6,-319.24 420.6,-325.24 420.6,-325.24 420.6,-337.24 420.6,-337.24 420.6,-343.24 414.6,-349.24 408.6,-349.24"/>
+<text xml:space="preserve" text-anchor="middle" x="307.05" y="-325.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. under 1 MB? (MaxBytesReader)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M396.73,-391.96C380.27,-381 358.89,-366.76 341.14,-354.94"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="342.74,-352.64 334.53,-350.54 339.63,-357.3 342.74,-352.64"/>
+</g>
+<g id="node8" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M622.47,-349.24C622.47,-349.24 457.62,-349.24 457.62,-349.24 451.62,-349.24 445.62,-343.24 445.62,-337.24 445.62,-337.24 445.62,-325.24 445.62,-325.24 445.62,-319.24 451.62,-313.24 457.62,-313.24 457.62,-313.24 622.47,-313.24 622.47,-313.24 628.47,-313.24 634.47,-319.24 634.47,-325.24 634.47,-325.24 634.47,-337.24 634.47,-337.24 634.47,-343.24 628.47,-349.24 622.47,-349.24"/>
+<text xml:space="preserve" text-anchor="middle" x="540.05" y="-325.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">400 send the body as JSON</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#dc2626" stroke-dasharray="5,2" d="M449.6,-391.96C466.2,-381 487.76,-366.76 505.67,-354.94"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="507.21,-357.28 512.34,-350.53 504.12,-352.61 507.21,-357.28"/>
+<text xml:space="preserve" text-anchor="middle" x="509.93" y="-366.04" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">text/plain</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M380.1,-280.24C380.1,-280.24 234,-280.24 234,-280.24 228,-280.24 222,-274.24 222,-268.24 222,-268.24 222,-255.16 222,-255.16 222,-249.16 228,-243.16 234,-243.16 234,-243.16 380.1,-243.16 380.1,-243.16 386.1,-243.16 392.1,-249.16 392.1,-255.16 392.1,-255.16 392.1,-268.24 392.1,-268.24 392.1,-274.24 386.1,-280.24 380.1,-280.24"/>
+<text xml:space="preserve" text-anchor="middle" x="307.05" y="-262.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. only known fields?</text>
+<text xml:space="preserve" text-anchor="middle" x="307.05" y="-249.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(DisallowUnknownFields)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M307.05,-312.85C307.05,-305.92 307.05,-297.78 307.05,-290.1"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="309.85,-290.25 307.05,-282.25 304.25,-290.25 309.85,-290.25"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M265.35,-199.91C265.35,-199.91 102.75,-199.91 102.75,-199.91 96.75,-199.91 90.75,-193.91 90.75,-187.91 90.75,-187.91 90.75,-175.91 90.75,-175.91 90.75,-169.91 96.75,-163.91 102.75,-163.91 102.75,-163.91 265.35,-163.91 265.35,-163.91 271.35,-163.91 277.35,-169.91 277.35,-175.91 277.35,-175.91 277.35,-187.91 277.35,-187.91 277.35,-193.91 271.35,-199.91 265.35,-199.91"/>
+<text xml:space="preserve" text-anchor="middle" x="184.05" y="-176.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4. one object, then nothing?</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M278.52,-242.66C260.97,-231.55 238.32,-217.23 219.6,-205.39"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="221.11,-203.04 212.86,-201.13 218.12,-207.77 221.11,-203.04"/>
+</g>
+<g id="node9" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M547.6,-199.91C547.6,-199.91 314.5,-199.91 314.5,-199.91 308.5,-199.91 302.5,-193.91 302.5,-187.91 302.5,-187.91 302.5,-175.91 302.5,-175.91 302.5,-169.91 308.5,-163.91 314.5,-163.91 314.5,-163.91 547.6,-163.91 547.6,-163.91 553.6,-163.91 559.6,-169.91 559.6,-175.91 559.6,-175.91 559.6,-187.91 559.6,-187.91 559.6,-193.91 553.6,-199.91 547.6,-199.91"/>
+<text xml:space="preserve" text-anchor="middle" x="431.05" y="-176.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">400 &quot;priceNiara&quot; is not a field we accept</text>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="#dc2626" stroke-dasharray="5,2" d="M335.81,-242.66C353.59,-231.5 376.54,-217.1 395.46,-205.23"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="396.73,-207.75 402.02,-201.12 393.75,-203 396.73,-207.75"/>
+<text xml:space="preserve" text-anchor="middle" x="391.1" y="-216.71" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">a typo</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M302.1,-130.91C302.1,-130.91 66,-130.91 66,-130.91 60,-130.91 54,-124.91 54,-118.91 54,-118.91 54,-105.83 54,-105.83 54,-99.83 60,-93.83 66,-93.83 66,-93.83 302.1,-93.83 302.1,-93.83 308.1,-93.83 314.1,-99.83 314.1,-105.83 314.1,-105.83 314.1,-118.91 314.1,-118.91 314.1,-124.91 308.1,-130.91 302.1,-130.91"/>
+<text xml:space="preserve" text-anchor="middle" x="184.05" y="-113.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5. validate tags</text>
+<text xml:space="preserve" text-anchor="middle" x="184.05" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">name required, max=80; priceNaira gt=0</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M184.05,-163.52C184.05,-156.59 184.05,-148.45 184.05,-140.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="186.85,-140.92 184.05,-132.92 181.25,-140.92 186.85,-140.92"/>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M146.1,-43.83C146.1,-43.83 12,-43.83 12,-43.83 6,-43.83 0,-37.83 0,-31.83 0,-31.83 0,-18.75 0,-18.75 0,-12.75 6,-6.75 12,-6.75 12,-6.75 146.1,-6.75 146.1,-6.75 152.1,-6.75 158.1,-12.75 158.1,-18.75 158.1,-18.75 158.1,-31.83 158.1,-31.83 158.1,-37.83 152.1,-43.83 146.1,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="79.05" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a clean menu.NewDish</text>
+<text xml:space="preserve" text-anchor="middle" x="79.05" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">goes to the service</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M161.78,-93.33C146.19,-80.69 125.2,-63.69 108.27,-49.96"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="110.44,-48.12 102.46,-45.26 106.91,-52.47 110.44,-48.12"/>
+</g>
+<g id="node10" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M383.1,-50.58C383.1,-50.58 195,-50.58 195,-50.58 189,-50.58 183,-44.58 183,-38.58 183,-38.58 183,-12 183,-12 183,-6 189,0 195,0 195,0 383.1,0 383.1,0 389.1,0 395.1,-6 395.1,-12 395.1,-12 395.1,-38.58 395.1,-38.58 395.1,-44.58 389.1,-50.58 383.1,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="289.05" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">400 some fields are not valid</text>
+<text xml:space="preserve" text-anchor="middle" x="289.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">name: is required</text>
+<text xml:space="preserve" text-anchor="middle" x="289.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">priceNaira: must be more than 0</text>
+</g>
+<g id="edge9" class="edge">
+<path fill="none" stroke="#dc2626" stroke-dasharray="5,2" d="M206.32,-93.33C219.35,-82.76 236.16,-69.14 251.22,-56.94"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="252.82,-59.25 257.27,-52.04 249.3,-54.9 252.82,-59.25"/>
+<text xml:space="preserve" text-anchor="middle" x="276.3" y="-67.38" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">name &quot;&quot;, price &#45;5</text>
+</g>
+</g>
+</svg>

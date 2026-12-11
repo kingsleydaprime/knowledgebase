@@ -1,0 +1,52 @@
+<svg role="img" width="644pt" height="287pt"
+ viewBox="0.00 0.00 644.00 287.00" xmlns="http://www.w3.org/2000/svg">
+<title>fmt.Errorf with %w wraps: errors.Is and errors.As walk the chain from the outside in and find menu.ErrDishNotFound, an *apperr.Error of kind NotFound, however many layers sit on top; with %v the text is copied but the chain is cut, so neither finds it</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 269.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-269.24 626,-269.24 626,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#059669" points="8,-8 8,-242.7 324,-242.7 324,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="166" y="-226.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">%w: the chain is kept</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="332,-88.33 332,-243.24 600,-243.24 600,-88.33 332,-88.33"/>
+<text xml:space="preserve" text-anchor="middle" x="466" y="-226.89" font-family="Helvetica,Arial,sans-serif" font-size="13.00">%v: only the text</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M304.3,-213.2C304.3,-213.2 27.7,-213.2 27.7,-213.2 21.7,-213.2 15.7,-207.2 15.7,-201.2 15.7,-201.2 15.7,-189.2 15.7,-189.2 15.7,-183.2 21.7,-177.2 27.7,-177.2 27.7,-177.2 304.3,-177.2 304.3,-177.2 310.3,-177.2 316.3,-183.2 316.3,-189.2 316.3,-189.2 316.3,-201.2 316.3,-201.2 316.3,-207.2 310.3,-213.2 304.3,-213.2"/>
+<text xml:space="preserve" text-anchor="middle" x="166" y="-189.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">&quot;handler: place order for dish 7: dish not found&quot;</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M278.43,-132.87C278.43,-132.87 53.57,-132.87 53.57,-132.87 47.57,-132.87 41.58,-126.87 41.58,-120.87 41.58,-120.87 41.58,-108.87 41.58,-108.87 41.58,-102.87 47.58,-96.87 53.58,-96.87 53.58,-96.87 278.43,-96.87 278.43,-96.87 284.43,-96.87 290.43,-102.87 290.43,-108.87 290.43,-108.87 290.43,-120.87 290.43,-120.87 290.43,-126.87 284.43,-132.87 278.43,-132.87"/>
+<text xml:space="preserve" text-anchor="middle" x="166" y="-109.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">&quot;place order for dish 7: dish not found&quot;</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M166,-176.82C166,-166.85 166,-154.11 166,-142.87"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="168.8,-142.99 166,-134.99 163.2,-142.99 168.8,-142.99"/>
+<text xml:space="preserve" text-anchor="middle" x="186.62" y="-150.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> Unwrap</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M251.05,-53.08C251.05,-53.08 80.95,-53.08 80.95,-53.08 74.95,-53.08 68.95,-47.08 68.95,-41.08 68.95,-41.08 68.95,-28 68.95,-28 68.95,-22 74.95,-16 80.95,-16 80.95,-16 251.05,-16 251.05,-16 257.05,-16 263.05,-22 263.05,-28 263.05,-28 263.05,-41.08 263.05,-41.08 263.05,-47.08 257.05,-53.08 251.05,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="166" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu.ErrDishNotFound</text>
+<text xml:space="preserve" text-anchor="middle" x="166" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">*apperr.Error, Kind NotFound</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M166,-96.49C166,-86.66 166,-74.14 166,-63.01"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="168.8,-63.21 166,-55.21 163.2,-63.21 168.8,-63.21"/>
+<text xml:space="preserve" text-anchor="middle" x="186.62" y="-69.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> Unwrap</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M578.42,-213.74C578.42,-213.74 353.57,-213.74 353.57,-213.74 347.57,-213.74 341.57,-207.74 341.57,-201.74 341.57,-201.74 341.57,-188.66 341.57,-188.66 341.57,-182.66 347.57,-176.66 353.57,-176.66 353.57,-176.66 578.42,-176.66 578.42,-176.66 584.42,-176.66 590.42,-182.66 590.42,-188.66 590.42,-188.66 590.42,-201.74 590.42,-201.74 590.42,-207.74 584.42,-213.74 578.42,-213.74"/>
+<text xml:space="preserve" text-anchor="middle" x="466" y="-196.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">&quot;place order for dish 7: dish not found&quot;</text>
+<text xml:space="preserve" text-anchor="middle" x="466" y="-182.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Unwrap gives nil</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M579.55,-133.41C579.55,-133.41 352.45,-133.41 352.45,-133.41 346.45,-133.41 340.45,-127.41 340.45,-121.41 340.45,-121.41 340.45,-108.33 340.45,-108.33 340.45,-102.33 346.45,-96.33 352.45,-96.33 352.45,-96.33 579.55,-96.33 579.55,-96.33 585.55,-96.33 591.55,-102.33 591.55,-108.33 591.55,-108.33 591.55,-121.41 591.55,-121.41 591.55,-127.41 585.55,-133.41 579.55,-133.41"/>
+<text xml:space="preserve" text-anchor="middle" x="466" y="-116.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">errors.Is(err, ErrDishNotFound) is false</text>
+<text xml:space="preserve" text-anchor="middle" x="466" y="-102.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the client gets a 500, not a 404</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M466,-176.03C466,-166.34 466,-154.22 466,-143.4"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="468.8,-143.45 466,-135.45 463.2,-143.45 468.8,-143.45"/>
+</g>
+</g>
+</svg>

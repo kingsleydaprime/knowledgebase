@@ -1,0 +1,62 @@
+<svg role="img" width="597pt" height="347pt"
+ viewBox="0.00 0.00 597.00 347.00" xmlns="http://www.w3.org/2000/svg">
+<title>make migrate three times: the runner takes an advisory lock, makes schema_migrations, lists the files sorted by name and runs each one not yet recorded in its own transaction; the first run applies 001 and 002, the second applies nothing, and after 003 is added only 003 runs</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 329.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-329.24 578.98,-329.24 578.98,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M358.85,-311.24C358.85,-311.24 146.75,-311.24 146.75,-311.24 140.75,-311.24 134.75,-305.24 134.75,-299.24 134.75,-299.24 134.75,-286.16 134.75,-286.16 134.75,-280.16 140.75,-274.16 146.75,-274.16 146.75,-274.16 358.85,-274.16 358.85,-274.16 364.85,-274.16 370.85,-280.16 370.85,-286.16 370.85,-286.16 370.85,-299.24 370.85,-299.24 370.85,-305.24 364.85,-311.24 358.85,-311.24"/>
+<text xml:space="preserve" text-anchor="middle" x="252.8" y="-293.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pg_advisory_lock(7212026)</text>
+<text xml:space="preserve" text-anchor="middle" x="252.8" y="-280.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a second copy of the app waits here</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M407.6,-242.16C407.6,-242.16 98,-242.16 98,-242.16 92,-242.16 86,-236.16 86,-230.16 86,-230.16 86,-218.16 86,-218.16 86,-212.16 92,-206.16 98,-206.16 98,-206.16 407.6,-206.16 407.6,-206.16 413.6,-206.16 419.6,-212.16 419.6,-218.16 419.6,-218.16 419.6,-230.16 419.6,-230.16 419.6,-236.16 413.6,-242.16 407.6,-242.16"/>
+<text xml:space="preserve" text-anchor="middle" x="252.8" y="-218.56" font-family="Helvetica,Arial,sans-serif" font-size="13.00">CREATE TABLE IF NOT EXISTS schema_migrations</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M252.8,-273.52C252.8,-266.85 252.8,-259.16 252.8,-251.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="255.6,-251.92 252.8,-243.92 250,-251.92 255.6,-251.92"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M331.85,-174.16C331.85,-174.16 173.75,-174.16 173.75,-174.16 167.75,-174.16 161.75,-168.16 161.75,-162.16 161.75,-162.16 161.75,-149.08 161.75,-149.08 161.75,-143.08 167.75,-137.08 173.75,-137.08 173.75,-137.08 331.85,-137.08 331.85,-137.08 337.85,-137.08 343.85,-143.08 343.85,-149.08 343.85,-149.08 343.85,-162.16 343.85,-162.16 343.85,-168.16 337.85,-174.16 331.85,-174.16"/>
+<text xml:space="preserve" text-anchor="middle" x="252.8" y="-156.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">fs.ReadDir: sorted by name</text>
+<text xml:space="preserve" text-anchor="middle" x="252.8" y="-143.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">001_..., 002_..., 003_...</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M252.8,-205.68C252.8,-198.96 252.8,-191.13 252.8,-183.72"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="255.6,-184.2 252.8,-176.2 250,-184.2 255.6,-184.2"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M370.48,-105.08C370.48,-105.08 135.12,-105.08 135.12,-105.08 129.12,-105.08 123.12,-99.08 123.12,-93.08 123.12,-93.08 123.12,-80 123.12,-80 123.12,-74 129.12,-68 135.12,-68 135.12,-68 370.48,-68 370.48,-68 376.48,-68 382.48,-74 382.48,-80 382.48,-80 382.48,-93.08 382.48,-93.08 382.48,-99.08 376.48,-105.08 370.48,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="252.8" y="-87.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">for each .sql not in schema_migrations:</text>
+<text xml:space="preserve" text-anchor="middle" x="252.8" y="-74.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">BEGIN; run it; record its name; COMMIT</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M252.8,-136.64C252.8,-129.88 252.8,-122.02 252.8,-114.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="255.6,-115.08 252.8,-107.08 250,-115.08 255.6,-115.08"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M147.6,-36C147.6,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 147.6,0 147.6,0 153.6,0 159.6,-6 159.6,-12 159.6,-12 159.6,-24 159.6,-24 159.6,-30 153.6,-36 147.6,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="79.8" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">run 1: applied 001, 002</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M205.53,-67.36C183.44,-58.86 157.02,-48.7 134.11,-39.89"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="135.41,-37.39 126.94,-37.13 133.4,-42.61 135.41,-37.39"/>
+</g>
+<g id="node6" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M309.35,-36C309.35,-36 196.25,-36 196.25,-36 190.25,-36 184.25,-30 184.25,-24 184.25,-24 184.25,-12 184.25,-12 184.25,-6 190.25,0 196.25,0 196.25,0 309.35,0 309.35,0 315.35,0 321.35,-6 321.35,-12 321.35,-12 321.35,-24 321.35,-24 321.35,-30 315.35,-36 309.35,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="252.8" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">run 2: nothing to do</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M252.8,-67.36C252.8,-60.69 252.8,-53 252.8,-45.74"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="255.6,-45.76 252.8,-37.76 250,-45.76 255.6,-45.76"/>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M548.98,-36C548.98,-36 358.62,-36 358.62,-36 352.62,-36 346.62,-30 346.62,-24 346.62,-24 346.62,-12 346.62,-12 346.62,-6 352.62,0 358.62,0 358.62,0 548.98,0 548.98,0 554.98,0 560.98,-6 560.98,-12 560.98,-12 560.98,-24 560.98,-24 560.98,-30 554.98,-36 548.98,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="453.8" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">add 003, run 3: applied 003 only</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M307.72,-67.36C333.73,-58.75 364.89,-48.43 391.75,-39.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="392.53,-42.23 399.24,-37.06 390.77,-36.92 392.53,-42.23"/>
+</g>
+</g>
+</svg>

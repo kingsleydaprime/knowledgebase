@@ -38,6 +38,9 @@ projects/
 # local builds of the subjects' projects (Mama Put ML, etc.): kept between sessions, never committed
 workspace/
 
+# Local mentor backlog
+/mentor.md
+
 # what the Python labs write when they run
 **/labs/**/data/
 **/labs/**/plots/

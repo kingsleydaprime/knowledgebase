@@ -4,7 +4,32 @@ id: 33c7da30-2119-4254-86c2-7b242e9180b7
 
 # Errors and Structured Responses 2: One Error Handler
 
-**This lesson carries on from [[backend/frameworks/net-http/02-the-core-backend/009-errors-1|Errors and Structured Responses 1: One Shape, in Business Words]].**
+In part 1 every error became an `*apperr.Error` with a kind, a code and a message, but nothing sends them yet. So how do we turn every error, from every handler, into one response shape in one place, and give each request a number you can find in your logs?
+
+## Before you start
+<!-- bite: 92074297-cb18-42ff-aa53-6b493afc0eed -->
+
+You should have `internal/apperr` and the features' sentinels rewritten as `*apperr.Error` from [[backend/frameworks/net-http/02-the-core-backend/009-errors-1|Errors and Structured Responses 1]].
+
+After this lesson you will be able to:
+
+1. Give every request an ID that's in the response, the error and the log.
+2. Turn every error into a problem-details response in one function, without leaking what the client shouldn't see.
+3. Write handlers that return errors instead of writing them.
+4. Wrap every success in the same `{ "data": ... }` envelope.
+5. Make the mux's own 404 and 405 answers use the same shape.
+
+## What one error handler means
+<!-- bite: a7e84180-7685-4201-bab4-ec12339bbffb -->
+
+**One error handler means a single function decides how every error looks on the wire: which status, which body, what gets logged and what stays secret.** Handlers just return their errors to it.
+
+This is part 2 of 2. We give each request an ID first, because every error will carry it, then write `WriteError`, then change every handler to return its errors.
+
+## Where we stopped
+<!-- bite: 69670460-9979-4067-b3d0-e23354c6af37 -->
+
+The errors speak in business words now, but the answers still come in four shapes: bare JSON for success, `{"error", "fields"}` for bad input, plain text from `http.Error`, and the mux's own `404 page not found`. And when a customer rings to say "the app said something went wrong", there's nothing to search the logs for.
 
 ## Step 3: request IDs
 <!-- bite: f76b6e1d-99fe-498d-b904-596a080cc4e7 -->
@@ -49,12 +74,15 @@ func RequestIDFrom(ctx context.Context) string {
 
 What each part does:
 
-1. **It keeps an ID the caller sent, if it's safe.** When the phone app or another service already has an ID for this request, using it means one ID follows the request across every system (lesson 27 builds on this). "Safe" means short and plain: a client could otherwise send a 10 MB header, or text with newlines that forges extra lines in your logs.
+1. **It keeps an ID the caller sent, if it's safe.** When the phone app or another service already has an ID for this request, using it means one ID follows the request across every system ([[backend/frameworks/net-http/08-production/074-observability-1|Observability 1]] builds on this). "Safe" means short and plain: a client could otherwise send a 10 MB header, or text with newlines that forges extra lines in your logs.
 2. **Otherwise it makes one.** `crypto/rand.Text()` gives 26 random characters, like `GQ7XKZ5V2M4NA6PBRWH3JCTYDE`. Random enough that two requests never share one.
 3. **It sends it back** in the `X-Request-ID` response header, so the client can show it or log it.
 4. **It puts it in the context**, under a key whose type is `ctxKey`, which is unexported. No other package can make a key of that type, so no other package can accidentally overwrite or read our value except through `RequestIDFrom`. Always use your own unexported key type for context values.
 
 `r.WithContext(ctx)` makes a copy of the request with the new context, and that's what goes down the chain.
+
+## A logger that knows the request ID
+<!-- bite: 89d9979c-aec5-47fa-ad40-caa457726b76 -->
 
 Now the logger. It'd be useful if every log line written during a request already included the request ID, without each caller adding it. Change `LogRequests` in `middleware.go` so it builds a logger for this request and puts it in the context too:
 
@@ -114,6 +142,9 @@ X-Request-ID: GQ7XKZ5V2M4NA6PBRWH3JCTYDE
 ```
 
 The first four fields come from the standard, RFC 9457. `type` is a URL naming this kind of problem (it can point at a page explaining it, though it doesn't have to), `title` is a short summary that's the same every time, `status` repeats the HTTP status, and `detail` explains this case. We add `code`, the short form for programs, `requestId`, and for bad input, `errors`, the list of fields.
+
+## `WriteError`, the one place
+<!-- bite: 237bed5a-2288-4b4e-b84f-5c6994079cc6 -->
 
 Using a standard shape means client developers, and the tools they use, may already know how to read it. Make `internal/httpx/errors.go`:
 
@@ -182,6 +213,8 @@ Read the first `if` carefully, because it's the most important security line in 
 
 When it **is** an `*apperr.Error`, the client gets its kind, code and message, all written on purpose for them to see. If it was caused by something (`appErr.Err`), that cause is logged as a warning, and still never sent.
 
+![WriteError's decision: if errors.As finds no *apperr.Error, or its kind is Internal, the full error is logged at Error level with the request ID and the client gets only a generic 500 with code internal; otherwise statusFor turns the kind into a status (NotFound 404, Invalid 400, Conflict 409, RuleBroken 422), a cause inside it is logged as a warning, and the client gets an application/problem+json body with type, title, status, detail, code and requestId](../../../images/nh-write-error.svg)
+
 ## Step 5: handlers that return errors
 <!-- bite: 01526845-e41a-46c3-aaf5-ae6d35686f96 -->
 
@@ -198,7 +231,7 @@ func (f HandlerFunc) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 }
 ```
 
-It's the same trick as `http.HandlerFunc` from lesson 1: a function type with a `ServeHTTP` method, so it **is** an `http.Handler`. The difference is the function returns an `error`, and `ServeHTTP` sends any error it returns to `WriteError`. The mux, the middleware and everything else just see a normal handler.
+It's the same trick as `http.HandlerFunc` from [[backend/frameworks/net-http/02-the-core-backend/002-what-net-http-is-and-a-first-server|Your First net/http Server]]: a function type with a `ServeHTTP` method, so it **is** an `http.Handler`. The difference is the function returns an `error`, and `ServeHTTP` sends any error it returns to `WriteError`. The mux, the middleware and everything else just see a normal handler.
 
 And the success side. Replace `WriteJSON` in `json.go` with:
 
@@ -220,9 +253,12 @@ func WriteData(w http.ResponseWriter, status int, data any) error {
 }
 ```
 
-Notice it encodes into memory first (`json.Marshal`), **then** writes. Lesson 1's `json.NewEncoder(w).Encode` wrote straight down the pipe, so if encoding failed halfway, a 200 and half a body had already gone. Now an encoding failure is an error returned before anything is sent, and it becomes a proper 500.
+Notice it encodes into memory first (`json.Marshal`), **then** writes. The `json.NewEncoder(w).Encode` from [[backend/frameworks/net-http/02-the-core-backend/002-what-net-http-is-and-a-first-server|Your First net/http Server]] wrote straight down the pipe, so if encoding failed halfway, a 200 and half a body had already gone. Now an encoding failure is an error returned before anything is sent, and it becomes a proper 500.
 
 Change `Decode` and `PathID` in `json.go` to return `apperr` errors: `apperr.New(apperr.Invalid, "bad-json", describeJSONError(err))` for decoding, `apperr.InvalidFields(fields)` for the validator, and `apperr.New(apperr.Invalid, "bad-id", name+" must be a positive whole number.")` for IDs. Then delete `InputError`, `WriteInputError` and both packages' `writeError` functions. You won't need them again.
+
+## Every handler, the same pattern
+<!-- bite: 5855f395-6eea-41d4-a08e-250f2e246b0c -->
 
 Here's the menu handler file now, `internal/menu/handlers.go`:
 
@@ -302,11 +338,14 @@ func (h *Handler) remove(w http.ResponseWriter, r *http.Request) error {
 }
 ```
 
-Every handler is now the same pattern: get something or `return err`, call the service or `return err`, write the answer. No status picking for errors, no `writeError`, no forgotten `return` after writing an error (the old lesson 2 bug), because returning **is** how you report the error. That's about a third of the lines gone.
+Every handler is now the same pattern: get something or `return err`, call the service or `return err`, write the answer. No status picking for errors, no `writeError`, no forgotten `return` after writing an error (the bug from [[backend/frameworks/net-http/02-the-core-backend/003-routing|Routing]]), because returning **is** how you report the error. That's about a third of the lines gone.
 
 A `DELETE` returns 204 with no body, so it doesn't use the envelope. "Every success is `{ data }`" really means every success that has a body.
 
 The orders handlers change the same way. Write them yourself; the pattern is identical.
+
+## Middleware answers in the same shape
+<!-- bite: 66f5d66c-8c0a-4213-87e0-361fa0fecb8c -->
 
 `KitchenOnly` should use the same shape. Change its failure branch to:
 
@@ -388,6 +427,9 @@ func (c *muxErrorCatcher) writeProblem405() {
 
 It's more code than one would like for something so small. It's also written once, tested once (that's in the practice), and every app on `net/http` that wants consistent errors has a version of it.
 
+## The chain, in order
+<!-- bite: 21207ab0-3d6e-4c8c-95ad-748e849dd54e -->
+
 Now the chain in `internal/app/app.go`:
 
 ```go
@@ -399,6 +441,8 @@ return httpx.Chain(httpx.MuxProblems(mux),
 ```
 
 `RequestID` is outermost, so the ID exists before the logger is made. `LogRequests` next, so it sees everything. `RecoverPanic` inside it, protecting the rest. `RecoverPanic` no longer takes a logger, so it's passed as it is, without brackets.
+
+![The chain after this lesson, for GET /menu/99 with X-Request-ID from-the-app-123: RequestID keeps the safe ID and puts it in the context, LogRequests makes a logger carrying it, RecoverPanic turns a panic into a 500 problem, MuxProblems turns the mux's own 404 and 405 into problems, the handler returns ErrDishNotFound, and WriteError sends a 404 whose requestId is from-the-app-123](../../../images/nh-request-id-chain.svg)
 
 ## Trying it
 <!-- bite: 31b1d9d8-35ab-4caf-b1c1-375fd51757f9 -->
@@ -435,21 +479,23 @@ And in the server's log, each line has its `requestId`, matching what the client
 ## The Go in this lesson
 <!-- bite: fe28a062-a1d0-42ed-811c-454c8d20a5d7 -->
 
-1. **`fmt.Errorf("place order for dish %s: %w", id, err)`**: `%w` wraps `err`, so the new error remembers it. Only `%w` does this; `%v` and `%s` just copy the text.
-2. **`func (e *Error) Unwrap() error`**: The method `errors.Is` and `errors.As` call to look inside an error. Your own error types should have it whenever they hold a cause.
-3. **`type Kind int` with `const ( Internal Kind = iota; Invalid; ... )`**: `iota` counts up from 0 inside a `const` block. Each line without a value repeats the previous one's type and expression, with `iota` one higher. It's Go's way of making an enum.
-4. **`t[:1]` and `t[1:]`**: **Slicing** a string: the part from the start up to (not including) index 1, and the part from index 1 to the end. Fine here because codes are plain ASCII letters.
-5. **`type ctxKey int` and `const requestIDKey ctxKey = 0`**: A private type for context keys. Two values are only equal if their types are too, so no other package's key can ever clash with ours.
-6. **`context.WithValue(r.Context(), key, value)`** and **`r.WithContext(ctx)`**: The first returns a new context with one extra value; contexts never change, you only make new ones. The second returns a copy of the request using it.
-7. **`id, _ := ctx.Value(requestIDKey).(string)`**: `ctx.Value` returns `any`. The `.(string)` is a **type assertion**: "I expect this to be a string". With two results, it never panics: if it isn't a string (or the value is missing), `id` is `""`.
-8. **`regexp.MustCompile(...)`**: Compiles a regular expression. `Must` means it panics if the pattern is broken, which is fine at start-up for a pattern written in the code.
-9. **`rand.Text()`**: From `crypto/rand` (new in Go 1.24). Returns a random string, safe to use for IDs and even secrets.
-10. **`logger.With("requestId", id)`**: Returns a new `*slog.Logger` that adds those fields to every line. The original logger is unchanged.
-11. **`map[apperr.Kind]int{ ... }`**: A map from kinds to status codes. A kind missing from the map would give 0, which is why `Internal` is the zero value and always listed.
-12. **`json.Marshal(v)`**: Encodes `v` into a `[]byte` in memory, returning an error if it can't, without writing anything anywhere.
-13. **`type HandlerFunc func(w, r) error` with a `ServeHTTP` method**: A function type that satisfies `http.Handler`. The same idea as the standard `http.HandlerFunc`, with one extra return value.
-14. **`if _, pattern := mux.Handler(r); pattern != ""`**: `mux.Handler` returns the handler and the pattern it would use. An empty pattern means no route matched.
-15. **`httpx.RecoverPanic` with no brackets**: Passing the function itself as a value, because it already has the shape `func(http.Handler) http.Handler`. `LogRequests(d.Logger)` has brackets because it's a function that *makes* a middleware.
+1. **`type ctxKey int` and `const requestIDKey ctxKey = 0`**: A private type for context keys. Two values are only equal if their types are too, so no other package's key can ever clash with ours.
+2. **`context.WithValue(r.Context(), key, value)`** and **`r.WithContext(ctx)`**: The first returns a new context with one extra value; contexts never change, you only make new ones. The second returns a copy of the request using it.
+3. **`id, _ := ctx.Value(requestIDKey).(string)`**: `ctx.Value` returns `any`. The `.(string)` is a **type assertion**: "I expect this to be a string". With two results, it never panics: if it isn't a string (or the value is missing), `id` is `""`.
+4. **`regexp.MustCompile(...)`**: Compiles a regular expression. `Must` means it panics if the pattern is broken, which is fine at start-up for a pattern written in the code.
+5. **`rand.Text()`**: From `crypto/rand` (new in Go 1.24). Returns a random string, safe to use for IDs and even secrets.
+6. **`logger.With("requestId", id)`**: Returns a new `*slog.Logger` that adds those fields to every line. The original logger is unchanged.
+
+## The Go in this lesson, continued
+<!-- bite: fee03af3-6518-43b2-8cab-cc272ce099c1 -->
+
+The rest of the Go this lesson used.
+
+7. **`map[apperr.Kind]int{ ... }`**: A map from kinds to status codes. A kind missing from the map would give 0, which is why `Internal` is the zero value and always listed.
+8. **`json.Marshal(v)`**: Encodes `v` into a `[]byte` in memory, returning an error if it can't, without writing anything anywhere.
+9. **`type HandlerFunc func(w, r) error` with a `ServeHTTP` method**: A function type that satisfies `http.Handler`. The same idea as the standard `http.HandlerFunc`, with one extra return value.
+10. **`if _, pattern := mux.Handler(r); pattern != ""`**: `mux.Handler` returns the handler and the pattern it would use. An empty pattern means no route matched.
+11. **`httpx.RecoverPanic` with no brackets**: Passing the function itself as a value, because it already has the shape `func(http.Handler) http.Handler`. `LogRequests(d.Logger)` has brackets because it's a function that *makes* a middleware.
 
 ## Your project so far
 <!-- bite: 9fa5ae2b-6427-4cd6-bbc7-2d13b579840e -->
@@ -501,49 +547,97 @@ mama-put/
 ## Check your understanding
 <!-- bite: 0a11e6a6-f3c9-4aec-be93-4318752d3370 -->
 
-1. `orders.Service.Place` returns `fmt.Errorf("place order: %w", menu.ErrDishNotFound)`. What status and `code` does the client get, and how does `WriteError` find them?
-2. The memory store is swapped for a database, the database goes down, and `menu.Service.List` returns a connection error. What does the client see? What do you see?
-3. Why does `apperr.Error` have a `Kind` and not a `Status int`?
-4. A handler returns `nil` without writing anything. What does the client get?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: mcq id="af029c87" -->
+   `orders.Service.Place` returns `fmt.Errorf("place order: %w", menu.ErrDishNotFound)`, and `ErrDishNotFound` is an `*apperr.Error` of kind `NotFound` with code `dish-not-found`. What does the client get?
 
-1. A 404 with `code: "dish-not-found"`. `errors.As(err, &appErr)` walks the chain: the outer error from `fmt.Errorf` wraps `menu.ErrDishNotFound`, which is an `*apperr.Error` of kind `NotFound`. `statusFor` turns that into 404.
-2. The client sees a 500 problem with the generic "Something went wrong on our side" message and a request ID. You see a log line `unexpected error` with the full connection error and the same request ID, because the error wasn't an `*apperr.Error`.
-3. Because services return these errors, and services don't know about HTTP. The same error could come out of a background job, a gRPC call or a command-line tool, each with its own way of saying "not found". Only the HTTP layer turns a kind into a status.
-4. An empty 200, because the server sends a 200 for any handler that returns without writing. It's a bug in the handler. A test for every route (lesson 16) catches it.
+   - [x] 404 with `code: "dish-not-found"`, because `errors.As` finds the `*apperr.Error` inside the wrap
+   - [ ] 500, because the outer error isn't an `*apperr.Error`
+   - [ ] 404 with `code: "internal"`
+   - [ ] 422, because placing the order failed
 
-</details>
+   <details><summary>Answer</summary>
+
+   `errors.As(err, &appErr)` walks the chain: the outer error from `fmt.Errorf` wraps `menu.ErrDishNotFound`. `statusFor` turns `NotFound` into 404, and the body carries its own code and message.
+
+   </details>
+
+2. <!-- q: open id="e1c9ae24" -->
+   The menu now lives in a database. The database goes down, and `menu.Service.List` returns a plain connection error. What does the client see, and what do you see in the log?
+
+   <details><summary>Answer</summary>
+
+   The client sees a 500 problem with the generic "Something went wrong on our side" message and a request ID. You see a log line `unexpected error` with the full connection error and the same request ID, because the error wasn't an `*apperr.Error`.
+
+   </details>
+
+3. <!-- q: mcq id="cb3d9a48" -->
+   A handler written as an `httpx.HandlerFunc` returns `nil` without writing anything. What does the client get?
+
+   - [x] An empty 200, because the server sends 200 for a handler that returns without writing
+   - [ ] A 500, because `WriteError` is called with `nil`
+   - [ ] A 204 No Content
+   - [ ] Nothing; the connection hangs
+
+   <details><summary>Answer</summary>
+
+   `ServeHTTP` only calls `WriteError` when the error isn't `nil`. With nothing written, the server finishes the response as a 200 with no body. It's a bug in the handler, and a test for every route ([[backend/frameworks/net-http/04-who-can-do-what/033-testing-1|Testing 1]]) catches it.
+
+   </details>
+
+4. <!-- q: mcq id="ad6fdd03" -->
+   `RequestID` keeps an incoming ID only if it matches `^[A-Za-z0-9_-]{1,64}$`. A client sends `X-Request-ID` with 5,000 letters, then another request with `X-Request-ID: order 12 level=ERROR`. What happens to each?
+
+   - [x] Both are replaced with a fresh `rand.Text()` ID: the first is over 64 characters, the second has spaces and `=`
+   - [ ] Both are kept, because they're only letters and numbers
+   - [ ] Both get 400 Bad Request
+   - [ ] The first is cut to 64 characters; the second is kept
+
+   <details><summary>Answer</summary>
+
+   Only short IDs of letters, digits, `_` and `-` are kept. Anything else is replaced, so a client can't stuff a huge value into every log line or write text that looks like extra log fields.
+
+   </details>
+
+5. <!-- q: gap id="d1cdb9da" answers="RequestID" -->
+   In the chain `httpx.Chain(httpx.MuxProblems(mux), httpx.RequestID, httpx.LogRequests(d.Logger), httpx.RecoverPanic)`, the outermost middleware, the one that runs first, is ___.
+
+   <details><summary>Answer</summary>
+
+   `RequestID`. `Chain` wraps from the last to the first, so the first one listed is outermost. It has to be: the ID must exist before `LogRequests` builds a logger that carries it.
+
+   </details>
 
 ## Practice
 <!-- bite: 03e2748f-33ac-435c-b611-2b8e3d66cd52 -->
 
 1. Make `PATCH /orders/{id}/status` return the order with `{ "data" }`, and a 409 problem with `code: "bad-status-change"` when it would go backwards. Check both with `curl -i`.
-2. Make `orders.Service.Place` wrap every error it passes up with `fmt.Errorf("place order: %w", err)`. Run `go test ./...`. Do the lesson 5 tests still pass? Why?
+2. Make `orders.Service.Place` wrap every error it passes up with `fmt.Errorf("place order: %w", err)`. Run `go test ./...`. Do the tests from [[backend/frameworks/net-http/02-the-core-backend/006-wiring-dependencies|Wiring Dependencies]] still pass? Why?
 3. Write `internal/httpx/errors_test.go`. Build an `http.ServeMux` with one route, wrap it in `MuxProblems`, and use `httptest` to check: an unknown path gives a 404 problem, a wrong method gives a 405 problem with an `Allow` header, and the real route is untouched.
 
-**Done when** every response from Mama Put API is either `{ "data": ... }`, a 204 with no body, or a problem with `application/problem+json`, every one has an `X-Request-ID` header, and the lesson 5 tests still pass.
+**Done when** every response from Mama Put API is either `{ "data": ... }`, a 204 with no body, or a problem with `application/problem+json`, every one has an `X-Request-ID` header, and the tests from [[backend/frameworks/net-http/02-the-core-backend/006-wiring-dependencies|Wiring Dependencies]] still pass.
 
 ## Before moving on
 <!-- bite: fd4d20e9-489e-4320-a5bb-83279e06d7f3 -->
 
 Every answer now has one of two shapes: data in an envelope, or a problem with a kind, a code, a message and a request ID. Handlers return errors, and one function turns them into responses, never leaking what the client shouldn't see. Every log line during a request carries its ID.
 
-But stop the server and start it again. Mama's moi moi is gone. Every order is gone. Everything lives in memory, so every restart, every deploy, every crash wipes the shop. And two copies of the server behind a load balancer would each have their own menu. Mama Put API needs a real database. That's the next lesson, and it's also where the last-plate problem shows up: two customers ordering the final plate of jollof at the same moment.
+But stop the server and start it again. Mama's moi moi is gone. Every order is gone. Everything lives in memory, so every restart, every deploy, every crash wipes the shop. And two copies of the server behind a load balancer would each have their own menu. Mama Put API needs a real database.
+
+**Next:** [[backend/frameworks/net-http/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1: Tables and Migrations]]. Postgres in a container, the settings kept out of the code, and the tables written as migrations.
 
 ## Related
 <!-- bite: bb42693a-9ef8-4787-84fa-d7fcca71d0e4 -->
 
-- [[backend/frameworks/net-http/02-the-core-backend/011-data-with-postgres-1|Next: Data with PostgreSQL]]
+- [[backend/frameworks/net-http/02-the-core-backend/009-errors-1|Previous: Errors and Structured Responses 1]]
 - [[backend/08-cross-cutting/04-error-handling/index|Error Handling]] — the idea across languages
-- [[languages/02-go/05-errors|Errors]] — wrapping, `errors.Is` and `errors.As` in the Go course
 - [[languages/02-go/08-context|Context]] — what else a context carries
-- [[backend/frameworks/express/02-the-core-backend/009-errors-1|The same lesson in Express]] — a thrown `AppError` and an error-handling middleware
+- [[backend/frameworks/express/02-the-core-backend/010-errors-2|The same lesson in Express]] — a thrown `AppError` and an error-handling middleware
 
 ## About this lesson
 <!-- bite: 35fbb1c4-6742-4de0-b7f4-9c508c6419b9 -->
 
-**Level:** Intermediate. Lesson 7 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later (`crypto/rand.Text` needs 1.24).
-
-Split from the old lesson *Errors and Structured Responses* on 2026-12-10 into 2 parts, without re-checking the content; this is part 2. Earlier parts: [[backend/frameworks/net-http/02-the-core-backend/009-errors-1|Errors and Structured Responses 1: One Shape, in Business Words]].
+- **Not run yet:** brought to the standard on 2026-12-11 (question line, pictures, quiz) without running the code again.
+- **Level:** Intermediate. Lesson 10, part 2 of 2 on errors and structured responses, in [[backend/frameworks/net-http/index|net/http]]. Covers request IDs in the context, a per-request logger, problem details (RFC 9457) from one `WriteError`, handlers that return errors, the `{ data }` envelope and problems for the mux's own 404 and 405. Written for Go 1.24 or later (`crypto/rand.Text` needs 1.24).
+- **History:** split from the single "Errors and Structured Responses" lesson on 2026-12-10.

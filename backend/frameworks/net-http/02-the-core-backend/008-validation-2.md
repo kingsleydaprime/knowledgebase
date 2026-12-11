@@ -4,7 +4,37 @@ id: 914c73ee-014d-43b5-a957-09d43c06d7ee
 
 # Input Validation 2: Checking Every Request
 
-**This lesson carries on from [[backend/frameworks/net-http/02-the-core-backend/007-validation-1|Input Validation 1: Describing Good Input]].**
+In part 1 we built a strict decoder and wrote the rules as tags, but no handler uses them yet. So how does every handler check its body, its path and its query in one line, and which checks belong at the door rather than in Mama's rules?
+
+## Before you start
+<!-- bite: d85dc703-723b-4b1f-9b8d-f561514a4358 -->
+
+You should have `decodeJSON`, `Decode[T]` and the `validate` tags from [[backend/frameworks/net-http/02-the-core-backend/007-validation-1|Input Validation 1]].
+
+After this lesson you will be able to:
+
+1. Check every body through `Decode`, and answer 400 with every bad field listed.
+2. Parse path and query values into real types, and refuse bad ones.
+3. Say which checks belong at the door (400) and which belong in the service (404, 409, 422).
+
+## What checking every request means
+<!-- bite: 2a01883d-0b3e-4688-b074-5c39536cbe8d -->
+
+**Checking every request means each handler runs everything the client sent (the body, the path values, the query string) through the door's checks before it does anything else, and stops with a 400 if any of it is wrong.**
+
+This is part 2 of 2 on validation. We put `Decode` into every handler, add two small helpers for path and query values, and then draw the line between a request that's badly formed and one that's fine but breaks one of Mama's rules.
+
+## Where we stopped
+<!-- bite: 11313812-f32d-44dd-bd6f-5b01e9c36292 -->
+
+Part 1 ended with checks that protect nothing yet. This still gets through `POST /menu`, because the handler decodes the old way:
+
+```bash
+curl -s -X POST localhost:8080/menu -H "X-Staff-Key: mama-secret" \
+  -H "Content-Type: application/json" -d '{"name":"","priceNaira":-5}'
+```
+
+By the end of this lesson it gets a 400 that names both fields, and nothing reaches the service.
 
 ## Step 3: handlers that use it
 <!-- bite: d93776e4-5c59-4692-9b89-df66aa484ddb -->
@@ -45,8 +75,8 @@ Do the same for `change` (with `DishChanges`), `place` (with `NewOrder`) and `se
 
 ```bash
 curl -s -X POST localhost:8080/menu -H "X-Staff-Key: mama-secret" \
-  -H "Content-Type: application/json" -d '{"name":"Moi moi","pricenaira":800}'
-# {"error":"\"pricenaira\" is not a field we accept"}
+  -H "Content-Type: application/json" -d '{"name":"Moi moi","priceNiara":800}'
+# {"error":"\"priceNiara\" is not a field we accept"}
 
 curl -s -X POST localhost:8080/menu -H "X-Staff-Key: mama-secret" \
   -H "Content-Type: application/json" -d '{"name":"","priceNaira":-5}'
@@ -93,7 +123,7 @@ func QueryBool(r *http.Request, name string) (bool, error) {
 }
 ```
 
-Add `"strconv"` to the imports. `PathID` still returns the ID as a string, because that's what our stores use; lesson 8's database will want the number, and it changes then.
+Add `"strconv"` to the imports. `PathID` still returns the ID as a string, because that's what our stores use; the database in [[backend/frameworks/net-http/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1]] will want the number, and it changes then.
 
 The `get` and `list` handlers use them:
 
@@ -135,30 +165,28 @@ Now there are two layers of checks, and it matters which check goes where.
 
 **In the service:** anything that needs to know the state of the world. Does dish 7 exist? Is it available? Is the shop open? Is this status change going forwards? These give 404, 409 or **422 Unprocessable Content** ("I understood you, and the answer is no").
 
-Should the service still check that a price is positive, when `Decode` already did? **Yes.** The service will be called from other places that don't go through `Decode`: a background job, the GraphQL API in lesson 21, the MCP server in lesson 23, a test. The rule "a dish's price is positive" is Mama's rule, and the service must hold it no matter who calls. The door check is there to give a clear, early, field-by-field answer to HTTP clients. It's a kindness, and an early defence, not the only line.
+Should the service still check that a price is positive, when `Decode` already did? **Yes.** The service will be called from other places that don't go through `Decode`: a background job, the GraphQL API in [[backend/frameworks/net-http/06-other-ways-to-talk/051-graphql-1|GraphQL 1]], the MCP server in [[backend/frameworks/net-http/06-other-ways-to-talk/055-mcp-server-1|MCP Server 1]], a test. The rule "a dish's price is positive" is Mama's rule, and the service must hold it no matter who calls. The door check is there to give a clear, early, field-by-field answer to HTTP clients. It's a kindness, and an early defence, not the only line.
 
 Two small extras that belong in the service too, because every caller needs them:
 
 1. **Trim the name.** `"   "` passes `required` (it isn't empty), and a name of only spaces is useless. In `menu.Service.Add`, start with `in.Name = strings.TrimSpace(in.Name)`, then check it isn't empty.
 2. **Don't trust totals.** We already work out `TotalNaira` in the service from the menu's price. A client can't even send a total now: `"totalNaira"` is an unknown field.
 
+## Seeing which status
+<!-- bite: dbda1f4e-8e44-4d89-8676-12db66303e7c -->
+
+Here is the order Mama Put API checks `POST /orders`, and the status each failure gets. The door checks the shape; everything after it is the service.
+
+![POST /orders checked in the order the code runs: the door (Decode with the NewOrder tags) answers 400 for anything wrong in the request itself, like quantity 21 or dishId "abc"; the service then answers 422 when the shop is closed at 06:00 or dish 9 has finished, 404 when dish 99 doesn't exist; otherwise 201 Created](../../../images/nh-door-vs-service.svg)
+
 ## The Go in this lesson
 <!-- bite: dd904c99-99aa-4d77-831d-048135350350 -->
 
-1. **`const maxBodyBytes = 1 << 20`**: `<<` shifts the bits of 1 left by 20 places, which is 2 to the power 20, 1,048,576. It's the usual way to write "one megabyte" in Go.
-2. **`type InputError struct { ... }` with `func (e *InputError) Error() string`**: Any type with an `Error() string` method satisfies the built-in `error` interface. So you can make your own error types that carry extra data, like a list of fields.
-3. **`` `json:"fields,omitempty"` ``**: `omitempty` in a **json** tag means "leave this field out of the JSON when it's empty". Not the same as `omitempty` in a **validate** tag, which means "skip the rules when it's empty".
-4. **`return &InputError{...}`**: We return a pointer to the error, because the `Error` method has a pointer receiver. Then `errors.As(err, &in)` with `var in *InputError` finds it.
-5. **`mediaType, _, _ := mime.ParseMediaType(...)`**: The function returns three values; we only want the first. Each `_` throws one away.
-6. **`dec.Decode(&struct{}{})`**: `struct{}` is the empty struct type, and `struct{}{}` is a value of it. We decode into it just to see whether anything is left.
-7. **`var syntaxErr *json.SyntaxError` then `errors.As(err, &syntaxErr)`**: `errors.As` needs the address of a variable of the error type you're looking for. If the error matches, it fills the variable in and returns true.
-8. **`fmt.Sprintf("... %d", syntaxErr.Offset)`**: Like `Errorf`, but returns a string instead of an error.
-9. **`strings.HasPrefix`, `strings.TrimPrefix`, `strings.Cut`, `strings.TrimSpace`**: Text helpers from the standard `strings` package. `Cut(s, ",")` splits at the first comma, giving the part before, the part after, and whether a comma was found.
-10. **`func Decode[T any](w, r) (T, error)`**: A **generic** function. `[T any]` declares a type parameter called `T` that can be any type. Inside, `var v T` makes a zero value of whatever type the caller chose. The caller writes `httpx.Decode[NewDish](w, r)`.
-11. **`func(f reflect.StructField) string`**: `reflect` is the package for looking at types while the program runs. The validator uses it to read your tags; here we only read the `json` tag of a field.
-12. **`make([]FieldError, 0, len(invalid))`**: `make` builds a slice with a length (0, empty) and a **capacity** (room for `len(invalid)` items), so `append` won't need to grow it.
-13. **`strconv.ParseInt(raw, 10, 64)`** and **`strconv.ParseBool(raw)`**: Turn text into a number (in base 10, fitting in 64 bits) or a boolean, returning an error if the text isn't one.
-14. **`"github.com/go-playground/validator/v10"`**: Outside packages are imported by their full path. You use the name the package declares, here `validator`, even though the path ends in `v10`.
+1. **`httpx.Decode[NewDish](w, r)`**: Calling a generic function with its type in square brackets. Go can sometimes work out the type from the arguments, but here nothing in `w` or `r` says which type you want, so you must write it.
+2. **`strconv.ParseInt(raw, 10, 64)`** and **`strconv.ParseBool(raw)`**: Turn text into a number (in base 10, fitting in 64 bits) or a boolean, returning an error if the text isn't one.
+3. **`err != nil || n < 1`**: `||` means "or", and Go stops at the first true part. If parsing failed, `n` is never looked at.
+4. **`strings.TrimSpace(in.Name)`**: Returns the text with spaces, tabs and newlines cut from both ends. `"   "` becomes `""`.
+5. **`http.Error(w, msg, code)`**: The standard library's quick plain-text error answer. We only use it for the "something went wrong on our side" case, and the next lesson replaces it.
 
 ## Your project so far
 <!-- bite: ef55587e-59fc-48ea-9bd2-4dbe840a63ca -->
@@ -206,20 +234,67 @@ mama-put/
 ## Check your understanding
 <!-- bite: 1d179a80-d9fa-444d-8d5d-592bf0b7cbaf -->
 
-1. A client sends `{"dishId":"2","quantity":3,"quantity":5}`. Go decodes it without an error. What value does `Quantity` end up with, and is that a problem?
-2. Why does `Decode` try to decode a second time after the first one worked?
-3. `PATCH /menu/1` with `{}`. Does validation pass? What does the dish look like afterwards?
-4. The quantity must be between 1 and 20. That's checked in the `validate` tag. Should `orders.Service.Place` check it too? Why?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: mcq id="e16c3332" -->
+   Mama Put API runs this lesson's code. Two requests come in: `GET /menu/abc` and `GET /menu/999`, and there is no dish 999. What do they get?
 
-1. 5. Go's decoder takes the last value for a repeated key. It's not dangerous here, because 5 is still checked by the tag, but it's why you should never rely on the decoder to catch odd JSON: always validate the values you end up with.
-2. To make sure the body holds exactly one JSON value. If something comes after it, like a second object, the second decode returns something other than `io.EOF`, and we refuse the request instead of silently using half of it.
-3. Yes, it passes: every field is a nil pointer, and `omitempty` skips their rules. Nothing changes, and the dish is sent back as it was. (You could decide that an empty PATCH is a 400. Either is defensible; just choose on purpose.)
-4. Yes. The service is called from places that don't use `Decode` (jobs, GraphQL, MCP, tests), and the 20-plate limit is Mama's rule. The tag gives HTTP clients a clear, early answer; the service makes sure the rule is never broken.
+   - [x] 400 for `abc`, because it can never be an ID; 404 for `999`, because it could exist and doesn't
+   - [ ] 404 for both
+   - [ ] 400 for both
+   - [ ] 200 with an empty body for both
 
-</details>
+   <details><summary>Answer</summary>
+
+   `PathID` refuses `abc` before the service is asked: it's a mistake in the request. `999` is a fine ID, so the service looks, finds nothing, and the answer is 404.
+
+   </details>
+
+2. <!-- q: exact id="dc3a5dcd" answer="400" -->
+   `QueryBool` reads `?available=...` with `strconv.ParseBool`. A client sends `GET /menu?available=yes`. What status do they get?
+
+   <details><summary>Answer</summary>
+
+   400. `ParseBool` accepts `true`, `false`, `1`, `0`, `t`, `f` and a few more, but not `yes`. Refusing it is better than quietly showing every dish.
+
+   </details>
+
+3. <!-- q: mcq id="eef4e59b" -->
+   Which of these checks belongs in `orders.Service.Place`, not in a `validate` tag?
+
+   - [x] Dish 9 has finished for today
+   - [ ] `quantity` is a whole number
+   - [ ] `dishId` contains only digits
+   - [ ] The body has no unknown fields
+
+   <details><summary>Answer</summary>
+
+   You can't tell whether dish 9 has finished by looking at the request; you need the menu. Anything that needs the state of the shop is a business rule and lives in the service.
+
+   </details>
+
+4. <!-- q: open id="1436c912" -->
+   The quantity must be between 1 and 20, and the `validate` tag on `NewOrder` already checks it. Should `orders.Service.Place` check it too? Why?
+
+   <details><summary>Answer</summary>
+
+   Yes. The service is called from places that don't use `Decode` (background jobs, GraphQL, MCP, tests), and the 20-plate limit is Mama's rule. The tag gives HTTP clients a clear, early answer; the service makes sure the rule is never broken.
+
+   </details>
+
+5. <!-- q: mcq id="5139be66" -->
+   A dish is added with the name `"   "` (three spaces). The tag says `required,max=80`. What stops it?
+
+   - [x] Nothing at the door, because three spaces isn't empty; `menu.Service.Add` trims it to `""` and refuses it
+   - [ ] `required`, because spaces count as empty
+   - [ ] `max=80`
+   - [ ] `DisallowUnknownFields`
+
+   <details><summary>Answer</summary>
+
+   `required` only refuses the empty string. That's why the service starts with `strings.TrimSpace` and then checks the name isn't empty.
+
+   </details>
 
 ## Practice
 <!-- bite: 03662fd2-bb9d-4679-b119-598fcd378a2d -->
@@ -235,19 +310,20 @@ mama-put/
 
 Everything a request brings in is now checked at the door. Bodies are capped, strict and fully validated, every bad field is reported at once, and IDs and query values are parsed into real types. The service still holds Mama's rules, for every caller.
 
-But look at the answers Mama Put API sends now. A bad body gives `{"error": "...", "fields": [...]}`. A missing dish gives plain text from `http.Error`. A panic gives a different plain text. Success gives a bare object, or a bare array. A phone app has to handle four shapes, and none of them carry anything you could use to find the request in your logs. Every handler also repeats the same `if err != nil { write...; return }` dance. In the next lesson, handlers return errors, one function turns every error into one standard shape, and every response gets an ID.
+But look at the answers Mama Put API sends now. A bad body gives `{"error": "...", "fields": [...]}`. A missing dish gives plain text from `http.Error`. A panic gives a different plain text. Success gives a bare object, or a bare array. A phone app has to handle four shapes, and none of them carry anything you could use to find the request in your logs. Every handler also repeats the same `if err != nil { write...; return }` dance.
+
+**Next:** [[backend/frameworks/net-http/02-the-core-backend/009-errors-1|Errors and Structured Responses 1: One Shape, in Business Words]]. One error type for the whole app, with a kind, a code and a message, and no HTTP in it.
 
 ## Related
 <!-- bite: 45b0a2ff-116d-4e7d-b5e8-fc8e2347bf58 -->
 
-- [[backend/frameworks/net-http/02-the-core-backend/009-errors-1|Next: Errors and Structured Responses]]
+- [[backend/frameworks/net-http/02-the-core-backend/007-validation-1|Previous: Input Validation 1]]
 - [[backend/08-cross-cutting/01-validation-and-dtos-1/index|Validation and DTOs]] — the idea behind this lesson
-- [[languages/02-go/09-generics|Generics]] — type parameters in the Go course
-- [[backend/frameworks/express/02-the-core-backend/007-validation-1|The same lesson in Express]] — zod instead of struct tags
+- [[backend/frameworks/express/02-the-core-backend/008-validation-2|The same lesson in Express]] — a `validate` helper and zod
 
 ## About this lesson
 <!-- bite: 65562b51-d19e-459a-8017-fa7563cc624d -->
 
-**Level:** Intermediate. Lesson 6 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later and `go-playground/validator` v10.
-
-Split from the old lesson *Input Validation* on 2026-12-10 into 2 parts, without re-checking the content; this is part 2. Earlier parts: [[backend/frameworks/net-http/02-the-core-backend/007-validation-1|Input Validation 1: Describing Good Input]].
+- **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, quiz) without running the code again.
+- **Level:** Intermediate. Lesson 08, part 2 of 2 on input validation, in [[backend/frameworks/net-http/index|net/http]]. Covers `Decode` in every handler, `PathID` and `QueryBool`, and the line between validation (400) and business rules (404, 409, 422). Written for Go 1.24 or later and `go-playground/validator` v10.
+- **History:** split from the single "Input Validation" lesson on 2026-12-10.

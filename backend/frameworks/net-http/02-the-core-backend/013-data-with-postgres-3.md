@@ -4,7 +4,31 @@ id: cc6d05cf-3bcf-4971-9f0e-90456d96e304
 
 # Data with PostgreSQL 3: The Last Plate
 
-**This lesson carries on from [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2: The Pool and a Real Repository]].**
+Mama has one plate of jollof left, and Ada and Bayo press "order" at the same moment. Each request looks, sees one plate, and takes it. So how do we make sure exactly one of them gets the plate, even when two copies of the app are running?
+
+## Before you start
+<!-- bite: e5a9c82e-4242-4a37-b0b2-926a473363af -->
+
+You should have the pool, the context on every query and the menu's `PostgresStore` from [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]].
+
+After this lesson you will be able to:
+
+1. Explain why "look, then take" in Go is a race, and why a mutex can't fix it once there's a database.
+2. Look and take in one guarded `UPDATE`.
+3. Use a transaction so taking the plate and writing the order happen together or not at all.
+4. Swap the in-memory stores for Postgres in the composition root, without touching a rule.
+
+## What a transaction is
+<!-- bite: e3f40706-901a-4c62-aec2-1fc51b72cb2b -->
+
+**A transaction is a group of SQL statements that the database treats as one: either all of them happen, or none of them do.** It starts with `BEGIN` and ends with `COMMIT` (keep everything) or `ROLLBACK` (undo everything).
+
+This is part 3 of 3 on data. We use one guarded `UPDATE` and one transaction to give the last plate to exactly one customer, then switch the app over to Postgres.
+
+## Where we stopped
+<!-- bite: 8c406140-74f8-455e-adbb-47e5faea093a -->
+
+The menu lives in Postgres, but orders are still in memory, and dishes now have a `portions_left` count that nothing takes from yet.
 
 ## Step 7: the last plate, with a transaction
 <!-- bite: 33f49f8d-b79b-43ae-aba3-0d2d8c0f63b3 -->
@@ -20,9 +44,10 @@ menu.Change(ctx, id, DishChanges{PortionsLeft: ptr(dish.PortionsLeft - quantity)
 orders.Add(ctx, ...)                     // two orders, one plate
 ```
 
-Between "look" and "take", the other request slipped in. This is a **race condition**, and it's the kind of bug that never shows up when you test alone, then shows up every Friday at lunch. The mutex from lesson 2 can't help now: two copies of the app have two mutexes, and the plates are in the database.
+Between "look" and "take", the other request slipped in. This is a **race condition**, and it's the kind of bug that never shows up when you test alone, then shows up every Friday at lunch. The mutex from [[backend/frameworks/net-http/02-the-core-backend/003-routing|Routing]] can't help now: two copies of the app have two mutexes, and the plates are in the database.
 
-The fix has two parts.
+## The fix, in two parts
+<!-- bite: a73a2da4-91e4-4de7-b491-4d07dedca763 -->
 
 **Part 1: look and take in one statement.**
 
@@ -38,6 +63,9 @@ Postgres locks the row while it updates it. If Ada's update goes first, Bayo's *
 **Part 2: take the plate and write the order together.** If we take the portion and then the order insert fails (a bug, the server crashes in between), Mama's pot shows one plate fewer and nobody has an order. A transaction makes both happen, or neither.
 
 pgx has a helper that does the whole dance: `pgx.BeginFunc` starts a transaction, runs your function, **commits** if it returns `nil`, and **rolls back** if it returns an error or panics. You can't forget the rollback, and the connection always goes back to the pool.
+
+## The orders store
+<!-- bite: 7bd59041-a11b-4009-b610-a3247f1037c7 -->
 
 First the orders types, in `internal/orders/orders.go`. `Order` gets `ID int64` with `json:"id,string"`, `DishID int64` with `json:"dishId,string"`, and `CreatedAt time.Time`. `NewOrder.DishID` becomes `int64` with `` `json:"dishId,string" validate:"required,gt=0"` ``, so clients still send `"dishId": "1"`. And a new error:
 
@@ -127,11 +155,17 @@ func (s *PostgresStore) SetStatus(ctx context.Context, id int64, to Status) (Ord
 }
 ```
 
+## Inside the transaction, only `tx`
+<!-- bite: 75e7edb5-5cdb-4101-a9f8-9eccdc89d26a -->
+
 Inside `BeginFunc`, every query uses `tx`, **not** `s.pool`. That's the trap. A transaction lives on **one** connection. `s.pool.QueryRow` would borrow a different connection from the pool, outside the transaction, and the rollback wouldn't undo it.
 
 The total is worked out from `price_naira` as the database returned it, inside the transaction, so even if the kitchen changes the price at that exact moment, the order is charged the price the plate was taken at.
 
-You may notice the orders store writes to the `dishes` table, which "belongs" to the menu. That's a deliberate trade-off: one transaction can only span one database, and taking the plate and writing the order must be one transaction. Inside one service sharing one database, that's fine. Lesson 25, where the app becomes two services, is where table ownership gets strict.
+You may notice the orders store writes to the `dishes` table, which "belongs" to the menu. That's a deliberate trade-off: one transaction can only span one database, and taking the plate and writing the order must be one transaction. Inside one service sharing one database, that's fine. [[backend/frameworks/net-http/07-more-than-one-service/060-splitting-out-a-microservice-1|Splitting Out a Microservice 1]], where the app becomes two services, is where table ownership gets strict.
+
+## `Place` keeps its friendly checks
+<!-- bite: e6636e33-9b60-4816-bfcf-6f2cde33f926 -->
 
 The orders service's `Place` keeps its friendly checks (shop hours, quantity, "that dish doesn't exist", "that dish is finished"), then lets the store do the atomic part:
 
@@ -182,9 +216,9 @@ if err != nil {
 
 Remove `startingMenu`: the seed does that job now. Add `"context"` and `"mamaput/internal/db"` to the imports.
 
-`defer pool.Close()` only works because `run` **returns** instead of calling `os.Exit` (lesson 5). When the server stops, `run` returns, the deferred close runs, and every connection is closed politely.
+`defer pool.Close()` only works because `run` **returns** instead of calling `os.Exit` ([[backend/frameworks/net-http/02-the-core-backend/006-wiring-dependencies|Wiring Dependencies]]). When the server stops, `run` returns, the deferred close runs, and every connection is closed politely.
 
-And the promise from lesson 5 came true: `menu.Service` and `orders.Service` didn't need to know a database arrived. Their interfaces changed (context and errors, which every real store needs), but no rule moved.
+And the promise from [[backend/frameworks/net-http/02-the-core-backend/006-wiring-dependencies|Wiring Dependencies]] came true: `menu.Service` and `orders.Service` didn't need to know a database arrived. Their interfaces changed (context and errors, which every real store needs), but no rule moved.
 
 ## Trying the last plate
 <!-- bite: 688f44f9-2fbc-43ea-bc64-b0364f383b2b -->
@@ -208,6 +242,8 @@ wait
 
 Predict before you run it: how many get a `201`, and what does the other one get? Exactly one gets the order. The other gets a 422 problem with `code: "not-enough-portions"`. Run it ten times; it's never two.
 
+![One plate of jollof, Ada and Bayo order at the same moment. Look then take, in Go: both Get 1 left, both set 0 and insert an order, so 2 orders for 1 plate. Guarded UPDATE in a transaction: Ada's UPDATE matches, 1 becomes 0, her order is inserted and committed, she gets 201; Bayo's UPDATE waited for the row lock, re-checks 0 >= 1, which is false, gets no row back, and he gets 422 not-enough-portions](../../../images/nh-last-plate.svg)
+
 Then stop the server, start it again, and `curl localhost:8080/orders/1`. The order is still there. Okay!!!!! Mama's notebook works.
 
 ## Do you need an ORM?
@@ -222,21 +258,10 @@ You'll also see `database/sql` in older code and tutorials. It's the standard li
 ## The Go in this lesson
 <!-- bite: 27d985db-949f-4fe5-a755-eedc63f8f6d7 -->
 
-1. **`//go:embed *.sql`** above **`var FS embed.FS`**: A directive that copies matching files into the program when it's built. The comment must sit right above the variable, with no space after `//`.
-2. **`fs.FS`, `fs.ReadDir`, `fs.ReadFile`**: `fs.FS` is the standard interface for "a set of files", whether on disk, embedded, or made up in a test. `ReadDir` lists a folder (sorted by name); `ReadFile` reads one file.
-3. **`7_212_026`**: Underscores in a number literal are allowed and ignored, just to make long numbers readable.
-4. **`defer conn.Exec(context.Background(), ...)`**: You can defer any call. We use `context.Background()` (a context that's never cancelled) for the unlock, so it still runs even if `ctx` was cancelled.
-5. **`flag.Bool("seed", false, "...")`** and **`*seed`**: Declares a command-line option and returns a **pointer** to its value, which is filled in by `flag.Parse()`. You read it with `*seed`.
-6. **`cfg.MaxConns = 10`**: Setting a field on the config struct `ParseConfig` returned. `MaxConns` is an `int32`; an untyped constant like `10` fits any number type.
-7. **`ctx, cancel := context.WithTimeout(ctx, 5*time.Second)`** and **`defer cancel()`**: Makes a context that's cancelled after 5 seconds. Always call `cancel` when you're done, which `defer` guarantees, or the timer lingers.
-8. **`rows.Next()`, `rows.Scan(...)`, `rows.Err()`, `defer rows.Close()`**: The four parts of reading many rows. `Next` moves to the next row and returns false at the end.
-9. **`row.Scan(&d.ID, &d.Name, ...)`**: `Scan` takes any number of pointers (a variadic `...any`) and fills each one from a column, in order.
-10. **`func scanDish(row pgx.Row)`**: `pgx.Row` is an interface with one method, `Scan`. Both a single row from `QueryRow` and `rows` from `Query` have that method, so one helper reads both.
-11. **`` `json:"id,string"` ``**: The `,string` option writes a number as a JSON string, and reads it back from one.
-12. **`(*string)(&o.Status)`**: A **conversion** between pointer types. `Status` is built on `string`, so a `*Status` can be converted to a `*string`, and `Scan` fills the status through it.
-13. **`pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error { ... })`**: Passes a function that does the work. The outer `order` variable is set inside it (a closure, as in lesson 4), and used after.
-14. **`tag.RowsAffected()`**: `Exec` returns a **command tag** describing what happened; `RowsAffected` says how many rows the statement changed.
-15. **`"SELECT " + dishColumns + " FROM ..."`** with raw strings: Joining strings to build SQL is only ever done with constants written in the code, never with input.
+1. **`(*string)(&o.Status)`**: A **conversion** between pointer types. `Status` is built on `string`, so a `*Status` can be converted to a `*string`, and `Scan` fills the status through it.
+2. **`pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error { ... })`**: Passes a function that does the work. The outer `order` variable is set inside it (a closure, as in [[backend/frameworks/net-http/02-the-core-backend/005-structuring-a-go-service|Structuring a Go Service]]), and used after.
+3. **`errors.Is(err, pgx.ErrNoRows)`**: pgx's sentinel for "the query matched no row". Here it means the guarded `UPDATE` found too few plates, so we return our own `ErrNotEnoughPortions` instead.
+4. **`curl ... &` then `wait`**: Shell, not Go. `&` runs a command in the background so the next one starts at once; `wait` waits for every background command to finish.
 
 ## Your project so far
 <!-- bite: 8f44157e-b5f4-442b-b1c7-80feeed411e3 -->
@@ -286,7 +311,7 @@ mama-put/
         └── handlers.go
 ```
 
-The orders `MemoryStore` is gone. A store that takes portions from a menu it can't see wasn't worth keeping; the service tests use a small fake store in the test file instead (see the practice), and lesson 16 tests the real transaction against a real Postgres.
+The orders `MemoryStore` is gone. A store that takes portions from a menu it can't see wasn't worth keeping; the service tests use a small fake store in the test file instead (see the practice), and [[backend/frameworks/net-http/04-who-can-do-what/033-testing-1|Testing 1]] tests the real transaction against a real Postgres.
 
 ## Common mistakes
 <!-- bite: 27e76dc5-5805-4add-9c9c-ea8a575c95a1 -->
@@ -304,28 +329,73 @@ The orders `MemoryStore` is gone. A store that takes portions from a menu it can
 ## Check your understanding
 <!-- bite: e9cacd7f-757e-4fb4-81d5-ee6f87611a11 -->
 
-1. What would go wrong if `PlaceTakingPortions` ran the `UPDATE` with `s.pool.QueryRow` and the `INSERT` with `tx.QueryRow`?
-2. Mama runs two copies of the app behind a load balancer. Does the last-plate fix still work? Why?
-3. A customer's phone loses signal while `GET /menu` is waiting on a slow query. What happens to the query, and why?
-4. A client sends `PATCH /menu/1` with `{"name":"x', price_naira = 1 --"}`. What happens?
-5. Why does `Migrate` take an advisory lock?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: open id="ee2455e2" -->
+   Inside `PlaceTakingPortions`, someone runs the `UPDATE` with `s.pool.QueryRow` and the `INSERT` with `tx.QueryRow`. The `INSERT` then fails. What is left in the database?
 
-1. The `UPDATE` would run on another connection, outside the transaction, and be kept at once. If the `INSERT` then failed, the transaction would roll back the insert, but the plate would stay taken: a portion gone and no order.
-2. Yes. The protection is in Postgres (the row lock and the `WHERE portions_left >= $2`), not in the app. Both copies send their `UPDATE` to the same database, which handles them one after the other.
-3. The server notices the connection closed and cancels `r.Context()`. The handler passed that context to the query, so pgx tells Postgres to cancel it, and the connection goes back to the pool for the next customer.
-4. Validation passes (it's a string under 80 characters), and the dish is renamed to exactly that text. The name went in as `$2`, a value, so it was never read as SQL. Mama may not love the dish's new name, but the price is untouched.
-5. So that two copies of the app starting at the same time (as happens in a deploy) don't both run the same migration. The second waits until the first has finished, then finds nothing left to do.
+   <details><summary>Answer</summary>
 
-</details>
+   The `UPDATE` ran on another connection, outside the transaction, and was kept at once. The rollback undoes only the insert, so a portion is gone and there's no order for it.
+
+   </details>
+
+2. <!-- q: mcq id="6a592767" -->
+   Mama runs two copies of the app behind a load balancer. Ada's order reaches copy A and Bayo's reaches copy B, for the last plate. Does the guarded `UPDATE` still give the plate to only one of them?
+
+   - [x] Yes: both `UPDATE`s go to the same Postgres, which locks the row and re-checks `portions_left >= $2` for the second one
+   - [ ] No: each copy has its own mutex, so both win
+   - [ ] Only if both copies share one pool
+   - [ ] Only if the load balancer sends both orders to the same copy
+
+   <details><summary>Answer</summary>
+
+   The protection is in the database (the row lock and the `WHERE`), not in the app. However many copies there are, the database handles the two updates one after the other.
+
+   </details>
+
+3. <!-- q: exact id="e0f7fca8" answer="5" -->
+   Jollof has `portionsLeft` 5. Twenty customers each order 1 plate at the same moment, through the guarded `UPDATE`. How many get a 201?
+
+   <details><summary>Answer</summary>
+
+   5. Postgres runs the updates one at a time; the first five find `portions_left >= 1` and take a plate, and the other fifteen match no row and get 422 `not-enough-portions`.
+
+   </details>
+
+4. <!-- q: mcq id="6c67085f" -->
+   `Place` checks `dish.Available` before calling the store, and the `UPDATE` also has `WHERE ... AND available`. The kitchen marks jollof finished a millisecond after `Place`'s check passed. What does the customer get?
+
+   - [x] 422 `not-enough-portions`, because the `UPDATE`'s `WHERE` is the check that actually holds
+   - [ ] 201, because `Place` already checked
+   - [ ] 422 `dish-unavailable`
+   - [ ] 500, because the two checks disagree
+
+   <details><summary>Answer</summary>
+
+   The check in Go only gives a clearer message in the usual case. Between it and the `UPDATE`, anything can change. When they disagree, the database wins.
+
+   </details>
+
+5. <!-- q: mcq id="d899c389" -->
+   Mama Put API now has many queries, and the team is tired of writing `Scan` lines by hand. What does the lesson suggest?
+
+   - [x] sqlc: write the SQL in `.sql` files and let it generate the Go functions, behind the same `Store` interfaces
+   - [ ] GORM, so nobody writes SQL again
+   - [ ] Switch to `database/sql`
+   - [ ] Build SQL with `fmt.Sprintf` to save typing
+
+   <details><summary>Answer</summary>
+
+   sqlc keeps plain SQL, which matters for queries like the guarded `UPDATE`, and drops the hand-written `Scan` lines. An ORM writes SQL you can't easily see, and `fmt.Sprintf` is SQL injection.
+
+   </details>
 
 ## Practice
 <!-- bite: 37690a14-d5be-4b5b-ba88-abd339f2cb1e -->
 
-1. Update `menu.MemoryStore` to the new `menu.Store` interface (context first, errors returned, `int64` IDs, `ListFilter`), and make the menu service tests from lesson 5 pass again.
-2. Write a `fakeStore` in `internal/orders/service_test.go` that satisfies `orders.Store`: `PlaceTakingPortions` looks the dish up in `testMenu`, works out the total and returns an order. Update the lesson 5 tests to pass `context.Background()` and `int64` IDs. Add a test case where the fake store returns `ErrNotEnoughPortions`, and check `Place` passes it up.
+1. Update `menu.MemoryStore` to the new `menu.Store` interface (context first, errors returned, `int64` IDs, `ListFilter`), and make the menu service tests from [[backend/frameworks/net-http/02-the-core-backend/006-wiring-dependencies|Wiring Dependencies]] pass again.
+2. Write a `fakeStore` in `internal/orders/service_test.go` that satisfies `orders.Store`: `PlaceTakingPortions` looks the dish up in `testMenu`, works out the total and returns an order. Update the tests from [[backend/frameworks/net-http/02-the-core-backend/006-wiring-dependencies|Wiring Dependencies]] to pass `context.Background()` and `int64` IDs. Add a test case where the fake store returns `ErrNotEnoughPortions`, and check `Place` passes it up.
 3. Make status changes safe in SQL. Change `SetStatus` so the `UPDATE` only matches allowed moves: `WHERE id = $1 AND status = $3`, where the service passes the status that must come before (`pending` before `ready`, `ready` before `collected`). If no row comes back, the service must tell "no such order" (a `Find` that fails) from "wrong status" (`ErrBadStatusChange`). Then two kitchen staff tapping at once can't skip a step.
 4. Write `migrations/003_add_dish_description.sql`, adding an optional `description text` column, at most 300 characters. Run `make migrate`. Then carry it through: the types, `dishColumns`, `scanDish`, the insert and the update.
 5. Try the race with 20 orders for 5 portions: set `portionsLeft` to 5, then `for i in $(seq 20); do curl -s -o /dev/null -w "%{http_code}\n" -X POST ... & done; wait`. Count the 201s.
@@ -337,20 +407,22 @@ The orders `MemoryStore` is gone. A store that takes portions from a menu it can
 
 Mama Put API now keeps everything in Postgres. Data survives restarts, two copies of the app agree, every query stops when its client leaves, and the last plate goes to exactly one customer.
 
-But think about six months from now. Thousands of orders. The kitchen screen asks for every order and gets **all of them** in one response: slow for us, slow for the phone, and mostly useless. The kitchen wants "pending orders, newest first, 20 at a time". Customers want "rice dishes under ₦2,000". That's pagination, filtering, searching and sorting, and the next lesson builds them, safely, on top of SQL.
+The last plate needed one guarded statement. Not every race is that tidy. Two kitchen staff editing the same dish can still overwrite each other, and a long report can see the menu change halfway through.
+
+**Next:** [[backend/frameworks/net-http/02-the-core-backend/014-transactions-and-isolation-1|Transactions and Isolation 1: Lost Updates and Consistent Reads]]. What other requests see while a transaction is open, and how to stop one update quietly wiping out another.
 
 ## Related
 <!-- bite: e58f0fdd-1b2c-4ac6-98d9-38e9b4bfa94e -->
 
-- [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|Next: Pagination, Filtering, Searching, Sorting and Field Selection]]
+- [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|Previous: Data with PostgreSQL 2]]
 - [[backend/05-database-internals/index|Database Internals]] — the ideas in any framework: indexes, plans, transactions, isolation, N+1, pools and migrations
 - [[databases/index|Databases]] — how Postgres works inside: indexes, transactions and locks
 - [[languages/02-go/08-context|Context]] — cancellation and deadlines in the Go course
-- [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|The same lesson in Express]]
+- [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|The same lesson in Express]]
 
 ## About this lesson
 <!-- bite: a15caaf6-d8e6-4d62-a138-3dd720fc5f5a -->
 
-**Level:** Intermediate. Lesson 8 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later, pgx v5 and PostgreSQL 17. Rewritten in November 2026 from an older reference note, "Database Access".
-
-Split from the old lesson *Data with PostgreSQL* on 2026-12-10 into 3 parts, without re-checking the content; this is part 3. Earlier parts: [[backend/frameworks/net-http/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1: Tables and Migrations]], [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2: The Pool and a Real Repository]].
+- **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, quiz) without running the code again.
+- **Level:** Intermediate. Lesson 13, part 3 of 3 on data with PostgreSQL, in [[backend/frameworks/net-http/index|net/http]]. Covers the last-plate race, a guarded `UPDATE`, `pgx.BeginFunc` transactions, the orders `PostgresStore`, the composition root on Postgres, and ORMs versus sqlc. Written for Go 1.24 or later, pgx v5 and PostgreSQL 17.
+- **History:** rewritten in November 2026 from an older reference note, "Database Access"; split from the single "Data with PostgreSQL" lesson on 2026-12-10.

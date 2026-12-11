@@ -1,0 +1,83 @@
+<svg role="img" width="768pt" height="277pt"
+ viewBox="0.00 0.00 768.00 277.00" xmlns="http://www.w3.org/2000/svg">
+<title>One plate of jollof left, Ada and Bayo order at the same moment: with look-then-take both read 1 and both get an order for the one plate; with the guarded UPDATE inside a transaction Postgres runs them one after the other, Bayo's UPDATE re-checks portions_left &gt;= 1, finds 0, matches no row, and he gets 422</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 258.99)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-258.99 750,-258.99 750,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="8,-8.54 8,-232.45 367,-232.45 367,-8.54 8,-8.54"/>
+<text xml:space="preserve" text-anchor="middle" x="187.5" y="-216.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Look, then take (in Go)</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#059669" points="376,-8 376,-232.99 724,-232.99 724,-8 376,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="550" y="-216.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UPDATE ... WHERE portions_left &gt;= $2, in a transaction</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M142.3,-202.95C142.3,-202.95 45.7,-202.95 45.7,-202.95 39.7,-202.95 33.7,-196.95 33.7,-190.95 33.7,-190.95 33.7,-178.95 33.7,-178.95 33.7,-172.95 39.7,-166.95 45.7,-166.95 45.7,-166.95 142.3,-166.95 142.3,-166.95 148.3,-166.95 154.3,-172.95 154.3,-178.95 154.3,-178.95 154.3,-190.95 154.3,-190.95 154.3,-196.95 148.3,-202.95 142.3,-202.95"/>
+<text xml:space="preserve" text-anchor="middle" x="94" y="-179.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada: Get &#45;&gt; 1 left</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M160.3,-122.62C160.3,-122.62 27.7,-122.62 27.7,-122.62 21.7,-122.62 15.7,-116.62 15.7,-110.62 15.7,-110.62 15.7,-98.62 15.7,-98.62 15.7,-92.62 21.7,-86.62 27.7,-86.62 27.7,-86.62 160.3,-86.62 160.3,-86.62 166.3,-86.62 172.3,-92.62 172.3,-98.62 172.3,-98.62 172.3,-110.62 172.3,-110.62 172.3,-116.62 166.3,-122.62 160.3,-122.62"/>
+<text xml:space="preserve" text-anchor="middle" x="94" y="-99.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada: set 0, insert order</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M94,-166.57C94,-156.6 94,-143.86 94,-132.62"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="96.8,-132.74 94,-124.74 91.2,-132.74 96.8,-132.74"/>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M328.93,-202.95C328.93,-202.95 227.07,-202.95 227.07,-202.95 221.07,-202.95 215.07,-196.95 215.07,-190.95 215.07,-190.95 215.07,-178.95 215.07,-178.95 215.07,-172.95 221.07,-166.95 227.07,-166.95 227.07,-166.95 328.93,-166.95 328.93,-166.95 334.93,-166.95 340.93,-172.95 340.93,-178.95 340.93,-178.95 340.93,-190.95 340.93,-190.95 340.93,-196.95 334.93,-202.95 328.93,-202.95"/>
+<text xml:space="preserve" text-anchor="middle" x="278" y="-179.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo: Get &#45;&gt; 1 left</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M346.93,-122.62C346.93,-122.62 209.07,-122.62 209.07,-122.62 203.07,-122.62 197.07,-116.62 197.07,-110.62 197.07,-110.62 197.07,-98.62 197.07,-98.62 197.07,-92.62 203.07,-86.62 209.07,-86.62 209.07,-86.62 346.93,-86.62 346.93,-86.62 352.93,-86.62 358.93,-92.62 358.93,-98.62 358.93,-98.62 358.93,-110.62 358.93,-110.62 358.93,-116.62 352.93,-122.62 346.93,-122.62"/>
+<text xml:space="preserve" text-anchor="middle" x="278" y="-99.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo: set 0, insert order</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M278,-166.57C278,-156.6 278,-143.86 278,-132.62"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="280.8,-132.74 278,-124.74 275.2,-132.74 280.8,-132.74"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M232.8,-52.54C232.8,-52.54 139.2,-52.54 139.2,-52.54 133.2,-52.54 127.2,-46.54 127.2,-40.54 127.2,-40.54 127.2,-28.54 127.2,-28.54 127.2,-22.54 133.2,-16.54 139.2,-16.54 139.2,-16.54 232.8,-16.54 232.8,-16.54 238.8,-16.54 244.8,-22.54 244.8,-28.54 244.8,-28.54 244.8,-40.54 244.8,-40.54 244.8,-46.54 238.8,-52.54 232.8,-52.54"/>
+<text xml:space="preserve" text-anchor="middle" x="186" y="-28.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2 orders, 1 plate</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M117.69,-86.09C129.07,-77.67 142.84,-67.48 155.04,-58.45"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="156.41,-60.92 161.17,-53.91 153.08,-56.42 156.41,-60.92"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M254.31,-86.09C242.93,-77.67 229.16,-67.48 216.96,-58.45"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="218.92,-56.42 210.83,-53.91 215.59,-60.92 218.92,-56.42"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M633.92,-203.49C633.92,-203.49 460.07,-203.49 460.07,-203.49 454.07,-203.49 448.07,-197.49 448.07,-191.49 448.07,-191.49 448.07,-178.41 448.07,-178.41 448.07,-172.41 454.07,-166.41 460.07,-166.41 460.07,-166.41 633.92,-166.41 633.92,-166.41 639.92,-166.41 645.92,-172.41 645.92,-178.41 645.92,-178.41 645.92,-191.49 645.92,-191.49 645.92,-197.49 639.92,-203.49 633.92,-203.49"/>
+<text xml:space="preserve" text-anchor="middle" x="547" y="-186.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada: UPDATE matches, 1 &#45;&gt; 0</text>
+<text xml:space="preserve" text-anchor="middle" x="547" y="-172.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">INSERT order, COMMIT</text>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M557.92,-123.16C557.92,-123.16 396.07,-123.16 396.07,-123.16 390.07,-123.16 384.07,-117.16 384.07,-111.16 384.07,-111.16 384.07,-98.08 384.07,-98.08 384.07,-92.08 390.07,-86.08 396.07,-86.08 396.07,-86.08 557.92,-86.08 557.92,-86.08 563.92,-86.08 569.92,-92.08 569.92,-98.08 569.92,-98.08 569.92,-111.16 569.92,-111.16 569.92,-117.16 563.92,-123.16 557.92,-123.16"/>
+<text xml:space="preserve" text-anchor="middle" x="477" y="-105.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo: waits for the row lock,</text>
+<text xml:space="preserve" text-anchor="middle" x="477" y="-92.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">re&#45;checks: 0 &gt;= 1 is false</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M530.76,-165.78C521.4,-155.3 509.49,-141.98 499.26,-130.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="501.57,-128.92 494.16,-124.82 497.4,-132.65 501.57,-128.92"/>
+<text xml:space="preserve" text-anchor="middle" x="549.19" y="-139.96" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> lock released</text>
+</g>
+<g id="node8" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M657.42,-122.62C657.42,-122.62 606.58,-122.62 606.58,-122.62 600.58,-122.62 594.58,-116.62 594.58,-110.62 594.58,-110.62 594.58,-98.62 594.58,-98.62 594.58,-92.62 600.58,-86.62 606.58,-86.62 606.58,-86.62 657.42,-86.62 657.42,-86.62 663.42,-86.62 669.42,-92.62 669.42,-98.62 669.42,-98.62 669.42,-110.62 669.42,-110.62 669.42,-116.62 663.42,-122.62 657.42,-122.62"/>
+<text xml:space="preserve" text-anchor="middle" x="632" y="-99.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada: 201</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M569.93,-165.93C575.92,-161.02 582.3,-155.62 588,-150.41 595.12,-143.91 602.58,-136.55 609.29,-129.7"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="611.1,-131.85 614.65,-124.16 607.08,-127.96 611.1,-131.85"/>
+</g>
+<g id="node9" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M548.92,-53.08C548.92,-53.08 405.07,-53.08 405.07,-53.08 399.07,-53.08 393.07,-47.08 393.07,-41.08 393.07,-41.08 393.07,-28 393.07,-28 393.07,-22 399.07,-16 405.07,-16 405.07,-16 548.92,-16 548.92,-16 554.92,-16 560.92,-22 560.92,-28 560.92,-28 560.92,-41.08 560.92,-41.08 560.92,-47.08 554.92,-53.08 548.92,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="477" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo: no row back</text>
+<text xml:space="preserve" text-anchor="middle" x="477" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">422 not&#45;enough&#45;portions</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M477,-85.73C477,-78.75 477,-70.59 477,-62.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="479.8,-63.06 477,-55.06 474.2,-63.06 479.8,-63.06"/>
+</g>
+</g>
+</svg>
