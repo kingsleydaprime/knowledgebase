@@ -578,6 +578,173 @@ def circle_lesson_09():
                           'Orange: y dropped (p ≥ 0, ties too). Grey: (7, 6), past the 45° line.')
 
 
+# ---------- lesson 10: polygon filling ----------
+
+def scanline_fill(poly):
+    """Scan-line fill exactly as lesson 10 states it: horizontal edges ignored, each edge kept
+    for ymin <= y < ymax (lower end in, upper end out), crossings sorted and paired,
+    pixels ceil(left) .. floor(right). Returns {y: (crossings, [(lo, hi), ...])}."""
+    edges = []
+    for (xa, ya), (xb, yb) in zip(poly, poly[1:] + poly[:1]):
+        if ya == yb:
+            continue
+        (x0, y0), (x1, y1) = sorted([(xa, ya), (xb, yb)], key=lambda p: p[1])
+        edges.append((y0, Fraction(x0), y1, Fraction(x1 - x0, y1 - y0)))
+    ys = [y for _, y in poly]
+    rows = {}
+    for y in range(min(ys), max(ys) + 1):
+        xs = sorted(xb + (y - y0) * inv for y0, xb, y1, inv in edges if y0 <= y < y1)
+        assert len(xs) % 2 == 0, (y, xs)
+        spans = [(math.ceil(a), math.floor(b)) for a, b in zip(xs[::2], xs[1::2])]
+        rows[y] = (xs, [sp for sp in spans if sp[0] <= sp[1]])
+    return rows
+
+
+def inside_or_on(poly, x, y):
+    """Point in polygon (even-odd ray cast), counting points on an edge as inside."""
+    n, ins = len(poly), False
+    for i in range(n):
+        (xa, ya), (xb, yb) = poly[i], poly[(i + 1) % n]
+        cross = (xb - xa) * (y - ya) - (yb - ya) * (x - xa)
+        if cross == 0 and min(xa, xb) <= x <= max(xa, xb) and min(ya, yb) <= y <= max(ya, yb):
+            return True
+        if (ya > y) != (yb > y) and x < xa + Fraction(y - ya) * (xb - xa) / (yb - ya):
+            ins = not ins
+    return ins
+
+
+def poly_outline(s, g, poly, color=TRUE, width=2.2):
+    s.path('M ' + ' L '.join(f'{g.px(x):.1f} {g.py(y):.1f}' for x, y in poly) + ' Z', color, width)
+
+
+def scanline_edge_table():
+    """Example 2: the whole triangle A(2,1) B(10,3) C(4,9) with an edge table."""
+    poly = [(2, 1), (10, 3), (4, 9)]
+    rows = scanline_fill(poly)
+    want = {1: [(2, 2)], 2: [(3, 6)], 3: [(3, 10)], 4: [(3, 9)], 5: [(3, 8)], 6: [(4, 7)], 7: [(4, 6)],
+            8: [(4, 5)], 9: []}
+    assert {y: sp for y, (_, sp) in rows.items()} == want, rows
+    want_x = {1: [2, 2], 2: [Fraction(9, 4), 6], 3: [Fraction(5, 2), 10], 4: [Fraction(11, 4), 9], 5: [3, 8],
+              6: [Fraction(13, 4), 7], 7: [Fraction(7, 2), 6], 8: [Fraction(15, 4), 5], 9: []}
+    assert {y: xs for y, (xs, _) in rows.items()} == want_x, rows
+    filled = [(x, y) for y, (_, sp) in rows.items() for lo, hi in sp for x in range(lo, hi + 1)]
+    assert len(filled) == 35, len(filled)
+    assert all(inside_or_on(poly, x, y) for x, y in filled)
+    cols, nrows, cell = 13, 11, 30
+    s = Svg(45 + cols * cell + 150, 15 + nrows * cell + 75,
+            'Scan-line fill of the triangle A(2,1), B(10,3), C(4,9) with an edge table: 35 pixels. Each row lists '
+            'its two crossings. At y = 3 edge AB leaves and edge BC joins; row 9 is the top vertex, left out')
+    g = PixelGrid(s, cols, nrows, cell, left=45, top=15)
+    g.draw()
+    for x, y in filled:
+        g.pixel(x, y, PIX if y != 3 else PIX2)
+    poly_outline(s, g, poly)
+    for y, (xs, _) in rows.items():
+        for xx in xs:
+            s.circle(g.px(float(xx)), g.py(y), 4, ORANGE)
+        if xs:
+            s.text(g.left + cols * cell + 10, g.py(y) + 4, ',  '.join(fmt(v) for v in xs), 11, ORANGE, 'start', 'bold')
+    s.text(g.left + cols * cell + 10, g.py(9) + 4, 'none (top)', 11, INK, 'start')
+    for (x, y), name in zip(poly, 'ABC'):
+        s.text(g.px(x) + (12 if name == 'B' else -12), g.py(y) - 8, name, 13, TRUE, 'middle', 'bold')
+    s.text(s.w / 2, s.h - 30, 'Orange dots and numbers: where each scan line crosses the edges. Light row y = 3: AB swapped for BC.', 11)
+    s.text(s.w / 2, s.h - 10, 'Fill from the crossing rounded up to the crossing rounded down.', 11)
+    s.save('scanline-edge-table-triangle.svg', OUT)
+
+
+def scanline_notch():
+    """Example 3: a concave notch with a valley vertex at (6, 4), counted twice."""
+    poly = [(1, 1), (11, 1), (11, 8), (6, 4), (1, 8)]
+    rows = scanline_fill(poly)
+    want = {1: [(1, 11)], 2: [(1, 11)], 3: [(1, 11)], 4: [(1, 6), (6, 11)], 5: [(1, 4), (8, 11)],
+            6: [(1, 3), (9, 11)], 7: [(1, 2), (10, 11)], 8: []}
+    assert {y: sp for y, (_, sp) in rows.items()} == want, rows
+    assert rows[4][0] == [1, 6, 6, 11] and rows[5][0] == [1, Fraction(19, 4), Fraction(29, 4), 11]
+    filled = {(x, y) for y, (_, sp) in rows.items() for lo, hi in sp for x in range(lo, hi + 1)}
+    assert len(filled) == 62, len(filled)
+    assert all(inside_or_on(poly, x, y) for x, y in filled)
+    # counted once, the valley leaves 3 crossings: 1..6 is filled and 11 has no partner
+    once = [1, 6, 11]
+    assert len(once) % 2 == 1
+    cols, nrows, cell = 13, 10, 30
+    s = Svg(45 + cols * cell + 170, 15 + nrows * cell + 75,
+            'Scan-line fill of a concave notch (1,1) (11,1) (11,8) (6,4) (1,8): 62 pixels. At y = 4 the valley vertex '
+            '(6, 4) starts two edges, so it is counted twice: crossings 1, 6, 6, 11. Above it each row has four '
+            'crossings and two spans')
+    g = PixelGrid(s, cols, nrows, cell, left=45, top=15)
+    g.draw()
+    for x, y in filled:
+        g.pixel(x, y)
+    poly_outline(s, g, poly)
+    for y, (xs, _) in rows.items():
+        for xx in xs:
+            s.circle(g.px(float(xx)), g.py(y), 4, ORANGE)
+        if xs:
+            s.text(g.left + cols * cell + 10, g.py(y) + 4, ', '.join(fmt(v) for v in xs), 11, ORANGE, 'start', 'bold')
+    s.text(g.left + cols * cell + 10, g.py(8) + 4, 'none (top ends)', 11, INK, 'start')
+    outline(g, 6, 4, ACCENT)
+    s.text(s.w / 2, s.h - 30, 'Green outline: the valley (6, 4), the lower end of two edges, so it is counted twice.', 11)
+    s.text(s.w / 2, s.h - 10, 'Pair the crossings 1st–2nd, 3rd–4th. Upper ends are left out, so row 8 is empty.', 11)
+    s.save('scanline-concave-notch.svg', OUT)
+
+
+def seed_fill(boundary, seed, cols, rows, eight):
+    """Boundary fill from a seed on a cols x rows canvas (the canvas edge stops it too)."""
+    steps = [(1, 0), (-1, 0), (0, 1), (0, -1)] + ([(1, 1), (1, -1), (-1, 1), (-1, -1)] if eight else [])
+    filled, todo = set(), [seed]
+    while todo:
+        x, y = todo.pop()
+        if not (0 <= x < cols and 0 <= y < rows) or (x, y) in boundary or (x, y) in filled:
+            continue
+        filled.add((x, y))
+        todo += [(x + dx, y + dy) for dx, dy in steps]
+    return filled
+
+
+def diamond_fill():
+    """Example 4: a diamond outline |x-3| + |y-3| = 3 on a 7 x 7 canvas, seed (3, 3)."""
+    n, c = 7, (3, 3)
+    dist = lambda x, y: abs(x - c[0]) + abs(y - c[1])
+    boundary = {(x, y) for x in range(n) for y in range(n) if dist(x, y) == 3}
+    assert len(boundary) == 12
+    four = seed_fill(boundary, c, n, n, False)
+    eight = seed_fill(boundary, c, n, n, True)
+    assert four == {(x, y) for x in range(n) for y in range(n) if dist(x, y) <= 2} and len(four) == 13
+    assert len(eight) == 37 and eight - four == {(x, y) for x in range(n) for y in range(n) if dist(x, y) >= 4}
+    assert (2, 0) in eight  # the first leak: (3, 1) steps diagonally between (2, 1) and (3, 0)
+    cell = 30
+    s = Svg(2 * (n * cell) + 140, 50 + n * cell + 70,
+            'Boundary fill inside the diamond |x − 3| + |y − 3| = 3 on a 7 by 7 canvas, seed (3, 3). '
+            '4-connected fills the 13 pixels inside. 8-connected slips through the corner gaps and fills 37: '
+            'the 13 inside plus all 24 outside')
+    for k, (title, got) in enumerate((('4-connected: 13 pixels', four), ('8-connected: 37 pixels', eight))):
+        g = PixelGrid(s, n, n, cell, left=40 + k * (n * cell + 60), top=40)
+        g.draw()
+        s.text(g.left + n * cell / 2, 26, title, 12, weight='bold')
+        for x, y in boundary:
+            g.pixel(x, y, INK)
+        for x, y in got:
+            g.pixel(x, y, PIX if (x, y) in four else TRUE)
+        outline(g, *c, ACCENT)
+    s.text(s.w / 2, s.h - 30, 'Dark: the boundary. Green outline: the seed. Blue: inside. Red: leaked outside.', 11)
+    s.text(s.w / 2, s.h - 10, 'From (3, 1) the 8-connected fill steps to (2, 0), between boundary pixels (2, 1) and (3, 0).', 11)
+    s.save('fill-diamond-4-vs-8.svg', OUT)
+
+
+def polygon_lesson_10():
+    scanline_edge_table()
+    scanline_notch()
+    diamond_fill()
+    # quiz checks
+    q = scanline_fill([(3, 2), (9, 5), (0, 5)])
+    assert q[3][0] == [2, 5] and q[4][0] == [1, 7], q            # edge (3,2)-(9,5): dx/dy = 2, x = 7 at y = 4
+    assert Fraction(11, 2) + Fraction(-3, 4) == Fraction(19, 4)  # 5.5 - 0.75 = 4.75
+    xs = [2, 4.5, 7.2, 10]
+    assert sum(math.floor(b) - math.ceil(a) + 1 for a, b in zip(xs[::2], xs[1::2])) == 6
+    d2 = {(x, y) for x in range(5) for y in range(5) if abs(x - 2) + abs(y - 2) == 2}
+    assert len(seed_fill(d2, (2, 2), 5, 5, False)) == 5 and len(seed_fill(d2, (2, 2), 5, 5, True)) == 17
+
+
 if __name__ == '__main__':
     dda_lesson_03()
     drift_lesson_04()
@@ -586,3 +753,4 @@ if __name__ == '__main__':
     midpoint_lesson_07()
     antialiasing_lesson_08()
     circle_lesson_09()
+    polygon_lesson_10()
