@@ -24,6 +24,8 @@ Docs already exist. This is the layer underneath them: the mental models, the fa
 
 📐 **[[COURSE-STANDARD|The Course Standard]]** — what a lesson here is supposed to do, and how the newer courses are held to it.
 
+🔎 **[[useful-resources/index|Useful Resources]]** — websites, tools, courses, prompts, skills, and other useful discoveries, saved with enough context to find and evaluate them again.
+
 ---
 
 ## The seven columns
