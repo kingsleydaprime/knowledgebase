@@ -1,0 +1,39 @@
+<svg role="img" width="912pt" height="73pt"
+ viewBox="0.00 0.00 912.00 73.00" xmlns="http://www.w3.org/2000/svg">
+<title>A phone that stops reading: typing updates pile up in the socket writer queue at 2,000 bytes a second; drop typing past 64 KiB pending, and close 1013 at 1 MiB pending (about 524 s, 8.7 minutes, at this rate) so memory cannot grow without end; the phone reconnects with after=last and catches up from Postgres</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 894.15,-55.08 894.15,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M221.85,-37.08C221.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 221.85,0 221.85,0 227.85,0 233.85,-6 233.85,-12 233.85,-12 233.85,-25.08 233.85,-25.08 233.85,-31.08 227.85,-37.08 221.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="116.93" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">server: 10 typing updates a second</text>
+<text xml:space="preserve" text-anchor="middle" x="116.93" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200 bytes each (relayed, not stored)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M402.95,-37.08C402.95,-37.08 277.85,-37.08 277.85,-37.08 271.85,-37.08 265.85,-31.08 265.85,-25.08 265.85,-25.08 265.85,-12 265.85,-12 265.85,-6 271.85,0 277.85,0 277.85,0 402.95,0 402.95,0 408.95,0 414.95,-6 414.95,-12 414.95,-12 414.95,-25.08 414.95,-25.08 414.95,-31.08 408.95,-37.08 402.95,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="340.4" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pending bytes grow</text>
+<text xml:space="preserve" text-anchor="middle" x="340.4" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2,000 bytes a second</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M234.5,-18.54C241.74,-18.54 248.94,-18.54 255.98,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="255.97,-21.34 263.97,-18.54 255.97,-15.74 255.97,-21.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M662.8,-37.08C662.8,-37.08 458.95,-37.08 458.95,-37.08 452.95,-37.08 446.95,-31.08 446.95,-25.08 446.95,-25.08 446.95,-12 446.95,-12 446.95,-6 452.95,0 458.95,0 458.95,0 662.8,0 662.8,0 668.8,0 674.8,-6 674.8,-12 674.8,-12 674.8,-25.08 674.8,-25.08 674.8,-31.08 668.8,-37.08 662.8,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="560.88" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">&gt; 1 MiB after ~8.7 min:</text>
+<text xml:space="preserve" text-anchor="middle" x="560.88" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Close(StatusTryAgainLater = 1013)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M415.37,-18.54C422.42,-18.54 429.69,-18.54 437.04,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="436.87,-21.34 444.87,-18.54 436.87,-15.74 436.87,-21.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M864.15,-37.08C864.15,-37.08 718.8,-37.08 718.8,-37.08 712.8,-37.08 706.8,-31.08 706.8,-25.08 706.8,-25.08 706.8,-12 706.8,-12 706.8,-6 712.8,0 718.8,0 718.8,0 864.15,0 864.15,0 870.15,0 876.15,-6 876.15,-12 876.15,-12 876.15,-25.08 876.15,-25.08 876.15,-31.08 870.15,-37.08 864.15,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="791.48" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">phone reconnects</text>
+<text xml:space="preserve" text-anchor="middle" x="791.48" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">?after=last seq it showed</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M675.17,-18.54C682.51,-18.54 689.86,-18.54 697.09,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="696.67,-21.34 704.67,-18.54 696.67,-15.74 696.67,-21.34"/>
+</g>
+</g>
+</svg>

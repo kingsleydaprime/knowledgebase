@@ -1,0 +1,61 @@
+<svg role="img" width="315pt" height="376pt"
+ viewBox="0.00 0.00 315.00 376.00" xmlns="http://www.w3.org/2000/svg">
+<title>Sending order.ready to Okada Riders: a webhook_deliveries row is written first, the sender claims due rows (SKIP LOCKED), signs timestamp.body and POSTs; 2xx marks delivered, anything else waits 30 s doubling to 64 min (capped 6 h, plus jitter), giving up after 15 attempts</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 358.07)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-358.07 296.6,-358.07 296.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M246.48,-340.07C246.48,-340.07 74.88,-340.07 74.88,-340.07 68.88,-340.07 62.88,-334.07 62.88,-328.07 62.88,-328.07 62.88,-316.07 62.88,-316.07 62.88,-310.07 68.88,-304.07 74.88,-304.07 74.88,-304.07 246.48,-304.07 246.48,-304.07 252.48,-304.07 258.48,-310.07 258.48,-316.07 258.48,-316.07 258.48,-328.07 258.48,-328.07 258.48,-334.07 252.48,-340.07 246.48,-340.07"/>
+<text xml:space="preserve" text-anchor="middle" x="160.68" y="-316.47" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchen marks order 42 ready</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M230.35,-271.07C230.35,-271.07 91,-271.07 91,-271.07 85,-271.07 79,-265.07 79,-259.07 79,-259.07 79,-245.99 79,-245.99 79,-239.99 85,-233.99 91,-233.99 91,-233.99 230.35,-233.99 230.35,-233.99 236.35,-233.99 242.35,-239.99 242.35,-245.99 242.35,-245.99 242.35,-259.07 242.35,-259.07 242.35,-265.07 236.35,-271.07 230.35,-271.07"/>
+<text xml:space="preserve" text-anchor="middle" x="160.68" y="-253.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">webhook_deliveries row</text>
+<text xml:space="preserve" text-anchor="middle" x="160.68" y="-240.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">written first, event id</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M160.68,-303.68C160.68,-296.75 160.68,-288.61 160.68,-280.93"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="163.48,-281.08 160.68,-273.08 157.88,-281.08 163.48,-281.08"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M261.1,-200.99C261.1,-200.99 60.25,-200.99 60.25,-200.99 54.25,-200.99 48.25,-194.99 48.25,-188.99 48.25,-188.99 48.25,-175.91 48.25,-175.91 48.25,-169.91 54.25,-163.91 60.25,-163.91 60.25,-163.91 261.1,-163.91 261.1,-163.91 267.1,-163.91 273.1,-169.91 273.1,-175.91 273.1,-175.91 273.1,-188.99 273.1,-188.99 273.1,-194.99 267.1,-200.99 261.1,-200.99"/>
+<text xml:space="preserve" text-anchor="middle" x="160.68" y="-183.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sender: claim due rows</text>
+<text xml:space="preserve" text-anchor="middle" x="160.68" y="-170.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sign t.body HMAC&#45;SHA256, POST</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M160.68,-233.64C160.68,-226.66 160.68,-218.5 160.68,-210.81"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="163.48,-210.97 160.68,-202.97 157.88,-210.97 163.48,-210.97"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M91.35,-113.37C91.35,-113.37 12,-113.37 12,-113.37 6,-113.37 0,-107.37 0,-101.37 0,-101.37 0,-89.37 0,-89.37 0,-83.37 6,-77.37 12,-77.37 12,-77.37 91.35,-77.37 91.35,-77.37 97.35,-77.37 103.35,-83.37 103.35,-89.37 103.35,-89.37 103.35,-101.37 103.35,-101.37 103.35,-107.37 97.35,-113.37 91.35,-113.37"/>
+<text xml:space="preserve" text-anchor="middle" x="51.68" y="-89.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2xx: delivered</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M137.56,-163.41C121.15,-150.6 99,-133.31 81.3,-119.49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="83.23,-117.45 75.21,-114.74 79.79,-121.87 83.23,-117.45"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M266.6,-120.66C266.6,-120.66 140.75,-120.66 140.75,-120.66 134.75,-120.66 128.75,-114.66 128.75,-108.66 128.75,-108.66 128.75,-82.08 128.75,-82.08 128.75,-76.08 134.75,-70.08 140.75,-70.08 140.75,-70.08 266.6,-70.08 266.6,-70.08 272.6,-70.08 278.6,-76.08 278.6,-82.08 278.6,-82.08 278.6,-108.66 278.6,-108.66 278.6,-114.66 272.6,-120.66 266.6,-120.66"/>
+<text xml:space="preserve" text-anchor="middle" x="203.68" y="-103.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">not 2xx or timeout:</text>
+<text xml:space="preserve" text-anchor="middle" x="203.68" y="-89.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">30 s, 1, 2, 4 ... 64 min</text>
+<text xml:space="preserve" text-anchor="middle" x="203.68" y="-76.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(+ jitter, cap 6 h)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M166.46,-163.64C169.43,-155.27 173.32,-145.27 177.68,-136.66 178.99,-134.06 180.43,-131.42 181.94,-128.79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="184.1,-130.63 185.83,-122.33 179.3,-127.74 184.1,-130.63"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M191.14,-121.16C185.75,-131.83 179.44,-144.31 173.97,-155.14"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="171.59,-153.65 170.48,-162.06 176.58,-156.18 171.59,-153.65"/>
+<text xml:space="preserve" text-anchor="middle" x="193.05" y="-137.46" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">retry</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M253.85,-37.08C253.85,-37.08 153.5,-37.08 153.5,-37.08 147.5,-37.08 141.5,-31.08 141.5,-25.08 141.5,-25.08 141.5,-12 141.5,-12 141.5,-6 147.5,0 153.5,0 153.5,0 253.85,0 253.85,0 259.85,0 265.85,-6 265.85,-12 265.85,-12 265.85,-25.08 265.85,-25.08 265.85,-31.08 259.85,-37.08 253.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="203.68" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">after 15 attempts:</text>
+<text xml:space="preserve" text-anchor="middle" x="203.68" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">gave_up_at set</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M203.68,-69.45C203.68,-62.32 203.68,-54.5 203.68,-47.22"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="206.48,-47.24 203.68,-39.24 200.88,-47.24 206.48,-47.24"/>
+</g>
+</g>
+</svg>

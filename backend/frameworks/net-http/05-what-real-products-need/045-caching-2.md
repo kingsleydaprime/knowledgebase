@@ -4,7 +4,34 @@ id: efb45084-dc04-4bc9-b979-eec85ce177ab
 
 # Caching with Redis 2: Staying Honest, HTTP Caching and Shared Limits
 
-**This lesson carries on from [[backend/frameworks/net-http/05-what-real-products-need/044-caching-1|Caching with Redis 1: Cache-Aside, at the Right Layer]].**
+Mama changes the price of jollof. Somewhere in Redis are a hundred cached menu answers containing the old price. How do we make every one of them unreachable — in one step, without finding them?
+
+## Before you start
+<!-- bite: 09a7d688-7c44-4d85-abd1-95ef5f0880b5 -->
+
+You should have:
+
+1. Finished [[backend/frameworks/net-http/05-what-real-products-need/044-caching-1|Caching with Redis 1]], with the cache-aside helper, its `Generation` and `Bump`, and the menu cached below the presenter.
+2. The rate limiter from [[backend/frameworks/net-http/04-who-can-do-what/030-security-1|Security 1]] — the per-server one this lesson finally shares.
+
+After this lesson you will be able to:
+
+1. Invalidate a whole family of keys with a generation number, written to the database first.
+2. Send `ETag` and `Cache-Control`, so phones sometimes don't even need the body.
+3. Share rate-limit counts across servers in the queue's Redis, with the in-memory buckets as fallback.
+4. Say, from a list on the wall, what the cache must never hold.
+
+## What staying honest with a cache is
+<!-- bite: 6bf2e3b5-dbcb-4657-8f62-90b2a26e8277 -->
+
+**Staying honest with a cache means a copy is never trusted past the moment the truth changed — either because the change made the copy unreachable (a new generation), or because its TTL ran out.** Invalidation on purpose, expiry as the backstop: when a bump fails, at most one TTL of stale data can ever be wrong. And HTTP gets the same honesty: `ETag` and `Cache-Control` tell phones and proxies exactly how long an answer may be believed.
+
+This is part 2 of 2 on caching. Part 1 made copies; here copies learn to die on time, phones learn to revalidate, and the rate limits stop being per-server.
+
+## Where we stopped
+<!-- bite: 33831d87-1490-490d-896e-d4dec3a3f1dd -->
+
+Caching with Redis 1 ended with the menu cached for 10 seconds and staff edits bumping a generation that nothing read yet. The copies are fast. They are also, after the next price change, quietly wrong — in a hundred keys nobody can list. This lesson makes them unreachable, and gives phones a way to skip the body entirely.
 
 ## Step 4: keeping it honest, with generations
 <!-- bite: 58bf9213-9c90-4120-b7da-4f5b65dd202c -->
@@ -23,6 +50,13 @@ And what if the bump fails, because the cache Redis is down at that moment? The 
 
 Placing an order changes `portionsLeft` but doesn't bump the generation. That's the choice from step 1: at lunch, bumping on every order would empty the cache every few seconds, and the cache would do nothing. Ten seconds of slightly old portion counts is the price, and the guarded `UPDATE` makes it safe to pay.
 
+## Seeing a generation turn over
+<!-- bite: 147d6f5f-6eda-4f49-b50f-3fab4368e646 -->
+
+One `INCR`, and every `menu:7:` key in Redis is unreachable — without finding any of them.
+
+![Invalidation with generations: requests read keys under menu generation 7; staff change the jollof price, the write goes to Postgres first, then bump makes the generation 8, so every new request builds menu:8 keys, misses, and loads the new price. The old menu:7 keys are never read again and expire within the TTL](../../../images/nh-generations.svg)
+
 ## Step 5: HTTP caching, so phones don't even ask
 <!-- bite: 25befb06-a7cb-4f1e-8a99-22a257829fd2 -->
 
@@ -30,7 +64,7 @@ Redis saves Postgres the work. HTTP caching can save the *request*, or at least 
 
 **`ETag` and 304.** An `ETag` is a short fingerprint of a response's body. When the phone asks again, it sends `If-None-Match: <that fingerprint>`. If the new body has the same fingerprint, we answer **304 Not Modified** with no body, and the phone uses the copy it has. On a slow mobile connection, 200 bytes of headers instead of 20 KB of menu is a real difference.
 
-Express adds ETags to every JSON response by itself. Go's server doesn't (it does for files served with `http.ServeContent`, like lesson 14's photos, but not for what you write yourself). So `httpx` gets one more writer, in `internal/httpx/json.go`:
+Express adds ETags to every JSON response by itself. Go's server doesn't (it does for files served with `http.ServeContent`, like [[backend/frameworks/net-http/04-who-can-do-what/031-security-2|Security 2]]' photos, but not for what you write yourself). So `httpx` gets one more writer, in `internal/httpx/json.go`:
 
 ```go
 // WriteCacheable writes a success like WriteData, with an ETag, and answers 304
@@ -96,9 +130,9 @@ curl -si localhost:8080/v2/menu -H 'If-None-Match: "Zr8Kq2mM1xQh3Ylf"' | head -1
 ## Step 6: rate limits, shared at last
 <!-- bite: f4650648-4211-4c31-8b38-a86758a929ae -->
 
-Lesson 14 left a known weakness: the buckets live in each server's memory, so three servers means triple the limit, and a restart resets everyone. Now that Redis is running, the counts can live there.
+[[backend/frameworks/net-http/04-who-can-do-what/030-security-1|Security 1]] left a known weakness: the buckets live in each server's memory, so three servers means triple the limit, and a restart resets everyone. Now that Redis is running, the counts can live there.
 
-Which Redis? The **queue** one, from lesson 18, not the cache. Rate-limit counters must not be evicted to make room: evict an attacker's counter and they get a fresh five guesses. They expire by themselves when their window ends, so they don't pile up.
+Which Redis? The **queue** one, from [[backend/frameworks/net-http/05-what-real-products-need/039-background-jobs-1|Background Jobs and Queues 1]], not the cache. Rate-limit counters must not be evicted to make room: evict an attacker's counter and they get a fresh five guesses. They expire by themselves when their window ends, so they don't pile up.
 
 The simplest shared limit is a **fixed window**: count requests per caller per minute, in a key that expires at the end of the minute. `internal/httpx/redislimit.go`:
 
@@ -156,12 +190,12 @@ func (l *RedisLimit) untilNextWindow() time.Duration {
 
 1. **`TxPipelined`** sends `INCR` and `EXPIRE` together, in one round trip, as one transaction (`MULTI`/`EXEC`), so no other command can land between them.
 2. **`ExpireNX`** sets the expiry only if the key doesn't have one yet (Redis 7), so the window ends at the same time however many requests come in. The slot number in the key (the minute since 1970, for a one-minute window) means each window is its own key.
-3. **If Redis can't be reached, it falls back to lesson 14's in-memory buckets.** Failing open completely would switch off the login limit exactly when someone has knocked Redis over; failing closed would lock every customer out. The local limit is the middle way: per server, but still a limit.
+3. **If Redis can't be reached, it falls back to [[backend/frameworks/net-http/04-who-can-do-what/030-security-1|Security 1]]' in-memory buckets.** Failing open completely would switch off the login limit exactly when someone has knocked Redis over; failing closed would lock every customer out. The local limit is the middle way: per server, but still a limit.
 4. **`Used`** looks without counting, for the login limit, which only counts failures. The login handler becomes: if `Used` is already at the limit, 429; otherwise try the login, and on `ErrWrongLogin`, `Take`.
 
-A fixed window is simpler than lesson 14's token bucket, with one known weakness: a caller can send the whole limit at 12:00:59 and again at 12:01:00, twice the limit in two seconds. For a general limit and a login limit, that's fine. If you ever need the smoother behaviour shared across servers, `github.com/go-redis/redis_rate` does a token-bucket-style limit in Redis, from the go-redis team.
+A fixed window is simpler than [[backend/frameworks/net-http/04-who-can-do-what/030-security-1|Security 1]]' token bucket, with one known weakness: a caller can send the whole limit at 12:00:59 and again at 12:01:00, twice the limit in two seconds. For a general limit and a login limit, that's fine. If you ever need the smoother behaviour shared across servers, `github.com/go-redis/redis_rate` does a token-bucket-style limit in Redis, from the go-redis team.
 
-`run` builds the queue Redis's client once (`redis.ParseURL(getenv("REDIS_URL"))`) and passes it in, like every other dependency. `apptest` keeps lesson 14's in-memory `Limiters`.
+`run` builds the queue Redis's client once (`redis.ParseURL(getenv("REDIS_URL"))`) and passes it in, like every other dependency. `apptest` keeps [[backend/frameworks/net-http/04-who-can-do-what/030-security-1|Security 1]]' in-memory `Limiters`.
 
 ## Step 7: what the cache must never hold
 <!-- bite: 3f5eff24-5bc6-4a22-b67a-afe15f54b8fd -->
@@ -208,16 +242,11 @@ func TestNewPriceShowsStraightAway(t *testing.T) {
 ## The Go in this lesson
 <!-- bite: 193e828e-40c1-43a0-a670-6d2dfd97b183 -->
 
-1. **`singleflight.Group`** and **`g.Do(key, fn)`**: Runs `fn` once per key at a time; callers that arrive while it's running wait and share its result. It returns the value, the error, and whether the result was shared.
-2. **Methods can't have type parameters**: so `GetOrLoad[T]` is a function taking `*Cache`. Go infers `T` from the `load` function, so the call is just `cache.GetOrLoad(ctx, s.cache, key, ttl, load)`.
-3. **`v.(T)`**: `Do` returns `any`; the type assertion turns it back into a `T`. It can't fail here, because only our `load` puts values in.
-4. **`var zero T; return zero, err`**: The zero value of a type parameter, for the error path.
-5. **`redis.ParseURL(url)`** and the options struct: go-redis reads a `redis://` URL into `*redis.Options`, whose fields you can change before `NewClient`.
-6. **`rdb.Get(ctx, key).Bytes()`** and **`redis.Nil`**: Every go-redis command returns a command value; `.Bytes()`, `.Int64()` or `.Err()` give its result. `redis.Nil` is the error for "no such key".
-7. **`rdb.TxPipelined(ctx, func(p redis.Pipeliner) error {...})`**: Queues several commands and sends them together, as one `MULTI`/`EXEC` transaction. The command values (`count`) are filled in when it returns.
-8. **`sum[:12]`**: A slice of the first 12 bytes of a 32-byte array. Enough of a SHA-256 to be unique for cache keys and ETags, and shorter to read.
-9. **`time.Now().Unix() / int64(window.Seconds())`**: Integer division throws away the remainder, so every second inside one window gives the same slot number.
-10. **`h.Add("Vary", ...)`**: Lesson 14 again: `Add`, because CORS may already have set a `Vary`.
+1. **`redis.ParseURL(url)`** and the options struct: go-redis reads a `redis://` URL into `*redis.Options`, whose fields you can change before `NewClient`.
+2. **`rdb.TxPipelined(ctx, func(p redis.Pipeliner) error {...})`**: Queues several commands and sends them together, as one `MULTI`/`EXEC` transaction. The command values (`count`) are filled in when it returns.
+3. **`sum[:12]`**: A slice of the first 12 bytes of a 32-byte array. Enough of a SHA-256 to be unique for cache keys and ETags, and shorter to read.
+4. **`time.Now().Unix() / int64(window.Seconds())`**: Integer division throws away the remainder, so every second inside one window gives the same slot number.
+5. **`h.Add("Vary", ...)`**: [[backend/frameworks/net-http/04-who-can-do-what/030-security-1|Security 1]] again: `Add`, because CORS may already have set a `Vary`.
 
 ## Your project so far
 <!-- bite: c08ca910-3577-4833-b063-cb183cbd5860 -->
@@ -264,26 +293,54 @@ mama-put/
 12. **Rate-limit counters in the cache Redis.** Eviction resets attackers' counts. Keep them in the `noeviction` one.
 
 ## Check your understanding
-<!-- bite: a38fb24e-4097-4d73-8ef6-cd08570e0917 -->
+<!-- bite: f5d36132-4d6e-40a8-a8cd-38a0285df472 -->
 
-1. The cached menu says 3 portions of jollof are left; really there's 1. Ada orders 2. What happens, and why is that safe?
-2. Mama changes the price of jollof. Which cached lists are cleared, and how, without knowing their keys?
-3. 200 requests miss the menu at once, on one server. How many Postgres queries run? What if the first request's customer closes the app half-way?
-4. Why does the kitchen's menu not leak to customers, when both read from the same cache?
-5. The cache Redis is switched off. What happens to `GET /v2/menu`, and to a price change?
-6. Why do rate-limit counts go in the queue's Redis, not the cache's?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: open id="7832ee9f-e733-4d5d-9263-ad9f8e8a6af5" -->
+   Mama changes the price of jollof. Which cached lists are cleared, and how, without knowing their keys?
 
-1. The order runs the guarded `UPDATE ... WHERE portions_left >= 2` against Postgres, which has 1, so no row changes and Ada gets `not-enough-portions`. It's safe because the cache is only used for showing the menu; placing an order decides from the database.
-2. All of them. The write is followed by `Bump(ctx, "menu")`, which increments the generation. Every new request builds keys with the new number, so they miss and load fresh data; the old keys are never read again and expire within the TTL.
-3. One: `singleflight` lets the first request load and makes the other 199 wait for its result. The load runs with `context.WithoutCancel`, so the first customer leaving doesn't cancel it; everyone still gets the menu.
-4. Because the cache holds the same dishes for everyone, with no view in them. The presenter runs after the cache, on every request, and only adds `portionsLeft` when the caller may write the menu.
-5. Reads fail quickly (200 ms at most), are logged, and go to Postgres, so the menu still works, just with no caching. A price change still saves; the bump fails and is logged, but since nothing could be read from the cache anyway, nobody sees stale data. When the cache comes back, any old copies left in it expire within 10 seconds.
-6. Because the cache Redis evicts keys when it's full. An evicted counter is a reset limit: an attacker's failed logins would be forgotten. The queue's Redis never evicts, and the counters expire on their own.
+   <details><summary>Answer</summary>
 
-</details>
+   All of them. The write goes to Postgres first, then `Bump(ctx, "menu")` increments the generation with one `INCR`. Every new request builds keys with the new number, so they miss and load fresh data; the old keys are never read again and expire within the TTL. No key search, no `KEYS menu:*` blocking Redis for everyone.
+
+   </details>
+
+2. <!-- q: open id="44b3692b-c371-4707-98e4-ba08a7eb0bf4" -->
+   What if the bump runs *before* the database write — or fails outright after it?
+
+   <details><summary>Answer</summary>
+
+   Before: a request in between loads the *old* price under the *new* generation and keeps it for the TTL — the bump is spent and the wrong answer looks fresh. After a failed bump: the old generation survives, but every copy still carries its 10-second TTL, so stale data lives at most 10 seconds. Write first, then bump; always set a TTL, even on things you invalidate by hand.
+
+   </details>
+
+3. <!-- q: open id="1f0b03bf-c3ea-4ead-a0c1-161f7cc4f7e1" -->
+   The cache Redis is switched off. What happens to `GET /v2/menu`, and to a price change?
+
+   <details><summary>Answer</summary>
+
+   Reads fail quickly (200 ms at most), are logged, and fall through to Postgres, so the menu still works — just with no caching. A price change still saves; the bump fails and is logged, but since nothing could be read from the cache anyway, nobody sees stale data. When the cache comes back, any old copies left in it expire within their TTL.
+
+   </details>
+
+4. <!-- q: open id="df2254d4-1ead-44ab-8b3a-194fb17c8118" -->
+   Why do rate-limit counts go in the queue's Redis, not the cache's?
+
+   <details><summary>Answer</summary>
+
+   Because the cache Redis evicts keys when it's full — and an evicted counter is a reset limit: an attacker's failed logins would be forgotten exactly when the cache is busiest. The queue's Redis never evicts, and the counters expire on their own. Things you can't lose stay apart from things you can.
+
+   </details>
+
+5. <!-- q: open id="883ea96b-c05f-4708-b269-5a3bb00cd694" -->
+   A phone repeats `GET /v2/menu` with `If-None-Match` carrying the last `ETag`, and nothing changed. What does it get, and what two headers make sure a shared proxy can't hand that answer to the wrong caller?
+
+   <details><summary>Answer</summary>
+
+   `304 Not Modified` with no body — the phone keeps its copy, saving the transfer, and `cacheControlFor` said `public` only where the body depends on nothing personal. On any route where the body varies by caller or origin, `Vary` (written with `Add`, since CORS may have set one) tells shared caches "this answer is only valid for requests that looked like this one".
+
+   </details>
 
 ## Practice
 <!-- bite: a84e8380-9b46-4944-b3d5-d5e1a322ecf1 -->
@@ -292,7 +349,7 @@ mama-put/
 2. Write the stampede test and the cancelled-caller test from step 8.
 3. Add `httpx.NoStore`, apply it to the orders, payments and auth routes, and check with `curl -sI` that `/v2/orders/1` says `no-store` and `/v2/menu` doesn't.
 4. Add negative caching for missing dishes: when `Find` returns `ErrDishNotFound`, store a small marker for 5 seconds, and return the same error from the marker. Make sure adding a dish with that ID (it can't happen with identity columns, but pretend) would be cleared by the generation bump.
-5. Count hits and misses: give `Cache` two `atomic.Int64` counters and log their totals once a minute. Lesson 27 turns them into metrics.
+5. Count hits and misses: give `Cache` two `atomic.Int64` counters and log their totals once a minute. [[backend/frameworks/net-http/08-production/076-observability-2|Observability 2]] turns them into metrics.
 
 **Done when** a repeat of `GET /v2/menu` within 10 seconds doesn't reach Postgres (watch the request log, or count queries); a price change shows on the very next request; stopping the cache Redis leaves the menu working; a repeat with `If-None-Match` gets 304; the login limit holds across two copies of the API running on different ports; and `make test` passes.
 
@@ -303,16 +360,19 @@ Mama Put API now remembers answers it's already worked out. The menu comes from 
 
 There's one screen this doesn't help: the kitchen's. Right now it asks `GET /v2/orders?status=pending` every few seconds, to see if anything new has arrived. Most of those requests get the same answer as last time; and an order that arrives just after a refresh waits until the next one. The kitchen wants new orders to *appear*, the moment they're paid. That's real-time updates, the next lesson.
 
+**Next:** [[backend/frameworks/net-http/05-what-real-products-need/048-real-time-1|Real-time Updates 1: A Stream for the Kitchen]]. Server-sent events over plain HTTP, one writing goroutine, and snapshots that make loss impossible.
+
 ## Related
 <!-- bite: 9a1b9e2d-52a9-470d-92bd-8d336981948d -->
 
-- [[backend/frameworks/net-http/05-what-real-products-need/048-real-time-1|Next: Real-time Updates]]
-- [[backend/frameworks/express/05-what-real-products-need/043-caching-1|The same lesson in Express]] — ioredis, an in-flight map, and Express's own ETags
+- [[backend/frameworks/net-http/05-what-real-products-need/044-caching-1|Previous: Caching with Redis 1: Cache-Aside, at the Right Layer]]
+- [[backend/frameworks/net-http/05-what-real-products-need/048-real-time-1|Next: Real-time Updates 1: A Stream for the Kitchen]]
+- [[backend/frameworks/express/05-what-real-products-need/044-caching-2|The same lesson in Express]] — ioredis, an in-flight map, and Express's own ETags
 - [[backend/frameworks/net-http/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL]] — the guarded `UPDATE` that makes stale counts safe
 
 ## About this lesson
-<!-- bite: 24765bec-47f8-4d19-976e-869c329f2bb4 -->
+<!-- bite: 6eb58d66-8b0d-4b4e-ac90-b77ca230f326 -->
 
-**Level:** Advanced. Lesson 19 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later, go-redis v9, `golang.org/x/sync/singleflight` and Redis 7. Covers what to cache and how stale is acceptable, separate Redis instances for queues and caches, a fail-open cache-aside helper with short timeouts and jitter, stampede protection with `singleflight` and `context.WithoutCancel`, why generic helpers are functions, caching data below the presenters, invalidation by generation, hand-written ETags with `Vary`, `Cache-Control` for public, private and personal answers, and fixed-window rate limits shared in Redis with a local fallback.
-
-Split from the old lesson *Caching with Redis* on 2026-12-10 into 2 parts, without re-checking the content; this is part 2. Earlier parts: [[backend/frameworks/net-http/05-what-real-products-need/044-caching-1|Caching with Redis 1: Cache-Aside, at the Right Layer]].
+- **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, tagged quiz) without running the code again.
+- **Level:** Advanced. Lesson 45, part 2 of 2 on caching, in [[backend/frameworks/net-http/index|net/http]]. Covers invalidation by generation (write first, then bump; TTL as backstop), hand-written HTTP caching with `ETag`, `Cache-Control` and `Vary`, fixed-window rate limits shared in the queue's Redis with an in-memory fallback, what the cache must never hold, and testing the cache fail-open and stampede-free. Written for Go 1.24 or later, go-redis v9 and Redis 7.
+- **History:** split from the old lesson *Caching with Redis* on 2026-12-10 without re-checking; brought to the standard on 2026-12-11. Its Go list's helper items live in [[backend/frameworks/net-http/05-what-real-products-need/044-caching-1|Caching with Redis 1]] now, and the stampede and wrong-view questions moved there with them.

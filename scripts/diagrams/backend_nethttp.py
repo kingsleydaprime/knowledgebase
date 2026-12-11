@@ -1366,6 +1366,340 @@ def store_contract_picture():
       tests -> fake; tests -> real; fake -> bad [style=dashed, color="{RED}"];""", rankdir='TB')
 
 
+
+# ---------------------------------------------------------------- 036-051 batch 5 (section 05)
+# Models shared with Express (backoff, fees, lagos days, reconcile, base62,
+# hot-link reads, click flush, chat sequencing) are imported, so both
+# subjects make the same numeric claims. Pictures are drawn Go-shaped.
+
+from backend_express import (backoff_seconds, capture_entries, refund_entries, paystack_fee_kobo,  # noqa: E402
+                             refund_allowed, lagos_day, reconcile, RECON_THEIRS, RECON_OURS,
+                             b62, unb62, redirect_answer, hot_link_reads, flush_counts,
+                             postgres_loads, store_chat)
+
+
+def payment_flow_picture():
+    graph('payment-flow', 'Paying for order 42 in Go: POST /v2/orders/{id}/payments starts a payment (mp-42-..., amount from Postgres in kobo), Paystack gives a checkout link; the redirect back is only a hint, the signed webhook or our verify call marks the order paid through Settle', f"""
+      app [label="Ada's app\nPOST /v2/orders/42/payments", fillcolor="{FILL['client']}"];
+      api [label="Mama Put API\npayment row: mp-42-..., started\namount in kobo from Postgres", fillcolor="{FILL['lb']}"];
+      ps [label="Paystack\ncheckout page", fillcolor="{FILL['db']}"];
+      redirect [label="redirect back to our site\nonly a hint: anyone can visit it", fillcolor="{FILL['bad']}"];
+      hook [label="signed webhook charge.success\n(or our verify call)", fillcolor="{FILL['ok']}"];
+      paid [label="Settle: paid_at set\nexactly once", fillcolor="{FILL['ok']}"];
+      app -> api [label="1"]; api -> ps [label="2. initialize"]; ps -> app [label="3. checkout link"];
+      app -> ps [label="4. Ada pays"]; ps -> redirect [label="5"]; ps -> hook [label="6"]; hook -> paid;""", rankdir='TB')
+
+
+def webhook_in_picture():
+    graph('webhook-in', 'Receiving a Paystack webhook in Go: the handler reads the exact body bytes itself, checks the HMAC-SHA512 signature (else 401), only then decodes; skip an event already recorded, settle, record the event, answer 200', f"""
+      in [label="POST /webhooks/paystack\nshort chain, outside the versions", fillcolor="{FILL['client']}"];
+      bytes_ [label="io.ReadAll: the exact bytes\nnothing read them before us"];
+      sig [label="HMACHex(sha512)\n== x-paystack-signature (hmac.Equal)?"];
+      e401 [label="401 bad signature", fillcolor="{FILL['bad']}"];
+      seen [label="event already recorded?"];
+      skip [label="200, nothing to do", fillcolor="{FILL['client']}"];
+      settle [label="Settle(reference)\namount + currency checked\nUPDATE ... WHERE status = 'started'", fillcolor="{FILL['ok']}"];
+      rec [label="record the event\n(after the work)"];
+      ok [label="200", fillcolor="{FILL['ok']}"];
+      in -> bytes_ -> sig; sig -> e401 [label="no"]; sig -> seen [label="yes"]; seen -> skip [label="yes"]; seen -> settle [label="no"];
+      settle -> rec -> ok;""", rankdir='TB')
+
+
+def webhook_out_picture():
+    gaps = [backoff_seconds(n) for n in range(1, 9)]
+    assert gaps == [30, 60, 120, 240, 480, 960, 1920, 3840]
+    assert backoff_seconds(15) == 6 * 60 * 60
+    graph('webhook-out', 'Sending order.ready to Okada Riders: a webhook_deliveries row is written first, the sender claims due rows (SKIP LOCKED), signs timestamp.body and POSTs; 2xx marks delivered, anything else waits 30 s doubling to 64 min (capped 6 h, plus jitter), giving up after 15 attempts', f"""
+      ready [label="kitchen marks order 42 ready", fillcolor="{FILL['client']}"];
+      row [label="webhook_deliveries row\nwritten first, event id", fillcolor="{FILL['db']}"];
+      send [label="sender: claim due rows\nsign t.body HMAC-SHA256, POST"];
+      ok [label="2xx: delivered", fillcolor="{FILL['ok']}"];
+      wait [label="not 2xx or timeout:\n30 s, 1, 2, 4 ... 64 min\n(+ jitter, cap 6 h)", fillcolor="{FILL['cache']}"];
+      give [label="after 15 attempts:\ngave_up_at set", fillcolor="{FILL['bad']}"];
+      ready -> row -> send; send -> ok; send -> wait; wait -> send [style=dashed, label="retry"]; wait -> give;""", rankdir='TB')
+
+
+def queue_picture():
+    assert [backoff_seconds(n) for n in range(1, 5)] == [30, 60, 120, 240]
+    graph('queue', 'Two programs and a queue: the API (producer) adds small jobs carrying only ids, through the jobs door, to queues in Redis; cmd/worker takes them off and runs plain-function handlers, retrying failures with backoff (webhooks: 30 s doubling to 6 h) and archiving hopeless ones', f"""
+      web [label="cmd/api (producer)\nanswers fast, adds jobs\nSendReceipt(paymentID)", fillcolor="{FILL['lb']}"];
+      redis [label="Redis queues\nemails - webhooks - photos - maintenance", fillcolor="{FILL['cache']}"];
+      worker [label="cmd/worker (second program)\nweighted queues, concurrency 10", fillcolor="{FILL['svc']}"];
+      ok [label="done", fillcolor="{FILL['ok']}"];
+      retry [label="failed: retry with backoff\n(webhooks 30 s doubling, cap 6 h)", fillcolor="{FILL['cache']}"];
+      pg [label="Postgres\nthe truth", fillcolor="{FILL['db']}"];
+      web -> redis -> worker; worker -> ok; worker -> retry; retry -> redis [style=dashed]; worker -> pg [dir=both];""", rankdir='TB')
+
+
+def job_twice_picture():
+    # tiny model: crash between send and mark, in either order
+    def run(order):
+        log = []
+        for step in order:
+            log.append(step)
+            if step == 'CRASH_HERE':
+                return log
+        return log
+    send_first = run(['send', 'CRASH_HERE', 'mark'])
+    mark_first = run(['mark', 'CRASH_HERE', 'send'])
+    assert 'send' in send_first and 'mark' not in send_first      # receipt: sent twice on retry, never zero
+    assert 'mark' in mark_first and 'send' not in mark_first     # refund: sent zero times yet, never twice
+    graph('job-twice', 'Choosing which way a job can be wrong: a receipt sends first and marks after (crash between: two receipts, never none); a refund marks sending first (crash between: zero sent, a person checks); a late photo writes only if the file name still matches', f"""
+      r1 [label="receipt: send, then mark\ncrash between = 2 receipts", fillcolor="{FILL['ok']}"];
+      r2 [label="receipt crash before send:\nsweeper queues it again", fillcolor="{FILL['cache']}"];
+      m1 [label="refund: mark sending, then send\ncrash/timeout between = 0 sent\n(stuck in sending, a person checks)", fillcolor="{FILL['bad']}"];
+      m2 [label="photo: finish late, write only\nWHERE photo = old name\nnewer upload never overwritten", fillcolor="{FILL['cache']}"];
+      r1 -> r2; m1 -> m2 [style=invis];""", rankdir='TB')
+
+
+def sweeper_picture():
+    graph('sweeper', 'Closing the gap between Postgres and Redis: the payment is marked paid in Postgres, then the app crashes before the receipt job reaches Redis; every 10 minutes the sweeper finds paid payments with no receipt_sent_at (older than 10 minutes) and queues the receipt with TaskID receipt-17, so a second copy is refused', f"""
+      paid [label="Settle: payment 17 paid\n(committed in Postgres)", fillcolor="{FILL['db']}"];
+      crash [label="crash (or Redis down)\nbefore SendReceipt", fillcolor="{FILL['bad']}"];
+      sweep [label="SweepLostJobs (every 10 min)\npaid AND receipt_sent_at IS NULL", fillcolor="{FILL['cache']}"];
+      job [label="queue send-receipt\nTaskID receipt-17 (a repeat is refused)", fillcolor="{FILL['ok']}"];
+      mail [label="worker: send, then\nmark receipt_sent_at", fillcolor="{FILL['ok']}"];
+      paid -> crash; paid -> sweep [style=dashed, label="Postgres remembers"]; sweep -> job -> mail;""", rankdir='TB')
+
+
+def ledger_picture():
+    fee = paystack_fee_kobo(300_000)
+    assert fee == 14_500 and paystack_fee_kobo(200_000) == 3_000 and paystack_fee_kobo(20_000_000) == 200_000
+    cap, ref = capture_entries(300_000, fee), refund_entries(300_000)
+    assert sum(a for _, a in cap) == 0 and sum(a for _, a in ref) == 0
+    mama = sum(a for acc, a in cap + ref if acc == 'mama_put')
+    assert mama == -14_500
+    rows = lambda es: '\n'.join(f'{acc}: {a:+,}' for acc, a in es)
+    graph('ledger', 'Order 42, N3,000, paid then refunded, in the ledger: the capture moves -300,000 kobo from customers, +285,500 to mama_put and +14,500 to paystack_fees; the refund moves +300,000 back to customers and -300,000 from mama_put; each movement adds up to zero, and mama_put ends at -14,500: the refund cost N145', f"""
+      c [label="capture:mp-42-...\n{rows(cap)}\nsum: 0", fillcolor="{FILL['db']}"];
+      r [label="refund:7\n{rows(ref)}\nsum: 0", fillcolor="{FILL['db']}"];
+      t [label="mama_put balance = sum of its entries\n285,500 - 300,000 = {mama:,} kobo (N145 lost)", fillcolor="{FILL['cache']}"];
+      c -> r [label="later"]; r -> t;""", rankdir='TB')
+
+
+def refund_states_picture():
+    assert refund_allowed(300_000, [], 100_000)
+    assert not refund_allowed(300_000, [100_000], 250_000)
+    assert refund_allowed(300_000, [100_000], 200_000)
+    graph('refund-states', 'A refund life in Go: requested in the same transaction as the decision; the refund job marks sending BEFORE calling Paystack; Paystack accepts (pending) or refuses with 4xx (failed, ErrRefused); no answer leaves it in sending for a person; refund.processed marks it processed and posts the ledger movement', f"""
+      q [label="requested\n(same transaction as the decision)", fillcolor="{FILL['client']}"];
+      s [label="sending\n(marked BEFORE the call)"];
+      p [label="pending\n(Paystack accepted)"];
+      d [label="processed\nledger: refund movement", fillcolor="{FILL['ok']}"];
+      f [label="failed\n(Paystack said no, 4xx)", fillcolor="{FILL['bad']}"];
+      u [label="still sending after a timeout:\nno retry; a person checks Paystack", fillcolor="{FILL['cache']}"];
+      q -> s [label="job"]; s -> p [label="200"]; s -> f [label="4xx"]; s -> u [label="no answer", style=dashed];
+      p -> d [label="refund.processed"]; p -> f [label="refund.failed"];""", rankdir='TB')
+
+
+def day_window_picture():
+    assert lagos_day('2026-12-09T23:30:00Z') == '2026-12-10'
+    assert lagos_day('2026-12-08T23:15:00Z') == '2026-12-09'
+    assert lagos_day('2026-12-09T12:00:00Z') == '2026-12-09'
+    graph('day-window', 'Which day is a payment in? Paystack paid_at is UTC: 2026-12-08T23:15Z is 9 Dec 00:15 in Lagos, so it belongs to the 9th; fetch a Lagos day either side and keep the ones whose Lagos date is the day (t.In(lagos).Format("2006-01-02"))', f"""
+      a [label="paid_at 2026-12-08T23:15Z\n= 9 Dec 00:15 Lagos", fillcolor="{FILL['ok']}"];
+      b [label="paid_at 2026-12-09T12:00Z\n= 9 Dec 13:00 Lagos", fillcolor="{FILL['ok']}"];
+      c [label="paid_at 2026-12-09T23:30Z\n= 10 Dec 00:30 Lagos", fillcolor="{FILL['bad']}"];
+      d [label="report for 9 December\n(Lagos)", fillcolor="{FILL['cache']}"];
+      a -> d; b -> d; c -> d [style=dashed, label="not this day"];""")
+
+
+def reconcile_picture():
+    r = reconcile(RECON_THEIRS, RECON_OURS)
+    assert r == {'matched': ['mp-41', 'mp-42'], 'missed-webhook': ['mp-43'], 'amount-mismatch': ['mp-44'],
+                 'ours-only': ['mp-45']}
+    graph('reconcile', 'Reconciling 9 December: Paystack lists mp-41 to mp-44; mp-41 and mp-42 match; mp-43 was paid but is still started here (missed webhook, settled by the job through Settle); mp-44 collected 200,000 kobo where we asked 250,000 (a person is told); mp-45 is paid here but Paystack has no record (ours only, the most serious line)', f"""
+      t [label="Paystack, 9 Dec (Lagos)\nmp-41 300,000 - mp-42 150,000\nmp-43 450,000 - mp-44 200,000", fillcolor="{FILL['lb']}"];
+      o [label="Mama Put (Go), 9 Dec\nmp-41, mp-42 succeeded - mp-43 started\nmp-44 asked 250,000 - mp-45 succeeded", fillcolor="{FILL['db']}"];
+      m [label="matched: mp-41, mp-42", fillcolor="{FILL['ok']}"];
+      w [label="missed webhook: mp-43\nSettle now, automatically", fillcolor="{FILL['cache']}"];
+      x [label="amount mismatch: mp-44\na person looks", fillcolor="{FILL['bad']}"];
+      y [label="ours only: mp-45\nre-verify, then alert", fillcolor="{FILL['bad']}"];
+      t -> m; o -> m; t -> w; o -> w; t -> x; o -> x; o -> y;""", rankdir='TB')
+
+
+def cache_aside_picture():
+    assert postgres_loads([100, 100, 100]) == 3
+    graph('cache-aside', 'Cache-aside for the menu in Go: GetOrLoad looks in the cache Redis; a hit returns at once; on a miss one load per server (singleflight, WithoutCancel) reads Postgres while the others wait, then stores for 10 s plus jitter; Redis down falls through to Postgres', f"""
+      req [label="menu.Service.List(query)", fillcolor="{FILL['client']}"];
+      get [label="cache.GetOrLoad(key, 10 s)", fillcolor="{FILL['cache']}"];
+      hit [label="hit: return the copy", fillcolor="{FILL['ok']}"];
+      miss [label="miss: one load per server\n(the others wait)"];
+      pg [label="Postgres", fillcolor="{FILL['db']}"];
+      set [label="SET key value EX 10 (+ jitter)", fillcolor="{FILL['cache']}"];
+      down [label="Redis down (200 ms timeout):\nfall through to Postgres", fillcolor="{FILL['bad']}"];
+      req -> get; get -> hit [label="found"]; get -> miss [label="not found"]; miss -> pg -> set;
+      get -> down [style=dashed]; down -> pg [style=dashed];""", rankdir='TB')
+
+
+def generations_picture():
+    gen = 7
+    old_key, new_key = f'menu:{gen}:list:ab12', f'menu:{gen + 1}:list:ab12'
+    assert old_key != new_key
+    graph('generations', 'Invalidation with generations: reads use menu generation 7 keys; staff change the jollof price (Postgres first), Bump increments the generation to 8 with one INCR, so every new request builds menu:8 keys and misses to fresh data; menu:7 keys are never read again and expire within the TTL', f"""
+      r1 [label="reads use menu:{gen}:list:ab12", fillcolor="{FILL['cache']}"];
+      w [label="1. staff: UPDATE dishes\n(Postgres first)", fillcolor="{FILL['db']}"];
+      b [label="2. Bump(menu)\ngeneration {gen} -> {gen + 1} (INCR)", fillcolor="{FILL['lb']}"];
+      r2 [label="next request: menu:{gen + 1}:list:ab12\nmiss, loads the new price", fillcolor="{FILL['ok']}"];
+      old [label="menu:{gen}:* never read again\nexpire within the TTL", fillcolor="{FILL['client']}"];
+      r1 -> w -> b -> r2; b -> old [style=dashed];""", rankdir='TB')
+
+
+def base62_picture():
+    assert 62 ** 3 == 238_328 and b62(238_328) == '1000' and b62(238_329) == '1001'
+    assert b62(62 ** 4 - 1) == 'ZZZZ' and 62 ** 4 == 14_776_336 and 62 ** 5 == 916_132_832
+    assert b62(1_000_000) == '4c92' and unb62('4c92') == 1_000_000
+    years = (62 ** 4 - 238_328) / 10_000 / 12
+    assert 121 < years < 122
+    graph('base62', 'Codes from a sequence: id 238,328 (62 cubed) is 1000 in base 62, 238,329 is 1001 and 1,000,000 is 4c92; four characters last until 14,776,335 (ZZZZ), about 121 years at 10,000 links a month; no two ids give the same code', f"""
+      s [label="nextval(link_ids)", fillcolor="{FILL['db']}"];
+      a [label="238,328 -> {b62(238_328)}"]; b [label="238,329 -> {b62(238_329)}"]; c [label="1,000,000 -> {b62(1_000_000)}"];
+      z [label="14,776,335 -> {b62(62 ** 4 - 1)}\nlast 4-character code\n(~{int(years)} years at 10,000 a month)", fillcolor="{FILL['cache']}"];
+      s -> a; s -> b; s -> c; c -> z [style=dashed];""")
+
+
+def redirect_codes_picture():
+    assert redirect_answer(None, False, 0) == 404
+    assert redirect_answer(None, True, 0) == 404
+    assert redirect_answer({'disabled': True}, True, 0) == 410
+    assert redirect_answer({'expires': 5}, True, 10) == 410
+    assert redirect_answer({'expires': 50}, True, 10) == 302
+    graph('redirect-codes', 'GET /l/{code} on the root mux: a code of the wrong shape (never reaches the database) or one we never made is 404; a disabled link or a promo past its end date is 410 Gone; anything else is 302 Found with Location and Cache-Control: no-store, so the next click comes back to us; 301 would let the browser remember it and skip us', f"""
+      r [label="GET /l/4c92", fillcolor="{FILL['client']}"];
+      a [label="wrong shape (no DB),\nor no such code\n404"]; b [label="disabled, or expired\n410 Gone", fillcolor="{FILL['cache']}"];
+      c [label="302 Found\nLocation + no-store\ncount the click", fillcolor="{FILL['ok']}"];
+      d [label="301 would be cached by the browser:\nlater clicks never reach us", fillcolor="{FILL['bad']}"];
+      r -> a; r -> b; r -> c; c -> d [style=dotted, label="not 301"];""", rankdir='TB')
+
+
+def hot_link_picture():
+    total, redis, pg = hot_link_reads(3, 300, 60, 30, 3600)
+    assert (total, redis, pg) == (18_000, 6, 1)
+    graph('hot-link', 'Today promo at 300 redirects a second for a minute: 18,000 redirects; each of 3 servers keeps the code in its own memory for 30 seconds, so Redis is asked 6 times; Redis keeps it for an hour, so Postgres is asked once; Redis alone would have had all 18,000 on one key', f"""
+      u [label="{total:,} redirects\n(300 a second, 60 s)", fillcolor="{FILL['client']}"];
+      l [label="3 servers, each with\na LocalCache (30 s)", fillcolor="{FILL['ok']}"];
+      r [label="Redis (1 hour)\n{redis} reads", fillcolor="{FILL['cache']}"];
+      p [label="Postgres\n{pg} read", fillcolor="{FILL['db']}"];
+      u -> l; l -> r [label="miss"]; r -> p [label="miss"];""")
+
+
+def click_flush_picture():
+    statements, lost = flush_counts(3, 300)
+    assert (statements, lost) == (3, 100)
+    graph('click-flush', '300 clicks a second over 3 servers: each server counts clicks in memory and writes them once a second in one UPDATE ... FROM unnest, so Postgres gets 3 statements a second instead of 300; a crash loses at most about 100 clicks (one server-second); a polite shutdown flushes first and loses none', f"""
+      c [label="300 clicks a second", fillcolor="{FILL['client']}"];
+      s [label="each of 3 servers:\npending[code]++ under a mutex", fillcolor="{FILL['ok']}"];
+      f [label="every second: one\nUPDATE ... FROM unnest($1,$2)"];
+      p [label="Postgres: {statements} statements\na second (not 300)", fillcolor="{FILL['db']}"];
+      x [label="crash: up to ~{lost} clicks lost\nclean shutdown: flush first, 0 lost", fillcolor="{FILL['cache']}"];
+      c -> s -> f -> p; s -> x [style=dashed];""")
+
+
+def sse_picture():
+    per_day = 30 * 60 * 24
+    assert per_day == 43200
+    graph('sse', 'The kitchen stream in Go: the tablet opens one GET /v2/orders/stream; subscribe first, then a snapshot of every open paid order from Postgres, then order.paid/order.status events, with a ": ping" heartbeat every 25 s; on a drop EventSource reconnects after 3 s (retry: 3000) into a fresh snapshot', f"""
+      tab [label="kitchen tablet\nnew EventSource(url)", fillcolor="{FILL['client']}"];
+      open [label="GET /v2/orders/stream\ntext/event-stream, retry: 3000", fillcolor="{FILL['lb']}"];
+      snap [label="1. snapshot: every open, paid\norder from Postgres", fillcolor="{FILL['db']}"];
+      live [label="2. then each event as it happens\nevent: order.paid, order.status", fillcolor="{FILL['ok']}"];
+      hb [label=": ping every 25 s\n(keeps proxies from closing it)", fillcolor="{FILL['cache']}"];
+      drop [label="Wi-Fi drops: reconnect after 3 s\nsubscribe, then a fresh snapshot", fillcolor="{FILL['bad']}"];
+      tab -> open -> snap -> live; open -> hb [style=dashed]; live -> drop [style=dashed]; drop -> open [style=dashed];""", rankdir='TB')
+
+
+def pubsub_picture():
+    graph('pubsub', 'Two servers, one kitchen feed: Paystack webhook reaches server B, whose Settle publishes order.paid on the Redis channel kitchen (queue Redis); both servers subscribe; each calls its own hub Deliver, so the tablet on A gets the event and B screens get it too', f"""
+      ps [label="Paystack webhook", fillcolor="{FILL['client']}"];
+      b [label="server B\nSettle Paid -> Publish(kitchen)", fillcolor="{FILL['lb']}"];
+      redis [label="Redis (queue) pub/sub\nchannel: kitchen", fillcolor="{FILL['cache']}"];
+      a [label="server A\nhub: tablet channel", fillcolor="{FILL['lb']}"];
+      b2 [label="server B hub\n(its screens too)", fillcolor="{FILL['lb']}"];
+      tab [label="kitchen tablet on A\nevent: order.paid", fillcolor="{FILL['ok']}"];
+      ps -> b -> redis; redis -> a -> tab; redis -> b2;""", rankdir='TB')
+
+
+def ws_upgrade_picture():
+    checks = ['Origin', 'ticket GETDEL', 'Accept (OriginPatterns)']
+    assert checks[0] == 'Origin' and len(checks) == 3
+    graph('ws-upgrade', 'A chat connection in Go: GET /v2/chat?ticket=... is checked before websocket.Accept: Origin (403), then the one-use ticket GETDEL (401, ChatJoin was checked when issued), then Accept answers 101 or refuses; after 101 frames flow both ways and coder/websocket allows concurrent writes', f"""
+      a [label="GET /v2/chat?ticket=...\nUpgrade: websocket", fillcolor="{FILL['client']}"];
+      o [label="1. Origin: same host\nor allow-listed?"]; t [label="2. ticket: Redeem (GETDEL)\n30 s, once"];
+      ok [label="websocket.Accept\n101 Switching Protocols\nframes both ways", fillcolor="{FILL['ok']}"];
+      no [label="403 / 401 written\nbefore any upgrade", fillcolor="{FILL['bad']}"];
+      a -> o -> t -> ok; o -> no [style=dashed, label="403"]; t -> no [style=dashed, label="401"];""", rankdir='TB')
+
+
+def chat_seq_picture():
+    chat = {'last_seq': 6, 'messages': []}
+    a = store_chat(chat, 'ada', 'c1', 'the gate is on the left')
+    again = store_chat(chat, 'ada', 'c1', 'the gate is on the left')
+    t = store_chat(chat, 'tunde', 'c1', "I'm outside")
+    assert (a, again, t) == (7, 7, 8) and len(chat['messages']) == 2
+    graph('chat-seq', 'Ada sends "the gate is on the left" with client id c1; stored as 7 under FOR UPDATE, ack lost, phone resends c1; (order, ada, c1) exists so ack 7 again, stored once; Tunde sends c1 as a different sender, stored as 8', f"""
+      a [label="Ada: send c1\n\u2018the gate is on the left\u2019", fillcolor="{FILL['client']}"];
+      s [label="stored as 7\nack lost on the way back", fillcolor="{FILL['db']}"];
+      r [label="Ada's phone resends c1"];
+      k [label="(order, ada, c1) exists:\nack 7 again, nothing stored", fillcolor="{FILL['ok']}"];
+      t [label="Tunde: \u2018I'm outside\u2019\nstored as 8", fillcolor="{FILL['db']}"];
+      a -> s -> r -> k -> t;""", rankdir='TB')
+
+
+def ws_servers_picture():
+    subs = {1: set(), 2: set()}
+
+    def join(server, order):
+        first = not any(order == o for o in subs[server])
+        subs[server].add(order)
+        return first
+    assert join(1, 42) and join(2, 42) and not join(1, 42)
+    assert subs == {1: {42}, 2: {42}}
+    graph('ws-servers', 'Ada on server 1, Tunde on server 2: server 2 stores the message in Postgres, then publishes chat:42; each server subscribed to chat:42 when its first socket for that chat joined (bus.Join), and delivers to its own sockets; even the sender server receives it back through Redis, once', f"""
+      t [label="Tunde's phone", fillcolor="{FILL['client']}"]; a [label="Ada's phone", fillcolor="{FILL['client']}"];
+      s2 [label="server 2\nstore, then Publish chat:42"]; s1 [label="server 1\nbus listener for 42"];
+      r [label="Redis (queue) channel chat:42", fillcolor="{FILL['cache']}"];
+      d [label="Postgres\nchat_messages (the truth)", fillcolor="{FILL['db']}"];
+      t -> s2; s2 -> d; s2 -> r; r -> s1 [label="message"]; r -> s2 [label="(and back to 2)", style=dashed]; s1 -> a;""")
+
+
+def chat_gap_picture():
+    last, shown, early = 9, [], {}
+
+    def receive(seq):
+        nonlocal last
+        if seq <= last:
+            return
+        early[seq] = True
+        while last + 1 in early:
+            last += 1
+            shown.append(last)
+            del early[last]
+    receive(12)
+    assert shown == [] and last == 9
+    for sq in (10, 11):
+        receive(sq)
+    assert shown == [10, 11, 12] and last == 12
+    receive(11)
+    assert shown == [10, 11, 12]
+    graph('chat-gap', 'Tunde phone has shown up to message 9 when 12 arrives: 10 and 11 missing, so it holds 12 and asks history {"type":"history","after":9}; 10 and 11 come back, phone shows 10, 11, 12 in order; a repeat of 11 later is ignored (seq <= last)', f"""
+      a [label="last shown: 9\nreceives 12", fillcolor="{FILL['client']}"];
+      g [label="gap: 10, 11 missing\nhold 12, ask history after=9", fillcolor="{FILL['cache']}"];
+      h [label="history: 10, 11"]; s [label="shows 10, 11, 12\nlast = 12", fillcolor="{FILL['ok']}"];
+      r [label="11 again: <= last,\nignored"];
+      a -> g -> h -> s -> r;""")
+
+
+def backpressure_picture():
+    per_sec, cap = 10 * 200, 1024 * 1024
+    assert cap / per_sec == 524.288
+    graph('backpressure', 'A phone that stops reading: typing updates pile up in the socket writer queue at 2,000 bytes a second; drop typing past 64 KiB pending, and close 1013 at 1 MiB pending (about 524 s, 8.7 minutes, at this rate) so memory cannot grow without end; the phone reconnects with after=last and catches up from Postgres', f"""
+      s [label="server: 10 typing updates a second\n200 bytes each (relayed, not stored)", fillcolor="{FILL['svc']}"];
+      b [label="pending bytes grow\n2,000 bytes a second", fillcolor="{FILL['cache']}"];
+      c [label="> 1 MiB after ~{cap / per_sec / 60:.1f} min:\nClose(StatusTryAgainLater = 1013)", fillcolor="{FILL['bad']}"];
+      p [label="phone reconnects\n?after=last seq it showed", fillcolor="{FILL['ok']}"];
+      s -> b -> c -> p;""")
+
+
 if __name__ == '__main__':
     for f in (setup, request_path, write_order, pattern_wins, race, middleware_chain, middleware_order,
               packages, layers, wiring, strict_decoder, door_vs_service, error_chain,
@@ -1380,5 +1714,11 @@ if __name__ == '__main__':
               policy_table_picture, bola_hole_picture, three_nos_picture,
               login_limit_picture, client_ip_picture, upload_checks_picture,
               four_cases_picture, crash_backstop_picture,
-              test_pyramid_picture, apptest_picture, store_contract_picture):
+              test_pyramid_picture, apptest_picture, store_contract_picture,
+              payment_flow_picture, webhook_in_picture, webhook_out_picture, queue_picture,
+              job_twice_picture, sweeper_picture, ledger_picture, refund_states_picture,
+              day_window_picture, reconcile_picture, cache_aside_picture, generations_picture,
+              base62_picture, redirect_codes_picture, hot_link_picture, click_flush_picture,
+              sse_picture, pubsub_picture, ws_upgrade_picture, chat_seq_picture,
+              ws_servers_picture, chat_gap_picture, backpressure_picture):
         f()

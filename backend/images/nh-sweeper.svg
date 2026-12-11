@@ -1,0 +1,49 @@
+<svg role="img" width="453pt" height="294pt"
+ viewBox="0.00 0.00 453.00 294.00" xmlns="http://www.w3.org/2000/svg">
+<title>Closing the gap between Postgres and Redis: the payment is marked paid in Postgres, then the app crashes before the receipt job reaches Redis; every 10 minutes the sweeper finds paid payments with no receipt_sent_at (older than 10 minutes) and queues the receipt with TaskID receipt-17, so a second copy is refused</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 275.57)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-275.57 434.85,-275.57 434.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M165.97,-257.57C165.97,-257.57 28.12,-257.57 28.12,-257.57 22.12,-257.57 16.12,-251.57 16.12,-245.57 16.12,-245.57 16.12,-232.49 16.12,-232.49 16.12,-226.49 22.12,-220.49 28.12,-220.49 28.12,-220.49 165.97,-220.49 165.97,-220.49 171.97,-220.49 177.97,-226.49 177.97,-232.49 177.97,-232.49 177.97,-245.57 177.97,-245.57 177.97,-251.57 171.97,-257.57 165.97,-257.57"/>
+<text xml:space="preserve" text-anchor="middle" x="97.05" y="-240.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Settle: payment 17 paid</text>
+<text xml:space="preserve" text-anchor="middle" x="97.05" y="-226.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(committed in Postgres)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M140.1,-177.24C140.1,-177.24 12,-177.24 12,-177.24 6,-177.24 0,-171.24 0,-165.24 0,-165.24 0,-152.16 0,-152.16 0,-146.16 6,-140.16 12,-140.16 12,-140.16 140.1,-140.16 140.1,-140.16 146.1,-140.16 152.1,-146.16 152.1,-152.16 152.1,-152.16 152.1,-165.24 152.1,-165.24 152.1,-171.24 146.1,-177.24 140.1,-177.24"/>
+<text xml:space="preserve" text-anchor="middle" x="76.05" y="-159.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">crash (or Redis down)</text>
+<text xml:space="preserve" text-anchor="middle" x="76.05" y="-146.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">before SendReceipt</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M92.18,-219.86C89.56,-210.08 86.27,-197.8 83.34,-186.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="86.06,-186.23 81.29,-179.23 80.65,-187.68 86.06,-186.23"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M394.73,-177.24C394.73,-177.24 189.38,-177.24 189.38,-177.24 183.38,-177.24 177.38,-171.24 177.38,-165.24 177.38,-165.24 177.38,-152.16 177.38,-152.16 177.38,-146.16 183.38,-140.16 189.38,-140.16 189.38,-140.16 394.73,-140.16 394.73,-140.16 400.73,-140.16 406.73,-146.16 406.73,-152.16 406.73,-152.16 406.73,-165.24 406.73,-165.24 406.73,-171.24 400.73,-177.24 394.73,-177.24"/>
+<text xml:space="preserve" text-anchor="middle" x="292.05" y="-159.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SweepLostJobs (every 10 min)</text>
+<text xml:space="preserve" text-anchor="middle" x="292.05" y="-146.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">paid AND receipt_sent_at IS NULL</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M142.28,-219.86C170.95,-208.35 208.18,-193.39 238.36,-181.27"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="239.28,-183.91 245.66,-178.33 237.2,-178.72 239.28,-183.91"/>
+<text xml:space="preserve" text-anchor="middle" x="256.1" y="-194.04" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">Postgres remembers</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M404.85,-107.16C404.85,-107.16 179.25,-107.16 179.25,-107.16 173.25,-107.16 167.25,-101.16 167.25,-95.16 167.25,-95.16 167.25,-82.08 167.25,-82.08 167.25,-76.08 173.25,-70.08 179.25,-70.08 179.25,-70.08 404.85,-70.08 404.85,-70.08 410.85,-70.08 416.85,-76.08 416.85,-82.08 416.85,-82.08 416.85,-95.16 416.85,-95.16 416.85,-101.16 410.85,-107.16 404.85,-107.16"/>
+<text xml:space="preserve" text-anchor="middle" x="292.05" y="-89.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">queue send&#45;receipt</text>
+<text xml:space="preserve" text-anchor="middle" x="292.05" y="-76.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">TaskID receipt&#45;17 (a repeat is refused)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M292.05,-139.81C292.05,-132.83 292.05,-124.67 292.05,-116.98"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="294.85,-117.14 292.05,-109.14 289.25,-117.14 294.85,-117.14"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M353.1,-37.08C353.1,-37.08 231,-37.08 231,-37.08 225,-37.08 219,-31.08 219,-25.08 219,-25.08 219,-12 219,-12 219,-6 225,0 231,0 231,0 353.1,0 353.1,0 359.1,0 365.1,-6 365.1,-12 365.1,-12 365.1,-25.08 365.1,-25.08 365.1,-31.08 359.1,-37.08 353.1,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="292.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">worker: send, then</text>
+<text xml:space="preserve" text-anchor="middle" x="292.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mark receipt_sent_at</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M292.05,-69.73C292.05,-62.75 292.05,-54.59 292.05,-46.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="294.85,-47.06 292.05,-39.06 289.25,-47.06 294.85,-47.06"/>
+</g>
+</g>
+</svg>

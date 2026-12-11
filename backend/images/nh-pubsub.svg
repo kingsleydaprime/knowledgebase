@@ -1,0 +1,56 @@
+<svg role="img" width="313pt" height="348pt"
+ viewBox="0.00 0.00 313.00 348.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two servers, one kitchen feed: Paystack webhook reaches server B, whose Settle publishes order.paid on the Redis channel kitchen (queue Redis); both servers subscribe; each calls its own hub Deliver, so the tablet on A gets the event and B screens get it too</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 330.32)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-330.32 295.23,-330.32 295.23,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M195.98,-312.32C195.98,-312.32 88.87,-312.32 88.87,-312.32 82.88,-312.32 76.88,-306.32 76.88,-300.32 76.88,-300.32 76.88,-288.32 76.88,-288.32 76.88,-282.32 82.88,-276.32 88.88,-276.32 88.88,-276.32 195.98,-276.32 195.98,-276.32 201.98,-276.32 207.98,-282.32 207.98,-288.32 207.98,-288.32 207.98,-300.32 207.98,-300.32 207.98,-306.32 201.98,-312.32 195.98,-312.32"/>
+<text xml:space="preserve" text-anchor="middle" x="142.43" y="-288.72" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Paystack webhook</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M230.85,-244.32C230.85,-244.32 54,-244.32 54,-244.32 48,-244.32 42,-238.32 42,-232.32 42,-232.32 42,-219.24 42,-219.24 42,-213.24 48,-207.24 54,-207.24 54,-207.24 230.85,-207.24 230.85,-207.24 236.85,-207.24 242.85,-213.24 242.85,-219.24 242.85,-219.24 242.85,-232.32 242.85,-232.32 242.85,-238.32 236.85,-244.32 230.85,-244.32"/>
+<text xml:space="preserve" text-anchor="middle" x="142.43" y="-226.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">server B</text>
+<text xml:space="preserve" text-anchor="middle" x="142.43" y="-213.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Settle Paid &#45;&gt; Publish(kitchen)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M142.43,-275.84C142.43,-269.12 142.43,-261.29 142.43,-253.88"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="145.23,-254.36 142.43,-246.36 139.63,-254.36 145.23,-254.36"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M209.1,-175.24C209.1,-175.24 75.75,-175.24 75.75,-175.24 69.75,-175.24 63.75,-169.24 63.75,-163.24 63.75,-163.24 63.75,-150.16 63.75,-150.16 63.75,-144.16 69.75,-138.16 75.75,-138.16 75.75,-138.16 209.1,-138.16 209.1,-138.16 215.1,-138.16 221.1,-144.16 221.1,-150.16 221.1,-150.16 221.1,-163.24 221.1,-163.24 221.1,-169.24 215.1,-175.24 209.1,-175.24"/>
+<text xml:space="preserve" text-anchor="middle" x="142.43" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Redis (queue) pub/sub</text>
+<text xml:space="preserve" text-anchor="middle" x="142.43" y="-144.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">channel: kitchen</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M142.43,-206.8C142.43,-200.04 142.43,-192.18 142.43,-184.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="145.23,-185.24 142.43,-177.24 139.63,-185.24 145.23,-185.24"/>
+</g>
+<g id="node4" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M122.85,-106.16C122.85,-106.16 12,-106.16 12,-106.16 6,-106.16 0,-100.16 0,-94.16 0,-94.16 0,-81.08 0,-81.08 0,-75.08 6,-69.08 12,-69.08 12,-69.08 122.85,-69.08 122.85,-69.08 128.85,-69.08 134.85,-75.08 134.85,-81.08 134.85,-81.08 134.85,-94.16 134.85,-94.16 134.85,-100.16 128.85,-106.16 122.85,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="67.42" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">server A</text>
+<text xml:space="preserve" text-anchor="middle" x="67.42" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">hub: tablet channel</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M122.33,-137.72C113.75,-130.05 103.62,-120.99 94.4,-112.75"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="96.54,-110.9 88.71,-107.65 92.8,-115.08 96.54,-110.9"/>
+</g>
+<g id="node5" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M265.23,-106.16C265.23,-106.16 171.62,-106.16 171.62,-106.16 165.62,-106.16 159.62,-100.16 159.62,-94.16 159.62,-94.16 159.62,-81.08 159.62,-81.08 159.62,-75.08 165.62,-69.08 171.62,-69.08 171.62,-69.08 265.23,-69.08 265.23,-69.08 271.23,-69.08 277.23,-75.08 277.23,-81.08 277.23,-81.08 277.23,-94.16 277.23,-94.16 277.23,-100.16 271.23,-106.16 265.23,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="218.43" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">server B hub</text>
+<text xml:space="preserve" text-anchor="middle" x="218.43" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(its screens too)</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M162.79,-137.72C171.48,-130.05 181.75,-120.99 191.09,-112.75"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="192.72,-115.04 196.87,-107.65 189.02,-110.84 192.72,-115.04"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M121.35,-37.08C121.35,-37.08 13.5,-37.08 13.5,-37.08 7.5,-37.08 1.5,-31.08 1.5,-25.08 1.5,-25.08 1.5,-12 1.5,-12 1.5,-6 7.5,0 13.5,0 13.5,0 121.35,0 121.35,0 127.35,0 133.35,-6 133.35,-12 133.35,-12 133.35,-25.08 133.35,-25.08 133.35,-31.08 127.35,-37.08 121.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="67.42" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchen tablet on A</text>
+<text xml:space="preserve" text-anchor="middle" x="67.42" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">event: order.paid</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M67.42,-68.64C67.42,-61.88 67.42,-54.02 67.42,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="70.23,-47.08 67.43,-39.08 64.63,-47.08 70.23,-47.08"/>
+</g>
+</g>
+</svg>

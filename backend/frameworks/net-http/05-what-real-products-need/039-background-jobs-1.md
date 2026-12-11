@@ -4,14 +4,14 @@ id: 0481f0d8-e356-49fb-961d-41ba81bce203
 
 # Background Jobs and Queues 1: Queues and a Worker
 
-**A background job is a piece of work the server writes down to do *later*, instead of doing it while the customer waits, and a queue is where those jobs wait until a worker picks them up.** Receipts, emails, image processing, calls to slow partners: the customer's request just leaves a note saying "please do this", answers at once, and a separate program does the work, retrying it if it fails.
+A payment lands and Ada should get a receipt — but her request has already answered. How does work that nobody is waiting for still happen, reliably, after the answer was sent?
 
 ## Before you start
 <!-- bite: bbc2082b-451a-4a55-b793-f3b8a6c0e8a3 -->
 
 You should have:
 
-1. Finished [[backend/frameworks/net-http/05-what-real-products-need/036-payments-and-webhooks-1|lesson 17]], with payments, the Okada Riders webhooks and their hand-made sender loop.
+1. Finished [[backend/frameworks/net-http/05-what-real-products-need/038-payments-and-webhooks-3|Payments and Webhooks 3]], with payments, the Okada Riders webhooks and their hand-made sender loop.
 2. Docker, for running Redis next to Postgres.
 
 After this lesson you will be able to:
@@ -19,20 +19,26 @@ After this lesson you will be able to:
 1. Decide which work belongs in the request and which belongs in a job.
 2. Run Redis for a queue, and add jobs with asynq through one small door the rest of the app knows nothing about.
 3. Write a worker program with its own `run`, handlers that are plain functions, retries, and failures that should never be retried.
-4. Delay jobs and run them on a timetable, safely, however many workers you run.
-5. Close the gap between Postgres and Redis with a sweeper, stop workers politely, watch the queues, and test it all.
+4. Ask of every job "what if it runs twice?", and choose the safe direction for each kind of work.
+
+## What a background job is
+<!-- bite: b23fca7f-ba57-4388-8461-ff3d163af97e -->
+
+**A background job is a piece of work the server writes down to do *later*, instead of doing it while the customer waits, and a queue is where those jobs wait until a worker picks them up.** Receipts, emails, image processing, calls to slow partners: the customer's request just leaves a note saying "please do this", answers at once, and a separate program does the work, retrying it if it fails.
+
+This is part 1 of 3 on background jobs. Here we build the queue and the worker as a second program. Part 2 uses jobs safely — dedupe, the Postgres–Redis gap, polite shutdown. Part 3 puts them on a timetable with a scheduler Mama can trust.
 
 ## Where we stopped
 <!-- bite: 4d250f8f-c037-4ff1-8542-fe2b3d5c4c6a -->
 
-At the end of lesson 17 we had built, without saying so, a little job queue: the `webhook_deliveries` table, a goroutine that wakes every 5 seconds, a lease so two servers don't send the same webhook, backoff with jitter.
+At the end of [[backend/frameworks/net-http/05-what-real-products-need/038-payments-and-webhooks-3|Payments and Webhooks 3]] we had built, without saying so, a little job queue: the `webhook_deliveries` table, a goroutine that wakes every 5 seconds, a lease so two servers don't send the same webhook, backoff with jitter.
 
 It works. But look at what's coming:
 
 1. **Receipts.** When a payment succeeds, Ada should get an email.
-2. **Photos.** Lesson 14 said real systems re-encode every uploaded photo and make smaller copies. That's a second or two of hard work per photo.
-3. **The safety net.** Lesson 17 promised an hourly check on payments still `started`, in case a webhook never arrived.
-4. **Cleaning up.** Lesson 15 promised that old idempotency keys would be deleted after a day.
+2. **Photos.** [[backend/frameworks/net-http/04-who-can-do-what/031-security-2|Security 2]] said real systems re-encode every uploaded photo and make smaller copies. That's a second or two of hard work per photo.
+3. **The safety net.** [[backend/frameworks/net-http/05-what-real-products-need/037-payments-and-webhooks-2|Payments and Webhooks 2]] promised an hourly check on payments still `started`, in case a webhook never arrived.
+4. **Cleaning up.** [[backend/frameworks/net-http/04-who-can-do-what/033-idempotency-2|Idempotency 2]] promised that old idempotency keys would be deleted after a day.
 5. **Webhooks** to Okada Riders, which already have their own loop.
 
 Write a table, a loop and a lease for each, and you have five little queues, each with its own bugs. Time for a real one.
@@ -96,7 +102,7 @@ docker run -d --name mama-put-redis -p 6379:6379 redis:7 \
 The two settings matter for a queue:
 
 1. **`--appendonly yes`** writes every change to disk too. Without it, restarting Redis empties every queue.
-2. **`--maxmemory-policy noeviction`** says "if memory is full, refuse new data; never delete old data to make room". Some Redis setups quietly delete keys when memory runs low, which is fine for a cache (lesson 19) and terrible for a queue: your jobs would just disappear.
+2. **`--maxmemory-policy noeviction`** says "if memory is full, refuse new data; never delete old data to make room". Some Redis setups quietly delete keys when memory runs low, which is fine for a cache ([[backend/frameworks/net-http/05-what-real-products-need/044-caching-1|Caching with Redis 1]]) and terrible for a queue: your jobs would just disappear.
 
 Then the queue library, and the Go team's image package for resizing:
 
@@ -116,6 +122,13 @@ In `.env`:
 ```text
 REDIS_URL=redis://localhost:6379/0
 ```
+
+## Seeing the queue and the worker
+<!-- bite: 8bbd8294-6fbe-45ac-b9f9-0fdc8a432d40 -->
+
+Two programs, one board: the API pins slips up and answers, the worker cooks.
+
+![Two programs and a queue: the API (producer) adds small jobs carrying only ids to queues in Redis (emails, webhooks, photos, maintenance); cmd/worker takes them off and runs the handlers, which read the truth from Postgres. A failed job is retried with backoff — webhooks reuse Payments and Webhooks 3's 30 s doubling to a 6 h cap, with jitter — and a job that runs out of attempts is archived for a person to see](../../../images/nh-queue.svg)
 
 ## Step 2: the jobs, and one door into them
 <!-- bite: 7a62427b-f056-444d-a8aa-3bac6f5c9332 -->
@@ -208,7 +221,7 @@ func (c *Client) AskForReview(ctx context.Context, orderID int64) error {
 }
 ```
 
-The rest of the app never sees asynq. The payments service doesn't know about SQL, and it won't know about queues either. In `internal/payments/service.go`, it declares what it needs, the lesson 5 way:
+The rest of the app never sees asynq. The payments service doesn't know about SQL, and it won't know about queues either. In `internal/payments/service.go`, it declares what it needs, the [[backend/frameworks/net-http/02-the-core-backend/005-structuring-a-go-service|Structuring a Go Service]] way:
 
 ```go
 type Receipts interface {
@@ -220,7 +233,7 @@ and `*jobs.Client` satisfies it without saying so. A test hands over a fake that
 
 Two habits here matter more than they look.
 
-**Every job has a `TaskID` we choose.** asynq refuses a job whose ID is already in the queue, with `ErrTaskIDConflict`, and `add` treats that as success. So if the payment webhook arrives twice and both try to queue Ada's receipt, the second does nothing. Same idea as lesson 15's idempotency keys: a name for the work makes "add it again" harmless.
+**Every job has a `TaskID` we choose.** asynq refuses a job whose ID is already in the queue, with `ErrTaskIDConflict`, and `add` treats that as success. So if the payment webhook arrives twice and both try to queue Ada's receipt, the second does nothing. Same idea as [[backend/frameworks/net-http/04-who-can-do-what/032-idempotency-1|Idempotency 1]]' keys: a name for the work makes "add it again" harmless.
 
 **The payload is tiny: IDs, not objects.** `receipt:send` carries `{"paymentId": 17}`, not Ada's email address and her order. Three reasons:
 
@@ -308,9 +321,9 @@ Can we stop that completely? Not here: we can't send an email and write to Postg
 1. **Mark sent, then send**: a crash in between means Ada gets **no** receipt.
 2. **Send, then mark sent**: a crash in between means Ada gets **two**.
 
-For a receipt, two is far better than none, so we send first. The `ReceiptSentAt` check at the top still stops every *normal* repeat (the `TaskID` already stops most of them). For money, we made the opposite choice in lesson 17, where the guarded `UPDATE` makes "twice" impossible. Every job deserves this question, and the answer depends on what "twice" costs.
+For a receipt, two is far better than none, so we send first. The `ReceiptSentAt` check at the top still stops every *normal* repeat (the `TaskID` already stops most of them). For money, we made the opposite choice in [[backend/frameworks/net-http/05-what-real-products-need/036-payments-and-webhooks-1|Payments and Webhooks 1]], where the guarded `UPDATE` makes "twice" impossible. Every job deserves this question, and the answer depends on what "twice" costs.
 
-Lesson 17's webhook `send` moves into `internal/webhooks` as `Deliver(ctx, deliveries, sender, id)`: find the delivery, skip it if it's already delivered, send it, mark it delivered. When the send fails, it records `last_error` and returns the error, so the job is retried. The sending code itself (the signature, the timestamp, the event ID, no redirects) doesn't change at all.
+[[backend/frameworks/net-http/05-what-real-products-need/038-payments-and-webhooks-3|Payments and Webhooks 3]]' webhook `send` moves into `internal/webhooks` as `Deliver(ctx, deliveries, sender, id)`: find the delivery, skip it if it's already delivered, send it, mark it delivered. When the send fails, it records `last_error` and returns the error, so the job is retried. The sending code itself (the signature, the timestamp, the event ID, no redirects) doesn't change at all.
 
 ### Turning jobs into calls
 
@@ -433,7 +446,7 @@ func run(getenv func(string) string, stdout io.Writer) error {
 
 func retryDelay(n int, err error, t *asynq.Task) time.Duration {
 	if t.Type() == jobs.TypeDeliverWebhook {
-		return webhooks.Backoff(n + 1) // lesson 17's: 30 s doubling to 6 h, with jitter
+		return webhooks.Backoff(n + 1) // Payments and Webhooks 3's: 30 s doubling to 6 h, with jitter
 	}
 	return asynq.DefaultRetryDelayFunc(n, err, t)
 }
@@ -446,8 +459,8 @@ Read the config, because each line is a decision:
 1. **`Concurrency: 10`**: this worker runs up to ten jobs at once, each in its own goroutine. Emails and webhooks mostly *wait* on the network, so ten at once costs almost nothing.
 2. **`Queues` with weights**: out of every 10 jobs taken, about 4 are emails, 4 webhooks, 1 photo, 1 maintenance, when all four queues have work waiting. An empty queue's share goes to the others. That's how a pile of photos can't starve Ada's receipt.
 3. **`photoSlot`, a channel with room for one.** asynq's concurrency is for the whole worker, not per queue. Photos are CPU work, and two at once on a small server just take twice as long each. So the photo handler must put a token into `photoSlot` before it starts, and takes it out when it's done. A second photo job waits at the `select` until the first finishes, or gives up if its context is cancelled. A buffered channel used this way is called a **semaphore**, and it's the standard Go way to say "at most N at once".
-4. **`RetryDelayFunc`**: how long to wait before each retry. Webhooks use lesson 17's backoff, now exported from `webhooks` as `Backoff`. Everything else gets asynq's default, which grows quickly from seconds to minutes, with jitter.
-5. **`ErrorHandler`** runs after every failed attempt, not just the last. `GetRetryCount` and `GetMaxRetry` tell you which it was. "Failed for good" is the one a person needs to see; lesson 27 sends it to an alert.
+4. **`RetryDelayFunc`**: how long to wait before each retry. Webhooks use [[backend/frameworks/net-http/05-what-real-products-need/038-payments-and-webhooks-3|Payments and Webhooks 3]]' backoff, now exported from `webhooks` as `Backoff`. Everything else gets asynq's default, which grows quickly from seconds to minutes, with jitter.
+5. **`ErrorHandler`** runs after every failed attempt, not just the last. `GetRetryCount` and `GetMaxRetry` tell you which it was. "Failed for good" is the one a person needs to see; [[backend/frameworks/net-http/08-production/075-observability-1|Observability 1]] sends it to an alert.
 6. **`srv.Run(mux)`** blocks until the worker is told to stop. Step 6 is what happens then.
 
 The `Makefile` gets one more target, and you run it in a second terminal next to `make run`:
@@ -463,7 +476,92 @@ make worker
 
 **Next:** [[backend/frameworks/net-http/05-what-real-products-need/040-background-jobs-2|Background Jobs and Queues 2: Using Jobs Safely]].
 
-## About this lesson
-<!-- bite: 9c1298ac-b466-49eb-bf23-4eba4f1dfd71 -->
+## The Go in this lesson
+<!-- bite: 4596e2ce-6c11-4bfb-94f0-ac07c9c7ef36 -->
 
-Part 1 of 3 of the old lesson *Background Jobs and Queues*, split on 2026-12-10 without re-checking the content. Its quiz, practice and project tree are in [[backend/frameworks/net-http/05-what-real-products-need/041-background-jobs-3|Background Jobs and Queues 3: A Scheduler You Can Trust]] until it is brought to the standard.
+1. **`asynq.NewTask(type, payload)`** and **`EnqueueContext(ctx, task, opts...)`**: A job is a type name plus a JSON payload. `EnqueueContext` adds it to Redis, cancelled with `ctx` like every other call.
+2. **A `TaskID` we choose** (`asynq.TaskID("receipt-17")`): asynq refuses a job whose ID is already waiting, with `ErrTaskIDConflict`, which `add` treats as success. Adding the same job twice on purpose becomes impossible.
+3. **`func Decode[T any](t *asynq.Task) (T, error)`**: A generic helper, like [[backend/frameworks/net-http/02-the-core-backend/007-validation-1|Input Validation 1]]'s, for job payloads. A payload that can't be read never will be, so the error wraps `asynq.SkipRetry`.
+4. **`asynq.SkipRetry`**: How a handler says "this will never work; don't try again" — a gone photo, an undecodable payload. The job is archived at once instead of failing five times.
+5. **`asynq.NewServeMux()`** with **`HandleFunc`**: The worker's routing table: job type in, handler out. Handlers stay thin — decode, call a plain function.
+6. **`asynq.NewServer` with `Concurrency` and weighted `Queues`**: Concurrency is jobs at once, each in its own goroutine. Queue weights share the worker out (about 4 emails, 4 webhooks, 1 photo, 1 maintenance of every 10), so a pile of photos can't starve a receipt.
+7. **A `photoSlot` channel**, room for one: A buffered channel used as a **semaphore** — take a token before heavy CPU work, give it back after. asynq's concurrency is whole-worker, so this is how photos stay at one-at-a-time.
+8. **`RetryDelayFunc`** and **`ErrorHandler`**: How long before each retry (webhooks reuse [[backend/frameworks/net-http/05-what-real-products-need/038-payments-and-webhooks-3|Payments and Webhooks 3]]' backoff), and a hook that runs after *every* failed attempt, so "failed for good" can be logged for a person.
+
+## Check your understanding
+<!-- bite: 42abaf25-fe59-44a8-aeb8-07bb489668c6 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: open id="7af07f4b-6b3a-4f5b-86d9-023725e6aa8c" -->
+   Which of these belong in the request, and which in a job: taking the portions for an order; sending Ada her receipt; re-encoding her photo upload; checking payments stuck in `started`?
+
+   <details><summary>Answer</summary>
+
+   Taking the portions stays in the request: if it fails, Ada must hear "sorry, finished", not "order placed" — the answer depends on it. The receipt, the photo and the stuck-payment check are jobs: nobody needs their result in this answer, they talk to slow things or do heavy work, and failing them shouldn't fail a customer. The check is a scheduled job, on a timetable.
+
+   </details>
+
+2. <!-- q: mcq id="da2431bd-af5c-4aa6-852f-54174aa6f94e" -->
+   `SendReceipt` is called twice with payment 17 before the worker runs. What happens?
+
+   - [ ] Two receipt jobs wait in Redis and both emails are sent
+   - [x] The second add is refused with `ErrTaskIDConflict`, and `add` treats that as success: one job
+   - [ ] asynq runs them at the same moment and one crashes
+   - [ ] The API errors, so Ada sees a failure
+
+   <details><summary>Answer</summary>
+
+   Every job here gets a `TaskID` we choose (`receipt-17`). asynq refuses a duplicate waiting ID, and `add` maps that refusal to success: the work is already queued, which is all the caller wanted. Dedupe by ID, not by hoping nobody calls twice.
+
+   </details>
+
+3. <!-- q: open id="ffb1c10a-9346-4378-9360-ca823e5d6758" -->
+   The worker sends Ada's receipt email, then crashes before telling Redis the job finished. What happens next, and why is that the right failure for a receipt (but would be wrong for a payment)?
+
+   <details><summary>Answer</summary>
+
+   asynq runs the job again — at-least-once, never exactly-once — so Ada may get two receipts. For a receipt, two is far better than none (the other choice, marking sent first, loses the email entirely on a crash). For money we chose the opposite: `MarkSucceeded`'s guarded update makes "twice" impossible, because two payments are far worse than a delayed one.
+
+   </details>
+
+4. <!-- q: open id="1a8cfe2a-72d6-4263-99ba-56c81c318c53" -->
+   The photo job can't find the upload — it was deleted before the job ran. Retry five times, or not? What in the code says so?
+
+   <details><summary>Answer</summary>
+
+   Not. The file will never come back, so the handler returns an error wrapping `asynq.SkipRetry`: asynq archives the job at once instead of burning five attempts. Retries are for "the email service is down for a minute", not for "gone for good". `Decode` uses the same trick for unreadable payloads.
+
+   </details>
+
+5. <!-- q: open id="6453d759-2791-4fb1-b9ff-c3fe33bec1db" -->
+   Twenty photos land at once on a worker with `Concurrency: 10`. What stops all ten goroutines resizing at once, and why is the worker's own concurrency not enough?
+
+   <details><summary>Answer</summary>
+
+   `photoSlot`, a buffered channel with room for one, used as a semaphore: a photo job takes the token before it starts and gives it back when done, so a second photo waits however much concurrency the worker has. asynq's `Concurrency` is for the whole worker — emails mostly wait on the network, so ten at once is fine — but resizing burns a CPU core each. Two at once on a small server just take twice as long each; the channel is Go's standard "at most N at once" for CPU work.
+
+   </details>
+
+## Before moving on
+<!-- bite: af2ef609-bf32-459a-a5c3-3c9edccf7aca -->
+
+The queue and the worker exist: the API pins jobs up through one small door that knows asynq, and `cmd/worker` cooks them — plain functions first, thin handlers after — retrying what fails and archiving what never will.
+
+But the board has a hole in it: a job is pinned in Redis in a separate step from the Postgres work it describes, and a crash between the two loses it for ever. Part 2 makes jobs safe to use — and closes that gap with a sweeper that reads the truth.
+
+**Next:** [[backend/frameworks/net-http/05-what-real-products-need/040-background-jobs-2|Background Jobs and Queues 2: Using Jobs Safely]]. Receipts, webhooks and photos move onto the queue, the sender loop is deleted, and every repeated job is asked what "twice" costs.
+
+## Related
+<!-- bite: 1ce18377-b8be-4f35-9b79-934350073745 -->
+
+- [[backend/frameworks/net-http/05-what-real-products-need/038-payments-and-webhooks-3|Previous: Payments and Webhooks 3: Sending Our Own Webhooks]]
+- [[backend/frameworks/net-http/05-what-real-products-need/040-background-jobs-2|Next: Background Jobs and Queues 2: Using Jobs Safely]]
+- [[backend/frameworks/express/05-what-real-products-need/038-background-jobs-1|The same lesson in Express]] — BullMQ and `Worker`, the same board with different cooks
+
+## About this lesson
+<!-- bite: b3ab1bc5-547f-406a-91a6-cd369b3f1c55 -->
+
+- **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, tagged quiz) without running the code again.
+- **Level:** Intermediate to Advanced. Lesson 39, part 1 of 3 on background jobs, in [[backend/frameworks/net-http/index|net/http]]. Covers what belongs in a job, Redis for the queue, asynq behind one door (`internal/jobs`) with chosen `TaskID`s, the worker as its own program with plain-function handlers, retries and `SkipRetry`, weighted queues and a semaphore for CPU work. Written for Go 1.24 or later.
+- **History:** split from the old lesson *Background Jobs and Queues* on 2026-12-10 without re-checking; brought to the standard on 2026-12-11. Its project tree, mistakes, practice and the scheduler half of its Go list live in [[backend/frameworks/net-http/05-what-real-products-need/040-background-jobs-2|Background Jobs and Queues 2]] and [[backend/frameworks/net-http/05-what-real-products-need/041-background-jobs-3|Background Jobs and Queues 3]] now.

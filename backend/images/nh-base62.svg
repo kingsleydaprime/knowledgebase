@@ -1,0 +1,45 @@
+<svg role="img" width="555pt" height="201pt"
+ viewBox="0.00 0.00 555.00 201.00" xmlns="http://www.w3.org/2000/svg">
+<title>Codes from a sequence: id 238,328 (62 cubed) is 1000 in base 62, 238,329 is 1001 and 1,000,000 is 4c92; four characters last until 14,776,335 (ZZZZ), about 121 years at 10,000 links a month; no two ids give the same code</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 183.29)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-183.29 536.8,-183.29 536.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M104.85,-104.29C104.85,-104.29 12,-104.29 12,-104.29 6,-104.29 0,-98.29 0,-92.29 0,-92.29 0,-80.29 0,-80.29 0,-74.29 6,-68.29 12,-68.29 12,-68.29 104.85,-68.29 104.85,-68.29 110.85,-68.29 116.85,-74.29 116.85,-80.29 116.85,-80.29 116.85,-92.29 116.85,-92.29 116.85,-98.29 110.85,-104.29 104.85,-104.29"/>
+<text xml:space="preserve" text-anchor="middle" x="58.42" y="-80.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">nextval(link_ids)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M261.95,-165.29C261.95,-165.29 166.1,-165.29 166.1,-165.29 160.1,-165.29 154.1,-159.29 154.1,-153.29 154.1,-153.29 154.1,-141.29 154.1,-141.29 154.1,-135.29 160.1,-129.29 166.1,-129.29 166.1,-129.29 261.95,-129.29 261.95,-129.29 267.95,-129.29 273.95,-135.29 273.95,-141.29 273.95,-141.29 273.95,-153.29 273.95,-153.29 273.95,-159.29 267.95,-165.29 261.95,-165.29"/>
+<text xml:space="preserve" text-anchor="middle" x="214.02" y="-141.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">238,328 &#45;&gt; 1000</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M106.34,-104.92C122.5,-111.34 140.74,-118.58 157.51,-125.24"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="156.25,-127.76 164.72,-128.11 158.32,-122.55 156.25,-127.76"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M261.95,-104.29C261.95,-104.29 166.1,-104.29 166.1,-104.29 160.1,-104.29 154.1,-98.29 154.1,-92.29 154.1,-92.29 154.1,-80.29 154.1,-80.29 154.1,-74.29 160.1,-68.29 166.1,-68.29 166.1,-68.29 261.95,-68.29 261.95,-68.29 267.95,-68.29 273.95,-74.29 273.95,-80.29 273.95,-80.29 273.95,-92.29 273.95,-92.29 273.95,-98.29 267.95,-104.29 261.95,-104.29"/>
+<text xml:space="preserve" text-anchor="middle" x="214.02" y="-80.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">238,329 &#45;&gt; 1001</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M117.49,-86.29C126.26,-86.29 135.37,-86.29 144.33,-86.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="144.08,-89.09 152.08,-86.29 144.08,-83.49 144.08,-89.09"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M267.2,-43.29C267.2,-43.29 160.85,-43.29 160.85,-43.29 154.85,-43.29 148.85,-37.29 148.85,-31.29 148.85,-31.29 148.85,-19.29 148.85,-19.29 148.85,-13.29 154.85,-7.29 160.85,-7.29 160.85,-7.29 267.2,-7.29 267.2,-7.29 273.2,-7.29 279.2,-13.29 279.2,-19.29 279.2,-19.29 279.2,-31.29 279.2,-31.29 279.2,-37.29 273.2,-43.29 267.2,-43.29"/>
+<text xml:space="preserve" text-anchor="middle" x="214.02" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1,000,000 &#45;&gt; 4c92</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M106.34,-67.66C122.5,-61.24 140.74,-54 157.51,-47.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="158.32,-50.03 164.72,-44.47 156.25,-44.82 158.32,-50.03"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M506.8,-50.58C506.8,-50.58 323.2,-50.58 323.2,-50.58 317.2,-50.58 311.2,-44.58 311.2,-38.58 311.2,-38.58 311.2,-12 311.2,-12 311.2,-6 317.2,0 323.2,0 323.2,0 506.8,0 506.8,0 512.8,0 518.8,-6 518.8,-12 518.8,-12 518.8,-38.58 518.8,-38.58 518.8,-44.58 512.8,-50.58 506.8,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="415" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">14,776,335 &#45;&gt; ZZZZ</text>
+<text xml:space="preserve" text-anchor="middle" x="415" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">last 4&#45;character code</text>
+<text xml:space="preserve" text-anchor="middle" x="415" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(~121 years at 10,000 a month)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M279.63,-25.29C286.65,-25.29 293.93,-25.29 301.32,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="301.2,-28.09 309.2,-25.29 301.2,-22.49 301.2,-28.09"/>
+</g>
+</g>
+</svg>

@@ -4,7 +4,34 @@ id: 02be7727-45ae-461a-9073-00fd7ae66ff2
 
 # Payments and Webhooks 3: Sending Our Own Webhooks
 
-**This lesson carries on from [[backend/frameworks/net-http/05-what-real-products-need/037-payments-and-webhooks-2|Payments and Webhooks 2: Receiving Paystack's Webhook]].**
+Order 42 is ready, and the riders from Okada Riders must hear about it straight away. Why not just call their URL from the status change — and what makes the message trustworthy when it finally lands?
+
+## Before you start
+<!-- bite: 84582db3-88df-4ef5-9960-9af7f08c754f -->
+
+You should have:
+
+1. Finished [[backend/frameworks/net-http/05-what-real-products-need/037-payments-and-webhooks-2|Payments and Webhooks 2]], so Paystack's signed word settles payments and only paid orders get cooked.
+2. Met `ClaimDue`'s raw material — `pgx.CollectRows` and guarded updates — in [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]].
+
+After this lesson you will be able to:
+
+1. Write a webhook delivery down first, and send it from a separate loop, so a crash can't lose it.
+2. Sign outgoing webhooks as `timestamp.body`, with an event ID the partner can dedupe on.
+3. Claim due deliveries safely when two senders run at once, with `FOR UPDATE SKIP LOCKED` and a lease.
+4. Retry with backoff and jitter, never follow redirects, and test it all against a pretend partner.
+
+## What an outgoing webhook is
+<!-- bite: b1fd9284-4c80-422c-ae8b-c6653c7e58d8 -->
+
+**An outgoing webhook is a signed message we send to a partner when something happens here — "order 42 is ready" to Okada Riders — delivered at least once until they answer that they got it.** It is written down first as a row in Postgres, then sent by a separate loop that signs it, waits for a 2xx, and retries with backoff until it lands or runs out of attempts. The partner checks our signature the same way we checked Paystack's.
+
+This is part 3 of the payments lessons. Parts 1 and 2 took money in; this part tells our partner about ready orders. Parts 4 and 5 come back to money: refunds with a ledger, and reconciling with Paystack every morning.
+
+## Where we stopped
+<!-- bite: bbdee014-2546-4433-afa6-fb6f755682c2 -->
+
+Payments and Webhooks 2 ended with money safely in, exactly once. But a ready order still needs a phone call: someone at Mama Put rings Okada Riders to say a rider can collect order 42. Forgetting once means food going cold. The call can be a machine — if the machine writes the message down before sending it, so neither a crash nor a busy partner can lose it.
 
 ## Step 9: sending our own webhooks
 <!-- bite: ec025588-e874-4a19-b16a-285ceba1b653 -->
@@ -85,7 +112,7 @@ Why write it down instead of sending at once? Three reasons. The cook's tap on "
 
 Notice what's **not** in the payload: Ada's name, email or phone. The rider needs to know an order is ready at Mama's; they don't need her details until a delivery is booked, and then through Okada Riders' own system. Send another company only what it needs. Everything you send, you can't take back.
 
-(One honest gap: the status change and the `Enqueue` are two separate queries. If the app crashed exactly between them, the order would be ready and the webhook never written. Putting both in one transaction fixes it, and doing that properly, for events between services, is the **outbox** in lesson 25.)
+(One honest gap: the status change and the `Enqueue` are two separate queries. If the app crashed exactly between them, the order would be ready and the webhook never written. Putting both in one transaction fixes it, and doing that properly, for events between services, is the **outbox** in [[backend/frameworks/net-http/07-more-than-one-service/062-splitting-out-a-microservice-2|Splitting Out a Microservice 2]]).
 
 ### The sender
 
@@ -222,7 +249,7 @@ A lot of small decisions, each one learned the hard way by someone:
 
 ### Claiming work safely
 
-`ClaimDue` is where two copies of our app could trip over each other. Run two servers (we will, in lesson 28), and both senders wake up every 5 seconds. Without care, both pick the same webhook and send it twice.
+`ClaimDue` is where two copies of our app could trip over each other. Run two servers (we will, in [[backend/frameworks/net-http/08-production/085-production-config-and-docker-1|Production Config and Docker 1]]), and both senders wake up every 5 seconds. Without care, both pick the same webhook and send it twice.
 
 ```go
 func (d *Deliveries) ClaimDue(ctx context.Context, limit int) ([]Delivery, error) {
@@ -253,11 +280,11 @@ Two things make this safe:
 1. **`FOR UPDATE SKIP LOCKED`** locks the rows this sender picks, and tells any other sender looking at the same moment to *skip* locked rows instead of waiting for them. So two senders take different webhooks.
 2. **Pushing `next_attempt_at` a minute forward** is a lease: "this is mine for a minute". If our server dies mid-send, the row isn't stuck for ever. A minute later it's due again, and someone else picks it up.
 
-`pgx.CollectRows` runs the function for each row and gathers the results into a slice, closing the rows for you: a shorter way to write lesson 9's `for rows.Next()` loop. A `uuid` column scans straight into a `string`.
+`pgx.CollectRows` runs the function for each row and gathers the results into a slice, closing the rows for you: a shorter way to write [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]]' `for rows.Next()` loop. A `uuid` column scans straight into a `string`.
 
 `MarkDelivered` sets `delivered_at = now()`. `MarkFailed` saves `last_error` and sets `next_attempt_at = now() + retryIn`, or, when giving up, to `'infinity'`, Postgres's "later than any date", so it's never picked again but stays in the table for a person to see. Pass `retryIn` to Postgres as `$3 * interval '1 second'` with `retryIn.Seconds()`.
 
-And yes: this is a small, hand-made job queue. In lesson 18 we hand jobs like this to a real queue library, and having built one yourself, you'll know exactly what it does for you.
+And yes: this is a small, hand-made job queue. In [[backend/frameworks/net-http/05-what-real-products-need/039-background-jobs-1|Background Jobs and Queues 1]] we hand jobs like this to a real queue library, and having built one yourself, you'll know exactly what it does for you.
 
 Start it in `run`, before `ListenAndServe`:
 
@@ -296,7 +323,14 @@ func FromMamaPut(body []byte, header, secret string, now time.Time) bool {
 
 Then they check `MamaPut-Event-Id` against the IDs they've already seen, answer 200 quickly, and do their work. It's everything we did for Paystack, from the other side. Good webhook design is just being the sender you'd want to receive from.
 
-One more thing worth knowing. Here the URL comes from our own settings. Some products let *customers* type in their own webhook URL. Then you must check it doesn't point inside your own network, or someone sets their URL to `http://169.254.169.254/` or `http://localhost:5432` and makes your server attack itself. That's called **SSRF** (server-side request forgery), and lesson 14's rule applies: treat the URL as hostile input. In Go, the safe way is a `net.Dialer` with a `Control` function that refuses private addresses *after* the name is looked up, because a friendly-looking name can point anywhere.
+One more thing worth knowing. Here the URL comes from our own settings. Some products let *customers* type in their own webhook URL. Then you must check it doesn't point inside your own network, or someone sets their URL to `http://169.254.169.254/` or `http://localhost:5432` and makes your server attack itself. That's called **SSRF** (server-side request forgery), and [[backend/frameworks/net-http/04-who-can-do-what/030-security-1|Security 1]]' rule applies: treat the URL as hostile input. In Go, the safe way is a `net.Dialer` with a `Control` function that refuses private addresses *after* the name is looked up, because a friendly-looking name can point anywhere.
+
+## Seeing a webhook go out
+<!-- bite: a9776aa1-152c-4eac-a8bf-18b9d0b5e652 -->
+
+The sender in one picture: write the row, claim it, sign it, and let backoff do the waiting.
+
+![Sending order.ready to Okada Riders: the kitchen marks order 42 ready and a delivery row is queued; the sender claims due rows, signs timestamp.body with HMAC-SHA256 and POSTs. A 2xx marks it delivered; anything else waits 30 s, 1, 2, 4 ... 64 minutes (capped at 6 h, plus jitter) and gives up after 15 attempts, so nothing is lost to a crash between the status change and the send](../../../images/nh-webhook-out.svg)
 
 ## Step 10: a pretend partner, for trying it
 <!-- bite: ea88fb14-7012-46ab-ade6-f41a54994d2b -->
@@ -326,12 +360,12 @@ func main() {
 go run ./cmd/fake-okada
 ```
 
-(It's a toy on your own machine, so the lesson 1 rule about timeouts doesn't apply. Never ship it.) Pay for an order, mark it ready as staff, and within 5 seconds the fake partner prints the event. Stop the fake partner, mark another order ready, wait a minute, start it again, and watch the retry arrive with the same event ID.
+(It's a toy on your own machine, so the [[backend/frameworks/net-http/02-the-core-backend/002-what-net-http-is-and-a-first-server|Your First net/http Server]] rule about timeouts doesn't apply. Never ship it.) Pay for an order, mark it ready as staff, and within 5 seconds the fake partner prints the event. Stop the fake partner, mark another order ready, wait a minute, start it again, and watch the retry arrive with the same event ID.
 
 ## Step 11: testing it
 <!-- bite: 203336e6-ffa8-468f-9f6d-7c4aa163e481 -->
 
-Lesson 16's tools cover all of this without Paystack or Okada Riders running.
+[[backend/frameworks/net-http/04-who-can-do-what/035-testing-2|Testing 2]]' tools cover all of this without Paystack or Okada Riders running.
 
 **Paystack is an `httptest.NewServer`.** The real `Paystack` type talks to it, so the request-building and response-checking code is tested too:
 
@@ -399,27 +433,18 @@ And the tests that matter just as much:
 6. For the sender: an `httptest.NewServer` partner that answers 500 twice and then 200 gets exactly one successful delivery, with the same `MamaPut-Event-Id` all three times. Call `RunOnce` directly instead of waiting for the ticker (and move `next_attempt_at` back in the test database between runs). That's why it's exported.
 7. `FromMamaPut` refuses a correct signature with a timestamp 6 minutes old.
 
-The double-payment race (the webhook and the verify call at the same instant) belongs in the Postgres integration tests, like the last-plate race in lesson 16, because only a real database shows it.
+The double-payment race (the webhook and the verify call at the same instant) belongs in the Postgres integration tests, like the last-plate race in [[backend/frameworks/net-http/04-who-can-do-what/035-testing-2|Testing 2]], because only a real database shows it.
 
 ## The Go in this lesson
 <!-- bite: ef0ba471-0792-4efe-9eeb-3056d0d5dd9b -->
 
-1. **`http.Client{Timeout: ...}`**: Go's HTTP client. One client is safe to share between goroutines and keeps connections open for reuse, so make it once in `run` and pass it in. Never use `http.DefaultClient` (or `http.Get`) for outside calls: it has no timeout.
-2. **`http.NewRequestWithContext(ctx, method, url, body)`** and **`client.Do(req)`**: Build a request that's cancelled with `ctx`, then send it.
-3. **`defer res.Body.Close()`**: Always close a response body, or the connection can't be reused, and your program slowly runs out of them.
-4. **`url.PathEscape(reference)`**: Makes text safe to put inside a URL path, so a reference with `/` or `?` in it can't change which URL we call.
-5. **`fmt.Errorf("%w: %v", ourErr, theirErr)`**: Wraps our error (`%w`, so `errors.As` finds it) and adds theirs as plain text (`%v`) for the logs.
-6. **Anonymous structs**, `var out struct { Status bool ... }`: A struct type written in place, used once, for decoding one response. No need to name what only one function uses.
-7. **`json.RawMessage`**: Keeps part of a JSON document as raw bytes, to decode later into a type you choose once you know what it is.
-8. **`hmac.New(sha512.New, key)`** and **`hmac.Equal`**: An HMAC is a `hash.Hash`; write the message into it and `Sum(nil)` gives the code. `sha512.New` is passed as a **function value**, so `hmac` can make fresh hashes inside.
-9. **`hash.Hash`** and **`func() hash.Hash`**: The standard interface every hash satisfies, and the shape of a function that makes one. That's how `HMACHex` works with SHA-256 and SHA-512 alike.
-10. **`30 * time.Second << (attempts - 1)`**: A `time.Duration` is a number of nanoseconds, so it can be shifted like any integer. Shifting left by one doubles it.
-11. **`math/rand/v2`** and **`rand.N(d)`**: The newer random package. `rand.N` gives a random value from 0 up to (not including) `d`, and works on durations directly.
-12. **`CheckRedirect` returning `http.ErrUseLastResponse`**: Tells the client "don't follow; give me the redirect itself".
-13. **`time.NewTicker`**, **`select`** and **`ctx.Done()`**: A ticker sends on its channel `C` every period. `select` waits on several channels and runs the case for whichever is ready first.
-14. **`go sender.Run(ctx, 5*time.Second)`**: Starts a function in a new goroutine and carries on at once.
-15. **`pgx.CollectRows(rows, fn)`**: Turns query rows into a slice, one call of `fn` per row, and closes the rows.
-16. **`httptest.NewServer(handler)`** and **`fake.Client()`**: A real server on a random local port, for testing code that makes HTTP calls; `Client()` is a client already set up to talk to it.
+1. **`30 * time.Second << (attempts - 1)`**: A `time.Duration` is a number of nanoseconds, so it can be shifted like any integer. Shifting left by one doubles it.
+2. **`math/rand/v2`** and **`rand.N(d)`**: The newer random package. `rand.N` gives a random value from 0 up to (not including) `d`, and works on durations directly.
+3. **`CheckRedirect` returning `http.ErrUseLastResponse`**: Tells the client "don't follow; give me the redirect itself".
+4. **`time.NewTicker`**, **`select`** and **`ctx.Done()`**: A ticker sends on its channel `C` every period. `select` waits on several channels and runs the case for whichever is ready first.
+5. **`go sender.Run(ctx, 5*time.Second)`**: Starts a function in a new goroutine and carries on at once.
+6. **`pgx.CollectRows(rows, fn)`**: Turns query rows into a slice, one call of `fn` per row, and closes the rows.
+7. **`httptest.NewServer(handler)`** and **`fake.Client()`**: A real server on a random local port, for testing code that makes HTTP calls; `Client()` is a client already set up to talk to it.
 
 ## Your project so far
 <!-- bite: 0ca2beef-0aca-48cc-9ea5-f21706655939 -->
@@ -470,26 +495,59 @@ mama-put/
 12. **Following redirects when sending webhooks.** Stop them, and count them as failures.
 
 ## Check your understanding
-<!-- bite: b6798a36-f383-448c-89d7-09132eb959fa -->
+<!-- bite: c38aa7f4-2a3b-425b-b8d5-33a1a9724ff4 -->
 
-1. Why can't Mama Put mark an order paid when Ada's browser lands on `/payment-done`?
-2. Paystack sends the same `charge.success` three times at once. Follow it through: what stops the order being counted three times?
-3. Why does the webhook handler run `Settle` *before* recording the event as received?
-4. Express needs special care to get a webhook's raw body. Why doesn't Go?
-5. Why is the timestamp inside our outgoing signature, and what does Okada Riders do with it?
-6. Two copies of our app run the sender at the same moment. Why don't they send the same webhook twice?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: open id="d0c45d2a-0052-4c36-8031-84f7703a6dc6" -->
+   Why does `SetStatus` write a `webhook_deliveries` row instead of calling Okada Riders there and then?
 
-1. Because the browser is the customer's: anyone can type that URL without paying, and a customer who closes the tab early never visits it. Only Paystack, through a signed webhook or our own verify call, can say a payment happened.
-2. All three pass the signature check, and maybe all three find the event not yet recorded. All three call `Settle`. But `MarkSucceeded`'s `UPDATE ... WHERE status = 'started'` changes the row for only one of them; the others find it already `succeeded` and change nothing. The order's `paid_at` is set once.
-3. So a crash in between can't lose the payment. If we recorded first and crashed, Paystack's retry would be skipped as "already seen". Working first means the worst case is running `Settle` twice, which is safe.
-4. Because nothing in Go reads a request body unless the handler does. There's no app-wide JSON parser that consumes it first; the handler reads the bytes itself, checks the signature on them, and then decodes them.
-5. So a recorded webhook can't be replayed later: the signature covers the time it was sent. Okada Riders refuses any webhook whose timestamp is more than 5 minutes from their clock, even if the signature is correct.
-6. `FOR UPDATE SKIP LOCKED`: each sender locks the rows it claims, and the other skips locked rows instead of waiting for them. And the claim pushes `next_attempt_at` a minute forward, so even after the lock is released, nobody else picks it up until that lease runs out.
+   <details><summary>Answer</summary>
 
-</details>
+   A call can fail, hang, or be halfway through when the server crashes — and then the message is simply gone. Writing the row first, in the same breath as the status change, makes the webhook survive anything: a separate sender retries it until Okada Riders answers 2xx. One honest gap remains (the status change and the `Enqueue` are two queries, so a crash exactly between them can still lose one); a real job queue written in the same transaction is [[backend/frameworks/net-http/05-what-real-products-need/041-background-jobs-3|Background Jobs and Queues 3]]'s fix.
+
+   </details>
+
+2. <!-- q: open id="fe33ddb7-dd20-47c2-afd2-d671da314720" -->
+   Why is a timestamp inside our outgoing signature, and what does Okada Riders do with it?
+
+   <details><summary>Answer</summary>
+
+   So a recorded webhook can't be replayed later: the signature covers the time it was sent. Okada Riders refuses any webhook whose timestamp is more than 5 minutes from their clock, even if the signature is correct.
+
+   </details>
+
+3. <!-- q: open id="96bf339c-ec9a-4d64-aa79-73310b0b72be" -->
+   Two copies of our app run the sender at the same moment. Why don't they send the same webhook twice?
+
+   <details><summary>Answer</summary>
+
+   `FOR UPDATE SKIP LOCKED`: each sender locks the rows it claims, and the other skips locked rows instead of waiting for them. And the claim pushes `next_attempt_at` a minute forward, so even after the lock is released, nobody else picks it up until that lease runs out.
+
+   </details>
+
+4. <!-- q: open id="fbfe17fb-3928-40d7-a8dd-6bf7ff7e7767" -->
+   Okada Riders' server is down. A webhook fails its first attempt, then its second. How long does the sender wait before the second and third tries — and what keeps a thousand waiting senders from all retrying at the same second?
+
+   <details><summary>Answer</summary>
+
+   30 seconds, then 60: `backoff` doubles from 30 seconds (30 s, 1, 2, 4 ... 64 minutes, capped at 6 hours). Each wait also gets jitter — a random extra of up to 20% — so senders that failed together don't all land on a recovering partner at the same moment.
+
+   </details>
+
+5. <!-- q: mcq id="f67df1c1-cbfa-465f-afb7-0dce3125d5cb" -->
+   The partner answers every retry with the same event ID. Why must it stay the same, and what does the partner do with it?
+
+   - [ ] It's just a label; a fresh ID each try is cleaner
+   - [x] Delivery is at-least-once, so the partner dedupes on the event ID — same ID, seen it, ignore it
+   - [ ] The ID carries the signature, so changing it breaks the signature
+   - [ ] It stops the redirects
+
+   <details><summary>Answer</summary>
+
+   We retry until a 2xx, and a 2xx can be lost after the partner acted. So the same webhook may legitimately arrive twice. The event ID is how the partner recognises the repeat and does the work once — the same reason Paystack's charge ID is our dedupe key in Part 2.
+
+   </details>
 
 ## Practice
 <!-- bite: ef1b7c47-895a-4855-b21e-c9b7ea6c620b -->
@@ -507,19 +565,22 @@ mama-put/
 
 Mama Put API now takes real money. Payments start from our own numbers, become "paid" only on Paystack's signed word or our own check, and count exactly once however many times the news arrives. And Okada Riders hears about every ready order, signed, timestamped and retried until they've got it.
 
-But look at what the sender really is: a loop in our API process, reading a table every 5 seconds. It's fine for one kind of job. Mama now wants more: a receipt email after payment, a reminder if an order sits unpaid for 15 minutes, a nightly sales summary, those leftover-payment checks. Each could be its own little loop, but then we'd be writing a job system by hand, badly. That's background jobs, the next lesson.
+But look at what the sender really is: a loop in our API process, reading a table every 5 seconds. It's fine for one kind of job. Mama now wants more: a receipt email after payment, a reminder if an order sits unpaid for 15 minutes, a nightly sales summary, those leftover-payment checks. Each could be its own little loop, but then we'd be writing a job system by hand, badly. That's background jobs, the next lesson. (Payments and Webhooks 4 and 5 pick the money back up after the jobs lessons: refunds and a ledger, then a morning reconciliation.)
+
+**Next:** [[backend/frameworks/net-http/05-what-real-products-need/039-background-jobs-1|Background Jobs and Queues 1: Queues and a Worker]]. Redis, asynq and the worker as its own program — the sender loop above becomes a real job queue.
 
 ## Related
 <!-- bite: 50e5ae2b-b831-4ce8-bc3b-37f5b3d735fb -->
 
-- [[backend/frameworks/net-http/05-what-real-products-need/039-background-jobs-1|Next: Background Jobs and Queues]]
+- [[backend/frameworks/net-http/05-what-real-products-need/037-payments-and-webhooks-2|Previous: Payments and Webhooks 2: Receiving Paystack's Webhook]]
+- [[backend/frameworks/net-http/05-what-real-products-need/039-background-jobs-1|Next: Background Jobs and Queues 1: Queues and a Worker]]
 - [[devops/02-networking-and-web/03-local-https-tunnels|Local HTTPS Tunnels]] — receiving webhooks on your laptop
-- [[backend/frameworks/express/05-what-real-products-need/035-payments-and-webhooks-1|The same lesson in Express]] — where the raw body needs special mounting
+- [[backend/frameworks/express/05-what-real-products-need/037-payments-and-webhooks-3|The same lesson in Express]] — where the raw body needs special mounting
 - [[backend/frameworks/net-http/04-who-can-do-what/032-idempotency-1|Idempotency]] — why "safe to repeat" is the real protection
 
 ## About this lesson
-<!-- bite: ac071e25-dd32-41a0-965f-2b235a8c39fb -->
+<!-- bite: f5700834-b918-4f57-89aa-31f03ba0b315 -->
 
-**Level:** Advanced. Lesson 17 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later and pgx v5, against Paystack's test mode. Covers why payments span requests, a provider interface and a Paystack client with timeouts, context and checked answers, a 502 kind, one idempotent `Settle` guarded in SQL, verifying HMAC-SHA512 webhook signatures on raw bytes with `hmac.Equal`, a separate middleware chain for webhooks, the verify call as a backup, paid-before-cooked, and signed outgoing webhooks from a Postgres queue with timestamps, event IDs, `SKIP LOCKED` leases, backoff, jitter and no redirects.
-
-Split from the old lesson *Payments and Webhooks* on 2026-12-10 into 3 parts, without re-checking the content; this is part 3. Earlier parts: [[backend/frameworks/net-http/05-what-real-products-need/036-payments-and-webhooks-1|Payments and Webhooks 1: Starting a Checkout]], [[backend/frameworks/net-http/05-what-real-products-need/037-payments-and-webhooks-2|Payments and Webhooks 2: Receiving Paystack's Webhook]].
+- **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, tagged quiz) without running the code again.
+- **Level:** Advanced. Lesson 38, part 3 on payments and webhooks, in [[backend/frameworks/net-http/index|net/http]]. Covers sending our own signed webhooks: writing the delivery down first, signing `timestamp.body` with an event ID, claiming due rows safely with `FOR UPDATE SKIP LOCKED` and a lease, backoff with jitter and no redirects, and testing against a pretend partner. Written for Go 1.24 or later and pgx v5.
+- **History:** split from the old lesson *Payments and Webhooks* on 2026-12-10 without re-checking; brought to the standard on 2026-12-11. Its Go list's client and webhook items live in [[backend/frameworks/net-http/05-what-real-products-need/036-payments-and-webhooks-1|Payments and Webhooks 1]] and [[backend/frameworks/net-http/05-what-real-products-need/037-payments-and-webhooks-2|Payments and Webhooks 2]] now; the whole-topic quiz questions those parts teach moved there with them.

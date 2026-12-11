@@ -4,7 +4,41 @@ id: 322ab69c-acbe-434e-9c85-142f219b4572
 
 # Real-time Updates 2: Logins, Many Servers and Customers
 
-**This lesson carries on from [[backend/frameworks/net-http/05-what-real-products-need/048-real-time-1|Real-time Updates 1: A Stream for the Kitchen]].**
+The kitchen tablet is connected to server A, but Paystack's webhook lands on server B — and B's hub has no screens. How does the tablet hear about it, and how does a browser stream log in at all?
+
+## Before you start
+<!-- bite: 0f7040d3-5dc9-4899-909d-5cd1facbd7db -->
+
+You should have:
+
+1. Finished [[backend/frameworks/net-http/05-what-real-products-need/048-real-time-1|Real-time Updates 1]], with the SSE stream, the hub, and subscribe-before-snapshot working on one server.
+2. The queue Redis from [[backend/frameworks/net-http/05-what-real-products-need/039-background-jobs-1|Background Jobs and Queues 1]] — the one that must not evict, which tickets and pub/sub will share.
+3. [[backend/frameworks/net-http/05-what-real-products-need/037-payments-and-webhooks-2|Payments and Webhooks 2]]' signed webhook, to make something happen in another terminal.
+
+After this lesson you will be able to:
+
+1. Reach every screen on every server with one Redis pub/sub channel, published from anywhere the truth changes.
+2. Log a browser stream in with a one-use, 30-second ticket instead of a token in the URL.
+3. Give a customer a stream for their own order only — and know what to check before the stream starts.
+
+## What a stream ticket is
+<!-- bite: 6b9753d7-4c33-47b8-ab2e-7d2b5bab8d76 -->
+
+**A stream ticket is a short-lived, one-use key a logged-in screen trades its access token for, then presents in the stream URL instead.** A browser's `EventSource` cannot send an `Authorization` header, and a real token in a URL ends up in logs and history while still good for 15 minutes. A ticket in a URL is worth almost nothing: it works once, for 30 seconds, and the identity it carries is the one the token already proved.
+
+This is part 2 of 2 on real-time updates. Part 1 built the stream on one server; here it logs in safely and spreads across servers over Redis pub/sub. The live feed stays a convenience on top of the truth — Postgres snapshots remain what makes a missed message impossible.
+
+## Where we stopped
+<!-- bite: 9ada8d67-8c76-4517-b712-17ae491fb83d -->
+
+Real-time Updates 1 ended with a working stream and two named problems. A browser `EventSource` can't send headers, so the tablet can't prove who it is. And the hub only knows its own server's screens: split Mama Put over two servers and the kitchen goes deaf half the time. Both get answers here.
+
+## Seeing two servers share one feed
+<!-- bite: 553716b7-650b-4b57-b6a5-179f741b6a1a -->
+
+The webhook lands on B; the tablet hangs off A; Redis carries the news between them.
+
+![Two servers, one feed: Paystack's webhook reaches server B, whose Settle publishes order.paid on the Redis channel kitchen; both servers subscribe to that one channel; each passes it to its own hub, so the tablet connected to A gets the event — and B's own screens get it too, through the same subscription](../../../images/nh-pubsub.svg)
 
 ## Step 7: more than one server
 <!-- bite: 79a7d5c5-1c9c-4a2f-b29f-0a7617a45a92 -->
@@ -72,7 +106,7 @@ go-redis's `Subscribe` holds a connection of its own, because once a Redis conne
 
 The `data` arrives as JSON and is decoded into `any`, so it becomes a `map[string]any`. That's fine: the stream only encodes it again, unchanged.
 
-Which Redis? Pub/sub messages aren't stored, so eviction doesn't matter, but use the **queue** Redis anyway: the cache Redis is allowed to go down without harm (lesson 19), and the kitchen feed shouldn't.
+Which Redis? Pub/sub messages aren't stored, so eviction doesn't matter, but use the **queue** Redis anyway: the cache Redis is allowed to go down without harm ([[backend/frameworks/net-http/05-what-real-products-need/044-caching-1|Caching with Redis 1]]), and the kitchen feed shouldn't.
 
 In `run`:
 
@@ -86,14 +120,14 @@ go events.Listen(ctx)
 
 ```go
 if outcome == Paid {
-	// ... queue the receipt, as in lesson 18
+	// ... queue the receipt, as in Background Jobs and Queues 2
 	if err := s.kitchen.OrderPaid(ctx, p.OrderID); err != nil {
 		s.log.Warn("kitchen not told about payment", "order", p.OrderID, "error", err)
 	}
 }
 ```
 
-and in the orders service after a status change, `OrderStatus(ctx, id, status)`. Both end in `events.Publish`. `Settle` also runs in the worker (lesson 18's hourly check), and that's fine: the worker publishes to the same Redis channel, and every API server passes it on. Anything that can publish to Redis can reach the kitchen.
+and in the orders service after a status change, `OrderStatus(ctx, id, status)`. Both end in `events.Publish`. `Settle` also runs in the worker ([[backend/frameworks/net-http/05-what-real-products-need/041-background-jobs-3|Background Jobs and Queues 3]]' hourly check), and that's fine: the worker publishes to the same Redis channel, and every API server passes it on. Anything that can publish to Redis can reach the kitchen.
 
 If the publish fails, the order is still paid; the kitchen just doesn't hear about it until its next snapshot. That's why the snapshot matters: **the live feed is a convenience on top of the truth, never the truth itself.** (For extra safety, the screen can reconnect every few minutes on purpose, which gets a fresh snapshot.)
 
@@ -184,16 +218,16 @@ TICKET=$(curl -s -X POST localhost:8080/v2/kitchen/stream-tickets -H "Authorizat
 curl -N "localhost:8080/v2/kitchen/orders/stream?ticket=$TICKET"
 ```
 
-You'll see `retry: 3000` and the snapshot. In another terminal, pay for an order (send the signed webhook from lesson 17), and watch `order.paid` appear in the first. Run the same `curl` again with the same ticket: 401. Okay!!!!! The kitchen is live.
+You'll see `retry: 3000` and the snapshot. In another terminal, pay for an order (send the signed webhook from [[backend/frameworks/net-http/05-what-real-products-need/037-payments-and-webhooks-2|Payments and Webhooks 2]]), and watch `order.paid` appear in the first. Run the same `curl` again with the same ticket: 401. Okay!!!!! The kitchen is live.
 
 ## Step 9: the rest of the app
 <!-- bite: b25221c0-0102-4170-8969-f1b1358e4543 -->
 
 A stream holds a connection open for hours. A few things to check:
 
-1. **Timeouts.** `ReadTimeout` and `ReadHeaderTimeout` only limit how long the *request* takes to arrive. A GET has no body, so it arrives at once, and the long *response* is fine once `Open` has lifted the write deadline. A proxy in front may have its own response timeout; the heartbeat keeps most happy, and lesson 28 sets the proxy up properly.
+1. **Timeouts.** `ReadTimeout` and `ReadHeaderTimeout` only limit how long the *request* takes to arrive. A GET has no body, so it arrives at once, and the long *response* is fine once `Open` has lifted the write deadline. A proxy in front may have its own response timeout; the heartbeat keeps most happy, and [[backend/frameworks/net-http/08-production/085-production-config-and-docker-1|Production Config and Docker 1]] sets the proxy up properly.
 2. **Compression.** Go's server doesn't compress responses by itself. If you ever add compression middleware, it buffers output to compress it, and events get held back: skip it for `text/event-stream`, or let the proxy compress.
-3. **Connection count.** Each open stream is one socket and one goroutine. Go is happy with tens of thousands of both. `hub.Connected()` is the number to watch; lesson 27 graphs it.
+3. **Connection count.** Each open stream is one socket and one goroutine. Go is happy with tens of thousands of both. `hub.Connected()` is the number to watch; [[backend/frameworks/net-http/08-production/076-observability-2|Observability 2]] graphs it.
 4. **Shutting down.** When the server stops, `http.Server.Shutdown` waits for active requests to finish, and a stream never finishes by itself, so it would wait until its deadline. Lesson 28 uses `srv.RegisterOnShutdown` to tell every stream "end now", so screens reconnect to a healthy server straight away.
 
 ## Step 10: a stream for customers too
@@ -201,7 +235,7 @@ A stream holds a connection open for hours. A few things to check:
 
 Ada would like to see "Your order is being cooked... Ready!" on her phone. Same building blocks:
 
-1. `GET /v2/orders/{id}/stream`, with a ticket from `POST /v2/orders/{id}/stream-tickets`. Issuing the ticket calls `orders.Service.Get(ctx, actor, id)`, so lesson 13's ownership check runs: Ada can only watch her own order, and someone else's is a 404.
+1. `GET /v2/orders/{id}/stream`, with a ticket from `POST /v2/orders/{id}/stream-tickets`. Issuing the ticket calls `orders.Service.Get(ctx, actor, id)`, so [[backend/frameworks/net-http/04-who-can-do-what/029-authorization-2|Authorization 2]]' ownership check runs: Ada can only watch her own order, and someone else's is a 404.
 2. A snapshot first (the order's current status), then `order.status` events **for that order only**: the handler's loop skips events whose ID isn't this order's.
 3. The server ends the stream itself when the order is `collected`. There's nothing more to say.
 
@@ -218,20 +252,9 @@ Filtering by order ID on each server is fine at Mama Put's size. A very large sy
 ## The Go in this lesson
 <!-- bite: 69d3556f-d440-403c-9b10-7d3e0526fbfb -->
 
-1. **`http.NewResponseController(w)`** (Go 1.20): Reaches features of the real connection through any wrappers that have `Unwrap`. `Flush` sends buffered output now; `SetWriteDeadline` changes the write timeout for this response only.
-2. **`time.Time{}`**: The zero time. As a deadline, it means "none".
-3. **`Unwrap() http.ResponseWriter`** on a wrapper: The convention that lets `ResponseController` find the writer underneath. Write it on every `ResponseWriter` wrapper you make.
-4. **One writer goroutine, many senders**: A `ResponseWriter` isn't safe for concurrent use, so other goroutines send on channels and only the handler writes.
-5. **`select` with several cases**: Waits for whichever channel is ready first: cancellation, an event, or a tick.
-6. **`e, ok := <-ch`**: `ok` is `false` once the channel is closed and empty. That's how a receiver learns "no more".
-7. **`select` with `default`**: A send (or receive) that doesn't wait: if it can't happen right now, `default` runs instead.
-8. **`map[chan Event]struct{}`**: A set, with channels as keys.
-9. **`close(ch)`**: Tells receivers there will be no more values. Only the sender should close a channel, and only once; closing twice panics.
-10. **`sync.Once`**: Runs a function at most once, however many times `Do` is called, from however many goroutines.
-11. **`atomic.Int64`**: A number many goroutines can add to and read without a mutex.
-12. **`rdb.Subscribe(ctx, channel)`** and **`sub.Channel()`**: go-redis's pub/sub. The Go channel delivers `*redis.Message` values; the client reconnects by itself.
-13. **`rdb.GetDel(ctx, key)`**: Redis's `GETDEL`: read a key and delete it in one step, so it can only ever be read once.
-14. **`curl -N`**: Not Go, but you'll use it: no buffering, so a stream prints as it arrives.
+1. **`rdb.Subscribe(ctx, channel)`** and **`sub.Channel()`**: go-redis's pub/sub. The Go channel delivers `*redis.Message` values; the client reconnects by itself.
+2. **`rdb.GetDel(ctx, key)`**: Redis's `GETDEL`: read a key and delete it in one step, so it can only ever be read once.
+3. **`curl -N`**: Not Go, but you'll use it: no buffering, so a stream prints as it arrives.
 
 ## Your project so far
 <!-- bite: 7971834a-4866-4dc6-bd04-c9f3b667905e -->
@@ -275,26 +298,59 @@ mama-put/
 12. **The idempotency middleware on a stream.** It waits for an end that never comes.
 
 ## Check your understanding
-<!-- bite: fbe64af7-bcba-4d5c-939d-5d72b5fd8fde -->
+<!-- bite: 61f2224b-7e34-46d1-ad47-67254db1d093 -->
 
-1. Why SSE and not WebSockets for the kitchen screen?
-2. What would happen to every kitchen screen without `rc.SetWriteDeadline(time.Time{})`, and why is that better than raising the server's `WriteTimeout`?
-3. Why does the handler subscribe to the hub *before* reading the snapshot?
-4. One tablet's Wi-Fi is so bad that it can't take events as fast as they come. What happens to it, and to the other screens?
-5. The kitchen tablet is on server A; Paystack's webhook lands on server B. Follow the event from B to the tablet.
-6. Why can't the stream use the access token like every other route, and why is a ticket in the URL acceptable when a token isn't?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: open id="dc5328cf-c9ae-4bea-aa70-2e1b47939ead" -->
+   The kitchen tablet is on server A; Paystack's webhook lands on server B. Follow the event from B to the tablet.
 
-1. The screen only listens; anything it does (marking an order ready) is an ordinary request. SSE is one-way, is plain HTTP so all our middleware and proxies work, needs nothing beyond the standard library, and `EventSource` reconnects by itself.
-2. The server would end each stream after 30 seconds of writing, so every screen would disconnect, reconnect and disconnect again. Lifting the deadline for the stream's own connection leaves every other route with its 30-second protection; raising it for the whole server would take that protection away from everything.
-3. So nothing falls into the gap. Events from the moment of subscribing wait in the channel while the snapshot is read; anything that happens before the subscription is in the snapshot. The worst case is an event for an order already in the snapshot, which the screen handles by replacing the card.
-4. Its channel fills up (32 waiting events). `Deliver` can't send without waiting, so it takes the `default` branch: it removes and closes that channel. The handler sees the channel closed and ends the stream; the tablet reconnects and gets a fresh snapshot. The other screens never wait for it, because `Deliver` never blocks.
-5. Server B's `Settle` gets `Paid` and publishes `order.paid` to the `kitchen` channel in Redis. Both servers' `Listen` goroutines receive it from their subscriptions; each calls its own hub's `Deliver`. Server A's hub sends it on the tablet's channel; the tablet's handler goroutine receives it in its `select`, writes it with `Send`, and flushes.
-6. Because `EventSource` can't send headers. A token in a URL would be written into logs and history while it's still a 15-minute key to the account. A ticket works only once and only for 30 seconds, so by the time anyone reads it in a log, it's worthless.
+   <details><summary>Answer</summary>
 
-</details>
+   Server B's `Settle` gets `Paid` and publishes `order.paid` to the `kitchen` channel in Redis (on the queue Redis). Both servers' `Listen` goroutines receive it from their subscriptions; each calls its own hub's `Deliver`. Server A's hub sends it on the tablet's channel; the tablet's handler goroutine receives it in its `select`, writes it with `Send`, and flushes. The worker can publish too — anything that can publish reaches every screen.
+
+   </details>
+
+2. <!-- q: open id="5ef23de8-5f7b-4a7c-8a20-619da15b02a3" -->
+   Redis pub/sub forgets everything the moment it is sent. Why does a dropped publish — or a tablet that reconnects — still never lose an order?
+
+   <details><summary>Answer</summary>
+
+   Because the feed is a convenience on top of the truth. Every connection, including every reconnection, starts by subscribing and then reading a snapshot of open paid orders from Postgres, and the screen replaces its cards with the snapshot. A publish lost while Redis restarted is in that snapshot. Same for a publish that failed: the order is paid, the kitchen hears at its next snapshot — which is also why the screen may reconnect on purpose every few minutes.
+
+   </details>
+
+3. <!-- q: open id="2f1b1aa1-163a-4842-b755-0ee82d0b8181" -->
+   Why can't the stream use the access token like every other route, and why is a ticket in the URL acceptable when a token isn't?
+
+   <details><summary>Answer</summary>
+
+   Because `EventSource` can't send headers, and a token in a URL is written into server logs, proxy logs and browser history while it's still a 15-minute key to the account. A ticket works only once and only for 30 seconds (`GETDEL` reads and deletes it in one step), so by the time anyone reads it in a log it's worthless — and `RequirePermission` re-checks the identity it carried, on the stream itself.
+
+   </details>
+
+4. <!-- q: open id="33cb7fb8-d3c5-4e5a-8c6a-63bda2d5dd9f" -->
+   Ada opens a stream for Bayo's order, and for her own. What does each get — and where are the two checks that make it safe?
+
+   <details><summary>Answer</summary>
+
+   Bayo's gets a 404 at ticket time: issuing calls `orders.Service.Get(ctx, actor, id)`, so the ownership check hides other customers' orders as "not found" before any ticket exists. Ada's own stream starts with that order's status as its snapshot, then forwards only events whose ID is her order's (filtered in the handler loop), and the server ends the stream itself when the order is collected. The ticket is both the login and the authorisation, checked before the stream opens.
+
+   </details>
+
+5. <!-- q: mcq id="20dd6ed1-373f-4558-ae01-9cfab6ad835c" -->
+   Which Redis holds the tickets and the pub/sub channel — and why?
+
+   - [ ] The cache Redis: it evicts oldest-first, so tickets clean themselves up
+   - [x] The queue Redis: tickets must not be evicted while they're live, and the kitchen feed shouldn't depend on a Redis that's allowed to go down
+   - [ ] Either; pub/sub messages aren't stored, so it never matters
+   - [ ] A third Redis, one per feature
+
+   <details><summary>Answer</summary>
+
+   The queue one. Pub/sub messages aren't stored, so eviction truly doesn't matter for the channel — but tickets are keys with a job to do for 30 seconds, and an evicted ticket is a screen locked out mid-lunch. The cache Redis is also the one we accept going down without harm; the kitchen feed is not in that category.
+
+   </details>
 
 ## Practice
 <!-- bite: 9f3c857f-c877-47fb-b7ab-b55f52a50100 -->
@@ -305,25 +361,28 @@ mama-put/
 4. Make the kitchen screen reconnect on purpose every 10 minutes (the server can end the stream after 10 minutes, and `EventSource` reconnects), so even a missed publish is fixed by a fresh snapshot within 10 minutes.
 5. Add `GET /v2/admin/streams` for admins, returning `hub.Connected()` for this server.
 
-**Done when** a payment made with lesson 17's signed webhook appears on a `curl -N` kitchen stream within a second; the stream survives longer than 30 seconds (watch the pings); two API servers on different ports both deliver an event published by either; a used ticket gets 401; closing the stream leaves `Connected()` at zero; and `make test` passes.
+**Done when** a payment made with [[backend/frameworks/net-http/05-what-real-products-need/037-payments-and-webhooks-2|Payments and Webhooks 2]]' signed webhook appears on a `curl -N` kitchen stream within a second; the stream survives longer than 30 seconds (watch the pings); two API servers on different ports both deliver an event published by either; a used ticket gets 401; closing the stream leaves `Connected()` at zero; and `make test` passes.
 
 ## Before moving on
 <!-- bite: a4244e59-0f75-476c-b020-0fd9419e6b1d -->
 
 Mama Put API now talks first. The kitchen sees each paid order the moment it lands, on every server, through flaky Wi-Fi, with a snapshot so nothing is ever missed, a heartbeat so proxies leave it alone, and a hub that never lets one slow tablet freeze the rest. Ada can watch her own order cook.
 
-That's the end of Part 4: payments, jobs, caching and real-time updates, the things real products need. Part 5 is about other ways to talk to the same app. The phone team says the menu screen makes four requests to draw one page (dishes, their photos, today's specials, the customer's last order) and asks: could they ask for exactly what the screen needs, in one request? That's GraphQL, the next lesson.
+That's the end of real-time updates — but the kitchen only listens. Ada still can't tell her rider "the gate is on the left", and Tunde can't answer "I'm outside". A conversation needs both directions on one connection: WebSockets, next.
+
+**Next:** [[backend/frameworks/net-http/05-what-real-products-need/050-websockets-1|WebSockets 1: A Chat Between Ada and Her Rider]]. The upgrade checks before `101`, a checked message protocol, messages stored once and numbered, and heartbeats that find dead phones.
 
 ## Related
 <!-- bite: 43e797f9-1c6d-4aca-9e94-7e7f19933641 -->
 
-- [[backend/frameworks/net-http/06-other-ways-to-talk/052-graphql-1|Next: GraphQL]]
-- [[backend/frameworks/express/05-what-real-products-need/047-real-time-1|The same lesson in Express]] — `res.write`, ioredis pub/sub, and `req.on("close")`
+- [[backend/frameworks/net-http/05-what-real-products-need/048-real-time-1|Previous: Real-time Updates 1: A Stream for the Kitchen]]
+- [[backend/frameworks/net-http/05-what-real-products-need/050-websockets-1|Next: WebSockets 1: A Chat Between Ada and Her Rider]]
+- [[backend/frameworks/express/05-what-real-products-need/048-real-time-2|The same lesson in Express]] — `res.write`, ioredis pub/sub, and `req.on("close")`
 - [[backend/frameworks/net-http/02-the-core-backend/004-middleware|Middleware]] — where the status recorder got its `Unwrap`
 
 ## About this lesson
-<!-- bite: be293f68-a012-4b15-aaf8-ae52ae0ca863 -->
+<!-- bite: eabcbb4c-2d55-43f3-b66b-a5057c8cd37b -->
 
-**Level:** Advanced. Lesson 20 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later (`http.ResponseController` needs 1.20), go-redis v9 and Redis 7. Covers polling, SSE and WebSockets, the SSE format, flushing and per-response write deadlines with `ResponseController`, one writer goroutine with `select` over cancellation, events and heartbeats, a hub that drops slow listeners with non-blocking sends, subscribe-then-snapshot, Redis pub/sub across servers, one-use stream tickets with `GETDEL`, and testing streams through a real test server.
-
-Split from the old lesson *Real-time Updates* on 2026-12-10 into 2 parts, without re-checking the content; this is part 2. Earlier parts: [[backend/frameworks/net-http/05-what-real-products-need/048-real-time-1|Real-time Updates 1: A Stream for the Kitchen]].
+- **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, tagged quiz) without running the code again.
+- **Level:** Advanced. Lesson 49, part 2 of 2 on real-time updates, in [[backend/frameworks/net-http/index|net/http]]. Covers Redis pub/sub across servers (published wherever the truth changes, snapshot on every connect), one-use stream tickets with `GETDEL` in the queue Redis, what a long-lived stream does to timeouts and shutdown, and a customer's own-order stream. Written for Go 1.24 or later, go-redis v9 and Redis 7.
+- **History:** split from the old lesson *Real-time Updates* on 2026-12-10 without re-checking; brought to the standard on 2026-12-11. Its Go list's stream and hub items live in [[backend/frameworks/net-http/05-what-real-products-need/048-real-time-1|Real-time Updates 1]] now, and the SSE and slow-screen questions moved there with them.

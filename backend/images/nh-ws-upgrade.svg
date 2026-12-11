@@ -1,0 +1,55 @@
+<svg role="img" width="363pt" height="307pt"
+ viewBox="0.00 0.00 363.00 307.00" xmlns="http://www.w3.org/2000/svg">
+<title>A chat connection in Go: GET /v2/chat?ticket=... is checked before websocket.Accept: Origin (403), then the one-use ticket GETDEL (401, ChatJoin was checked when issued), then Accept answers 101 or refuses; after 101 frames flow both ways and coder/websocket allows concurrent writes</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 289.07)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-289.07 344.98,-289.07 344.98,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M251.6,-271.07C251.6,-271.07 121.25,-271.07 121.25,-271.07 115.25,-271.07 109.25,-265.07 109.25,-259.07 109.25,-259.07 109.25,-245.99 109.25,-245.99 109.25,-239.99 115.25,-233.99 121.25,-233.99 121.25,-233.99 251.6,-233.99 251.6,-233.99 257.6,-233.99 263.6,-239.99 263.6,-245.99 263.6,-245.99 263.6,-259.07 263.6,-259.07 263.6,-265.07 257.6,-271.07 251.6,-271.07"/>
+<text xml:space="preserve" text-anchor="middle" x="186.43" y="-253.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /v2/chat?ticket=...</text>
+<text xml:space="preserve" text-anchor="middle" x="186.43" y="-240.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Upgrade: websocket</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M244.85,-200.99C244.85,-200.99 128,-200.99 128,-200.99 122,-200.99 116,-194.99 116,-188.99 116,-188.99 116,-175.91 116,-175.91 116,-169.91 122,-163.91 128,-163.91 128,-163.91 244.85,-163.91 244.85,-163.91 250.85,-163.91 256.85,-169.91 256.85,-175.91 256.85,-175.91 256.85,-188.99 256.85,-188.99 256.85,-194.99 250.85,-200.99 244.85,-200.99"/>
+<text xml:space="preserve" text-anchor="middle" x="186.43" y="-183.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. Origin: same host</text>
+<text xml:space="preserve" text-anchor="middle" x="186.43" y="-170.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">or allow&#45;listed?</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M186.43,-233.64C186.43,-226.66 186.43,-218.5 186.43,-210.81"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="189.23,-210.97 186.43,-202.97 183.63,-210.97 189.23,-210.97"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M196.73,-130.91C196.73,-130.91 34.12,-130.91 34.12,-130.91 28.12,-130.91 22.13,-124.91 22.13,-118.91 22.13,-118.91 22.13,-105.83 22.13,-105.83 22.13,-99.83 28.13,-93.83 34.13,-93.83 34.13,-93.83 196.73,-93.83 196.73,-93.83 202.73,-93.83 208.73,-99.83 208.73,-105.83 208.73,-105.83 208.73,-118.91 208.73,-118.91 208.73,-124.91 202.73,-130.91 196.73,-130.91"/>
+<text xml:space="preserve" text-anchor="middle" x="115.43" y="-113.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. ticket: Redeem (GETDEL)</text>
+<text xml:space="preserve" text-anchor="middle" x="115.43" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">30 s, once</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M167.77,-163.56C159.6,-155.73 149.88,-146.41 141.05,-137.94"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="143.01,-135.94 135.29,-132.42 139.13,-139.98 143.01,-135.94"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M314.98,-43.83C314.98,-43.83 201.88,-43.83 201.88,-43.83 195.88,-43.83 189.88,-37.83 189.88,-31.83 189.88,-31.83 189.88,-18.75 189.88,-18.75 189.88,-12.75 195.88,-6.75 201.88,-6.75 201.88,-6.75 314.98,-6.75 314.98,-6.75 320.98,-6.75 326.98,-12.75 326.98,-18.75 326.98,-18.75 326.98,-31.83 326.98,-31.83 326.98,-37.83 320.98,-43.83 314.98,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="258.43" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">403 / 401 written</text>
+<text xml:space="preserve" text-anchor="middle" x="258.43" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">before any upgrade</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M200.63,-163.47C207.54,-154.13 215.59,-142.31 221.43,-130.91 234.34,-105.66 244.64,-74.85 251.06,-53.23"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="253.69,-54.2 253.23,-45.74 248.31,-52.64 253.69,-54.2"/>
+<text xml:space="preserve" text-anchor="middle" x="245.98" y="-107.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">403</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M152.85,-50.58C152.85,-50.58 12,-50.58 12,-50.58 6,-50.58 0,-44.58 0,-38.58 0,-38.58 0,-12 0,-12 0,-6 6,0 12,0 12,0 152.85,0 152.85,0 158.85,0 164.85,-6 164.85,-12 164.85,-12 164.85,-38.58 164.85,-38.58 164.85,-44.58 158.85,-50.58 152.85,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="82.43" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">websocket.Accept</text>
+<text xml:space="preserve" text-anchor="middle" x="82.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">101 Switching Protocols</text>
+<text xml:space="preserve" text-anchor="middle" x="82.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">frames both ways</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M108.43,-93.33C104.63,-83.53 99.81,-71.11 95.35,-59.62"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="98.09,-58.94 92.59,-52.5 92.87,-60.97 98.09,-58.94"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M145.75,-93.33C167.46,-80.41 196.85,-62.93 220.17,-49.05"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="221.4,-51.58 226.84,-45.08 218.53,-46.77 221.4,-51.58"/>
+<text xml:space="preserve" text-anchor="middle" x="195.93" y="-67.38" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">401</text>
+</g>
+</g>
+</svg>

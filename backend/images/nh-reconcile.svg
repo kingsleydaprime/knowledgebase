@@ -1,0 +1,66 @@
+<svg role="img" width="742pt" height="156pt"
+ viewBox="0.00 0.00 742.00 156.00" xmlns="http://www.w3.org/2000/svg">
+<title>Reconciling 9 December: Paystack lists mp-41 to mp-44; mp-41 and mp-42 match; mp-43 was paid but is still started here (missed webhook, settled by the job through Settle); mp-44 collected 200,000 kobo where we asked 250,000 (a person is told); mp-45 is paid here but Paystack has no record (ours only, the most serious line)</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 137.66)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-137.66 723.85,-137.66 723.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M292.73,-119.66C292.73,-119.66 103.12,-119.66 103.12,-119.66 97.12,-119.66 91.13,-113.66 91.13,-107.66 91.13,-107.66 91.13,-81.08 91.13,-81.08 91.13,-75.08 97.13,-69.08 103.13,-69.08 103.13,-69.08 292.73,-69.08 292.73,-69.08 298.73,-69.08 304.73,-75.08 304.73,-81.08 304.73,-81.08 304.73,-107.66 304.73,-107.66 304.73,-113.66 298.73,-119.66 292.73,-119.66"/>
+<text xml:space="preserve" text-anchor="middle" x="197.93" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Paystack, 9 Dec (Lagos)</text>
+<text xml:space="preserve" text-anchor="middle" x="197.93" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mp&#45;41 300,000 &#45; mp&#45;42 150,000</text>
+<text xml:space="preserve" text-anchor="middle" x="197.93" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mp&#45;43 450,000 &#45; mp&#45;44 200,000</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M149.85,-36.54C149.85,-36.54 12,-36.54 12,-36.54 6,-36.54 0,-30.54 0,-24.54 0,-24.54 0,-12.54 0,-12.54 0,-6.54 6,-0.54 12,-0.54 12,-0.54 149.85,-0.54 149.85,-0.54 155.85,-0.54 161.85,-6.54 161.85,-12.54 161.85,-12.54 161.85,-24.54 161.85,-24.54 161.85,-30.54 155.85,-36.54 149.85,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="80.93" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">matched: mp&#45;41, mp&#45;42</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M158.64,-68.58C145.12,-60.05 130.05,-50.54 116.81,-42.19"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="118.37,-39.86 110.11,-37.96 115.39,-44.6 118.37,-39.86"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M341.48,-37.08C341.48,-37.08 198.38,-37.08 198.38,-37.08 192.38,-37.08 186.38,-31.08 186.38,-25.08 186.38,-25.08 186.38,-12 186.38,-12 186.38,-6 192.38,0 198.38,0 198.38,0 341.48,0 341.48,0 347.48,0 353.48,-6 353.48,-12 353.48,-12 353.48,-25.08 353.48,-25.08 353.48,-31.08 347.48,-37.08 341.48,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="269.93" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">missed webhook: mp&#45;43</text>
+<text xml:space="preserve" text-anchor="middle" x="269.93" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Settle now, automatically</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M221.9,-68.79C229.7,-60.79 238.35,-51.92 246.13,-43.94"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="247.79,-46.25 251.37,-38.56 243.78,-42.34 247.79,-46.25"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M536.98,-37.08C536.98,-37.08 390.88,-37.08 390.88,-37.08 384.88,-37.08 378.88,-31.08 378.88,-25.08 378.88,-25.08 378.88,-12 378.88,-12 378.88,-6 384.88,0 390.88,0 390.88,0 536.98,0 536.98,0 542.98,0 548.98,-6 548.98,-12 548.98,-12 548.98,-25.08 548.98,-25.08 548.98,-31.08 542.98,-37.08 536.98,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="463.93" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">amount mismatch: mp&#45;44</text>
+<text xml:space="preserve" text-anchor="middle" x="463.93" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a person looks</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M287.61,-68.48C320.83,-59.26 358.11,-48.91 389.8,-40.11"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="390.16,-42.92 397.12,-38.08 388.66,-37.52 390.16,-42.92"/>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M586.48,-119.66C586.48,-119.66 341.38,-119.66 341.38,-119.66 335.38,-119.66 329.38,-113.66 329.38,-107.66 329.38,-107.66 329.38,-81.08 329.38,-81.08 329.38,-75.08 335.38,-69.08 341.38,-69.08 341.38,-69.08 586.48,-69.08 586.48,-69.08 592.48,-69.08 598.48,-75.08 598.48,-81.08 598.48,-81.08 598.48,-107.66 598.48,-107.66 598.48,-113.66 592.48,-119.66 586.48,-119.66"/>
+<text xml:space="preserve" text-anchor="middle" x="463.93" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Mama Put (Go), 9 Dec</text>
+<text xml:space="preserve" text-anchor="middle" x="463.93" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mp&#45;41, mp&#45;42 succeeded &#45; mp&#45;43 started</text>
+<text xml:space="preserve" text-anchor="middle" x="463.93" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mp&#45;44 asked 250,000 &#45; mp&#45;45 succeeded</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M334.79,-68.48C281.24,-58.15 220.38,-46.42 171.67,-37.03"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="172.29,-34.3 163.9,-35.54 171.23,-39.8 172.29,-34.3"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M398.52,-68.48C375.11,-59.57 348.95,-49.62 326.37,-41.02"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="327.47,-38.44 319,-38.22 325.48,-43.68 327.47,-38.44"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M463.93,-68.79C463.93,-61.75 463.93,-54.04 463.93,-46.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="466.73,-46.99 463.93,-38.99 461.13,-46.99 466.73,-46.99"/>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M693.85,-37.08C693.85,-37.08 586,-37.08 586,-37.08 580,-37.08 574,-31.08 574,-25.08 574,-25.08 574,-12 574,-12 574,-6 580,0 586,0 586,0 693.85,0 693.85,0 699.85,0 705.85,-6 705.85,-12 705.85,-12 705.85,-25.08 705.85,-25.08 705.85,-31.08 699.85,-37.08 693.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="639.92" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ours only: mp&#45;45</text>
+<text xml:space="preserve" text-anchor="middle" x="639.92" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">re&#45;verify, then alert</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M523.02,-68.58C544.08,-59.75 567.62,-49.87 588.03,-41.31"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="588.88,-43.99 595.17,-38.31 586.71,-38.83 588.88,-43.99"/>
+</g>
+</g>
+</svg>
