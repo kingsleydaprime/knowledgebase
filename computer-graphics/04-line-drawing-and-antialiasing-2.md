@@ -109,7 +109,7 @@ Half a pixel comes after $0.5 \div 1/300 = 150$ steps. From there on, pixels sta
 
 Orange starts one row above blue and ends two rows above it. The rounding went up, so the drift goes up.
 
-![The last 12 steps of the line (0,0) to (600,400). Blue pixels follow the red true line and end on (600, 400). Orange DDA pixels with the increment kept as 0.67 sit above them and end at (600, 402), 2 rows too high.](images/dda-drift-0-0-to-600-400.svg)
+![The last 12 steps of the line (0,0) to (600,400). Blue pixels follow the red true line and end on (600, 400). Orange DDA pixels with the increment kept as 0.67 sit above them and end at (600, 402), 2 rows too high. A dark orange line shows the line DDA really follows, and a dotted line between the two ends is labelled error Δy = 2.](images/dda-drift-0-0-to-600-400.svg)
 
 ## Drift example 3: a falling line, (0, 1000) to (900, 500)
 <!-- bite: da643efe-5e05-4d4d-8c67-a4b851fb0002 -->
@@ -126,7 +126,7 @@ Half a pixel comes after $0.5 \div 1/225 = 112.5$ steps, so from step 113. **Kee
 
 The line falls from left to right, and orange falls faster than blue. By the last column it is 4 rows under the true end.
 
-![The last 12 steps of the falling line (0,1000) to (900,500). Blue pixels follow the red true line and end on (900, 500). Orange DDA pixels with the increment kept as minus 0.56 sit below them and end at (900, 496), 4 rows too low.](images/dda-drift-0-1000-to-900-500.svg)
+![The last 12 steps of the falling line (0,1000) to (900,500). Blue pixels follow the red true line and end on (900, 500). Orange DDA pixels with the increment kept as minus 0.56 sit below them and end at (900, 496), 4 rows too low. A dark orange line shows the line DDA really follows, and a dotted line between the two ends is labelled error Δy = −4.](images/dda-drift-0-1000-to-900-500.svg)
 
 ## Drift example 4: a steep line, (0, 0) to (1500, 3500)
 <!-- bite: ceb85c9d-38af-4e12-b8ee-c3bd6d3decfd -->
@@ -145,7 +145,7 @@ A line this long fits on an 8K screen (7680 × 4320).
 
 Here the picture runs up the screen. Blue hugs the red line, and orange leans further right with every row.
 
-![The last 12 steps of the steep line (0,0) to (1500,3500). Blue pixels follow the red true line and end on (1500, 3500). Orange DDA pixels with the x increment kept as 0.43 sit to the right and end at (1505, 3500), 5 columns too far right.](images/dda-drift-0-0-to-1500-3500.svg)
+![The last 12 steps of the steep line (0,0) to (1500,3500). Blue pixels follow the red true line and end on (1500, 3500). Orange DDA pixels with the x increment kept as 0.43 sit to the right and end at (1505, 3500), 5 columns too far right. A dark orange line shows the line DDA really follows, and a dotted line between the two ends is labelled error Δx = 5.](images/dda-drift-0-0-to-1500-3500.svg)
 
 ## Drift example 5: how many decimals are enough?
 <!-- bite: d48df524-dc14-4c15-8cb7-22f1b2e36522 -->

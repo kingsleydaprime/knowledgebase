@@ -109,7 +109,8 @@ def drift_end_picture(x1, y1, x2, y2, xinc, yinc, want_end, off, name, last=12):
     c0, c1 = min(p[0] for p in tail) - 1, max(p[0] for p in tail) + 1
     r0, r1 = min(p[1] for p in tail) - 1, max(p[1] for p in tail) + 1
     ncol, nrow, cell = c1 - c0 + 1, r1 - r0 + 1, 26
-    W, H = 110 + ncol * cell + 40, 40 + nrow * cell + 80
+    side = 40 if abs(x2 - x1) < abs(y2 - y1) else 130   # room on the right for a vertical gap's label
+    W, H = 110 + ncol * cell + side, 40 + nrow * cell + 100
     s = Svg(W, H, f'The last {last} steps of the line ({x1}, {y1}) to ({x2}, {y2}): the correct pixels end on '
                   f'({x2}, {y2}); DDA with the increments kept to 2 decimals ends at {want_end}, {off}')
     g = PixelGrid(s, ncol, nrow, cell, left=110, top=20)
@@ -133,11 +134,45 @@ def drift_end_picture(x1, y1, x2, y2, xinc, yinc, want_end, off, name, last=12):
         at = lambda y: (x1 + Fraction(dx, dy) * (y - y1) - c0, y - r0)
         a, b = at(r0 - Fraction(1, 2)), at(r1 + Fraction(1, 2))
     g.true_line(float(a[0]), float(a[1]), float(b[0]), float(b[1]))
+    # the line DDA really follows: start + k * stored increments, across the same window
+    steps = max(abs(dx), abs(dy))
+    if abs(dx) >= abs(dy):
+        k_at = lambda x: (x - x1) / xinc
+        ka, kb = k_at(c0 - Fraction(1, 2)), k_at(c1 + Fraction(1, 2))
+    else:
+        k_at = lambda y: (y - y1) / yinc
+        ka, kb = k_at(r0 - Fraction(1, 2)), k_at(r1 + Fraction(1, 2))
+    walk = lambda k: (x1 + k * xinc - c0, y1 + k * yinc - r0)
+    (ax, ay), (bx, by) = walk(ka), walk(kb)
+    DDA_LINE = '#b45309'
+    s.line(g.px(float(ax)), g.py(float(ay)), g.px(float(bx)), g.py(float(by)), DDA_LINE, 2)
+    # the gap at the last step: true end to where DDA's line has got to
+    ex, ey = walk(steps)
+    tx, ty = x2 - c0, y2 - r0
+    assert (half_up(ex + c0), half_up(ey + r0)) == want_end
+    s.line(g.px(tx), g.py(ty), g.px(float(ex)), g.py(float(ey)), INK, 2, dash='3 3')
+    s.circle(g.px(tx), g.py(ty), 3.5, TRUE)
+    s.circle(g.px(float(ex)), g.py(float(ey)), 3.5, DDA_LINE)
+    ddx, ddy = want_end[0] - x2, want_end[1] - y2
+    gap = (f'error Δx = {ddx}' if ddx else f'error Δy = {ddy}').replace('-', '−')
+    mx, my = (g.px(tx) + g.px(float(ex))) / 2, (g.py(ty) + g.py(float(ey))) / 2
+    if ddx:   # horizontal gap: label above it
+        lx, ly_, anchor = mx, my - 10, 'middle'
+    else:     # vertical gap: label just outside the grid, on the right, with a pointer
+        lx, ly_, anchor = g.left + ncol * cell + 8, my + 4, 'start'
+        s.line(g.px(tx) + 4, my, lx - 2, my, INK, 1)
+    tw = 7 * len(gap)
+    bx0 = lx - tw / 2 if anchor == 'middle' else lx
+    s.rect(bx0 - 3, ly_ - 12, tw + 6, 16, 'white', opacity=0.9)
+    s.text(lx, ly_, gap, 12, INK, anchor=anchor, weight='bold')
     ly = g.top + nrow * cell + 38
     s.rect(20, ly - 11, 14, 14, PIX)
     s.text(40, ly, f'correct: ends on ({x2}, {y2})', 11, anchor='start')
     s.rect(20, ly + 9, 14, 14, ORANGE)
     s.text(40, ly + 20, f'DDA, 2 decimals: ends at {want_end}, {off}', 11, anchor='start', weight='bold')
+    s.line(18, ly + 36, 36, ly + 36, DDA_LINE, 2)
+    s.text(40, ly + 40, "dark orange line: the line DDA really follows; dotted: the gap at the end", 11,
+           anchor='start')
     s.save(name, OUT)
 
 
