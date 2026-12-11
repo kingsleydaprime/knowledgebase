@@ -12,7 +12,7 @@ A circle has to be drawn on the pixel grid with whole numbers, just like a line.
 You can trace a Bresenham line table ([[computer-graphics/05-line-drawing-and-antialiasing-3|note 05]]), you know the midpoint test ([[computer-graphics/07-line-drawing-and-antialiasing-5|note 07]]), and you know $x^2 + y^2 = r^2$ is a circle.
 
 **After this note you will be able to:**
-1. Use eight-way symmetry to draw a full circle from one octant.
+1. Use eight-way symmetry to draw a full circle from one octant, at any centre.
 2. Trace the midpoint circle algorithm by hand and derive its update rules.
 3. Trace Bresenham's circle algorithm and say how it differs from the midpoint one.
 4. Say why an ellipse needs two regions and only has four-way symmetry.
@@ -131,6 +131,79 @@ $p_0 = -12$.
 
 The octant ends at $(9, 9)$ on the diagonal.
 
+## Midpoint circle worked: r = 6, centre at (8, 7)
+<!-- bite: 0afe1f16-e8dd-4e17-bfd7-2f6d0bd167f7 -->
+
+Most circles on a screen are not centred at $(0, 0)$. Draw the circle of radius 6 centred at $(8, 7)$.
+
+**Formula.** Run the algorithm as if the centre were $(0, 0)$, then add the centre to each of the eight mirrors: $(x_c \pm x,\ y_c \pm y)$ and $(x_c \pm y,\ y_c \pm x)$.
+
+**Knowns:** $r = 6$, $(x_c, y_c) = (8, 7)$, $p_0 = 1 - 6 = -5$. **Unknowns:** the octant $= ?$, then its screen pixels $= ?$
+
+| k | $p_k$ | Choice | Next $(x, y)$ | $p_{k+1}$ |
+|---|---|---|---|---|
+| start | | | (0, 6) | |
+| 0 | −5 | E | (1, 6) | −5 + 2(1) + 1 = −2 |
+| 1 | −2 | E | (2, 6) | −2 + 2(2) + 1 = 3 |
+| 2 | 3 | $\mathrm{SE}$ | (3, 5) | 3 + 2(3) + 1 − 2(5) = 0 |
+| 3 | 0 | $\mathrm{SE}$ | (4, 4) | 0 + 2(4) + 1 − 2(4) = 1 |
+
+**Stop at $(4, 4)$ because $x = y$.** The octant is $(0,6), (1,6), (2,6), (3,5), (4,4)$, still around $(0, 0)$. Next it moves to the screen.
+
+## Moving the octant to the centre (8, 7)
+<!-- bite: ed39b391-db0d-4e37-b931-15ed4132ea6e -->
+
+Each octant point gives eight screen pixels: swap and negate it, then add the centre $(8, 7)$. For $(3, 5)$:
+
+| Mirror | $(x_c + x, y_c + y)$ | $(x_c - x, y_c + y)$ | $(x_c + x, y_c - y)$ | $(x_c - x, y_c - y)$ |
+|---|---|---|---|---|
+| Pixel | (11, 12) | (5, 12) | (11, 2) | (5, 2) |
+| **Mirror** | $(x_c + y, y_c + x)$ | $(x_c - y, y_c + x)$ | $(x_c + y, y_c - x)$ | $(x_c - y, y_c - x)$ |
+| **Pixel** | (13, 10) | (3, 10) | (13, 4) | (3, 4) |
+
+Do the same for the other four octant points. The whole circle is 32 pixels: $5 \times 8 = 40$, less the copies that land on each other at $(0, 6)$ and $(4, 4)$.
+
+## Seeing the circle moved to its centre
+<!-- bite: 0a4e6e0a-4bf6-4984-a802-4e1c718be0df -->
+
+The dark pixels are the octant, shifted up and right by $(8, 7)$. The orange outlines are the eight pixels that come from the single point $(3, 5)$: one in each octant, all the same distance from the green centre.
+
+![Midpoint circle of radius 6 centred at (8, 7): 32 pixels around a red true circle. Dark: the octant (0,6) (1,6) (2,6) (3,5) (4,4) moved to the centre. Orange outlines: the eight copies of (3, 5) at (11,12), (5,12), (11,2), (5,2), (13,10), (3,10), (13,4) and (3,4).](images/midpoint-circle-r6-centre-8-7.svg)
+
+## Midpoint circle worked: r = 9, ties and the last step
+<!-- bite: a8315580-1875-4aaa-a0f3-f125674a0c0d -->
+
+Two things can surprise you on a circle of radius 9: $p$ lands exactly on 0, and the last step crosses the 45° line.
+
+**Formula.** $p_0 = 1 - r$. $p < 0$: E, $p \mathrel{+}= 2x_{k+1} + 1$. $p \ge 0$: $\mathrm{SE}$, $p \mathrel{+}= 2x_{k+1} + 1 - 2y_{k+1}$.
+
+**Knowns:** $r = 9$, $p_0 = 1 - 9 = -8$. **Unknown:** the octant $= ?$
+
+| k | $p_k$ | Choice | Next $(x, y)$ | $p_{k+1}$ |
+|---|---|---|---|---|
+| start | | | (0, 9) | |
+| 0 | −8 | E | (1, 9) | −8 + 2(1) + 1 = −5 |
+| 1 | −5 | E | (2, 9) | −5 + 2(2) + 1 = 0 |
+| 2 | 0 | $\mathrm{SE}$ | (3, 8) | 0 + 2(3) + 1 − 2(8) = −9 |
+| 3 | −9 | E | (4, 8) | −9 + 2(4) + 1 = 0 |
+| 4 | 0 | $\mathrm{SE}$ | (5, 7) | 0 + 2(5) + 1 − 2(7) = −3 |
+| 5 | −3 | E | (6, 7) | −3 + 2(6) + 1 = 10 |
+| 6 | 10 | $\mathrm{SE}$ | (7, 6) | |
+
+## The two ties and the last step, r = 9
+<!-- bite: e44682c2-de62-4a9a-b3c0-27cd04d2a9f9 -->
+
+**The ties.** At $k = 2$ and $k = 4$, $p = 0$: the midpoint sits exactly on the circle. The rule says $p \ge 0$ means $\mathrm{SE}$, so $y$ drops both times.
+
+**The last step.** $(6, 7)$ still has $x < y$, so the loop runs once more and lands on $(7, 6)$, where $x > y$. That is $(6, 7)$ with its coordinates swapped, so eight-way symmetry already gives it. The octant is the 7 pixels from $(0, 9)$ to $(6, 7)$.
+
+## Seeing the ties and the last step
+<!-- bite: 2d7f249f-76b0-48d1-999a-eafef23093db -->
+
+The value under each pixel is its $p$, the one that picks the next pixel. Orange values are 0 or more, and the pixel after each one has dropped a row. The grey outline is $(7, 6)$: past the dashed 45° line, so it adds nothing new.
+
+![Midpoint circle of radius 9: the octant (0,9) (1,9) (2,9) (3,8) (4,8) (5,7) (6,7) along a red quarter circle, with p = −8, −5, 0, −9, 0, −3, 10 under the pixels. p = 0 at (2,9) and (4,8) counts as zero or more, so y drops. The last step lands on (7,6), past the dashed 45 degree line, drawn as a grey outline because it is (6,7) swapped.](images/midpoint-circle-r9.svg)
+
 ## Midpoint circle: runnable check
 <!-- bite: 54d410f1-ab79-4555-b744-62b3cf643eec -->
 
@@ -184,6 +257,37 @@ For $r = 10$ it gives the same octant as the midpoint algorithm — and it does 
 
 The same step with Bresenham's decision. E is outside the circle by 16 and SE is inside by 3, so $d = 16 + (-3) = 13 \ge 0$ and SE is plotted: the same pixel the midpoint test chose. From $d_0 = 3 - 20 = -17$ the values run $-17, -11, -1, 13$.
 
+## Bresenham circle worked: r = 7
+<!-- bite: 0ab4f448-c99a-4085-989b-7dde263e7c5b -->
+
+**Formula.** $d_0 = 3 - 2r$. With $(x, y)$ the pixel just plotted: $d < 0$, go to $(x + 1, y)$ and $d \mathrel{+}= 4x + 6$; $d \ge 0$, go to $(x + 1, y - 1)$ and $d \mathrel{+}= 4(x - y) + 10$.
+
+**Knowns:** $r = 7$, $d_0 = 3 - 2(7) = -11$. **Unknown:** the octant $= ?$
+
+| Plotted $(x, y)$ | $d$ | Choice | Next $(x, y)$ | New $d$ |
+|---|---|---|---|---|
+| (0, 7) | −11 | E | (1, 7) | −11 + 4(0) + 6 = −5 |
+| (1, 7) | −5 | E | (2, 7) | −5 + 4(1) + 6 = 5 |
+| (2, 7) | 5 | $\mathrm{SE}$ | (3, 6) | 5 + 4(2 − 7) + 10 = −5 |
+| (3, 6) | −5 | E | (4, 6) | −5 + 4(3) + 6 = 13 |
+| (4, 6) | 13 | $\mathrm{SE}$ | (5, 5) | 13 + 4(4 − 6) + 10 = 15 |
+
+**Stop at $(5, 5)$ because $x = y$.** Octant: $(0,7), (1,7), (2,7), (3,6), (4,6), (5,5)$.
+
+## Bresenham against midpoint, r = 7
+<!-- bite: fa71e64f-5222-47e2-b959-65535ef0f356 -->
+
+The midpoint algorithm gives the same six pixels from $p = -6, -3, 2, -3, 6$: different numbers, same signs, same choices.
+
+**Watch the $x$ and $y$ in the update.** Bresenham's update uses the pixel *before* the move (the row's first column). The midpoint update uses the pixel *after* it. Mixing them up is the usual exam slip.
+
+## Seeing Bresenham's circle, r = 7
+<!-- bite: b074f37d-010f-4378-9581-2ea8a43a62cc -->
+
+Each value under a pixel is the $d$ worked out there. Negative (black) keeps the next pixel on the same row; zero or more (orange) drops it a row, and that dropped pixel has an orange outline.
+
+![Bresenham circle of radius 7: the octant (0,7) (1,7) (2,7) (3,6) (4,6) (5,5) along a red quarter circle, ending on the dashed 45 degree line. Under each pixel its d: −11, −5, 5, −5, 13, 15. Negative: stay on the row. Zero or more: drop a row.](images/bresenham-circle-r7.svg)
+
 ## 5. Ellipses
 <!-- bite: b669d4c4-4538-47a3-9e89-ab9d09aaf8de -->
 
@@ -195,6 +299,9 @@ The same step with Bresenham's decision. E is outside the circle by 16 and SE is
 1. **Stopping the octant at the wrong place.** Stop when $x \ge y$; going further duplicates the next octant.
 2. **Using $p_0 = 5/4 - r$ with integers.** Use $1 - r$.
 3. **Mixing the two start values.** The midpoint algorithm starts at $p_0 = 1 - r$; Bresenham's starts at $d_0 = 3 - 2r$. Their updates differ too.
+4. **Treating $p = 0$ as E.** Zero means the midpoint is exactly on the circle, and the rule is $p \ge 0 \Rightarrow \mathrm{SE}$. So $y$ drops.
+5. **Starting at the centre's coordinates.** Run the octant around $(0, 0)$ with $p_0 = 1 - r$, and add $(x_c, y_c)$ only when you plot. The decision values never see the centre.
+6. **Keeping a pixel past the diagonal as new.** If the last step lands where $x > y$, like $(7, 6)$ for $r = 9$, it is the previous pixel swapped. It is already one of the mirrors.
 
 ## Check your understanding
 <!-- bite: 43261169-5806-40b0-906a-3892993bd3d6 -->
@@ -273,6 +380,33 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+5. <!-- q: exact id="51e143a4" answer="6" accept="six" -->
+   Midpoint circle with r = 7, centre at the origin, p₀ = 1 − r. What is y for the pixel the algorithm computes at x = 4?
+
+   <details><summary>Answer</summary>
+
+   6. p₀ = −6. x = 1: p < 0, so E, y = 7, p = −6 + 2(1) + 1 = −3. x = 2: E, y = 7, p = −3 + 5 = 2. x = 3: p ≥ 0, so SE, y = 6, p = 2 + 2(3) + 1 − 2(6) = −3. x = 4: p < 0, so E, y stays 6. Pixel (4, 6).
+
+   </details>
+
+6. <!-- q: gap id="a6f87d07" answers="-9|−9;-3|−3;7" -->
+   Bresenham's circle algorithm with r = 6 starts at (0, 6) with d₀ = 3 − 2r. Each step uses the pixel just plotted: d < 0 adds 4x + 6, d ≥ 0 adds 4(x − y) + 10. Fill in the gaps: d₀ = ___, the d at (1, 6) is ___, and the d at (2, 6) is ___.
+
+   <details><summary>Answer</summary>
+
+   d₀ = 3 − 12 = −9. It is negative, so the next pixel is (1, 6) and d = −9 + 4(0) + 6 = −3. Still negative, so the next pixel is (2, 6) and d = −3 + 4(1) + 6 = 7. Now d ≥ 0, so the pixel after that drops to (3, 5).
+
+   </details>
+
+7. <!-- q: gap id="2d4100f6" answers="13;12" -->
+   A circle is centred at (20, 15). Its octant, computed around the origin, contains the point (3, 7). Fill in the gaps for the mirror that swaps the coordinates and subtracts both from the centre, (20 − y, 15 − x): x = ___, y = ___.
+
+   <details><summary>Answer</summary>
+
+   x = 20 − 7 = 13 and y = 15 − 3 = 12, so the pixel is (13, 12). This mirror swaps the coordinates and negates both, then adds the centre.
+
+   </details>
+
 ## Practice — independent task
 <!-- bite: 1d617cf2-adce-4aff-a84a-295ac5166cac -->
 
@@ -291,6 +425,8 @@ You can draw a whole circle from one octant, trace the midpoint and Bresenham ci
 ## About this lesson
 <!-- bite: 8d913885-f60c-4db7-a21c-ba9f06c0f775 -->
 
-**Level:** Intermediate. **Covers:** Drawing circles with integers only: eight-way symmetry, the midpoint and Bresenham circle algorithms, and ellipses.
+**Level:** Intermediate. **Covers:** Drawing circles with integers only: eight-way symmetry, the midpoint and Bresenham circle algorithms, and ellipses. Worked: the midpoint octant for r = 10, 13, 9 (two p = 0 ties and a last step past the diagonal) and an off-centre r = 6 circle at (8, 7) mirrored to the screen; Bresenham's octant for r = 7 with every d.
+
+**Checked:** the three newer worked examples are asserted step by step (every p or d, the eight mirrors of (3, 5), the 32-pixel count, every pixel within half a pixel of the circle, and Bresenham and midpoint agreeing for r = 7) before their pictures are drawn by `scripts/diagrams/cg_more_examples.py`. The quiz answers were checked with the same code.
 
 Part 1 of the course. Builds on the midpoint idea from [[computer-graphics/07-line-drawing-and-antialiasing-5|note 07]]. Polygon filling, which used to share this lesson, is now [[computer-graphics/10-polygon-filling|the next one]].

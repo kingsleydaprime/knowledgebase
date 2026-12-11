@@ -14,7 +14,7 @@ from fractions import Fraction
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import math  # noqa: E402
-from svgkit import ACCENT, GRID, INK, PIX, TRUE, Svg  # noqa: E402
+from svgkit import ACCENT, GRID, INK, PIX, PIX2, TRUE, Svg  # noqa: E402
 from computer_graphics import (ORANGE, OUT, PixelGrid, bresenham, bresenham_trace, bresenham_with_p,  # noqa: E402
                                dda_points, half_up, outline)
 
@@ -450,6 +450,134 @@ def antialiasing_lesson_08():
     wu_picture()
 
 
+def midpoint_circle_trace(r):
+    """The midpoint circle loop exactly as lesson 09 states it, keeping every step:
+    [(x, y, p)] where p is the decision value at that pixel (it picks the next one).
+    The last step may land past the diagonal (x > y); it is kept so the lesson can show it."""
+    x, y, p = 0, r, 1 - r
+    out = [(x, y, p)]
+    while x < y:
+        x += 1
+        if p < 0:
+            p += 2 * x + 1
+        else:
+            y -= 1
+            p += 2 * (x - y) + 1
+        out.append((x, y, p))
+    return out
+
+
+def bresenham_circle_trace(r):
+    """Bresenham's circle loop as lesson 09 states it: d0 = 3 - 2r, updates use the pixel just plotted."""
+    x, y, d = 0, r, 3 - 2 * r
+    out = [(x, y, d)]
+    while x < y:
+        if d < 0:
+            d += 4 * x + 6
+        else:
+            d += 4 * (x - y) + 10
+            y -= 1
+        x += 1
+        out.append((x, y, d))
+    return out
+
+
+def circle_arc(s, g, xc, yc, r, a0=0, a1=360):
+    """The true circle (or an arc of it, angles in degrees) in red, as a fine polyline."""
+    n = max(8, int((a1 - a0) / 2))
+    pts = [(xc + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)),
+            yc + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+    d = 'M ' + ' L '.join(f'{g.px(x):.1f} {g.py(y):.1f}' for x, y in pts)
+    s.path(d, TRUE, 1.5)
+
+
+def circle_octant_picture(r, trace, label, want, name, cell, title, footer):
+    """One octant with its decision value under each column. Orange outline: y dropped (SE).
+    A last pixel past the diagonal is drawn as a grey outline: it is a mirror, not a new pixel."""
+    pts = [(x, y) for x, y, _ in trace]
+    vals = [v for *_, v in trace]
+    assert list(zip(pts, vals)) == want, list(zip(pts, vals))
+    # the octant really is the circle: every pixel is within half a pixel of it
+    assert all(abs(math.hypot(x, y) - r) < 0.5 for x, y in pts), pts
+    n = r + 2
+    left = 60
+    s = Svg(left + n * cell + 30, 15 + n * cell + 80, title)
+    g = PixelGrid(s, n, n, cell, left=left, top=15)
+    g.draw()
+    s.line(g.px(0), g.py(0), g.px(n - 1), g.py(n - 1), GRID, 1.5, '5 4')     # the 45 degree line x = y
+    for i, (x, y) in enumerate(pts):
+        if x > y:
+            outline(g, x, y, GRID)
+            continue
+        g.pixel(x, y)
+        if i > 0 and y < pts[i - 1][1]:
+            outline(g, x, y)
+    circle_arc(s, g, 0, 0, r, 0, 90)
+    yy = g.top + n * cell + 36
+    s.text(left - 8, yy, label, 11, INK, 'end', 'bold')
+    for (x, y), v in zip(pts, vals):
+        if x <= y:
+            s.text(g.px(x), yy, minus(v), 11, ORANGE if v >= 0 else INK, weight='bold')
+    s.text(s.w / 2, s.h - 10, footer, 11)
+    s.save(name, OUT)
+
+
+def circle_off_centre():
+    """Example 4: midpoint circle r = 6 about (8, 7). Octant at the origin, then shifted by the centre."""
+    xc, yc, r = 8, 7, 6
+    trace = midpoint_circle_trace(r)
+    assert trace == [(0, 6, -5), (1, 6, -2), (2, 6, 3), (3, 5, 0), (4, 4, 1)], trace
+    octant = [(x, y) for x, y, _ in trace]
+    mirrors = lambda x, y: [(xc + x, yc + y), (xc - x, yc + y), (xc + x, yc - y), (xc - x, yc - y),
+                            (xc + y, yc + x), (xc - y, yc + x), (xc + y, yc - x), (xc - y, yc - x)]
+    eight = mirrors(3, 5)
+    assert eight == [(11, 12), (5, 12), (11, 2), (5, 2), (13, 10), (3, 10), (13, 4), (3, 4)], eight
+    full = {p for x, y in octant for p in mirrors(x, y)}
+    assert len(full) == 32, len(full)
+    assert all(abs(math.hypot(x - xc, y - yc) - r) < 0.5 for x, y in full)
+    cols, rows, cell = 17, 15, 26
+    s = Svg(45 + cols * cell + 30, 15 + rows * cell + 75,
+            'Midpoint circle of radius 6 centred at (8, 7): 32 pixels. Dark: the octant (0,6) (1,6) (2,6) (3,5) (4,4) '
+            'moved to the centre. Orange: the eight copies of (3, 5): (11,12) (5,12) (11,2) (5,2) (13,10) (3,10) '
+            '(13,4) (3,4)')
+    g = PixelGrid(s, cols, rows, cell, left=45, top=15)
+    g.draw(label_every=2)
+    for x, y in full:
+        g.pixel(x, y, PIX2)
+    for x, y in octant:
+        g.pixel(xc + x, yc + y, PIX)
+    for x, y in eight:
+        outline(g, x, y)
+    circle_arc(s, g, xc, yc, r)
+    s.circle(g.px(xc), g.py(yc), 4, ACCENT)
+    s.text(s.w / 2, s.h - 30, 'Dark: the computed octant, shifted by the centre. Light: its mirrors. Green: the centre (8, 7).', 11)
+    s.text(s.w / 2, s.h - 10, 'Orange outline: the eight pixels that come from the one octant point (3, 5).', 11)
+    s.save('midpoint-circle-r6-centre-8-7.svg', OUT)
+
+
+def circle_lesson_09():
+    # Example 3: Bresenham's circle, r = 7, every d worked
+    circle_octant_picture(7, bresenham_circle_trace(7), 'd',
+                          [((0, 7), -11), ((1, 7), -5), ((2, 7), 5), ((3, 6), -5), ((4, 6), 13), ((5, 5), 15)],
+                          'bresenham-circle-r7.svg', 34,
+                          'Bresenham circle, radius 7: the octant (0,7) (1,7) (2,7) (3,6) (4,6) (5,5). Under each pixel '
+                          'its d: −11, −5, 5, −5, 13, 15. Negative: stay on the row (E). Zero or more: drop a row (SE)',
+                          'Orange: y dropped (d ≥ 0). Dashed: the 45° line.')
+    # the two algorithms agree on this circle
+    assert [p[:2] for p in bresenham_circle_trace(7)] == [p[:2] for p in midpoint_circle_trace(7)]
+    # Example 4: off-centre circle
+    circle_off_centre()
+    # Example 5: r = 9, two ties (p = 0) and a last step that lands past the diagonal
+    circle_octant_picture(9, midpoint_circle_trace(9), 'p',
+                          [((0, 9), -8), ((1, 9), -5), ((2, 9), 0), ((3, 8), -9), ((4, 8), 0), ((5, 7), -3),
+                           ((6, 7), 10), ((7, 6), 13)],
+                          'midpoint-circle-r9.svg', 32,
+                          'Midpoint circle, radius 9: the octant (0,9) (1,9) (2,9) (3,8) (4,8) (5,7) (6,7). p = 0 at (2,9) '
+                          'and (4,8) counts as zero or more, so y drops. The last step lands on (7,6), past the 45° line: '
+                          'it is (6,7) swapped, already a mirror',
+                          'Orange: y dropped (p ≥ 0, ties too). Grey: (7, 6), past the 45° line.')
+
+
 if __name__ == '__main__':
     dda_lesson_03()
     drift_lesson_04()
@@ -457,3 +585,4 @@ if __name__ == '__main__':
     bresenham_lesson_06()
     midpoint_lesson_07()
     antialiasing_lesson_08()
+    circle_lesson_09()
