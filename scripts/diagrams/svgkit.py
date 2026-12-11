@@ -12,7 +12,21 @@ ACCENT = '#059669'     # constructions, results
 BG = '#ffffff'
 
 
+def subscripts(s):
+    """Draw maths names like x_k, d_lower, y_0 with a real lowered subscript instead of the underscore."""
+    parts = re.split(r'(?<![A-Za-z0-9])([A-Za-z])_([A-Za-z0-9]+)', s)
+    out = [parts[0]]
+    for i in range(1, len(parts), 3):
+        base, sub, rest = parts[i], parts[i + 1], parts[i + 2]
+        out.append(f'{base}<tspan dy="0.3em" font-size="75%">{sub}</tspan>')
+        if rest:   # the text after the subscript goes back up to the normal line
+            out.append(f'<tspan dy="-0.3em">{rest}</tspan>')
+    return ''.join(out)
+
+
 class Svg:
+    subscripts = False   # a diagram script sets Svg.subscripts = True to turn x_k into x with subscript k
+
     def __init__(self, w, h, title):
         self.w, self.h, self.parts = w, h, []
         self.title = title
@@ -34,6 +48,8 @@ class Svg:
 
     def text(self, x, y, s, size=13, color=INK, anchor='middle', weight='normal'):
         s = str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+        if self.subscripts:
+            s = subscripts(s)
         self.add(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{color}" '
                  f'text-anchor="{anchor}" font-weight="{weight}" '
                  f'font-family="system-ui, sans-serif">{s}</text>')

@@ -14,6 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import INK, Svg  # noqa: E402
+Svg.subscripts = True   # x_k is drawn as x with a lowered k, never with the underscore
 from computer_graphics import Axes  # noqa: E402
 
 OUT = os.path.join('computer-graphics', 'images')

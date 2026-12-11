@@ -74,16 +74,40 @@ It always goes in the same six steps. Learn them as a list, because an exam give
 
 Let $dx$ and $dy$ be the changes along the line, with $0 < dy < dx$ (a gentle slope), and write the line as $y = mx + b$ with $m = dy/dx$.
 
-## Step 1 and Step 2: the candidates and the two distances
+## Step 1: the true line height and the two candidates
 <!-- bite: 1bfaf5da-bce9-4267-95ce-ccc99029c331 -->
 
-**Step 1.** Pixel $(x_k, y_k)$ has just been plotted. The line is gentle, so $x$ goes up by 1 every step: the next column is $x_k + 1$. Put that into $y = mx + b$: **at column $x_k + 1$ the true line is at height $y = m(x_k + 1) + b$**. The two candidates are the lower pixel $(x_k + 1, y_k)$ and the upper pixel $(x_k + 1, y_k + 1)$.
+We have just plotted the pixel $(x_k, y_k)$. Now we want the next pixel.
 
-**Step 2.** The distance down to the lower pixel is the line's height minus $y_k$; the distance up to the upper pixel is $y_k + 1$ minus the line's height:
+The line is gentle, so $x$ goes up by 1 every step. That means the next column is $x_k + 1$.
+
+Now we find the value of $y$ at $x_k + 1$. This value is where the real line passes through that column, so we call it **the true line height**. We get it by putting $x_k + 1$ into $y = mx + b$:
+
+$$y = m(x_k + 1) + b$$
+
+Now we identify our candidates. The true line height is almost never a whole number, so it falls somewhere between two pixels in that column:
+
+- **the lower pixel** $(x_k + 1, y_k)$: $y$ stays where it was;
+- **the upper pixel** $(x_k + 1, y_k + 1)$: $y$ goes up by 1.
+
+One of these two will be our next pixel. To choose, we need to know which one the true line height is closer to.
+
+## Step 2: the two distances
+<!-- bite: f27961b3-96e1-4a16-bbac-d7a5fc6676f1 -->
+
+Now we calculate the distances between the $y$ values of the candidates and our true line height.
 
 ![The pixel at column x_k is plotted; at column x_k + 1 the true red line sits at height y between the lower candidate y_k and the upper candidate y_k + 1; d_lower is the gap from y down to y_k and d_upper the gap from y up to y_k + 1.](images/bresenham-two-distances.svg)
 
-$$d_{lower} = y - y_k = m(x_k+1) + b - y_k \qquad d_{upper} = (y_k + 1) - y = y_k + 1 - m(x_k+1) - b$$
+The lower pixel sits at $y_k$, below the line. So its distance is the true line height minus $y_k$:
+
+$$d_{lower} = y - y_k = m(x_k+1) + b - y_k$$
+
+The upper pixel sits at $y_k + 1$, above the line. So its distance is $y_k + 1$ minus the true line height:
+
+$$d_{upper} = (y_k + 1) - y = y_k + 1 - m(x_k+1) - b$$
+
+Whichever distance is smaller, that pixel is closer to the line, and that is the one we plot. Step 3 compares them.
 
 ## Step 3: the difference
 <!-- bite: 0a425702-9bce-4d1d-99d7-c9c3b79c2c78 -->
@@ -96,7 +120,7 @@ d_{lower} - d_{upper} &= \big[m(x_k+1) + b - y_k\big] - \big[y_k + 1 - m(x_k+1) 
 &= 2m(x_k+1) - 2y_k + 2b - 1
 \end{aligned}$$
 
-In the picture for Steps 1 and 2: negative means the red dot is nearer the bottom square, so plot the lower pixel.
+In the picture for Step 2: negative means the red dot is nearer the bottom square, so plot the lower pixel.
 
 ## Step 4: clear the fraction to get the decision parameter
 <!-- bite: 8a00848a-b236-430f-acfb-7c1220873120 -->

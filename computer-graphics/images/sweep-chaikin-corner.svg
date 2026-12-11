@@ -33,5 +33,5 @@
 <circle cx="490.0" cy="240.0" r="5.5" fill="#2563eb" stroke="none"/>
 <text x="500.0" y="232.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">R1 (7, 1)</text>
 <text x="310.0" y="130.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">corner cut off</text>
-<text x="360.0" y="30.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Q = ¾P_i + ¼P_i+1 (a quarter along);   R = ¼P_i + ¾P_i+1 (three quarters along)</text>
+<text x="360.0" y="30.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Q = ¾P<tspan dy="0.3em" font-size="75%">i</tspan><tspan dy="-0.3em"> + ¼</tspan>P<tspan dy="0.3em" font-size="75%">i</tspan><tspan dy="-0.3em">+1 (a quarter along);   R = ¼</tspan>P<tspan dy="0.3em" font-size="75%">i</tspan><tspan dy="-0.3em"> + ¾</tspan>P<tspan dy="0.3em" font-size="75%">i</tspan><tspan dy="-0.3em">+1 (three quarters along)</tspan></text>
 </svg>

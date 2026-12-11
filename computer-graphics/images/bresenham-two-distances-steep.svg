@@ -10,14 +10,14 @@
 <line x1="110.0" y1="66.0" x2="260.0" y2="66.0" stroke="#1f2933" stroke-width="1"/>
 <line x1="140.0" y1="66.0" x2="113.0" y2="66.0" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arr)"/>
 <line x1="140.0" y1="66.0" x2="167.0" y2="66.0" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arr)"/>
-<text x="164.0" y="54.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">d_left = x − x_k</text>
+<text x="164.0" y="54.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">d<tspan dy="0.3em" font-size="75%">left</tspan><tspan dy="-0.3em"> = x − </tspan>x<tspan dy="0.3em" font-size="75%">k</tspan></text>
 <line x1="215.0" y1="66.0" x2="173.0" y2="66.0" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arr)"/>
 <line x1="215.0" y1="66.0" x2="257.0" y2="66.0" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arr)"/>
-<text x="176.0" y="54.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">d_right = (x_k + 1) − x</text>
-<text x="110.0" y="292.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x_k</text>
-<text x="260.0" y="292.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x_k + 1</text>
-<text x="70.0" y="254.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">y_k</text>
-<text x="70.0" y="104.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">y_k + 1</text>
+<text x="176.0" y="54.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">d<tspan dy="0.3em" font-size="75%">right</tspan><tspan dy="-0.3em"> = (</tspan>x<tspan dy="0.3em" font-size="75%">k</tspan><tspan dy="-0.3em"> + 1) − x</tspan></text>
+<text x="110.0" y="292.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x<tspan dy="0.3em" font-size="75%">k</tspan></text>
+<text x="260.0" y="292.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x<tspan dy="0.3em" font-size="75%">k</tspan><tspan dy="-0.3em"> + 1</tspan></text>
+<text x="70.0" y="254.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">y<tspan dy="0.3em" font-size="75%">k</tspan></text>
+<text x="70.0" y="104.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">y<tspan dy="0.3em" font-size="75%">k</tspan><tspan dy="-0.3em"> + 1</tspan></text>
 <text x="180.0" y="126.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">x</text>
 <text x="136.0" y="254.0" font-size="11" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">plotted</text>
 <text x="84.0" y="134.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">left?</text>

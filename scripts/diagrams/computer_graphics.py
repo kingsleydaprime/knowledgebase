@@ -16,6 +16,7 @@ OUT = os.path.join('computer-graphics', 'images')
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import INK, GRID, PIX, PIX2, TRUE, ACCENT, BG, Svg, flowchart  # noqa: E402
+Svg.subscripts = True   # x_k is drawn as x with a lowered k, never with the underscore
 
 
 class PixelGrid:

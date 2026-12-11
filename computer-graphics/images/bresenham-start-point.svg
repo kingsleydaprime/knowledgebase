@@ -20,8 +20,8 @@
 <circle cx="60.0" cy="265.1" r="5" fill="#f59e0b" stroke="none"/>
 <text x="70.0" y="283.1" font-size="11.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">b = 3/7, where the line meets the y axis</text>
 <rect x="106.0" y="220.0" width="24.0" height="24.0" fill="#3b82f6" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
-<text x="136.0" y="240.0" font-size="12" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(x_0, y_0) = (1, 1)</text>
+<text x="136.0" y="240.0" font-size="12" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(x<tspan dy="0.3em" font-size="75%">0</tspan><tspan dy="-0.3em">, </tspan>y<tspan dy="0.3em" font-size="75%">0</tspan><tspan dy="-0.3em">) = (1, 1)</tspan></text>
 <text x="321.0" y="40.6" font-size="12.5" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">y = mx + b,  m = dy/dx = 4/7</text>
-<text x="303.6" y="197.2" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">on the line: y_0 = m x_0 + b</text>
-<text x="303.6" y="219.2" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">so b = y_0 − m x_0 = 1 − 4/7 = 3/7</text>
+<text x="303.6" y="197.2" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">on the line: y<tspan dy="0.3em" font-size="75%">0</tspan><tspan dy="-0.3em"> = m </tspan>x<tspan dy="0.3em" font-size="75%">0</tspan><tspan dy="-0.3em"> + b</tspan></text>
+<text x="303.6" y="219.2" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">so b = y<tspan dy="0.3em" font-size="75%">0</tspan><tspan dy="-0.3em"> − m </tspan>x<tspan dy="0.3em" font-size="75%">0</tspan><tspan dy="-0.3em"> = 1 − 4/7 = 3/7</tspan></text>
 </svg>

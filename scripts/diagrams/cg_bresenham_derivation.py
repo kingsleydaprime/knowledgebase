@@ -21,6 +21,7 @@ from fractions import Fraction as F
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import INK, PIX, TRUE, ACCENT, Svg  # noqa: E402
+Svg.subscripts = True   # x_k is drawn as x with a lowered k, never with the underscore
 from computer_graphics import arrow, arrow_defs, bresenham_trace  # noqa: E402
 
 OUT = os.path.join('computer-graphics', 'images')

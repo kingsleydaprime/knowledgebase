@@ -11,17 +11,17 @@
 <line x1="230.0" y1="215.0" x2="230.0" y2="176.5" stroke="#1f2933" stroke-width="1"/>
 <line x1="230.0" y1="195.8" x2="230.0" y2="179.5" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arr)"/>
 <line x1="230.0" y1="195.8" x2="230.0" y2="212.0" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arr)"/>
-<text x="242.0" y="199.8" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">d_lower = y − y_k</text>
+<text x="242.0" y="199.8" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">d<tspan dy="0.3em" font-size="75%">lower</tspan><tspan dy="-0.3em"> = y − </tspan>y<tspan dy="0.3em" font-size="75%">k</tspan></text>
 <line x1="230.0" y1="140.8" x2="230.0" y2="108.0" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arr)"/>
 <line x1="230.0" y1="140.8" x2="230.0" y2="173.5" stroke="#1f2933" stroke-width="1.6" marker-end="url(#arr)"/>
-<text x="242.0" y="144.8" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">d_upper = (y_k + 1) − y</text>
-<text x="90.0" y="281.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x_k</text>
-<text x="200.0" y="281.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x_k + 1</text>
-<text x="50.0" y="219.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">y_k</text>
-<text x="50.0" y="109.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">y_k + 1</text>
+<text x="242.0" y="144.8" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">d<tspan dy="0.3em" font-size="75%">upper</tspan><tspan dy="-0.3em"> = (</tspan>y<tspan dy="0.3em" font-size="75%">k</tspan><tspan dy="-0.3em"> + 1) − y</tspan></text>
+<text x="90.0" y="281.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x<tspan dy="0.3em" font-size="75%">k</tspan></text>
+<text x="200.0" y="281.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x<tspan dy="0.3em" font-size="75%">k</tspan><tspan dy="-0.3em"> + 1</tspan></text>
+<text x="50.0" y="219.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">y<tspan dy="0.3em" font-size="75%">k</tspan></text>
+<text x="50.0" y="109.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">y<tspan dy="0.3em" font-size="75%">k</tspan><tspan dy="-0.3em"> + 1</tspan></text>
 <text x="174.0" y="180.5" font-size="13" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">y</text>
 <text x="90.0" y="189.0" font-size="11" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">plotted</text>
 <text x="200.0" y="79.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">upper?</text>
 <text x="200.0" y="249.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">lower?</text>
-<text x="235.0" y="318.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Pick the candidate the true line is nearer to: lower when d_lower &lt; d_upper.</text>
+<text x="235.0" y="318.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Pick the candidate the true line is nearer to: lower when d<tspan dy="0.3em" font-size="75%">lower</tspan><tspan dy="-0.3em"> &lt; </tspan>d<tspan dy="0.3em" font-size="75%">upper</tspan><tspan dy="-0.3em">.</tspan></text>
 </svg>
