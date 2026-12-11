@@ -1,0 +1,39 @@
+<svg role="img" width="509pt" height="222pt"
+ viewBox="0.00 0.00 509.00 222.00" xmlns="http://www.w3.org/2000/svg">
+<title>The Go SDK's DNS rebinding guard: a request arriving on 127.0.0.1 but naming another host in its Host header gets 403, so a web page in your browser cannot reach an MCP server running on your own machine; on the internet the guard does not bite, except through a proxy on the same machine that passes the public Host through</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 204.41)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-204.41 490.73,-204.41 490.73,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M239.1,-186.41C239.1,-186.41 12,-186.41 12,-186.41 6,-186.41 0,-180.41 0,-174.41 0,-174.41 0,-161.33 0,-161.33 0,-155.33 6,-149.33 12,-149.33 12,-149.33 239.1,-149.33 239.1,-149.33 245.1,-149.33 251.1,-155.33 251.1,-161.33 251.1,-161.33 251.1,-174.41 251.1,-174.41 251.1,-180.41 245.1,-186.41 239.1,-186.41"/>
+<text xml:space="preserve" text-anchor="middle" x="125.55" y="-169.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a web page in Bayo&#39;s browser</text>
+<text xml:space="preserve" text-anchor="middle" x="125.55" y="-155.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POSTs to 127.0.0.1, Host: evil.example</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M340.98,-106.08C340.98,-106.08 158.12,-106.08 158.12,-106.08 152.12,-106.08 146.12,-100.08 146.12,-94.08 146.12,-94.08 146.12,-81 146.12,-81 146.12,-75 152.12,-69 158.12,-69 158.12,-69 340.98,-69 340.98,-69 346.98,-69 352.98,-75 352.98,-81 352.98,-81 352.98,-94.08 352.98,-94.08 352.98,-100.08 346.98,-106.08 340.98,-106.08"/>
+<text xml:space="preserve" text-anchor="middle" x="249.55" y="-88.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SDK guard</text>
+<text xml:space="preserve" text-anchor="middle" x="249.55" y="-75.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">loopback address, foreign Host</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M154.31,-148.7C171.76,-137.68 194.2,-123.51 212.91,-111.68"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="214.4,-114.06 219.67,-107.42 211.41,-109.32 214.4,-114.06"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M264.55,-36C264.55,-36 234.55,-36 234.55,-36 228.55,-36 222.55,-30 222.55,-24 222.55,-24 222.55,-12 222.55,-12 222.55,-6 228.55,0 234.55,0 234.55,0 264.55,0 264.55,0 270.55,0 276.55,-6 276.55,-12 276.55,-12 276.55,-24 276.55,-24 276.55,-30 270.55,-36 264.55,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="249.55" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">403</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M249.55,-68.44C249.55,-61.41 249.55,-53.21 249.55,-45.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="252.35,-45.73 249.55,-37.73 246.75,-45.73 252.35,-45.73"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M460.73,-186.41C460.73,-186.41 288.38,-186.41 288.38,-186.41 282.38,-186.41 276.38,-180.41 276.38,-174.41 276.38,-174.41 276.38,-161.33 276.38,-161.33 276.38,-155.33 282.38,-149.33 288.38,-149.33 288.38,-149.33 460.73,-149.33 460.73,-149.33 466.73,-149.33 472.73,-155.33 472.73,-161.33 472.73,-161.33 472.73,-174.41 472.73,-174.41 472.73,-180.41 466.73,-186.41 460.73,-186.41"/>
+<text xml:space="preserve" text-anchor="middle" x="374.55" y="-169.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a real client</text>
+<text xml:space="preserve" text-anchor="middle" x="374.55" y="-155.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Host matches where it dialled</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M345.56,-148.7C327.89,-137.63 305.15,-123.38 286.23,-111.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="287.93,-109.29 279.67,-107.41 284.96,-114.03 287.93,-109.29"/>
+<text xml:space="preserve" text-anchor="middle" x="336.41" y="-122.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">passes</text>
+</g>
+</g>
+</svg>

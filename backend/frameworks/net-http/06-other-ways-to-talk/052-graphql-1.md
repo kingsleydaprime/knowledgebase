@@ -4,21 +4,30 @@ id: 586d91d6-0076-4bff-b8a9-4b32a26e3855
 
 # GraphQL 1: A Schema on the Same Services
 
-**GraphQL is a way of building an API where the server publishes one typed description of all its data, and each client sends a query saying exactly which pieces it wants, in the shape it wants them. One request, one endpoint, and the answer has exactly the fields asked for, no more and no fewer.** REST says "here are the resources, take what each URL gives you". GraphQL says "here's everything I have; ask for what you need".
+The phone team's order screen needs the order, its dish and the customer's last three orders. With REST that's six or seven round trips on a 3G connection in a market, each waiting for the last, each carrying fields the screen never shows. What if the screen could ask for all of it, in one go, in exactly its own shape?
 
 ## Before you start
 <!-- bite: a3aa71ae-d55e-4a61-aae6-416a5a1dce95 -->
 
-You should have the whole of Parts 1 to 4, up to [[backend/frameworks/net-http/05-what-real-products-need/048-real-time-1|lesson 20]]. GraphQL here sits *beside* REST, on top of the same services, so everything you built is reused. It helps to remember lesson 11, where oapi-codegen wrote Go types for us from a spec: gqlgen does the same job for GraphQL.
+You should have:
+
+1. The finished app from [[backend/frameworks/net-http/05-what-real-products-need/051-websockets-2|WebSockets 2]] — REST for everyone, services holding every rule underneath. GraphQL here sits *beside* REST, on those same services, so everything you built is reused.
+2. [[backend/frameworks/net-http/03-designing-the-api-properly/023-api-docs-1|API Docs with OpenAPI 1]], where oapi-codegen wrote Go types from a spec: gqlgen does the same job for GraphQL.
+3. The REST answer to "only the fields I need" from [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|Listing 1]] — GraphQL is the stronger form of the same idea.
 
 After this lesson you will be able to:
 
-1. Read and write a GraphQL schema: types, queries, mutations, inputs, enums, nullability.
-2. Generate a type-safe GraphQL server with gqlgen, bound to the domain types you already have.
-3. Write resolvers that call the same services, so the rules and permissions can't drift from REST.
-4. Fix the N+1 problem with a per-request dataloader.
-5. Turn `apperr` errors into GraphQL errors, hide everything else, and refuse queries that ask for too much.
-6. Say when GraphQL beats REST, and when it doesn't.
+1. Read and write a GraphQL schema: types, queries, mutations, inputs, enums, nullability and connections.
+2. Generate a type-safe GraphQL server with gqlgen, bound to the domain types you already have — and know the one binding trap that leaks a private field.
+3. Write resolvers that call the same services as REST, so the rules and permissions can't drift, with field-level permissions, caps on lists and the idempotency key as an input field.
+4. Serve it at `POST /graphql` beside REST, with the playground and introspection outside production only.
+
+## What GraphQL is
+<!-- bite: f74b8dc1-6601-4051-a462-615532acd31c -->
+
+**GraphQL is a way of building an API where the server publishes one typed description of all its data, and each client sends a query saying exactly which pieces it wants, in the shape it wants them. One request, one endpoint, and the answer has exactly the fields asked for, no more and no fewer.** REST says "here are the resources, take what each URL gives you". GraphQL says "here's everything I have; ask for what you need".
+
+This is part 1 of 2. Here we write the schema, generate the server with gqlgen, and write thin resolvers over the same services. Part 2 fixes the N+1 problem the schema creates, turns errors into GraphQL errors, and teaches the server to refuse queries that ask for too much.
 
 ## What to install
 <!-- bite: 685c3536-72dd-40d2-bedb-1311a7560887 -->
@@ -30,7 +39,7 @@ go get -tool github.com/99designs/gqlgen@latest
 go get github.com/vikstrous/dataloadgen@latest
 ```
 
-1. **gqlgen** is the most used GraphQL server for Go. It's a **code generator**: you write the schema, it writes the Go that reads queries, checks them and calls your functions. `go get -tool` records it in `go.mod` at an exact version, the same way lesson 11 added oapi-codegen, so everyone runs `go tool gqlgen` and gets the same generated code.
+1. **gqlgen** is the most used GraphQL server for Go. It's a **code generator**: you write the schema, it writes the Go that reads queries, checks them and calls your functions. `go get -tool` records it in `go.mod` at an exact version, the same way [[backend/frameworks/net-http/03-designing-the-api-properly/023-api-docs-1|API Docs with OpenAPI 1]] added oapi-codegen, so everyone runs `go tool gqlgen` and gets the same generated code.
 2. **dataloadgen** batches database lookups (step 5). It's the dataloader gqlgen's own documentation recommends.
 
 For syntax colours in your editor, install a GraphQL extension (VS Code has an official one, "GraphQL: Language Feature Support").
@@ -45,7 +54,7 @@ The new phone app's order screen shows the order, its dish (name, photo, price),
 3. `GET /v2/me`
 4. `GET /v2/orders?limit=3`, then a `GET /v2/menu/{id}` for each of those dishes.
 
-Six or seven round trips on a 3G connection in a market, each one waiting for the last. And each response carries fields the screen doesn't show. Lesson 9's `fields=` helps with the extra fields; it can't help with the round trips.
+Six or seven round trips on a 3G connection in a market, each one waiting for the last. And each response carries fields the screen doesn't show. [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|Listing 1]]'s `fields=` helps with the extra fields; it can't help with the round trips.
 
 The phone team asks: can we ask for all of it, in one go?
 
@@ -165,7 +174,8 @@ type PlaceOrderPayload {
 }
 ```
 
-How to read it:
+## Step 1: reading it
+<!-- bite: fb09618a-0f50-45e6-847c-c6c029573f0c -->
 
 1. **`!` means "never null".** `name: String!` always has a value. `thumbnailUrl: String` may be `null`. Be careful with `!`: if a resolver fails for a non-null field, GraphQL can't put `null` there, so it nulls the *parent* object instead, and that can blank out a large part of the answer. Mark fields `!` only when they truly can't be missing.
 2. **Arguments can have defaults**: `first: Int! = 20`. Because of the default, a client can leave `first` out, but the resolver always gets a number.
@@ -254,9 +264,10 @@ and it writes three things:
 2. **`internal/graph/model/models_gen.go`**: Go structs for the GraphQL types we *didn't* bind: `Money`, `PageInfo`, the connections and edges, `PlaceOrderInput`, `PlaceOrderPayload`.
 3. **`internal/graph/schema.resolvers.go`**: one empty function for every field that needs code, each with a `panic("not implemented")` inside. This one is yours. When you change the schema and generate again, gqlgen **keeps your function bodies** and adds stubs for the new fields.
 
-Put `//go:generate go tool gqlgen generate` at the top of `internal/graph/resolver.go`, so `go generate ./...` regenerates GraphQL and lesson 11's OpenAPI types together.
+Put `//go:generate go tool gqlgen generate` at the top of `internal/graph/resolver.go`, so `go generate ./...` regenerates GraphQL and [[backend/frameworks/net-http/03-designing-the-api-properly/023-api-docs-1|API Docs with OpenAPI 1]]'s types together.
 
-### What binding does, field by field
+## Step 2: binding, field by field
+<!-- bite: 0ba2c6c1-5cc1-4b7d-a39e-43dec90e203b -->
 
 For each field of a bound type, gqlgen looks for a struct field or method with the same name (ignoring case). Look at `Dish`:
 
@@ -267,15 +278,19 @@ For each field of a bound type, gqlgen looks for a struct field or method with t
 
 The same goes for `Order`: `quantity`, `status`, `paidAt` and `createdAt` bind straight on; `dish` and `total` need resolvers. And the `enum_values` lines bind `OrderStatus` to our own `orders.Status` constants, so `PENDING` arrives in Go as `orders.StatusPending`, with no `strings.ToUpper` anywhere.
 
-### The binding trap: `portionsLeft`
-
-Now the line with the comment. The first time I generated this schema without it, gqlgen found `PortionsLeft int` on `menu.Dish`, saw the types matched, and bound it **straight to the struct**. No resolver. Every customer could read how many plates were left of everything, which lesson 13 hid from them on purpose.
+Now the line with the comment. The first time I generated this schema without it, gqlgen found `PortionsLeft int` on `menu.Dish`, saw the types matched, and bound it **straight to the struct**. No resolver. Every customer could read how many plates were left of everything, which [[backend/frameworks/net-http/04-who-can-do-what/029-authorization-2|Authorization 2]] hid from them on purpose.
 
 That's the trap of automatic binding: **gqlgen binds by name, not by permission.** `resolver: true` forces a resolver for that one field, so the permission check has somewhere to live. Any field whose answer depends on who's asking needs it.
 
-The flip side is reassuring. `auth.User` has `Email` and `PasswordHash` on it. Neither is in the schema, so neither can ever be sent: **the schema is the allow-list.** A field that isn't written in the schema doesn't exist as far as any client can tell, whatever the Go struct holds. (Compare REST in Go, where a struct with the wrong `json` tags sends everything. That's why lesson 10 made separate wire types.)
+The flip side is reassuring. `auth.User` has `Email` and `PasswordHash` on it. Neither is in the schema, so neither can ever be sent: **the schema is the allow-list.** A field that isn't written in the schema doesn't exist as far as any client can tell, whatever the Go struct holds. (Compare REST in Go, where a struct with the wrong `json` tags sends everything. That's why [[backend/frameworks/net-http/03-designing-the-api-properly/021-versioning-1|Versioning 1]] made separate wire types.)
 
-### An `ID` that's an `int64` inside and a string outside
+## Seeing the binding
+<!-- bite: 2b3581c8-0e30-49a3-82c3-86439d18006d -->
+
+![gqlgen reads name, available, special and description straight off menu.Dish; price (a Money object, not kobo) and thumbnailUrl (our field is PhotoThumb) need resolvers; portionsLeft matches the struct but resolver: true forces a resolver so the staff check has somewhere to live; PasswordHash sits on auth.User but is not in the schema, so it can never be sent](../../../images/nh-binding.svg)
+
+## Step 2: an ID that's an int64 inside, a string outside
+<!-- bite: e292d8c0-18df-46aa-9545-23e8c5d99c04 -->
 
 Our IDs are `int64`. GraphQL's `ID` is a string on the wire. gqlgen's own `graphql.Int64` would bind them, but it writes them as JSON *numbers* (`"id": 1`), which breaks the `ID` promise. So we write our own scalar. `internal/graph/scalar/id.go`:
 
@@ -325,7 +340,7 @@ func UnmarshalID(v any) (int64, error) {
 }
 ```
 
-`model: mamaput/internal/graph/scalar.ID` in the config means "a package with functions called `MarshalID` and `UnmarshalID`". gqlgen finds them by name and uses them for every `ID` in the schema. Now `dish(id: ID!)` arrives in our resolver as an `int64`, already checked, and `dish(id: "abc")` is answered with `bad-id` before any resolver runs. It's lesson 2's `PathID`, for GraphQL.
+`model: mamaput/internal/graph/scalar.ID` in the config means "a package with functions called `MarshalID` and `UnmarshalID`". gqlgen finds them by name and uses them for every `ID` in the schema. Now `dish(id: ID!)` arrives in our resolver as an `int64`, already checked, and `dish(id: "abc")` is answered with `bad-id` before any resolver runs. It's [[backend/frameworks/net-http/02-the-core-backend/008-validation-2|Input Validation 2]]'s `PathID`, for GraphQL.
 
 ## Step 3: resolvers call the same services
 <!-- bite: 8f66afba-cdee-414d-9920-ab1f56ce154b -->
@@ -346,7 +361,7 @@ import (
 	"mamaput/internal/orders"
 )
 
-// The services GraphQL needs, declared here by their user (lesson 5).
+// The services GraphQL needs, declared here by their user (Wiring Dependencies).
 type Menu interface {
 	List(ctx context.Context, q menu.ListQuery) (menu.Page, error)
 	Many(ctx context.Context, ids []int64) ([]menu.Dish, error)
@@ -371,7 +386,7 @@ type Resolver struct {
 }
 ```
 
-The same pattern as lesson 5: the `graph` package says what it needs, as interfaces, and `run` hands it the real services. The comment on the field names is from experience: gqlgen makes a `queryResolver` type that embeds `*Resolver` and has a method called `Menu` (for the `menu` query). If the struct also had a field called `Menu`, the method would hide it, and `r.Menu.List` would fail to compile with a confusing message.
+The same pattern as [[backend/frameworks/net-http/02-the-core-backend/006-wiring-dependencies|Wiring Dependencies]]: the `graph` package says what it needs, as interfaces, and `run` hands it the real services. The comment on the field names is from experience: gqlgen makes a `queryResolver` type that embeds `*Resolver` and has a method called `Menu` (for the `menu` query). If the struct also had a field called `Menu`, the method would hide it, and `r.Menu.List` would fail to compile with a confusing message.
 
 `Many` is new: the menu service passes it straight to a new store method, one query for many dishes:
 
@@ -385,7 +400,7 @@ func (s *PostgresStore) FindMany(ctx context.Context, ids []int64) ([]Dish, erro
 }
 ```
 
-pgx sends a Go `[]int64` as a Postgres `bigint[]`, and `= ANY($1)` means "id is any of these". One placeholder, however many IDs, so it's still safe from SQL injection (lesson 8).
+pgx sends a Go `[]int64` as a Postgres `bigint[]`, and `= ANY($1)` means "id is any of these". One placeholder, however many IDs, so it's still safe from SQL injection ([[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]]).
 
 Now the resolvers. `internal/graph/schema.resolvers.go` (the parts we write; gqlgen wrote the function headers):
 
@@ -514,19 +529,25 @@ func (r *userResolver) Orders(ctx context.Context, obj *auth.User, first int, af
 }
 ```
 
-Every resolver gets a `context.Context` first. That's the **same request context** that came through our middleware, so `auth.IdentityFrom(ctx)` finds what lesson 12's `Authenticate` put there, `httpx.LoggerFrom(ctx)` finds the request's logger, and a client hanging up cancels the database queries underneath. Nothing new to learn; it's the context we've been passing since lesson 8.
+Every resolver gets a `context.Context` first. That's the **same request context** that came through our middleware, so `auth.IdentityFrom(ctx)` finds what [[backend/frameworks/net-http/04-who-can-do-what/027-authentication-3|Authentication 3]]'s `Authenticate` put there, `httpx.LoggerFrom(ctx)` finds the request's logger, and a client hanging up cancels the database queries underneath. Nothing new to learn; it's the context we've been passing to every database query since [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]].
 
-The thing to notice is what *isn't* here. No SQL. No permission rules. No "20 plates maximum". `PlaceOrder` calls `r.OrderService.Place`, the same function the REST handler calls, so it gets the same shop hours and quantity rules (lessons 6 and 8), the same last-plate transaction (lesson 8), and the same idempotency constraint in the database (lesson 15). `Order` calls `Get(ctx, who, id)`, so Ada asking for Bayo's order gets `order-not-found`, exactly as in REST (lesson 13). That's why lesson 6 put rules in the service, and why lesson 13 made services take the actor. **A second API on top of the same services is a few hundred lines. A second API with its own copy of the rules is a second set of bugs.**
+The thing to notice is what *isn't* here. No SQL. No permission rules. No "20 plates maximum". `PlaceOrder` calls `r.OrderService.Place`, the same function the REST handler calls, so it gets the same quantity rules ([[backend/frameworks/net-http/02-the-core-backend/007-validation-1|Input Validation 1]]), the same last-plate transaction ([[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]]), and the same idempotency constraint in the database ([[backend/frameworks/net-http/04-who-can-do-what/032-idempotency-1|Idempotency 1]]). `Order` calls `Get(ctx, who, id)`, so Ada asking for Bayo's order gets `order-not-found`, exactly as in REST ([[backend/frameworks/net-http/04-who-can-do-what/029-authorization-2|Authorization 2]]). That's why [[backend/frameworks/net-http/02-the-core-backend/005-structuring-a-go-service|Structuring a Go Service]] put rules in the service, and why [[backend/frameworks/net-http/04-who-can-do-what/028-authorization-1|Authorization 1]] made services take the actor. **A second API on top of the same services is a few hundred lines. A second API with its own copy of the rules is a second set of bugs.**
 
-GraphQL-shaped decisions:
+## Seeing two doors, one kitchen
+<!-- bite: 163a0180-2f1a-4b7f-b458-ab821ba1fc08 -->
 
-1. **Optional login.** `me` returns `null` when nobody's logged in, but `order` needs a login (`auth.Current` gives `login-required`). One request can mix public fields (`menu`) and private ones (`me`), so each resolver decides, not a middleware in front of the whole endpoint. Lesson 12's `Authenticate` already reads a token *if there is one*, so that's all we need in front.
-2. **Field-level permissions.** `portionsLeft` returns `nil` unless the caller is staff. In REST, lesson 13 did this in the presenter; here the field's resolver *is* the presenter. That's why the field is `Int`, not `Int!`: `null` has to be a legal answer.
+![REST's routes and GraphQL's resolvers are both thin, and both call the same menu, orders and auth services, so every rule — the 20-plate limit, ownership, paid before ready — holds in both](../../../images/nh-graphql-doors.svg)
+
+## Step 3: the GraphQL-shaped decisions
+<!-- bite: fb2b5652-61b3-4027-bd87-46da0c7cef04 -->
+
+1. **Optional login.** `me` returns `null` when nobody's logged in, but `order` needs a login (`auth.Current` gives `login-required`). One request can mix public fields (`menu`) and private ones (`me`), so each resolver decides, not a middleware in front of the whole endpoint. [[backend/frameworks/net-http/04-who-can-do-what/027-authentication-3|Authentication 3]]'s `Authenticate` already reads a token *if there is one*, so that's all we need in front.
+2. **Field-level permissions.** `portionsLeft` returns `nil` unless the caller is staff. In REST, [[backend/frameworks/net-http/04-who-can-do-what/029-authorization-2|Authorization 2]] did this in the presenter; here the field's resolver *is* the presenter. That's why the field is `Int`, not `Int!`: `null` has to be a legal answer.
 3. **Limits on lists.** `clamp(first, 1, 50)`. A client asking for `menu(first: 1000000)` gets 50. Every list argument in a GraphQL API needs a cap.
-4. **Idempotency arrives as a field of the input**, not a header. GraphQL clients usually can't set a header per mutation easily, and it puts the key in the schema where everyone can see it's required. Lesson 15's unique `(customer_id, idempotency_key)` constraint does the work: a retry with the same key gets the original order back. (Lesson 15's middleware isn't in front of `/graphql`, so its "same key, different body" check doesn't run here. The store still promises one order per key, and that's the promise that matters for money.)
+4. **Idempotency arrives as a field of the input**, not a header. GraphQL clients usually can't set a header per mutation easily, and it puts the key in the schema where everyone can see it's required. [[backend/frameworks/net-http/04-who-can-do-what/032-idempotency-1|Idempotency 1]]'s unique `(customer_id, idempotency_key)` constraint does the work: a retry with the same key gets the original order back. ([[backend/frameworks/net-http/04-who-can-do-what/033-idempotency-2|Idempotency 2]]'s middleware isn't in front of `/graphql`, so its "same key, different body" check doesn't run here. The store still promises one order per key, and that's the promise that matters for money.)
 5. **Pointers mean "maybe absent".** `after *string` is `nil` when the client didn't send it, and a resolver returns `*menu.Dish` so `nil` can mean `null`.
 
-The small helpers (`naira`, `clamp`, the cursors, and `orderConnection`, which uses lesson 9's "fetch one more than the page" trick to set `hasNextPage`) live in `internal/graph/helpers.go`. The menu's cursor is honest about what it is: lesson 9 pages the menu by offset, so the cursor is an offset, base64-encoded so clients treat it as an opaque string and we can change it later.
+The small helpers (`naira`, `clamp`, the cursors, and `orderConnection`, which uses [[backend/frameworks/net-http/03-designing-the-api-properly/018-listing-3|Listing 3]]'s "fetch one more than the page" trick to set `hasNextPage`) live in `internal/graph/helpers.go`. The menu's cursor is honest about what it is: [[backend/frameworks/net-http/03-designing-the-api-properly/017-listing-2|Listing 2]] pages the menu by offset, so the cursor is an offset, base64-encoded so clients treat it as an opaque string and we can change it later.
 
 ## Step 4: serving it
 <!-- bite: d35ce641-f170-4c61-96a4-aa8cd0bf0060 -->
@@ -574,7 +595,7 @@ Line by line:
 3. **The error presenter and recover function** are step 6.
 4. **`FixedComplexityLimit`** is step 7.
 5. **`extension.Introspection{}`**: introspection lets a client download the whole schema, which is how the playground and editor tools know what fields exist. With `handler.New` it's **off** unless added, so we add it only outside production. The playground at `GET /graphql` is a web page where you can type queries and see the schema; also not in production.
-6. **`http.MaxBytesHandler(..., 64<<10)`**: the standard library's way to cap a body's size, the same idea as lesson 6's `MaxBytesReader`. No phone screen's query is anywhere near 64 KB.
+6. **`http.MaxBytesHandler(..., 64<<10)`**: the standard library's way to cap a body's size, the same idea as [[backend/frameworks/net-http/02-the-core-backend/008-validation-2|Input Validation 2]]'s `MaxBytesReader`. No phone screen's query is anywhere near 64 KB.
 7. **`WithLoaders`** gives every request its own dataloaders: step 5.
 
 In `app.New`, on the `api` mux, next to REST:
@@ -587,7 +608,10 @@ graph.Register(api, &graph.Resolver{
 }, d.Logger, graph.Options{Production: d.Production, MaxCost: 300})
 ```
 
-Because it's on `api`, `/graphql` gets lesson 17's whole chain: request IDs, logging, panic recovery, security headers, CORS, the rate limit and `Authenticate`. Not under `/v1` or `/v2`: step 8 explains why GraphQL doesn't version that way.
+Because it's on `api`, `/graphql` gets the whole chain we built for REST: request IDs, logging, panic recovery, security headers, CORS, the rate limit and `Authenticate`. Not under `/v1` or `/v2`: step 8 explains why GraphQL doesn't version that way.
+
+## Step 4: trying it
+<!-- bite: c1dffb91-4f8c-4be9-bf6b-b1a7c339ed06 -->
 
 Try it. Start the API, open `http://localhost:8080/graphql` in a browser, and type the `OrderScreen` query from step 1 into the playground (put a token in its headers panel as `{"Authorization": "Bearer ..."}`). Or from the terminal:
 
@@ -602,9 +626,148 @@ curl -s localhost:8080/graphql -H 'Content-Type: application/json' \
 
 Okay!!!!! One request, exactly the fields asked for, and `"id":"1"` is a string, as `ID` promises.
 
-**Next:** [[backend/frameworks/net-http/06-other-ways-to-talk/053-graphql-2|GraphQL 2: N+1, Errors and Limits]].
+## The Go in this lesson
+<!-- bite: 35723233-9dd0-456f-925b-938c2da83185 -->
+
+1. **`go get -tool` and `go tool gqlgen generate`**: the generator is recorded in `go.mod` at an exact version and run through `go tool`, so everyone generates the same code.
+2. **Binding a GraphQL type to a Go struct**: fields with matching names and types are read straight from the struct; the rest get a resolver, and `resolver: true` in `gqlgen.yml` forces one where matching by name would be wrong.
+3. **A custom scalar as two functions**: `MarshalID(int64) graphql.Marshaler` and `UnmarshalID(any) (int64, error)`, found by name; a type switch, `switch v := v.(type)`, handles the string or `json.Number` an ID can arrive as.
+4. **An embedded pointer, `type queryResolver struct{ *Resolver }`**: `queryResolver` gets all of `Resolver`'s fields and methods as its own — which is why our fields are called `MenuService`, not `Menu`: a method named `Menu` would hide a field of the same name.
+5. **Pointer results as `null`**: a resolver returning `(*menu.Dish)(nil), nil` sends `null` with no error; `return nil, nil` is how `me` says "nobody's logged in", and `portionsLeft` says "not staff".
+6. **`= ANY($1)` with a `[]int64`**: pgx turns a Go slice into a Postgres array, so one placeholder carries any number of IDs — `FindMany`, the one-query fetch the dataloader in Part 2 will use.
+7. **`http.MaxBytesHandler(h, n)`**: wraps a handler so the request body can't be longer than `n` bytes — 64 KiB here.
+8. **`max(lo, min(n, hi))`**: the built-in `min` and `max` make the one-line clamp we use on every list size.
+
+## Your project so far
+<!-- bite: 8747db1d-8b44-44a4-a5f1-bae38e7bcc1d -->
+
+```text
+mama-put/
+├── go.mod                         ← tool github.com/99designs/gqlgen; dataloadgen
+├── gqlgen.yml                     ← NEW: bindings to menu.Dish, orders.Order, auth.User, orders.Status; ID scalar
+└── internal/
+    ├── app/
+    │   └── app.go                 ← graph.Register on the api mux (the full REST chain)
+    ├── graph/                     ← NEW package
+    │   ├── schema.graphqls        ← the schema: Query, Mutation, Dish, Order, User, connections, inputs
+    │   ├── resolver.go            ← Resolver with the services it needs, as interfaces; //go:generate
+    │   ├── schema.resolvers.go    ← thin resolvers into the same services; portionsLeft for staff only
+    │   ├── helpers.go             ← naira, clamp, cursors, orderConnection
+    │   ├── server.go              ← Register: POST only, playground and introspection outside production
+    │   ├── generated.go           ← GENERATED: never edit
+    │   ├── model/models_gen.go    ← GENERATED: Money, PageInfo, connections, input and payload
+    │   └── scalar/id.go           ← NEW: MarshalID, UnmarshalID
+    └── menu/
+        ├── service.go             ← Many
+        └── postgres.go            ← FindMany with = ANY($1)
+```
+
+Only the new and changed files are shown. The loaders, the error presenter and the complexity costs come in Part 2 — `server.go` already names where they will plug in.
+
+## Common mistakes
+<!-- bite: 241fa93a-657c-4bd8-8492-e90ebec9261e -->
+
+1. **Business rules in resolvers.** Then REST and GraphQL disagree. Resolvers call services; services hold the rules.
+2. **Trusting automatic binding with private fields.** gqlgen binds by name, not by permission. A field only some people may see needs `resolver: true`, and a test.
+3. **`!` everywhere.** One failing non-null field nulls its parent, and a whole screen goes blank. Mark `!` only what truly can't be missing.
+4. **Editing `generated.go`.** The next `go generate` throws your change away. Your code lives in `schema.resolvers.go`.
+5. **A `Resolver` field called `Menu`.** gqlgen's own `Menu` method hides it, and the compile error points nowhere useful. Name the fields `MenuService` and friends.
+6. **No cap on `first`.** `menu(first: 1000000)` must get 50. Every list argument needs one.
+7. **`handler.NewDefaultServer` in production.** It switches on transports and introspection you didn't choose. `handler.New` starts with nothing; you add what you want.
+
+## Check your understanding
+<!-- bite: 32b64f4e-685b-49d8-ae70-7163dad3fcf0 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: open id="1158b5c1-e5dc-48ff-9021-9916090e0634" -->
+   Why does `placeOrder` refuse 21 plates, when no code in the `graph` package mentions 20?
+
+   <details><summary>Answer</summary>
+
+   The resolver calls `OrderService.Place`, the same function as REST, and the quantity rule lives there. Any API built on the service gets every rule for free, which is the whole point of putting resolvers on top of services instead of writing a second implementation.
+
+   </details>
+
+2. <!-- q: open id="38f55fdc-20d6-42b5-9856-7ff226b6923e" -->
+   What would have happened if we had left `resolver: true` off `portionsLeft`? And why can't the same mistake leak a customer's password hash?
+
+   <details><summary>Answer</summary>
+
+   gqlgen would have bound `portionsLeft` straight to `menu.Dish.PortionsLeft`, with no resolver, so every customer would have seen it — binding matches by name, not by permission. `PasswordHash` can't leak that way because it isn't in the schema at all, and gqlgen only ever sends fields the schema declares: the schema is the allow-list.
+
+   </details>
+
+3. <!-- q: exact id="2576ea74-d38f-4986-b324-03cdab75f1fc" answer="50" accept="fifty" -->
+   The menu resolver passes `Limit: clamp(first, 1, 50)` to the menu service. A client asks for `menu(first: 1000000)`. What limit does the resolver pass?
+
+   <details><summary>Answer</summary>
+
+   50. The clamp caps every list argument, so no client can ask for a million dishes in one field.
+
+   </details>
+
+4. <!-- q: mcq id="bd76626e-17d2-44a4-a8c0-851e4d1b9ab4" -->
+   Which `Dish` fields does gqlgen read straight off `menu.Dish`, with no resolver written? Choose all that apply.
+
+   - [x] `name`
+   - [ ] `price`
+   - [ ] `thumbnailUrl`
+   - [ ] `portionsLeft`
+   - [x] `description`
+
+   <details><summary>Answer</summary>
+
+   `name` and `description`: same name, same type on the struct. `price` needs a resolver because the schema's type is the `Money` object, not kobo; `thumbnailUrl` because our field is called `PhotoThumb`; and `portionsLeft` matches the struct but `resolver: true` forces a resolver, so the staff check has somewhere to live.
+
+   </details>
+
+5. <!-- q: mcq id="5de1bca1-5cfa-4306-af41-724146f6b1b0" -->
+   A client sends `dish(id: "abc")`. What happens?
+
+   - [ ] The `Dish` resolver runs with `id` 0 and asks the menu service for dish 0
+   - [x] Our `ID` scalar refuses it with `bad-id` before any resolver runs
+   - [ ] Postgres returns an error, which the error presenter hides as `internal`
+   - [ ] The field comes back `null` with no error at all
+
+   <details><summary>Answer</summary>
+
+   `UnmarshalID` parses the string as an `int64`, fails, and returns `ErrBadID` (`bad-id`). The resolver never runs — the scalar is the bouncer at the door, like `PathID` in REST.
+
+   </details>
+
+## Practice
+<!-- bite: 4acf74b6-6067-4190-81de-64e5597e7197 -->
+
+1. Start the API and run the phone team's `OrderScreen` query from Step 1 in the playground, with Ada's token. Check the answer has exactly the fields asked for, and `"id"` is a string.
+2. Write the two field-permission tests: `portionsLeft` is `null` for a customer and a number for staff; `dish(id: "abc")` gets `bad-id`. The first is the test that catches the binding trap.
+3. Table-test the `ID` scalar: `"42"` and `42` parse to 42; `0`, `-1` and `"abc"` are refused.
+4. Add a `searchDishes(term: String!): [Dish!]!` query that reuses the menu service's search. Regenerate and watch gqlgen add the stub while keeping your resolver bodies.
+5. From a terminal, curl the menu query from Step 4 and check the JSON has only the fields asked for, with `"amount": 150000` for a ₦1,500 dish.
+
+**Done when** the `OrderScreen` query returns the order, its dish, `me` and the last three orders in one request; `portionsLeft` is `null` for a customer and a number for staff; a bad ID is refused before any resolver runs; and `make test` passes.
+
+## Before moving on
+<!-- bite: 07e98711-c4ee-4e02-ac9f-60b885fb2e42 -->
+
+The phone app now has its door: one schema describing everything, gqlgen writing the boring half, our own types underneath, and resolvers thin enough that REST's rules — the 20-plate limit, ownership, staff-only fields — hold exactly as they do in REST. One request, exactly the fields asked for.
+
+But look at the list query hiding inside it: 20 orders, each asking for its dish, is 21 SQL queries, and Ada's last three orders already cost more. Part 2 gathers those loads into one batched query, turns our errors into GraphQL errors clients can act on, and refuses queries that ask for too much.
+
+**Next:** [[backend/frameworks/net-http/06-other-ways-to-talk/053-graphql-2|GraphQL 2: N+1, Errors and Limits]]. The dataloader, the error presenter, and a complexity limit that counts lists properly.
+
+## Related
+<!-- bite: f8edfea7-b44b-4343-afd2-e0960d17d4cd -->
+
+- [[backend/frameworks/net-http/05-what-real-products-need/051-websockets-2|Previous: WebSockets 2: Many Servers, Slow Phones and Missed Messages]]
+- [[backend/frameworks/net-http/06-other-ways-to-talk/053-graphql-2|Next: GraphQL 2: N+1, Errors and Limits]]
+- [[backend/frameworks/express/06-other-ways-to-talk/051-graphql-1|The same lesson in Express]] — GraphQL Yoga and DataLoader, schema first without code generation
+- [[backend/frameworks/net-http/03-designing-the-api-properly/023-api-docs-1|API Docs with OpenAPI 1]] — the other code generator, run the same way
+- [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|Listing 1]] — the REST answer to "only the fields I need"
 
 ## About this lesson
-<!-- bite: 45639b87-fd37-4127-901f-545f5967d98b -->
+<!-- bite: a179cafb-b58c-45aa-bab0-f7295019d480 -->
 
-Part 1 of 2 of the old lesson *GraphQL*, split on 2026-12-10 without re-checking the content. Its quiz, practice and project tree are in [[backend/frameworks/net-http/06-other-ways-to-talk/053-graphql-2|GraphQL 2: N+1, Errors and Limits]] until it is brought to the standard.
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, pictures, tagged quiz) without running the code again. Live checks are in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`.
+- **Level:** Intermediate → Advanced. Lesson 52, part 1 of 2 on GraphQL, in [[backend/frameworks/net-http/index|net/http]]. Covers the GraphQL schema language (types, nullability, enums, inputs, payload types, connections, a custom `ID` scalar over `int64`), schema-first code generation with gqlgen as a Go tool, binding GraphQL types to existing domain types and the trap of automatic binding for private fields, resolvers as thin calls into the same services with the actor from the request context, optional login and field-level permissions, caps on list sizes, idempotency keys as input fields, and serving `POST /graphql` with the playground and introspection outside production only. Written for Go 1.24 or later, gqlgen v0.17 and dataloadgen.
+- **History:** split from the old lesson *GraphQL* on 2026-12-10 without re-checking; brought to the standard on 2026-12-12. Its dataloader, error and limit questions live in [[backend/frameworks/net-http/06-other-ways-to-talk/053-graphql-2|GraphQL 2: N+1, Errors and Limits]] now.

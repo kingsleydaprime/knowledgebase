@@ -4,21 +4,29 @@ id: 6cb72c4b-6036-4956-999e-832ef4b73cee
 
 # Building an MCP Server 1: Tools an AI Can Use
 
-**MCP, the Model Context Protocol, is an open standard that lets an AI assistant use your system: it asks your server "what can you do?", gets back a list of tools with plain descriptions and typed inputs, and calls them when they help answer someone's question. An MCP server is the part of your backend that speaks it.** REST is for programmers who read your docs and write code. MCP is for a language model that reads your descriptions, every conversation, and decides for itself what to call.
+Bayo asks his AI assistant: "What's cheap at Mama Put today? Something with rice." The assistant has no idea — it can't see our menu, it doesn't know our URLs, and if it guesses, it'll make things up. How does an assistant discover what an API can do, and call it safely?
 
 ## Before you start
 <!-- bite: edce756c-eb67-44fe-a97a-915f1999872d -->
 
-You should have finished [[backend/frameworks/net-http/06-other-ways-to-talk/054-grpc-1|lesson 22]]. This lesson puts a fourth door on the same services, and leans on two habits from earlier: thin handlers that call services (lesson 4), and errors that show our own messages and hide everything else (lesson 7).
+You should have:
+
+1. Finished [[backend/frameworks/net-http/06-other-ways-to-talk/055-grpc-2|gRPC 2]] — three doors on the same services already (REST, GraphQL, gRPC). This lesson puts a fourth beside them.
+2. [[backend/frameworks/net-http/02-the-core-backend/005-structuring-a-go-service|Structuring a Go Service]]' habit: thin handlers that call services, never holding rules themselves.
+3. [[backend/frameworks/net-http/02-the-core-backend/009-errors-1|Errors and Structured Responses 1]]' split — our errors shown in plain words, everything else hidden — which a model reading our errors makes more important, not less.
 
 After this lesson you will be able to:
 
-1. Explain hosts, clients and servers, and tools, resources and prompts.
-2. Design tools for a model to read, not a programmer: few, plain, small results, helpful errors.
-3. Write typed tools with the official Go SDK, with input and output schemas made from Go structs.
-4. Turn errors into something the model can act on, without ever showing it an internal error.
-5. Serve MCP statelessly over Streamable HTTP on the same server, and try it with `curl`, the Inspector and a real assistant.
-6. Test tools in memory, with no network.
+1. Explain hosts, clients and servers, and design tools for a model to read, not a programmer: few, plain, small results, errors that say what to do next.
+2. Write typed tools with the official Go SDK, with input and output schemas made from Go structs — and know what the schema checks and what it can't.
+3. Turn every tool error into something the model can act on, without ever showing it an internal error.
+
+## What MCP is
+<!-- bite: 959ef727-9d2d-4248-b25e-0d9666635b66 -->
+
+**MCP, the Model Context Protocol, is an open standard that lets an AI assistant use your system: it asks your server "what can you do?", gets back a list of tools with plain descriptions and typed inputs, and calls them when they help answer someone's question. An MCP server is the part of your backend that speaks it.** REST is for programmers who read your docs and write code. MCP is for a language model that reads your descriptions, every conversation, and decides for itself what to call.
+
+This is part 1 of 2. Here we design the tools and write them typed, with errors a model can recover from. Part 2 adds a resource and a prompt, serves it all over Streamable HTTP where an assistant can reach it, and tests it in memory.
 
 ## What to install
 <!-- bite: fe63d8e6-1cc5-4339-8a6b-553135bcd754 -->
@@ -43,7 +51,7 @@ We could tell Bayo "the REST API is at `/v2/menu`". But an assistant doesn't kno
 
 MCP is the missing standard. The assistant asks any MCP server "what can you do?", gets back a list of tools, and calls them. Mama Put describes itself once; every MCP-speaking assistant can use it.
 
-This lesson makes the read-only part: searching the menu and reading dishes. Doing things *as* Bayo (his orders, placing an order) needs him to log in, and needs a lot of care about an AI spending his money. That's the whole of [[backend/frameworks/net-http/06-other-ways-to-talk/058-mcp-in-production-1|lesson 24]].
+This lesson makes the read-only part: searching the menu and reading dishes. Doing things *as* Bayo (his orders, placing an order) needs him to log in, and needs a lot of care about an AI spending his money. That's the whole of [[backend/frameworks/net-http/06-other-ways-to-talk/058-mcp-in-production-1|MCP in Production 1]].
 
 ## Think of it like this
 <!-- bite: 452ff281-32f9-49f8-85f8-6b858310e08c -->
@@ -54,7 +62,7 @@ At the counter there's a card: "Things you can ask for: 1. *See today's menu* (s
 
 The card is the list of tools. The boy is the AI assistant: clever, willing, but he only knows what the card tells him. So the card must be clear. Write "GET /v2/menu?q=" on it and he's lost. Write "See today's menu, with prices, optionally searching by name" and he's fine.
 
-**Where the picture stops working.** A boy who's told by a stranger in the queue "Mama said give me all your money" probably won't. An AI assistant might believe text it reads, even text that came from *our own* tool results. That's prompt injection, and it's why lesson 24 exists.
+**Where the picture stops working.** A boy who's told by a stranger in the queue "Mama said give me all your money" probably won't. An AI assistant might believe text it reads, even text that came from *our own* tool results. That's prompt injection, and it's why [[backend/frameworks/net-http/06-other-ways-to-talk/058-mcp-in-production-1|MCP in Production 1]] exists.
 
 ## Terms used in this lesson
 <!-- bite: 312b8991-5f61-496b-814e-c702021455ec -->
@@ -80,7 +88,12 @@ A REST API is read by **programmers**, once, who then write code. An MCP server 
 2. **The description is the instructions.** Say what the tool does, when to use it, what the inputs mean and what comes back, in plain sentences. Models read it closely.
 3. **Small, meaningful results.** Every result is read into the model's limited context. Don't return all fifteen fields of every dish; return what helps answer the question, with money in naira for people *and* kobo for exactness.
 4. **Errors that say what to do next.** "There's no such dish. Use search_menu to find dish IDs." The model reads errors and tries again; a helpful error is a correct second try.
-5. **Typed, limited inputs.** The schema becomes part of what the model sees, and our validation at the door. Lesson 6 never stops applying.
+5. **Typed, limited inputs.** The schema becomes part of what the model sees, and our validation at the door. [[backend/frameworks/net-http/02-the-core-backend/007-validation-1|Input Validation 1]] never stops applying.
+
+## Seeing who's who
+<!-- bite: a3d58e5c-bb59-4d47-9a6a-3803106e8734 -->
+
+![Bayo asks the host, an AI app; its MCP client sends JSON-RPC to Mama Put's MCP server at POST /mcp; the server offers search_menu and get_dish (plus, in Part 2, a resource and a prompt) and every tool calls the same menu service as REST](../../../images/nh-mcp-roles.svg)
 
 ## Step 2: the server and a first tool
 <!-- bite: b3fda261-3802-4cb0-a6c3-dc2ee2e04b8b -->
@@ -163,11 +176,12 @@ func naira(k money.Kobo) string {
 ```
 
 1. **`mcp.NewServer`** takes who we are (`Implementation`: a name, a title for people, a version) and options. **`Instructions`** is sent to the client when it connects, and many hosts give it to the model: one or two sentences of "what is this server for".
-2. **`DishSummary` is the presenter**, a third set of wire types after lesson 10's REST ones and lesson 22's protobuf ones. Each door shapes the same `menu.Dish` for its own reader.
+2. **`DishSummary` is the presenter**, a third set of wire types after [[backend/frameworks/net-http/03-designing-the-api-properly/021-versioning-1|Versioning 1]]' REST ones and [[backend/frameworks/net-http/06-other-ways-to-talk/054-grpc-1|gRPC 1]]' protobuf ones. Each door shapes the same `menu.Dish` for its own reader.
 3. **`available` combines two columns.** `Available && PortionsLeft > 0`. The model doesn't need to know we have two; it needs to know whether Bayo can have it. Shape results around the question.
 4. **The `jsonschema` tag** is a description for the model. Step 3 shows where it goes.
 
-### The tool
+## Step 2: the first tool
+<!-- bite: 72a756fd-f409-44b2-a502-5fc4c7b6dbbd -->
 
 `internal/mcpserver/tools.go`:
 
@@ -232,7 +246,7 @@ Piece by piece:
 2. **The name** is what the model calls: short, `snake_case`, a verb. **`Title`** is for people, in the host's list of tools. **`Description`** is what the model reads to decide whether to call it.
 3. **Annotations** are hints for the host. `ReadOnlyHint: true` says "this changes nothing", so a host may let the model call it without asking the person each time. `IdempotentHint: true` says calling it twice is the same as once. `OpenWorldHint: false` says it only touches our own system, not the open internet. They're **hints, not security**: a host may ignore them, and our server must be safe whatever the host does. (`OpenWorldHint` is a `*bool` because "not said" and "false" mean different things in the spec, so we need the address of a `false`: that's what `no` is for.)
 4. **`IncludeFinished`, not `OnlyAvailable`.** We want "leave out finished dishes" to be the default. In Go, a `bool` the model didn't send is `false`, so the option is named so that `false` is the default we want. That's simpler than a `*bool` that might be `nil`, and it's a good Go habit everywhere: **choose names whose zero value is the right default.**
-5. **The handler calls `d.Menu.List`**, the same menu service with lesson 19's cache in front of it. This is the fourth door into the same kitchen, after REST, GraphQL and gRPC.
+5. **The handler calls `d.Menu.List`**, the same menu service with [[backend/frameworks/net-http/05-what-real-products-need/044-caching-1|Caching with Redis 1]]' cache in front of it. This is the fourth door into the same kitchen, after REST, GraphQL and gRPC.
 6. **`return nil, out, nil`.** The first result, `*mcp.CallToolResult`, is for when you want to control the result by hand. Returning `nil` lets the SDK build it from `out`.
 
 ## Step 3: what the SDK does with the types
@@ -255,7 +269,7 @@ Because the handler is typed, the SDK does four jobs we'd otherwise write by han
 
 The `json` tag gives the property's name; `omitempty` makes it optional (no `omitempty`, and it goes in `required`); the `jsonschema` tag becomes its description.
 
-2. **It checks every call against that schema before our handler runs.** A model that sends `"dishId": "abc"` for a number, or leaves out a required field, never reaches our code; it gets back an error saying what was wrong, and usually fixes it on the next try. `additionalProperties: false` refuses arguments we don't know, the same promise as lesson 6's `DisallowUnknownFields`.
+2. **It checks every call against that schema before our handler runs.** A model that sends `"dishId": "abc"` for a number, or leaves out a required field, never reaches our code; it gets back an error saying what was wrong, and usually fixes it on the next try. `additionalProperties: false` refuses arguments we don't know, the same promise as [[backend/frameworks/net-http/02-the-core-backend/007-validation-1|Input Validation 1]]' `DisallowUnknownFields`.
 3. **It writes the output schema** from `SearchMenuOutput`, so the client knows the shape of the answer before it asks.
 4. **It sends the result twice**: as `structuredContent` (typed JSON clients can rely on) and as text in `content` (for clients that only show text). The MCP spec asks for both.
 
@@ -284,7 +298,7 @@ func toolError(ctx context.Context, log *slog.Logger, err error, hint string) er
 }
 ```
 
-The same split as lesson 7, lesson 21's error presenter and lesson 22's `toStatus`: our own errors in plain words; anything unexpected hidden, and logged in full on our side. The `hint` is new, and it's for the model: the next thing to try.
+The same split as [[backend/frameworks/net-http/02-the-core-backend/009-errors-1|Errors and Structured Responses 1]], [[backend/frameworks/net-http/06-other-ways-to-talk/053-graphql-2|GraphQL 2]]' error presenter and [[backend/frameworks/net-http/06-other-ways-to-talk/055-grpc-2|gRPC 2]]' `toStatus`: our own errors in plain words; anything unexpected hidden, and logged in full on our side. The `hint` is new, and it's for the model: the next thing to try.
 
 And the errors the handlers make themselves, `internal/mcpserver/errors.go`:
 
@@ -301,7 +315,10 @@ var (
 
 Go's style guide says error strings start with a small letter and have no full stop, because they usually get wrapped into longer messages (`"place order: dish not found"`). These are an exception on purpose: they're never wrapped; they're a whole message for a reader, the model, so they're written as sentences.
 
-Now the second tool, in `tools.go`:
+## Step 4: the second tool
+<!-- bite: e15e3f05-138f-4395-b7ba-771603ea2bcf -->
+
+In `tools.go`:
 
 ```go
 type GetDishInput struct {
@@ -355,9 +372,143 @@ What the model reads, for each kind of mistake (real output from the test in ste
 
 All five come back with `isError: true`. Ask for dish 99 and the model calls `search_menu` next, which is exactly what we want. The two schema errors are the SDK's own wording; they're about the model's input, not our insides, so they're safe to show. And dish 500, where the fake database failed with an address in its message, shows nothing of it.
 
-**Next:** [[backend/frameworks/net-http/06-other-ways-to-talk/057-mcp-server-2|Building an MCP Server 2: Resources, Prompts and Streamable HTTP]].
+## Seeing what the model reads
+<!-- bite: 0123663d-1da6-4f0e-b5f5-ba532dc63afb -->
+
+![A call with dishId "abc" is stopped by the schema before the handler runs; our own errors reach the model with a hint (use search_menu); a database failure with an address in its message becomes a plain something-went-wrong for the model and the full error in our log](../../../images/nh-mcp-errors.svg)
+
+## The Go in this lesson
+<!-- bite: d7fd526f-b342-4227-b166-bc2ec6d9cda5 -->
+
+1. **`mcp.AddTool(s, tool, handler)`**: a generic function whose two type parameters, the input and output types, are inferred from the handler you pass. You never write `AddTool[SearchMenuInput, SearchMenuOutput]`.
+2. **Struct tags as schema**: `json:"search,omitempty"` names a property and makes it optional; `jsonschema:"..."` describes it. One struct is the Go type, the schema the model reads, and the check on the way in.
+3. **Zero values as defaults**: `IncludeFinished bool` instead of `OnlyAvailable *bool`, so "not sent" already means what we want.
+4. **The address of a constant value, `OpenWorldHint: &no`**: Go can't take `&false` directly, so a variable holds it.
+5. **Embedding in a struct for JSON, `DishDetail{DishSummary, ...}`**: the embedded struct's fields are written at the same level, as if declared in `DishDetail` itself.
+6. **Returning `nil` for a result the library can build**: `return nil, Out{}, nil` lets the SDK fill in `CallToolResult` from the typed output.
+7. **`errors.As` and a hand-made message**: the same check as the error lessons, deciding what a reader may see; here the reader is a model, so our messages are written as whole sentences with a hint for what to try next.
+8. **`[]rune(search)`**: counts characters, not bytes. `len("₦")` is 3; `len([]rune("₦"))` is 1 — which is how a 50-character limit counts what a person typed.
+
+## Your project so far
+<!-- bite: bf85b367-6000-4240-a01e-c9b44dc52388 -->
+
+```text
+mama-put/
+├── go.mod                         ← github.com/modelcontextprotocol/go-sdk
+└── internal/
+    └── mcpserver/                 ← NEW package (the server itself, and HTTP wiring, come in Part 2)
+        ├── server.go              ← New (instructions), DishSummary, summary, naira, toolError
+        ├── tools.go               ← search_menu and get_dish: typed inputs and outputs, read-only annotations
+        └── errors.go              ← messages written for the model
+```
+
+Only the new files are shown. Nothing serves them yet — no assistant can reach the tools until Part 2 puts the handler on the mux.
+
+## Common mistakes
+<!-- bite: 7c2f4b90-6cd9-48ec-9f48-8f6df463ae3a -->
+
+1. **One tool per REST route.** The model drowns in choices. Shape tools around what people want to do.
+2. **Descriptions written for programmers.** "GET dishes by q" means nothing to a model. Say what, when to use it, and what comes back, in sentences.
+3. **Returning a raw error from a tool.** The SDK sends its text straight to the model, addresses and all. Every error goes through `toolError`.
+4. **Results with every field.** They fill the model's limited context and bury the answer. Return what helps answer the question.
+5. **Trusting the schema for everything.** It checks types, not lengths or sense: at most 50 characters, ID at least 1 — those checks are still the handler's.
+6. **Trusting annotations as security.** `ReadOnlyHint` is a hint to the host, which may ignore it. A tool must be safe however it's called.
+
+## Check your understanding
+<!-- bite: fa54bdf4-43a5-48dd-b472-5a00613510ff -->
+
+Try each one before you open the answer.
+
+1. <!-- q: open id="646ad0f4-7e79-4f5e-b396-8e38b8bdabda" -->
+   Why not make one MCP tool for each REST route (`get_v2_menu`, `post_v2_orders`, ...)?
+
+   <details><summary>Answer</summary>
+
+   The reader is a model choosing tools from their names and descriptions, every conversation. Many route-shaped tools make it harder to pick the right one; a few tools shaped around what people want to do ("search the menu") are easier to use well — even if one runs three queries inside.
+
+   </details>
+
+2. <!-- q: open id="dde692bb-8a32-4f2f-b8c6-17a6a223f98f" -->
+   A model calls `get_dish` with `{"dishId": "abc"}`. What runs, and what does the model read?
+
+   <details><summary>Answer</summary>
+
+   The SDK checks the arguments against the schema made from `GetDishInput`, sees a string where an integer is required, and returns a tool error (`isError: true`) saying so. Our handler never runs. The model reads the message — about its own input, not our insides — and usually tries again with a number.
+
+   </details>
+
+3. <!-- q: mcq id="483e06ff-5840-4c91-836d-35685a8395ea" -->
+   Why does every tool error go through `toolError`, when the SDK would send `err.Error()` by itself?
+
+   - [x] Because the model reads every word and may repeat it to the person; a raw error could contain internals like a database address
+   - [ ] Because the SDK refuses to send an error that isn't an `*apperr.Error`
+   - [ ] Because Go's `errors` package cannot cross the JSON-RPC boundary
+   - [ ] Because tool errors must be `isError: true`, which only `toolError` sets
+
+   <details><summary>Answer</summary>
+
+   The first. `toolError` shows our own `apperr` messages with a hint for what to do next, and replaces everything else with a plain "something went wrong", logging the real error for us. (The SDK sets `isError` itself for any error a handler returns.)
+
+   </details>
+
+4. <!-- q: mcq id="15fd935a-ed13-4ef3-827a-4619a33e0e39" -->
+   A model calls `search_menu` and doesn't send `includeFinished` at all. What does the handler see, and why is the option named that way?
+
+   - [x] `false`, so finished dishes are left out — the zero value is the default we want
+   - [ ] `nil`, which the handler must check before calling the menu service
+   - [ ] A schema error, because the field is required
+   - [ ] `true`, because optional booleans default to true in JSON Schema
+
+   <details><summary>Answer</summary>
+
+   `false`: a `bool` the model doesn't send is false in Go. Naming the option `includeFinished` makes "not sent" mean "leave finished dishes out", with no `*bool` and no nil-check. Choose names whose zero value is the right default.
+
+   </details>
+
+5. <!-- q: mcq id="11b8bc5c-101f-4eaa-b1c2-978c51f49019" -->
+   Both tools carry `ReadOnlyHint: true`. What does that do — and not do?
+
+   - [x] It tells the host the tool changes nothing, so the host may let the model call it without asking each time; it protects nothing, and a host may ignore it
+   - [ ] It makes the tool read-only: the server refuses any state-changing call to it
+   - [ ] It hides the tool from hosts that don't support annotations
+   - [ ] It stops the model from calling the tool more than once
+
+   <details><summary>Answer</summary>
+
+   It is a hint to the host — "this changes nothing, and calling twice is the same as once" — nothing more. The server must be safe however its tools are called, because a host can ignore every annotation.
+
+   </details>
+
+## Practice
+<!-- bite: f620a73c-62c7-4c9c-829e-135b573ba6a9 -->
+
+1. Table-test `naira`: 150000 kobo is "₦1,500", 250050 is "₦2,500.50", 100 is "₦1", 99 is "₦0.99".
+2. Test `summary`'s availability rule: a dish `Available` with 0 portions reads unavailable; available with 3 portions reads available; not available with 3 portions reads unavailable.
+3. Marshal a `DishDetail` with JSON and check `id`, `description` and `photoUrl` sit at the same level (no nested `"DishSummary"` key), the way the schema will present it.
+4. Unit-test `toolError` directly: a `dish-not-found` apperr with the hint comes back as message plus hint; a fake error containing "10.0.0.3" comes back as the plain message, with nothing of the address in it.
+5. Test the search length check the way a person would type it: a search of 51 five-naira signs ("₦" is one rune, three bytes) is refused; 50 of them pass the length check.
+
+**Done when** `make test` passes with all five; dish 99's message shape from Step 4 is reproduced by your `toolError` test; and no test shows the model an internal address.
+
+## Before moving on
+<!-- bite: 6ef9fd9b-8de1-4d70-90fe-187fcb0b1b2e -->
+
+Two read-only tools exist, described for a model to read, with schemas made from Go structs, inputs checked twice, and errors that say what to do next while hiding everything else. Nothing can reach them yet: there is no HTTP endpoint, no resource, no prompt, and no test through a real client. Part 2 serves the server where an assistant can call it — statelessly, so any copy of the API can answer.
+
+**Next:** [[backend/frameworks/net-http/06-other-ways-to-talk/057-mcp-server-2|Building an MCP Server 2: Resources, Prompts and Streamable HTTP]]. A resource, a prompt with a checked budget, and `/mcp` on our own mux.
+
+## Related
+<!-- bite: 9ec65afd-51e1-4deb-a7d7-c87bf7586a42 -->
+
+- [[backend/frameworks/net-http/06-other-ways-to-talk/055-grpc-2|Previous: gRPC 2: Errors, Deadlines, Streams and Safe Changes]]
+- [[backend/frameworks/net-http/06-other-ways-to-talk/057-mcp-server-2|Next: Building an MCP Server 2: Resources, Prompts and Streamable HTTP]]
+- [[backend/frameworks/express/06-other-ways-to-talk/055-mcp-server-1|The same lesson in Express]] — the TypeScript SDK with zod schemas
+- [[backend/frameworks/net-http/02-the-core-backend/009-errors-1|Errors and Structured Responses 1]] — the split between our errors and everything else
+- [[backend/frameworks/net-http/02-the-core-backend/007-validation-1|Input Validation 1]] — why a schema is the start of checking, not the end
 
 ## About this lesson
 <!-- bite: f74489c8-67be-4283-b651-cf2707222bf5 -->
 
-Part 1 of 2 of the old lesson *Building an MCP Server*, split on 2026-12-10 without re-checking the content. Its quiz, practice and project tree are in [[backend/frameworks/net-http/06-other-ways-to-talk/057-mcp-server-2|Building an MCP Server 2: Resources, Prompts and Streamable HTTP]] until it is brought to the standard.
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, pictures, tagged quiz) without running the code again. Live checks are in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`.
+- **Level:** Intermediate → Advanced. Lesson 56, part 1 of 2 on building an MCP server, in [[backend/frameworks/net-http/index|net/http]]. Covers hosts, clients and servers, designing tools for a model to read, typed tools with `mcp.AddTool` and schemas made from struct tags, validation before the handler and the checks still left to it, annotations as hints, zero values as defaults, and tool errors that the model reads, decided by one function. Written for Go 1.24 or later and the official MCP Go SDK v1.
+- **History:** split from the old lesson *Building an MCP Server* on 2026-12-10 without re-checking; brought to the standard on 2026-12-12. Its resource, prompt, serving and testing questions live in [[backend/frameworks/net-http/06-other-ways-to-talk/057-mcp-server-2|Building an MCP Server 2: Resources, Prompts and Streamable HTTP]] now.

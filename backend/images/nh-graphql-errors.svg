@@ -1,0 +1,39 @@
+<svg role="img" width="823pt" height="155pt"
+ viewBox="0.00 0.00 823.00 155.00" xmlns="http://www.w3.org/2000/svg">
+<title>One error presenter, three cases: our apperr errors (not Internal) are shown with their message, code and kind at the field path, and data for the fields that worked still comes back with 200; GraphQL's own validation errors are shown; anything else, a database address in its message, becomes code internal to the client and the full error in our log</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 136.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-136.58 804.73,-136.58 804.73,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M456.35,-118.58C456.35,-118.58 304.25,-118.58 304.25,-118.58 298.25,-118.58 292.25,-112.58 292.25,-106.58 292.25,-106.58 292.25,-94.58 292.25,-94.58 292.25,-88.58 298.25,-82.58 304.25,-82.58 304.25,-82.58 456.35,-82.58 456.35,-82.58 462.35,-82.58 468.35,-88.58 468.35,-94.58 468.35,-94.58 468.35,-106.58 468.35,-106.58 468.35,-112.58 462.35,-118.58 456.35,-118.58"/>
+<text xml:space="preserve" text-anchor="middle" x="380.3" y="-94.98" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a resolver returns an error</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M240.6,-43.83C240.6,-43.83 12,-43.83 12,-43.83 6,-43.83 0,-37.83 0,-31.83 0,-31.83 0,-18.75 0,-18.75 0,-12.75 6,-6.75 12,-6.75 12,-6.75 240.6,-6.75 240.6,-6.75 246.6,-6.75 252.6,-12.75 252.6,-18.75 252.6,-18.75 252.6,-31.83 252.6,-31.83 252.6,-37.83 246.6,-43.83 240.6,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="126.3" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">our apperr, not Internal</text>
+<text xml:space="preserve" text-anchor="middle" x="126.3" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">message + code + kind + fields, at path</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M319.14,-81.93C282.72,-71.42 236.31,-58.03 198.15,-47.02"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="199.06,-44.37 190.59,-44.84 197.5,-49.75 199.06,-44.37"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M470.98,-43.83C470.98,-43.83 289.62,-43.83 289.62,-43.83 283.62,-43.83 277.62,-37.83 277.62,-31.83 277.62,-31.83 277.62,-18.75 277.62,-18.75 277.62,-12.75 283.62,-6.75 289.62,-6.75 289.62,-6.75 470.98,-6.75 470.98,-6.75 476.98,-6.75 482.98,-12.75 482.98,-18.75 482.98,-18.75 482.98,-31.83 482.98,-31.83 482.98,-37.83 476.98,-43.83 470.98,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="380.3" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GraphQL&#39;s own</text>
+<text xml:space="preserve" text-anchor="middle" x="380.3" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a bad field or argument: shown</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M380.3,-82.21C380.3,-73.73 380.3,-63.32 380.3,-53.79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="383.1,-53.81 380.3,-45.81 377.5,-53.81 383.1,-53.81"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M774.72,-50.58C774.72,-50.58 519.88,-50.58 519.88,-50.58 513.88,-50.58 507.87,-44.58 507.87,-38.58 507.87,-38.58 507.87,-12 507.87,-12 507.87,-6 513.88,0 519.88,0 519.88,0 774.72,0 774.72,0 780.72,0 786.72,-6 786.72,-12 786.72,-12 786.72,-38.58 786.72,-38.58 786.72,-44.58 780.72,-50.58 774.72,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="647.3" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">anything else</text>
+<text xml:space="preserve" text-anchor="middle" x="647.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">client: Something went wrong, code internal</text>
+<text xml:space="preserve" text-anchor="middle" x="647.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">log: the whole error, with request ID</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M444.59,-81.93C475.4,-73.48 513.01,-63.15 547.42,-53.71"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="548.13,-56.41 555.11,-51.6 546.65,-51.01 548.13,-56.41"/>
+</g>
+</g>
+</svg>

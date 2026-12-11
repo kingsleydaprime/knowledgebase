@@ -1,0 +1,39 @@
+<svg role="img" width="445pt" height="224pt"
+ viewBox="0.00 0.00 445.00 224.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two doors, one kitchen: REST routes and GraphQL resolvers are both thin, and both call the same menu, order and user services, so every rule (the 20-plate limit, ownership, paid before ready) holds in both</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 205.66)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-205.66 427.23,-205.66 427.23,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M180.6,-187.66C180.6,-187.66 12,-187.66 12,-187.66 6,-187.66 0,-181.66 0,-175.66 0,-175.66 0,-162.58 0,-162.58 0,-156.58 6,-150.58 12,-150.58 12,-150.58 180.6,-150.58 180.6,-150.58 186.6,-150.58 192.6,-156.58 192.6,-162.58 192.6,-162.58 192.6,-175.66 192.6,-175.66 192.6,-181.66 186.6,-187.66 180.6,-187.66"/>
+<text xml:space="preserve" text-anchor="middle" x="96.3" y="-170.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">REST: /v2/orders, /v2/menu</text>
+<text xml:space="preserve" text-anchor="middle" x="96.3" y="-156.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">routes, validation, presenters</text>
+</g>
+<g id="node3" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M266.85,-118.58C266.85,-118.58 141.75,-118.58 141.75,-118.58 135.75,-118.58 129.75,-112.58 129.75,-106.58 129.75,-106.58 129.75,-80 129.75,-80 129.75,-74 135.75,-68 141.75,-68 141.75,-68 266.85,-68 266.85,-68 272.85,-68 278.85,-74 278.85,-80 278.85,-80 278.85,-106.58 278.85,-106.58 278.85,-112.58 272.85,-118.58 266.85,-118.58"/>
+<text xml:space="preserve" text-anchor="middle" x="204.3" y="-101.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the same services</text>
+<text xml:space="preserve" text-anchor="middle" x="204.3" y="-87.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu · orders · auth</text>
+<text xml:space="preserve" text-anchor="middle" x="204.3" y="-74.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(every rule lives here)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M122.72,-150.06C133.99,-142.35 147.46,-133.15 160.17,-124.46"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="161.69,-126.81 166.71,-119.99 158.53,-122.19 161.69,-126.81"/>
+</g>
+<g id="node2" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M397.23,-187.66C397.23,-187.66 229.38,-187.66 229.38,-187.66 223.38,-187.66 217.38,-181.66 217.38,-175.66 217.38,-175.66 217.38,-162.58 217.38,-162.58 217.38,-156.58 223.38,-150.58 229.38,-150.58 229.38,-150.58 397.23,-150.58 397.23,-150.58 403.23,-150.58 409.23,-156.58 409.23,-162.58 409.23,-162.58 409.23,-175.66 409.23,-175.66 409.23,-181.66 403.23,-187.66 397.23,-187.66"/>
+<text xml:space="preserve" text-anchor="middle" x="313.3" y="-170.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GraphQL: POST /graphql</text>
+<text xml:space="preserve" text-anchor="middle" x="313.3" y="-156.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">schema.graphqls + resolvers</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M286.64,-150.06C275.26,-142.35 261.67,-133.15 248.84,-124.46"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="250.42,-122.15 242.23,-119.98 247.28,-126.79 250.42,-122.15"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M273.98,-36C273.98,-36 134.62,-36 134.62,-36 128.62,-36 122.63,-30 122.63,-24 122.63,-24 122.63,-12 122.63,-12 122.63,-6 128.62,0 134.62,0 134.62,0 273.98,0 273.98,0 279.98,0 285.98,-6 285.98,-12 285.98,-12 285.98,-24 285.98,-24 285.98,-30 279.98,-36 273.98,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="204.3" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">repositories &#45;&gt; Postgres</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M204.3,-67.48C204.3,-60.51 204.3,-52.91 204.3,-45.83"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="207.1,-46.13 204.3,-38.13 201.5,-46.13 207.1,-46.13"/>
+</g>
+</g>
+</svg>

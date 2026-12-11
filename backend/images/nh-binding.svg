@@ -1,0 +1,41 @@
+<svg role="img" width="867pt" height="169pt"
+ viewBox="0.00 0.00 867.00 169.00" xmlns="http://www.w3.org/2000/svg">
+<title>Binding, field by field: gqlgen reads name, available and special straight off menu.Dish; price (Money, not kobo) and thumbnailUrl (our field is PhotoThumb) need resolvers; portionsLeft matches the struct but resolver: true forces a resolver so staff-only can be checked; PasswordHash is not in the schema at all, so it can never be sent</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 151.16)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-151.16 849.1,-151.16 849.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M527.85,-133.16C527.85,-133.16 306.75,-133.16 306.75,-133.16 300.75,-133.16 294.75,-127.16 294.75,-121.16 294.75,-121.16 294.75,-94.58 294.75,-94.58 294.75,-88.58 300.75,-82.58 306.75,-82.58 306.75,-82.58 527.85,-82.58 527.85,-82.58 533.85,-82.58 539.85,-88.58 539.85,-94.58 539.85,-94.58 539.85,-121.16 539.85,-121.16 539.85,-127.16 533.85,-133.16 527.85,-133.16"/>
+<text xml:space="preserve" text-anchor="middle" x="417.3" y="-115.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">schema Dish</text>
+<text xml:space="preserve" text-anchor="middle" x="417.3" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">id, name, price, available, special,</text>
+<text xml:space="preserve" text-anchor="middle" x="417.3" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">description, thumbnailUrl, portionsLeft</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M222.6,-43.83C222.6,-43.83 12,-43.83 12,-43.83 6,-43.83 0,-37.83 0,-31.83 0,-31.83 0,-18.75 0,-18.75 0,-12.75 6,-6.75 12,-6.75 12,-6.75 222.6,-6.75 222.6,-6.75 228.6,-6.75 234.6,-12.75 234.6,-18.75 234.6,-18.75 234.6,-31.83 234.6,-31.83 234.6,-37.83 228.6,-43.83 222.6,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="117.3" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">read straight off menu.Dish</text>
+<text xml:space="preserve" text-anchor="middle" x="117.3" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">name, available, special, description</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M324.84,-82.04C282.84,-70.75 233.73,-57.56 193.84,-46.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="194.6,-44.15 186.15,-44.78 193.15,-49.56 194.6,-44.15"/>
+</g>
+<g id="node3" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M562.73,-50.58C562.73,-50.58 271.88,-50.58 271.88,-50.58 265.88,-50.58 259.88,-44.58 259.88,-38.58 259.88,-38.58 259.88,-12 259.88,-12 259.88,-6 265.88,0 271.88,0 271.88,0 562.73,0 562.73,0 568.73,0 574.73,-6 574.73,-12 574.73,-12 574.73,-38.58 574.73,-38.58 574.73,-44.58 568.73,-50.58 562.73,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="417.3" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">needs a resolver</text>
+<text xml:space="preserve" text-anchor="middle" x="417.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">price (Money shape), thumbnailUrl (PhotoThumb),</text>
+<text xml:space="preserve" text-anchor="middle" x="417.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">portionsLeft (resolver: true, staff only)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M417.3,-82.26C417.3,-75.29 417.3,-67.59 417.3,-60.18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="420.1,-60.54 417.3,-52.54 414.5,-60.55 420.1,-60.54"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M819.1,-43.83C819.1,-43.83 611.5,-43.83 611.5,-43.83 605.5,-43.83 599.5,-37.83 599.5,-31.83 599.5,-31.83 599.5,-18.75 599.5,-18.75 599.5,-12.75 605.5,-6.75 611.5,-6.75 611.5,-6.75 819.1,-6.75 819.1,-6.75 825.1,-6.75 831.1,-12.75 831.1,-18.75 831.1,-18.75 831.1,-31.83 831.1,-31.83 831.1,-37.83 825.1,-43.83 819.1,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="715.3" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PasswordHash, Email on auth.User</text>
+<text xml:space="preserve" text-anchor="middle" x="715.3" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">not in the schema: never sent</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M509.14,-82.04C550.87,-70.75 599.64,-57.56 639.27,-46.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="639.91,-49.58 646.9,-44.79 638.45,-44.17 639.91,-49.58"/>
+</g>
+</g>
+</svg>

@@ -23,11 +23,28 @@ For each entry, capture the details that help decide whether to use it:
 Keep notes short and practical. A link without context is hard to evaluate
 later; a long review is unnecessary unless the resource deserves one.
 
-## Collections to grow
+## Groups
 
-Create a note when you have resources to collect under that purpose:
+Like the other subjects, resources sit in numbered groups, with numbered
+notes inside each group. A group folder is created when its first entry is
+worth saving — the numbers below are reserved so later groups slot in
+without renumbering.
 
-- AI websites and tools
+1. [[useful-resources/01-ai-coding-tools/index|01 — AI Coding Tools]] —
+   Claude Code, OpenCode and Perch AI: what a coding agent is, how the tools
+   differ, and which shape fits which job.
+2. [[useful-resources/02-code-editors/index|02 — Code Editors]] —
+   VS Code, PearAI, Cursor, Zed, Sublime Text, Neovim and Helix: graphical
+   vs terminal, AI built in vs bolted on, ecosystems vs batteries included.
+3. **03 — Useful Repos** *(planned)* — GitHub repositories worth finding
+   again: starter templates, reference implementations, awesome-lists and
+   libraries picked up along the way.
+4. **04 — Job Repos** *(planned)* — repositories tied to the job hunt:
+   portfolio projects worth showing, practice and interview repos, and
+   trackers — filled in as real examples are worth keeping.
+
+Later collections, not yet numbered:
+
 - Websites for research, discovery, and finding answers
 - Free courses and learning resources
 - Useful prompts and agent skills

@@ -1,0 +1,56 @@
+<svg role="img" width="329pt" height="417pt"
+ viewBox="0.00 0.00 329.00 417.00" xmlns="http://www.w3.org/2000/svg">
+<title>An AI must not spend money on a guess: prepare_order checks everything and saves a 5-minute quote under the person's own key; place_order takes only the quoteId, asks Bayo through the host when it can, takes the quote once with GETDEL, places exactly what was quoted and unpaid; Bayo pays himself from the link</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 399.4)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-399.4 311.1,-399.4 311.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M251.1,-381.4C251.1,-381.4 42,-381.4 42,-381.4 36,-381.4 30,-375.4 30,-369.4 30,-369.4 30,-356.32 30,-356.32 30,-350.32 36,-344.32 42,-344.32 42,-344.32 251.1,-344.32 251.1,-344.32 257.1,-344.32 263.1,-350.32 263.1,-356.32 263.1,-356.32 263.1,-369.4 263.1,-369.4 263.1,-375.4 257.1,-381.4 251.1,-381.4"/>
+<text xml:space="preserve" text-anchor="middle" x="146.55" y="-364.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">prepare_order(dish, quantity 1 to 5)</text>
+<text xml:space="preserve" text-anchor="middle" x="146.55" y="-350.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">checks dish, availability, price</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M281.1,-312.32C281.1,-312.32 12,-312.32 12,-312.32 6,-312.32 0,-306.32 0,-300.32 0,-300.32 0,-287.24 0,-287.24 0,-281.24 6,-275.24 12,-275.24 12,-275.24 281.1,-275.24 281.1,-275.24 287.1,-275.24 293.1,-281.24 293.1,-287.24 293.1,-287.24 293.1,-300.32 293.1,-300.32 293.1,-306.32 287.1,-312.32 281.1,-312.32"/>
+<text xml:space="preserve" text-anchor="middle" x="146.55" y="-294.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">quote saved 5 min (queue Redis)</text>
+<text xml:space="preserve" text-anchor="middle" x="146.55" y="-281.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">quote:&lt;user&gt;:&lt;id&gt; &#160;2 x Jollof rice, total N3,000</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M146.55,-343.88C146.55,-337.12 146.55,-329.26 146.55,-321.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="149.35,-322.32 146.55,-314.32 143.75,-322.32 149.35,-322.32"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M238.73,-243.24C238.73,-243.24 54.38,-243.24 54.38,-243.24 48.38,-243.24 42.38,-237.24 42.38,-231.24 42.38,-231.24 42.38,-218.16 42.38,-218.16 42.38,-212.16 48.38,-206.16 54.38,-206.16 54.38,-206.16 238.73,-206.16 238.73,-206.16 244.73,-206.16 250.73,-212.16 250.73,-218.16 250.73,-218.16 250.73,-231.24 250.73,-231.24 250.73,-237.24 244.73,-243.24 238.73,-243.24"/>
+<text xml:space="preserve" text-anchor="middle" x="146.55" y="-225.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">place_order(quoteId only)</text>
+<text xml:space="preserve" text-anchor="middle" x="146.55" y="-212.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Peek, ask, then Take (GETDEL)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M146.55,-274.8C146.55,-268.04 146.55,-260.18 146.55,-252.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="149.35,-253.24 146.55,-245.24 143.75,-253.24 149.35,-253.24"/>
+</g>
+<g id="node4" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M242.85,-174.16C242.85,-174.16 50.25,-174.16 50.25,-174.16 44.25,-174.16 38.25,-168.16 38.25,-162.16 38.25,-162.16 38.25,-149.08 38.25,-149.08 38.25,-143.08 44.25,-137.08 50.25,-137.08 50.25,-137.08 242.85,-137.08 242.85,-137.08 248.85,-137.08 254.85,-143.08 254.85,-149.08 254.85,-149.08 254.85,-162.16 254.85,-162.16 254.85,-168.16 248.85,-174.16 242.85,-174.16"/>
+<text xml:space="preserve" text-anchor="middle" x="146.55" y="-156.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">elicitation where the host can:</text>
+<text xml:space="preserve" text-anchor="middle" x="146.55" y="-143.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo confirms on his own screen</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M146.55,-205.72C146.55,-198.96 146.55,-191.1 146.55,-183.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="149.35,-184.16 146.55,-176.16 143.75,-184.16 149.35,-184.16"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M242.1,-105.08C242.1,-105.08 51,-105.08 51,-105.08 45,-105.08 39,-99.08 39,-93.08 39,-93.08 39,-80 39,-80 39,-74 45,-68 51,-68 51,-68 242.1,-68 242.1,-68 248.1,-68 254.1,-74 254.1,-80 254.1,-80 254.1,-93.08 254.1,-93.08 254.1,-99.08 248.1,-105.08 242.1,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="146.55" y="-87.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">placed exactly as quoted, unpaid</text>
+<text xml:space="preserve" text-anchor="middle" x="146.55" y="-74.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">placed_via = mcp</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M146.55,-136.64C146.55,-129.88 146.55,-122.02 146.55,-114.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="149.35,-115.08 146.55,-107.08 143.75,-115.08 149.35,-115.08"/>
+</g>
+<g id="node6" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M253.35,-36C253.35,-36 39.75,-36 39.75,-36 33.75,-36 27.75,-30 27.75,-24 27.75,-24 27.75,-12 27.75,-12 27.75,-6 33.75,0 39.75,0 39.75,0 253.35,0 253.35,0 259.35,0 265.35,-6 265.35,-12 265.35,-12 265.35,-24 265.35,-24 265.35,-30 259.35,-36 253.35,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="146.55" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo opens the payment link himself</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M146.55,-67.36C146.55,-60.69 146.55,-53 146.55,-45.74"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="149.35,-45.76 146.55,-37.76 143.75,-45.76 149.35,-45.76"/>
+</g>
+</g>
+</svg>

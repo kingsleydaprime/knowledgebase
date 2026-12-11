@@ -1,0 +1,48 @@
+<svg role="img" width="969pt" height="141pt"
+ viewBox="0.00 0.00 969.00 141.00" xmlns="http://www.w3.org/2000/svg">
+<title>A protobuf message: every field has a number forever. On the wire only the numbers travel, never the names, so renaming price_kobo to priceKobo changes no bytes, but changing its number from 3 to 7 makes old readers skip it and read every price as 0, with no error (which is what buf breaking catches)</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 123.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-123.08 950.97,-123.08 950.97,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M71.85,-105.08C71.85,-105.08 12,-105.08 12,-105.08 6,-105.08 0,-99.08 0,-93.08 0,-93.08 0,-81.08 0,-81.08 0,-75.08 6,-69.08 12,-69.08 12,-69.08 71.85,-69.08 71.85,-69.08 77.85,-69.08 83.85,-75.08 83.85,-81.08 83.85,-81.08 83.85,-93.08 83.85,-93.08 83.85,-99.08 77.85,-105.08 71.85,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="41.93" y="-81.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 &#160;id &#160;int64</text>
+</g>
+<g id="node7" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M294.48,-37.08C294.48,-37.08 61.38,-37.08 61.38,-37.08 55.38,-37.08 49.38,-31.08 49.38,-25.08 49.38,-25.08 49.38,-12 49.38,-12 49.38,-6 55.38,0 61.38,0 61.38,0 294.48,0 294.48,0 300.48,0 306.48,-6 306.48,-12 306.48,-12 306.48,-25.08 306.48,-25.08 306.48,-31.08 300.48,-37.08 294.48,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="177.93" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">on the wire: numbers and values only</text>
+<text xml:space="preserve" text-anchor="middle" x="177.93" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 = 150000, never the name price_kobo</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M77.66,-68.6C94.58,-60.32 114.98,-50.34 132.95,-41.55"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="133.69,-44.3 139.65,-38.27 131.23,-39.27 133.69,-44.3"/>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M602.97,-105.08C602.97,-105.08 516.88,-105.08 516.88,-105.08 510.87,-105.08 504.87,-99.08 504.87,-93.08 504.87,-93.08 504.87,-81.08 504.87,-81.08 504.87,-75.08 510.87,-69.08 516.88,-69.08 516.88,-69.08 602.97,-69.08 602.97,-69.08 608.97,-69.08 614.97,-75.08 614.97,-81.08 614.97,-81.08 614.97,-93.08 614.97,-93.08 614.97,-99.08 608.97,-105.08 602.97,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="559.92" y="-81.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2 &#160;name &#160;string</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M235.23,-105.08C235.23,-105.08 120.62,-105.08 120.62,-105.08 114.62,-105.08 108.63,-99.08 108.63,-93.08 108.63,-93.08 108.63,-81.08 108.63,-81.08 108.63,-75.08 114.63,-69.08 120.63,-69.08 120.63,-69.08 235.23,-69.08 235.23,-69.08 241.23,-69.08 247.23,-75.08 247.23,-81.08 247.23,-81.08 247.23,-93.08 247.23,-93.08 247.23,-99.08 241.23,-105.08 235.23,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="177.93" y="-81.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 &#160;price_kobo &#160;int64</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M177.93,-68.6C177.93,-61.88 177.93,-54.05 177.93,-46.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="180.73,-47.12 177.93,-39.12 175.13,-47.12 180.73,-47.12"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M749.6,-105.08C749.6,-105.08 652.25,-105.08 652.25,-105.08 646.25,-105.08 640.25,-99.08 640.25,-93.08 640.25,-93.08 640.25,-81.08 640.25,-81.08 640.25,-75.08 646.25,-69.08 652.25,-69.08 652.25,-69.08 749.6,-69.08 749.6,-69.08 755.6,-69.08 761.6,-75.08 761.6,-81.08 761.6,-81.08 761.6,-93.08 761.6,-93.08 761.6,-99.08 755.6,-105.08 749.6,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="700.92" y="-81.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4 &#160;available &#160;bool</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M920.97,-105.08C920.97,-105.08 798.88,-105.08 798.88,-105.08 792.88,-105.08 786.88,-99.08 786.88,-93.08 786.88,-93.08 786.88,-81.08 786.88,-81.08 786.88,-75.08 792.88,-69.08 798.88,-69.08 798.88,-69.08 920.97,-69.08 920.97,-69.08 926.97,-69.08 932.97,-75.08 932.97,-81.08 932.97,-81.08 932.97,-93.08 932.97,-93.08 932.97,-99.08 926.97,-105.08 920.97,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="859.92" y="-81.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5 &#160;portions_left &#160;int32</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M468.1,-105.08C468.1,-105.08 283.75,-105.08 283.75,-105.08 277.75,-105.08 271.75,-99.08 271.75,-93.08 271.75,-93.08 271.75,-81.08 271.75,-81.08 271.75,-75.08 277.75,-69.08 283.75,-69.08 283.75,-69.08 468.1,-69.08 468.1,-69.08 474.1,-69.08 480.1,-75.08 480.1,-81.08 480.1,-81.08 480.1,-93.08 480.1,-93.08 480.1,-99.08 474.1,-105.08 468.1,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="375.93" y="-81.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">6 &#160;thumbnail_url &#160;optional string</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M323.64,-68.51C298.22,-59.97 267.46,-49.63 240.76,-40.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="241.79,-38.05 233.32,-38.15 240.01,-43.36 241.79,-38.05"/>
+</g>
+</g>
+</svg>

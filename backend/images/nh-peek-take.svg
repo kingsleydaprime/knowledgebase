@@ -1,0 +1,50 @@
+<svg role="img" width="480pt" height="303pt"
+ viewBox="0.00 0.00 480.00 303.00" xmlns="http://www.w3.org/2000/svg">
+<title>Peek before asking, Take after yes: a no (or a host that never asks) leaves the quote in Redis to expire in 5 minutes; a yes takes it with GETDEL, so a second place_order with the same quote finds nothing and places nothing</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 284.74)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-284.74 461.85,-284.74 461.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M250.35,-266.74C250.35,-266.74 106.5,-266.74 106.5,-266.74 100.5,-266.74 94.5,-260.74 94.5,-254.74 94.5,-254.74 94.5,-241.66 94.5,-241.66 94.5,-235.66 100.5,-229.66 106.5,-229.66 106.5,-229.66 250.35,-229.66 250.35,-229.66 256.35,-229.66 262.35,-235.66 262.35,-241.66 262.35,-241.66 262.35,-254.74 262.35,-254.74 262.35,-260.74 256.35,-266.74 250.35,-266.74"/>
+<text xml:space="preserve" text-anchor="middle" x="178.43" y="-249.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">quote saved</text>
+<text xml:space="preserve" text-anchor="middle" x="178.43" y="-235.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">quote:&lt;user&gt;:&lt;id&gt;, 5 min</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M265.35,-196.66C265.35,-196.66 91.5,-196.66 91.5,-196.66 85.5,-196.66 79.5,-190.66 79.5,-184.66 79.5,-184.66 79.5,-172.66 79.5,-172.66 79.5,-166.66 85.5,-160.66 91.5,-160.66 91.5,-160.66 265.35,-160.66 265.35,-160.66 271.35,-160.66 277.35,-166.66 277.35,-172.66 277.35,-172.66 277.35,-184.66 277.35,-184.66 277.35,-190.66 271.35,-196.66 265.35,-196.66"/>
+<text xml:space="preserve" text-anchor="middle" x="178.43" y="-173.06" font-family="Helvetica,Arial,sans-serif" font-size="13.00">place_order: Peek (read only)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M178.43,-229.1C178.43,-222.07 178.43,-213.87 178.43,-206.19"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="181.23,-206.39 178.43,-198.39 175.63,-206.39 181.23,-206.39"/>
+</g>
+<g id="node3" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M206.85,-117.41C206.85,-117.41 12,-117.41 12,-117.41 6,-117.41 0,-111.41 0,-105.41 0,-105.41 0,-92.33 0,-92.33 0,-86.33 6,-80.33 12,-80.33 12,-80.33 206.85,-80.33 206.85,-80.33 212.85,-80.33 218.85,-86.33 218.85,-92.33 218.85,-92.33 218.85,-105.41 218.85,-105.41 218.85,-111.41 212.85,-117.41 206.85,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="109.42" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo says no / host cannot ask</text>
+<text xml:space="preserve" text-anchor="middle" x="109.42" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">quote untouched, expires unused</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M163.11,-160.4C153.84,-149.94 141.86,-136.43 131.57,-124.83"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="133.82,-123.16 126.42,-119.03 129.63,-126.87 133.82,-123.16"/>
+<text xml:space="preserve" text-anchor="middle" x="154.06" y="-134.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M431.1,-117.41C431.1,-117.41 255.75,-117.41 255.75,-117.41 249.75,-117.41 243.75,-111.41 243.75,-105.41 243.75,-105.41 243.75,-92.33 243.75,-92.33 243.75,-86.33 249.75,-80.33 255.75,-80.33 255.75,-80.33 431.1,-80.33 431.1,-80.33 437.1,-80.33 443.1,-86.33 443.1,-92.33 443.1,-92.33 443.1,-105.41 443.1,-105.41 443.1,-111.41 437.1,-117.41 431.1,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="343.43" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">yes: Take = GETDEL</text>
+<text xml:space="preserve" text-anchor="middle" x="343.43" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the quote is gone as it is used</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M215.45,-160.2C239.44,-148.89 270.89,-134.07 296.6,-121.94"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="297.68,-124.53 303.72,-118.59 295.29,-119.47 297.68,-124.53"/>
+<text xml:space="preserve" text-anchor="middle" x="279.05" y="-134.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M431.85,-37.08C431.85,-37.08 255,-37.08 255,-37.08 249,-37.08 243,-31.08 243,-25.08 243,-25.08 243,-12 243,-12 243,-6 249,0 255,0 255,0 431.85,0 431.85,0 437.85,0 443.85,-6 443.85,-12 443.85,-12 443.85,-25.08 443.85,-25.08 443.85,-31.08 437.85,-37.08 431.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="343.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">same quote again</text>
+<text xml:space="preserve" text-anchor="middle" x="343.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">errQuoteGone: placed nothing</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M343.43,-79.7C343.43,-70.01 343.43,-57.89 343.43,-47.07"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="346.23,-47.12 343.43,-39.12 340.63,-47.12 346.23,-47.12"/>
+<text xml:space="preserve" text-anchor="middle" x="358.8" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">a retry</text>
+</g>
+</g>
+</svg>

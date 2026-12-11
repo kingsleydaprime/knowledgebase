@@ -4,21 +4,31 @@ id: 38f7a476-c1f7-4006-a548-c5500249d1a5
 
 # MCP in Production 1: Logging In as the Person
 
-**Running an MCP server in production means letting an AI assistant act for a real person: logged in as them with OAuth, held to exactly the permissions they have, and never able to spend their money or be steered by someone else's words without the person themselves saying yes.** Lesson 23's server read a public menu, so nothing could go badly wrong. This lesson is about the moment the assistant can do things that matter.
+Bayo asks his assistant: "Order me two plates of jollof from Mama Put." For the assistant to do that, it must act *as Bayo* — his account, his orders, nothing else — and Bayo must actually want it, and nobody else gets to steer it. How does an AI assistant log in to our MCP server as a person, and what may it do once it has?
 
 ## Before you start
 <!-- bite: 47ee6a75-98dd-49c0-85a3-550e4205d1d4 -->
 
-You should have finished [[backend/frameworks/net-http/06-other-ways-to-talk/056-mcp-server-1|lesson 23]]. This lesson leans on four earlier ones: golang-jwt with every option pinned (lesson 12), the policy and services that take the actor (lesson 13), one-use keys with `GETDEL` (lesson 20), and Paystack checkout links (lesson 17).
+You should have:
+
+1. Finished [[backend/frameworks/net-http/06-other-ways-to-talk/056-mcp-server-1|Building an MCP Server 1]] and its sequel — a stateless `/mcp` serving read-only tools anyone's assistant can call.
+2. [[backend/frameworks/net-http/04-who-can-do-what/026-authentication-2|Authentication 2]]' golang-jwt discipline: every option pinned, the token never choosing its own algorithm.
+3. [[backend/frameworks/net-http/04-who-can-do-what/028-authorization-1|Authorization 1]]' policy and services that take the actor — the identity this lesson's token must become.
+4. Forward-looking, for the lessons after this one: one-use keys in [[backend/frameworks/net-http/05-what-real-products-need/049-real-time-2|Real-time Updates 2]], and Paystack checkout links from [[backend/frameworks/net-http/05-what-real-products-need/036-payments-and-webhooks-1|Payments and Webhooks 1]].
 
 After this lesson you will be able to:
 
-1. Explain how an MCP client logs a person in with OAuth, and what our server's part in it is.
-2. Check an access token from another system's authorization server, with its published keys, the right audience and nothing left to the token's choice.
-3. Turn that token into the same `auth.Identity` every service already understands, always as a customer, with scopes on top.
-4. Build ordering so a model can't spend money on a guess: no payment by the AI, a quote and then an order, and a question the *person* answers.
-5. Reason about prompt injection, and make sure text never carries power.
-6. Add per-person rate limits, a daily cap, a record of where each order came from, and tests for all of it.
+1. Explain how an MCP client logs a person in with OAuth — the 401, the protected resource metadata, the authorization server's consent screen — and what our server's part in it is (and is not).
+2. Check an access token from another system's authorization server, with its published keys, the right audience and nothing left to the token's choice — answering every failure the same plain way.
+3. Turn that token into the same `auth.Identity` every service already understands, always as a customer, with the person's scopes carried beside it.
+4. Gate each tool on its scope, so the role says what Bayo can do and the scope says what Bayo let this assistant do.
+
+## What an MCP login is
+<!-- bite: 1e7a01d5-c7ad-41a3-b029-cb4ad380169d -->
+
+**Running an MCP server in production means letting an AI assistant act for a real person: logged in as them with OAuth, held to exactly the permissions they have, and never able to spend their money or be steered by someone else's words without the person themselves saying yes.** [[backend/frameworks/net-http/06-other-ways-to-talk/056-mcp-server-1|Building an MCP Server 1]]'s server read a public menu, so nothing could go badly wrong. This lesson is about the moment the assistant can do things that matter: it logs in *as Bayo*, through an authorization server we don't run, and every call is checked against Bayo's token before any tool runs.
+
+This is part 1 of 3. Here we build the login: the OAuth shape, token checking, the customer-only identity, scopes, and `/mcp`'s own chain. Part 2 stops the assistant spending money on a guess; Part 3 deals with strangers' text, limits and the audit trail.
 
 ## What to install
 <!-- bite: 3101a0fb-ff82-403c-9e66-d74b09a823df -->
@@ -29,7 +39,7 @@ One more Go module, for downloading and caching the authorization server's publi
 go get github.com/MicahParks/keyfunc/v3@latest
 ```
 
-**keyfunc** fetches a key set from a URL (a JWKS, step 2), keeps it in memory, refreshes it when keys change, and hands golang-jwt the right key for each token. It works with the golang-jwt v5 we've used since lesson 12. Its sister module `jwkset` comes with it; the tests use it to make a key set of their own.
+**keyfunc** fetches a key set from a URL (a JWKS, step 2), keeps it in memory, refreshes it when keys change, and hands golang-jwt the right key for each token. It works with the golang-jwt v5 we've used since [[backend/frameworks/net-http/04-who-can-do-what/026-authentication-2|Authentication 2]]. Its sister module `jwkset` comes with it; the tests use it to make a key set of their own.
 
 You'll also need an **authorization server** to try the real login flow (step 1 explains why we don't write one). For this lesson's tests you don't: they sign tokens with a key made in the test.
 
@@ -104,7 +114,7 @@ Steps 2 to 4 are the client's and the authorization server's job. Ours is to pub
 
 The metadata's address follows the standard for it (RFC 9728): for a resource at `/mcp`, it's `/.well-known/oauth-protected-resource/mcp`, the resource's path added on the end. Clients find it from the `WWW-Authenticate` header first, and from that standard address if the header is missing.
 
-**Who runs the authorization server?** It's a big job: login pages, consent screens, registering clients, PKCE, refresh tokens, rotating keys. Lesson 12's login is not one: it gives tokens to *our own* apps, which we trust; an authorization server gives tokens to *other people's* apps, which we don't. Two sensible choices:
+**Who runs the authorization server?** It's a big job: login pages, consent screens, registering clients, PKCE, refresh tokens, rotating keys. [[backend/frameworks/net-http/04-who-can-do-what/026-authentication-2|Authentication 2]]' login is not one: it gives tokens to *our own* apps, which we trust; an authorization server gives tokens to *other people's* apps, which we don't. Two sensible choices:
 
 1. **A hosted identity provider** that supports what the MCP spec asks for. Many do now. Our users log in through it, and we link its user ID to our `users` table.
 2. **An open-source authorization server** you run yourself (Keycloak is common), with the same linking.
@@ -112,6 +122,11 @@ The metadata's address follows the standard for it (RFC 9728): for a resource at
 What you should **not** do is write your own OAuth server from scratch for this. The Go SDK has helpers for the client side, and the spec is public, but a homemade authorization server is a lot of security-critical code to own, for a food stall.
 
 Either way, from our MCP server's point of view the token is a **JWT** signed by the authorization server, and we check it with its public keys, which it publishes as a JWKS.
+
+## Seeing the login
+<!-- bite: c5e49b9d-0096-42bf-82aa-8c89a7fe8d74 -->
+
+![An assistant POSTs to /mcp with no token and gets 401 pointing at the protected resource metadata, which names the authorization server; Bayo logs in there and approves scopes; the token (audience = this MCP server) is checked for signature, pinned algorithm, issuer, audience, expiry and a known user, and becomes an identity that is always a customer, with scopes on top](../../../images/nh-mcp-login.svg)
 
 ## Step 2: checking the token
 <!-- bite: e133613e-7fcc-4a14-bd33-82a7e1b3d1e4 -->
@@ -197,10 +212,10 @@ func (c *TokenCheck) Verify(ctx context.Context, token string, _ *http.Request) 
 }
 ```
 
-It's lesson 12's token check again, with every option pinned, and each one stops a real attack:
+It's [[backend/frameworks/net-http/04-who-can-do-what/026-authentication-2|Authentication 2]]' token check again, with every option pinned, and each one stops a real attack:
 
 1. **The signature, against the authorization server's keys.** Anyone can write a JWT; only the authorization server can sign one. `Keys` is keyfunc's key set; `KeyfuncCtx(ctx)` gives golang-jwt a function that picks the right public key by the token's `kid` (key ID) header. keyfunc downloads the JWKS once, keeps it, and fetches again when a token names a key it hasn't seen, so the authorization server can rotate keys without us restarting.
-2. **`WithValidMethods`**: only the algorithms we expect. Never let the token choose its own algorithm (lesson 12's `alg: none` attack).
+2. **`WithValidMethods`**: only the algorithms we expect. Never let the token choose its own algorithm ([[backend/frameworks/net-http/04-who-can-do-what/026-authentication-2|Authentication 2]]' `alg: none` attack).
 3. **`WithIssuer`**: the token came from *our* authorization server, not another one that happens to use JWTs.
 4. **`WithAudience(c.Resource)`**: the token was issued **for this MCP server**. This is the check most often forgotten. Without it, a token Bayo gave some other app, from the same authorization server, would work here too.
 5. **`WithExpirationRequired`**: a token with no expiry is refused, not trusted forever. `WithTimeFunc` uses our clock, so tests can move time; `WithLeeway` allows 30 seconds of difference between the two servers' clocks.
@@ -220,9 +235,10 @@ ALTER TABLE orders
 
 The link is made when the person first logs in through the authorization server. If you link by email instead, only do it when the authorization server says the email is **verified**; otherwise anyone who signs up there with Bayo's email address becomes Bayo here. (`placed_via` is for step 6.)
 
-### From token to identity
+## Step 2: from token to identity
+<!-- bite: a4d616d8-b4c7-4b80-8623-5f8be43c88b1 -->
 
-The SDK's middleware puts what `Verify` returned into the request's context. One small middleware of ours turns it into the `auth.Identity` that every service has taken since lesson 13:
+The SDK's middleware puts what `Verify` returned into the request's context. One small middleware of ours turns it into the `auth.Identity` that every service has taken since [[backend/frameworks/net-http/04-who-can-do-what/028-authorization-1|Authorization 1]]:
 
 ```go
 // Grant is what this assistant was allowed to do, for this person.
@@ -260,15 +276,16 @@ func ActAsCustomer(next http.Handler) http.Handler {
 }
 ```
 
-**The role is always `customer`.** Even if a staff member connects an assistant, MCP tools act only as a customer. There are no kitchen or admin tools here at all, and if one were added by mistake, lesson 13's policy would still refuse it. An AI with staff powers is a blast radius we don't need. (The test signs a token for a user who is staff, and checks the services saw `customer`.)
+**The role is always `customer`.** Even if a staff member connects an assistant, MCP tools act only as a customer. There are no kitchen or admin tools here at all, and if one were added by mistake, [[backend/frameworks/net-http/04-who-can-do-what/028-authorization-1|Authorization 1]]' policy would still refuse it. An AI with staff powers is a blast radius we don't need. (The test signs a token for a user who is staff, and checks the services saw `customer`.)
 
-Lesson 23 checked that values our middleware puts in the request context reach the tool handlers' `ctx`. So the tools can call `auth.Current(ctx)`, exactly as REST handlers do.
+[[backend/frameworks/net-http/06-other-ways-to-talk/057-mcp-server-2|Building an MCP Server 2]] checked that values our middleware puts in the request context reach the tool handlers' `ctx`. So the tools can call `auth.Current(ctx)`, exactly as REST handlers do.
 
-### Moving `/mcp` to a chain of its own
+## Step 2: `/mcp` gets a chain of its own
+<!-- bite: 3300ab83-0fd8-4e77-8758-8fdd0870fabf -->
 
-In lesson 23, `/mcp` sat on the `api` mux, inside the full chain. That chain ends with lesson 12's `Authenticate`, which reads Bearer tokens **as our own app tokens**. An MCP token, signed by the authorization server, would fail that check, and every MCP call would get a 401 before reaching our code.
+In [[backend/frameworks/net-http/06-other-ways-to-talk/057-mcp-server-2|Building an MCP Server 2]], `/mcp` sat on the `api` mux, inside the full chain. That chain ends with [[backend/frameworks/net-http/04-who-can-do-what/027-authentication-3|Authentication 3]]' `Authenticate`, which reads Bearer tokens **as our own app tokens**. An MCP token, signed by the authorization server, would fail that check, and every MCP call would get a 401 before reaching our code.
 
-So `/mcp` moves to the root mux with a chain of its own, the way lesson 17 gave `/webhooks/` its own. In `app.New`:
+So `/mcp` moves to the root mux with a chain of its own, the way [[backend/frameworks/net-http/05-what-real-products-need/037-payments-and-webhooks-2|Payments and Webhooks 2]] gave `/webhooks/` its own. In `app.New`:
 
 ```go
 mcpHandler := httpx.Chain(mcpserver.Handler(d.MCP),
@@ -296,14 +313,14 @@ root.Handle("GET /.well-known/oauth-protected-resource/mcp",
 3. **`ActAsCustomer`**, then **`PerUser`** (step 6), which needs to know who's calling, so it comes after.
 4. **`ProtectedResourceMetadataHandler`** serves the JSON from step 1. It's public on purpose (it holds no secrets), and the SDK adds the CORS header that lets browser-based clients read it.
 
-Now the whole MCP server needs a login, menu tools included. That's simpler, and it means every call has a person to rate-limit. If you also want a menu anyone's assistant can browse without logging in, serve lesson 23's read-only server at a second URL, `/mcp/public`, with no token check.
+Now the whole MCP server needs a login, menu tools included. That's simpler, and it means every call has a person to rate-limit. If you also want a menu anyone's assistant can browse without logging in, serve [[backend/frameworks/net-http/06-other-ways-to-talk/056-mcp-server-1|Building an MCP Server 1]]' read-only server at a second URL, `/mcp/public`, with no token check.
 
-**One rule the MCP spec states outright: never pass this token on.** If a tool needs to call another API (the notifications service in lesson 25, say), it uses *our* credentials for that service (lesson 26), never Bayo's MCP token. A token passed along lets every service it reaches act as Bayo anywhere the token works, and its audience check stops meaning anything.
+**One rule the MCP spec states outright: never pass this token on.** If a tool needs to call another API (the notifications service in [[backend/frameworks/net-http/07-more-than-one-service/063-splitting-out-a-microservice-3|Splitting Out a Microservice 3]], say), it uses *our* credentials for that service ([[backend/frameworks/net-http/07-more-than-one-service/069-calling-services-safely-3|Calling Other Services Safely 3]]), never Bayo's MCP token. A token passed along lets every service it reaches act as Bayo anywhere the token works, and its audience check stops meaning anything.
 
 ## Step 3: scopes and the same permissions
 <!-- bite: 08371a50-f24e-47c7-87ec-507f03d7ed7a -->
 
-Bayo approved some scopes. The assistant's tools must respect them, **and** Bayo's own permissions from lesson 13 still apply. Both must say yes. In `internal/mcpserver/orders.go`:
+Bayo approved some scopes. The assistant's tools must respect them, **and** Bayo's own permissions from [[backend/frameworks/net-http/04-who-can-do-what/028-authorization-1|Authorization 1]] still apply. Both must say yes. In `internal/mcpserver/orders.go`:
 
 ```go
 const (
@@ -359,19 +376,154 @@ mcp.AddTool(s, &mcp.Tool{
 })
 ```
 
-`d.Orders.List(ctx, who, ...)` is the same service call as REST's `GET /v2/orders`. Lesson 13 made it scope a customer's list to their own orders inside the service, so it can only ever return Bayo's, whatever the tool asks for. The tool doesn't enforce that; it *can't* get it wrong.
+`d.Orders.List(ctx, who, ...)` is the same service call as REST's `GET /v2/orders`. [[backend/frameworks/net-http/04-who-can-do-what/029-authorization-2|Authorization 2]] made it scope a customer's list to their own orders inside the service, so it can only ever return Bayo's, whatever the tool asks for. The tool doesn't enforce that; it *can't* get it wrong.
 
-The result is shaped for the model, like lesson 23's dishes: the dish's name rather than its ID, the total in naira, `paid` as a plain yes or no, and the time in Lagos, because "12:40" is what Bayo will understand, not `11:40Z`:
+The result is shaped for the model, like [[backend/frameworks/net-http/06-other-ways-to-talk/056-mcp-server-1|Building an MCP Server 1]]' dishes: the dish's name rather than its ID, the total in naira, `paid` as a plain yes or no, and the time in Lagos, because "12:40" is what Bayo will understand, not `11:40Z`:
 
 ```json
 {"orders":[{"dish":"Jollof rice","id":3,"paid":false,"placed":"2026-11-23 12:40","quantity":2,"status":"ready","total":"₦3,000"}]}
 ```
 
+## Seeing the two locks
+<!-- bite: 00383bc1-b372-43b2-b0a5-469fedc2b203 -->
+
+![Role and scope: a staff member's token still acts as a customer, and a read-only grant (orders:read) may list orders but is refused prepare_order; a scope can only narrow what the role allows, both locks must open](../../../images/nh-scope-role.svg)
+
 Why scopes on top of roles? Because Bayo might connect two assistants: one he trusts to place orders, and one that should only read. Same Bayo, same role, different scopes. **The role says what Bayo can do. The scope says what Bayo let this assistant do.** And a scope can only narrow: no scope gives the assistant more than Bayo has.
 
-**Next:** [[backend/frameworks/net-http/06-other-ways-to-talk/059-mcp-in-production-2|MCP in Production 2: No Spending on a Guess]].
+## The Go in this lesson
+<!-- bite: 6ad1c086-edf4-4811-892e-a0e3805dc04d -->
+
+1. **`jwt.ParseWithClaims` with a `jwt.Keyfunc` from keyfunc**: the same pinned golang-jwt options as Authentication 2, with the key chosen per token from a downloaded JWKS instead of one shared secret. `KeyfuncCtx(ctx)` gives the parser a function that picks the key by the token's `kid` header, and fetches again when an unseen key appears, so key rotation needs no restart.
+2. **An embedded struct of claims, `accessClaims{Scope, ClientID, jwt.RegisteredClaims}`**: our own claims plus the standard ones (`sub`, `iss`, `aud`, `exp`), all decoded from one JSON object.
+3. **A method value as a function, `d.MCPTokens.Verify`**: passes `Verify`, already bound to its `*TokenCheck`, wherever a `TokenVerifier` function is wanted.
+4. **Sentinel errors that decide a status**: returning `sdkauth.ErrInvalidToken` makes the SDK answer 401; any other error, 500. The error's identity matters, not its words — and its text goes in the response, so it stays plain.
+5. **`strings.Fields(claims.Scope)`**: splits `"orders:read orders:write"` on spaces, ignoring extra ones.
+6. **`slices.Contains(g.Scopes, scope)`**: is this string in the slice — from the standard library's `slices` package (Go 1.21). Every tool starts by asking it.
+
+## Your project so far
+<!-- bite: 452c131d-16cd-418b-943f-782c0d5a9279 -->
+
+```text
+mama-put/
+├── go.mod                         ← github.com/MicahParks/keyfunc/v3
+├── migrations/
+│   └── 014_mcp.sql                ← NEW: users.external_subject; orders.placed_via, placed_by_client
+├── cmd/
+│   └── api/main.go                ← TokenCheck (JWKS from AUTH_JWKS_URL)
+└── internal/
+    ├── app/
+    │   └── app.go                 ← "/mcp" moves to the root mux with its own chain; protected resource metadata
+    ├── auth/
+    │   └── postgres.go            ← FindByExternalSubject
+    └── mcpserver/
+        ├── oauth.go               ← NEW: TokenCheck.Verify, Grant, ActAsCustomer
+        └── orders.go              ← NEW: actor (scopes) and my_orders; prepare/place come in Part 2
+```
+
+Only the new and changed files are shown. `PerUser`, the quotes and the caps come in Parts 2–3, and the end-to-end test with them.
+
+## Common mistakes
+<!-- bite: fe738627-d8a1-4a46-8ac7-ab4aae27608c -->
+
+1. **Writing your own authorization server.** Use a hosted or established one; your job is to check its tokens, and that job is quite enough.
+2. **Forgetting the audience check.** Any token from the same authorization server, meant for any app, works on your server. Pin `aud` to this MCP server.
+3. **Saying why a token failed.** The SDK writes your error's text in the response. Return `ErrInvalidToken`, nothing more specific, for every token problem.
+4. **Leaving `/mcp` behind your own app's `Authenticate`.** Its tokens come from another issuer and fail that check. Give `/mcp` its own chain.
+5. **Giving the assistant the person's full role.** Staff and admins act as customers through MCP. No staff tools at all.
+6. **Scopes instead of permissions.** Both must say yes: the scope for the app, Authorization 1's policy for the person.
+
+## Check your understanding
+<!-- bite: 59c6201d-8f8c-4073-875c-c645fdffd3c2 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: mcq id="b33e1131-dc7e-4ce8-ae9f-0b98aa87177b" -->
+   Bayo gave a "Recipes" app a token from the same authorization server. Which check stops that token from working on our MCP server?
+
+   - [ ] The signature check: the Recipes app's token is signed with a different key
+   - [x] The audience check: its `aud` names the Recipes app, not `https://api.mamaput.ng/mcp`
+   - [ ] The scope check: it carries no `orders:write` scope
+   - [ ] The expiry check: tokens for other apps expire sooner
+
+   <details><summary>Answer</summary>
+
+   The audience check, `jwt.WithAudience(c.Resource)`. Same issuer, valid signature, unexpired — and still refused, because it was issued *for another server*. Without this check, any token Bayo ever gave any app from that authorization server would work here.
+
+   </details>
+
+2. <!-- q: open id="d4086465-1eae-43e4-a4f2-d492cec3928c" -->
+   Why does `Verify` return `ErrInvalidToken` for every token problem, but a different plain error when the database lookup fails?
+
+   <details><summary>Answer</summary>
+
+   The SDK puts the error's text in the response and picks the status from the error's identity. One plain `ErrInvalidToken` gives 401 and tells an attacker nothing about which check failed — signature, audience, expiry or unknown user all look identical. A database failure isn't the token's fault, so it gets a plain 500 (logged in full for us): the caller can retry, and no check was worked on.
+
+   </details>
+
+3. <!-- q: open id="3aa40767-cf53-4fa7-b421-f4a6679453a0" -->
+   A cook connects their assistant to Mama Put. What can it do, and why?
+
+   <details><summary>Answer</summary>
+
+   Only what a customer can do, for their own account: `ActAsCustomer` always sets the role to `customer`, and there are no staff tools. Even if one were added by mistake, Authorization 1's policy would refuse it, because the identity the services receive is a customer's. An AI with staff powers is a blast radius we don't need.
+
+   </details>
+
+4. <!-- q: open id="f7bc703d-43e1-4014-a895-0c3e522c6ab0" -->
+   Bayo's assistant calls `/mcp` with no token, having never connected before. Walk through what happens until its calls carry a token — and say which parts are not our server's job.
+
+   <details><summary>Answer</summary>
+
+   We answer 401 with `WWW-Authenticate: Bearer resource_metadata=".../.well-known/oauth-protected-resource/mcp"`. The client reads that metadata (served by the SDK's handler on the root mux), learns the authorization server's address, and sends Bayo to *its* login page — never the assistant's. Bayo logs in and approves the scopes (`orders:read`, `orders:write`); the client gets an access token whose audience is our `/mcp` address, and sends it on every call from then on. Steps on the authorization server's side — the login page, consent, PKCE, refresh tokens — are its job, not ours. Ours is the metadata, the 401, and checking every token properly.
+
+   </details>
+
+5. <!-- q: mcq id="466507f5-6136-4c5f-808a-ff39416cdaa1" -->
+   Bayo (a customer) connects two assistants: one with only `orders:read`, one with `orders:read` and `orders:write`. Same person, same role. What differs?
+
+   - [ ] Nothing: the role is what matters, and both assistants act as Bayo
+   - [x] The first can list Bayo's orders but is refused `prepare_order`; the second may order. The role says what Bayo can do, the scope what Bayo let *this* assistant do
+   - [ ] The first gets a different user ID, so it sees no orders at all
+   - [ ] The second can also act as staff, because `orders:write` widens the role
+
+   <details><summary>Answer</summary>
+
+   The second option. A scope can only narrow: no scope gives the assistant more than Bayo has, and `orders:read` alone stops it at the `actor()` check before any service runs. That is why scopes sit on top of roles instead of replacing them.
+
+   </details>
+
+## Practice
+<!-- bite: ef58638c-e187-4fde-8455-2513186eedf3 -->
+
+1. Write `FindByExternalSubject` in the auth Postgres store, and the link step: when a token's `sub` isn't known yet but its `email` is verified (`email_verified: true`) and matches a user, set `external_subject` once. (Linking on an unverified email would let anyone who signs up with Bayo's address become Bayo.)
+2. Curl the metadata endpoint and check the JSON names the authorization server and both scopes. Then POST `/mcp` with no token and read the `WWW-Authenticate` header.
+3. Table-test `Verify` with tokens signed by a key made in the test: wrong audience, expired, unknown user and `alg: none` all come back as the same plain `ErrInvalidToken`; a staff user's valid token produces a `customer` identity in the request context.
+4. Test `actor()`: a read-only grant asking for `orders:write` is refused naming the missing scope; a grant with the scope passes and hands the same identity REST's handlers use.
+5. Confirm the old door is really closed: with `/mcp` on its own chain, a token from our own app login (Authentication 2's issuer) gets 401 at `/mcp`, and an MCP token gets 401 at `/v2/orders`.
+
+**Done when** no token gets 401 with `resource_metadata`; wrong-audience, expired and unknown-user tokens all get the identical plain 401; a staff user's assistant acts as a customer; a read-only assistant can `my_orders` and cannot pass the write-scope gate; and `make test` passes.
+
+## Before moving on
+<!-- bite: 5cee0b7e-1aae-4598-922d-f33f00d75665 -->
+
+The assistant can now log in as a person, properly: Bayo approves scopes on the authorization server's own page, we check his token to the last claim against its published keys, and every tool runs as Bayo-the-customer with only the scopes he granted this assistant. It can read his orders. It cannot yet spend his money — and making sure it never does so on a guess is the next lesson.
+
+**Next:** [[backend/frameworks/net-http/06-other-ways-to-talk/059-mcp-in-production-2|MCP in Production 2: No Spending on a Guess]]. A quote shown to the person, taken once, confirmed outside the model where the host can — and a payment the AI can never make.
+
+## Related
+<!-- bite: dc092cd0-9eaf-4e34-8a89-b79765c1afd2 -->
+
+- [[backend/frameworks/net-http/06-other-ways-to-talk/057-mcp-server-2|Previous: Building an MCP Server 2: Resources, Prompts and Streamable HTTP]]
+- [[backend/frameworks/net-http/06-other-ways-to-talk/059-mcp-in-production-2|Next: MCP in Production 2: No Spending on a Guess]]
+- [[backend/frameworks/express/06-other-ways-to-talk/057-mcp-in-production-1|The same lesson in Express]] — jose's remote JWKS, and the same customer-only actor
+- [[backend/frameworks/net-http/04-who-can-do-what/026-authentication-2|Authentication 2]] — golang-jwt with every option pinned
+- [[backend/frameworks/net-http/04-who-can-do-what/028-authorization-1|Authorization 1]] — the policy that still applies under every scope
+- [[backend/frameworks/net-http/05-what-real-products-need/036-payments-and-webhooks-1|Payments and Webhooks 1]] — the checkout link the assistant will hand over instead of paying
 
 ## About this lesson
 <!-- bite: d5d7ed87-26d7-4a9f-988e-2b65d1c3b16c -->
 
-Part 1 of 3 of the old lesson *MCP in Production*, split on 2026-12-10 without re-checking the content. Its quiz, practice and project tree are in [[backend/frameworks/net-http/06-other-ways-to-talk/060-mcp-in-production-3|MCP in Production 3: Prompt Injection, Limits and an Audit Trail]] until it is brought to the standard.
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, pictures, tagged quiz) without running the code again. Live checks are in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`.
+- **Level:** Advanced. Lesson 58, part 1 of 3 on MCP in production, in [[backend/frameworks/net-http/index|net/http]]. Covers the MCP OAuth flow and protected resource metadata at its RFC 9728 address, why not to write your own authorization server, checking access tokens against a JWKS with pinned algorithm, issuer, audience and expiry, the SDK's `RequireBearerToken` and how its errors become statuses, turning a token into the services' own identity as a customer only, a separate middleware chain for `/mcp`, and scopes on top of the policy. Written for Go 1.24 or later, the official MCP Go SDK v1, golang-jwt v5 and keyfunc v3.
+- **History:** split from the old lesson *MCP in Production* on 2026-12-10 without re-checking; brought to the standard on 2026-12-12. Its spending, injection and limits questions live in [[backend/frameworks/net-http/06-other-ways-to-talk/059-mcp-in-production-2|MCP in Production 2: No Spending on a Guess]] and [[backend/frameworks/net-http/06-other-ways-to-talk/060-mcp-in-production-3|MCP in Production 3: Prompt Injection, Limits and an Audit Trail]] now.

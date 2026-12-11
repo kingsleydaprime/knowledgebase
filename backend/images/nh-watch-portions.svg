@@ -1,0 +1,46 @@
+<svg role="img" width="606pt" height="209pt"
+ viewBox="0.00 0.00 606.00 209.00" xmlns="http://www.w3.org/2000/svg">
+<title>WatchPortions streaming: subscribe to the portions feed first, then select on the caller going away (return nil) and changes arriving (Send one message, only for dishes asked for); a listener that falls too far behind is dropped with UNAVAILABLE, and the caller calls again</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 191.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-191.08 587.98,-191.08 587.98,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M371.73,-173.08C371.73,-173.08 156.62,-173.08 156.62,-173.08 150.62,-173.08 144.62,-167.08 144.62,-161.08 144.62,-161.08 144.62,-149.08 144.62,-149.08 144.62,-143.08 150.62,-137.08 156.62,-137.08 156.62,-137.08 371.73,-137.08 371.73,-137.08 377.73,-137.08 383.73,-143.08 383.73,-149.08 383.73,-149.08 383.73,-161.08 383.73,-161.08 383.73,-167.08 377.73,-173.08 371.73,-173.08"/>
+<text xml:space="preserve" text-anchor="middle" x="264.18" y="-149.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Subscribe() first, defer unsubscribe()</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M387.1,-105.08C387.1,-105.08 141.25,-105.08 141.25,-105.08 135.25,-105.08 129.25,-99.08 129.25,-93.08 129.25,-93.08 129.25,-81.08 129.25,-81.08 129.25,-75.08 135.25,-69.08 141.25,-69.08 141.25,-69.08 387.1,-69.08 387.1,-69.08 393.1,-69.08 399.1,-75.08 399.1,-81.08 399.1,-81.08 399.1,-93.08 399.1,-93.08 399.1,-99.08 393.1,-105.08 387.1,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="264.18" y="-81.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">select: stream ctx done | a change arrives</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M264.18,-136.74C264.18,-129.97 264.18,-122.06 264.18,-114.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="266.98,-115.05 264.18,-107.05 261.38,-115.05 266.98,-115.05"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M172.35,-37.08C172.35,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 172.35,0 172.35,0 178.35,0 184.35,-6 184.35,-12 184.35,-12 184.35,-25.08 184.35,-25.08 184.35,-31.08 178.35,-37.08 172.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="92.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Send(dish_id, portions_left)</text>
+<text xml:space="preserve" text-anchor="middle" x="92.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">only for dishes asked for</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M218.98,-68.6C197.18,-60.16 170.83,-49.97 147.81,-41.06"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="149.05,-38.54 140.58,-38.26 147.03,-43.76 149.05,-38.54"/>
+</g>
+<g id="node4" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M307.23,-37.08C307.23,-37.08 221.12,-37.08 221.12,-37.08 215.12,-37.08 209.12,-31.08 209.12,-25.08 209.12,-25.08 209.12,-12 209.12,-12 209.12,-6 215.12,0 221.12,0 221.12,0 307.23,0 307.23,0 313.23,0 319.23,-6 319.23,-12 319.23,-12 319.23,-25.08 319.23,-25.08 319.23,-31.08 313.23,-37.08 307.23,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="264.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">caller hung up:</text>
+<text xml:space="preserve" text-anchor="middle" x="264.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">return nil</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M264.18,-68.6C264.18,-61.88 264.18,-54.05 264.18,-46.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="266.98,-47.12 264.18,-39.12 261.38,-47.12 266.98,-47.12"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M557.98,-37.08C557.98,-37.08 356.38,-37.08 356.38,-37.08 350.38,-37.08 344.38,-31.08 344.38,-25.08 344.38,-25.08 344.38,-12 344.38,-12 344.38,-6 350.38,0 356.38,0 356.38,0 557.98,0 557.98,0 563.98,0 569.98,-6 569.98,-12 569.98,-12 569.98,-25.08 569.98,-25.08 569.98,-31.08 563.98,-37.08 557.98,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="457.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">feed dropped us:</text>
+<text xml:space="preserve" text-anchor="middle" x="457.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UNAVAILABLE too&#45;slow, call again</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M315.14,-68.51C339.92,-59.97 369.9,-49.63 395.92,-40.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="396.5,-43.42 403.15,-38.17 394.67,-38.13 396.5,-43.42"/>
+</g>
+</g>
+</svg>

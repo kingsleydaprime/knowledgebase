@@ -1,0 +1,40 @@
+<svg role="img" width="278pt" height="294pt"
+ viewBox="0.00 0.00 278.00 294.00" xmlns="http://www.w3.org/2000/svg">
+<title>A deadline travels: the client gives GetDish 100 ms against a query that would take 1,000 ms; gRPC sends the deadline with the call, so the server handler context ends at 100 ms, the Postgres query is cancelled, and the caller gets DEADLINE_EXCEEDED in about 100 ms instead of waiting, and instead of an INTERNAL error in our logs</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 275.57)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-275.57 259.8,-275.57 259.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M200.47,-257.57C200.47,-257.57 37.12,-257.57 37.12,-257.57 31.12,-257.57 25.12,-251.57 25.12,-245.57 25.12,-245.57 25.12,-232.49 25.12,-232.49 25.12,-226.49 31.12,-220.49 37.12,-220.49 37.12,-220.49 200.47,-220.49 200.47,-220.49 206.47,-220.49 212.47,-226.49 212.47,-232.49 212.47,-232.49 212.47,-245.57 212.47,-245.57 212.47,-251.57 206.47,-257.57 200.47,-257.57"/>
+<text xml:space="preserve" text-anchor="middle" x="118.8" y="-240.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">client: WithTimeout(100 ms)</text>
+<text xml:space="preserve" text-anchor="middle" x="118.8" y="-226.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GetDish(id 1)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M185.1,-177.24C185.1,-177.24 52.5,-177.24 52.5,-177.24 46.5,-177.24 40.5,-171.24 40.5,-165.24 40.5,-165.24 40.5,-152.16 40.5,-152.16 40.5,-146.16 46.5,-140.16 52.5,-140.16 52.5,-140.16 185.1,-140.16 185.1,-140.16 191.1,-140.16 197.1,-146.16 197.1,-152.16 197.1,-152.16 197.1,-165.24 197.1,-165.24 197.1,-171.24 191.1,-177.24 185.1,-177.24"/>
+<text xml:space="preserve" text-anchor="middle" x="118.8" y="-159.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">server handler ctx</text>
+<text xml:space="preserve" text-anchor="middle" x="118.8" y="-146.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">has the same deadline</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M118.8,-219.86C118.8,-210.17 118.8,-198.05 118.8,-187.23"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="121.6,-187.28 118.8,-179.28 116,-187.28 121.6,-187.28"/>
+<text xml:space="preserve" text-anchor="middle" x="180.3" y="-194.04" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">deadline sent with the call</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M191.1,-107.16C191.1,-107.16 46.5,-107.16 46.5,-107.16 40.5,-107.16 34.5,-101.16 34.5,-95.16 34.5,-95.16 34.5,-82.08 34.5,-82.08 34.5,-76.08 40.5,-70.08 46.5,-70.08 46.5,-70.08 191.1,-70.08 191.1,-70.08 197.1,-70.08 203.1,-76.08 203.1,-82.08 203.1,-82.08 203.1,-95.16 203.1,-95.16 203.1,-101.16 197.1,-107.16 191.1,-107.16"/>
+<text xml:space="preserve" text-anchor="middle" x="118.8" y="-89.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu.Get &#45;&gt; pgx query</text>
+<text xml:space="preserve" text-anchor="middle" x="118.8" y="-76.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cancelled when ctx ends</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M118.8,-139.81C118.8,-132.83 118.8,-124.67 118.8,-116.98"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="121.6,-117.14 118.8,-109.14 116,-117.14 121.6,-117.14"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M225.6,-37.08C225.6,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 225.6,0 225.6,0 231.6,0 237.6,-6 237.6,-12 237.6,-12 237.6,-25.08 237.6,-25.08 237.6,-31.08 231.6,-37.08 225.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="118.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">DEADLINE_EXCEEDED at ~100 ms</text>
+<text xml:space="preserve" text-anchor="middle" x="118.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(toStatus, not INTERNAL)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M118.8,-69.73C118.8,-62.75 118.8,-54.59 118.8,-46.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="121.6,-47.06 118.8,-39.06 116,-47.06 121.6,-47.06"/>
+</g>
+</g>
+</svg>

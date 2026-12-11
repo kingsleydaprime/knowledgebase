@@ -1,0 +1,39 @@
+<svg role="img" width="867pt" height="153pt"
+ viewBox="0.00 0.00 867.00 153.00" xmlns="http://www.w3.org/2000/svg">
+<title>Complexity counts every alias: a costs 251 (a list of 50 at 1 + 50 x 5 for what is inside each dish), b costs 151, total 402, over the limit of 300, so gqlgen refuses the query before any resolver runs</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 135.41)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-135.41 849.22,-135.41 849.22,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M271.35,-117.41C271.35,-117.41 12,-117.41 12,-117.41 6,-117.41 0,-111.41 0,-105.41 0,-105.41 0,-92.33 0,-92.33 0,-86.33 6,-80.33 12,-80.33 12,-80.33 271.35,-80.33 271.35,-80.33 277.35,-80.33 283.35,-86.33 283.35,-92.33 283.35,-92.33 283.35,-105.41 283.35,-105.41 283.35,-111.41 277.35,-117.41 271.35,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="141.67" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">alias a: menu(first: 50) { ... price { amount } }</text>
+<text xml:space="preserve" text-anchor="middle" x="141.67" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cost 1 + 50 x 5 = 251</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M521.22,-37.08C521.22,-37.08 318.12,-37.08 318.12,-37.08 312.12,-37.08 306.12,-31.08 306.12,-25.08 306.12,-25.08 306.12,-12 306.12,-12 306.12,-6 312.12,0 318.12,0 318.12,0 521.22,0 521.22,0 527.22,0 533.22,-6 533.22,-12 533.22,-12 533.22,-25.08 533.22,-25.08 533.22,-31.08 527.22,-37.08 521.22,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="419.67" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">251 + 151 = 402 &gt; 300</text>
+<text xml:space="preserve" text-anchor="middle" x="419.67" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">COMPLEXITY_LIMIT_EXCEEDED</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M206.15,-79.7C248.08,-67.89 302.86,-52.46 346.43,-40.18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="347.15,-42.88 354.09,-38.02 345.63,-37.49 347.15,-42.88"/>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M518.97,-117.41C518.97,-117.41 320.37,-117.41 320.37,-117.41 314.37,-117.41 308.37,-111.41 308.37,-105.41 308.37,-105.41 308.37,-92.33 308.37,-92.33 308.37,-86.33 314.37,-80.33 320.37,-80.33 320.37,-80.33 518.97,-80.33 518.97,-80.33 524.97,-80.33 530.97,-86.33 530.97,-92.33 530.97,-92.33 530.97,-105.41 530.97,-105.41 530.97,-111.41 524.97,-117.41 518.97,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="419.67" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">alias b: menu(first: 50) { ... name }</text>
+<text xml:space="preserve" text-anchor="middle" x="419.67" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cost 1 + 50 x 3 = 151</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M419.67,-79.7C419.67,-70.01 419.67,-57.89 419.67,-47.07"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="422.48,-47.12 419.68,-39.12 416.88,-47.12 422.48,-47.12"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M819.22,-116.87C819.22,-116.87 568.12,-116.87 568.12,-116.87 562.12,-116.87 556.12,-110.87 556.12,-104.87 556.12,-104.87 556.12,-92.87 556.12,-92.87 556.12,-86.87 562.12,-80.87 568.12,-80.87 568.12,-80.87 819.22,-80.87 819.22,-80.87 825.22,-80.87 831.22,-86.87 831.22,-92.87 831.22,-92.87 831.22,-104.87 831.22,-104.87 831.22,-110.87 825.22,-116.87 819.22,-116.87"/>
+<text xml:space="preserve" text-anchor="middle" x="693.67" y="-93.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the phone app&#39;s real screens cost 20 to 80</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M632.18,-80.29C590.64,-68.42 535.64,-52.69 491.99,-40.21"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="492.78,-37.53 484.32,-38.02 491.24,-42.91 492.78,-37.53"/>
+<text xml:space="preserve" text-anchor="middle" x="591.08" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">allowed</text>
+</g>
+</g>
+</svg>
