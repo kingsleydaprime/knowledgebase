@@ -3,7 +3,7 @@
     python3 scripts/diagrams/cg_more_examples.py      # run from the vault root
 
 Each lesson with maths gets 3-5 worked examples. The pictures for the extra ones
-live here, prefixed by the lesson topic (dda-, ...). Every picture runs the same
+live here, prefixed by the lesson topic (dda-, bresenham-, ...). Every picture runs the same
 algorithm the lesson teaches (dda_points from computer_graphics.py, in exact
 fractions) and asserts the lesson's table before drawing.
 Output: computer-graphics/images/*.svg.
@@ -14,7 +14,7 @@ from fractions import Fraction
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import GRID, INK, PIX, TRUE, Svg  # noqa: E402
-from computer_graphics import ORANGE, OUT, PixelGrid, bresenham, dda_points, half_up  # noqa: E402
+from computer_graphics import ORANGE, OUT, PixelGrid, bresenham, bresenham_with_p, dda_points, half_up  # noqa: E402
 
 
 def fmt(v):
@@ -178,6 +178,27 @@ def drift_lesson_04():
     decimals_chart()
 
 
+def bresenham_lesson_05():
+    # Example 3: p lands on exactly 0, a tie, and the upper pixel is taken
+    bresenham_with_p(0, 0, 6, 3, 8, 5, 34, 'bresenham-0-0-to-6-3.svg',
+                     'Bresenham from (0,0) to (6,3): p = 0, −6, 0, −6, 0, −6. Each p of 0 is an exact tie, the true '
+                     'line passes halfway between the two candidates, and Bresenham takes the upper one',
+                     [(0, 0), (1, 1), (2, 1), (3, 2), (4, 2), (5, 3), (6, 3)], [0, -6, 0, -6, 0, -6])
+    # Example 4: a very flat line, y stays for long runs
+    bresenham_with_p(3, 2, 12, 4, 11, 4, 32, 'bresenham-3-2-to-12-4.svg',
+                     'Bresenham for the flat line (3,2) to (12,4): p = −5, −1, 3, −11, −7, −3, 1, −13, −9. y goes up '
+                     'only twice, after the two positive p values',
+                     [(3, 2), (4, 2), (5, 2), (6, 3), (7, 3), (8, 3), (9, 3), (10, 4), (11, 4), (12, 4)],
+                     [-5, -1, 3, -11, -7, -3, 1, -13, -9], offset=(2, 1))
+    # Example 5: nearly diagonal, y goes up every step but one
+    bresenham_with_p(1, 2, 9, 9, 10, 9, 30, 'bresenham-1-2-to-9-9.svg',
+                     'Bresenham for the nearly diagonal line (1,2) to (9,9): p = 6, 4, 2, 0, −2, 12, 10, 8. y goes up '
+                     'at every step except x = 6, after the only negative p',
+                     [(1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 6), (7, 7), (8, 8), (9, 9)],
+                     [6, 4, 2, 0, -2, 12, 10, 8], offset=(0, 1))
+
+
 if __name__ == '__main__':
     dda_lesson_03()
     drift_lesson_04()
+    bresenham_lesson_05()

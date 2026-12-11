@@ -224,6 +224,83 @@ These are the 8 pixels from the table above, with the true line drawn over them.
 
 ![Bresenham line from (2,3) to (9,8): eight blue pixels follow the red true line, never more than half a pixel away.](images/bresenham-2-3-to-9-8.svg)
 
+## Bresenham worked: a tie, (0, 0) to (6, 3)
+<!-- bite: d323fd01-f14d-448c-9a33-c8fc264dec96 -->
+
+**Knowns:** start $(0, 0)$, end $(6, 3)$. **Unknowns:** $dx = ?$, $dy = ?$, $p_0 = ?$ and the two updates.
+
+$dx = 6 - 0 = 6$, $dy = 3 - 0 = 3$. $p_0 = 2dy - dx = 2(3) - 6 = 0$. Updates: $2dy = +6$ ($y$ stays) or $2dy - 2dx = 6 - 12 = -6$ ($y$ up).
+
+| k | $p_k$ | Decision | Plot | $p_{k+1}$ |
+|---|---|---|---|---|
+| start | | | (0, 0) | |
+| 0 | 0 | $p \ge 0$, $y+1$ | (1, 1) | 0 − 6 = −6 |
+| 1 | −6 | $y$ stays | (2, 1) | −6 + 6 = 0 |
+| 2 | 0 | $y+1$ | (3, 2) | −6 |
+| 3 | −6 | $y$ stays | (4, 2) | 0 |
+| 4 | 0 | $y+1$ | (5, 3) | −6 |
+| 5 | −6 | $y$ stays | (6, 3) | end |
+
+## Seeing the tie on the grid
+<!-- bite: a1fa975a-54e4-410e-9783-a09b1f98f82b -->
+
+$p = 0$ three times. At $x = 1$ the true line is at $y = \tfrac{3}{6} \times 1 = 0.5$, exactly halfway between the two candidates, so $d_{lower} = d_{upper}$ and $p = 0$. **A tie is not an error: the rule $p \ge 0$ takes the upper pixel**, every time.
+
+![Bresenham from (0,0) to (6,3) with p under each column: 0, −6, 0, −6, 0, −6. At each p of 0 the true line passes exactly halfway between the two candidates and the next pixel goes up a row, outlined in orange.](images/bresenham-0-0-to-6-3.svg)
+
+## Bresenham worked: a flat line, (3, 2) to (12, 4)
+<!-- bite: 0a2c30fd-d4d7-4693-84c8-8e290582d53e -->
+
+**Knowns:** start $(3, 2)$, end $(12, 4)$. **Unknowns:** $dx$, $dy$, $p_0$, the updates.
+
+$dx = 12 - 3 = 9$, $dy = 4 - 2 = 2$. $p_0 = 2(2) - 9 = -5$. Updates: $+4$ ($y$ stays) or $4 - 18 = -14$ ($y$ up).
+
+| k | $p_k$ | Decision | Plot | $p_{k+1}$ |
+|---|---|---|---|---|
+| start | | | (3, 2) | |
+| 0 | −5 | $y$ stays | (4, 2) | −5 + 4 = −1 |
+| 1 | −1 | $y$ stays | (5, 2) | 3 |
+| 2 | 3 | $y+1$ | (6, 3) | 3 − 14 = −11 |
+| 3 | −11 | $y$ stays | (7, 3) | −7 |
+| 4 | −7 | $y$ stays | (8, 3) | −3 |
+| 5 | −3 | $y$ stays | (9, 3) | 1 |
+| 6 | 1 | $y+1$ | (10, 4) | −13 |
+| 7 | −13 | $y$ stays | (11, 4) | −9 |
+| 8 | −9 | $y$ stays | (12, 4) | end |
+
+## Seeing the flat line on the grid
+<!-- bite: 23b3b6d9-9389-4a62-a22f-0ca4ccf9bb66 -->
+
+$m = 2/9$ is small, so $p$ climbs slowly by $+4$ and drops hard by $-14$. **$y$ goes up only $dy = 2$ times**, once for each row the line has to climb; every other step stays level.
+
+![Bresenham for the flat line (3,2) to (12,4) with p under each column: −5, −1, 3, −11, −7, −3, 1, −13, −9. Long level runs; y goes up only twice, at x = 6 and x = 10, after the two positive p values.](images/bresenham-3-2-to-12-4.svg)
+
+## Bresenham worked: nearly diagonal, (1, 2) to (9, 9)
+<!-- bite: dd3eefe6-c315-49c5-9b02-9fbccd1a731a -->
+
+**Knowns:** start $(1, 2)$, end $(9, 9)$. **Unknowns:** $dx$, $dy$, $p_0$, the updates.
+
+$dx = 9 - 1 = 8$, $dy = 9 - 2 = 7$. $p_0 = 2(7) - 8 = 6$. Updates: $+14$ ($y$ stays) or $14 - 16 = -2$ ($y$ up).
+
+| k | $p_k$ | Decision | Plot | $p_{k+1}$ |
+|---|---|---|---|---|
+| start | | | (1, 2) | |
+| 0 | 6 | $y+1$ | (2, 3) | 6 − 2 = 4 |
+| 1 | 4 | $y+1$ | (3, 4) | 2 |
+| 2 | 2 | $y+1$ | (4, 5) | 0 |
+| 3 | 0 | $y+1$ | (5, 6) | −2 |
+| 4 | −2 | $y$ stays | (6, 6) | −2 + 14 = 12 |
+| 5 | 12 | $y+1$ | (7, 7) | 10 |
+| 6 | 10 | $y+1$ | (8, 8) | 8 |
+| 7 | 8 | $y+1$ | (9, 9) | end |
+
+## Seeing the nearly diagonal line on the grid
+<!-- bite: 2f641595-aa1b-447c-992b-b296d697d284 -->
+
+This is the flat line turned around: $m = 7/8$ is close to 1, so $p$ falls slowly by $-2$ and jumps by $+14$. **$y$ stays level only $dx - dy = 1$ time**, at $x = 6$, after the only negative $p$.
+
+![Bresenham for the nearly diagonal line (1,2) to (9,9) with p under each column: 6, 4, 2, 0, −2, 12, 10, 8. Every pixel steps up a row except at x = 6, after the only negative p.](images/bresenham-1-2-to-9-9.svg)
+
 ## Complexity of the line algorithms
 <!-- bite: bb72c49f-ef58-4648-9ece-5f366a29112a -->
 
@@ -236,7 +313,9 @@ These are the 8 pixels from the table above, with the true line drawn over them.
 2. **Using $p > 0$ instead of $p \ge 0$** for "move up". At $p = 0$ the step is taken.
 3. **Calling the first value $P_0$ in the steps and $P_1$ in the example.** Pick one name and keep it.
 4. **Forgetting the final pixel.** Loop `dx + 1` times, so both end points are drawn.
-5. **Spelling:** it is *Bresenham* (not "Bresendham").
+5. **Not checking the finished table.** In a gentle table $y$ goes up exactly $dy$ times and stays exactly $dx - dy$ times, and the last pixel is the end point. If your count is off, an update was added wrong.
+6. **Treating $p = 0$ as a mistake.** It is a tie: the line is exactly halfway, and the rule takes the upper pixel.
+7. **Spelling:** it is *Bresenham* (not "Bresendham").
 
 ## Check your understanding
 <!-- bite: b43441a7-c391-4fae-b528-02a2e3f52f0e -->
@@ -292,6 +371,51 @@ Try each one before you open the answer.
 
    </details>
 
+6. <!-- q: exact id="3c71e9a4" answer="-3" accept="−3" -->
+   A line runs from (4, 1) to (11, 3). What is Bresenham's start value p₀?
+
+   <details><summary>Answer</summary>
+
+   −3. dx = 11 − 4 = 7, dy = 3 − 1 = 2, so p₀ = 2dy − dx = 4 − 7 = −3. Negative, so the first step stays level: (5, 1).
+
+   </details>
+
+7. <!-- q: gap id="b80d2f57" answers="5;12;-2|−2" -->
+   Fill in the gaps for the line from (0, 0) to (7, 6). p₀ = ___. When p < 0, add ___. When p ≥ 0, add ___.
+
+   <details><summary>Answer</summary>
+
+   dx = 7, dy = 6. p₀ = 2(6) − 7 = 5. Stay: add 2dy = 12. Up: add 2dy − 2dx = 12 − 14 = −2.
+
+   </details>
+
+8. <!-- q: exact id="e4a6150d" answer="2" accept="two" -->
+   Bresenham draws the line from (2, 1) to (8, 4). What is the y of the pixel it plots at x = 3?
+
+   <details><summary>Answer</summary>
+
+   2. dx = 6, dy = 3, so p₀ = 6 − 6 = 0. That is a tie (the line is at y = 1.5, exactly halfway), and p ≥ 0 takes the upper pixel: (3, 2).
+
+   </details>
+
+9. <!-- q: grid id="7d09b3f6" cols="7" rows="4" answer="0,0 1,0 2,1 3,1 4,2 5,2" given="0,0" line="0,0 5,2" axes="true" -->
+   Light every pixel Bresenham chooses for the line from (0, 0) to (5, 2). The start pixel is given.
+
+   <details><summary>Answer</summary>
+
+   (0,0) (1,0) (2,1) (3,1) (4,2) (5,2). dx = 5, dy = 2, p₀ = −1. Add 4 when p < 0, add −6 when p ≥ 0: p runs −1, 3, −3, 1, −5. y goes up twice (dy = 2) and stays three times (dx − dy = 3).
+
+   </details>
+
+10. <!-- q: gap id="52fe8c1a" answers="3;5" -->
+    Halfway through a gentle line with dx = 9 and dy = 4, Bresenham has just plotted (5, 3) and pₖ = −3. Fill in the gaps. The next pixel is (6, ___), and the next p is ___.
+
+    <details><summary>Answer</summary>
+
+    pₖ = −3 is negative, so y stays: (6, 3). The update for "stay" is + 2dy = + 8, so the next p is −3 + 8 = 5.
+
+    </details>
+
 ## Practice: independent task
 <!-- bite: 3df74494-a2db-42f0-9a1f-7bd8015cbbc1 -->
 
@@ -313,8 +437,8 @@ You can derive $p_k$, its update and $p_0$ for a gentle slope, and trace a table
 ## About this lesson
 <!-- bite: b18c21e0-bd9d-4324-8fb8-a77f2952ea38 -->
 
-**Level:** Intermediate. **Covers:** Why Bresenham beats DDA; the two distances, decision parameter, update and start value for $0 < m < 1$, derived in full in six steps, every line of algebra written out and checked with numbers; two worked tables, each drawn on the grid.
+**Level:** Intermediate. **Covers:** Why Bresenham beats DDA; the two distances, decision parameter, update and start value for $0 < m < 1$, derived in full in six steps, every line of algebra written out and checked with numbers; five worked tables, each drawn on the grid (a typical line, a second shallow line, a tie at $p = 0$, a very flat line, a nearly diagonal line).
 
 Part 3 of 6 on line drawing and antialiasing, in Part 1 of the course. **Line drawing is the most-examined topic in SSG 511.**
 
-**Checked:** every line of the derivation (the difference, $p_k$ with its constant $c$, the update and $p_0$) is checked with exact fractions against the true distances on 400 random gentle lines and the lesson's two, by `scripts/diagrams/cg_bresenham_derivation.py`, which also draws the update and start-point pictures.
+**Checked:** every line of the derivation (the difference, $p_k$ with its constant $c$, the update and $p_0$) is checked with exact fractions against the true distances on 400 random gentle lines and the lesson's two, by `scripts/diagrams/cg_bresenham_derivation.py`, which also draws the update and start-point pictures. The tables for worked examples 3–5 are asserted, step by step, before their pictures are drawn by `scripts/diagrams/cg_more_examples.py`.
