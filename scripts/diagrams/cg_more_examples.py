@@ -16,7 +16,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import math  # noqa: E402
 from svgkit import ACCENT, GRID, INK, PIX, PIX2, TRUE, Svg  # noqa: E402
 from computer_graphics import (ORANGE, OUT, PixelGrid, bresenham, bresenham_trace, bresenham_with_p,  # noqa: E402
-                               dda_points, half_up, outline)
+                               dda_points, half_up, outline, Axes)
+from cg_vectors_curves import GREY, new_svg, varrow  # noqa: E402
 
 
 def fmt(v):
@@ -780,6 +781,114 @@ def polygon_lesson_10():
     assert len(seed_fill(d2, (2, 2), 5, 5, False)) == 5 and len(seed_fill(d2, (2, 2), 5, 5, True)) == 17
 
 
+# ---------- lesson 11: points, directions and w ----------
+
+def h_move(v, t):
+    """Move a homogeneous (x, y, z, w) by t: the move is added w times, w itself stays."""
+    return tuple(a + v[3] * b for a, b in zip(v[:3], t)) + (v[3],)
+
+
+def h_add(a, b):
+    return tuple(x + y for x, y in zip(a, b))
+
+
+def h_sub(b, a):
+    return tuple(x - y for x, y in zip(b, a))
+
+
+
+def vec_point_minus_point():
+    C, T = (1, 1, 0, 1), (7, 9, 0, 1)
+    d = h_sub(T, C)
+    assert d == (6, 8, 0, 0)                          # w = 1 - 1 = 0: a direction
+    assert h_add(C, d) == T                           # point + direction = point (w = 1 + 0)
+    assert h_add(C, T) == (8, 10, 0, 2)               # point + point: w = 2, not a point
+    assert math.hypot(d[0], d[1], d[2]) == 10
+    s = new_svg(640, 330, 'Camera C (1, 1, 0, 1) looks at target T (7, 9, 0, 1). T minus C is (6, 8, 0, 0): the w '
+                          'values subtract to 0, so the result is a direction, length 10. C plus that direction gives '
+                          'back T with w = 1')
+    A = Axes(s, 40, 300, 28, (0, 9), (0, 10))
+    varrow(A, C[:2], T[:2], ORANGE, 3)
+    A.dot(C[:2], PIX, 6)
+    A.dot(T[:2], PIX, 6)
+    A.label(C[:2], 'C (1, 1, 0, w = 1)', 10, 16, PIX, 'start', 12, 'bold')
+    A.label(T[:2], 'T (7, 9, 0, w = 1)', -10, -10, PIX, 'end', 12, 'bold')
+    A.label((4, 5), 'd = T \u2212 C = (6, 8, 0, w = 0)', 12, 4, ORANGE, 'start', 12, 'bold')
+    x = 330
+    s.text(x, 40, 'w tells you what you got', 13, INK, 'start', 'bold')
+    rows = (('point \u2212 point', '1 \u2212 1 = 0', 'direction'),
+            ('point + direction', '1 + 0 = 1', 'point'),
+            ('direction + direction', '0 + 0 = 0', 'direction'),
+            ('point + point', '1 + 1 = 2', 'not a point'))
+    for i, (a, b, c) in enumerate(rows):
+        y = 72 + i * 26
+        s.text(x, y, a, 12, INK, 'start')
+        s.text(x + 150, y, b, 12, INK, 'start')
+        s.text(x + 225, y, c, 12, TRUE if c == 'not a point' else ACCENT, 'start', 'bold')
+    s.text(x, 200, 'length of d = \u221a(6\u00b2 + 8\u00b2) = 10', 12, INK, 'start')
+    s.text(x, 224, 'C + d = (7, 9, 0, 1) = T', 12, INK, 'start')
+    s.text(x, 248, 'C + T = (8, 10, 0, 2): w = 2, means nothing', 12, TRUE, 'start')
+    s.save('vec-w-point-minus-point.svg', OUT)
+
+
+def vec_bullet_level_shift():
+    P, v, shift = (10, 2, 0, 1), (3, 4, 0, 0), (-5, 2, 0)
+    P2, v2 = h_move(P, shift), h_move(v, shift)
+    assert P2 == (5, 4, 0, 1) and v2 == (3, 4, 0, 0)
+    after1 = h_add(P2, v2)
+    after2 = h_add(P2, tuple(2 * c for c in v2))
+    assert after1 == (8, 8, 0, 1) and after2 == (11, 12, 0, 1)
+    assert math.hypot(*v2[:3]) == 5
+    s = new_svg(520, 400, 'A bullet at (10, 2, 0, 1) with velocity (3, 4, 0, 0) per second. The level shifts by '
+                          '(\u22125, 2, 0): the bullet moves to (5, 4, 0, 1), the velocity stays (3, 4, 0, 0). After 2 '
+                          'seconds the bullet is at (11, 12, 0, 1)')
+    A = Axes(s, 40, 370, 25, (0, 14), (0, 13))
+    varrow(A, P[:2], h_add(P, v)[:2], GREY, 2, '5 4')
+    A.dot(P[:2], GREY, 6)
+    A.label(P[:2], 'before (10, 2)', 8, 18, GREY, 'start', 11, 'bold')
+    varrow(A, (9.6, 2.1), (5.4, 3.9), GREY, 1.4, '3 3')
+    A.label((7.2, 2), 'shift (\u22125, 2, 0)', 0, 14, GREY, 'middle', 11)
+    A.label((13, 6), 'v before', -4, -10, GREY, 'middle', 11)
+    varrow(A, P2[:2], after1[:2], ORANGE, 3)
+    varrow(A, after1[:2], after2[:2], ORANGE, 3)
+    for q, t in ((P2, 'after shift (5, 4), w = 1'), (after1, '1 s: (8, 8)'), (after2, '2 s: (11, 12)')):
+        A.dot(q[:2], PIX, 6)
+        A.label(q[:2], t, -10, -6, PIX, 'end', 11, 'bold')
+    A.label((9.5, 10), 'v = (3, 4, 0, w = 0)', 10, 0, ORANGE, 'start', 12, 'bold')
+    A.label((9.5, 10), 'same before and after', 10, 16, ORANGE, 'start', 11)
+    s.text(260, 20, 'The shift moves the point (w = 1), not the velocity (w = 0)', 13, weight='bold')
+    s.save('vec-w-bullet-level-shift.svg', OUT)
+
+
+def vec_normal_bug():
+    n_right, n_wrong, shift = (0, 1, 0, 0), (0, 1, 0, 1), (4, -3, 0)
+    good, bad = h_move(n_right, shift), h_move(n_wrong, shift)
+    assert good == (0, 1, 0, 0) and bad == (4, -2, 0, 1)
+    assert round(math.hypot(*bad[:3]), 2) == 4.47
+    base0, base = (1, 0), (5, -3)
+    s = new_svg(560, 330, 'A floor normal (0, 1, 0) and a scene move of (4, \u22123, 0). Stored with w = 0 it stays '
+                          '(0, 1, 0), still straight up. Stored by mistake with w = 1 it becomes (4, \u22122, 0), length '
+                          'about 4.47, pointing down and to the right')
+    A = Axes(s, 40, 300, 34, (-1, 10), (-6, 2))
+    A.seg((0, 0), (2, 0), GREY, 4)
+    varrow(A, base0, (1, 1), GREY, 2.4)
+    A.label((1, 1), 'before: floor and normal (0, 1, 0)', -10, -6, GREY, 'start', 11, 'bold')
+    A.seg((4, -3), (6, -3), INK, 4)
+    varrow(A, base, (base[0] + good[0], base[1] + good[1]), ACCENT, 3)
+    A.label((5, -2), 'w = 0: (0, 1, 0), right', 6, -6, ACCENT, 'start', 12, 'bold')
+    varrow(A, base, (base[0] + bad[0], base[1] + bad[1]), TRUE, 3)
+    A.label((9, -5), 'w = 1: (4, \u22122, 0), wrong', 0, 22, TRUE, 'end', 12, 'bold')
+    A.label((9, -5), 'length \u221a20 \u2248 4.47, not 1', 0, 38, TRUE, 'end', 11)
+    s.text(280, 20, 'Move the scene by (4, \u22123, 0): the floor moves, its normal must not', 13, weight='bold')
+    s.save('vec-w-normal-bug.svg', OUT)
+
+
+def vectors_lesson_11():
+    vec_point_minus_point()
+    vec_bullet_level_shift()
+    vec_normal_bug()
+
+
 if __name__ == '__main__':
     dda_lesson_03()
     drift_lesson_04()
@@ -789,3 +898,4 @@ if __name__ == '__main__':
     antialiasing_lesson_08()
     circle_lesson_09()
     polygon_lesson_10()
+    vectors_lesson_11()
