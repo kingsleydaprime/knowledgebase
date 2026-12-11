@@ -1,0 +1,58 @@
+<svg role="img" width="252pt" height="444pt"
+ viewBox="0.00 0.00 252.00 444.00" xmlns="http://www.w3.org/2000/svg">
+<title>Ada's delivery: paying starts the saga and queues request-booking:1 in the same transaction; the runner books ok-881 with an idempotency key; at 12:02 booking-confirmed moves it to booked, queuing start-cooking and the delivery.booked publish; at 12:31 picked-up marks the order collected; at 12:48 delivered ends it; a confirmation for the wrong attempt (attempt 1 while on 2) is logged and its booking cancelled</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 426.4)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-426.4 233.85,-426.4 233.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M203.85,-408.4C203.85,-408.4 12,-408.4 12,-408.4 6,-408.4 0,-402.4 0,-396.4 0,-396.4 0,-369.82 0,-369.82 0,-363.82 6,-357.82 12,-357.82 12,-357.82 203.85,-357.82 203.85,-357.82 209.85,-357.82 215.85,-363.82 215.85,-369.82 215.85,-369.82 215.85,-396.4 215.85,-396.4 215.85,-402.4 209.85,-408.4 203.85,-408.4"/>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-391.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">12:00 paid: one transaction</text>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-377.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payment, order awaiting&#45;rider,</text>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-364.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">saga booking, request&#45;booking:1</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M179.1,-325.82C179.1,-325.82 36.75,-325.82 36.75,-325.82 30.75,-325.82 24.75,-319.82 24.75,-313.82 24.75,-313.82 24.75,-287.24 24.75,-287.24 24.75,-281.24 30.75,-275.24 36.75,-275.24 36.75,-275.24 179.1,-275.24 179.1,-275.24 185.1,-275.24 191.1,-281.24 191.1,-287.24 191.1,-287.24 191.1,-313.82 191.1,-313.82 191.1,-319.82 185.1,-325.82 179.1,-325.82"/>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-308.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">runner: Okada book</text>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-294.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Idempotency&#45;Key saga:1</text>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-281.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">&#45;&gt; ok&#45;881</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M107.93,-357.5C107.93,-350.53 107.93,-342.83 107.93,-335.42"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="110.73,-335.78 107.93,-327.78 105.13,-335.79 110.73,-335.78"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M179.85,-243.24C179.85,-243.24 36,-243.24 36,-243.24 30,-243.24 24,-237.24 24,-231.24 24,-231.24 24,-218.16 24,-218.16 24,-212.16 30,-206.16 36,-206.16 36,-206.16 179.85,-206.16 179.85,-206.16 185.85,-206.16 191.85,-212.16 191.85,-218.16 191.85,-218.16 191.85,-231.24 191.85,-231.24 191.85,-237.24 185.85,-243.24 179.85,-243.24"/>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-225.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">12:02 booking.confirmed</text>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-212.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">&#45;&gt; booked</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M107.93,-274.95C107.93,-267.91 107.93,-260.2 107.93,-253.01"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="110.73,-253.15 107.93,-245.15 105.13,-253.15 110.73,-253.15"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M190.73,-174.16C190.73,-174.16 25.12,-174.16 25.12,-174.16 19.12,-174.16 13.13,-168.16 13.13,-162.16 13.13,-162.16 13.13,-149.08 13.13,-149.08 13.13,-143.08 19.13,-137.08 25.13,-137.08 25.13,-137.08 190.73,-137.08 190.73,-137.08 196.73,-137.08 202.73,-143.08 202.73,-149.08 202.73,-149.08 202.73,-162.16 202.73,-162.16 202.73,-168.16 196.73,-174.16 190.73,-174.16"/>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-156.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">start&#45;cooking: order pending</text>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-143.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">publish delivery.booked</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M107.93,-205.72C107.93,-198.96 107.93,-191.1 107.93,-183.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="110.73,-184.16 107.93,-176.16 105.13,-184.16 110.73,-184.16"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M154.35,-105.08C154.35,-105.08 61.5,-105.08 61.5,-105.08 55.5,-105.08 49.5,-99.08 49.5,-93.08 49.5,-93.08 49.5,-80 49.5,-80 49.5,-74 55.5,-68 61.5,-68 61.5,-68 154.35,-68 154.35,-68 160.35,-68 166.35,-74 166.35,-80 166.35,-80 166.35,-93.08 166.35,-93.08 166.35,-99.08 160.35,-105.08 154.35,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-87.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">12:31 picked&#45;up</text>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-74.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order collected</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M107.93,-136.64C107.93,-129.88 107.93,-122.02 107.93,-114.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="110.73,-115.08 107.93,-107.08 105.13,-115.08 110.73,-115.08"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M152.48,-36C152.48,-36 63.38,-36 63.38,-36 57.38,-36 51.38,-30 51.38,-24 51.38,-24 51.38,-12 51.38,-12 51.38,-6 57.38,0 63.38,0 63.38,0 152.48,0 152.48,0 158.48,0 164.48,-6 164.48,-12 164.48,-12 164.48,-24 164.48,-24 164.48,-30 158.48,-36 152.48,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="107.93" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">12:48 delivered</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M107.93,-67.36C107.93,-60.69 107.93,-53 107.93,-45.74"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="110.73,-45.76 107.93,-37.76 105.13,-45.76 110.73,-45.76"/>
+</g>
+</g>
+</svg>

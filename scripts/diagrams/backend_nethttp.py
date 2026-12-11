@@ -2003,6 +2003,437 @@ def daily_cap_picture():
       day -> five -> six; five -> down [style=dashed];""", rankdir='TB')
 
 
+# ---------------------------------------------------------------- batch 7: more than one service (061-074)
+
+from backend_express import (assign, board_apply, drain_partition, failures_counted,  # noqa: E402
+                             naive_apply, retry_times, retry_waits as ex_retry_waits, route, run_breaker,
+                             saga_decide, saga_simulation, strip_headers, toy_partition,
+                             BOOKED, PAID, READY)
+
+
+def split_candidate_picture():
+    # notifications: clear edges, nothing waits, outside providers. payments: needed mid-request.
+    cand = {
+        'notifications': {'clear_edges': True, 'nothing_waits': True, 'unreliable_outside': True},
+        'payments': {'clear_edges': True, 'nothing_waits': False, 'unreliable_outside': True},
+        'menu': {'clear_edges': True, 'nothing_waits': False, 'unreliable_outside': False},
+    }
+    def good(name):
+        return all(cand[name].values())
+    assert good('notifications') and not good('payments') and not good('menu')
+    graph('split-candidate', 'Choosing the first service to cut out: notifications has clear edges, nothing waits for it (a receipt a minute late is fine) and it talks to unreliable outside providers whose failures we want kept away; payments and menu fail the nothing-waits test, because placing an order needs them in the middle of the request', f"""
+      n [label="notifications: GOOD first cut\\nclear edges, nobody waits,\\nprovider failures stay away", fillcolor="{FILL['ok']}"];
+      p [label="payments: bad first cut\\nneeded in the middle of placing\\nand paying: a network call that\\ncan fail inside every order", fillcolor="{FILL['bad']}"];
+      m [label="menu: bad first cut\\nevery order needs it\\nwhile the customer waits", fillcolor="{FILL['bad']}"];
+      n -> p [style=dashed, label="wait"]; n -> m [style=dashed, label="wait"];""", rankdir='TB')
+
+
+def boundary_imports_picture():
+    # one module: internal/ does not stop same-module imports; go list -deps sees transitive ones
+    direct = {'mamaput/internal/notifications'}
+    with_orders = direct | {'mamaput/internal/orders', 'mamaput/internal/apperr', 'mamaput/internal/money'}
+    allowed = ('mamaput/cmd/notifications', 'mamaput/internal/notifications', 'mamaput/internal/contracts/',
+               'mamaput/internal/gen/', 'mamaput/internal/db', 'mamaput/internal/resilience',
+               'mamaput/internal/servicetoken', 'mamaput/internal/bus')
+    def sneaks(deps):
+        return sorted(p for p in deps if p.startswith('mamaput/') and not p.startswith(allowed))
+    assert sneaks(with_orders) == ['mamaput/internal/apperr', 'mamaput/internal/money', 'mamaput/internal/orders']
+    assert sneaks(direct) == []
+    graph('boundary-imports', 'One Go module, several programs: internal/ stops other modules, not this one, so internal/notifications could import internal/orders and drag apperr and money along; the boundary test runs go list -deps and fails on any mamaput/ package outside the allow-list', f"""
+      nt [label="cmd/notifications\\ninternal/notifications\\ncontracts, gen, db, resilience,\\nservicetoken, bus: allowed", fillcolor="{FILL['ok']}"];
+      bad [label="one import of orders brings\\norders + apperr + money:\\n3 packages the test rejects", fillcolor="{FILL['bad']}"];
+      tst [label="TestNotificationsDoesNotImportTheAPI\\ngo list -deps, every package,\\ndirect or indirect"];
+      nt -> tst; bad -> tst [label="fails the build"];""")
+
+
+def outbox_crash_picture():
+    # save-then-publish loses on crash between; outbox commits both; relay crash re-publishes, MsgID dedupes
+    def stream_events(published, crash_before_commit):
+        seen = set()
+        if crash_before_commit:
+            seen |= set(published)          # published, but rows still unpublished: published again...
+        seen |= set(published)              # ...and JetStream drops the copies by Nats-Msg-Id
+        return len(seen)
+    events = ['e1', 'e2', 'e3', 'e4']
+    assert stream_events(events, True) == 4 and stream_events(events, False) == 4
+    graph('outbox-crash', 'The outbox in one picture: the change and its event commit together in Postgres, so a crash cannot lose or invent either; the relay publishes with the event id as Nats-Msg-Id, marks the row published, and if it crashes before COMMIT it publishes again next time and JetStream drops the copies: 4 events relayed twice are 4 in the stream, not 8', f"""
+      tx [label="one Postgres transaction\\norder paid + order.paid row\\nin the outbox", fillcolor="{FILL['db']}"];
+      rel [label="relay: publish with\\nNats-Msg-Id = event id,\\nthen mark published"];
+      cr [label="crash before COMMIT:\\nrows still unpublished,\\npublishes again next run", fillcolor="{FILL['bad']}"];
+      st [label="ORDERS stream: 4 events\\nduplicates dropped by id\\n(the 10 minute window)", fillcolor="{FILL['ok']}"];
+      tx -> rel -> st; rel -> cr [style=dashed]; cr -> st [style=dashed, label="same ids"];""", rankdir='TB')
+
+
+def envelope_facts_picture():
+    fat = {'orderId', 'customerId', 'dishId', 'quantity', 'totalKobo', 'paidAt', 'email', 'phone'}
+    ours = {'orderId', 'customerId', 'dishId', 'quantity', 'totalKobo', 'paidAt'}
+    assert ours == fat - {'email', 'phone'}          # facts of what happened, no contact details
+    assert 'email' not in ours and 'phone' not in ours
+    graph('envelope-facts', 'An event carries the facts of what happened, not copies of other services\' data: order.paid has the ids, quantity, total and time, but no email or phone (personal data lives in the API; notifications fetches it fresh over gRPC); thin events would mean a call back per event, fat ones spread copies that go stale', f"""
+      thin [label="thin: {{orderId}} only\\nconsumer calls back\\nfor everything else"];
+      ours [label="ours: the facts\\nids, quantity, totalKobo, paidAt\\nno email, no phone", fillcolor="{FILL['ok']}"];
+      fatb [label="fat: everything, incl. copies\\nof email and phone numbers\\nstored, replayed, read by all", fillcolor="{FILL['bad']}"];
+      ours -> thin [style=dashed]; ours -> fatb [style=dashed];""", rankdir='TB')
+
+
+def jetstream_consumers_picture():
+    consumers = {'notifications': ['orders.paid', 'orders.ready'], 'partner-webhooks': ['orders.ready'],
+                 'kitchen': ['orders.paid']}
+    assert consumers['notifications'] == ['orders.paid', 'orders.ready']
+    assert 'orders.placed' not in consumers['notifications']     # filtered out, never delivered
+    graph('jetstream-consumers', 'One ORDERS stream (file storage, 7 days, 10 minute duplicate window), three durable consumers with their own progress: notifications takes orders.paid and orders.ready and its copies share the work, partner-webhooks takes only orders.ready, the kitchen takes orders.paid; a new consumer can start from DeliverAll and catch up', f"""
+      st [label="ORDERS stream\\norders.> \\nfile storage, MaxAge 7 days", fillcolor="{FILL['cache']}"];
+      nt [label="durable consumer notifications\\norders.paid, orders.ready\\n(copies share: one gets each)", fillcolor="{FILL['ok']}"];
+      pw [label="durable consumer partner-webhooks\\norders.ready only"];
+      kt [label="durable consumer kitchen\\norders.paid"];
+      st -> nt; st -> pw; st -> kt;""", rankdir='TB')
+
+
+def retry_delays_picture():
+    delays = [min(2 ** i, 120) for i in range(19)]              # 1s, 2s, 4s ... capped at 2 minutes
+    assert delays[:4] == [1, 2, 4, 8] and max(delays) == 120
+    total = sum(delays)                                          # about half an hour of trying, then MaxDeliver 20 stops it
+    assert 25 * 60 < total < 30 * 60, total
+    graph('retry-delays', 'The consumer answers a failed message with NakWithDelay: 1 s, 2 s, 4 s, 8 s, doubling to a 2 minute cap (time.Second << n); after 20 deliveries (MaxDeliver) JetStream stops, about half an hour of trying in all; a plain Nak would put the message straight back and hammer a down provider', f"""
+      a [label="fail: NakWithDelay(retryDelay)\\n1s, 2s, 4s, 8s ... up to 2 min", fillcolor="{FILL['cache']}"];
+      b [label="handler times out at 20 s\\nAckWait is 30 s\\ngives up before redelivery"];
+      c [label="20 deliveries (MaxDeliver): about\\nhalf an hour, then JetStream stops\\nand keeps the message for a person", fillcolor="{FILL['bad']}"];
+      d [label="Term: undecodable or hopeless\\nnever delivered again", fillcolor="{FILL['client']}"];
+      a -> b -> c; b -> d [style=dashed];""")
+
+
+def receipt_flow_picture():
+    def receipts(crash_after_send):
+        sent = ['receipt']                                     # WasSent said no, we sent
+        recorded = not crash_after_send
+        return sent if (crash_after_send and not recorded) else sent
+    assert receipts(True).count('receipt') == 1                 # crash before Record: redelivered, sent again
+    graph('receipt-flow', 'WasSent, then send, then Record: if the service crashes after sending but before recording, the event is delivered again and the receipt goes twice (a duplicate receipt beats none, and the primary key on (event_id, kind) stops the record being doubled); contact details are fetched fresh from the API at send time, never kept', f"""
+      w [label="WasSent(event, kind)?\\nyes: stop, ack"];
+      s [label="fetch contact over gRPC\\nsend via provider"];
+      r [label="Record(event, kind)"];
+      k [label="crash after send, before Record:\\nredelivered, sent twice\\n(duplicate beats none)", fillcolor="{FILL['cache']}"];
+      w -> s -> r; s -> k [style=dashed];""")
+
+
+def handler_outcomes_picture():
+    def outcome(kind):
+        return {'unknown': 'nil: acked and forgotten (not for us)',
+                'broken body': 'ErrSkip: Term, never redelivered',
+                'api down': 'error: NakWithDelay, retried later',
+                'deleted customer': 'ErrSkip: Term, they never come back'}[kind]
+    assert 'Term' in outcome('broken body') and 'retried' in outcome('api down')
+    assert outcome('unknown').startswith('nil')
+    graph('handler-outcomes', 'The three answers of a notifications handler: an unknown type or version is nil (acked, ignored); a body that cannot be decoded, or a customer who is gone, is ErrSkip (Term: never again); anything else, like the API being unreachable, is an error the consumer NAKs with a delay and retries', f"""
+      u [label="unknown type or version\\nnil: acked, ignored", fillcolor="{FILL['ok']}"];
+      sk [label="broken body; deleted customer\\nErrSkip -> Term, never again", fillcolor="{FILL['bad']}"];
+      e [label="API unreachable, provider down\\nerror -> NakWithDelay, retried", fillcolor="{FILL['cache']}"];
+      u -> e [style=invis];""")
+
+
+def rabbit_layout_picture():
+    assert route('order.ready') == ['api.partner-webhooks', 'notifications.events']
+    assert route('order.paid') == ['notifications.events'] and route('promotion.published') == ['notifications.events']
+    graph('rabbit-layout', 'Mama Put on RabbitMQ: the relay publishes to the topic exchange mama-put.events with the event type as routing key; notifications.events is bound to order.* and promotion.*, api.partner-webhooks only to order.ready, so it never sees the rest; a failed message waits in its own queue\'s retry queues (10 s, 60 s, 300 s) and goes back only there, then to .dead', f"""
+      relay [label="outbox relay\\n(confirm channel)", fillcolor="{FILL['db']}"];
+      ex [label="exchange mama-put.events\\n(topic, key = event type)", fillcolor="{FILL['lb']}"];
+      nq [label="notifications.events\\norder.*, promotion.*"]; pq [label="api.partner-webhooks\\norder.ready only"];
+      r1 [label="retry.10s", fillcolor="{FILL['cache']}"]; r2 [label="retry.60s", fillcolor="{FILL['cache']}"];
+      r3 [label="retry.300s", fillcolor="{FILL['cache']}"];
+      dead [label="notifications.events.dead\\nfor a person", fillcolor="{FILL['bad']}"];
+      relay -> ex; ex -> nq; ex -> pq;
+      nq -> r1 [label="fail 1"]; nq -> r2 [label="fail 2"]; nq -> r3 [label="fail 3"];
+      r1 -> nq [style=dashed, label="TTL"]; r2 -> nq [style=dashed]; r3 -> nq [style=dashed];
+      nq -> dead [label="fail 4, or permanent"];""", rankdir='TB')
+
+
+def rabbit_retries_picture():
+    times, end = retry_times(None)
+    assert times == [0, 10, 70, 370] and end == 'dead'
+    times, end = retry_times(3)
+    assert times == [0, 10, 70, 370] and end == 'handled'
+    times, end = retry_times(None, permanent=True)
+    assert times == [0] and end == 'dead'
+    graph('rabbit-retries', 'Order 42\'s receipt while the API is down: fails at 0 s, about 10 s and about 70 s in its retry queues; handled at about 370 s when the API is back; a fourth failure would have gone to .dead; a customer who does not exist (NOT_FOUND) is permanent and goes to .dead on attempt 1', f"""
+      a1 [label="attempt 1, 0 s\\nAPI down: fails", fillcolor="{FILL['bad']}"];
+      a2 [label="attempt 2, ~10 s\\nfails", fillcolor="{FILL['bad']}"];
+      a3 [label="attempt 3, ~70 s\\nfails", fillcolor="{FILL['bad']}"];
+      a4 [label="attempt 4, ~370 s\\nAPI back: receipt sent", fillcolor="{FILL['ok']}"];
+      d [label="had it failed:\\n.dead", fillcolor="{FILL['client']}"];
+      nf [label="NOT_FOUND customer:\\n.dead on attempt 1", fillcolor="{FILL['bad']}"];
+      a1 -> a2 [label="10 s"]; a2 -> a3 [label="60 s"]; a3 -> a4 [label="300 s"]; a4 -> d [style=dashed];""")
+
+
+def kafka_partitions_picture():
+    assert assign(6, 2) == [3, 3] and assign(6, 4) == [2, 2, 1, 1]
+    assert assign(6, 7).count(0) == 1 and assign(6, 8).count(0) == 2
+    assert len({toy_partition('42') for _ in range(5)}) == 1     # same key, same partition, every time
+    graph('kafka-partitions', 'mama-put.orders has 6 partitions; keying by order id sends every event of order 42 to the same partition, in order; 2 copies of a consumer get 3 partitions each, 4 copies get 2, 2, 1 and 1, and with 7 copies one sits idle because a partition is read by only one member of the group', f"""
+      t [label="topic mama-put.orders\\n6 partitions, key = order id", fillcolor="{FILL['lb']}"];
+      k [label="order 42: paid, ready, collected\\nall in the same partition, in order", fillcolor="{FILL['cache']}"];
+      c2 [label="2 copies\\n3 + 3"]; c4 [label="4 copies\\n2 + 2 + 1 + 1"];
+      c7 [label="7 copies\\n1 each, 1 copy idle", fillcolor="{FILL['bad']}"];
+      t -> k; t -> c2; t -> c4; t -> c7;""", rankdir='TB')
+
+
+def kafka_blocking_picture():
+    part2 = ['42 paid', '48 paid', '42 ready']
+    h, d = drain_partition(part2, '42 paid', None)
+    assert h == [] and d == []                                   # retry forever: 48 waits behind 42
+    h, d = drain_partition(part2, '42 paid', 5)
+    assert d == ['42 paid'] and h == ['48 paid', '42 ready']     # about 15 s, then dead-lettered, partition moves
+    graph('kafka-blocking', 'One failing order.paid in partition 2: retrying in place keeps order 42 in order but makes order 48 (same partition) wait with it, head-of-line blocking; after about 5 tries over 15 seconds the lesson dead-letters it, names order 42 in the alert, and 48 and 42 ready go through; the other five partitions never waited', f"""
+      p2 [label="partition 2: 42 paid, 48 paid, 42 ready", fillcolor="{FILL['cache']}"];
+      stuck [label="42 paid fails\\nretry in place: 48 waits behind it", fillcolor="{FILL['bad']}"];
+      dead [label="after ~15 s: dead-lettered\\n(alert names order 42)"];
+      flow [label="48 paid, then 42 ready, handled", fillcolor="{FILL['ok']}"];
+      p2 -> stuck -> dead -> flow;""")
+
+
+def slow_inflight_picture():
+    rate = 100                                                   # calls a second
+    fast, slow = rate * 0.005, rate * 4                          # Little's law: in flight = rate x time held
+    assert fast == 0.5 and slow == 400 and slow / fast == 800
+    graph('slow-inflight', 'Why slow is worse than down: at 100 calls a second, a 5 ms call means about half a call in flight; the same traffic at 4 seconds means 400 calls in flight, each holding a goroutine, a connection and a consumer slot: 800 times the resources from slowness alone; a down service fails in a millisecond and callers move on', f"""
+      f [label="healthy: 5 ms\\n100/s x 0.005 s = 0.5 in flight", fillcolor="{FILL['ok']}"];
+      s [label="slow: 4 s\\n100/s x 4 s = 400 in flight\\n800x the resources", fillcolor="{FILL['bad']}"];
+      d [label="down: fails in ~1 ms\\ncallers move on at once", fillcolor="{FILL['cache']}"];
+      f -> s; f -> d [style=dashed];""")
+
+
+def retry_layers_picture():
+    assert ex_retry_waits() == [50, 100] and 3 ** 3 == 27
+    graph('retry-layers', 'Three layers that each try three times turn one failure into 27 calls at the bottom service; notifications retries at most 3 quick attempts, about 50 ms then 100 ms plus jitter (rand.N), never past the deadline, and leaves longer failures to the stream\'s delayed NAK minutes later', f"""
+      subgraph cluster_bad {{ label="every layer retries 3 times"; fontname="{FONT}"; color="#dc2626";
+        a [label="layer 1: 3 attempts"]; b [label="layer 2: 3 x 3 = 9"]; c [label="bottom: 3 x 3 x 3 = 27 calls", fillcolor="{FILL['bad']}"];
+        a -> b -> c; }}
+      subgraph cluster_ok {{ label="notifications: one quick layer"; fontname="{FONT}"; color="#059669";
+        t1 [label="attempt 1"]; t2 [label="attempt 2\\nafter ~50 ms + jitter"];
+        t3 [label="attempt 3\\nafter ~100 ms + jitter"];
+        st [label="still failing: not acked,\\nthe stream retries minutes later", fillcolor="{FILL['cache']}"];
+        t1 -> t2 -> t3 -> st; }}""", rankdir='TB')
+
+
+def breaker_timeline_picture():
+    tl = [(0, True), (1, False), (2, False), (3, False), (4, False), (5, False),
+          (8, False), (19, False), (21, False), (36, True), (37, True)]
+    out, end = run_breaker(tl)
+    assert [o for _, _, o in out[1:6]] == ['failed'] * 5
+    assert out[6] == (8, 'open', 'fails at once') and out[7] == (19, 'open', 'fails at once')
+    assert out[8] == (21, 'open', 'failed') and out[9] == (36, 'open', 'ok') and end == 'closed'
+    graph('breaker-timeline', 'gobreaker over a minute: 5 unwell failures in a row open it at 5 s; calls at 8 s and 19 s fail at once with ErrOpen, never reaching the API; after 15 s one trial call goes through at 21 s, fails, and it opens again; the trial at 36 s works and it closes; a NOT_FOUND (a healthy "no") never counts', f"""
+      c [label="closed\\n0 s: ok\\n1-5 s: 5 unwell failures", fillcolor="{FILL['ok']}"];
+      o [label="open at 5 s\\n8 s, 19 s: ErrOpen at once,\\nno network call", fillcolor="{FILL['bad']}"];
+      h [label="half-open at 21 s\\none trial call: fails"];
+      o2 [label="open again, 15 s"];
+      h2 [label="half-open at 36 s\\none trial call: works"];
+      c2 [label="closed\\n37 s: ok", fillcolor="{FILL['ok']}"];
+      c -> o; o -> h [label="15 s"]; h -> o2; o2 -> h2 [label="15 s"]; h2 -> c2;""")
+
+
+def call_layers_picture():
+    assert failures_counted(3, True) == 1 and failures_counted(3, False) == 3
+    graph('call-layers', 'One GetDish call from the outside in: a 10 minute name cache, then the breaker, then up to 3 attempts inside it, each under one 300 ms deadline for the whole call; retries inside the breaker count as one failure, outside they would count as three; all failed: the receipt is worded without the dish name', f"""
+      cache [label="10-minute dish-name cache\\nhit: no call at all", fillcolor="{FILL['cache']}"];
+      br [label="breaker.Execute\\none failed message = 1 failure", fillcolor="{FILL['lb']}"];
+      rt [label="resilience.Retry: up to 3 attempts\\n(outside the breaker: 3 failures)"];
+      un [label="GetDish under\\none 300 ms deadline"];
+      api [label="the API (gRPC)", fillcolor="{FILL['svc']}"];
+      fb [label="all failed: name is \\"\\"\\nplainer receipt, sent now", fillcolor="{FILL['ok']}"];
+      cache -> br [label="miss"]; br -> rt -> un -> api; br -> fb [style=dashed, label="fails"];""")
+
+
+def service_token_picture():
+    RULES = {'/customers.v1.CustomersService/GetContact': 'customers:read-contact',
+             '/menu.v1.MenuService/GetDish': 'menu:read', '/grpc.health.v1.Health/Check': ''}
+    def authorize(method, tok):
+        if method not in RULES:
+            return 'PERMISSION_DENIED'                     # no rule: refused (default deny)
+        if RULES[method] == '':
+            return 'OK'
+        if tok is None or tok.get('bad_sig') or tok.get('expired') or tok.get('unknown_iss'):
+            return 'UNAUTHENTICATED'                       # one plain message for every token failure
+        return 'OK' if RULES[method] in tok.get('scopes', []) else 'PERMISSION_DENIED'
+    good = {'scopes': ['customers:read-contact', 'menu:read']}
+    assert authorize('/customers.v1.CustomersService/GetContact', good) == 'OK'
+    assert authorize('/customers.v1.CustomersService/GetContact', None) == 'UNAUTHENTICATED'
+    assert authorize('/customers.v1.CustomersService/GetContact', {'bad_sig': True}) == 'UNAUTHENTICATED'
+    assert authorize('/customers.v1.CustomersService/GetContact', {'scopes': ['menu:read']}) == 'PERMISSION_DENIED'
+    assert authorize('/new.v1.Thing/Do', good) == 'PERMISSION_DENIED'
+    assert authorize('/grpc.health.v1.Health/Check', None) == 'OK'
+    graph('service-token', 'Who is calling: notifications signs a 2-minute ES256 token (iss notifications, aud mama-put-api, its scopes) and sends it on every gRPC call; the API picks the key by the untrusted issuer, then everything else is checked: signature, audience, expiry, scope; no rule for a method means refused, and a completeness test over GetServiceInfo keeps the table honest', f"""
+      sg [label="Signer (notifications)\\nES256, iss + scopes,\\n2 min, reused till 30 s before"];
+      ar [label="API Check interceptor\\nkey by issuer, then\\nsignature, aud, expiry, scope", fillcolor="{FILL['lb']}"];
+      ok [label="right scope: handler runs,\\nCaller{{notifications}} in ctx", fillcolor="{FILL['ok']}"];
+      no [label="no token / bad key / expired:\\nUNAUTHENTICATED, one message", fillcolor="{FILL['bad']}"];
+      dn [label="wrong scope, or no rule:\\nPERMISSION_DENIED (default deny)", fillcolor="{FILL['bad']}"];
+      sg -> ar; ar -> ok; ar -> no; ar -> dn;""", rankdir='TB')
+
+
+def gateway_routes_picture():
+    routes = [('/notifications', 'notifications', True, 'user'),
+              ('/providers', 'notifications', False, 'none'),
+              ('/', 'api', False, 'none')]
+    def gw(path):
+        for prefix, target, strip, auth in routes:
+            if path == prefix or path.startswith(prefix.rstrip('/') + '/') or prefix == '/':
+                rest = path[len(prefix):] if strip and prefix != '/' else path
+                if strip and rest == '':
+                    rest = '/'
+                return target, rest, auth
+        return None
+    assert gw('/notifications/preferences') == ('notifications', '/preferences', 'user')
+    assert gw('/providers/sms/receipts') == ('notifications', '/providers/sms/receipts', 'none')
+    assert gw('/v2/menu') == ('api', '/v2/menu', 'none') and gw('/l/4c92')[0] == 'api'
+    assert gw('/metrics') == ('api', '/metrics', 'none')     # API's public port has no /metrics: 404 there
+    graph('gateway-routes', 'The gateway route table, first match wins (Go\'s ServeMux patterns do the same job): /notifications goes to notifications as /preferences after a user login check; /providers/sms/receipts goes unchanged with no login check (the provider\'s signature is the check); everything else goes to the API unchanged; internal ports are never routed to', f"""
+      gw2 [label="gateway cmd/gateway\\nhttputil.ReverseProxy,\\nfirst match wins", fillcolor="{FILL['lb']}"];
+      a [label="GET /notifications/preferences\\n-> notifications /preferences\\nuser login checked"];
+      b [label="POST /providers/sms/receipts\\n-> notifications, unchanged\\nno login check"];
+      c [label="GET /v2/menu, GET /l/4c92\\n-> API, unchanged", fillcolor="{FILL['ok']}"];
+      e [label="GET /metrics\\n-> API public port: 404\\n(metrics stay on the internal port)", fillcolor="{FILL['bad']}"];
+      gw2 -> a; gw2 -> b; gw2 -> c; gw2 -> e;""", rankdir='LR')
+
+
+def gateway_request_picture():
+    h = strip_headers({'Authorization': 'Bearer t', 'X-Mama-Put-Service': 'notifications', 'X-Forwarded-For': '1.2.3.4',
+                       'Content-Type': 'application/json'})
+    assert h == {'Authorization': 'Bearer t', 'Content-Type': 'application/json'}
+    graph('gateway-request', 'Ada\'s PUT /notifications/preferences: the gateway keeps or makes a request id, deletes x-mama-put-* and x-forwarded-* headers a client sent, applies the security headers, CORS, the per-IP limit and the 2 MB size check, verifies her ES256 token against the API\'s JWKS, rewrites the path to /preferences and proxies with the token unchanged and the body untouched; notifications verifies the same token again', f"""
+      ph [label="Ada's phone\\nPUT /notifications/preferences\\n+ X-Mama-Put-Service (spoofed)", fillcolor="{FILL['client']}"];
+      rid [label="request id\\ndelete x-mama-put-*, x-forwarded-*", fillcolor="{FILL['lb']}"];
+      ed [label="security headers, CORS,\\nper-IP limit, body size check", fillcolor="{FILL['lb']}"];
+      tok [label="verify ES256 token\\nwith the API's JWKS\\n(can check, can't sign)", fillcolor="{FILL['lb']}"];
+      px [label="Rewrite path, proxy\\nPUT /preferences, token unchanged,\\nbody streamed untouched"];
+      n [label="notifications verifies\\nthe same token again,\\nreads Ada's id from it", fillcolor="{FILL['ok']}"];
+      ph -> rid -> ed -> tok -> px -> n;""", rankdir='TB')
+
+
+def saga_styles_picture():
+    graph('saga-styles', 'The delivery flow two ways: choreography, where each service reacts to the last event and no one place holds the flow; orchestration (Mama Put), where the orchestrator in the API worker reads the delivery_sagas row, sends each step, hears webhooks and sends the compensations itself', f"""
+      subgraph cluster_c {{ label="choreography"; fontname="{FONT}"; color="#9ca3af";
+        cp [label="payments:\\norder.paid"]; cd [label="delivery consumer:\\nbooks a rider,\\nrider.booked"];
+        ck [label="kitchen:\\nstarts cooking"]; cf [label="rider.unavailable:\\npayments refunds,\\norders cancels", fillcolor="{FILL['bad']}"];
+        cp -> cd -> ck; cd -> cf [style=dashed]; }}
+      subgraph cluster_o {{ label="orchestration (Mama Put)"; fontname="{FONT}"; color="#9ca3af";
+        o [label="orchestrator\\n(API worker)\\nreads delivery_sagas", fillcolor="{FILL['lb']}"];
+        ok [label="Okada Riders\\nrequest-booking"]; kt [label="kitchen\\nstart-cooking"];
+        cm [label="compensations:\\ncancel, release,\\nrefund, tell Ada", fillcolor="{FILL['bad']}"];
+        o -> ok; ok -> o [label="webhook", style=dashed]; o -> kt; o -> cm [style=dashed]; }}""", rankdir='TB')
+
+
+def saga_states_picture():
+    s, q, _ = saga_decide({'state': 'booking', 'attempt': 1, 'booking': None},
+                       {'type': 'booking-accepted', 'attempt': 1, 'booking': 'ok-881'})
+    assert s['state'] == 'booking' and s['booking'] == 'ok-881'
+    s, cmds = saga_decide(s, {'type': 'booking-confirmed', 'attempt': 1, 'booking': 'ok-881'})[:2]
+    assert s['state'] == 'booked' and ('start-cooking',) in cmds
+    graph('saga-states', 'The delivery saga: booking (attempt 1 or 2) to booked on confirmation, to picked-up (the pivot), to delivered; a rejection or deadline on attempt 1 stays in booking as attempt 2; on attempt 2, or a customer cancel, it compensates, then is cancelled', f"""
+      b [label="booking\\n(attempt 1 or 2)", fillcolor="{FILL['ok']}"]; bk [label="booked", fillcolor="{FILL['ok']}"];
+      p [label="picked-up\\n(the pivot)", fillcolor="{FILL['ok']}"]; d [label="delivered", fillcolor="{FILL['ok']}"];
+      c [label="compensating", fillcolor="{FILL['bad']}"]; x [label="cancelled", fillcolor="{FILL['client']}"];
+      b -> b [label="accepted; or rejected /\\ndeadline on attempt 1"];
+      b -> bk [label="confirmed", color="#15803d", penwidth=2]; bk -> p [label="picked-up", color="#15803d", penwidth=2];
+      p -> d [label="delivered", color="#15803d", penwidth=2];
+      b -> c [label="attempt 2 fails,\\nor customer cancels"]; c -> x [label="compensated"];""")
+
+
+def saga_happy_picture():
+    s, cmds, _ = saga_decide({'state': 'booking', 'attempt': 2, 'booking': 'ok-905'},
+                             {'type': 'booking-confirmed', 'attempt': 1, 'booking': 'ok-881'})
+    assert s['state'] == 'booking' and cmds == [('cancel-booking', 'ok-881')]
+    graph('saga-happy', 'Ada\'s delivery: paying starts the saga and queues request-booking:1 in the same transaction; the runner books ok-881 with an idempotency key; at 12:02 booking-confirmed moves it to booked, queuing start-cooking and the delivery.booked publish; at 12:31 picked-up marks the order collected; at 12:48 delivered ends it; a confirmation for the wrong attempt (attempt 1 while on 2) is logged and its booking cancelled', f"""
+      pay [label="12:00 paid: one transaction\\npayment, order awaiting-rider,\\nsaga booking, request-booking:1", fillcolor="{FILL['db']}"];
+      rb [label="runner: Okada book\\nIdempotency-Key saga:1\\n-> ok-881"];
+      cf [label="12:02 booking.confirmed\\n-> booked", fillcolor="{FILL['ok']}"];
+      ck [label="start-cooking: order pending\\npublish delivery.booked"];
+      pu [label="12:31 picked-up\\norder collected"]; dl [label="12:48 delivered", fillcolor="{FILL['ok']}"];
+      pay -> rb -> cf -> ck -> pu -> dl;""", rankdir='TB')
+
+
+def saga_timeout_picture():
+    assert 3 + 10 == 13                                        # rejected at 3 min; attempt 2's window ends at 13 min
+    saga_simulation()                                          # 4,000 random sequences keep the four rules
+    graph('saga-timeout', 'Ada\'s bad Friday: attempt 1 accepted as ok-881, rejected at 12:03 (no riders), attempt 2 booked as ok-905 with a 12:13 deadline; silence; the 30-second sweep finds the last attempt past its deadline, so it compensates in reverse: cancel ok-905, release the order, refund N4,500, publish order.cancelled; all done: cancelled', f"""
+      a1 [label="12:00 attempt 1\\naccepted: ok-881"]; r [label="12:03 rejected: no riders\\ncancel ok-881, request attempt 2", fillcolor="{FILL['bad']}"];
+      a2 [label="attempt 2 accepted: ok-905\\ndeadline 12:13"];
+      dp [label="~12:13 sweep: deadline passed\\non the last attempt", fillcolor="{FILL['bad']}"];
+      cp [label="compensating:\\ncancel ok-905, release order,\\nrefund N4,500, order.cancelled", fillcolor="{FILL['cache']}"];
+      x [label="all done: cancelled", fillcolor="{FILL['client']}"];
+      a1 -> r -> a2 -> dp -> cp -> x;""", rankdir='TB')
+
+
+def saga_late_picture():
+    s, cmds, _ = saga_decide({'state': 'booking', 'attempt': 2, 'booking': None},
+                             {'type': 'booking-accepted', 'attempt': 1, 'booking': 'ok-990'})
+    assert cmds == [('cancel-booking', 'ok-990')]              # a booking we never cancelled: cancel it now
+    graph('saga-late', 'Late answers, one rule above every state: a booking we are not using that is accepted or confirmed gets cancelled. ok-881 confirms during attempt 2 but its cancel was queued at the timeout, so nothing new; ok-905 confirms after cancellation, cancel already queued; ok-990 was accepted by a slow call after we moved on with no booking to abandon, so its cancel is queued now', f"""
+      r [label="rule: a booking we aren't using\\nis accepted or confirmed ->\\nmake sure it's cancelled", fillcolor="{FILL['lb']}"];
+      a [label="ok-881 confirms in attempt 2\\ncancel-booking:ok-881 exists\\nnothing new"];
+      b [label="ok-905 confirms at 12:15, cancelled\\ncancel-booking:ok-905 exists\\nnothing new, logged"];
+      c [label="ok-990 accepted for attempt 1\\nnever cancelled\\ncancel-booking:ok-990 queued", fillcolor="{FILL['cache']}"];
+      r -> a; r -> b; r -> c;""", rankdir='TB')
+
+
+def cqrs_sides_picture():
+    graph('cqrs-sides', 'Write side: POST /v2/orders, Paystack\'s webhook, the ready button and the saga change orders, payments and delivery_sagas and write events to the outbox in the same transaction; the relay puts them on the ORDERS stream; read side: the kitchen-board projector upserts kitchen_board, and the tablets read only that, one indexed query, no joins', f"""
+      subgraph cluster_w {{ label="write side: keeps the rules"; fontname="{FONT}"; color="#9ca3af";
+        cmd [label="POST /v2/orders, Paystack webhook,\\nready button, delivery saga", fillcolor="{FILL['client']}"];
+        wt [label="orders, payments,\\ndelivery_sagas + outbox\\n(one transaction)", fillcolor="{FILL['db']}"]; cmd -> wt; }}
+      st [label="relay -> ORDERS stream", fillcolor="{FILL['cache']}"];
+      subgraph cluster_r {{ label="read side: shaped for one screen"; fontname="{FONT}"; color="#9ca3af";
+        pj [label="kitchen-board projector\\nnewer version wins"]; kb [label="kitchen_board\\none row per card", fillcolor="{FILL['db']}"];
+        tab [label="kitchen tablets\\nSELECT ... WHERE board_column <> 'gone'", fillcolor="{FILL['client']}"];
+        pj -> kb -> tab; }}
+      wt -> st -> pj;""", rankdir='TB')
+
+
+def board_versions_picture():
+    good, naive = {}, {}
+    for ev in (PAID, READY, BOOKED):
+        board_apply(good, ev)
+        naive_apply(naive, ev)
+    assert good[42] == {'v': 4, 'col': 'ready', 'rider': 'Tunde'}
+    assert naive[42]['col'] == 'to-cook'
+    board_apply(good, READY)
+    assert good[42] == {'v': 4, 'col': 'ready', 'rider': 'Tunde'}      # a repeat changes nothing
+    graph('board-versions', 'Order 42\'s events arrive as paid v2, ready v4, booked v3: last-one-wins ends on to-cook, cooked food shown as still to cook; with the version rule ready v4 sets the column, booked v3 is too old for the column but still fills in rider Tunde (set once), and a repeat of ready changes nothing', f"""
+      e [label="arrive: paid v2 (waiting-for-rider)\\nready v4 | booked v3 (rider Tunde)", fillcolor="{FILL['cache']}"];
+      n [label="last one wins:\\nto-cook, v3\\ncooked food shown as to cook", fillcolor="{FILL['bad']}"];
+      g [label="newer version wins:\\nready v4 sets the column;\\nbooked v3 too old for it,\\nbut rider set once: Tunde", fillcolor="{FILL['ok']}"];
+      r [label="ready v4 again:\\nnot higher, nothing changes"];
+      e -> n; e -> g -> r;""")
+
+
+def board_gap_picture():
+    def replay_gap(paid_at, reads_until, live_from):
+        return paid_at <= reads_until, paid_at >= live_from
+    assert replay_gap(10, 0, 20) == (False, False)             # replay first: in neither
+    assert replay_gap(10, 20, 0) == (True, True)               # live first: in both, applied twice, one row
+    b = {}
+    for ev in (PAID, PAID):
+        board_apply(b, ev)
+    assert len(b) == 1 and b[42]['v'] == 2
+    graph('board-gap', 'Starting a new read model, two orders: replay first (history read to 15:00:00, live consumer from 15:00:20) loses an order paid at 15:00:10, in neither; live first (consumer from 15:00:00 with DeliverNewPolicy, replay to 15:00:20) puts it in both, applied twice, one row by the version rule', f"""
+      subgraph cluster_a {{ label="replay first, then live"; fontname="{FONT}"; color="#9ca3af";
+        a1 [label="replay reads\\nup to 15:00:00"]; a2 [label="order paid\\n15:00:10", fillcolor="{FILL['bad']}"];
+        a3 [label="live consumer from\\n15:00:20"]; a1 -> a2 -> a3; ax [label="in neither:\\nnever counted", fillcolor="{FILL['bad']}"]; a2 -> ax; }}
+      subgraph cluster_b {{ label="live first, then replay"; fontname="{FONT}"; color="#9ca3af";
+        b1 [label="live consumer from\\n15:00:00 (DeliverNew)"]; b2 [label="order paid\\n15:00:10", fillcolor="{FILL['ok']}"];
+        b3 [label="replay reads\\nup to 15:00:20"]; b1 -> b2 -> b3; bx [label="in both: applied twice,\\none row", fillcolor="{FILL['ok']}"]; b2 -> bx; }}""",
+          rankdir='TB')
+
+
+def board_swap_picture():
+    graph('board-swap', 'Blue-green rebuild: the old board serves the kitchen through the view kitchen_board_live while kitchen_board_v2 is created, its consumer starts live, two days are replayed and the drift check passes; one transaction points the view at v2, the tablets reconnect to the new columns; only then is the old consumer destroyed and the old table dropped, a day later', f"""
+      old [label="kitchen_board (old)\\nfilled by kitchen-board\\nread via kitchen_board_live", fillcolor="{FILL['db']}"];
+      v2 [label="1. CREATE kitchen_board_v2"]; lv [label="2. consumer kitchen-board-v2\\nstarts live (DeliverNew)"];
+      rp [label="3. replay 2 days\\ninto v2"]; ck [label="4. drift check:\\n0 rows", fillcolor="{FILL['ok']}"];
+      sw [label="5. one transaction:\\nview -> v2, tablets reconnect", fillcolor="{FILL['lb']}"];
+      old2 [label="6. destroy old consumer,\\ndrop old table a day later"];
+      old -> sw [label="serving until the swap"]; v2 -> lv -> rp -> ck -> sw -> old2;""", rankdir='TB')
+
+
 if __name__ == '__main__':
     for f in (setup, request_path, write_order, pattern_wins, race, middleware_chain, middleware_order,
               packages, layers, wiring, strict_decoder, door_vs_service, error_chain,
@@ -2028,5 +2459,12 @@ if __name__ == '__main__':
               graphql_errors_picture, proto_call_picture, field_numbers_picture, grpc_status_picture,
               deadline_picture, watch_picture, mcp_roles_picture, mcp_errors_picture,
               mcp_stateless_picture, rebinding_picture, mcp_login_picture, scope_role_picture,
-              quote_confirm_picture, peek_take_picture, blast_radius_picture, daily_cap_picture):
+              quote_confirm_picture, peek_take_picture, blast_radius_picture, daily_cap_picture,
+              split_candidate_picture, boundary_imports_picture, outbox_crash_picture, envelope_facts_picture,
+              jetstream_consumers_picture, retry_delays_picture, receipt_flow_picture, handler_outcomes_picture,
+              rabbit_layout_picture, rabbit_retries_picture, kafka_partitions_picture, kafka_blocking_picture,
+              slow_inflight_picture, retry_layers_picture, breaker_timeline_picture, call_layers_picture,
+              service_token_picture, gateway_routes_picture, gateway_request_picture, saga_styles_picture,
+              saga_states_picture, saga_happy_picture, saga_timeout_picture, saga_late_picture,
+              cqrs_sides_picture, board_versions_picture, board_gap_picture, board_swap_picture):
         f()

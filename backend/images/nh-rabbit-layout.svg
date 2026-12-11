@@ -1,0 +1,89 @@
+<svg role="img" width="503pt" height="294pt"
+ viewBox="0.00 0.00 503.00 294.00" xmlns="http://www.w3.org/2000/svg">
+<title>Mama Put on RabbitMQ: the relay publishes to the topic exchange mama-put.events with the event type as routing key; notifications.events is bound to order.* and promotion.*, api.partner-webhooks only to order.ready, so it never sees the rest; a failed message waits in its own queue's retry queues (10 s, 60 s, 300 s) and goes back only there, then to .dead</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 275.57)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-275.57 484.73,-275.57 484.73,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M310.48,-257.57C310.48,-257.57 209.38,-257.57 209.38,-257.57 203.38,-257.57 197.38,-251.57 197.38,-245.57 197.38,-245.57 197.38,-232.49 197.38,-232.49 197.38,-226.49 203.38,-220.49 209.38,-220.49 209.38,-220.49 310.48,-220.49 310.48,-220.49 316.48,-220.49 322.48,-226.49 322.48,-232.49 322.48,-232.49 322.48,-245.57 322.48,-245.57 322.48,-251.57 316.48,-257.57 310.48,-257.57"/>
+<text xml:space="preserve" text-anchor="middle" x="259.93" y="-240.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">outbox relay</text>
+<text xml:space="preserve" text-anchor="middle" x="259.93" y="-226.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(confirm channel)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M339.73,-187.49C339.73,-187.49 180.12,-187.49 180.12,-187.49 174.12,-187.49 168.12,-181.49 168.12,-175.49 168.12,-175.49 168.12,-162.41 168.12,-162.41 168.12,-156.41 174.12,-150.41 180.12,-150.41 180.12,-150.41 339.73,-150.41 339.73,-150.41 345.73,-150.41 351.73,-156.41 351.73,-162.41 351.73,-162.41 351.73,-175.49 351.73,-175.49 351.73,-181.49 345.73,-187.49 339.73,-187.49"/>
+<text xml:space="preserve" text-anchor="middle" x="259.93" y="-170.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">exchange mama&#45;put.events</text>
+<text xml:space="preserve" text-anchor="middle" x="259.93" y="-156.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(topic, key = event type)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M259.93,-220.14C259.93,-213.16 259.93,-205 259.93,-197.31"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="262.73,-197.47 259.93,-189.47 257.13,-197.47 262.73,-197.47"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M232.35,-117.41C232.35,-117.41 121.5,-117.41 121.5,-117.41 115.5,-117.41 109.5,-111.41 109.5,-105.41 109.5,-105.41 109.5,-92.33 109.5,-92.33 109.5,-86.33 115.5,-80.33 121.5,-80.33 121.5,-80.33 232.35,-80.33 232.35,-80.33 238.35,-80.33 244.35,-86.33 244.35,-92.33 244.35,-92.33 244.35,-105.41 244.35,-105.41 244.35,-111.41 238.35,-117.41 232.35,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="176.93" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">notifications.events</text>
+<text xml:space="preserve" text-anchor="middle" x="176.93" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order.*, promotion.*</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M238.12,-150.06C228.28,-142 216.53,-132.35 205.96,-123.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="208.01,-121.74 200.05,-118.83 204.45,-126.07 208.01,-121.74"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M406.85,-117.41C406.85,-117.41 281,-117.41 281,-117.41 275,-117.41 269,-111.41 269,-105.41 269,-105.41 269,-92.33 269,-92.33 269,-86.33 275,-80.33 281,-80.33 281,-80.33 406.85,-80.33 406.85,-80.33 412.85,-80.33 418.85,-86.33 418.85,-92.33 418.85,-92.33 418.85,-105.41 418.85,-105.41 418.85,-111.41 412.85,-117.41 406.85,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="343.93" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">api.partner&#45;webhooks</text>
+<text xml:space="preserve" text-anchor="middle" x="343.93" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order.ready only</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M282,-150.06C291.95,-142 303.84,-132.35 314.54,-123.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="316.08,-126.04 320.53,-118.83 312.56,-121.69 316.08,-126.04"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M59.85,-36.54C59.85,-36.54 12,-36.54 12,-36.54 6,-36.54 0,-30.54 0,-24.54 0,-24.54 0,-12.54 0,-12.54 0,-6.54 6,-0.54 12,-0.54 12,-0.54 59.85,-0.54 59.85,-0.54 65.85,-0.54 71.85,-6.54 71.85,-12.54 71.85,-12.54 71.85,-24.54 71.85,-24.54 71.85,-30.54 65.85,-36.54 59.85,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="35.93" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">retry.10s</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M109.21,-90.29C76.57,-85.09 42.36,-76.83 32.43,-64.33 28.38,-59.24 27.34,-52.72 27.78,-46.24"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="30.53,-46.78 29.05,-38.44 25,-45.88 30.53,-46.78"/>
+<text xml:space="preserve" text-anchor="middle" x="43.68" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">fail 1</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M159.85,-36.54C159.85,-36.54 112,-36.54 112,-36.54 106,-36.54 100,-30.54 100,-24.54 100,-24.54 100,-12.54 100,-12.54 100,-6.54 106,-0.54 112,-0.54 112,-0.54 159.85,-0.54 159.85,-0.54 165.85,-0.54 171.85,-6.54 171.85,-12.54 171.85,-12.54 171.85,-24.54 171.85,-24.54 171.85,-30.54 165.85,-36.54 159.85,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="135.93" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">retry.60s</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M147.46,-79.75C142.59,-75.34 138.22,-70.18 135.43,-64.33 132.79,-58.8 131.82,-52.44 131.74,-46.27"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="134.53,-46.55 132.17,-38.41 128.94,-46.25 134.53,-46.55"/>
+<text xml:space="preserve" text-anchor="middle" x="146.68" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">fail 2</text>
+</g>
+<g id="node7" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M264.6,-36.54C264.6,-36.54 209.25,-36.54 209.25,-36.54 203.25,-36.54 197.25,-30.54 197.25,-24.54 197.25,-24.54 197.25,-12.54 197.25,-12.54 197.25,-6.54 203.25,-0.54 209.25,-0.54 209.25,-0.54 264.6,-0.54 264.6,-0.54 270.6,-0.54 276.6,-6.54 276.6,-12.54 276.6,-12.54 276.6,-24.54 276.6,-24.54 276.6,-30.54 270.6,-36.54 264.6,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="236.93" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">retry.300s</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M190.84,-79.7C198.83,-69.27 208.98,-56.03 217.72,-44.62"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="219.93,-46.33 222.58,-38.27 215.49,-42.92 219.93,-46.33"/>
+<text xml:space="preserve" text-anchor="middle" x="221.77" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">fail 3</text>
+</g>
+<g id="node8" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M454.73,-37.08C454.73,-37.08 313.12,-37.08 313.12,-37.08 307.12,-37.08 301.12,-31.08 301.12,-25.08 301.12,-25.08 301.12,-12 301.12,-12 301.12,-6 307.12,0 313.12,0 313.12,0 454.73,0 454.73,0 460.73,0 466.73,-6 466.73,-12 466.73,-12 466.73,-25.08 466.73,-25.08 466.73,-31.08 460.73,-37.08 454.73,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="383.93" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">notifications.events.dead</text>
+<text xml:space="preserve" text-anchor="middle" x="383.93" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">for a person</text>
+</g>
+<g id="edge10" class="edge">
+<path fill="none" stroke="#1f2933" d="M224.94,-79.7C255.5,-68.14 295.24,-53.1 327.34,-40.95"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="328.27,-43.59 334.76,-38.14 326.29,-38.36 328.27,-43.59"/>
+<text xml:space="preserve" text-anchor="middle" x="339.32" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">fail 4, or permanent</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M61.91,-37.12C75.03,-45.72 91.32,-55.98 106.43,-64.33 113.33,-68.15 120.74,-71.96 128.07,-75.58"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="126.82,-78.09 135.24,-79.06 129.27,-73.05 126.82,-78.09"/>
+<text xml:space="preserve" text-anchor="middle" x="116.18" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">TTL</text>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M149.77,-37.09C153.35,-42.09 157.02,-47.65 159.93,-53.08 162.99,-58.79 165.76,-65.18 168.14,-71.3"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="165.41,-72 170.8,-78.54 170.67,-70.07 165.41,-72"/>
+</g>
+<g id="edge9" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M241.99,-36.8C243.56,-45.62 243.79,-56.17 238.93,-64.33 236.73,-68.01 233.98,-71.32 230.85,-74.27"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="229.6,-71.69 225.17,-78.91 233.14,-76.02 229.6,-71.69"/>
+</g>
+</g>
+</svg>

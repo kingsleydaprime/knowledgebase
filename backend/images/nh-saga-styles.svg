@@ -1,0 +1,88 @@
+<svg role="img" width="734pt" height="319pt"
+ viewBox="0.00 0.00 734.00 319.00" xmlns="http://www.w3.org/2000/svg">
+<title>The delivery flow two ways: choreography, where each service reacts to the last event and no one place holds the flow; orchestration (Mama Put), where the orchestrator in the API worker reads the delivery_sagas row, sends each step, hears webhooks and sends the compensations itself</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 300.99)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-300.99 716,-300.99 716,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#9ca3af" points="8,-8 8,-268.24 283,-268.24 283,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="145.5" y="-250.94" font-family="Helvetica,Arial,sans-serif" font-size="14.00">choreography</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#9ca3af" points="291,-91.58 291,-274.99 690,-274.99 690,-91.58 291,-91.58"/>
+<text xml:space="preserve" text-anchor="middle" x="490.5" y="-257.69" font-family="Helvetica,Arial,sans-serif" font-size="14.00">orchestration (Mama Put)</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M172.8,-237.24C172.8,-237.24 115.2,-237.24 115.2,-237.24 109.2,-237.24 103.2,-231.24 103.2,-225.24 103.2,-225.24 103.2,-212.16 103.2,-212.16 103.2,-206.16 109.2,-200.16 115.2,-200.16 115.2,-200.16 172.8,-200.16 172.8,-200.16 178.8,-200.16 184.8,-206.16 184.8,-212.16 184.8,-212.16 184.8,-225.24 184.8,-225.24 184.8,-231.24 178.8,-237.24 172.8,-237.24"/>
+<text xml:space="preserve" text-anchor="middle" x="144" y="-219.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payments:</text>
+<text xml:space="preserve" text-anchor="middle" x="144" y="-206.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order.paid</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M198.3,-150.16C198.3,-150.16 89.7,-150.16 89.7,-150.16 83.7,-150.16 77.7,-144.16 77.7,-138.16 77.7,-138.16 77.7,-111.58 77.7,-111.58 77.7,-105.58 83.7,-99.58 89.7,-99.58 89.7,-99.58 198.3,-99.58 198.3,-99.58 204.3,-99.58 210.3,-105.58 210.3,-111.58 210.3,-111.58 210.3,-138.16 210.3,-138.16 210.3,-144.16 204.3,-150.16 198.3,-150.16"/>
+<text xml:space="preserve" text-anchor="middle" x="144" y="-132.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">delivery consumer:</text>
+<text xml:space="preserve" text-anchor="middle" x="144" y="-119.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">books a rider,</text>
+<text xml:space="preserve" text-anchor="middle" x="144" y="-105.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">rider.booked</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M144,-199.56C144,-188.29 144,-173.44 144,-160.02"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="146.8,-160.09 144,-152.09 141.2,-160.09 146.8,-160.09"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M108.42,-59.83C108.42,-59.83 27.58,-59.83 27.58,-59.83 21.58,-59.83 15.58,-53.83 15.58,-47.83 15.58,-47.83 15.58,-34.75 15.58,-34.75 15.58,-28.75 21.58,-22.75 27.58,-22.75 27.58,-22.75 108.42,-22.75 108.42,-22.75 114.42,-22.75 120.42,-28.75 120.42,-34.75 120.42,-34.75 120.42,-47.83 120.42,-47.83 120.42,-53.83 114.42,-59.83 108.42,-59.83"/>
+<text xml:space="preserve" text-anchor="middle" x="68" y="-42.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchen:</text>
+<text xml:space="preserve" text-anchor="middle" x="68" y="-28.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">starts cooking</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M120.78,-98.95C111.35,-88.82 100.48,-77.15 91.06,-67.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="93.34,-65.38 85.84,-61.44 89.24,-69.2 93.34,-65.38"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M262.8,-66.58C262.8,-66.58 157.2,-66.58 157.2,-66.58 151.2,-66.58 145.2,-60.58 145.2,-54.58 145.2,-54.58 145.2,-28 145.2,-28 145.2,-22 151.2,-16 157.2,-16 157.2,-16 262.8,-16 262.8,-16 268.8,-16 274.8,-22 274.8,-28 274.8,-28 274.8,-54.58 274.8,-54.58 274.8,-60.58 268.8,-66.58 262.8,-66.58"/>
+<text xml:space="preserve" text-anchor="middle" x="210" y="-49.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">rider.unavailable:</text>
+<text xml:space="preserve" text-anchor="middle" x="210" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payments refunds,</text>
+<text xml:space="preserve" text-anchor="middle" x="210" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders cancels</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M164.16,-98.95C170.43,-91.2 177.43,-82.55 184.04,-74.38"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="186.16,-76.21 189.01,-68.23 181.8,-72.69 186.16,-76.21"/>
+</g>
+<g id="node5" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M543.8,-243.99C543.8,-243.99 420.2,-243.99 420.2,-243.99 414.2,-243.99 408.2,-237.99 408.2,-231.99 408.2,-231.99 408.2,-205.41 408.2,-205.41 408.2,-199.41 414.2,-193.41 420.2,-193.41 420.2,-193.41 543.8,-193.41 543.8,-193.41 549.8,-193.41 555.8,-199.41 555.8,-205.41 555.8,-205.41 555.8,-231.99 555.8,-231.99 555.8,-237.99 549.8,-243.99 543.8,-243.99"/>
+<text xml:space="preserve" text-anchor="middle" x="482" y="-226.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orchestrator</text>
+<text xml:space="preserve" text-anchor="middle" x="482" y="-213.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(API worker)</text>
+<text xml:space="preserve" text-anchor="middle" x="482" y="-199.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">reads delivery_sagas</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M529.17,-143.41C529.17,-143.41 434.82,-143.41 434.82,-143.41 428.82,-143.41 422.82,-137.41 422.82,-131.41 422.82,-131.41 422.82,-118.33 422.82,-118.33 422.82,-112.33 428.82,-106.33 434.82,-106.33 434.82,-106.33 529.17,-106.33 529.17,-106.33 535.17,-106.33 541.17,-112.33 541.17,-118.33 541.17,-118.33 541.17,-131.41 541.17,-131.41 541.17,-137.41 535.17,-143.41 529.17,-143.41"/>
+<text xml:space="preserve" text-anchor="middle" x="482" y="-126.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Okada Riders</text>
+<text xml:space="preserve" text-anchor="middle" x="482" y="-112.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">request&#45;booking</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M474.09,-192.77C472.8,-187.73 471.67,-182.44 471,-177.41 469.93,-169.42 470.9,-160.82 472.63,-152.97"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="475.31,-153.79 474.65,-145.34 469.9,-152.36 475.31,-153.79"/>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M385.43,-143.41C385.43,-143.41 310.57,-143.41 310.57,-143.41 304.57,-143.41 298.57,-137.41 298.57,-131.41 298.57,-131.41 298.57,-118.33 298.57,-118.33 298.57,-112.33 304.57,-106.33 310.57,-106.33 310.57,-106.33 385.43,-106.33 385.43,-106.33 391.43,-106.33 397.43,-112.33 397.43,-118.33 397.43,-118.33 397.43,-131.41 397.43,-131.41 397.43,-137.41 391.43,-143.41 385.43,-143.41"/>
+<text xml:space="preserve" text-anchor="middle" x="348" y="-126.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchen</text>
+<text xml:space="preserve" text-anchor="middle" x="348" y="-112.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">start&#45;cooking</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M445.74,-192.85C425.98,-179.31 401.67,-162.65 382.24,-149.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="383.94,-147.11 375.76,-144.89 380.78,-151.73 383.94,-147.11"/>
+</g>
+<g id="node8" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M669.67,-150.16C669.67,-150.16 578.33,-150.16 578.33,-150.16 572.33,-150.16 566.33,-144.16 566.33,-138.16 566.33,-138.16 566.33,-111.58 566.33,-111.58 566.33,-105.58 572.33,-99.58 578.33,-99.58 578.33,-99.58 669.67,-99.58 669.67,-99.58 675.67,-99.58 681.67,-105.58 681.67,-111.58 681.67,-111.58 681.67,-138.16 681.67,-138.16 681.67,-144.16 675.67,-150.16 669.67,-150.16"/>
+<text xml:space="preserve" text-anchor="middle" x="624" y="-132.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">compensations:</text>
+<text xml:space="preserve" text-anchor="middle" x="624" y="-119.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cancel, release,</text>
+<text xml:space="preserve" text-anchor="middle" x="624" y="-105.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">refund, tell Ada</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M520.43,-192.85C538.11,-181.42 559.23,-167.76 577.77,-155.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="579.07,-158.26 584.27,-151.56 576.03,-153.56 579.07,-158.26"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M482,-143.84C482,-155.15 482,-170.1 482,-183.6"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="479.2,-183.58 482,-191.58 484.8,-183.58 479.2,-183.58"/>
+<text xml:space="preserve" text-anchor="middle" x="503.38" y="-166.96" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">webhook</text>
+</g>
+</g>
+</svg>

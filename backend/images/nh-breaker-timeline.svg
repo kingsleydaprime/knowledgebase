@@ -1,0 +1,60 @@
+<svg role="img" width="1022pt" height="87pt"
+ viewBox="0.00 0.00 1022.00 87.00" xmlns="http://www.w3.org/2000/svg">
+<title>gobreaker over a minute: 5 unwell failures in a row open it at 5 s; calls at 8 s and 19 s fail at once with ErrOpen, never reaching the API; after 15 s one trial call goes through at 21 s, fails, and it opens again; the trial at 36 s works and it closes; a NOT_FOUND (a healthy "no") never counts</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 68.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-68.58 1003.6,-68.58 1003.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M141.6,-50.58C141.6,-50.58 12,-50.58 12,-50.58 6,-50.58 0,-44.58 0,-38.58 0,-38.58 0,-12 0,-12 0,-6 6,0 12,0 12,0 141.6,0 141.6,0 147.6,0 153.6,-6 153.6,-12 153.6,-12 153.6,-38.58 153.6,-38.58 153.6,-44.58 147.6,-50.58 141.6,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="76.8" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">closed</text>
+<text xml:space="preserve" text-anchor="middle" x="76.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">0 s: ok</text>
+<text xml:space="preserve" text-anchor="middle" x="76.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1&#45;5 s: 5 unwell failures</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M353.7,-50.58C353.7,-50.58 198.6,-50.58 198.6,-50.58 192.6,-50.58 186.6,-44.58 186.6,-38.58 186.6,-38.58 186.6,-12 186.6,-12 186.6,-6 192.6,0 198.6,0 198.6,0 353.7,0 353.7,0 359.7,0 365.7,-6 365.7,-12 365.7,-12 365.7,-38.58 365.7,-38.58 365.7,-44.58 359.7,-50.58 353.7,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="276.15" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">open at 5 s</text>
+<text xml:space="preserve" text-anchor="middle" x="276.15" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">8 s, 19 s: ErrOpen at once,</text>
+<text xml:space="preserve" text-anchor="middle" x="276.15" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no network call</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M154.1,-25.29C161.58,-25.29 169.24,-25.29 176.9,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="176.71,-28.09 184.71,-25.29 176.71,-22.49 176.71,-28.09"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M531.05,-43.83C531.05,-43.83 429.95,-43.83 429.95,-43.83 423.95,-43.83 417.95,-37.83 417.95,-31.83 417.95,-31.83 417.95,-18.75 417.95,-18.75 417.95,-12.75 423.95,-6.75 429.95,-6.75 429.95,-6.75 531.05,-6.75 531.05,-6.75 537.05,-6.75 543.05,-12.75 543.05,-18.75 543.05,-18.75 543.05,-31.83 543.05,-31.83 543.05,-37.83 537.05,-43.83 531.05,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="480.5" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">half&#45;open at 21 s</text>
+<text xml:space="preserve" text-anchor="middle" x="480.5" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one trial call: fails</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M366.2,-25.29C380.24,-25.29 394.6,-25.29 408.17,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="407.91,-28.09 415.91,-25.29 407.91,-22.49 407.91,-28.09"/>
+<text xml:space="preserve" text-anchor="middle" x="391.82" y="-26.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">15 s</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M684.65,-43.29C684.65,-43.29 588.05,-43.29 588.05,-43.29 582.05,-43.29 576.05,-37.29 576.05,-31.29 576.05,-31.29 576.05,-19.29 576.05,-19.29 576.05,-13.29 582.05,-7.29 588.05,-7.29 588.05,-7.29 684.65,-7.29 684.65,-7.29 690.65,-7.29 696.65,-13.29 696.65,-19.29 696.65,-19.29 696.65,-31.29 696.65,-31.29 696.65,-37.29 690.65,-43.29 684.65,-43.29"/>
+<text xml:space="preserve" text-anchor="middle" x="636.35" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">open again, 15 s</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M543.63,-25.29C551.02,-25.29 558.6,-25.29 566.08,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="565.97,-28.09 573.97,-25.29 565.97,-22.49 565.97,-28.09"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M872.5,-43.83C872.5,-43.83 760.9,-43.83 760.9,-43.83 754.9,-43.83 748.9,-37.83 748.9,-31.83 748.9,-31.83 748.9,-18.75 748.9,-18.75 748.9,-12.75 754.9,-6.75 760.9,-6.75 760.9,-6.75 872.5,-6.75 872.5,-6.75 878.5,-6.75 884.5,-12.75 884.5,-18.75 884.5,-18.75 884.5,-31.83 884.5,-31.83 884.5,-37.83 878.5,-43.83 872.5,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="816.7" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">half&#45;open at 36 s</text>
+<text xml:space="preserve" text-anchor="middle" x="816.7" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one trial call: works</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M697.23,-25.29C710.68,-25.29 725.13,-25.29 739.15,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="738.78,-28.09 746.78,-25.29 738.78,-22.49 738.78,-28.09"/>
+<text xml:space="preserve" text-anchor="middle" x="722.77" y="-26.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">15 s</text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M973.6,-43.83C973.6,-43.83 929.5,-43.83 929.5,-43.83 923.5,-43.83 917.5,-37.83 917.5,-31.83 917.5,-31.83 917.5,-18.75 917.5,-18.75 917.5,-12.75 923.5,-6.75 929.5,-6.75 929.5,-6.75 973.6,-6.75 973.6,-6.75 979.6,-6.75 985.6,-12.75 985.6,-18.75 985.6,-18.75 985.6,-31.83 985.6,-31.83 985.6,-37.83 979.6,-43.83 973.6,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="951.55" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">closed</text>
+<text xml:space="preserve" text-anchor="middle" x="951.55" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">37 s: ok</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M884.9,-25.29C892.78,-25.29 900.64,-25.29 908.04,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="907.62,-28.09 915.62,-25.29 907.62,-22.49 907.62,-28.09"/>
+</g>
+</g>
+</svg>

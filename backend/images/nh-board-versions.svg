@@ -1,0 +1,42 @@
+<svg role="img" width="714pt" height="175pt"
+ viewBox="0.00 0.00 714.00 175.00" xmlns="http://www.w3.org/2000/svg">
+<title>Order 42's events arrive as paid v2, ready v4, booked v3: last-one-wins ends on to-cook, cooked food shown as still to cook; with the version rule ready v4 sets the column, booked v3 is too old for the column but still fills in rider Tunde (set once), and a repeat of ready changes nothing</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 157.33)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-157.33 695.8,-157.33 695.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M214.35,-91.58C214.35,-91.58 12,-91.58 12,-91.58 6,-91.58 0,-85.58 0,-79.58 0,-79.58 0,-66.5 0,-66.5 0,-60.5 6,-54.5 12,-54.5 12,-54.5 214.35,-54.5 214.35,-54.5 220.35,-54.5 226.35,-60.5 226.35,-66.5 226.35,-66.5 226.35,-79.58 226.35,-79.58 226.35,-85.58 220.35,-91.58 214.35,-91.58"/>
+<text xml:space="preserve" text-anchor="middle" x="113.17" y="-74.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">arrive: paid v2 (waiting&#45;for&#45;rider)</text>
+<text xml:space="preserve" text-anchor="middle" x="113.17" y="-60.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ready v4 | booked v3 (rider Tunde)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M447.95,-139.33C447.95,-139.33 270.35,-139.33 270.35,-139.33 264.35,-139.33 258.35,-133.33 258.35,-127.33 258.35,-127.33 258.35,-100.75 258.35,-100.75 258.35,-94.75 264.35,-88.75 270.35,-88.75 270.35,-88.75 447.95,-88.75 447.95,-88.75 453.95,-88.75 459.95,-94.75 459.95,-100.75 459.95,-100.75 459.95,-127.33 459.95,-127.33 459.95,-133.33 453.95,-139.33 447.95,-139.33"/>
+<text xml:space="preserve" text-anchor="middle" x="359.15" y="-121.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">last one wins:</text>
+<text xml:space="preserve" text-anchor="middle" x="359.15" y="-108.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">to&#45;cook, v3</text>
+<text xml:space="preserve" text-anchor="middle" x="359.15" y="-94.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cooked food shown as to cook</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M226.88,-91.98C234.16,-93.2 241.5,-94.44 248.77,-95.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="248.09,-98.38 256.44,-96.95 249.02,-92.86 248.09,-98.38"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M434.07,-64.08C434.07,-64.08 284.22,-64.08 284.22,-64.08 278.22,-64.08 272.22,-58.08 272.22,-52.08 272.22,-52.08 272.22,-12 272.22,-12 272.22,-6 278.22,0 284.22,0 284.22,0 434.07,0 434.07,0 440.07,0 446.07,-6 446.07,-12 446.07,-12 446.07,-52.08 446.07,-52.08 446.07,-58.08 440.07,-64.08 434.07,-64.08"/>
+<text xml:space="preserve" text-anchor="middle" x="359.15" y="-46.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">newer version wins:</text>
+<text xml:space="preserve" text-anchor="middle" x="359.15" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ready v4 sets the column;</text>
+<text xml:space="preserve" text-anchor="middle" x="359.15" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">booked v3 too old for it,</text>
+<text xml:space="preserve" text-anchor="middle" x="359.15" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">but rider set once: Tunde</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M226.88,-54.1C238.8,-52.1 250.84,-50.07 262.54,-48.11"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="262.92,-50.88 270.35,-46.8 261.99,-45.36 262.92,-50.88"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M665.8,-50.58C665.8,-50.58 503.95,-50.58 503.95,-50.58 497.95,-50.58 491.95,-44.58 491.95,-38.58 491.95,-38.58 491.95,-25.5 491.95,-25.5 491.95,-19.5 497.95,-13.5 503.95,-13.5 503.95,-13.5 665.8,-13.5 665.8,-13.5 671.8,-13.5 677.8,-19.5 677.8,-25.5 677.8,-25.5 677.8,-38.58 677.8,-38.58 677.8,-44.58 671.8,-50.58 665.8,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="584.88" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ready v4 again:</text>
+<text xml:space="preserve" text-anchor="middle" x="584.88" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">not higher, nothing changes</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M446.65,-32.04C458.19,-32.04 470.12,-32.04 481.9,-32.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="481.79,-34.84 489.79,-32.04 481.79,-29.24 481.79,-34.84"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,48 @@
+<svg role="img" width="270pt" height="348pt"
+ viewBox="0.00 0.00 270.00 348.00" xmlns="http://www.w3.org/2000/svg">
+<title>The outbox in one picture: the change and its event commit together in Postgres, so a crash cannot lose or invent either; the relay publishes with the event id as Nats-Msg-Id, marks the row published, and if it crashes before COMMIT it publishes again next time and JetStream drops the copies: 4 events relayed twice are 4 in the stream, not 8</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 329.57)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-329.57 252.23,-329.57 252.23,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M222.23,-311.57C222.23,-311.57 64.12,-311.57 64.12,-311.57 58.12,-311.57 52.13,-305.57 52.13,-299.57 52.13,-299.57 52.13,-272.99 52.13,-272.99 52.13,-266.99 58.13,-260.99 64.13,-260.99 64.13,-260.99 222.23,-260.99 222.23,-260.99 228.23,-260.99 234.23,-266.99 234.23,-272.99 234.23,-272.99 234.23,-299.57 234.23,-299.57 234.23,-305.57 228.23,-311.57 222.23,-311.57"/>
+<text xml:space="preserve" text-anchor="middle" x="143.18" y="-294.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one Postgres transaction</text>
+<text xml:space="preserve" text-anchor="middle" x="143.18" y="-280.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order paid + order.paid row</text>
+<text xml:space="preserve" text-anchor="middle" x="143.18" y="-267.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">in the outbox</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M209.1,-227.99C209.1,-227.99 77.25,-227.99 77.25,-227.99 71.25,-227.99 65.25,-221.99 65.25,-215.99 65.25,-215.99 65.25,-189.41 65.25,-189.41 65.25,-183.41 71.25,-177.41 77.25,-177.41 77.25,-177.41 209.1,-177.41 209.1,-177.41 215.1,-177.41 221.1,-183.41 221.1,-189.41 221.1,-189.41 221.1,-215.99 221.1,-215.99 221.1,-221.99 215.1,-227.99 209.1,-227.99"/>
+<text xml:space="preserve" text-anchor="middle" x="143.18" y="-210.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">relay: publish with</text>
+<text xml:space="preserve" text-anchor="middle" x="143.18" y="-197.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Nats&#45;Msg&#45;Id = event id,</text>
+<text xml:space="preserve" text-anchor="middle" x="143.18" y="-183.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">then mark published</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M143.18,-260.36C143.18,-253.24 143.18,-245.36 143.18,-237.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="145.98,-237.98 143.18,-229.98 140.38,-237.98 145.98,-237.98"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M154.35,-144.41C154.35,-144.41 12,-144.41 12,-144.41 6,-144.41 0,-138.41 0,-132.41 0,-132.41 0,-105.83 0,-105.83 0,-99.83 6,-93.83 12,-93.83 12,-93.83 154.35,-93.83 154.35,-93.83 160.35,-93.83 166.35,-99.83 166.35,-105.83 166.35,-105.83 166.35,-132.41 166.35,-132.41 166.35,-138.41 160.35,-144.41 154.35,-144.41"/>
+<text xml:space="preserve" text-anchor="middle" x="83.18" y="-127.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">crash before COMMIT:</text>
+<text xml:space="preserve" text-anchor="middle" x="83.18" y="-113.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">rows still unpublished,</text>
+<text xml:space="preserve" text-anchor="middle" x="83.18" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">publishes again next run</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M124.85,-176.78C119.15,-169.03 112.78,-160.38 106.78,-152.21"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="109.28,-150.89 102.29,-146.11 104.77,-154.21 109.28,-150.89"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M219.98,-50.58C219.98,-50.58 66.38,-50.58 66.38,-50.58 60.38,-50.58 54.38,-44.58 54.38,-38.58 54.38,-38.58 54.38,-12 54.38,-12 54.38,-6 60.38,0 66.38,0 66.38,0 219.98,0 219.98,0 225.98,0 231.98,-6 231.98,-12 231.98,-12 231.98,-38.58 231.98,-38.58 231.98,-44.58 225.98,-50.58 219.98,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="143.18" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ORDERS stream: 4 events</text>
+<text xml:space="preserve" text-anchor="middle" x="143.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">duplicates dropped by id</text>
+<text xml:space="preserve" text-anchor="middle" x="143.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(the 10 minute window)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M162.98,-176.95C169.47,-167.36 175.86,-155.92 179.18,-144.41 185.4,-122.81 184.46,-115.68 179.18,-93.83 175.97,-80.6 171.55,-78.61 165.18,-66.58 163.92,-64.2 162.61,-61.75 161.28,-59.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="163.76,-57.99 157.49,-52.28 158.84,-60.65 163.76,-57.99"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M99.25,-93.51C106.25,-82.81 114.54,-70.12 122.02,-58.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="124.19,-60.46 126.22,-52.23 119.5,-57.4 124.19,-60.46"/>
+<text xml:space="preserve" text-anchor="middle" x="138.14" y="-67.38" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">same ids</text>
+</g>
+</g>
+</svg>

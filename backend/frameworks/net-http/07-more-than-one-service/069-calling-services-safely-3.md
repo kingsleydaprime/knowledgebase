@@ -4,14 +4,36 @@ id: 6f0a9076-b808-4e57-b388-aedbf62a88b0
 
 # Calling Other Services Safely 3: Who's Calling?
 
-**This lesson carries on from [[backend/frameworks/net-http/07-more-than-one-service/068-calling-services-safely-2|Calling Other Services Safely 2: Circuit Breakers and Fallbacks]].**
+Anything that can reach port 50051 can call `GetContact` right now and read any customer's email and phone number. "It's on the internal network" is the only lock — one compromised container, one misconfigured firewall, one curious engineer, and every customer's contact details walk out. How does the API know *which service* is calling, and what it's allowed to do?
+
+## Before you start
+<!-- bite: 5891af25-fd2c-447d-990e-fb259ef09fe9 -->
+
+You should have:
+
+1. [[backend/frameworks/net-http/07-more-than-one-service/068-calling-services-safely-2|Calling Other Services Safely 2]]' deadlines, retries and breaker on every call.
+2. [[backend/frameworks/net-http/04-who-can-do-what/026-authentication-2|Authentication 2]]' golang-jwt with every option pinned, and [[backend/frameworks/net-http/04-who-can-do-what/028-authorization-1|Authorization 1]]' default-deny policy — this lesson is both, for programs instead of people.
+3. `openssl` on your machine (Linux and macOS ship it; on Windows it comes with Git for Windows). Check with `openssl version`. The key pair is generated in step 6's Keys.
+
+After this lesson you will be able to:
+
+1. Sign short-lived ES256 service tokens in notifications and attach them to every gRPC call with `PerRPCCredentials`.
+2. Check them in the API with a default-deny rules table — issuer picks the key, everything else is verified — and prove every method has a rule.
+3. Turn on TLS so tokens and contact details don't travel in plain text, and apply the same habits to plain HTTP calls.
+
+## What service identity is
+<!-- bite: 4a0e01a2-8f2c-40b6-abbb-7108ba275f60 -->
+
+**Service identity is proof of *which service* is calling, as opposed to which user.** Two common approaches, and production systems often use both: **mutual TLS**, where each service presents a certificate and the connection itself proves both ends; and **signed service tokens**, where each service signs a short-lived JWT with its own private key saying who it is and what it may do, and the receiver checks it with that service's public key. We do tokens — they need nothing new to run, and they carry *permissions*, not just identity — then turn on TLS for encryption.
+
+This is part 3 of 3.
 
 ## Step 6: who's calling?
 <!-- bite: d1dfc129-bdf3-424e-a025-580a26d6d248 -->
 
-Now the open door from lesson 25. `GetContact` returns personal data, and right now it trusts anyone who can reach port 50051. "It's on the internal network" isn't enough: one compromised container, one misconfigured firewall, one curious engineer, and every customer's contact details walk out.
+Now the open door from [[backend/frameworks/net-http/07-more-than-one-service/064-splitting-out-a-microservice-4|Splitting Out a Microservice 4]]. `GetContact` returns personal data, and right now it trusts anyone who can reach port 50051. "It's on the internal network" isn't enough: one compromised container, one misconfigured firewall, one curious engineer, and every customer's contact details walk out.
 
-The API needs to know **which service** is calling and **what it's allowed to do**. The same idea as users (lessons 12 and 13), for programs.
+The API needs to know **which service** is calling and **what it's allowed to do**. The same idea as users ([[backend/frameworks/net-http/04-who-can-do-what/026-authentication-2|Authentication 2]] and [[backend/frameworks/net-http/04-who-can-do-what/028-authorization-1|Authorization 1]]), for programs.
 
 There are two common approaches, and production systems often use both:
 
@@ -22,7 +44,7 @@ We'll do tokens, because they need nothing new to run and they carry *permission
 
 ### Notifications signs
 
-`internal/servicetoken/servicetoken.go` (a shared package like `resilience`: it knows nothing about Mama Put, so add both to lesson 25's boundary allow-list):
+`internal/servicetoken/servicetoken.go` (a shared package like `resilience`: it knows nothing about Mama Put, so add both to [[backend/frameworks/net-http/07-more-than-one-service/061-splitting-out-a-microservice-1|Splitting Out a Microservice 1]]' boundary allow-list, beside `resilience`):
 
 ```go
 // Package servicetoken proves which of our services is calling, with short-lived signed tokens.
@@ -137,7 +159,7 @@ var (
 func (c *Check) authorize(ctx context.Context, method string) (context.Context, error) {
 	scope, ok := c.Rules[method]
 	if !ok {
-		return nil, errScope // a method with no rule: refused (lesson 13's default deny)
+		return nil, errScope // a method with no rule: refused (Authorization 1's default deny)
 	}
 	if scope == "" {
 		return ctx, nil // health checks
@@ -225,11 +247,16 @@ What this gives us:
 
 1. **Only services we know** (whose public key is in the API's config) can call at all.
 2. **Each service only does what it's allowed.** Notifications has `customers:read-contact` and `menu:read`. A future reporting service might get `menu:read` only, and asking for a contact gives `PERMISSION_DENIED`.
-3. **A method with no rule is refused.** Lesson 13's default deny, again. Add an RPC to a `.proto` and forget its rule, and it's closed, not open.
+3. **A method with no rule is refused.** [[backend/frameworks/net-http/04-who-can-do-what/028-authorization-1|Authorization 1]]' default deny, again. Add an RPC to a `.proto` and forget its rule, and it's closed, not open.
 4. **Tokens are short-lived**, so a stolen token is useless in minutes.
 5. **The private key never leaves its service.** The API holds only public keys, which can't sign anything. If the API were broken into, the attacker still couldn't pretend to be notifications.
-6. **Audience again** (lessons 12 and 24): a token for `mama-put-api` can't be replayed at some other service.
+6. **Audience again** ([[backend/frameworks/net-http/04-who-can-do-what/026-authentication-2|Authentication 2]] and [[backend/frameworks/net-http/06-other-ways-to-talk/058-mcp-in-production-1|MCP in Production 1]]): a token for `mama-put-api` can't be replayed at some other service.
 7. **The caller reaches the handler.** `servicetoken.CallerFrom(ctx)` tells `CustomersServer.GetContact` who's asking, so it can log "notifications read customer 7's contact": exactly the record you want when someone asks who has seen their data.
+
+## Seeing a service token checked
+<!-- bite: ef8c4fc8-d268-44a6-8341-52cab095b2d8 -->
+
+![Who is calling: notifications signs a 2-minute ES256 token (iss notifications, aud mama-put-api, its scopes) and sends it on every gRPC call; the API picks the key by the untrusted issuer, then everything else is checked: signature, audience, expiry, scope; no rule for a method means refused, and a completeness test over GetServiceInfo keeps the table honest](../../../images/nh-service-token.svg)
 
 Two Go details:
 
@@ -248,7 +275,7 @@ for name, info := range srv.GetServiceInfo() {
 }
 ```
 
-When I first wrote the rules with just `GetDish` and `Health/Check`, this test found four gaps: `BatchGetDishes`, `WatchPortions`, and the health service's `List` and `Watch`. Default deny kept them closed; the test made them visible. It's lesson 13's `TestEveryActionHasARule` for programs.
+When I first wrote the rules with just `GetDish` and `Health/Check`, this test found four gaps: `BatchGetDishes`, `WatchPortions`, and the health service's `List` and `Watch`. Default deny kept them closed; the test made them visible. It's [[backend/frameworks/net-http/04-who-can-do-what/028-authorization-1|Authorization 1]]' `TestEveryActionHasARule` for programs.
 
 The tests for the check, all through `bufconn`: no token gives `UNAUTHENTICATED`; a token signed with the wrong key, a token for a service we don't know, and an expired token all give `UNAUTHENTICATED` with the same plain message; a good token with the wrong scope gives `PERMISSION_DENIED`; a method with no rule gives `PERMISSION_DENIED`; the health check works with no token; and a good token reaches the handler, which can see `Caller{Service: "notifications"}`.
 
@@ -261,7 +288,7 @@ openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out notification
 openssl pkey -in notifications-private.pem -pubout -out notifications-public.pem
 ```
 
-The private file goes into notifications' secrets (lesson 28); the public one into the API's config. **Neither goes in git.** Read them in `run` with `jwt.ParseECPrivateKeyFromPEM` and `jwt.ParseECPublicKeyFromPEM`. To change a key: add the new public key to the API under a second name, move notifications to the new private key, then remove the old public key.
+The private file goes into notifications' secrets ([[backend/frameworks/net-http/08-production/087-production-config-and-docker-3|Production Config and Docker 3]]); the public one into the API's config. **Neither goes in git.** Read them in `run` with `jwt.ParseECPrivateKeyFromPEM` and `jwt.ParseECPublicKeyFromPEM`. To change a key: add the new public key to the API under a second name, move notifications to the new private key, then remove the old public key.
 
 ### Encrypting the traffic
 
@@ -277,18 +304,18 @@ creds, err := credentials.NewClientTLSFromFile("internal-ca.crt", "api") // "api
 conn, err := grpc.NewClient(addr, grpc.WithTransportCredentials(creds), grpc.WithPerRPCCredentials(signer))
 ```
 
-With `Secure: true` on the signer, notifications now can't even start without TLS. For **mutual TLS**, the server's `tls.Config` gets `ClientAuth: tls.RequireAndVerifyClientCert` and the client presents a certificate of its own; then the connection itself proves which service is on the other end, and the token adds the permissions. Where certificates come from (an internal certificate authority, or a service mesh that hands them out) is an operations choice. In lesson 28's Docker Compose, the services share a private network that nothing outside can reach, and that's a reasonable place to stop for Mama Put.
+With `Secure: true` on the signer, notifications now can't even start without TLS. For **mutual TLS**, the server's `tls.Config` gets `ClientAuth: tls.RequireAndVerifyClientCert` and the client presents a certificate of its own; then the connection itself proves which service is on the other end, and the token adds the permissions. Where certificates come from (an internal certificate authority, or a service mesh that hands them out) is an operations choice. In [[backend/frameworks/net-http/08-production/087-production-config-and-docker-3|Production Config and Docker 3]]' Docker Compose, the services share a private network that nothing outside can reach, and that's a reasonable place to stop for Mama Put.
 
 ## Step 7: the same habits for HTTP calls
 <!-- bite: 7a6df084-13ae-4708-b03b-f37cf0679e18 -->
 
-Everything above applies to plain HTTP calls too, like lesson 17's calls to Paystack:
+Everything above applies to plain HTTP calls too, like [[backend/frameworks/net-http/05-what-real-products-need/036-payments-and-webhooks-1|Payments and Webhooks 1]]' calls to Paystack:
 
-1. **Deadline**: lesson 17's `http.Client{Timeout: 10 * time.Second}` and `NewRequestWithContext` were already there. Because the request carries the context, a customer who closes the app cancels the call to Paystack too.
-2. **Retries**: only for safe calls. Paystack's `verify` is a read, so a retry is fine; `initialize` creates a transaction, so a blind retry could create two. Lesson 17 gave each checkout attempt its own reference, so a retried `initialize` is a new attempt, not a double charge, but there's still no reason to make two.
+1. **Deadline**: [[backend/frameworks/net-http/05-what-real-products-need/036-payments-and-webhooks-1|Payments and Webhooks 1]]' `http.Client{Timeout: 10 * time.Second}` and `NewRequestWithContext` were already there. Because the request carries the context, a customer who closes the app cancels the call to Paystack too.
+2. **Retries**: only for safe calls. Paystack's `verify` is a read, so a retry is fine; `initialize` creates a transaction, so a blind retry could create two. [[backend/frameworks/net-http/05-what-real-products-need/036-payments-and-webhooks-1|Payments and Webhooks 1]] gave each checkout attempt its own reference, so a retried `initialize` is a new attempt, not a double charge, but there's still no reason to make two.
 3. **Circuit breaker**: wrap Paystack calls in one, counting 5xx answers and timeouts, not 4xx. When Paystack is down, `StartCheckout` answers 502 at once ("payments are briefly unavailable") instead of making every customer wait 10 seconds for the same failure.
 4. **Fallback**: there's no fallback for taking money. Fail fast and say so clearly.
-5. **Lesson 17's outgoing webhooks** already had backoff with jitter, and a queue in Postgres, so a slow Okada Riders never holds anything up. That was this lesson, early.
+5. **[[backend/frameworks/net-http/05-what-real-products-need/038-payments-and-webhooks-3|Payments and Webhooks 3]]' outgoing webhooks** already had backoff with jitter, and a queue in Postgres, so a slow Okada Riders never holds anything up. That was this lesson, early.
 
 ## Step 8: testing failure on purpose
 <!-- bite: 1681ffa9-7953-451c-9243-5c147956b202 -->
@@ -305,18 +332,13 @@ These behaviours only show up when things go wrong, so tests must make things go
 ## The Go in this lesson
 <!-- bite: 9267e271-1414-43ba-b122-177a5b553d7d -->
 
-1. **`context.WithTimeout` only ever shortens**: A child context's deadline is the earlier of its own and its parent's, which is what makes deadline propagation automatic.
-2. **`ctx.Deadline()`**: The deadline and whether there is one, so code can decide there's no time for another try.
-3. **A generic helper, `Retry[T any](..., fn func(context.Context) (T, error)) (T, error)`**: One retry loop for every kind of call, with typed results.
-4. **`math/rand/v2`'s `rand.N(d)`**: A random value from 0 up to `d`, for any integer type, including `time.Duration`.
-5. **`gobreaker.NewCircuitBreaker[T](settings)`** and **`cb.Execute(func() (T, error))`**: A generic breaker; `Execute` runs the call or fails at once with `ErrOpenState`.
-6. **Functions in a settings struct**: `ReadyToTrip`, `IsSuccessful`, `IsExcluded` and `OnStateChange` let you decide the breaker's rules with plain functions.
-7. **`credentials.PerRPCCredentials`**: Any type with `GetRequestMetadata` and `RequireTransportSecurity`. `grpc.WithPerRPCCredentials` attaches it to every call.
-8. **`metadata.FromIncomingContext(ctx)`**: The gRPC headers of the call being handled; `md.Get("authorization")` returns every value for that key.
-9. **A `jwt.Keyfunc` that picks a key by issuer**: The claims are decoded before the key is chosen, so the key can depend on them; the signature check makes that safe.
-10. **Embedding an interface to override one method, `wrappedStream{grpc.ServerStream, ctx}`**: Every method passes through, except the one you write.
-11. **`srv.GetServiceInfo()`**: Every service and method a gRPC server has registered, for completeness tests.
-12. **`atomic.Int32`** in a fake: counts calls from the server's goroutines without a mutex, so the test can check how many reached it.
+1. **`credentials.PerRPCCredentials`**: any type with `GetRequestMetadata` and `RequireTransportSecurity`. `grpc.WithPerRPCCredentials(signer)` attaches it to every call on the connection — no call site can forget it.
+2. **`metadata.FromIncomingContext(ctx)`**: the gRPC headers of the call being handled; `md.Get("authorization")` returns every value for that key.
+3. **A `jwt.Keyfunc` that picks a key by issuer**: the claims are decoded before the key is chosen, so the key can depend on them; the signature check makes that safe. The issuer is never *trusted* — it only chooses which public key to check with.
+4. **Embedding an interface to override one method, `wrappedStream{grpc.ServerStream, ctx}`**: every method passes through, except the one you write — here `Context()`, so a streaming handler sees the caller.
+5. **`srv.GetServiceInfo()`**: every service and method a gRPC server has registered, for completeness tests.
+6. **`atomic.Int32`** in a fake: counts calls from the server's goroutines without a mutex, so the test can check how many reached it.
+7. **The HTTP version** (step 7): `http.Client{Timeout: ...}` plus `NewRequestWithContext` — the deadline riding on the request is the same idea as a gRPC context.
 
 ## Your project so far
 <!-- bite: 1321d3db-881a-4949-8d32-cf13cd02e93d -->
@@ -348,42 +370,72 @@ mama-put/
 ## Common mistakes
 <!-- bite: 5792fe99-0ee4-4879-8c3f-0fe70edcfb13 -->
 
-1. **No deadline.** One slow service holds every caller. Every call gets one.
-2. **`context.Background()` inside a handler.** It throws away the caller's deadline, and work carries on that nobody's waiting for.
-3. **Retrying everything.** `NOT_FOUND` and `PERMISSION_DENIED` will fail the same way forever.
-4. **Retrying without jitter.** Everyone retries at the same instant, and the struggling service gets a wave instead of a trickle.
-5. **Retries at every layer.** They multiply. Retry at one layer, briefly, and let the stream do the slow retries.
-6. **A breaker that counts "no" as "unwell".** A run of deleted customers switches off all notifications.
-7. **Retries outside the breaker.** One message counts as three failures.
-8. **A breaker per call.** It never remembers anything. One per service called, shared.
-9. **"It's internal, so it's safe."** Check who's calling, with a token or a certificate.
-10. **Private keys in more than one place.** Each service has its own; others hold only public keys.
-11. **A method without a rule that's open by default.** Default deny, and a completeness test.
-12. **Tokens over plain connections in production.** `Secure: true`, and TLS.
+1. **"It's internal, so it's safe."** Check who's calling, with a token or a certificate. One compromised container and every customer's contact details walk out.
+2. **Private keys in more than one place.** Each service has its own; others hold only public keys, which can't sign anything.
+3. **A method without a rule that's open by default.** Default deny, and a completeness test over `GetServiceInfo` — the test found four gaps the first time it ran.
+4. **Trusting the issuer claim.** Reading `iss` to pick a key is safe; believing it is not. Everything else — signature, audience, expiry — is still checked.
+5. **Tokens over plain connections in production.** `Secure: true` makes grpc-go refuse, and TLS encrypts the contact details the token was protecting.
 
 ## Check your understanding
 <!-- bite: c1e1b9e1-c875-4e33-bc5a-b19e738c104c -->
 
-1. Why can a service that's slow do more damage than one that's down?
-2. Notifications gives `GetContact` 300 ms. Inside, the API spends 250 ms and then calls a third service with `context.WithTimeout(ctx, time.Second)`. How long does the third call get, and why?
-3. Which gRPC codes does `Retry` try again, which doesn't it, and why not `DEADLINE_EXCEEDED`?
-4. Five customers in a row were deleted, and `GetContact` answered `NOT_FOUND` five times. Is the breaker open? Why does that matter?
-5. Why is the breaker wrapped around `Retry`, and not the other way round?
-6. Someone writes a token with `"iss": "notifications"` and signs it with their own key. Follow what the API's check does with it.
-7. Lesson 25's consumer handles one message at a time per copy. What does that have to do with bulkheads?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: open id="1f59512f-5cfc-4a2c-b21f-1b167e1413e8" -->
+   Someone writes a token with `"iss": "notifications"` and signs it with their own key. Follow what the API's check does with it.
 
-1. A service that's down fails in milliseconds, and its callers move on. A slow one holds every caller (goroutines, connections, consumer slots) for as long as they'll wait, so resources pile up: 4-second calls at 100 a second means 400 in flight instead of half of one.
-2. About 50 ms. `context.WithTimeout` can only shorten a deadline: the context it's given already ends 50 ms from now (the 300 ms notifications sent, minus the 250 ms spent), so asking for a second still gives 50 ms.
-3. It retries `UNAVAILABLE` and `RESOURCE_EXHAUSTED`, which are temporary by definition. It doesn't retry codes that will fail the same way every time (`NOT_FOUND`, `INVALID_ARGUMENT`, `PERMISSION_DENIED`). `DEADLINE_EXCEEDED` means the time we had is gone, so there's no time for another try.
-4. No. `IsSuccessful` treats `NOT_FOUND` as a healthy answer, because the API answered correctly. If "no" counted as a failure, a few deleted customers in a row would open the breaker and stop every notification for 15 seconds, while the API was perfectly well.
-5. So one attempt, retries included, counts once. Retries inside the breaker try to rescue a blip; if the whole attempt still fails, that's one failure. With retries outside, each retry would be a separate failure, and one bad message would push the breaker three steps toward opening.
-6. golang-jwt decodes the claims, and our key function reads `iss`, finds `notifications`, and returns notifications' real public key. The signature check against that key fails, because the token was signed with a different private key, so the call gets `UNAUTHENTICATED`. Reading the issuer only chose the key; it never trusted it.
-7. A bulkhead limits how many calls to a service can be in flight at once. Because the callback handles one message at a time, each copy of notifications makes at most one or two calls to the API at any moment, so a slow API can never tie up more than that per copy.
+   <details><summary>Answer</summary>
 
-</details>
+   golang-jwt decodes the claims, and our key function reads `iss`, finds `notifications`, and returns notifications' real public key. The signature check against that key fails, because the token was signed with a different private key, so the call gets `UNAUTHENTICATED`. Reading the issuer only chose the key; it never trusted it. (An unknown issuer, an expired token and a missing token all get the same plain `UNAUTHENTICATED` — no hints about which check failed.)
+
+   </details>
+
+2. <!-- q: mcq id="8b85b20d-a914-4fde-b6d3-367dff3fce73" -->
+   Notifications presents a valid token — but signed with only the `menu:read` scope — and calls `GetContact`. What happens?
+
+   - [ ] It works: any known service may call any method
+   - [x] `PERMISSION_DENIED`: "this service may not call this method"
+   - [ ] `UNAUTHENTICATED`
+   - [ ] It works, but the handler is told the scope is missing
+
+   <details><summary>Answer</summary>
+
+   `PERMISSION_DENIED`. The token is genuinely notifications', so authentication passes; authorisation doesn't — `customers:read-contact` isn't in its scopes. A future reporting service could hold `menu:read` only, and asking for a contact would get exactly this answer.
+
+   </details>
+
+3. <!-- q: open id="7baf3994-7b4a-464a-b208-a4a9bab462a9" -->
+   You add a new RPC to the menu service and forget to add its rule. What happens when someone calls it — and how would you find out before production?
+
+   <details><summary>Answer</summary>
+
+   It is refused: a method with no rule gets `PERMISSION_DENIED` (default deny, the same habit as [[backend/frameworks/net-http/04-who-can-do-what/028-authorization-1|Authorization 1]] for people). The completeness test loops over `srv.GetServiceInfo()` and checks every registered method has a rule — when the rules were first written with just `GetDish` and `Health/Check`, it found four gaps (`BatchGetDishes`, `WatchPortions`, health `List` and `Watch`) and kept the server closed, not open, until they were named.
+
+   </details>
+
+4. <!-- q: mcq id="2d6493c1-182f-4e68-9a49-f5c523ebd2ac" -->
+   In production the signer has `Secure: true`, but the API's gRPC port is still plain text. What happens when notifications starts?
+
+   - [x] It refuses to start: grpc-go will not send credentials over a connection without TLS
+   - [ ] It sends tokens in plain text with a warning
+   - [ ] It works, and only the contact details are exposed
+   - [ ] The API rejects every call
+
+   <details><summary>Answer</summary>
+
+   It refuses to start — `grpc.NewClient` fails with "the credentials require transport level security". A token sent in plain text on a shared network can be copied and reused for its two minutes, so the failure is deliberate: turn on TLS (step 6), then the signer is allowed to send.
+
+   </details>
+
+5. <!-- q: open id="066a72df-c0b1-46b8-960a-a90f97030459" -->
+   Why does the API hold notifications' *public* key, and what does that limit if the API is broken into?
+
+   <details><summary>Answer</summary>
+
+   Checking a signature needs only the public half. The private key never leaves notifications, so an attacker who owns the API still cannot sign a token as notifications — they can refuse calls, but not make them. Each service holds exactly the power it needs: notifications can sign as itself, the API can only check.
+
+   </details>
+
 
 ## Practice
 <!-- bite: 12952b45-6c0f-4413-ac50-74f9e15b4d82 -->
@@ -391,7 +443,7 @@ mama-put/
 1. Write `internal/resilience` and its tests, including the half-open test with a 50 ms `Timeout`.
 2. Build `GRPCMenu.DishName` and the customers client with deadlines, retries and breakers, and test the receipt's fallback wording when `GetDish` fails.
 3. Write `internal/servicetoken` and every test from step 6, including the completeness test against the real `grpcapi.NewServer`.
-4. Wrap the Paystack client from lesson 17 in a breaker that counts only 5xx responses, timeouts and connection errors, and make `StartCheckout` answer 502 straight away while it's open.
+4. Wrap the Paystack client from [[backend/frameworks/net-http/05-what-real-products-need/036-payments-and-webhooks-1|Payments and Webhooks 1]] in a breaker that counts only 5xx responses, timeouts and connection errors, and make `StartCheckout` answer 502 straight away while it's open.
 5. Generate self-signed certificates for the API's gRPC port with `openssl`, turn on TLS in both services, set `Secure: true`, and check that notifications refuses to start against a plain-text API.
 6. Do the `kill -STOP` / `kill -CONT` exercise from step 8 and copy the breaker's log lines into your notes.
 
@@ -402,20 +454,23 @@ mama-put/
 
 Calls between Mama Put's services now behave themselves. Every call has a deadline that shrinks as it travels, retries are few, short, spread out and only for errors that might pass, a breaker stops hammering a service that's unwell, plain fallbacks keep messages flowing, and the API knows exactly which service is asking for a phone number and whether it's allowed to.
 
-That's the end of Part 6. We now have two services, a worker, a stream, two Redis servers and Postgres. When Ada says "I paid, but never got my receipt", where do you even start looking? Which program, which log, which second? Part 7 is about running all this for real, and it starts with being able to *see* it: logs you can search, numbers you can graph, and one trace that follows Ada's payment through every program it touched. That's observability, next.
+That's the end of calling safely. We now have two services, a worker, a stream, Redis and Postgres — and Ada's phone still talks straight to the API on its own port, while notifications has grown routes outsiders need (her notification preferences, providers' delivery receipts) on a program that was written as internal-only. Two front doors means two CORS setups, two rate limits, two sets of security habits to remember. [[backend/frameworks/net-http/07-more-than-one-service/070-api-gateway|API Gateway]] puts one front door in front of both.
+
+**Next:** [[backend/frameworks/net-http/07-more-than-one-service/070-api-gateway|API Gateway: One Front Door]].
 
 ## Related
 <!-- bite: 165dbe3b-eaf6-439d-9e53-39b01a9b3910 -->
 
-- [[backend/frameworks/net-http/08-production/075-observability-1|Next: Observability]]
-- [[backend/frameworks/express/07-more-than-one-service/066-calling-services-safely-1|The same lesson in Express]] — a hand-written breaker, and deadlines passed on by hand
-- [[backend/frameworks/net-http/06-other-ways-to-talk/054-grpc-1|gRPC]] — deadlines and the status codes retries depend on
-- [[backend/frameworks/net-http/04-who-can-do-what/028-authorization-1|Authorization]] — default deny and the completeness test, first for people
-- [[backend/frameworks/net-http/05-what-real-products-need/036-payments-and-webhooks-1|Payments and Webhooks]] — the HTTP calls that get the same habits
+- [[backend/frameworks/net-http/07-more-than-one-service/070-api-gateway|Next: API Gateway: One Front Door]]
+- [[backend/frameworks/net-http/07-more-than-one-service/068-calling-services-safely-2|Previous: Calling Other Services Safely 2: Circuit Breakers and Fallbacks]]
+- [[backend/frameworks/express/07-more-than-one-service/068-calling-services-safely-3|The same lesson in Express]] — a hand-written breaker in part 2, deadlines passed on by hand
+- [[backend/frameworks/net-http/06-other-ways-to-talk/054-grpc-1|gRPC 1]] — deadlines and the status codes retries depend on
+- [[backend/frameworks/net-http/04-who-can-do-what/028-authorization-1|Authorization 1]] — default deny and the completeness test, first for people
+- [[backend/frameworks/net-http/05-what-real-products-need/036-payments-and-webhooks-1|Payments and Webhooks 1]] — the HTTP calls that get the same habits
 
 ## About this lesson
 <!-- bite: 6db1bf16-825f-4679-9fb0-6365d4c51b70 -->
 
-**Level:** Advanced. Lesson 26 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later, grpc-go, golang-jwt v5 and gobreaker v2. Covers cascading failures and why slow is worse than down, deadlines with contexts and why Go propagates them automatically, a generic retry helper with temporary-only codes, exponential backoff, jitter and deadline awareness, a generic circuit breaker with gobreaker that counts only "unwell" errors and ignores cancellations, the order of deadline, breaker and retries, fallbacks and small caches, bulkheads, service identity with short-lived ES256 tokens as per-call gRPC credentials, a default-deny method table with a completeness test, choosing the key by issuer safely, wrapping server streams, key handling and TLS or mutual TLS, the same habits for HTTP calls, and testing failures on purpose with `bufconn`.
-
-Split from the old lesson *Calling Other Services Safely* on 2026-12-10 into 3 parts, without re-checking the content; this is part 3. Earlier parts: [[backend/frameworks/net-http/07-more-than-one-service/067-calling-services-safely-1|Calling Other Services Safely 1: Deadlines and Retries]], [[backend/frameworks/net-http/07-more-than-one-service/068-calling-services-safely-2|Calling Other Services Safely 2: Circuit Breakers and Fallbacks]].
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, pictures, tagged quiz) without running the code again. Live checks are in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`.
+- **Level:** Advanced. Lesson 69, part 3 of 3 on calling other services safely, in [[backend/frameworks/net-http/index|net/http]]. Written for Go 1.24 or later, grpc-go and golang-jwt v5. Covers service identity with short-lived ES256 tokens as per-call gRPC credentials, a default-deny method table with a completeness test, choosing the key by issuer safely, wrapping server streams, key handling and TLS or mutual TLS, the same habits for HTTP calls, and testing failures on purpose with `bufconn`.
+- **History:** part 3 of the old lesson *Calling Other Services Safely*, split on 2026-12-10 without re-checking the content; brought to the standard on 2026-12-12, its Go list, mistakes and quiz trimmed to this part. Earlier parts: [[backend/frameworks/net-http/07-more-than-one-service/067-calling-services-safely-1|Calling Other Services Safely 1: Deadlines and Retries]], [[backend/frameworks/net-http/07-more-than-one-service/068-calling-services-safely-2|Calling Other Services Safely 2: Circuit Breakers and Fallbacks]].

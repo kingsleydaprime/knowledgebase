@@ -1,0 +1,41 @@
+<svg role="img" width="710pt" height="149pt"
+ viewBox="0.00 0.00 710.00 149.00" xmlns="http://www.w3.org/2000/svg">
+<title>The consumer answers a failed message with NakWithDelay: 1 s, 2 s, 4 s, 8 s, doubling to a 2 minute cap (time.Second &lt;&lt; n); after 20 deliveries (MaxDeliver) JetStream stops, about half an hour of trying in all; a plain Nak would put the message straight back and hammer a down provider</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 130.83)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-130.83 692.05,-130.83 692.05,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M185.1,-71.08C185.1,-71.08 12,-71.08 12,-71.08 6,-71.08 0,-65.08 0,-59.08 0,-59.08 0,-46 0,-46 0,-40 6,-34 12,-34 12,-34 185.1,-34 185.1,-34 191.1,-34 197.1,-40 197.1,-46 197.1,-46 197.1,-59.08 197.1,-59.08 197.1,-65.08 191.1,-71.08 185.1,-71.08"/>
+<text xml:space="preserve" text-anchor="middle" x="98.55" y="-53.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">fail: NakWithDelay(retryDelay)</text>
+<text xml:space="preserve" text-anchor="middle" x="98.55" y="-40.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1s, 2s, 4s, 8s ... up to 2 min</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M390.95,-77.83C390.95,-77.83 241.1,-77.83 241.1,-77.83 235.1,-77.83 229.1,-71.83 229.1,-65.83 229.1,-65.83 229.1,-39.25 229.1,-39.25 229.1,-33.25 235.1,-27.25 241.1,-27.25 241.1,-27.25 390.95,-27.25 390.95,-27.25 396.95,-27.25 402.95,-33.25 402.95,-39.25 402.95,-39.25 402.95,-65.83 402.95,-65.83 402.95,-71.83 396.95,-77.83 390.95,-77.83"/>
+<text xml:space="preserve" text-anchor="middle" x="316.02" y="-60.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">handler times out at 20 s</text>
+<text xml:space="preserve" text-anchor="middle" x="316.02" y="-46.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">AckWait is 30 s</text>
+<text xml:space="preserve" text-anchor="middle" x="316.02" y="-33.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">gives up before redelivery</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M197.51,-52.54C204.78,-52.54 212.11,-52.54 219.37,-52.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="219,-55.34 227,-52.54 219,-49.74 219,-55.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M662.05,-112.83C662.05,-112.83 446.95,-112.83 446.95,-112.83 440.95,-112.83 434.95,-106.83 434.95,-100.83 434.95,-100.83 434.95,-74.25 434.95,-74.25 434.95,-68.25 440.95,-62.25 446.95,-62.25 446.95,-62.25 662.05,-62.25 662.05,-62.25 668.05,-62.25 674.05,-68.25 674.05,-74.25 674.05,-74.25 674.05,-100.83 674.05,-100.83 674.05,-106.83 668.05,-112.83 662.05,-112.83"/>
+<text xml:space="preserve" text-anchor="middle" x="554.5" y="-95.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">20 deliveries (MaxDeliver): about</text>
+<text xml:space="preserve" text-anchor="middle" x="554.5" y="-81.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">half an hour, then JetStream stops</text>
+<text xml:space="preserve" text-anchor="middle" x="554.5" y="-68.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">and keeps the message for a person</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M403.4,-65.32C410.54,-66.38 417.86,-67.46 425.22,-68.55"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="424.74,-71.31 433.07,-69.72 425.56,-65.77 424.74,-71.31"/>
+</g>
+<g id="node4" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M647.05,-37.08C647.05,-37.08 461.95,-37.08 461.95,-37.08 455.95,-37.08 449.95,-31.08 449.95,-25.08 449.95,-25.08 449.95,-12 449.95,-12 449.95,-6 455.95,0 461.95,0 461.95,0 647.05,0 647.05,0 653.05,0 659.05,-6 659.05,-12 659.05,-12 659.05,-25.08 659.05,-25.08 659.05,-31.08 653.05,-37.08 647.05,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="554.5" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Term: undecodable or hopeless</text>
+<text xml:space="preserve" text-anchor="middle" x="554.5" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">never delivered again</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M403.4,-40.12C415.5,-38.38 428.09,-36.57 440.59,-34.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="440.66,-37.59 448.18,-33.68 439.86,-32.05 440.66,-37.59"/>
+</g>
+</g>
+</svg>
