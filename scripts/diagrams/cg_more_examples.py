@@ -198,7 +198,29 @@ def bresenham_lesson_05():
                      [6, 4, 2, 0, -2, 12, 10, 8], offset=(0, 1))
 
 
+def bresenham_lesson_06():
+    # Example 3: steep and going down, sy = -1
+    bresenham_with_p(3, 9, 5, 2, 5, 9, 30, 'bresenham-3-9-to-5-2.svg',
+                     'Bresenham for the steep line going down, (3,9) to (5,2): p = −3, 1, −9, −5, −1, 3, −7. y goes '
+                     'down one row each step, and x moves right only twice, after the two positive p values',
+                     [(3, 9), (3, 8), (4, 7), (4, 6), (4, 5), (4, 4), (5, 3), (5, 2)],
+                     [-3, 1, -9, -5, -1, 3, -7], offset=(2, 1))
+    # Example 4: nearly vertical, x moves once, halfway up
+    bresenham_with_p(4, 0, 5, 9, 4, 10, 28, 'bresenham-4-0-to-5-9.svg',
+                     'Bresenham for the nearly vertical line (4,0) to (5,9): p = −7, −5, −3, −1, 1, −15, −13, −11, −9. '
+                     'x moves right only once, at row 5, where the true line crosses x = 4.5',
+                     [(4, 0), (4, 1), (4, 2), (4, 3), (4, 4), (5, 5), (5, 6), (5, 7), (5, 8), (5, 9)],
+                     [-7, -5, -3, -1, 1, -15, -13, -11, -9], offset=(3, 0))
+    # Example 5: nearly diagonal, going down and left, sx = sy = -1
+    bresenham_with_p(8, 9, 2, 2, 9, 10, 30, 'bresenham-8-9-to-2-2.svg',
+                     'Bresenham for the line going down and left, (8,9) to (2,2): p = 5, 3, 1, −1, 11, 9, 7. x moves '
+                     'left at every row except row 5, after the only negative p',
+                     [(8, 9), (7, 8), (6, 7), (5, 6), (5, 5), (4, 4), (3, 3), (2, 2)],
+                     [5, 3, 1, -1, 11, 9, 7], offset=(1, 1))
+
+
 if __name__ == '__main__':
     dda_lesson_03()
     drift_lesson_04()
     bresenham_lesson_05()
+    bresenham_lesson_06()
