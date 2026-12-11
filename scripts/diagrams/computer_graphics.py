@@ -1096,6 +1096,77 @@ def dda_drift_chart():
     s.save('dda-drift-chart.svg', OUT)
 
 
+def dda_two_lines_gap():
+    """The true line (slope 4/7) and DDA's line (slope 0.57) together. From far out they look like one line;
+    zoomed in at 7, 1920 and 3836 steps the gap between them is the error: 0.01, 2.74 and 5.48 pixels."""
+    true = lambda n: Fraction(4, 7) * n
+    dda = lambda n: Fraction(57, 100) * n
+    gaps = {7: '0.01', 1920: '2.74', 3836: '5.48'}
+    for n, g in gaps.items():
+        assert f'{float(true(n) - dda(n)):.2f}' == g
+    assert true(3836) == 2192 and float(dda(3836)) == 2186.52
+    s = Svg(640, 560, 'The true line with slope 4/7 and the DDA line with slope 0.57 drawn together. Across the '
+                      'whole 4K width they look like one line. Zoomed in, the gap between them is the error: '
+                      '0.01 pixel after 7 steps, 2.74 pixels at HD width (1,920 steps) and 5.48 pixels at 4K '
+                      'width (3,836 steps)')
+    # top: the whole line, both drawn
+    ox, oy, W, H = 70, 215, 530, 160
+    X = lambda n: ox + n / 4000 * W
+    Y = lambda y: oy - y / 2400 * H
+    for v in range(0, 2401, 800):
+        s.line(ox, Y(v), ox + W, Y(v), '#eef2f6', 1)
+        s.text(ox - 8, Y(v) + 4, str(v), 10, anchor='end')
+    for n in range(0, 4001, 1000):
+        s.line(X(n), oy, X(n), oy - H, '#eef2f6', 1)
+        s.text(X(n), oy + 16, str(n), 10)
+    s.line(ox, oy, ox + W, oy, INK, 1.2)
+    s.line(ox, oy, ox, oy - H, INK, 1.2)
+    s.text(ox + W / 2, oy + 32, 'steps along the line (x)', 11)
+    s.text(ox - 8, oy - H - 12, 'y (pixels)', 11, anchor='start', weight='bold')
+    s.line(X(0), Y(0), X(4000), Y(float(true(4000))), TRUE, 5)
+    s.line(X(0), Y(0), X(4000), Y(float(dda(4000))), ORANGE, 2)
+    s.text(X(2300), Y(600), 'From this far out the two lines look like one.', 11, INK, 'start', 'bold')
+    s.text(320, 22, 'The true line and the DDA line, drawn together', 13, INK, 'middle', 'bold')
+    # bottom: three zooms, 1 grid square = 1 pixel
+    cell, cols, rows, top = 13, 10, 13, 300
+    for k, (n, title) in enumerate(((7, 'our line: 7 steps'), (1920, 'HD width: 1,920 steps'),
+                                    (3836, '4K width: 3,836 steps'))):
+        px0 = 40 + k * 205
+        lo_x = n - cols
+        lo_y = (dda(max(lo_x, 0)) + true(n)) / 2 - Fraction(rows, 2)
+        ZX = lambda x: px0 + float(x - lo_x) * cell
+        ZY = lambda y: top + rows * cell - float(y - lo_y) * cell
+        s.rect(px0, top, cols * cell, rows * cell, '#ffffff', INK, 1)
+        for i in range(1, cols):
+            s.line(px0 + i * cell, top, px0 + i * cell, top + rows * cell, '#eef2f6', 1)
+        for j in range(1, rows):
+            s.line(px0, top + j * cell, px0 + cols * cell, top + j * cell, '#eef2f6', 1)
+        a = max(lo_x, 0)
+        for f, col in ((true, TRUE), (dda, ORANGE)):
+            assert lo_y <= f(a) and f(n) <= lo_y + rows
+            s.line(ZX(a), ZY(f(a)), ZX(n), ZY(f(n)), col, 2.2)
+        # the gap, as a bracket at the end
+        bx = ZX(n) + 8
+        s.line(bx, ZY(true(n)), bx, ZY(dda(n)), INK, 1.4)
+        s.line(bx - 4, ZY(true(n)), bx + 4, ZY(true(n)), INK, 1.4)
+        s.line(bx - 4, ZY(dda(n)), bx + 4, ZY(dda(n)), INK, 1.4)
+        s.text(px0 + cols * cell / 2, top - 10, title, 11, INK, 'middle', 'bold')
+        s.text(px0 + cols * cell / 2, top + rows * cell + 20, f'gap = {gaps[n]} pixel' + ('s' if n > 7 else ''),
+               12, INK, 'middle', 'bold')
+        s.text(px0 + cols * cell / 2, top + rows * cell + 36,
+               'too small to see' if n == 7 else ('about 3 rows off' if n < 3000 else 'about 5 rows off'), 10, GREY)
+        # leader from the main chart down to the zoom
+        s.circle(X(n), Y(float(true(n))), 3.5, INK)
+        s.line(X(n), Y(float(true(n))) + 4, px0 + cols * cell / 2, top - 24, GREY, 0.8, '3 3')
+    s.text(105, 535, 'Zoomed in (1 square = 1 pixel):', 11, INK, 'start', 'bold')
+    s.rect(300, 525, 22, 4, TRUE)
+    s.text(328, 531, 'true line (4/7)', 11, anchor='start')
+    s.rect(440, 525, 22, 4, ORANGE)
+    s.text(468, 531, 'DDA line (0.57)', 11, anchor='start')
+    s.text(320, 553, 'The gap between the two lines is the error. It grows the longer the line gets.', 11)
+    s.save('dda-two-lines-gap.svg', OUT)
+
+
 def dda_drift_4k_end():
     x1, y1, x2, y2 = 1, 1, 3837, 2193            # the 4/7 line, 548 times longer
     assert (x2 - x1, y2 - y1) == (7 * 548, 4 * 548)
@@ -1348,6 +1419,7 @@ def line_drawing_parts():
     dda_running_example()
     dda_equal_rises()
     dda_multiply_vs_add()
+    dda_two_lines_gap()
     dda_drift_chart()
     dda_drift_4k_end()
     dda_drift_table()

@@ -58,7 +58,14 @@ With our 2-decimal $0.57$, each step is short by $4/7 - 0.57 \approx 0.0014$ of 
 3. Across an HD screen (1,920 pixels wide): 2.74 pixels.
 4. Across a 4K screen (about 3,840 wide): 5.48 pixels.
 
-So for smaller displays you may not see it, but for bigger screens it becomes a problem:
+So for smaller displays you may not see it, but for bigger screens it becomes a problem. Here are the true line and the DDA line drawn together. From far out they look like one line. Zoom in, and the **gap between them is the error**:
+
+![The true line with slope 4/7 in red and the DDA line with slope 0.57 in orange, drawn together across 4,000 steps. From far out they look like one line. Three zooms, where 1 square is 1 pixel, show the gap between them: 0.01 pixel after our 7 steps (too small to see), 2.74 pixels at HD width (1,920 steps) and 5.48 pixels at 4K width (3,836 steps).](images/dda-two-lines-gap.svg)
+
+## Plotting just the gap
+<!-- bite: d8aa562d-15ba-4da1-857a-d0277b4d24ed -->
+
+Now forget the two lines and plot only the gap between them. Step by step, the gap grows by the same 0.0014 pixel, so it makes a straight line. That red line is the **error**, not a line on the screen:
 
 ![A graph of DDA's error against the number of steps when 4/7 is kept as 0.57. The error grows in a straight line: 0.01 pixel after our 7 steps, half a pixel after 350, 2.74 pixels across an HD screen and 5.48 pixels across a 4K screen.](images/dda-drift-chart.svg)
 
