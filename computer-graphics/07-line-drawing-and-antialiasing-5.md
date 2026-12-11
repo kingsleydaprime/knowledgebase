@@ -53,6 +53,32 @@ The green dot is $M$, halfway between the two candidates. On the left the line p
 
 ![The midpoint test. Left: the red line passes below the green midpoint M, so F(M) is negative and the lower candidate is chosen. Right: the line passes above M, so F(M) is zero or more and the upper candidate is chosen.](images/midpoint-test.svg)
 
+## Midpoint worked: (2, 1) to (9, 4), with F(M) at every step
+<!-- bite: 945c6f70-6a30-4d08-8624-11dda8746485 -->
+
+**Knowns:** start $(2, 1)$, end $(9, 4)$. **Unknowns:** $F(x, y) = ?$, then $F(M)$ at each step.
+
+$dx = 7$, $dy = 3$, so the line is gentle. The constant is $dx\,b$, with $b = y_0 - m x_0 = 1 - \tfrac37(2) = \tfrac17$, so $dx\,b = 7 \cdot \tfrac17 = 1$. That gives $F(x, y) = 3x - 7y + 1$. **Check it on the end points:** $F(2, 1) = 6 - 7 + 1 = 0$ and $F(9, 4) = 27 - 28 + 1 = 0$. Both lie on the line.
+
+| k | Last pixel | $M$ | $F(M)$ | Next pixel |
+|---|---|---|---|---|
+| 0 | (2, 1) | (3, 1.5) | 9 − 10.5 + 1 = −0.5 | lower (3, 1) |
+| 1 | (3, 1) | (4, 1.5) | 12 − 10.5 + 1 = 2.5 | upper (4, 2) |
+| 2 | (4, 2) | (5, 2.5) | 15 − 17.5 + 1 = −1.5 | lower (5, 2) |
+| 3 | (5, 2) | (6, 2.5) | 18 − 17.5 + 1 = 1.5 | upper (6, 3) |
+| 4 | (6, 3) | (7, 3.5) | 21 − 24.5 + 1 = −2.5 | lower (7, 3) |
+| 5 | (7, 3) | (8, 3.5) | 24 − 24.5 + 1 = 0.5 | upper (8, 4) |
+| 6 | (8, 4) | (9, 4.5) | 27 − 31.5 + 1 = −3.5 | lower (9, 4) |
+
+## Seeing F(M) on the grid
+<!-- bite: 41f92ba8-3066-49e5-bba5-09014ea7530c -->
+
+Each green dot is a midpoint $M$. Where the red line passes below the dot, $F(M)$ is negative and the pixel stays on its row. Where it passes above, $F(M) \ge 0$ and the pixel moves up (orange outline).
+
+**Now double every $F(M)$:** $-1, 5, -3, 3, -5, 1, -7$. That is $d = 2F(M)$, and it is exactly Bresenham's $p$ for this line: $d_0 = 2dy - dx = 6 - 7 = -1$, then $+6$ after a lower pixel and $6 - 14 = -8$ after an upper one. Doubling clears the halves, so the computer never needs a fraction.
+
+![The midpoint algorithm from (2,1) to (9,4). Green dots mark the midpoint tested at each step; F(M) is written under each column: −0.5, 2.5, −1.5, 1.5, −2.5, 0.5, −3.5. After each F(M) of 0 or more, the next pixel moves up and is outlined in orange.](images/midpoint-2-1-to-9-4.svg)
+
 ## DDA vs Bresenham vs midpoint
 <!-- bite: ed862a86-5bd7-4a0d-880d-406bd4801db8 -->
 
@@ -89,6 +115,30 @@ Here is a small hexagon: centre $(10, 10)$, radius 8, $\theta_0 = 0$. The six ve
 
 ![A regular hexagon on a pixel grid, centred at (10, 10) with radius 8. The six computed vertices (18,10), (14,17), (6,17), (2,10), (6,3) and (14,3) are outlined in orange, joined by six blue Bresenham lines.](images/hexagon-from-lines.svg)
 
+## Polygon worked: a pentagon pointing up
+<!-- bite: d651c19c-d84a-43b0-a93c-68594126fb38 -->
+
+**Knowns:** $n = 5$, centre $(10, 10)$, $r = 8$, $\theta_0 = 90°$ (the first vertex straight up). **Unknowns:** the angle step $= ?$, the five vertices $= ?$
+
+Angle step $= \tfrac{360°}{n} = \tfrac{360°}{5} = 72°$. Put each angle into $x_i = 10 + 8\cos\theta$, $y_i = 10 + 8\sin\theta$, then round:
+
+| i | $\theta$ | $x$ | $y$ | Vertex |
+|---|---|---|---|---|
+| 0 | 90° | 10 + 8(0) = 10 | 10 + 8(1) = 18 | (10, 18) |
+| 1 | 162° | 10 + 8(−0.951) = 2.39 | 10 + 8(0.309) = 12.47 | (2, 12) |
+| 2 | 234° | 10 + 8(−0.588) = 5.30 | 10 + 8(−0.809) = 3.53 | (5, 4) |
+| 3 | 306° | 10 + 8(0.588) = 14.70 | 10 + 8(−0.809) = 3.53 | (15, 4) |
+| 4 | 378° = 18° | 10 + 8(0.951) = 17.61 | 10 + 8(0.309) = 12.47 | (18, 12) |
+
+Then five line calls: $(10,18)\to(2,12)$, $(2,12)\to(5,4)$, $(5,4)\to(15,4)$, $(15,4)\to(18,12)$, and $(18,12)\to(10,18)$, the one `% n` adds to close the shape.
+
+## Seeing the pentagon
+<!-- bite: eee6f95b-6d3c-475d-bffb-c8a146ded0ab -->
+
+$\theta_0 = 90°$ puts one vertex on top and makes the bottom side flat. **Check the rounding by symmetry:** the shape is a mirror image about $x = 10$, so the rounded vertices must be too. $2$ and $18$ are both 8 from 10; $5$ and $15$ are both 5 from 10. If one side had rounded differently, you would have made a slip.
+
+![A regular pentagon on a pixel grid, centred at (10, 10) with radius 8, first vertex straight up. The five rounded vertices (10,18), (2,12), (5,4), (15,4) and (18,12) are outlined in orange and joined by five blue Bresenham lines; the bottom side is flat.](images/pentagon-from-lines.svg)
+
 ## Dashed (styled) lines
 <!-- bite: 0809b9f1-87b2-47cb-8295-733e949db7df -->
 
@@ -109,6 +159,30 @@ The same 14-pixel line. The orange number above each pixel is its position in th
 
 ![A 14-pixel horizontal line with on = 4 and off = 3. Above each pixel is k mod 7: 0 1 2 3 4 5 6 0 1 2 3 4 5 6. Pixels 0 to 3 and 7 to 10 are drawn in blue; 4 to 6 and 11 to 13 are left empty.](images/dashed-line-4-3.svg)
 
+## Dashes worked: a sloped line, (0, 0) to (11, 4)
+<!-- bite: 138f39a0-b677-426b-85c2-33a4a5b917fe -->
+
+**Knowns:** $(0, 0)$ to $(11, 4)$, on $= 3$, off $= 2$. **Unknowns:** Bresenham's pixels, $k \bmod 5$ for each, which are drawn.
+
+**Step 1, the pixels.** $dx = 11$, $dy = 4$, $p_0 = 8 - 11 = -3$, updates $+8$ or $-14$. The 12 pixels are $(0,0)$ $(1,0)$ $(2,1)$ $(3,1)$ $(4,1)$ $(5,2)$ $(6,2)$ $(7,3)$ $(8,3)$ $(9,3)$ $(10,4)$ $(11,4)$.
+
+**Step 2, the pattern.** It repeats every $3 + 2 = 5$ pixels. Number the pixels $k = 0, 1, \dots, 11$ in the order they are drawn and keep those with $k \bmod 5 < 3$:
+
+| $k$ | 0–2 | 3–4 | 5–7 | 8–9 | 10–11 |
+|---|---|---|---|---|---|
+| $k \bmod 5$ | 0 1 2 | 3 4 | 0 1 2 | 3 4 | 0 1 |
+| | on | off | on | off | on |
+| Pixels | (0,0) (1,0) (2,1) | (3,1) (4,1) | (5,2) (6,2) (7,3) | (8,3) (9,3) | (10,4) (11,4) |
+
+## Seeing the sloped dashes
+<!-- bite: 07f8a7ea-08c5-4c3b-b7f8-17da4155a7fa -->
+
+**$k$ counts pixels along the line, not $x$.** On this gentle line the two happen to match, because there is one pixel per column. On a steep line there is one pixel per row, so counting $x$ would put the dashes in the wrong place. Count the list Bresenham gives you.
+
+A dash of 3 pixels also looks a little longer on a slope than on a flat line, because a diagonal step is $\sqrt{2} \approx 1.41$ pixels long, not 1.
+
+![A dashed line from (0,0) to (11,4) with on = 3 and off = 2. Each of Bresenham's 12 pixels carries its k mod 5: 0 1 2 3 4 0 1 2 3 4 0 1. Pixels with 0, 1 or 2 are drawn in blue; pixels with 3 or 4, at (3,1), (4,1), (8,3) and (9,3), are skipped.](images/dashed-sloped-0-0-to-11-4.svg)
+
 ## Common pitfalls
 <!-- bite: abf01d3f-2f53-44c9-9cd4-5716c42d5438 -->
 
@@ -116,6 +190,9 @@ The same 14-pixel line. The orange number above each pixel is its position in th
 2. **Forgetting to close the polygon.** The last vertex joins back to the first; that is what `% n` does.
 3. **Drawing vertices before rounding.** Round each vertex to whole pixels first, then pass it to the line function.
 4. **Not saying where the dash pattern restarts** on a rectangle: at each corner, or carried on around it.
+5. **Leaving out the constant $dx\,b$** when the line doesn't start at the origin. Check $F$ on the start and end points: both must give 0.
+6. **Cutting vertices down instead of rounding.** `int(17.61)` gives 17, but the nearest pixel is 18. Round, then check the symmetry. Also make sure your calculator is in degrees when you use 72° or 60°.
+7. **Counting dash positions by $x$.** Count pixels in the order the line function draws them; on a steep line $x$ hardly changes.
 
 ## Check your understanding
 <!-- bite: 617ea04c-8f5e-4fca-9f59-e8d4ef7a2650 -->
@@ -175,6 +252,51 @@ Try each one before you open the answer.
 
    </details>
 
+6. <!-- q: gap id="fbb7774a" answers="0;3" -->
+   The midpoint algorithm draws (1, 2) to (7, 5), with F(x, y) = dy·x − dx·y + dx·b. Fill in the gaps. At the first midpoint, M = (2, 2.5), F(M) = ___, so the next pixel is (2, ___).
+
+   <details><summary>Answer</summary>
+
+   dx = 6, dy = 3, and b = 2 − ½(1) = 1.5, so dx·b = 9 and F(x, y) = 3x − 6y + 9. F(2, 2.5) = 6 − 15 + 9 = 0. That is 0 or more (the line passes exactly through M), so take the upper pixel: (2, 3).
+
+   </details>
+
+7. <!-- q: gap id="93112601" answers="-5|−5;-1|−1;3" -->
+   The midpoint algorithm draws (0, 0) to (9, 2). Fill in the gaps. d₀ = ___, d₁ = ___, d₂ = ___.
+
+   <details><summary>Answer</summary>
+
+   dx = 9, dy = 2. d₀ = 2dy − dx = 4 − 9 = −5. Negative, so lower pixel and add 2dy = 4: d₁ = −1. Negative again, add 4: d₂ = 3.
+
+   </details>
+
+8. <!-- q: gap id="d8163759" answers="27;27" -->
+   A regular octagon has centre (20, 20), radius 10 and θ₀ = 0°. Fill in the gaps. Vertex i = 1, rounded to whole pixels, is (___, ___).
+
+   <details><summary>Answer</summary>
+
+   The angle step is 360°/8 = 45°, so vertex 1 is at 45°. x = 20 + 10 cos 45° = 20 + 7.07 = 27.07, and y = 20 + 10 sin 45° = 27.07. Both round to 27: (27, 27).
+
+   </details>
+
+9. <!-- q: grid id="db560655" cols="8" rows="3" answer="0,0 1,0 3,1 4,1 6,2 7,2" line="0,0 7,2" axes="true" -->
+   The line (0, 0) to (7, 2) is drawn dashed with on = 2, off = 1. Light the pixels that are drawn.
+
+   <details><summary>Answer</summary>
+
+   (0,0) (1,0) (3,1) (4,1) (6,2) (7,2). Bresenham gives (0,0) (1,0) (2,1) (3,1) (4,1) (5,1) (6,2) (7,2), with p₀ = 4 − 7 = −3. The pattern repeats every 3 pixels and keeps k mod 3 < 2, so k = 2 and k = 5, at (2,1) and (5,1), are skipped.
+
+   </details>
+
+10. <!-- q: exact id="6a8af807" answer="14" -->
+    A line of 20 pixels is drawn dashed with on = 5, off = 3. How many pixels are drawn?
+
+    <details><summary>Answer</summary>
+
+    14. The pattern repeats every 8 pixels. k = 0–4 and 8–12 are two full dashes of 5; k = 16–19 is a third dash cut short at 4 pixels. 5 + 5 + 4 = 14.
+
+    </details>
+
 ## Practice: independent tasks
 <!-- bite: 21eb6801-a109-4cef-b222-a536a1c83080 -->
 
@@ -199,6 +321,8 @@ You can explain the midpoint test, compare the three line algorithms, and build 
 ## About this lesson
 <!-- bite: 9fadddd7-b798-4a48-a876-64377889f489 -->
 
-**Level:** Intermediate. **Covers:** The midpoint line algorithm and how it matches Bresenham, a comparison of the three line algorithms, polygons and regular $n$-gons from the line function, and dashed lines.
+**Level:** Intermediate. **Covers:** The midpoint line algorithm and how it matches Bresenham, worked with $F(M)$ at every step; a comparison of the three line algorithms; polygons and regular $n$-gons from the line function (a hexagon and a pentagon worked); and dashed lines, flat and sloped.
 
 Part 5 of 6 on line drawing and antialiasing, in Part 1 of the course.
+
+**Checked:** the three extra worked examples (midpoint, pentagon, sloped dashes) are asserted step by step before their pictures are drawn by `scripts/diagrams/cg_more_examples.py`, which also checks that $2F(M)$ equals Bresenham's $p$ at every step. The quiz answers were checked with the same code.

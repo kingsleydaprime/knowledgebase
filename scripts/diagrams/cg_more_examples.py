@@ -13,8 +13,10 @@ import sys
 from fractions import Fraction
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from svgkit import GRID, INK, PIX, TRUE, Svg  # noqa: E402
-from computer_graphics import ORANGE, OUT, PixelGrid, bresenham, bresenham_with_p, dda_points, half_up  # noqa: E402
+import math  # noqa: E402
+from svgkit import ACCENT, GRID, INK, PIX, TRUE, Svg  # noqa: E402
+from computer_graphics import (ORANGE, OUT, PixelGrid, bresenham, bresenham_trace, bresenham_with_p,  # noqa: E402
+                               dda_points, half_up, outline)
 
 
 def fmt(v):
@@ -219,8 +221,107 @@ def bresenham_lesson_06():
                      [5, 3, 1, -1, 11, 9, 7], offset=(1, 1))
 
 
+def minus(v):
+    """A number as the lesson writes it: a real minus sign, halves as .5."""
+    t = str(v) if float(v) == int(v) else f'{float(v):.1f}'
+    return t.replace('-', '−')
+
+
+def midpoint_with_f(x0, y0, x1, y1, want_pts, want_f, name, cols, rows, cell, offset=(0, 0)):
+    """The midpoint algorithm for a gentle line, with F(M) worked out at every midpoint.
+    Asserts F(M) at each step and that d = 2F(M) is Bresenham's p at every step."""
+    dx, dy = x1 - x0, y1 - y0
+    c = dx * y0 - dy * x0                       # dx * b, with b = y0 - m x0
+    F = lambda x, y: dy * x - dx * y + c
+    pts, ps, moved = bresenham_trace(x0, y0, x1, y1)
+    mids = [(x + 1, y + Fraction(1, 2)) for x, y in pts[:-1]]
+    fs = [F(*m) for m in mids]
+    assert pts == want_pts, pts
+    assert fs == want_f, fs
+    assert [2 * f for f in fs] == ps, (fs, ps)  # d = 2F(M) is exactly Bresenham's p
+    ox, oy = offset
+    left = 60
+    s = Svg(left + cols * cell + 30, 15 + rows * cell + 80,
+            f'The midpoint algorithm from ({x0},{y0}) to ({x1},{y1}). Green dots: the midpoint M between the two '
+            'candidates at each step. F(M) = ' + ', '.join(minus(f) for f in fs) +
+            '. Negative: the line passes below M, so the lower pixel. Zero or more: the upper pixel')
+    g = PixelGrid(s, cols, rows, cell, left=left, top=15)
+    g.draw()
+    for i, (x, y) in enumerate(pts):
+        g.pixel(x - ox, y - oy)
+        if i > 0 and moved[i - 1]:
+            outline(g, x - ox, y - oy)
+    g.true_line(x0 - ox, y0 - oy, x1 - ox, y1 - oy)
+    for (mx, my), f in zip(mids, fs):
+        s.circle(g.px(mx - ox), g.py(float(my) - oy), 4.5, ACCENT)
+    yy = g.top + rows * cell + 36
+    s.text(left - 8, yy, 'F(M)', 11, INK, 'end', 'bold')
+    for (mx, _), f in zip(mids, fs):
+        s.text(g.px(mx - ox), yy, minus(f), 11, ORANGE if f >= 0 else INK, weight='bold')
+    s.text(s.w / 2, s.h - 10, 'Orange outline: F(M) ≥ 0, so y moved up. Green: the midpoints tested.', 11)
+    s.save(name, OUT)
+
+
+def polygon_picture(n, xc, yc, r, theta0, want, name, size, cell, title):
+    """A regular n-gon: vertices on a circle, rounded, joined by Bresenham lines (asserted)."""
+    verts = [(half_up(xc + r * math.cos(math.radians(theta0 + i * 360 / n))),
+              half_up(yc + r * math.sin(math.radians(theta0 + i * 360 / n)))) for i in range(n)]
+    assert verts == want, verts
+    s = Svg(60 + size * cell + 20, 15 + size * cell + 50, title)
+    g = PixelGrid(s, size, size, cell, left=40, top=15)
+    g.draw(label_every=2)
+    lit = set()
+    for i in range(n):
+        lit |= set(bresenham(*verts[i], *verts[(i + 1) % n]))
+    for x, y in lit:
+        g.pixel(x, y)
+    for x, y in verts:
+        outline(g, x, y)
+    s.circle(g.px(xc), g.py(yc), 4, ACCENT)
+    s.text(s.w / 2, s.h - 10, f'Orange: the {n} rounded vertices. Green: the centre. Blue: one Bresenham line per side.', 11)
+    s.save(name, OUT)
+
+
+def dashed_sloped(x0, y0, x1, y1, on, off, want_kept, name, cols, rows, cell):
+    """A dashed line that isn't horizontal: count Bresenham's pixels along the line, not x."""
+    pts = bresenham(x0, y0, x1, y1)
+    kept = [p for k, p in enumerate(pts) if k % (on + off) < on]
+    assert kept == want_kept, kept
+    s = Svg(45 + cols * cell + 30, 15 + rows * cell + 55,
+            f'A dashed line from ({x0},{y0}) to ({x1},{y1}) with on = {on}, off = {off}. Each of Bresenham’s '
+            f'{len(pts)} pixels is numbered k mod {on + off}; positions below {on} are drawn, the rest are skipped')
+    g = PixelGrid(s, cols, rows, cell, left=45, top=15)
+    g.draw()
+    for k, (x, y) in enumerate(pts):
+        drawn = (x, y) in kept
+        if drawn:
+            g.pixel(x, y)
+        else:
+            outline(g, x, y, GRID)
+        s.text(g.px(x), g.py(y) + 4, str(k % (on + off)), 11, '#ffffff' if drawn else INK, weight='bold')
+    s.text(s.w / 2, s.h - 10, f'Blue: drawn (k mod {on + off} < {on}). Grey outline: skipped. The number is k mod {on + off}.', 11)
+    s.save(name, OUT)
+
+
+def midpoint_lesson_07():
+    # Example 1: the midpoint test worked with F(M) itself, on a line that doesn't start at the origin
+    midpoint_with_f(2, 1, 9, 4, [(2, 1), (3, 1), (4, 2), (5, 2), (6, 3), (7, 3), (8, 4), (9, 4)],
+                    [Fraction(-1, 2), Fraction(5, 2), Fraction(-3, 2), Fraction(3, 2), Fraction(-5, 2),
+                     Fraction(1, 2), Fraction(-7, 2)],
+                    'midpoint-2-1-to-9-4.svg', 10, 6, 34)
+    # Example 2: a regular pentagon pointing up (theta0 = 90 degrees)
+    polygon_picture(5, 10, 10, 8, 90, [(10, 18), (2, 12), (5, 4), (15, 4), (18, 12)], 'pentagon-from-lines.svg',
+                    21, 16, 'A regular pentagon centred at (10, 10) with radius 8 and the first vertex straight up: '
+                            'five vertices 72 degrees apart, rounded to (10,18), (2,12), (5,4), (15,4), (18,12), '
+                            'joined by five Bresenham lines')
+    # Example 3: dashes along a sloped line follow the pixels, not x
+    dashed_sloped(0, 0, 11, 4, 3, 2, [(0, 0), (1, 0), (2, 1), (5, 2), (6, 2), (7, 3), (10, 4), (11, 4)],
+                  'dashed-sloped-0-0-to-11-4.svg', 12, 5, 34)
+
+
 if __name__ == '__main__':
     dda_lesson_03()
     drift_lesson_04()
     bresenham_lesson_05()
     bresenham_lesson_06()
+    midpoint_lesson_07()
