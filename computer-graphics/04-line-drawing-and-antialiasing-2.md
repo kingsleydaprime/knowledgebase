@@ -90,6 +90,8 @@ Every drift question is worked the same way:
 
 For our line: $0.57 - 4/7 = -1/700$ per step. Times 3,836 steps gives $-5.48$, so the line ends about 5 rows too low. The next four examples use the same four steps on different cases.
 
+**Which way is "too high"?** This lesson draws $y$ going **up**, like a maths graph, so a positive $y$ drift means the line ends above the true end. Many screens put $(0, 0)$ at the **top-left** with $y$ counting **down** (see [[computer-graphics/02-graphics-systems-and-display-hardware|lesson 02]]). There the same $+2$ means 2 rows further down the screen. The number doesn't change, only which way it points. So read the sign as "past the true end in the $+y$ direction", then check which way $+y$ points on your screen.
+
 ## Drift example 2: rounded up, (0, 0) to (600, 400)
 <!-- bite: 988640d5-fbf4-44ea-abb5-b30deecf40fa -->
 
@@ -311,6 +313,20 @@ Try each one before you open the answer.
     <details><summary>Answer</summary>
 
     4 decimals. With 0.67 the error per step is 1/300, so 1920 × 1/300 = 6.4 pixels. With 0.667 it is 1/3000, so 0.64 pixels, still over half. With 0.6667 it is 1/30000, so 0.064 pixels, which is under half.
+
+    </details>
+
+11. <!-- q: mcq id="7c3e95b1" -->
+    A screen puts (0, 0) at the top-left, with y counting down. DDA draws (0, 0) to (900, 600). Steps = 900 and the exact y increment 600/900 = 2/3 is stored as 0.67. Where does the last pixel appear on the screen, compared with the true end (900, 600)?
+
+    - [ ] 3 rows higher on the screen
+    - [x] 3 rows lower on the screen
+    - [ ] 6 rows lower on the screen
+    - [ ] Exactly on the true end
+
+    <details><summary>Answer</summary>
+
+    3 rows lower. The error per step is 0.67 − 2/3 = +1/300, and 900 × 1/300 = +3, so the last pixel is (900, 603). On this screen y counts down, so +3 in y is 3 rows further down the screen, not up.
 
     </details>
 
