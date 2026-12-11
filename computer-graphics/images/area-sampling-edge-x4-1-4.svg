@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 240" width="860" height="240" role="img">
+<title>Area sampling: the shape below the edge y = x/4 + 1/4 covers 3/8, 5/8 and 7/8 of three pixels. Each piece is a trapezoid; its area is the average of its two side heights. On the right, each pixel shaded by its coverage: 96, 159, 223 out of 255</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="50.0" width="120.0" height="120.0" fill="#ffffff" stroke="#cbd2d9" stroke-width="1.5" fill-opacity="1"/>
+<path d="M40,170 L40,140.0 L160,110.0 L160,170 Z" stroke="#3b82f6" stroke-width="1" fill="rgba(59,130,246,0.35)"/>
+<text x="100.0" y="192.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(0, 0)</text>
+<text x="100.0" y="158.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3/8</text>
+<rect x="160.0" y="50.0" width="120.0" height="120.0" fill="#ffffff" stroke="#cbd2d9" stroke-width="1.5" fill-opacity="1"/>
+<path d="M160,170 L160,110.0 L280,80.0 L280,170 Z" stroke="#3b82f6" stroke-width="1" fill="rgba(59,130,246,0.35)"/>
+<text x="220.0" y="192.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(1, 0)</text>
+<text x="220.0" y="158.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5/8</text>
+<rect x="280.0" y="50.0" width="120.0" height="120.0" fill="#ffffff" stroke="#cbd2d9" stroke-width="1.5" fill-opacity="1"/>
+<path d="M280,170 L280,80.0 L400,50.0 L400,170 Z" stroke="#3b82f6" stroke-width="1" fill="rgba(59,130,246,0.35)"/>
+<text x="340.0" y="192.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(2, 0)</text>
+<text x="340.0" y="158.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">7/8</text>
+<line x1="40.0" y1="140.0" x2="400.0" y2="50.0" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="40.0" cy="140.0" r="4" fill="#dc2626" stroke="none"/>
+<text x="50.0" y="132.0" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.25</text>
+<circle cx="160.0" cy="110.0" r="4" fill="#dc2626" stroke="none"/>
+<text x="170.0" y="102.0" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.5</text>
+<circle cx="280.0" cy="80.0" r="4" fill="#dc2626" stroke="none"/>
+<text x="290.0" y="72.0" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.75</text>
+<circle cx="400.0" cy="50.0" r="4" fill="#dc2626" stroke="none"/>
+<text x="390.0" y="42.0" font-size="11" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="220.0" y="22.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Coverage = (left + right height) ÷ 2</text>
+<rect x="460.0" y="80.0" width="60.0" height="60.0" fill="rgba(31,41,51,0.375)" stroke="#cbd2d9" stroke-width="1.5" fill-opacity="1"/>
+<text x="490.0" y="115.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">96</text>
+<rect x="520.0" y="80.0" width="60.0" height="60.0" fill="rgba(31,41,51,0.625)" stroke="#cbd2d9" stroke-width="1.5" fill-opacity="1"/>
+<text x="550.0" y="115.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">159</text>
+<rect x="580.0" y="80.0" width="60.0" height="60.0" fill="rgba(31,41,51,0.875)" stroke="#cbd2d9" stroke-width="1.5" fill-opacity="1"/>
+<text x="610.0" y="115.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">223</text>
+<text x="550.0" y="60.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Shade = coverage × 255</text>
+<text x="430.0" y="225.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Red: the edge, with its height at each pixel boundary. Blue: the part of each pixel inside the shape.</text>
+</svg>

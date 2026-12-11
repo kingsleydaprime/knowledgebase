@@ -319,9 +319,141 @@ def midpoint_lesson_07():
                   'dashed-sloped-0-0-to-11-4.svg', 12, 5, 34)
 
 
+def shade(cv):
+    """A pixel's fill for coverage cv (0 to 1): the ink colour at that strength."""
+    return INK if cv >= 1 else f'rgba(31,41,51,{float(cv):.3f})'
+
+
+def edge_area(a, b, px, py, n=2400):
+    """Exact-enough area of pixel (px, py) lying below the edge y = a x + b (midpoint rule, fine steps)."""
+    return sum(min(max(a * (px + (i + 0.5) / n) + b - py, 0), 1) for i in range(n)) / n
+
+
+def area_sampling_edge():
+    """Example 1: shape below y = x/4 + 1/4 over pixels x = 0..2 of row 0. Each piece is a trapezoid:
+    area = (left height + right height) / 2 x width."""
+    a, b = Fraction(1, 4), Fraction(1, 4)
+    h = [a * x + b for x in range(4)]                       # edge height at x = 0, 1, 2, 3
+    assert h == [Fraction(1, 4), Fraction(1, 2), Fraction(3, 4), Fraction(1)]
+    cov = [(h[x] + h[x + 1]) / 2 for x in range(3)]
+    assert cov == [Fraction(3, 8), Fraction(5, 8), Fraction(7, 8)]
+    assert all(abs(edge_area(float(a), float(b), x, 0) - float(cov[x])) < 1e-6 for x in range(3))
+    levels = [half_up(255 * c) for c in cov]
+    assert levels == [96, 159, 223], levels
+    c = 120
+    s = Svg(2 * (3 * c) + 140, 240, 'Area sampling: the shape below the edge y = x/4 + 1/4 covers 3/8, 5/8 and 7/8 '
+                                    'of three pixels. Each piece is a trapezoid; its area is the average of its two '
+                                    'side heights. On the right, each pixel shaded by its coverage: 96, 159, 223 out of 255')
+    ox, oy = 40, 170
+    for x in range(3):
+        s.rect(ox + x * c, oy - c, c, c, '#ffffff', GRID, 1.5)
+        s.path(f'M{ox + x * c},{oy} L{ox + x * c},{oy - float(h[x]) * c} L{ox + (x + 1) * c},{oy - float(h[x + 1]) * c} '
+               f'L{ox + (x + 1) * c},{oy} Z', PIX, 1, fill='rgba(59,130,246,0.35)')
+        s.text(ox + (x + 0.5) * c, oy + 22, f'({x}, 0)', 11)
+        s.text(ox + (x + 0.5) * c, oy - 12, f'{cov[x].numerator}/{cov[x].denominator}', 14, INK, weight='bold')
+    s.line(ox, oy - float(h[0]) * c, ox + 3 * c, oy - float(h[3]) * c, TRUE, 2.5)
+    for x in range(4):
+        s.circle(ox + x * c, oy - float(h[x]) * c, 4, TRUE)
+        s.text(ox + x * c + (10 if x < 3 else -10), oy - float(h[x]) * c - 8, fmt(h[x]), 11, TRUE,
+               'start' if x < 3 else 'end', 'bold')
+    s.text(ox + 1.5 * c, 22, 'Coverage = (left + right height) ÷ 2', 12, weight='bold')
+    rx = ox + 3 * c + 60
+    for x in range(3):
+        s.rect(rx + x * 60, oy - 90, 60, 60, shade(cov[x]), GRID, 1.5)
+        s.text(rx + x * 60 + 30, oy - 55, str(levels[x]), 13, '#ffffff' if cov[x] > 0.5 else INK, weight='bold')
+    s.text(rx + 90, oy - 110, 'Shade = coverage × 255', 12, weight='bold')
+    s.text(s.w / 2, 225, 'Red: the edge, with its height at each pixel boundary. Blue: the part of each pixel inside the shape.', 11)
+    s.save('area-sampling-edge-x4-1-4.svg', OUT)
+
+
+def supersampling_9():
+    """Example 2: 9 samples per pixel (3 x 3 at 1/6, 1/2, 5/6) under the edge y = x/2 + 1/5,
+    compared with the exact area. A sample counts when it is strictly below the edge (no ties here)."""
+    a, b = Fraction(1, 2), Fraction(1, 5)
+    offs = (Fraction(1, 6), Fraction(1, 2), Fraction(5, 6))
+    for px in range(3):
+        for py in range(2):
+            for i in offs:
+                for j in offs:
+                    assert py + j != a * (px + i) + b    # no sample sits exactly on the edge
+    counts = {(px, py): sum(py + j < a * (px + i) + b for i in offs for j in offs) for px in range(3) for py in range(2)}
+    assert counts == {(0, 0): 4, (1, 0): 8, (2, 0): 9, (0, 1): 0, (1, 1): 0, (2, 1): 4}, counts
+    exact = {k: round(edge_area(0.5, 0.2, *k), 2) for k in counts}
+    assert exact == {(0, 0): 0.45, (1, 0): 0.91, (2, 0): 1.0, (0, 1): 0.0, (1, 1): 0.04, (2, 1): 0.45}, exact
+    c = 96
+    s = Svg(2 * (3 * c) + 120, 330, 'Supersampling with 9 samples per pixel under the edge y = x/2 + 1/5. Left: the '
+                                    'samples, blue where inside. Right: each pixel shaded by count/9, with the exact '
+                                    'area beside it. Pixel (1,1) has a sliver of 0.04 that no sample hits')
+    for k, title in enumerate(('9 samples per pixel', 'count/9 (exact area)')):
+        ox, oy = 30 + k * (3 * c + 60), 240
+        for (px, py), n in counts.items():
+            s.rect(ox + px * c, oy - (py + 1) * c, c, c, '#ffffff' if k == 0 else shade(Fraction(n, 9)), GRID, 1)
+            if k == 0:
+                for i in offs:
+                    for j in offs:
+                        hit = py + j < a * (px + i) + b
+                        s.circle(ox + float(px + i) * c, oy - float(py + j) * c, 5, PIX if hit else '#ffffff', INK)
+            else:
+                col = '#ffffff' if n >= 5 else INK
+                s.text(ox + (px + 0.5) * c, oy - (py + 0.5) * c, f'{n}/9', 14, col, weight='bold')
+                s.text(ox + (px + 0.5) * c, oy - (py + 0.5) * c + 18, f'({exact[(px, py)]:g})', 11, col)
+        if k == 0:
+            s.line(ox, oy - 0.2 * c, ox + 3 * c, oy - 1.7 * c, TRUE, 2.2)
+        s.text(ox + 1.5 * c, 30, title, 12, weight='bold')
+    s.text(s.w / 2, 280, 'Blue dots: samples below the red edge (inside the shape).', 11)
+    s.text(s.w / 2, 300, 'Counts are close to the exact areas, but a sliver thinner than the sample spacing can be missed.', 11)
+    s.save('supersampling-9-samples.svg', OUT)
+
+
+def wu_line(x0, y0, x1, y1):
+    """Wu's split for a gentle line: in each column the exact y sits between two pixel rows;
+    the lower pixel gets 1 - frac(y), the upper gets frac(y)."""
+    m = Fraction(y1 - y0, x1 - x0)
+    out = []
+    for x in range(x0, x1 + 1):
+        y = y0 + m * (x - x0)
+        low = math.floor(y)
+        f = y - low
+        out.append((x, y, [(low, 1 - f)] + ([(low + 1, f)] if f else [])))
+    return out
+
+
+def wu_picture():
+    """Example 3: Wu's line from (0, 0) to (5, 2)."""
+    cols = wu_line(0, 0, 5, 2)
+    table = [(x, y, [(r, int(w * 100)) for r, w in parts]) for x, y, parts in cols]
+    assert table == [(0, 0, [(0, 100)]), (1, Fraction(2, 5), [(0, 60), (1, 40)]),
+                     (2, Fraction(4, 5), [(0, 20), (1, 80)]), (3, Fraction(6, 5), [(1, 80), (2, 20)]),
+                     (4, Fraction(8, 5), [(1, 40), (2, 60)]), (5, 2, [(2, 100)])], table
+    assert all(sum(w for _, w in parts) == 1 for _, _, parts in cols)   # every column adds to 100%
+    cell = 56
+    s = Svg(60 + 6 * cell + 30, 15 + 3 * cell + 70,
+            'Wu’s line from (0,0) to (5,2): in each column the exact y lies between two pixels, and they share the '
+            'intensity by closeness. Column 1: y = 0.4, so 60% to (1,0) and 40% to (1,1). Every column adds to 100%')
+    g = PixelGrid(s, 6, 3, cell, left=50, top=15)
+    g.draw()
+    for x, y, parts in cols:
+        for r, w in parts:
+            g.pixel(x, r, shade(w))
+            above = r > y                       # the upper pixel: the line passes below its centre
+            s.text(g.px(x), g.py(r) + (-12 if above else 21), f'{int(w * 100)}%', 12, '#ffffff' if w > 0.5 else INK, weight='bold')
+        s.circle(g.px(x), g.top + (g.rows - float(y) - 0.5) * cell, 4, TRUE)
+    g.true_line(0, 0, 5, 2)
+    s.text(s.w / 2, s.h - 30, 'Red: the exact line, a dot at each column’s exact y.', 11)
+    s.text(s.w / 2, s.h - 10, 'Each pair of pixels splits 100% by how close the line passes to each.', 11)
+    s.save('wu-0-0-to-5-2.svg', OUT)
+
+
+def antialiasing_lesson_08():
+    area_sampling_edge()
+    supersampling_9()
+    wu_picture()
+
+
 if __name__ == '__main__':
     dda_lesson_03()
     drift_lesson_04()
     bresenham_lesson_05()
     bresenham_lesson_06()
     midpoint_lesson_07()
+    antialiasing_lesson_08()
