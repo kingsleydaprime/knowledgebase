@@ -1,0 +1,49 @@
+<svg role="img" width="1057pt" height="142pt"
+ viewBox="0.00 0.00 1057.00 142.00" xmlns="http://www.w3.org/2000/svg">
+<title>every response carries the security headers; a preflight is answered by CORS before anything can refuse it; and signup, login and refresh share a per-address token bucket (burst 10, then one every 6 seconds) keyed by the real connection, or only our own proxy last X-Forwarded-For entry</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 124.16)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-124.16 1039.35,-124.16 1039.35,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M315.6,-106.16C315.6,-106.16 12,-106.16 12,-106.16 6,-106.16 0,-100.16 0,-94.16 0,-94.16 0,-81.08 0,-81.08 0,-75.08 6,-69.08 12,-69.08 12,-69.08 315.6,-69.08 315.6,-69.08 321.6,-69.08 327.6,-75.08 327.6,-81.08 327.6,-81.08 327.6,-94.16 327.6,-94.16 327.6,-100.16 321.6,-106.16 315.6,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="163.8" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">every response</text>
+<text xml:space="preserve" text-anchor="middle" x="163.8" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">nosniff, DENY framing, CSP default&#45;src none, HSTS</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M250.35,-37.08C250.35,-37.08 77.25,-37.08 77.25,-37.08 71.25,-37.08 65.25,-31.08 65.25,-25.08 65.25,-25.08 65.25,-12 65.25,-12 65.25,-6 71.25,0 77.25,0 77.25,0 250.35,0 250.35,0 256.35,0 262.35,-6 262.35,-12 262.35,-12 262.35,-25.08 262.35,-25.08 262.35,-31.08 256.35,-37.08 250.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="163.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">/v2/docs only</text>
+<text xml:space="preserve" text-anchor="middle" x="163.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">its own looser CSP, overriding</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M163.8,-68.64C163.8,-61.88 163.8,-54.02 163.8,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="166.6,-47.08 163.8,-39.08 161,-47.08 166.6,-47.08"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M589.23,-106.16C589.23,-106.16 364.38,-106.16 364.38,-106.16 358.38,-106.16 352.38,-100.16 352.38,-94.16 352.38,-94.16 352.38,-81.08 352.38,-81.08 352.38,-75.08 358.38,-69.08 364.38,-69.08 364.38,-69.08 589.23,-69.08 589.23,-69.08 595.23,-69.08 601.23,-75.08 601.23,-81.08 601.23,-81.08 601.23,-94.16 601.23,-94.16 601.23,-100.16 595.23,-106.16 589.23,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="476.8" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">browser preflight OPTIONS</text>
+<text xml:space="preserve" text-anchor="middle" x="476.8" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">CORS answers before any login check</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M625.23,-37.08C625.23,-37.08 328.38,-37.08 328.38,-37.08 322.38,-37.08 316.38,-31.08 316.38,-25.08 316.38,-25.08 316.38,-12 316.38,-12 316.38,-6 322.38,0 328.38,0 328.38,0 625.23,0 625.23,0 631.23,0 637.23,-6 637.23,-12 637.23,-12 637.23,-25.08 637.23,-25.08 637.23,-31.08 631.23,-37.08 625.23,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="476.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">unknown origin</text>
+<text xml:space="preserve" text-anchor="middle" x="476.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no access&#45;control&#45;allow&#45;origin: the browser refuses</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M476.8,-68.64C476.8,-61.88 476.8,-54.02 476.8,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="479.6,-47.08 476.8,-39.08 474,-47.08 479.6,-47.08"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M938.47,-106.16C938.47,-106.16 745.12,-106.16 745.12,-106.16 739.12,-106.16 733.12,-100.16 733.12,-94.16 733.12,-94.16 733.12,-81.08 733.12,-81.08 733.12,-75.08 739.12,-69.08 745.12,-69.08 745.12,-69.08 938.47,-69.08 938.47,-69.08 944.47,-69.08 950.47,-75.08 950.47,-81.08 950.47,-81.08 950.47,-94.16 950.47,-94.16 950.47,-100.16 944.47,-106.16 938.47,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="841.8" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">token bucket per client address</text>
+<text xml:space="preserve" text-anchor="middle" x="841.8" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">burst 10, refill one per 6 seconds</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1009.35,-37.08C1009.35,-37.08 674.25,-37.08 674.25,-37.08 668.25,-37.08 662.25,-31.08 662.25,-25.08 662.25,-25.08 662.25,-12 662.25,-12 662.25,-6 668.25,0 674.25,0 674.25,0 1009.35,0 1009.35,0 1015.35,0 1021.35,-6 1021.35,-12 1021.35,-12 1021.35,-25.08 1021.35,-25.08 1021.35,-31.08 1015.35,-37.08 1009.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="841.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the address</text>
+<text xml:space="preserve" text-anchor="middle" x="841.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the connection, or our proxy&#39;s last X&#45;Forwarded&#45;For entry</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M841.8,-68.64C841.8,-61.88 841.8,-54.02 841.8,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="844.6,-47.08 841.8,-39.08 839,-47.08 844.6,-47.08"/>
+</g>
+</g>
+</svg>

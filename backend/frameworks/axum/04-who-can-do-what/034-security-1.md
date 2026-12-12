@@ -4,14 +4,14 @@ id: 2db551d6-4ef3-4579-927b-3495d56456b9
 
 # Security 1: Headers, CORS and Rate Limits
 
-**Web security, for an API, means assuming every request might come from someone trying to cause harm, and making each kind of harm either impossible or expensive.** Lessons 6, 8, 12 and 13 already closed the big ones: bad input, SQL injection, stolen passwords and reading other people's data. This lesson closes the rest of the common list: the headers browsers use to protect people, CORS, password guessing, trusting the wrong IP address, and files uploaded by strangers. In Axum, most of these are Tower layers from `tower-http`, plus two small pieces of our own.
+[[backend/frameworks/axum/04-who-can-do-what/029-authentication-1|Authentication 1]] made each password guess slow, and [[backend/frameworks/axum/04-who-can-do-what/033-authorization-2|Authorization 2]] checked roles and ownership — yet nothing stops a million guesses, any website can try calling the API from a visitor's browser, no response carries the headers browsers use to protect people, and behind a proxy every client looks like the same address. Which of those holes do headers, CORS and a rate limit actually close — and which do they only appear to?
 
 ## Before you start
 <!-- bite: bf2427bb-655e-47f6-ae53-52b213f0bd7a -->
 
 You should have:
 
-1. Finished [[backend/frameworks/axum/04-who-can-do-what/032-authorization-1|lesson 13]], so roles and ownership are enforced and `cargo test` passes.
+1. Finished [[backend/frameworks/axum/04-who-can-do-what/033-authorization-2|Authorization 2]], so roles and ownership are enforced and `cargo test` passes.
 2. Read [[backend/08-cross-cutting/05-security-headers-and-cors-1/index|Security Headers and CORS]] and [[backend/03-api-engineering/06-rate-limiting-1/index|Rate Limiting]] if you want the ideas first. Not required.
 
 After this lesson you will be able to:
@@ -20,7 +20,13 @@ After this lesson you will be able to:
 2. Configure CORS, and say what it does and doesn't protect.
 3. Rate-limit the routes that check passwords, with a token bucket per client.
 4. Find a client's real address, without trusting what the client says.
-5. Accept file uploads safely: size, real type, name and folder.
+
+## What web security for an API is
+<!-- bite: b408ee32-3bd7-41f5-9bcc-1f0e79e42438 -->
+
+**Web security, for an API, means assuming every request might come from someone trying to cause harm, and making each kind of harm either impossible or expensive.** Bad input, SQL injection, stolen passwords and reading other people's data are already closed by earlier lessons. This part closes the rest of the common list at the edge: the headers browsers use to protect people, CORS, password guessing, and trusting the wrong IP address. In Axum, most of these are Tower layers from `tower-http`, plus two small pieces of our own.
+
+This is part 1 of 2. Here the edge defences go on. [[backend/frameworks/axum/04-who-can-do-what/035-security-2|Security 2]] accepts dish photos safely and ends with the boring things that matter.
 
 ## What to install
 <!-- bite: a8cca210-da4d-47d7-a501-be5ff83f3980 -->
@@ -37,7 +43,7 @@ Three new tower-http features: `set-header` (add headers to every response), `co
 
 Four holes, each one used on real APIs every day:
 
-1. **Nothing stops someone trying a million passwords.** Lesson 12 made each guess slow, but slow times a million is still doable, and every guess costs us 19 MiB of memory.
+1. **Nothing stops someone trying a million passwords.** [[backend/frameworks/axum/04-who-can-do-what/029-authentication-1|Authentication 1]] made each guess slow, but slow times a million is still doable, and every guess costs us 19 MiB of memory.
 2. **Responses don't carry the headers** that tell a browser not to guess file types, not to show our pages inside someone else's, and to use HTTPS.
 3. **Any website can try to call us** from a visitor's browser. Today the browser blocks it, by accident, because we never said who's allowed. When the phone team builds a web app, we'll need to say.
 4. **The kitchen wants photos of each dish.** That means accepting files from people, and files are where attacks like to hide.
@@ -61,7 +67,8 @@ A sign on the counter says "no photos of the kitchen, no reselling our food unde
 5. **Rate limiting**: This is capping how many requests one client may make in a period.
 6. **Token bucket**: This is a rate-limiting method: each client has a bucket of tokens that refills at a steady rate; each request takes one; an empty bucket means wait.
 7. **Reverse proxy**: This is a server in front of ours (nginx, Caddy, a cloud load balancer) that receives requests and passes them on. To us, every request then seems to come from the proxy.
-8. **Magic bytes**: These are the first few bytes of a file, which say what kind of file it really is, whatever its name says.
+
+(Magic bytes belong to [[backend/frameworks/axum/04-who-can-do-what/035-security-2|Security 2]], where uploads are checked by them.)
 
 ## Step 1: security headers
 <!-- bite: c3baf3e3-cf4c-4204-a21b-455fe5f1ccf8 -->
@@ -147,7 +154,7 @@ pub fn cors(config: &HttpConfig) -> CorsLayer {
 ```
 
 1. **`allow_origin(AllowOrigin::list(...))`**: exactly the web apps we run, from `ALLOWED_ORIGINS`. Never `*` together with credentials, and never "echo back whatever origin asked", which is `*` with extra steps.
-2. **`allow_headers`**: the request headers a page may send, including `Authorization` for the token and lesson 15's `Idempotency-Key`.
+2. **`allow_headers`**: the request headers a page may send, including `Authorization` for the token and [[backend/frameworks/axum/04-who-can-do-what/036-idempotency-1|Idempotency 1]]'s `Idempotency-Key`.
 3. **`expose_headers`**: response headers a page may *read*. By default a page can only see a few, so `Location`, our request id and `Retry-After` must be listed.
 4. **`max_age(1 hour)`**: the browser may remember a preflight's answer, instead of asking before every request.
 
@@ -243,8 +250,8 @@ struct Bucket {
 2. **Refilling is worked out, not timed.** There's no background task adding tokens. Each time an address is seen, the bucket is topped up by "time since last seen ÷ `per`", up to `burst`. One subtraction per request.
 3. **`buckets.entry(ip).or_insert(...)`**: the bucket for this address, made full if it's new.
 4. **The map can't grow forever.** Every new address adds an entry; an attacker with many addresses could fill memory. Past 10,000 entries, buckets that have refilled are dropped: a full bucket and no bucket mean the same thing.
-5. **It takes `now` as an argument**, the clock idea from lesson 5 again, so the test can step time forward without waiting.
-6. **`std::sync::Mutex` is right**: the lock is held for a few arithmetic steps and never across an `.await` (lesson 2).
+5. **It takes `now` as an argument**, the clock idea from [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|State and Dependency Injection]] again, so the test can step time forward without waiting.
+6. **`std::sync::Mutex` is right**: the lock is held for a few arithmetic steps and never across an `.await` ([[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|Routing and Extractors]]).
 
 The middleware:
 
@@ -271,7 +278,7 @@ pub async fn rate_limit(State(limiter): State<RateLimiter>, req: Request, next: 
 }
 ```
 
-`Retry-After` tells a well-behaved client exactly when to try again. lesson 7's `write_problems` keeps headers set further in, so it survives the problem being written.
+`Retry-After` tells a well-behaved client exactly when to try again. [[backend/frameworks/axum/02-the-core-backend/009-errors-1|Errors 1]]'s `write_problems` keeps headers set further in, so it survives the problem being written.
 
 The auth router puts it on the three routes that check something guessable:
 
@@ -299,7 +306,7 @@ and in `main`:
     let login_limiter = RateLimiter::new(10, Duration::from_secs(6), http.behind_proxy);
 ```
 
-**This limit is per copy of the app**, because the buckets are in memory. Three copies behind a load balancer give an attacker three buckets. That's still a good first defence. A shared limit across copies needs a shared store, like Redis (lesson 19).
+**This limit is per copy of the app**, because the buckets are in memory. Three copies behind a load balancer give an attacker three buckets. That's still a good first defence. A shared limit across copies needs a shared store, like Redis ([[backend/frameworks/axum/05-what-real-products-need/049-caching-2|Caching 2]]).
 
 ## Step 4: who is the client, really?
 <!-- bite: d003426c-9ef3-48f0-9b00-938cc5e1c287 -->
@@ -314,7 +321,7 @@ Running on its own, the address that connected is the client's. `main` keeps it,
     axum::serve(listener, app).with_graceful_shutdown(shutdown_signal()).await?;
 ```
 
-But in production, Mama Put will sit behind a **reverse proxy** (lesson 38). Then every request "comes from" the proxy, every customer shares one bucket, and the first attacker locks everyone out. Proxies solve this by adding a header, `X-Forwarded-For`, listing the address they saw.
+But in production, Mama Put will sit behind a **reverse proxy** ([[backend/frameworks/axum/08-production/093-production-config-and-docker-3|Production Config and Docker 3]]). Then every request "comes from" the proxy, every customer shares one bucket, and the first attacker locks everyone out. Proxies solve this by adding a header, `X-Forwarded-For`, listing the address they saw.
 
 The trap: **anyone can send `X-Forwarded-For`**. A client can write `X-Forwarded-For: 1.2.3.4` itself, and if we believed it, every guess could claim a new address and get a fresh bucket. `src/http/client_ip.rs`:
 
@@ -358,11 +365,151 @@ Ten tries, then refused. The made-up addresses bought nothing.
 
 ### Size limits and timeouts, once more
 
-Lesson 1's ten-second timeout and lesson 6's 16 KB body limit are security too: they cap what one slow or greedy client can hold. One gap remains from lesson 1: `axum::serve` has no timeout for a client that sends its headers *very* slowly (a **slowloris** attack, holding thousands of connections open for almost nothing). In production, the reverse proxy closes that gap, which is one more reason to have one.
+[[backend/frameworks/axum/02-the-core-backend/002-what-axum-is-and-a-first-server|Your First Axum Server]]'s ten-second timeout and [[backend/frameworks/axum/02-the-core-backend/008-validation-2|Input Validation 2]]'s 16 KB body limit are security too: they cap what one slow or greedy client can hold. One gap remains from [[backend/frameworks/axum/02-the-core-backend/002-what-axum-is-and-a-first-server|Your First Axum Server]]: `axum::serve` has no timeout for a client that sends its headers *very* slowly (a **slowloris** attack, holding thousands of connections open for almost nothing). In production, the reverse proxy closes that gap, which is one more reason to have one.
 
-**Next:** [[backend/frameworks/axum/04-who-can-do-what/035-security-2|Security 2: Limits, Uploads and the Boring Things]].
+## Seeing the edge defended
+<!-- bite: ce3d3c71-067c-4144-836e-462db850fcb0 -->
+
+Every answer leaves with its headers. A browser asks permission before asking anything real, and only Mama's own origins are told yes. And a program hammering the login route finds its bucket empty after ten tries, whatever address it claims.
+
+![Every response carries the security headers; a preflight is answered by CORS before anything can refuse it; and signup, login and refresh share a per-address token bucket (burst 10, then one every 6 seconds) keyed by the real connection, or only our own proxy last X-Forwarded-For entry)](../../../images/ax-security-edge.svg)
+
+## The Rust in this lesson
+<!-- bite: c9ea7ef8-c5a9-4446-9419-96b16dc09cba -->
+
+1. **`SetResponseHeaderLayer::if_not_present` and `::overriding`**: add a header to every response, unless set already, or always.
+2. **A function that takes a `Router` and returns it with layers on**, instead of naming a complicated layer type.
+3. **`CorsLayer` and `AllowOrigin::list`**.
+4. **`Arc<Mutex<HashMap<IpAddr, Bucket>>>`** and **`HashMap::entry(...).or_insert(...)`**: shared state, and "get, or put in and get".
+5. **`HashMap::retain`**: drop entries that fail a test.
+6. **`std::time::Instant` arithmetic**: `duration_since`, `as_secs_f64`, `Duration::mul_f64`.
+7. **`into_make_service_with_connect_info::<SocketAddr>()`** and the **`ConnectInfo`** extension.
+8. **`HeaderMap::get_all`**: every value of a header that can appear more than once.
+9. **`Iterator::last`**: the final item.
+
+(Slice patterns, `Multipart`, `tokio::fs` and `ServeDir` are [[backend/frameworks/axum/04-who-can-do-what/035-security-2|Security 2]]'s list.)
+
+## Your project so far
+<!-- bite: 91c3e916-9e0e-4fcf-9a0b-7422ac454cd3 -->
+
+```text
+mama-put/
+├── .env                   ← + ALLOWED_ORIGINS
+├── Cargo.toml             ← tower-http + set-header, cors, fs; axum + multipart
+└── src/
+    ├── main.rs            ← HttpConfig, the login limiter; serve with connect info
+    ├── lib.rs             ← AppState.http, .login_limiter; CORS early; docs CSP; security_headers
+    ├── http/
+    │   ├── security.rs    ← HttpConfig, security_headers, docs_headers, cors
+    │   ├── rate_limit.rs  ← RateLimiter (token bucket per address), rate_limit middleware; 1 test
+    │   └── client_ip.rs   ← ClientIp: the connection, or our proxy's last X-Forwarded-For entry
+    └── auth/handlers.rs   ← signup, login, refresh behind the limiter
+```
+
+Only the new or changed files are shown. Dish photos are [[backend/frameworks/axum/04-who-can-do-what/035-security-2|Security 2]]'s tree.
+
+## Common mistakes
+<!-- bite: c3bae270-4f23-405d-82a5-9939fd56367f -->
+
+1. **Thinking CORS protects the API.** It protects visitors' browsers. `curl` doesn't care.
+2. **`Access-Control-Allow-Origin: *`, or echoing back any origin.** Every website's pages can read your API with your visitors' browsers.
+3. **CORS inside the auth layer.** Preflights carry no token, get a 401, and the browser never sends the real request.
+4. **No limit on login.** Slow hashes, multiplied by a million guesses.
+5. **Trusting `X-Forwarded-For` from anyone.** Every guess claims a new address.
+6. **A rate limiter whose map grows forever.** It becomes the memory attack it was meant to stop.
+
+(Upload mistakes are [[backend/frameworks/axum/04-who-can-do-what/035-security-2|Security 2]]'s.)
+
+## Check your understanding
+<!-- bite: 11589e04-117a-4919-8035-ab1ac5f9473a -->
+
+Try each one before you open the answer. (The upload questions are [[backend/frameworks/axum/04-who-can-do-what/035-security-2|Security 2]]'s quiz now.)
+
+1. <!-- q: open id="854432f6" -->
+   Why can an API use `Content-Security-Policy: default-src 'none'` when most websites can't?
+
+   <details><summary>Answer</summary>
+
+   Because an API only sends JSON, never pages that need scripts, styles or images. Forbidding everything costs nothing, and it means that if a bug ever put someone's text into a response as HTML, there'd be nothing it could load or run.
+
+   </details>
+
+2. <!-- q: mcq id="e032da03" -->
+   Who does CORS protect, and from what?
+
+   - [ ] The API, from `curl` scripts calling it directly
+   - [x] People visiting other websites, from a page using their browser — and whatever it is logged into — to read our responses
+   - [ ] The API, from a browser sending requests without a token
+
+   <details><summary>Answer</summary>
+
+   Visitors. CORS is enforced by browsers, so it stops a page on another origin reading our responses through someone's browser. It doesn't protect the API, because `curl`, scripts and servers ignore it completely — the login and the policy do that job.
+
+   </details>
+
+3. <!-- q: open id="022d72a2" -->
+   Why does the CORS layer sit before anything that can refuse a request?
+
+   <details><summary>Answer</summary>
+
+   Because a browser's preflight `OPTIONS` request carries no token. If the login check ran first, the preflight would get a 401, and the browser would never send the real request.
+
+   </details>
+
+4. <!-- q: open id="2c98bf49" -->
+   In the token bucket, how are tokens added back, and why is there no background task?
+
+   <details><summary>Answer</summary>
+
+   Each time an address is seen, its bucket is topped up by the time since it was last seen, divided by the refill interval, up to the burst size. Working it out on demand means one sum per request and nothing running in between.
+
+   </details>
+
+5. <!-- q: open id="bd6d43da" -->
+   Why does the rate limiter's map drop full buckets once it's large?
+
+   <details><summary>Answer</summary>
+
+   Because every new address adds an entry, so an attacker with many addresses could fill memory. A bucket that has refilled to full behaves exactly like no bucket at all, so it can be dropped safely.
+
+   </details>
+
+6. <!-- q: open id="fdaf7cb1" -->
+   A client sends `X-Forwarded-For: 1.2.3.4`. What does Mama Put do with it, with and without `BEHIND_PROXY`?
+
+   <details><summary>Answer</summary>
+
+   Without `BEHIND_PROXY`, it's ignored; the connection's address is used. With it, only the last entry counts, the one our proxy added; anything the client wrote comes before it and is ignored.
+
+   </details>
+
+## Practice
+<!-- bite: f51090ea-52a1-48e7-a438-0452a9a4a115 -->
+
+1. Add `Permissions-Policy: camera=(), microphone=(), geolocation=()` to the security headers. Why does an API bother?
+2. Rate-limit `POST /v2/orders` per *user* instead of per address: ten orders a minute. Where does the key come from, and why is per-user better here?
+3. Serve Scalar's script yourself: download a pinned version, serve it from `/v2/docs/scalar.js`, and tighten the docs page's CSP to `script-src 'self'`. (Step 1 named the supply-chain risk this removes.)
+
+**Done when** every response carries the security headers (the docs page with its own policy), CORS lets only `ALLOWED_ORIGINS` read responses and answers preflights before any auth, signup, login and refresh are rate-limited per real client address, `X-Forwarded-For` is only believed behind our proxy, and `cargo test` passes. (Photo uploads are [[backend/frameworks/axum/04-who-can-do-what/035-security-2|Security 2]].)
+
+## Before moving on
+<!-- bite: e966a2a4-2554-40ed-b6a9-72da6aa00a3a -->
+
+The edge now defends itself: browsers are told how to protect visitors, only Mama's own web apps may call the API from a browser, password guessing is slowed to uselessness, and a faked address buys nothing. One dangerous input is still accepted with none of this care: a file, uploaded by a stranger, that will be served back from our own domain. Next, dish photos — checked by their bytes, renamed by us, and served so a browser cannot run them.
+
+**Next:** [[backend/frameworks/axum/04-who-can-do-what/035-security-2|Security 2]]. Dish photos uploaded safely, and the boring things that matter.
+
+## Related
+<!-- bite: 38667952-1adf-46b8-be6d-d7a6fb4624d0 -->
+
+- [[backend/frameworks/axum/04-who-can-do-what/033-authorization-2|Previous: Authorization 2]]
+- [[backend/frameworks/axum/04-who-can-do-what/035-security-2|Next: Security 2]]
+- [[backend/08-cross-cutting/05-security-headers-and-cors-1/index|Security Headers and CORS]] — the ideas, across languages
+- [[backend/03-api-engineering/06-rate-limiting-1/index|Rate Limiting]] — token buckets, windows, and shared limits
 
 ## About this lesson
 <!-- bite: efeecef0-c333-4e94-b9b9-54f3ead49d3e -->
 
-Part 1 of 2 of the old lesson *Security*, split on 2026-12-10 without re-checking the content. Its quiz, practice and project tree are in [[backend/frameworks/axum/04-who-can-do-what/035-security-2|Security 2: Limits, Uploads and the Boring Things]] until it is brought to the standard.
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, "What web security for an API is" bite, picture, tagged quiz split from part 2, stale "lesson N" mentions now named links, `**Next:**` in Before moving on, About corrected) without running the code again.
+- **Level:** Advanced. Lesson 34, part 1 of 2 on security, in [[backend/frameworks/axum/index|Axum]]. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8 and tower-http 0.7. Covers `nosniff`, `X-Frame-Options`, a strict CSP, `Referrer-Policy` and HSTS with `SetResponseHeaderLayer` (`if_not_present` for the API, `overriding` for the docs page), the unpinned CDN script's supply-chain risk, CORS with an origin list from the environment placed before any refusal and what CORS does and doesn't protect, a token-bucket rate limiter per address with on-demand refill and a bounded map, `429` with `Retry-After` on the guessable routes, finding the client's address from `ConnectInfo` and trusting only our proxy's last `X-Forwarded-For` entry, and slowloris and why a proxy helps.
+- **Written:** split from the old lesson *Security* on 2026-12-10 into 2 parts; this is part 1. Brought to the standard on 2026-12-12. Later part: [[backend/frameworks/axum/04-who-can-do-what/035-security-2|Security 2: Limits, Uploads and the Boring Things]].

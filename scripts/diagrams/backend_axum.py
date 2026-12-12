@@ -956,6 +956,210 @@ def openapi_docs():
       types -> doc; paths -> doc; doc -> test;''', rankdir='TB')
 
 
+# ---------------------------------------------------------------- 029 authentication 1
+
+def password_hashing():
+    settings = (19456, 2, 1)                                        # m=19 MiB, t=2 passes, p=1 lane (OWASP minimum)
+    assert settings == (19 * 1024, 2, 1)
+    salts = [b'salt-one-16bytes', b'salt-two-16bytes']              # a fresh random salt per hash
+    phcs = ['$argon2id$v=19$m=%d,t=%d,p=%d$%s...$hash' % (settings[0], settings[1], settings[2], s) for s in salts]
+    assert phcs[0] != phcs[1] and all(p.startswith('$argon2id$v=19$m=19456,t=2,p=1$') for p in phcs)
+    assert phcs[0].split('$')[4] != phcs[1].split('$')[4]           # the salt field differs, so the hashes differ
+    graph('password-hash', 'a password is hashed with argon2id (19 MiB, 2 passes, 1 lane) and a fresh random salt, '
+          'on spawn_blocking threads off the async workers, and only the PHC string is stored; verifying reads the '
+          'settings back out of that string, and a missing account checks a dummy hash so it takes as long as a wrong password', f'''
+      pw [label="password\\nnever stored"];
+      hash [label="argon2id: 19 MiB, 2 passes, 1 lane\\nfresh random salt every time"];
+      phc [label="PHC string stored\\n$argon2id$v=19$m=19456,t=2,p=1$salt$hash"];
+      block [label="spawn_blocking\\no async worker held"];
+      dummy [label="no such email?\\nverify against DUMMY_HASH anyway: same time, same answer"];
+      pw -> hash -> phc; block -> hash; dummy -> phc;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 030 authentication 2
+
+def refresh_rotation():
+    # the store, modelled: token_hash -> {user, used, revoked}
+    tokens = {'t1': {'user': 1, 'used': False, 'revoked': False},
+              't2': {'user': 1, 'used': False, 'revoked': False}}
+
+    def refresh(t):
+        row = tokens.get(t)
+        if row and not row['used'] and not row['revoked']:
+            row['used'] = True
+            return 'new pair (old token now used)'
+        if row and row['used']:
+            for r in tokens.values():
+                r['revoked'] = True
+            return 'refresh-reused: every session ended'
+        return 'invalid refresh token'
+
+    assert refresh('t1') == 'new pair (old token now used)'        # Ada's phone rotates once
+    assert tokens['t2']['revoked'] is False
+    assert refresh('t1') == 'refresh-reused: every session ended'  # a copy comes back: somebody has it
+    assert tokens['t2']['revoked'] is True                         # so the new pair dies too
+    assert refresh('t2') == 'invalid refresh token'
+    graph('refresh-rotation', 'login issues a 15-minute access token plus a stored, hashed refresh token; each refresh '
+          'marks the old token used in one guarded UPDATE and issues a new pair, so a used token coming back means a '
+          'copy exists and every session for the account is revoked', f'''
+      login [label="log in\\naccess token (15 min) + refresh token (only its hash stored)"];
+      use [label="refresh: one guarded UPDATE\\nused_at IS NULL and not revoked and not expired"];
+      pair [label="new pair\\nold refresh token is now used"];
+      reused [label="a used token comes back\\nrevoke every session for that account"];
+      login -> use -> pair; use -> reused [label="replay"];''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 031 authentication 3
+
+def auth_extractor():
+    def place(version, token):
+        if version == 'v2' and token is None:
+            return (401, None, 'handler never runs')
+        if version == 'v2':
+            return (201, 1, 'order belongs to the logged-in customer')
+        return (201, None, 'v1: anyone may order, no customer')
+
+    assert place('v2', None) == (401, None, 'handler never runs')
+    assert place('v2', 'Bearer ok') == (201, 1, 'order belongs to the logged-in customer')
+    assert place('v1', None) == (201, None, 'v1: anyone may order, no customer')
+    graph('auth-extractor', 'the AuthUser extractor runs before the handler: no valid Bearer token is a 401 and the '
+          'handler never runs, while the version Customer type makes that same handler take AuthUser for v2 and the '
+          'never-refusing Anyone for v1', f'''
+      req [label="request with Authorization: Bearer access token?"];
+      ex [label="AuthUser extractor\\nchecks the token with Keys alone, no database trip"];
+      no [label="401 unauthenticated\\nhandler never runs"];
+      handler [label="handler runs\\nthe user exists only as its AuthUser argument"];
+      v1 [label="v1 Customer = Anyone\\nnever refuses: order with no customer"];
+      v2 [label="v2 Customer = AuthUser\\nno token, no order"];
+      req -> ex; ex -> no; ex -> handler; handler -> v1; handler -> v2;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 032 authorization 1
+
+def policy_table():
+    def allows(role, action, owner, uid):
+        staff = role in ('staff', 'admin')
+        owns = owner == uid
+        if action in ('MenuWrite', 'OrderListAll', 'OrderUpdateStatus'):
+            return staff
+        if action == 'OrderRead':
+            return staff or owns
+        return role == 'admin'                                     # UserChangeRole
+
+    cells = [(r, a, allows(r, a, 99, 1)) for r in ('customer', 'staff', 'admin')
+             for a in ('MenuWrite', 'OrderRead', 'OrderListAll', 'OrderUpdateStatus', 'UserChangeRole')]
+    assert [c for r, a, c in cells if r == 'customer'] == [False] * 5
+    assert allows('staff', 'MenuWrite', 99, 2) and not allows('staff', 'UserChangeRole', 99, 2)
+    assert allows('admin', 'UserChangeRole', 99, 3)
+    assert allows('customer', 'OrderRead', 1, 1) and not allows('customer', 'OrderRead', 99, 1)
+    assert not allows('customer', 'OrderListAll', 1, 1)            # owning an order is not being the kitchen
+    graph('policy-table', 'the policy is one match over roles, actions and owner, tested cell by cell; the Can extractor '
+          'runs AuthUser first (401), then the policy (403), so the handler runs only for a permitted caller, and each '
+          'version fills Kitchen differently: v1 the staff key, v2 Can', f'''
+      table [label="policy table\\ncustomer / staff / admin x five actions"];
+      allows [label="allows(who, action, owner)\\none match, refuted by the table test if a cell changes"];
+      can [label="Can<P> extractor\\nAuthUser first (401), then allows (403)"];
+      handler [label="handler runs"];
+      v1 [label="v1 Kitchen<P> = StaffKeyHeader\\nignores P: the shared key did everything"];
+      v2 [label="v2 Kitchen<P> = Can<P>\\na different permission per route"];
+      table -> allows -> can -> handler; handler -> v1; handler -> v2;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 033 authorization 2
+
+def order_ownership():
+    def get_order(who_role, who_id, owner):
+        if who_role in ('staff', 'admin') or owner == who_id:
+            return 200
+        return 404                                                 # someone else's order: not found, not forbidden
+
+    assert get_order('customer', 1, 1) == 200 and get_order('customer', 2, 1) == 404
+    assert get_order('staff', 3, 1) == 200
+
+    def listed(who_role, who_id, orders):
+        return orders if who_role in ('staff', 'admin') else [o for o in orders if o[1] == who_id]
+
+    orders = [(6, 1), (7, 2)]
+    assert listed('customer', 1, orders) == [(6, 1)] and len(listed('admin', 3, orders)) == 2
+
+    def change_role(admin_id, target_id):
+        return 409 if admin_id == target_id else 200               # own-role; the new role waits for the next refresh
+
+    assert change_role(3, 3) == 409 and change_role(3, 2) == 200
+    graph('order-ownership', 'object-level checks run in the service after the order loads: Ada reads order 6, Bayo gets '
+          '404 for it (not 403), the list scopes by customer_id in SQL, and an admin changing a role still cannot change '
+          'their own (409 own-role)', f'''
+      get [label="GET one order\\nservice asks allows(who, OrderRead, order.customer_id)"];
+      ada [label="Ada: her order 6 -> 200"];
+      bayo [label="Bayo: order 6 -> 404 order-not-found\\nnot 403: existence stays hidden"];
+      cook [label="staff or admin: any order -> 200"];
+      list [label="GET list, scoped in SQL\\ncustomer_id = $4 when the caller is a customer"];
+      role [label="PATCH role, admin only\\nchanging your own role -> 409 own-role"];
+      get -> ada; get -> bayo; get -> cook; list -> ada; role -> cook;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 034 security 1
+
+def security_edge():
+    # the token bucket, modelled at one instant: burst 10, one token every 6 seconds
+    tokens, burst, per = 10.0, 10.0, 6.0
+    outcomes = []
+    for _ in range(12):
+        if tokens >= 1.0:
+            tokens -= 1.0
+            outcomes.append(401)                                   # reached the password check, and failed it
+        else:
+            outcomes.append(429)
+    assert outcomes == [401] * 10 + [429, 429]                     # twelve tries, whatever X-Forwarded-For claims
+
+    def client_ip(peer, forwarded, behind_proxy):
+        return forwarded[-1] if behind_proxy and forwarded else peer
+
+    assert client_ip('203.0.113.9', ['1.2.3.4'], False) == '203.0.113.9'   # header ignored completely
+    assert client_ip('10.0.0.2', ['1.2.3.4', '198.51.100.7'], True) == '198.51.100.7'  # only our proxy's last entry
+
+    graph('security-edge', 'every response carries the security headers; a preflight is answered by CORS before anything '
+          'can refuse it; and signup, login and refresh share a per-address token bucket (burst 10, then one every 6 '
+          'seconds) keyed by the real connection, or only our own proxy last X-Forwarded-For entry', f'''
+      resp [label="every response\\nnosniff, DENY framing, CSP default-src none, HSTS"];
+      docs [label="/v2/docs only\\nits own looser CSP, overriding"];
+      pre [label="browser preflight OPTIONS\\nCORS answers before any login check"];
+      evil [label="unknown origin\\nno access-control-allow-origin: the browser refuses"];
+      bucket [label="token bucket per client address\\nburst 10, refill one per 6 seconds"];
+      addr [label="the address\\nthe connection, or our proxy's last X-Forwarded-For entry"];
+      resp -> docs; pre -> evil; bucket -> addr;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 035 security 2
+
+def photo_upload():
+    def sniff(b):
+        if b[:3] == b'\xff\xd8\xff':
+            return 'jpg'
+        if b[:8] == b'\x89PNG\r\n\x1a\n':
+            return 'png'
+        if b[:4] == b'RIFF' and b[8:12] == b'WEBP':
+            return 'webp'
+        return None
+
+    assert sniff(b'\xff\xd8\xff\xe0' + b'\x00' * 20) == 'jpg'
+    assert sniff(b'\x89PNG\r\n\x1a\n' + b'\x00' * 20) == 'png'
+    assert sniff(b'RIFF' + b'\x00' * 4 + b'WEBP' + b'\x00' * 8) == 'webp'
+    assert sniff(b'<html><script>alert(1)</script>') is None       # named sneaky.jpg, claiming image/jpeg: still refused
+    assert sniff(b'not an image at all') is None
+    saved = 'eafaff0845b479a1f33e8d18742a3090' + '.' + sniff(b'\x89PNG\r\n\x1a\n' + b'\x00' * 20)
+    assert '..' not in saved and '/' not in saved and saved.endswith('.png')
+    graph('photo-upload', 'a dish photo is accepted only inside its own size limit, checked by its first bytes (JPEG, '
+          'PNG or WebP magic) whatever its name claims, saved under a random name of ours in our folder, and served '
+          'with the right type, nosniff and the strict CSP', f'''
+      up [label="POST /v2/menu/{id}/photo\\nthis route alone: 2 MB limit"];
+      sniff [label="ImageKind::sniff(bytes)\\nFF D8 FF, PNG magic, or RIFF..WEBP"];
+      no [label="not those bytes -> 415\\nwhatever the name and claimed type say"];
+      save [label="random hex name, our extension\\nour folder, outside the code"];
+      serve [label="ServeDir under /uploads\\nright Content-Type, nosniff, strict CSP"];
+      up -> sniff -> save -> serve; sniff -> no;''', rankdir='TB')
+
+
 if __name__ == '__main__':
     setup()
     four_layers()
@@ -993,4 +1197,11 @@ if __name__ == '__main__':
     sunset()
     utoipa_schemas()
     openapi_docs()
+    password_hashing()
+    refresh_rotation()
+    auth_extractor()
+    policy_table()
+    order_ownership()
+    security_edge()
+    photo_upload()
     print('axum pictures done')

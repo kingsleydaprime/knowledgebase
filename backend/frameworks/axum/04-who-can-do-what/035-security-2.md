@@ -4,7 +4,38 @@ id: f025a9ba-4c18-413c-9abf-17ea444ed2ef
 
 # Security 2: Limits, Uploads and the Boring Things
 
-**This lesson carries on from [[backend/frameworks/axum/04-who-can-do-what/034-security-1|Security 1: Headers, CORS and Rate Limits]].**
+[[backend/frameworks/axum/04-who-can-do-what/034-security-1|Security 1]] defended the edge. Now the kitchen wants a photo of each dish — which means accepting files from strangers, the most dangerous input there is, and serving them back from our own domain. How does a "photo" prove it is one, and how is it kept from ever running as our site?
+
+## Before you start
+<!-- bite: 2df0727b-bba9-46c1-b709-f9f495364b77 -->
+
+You should have:
+
+1. Finished [[backend/frameworks/axum/04-who-can-do-what/034-security-1|Security 1]], so every response carries the security headers, CORS and the login limiter are in, and `cargo test` passes.
+
+After this lesson you will be able to:
+
+1. Accept file uploads safely: a size limit for the route alone, the real type read from the bytes, a name we choose, and a folder of ours.
+2. Serve an upload so a browser can't run it: the right `Content-Type`, `nosniff`, and the strict CSP.
+3. Keep the boring list: dependencies audited, secrets from the environment, errors that don't leak, TLS at the edge, security events logged.
+
+## What a safe upload is
+<!-- bite: 14a1bcbe-1364-4a99-b27e-519fc0ee31a3 -->
+
+**A safe upload is a file accepted on our terms, not the sender's: its size capped for its route alone, its kind read from its own bytes, its name chosen by us, stored in our folder, and served back typed so no browser will execute it.** Every rule there closes a named attack; skip one and the attack it closed walks back in.
+
+This is part 2 of 2 on security. Here dish photos arrive under those five rules, and the lesson ends with the boring things that matter most days.
+
+## Where we stopped
+<!-- bite: ce940aa3-b241-4a62-85c4-8aeda404e51a -->
+
+Headers, CORS and the limiter are in, and a faked client address buys nothing. But the kitchen still cannot show what jollof looks like: `Dish` has no photo, there is nowhere to put one, and the first version of "accept a file" — take its name, its claimed type and its size on trust — is exactly how disguised HTML ends up running on an API's own domain.
+
+## Terms used in this lesson
+<!-- bite: a4d9eb9f-3139-4915-8403-1e0d3d251022 -->
+
+1. **Magic bytes**: These are the first few bytes of a file, which say what kind of file it really is, whatever its name or claimed type says. Every JPEG starts `FF D8 FF`; every PNG starts with the same eight bytes.
+2. **Multipart**: This is the form format browsers and phones use to send files, read one field at a time by Axum's `Multipart` extractor.
 
 ## Step 5: dish photos, uploaded safely
 <!-- bite: 14754b3c-f9af-4796-8a6c-3c75d96fadca -->
@@ -24,7 +55,7 @@ A migration, `0008_dish_photos.sql`:
 ALTER TABLE dishes ADD COLUMN photo text;
 ```
 
-`Dish` gains `photo: Option<String>`, every dish query returns it, `MenuStore` gets a `set_photo`, and v2's `DishV2` gains a `photoUrl` (a new optional field: a safe change, lesson 10). `src/menu/photos.rs` does the rest. What a file really is:
+`Dish` gains `photo: Option<String>`, every dish query returns it, `MenuStore` gets a `set_photo`, and v2's `DishV2` gains a `photoUrl` (a new optional field: a safe change, [[backend/frameworks/axum/03-designing-the-api-properly/024-versioning-1|Versioning 1]]). `src/menu/photos.rs` does the rest. What a file really is:
 
 ```rust
 /// The only kinds of file we accept, told apart by their first bytes.
@@ -62,7 +93,7 @@ Saving, under a name we choose:
     }
 ```
 
-32 random hex characters and *our* extension, from what the bytes really are. A file called `../../../etc/passwd` becomes `eafaff0845b479a1f33e8d18742a3090.png`. **`tokio::fs::write`** writes without blocking a Tokio worker (it uses the blocking pool underneath, as lesson 12's hashing did).
+32 random hex characters and *our* extension, from what the bytes really are. A file called `../../../etc/passwd` becomes `eafaff0845b479a1f33e8d18742a3090.png`. **`tokio::fs::write`** writes without blocking a Tokio worker (it uses the blocking pool underneath, as [[backend/frameworks/axum/04-who-can-do-what/029-authentication-1|Authentication 1]]'s hashing did).
 
 The route, v2 only, because v1's dishes have no photo field:
 
@@ -106,9 +137,9 @@ async fn upload(
 }
 ```
 
-1. **`DefaultBodyLimit::max(...)` on this router** raises the limit for this route only. The global 16 KB from lesson 6 still applies everywhere else: the inner layer is closer to the handler, so it wins. (The extra 64 KB is room for the form's own wrapping around the file.)
+1. **`DefaultBodyLimit::max(...)` on this router** raises the limit for this route only. The global 16 KB from [[backend/frameworks/axum/02-the-core-backend/008-validation-2|Input Validation 2]] still applies everywhere else: the inner layer is closer to the handler, so it wins. (The extra 64 KB is room for the form's own wrapping around the file.)
 2. **`Multipart`** reads the form one field at a time. It's the last argument: like `Json`, it reads the body.
-3. **`Can<MenuWrite>`**: only staff upload. Lesson 13's guard, unchanged.
+3. **`Can<MenuWrite>`**: only staff upload. [[backend/frameworks/axum/04-who-can-do-what/032-authorization-1|Authorization 1]]'s guard, unchanged.
 4. **The dish is checked before the file is written**, so a request for a dish that doesn't exist leaves nothing on disk.
 
 `Photos` is in `AppState`, made in `main` from `UPLOAD_DIR` (default `uploads`, created at start-up with `tokio::fs::create_dir_all`). Add `/uploads` to `.gitignore`. The files are served from that folder, in `app`:
@@ -117,7 +148,7 @@ async fn upload(
         .nest_service("/uploads", ServeDir::new(state.photos.dir()))
 ```
 
-**`ServeDir`** sends files from one folder and nowhere else: it refuses `..` in paths. It sets `Content-Type` from our extension, so a `.png` is always `image/png`, and the security headers from step 1 add `nosniff` and the strict CSP. (In production, photos usually go to object storage, like S3 or Cloudflare R2, served from a separate domain; then a mistake can't touch the API's origin at all. Practice 4.)
+**`ServeDir`** sends files from one folder and nowhere else: it refuses `..` in paths. It sets `Content-Type` from our extension, so a `.png` is always `image/png`, and the security headers from step 1 add `nosniff` and the strict CSP. (In production, photos usually go to object storage, like S3 or Cloudflare R2, served from a separate domain; then a mistake can't touch the API's origin at all. See Practice.)
 
 From a run:
 
@@ -142,109 +173,127 @@ The sneaky file was HTML with a script in it. Had it been stored as it came, und
 
 The upload route is described in the docs too (a `multipart/form-data` body with one `photo` field), so the docs test checks 16.
 
+## Seeing a photo checked by its bytes
+<!-- bite: b1fedabb-12ce-49b1-8c60-8ef79c7c80eb -->
+
+The real PNG goes through and comes back from `/uploads` typed as a PNG, with `nosniff` and the strict CSP on it. The HTML file wearing a `.jpg` name is refused on its first bytes, before its name is ever believed.
+
+![A dish photo is accepted only inside its own size limit, checked by its first bytes (JPEG, PNG or WebP magic) whatever its name claims, saved under a random name of ours in our folder, and served with the right type, nosniff and the strict CSP)](../../../images/ax-photo-upload.svg)
+
 ## Step 6: the boring things that matter
 <!-- bite: 51e7054c-c893-4272-a2d6-ec08b685986c -->
 
 The attacks that actually get most APIs aren't clever. A short list to keep:
 
-1. **Keep dependencies up to date, and check them.** `cargo install cargo-audit`, then `cargo audit` checks every crate in `Cargo.lock` against the RustSec list of known holes. Lesson 39 runs it in CI.
+1. **Keep dependencies up to date, and check them.** `cargo install cargo-audit`, then `cargo audit` checks every crate in `Cargo.lock` against the RustSec list of known holes. [[backend/frameworks/axum/08-production/098-ci-and-deployment-1|CI and Deployment 1]] runs it in CI.
 2. **Secrets come from the environment** (`DATABASE_URL`, `JWT_SECRET`, `STAFF_KEY`), never from the code, never in git, and each one is different in each environment.
-3. **Errors don't leak**: lesson 7's `ApiError::internal`.
-4. **TLS at the edge.** The reverse proxy speaks HTTPS to the world (lesson 38); HSTS makes browsers insist on it.
+3. **Errors don't leak**: [[backend/frameworks/axum/02-the-core-backend/009-errors-1|Errors 1]]'s `ApiError::internal`.
+4. **TLS at the edge.** The reverse proxy speaks HTTPS to the world ([[backend/frameworks/axum/08-production/093-production-config-and-docker-3|Production Config and Docker 3]]); HSTS makes browsers insist on it.
 5. **Log security events** (rate limits, reused refresh tokens, role changes) at `warn` or `info`, with the request id, and look at them.
 
 ## The Rust in this lesson
 <!-- bite: 1c60a803-b728-4ee6-a887-1d7fc8744376 -->
 
-1. **`SetResponseHeaderLayer::if_not_present` and `::overriding`**: add a header to every response, unless set already, or always.
-2. **A function that takes a `Router` and returns it with layers on**, instead of naming a complicated layer type.
-3. **`CorsLayer` and `AllowOrigin::list`**.
-4. **`Arc<Mutex<HashMap<IpAddr, Bucket>>>`** and **`HashMap::entry(...).or_insert(...)`**: shared state, and "get, or put in and get".
-5. **`HashMap::retain`**: drop entries that fail a test.
-6. **`std::time::Instant` arithmetic**: `duration_since`, `as_secs_f64`, `Duration::mul_f64`.
-7. **`into_make_service_with_connect_info::<SocketAddr>()`** and the **`ConnectInfo`** extension.
-8. **`HeaderMap::get_all`**: every value of a header that can appear more than once.
-9. **`Iterator::last`**: the final item.
-10. **Slice patterns**, `[0xFF, 0xD8, 0xFF, ..]` and `[b'R', b'I', b'F', b'F', _, _, _, _, ...]`.
-11. **Byte literals and byte strings**, `b'P'` and `b"RIFF"`.
-12. **`Multipart`**, `next_field`, `name()` and `bytes()`.
-13. **`tokio::fs::write` and `create_dir_all`**, and **`std::io::Error::other`**.
-14. **`ServeDir`** and **`Router::nest_service`**: serve a folder under a path.
+1. **Slice patterns**, `[0xFF, 0xD8, 0xFF, ..]` and `[b'R', b'I', b'F', b'F', _, _, _, _, ...]`.
+2. **Byte literals and byte strings**, `b'P'` and `b"RIFF"`.
+3. **`Multipart`**, `next_field`, `name()` and `bytes()`.
+4. **`tokio::fs::write` and `create_dir_all`**, and **`std::io::Error::other`**.
+5. **`ServeDir`** and **`Router::nest_service`**: serve a folder under a path.
+
+(`SetResponseHeaderLayer`, `CorsLayer`, token-bucket state and `ConnectInfo` are [[backend/frameworks/axum/04-who-can-do-what/034-security-1|Security 1]]'s list.)
 
 ## Your project so far
 <!-- bite: 59218ef8-3a69-4fe7-a4dd-cf01cb0b4d6f -->
 
 ```text
 mama-put/
-├── .env                   ← + ALLOWED_ORIGINS
 ├── .gitignore             ← + /uploads
-├── Cargo.toml             ← tower-http + set-header, cors, fs; axum + multipart
 ├── migrations/
 │   └── 0008_dish_photos.sql
 └── src/
-    ├── main.rs            ← HttpConfig, Photos, the login limiter; serve with connect info
-    ├── lib.rs             ← AppState.http, .photos, .login_limiter; CORS early; docs CSP; /uploads; security_headers
+    ├── main.rs            ← Photos, from UPLOAD_DIR
+    ├── lib.rs             ← AppState.photos; /uploads served
     ├── docs.rs            ← + upload_photo, PhotoUpload; checks 16
-    ├── http/
-    │   ├── security.rs    ← HttpConfig, security_headers, docs_headers, cors
-    │   ├── rate_limit.rs  ← RateLimiter (token bucket per address), rate_limit middleware; 1 test
-    │   └── client_ip.rs   ← ClientIp: the connection, or our proxy's last X-Forwarded-For entry
-    ├── auth/handlers.rs   ← signup, login, refresh behind the limiter
     └── menu/
         ├── photos.rs      ← Photos, ImageKind::sniff, the upload route with its own body limit; 1 test
         ├── store.rs       ← photo in every query; set_photo
         └── versions.rs    ← DishV2.photoUrl
 ```
 
+Only the new or changed files are shown. Headers, CORS and the limiter are [[backend/frameworks/axum/04-who-can-do-what/034-security-1|Security 1]]'s tree.
+
 ## Common mistakes
 <!-- bite: 33fed192-22f2-4c73-9c99-f18d1a101f5a -->
 
-1. **Thinking CORS protects the API.** It protects visitors' browsers. `curl` doesn't care.
-2. **`Access-Control-Allow-Origin: *`, or echoing back any origin.** Every website's pages can read your API with your visitors' browsers.
-3. **CORS inside the auth layer.** Preflights carry no token, get a 401, and the browser never sends the real request.
-4. **No limit on login.** Slow hashes, multiplied by a million guesses.
-5. **Trusting `X-Forwarded-For` from anyone.** Every guess claims a new address.
-6. **Trusting an upload's name or `Content-Type`.** Check the bytes; choose the name.
-7. **Serving uploads from the API's own origin without `nosniff` and a strict CSP.** A disguised HTML file runs as your site.
-8. **One body limit for every route.** Either uploads fail, or every route accepts megabytes.
-9. **A rate limiter whose map grows forever.** It becomes the memory attack it was meant to stop.
+1. **Trusting an upload's name or `Content-Type`.** Check the bytes; choose the name.
+2. **Serving uploads from the API's own origin without `nosniff` and a strict CSP.** A disguised HTML file runs as your site.
+3. **One body limit for every route.** Either uploads fail, or every route accepts megabytes.
+
+(CORS, login-limit and forwarded-address mistakes are [[backend/frameworks/axum/04-who-can-do-what/034-security-1|Security 1]]'s.)
 
 ## Check your understanding
 <!-- bite: 1e7819bc-2407-4b42-a696-aab844d42d30 -->
 
-1. Why can an API use `Content-Security-Policy: default-src 'none'` when most websites can't?
-2. Who does CORS protect, and from what? Why doesn't it protect the API?
-3. Why does the CORS layer sit before anything that can refuse a request?
-4. In the token bucket, how are tokens added back, and why is there no background task?
-5. Why does the rate limiter's map drop full buckets once it's large?
-6. A client sends `X-Forwarded-For: 1.2.3.4`. What does Mama Put do with it, with and without `BEHIND_PROXY`?
-7. Name the five upload rules, and an attack each one stops.
-8. How does the photo route accept 2 MB when lesson 6 limited bodies to 16 KB?
+Try each one before you open the answer. (The header, CORS and rate-limit questions are [[backend/frameworks/axum/04-who-can-do-what/034-security-1|Security 1]]'s quiz now.)
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: open id="60bc5a4b" -->
+   Name the five upload rules, and an attack each one stops.
 
-1. Because an API only sends JSON, never pages that need scripts, styles or images. Forbidding everything costs nothing, and it means that if a bug ever put someone's text into a response as HTML, there'd be nothing it could load or run.
-2. It protects people visiting other websites: it stops a page on another origin from using their browser, and whatever it's logged into, to read our responses. It doesn't protect the API, because CORS is enforced by browsers; `curl`, scripts and servers ignore it.
-3. Because a browser's preflight `OPTIONS` request carries no token. If the login check ran first, the preflight would get a 401, and the browser would never send the real request.
-4. Each time an address is seen, its bucket is topped up by the time since it was last seen, divided by the refill interval, up to the burst size. Working it out on demand means one sum per request and nothing running in between.
-5. Because every new address adds an entry, so an attacker with many addresses could fill memory. A bucket that has refilled to full behaves exactly like no bucket at all, so it can be dropped safely.
-6. Without `BEHIND_PROXY`, it's ignored; the connection's address is used. With it, only the last entry counts, the one our proxy added; anything the client wrote comes before it and is ignored.
-7. A per-route size limit stops huge uploads filling memory or disk; checking the bytes stops an HTML or script file posing as a photo; our own name stops path tricks like `../../etc/passwd` and overwriting files; one folder of ours keeps uploads away from code and config; serving with the right `Content-Type`, `nosniff` and a strict CSP stops a browser running anything that slipped through.
-8. The photo router has its own `DefaultBodyLimit::max(...)` layer. It's closer to the handler than the global 16 KB layer, so it sets the limit that the multipart extractor reads, for that route only.
+   <details><summary>Answer</summary>
 
-</details>
+   A per-route size limit stops huge uploads filling memory or disk; checking the bytes stops an HTML or script file posing as a photo; our own name stops path tricks like `../../etc/passwd` and overwriting files; one folder of ours keeps uploads away from code and config; serving with the right `Content-Type`, `nosniff` and a strict CSP stops a browser running anything that slipped through.
+
+   </details>
+
+2. <!-- q: open id="5c83d618" -->
+   How does the photo route accept 2 MB when [[backend/frameworks/axum/02-the-core-backend/008-validation-2|Input Validation 2]] limited bodies to 16 KB?
+
+   <details><summary>Answer</summary>
+
+   The photo router has its own `DefaultBodyLimit::max(...)` layer. It's closer to the handler than the global 16 KB layer, so it sets the limit that the multipart extractor reads, for that route only.
+
+   </details>
+
+3. <!-- q: mcq id="f62664ce" -->
+   A file arrives named `sneaky.jpg`, claiming `image/jpeg`, whose first bytes are `<html><script>...`. What happens?
+
+   - [ ] It is saved as a JPEG, because the name and type agree
+   - [x] 415 not-an-image: `sniff` reads the bytes, and they are no JPEG, PNG or WebP we take
+   - [ ] It is saved under a random name and served harmlessly
+
+   <details><summary>Answer</summary>
+
+   415 not-an-image. The name and the claimed `Content-Type` are text the client chose; `ImageKind::sniff` looks at the magic bytes, refuses, and nothing is written. Had it been stored as it came, a browser might have run that script on our domain.
+
+   </details>
+
+4. <!-- q: open id="2e1a3cb4" -->
+   A 3 MB upload gets 413 `bad-form`, while the sneaky HTML above gets 415. Which check refuses each one?
+
+   <details><summary>Answer</summary>
+
+   Size first, type second — by different layers. The route's body limit (`MAX_PHOTO_BYTES` plus 64 KB of form wrapping) stops the 3 MB body before the handler reads a field, so the multipart extractor reports payload-too-large. The HTML file is small enough to arrive, reaches the handler, and is refused by `sniff` as not an image we take.
+
+   </details>
+
+5. <!-- q: open id="9a3e9517" -->
+   Why does `upload` look the dish up (`menu.get(id)`) before saving the file?
+
+   <details><summary>Answer</summary>
+
+   So a request for a dish that doesn't exist leaves nothing on disk. The 404 comes first; only a real dish's photo is ever written, so refused uploads can't fill the folder with orphans.
+
+   </details>
 
 ## Practice
 <!-- bite: c87123a5-4030-4e26-b7b6-a17589d4c46b -->
 
-1. Add `Permissions-Policy: camera=(), microphone=(), geolocation=()` to the security headers. Why does an API bother?
-2. Rate-limit `POST /v2/orders` per *user* instead of per address: ten orders a minute. Where does the key come from, and why is per-user better here?
-3. When a dish gets a new photo, delete the old file. What happens if the delete fails, and should the request fail too?
-4. Upload photos to object storage instead of a folder, with the `object_store` crate and a local MinIO, and send `photoUrl` as a link on another domain.
-5. Serve Scalar's script yourself: download a pinned version, serve it from `/v2/docs/scalar.js`, and tighten the docs page's CSP to `script-src 'self'`.
+1. When a dish gets a new photo, delete the old file. What happens if the delete fails, and should the request fail too?
+2. Upload photos to object storage instead of a folder, with the `object_store` crate and a local MinIO, and send `photoUrl` as a link on another domain.
 
-**Done when** every response carries the security headers (the docs page with its own policy), CORS lets only `ALLOWED_ORIGINS` read responses and answers preflights before any auth, signup, login and refresh are rate-limited per real client address, `X-Forwarded-For` is only believed behind our proxy, photos are checked by their bytes, renamed, size-limited on their own route and served with the right type and `nosniff`, and `cargo test` passes.
+(The `Permissions-Policy` header, per-user rate limiting and self-served Scalar script are [[backend/frameworks/axum/04-who-can-do-what/034-security-1|Security 1]]'s practice.)
+
+**Done when** photos are checked by their bytes and refused if they are none of JPEG/PNG/WebP, renamed by us and kept in our folder, size-limited on their own route (2 MB) while every other route keeps 16 KB, checked against a real dish before anything is written, and served with the right type and `nosniff` under the strict CSP — and `cargo test` passes.
 
 ## Before moving on
 <!-- bite: 2e3deef0-aeff-4b16-b197-c23e0e494390 -->
@@ -253,9 +302,12 @@ Mama Put now defends itself against the everyday attacks: browsers are told how 
 
 One problem left, and it isn't an attacker. A customer on a bus taps "order". The request reaches us, we take the plate and save the order, and the answer is lost when the bus goes into a tunnel. The app, hearing nothing, tries again, and Ada has two jollofs and one bill. Next lesson: idempotency, with an `Idempotency-Key`, so a retried request happens exactly once.
 
+**Next:** [[backend/frameworks/axum/04-who-can-do-what/036-idempotency-1|Idempotency 1]]. Keys and the store, so a retried request happens exactly once.
+
 ## Related
 <!-- bite: e11e1315-a72c-45ae-a529-d4d4cbfd83a9 -->
 
+- [[backend/frameworks/axum/04-who-can-do-what/034-security-1|Previous: Security 1]]
 - [[backend/frameworks/axum/04-who-can-do-what/036-idempotency-1|Next: Idempotency]]
 - [[backend/frameworks/net-http/04-who-can-do-what/030-security-1|The same lesson in net/http]] — headers by hand, x/time/rate, and uploads
 - [[backend/08-cross-cutting/05-security-headers-and-cors-1/index|Security Headers and CORS]] — the ideas, across languages
@@ -265,6 +317,6 @@ One problem left, and it isn't an attacker. A customer on a bus taps "order". Th
 ## About this lesson
 <!-- bite: 343b5476-4d42-49d1-b9fa-a36e78a67377 -->
 
-**Level:** Advanced. Lesson 14 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8 and tower-http 0.7. Covers `nosniff`, `X-Frame-Options`, a strict CSP, `Referrer-Policy` and HSTS with `SetResponseHeaderLayer`, a looser CSP for the docs page and the supply-chain risk of an unpinned CDN script, CORS with an origin list from the environment placed before any refusal and what CORS does and doesn't protect, a token-bucket rate limiter per address with on-demand refill and a bounded map, finding the client's address from `ConnectInfo` and trusting only our proxy's last `X-Forwarded-For` entry, slowloris and why a proxy helps, and safe uploads: a per-route `DefaultBodyLimit`, magic-byte checks with slice patterns, random names, one folder, `ServeDir`, and serving with the right type, `nosniff` and a strict CSP.
-
-Split from the old lesson *Security* on 2026-12-10 into 2 parts, without re-checking the content; this is part 2. Earlier parts: [[backend/frameworks/axum/04-who-can-do-what/034-security-1|Security 1: Headers, CORS and Rate Limits]].
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, "What a safe upload is" bite, Before/Where/Terms front matter it lacked, picture, tagged quiz split from part 1, stale "lesson N" mentions now named links, `**Next:**` and Previous hand-offs, About corrected) without running the code again.
+- **Level:** Advanced. Lesson 35, part 2 of 2 on security, in [[backend/frameworks/axum/index|Axum]]. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8 and tower-http 0.7. Covers safe uploads: a per-route `DefaultBodyLimit` (2 MB plus form wrapping, against the global 16 KB), magic-byte checks with slice patterns (`FF D8 FF`, the PNG signature, `RIFF`..`WEBP`) refusing whatever the name and claimed type say, random names of ours in our own folder, the dish checked before anything is written, `Multipart` field reading, serving from `ServeDir` with the right type, `nosniff` and the strict CSP, and the boring list — `cargo audit`, secrets from the environment, internal errors that don't leak, TLS at the edge, and security events logged.
+- **Written:** split from the old lesson *Security* on 2026-12-10 into 2 parts; this is part 2. Brought to the standard on 2026-12-12. Earlier part: [[backend/frameworks/axum/04-who-can-do-what/034-security-1|Security 1: Headers, CORS and Rate Limits]].

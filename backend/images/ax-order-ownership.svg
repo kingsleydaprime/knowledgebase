@@ -1,0 +1,55 @@
+<svg role="img" width="1000pt" height="142pt"
+ viewBox="0.00 0.00 1000.00 142.00" xmlns="http://www.w3.org/2000/svg">
+<title>object-level checks run in the service after the order loads: Ada reads order 6, Bayo gets 404 for it (not 403), the list scopes by customer_id in SQL, and an admin changing a role still cannot change their own (409 own-role)</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 124.16)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-124.16 982.22,-124.16 982.22,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M670.73,-106.16C670.73,-106.16 339.38,-106.16 339.38,-106.16 333.38,-106.16 327.38,-100.16 327.38,-94.16 327.38,-94.16 327.38,-81.08 327.38,-81.08 327.38,-75.08 333.38,-69.08 339.38,-69.08 339.38,-69.08 670.73,-69.08 670.73,-69.08 676.73,-69.08 682.73,-75.08 682.73,-81.08 682.73,-81.08 682.73,-94.16 682.73,-94.16 682.73,-100.16 676.73,-106.16 670.73,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="505.05" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET one order</text>
+<text xml:space="preserve" text-anchor="middle" x="505.05" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">service asks allows(who, OrderRead, order.customer_id)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M284.23,-36.54C284.23,-36.54 147.88,-36.54 147.88,-36.54 141.88,-36.54 135.88,-30.54 135.88,-24.54 135.88,-24.54 135.88,-12.54 135.88,-12.54 135.88,-6.54 141.88,-0.54 147.88,-0.54 147.88,-0.54 284.23,-0.54 284.23,-0.54 290.23,-0.54 296.23,-6.54 296.23,-12.54 296.23,-12.54 296.23,-24.54 296.23,-24.54 296.23,-30.54 290.23,-36.54 284.23,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="216.05" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada: her order 6 &#45;&gt; 200</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M426.84,-68.47C387.92,-59.43 340.8,-48.49 300.99,-39.25"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="301.72,-36.55 293.3,-37.47 300.46,-42.01 301.72,-36.55"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M611.85,-37.08C611.85,-37.08 398.25,-37.08 398.25,-37.08 392.25,-37.08 386.25,-31.08 386.25,-25.08 386.25,-25.08 386.25,-12 386.25,-12 386.25,-6 392.25,0 398.25,0 398.25,0 611.85,0 611.85,0 617.85,0 623.85,-6 623.85,-12 623.85,-12 623.85,-25.08 623.85,-25.08 623.85,-31.08 617.85,-37.08 611.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="505.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo: order 6 &#45;&gt; 404 order&#45;not&#45;found</text>
+<text xml:space="preserve" text-anchor="middle" x="505.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">not 403: existence stays hidden</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M505.05,-68.64C505.05,-61.88 505.05,-54.02 505.05,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="507.85,-47.08 505.05,-39.08 502.25,-47.08 507.85,-47.08"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M886.22,-36.54C886.22,-36.54 701.88,-36.54 701.88,-36.54 695.88,-36.54 689.88,-30.54 689.88,-24.54 689.88,-24.54 689.88,-12.54 689.88,-12.54 689.88,-6.54 695.88,-0.54 701.88,-0.54 701.88,-0.54 886.22,-0.54 886.22,-0.54 892.22,-0.54 898.22,-6.54 898.22,-12.54 898.22,-12.54 898.22,-24.54 898.22,-24.54 898.22,-30.54 892.22,-36.54 886.22,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="794.05" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">staff or admin: any order &#45;&gt; 200</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M583.26,-68.47C622.18,-59.43 669.3,-48.49 709.11,-39.25"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="709.64,-42.01 716.8,-37.47 708.38,-36.55 709.64,-42.01"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M290.1,-106.16C290.1,-106.16 12,-106.16 12,-106.16 6,-106.16 0,-100.16 0,-94.16 0,-94.16 0,-81.08 0,-81.08 0,-75.08 6,-69.08 12,-69.08 12,-69.08 290.1,-69.08 290.1,-69.08 296.1,-69.08 302.1,-75.08 302.1,-81.08 302.1,-81.08 302.1,-94.16 302.1,-94.16 302.1,-100.16 296.1,-106.16 290.1,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="151.05" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET list, scoped in SQL</text>
+<text xml:space="preserve" text-anchor="middle" x="151.05" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">customer_id = $4 when the caller is a customer</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M168.47,-68.64C175.87,-61 184.62,-51.98 192.58,-43.76"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="194.42,-45.88 197.98,-38.19 190.4,-41.99 194.42,-45.88"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M952.22,-106.16C952.22,-106.16 719.88,-106.16 719.88,-106.16 713.88,-106.16 707.88,-100.16 707.88,-94.16 707.88,-94.16 707.88,-81.08 707.88,-81.08 707.88,-75.08 713.88,-69.08 719.88,-69.08 719.88,-69.08 952.22,-69.08 952.22,-69.08 958.22,-69.08 964.22,-75.08 964.22,-81.08 964.22,-81.08 964.22,-94.16 964.22,-94.16 964.22,-100.16 958.22,-106.16 952.22,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="836.05" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PATCH role, admin only</text>
+<text xml:space="preserve" text-anchor="middle" x="836.05" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">changing your own role &#45;&gt; 409 own&#45;role</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M824.79,-68.64C820.2,-61.31 814.81,-52.7 809.84,-44.75"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="812.47,-43.68 805.85,-38.38 807.72,-46.65 812.47,-43.68"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,40 @@
+<svg role="img" width="497pt" height="223pt"
+ viewBox="0.00 0.00 497.00 223.00" xmlns="http://www.w3.org/2000/svg">
+<title>login issues a 15-minute access token plus a stored, hashed refresh token; each refresh marks the old token used in one guarded UPDATE and issues a new pair, so a used token coming back means a copy exists and every session for the account is revoked</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 205.49)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-205.49 478.73,-205.49 478.73,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M393.1,-187.49C393.1,-187.49 43.75,-187.49 43.75,-187.49 37.75,-187.49 31.75,-181.49 31.75,-175.49 31.75,-175.49 31.75,-162.41 31.75,-162.41 31.75,-156.41 37.75,-150.41 43.75,-150.41 43.75,-150.41 393.1,-150.41 393.1,-150.41 399.1,-150.41 405.1,-156.41 405.1,-162.41 405.1,-162.41 405.1,-175.49 405.1,-175.49 405.1,-181.49 399.1,-187.49 393.1,-187.49"/>
+<text xml:space="preserve" text-anchor="middle" x="218.43" y="-170.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">log in</text>
+<text xml:space="preserve" text-anchor="middle" x="218.43" y="-156.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">access token (15 min) + refresh token (only its hash stored)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M364.6,-117.41C364.6,-117.41 72.25,-117.41 72.25,-117.41 66.25,-117.41 60.25,-111.41 60.25,-105.41 60.25,-105.41 60.25,-92.33 60.25,-92.33 60.25,-86.33 66.25,-80.33 72.25,-80.33 72.25,-80.33 364.6,-80.33 364.6,-80.33 370.6,-80.33 376.6,-86.33 376.6,-92.33 376.6,-92.33 376.6,-105.41 376.6,-105.41 376.6,-111.41 370.6,-117.41 364.6,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="218.43" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">refresh: one guarded UPDATE</text>
+<text xml:space="preserve" text-anchor="middle" x="218.43" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">used_at IS NULL and not revoked and not expired</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M218.43,-150.06C218.43,-143.08 218.43,-134.92 218.43,-127.23"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="221.23,-127.39 218.43,-119.39 215.63,-127.39 221.23,-127.39"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M182.85,-37.08C182.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 182.85,0 182.85,0 188.85,0 194.85,-6 194.85,-12 194.85,-12 194.85,-25.08 194.85,-25.08 194.85,-31.08 188.85,-37.08 182.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="97.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">new pair</text>
+<text xml:space="preserve" text-anchor="middle" x="97.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">old refresh token is now used</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M190.36,-79.7C173.26,-68.63 151.24,-54.38 132.93,-42.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="134.84,-40.43 126.61,-38.43 131.8,-45.13 134.84,-40.43"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M448.73,-37.08C448.73,-37.08 232.13,-37.08 232.13,-37.08 226.13,-37.08 220.13,-31.08 220.13,-25.08 220.13,-25.08 220.13,-12 220.13,-12 220.13,-6 226.13,0 232.13,0 232.13,0 448.73,0 448.73,0 454.73,0 460.73,-6 460.73,-12 460.73,-12 460.73,-25.08 460.73,-25.08 460.73,-31.08 454.73,-37.08 448.73,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="340.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a used token comes back</text>
+<text xml:space="preserve" text-anchor="middle" x="340.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">revoke every session for that account</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M246.72,-79.7C263.97,-68.63 286.16,-54.38 304.62,-42.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="305.79,-45.1 311.01,-38.43 302.76,-40.39 305.79,-45.1"/>
+<text xml:space="preserve" text-anchor="middle" x="301.35" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">replay</text>
+</g>
+</g>
+</svg>

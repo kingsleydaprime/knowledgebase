@@ -4,7 +4,39 @@ id: afdb0141-ac2e-4832-a685-9fc3bc4a6893
 
 # Authorization 2: Whose Order Is It?
 
-**This lesson carries on from [[backend/frameworks/axum/04-who-can-do-what/032-authorization-1|Authorization 1: One Policy, Checked at the Door]].**
+[[backend/frameworks/axum/04-who-can-do-what/032-authorization-1|Authorization 1]] checked the caller's role at the door. But Ada is logged in, so she can still read Bayo's order by counting to 7 — the door never asked whose order it is. How does "is this Ada's?" get checked, where does it live, and what should Bayo be told when he asks?
+
+## Before you start
+<!-- bite: 5945eb71-6e34-4c0f-8ddf-66cddfaaca01 -->
+
+You should have:
+
+1. Finished [[backend/frameworks/axum/04-who-can-do-what/032-authorization-1|Authorization 1]], so the policy is one tested function, v2's kitchen routes take `Can<...>`, and `cargo test` passes.
+
+After this lesson you will be able to:
+
+1. Check ownership in the service that demands the actor, and answer 404, not 403, for someone else's order.
+2. Scope a customer's list in SQL, not by filtering in Rust after loading.
+3. Say when an API should answer 401, 403 or 404.
+4. Change roles safely: admin only, never your own, and logged.
+
+## What an object-level check is
+<!-- bite: 5203e29c-c3f3-4b3c-b38a-e75be11d2fa4 -->
+
+**An object-level check decides whether this caller may touch this thing — Ada's order being the thing — so it can only run after the thing is loaded, in the service that loads it.** Route-level checks ([[backend/frameworks/axum/04-who-can-do-what/032-authorization-1|Authorization 1]]'s `Can`) need only the caller; these need the caller *and* the object, so they ask the same one policy function a second question.
+
+This is part 2 of 2 on authorization. Here ownership moves into the service, the order list scopes per customer in SQL, the 401/403/404 line is drawn, and roles change safely.
+
+## Where we stopped
+<!-- bite: 44133ad7-c2af-42fb-8244-e00276e9252b -->
+
+Roles are enforced at the door: Ada cannot change the menu, and the kitchen no longer shares one key in v2. But she is still logged in, so `GET /v2/orders/7` happily returns Bayo's order, `GET /v2/orders` lists everyone's, and nobody can make the cook staff except by hand in the database.
+
+## Terms used in this lesson
+<!-- bite: fb227b0f-5f46-48ce-9643-9489c393482f -->
+
+1. **`Lister`**: This is the per-version type that says who may list orders and which ones they see: v1's kitchen sees all of them; in v2, anyone logged in, with customers seeing only their own.
+2. **Own-role rule**: This is the rule that nobody changes their own role (`409 own-role`), so the last admin can't lock everyone out by accident.
 
 ## Step 4: object-level checks, in the service
 <!-- bite: 2b307e1e-c4ec-463e-abe6-a5c6c1fa3e1b -->
@@ -38,7 +70,7 @@ async fn get_one<V: OrderVersion>(
 }
 ```
 
-**This is a breaking change for v1, made on purpose.** `GET /v1/orders/{id}` was the hole itself: anyone, logged in or not, could read any order by counting. A v1 customer, who orders without logging in, can no longer look their order up later; their app shows the order from the `POST` response, and they collect at the counter as before. That's a real loss for v1 clients, and the right trade: a hole that leaks every customer's orders doesn't stay open because closing it is inconvenient. Tell v1's users through the deprecation `Link` from lesson 10, and point them to v2.
+**This is a breaking change for v1, made on purpose.** `GET /v1/orders/{id}` was the hole itself: anyone, logged in or not, could read any order by counting. A v1 customer, who orders without logging in, can no longer look their order up later; their app shows the order from the `POST` response, and they collect at the counter as before. That's a real loss for v1 clients, and the right trade: a hole that leaks every customer's orders doesn't stay open because closing it is inconvenient. Tell v1's users through the deprecation `Link` from [[backend/frameworks/axum/03-designing-the-api-properly/026-versioning-3|Versioning 3]], and point them to v2.
 
 ### Lists, scoped in the database
 
@@ -81,7 +113,7 @@ impl Lister for AuthUser {
 }
 ```
 
-`OrderFilter` gains `customer_id: Option<i64>`, the handler fills it with `lister.only_customer()`, and the store adds one optional condition to lesson 9's checked query:
+`OrderFilter` gains `customer_id: Option<i64>`, the handler fills it with `lister.only_customer()`, and the store adds one optional condition to [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]]'s checked query:
 
 ```rust
                WHERE ($1::text IS NULL OR status = $1) AND ($4::bigint IS NULL OR customer_id = $4) AND id > $2
@@ -164,7 +196,7 @@ at `PATCH /v2/admin/users/{id}/role`, with a `RoleChange { role: Role }` body. (
 
 1. **Nobody changes their own role.** An admin who demotes themselves by mistake, when they're the only admin, leaves nobody able to fix it. And a role change is a decision two people should agree on.
 2. **It's logged**, with who did it. Role changes are exactly the events someone will ask about later.
-3. **The new role reaches the user within 15 minutes**, at their next refresh, because lesson 12's `refresh` reads the role from the database. To take power away *now* (a cook who's just been fired), also revoke their refresh tokens: practice 2.
+3. **The new role reaches the user within 15 minutes**, at their next refresh, because [[backend/frameworks/axum/04-who-can-do-what/030-authentication-2|Authentication 2]]'s `refresh` reads the role from the database. To take power away *now* (a cook who's just been fired), also revoke their refresh tokens: practice 2.
 
 The very first admin can't be made through the API (nobody's an admin yet to do it). That's done once, by hand, by whoever runs the database:
 
@@ -198,18 +230,22 @@ Ada tries admin                    → 403 forbidden
 
 `cargo test` runs 22.
 
+## Seeing whose order it is
+<!-- bite: c483cee4-f846-426e-a3e2-49aa6da2fbc2 -->
+
+Ada reads order 6 and gets it. Bayo asks for the same order and is told, in effect, that there is no order 6. His list holds only his; Mama's holds everyone's.
+
+![Object-level checks run in the service after the order loads: Ada reads order 6, Bayo gets 404 for it (not 403), the list scopes by customer_id in SQL, and an admin changing a role still cannot change their own (409 own-role))](../../../images/ax-order-ownership.svg)
+
 ## The Rust in this lesson
 <!-- bite: 4bb54383-7569-4094-a190-7acd063f0ae8 -->
 
-1. **A policy as one `match`** over an enum, and **a test that restates it** independently.
-2. **Marker types and a trait with an associated constant**, `struct MenuWrite;` and `const ACTION: Action`, so a permission can be a type parameter.
-3. **A generic extractor, `Can<P: Permission>`**, using `P::ACTION`.
-4. **A private `PhantomData` field**, so a value can only be built where it's checked.
-5. **Generic associated types, `type Kitchen<P: Permission>: Send;`**, and the bound `V::Kitchen<MenuWrite>: FromRequestParts<S>`.
-6. **An extractor that calls another**, `AuthUser::from_request_parts(parts, state).await?` inside `Can`'s.
-7. **`_kitchen: ...`**: an argument kept only for what extracting it proves.
-8. **Match guards with an `Option` pattern**, `Some(order) if allows(...) =>`.
-9. **`?role` in `tracing::info!`**: record a field with its `Debug` text.
+1. **Match guards with an `Option` pattern**, `Some(order) if allows(...) =>`.
+2. **A trait whose method decides a query scope**, `Lister::only_customer`, returning `None` for "every order" or `Some(id)` for "only that customer's".
+3. **`admin.0` and not a pattern**: `Can`'s second field is private, so the handler that needs the caller's identity reads the tuple field instead of destructuring.
+4. **`?role` in `tracing::info!`**: record a field with its `Debug` text.
+
+(The policy `match`, marker types, `Can<P>`, generic associated types and `_kitchen` are [[backend/frameworks/axum/04-who-can-do-what/032-authorization-1|Authorization 1]]'s list.)
 
 ## Your project so far
 <!-- bite: 4c692db9-eaed-46ea-8e42-e1c6888ba27f -->
@@ -217,16 +253,11 @@ Ada tries admin                    → 403 forbidden
 ```text
 mama-put/
 └── src/
-    ├── lib.rs             ← routers no longer take the staff key
-    ├── version.rs         ← + type Kitchen<P: Permission>: StaffKeyHeader in v1, Can<P> in v2
     ├── docs.rs            ← bearer on v2's kitchen routes, 403s, change_role; checks 15
-    ├── http/mod.rs        ← StaffKeyHeader extractor; kitchen_only gone
     ├── auth/
-    │   ├── policy.rs      ← Action, allows, Permission, the four permissions, Can<P>; the table test
     │   ├── store.rs       ← + set_role
     │   ├── service.rs     ← + change_role, OwnRole
     │   └── handlers.rs    ← + PATCH /admin/users/{id}/role
-    ├── menu/handlers.rs   ← one router; add, change, remove take V::Kitchen<MenuWrite>
     └── orders/
         ├── versions.rs    ← + type Lister; Lister for StaffKeyHeader and AuthUser
         ├── model.rs       ← OrderFilter.customer_id
@@ -235,50 +266,90 @@ mama-put/
         └── handlers.rs    ← get_one takes AuthUser; list takes V::Lister; set_status takes V::Kitchen
 ```
 
+Only the new or changed files are shown. The policy, `Can` and the per-version kitchen guard are [[backend/frameworks/axum/04-who-can-do-what/032-authorization-1|Authorization 1]]'s tree.
+
 ## Common mistakes
 <!-- bite: 018824dd-aade-4960-adb6-11cf53f57080 -->
 
-1. **Checks scattered through handlers.** `if user.role == "staff"` in twelve places, slightly different in two. One policy function.
-2. **Checking the role but not the owner.** "Any logged-in user may read orders" reads every order.
-3. **403 for things that shouldn't be known to exist.** Say 404.
-4. **Scoping a list in Rust after loading it.** It reads everyone's rows, and paging breaks. Scope in the SQL.
-5. **Trusting a role sent by the client.** The role comes from our token, which came from our database.
-6. **Letting users change their own role.** The last admin locks everyone out, or a staff member makes themselves admin.
-7. **A permission check that can be forgotten.** Put it in the handler's arguments, as a type.
-8. **Keeping a hole open for compatibility.** A frozen version still gets security fixes, even breaking ones.
+1. **Checking the role but not the owner.** "Any logged-in user may read orders" reads every order.
+2. **403 for things that shouldn't be known to exist.** Say 404.
+3. **Scoping a list in Rust after loading it.** It reads everyone's rows, and paging breaks. Scope in the SQL.
+4. **Letting users change their own role.** The last admin locks everyone out, or a staff member makes themselves admin.
+5. **Keeping a hole open for compatibility.** A frozen version still gets security fixes, even breaking ones.
+
+(Scattered checks, client-sent roles and forgettable checks are [[backend/frameworks/axum/04-who-can-do-what/032-authorization-1|Authorization 1]]'s mistakes.)
 
 ## Check your understanding
 <!-- bite: b64e7e19-94c3-4690-a8b3-af4b913db356 -->
 
-1. Why write the policy as one function with one `match`, and why does its test restate the table instead of calling a helper?
-2. What does `Can<MenuWrite>` check, in what order, and what does each failure answer?
-3. Why can't code outside `policy.rs` make a `Can<UserChangeRole>` without going through the extractor?
-4. What is `type Kitchen<P: Permission>`, and why does v1's ignore `P`?
-5. Why is "is this Ada's order?" checked in the service and not in an extractor?
-6. Bayo asks for Ada's order. Why 404 and not 403?
-7. Why does a customer's `GET /v2/orders` filter by `customer_id` in SQL rather than in Rust?
-8. Why may nobody change their own role?
+Try each one before you open the answer. (The policy, `Can` and `Kitchen<P>` questions are [[backend/frameworks/axum/04-who-can-do-what/032-authorization-1|Authorization 1]]'s quiz now.)
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: open id="16d196c7" -->
+   Why is "is this Ada's order?" checked in the service and not in an extractor?
 
-1. So the whole policy is in one place, readable against the table, and the compiler forces a decision for every new action. The test restates the table independently so that a change to `allows` that alters a cell fails the test; a test that called the same logic would agree with any mistake.
-2. First `AuthUser`: no token or a bad one is a 401. Then `allows(who, Action::MenuWrite, None)`: a role without the permission is a 403. Only then does the handler run.
-3. Because `Can`'s second field, the `PhantomData`, is private to `policy.rs`, so `Can(identity, PhantomData)` can't be written elsewhere. The only way to get one is the extractor, which checks.
-4. A generic associated type: an associated type that takes its own parameter. For v2 it's `Can<P>`, a different permission check per route. v1's is `StaffKeyHeader` for every `P`, because the shared staff key always could do every kitchen job.
-5. Because it needs the order itself: who owns it is only known after loading it. Route-level checks need only the caller; object-level checks need the object.
-6. Because 403 says "this exists and you may not see it", which tells Bayo there's an order 6 and that it belongs to someone. 404 says nothing at all.
-7. So the query only ever reads that customer's rows, and the cursor and page size work on the right set. Filtering in Rust would load everyone's orders, and a page could come back nearly empty.
-8. An admin who demotes themselves by mistake could leave nobody able to fix it, and a role change should be a decision by someone other than the person it benefits.
+   <details><summary>Answer</summary>
 
-</details>
+   Because it needs the order itself: who owns it is only known after loading it. Route-level checks need only the caller; object-level checks need the object.
+
+   </details>
+
+2. <!-- q: mcq id="f6728c40" -->
+   Mama makes Bayo staff. When does Bayo's existing phone actually gain staff powers?
+
+   - [ ] At once — the token is re-read on every request
+   - [x] At his next refresh, within 15 minutes, when `refresh` reads the role from the database
+   - [ ] Never — he must log in from scratch with a new account
+
+   <details><summary>Answer</summary>
+
+   At his next refresh. The access token carries the role it was issued with, and it is checked without a database trip; `refresh` is the moment the role is read fresh. To take power away *now* instead, revoke the refresh tokens too.
+
+   </details>
+
+3. <!-- q: open id="de836e8e" -->
+   Bayo asks for Ada's order. Why 404 and not 403?
+
+   <details><summary>Answer</summary>
+
+   Because 403 says "this exists and you may not see it", which tells Bayo there's an order 6 and that it belongs to someone. 404 says nothing at all.
+
+   </details>
+
+4. <!-- q: open id="d9d652f2" -->
+   Why does a customer's `GET /v2/orders` filter by `customer_id` in SQL rather than in Rust?
+
+   <details><summary>Answer</summary>
+
+   So the query only ever reads that customer's rows, and the cursor and page size work on the right set. Filtering in Rust would load everyone's orders, and a page could come back nearly empty.
+
+   </details>
+
+5. <!-- q: open id="f2033af9" -->
+   Why may nobody change their own role?
+
+   <details><summary>Answer</summary>
+
+   An admin who demotes themselves by mistake could leave nobody able to fix it, and a role change should be a decision by someone other than the person it benefits.
+
+   </details>
+
+6. <!-- q: open id="0ccaa9db" -->
+   How does the very first admin come to exist — and why can't the API do it?
+
+   <details><summary>Answer</summary>
+
+   By hand, once, in the database: `UPDATE users SET role = 'admin' WHERE email = 'mama@example.com'`. The route is admin-only, so before any admin exists nobody may call it — the bootstrap has to happen outside the API, by whoever runs the database.
+
+   </details>
 
 ## Practice
 <!-- bite: 5616b92d-0aef-445c-b047-b87dabc581ce -->
 
-1. Add `GET /v2/admin/users` for admins: a cursor-paginated list of users (id, email, name, role), using lesson 9's cursor. Never select `password_hash`.
+1. Add `GET /v2/admin/users` for admins: a cursor-paginated list of users (id, email, name, role), using [[backend/frameworks/axum/03-designing-the-api-properly/021-listing-4|Listing 4]]'s cursor. Never select `password_hash`.
 2. When a role changes, also revoke that user's refresh tokens, so a demotion takes effect at once instead of within 15 minutes. What does the user see?
-3. Give anonymous v1 orders a way back: return a random `trackingCode` from `POST /v1/orders` (lesson 12's `new_refresh_token` style, stored as a hash), and let `GET /v1/orders/{id}?code=...` show the order if it matches. Is this a breaking change for v1?
+3. Give anonymous v1 orders a way back: return a random `trackingCode` from `POST /v1/orders` ([[backend/frameworks/axum/04-who-can-do-what/030-authentication-2|Authentication 2]]'s `new_refresh_token` style, stored as a hash), and let `GET /v1/orders/{id}?code=...` show the order if it matches. Is this a breaking change for v1?
+
+(The cashier role and the 401/403/200 `oneshot` test are [[backend/frameworks/axum/04-who-can-do-what/032-authorization-1|Authorization 1]]'s practice.)
 4. Add a `Role::Cashier` who may move orders to "collected" but not change the menu. What does the compiler make you decide?
 5. Write a `oneshot` test that `PATCH /v2/menu/1` answers 401 with no token, 403 for a customer's token and 200 for staff.
 
@@ -291,9 +362,12 @@ Mama Put knows who may do what. The policy is one function Mama could read, perm
 
 But everything so far has trusted the network. Any website can make a visitor's browser call our API. Nothing stops someone trying a million passwords. Every response leaves out the headers browsers use to protect people. And soon the kitchen wants to upload a photo of each dish, which means accepting files from strangers. Next lesson: security, with security headers, CORS, rate limiting, knowing the client's real address, and uploads done safely.
 
+**Next:** [[backend/frameworks/axum/04-who-can-do-what/034-security-1|Security 1]]. Headers, CORS and rate limits — and what each of them does and does not protect.
+
 ## Related
 <!-- bite: 42758f59-2e9f-4140-b07f-6339739c97ec -->
 
+- [[backend/frameworks/axum/04-who-can-do-what/032-authorization-1|Previous: Authorization 1]]
 - [[backend/frameworks/axum/04-who-can-do-what/034-security-1|Next: Security]]
 - [[backend/frameworks/net-http/04-who-can-do-what/028-authorization-1|The same lesson in net/http]] — a policy map, middleware for routes, and checks in the service
 - [[backend/07-auth/index|Authentication and Authorization]] — roles, ownership and the 401/403/404 question
@@ -302,6 +376,6 @@ But everything so far has trusted the network. Any website can make a visitor's 
 ## About this lesson
 <!-- bite: 5622c0e1-6814-4e09-b082-59c6277e6593 -->
 
-**Level:** Advanced. Lesson 13 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later (built and checked with 1.96) and Axum 0.8. Covers a policy as one exhaustive `match` with a table test, permissions as marker types with associated constants, a generic `Can<P>` extractor built on `AuthUser` with a private `PhantomData` so it can't be forged, per-version kitchen guards with a generic associated type (`StaffKeyHeader` in v1, `Can<P>` in v2) replacing lesson 3's route layer, object-level ownership in the service answering 404, a per-version `Lister` scoping the order list in SQL, the v1 security fix as a justified breaking change, 401 versus 403 versus 404, and changing roles with the own-role rule and a log line.
-
-Split from the old lesson *Authorization* on 2026-12-10 into 2 parts, without re-checking the content; this is part 2. Earlier parts: [[backend/frameworks/axum/04-who-can-do-what/032-authorization-1|Authorization 1: One Policy, Checked at the Door]].
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, "What an object-level check is" bite, Before/Where/Terms front matter it lacked, picture, tagged quiz split from part 1, stale "lesson N" mentions now named links, `**Next:**` and Previous hand-offs, About corrected) without running the code again.
+- **Level:** Advanced. Lesson 33, part 2 of 2 on authorization, in [[backend/frameworks/axum/index|Axum]]. Written for Rust 1.85 or later (built and checked with 1.96) and Axum 0.8. Covers object-level ownership in the service (`get` taking the `Identity`, match guards folding missing and someone else's into one 404), the justified v1 breaking change, a per-version `Lister` scoping the order list by `customer_id` in SQL, the orders router's `where` lines as a security summary, 401 versus 403 versus 404, and changing roles safely (`Can<UserChangeRole>`, the own-role 409, a log line, the new role reaching the token at the next refresh, and the first admin made by hand).
+- **Written:** split from the old lesson *Authorization* on 2026-12-10 into 2 parts; this is part 2. Brought to the standard on 2026-12-12. Earlier part: [[backend/frameworks/axum/04-who-can-do-what/032-authorization-1|Authorization 1: One Policy, Checked at the Door]].
