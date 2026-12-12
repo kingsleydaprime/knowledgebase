@@ -17,7 +17,7 @@ import math  # noqa: E402
 from svgkit import ACCENT, GRID, INK, PIX, PIX2, TRUE, Svg  # noqa: E402
 from computer_graphics import (ORANGE, OUT, PixelGrid, bresenham, bresenham_trace, bresenham_with_p,  # noqa: E402
                                dda_points, half_up, outline, Axes)
-from cg_vectors_curves import GREY, new_svg, varrow  # noqa: E402
+from cg_vectors_curves import GREY, new_svg, sarrow, varrow  # noqa: E402
 
 
 def fmt(v):
@@ -1085,6 +1085,220 @@ def vectors_lesson_12():
     assert Fraction(7, 10) + Fraction(1, 5) + Fraction(1, 5) == Fraction(11, 10)   # the too-bright weights question
 
 
+# ---------- lesson 13: lighting, normals and the camera ----------
+
+def dot_frac(a, b):
+    return sum(Fraction(x) * Fraction(y) for x, y in zip(a, b))
+
+
+def cross_frac(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def reflect_frac(n, l):
+    d = dot_frac(n, l)
+    return tuple(2 * d * Fraction(x) - Fraction(y) for x, y in zip(n, l))
+
+
+def vec_lambert_slant():
+    """Worked example: N = (0, 1), L = (0.6, 0.8) gives brightness 0.8; (200, 100, 0) becomes (160, 80, 0)."""
+    N, L = (Fraction(0), Fraction(1)), (Fraction(3, 5), Fraction(4, 5))
+    assert dot_frac(N, L) == Fraction(4, 5) and max(Fraction(0), dot_frac(N, L)) == Fraction(4, 5)
+    assert tuple(Fraction(c) * Fraction(4, 5) for c in (200, 100, 0)) == (160, 80, 0)
+    s = new_svg(560, 320, 'Lambert lighting at a slant. The normal N is (0, 1), straight up, and the light direction '
+                          'L is (0.6, 0.8). N dot L is 0.8, so the brightness is 0.8, and a material colour of '
+                          '(200, 100, 0) times 0.8 is (160, 80, 0)')
+    cx, cy = 250, 215
+    s.rect(cx - 170, cy, 340, 16, 'rgb(160,80,0)', INK, 1.5)
+    sarrow(s, cx, cy, cx, cy - 110, INK, 2.6)
+    sarrow(s, cx, cy, cx + 84, cy - 112, ORANGE, 2.6)
+    s.text(cx - 14, cy - 102, 'N = (0, 1)', 13, INK, 'end', 'bold')
+    s.text(cx + 96, cy - 104, 'L = (0.6, 0.8)', 13, ORANGE, 'start', 'bold')
+    s.text(cx, cy + 42, 'surface, lit at a slant', 12)
+    s.text(280, 32, 'At a slant: brightness = max(0, N · L) = 0.8', 14, INK, 'middle', 'bold')
+    s.text(280, 282, 'N · L = 0 × 0.6 + 1 × 0.8 = 0.8', 12)
+    s.text(280, 304, 'Material (200, 100, 0) × 0.8 = (160, 80, 0)', 12, INK, 'middle', 'bold')
+    s.save('vec-lambert-slant.svg', OUT)
+
+
+def vec_lambert_behind():
+    """Worked example: N = (0, 1), L = (0.6, -0.8) gives N dot L = -0.8, clamped to brightness 0."""
+    N, L = (Fraction(0), Fraction(1)), (Fraction(3, 5), Fraction(-4, 5))
+    assert dot_frac(N, L) == Fraction(-4, 5) and max(Fraction(0), dot_frac(N, L)) == 0
+    s = new_svg(560, 340, 'Lambert lighting with the light behind the surface. The normal N is (0, 1) and the light '
+                          'direction L is (0.6, minus 0.8), pointing down and to the right, under the surface. '
+                          'N dot L is minus 0.8, so max with 0 gives brightness 0 and the strip is black')
+    cx, cy = 250, 175
+    s.rect(cx - 170, cy, 340, 16, 'rgb(0,0,0)', INK, 1.5)
+    sarrow(s, cx, cy, cx, cy - 110, INK, 2.6)
+    sarrow(s, cx, cy, cx + 84, cy + 112, ORANGE, 2.6)
+    s.text(cx - 14, cy - 102, 'N = (0, 1)', 13, INK, 'end', 'bold')
+    s.text(cx + 96, cy + 118, 'L = (0.6, −0.8)', 13, ORANGE, 'start', 'bold')
+    s.text(cx, cy + 40, 'surface, lit from behind: black', 12)
+    s.text(280, 32, 'Facing away: N · L is negative, so the brightness clamps to 0', 13, INK, 'middle', 'bold')
+    s.text(280, 312, 'N · L = 0 × 0.6 + 1 × (−0.8) = −0.8,  max(0, −0.8) = 0', 12)
+    s.text(280, 334, 'Material (200, 100, 0) × 0 = (0, 0, 0)', 12, INK, 'middle', 'bold')
+    s.save('vec-lambert-behind.svg', OUT)
+
+
+def vec_lambert_long_normal():
+    """Worked example: raw N = (0, 2) with L = (0, 1) gives dot 2 (blown out); normalised N = (0, 1) gives 1."""
+    raw, unit, L = (Fraction(0), Fraction(2)), (Fraction(0), Fraction(1)), (Fraction(0), Fraction(1))
+    assert dot_frac(raw, L) == 2 and dot_frac(unit, L) == 1
+    assert raw[1] / 2 == unit[1]  # length of raw is 2, dividing by it gives the unit vector
+    s = new_svg(600, 340, 'Why the normal must be normalised before lighting. On the left the normal is (0, 2), twice '
+                          'unit length, and with the light overhead L = (0, 1) the dot product is 2: the strip is '
+                          'twice as bright as possible, blown out. On the right the normal is normalised to (0, 1) '
+                          'and the dot product is 1')
+    for cx, nlen, rgb, lab, sub_lab, col in (
+            (165, 178, 'rgb(255,200,0)', 'raw N = (0, 2):  N · L = 2', '(200, 100, 0) × 2 = (400, 200, 0), clipped', TRUE),
+            (430, 89, 'rgb(200,100,0)', 'normalised N = (0, 1):  N · L = 1', '(200, 100, 0) × 1 = (200, 100, 0)', ACCENT)):
+        cy = 232
+        s.rect(cx - 125, cy, 250, 16, rgb, INK, 1.5)
+        sarrow(s, cx, cy, cx, cy - 89, ORANGE, 2.6)
+        sarrow(s, cx, cy, cx, cy - nlen, col, 2.6)
+        s.text(cx + 12, cy - 84, 'L', 13, ORANGE, 'start', 'bold')
+        s.text(cx - 12, cy - nlen + 6, 'N', 13, col, 'end', 'bold')
+        s.text(cx, 284, lab, 12, col, 'middle', 'bold')
+        s.text(cx, 306, sub_lab, 11)
+    s.text(300, 32, 'The same light, twice the brightness: normalise N first', 14, INK, 'middle', 'bold')
+    s.text(300, 330, 'Length of (0, 2) is 2, so (0, 2) ÷ 2 = (0, 1).', 11)
+    s.save('vec-lambert-long-normal.svg', OUT)
+
+
+def vec_reflect_slanted():
+    """Worked example: N = (0.6, 0.8), L = (0, 1) gives R = (0.96, 0.28) = (24/25, 7/25)."""
+    N, L = (Fraction(3, 5), Fraction(4, 5)), (Fraction(0), Fraction(1))
+    d = dot_frac(N, L)
+    R = reflect_frac(N, L)
+    assert d == Fraction(4, 5) and R == (Fraction(24, 25), Fraction(7, 25))
+    proj = (2 * d * N[0], 2 * d * N[1])
+    assert proj == (Fraction(24, 25), Fraction(32, 25)) and dot_frac(R, R) == 1
+    s = new_svg(620, 385, 'Reflecting L = (0, 1) about a slanted normal N = (0.6, 0.8). The surface is the line '
+                          'through the origin at right angles to N. N dot L is 0.8, so 2(N dot L)N is '
+                          '(0.96, 1.28), and R = 2(N dot L)N minus L is (0.96, 0.28)')
+    A = Axes(s, 70, 330, 105, (-2, 2), (-1, 2))
+    perp = (Fraction(-4, 5), Fraction(3, 5))
+    A.seg(tuple(float(-perp[i] * Fraction(95, 100)) for i in range(2)),
+          tuple(float(perp[i] * Fraction(95, 100)) for i in range(2)), INK, 4)
+    varrow(A, (0, 0), tuple(float(v) for v in proj), ACCENT, 2, '6 3')
+    A.seg(tuple(float(v) for v in L), tuple(float(v) for v in proj), GREY, 1.2, '4 3')
+    A.seg(tuple(float(v) for v in proj), tuple(float(v) for v in R), GREY, 1.2, '4 3')
+    varrow(A, (0, 0), tuple(float(v) for v in N), INK, 2.6)
+    varrow(A, (0, 0), tuple(float(v) for v in L), ORANGE, 2.8)
+    varrow(A, (0, 0), tuple(float(v) for v in R), TRUE, 2.8)
+    A.dot(tuple(float(v) for v in proj), ACCENT, 4)
+    A.label(N, 'N = (0.6, 0.8)', 10, 2, INK, 'start', 12, 'bold')
+    A.label(L, 'L = (0, 1)', 10, -8, ORANGE, 'start', 12, 'bold')
+    A.label(R, 'R = (0.96, 0.28)', 10, 18, TRUE, 'start', 12, 'bold')
+    A.label(proj, '2(N·L)N = (0.96, 1.28)', 10, -10, ACCENT, 'start', 11, 'bold')
+    s.text(310, 26, 'A slanted normal: R is not just L with its x flipped', 13, INK, 'middle', 'bold')
+    s.text(310, 370, 'R = 2(0.8)(0.6, 0.8) − (0, 1) = (0.96, 1.28) − (0, 1) = (0.96, 0.28)', 12, INK, 'middle', 'bold')
+    s.save('vec-reflect-slanted.svg', OUT)
+
+
+def vec_reflect_grazing():
+    """Worked example: N = (0, 1), L = (1, 0) grazing along the surface gives N dot L = 0 and R = (-1, 0)."""
+    N, L = (Fraction(0), Fraction(1)), (Fraction(1), Fraction(0))
+    assert dot_frac(N, L) == 0 and reflect_frac(N, L) == (-1, 0)
+    s = new_svg(560, 380, 'Reflecting a grazing light. The normal N is (0, 1) and the light direction L is (1, 0), '
+                          'along the surface. N dot L is 0, so R = 2(N dot L)N minus L is just minus L: (-1, 0). '
+                          'The diffuse brightness max(0, N dot L) is also 0 here')
+    A = Axes(s, 110, 275, 85, (-2, 2), (-1, 2), ticks=False)
+    A.seg((-1.3, 0), (1.3, 0), INK, 4)
+    varrow(A, (0, 0), (1, 0), ORANGE, 2.8)
+    varrow(A, (0, 0), (-1, 0), TRUE, 2.8)
+    varrow(A, (0, 0), (0, 1), INK, 2.6)
+    A.label((1, 0), 'L = (1, 0), grazing', 6, -16, ORANGE, 'start', 12, 'bold')
+    A.label((-1, 0), 'R = (−1, 0)', -6, -16, TRUE, 'end', 12, 'bold')
+    A.label((0, 1), 'N = (0, 1)', 10, 2, INK, 'start', 12, 'bold')
+    A.label((0, 0), 'surface', 0, 22, INK, 'middle', 11)
+    s.text(280, 28, 'Grazing light: N · L = 0, so R = −L', 14, INK, 'middle', 'bold')
+    s.text(280, 355, 'R = 2(0)N − L = (0, 0) − (1, 0) = (−1, 0). No diffuse light either: max(0, 0) = 0.', 12)
+    s.save('vec-reflect-grazing.svg', OUT)
+
+
+def vec_cull_facing():
+    """Worked example: N = (0, 1) with V = (0.6, 0.8) gives dot 0.8 (drawn); the flipped normal gives -0.8 (culled)."""
+    V = (Fraction(3, 5), Fraction(4, 5))
+    assert dot_frac((0, 1), V) == Fraction(4, 5) and dot_frac((0, -1), V) == Fraction(-4, 5)
+    s = new_svg(680, 365, 'Back-face culling seen from the side. In the left panel the triangle plate has normal '
+                          'N = (0, 1) and V = (0.6, 0.8) points from the plate to the camera, so N dot V is 0.8, '
+                          'positive, and the triangle is drawn. In the right panel the same plate has its normal '
+                          'flipped to (0, minus 1), N dot V is minus 0.8, and the triangle is culled')
+    A = Axes(s, 40, 292, 48, (-3, 10), (-2, 3), ticks=False)
+    for cx, n_tip, lab, col, verdict in ((0, (0, 1.25), 'N = (0, 1)', ACCENT, 'N · V = 0.8 > 0: drawn'),
+                                         (5, (5, -1.25), 'N = (0, −1)', TRUE, 'N · V = −0.8 < 0: culled')):
+        A.seg((cx - 0.95, 0), (cx + 0.95, 0), INK, 5)
+        varrow(A, (cx, 0), n_tip, col, 2.8)
+        varrow(A, (cx, 0), (cx + float(V[0]) * 1.35, float(V[1]) * 1.35), ORANGE, 2.8)
+        A.dot((cx + float(V[0]) * 1.35, float(V[1]) * 1.35), PIX, 6)
+        if col == ACCENT:
+            A.label(n_tip, lab, -10, 4, col, 'end', 12, 'bold')
+            A.label((cx, 0), 'front face', 0, 26, INK, 'middle', 12, 'bold')
+        else:
+            A.label(n_tip, lab, 10, 4, col, 'start', 12, 'bold')
+            A.label((cx, 0), 'back face', -12, 26, INK, 'end', 12, 'bold')
+        A.label((cx + float(V[0]) * 1.35, float(V[1]) * 1.35), 'V to camera', 10, -6, ORANGE, 'start', 11, 'bold')
+        s.text(A.X(cx), 42, verdict, 13, col, 'middle', 'bold')
+    A.seg((4.35, -0.55), (5.65, 0.55), TRUE, 3)
+    A.seg((4.35, 0.55), (5.65, -0.55), TRUE, 3)
+    s.text(340, 26, 'Same plate, same camera: the normal decides', 14, INK, 'middle', 'bold')
+    s.text(340, 348, 'V points from the triangle to the camera. Point V the other way and both signs flip.', 11)
+    s.save('vec-cull-facing.svg', OUT)
+
+
+def vec_camera_axes():
+    """Worked example: f = (1, 0, 0), up = (0, 1, 0) gives right = f cross up = (0, 0, 1), true up = (0, 1, 0)."""
+    f, up = (1, 0, 0), (0, 1, 0)
+    right = cross_frac(f, up)
+    true_up = cross_frac(right, f)
+    assert right == (0, 0, 1) and true_up == (0, 1, 0)
+    assert dot_frac(right, f) == 0 and dot_frac(right, up) == 0 and dot_frac(f, up) == 0
+    s = new_svg(600, 385, 'Camera axes built with cross products, drawn obliquely. The camera looks along f = (1, 0, 0) '
+                          'with up (0, 1, 0). right = f cross up = (0, 0, 1), drawn going down and to the left, and '
+                          'true up = right cross f = (0, 1, 0). All three axes are at right angles')
+    def P(p):
+        x, y, z = p
+        return (268 + 135 * x - 58 * z, 228 - 125 * y + 42 * z)
+    o = P((0, 0, 0))
+    s.rect(o[0] - 23, o[1] - 23, 46, 46, 'none', INK, 2)
+    for vec, col, lab, dx, dy, anchor in (
+            (f, ORANGE, 'forward f = (1, 0, 0)', 12, 4, 'start'),
+            (up, INK, 'up = (0, 1, 0)', 0, -12, 'middle'),
+            (right, TRUE, 'right = f × up = (0, 0, 1)', -12, 10, 'end')):
+        t = P(vec)
+        sarrow(s, o[0], o[1], t[0], t[1], col, 2.8)
+        s.text(t[0] + dx, t[1] + dy, lab, 12, col, anchor, 'bold')
+    s.text(o[0] + 52, o[1] + 52, 'camera', 11, INK, 'middle', 'bold')
+    s.text(300, 28, 'Two cross products build the camera', 14, INK, 'middle', 'bold')
+    s.text(300, 348, 'right = f × up = (0, 0, 1)     true up = right × f = (0, 1, 0)', 12, INK, 'middle', 'bold')
+    s.text(300, 370, 'Here the hint was already perpendicular, so true up = the hint. A slanted hint gets replaced.', 11)
+    s.save('vec-camera-axes.svg', OUT)
+
+
+def vectors_lesson_13():
+    vec_lambert_slant()
+    vec_lambert_behind()
+    vec_lambert_long_normal()
+    vec_reflect_slanted()
+    vec_reflect_grazing()
+    vec_cull_facing()
+    vec_camera_axes()
+    # the mirror reflection and the winding normal already have pictures
+    # (vec_reflection() in cg_vectors_curves.py, vec_cross_normal() in maths_vectors.py); assert their numbers here too
+    assert reflect_frac((0, 1), (Fraction(-3, 5), Fraction(4, 5))) == (Fraction(3, 5), Fraction(4, 5))
+    assert cross_frac((-1, 2, 0), (-1, 0, 2)) == (4, 2, 2)
+    assert cross_frac((-1, 0, 2), (-1, 2, 0)) == (-4, -2, -2)   # swapped edges: the normal flips
+    # quiz checks (worked problems)
+    assert dot_frac((0, 1), (Fraction(4, 5), Fraction(3, 5))) == Fraction(3, 5)                 # Q1: brightness 0.6
+    assert reflect_frac((0, 1), (Fraction(-4, 5), Fraction(3, 5))) == (Fraction(4, 5), Fraction(3, 5))  # Q2
+    assert dot_frac((0, 1, 0), (Fraction(3, 5), Fraction(-4, 5), 0)) == Fraction(-4, 5)         # Q3: culled
+    assert cross_frac((0, 0, -1), (0, 1, 0)) == (1, 0, 0)                                        # Q4: camera right
+    assert dot_frac((0, 0, 4), (0, 0, 1)) == 4                                                   # Q6: before normalising
+    assert reflect_frac((1, 0), (Fraction(3, 5), Fraction(4, 5))) == (Fraction(3, 5), Fraction(-4, 5))  # Q7
+
+
 if __name__ == '__main__':
     dda_lesson_03()
     drift_lesson_04()
@@ -1096,3 +1310,4 @@ if __name__ == '__main__':
     polygon_lesson_10()
     vectors_lesson_11()
     vectors_lesson_12()
+    vectors_lesson_13()
