@@ -6,7 +6,7 @@
 
 ## The lessons
 
-This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the Pygame way, in Python. Lesson 01 is written; the rest are planned and show as *coming soon* until they're written. The ideas behind each step are taught once in [[game-development/index|Game Development]].
+This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the Pygame way, in Python. Lessons 01–07 are written (written, not run — every lesson carries a "Not run yet" line and a row in `labs/README.md` until it has been run in the project and the tests pass; his call 2026-12-12: write everything first, run everything after): set-up, first window, the loop twice, input, gravity, and the level as a grid. Lessons 08–27 are planned and show as *coming soon* until they're written. The ideas behind each step are taught once in [[game-development/index|Game Development]].
 
 ### Rooftop Runner (2D)
 
@@ -45,4 +45,4 @@ Pygame has no 3D drawing of its own, so Market Maze here is a **raycaster**: a f
 
 ## About this subject
 
-Status: plan only (2026-12-09). Part of [[game-development/libraries/index|Game Libraries]]. The game's rules and pictures are shared with the other two library subjects.
+Status: lessons 01–07 written 2026-12-12 (batch 1: window, loops, input, gravity, level grid), not run; 08–27 still stubs. Part of [[game-development/libraries/index|Game Libraries]]. The game's rules and pictures are shared with the other two library subjects.

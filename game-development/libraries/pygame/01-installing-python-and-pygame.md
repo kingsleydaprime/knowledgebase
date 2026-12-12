@@ -177,7 +177,7 @@ rooftop-runner/
 
 You're done when Pygame's aliens example runs from your project's environment and VS Code uses that environment.
 
-**Next:** [[game-development/libraries/pygame/02-your-first-window|Your First Window]] (coming soon). Everything is installed; next we open our own window and draw the sky and Ada.
+**Next:** [[game-development/libraries/pygame/02-your-first-window|Your First Window]]. Everything is installed; next we open our own window and draw the sky and Ada.
 
 ## About this lesson
 <!-- bite: d21a1799-924e-45d3-b9ff-6496bc7641b8 -->
