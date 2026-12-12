@@ -6,7 +6,7 @@
 
 ## The lessons
 
-This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the raylib way, in C. Lesson 01 is written; the rest are planned and show as *coming soon* until they're written. The ideas behind each step are taught once in [[game-development/index|Game Development]].
+This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the raylib way, in C. Lessons 01–07 are written (set-up, first window, delta time, fixed timestep, input actions, running and gravity, the level as a grid); 08–31 are planned and show as *coming soon* until they're written. The ideas behind each step are taught once in [[game-development/index|Game Development]].
 
 ### Rooftop Runner (2D)
 
@@ -47,4 +47,4 @@ This subject builds the same two games as [[game-development/libraries/canvas-th
 
 ## About this subject
 
-Status: plan only (2026-12-09). Part of [[game-development/libraries/index|Game Libraries]]. The game's rules and pictures are shared with the other two library subjects.
+Status: lessons 01–07 written 2026-12-12 (batch 1: first window, delta time, fixed timestep, input, running and gravity, level as a grid), not run by him; 08–31 stubs for batches 2 (*Rooftop Runner* complete) and 3 (Market Maze). Part of [[game-development/libraries/index|Game Libraries]]. The game's rules and pictures are shared with the other two library subjects.

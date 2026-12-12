@@ -178,7 +178,7 @@ rooftop-runner/
 
 You're done when `version` prints raylib's version and VS Code is happy with `raylib.h`.
 
-**Next:** [[game-development/libraries/raylib/02-your-first-window|Your First Window]] (coming soon). Everything is installed; next we open a window and draw the sky and Ada.
+**Next:** [[game-development/libraries/raylib/02-your-first-window|Your First Window]]. Everything is installed; next we open a window and draw the sky and Ada.
 
 ## About this lesson
 <!-- bite: 2a33fb90-4c96-46a6-9dee-3baeb83ae347 -->
