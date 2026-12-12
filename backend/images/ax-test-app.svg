@@ -1,0 +1,48 @@
+<svg role="img" width="820pt" height="211pt"
+ viewBox="0.00 0.00 820.00 211.00" xmlns="http://www.w3.org/2000/svg">
+<title>TestApp builds the real AppState on the test own database with the clock stopped at noon in Lagos for the rules that read it, the real clock for token expiry, and the login limit raised by default; requests go through the whole router with oneshot, no network and no port, and assert_problem checks a refusal status, content type, error code and request id in one line</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 193.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-193.24 801.6,-193.24 801.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M508.73,-175.24C508.73,-175.24 266.62,-175.24 266.62,-175.24 260.62,-175.24 254.62,-169.24 254.62,-163.24 254.62,-163.24 254.62,-150.16 254.62,-150.16 254.62,-144.16 260.62,-138.16 266.62,-138.16 266.62,-138.16 508.73,-138.16 508.73,-138.16 514.73,-138.16 520.73,-144.16 520.73,-150.16 520.73,-150.16 520.73,-163.24 520.73,-163.24 520.73,-169.24 514.73,-175.24 508.73,-175.24"/>
+<text xml:space="preserve" text-anchor="middle" x="387.68" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">TestApp::new(pool) / with(Settings)</text>
+<text xml:space="preserve" text-anchor="middle" x="387.68" y="-144.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the real AppState, built once, field by field</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M229.35,-106.16C229.35,-106.16 12,-106.16 12,-106.16 6,-106.16 0,-100.16 0,-94.16 0,-94.16 0,-81.08 0,-81.08 0,-75.08 6,-69.08 12,-69.08 12,-69.08 229.35,-69.08 229.35,-69.08 235.35,-69.08 241.35,-75.08 241.35,-81.08 241.35,-81.08 241.35,-94.16 241.35,-94.16 241.35,-100.16 235.35,-106.16 229.35,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="120.67" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the rule clock stopped at noon Lagos</text>
+<text xml:space="preserve" text-anchor="middle" x="120.67" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a test that wants night says so</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M315.42,-137.55C280.4,-128.75 238.19,-118.14 202.04,-109.06"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="202.9,-106.39 194.45,-107.16 201.53,-111.82 202.9,-106.39"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M497.48,-106.16C497.48,-106.16 277.88,-106.16 277.88,-106.16 271.88,-106.16 265.88,-100.16 265.88,-94.16 265.88,-94.16 265.88,-81.08 265.88,-81.08 265.88,-75.08 271.88,-69.08 277.88,-69.08 277.88,-69.08 497.48,-69.08 497.48,-69.08 503.48,-69.08 509.48,-75.08 509.48,-81.08 509.48,-81.08 509.48,-94.16 509.48,-94.16 509.48,-100.16 503.48,-106.16 497.48,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="387.68" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the token clock is the real one</text>
+<text xml:space="preserve" text-anchor="middle" x="387.68" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">jsonwebtoken checks expiry against it</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M387.68,-137.72C387.68,-130.96 387.68,-123.1 387.68,-115.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="390.48,-116.16 387.68,-108.16 384.88,-116.16 390.48,-116.16"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M727.35,-106.16C727.35,-106.16 546,-106.16 546,-106.16 540,-106.16 534,-100.16 534,-94.16 534,-94.16 534,-81.08 534,-81.08 534,-75.08 540,-69.08 546,-69.08 546,-69.08 727.35,-69.08 727.35,-69.08 733.35,-69.08 739.35,-75.08 739.35,-81.08 739.35,-81.08 739.35,-94.16 739.35,-94.16 739.35,-100.16 733.35,-106.16 727.35,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="636.67" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Call builder &#45;&gt; oneshot(router)</text>
+<text xml:space="preserve" text-anchor="middle" x="636.67" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">every layer, no network, no port</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M455.06,-137.55C487.58,-128.79 526.75,-118.23 560.37,-109.18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="560.78,-111.97 567.78,-107.18 559.32,-106.56 560.78,-111.97"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M771.6,-37.08C771.6,-37.08 501.75,-37.08 501.75,-37.08 495.75,-37.08 489.75,-31.08 489.75,-25.08 489.75,-25.08 489.75,-12 489.75,-12 489.75,-6 495.75,0 501.75,0 501.75,0 771.6,0 771.6,0 777.6,0 783.6,-6 783.6,-12 783.6,-12 783.6,-25.08 783.6,-25.08 783.6,-31.08 777.6,-37.08 771.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="636.67" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Reply + assert_problem</text>
+<text xml:space="preserve" text-anchor="middle" x="636.67" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">status, content type, code, request id: one line</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M636.67,-68.64C636.67,-61.88 636.67,-54.02 636.67,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="639.48,-47.08 636.68,-39.08 633.88,-47.08 639.48,-47.08"/>
+</g>
+</g>
+</svg>

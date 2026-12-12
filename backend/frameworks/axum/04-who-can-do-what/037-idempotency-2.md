@@ -4,7 +4,40 @@ id: 3be65af7-6c7f-4157-ae11-a8c7d8dd8067
 
 # Idempotency 2: Replays, Races and a Database Backstop
 
-**This lesson carries on from [[backend/frameworks/axum/04-who-can-do-what/036-idempotency-1|Idempotency 1: Keys and the Store]].**
+[[backend/frameworks/axum/04-who-can-do-what/036-idempotency-1|Idempotency 1]] claimed the key in the store — but a claim alone answers nobody. How does middleware turn that claim into "run once, save, replay", "wait", or "that's a different request"? And what stops a second order when the server dies between placing it and saving the answer?
+
+## Before you start
+<!-- bite: 71524f4b-85cf-4860-a39e-004ae8d0eccd -->
+
+You should have:
+
+1. Finished [[backend/frameworks/axum/04-who-can-do-what/036-idempotency-1|Idempotency 1]], so the `idempotency_keys` table exists and the claim statement lets exactly one of two copies win.
+
+After this lesson you will be able to:
+
+1. Write the middleware's four outcomes: pass through, run and save, replay, and refuse — and release the key on a refusal.
+2. Say what the phone app must do with its key for any of this to work.
+3. Add the second layer in the database, so even a crash in the wrong place can't make two orders.
+
+## What answering a retry is
+<!-- bite: 77dae1a4-1c45-4ffd-a08c-6b84c7f50784 -->
+
+**Answering a retry means deciding, from the claim one request left behind, which of four things this request gets: the old behaviour (it takes no part), a fresh run whose answer is saved, the saved answer replayed, or a refusal.** A retry that arrives while the first request still runs is told to wait. A refusal frees the key, because nothing happened and running again is safe. And because the order and the saved answer are two different writes, a second, dumber guard in the database itself makes two orders impossible whatever the middleware does.
+
+This is part 2 of 2 on idempotency. Here the middleware goes on v2's orders, the phone app's half of the promise is spelled out, and the unique index closes the crash gap.
+
+## Where we stopped
+<!-- bite: 0b6e7c86-6a8b-4360-9b3d-95e11c7978d8 -->
+
+The claim works: two copies at the same instant, one winner. But nothing reads the claim yet. A retry today runs the request again and cooks a second jollof, a different request reusing a key replays nothing because nothing is saved, and if the server died mid-request the key sits unanswered until the takeover in [[backend/frameworks/axum/04-who-can-do-what/036-idempotency-1|Idempotency 1]].
+
+## Terms used in this lesson
+<!-- bite: 36ef19e5-ebcb-475c-9e73-08ebeb4715e0 -->
+
+1. **Takeover**: This is a retry claiming a key whose first request never answered and is over a minute old, because that server most likely stopped half-way.
+2. **Second layer (backstop)**: This is the unique index on `(customer_id, idempotency_key)` in the orders table, which refuses a second order with the same key even if the middleware is skipped entirely.
+
+(Idempotent, idempotency key, claim, replay and request fingerprint are [[backend/frameworks/axum/04-who-can-do-what/036-idempotency-1|Idempotency 1]]'s Terms.)
 
 ## Step 5: the middleware
 <!-- bite: f0135138-6ebf-4add-a15f-ba6286dea674 -->
@@ -51,7 +84,7 @@ pub async fn idempotent(State(state): State<Idempotency>, req: Request, next: Ne
 
 1. **No key, or not a `POST`: pass straight through.** The key is optional. A client that doesn't send one gets exactly the old behaviour.
 2. **No valid token: pass through too**, and the handler's `AuthUser` gives its usual 401. The middleware doesn't repeat that job; it only needs to know whose key this is. It reads the token directly, because a `from_fn` middleware's extractors use the middleware's own state, not `AppState`.
-3. **`req.into_parts()`** splits the request into its head and its body. The body is a stream that can only be read once, so we read it all (`to_bytes`, capped at lesson 6's 16 KB), hash it, and later build a new request from the head and the bytes, for the handler to read as if nothing happened.
+3. **`req.into_parts()`** splits the request into its head and its body. The body is a stream that can only be read once, so we read it all (`to_bytes`, capped at [[backend/frameworks/axum/02-the-core-backend/008-validation-2|Input Validation 2]]'s 16 KB), hash it, and later build a new request from the head and the bytes, for the handler to read as if nothing happened.
 4. **The fingerprint is the path and the body.** `Sha256::new().chain_update(...)` feeds pieces into one hash; the `\n` between them stops `/a` + `bc` and `/ab` + `c` hashing the same.
 
 Then the four outcomes:
@@ -121,7 +154,7 @@ fn replay(status: u16, body: Vec<u8>, location: Option<String>) -> Response {
 }
 ```
 
-The same status, the same body, the same `Location`, plus **`Idempotent-Replayed: true`**, so a client (or someone debugging) can see this was a replay. Lesson 14's CORS layer adds it to `expose_headers`, so a web app can read it.
+The same status, the same body, the same `Location`, plus **`Idempotent-Replayed: true`**, so a client (or someone debugging) can see this was a replay. [[backend/frameworks/axum/04-who-can-do-what/034-security-1|Security 1]]'s CORS layer adds it to `expose_headers`, so a web app can read it.
 
 ### Where it goes
 
@@ -176,7 +209,7 @@ The middleware can't close that gap, because the order and the saved answer are 
 ```
 
 1. **`ON CONFLICT ... DO NOTHING`**: a second order with the same customer and key isn't inserted, and no row comes back.
-2. **`drop(tx)`** rolls back the transaction, giving back the plate the guarded `UPDATE` just took. Lesson 8's rollback-on-`Drop`, called on purpose. (`drop` would happen at the `return` anyway; writing it says it's meant.)
+2. **`drop(tx)`** rolls back the transaction, giving back the plate the guarded `UPDATE` just took. [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]]' rollback-on-`Drop`, called on purpose. (`drop` would happen at the `return` anyway; writing it says it's meant.)
 3. **Then the first order is returned**, as if it had just been placed.
 4. **`NULL`s never clash in a unique index.** v1's orders have no customer, and orders without a key have no key, so neither is affected.
 
@@ -201,6 +234,13 @@ A database test for the second layer:
 ```
 
 It calls the service twice, skipping the middleware entirely, as a crash-and-retry would: one order, and the plates taken once.
+
+## Seeing a retry answered four ways
+<!-- bite: fd71f124-fead-45df-8501-bb627cdb2230 -->
+
+The retry gets order 8 again, marked `Idempotent-Replayed`; the same key with a different body is a 422; two at the same instant get one order and one "wait"; and a refusal gives its key back, so the same key works once there are plates. Underneath all of it, the unique index on the order itself stops a second order even when the server dies between the order and the saved answer.
+
+![The middleware's four outcomes for a keyed POST: run and save, replay the saved answer, 409 while in progress, 422 for a reused key with a different fingerprint, with a refusal releasing the key — and the unique index on (customer_id, idempotency_key) returning the first order if a crash-and-retry ever reaches the handler twice](../../../images/ax-idempotency-replay.svg)
 
 ## Trying it
 <!-- bite: af0ca0fe-d48d-44b8-9d8c-7324652a680b -->
@@ -257,24 +297,22 @@ The docs page says so, in `place_order`'s description of the header.
 ## The Rust in this lesson
 <!-- bite: 689c2d19-fdc7-4900-a430-e85feb6a0bf3 -->
 
-1. **`INSERT ... ON CONFLICT ... DO UPDATE ... WHERE ... RETURNING`** in a checked query, and **`AS "won!"`** to say a column is never `NULL`.
-2. **An enum for a store's answer**, `Claim`, with a variant carrying named fields.
-3. **`#[derive(FromRef)]` on a middleware's own state**, so it can hold several things.
-4. **`Request::into_parts` and `Request::from_parts`**, and the same for `Response`: take apart, read the body, put back together.
-5. **`axum::body::to_bytes(body, limit)`**: read a whole body, refusing one over the limit.
-6. **`Body::from(bytes)`**: a body from bytes in memory.
-7. **`Sha256::new().chain_update(...).finalize()`**: hash several pieces as one.
-8. **`StatusCode::from_u16` and `is_success`**.
-9. **`drop(tx)`**: end a value's life early, on purpose, here to roll back.
-10. **A match guard on a `Result`**, `Ok(k) if (1..=255).contains(&k.len()) =>`.
+1. **`#[derive(FromRef)]` on a middleware's own state**, so it can hold several things.
+2. **`Request::into_parts` and `Request::from_parts`**, and the same for `Response`: take apart, read the body, put back together.
+3. **`axum::body::to_bytes(body, limit)`**: read a whole body, refusing one over the limit.
+4. **`Body::from(bytes)`**: a body from bytes in memory.
+5. **`Sha256::new().chain_update(...).finalize()`**: hash several pieces as one.
+6. **`StatusCode::from_u16` and `is_success`**.
+7. **`drop(tx)`**: end a value's life early, on purpose, here to roll back.
+8. **A match guard on a `Result`**, `Ok(k) if (1..=255).contains(&k.len()) =>`.
+
+(The claim's `ON CONFLICT` statement and the `Claim` enum are [[backend/frameworks/axum/04-who-can-do-what/036-idempotency-1|Idempotency 1]]'s list.)
 
 ## Your project so far
 <!-- bite: a49c8856-1ee6-40f5-a85d-d9d338d656e2 -->
 
 ```text
 mama-put/
-├── migrations/
-│   └── 0009_idempotency.sql   ← idempotency_keys; orders.idempotency_key, unique per customer
 └── src/
     ├── main.rs            ← + Idempotency { store, keys }
     ├── lib.rs             ← AppState.idempotency; the middleware on v2's orders router
@@ -288,73 +326,110 @@ mama-put/
         └── handlers.rs    ← place reads IdempotencyKey
 ```
 
+Only the new or changed files are shown. The `0009_idempotency.sql` migration is [[backend/frameworks/axum/04-who-can-do-what/036-idempotency-1|Idempotency 1]]'s tree.
+
 ## Common mistakes
 <!-- bite: 4b9ef14f-dc0f-4d27-848e-59cefbbaea74 -->
 
-1. **"Check, then claim" in two statements.** Two copies at the same instant both see nothing and both run. Claim in one statement.
-2. **A key per attempt instead of per intention.** Every retry looks new. The key is made once, when the customer taps.
-3. **Replaying for a different body.** A reused key replays the wrong order. Fingerprint the request.
-4. **Claims that never expire.** A crash leaves the key "in progress" forever. Let an old, unanswered claim be taken over.
-5. **Keys shared between customers.** Ada's `order-1` replays to Bayo. Scope them by user.
-6. **Saving refusals.** A 422 for no plates would replay forever, even after Mama cooks more. A refusal changed nothing; let it run again.
-7. **Only the middleware.** A crash between the order and the saved answer still makes two orders. Put the key on the order too.
-8. **Reading a body twice.** It's a stream. Read it once into bytes, then rebuild the request.
+1. **Replaying for a different body.** A reused key replays the wrong order. Fingerprint the request.
+2. **Saving refusals.** A 422 for no plates would replay forever, even after Mama cooks more. A refusal changed nothing; let it run again.
+3. **Only the middleware.** A crash between the order and the saved answer still makes two orders. Put the key on the order too.
+4. **Reading a body twice.** It's a stream. Read it once into bytes, then rebuild the request.
+
+(Check-then-claim, keys per attempt, claims that never expire and keys shared between customers are [[backend/frameworks/axum/04-who-can-do-what/036-idempotency-1|Idempotency 1]]'s.)
 
 ## Check your understanding
 <!-- bite: f9c03cbc-b3f1-4009-8020-97a5557f1ce3 -->
 
-1. Why is `POST /v2/orders` the route that needs an idempotency key, and `PATCH /v2/menu/{id}` doesn't?
-2. Two copies of a request with the same key arrive at the same instant. What does Postgres do with the two `INSERT`s, and what does each client get?
-3. What is the `WHERE` in the claim's `ON CONFLICT ... DO UPDATE` for?
-4. Why does the middleware fingerprint the body, and what happens when the fingerprint differs?
-5. Why are refusals not saved for replaying?
-6. Why does the middleware read the request body into bytes and build a new request?
-7. What failure does the unique index on `(customer_id, idempotency_key)` cover that the middleware can't?
-8. Why must the phone app make the key when the customer taps "order", not when it sends the request?
+Try each one before you open the answer. (The methods, takeover and per-customer questions are [[backend/frameworks/axum/04-who-can-do-what/036-idempotency-1|Idempotency 1]]'s quiz now.)
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: open id="e48ac8e2" -->
+   Two copies of a request with the same key arrive at the same instant. What does Postgres do with the two `INSERT`s, and what does each client get?
 
-1. Because `POST` means "do this", and doing it twice does it twice: two orders, two charges. Our `PATCH`es set values ("portionsLeft is 20"), so sending one twice leaves things the same as sending it once.
-2. The primary key on `(user_id, key)` lets exactly one insert in. That one gets a row back from `RETURNING` and runs the request. The other conflicts, gets nothing back, reads the row, finds no answer yet, and gets a 409 "still working on it" with `Retry-After: 1`.
-3. To take over a claim that was never answered and is over a minute old: a request whose server stopped half-way. Without it, that key would say "still working on it" forever.
-4. So a retry can be told from a different request that reused a key by mistake. If the fingerprint differs, the answer is a 422 `idempotency-key-reused`, instead of replaying an order the client didn't mean.
-5. Because a refusal changed nothing, so running the request again is safe, and might work (more plates, the shop now open). Saving it would replay the old refusal forever. Also, at this layer a refusal has no body yet: `write_problems` writes it further out.
-6. Because a body is a stream that can only be read once. The middleware needs the bytes to fingerprint them, so it reads them, then builds a new request from the head and those bytes, so the handler can read the body as usual.
-7. The server dying after the order is committed but before the answer is saved. The claim stays unanswered; a later retry takes it over and runs again. The unique index means that run can't insert a second order, and returns the first one instead.
-8. Because the key names the intention, "this order", not the attempt. Made at send time, every retry would get a new key and look like a new order.
+   <details><summary>Answer</summary>
 
-</details>
+   The primary key on `(user_id, key)` lets exactly one insert in. That one gets a row back from `RETURNING` and runs the request. The other conflicts, gets nothing back, reads the row, finds no answer yet, and gets a 409 "still working on it" with `Retry-After: 1`.
+
+   </details>
+
+2. <!-- q: mcq id="88d2447d" -->
+   A retry arrives with a key that is already answered, but its fingerprint differs from the first request's. What happens?
+
+   - [ ] The saved answer is replayed: the key is the key
+   - [x] 422 `idempotency-key-reused`: a different request reused a key, which is a client bug
+   - [ ] 409 "still working on it", because the fingerprint doesn't match
+
+   <details><summary>Answer</summary>
+
+   422 `idempotency-key-reused`. The fingerprint (path and body) is how a retry is told from a different request that reused a key by mistake. Replaying the old order would quietly give the client an order it didn't mean.
+
+   </details>
+
+3. <!-- q: open id="559e9e9d" -->
+   Why are refusals not saved for replaying?
+
+   <details><summary>Answer</summary>
+
+   Because a refusal changed nothing, so running the request again is safe, and might work (more plates, the shop now open). Saving it would replay the old refusal forever. Also, at this layer a refusal has no body yet: `write_problems` writes it further out.
+
+   </details>
+
+4. <!-- q: open id="b97bb7a1" -->
+   Why does the middleware read the request body into bytes and build a new request?
+
+   <details><summary>Answer</summary>
+
+   Because a body is a stream that can only be read once. The middleware needs the bytes to fingerprint them, so it reads them, then builds a new request from the head and those bytes, so the handler can read the body as usual.
+
+   </details>
+
+5. <!-- q: open id="2a25d48a" -->
+   What failure does the unique index on `(customer_id, idempotency_key)` cover that the middleware can't?
+
+   <details><summary>Answer</summary>
+
+   The server dying after the order is committed but before the answer is saved. The claim stays unanswered; a later retry takes it over and runs again. The unique index means that run can't insert a second order, and returns the first one instead.
+
+   </details>
+
+6. <!-- q: open id="aa7af7cf" -->
+   Why must the phone app make the key when the customer taps "order", not when it sends the request?
+
+   <details><summary>Answer</summary>
+
+   Because the key names the intention, "this order", not the attempt. Made at send time, every retry would get a new key and look like a new order.
+
+   </details>
 
 ## Practice
 <!-- bite: 7b67db89-82e1-4411-b2df-bade26b8fd89 -->
 
-1. Delete keys older than 24 hours: write the SQL, and decide where it should run (lesson 18 has a home for it).
-2. Make the fingerprint include the user's id and the method too. Is either needed, given the table's key and the `POST` check?
-3. Add idempotency to `POST /v2/menu`. What should the second layer be for dishes?
-4. Write a `oneshot` test that sends the same order twice through the whole app and checks the second has `idempotent-replayed: true` and the same body.
-5. Replay the original `Content-Type` instead of assuming `application/json`: save it in a new column, with a migration.
+1. Add idempotency to `POST /v2/menu`. What should the second layer be for dishes?
+2. Write a `oneshot` test that sends the same order twice through the whole app and checks the second has `idempotent-replayed: true` and the same body.
+3. Replay the original `Content-Type` instead of assuming `application/json`: save it in a new column, with a migration.
 
-**Done when** a v2 `POST` with an `Idempotency-Key` runs once and replays its answer to retries (marked `Idempotent-Replayed`), a reused key with a different body is a 422, two at once give one result and one 409, refusals release the key, a stuck claim is taken over after a minute, the same customer and key can never make two orders even if the middleware is skipped, and `cargo test` passes.
+**Done when** a v2 `POST` with an `Idempotency-Key` runs once and replays its answer to retries (marked `Idempotent-Replayed`), a reused key with a different body is a 422, two at once give one result and one 409, refusals release the key, the same customer and key can never make two orders even if the middleware is skipped, and `cargo test` passes.
 
 ## Before moving on
 <!-- bite: 4147f248-6420-4f85-b411-4901944bdd54 -->
 
-Mama Put now knows who's calling, what each person may do, defends itself against the everyday attacks, and a retried order happens exactly once. With this lesson's key and lesson 8's guarded plate together, a customer on a bus can tap "order" as many times as the tunnel makes them, and get one jollof.
+Mama Put now knows who's calling, what each person may do, defends itself against the everyday attacks, and a retried order happens exactly once. With this lesson's key and [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]]'s guarded plate together, a customer on a bus can tap "order" as many times as the tunnel makes them, and get one jollof.
 
-There are 25 tests now, but they grew one lesson at a time: some test services, some test SQL, two test the whole app with `oneshot`, and there's no shared way to build an app for a test, log in as Ada, or check a problem response. Next lesson closes Part 3: testing, with one test app builder, `oneshot` against the whole router, a test for every rule from lessons 12 to 15, and what's worth testing at each level.
+There are 25 tests now, but they grew one lesson at a time: some test services, some test SQL, two test the whole app with `oneshot`, and there's no shared way to build an app for a test, log in as Ada, or check a problem response. Next lessons close Part 3: testing, with one test app builder, `oneshot` against the whole router, a test for every rule from [[backend/frameworks/axum/04-who-can-do-what/029-authentication-1|Authentication]] to here, and what's worth testing at each level.
+
+**Next:** [[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Testing 1]]. One `TestApp`, and whole-app tests through the real router.
 
 ## Related
 <!-- bite: 48a3d7b3-0595-43e6-bb40-fcfe3cc745c0 -->
 
-- [[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Next: Testing]]
+- [[backend/frameworks/axum/04-who-can-do-what/036-idempotency-1|Previous: Idempotency 1]]
+- [[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Next: Testing 1]]
 - [[backend/frameworks/net-http/04-who-can-do-what/032-idempotency-1|The same lesson in net/http]] — a response recorder, and the same two layers
-- [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and Retries]] — the idea, and how clients should retry
-- [[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL]] — the guarded update and rollback on `Drop` this lesson leans on
+- [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]] — the guarded update and rollback on `Drop` this lesson leans on
 
 ## About this lesson
 <!-- bite: 7f395080-b8eb-493e-98d1-72223faf781a -->
 
-**Level:** Advanced. Lesson 15 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8 and sqlx 0.9. Covers which HTTP methods are idempotent, an `Idempotency-Key` scheme scoped per customer, claiming a key in one `INSERT ... ON CONFLICT ... DO UPDATE ... WHERE` with takeover of stale claims, a request fingerprint over path and body, a middleware that buffers request and response bodies with `into_parts`, `to_bytes` and `from_parts`, replaying saved answers with `Idempotent-Replayed`, 409 with `Retry-After` while in progress and 422 for a reused key, releasing the key on refusals and why refusals aren't saved in this design, a second layer with a unique index and `ON CONFLICT DO NOTHING` that returns the first order and rolls back with `drop(tx)`, and what the client must do.
-
-Split from the old lesson *Idempotency* on 2026-12-10 into 2 parts, without re-checking the content; this is part 2. Earlier parts: [[backend/frameworks/axum/04-who-can-do-what/036-idempotency-1|Idempotency 1: Keys and the Store]].
+- **Not run yet:** brought to the standard on 2026-12-12 (Before/What/Where/Terms front matter, picture, tagged quiz split from part 1, stale "lesson N" mentions now named links, `**Next:**` and Previous hand-offs, About corrected) without running the code again.
+- **Level:** Advanced. Lesson 37, part 2 of 2 on idempotency, in [[backend/frameworks/axum/index|Axum]]. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8 and sqlx 0.9. Covers the middleware that buffers request and response bodies with `into_parts`, `to_bytes` and `from_parts`, a request fingerprint over path and body, the four outcomes — pass through, run and save, replay the saved answer with `Idempotent-Replayed`, 409 with `Retry-After` while in progress and 422 for a reused key — releasing the key on refusals and why refusals aren't saved in this design, a second layer with a unique index and `ON CONFLICT DO NOTHING` that returns the first order and rolls back with `drop(tx)`, and what the client must do.
+- **Written:** split from the old lesson *Idempotency* on 2026-12-10 into 2 parts; this is part 2. Brought to the standard on 2026-12-12. Earlier part: [[backend/frameworks/axum/04-who-can-do-what/036-idempotency-1|Idempotency 1: Keys and the Store]].

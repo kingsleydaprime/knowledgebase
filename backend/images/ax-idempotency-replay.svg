@@ -1,0 +1,56 @@
+<svg role="img" width="1210pt" height="142pt"
+ viewBox="0.00 0.00 1210.00 142.00" xmlns="http://www.w3.org/2000/svg">
+<title>the middleware turns a claim into four outcomes: no key or not a POST passes through, a new claim runs and saves its answer, an answered claim with the same fingerprint replays it marked Idempotent-Replayed and a different fingerprint is a 422, an unanswered claim is a 409, and a refusal releases the key; the unique index on (customer_id, idempotency_key) is the backstop that returns the first order if a crash-and-retry reaches the handler twice</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 124.16)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-124.16 1192.35,-124.16 1192.35,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M901.22,-106.16C901.22,-106.16 599.88,-106.16 599.88,-106.16 593.88,-106.16 587.88,-100.16 587.88,-94.16 587.88,-94.16 587.88,-81.08 587.88,-81.08 587.88,-75.08 593.88,-69.08 599.88,-69.08 599.88,-69.08 901.22,-69.08 901.22,-69.08 907.22,-69.08 913.22,-75.08 913.22,-81.08 913.22,-81.08 913.22,-94.16 913.22,-94.16 913.22,-100.16 907.22,-106.16 901.22,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="750.55" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">claim(key, fingerprint) for this customer</text>
+<text xml:space="preserve" text-anchor="middle" x="750.55" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">plus who is asking (no token: handler gives its 401)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M399.6,-37.08C399.6,-37.08 109.5,-37.08 109.5,-37.08 103.5,-37.08 97.5,-31.08 97.5,-25.08 97.5,-25.08 97.5,-12 97.5,-12 97.5,-6 103.5,0 109.5,0 109.5,0 399.6,0 399.6,0 405.6,0 411.6,-6 411.6,-12 411.6,-12 411.6,-25.08 411.6,-25.08 411.6,-31.08 405.6,-37.08 399.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="254.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">New: run the request</text>
+<text xml:space="preserve" text-anchor="middle" x="254.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">success saved for replay, refusal releases the key</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M616.33,-68.47C548.78,-59.33 466.86,-48.25 398.07,-38.95"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="398.69,-36.21 390.38,-37.91 397.93,-41.76 398.69,-36.21"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M660.22,-37.08C660.22,-37.08 448.87,-37.08 448.87,-37.08 442.87,-37.08 436.87,-31.08 436.87,-25.08 436.87,-25.08 436.87,-12 436.87,-12 436.87,-6 442.87,0 448.87,0 448.87,0 660.22,0 660.22,0 666.22,0 672.22,-6 672.22,-12 672.22,-12 672.22,-25.08 672.22,-25.08 672.22,-31.08 666.22,-37.08 660.22,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="554.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Done, same fingerprint: replay</text>
+<text xml:space="preserve" text-anchor="middle" x="554.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">same status, body, Location, marked</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M697.51,-68.47C672.45,-59.89 642.39,-49.6 616.31,-40.68"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="617.54,-38.14 609.06,-38.2 615.73,-43.44 617.54,-38.14"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M899.72,-37.08C899.72,-37.08 709.38,-37.08 709.38,-37.08 703.38,-37.08 697.38,-31.08 697.38,-25.08 697.38,-25.08 697.38,-12 697.38,-12 697.38,-6 703.38,0 709.38,0 709.38,0 899.72,0 899.72,0 905.72,0 911.72,-6 911.72,-12 911.72,-12 911.72,-25.08 911.72,-25.08 911.72,-31.08 905.72,-37.08 899.72,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="804.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Done, different fingerprint &#45;&gt; 422</text>
+<text xml:space="preserve" text-anchor="middle" x="804.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a key reused for a new request</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M765.02,-68.64C770.95,-61.28 777.92,-52.62 784.34,-44.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="786.25,-46.73 789.09,-38.74 781.89,-43.22 786.25,-46.73"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1162.35,-36.54C1162.35,-36.54 948.75,-36.54 948.75,-36.54 942.75,-36.54 936.75,-30.54 936.75,-24.54 936.75,-24.54 936.75,-12.54 936.75,-12.54 936.75,-6.54 942.75,-0.54 948.75,-0.54 948.75,-0.54 1162.35,-0.54 1162.35,-0.54 1168.35,-0.54 1174.35,-6.54 1174.35,-12.54 1174.35,-12.54 1174.35,-24.54 1174.35,-24.54 1174.35,-30.54 1168.35,-36.54 1162.35,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="1055.55" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">InProgress &#45;&gt; 409 with Retry&#45;After: 1</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M833.09,-68.47C874.26,-59.41 924.12,-48.45 966.19,-39.19"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="966.63,-41.96 973.84,-37.51 965.43,-36.49 966.63,-41.96"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M497.1,-106.16C497.1,-106.16 12,-106.16 12,-106.16 6,-106.16 0,-100.16 0,-94.16 0,-94.16 0,-81.08 0,-81.08 0,-75.08 6,-69.08 12,-69.08 12,-69.08 497.1,-69.08 497.1,-69.08 503.1,-69.08 509.1,-75.08 509.1,-81.08 509.1,-81.08 509.1,-94.16 509.1,-94.16 509.1,-100.16 503.1,-106.16 497.1,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="254.55" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the backstop in the orders table</text>
+<text xml:space="preserve" text-anchor="middle" x="254.55" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">unique (customer_id, idempotency_key): a crash&#45;and&#45;retry gets the first order back</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M254.55,-68.64C254.55,-61.88 254.55,-54.02 254.55,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="257.35,-47.08 254.55,-39.08 251.75,-47.08 257.35,-47.08"/>
+</g>
+</g>
+</svg>

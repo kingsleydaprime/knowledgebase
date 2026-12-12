@@ -4,7 +4,41 @@ id: 0341c198-2870-4c25-ba49-aed1dc27889c
 
 # Testing 2: Permissions, Contracts and a Real Database
 
-**This lesson carries on from [[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Testing 1: Unit and HTTP Tests]].**
+[[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Testing 1]] built the harness. But a harness proves nothing alone. How do the promises from auth, authorization, security, idempotency and versioning each get tested through the real routes — and how do you know a test can fail at all?
+
+## Before you start
+<!-- bite: 4fd48fc3-2d1a-463f-9e3b-51108d8b3c27 -->
+
+You should have:
+
+1. Finished [[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Testing 1]], so `TestApp`, `Call` and `assert_problem` exist in `tests/common/mod.rs` and `cargo test` passes.
+
+After this lesson you will be able to:
+
+1. Test the auth promises through the routes: identical login failures, 401s, and a stolen refresh token ending every session.
+2. Check the permission table route by route, and prove a test can fail with a mutation check.
+3. Race ten customers at the last plate with `join_all`, and check idempotency from both sides.
+4. Test security headers, CORS, the login limit and both version shapes — including v1 gone after its sunset — and say what makes a test worth trusting.
+
+## What proving a promise through the routes is
+<!-- bite: 7d8c5ad8-3eb6-4162-bed9-13bf11bad38e -->
+
+**Proving a promise through the routes means sending the request exactly as a phone would — through every layer, extractor and header — and checking exactly what the phone would see.** The service tests already proved the rules inside. This lesson proves the *enforcement*: that the route remembered its permission, that the refusal has the promised shape, that ten racers make one order, and that a date in June 2027 turns v1 off — all with the clock as an input, never the wall clock.
+
+This is part 2 of 2 on testing, and the last lesson of Part 3. [[backend/frameworks/axum/05-what-real-products-need/040-payments-and-webhooks-1|Payments and Webhooks 1]] starts Part 4, and every promise from here comes with its test in this harness.
+
+## Where we stopped
+<!-- bite: 7f9a4401-559b-490f-8556-e8093ea64322 -->
+
+`TestApp` can send any request and check any problem response — and so far it has checked nothing. The auth, authorization, security, idempotency and versioning promises are each tested somewhere (a service, a unit test, two hand-built whole-app tests), but not through the routes a client actually uses.
+
+## Terms used in this lesson
+<!-- bite: 5a6c8e91-10d2-4510-8c59-4709d4198269 -->
+
+1. **Mutation check**: This is breaking the code on purpose to see that a test fails. A test that still passes was never testing anything.
+2. **Permission table**: This is a list of routes down one side and roles across the top, with the status each role should get on each route — checked cell by cell through the real routes.
+
+(Unit test, integration test, whole-app test, test harness and flaky test are [[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Testing 1]]'s Terms.)
 
 ## Step 4: the auth promises
 <!-- bite: e96049bf-aa55-4429-8474-a1c6e996838e -->
@@ -25,7 +59,7 @@ async fn wrong_password_and_no_account_look_the_same(pool: PgPool) {
 }
 ```
 
-That's lesson 12's "don't tell an attacker which emails exist", as a test: the two answers must be identical. The others check sign-up and `/me` (and that no `passwordHash` ever appears), the 401 for no token or a bad one, and the stolen refresh token:
+That's [[backend/frameworks/axum/04-who-can-do-what/029-authentication-1|Authentication 1]]' "don't tell an attacker which emails exist", as a test: the two answers must be identical. The others check sign-up and `/me` (and that no `passwordHash` ever appears), the 401 for no token or a bad one, and the stolen refresh token:
 
 ```rust
     let adas_phone = app.post("/v2/auth/refresh").json(json!({"refreshToken": stolen})).send().await;
@@ -37,12 +71,12 @@ That's lesson 12's "don't tell an attacker which emails exist", as a test: the t
     app.post("/v2/auth/refresh").json(json!({"refreshToken": new_one})).send().await.assert_problem(StatusCode::UNAUTHORIZED, "invalid-refresh");
 ```
 
-Lesson 12 tested this in the service. This tests it as a phone and a thief would see it, through the routes, the JSON and the problem codes.
+[[backend/frameworks/axum/04-who-can-do-what/030-authentication-2|Authentication 2]] tested this in the service. This tests it as a phone and a thief would see it, through the routes, the JSON and the problem codes.
 
 ## Step 5: a table of permissions
 <!-- bite: 1a634a53-4b78-4591-aaa2-92fc290a2694 -->
 
-Lesson 13's policy has a unit test for every cell of the table. But the table is only half the story: a route could forget its `Can<...>`, or take the wrong one. So the table is checked again, through the real routes, in `tests/permissions.rs`:
+[[backend/frameworks/axum/04-who-can-do-what/032-authorization-1|Authorization 1]]' policy has a unit test for every cell of the table. But the table is only half the story: a route could forget its `Can<...>`, or take the wrong one. So the table is checked again, through the real routes, in `tests/permissions.rs`:
 
 ```rust
     // (method, path, body, what each of nobody / customer / staff / admin gets)
@@ -75,6 +109,13 @@ assertion `left == right` failed: Customer POST /v2/menu: {"data":{"id":2,"name"
 It names the cell. That's a **mutation check**, and it's worth doing for every test that guards something important: break the code, watch the test fail, put the code back. A test you've never seen fail might not be testing what you think.
 
 The same file checks ownership through the routes: Ada reads her order (200), Bayo gets a 404 problem for it, the cook gets 200, and Bayo's list is empty.
+
+## Seeing every role on every route
+<!-- bite: 2a3caa93-57d8-4d17-9b98-e856c2685d70 -->
+
+Four routes, four roles, sixteen expected statuses — one table, read by a reviewer, sent as every role by a loop. Break the policy on purpose (let customers write the menu) and the failure names its cell: `Customer POST /v2/menu`, 201 instead of 403. That is the mutation check: a test you have watched fail is a test you can trust.
+
+![The permission table checked through the real routes: four protected routes by nobody, customer, staff and admin (401/403/201-style cells), sixteen checks from four lines of table, and a mutation check that fails naming Customer POST /v2/menu at 201 instead of 403](../../../images/ax-route-permissions.svg)
 
 ## Step 6: orders, and things at the same time
 <!-- bite: fd6ca385-5959-4370-a7a7-e2bc71b50b65 -->
@@ -115,9 +156,9 @@ async fn ten_customers_one_last_plate(pool: PgPool) {
 }
 ```
 
-**`join_all`** takes many futures and waits for all of them, driving them together. While one request waits for Postgres, the others make progress, so the ten guarded `UPDATE`s really do arrive together. (Lesson 8 used `tokio::spawn`; that needs each task to own its data, and `send` borrows the app. `join_all` runs them on the test's own task, so borrowing is fine.)
+**`join_all`** takes many futures and waits for all of them, driving them together. While one request waits for Postgres, the others make progress, so the ten guarded `UPDATE`s really do arrive together. ([[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]] used `tokio::spawn`; that needs each task to own its data, and `send` borrows the app. `join_all` runs them on the test's own task, so borrowing is fine.)
 
-And lesson 15's promise:
+And [[backend/frameworks/axum/04-who-can-do-what/037-idempotency-2|Idempotency 2]]' promise:
 
 ```rust
     let first = order().send().await;
@@ -192,31 +233,22 @@ test result: ok. 3 passed; 0 failed; ...
 4. **Watch each important test fail once.** The mutation check from step 5.
 5. **A failure says what broke.** `"Customer POST /v2/menu"` in the assertion message, the body printed beside the status, `#[track_caller]` on helpers. You should rarely need a debugger to read a failing test.
 
-And three things these tests don't do, on purpose: they don't check log lines (lesson 37 has better tools), they don't measure speed (lesson 37 again), and they don't hit real Paystack (lesson 17 fakes it, the way lesson 5 faked the clock). **`cargo llvm-cov`** (`cargo install cargo-llvm-cov`) shows which lines no test ever runs; it's a good way to find a rule nobody tests, and a bad target to chase to 100%.
+And three things these tests don't do, on purpose: they don't check log lines ([[backend/frameworks/axum/08-production/081-observability-1|Observability 1]] has better tools), they don't measure speed ([[backend/frameworks/axum/08-production/085-load-testing-1|Load Testing 1]]), and they don't hit real Paystack ([[backend/frameworks/axum/05-what-real-products-need/040-payments-and-webhooks-1|Payments and Webhooks 1]] fakes it, the way [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|State and Dependency Injection]] faked the clock). **`cargo llvm-cov`** (`cargo install cargo-llvm-cov`) shows which lines no test ever runs; it's a good way to find a rule nobody tests, and a bad target to chase to 100%.
 
 ## The Rust in this lesson
 <!-- bite: 0b431ec9-3ef0-4742-a6b4-c63449868ad4 -->
 
-1. **`[dev-dependencies]`**, with `cargo add --dev`.
-2. **The `tests/` folder**: each file a separate crate using only the public API; **`tests/common/mod.rs`** for shared code, with `mod common;`.
-3. **`#![allow(dead_code)]`** at the top of a module: each test file uses different helpers, and that's fine.
-4. **The builder pattern**: methods taking `mut self` and returning `Self`.
-5. **A struct borrowing another, `Call<'a>`**, written `Call<'_>` where Rust can work it out.
-6. **`Default` for test settings, and `..Settings::default()`**.
-7. **`serde_json::json!`** and indexing a `Value`, `body["data"]["email"]`.
-8. **`#[track_caller]`**: report a failure at the caller's line.
-9. **`futures::future::join_all`**: drive many futures together.
-10. **`cargo test --test name`** and **`cargo test filter`**.
+1. **`Default` for test settings, and `..Settings::default()`**: change one field, keep the rest.
+2. **`futures::future::join_all`**: drive many futures together, on the test's own task.
+
+(`[dev-dependencies]`, the `tests/` folder and `tests/common/mod.rs`, the builder pattern and `Call<'_>`, `json!`, `#[track_caller]` and `cargo test --test name` are [[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Testing 1]]'s list. `#![allow(dead_code)]` at the top of a module, for helpers a given test file doesn't use, came with the harness there too.)
 
 ## Your project so far
 <!-- bite: 8b19edba-de97-4079-8a59-fad69967afa0 -->
 
 ```text
 mama-put/
-├── Cargo.toml             ← [dev-dependencies] futures
 └── tests/
-    ├── common/
-    │   └── mod.rs         ← TestApp (real AppState, fixed clock, Settings), Call, Reply, assert_problem, user, dish
     ├── auth.rs            ← 4: sign up and /me, identical login failures, 401s, stolen refresh token
     ├── permissions.rs     ← 2: the role table on every protected route; someone else's order is 404
     ├── orders.rs          ← 4: priced by the menu, closed at night, ten customers one plate, a retry is the same order
@@ -224,73 +256,102 @@ mama-put/
     └── versions.rs        ← 3: two shapes, v1's orders and staff key, v1 gone after the sunset
 ```
 
+Only the new or changed files are shown. `Cargo.toml` and `tests/common/mod.rs` are [[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Testing 1]]'s tree.
+
 ## Common mistakes
 <!-- bite: 1ec24bd5-0c95-4305-b2df-61871ad6d328 -->
 
 1. **Tests that share a database.** They pass alone and fail together. One database per test.
 2. **Tests that read the real clock.** They pass by day and fail by night. Make time an input.
-3. **Only unit tests.** Every piece works, and the route forgot its `Can<...>`. Test promises through the routes.
-4. **Only whole-app tests.** A table of 40 edge cases for `camel_case` is clearer, and faster, as a unit test.
-5. **Building `AppState` by hand in every test.** Twelve fields, copied, drifting. One `TestApp`.
-6. **Setting up through the API when it isn't the point.** Slow, and a sign-up bug fails every test at once. Set up with SQL; check with the API.
-7. **Never seeing a test fail.** It might be checking nothing. Break the code once.
-8. **Assertion messages that say nothing.** `assertion failed` at line 58 of a loop. Say which case.
+3. **Never seeing a test fail.** It might be checking nothing. Break the code once.
+4. **Assertion messages that say nothing.** `assertion failed` at line 58 of a loop. Say which case.
+
+(Only unit tests, only whole-app tests, building `AppState` by hand and setting up through the API are [[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Testing 1]]'s.)
 
 ## Check your understanding
 <!-- bite: 30ffb9b7-507e-4f48-96e7-cdbe19856114 -->
 
-1. What is each level of test (unit, service on a database, whole app) best at, and why can Mama Put lean on whole-app tests more than the usual pyramid suggests?
-2. What's different about a test in `tests/` compared with one in `src/`?
-3. Why does `TestApp` stop the clock at noon in Lagos, but sign tokens with the real clock?
-4. What does `assert_problem` check, and what does `#[track_caller]` change about a failure?
-5. Why set up dishes and roles with SQL, but check results through the API?
-6. Lesson 13 already tests every cell of the policy. Why test the table again through the routes?
-7. Why does the last-plate test use `join_all`, and why not `tokio::spawn` like lesson 8?
-8. What is a mutation check, and what did the one in this lesson show?
+Try each one before you open the answer. (The levels, `tests/` folder, clock and `assert_problem` questions are [[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Testing 1]]'s quiz now.)
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: open id="5bdb34f5" -->
+   [[backend/frameworks/axum/04-who-can-do-what/032-authorization-1|Authorization 1]] already tests every cell of the policy. Why test the table again through the routes?
 
-1. Unit tests are best at exact and edge cases of one piece, fast; service tests at the rules and the SQL together; whole-app tests at what clients actually see, through every layer. Mama Put can lean on whole-app tests because `oneshot` needs no network and `#[sqlx::test]` makes a database in milliseconds, so they're cheap.
-2. A test in `tests/` is compiled as a separate crate and can only use what `lib.rs` makes public, like `main.rs`. A test in `src/` is a child module and can see private items. So `tests/` proves things through the public front door.
-3. The clock is stopped so the shop-hours rule gives the same answer whenever the tests run; a test about the time must choose the time. Tokens use the real clock because jsonwebtoken checks expiry against the computer's real time, and a token signed at a stopped time in the past would already be expired.
-4. The status, the `application/problem+json` content type, the error code, and that a request id is present: lesson 7's whole promise about errors, in one line. `#[track_caller]` makes a failure report the line in the test that called it, not a line inside the helper.
-5. Setting up with SQL is fast, exact, and doesn't depend on other routes working, so a bug in one route doesn't fail every test. Checking through the API means the test sees exactly what a client sees.
-6. Because the unit test only proves `allows` is right. A route could still forget its `Can<...>`, take the wrong permission, or a layer could get in the way. The route table proves each real route enforces the policy.
-7. To make the ten requests really overlap: `join_all` drives them together, so while one waits for Postgres the others proceed. `tokio::spawn` needs each task to own what it uses, and `send` borrows the `TestApp`; `join_all` runs them on the test's own task, where borrowing is fine.
-8. Breaking the code on purpose to check that a test fails. Letting customers change the menu made the permissions test fail, naming `Customer POST /v2/menu`, 201 instead of 403, which proves that test really guards that rule.
+   <details><summary>Answer</summary>
 
-</details>
+   Because the unit test only proves `allows` is right. A route could still forget its `Can<...>`, take the wrong permission, or a layer could get in the way. The route table proves each real route enforces the policy.
+
+   </details>
+
+2. <!-- q: open id="568c4ac2" -->
+   Why does the last-plate test use `join_all`, and why not `tokio::spawn` like [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]]?
+
+   <details><summary>Answer</summary>
+
+   To make the ten requests really overlap: `join_all` drives them together, so while one waits for Postgres the others proceed. `tokio::spawn` needs each task to own what it uses, and `send` borrows the `TestApp`; `join_all` runs them on the test's own task, where borrowing is fine.
+
+   </details>
+
+3. <!-- q: open id="0b5956bc" -->
+   What is a mutation check, and what did the one in this lesson show?
+
+   <details><summary>Answer</summary>
+
+   Breaking the code on purpose to check that a test fails. Letting customers change the menu made the permissions test fail, naming `Customer POST /v2/menu`, 201 instead of 403, which proves that test really guards that rule.
+
+   </details>
+
+4. <!-- q: mcq id="2fded7f9" -->
+   A test sets the clock to 2 June 2027 and asks for v1's menu, the old unversioned menu path, and v2's menu. What does it get?
+
+   - [ ] 200, 200, 200: the clock only affects shop hours
+   - [x] 410 `version-retired`, 410 `version-retired`, 200: v1 died at the 1 June 2027 sunset
+   - [ ] 404, 404, 200: retired paths are simply not found
+
+   <details><summary>Answer</summary>
+
+   410, 410, 200. After the sunset ([[backend/frameworks/axum/03-designing-the-api-properly/026-versioning-3|Versioning 3]]) every v1 path answers `version-retired` with status 410, while v2 carries on. The test runs today because the clock is an input the test chooses.
+
+   </details>
+
+5. <!-- q: exact id="019a1126" answer="16" -->
+   Step 8's run lists `auth` 4, `orders` 4, `permissions` 2, `security` 3 and `versions` 3 whole-app tests, beside 25 unit and service tests. How many whole-app tests is that in all?
+
+   <details><summary>Answer</summary>
+
+   16 (4 + 4 + 2 + 3 + 3), beside the 25 earlier tests: 41 in all.
+
+   </details>
 
 ## Practice
 <!-- bite: 45c8f215-e1cb-4a18-83b0-2d7f6a2b4ed4 -->
 
-1. Move lesson 11's docs test and lesson 10's sunset test into `tests/`, using `TestApp`, and delete their hand-built `AppState`s.
+1. Move [[backend/frameworks/axum/03-designing-the-api-properly/026-versioning-3|Versioning 3]]' sunset test into `tests/`, using `TestApp` with a future clock, and delete its hand-built `AppState`.
 2. Add rows to the permissions table for `PATCH /v2/orders/{id}/status` and `DELETE /v2/menu/{id}`. What does a customer get for each?
 3. Write a whole-app test for photo uploads: a real PNG gets a `photoUrl`, and HTML named `.jpg` gets `not-an-image`. (Build the multipart body by hand, or add `reqwest`'s `multipart` as a dev-dependency.)
-4. Do a mutation check on lesson 15: remove the `ON CONFLICT` from the order `INSERT`. Which tests fail, and which one should?
+4. Do a mutation check on [[backend/frameworks/axum/04-who-can-do-what/037-idempotency-2|Idempotency 2]]: remove the `ON CONFLICT` from the order `INSERT`. Which tests fail, and which one should?
 5. Run `cargo llvm-cov --html` and find one rule no test runs. Write the test.
 
-**Done when** every whole-app test uses one `TestApp` with a stopped clock and its own database, the auth, permissions, orders, security and versions promises from lessons 10 to 15 are each tested through the real routes, the permission table covers every protected route and role, you've watched at least one important test fail on purpose, and `cargo test` runs 41 tests and passes.
+**Done when** the auth, permissions, orders, security and versions promises from [[backend/frameworks/axum/04-who-can-do-what/029-authentication-1|Authentication]] through [[backend/frameworks/axum/04-who-can-do-what/037-idempotency-2|Idempotency]] are each tested through the real routes, the permission table covers every protected route and role, you've watched at least one important test fail on purpose, and `cargo test` runs 41 tests and passes.
 
 ## Before moving on
 <!-- bite: 69900f28-dd70-41d8-a74b-67d5e3a134cf -->
 
 That's Part 3 done. Mama Put knows who's calling and what they may do, defends itself, makes retries safe, and now *proves* all of it on every change: 41 tests, each in its own fresh world, most of them talking to the app exactly as a phone would.
 
-Next is Part 4, what real products need, starting with the money. Next lesson: payments and webhooks, with Paystack checkout in kobo, receiving and verifying Paystack's webhooks, and sending signed webhooks of our own. And now that there's a harness, every new promise comes with its test.
+Next is Part 4, what real products need, starting with the money: Paystack checkout in kobo, receiving and verifying Paystack's webhooks, and sending signed webhooks of our own. And now that there's a harness, every new promise comes with its test.
+
+**Next:** [[backend/frameworks/axum/05-what-real-products-need/040-payments-and-webhooks-1|Payments and Webhooks 1]]. Starting a checkout, because paying spans requests.
 
 ## Related
 <!-- bite: 8023687a-96ca-417b-b4c5-1678305d05f0 -->
 
-- [[backend/frameworks/axum/05-what-real-products-need/040-payments-and-webhooks-1|Next: Payments and Webhooks]]
-- [[backend/frameworks/net-http/04-who-can-do-what/034-testing-1|The same lesson in net/http]] — `httptest`, a fake store, and integration tests on a real database
-- [[backend/15-testing-and-hardening/index|Practices]] — testing, and other habits of working software
-- [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|State and Dependency Injection]] — why the clock could be stopped at all
+- [[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Previous: Testing 1]]
+- [[backend/frameworks/axum/05-what-real-products-need/040-payments-and-webhooks-1|Next: Payments and Webhooks 1]]
+- [[backend/frameworks/net-http/04-who-can-do-what/035-testing-2|The same lesson in net/http]] — `httptest`, a fake store, and integration tests on a real database
 
 ## About this lesson
 <!-- bite: e28cf5ef-5430-407f-acf2-eb331d09b752 -->
 
-**Level:** Intermediate → Advanced. Lesson 16 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8, sqlx 0.9 and futures 0.3. Covers what unit, service and whole-app tests are each best at and why `oneshot` and `#[sqlx::test]` make whole-app tests cheap, the `tests/` folder and `tests/common/mod.rs`, a `TestApp` building the real `AppState` with a stopped clock and adjustable `Settings`, a builder for requests and an `assert_problem` with `#[track_caller]`, setting up with SQL and checking through the API, auth promises through the routes, a role-by-route permission table, ten concurrent orders with `join_all`, idempotency checked from both sides, security headers, CORS and the rate limit, version shapes and the sunset with a future clock, a mutation check, and what makes tests trustworthy.
-
-Split from the old lesson *Testing* on 2026-12-10 into 2 parts, without re-checking the content; this is part 2. Earlier parts: [[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Testing 1: Unit and HTTP Tests]].
+- **Not run yet:** brought to the standard on 2026-12-12 (Before/What/Where/Terms front matter, picture, tagged quiz split from part 1, stale "lesson N" mentions now named links, `**Next:**` and Previous hand-offs, About corrected) without running the code again.
+- **Level:** Intermediate → Advanced. Lesson 39, part 2 of 2 on testing, in [[backend/frameworks/axum/index|Axum]]. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8, sqlx 0.9 and futures 0.3. Covers auth promises through the routes (identical login failures, 401s, a stolen refresh token), a role-by-route permission table with a mutation check, ten concurrent orders with `join_all`, idempotency checked from both sides, security headers, CORS and the login limit, version shapes and the sunset with a future clock, and what makes tests trustworthy.
+- **Written:** split from the old lesson *Testing* on 2026-12-10 into 2 parts; this is part 2. Brought to the standard on 2026-12-12. Earlier part: [[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Testing 1: Unit and HTTP Tests]].

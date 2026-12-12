@@ -1160,6 +1160,133 @@ def photo_upload():
       up -> sniff -> save -> serve; sniff -> no;''', rankdir='TB')
 
 
+# ---------------------------------------------------------------- 036 idempotency 1
+
+def idempotency_claim():
+    rows = {}                                                      # (user, key) -> {hash, status, at}
+
+    def claim(user, key, h, now):
+        row = rows.get((user, key))
+        if row is None:
+            rows[(user, key)] = {'hash': h, 'status': None, 'at': now}
+            return 'New'
+        if row['status'] is not None:
+            return 'Done'
+        if now - row['at'] > 60:                                   # stale and never answered: takeover
+            row['hash'], row['at'] = h, now
+            return 'New (takeover)'
+        return 'InProgress'
+
+    assert claim(1, 'k', 'h1', 0) == 'New'                         # first copy wins the claim
+    assert claim(1, 'k', 'h1', 0) == 'InProgress'                  # same instant: exactly one loser
+    assert claim(2, 'k', 'h2', 0) == 'New'                         # Bayo's key is a different row
+    assert claim(1, 'k', 'h1', 30) == 'InProgress'                 # still fresh at 30 seconds
+    rows[(1, 'k')]['status'] = 201
+    assert claim(1, 'k', 'h1', 40) == 'Done'                       # answered: the answer can be replayed
+    assert claim(2, 'k', 'h2', 61) == 'New (takeover)'             # unanswered after a minute: taken over
+    graph('idempotency-claim', 'an idempotency key is claimed in one INSERT into idempotency_keys, keyed by '
+          '(user_id, key): the primary key lets exactly one of two copies arriving at the same instant win and run, '
+          'the loser finds the claim held, an answered claim replays, and a claim unanswered for over a minute is '
+          'taken over by the retry', f'''
+      two [label="two copies, same key, same instant\\nboth try the one INSERT"];
+      win [label="the primary key lets one in\\nRETURNING gives a row back: New, run it"];
+      lose [label="the conflict gets no row back\\nreads the claim: unanswered, so InProgress"];
+      done [label="answered: status, body and Location saved\\nthe next copy replays"];
+      stale [label="unanswered over a minute\\nthe server most likely stopped: takeover allowed"];
+      two -> win; two -> lose; win -> done; lose -> stale;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 037 idempotency 2
+
+def idempotency_replay():
+    saved, orders, plates = {}, {}, [5]                             # saved answers, the unique index, portions left
+
+    def place(user, key, h, qty, crash=False):
+        if (user, key) in saved:                                   # the middleware's replay door
+            sh, body = saved[(user, key)]
+            return ('replay', orders[(user, key)]) if sh == h else ('422 reused', None)
+        if (user, key) in orders:                                  # the backstop: insert conflicts, plate given back
+            return ('first order again', orders[(user, key)])
+        if qty > plates[0]:
+            return ('refused', None)                              # nothing saved: the key is released
+        plates[0] -= qty
+        orders[(user, key)] = 8 + len(orders)
+        if not crash:
+            saved[(user, key)] = (h, orders[(user, key)])
+        return ('created', orders[(user, key)])
+
+    assert place(1, 'A', 'h1', 2) == ('created', 8) and plates[0] == 3
+    assert place(1, 'A', 'h1', 2) == ('replay', 8) and plates[0] == 3        # retry: same order, taken once
+    assert place(1, 'A', 'other', 2) == ('422 reused', None) and plates[0] == 3
+    assert place(1, 'C', 'h1', 99) == ('refused', None) and ('C' in [k for _, k in saved]) is False
+    assert place(1, 'C', 'h1', 1) == ('created', 9)                          # released key works later
+    assert place(1, 'D', 'h1', 2, crash=True) == ('created', 10)             # order saved, answer lost to a crash
+    assert place(1, 'D', 'h1', 2) == ('first order again', 10) and plates[0] == 0  # takeover run: index stops a second
+    graph('idempotency-replay', 'the middleware turns a claim into four outcomes: no key or not a POST passes '
+          'through, a new claim runs and saves its answer, an answered claim with the same fingerprint replays it '
+          'marked Idempotent-Replayed and a different fingerprint is a 422, an unanswered claim is a 409, and a '
+          'refusal releases the key; the unique index on (customer_id, idempotency_key) is the backstop that '
+          'returns the first order if a crash-and-retry reaches the handler twice', f'''
+      claim [label="claim(key, fingerprint) for this customer\\nplus who is asking (no token: handler gives its 401)"];
+      new [label="New: run the request\\nsuccess saved for replay, refusal releases the key"];
+      done [label="Done, same fingerprint: replay\\nsame status, body, Location, marked"];
+      diff [label="Done, different fingerprint -> 422\\na key reused for a new request"];
+      prog [label="InProgress -> 409 with Retry-After: 1"];
+      back [label="the backstop in the orders table\\nunique (customer_id, idempotency_key): a crash-and-retry gets the first order back"];
+      claim -> new; claim -> done; claim -> diff; claim -> prog; back -> new;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 038 testing 1
+
+def test_app():
+    def lagos_hour(utc_hour):
+        return (utc_hour + 1) % 24                                  # Lagos is UTC+1
+
+    def shop_open(utc_hour):
+        return 7 <= lagos_hour(utc_hour) < 21                       # opens 7am, closes 9pm Lagos
+
+    assert lagos_hour(11) == 12 and shop_open(11)                   # the default: 11:00 UTC is noon, shop open
+    assert not shop_open(21)                                        # 21:30 UTC is 22:30 in Lagos: closed
+    assert {'now': '2026-11-21T11:00:00Z', 'logins_per_burst': 1000}['logins_per_burst'] == 1000
+    graph('test-app', 'TestApp builds the real AppState on the test own database with the clock stopped at noon '
+          'in Lagos for the rules that read it, the real clock for token expiry, and the login limit raised by '
+          'default; requests go through the whole router with oneshot, no network and no port, and assert_problem '
+          'checks a refusal status, content type, error code and request id in one line', f'''
+      new [label="TestApp::new(pool) / with(Settings)\\nthe real AppState, built once, field by field"];
+      clock [label="the rule clock stopped at noon Lagos\\na test that wants night says so"];
+      token [label="the token clock is the real one\\njsonwebtoken checks expiry against it"];
+      send [label="Call builder -> oneshot(router)\\nevery layer, no network, no port"];
+      reply [label="Reply + assert_problem\\nstatus, content type, code, request id: one line"];
+      new -> clock; new -> token; new -> send -> reply;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 039 testing 2
+
+def route_permissions():
+    table = {'POST /v2/menu': [401, 403, 201, 201],
+             'PATCH /v2/menu/{id}': [401, 403, 200, 200],
+             'GET /v2/orders': [401, 200, 200, 200],
+             'PATCH /v2/admin/users/1/role': [401, 403, 403, 200]}
+    assert sum(len(v) for v in table.values()) == 16                # nobody / customer / staff / admin, four routes
+    assert table['POST /v2/menu'][1] == 403                         # a customer may not write the menu
+    mutated = 201 if table['POST /v2/menu'][1] == 403 else table['POST /v2/menu'][1]
+    assert mutated == 201 and mutated != 403                        # the mutation check fails, naming its cell
+    replies = [201] + [422] * 9                                     # ten customers, one last plate, join_all
+    assert replies.count(201) == 1 and len(replies) == 10
+    assert '2027-06-02' >= '2027-06-01'                             # after the sunset: v1 answers 410, v2 carries on
+    graph('route-permissions', 'the permission table is checked through the real routes: four protected routes by '
+          'nobody, customer, staff and admin give sixteen expected statuses, so a route that forgets its permission '
+          'fails naming its cell (the mutation check: letting customers write the menu turns 403 into 201); the '
+          'same harness races ten customers at one plate with join_all and reads v1 gone after its sunset with a '
+          'clock set in June 2027', f'''
+      table [label="the table: route x role -> status\\nPOST menu 401/403/201/201, and three more rows"];
+      loop [label="send every route as every role\\nsixteen checks from four lines"];
+      mut [label="mutation check: customers may write the menu\\nCustomer POST /v2/menu: 201, wanted 403"];
+      race [label="join_all: ten customers, one plate\\none 201, nine not-enough-portions"];
+      sun [label="clock set to 2 June 2027\\nv1 paths 410 version-retired, v2 200"];
+      table -> loop -> mut; loop -> race; loop -> sun;''', rankdir='TB')
+
+
 if __name__ == '__main__':
     setup()
     four_layers()
@@ -1204,4 +1331,8 @@ if __name__ == '__main__':
     order_ownership()
     security_edge()
     photo_upload()
+    idempotency_claim()
+    idempotency_replay()
+    test_app()
+    route_permissions()
     print('axum pictures done')
