@@ -606,8 +606,13 @@ def connected_fill():
 
 
 def clip_worked_example():
+    # Lesson 15 worked example 3: (0, 4) to (6, 8) against [2, 8] x [2, 6], m = 2/3.
     P0, P1 = (0, 4), (6, 8)
-    a, b = (2, 16 / 3), (3, 6)
+    m = (P1[1] - P0[1]) / (P1[0] - P0[0])
+    assert m == 2 / 3
+    a = (2, P0[1] + m * (2 - P0[0]))            # cut at Left, x = 2
+    b = (P1[0] + (6 - P1[1]) / m, 6)            # cut at Top, y = 6
+    assert a == (2, 16 / 3) and b == (3, 6), (a, b)
     s = Svg(430, 360, 'Clipping the line (0,4) to (6,8) against the window [2,8] x [2,6]: the part inside runs from '
                       '(2, 5.33) to (3, 6); the rest is cut away')
     A = Axes(s, 45, 320, 34, (0, 10), (0, 9))

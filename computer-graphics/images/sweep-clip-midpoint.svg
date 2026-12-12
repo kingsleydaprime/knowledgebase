@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470" role="img">
+<title>Midpoint subdivision of the line from (0, 4) to (6, 8) against the window x from 2 to 8, y from 2 to 6. Halving once gives the midpoint (3, 6) on the top edge. Halving again gives (1.5, 5) and (4.5, 7); the end pieces are rejected whole. The piece from (2.25, 5.5) to (3, 6) is the first with both ends inside. Keep halving and the kept pieces close in on (2, 5.33) to (3, 6), the Cohen-Sutherland answer</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="420.0" x2="70.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="70.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="114.0" y1="420.0" x2="114.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="114.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="158.0" y1="420.0" x2="158.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="158.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="202.0" y1="420.0" x2="202.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="202.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="246.0" y1="420.0" x2="246.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="246.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="290.0" y1="420.0" x2="290.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="290.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="334.0" y1="420.0" x2="334.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="334.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="378.0" y1="420.0" x2="378.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="378.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="422.0" y1="420.0" x2="422.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="422.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="466.0" y1="420.0" x2="466.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="466.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="510.0" y1="420.0" x2="510.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="510.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<line x1="554.0" y1="420.0" x2="554.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="554.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="70.0" y1="420.0" x2="554.0" y2="420.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="424.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="376.0" x2="554.0" y2="376.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="380.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="70.0" y1="332.0" x2="554.0" y2="332.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="336.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="70.0" y1="288.0" x2="554.0" y2="288.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="292.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="70.0" y1="244.0" x2="554.0" y2="244.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="248.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="70.0" y1="200.0" x2="554.0" y2="200.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="204.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="70.0" y1="156.0" x2="554.0" y2="156.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="160.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="70.0" y1="112.0" x2="554.0" y2="112.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="116.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="70.0" y1="68.0" x2="554.0" y2="68.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="72.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="70.0" y1="24.0" x2="554.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="63.0" y="28.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<path d="M 202.0 332.0 L 466.0 332.0 L 466.0 156.0 L 202.0 156.0 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<text x="356.0" y="354.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">window</text>
+<line x1="114.0" y1="244.0" x2="378.0" y2="68.0" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="6 4"/>
+<line x1="213.0" y1="178.0" x2="246.0" y2="156.0" stroke="#059669" stroke-width="3.5"/>
+<circle cx="114.0" cy="244.0" r="4" fill="#6b7280" stroke="none"/>
+<text x="106.0" y="260.0" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">(0, 4)</text>
+<circle cx="180.0" cy="200.0" r="4" fill="#6b7280" stroke="none"/>
+<text x="172.0" y="186.0" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">(1.5, 5)</text>
+<circle cx="246.0" cy="156.0" r="5" fill="#f59e0b" stroke="none"/>
+<text x="256.0" y="176.0" font-size="11.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(3, 6) on the top edge</text>
+<circle cx="312.0" cy="112.0" r="4" fill="#6b7280" stroke="none"/>
+<text x="320.0" y="130.0" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(4.5, 7)</text>
+<circle cx="378.0" cy="68.0" r="4" fill="#6b7280" stroke="none"/>
+<text x="386.0" y="60.0" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(6, 8)</text>
+<text x="239.0" y="214.0" font-size="11.5" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(2.25, 5.5)</text>
+<text x="360.0" y="455.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Orange: first midpoint. Green: the first piece with both ends inside. Halving again closes in on the same answer.</text>
+</svg>

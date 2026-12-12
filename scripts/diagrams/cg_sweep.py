@@ -252,6 +252,179 @@ def point_clip():
     s.save('sweep-point-clipping.svg', OUT)
 
 
+# ---------------------------------------------------------------- lesson 15: Cohen-Sutherland
+def cs_code(p, w):
+    """4-bit TBRL region code of p against window w = (xmin, ymin, xmax, ymax)."""
+    x, y = p
+    xmin, ymin, xmax, ymax = w
+    c = 0
+    if y > ymax:
+        c |= 8          # Top
+    if y < ymin:
+        c |= 4          # Bottom
+    if x > xmax:
+        c |= 2          # Right
+    if x < xmin:
+        c |= 1          # Left
+    return c
+
+
+def cs_clip(p0, p1, w):
+    """Cohen-Sutherland by the slope formulas. Returns (kept_or_None, steps);
+    each step is ((x0, y0), code0, (x1, y1), code1) before that round's test."""
+    xmin, ymin, xmax, ymax = w
+    (x0, y0), (x1, y1) = p0, p1
+    steps = []
+    for _ in range(20):
+        c0, c1 = cs_code((x0, y0), w), cs_code((x1, y1), w)
+        steps.append(((x0, y0), c0, (x1, y1), c1))
+        if c0 | c1 == 0:
+            return ((x0, y0), (x1, y1)), steps
+        if c0 & c1:
+            return None, steps
+        if c0:
+            c, x, y, first = c0, x0, y0, True
+        else:
+            c, x, y, first = c1, x1, y1, False
+        m = (y1 - y0) / (x1 - x0)
+        if c & 8:
+            nx, ny = x + (ymax - y) / m, ymax
+        elif c & 4:
+            nx, ny = x + (ymin - y) / m, ymin
+        elif c & 2:
+            nx, ny = xmax, y + m * (xmax - x)
+        else:
+            nx, ny = xmin, y + m * (xmin - x)
+        if first:
+            x0, y0 = nx, ny
+        else:
+            x1, y1 = nx, ny
+    raise AssertionError('Cohen-Sutherland did not finish')
+
+
+def clip_classes():
+    # Worked examples 1-2: coding points, and the accept / reject tests, window [2, 8] x [2, 6].
+    w = (2, 2, 8, 6)
+    assert cs_code((5, 4), w) == 0 and cs_code((8, 6), w) == 0       # inside, and on the corner
+    assert cs_code((0, 8), w) == 0b1001                              # past Top and Left: a corner region
+    kept, _ = cs_clip((3, 3), (6, 5), w)
+    assert kept == ((3, 3), (6, 5))                                  # OR = 0000: trivial accept
+    kept, steps = cs_clip((0, 0), (1, 5), w)
+    assert kept is None and len(steps) == 1                          # AND = 0001: trivial reject, no cut made
+    assert cs_code((0, 0), w) == 0b0101 and cs_code((1, 5), w) == 0b0001
+    kept, _ = cs_clip((0, 4), (6, 8), w)
+    assert abs(kept[0][1] - 16 / 3) < 1e-9 and abs(kept[1][0] - 3) < 1e-9 and kept[0][0] == 2 and kept[1][1] == 6, kept  # AND = 0000 but not accepted: clip
+    s = Svg(760, 500, 'The three classes of line against the window x from 2 to 8, y from 2 to 6. The line from (3, 3) to '
+                      '(6, 5) has both ends inside, code 0000, so it is drawn as is. The line from (0, 0) to (1, 5) has '
+                      'both ends beyond the left edge, so it is rejected at once. The line from (0, 4) to (6, 8) has its '
+                      'ends out on different sides, so it needs clipping')
+    A = Axes(s, 60, 430, 46, (-1, 9), (0, 9))
+    win = [(2, 2), (8, 2), (8, 6), (2, 6)]
+    A.poly(win, BLUE, 2, fill=FILL)
+    A.label((5, 2), 'window', 0, 22, BLUE, 'middle', 12, 'bold')
+    A.seg((3, 3), (6, 5), GREEN, 3)
+    A.dot((3, 3), GREEN)
+    A.dot((6, 5), GREEN)
+    A.label((3, 3), '(3, 3) 0000', 8, 18, GREEN, size=11.5, weight='bold')
+    A.label((6, 5), '(6, 5) 0000', 8, -10, GREEN, size=11.5, weight='bold')
+    A.seg((0, 0), (1, 5), RED, 2.5, '6 4')
+    A.dot((0, 0), RED)
+    A.dot((1, 5), RED)
+    A.label((0, 0), '(0, 0) 0101', -8, 16, RED, 'end', 11.5, 'bold')
+    A.label((1, 5), '(1, 5) 0001', -10, -8, RED, 'end', 11.5, 'bold')
+    A.seg((0, 4), (6, 8), GREY, 2.5, '6 4')
+    A.seg((2, 16 / 3), (3, 6), ORANGE, 3.5)
+    A.dot((0, 4), GREY)
+    A.dot((6, 8), GREY)
+    A.label((0, 4), '(0, 4) 0001', -8, 18, GREY, 'end', 11.5, 'bold')
+    A.label((6, 8), '(6, 8) 1000', 8, -8, GREY, size=11.5, weight='bold')
+    s.text(380, 470, 'Green: both ends inside, draw as is. Red dashed: both ends past the same edge, reject at once.', 11.5, weight='bold')
+    s.text(380, 490, 'Grey dashed: ends out on different sides, so clip. Orange: the part that is kept.', 11.5, weight='bold')
+    s.save('sweep-clip-classes.svg', OUT)
+
+
+def clip_corner_reject():
+    # Worked example 4: (1, 5) to (4, 1) against [4, 10] x [4, 8] clips once, then both codes have the Bottom bit.
+    w = (4, 4, 10, 8)
+    kept, steps = cs_clip((1, 5), (4, 1), w)
+    assert kept is None and len(steps) == 2, (kept, steps)
+    a, c0, b, c1 = steps[1]
+    assert a == (4, 1) and c0 == 0b0100 and c1 == 0b0100 and c0 & c1 == 0b0100, steps[1]
+    s = Svg(720, 470, 'A line that passes near the corner of the window x from 4 to 10, y from 4 to 8, without entering it. '
+                      'Clipping the left end gives (4, 1), still outside; now both end points have the Bottom bit set, so '
+                      'the line is rejected')
+    A = Axes(s, 70, 420, 44, (0, 11), (0, 9))
+    A.poly([(4, 4), (10, 4), (10, 8), (4, 8)], BLUE, 2, fill=FILL)
+    A.label((7, 4), 'window', 0, 22, BLUE, 'middle', 12, 'bold')
+    A.seg((1, 5), (4, 1), GREY, 2.5, '6 4')
+    A.dot((1, 5), GREY)
+    A.dot((4, 1), ORANGE, 5.5)
+    A.label((1, 5), '(1, 5) 0001', -10, -8, GREY, 'end', 11.5, 'bold')
+    A.label((4, 1), '(4, 1) after the Left clip, code 0100', 10, 18, ORANGE, size=11.5, weight='bold')
+    A.label((4, 5), 'the line misses the corner (4, 4)', 8, -10, GREY, size=11.5)
+    s.text(360, 455, 'Grey dashed: the whole line. Orange: the one cut made before the reject. The kept part is empty.', 12, weight='bold')
+    s.save('sweep-clip-corner-reject.svg', OUT)
+
+
+def clip_several():
+    # Worked example 5: (-1, 5) to (15, 11) against [2, 12] x [2, 8] needs a cut at each end (and the right
+    # end sits past two edges, Top and Right, so the loop must come round again between cuts).
+    w = (2, 2, 12, 8)
+    kept, steps = cs_clip((-1, 5), (15, 11), w)
+    assert kept == ((2, 6.125), (7.0, 8)), kept
+    assert steps[1] == ((2, 6.125), 0, (15, 11), 0b1010), steps[1]
+    s = Svg(760, 470, 'Clipping the line from (-1, 5) to (15, 11) against the window x from 2 to 12, y from 2 to 8. '
+                      'Cut at the left edge gives (2, 6.125); the other end is still past Top and Right, so cut again at '
+                      'the top edge, giving (7, 8). The kept part runs from (2, 6.125) to (7, 8)')
+    A = Axes(s, 60, 420, 36, (-2, 16), (1, 12))
+    A.poly([(2, 2), (12, 2), (12, 8), (2, 8)], BLUE, 2, fill=FILL)
+    A.label((7, 2), 'window', 0, 22, BLUE, 'middle', 12, 'bold')
+    A.seg((-1, 5), (15, 11), GREY, 2.5, '6 4')
+    A.seg((2, 6.125), (7, 8), GREEN, 3.5)
+    A.dot((-1, 5), GREY)
+    A.dot((15, 11), GREY)
+    A.dot((2, 6.125), ORANGE, 5.5)
+    A.dot((7, 8), ORANGE, 5.5)
+    A.label((-1, 5), '(-1, 5) 0001', -8, 18, GREY, 'end', 11.5, 'bold')
+    A.label((15, 11), '(15, 11) 1010', 8, -8, GREY, size=11.5, weight='bold')
+    A.label((2, 6.125), '(2, 6.125) first cut', 8, 20, ORANGE, size=11.5, weight='bold')
+    A.label((7, 8), '(7, 8) second cut', 8, 20, ORANGE, size=11.5, weight='bold')
+    s.text(380, 455, 'Grey dashed: the whole line. Orange dots: the two cuts. Green: the part that is kept.', 12, weight='bold')
+    s.save('sweep-clip-several.svg', OUT)
+
+
+def clip_midpoint():
+    # Worked example 6: midpoint subdivision on (0, 4) to (6, 8), window [2, 8] x [2, 6].
+    w = (2, 2, 8, 6)
+    p0, p1 = (0, 4), (6, 8)
+    mid1 = ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2)
+    assert mid1 == (3, 6) and cs_code(mid1, w) == 0                 # first midpoint lands exactly on the top edge
+    q1 = ((p0[0] + mid1[0]) / 2, (p0[1] + mid1[1]) / 2)
+    q2 = ((mid1[0] + p1[0]) / 2, (mid1[1] + p1[1]) / 2)
+    assert q1 == (1.5, 5) and q2 == (4.5, 7)
+    assert cs_code(p0, w) & cs_code(q1, w) == 0b0001               # (0,4)-(1.5,5): both Left, rejected whole
+    assert cs_code(q2, w) & cs_code(p1, w) == 0b1000               # (4.5,7)-(6,8): both Top, rejected whole
+    r1 = ((q1[0] + mid1[0]) / 2, (q1[1] + mid1[1]) / 2)
+    assert r1 == (2.25, 5.5) and cs_code(r1, w) == 0 and cs_code(mid1, w) == 0   # first fully-inside piece
+    s = Svg(720, 470, 'Midpoint subdivision of the line from (0, 4) to (6, 8) against the window x from 2 to 8, y from 2 to 6. '
+                      'Halving once gives the midpoint (3, 6) on the top edge. Halving again gives (1.5, 5) and (4.5, 7); the '
+                      'end pieces are rejected whole. The piece from (2.25, 5.5) to (3, 6) is the first with both ends inside. '
+                      'Keep halving and the kept pieces close in on (2, 5.33) to (3, 6), the Cohen-Sutherland answer')
+    A = Axes(s, 70, 420, 44, (-1, 10), (0, 9))
+    A.poly([(2, 2), (8, 2), (8, 6), (2, 6)], BLUE, 2, fill=FILL)
+    A.label((5.5, 2), 'window', 0, 22, BLUE, 'middle', 12, 'bold')
+    A.seg(p0, p1, GREY, 2.5, '6 4')
+    A.seg(r1, mid1, GREEN, 3.5)
+    for p, txt, dx, dy, anc in ((p0, '(0, 4)', -8, 16, 'end'), (q1, '(1.5, 5)', -8, -14, 'end'),
+                                (mid1, '(3, 6) on the top edge', 10, 20, 'start'), (q2, '(4.5, 7)', 8, 18, 'start'),
+                                (p1, '(6, 8)', 8, -8, 'start')):
+        A.dot(p, ORANGE if p == mid1 else GREY, 5 if p == mid1 else 4)
+        A.label(p, txt, dx, dy, ORANGE if p == mid1 else GREY, anc, 11.5, 'bold')
+    A.label(r1, '(2.25, 5.5)', 26, 36, GREEN, 'start', 11.5, 'bold')
+    s.text(360, 455, 'Orange: first midpoint. Green: the first piece with both ends inside. Halving again closes in on the same answer.', 12, weight='bold')
+    s.save('sweep-clip-midpoint.svg', OUT)
+
+
 # ---------------------------------------------------------------- lesson 16: Cyrus-Beck
 DIAMOND = [(4, 0), (8, 4), (4, 8), (0, 4)]
 CB_P0, CB_P1 = (1, 1), (7, 6)
@@ -1488,6 +1661,7 @@ if __name__ == '__main__':
                homogeneous_blocks, chaikin_corner, two_p1_pieces, bernstein_cubic, cubic_velocity, bezier_split,
                flatness_picture, bspline_basis, plane_depth, rendering_eq, clip_space, depth_precision, normal_matrix,
                scene_graph, edge_functions, blend_order, microfacets, fbm_picture, ray_cast, mc_noise, slerp_picture,
-               skinning, rigid_body, exercise_map, level_set, translate_scale, compose_steps, compose_final, bspline_pieces):
+               skinning, rigid_body, exercise_map, level_set, translate_scale, compose_steps, compose_final, bspline_pieces,
+               clip_classes, clip_corner_reject, clip_several, clip_midpoint):
         fn()
     print('computer graphics sweep diagrams: done')

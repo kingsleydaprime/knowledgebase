@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" role="img">
+<title>Clipping the line from (-1, 5) to (15, 11) against the window x from 2 to 12, y from 2 to 8. Cut at the left edge gives (2, 6.125); the other end is still past Top and Right, so cut again at the top edge, giving (7, 8). The kept part runs from (2, 6.125) to (7, 8)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="420.0" x2="60.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="60.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-2</text>
+<line x1="96.0" y1="420.0" x2="96.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="96.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="132.0" y1="420.0" x2="132.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="132.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="168.0" y1="420.0" x2="168.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="168.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="204.0" y1="420.0" x2="204.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="204.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="240.0" y1="420.0" x2="240.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="240.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="276.0" y1="420.0" x2="276.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="276.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="312.0" y1="420.0" x2="312.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="312.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="348.0" y1="420.0" x2="348.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="348.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="384.0" y1="420.0" x2="384.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="384.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="420.0" y1="420.0" x2="420.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="420.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="456.0" y1="420.0" x2="456.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="456.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<line x1="492.0" y1="420.0" x2="492.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="492.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="528.0" y1="420.0" x2="528.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="528.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">11</text>
+<line x1="564.0" y1="420.0" x2="564.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="564.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="600.0" y1="420.0" x2="600.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="600.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">13</text>
+<line x1="636.0" y1="420.0" x2="636.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="636.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">14</text>
+<line x1="672.0" y1="420.0" x2="672.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="672.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">15</text>
+<line x1="708.0" y1="420.0" x2="708.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="708.0" y="435.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">16</text>
+<line x1="60.0" y1="420.0" x2="708.0" y2="420.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="53.0" y="424.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="60.0" y1="384.0" x2="708.0" y2="384.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="53.0" y="388.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="60.0" y1="348.0" x2="708.0" y2="348.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="53.0" y="352.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="60.0" y1="312.0" x2="708.0" y2="312.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="53.0" y="316.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="60.0" y1="276.0" x2="708.0" y2="276.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="53.0" y="280.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="60.0" y1="240.0" x2="708.0" y2="240.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="53.0" y="244.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="60.0" y1="204.0" x2="708.0" y2="204.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="53.0" y="208.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="60.0" y1="168.0" x2="708.0" y2="168.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="53.0" y="172.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="60.0" y1="132.0" x2="708.0" y2="132.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="53.0" y="136.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<line x1="60.0" y1="96.0" x2="708.0" y2="96.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="53.0" y="100.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="60.0" y1="60.0" x2="708.0" y2="60.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="53.0" y="64.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">11</text>
+<line x1="60.0" y1="24.0" x2="708.0" y2="24.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="53.0" y="28.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<path d="M 204.0 384.0 L 564.0 384.0 L 564.0 168.0 L 204.0 168.0 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<text x="384.0" y="406.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">window</text>
+<line x1="96.0" y1="276.0" x2="672.0" y2="60.0" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="6 4"/>
+<line x1="204.0" y1="235.5" x2="384.0" y2="168.0" stroke="#059669" stroke-width="3.5"/>
+<circle cx="96.0" cy="276.0" r="4.5" fill="#6b7280" stroke="none"/>
+<circle cx="672.0" cy="60.0" r="4.5" fill="#6b7280" stroke="none"/>
+<circle cx="204.0" cy="235.5" r="5.5" fill="#f59e0b" stroke="none"/>
+<circle cx="384.0" cy="168.0" r="5.5" fill="#f59e0b" stroke="none"/>
+<text x="88.0" y="294.0" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">(-1, 5) 0001</text>
+<text x="680.0" y="52.0" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(15, 11) 1010</text>
+<text x="212.0" y="255.5" font-size="11.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(2, 6.125) first cut</text>
+<text x="392.0" y="188.0" font-size="11.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(7, 8) second cut</text>
+<text x="380.0" y="455.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Grey dashed: the whole line. Orange dots: the two cuts. Green: the part that is kept.</text>
+</svg>
